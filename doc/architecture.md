@@ -1,0 +1,62 @@
+# Architecture
+
+TypeScript throughout, Vite, React for the interface, an HTML canvas for the chart, Vitest and Playwright for tests,
+OxLint (type-aware) for linting.
+No server: a static web app, with saved games in the browser (IndexedDB). Desktop browsers; English only.
+
+```
+src/sim/                 pure TypeScript, no DOM, deterministic
+  core/                  clock, random (seeded, a stream per subsystem), ids, units, events
+  world/                 geometry (great circle), landMask, pathfinding, weather, sky (sun and moon)
+  unit/                  ship, taskForce, flotilla, formation, kinematics, airGroup, submarine, base, groundUnit
+  detect/                visual, radar, sonar, airSearch, contact, intelligence
+  combat/                fireControl, gunnery, penetration, torpedo, compartments, stability, flooding, fire,
+                         shipSystems, damageControl, antiAircraft,
+                         airCombat, airAttack, antiSubmarine, bombardment
+  air/                   flightDeck, mission, airfield, pilots
+  logistics/             fuel, ammunition, replenishment, convoy, repair, refit, reinforcement
+  land/                  invasion, garrison, construction
+  ai/                    ship/, taskForce/, theatre/ (operations, estimates, one planner per side)
+  war/                   scenario loader, score, ending
+  command.ts             every order a player or the AI can give, as one typed union
+  view.ts                what one side may see, built from the truth
+  step.ts                the tick scheduler
+src/data/                JSON, one entry per file, in name order (`doc/data/README.md`)
+src/worker/              runs the simulation in a Web Worker; takes commands, posts views and events
+src/ui/
+  chart/                 canvas renderer: layers, symbols, ship outlines, camera, picking
+  panels/                task force, ship, damage control, flight deck, air operations, base, intelligence, war
+  orders/                route drawing, order menus, mission forms
+  shell/                 top bar, forces tree, message log, alerts, shortcuts
+  setup/                 side and start date, saved games
+scripts/                 ballistics table generator, coastline and land mask builder, data checks, headless runner
+doc/                     design notes per area (this plan, split up), data sources
+```
+
+- **Commands in, views out.** The interface and the AI both act only through `command.ts` (`SetRoute`,
+  `AssignMission`, `FormTaskForce`, `OrderStrike`, `TakeConn`, `SetHelm`, ...). The worker validates each, applies
+  it at the next tick and logs it, so a war can be replayed from its seed and command log.
+- **Views.** The worker posts the player's side's view up to ten times a second; the chart interpolates between
+  views to draw at 60 frames a second. The interface never sees the enemy's true state.
+- **Headless.** `src/sim/` never imports from `src/ui/`, so `scripts/headless.ts` plays whole wars AI against AI
+  from Node for tuning and tests.
+- **Saves.** The simulation state and seed, written to IndexedDB with a format version. A save from an older format
+  is refused, not converted.
+
+## Time, space and scale
+
+- **Clock:** GMT inside the simulation; the interface shows the local zone time of whatever is selected.
+- **Chart:** 60°E to 110°W (across the date line) and 60°N to 50°S: the Indian Ocean to the US west coast, the
+  Aleutians to New Zealand. Drawn in Mercator or on a globe, as the player chooses (`interface.md`); the simulation
+  knows only latitude and longitude.
+- **Land:** Natural Earth coastlines (public domain). 1:50m for drawing the theatre; 1:10m for battle zoom. A land
+  mask rasterised to 1/12° cells (about five nautical miles) for grounding checks, with finer masks around the
+  island groups where battles were fought in confined water (Solomons, Dutch East Indies, Philippines, Surigao).
+- **Routes:** A* over a 1/4° grid with the path straightened afterwards; cached between bases.
+- **Two tick rates.** Theatre tick, 60 seconds: task force movement, air missions in transit, searches, fuel,
+  repairs, weather. Engagement tick, one second: runs inside an engagement bubble, which opens wherever opposing
+  units come within 50 nautical miles with either side aware, an air attack is in progress or a torpedo is running.
+  Inside a bubble every ship moves individually (turning circle, acceleration, speed lost in a turn); outside it
+  ships ride on their task force's position.
+- **Speed target:** a whole war (about 1,350 days) played headless in under ten minutes; detection uses a spatial
+  hash so it stays near-linear in units.

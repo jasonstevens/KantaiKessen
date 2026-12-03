@@ -1,0 +1,23 @@
+import type { Command } from '../sim/command.ts'
+import type { SimTime } from '../sim/core/clock.ts'
+import type { SimState } from '../sim/state.ts'
+import type { Side } from '../sim/unit/taskForce.ts'
+import type { SideView } from '../sim/view.ts'
+
+/** How many times faster than real time the war can run; the last is four hours a second. */
+export const COMPRESSIONS: readonly number[] = [1, 10, 60, 600, 3600, 14400]
+
+/** One member per line, in name order. */
+export type ToWorker =
+  | { type: 'command'; command: Command }
+  | { type: 'init'; mask: ArrayBuffer }
+  | { type: 'load'; state: SimState; side: Side }
+  | { type: 'new'; seed: number; side: Side; startTime: SimTime }
+  | { type: 'save'; requestId: number }
+  | { type: 'time'; paused?: boolean; compression?: number }
+
+/** One member per line, in name order. */
+export type FromWorker =
+  | { type: 'refused'; reason: string }
+  | { type: 'saved'; requestId: number; state: SimState; side: Side }
+  | { type: 'view'; view: SideView; paused: boolean; compression: number }

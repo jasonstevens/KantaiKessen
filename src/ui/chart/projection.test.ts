@@ -1,0 +1,106 @@
+import { describe, expect, it } from 'vitest'
+import { distanceNmi } from '../../sim/world/geometry.ts'
+import { type ChartView, clampCamera, initialCamera, panBy, project, unproject, zoomAbout } from './projection.ts'
+
+const size = { width: 1440, height: 856 }
+const tokyo = { lat: 35.45, lon: 139.8 }
+const guadalcanal = { lat: -9.5, lon: 160 }
+const offOahu = { lat: 21, lon: -158 }
+const places = [tokyo, guadalcanal, offOahu, { lat: -33.9, lon: 151.6 }, { lat: 52, lon: -175 }]
+
+const mercator: ChartView = { camera: initialCamera(size), size, blend: 0 }
+const globe: ChartView = { camera: clampCamera({ ...guadalcanal, scale: 12 }, size, true), size, blend: 1 }
+
+describe('the chart\'s projections', () => {
+  it.each([['Mercator', mercator], ['the globe', globe]])('finds on %s the position it drew', (_name, view) => {
+    for (const place of places) {
+      const at = project(view, place)
+      if (!at) continue
+      const back = unproject(view, at.x, at.y)!
+      expect(distanceNmi(place, back)).toBeLessThan(0.01)
+    }
+  })
+
+  it('opens with the whole theatre on the canvas in Mercator', () => {
+    for (const corner of [{ lat: 60, lon: 60 }, { lat: -50, lon: -110 }]) {
+      const at = project(mercator, corner)!
+      expect(at.x).toBeGreaterThanOrEqual(-0.5)
+      expect(at.x).toBeLessThanOrEqual(size.width + 0.5)
+      expect(at.y).toBeGreaterThanOrEqual(-0.5)
+      expect(at.y).toBeLessThanOrEqual(size.height + 0.5)
+    }
+  })
+
+  it('keeps north up and meridians evenly spaced in Mercator', () => {
+    const west = project(mercator, { lat: 0, lon: 140 })!
+    const middle = project(mercator, { lat: 0, lon: 160 })!
+    const east = project(mercator, { lat: 0, lon: 180 })!
+    expect(middle.x - west.x).toBeCloseTo(east.x - middle.x, 6)
+    expect(project(mercator, { lat: 40, lon: 160 })!.x).toBeCloseTo(middle.x, 6)
+    expect(project(mercator, { lat: 40, lon: 160 })!.y).toBeLessThan(middle.y)
+  })
+
+  it('swells with latitude in Mercator and not on the globe', () => {
+    // Ten degrees of longitude at 50°N against ten at the equator, each seen from where it is.
+    const span = (view: ChartView, lat: number) => {
+      const from = project(view, { lat, lon: 155 })!
+      const to = project(view, { lat, lon: 165 })!
+      return Math.hypot(to.x - from.x, to.y - from.y)
+    }
+    expect(span(mercator, 50) / span(mercator, 0)).toBeCloseTo(1, 2)
+    const north: ChartView = { camera: clampCamera({ lat: 50, lon: 160, scale: 12 }, size, true), size, blend: 1 }
+    const equator: ChartView = { camera: clampCamera({ lat: 0, lon: 160, scale: 12 }, size, true), size, blend: 1 }
+    expect(span(north, 50) / span(equator, 0)).toBeCloseTo(Math.cos((50 * Math.PI) / 180), 2)
+  })
+
+  it('hides what is over the globe\'s horizon, and has no position off its edge', () => {
+    expect(project(globe, { lat: 20, lon: 70 })).toBeUndefined()
+    expect(project(globe, guadalcanal)).toEqual({ x: size.width / 2, y: size.height / 2 })
+    expect(unproject(globe, 5, 5)).toBeUndefined()
+  })
+
+  it('carries every position smoothly through the morph', () => {
+    const camera = clampCamera({ ...guadalcanal, scale: 12 }, size, true)
+    let previous = project({ camera, size, blend: 0 }, tokyo)!
+    for (let step = 1; step <= 50; step++) {
+      const at = project({ camera, size, blend: step / 50 }, tokyo)!
+      expect(Math.hypot(at.x - previous.x, at.y - previous.y)).toBeLessThan(40)
+      previous = at
+    }
+    // The centre of the view stays at the centre of the canvas throughout.
+    for (const blend of [0, 0.3, 0.7, 1]) {
+      const centre = project({ camera, size, blend }, guadalcanal)!
+      expect(centre.x).toBeCloseTo(size.width / 2, 6)
+      expect(centre.y).toBeCloseTo(size.height / 2, 6)
+    }
+  })
+
+  it.each([['Mercator', false], ['the globe', true]])('keeps the position under the pointer when zooming on %s', (_name, isGlobe) => {
+    const blend = isGlobe ? 1 : 0
+    const camera = clampCamera({ ...guadalcanal, scale: 30 }, size, isGlobe)
+    const held = unproject({ camera, size, blend }, 900, 300)!
+    const zoomed = zoomAbout(camera, size, isGlobe, 900, 300, 2)
+    expect(zoomed.scale).toBeGreaterThan(camera.scale * 1.5)
+    const now = project({ camera: zoomed, size, blend }, held)!
+    expect(Math.hypot(now.x - 900, now.y - 300)).toBeLessThan(1.5)
+  })
+
+  it.each([['Mercator', false], ['the globe', true]])('drags the chart with the pointer on %s', (_name, isGlobe) => {
+    const blend = isGlobe ? 1 : 0
+    const camera = clampCamera({ ...guadalcanal, scale: 30 }, size, isGlobe)
+    const centre = { x: size.width / 2, y: size.height / 2 }
+    const dragged = panBy(camera, size, isGlobe, 120, -80)
+    const now = project({ camera: dragged, size, blend }, guadalcanal)!
+    expect(now.x).toBeCloseTo(centre.x + 120, -1)
+    expect(now.y).toBeCloseTo(centre.y - 80, -1)
+  })
+
+  it('never lets the camera leave the chart', () => {
+    for (const isGlobe of [false, true]) {
+      const camera = panBy(clampCamera({ ...offOahu, scale: 40 }, size, isGlobe), size, isGlobe, -1e6, 1e6)
+      expect(camera.lat).toBeLessThanOrEqual(60)
+      expect(camera.lat).toBeGreaterThanOrEqual(-50)
+      expect(camera.lon < 0 ? camera.lon + 360 : camera.lon).toBeLessThanOrEqual(250)
+    }
+  })
+})

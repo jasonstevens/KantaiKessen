@@ -1,0 +1,329 @@
+import { type GeoPermissibleObjects, type GeoProjection, geoArea, geoDistance, geoPath } from 'd3-geo'
+import type { TaskForce } from '../../sim/unit/taskForce.ts'
+import { CHART_EAST, CHART_NORTH, CHART_SOUTH, CHART_WEST, chartLon, fromChartLon } from '../../sim/world/extent.ts'
+import { type Position, destination } from '../../sim/world/geometry.ts'
+import type { Land, LandPiece } from './land.ts'
+import { type ChartView, globeRadius, placement, project, screenProjection, unitProjection, unproject, visibleArc } from './projection.ts'
+
+export interface ChartScene {
+  view: ChartView
+  land: Land
+  taskForces: readonly TaskForce[]
+  selectedId: number | undefined
+}
+
+const COLOURS = {
+  beyond: '#0b1118',
+  globe: '#1b3a52',
+  sea: '#3f86b3',
+  land: '#c9c08f',
+  coast: '#6f6a45',
+  grid: 'rgba(255, 255, 255, 0.2)',
+  gridLabel: 'rgba(255, 255, 255, 0.85)',
+  parallel: 'rgba(255, 244, 200, 0.75)',
+  own: '#ffffff',
+  ownFill: '#1f5a80',
+  route: 'rgba(255, 255, 255, 0.9)',
+  selected: '#ffdc5e',
+  label: '#ffffff',
+  halo: 'rgba(12, 36, 54, 0.85)',
+}
+
+/**
+ * The 1:10m land takes over from the 1:50m at this many pixels to a degree: closer than about a third of the chart
+ * across the screen, where the coarser coast starts to look drawn with a ruler.
+ */
+const FINE_LAND_SCALE = 24
+
+/** The obliquity of the ecliptic in the 1940s, which is the latitude of the tropics: 23°26′48″. */
+const TROPIC_LATITUDE = 23.4467
+
+/** The parallels drawn and named across the whole chart. */
+const NAMED_PARALLELS = [
+  { name: 'Tropic of Cancer', lat: TROPIC_LATITUDE },
+  { name: 'Equator', lat: 0 },
+  { name: 'Tropic of Capricorn', lat: -TROPIC_LATITUDE },
+]
+
+/** A parallel isn't a great circle, so it is drawn through points this many degrees of longitude apart. */
+const PARALLEL_STEP = 1
+
+function parallelLine(lat: number, west: number, east: number): [number, number][] {
+  const line: [number, number][] = []
+  for (let lon = west; lon < east; lon += PARALLEL_STEP) line.push([lon, lat])
+  line.push([east, lat])
+  return line
+}
+
+function meridianLine(lon: number, south: number, north: number): [number, number][] {
+  const line: [number, number][] = []
+  for (let lat = south; lat < north; lat += 5) line.push([lon, lat])
+  line.push([lon, north])
+  return line
+}
+
+/** The chart's extent as a polygon, wound so that d3-geo takes the chart, not the rest of the globe, as its inside. */
+const CHART_SEA: GeoPermissibleObjects = (() => {
+  const ring: [number, number][] = [
+    ...parallelLine(CHART_NORTH, CHART_WEST, CHART_EAST),
+    ...meridianLine(CHART_EAST, CHART_SOUTH, CHART_NORTH).reverse(),
+    ...parallelLine(CHART_SOUTH, CHART_WEST, CHART_EAST).reverse(),
+    ...meridianLine(CHART_WEST, CHART_SOUTH, CHART_NORTH),
+  ]
+  const polygon = { type: 'Polygon' as const, coordinates: [ring] }
+  if (geoArea(polygon) > 2 * Math.PI) ring.reverse()
+  return polygon
+})()
+
+/** Land already projected, kept while the projection's outline is the same (`unitProjection`). */
+const projected = new WeakMap<LandPiece, { key: string; fill: Path2D; coast: Path2D }>()
+
+function landPaths(piece: LandPiece, key: string, projection: GeoProjection): { fill: Path2D; coast: Path2D } {
+  const kept = projected.get(piece)
+  if (kept?.key === key) return kept
+  const fill = new Path2D()
+  const coast = new Path2D()
+  // A Path2D has the drawing calls geoPath makes, though not the whole of a canvas context.
+  geoPath(projection, fill as unknown as CanvasRenderingContext2D)(piece.fill)
+  geoPath(projection, coast as unknown as CanvasRenderingContext2D)(piece.coast)
+  const made = { key, fill, coast }
+  projected.set(piece, made)
+  return made
+}
+
+/** The land to draw: the 1:10m tiles in view when zoomed in and settled, otherwise the whole chart at 1:50m. */
+function landInView({ view, land }: ChartScene): readonly LandPiece[] {
+  const coarse = land.coarse ? [land.coarse] : []
+  const settled = view.blend <= 0 || view.blend >= 1
+  if (!land.fine || !settled || view.camera.scale < FINE_LAND_SCALE) return coarse
+  const centre: [number, number] = [chartLon(view.camera.lon), view.camera.lat]
+  // A ten-degree tile reaches about eight degrees from its middle.
+  const reach = ((view.blend >= 1 ? visibleArc(view) : mercatorReach(view)) + 8) * (Math.PI / 180)
+  return land.fine.filter(tile => geoDistance(tile.centre, centre) <= reach)
+}
+
+/** How far from the centre of a Mercator view its furthest corner is, in degrees of arc. */
+function mercatorReach(view: ChartView): number {
+  const centre: [number, number] = [chartLon(view.camera.lon), view.camera.lat]
+  let furthest = 0
+  for (const [x, y] of [[0, 0], [view.size.width, 0], [0, view.size.height], [view.size.width, view.size.height]] as const) {
+    const corner = unproject(view, x, y)
+    if (corner) furthest = Math.max(furthest, geoDistance([chartLon(corner.lon), corner.lat], centre))
+  }
+  return furthest / (Math.PI / 180)
+}
+
+function drawLand(context: CanvasRenderingContext2D, scene: ChartScene, pixelRatio: number): void {
+  const { key, projection } = unitProjection(scene.view)
+  const { k, x, y } = placement(scene.view)
+  const paths = landInView(scene).map(piece => landPaths(piece, key, projection))
+  context.setTransform(pixelRatio * k, 0, 0, pixelRatio * k, pixelRatio * x, pixelRatio * y)
+  context.fillStyle = COLOURS.land
+  for (const path of paths) context.fill(path.fill)
+  context.strokeStyle = COLOURS.coast
+  context.lineWidth = 1 / k
+  for (const path of paths) context.stroke(path.coast)
+  context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
+}
+
+/** Text with a dark edge, so it reads over sea and land alike. */
+function drawText(context: CanvasRenderingContext2D, text: string, x: number, y: number, colour: string): void {
+  context.lineJoin = 'round'
+  context.lineWidth = 3
+  context.strokeStyle = COLOURS.halo
+  context.strokeText(text, x, y)
+  context.fillStyle = colour
+  context.fillText(text, x, y)
+}
+
+/** The spacing of the latitude and longitude grid, in degrees, that keeps lines a readable distance apart. */
+function gridStep(scale: number): number {
+  for (const step of [1 / 6, 0.5, 1, 2, 5, 10]) if (step * scale >= 70) return step
+  return 20
+}
+
+function gridLabel(value: number, positive: string, negative: string, step: number): string {
+  const magnitude = Math.abs(value)
+  const text = step < 1 ? `${Math.floor(magnitude + 1e-9)}°${Math.round((magnitude % 1) * 60).toString().padStart(2, '0')}′` : `${Math.round(magnitude)}°`
+  if (magnitude < 1e-9 || Math.abs(magnitude - 180) < 1e-9) return text
+  return `${text}${value < 0 ? negative : positive}`
+}
+
+/** The box of chart longitude and latitude that holds everything in view, within the chart. */
+function boundsInView(view: ChartView): { west: number; east: number; south: number; north: number } {
+  const centreLon = chartLon(view.camera.lon)
+  let lonReach = 180
+  let latReach = 180
+  if (view.blend <= 0) {
+    const corner = unproject(view, 0, 0)
+    const opposite = unproject(view, view.size.width, view.size.height)
+    if (corner && opposite) {
+      return {
+        west: Math.max(CHART_WEST, chartLon(corner.lon)),
+        east: Math.min(CHART_EAST, chartLon(opposite.lon)),
+        south: Math.max(CHART_SOUTH, opposite.lat),
+        north: Math.min(CHART_NORTH, corner.lat),
+      }
+    }
+  } else if (view.blend >= 1) {
+    latReach = visibleArc(view)
+    const nearestPole = 90 - Math.min(89, Math.abs(view.camera.lat) + latReach)
+    lonReach = latReach >= 90 ? 180 : Math.min(180, latReach / Math.max(0.05, Math.sin(nearestPole * (Math.PI / 180))))
+  }
+  return {
+    west: Math.max(CHART_WEST, centreLon - lonReach),
+    east: Math.min(CHART_EAST, centreLon + lonReach),
+    south: Math.max(CHART_SOUTH, view.camera.lat - latReach),
+    north: Math.min(CHART_NORTH, view.camera.lat + latReach),
+  }
+}
+
+function drawGrid(context: CanvasRenderingContext2D, { view }: ChartScene, path: (object: GeoPermissibleObjects) => void): void {
+  const { size } = view
+  const step = gridStep(view.camera.scale)
+  const bounds = boundsInView(view)
+  const meridians: number[] = []
+  const parallels: number[] = []
+  for (let index = Math.ceil(bounds.west / step - 1e-9); index * step <= bounds.east + 1e-9; index++) meridians.push(index * step)
+  for (let index = Math.ceil(bounds.south / step - 1e-9); index * step <= bounds.north + 1e-9; index++) parallels.push(index * step)
+
+  context.beginPath()
+  path({
+    type: 'MultiLineString',
+    coordinates: [
+      ...meridians.map(lon => meridianLine(lon, CHART_SOUTH, CHART_NORTH)),
+      ...parallels.map(lat => parallelLine(lat, CHART_WEST, CHART_EAST)),
+    ],
+  })
+  context.strokeStyle = COLOURS.grid
+  context.lineWidth = 1
+  context.stroke()
+
+  // Mid-morph the lines are on the move, so they go unnamed.
+  if (view.blend > 0 && view.blend < 1) return
+  context.font = '11px system-ui, sans-serif'
+  const globe = view.blend >= 1
+  // Mercator names its lines at the canvas's edge; the globe names them where they cross the lines nearest its
+  // centre, since its edge is the horizon.
+  const nameLat = Math.floor(view.camera.lat / step) * step
+  const nameLon = Math.floor(chartLon(view.camera.lon) / step) * step
+  for (const lon of meridians) {
+    const at = project(view, { lat: globe ? nameLat : view.camera.lat, lon: fromChartLon(lon) })
+    if (at) drawText(context, gridLabel(fromChartLon(lon), 'E', 'W', step), at.x + 4, globe ? at.y + 13 : size.height - 6, COLOURS.gridLabel)
+  }
+  for (const lat of parallels) {
+    const at = project(view, { lat, lon: globe ? fromChartLon(nameLon) : view.camera.lon })
+    if (at) drawText(context, gridLabel(lat, 'N', 'S', step), globe ? at.x + 4 : 6, at.y - 4, COLOURS.gridLabel)
+  }
+}
+
+/** The equator and the tropics: dashed lines across the chart, each named. */
+function drawNamedParallels(context: CanvasRenderingContext2D, { view }: ChartScene, path: (object: GeoPermissibleObjects) => void): void {
+  context.strokeStyle = COLOURS.parallel
+  context.lineWidth = 1
+  context.setLineDash([10, 6])
+  context.beginPath()
+  path({ type: 'MultiLineString', coordinates: NAMED_PARALLELS.map(parallel => parallelLine(parallel.lat, CHART_WEST, CHART_EAST)) })
+  context.stroke()
+  context.setLineDash([])
+  if (view.blend > 0 && view.blend < 1) return
+  context.font = 'italic 11px system-ui, sans-serif'
+  const bounds = boundsInView(view)
+  for (const parallel of NAMED_PARALLELS) {
+    // Named a little in from the western edge of what is in view.
+    const lon = bounds.west + (bounds.east - bounds.west) * (view.blend >= 1 ? 0.25 : 0.06)
+    const at = project(view, { lat: parallel.lat, lon: fromChartLon(lon) })
+    if (at) drawText(context, parallel.name, at.x, at.y - 5, COLOURS.parallel)
+  }
+}
+
+function drawRoute(context: CanvasRenderingContext2D, { view }: ChartScene, taskForce: TaskForce, path: (object: GeoPermissibleObjects) => void): void {
+  if (taskForce.route.length === 0) return
+  const lonLat = (position: Position): [number, number] => [chartLon(position.lon), position.lat]
+  context.strokeStyle = COLOURS.route
+  context.lineWidth = 1.5
+  context.setLineDash([6, 5])
+  context.beginPath()
+  // The projection bends each leg along its great circle.
+  path({ type: 'LineString', coordinates: [lonLat(taskForce.position), ...taskForce.route.map(lonLat)] })
+  context.stroke()
+  context.setLineDash([])
+  context.fillStyle = COLOURS.route
+  for (const waypoint of taskForce.route) {
+    const at = project(view, waypoint)
+    if (at) context.fillRect(at.x - 2.5, at.y - 2.5, 5, 5)
+  }
+}
+
+/** A task force: a diamond with a line ahead of it on its heading, and its name. */
+function drawTaskForce(context: CanvasRenderingContext2D, { view, selectedId }: ChartScene, taskForce: TaskForce): void {
+  const at = project(view, taskForce.position)
+  if (!at) return
+  const { x, y } = at
+  const selected = taskForce.id === selectedId
+  const radius = 7
+  context.lineWidth = 2
+  context.strokeStyle = selected ? COLOURS.selected : COLOURS.own
+  if (taskForce.route.length > 0 && taskForce.speedKnots > 0) {
+    // North isn't up everywhere on the globe, so the heading is found from a position a little way ahead.
+    const ahead = project(view, destination(taskForce.position, taskForce.heading, (60 * 20) / view.camera.scale))
+    const length = ahead ? Math.hypot(ahead.x - x, ahead.y - y) : 0
+    if (ahead && length > 0) {
+      const dx = (ahead.x - x) / length
+      const dy = (ahead.y - y) / length
+      context.beginPath()
+      context.moveTo(x + dx * radius, y + dy * radius)
+      context.lineTo(x + dx * (radius + 12), y + dy * (radius + 12))
+      context.stroke()
+    }
+  }
+  context.beginPath()
+  context.moveTo(x, y - radius)
+  context.lineTo(x + radius, y)
+  context.lineTo(x, y + radius)
+  context.lineTo(x - radius, y)
+  context.closePath()
+  context.fillStyle = COLOURS.ownFill
+  context.fill()
+  context.stroke()
+  if (selected) {
+    context.beginPath()
+    context.arc(x, y, radius + 6, 0, Math.PI * 2)
+    context.lineWidth = 1
+    context.stroke()
+  }
+  context.font = '600 12px system-ui, sans-serif'
+  drawText(context, taskForce.name, x + radius + 8, y + 4, COLOURS.label)
+}
+
+/** Draws the whole chart. */
+export function drawChart(context: CanvasRenderingContext2D, scene: ChartScene, pixelRatio: number): void {
+  const { view } = scene
+  const { size } = view
+  context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
+  context.fillStyle = COLOURS.beyond
+  context.fillRect(0, 0, size.width, size.height)
+
+  // The rest of the globe, beyond the chart: it comes in with the morph.
+  if (view.blend > 0) {
+    context.globalAlpha = view.blend
+    context.fillStyle = COLOURS.globe
+    context.beginPath()
+    context.arc(size.width / 2, size.height / 2, globeRadius(view), 0, Math.PI * 2)
+    context.fill()
+    context.globalAlpha = 1
+  }
+
+  const path = geoPath(screenProjection(view), context)
+  context.beginPath()
+  path(CHART_SEA)
+  context.fillStyle = COLOURS.sea
+  context.fill()
+
+  drawLand(context, scene, pixelRatio)
+  drawGrid(context, scene, path)
+  drawNamedParallels(context, scene, path)
+  const selected = scene.taskForces.find(taskForce => taskForce.id === scene.selectedId)
+  if (selected) drawRoute(context, scene, selected, path)
+  for (const taskForce of scene.taskForces) drawTaskForce(context, scene, taskForce)
+}

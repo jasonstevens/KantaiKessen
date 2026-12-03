@@ -1,0 +1,38 @@
+# Kantai Kessen
+
+A historical simulation of the Pacific war at sea, 1941 to 1945, played in the browser: one continuous war on one
+chart, commanded as an admiral or from a ship's conn. An original game on the historical record, in the style of
+Great Naval Battles II; nothing of that game's name, interface, art or data files is used.
+
+The design is in `doc/` (start at `doc/README.md`); `doc/build-order.md` says what is built and what is next.
+
+## Commands
+
+- `npm run dev`: the app, on Vite's dev server.
+- `npm test`: unit tests and data checks (Vitest).
+- `npm run test:e2e`: the browser test (Playwright), on its own server on port 5183. Vite allows one dev server a
+  project, so while another is running use it: `E2E_BASE_URL=http://localhost:5174 npm run test:e2e`.
+- `npm run typecheck`: `tsc -b`.
+- `npm run lint`: OxLint, type-aware.
+- `npm run build`: typecheck and production build.
+- `npm run build:land -- <directory of Natural Earth GeoJSON>`: rebuilds the chart's land (`doc/data/sources.md`).
+- `npm run headless`: plays the war without a browser and prints how fast it ran.
+
+## Rules of the code
+
+- `src/sim/` is pure TypeScript and deterministic: no DOM, no `Date.now()`, no `Math.random()` (use
+  `core/random.ts`, a stream per subsystem), and it never imports from `src/ui/` or `src/worker/`.
+- The interface and the AI change the war only through `src/sim/command.ts`, and see it only through a side's view
+  (`src/sim/view.ts`). The interface never gets the state itself, so it can't show what a side hasn't seen.
+- The state (`src/sim/state.ts`) is plain data, so a save is the state as it is. Raise `STATE_FORMAT` when its shape
+  changes; a save from another format is refused, never converted.
+- Imports inside `src/sim/`, `scripts/` and `e2e/` carry their `.ts` extension, and those files use only syntax Node
+  can strip (no enums, no parameter properties), so Node runs them as they are.
+- Historical data (the user's rule): "Keep any data historical that can be, and only generate where we don't have
+  data." Every data file names its sources, and `doc/data/sources.md` says how each kind was made.
+- Data is one entry per file in `src/data/`, and its tests check the rule every entry must follow, never a list of
+  entries.
+- Lists that grow: a union, registry or switch that gains a member per feature (the `Command` union, the worker's
+  messages) keeps one member per line in name order, so branches adding to it don't collide.
+- Units: positions in degrees (longitude -180 to 180), distances in nautical miles, speeds in knots, time in seconds
+  since the Unix epoch, GMT. Chart longitude (`world/extent.ts`) runs 60 to 250 so the date line is no seam.

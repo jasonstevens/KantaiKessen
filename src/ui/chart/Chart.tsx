@@ -1,0 +1,227 @@
+import { useEffect, useRef, useState } from 'react'
+import type { TaskForce } from '../../sim/unit/taskForce.ts'
+import { inChart } from '../../sim/world/extent.ts'
+import type { Position } from '../../sim/world/geometry.ts'
+import { formatPosition } from '../format.ts'
+import { drawChart } from './draw.ts'
+import { type LandPiece, type LandTile, loadCoarseLand, loadFineLand } from './land.ts'
+import { type Camera, type ChartView, type Size, clampCamera, initialCamera, panBy, project, unproject, zoomAbout } from './projection.ts'
+
+interface ChartProps {
+  taskForces: readonly TaskForce[]
+  selectedId: number | undefined
+  /** When set, the next click on the chart places something there instead of selecting. */
+  placing: boolean
+  onSelect: (id: number | undefined) => void
+  onPlace: (position: Position) => void
+  /** A right-click on the chart: where the selected task force is to go. */
+  onDestination: (position: Position) => void
+}
+
+/** How near the pointer must be to a task force to pick it, in pixels. */
+const PICK_RADIUS = 14
+/** A press that moves further than this is a drag, not a click. */
+const DRAG_THRESHOLD = 4
+/** How long the chart takes to morph between its projections. */
+const MORPH_MS = 900
+/** Where the browser keeps which projection the chart was last in. */
+const PROJECTION_KEY = 'kantai-kessen.projection'
+
+function storedGlobe(): boolean {
+  try {
+    return localStorage.getItem(PROJECTION_KEY) === 'globe'
+  } catch {
+    return false
+  }
+}
+
+export function Chart(props: ChartProps) {
+  const { taskForces, selectedId, placing, onSelect, onPlace, onDestination } = props
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const [size, setSize] = useState<Size>({ width: 0, height: 0 })
+  const [camera, setCamera] = useState<Camera>()
+  /**
+   * The camera as the last wheel or drag event left it. Several events can arrive between two paints, and each must
+   * build on the one before, not on the camera last painted: otherwise only the last of them counts, and with a
+   * trackpad's uneven steps the chart jitters.
+   */
+  const latestCamera = useRef<Camera | undefined>(undefined)
+  const [globe, setGlobe] = useState(storedGlobe)
+  /** 0 in Mercator, 1 on the globe, between while morphing. */
+  const [blend, setBlend] = useState(globe ? 1 : 0)
+  /** The blend as the morph last left it, which the next frame steps on from. */
+  const blendNow = useRef(blend)
+  const [coarse, setCoarse] = useState<LandPiece>()
+  const [fine, setFine] = useState<LandTile[]>()
+  const [pointer, setPointer] = useState<Position>()
+  const drag = useRef<{ x: number; y: number; moved: boolean } | undefined>(undefined)
+
+  useEffect(() => {
+    let cancelled = false
+    // The whole chart at 1:50m first, so there is land to see while the 1:10m tiles load.
+    void loadCoarseLand().then(piece => {
+      if (!cancelled) setCoarse(piece)
+    })
+    void loadFineLand().then(tiles => {
+      if (!cancelled) setFine(tiles)
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (!canvas) return
+    const observer = new ResizeObserver(() => setSize({ width: canvas.clientWidth, height: canvas.clientHeight }))
+    observer.observe(canvas)
+    return () => observer.disconnect()
+  }, [])
+
+  // The morph: the blend eases to the projection chosen, from wherever it has got to.
+  useEffect(() => {
+    const target = globe ? 1 : 0
+    let frame = 0
+    let last: number | undefined
+    const step = (now: number) => {
+      const elapsed = last === undefined ? 0 : now - last
+      last = now
+      const previous = blendNow.current
+      const next = target > previous ? Math.min(target, previous + elapsed / MORPH_MS) : Math.max(target, previous - elapsed / MORPH_MS)
+      blendNow.current = next
+      setBlend(next)
+      if (next !== target) frame = requestAnimationFrame(step)
+    }
+    frame = requestAnimationFrame(step)
+    return () => cancelAnimationFrame(frame)
+  }, [globe])
+
+  // The camera opens on the whole theatre, and is kept within the chart as the window or the projection changes.
+  const settled = blend <= 0 || blend >= 1
+  const view: ChartView | undefined = size.width === 0 ? undefined : {
+    camera: settled ? clampCamera(camera ?? initialCamera(size), size, globe) : camera ?? initialCamera(size),
+    size,
+    // Eased, so the morph starts and ends gently.
+    blend: blend * blend * (3 - 2 * blend),
+  }
+
+  useEffect(() => {
+    const canvas = canvasRef.current
+    const context = canvas?.getContext('2d')
+    if (!canvas || !context || !view) return
+    const pixelRatio = window.devicePixelRatio || 1
+    if (canvas.width !== Math.round(size.width * pixelRatio) || canvas.height !== Math.round(size.height * pixelRatio)) {
+      canvas.width = Math.round(size.width * pixelRatio)
+      canvas.height = Math.round(size.height * pixelRatio)
+    }
+    drawChart(context, { view, land: { coarse, fine }, taskForces, selectedId }, pixelRatio)
+  })
+
+  function moveCamera(next: Camera): void {
+    latestCamera.current = next
+    setCamera(next)
+  }
+
+  // Wheel listeners that prevent the page scrolling can't be passive, which React's are.
+  const wheel = useRef<(event: WheelEvent) => void>(undefined)
+  useEffect(() => {
+    wheel.current = (event: WheelEvent) => {
+      event.preventDefault()
+      if (!view || !settled) return
+      const bounds = (event.currentTarget as HTMLCanvasElement).getBoundingClientRect()
+      const factor = Math.exp(-event.deltaY * 0.0015)
+      moveCamera(zoomAbout(latestCamera.current ?? view.camera, size, globe, event.clientX - bounds.left, event.clientY - bounds.top, factor))
+    }
+  })
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (!canvas) return
+    const onWheel = (event: WheelEvent) => wheel.current?.(event)
+    canvas.addEventListener('wheel', onWheel, { passive: false })
+    return () => canvas.removeEventListener('wheel', onWheel)
+  }, [])
+
+  function positionAt(event: React.MouseEvent): Position | undefined {
+    if (!view) return undefined
+    const bounds = event.currentTarget.getBoundingClientRect()
+    const position = unproject(view, event.clientX - bounds.left, event.clientY - bounds.top)
+    return position && inChart(position.lat, position.lon) ? position : undefined
+  }
+
+  function taskForceAt(event: React.MouseEvent): number | undefined {
+    if (!view) return undefined
+    const bounds = event.currentTarget.getBoundingClientRect()
+    const x = event.clientX - bounds.left
+    const y = event.clientY - bounds.top
+    let best: number | undefined
+    let bestDistance = PICK_RADIUS
+    for (const taskForce of taskForces) {
+      const at = project(view, taskForce.position)
+      if (!at) continue
+      const distance = Math.hypot(at.x - x, at.y - y)
+      if (distance <= bestDistance) {
+        best = taskForce.id
+        bestDistance = distance
+      }
+    }
+    return best
+  }
+
+  function choose(nextGlobe: boolean): void {
+    // The morph starts from the camera as it is shown, so it doesn't jump on the first frame.
+    if (view) moveCamera(view.camera)
+    setGlobe(nextGlobe)
+    try {
+      localStorage.setItem(PROJECTION_KEY, nextGlobe ? 'globe' : 'mercator')
+    } catch {
+      // Without storage the chart just opens in Mercator next time.
+    }
+  }
+
+  return (
+    <div className="chart">
+      <canvas
+        ref={canvasRef}
+        className={placing ? 'chart-canvas placing' : 'chart-canvas'}
+        aria-label="Chart of the Pacific"
+        onPointerDown={event => {
+          if (event.button !== 0) return
+          event.currentTarget.setPointerCapture(event.pointerId)
+          drag.current = { x: event.clientX, y: event.clientY, moved: false }
+        }}
+        onPointerMove={event => {
+          setPointer(positionAt(event))
+          const dragging = drag.current
+          if (!dragging || !view || !settled) return
+          const deltaX = event.clientX - dragging.x
+          const deltaY = event.clientY - dragging.y
+          if (!dragging.moved && Math.hypot(deltaX, deltaY) < DRAG_THRESHOLD) return
+          drag.current = { x: event.clientX, y: event.clientY, moved: true }
+          moveCamera(panBy(latestCamera.current ?? view.camera, size, globe, deltaX, deltaY))
+        }}
+        onPointerUp={event => {
+          const dragging = drag.current
+          drag.current = undefined
+          if (!dragging || dragging.moved) return
+          if (placing) {
+            const position = positionAt(event)
+            if (position) onPlace(position)
+          } else {
+            onSelect(taskForceAt(event))
+          }
+        }}
+        onPointerLeave={() => setPointer(undefined)}
+        onContextMenu={event => {
+          event.preventDefault()
+          const position = positionAt(event)
+          if (position) onDestination(position)
+        }}
+      />
+      <div className="chart-projection" role="group" aria-label="Projection">
+        <button type="button" aria-pressed={!globe} onClick={() => choose(false)}>Mercator</button>
+        <button type="button" aria-pressed={globe} onClick={() => choose(true)}>Globe</button>
+      </div>
+      {pointer && <div className="chart-readout">{formatPosition(pointer)}</div>}
+    </div>
+  )
+}

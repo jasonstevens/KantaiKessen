@@ -1,0 +1,220 @@
+import { type GeoProjection, type GeoRawProjection, geoDistance, geoMercatorRaw, geoOrthographicRaw, geoProjection } from 'd3-geo'
+import { CHART_EAST, CHART_NORTH, CHART_SOUTH, CHART_WEST, chartLon, fromChartLon } from '../../sim/world/extent.ts'
+import type { Position } from '../../sim/world/geometry.ts'
+
+/**
+ * The chart has two projections and morphs between them. Mercator shows the whole theatre flat, with north up and
+ * compass courses straight, but swells with latitude. The globe (orthographic, centred on the middle of the view)
+ * shows sizes as they are wherever it is looked at, but only the half of the Earth facing the viewer.
+ */
+const RADIANS = Math.PI / 180
+
+export interface Size {
+  width: number
+  height: number
+}
+
+/** Where the chart is looked at from: the position at the centre of the canvas, and its scale there. */
+export interface Camera {
+  lat: number
+  lon: number
+  /** Pixels to a degree of arc at the centre of the view, true to the ground in either projection. */
+  scale: number
+}
+
+export interface ChartView {
+  camera: Camera
+  size: Size
+  /** 0 is Mercator, 1 is the globe, and between is the morph from one to the other. */
+  blend: number
+}
+
+/** Mercator's central meridian, in chart longitude: the middle of the chart. */
+const MERCATOR_MERIDIAN = (CHART_WEST + CHART_EAST) / 2
+
+/** A Mercator ordinate in degrees, falling as latitude rises, as the canvas's y does. */
+export function chartY(lat: number): number {
+  return -Math.log(Math.tan(Math.PI / 4 + (lat * RADIANS) / 2)) / RADIANS
+}
+
+export function latFromChartY(y: number): number {
+  return (2 * Math.atan(Math.exp(-y * RADIANS)) - Math.PI / 2) / RADIANS
+}
+
+const CHART_TOP = chartY(CHART_NORTH)
+const CHART_BOTTOM = chartY(CHART_SOUTH)
+const CHART_WIDTH = CHART_EAST - CHART_WEST
+const CHART_HEIGHT = CHART_BOTTOM - CHART_TOP
+
+/** 4,000 pixels to a degree puts a 200-metre ship at about 7 pixels: battle zoom. */
+export const MAX_SCALE = 4000
+
+/** The globe is never smaller than this share of the canvas's shorter side, as its radius. */
+const SMALLEST_GLOBE = 0.42
+
+function mix(from: number, to: number, amount: number): number {
+  return from + (to - from) * amount
+}
+
+function clamp(value: number, low: number, high: number): number {
+  return Math.min(high, Math.max(low, value))
+}
+
+/** Mercator runs to infinity at the poles, which a point can reach mid-morph as the globe turns to face the view. */
+const MERCATOR_LIMIT = 85 * RADIANS
+
+function morphRaw(blend: number): GeoRawProjection {
+  return (lambda, phi) => {
+    const flat = geoMercatorRaw(lambda, clamp(phi, -MERCATOR_LIMIT, MERCATOR_LIMIT))
+    const round = geoOrthographicRaw(lambda, phi)
+    return [mix(flat[0], round[0], blend), mix(flat[1], round[1], blend)]
+  }
+}
+
+/** What decides the outline of everything drawn, apart from its size and place on the canvas. */
+interface Shape {
+  key: string
+  raw: GeoRawProjection
+  rotate: [number, number]
+  /** The angle from the centre of the projection beyond which nothing is drawn; undefined in Mercator. */
+  horizon: number | undefined
+}
+
+function shapeOf({ camera, blend }: ChartView): Shape {
+  if (blend <= 0) return { key: 'mercator', raw: geoMercatorRaw, rotate: [-MERCATOR_MERIDIAN, 0], horizon: undefined }
+  const rotate: [number, number] = [-mix(MERCATOR_MERIDIAN, chartLon(camera.lon), blend), -mix(0, camera.lat, blend)]
+  return {
+    key: `${blend}|${rotate[0]}|${rotate[1]}`,
+    raw: blend >= 1 ? geoOrthographicRaw : morphRaw(blend),
+    rotate,
+    horizon: mix(179.9, 90, blend),
+  }
+}
+
+function build(shape: Shape, precision: number): GeoProjection {
+  const projection = geoProjection(shape.raw).scale(1).translate([0, 0]).rotate(shape.rotate).precision(precision)
+  return shape.horizon === undefined ? projection : projection.clipAngle(shape.horizon)
+}
+
+/**
+ * A view's projection at a scale of one and no offset, with the key of its outline. Land projected through it can
+ * be kept and drawn again at any size and place while the key is the same: for all of Mercator, and for the globe
+ * until its centre moves.
+ */
+export function unitProjection(view: ChartView): { key: string; projection: GeoProjection } {
+  const shape = shapeOf(view)
+  return { key: shape.key, projection: build(shape, 0) }
+}
+
+/** How a view's unit projection is sized and placed on the canvas: pixel = unit × k + (x, y). */
+export function placement(view: ChartView): { k: number; x: number; y: number } {
+  const { camera, size, blend } = view
+  // Mercator's scale along the equator is the centre's true scale shrunk by the cosine of its latitude.
+  const k = (camera.scale / RADIANS) * mix(Math.cos(camera.lat * RADIANS), 1, clamp(blend, 0, 1))
+  const centre = build(shapeOf(view), 0)([chartLon(camera.lon), camera.lat]) ?? [0, 0]
+  return { k, x: size.width / 2 - k * centre[0], y: size.height / 2 - k * centre[1] }
+}
+
+/** A view's projection onto the canvas, for drawing lines, which it bends along great circles as it goes. */
+export function screenProjection(view: ChartView): GeoProjection {
+  const { k, x, y } = placement(view)
+  return build(shapeOf(view), 0.5).scale(k).translate([x, y])
+}
+
+/** Where a position is on the canvas, or undefined when it is over the globe's horizon. */
+export function project(view: ChartView, position: Position): { x: number; y: number } | undefined {
+  const shape = shapeOf(view)
+  if (shape.horizon !== undefined) {
+    const fromCentre = geoDistance([chartLon(position.lon), position.lat], [-shape.rotate[0], -shape.rotate[1]]) / RADIANS
+    if (fromCentre > shape.horizon) return undefined
+  }
+  const point = screenProjection(view)([chartLon(position.lon), position.lat])
+  return point ? { x: point[0], y: point[1] } : undefined
+}
+
+/** The position under a point on the canvas, or undefined off the globe or in the middle of a morph. */
+export function unproject(view: ChartView, x: number, y: number): Position | undefined {
+  if (view.blend > 0 && view.blend < 1) return undefined
+  if (view.blend >= 1 && Math.hypot(x - view.size.width / 2, y - view.size.height / 2) > placement(view).k) return undefined
+  const point = screenProjection(view).invert?.([x, y])
+  if (!point || !Number.isFinite(point[0]) || !Number.isFinite(point[1])) return undefined
+  return { lat: point[1], lon: fromChartLon(((point[0] % 360) + 360) % 360) }
+}
+
+/** The radius of the globe on the canvas, in pixels. */
+export function globeRadius(view: ChartView): number {
+  return view.camera.scale / RADIANS
+}
+
+/** How far from the centre of the view the canvas reaches on the globe, in degrees of arc: 90 when it shows it all. */
+export function visibleArc(view: ChartView): number {
+  const reach = Math.hypot(view.size.width, view.size.height) / 2 / globeRadius(view)
+  return reach >= 1 ? 90 : Math.asin(reach) / RADIANS
+}
+
+/** The scale, in pixels to a degree of longitude, at which the whole chart just fits the canvas in Mercator. */
+function fitScale(size: Size): number {
+  return Math.min(size.width / CHART_WIDTH, size.height / CHART_HEIGHT)
+}
+
+/** Keeps a camera within its zoom limits and over the chart, by the rules of the projection it is in. */
+export function clampCamera(camera: Camera, size: Size, globe: boolean): Camera {
+  if (globe) {
+    return {
+      lat: clamp(camera.lat, CHART_SOUTH, CHART_NORTH),
+      lon: fromChartLon(clamp(chartLon(camera.lon), CHART_WEST, CHART_EAST)),
+      scale: clamp(camera.scale, SMALLEST_GLOBE * Math.min(size.width, size.height) * RADIANS, MAX_SCALE),
+    }
+  }
+  // In Mercator the chart never shows less of itself than the canvas can hold.
+  const perLon = clamp(camera.scale * Math.cos(camera.lat * RADIANS), fitScale(size), MAX_SCALE)
+  const halfWidth = Math.min(CHART_WIDTH / 2, size.width / perLon / 2)
+  const halfHeight = Math.min(CHART_HEIGHT / 2, size.height / perLon / 2)
+  const lat = latFromChartY(clamp(chartY(camera.lat), CHART_TOP + halfHeight, CHART_BOTTOM - halfHeight))
+  return {
+    lat,
+    lon: fromChartLon(clamp(chartLon(camera.lon), CHART_WEST + halfWidth, CHART_EAST - halfWidth)),
+    scale: perLon / Math.cos(lat * RADIANS),
+  }
+}
+
+/** The camera the chart opens with: the whole theatre in Mercator. */
+export function initialCamera(size: Size): Camera {
+  const lat = latFromChartY((CHART_TOP + CHART_BOTTOM) / 2)
+  return clampCamera({ lat, lon: fromChartLon(MERCATOR_MERIDIAN), scale: fitScale(size) / Math.cos(lat * RADIANS) }, size, false)
+}
+
+/** A camera after the chart is dragged by a number of pixels. */
+export function panBy(camera: Camera, size: Size, globe: boolean, dx: number, dy: number): Camera {
+  const cosLat = Math.cos(camera.lat * RADIANS)
+  if (globe) {
+    return clampCamera({
+      lat: camera.lat + dy / camera.scale,
+      lon: fromChartLon(chartLon(camera.lon) - dx / (camera.scale * Math.max(0.2, cosLat))),
+      scale: camera.scale,
+    }, size, true)
+  }
+  // Mercator keeps its scale along the equator as it slides, so the true scale at the centre changes with latitude.
+  const perLon = camera.scale * cosLat
+  const lat = latFromChartY(chartY(camera.lat) - dy / perLon)
+  return clampCamera({
+    lat,
+    lon: fromChartLon(chartLon(camera.lon) - dx / perLon),
+    scale: perLon / Math.cos(lat * RADIANS),
+  }, size, false)
+}
+
+/** A camera zoomed by a factor about a point on the canvas, which stays under the pointer where it can. */
+export function zoomAbout(camera: Camera, size: Size, globe: boolean, x: number, y: number, factor: number): Camera {
+  const blend = globe ? 1 : 0
+  const held = unproject({ camera, size, blend }, x, y)
+  let zoomed = clampCamera({ ...camera, scale: camera.scale * factor }, size, globe)
+  if (!held) return zoomed
+  // Sliding the held position back under the pointer is exact in Mercator; the globe takes a second pass.
+  for (let pass = 0; pass < 2; pass++) {
+    const now = project({ camera: zoomed, size, blend }, held)
+    if (!now) break
+    zoomed = panBy(zoomed, size, globe, x - now.x, y - now.y)
+  }
+  return zoomed
+}
