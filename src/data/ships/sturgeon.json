@@ -1,0 +1,13 @@
+{
+  "name": "Sturgeon",
+  "class": "salmon",
+  "navy": "unitedStates",
+  "commissioned": "1938-06-25",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Sturgeon (SS-187)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

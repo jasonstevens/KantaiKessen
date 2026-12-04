@@ -1,0 +1,13 @@
+{
+  "name": "Barnegat",
+  "class": "barnegat",
+  "navy": "unitedStates",
+  "commissioned": "1941-07-03",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold 1962 *Served as Greek commercial cruise ship Kentavros *Scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"USS Barnegat (AVP-10)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

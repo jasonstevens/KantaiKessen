@@ -1,0 +1,13 @@
+{
+  "name": "Mackinac",
+  "class": "barnegat",
+  "navy": "unitedStates",
+  "commissioned": "1942-01-24",
+  "fate": {
+    "kind": "survived",
+    "how": "Loaned to United States Coast Guard"
+  },
+  "sources": [
+    "Wikipedia, \"USS Mackinac (AVP-13)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Slater",
+  "class": "cannon",
+  "navy": "unitedStates",
+  "commissioned": "1944-05-01",
+  "joins": {
+    "date": "1944-10-20",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to Greece"
+  },
+  "sources": [
+    "Wikipedia, \"USS Slater (DE-766)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

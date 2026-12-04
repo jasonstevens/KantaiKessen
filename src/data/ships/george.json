@@ -1,0 +1,18 @@
+{
+  "name": "George",
+  "class": "buckley",
+  "navy": "unitedStates",
+  "commissioned": "1943-11-20",
+  "joins": {
+    "date": "1944-01-11",
+    "base": "noumea",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrapping"
+  },
+  "sources": [
+    "Wikipedia, \"USS George (DE-697)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

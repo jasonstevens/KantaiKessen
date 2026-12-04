@@ -1,0 +1,13 @@
+{
+  "name": "Porpoise",
+  "class": "porpoise",
+  "navy": "unitedStates",
+  "commissioned": "1935-08-15",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Porpoise (SS-172)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

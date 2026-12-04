@@ -1,0 +1,18 @@
+{
+  "name": "Casco",
+  "class": "barnegat",
+  "navy": "unitedStates",
+  "commissioned": "1941-12-27",
+  "joins": {
+    "date": "1942-09-12",
+    "base": "dutch-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Loaned to U.S"
+  },
+  "sources": [
+    "Wikipedia, \"USS Casco (AVP-12)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

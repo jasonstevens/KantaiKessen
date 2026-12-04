@@ -1,0 +1,20 @@
+{
+  "name": "No.47",
+  "class": "type-c-escort",
+  "navy": "japan",
+  "commissioned": "1944-11-02",
+  "joins": {
+    "date": "1944-11-02",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-08-14",
+    "how": "Sunk by submarine USS Torsk"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese escort ship No.47\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+}

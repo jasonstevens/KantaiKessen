@@ -14,6 +14,13 @@
         "achilles"
       ],
       "notes": "At Suva; she sailed on the 8th (local) for Port Moresby and the convoys to New Caledonia."
+    },
+    {
+      "base": "auckland",
+      "ships": [
+        "monowai"
+      ],
+      "notes": "Placed by rule (b4): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
     }
   ],
   "laidUp": [],

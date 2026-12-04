@@ -1,0 +1,17 @@
+{
+  "name": "J. Douglas Blackwood",
+  "class": "buckley",
+  "navy": "unitedStates",
+  "commissioned": "1943-12-15",
+  "joins": {
+    "date": "1944-02-14",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS J. Douglas Blackwood (DE-219)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

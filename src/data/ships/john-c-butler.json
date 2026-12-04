@@ -1,0 +1,17 @@
+{
+  "name": "John C. Butler",
+  "class": "john-c-butler",
+  "navy": "unitedStates",
+  "commissioned": "1944-03-31",
+  "joins": {
+    "date": "1944-06-05",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS John C. Butler (DE-339)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

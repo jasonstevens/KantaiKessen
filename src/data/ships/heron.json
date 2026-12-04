@@ -1,0 +1,13 @@
+{
+  "name": "Heron",
+  "class": "lapwing",
+  "navy": "unitedStates",
+  "commissioned": "1918-10-30",
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to the State Department in July 1947 for disposal"
+  },
+  "sources": [
+    "Wikipedia, \"USS Heron (AM-10)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

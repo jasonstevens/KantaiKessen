@@ -1,0 +1,14 @@
+{
+  "name": "Grayback",
+  "class": "tambor",
+  "navy": "unitedStates",
+  "commissioned": "1941-06-30",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-02-27",
+    "how": "Sunk by aircraft operating from the Japanese aircraft carrier Zuikaku south of Okinawa{{Cite book"
+  },
+  "sources": [
+    "Wikipedia, \"USS Grayback (SS-208)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Supreme",
+  "class": "s-class-submarine-1931",
+  "navy": "britain",
+  "commissioned": "1944-05-20",
+  "joins": {
+    "date": "1944-09-17",
+    "base": "trincomalee",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Broken up July"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Supreme (P252)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: four months after she commissioned, her article giving no day. UNSURE."
+}

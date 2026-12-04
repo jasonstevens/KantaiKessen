@@ -1,0 +1,19 @@
+{
+  "name": "Taurus",
+  "class": "t-class-submarine",
+  "navy": "britain",
+  "commissioned": "1942-11-03",
+  "joins": {
+    "date": "1943-03-03",
+    "base": "trincomalee",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to the Royal Netherlands Navy"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Taurus (P399)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: four months after she commissioned, her article giving no day. UNSURE."
+}

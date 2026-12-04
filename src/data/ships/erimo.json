@@ -1,0 +1,14 @@
+{
+  "name": "Erimo",
+  "class": "shiretoko",
+  "navy": "japan",
+  "commissioned": "1920-12-16",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-03-04",
+    "how": "Torpedoed by USS S-39 in the Java Sea"
+  },
+  "sources": [
+    "Entered from memory of her record (the tabular records of movement and DANFS), with no source open: UNSURE, her dates most of all."
+  ]
+}

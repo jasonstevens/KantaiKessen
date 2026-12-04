@@ -1,0 +1,17 @@
+{
+  "name": "Blenny",
+  "class": "balao",
+  "navy": "unitedStates",
+  "commissioned": "1944-06-27",
+  "joins": {
+    "date": "1944-09-19",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Blenny (SS-324)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Statesman",
+  "class": "s-class-submarine-1931",
+  "navy": "britain",
+  "commissioned": "1943-12-13",
+  "joins": {
+    "date": "1944-04-11",
+    "base": "trincomalee",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Statesman (P246)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: four months after she commissioned, her article giving no day. UNSURE."
+}

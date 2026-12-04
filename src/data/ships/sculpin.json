@@ -1,0 +1,14 @@
+{
+  "name": "Sculpin",
+  "class": "sargo",
+  "navy": "unitedStates",
+  "commissioned": "1939-01-16",
+  "fate": {
+    "kind": "scuttled",
+    "date": "1943-11-19",
+    "how": "Scuttled off Truk Lagoon after being damaged by Japanese destroyers"
+  },
+  "sources": [
+    "Wikipedia, \"USS Sculpin (SS-191)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

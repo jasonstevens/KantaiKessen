@@ -1,0 +1,17 @@
+{
+  "name": "Richard S. Bull",
+  "class": "john-c-butler",
+  "navy": "unitedStates",
+  "commissioned": "1944-02-26",
+  "joins": {
+    "date": "1944-05-06",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Richard S. Bull (DE-402)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

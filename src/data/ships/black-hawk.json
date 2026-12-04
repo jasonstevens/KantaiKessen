@@ -1,0 +1,18 @@
+{
+  "name": "Black Hawk",
+  "class": "black-hawk",
+  "navy": "unitedStates",
+  "commissioned": "1918-05-15",
+  "joins": {
+    "date": "1942-06-15",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to Maritime Commission Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Black Hawk (AD-9)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

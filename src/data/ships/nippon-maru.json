@@ -1,0 +1,14 @@
+{
+  "name": "Nippon Maru",
+  "class": "kawasaki-tanker",
+  "navy": "japan",
+  "commissioned": "1941-09-01",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-01-14",
+    "how": "Torpedoed by USS Scamp"
+  },
+  "sources": [
+    "Entered from memory of her record (the tabular records of movement and DANFS), with no source open: UNSURE, her dates most of all."
+  ]
+}

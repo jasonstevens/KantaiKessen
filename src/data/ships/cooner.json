@@ -1,0 +1,18 @@
+{
+  "name": "Cooner",
+  "class": "cannon",
+  "navy": "unitedStates",
+  "commissioned": "1943-08-21",
+  "joins": {
+    "date": "1945-06-28",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Cooner (DE-172)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

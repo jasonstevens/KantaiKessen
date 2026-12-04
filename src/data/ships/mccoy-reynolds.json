@@ -1,0 +1,18 @@
+{
+  "name": "McCoy Reynolds",
+  "class": "john-c-butler",
+  "navy": "unitedStates",
+  "commissioned": "1944-05-02",
+  "joins": {
+    "date": "1944-07-11",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Loaned to Portugal"
+  },
+  "sources": [
+    "Wikipedia, \"USS McCoy Reynolds (DE-440)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

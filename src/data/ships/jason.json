@@ -1,0 +1,18 @@
+{
+  "name": "Jason",
+  "class": "vulcan",
+  "navy": "unitedStates",
+  "commissioned": "1944-06-19",
+  "joins": {
+    "date": "1944-10-17",
+    "base": "pearl-harbor",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Entered from memory of her record (the tabular records of movement and DANFS), with no source open: UNSURE, her dates most of all."
+  ],
+  "notes": "The day she joined the theatre is an estimate: four months after she commissioned, her article giving no day. UNSURE."
+}

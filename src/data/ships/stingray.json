@@ -1,0 +1,13 @@
+{
+  "name": "Stingray",
+  "class": "salmon",
+  "navy": "unitedStates",
+  "commissioned": "1938-03-15",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Stingray (SS-186)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

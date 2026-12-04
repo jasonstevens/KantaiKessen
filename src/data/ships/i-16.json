@@ -1,0 +1,14 @@
+{
+  "name": "I-16",
+  "class": "type-c",
+  "navy": "japan",
+  "commissioned": "1940-03-30",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-05-19",
+    "how": "Sunk in the Solomon Islands"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine I-16\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

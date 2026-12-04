@@ -1,0 +1,19 @@
+{
+  "name": "Darter",
+  "class": "gato",
+  "navy": "unitedStates",
+  "commissioned": "1943-09-07",
+  "joins": {
+    "date": "1943-10-31",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "scuttled",
+    "date": "1944-10-24",
+    "how": "Grounded in the Palawan Passage and scuttled"
+  },
+  "sources": [
+    "Wikipedia, \"USS Darter (SS-227)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

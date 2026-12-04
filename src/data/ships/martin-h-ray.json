@@ -1,0 +1,18 @@
+{
+  "name": "Martin H. Ray",
+  "class": "edsall",
+  "navy": "unitedStates",
+  "commissioned": "1944-02-28",
+  "joins": {
+    "date": "1945-08-02",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrapping"
+  },
+  "sources": [
+    "Wikipedia, \"USS Martin H. Ray (DE-338)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

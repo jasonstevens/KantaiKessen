@@ -1,0 +1,13 @@
+{
+  "name": "Patoka",
+  "class": "patoka",
+  "navy": "unitedStates",
+  "commissioned": "1919-10-13",
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"USS Patoka (AO-9)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

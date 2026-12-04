@@ -1,0 +1,13 @@
+{
+  "name": "Albemarle",
+  "class": "curtiss",
+  "navy": "unitedStates",
+  "commissioned": "1940-12-20",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrapping"
+  },
+  "sources": [
+    "Wikipedia, \"USS Albemarle (AV-5)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

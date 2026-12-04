@@ -1,0 +1,14 @@
+{
+  "name": "Ishigaki",
+  "class": "shimushu",
+  "navy": "japan",
+  "commissioned": "1941-02-15",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-05-31",
+    "how": "Torpedoed and sunk"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese escort ship Ishigaki\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

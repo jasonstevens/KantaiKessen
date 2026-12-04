@@ -1,0 +1,19 @@
+{
+  "name": "Tsushima",
+  "class": "etorofu",
+  "navy": "japan",
+  "commissioned": "1943-07-28",
+  "joins": {
+    "date": "1943-07-28",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Ceded to Republic of China"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese escort ship Tsushima\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+}

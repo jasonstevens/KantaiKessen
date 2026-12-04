@@ -1,0 +1,20 @@
+{
+  "name": "I-39",
+  "class": "type-b",
+  "navy": "japan",
+  "commissioned": "1943-04-22",
+  "joins": {
+    "date": "1943-04-22",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-11-25",
+    "how": "Missing after * Probably sunk"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine I-39\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+}

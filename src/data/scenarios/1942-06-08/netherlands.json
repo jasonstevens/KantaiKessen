@@ -7,6 +7,17 @@
         "sumatra"
       ],
       "notes": "Arrived at Bombay on 20 April 1942 from Colombo for repairs and was listed at Indian ports at the end of May; no day she was fit for sea is recorded, so she is shown in port rather than laid up. She left for Britain later in the year."
+    },
+    {
+      "base": "fremantle",
+      "ships": [
+        "k-xiv",
+        "k-xv",
+        "k-xvii",
+        "k-xii",
+        "o-19"
+      ],
+      "notes": "Placed by rule (b2): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
     }
   ],
   "laidUp": [
@@ -25,6 +36,22 @@
     {
       "ship": "isaac-sweers",
       "where": "Mediterranean Fleet"
+    },
+    {
+      "ship": "k-xi",
+      "where": "European waters",
+      "arrives": {
+        "date": "1945-02-20",
+        "base": "fremantle"
+      }
+    },
+    {
+      "ship": "o-24",
+      "where": "European waters",
+      "arrives": {
+        "date": "1942-07-15",
+        "base": "colombo"
+      }
     }
   ],
   "sources": [

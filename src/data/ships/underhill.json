@@ -1,0 +1,19 @@
+{
+  "name": "Underhill",
+  "class": "buckley",
+  "navy": "unitedStates",
+  "commissioned": "1943-11-15",
+  "joins": {
+    "date": "1945-02-08",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-07-24",
+    "how": "Sunk by Japanese Kaiten manned torpedo *"
+  },
+  "sources": [
+    "Wikipedia, \"USS Underhill (DE-682)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

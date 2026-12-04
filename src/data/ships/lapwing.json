@@ -1,0 +1,13 @@
+{
+  "name": "Lapwing",
+  "class": "lapwing",
+  "navy": "unitedStates",
+  "commissioned": "1918-06-12",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold by WSA"
+  },
+  "sources": [
+    "Wikipedia, \"USS Lapwing (AM-1)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

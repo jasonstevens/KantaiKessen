@@ -1,0 +1,13 @@
+{
+  "name": "Trinity",
+  "class": "patoka",
+  "navy": "unitedStates",
+  "commissioned": "1920-09-04",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold into commercial service"
+  },
+  "sources": [
+    "Wikipedia, \"USS Trinity (AO-13)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

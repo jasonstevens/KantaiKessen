@@ -1,0 +1,13 @@
+{
+  "name": "Ro-25",
+  "class": "kaichu",
+  "navy": "japan",
+  "commissioned": "1921-10-25",
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped 1936"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine Ro-25\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Miyake",
+  "class": "mikura",
+  "navy": "japan",
+  "commissioned": "1943-11-30",
+  "joins": {
+    "date": "1943-11-30",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese escort ship Miyake\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+}

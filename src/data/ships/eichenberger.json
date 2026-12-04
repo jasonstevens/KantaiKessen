@@ -1,0 +1,18 @@
+{
+  "name": "Eichenberger",
+  "class": "buckley",
+  "navy": "unitedStates",
+  "commissioned": "1943-11-17",
+  "joins": {
+    "date": "1944-01-26",
+    "base": "noumea",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Eichenberger (DE-202)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Grouper",
+  "class": "gato",
+  "navy": "unitedStates",
+  "commissioned": "1942-02-12",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap{{cite book"
+  },
+  "sources": [
+    "Wikipedia, \"USS Grouper (SS-214)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

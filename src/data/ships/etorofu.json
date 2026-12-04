@@ -1,0 +1,19 @@
+{
+  "name": "Etorofu",
+  "class": "etorofu",
+  "navy": "japan",
+  "commissioned": "1943-05-15",
+  "joins": {
+    "date": "1943-05-15",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Broken up"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese escort ship Etorofu\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+}

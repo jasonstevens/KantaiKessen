@@ -1,0 +1,13 @@
+{
+  "name": "O 20",
+  "class": "o-19",
+  "navy": "netherlands",
+  "commissioned": "1939-08-28",
+  "fate": {
+    "kind": "sunk",
+    "date": "1941-12-19"
+  },
+  "sources": [
+    "Wikipedia, \"HNLMS O 20\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

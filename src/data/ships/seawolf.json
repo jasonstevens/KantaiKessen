@@ -1,0 +1,14 @@
+{
+  "name": "Seawolf",
+  "class": "sargo",
+  "navy": "unitedStates",
+  "commissioned": "1939-12-01",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-10-03",
+    "how": "Probably sunk by friendly fire from USS Richard M"
+  },
+  "sources": [
+    "Wikipedia, \"USS Seawolf (SS-197)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Holton",
+  "class": "buckley",
+  "navy": "unitedStates",
+  "commissioned": "1944-05-01",
+  "joins": {
+    "date": "1945-02-05",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Holton (DE-703)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

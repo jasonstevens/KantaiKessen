@@ -1,0 +1,12 @@
+{
+  "name": "Ro-12",
+  "class": "kaichu",
+  "navy": "japan",
+  "commissioned": "1919-09-18",
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine Ro-12\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Parks",
+  "class": "cannon",
+  "navy": "unitedStates",
+  "commissioned": "1943-06-23",
+  "joins": {
+    "date": "1944-01-15",
+    "base": "pearl-harbor",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrapping"
+  },
+  "sources": [
+    "Wikipedia, \"USS Parks (DE-165)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Piedmont",
+  "class": "dixie",
+  "navy": "unitedStates",
+  "commissioned": "1944-01-05",
+  "joins": {
+    "date": "1944-03-06",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Leased to Turkish Navy *Transferred to the Turkish Navy *Deleted from Turkish Navy's register in 1994"
+  },
+  "sources": [
+    "Wikipedia, \"USS Piedmont (AD-17)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

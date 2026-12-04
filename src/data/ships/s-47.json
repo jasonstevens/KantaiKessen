@@ -1,0 +1,13 @@
+{
+  "name": "S-47",
+  "class": "s-class-submarine",
+  "navy": "unitedStates",
+  "commissioned": "1925-09-16",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrapping May"
+  },
+  "sources": [
+    "Wikipedia, \"USS S-47 (SS-158)\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

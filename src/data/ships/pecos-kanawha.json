@@ -1,0 +1,14 @@
+{
+  "name": "Pecos",
+  "class": "kanawha",
+  "navy": "unitedStates",
+  "commissioned": "1921-08-25",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-03-01",
+    "how": "Sunk by carrier aircraft south of Java"
+  },
+  "sources": [
+    "Entered from memory of her record (the tabular records of movement and DANFS), with no source open: UNSURE, her dates most of all."
+  ]
+}

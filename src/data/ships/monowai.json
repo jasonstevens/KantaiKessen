@@ -1,0 +1,12 @@
+{
+  "name": "Monowai",
+  "class": "monowai",
+  "navy": "newZealand",
+  "commissioned": "1925-02-26",
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"HMNZS Monowai (F59)\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

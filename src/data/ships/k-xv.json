@@ -1,0 +1,13 @@
+{
+  "name": "K XV",
+  "class": "k-xiv",
+  "navy": "netherlands",
+  "commissioned": "1933-12-30",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap, December"
+  },
+  "sources": [
+    "Wikipedia, \"HNLMS K XV\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Corvina",
+  "class": "gato",
+  "navy": "unitedStates",
+  "commissioned": "1943-08-06",
+  "joins": {
+    "date": "1943-09-18",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-11-16",
+    "how": "Sunk south of Truk Lagoon{{cite book"
+  },
+  "sources": [
+    "Wikipedia, \"USS Corvina (SS-226)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

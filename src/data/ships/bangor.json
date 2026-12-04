@@ -1,0 +1,18 @@
+{
+  "name": "Bangor",
+  "class": "tacoma",
+  "navy": "unitedStates",
+  "commissioned": "1944-11-22",
+  "joins": {
+    "date": "1945-06-21",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to US Coast Guard"
+  },
+  "sources": [
+    "Wikipedia, \"USS Bangor (PF-16)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

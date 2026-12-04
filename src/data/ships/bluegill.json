@@ -1,0 +1,18 @@
+{
+  "name": "Bluegill",
+  "class": "gato",
+  "navy": "unitedStates",
+  "commissioned": "1943-11-11",
+  "joins": {
+    "date": "1943-11-15",
+    "base": "pearl-harbor",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Bluegill (SSK-242)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+}

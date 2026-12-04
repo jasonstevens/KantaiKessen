@@ -1,0 +1,18 @@
+{
+  "name": "Sierra",
+  "class": "dixie",
+  "navy": "unitedStates",
+  "commissioned": "1944-03-20",
+  "joins": {
+    "date": "1944-05-18",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Sierra (AD-18)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

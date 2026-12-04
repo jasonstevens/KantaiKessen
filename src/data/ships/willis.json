@@ -1,0 +1,18 @@
+{
+  "name": "Willis",
+  "class": "edsall",
+  "navy": "unitedStates",
+  "commissioned": "1943-12-10",
+  "joins": {
+    "date": "1945-01-10",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold and scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"USS Willis (DE-395)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

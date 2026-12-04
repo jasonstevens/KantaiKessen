@@ -1,0 +1,19 @@
+{
+  "name": "Ro-48",
+  "class": "kaichu",
+  "navy": "japan",
+  "commissioned": "1944-03-31",
+  "joins": {
+    "date": "1944-03-31",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-07-19"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine Ro-48\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+}

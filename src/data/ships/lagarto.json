@@ -1,0 +1,19 @@
+{
+  "name": "Lagarto",
+  "class": "balao",
+  "navy": "unitedStates",
+  "commissioned": "1944-10-14",
+  "joins": {
+    "date": "1944-12-09",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-05-04",
+    "how": "Sunk by Japanese minelayer Hatsutaka in the Gulf of Siam"
+  },
+  "sources": [
+    "Wikipedia, \"USS Lagarto (SS-371)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

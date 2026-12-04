@@ -1,0 +1,14 @@
+{
+  "name": "Asahi",
+  "class": "asahi",
+  "navy": "japan",
+  "commissioned": "1900-04-28",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-05-26",
+    "how": "Torpedoed and sunk, 25/"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese battleship Asahi\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

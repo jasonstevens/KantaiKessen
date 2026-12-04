@@ -1,0 +1,13 @@
+{
+  "name": "I-8",
+  "class": "junsen",
+  "navy": "japan",
+  "commissioned": "1938-12-05",
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-03-31"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine I-8\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

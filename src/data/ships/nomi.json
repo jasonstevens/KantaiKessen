@@ -1,0 +1,19 @@
+{
+  "name": "Nōmi",
+  "class": "mikura",
+  "navy": "japan",
+  "commissioned": "1944-01-28",
+  "joins": {
+    "date": "1944-01-28",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-04-14"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese escort ship Nōmi\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+}

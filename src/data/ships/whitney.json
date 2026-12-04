@@ -1,0 +1,13 @@
+{
+  "name": "Whitney",
+  "class": "dobbin",
+  "navy": "unitedStates",
+  "commissioned": "1924-09-02",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Whitney (AD-4)\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Tudor",
+  "class": "t-class-submarine",
+  "navy": "britain",
+  "commissioned": "1944-01-16",
+  "joins": {
+    "date": "1944-05-15",
+    "base": "trincomalee",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped September"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Tudor (P326)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: four months after she commissioned, her article giving no day. UNSURE."
+}

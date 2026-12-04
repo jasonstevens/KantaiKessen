@@ -1,0 +1,18 @@
+{
+  "name": "Santee",
+  "class": "cimarron",
+  "navy": "unitedStates",
+  "commissioned": "1940-10-30",
+  "joins": {
+    "date": "1942-09-19",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold to US Navy"
+  },
+  "sources": [
+    "Wikipedia, \"USS Santee (AO-29)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

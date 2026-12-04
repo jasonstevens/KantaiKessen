@@ -1,0 +1,18 @@
+{
+  "name": "Gardiners Bay",
+  "class": "barnegat",
+  "navy": "unitedStates",
+  "commissioned": "1945-02-11",
+  "joins": {
+    "date": "1945-03-01",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to Norway"
+  },
+  "sources": [
+    "Wikipedia, \"USS Gardiners Bay (AVP-39)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

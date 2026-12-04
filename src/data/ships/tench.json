@@ -1,0 +1,19 @@
+{
+  "name": "Tench",
+  "class": "tench",
+  "navy": "unitedStates",
+  "commissioned": "1944-10-06",
+  "joins": {
+    "date": "1945-01-15",
+    "base": "pearl-harbor",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold to Peru for spare parts"
+  },
+  "sources": [
+    "Wikipedia, \"USS Tench (SS-417)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+}

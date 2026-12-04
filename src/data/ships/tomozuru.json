@@ -1,0 +1,13 @@
+{
+  "name": "Tomozuru",
+  "class": "chidori",
+  "navy": "japan",
+  "commissioned": "1934-02-24",
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-03-24"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese torpedo boat Tomozuru\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

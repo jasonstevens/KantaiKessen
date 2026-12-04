@@ -1,0 +1,14 @@
+{
+  "name": "Hokoku Maru",
+  "class": "hokoku-maru",
+  "navy": "japan",
+  "commissioned": "1941-09-20",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-11-11",
+    "how": "Sunk in action with HMIS Bengal and the tanker Ondina"
+  },
+  "sources": [
+    "Entered from memory of her record (the tabular records of movement and DANFS), with no source open: UNSURE, her dates most of all."
+  ]
+}

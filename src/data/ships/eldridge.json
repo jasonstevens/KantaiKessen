@@ -1,0 +1,19 @@
+{
+  "name": "Eldridge",
+  "class": "cannon",
+  "navy": "unitedStates",
+  "commissioned": "1943-08-27",
+  "joins": {
+    "date": "1945-07-15",
+    "base": "pearl-harbor",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold to Greece"
+  },
+  "sources": [
+    "Wikipedia, \"USS Eldridge (DE-173)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+}

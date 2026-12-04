@@ -1,0 +1,13 @@
+{
+  "name": "I-22",
+  "class": "type-c",
+  "navy": "japan",
+  "commissioned": "1941-03-10",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-10-06"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine I-22 (1938)\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

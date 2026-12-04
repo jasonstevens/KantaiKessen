@@ -1,0 +1,14 @@
+{
+  "name": "Sata",
+  "class": "shiretoko",
+  "navy": "japan",
+  "commissioned": "1921-02-24",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-03-31",
+    "how": "Sunk by carrier aircraft at Palau"
+  },
+  "sources": [
+    "Entered from memory of her record (the tabular records of movement and DANFS), with no source open: UNSURE, her dates most of all."
+  ]
+}

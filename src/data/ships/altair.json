@@ -1,0 +1,13 @@
+{
+  "name": "Altair",
+  "class": "altair",
+  "navy": "unitedStates",
+  "commissioned": "1921-12-06",
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to U.S"
+  },
+  "sources": [
+    "Wikipedia, \"USS Altair (AD-11)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

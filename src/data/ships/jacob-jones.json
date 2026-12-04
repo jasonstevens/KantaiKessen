@@ -1,0 +1,18 @@
+{
+  "name": "Jacob Jones",
+  "class": "edsall",
+  "navy": "unitedStates",
+  "commissioned": "1943-04-29",
+  "joins": {
+    "date": "1945-07-19",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold, scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"USS Jacob Jones (DE-130)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

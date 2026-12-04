@@ -1,0 +1,14 @@
+{
+  "name": "Argonaut",
+  "class": "argonaut",
+  "navy": "unitedStates",
+  "commissioned": "1928-04-02",
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-01-10",
+    "how": "Sunk by Japanese destroyers off Rabaul"
+  },
+  "sources": [
+    "Wikipedia, \"USS Argonaut (SM-1)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

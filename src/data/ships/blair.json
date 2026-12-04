@@ -1,0 +1,19 @@
+{
+  "name": "Blair",
+  "class": "edsall",
+  "navy": "unitedStates",
+  "commissioned": "1943-09-13",
+  "joins": {
+    "date": "1945-07-15",
+    "base": "pearl-harbor",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Blair (DE-147)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+}

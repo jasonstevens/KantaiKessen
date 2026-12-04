@@ -1,0 +1,18 @@
+{
+  "name": "San Pablo",
+  "class": "barnegat",
+  "navy": "unitedStates",
+  "commissioned": "1943-03-15",
+  "joins": {
+    "date": "1943-10-09",
+    "base": "noumea",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Loaned to private research center 1969 *Sold"
+  },
+  "sources": [
+    "Wikipedia, \"USS San Pablo (AVP-30)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

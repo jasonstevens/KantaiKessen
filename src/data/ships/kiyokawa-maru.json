@@ -1,0 +1,13 @@
+{
+  "name": "Kiyokawa Maru",
+  "class": "kamikawa-maru",
+  "navy": "japan",
+  "commissioned": "1941-10-05",
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese seaplane tender Kiyokawa Maru\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

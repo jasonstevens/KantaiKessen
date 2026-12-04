@@ -1,0 +1,14 @@
+{
+  "name": "I-5",
+  "class": "junsen",
+  "navy": "japan",
+  "commissioned": "1932-07-31",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-07-19",
+    "how": "Believed sunk"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine I-5\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

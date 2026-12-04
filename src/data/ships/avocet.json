@@ -1,0 +1,13 @@
+{
+  "name": "Avocet",
+  "class": "lapwing",
+  "navy": "unitedStates",
+  "commissioned": "1918-09-17",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold to the Construction and Power Machine Co., Brooklyn, N.Y. for use as a hulk"
+  },
+  "sources": [
+    "Wikipedia, \"USS Avocet (AM-19)\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

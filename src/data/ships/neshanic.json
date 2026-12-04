@@ -1,0 +1,18 @@
+{
+  "name": "Neshanic",
+  "class": "kennebec",
+  "navy": "unitedStates",
+  "commissioned": "1943-02-20",
+  "joins": {
+    "date": "1943-04-20",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold by the MARAD in 1946 became a tanker, and later a Great Lakes freighter"
+  },
+  "sources": [
+    "Wikipedia, \"USS Neshanic (AO-71)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

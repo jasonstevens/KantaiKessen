@@ -1,0 +1,18 @@
+{
+  "name": "Richard W. Suesens",
+  "class": "john-c-butler",
+  "navy": "unitedStates",
+  "commissioned": "1944-04-26",
+  "joins": {
+    "date": "1944-07-23",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Richard W. Suesens (DE-342)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

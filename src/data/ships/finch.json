@@ -1,0 +1,17 @@
+{
+  "name": "Finch",
+  "class": "edsall",
+  "navy": "unitedStates",
+  "commissioned": "1943-12-13",
+  "joins": {
+    "date": "1945-07-12",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Finch (DE-328)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

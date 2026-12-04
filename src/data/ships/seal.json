@@ -1,0 +1,13 @@
+{
+  "name": "Seal",
+  "class": "salmon",
+  "navy": "unitedStates",
+  "commissioned": "1938-04-30",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Seal (SS-183)\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

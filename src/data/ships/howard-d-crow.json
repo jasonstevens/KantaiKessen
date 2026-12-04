@@ -1,0 +1,18 @@
+{
+  "name": "Howard D. Crow",
+  "class": "edsall",
+  "navy": "unitedStates",
+  "commissioned": "1943-09-27",
+  "joins": {
+    "date": "1945-05-08",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrapping, October"
+  },
+  "sources": [
+    "Wikipedia, \"USS Howard D. Crow (DE-252)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

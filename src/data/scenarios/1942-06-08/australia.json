@@ -18,6 +18,22 @@
         "arunta"
       ],
       "notes": "Detached from Task Force 44 on 4 June for Sydney and a short docking; no day on which she was unable to sail is recorded, so she is shown in port."
+    },
+    {
+      "base": "sydney",
+      "ships": [
+        "kanimbla",
+        "manoora",
+        "westralia"
+      ],
+      "notes": "Placed by rule (b4): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
+    },
+    {
+      "base": "sydney",
+      "ships": [
+        "geelong"
+      ],
+      "notes": "Placed by rule (b2): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
     }
   ],
   "laidUp": [

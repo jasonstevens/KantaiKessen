@@ -1,0 +1,14 @@
+{
+  "name": "I-23",
+  "class": "type-b",
+  "navy": "japan",
+  "commissioned": "1941-09-27",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-02-24",
+    "how": "Missing after"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine I-23\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

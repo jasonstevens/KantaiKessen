@@ -1,0 +1,13 @@
+{
+  "name": "Shirataka",
+  "class": "shirataka",
+  "navy": "japan",
+  "commissioned": "1929-04-09",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-08-31"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese minelayer Shirataka\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

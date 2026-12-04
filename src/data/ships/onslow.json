@@ -1,0 +1,18 @@
+{
+  "name": "Onslow",
+  "class": "barnegat",
+  "navy": "unitedStates",
+  "commissioned": "1943-12-22",
+  "joins": {
+    "date": "1944-04-25",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold *Entered service as commercial ferry"
+  },
+  "sources": [
+    "Wikipedia, \"USS Onslow (AVP-48)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

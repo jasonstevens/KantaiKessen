@@ -1,0 +1,13 @@
+{
+  "name": "Ro-33",
+  "class": "kaichu",
+  "navy": "japan",
+  "commissioned": "1935-10-07",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-08-29"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine Ro-33\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

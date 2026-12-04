@@ -1,0 +1,18 @@
+{
+  "name": "Garfield Thomas",
+  "class": "cannon",
+  "navy": "unitedStates",
+  "commissioned": "1944-01-24",
+  "joins": {
+    "date": "1945-06-09",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to Greece"
+  },
+  "sources": [
+    "Wikipedia, \"USS Garfield Thomas (DE-193)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

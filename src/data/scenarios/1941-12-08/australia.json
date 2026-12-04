@@ -24,6 +24,15 @@
         "vampire"
       ],
       "notes": "Destroyers, at their flotilla's base or last known port."
+    },
+    {
+      "base": "sydney",
+      "ships": [
+        "kanimbla",
+        "manoora",
+        "westralia"
+      ],
+      "notes": "Placed by rule (b4): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
     }
   ],
   "laidUp": [

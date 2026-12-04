@@ -1,0 +1,18 @@
+{
+  "name": "Trutta",
+  "class": "tench",
+  "navy": "unitedStates",
+  "commissioned": "1944-11-16",
+  "joins": {
+    "date": "1945-02-25",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to Turkey"
+  },
+  "sources": [
+    "Wikipedia, \"USS Trutta (SS-421)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Chitose",
+  "class": "chitose",
+  "navy": "japan",
+  "commissioned": "1938-07-25",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-10-25"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese aircraft carrier Chitose\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

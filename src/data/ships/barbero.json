@@ -1,0 +1,17 @@
+{
+  "name": "Barbero",
+  "class": "balao",
+  "navy": "unitedStates",
+  "commissioned": "1944-04-29",
+  "joins": {
+    "date": "1944-08-09",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Barbero (SS-317)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

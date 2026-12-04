@@ -1,0 +1,18 @@
+{
+  "name": "Reynolds",
+  "class": "evarts",
+  "navy": "unitedStates",
+  "commissioned": "1943-11-01",
+  "joins": {
+    "date": "1944-01-13",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrapping"
+  },
+  "sources": [
+    "Wikipedia, \"USS Reynolds (DE-42)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

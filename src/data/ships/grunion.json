@@ -1,0 +1,14 @@
+{
+  "name": "Grunion",
+  "class": "gato",
+  "navy": "unitedStates",
+  "commissioned": "1942-04-11",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-07-30",
+    "how": "Sunk off of Kiska around, presumably due to accident caused/related to circular run of own torpedo"
+  },
+  "sources": [
+    "Wikipedia, \"USS Grunion (SS-216)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Willoughby",
+  "class": "barnegat",
+  "navy": "unitedStates",
+  "commissioned": "1944-06-18",
+  "joins": {
+    "date": "1944-07-09",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to United States Coast Guard"
+  },
+  "sources": [
+    "Wikipedia, \"USS Willoughby (AGP-9)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Akashi",
+  "class": "akashi",
+  "navy": "japan",
+  "commissioned": "1939-07-31",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-03-30"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese repair ship Akashi\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

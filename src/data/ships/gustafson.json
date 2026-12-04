@@ -1,0 +1,18 @@
+{
+  "name": "Gustafson",
+  "class": "cannon",
+  "navy": "unitedStates",
+  "commissioned": "1943-11-01",
+  "joins": {
+    "date": "1945-07-24",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to the Netherlands"
+  },
+  "sources": [
+    "Wikipedia, \"USS Gustafson (DE-182)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

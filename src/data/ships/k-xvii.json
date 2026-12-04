@@ -1,0 +1,13 @@
+{
+  "name": "K XVII",
+  "class": "k-xiv",
+  "navy": "netherlands",
+  "commissioned": "1933-12-19",
+  "fate": {
+    "kind": "survived",
+    "how": "Struck a naval mine"
+  },
+  "sources": [
+    "Wikipedia, \"HNLMS K XVII\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

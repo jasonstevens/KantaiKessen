@@ -1,0 +1,18 @@
+{
+  "name": "Picuda",
+  "class": "balao",
+  "navy": "unitedStates",
+  "commissioned": "1943-10-16",
+  "joins": {
+    "date": "1944-01-01",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to Spain"
+  },
+  "sources": [
+    "Wikipedia, \"USS Picuda (SS-382)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

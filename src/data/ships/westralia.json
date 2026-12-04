@@ -1,0 +1,13 @@
+{
+  "name": "Westralia",
+  "class": "kanimbla",
+  "navy": "australia",
+  "commissioned": "1940-01-17",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"HMAS Westralia (F95)\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Akitsushima",
+  "class": "akitsushima",
+  "navy": "japan",
+  "commissioned": "1942-04-29",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-09-24"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese seaplane tender Akitsushima\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

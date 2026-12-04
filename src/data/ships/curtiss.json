@@ -1,0 +1,13 @@
+{
+  "name": "Curtiss",
+  "class": "curtiss",
+  "navy": "unitedStates",
+  "commissioned": "1940-11-15",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrapping, February"
+  },
+  "sources": [
+    "Wikipedia, \"USS Curtiss\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "S-35",
+  "class": "s-class-submarine",
+  "navy": "unitedStates",
+  "commissioned": "1922-08-17",
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS S-35 (SS-140)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

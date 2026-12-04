@@ -1,0 +1,12 @@
+{
+  "name": "I-121",
+  "class": "kiraisen",
+  "navy": "japan",
+  "commissioned": "1927-03-31",
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine I-121\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

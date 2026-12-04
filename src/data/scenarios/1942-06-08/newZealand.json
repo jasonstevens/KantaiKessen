@@ -22,6 +22,13 @@
         "leander"
       ],
       "notes": "Leander brought the ships of a convoy to Suva after 4 June and worked from there under the South Pacific command. Her place on the day isn't recorded: Suva is her last known port."
+    },
+    {
+      "base": "auckland",
+      "ships": [
+        "monowai"
+      ],
+      "notes": "Placed by rule (b4): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
     }
   ],
   "laidUp": [],

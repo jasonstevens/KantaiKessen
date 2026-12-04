@@ -1,0 +1,13 @@
+{
+  "name": "Teal",
+  "class": "lapwing",
+  "navy": "unitedStates",
+  "commissioned": "1918-08-20",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold"
+  },
+  "sources": [
+    "Wikipedia, \"USS Teal (AM-23)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

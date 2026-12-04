@@ -1,0 +1,18 @@
+{
+  "name": "Duxbury Bay",
+  "class": "barnegat",
+  "navy": "unitedStates",
+  "commissioned": "1944-12-31",
+  "joins": {
+    "date": "1945-03-12",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrapping July"
+  },
+  "sources": [
+    "Wikipedia, \"USS Duxbury Bay (AVP-38)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

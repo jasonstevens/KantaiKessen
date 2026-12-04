@@ -1,0 +1,19 @@
+{
+  "name": "K XI",
+  "class": "k-xi",
+  "navy": "netherlands",
+  "commissioned": "1925-03-24",
+  "joins": {
+    "date": "1945-02-20",
+    "base": "fremantle",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "scuttled",
+    "date": "1945-04-11",
+    "how": "Stripped and scuttled, 1945/46"
+  },
+  "sources": [
+    "Wikipedia, \"HNLMS K XI\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

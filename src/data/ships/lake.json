@@ -1,0 +1,18 @@
+{
+  "name": "Lake",
+  "class": "evarts",
+  "navy": "unitedStates",
+  "commissioned": "1944-02-05",
+  "joins": {
+    "date": "1944-02-15",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrapping"
+  },
+  "sources": [
+    "Wikipedia, \"USS Lake (DE-301)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

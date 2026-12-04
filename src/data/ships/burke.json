@@ -1,0 +1,18 @@
+{
+  "name": "Burke",
+  "class": "buckley",
+  "navy": "unitedStates",
+  "commissioned": "1943-07-20",
+  "joins": {
+    "date": "1945-01-25",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold to Colombia"
+  },
+  "sources": [
+    "Wikipedia, \"USS Burke (DE-215)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

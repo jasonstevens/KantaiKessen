@@ -45,6 +45,22 @@
         "evertsen"
       ],
       "notes": "Flagship of Rear-Admiral Doorman's squadron, which was patrolling the eastern approaches to the Java Sea in the first week of December. No position for her on the day was found: Surabaya is her base and last known port."
+    },
+    {
+      "base": "surabaya",
+      "ships": [
+        "o-16",
+        "k-xiv",
+        "k-xv",
+        "k-xvii",
+        "k-xviii",
+        "k-xii",
+        "k-xiii",
+        "k-x",
+        "o-19",
+        "o-20"
+      ],
+      "notes": "Placed by rule (b2): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
     }
   ],
   "laidUp": [
@@ -69,6 +85,22 @@
       "where": "Mediterranean Fleet",
       "arrives": {
         "date": "1942-02-08",
+        "base": "colombo"
+      }
+    },
+    {
+      "ship": "k-xi",
+      "where": "European waters",
+      "arrives": {
+        "date": "1945-02-20",
+        "base": "fremantle"
+      }
+    },
+    {
+      "ship": "o-24",
+      "where": "European waters",
+      "arrives": {
+        "date": "1942-07-15",
         "base": "colombo"
       }
     }

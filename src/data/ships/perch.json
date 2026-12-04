@@ -1,0 +1,14 @@
+{
+  "name": "Perch",
+  "class": "porpoise",
+  "navy": "unitedStates",
+  "commissioned": "1936-11-19",
+  "fate": {
+    "kind": "scuttled",
+    "date": "1942-03-03",
+    "how": "Scuttled in the Java Sea after being damaged by Japanese destroyers; wreck illegally scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"USS Perch (SS-176)\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

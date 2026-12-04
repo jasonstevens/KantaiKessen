@@ -1,0 +1,19 @@
+{
+  "name": "Bullhead",
+  "class": "balao",
+  "navy": "unitedStates",
+  "commissioned": "1944-12-04",
+  "joins": {
+    "date": "1945-07-02",
+    "base": "fremantle",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-08-06",
+    "how": "Sunk by Japanese aircraft in the Java Sea{{cite book"
+  },
+  "sources": [
+    "Wikipedia, \"USS Bullhead (SS-332)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

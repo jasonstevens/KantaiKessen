@@ -1,0 +1,13 @@
+{
+  "name": "Ro-30",
+  "class": "kaichu",
+  "navy": "japan",
+  "commissioned": "1924-04-29",
+  "fate": {
+    "kind": "survived",
+    "how": "Hulked *Scrapped ca"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine Ro-30\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

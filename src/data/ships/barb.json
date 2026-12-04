@@ -1,0 +1,19 @@
+{
+  "name": "Barb",
+  "class": "gato",
+  "navy": "unitedStates",
+  "commissioned": "1942-07-08",
+  "joins": {
+    "date": "1943-09-15",
+    "base": "pearl-harbor",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to Italy"
+  },
+  "sources": [
+    "Wikipedia, \"USS Barb (SS-220)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+}

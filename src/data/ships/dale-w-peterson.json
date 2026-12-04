@@ -1,0 +1,18 @@
+{
+  "name": "Dale W. Peterson",
+  "class": "edsall",
+  "navy": "unitedStates",
+  "commissioned": "1944-02-17",
+  "joins": {
+    "date": "1945-06-24",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrapping"
+  },
+  "sources": [
+    "Wikipedia, \"USS Dale W. Peterson (DE-337)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

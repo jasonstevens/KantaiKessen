@@ -1,0 +1,12 @@
+{
+  "name": "Ro-11",
+  "class": "kaichu",
+  "navy": "japan",
+  "commissioned": "1919-07-31",
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine Ro-11\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

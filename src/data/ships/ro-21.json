@@ -1,0 +1,14 @@
+{
+  "name": "Ro-21",
+  "class": "kaichu",
+  "navy": "japan",
+  "commissioned": "1922-02-01",
+  "fate": {
+    "kind": "scuttled",
+    "date": "1934-04-01",
+    "how": "Sold *Scuttled as artificial reef ca"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine Ro-21\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

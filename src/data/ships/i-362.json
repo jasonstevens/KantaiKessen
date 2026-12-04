@@ -1,0 +1,20 @@
+{
+  "name": "I-362",
+  "class": "type-d",
+  "navy": "japan",
+  "commissioned": "1944-05-23",
+  "joins": {
+    "date": "1944-05-23",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-01-14",
+    "how": "Sunk by USS Fleming"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine I-362\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+}

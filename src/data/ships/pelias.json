@@ -1,0 +1,13 @@
+{
+  "name": "Pelias",
+  "class": "griffin",
+  "navy": "unitedStates",
+  "commissioned": "1941-09-05",
+  "fate": {
+    "kind": "survived",
+    "how": "Disposed of, sold by Defense Reutilization and Marketing Service for scrapping"
+  },
+  "sources": [
+    "Wikipedia, \"USS Pelias\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

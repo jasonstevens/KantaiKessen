@@ -1,0 +1,13 @@
+{
+  "name": "I-15",
+  "class": "type-b",
+  "navy": "japan",
+  "commissioned": "1940-09-30",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-11-10"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine I-15\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

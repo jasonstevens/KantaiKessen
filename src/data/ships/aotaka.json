@@ -1,0 +1,14 @@
+{
+  "name": "Aotaka",
+  "class": "hatsutaka",
+  "navy": "japan",
+  "commissioned": "1940-12-20",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-09-26",
+    "how": "Torpedoed by USS Pargo"
+  },
+  "sources": [
+    "Entered from memory of her record (the tabular records of movement and DANFS), with no source open: UNSURE, her dates most of all."
+  ]
+}

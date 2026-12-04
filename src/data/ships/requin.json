@@ -1,0 +1,18 @@
+{
+  "name": "Requin",
+  "class": "tench",
+  "navy": "unitedStates",
+  "commissioned": "1945-04-28",
+  "joins": {
+    "date": "1945-07-13",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Museum ship *Tampa 1972-1986{{cite book"
+  },
+  "sources": [
+    "Wikipedia, \"USS Requin (SS-481)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

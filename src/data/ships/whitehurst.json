@@ -1,0 +1,17 @@
+{
+  "name": "Whitehurst",
+  "class": "buckley",
+  "navy": "unitedStates",
+  "commissioned": "1943-11-19",
+  "joins": {
+    "date": "1944-02-04",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Whitehurst (DE-634)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

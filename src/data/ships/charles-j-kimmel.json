@@ -1,0 +1,17 @@
+{
+  "name": "Charles J. Kimmel",
+  "class": "rudderow",
+  "navy": "unitedStates",
+  "commissioned": "1944-04-20",
+  "joins": {
+    "date": "1944-11-07",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Charles J. Kimmel (DE-584)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Dobbin",
+  "class": "dobbin",
+  "navy": "unitedStates",
+  "commissioned": "1924-07-23",
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to the United States Maritime Commission, for lay up in the National Defense Reserve Fleet,"
+  },
+  "sources": [
+    "Wikipedia, \"USS Dobbin\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

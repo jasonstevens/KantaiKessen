@@ -1,0 +1,18 @@
+{
+  "name": "Baron",
+  "class": "cannon",
+  "navy": "unitedStates",
+  "commissioned": "1943-07-05",
+  "joins": {
+    "date": "1943-09-08",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to Uruguay"
+  },
+  "sources": [
+    "Wikipedia, \"USS Baron (DE-166)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

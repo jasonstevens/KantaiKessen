@@ -1,0 +1,13 @@
+{
+  "name": "Kaskaskia",
+  "class": "cimarron",
+  "navy": "unitedStates",
+  "commissioned": "1940-10-29",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrapping September"
+  },
+  "sources": [
+    "Wikipedia, \"USS Kaskaskia (AO-27)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Capelin",
+  "class": "balao",
+  "navy": "unitedStates",
+  "commissioned": "1943-06-04",
+  "joins": {
+    "date": "1943-09-03",
+    "base": "brisbane",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-12-02",
+    "how": "Missing north of Sulawesi after{{cite book"
+  },
+  "sources": [
+    "Wikipedia, \"USS Capelin (SS-289)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

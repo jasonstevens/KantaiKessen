@@ -1,0 +1,12 @@
+{
+  "name": "Silversides",
+  "class": "gato",
+  "navy": "unitedStates",
+  "commissioned": "1941-12-15",
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Silversides (SS-236)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

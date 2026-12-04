@@ -1,0 +1,13 @@
+{
+  "name": "Platte",
+  "class": "cimarron",
+  "navy": "unitedStates",
+  "commissioned": "1939-12-01",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrapping"
+  },
+  "sources": [
+    "Wikipedia, \"USS Platte (AO-24)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

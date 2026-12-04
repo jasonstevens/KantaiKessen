@@ -1,0 +1,12 @@
+{
+  "name": "Kunashiri",
+  "class": "shimushu",
+  "navy": "japan",
+  "commissioned": "1940-10-03",
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese escort ship Kunashiri\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

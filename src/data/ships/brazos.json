@@ -1,0 +1,12 @@
+{
+  "name": "Brazos",
+  "class": "kanawha",
+  "navy": "unitedStates",
+  "commissioned": "1919-10-01",
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Entered from memory of her record (the tabular records of movement and DANFS), with no source open: UNSURE, her dates most of all."
+  ]
+}

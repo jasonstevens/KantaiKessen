@@ -1,0 +1,14 @@
+{
+  "name": "I-9",
+  "class": "type-a",
+  "navy": "japan",
+  "commissioned": "1941-02-13",
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-06-13",
+    "how": "Sunk off Kiska"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine I-9\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

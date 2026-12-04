@@ -1,0 +1,14 @@
+{
+  "name": "I-20",
+  "class": "type-c",
+  "navy": "japan",
+  "commissioned": "1940-09-26",
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-08-31",
+    "how": "Missing after"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine I-20\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

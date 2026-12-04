@@ -1,0 +1,13 @@
+{
+  "name": "Canopus",
+  "class": "canopus",
+  "navy": "unitedStates",
+  "commissioned": "1922-01-24",
+  "fate": {
+    "kind": "scuttled",
+    "date": "1942-04-10"
+  },
+  "sources": [
+    "Wikipedia, \"USS Canopus (AS-9)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

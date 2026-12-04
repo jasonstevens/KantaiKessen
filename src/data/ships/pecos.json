@@ -1,0 +1,18 @@
+{
+  "name": "Pecos",
+  "class": "suamico",
+  "navy": "unitedStates",
+  "commissioned": "1942-10-05",
+  "joins": {
+    "date": "1943-02-18",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped July"
+  },
+  "sources": [
+    "Wikipedia, \"USS Pecos (AO-65)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

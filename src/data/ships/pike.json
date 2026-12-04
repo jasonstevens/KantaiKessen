@@ -1,0 +1,13 @@
+{
+  "name": "Pike",
+  "class": "porpoise",
+  "navy": "unitedStates",
+  "commissioned": "1935-12-02",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for breaking up"
+  },
+  "sources": [
+    "Wikipedia, \"USS Pike (SS-173)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

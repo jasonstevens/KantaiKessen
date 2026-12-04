@@ -1,0 +1,17 @@
+{
+  "name": "Lewis",
+  "class": "john-c-butler",
+  "navy": "unitedStates",
+  "commissioned": "1944-09-05",
+  "joins": {
+    "date": "1944-12-05",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Lewis (DE-535)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

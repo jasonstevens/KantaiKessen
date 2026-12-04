@@ -1,0 +1,19 @@
+{
+  "name": "Tang",
+  "class": "balao",
+  "navy": "unitedStates",
+  "commissioned": "1943-10-15",
+  "joins": {
+    "date": "1943-11-30",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-10-25",
+    "how": "Sunk by own torpedo off China in the Taiwan Strait"
+  },
+  "sources": [
+    "Wikipedia, \"USS Tang (SS-306)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Neches",
+  "class": "kanawha",
+  "navy": "unitedStates",
+  "commissioned": "1920-10-25",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-01-23",
+    "how": "Torpedoed by I-72 west of Hawaii"
+  },
+  "sources": [
+    "Entered from memory of her record (the tabular records of movement and DANFS), with no source open: UNSURE, her dates most of all."
+  ]
+}

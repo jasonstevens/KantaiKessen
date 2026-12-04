@@ -1,0 +1,17 @@
+{
+  "name": "Kenneth M. Willett",
+  "class": "john-c-butler",
+  "navy": "unitedStates",
+  "commissioned": "1944-07-19",
+  "joins": {
+    "date": "1944-11-28",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Kenneth M. Willett (DE-354)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

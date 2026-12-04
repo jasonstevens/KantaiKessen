@@ -1,0 +1,14 @@
+{
+  "name": "Naruto",
+  "class": "shiretoko",
+  "navy": "japan",
+  "commissioned": "1924-10-30",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-03-15",
+    "how": "Sunk by aircraft at Rabaul"
+  },
+  "sources": [
+    "Entered from memory of her record (the tabular records of movement and DANFS), with no source open: UNSURE, her dates most of all."
+  ]
+}

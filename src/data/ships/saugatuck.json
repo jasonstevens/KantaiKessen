@@ -1,0 +1,18 @@
+{
+  "name": "Saugatuck",
+  "class": "suamico",
+  "navy": "unitedStates",
+  "commissioned": "1943-02-19",
+  "joins": {
+    "date": "1944-02-05",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrapping, 2006"
+  },
+  "sources": [
+    "Wikipedia, \"USS Saugatuck (AO-75)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

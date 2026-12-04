@@ -1,0 +1,13 @@
+{
+  "name": "Pompano",
+  "class": "porpoise",
+  "navy": "unitedStates",
+  "commissioned": "1937-06-12",
+  "fate": {
+    "kind": "survived",
+    "how": "Possibly struck a mine north of Honshū in September 1943"
+  },
+  "sources": [
+    "Wikipedia, \"USS Pompano (SS-181)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

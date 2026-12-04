@@ -1,0 +1,14 @@
+{
+  "name": "Hatsutaka",
+  "class": "hatsutaka",
+  "navy": "japan",
+  "commissioned": "1939-10-31",
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-05-16",
+    "how": "Torpedoed by USS Hawkbill"
+  },
+  "sources": [
+    "Entered from memory of her record (the tabular records of movement and DANFS), with no source open: UNSURE, her dates most of all."
+  ]
+}

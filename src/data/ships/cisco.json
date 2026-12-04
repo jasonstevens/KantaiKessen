@@ -1,0 +1,19 @@
+{
+  "name": "Cisco",
+  "class": "balao",
+  "navy": "unitedStates",
+  "commissioned": "1943-05-10",
+  "joins": {
+    "date": "1943-08-07",
+    "base": "brisbane",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-09-28",
+    "how": "Sunk by Japanese aircraft west of Mindanao{{cite book"
+  },
+  "sources": [
+    "Wikipedia, \"USS Cisco (SS-290)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

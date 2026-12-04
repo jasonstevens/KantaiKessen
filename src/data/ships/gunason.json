@@ -1,0 +1,17 @@
+{
+  "name": "Gunason",
+  "class": "buckley",
+  "navy": "unitedStates",
+  "commissioned": "1944-02-01",
+  "joins": {
+    "date": "1945-01-27",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Gunason (DE-795)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

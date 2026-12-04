@@ -1,0 +1,13 @@
+{
+  "name": "Seadragon",
+  "class": "sargo",
+  "navy": "unitedStates",
+  "commissioned": "1939-10-23",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Seadragon (SS-194)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

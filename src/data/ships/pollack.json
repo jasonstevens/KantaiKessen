@@ -1,0 +1,13 @@
+{
+  "name": "Pollack",
+  "class": "porpoise",
+  "navy": "unitedStates",
+  "commissioned": "1937-01-15",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for breaking up"
+  },
+  "sources": [
+    "Wikipedia, \"USS Pollack (SS-180)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

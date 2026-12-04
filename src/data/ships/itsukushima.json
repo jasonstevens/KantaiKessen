@@ -1,0 +1,14 @@
+{
+  "name": "Itsukushima",
+  "class": "itsukushima",
+  "navy": "japan",
+  "commissioned": "1929-12-26",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-10-07",
+    "how": "Torpedoed and sunk"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese minelayer Itsukushima\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

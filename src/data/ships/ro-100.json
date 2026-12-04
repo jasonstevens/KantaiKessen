@@ -1,0 +1,19 @@
+{
+  "name": "Ro-100",
+  "class": "ro-100",
+  "navy": "japan",
+  "commissioned": "1942-09-23",
+  "joins": {
+    "date": "1942-09-23",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-11-25"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine Ro-100\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Alvin C. Cockrell",
+  "class": "john-c-butler",
+  "navy": "unitedStates",
+  "commissioned": "1944-10-07",
+  "joins": {
+    "date": "1944-12-20",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Alvin C. Cockrell (DE-366)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

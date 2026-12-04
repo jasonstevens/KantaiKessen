@@ -1,0 +1,13 @@
+{
+  "name": "Medusa",
+  "class": "medusa",
+  "navy": "unitedStates",
+  "commissioned": "1924-09-18",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrapping"
+  },
+  "sources": [
+    "Wikipedia, \"USS Medusa (AR-1)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

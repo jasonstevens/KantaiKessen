@@ -1,0 +1,14 @@
+{
+  "name": "Kinryu Maru",
+  "class": "kongo-maru",
+  "navy": "japan",
+  "commissioned": "1941-09-01",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-08-25",
+    "how": "Sunk by aircraft in the Eastern Solomons"
+  },
+  "sources": [
+    "Entered from memory of her record (the tabular records of movement and DANFS), with no source open: UNSURE, her dates most of all."
+  ]
+}

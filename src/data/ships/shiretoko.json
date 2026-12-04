@@ -1,0 +1,12 @@
+{
+  "name": "Shiretoko",
+  "class": "shiretoko",
+  "navy": "japan",
+  "commissioned": "1920-09-20",
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Entered from memory of her record (the tabular records of movement and DANFS), with no source open: UNSURE, her dates most of all."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Gokoku Maru",
+  "class": "hokoku-maru",
+  "navy": "japan",
+  "commissioned": "1942-09-25",
+  "joins": {
+    "date": "1942-09-25",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-11-10",
+    "how": "Torpedoed by USS Barb"
+  },
+  "sources": [
+    "Entered from memory of her record (the tabular records of movement and DANFS), with no source open: UNSURE, her dates most of all."
+  ],
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+}

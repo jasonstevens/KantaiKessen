@@ -1,0 +1,13 @@
+{
+  "name": "Hachijo",
+  "class": "shimushu",
+  "navy": "japan",
+  "commissioned": "1941-03-31",
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese escort ship Hachijo\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

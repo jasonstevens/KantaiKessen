@@ -1,0 +1,18 @@
+{
+  "name": "Atule",
+  "class": "balao",
+  "navy": "unitedStates",
+  "commissioned": "1944-06-21",
+  "joins": {
+    "date": "1944-10-09",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to Peru"
+  },
+  "sources": [
+    "Wikipedia, \"USS Atule (SS-403)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

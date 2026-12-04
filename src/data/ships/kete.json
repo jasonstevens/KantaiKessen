@@ -1,0 +1,19 @@
+{
+  "name": "Kete",
+  "class": "balao",
+  "navy": "unitedStates",
+  "commissioned": "1944-07-31",
+  "joins": {
+    "date": "1944-10-15",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-03-20",
+    "how": "Lost off the Ryukyu Islands around with a crew of 87- no survivors.{{cite book"
+  },
+  "sources": [
+    "Wikipedia, \"USS Kete (SS-369)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

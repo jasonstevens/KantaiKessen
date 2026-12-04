@@ -1,0 +1,13 @@
+{
+  "name": "Kamoi",
+  "class": "kamoi",
+  "navy": "japan",
+  "commissioned": "1922-09-12",
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped post war"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese seaplane tender Kamoi\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Ro-34",
+  "class": "kaichu",
+  "navy": "japan",
+  "commissioned": "1937-05-31",
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-04-07",
+    "how": "Sunk by USS Strong"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine Ro-34\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "I-123",
+  "class": "kiraisen",
+  "navy": "japan",
+  "commissioned": "1928-04-28",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-08-29",
+    "how": "Sunk by USS Gamble in Indispensable Strait"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine I-123\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

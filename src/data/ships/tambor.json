@@ -1,0 +1,13 @@
+{
+  "name": "Tambor",
+  "class": "tambor",
+  "navy": "unitedStates",
+  "commissioned": "1940-06-03",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap however Periscope is preserved"
+  },
+  "sources": [
+    "Wikipedia, \"USS Tambor (SS-198)\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

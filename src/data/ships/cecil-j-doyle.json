@@ -1,0 +1,17 @@
+{
+  "name": "Cecil J. Doyle",
+  "class": "john-c-butler",
+  "navy": "unitedStates",
+  "commissioned": "1944-10-16",
+  "joins": {
+    "date": "1945-01-30",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Cecil J. Doyle (DE-368)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

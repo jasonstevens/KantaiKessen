@@ -1,0 +1,14 @@
+{
+  "name": "Nisshin",
+  "class": "nisshin",
+  "navy": "japan",
+  "commissioned": "1942-02-27",
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-07-22",
+    "how": "Sunk in combat"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese seaplane tender Nisshin\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

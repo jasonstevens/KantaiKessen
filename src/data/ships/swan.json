@@ -1,0 +1,13 @@
+{
+  "name": "Swan",
+  "class": "lapwing",
+  "navy": "unitedStates",
+  "commissioned": "1919-01-31",
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to the Maritime Commission"
+  },
+  "sources": [
+    "Wikipedia, \"USS Swan (AM-34)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "tender Chōgei",
+  "class": "jingei",
+  "navy": "japan",
+  "commissioned": "1924-08-20",
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine tender Chōgei\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

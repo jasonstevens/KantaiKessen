@@ -1,0 +1,14 @@
+{
+  "name": "Akebono Maru",
+  "class": "kawasaki-tanker",
+  "navy": "japan",
+  "commissioned": "1941-09-01",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-03-30",
+    "how": "Sunk by carrier aircraft at Palau"
+  },
+  "sources": [
+    "Entered from memory of her record (the tabular records of movement and DANFS), with no source open: UNSURE, her dates most of all."
+  ]
+}

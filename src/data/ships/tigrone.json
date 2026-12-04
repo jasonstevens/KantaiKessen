@@ -1,0 +1,17 @@
+{
+  "name": "Tigrone",
+  "class": "tench",
+  "navy": "unitedStates",
+  "commissioned": "1944-10-25",
+  "joins": {
+    "date": "1945-04-24",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Tigrone (AGSS-419)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Chiyoda",
+  "class": "chitose",
+  "navy": "japan",
+  "commissioned": "1938-12-15",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-10-25",
+    "how": "Sunk during the Battle of Leyte Gulf"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese aircraft carrier Chiyoda\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

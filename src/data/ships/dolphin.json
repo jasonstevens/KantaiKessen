@@ -1,0 +1,13 @@
+{
+  "name": "Dolphin",
+  "class": "dolphin",
+  "navy": "unitedStates",
+  "commissioned": "1932-06-01",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for breaking up"
+  },
+  "sources": [
+    "Wikipedia, \"USS Dolphin (SS-169)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

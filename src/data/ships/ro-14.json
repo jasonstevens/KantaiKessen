@@ -1,0 +1,13 @@
+{
+  "name": "Ro-14",
+  "class": "kaichu",
+  "navy": "japan",
+  "commissioned": "1921-02-17",
+  "fate": {
+    "kind": "survived",
+    "how": "Hulked *Scrapped September 1948"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine Ro-14\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

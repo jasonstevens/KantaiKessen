@@ -1,0 +1,20 @@
+{
+  "name": "I-55",
+  "class": "type-c",
+  "navy": "japan",
+  "commissioned": "1944-04-20",
+  "joins": {
+    "date": "1944-04-20",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-07-13",
+    "how": "Missing after"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine I-55 (1943)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+}

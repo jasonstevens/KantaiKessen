@@ -1,0 +1,18 @@
+{
+  "name": "Spark",
+  "class": "s-class-submarine-1931",
+  "navy": "britain",
+  "commissioned": "1944-04-28",
+  "joins": {
+    "date": "1944-10-21",
+    "base": "trincomalee",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Broken up October"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Spark (P236)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

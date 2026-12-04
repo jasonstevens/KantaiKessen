@@ -1,0 +1,13 @@
+{
+  "name": "S-51",
+  "class": "s-class-submarine",
+  "navy": "unitedStates",
+  "commissioned": "1922-06-24",
+  "fate": {
+    "kind": "survived",
+    "how": "Sunk in accident"
+  },
+  "sources": [
+    "Wikipedia, \"USS S-51 (SS-162)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

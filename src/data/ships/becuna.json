@@ -1,0 +1,17 @@
+{
+  "name": "Becuna",
+  "class": "balao",
+  "navy": "unitedStates",
+  "commissioned": "1944-05-27",
+  "joins": {
+    "date": "1944-07-01",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Becuna (SS-319)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

@@ -107,6 +107,13 @@
         "thracian"
       ],
       "notes": "Destroyers, at their flotilla's base or last known port."
+    },
+    {
+      "base": "colombo",
+      "ships": [
+        "hector"
+      ],
+      "notes": "Placed by rule (b4): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
     }
   ],
   "laidUp": [
@@ -286,6 +293,14 @@
       "arrives": {
         "date": "1942-03-20",
         "base": "colombo"
+      }
+    },
+    {
+      "ship": "manxman",
+      "where": "home waters or the Mediterranean",
+      "arrives": {
+        "date": "1942-03-15",
+        "base": "trincomalee"
       }
     }
   ],

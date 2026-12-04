@@ -1,0 +1,12 @@
+{
+  "name": "Ro-22",
+  "class": "kaichu",
+  "navy": "japan",
+  "commissioned": "1922-10-10",
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine Ro-22\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

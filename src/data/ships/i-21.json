@@ -1,0 +1,14 @@
+{
+  "name": "I-21",
+  "class": "type-b",
+  "navy": "japan",
+  "commissioned": "1941-07-15",
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-11-27",
+    "how": "Missing after"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine I-21\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

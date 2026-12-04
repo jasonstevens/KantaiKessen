@@ -1,0 +1,13 @@
+{
+  "name": "Kankakee",
+  "class": "kennebec",
+  "navy": "unitedStates",
+  "commissioned": "1942-05-04",
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped May"
+  },
+  "sources": [
+    "Wikipedia, \"USS Kankakee (AO-39)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

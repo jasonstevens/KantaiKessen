@@ -1,0 +1,14 @@
+{
+  "name": "Grenadier",
+  "class": "tambor",
+  "navy": "unitedStates",
+  "commissioned": "1941-05-01",
+  "fate": {
+    "kind": "scuttled",
+    "date": "1943-04-22",
+    "how": "Scuttled off Phuket, after being damaged by Japanese aircraft{{cite book"
+  },
+  "sources": [
+    "Wikipedia, \"USS Grenadier (SS-210)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

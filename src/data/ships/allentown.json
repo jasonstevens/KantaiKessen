@@ -1,0 +1,19 @@
+{
+  "name": "Allentown",
+  "class": "tacoma",
+  "navy": "unitedStates",
+  "commissioned": "1944-03-24",
+  "joins": {
+    "date": "1944-09-15",
+    "base": "pearl-harbor",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to the Soviet Navy"
+  },
+  "sources": [
+    "Wikipedia, \"USS Allentown (PF-52)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+}

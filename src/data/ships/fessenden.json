@@ -1,0 +1,17 @@
+{
+  "name": "Fessenden",
+  "class": "edsall",
+  "navy": "unitedStates",
+  "commissioned": "1943-08-25",
+  "joins": {
+    "date": "1943-11-05",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Fessenden (DE-142)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

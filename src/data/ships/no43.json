@@ -1,0 +1,19 @@
+{
+  "name": "No.43",
+  "class": "type-c-escort",
+  "navy": "japan",
+  "commissioned": "1944-07-31",
+  "joins": {
+    "date": "1944-07-31",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Detonated by crew"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese escort ship No.43\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+}

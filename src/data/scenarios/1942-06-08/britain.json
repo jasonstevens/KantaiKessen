@@ -18,6 +18,14 @@
         "scout"
       ],
       "notes": "Force A of the Eastern Fleet (Admiral Somerville in Warspite) arrived at Colombo from Kilindini at 1530 on 5 June and sailed again on 12 June."
+    },
+    {
+      "base": "colombo",
+      "ships": [
+        "manxman",
+        "hector"
+      ],
+      "notes": "Placed by rule (b4): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
     }
   ],
   "laidUp": [

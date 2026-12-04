@@ -1,0 +1,19 @@
+{
+  "name": "Albacore",
+  "class": "gato",
+  "navy": "unitedStates",
+  "commissioned": "1942-06-01",
+  "joins": {
+    "date": "1942-08-28",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-11-07",
+    "how": "Presumably mined off of southern Hokkaidō"
+  },
+  "sources": [
+    "Wikipedia, \"USS Albacore (SS-218)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

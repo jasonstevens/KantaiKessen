@@ -1,0 +1,17 @@
+{
+  "name": "Douglas A. Munro",
+  "class": "john-c-butler",
+  "navy": "unitedStates",
+  "commissioned": "1944-07-11",
+  "joins": {
+    "date": "1944-12-07",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Douglas A. Munro (DE-422)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

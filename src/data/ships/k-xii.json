@@ -1,0 +1,13 @@
+{
+  "name": "K XII",
+  "class": "k-xi",
+  "navy": "netherlands",
+  "commissioned": "1925-05-19",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold in 1946 and scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"HNLMS K XII\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

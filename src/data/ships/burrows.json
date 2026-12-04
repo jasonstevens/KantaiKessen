@@ -1,0 +1,18 @@
+{
+  "name": "Burrows",
+  "class": "cannon",
+  "navy": "unitedStates",
+  "commissioned": "1943-12-19",
+  "joins": {
+    "date": "1945-06-28",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to the Netherlands"
+  },
+  "sources": [
+    "Wikipedia, \"USS Burrows (DE-105)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

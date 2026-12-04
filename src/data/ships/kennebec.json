@@ -1,0 +1,13 @@
+{
+  "name": "Kennebec",
+  "class": "kennebec",
+  "navy": "unitedStates",
+  "commissioned": "1942-02-04",
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"USS Kennebec (AO-36)\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

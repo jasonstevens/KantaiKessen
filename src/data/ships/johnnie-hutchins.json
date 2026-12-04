@@ -1,0 +1,18 @@
+{
+  "name": "Johnnie Hutchins",
+  "class": "john-c-butler",
+  "navy": "unitedStates",
+  "commissioned": "1944-08-28",
+  "joins": {
+    "date": "1945-01-21",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrapping"
+  },
+  "sources": [
+    "Wikipedia, \"USS Johnnie Hutchins (DE-360)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

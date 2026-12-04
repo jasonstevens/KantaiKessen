@@ -1,0 +1,18 @@
+{
+  "name": "Biscayne",
+  "class": "barnegat",
+  "navy": "unitedStates",
+  "commissioned": "1941-07-03",
+  "joins": {
+    "date": "1945-01-09",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to U.S"
+  },
+  "sources": [
+    "Wikipedia, \"USS Biscayne (AVP-11)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

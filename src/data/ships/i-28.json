@@ -1,0 +1,13 @@
+{
+  "name": "I-28",
+  "class": "type-b",
+  "navy": "japan",
+  "commissioned": "1942-02-06",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-05-17"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine I-28\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

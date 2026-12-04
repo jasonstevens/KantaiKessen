@@ -1,0 +1,17 @@
+{
+  "name": "Peiffer",
+  "class": "rudderow",
+  "navy": "unitedStates",
+  "commissioned": "1944-06-15",
+  "joins": {
+    "date": "1944-09-30",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Peiffer (DE-588)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

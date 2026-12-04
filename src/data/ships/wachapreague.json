@@ -1,0 +1,18 @@
+{
+  "name": "Wachapreague",
+  "class": "barnegat",
+  "navy": "unitedStates",
+  "commissioned": "1944-05-17",
+  "joins": {
+    "date": "1944-07-18",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to United States Coast Guard"
+  },
+  "sources": [
+    "Wikipedia, \"USS Wachapreague (AGP-8)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

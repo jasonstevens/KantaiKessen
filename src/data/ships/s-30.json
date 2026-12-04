@@ -1,0 +1,13 @@
+{
+  "name": "S-30",
+  "class": "s-class-submarine",
+  "navy": "unitedStates",
+  "commissioned": "1920-10-29",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap December"
+  },
+  "sources": [
+    "Wikipedia, \"USS S-30 (SS-135)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

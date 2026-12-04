@@ -1,0 +1,13 @@
+{
+  "name": "I-24",
+  "class": "type-c",
+  "navy": "japan",
+  "commissioned": "1941-10-31",
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-06-11"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine I-24 (1939)\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Tippecanoe",
+  "class": "patoka",
+  "navy": "unitedStates",
+  "commissioned": "1940-03-06",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold"
+  },
+  "sources": [
+    "Wikipedia, \"USS Tippecanoe (AO-21)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

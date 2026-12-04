@@ -1,0 +1,19 @@
+{
+  "name": "Sabine",
+  "class": "cimarron",
+  "navy": "unitedStates",
+  "commissioned": "1940-12-05",
+  "joins": {
+    "date": "1942-06-15",
+    "base": "dutch-harbor",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold"
+  },
+  "sources": [
+    "Wikipedia, \"USS Sabine (AO-25)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+}

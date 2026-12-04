@@ -1,0 +1,17 @@
+{
+  "name": "Batfish",
+  "class": "balao",
+  "navy": "unitedStates",
+  "commissioned": "1943-08-21",
+  "joins": {
+    "date": "1943-11-01",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Batfish (SS-310)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

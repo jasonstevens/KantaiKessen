@@ -1,0 +1,14 @@
+{
+  "name": "Sealion",
+  "class": "sargo",
+  "navy": "unitedStates",
+  "commissioned": "1939-11-27",
+  "fate": {
+    "kind": "scuttled",
+    "date": "1941-12-25",
+    "how": "Scuttled at Cavite after being damaged by Japanese aircraft"
+  },
+  "sources": [
+    "Wikipedia, \"USS Sealion (SS-195)\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

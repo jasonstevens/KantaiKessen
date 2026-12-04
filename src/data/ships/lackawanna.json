@@ -1,0 +1,18 @@
+{
+  "name": "Lackawanna",
+  "class": "kennebec",
+  "navy": "unitedStates",
+  "commissioned": "1942-07-10",
+  "joins": {
+    "date": "1942-09-18",
+    "base": "noumea",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Returned to the Maritime Commission *Sold"
+  },
+  "sources": [
+    "Wikipedia, \"USS Lackawanna (AO-40)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Naifeh",
+  "class": "john-c-butler",
+  "navy": "unitedStates",
+  "commissioned": "1944-07-04",
+  "joins": {
+    "date": "1945-01-13",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Naifeh (DE-352)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

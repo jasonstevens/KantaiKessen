@@ -1,0 +1,13 @@
+{
+  "name": "Salmon",
+  "class": "salmon",
+  "navy": "unitedStates",
+  "commissioned": "1938-03-15",
+  "fate": {
+    "kind": "survived",
+    "how": "Constructive loss due to battle damage; broken up for scrap, 1946"
+  },
+  "sources": [
+    "Wikipedia, \"USS Salmon (SS-182)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Tsurumi",
+  "class": "shiretoko",
+  "navy": "japan",
+  "commissioned": "1922-03-14",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-08-05",
+    "how": "Torpedoed by USS Cero off Mindanao"
+  },
+  "sources": [
+    "Entered from memory of her record (the tabular records of movement and DANFS), with no source open: UNSURE, her dates most of all."
+  ]
+}

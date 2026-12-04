@@ -1,0 +1,13 @@
+{
+  "name": "Sapelo",
+  "class": "patoka",
+  "navy": "unitedStates",
+  "commissioned": "1920-02-19",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap, May"
+  },
+  "sources": [
+    "Wikipedia, \"USS Sapelo (AO-11)\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

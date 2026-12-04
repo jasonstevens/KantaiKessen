@@ -1,0 +1,18 @@
+{
+  "name": "Salinas",
+  "class": "patoka",
+  "navy": "unitedStates",
+  "commissioned": "1921-12-16",
+  "joins": {
+    "date": "1942-08-01",
+    "base": "sydney",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold to a private shipping company"
+  },
+  "sources": [
+    "Wikipedia, \"USS Salinas (AO-19)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

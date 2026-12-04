@@ -1,0 +1,12 @@
+{
+  "name": "Tangier",
+  "class": "tangier",
+  "navy": "unitedStates",
+  "commissioned": "1941-08-25",
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Entered from memory of her record (the tabular records of movement and DANFS), with no source open: UNSURE, her dates most of all."
+  ]
+}

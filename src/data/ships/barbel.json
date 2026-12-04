@@ -1,0 +1,19 @@
+{
+  "name": "Barbel",
+  "class": "balao",
+  "navy": "unitedStates",
+  "commissioned": "1944-04-03",
+  "joins": {
+    "date": "1944-06-21",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-02-04",
+    "how": "Sunk by Japanese aircraft off Palawan"
+  },
+  "sources": [
+    "Wikipedia, \"USS Barbel (SS-316)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

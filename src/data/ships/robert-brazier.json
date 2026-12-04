@@ -1,0 +1,17 @@
+{
+  "name": "Robert Brazier",
+  "class": "john-c-butler",
+  "navy": "unitedStates",
+  "commissioned": "1944-05-18",
+  "joins": {
+    "date": "1945-01-06",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Robert Brazier (DE-345)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

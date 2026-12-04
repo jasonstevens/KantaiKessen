@@ -1,0 +1,13 @@
+{
+  "name": "Hector",
+  "class": "british-armed-merchant-cruiser",
+  "navy": "britain",
+  "commissioned": "1939-12-20",
+  "fate": {
+    "kind": "survived",
+    "how": "Sunk by air attack *Refloated and scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Hector (F45)\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

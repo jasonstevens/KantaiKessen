@@ -1,0 +1,13 @@
+{
+  "name": "Drum",
+  "class": "gato",
+  "navy": "unitedStates",
+  "commissioned": "1941-11-01",
+  "fate": {
+    "kind": "survived",
+    "how": "Museum ship"
+  },
+  "sources": [
+    "Wikipedia, \"USS Drum (SS-228)\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

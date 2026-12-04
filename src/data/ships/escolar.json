@@ -1,0 +1,19 @@
+{
+  "name": "Escolar",
+  "class": "balao",
+  "navy": "unitedStates",
+  "commissioned": "1944-06-02",
+  "joins": {
+    "date": "1944-09-18",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-10-17",
+    "how": "Probably mined in the Yellow Sea"
+  },
+  "sources": [
+    "Wikipedia, \"USS Escolar (SS-294)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Skipjack",
+  "class": "salmon",
+  "navy": "unitedStates",
+  "commissioned": "1938-06-30",
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Skipjack (SS-184)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

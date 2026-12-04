@@ -1,0 +1,13 @@
+{
+  "name": "Ramapo",
+  "class": "patoka",
+  "navy": "unitedStates",
+  "commissioned": "1919-11-15",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold into commercial service"
+  },
+  "sources": [
+    "Wikipedia, \"USS Ramapo (AO-12)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

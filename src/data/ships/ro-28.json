@@ -1,0 +1,13 @@
+{
+  "name": "Ro-28",
+  "class": "kaichu",
+  "navy": "japan",
+  "commissioned": "1923-11-30",
+  "fate": {
+    "kind": "survived",
+    "how": "Hulked *Scrapping completed May 1948"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine Ro-28\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

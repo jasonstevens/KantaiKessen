@@ -1,0 +1,13 @@
+{
+  "name": "tender Jingei",
+  "class": "jingei",
+  "navy": "japan",
+  "commissioned": "1923-08-30",
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine tender Jingei\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "S-36",
+  "class": "s-class-submarine",
+  "navy": "unitedStates",
+  "commissioned": "1923-04-04",
+  "fate": {
+    "kind": "scuttled",
+    "date": "1942-01-20",
+    "how": "Ran aground *Scuttled"
+  },
+  "sources": [
+    "Wikipedia, \"USS S-36 (SS-141)\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

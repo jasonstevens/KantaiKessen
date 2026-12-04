@@ -1,0 +1,13 @@
+{
+  "name": "I-168",
+  "class": "kaidai",
+  "navy": "japan",
+  "commissioned": "1934-07-31",
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-07-27"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine I-168\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

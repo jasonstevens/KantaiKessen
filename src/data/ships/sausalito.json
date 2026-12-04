@@ -1,0 +1,18 @@
+{
+  "name": "Sausalito",
+  "class": "tacoma",
+  "navy": "unitedStates",
+  "commissioned": "1944-03-04",
+  "joins": {
+    "date": "1944-10-05",
+    "base": "dutch-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to Soviet Navy"
+  },
+  "sources": [
+    "Wikipedia, \"USS Sausalito (PF-4)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

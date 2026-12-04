@@ -1,0 +1,20 @@
+{
+  "name": "Ro-35",
+  "class": "kaichu",
+  "navy": "japan",
+  "commissioned": "1943-03-25",
+  "joins": {
+    "date": "1943-03-25",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-08-25",
+    "how": "Missing after *Probably sunk"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine Ro-35\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Kamikawa Maru",
+  "class": "kamikawa-maru",
+  "navy": "japan",
+  "commissioned": "1937-09-18",
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-05-29",
+    "how": "Torpedoed and sunk"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese seaplane tender Kamikawa Maru\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

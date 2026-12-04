@@ -1,0 +1,18 @@
+{
+  "name": "I-367",
+  "class": "type-d",
+  "navy": "japan",
+  "commissioned": "1944-08-15",
+  "joins": {
+    "date": "1944-08-15",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine I-367\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Hodges",
+  "class": "rudderow",
+  "navy": "unitedStates",
+  "commissioned": "1944-05-27",
+  "joins": {
+    "date": "1944-10-14",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"USS Hodges (DE-231)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

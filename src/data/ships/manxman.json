@@ -1,0 +1,13 @@
+{
+  "name": "Manxman",
+  "class": "abdiel",
+  "navy": "britain",
+  "commissioned": "1941-06-20",
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped October"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Manxman (M70)\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

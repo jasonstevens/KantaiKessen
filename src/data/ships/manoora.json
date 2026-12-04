@@ -1,0 +1,13 @@
+{
+  "name": "Manoora",
+  "class": "kanimbla",
+  "navy": "australia",
+  "commissioned": "1939-12-12",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"HMAS Manoora (F48)\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

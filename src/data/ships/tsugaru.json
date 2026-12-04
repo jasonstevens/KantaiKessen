@@ -1,0 +1,14 @@
+{
+  "name": "Tsugaru",
+  "class": "tsugaru",
+  "navy": "japan",
+  "commissioned": "1941-10-22",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-06-29",
+    "how": "Torpedoed and sunk"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese minelayer Tsugaru\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

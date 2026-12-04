@@ -1,0 +1,18 @@
+{
+  "name": "Osterhaus",
+  "class": "cannon",
+  "navy": "unitedStates",
+  "commissioned": "1943-06-12",
+  "joins": {
+    "date": "1943-08-21",
+    "base": "noumea",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrapping"
+  },
+  "sources": [
+    "Wikipedia, \"USS Osterhaus (DE-164)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

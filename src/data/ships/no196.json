@@ -1,0 +1,19 @@
+{
+  "name": "No.196",
+  "class": "type-d-escort",
+  "navy": "japan",
+  "commissioned": "1945-03-31",
+  "joins": {
+    "date": "1945-03-31",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Ceded to the Soviet Union"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese escort ship No.196\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+}

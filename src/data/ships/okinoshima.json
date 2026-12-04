@@ -1,0 +1,14 @@
+{
+  "name": "Okinoshima",
+  "class": "okinoshima",
+  "navy": "japan",
+  "commissioned": "1936-09-30",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-05-12",
+    "how": "Torpedoed and sunk"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese minelayer Okinoshima\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "K XVIII",
+  "class": "k-xiv",
+  "navy": "netherlands",
+  "commissioned": "1934-03-23",
+  "fate": {
+    "kind": "scuttled",
+    "date": "1942-03-02",
+    "how": "Scuttled - wreck was later refloated and used as a picket hulk Sunk"
+  },
+  "sources": [
+    "Wikipedia, \"HNLMS K XVIII\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

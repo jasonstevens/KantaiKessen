@@ -1,0 +1,19 @@
+{
+  "name": "Sturtevant",
+  "class": "edsall",
+  "navy": "unitedStates",
+  "commissioned": "1943-06-16",
+  "joins": {
+    "date": "1943-10-14",
+    "base": "pearl-harbor",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrapping"
+  },
+  "sources": [
+    "Wikipedia, \"USS Sturtevant (DE-239)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: four months after she commissioned, her article giving no day. UNSURE."
+}

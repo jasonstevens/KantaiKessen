@@ -1,0 +1,13 @@
+{
+  "name": "S-50",
+  "class": "s-class-submarine",
+  "navy": "unitedStates",
+  "commissioned": "1922-05-20",
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped autumn"
+  },
+  "sources": [
+    "Wikipedia, \"USS S-50 (SS-161)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Pelican",
+  "class": "lapwing",
+  "navy": "unitedStates",
+  "commissioned": "1918-10-10",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap, November"
+  },
+  "sources": [
+    "Wikipedia, \"USS Pelican (AM-27)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

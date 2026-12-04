@@ -1,0 +1,18 @@
+{
+  "name": "Bowers",
+  "class": "buckley",
+  "navy": "unitedStates",
+  "commissioned": "1944-01-27",
+  "joins": {
+    "date": "1944-03-15",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to the Philippines"
+  },
+  "sources": [
+    "Wikipedia, \"USS Bowers (DE-637)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

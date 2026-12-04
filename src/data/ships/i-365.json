@@ -1,0 +1,19 @@
+{
+  "name": "I-365",
+  "class": "type-d",
+  "navy": "japan",
+  "commissioned": "1944-08-01",
+  "joins": {
+    "date": "1944-08-01",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-11-29"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine I-365\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+}

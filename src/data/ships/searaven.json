@@ -1,0 +1,17 @@
+{
+  "name": "Searaven",
+  "class": "sargo",
+  "navy": "unitedStates",
+  "commissioned": "1939-10-02",
+  "joins": {
+    "date": "1942-11-24",
+    "base": "fremantle",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Searaven (SS-196)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Grayling",
+  "class": "tambor",
+  "navy": "unitedStates",
+  "commissioned": "1941-03-01",
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-09-09",
+    "how": "Lost off Manila around{{cite book"
+  },
+  "sources": [
+    "Wikipedia, \"USS Grayling (SS-209)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

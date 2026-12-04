@@ -1,0 +1,14 @@
+{
+  "name": "Mizuho",
+  "class": "mizuho",
+  "navy": "japan",
+  "commissioned": "1939-02-25",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-05-02",
+    "how": "Torpedoed and sunk"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese seaplane carrier Mizuho\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

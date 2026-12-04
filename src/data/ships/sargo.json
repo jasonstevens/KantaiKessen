@@ -1,0 +1,13 @@
+{
+  "name": "Sargo",
+  "class": "sargo",
+  "navy": "unitedStates",
+  "commissioned": "1939-02-07",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Sargo (SS-188)\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

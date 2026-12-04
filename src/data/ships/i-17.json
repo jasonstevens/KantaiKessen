@@ -1,0 +1,14 @@
+{
+  "name": "I-17",
+  "class": "type-b",
+  "navy": "japan",
+  "commissioned": "1941-01-24",
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-08-19",
+    "how": "Sunk by and US Kingfisher float-planes"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine I-17\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

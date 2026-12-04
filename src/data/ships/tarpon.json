@@ -1,0 +1,13 @@
+{
+  "name": "Tarpon",
+  "class": "porpoise",
+  "navy": "unitedStates",
+  "commissioned": "1936-03-12",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for breaking up; foundered off Cape Hatteras"
+  },
+  "sources": [
+    "Wikipedia, \"USS Tarpon (SS-175)\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

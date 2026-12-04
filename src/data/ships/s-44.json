@@ -1,0 +1,14 @@
+{
+  "name": "S-44",
+  "class": "s-class-submarine",
+  "navy": "unitedStates",
+  "commissioned": "1925-02-16",
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-10-07",
+    "how": "Sunk by the Japanese escort Ishigaki"
+  },
+  "sources": [
+    "Wikipedia, \"USS S-44 (SS-155)\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

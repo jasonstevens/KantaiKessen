@@ -1,0 +1,18 @@
+{
+  "name": "Doyle C. Barnes",
+  "class": "john-c-butler",
+  "navy": "unitedStates",
+  "commissioned": "1944-07-13",
+  "joins": {
+    "date": "1945-07-20",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Doyle C. Barnes (DE-353)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

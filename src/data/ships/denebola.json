@@ -1,0 +1,18 @@
+{
+  "name": "Denebola",
+  "class": "altair",
+  "navy": "unitedStates",
+  "commissioned": "1921-11-28",
+  "joins": {
+    "date": "1945-04-30",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to the Maritime Commission for disposal"
+  },
+  "sources": [
+    "Wikipedia, \"USS Denebola (AD-12)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

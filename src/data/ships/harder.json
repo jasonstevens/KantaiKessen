@@ -1,0 +1,19 @@
+{
+  "name": "Harder",
+  "class": "gato",
+  "navy": "unitedStates",
+  "commissioned": "1942-12-02",
+  "joins": {
+    "date": "1943-06-07",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-08-24",
+    "how": "Sunk by enemy vessels off Dasol Bay, Luzon{{cite book | last1 = Bauer | first1 = K"
+  },
+  "sources": [
+    "Wikipedia, \"USS Harder (SS-257)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

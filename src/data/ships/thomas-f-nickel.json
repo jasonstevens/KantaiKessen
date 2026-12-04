@@ -1,0 +1,19 @@
+{
+  "name": "Thomas F. Nickel",
+  "class": "rudderow",
+  "navy": "unitedStates",
+  "commissioned": "1944-06-09",
+  "joins": {
+    "date": "1944-10-07",
+    "base": "pearl-harbor",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Thomas F. Nickel (DE-587)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: four months after she commissioned, her article giving no day. UNSURE."
+}

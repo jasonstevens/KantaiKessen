@@ -1,0 +1,18 @@
+{
+  "name": "Durant",
+  "class": "edsall",
+  "navy": "unitedStates",
+  "commissioned": "1943-11-16",
+  "joins": {
+    "date": "1945-07-09",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Durant (DE-389)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

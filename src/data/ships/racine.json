@@ -1,0 +1,18 @@
+{
+  "name": "Racine",
+  "class": "tacoma",
+  "navy": "unitedStates",
+  "commissioned": "1945-01-22",
+  "joins": {
+    "date": "1945-08-07",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrapping"
+  },
+  "sources": [
+    "Wikipedia, \"USS Racine (PF-100)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

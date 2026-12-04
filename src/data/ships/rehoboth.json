@@ -1,0 +1,18 @@
+{
+  "name": "Rehoboth",
+  "class": "barnegat",
+  "navy": "unitedStates",
+  "commissioned": "1944-02-23",
+  "joins": {
+    "date": "1944-04-25",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrapping September"
+  },
+  "sources": [
+    "Wikipedia, \"USS Rehoboth (AVP-50)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

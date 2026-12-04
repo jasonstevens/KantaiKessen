@@ -1,0 +1,18 @@
+{
+  "name": "Paddle",
+  "class": "gato",
+  "navy": "unitedStates",
+  "commissioned": "1943-03-29",
+  "joins": {
+    "date": "1943-06-08",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to Brazil unmodified"
+  },
+  "sources": [
+    "Wikipedia, \"USS Paddle (SS-263)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

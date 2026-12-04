@@ -246,6 +246,121 @@
         "buchanan"
       ],
       "notes": "Placed by rule (b1): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
+    },
+    {
+      "base": "pearl-harbor",
+      "ships": [
+        "curtiss",
+        "albemarle",
+        "lapwing",
+        "thrush",
+        "avocet",
+        "teal",
+        "pelican",
+        "swan",
+        "sandpiper",
+        "medusa",
+        "griffin-griffin",
+        "pelias",
+        "dobbin",
+        "whitney",
+        "barnegat",
+        "mackinac",
+        "cimarron",
+        "platte",
+        "kaskaskia",
+        "guadalupe",
+        "suwannee",
+        "kennebec",
+        "kankakee",
+        "patoka",
+        "sapelo",
+        "ramapo",
+        "sepulga",
+        "tippecanoe",
+        "altair",
+        "dixie",
+        "tangier",
+        "kanawha",
+        "cuyama",
+        "brazos"
+      ],
+      "notes": "Placed by rule (b4): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
+    },
+    {
+      "base": "fremantle",
+      "ships": [
+        "langley",
+        "heron",
+        "holland",
+        "trinity"
+      ],
+      "notes": "Placed by rule (b4): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
+    },
+    {
+      "base": "pearl-harbor",
+      "ships": [
+        "argonaut",
+        "dolphin",
+        "cachalot",
+        "cuttlefish",
+        "tautog",
+        "tuna",
+        "tambor",
+        "thresher",
+        "triton",
+        "trout",
+        "gar",
+        "grampus",
+        "grayback",
+        "grayling",
+        "grenadier",
+        "gudgeon",
+        "gato",
+        "drum",
+        "silversides",
+        "finback",
+        "grunion",
+        "trigger",
+        "grouper",
+        "flying-fish"
+      ],
+      "notes": "Placed by rule (b2): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
+    },
+    {
+      "base": "fremantle",
+      "ships": [
+        "s-51",
+        "s-47",
+        "s-30",
+        "s-44",
+        "s-42",
+        "s-50",
+        "s-35",
+        "porpoise",
+        "pike",
+        "tarpon",
+        "pickerel",
+        "permit",
+        "pollack",
+        "pompano",
+        "salmon",
+        "seal",
+        "skipjack",
+        "snapper",
+        "stingray",
+        "sturgeon",
+        "swordfish",
+        "sargo",
+        "saury",
+        "spearfish",
+        "sculpin",
+        "squalus",
+        "sailfish",
+        "seadragon",
+        "seawolf"
+      ],
+      "notes": "Placed by rule (b2): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
     }
   ],
   "laidUp": [
@@ -632,6 +747,214 @@
       "where": "the Atlantic or the United States",
       "arrives": {
         "date": "1945-03-28",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "pocomoke",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1942-10-30",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "vestal",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1942-08-12",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "black-hawk",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1942-06-15",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "biscayne",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1945-01-09",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "casco",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1942-09-12",
+        "base": "dutch-harbor"
+      }
+    },
+    {
+      "ship": "humboldt",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1944-06-04",
+        "base": "noumea"
+      }
+    },
+    {
+      "ship": "matagorda",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1942-06-20",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "sabine",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1942-06-15",
+        "base": "dutch-harbor"
+      }
+    },
+    {
+      "ship": "salamonie",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1944-07-08",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "sangamon",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1943-07-15",
+        "base": "noumea"
+      }
+    },
+    {
+      "ship": "santee",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1942-09-19",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "chemung",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1945-07-18",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "chenango",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1943-01-18",
+        "base": "noumea"
+      }
+    },
+    {
+      "ship": "merrimack",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1944-10-14",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "winooski",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1944-10-23",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "rapidan",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1944-03-19",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "salinas",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1942-08-01",
+        "base": "sydney"
+      }
+    },
+    {
+      "ship": "sperry",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1942-08-02",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "denebola",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1945-04-30",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "rigel",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1942-11-14",
+        "base": "noumea"
+      }
+    },
+    {
+      "ship": "prairie",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1944-02-07",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "searaven",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1942-11-24",
+        "base": "fremantle"
+      }
+    },
+    {
+      "ship": "halibut",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1942-06-23",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "wahoo",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1942-08-12",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "albacore",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1942-08-28",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "growler",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1942-06-24",
         "base": "pearl-harbor"
       }
     }

@@ -1,0 +1,13 @@
+{
+  "name": "Notoro",
+  "class": "notoro",
+  "navy": "japan",
+  "commissioned": "1920-08-10",
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese seaplane tender Notoro\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

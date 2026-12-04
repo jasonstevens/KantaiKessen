@@ -1,0 +1,17 @@
+{
+  "name": "Pampanito",
+  "class": "balao",
+  "navy": "unitedStates",
+  "commissioned": "1943-11-06",
+  "joins": {
+    "date": "1944-02-14",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Pampanito (SS-383)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

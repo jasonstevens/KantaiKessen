@@ -1,0 +1,13 @@
+{
+  "name": "O 19",
+  "class": "o-19",
+  "navy": "netherlands",
+  "commissioned": "1939-07-03",
+  "fate": {
+    "kind": "scuttled",
+    "date": "1945-07-10"
+  },
+  "sources": [
+    "Wikipedia, \"HNLMS O 19\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

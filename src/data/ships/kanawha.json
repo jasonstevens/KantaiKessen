@@ -1,0 +1,14 @@
+{
+  "name": "Kanawha",
+  "class": "kanawha",
+  "navy": "unitedStates",
+  "commissioned": "1915-06-05",
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-04-07",
+    "how": "Sunk by aircraft at Tulagi"
+  },
+  "sources": [
+    "Entered from memory of her record (the tabular records of movement and DANFS), with no source open: UNSURE, her dates most of all."
+  ]
+}

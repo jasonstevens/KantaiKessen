@@ -1,0 +1,17 @@
+{
+  "name": "Ashtabula",
+  "class": "cimarron",
+  "navy": "unitedStates",
+  "commissioned": "1943-08-07",
+  "joins": {
+    "date": "1943-09-10",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Ashtabula (AO-51)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Otterstetter",
+  "class": "edsall",
+  "navy": "unitedStates",
+  "commissioned": "1943-08-06",
+  "joins": {
+    "date": "1945-07-16",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Otterstetter (DE-244)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

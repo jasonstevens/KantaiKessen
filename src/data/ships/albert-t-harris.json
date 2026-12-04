@@ -1,0 +1,18 @@
+{
+  "name": "Albert T. Harris",
+  "class": "john-c-butler",
+  "navy": "unitedStates",
+  "commissioned": "1944-11-29",
+  "joins": {
+    "date": "1945-02-15",
+    "base": "pearl-harbor",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Albert T. Harris (DE-447)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+}

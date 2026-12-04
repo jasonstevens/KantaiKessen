@@ -1,0 +1,14 @@
+{
+  "name": "Triton",
+  "class": "tambor",
+  "navy": "unitedStates",
+  "commissioned": "1940-08-15",
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-03-15",
+    "how": "Sunk by Japanese destroyers off the Admiralty Islands{{cite book"
+  },
+  "sources": [
+    "Wikipedia, \"USS Triton (SS-201)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

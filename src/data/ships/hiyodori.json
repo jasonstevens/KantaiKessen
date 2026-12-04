@@ -1,0 +1,14 @@
+{
+  "name": "Hiyodori",
+  "class": "otori",
+  "navy": "japan",
+  "commissioned": "1935-10-25",
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-01-10",
+    "how": "Torpedoed and sunk by USS Gunnel"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese torpedo boat Hiyodori\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

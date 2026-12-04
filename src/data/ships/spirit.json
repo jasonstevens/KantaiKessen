@@ -1,0 +1,19 @@
+{
+  "name": "Spirit",
+  "class": "s-class-submarine-1931",
+  "navy": "britain",
+  "commissioned": "1943-10-25",
+  "joins": {
+    "date": "1944-02-22",
+    "base": "trincomalee",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Broken up"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Spirit (P245)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: four months after she commissioned, her article giving no day. UNSURE."
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Wahoo",
+  "class": "gato",
+  "navy": "unitedStates",
+  "commissioned": "1942-05-15",
+  "joins": {
+    "date": "1942-08-12",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-10-11",
+    "how": "Sunk by Japanese ships and aircraft in La Pérouse Strait"
+  },
+  "sources": [
+    "Wikipedia, \"USS Wahoo (SS-238)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

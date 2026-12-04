@@ -1,0 +1,17 @@
+{
+  "name": "Snowden",
+  "class": "edsall",
+  "navy": "unitedStates",
+  "commissioned": "1943-08-23",
+  "joins": {
+    "date": "1945-07-04",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Snowden (DE-246)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

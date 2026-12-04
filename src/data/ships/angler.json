@@ -1,0 +1,18 @@
+{
+  "name": "Angler",
+  "class": "gato",
+  "navy": "unitedStates",
+  "commissioned": "1943-10-01",
+  "joins": {
+    "date": "1943-11-21",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Angler (SS-240)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

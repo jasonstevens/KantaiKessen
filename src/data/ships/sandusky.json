@@ -1,0 +1,18 @@
+{
+  "name": "Sandusky",
+  "class": "tacoma",
+  "navy": "unitedStates",
+  "commissioned": "1944-04-18",
+  "joins": {
+    "date": "1944-08-18",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to the Soviet Navy"
+  },
+  "sources": [
+    "Wikipedia, \"USS Sandusky (PF-54)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

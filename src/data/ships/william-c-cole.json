@@ -1,0 +1,19 @@
+{
+  "name": "William C. Cole",
+  "class": "buckley",
+  "navy": "unitedStates",
+  "commissioned": "1944-05-12",
+  "joins": {
+    "date": "1945-02-15",
+    "base": "noumea",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS William C. Cole (DE-641)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+}

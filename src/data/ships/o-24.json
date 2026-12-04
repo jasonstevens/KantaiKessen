@@ -1,0 +1,19 @@
+{
+  "name": "O 24",
+  "class": "o-21",
+  "navy": "netherlands",
+  "commissioned": "1940-05-13",
+  "joins": {
+    "date": "1942-07-15",
+    "base": "colombo",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrapping"
+  },
+  "sources": [
+    "Wikipedia, \"HNLMS O 24\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+}

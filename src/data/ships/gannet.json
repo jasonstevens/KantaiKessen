@@ -1,0 +1,13 @@
+{
+  "name": "Gannet",
+  "class": "lapwing",
+  "navy": "unitedStates",
+  "commissioned": "1919-07-10",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-06-07"
+  },
+  "sources": [
+    "Wikipedia, \"USS Gannet (AM-41)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

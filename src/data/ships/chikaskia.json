@@ -1,0 +1,18 @@
+{
+  "name": "Chikaskia",
+  "class": "cimarron",
+  "navy": "unitedStates",
+  "commissioned": "1943-11-10",
+  "joins": {
+    "date": "1943-12-15",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Chikaskia (AO-54)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

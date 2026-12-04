@@ -1,0 +1,18 @@
+{
+  "name": "Stratagem",
+  "class": "s-class-submarine-1931",
+  "navy": "britain",
+  "commissioned": "1943-10-09",
+  "joins": {
+    "date": "1944-05-27",
+    "base": "trincomalee",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-11-22"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Stratagem (P234)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

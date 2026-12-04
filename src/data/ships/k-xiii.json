@@ -1,0 +1,13 @@
+{
+  "name": "K XIII",
+  "class": "k-xi",
+  "navy": "netherlands",
+  "commissioned": "1926-03-29",
+  "fate": {
+    "kind": "scuttled",
+    "date": "1942-03-02"
+  },
+  "sources": [
+    "Wikipedia, \"HNLMS K XIII\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

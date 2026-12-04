@@ -1,0 +1,13 @@
+{
+  "name": "Yaeyama",
+  "class": "yaeyama",
+  "navy": "japan",
+  "commissioned": "1932-08-31",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-09-24"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese minelayer Yaeyama\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

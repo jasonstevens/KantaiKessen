@@ -1,0 +1,14 @@
+{
+  "name": "I-19",
+  "class": "type-b",
+  "navy": "japan",
+  "commissioned": "1941-04-28",
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-11-25",
+    "how": "Depth charged and sunk by USS Radford"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine I-19\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

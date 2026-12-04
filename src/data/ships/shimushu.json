@@ -1,0 +1,13 @@
+{
+  "name": "Shimushu",
+  "class": "shimushu",
+  "navy": "japan",
+  "commissioned": "1940-06-30",
+  "fate": {
+    "kind": "survived",
+    "how": "Handed over to the Soviet Union"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese escort ship Shimushu\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

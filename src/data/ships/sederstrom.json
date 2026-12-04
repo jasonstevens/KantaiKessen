@@ -1,0 +1,19 @@
+{
+  "name": "Sederstrom",
+  "class": "evarts",
+  "navy": "unitedStates",
+  "commissioned": "1943-09-11",
+  "joins": {
+    "date": "1944-01-15",
+    "base": "noumea",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrapping"
+  },
+  "sources": [
+    "Wikipedia, \"USS Sederstrom (DE-31)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+}

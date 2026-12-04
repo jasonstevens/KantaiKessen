@@ -1,0 +1,13 @@
+{
+  "name": "Tautog",
+  "class": "tambor",
+  "navy": "unitedStates",
+  "commissioned": "1940-07-03",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Tautog (SS-199)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Mississinewa",
+  "class": "cimarron",
+  "navy": "unitedStates",
+  "commissioned": "1944-05-19",
+  "joins": {
+    "date": "1944-06-24",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-11-20",
+    "how": "Sunk by Japanese Kaiten manned torpedo off the western Caroline Islands"
+  },
+  "sources": [
+    "Wikipedia, \"USS Mississinewa (AO-59)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

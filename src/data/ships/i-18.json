@@ -1,0 +1,14 @@
+{
+  "name": "I-18",
+  "class": "type-c",
+  "navy": "japan",
+  "commissioned": "1941-01-31",
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-02-11",
+    "how": "Sunk in the Coral Sea"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine I-18\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

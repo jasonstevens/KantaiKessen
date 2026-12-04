@@ -1,0 +1,13 @@
+{
+  "name": "Ro-23",
+  "class": "kaichu",
+  "navy": "japan",
+  "commissioned": "1923-04-28",
+  "fate": {
+    "kind": "survived",
+    "how": "Hulked"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine Ro-23\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

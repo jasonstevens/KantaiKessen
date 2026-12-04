@@ -1,0 +1,19 @@
+{
+  "name": "Newport",
+  "class": "tacoma",
+  "navy": "unitedStates",
+  "commissioned": "1944-09-08",
+  "joins": {
+    "date": "1945-01-06",
+    "base": "pearl-harbor",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to Soviet Navy"
+  },
+  "sources": [
+    "Wikipedia, \"USS Newport (PF-27)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: four months after she commissioned, her article giving no day. UNSURE."
+}

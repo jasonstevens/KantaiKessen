@@ -429,6 +429,168 @@
         "sanae"
       ],
       "notes": "Destroyers, at their flotilla's base or last known port."
+    },
+    {
+      "base": "palau",
+      "ships": [
+        "chitose",
+        "chiyoda",
+        "mizuho",
+        "itsukushima",
+        "yaeyama"
+      ],
+      "notes": "Placed by rule (b4): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
+    },
+    {
+      "base": "kwajalein",
+      "ships": [
+        "kamoi",
+        "tender-jingei",
+        "tender-chogei",
+        "hokoku-maru",
+        "aikoku-maru"
+      ],
+      "notes": "Placed by rule (b4): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
+    },
+    {
+      "base": "samah",
+      "ships": [
+        "notoro",
+        "kamikawa-maru",
+        "kiyokawa-maru",
+        "kimikawa-maru",
+        "hatsutaka",
+        "aotaka",
+        "wakataka"
+      ],
+      "notes": "Placed by rule (b4): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
+    },
+    {
+      "base": "truk",
+      "ships": [
+        "okinoshima",
+        "kongo-maru",
+        "kinryu-maru",
+        "kiyosumi-maru"
+      ],
+      "notes": "Placed by rule (b4): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
+    },
+    {
+      "base": "saipan",
+      "ships": [
+        "tsugaru"
+      ],
+      "notes": "Placed by rule (b4): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
+    },
+    {
+      "base": "takao",
+      "ships": [
+        "shirataka"
+      ],
+      "notes": "Placed by rule (b4): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
+    },
+    {
+      "base": "kure",
+      "ships": [
+        "akashi",
+        "shiretoko",
+        "erimo",
+        "sata",
+        "tsurumi",
+        "shiriya",
+        "iro",
+        "ondo",
+        "hayatomo",
+        "naruto",
+        "kyokuto-maru",
+        "kenyo-maru",
+        "kokuyo-maru",
+        "shinkoku-maru",
+        "toho-maru",
+        "toei-maru",
+        "nippon-maru",
+        "akebono-maru"
+      ],
+      "notes": "Placed by rule (b4): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
+    },
+    {
+      "base": "cam-ranh-bay",
+      "ships": [
+        "asahi"
+      ],
+      "notes": "Placed by rule (b4): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
+    },
+    {
+      "base": "kwajalein",
+      "ships": [
+        "i-5",
+        "i-8",
+        "i-9",
+        "i-10",
+        "i-15",
+        "i-17",
+        "i-19",
+        "i-21",
+        "i-23",
+        "i-26",
+        "i-16",
+        "i-18",
+        "i-20",
+        "i-22",
+        "i-24",
+        "i-168",
+        "i-121",
+        "i-122",
+        "i-123",
+        "i-124"
+      ],
+      "notes": "Placed by rule (b2): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
+    },
+    {
+      "base": "truk",
+      "ships": [
+        "ro-11",
+        "ro-12",
+        "ro-13",
+        "ro-14",
+        "ro-15",
+        "ro-16",
+        "ro-17",
+        "ro-18",
+        "ro-19",
+        "ro-22",
+        "ro-23",
+        "ro-24",
+        "ro-25",
+        "ro-26",
+        "ro-27",
+        "ro-28",
+        "ro-29",
+        "ro-30",
+        "ro-31",
+        "ro-32",
+        "ro-33",
+        "ro-34"
+      ],
+      "notes": "Placed by rule (b2): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
+    },
+    {
+      "base": "ominato",
+      "ships": [
+        "shimushu",
+        "ishigaki",
+        "hachijo",
+        "kunashiri"
+      ],
+      "notes": "Placed by rule (b2): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
+    },
+    {
+      "base": "mako",
+      "ships": [
+        "hiyodori",
+        "tomozuru"
+      ],
+      "notes": "Placed by rule (b2): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
     }
   ],
   "laidUp": [],

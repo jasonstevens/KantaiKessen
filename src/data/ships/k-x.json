@@ -1,0 +1,14 @@
+{
+  "name": "K X",
+  "class": "k-viii",
+  "navy": "netherlands",
+  "commissioned": "1923-09-24",
+  "fate": {
+    "kind": "scuttled",
+    "date": "1942-03-02",
+    "how": "Scuttled *Scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"HNLMS K X\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "I-30",
+  "class": "hokoku-maru",
+  "navy": "japan",
+  "commissioned": "1942-02-28",
+  "fate": {
+    "kind": "survived",
+    "how": "Sunk by mine, later salvaged and scrapped, 1959-1960"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine I-30\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

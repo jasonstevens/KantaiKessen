@@ -1,0 +1,17 @@
+{
+  "name": "Ira Jeffery",
+  "class": "buckley",
+  "navy": "unitedStates",
+  "commissioned": "1943-08-15",
+  "joins": {
+    "date": "1945-06-18",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Ira Jeffery (DE-63)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}
