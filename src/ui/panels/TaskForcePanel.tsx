@@ -3,6 +3,7 @@ import { formatTime, formatZone, zoneOffsetHours } from '../../sim/core/clock.ts
 import type { BaseView, TaskForceView } from '../../sim/view.ts'
 import { routeLengthNmi } from '../../sim/world/pathfinding.ts'
 import { formatBearing, formatDuration, formatNmi, formatPosition } from '../format.ts'
+import { describeLight, describeWeather } from '../intel/conditions.ts'
 import { ShipList, fuelPercent } from './ShipList.tsx'
 
 interface TaskForcePanelProps {
@@ -52,6 +53,14 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
         <dd>{formatTime(time, zone)} ({formatZone(zone)})</dd>
         <dt>Course</dt>
         <dd>{under ? formatBearing(taskForce.heading) : 'Stopped'}</dd>
+        <dt>Light</dt>
+        <dd>{describeLight(taskForce.conditions)}</dd>
+        <dt>Weather</dt>
+        <dd>{describeWeather(taskForce.conditions.weather)}</dd>
+        <dt>Visibility</dt>
+        <dd>{taskForce.conditions.weather.visibilityNmi.toLocaleString('en-GB')} nmi</dd>
+        <dt>Wind</dt>
+        <dd>{taskForce.conditions.weather.windKnots} knots from {formatBearing(taskForce.conditions.weather.windFrom)}, sea state {taskForce.conditions.weather.seaState}</dd>
       </dl>
       <label className="field">
         <span>Speed (knots)</span>

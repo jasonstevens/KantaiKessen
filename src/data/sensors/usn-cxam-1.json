@@ -1,0 +1,12 @@
+{
+  "name": "CXAM-1",
+  "navy": "unitedStates",
+  "kind": "radar",
+  "role": "airSearch",
+  "from": "1941-10-01",
+  "surfaceRangeNmi": 14,
+  "sources": [
+    "Wikipedia, \"CXAM radar\": fourteen sets, \"slight improvements over the CXAM design\", the first dated installation October 1941 (Texas)."
+  ],
+  "notes": "The range against ships is the CXAM's: no separate figure for the CXAM-1 was found."
+}

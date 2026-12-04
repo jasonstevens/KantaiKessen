@@ -1,0 +1,12 @@
+{
+  "name": "Type 273",
+  "navy": "britain",
+  "kind": "radar",
+  "role": "surfaceSearch",
+  "from": "1941-08-01",
+  "surfaceRangeNmi": 25,
+  "sources": [
+    "NavWeaps, \"British Radar Equipment of World War II\": Type 273, surface warning for cruisers and battleships, 10 cm, range 10 to 25 nm, operational 1941."
+  ],
+  "notes": "The upper figure of the range is taken as a large ship's. NavWeaps gives only the year; August 1941, when Prince of Wales is remembered to have been fitted, stands for it and needs checking."
+}

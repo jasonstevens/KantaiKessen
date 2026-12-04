@@ -185,11 +185,28 @@ const FATES = [
   'survived',
 ] as const
 
+/** What a radar set is chiefly for. */
+export const SENSOR_ROLES = ['airSearch', 'fireControl', 'surfaceSearch'] as const
+
+export const sensorSchema = z.strictObject({
+  name: z.string().min(1),
+  navy,
+  kind: z.enum(['radar']),
+  role: z.enum(SENSOR_ROLES),
+  /** The day the set first went to sea. */
+  from: date,
+  /** The range at which it finds a large ship, in nautical miles. */
+  surfaceRangeNmi: z.number().positive(),
+  ...sourced,
+})
+
 export const shipSchema = z.strictObject({
   name: z.string().min(1),
   class: id,
   navy,
   commissioned: date,
+  /** The radar sets she carried, each from the day it was fitted until the day it was taken out, if it was. */
+  sensors: z.array(z.strictObject({ sensor: id, from: date, until: date.optional() })).optional(),
   /** What became of it, for the score against history; the war itself may go otherwise. */
   fate: z.strictObject({
     kind: z.enum(FATES),
@@ -303,6 +320,7 @@ export type Gun = z.infer<typeof gunSchema>
 export type Torpedo = z.infer<typeof torpedoSchema>
 export type ShipClass = z.infer<typeof classSchema>
 export type ShipRecord = z.infer<typeof shipSchema>
+export type Sensor = z.infer<typeof sensorSchema>
 export type Base = z.infer<typeof baseSchema>
 export type ScenarioNavy = z.infer<typeof scenarioNavySchema>
 /** A scenario with every navy's ships together. */
@@ -318,6 +336,7 @@ export interface GameData {
   guns: Record<string, Gun>
   rangeTables: Record<string, RangeTable>
   scenarios: Record<string, Scenario>
+  sensors: Record<string, Sensor>
   ships: Record<string, ShipRecord>
   torpedoes: Record<string, Torpedo>
 }
@@ -331,6 +350,7 @@ export const DATA_KINDS = {
   classes: classSchema,
   guns: gunSchema,
   rangeTables: rangeTableSchema,
+  sensors: sensorSchema,
   ships: shipSchema,
   torpedoes: torpedoSchema,
 } as const

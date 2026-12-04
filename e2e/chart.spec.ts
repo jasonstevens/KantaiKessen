@@ -215,3 +215,48 @@ test('a war opens from either start date on either side, with the fleets where t
   await expect(panel).toContainText('Fleet carriers')
   await expect(panel).toContainText('fit for sea')
 })
+
+test('the enemy is shown only as contacts, which the message log and intelligence panel lead to', async ({ page }) => {
+  await startWar(page)
+  const log = page.getByRole('region', { name: 'Messages' })
+  const intelligence = page.getByRole('complementary', { name: 'Intelligence' })
+  const contact = page.getByRole('complementary', { name: 'Contact' })
+  await expect(log.getByText('Nothing yet.')).toBeVisible()
+
+  // Nothing of the enemy is known when the war opens.
+  await page.getByRole('button', { name: 'Intelligence', exact: true }).click()
+  await expect(intelligence.getByText(/^No contacts\./)).toBeVisible()
+  await intelligence.getByRole('button', { name: 'Close' }).click()
+  await expect(intelligence).toBeHidden()
+
+  // Guam's lookouts sight the cruisers covering its invasion on 9 December, and then make them out.
+  await page.getByRole('button', { name: '14,400×' }).click()
+  await page.getByRole('button', { name: 'Resume' }).click()
+  await expect(log.getByText(/^Contact \d+ identified: 4 heavy cruisers\.$/)).toBeVisible({ timeout: 30_000 })
+  await page.getByRole('button', { name: 'Pause' }).click()
+  await expect(log.getByText(/^Contact \d+ sighted: about \d+ ships?\.$/)).toBeVisible()
+
+  // The message goes to the contact.
+  await log.getByText(/^Contact \d+ identified/).click()
+  await expect(contact.getByRole('heading', { level: 2 })).toHaveText(/^Contact \d+$/)
+  await expect(contact.getByRole('listitem').filter({ hasText: 'Furutaka' }).first()).toBeVisible()
+  await expect(contact.getByText('4 heavy cruisers')).toBeVisible()
+
+  // So does the intelligence panel, and the log can be narrowed and hidden.
+  await page.getByRole('button', { name: /^Intelligence/ }).click()
+  await expect(intelligence.getByText('Aoba, Kinugasa, Furutaka, Kako')).toBeVisible()
+  await intelligence.getByRole('button', { name: /^Contact \d+/ }).click()
+  await expect(contact).toBeVisible()
+  await log.getByLabel('Show').selectOption('ships')
+  await expect(log.getByText(/^Contact \d+ sighted/)).toBeHidden()
+  await log.getByRole('button', { name: 'Hide' }).click()
+  await expect(log.getByRole('list')).toBeHidden()
+
+  // A task force's panel says what it can see by.
+  await page.getByRole('navigation', { name: 'Forces' }).getByRole('button', { name: /^Sydney/ }).click()
+  await page.getByRole('complementary', { name: 'Base' }).getByRole('button', { name: 'Select all' }).click()
+  await page.getByRole('complementary', { name: 'Base' }).getByRole('button', { name: /^Form task force/ }).click()
+  const panel = page.getByRole('complementary', { name: 'Task force' })
+  await expect(panel.getByText('Visibility')).toBeVisible()
+  await expect(panel.getByText(/^(Day|Night|Twilight)/)).toBeVisible()
+})

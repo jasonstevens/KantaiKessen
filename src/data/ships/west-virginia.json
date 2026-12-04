@@ -3,12 +3,20 @@
   "class": "colorado",
   "navy": "unitedStates",
   "commissioned": "1923-12-01",
+  "sensors": [
+    {
+      "sensor": "usn-cxam-1",
+      "from": "1941-10-01"
+    }
+  ],
   "fate": {
     "kind": "survived",
     "date": "1947-01-09",
     "how": "Decommissioned into reserve; sold for scrap in 1959"
   },
   "sources": [
-    "Wikipedia, \"USS West Virginia (BB-48)\", and the Dictionary of American Naval Fighting Ships entry it follows."
-  ]
+    "Wikipedia, \"USS West Virginia (BB-48)\", and the Dictionary of American Naval Fighting Ships entry it follows.",
+    "Wikipedia, \"CXAM radar\": the ships the first six CXAM and fourteen CXAM-1 sets went to."
+  ],
+  "notes": "The day her CXAM-1 was fitted is not in the source; October 1941, the one dated installation of the batch, stands for it."
 }

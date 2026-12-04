@@ -3,6 +3,12 @@
   "class": "pensacola",
   "navy": "unitedStates",
   "commissioned": "1930-02-06",
+  "sensors": [
+    {
+      "sensor": "usn-cxam",
+      "from": "1940-08-31"
+    }
+  ],
   "fate": {
     "kind": "expended",
     "date": "1948-11-10",
@@ -10,6 +16,7 @@
   },
   "sources": [
     "Wikipedia, \"USS Pensacola (CA-24)\": commissioning and fate.",
-    "Dictionary of American Naval Fighting Ships, \"Pensacola\" (CA-24), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs."
+    "Dictionary of American Naval Fighting Ships, \"Pensacola\" (CA-24), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs.",
+    "Wikipedia, \"CXAM radar\": the ships the first six CXAM and fourteen CXAM-1 sets went to."
   ]
 }

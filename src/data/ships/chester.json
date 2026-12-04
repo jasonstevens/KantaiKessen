@@ -3,6 +3,12 @@
   "class": "northampton",
   "navy": "unitedStates",
   "commissioned": "1930-06-24",
+  "sensors": [
+    {
+      "sensor": "usn-cxam",
+      "from": "1940-08-31"
+    }
+  ],
   "fate": {
     "kind": "survived",
     "date": "1946-06-10",
@@ -10,6 +16,7 @@
   },
   "sources": [
     "Wikipedia, \"USS Chester (CA-27)\": commissioning and fate.",
-    "Dictionary of American Naval Fighting Ships, \"Chester\" (CA-27), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs."
+    "Dictionary of American Naval Fighting Ships, \"Chester\" (CA-27), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs.",
+    "Wikipedia, \"CXAM radar\": the ships the first six CXAM and fourteen CXAM-1 sets went to."
   ]
 }

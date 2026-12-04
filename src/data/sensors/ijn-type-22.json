@@ -1,0 +1,12 @@
+{
+  "name": "Type 22",
+  "navy": "japan",
+  "kind": "radar",
+  "role": "surfaceSearch",
+  "from": "1942-05-01",
+  "surfaceRangeNmi": 19,
+  "sources": [
+    "From memory of the standard accounts (Nakagawa, \"Japanese Radar and Related Weapons of World War II\"; combinedfleet.com): first fitted to Hyuga in May 1942; a battleship at about 35 km."
+  ],
+  "notes": "Not re-read: NavWeaps' Japanese radar page could not be fetched. The range and date need a source checked."
+}

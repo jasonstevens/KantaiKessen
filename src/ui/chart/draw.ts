@@ -1,6 +1,6 @@
 import { type GeoPermissibleObjects, type GeoProjection, geoArea, geoDistance, geoPath } from 'd3-geo'
 import type { Side, TaskForce } from '../../sim/unit/taskForce.ts'
-import type { BaseView } from '../../sim/view.ts'
+import type { BaseView, ContactView } from '../../sim/view.ts'
 import { CHART_EAST, CHART_NORTH, CHART_SOUTH, CHART_WEST, chartLon, fromChartLon } from '../../sim/world/extent.ts'
 import { type Position, destination } from '../../sim/world/geometry.ts'
 import type { Land, LandPiece } from './land.ts'
@@ -11,6 +11,10 @@ export interface ChartScene {
   land: Land
   taskForces: readonly TaskForce[]
   bases: readonly BaseView[]
+  contacts: readonly ContactView[]
+  /** The war's time, for a contact's age. */
+  time: number
+  selectedContactId: number | undefined
   /** The side looking at the chart. */
   side: Side
   selectedId: number | undefined
@@ -29,6 +33,7 @@ const COLOURS = {
   own: '#ffffff',
   ownFill: '#1f5a80',
   enemy: '#ff8f7a',
+  enemyFill: '#7a2a1f',
   baseEmpty: 'rgba(12, 36, 54, 0.6)',
   route: 'rgba(255, 255, 255, 0.9)',
   selected: '#ffdc5e',
@@ -269,6 +274,7 @@ interface Name {
   y: number
   font: string
   rank: number
+  colour?: string
 }
 
 /** The names waiting to be written on the chart being drawn. */
@@ -282,7 +288,7 @@ function drawNames(context: CanvasRenderingContext2D): void {
     const box = { left: name.x - 2, right: name.x + context.measureText(name.text).width + 2, top: name.y - 12, bottom: name.y + 4 }
     if (name.rank > 0 && written.some(other => box.left < other.right && box.right > other.left && box.top < other.bottom && box.bottom > other.top)) continue
     written.push(box)
-    drawText(context, name.text, name.x, name.y, COLOURS.label)
+    drawText(context, name.text, name.x, name.y, name.colour ?? COLOURS.label)
   }
   names = []
 }
@@ -351,6 +357,60 @@ function drawTaskForce(context: CanvasRenderingContext2D, { view, selectedId }: 
   names.push({ text: taskForce.name, x: x + radius + 8, y: y + 4, font: '600 12px system-ui, sans-serif', rank: selected ? 0 : 1 })
 }
 
+/** How long ago, briefly: "25 min", "7 h", "3 d". */
+export function contactAge(seconds: number): string {
+  const minutes = Math.round(seconds / 60)
+  if (minutes < 60) return `${minutes} min`
+  const hours = Math.round(minutes / 60)
+  return hours < 48 ? `${hours} h` : `${Math.round(hours / 24)} d`
+}
+
+/**
+ * A contact: a diamond in the enemy's colour where it was last reported. One still in sight is solid, with a line
+ * on its course where that is known; one that has been lost is hollow and dashed, with how long ago it was seen.
+ */
+function drawContact(context: CanvasRenderingContext2D, { view, time, selectedContactId }: ChartScene, contact: ContactView): void {
+  const at = project(view, contact.position)
+  if (!at) return
+  const { x, y } = at
+  const selected = contact.id === selectedContactId
+  const radius = 7
+  context.lineWidth = 2
+  context.strokeStyle = selected ? COLOURS.selected : COLOURS.enemy
+  if (contact.held && contact.heading !== undefined && (contact.speedKnots ?? 0) > 0) {
+    const ahead = project(view, destination(contact.position, contact.heading, (60 * 20) / view.camera.scale))
+    const length = ahead ? Math.hypot(ahead.x - x, ahead.y - y) : 0
+    if (ahead && length > 0) {
+      context.beginPath()
+      context.moveTo(x + ((ahead.x - x) / length) * radius, y + ((ahead.y - y) / length) * radius)
+      context.lineTo(x + ((ahead.x - x) / length) * (radius + 12), y + ((ahead.y - y) / length) * (radius + 12))
+      context.stroke()
+    }
+  }
+  context.beginPath()
+  context.moveTo(x, y - radius)
+  context.lineTo(x + radius, y)
+  context.lineTo(x, y + radius)
+  context.lineTo(x - radius, y)
+  context.closePath()
+  if (contact.held) {
+    context.fillStyle = COLOURS.enemyFill
+    context.fill()
+  } else {
+    context.setLineDash([3, 3])
+  }
+  context.stroke()
+  context.setLineDash([])
+  if (selected) {
+    context.beginPath()
+    context.arc(x, y, radius + 6, 0, Math.PI * 2)
+    context.lineWidth = 1
+    context.stroke()
+  }
+  const age = contact.held ? '' : ` (${contactAge(time - contact.lastSeen)})`
+  names.push({ text: `Contact ${contact.id}${age}`, x: x + radius + 8, y: y + 4, font: '600 12px system-ui, sans-serif', rank: selected ? 0 : 1, colour: COLOURS.enemy })
+}
+
 /** Draws the whole chart. */
 export function drawChart(context: CanvasRenderingContext2D, scene: ChartScene, pixelRatio: number): void {
   const { view } = scene
@@ -381,6 +441,7 @@ export function drawChart(context: CanvasRenderingContext2D, scene: ChartScene, 
   const selected = scene.taskForces.find(taskForce => taskForce.id === scene.selectedId)
   if (selected) drawRoute(context, scene, selected, path)
   for (const base of scene.bases) drawBase(context, scene, base)
+  for (const contact of scene.contacts) drawContact(context, scene, contact)
   for (const taskForce of scene.taskForces) drawTaskForce(context, scene, taskForce)
   drawNames(context)
 }

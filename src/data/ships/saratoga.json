@@ -3,12 +3,20 @@
   "class": "lexington",
   "navy": "unitedStates",
   "commissioned": "1927-11-16",
+  "sensors": [
+    {
+      "sensor": "usn-cxam-1",
+      "from": "1941-10-01"
+    }
+  ],
   "fate": {
     "kind": "expended",
     "date": "1946-07-25",
     "how": "Sunk by the second atomic test at Bikini"
   },
   "sources": [
-    "Wikipedia, \"USS Saratoga (CV-3)\", and the Dictionary of American Naval Fighting Ships entry it follows."
-  ]
+    "Wikipedia, \"USS Saratoga (CV-3)\", and the Dictionary of American Naval Fighting Ships entry it follows.",
+    "Wikipedia, \"CXAM radar\": the ships the first six CXAM and fourteen CXAM-1 sets went to."
+  ],
+  "notes": "The day her CXAM-1 was fitted is not in the source; October 1941, the one dated installation of the batch, stands for it."
 }

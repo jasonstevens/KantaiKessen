@@ -3,6 +3,16 @@
   "class": "king-george-v",
   "navy": "britain",
   "commissioned": "1941-03-31",
+  "sensors": [
+    {
+      "sensor": "rn-type-273",
+      "from": "1941-08-01"
+    },
+    {
+      "sensor": "rn-type-284",
+      "from": "1941-05-01"
+    }
+  ],
   "fate": {
     "kind": "sunk",
     "date": "1941-12-10",
@@ -10,6 +20,8 @@
   },
   "sources": [
     "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Prince of Wales\".",
-    "uboat.net, Allied Warships: HMS Prince of Wales."
-  ]
+    "uboat.net, Allied Warships: HMS Prince of Wales.",
+    "From memory: Type 284 as completed, Type 273 fitted in the summer of 1941."
+  ],
+  "notes": "Her radar fit is from memory of her standard histories, not re-read, and needs a source checked."
 }

@@ -3,6 +3,12 @@
   "class": "yorktown",
   "navy": "unitedStates",
   "commissioned": "1937-09-30",
+  "sensors": [
+    {
+      "sensor": "usn-cxam",
+      "from": "1940-08-31"
+    }
+  ],
   "fate": {
     "kind": "sunk",
     "date": "1942-06-07",
@@ -10,6 +16,7 @@
   },
   "sources": [
     "Wikipedia, \"USS Yorktown (CV-5)\", and the Dictionary of American Naval Fighting Ships entry it follows.",
-    "Commander in Chief, Pacific Fleet, \"Battle of Midway\" report of 28 June 1942 (ibiblio.org/hyperwar/USN/rep/Midway/Midway-CinCPac.html), paragraph 65: sank at 0501 on 7 June in about 30-36 N, 176-34 W."
+    "Commander in Chief, Pacific Fleet, \"Battle of Midway\" report of 28 June 1942 (ibiblio.org/hyperwar/USN/rep/Midway/Midway-CinCPac.html), paragraph 65: sank at 0501 on 7 June in about 30-36 N, 176-34 W.",
+    "Wikipedia, \"CXAM radar\": the ships the first six CXAM and fourteen CXAM-1 sets went to."
   ]
 }

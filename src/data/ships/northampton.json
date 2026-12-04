@@ -3,6 +3,12 @@
   "class": "northampton",
   "navy": "unitedStates",
   "commissioned": "1930-05-17",
+  "sensors": [
+    {
+      "sensor": "usn-cxam",
+      "from": "1940-08-31"
+    }
+  ],
   "fate": {
     "kind": "sunk",
     "date": "1942-12-01",
@@ -10,6 +16,7 @@
   },
   "sources": [
     "Wikipedia, \"USS Northampton (CA-26)\": commissioning and fate.",
-    "Dictionary of American Naval Fighting Ships, \"Northampton\" (CA-26), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs."
+    "Dictionary of American Naval Fighting Ships, \"Northampton\" (CA-26), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs.",
+    "Wikipedia, \"CXAM radar\": the ships the first six CXAM and fourteen CXAM-1 sets went to."
   ]
 }

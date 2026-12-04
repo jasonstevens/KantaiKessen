@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Side, TaskForce } from '../../sim/unit/taskForce.ts'
-import type { BaseView } from '../../sim/view.ts'
+import type { BaseView, ContactView } from '../../sim/view.ts'
 import { inChart } from '../../sim/world/extent.ts'
 import type { Position } from '../../sim/world/geometry.ts'
 import { formatPosition } from '../format.ts'
@@ -12,14 +12,18 @@ import { type Camera, type ChartView, type Size, clampCamera, initialCamera, pan
 interface ChartProps {
   taskForces: readonly TaskForce[]
   bases: readonly BaseView[]
+  contacts: readonly ContactView[]
+  /** The war's time. */
+  time: number
   /** The side looking at the chart. */
   side: Side
   selectedId: number | undefined
+  selectedContactId: number | undefined
   selectedBaseId: string | undefined
   /** Where the chart is to centre, each time its key changes. */
   focus: { position: Position; key: number } | undefined
-  /** A click on the chart: the task force under it, else the base under it, else neither. */
-  onSelect: (taskForceId: number | undefined, baseId: string | undefined) => void
+  /** A click on the chart: the task force under it, else the contact, else the base, else none of them. */
+  onSelect: (taskForceId: number | undefined, baseId: string | undefined, contactId: number | undefined) => void
   /** A right-click on the chart: where the selected task force is to go, and the base there if it was on one. */
   onDestination: (position: Position, baseId: string | undefined) => void
 }
@@ -46,7 +50,7 @@ function storedGlobe(): boolean {
 }
 
 export function Chart(props: ChartProps) {
-  const { taskForces, bases, side, selectedId, selectedBaseId, focus, onSelect, onDestination } = props
+  const { taskForces, bases, contacts, time, side, selectedId, selectedContactId, selectedBaseId, focus, onSelect, onDestination } = props
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [size, setSize] = useState<Size>({ width: 0, height: 0 })
   const [camera, setCamera] = useState<Camera>()
@@ -124,7 +128,7 @@ export function Chart(props: ChartProps) {
       canvas.width = Math.round(size.width * pixelRatio)
       canvas.height = Math.round(size.height * pixelRatio)
     }
-    drawChart(context, { view, land: { coarse, fine }, taskForces, bases, side, selectedId, selectedBaseId }, pixelRatio)
+    drawChart(context, { view, land: { coarse, fine }, taskForces, bases, contacts, time, side, selectedId, selectedContactId, selectedBaseId }, pixelRatio)
   })
 
   /** The scale at the centre of the view, where it is true in both projections. */
@@ -173,19 +177,20 @@ export function Chart(props: ChartProps) {
     return position && inChart(position.lat, position.lon) ? position : undefined
   }
 
-  function taskForceAt(event: React.MouseEvent): number | undefined {
+  /** The nearest of some task forces or contacts within reach of the pointer. */
+  function markAt(event: React.MouseEvent, marks: readonly { id: number; position: Position }[]): number | undefined {
     if (!view) return undefined
     const bounds = event.currentTarget.getBoundingClientRect()
     const x = event.clientX - bounds.left
     const y = event.clientY - bounds.top
     let best: number | undefined
     let bestDistance = PICK_RADIUS
-    for (const taskForce of taskForces) {
-      const at = project(view, taskForce.position)
+    for (const mark of marks) {
+      const at = project(view, mark.position)
       if (!at) continue
       const distance = Math.hypot(at.x - x, at.y - y)
       if (distance <= bestDistance) {
-        best = taskForce.id
+        best = mark.id
         bestDistance = distance
       }
     }
@@ -247,8 +252,9 @@ export function Chart(props: ChartProps) {
           const dragging = drag.current
           drag.current = undefined
           if (!dragging || dragging.moved) return
-          const taskForceId = taskForceAt(event)
-          onSelect(taskForceId, taskForceId === undefined ? baseAt(event) : undefined)
+          const taskForceId = markAt(event, taskForces)
+          const contactId = taskForceId === undefined ? markAt(event, contacts) : undefined
+          onSelect(taskForceId, taskForceId === undefined && contactId === undefined ? baseAt(event) : undefined, contactId)
         }}
         onPointerLeave={() => setPointer(undefined)}
         onContextMenu={event => {

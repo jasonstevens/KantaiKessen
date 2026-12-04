@@ -1,0 +1,12 @@
+{
+  "name": "Type 21",
+  "navy": "japan",
+  "kind": "radar",
+  "role": "airSearch",
+  "from": "1942-05-01",
+  "surfaceRangeNmi": 11,
+  "sources": [
+    "From memory of the standard accounts (Nakagawa, \"Japanese Radar and Related Weapons of World War II\"; combinedfleet.com): first fitted to Ise in May 1942; surface ships at about 20 km."
+  ],
+  "notes": "Not re-read: NavWeaps' Japanese radar page could not be fetched. The range and date need a source checked."
+}

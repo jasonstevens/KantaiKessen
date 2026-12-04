@@ -73,6 +73,12 @@ export function checkData(data: GameData, mask: LandMask): string[] {
     if (!data.classes[ship.class]) problems.push(`${at}: its class "${ship.class}" is not in classes/.`)
     if (LOSSES.includes(ship.fate.kind) && !ship.fate.date) problems.push(`${at}: a lost ship needs the date it was lost.`)
     if (ship.fate.date && ship.fate.date < ship.commissioned) problems.push(`${at}: its fate is dated before it commissioned.`)
+    for (const fit of ship.sensors ?? []) {
+      const sensor = data.sensors[fit.sensor]
+      if (!sensor) problems.push(`${at}: its sensor "${fit.sensor}" is not in sensors/.`)
+      else if (fit.from < sensor.from) problems.push(`${at}: carries "${fit.sensor}" before the set first went to sea.`)
+      if (fit.until && fit.until <= fit.from) problems.push(`${at}: a sensor is taken out before it is fitted.`)
+    }
   }
 
   for (const [id, base] of Object.entries(data.bases)) {

@@ -51,6 +51,18 @@ Naval Battles II's files.
 - **Bases:** positions from the harbours' charted anchorages to the nearest minute, moved where needed to the
   nearest water the land mask has open to the sea; dates of capture from the standard campaign histories.
 
+## Radar
+
+- `src/data/sensors/` has one file per set, with the day it first went to sea and the range at which it finds a
+  large ship; a ship's `sensors` say which she carried and from when.
+- Read for this: Wikipedia's "CXAM radar" (the range against ships, from "U.S. Radar: Operational Characteristics
+  of Radar Classified by Tactical Application", and the ships the twenty sets went to) and NavWeaps' radar pages
+  for the United States and Britain (SG, Type 273, Type 284).
+- **From memory, to be checked against a source:** the Japanese Type 21 and Type 22 (NavWeaps' Japanese radar page
+  could not be fetched), and the fits of Prince of Wales, Repulse, Ise and Hyuga. Each says so in its file.
+- Where a source gives a set's year but not the day it was fitted, a stated day stands for it, noted in the file.
+- Not in yet: SC, SK, FC and FD, Type 13, and every fit after mid-1942, which come with the ships' refits.
+
 ## Guns and range tables
 
 - **Source:** each gun's file holds what is published for it: calibre, shells, muzzle velocity, rate of fire, its

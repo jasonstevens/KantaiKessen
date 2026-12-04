@@ -1,5 +1,6 @@
 import { ownerAt, scenarioStart, sideOf, timeOfDate } from '../data/check.ts'
 import type { GameData } from '../data/schema.ts'
+import { tell } from '../detect/messages.ts'
 import { classOf, maxSpeedKnots } from '../logistics/fuel.ts'
 import type { TaskForce } from '../unit/taskForce.ts'
 import { STATE_FORMAT, type ShipState, type SimState, type World } from '../state.ts'
@@ -26,6 +27,8 @@ export function createWar(world: World, scenarioId: string, seed: number): SimSt
     taskForces: [],
     ships: [],
     bases: [],
+    contacts: [],
+    messages: [],
     log: [],
   }
   for (const [id, base] of Object.entries(data.bases)) {
@@ -78,12 +81,18 @@ export function createWar(world: World, scenarioId: string, seed: number): SimSt
  */
 export function updateShips(state: SimState, data: GameData): void {
   for (const ship of state.ships) {
-    if (ship.laidUp && ship.laidUp.until <= state.time) delete ship.laidUp
+    if (ship.laidUp && ship.laidUp.until <= state.time) {
+      delete ship.laidUp
+      const position = ship.base === undefined ? undefined : data.bases[ship.base]?.position
+      tell(state, { side: ship.side, kind: 'shipFit', shipId: ship.id, ...(ship.base !== undefined && { baseId: ship.base }), ...(position && { position: { ...position } }) })
+    }
     const arrives = ship.elsewhere?.arrives
     if (arrives && arrives.time <= state.time && state.bases.some(base => base.id === arrives.base && base.side === ship.side)) {
       ship.base = arrives.base
       ship.fuelTons = classOf(data, ship.id)?.fuel.tons ?? ship.fuelTons
       delete ship.elsewhere
+      const position = data.bases[arrives.base]?.position
+      tell(state, { side: ship.side, kind: 'shipArrived', shipId: ship.id, baseId: arrives.base, ...(position && { position: { ...position } }) })
     }
   }
 }

@@ -3,6 +3,12 @@
   "class": "ise",
   "navy": "japan",
   "commissioned": "1917-12-15",
+  "sensors": [
+    {
+      "sensor": "ijn-type-21",
+      "from": "1942-05-01"
+    }
+  ],
   "fate": {
     "kind": "sunk",
     "date": "1945-07-28",
@@ -10,6 +16,8 @@
   },
   "sources": [
     "combinedfleet.com, B. Hackett, S. Kingsepp and L. Ahlberg, \"IJN Ise: Tabular Record of Movement\".",
-    "Wikipedia, \"Japanese battleship Ise\", and the works it cites."
-  ]
+    "Wikipedia, \"Japanese battleship Ise\", and the works it cites.",
+    "From memory: the first Type 21 set, fitted for trial in May 1942."
+  ],
+  "notes": "Her radar fit is from memory of her standard histories, not re-read, and needs a source checked."
 }

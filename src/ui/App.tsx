@@ -3,6 +3,8 @@ import type { Position } from '../sim/world/geometry.ts'
 import { COMPRESSIONS } from '../worker/protocol.ts'
 import { Chart } from './chart/Chart.tsx'
 import { BasePanel } from './panels/BasePanel.tsx'
+import { ContactPanel } from './panels/ContactPanel.tsx'
+import { IntelligencePanel } from './panels/IntelligencePanel.tsx'
 import { TaskForcePanel } from './panels/TaskForcePanel.tsx'
 import { LoadDialog } from './save/LoadDialog.tsx'
 import { SaveDialog } from './save/SaveDialog.tsx'
@@ -10,6 +12,7 @@ import { type SaveSummary, readSave, writeSave } from './save/saves.ts'
 import { NewWarDialog } from './setup/NewWarDialog.tsx'
 import { SetupScreen } from './setup/SetupScreen.tsx'
 import { ForcesTree } from './shell/ForcesTree.tsx'
+import { MessageLog } from './shell/MessageLog.tsx'
 import { TopBar } from './shell/TopBar.tsx'
 import { useSim } from './sim/useSim.ts'
 
@@ -18,6 +21,8 @@ export function App() {
   const { view, paused, compression, setPaused, setCompression } = sim
   const [selectedId, setSelectedId] = useState<number>()
   const [selectedBaseId, setSelectedBaseId] = useState<string>()
+  const [selectedContactId, setSelectedContactId] = useState<number>()
+  const [intelligence, setIntelligence] = useState(false)
   const [dialog, setDialog] = useState<'save' | 'load' | 'newWar'>()
   /** The task forces there were when one was formed or detached, so the new one can be selected when it appears. */
   const [formedAmong, setFormedAmong] = useState<number[]>()
@@ -52,9 +57,15 @@ export function App() {
     setSelectedBaseId(undefined)
   }
 
-  function select(taskForceId: number | undefined, baseId: string | undefined): void {
+  function select(taskForceId: number | undefined, baseId: string | undefined, contactId?: number): void {
     setSelectedId(taskForceId)
     setSelectedBaseId(baseId)
+    setSelectedContactId(contactId)
+    if (taskForceId !== undefined || baseId !== undefined || contactId !== undefined) setIntelligence(false)
+  }
+
+  function goTo(position: Position): void {
+    setFocus({ position, key: (focus?.key ?? 0) + 1 })
   }
 
   async function loadSave(save: SaveSummary): Promise<void> {
@@ -74,6 +85,7 @@ export function App() {
 
   const selected = view.taskForces.find(taskForce => taskForce.id === selectedId)
   const selectedBase = selected ? undefined : view.bases.find(base => base.id === selectedBaseId)
+  const selectedContact = view.contacts.find(contact => contact.id === selectedContactId)
   const refusal = sim.refusal && sim.refusal.count > dismissed ? sim.refusal : undefined
   // The next number not yet used by a "Task force N" of the side's.
   const numbers = view.taskForces.map(taskForce => /^Task force (\d+)$/.exec(taskForce.name)?.[1]).filter(number => number !== undefined).map(Number)
@@ -88,6 +100,11 @@ export function App() {
         compression={compression}
         onPaused={setPaused}
         onCompression={setCompression}
+        contactsHeld={view.contacts.filter(contact => contact.held).length}
+        onIntelligence={() => {
+          select(undefined, undefined)
+          setIntelligence(!intelligence)
+        }}
         onNewWar={() => setDialog('newWar')}
         onSave={() => setDialog('save')}
         onLoad={() => setDialog('load')}
@@ -100,20 +117,24 @@ export function App() {
           onTaskForce={id => {
             select(id, undefined)
             const taskForce = view.taskForces.find(candidate => candidate.id === id)
-            if (taskForce) setFocus({ position: taskForce.position, key: (focus?.key ?? 0) + 1 })
+            if (taskForce) goTo(taskForce.position)
           }}
           onBase={id => {
             select(undefined, id)
             const base = view.bases.find(candidate => candidate.id === id)
-            if (base) setFocus({ position: base.position, key: (focus?.key ?? 0) + 1 })
+            if (base) goTo(base.position)
           }}
         />
+        <div className="centre">
         <main className="main">
           <Chart
             taskForces={view.taskForces}
             bases={view.bases}
+            contacts={view.contacts}
+            time={view.time}
             side={view.side}
             selectedId={selectedId}
+            selectedContactId={selectedContact?.id}
             selectedBaseId={selectedBase?.id}
             focus={focus}
             onSelect={select}
@@ -159,6 +180,19 @@ export function App() {
               }}
             />
           )}
+          {selectedContact && <ContactPanel contact={selectedContact} time={view.time} />}
+          {intelligence && !selected && !selectedBase && !selectedContact && (
+            <IntelligencePanel
+              contacts={view.contacts}
+              time={view.time}
+              onContact={id => {
+                select(undefined, undefined, id)
+                const contact = view.contacts.find(candidate => candidate.id === id)
+                if (contact) goTo(contact.position)
+              }}
+              onClose={() => setIntelligence(false)}
+            />
+          )}
           {refusal && (
             <p className="banner refusal" role="alert">
               {refusal.reason}
@@ -166,6 +200,16 @@ export function App() {
             </p>
           )}
         </main>
+        <MessageLog
+          messages={view.messages}
+          onMessage={message => {
+            if (message.contactId !== undefined && view.contacts.some(contact => contact.id === message.contactId)) select(undefined, undefined, message.contactId)
+            else if (message.taskForceId !== undefined && view.taskForces.some(taskForce => taskForce.id === message.taskForceId)) select(message.taskForceId, undefined)
+            else if (message.baseId !== undefined) select(undefined, message.baseId)
+            if (message.position) goTo(message.position)
+          }}
+        />
+        </div>
       </div>
       {dialog === 'save' && (
         <SaveDialog

@@ -84,6 +84,9 @@ that zooms from the whole ocean down to a single formation.
 - Reinforcements and withdrawals follow history; the player builds nothing.
 - Land fighting is strengths resolved daily, not manoeuvre.
 - Coastwatchers and signals intelligence are modelled.
+- Generated weather (the stand-in the user asked for): what it is made of (`doc/simulation/weather.md`, "As
+  built"). Detection: the ranges, levels and timings listed as judgement in `doc/simulation/detection.md`.
+- The message log keeps each side's last 400 messages and shows 200.
 - Weather: ERA5 as the reanalysis (it needs a free Copernicus account to download, and its licence terms checked
   before the files are committed), and cutting it to a 1° grid every six hours.
 - Damage control: the list of captain's decisions, and that an unanswered one is decided by the ship at its

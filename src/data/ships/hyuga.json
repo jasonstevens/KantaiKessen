@@ -3,6 +3,12 @@
   "class": "ise",
   "navy": "japan",
   "commissioned": "1918-04-30",
+  "sensors": [
+    {
+      "sensor": "ijn-type-22",
+      "from": "1942-05-01"
+    }
+  ],
   "fate": {
     "kind": "sunk",
     "date": "1945-07-24",
@@ -10,7 +16,8 @@
   },
   "sources": [
     "combinedfleet.com, B. Hackett, S. Kingsepp and L. Ahlberg, \"IJN Hyuga: Tabular Record of Movement\".",
-    "Wikipedia, \"Japanese battleship Hyūga\", and the works it cites."
+    "Wikipedia, \"Japanese battleship Hyūga\", and the works it cites.",
+    "From memory: the first Type 22 set, fitted for trial in May 1942."
   ],
-  "notes": "Bombed on 24 July 1945 and settled on the bottom over the following days. Turret No. 5 was destroyed by a breech explosion on 5 May 1942 and removed; she had ten 36 cm guns at Midway and after."
+  "notes": "Bombed on 24 July 1945 and settled on the bottom over the following days. Turret No. 5 was destroyed by a breech explosion on 5 May 1942 and removed; she had ten 36 cm guns at Midway and after. Her radar fit is from memory of her standard histories, not re-read, and needs a source checked."
 }

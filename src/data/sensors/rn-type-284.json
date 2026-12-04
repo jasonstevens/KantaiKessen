@@ -1,0 +1,11 @@
+{
+  "name": "Type 284",
+  "navy": "britain",
+  "kind": "radar",
+  "role": "fireControl",
+  "from": "1940-06-01",
+  "surfaceRangeNmi": 10,
+  "sources": [
+    "NavWeaps, \"British Radar Equipment of World War II\": Type 284, main gunnery for large ships, 50 cm, range 10 nm, operational June 1940, first fitted to HMS Nelson."
+  ]
+}

@@ -2,11 +2,13 @@ import type { SimTime } from './core/clock.ts'
 import type { RandomState } from './core/random.ts'
 import type { Command } from './command.ts'
 import type { GameData } from './data/schema.ts'
+import type { Contact } from './detect/contacts.ts'
+import type { Message } from './detect/messages.ts'
 import type { Side, TaskForce } from './unit/taskForce.ts'
 import type { LandMask } from './world/landMask.ts'
 
 /** Raised whenever the shape of the state changes; a save from another format is refused, not converted. */
-export const STATE_FORMAT = 3
+export const STATE_FORMAT = 4
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {
@@ -50,6 +52,10 @@ export interface SimState {
   taskForces: TaskForce[]
   ships: ShipState[]
   bases: BaseState[]
+  /** What each side knows of the other's task forces. */
+  contacts: Contact[]
+  /** What each side has been told, the oldest first. */
+  messages: Message[]
   log: LoggedCommand[]
 }
 
@@ -61,5 +67,5 @@ export interface World {
 
 /** A new war with nothing in it yet. */
 export function createState(seed: number, startTime: SimTime): SimState {
-  return { format: STATE_FORMAT, seed, startTime, time: startTime, nextId: 1, random: {}, taskForces: [], ships: [], bases: [], log: [] }
+  return { format: STATE_FORMAT, seed, startTime, time: startTime, nextId: 1, random: {}, taskForces: [], ships: [], bases: [], contacts: [], messages: [], log: [] }
 }

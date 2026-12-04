@@ -1,0 +1,209 @@
+import type { SimTime } from '../core/clock.ts'
+import { nextRandom } from '../core/random.ts'
+import { timeOfDate } from '../data/check.ts'
+import type { GameData, ShipType } from '../data/schema.ts'
+import { classOf } from '../logistics/fuel.ts'
+import type { SimState, World } from '../state.ts'
+import { SIDES, type Side, type TaskForce } from '../unit/taskForce.ts'
+import { type Position, destination, distanceNmi } from '../world/geometry.ts'
+import { lightAt } from '../world/sky.ts'
+import { weatherAt } from '../world/weather.ts'
+import { type Estimate, tell } from './messages.ts'
+import { BASE_LOOKOUT_M, type ContactLevel, LEVEL_RANK, lookoutHeightM, radarRangeNmi, sightingRanges } from './sighting.ts'
+
+/**
+ * What one side knows of an enemy task force: where it was last reported, when, how well it was made out and by
+ * what. The side's view is built from this, never from the task force itself.
+ */
+export interface Contact {
+  id: number
+  /** The side that holds it. */
+  side: Side
+  /** The task force it is, which the holder is never told. */
+  taskForceId: number
+  /** The best it has been made out. */
+  level: ContactLevel
+  by: 'radar' | 'visual'
+  firstSeen: SimTime
+  lastSeen: SimTime
+  /** Whether it is in sight or on a screen now. */
+  held: boolean
+  /** Where it was last reported, which is a little off the truth. */
+  position: Position
+  /** Its course and speed when last made out well enough to tell them. */
+  heading?: number
+  speedKnots?: number
+  estimate: Estimate
+}
+
+/** Sightings are worked out this often. */
+export const DETECT_EVERY_SECONDS = 300
+/** A contact not seen for this long is no longer held, and one not seen for this long is forgotten. */
+const LOST_AFTER_SECONDS = 900
+const FORGOTTEN_AFTER_SECONDS = 72 * 3600
+/** Nothing is sighted or found by radar further off than this, in degrees of latitude, so pairs further apart are skipped. */
+const FURTHEST_DEGREES = 0.6
+
+/** A reported position is off by up to this share of the range it was reported from. */
+const POSITION_ERROR: Record<ContactLevel, number> = { detected: 0.08, classified: 0.03, identified: 0.01 }
+
+/** The radar a ship carries on a day: the range of her best set against a large ship, 0 with none. */
+const fits = new WeakMap<GameData, Map<string, { from: SimTime; until: SimTime; rangeNmi: number }[]>>()
+
+function radarOf(data: GameData, shipId: string, time: SimTime): number {
+  let byShip = fits.get(data)
+  if (!byShip) {
+    byShip = new Map()
+    for (const [id, ship] of Object.entries(data.ships)) {
+      const sets = (ship.sensors ?? []).flatMap(fit => {
+        const sensor = data.sensors[fit.sensor]
+        return sensor ? [{ from: timeOfDate(fit.from), until: fit.until ? timeOfDate(fit.until) : Infinity, rangeNmi: sensor.surfaceRangeNmi }] : []
+      })
+      if (sets.length > 0) byShip.set(id, sets)
+    }
+    fits.set(data, byShip)
+  }
+  let best = 0
+  for (const set of byShip.get(shipId) ?? []) if (set.from <= time && time < set.until) best = Math.max(best, set.rangeNmi)
+  return best
+}
+
+interface Observer {
+  position: Position
+  lookoutM: number
+  radarNmi: number
+}
+
+function observersOf(state: SimState, world: World, side: Side): Observer[] {
+  const observers: Observer[] = []
+  for (const taskForce of state.taskForces) {
+    if (taskForce.side !== side) continue
+    let lookoutM = 0
+    let radarNmi = 0
+    for (const id of taskForce.shipIds) {
+      const shipClass = classOf(world.data, id)
+      if (shipClass) lookoutM = Math.max(lookoutM, lookoutHeightM(shipClass.type))
+      radarNmi = Math.max(radarNmi, radarOf(world.data, id, state.time))
+    }
+    if (lookoutM > 0) observers.push({ position: taskForce.position, lookoutM, radarNmi })
+  }
+  for (const base of state.bases) {
+    const record = world.data.bases[base.id]
+    if (base.side === side && record) observers.push({ position: record.position, lookoutM: BASE_LOOKOUT_M, radarNmi: 0 })
+  }
+  return observers
+}
+
+/** The types of a task force's ships, each with how many. */
+function typesOf(data: GameData, taskForce: TaskForce): Partial<Record<ShipType, number>> {
+  const types: Partial<Record<ShipType, number>> = {}
+  for (const id of taskForce.shipIds) {
+    const shipClass = classOf(data, id)
+    if (shipClass) types[shipClass.type] = (types[shipClass.type] ?? 0) + 1
+  }
+  return types
+}
+
+interface Sighting {
+  level: ContactLevel
+  by: 'radar' | 'visual'
+  rangeNmi: number
+}
+
+/** The best any of a side's observers makes of an enemy task force just now, if any makes it out at all. */
+function sight(state: SimState, side: Side, observers: Observer[], target: TaskForce, types: ShipType[]): Sighting | undefined {
+  let best: Sighting | undefined
+  let conditions: { light: ReturnType<typeof lightAt>; weather: ReturnType<typeof weatherAt> } | undefined
+  for (const observer of observers) {
+    if (Math.abs(observer.position.lat - target.position.lat) > FURTHEST_DEGREES) continue
+    const rangeNmi = distanceNmi(observer.position, target.position)
+    if (rangeNmi > FURTHEST_DEGREES * 60) continue
+    conditions ??= { light: lightAt(state.time, target.position), weather: weatherAt(state.seed, state.time, target.position) }
+    let level: ContactLevel | undefined
+    let by: 'radar' | 'visual' = 'visual'
+    // The largest ship is seen first; every type present can be told once any is.
+    for (const type of types) {
+      const ranges = sightingRanges(observer.lookoutM, side, type, conditions.light, conditions.weather)
+      const seen: ContactLevel | undefined = rangeNmi <= ranges.identified ? 'identified' : rangeNmi <= ranges.classified ? 'classified' : rangeNmi <= ranges.detected ? 'detected' : undefined
+      if (seen && (!level || LEVEL_RANK[seen] > LEVEL_RANK[level])) level = seen
+      if (!level && observer.radarNmi > 0 && rangeNmi <= radarRangeNmi(observer.radarNmi, type)) {
+        level = 'detected'
+        by = 'radar'
+      }
+    }
+    if (level && (!best || LEVEL_RANK[level] > LEVEL_RANK[best.level] || (level === best.level && rangeNmi < best.rangeNmi))) best = { level, by, rangeNmi }
+  }
+  return best
+}
+
+function estimateOf(state: SimState, world: World, target: TaskForce, level: ContactLevel): Estimate {
+  if (level === 'identified') return { count: target.shipIds.length, types: typesOf(world.data, target), shipIds: [...target.shipIds] }
+  if (level === 'classified') return { count: target.shipIds.length, types: typesOf(world.data, target) }
+  // Hull down or a blur on a screen: the count is a guess, off by up to a third.
+  const guess = Math.round(target.shipIds.length * (0.67 + 0.66 * nextRandom(state.random, state.seed, 'detect')))
+  return { count: Math.max(1, guess) }
+}
+
+/** Works out what each side sights of the other, and keeps its contacts. */
+export function detect(state: SimState, world: World): void {
+  for (const side of SIDES) {
+    const observers = observersOf(state, world, side)
+    for (const target of state.taskForces) {
+      if (target.side === side) continue
+      const types = Object.keys(typesOf(world.data, target)) as ShipType[]
+      if (types.length === 0) continue
+      const sighting = sight(state, side, observers, target, types)
+      let contact = state.contacts.find(candidate => candidate.side === side && candidate.taskForceId === target.id)
+      if (!sighting) continue
+      const error = sighting.rangeNmi * POSITION_ERROR[sighting.level]
+      const reported = destination(
+        target.position,
+        nextRandom(state.random, state.seed, 'detect') * 360,
+        error * nextRandom(state.random, state.seed, 'detect'),
+      )
+      if (!contact) {
+        contact = {
+          id: state.nextId++,
+          side,
+          taskForceId: target.id,
+          level: sighting.level,
+          by: sighting.by,
+          firstSeen: state.time,
+          lastSeen: state.time,
+          held: true,
+          position: reported,
+          estimate: estimateOf(state, world, target, sighting.level),
+        }
+        state.contacts.push(contact)
+        tell(state, { side, kind: 'contactSighted', contactId: contact.id, position: reported, estimate: contact.estimate, by: sighting.by })
+      } else {
+        const better = LEVEL_RANK[sighting.level] > LEVEL_RANK[contact.level]
+        const regained = !contact.held
+        if (better) {
+          contact.level = sighting.level
+          contact.by = sighting.by
+        }
+        // What is seen now replaces what was known, where it is seen at least as well: ships may have joined or left.
+        if (better || LEVEL_RANK[sighting.level] === LEVEL_RANK[contact.level]) {
+          if (sighting.level !== 'detected' || better) contact.estimate = estimateOf(state, world, target, contact.level)
+        }
+        contact.held = true
+        contact.lastSeen = state.time
+        contact.position = reported
+        if (better && contact.level === 'identified') tell(state, { side, kind: 'contactIdentified', contactId: contact.id, position: reported, estimate: contact.estimate, by: sighting.by })
+        else if (regained) tell(state, { side, kind: 'contactSighted', contactId: contact.id, position: reported, estimate: contact.estimate, by: sighting.by })
+      }
+      if (sighting.level !== 'detected') {
+        contact.heading = target.heading
+        contact.speedKnots = target.route.length > 0 && !target.outOfFuel ? target.speedKnots : 0
+      }
+    }
+  }
+  for (const contact of state.contacts) {
+    if (contact.held && state.time - contact.lastSeen >= LOST_AFTER_SECONDS) {
+      contact.held = false
+      tell(state, { side: contact.side, kind: 'contactLost', contactId: contact.id, position: contact.position, estimate: contact.estimate })
+    }
+  }
+  state.contacts = state.contacts.filter(contact => state.time - contact.lastSeen < FORGOTTEN_AFTER_SECONDS)
+}

@@ -1,4 +1,5 @@
 import type { GameData, ShipClass } from '../data/schema.ts'
+import { tell } from '../detect/messages.ts'
 import type { ShipState, SimState } from '../state.ts'
 import type { TaskForce } from '../unit/taskForce.ts'
 
@@ -73,6 +74,7 @@ export function hourOfFuel(state: SimState, data: GameData): void {
       ship.fuelTons = Math.max(0, ship.fuelTons - burnTonsPerHour(shipClass, knots))
       if (ship.fuelTons <= 0) dry = true
     }
+    if (dry && !taskForce.outOfFuel) tell(state, { side: taskForce.side, kind: 'outOfFuel', taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...taskForce.position } })
     taskForce.outOfFuel = dry
   }
   for (const ship of state.ships) {

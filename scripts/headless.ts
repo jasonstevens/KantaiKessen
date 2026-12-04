@@ -92,5 +92,7 @@ for (let day = 0; day < days; day++) {
 const seconds = (performance.now() - began) / 1000
 const dry = state.taskForces.filter(taskForce => taskForce.outOfFuel).length
 
+const sightings = state.messages.filter(message => message.kind === 'contactSighted').length
+console.log(`${sightings} sightings in the log; ${state.contacts.length} contacts held or remembered at the end`)
 for (const taskForce of state.taskForces) if (taskForce.outOfFuel) console.log(`Out of fuel: ${taskForce.name} at ${taskForce.position.lat.toFixed(1)}, ${taskForce.position.lon.toFixed(1)}`)
 console.log(`${days} days to ${formatTime(state.time)} GMT in ${seconds.toFixed(2)} s: ${formed} task forces formed, ${routes} routes found, ${docked} entered port, ${state.taskForces.length} at sea at the end (${dry} out of fuel)`)

@@ -3,12 +3,20 @@
   "class": "pennsylvania",
   "navy": "unitedStates",
   "commissioned": "1916-06-12",
+  "sensors": [
+    {
+      "sensor": "usn-cxam-1",
+      "from": "1941-10-01"
+    }
+  ],
   "fate": {
     "kind": "scuttled",
     "date": "1948-02-10",
     "how": "Scuttled off Kwajalein after the Bikini atomic tests"
   },
   "sources": [
-    "Wikipedia, \"USS Pennsylvania (BB-38)\", and the Dictionary of American Naval Fighting Ships entry it follows."
-  ]
+    "Wikipedia, \"USS Pennsylvania (BB-38)\", and the Dictionary of American Naval Fighting Ships entry it follows.",
+    "Wikipedia, \"CXAM radar\": the ships the first six CXAM and fourteen CXAM-1 sets went to."
+  ],
+  "notes": "The day her CXAM-1 was fitted is not in the source; October 1941, the one dated installation of the batch, stands for it."
 }

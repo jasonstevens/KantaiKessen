@@ -107,6 +107,20 @@
 - **Orders:** click the chart to set waypoints, drag to change a route, a menu of orders on any selection. Space
   pauses; plus and minus change compression.
 
+## Step 5 as built
+
+- **Contacts on the chart:** a diamond in the enemy's colour, named "Contact N". Solid with a line on its course
+  while in sight; hollow and dashed once lost, with how long ago it was seen. A click selects it.
+- **Contact panel:** "Strength", "Known" ("Sighted only", "Types made out", "Identified"), "Found by", "Last
+  seen", "Reported at", "Local time", "Course", "Speed", "First seen", and its ships once identified.
+- **"Intelligence"** in the top bar, with the number of contacts in sight: every contact, the latest seen first;
+  choosing one goes to it.
+- **"Messages"** under the chart: sightings, contacts lost, arrivals, ships fit to sail, task forces out of fuel.
+  "Show" narrows it to "Contacts", "Movement" or "Ships"; "Hide" folds it away; a message goes to its place and
+  selects what it speaks of.
+- **Task force panel:** "Light" (day, twilight or night, and the moon), "Weather", "Visibility" and "Wind".
+- Not yet: alerts, the weather and day and night layers on the chart, a contact's uncertainty circle.
+
 ## Chart art
 
 All original: symbols for forces and contacts drawn for this game, ship outlines generated from class data, a
