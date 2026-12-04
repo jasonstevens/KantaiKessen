@@ -152,6 +152,10 @@ From 1,500 pixels to a degree every ship of the side's is drawn from above, to s
   rest from 60. The bridge and deckhouse are placed in the space between the forward and after turrets, and a
   merchant ship's bridge and hatches by her type: generated, since the record has neither. **Funnels and a
   carrier's island are not drawn: the class data has none.**
+- **Her paint** is her navy's for her kind of ship on the day (`src/ui/chart/paint.ts`; `doc/data/sources.md`,
+  "Paint"): the deck fills her hull, her turrets and upperworks are in her vertical paint, and a carrier's
+  flight deck in its own. Her side shows in the line round her: white for the player's, red for the enemy's,
+  yellow when selected.
 - **Aircraft on deck:** a carrier 120 pixels long or more shows those spotted, ready or launching aft and
   those just recovered forward, up to 36 each.
 - **Flotillas** are that many small hulls (60 at most), four abreast, beside their base's anchorage or their

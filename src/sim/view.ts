@@ -271,6 +271,8 @@ export interface EnemyMark {
   heading: number
   speedKnots: number
   type: ShipType
+  /** Her navy, which her paint shows. */
+  navy: Navy
   lengthM: number
   beamM: number
   outline: ShipOutline
@@ -382,6 +384,7 @@ export interface FlotillaView {
   id: number
   own: boolean
   kind: CraftKind
+  navy: Navy
   count: number
   position: Position
   /** A craft's length, worked out from her tonnage: the record has none. */
@@ -474,7 +477,7 @@ function flotillaViews(state: SimState, world: World, side: Side): FlotillaView[
       views.push({
         id: flotilla.id,
         own: true,
-        kind: craft.kind, lengthM: Math.round(6.5 * Math.cbrt(craft.tons)),
+        kind: craft.kind, navy: craft.navy, lengthM: Math.round(6.5 * Math.cbrt(craft.tons)),
         count: flotilla.count,
         position: { ...position },
         name: flotilla.name,
@@ -494,13 +497,13 @@ function flotillaViews(state: SimState, world: World, side: Side): FlotillaView[
     const about = Math.max(1, Math.round(flotilla.count / 4) * 4 || flotilla.count)
     if (flotilla.taskForceId !== undefined) {
       const contact = state.contacts.find(candidate => candidate.side === side && candidate.taskForceId === flotilla.taskForceId && candidate.held && candidate.level !== 'detected')
-      if (contact) views.push({ id: flotilla.id, own: false, kind: craft.kind, lengthM: Math.round(6.5 * Math.cbrt(craft.tons)), count: about, position: { ...contact.position } })
+      if (contact) views.push({ id: flotilla.id, own: false, kind: craft.kind, navy: craft.navy, lengthM: Math.round(6.5 * Math.cbrt(craft.tons)), count: about, position: { ...contact.position } })
       continue
     }
     if (!flotilla.sea) continue
     const near = (at: Position | undefined): boolean => at !== undefined && Math.abs(at.lat - position.lat) < 0.5 && distanceNmi(at, position) <= FLOTILLA_SEEN_NMI
     const seen = state.taskForces.some(taskForce => taskForce.side === side && !taskForce.submerged && near(taskForce.position)) || state.bases.some(base => base.side === side && near(world.data.bases[base.id]?.position))
-    if (seen) views.push({ id: flotilla.id, own: false, kind: craft.kind, lengthM: Math.round(6.5 * Math.cbrt(craft.tons)), count: about, position: { ...position } })
+    if (seen) views.push({ id: flotilla.id, own: false, kind: craft.kind, navy: craft.navy, lengthM: Math.round(6.5 * Math.cbrt(craft.tons)), count: about, position: { ...position } })
   }
   return views
 }
@@ -724,6 +727,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
       heading: ship.battle.heading,
       speedKnots: ship.battle.speedKnots,
       type: shipClass.type,
+      navy: record.navy,
       lengthM: shipClass.dimensions.lengthM,
       beamM: shipClass.dimensions.beamM,
       outline: outlineOf(world.data, shipClass),

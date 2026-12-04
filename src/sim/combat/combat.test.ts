@@ -381,7 +381,7 @@ describe('what a side is shown of a battle', () => {
     expect(japan.battle.marks).toHaveLength(seen.length)
     expect(japan.battle.marks.length).toBeGreaterThan(0)
     for (const mark of japan.battle.marks) {
-      expect(Object.keys(mark).toSorted().filter(key => key !== 'contactId' && key !== 'name')).toEqual(['beamM', 'burning', 'heading', 'lengthM', 'mark', 'outline', 'position', 'speedKnots', 'type'])
+      expect(Object.keys(mark).toSorted().filter(key => key !== 'contactId' && key !== 'name')).toEqual(['beamM', 'burning', 'heading', 'lengthM', 'mark', 'navy', 'outline', 'position', 'speedKnots', 'type'])
     }
     expect(JSON.stringify(japan.taskForces)).not.toContain('canberra')
     expect(japan.taskForces.every(taskForce => taskForce.side === 'japan')).toBe(true)

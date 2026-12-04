@@ -63,7 +63,7 @@ export function ShipPanel(props: ShipPanelProps) {
         {battle && (
           <>
             <dt>Target</dt>
-            <dd>{battle.targetMark === undefined ? 'None' : markLabel(marks.find(mark => mark.mark === battle.targetMark) ?? { mark: -1, position: battle.position, heading: 0, speedKnots: 0, type: 'destroyer', lengthM: 0, beamM: 0, outline: NO_OUTLINE, burning: false, name: 'A ship out of sight' })}</dd>
+            <dd>{battle.targetMark === undefined ? 'None' : markLabel(marks.find(mark => mark.mark === battle.targetMark) ?? { mark: -1, position: battle.position, heading: 0, speedKnots: 0, type: 'destroyer', navy: 'japan', lengthM: 0, beamM: 0, outline: NO_OUTLINE, burning: false, name: 'A ship out of sight' })}</dd>
             <dt>Fire control solution</dt>
             <dd>{battle.targetMark === undefined ? 'No target' : `${Math.round(battle.solution * 100)}%`}</dd>
           </>

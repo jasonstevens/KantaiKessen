@@ -382,7 +382,7 @@ const FLOTILLA_NAMES_SCALE = 40
  * A flotilla of small craft: a small triangle, beside the base or task force it is with, in its side's colour. Close
  * in it is as many small marks as it has craft, in rows, thinning as it takes losses.
  */
-function drawFlotilla(context: CanvasRenderingContext2D, { view, taskForces, bases, land }: ChartScene, flotilla: FlotillaView, nth: number): void {
+function drawFlotilla(context: CanvasRenderingContext2D, { view, taskForces, bases, land, time }: ChartScene, flotilla: FlotillaView, nth: number): void {
   const at = project(view, flotilla.position)
   if (!at) return
   const colour = flotilla.own ? COLOURS.own : COLOURS.enemy
@@ -399,7 +399,7 @@ function drawFlotilla(context: CanvasRenderingContext2D, { view, taskForces, bas
   const beside = lyingAt ? destination(anchorageOf(lyingAt, land), 270, 0.15) : moving ? flotilla.position : destination(flotilla.position, (withForce?.heading ?? 0) - 120, 0.5)
   const craftAt = nth === 0 ? beside : destination(beside, (withForce?.heading ?? 0) + 180, nth * 0.25)
   // Close in its craft are hulls, a little apart from the next flotilla lying with them; until they are large enough to see, dots.
-  if (view.camera.scale >= BATTLE_SCALE && drawCraft(context, view, flotilla, craftAt, withForce?.heading ?? 0)) {
+  if (view.camera.scale >= BATTLE_SCALE && drawCraft(context, view, flotilla, craftAt, withForce?.heading ?? 0, time)) {
     // Drawn.
   } else if (view.camera.scale >= BATTLE_SCALE) {
     const shown = Math.min(flotilla.count, 48)

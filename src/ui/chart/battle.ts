@@ -1,9 +1,10 @@
-import type { ShipType } from '../../sim/data/schema.ts'
+import type { Navy, ShipType } from '../../sim/data/schema.ts'
 import type { DeckState } from '../../sim/view.ts'
 import type { BaseView, BattleView, EnemyMark, FlotillaView, ShipOutline, ShipView, TaskForceView } from '../../sim/view.ts'
 import { type Position, destination } from '../../sim/world/geometry.ts'
 import { type Land, isDrawnLand } from './land.ts'
 import { chartLon } from '../../sim/world/extent.ts'
+import { paintOf } from './paint.ts'
 import { type ChartView, project } from './projection.ts'
 
 /** Ships are drawn one by one from this many pixels to a degree; further out a task force is one mark. */
@@ -81,6 +82,7 @@ interface Hull {
   lengthM: number
   beamM: number
   type: ShipType
+  navy: Navy
   outline?: ShipOutline
   /** Aircraft on a carrier's deck: those spotted aft to go, and those just down forward. */
   aircraft?: { aft: number; forward: number }
@@ -116,7 +118,8 @@ function place(view: ChartView, hull: Hull): Placed | undefined {
 }
 
 /** Draws one ship from above, to scale where she is large enough to see, and returns where she was drawn. */
-function drawHull(context: CanvasRenderingContext2D, view: ChartView, hull: Hull, colours: { line: string; fill: string }): Placed | undefined {
+function drawHull(context: CanvasRenderingContext2D, view: ChartView, hull: Hull, line: string, time: number): Placed | undefined {
+  const paint = paintOf(hull.navy, hull.type, time)
   const at = place(view, hull)
   if (!at || at.x < -MARGIN_PIXELS || at.y < -MARGIN_PIXELS || at.x > view.size.width + MARGIN_PIXELS || at.y > view.size.height + MARGIN_PIXELS) return undefined
   const { x, y, ux, uy } = at
@@ -153,22 +156,23 @@ function drawHull(context: CanvasRenderingContext2D, view: ChartView, hull: Hull
   for (const [along, wide] of shape) context.lineTo(...point(1 - along, wide))
   for (const [along, wide] of [...shape].reverse()) context.lineTo(...point(1 - along, -wide))
   context.closePath()
-  context.fillStyle = colours.fill
+  context.fillStyle = paint.deck
   context.fill()
   context.lineWidth = 1.2
-  context.strokeStyle = colours.line
+  context.strokeStyle = line
   context.stroke()
   const outline = hull.outline
   if (at.length < TURRET_PIXELS || !outline) return { ...at, length }
-  context.fillStyle = colours.line
+  context.fillStyle = paint.upper
+  context.strokeStyle = paint.trim
   const detail = at.length >= DETAIL_PIXELS
   if (outline.deck) {
     // The flight deck to its recorded length and width, set a little back from the bow.
     const from = Math.max(0.02, (1 - outline.deck.length) / 2)
-    context.globalAlpha = 0.35
+    context.fillStyle = paint.flight
     box(from, from + Math.min(0.96, outline.deck.length), Math.min(1.25, outline.deck.width))
     context.fill()
-    context.globalAlpha = 1
+    context.fillStyle = paint.aircraft
     if (detail) {
       context.lineWidth = 1
       for (let lift = 0; lift < outline.deck.lifts; lift++) {
@@ -205,7 +209,6 @@ function drawHull(context: CanvasRenderingContext2D, view: ChartView, hull: Hull
   const aft = Math.min(0.9, ...stations.filter(station => station > 0.5)) - 0.07
   const span = Math.max(0.05, aft - fore)
   context.lineWidth = 1
-  context.globalAlpha = 0.45
   if (hull.type === 'submarine') {
     box(0.42, 0.54, 0.45)
     context.fill()
@@ -213,7 +216,6 @@ function drawHull(context: CanvasRenderingContext2D, view: ChartView, hull: Hull
     // A bridge amidships, and hatches before and abaft it.
     box(0.43, 0.57, 0.8)
     context.fill()
-    context.globalAlpha = 1
     for (const hatch of [0.14, 0.27, 0.68, 0.81]) {
       box(hatch, hatch + 0.07, 0.45)
       context.stroke()
@@ -225,7 +227,6 @@ function drawHull(context: CanvasRenderingContext2D, view: ChartView, hull: Hull
     box(aft - span * 0.16, aft, 0.5)
     context.fill()
   }
-  context.globalAlpha = 1
   // Along the middle of that space: torpedo mounts, guns on the centreline, catapults.
   const middle: ('catapult' | 'gun' | 'tubes')[] = [...Array<'tubes'>(Math.min(outline.centreTubes, 4)).fill('tubes'), ...Array<'gun'>(Math.min(outline.centreMounts, 4)).fill('gun'), ...Array<'catapult'>(Math.min(outline.catapults, 2)).fill('catapult')]
   middle.forEach((what, index) => {
@@ -367,15 +368,15 @@ export function shipsShown(taskForces: readonly TaskForceView[], bases: readonly
 }
 
 /** A flotilla's craft close in: each a small hull, four abreast, beside what they are with. */
-export function drawCraft(context: CanvasRenderingContext2D, view: ChartView, flotilla: FlotillaView, first: Position, heading: number): boolean {
+export function drawCraft(context: CanvasRenderingContext2D, view: ChartView, flotilla: FlotillaView, first: Position, heading: number, time: number): boolean {
   const lengthNmi = flotilla.lengthM / METRES_PER_NMI
-  const colours = flotilla.own ? { line: COLOURS.own, fill: COLOURS.ownFill } : { line: COLOURS.enemy, fill: COLOURS.enemyFill }
-  const probe = place(view, { position: first, heading, speedKnots: 0, lengthM: flotilla.lengthM, beamM: flotilla.lengthM / 5, type: 'escort' })
+  const line = flotilla.own ? COLOURS.own : COLOURS.enemy
+  const probe = place(view, { position: first, heading, speedKnots: 0, lengthM: flotilla.lengthM, beamM: flotilla.lengthM / 5, type: 'escort', navy: flotilla.navy })
   // Too small to see as hulls: the caller draws them as dots.
   if (!probe || probe.length < 4) return false
   for (let each = 0; each < Math.min(flotilla.count, 60); each++) {
     const position = offset(first, heading, -Math.floor(each / 4) * lengthNmi * 2.5, -(each % 4) * lengthNmi * 1.2)
-    drawHull(context, view, { position, heading, speedKnots: 0, lengthM: flotilla.lengthM, beamM: flotilla.lengthM / 5, type: 'escort' }, colours)
+    drawHull(context, view, { position, heading, speedKnots: 0, lengthM: flotilla.lengthM, beamM: flotilla.lengthM / 5, type: 'escort', navy: flotilla.navy }, line, time)
   }
   return true
 }
@@ -396,7 +397,7 @@ export function drawBattle(context: CanvasRenderingContext2D, view: ChartView, s
     context.stroke()
   }
   for (const mark of battle.marks) {
-    const at = drawHull(context, view, mark, { line: COLOURS.enemy, fill: COLOURS.enemyFill })
+    const at = drawHull(context, view, mark, COLOURS.enemy, time)
     if (!at) continue
     if (mark.burning) drawFire(context, at)
     if (mark.name) names.push({ text: mark.name, x: at.x + at.length / 2 + 6, y: at.y + 4, font: '11px system-ui, sans-serif', rank: 2, colour: COLOURS.enemy })
@@ -408,8 +409,8 @@ export function drawBattle(context: CanvasRenderingContext2D, view: ChartView, s
     const marked = selected || (scene.selectedShipId === undefined && shown.taskForce !== undefined && shown.taskForce.id === scene.selectedId)
     const deck = ship.deck?.states
     const count = (states: readonly DeckState[]): number => states.reduce((sum, state) => sum + (deck?.[state] ?? []).reduce((all, each) => all + each.count, 0), 0)
-    const hull = { position: shown.position, heading: shown.heading, speedKnots: shown.speedKnots, lengthM: ship.lengthM, beamM: ship.beamM, type: ship.type, outline: ship.outline, ...(deck && { aircraft: { aft: count(['spotted', 'ready', 'launching']), forward: count(['recovered']) } }) }
-    const at = drawHull(context, view, hull, { line: marked ? COLOURS.selected : COLOURS.own, fill: COLOURS.ownFill })
+    const hull = { position: shown.position, heading: shown.heading, speedKnots: shown.speedKnots, lengthM: ship.lengthM, beamM: ship.beamM, type: ship.type, navy: ship.navy, outline: ship.outline, ...(deck && { aircraft: { aft: count(['spotted', 'ready', 'launching']), forward: count(['recovered']) } }) }
+    const at = drawHull(context, view, hull, marked ? COLOURS.selected : COLOURS.own, time)
     if (!at) continue
     if ((ship.damage?.fires ?? 0) > 2) drawFire(context, at)
     if (!own) {

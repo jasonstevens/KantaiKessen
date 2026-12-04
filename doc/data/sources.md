@@ -118,6 +118,26 @@ types' silhouettes (`art/silhouettes/README.md`).
 - Where a source gives a set's year but not the day it was fitted, a stated day stands for it, noted in the file.
 - Not in yet: SC, SK, FC and FD, Type 13, and every fit after mid-1942, which come with the ships' refits.
 
+## Paint
+
+`src/ui/chart/paint.ts`, for drawing ships from above. **All from memory, to be checked against a second source**
+(for the US Navy, the Bureau of Ships' camouflage instructions SHIPS-2; for Japan and Britain, the modelling
+references that reproduce the arsenal and Admiralty paints). The hex values are screen approximations of the
+paints named, not measured chips.
+
+- **United States.** Decks Deck Blue 20-B on wood and steel alike from 1941; flight decks Flight Deck Stain 21.
+  Vertical paint Dark Gray 5-D (Measure 1) in December 1941, Sea Blue 5-S (Measure 11) from February 1942, Navy
+  Blue 5-N (Measure 21) from July 1942; drawn a little lighter than the paint so the turrets show against the
+  deck. Submarines black (Measure 9). Not drawn: the two-tone and dazzle measures (12, 22, 31 to 33), and
+  Measure 1's light grey tops.
+- **Japan.** The arsenals' grey, one shade for all four. Battleships' decks and carriers' flight decks unpainted
+  planking; cruisers' and destroyers' decks brown linoleum; flight decks camouflage green from July 1944. Not
+  drawn: flight deck markings, the linoleum's brass strips, and the difference between the arsenals' greys.
+- **Britain, Australia, New Zealand.** Admiralty 507B medium grey; battleships' and cruisers' decks scrubbed
+  wood, destroyers', escorts' and flight decks dark grey steel. Not drawn: the Admiralty disruptive schemes.
+- **Netherlands.** Light grey, cruisers' decks wood. Not drawn: the camouflage some East Indies ships wore.
+- **Merchant ships** of every flag: wartime grey over a worn steel deck, hatch covers canvas.
+
 ## Aircraft and air groups
 
 Everything here was written from memory in one pass, with no source open, and each file's notes say so. It is
