@@ -154,3 +154,27 @@ the weakest data in the repo and wants checking against published tables before 
   `ise-hybrid` class): the days each went into the yard and came out are from memory: UNSURE.
 - **Generated**, where there is no record in the data: a new carrier's air group, the staff's patrol stations, and
   every rate in `doc/simulation/logistics.md`, `submarines.md` and `land.md`.
+
+## Step 9: replacement rates and troop quality
+
+- **Replacement aircraft and crews** (`PER_DAY` and `NEW_CREWS` in `src/sim/air/replacements.ts`): a figure a day
+  for each side by date, from memory of each side's output and how much of it reached the Pacific. Not from a
+  table: UNSURE, all of it.
+- **Troop quality** (`quality` in `src/data/groundUnits/`), each a judgement and UNSURE, each said in the file's
+  `sources`: the ten Philippine Army divisions 0.4 (mobilised weeks before the war); the Dutch East Indies army's
+  divisions and garrisons and the 1st Burma Division 0.5; the 9th and 11th Indian Divisions, the 12th Indian
+  Brigade and Singapore Fortress 0.6. Every other formation is 1. A formation has one figure for the whole war.
+- **The staff's aims** are not new data: they are the dates in each base's `owners`, already listed above.
+
+## Ships entered twice (found with step 9)
+
+The headless war's table of losses showed HMS Exeter twice. 25 records were taken out:
+
+- 23 United States ships (destroyers of the Fletcher, Allen M. Sumner, Benson and Gleaves classes, the carriers
+  Shangri-La and Card) had two identical records under two ids, from two batches of step 3b. The longer id went.
+- `exeter-fiji` was HMS Exeter again, wrongly as a Fiji-class cruiser; she was of the York class (`exeter`).
+- `breton` was the first Breton (CVE-10), which went to the Royal Navy before she served; USS Breton of the
+  Pacific is `breton-bogue` (CVE-23).
+
+The data check now refuses two ships of one navy with one name commissioned within two months of each other.
+

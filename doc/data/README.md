@@ -21,7 +21,7 @@ from GNB II's files. Rough counts:
 | `weather/` | month, and recorded fix | 45 months | reanalysis grids, typhoon tracks, recorded conditions with sources |
 | `scenarios/` | start date | 2 | every ship's position, task force and condition; air groups; stocks; reinforcements and withdrawals |
 
-As compiled so far: 267 classes, 2,253 ships, 230 bases, 218 ground units, 17 craft, 167 flotillas and 251 stocks of
+As compiled so far: 267 classes, 2,228 ships, 230 bases, 218 ground units, 17 craft, 167 flotillas and 251 stocks of
 merchant ships; `crews/` and `weather/` are not begun.
 
 - **Navies:** Japan, the United States, Britain, Australia, New Zealand and the Netherlands. Named ships from

@@ -79,6 +79,20 @@ export function checkData(data: GameData, mask: LandMask): string[] {
     if ((aircraft.role === 'fighter') !== (aircraft.airCombat >= 4)) problems.push(`${at}: a fighter, and only a fighter, is rated 4 or more in air combat.`)
   }
 
+  // One record a ship: two of a navy with one name, commissioned within two months of each other, are the same ship
+  // entered twice. (A name used again, or a ship rebuilt as another class, is years apart or says what she was.)
+  const named = new Map<string, { id: string; commissioned: number }[]>()
+  for (const [id, ship] of Object.entries(data.ships)) {
+    if (ship.convertedFrom !== undefined) continue
+    const key = `${ship.navy}:${ship.name}`
+    const others = named.get(key) ?? []
+    const commissioned = timeOfDate(ship.commissioned)
+    for (const other of others) {
+      if (Math.abs(other.commissioned - commissioned) < 60 * 86_400) problems.push(`ships/${id}: the same ship as ships/${other.id}, entered twice.`)
+    }
+    named.set(key, [...others, { id, commissioned }])
+  }
+
   for (const [id, ship] of Object.entries(data.ships)) {
     const at = `ships/${id}`
     if (!data.classes[ship.class]) problems.push(`${at}: its class "${ship.class}" is not in classes/.`)

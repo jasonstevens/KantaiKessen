@@ -606,30 +606,6 @@
       }
     },
     {
-      "ship": "benson-benson",
-      "where": "the Atlantic or the United States",
-      "arrives": {
-        "date": "1945-05-12",
-        "base": "pearl-harbor"
-      }
-    },
-    {
-      "ship": "hilary-p-jones-benson",
-      "where": "the Atlantic or the United States",
-      "arrives": {
-        "date": "1943-03-06",
-        "base": "pearl-harbor"
-      }
-    },
-    {
-      "ship": "woodworth-benson",
-      "where": "the Atlantic or the United States",
-      "arrives": {
-        "date": "1943-01-15",
-        "base": "noumea"
-      }
-    },
-    {
       "ship": "livermore",
       "where": "the Atlantic or the United States",
       "arrives": {
