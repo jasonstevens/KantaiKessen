@@ -66,7 +66,13 @@ Code in `src/sim/air/`; orders in `src/sim/command.ts` (`OrderSearch`, `OrderStr
 - **A carrier's room.** A carrier takes aboard a quarter more than the aircraft she was built to carry, parked
   on deck. A flight whose own carrier can't take it lands on another only where she has room; what is past her
   room goes over the side, and a transfer to a carrier without room is refused ("She has no room for them.").
-- **The air staff** (`staff.ts`), every ten minutes by day: keeps the standing patrol up; sends fighters up when
+- **A patrol over a force away from home.** A combat air patrol given a force of its own side's flies out to
+  it, stays over it as it moves and meets raids on it as a patrol over its own home does, and turns back when
+  its fuel says so or the force is gone. Only the air staff orders one so far: there is no control for it in
+  "Air operations".
+- **The air staff** (`staff.ts`), every ten minutes by day: keeps the standing patrol up; keeps a third of a
+  base's ready fighters over a landing of its side's (a force landing, or within 100 miles of the beach it is
+  bound for) that lies within three quarters of their radius, sending the next patrol as one turns for home; sends fighters up when
   a raid is seen or the enemy is within 300 miles; flies morning searches when the enemy could be within
   1,200 miles; sends a strike at the best contact report under three hours old, with four hours of daylight
   left; and sends half of a base's bombers against the nearest enemy airfield once a day, keeping the rest armed for

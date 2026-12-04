@@ -2,12 +2,11 @@ import { cancelFlight, planFlight, roomAboard } from './air/flights.ts'
 import { homeInfo, homeKey } from './air/squadrons.ts'
 import { runOn } from './air/staff.ts'
 import type { FlightPart, Home } from './air/types.ts'
-import { markSubmarines } from './combat/submarine.ts'
 import { orderLanding } from './land/invasion.ts'
-import { ALONGSIDE_NMI, type Loading, enterPort, formTaskForce, newTaskForce } from './logistics/convoy.ts'
+import { ALONGSIDE_NMI, type Loading, enterPort, formTaskForce, joinTaskForces, newTaskForce } from './logistics/convoy.ts'
 import { moveFlotilla } from './logistics/flotilla.ts'
 import { maxSpeedKnots, shipsById } from './logistics/fuel.ts'
-import { joinCargo, splitCargo } from './logistics/supply.ts'
+import { splitCargo } from './logistics/supply.ts'
 import type { ShipState, SimState, World } from './state.ts'
 import { condition, decide, modelOf } from './combat/damage.ts'
 import { launchTorpedoes, tubesOf } from './combat/torpedo.ts'
@@ -168,21 +167,7 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       const into = findTaskForce(state, side, command.intoId)
       if (!taskForce || !into || taskForce === into) return refuse('No such task force.')
       if (distanceNmi(taskForce.position, into.position) > ALONGSIDE_NMI) return refuse(`The task forces must be within ${ALONGSIDE_NMI} nautical miles of each other to join.`)
-      const index = shipsById(state)
-      for (const id of taskForce.shipIds) {
-        const ship = index.get(id)
-        if (ship) {
-          ship.taskForceId = into.id
-          delete ship.battle
-        }
-      }
-      into.shipIds.push(...taskForce.shipIds)
-      joinCargo(taskForce, into)
-      for (const flotilla of state.flotillas) if (flotilla.taskForceId === taskForce.id) flotilla.taskForceId = into.id
-      markSubmarines(state, world.data)
-      into.outOfFuel = into.outOfFuel || taskForce.outOfFuel
-      into.speedKnots = Math.min(into.speedKnots, maxSpeedKnots(world.data, into) ?? into.speedKnots)
-      state.taskForces = state.taskForces.filter(other => other !== taskForce)
+      joinTaskForces(state, world, taskForce, into)
       return { ok: true }
     }
     case 'Land': {

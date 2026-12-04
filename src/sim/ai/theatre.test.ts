@@ -152,6 +152,33 @@ describe('the staff\'s operations', () => {
     expect(taskForce.mission).toEqual({ kind: 'retire', base: mission.home })
   })
 
+  it('send escorts from a port nearby to join a landing force that sailed with no warship', () => {
+    const state = war('allies')
+    dayOfTheatre(state, world)
+    const group = missionsOf(state, 'japan').find(each => each.mission!.kind === 'escort')!
+    expect(group).toBeDefined()
+    const charge = state.taskForces.find(each => each.id === (group.mission as { taskForceId: number }).taskForceId)!
+    expect(['invade', 'reinforce']).toContain(charge.mission!.kind)
+    const before = charge.shipIds.length
+    const escorts = [...group.shipIds]
+    // Close up with their charge, they join it.
+    group.position = { lat: charge.position.lat, lon: charge.position.lon + 0.1 }
+    hourOfMissions(state, world)
+    expect(state.taskForces).not.toContain(group)
+    expect(charge.shipIds).toHaveLength(before + escorts.length)
+    for (const id of escorts) expect(state.ships.find(ship => ship.id === id)!.taskForceId).toBe(charge.id)
+  })
+
+  it('send a landing force\'s escorts home if it is gone before they reach it', () => {
+    const state = war('allies')
+    dayOfTheatre(state, world)
+    const group = missionsOf(state, 'japan').find(each => each.mission!.kind === 'escort')!
+    const mission = group.mission as { taskForceId: number; home: string }
+    state.taskForces.find(each => each.id === mission.taskForceId)!.mission = { kind: 'retire', base: mission.home }
+    hourOfMissions(state, world)
+    expect(group.mission).toEqual({ kind: 'retire', base: mission.home })
+  })
+
   it('tell the player what the staff has ordered for their own side, as the staff\'s', () => {
     const state = war('japan')
     state.staff.operations = true

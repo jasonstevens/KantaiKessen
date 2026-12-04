@@ -8,7 +8,8 @@ import { type Position, bearingDegrees, destination as positionFrom, distanceNmi
 import { isLand } from '../world/landMask.ts'
 import { findRoute } from '../world/pathfinding.ts'
 import { classOf, maxSpeedKnots, shipsById } from './fuel.ts'
-import { carries, dock, menOf, settleCargo, unload } from './supply.ts'
+import { carries, dock, joinCargo, menOf, settleCargo, unload } from './supply.ts'
+import { markSubmarines } from '../combat/submarine.ts'
 
 /**
  * Task forces as they leave and enter port with merchant ships and cargo, and the convoys each side's staff runs
@@ -350,4 +351,23 @@ export function hourOfOilers(state: SimState, world: World): void {
     if (!oiler || timeOfDate(FUELS_AT_SEA_FROM[oiler.navy]) > state.time) continue
     fuelShips(state, world, cargo, taskForce.shipIds, FUEL_AT_SEA_BELOW)
   }
+}
+
+/** One task force joins another alongside it: its ships, cargo and craft go over, and it is no more. */
+export function joinTaskForces(state: SimState, world: World, taskForce: TaskForce, into: TaskForce): void {
+  const index = shipsById(state)
+  for (const id of taskForce.shipIds) {
+    const ship = index.get(id)
+    if (ship) {
+      ship.taskForceId = into.id
+      delete ship.battle
+    }
+  }
+  into.shipIds.push(...taskForce.shipIds)
+  joinCargo(taskForce, into)
+  for (const flotilla of state.flotillas) if (flotilla.taskForceId === taskForce.id) flotilla.taskForceId = into.id
+  markSubmarines(state, world.data)
+  into.outOfFuel = into.outOfFuel || taskForce.outOfFuel
+  into.speedKnots = Math.min(into.speedKnots, maxSpeedKnots(world.data, into) ?? into.speedKnots)
+  state.taskForces = state.taskForces.filter(other => other !== taskForce)
 }

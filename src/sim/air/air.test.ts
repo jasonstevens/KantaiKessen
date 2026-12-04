@@ -371,6 +371,28 @@ describe('the staff', () => {
     expect(bombers).toBeLessThanOrEqual(Math.ceil(before / 2) + 2)
   })
 
+  it('keeps a base\'s fighters over a landing of its side\'s in their reach, and brings them home when it is over', () => {
+    const state = createWar(world, '1941-12-08', 1)
+    const fighters = state.squadrons.find(squadron => 'baseId' in squadron.home && squadron.home.baseId === 'takao' && world.data.aircraft[squadron.aircraft]!.role === 'fighter')!
+    expect(fighters).toBeDefined()
+    const at = world.data.bases.takao!.position
+    const force = state.taskForces.find(taskForce => taskForce.side === 'japan')!
+    force.position = { lat: at.lat - 2.5, lon: at.lon }
+    force.route = []
+    delete force.mission
+    force.landing = { base: 'aparri' }
+    advanceSeconds(state, world, 3 * 3600)
+    const patrol = state.flights.find(flight => flight.mission === 'cap' && flight.target?.taskForceId === force.id)!
+    expect(patrol).toBeDefined()
+    expect('baseId' in patrol.home && patrol.home.baseId).toBe('takao')
+    expect(patrol.phase).toBe('onStation')
+    expect(distanceNmi(patrol.position, force.position)).toBeLessThan(1)
+    // The force gone, they turn for home.
+    state.taskForces = state.taskForces.filter(taskForce => taskForce !== force)
+    advanceSeconds(state, world, 600)
+    expect(patrol.phase).toBe('returning')
+  })
+
   it('keeps a standing fighter patrol up through the day', () => {
     const state = carriers(600, [['VF-6', 'f4f-4', 16, 'trained']], [])
     expect(applyCommand(state, world, 'allies', { type: 'SetAirOrders', home: { shipId: 'enterprise' }, cap: 6 }).ok).toBe(true)

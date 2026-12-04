@@ -9,7 +9,7 @@ import { isUnnamed } from '../data/ships.ts'
 import type { Contact } from '../detect/contacts.ts'
 import { tell } from '../detect/messages.ts'
 import { orderLanding } from '../land/invasion.ts'
-import { ALONGSIDE_NMI, type Loading, enterPort, formTaskForce, fuelShips, sailTo, staffRunsConvoys } from '../logistics/convoy.ts'
+import { ALONGSIDE_NMI, type Loading, enterPort, formTaskForce, fuelShips, joinTaskForces, sailTo, staffRunsConvoys } from '../logistics/convoy.ts'
 import { classOf, maxSpeedKnots, rangeNmi, shipsById } from '../logistics/fuel.ts'
 import { OFF_BASE_NMI, SECONDS_PER_DAY, addTroops, carries, menOf, settleCargo } from '../logistics/supply.ts'
 import type { BaseState, ShipState, SimState, Troops, World } from '../state.ts'
@@ -49,6 +49,11 @@ const DAYS_OF_SUPPLIES = 45
 const TONS_PER_MAN_DAY = 0.004
 /** A covering force comes from within this of the staging base, and stays this long. */
 const COVER_FROM_NMI = 1000
+/** A landing force with no warship of its own is joined at sea by escorts from a port this near its staging base. */
+const ESCORT_FROM_NMI = 1200
+/** Escorts this near their charge close up and join it: it sails on while they come, so they never find it stopped. */
+const ESCORT_JOINS_NMI = 20
+const ESCORT: ReadonlySet<ShipType> = new Set(['destroyer', 'escort', 'lightCruiser'])
 const COVER_SECONDS = 16 * SECONDS_PER_DAY
 /** Carriers come from within this of the target, where its garrison is thought at least this strong. */
 const CARRIERS_FROM_NMI = 2500
@@ -310,7 +315,27 @@ function send(state: SimState, world: World, side: Side, target: BaseState, stag
   if (typeof force === 'string') return false
   const men = menOf(found.units).toLocaleString('en-GB')
   order(state, world, force, { kind, base: target.id, home: staging.id }, kind === 'invade' ? `The staff has sent ${men} men from ${nameOf(world, staging.id)} to take ${to}.` : `The staff has sent ${men} men from ${nameOf(world, staging.id)} to hold ${to}.`)
-  return sail(state, world, force, record.position, staging.id, 14)
+  const sailed = sail(state, world, force, record.position, staging.id, 14)
+  if (sailed && !escorts.ships.some(ship => ESCORT.has(classOf(data, ship.id)?.type as ShipType))) escort(state, world, side, force, staging, nmi)
+  return sailed
+}
+
+/** Escorts for a landing force that sailed with none: from the nearest port that has them, to join it at sea. */
+function escort(state: SimState, world: World, side: Side, force: TaskForce, staging: BaseState, nmi: number): void {
+  const data = world.data
+  const stagingAt = data.bases[staging.id]?.position ?? force.position
+  for (const { base, nmi: from } of basesNear(state, world, side, stagingAt)) {
+    if (from > ESCORT_FROM_NMI) break
+    if (base === staging) continue
+    const there = fitShips(state, data, base.id, side)
+    const able = outfit(world, base, there, [...take(there, 'destroyer', 4), ...take(there, 'escort', 2)], from + nmi)
+    if (!able.ships.some(ship => ESCORT.has(classOf(data, ship.id)?.type as ShipType))) continue
+    const group = formTaskForce(state, world, side, base.id, able.ships, `${force.name.replace(/ (invasion|relief) force$/, '')} escort group`, able.loading)
+    if (typeof group === 'string') continue
+    order(state, world, group, { kind: 'escort', taskForceId: force.id, home: base.id }, `The staff has sent escorts from ${nameOf(world, base.id)} to join ${force.name}.`)
+    sail(state, world, group, force.position, base.id, 22)
+    return
+  }
 }
 
 /** A landing's heavier company: a covering force from the port near the staging base that has the most to send, and carriers against a base thought strongly held. */
@@ -632,6 +657,17 @@ export function hourOfMissions(state: SimState, world: World): void {
       const record = base && data.bases[base.id]
       if (!base || !record) goHome(mission.base)
       else if (make(record.position, ALONGSIDE_NMI, 16)) enterPort(state, world, taskForce, base)
+      continue
+    }
+    if (mission.kind === 'escort') {
+      const other = state.taskForces.find(candidate => candidate.id === mission.taskForceId && candidate.side === side)
+      // Its charge is gone, has landed its men and turned for home, or is too far for the oil left.
+      if (!other || low || (other.mission?.kind !== 'invade' && other.mission?.kind !== 'reinforce')) goHome(mission.home)
+      else if (distanceNmi(taskForce.position, other.position) <= ESCORT_JOINS_NMI) joinTaskForces(state, world, taskForce, other)
+      else if (taskForce.route.length === 0 || state.time % 7200 === 0) {
+        if (!sailTo(world, taskForce, other.position)) goHome(mission.home)
+        else taskForce.speedKnots = cruise(state, world, taskForce, (distanceNmi(taskForce.position, other.position) + toHome) * 1.2, 24)
+      }
       continue
     }
     if (mission.kind === 'fuel') {

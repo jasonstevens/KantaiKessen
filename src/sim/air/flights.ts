@@ -373,10 +373,20 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
         rehome(state, flight, flight.transferTo)
         delete flight.transferTo
         turnHome(flight)
-      } else flight.phase = flight.mission === 'cap' ? 'onStation' : 'outbound'
+      } else flight.phase = flight.mission === 'cap' && !flight.target ? 'onStation' : 'outbound'
       return
     }
     case 'onStation': {
+      if (flight.mission === 'cap' && flight.target) {
+        // Over a force away from home: with it while it is there and the fuel allows the flight back.
+        const target = flight.target
+        const over = state.taskForces.find(taskForce => taskForce.id === target.taskForceId && taskForce.side === flight.side)
+        if (over) target.position = { ...over.position }
+        flight.position = { ...target.position }
+        const home = info?.position ?? flight.position
+        if ((!over && target.taskForceId !== undefined) || fuelLeft < RESERVE_SECONDS + (distanceNmi(flight.position, home) / flight.knots) * 3600) turnHome(flight)
+        return
+      }
       if (flight.mission === 'cap') {
         if (info) flight.position = { ...info.position }
         if (!info || fuelLeft < CAP_RELIEF_SECONDS) flight.phase = 'circling'
@@ -421,6 +431,13 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
       const target = flight.target
       if (!target) {
         turnHome(flight)
+        return
+      }
+      if (flight.mission === 'cap') {
+        // Fighters sent to patrol over a force of their own side's: they make for where it is now.
+        const over = state.taskForces.find(taskForce => taskForce.id === target.taskForceId && taskForce.side === flight.side)
+        if (over) target.position = { ...over.position }
+        if (fly(flight, target.position, seconds)) flight.phase = 'onStation'
         return
       }
       if (target.baseId !== undefined) {

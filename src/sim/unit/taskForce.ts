@@ -52,6 +52,8 @@ export interface ForceBattle {
  */
 export type Mission =
   | { kind: 'cover'; base: string; home: string; until: number }
+  /** Warships on their way to join a landing force that sailed without any. */
+  | { kind: 'escort'; taskForceId: number; home: string }
   | { kind: 'fuel'; taskForceId: number; home: string }
   /** Carriers after the enemy's: those of a contact, or whatever comes against a base of their side's. */
   | { kind: 'hunt'; contactId?: number; base?: string; home: string; until?: number }

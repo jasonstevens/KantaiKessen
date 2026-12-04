@@ -60,7 +60,7 @@ export interface FlightPart {
 
 /** What a flight is sent against. */
 export interface FlightTarget {
-  /** The enemy task force, as its contact was held when the flight was ordered. */
+  /** The enemy task force, as its contact was held when the flight was ordered; or, for a patrol, the force of its own side it flies over. */
   taskForceId?: number
   baseId?: string
   /** A base's airfield or the ships lying there. */

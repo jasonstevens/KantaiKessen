@@ -3,7 +3,7 @@ import type { Aircraft, ShipType } from '../data/schema.ts'
 import type { Contact } from '../detect/contacts.ts'
 import { tell } from '../detect/messages.ts'
 import type { SimState, World } from '../state.ts'
-import type { Side } from '../unit/taskForce.ts'
+import type { Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, bearingDegrees, destination, distanceNmi } from '../world/geometry.ts'
 import { type Light, lightAt, sunAltitude } from '../world/sky.ts'
 import { planFlight } from './flights.ts'
@@ -23,6 +23,11 @@ const SEARCH_FRONT_NMI = 1200
 const STRIKE_REPORT_SECONDS = 3 * 3600
 /** The share of a base's ready aircraft that fly its daily raid on an airfield. */
 const RAID_SHARE = 0.5
+/** A base keeps fighters over a landing of its side's that lies within this share of their radius, a third of those ready at a time. */
+const COVER_RADIUS_SHARE = 0.75
+const COVER_SHARE = 1 / 3
+/** A landing force is covered from when it is this near its beach. */
+const COVER_BEACH_NMI = 100
 /** A strike is not sent off with less daylight left than this. */
 const STRIKE_DAYLIGHT_SECONDS = 4 * 3600
 
@@ -149,7 +154,7 @@ export function keepPatrols(state: SimState, world: World): void {
     if (!info || lightAt(state.time, info.position).level !== 'day') continue
     const key = homeKey(order.home)
     let up = 0
-    for (const flight of state.flights) if (flight.mission === 'cap' && homeKey(flight.home) === key && flight.phase !== 'circling' && flight.phase !== 'landing') up += flightCount(flight)
+    for (const flight of state.flights) if (flight.mission === 'cap' && !flight.target && homeKey(flight.home) === key && flight.phase !== 'circling' && flight.phase !== 'landing') up += flightCount(flight)
     let short = order.cap - up
     if (short <= 0) continue
     const parts: FlightPart[] = []
@@ -226,6 +231,30 @@ function runHome(state: SimState, world: World, home: Home, info: HomeInfo, squa
     setCap(state, home, threatened ? Math.max(2, Math.ceil(fighters * (info.kind === 'carrier' ? 0.4 : 0.5))) : 0)
   }
   if (light.level !== 'day') return
+
+  // Fighters over a landing in their reach, relieved as each patrol turns for home.
+  if (info.kind === 'base' && !ours.some(flight => flight.mission === 'cap' && flight.target && flight.phase !== 'returning' && flight.phase !== 'circling' && flight.phase !== 'landing')) {
+    let landing: { taskForce: TaskForce; nmi: number } | undefined
+    for (const taskForce of state.taskForces) {
+      if (taskForce.side !== info.side) continue
+      const beach = taskForce.landing?.base ?? (taskForce.mission?.kind === 'invade' || taskForce.mission?.kind === 'reinforce' ? taskForce.mission.base : undefined)
+      const at = beach === undefined ? undefined : world.data.bases[beach]?.position
+      if (!at || (!taskForce.landing && distanceNmi(taskForce.position, at) > COVER_BEACH_NMI)) continue
+      const nmi = distanceNmi(info.position, taskForce.position)
+      if (!landing || nmi < landing.nmi) landing = { taskForce, nmi }
+    }
+    if (landing) {
+      const parts: FlightPart[] = []
+      for (const each of ready) {
+        if (each.aircraft.role !== 'fighter' || each.aircraft.radiusNmi * COVER_RADIUS_SHARE < landing.nmi) continue
+        const count = Math.ceil(each.count * COVER_SHARE)
+        if (count > 0) parts.push({ squadronId: each.squadron.id, count })
+      }
+      const flight = parts.length > 0 ? planFlight(state, world, info.side, { mission: 'cap', parts, target: { taskForceId: landing.taskForce.id, position: { ...landing.taskForce.position } }, staff: true }) : undefined
+      // Those sent are not there for a strike's escort.
+      if (flight !== undefined && typeof flight !== 'string') for (const part of parts) for (const each of ready) if (each.squadron.id === part.squadronId) each.count -= part.count
+    }
+  }
 
   // A strike on the best report in reach, with daylight to fly it and come back.
   const daylight = sunAltitude(state.time + STRIKE_DAYLIGHT_SECONDS, info.position) > 0
