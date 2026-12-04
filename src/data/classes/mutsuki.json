@@ -1,0 +1,106 @@
+{
+  "name": "Mutsuki",
+  "navy": "japan",
+  "type": "destroyer",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 1315,
+    "fullLoadTons": 1772
+  },
+  "dimensions": {
+    "lengthM": 102.72,
+    "beamM": 9.16,
+    "draughtM": 2.96
+  },
+  "machinery": {
+    "shaftHorsepower": 38500,
+    "shafts": 2,
+    "boilers": 4,
+    "maxSpeedKnots": 37.25
+  },
+  "fuel": {
+    "tons": 420,
+    "enduranceNmi": 4000,
+    "atKnots": 15
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 4,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "ijn-12cm-45-3rd-year-type",
+      "barrels": 1,
+      "station": 0.1,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 33
+    },
+    {
+      "name": "2",
+      "gun": "ijn-12cm-45-3rd-year-type",
+      "barrels": 1,
+      "station": 0.36,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 33
+    },
+    {
+      "name": "3",
+      "gun": "ijn-12cm-45-3rd-year-type",
+      "barrels": 1,
+      "station": 0.66,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 33
+    },
+    {
+      "name": "4",
+      "gun": "ijn-12cm-45-3rd-year-type",
+      "barrels": 1,
+      "station": 0.88,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 33
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "ijn-13mm-76-type-93",
+      "mounts": 2,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "ijn-61cm-8th-year-type",
+      "mounts": 2,
+      "tubes": 3,
+      "placing": "centreline",
+      "reloads": 4
+    }
+  ],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 154,
+  "sources": [
+    "Wikipedia, \"Mutsuki-class destroyer\", and the works it cites.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), and M. J. Whitley, Destroyers of World War Two (1988), as remembered."
+  ],
+  "notes": "Ten torpedoes: six in the tubes and four reloads. Compiled from the standard figures for the class as remembered and held against the Wikipedia article's; the fuel and endurance figures are the least sure. Gun stations are judged from the class's profile, not measured from plans. Boiler and engine rooms are the usual arrangement for the type and need a source before the damage model leans on them. Unarmoured: gun shields and gunhouses were splinter plating only."
+}

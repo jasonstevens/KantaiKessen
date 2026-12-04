@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import type { Side, TaskForce } from '../../sim/unit/taskForce.ts'
-import type { BaseView, ContactView } from '../../sim/view.ts'
+import type { Side } from '../../sim/unit/taskForce.ts'
+import type { BaseView, BattleView, ContactView, TaskForceView } from '../../sim/view.ts'
+import { lightAt } from '../../sim/world/sky.ts'
+import { BATTLE_SCALE, shipsInAction } from './battle.ts'
 import { inChart } from '../../sim/world/extent.ts'
 import type { Position } from '../../sim/world/geometry.ts'
 import { formatPosition } from '../format.ts'
@@ -10,7 +12,9 @@ import { scaleBar } from './scaleBar.ts'
 import { type Camera, type ChartView, type Size, clampCamera, initialCamera, panBy, project, unproject, zoomAbout } from './projection.ts'
 
 interface ChartProps {
-  taskForces: readonly TaskForce[]
+  taskForces: readonly TaskForceView[]
+  battle: BattleView
+  selectedShipId: string | undefined
   bases: readonly BaseView[]
   contacts: readonly ContactView[]
   /** The war's time. */
@@ -21,7 +25,11 @@ interface ChartProps {
   selectedContactId: number | undefined
   selectedBaseId: string | undefined
   /** Where the chart is to centre, each time its key changes. */
-  focus: { position: Position; key: number } | undefined
+  focus: { position: Position; key: number; scale?: number } | undefined
+  /** A click on one of the side's ships in action. */
+  onShip: (shipId: string, taskForceId: number) => void
+  /** A click on an enemy ship in sight: its mark, and the contact it belongs to. */
+  onMark: (mark: number, contactId: number | undefined) => void
   /** A click on the chart: the task force under it, else the contact, else the base, else none of them. */
   onSelect: (taskForceId: number | undefined, baseId: string | undefined, contactId: number | undefined) => void
   /** A right-click on the chart: where the selected task force is to go, and the base there if it was on one. */
@@ -36,6 +44,8 @@ const DRAG_THRESHOLD = 4
 const SCALE_BAR_PIXELS = 160
 /** The chart comes in at least this close, in pixels to a degree, when asked to centre on something. */
 const FOCUS_SCALE = 30
+/** The chart is darkened at night from this many pixels to a degree. */
+const NIGHT_SCALE = 300
 /** How long the chart takes to morph between its projections. */
 const MORPH_MS = 900
 /** Where the browser keeps which projection the chart was last in. */
@@ -50,7 +60,7 @@ function storedGlobe(): boolean {
 }
 
 export function Chart(props: ChartProps) {
-  const { taskForces, bases, contacts, time, side, selectedId, selectedContactId, selectedBaseId, focus, onSelect, onDestination } = props
+  const { taskForces, battle, selectedShipId, bases, contacts, time, side, selectedId, selectedContactId, selectedBaseId, focus, onSelect, onDestination, onShip, onMark } = props
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [size, setSize] = useState<Size>({ width: 0, height: 0 })
   const [camera, setCamera] = useState<Camera>()
@@ -128,7 +138,9 @@ export function Chart(props: ChartProps) {
       canvas.width = Math.round(size.width * pixelRatio)
       canvas.height = Math.round(size.height * pixelRatio)
     }
-    drawChart(context, { view, land: { coarse, fine }, taskForces, bases, contacts, time, side, selectedId, selectedContactId, selectedBaseId }, pixelRatio)
+    // The chart goes dark for a night action only close in, where it is one place's night.
+    const night = view.camera.scale >= NIGHT_SCALE ? 1 - lightAt(time - (time % 300), { lat: view.camera.lat, lon: view.camera.lon }).daylight : 0
+    drawChart(context, { view, land: { coarse, fine }, taskForces, battle, selectedShipId, night, bases, contacts, time, side, selectedId, selectedContactId, selectedBaseId }, pixelRatio)
   })
 
   /** The scale at the centre of the view, where it is true in both projections. */
@@ -146,7 +158,7 @@ export function Chart(props: ChartProps) {
     if (size.width === 0) return
     const from = latestCamera.current ?? camera ?? initialCamera(size)
     // Close enough to see what was asked for, if the chart was further out than that.
-    moveCamera({ lat: focus.position.lat, lon: focus.position.lon, scale: Math.max(from.scale, FOCUS_SCALE) })
+    moveCamera({ lat: focus.position.lat, lon: focus.position.lon, scale: Math.max(from.scale, focus.scale ?? FOCUS_SCALE) })
     // Only when another place is asked for, not as the thing there moves.
     // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [focusKey])
@@ -252,6 +264,21 @@ export function Chart(props: ChartProps) {
           const dragging = drag.current
           drag.current = undefined
           if (!dragging || dragging.moved) return
+          // Close in, a click picks a ship: one of the side's own first, then an enemy in sight.
+          if (view && view.camera.scale >= BATTLE_SCALE) {
+            const ships = shipsInAction(taskForces)
+            const own = markAt(event, ships.map(({ ship }, index) => ({ id: index, position: ship.battle!.position })))
+            const picked = own === undefined ? undefined : ships[own]
+            if (picked) {
+              onShip(picked.ship.id, picked.taskForce.id)
+              return
+            }
+            const enemy = markAt(event, battle.marks.map(mark => ({ id: mark.mark, position: mark.position })))
+            if (enemy !== undefined) {
+              onMark(enemy, battle.marks.find(mark => mark.mark === enemy)?.contactId)
+              return
+            }
+          }
           const taskForceId = markAt(event, taskForces)
           const contactId = taskForceId === undefined ? markAt(event, contacts) : undefined
           onSelect(taskForceId, taskForceId === undefined && contactId === undefined ? baseAt(event) : undefined, contactId)

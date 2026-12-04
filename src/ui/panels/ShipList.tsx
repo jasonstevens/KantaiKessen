@@ -8,6 +8,24 @@ interface ShipListProps {
   /** With these, each ship that can sail has a tick box, for choosing ships to form up or detach. */
   chosen?: ReadonlySet<string>
   onChoose?: (shipId: string, chosen: boolean) => void
+  /** With this, each ship's name opens her own panel. */
+  onShip?: (shipId: string) => void
+}
+
+/** A damaged ship's state in a few words. */
+export function damageNote(ship: ShipView): string | undefined {
+  const damage = ship.damage
+  if (!damage) return undefined
+  if (damage.abandoned) return 'Abandoned'
+  const parts = [
+    damage.fires > 0 ? 'on fire' : '',
+    damage.flooding > 0.05 ? `flooding (${Math.round(damage.flooding * 100)}%)` : '',
+    Math.abs(damage.list) >= 3 ? `listing ${Math.abs(damage.list).toFixed(0)}°` : '',
+    damage.turretsOut > 0 ? `${damage.turretsOut} ${damage.turretsOut === 1 ? 'turret' : 'turrets'} out` : '',
+    damage.maxSpeedKnots < ship.maxSpeedKnots * 0.9 ? `best speed ${Math.round(damage.maxSpeedKnots)} knots` : '',
+  ].filter(Boolean)
+  const text = parts.length > 0 ? parts.join(', ') : 'damaged'
+  return text.charAt(0).toUpperCase() + text.slice(1)
 }
 
 export function shipTitle(ship: ShipView): string {
@@ -20,7 +38,7 @@ export function fuelPercent(ship: ShipView): number {
 }
 
 /** Ships listed under their types, the heaviest first, each with its class, fuel and whether it can sail. */
-export function ShipList({ ships, chosen, onChoose }: ShipListProps) {
+export function ShipList({ ships, chosen, onChoose, onShip }: ShipListProps) {
   return (
     <>
       {SHIP_TYPE_ORDER.map(type => {
@@ -36,20 +54,23 @@ export function ShipList({ ships, chosen, onChoose }: ShipListProps) {
               {ofType.map(ship => {
                 const percent = fuelPercent(ship)
                 const title = shipTitle(ship)
+                const damage = damageNote(ship)
+                const name = onShip ? <button type="button" className="link" onClick={() => onShip(ship.id)}>{title}</button> : title
                 return (
                   <li key={ship.id}>
                     {chosen && onChoose && !ship.laidUp ? (
                       <label className="ship-name">
                         <input type="checkbox" checked={chosen.has(ship.id)} onChange={event => onChoose(ship.id, event.target.checked)} />
-                        {title}
+                        {name}
                       </label>
                     ) : (
-                      <span className="ship-name">{title}</span>
+                      <span className="ship-name">{name}</span>
                     )}
                     <span className="ship-class">{ship.className} class</span>
                     <span className={percent <= 25 ? 'ship-fuel low' : 'ship-fuel'} title={`${Math.round(ship.fuelTons).toLocaleString('en-GB')} of ${ship.fuelCapacityTons.toLocaleString('en-GB')} tons of fuel`}>
                       {percent}%
                     </span>
+                    {damage && <span className="ship-damage">{ship.damage && ship.damage.decisions > 0 ? `${damage}. Decision waiting` : damage}</span>}
                     {ship.laidUp && <span className="ship-laid-up">{ship.laidUp.why}; fit for sea {formatTime(ship.laidUp.until).split(',')[0]}</span>}
                   </li>
                 )

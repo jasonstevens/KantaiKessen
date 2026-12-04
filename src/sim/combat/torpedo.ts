@@ -1,0 +1,188 @@
+import { nextRandom } from '../core/random.ts'
+import { timeOfDate } from '../data/check.ts'
+import type { ShipClass, Torpedo as TorpedoData } from '../data/schema.ts'
+import { classOf } from '../logistics/fuel.ts'
+import type { ShipState, SimState, World } from '../state.ts'
+import { type Position, destination } from '../world/geometry.ts'
+import { isLand } from '../world/landMask.ts'
+import { type Condition, applyTorpedoHit } from './damage.ts'
+import { YARDS_PER_NMI, bearingTo, offsetNmi, rangeYards, turnTo } from './kinematics.ts'
+
+/**
+ * Torpedoes (`doc/simulation/torpedoes.md`). Each is an object with a course, a speed and a run left, launched in a
+ * fan at where its target will be, and tested against hull outlines as it goes.
+ */
+
+const METRES_PER_NMI = 1852
+/** Torpedoes of a fan are this many degrees apart. */
+const FAN_DEGREES = 1.5
+/** The share of sound torpedoes that fail anyway, and the share each recorded fault still unfixed takes. */
+const FAILS = 0.05
+const FAULT_FAILS = 0.3
+/** Tubes are reloaded this long after firing, where a ship carries reloads. */
+export const RELOAD_SECONDS = 20 * 60
+
+type Setting = TorpedoData['settings'][number]
+
+/** The fastest setting that reaches a target a number of yards off, with a margin for the run to where she will be. */
+export function settingFor(torpedo: TorpedoData, yards: number): Setting | undefined {
+  return [...torpedo.settings].sort((a, b) => b.knots - a.knots).find(setting => setting.rangeYards >= yards * 1.2)
+}
+
+/** The furthest a ship's torpedoes run. */
+export function torpedoReachYards(world: World, shipClass: ShipClass): number {
+  let reach = 0
+  for (const group of shipClass.torpedoes) for (const setting of world.data.torpedoes[group.torpedo]?.settings ?? []) reach = Math.max(reach, setting.rangeYards)
+  return reach
+}
+
+/** The course to steer to meet a target holding her course and speed; undefined if she can't be caught. */
+export function leadCourse(from: Position, target: Position, targetHeading: number, targetKnots: number, knots: number): number | undefined {
+  const { east, north } = offsetNmi(from, target)
+  const h = (targetHeading * Math.PI) / 180
+  const ve = targetKnots * Math.sin(h)
+  const vn = targetKnots * Math.cos(h)
+  // |r + v t| = s t
+  const a = ve * ve + vn * vn - knots * knots
+  const b = 2 * (east * ve + north * vn)
+  const c = east * east + north * north
+  let t: number
+  if (Math.abs(a) < 1e-9) {
+    if (b >= 0) return undefined
+    t = -c / b
+  } else {
+    const root = b * b - 4 * a * c
+    if (root < 0) return undefined
+    const first = (-b - Math.sqrt(root)) / (2 * a)
+    const second = (-b + Math.sqrt(root)) / (2 * a)
+    t = Math.min(first > 0 ? first : Infinity, second > 0 ? second : Infinity)
+    if (!Number.isFinite(t)) return undefined
+  }
+  return ((Math.atan2(east + ve * t, north + vn * t) * 180) / Math.PI + 360) % 360
+}
+
+/** The torpedoes in a ship's tubes, by mount group, counted from her class's fit the first time they are wanted. */
+export function tubesOf(ship: ShipState, shipClass: ShipClass): number[] {
+  ship.tubes ??= shipClass.torpedoes.map(group => group.mounts * group.tubes)
+  ship.reloads ??= shipClass.torpedoes.map(group => group.reloads)
+  return ship.tubes
+}
+
+/** Whether a ship has a torpedo left that could be fired. */
+export function hasTorpedoes(ship: ShipState, shipClass: ShipClass): boolean {
+  return shipClass.torpedoes.length > 0 && !ship.damage?.jettisoned && (ship.tubes ?? [1]).some(count => count > 0)
+}
+
+/** A ship fires what torpedoes bear at a target. Returns how many she launched. */
+export function launchTorpedoes(state: SimState, world: World, ship: ShipState, shipClass: ShipClass, state_: Condition, target: ShipState, night: boolean): number {
+  const own = ship.battle
+  const enemy = target.battle
+  if (!own || !enemy) return 0
+  const tubes = tubesOf(ship, shipClass)
+  const yards = rangeYards(own.position, enemy.position)
+  const relative = (bearingTo(own.position, enemy.position) - own.heading + 360) % 360
+  // Tubes fire on the beam: not within 25 degrees of the bow or the stern.
+  const off = Math.abs(turnTo(0, relative))
+  if (off < 25 || off > 155) return 0
+  let launched = 0
+  shipClass.torpedoes.forEach((group, index) => {
+    const torpedo = world.data.torpedoes[group.torpedo]
+    const loaded = tubes[index] as number
+    if (!torpedo || loaded <= 0 || !state_.torpedoMounts[index]) return
+    const setting = settingFor(torpedo, yards)
+    if (!setting) return
+    // Tubes along the sides fire only to their own side: half of what is left at most.
+    const count = group.placing === 'centreline' ? loaded : Math.min(loaded, Math.ceil((group.mounts * group.tubes) / 2))
+    const course = leadCourse(own.position, enemy.position, enemy.heading, enemy.speedKnots, setting.knots)
+    if (course === undefined) return
+    const random = (): number => nextRandom(state.random, state.seed, 'torpedo')
+    // The target's course and speed are judged by eye, worse at night.
+    const error = (random() + random() - 1) * (night ? 8 : 5)
+    for (let n = 0; n < count; n++) {
+      state.torpedoes.push({
+        id: state.nextId++,
+        side: ship.side,
+        firerId: ship.id,
+        torpedo: group.torpedo,
+        position: { ...own.position },
+        course: (course + error + (n - (count - 1) / 2) * FAN_DEGREES + 360) % 360,
+        knots: setting.knots,
+        runLeftNmi: setting.rangeYards / YARDS_PER_NMI,
+      })
+    }
+    tubes[index] = loaded - count
+    launched += count
+    if (((ship.reloads as number[])[index] as number) > 0 && ship.reloadAt === undefined) ship.reloadAt = state.time + RELOAD_SECONDS
+  })
+  return launched
+}
+
+/** Reloads a ship's tubes when the time has come. */
+export function reloadTubes(state: SimState, ship: ShipState, shipClass: ShipClass): void {
+  if (ship.reloadAt === undefined || ship.reloadAt > state.time || !ship.tubes || !ship.reloads) return
+  delete ship.reloadAt
+  shipClass.torpedoes.forEach((group, index) => {
+    const space = group.mounts * group.tubes - (ship.tubes as number[])[index]!
+    const loaded = Math.min(space, (ship.reloads as number[])[index] as number)
+    ;(ship.tubes as number[])[index]! += loaded
+    ;(ship.reloads as number[])[index]! -= loaded
+  })
+}
+
+/** The chance a torpedo of a type works when it hits, at a time. */
+export function reliability(torpedo: TorpedoData, time: number): number {
+  let works = 1 - FAILS
+  for (const fault of torpedo.faults) if (fault.until === undefined || timeOfDate(fault.until) > time) works *= 1 - FAULT_FAILS
+  return works
+}
+
+export interface TorpedoEvent {
+  kind: 'dud' | 'hit'
+  shipId: string
+  position: Position
+  side: 'allies' | 'japan'
+}
+
+/** Runs every torpedo on for a number of seconds, and explodes those that meet an enemy hull. */
+export function stepTorpedoes(state: SimState, world: World, targets: ShipState[], seconds: number): TorpedoEvent[] {
+  const events: TorpedoEvent[] = []
+  if (state.torpedoes.length === 0) return events
+  const kept: typeof state.torpedoes = []
+  for (const torpedo of state.torpedoes) {
+    const stepNmi = Math.min(torpedo.runLeftNmi, (torpedo.knots * seconds) / 3600)
+    const samples = Math.max(1, Math.ceil((stepNmi * METRES_PER_NMI) / 6))
+    let struck: ShipState | undefined
+    let along = 0
+    let across = 0
+    let at = torpedo.position
+    const near = targets.filter(ship => ship.side !== torpedo.side && ship.battle && !ship.sunk && rangeYards(torpedo.position, ship.battle.position) < 700 + stepNmi * YARDS_PER_NMI)
+    for (let sample = 1; sample <= samples && !struck && near.length > 0; sample++) {
+      at = destination(torpedo.position, torpedo.course, (stepNmi * sample) / samples)
+      for (const ship of near) {
+        const shipClass = classOf(world.data, ship.id)
+        if (!shipClass || !ship.battle) continue
+        const offset = offsetNmi(ship.battle.position, at)
+        const h = (ship.battle.heading * Math.PI) / 180
+        along = (offset.east * Math.sin(h) + offset.north * Math.cos(h)) * METRES_PER_NMI
+        across = (offset.east * Math.cos(h) - offset.north * Math.sin(h)) * METRES_PER_NMI
+        if (Math.abs(along) <= shipClass.dimensions.lengthM / 2 && Math.abs(across) <= shipClass.dimensions.beamM / 2) {
+          struck = ship
+          along = 0.5 - along / shipClass.dimensions.lengthM
+          break
+        }
+      }
+    }
+    if (struck) {
+      const data = world.data.torpedoes[torpedo.torpedo]
+      const works = data !== undefined && nextRandom(state.random, state.seed, 'torpedo') < reliability(data, state.time)
+      events.push({ kind: works ? 'hit' : 'dud', shipId: struck.id, position: { ...at }, side: torpedo.side })
+      if (works && data) applyTorpedoHit({ state, world }, struck, { along, from: across > 0 ? 'starboard' : 'port', warheadKg: data.warheadKg })
+      continue
+    }
+    torpedo.position = destination(torpedo.position, torpedo.course, stepNmi)
+    torpedo.runLeftNmi -= stepNmi
+    if (torpedo.runLeftNmi > 1e-6 && !isLand(world.mask, torpedo.position.lat, torpedo.position.lon)) kept.push(torpedo)
+  }
+  state.torpedoes = kept
+  return events
+}

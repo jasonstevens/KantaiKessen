@@ -1,0 +1,104 @@
+{
+  "name": "Gerard Callenburgh",
+  "navy": "netherlands",
+  "type": "destroyer",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 1628,
+    "fullLoadTons": 2228
+  },
+  "dimensions": {
+    "lengthM": 106.7,
+    "beamM": 10.6,
+    "draughtM": 2.8
+  },
+  "machinery": {
+    "shaftHorsepower": 45000,
+    "shafts": 2,
+    "boilers": 3,
+    "maxSpeedKnots": 36
+  },
+  "fuel": {
+    "tons": 560,
+    "enduranceNmi": 5400,
+    "atKnots": 19
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 2,
+    "engineRooms": 1,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "rn-4in-45-mark-xvi",
+      "barrels": 2,
+      "station": 0.14,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 80
+    },
+    {
+      "name": "2",
+      "gun": "rn-4in-45-mark-xvi",
+      "barrels": 2,
+      "station": 0.78,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 80
+    },
+    {
+      "name": "3",
+      "gun": "rn-4in-45-mark-xvi",
+      "barrels": 2,
+      "station": 0.87,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 80
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "rnln-40mm-56-bofors",
+      "mounts": 2,
+      "barrels": 2,
+      "placing": "centreline",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-0-5in-62-mark-iii",
+      "mounts": 2,
+      "barrels": 4,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "rn-21in-mark-ix",
+      "mounts": 2,
+      "tubes": 4,
+      "placing": "centreline",
+      "reloads": 0
+    }
+  ],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 194,
+  "sources": [
+    "Wikipedia, \"Gerard Callenburgh-class destroyer\", and the works it cites.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), and M. J. Whitley, Destroyers of World War Two (1988), as remembered."
+  ],
+  "notes": "Isaac Sweers, towed to Britain in May 1940 and completed there with British 4-inch guns and torpedoes. Compiled from the standard figures for the class as remembered and held against the Wikipedia article's; the fuel and endurance figures are the least sure. Gun stations are judged from the class's profile, not measured from plans. Boiler and engine rooms are the usual arrangement for the type and need a source before the damage model leans on them. Unarmoured: gun shields and gunhouses were splinter plating only."
+}

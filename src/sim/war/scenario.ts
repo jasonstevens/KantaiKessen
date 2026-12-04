@@ -29,6 +29,10 @@ export function createWar(world: World, scenarioId: string, seed: number): SimSt
     bases: [],
     contacts: [],
     messages: [],
+    engagements: [],
+    salvos: [],
+    torpedoes: [],
+    effects: [],
     log: [],
   }
   for (const [id, base] of Object.entries(data.bases)) {

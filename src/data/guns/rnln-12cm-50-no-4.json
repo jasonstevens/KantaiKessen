@@ -1,0 +1,23 @@
+{
+  "name": "12 cm/50 No. 4",
+  "navy": "netherlands",
+  "calibreMm": 120,
+  "barrelLengthCalibres": 50,
+  "shells": [
+    {
+      "kind": "highExplosive",
+      "weightKg": 24,
+      "muzzleVelocityMps": 900
+    }
+  ],
+  "roundsPerMinute": 10,
+  "maxRange": {
+    "yards": 21300,
+    "elevationDegrees": 30
+  },
+  "published": [],
+  "sources": [
+    "From memory of the standard accounts of the Admiralen class (Conway's All the World's Fighting Ships 1922-1946; netherlandsnavy.nl): a Bofors-designed 12 cm gun of 50 calibres, a 24 kg shell at 900 m/s, about 19,500 m at 30 degrees."
+  ],
+  "notes": "Not re-read: no page for this gun was found on NavWeaps. Every figure needs a source checked."
+}

@@ -1,0 +1,100 @@
+import type { SimTime } from '../core/clock.ts'
+import { type SimState, type World, createState } from '../state.ts'
+import { advanceSeconds } from '../step.ts'
+import type { Side, TaskForce } from '../unit/taskForce.ts'
+import { type Position, bearingDegrees, destination } from '../world/geometry.ts'
+import { condition, modelOf } from './damage.ts'
+
+/**
+ * The harness the historical benches run in (`doc/verification.md`): the forces of a recorded action put where
+ * they were, left to fight on their own, and what became of them counted. Used by tests and `scripts/bench.ts`
+ * only; nothing the player can open.
+ */
+export interface BenchForce {
+  side: Side
+  name: string
+  position: Position
+  heading: number
+  speedKnots: number
+  ships: string[]
+  /**
+   * The track it steered on the day, which it follows whatever happens, its ships firing as they can. Unset, it is
+   * bound along its heading and fights as the AI would.
+   */
+  track?: Position[]
+  /** Whether a force on a track fires its torpedoes when they bear, as one fighting on its own always does. */
+  torpedoes?: boolean
+  /** Not at action stations and not expecting an enemy, so it fires only some minutes after it is first hit. */
+  surprised?: boolean
+}
+
+export interface BenchOutcome {
+  sunk: string[]
+  /** Ships left unable to make half their speed or to fire their main battery. */
+  crippled: string[]
+  /** Ships hit at all. */
+  hit: string[]
+  shells: number
+  torpedoes: number
+  /** Shell and torpedo hits taken. */
+  shellHits: number
+  torpedoHits: number
+}
+
+/** A force's track, carried on the way it was last going far enough that it never arrives. */
+function onwards(force: BenchForce): Position[] {
+  const track = [force.position, ...(force.track ?? [])]
+  const last = track.at(-1) as Position
+  const before = track.at(-2)
+  const heading = before ? bearingDegrees(before, last) : force.heading
+  return [...track.slice(1).map(point => ({ ...point })), destination(last, heading, 300)]
+}
+
+export function benchState(world: World, seed: number, time: SimTime, forces: BenchForce[]): SimState {
+  const state = createState(seed, time)
+  for (const force of forces) {
+    const taskForce: TaskForce = {
+      id: state.nextId++,
+      side: force.side,
+      name: force.name,
+      position: { ...force.position },
+      heading: force.heading,
+      speedKnots: force.speedKnots,
+      shipIds: [...force.ships],
+      outOfFuel: false,
+      // Far enough along its heading that it never arrives.
+      route: onwards(force),
+    }
+    // The order to fire torpedoes stands for ten minutes from when it is given, so it is given for an hour on.
+    if (force.track) taskForce.orders = { auto: false, ...(force.torpedoes && { launchOrdered: time + 3600 }) }
+    taskForce.readyAt = force.surprised ? time + 1e9 : time
+    state.taskForces.push(taskForce)
+    for (const id of force.ships) {
+      if (!world.data.ships[id]) throw new Error(`The bench names a ship the data doesn't have: "${id}".`)
+    }
+    for (const id of force.ships) state.ships.push({ id, side: force.side, fuelTons: 1000, taskForceId: taskForce.id })
+  }
+  return state
+}
+
+/** Plays a bench for a number of minutes and counts what happened to each side. */
+export function runBench(world: World, state: SimState, minutes: number): Record<Side, BenchOutcome> {
+  const outcome: Record<Side, BenchOutcome> = { allies: { sunk: [], crippled: [], hit: [], shells: 0, torpedoes: 0, shellHits: 0, torpedoHits: 0 }, japan: { sunk: [], crippled: [], hit: [], shells: 0, torpedoes: 0, shellHits: 0, torpedoHits: 0 } }
+  advanceSeconds(state, world, minutes * 60)
+  for (const ship of state.ships) {
+    const found = modelOf(world.data, ship.id)
+    if (!found) continue
+    const side = outcome[ship.side]
+    if (ship.rounds) side.shells += found.shipClass.main.reduce((sum, turret, index) => sum + turret.barrels * ((found.model.roundsPerGun[index] as number) - ((ship.rounds as number[])[index] as number)), 0)
+    if (ship.tubes) side.torpedoes += found.shipClass.torpedoes.reduce((sum, group, index) => sum + group.mounts * group.tubes + group.reloads - ((ship.tubes as number[])[index] as number) - ((ship.reloads as number[])[index] as number), 0)
+    side.shellHits += ship.damage?.shellHits ?? 0
+    side.torpedoHits += ship.damage?.torpedoHits ?? 0
+    if (ship.sunk) side.sunk.push(ship.id)
+    else if (ship.damage) {
+      side.hit.push(ship.id)
+      const now = condition(found.shipClass, found.model, ship.damage)
+      if (now.maxSpeedKnots < found.shipClass.machinery.maxSpeedKnots * 0.5 || !now.turrets.some(Boolean)) side.crippled.push(ship.id)
+    }
+  }
+  return outcome
+}

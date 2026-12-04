@@ -1,0 +1,55 @@
+{
+  "name": "4\"/50 Mark 9",
+  "navy": "unitedStates",
+  "calibreMm": 101.6,
+  "barrelLengthCalibres": 50,
+  "shells": [
+    {
+      "kind": "common",
+      "weightKg": 14.97,
+      "burstingChargeKg": 0.63,
+      "muzzleVelocityMps": 884
+    }
+  ],
+  "roundsPerMinute": 8.5,
+  "maxRange": {
+    "yards": 19600,
+    "elevationDegrees": 39.9
+  },
+  "published": [
+    {
+      "rangeYards": 2000,
+      "elevationDegrees": 0.7,
+      "timeOfFlightSeconds": 2.3,
+      "angleOfFallDegrees": 0.9,
+      "strikingVelocityMps": 702
+    },
+    {
+      "rangeYards": 3700,
+      "sidePenetrationMm": 76
+    },
+    {
+      "rangeYards": 4000,
+      "elevationDegrees": 1.8,
+      "timeOfFlightSeconds": 5.3,
+      "angleOfFallDegrees": 2.5,
+      "strikingVelocityMps": 548
+    },
+    {
+      "rangeYards": 6300,
+      "sidePenetrationMm": 51
+    },
+    {
+      "rangeYards": 12000,
+      "elevationDegrees": 12.4,
+      "timeOfFlightSeconds": 26.1,
+      "angleOfFallDegrees": 24.9,
+      "strikingVelocityMps": 294
+    }
+  ],
+  "sources": [
+    "NavWeaps (navweaps.com), Tony DiGiulian, \"USA 4\"/50 (10.2 cm) Marks 7, 8, 9 and 10\" (WNUS_4-50_mk9.php): Common Mark 6 33 lb with a 1.39 lb burster, 2,900 ft/s for the Mark 9, 8 to 9 rounds a minute, the range table for that shell from Range and Ballistic Tables 1935 (19,600 yards at 39.9 degrees), side penetration from the 1942 curves, and the destroyers' Mark 12 mount elevating to 20 degrees.",
+    "John Campbell, Naval Weapons of World War Two (1985), which NavWeaps follows."
+  ],
+  "notes": "The gun of the flush-deck destroyers. The mount elevated only to 20 degrees, so the greatest range the table gives was beyond what a destroyer could reach."
+}

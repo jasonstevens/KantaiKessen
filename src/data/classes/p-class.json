@@ -1,0 +1,122 @@
+{
+  "name": "P",
+  "navy": "britain",
+  "type": "destroyer",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 1640,
+    "fullLoadTons": 2250
+  },
+  "dimensions": {
+    "lengthM": 105.16,
+    "beamM": 10.67,
+    "draughtM": 2.74
+  },
+  "machinery": {
+    "shaftHorsepower": 40000,
+    "shafts": 2,
+    "boilers": 2,
+    "maxSpeedKnots": 36.75
+  },
+  "fuel": {
+    "tons": 500,
+    "enduranceNmi": 3850,
+    "atKnots": 20
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 2,
+    "engineRooms": 1,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "A",
+      "gun": "rn-4in-45-mark-v",
+      "barrels": 1,
+      "station": 0.14,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 80
+    },
+    {
+      "name": "B",
+      "gun": "rn-4in-45-mark-v",
+      "barrels": 1,
+      "station": 0.22,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 80
+    },
+    {
+      "name": "Q",
+      "gun": "rn-4in-45-mark-v",
+      "barrels": 1,
+      "station": 0.62,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 80
+    },
+    {
+      "name": "X",
+      "gun": "rn-4in-45-mark-v",
+      "barrels": 1,
+      "station": 0.78,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 80
+    },
+    {
+      "name": "Y",
+      "gun": "rn-4in-45-mark-v",
+      "barrels": 1,
+      "station": 0.87,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 80
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "rn-2pdr-39-mark-viii",
+      "mounts": 1,
+      "barrels": 4,
+      "placing": "centreline",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-20mm-70-oerlikon",
+      "mounts": 4,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "rn-21in-mark-ix",
+      "mounts": 1,
+      "tubes": 4,
+      "placing": "centreline",
+      "reloads": 0
+    }
+  ],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 176,
+  "sources": [
+    "Wikipedia, \"O and P-class destroyer\", and the works it cites.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), and M. J. Whitley, Destroyers of World War Two (1988), as remembered."
+  ],
+  "notes": "Completed with five 4-inch anti-aircraft guns, one in place of the after tubes. Compiled from the standard figures for the class as remembered and held against the Wikipedia article's; the fuel and endurance figures are the least sure. Gun stations are judged from the class's profile, not measured from plans. Boiler and engine rooms are the usual arrangement for the type and need a source before the damage model leans on them. Unarmoured: gun shields and gunhouses were splinter plating only."
+}

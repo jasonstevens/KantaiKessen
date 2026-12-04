@@ -5,10 +5,11 @@ import type { GameData } from './data/schema.ts'
 import type { Contact } from './detect/contacts.ts'
 import type { Message } from './detect/messages.ts'
 import type { Side, TaskForce } from './unit/taskForce.ts'
+import type { Position } from './world/geometry.ts'
 import type { LandMask } from './world/landMask.ts'
 
 /** Raised whenever the shape of the state changes; a save from another format is refused, not converted. */
-export const STATE_FORMAT = 4
+export const STATE_FORMAT = 5
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {
@@ -31,6 +32,160 @@ export interface ShipState {
   laidUp?: { until: SimTime; why: string }
   /** Outside the theatre: where, and when and where it joins, if it does. */
   elsewhere?: { where: string; arrives?: { time: SimTime; base: string } }
+  /** Her own motion and gunnery, while her task force is in an engagement. */
+  battle?: ShipBattle
+  /** Unset while she is undamaged. */
+  damage?: ShipDamage
+  /** Rounds left for each gun of each turret; unset until she first fires. */
+  rounds?: number[]
+  /** Torpedoes in the tubes of each mount group and the reloads for it; unset until she first launches. */
+  tubes?: number[]
+  reloads?: number[]
+  /** When the tubes will have been reloaded. */
+  reloadAt?: SimTime
+  /** The player has her conn: her helm, target and torpedoes are theirs. */
+  conned?: boolean
+  /** The captain's orders while conned. */
+  helm?: { heading: number; speedKnots: number }
+  orderedTargetId?: string
+  sunk?: { time: SimTime; position: Position; how: string }
+}
+
+export interface RepairParty {
+  compartment: number
+  /** 1 at full strength; men are lost with the spaces they are in. */
+  strength: number
+  task: 'fire' | 'flood' | 'idle'
+}
+
+/** One per line, in name order. */
+export const DECISION_KINDS = [
+  'abandonShip',
+  'counterFlood',
+  'floodMagazine',
+  'jettisonTorpedoes',
+] as const
+
+export type DecisionKind = (typeof DECISION_KINDS)[number]
+
+/** A decision the damage control officer has put to the captain. */
+export interface Decision {
+  id: number
+  kind: DecisionKind
+  /** The spaces it would flood, where it floods any. */
+  compartments: number[]
+  /** The officer's reason and estimate. */
+  reason: string
+  raised: SimTime
+  /** Left unanswered past this, the ship decides. */
+  deadline: SimTime
+}
+
+/** A ship's damage, by compartment and system in the order of her model's (`combat/shipModel.ts`). There are no hit points. */
+export interface ShipDamage {
+  /** Water in each compartment, in cubic metres. */
+  flood: number[]
+  /** The area of the holes open to the sea in each compartment, in square metres. */
+  breach: number[]
+  /** The area by which each compartment's bulkheads leak to its neighbours. */
+  leak: number[]
+  /** How fiercely each compartment burns, 0 to 1. */
+  fire: number[]
+  /** How much of what could burn in each compartment has, 0 to 1. */
+  burnt: number[]
+  /** How near each magazine compartment is to exploding from the heat, 0 to 1. */
+  heat: number[]
+  /** Each system's state: 1 working, 0 destroyed. */
+  systems: number[]
+  /** Compartments flooded on purpose: counter-flooding and magazines. */
+  deliberate: number[]
+  parties: RepairParty[]
+  crewLost: number
+  shellHits: number
+  torpedoHits: number
+  /** Degrees, positive to starboard. */
+  list: number
+  /** Metres by the bow, negative by the stern. */
+  trimM: number
+  floodTons: number
+  decisions: Decision[]
+  /** Decisions turned down, not to be put again until a time. */
+  declined: { kind: DecisionKind; until: SimTime }[]
+  jettisoned: boolean
+  abandoned?: SimTime
+  /** When her side was last told she had been hit, and whether it has been told she is crippled. */
+  toldHit?: SimTime
+  toldCrippled?: boolean
+  log: { time: SimTime; text: string }[]
+}
+
+/** A ship in an engagement: her own place and motion, and her gunnery. */
+export interface ShipBattle {
+  position: Position
+  heading: number
+  speedKnots: number
+  orderedHeading: number
+  orderedSpeed: number
+  /** Degrees a second, positive to starboard. */
+  turnRate: number
+  targetId?: string
+  /** How good the fire control solution on the target is, 0 to 1. */
+  solution: number
+  /** When each turret can next fire. */
+  nextFire: SimTime[]
+  /** When her guns last fired, which lights her up at night. */
+  firedAt?: SimTime
+  /** Turning to comb torpedo tracks until this time. */
+  combingUntil?: SimTime
+  /** Whether each enemy side can see her now. */
+  seen?: boolean
+}
+
+/** A salvo in flight: an event, not an object. */
+export interface Salvo {
+  landsAt: SimTime
+  firerId: string
+  targetId: string
+  gun: string
+  shells: number
+  rangeYards: number
+  solution: number
+  /** The target's heading when it was fired, to tell whether she has turned under it. */
+  targetHeading: number
+}
+
+export interface Torpedo {
+  id: number
+  side: Side
+  firerId: string
+  torpedo: string
+  position: Position
+  course: number
+  knots: number
+  runLeftNmi: number
+  /** Sighted by the other side. */
+  sighted?: boolean
+}
+
+/** Something to draw for a few seconds: where a salvo fell, a hit. */
+export interface BattleEffect {
+  time: SimTime
+  kind: 'hit' | 'splash' | 'torpedoHit'
+  position: Position
+  /** The side that caused it, which always sees it. */
+  side: Side
+  calibreMm?: number
+}
+
+/** Opposing task forces near enough, with one aware of the other, for every ship to move on her own. */
+export interface Engagement {
+  id: number
+  taskForceIds: number[]
+  opened: SimTime
+  /** Where it opened, which its light and weather are taken at. */
+  at: Position
+  /** When guns or torpedoes were last fired in it; unset until the first. */
+  lastFire?: SimTime
 }
 
 /** A base as the war has it: who holds it now. */
@@ -45,6 +200,10 @@ export interface SimState {
   seed: number
   /** The scenario the war opened from, where it opened from one. */
   scenario?: string
+  /** The side a player commands, whose task forces wait for orders in battle; every other task force fights on its own. */
+  human?: Side
+  /** Ships are close enough to fight, or shells or torpedoes are on their way, so the war steps a second at a time. */
+  hot?: boolean
   startTime: SimTime
   time: SimTime
   nextId: number
@@ -56,6 +215,10 @@ export interface SimState {
   contacts: Contact[]
   /** What each side has been told, the oldest first. */
   messages: Message[]
+  engagements: Engagement[]
+  salvos: Salvo[]
+  torpedoes: Torpedo[]
+  effects: BattleEffect[]
   log: LoggedCommand[]
 }
 
@@ -67,5 +230,5 @@ export interface World {
 
 /** A new war with nothing in it yet. */
 export function createState(seed: number, startTime: SimTime): SimState {
-  return { format: STATE_FORMAT, seed, startTime, time: startTime, nextId: 1, random: {}, taskForces: [], ships: [], bases: [], contacts: [], messages: [], log: [] }
+  return { format: STATE_FORMAT, seed, startTime, time: startTime, nextId: 1, random: {}, taskForces: [], ships: [], bases: [], contacts: [], messages: [], engagements: [], salvos: [], torpedoes: [], effects: [], log: [] }
 }

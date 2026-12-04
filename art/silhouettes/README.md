@@ -11,6 +11,7 @@ Wikimedia Commons. Nothing is taken from another game's art.
 | --- | --- | --- | --- |
 | Battlecruiser | Kongo class | `kongo.png` | As the battleship's, until a public-domain profile of a Renown-class ship is found. |
 | Battleship | Kongo class | `kongo.png` | Commons, "Kongo class battleship drawing.png": a US Navy recognition drawing. |
+| Destroyer | Fubuki class | `fubuki.jpg` | Commons, "Fubuki-class.jpg": Division of Naval Intelligence, December 1942. |
 | Escort carrier | Sangamon class | `sangamon.png` | Commons, "Sangamon class CVE drawings.png": a US Navy recognition drawing. |
 | Fleet carrier | Shokaku class | `shokaku.jpg` | Commons, "NH 111729 World War II Japanese aircraft carriers of SHOKAKU Class": Naval History and Heritage Command. |
 | Heavy cruiser | Takao class | `takao.jpg` | Commons, "Takao class recognition drawings.jpg": ONI 41-42, October 1942. |
@@ -19,4 +20,4 @@ Wikimedia Commons. Nothing is taken from another game's art.
 
 A type added to the data needs a drawing here and a line in the script's `SOURCES`. Other profiles in the same
 series on Commons ("Category:ONI identification images"): Nagato, Ise, Mogami, Nachi, Aoba, Kuma, Natori, Tenryu,
-Yubari, Katori, Fubuki, Asashio, Mutsuki, and the US battleship classes.
+Yubari, Katori, Asashio, Mutsuki, Minekaze, and the US battleship classes.

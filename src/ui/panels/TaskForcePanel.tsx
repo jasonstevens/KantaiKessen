@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import { formatTime, formatZone, zoneOffsetHours } from '../../sim/core/clock.ts'
-import type { BaseView, TaskForceView } from '../../sim/view.ts'
+import type { BattleOrdersChange } from '../../sim/command.ts'
+import type { BaseView, ContactView, TaskForceView } from '../../sim/view.ts'
 import { routeLengthNmi } from '../../sim/world/pathfinding.ts'
 import { formatBearing, formatDuration, formatNmi, formatPosition } from '../format.ts'
 import { describeLight, describeWeather } from '../intel/conditions.ts'
+import { BattleOrders } from './BattleOrders.tsx'
 import { ShipList, fuelPercent } from './ShipList.tsx'
 
 interface TaskForcePanelProps {
@@ -11,6 +13,7 @@ interface TaskForcePanelProps {
   /** The side's other task forces and its bases, to name the ones this force can join or enter. */
   taskForces: readonly TaskForceView[]
   bases: readonly BaseView[]
+  contacts: readonly ContactView[]
   time: number
   /** The name offered for a task force detached from this one. */
   suggestedName: string
@@ -19,6 +22,10 @@ interface TaskForcePanelProps {
   onDetach: (shipIds: string[], name: string) => void
   onEnterPort: (baseId: string) => void
   onJoin: (intoId: number) => void
+  onShip: (shipId: string) => void
+  onOrders: (orders: BattleOrdersChange) => void
+  onLaunchTorpedoes: () => void
+  onBattleView: () => void
 }
 
 export function TaskForcePanel(props: TaskForcePanelProps) {
@@ -62,6 +69,7 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
         <dt>Wind</dt>
         <dd>{taskForce.conditions.weather.windKnots} knots from {formatBearing(taskForce.conditions.weather.windFrom)}, sea state {taskForce.conditions.weather.seaState}</dd>
       </dl>
+      {taskForce.engaged && <BattleOrders taskForce={taskForce} contacts={props.contacts} time={time} onOrders={props.onOrders} onLaunchTorpedoes={props.onLaunchTorpedoes} onBattleView={props.onBattleView} />}
       <label className="field">
         <span>Speed (knots)</span>
         <input
@@ -128,6 +136,7 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
         <>
           <ShipList
             ships={taskForce.ships}
+            onShip={props.onShip}
             chosen={chosen}
             onChoose={(shipId, on) => {
               const next = new Set(chosen)
@@ -156,7 +165,7 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
           </form>
         </>
       ) : (
-        <ShipList ships={taskForce.ships} />
+        <ShipList ships={taskForce.ships} onShip={props.onShip} />
       )}
     </aside>
   )

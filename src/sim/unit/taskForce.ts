@@ -6,6 +6,43 @@ export const SIDES: readonly Side[] = ['allies', 'japan']
 
 export const MAX_SPEED_KNOTS = 40
 
+/** How a task force's ships are disposed about its guide. One per line, in name order. */
+export const FORMATIONS = [
+  'abreast',
+  'column',
+  'screen',
+] as const
+
+export type Formation = (typeof FORMATIONS)[number]
+
+/** A task force's standing orders for battle. */
+export interface BattleOrders {
+  /** The course and speed ordered in place of its route, while they stand. */
+  heading?: number
+  speedKnots?: number
+  holdFire?: boolean
+  /** Left to fight on its own, as the enemy's task forces always are. */
+  auto?: boolean
+  /** The enemy task force its ships are to fire on, where one is ordered. */
+  targetTaskForceId?: number
+  /** Torpedoes are to be launched as soon as they bear, ordered at this time. */
+  launchOrdered?: number
+}
+
+export interface ForceBattle {
+  heading: number
+  speedKnots: number
+  /** One per line, in name order. */
+  mode:
+    | 'close'
+    | 'engage'
+    | 'orders'
+    | 'retire'
+  gunsFree: boolean
+  /** When its torpedoes were launched, for a force that holds its gunfire until they are on their way. */
+  torpedoesAt?: number
+}
+
 export interface TaskForce {
   id: number
   side: Side
@@ -20,6 +57,13 @@ export interface TaskForce {
   outOfFuel: boolean
   /** Waypoints still to reach, the destination last. Empty when the task force has none. */
   route: Position[]
+  /** Its formation in battle; unset, its ships take the one that suits them. */
+  formation?: Formation
+  orders?: BattleOrders
+  /** What it is doing in an engagement: the course and speed its guide steers, and how it means to fight. */
+  battle?: ForceBattle
+  /** When its ships are, or will be, closed up at action stations; before then they can't fire. Unset out of action. */
+  readyAt?: number
 }
 
 /** Sails a task force along its route for a number of seconds, by great circle from waypoint to waypoint. */

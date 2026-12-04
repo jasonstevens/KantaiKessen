@@ -1,0 +1,38 @@
+{
+  "name": "4.7\"/45 QF Mark IX and Mark XII",
+  "navy": "britain",
+  "calibreMm": 120,
+  "barrelLengthCalibres": 45,
+  "shells": [
+    {
+      "kind": "semiArmourPiercing",
+      "weightKg": 22.68,
+      "muzzleVelocityMps": 808
+    },
+    {
+      "kind": "highExplosive",
+      "weightKg": 22.68,
+      "muzzleVelocityMps": 808
+    }
+  ],
+  "roundsPerMinute": 10,
+  "maxRange": {
+    "yards": 17000,
+    "elevationDegrees": 40
+  },
+  "published": [
+    {
+      "rangeYards": 6500,
+      "sidePenetrationMm": 63
+    },
+    {
+      "rangeYards": 15800,
+      "elevationDegrees": 30
+    }
+  ],
+  "sources": [
+    "NavWeaps (navweaps.com), Tony DiGiulian, \"Britain 4.7\"/45 (12 cm) QF Mark IX and Mark XII\" (WNBR_47-45_mk9.php): SAP and HE of 50 lb, 2,650 ft/s, 7 to 10 rounds a minute in the older single mountings and 10 to 12 in the twin, 15,800 yards at 30 degrees and 17,000 at 40, and 2.5 in of side armour at 6,500 yards with SAP.",
+    "John Campbell, Naval Weapons of World War Two (1985), which NavWeaps follows."
+  ],
+  "notes": "The Mark IX on single mountings in the A to I classes and the Mark XII in the twin mounting of the Tribal, J, K and N classes; one file stands for both, which fired the same ammunition. The bursting charge is not in the source used."
+}

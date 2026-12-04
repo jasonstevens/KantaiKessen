@@ -48,7 +48,16 @@ const FURTHEST_DEGREES = 0.6
 const POSITION_ERROR: Record<ContactLevel, number> = { detected: 0.08, classified: 0.03, identified: 0.01 }
 
 /** The radar a ship carries on a day: the range of her best set against a large ship, 0 with none. */
-const fits = new WeakMap<GameData, Map<string, { from: SimTime; until: SimTime; rangeNmi: number }[]>>()
+const fits = new WeakMap<GameData, Map<string, { from: SimTime; until: SimTime; rangeNmi: number; gunnery: boolean }[]>>()
+
+/** The radar a ship carries on a day: how far her best set finds a large ship, and whether any set can lay her guns. */
+export function radarFit(data: GameData, shipId: string, time: SimTime): { rangeNmi: number; gunnery: boolean } {
+  let rangeNmi = radarOf(data, shipId, time)
+  let gunnery = false
+  if (rangeNmi > 0) for (const set of fits.get(data)?.get(shipId) ?? []) if (set.from <= time && time < set.until && set.gunnery) gunnery = true
+  if (rangeNmi === 0) rangeNmi = 0
+  return { rangeNmi, gunnery }
+}
 
 function radarOf(data: GameData, shipId: string, time: SimTime): number {
   let byShip = fits.get(data)
@@ -57,7 +66,7 @@ function radarOf(data: GameData, shipId: string, time: SimTime): number {
     for (const [id, ship] of Object.entries(data.ships)) {
       const sets = (ship.sensors ?? []).flatMap(fit => {
         const sensor = data.sensors[fit.sensor]
-        return sensor ? [{ from: timeOfDate(fit.from), until: fit.until ? timeOfDate(fit.until) : Infinity, rangeNmi: sensor.surfaceRangeNmi }] : []
+        return sensor ? [{ from: timeOfDate(fit.from), until: fit.until ? timeOfDate(fit.until) : Infinity, rangeNmi: sensor.surfaceRangeNmi, gunnery: sensor.role !== 'airSearch' }] : []
       })
       if (sets.length > 0) byShip.set(id, sets)
     }

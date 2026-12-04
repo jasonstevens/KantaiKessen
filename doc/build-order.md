@@ -70,7 +70,6 @@ Each step ends in something that runs. Steps 3b and 5 to 8 can go to parallel se
   - Missions, formations and ammunition in the task force panel, and the base panel's facilities, stores and
     repair queue, come with the steps that model them.
   - The forces tree's air groups, submarines and convoys, and its marking of what the staff runs.
-- **Steps 3 to 10:** not started.
 - **Step 5, detection:** done for ships and bases, with generated weather. Each side sees of the other only its
   contacts. Still to come in it, with the steps that bring what they need:
   - Real weather ("Roadmapped for later").
@@ -83,5 +82,13 @@ Each step ends in something that runs. Steps 3b and 5 to 8 can go to parallel se
     and per side in `src/sim/detect/sighting.ts` for now.
   - Radar fits are in for the ships whose sets are on record before mid-1942 (`doc/data/sources.md`, "Radar");
     several are from memory and flagged in their files.
+- **Step 6, surface battle:** done for the ships there are. Engagements, ships' own movement, formations, gunnery,
+  torpedoes, compartments, systems, stability, flooding, fire, repair parties and the captain's decisions, the
+  battle view, battle orders, the conn, the ship and damage control panels, and a battle AI
+  (`doc/simulation/engagements.md`, `gunnery.md`, `torpedoes.md`, `damage.md`, `doc/ai.md`, `doc/interface.md`).
+  One bench so far, Savo Island, with where it departs from the night (`doc/verification.md`). Each of those docs
+  lists what of its part is not built; the largest are smoke, star shell and searchlights, secondary batteries,
+  divisions, the admiral's stand-by, tow and scuttle, the repair bill, and the benches that need destroyers.
+- **Steps 7 to 10:** not started.
 - **Alerts:** done for the kinds of event there are so far (`doc/interface.md`, "Alerts as built"). The second
   setting for forces left to the staff comes with the staff (step 9).

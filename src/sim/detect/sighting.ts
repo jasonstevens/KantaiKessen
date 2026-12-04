@@ -37,6 +37,7 @@ interface Profile {
 const PROFILES: Record<ShipType, Profile> = {
   battlecruiser: { lookoutM: 33, mastheadM: 45, nightSize: 1.3 },
   battleship: { lookoutM: 35, mastheadM: 45, nightSize: 1.35 },
+  destroyer: { lookoutM: 14, mastheadM: 24, nightSize: 0.6 },
   escortCarrier: { lookoutM: 18, mastheadM: 28, nightSize: 1.1 },
   fleetCarrier: { lookoutM: 26, mastheadM: 38, nightSize: 1.4 },
   heavyCruiser: { lookoutM: 28, mastheadM: 38, nightSize: 1 },
@@ -98,6 +99,7 @@ export function sightingRanges(lookoutM: number, observer: Side, target: ShipTyp
 const RADAR_SIZE: Record<ShipType, number> = {
   battlecruiser: 1,
   battleship: 1,
+  destroyer: 0.55,
   escortCarrier: 0.9,
   fleetCarrier: 1,
   heavyCruiser: 0.85,

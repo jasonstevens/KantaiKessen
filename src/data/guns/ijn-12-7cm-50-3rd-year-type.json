@@ -1,0 +1,46 @@
+{
+  "name": "12.7 cm/50 3rd Year Type",
+  "navy": "japan",
+  "calibreMm": 127,
+  "barrelLengthCalibres": 50,
+  "shells": [
+    {
+      "kind": "highExplosive",
+      "weightKg": 23,
+      "burstingChargeKg": 1.88,
+      "muzzleVelocityMps": 915
+    }
+  ],
+  "roundsPerMinute": 7,
+  "maxRange": {
+    "yards": 20100,
+    "elevationDegrees": 45
+  },
+  "published": [
+    {
+      "rangeYards": 7910,
+      "elevationDegrees": 5
+    },
+    {
+      "rangeYards": 11140,
+      "elevationDegrees": 10
+    },
+    {
+      "rangeYards": 15385,
+      "elevationDegrees": 20
+    },
+    {
+      "rangeYards": 18235,
+      "elevationDegrees": 30
+    },
+    {
+      "rangeYards": 19980,
+      "elevationDegrees": 40
+    }
+  ],
+  "sources": [
+    "NavWeaps (navweaps.com), Tony DiGiulian, \"Japan 12.7 cm/50 (5\") 3rd Year Type\" (WNJAP_5-50_3ns.php): Common Type 0 HE 23.0 kg with a 1.88 kg burster, 915 m/s, 5 rounds a minute in the Type A twin mount and 5 to 10 in the others, and ranges of 7,910, 11,140, 15,385, 18,235, 19,980 and 20,100 yards at 5, 10, 20, 30, 40 and 45 degrees.",
+    "John Campbell, Naval Weapons of World War Two (1985), which NavWeaps follows."
+  ],
+  "notes": "The gun of every Japanese destroyer from the Fubuki class to the Yugumo class, in twin and single gunhouses. The rate of fire is the middle of the 5 to 10 rounds given. It fired no armour-piercing shell."
+}

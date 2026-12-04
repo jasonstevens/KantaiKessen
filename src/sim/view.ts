@@ -1,10 +1,12 @@
 import { ALONGSIDE_NMI } from './command.ts'
+import { type Condition, condition, modelOf } from './combat/damage.ts'
+import type { CompartmentKind, SystemKind } from './combat/shipModel.ts'
 import type { SimTime } from './core/clock.ts'
 import type { Navy, ShipType } from './data/schema.ts'
 import type { Contact } from './detect/contacts.ts'
 import type { Message } from './detect/messages.ts'
 import { classOf, maxSpeedKnots, rangeNmi } from './logistics/fuel.ts'
-import type { ShipState, SimState, World } from './state.ts'
+import type { BattleEffect, Decision, RepairParty, ShipState, SimState, World } from './state.ts'
 import { MAX_SPEED_KNOTS, type Side, type TaskForce } from './unit/taskForce.ts'
 import { type Position, distanceNmi } from './world/geometry.ts'
 import { type LightLevel, lightAt } from './world/sky.ts'
@@ -23,6 +25,140 @@ export interface ShipView {
   maxSpeedKnots: number
   /** Unable to sail until this time, and why. */
   laidUp?: { until: SimTime; why: string }
+  lengthM: number
+  beamM: number
+  /** How far aft of the bow each main turret is, as a share of her length, for drawing her from above. */
+  turretStations: number[]
+  /** Her own place and motion, while her task force is in action. */
+  battle?: ShipBattleView
+  /** The player has her conn. */
+  conned?: boolean
+  /** Unset while she is undamaged. */
+  damage?: DamageSummary
+}
+
+export interface ShipBattleView {
+  position: Position
+  heading: number
+  speedKnots: number
+  orderedHeading: number
+  orderedSpeed: number
+  /** The enemy ship she is firing on, by its mark. */
+  targetMark?: number
+  /** How good her fire control solution is, 0 to 1. */
+  solution: number
+  /** Whether her guns have fired in the last few seconds. */
+  firing: boolean
+}
+
+/** A damaged ship in a line or two; the damage control panel gets the whole of it (`ShipDetail`). */
+export interface DamageSummary {
+  /** Degrees, positive to starboard. */
+  list: number
+  /** The water aboard as a share of what sinks her. */
+  flooding: number
+  /** Compartments on fire. */
+  fires: number
+  maxSpeedKnots: number
+  turretsOut: number
+  /** Decisions waiting for the captain. */
+  decisions: number
+  abandoned: boolean
+  shellHits: number
+  torpedoHits: number
+}
+
+/** One of a ship's compartments as the damage control panel draws it. */
+export interface CompartmentView {
+  section: number
+  side: 'centre' | 'port' | 'starboard'
+  level: 'deck' | 'hold'
+  kind: CompartmentKind
+  /** How full of water it is, and how fiercely it burns, 0 to 1. */
+  flood: number
+  fire: number
+  /** Open to the sea. */
+  breached: boolean
+  /** Flooded on purpose. */
+  deliberate: boolean
+}
+
+export interface SystemView {
+  name: string
+  kind: SystemKind
+  section: number
+  /** One per line, in name order. */
+  state:
+    | 'destroyed'
+    | 'out'
+    | 'working'
+}
+
+/** Everything about one ship, for her panel: sent only for the ship the player is looking at. */
+export interface ShipDetail {
+  shipId: string
+  sections: number
+  wide: boolean
+  compartments: CompartmentView[]
+  systems: SystemView[]
+  condition: Condition
+  list: number
+  trimM: number
+  floodTons: number
+  reserveTons: number
+  crew: number
+  crewLost: number
+  shellHits: number
+  torpedoHits: number
+  parties: (RepairParty & { section: number; level: 'deck' | 'hold' })[]
+  decisions: Decision[]
+  log: { time: SimTime; text: string }[]
+  abandoned: boolean
+  turrets: { name: string; gun: string; barrels: number; rounds: number; roundsFull: number; working: boolean }[]
+  torpedoes: { name: string; tubes: number; loaded: number; reloads: number; working: boolean }[]
+  reloadAt?: SimTime
+}
+
+/** An enemy ship in sight: where she is and what she looks like, and her name once her force has been identified. */
+export interface EnemyMark {
+  /** What to name her by in an order; it says nothing of which ship she is. */
+  mark: number
+  contactId?: number
+  position: Position
+  heading: number
+  speedKnots: number
+  type: ShipType
+  lengthM: number
+  beamM: number
+  burning: boolean
+  name?: string
+}
+
+export interface TorpedoView {
+  id: number
+  position: Position
+  course: number
+  knots: number
+  own: boolean
+}
+
+/** A ship of the viewing side that has been lost. */
+export interface LostShip {
+  id: string
+  name: string
+  navy: Navy
+  type: ShipType
+  time: SimTime
+  position: Position
+  how: string
+}
+
+/** What the side can see of the fighting. */
+export interface BattleView {
+  marks: EnemyMark[]
+  /** The side's own torpedoes, and the enemy's that have been sighted. */
+  torpedoes: TorpedoView[]
+  effects: BattleEffect[]
 }
 
 /** The light and weather where a task force is. */
@@ -58,7 +194,11 @@ export interface MessageView extends Message {
 /** The view carries this many of the side's latest messages. */
 const MESSAGES_SHOWN = 200
 
-export interface TaskForceView extends TaskForce {
+export interface TaskForceView extends Omit<TaskForce, 'orders'> {
+  /** Its battle orders, the enemy it is to fire on named by the side's contact. */
+  orders?: Omit<NonNullable<TaskForce['orders']>, 'targetTaskForceId'> & { targetContactId?: number }
+  /** In an engagement: its ships have places of their own. */
+  engaged: boolean
   conditions: Conditions
   ships: ShipView[]
   /** The speed of its slowest ship. */
@@ -100,13 +240,118 @@ export interface SideView {
   contacts: ContactView[]
   /** What the side has been told, the oldest first. */
   messages: MessageView[]
+  battle: BattleView
+  lost: LostShip[]
+  /** The ship the player is looking at, in full. */
+  detail?: ShipDetail
 }
 
-function shipView(world: World, ship: ShipState): ShipView | undefined {
+/** Guns that fired within this many seconds are drawn firing. */
+const FIRING_SECONDS = 3
+
+function damageSummary(world: World, ship: ShipState): DamageSummary | undefined {
+  const found = modelOf(world.data, ship.id)
+  const damage = ship.damage
+  if (!found || !damage) return undefined
+  const now = condition(found.shipClass, found.model, damage)
+  return {
+    list: damage.list,
+    flooding: damage.floodTons / found.model.reserveTons,
+    fires: damage.fire.filter(fire => fire > 0.05).length,
+    maxSpeedKnots: now.maxSpeedKnots,
+    turretsOut: now.turrets.filter(working => !working).length,
+    decisions: damage.decisions.length,
+    abandoned: damage.abandoned !== undefined,
+    shellHits: damage.shellHits,
+    torpedoHits: damage.torpedoHits,
+  }
+}
+
+/** Everything about one of the side's ships, for her panel. */
+export function shipDetail(world: World, ship: ShipState): ShipDetail | undefined {
+  const found = modelOf(world.data, ship.id)
+  if (!found) return undefined
+  const { shipClass, model } = found
+  const damage = ship.damage
+  const now = condition(shipClass, model, damage)
+  const systemState = (index: number, compartment: number): SystemView['state'] => {
+    if (!damage) return 'working'
+    if ((damage.systems[index] as number) < 0.5) return 'destroyed'
+    const flooded = (damage.flood[compartment] as number) / (model.compartments[compartment]?.floodableM3 ?? 1) >= 0.3
+    return flooded || (damage.fire[compartment] as number) >= 0.5 ? 'out' : 'working'
+  }
+  return {
+    shipId: ship.id,
+    sections: model.sections,
+    wide: model.wide,
+    compartments: model.compartments.map(compartment => ({
+      section: compartment.section,
+      side: compartment.side,
+      level: compartment.level,
+      kind: compartment.kind,
+      flood: damage ? Math.min(1, (damage.flood[compartment.index] as number) / compartment.floodableM3) : 0,
+      fire: damage?.fire[compartment.index] ?? 0,
+      breached: (damage?.breach[compartment.index] ?? 0) > 0,
+      deliberate: damage?.deliberate.includes(compartment.index) ?? false,
+    })),
+    systems: model.systems.map(system => ({ name: system.name, kind: system.kind, section: model.compartments[system.compartment]?.section ?? 0, state: systemState(system.index, system.compartment) })),
+    condition: now,
+    list: damage?.list ?? 0,
+    trimM: damage?.trimM ?? 0,
+    floodTons: damage?.floodTons ?? 0,
+    reserveTons: model.reserveTons,
+    crew: shipClass.crew,
+    crewLost: damage?.crewLost ?? 0,
+    shellHits: damage?.shellHits ?? 0,
+    torpedoHits: damage?.torpedoHits ?? 0,
+    parties: (damage?.parties ?? Array.from({ length: model.parties }, () => ({ compartment: -1, strength: 1, task: 'idle' as const }))).map(party => ({ ...party, section: model.compartments[party.compartment]?.section ?? -1, level: model.compartments[party.compartment]?.level ?? 'deck' })),
+    decisions: (damage?.decisions ?? []).map(decision => ({ ...decision })),
+    log: (damage?.log ?? []).map(entry => ({ ...entry })),
+    abandoned: damage?.abandoned !== undefined,
+    turrets: shipClass.main.map((turret, index) => ({
+      name: turret.name,
+      gun: world.data.guns[turret.gun]?.name ?? turret.gun,
+      barrels: turret.barrels,
+      rounds: ship.rounds?.[index] ?? (model.roundsPerGun[index] as number),
+      roundsFull: model.roundsPerGun[index] as number,
+      working: now.turrets[index] ?? false,
+    })),
+    torpedoes: shipClass.torpedoes.map((group, index) => ({
+      name: world.data.torpedoes[group.torpedo]?.name ?? group.torpedo,
+      tubes: group.mounts * group.tubes,
+      loaded: ship.tubes?.[index] ?? group.mounts * group.tubes,
+      reloads: ship.reloads?.[index] ?? group.reloads,
+      working: now.torpedoMounts[index] ?? false,
+    })),
+    ...(ship.reloadAt !== undefined && { reloadAt: ship.reloadAt }),
+  }
+}
+
+function shipView(state: SimState, world: World, ship: ShipState): ShipView | undefined {
   const record = world.data.ships[ship.id]
   const shipClass = record && world.data.classes[record.class]
   if (!record || !shipClass) return undefined
+  const battle = ship.battle
+  const target = battle?.targetId === undefined ? -1 : state.ships.findIndex(candidate => candidate.id === battle.targetId)
+  const damage = damageSummary(world, ship)
   return {
+    lengthM: shipClass.dimensions.lengthM,
+    beamM: shipClass.dimensions.beamM,
+    turretStations: shipClass.main.map(turret => turret.station),
+    ...(battle && {
+      battle: {
+        position: { ...battle.position },
+        heading: battle.heading,
+        speedKnots: battle.speedKnots,
+        orderedHeading: ship.conned && ship.helm ? ship.helm.heading : battle.orderedHeading,
+        orderedSpeed: ship.conned && ship.helm ? ship.helm.speedKnots : battle.orderedSpeed,
+        ...(target >= 0 && { targetMark: target }),
+        solution: battle.solution,
+        firing: battle.firedAt !== undefined && state.time - battle.firedAt <= FIRING_SECONDS,
+      },
+    }),
+    ...(ship.conned && { conned: true }),
+    ...(damage && { damage }),
     id: ship.id,
     name: record.name,
     className: shipClass.name,
@@ -136,11 +381,34 @@ export function messageView(world: World, message: Message): MessageView {
 }
 
 /** Builds a side's view: its own forces, every base, and of the enemy only its contacts. */
-export function buildView(state: SimState, world: World, side: Side): SideView {
+export function buildView(state: SimState, world: World, side: Side, watch?: string): SideView {
   const own = state.ships.filter(ship => ship.side === side)
+  const contactOf = new Map(state.contacts.filter(contact => contact.side === side).map(contact => [contact.taskForceId, contact]))
+  const marks: EnemyMark[] = []
+  state.ships.forEach((ship, mark) => {
+    if (ship.side === side || !ship.battle?.seen || ship.sunk) return
+    const record = world.data.ships[ship.id]
+    const shipClass = record && world.data.classes[record.class]
+    if (!record || !shipClass) return
+    const contact = ship.taskForceId === undefined ? undefined : contactOf.get(ship.taskForceId)
+    marks.push({
+      mark,
+      ...(contact && { contactId: contact.id }),
+      position: { ...ship.battle.position },
+      heading: ship.battle.heading,
+      speedKnots: ship.battle.speedKnots,
+      type: shipClass.type,
+      lengthM: shipClass.dimensions.lengthM,
+      beamM: shipClass.dimensions.beamM,
+      burning: ship.damage?.fire.some(fire => fire > 0.3) ?? false,
+      ...(contact?.level === 'identified' && { name: record.name }),
+    })
+  })
+  const watched = watch === undefined ? undefined : own.find(ship => ship.id === watch)
+  const detail = watched && shipDetail(world, watched)
   const views = new Map<string, ShipView>()
   for (const ship of own) {
-    const view = shipView(world, ship)
+    const view = shipView(state, world, ship)
     if (view) views.set(ship.id, view)
   }
   const ownForces = state.taskForces.filter(taskForce => taskForce.side === side)
@@ -164,8 +432,13 @@ export function buildView(state: SimState, world: World, side: Side): SideView {
         }
       }
       const light = lightAt(state.time, taskForce.position)
+      const { orders, ...rest } = taskForce
+      const { targetTaskForceId, ...standing } = orders ?? {}
+      const targetContact = targetTaskForceId === undefined ? undefined : contactOf.get(targetTaskForceId)
       return {
-        ...taskForce,
+        ...rest,
+        ...(orders && { orders: { ...standing, ...(targetContact && { targetContactId: targetContact.id }) } }),
+        engaged: taskForce.battle !== undefined,
         conditions: { light: light.level, moonUp: light.moonUp, moonFraction: light.moonFraction, weather: weatherAt(state.seed, state.time, taskForce.position) },
         position: { ...taskForce.position },
         shipIds: [...taskForce.shipIds],
@@ -194,5 +467,17 @@ export function buildView(state: SimState, world: World, side: Side): SideView {
     expected,
     contacts: state.contacts.filter(contact => contact.side === side).map(contact => contactView(world, contact)).sort((a, b) => b.lastSeen - a.lastSeen || a.id - b.id),
     messages: state.messages.filter(message => message.side === side).slice(-MESSAGES_SHOWN).map(message => messageView(world, message)),
+    battle: {
+      marks,
+      torpedoes: state.torpedoes.filter(torpedo => torpedo.side === side || torpedo.sighted).map(torpedo => ({ id: torpedo.id, position: { ...torpedo.position }, course: torpedo.course, knots: torpedo.knots, own: torpedo.side === side })),
+      // A side sees what its own fire does, and what falls round its own ships.
+      effects: state.effects.filter(effect => effect.side === side || own.some(ship => ship.battle && Math.abs(ship.battle.position.lat - effect.position.lat) < 0.02 && Math.abs(ship.battle.position.lon - effect.position.lon) < 0.02)).map(effect => ({ ...effect, position: { ...effect.position } })),
+    },
+    lost: own.flatMap((ship): LostShip[] => {
+      const record = world.data.ships[ship.id]
+      const shipClass = record && world.data.classes[record.class]
+      return ship.sunk && record && shipClass ? [{ id: ship.id, name: record.name, navy: record.navy, type: shipClass.type, time: ship.sunk.time, position: { ...ship.sunk.position }, how: ship.sunk.how }] : []
+    }),
+    ...(detail && { detail }),
   }
 }

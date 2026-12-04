@@ -199,6 +199,14 @@
     {
       "ship": "marblehead",
       "where": "New York Navy Yard, repairing the bomb damage of 4 February 1942 in the Flores Sea; she had come home by Ceylon and South Africa, arriving on 4 May, and went to sea again on 15 October for the South Atlantic."
+    },
+    {
+      "ship": "quincy",
+      "where": "On passage from the Atlantic to San Diego by the Panama Canal, to join Task Force 18. UNSURE: from memory of her DANFS entry.",
+      "arrives": {
+        "date": "1942-06-19",
+        "base": "san-diego"
+      }
     }
   ],
   "sources": [

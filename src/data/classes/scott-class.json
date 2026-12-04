@@ -1,0 +1,115 @@
+{
+  "name": "Scott",
+  "navy": "australia",
+  "type": "destroyer",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 1580,
+    "fullLoadTons": 2050
+  },
+  "dimensions": {
+    "lengthM": 101.3,
+    "beamM": 9.68,
+    "draughtM": 3.8
+  },
+  "machinery": {
+    "shaftHorsepower": 40000,
+    "shafts": 2,
+    "boilers": 4,
+    "maxSpeedKnots": 36.5
+  },
+  "fuel": {
+    "tons": 500,
+    "enduranceNmi": 5000,
+    "atKnots": 15
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 2,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "A",
+      "gun": "rn-4-7in-45-bl-mark-i",
+      "barrels": 1,
+      "station": 0.13,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30
+    },
+    {
+      "name": "B",
+      "gun": "rn-4-7in-45-bl-mark-i",
+      "barrels": 1,
+      "station": 0.2,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 30
+    },
+    {
+      "name": "Q",
+      "gun": "rn-4-7in-45-bl-mark-i",
+      "barrels": 1,
+      "station": 0.5,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30
+    },
+    {
+      "name": "X",
+      "gun": "rn-4-7in-45-bl-mark-i",
+      "barrels": 1,
+      "station": 0.78,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 30
+    },
+    {
+      "name": "Y",
+      "gun": "rn-4-7in-45-bl-mark-i",
+      "barrels": 1,
+      "station": 0.88,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "rn-3in-45-20cwt-mark-i",
+      "mounts": 1,
+      "barrels": 1,
+      "placing": "centreline",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "rn-21in-mark-iv",
+      "mounts": 2,
+      "tubes": 3,
+      "placing": "centreline",
+      "reloads": 0
+    }
+  ],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 183,
+  "sources": [
+    "Wikipedia, \"Admiralty type flotilla leader\", and the works it cites.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), and M. J. Whitley, Destroyers of World War Two (1988), as remembered."
+  ],
+  "notes": "Stuart of the Royal Australian Navy, the only one in the theatre. Compiled from the standard figures for the class as remembered and held against the Wikipedia article's; the fuel and endurance figures are the least sure. Gun stations are judged from the class's profile, not measured from plans. Boiler and engine rooms are the usual arrangement for the type and need a source before the damage model leans on them. Unarmoured: gun shields and gunhouses were splinter plating only."
+}

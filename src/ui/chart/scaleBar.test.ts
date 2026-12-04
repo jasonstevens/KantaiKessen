@@ -13,8 +13,8 @@ describe('the scale bar', () => {
     expect(scaleBar(400000, 160)).toMatchObject({ arc: '1″', distance: '30 m' })
   })
 
-  it('marks a kilometre where the bar is a few kilometres long, as it is at full zoom', () => {
-    const full = scaleBar(MAX_SCALE, 160)
+  it('marks a kilometre where the bar is a few kilometres long', () => {
+    const full = scaleBar(4000, 160)
     expect(full).toMatchObject({ arc: '2′', distance: '3.7 km' })
     expect(full.kilometrePixels).toBeCloseTo(full.pixels / 3.704, 5)
     // Further out a kilometre is too short to mark; closer in the bar is under two.

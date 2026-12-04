@@ -1,0 +1,113 @@
+{
+  "name": "Admiralen",
+  "navy": "netherlands",
+  "type": "destroyer",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 1316,
+    "fullLoadTons": 1640
+  },
+  "dimensions": {
+    "lengthM": 98.15,
+    "beamM": 9.53,
+    "draughtM": 2.97
+  },
+  "machinery": {
+    "shaftHorsepower": 31000,
+    "shafts": 2,
+    "boilers": 3,
+    "maxSpeedKnots": 36
+  },
+  "fuel": {
+    "tons": 330,
+    "enduranceNmi": 3200,
+    "atKnots": 15
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 2,
+    "engineRooms": 1,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "rnln-12cm-50-no-4",
+      "barrels": 1,
+      "station": 0.14,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30
+    },
+    {
+      "name": "2",
+      "gun": "rnln-12cm-50-no-4",
+      "barrels": 1,
+      "station": 0.22,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 30
+    },
+    {
+      "name": "3",
+      "gun": "rnln-12cm-50-no-4",
+      "barrels": 1,
+      "station": 0.77,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 30
+    },
+    {
+      "name": "4",
+      "gun": "rnln-12cm-50-no-4",
+      "barrels": 1,
+      "station": 0.87,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "rnln-40mm-56-bofors",
+      "mounts": 2,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rnln-12-7mm-62-vickers",
+      "mounts": 4,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "rnln-53cm-v-53",
+      "mounts": 2,
+      "tubes": 3,
+      "placing": "centreline",
+      "reloads": 0
+    }
+  ],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 129,
+  "sources": [
+    "Wikipedia, \"Admiralen-class destroyer\", and the works it cites.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), and M. J. Whitley, Destroyers of World War Two (1988), as remembered."
+  ],
+  "notes": "The light guns differed between the two groups of the class; the second group's are given, with the first group's two 75 mm left out. Compiled from the standard figures for the class as remembered and held against the Wikipedia article's; the fuel and endurance figures are the least sure. Gun stations are judged from the class's profile, not measured from plans. Boiler and engine rooms are the usual arrangement for the type and need a source before the damage model leans on them. Unarmoured: gun shields and gunhouses were splinter plating only."
+}

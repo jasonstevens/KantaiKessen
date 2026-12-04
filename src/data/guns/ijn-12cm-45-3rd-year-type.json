@@ -1,0 +1,25 @@
+{
+  "name": "12 cm/45 3rd Year Type",
+  "navy": "japan",
+  "calibreMm": 120,
+  "barrelLengthCalibres": 45,
+  "shells": [
+    {
+      "kind": "highExplosive",
+      "weightKg": 20.3,
+      "burstingChargeKg": 1.7,
+      "muzzleVelocityMps": 825
+    }
+  ],
+  "roundsPerMinute": 5.5,
+  "maxRange": {
+    "yards": 17500,
+    "elevationDegrees": 33
+  },
+  "published": [],
+  "sources": [
+    "NavWeaps (navweaps.com), Tony DiGiulian, \"Japan 12 cm/45 (4.7\") 3rd Year Type and 11th Year Type\" (WNJAP_47-45_11ns.php): Common Type 0 HE 20.3 kg with a 1.7 kg burster, 825 m/s, about 5 to 6 rounds a minute, 17,500 yards (16,000 m) at 33 degrees for the 1922 model; carried by the Momi, Minekaze, Wakatake, Kamikaze and Mutsuki classes.",
+    "John Campbell, Naval Weapons of World War Two (1985), which NavWeaps follows."
+  ],
+  "notes": "Single shielded mounts on the centreline. No range table beyond the greatest range is on record in the source used."
+}

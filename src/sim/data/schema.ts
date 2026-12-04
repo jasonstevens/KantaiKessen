@@ -26,6 +26,7 @@ const navy = z.enum(NAVIES)
 export const SHIP_TYPES = [
   'battlecruiser',
   'battleship',
+  'destroyer',
   'escortCarrier',
   'fleetCarrier',
   'heavyCruiser',

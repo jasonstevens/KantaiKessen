@@ -44,7 +44,7 @@ export function describeMessage(message: MessageView): string {
     case 'enemyShipSunk': return `${message.detail ?? 'An enemy ship'} has sunk.`
     case 'outOfFuel': return `${message.taskForceName} is out of fuel and has stopped.`
     case 'shipArrived': return `${shipName(message)} has arrived at ${message.baseName ?? 'her base'}.`
-    case 'shipCrippled': return `${shipName(message)} is crippled${message.detail ? `: ${message.detail}` : ''}.`
+    case 'shipCrippled': return `${shipName(message)} is crippled${message.detail ? `: ${message.detail.charAt(0).toLowerCase()}${message.detail.slice(1)}` : ''}.`
     case 'shipFit': return `${shipName(message)} is fit to sail${message.baseName ? ` at ${message.baseName}` : ''}.`
     case 'shipHit': return `${shipName(message)} has been hit${message.detail ? ` ${message.detail}` : ''}.`
     case 'shipSunk': return `${shipName(message)} has sunk${message.detail ? `: ${message.detail}` : ''}.`

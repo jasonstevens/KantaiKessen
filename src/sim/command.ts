@@ -1,6 +1,9 @@
 import { classOf, maxSpeedKnots, shipsById } from './logistics/fuel.ts'
 import type { ShipState, SimState, World } from './state.ts'
-import { MAX_SPEED_KNOTS, type Side, type TaskForce } from './unit/taskForce.ts'
+import { condition, decide, modelOf } from './combat/damage.ts'
+import { launchTorpedoes, tubesOf } from './combat/torpedo.ts'
+import { FORMATIONS, type Formation, MAX_SPEED_KNOTS, type Side, type TaskForce } from './unit/taskForce.ts'
+import { lightAt } from './world/sky.ts'
 import { type Position, distanceNmi } from './world/geometry.ts'
 import { findRoute } from './world/pathfinding.ts'
 
@@ -10,12 +13,31 @@ import { findRoute } from './world/pathfinding.ts'
  */
 export type Command =
   | { type: 'ClearRoute'; taskForceId: number }
+  | { type: 'Decide'; shipId: string; decisionId: number; accept: boolean }
   | { type: 'DetachShips'; taskForceId: number; shipIds: string[]; name: string }
   | { type: 'EnterPort'; taskForceId: number; base: string }
+  | { type: 'FireTorpedoes'; shipId: string }
   | { type: 'FormTaskForce'; base: string; shipIds: string[]; name: string }
   | { type: 'JoinTaskForce'; taskForceId: number; intoId: number }
+  | { type: 'LaunchTorpedoes'; taskForceId: number }
+  | { type: 'ReleaseConn'; shipId: string }
+  | { type: 'SetBattleOrders'; taskForceId: number; orders: BattleOrdersChange }
+  | { type: 'SetHelm'; shipId: string; heading: number; speedKnots: number }
   | { type: 'SetRoute'; taskForceId: number; destination: Position }
   | { type: 'SetSpeed'; taskForceId: number; knots: number }
+  | { type: 'SetTarget'; shipId: string; mark: number | null }
+  | { type: 'TakeConn'; shipId: string }
+
+/** A change to a task force's battle orders: each field given is set, and `null` clears it. */
+export interface BattleOrdersChange {
+  auto?: boolean
+  formation?: Formation | null
+  heading?: number | null
+  holdFire?: boolean
+  speedKnots?: number | null
+  /** The contact its ships are to fire on. */
+  targetContactId?: number | null
+}
 
 export type CommandResult = { ok: true } | { ok: false; reason: string }
 
@@ -58,6 +80,7 @@ function newTaskForce(state: SimState, world: World, side: Side, name: string, p
   taskForce.speedKnots = Math.min(taskForce.speedKnots, maxSpeedKnots(world.data, taskForce) ?? taskForce.speedKnots)
   for (const ship of ships) {
     delete ship.base
+    delete ship.battle
     ship.taskForceId = taskForce.id
   }
   state.taskForces.push(taskForce)
@@ -77,12 +100,22 @@ function namedShips(state: SimState, side: Side, ids: readonly string[]): ShipSt
   return ships
 }
 
+/** One of the side's ships in a task force, which is the only kind a captain can be given orders on. */
+function findShip(state: SimState, side: Side, id: string): ShipState | undefined {
+  return state.ships.find(ship => ship.id === id && ship.side === side && ship.taskForceId !== undefined && !ship.sunk)
+}
+
 function apply(state: SimState, world: World, side: Side, command: Command): CommandResult {
   switch (command.type) {
     case 'ClearRoute': {
       const taskForce = findTaskForce(state, side, command.taskForceId)
       if (!taskForce) return refuse('No such task force.')
       taskForce.route = []
+      return { ok: true }
+    }
+    case 'Decide': {
+      const ship = state.ships.find(candidate => candidate.id === command.shipId && candidate.side === side)
+      if (!ship || !decide({ state, world }, ship, command.decisionId, command.accept)) return refuse('That decision is no longer waiting.')
       return { ok: true }
     }
     case 'DetachShips': {
@@ -109,9 +142,24 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
         const ship = index.get(id)
         if (!ship) continue
         delete ship.taskForceId
+        delete ship.battle
+        delete ship.conned
         ship.base = command.base
       }
       state.taskForces = state.taskForces.filter(other => other !== taskForce)
+      return { ok: true }
+    }
+    case 'FireTorpedoes': {
+      const ship = findShip(state, side, command.shipId)
+      const found = ship && modelOf(world.data, ship.id)
+      if (!ship?.conned || !found) return refuse('You do not have the conn of that ship.')
+      const target = state.ships.find(candidate => candidate.id === ship.battle?.targetId)
+      if (!ship.battle || !target?.battle) return refuse('She has no target.')
+      tubesOf(ship, found.shipClass)
+      const night = lightAt(state.time, ship.battle.position).daylight < 0.5
+      if (launchTorpedoes(state, world, ship, found.shipClass, condition(found.shipClass, found.model, ship.damage), target, night) === 0) return refuse('No torpedoes bear on the target, or it is out of their range.')
+      const engagement = state.engagements.find(candidate => candidate.taskForceIds.includes(ship.taskForceId as number))
+      if (engagement) engagement.lastFire = state.time
       return { ok: true }
     }
     case 'FormTaskForce': {
@@ -133,12 +181,70 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       const index = shipsById(state)
       for (const id of taskForce.shipIds) {
         const ship = index.get(id)
-        if (ship) ship.taskForceId = into.id
+        if (ship) {
+          ship.taskForceId = into.id
+          delete ship.battle
+        }
       }
       into.shipIds.push(...taskForce.shipIds)
       into.outOfFuel = into.outOfFuel || taskForce.outOfFuel
       into.speedKnots = Math.min(into.speedKnots, maxSpeedKnots(world.data, into) ?? into.speedKnots)
       state.taskForces = state.taskForces.filter(other => other !== taskForce)
+      return { ok: true }
+    }
+    case 'LaunchTorpedoes': {
+      const taskForce = findTaskForce(state, side, command.taskForceId)
+      if (!taskForce) return refuse('No such task force.')
+      if (!taskForce.battle) return refuse('The task force is not in action.')
+      taskForce.orders = { ...taskForce.orders, launchOrdered: state.time }
+      return { ok: true }
+    }
+    case 'ReleaseConn': {
+      const ship = findShip(state, side, command.shipId)
+      if (!ship?.conned) return refuse('You do not have the conn of that ship.')
+      delete ship.conned
+      delete ship.helm
+      delete ship.orderedTargetId
+      return { ok: true }
+    }
+    case 'SetBattleOrders': {
+      const taskForce = findTaskForce(state, side, command.taskForceId)
+      if (!taskForce) return refuse('No such task force.')
+      const change = command.orders
+      const orders = { ...taskForce.orders }
+      if (change.heading !== undefined) {
+        if (change.heading === null) delete orders.heading
+        else if (change.heading >= 0 && change.heading < 360) orders.heading = change.heading
+        else return refuse('A course is from 0 to 359 degrees.')
+      }
+      if (change.speedKnots !== undefined) {
+        const fastest = maxSpeedKnots(world.data, taskForce) ?? MAX_SPEED_KNOTS
+        if (change.speedKnots === null) delete orders.speedKnots
+        else if (change.speedKnots >= 0 && change.speedKnots <= fastest) orders.speedKnots = change.speedKnots
+        else return refuse(`That speed is out of range: its slowest ship makes ${fastest} knots.`)
+      }
+      if (change.holdFire !== undefined) orders.holdFire = change.holdFire
+      if (change.auto !== undefined) orders.auto = change.auto
+      if (change.targetContactId !== undefined) {
+        const contact = state.contacts.find(candidate => candidate.id === change.targetContactId && candidate.side === side)
+        if (change.targetContactId === null) delete orders.targetTaskForceId
+        else if (contact) orders.targetTaskForceId = contact.taskForceId
+        else return refuse('No such contact.')
+      }
+      if (change.formation !== undefined) {
+        if (change.formation === null) delete taskForce.formation
+        else if (FORMATIONS.includes(change.formation)) taskForce.formation = change.formation
+        else return refuse('No such formation.')
+      }
+      taskForce.orders = orders
+      return { ok: true }
+    }
+    case 'SetHelm': {
+      const ship = findShip(state, side, command.shipId)
+      if (!ship?.conned) return refuse('You do not have the conn of that ship.')
+      if (!(command.heading >= 0 && command.heading < 360)) return refuse('A course is from 0 to 359 degrees.')
+      if (!(command.speedKnots >= 0 && command.speedKnots <= MAX_SPEED_KNOTS)) return refuse('That speed is out of range.')
+      ship.helm = { heading: command.heading, speedKnots: command.speedKnots }
       return { ok: true }
     }
     case 'SetRoute': {
@@ -155,6 +261,33 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       const fastest = maxSpeedKnots(world.data, taskForce) ?? MAX_SPEED_KNOTS
       if (!(command.knots >= 0 && command.knots <= fastest)) return refuse(`That speed is out of range: its slowest ship makes ${fastest} knots.`)
       taskForce.speedKnots = command.knots
+      return { ok: true }
+    }
+    case 'SetTarget': {
+      const ship = findShip(state, side, command.shipId)
+      if (!ship?.conned) return refuse('You do not have the conn of that ship.')
+      if (command.mark === null) {
+        delete ship.orderedTargetId
+        return { ok: true }
+      }
+      const target = state.ships[command.mark]
+      if (!target || target.side === side || !target.battle?.seen) return refuse('That ship is not in sight.')
+      ship.orderedTargetId = target.id
+      return { ok: true }
+    }
+    case 'TakeConn': {
+      const ship = findShip(state, side, command.shipId)
+      if (!ship) return refuse('No such ship at sea.')
+      if (!ship.battle) return refuse('A ship can be conned only while her task force is in action.')
+      // One ship at a time: the captain can't be on two bridges.
+      for (const other of state.ships) {
+        if (other.side !== side || !other.conned) continue
+        delete other.conned
+        delete other.helm
+        delete other.orderedTargetId
+      }
+      ship.conned = true
+      ship.helm = { heading: ship.battle.heading, speedKnots: ship.battle.orderedSpeed }
       return { ok: true }
     }
   }

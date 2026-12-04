@@ -1,0 +1,111 @@
+{
+  "name": "N",
+  "navy": "australia",
+  "type": "destroyer",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 1690,
+    "fullLoadTons": 2330
+  },
+  "dimensions": {
+    "lengthM": 108.66,
+    "beamM": 10.9,
+    "draughtM": 3.81
+  },
+  "machinery": {
+    "shaftHorsepower": 40000,
+    "shafts": 2,
+    "boilers": 2,
+    "maxSpeedKnots": 36
+  },
+  "fuel": {
+    "tons": 484,
+    "enduranceNmi": 5500,
+    "atKnots": 15
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 2,
+    "engineRooms": 1,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "A",
+      "gun": "rn-4-7in-45-mark-ix",
+      "barrels": 2,
+      "station": 0.14,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 40
+    },
+    {
+      "name": "B",
+      "gun": "rn-4-7in-45-mark-ix",
+      "barrels": 2,
+      "station": 0.22,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 40
+    },
+    {
+      "name": "X",
+      "gun": "rn-4-7in-45-mark-ix",
+      "barrels": 2,
+      "station": 0.82,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 40
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "rn-4in-45-mark-v",
+      "mounts": 1,
+      "barrels": 1,
+      "placing": "centreline",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-2pdr-39-mark-viii",
+      "mounts": 1,
+      "barrels": 4,
+      "placing": "centreline",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-20mm-70-oerlikon",
+      "mounts": 4,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "rn-21in-mark-ix",
+      "mounts": 1,
+      "tubes": 5,
+      "placing": "centreline",
+      "reloads": 0
+    }
+  ],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 183,
+  "sources": [
+    "Wikipedia, \"J-, K- and N-class destroyer\", and the works it cites.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), and M. J. Whitley, Destroyers of World War Two (1988), as remembered."
+  ],
+  "notes": "Royal Navy ships manned by the Royal Australian Navy. With the after bank of tubes replaced by a 4-inch anti-aircraft gun, as completed. Compiled from the standard figures for the class as remembered and held against the Wikipedia article's; the fuel and endurance figures are the least sure. Gun stations are judged from the class's profile, not measured from plans. Boiler and engine rooms are the usual arrangement for the type and need a source before the damage model leans on them. Unarmoured: gun shields and gunhouses were splinter plating only."
+}

@@ -11,7 +11,7 @@ on 3 December 2026, split by area. `build-order.md` says how far the build has g
 | `data/README.md` | The historical data: folders, counts, navies, start dates, checks |
 | `data/sources.md` | Where each kind of data comes from and how it was made |
 | `interface.md` | Every screen, panel, alert and order, and the chart's art |
-| `simulation/` | One file per model: weather, detection, gunnery, torpedoes, damage, air, submarines, logistics, land, the war |
+| `simulation/` | One file per model: weather, detection, engagements, gunnery, torpedoes, damage, air, submarines, logistics, land, the war |
 | `verification.md` | How the game is tested |
 
 ## Context
@@ -87,6 +87,10 @@ that zooms from the whole ocean down to a single formation.
 - Generated weather (the stand-in the user asked for): what it is made of (`doc/simulation/weather.md`, "As
   built"). Detection: the ranges, levels and timings listed as judgement in `doc/simulation/detection.md`.
 - The message log keeps each side's last 400 messages and shows 200.
+- Surface battle as built: when the war steps by the second, the figures listed as judgement in
+  `doc/simulation/gunnery.md`, `torpedoes.md` and `damage.md`, the battle AI's ranges and when it breaks off
+  (`doc/ai.md`), that only one ship is conned at a time and only in action, and that a ship not conned decides
+  her own damage control at once.
 - Weather: ERA5 as the reanalysis (it needs a free Copernicus account to download, and its licence terms checked
   before the files are committed), and cutting it to a 1° grid every six hours.
 - Damage control: the list of captain's decisions, and that an unanswered one is decided by the ship at its

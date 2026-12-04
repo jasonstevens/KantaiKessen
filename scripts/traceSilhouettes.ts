@@ -42,6 +42,7 @@ interface Source {
 const SOURCES: Record<ShipType, Source> = {
   battlecruiser: { ship: 'Kongo class', lengthM: 222, file: 'kongo.png', crop: [10, 30, 1795, 395], delta: 90, darkOnly: true },
   battleship: { ship: 'Kongo class', lengthM: 222, file: 'kongo.png', crop: [10, 30, 1795, 395], delta: 90, darkOnly: true },
+  destroyer: { ship: 'Fubuki class', lengthM: 118.4, file: 'fubuki.jpg', crop: [190, 70, 736, 154], delta: 22, darkOnly: true, open: 1, closeShape: 3 },
   escortCarrier: { ship: 'Sangamon class', lengthM: 169, file: 'sangamon.png', crop: [12, 4, 604, 134], delta: 40, darkOnly: true },
   fleetCarrier: { ship: 'Shokaku class', lengthM: 257.5, file: 'shokaku.jpg', crop: [16, 25, 1284, 160], delta: 60, darkOnly: true, close: 5 },
   heavyCruiser: { ship: 'Takao class', lengthM: 203.8, file: 'takao.jpg', crop: [80, 84, 1622, 322], delta: 22, darkOnly: true, open: 1, closeShape: 3 },

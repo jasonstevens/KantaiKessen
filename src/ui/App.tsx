@@ -2,10 +2,12 @@ import { useEffect, useState } from 'react'
 import type { MessageView } from '../sim/view.ts'
 import type { Position } from '../sim/world/geometry.ts'
 import { COMPRESSIONS } from '../worker/protocol.ts'
+import { BATTLE_SCALE } from './chart/battle.ts'
 import { Chart } from './chart/Chart.tsx'
 import { BasePanel } from './panels/BasePanel.tsx'
 import { ContactPanel } from './panels/ContactPanel.tsx'
 import { IntelligencePanel } from './panels/IntelligencePanel.tsx'
+import { ShipPanel } from './panels/ShipPanel.tsx'
 import { TaskForcePanel } from './panels/TaskForcePanel.tsx'
 import { LoadDialog } from './save/LoadDialog.tsx'
 import { SaveDialog } from './save/SaveDialog.tsx'
@@ -25,12 +27,13 @@ export function App() {
   const [selectedId, setSelectedId] = useState<number>()
   const [selectedBaseId, setSelectedBaseId] = useState<string>()
   const [selectedContactId, setSelectedContactId] = useState<number>()
+  const [selectedShipId, setSelectedShipId] = useState<string>()
   const [intelligence, setIntelligence] = useState(false)
   const [dialog, setDialog] = useState<'alerts' | 'save' | 'load' | 'newWar'>()
   /** The task forces there were when one was formed or detached, so the new one can be selected when it appears. */
   const [formedAmong, setFormedAmong] = useState<number[]>()
   /** Where the chart was last asked to centre, with a count so the same place can be asked for again. */
-  const [focus, setFocus] = useState<{ position: Position; key: number }>()
+  const [focus, setFocus] = useState<{ position: Position; key: number; scale?: number }>()
   /** The refusal the player has dismissed, by its count. */
   const [dismissed, setDismissed] = useState(0)
 
@@ -64,11 +67,19 @@ export function App() {
     setSelectedId(taskForceId)
     setSelectedBaseId(baseId)
     setSelectedContactId(contactId)
+    selectShip(undefined)
     if (taskForceId !== undefined || baseId !== undefined || contactId !== undefined) setIntelligence(false)
   }
 
-  function goTo(position: Position): void {
-    setFocus({ position, key: (focus?.key ?? 0) + 1 })
+  /** Opens a ship's own panel, and has the simulation send everything about her. */
+  function selectShip(shipId: string | undefined): void {
+    if (shipId === selectedShipId) return
+    setSelectedShipId(shipId)
+    sim.watch(shipId)
+  }
+
+  function goTo(position: Position, scale?: number): void {
+    setFocus({ position, key: (focus?.key ?? 0) + 1, ...(scale !== undefined && { scale }) })
   }
 
   async function loadSave(save: SaveSummary): Promise<void> {
@@ -89,7 +100,12 @@ export function App() {
   const current = view
   /** The chart goes to a message's place, and what it speaks of is selected. */
   function goToMessage(message: MessageView): void {
-    if (message.contactId !== undefined && current.contacts.some(contact => contact.id === message.contactId)) select(undefined, undefined, message.contactId)
+    const owner = message.shipId === undefined ? undefined : current.taskForces.find(taskForce => taskForce.shipIds.includes(message.shipId as string))
+    if (owner && message.shipId !== undefined) {
+      // A message about one of the side's ships at sea opens her panel.
+      select(owner.id, undefined)
+      selectShip(message.shipId)
+    } else if (message.contactId !== undefined && current.contacts.some(contact => contact.id === message.contactId)) select(undefined, undefined, message.contactId)
     else if (message.taskForceId !== undefined && current.taskForces.some(taskForce => taskForce.id === message.taskForceId)) select(message.taskForceId, undefined)
     else if (message.baseId !== undefined) select(undefined, message.baseId)
     if (message.position) goTo(message.position)
@@ -98,6 +114,7 @@ export function App() {
   const selected = view.taskForces.find(taskForce => taskForce.id === selectedId)
   const selectedBase = selected ? undefined : view.bases.find(base => base.id === selectedBaseId)
   const selectedContact = view.contacts.find(contact => contact.id === selectedContactId)
+  const selectedShip = selected?.ships.find(ship => ship.id === selectedShipId)
   const refusal = sim.refusal && sim.refusal.count > dismissed ? sim.refusal : undefined
   // The next number not yet used by a "Task force N" of the side's.
   const numbers = view.taskForces.map(taskForce => /^Task force (\d+)$/.exec(taskForce.name)?.[1]).filter(number => number !== undefined).map(Number)
@@ -144,6 +161,17 @@ export function App() {
             taskForces={view.taskForces}
             bases={view.bases}
             contacts={view.contacts}
+            battle={view.battle}
+            selectedShipId={selectedShip?.id}
+            onShip={(shipId, taskForceId) => {
+              select(taskForceId, undefined)
+              selectShip(shipId)
+            }}
+            onMark={(mark, contactId) => {
+              // With the conn of a ship, a click on an enemy gives her that target; otherwise it opens the contact.
+              if (selectedShip?.conned) sim.send({ type: 'SetTarget', shipId: selectedShip.id, mark })
+              else if (contactId !== undefined) select(undefined, undefined, contactId)
+            }}
             time={view.time}
             side={view.side}
             selectedId={selectedId}
@@ -157,14 +185,36 @@ export function App() {
               if (selected) sim.send({ type: 'SetRoute', taskForceId: selected.id, destination: base?.position ?? position })
             }}
           />
-          {selected && (
+          {selected && selectedShip && (
+            <ShipPanel
+              key={selectedShip.id}
+              ship={selectedShip}
+              taskForce={selected}
+              detail={view.detail?.shipId === selectedShip.id ? view.detail : undefined}
+              marks={view.battle.marks}
+              time={view.time}
+              onBack={() => selectShip(undefined)}
+              onTakeConn={() => sim.send({ type: 'TakeConn', shipId: selectedShip.id })}
+              onReleaseConn={() => sim.send({ type: 'ReleaseConn', shipId: selectedShip.id })}
+              onHelm={(heading, speedKnots) => sim.send({ type: 'SetHelm', shipId: selectedShip.id, heading, speedKnots })}
+              onTarget={mark => sim.send({ type: 'SetTarget', shipId: selectedShip.id, mark })}
+              onFireTorpedoes={() => sim.send({ type: 'FireTorpedoes', shipId: selectedShip.id })}
+              onDecide={(decisionId, accept) => sim.send({ type: 'Decide', shipId: selectedShip.id, decisionId, accept })}
+            />
+          )}
+          {selected && !selectedShip && (
             <TaskForcePanel
               key={selected.id}
               taskForce={selected}
               taskForces={view.taskForces}
               bases={view.bases}
+              contacts={view.contacts}
               time={view.time}
               suggestedName={suggestedName}
+              onShip={selectShip}
+              onOrders={orders => sim.send({ type: 'SetBattleOrders', taskForceId: selected.id, orders })}
+              onLaunchTorpedoes={() => sim.send({ type: 'LaunchTorpedoes', taskForceId: selected.id })}
+              onBattleView={() => goTo(selected.position, BATTLE_SCALE * 4)}
               onSpeed={knots => sim.send({ type: 'SetSpeed', taskForceId: selected.id, knots })}
               onClearRoute={() => sim.send({ type: 'ClearRoute', taskForceId: selected.id })}
               onDetach={(shipIds, name) => {
@@ -197,6 +247,7 @@ export function App() {
           {intelligence && !selected && !selectedBase && !selectedContact && (
             <IntelligencePanel
               contacts={view.contacts}
+              lost={view.lost}
               time={view.time}
               onContact={id => {
                 select(undefined, undefined, id)

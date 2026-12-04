@@ -24,6 +24,7 @@ export type ToWorker =
   | { type: 'new'; seed: number; side: Side; scenario: string }
   | { type: 'save'; requestId: number }
   | { type: 'time'; paused?: boolean; compression?: number }
+  | { type: 'watch'; shipId: string | undefined }
 
 /** One member per line, in name order. */
 export type FromWorker =

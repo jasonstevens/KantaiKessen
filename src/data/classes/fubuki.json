@@ -1,0 +1,97 @@
+{
+  "name": "Fubuki",
+  "navy": "japan",
+  "type": "destroyer",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 1750,
+    "fullLoadTons": 2090
+  },
+  "dimensions": {
+    "lengthM": 118.4,
+    "beamM": 10.4,
+    "draughtM": 3.2
+  },
+  "machinery": {
+    "shaftHorsepower": 50000,
+    "shafts": 2,
+    "boilers": 4,
+    "maxSpeedKnots": 38
+  },
+  "fuel": {
+    "tons": 475,
+    "enduranceNmi": 5000,
+    "atKnots": 14
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 3,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "ijn-12-7cm-50-3rd-year-type",
+      "barrels": 2,
+      "station": 0.13,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 40
+    },
+    {
+      "name": "2",
+      "gun": "ijn-12-7cm-50-3rd-year-type",
+      "barrels": 2,
+      "station": 0.77,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 40
+    },
+    {
+      "name": "3",
+      "gun": "ijn-12-7cm-50-3rd-year-type",
+      "barrels": 2,
+      "station": 0.88,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 40
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "ijn-13mm-76-type-93",
+      "mounts": 2,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "ijn-61cm-type-90",
+      "mounts": 3,
+      "tubes": 3,
+      "placing": "centreline",
+      "reloads": 9
+    }
+  ],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 219,
+  "sources": [
+    "Wikipedia, \"Fubuki-class destroyer\", and the works it cites.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), and M. J. Whitley, Destroyers of World War Two (1988), as remembered."
+  ],
+  "notes": "Stands for both groups of the class, the Fubuki group with guns elevating to 40 degrees and the Ayanami group to 75. The speed is as designed; after the strengthening of 1935-37 they made about 34 knots. Compiled from the standard figures for the class as remembered and held against the Wikipedia article's; the fuel and endurance figures are the least sure. Gun stations are judged from the class's profile, not measured from plans. Boiler and engine rooms are the usual arrangement for the type and need a source before the damage model leans on them. Unarmoured: gun shields and gunhouses were splinter plating only."
+}

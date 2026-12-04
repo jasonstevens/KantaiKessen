@@ -52,6 +52,8 @@ export interface Sim {
   send: (command: Command) => void
   setPaused: (paused: boolean) => void
   setCompression: (compression: number) => void
+  /** Names the ship the player has open, which the view then carries in full. */
+  watch: (shipId: string | undefined) => void
   /** Opens a new war from a scenario, in place of the one in progress. */
   newWar: (scenario: string, side: Side) => void
   /** The war's whole state as it is now, for saving. */
@@ -121,6 +123,7 @@ export function useSim(): Sim {
   const send = useCallback((command: Command) => post({ type: 'command', command }), [post])
   const setPaused = useCallback((value: boolean) => post({ type: 'time', paused: value }), [post])
   const setCompression = useCallback((value: number) => post({ type: 'time', compression: value }), [post])
+  const watch = useCallback((shipId: string | undefined) => post({ type: 'watch', shipId }), [post])
   const newWar = useCallback((scenario: string, side: Side) => {
     setAlerts([])
     post({ type: 'new', seed: Date.now() >>> 0, side, scenario })
@@ -145,5 +148,5 @@ export function useSim(): Sim {
     post({ type: 'save', requestId })
   }), [post])
 
-  return { ready: mask !== undefined && scenarios.length > 0, view, mask, scenarios, paused, compression, refusal, alerts, dismissAlerts, alertSettings, setAlertSettings, send, setPaused, setCompression, newWar, snapshot, load }
+  return { ready: mask !== undefined && scenarios.length > 0, view, mask, scenarios, paused, compression, refusal, alerts, dismissAlerts, alertSettings, setAlertSettings, send, setPaused, setCompression, watch, newWar, snapshot, load }
 }

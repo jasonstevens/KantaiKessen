@@ -709,3 +709,244 @@ dd {
   gap: 8px;
   padding: 2px 0;
 }
+
+/* Ships, battle orders and the conn */
+button.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.ship-damage {
+  grid-column: 1 / -1;
+  color: #ffb38a;
+  font-size: 0.8rem;
+}
+
+.battle-orders,
+.conn {
+  margin: 0.75rem 0;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid rgba(255, 220, 94, 0.5);
+  border-radius: 6px;
+}
+
+.battle-orders h3,
+.conn h3 {
+  margin: 0 0 0.4rem;
+  color: #ffdc5e;
+  font-size: 0.9rem;
+}
+
+.conn-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.conn-fields .field {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 3px;
+  min-width: 0;
+}
+
+.conn-fields .field span {
+  white-space: normal;
+}
+
+.conn-fields .field input[type='number'] {
+  width: 100%;
+}
+
+.battle-orders .field select,
+.conn .field select {
+  min-width: 0;
+  flex: 1;
+}
+
+.check {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  margin: 0.35rem 0;
+}
+
+.armament,
+.lost-list,
+.dc-parties,
+.dc-log {
+  margin: 0 0 0.6rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.82rem;
+}
+
+.armament li,
+.lost-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.6rem;
+  justify-content: space-between;
+  padding: 0.15rem 0;
+}
+
+.armament li.out {
+  color: #ff9d8a;
+}
+
+/* Damage control */
+.damage-control h4 {
+  margin: 0.8rem 0 0.3rem;
+  font-size: 0.82rem;
+}
+
+.dc-ship {
+  display: grid;
+  gap: 2px;
+  align-items: stretch;
+  font-size: 0.68rem;
+}
+
+.dc-row {
+  display: contents;
+}
+
+.dc-end,
+.dc-label {
+  padding-right: 0.4rem;
+  color: rgba(255, 255, 255, 0.7);
+  white-space: nowrap;
+}
+
+.dc-number {
+  color: rgba(255, 255, 255, 0.55);
+  text-align: center;
+}
+
+.dc-cell {
+  position: relative;
+  display: block;
+  min-width: 0;
+  height: 1.5rem;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.dc-none {
+  border-color: transparent;
+  background: none;
+}
+
+.dc-boilerRoom,
+.dc-engineRoom {
+  background: rgba(180, 190, 200, 0.28);
+}
+
+.dc-magazine {
+  background: rgba(255, 220, 94, 0.25);
+}
+
+.dc-fuel {
+  background: rgba(120, 90, 60, 0.4);
+}
+
+.dc-hangar {
+  background: rgba(130, 170, 130, 0.3);
+}
+
+.dc-breached {
+  border-color: #ff5c4a;
+  border-width: 2px;
+}
+
+.dc-deliberate {
+  border-style: dashed;
+}
+
+.dc-water {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: rgba(70, 150, 230, 0.85);
+}
+
+.dc-flame {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(45deg, rgba(255, 140, 40, 0.95) 0 3px, rgba(255, 200, 80, 0.6) 3px 6px);
+}
+
+.dc-decision {
+  margin: 0.4rem 0;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid #ffdc5e;
+  border-radius: 6px;
+}
+
+.dc-decision p {
+  margin: 0 0 0.4rem;
+}
+
+.dc-systems {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+}
+
+.dc-group {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 0.4rem;
+}
+
+.dc-group-label {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.dc-group ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dc-system {
+  padding: 0.05rem 0.35rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 3px;
+}
+
+.dc-system.dc-out {
+  border-color: #ffb347;
+  color: #ffb347;
+}
+
+.dc-system.dc-destroyed {
+  border-color: #ff5c4a;
+  color: #ff8f7a;
+  text-decoration: line-through;
+}
+
+.dc-log {
+  max-height: 9rem;
+  overflow-y: auto;
+}
+
+.dc-log time {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.panel:has(.damage-control) {
+  width: 380px;
+}

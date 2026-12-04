@@ -10,7 +10,7 @@
 import { applyCommand } from '../src/sim/command.ts'
 import { SECONDS_PER_DAY, formatTime } from '../src/sim/core/clock.ts'
 import { classOf, rangeNmi } from '../src/sim/logistics/fuel.ts'
-import { THEATRE_TICK_SECONDS, advance } from '../src/sim/step.ts'
+import { tick } from '../src/sim/step.ts'
 import { distanceNmi } from '../src/sim/world/geometry.ts'
 import { loadWorld } from '../src/sim/world/testWorld.ts'
 import { createWar } from '../src/sim/war/scenario.ts'
@@ -28,8 +28,24 @@ let routes = 0
 let formed = 0
 let docked = 0
 
+/** With --engaged, prints the forces in action after any day spent mostly in action, to find fights that never end. */
+let dumps = 0
+function printEngaged(): void {
+  if (!process.argv.includes('--engaged') || dumps++ >= 3) return
+  console.log(`${formatTime(state.time)}: salvos ${state.salvos.length}, torpedoes ${state.torpedoes.length}`)
+  for (const engagement of state.engagements) {
+    for (const id of engagement.taskForceIds) {
+      const taskForce = state.taskForces.find(candidate => candidate.id === id)
+      if (!taskForce) continue
+      console.log(`In action: ${taskForce.name} (${taskForce.side}) ${JSON.stringify(taskForce.battle)} ready ${taskForce.readyAt !== undefined && taskForce.readyAt <= state.time}`)
+      for (const ship of state.ships) if (ship.taskForceId === id) console.log(`  ${ship.id}: target ${ship.battle?.targetId ?? '-'}, seen ${ship.battle?.seen ?? false}, rounds ${ship.rounds?.map(Math.round).join('/') ?? 'full'}, tubes ${ship.tubes?.join('/') ?? 'full'}, ${ship.battle?.speedKnots.toFixed(0)} knots, fuel ${Math.round(ship.fuelTons)}, hits ${ship.damage?.shellHits ?? 0}`)
+    }
+  }
+}
+
+/** Seconds of the war stepped one at a time, with ships in action. */
+let hotSeconds = 0
 const began = performance.now()
-const ticksPerDay = SECONDS_PER_DAY / THEATRE_TICK_SECONDS
 for (let day = 0; day < days; day++) {
   for (const taskForce of [...state.taskForces]) {
     if (taskForce.route.length > 0) continue
@@ -87,12 +103,20 @@ for (let day = 0; day < days; day++) {
       boundFor.set(taskForce.id, next.id)
     }
   }
-  advance(state, world, ticksPerDay)
+  const until = state.time + SECONDS_PER_DAY
+  const hotBefore = hotSeconds
+  while (state.time < until) {
+    if (state.hot) hotSeconds++
+    tick(state, world)
+  }
+  if (hotSeconds - hotBefore > SECONDS_PER_DAY / 2) printEngaged()
 }
 const seconds = (performance.now() - began) / 1000
 const dry = state.taskForces.filter(taskForce => taskForce.outOfFuel).length
 
 const sightings = state.messages.filter(message => message.kind === 'contactSighted').length
+const lost = state.ships.filter(ship => ship.sunk)
+console.log(`${(hotSeconds / 3600).toFixed(1)} hours in action; ${lost.filter(ship => ship.side === 'allies').length} Allied and ${lost.filter(ship => ship.side === 'japan').length} Japanese ships sunk`)
 console.log(`${sightings} sightings in the log; ${state.contacts.length} contacts held or remembered at the end`)
 for (const taskForce of state.taskForces) if (taskForce.outOfFuel) console.log(`Out of fuel: ${taskForce.name} at ${taskForce.position.lat.toFixed(1)}, ${taskForce.position.lon.toFixed(1)}`)
 console.log(`${days} days to ${formatTime(state.time)} GMT in ${seconds.toFixed(2)} s: ${formed} task forces formed, ${routes} routes found, ${docked} entered port, ${state.taskForces.length} at sea at the end (${dry} out of fuel)`)

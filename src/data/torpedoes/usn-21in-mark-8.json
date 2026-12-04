@@ -1,0 +1,17 @@
+{
+  "name": "21\" Mark 8",
+  "navy": "unitedStates",
+  "diameterMm": 533,
+  "warheadKg": 175,
+  "settings": [
+    {
+      "knots": 27,
+      "rangeYards": 13500
+    }
+  ],
+  "wake": "visible",
+  "sources": [
+    "NavWeaps (navweaps.com), Tony DiGiulian, \"Torpedoes of the United States of America: Pre-World War II\" (WTUS_PreWWII.php), 21\" Mark 8: flush-deck destroyers, in service 1915, Mods 3A to 3C 3,050 lb with 385 lb of TNT, 13,500 yards at 27 knots."
+  ],
+  "notes": "The torpedo of the flush-deck destroyers, given as its Mod 3. No faults are on record in the source used."
+}

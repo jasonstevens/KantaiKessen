@@ -3,7 +3,7 @@ import { applyCommand } from '../sim/command.ts'
 import { bundledData } from '../data/bundle.ts'
 import { scenarioStart } from '../sim/data/check.ts'
 import { STATE_FORMAT, type SimState, type World } from '../sim/state.ts'
-import { THEATRE_TICK_SECONDS, advance } from '../sim/step.ts'
+import { advance, tickSeconds } from '../sim/step.ts'
 import type { Side } from '../sim/unit/taskForce.ts'
 import { buildView, messageView } from '../sim/view.ts'
 import { createWar } from '../sim/war/scenario.ts'
@@ -26,17 +26,21 @@ let compression = 60
 let owedSeconds = 0
 let lastFrame = performance.now()
 let alertSettings: AlertSettings = defaultAlertSettings()
+/** The ship the player has open, which the view carries in full. */
+let watch: string | undefined
 
 /**
  * Advances the war, stopping on the tick something happens that the player's settings pause or slow the clock for,
  * and posts what happened as alerts.
  */
-function run(ticks: number): void {
+function run(): void {
   if (!state || !world) return
   const alerts: Extract<FromWorker, { type: 'alerts' }>['alerts'] = []
   let stopped = false
-  for (let count = 0; count < ticks && !stopped; count++) {
+  let count = 0
+  for (; count < MAX_TICKS_PER_FRAME && !stopped && owedSeconds >= tickSeconds(state); count++) {
     const known = state.messages.at(-1)?.id ?? 0
+    owedSeconds -= tickSeconds(state)
     advance(state, world, 1)
     if ((state.messages.at(-1)?.id ?? 0) === known) continue
     for (const message of state.messages) {
@@ -49,7 +53,7 @@ function run(ticks: number): void {
       if (action !== 'show') stopped = true
     }
   }
-  if (stopped) owedSeconds = 0
+  if (stopped || count === MAX_TICKS_PER_FRAME) owedSeconds = 0
   if (alerts.length > 0) post({ type: 'alerts', alerts })
 }
 
@@ -58,7 +62,7 @@ function post(message: FromWorker): void {
 }
 
 function postView(): void {
-  if (state && world) post({ type: 'view', view: buildView(state, world, side), paused, compression })
+  if (state && world) post({ type: 'view', view: buildView(state, world, side, watch), paused, compression })
 }
 
 self.onmessage = (event: MessageEvent<ToWorker>) => {
@@ -96,6 +100,7 @@ self.onmessage = (event: MessageEvent<ToWorker>) => {
       if (!world) return
       state = createWar(world, message.scenario, message.seed)
       side = message.side
+      state.human = side
       paused = true
       owedSeconds = 0
       break
@@ -105,6 +110,9 @@ self.onmessage = (event: MessageEvent<ToWorker>) => {
     case 'time':
       if (message.paused !== undefined) paused = message.paused
       if (message.compression !== undefined && COMPRESSIONS.includes(message.compression)) compression = message.compression
+      break
+    case 'watch':
+      watch = message.shipId
       break
   }
   postView()
@@ -116,10 +124,7 @@ setInterval(() => {
   lastFrame = now
   if (!state || !world || paused) return
   owedSeconds += elapsed * compression
-  const ticks = Math.min(MAX_TICKS_PER_FRAME, Math.floor(owedSeconds / THEATRE_TICK_SECONDS))
-  if (ticks === 0) return
-  owedSeconds -= ticks * THEATRE_TICK_SECONDS
-  if (ticks === MAX_TICKS_PER_FRAME) owedSeconds = 0
-  run(ticks)
+  if (owedSeconds < tickSeconds(state)) return
+  run()
   postView()
 }, FRAME_MS)

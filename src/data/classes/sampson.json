@@ -1,0 +1,106 @@
+{
+  "name": "Sampson",
+  "navy": "unitedStates",
+  "type": "destroyer",
+  "asOf": "1941-12-07",
+  "displacement": {
+    "standardTons": 1111,
+    "fullLoadTons": 1225
+  },
+  "dimensions": {
+    "lengthM": 96.1,
+    "beamM": 9.07,
+    "draughtM": 2.87
+  },
+  "machinery": {
+    "shaftHorsepower": 17500,
+    "shafts": 2,
+    "boilers": 4,
+    "maxSpeedKnots": 29.5
+  },
+  "fuel": {
+    "tons": 290,
+    "enduranceNmi": 2500,
+    "atKnots": 20
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 2,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "usn-4in-50-mark-9",
+      "barrels": 1,
+      "station": 0.11,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 20
+    },
+    {
+      "name": "2",
+      "gun": "usn-4in-50-mark-9",
+      "barrels": 1,
+      "station": 0.38,
+      "side": "port",
+      "superfiring": false,
+      "maxElevationDegrees": 20
+    },
+    {
+      "name": "3",
+      "gun": "usn-4in-50-mark-9",
+      "barrels": 1,
+      "station": 0.38,
+      "side": "starboard",
+      "superfiring": false,
+      "maxElevationDegrees": 20
+    },
+    {
+      "name": "4",
+      "gun": "usn-4in-50-mark-9",
+      "barrels": 1,
+      "station": 0.9,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 20
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "usn-0-50in-browning-m2",
+      "mounts": 2,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "usn-21in-mark-8",
+      "mounts": 2,
+      "tubes": 3,
+      "placing": "sides",
+      "reloads": 0
+    }
+  ],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 99,
+  "sources": [
+    "Wikipedia, \"Sampson-class destroyer\", and the works it cites.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), and M. J. Whitley, Destroyers of World War Two (1988), as remembered."
+  ],
+  "notes": "Allen alone, the last of the pre-flush-deck \"thousand tonners\" in service. Six tubes of her twelve are taken as kept in 1941. Compiled from the standard figures for the class as remembered and held against the Wikipedia article's; the fuel and endurance figures are the least sure. Gun stations are judged from the class's profile, not measured from plans. Boiler and engine rooms are the usual arrangement for the type and need a source before the damage model leans on them. Unarmoured: gun shields and gunhouses were splinter plating only."
+}

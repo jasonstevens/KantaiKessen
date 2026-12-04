@@ -288,6 +288,14 @@
     {
       "ship": "milwaukee",
       "where": "New York Navy Yard, under overhaul. She took a convoy from Balboa to Bora Bora in February 1942 and returned through the Canal on 7 March for the South Atlantic."
+    },
+    {
+      "ship": "quincy",
+      "where": "Atlantic Fleet, on convoy escort and Neutrality Patrol; refitted at New York from March to May 1942 and passed the Panama Canal in June. UNSURE: from memory of her DANFS entry.",
+      "arrives": {
+        "date": "1942-06-19",
+        "base": "san-diego"
+      }
     }
   ],
   "sources": [

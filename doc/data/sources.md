@@ -51,6 +51,9 @@ Naval Battles II's files.
 - **Bases:** positions from the harbours' charted anchorages to the nearest minute, moved where needed to the
   nearest water the land mask has open to the sea; dates of capture from the standard campaign histories.
 
+- **USS Quincy (CA-39)** was added for the Savo Island bench: her class, and her arrival at San Diego from the
+  Atlantic on 19 June 1942, are from memory and flagged in her file.
+
 ## Radar
 
 - `src/data/sensors/` has one file per set, with the day it first went to sea and the range at which it finds a

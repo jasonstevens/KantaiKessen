@@ -38,3 +38,37 @@ There are no hit points: a ship's state is its compartments and systems.
 - **Repair.** The repair bill is the list of damaged compartments and systems. Each item is marked as fixable by
   the crew at sea, by a forward base (repair ship, floating dock) or only by a home yard; time comes from the
   items and the yard's capacity and queue.
+
+## As built (step 6)
+
+`src/sim/combat/shipModel.ts` and `damage.ts`.
+
+- **Compartments** are generated per class from its length, beam and `layout`: 12 to 16 sections along the hull,
+  each with a hold below the waterline (port, centre and starboard in ships with a centreline or torpedo bulkhead)
+  and the hull above it; boiler and engine rooms, magazines under their turrets, fuel, steering gear, hangar,
+  quarters and stores placed from the class's data. 24 to 64 by class.
+- **Systems** sit in them: boilers, turbines, turbo-generators and emergency diesels, pumps and fire main
+  segments, steering gear, bridge, directors, radar, turrets, magazines, torpedo mounts and aviation fuel.
+  Boilers make steam; steam turns the engines and turbo-generators; power drives turrets, pumps, the fire main and
+  steering. On the diesels alone, pumps and guns have a third of their power. Switchboards and cable runs are not
+  modelled apart from the generators.
+- **Stability:** list and trim from the weight and place of the water in each space, with the free-surface loss
+  of part-flooded spaces. A ship capsizes at 35° of list, or with no righting moment left, and founders when the
+  water aboard reaches her reserve buoyancy.
+- **Flooding** comes in through holes at a rate set by their area, and spreads through bulkheads the hit has
+  strained. A shell at the waterline or a torpedo opens a space to the sea; a torpedo's charge is set against the
+  class's torpedo defence depth.
+- **Fire** starts with hits above the armour, grows with what is left to burn, spreads to neighbouring spaces,
+  heats a magazine beside it, and is fought with fire main pressure or, without it, by hand.
+- **Repair parties** (by the class's crew) go two to the worst fire or flood before any go to the next, are cut
+  down by the hit that lands on them, and patch holes and put out fires at rates that are judgement.
+- **The damage control officer** recommends counter-flooding (at 8° of list, allowing for spaces already
+  ordered flooded, and never enough to roll her the other way), flooding a magazine with fire at it, jettisoning
+  torpedoes with fire near the mounts, and abandoning ship. On a ship the player is conning each is a "Captain's
+  decision needed" alert with a deadline, after which the ship decides; on any other the ship decides at once.
+- **Losses:** a magazine reached by a hit or by fire may explode; a ship abandoned is no longer fought for.
+- **Not built:** smoke, shoring, doors left open in a surprised ship, crews' damage control by navy and date
+  (`crews/`), jettisoning depth charges or aircraft, slowing to fight fires, reboarding, the admiral's stand-by,
+  tow and scuttle, and the repair bill.
+- **Judgement, not record:** the rates of flooding, fire and repair, the chances a hit disables a system, and
+  the magazine risk. The classes' `layout` figures are still mostly inferred (`doc/data/sources.md`).

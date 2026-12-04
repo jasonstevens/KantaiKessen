@@ -121,6 +121,31 @@
 - **Task force panel:** "Light" (day, twilight or night, and the moon), "Weather", "Visibility" and "Wind".
 - Not yet: the weather and day and night layers on the chart, a contact's uncertainty circle.
 
+## Step 6 as built
+
+- **Battle view.** From 1,500 pixels to a degree a task force in action is drawn as its ships, each to scale from
+  above once she is large enough to see (hull from her length and beam, main turrets, a carrier's flight deck),
+  with her wake, gun flashes, shell splashes and hits, torpedo tracks (the side's own, and the enemy's once
+  sighted), fires, and enemy ships in sight in the enemy's colour. The chart zooms to 40,000 pixels to a degree
+  and is darkened at night from 300. Not drawn yet: outlines from each class's own layout (funnels,
+  superstructure), smoke, star shell and searchlights.
+- **Picking.** In the battle view a click on one of the side's ships opens her panel; a click on an enemy ship
+  opens its contact, or with the conn of a ship gives her that target.
+- **Task force panel, "In action":** "Battle view", "Fight on its own", "Course (degrees)", "Battle speed
+  (knots)", "Formation", "Target", "Hold fire" and "Launch torpedoes".
+- **Ship panel** (a ship's name in any ship list): class, type, course, speed, fuel, target and fire control
+  solution; "Take the conn" while her task force is in action, then "Course (degrees)", "Speed (knots)", "Target",
+  "Fire torpedoes" and "Release the conn"; "Main battery" and "Torpedoes" with what is left in each.
+- **Damage control** in the ship panel: her compartments from bow to stern (above the waterline, and port, centre
+  and starboard below it) with water, fire and holes; "List", "Trim", "Water aboard", "Reserve buoyancy", "Hits",
+  "Casualties", "Best speed"; what the losses of steam and power have taken with them; every system by group;
+  each repair party's task; the officer's recommendations, with the choice and "Not now" on a ship the player
+  conns; and her log. It is her plan only, with no profile, and the systems are a list, not a diagram.
+- **Ship lists** note a damaged ship's state, and a decision waiting.
+- **"Intelligence"** lists "Ships lost".
+- **Messages and alerts:** battle begins and ends, ship hit (at most one every five minutes a ship), ship
+  crippled, captain's decision needed, ship sunk and enemy ship sunk. A message about a ship opens her panel.
+
 ## Alerts as built
 
 - The worker advances the war a tick at a time and stops on the tick an event happens whose kind is set to "Pause"

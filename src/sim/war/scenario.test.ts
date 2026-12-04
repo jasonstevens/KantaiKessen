@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { scenarioStart } from '../data/check.ts'
-import { advance } from '../step.ts'
+import { advanceSeconds } from '../step.ts'
 import { SIDES } from '../unit/taskForce.ts'
 import { buildView } from '../view.ts'
 import { isLand } from '../world/landMask.ts'
@@ -66,7 +66,7 @@ describe.each(scenarios)('the war opened from %s', id => {
     const laidUp = later.ships.filter(ship => ship.laidUp).map(ship => ({ id: ship.id, until: ship.laidUp!.until }))
     const due = later.ships.filter(ship => ship.elsewhere?.arrives).map(ship => ({ id: ship.id, ...ship.elsewhere!.arrives! }))
     for (const taskForce of later.taskForces) taskForce.route = []
-    advance(later, world, 2 * 365 * 24 * 60)
+    advanceSeconds(later, world, 2 * 365 * 24 * 3600)
     for (const { id: shipId, until } of laidUp) {
       const ship = later.ships.find(candidate => candidate.id === shipId)!
       expect(ship.laidUp === undefined).toBe(until <= later.time)

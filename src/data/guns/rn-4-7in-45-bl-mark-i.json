@@ -1,0 +1,34 @@
+{
+  "name": "4.7\"/45 BL Mark I",
+  "navy": "britain",
+  "calibreMm": 120,
+  "barrelLengthCalibres": 45,
+  "shells": [
+    {
+      "kind": "semiArmourPiercing",
+      "weightKg": 22.68,
+      "muzzleVelocityMps": 814
+    },
+    {
+      "kind": "highExplosive",
+      "weightKg": 22.68,
+      "muzzleVelocityMps": 814
+    }
+  ],
+  "roundsPerMinute": 5.5,
+  "maxRange": {
+    "yards": 15800,
+    "elevationDegrees": 30
+  },
+  "published": [
+    {
+      "rangeYards": 6500,
+      "sidePenetrationMm": 63
+    }
+  ],
+  "sources": [
+    "NavWeaps (navweaps.com), Tony DiGiulian, \"Britain 4.7\"/45 (12 cm) BL Mark I and Mark II\" (WNBR_47-45_mk1.php): SAP and HE of 50 lb, 2,670 ft/s, 5 to 6 rounds a minute, 15,800 yards at 30 degrees; Scott class five guns, Modified V and W four.",
+    "John Campbell, Naval Weapons of World War Two (1985), which NavWeaps follows."
+  ],
+  "notes": "A bag-charge gun on single open mountings in the leaders of 1917-19 and the Modified W class. The bursting charge is not in the source used."
+}

@@ -14,3 +14,26 @@
   against published tables.
 - Ammunition is counted by mount and shell type. Star shell and searchlights are their own orders. Shore
   bombardment uses the same guns against a base's airfield, aircraft on the ground, stores and garrison.
+
+## As built (step 6)
+
+`src/sim/combat/gunnery.ts`, with the firing itself in `engagement.ts`.
+
+- **Opening fire.** A ship takes a target she can see inside 80% of her main guns' greatest range, preferring the
+  nearer, the one she is already on (so she doesn't swap with every salvo) and one fewer other ships are firing at.
+- **Solution.** It builds from 0.1 towards a cap over 150 seconds at short range by day, longer with range, at
+  night (twice as long, 1.2 times with a gunnery radar), without a director (2.5 times) and for each other ship
+  firing on the same target. The cap is 0.85 by day, 0.6 at night and 0.75 with radar, a tenth more inside 6,000
+  yards, a quarter less in local control, and less with a short-handed crew. It falls 0.015 a second while firer
+  or target turns faster than 0.3° a second, and each hit a ship takes shakes her own solution by 0.08.
+- **Salvoes** are fired by each turret that bears, at 40% of the gun's nominal rate, and land after the range
+  table's time of flight. Each shell is drawn against the target's danger space: an aim error for the salvo
+  (1.5% of the range with a perfect solution to 7.5% with none, in range; a fifth of that across the line) and
+  each shell's own dispersion (0.6% and 0.2%). Of the shells that would hit on that geometry, 30% do by day and 25%
+  at night: the figure set against the hit rates recorded in action.
+- **A hit** falls on the belt, deck, a turret, the upperworks or under water by the angle of fall and where
+  along the hull it lands, and is checked against that armour with the range table's penetration at the striking
+  angle (`applyShellHit` in `damage.ts`).
+- **Ammunition** is counted by turret, from the class's rounds a gun.
+- **Judgement, not record:** every figure above except the range tables. Secondary batteries, star shell,
+  searchlights and shore bombardment are not built.

@@ -1,6 +1,7 @@
 import { type GeoPermissibleObjects, type GeoProjection, geoArea, geoDistance, geoPath } from 'd3-geo'
-import type { Side, TaskForce } from '../../sim/unit/taskForce.ts'
-import type { BaseView, ContactView } from '../../sim/view.ts'
+import type { Side } from '../../sim/unit/taskForce.ts'
+import type { BaseView, BattleView, ContactView, TaskForceView } from '../../sim/view.ts'
+import { BATTLE_SCALE, drawBattle } from './battle.ts'
 import { CHART_EAST, CHART_NORTH, CHART_SOUTH, CHART_WEST, chartLon, fromChartLon } from '../../sim/world/extent.ts'
 import { type Position, destination } from '../../sim/world/geometry.ts'
 import type { Land, LandPiece } from './land.ts'
@@ -9,7 +10,11 @@ import { type ChartView, globeRadius, placement, project, screenProjection, unit
 export interface ChartScene {
   view: ChartView
   land: Land
-  taskForces: readonly TaskForce[]
+  taskForces: readonly TaskForceView[]
+  battle: BattleView
+  selectedShipId: string | undefined
+  /** How dark it is where the chart is looking, 0 by day to 1 at night; 0 when zoomed out. */
+  night: number
   bases: readonly BaseView[]
   contacts: readonly ContactView[]
   /** The war's time, for a contact's age. */
@@ -150,7 +155,7 @@ function drawText(context: CanvasRenderingContext2D, text: string, x: number, y:
 
 /** The spacing of the latitude and longitude grid, in degrees, that keeps lines a readable distance apart. */
 function gridStep(scale: number): number {
-  for (const step of [1 / 6, 0.5, 1, 2, 5, 10]) if (step * scale >= 70) return step
+  for (const step of [1 / 600, 1 / 120, 1 / 60, 1 / 6, 0.5, 1, 2, 5, 10]) if (step * scale >= 70) return step
   return 20
 }
 
@@ -249,7 +254,7 @@ function drawNamedParallels(context: CanvasRenderingContext2D, { view }: ChartSc
   }
 }
 
-function drawRoute(context: CanvasRenderingContext2D, { view }: ChartScene, taskForce: TaskForce, path: (object: GeoPermissibleObjects) => void): void {
+function drawRoute(context: CanvasRenderingContext2D, { view }: ChartScene, taskForce: TaskForceView, path: (object: GeoPermissibleObjects) => void): void {
   if (taskForce.route.length === 0) return
   const lonLat = (position: Position): [number, number] => [chartLon(position.lon), position.lat]
   context.strokeStyle = COLOURS.route
@@ -318,11 +323,16 @@ function drawBase(context: CanvasRenderingContext2D, { view, side, selectedBaseI
 }
 
 /** A task force: a diamond with a line ahead of it on its heading, and its name. */
-function drawTaskForce(context: CanvasRenderingContext2D, { view, selectedId }: ChartScene, taskForce: TaskForce): void {
+function drawTaskForce(context: CanvasRenderingContext2D, { view, selectedId }: ChartScene, taskForce: TaskForceView): void {
   const at = project(view, taskForce.position)
   if (!at) return
   const { x, y } = at
   const selected = taskForce.id === selectedId
+  // Close in, a task force in action is its ships, drawn one by one; only its name is written here.
+  if (taskForce.engaged && view.camera.scale >= BATTLE_SCALE) {
+    names.push({ text: taskForce.name, x: x + 14, y: y - 12, font: '600 12px system-ui, sans-serif', rank: selected ? 0 : 1, ...(selected && { colour: COLOURS.selected }) })
+    return
+  }
   const radius = 7
   context.lineWidth = 2
   context.strokeStyle = selected ? COLOURS.selected : COLOURS.own
@@ -436,6 +446,11 @@ export function drawChart(context: CanvasRenderingContext2D, scene: ChartScene, 
   context.fill()
 
   drawLand(context, scene, pixelRatio)
+  if (scene.night > 0) {
+    // The dark palette of a night action.
+    context.fillStyle = `rgba(4, 10, 24, ${0.62 * scene.night})`
+    context.fillRect(0, 0, size.width, size.height)
+  }
   drawGrid(context, scene, path)
   drawNamedParallels(context, scene, path)
   const selected = scene.taskForces.find(taskForce => taskForce.id === scene.selectedId)
@@ -443,5 +458,6 @@ export function drawChart(context: CanvasRenderingContext2D, scene: ChartScene, 
   for (const base of scene.bases) drawBase(context, scene, base)
   for (const contact of scene.contacts) drawContact(context, scene, contact)
   for (const taskForce of scene.taskForces) drawTaskForce(context, scene, taskForce)
+  if (view.camera.scale >= BATTLE_SCALE) drawBattle(context, view, scene, names)
   drawNames(context)
 }
