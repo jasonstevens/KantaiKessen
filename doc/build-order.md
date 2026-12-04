@@ -46,6 +46,42 @@ Each step ends in something that runs. Steps 3b and 5 to 8 can go to parallel se
   and Japan loses a third of the carriers it did (`doc/verification.md`, "Headless wars as run"). Wanted: the
   Japanese staff choosing an objective the Americans must defend, sending its carriers and a landing against
   it, and the Allied staff deciding whether to meet it.
+- **Ships drawn from their real overheads** (the user's call, 5 December 2026: "we need a roadmap of how to
+  get accurate / better ship graphics based on their real overheads"). Today a ship is drawn from her class's
+  figures: hull to length and beam, turrets at their recorded stations, a flight deck to its recorded size,
+  and a bridge and deckhouse placed by rule; no funnels, island, masts, boats or true hull form
+  (`doc/interface.md`, "Ships from overhead"). The steps below are the builder's proposal, to be changed as
+  the user says:
+  1. **Sources, and the right to use them.** Find a plan (overhead) view for each of the 267 classes and
+     settle what may be traced and committed. Thought to serve, from memory and to be checked first: the US
+     Navy's wartime recognition manuals (ONI 41-42 for Japan, ONI 222 for the United States, ONI 201 for
+     Britain, ONI 208-J and 223-M for merchant ships), which give a plan view for most classes and as US
+     government works should be public domain; the US Navy's Booklets of General Plans for its own ships; and
+     for what those miss, photographs taken from the air. A class with no usable source is listed, not guessed.
+     This weighs against the plan's "chart art all original, outlines generated from class data"
+     (`doc/art.md`): tracing a public-domain plan keeps the art ours, copying a modern author's drawing would
+     not.
+  2. **The record.** An overhead per class and state (as built, and after each refit that changed her look),
+     one file each in `src/data/overheads/`, sourced like the rest of the data: the hull's outline as points
+     along her length, and each thing on deck with its true place, size and shape (funnels, bridge and
+     deckhouses, a carrier's island and its side, masts, turrets and their barbettes, secondary and
+     anti-aircraft mounts, torpedo tubes, catapults, cranes, boats, lifts), and which parts of the deck are
+     planked, steel or linoleum. A check that every part lies within the hull and every recorded turret has
+     its place.
+  3. **A tracing tool.** A page or script that shows the source plan under the outline being drawn, so a
+     session traces a class and writes its file, and anyone can see the two laid over each other afterwards.
+  4. **The drawing.** `src/ui/chart/battle.ts` draws from the overhead where a class has one, and as now where
+     it has none yet, with detail coming in by size on the screen as it does today. Paint by part
+     (`src/ui/chart/paint.ts`): deck by its material, flight deck markings, funnel caps.
+  5. **The classes, in this order:** carriers, battleships and battlecruisers; cruisers; destroyers;
+     submarines and escorts; auxiliaries and merchant types; then the small craft of the flotillas. The first
+     two groups are about 75 classes.
+  6. **Aircraft.** Each type's own plan shape on a flight deck and in the air, from the same manuals.
+  7. **A gallery.** One page of every class drawn at one scale, for checking them by eye against their
+     sources.
+  Open for the user: whether a ship should be the traced outline (sharp at every zoom, in the game's own
+  paint) or the scanned plan itself as a picture (the real drawing, but grey, blurred close in, and of uneven
+  quality); the builder would trace.
 - **Real weather.** Replace the generated weather with the war's own, in the layers `doc/simulation/weather.md`
   sets out: the ERA5 reanalysis for 1941 to 1945 cut to the chart, the typhoon tracks of IBTrACS over it, and
   conditions recorded in action reports over those. The user has a Copernicus licence for ERA5; the download needs
