@@ -430,27 +430,46 @@ function rescue(state: SimState, world: World, side: Side): void {
   }
 }
 
-/** Troopships for the bases whose troops have none to sail in, from the nearest base that has some to spare. */
+/**
+ * Troopships for the bases a landing would be staged from that have men to spare and none to carry them: those
+ * near what the side means to take, the longest due first, from the nearest base with ships that is not one of them.
+ */
 function ferryLift(state: SimState, world: World, side: Side): void {
   const data = world.data
-  const liftAt = (base: BaseState): number => Object.entries(base.shipping).reduce((sum, [classId, count]) => sum + count * carries(data.classes[classId] as NonNullable<ReturnType<typeof classOf>>).troops, 0)
-  const bound = new Set(state.taskForces.flatMap(taskForce => (taskForce.side === side && taskForce.mission?.kind === 'retire' && taskForce.cargo === undefined && taskForce.name.startsWith('Transports for') ? [taskForce.mission.base] : [])))
+  const troopships = (base: BaseState): { classId: string; count: number; troops: number }[] =>
+    Object.entries(base.shipping)
+      .map(([classId, count]) => ({ classId, count, troops: carries(data.classes[classId] as NonNullable<ReturnType<typeof classOf>>).troops }))
+      .filter(each => each.troops > 0 && each.count > 0)
+      .sort((a, b) => b.troops - a.troops)
+  const liftAt = (base: BaseState): number => troopships(base).reduce((sum, each) => sum + each.count * each.troops, 0)
+  const spareAt = (base: BaseState): number => {
+    const men = menOf(base.garrison)
+    return men - (data.bases[base.id]?.port === 'anchorage' ? 0 : Math.min(KEEP_MEN, men * KEEP_SHARE))
+  }
+  const bound = new Set(state.taskForces.flatMap(taskForce => (taskForce.side === side && taskForce.mission?.kind === 'retire' && taskForce.name.startsWith('Transports for') ? [taskForce.mission.base] : [])))
+  // The staging bases, and which of them are short of ships.
+  const staging = new Set<BaseState>()
+  const short: BaseState[] = []
+  for (const { base: target } of aims(state, world, side)) {
+    const at = data.bases[target.id]?.position
+    if (!at) continue
+    for (const { base, nmi } of basesNear(state, world, side, at)) {
+      if (nmi > TOGETHER_REACH_NMI) break
+      const spare = spareAt(base)
+      if (spare < FERRY_FOR_MEN || staging.has(base)) continue
+      staging.add(base)
+      if (liftAt(base) < spare && !bound.has(base.id)) short.push(base)
+    }
+  }
   let sent = 0
-  for (const base of state.bases) {
+  for (const base of short) {
     if (sent >= FERRIES_A_DAY) break
     const record = data.bases[base.id]
-    if (base.side !== side || !record || base.ashore || bound.has(base.id)) continue
-    const men = menOf(base.garrison)
-    const spare = men - (record.port === 'anchorage' ? 0 : Math.min(KEEP_MEN, men * KEEP_SHARE))
-    if (spare < FERRY_FOR_MEN || liftAt(base) >= spare) continue
-    for (const { base: from, nmi } of basesNear(state, world, side, record.position)) {
-      if (nmi > STAGING_REACH_NMI) break
-      if (from === base) continue
-      // What the base it comes from has beyond what its own troops want.
-      const beyond = liftAt(from) - menOf(from.garrison)
-      const best = Object.entries(from.shipping).map(([classId, count]) => ({ classId, count, troops: carries(data.classes[classId] as NonNullable<ReturnType<typeof classOf>>).troops })).filter(each => each.troops > 0 && each.count > 0).sort((a, b) => b.troops - a.troops)[0]
-      if (!best || beyond < best.troops) continue
-      const ships = Math.max(1, Math.min(best.count, Math.floor(beyond / best.troops), Math.ceil(Math.min(spare, 15_000) / best.troops)))
+    if (!record) continue
+    for (const { base: from } of basesNear(state, world, side, record.position)) {
+      const best = staging.has(from) ? undefined : troopships(from)[0]
+      if (!best) continue
+      const ships = Math.max(1, Math.min(best.count, Math.ceil(Math.min(spareAt(base) - liftAt(base), 15_000) / best.troops)))
       const force = formTaskForce(state, world, side, from.id, [], `Transports for ${nameOf(world, base.id)}`, { merchants: { [best.classId]: ships } })
       if (typeof force === 'string') continue
       force.mission = { kind: 'retire', base: base.id }

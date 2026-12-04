@@ -61,7 +61,9 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
 - **Each day** (`dayOfTheatre`), in this order:
   - A force lying stopped at sea with nothing to do is brought into the nearest port (for the player's side, only one they
     have handed over).
-  - Troopships are sent to bases whose troops have none to sail in, two forces a day.
+  - Troopships are sent to the bases a landing would be staged from (those within 1,500 nautical miles of an
+    aim that have men to spare) and too few ships to carry them, from the nearest base with ships that is not
+    one of them; two forces a day.
   - A base with the enemy ashore is sent men from the nearest base that can spare them ("relief force").
   - Landings are launched on what is due: no more than eight on at once and three begun in a day. The staging
     base is the nearest with the troops and the lift; it sends two and a half times the estimate (at those
