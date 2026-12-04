@@ -18,7 +18,7 @@
     <main>
       <h1>Chart study: land and sea</h1>
       <p>
-        Six ways of drawing the chart's land and sea, each over the Western Pacific and over the Solomons close in.
+        Six ways of drawing, and a blend of two of them, the chart's land and sea, each over the Western Pacific and over the Solomons close in.
         Depths and heights are NOAA's ETOPO1 (public domain); the coast here is that grid's own zero line, where the
         game would keep its Natural Earth coastline. The markers and names are samples in the game's colours, to judge
         how well they read over each. Nothing here is in the game.
@@ -82,6 +82,8 @@
           paint: (h, light) => (h >= 0 ? shadeBy(LAND_NATURAL(h), light, 0.55) : shadeBy(DEPTH_BLUE(h), light, 0.22)) },
         { id: 'muted', name: '3. Muted relief', note: 'The same modelling held back: fewer colours, lower contrast, so forces and names stay the loudest things on the chart.',
           paint: (h, light) => (h >= 0 ? shadeBy(LAND_MUTED(h), light, 0.38) : shadeBy(DEPTH_MUTED(h), light, 0.12)) },
+        { id: 'blend', name: '2 for land, 3 for sea', note: 'The user\'s pick, 5 December 2026: the land of 2, tinted by height and fully modelled, over the quieter sea of 3.',
+          paint: (h, light) => (h >= 0 ? shadeBy(LAND_NATURAL(h), light, 0.55) : shadeBy(DEPTH_MUTED(h), light, 0.12)) },
         { id: 'period', name: '4. Period chart', note: 'In the manner of a wartime navigation chart: paper sea, the shallows tinted, depth contours at 200, 1,000, 2,000, 4,000 and 6,000 metres, buff land with its hills in brown shading and an inked coast.',
           paint: (h, light, edge, coast) => {
             if (coast) return hex('#5b4a33')
