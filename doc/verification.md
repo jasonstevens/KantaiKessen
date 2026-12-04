@@ -89,7 +89,43 @@ ships and air groups from after 8 June 1942.
 
 ## Headless wars as run
 
-`node scripts/headless.ts [days] [scenario]` (`--engaged` prints the forces in action after any day spent mostly
-fighting, to find a fight that never ends). With no theatre AI yet the forces only shuttle between bases, meeting
-by chance. With submarines, convoys and the air war in it, 45 days from 8 December 1941 run in about 27
-seconds. That is measured for interest, and held to no target.
+`node scripts/headless.ts [days] [scenario]` plays the war with nobody playing, each side's staff against the
+other's (`doc/ai.md`), and prints each 30 days the bases that changed hands and the ships lost, beside what history
+has for the same days (from the dates in `bases/` and the fates in `ships/`). `--log` prints each force the staff
+sends and each base as it falls; `--engaged` prints the forces in action after any day spent mostly fighting, to
+find a fight that never ends. How long a run takes is printed for interest, and held to no target.
+
+From 8 December 1941, seed 1, 600 days, as step 9 was finished:
+
+| 30 days from | Bases taken | In history | The same ones |
+| --- | --- | --- | --- |
+| 8 December 1941 | 20 | 18 | 17 |
+| 7 January 1942 | 15 | 15 | 11 |
+| 6 February 1942 | 12 | 12 | 7 |
+| 8 March 1942 | 22 | 19 | 13 |
+| 7 April 1942 | 9 | 16 | 7 |
+| 7 May 1942 | 7 | 3 | 2 |
+| 6 June 1942 | 1 | 5 | 0 |
+| 6 July 1942 | 1 | 2 | 1 |
+| 5 August 1942 | 6 | 4 | 4 |
+| 4 September 1942 | 3 | 3 | 2 |
+| 3 November 1942 | 2 | 2 | 2 |
+| 3 December 1942 | 5 | 4 | 4 |
+
+- Japan's opening follows history: Wake, Guam, Hong Kong, Manila, Singapore, Batavia and Corregidor all fall, most
+  in their months. Rangoon and Surabaya do not fall in the 600 days (history: March 1942). Nothing history did
+  not see fall is taken: not Port Moresby, not Midway.
+- The Allies come back as history did: Guadalcanal and Tulagi in the 30 days from 5 August 1942 (history: the
+  7th), Buna in December, Attu and Munda in July 1943. Japan retakes Tulagi and Buna once each and loses them
+  again.
+- At sea the opening is rougher than history and the rest far quieter. Prince of Wales is lost in the first
+  month, Repulse in March; Pensacola, Exeter, Houston, Java and Boise go, and Japan loses Mogami, Mikuma, Naka and
+  Sendai. No carrier is lost by either side in 600 days: the staff goes after a sighted force only from a base
+  within 600 nautical miles, and never seeks a carrier battle. History's Coral Sea, Midway and the Solomons
+  actions have no counterpart.
+- The run took 2,180 seconds, and 20 million of the war's 52 million seconds were spent with some force in
+  action: forces lying off a base the enemy also lies off stay "in action" for days without firing. That is
+  measured, not a target (`CLAUDE.md`), but the long actions are a fault in how an engagement ends.
+
+Wanted from here, for step 10's tuning: fleet actions after the first months, an end to actions in which nobody
+fires, the staff's escorts for its own landings (the Singapore convoys sailed with none), and Rangoon.
