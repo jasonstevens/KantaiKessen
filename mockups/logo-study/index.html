@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Logo study: Kantai Kessen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Big+Shoulders+Display:wght@600;800&family=Saira+Extra+Condensed:wght@500;700&family=Shippori+Mincho+B1:wght@800&family=Yuji+Boku&family=Yuji+Mai&family=Yuji+Syuku&display=swap" />
+    <style>
+      body { margin: 0; background: #0b1118; color: #d5dde3; font: 15px/1.5 system-ui, sans-serif; }
+      main { max-width: 1150px; margin: 0 auto; padding: 24px; }
+      h1 { font-size: 24px; margin: 0 0 4px; }
+      h2 { font-size: 18px; margin: 44px 0 2px; }
+      p { margin: 4px 0 12px; max-width: 900px; color: #a9b6c0; }
+      .panel { position: relative; display: grid; place-items: center; height: 340px; border-radius: 6px; overflow: hidden; background: radial-gradient(120% 140% at 50% 0%, #1b3a52 0%, #10202e 55%, #0b1118 100%); }
+      .panel.paper { background: #e9e0c9; }
+      .bar { display: flex; align-items: center; gap: 12px; height: 44px; margin-top: 8px; padding: 0 14px; border-radius: 6px; background: #10161c; border: 1px solid #22303c; overflow: hidden; }
+      .bar span.rest { margin-left: auto; color: #6f7f8c; font-size: 13px; }
+      .brush { font-family: 'Yuji Syuku', serif; }
+      .mai { font-family: 'Yuji Mai', serif; }
+      .boku { font-family: 'Yuji Boku', serif; }
+      .mincho { font-family: 'Shippori Mincho B1', serif; font-weight: 800; }
+      .barlow { font-family: 'Barlow Condensed', sans-serif; font-weight: 600; text-transform: uppercase; }
+      .saira { font-family: 'Saira Extra Condensed', sans-serif; font-weight: 700; text-transform: uppercase; }
+      .shoulders { font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; text-transform: uppercase; }
+      .red { color: #c8392b; }
+
+      /* A: brush behind, modern over */
+      .a .behind { position: absolute; font-size: 250px; line-height: 1; letter-spacing: -0.02em; color: #c8392b; opacity: 0.55; white-space: nowrap; }
+      .a .over { position: relative; font-size: 76px; letter-spacing: 0.34em; margin-right: -0.34em; color: #f4f1e8; text-shadow: 0 2px 18px rgba(4, 10, 18, 0.85); }
+      .a .over small { display: block; height: 2px; margin: 4px 0.34em 0 0; background: #f4f1e8; }
+      .a-bar { position: relative; display: inline-grid; place-items: center; }
+      .a-bar .behind { position: absolute; font-size: 34px; color: #c8392b; opacity: 0.7; white-space: nowrap; }
+      .a-bar .over { position: relative; font-size: 19px; letter-spacing: 0.3em; color: #f4f1e8; }
+
+      /* B: column of brush, wordmark beside */
+      .b { display: flex; align-items: center; gap: 34px; }
+      .b .column { writing-mode: vertical-rl; font-size: 62px; line-height: 1; color: #f4f1e8; letter-spacing: 0.04em; }
+      .b .rule { width: 3px; height: 270px; background: #c8392b; }
+      .b .words { font-size: 104px; line-height: 0.88; letter-spacing: 0.02em; color: #f4f1e8; }
+      .b .words em { display: block; font-style: normal; font-size: 21px; letter-spacing: 0.42em; margin-top: 14px; color: #8fa4b5; font-family: 'Barlow Condensed', sans-serif; font-weight: 500; }
+
+      /* C: seal */
+      .seal { display: grid; grid-template-columns: 1fr 1fr; direction: rtl; place-items: center; background: #c8392b; color: #f6efe2; border-radius: 9%; line-height: 1; }
+      .c { display: flex; align-items: center; gap: 30px; }
+      .c .seal { width: 190px; height: 190px; font-size: 84px; padding: 8px; box-sizing: border-box; }
+      .c .words { font-size: 70px; letter-spacing: 0.2em; line-height: 1.02; color: #f4f1e8; }
+      .seal.small { width: 30px; height: 30px; font-size: 13px; padding: 1px; box-sizing: border-box; }
+
+      /* D: one great stroke */
+      .d .behind { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -52%); font-size: 420px; line-height: 1; color: #c8392b; opacity: 0.6; }
+      .d .over { position: relative; text-align: center; color: #f4f1e8; text-shadow: 0 2px 18px rgba(4, 10, 18, 0.85); }
+      .d .over b { display: block; font-size: 92px; letter-spacing: 0.12em; margin-right: -0.12em; line-height: 0.95; }
+      .d .over i { display: block; font-style: normal; font-size: 30px; letter-spacing: 0.9em; margin-right: -0.9em; margin-top: 10px; color: #e6dcc6; }
+
+      /* E: on the chart */
+      .e svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .e .over { position: relative; text-align: center; }
+      .e .over b { display: block; font-size: 84px; letter-spacing: 0.26em; margin-right: -0.26em; color: #f4f1e8; }
+      .e .over i { display: block; font-style: normal; font-size: 34px; letter-spacing: 0.5em; margin-right: -0.5em; color: #e0503c; }
+
+      /* F: ink on paper */
+      .f .behind { position: absolute; font-size: 240px; line-height: 1; color: #1a1d22; white-space: nowrap; }
+      .f .over { position: relative; background: #c8392b; color: #f6efe2; font-size: 44px; letter-spacing: 0.4em; padding: 4px 6px 4px 24px; transform: rotate(-3deg); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Logo study: Kantai Kessen</h1>
+      <p>
+        Six directions, each at title size and as it would sit in the game's top bar. 艦隊決戦 (kantai kessen, “decisive
+        fleet battle”) is set in brush-written faces under an open licence (the Yuji family, SIL Open Font Licence);
+        the Latin is in condensed modern faces under the same licence. None uses a flag or ensign of either side.
+        Nothing here is in the game.
+      </p>
+
+      <h2>A. Brush behind, modern over</h2>
+      <p>The idea as you put it: the four characters large in vermilion brush, the name across them in a widely spaced modern face with a rule under it.</p>
+      <div class="panel a"><span class="behind brush">艦隊決戦</span><span class="over barlow">Kantai Kessen<small></small></span></div>
+      <div class="bar"><span class="a-bar"><span class="behind brush">艦隊決戦</span><span class="over barlow">Kantai Kessen</span></span><span class="rest">8 December 1941, 09:30 · Paused</span></div>
+
+      <h2>B. Column and wordmark</h2>
+      <p>The characters written down a column, as on a scroll or a ship's nameboard, a red rule, and the name stacked heavy beside it. Nothing overlaps, so it stays clear at any size.</p>
+      <div class="panel"><div class="b"><span class="column mai">艦隊決戦</span><span class="rule"></span><span class="words shoulders">Kantai<br />Kessen<em>The Pacific war at sea, 1941–1945</em></span></div></div>
+      <div class="bar"><span class="mai" style="font-size: 20px; color: #f4f1e8">艦隊決戦</span><span style="width: 2px; height: 22px; background: #c8392b"></span><span class="shoulders" style="font-size: 22px; letter-spacing: 0.04em; color: #f4f1e8">Kantai Kessen</span><span class="rest">8 December 1941, 09:30 · Paused</span></div>
+
+      <h2>C. Seal</h2>
+      <p>The characters as a vermilion seal, the stamp an artist or an office puts on a document, read top to bottom and right to left. The seal alone is the app icon.</p>
+      <div class="panel"><div class="c"><span class="seal mincho"><span>艦</span><span>決</span><span>隊</span><span>戦</span></span><span class="words saira">Kantai<br />Kessen</span></div></div>
+      <div class="bar"><span class="seal small mincho"><span>艦</span><span>決</span><span>隊</span><span>戦</span></span><span class="saira" style="font-size: 21px; letter-spacing: 0.18em; color: #f4f1e8">Kantai Kessen</span><span class="rest">8 December 1941, 09:30 · Paused</span></div>
+
+      <h2>D. One character</h2>
+      <p>A single great brush character behind, 決 (“decide”), with the name and the full four characters over it. Bolder and simpler than A; the one character can stand alone as the icon.</p>
+      <div class="panel d"><span class="behind boku">決</span><span class="over"><b class="shoulders">Kantai Kessen</b><i class="brush">艦隊決戦</i></span></div>
+      <div class="bar"><span class="boku red" style="font-size: 30px; line-height: 1">決</span><span class="shoulders" style="font-size: 22px; letter-spacing: 0.1em; color: #f4f1e8">Kantai Kessen</span><span class="rest">8 December 1941, 09:30 · Paused</span></div>
+
+      <h2>E. On the chart</h2>
+      <p>The modern half leads: range rings and a bearing line from the game's own chart, the name across them, the characters small in red beneath. The least traditional of the six.</p>
+      <div class="panel e">
+        <svg viewBox="0 0 1100 340" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#8fc1e6" stroke-opacity="0.28">
+          <circle cx="550" cy="170" r="70" /><circle cx="550" cy="170" r="150" /><circle cx="550" cy="170" r="240" /><circle cx="550" cy="170" r="340" />
+          <path d="M0 170H1100M550 0V340" stroke-dasharray="3 7" />
+          <path d="M550 170L905 20" stroke="#e0503c" stroke-opacity="0.8" stroke-width="2" />
+          <path d="M905 20l-9 14 15-3z" fill="#e0503c" stroke="none" />
+        </svg>
+        <span class="over"><b class="barlow">Kantai Kessen</b><i class="brush">艦隊決戦</i></span>
+      </div>
+      <div class="bar"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#8fc1e6"><circle cx="13" cy="13" r="5" /><circle cx="13" cy="13" r="11" /><path d="M13 13L23 5" stroke="#e0503c" stroke-width="2" /></svg><span class="barlow" style="font-size: 19px; letter-spacing: 0.24em; color: #f4f1e8">Kantai Kessen</span><span class="brush red" style="font-size: 15px">艦隊決戦</span><span class="rest">8 December 1941, 09:30 · Paused</span></div>
+
+      <h2>F. Ink on paper</h2>
+      <p>The same idea as A turned over: black ink on paper, with the name on a red slip laid across it like a label on a file. For the setup screen more than the top bar, which is dark.</p>
+      <div class="panel paper f"><span class="behind mai">艦隊決戦</span><span class="over barlow">Kantai Kessen</span></div>
+    </main>
+  </body>
+</html>
