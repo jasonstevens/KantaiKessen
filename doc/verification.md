@@ -118,10 +118,26 @@ From 8 December 1941, seed 1, 600 days, with the score, escort groups and fighte
 - Prince of Wales and Repulse are sunk on 10 December 1941 (history: the same day), off southern Indochina
   where they went after a contact, not off Kuantan. On seeds 2 and 3 Prince of Wales goes the same day and
   Repulse that day or the next.
-- **Carriers: the Allies lose five and Japan none.** Lexington (January 1942), Indomitable (February),
-  Enterprise (March), Illustrious (May) and Saratoga (February 1943). History to the same date: Lexington,
-  Yorktown, Wasp and Hornet; Shoho, Akagi, Kaga, Soryu, Hiryu and Ryujo. This is a defect
-  (`doc/build-order.md`, "Defects"); the run before this one had Japan losing two.
+- **Carriers: the Allies lost five and Japan none** in that run: Lexington (January 1942), Indomitable
+  (February), Enterprise (March), Illustrious (May) and Saratoga (February 1943). History to the same date:
+  Lexington, Yorktown, Wasp and Hornet; Shoho, Akagi, Kaga, Soryu, Hiryu and Ryujo.
+  - **What it was (found 5 December 2026):** not the air fighting. In 150 days the carriers of the two sides
+    barely met: Japan's were bombed four times and the Allies' five. The Allied carriers were lost to other
+    things: stationed forward in a harbour that fell, and scuttled in it (Lexington at Kavieng); sunk two in
+    an afternoon by the submarines off a port, each boat attacking again every hour (Lexington and Enterprise
+    off Darwin); and sent after sightings and landings a week's steaming away, deep in Japan's waters.
+  - **Put right** (`doc/ai.md`, "Carrier battles"; `doc/simulation/submarines.md`): carriers leave a port
+    being landed on; forward ports are 800 miles clear of his airfields; sightings and landings are met from
+    no more than two or three days off; a submarine gets one approach at a fast force and must pass its
+    screen; carrier forces search again after noon and close on a base that is being bombed; and Japan mounts
+    an operation to draw the carriers out, which the Allies may have warning of.
+  - **As run after it** (seed 1, 300 days, 5 December 2026): no carrier of either side is lost before the
+    summer. Japan goes against Johnston Island on 19 July 1942 with Akagi, Kaga, Soryu and Hiryu; the Allies
+    have warning, and Enterprise, Lexington and Saratoga meet it; all four Japanese carriers are sunk on 1 to
+    3 August for no Allied carrier, and the island falls to the landing all the same. History's Midway cost
+    Japan the same four and the Americans Yorktown. One seed only: an earlier run of the same day, before the
+    afternoon search, had Enterprise and Hornet sunk there without sighting the enemy. The table above is of
+    the run before these changes and has not been redone.
 - Japan loses 58 merchant ships and transports in the first 90 days (62 before escort groups and fighter
   cover; about 90 before transports left the beach when unloaded) and 94 in 600. Of its 103 landing forces
   in the first 120 days, 33 never had a warship with them, against 88 before.

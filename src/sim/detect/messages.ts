@@ -33,6 +33,7 @@ export const MESSAGE_KINDS = [
   'shipHit',
   'shipSunk',
   'shipWithdrawn',
+  'signalsIntelligence',
   'staffOrder',
   'storesLow',
   'strikeAttacked',

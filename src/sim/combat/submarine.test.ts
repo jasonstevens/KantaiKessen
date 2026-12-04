@@ -98,6 +98,7 @@ describe('a submarine force', () => {
     let hit = false
     for (let tries = 0; tries < 60 && !hit; tries++) {
       delete boats.attackedAt
+      delete boats.passedBy
       delete boat.tubes
       delete boat.reloads
       hourOfSubmarines(state, world)
@@ -120,6 +121,7 @@ describe('a submarine force', () => {
     until(state, false)
     for (let tries = 0; tries < 400 && !boat.sunk; tries++) {
       delete boats.attackedAt
+      delete boats.passedBy
       delete boat.tubes
       delete boat.reloads
       hourOfSubmarines(state, world)
@@ -128,6 +130,33 @@ describe('a submarine force', () => {
     expect(state.messages.some(message => message.kind === 'submarineLost' && message.side === 'japan' && message.shipId === boat.id)).toBe(true)
     expect(state.messages.some(message => message.kind === 'shipSunk' && message.shipId === boat.id)).toBe(false)
     expect(state.messages.some(message => message.kind === 'enemyShipSunk' && message.side === 'allies')).toBe(true)
+  })
+
+  it('gets one approach at a force under way: one she fails to get in on has gone by, and its screen is hard to get past', () => {
+    const state = war()
+    const boats = force(state, 'japan', 'kwajalein', lying(state, 'kwajalein', 'submarine', 1))
+    const fast = force(state, 'allies', 'pearl-harbor', lying(state, 'pearl-harbor', 'destroyer', 6), { lat: SEA.lat, lon: SEA.lon + 0.03 })
+    fast.speedKnots = 22
+    until(state, false)
+    const boat = state.ships.find(ship => ship.id === boats.shipIds[0])!
+    let attacks = 0
+    for (let tries = 0; tries < 200 && !boat.sunk; tries++) {
+      delete boats.attackedAt
+      delete boats.passedBy
+      delete boat.tubes
+      delete boat.reloads
+      const before = state.messages.length
+      hourOfSubmarines(state, world)
+      if (state.messages.length > before) attacks++
+      else expect(boats.passedBy).toEqual({ taskForceId: fast.id, time: state.time })
+    }
+    // By day against 22 knots and six destroyers she gets in a few times in a hundred.
+    expect(attacks).toBeLessThan(20)
+    delete boats.attackedAt
+    boats.passedBy = { taskForceId: fast.id, time: state.time }
+    const before = state.messages.length
+    for (let hour = 0; hour < 5; hour++) hourOfSubmarines(state, world)
+    expect(state.messages.length).toBe(before)
   })
 })
 

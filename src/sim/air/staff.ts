@@ -302,8 +302,11 @@ function runHome(state: SimState, world: World, home: Home, info: HomeInfo, squa
 
 /** The morning search of a task force or a base: its scouts fan out all round, each ship's over its own part of the circle. */
 function morningSearch(state: SimState, world: World, key: string, homes: { home: Home; info: HomeInfo; squadrons: Squadron[] }[], at: Position, enemy: Position[]): void {
-  const day = localDay(state.time, at.lon)
-  if (state.airDays[key] === day || lightAt(state.time, at).level !== 'day' || sunAltitude(state.time + 6 * 3600, at) <= 0) return
+  // A force at sea searches again after noon, as carriers did: one that came up during the forenoon has not yet looked round it.
+  const local = (state.time + (at.lon / 15) * 3600) / 86400
+  const afternoon = local - Math.floor(local) >= 0.5 && !homes.some(each => each.info.kind === 'base')
+  const day = localDay(state.time, at.lon) + (afternoon ? 0.5 : 0)
+  if (state.airDays[key] === day || lightAt(state.time, at).level !== 'day' || sunAltitude(state.time + (afternoon ? 4 : 6) * 3600, at) <= 0) return
   if (!enemy.some(position => Math.abs(position.lat - at.lat) < 25 && distanceNmi(position, at) < SEARCH_FRONT_NMI)) return
   // Flying boats and floatplanes first; a carrier's own scouts only where there are too few of those.
   const scouts: { home: Home; ready: Ready; count: number }[] = []

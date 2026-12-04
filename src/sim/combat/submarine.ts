@@ -28,6 +28,15 @@ const DIVE_NEAR_FORCE_NMI = 20
 const CHARGE_HOURS = 6
 /** After an attack she is held down and left astern for this long. */
 const AFTER_ATTACK_SECONDS = 6 * 3600
+/**
+ * A boat has no chance of getting in on a force making this many knots: submerged by day, and on the surface by
+ * night. Each destroyer or escort screening the force cuts her chance as one more to get past.
+ */
+const SUBMERGED_CHASE_KNOTS = 24
+const SURFACED_CHASE_KNOTS = 34
+const SCREEN_EACH = 0.2
+/** A force making this speed that she fails to get in on has passed her, and she gets no second approach at it. */
+const PASSES_ABOVE_KNOTS = 10
 /** The staff keeps a boat on her station this long, and brings her home sooner below this share of her fuel. */
 const ON_STATION_SECONDS = 30 * 24 * 3600
 const HOME_BELOW_FUEL = 0.4
@@ -175,9 +184,20 @@ function attack(state: SimState, world: World, boats: TaskForce, boat: ShipState
   if (!shipClass || !torpedo || torpedoesLeft(boat, shipClass) === 0) return
   const roll = (): number => nextRandom(state.random, state.seed, 'submarine')
   // Whether she gets in: the nearer and the slower her target the better, and on the surface at night she can chase.
+  // Submerged by day she makes a few knots and gets in only on a force coming almost over her; and each destroyer
+  // or escort of its screen is one more she must get past.
   const reach = boats.patrol?.onStation ? 10 : 6
-  const approach = Math.min(1, reach / Math.max(1, nmi)) * Math.max(0.1, 1 - target.speedKnots / (night ? 36 : 28))
-  if (roll() > approach) return
+  let screen = 0
+  for (const id of target.shipIds) {
+    const type = classOf(data, id)?.type
+    if (!index.get(id)?.sunk && (type === 'destroyer' || type === 'escort')) screen++
+  }
+  const approach = (Math.min(1, reach / Math.max(1, nmi)) * Math.max(0.05, 1 - target.speedKnots / (night ? SURFACED_CHASE_KNOTS : SUBMERGED_CHASE_KNOTS))) / (1 + SCREEN_EACH * screen)
+  if (roll() > approach) {
+    // A force under way that she could not get in on has gone by: she is left astern of it.
+    if (target.speedKnots >= PASSES_ABOVE_KNOTS) boats.passedBy = { taskForceId: target.id, time: state.time }
+    return
+  }
   const wants = boats.patrol?.targets ?? (boat.side === 'japan' ? 'warships' : 'merchants')
   let best: { ship: ShipState; type: ShipType; worth: number } | undefined
   for (const id of target.shipIds) {
@@ -272,7 +292,8 @@ export function hourOfSubmarines(state: SimState, world: World): void {
     for (const id of [...boats.shipIds]) {
       const boat = index.get(id)
       if (!boat || boat.sunk) continue
-      const target = enemies.filter(other => !engaged.has(other.id) && distanceNmi(other.position, boats.position) <= reachNmi).sort((a, b) => distanceNmi(a.position, boats.position) - distanceNmi(b.position, boats.position))[0]
+      const passed = boats.passedBy && state.time - boats.passedBy.time < AFTER_ATTACK_SECONDS ? boats.passedBy.taskForceId : undefined
+      const target = enemies.filter(other => other.id !== passed && !engaged.has(other.id) && distanceNmi(other.position, boats.position) <= reachNmi).sort((a, b) => distanceNmi(a.position, boats.position) - distanceNmi(b.position, boats.position))[0]
       if (!target || target.shipIds.length === 0) break
       attack(state, world, boats, boat, target, distanceNmi(target.position, boats.position), night)
     }

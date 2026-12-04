@@ -25,9 +25,15 @@ const CARRIER_WEIGHT: Partial<Record<ShipType, number>> = {
   fleetCarrier: 1,
   lightCarrier: 0.5,
 }
-/** Carriers go out after carriers reported no longer ago than this, from no further than this. */
+/**
+ * Carriers go out after carriers reported no longer ago than this, from no further than this: about two and a half
+ * days' steaming, since a sighting is given up after two days unseen. From further off they got there to find
+ * nothing, and lay for days in the enemy's waters.
+ */
 const HUNT_FRESH_SECONDS = 12 * 3600
-const HUNT_FROM_NMI = 2000
+const HUNT_FROM_NMI = 1200
+/** And against a landing from no further than this, which is three days' steaming: a landing lasts longer than a sighting. */
+const CONTEST_FROM_NMI = 1500
 /** A hunt is given up when its carriers have not been seen for this long, and in any case after this long. */
 const HUNT_STALE_SECONDS = 48 * 3600
 const HUNT_SECONDS = 8 * SECONDS_PER_DAY
@@ -41,6 +47,9 @@ const REFUSE_NMI = 400
 /** Carriers striking a landing on one of their side's bases stand this far off it, for this long. */
 const CONTEST_STANDOFF_NMI = 150
 const CONTEST_SECONDS = 6 * SECONDS_PER_DAY
+/** And this far off one that has been bombed from the air in the last so long. */
+const CLOSE_STANDOFF_NMI = 40
+const BOMBED_SECONDS = 36 * 3600
 /** Transports sighted this near a base are taken to be bound for it. */
 const LANDING_NEAR_NMI = 400
 /** The enemy's carriers reported within this far of the base in the last so long are reckoned to be covering the landing. */
@@ -49,6 +58,10 @@ const COVERING_SECONDS = 72 * 3600
 /** They don't stand where an enemy airfield is nearer than this. */
 const CONTEST_CLEAR_NMI = 300
 const LANDING_TRANSPORTS = 3
+/** Carriers leaving a base that is being landed on fall back on a port no nearer it than this. */
+const REFUGE_NMI = 300
+/** Warning of a landing from the enemy's signals is acted on for this long. */
+const WARNING_SECONDS = 20 * SECONDS_PER_DAY
 /** A carrier force with fewer strike aircraft left than this goes home. */
 const FEWEST_STRIKERS = 12
 /** Carriers stand off their quarry at this share of their shortest-legged strike aircraft's radius, within these bounds. */
@@ -58,10 +71,10 @@ const FURTHEST_NMI = 220
 /** No more carriers than this in one force. */
 const CARRIERS_TOGETHER: Record<Side, number> = { allies: 3, japan: 4 }
 /** A port is by the front for what has happened within this distance of it, in the last so many days. */
-const FRONT_NMI = 1250
+const FRONT_NMI = 1600
 const FRONT_SECONDS = 60 * SECONDS_PER_DAY
 /** Carriers are not kept at a port nearer an enemy airfield than this, nor one with less oil than this. */
-const SAFE_NMI = 600
+const SAFE_NMI = 800
 const STATION_OIL_TONS = 10_000
 /** Nor at one this near a base the enemy has lately taken: the front is coming that way. */
 const BEHIND_NMI = 900
@@ -195,12 +208,25 @@ function seek(state: SimState, world: World, side: Side, flies: Set<string>): vo
   }
 }
 
+/** The nearest port of the side's that carriers can fall back on from a place: not an anchorage, not under attack, and out of reach of the enemy's airfields. */
+function refuge(state: SimState, world: World, side: Side, from: Position, fields: Position[]): BaseState | undefined {
+  for (const { base, nmi } of basesNear(state, world, side, from)) {
+    const record = world.data.bases[base.id]
+    if (nmi < REFUGE_NMI || !record || record.port === 'anchorage' || base.ashore) continue
+    if (fields.every(field => distanceNmi(field, record.position) >= SAFE_NMI)) return base
+  }
+  return undefined
+}
+
 /** Sends carriers to strike a landing on one of the side's bases: the enemy ashore there, or his transports sighted near it. */
 function contest(state: SimState, world: World, side: Side, flies: Set<string>): void {
   const data = world.data
   const contested = new Set(state.taskForces.flatMap(taskForce => (taskForce.side === side && taskForce.mission?.kind === 'hunt' && taskForce.mission.base !== undefined ? [taskForce.mission.base] : [])))
   const wanted = new Set<string>()
   for (const base of state.bases) if (base.side === side && base.ashore) wanted.add(base.id)
+  // A landing the codebreakers have given warning of is met before it is sighted.
+  const warned = state.drawOut?.known && state.time - state.drawOut.time <= WARNING_SECONDS ? state.bases.find(base => base.id === state.drawOut?.base) : undefined
+  if (warned?.side === side) wanted.add(warned.id)
   for (const contact of state.contacts) {
     if (contact.side !== side || state.time - contact.lastSeen > HUNT_FRESH_SECONDS || (contact.estimate.types?.transport ?? 0) < LANDING_TRANSPORTS) continue
     const nearest = basesNear(state, world, side, contact.position)[0]
@@ -212,19 +238,32 @@ function contest(state: SimState, world: World, side: Side, flies: Set<string>):
     if (!at || contested.has(id)) continue
     let covering = 0
     for (const contact of state.contacts) if (contact.side === side && state.time - contact.lastSeen <= COVERING_SECONDS && distanceNmi(contact.position, at) <= COVERING_NMI) covering += carriersIn(contact)
-    for (const { base, nmi } of basesNear(state, world, side, at)) {
-      if (nmi > HUNT_FROM_NMI) break
-      if (base.id === id) continue
+    // With warning there is time to bring the carriers from across the ocean, as they were brought back for Midway;
+    // they fall back on the fleet base nearest the place, and every port's carriers come.
+    const early = warned?.id === id
+    const rear = early ? basesNear(state, world, side, at).find(each => each.base.id !== id && data.bases[each.base.id]?.port === 'fleetBase' && !each.base.ashore)?.base.id : undefined
+    // The base's own carriers first: a base with the enemy ashore is not among those near it.
+    const here = state.bases.find(base => base.id === id)
+    const from = [...(here ? [{ base: here, nmi: 0 }] : []), ...basesNear(state, world, side, at).filter(each => each.base.id !== id)]
+    for (const { base, nmi } of from) {
+      if (nmi > (early ? PASSAGE_NMI : CONTEST_FROM_NMI)) break
       const found = carriersAt(state, world, side, base.id, flies)
       if (found.carriers.length === 0) continue
-      // Not against carriers it would not seek battle with.
-      if (weightOf(world, found.carriers.map(ship => ship.id), flies) < covering * SEEK_ODDS) continue
-      const stand = standOff(world, id, base.id, CONTEST_STANDOFF_NMI)
-      if (fields.some(field => distanceNmi(field, stand) < CONTEST_CLEAR_NMI)) continue
-      const force = form(state, world, side, base, found, nmi, `${nameOf(world, id)} carrier force`)
+      // Carriers lying in the base itself put to sea: they fight from its far side, towards the port they will fall back on.
+      const home = base.id === id ? refuge(state, world, side, at, fields)?.id : (rear ?? base.id)
+      if (home === undefined) continue
+      const stand = standOff(world, id, home, CONTEST_STANDOFF_NMI)
+      // Not against carriers it would not seek battle with, nor under his airfields.
+      const fights = weightOf(world, found.carriers.map(ship => ship.id), flies) >= covering * SEEK_ODDS && !fields.some(field => distanceNmi(field, stand) < CONTEST_CLEAR_NMI)
+      if (!fights && base.id !== id) continue
+      const force = form(state, world, side, base, found, Math.max(nmi, distanceNmi(at, data.bases[home]?.position ?? at) / 2), `${nameOf(world, fights ? id : home)} carrier force`)
       if (!force) continue
-      order(state, world, force, { kind: 'hunt', base: id, home: base.id }, `The staff has sent carriers from ${nameOf(world, base.id)} to strike the enemy's landing at ${nameOf(world, id)}.`)
-      if (sail(state, world, force, stand, base.id, 24)) break
+      if (!fights) {
+        order(state, world, force, { kind: 'retire', base: home }, `The staff has sent the carriers at ${nameOf(world, id)} away to ${nameOf(world, home)}: the enemy is landing there.`)
+        continue
+      }
+      order(state, world, force, { kind: 'hunt', base: id, home }, `The staff has sent carriers from ${nameOf(world, base.id)} to strike the enemy's landing at ${nameOf(world, id)}.`)
+      if (sail(state, world, force, stand, home, 24) && !early) break
     }
   }
 }
@@ -281,23 +320,27 @@ function station(state: SimState, world: World, side: Side, flies: Set<string>):
     // Carriers of one navy go together, to a port their navy uses.
     found.carriers = found.carriers.filter(ship => world.data.ships[ship.id]?.navy === navy)
     const open = (other: { navy: Navy | undefined }): boolean => other.navy === undefined || PORTS_OF[navy].includes(other.navy)
-    let best: (typeof fronts)[number] | undefined
-    for (const front of fronts) if (open(front) && (!best || worth(front, port.at) > worth(best, port.at))) best = front
-    if (!best) continue
-    if (best.base.id === port.base.id || (port.safe && port.heat / NEAR_NMI >= worth(best, port.at) * STAY_SHARE)) continue
-    let to: { base: BaseState; at: Position } = best
-    const whole = distanceNmi(port.at, best.at)
-    if (whole > PASSAGE_NMI) {
-      // Too far in one passage: to the fleet base on the way that is nearest it.
+    // The best front it can get to: one too far for a single passage is reached by way of a fleet base.
+    let to: { base: BaseState; at: Position } | undefined
+    for (const best of fronts.filter(open).sort((x, y) => worth(y, port.at) - worth(x, port.at) || x.base.id.localeCompare(y.base.id))) {
+      if (best.base.id === port.base.id || (port.safe && port.heat / NEAR_NMI >= worth(best, port.at) * STAY_SHARE)) break
+      const whole = distanceNmi(port.at, best.at)
+      if (whole <= PASSAGE_NMI) {
+        to = best
+        break
+      }
       let stage: { base: BaseState; at: Position; nmi: number } | undefined
       for (const other of ports) {
         const on = distanceNmi(other.at, best.at)
         if (!other.fleetBase || !other.safe || !open(other) || other.base.id === port.base.id || distanceNmi(port.at, other.at) > PASSAGE_NMI || on > whole - 500) continue
         if (!stage || on < stage.nmi) stage = { base: other.base, at: other.at, nmi: on }
       }
-      if (!stage) continue
-      to = stage
+      if (stage) {
+        to = stage
+        break
+      }
     }
+    if (!to) continue
     // One way: `outfit` reckons on a passage out and back.
     const force = form(state, world, side, port.base, found, distanceNmi(port.at, to.at) / 2, `${nameOf(world, to.base.id)} carrier force`)
     if (!force) continue
@@ -347,8 +390,12 @@ export function hourOfHunt(state: SimState, world: World, taskForce: TaskForce, 
   const base = state.bases.find(candidate => candidate.id === mission.base)
   // The base has fallen, or the enemy is gone from it and nothing is near: the carriers have done what they could.
   if (!base || base.side !== taskForce.side) return true
-  const stand = standOff(world, base.id, mission.home, CONTEST_STANDOFF_NMI)
+  // A base his aircraft have lately bombed has his carriers within their reach of it: the force closes in to find them.
+  const bombed = state.messages.some(message => message.kind === 'baseBombed' && message.side === taskForce.side && message.baseId === base.id && state.time - message.time <= BOMBED_SECONDS)
+  const stand = standOff(world, base.id, mission.home, bombed ? CLOSE_STANDOFF_NMI : CONTEST_STANDOFF_NMI)
   // Its days on station are counted from when it gets there.
-  if (distanceNmi(taskForce.position, stand) <= 15) mission.until ??= state.time + CONTEST_SECONDS
+  // A landing it had warning of is waited for as long as the warning holds.
+  const warned = state.drawOut?.known && state.drawOut.base === base.id ? state.drawOut.time + WARNING_SECONDS : 0
+  if (distanceNmi(taskForce.position, stand) <= 15) mission.until ??= Math.max(state.time + CONTEST_SECONDS, warned)
   return !steer(stand, 15)
 }

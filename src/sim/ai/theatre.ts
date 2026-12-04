@@ -3,6 +3,7 @@ import { available } from '../air/squadrons.ts'
 import type { FlightPart } from '../air/types.ts'
 import { WARSHIP_VALUE } from '../combat/submarine.ts'
 import { applyCommand } from '../command.ts'
+import { nextRandom } from '../core/random.ts'
 import { timeOfDate } from '../data/check.ts'
 import type { GameData, ShipType } from '../data/schema.ts'
 import { isUnnamed } from '../data/ships.ts'
@@ -83,6 +84,25 @@ const FERRY_FOR_MEN = 800
 const RESCUE_FILL = 0.9
 /** A ship sails on an operation with at least this share of her fuel. */
 const SAIL_ABOVE_FUEL = 0.8
+/**
+ * Drawing out the American carriers (`doc/ai.md`). Japan mounts no such operation before this day: its first
+ * advance was done by April 1942, and the Port Moresby and Midway operations were of May and June.
+ */
+const DRAW_OUT_FROM = timeOfDate('1942-04-15')
+/** Nor sooner than this after the last one, nor with fewer fleet carriers fit and with aircraft than this. */
+const DRAW_OUT_EVERY_SECONDS = 75 * SECONDS_PER_DAY
+const DRAW_OUT_CARRIERS = 3
+/** A base the Americans must defend lies within this of one of their fleet bases; and within this of a port Japan's carriers lie in. */
+const MUST_DEFEND_NMI = 1300
+const DRAW_OUT_REACH_NMI = 2500
+/** The carriers keep off it this long, which sees the transports there and the landing fought. */
+const DRAW_OUT_STAY_SECONDS = 12 * SECONDS_PER_DAY
+/** Whose fleet bases count: it is the American carriers that are to be drawn out, so an outpost of their own fleet base. */
+const DEFENDERS: ReadonlySet<string> = new Set(['unitedStates'])
+/** The chance the Allies' codebreakers have warning of it: the Japanese naval code was being read in part from the spring of 1942. */
+const WARNING_FROM = timeOfDate('1942-04-01')
+const WARNING_CHANCE = 0.7
+const WARNING_CHANCE_BEFORE = 0.2
 
 const CARRIERS: ReadonlySet<ShipType> = new Set(['escortCarrier', 'fleetCarrier', 'lightCarrier'])
 const HEAVY: ReadonlySet<ShipType> = new Set(['battlecruiser', 'battleship'])
@@ -408,7 +428,7 @@ export function standOff(world: World, baseId: string, homeId: string, nmi: numb
 }
 
 /** Sends the carriers of the nearest port that has some, with an air group aboard, to raid a base. Returns whether they sailed. */
-function carrierForce(state: SimState, world: World, side: Side, target: BaseState, name: string, why: string): boolean {
+function carrierForce(state: SimState, world: World, side: Side, target: BaseState, name: string, why: string, stay?: number): boolean {
   const data = world.data
   const record = data.bases[target.id]
   if (!record) return false
@@ -423,10 +443,67 @@ function carrierForce(state: SimState, world: World, side: Side, target: BaseSta
     if (!able.ships.some(ship => carriers.includes(ship))) continue
     const force = formTaskForce(state, world, side, base.id, able.ships, name, able.loading)
     if (typeof force === 'string') continue
-    order(state, world, force, { kind: 'raid', base: target.id, home: base.id }, `The staff has sent carriers from ${nameOf(world, base.id)} ${why}.`)
+    order(state, world, force, { kind: 'raid', base: target.id, home: base.id, ...(stay !== undefined && { stay }) }, `The staff has sent carriers from ${nameOf(world, base.id)} ${why}.`)
     return sail(state, world, force, standOff(world, target.id, base.id, RAID_STANDOFF_NMI), base.id, 20)
   }
   return false
+}
+
+/** The navy holding a base on a day, by the record. */
+function holderNavy(record: GameData['bases'][string], time: number): string | undefined {
+  let navy: string | undefined
+  for (const owner of record.owners) if (timeOfDate(owner.from) <= time) navy = owner.navy
+  return navy
+}
+
+/**
+ * Japan's staff mounts a landing, with its carriers, on a base the Americans must defend, to bring their carriers
+ * out to battle as Midway was meant to. The base is the enemy's airfield nearest one of his fleet bases that the
+ * carriers and a landing force can reach. The Allies' codebreakers may have warning of it.
+ */
+export function drawOut(state: SimState, world: World, missions: Mission[]): void {
+  if (state.time < DRAW_OUT_FROM || (state.drawOut && state.time - state.drawOut.time < DRAW_OUT_EVERY_SECONDS)) return
+  const data = world.data
+  // There is nobody to draw out once his fleet carriers are gone: the staff knows his order of battle.
+  if (!state.ships.some(ship => ship.side === 'allies' && !ship.sunk && classOf(data, ship.id)?.type === 'fleetCarrier')) return
+  const flying = new Set(state.squadrons.flatMap(squadron => (squadron.side === 'japan' && 'shipId' in squadron.home && squadron.strength > 0 ? [squadron.home.shipId] : [])))
+  let ours = 0
+  const lairs: Position[] = []
+  const fleetBases: Position[] = []
+  for (const base of state.bases) {
+    const record = data.bases[base.id]
+    if (!record) continue
+    if (base.side !== 'japan') {
+      if (record.port === 'fleetBase' && DEFENDERS.has(holderNavy(record, state.time) ?? '')) fleetBases.push(record.position)
+      continue
+    }
+    const carriers = fitShips(state, data, base.id, 'japan').filter(each => each.type === 'fleetCarrier' && flying.has(each.ship.id)).length
+    if (carriers === 0) continue
+    ours += carriers
+    lairs.push(record.position)
+  }
+  if (ours < DRAW_OUT_CARRIERS) return
+  const nearest = (at: Position, places: Position[]): number => places.reduce((least, each) => Math.min(least, distanceNmi(at, each)), Infinity)
+  const wanted: { base: BaseState; cost: number }[] = []
+  for (const base of state.bases) {
+    const record = data.bases[base.id]
+    if (base.side === 'japan' || !record?.airfield || record.port === 'fleetBase' || base.ashore) continue
+    if (missions.some(mission => mission.kind === 'invade' && mission.base === base.id)) continue
+    const defended = nearest(record.position, fleetBases)
+    const reach = nearest(record.position, lairs)
+    if (defended <= MUST_DEFEND_NMI && reach <= DRAW_OUT_REACH_NMI) wanted.push({ base, cost: defended + reach / 2 })
+  }
+  wanted.sort((a, b) => a.cost - b.cost || a.base.id.localeCompare(b.base.id))
+  for (const { base } of wanted.slice(0, 6)) {
+    const to = nameOf(world, base.id)
+    const need = Math.max(FEWEST_MEN, Math.ceil(garrisonEstimate(data, base.id, base.side, state.startTime, state.time) * MEN_FOR_EACH))
+    if (!launch(state, world, 'japan', base, need, 'invade')) continue
+    carrierForce(state, world, 'japan', base, `${to} carrier striking force`, `to bring the enemy's carriers to battle off ${to}`, DRAW_OUT_STAY_SECONDS)
+    const known = nextRandom(state.random, state.seed, 'signals') < (state.time >= WARNING_FROM ? WARNING_CHANCE : WARNING_CHANCE_BEFORE)
+    state.drawOut = { base: base.id, time: state.time, known }
+    if (known) tell(state, { side: 'allies', kind: 'signalsIntelligence', baseId: base.id, position: { ...data.bases[base.id]!.position }, detail: `Signals intelligence: Japan is mounting an operation against ${to}, with its carriers.` })
+    return
+  }
 }
 
 /** What a contact is thought to be worth in a fight. */
@@ -573,6 +650,9 @@ export function dayOfTheatre(state: SimState, world: World): void {
         break
       }
     }
+
+    // An operation to bring the American carriers out, when Japan has the carriers for one.
+    if (side === 'japan') drawOut(state, world, missions)
 
     // The carriers: after the enemy's, against his landings, and forward to the front.
     dayOfCarriers(state, world, side)
@@ -721,7 +801,7 @@ export function hourOfMissions(state: SimState, world: World): void {
         continue
       }
       if (!make(standOff(world, target.id, mission.home, RAID_STANDOFF_NMI), 15)) continue
-      mission.until ??= state.time + RAID_SECONDS
+      mission.until ??= state.time + (mission.stay ?? RAID_SECONDS)
       const day = Math.floor(state.time / SECONDS_PER_DAY)
       if (mission.struck !== day && lightAt(state.time, taskForce.position).daylight >= 0.9) {
         mission.struck = day

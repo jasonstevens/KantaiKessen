@@ -59,7 +59,7 @@ export type Mission =
   | { kind: 'hunt'; contactId?: number; base?: string; home: string; until?: number }
   | { kind: 'intercept'; contactId: number; home: string }
   | { kind: 'invade'; base: string; home: string }
-  | { kind: 'raid'; base: string; home: string; until?: number; struck?: number }
+  | { kind: 'raid'; base: string; home: string; until?: number; struck?: number; stay?: number }
   | { kind: 'reinforce'; base: string; home: string }
   | { kind: 'retire'; base: string }
 
@@ -92,6 +92,8 @@ export interface TaskForce {
   patrol?: { centre: Position; radiusNmi: number; targets: 'merchants' | 'warships'; onStation?: boolean; home?: string; until?: number; back?: boolean }
   /** When a submarine force last attacked: it is held down for a while after. */
   attackedAt?: number
+  /** Submarines: the force that last went by without their getting in on it, and when. */
+  passedBy?: { taskForceId: number; time: number }
   /** Submarines running under water. */
   submerged?: boolean
   /** Troops it has been ordered to land at an enemy base. */

@@ -106,7 +106,8 @@ carriers with aircraft aboard count; escort carriers ferry and escort.
 
 - **After carriers that are sighted** ("hunt"). A contact classified or better, reported in the last 12 hours,
   with carriers in it, has carriers sent after it: first a carrier force already at sea on a raid or standing
-  off a base, then the carriers of the nearest base within 2,000 nautical miles, up to four Japanese or three
+  off a base, then the carriers of the nearest base within 1,200 nautical miles (two and a half days'
+  steaming: from further they arrived to find nothing and lay for days in the enemy's waters), up to four Japanese or three
   Allied in a force, with two heavy cruisers, a light cruiser and six destroyers where the base has them.
   - It goes only with at least half the carriers reported, a fleet carrier counting 1, a light carrier a half
     and an escort carrier 0.3. Nimitz sent three against four at Midway. A report can be wrong: an oiler taken
@@ -117,23 +118,48 @@ carriers with aircraft aboard count; escort carriers ferry and escort.
   - It goes home when the contact has not been seen for 48 hours, after eight days, when its fuel says so, or
     when it has fewer than 12 strike aircraft left.
 - **Against a landing.** A base of the side's with the enemy ashore, or with three or more transports sighted
-  within 400 miles of it, has the carriers of the nearest base within 2,000 miles sent to stand 150 miles off
+  within 400 miles of it, has the carriers of the nearest base within 1,500 miles sent to stand 150 miles off
   it on the side towards their home, for six days from when they get there. They don't go against carriers they would not seek battle
   with (those reported within 600 miles of the base in the last 72 hours), nor where that station is
   within 300 miles of an enemy airfield with aircraft on it (the staff knows where his air groups are based, as
   it knows his order of battle; an empty strip is no danger). Carriers sighted meanwhile are hunted as above, and the force goes home
   once the base is lost.
+  - Carriers lying in the base itself put to sea: they stand off it towards the nearest port they can fall back
+    on (not an anchorage, not under attack, 800 miles clear of his airfields, 300 or more from the base), and
+    where they would not fight they go straight there. Before, a carrier in a port that fell was scuttled in it.
+  - Once the base has been bombed from the air in the last 36 hours, his carriers are within their aircraft's
+    reach of it, and the force closes to 40 miles off it to find them.
+  - **With warning** (below) the landing is met before it is sighted: every port's carriers within 4,500 miles
+    go, as Nimitz brought his back across the ocean for Midway; they fall back on the fleet base nearest the
+    place, and wait there as long as the warning holds (20 days).
 - **Forward to the front.** Carriers lying in the rear are moved to a port by a front. A front is what has
-  happened within 1,250 miles in the last 60 days: a base changing hands, an aim of the side's falling due
+  happened within 1,600 miles in the last 60 days: a base changing hands, an aim of the side's falling due
   (within 30 days), the enemy ashore on one of its bases (counting three), each for less the further off (a
   quarter at the edge). A port is by a front with a score of 1 or more (capped at 3, so one busy front is not
-  worth leaving another for), oil for the ships, no enemy airfield with aircraft within 600 miles and no base
-  lately lost within 900. Each group goes to the port worth most to it, the score divided by 1,000 miles plus
+  worth leaving another for), oil for the ships, no enemy airfield with aircraft within 800 miles and no base
+  lately lost within 900. Each group goes to the port it can reach that is worth most to it, the score divided by 1,000 miles plus
   the distance, and stays while its own port is worth seven tenths of that. A port more than 4,500 miles off is
   reached by way of the nearest fleet base. Each navy keeps to its own command's ports: the American carriers
   to American, Australian and New Zealand ones, the British to British, Dutch, Australian and New Zealand ones.
-- The staff's own large landings still take carriers with them (above), and that is where the carriers of the
-  two sides mostly meet.
+- The staff's own large landings still take carriers with them (above).
+- **Drawing out the carriers** (`drawOut` in `src/sim/ai/theatre.ts`; the user, of what was wanted: "the
+  Japanese staff choosing an objective the Americans must defend, sending its carriers and a landing against
+  it, and the Allied staff deciding whether to meet it"). Japan's staff mounts a landing with its carriers to
+  bring the American carriers to battle, as Midway was meant to.
+  - Not before 15 April 1942 (the first advance was done; the Port Moresby and Midway operations were of May
+    and June), not within 75 days of the last one, only with three fleet carriers fit in port with aircraft,
+    and only while an Allied fleet carrier is afloat.
+  - The objective is an Allied base with an airfield, not itself a fleet base, within 1,300 miles of an
+    American fleet base and 2,500 of a port the carriers lie in; of those, the one nearest the fleet base
+    (counting half its distance from the carriers) that a landing can be mounted against. From Kwajalein or
+    Truk that is Midway or Johnston Island.
+  - The landing goes as any other, at two and a half men to one. Up to four carriers go as a raid on the base,
+    170 miles off it, for 12 days from when they arrive or until it falls, and turn on any carriers sighted.
+  - **Warning.** The Allies' codebreakers have it seven times in ten from 1 April 1942 (the Japanese naval
+    code was being read in part from that spring), two in ten before. With it the Allies are told ("Signals
+    intelligence", a message of its own kind) and their carriers go to meet it (above); without, they learn of
+    it when the transports are sighted.
+  - The numbers here are the builder's: the dates, the chances, the distances and the count of carriers.
 
 Not built: an estimate of the enemy's whole fleet from contacts and sinkings (the staff weighs a carrier action
 on the one contact report), bombardment missions, fast transport

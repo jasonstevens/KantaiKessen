@@ -8,7 +8,8 @@ import { createWar } from '../war/scenario.ts'
 import { type Position, destination, distanceNmi } from '../world/geometry.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { carriersIn, dayOfCarriers } from './carriers.ts'
-import { hourOfMissions } from './theatre.ts'
+import { timeOfDate } from '../data/check.ts'
+import { drawOut, hourOfMissions } from './theatre.ts'
 
 const world = loadWorld()
 const at = (baseId: string): Position => world.data.bases[baseId]!.position
@@ -106,6 +107,59 @@ describe('the staff\'s carriers', () => {
     state.bases.find(base => base.id === 'midway')!.side = 'japan'
     hourOfMissions(state, world)
     expect(force!.mission).toEqual({ kind: 'retire', base: 'pearl-harbor' })
+  })
+
+  it('put to sea from a base the enemy is landing on, to fight from the side of the port they will fall back on', () => {
+    const state = createWar(world, '1941-12-08', 4)
+    inPort(state, 'enterprise', 'pearl-harbor')
+    state.bases.find(base => base.id === 'pearl-harbor')!.ashore = { side: 'japan', troops: [{ unitId: 'test', men: 2000 }], since: state.time, suppliesTons: 100 }
+    dayOfCarriers(state, world, 'allies')
+    const force = state.taskForces.find(taskForce => taskForce.shipIds.includes('enterprise'))!
+    expect(force.mission).toMatchObject({ kind: 'hunt', base: 'pearl-harbor' })
+    const home = (force.mission as { home: string }).home
+    expect(home).not.toBe('pearl-harbor')
+    expect(world.data.bases[home]!.port).not.toBe('anchorage')
+    expect(distanceNmi(at(home), at('pearl-harbor'))).toBeGreaterThanOrEqual(300)
+  })
+
+  it('come from across the ocean to a landing the codebreakers gave warning of, and from no further than three days off without it', () => {
+    for (const known of [true, false]) {
+      const state = createWar(world, '1941-12-08', 4)
+      inPort(state, 'enterprise', 'sydney')
+      state.drawOut = { base: 'midway', time: state.time, known }
+      dayOfCarriers(state, world, 'allies')
+      const sent = hunting(state, 'allies').find(taskForce => taskForce.shipIds.includes('enterprise'))
+      if (known) expect(sent?.mission).toMatchObject({ kind: 'hunt', base: 'midway', home: 'pearl-harbor' })
+      else expect(sent).toBeUndefined()
+    }
+  })
+
+  it('are used by Japan to draw the American carriers out: a landing on an outpost of their fleet base, with its carriers', () => {
+    const state = createWar(world, '1941-12-08', 4)
+    inPort(state, 'akagi', 'kwajalein')
+    // Not during the first advance: the operation is of the spring of 1942.
+    drawOut(state, world, [])
+    expect(state.drawOut).toBeUndefined()
+    state.time = timeOfDate('1942-05-01')
+    drawOut(state, world, [])
+    const target = state.drawOut!.base
+    const record = world.data.bases[target]!
+    expect(state.bases.find(base => base.id === target)!.side).toBe('allies')
+    expect(record.port).not.toBe('fleetBase')
+    expect(record.airfield).toBeDefined()
+    expect(distanceNmi(record.position, at('pearl-harbor'))).toBeLessThanOrEqual(1300)
+    const sent = state.taskForces.filter(taskForce => taskForce.side === 'japan' && taskForce.mission && 'base' in taskForce.mission && taskForce.mission.base === target)
+    expect(sent.some(taskForce => taskForce.mission?.kind === 'invade')).toBe(true)
+    const carriers = sent.find(taskForce => taskForce.mission?.kind === 'raid')!
+    expect(carriers.shipIds).toContain('akagi')
+    expect((carriers.mission as { stay?: number }).stay).toBeGreaterThan(6 * 86400)
+    // Warned or not, the Allies are told only when their codebreakers had it.
+    expect(state.messages.some(message => message.kind === 'signalsIntelligence' && message.side === 'allies' && message.baseId === target)).toBe(state.drawOut!.known)
+    // And no second one while this is in hand.
+    const first = state.drawOut
+    state.time += 86400
+    drawOut(state, world, [])
+    expect(state.drawOut).toBe(first)
   })
 
   it('don\'t go against a landing that carriers too many for them are covering', () => {

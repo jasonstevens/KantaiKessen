@@ -283,6 +283,11 @@ export interface SimState {
   airPool: Record<Side, number>
   /** When each side's staff last sent its carriers on a raid. */
   lastRaid: Record<Side, number>
+  /**
+   * The last operation Japan's staff mounted to bring the American carriers to battle (`doc/ai.md`, "Drawing out the
+   * carriers"): the base it went against, when, and whether the Allies' codebreakers had warning of it.
+   */
+  drawOut?: { base: string; time: number; known: boolean }
   squadrons: Squadron[]
   flights: Flight[]
   airOrders: AirOrder[]

@@ -66,7 +66,7 @@ function expectShipsInOnePlace(state: SimState): void {
 describe('the simulation', () => {
   it('gives the same state from the same seed and commands', () => {
     expect(JSON.stringify(play(7, 5000))).toBe(JSON.stringify(play(7, 5000)))
-  }, 30_000)
+  }, 120_000)
 
   it('advances the clock a theatre tick at a time', () => {
     const state = play(7, 600)

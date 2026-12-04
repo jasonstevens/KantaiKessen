@@ -74,7 +74,8 @@ Code in `src/sim/air/`; orders in `src/sim/command.ts` (`OrderSearch`, `OrderStr
   base's ready fighters over a landing of its side's (a force landing, or within 100 miles of the beach it is
   bound for) that lies within three quarters of their radius, sending the next patrol as one turns for home; sends fighters up when
   a raid is seen or the enemy is within 300 miles; flies morning searches when the enemy could be within
-  1,200 miles; sends a strike at the best contact report under three hours old, with four hours of daylight
+  1,200 miles, and from a force at sea a second search after noon (a force that came up during the forenoon
+  has not yet looked round it); sends a strike at the best contact report under three hours old, with four hours of daylight
   left; and sends half of a base's bombers against the nearest enemy airfield once a day, keeping the rest armed for
   ships that are reported (with all of them on the dawn raid, the bombers at Saigon let Prince of Wales and
   Repulse pass). It runs the other side's air

@@ -43,13 +43,6 @@ Each step ends in something that runs. Steps 3b and 5 to 8 can go to parallel se
 
 ## Roadmapped for later
 
-- **Japan drawing out the American carriers.** The Japanese high command was trying to bring the American
-  carriers to battle and destroy them: Midway was mounted to make them come out. The staff seeks carriers that
-  are sighted and covers its landings (`doc/ai.md`, "Carrier battles"), but it only goes where history's
-  landings went and never mounts an operation for the sake of the battle, so the headless wars have no Midway
-  and Japan loses a third of the carriers it did (`doc/verification.md`, "Headless wars as run"). Wanted: the
-  Japanese staff choosing an objective the Americans must defend, sending its carriers and a landing against
-  it, and the Allied staff deciding whether to meet it.
 - **Step 12: ships drawn from their real overheads** (the user's call, 5 December 2026: "we need a roadmap of how to
   get accurate / better ship graphics based on their real overheads"). Today a ship is drawn from her class's
   figures: hull to length and beam, turrets at their recorded stations, a flight deck to its recorded size,
@@ -166,9 +159,7 @@ Each step ends in something that runs. Steps 3b and 5 to 8 can go to parallel se
 Things the game gets wrong, to be put right; not tuning, and not features left for later. A defect is taken off
 this list when it is fixed.
 
-- **Carrier battles are one-sided.** In the 600-day headless war of 5 December 2026 the Allies lose five
-  carriers and Japan none, where both sides lost heavily in history (`doc/verification.md`, "Headless wars as
-  run"). Listed as fixed on 4 December 2026, when a run had Japan losing two; it is not.
+None recorded.
 
 ## Where the build has got to
 
