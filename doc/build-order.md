@@ -59,7 +59,9 @@ Each step ends in something that runs. Steps 3b and 5 to 8 can go to parallel se
 Things the game gets wrong, to be put right; not tuning, and not features left for later. A defect is taken off
 this list when it is fixed.
 
-None on record.
+- **Carrier battles are one-sided.** In the 600-day headless war of 5 December 2026 the Allies lose five
+  carriers and Japan none, where both sides lost heavily in history (`doc/verification.md`, "Headless wars as
+  run"). Listed as fixed on 4 December 2026, when a run had Japan losing two; it is not.
 
 ## Where the build has got to
 
