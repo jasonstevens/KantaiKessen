@@ -70,5 +70,7 @@ doc/                     design notes per area (this plan, split up), data sourc
   units come within 50 nautical miles with either side aware, an air attack is in progress or a torpedo is running.
   Inside a bubble every ship moves individually (turning circle, acceleration, speed lost in a turn); outside it
   ships ride on their task force's position.
-- **Speed target:** a whole war (about 1,350 days) played headless in under ten minutes; detection uses a spatial
-  hash so it stays near-linear in units.
+- **Speed:** there is no target for a headless war (the user's call, 4 December 2026: "the 10m target should be
+  thrown out"; a ten-minute one was in the first plan as my call). How long one takes is worth measuring, and the
+  simulation is tuned where play needs it, but a playable simulation with good gameplay and accurate mechanisms
+  comes before speed: never simplify a model to make a headless run faster.

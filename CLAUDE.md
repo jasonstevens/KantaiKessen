@@ -29,6 +29,9 @@ The design is in `doc/` (start at `doc/README.md`); `doc/build-order.md` says wh
   changes; a save from another format is refused, never converted.
 - Imports inside `src/sim/`, `scripts/` and `e2e/` carry their `.ts` extension, and those files use only syntax Node
   can strip (no enums, no parameter properties), so Node runs them as they are.
+- Modelling before speed (the user's rule, 4 December 2026): "modeling in a playable simulation (with good gameplay /
+  accurate mechanisms) is more important than a target". There is no speed target for a headless war; its time is
+  measured for interest. Tune where play needs it, and never simplify a model to make a run faster.
 - Historical data (the user's rule): "Keep any data historical that can be, and only generate where we don't have
   data." Every data file names its sources, and `doc/data/sources.md` says how each kind was made.
 - Data is one entry per file in `src/data/`, and its tests check the rule every entry must follow, never a list of

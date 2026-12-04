@@ -106,8 +106,6 @@ Each step ends in something that runs. Steps 3b and 5 to 8 can go to parallel se
   - The enemy's invasions, and what its convoys and fleets are for (step 9, the theatre AI).
   - Yard queues and refits by date, coastal guns, air support ashore, anti-submarine air patrols, and the conn of a
     submarine.
-  - Speed: a headless war runs at about 20 seconds for 30 days, well outside the ten-minute target for the whole
-    war. Step 10's tuning has to bring it back.
 - **Steps 9 and 10:** not started.
 - **Alerts:** done for the kinds of event there are so far (`doc/interface.md`, "Alerts as built"). The second
   setting for forces left to the staff comes with the staff (step 9).

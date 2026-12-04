@@ -6,8 +6,8 @@
   actions set up in the test harness and run over a few hundred seeds, checking that the spread of results brackets
   what happened. Surface: Java Sea, Savo Island, Cape Esperance, the two November nights off Guadalcanal,
   Tassafaronga, Surigao Strait. Air: Coral Sea, Midway, Eastern Solomons, Santa Cruz.
-- **Headless wars:** AI against AI from each start date to the end without an error and inside the speed target,
-  with monthly losses by type printed beside the historical figures.
+- **Headless wars:** AI against AI from each start date to the end without an error, with how long it took
+  printed (a measurement, not a target: `doc/architecture.md`), and monthly losses by type printed beside the historical figures.
 - **In the browser** (`npm run dev`, Playwright): start each scenario as each side, sail a task force, fight a
   surface action from battle zoom and from a ship's conn, fly a search and a strike, open the damage control and
   flight deck panels, save and reload.
@@ -91,5 +91,5 @@ ships and air groups from after 8 June 1942.
 
 `node scripts/headless.ts [days] [scenario]` (`--engaged` prints the forces in action after any day spent mostly
 fighting, to find a fight that never ends). With no theatre AI yet the forces only shuttle between bases, meeting
-by chance. With the air war in it, 120 days from 8 December 1941 run in about 41 seconds, which is about eight
-minutes for the whole war, inside the ten-minute target.
+by chance. With submarines, convoys and the air war in it, 45 days from 8 December 1941 run in about 27
+seconds. That is measured for interest, and held to no target.
