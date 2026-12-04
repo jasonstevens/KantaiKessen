@@ -134,12 +134,40 @@
 - **Task force panel:** "Light" (day, twilight or night, and the moon), "Weather", "Visibility" and "Wind".
 - Not yet: the weather and day and night layers on the chart, a contact's uncertainty circle.
 
+## Ships from overhead (5 December 2026)
+
+From 1,500 pixels to a degree every ship of the side's is drawn from above, to scale, not only those in action
+(`src/ui/chart/battle.ts`):
+
+- **At sea** a task force is its ships on their stations in its formation, on its heading, each with her wake
+  while it is under way. A selected task force's ships are in the selection colour; a click on one opens her
+  panel.
+- **In port** a base's ships lie in rows, bows north, in the nearest water the chart draws that has room for
+  them: eight to a row, or more for a large fleet. The record has no berths, so the rows are for the eye only.
+  A click on one opens the base.
+- **Her outline** is from her class's record: the hull to her length and beam (a merchant ship's fuller, a
+  submarine's finer), each main turret at its recorded station with its barrels laid fore or aft, a carrier's
+  flight deck to its recorded length and width with her lifts, guns of 75 mm and over outside the turrets along
+  her sides or centreline, torpedo mounts and catapults. Turrets and deck show from 28 pixels of length, the
+  rest from 60. The bridge and deckhouse are placed in the space between the forward and after turrets, and a
+  merchant ship's bridge and hatches by her type: generated, since the record has neither. **Funnels and a
+  carrier's island are not drawn: the class data has none.**
+- **Aircraft on deck:** a carrier 120 pixels long or more shows those spotted, ready or launching aft and
+  those just recovered forward, up to 36 each.
+- **Flotillas** are that many small hulls (60 at most), four abreast, beside their base's anchorage or their
+  task force; a craft's length is worked out from her tonnage. Until they are four pixels long they stay dots.
+- **Closest zoom** is 200,000 pixels to a degree (about half a metre to a pixel), up from 40,000, so a
+  200-metre ship can be some 350 pixels long. The builder's call, to be undone by `MAX_SCALE` if not wanted.
+  The grid goes down to two seconds of arc and its labels show seconds below a minute.
+- Not drawn: the enemy's ships out of action (a contact stays a mark), smoke, star shell and searchlights
+  (none of which the simulation has yet), and the coast any finer than 1:10m, which is blocky this close.
+
 ## Step 6 as built
 
 - **Battle view.** From 1,500 pixels to a degree a task force in action is drawn as its ships, each to scale from
   above once she is large enough to see (hull from her length and beam, main turrets, a carrier's flight deck),
   with her wake, gun flashes, shell splashes and hits, torpedo tracks (the side's own, and the enemy's once
-  sighted), fires, and enemy ships in sight in the enemy's colour. The chart zooms to 40,000 pixels to a degree
+  sighted), fires, and enemy ships in sight in the enemy's colour. The chart zooms to 200,000 pixels to a degree
   and is darkened at night from 300. Not drawn yet: outlines from each class's own layout (funnels,
   superstructure), smoke, star shell and searchlights.
 - **Picking.** In the battle view a click on one of the side's ships opens her panel; a click on an enemy ship

@@ -2,7 +2,7 @@ import { type GeoPermissibleObjects, type GeoProjection, geoArea, geoDistance, g
 import type { Side } from '../../sim/unit/taskForce.ts'
 import type { BaseView, BattleView, ContactView, FlightView, FlotillaView, RaidView, TaskForceView } from '../../sim/view.ts'
 import { CRAFT_KIND_LABELS } from '../labels.ts'
-import { BATTLE_SCALE, drawBattle } from './battle.ts'
+import { BATTLE_SCALE, anchorageOf, drawBattle, drawCraft } from './battle.ts'
 import { CHART_EAST, CHART_NORTH, CHART_SOUTH, CHART_WEST, chartLon, fromChartLon } from '../../sim/world/extent.ts'
 import { type Position, destination } from '../../sim/world/geometry.ts'
 import type { Land, LandPiece } from './land.ts'
@@ -160,13 +160,16 @@ function drawText(context: CanvasRenderingContext2D, text: string, x: number, y:
 
 /** The spacing of the latitude and longitude grid, in degrees, that keeps lines a readable distance apart. */
 function gridStep(scale: number): number {
-  for (const step of [1 / 600, 1 / 120, 1 / 60, 1 / 6, 0.5, 1, 2, 5, 10]) if (step * scale >= 70) return step
+  for (const step of [1 / 1800, 1 / 600, 1 / 120, 1 / 60, 1 / 6, 0.5, 1, 2, 5, 10]) if (step * scale >= 70) return step
   return 20
 }
 
 function gridLabel(value: number, positive: string, negative: string, step: number): string {
   const magnitude = Math.abs(value)
-  const text = step < 1 ? `${Math.floor(magnitude + 1e-9)}°${Math.round((magnitude % 1) * 60).toString().padStart(2, '0')}′` : `${Math.round(magnitude)}°`
+  // In whole seconds, so that 20°59′60″ is written 21°00′; the seconds are shown once the lines are closer than a minute.
+  const seconds = Math.round(magnitude * 3600)
+  const minutes = `${Math.floor(seconds / 3600)}°${(Math.floor(seconds / 60) % 60).toString().padStart(2, '0')}′`
+  const text = step >= 1 ? `${Math.round(magnitude)}°` : step < 1 / 60 - 1e-9 ? `${minutes}${(seconds % 60).toString().padStart(2, '0')}″` : minutes
   if (magnitude < 1e-9 || Math.abs(magnitude - 180) < 1e-9) return text
   return `${text}${value < 0 ? negative : positive}`
 }
@@ -333,8 +336,8 @@ function drawTaskForce(context: CanvasRenderingContext2D, { view, selectedId }: 
   if (!at) return
   const { x, y } = at
   const selected = taskForce.id === selectedId
-  // Close in, a task force in action is its ships, drawn one by one; only its name is written here.
-  if (taskForce.engaged && view.camera.scale >= BATTLE_SCALE) {
+  // Close in, a task force is its ships, drawn one by one; only its name is written here.
+  if (view.camera.scale >= BATTLE_SCALE) {
     names.push({ text: taskForce.name, x: x + 14, y: y - 12, font: '600 12px system-ui, sans-serif', rank: selected ? 0 : 1, ...(selected && { colour: COLOURS.selected }) })
     return
   }
@@ -379,7 +382,7 @@ const FLOTILLA_NAMES_SCALE = 40
  * A flotilla of small craft: a small triangle, beside the base or task force it is with, in its side's colour. Close
  * in it is as many small marks as it has craft, in rows, thinning as it takes losses.
  */
-function drawFlotilla(context: CanvasRenderingContext2D, { view }: ChartScene, flotilla: FlotillaView, nth: number): void {
+function drawFlotilla(context: CanvasRenderingContext2D, { view, taskForces, bases, land }: ChartScene, flotilla: FlotillaView, nth: number): void {
   const at = project(view, flotilla.position)
   if (!at) return
   const colour = flotilla.own ? COLOURS.own : COLOURS.enemy
@@ -390,7 +393,15 @@ function drawFlotilla(context: CanvasRenderingContext2D, { view }: ChartScene, f
   context.lineWidth = 1
   context.strokeStyle = colour
   context.fillStyle = flotilla.own ? COLOURS.ownFill : COLOURS.enemy
-  if (view.camera.scale >= BATTLE_SCALE) {
+  const withForce = flotilla.taskForceId === undefined ? undefined : taskForces.find(taskForce => taskForce.id === flotilla.taskForceId)
+  // Lying at a base they are beside its ships' anchorage; with a task force, off its port quarter; each flotilla a little astern of the last.
+  const lyingAt = flotilla.base === undefined ? undefined : bases.find(base => base.id === flotilla.base)
+  const beside = lyingAt ? destination(anchorageOf(lyingAt, land), 270, 0.15) : moving ? flotilla.position : destination(flotilla.position, (withForce?.heading ?? 0) - 120, 0.5)
+  const craftAt = nth === 0 ? beside : destination(beside, (withForce?.heading ?? 0) + 180, nth * 0.25)
+  // Close in its craft are hulls, a little apart from the next flotilla lying with them; until they are large enough to see, dots.
+  if (view.camera.scale >= BATTLE_SCALE && drawCraft(context, view, flotilla, craftAt, withForce?.heading ?? 0)) {
+    // Drawn.
+  } else if (view.camera.scale >= BATTLE_SCALE) {
     const shown = Math.min(flotilla.count, 48)
     for (let each = 0; each < shown; each++) context.fillRect(x + (each % 8) * 4, y + Math.floor(each / 8) * 4, 2, 2)
   } else {

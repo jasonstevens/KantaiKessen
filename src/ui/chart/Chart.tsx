@@ -2,7 +2,7 @@ import { type ReactNode, useEffect, useRef, useState } from 'react'
 import type { Side } from '../../sim/unit/taskForce.ts'
 import type { BaseView, BattleView, ContactView, FlightView, FlotillaView, RaidView, TaskForceView } from '../../sim/view.ts'
 import { lightAt } from '../../sim/world/sky.ts'
-import { BATTLE_SCALE, shipsInAction } from './battle.ts'
+import { BATTLE_SCALE, shipsShown } from './battle.ts'
 import { inChart } from '../../sim/world/extent.ts'
 import type { Position } from '../../sim/world/geometry.ts'
 import { formatPosition } from '../format.ts'
@@ -272,11 +272,16 @@ export function Chart(props: ChartProps) {
           if (!dragging || dragging.moved) return
           // Close in, a click picks a ship: one of the side's own first, then an enemy in sight.
           if (view && view.camera.scale >= BATTLE_SCALE) {
-            const ships = shipsInAction(taskForces)
-            const own = markAt(event, ships.map(({ ship }, index) => ({ id: index, position: ship.battle!.position })))
+            const ships = shipsShown(taskForces, bases, { coarse, fine })
+            const own = markAt(event, ships.map(({ position }, index) => ({ id: index, position })))
             const picked = own === undefined ? undefined : ships[own]
-            if (picked) {
+            if (picked?.taskForce) {
               onShip(picked.ship.id, picked.taskForce.id)
+              return
+            }
+            // A ship in port opens her base.
+            if (picked?.baseId !== undefined) {
+              onSelect(undefined, picked.baseId, undefined)
               return
             }
             const enemy = markAt(event, battle.marks.map(mark => ({ id: mark.mark, position: mark.position })))

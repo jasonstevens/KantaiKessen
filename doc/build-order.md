@@ -23,7 +23,8 @@ Each step ends in something that runs. Steps 3b and 5 to 8 can go to parallel se
 6. **Surface battle.** Engagement bubbles, ship kinematics, formations, fire control, gunnery, penetration,
    torpedoes, compartments, stability, flooding, fire, ship systems, damage control and its panel, battle zoom
    drawing, battle orders, the captain's conn, ship and task force AI. Tests: each model alone, and the benches of `doc/verification.md`.
-   With battle zoom drawing, the chart's closest zoom goes from 4,000 pixels to a degree to about 40,000 (the
+   With battle zoom drawing, the chart's closest zoom went from 4,000 pixels to a degree to about 40,000, and to 200,000 with ships drawn
+   from overhead out of action (`doc/interface.md`, "Ships from overhead") (the
    user's call, 4 December 2026; `doc/interface.md`, "Battle zoom").
 7. **Air.** Squadrons, missions, air search, the flight deck cycle and its panel, the air operations panel,
    airfields, air combat, anti-aircraft fire, attacks, pilots and replacements.

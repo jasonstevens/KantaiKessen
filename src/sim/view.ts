@@ -6,7 +6,8 @@ import type { CompartmentKind, SystemKind } from './combat/shipModel.ts'
 import type { SimTime } from './core/clock.ts'
 import { aloft, available, cannotOperate, flightCount, homeInfo, homeKey, isAirborne, staffRuns } from './air/squadrons.ts'
 import type { AirMission, FlightPhase, Home } from './air/types.ts'
-import type { AircraftRole, CraftKind, Experience, Navy, ShipType } from './data/schema.ts'
+import { stations } from './combat/formation.ts'
+import type { AircraftRole, CraftKind, Experience, GameData, Navy, ShipClass, ShipType } from './data/schema.ts'
 import type { Contact } from './detect/contacts.ts'
 import type { Message } from './detect/messages.ts'
 import { flotillaPosition } from './logistics/flotilla.ts'
@@ -17,6 +18,56 @@ import { MAX_SPEED_KNOTS, type Side, type TaskForce } from './unit/taskForce.ts'
 import { type Position, distanceNmi } from './world/geometry.ts'
 import { type LightLevel, lightAt } from './world/sky.ts'
 import { type Weather, weatherAt } from './world/weather.ts'
+
+/**
+ * What a ship looks like from above, from her class's record: turrets, flight deck, batteries, tubes and
+ * catapults. The record has no funnels or superstructure, so neither is here.
+ */
+export interface ShipOutline {
+  /** Main turrets: how far aft of the bow as a share of her length, which side (-1 port, 0 centre, 1 starboard) and how many barrels. */
+  turrets: { station: number; side: number; barrels: number }[]
+  /** A carrier's flight deck, as shares of her length and beam, and her lifts. */
+  deck?: { length: number; width: number; lifts: number }
+  /** Mounts of guns of 75 mm and over outside the main turrets: on each side, and on the centreline. */
+  sideMounts: number
+  centreMounts: number
+  /** Torpedo mounts above water: on each side, and on the centreline. */
+  sideTubes: number
+  centreTubes: number
+  catapults: number
+}
+
+/** A ship of which nothing is known. */
+export const NO_OUTLINE: ShipOutline = { turrets: [], sideMounts: 0, centreMounts: 0, sideTubes: 0, centreTubes: 0, catapults: 0 }
+
+const outlines = new WeakMap<ShipClass, ShipOutline>()
+
+/** A class's outline, worked out once. */
+export function outlineOf(data: GameData, shipClass: ShipClass): ShipOutline {
+  const known = outlines.get(shipClass)
+  if (known) return known
+  const deck = shipClass.aircraft.flightDeck
+  const outline: ShipOutline = {
+    turrets: shipClass.main.map(turret => ({ station: turret.station, side: turret.side === 'port' ? -1 : turret.side === 'starboard' ? 1 : 0, barrels: turret.barrels })),
+    ...(deck && { deck: { length: Math.min(1, deck.lengthM / shipClass.dimensions.lengthM), width: deck.widthM / shipClass.dimensions.beamM, lifts: deck.lifts } }),
+    sideMounts: 0,
+    centreMounts: 0,
+    sideTubes: 0,
+    centreTubes: 0,
+    catapults: shipClass.aircraft.catapults,
+  }
+  for (const battery of shipClass.batteries) {
+    if ((data.guns[battery.gun]?.calibreMm ?? 0) < 75) continue
+    if (battery.placing === 'sides') outline.sideMounts += Math.ceil(battery.mounts / 2)
+    else outline.centreMounts += battery.mounts
+  }
+  for (const tubes of shipClass.torpedoes) {
+    if (tubes.placing === 'sides') outline.sideTubes += Math.ceil(tubes.mounts / 2)
+    else if (tubes.placing === 'centreline') outline.centreTubes += tubes.mounts
+  }
+  outlines.set(shipClass, outline)
+  return outline
+}
 
 /** A ship as its own side sees it. */
 export interface ShipView {
@@ -35,6 +86,9 @@ export interface ShipView {
   beamM: number
   /** How far aft of the bow each main turret is, as a share of her length, for drawing her from above. */
   turretStations: number[]
+  outline: ShipOutline
+  /** Her station in her task force out of action: nautical miles ahead and to starboard of its guide. */
+  station?: { ahead: number; right: number }
   /** Her own place and motion, while her task force is in action. */
   battle?: ShipBattleView
   /** The player has her conn. */
@@ -219,6 +273,7 @@ export interface EnemyMark {
   type: ShipType
   lengthM: number
   beamM: number
+  outline: ShipOutline
   burning: boolean
   name?: string
 }
@@ -329,6 +384,8 @@ export interface FlotillaView {
   kind: CraftKind
   count: number
   position: Position
+  /** A craft's length, worked out from her tonnage: the record has none. */
+  lengthM: number
   /** The rest only of the side's own. */
   name?: string
   craftName?: string
@@ -417,7 +474,7 @@ function flotillaViews(state: SimState, world: World, side: Side): FlotillaView[
       views.push({
         id: flotilla.id,
         own: true,
-        kind: craft.kind,
+        kind: craft.kind, lengthM: Math.round(6.5 * Math.cbrt(craft.tons)),
         count: flotilla.count,
         position: { ...position },
         name: flotilla.name,
@@ -437,13 +494,13 @@ function flotillaViews(state: SimState, world: World, side: Side): FlotillaView[
     const about = Math.max(1, Math.round(flotilla.count / 4) * 4 || flotilla.count)
     if (flotilla.taskForceId !== undefined) {
       const contact = state.contacts.find(candidate => candidate.side === side && candidate.taskForceId === flotilla.taskForceId && candidate.held && candidate.level !== 'detected')
-      if (contact) views.push({ id: flotilla.id, own: false, kind: craft.kind, count: about, position: { ...contact.position } })
+      if (contact) views.push({ id: flotilla.id, own: false, kind: craft.kind, lengthM: Math.round(6.5 * Math.cbrt(craft.tons)), count: about, position: { ...contact.position } })
       continue
     }
     if (!flotilla.sea) continue
     const near = (at: Position | undefined): boolean => at !== undefined && Math.abs(at.lat - position.lat) < 0.5 && distanceNmi(at, position) <= FLOTILLA_SEEN_NMI
     const seen = state.taskForces.some(taskForce => taskForce.side === side && !taskForce.submerged && near(taskForce.position)) || state.bases.some(base => base.side === side && near(world.data.bases[base.id]?.position))
-    if (seen) views.push({ id: flotilla.id, own: false, kind: craft.kind, count: about, position: { ...position } })
+    if (seen) views.push({ id: flotilla.id, own: false, kind: craft.kind, lengthM: Math.round(6.5 * Math.cbrt(craft.tons)), count: about, position: { ...position } })
   }
   return views
 }
@@ -605,6 +662,7 @@ function shipView(state: SimState, world: World, ship: ShipState): ShipView | un
     lengthM: shipClass.dimensions.lengthM,
     beamM: shipClass.dimensions.beamM,
     turretStations: shipClass.main.map(turret => turret.station),
+    outline: outlineOf(world.data, shipClass),
     ...(battle && {
       battle: {
         position: { ...battle.position },
@@ -668,6 +726,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
       type: shipClass.type,
       lengthM: shipClass.dimensions.lengthM,
       beamM: shipClass.dimensions.beamM,
+      outline: outlineOf(world.data, shipClass),
       burning: ship.damage?.fire.some(fire => fire > 0.3) ?? false,
       ...(contact?.level === 'identified' && { name: record.name }),
     })
@@ -691,7 +750,12 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
     startTime: state.startTime,
     time: state.time,
     taskForces: ownForces.map(taskForce => {
-      const ships = taskForce.shipIds.flatMap(id => views.get(id) ?? [])
+      const places = new Map(stations(world.data, taskForce).map(station => [station.shipId, station]))
+      const ships = taskForce.shipIds.flatMap(id => {
+        const view = views.get(id)
+        const place = places.get(id)
+        return view ? [place ? { ...view, station: { ahead: place.ahead, right: place.right } } : view] : []
+      })
       let range: number | undefined
       if (taskForce.speedKnots > 0) {
         for (const ship of ships) {

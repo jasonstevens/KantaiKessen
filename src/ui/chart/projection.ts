@@ -46,8 +46,8 @@ const CHART_BOTTOM = chartY(CHART_SOUTH)
 const CHART_WIDTH = CHART_EAST - CHART_WEST
 const CHART_HEIGHT = CHART_BOTTOM - CHART_TOP
 
-/** 4,000 pixels to a degree puts a 200-metre ship at about 7 pixels: battle zoom. */
-export const MAX_SCALE = 40000
+/** The closest zoom, in pixels to a degree: about half a metre to a pixel, so a 200-metre ship is some 350 pixels long. */
+export const MAX_SCALE = 200000
 
 /** The globe is never smaller than this share of the canvas's shorter side, as its radius. */
 const SMALLEST_GLOBE = 0.42

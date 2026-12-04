@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { EnemyMark, ShipDetail, ShipView, TaskForceView } from '../../sim/view.ts'
+import { type EnemyMark, NO_OUTLINE, type ShipDetail, type ShipView, type TaskForceView } from '../../sim/view.ts'
 import { formatBearing } from '../format.ts'
 import { SHIP_TYPE_LABELS } from '../labels.ts'
 import { ShipTypeSymbol } from '../symbols/ShipTypeSymbol.tsx'
@@ -63,7 +63,7 @@ export function ShipPanel(props: ShipPanelProps) {
         {battle && (
           <>
             <dt>Target</dt>
-            <dd>{battle.targetMark === undefined ? 'None' : markLabel(marks.find(mark => mark.mark === battle.targetMark) ?? { mark: -1, position: battle.position, heading: 0, speedKnots: 0, type: 'destroyer', lengthM: 0, beamM: 0, burning: false, name: 'A ship out of sight' })}</dd>
+            <dd>{battle.targetMark === undefined ? 'None' : markLabel(marks.find(mark => mark.mark === battle.targetMark) ?? { mark: -1, position: battle.position, heading: 0, speedKnots: 0, type: 'destroyer', lengthM: 0, beamM: 0, outline: NO_OUTLINE, burning: false, name: 'A ship out of sight' })}</dd>
             <dt>Fire control solution</dt>
             <dd>{battle.targetMark === undefined ? 'No target' : `${Math.round(battle.solution * 100)}%`}</dd>
           </>

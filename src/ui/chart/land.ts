@@ -57,3 +57,23 @@ export async function loadFineLand(): Promise<LandTile[]> {
     return { ...toPiece(shapes), centre }
   })
 }
+
+function inRing(ring: readonly (readonly number[])[], lon: number, lat: number): boolean {
+  let inside = false
+  for (let index = 0, last = ring.length - 1; index < ring.length; last = index++) {
+    const [x1, y1] = ring[index] as [number, number]
+    const [x2, y2] = ring[last] as [number, number]
+    if (y1 > lat !== y2 > lat && lon < ((x2 - x1) * (lat - y1)) / (y2 - y1) + x1) inside = !inside
+  }
+  return inside
+}
+
+function inPiece(piece: LandPiece, lon: number, lat: number): boolean {
+  return piece.fill.coordinates.some(rings => rings[0] !== undefined && inRing(rings[0], lon, lat) && !rings.slice(1).some(hole => inRing(hole, lon, lat)))
+}
+
+/** Whether a place, in chart longitude, is on the land as the chart draws it close in: the 1:10m land once it has loaded, else the 1:50m. */
+export function isDrawnLand(land: Land, lon: number, lat: number): boolean {
+  if (land.fine) return land.fine.some(tile => Math.abs(tile.centre[0] - lon) <= 12 && Math.abs(tile.centre[1] - lat) <= 12 && inPiece(tile, lon, lat))
+  return land.coarse ? inPiece(land.coarse, lon, lat) : false
+}
