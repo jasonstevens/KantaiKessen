@@ -125,8 +125,8 @@ Each step ends in something that runs. Steps 3b and 5 to 8 can go to parallel se
       to), so casemates sit where they did; a part's outline as traced, not fitted to a rectangle or circle.
     - **Effort.** Close, repetitive checking: worth running at a higher effort level, though it is the method,
       not the effort, that was wrong.
-  - **Nagato redone that way (5 December 2026); Enterprise waits for the user's review of her** (the user:
-    "Let's just stick with Nagato for now and review that before doing enterprise").
+  - **Nagato redone that way (5 December 2026), and the way settled.** The user's verdict on her: "Perfect,
+    commit that and we'll use that as the approach." Every ship drawn from overhead is traced like this.
     - `scripts/tracePlan.ts` (`npm run build:plans`) reads a plan kept in `art/plans/` (origins in its
       `README.md`): smooths the halftone, finds the hull, fits the ship's own coordinates to it and outlines
       every patch of each tone, written to `mockups/ship-study/traced/<name>.js`. It also fits the sheet's
