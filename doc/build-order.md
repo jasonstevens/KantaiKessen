@@ -152,13 +152,6 @@ Each step ends in something that runs. Steps 3b and 5 to 8 can go to parallel se
     - Her record now has the plan's levels: the bulges, the upper deck (quarterdeck and the ledges inboard of
       the bulge), the forecastle deck with a recess cut round each lower casemate, the deckhouse aft of the
       break that the catapult stands on, and the shelter deck recessed the same way round the upper casemates.
-- **Major and minor labels.** The user, 5 December 2026, of a globe at zoom 14.5 with every base named at once:
-  "we probably need to have major/minor levels for labels - particularly of fixed locations / etc - so our map
-  isn't flooded when heavily zoomed out". Today a base is named from 14 pixels to a degree, all of them at once
-  (`BASE_NAMES_SCALE` in `src/ui/chart/draw.ts`), and further out only those with the side's ships in them; names
-  that would overlap give way by rank. Not built or designed yet. The builder's proposal, for the user to settle:
-  a level to each fixed place from what the data already holds (a fleet base, a harbour, an anchorage or
-  airfield alone), each level named from its own zoom, and the grid's own labels giving way to place names.
 - **Real weather.** Replace the generated weather with the war's own, in the layers `doc/simulation/weather.md`
   sets out: the ERA5 reanalysis for 1941 to 1945 cut to the chart, the typhoon tracks of IBTrACS over it, and
   conditions recorded in action reports over those. The user has a Copernicus licence for ERA5; the download needs

@@ -3,7 +3,12 @@
 - **Setup:** choose a side and a start date, or load a saved game. Until step 4's setup screen, "New war" in the
   top bar asks for both ("Start date", "Side") and replaces the war in progress.
 - **Bases:** every base is a square on the chart in its holder's colour, filled where the player has ships in it,
-  and named when zoomed in or when it holds the player's ships. Clicking one opens its panel: who holds it, its
+  and named by its level (the user, 5 December 2026: "we probably need to have major/minor levels for labels -
+  particularly of fixed locations / etc - so our map isn't flooded when heavily zoomed out"): a fleet base at
+  any zoom, in heavier type; a harbour from 24 pixels to a degree; an anchorage or airfield alone from 60 (the
+  zooms are the builder's, `BASE_NAMES_SCALE` in `src/ui/chart/draw.ts`). One that holds the player's ships, or
+  is selected, is named at any zoom. Where names would overlap the greater place is written, and the grid's own
+  labels give way to any name. Clicking one opens its panel: who holds it, its
   position, and the player's ships there by type, with those laid up and the day each is fit for sea. An enemy
   base shows only who holds it.
 - **Save and load:** "Save game" in the top bar at any time, paused or running, under a name the player gives it;

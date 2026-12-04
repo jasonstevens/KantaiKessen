@@ -235,6 +235,8 @@ function boundsInView(view: ChartView): { west: number; east: number; south: num
   }
 }
 
+const GRID_FONT = '11px system-ui, sans-serif'
+
 function drawGrid(context: CanvasRenderingContext2D, { view }: ChartScene, path: (object: GeoPermissibleObjects) => void): void {
   const { size } = view
   const step = gridStep(view.camera.scale)
@@ -258,7 +260,6 @@ function drawGrid(context: CanvasRenderingContext2D, { view }: ChartScene, path:
 
   // Mid-morph the lines are on the move, so they go unnamed.
   if (view.blend > 0 && view.blend < 1) return
-  context.font = '11px system-ui, sans-serif'
   const globe = view.blend >= 1
   // Mercator names its lines at the canvas's edge; the globe names them where they cross the lines nearest its
   // centre, since its edge is the horizon.
@@ -266,11 +267,11 @@ function drawGrid(context: CanvasRenderingContext2D, { view }: ChartScene, path:
   const nameLon = Math.floor(chartLon(view.camera.lon) / step) * step
   for (const lon of meridians) {
     const at = project(view, { lat: globe ? nameLat : view.camera.lat, lon: fromChartLon(lon) })
-    if (at) drawText(context, gridLabel(fromChartLon(lon), 'E', 'W', step), at.x + 4, globe ? at.y + 13 : size.height - 6, COLOURS.gridLabel)
+    if (at) names.push({ text: gridLabel(fromChartLon(lon), 'E', 'W', step), x: at.x + 4, y: globe ? at.y + 13 : size.height - 6, font: GRID_FONT, rank: GRID_NAME_RANK, colour: COLOURS.gridLabel })
   }
   for (const lat of parallels) {
     const at = project(view, { lat, lon: globe ? fromChartLon(nameLon) : view.camera.lon })
-    if (at) drawText(context, gridLabel(lat, 'N', 'S', step), globe ? at.x + 4 : 6, at.y - 4, COLOURS.gridLabel)
+    if (at) names.push({ text: gridLabel(lat, 'N', 'S', step), x: globe ? at.x + 4 : 6, y: at.y - 4, font: GRID_FONT, rank: GRID_NAME_RANK, colour: COLOURS.gridLabel })
   }
 }
 
@@ -347,8 +348,26 @@ function drawNames(context: CanvasRenderingContext2D): void {
   names = []
 }
 
-/** Bases are named from this many pixels to a degree; further out only those with ships in them are. */
-const BASE_NAMES_SCALE = 14
+/**
+ * A fixed place is major or minor by its kind of port, and each kind is named from its own number of pixels to a
+ * degree, so the chart far out names the fleet bases and fills in as it closes. A base with the side's ships in it,
+ * or the one selected, is named at any distance.
+ */
+const BASE_NAMES_SCALE: Record<BaseView['port'], number> = {
+  anchorage: 60,
+  fleetBase: 0,
+  harbour: 24,
+}
+
+/** Where names would overlap the greater place is written: after task forces, and before the grid's own labels. */
+const BASE_NAME_RANK: Record<BaseView['port'], number> = {
+  anchorage: 2.4,
+  fleetBase: 2,
+  harbour: 2.2,
+}
+
+/** The grid's labels are written last, so any other name lying there takes the place. */
+const GRID_NAME_RANK = 9
 
 /** A base: a square in its holder's colour, filled where the viewing side has ships in it, and its name. */
 function drawBase(context: CanvasRenderingContext2D, { view, side, selectedBaseId }: ChartScene, base: BaseView): void {
@@ -366,8 +385,9 @@ function drawBase(context: CanvasRenderingContext2D, { view, side, selectedBaseI
     context.lineWidth = 1
     context.strokeRect(x - half - 4, y - half - 4, half * 2 + 8, half * 2 + 8)
   }
-  if (view.camera.scale >= BASE_NAMES_SCALE || base.ships.length > 0 || base.id === selectedBaseId) {
-    names.push({ text: base.name, x: x + half + 5, y: y + 4, font: '11px system-ui, sans-serif', rank: base.id === selectedBaseId ? 0 : 2 })
+  if (view.camera.scale >= BASE_NAMES_SCALE[base.port] || base.ships.length > 0 || base.id === selectedBaseId) {
+    const major = base.port === 'fleetBase'
+    names.push({ text: base.name, x: x + half + 5, y: y + 4, font: `${major ? '600 12px' : '11px'} system-ui, sans-serif`, rank: base.id === selectedBaseId ? 0 : BASE_NAME_RANK[base.port] })
   }
 }
 

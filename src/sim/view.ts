@@ -7,7 +7,7 @@ import type { SimTime } from './core/clock.ts'
 import { aloft, available, cannotOperate, flightCount, homeInfo, homeKey, isAirborne, staffRuns } from './air/squadrons.ts'
 import type { AirMission, FlightPhase, Home } from './air/types.ts'
 import { stations } from './combat/formation.ts'
-import type { AircraftRole, CraftKind, Experience, GameData, Navy, ShipClass, ShipType } from './data/schema.ts'
+import type { AircraftRole, Base, CraftKind, Experience, GameData, Navy, ShipClass, ShipType } from './data/schema.ts'
 import type { Contact } from './detect/contacts.ts'
 import type { Message } from './detect/messages.ts'
 import { flotillaPosition } from './logistics/flotilla.ts'
@@ -410,6 +410,8 @@ export interface BaseView {
   name: string
   position: Position
   side: Side
+  /** What kind of port it is, which sets how far out the chart names it. */
+  port: Base['port']
   /** What can fly from it, and for the side that holds it how badly its field is cratered, 0 to 1. */
   airfield?: { land: boolean; seaplanes: boolean; damage?: number }
   /** The viewing side's ships lying there, those laid up among them. Empty at the enemy's bases. */
@@ -806,6 +808,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         name: record.name,
         position: { ...record.position },
         side: base.side,
+        port: record.port,
         ...(record.airfield && { airfield: { ...record.airfield, ...(base.side === side && { damage: base.airfieldDamage ?? 0 }) } }),
         ships: base.side === side ? own.filter(ship => ship.base === base.id).flatMap(ship => views.get(ship.id) ?? []) : [],
         ...(base.side === side && { stocks: { oilTons: Math.round(base.oilTons), suppliesTons: Math.round(base.suppliesTons), roomOilTons: roomOf(record).oilTons, roomSuppliesTons: roomOf(record).suppliesTons } }),
