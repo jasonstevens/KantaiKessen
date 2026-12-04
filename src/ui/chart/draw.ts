@@ -274,15 +274,24 @@ function drawGrid(context: CanvasRenderingContext2D, { view }: ChartScene, path:
   }
 }
 
+/** How far beyond the canvas's edges drawing is cut off, in pixels: room for a line's width and a symbol's. */
+const CLIP_MARGIN = 40
+const PARALLEL_DASH = [10, 6]
+
 /** The equator and the tropics: dashed lines across the chart, each named. */
 function drawNamedParallels(context: CanvasRenderingContext2D, { view }: ChartScene, path: (object: GeoPermissibleObjects) => void): void {
   context.strokeStyle = COLOURS.parallel
   context.lineWidth = 1
-  context.setLineDash([10, 6])
+  context.setLineDash(PARALLEL_DASH)
+  // A line cut off at the canvas's edge starts its dashes there; they are kept in step with the line's true start,
+  // so they stay on the sea as the chart is dragged.
+  const start = view.blend <= 0 ? project(view, { lat: 0, lon: fromChartLon(CHART_WEST) }) : undefined
+  context.lineDashOffset = start && start.x < -CLIP_MARGIN ? (-CLIP_MARGIN - start.x) % (PARALLEL_DASH[0]! + PARALLEL_DASH[1]!) : 0
   context.beginPath()
   path({ type: 'MultiLineString', coordinates: NAMED_PARALLELS.map(parallel => parallelLine(parallel.lat, CHART_WEST, CHART_EAST)) })
   context.stroke()
   context.setLineDash([])
+  context.lineDashOffset = 0
   if (view.blend > 0 && view.blend < 1) return
   context.font = 'italic 11px system-ui, sans-serif'
   const bounds = boundsInView(view)
@@ -544,7 +553,10 @@ export function drawChart(context: CanvasRenderingContext2D, scene: ChartScene, 
     context.globalAlpha = 1
   }
 
-  const path = geoPath(screenProjection(view), context)
+  // Everything is cut to the canvas before it is drawn. Close in, the sea, a parallel or a grid line is millions of
+  // pixels long, nearly all of it off the canvas, and the browser is slow to draw what it then throws away: a
+  // dashed line worst of all.
+  const path = geoPath(screenProjection(view).clipExtent([[-CLIP_MARGIN, -CLIP_MARGIN], [size.width + CLIP_MARGIN, size.height + CLIP_MARGIN]]), context)
   context.beginPath()
   path(CHART_SEA)
   context.fillStyle = COLOURS.sea

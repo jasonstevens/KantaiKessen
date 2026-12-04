@@ -229,6 +229,11 @@ palette of its own. No sound in this plan.
   staff's stations), "Radius (nautical miles)", "Hunt", "Order patrol" and "End patrol".
 - **Forces tree:** "Staff convoys" and "Staff submarine patrols" are lists of their own, closed until wanted, and
   "Left to the staff" under them has "Convoys" and "Submarine patrols".
+- **Drawing is cut to the canvas (5 December 2026).** The sea, the grid, the equator and tropics and routes are
+  clipped to the canvas, with a 40-pixel margin, before they are drawn (`clipExtent` on the projection in
+  `drawChart`). Without it the chart slowed badly between zooms of about 22,000 and 150,000 even over open sea
+  (the user's report): at 47,500 a parallel is a dashed line nine million pixels long and the sea a polygon that
+  size, which the browser was slow to draw and discard. The dashes are kept in step with the line's true start.
 - **Zoom (5 December 2026):** above the scale bar, "Zoom" and a number: pixels to a degree at the centre of the
   chart, to three figures (`formatZoom` in `scaleBar.ts`). It is there to quote when reporting how the chart behaves
   at a zoom, and is in the unit the code's own thresholds use: ships are drawn from 1,500 (`BATTLE_SCALE`), the
