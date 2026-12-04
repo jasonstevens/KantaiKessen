@@ -125,6 +125,29 @@ Each step ends in something that runs. Steps 3b and 5 to 8 can go to parallel se
       to), so casemates sit where they did; a part's outline as traced, not fitted to a rectangle or circle.
     - **Effort.** Close, repetitive checking: worth running at a higher effort level, though it is the method,
       not the effort, that was wrong.
+  - **Nagato redone that way (5 December 2026); Enterprise waits for the user's review of her** (the user:
+    "Let's just stick with Nagato for now and review that before doing enterprise").
+    - `scripts/tracePlan.ts` (`npm run build:plans`) reads a plan kept in `art/plans/` (origins in its
+      `README.md`): smooths the halftone, finds the hull, fits the ship's own coordinates to it and outlines
+      every patch of each tone, written to `mockups/ship-study/traced/<name>.js`. It also fits the sheet's
+      side view from its ruled height lines, so heights are read against a scale.
+    - `mockups/ship-study/trace.html`, opened as a file, lays the plan, the side view, the traced patches and
+      the record's outlines over one another for any stretch of the ship (its address takes `from`, `to`,
+      `top`, `bottom` and `width`). The record is right when its outlines sit on the plan's edges there.
+    - From the pixels directly: the hull's breadth at each station, the four gun houses' outlines, and the
+      centre and size of every round fitting (the eighteen casemates, the searchlight platforms, the mounts).
+      The hull's two edges are printed differently (one lit, one in shadow), which put its fitted centre line
+      a twentieth of a percent of her length off; the script now sets it midway between the paired fittings.
+    - By eye, over the smoothed plan at 150 to 200 pixels to a percent of her length with a quarter-percent
+      grid, then checked with the overlay: the corners of the decks and platforms. The tones separate the
+      steel decks from the planked ones and the shadows, but one patch is often several things, so what each
+      edge belongs to is still read, with the sheet's small line plan as the key.
+    - What the plan doesn't settle: the pagoda above its lowest tier (only stretches of each tier's edge show
+      under the tiers above; the rest is filled in between them, with the side view's reach and heights), and
+      the port side wherever it lies under the superstructure's shadow, which is the starboard side mirrored.
+    - Her record now has the plan's levels: the bulges, the upper deck (quarterdeck and the ledges inboard of
+      the bulge), the forecastle deck with a recess cut round each lower casemate, the deckhouse aft of the
+      break that the catapult stands on, and the shelter deck recessed the same way round the upper casemates.
 - **Major and minor labels.** The user, 5 December 2026, of a globe at zoom 14.5 with every base named at once:
   "we probably need to have major/minor levels for labels - particularly of fixed locations / etc - so our map
   isn't flooded when heavily zoomed out". Today a base is named from 14 pixels to a degree, all of them at once

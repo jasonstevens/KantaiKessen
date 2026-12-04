@@ -27,7 +27,9 @@
       <p>
         Both ships are traced from wartime recognition manuals in the public domain, part by part with heights, and
         drawn from those records by the page: nothing here is a picture file. Tick “Tracing over the plan” to check
-        the tracing against its source.
+        the tracing against its source. Nagato has been redone from the 600 dpi scan of her plan, outlined by
+        script; <a href="trace.html?ship=nagato&amp;from=36&amp;to=70">the tracing check</a> shows her record over the
+        plan stretch by stretch. Enterprise is still the first tracing.
       </p>
       <div class="controls">
         <label>Sun from <input id="bearing" type="range" min="0" max="359" value="315" /><output id="bearingOut"></output></label>
@@ -58,10 +60,11 @@
       <h2>Nagato</h2>
       <canvas id="nagato" data-ship="nagato"></canvas>
       <figure>
-        <img src="source/nagato-plan.jpg" alt="The plan of the Nagato class in ONI 41-42" />
+        <img src="../../art/plans/nagato-oni-41-42.jpg" alt="The plan of the Nagato class in ONI 41-42" />
         <figcaption>
           The source: ONI 41-42, “Japanese Naval Vessels”, Division of Naval Intelligence, October 1942,
-          <a href="https://archive.org/details/oni-4142">https://archive.org/details/oni-4142</a> (Public Domain Mark).
+          <a href="https://archive.org/details/oni-4142">https://archive.org/details/oni-4142</a> (Public Domain Mark),
+          from its 600 dpi scans.
         </figcaption>
       </figure>
       <details>
@@ -73,6 +76,7 @@
       <p>The same drawing at smaller sizes and other headings, as a force would show on the chart. The sun stays where it is set above.</p>
       <canvas id="sizes"></canvas>
     </main>
+    <script src="traced/nagato.js"></script>
     <script src="ships.js"></script>
     <script src="render.js"></script>
     <script>
@@ -113,8 +117,16 @@
           drawSea(context)
           const plan = plans[canvas.dataset.ship]
           if (overlay && plan.complete) {
-            const high = (100 * ship.plan.height) / ship.plan.width
-            context.drawImage(plan, view.x - 50 * scale, view.y + (ship.plan.centreY - high / 2) * scale, 100 * scale, high * scale)
+            if (ship.plan.traced) {
+              // A plan the tracer has placed: its pixels go where the trace's own transform puts them.
+              const [a, b, c, d, e, f] = TRACED[ship.plan.traced].toShip
+              context.setTransform(scale * a, scale * b, scale * c, scale * d, view.x + (e - 50) * scale, view.y + f * scale)
+              context.drawImage(plan, 0, 0)
+              context.setTransform(1, 0, 0, 1, 0, 0)
+            } else {
+              const high = (100 * ship.plan.height) / ship.plan.width
+              context.drawImage(plan, view.x - 50 * scale, view.y + (ship.plan.centreY - high / 2) * scale, 100 * scale, high * scale)
+            }
             context.globalAlpha = 0.55
           }
           drawShip(context, scratch, ship, view, light, { ...options, underWay: options.underWay && !overlay })

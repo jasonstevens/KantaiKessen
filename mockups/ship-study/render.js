@@ -46,6 +46,8 @@ function capsuleOf([x0, x1, y0, y1], sides = 9) {
 }
 
 const mirrored = (poly) => poly.map(([x, y]) => [x, -y]).reverse()
+/** A shape that is the same on both sides, from its starboard half: points from one end to the other, y at or over 0. */
+const bothSides = (half) => [...half, ...half.filter(([, y]) => y > 0).map(([x, y]) => [x, -y]).reverse()]
 const inset = (poly, by) => {
   const [cx, cy] = centre(poly)
   return poly.map(([x, y]) => {
@@ -142,7 +144,8 @@ function bevel(context, env, poly, strength = 1) {
   trace(context, poly)
   context.clip()
   context.lineWidth = Math.max(0.22, 2.4 / env.scale)
-  context.lineCap = 'round'
+  // Square ends: round ones overlap at each corner, and a finely traced outline then prints as a row of dots.
+  context.lineCap = 'butt'
   for (let i = 0; i < poly.length; i++) {
     const a = poly[i]
     const b = poly[(i + 1) % poly.length]
@@ -179,6 +182,19 @@ function flat(context, env, poly, colour, options = {}) {
   context.save()
   context.clip()
   options.surface?.()
+  if (options.wall) {
+    // A screen round the edge shades the floor inside it on the sun's side: all of the floor that the same
+    // outline, moved down-sun by the screen's shadow, doesn't cover.
+    const reach = options.wall * env.perUnit
+    context.beginPath()
+    for (const [dx, dy] of [[0, 0], [env.cast[0] * reach, env.cast[1] * reach]]) {
+      context.moveTo(poly[0][0] + dx, poly[0][1] + dy)
+      for (let i = 1; i < poly.length; i++) context.lineTo(poly[i][0] + dx, poly[i][1] + dy)
+      context.closePath()
+    }
+    context.fillStyle = 'rgba(0, 0, 0, 0.4)'
+    context.fill('evenodd')
+  }
   grain(context, options.grain ?? 0.5)
   context.restore()
   bevel(context, env, poly, options.bevel ?? 1)
@@ -256,12 +272,20 @@ const DECOR = {
     context.setLineDash([])
   },
   dots(context, env, part) {
-    context.fillStyle = 'rgba(48, 50, 52, 0.85)'
+    context.fillStyle = part.light ? 'rgba(206, 208, 204, 0.9)' : 'rgba(48, 50, 52, 0.85)'
     for (const [x, y] of part.at) {
       context.beginPath()
       context.arc(x, y, part.r, 0, 2 * Math.PI)
       context.fill()
     }
+  },
+  hatch(context, env, part) {
+    const [x0, x1, y0, y1] = part.rect
+    context.fillStyle = 'rgba(196, 198, 194, 0.9)'
+    context.fillRect(x0, y0, x1 - x0, y1 - y0)
+    context.strokeStyle = 'rgba(30, 30, 30, 0.6)'
+    context.lineWidth = 0.06
+    context.strokeRect(x0, y0, x1 - x0, y1 - y0)
   },
   lift(context, env, part) {
     const x = part.x - part.length / 2
@@ -360,7 +384,7 @@ function build(ship, options) {
     const sides = part.mirror ? [1, -1] : [1]
     for (const side of sides) {
       const flip = (poly) => (side === 1 ? poly : mirrored(poly))
-      const shape = () => flip(part.poly ?? (part.rect ? rectOf(part.rect) : part.circle ? circleOf(part.circle) : capsuleOf(part.capsule)))
+      const shape = () => flip(part.half ? bothSides(part.half) : (part.poly ?? (part.rect ? rectOf(part.rect) : part.circle ? circleOf(part.circle) : capsuleOf(part.capsule))))
       switch (part.kind) {
         case 'aircraft': {
           const m = (ship.planLengthFt * 0.3048) / 100
@@ -383,16 +407,17 @@ function build(ship, options) {
         case 'block': {
           const poly = shape()
           const colour = colours[part.colour]
-          add(poly, part.z0 ?? 0, part.z, (context, env) => flat(context, env, poly, colour), { receives: part.receives === true })
+          add(poly, part.z0 ?? 0, part.z, (context, env) => flat(context, env, poly, colour, { wall: part.wall && part.wall / feet }), { receives: part.receives === true })
           break
         }
         case 'casemate': {
+          // A gun in the ship's side, a deck down: its rounded shield stands in a recess cut into the deck above,
+          // flush with it, and its barrel lies along the recess's floor.
           const y = part.y * side
-          const dir = part.dir * side
-          const barrel = barrelOf(part.x, y, dir, part.length, 0.26)
-          const dome = circleOf([part.x, y, 0.62], 16)
-          add(barrel, part.z - 2, part.z, (context, env) => drawBarrel(context, env, barrel, colours.upper))
-          add(dome, part.z - 6, part.z + 2, (context, env) => flat(context, env, dome, colours.upperLight, { grain: 0.3 }))
+          const barrel = barrelOf(part.x, y, part.dir * side, part.length, 0.17)
+          const shield = circleOf([part.x, y, part.r ?? 0.4], 18)
+          add(barrel, part.z0 + 2, part.z0 + 3.5, (context, env) => drawBarrel(context, env, barrel, colours.upperLight))
+          add(shield, part.z0, part.z, (context, env) => flat(context, env, shield, shade(colours.upperLight, 0.12), { grain: 0.3 }))
           break
         }
         case 'catapult': {
@@ -414,7 +439,7 @@ function build(ship, options) {
           break
         }
         case 'deck': {
-          const body = part.hull ? hullOutline(ship.hull, part.hull.from, part.hull.to, part.hull.inset) : part.poly
+          const body = part.hull ? hullOutline(ship.hull, part.hull.from, part.hull.to, part.hull.inset) : part.half ? bothSides(part.half) : part.poly
           // A deck that ends in a point: its after end is replaced by the points given.
           const poly = part.tail ? [...body.slice(0, body.length / 2), ...body.slice(body.length / 2, -1), ...part.tail] : body
           const colour = part.surface === 'flight' ? paint.flight : part.surface === 'planking' ? paint.deck : paint.steel
@@ -461,8 +486,8 @@ function build(ship, options) {
           break
         }
         case 'gun': {
-          const barrel = barrelOf(part.x, part.y, part.dir, part.length, 0.22)
-          const mount = circleOf([part.x, part.y, 0.42], 14)
+          const barrel = barrelOf(part.x, part.y * side, part.dir * side, part.length, part.r ? part.r * 0.5 : 0.22)
+          const mount = circleOf([part.x, part.y * side, part.r ?? 0.42], 14)
           add(barrel, part.z - 2, part.z, (context, env) => drawBarrel(context, env, barrel, colours.upper))
           add(mount, part.z - 6, part.z, (context, env) => flat(context, env, mount, colours.upperLight, { grain: 0.3 }))
           break
@@ -471,8 +496,8 @@ function build(ship, options) {
           const [x0, y0] = part.from
           const [x1, y1] = part.to
           const length = Math.hypot(x1 - x0, y1 - y0)
-          const poly = barrelOf(x0, y0, (Math.atan2(y1 - y0, x1 - x0) * 180) / Math.PI, length, 0.36)
-          add(poly, part.z - 2, part.z, (context, env) => drawBarrel(context, env, poly, colours.upper))
+          const poly = barrelOf(x0, y0, (Math.atan2(y1 - y0, x1 - x0) * 180) / Math.PI, length, part.width ?? 0.36)
+          add(poly, part.z - 2, part.z, (context, env) => drawBarrel(context, env, poly, part.light ? shade(colours.upperLight, 0.35) : colours.upper), { casts: part.casts !== false })
           break
         }
         case 'mast': {
@@ -490,41 +515,92 @@ function build(ship, options) {
           })
           break
         }
-        case 'tub': {
+        case 'mount': {
+          // A shielded twin mount: its gun house, and its barrels out of one face of it.
+          const house = flip(rectOf(part.rect))
+          const dir = part.dir * side
+          const along = [Math.cos((dir * Math.PI) / 180), Math.sin((dir * Math.PI) / 180)]
+          for (const [bx, by] of part.barrels) {
+            const barrel = barrelOf(bx, by * side, dir, part.length, 0.15)
+            add(barrel, part.z - 4, part.z - 2.5, (context, env) => drawBarrel(context, env, barrel, colours.upperLight))
+          }
+          add(house, part.z - 7, part.z, (context, env) => {
+            flat(context, env, house, colours.upperLight, { grain: 0.3 })
+            // The roof's ridges, running the way the guns point.
+            const box = boxOf(house)
+            context.strokeStyle = 'rgba(20, 22, 24, 0.3)'
+            context.lineWidth = Math.max(0.05, 0.7 / env.scale)
+            context.beginPath()
+            for (const t of [0.3, 0.5, 0.7]) {
+              if (Math.abs(along[1]) > 0.5) {
+                context.moveTo(box.x0 + (box.x1 - box.x0) * t, box.y0 + 0.15)
+                context.lineTo(box.x0 + (box.x1 - box.x0) * t, box.y1 - 0.15)
+              } else {
+                context.moveTo(box.x0 + 0.15, box.y0 + (box.y1 - box.y0) * t)
+                context.lineTo(box.x1 - 0.15, box.y0 + (box.y1 - box.y0) * t)
+              }
+            }
+            context.stroke()
+          })
+          break
+        }
+        case 'searchlight': {
+          // A round platform with its searchlight on it.
           const y = part.y * side
-          const wall = circleOf([part.x, y, part.r])
-          const floor = circleOf([part.x, y, part.r - 0.2])
-          const shield = rectOf([part.x - 0.55, part.x + 0.55, y - 0.5, y + 0.5])
-          add(wall, part.z - 8, part.z - 3, (context, env) => {
-            flat(context, env, wall, colours.upperLight)
-            trace(context, floor)
-            context.fillStyle = shade(colours.steel, -0.2)
+          const platform = circleOf([part.x, y, part.r], 22)
+          const drum = circleOf([part.x + 0.05, y, part.r * 0.42], 14)
+          add(platform, part.z - 3, part.z, (context, env) => flat(context, env, platform, shade(colours.upperLight, 0.18), { grain: 0.3, wall: 2.5 / feet }), { receives: true })
+          add(drum, part.z, part.z + 5, (context, env) => {
+            flat(context, env, drum, '#3a3d40', { grain: 0.2 })
+            const lens = circleOf([part.x + 0.05, y, part.r * 0.2], 10)
+            trace(context, lens)
+            context.fillStyle = 'rgba(205, 215, 222, 0.75)'
             context.fill()
           })
-          for (const across of [-0.22, 0.22]) {
-            const barrel = barrelOf(part.x + across, y, part.dir * side, 1.25, 0.14)
-            add(barrel, part.z - 2, part.z, (context, env) => drawBarrel(context, env, barrel, colours.upper))
-          }
-          add(shield, part.z - 5, part.z, (context, env) => flat(context, env, shield, colours.upper, { grain: 0.3 }))
+          break
+        }
+        case 'tub': {
+          // A round screen with a floor inside it, which the screen shades on the sun's side.
+          const y = part.y * side
+          const wall = circleOf([part.x, y, part.r], 26)
+          const floor = circleOf([part.x, y, part.r - 0.13], 26)
+          add(wall, part.z0, part.z, (context, env) => {
+            flat(context, env, wall, colours.upperLight, { grain: 0.3 })
+            trace(context, floor)
+            context.fillStyle = shade(colours.steel, -0.05)
+            context.fill()
+            context.save()
+            context.clip()
+            const reach = ((part.z - part.z0) / feet) * env.perUnit
+            context.beginPath()
+            for (const [dx, dy] of [[0, 0], [env.cast[0] * reach, env.cast[1] * reach]]) {
+              context.moveTo(floor[0][0] + dx, floor[0][1] + dy)
+              for (let i = 1; i < floor.length; i++) context.lineTo(floor[i][0] + dx, floor[i][1] + dy)
+              context.closePath()
+            }
+            context.fillStyle = 'rgba(0, 0, 0, 0.42)'
+            context.fill('evenodd')
+            context.restore()
+          })
           break
         }
         case 'turret': {
+          // The gun house from its traced half outline (x rising, half its width at each), on its barbette, with
+          // its guns out of the end it faces.
+          const house = bothSides(part.half)
           const forward = part.dir === 0
-          const face = forward ? part.x1 : part.x0
-          const back = forward ? part.x0 : part.x1
+          const face = forward ? part.half[part.half.length - 1][0] : part.half[0][0]
+          const back = forward ? part.half[0][0] : part.half[part.half.length - 1][0]
           const toFace = forward ? 1 : -1
-          const w = part.halfWidth
-          const length = Math.abs(part.x1 - part.x0)
-          const half = [[back, w * 0.62], [back + toFace * length * 0.14, w], [back + toFace * length * 0.62, w], [face - toFace * length * 0.08, w * 0.7], [face, w * 0.52]]
-          const house = [...half, ...half.map(([x, y]) => [x, -y]).reverse()]
-          const barbette = circleOf([(part.x0 + part.x1) / 2, 0, w * 0.97], 26)
-          add(barbette, 0, part.barbetteZ, (context, env) => flat(context, env, barbette, shade(colours.upper, -0.12)), { receives: true })
+          const length = Math.abs(face - back)
+          const widest = Math.max(...part.half.map((point) => point[1]))
+          const barbette = circleOf([part.barbette[0], 0, part.barbette[1]], 30)
+          add(barbette, part.z0 ?? 0, part.barbetteZ, (context, env) => flat(context, env, barbette, shade(colours.upper, -0.12)), { receives: true })
           for (const y of part.barrels) {
-            const reach = Math.abs(part.barrelTo - face)
-            const barrel = barrelOf(face, y, part.dir, reach, 0.46)
-            const bag = rectOf(forward ? [face - 0.1, face + 0.75, y - 0.36, y + 0.36] : [face - 0.75, face + 0.1, y - 0.36, y + 0.36])
-            add(barrel, part.z - 7, part.z - 4, (context, env) => {
-              drawBarrel(context, env, barrel, colours.upper)
+            const barrel = barrelOf(face - toFace * 0.3, y, part.dir, Math.abs(part.muzzle - face) + 0.3, 0.36)
+            const bag = capsuleOf(forward ? [face - 0.45, face + 1.15, y - 0.27, y + 0.27] : [face - 1.15, face + 0.45, y - 0.27, y + 0.27], 5)
+            add(barrel, part.barrelZ - 1.5, part.barrelZ + 1, (context, env) => drawBarrel(context, env, barrel, colours.upper))
+            add(bag, part.barrelZ - 2, part.barrelZ + 1.5, (context, env) => {
               trace(context, bag)
               context.fillStyle = colours.bag ?? colours.upperLight
               context.fill()
@@ -533,17 +609,22 @@ function build(ship, options) {
           }
           add(house, part.barbetteZ, part.z, (context, env) => {
             flat(context, env, house, colours.upperLight, { bevel: 1.2 })
-            // The roof's plates, and the rangefinder's ends standing out of her sides.
-            context.strokeStyle = 'rgba(20, 22, 24, 0.28)'
+            // The roof's plates, and the rangefinder's hoods at its sides.
+            context.strokeStyle = 'rgba(20, 22, 24, 0.26)'
             context.lineWidth = Math.max(0.05, 0.7 / env.scale)
             context.beginPath()
-            for (const y of part.barrels) {
-              context.moveTo(back + toFace * length * 0.2, y)
-              context.lineTo(face - toFace * length * 0.12, y)
+            for (const t of [0.34, 0.66]) {
+              context.moveTo(back + toFace * length * t, -widest * 0.9)
+              context.lineTo(back + toFace * length * t, widest * 0.9)
             }
-            context.moveTo(back + toFace * length * 0.3, -w * 0.94)
-            context.lineTo(back + toFace * length * 0.3, w * 0.94)
             context.stroke()
+            for (const y of [-widest * 0.82, widest * 0.82]) {
+              const hood = rectOf([back + toFace * length * 0.2 - 0.22, back + toFace * length * 0.2 + 0.22, y - 0.2, y + 0.2])
+              trace(context, hood)
+              context.fillStyle = shade(colours.upperLight, 0.1)
+              context.fill()
+              bevel(context, env, hood, 0.8)
+            }
           }, { receives: true })
           break
         }
@@ -636,7 +717,7 @@ function drawShip(context, scratch, ship, view, light, options) {
   const away = [-Math.sin((light.bearing * Math.PI) / 180), Math.cos((light.bearing * Math.PI) / 180)]
   const cast = [away[0] * Math.cos(turn) + away[1] * Math.sin(turn), -away[0] * Math.sin(turn) + away[1] * Math.cos(turn)]
   const perUnit = 1 / Math.tan((light.height * Math.PI) / 180)
-  const env = { scale: view.scale, toSun: [-cast[0], -cast[1]] }
+  const env = { scale: view.scale, toSun: [-cast[0], -cast[1]], cast, perUnit }
   const items = build(ship, options)
   const beam = Math.max(...ship.hull.map((point) => point[1]))
 

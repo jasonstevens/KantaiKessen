@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Tracing check</title>
+    <style>
+      body { margin: 0; background: #10161c; color: #d5dde3; font: 14px/1.5 system-ui, sans-serif; }
+      main { padding: 16px; }
+      h1 { font-size: 20px; margin: 0 0 4px; }
+      p { margin: 4px 0 10px; max-width: 980px; color: #a9b6c0; }
+      canvas { display: block; background: #f3efe6; }
+      .controls { display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; padding: 8px 0 12px; }
+      .controls label { display: flex; gap: 6px; align-items: center; }
+      .controls input[type='number'] { width: 5em; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Tracing check</h1>
+      <p>
+        A stretch of a ship's source plan, with what <code>scripts/tracePlan.ts</code> outlined from its tones and what
+        her record (<code>ships.js</code>) makes of it drawn over it. The grid is in hundredths of her length: along
+        from the stern, and out from the centre line with starboard downward.
+      </p>
+      <div class="controls">
+        <label>Ship <select id="ship"></select></label>
+        <label>From <input id="from" type="number" step="1" /></label>
+        <label>To <input id="to" type="number" step="1" /></label>
+        <label><input id="side" type="checkbox" checked /> Side view</label>
+        <label><input id="plan" type="checkbox" checked /> Plan</label>
+        <label><input id="smooth" type="checkbox" checked /> Smoothed</label>
+        <label><input id="parts" type="checkbox" checked /> Record</label>
+        <label><input id="bright" type="checkbox" /> Bright patches</label>
+        <label><input id="light" type="checkbox" /> Light patches</label>
+        <label><input id="lit" type="checkbox" /> Lit deck</label>
+        <label><input id="shadow" type="checkbox" /> Shadows</label>
+        <label><input id="ids" type="checkbox" checked /> Numbers</label>
+      </div>
+      <canvas id="sideView"></canvas>
+      <canvas id="view"></canvas>
+    </main>
+    <script src="traced/nagato.js"></script>
+    <script src="ships.js"></script>
+    <script src="render.js"></script>
+    <script>
+      'use strict'
+      const query = new URLSearchParams(location.search)
+      const value = (id) => document.getElementById(id)
+      const LEVELS = { bright: '#ff2fd0', light: '#ff7a00', lit: '#00a2ff', shadow: '#19c37d' }
+      for (const name of Object.keys(TRACED)) value('ship').add(new Option(SHIPS[name]?.name ?? name, name))
+      value('ship').value = query.get('ship') ?? Object.keys(TRACED)[0]
+      value('from').value = query.get('from') ?? 0
+      value('to').value = query.get('to') ?? 100
+      for (const id of ['side', 'plan', 'smooth', 'parts', 'ids', ...Object.keys(LEVELS)]) if (query.has(id)) value(id).checked = query.get(id) === '1'
+      const plans = {}
+      const sides = {}
+
+      /** The sheet's side view over the same stretch, ruled every five feet above the waterline. */
+      function drawSide(name, traced, from, to, width, scale) {
+        const canvas = value('sideView')
+        const profile = traced.profile
+        const shown = value('side').checked && profile
+        canvas.style.display = shown ? 'block' : 'none'
+        if (!shown) return
+        const topFt = Number(query.get('sideTop') ?? 145)
+        const bottomFt = Number(query.get('sideBottom') ?? -6)
+        const perUnit = (profile.bow - profile.stern) / 100
+        const zoom = scale / perUnit
+        const perFoot = profile.pixelsPerFoot * zoom
+        canvas.width = width
+        canvas.height = Math.round((topFt - bottomFt) * perFoot)
+        canvas.style.width = `${width}px`
+        canvas.style.marginBottom = '6px'
+        const context = canvas.getContext('2d')
+        const image = (sides[name] ??= Object.assign(new Image(), { onload: draw, src: traced.profileFile }))
+        if (image.complete && image.naturalWidth > 0) {
+          context.setTransform(zoom, 0, 0, zoom, -(profile.stern + from * perUnit) * zoom, -(profile.waterline - topFt * profile.pixelsPerFoot) * zoom)
+          if (value('smooth').checked) context.filter = `blur(${(zoom * 1.6).toFixed(1)}px)`
+          context.drawImage(image, 0, 0)
+          context.filter = 'none'
+        }
+        context.setTransform(1, 0, 0, 1, 0, 0)
+        context.font = '11px system-ui, sans-serif'
+        for (let feet = Math.ceil(bottomFt / 5) * 5; feet <= topFt; feet += 5) {
+          const y = Math.round((topFt - feet) * perFoot) + 0.5
+          context.strokeStyle = `rgba(0, 90, 200, ${feet === 0 ? 0.9 : feet % 15 === 0 ? 0.55 : 0.22})`
+          context.beginPath()
+          context.moveTo(0, y)
+          context.lineTo(width, y)
+          context.stroke()
+          if (feet % 15 === 0) {
+            context.lineWidth = 3
+            context.strokeStyle = 'rgba(255, 255, 255, 0.85)'
+            context.strokeText(`${feet} ft`, 3, y - 3)
+            context.fillStyle = '#0050b0'
+            context.fillText(`${feet} ft`, 3, y - 3)
+            context.lineWidth = 1
+          }
+        }
+        const step = scale >= 40 ? 1 : 5
+        for (let at = Math.ceil(from / step) * step; at <= to + 1e-9; at += step) {
+          const x = Math.round((at - from) * scale) + 0.5
+          context.strokeStyle = `rgba(200, 0, 0, ${at % 5 === 0 ? 0.6 : 0.25})`
+          context.beginPath()
+          context.moveTo(x, 0)
+          context.lineTo(x, canvas.height)
+          context.stroke()
+          context.fillStyle = '#b00000'
+          context.fillText(String(at), x + 3, 11)
+        }
+      }
+
+      function draw() {
+        const name = value('ship').value
+        const traced = TRACED[name]
+        const from = Number(value('from').value)
+        const to = Math.max(from + 1, Number(value('to').value))
+        // The whole beam when the stretch is long; a half of it, or a band, when asked for.
+        const top = Number(query.get('top') ?? -8.2)
+        const bottom = Number(query.get('bottom') ?? 8.2)
+        const width = Number(query.get('width') ?? 1600)
+        const scale = width / (to - from)
+        drawSide(name, traced, from, to, width, scale)
+        const canvas = value('view')
+        canvas.width = width
+        canvas.height = Math.round((bottom - top) * scale)
+        canvas.style.width = `${width}px`
+        const context = canvas.getContext('2d')
+        const place = () => context.setTransform(scale, 0, 0, scale, -from * scale, -top * scale)
+
+        if (value('plan').checked) {
+          const image = (plans[name] ??= Object.assign(new Image(), { onload: draw, src: traced.file }))
+          if (image.complete && image.naturalWidth > 0) {
+            const [a, b, c, d, e, f] = traced.toShip
+            context.setTransform(scale * a, scale * b, scale * c, scale * d, scale * (e - from), scale * (f - top))
+            if (traced.flip) context.transform(-1, 0, 0, 1, traced.width, 0)
+            // Close in, the print's halftone dots are smoothed away so its tones can be read.
+            context.imageSmoothingEnabled = true
+            if (value('smooth').checked) context.filter = `blur(${(scale * a * 2.2).toFixed(1)}px)`
+            context.drawImage(image, 0, 0)
+            context.filter = 'none'
+          }
+        }
+
+        // The grid: every hundredth, with quarters between when there is room, and every fifth heavier.
+        context.setTransform(1, 0, 0, 1, 0, 0)
+        const step = scale >= 150 ? 0.25 : scale >= 40 ? 1 : 5
+        context.font = '11px system-ui, sans-serif'
+        const line = (x0, y0, x1, y1, weight) => {
+          context.strokeStyle = `rgba(200, 0, 0, ${weight})`
+          context.lineWidth = 1
+          context.beginPath()
+          context.moveTo(Math.round(x0) + 0.5, Math.round(y0) + 0.5)
+          context.lineTo(Math.round(x1) + 0.5, Math.round(y1) + 0.5)
+          context.stroke()
+        }
+        const weight = (at) => (Math.abs(at / 5 - Math.round(at / 5)) < 1e-6 ? 0.75 : Math.abs(at - Math.round(at)) < 1e-6 ? 0.42 : 0.16)
+        const label = (text, x, y, colour) => {
+          context.lineWidth = 3
+          context.strokeStyle = 'rgba(255, 255, 255, 0.85)'
+          context.strokeText(text, x, y)
+          context.fillStyle = colour
+          context.fillText(text, x, y)
+        }
+        for (let at = Math.ceil(from / step) * step; at <= to + 1e-9; at += step) {
+          line((at - from) * scale, 0, (at - from) * scale, canvas.height, weight(at))
+          if (Math.abs(at - Math.round(at)) < 1e-6 && (step >= 1 || true)) label(String(Math.round(at)), (at - from) * scale + 3, 11, '#b00000')
+        }
+        for (let at = Math.ceil(top / step) * step; at <= bottom + 1e-9; at += step) {
+          line(0, (at - top) * scale, canvas.width, (at - top) * scale, weight(at))
+          if (Math.abs(at - Math.round(at)) < 1e-6) label(String(Math.round(at)), 3, (at - top) * scale - 3, '#b00000')
+        }
+
+        const outline = (points, colour, widthPx, dash) => {
+          place()
+          context.beginPath()
+          context.moveTo(points[0][0], points[0][1])
+          for (let i = 1; i < points.length; i++) context.lineTo(points[i][0], points[i][1])
+          context.closePath()
+          context.setTransform(1, 0, 0, 1, 0, 0)
+          context.strokeStyle = colour
+          context.lineWidth = widthPx
+          context.setLineDash(dash ?? [])
+          context.stroke()
+          context.setLineDash([])
+        }
+        outline(traced.hull, '#7a00ff', 1.5)
+        for (const [level, colour] of Object.entries(LEVELS)) {
+          if (!value(level).checked) continue
+          for (const region of traced.regions) {
+            if (region.level !== level || region.box[1] < from || region.box[0] > to) continue
+            outline(region.outline, colour, 1.5)
+            for (const hole of region.holes) outline(hole, colour, 1, [3, 2])
+            if (value('ids').checked) label(region.id, (region.seed[0] - from) * scale - 8, (region.seed[1] - top) * scale + 4, colour)
+          }
+        }
+        if (value('parts').checked && SHIPS[name]) {
+          let items = []
+          try {
+            items = build(SHIPS[name], { extras: false, aircraft: false })
+          } catch (error) {
+            label(String(error), 10, 30, '#c00000')
+          }
+          for (const item of items) outline(item.poly, '#00e5ff', 1.5)
+        }
+      }
+      for (const input of document.querySelectorAll('.controls input, .controls select')) input.addEventListener('input', draw)
+      draw()
+    </script>
+  </body>
+</html>
