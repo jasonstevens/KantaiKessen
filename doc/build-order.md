@@ -36,6 +36,10 @@ Each step ends in something that runs. Steps 3b and 5 to 8 can go to parallel se
 11. **UI optimisation and theming.** The end step (the user's call, 5 December 2026: "an end step of
     optimising the ui", "UI optimisation and theming"). What it covers is to be settled with the user when it
     is reached.
+12. **Ships drawn from their real overheads.** Tracing each class from her plan and building the study's
+    drawing into the chart (the user's call, 5 December 2026: "Rename item 3 as Step 12. It's a major item
+    that'll burn a ton of credits and needs to be tackled later"). Its steps, the study and the settled way of
+    tracing are under "Step 12: ships drawn from their real overheads" below.
 
 ## Roadmapped for later
 
@@ -46,7 +50,7 @@ Each step ends in something that runs. Steps 3b and 5 to 8 can go to parallel se
   and Japan loses a third of the carriers it did (`doc/verification.md`, "Headless wars as run"). Wanted: the
   Japanese staff choosing an objective the Americans must defend, sending its carriers and a landing against
   it, and the Allied staff deciding whether to meet it.
-- **Ships drawn from their real overheads** (the user's call, 5 December 2026: "we need a roadmap of how to
+- **Step 12: ships drawn from their real overheads** (the user's call, 5 December 2026: "we need a roadmap of how to
   get accurate / better ship graphics based on their real overheads"). Today a ship is drawn from her class's
   figures: hull to length and beam, turrets at their recorded stations, a flight deck to its recorded size,
   and a bridge and deckhouse placed by rule; no funnels, island, masts, boats or true hull form
@@ -242,5 +246,7 @@ this list when it is fixed.
 - **Step 10:** the score against history, the ending and "War" are in (`doc/simulation/war.md`, "As built").
   Tuning from headless wars goes on (`doc/verification.md`, "Wanted from here").
 - **Step 11:** not started.
+- **Step 12:** not started in the chart. The method is settled and Nagato is traced in the study
+  (`mockups/ship-study/`); to be tackled later, at the user's call.
 - **Alerts:** done for the kinds of event there are so far, each set once for the player's forces and once for the
   staff's (`doc/interface.md`, "Alerts as built").
