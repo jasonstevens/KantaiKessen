@@ -115,17 +115,18 @@ carriers with aircraft aboard count; escort carriers ferry and escort.
 - **Against a landing.** A base of the side's with the enemy ashore, or with three or more transports sighted
   within 400 miles of it, has the carriers of the nearest base within 2,000 miles sent to stand 150 miles off
   it on the side towards their home, for six days from when they get there. They don't go where that station is
-  within 300 miles of an enemy airfield. Carriers sighted meanwhile are hunted as above, and the force goes home
+  within 300 miles of an enemy airfield with aircraft on it (the staff knows where his air groups are based, as
+  it knows his order of battle; an empty strip is no danger). Carriers sighted meanwhile are hunted as above, and the force goes home
   once the base is lost.
 - **Forward to the front.** Carriers lying in the rear are moved to a port by a front. A front is what has
-  happened within 1,500 miles in the last 60 days: a base changing hands, an aim of the side's falling due
-  (within 30 days), the enemy ashore on one of its bases (counting three), each for less the further off. A port
-  is by a front with a score of 1.5 or more (capped at 3, so one busy front is not worth leaving another for),
-  oil for the ships, no enemy airfield within 600 miles and no base lately lost within 900. Each group goes to
-  the port worth most to it, the score divided by 1,000 miles plus the distance, and stays while its own port is
-  worth seven tenths of that. A port more than 4,500 miles off is reached by way of the nearest fleet base.
-  Each navy keeps to its own command's ports: the American carriers to American, Australian and New Zealand
-  ones, the British to British, Dutch, Australian and New Zealand ones.
+  happened within 1,250 miles in the last 60 days: a base changing hands, an aim of the side's falling due
+  (within 30 days), the enemy ashore on one of its bases (counting three), each for less the further off (a
+  quarter at the edge). A port is by a front with a score of 1 or more (capped at 3, so one busy front is not
+  worth leaving another for), oil for the ships, no enemy airfield with aircraft within 600 miles and no base
+  lately lost within 900. Each group goes to the port worth most to it, the score divided by 1,000 miles plus
+  the distance, and stays while its own port is worth seven tenths of that. A port more than 4,500 miles off is
+  reached by way of the nearest fleet base. Each navy keeps to its own command's ports: the American carriers
+  to American, Australian and New Zealand ones, the British to British, Dutch, Australian and New Zealand ones.
 - The staff's own large landings still take carriers with them (above), and that is where the carriers of the
   two sides mostly meet.
 

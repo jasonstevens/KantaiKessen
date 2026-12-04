@@ -95,38 +95,36 @@ has for the same days (from the dates in `bases/` and the fates in `ships/`). `-
 sends and each base as it falls; `--engaged` prints the forces in action after any day spent mostly fighting, to
 find a fight that never ends. How long a run takes is printed for interest, and held to no target.
 
-From 8 December 1941, seed 1, 600 days, as step 9 was finished:
+From 8 December 1941, seed 1, 600 days, with the staff's carrier operations and actions broken off when nobody
+fights:
 
 | 30 days from | Bases taken | In history | The same ones |
 | --- | --- | --- | --- |
-| 8 December 1941 | 20 | 18 | 17 |
-| 7 January 1942 | 15 | 15 | 11 |
-| 6 February 1942 | 12 | 12 | 7 |
-| 8 March 1942 | 22 | 19 | 13 |
-| 7 April 1942 | 9 | 16 | 7 |
-| 7 May 1942 | 7 | 3 | 2 |
+| 8 December 1941 | 18 | 18 | 15 |
+| 7 January 1942 | 18 | 15 | 12 |
+| 6 February 1942 | 11 | 12 | 8 |
+| 8 March 1942 | 20 | 19 | 12 |
+| 7 April 1942 | 10 | 16 | 7 |
+| 7 May 1942 | 8 | 3 | 3 |
 | 6 June 1942 | 1 | 5 | 0 |
 | 6 July 1942 | 1 | 2 | 1 |
-| 5 August 1942 | 6 | 4 | 4 |
+| 5 August 1942 | 5 | 4 | 4 |
 | 4 September 1942 | 3 | 3 | 2 |
-| 3 November 1942 | 2 | 2 | 2 |
-| 3 December 1942 | 5 | 4 | 4 |
+| 3 December 1942 | 1 | 4 | 0 |
 
-- Japan's opening follows history: Wake, Guam, Hong Kong, Manila, Singapore, Batavia and Corregidor all fall, most
-  in their months. Rangoon and Surabaya do not fall in the 600 days (history: March 1942). Nothing history did
-  not see fall is taken: not Port Moresby, not Midway.
-- The Allies come back as history did: Guadalcanal and Tulagi in the 30 days from 5 August 1942 (history: the
-  7th), Buna in December, Attu and Munda in July 1943. Japan retakes Tulagi and Buna once each and loses them
-  again.
-- At sea the opening is rougher than history and the rest far quieter. Prince of Wales is lost in the first
-  month, Repulse in March; Pensacola, Exeter, Houston, Java and Boise go, and Japan loses Mogami, Mikuma, Naka and
-  Sendai. No carrier is lost by either side in 600 days: the staff goes after a sighted force only from a base
-  within 600 nautical miles, and never seeks a carrier battle. History's Coral Sea, Midway and the Solomons
-  actions have no counterpart. A defect: both sides sought carrier battles (`doc/build-order.md`, "Defects").
-- The run took 2,180 seconds, and 20 million of the war's 52 million seconds were spent with some force in
-  action: forces lying off a base the enemy also lies off stay "in action" for days without firing. The
-  time is measured, not a target (`CLAUDE.md`); the actions that never end are a defect (`doc/build-order.md`,
-  "Defects").
+- Japan's opening follows history: Manila, Singapore, Batavia, Surabaya, Rangoon and Corregidor all fall.
+  Nothing history did not see fall is taken: not Port Moresby, not Midway.
+- The Allies retake Tulagi and Guadalcanal in the 30 days from 5 August 1942 (history: the 7th), and the two
+  change hands again into 1943; Buna in December 1942, Attu and Munda in July 1943.
+- Carriers fight. Over the 600 days carriers fly some 250 strikes on ships, the staffs send about 40 carrier
+  forces against landings, a dozen on raids and a handful after sighted carriers. The Allies lose Enterprise,
+  Saratoga and Lexington in the 30 days from 7 January 1942, Yorktown in March and Hornet in April; Japan loses
+  Hosho. After April 1942 no carrier is lost: one-sided, and nothing where history had Coral Sea, Midway and
+  the Solomons actions (`doc/build-order.md`, "Defects").
+- Other losses: Prince of Wales, Repulse, Exeter, Java, De Ruyter, Tromp, Pensacola and Boise; Mogami, Mikuma,
+  Nagara, Jintsu, Kako, Nachi and Mutsu.
+- 1.8 million of the war's 52 million seconds had some force in action, against 20 million before actions were
+  broken off, and the run took 353 seconds against 2,180. The time is measured, not a target (`CLAUDE.md`).
 
-Wanted from here, besides the two defects: the staff's escorts for its own landings (the Singapore convoys sailed
-with none), and Rangoon.
+Wanted from here, besides the defects: Allied carriers kept together and fought at better odds, carriers of both
+sides by the Solomons in the second half of 1942, and escorts for the staff's own landings.

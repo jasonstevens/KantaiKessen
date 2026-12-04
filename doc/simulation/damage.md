@@ -23,6 +23,8 @@ There are no hit points: a ship's state is its compartments and systems.
   spreads fire through bulkheads; smoke makes spaces untenable; fire needs fire main pressure to fight. A carrier
   with armed and fuelled aircraft on deck or in the hangar burns far worse. A magazine reached by fire destroys
   the ship unless it is flooded first.
+  A ship with no main battery has such a magazine only where she carries aircraft or torpedoes: a transport's
+  few rounds for her deck guns are not one (`shipModel.ts`).
 - **Repair parties** are groups of men stationed around the ship, who can be killed by the hit they would have
   fought, tire, and are reinforced from the rest of the crew. What they can do comes from `crews/` by navy and
   date as specific things, not one rating: training, portable pumps, foam, fog nozzles, breathing gear, shoring.
