@@ -9,7 +9,7 @@ import { buildView, messageView } from '../sim/view.ts'
 import { createWar } from '../sim/war/scenario.ts'
 import { createLandMask } from '../sim/world/landMask.ts'
 import { isOpenSea } from '../sim/world/pathfinding.ts'
-import { type AlertSettings, defaultAlertSettings } from './alerts.ts'
+import { type AlertSettings, alertAction, defaultAlertSettings } from './alerts.ts'
 import { COMPRESSIONS, type FromWorker, type ToWorker } from './protocol.ts'
 
 /** How often the war is advanced and a view posted. */
@@ -45,7 +45,7 @@ function run(): void {
     if ((state.messages.at(-1)?.id ?? 0) === known) continue
     for (const message of state.messages) {
       if (message.id <= known || message.side !== side) continue
-      const action = alertSettings[message.kind]
+      const action = alertAction(alertSettings, message)
       if (action === 'log') continue
       alerts.push({ message: messageView(world, message), action })
       if (action === 'pause') paused = true

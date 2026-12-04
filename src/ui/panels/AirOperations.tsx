@@ -102,7 +102,7 @@ export function AirOperations({ squadrons, flights, orders, contacts, bases, sid
                     <td title={`${squadron.aircraftName} (${ROLE_LABELS[squadron.role]}), radius ${formatNmi(squadron.radiusNmi)}`}>{shortAircraft(squadron.aircraftName)}</td>
                     <td className="number">{squadron.ready}</td>
                     <td className="number">{squadron.aloft}</td>
-                    <td className="number">{squadron.strength}</td>
+                    <td className="number">{squadron.strength < squadron.establishment ? `${squadron.strength} of ${squadron.establishment}` : squadron.strength}</td>
                   </tr>
                 ))}
               </tbody>

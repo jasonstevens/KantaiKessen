@@ -4,7 +4,7 @@ import { MESSAGE_KINDS } from '../src/sim/detect/messages.ts'
 test('a base shows what it holds, a convoy is formed with cargo, and a submarine is sent on patrol', async ({ page }) => {
   // Nothing the war reports stops the clock here.
   await page.addInitScript(kinds => {
-    if (localStorage.getItem('kantai-kessen.alerts') === null) localStorage.setItem('kantai-kessen.alerts', JSON.stringify(Object.fromEntries(kinds.map(kind => [kind, 'log']))))
+    if (localStorage.getItem('kantai-kessen.alerts') === null) localStorage.setItem('kantai-kessen.alerts', JSON.stringify({ own: Object.fromEntries(kinds.map(kind => [kind, 'log'])) }))
   }, MESSAGE_KINDS)
   await page.goto('/')
   const setup = page.getByRole('form', { name: 'New war' })

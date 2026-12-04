@@ -36,10 +36,11 @@ function TypeCounts({ ships }: { ships: readonly ShipView[] }) {
 /** The side's forces: its task forces at sea, the bases its ships lie in, and the ships still to reach the theatre. */
 export function ForcesTree({ view, selectedId, selectedBaseId, onTaskForce, onBase, footer }: ForcesTreeProps) {
   const all = [...view.taskForces].sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }))
-  // The staff's convoys and patrols are many: each kind has a list of its own, closed until wanted.
+  // The staff's convoys, operations and patrols are many: each kind has a list of its own, closed until wanted.
   const convoys = all.filter(taskForce => taskForce.staff && taskForce.convoy)
-  const patrols = all.filter(taskForce => taskForce.staff && !taskForce.convoy && taskForce.submerged !== undefined)
-  const taskForces = all.filter(taskForce => !convoys.includes(taskForce) && !patrols.includes(taskForce))
+  const patrols = all.filter(taskForce => taskForce.staff && !taskForce.convoy && !taskForce.mission && taskForce.submerged !== undefined)
+  const operations = all.filter(taskForce => taskForce.staff && taskForce.mission && !convoys.includes(taskForce) && !patrols.includes(taskForce))
+  const taskForces = all.filter(taskForce => !convoys.includes(taskForce) && !operations.includes(taskForce) && !patrols.includes(taskForce))
   const staffList = (title: string, forces: readonly TaskForceView[]) =>
     forces.length > 0 && (
       <details>
@@ -77,6 +78,7 @@ export function ForcesTree({ view, selectedId, selectedBaseId, onTaskForce, onBa
         </ul>
       </details>
       {staffList('Staff convoys', convoys)}
+      {staffList('Staff operations', operations)}
       {staffList('Staff submarine patrols', patrols)}
       <details open>
         <summary>Ships in port <span className="count">{bases.reduce((sum, base) => sum + base.ships.length, 0)}</span></summary>

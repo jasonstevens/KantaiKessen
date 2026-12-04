@@ -10,6 +10,7 @@ import { ContactPanel } from './panels/ContactPanel.tsx'
 import { IntelligencePanel } from './panels/IntelligencePanel.tsx'
 import { ShipPanel } from './panels/ShipPanel.tsx'
 import { TaskForceLogistics } from './panels/TaskForceLogistics.tsx'
+import { TaskForceMission } from './panels/TaskForceMission.tsx'
 import { TaskForcePanel } from './panels/TaskForcePanel.tsx'
 import { LoadDialog } from './save/LoadDialog.tsx'
 import { SaveDialog } from './save/SaveDialog.tsx'
@@ -233,6 +234,7 @@ export function App() {
               time={view.time}
               suggestedName={suggestedName}
               air={<AirOperations squadrons={view.squadrons.filter(squadron => squadron.taskForceId === selected.id)} flights={view.flights} orders={view.airOrders} contacts={view.contacts} bases={view.bases} side={view.side} at={selected.position} onCommand={sim.send} />}
+              mission={<TaskForceMission taskForce={selected} bases={view.bases} contacts={view.contacts} taskForces={view.taskForces} onMission={mission => sim.send({ type: 'SetMission', taskForceId: selected.id, mission })} />}
               logistics={
                 <TaskForceLogistics
                   taskForce={selected}
@@ -297,7 +299,10 @@ export function App() {
             alerts={sim.alerts}
             onGoTo={goToMessage}
             onDismiss={sim.dismissAlerts}
-            onShowOnly={kind => sim.setAlertSettings({ ...sim.alertSettings, [kind]: 'show' })}
+            onShowOnly={message => {
+              const forces = message.staff ? 'staff' : 'own'
+              sim.setAlertSettings({ ...sim.alertSettings, [forces]: { ...sim.alertSettings[forces], [message.kind]: 'show' } })
+            }}
           />
           {refusal && (
             <p className="banner refusal" role="alert">

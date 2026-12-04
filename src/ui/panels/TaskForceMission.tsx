@@ -1,0 +1,81 @@
+import { useState } from 'react'
+import type { Mission } from '../../sim/unit/taskForce.ts'
+import type { BaseView, ContactView, TaskForceView } from '../../sim/view.ts'
+import { distanceNmi } from '../../sim/world/geometry.ts'
+import { formatNmi } from '../format.ts'
+import { describeEstimate } from '../intel/describe.ts'
+
+export type MissionOrder = { kind: 'intercept'; contactId: number } | { kind: 'retire'; base: string } | null
+
+interface TaskForceMissionProps {
+  taskForce: TaskForceView
+  bases: readonly BaseView[]
+  contacts: readonly ContactView[]
+  taskForces: readonly TaskForceView[]
+  onMission: (mission: MissionOrder) => void
+}
+
+/** What a mission has the force doing, in a sentence. One case per line, in name order. */
+function describeMission(mission: Mission, baseName: (id: string) => string, taskForceName: (id: number) => string): string {
+  switch (mission.kind) {
+    case 'cover': return `Covering the landing at ${baseName(mission.base)}, then back to ${baseName(mission.home)}.`
+    case 'fuel': return `Taking oil to ${taskForceName(mission.taskForceId)}, then back to ${baseName(mission.home)}.`
+    case 'intercept': return `Intercepting contact ${mission.contactId}, then back to ${baseName(mission.home)}.`
+    case 'invade': return `Landing troops at ${baseName(mission.base)}.`
+    case 'raid': return `Raiding ${baseName(mission.base)} with its aircraft, then back to ${baseName(mission.home)}.`
+    case 'reinforce': return `Taking troops to ${baseName(mission.base)}.`
+    case 'retire': return `Returning to ${baseName(mission.base)}.`
+  }
+}
+
+/** A task force's mission from the staff, and the orders that hand it one or take it back. */
+export function TaskForceMission({ taskForce, bases, contacts, taskForces, onMission }: TaskForceMissionProps) {
+  const ports = bases
+    .filter(base => base.side === taskForce.side)
+    .map(base => ({ base, nmi: distanceNmi(taskForce.position, base.position) }))
+    .sort((a, b) => a.nmi - b.nmi)
+  const [port, setPort] = useState(ports[0]?.base.id ?? '')
+  const [contactId, setContactId] = useState(contacts[0]?.id)
+  const contact = contacts.find(each => each.id === contactId) ?? contacts[0]
+  const baseName = (id: string): string => bases.find(base => base.id === id)?.name ?? id
+  const taskForceName = (id: number): string => taskForces.find(each => each.id === id)?.name ?? 'a task force'
+  return (
+    <section aria-label="Mission">
+      <h3>Mission</h3>
+      {taskForce.mission ? (
+        <>
+          <p>{describeMission(taskForce.mission, baseName, taskForceName)} The staff is running this task force.</p>
+          <div className="panel-buttons">
+            <button type="button" onClick={() => onMission(null)}>Take command</button>
+          </div>
+        </>
+      ) : (
+        <div className="panel-form">
+          <label className="field">
+            <span>Port</span>
+            <select value={port} onChange={event => setPort(event.target.value)}>
+              {ports.map(({ base, nmi }) => <option key={base.id} value={base.id}>{base.name} ({formatNmi(nmi)})</option>)}
+            </select>
+          </label>
+          <div className="panel-buttons">
+            <button type="button" disabled={port === ''} onClick={() => onMission({ kind: 'retire', base: port })}>Return to base</button>
+          </div>
+          {contact && (
+            <>
+              <label className="field">
+                <span>Contact</span>
+                <select value={contact.id} onChange={event => setContactId(Number(event.target.value))}>
+                  {contacts.map(each => <option key={each.id} value={each.id}>Contact {each.id}: {describeEstimate(each.estimate)} ({formatNmi(distanceNmi(taskForce.position, each.position))})</option>)}
+                </select>
+              </label>
+              <div className="panel-buttons">
+                <button type="button" onClick={() => onMission({ kind: 'intercept', contactId: contact.id })}>Intercept</button>
+              </div>
+            </>
+          )}
+          <p className="hint">The staff takes the task force there and brings it into port; "Take command" gives it back to you.</p>
+        </div>
+      )}
+    </section>
+  )
+}

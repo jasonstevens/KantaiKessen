@@ -6,8 +6,8 @@ interface AlertsProps {
   alerts: readonly Alert[]
   onGoTo: (message: MessageView) => void
   onDismiss: (messageIds: number[]) => void
-  /** "Don't stop for these": the kind is only shown from now on. */
-  onShowOnly: (kind: MessageView['kind']) => void
+  /** "Don't stop for these": the message's kind is only shown from now on, for forces run as its were. */
+  onShowOnly: (message: MessageView) => void
 }
 
 /** The alerts on screen at once; the rest are counted. */
@@ -28,7 +28,7 @@ export function Alerts({ alerts, onGoTo, onDismiss, onShowOnly }: AlertsProps) {
           </p>
           <div className="alert-buttons">
             {message.position && <button type="button" onClick={() => onGoTo(message)}>Go to</button>}
-            {action !== 'show' && <button type="button" onClick={() => onShowOnly(message.kind)}>Don't stop for these</button>}
+            {action !== 'show' && <button type="button" onClick={() => onShowOnly(message)}>Don't stop for these</button>}
             <button type="button" onClick={() => onDismiss([message.id])}>Dismiss</button>
           </div>
         </div>

@@ -30,6 +30,7 @@ interface TaskForcePanelProps {
   air?: ReactNode
   /** Its cargo, convoy run, landing or patrol, where it has one. */
   logistics?: ReactNode
+  mission?: ReactNode
 }
 
 export function TaskForcePanel(props: TaskForcePanelProps) {
@@ -75,6 +76,7 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
       </dl>
       {taskForce.engaged && <BattleOrders taskForce={taskForce} contacts={props.contacts} time={time} onOrders={props.onOrders} onLaunchTorpedoes={props.onLaunchTorpedoes} onBattleView={props.onBattleView} />}
       {props.logistics}
+      {props.mission}
       {props.air}
       <label className="field">
         <span>Speed (knots)</span>

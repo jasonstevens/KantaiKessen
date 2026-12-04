@@ -22,7 +22,7 @@ const AIR_KINDS = ['airAttack', 'airRaidDetected', 'aircraftSighted', 'baseBombe
 
 async function startWar(page: Page, scenario = '1941-12-08', side = 'allies', quiet: readonly string[] = AIR_KINDS): Promise<void> {
   await page.addInitScript(kinds => {
-    if (localStorage.getItem('kantai-kessen.alerts') === null) localStorage.setItem('kantai-kessen.alerts', JSON.stringify(Object.fromEntries(kinds.map(kind => [kind, 'log']))))
+    if (localStorage.getItem('kantai-kessen.alerts') === null) localStorage.setItem('kantai-kessen.alerts', JSON.stringify({ own: Object.fromEntries(kinds.map(kind => [kind, 'log'])) }))
   }, quiet)
   await page.goto('/')
   const setup = page.getByRole('form', { name: 'New war' })
@@ -253,8 +253,8 @@ test('the enemy is shown only as contacts, which the message log and intelligenc
   await sighted.getByRole('button', { name: "Don't stop for these" }).click()
   await page.getByRole('button', { name: 'Alert settings' }).click()
   const settings = page.getByRole('dialog', { name: 'Alert settings' })
-  await expect(settings.getByLabel('Enemy force sighted')).toHaveValue('show')
-  await settings.getByLabel('Contact identified').selectOption('pause')
+  await expect(settings.getByLabel('Enemy force sighted: your forces')).toHaveValue('show')
+  await settings.getByLabel('Contact identified: your forces').selectOption('pause')
   await settings.getByRole('button', { name: 'Close' }).click()
   await alerts.getByRole('button', { name: 'Dismiss all' }).or(sighted.getByRole('button', { name: 'Dismiss' })).first().click()
   await expect(sighted).toBeHidden()
