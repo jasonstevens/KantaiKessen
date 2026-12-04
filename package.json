@@ -15,6 +15,7 @@
     "build:ballistics": "node scripts/ballistics.ts",
     "build:land": "node scripts/buildLand.ts",
     "build:plans": "node scripts/tracePlan.ts",
+    "build:relief": "node scripts/buildRelief.ts",
     "build:silhouettes": "node scripts/traceSilhouettes.ts",
     "headless": "node scripts/headless.ts"
   },

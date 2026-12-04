@@ -17,6 +17,8 @@ The design is in `doc/` (start at `doc/README.md`); `doc/build-order.md` says wh
 - `npm run build`: typecheck and production build.
 - `npm run build:silhouettes`: retraces the ship type symbols from the drawings in `art/silhouettes/`.
 - `npm run build:land -- <directory of Natural Earth GeoJSON>`: rebuilds the chart's land (`doc/data/sources.md`).
+- `npm run build:relief -- <folder for the downloaded elevations>`: rebuilds the chart's pictures of the sea floor
+  and the land (`doc/data/sources.md`).
 - `npm run headless`: plays the war without a browser and prints how fast it ran.
 
 ## Rules of the code

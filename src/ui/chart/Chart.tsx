@@ -8,6 +8,7 @@ import type { Position } from '../../sim/world/geometry.ts'
 import { formatPosition } from '../format.ts'
 import { drawChart } from './draw.ts'
 import { type LandPiece, type LandTile, loadCoarseLand, loadFineLand } from './land.ts'
+import { type Relief, loadRelief } from './relief.ts'
 import { formatZoom, scaleBar } from './scaleBar.ts'
 import { type Camera, type ChartView, type Size, clampCamera, initialCamera, panBy, project, unproject, zoomAbout } from './projection.ts'
 
@@ -83,6 +84,9 @@ export function Chart(props: ChartProps) {
   const blendNow = useRef(blend)
   const [coarse, setCoarse] = useState<LandPiece>()
   const [fine, setFine] = useState<LandTile[]>()
+  const [relief, setRelief] = useState<Relief>()
+  /** Counts the relief's pictures as they arrive, each a reason to draw again. */
+  const [, setReliefArrived] = useState(0)
   const [pointer, setPointer] = useState<Position>()
   const drag = useRef<{ x: number; y: number; moved: boolean } | undefined>(undefined)
 
@@ -95,6 +99,12 @@ export function Chart(props: ChartProps) {
     void loadFineLand().then(tiles => {
       if (!cancelled) setFine(tiles)
     })
+    // A chart with no relief to be had is drawn in flat colour.
+    loadRelief(() => {
+      if (!cancelled) setReliefArrived(count => count + 1)
+    }).then(loaded => {
+      if (!cancelled) setRelief(loaded)
+    }, () => undefined)
     return () => {
       cancelled = true
     }
@@ -147,7 +157,7 @@ export function Chart(props: ChartProps) {
     // The chart goes dark for a night action only close in, where it is one place's night.
     const close = view.camera.scale >= NIGHT_SCALE
     const night = close ? 1 - lightAt(time - (time % 300), { lat: view.camera.lat, lon: view.camera.lon }).daylight : 0
-    drawChart(context, { view, land: { coarse, fine }, taskForces, battle, selectedShipId, night, bases, contacts, flights, raids, flotillas, nightSide: !close, time, side, selectedId, selectedContactId, selectedBaseId }, pixelRatio)
+    drawChart(context, { view, land: { coarse, fine }, relief, taskForces, battle, selectedShipId, night, bases, contacts, flights, raids, flotillas, nightSide: !close, time, side, selectedId, selectedContactId, selectedBaseId }, pixelRatio)
   })
 
   /** The scale at the centre of the view, where it is true in both projections. */

@@ -30,7 +30,8 @@ export interface ChartView {
 }
 
 /** Mercator's central meridian, in chart longitude: the middle of the chart. */
-const MERCATOR_MERIDIAN = (CHART_WEST + CHART_EAST) / 2
+/** The meridian the Mercator chart is centred on. */
+export const MERCATOR_MERIDIAN = (CHART_WEST + CHART_EAST) / 2
 
 /** A Mercator ordinate in degrees, falling as latitude rises, as the canvas's y does. */
 export function chartY(lat: number): number {

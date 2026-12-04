@@ -7,11 +7,14 @@ import { CHART_EAST, CHART_NORTH, CHART_SOUTH, CHART_WEST, chartLon, fromChartLo
 import { type Position, destination } from '../../sim/world/geometry.ts'
 import { sunOverhead } from '../../sim/world/sky.ts'
 import type { Land, LandPiece } from './land.ts'
+import { type Relief, drawRelief, reliefShows } from './relief.ts'
 import { type ChartView, globeRadius, placement, project, screenProjection, unitProjection, unproject, visibleArc } from './projection.ts'
 
 export interface ChartScene {
   view: ChartView
   land: Land
+  /** The pictures of the sea floor and the land; undefined until they have loaded, when both are flat colour. */
+  relief: Relief | undefined
   taskForces: readonly TaskForceView[]
   battle: BattleView
   selectedShipId: string | undefined
@@ -37,8 +40,9 @@ export interface ChartScene {
 const COLOURS = {
   beyond: '#0b1118',
   globe: '#1b3a52',
-  sea: '#3f86b3',
-  land: '#c9c08f',
+  // The flat colours, seen until the relief has loaded and while the chart morphs: near the relief's own middle tones.
+  sea: '#3b688f',
+  land: '#a9b47f',
   coast: '#6f6a45',
   grid: 'rgba(255, 255, 255, 0.2)',
   gridLabel: 'rgba(255, 255, 255, 0.85)',
@@ -143,8 +147,31 @@ function drawLand(context: CanvasRenderingContext2D, scene: ChartScene, pixelRat
   const { k, x, y } = placement(scene.view)
   const paths = landInView(scene).map(piece => landPaths(piece, key, projection))
   context.setTransform(pixelRatio * k, 0, 0, pixelRatio * k, pixelRatio * x, pixelRatio * y)
-  context.fillStyle = COLOURS.land
-  for (const path of paths) context.fill(path.fill)
+  const { relief } = scene
+  if (relief && reliefShows(scene.view)) {
+    // The land's picture through the shape of the land: on a canvas of its own, where it is drawn only onto the
+    // land already filled, and then laid on the chart.
+    const { scratch } = relief
+    if (scratch.width !== context.canvas.width || scratch.height !== context.canvas.height) {
+      scratch.width = context.canvas.width
+      scratch.height = context.canvas.height
+    }
+    const own = scratch.getContext('2d') as CanvasRenderingContext2D
+    own.setTransform(1, 0, 0, 1, 0, 0)
+    own.globalCompositeOperation = 'source-over'
+    own.clearRect(0, 0, scratch.width, scratch.height)
+    own.setTransform(pixelRatio * k, 0, 0, pixelRatio * k, pixelRatio * x, pixelRatio * y)
+    own.fillStyle = COLOURS.land
+    for (const path of paths) own.fill(path.fill)
+    own.globalCompositeOperation = 'source-atop'
+    drawRelief(own, relief, 'land', scene.view, pixelRatio)
+    context.setTransform(1, 0, 0, 1, 0, 0)
+    context.drawImage(scratch, 0, 0)
+    context.setTransform(pixelRatio * k, 0, 0, pixelRatio * k, pixelRatio * x, pixelRatio * y)
+  } else {
+    context.fillStyle = COLOURS.land
+    for (const path of paths) context.fill(path.fill)
+  }
   context.strokeStyle = COLOURS.coast
   context.lineWidth = 1 / k
   for (const path of paths) context.stroke(path.coast)
@@ -581,6 +608,10 @@ export function drawChart(context: CanvasRenderingContext2D, scene: ChartScene, 
   path(CHART_SEA)
   context.fillStyle = COLOURS.sea
   context.fill()
+  if (scene.relief && reliefShows(view)) {
+    drawRelief(context, scene.relief, 'sea', view, pixelRatio)
+    context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
+  }
 
   drawLand(context, scene, pixelRatio)
   // Close in the whole chart is one place's night, darkened below; further out the night is seen crossing it.

@@ -218,6 +218,33 @@ From 1,500 pixels to a degree every ship of the side's is drawn from above, to s
   came under. Events about a base or an air raid have no task force and take "Your forces".
 - Settings kept before the second column was added are not read: they go back to as installed.
 
+## The chart's land and sea (5 December 2026)
+
+The user's choice from six looks in `mockups/chart-study` ("I'd like 2 for land, 3 for ocean", then "Build it"):
+the land tinted by height (green lowlands, tan hills, pale peaks) and fully modelled by light, over a quieter sea
+tinted by depth and only lightly modelled, so forces and names stay the loudest things on the chart.
+
+- The pictures are made ahead by `scripts/buildRelief.ts` from NOAA's ETOPO1 (`doc/data/sources.md`), in the
+  chart's own Mercator, with the light from the north-west. Nothing is shaded while the game runs: the chart lays
+  stored pictures down, the whole-chart one first and over it the tiles of the level the zoom wants as they arrive
+  (`src/ui/chart/relief.ts`).
+- The coast is still Natural Earth's. The land's picture is laid through the shape of that land, so the coastline
+  is as sharp as before at any zoom, and where the two sources disagree about the coast neither shows a gap: sea
+  the elevations call land is drawn as the shallowest water, land they call sea as the lowest land.
+- The builder's calls, none of them the user's:
+  - **The globe** has the relief too, from the whole-chart pictures, worked out for the globe's face roughly while
+    it turns and pixel by pixel once it is still. While the chart morphs between Mercator and the globe (under a
+    second) land and sea are flat colour.
+  - **Close in** the finest pictures are a pixel to a nautical mile, so at battle zoom the relief is soft: broad
+    tints with no detail. It does not fade out.
+  - **Night** is as it was: the same darkening laid over the relief.
+  - The relief is stood up more the further out the picture (seven times at the whole-chart level, one and a half
+    at the finest), as the study's two views were.
+- Until the pictures have loaded, or if they cannot be had, land and sea are flat colours near the relief's own
+  middle tones.
+- Not built: the study's period chart (its option 4) as a second look, which the user thought "could be cool as an
+  option". The study stays in `mockups/chart-study` for it.
+
 ## Chart art
 
 All original: symbols for forces and contacts drawn for this game, ship outlines generated from class data, a

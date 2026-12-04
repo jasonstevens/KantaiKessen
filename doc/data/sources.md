@@ -24,6 +24,18 @@ Naval Battles II's files.
   seaward end first), and the mask builder opens it as sea a cell and a half wide. So `build:land` is run again
   whenever a channel is added or changed.
 
+## The sea floor and the heights of the land
+
+- **Source:** NOAA's ETOPO1 global relief model (public domain), one point to a minute of arc, from the ERDDAP
+  server at `upwell.pfeg.noaa.gov` (dataset `etopo360`).
+- **Made by:** `node scripts/buildRelief.ts <folder>`, which fetches the chart's part of it into the folder (about
+  360 MB, kept there so a second run fetches nothing) and writes the chart's relief under `public/world/relief/`:
+  a picture of the sea and one of the land, each once whole at 15 pixels to a degree and as tiles at 30 and 60, with
+  `index.json` saying what there is. How they are painted and drawn: "The chart's land and sea" in
+  `doc/interface.md`.
+- The downloaded elevations are not kept in the repo.
+- The depths and heights are drawn only: the simulation does not read them.
+
 ## Ships, classes and where they were
 
 - **Sources:** each file names its own. In the main: NavWeaps for guns and torpedoes; combinedfleet.com's tabular
