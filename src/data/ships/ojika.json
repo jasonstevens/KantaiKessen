@@ -1,0 +1,20 @@
+{
+  "name": "Ojika",
+  "class": "ukuru",
+  "navy": "japan",
+  "commissioned": "1945-02-21",
+  "joins": {
+    "date": "1945-02-21",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-06-02",
+    "how": "Ojika was torpedoed and sunk by USS Springer on 2 June 1945"
+  },
+  "sources": [
+    "Wikipedia, \"Ukuru class escort ship\", and the works it cites: completion and fate from the article's table of ships."
+  ],
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+}

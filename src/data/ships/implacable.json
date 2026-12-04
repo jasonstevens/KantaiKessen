@@ -1,0 +1,19 @@
+{
+  "name": "Implacable",
+  "class": "implacable",
+  "navy": "britain",
+  "commissioned": "1944-08-28",
+  "joins": {
+    "date": "1945-05-08",
+    "base": "sydney",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Implacable (R86)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+}

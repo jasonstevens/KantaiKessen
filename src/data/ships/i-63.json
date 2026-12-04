@@ -1,0 +1,12 @@
+{
+  "name": "I-63",
+  "class": "kaidai",
+  "navy": "japan",
+  "commissioned": "1928-12-20",
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"Kaidai type submarine\", and the works it cites: completion and fate from the article's table of ships."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Fencer",
+  "class": "ruler",
+  "navy": "britain",
+  "commissioned": "1943-02-20",
+  "joins": {
+    "date": "1944-10-15",
+    "base": "trincomalee",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to the Royal Navy"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Fencer (D64)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+}

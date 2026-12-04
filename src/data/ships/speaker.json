@@ -1,0 +1,19 @@
+{
+  "name": "Speaker",
+  "class": "ruler",
+  "navy": "britain",
+  "commissioned": "1943-11-20",
+  "joins": {
+    "date": "1944-12-15",
+    "base": "trincomalee",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Merchant ship; sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Speaker (D90)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+}

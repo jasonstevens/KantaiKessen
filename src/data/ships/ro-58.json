@@ -1,0 +1,13 @@
+{
+  "name": "Ro-58",
+  "class": "type-l",
+  "navy": "japan",
+  "commissioned": "1922-11-25",
+  "fate": {
+    "kind": "survived",
+    "how": "Hulked *Scrapped 1946"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine Ro-58\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

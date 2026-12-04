@@ -1,0 +1,19 @@
+{
+  "name": "Nelson",
+  "class": "nelson",
+  "navy": "britain",
+  "commissioned": "1927-08-15",
+  "joins": {
+    "date": "1945-07-09",
+    "base": "trincomalee",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Nelson (28)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+}

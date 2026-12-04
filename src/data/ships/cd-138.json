@@ -1,0 +1,20 @@
+{
+  "name": "CD-138",
+  "class": "type-d-escort",
+  "navy": "japan",
+  "commissioned": "1944-10-23",
+  "joins": {
+    "date": "1944-10-23",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-01-02",
+    "how": "Sunk by aircraft at San Fernando, 2 January 1945"
+  },
+  "sources": [
+    "Wikipedia, \"Type D escort ship\", and the works it cites: completion and fate from the article's table of ships."
+  ],
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+}

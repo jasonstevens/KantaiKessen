@@ -1,0 +1,17 @@
+{
+  "name": "Spikefish",
+  "class": "balao",
+  "navy": "unitedStates",
+  "commissioned": "1944-06-30",
+  "joins": {
+    "date": "1944-09-16",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Spikefish (SS-404)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

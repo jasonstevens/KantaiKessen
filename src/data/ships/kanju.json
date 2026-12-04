@@ -1,0 +1,20 @@
+{
+  "name": "Kanju",
+  "class": "etorofu",
+  "navy": "japan",
+  "commissioned": "1943-10-30",
+  "joins": {
+    "date": "1943-10-30",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "scuttled",
+    "date": "1945-08-15",
+    "how": "Scuttled after mine damage, 15 August 1945, near Wonson, Korea"
+  },
+  "sources": [
+    "Wikipedia, \"Etorofu class escort ship\", and the works it cites: completion and fate from the article's table of ships."
+  ],
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+}

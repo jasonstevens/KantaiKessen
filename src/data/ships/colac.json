@@ -1,0 +1,12 @@
+{
+  "name": "Colac",
+  "class": "bathurst",
+  "navy": "australia",
+  "commissioned": "1942-01-06",
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"HMAS Colac\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Hatsukari",
+  "class": "chidori",
+  "navy": "japan",
+  "commissioned": "1934-07-15",
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"Chidori class torpedo boat\", and the works it cites: completion and fate from the article's table of ships."
+  ]
+}

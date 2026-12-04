@@ -1,0 +1,23 @@
+{
+  "name": "Mili",
+  "position": {
+    "lat": 6.1,
+    "lon": 171.75
+  },
+  "owners": [
+    {
+      "from": "1941-01-01",
+      "side": "japan",
+      "navy": "japan"
+    }
+  ],
+  "port": "anchorage",
+  "airfield": {
+    "land": true,
+    "seaplanes": false,
+    "landFrom": "1942-12-01"
+  },
+  "sources": [
+    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+  ]
+}

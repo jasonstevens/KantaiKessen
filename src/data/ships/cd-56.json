@@ -1,0 +1,20 @@
+{
+  "name": "CD-56",
+  "class": "type-d-escort",
+  "navy": "japan",
+  "commissioned": "1944-09-27",
+  "joins": {
+    "date": "1944-09-27",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-02-17",
+    "how": "Sunk by USS Bowfin to south of Tateyama, 17 February 1945"
+  },
+  "sources": [
+    "Wikipedia, \"Type D escort ship\", and the works it cites: completion and fate from the article's table of ships."
+  ],
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+}

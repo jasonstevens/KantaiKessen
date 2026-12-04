@@ -1,0 +1,12 @@
+{
+  "name": "Swan",
+  "class": "grimsby",
+  "navy": "australia",
+  "commissioned": "1937-01-21",
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"HMAS Swan (U74)\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

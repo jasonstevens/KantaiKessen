@@ -1,0 +1,12 @@
+{
+  "name": "Ro-62",
+  "class": "type-l",
+  "navy": "japan",
+  "commissioned": "1924-07-24",
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine Ro-62\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "CD-9",
+  "class": "type-c-escort",
+  "navy": "japan",
+  "commissioned": "1944-03-10",
+  "joins": {
+    "date": "1944-03-10",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-02-14",
+    "how": "Sunk by USS Gato in Yellow Sea <!---->, 14 February 1945"
+  },
+  "sources": [
+    "Wikipedia, \"Type C escort ship\", and the works it cites: completion and fate from the article's table of ships."
+  ],
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Tenacious",
+  "class": "war-emergency-destroyer",
+  "navy": "britain",
+  "commissioned": "1943-10-30",
+  "joins": {
+    "date": "1944-02-27",
+    "base": "trincomalee",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Arrived for scrapping in June"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Tenacious (R45)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: four months after she commissioned, her article giving no day. UNSURE."
+}

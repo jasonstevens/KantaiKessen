@@ -1,0 +1,23 @@
+{
+  "name": "Exmouth Gulf",
+  "position": {
+    "lat": -22,
+    "lon": 114.25
+  },
+  "owners": [
+    {
+      "from": "1941-01-01",
+      "side": "allies",
+      "navy": "australia"
+    }
+  ],
+  "port": "anchorage",
+  "airfield": {
+    "land": true,
+    "seaplanes": true,
+    "landFrom": "1942-12-01"
+  },
+  "sources": [
+    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+  ]
+}

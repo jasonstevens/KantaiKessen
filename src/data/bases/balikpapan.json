@@ -1,0 +1,32 @@
+{
+  "name": "Balikpapan",
+  "position": {
+    "lat": -1.27,
+    "lon": 116.82
+  },
+  "owners": [
+    {
+      "from": "1941-01-01",
+      "side": "allies",
+      "navy": "netherlands"
+    },
+    {
+      "from": "1942-01-24",
+      "side": "japan",
+      "navy": "japan"
+    },
+    {
+      "from": "1945-07-01",
+      "side": "allies",
+      "navy": "australia"
+    }
+  ],
+  "port": "harbour",
+  "airfield": {
+    "land": true,
+    "seaplanes": true
+  },
+  "sources": [
+    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+  ]
+}

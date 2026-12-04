@@ -1,0 +1,18 @@
+{
+  "name": "Sheffield",
+  "class": "fiji",
+  "navy": "britain",
+  "commissioned": "1937-08-25",
+  "joins": {
+    "date": "1945-05-29",
+    "base": "trincomalee",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped at Faslane"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Sheffield (C24)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

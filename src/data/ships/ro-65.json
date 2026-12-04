@@ -1,0 +1,13 @@
+{
+  "name": "Ro-65",
+  "class": "type-l",
+  "navy": "japan",
+  "commissioned": "1926-06-30",
+  "fate": {
+    "kind": "survived",
+    "how": "Sank"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine Ro-65\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

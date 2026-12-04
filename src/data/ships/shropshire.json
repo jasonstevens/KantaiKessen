@@ -1,0 +1,18 @@
+{
+  "name": "Shropshire",
+  "class": "london",
+  "navy": "australia",
+  "commissioned": "1929-09-24",
+  "joins": {
+    "date": "1943-10-02",
+    "base": "sydney",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to RAN"
+  },
+  "sources": [
+    "Wikipedia, \"HMAS Shropshire\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

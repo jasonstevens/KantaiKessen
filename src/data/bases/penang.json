@@ -1,0 +1,33 @@
+{
+  "name": "Penang",
+  "position": {
+    "lat": 5.42,
+    "lon": 100.358
+  },
+  "owners": [
+    {
+      "from": "1941-01-01",
+      "side": "allies",
+      "navy": "britain"
+    },
+    {
+      "from": "1941-12-19",
+      "side": "japan",
+      "navy": "japan"
+    },
+    {
+      "from": "1945-09-03",
+      "side": "allies",
+      "navy": "britain"
+    }
+  ],
+  "port": "harbour",
+  "airfield": {
+    "land": true,
+    "seaplanes": true
+  },
+  "sources": [
+    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+  ],
+  "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water."
+}

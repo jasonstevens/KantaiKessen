@@ -1,0 +1,19 @@
+{
+  "name": "Grenville",
+  "class": "war-emergency-destroyer",
+  "navy": "britain",
+  "commissioned": "1943-05-27",
+  "joins": {
+    "date": "1945-01-15",
+    "base": "trincomalee",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped, 1983"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Grenville (R97)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Ro-60",
+  "class": "type-l",
+  "navy": "japan",
+  "commissioned": "1923-09-17",
+  "fate": {
+    "kind": "sunk",
+    "date": "1941-12-29",
+    "how": "Wrecked"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine Ro-60\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

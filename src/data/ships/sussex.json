@@ -1,0 +1,19 @@
+{
+  "name": "Sussex",
+  "class": "london",
+  "navy": "britain",
+  "commissioned": "1929-03-19",
+  "joins": {
+    "date": "1943-01-15",
+    "base": "trincomalee",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapping started at Arnott Young, Dalmuir"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Sussex (96)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+}

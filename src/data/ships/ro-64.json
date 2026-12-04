@@ -1,0 +1,13 @@
+{
+  "name": "Ro-64",
+  "class": "type-l",
+  "navy": "japan",
+  "commissioned": "1925-04-30",
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-04-12"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine Ro-64\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

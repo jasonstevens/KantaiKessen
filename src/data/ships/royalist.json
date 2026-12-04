@@ -1,0 +1,19 @@
+{
+  "name": "Royalist",
+  "class": "ruler",
+  "navy": "britain",
+  "commissioned": "1943-09-10",
+  "joins": {
+    "date": "1945-04-15",
+    "base": "trincomalee",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap, November 1967"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Royalist (89)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+}

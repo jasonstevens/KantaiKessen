@@ -1,0 +1,17 @@
+{
+  "name": "Kempenfelt",
+  "class": "war-emergency-destroyer",
+  "navy": "britain",
+  "commissioned": "1943-10-25",
+  "joins": {
+    "date": "1943-11-22",
+    "base": "trincomalee",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Kempenfelt (R03)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

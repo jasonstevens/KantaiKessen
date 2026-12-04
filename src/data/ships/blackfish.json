@@ -1,0 +1,19 @@
+{
+  "name": "Blackfish",
+  "class": "gato",
+  "navy": "unitedStates",
+  "commissioned": "1942-07-22",
+  "joins": {
+    "date": "1943-09-15",
+    "base": "brisbane",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Blackfish (SS-221)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+}

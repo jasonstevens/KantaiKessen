@@ -1,0 +1,20 @@
+{
+  "name": "CD-7",
+  "class": "type-c-escort",
+  "navy": "japan",
+  "commissioned": "1944-03-10",
+  "joins": {
+    "date": "1944-03-10",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-11-14",
+    "how": "Sunk by USS Ray  west of Vigan City, 14 November 1944"
+  },
+  "sources": [
+    "Wikipedia, \"Type C escort ship\", and the works it cites: completion and fate from the article's table of ships."
+  ],
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+}

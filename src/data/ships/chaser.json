@@ -1,0 +1,18 @@
+{
+  "name": "Chaser",
+  "class": "ruler",
+  "navy": "britain",
+  "commissioned": "1943-03-27",
+  "joins": {
+    "date": "1945-02-14",
+    "base": "trincomalee",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to the Royal Navy"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Chaser (D32)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

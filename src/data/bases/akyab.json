@@ -1,0 +1,33 @@
+{
+  "name": "Akyab",
+  "position": {
+    "lat": 20.113,
+    "lon": 92.88
+  },
+  "owners": [
+    {
+      "from": "1941-01-01",
+      "side": "allies",
+      "navy": "britain"
+    },
+    {
+      "from": "1942-05-04",
+      "side": "japan",
+      "navy": "japan"
+    },
+    {
+      "from": "1945-01-03",
+      "side": "allies",
+      "navy": "britain"
+    }
+  ],
+  "port": "harbour",
+  "airfield": {
+    "land": true,
+    "seaplanes": true
+  },
+  "sources": [
+    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+  ],
+  "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water."
+}

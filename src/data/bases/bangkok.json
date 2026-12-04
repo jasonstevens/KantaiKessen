@@ -1,0 +1,22 @@
+{
+  "name": "Bangkok (Bar of the Menam)",
+  "position": {
+    "lat": 13.4,
+    "lon": 100.6
+  },
+  "owners": [
+    {
+      "from": "1941-12-08",
+      "side": "japan",
+      "navy": "japan"
+    }
+  ],
+  "port": "harbour",
+  "airfield": {
+    "land": true,
+    "seaplanes": true
+  },
+  "sources": [
+    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+  ]
+}

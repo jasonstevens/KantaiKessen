@@ -1,0 +1,20 @@
+{
+  "name": "Shōnan",
+  "class": "hiburi",
+  "navy": "japan",
+  "commissioned": "1944-07-13",
+  "joins": {
+    "date": "1944-07-13",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-02-25",
+    "how": "Sunk by USS Hoe at south of Hainan Island, 25 February 1945"
+  },
+  "sources": [
+    "Wikipedia, \"Hiburi class escort ship\", and the works it cites: completion and fate from the article's table of ships."
+  ],
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+}

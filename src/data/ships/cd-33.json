@@ -1,0 +1,20 @@
+{
+  "name": "CD-33",
+  "class": "type-c-escort",
+  "navy": "japan",
+  "commissioned": "1944-08-31",
+  "joins": {
+    "date": "1944-08-31",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-03-28",
+    "how": "Sunk by USN aircraft to east of Aoshima, 28 March 1945"
+  },
+  "sources": [
+    "Wikipedia, \"Type C escort ship\", and the works it cites: completion and fate from the article's table of ships."
+  ],
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+}

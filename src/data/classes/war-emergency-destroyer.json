@@ -1,0 +1,113 @@
+{
+  "name": "War Emergency Programme destroyer",
+  "navy": "britain",
+  "type": "destroyer",
+  "asOf": "1942-07-01",
+  "displacement": {
+    "standardTons": 1710,
+    "fullLoadTons": 2530
+  },
+  "dimensions": {
+    "lengthM": 109.2,
+    "beamM": 10.9,
+    "draughtM": 4.3
+  },
+  "machinery": {
+    "shaftHorsepower": 40000,
+    "shafts": 2,
+    "boilers": 2,
+    "maxSpeedKnots": 36.75
+  },
+  "fuel": {
+    "tons": 615,
+    "enduranceNmi": 4675,
+    "atKnots": 20
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 2,
+    "engineRooms": 1,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "A",
+      "gun": "rn-4-7in-45-mark-ix",
+      "barrels": 1,
+      "station": 0.15,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 55
+    },
+    {
+      "name": "B",
+      "gun": "rn-4-7in-45-mark-ix",
+      "barrels": 1,
+      "station": 0.22,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 55
+    },
+    {
+      "name": "X",
+      "gun": "rn-4-7in-45-mark-ix",
+      "barrels": 1,
+      "station": 0.8,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 55
+    },
+    {
+      "name": "Y",
+      "gun": "rn-4-7in-45-mark-ix",
+      "barrels": 1,
+      "station": 0.88,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 55
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "rn-40mm-56-bofors",
+      "mounts": 1,
+      "barrels": 2,
+      "placing": "centreline",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-20mm-70-oerlikon",
+      "mounts": 4,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "rn-21in-mark-ix",
+      "mounts": 2,
+      "tubes": 4,
+      "placing": "centreline",
+      "reloads": 0
+    }
+  ],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 180,
+  "sources": [
+    "Wikipedia, \"War Emergency Programme destroyers\", and the works it cites, as remembered.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+  ],
+  "notes": "Entered from memory, with no source open: UNSURE. Stands for the Q, R, S, T, U, V, W and Z classes, which shared a hull and machinery; the Z class and later had 4.5-inch guns. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Howe",
+  "class": "king-george-v",
+  "navy": "britain",
+  "commissioned": "1942-08-29",
+  "joins": {
+    "date": "1944-08-08",
+    "base": "trincomalee",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped at Inverkeithing in"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Howe (32)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+}

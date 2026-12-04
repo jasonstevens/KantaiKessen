@@ -1,0 +1,19 @@
+{
+  "name": "Suffolk",
+  "class": "kent",
+  "navy": "britain",
+  "commissioned": "1928-05-31",
+  "joins": {
+    "date": "1943-04-15",
+    "base": "trincomalee",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped, vessel was allocated to BISCO and was scrapped at J Cashmore's, Newport, Wales, 1948"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Suffolk (55)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+}

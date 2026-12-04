@@ -1,0 +1,19 @@
+{
+  "name": "Wager",
+  "class": "war-emergency-destroyer",
+  "navy": "britain",
+  "commissioned": "1944-04-14",
+  "joins": {
+    "date": "1944-07-15",
+    "base": "trincomalee",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold to Yugoslavia in October"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Wager (R98)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+}

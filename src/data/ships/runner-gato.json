@@ -1,0 +1,19 @@
+{
+  "name": "Runner",
+  "class": "gato",
+  "navy": "unitedStates",
+  "commissioned": "1942-07-30",
+  "joins": {
+    "date": "1943-01-10",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-10-30",
+    "how": "Missing June 1943{{cite book"
+  },
+  "sources": [
+    "Wikipedia, \"USS Runner (SS-275)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Spot",
+  "class": "balao",
+  "navy": "unitedStates",
+  "commissioned": "1944-08-03",
+  "joins": {
+    "date": "1944-09-18",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to Chile"
+  },
+  "sources": [
+    "Wikipedia, \"USS Spot (SS-413)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

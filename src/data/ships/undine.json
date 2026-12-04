@@ -1,0 +1,18 @@
+{
+  "name": "Undine",
+  "class": "war-emergency-destroyer",
+  "navy": "britain",
+  "commissioned": "1943-12-23",
+  "joins": {
+    "date": "1944-11-18",
+    "base": "trincomalee",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap, November"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Undine (R42)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

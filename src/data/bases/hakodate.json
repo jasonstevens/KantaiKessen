@@ -1,0 +1,22 @@
+{
+  "name": "Hakodate",
+  "position": {
+    "lat": 41.77,
+    "lon": 140.7
+  },
+  "owners": [
+    {
+      "from": "1941-01-01",
+      "side": "japan",
+      "navy": "japan"
+    }
+  ],
+  "port": "harbour",
+  "airfield": {
+    "land": true,
+    "seaplanes": false
+  },
+  "sources": [
+    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+  ]
+}

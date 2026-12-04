@@ -1,0 +1,18 @@
+{
+  "name": "I-179",
+  "class": "kaidai",
+  "navy": "japan",
+  "commissioned": "1943-06-08",
+  "joins": {
+    "date": "1943-06-08",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"Kaidai type submarine\", and the works it cites: completion and fate from the article's table of ships."
+  ],
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Vixen",
+  "class": "war-emergency-destroyer",
+  "navy": "britain",
+  "commissioned": "1944-02-21",
+  "joins": {
+    "date": "1945-04-06",
+    "base": "trincomalee",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to the Royal Canadian Navy"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Vixen (R64)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

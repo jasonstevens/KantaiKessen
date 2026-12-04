@@ -1,0 +1,20 @@
+{
+  "name": "Scorpion",
+  "class": "gato",
+  "navy": "unitedStates",
+  "commissioned": "1942-10-01",
+  "joins": {
+    "date": "1943-03-15",
+    "base": "pearl-harbor",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-01-05",
+    "how": "Probably mined in the Yellow Sea after{{cite book | last = Bauer | first = K"
+  },
+  "sources": [
+    "Wikipedia, \"USS Scorpion (SS-278)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+}

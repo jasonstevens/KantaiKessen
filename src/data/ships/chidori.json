@@ -1,0 +1,14 @@
+{
+  "name": "Chidori",
+  "class": "chidori",
+  "navy": "japan",
+  "commissioned": "1933-11-20",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-12-21",
+    "how": "Sunk 21 December 1944 by  west of Omaezaki"
+  },
+  "sources": [
+    "Wikipedia, \"Chidori class torpedo boat\", and the works it cites: completion and fate from the article's table of ships."
+  ]
+}

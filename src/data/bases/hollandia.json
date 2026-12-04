@@ -1,0 +1,33 @@
+{
+  "name": "Hollandia (Humboldt Bay)",
+  "position": {
+    "lat": -2.55,
+    "lon": 140.75
+  },
+  "owners": [
+    {
+      "from": "1941-01-01",
+      "side": "allies",
+      "navy": "netherlands"
+    },
+    {
+      "from": "1942-04-19",
+      "side": "japan",
+      "navy": "japan"
+    },
+    {
+      "from": "1944-04-22",
+      "side": "allies",
+      "navy": "unitedStates"
+    }
+  ],
+  "port": "harbour",
+  "airfield": {
+    "land": true,
+    "seaplanes": false,
+    "landFrom": "1943-06-01"
+  },
+  "sources": [
+    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+  ]
+}

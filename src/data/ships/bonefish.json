@@ -1,0 +1,19 @@
+{
+  "name": "Bonefish",
+  "class": "gato",
+  "navy": "unitedStates",
+  "commissioned": "1943-05-31",
+  "joins": {
+    "date": "1943-07-23",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-06-18",
+    "how": "Sunk by Japanese vessels in Toyama Bay, Honshū{{cite book"
+  },
+  "sources": [
+    "Wikipedia, \"USS Bonefish (SS-223)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

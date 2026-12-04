@@ -1,0 +1,17 @@
+{
+  "name": "Moray",
+  "class": "balao",
+  "navy": "unitedStates",
+  "commissioned": "1945-01-26",
+  "joins": {
+    "date": "1945-05-05",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Moray (SS-300)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

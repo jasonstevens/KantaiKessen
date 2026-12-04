@@ -1,0 +1,19 @@
+{
+  "name": "Euryalus",
+  "class": "dido",
+  "navy": "britain",
+  "commissioned": "1941-06-30",
+  "joins": {
+    "date": "1945-01-15",
+    "base": "trincomalee",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Euryalus (42)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+}

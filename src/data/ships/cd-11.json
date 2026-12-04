@@ -1,0 +1,20 @@
+{
+  "name": "CD-11",
+  "class": "type-c-escort",
+  "navy": "japan",
+  "commissioned": "1944-03-15",
+  "joins": {
+    "date": "1944-03-15",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "scuttled",
+    "date": "1944-11-10",
+    "how": "Heavy damaged by USAAF aircraft in Ormoc Bay, 10 November 1944"
+  },
+  "sources": [
+    "Wikipedia, \"Type C escort ship\", and the works it cites: completion and fate from the article's table of ships."
+  ],
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+}

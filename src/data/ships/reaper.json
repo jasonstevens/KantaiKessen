@@ -1,0 +1,19 @@
+{
+  "name": "Reaper",
+  "class": "ruler",
+  "navy": "britain",
+  "commissioned": "1943-11-22",
+  "joins": {
+    "date": "1945-03-15",
+    "base": "trincomalee",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to the Royal Navy"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Reaper (D82)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Ro-68",
+  "class": "type-l",
+  "navy": "japan",
+  "commissioned": "1925-10-29",
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine Ro-68\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

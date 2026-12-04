@@ -1,0 +1,18 @@
+{
+  "name": "Gurnard",
+  "class": "gato",
+  "navy": "unitedStates",
+  "commissioned": "1942-09-18",
+  "joins": {
+    "date": "1943-05-26",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap{{cite book"
+  },
+  "sources": [
+    "Wikipedia, \"USS Gurnard (SS-254)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

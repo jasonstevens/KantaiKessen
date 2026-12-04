@@ -1,0 +1,23 @@
+{
+  "name": "Kusaie",
+  "position": {
+    "lat": 5.35,
+    "lon": 163.038
+  },
+  "owners": [
+    {
+      "from": "1941-01-01",
+      "side": "japan",
+      "navy": "japan"
+    }
+  ],
+  "port": "anchorage",
+  "airfield": {
+    "land": false,
+    "seaplanes": true
+  },
+  "sources": [
+    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+  ],
+  "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water."
+}

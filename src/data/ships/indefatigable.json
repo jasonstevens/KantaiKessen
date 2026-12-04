@@ -1,0 +1,19 @@
+{
+  "name": "Indefatigable",
+  "class": "implacable",
+  "navy": "britain",
+  "commissioned": "1943-12-08",
+  "joins": {
+    "date": "1944-12-10",
+    "base": "colombo",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap, September"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Indefatigable (R10)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+}

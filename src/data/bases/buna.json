@@ -1,0 +1,33 @@
+{
+  "name": "Buna",
+  "position": {
+    "lat": -8.65,
+    "lon": 148.42
+  },
+  "owners": [
+    {
+      "from": "1941-01-01",
+      "side": "allies",
+      "navy": "australia"
+    },
+    {
+      "from": "1942-07-21",
+      "side": "japan",
+      "navy": "japan"
+    },
+    {
+      "from": "1943-01-02",
+      "side": "allies",
+      "navy": "australia"
+    }
+  ],
+  "port": "anchorage",
+  "airfield": {
+    "land": true,
+    "seaplanes": false,
+    "landFrom": "1942-12-20"
+  },
+  "sources": [
+    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+  ]
+}

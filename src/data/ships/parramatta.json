@@ -1,0 +1,12 @@
+{
+  "name": "Parramatta",
+  "class": "grimsby",
+  "navy": "australia",
+  "commissioned": "1940-04-08",
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"HMAS Parramatta (U44)\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

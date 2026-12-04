@@ -1,0 +1,18 @@
+{
+  "name": "Kingfish",
+  "class": "gato",
+  "navy": "unitedStates",
+  "commissioned": "1942-05-20",
+  "joins": {
+    "date": "1942-08-31",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Kingfish (SS-234)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

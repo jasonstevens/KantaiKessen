@@ -361,6 +361,13 @@
         "seawolf"
       ],
       "notes": "Placed by rule (b2): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
+    },
+    {
+      "base": "pearl-harbor",
+      "ships": [
+        "greenling"
+      ],
+      "notes": "Placed by rule (b3): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
     }
   ],
   "laidUp": [
@@ -955,6 +962,46 @@
       "where": "the Atlantic or the United States",
       "arrives": {
         "date": "1942-06-24",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "guardfish",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1942-06-28",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "haddock",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1942-06-19",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "herring",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1942-06-15",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "kingfish",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1942-08-31",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "whale",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1942-07-30",
         "base": "pearl-harbor"
       }
     }

@@ -1,0 +1,12 @@
+{
+  "name": "I-156",
+  "class": "kaidai",
+  "navy": "japan",
+  "commissioned": "1929-03-31",
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"Kaidai type submarine\", and the works it cites: completion and fate from the article's table of ships."
+  ]
+}

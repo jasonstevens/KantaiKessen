@@ -26,6 +26,14 @@
         "hector"
       ],
       "notes": "Placed by rule (b4): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
+    },
+    {
+      "base": "colombo",
+      "ships": [
+        "birmingham-southampton",
+        "manchester"
+      ],
+      "notes": "Placed by rule (b7): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
     }
   ],
   "laidUp": [
@@ -144,6 +152,142 @@
     {
       "ship": "paladin",
       "where": "Mediterranean, lent for the Malta convoy from Alexandria"
+    },
+    {
+      "ship": "queen-elizabeth",
+      "where": "home waters or the Mediterranean",
+      "arrives": {
+        "date": "1944-01-28",
+        "base": "trincomalee"
+      }
+    },
+    {
+      "ship": "valiant",
+      "where": "home waters or the Mediterranean",
+      "arrives": {
+        "date": "1944-01-28",
+        "base": "trincomalee"
+      }
+    },
+    {
+      "ship": "renown",
+      "where": "home waters or the Mediterranean",
+      "arrives": {
+        "date": "1944-01-28",
+        "base": "trincomalee"
+      }
+    },
+    {
+      "ship": "nelson-nelson",
+      "where": "home waters or the Mediterranean",
+      "arrives": {
+        "date": "1945-07-09",
+        "base": "trincomalee"
+      }
+    },
+    {
+      "ship": "sussex",
+      "where": "home waters or the Mediterranean",
+      "arrives": {
+        "date": "1943-01-15",
+        "base": "trincomalee"
+      }
+    },
+    {
+      "ship": "cumberland",
+      "where": "home waters or the Mediterranean",
+      "arrives": {
+        "date": "1943-09-15",
+        "base": "trincomalee"
+      }
+    },
+    {
+      "ship": "suffolk",
+      "where": "home waters or the Mediterranean",
+      "arrives": {
+        "date": "1943-04-15",
+        "base": "trincomalee"
+      }
+    },
+    {
+      "ship": "victorious",
+      "where": "home waters or the Mediterranean",
+      "arrives": {
+        "date": "1944-07-05",
+        "base": "trincomalee"
+      }
+    },
+    {
+      "ship": "king-george-v",
+      "where": "home waters or the Mediterranean",
+      "arrives": {
+        "date": "1944-12-15",
+        "base": "trincomalee"
+      }
+    },
+    {
+      "ship": "anson",
+      "where": "home waters or the Mediterranean",
+      "arrives": {
+        "date": "1945-07-20",
+        "base": "sydney"
+      }
+    },
+    {
+      "ship": "nigeria",
+      "where": "home waters or the Mediterranean",
+      "arrives": {
+        "date": "1944-02-15",
+        "base": "trincomalee"
+      }
+    },
+    {
+      "ship": "sheffield",
+      "where": "home waters or the Mediterranean",
+      "arrives": {
+        "date": "1945-05-29",
+        "base": "trincomalee"
+      }
+    },
+    {
+      "ship": "belfast-fiji",
+      "where": "home waters or the Mediterranean",
+      "arrives": {
+        "date": "1944-07-29",
+        "base": "trincomalee"
+      }
+    },
+    {
+      "ship": "charybdis",
+      "where": "home waters or the Mediterranean",
+      "arrives": {
+        "date": "1942-09-15",
+        "base": "trincomalee"
+      }
+    },
+    {
+      "ship": "euryalus",
+      "where": "home waters or the Mediterranean",
+      "arrives": {
+        "date": "1945-01-15",
+        "base": "trincomalee"
+      }
+    },
+    {
+      "ship": "phoebe",
+      "where": "home waters or the Mediterranean",
+      "arrives": {
+        "date": "1944-03-15",
+        "base": "trincomalee"
+      }
+    },
+    {
+      "ship": "sirius",
+      "where": "home waters or the Mediterranean",
+      "arrives": {
+        "date": "1942-11-15",
+        "base": "trincomalee"
+      }
     }
   ],
   "sources": [

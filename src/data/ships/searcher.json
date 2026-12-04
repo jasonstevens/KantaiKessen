@@ -1,0 +1,19 @@
+{
+  "name": "Searcher",
+  "class": "ruler",
+  "navy": "britain",
+  "commissioned": "1942-06-20",
+  "joins": {
+    "date": "1945-08-15",
+    "base": "trincomalee",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to the Royal Navy"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Searcher (D40)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+}

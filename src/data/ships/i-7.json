@@ -1,0 +1,14 @@
+{
+  "name": "I-7",
+  "class": "junsen",
+  "navy": "japan",
+  "commissioned": "1937-03-31",
+  "fate": {
+    "kind": "scuttled",
+    "date": "1943-06-21",
+    "how": "Damaged by Monaghan at Kiska 21 June 1943"
+  },
+  "sources": [
+    "Wikipedia, \"Junsen type submarine\", and the works it cites: completion and fate from the article's table of ships."
+  ]
+}

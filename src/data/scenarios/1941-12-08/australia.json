@@ -33,6 +33,26 @@
         "westralia"
       ],
       "notes": "Placed by rule (b4): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
+    },
+    {
+      "base": "sydney",
+      "ships": [
+        "shropshire",
+        "yarra",
+        "swan-grimsby",
+        "parramatta",
+        "warrego",
+        "kangaroo",
+        "deloraine",
+        "bathurst",
+        "lithgow",
+        "wollongong",
+        "bendigo",
+        "ballarat",
+        "toowoomba",
+        "warrnambool"
+      ],
+      "notes": "Placed by rule (b7): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
     }
   ],
   "laidUp": [

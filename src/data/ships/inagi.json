@@ -1,0 +1,20 @@
+{
+  "name": "Inagi",
+  "class": "ukuru",
+  "navy": "japan",
+  "commissioned": "1944-12-16",
+  "joins": {
+    "date": "1944-12-16",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-08-09",
+    "how": "Inagi was bombed and sunk by planes from HMS Formidable on 9 August 1945, with the loss of 29 killed and 35"
+  },
+  "sources": [
+    "Wikipedia, \"Ukuru class escort ship\", and the works it cites: completion and fate from the article's table of ships."
+  ],
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+}

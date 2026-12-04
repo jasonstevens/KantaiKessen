@@ -1,0 +1,13 @@
+{
+  "name": "Birmingham",
+  "class": "southampton",
+  "navy": "britain",
+  "commissioned": "1937-11-18",
+  "fate": {
+    "kind": "survived",
+    "how": "Broken up in 1960"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Birmingham (C19)\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

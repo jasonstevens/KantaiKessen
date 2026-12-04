@@ -1,0 +1,18 @@
+{
+  "name": "Wessex",
+  "class": "war-emergency-destroyer",
+  "navy": "britain",
+  "commissioned": "1944-05-11",
+  "joins": {
+    "date": "1944-12-22",
+    "base": "trincomalee",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold to South African Navy"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Wessex (R78)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "name": "Implacable",
+  "navy": "britain",
+  "type": "fleetCarrier",
+  "asOf": "1944-08-28",
+  "displacement": {
+    "standardTons": 23450,
+    "fullLoadTons": 32110
+  },
+  "dimensions": {
+    "lengthM": 233.6,
+    "beamM": 29.2,
+    "draughtM": 8.9
+  },
+  "machinery": {
+    "shaftHorsepower": 148000,
+    "shafts": 4,
+    "boilers": 8,
+    "maxSpeedKnots": 32.5
+  },
+  "fuel": {
+    "tons": 4690,
+    "enduranceNmi": 6720,
+    "atKnots": 20
+  },
+  "armour": {
+    "belt": 114,
+    "deck": 76,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0,
+    "flightDeck": 76
+  },
+  "layout": {
+    "boilerRooms": 4,
+    "engineRooms": 4,
+    "unitMachinery": true,
+    "torpedoDefenceDepthM": 3,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "rn-4-5in-45-mark-iii",
+      "mounts": 8,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-2pdr-39-mark-viii",
+      "mounts": 5,
+      "barrels": 8,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-20mm-70-oerlikon",
+      "mounts": 40,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 81,
+    "catapults": 1,
+    "flightDeck": {
+      "lengthM": 232,
+      "widthM": 29,
+      "lifts": 2,
+      "hangarDecks": 2
+    }
+  },
+  "crew": 2300,
+  "sources": [
+    "Wikipedia, \"Implacable-class aircraft carrier\", and the works it cites, as remembered.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+  ],
+  "notes": "Entered from memory, with no source open: UNSURE. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+}

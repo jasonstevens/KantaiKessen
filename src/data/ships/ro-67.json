@@ -1,0 +1,13 @@
+{
+  "name": "Ro-67",
+  "class": "type-l",
+  "navy": "japan",
+  "commissioned": "1926-12-15",
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped 1946"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine Ro-67\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

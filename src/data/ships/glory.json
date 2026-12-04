@@ -1,0 +1,19 @@
+{
+  "name": "Glory",
+  "class": "colossus",
+  "navy": "britain",
+  "commissioned": "1945-04-02",
+  "joins": {
+    "date": "1945-07-20",
+    "base": "sydney",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped in Inverkeithing, Scotland"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Glory (R62)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+}

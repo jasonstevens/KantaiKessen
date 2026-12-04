@@ -1,0 +1,20 @@
+{
+  "name": "CD-144",
+  "class": "type-d-escort",
+  "navy": "japan",
+  "commissioned": "1944-11-23",
+  "joins": {
+    "date": "1944-11-23",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-02-02",
+    "how": "Sunk by USS Besugo at east of Malay Peninsula, 2 February 1945"
+  },
+  "sources": [
+    "Wikipedia, \"Type D escort ship\", and the works it cites: completion and fate from the article's table of ships."
+  ],
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+}

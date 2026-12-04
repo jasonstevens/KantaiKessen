@@ -1,0 +1,18 @@
+{
+  "name": "Wagga",
+  "class": "bathurst",
+  "navy": "australia",
+  "commissioned": "1942-12-18",
+  "joins": {
+    "date": "1942-12-18",
+    "base": "sydney",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"HMAS Wagga\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+}

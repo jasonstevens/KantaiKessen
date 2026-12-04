@@ -1,0 +1,12 @@
+{
+  "name": "Wollongong",
+  "class": "bathurst",
+  "navy": "australia",
+  "commissioned": "1941-10-23",
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"HMAS Wollongong (J172)\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

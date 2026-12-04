@@ -1,0 +1,12 @@
+{
+  "name": "Geraldton",
+  "class": "bathurst",
+  "navy": "australia",
+  "commissioned": "1942-04-06",
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"HMAS Geraldton (J178)\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

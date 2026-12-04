@@ -1,0 +1,18 @@
+{
+  "name": "Habuto",
+  "class": "hiburi",
+  "navy": "japan",
+  "commissioned": "1945-04-07",
+  "joins": {
+    "date": "1945-04-07",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"Hiburi class escort ship\", and the works it cites: completion and fate from the article's table of ships."
+  ],
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+}

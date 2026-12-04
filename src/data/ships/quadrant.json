@@ -1,0 +1,18 @@
+{
+  "name": "Quadrant",
+  "class": "war-emergency-destroyer",
+  "navy": "australia",
+  "commissioned": "1942-11-26",
+  "joins": {
+    "date": "1942-11-26",
+    "base": "sydney",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"HMAS Quadrant (G11)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: four months after she commissioned, her article giving no day. UNSURE."
+}

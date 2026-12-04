@@ -1,0 +1,18 @@
+{
+  "name": "Puffer",
+  "class": "gato",
+  "navy": "unitedStates",
+  "commissioned": "1943-04-27",
+  "joins": {
+    "date": "1944-01-01",
+    "base": "fremantle",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Puffer (SS-268)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

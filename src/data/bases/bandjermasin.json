@@ -1,0 +1,27 @@
+{
+  "name": "Bandjermasin",
+  "position": {
+    "lat": -3.45,
+    "lon": 114.5
+  },
+  "owners": [
+    {
+      "from": "1941-01-01",
+      "side": "allies",
+      "navy": "netherlands"
+    },
+    {
+      "from": "1942-02-10",
+      "side": "japan",
+      "navy": "japan"
+    }
+  ],
+  "port": "anchorage",
+  "airfield": {
+    "land": true,
+    "seaplanes": false
+  },
+  "sources": [
+    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "I-2",
+  "class": "junsen",
+  "navy": "japan",
+  "commissioned": "1926-07-24",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-04-07",
+    "how": "Sunk by USS Saufley"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine I-2\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

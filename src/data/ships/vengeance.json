@@ -1,0 +1,19 @@
+{
+  "name": "Vengeance",
+  "class": "colossus",
+  "navy": "britain",
+  "commissioned": "1945-01-15",
+  "joins": {
+    "date": "1945-07-20",
+    "base": "sydney",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Loaned to Royal Australian Navy"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Vengeance (R71)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Ruler",
+  "class": "ruler",
+  "navy": "britain",
+  "commissioned": "1943-08-21",
+  "joins": {
+    "date": "1945-03-15",
+    "base": "trincomalee",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to Royal Navy"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Ruler (D72)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Vigilant",
+  "class": "war-emergency-destroyer",
+  "navy": "britain",
+  "commissioned": "1943-09-10",
+  "joins": {
+    "date": "1944-01-08",
+    "base": "trincomalee",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Vigilant (R93)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: four months after she commissioned, her article giving no day. UNSURE."
+}

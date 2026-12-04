@@ -1,0 +1,20 @@
+{
+  "name": "Habushi",
+  "class": "ukuru",
+  "navy": "japan",
+  "commissioned": "1945-01-10",
+  "joins": {
+    "date": "1945-01-10",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-04-08",
+    "how": "Habushi struck a mine on 8 April 1945 and was damaged"
+  },
+  "sources": [
+    "Wikipedia, \"Ukuru class escort ship\", and the works it cites: completion and fate from the article's table of ships."
+  ],
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+}

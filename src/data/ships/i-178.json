@@ -1,0 +1,20 @@
+{
+  "name": "I-178",
+  "class": "kaidai",
+  "navy": "japan",
+  "commissioned": "1942-12-26",
+  "joins": {
+    "date": "1942-12-26",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-06-17",
+    "how": "Missing after 17 June 1943 during a patrol off eastern Australia"
+  },
+  "sources": [
+    "Wikipedia, \"Kaidai type submarine\", and the works it cites: completion and fate from the article's table of ships."
+  ],
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+}

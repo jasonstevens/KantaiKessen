@@ -1,0 +1,19 @@
+{
+  "name": "Tullibee",
+  "class": "gato",
+  "navy": "unitedStates",
+  "commissioned": "1943-02-15",
+  "joins": {
+    "date": "1943-05-15",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-03-26",
+    "how": "Sunk by own torpedo north of Palau"
+  },
+  "sources": [
+    "Wikipedia, \"USS Tullibee (SS-284)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Skate",
+  "class": "balao",
+  "navy": "unitedStates",
+  "commissioned": "1943-04-15",
+  "joins": {
+    "date": "1943-09-25",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Skate (SS-305)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Wrangler",
+  "class": "war-emergency-destroyer",
+  "navy": "britain",
+  "commissioned": "1944-07-14",
+  "joins": {
+    "date": "1944-12-15",
+    "base": "trincomalee",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold to South African Navy"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Wrangler (R48)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+}

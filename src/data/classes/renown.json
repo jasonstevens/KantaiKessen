@@ -1,0 +1,103 @@
+{
+  "name": "Renown",
+  "navy": "britain",
+  "type": "battlecruiser",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 30750,
+    "fullLoadTons": 36080
+  },
+  "dimensions": {
+    "lengthM": 242,
+    "beamM": 27.4,
+    "draughtM": 9.7
+  },
+  "machinery": {
+    "shaftHorsepower": 120000,
+    "shafts": 4,
+    "boilers": 8,
+    "maxSpeedKnots": 30.75
+  },
+  "fuel": {
+    "tons": 4613,
+    "enduranceNmi": 6580,
+    "atKnots": 18
+  },
+  "armour": {
+    "belt": 229,
+    "deck": 127,
+    "turretFace": 229,
+    "barbette": 178,
+    "conningTower": 76
+  },
+  "layout": {
+    "boilerRooms": 4,
+    "engineRooms": 3,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 3,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "A",
+      "gun": "rn-15in-42-mark-i",
+      "barrels": 2,
+      "station": 0.2,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30
+    },
+    {
+      "name": "B",
+      "gun": "rn-15in-42-mark-i",
+      "barrels": 2,
+      "station": 0.29,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 30
+    },
+    {
+      "name": "Y",
+      "gun": "rn-15in-42-mark-i",
+      "barrels": 2,
+      "station": 0.78,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "rn-4-5in-45-mark-iii",
+      "mounts": 10,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-2pdr-39-mark-viii",
+      "mounts": 3,
+      "barrels": 8,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-20mm-70-oerlikon",
+      "mounts": 60,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 1200,
+  "sources": [
+    "Wikipedia, \"HMS Renown (1916)\", and the works it cites, as remembered.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+  ],
+  "notes": "Entered from memory, with no source open: UNSURE. As rebuilt, 1936 to 1939. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+}

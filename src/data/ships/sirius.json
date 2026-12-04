@@ -1,0 +1,19 @@
+{
+  "name": "Sirius",
+  "class": "dido",
+  "navy": "britain",
+  "commissioned": "1942-05-06",
+  "joins": {
+    "date": "1942-11-15",
+    "base": "trincomalee",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Sirius (82)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+}

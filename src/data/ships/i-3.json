@@ -1,0 +1,14 @@
+{
+  "name": "I-3",
+  "class": "junsen",
+  "navy": "japan",
+  "commissioned": "1926-11-30",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-12-09",
+    "how": "Torpedoed and sunk"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine I-3\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "I-165",
+  "class": "kaidai",
+  "navy": "japan",
+  "commissioned": "1932-12-01",
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-06-27",
+    "how": "Converted to a Kaiten mothership in 1945, sunk by USN patrol bomber in the Mariana Islands  on 27 June 1945"
+  },
+  "sources": [
+    "Wikipedia, \"Kaidai type submarine\", and the works it cites: completion and fate from the article's table of ships."
+  ]
+}

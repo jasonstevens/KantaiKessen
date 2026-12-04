@@ -1,0 +1,18 @@
+{
+  "name": "Roncador",
+  "class": "balao",
+  "navy": "unitedStates",
+  "commissioned": "1945-03-27",
+  "joins": {
+    "date": "1945-07-29",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold *Scrapped ca"
+  },
+  "sources": [
+    "Wikipedia, \"USS Roncador (SS-301)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

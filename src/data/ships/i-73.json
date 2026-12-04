@@ -1,0 +1,14 @@
+{
+  "name": "I-73",
+  "class": "kaidai",
+  "navy": "japan",
+  "commissioned": "1937-01-07",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-01-27",
+    "how": "(1)"
+  },
+  "sources": [
+    "Wikipedia, \"Kaidai type submarine\", and the works it cites: completion and fate from the article's table of ships."
+  ]
+}

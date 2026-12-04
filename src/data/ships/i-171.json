@@ -1,0 +1,14 @@
+{
+  "name": "I-171",
+  "class": "kaidai",
+  "navy": "japan",
+  "commissioned": "1935-12-24",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-01-30",
+    "how": "Sunk by Guest and Hudson west of Buka Island on 30 January 1944"
+  },
+  "sources": [
+    "Wikipedia, \"Kaidai type submarine\", and the works it cites: completion and fate from the article's table of ships."
+  ]
+}

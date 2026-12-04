@@ -308,7 +308,12 @@ export const baseSchema = z.strictObject({
    */
   channel: z.array(position).min(2).optional(),
   /** What could fly from it: land aircraft, seaplanes and flying boats, or both. Left out where nothing could. */
-  airfield: z.strictObject({ land: z.boolean(), seaplanes: z.boolean() }).optional(),
+  airfield: z.strictObject({
+    land: z.boolean(),
+    seaplanes: z.boolean(),
+    /** When its strip was first fit to fly from, where that was after the war opened: until then it is a site to build on. */
+    landFrom: date.optional(),
+  }).optional(),
   /** Its air warning radar: when it began to work and how far it found aircraft. */
   airWarning: z.strictObject({ from: date, rangeNmi: z.number().positive() }).optional(),
   ...sourced,

@@ -1,0 +1,18 @@
+{
+  "name": "Ukuru",
+  "class": "ukuru",
+  "navy": "japan",
+  "commissioned": "1944-07-31",
+  "joins": {
+    "date": "1944-07-31",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"Ukuru class escort ship\", and the works it cites: completion and fate from the article's table of ships."
+  ],
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+}

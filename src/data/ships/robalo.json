@@ -1,0 +1,19 @@
+{
+  "name": "Robalo",
+  "class": "gato",
+  "navy": "unitedStates",
+  "commissioned": "1943-09-28",
+  "joins": {
+    "date": "1944-06-22",
+    "base": "fremantle",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-07-26",
+    "how": "Sunk by mine{{cite book"
+  },
+  "sources": [
+    "Wikipedia, \"USS Robalo (SS-273)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

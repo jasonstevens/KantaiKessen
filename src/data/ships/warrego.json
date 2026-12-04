@@ -1,0 +1,12 @@
+{
+  "name": "Warrego",
+  "class": "grimsby",
+  "navy": "australia",
+  "commissioned": "1940-08-21",
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"HMAS Warrego (U73)\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

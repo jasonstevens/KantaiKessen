@@ -1,0 +1,14 @@
+{
+  "name": "Ro-66",
+  "class": "type-l",
+  "navy": "japan",
+  "commissioned": "1927-07-28",
+  "fate": {
+    "kind": "sunk",
+    "date": "1941-12-17",
+    "how": "Sunk in collision"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine Ro-66\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

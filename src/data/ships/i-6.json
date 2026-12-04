@@ -1,0 +1,14 @@
+{
+  "name": "I-6",
+  "class": "junsen",
+  "navy": "japan",
+  "commissioned": "1935-05-15",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-06-16",
+    "how": "Accidentally rammed, attacked and sunk by Toyokawa Maru northeast of Hachijo-Shima on 16 June"
+  },
+  "sources": [
+    "Wikipedia, \"Junsen type submarine\", and the works it cites: completion and fate from the article's table of ships."
+  ]
+}

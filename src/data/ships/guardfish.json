@@ -1,0 +1,17 @@
+{
+  "name": "Guardfish",
+  "class": "gato",
+  "navy": "unitedStates",
+  "commissioned": "1942-05-08",
+  "joins": {
+    "date": "1942-06-28",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Guardfish (SS-217)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

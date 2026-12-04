@@ -1,0 +1,12 @@
+{
+  "name": "Ballarat",
+  "class": "bathurst",
+  "navy": "australia",
+  "commissioned": "1941-08-30",
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"HMAS Ballarat (J184)\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

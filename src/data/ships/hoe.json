@@ -1,0 +1,18 @@
+{
+  "name": "Hoe",
+  "class": "gato",
+  "navy": "unitedStates",
+  "commissioned": "1942-12-16",
+  "joins": {
+    "date": "1943-04-19",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Hoe (SS-258)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

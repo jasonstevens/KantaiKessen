@@ -1,0 +1,32 @@
+{
+  "name": "Cagayan (Macajalar Bay)",
+  "position": {
+    "lat": 8.52,
+    "lon": 124.65
+  },
+  "owners": [
+    {
+      "from": "1941-01-01",
+      "side": "allies",
+      "navy": "unitedStates"
+    },
+    {
+      "from": "1942-05-03",
+      "side": "japan",
+      "navy": "japan"
+    },
+    {
+      "from": "1945-05-10",
+      "side": "allies",
+      "navy": "unitedStates"
+    }
+  ],
+  "port": "anchorage",
+  "airfield": {
+    "land": true,
+    "seaplanes": false
+  },
+  "sources": [
+    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+  ]
+}

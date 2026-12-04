@@ -1,0 +1,20 @@
+{
+  "name": "Hirado",
+  "class": "etorofu",
+  "navy": "japan",
+  "commissioned": "1943-09-28",
+  "joins": {
+    "date": "1943-09-28",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-09-12",
+    "how": "Sunk by USS Growler on 12 September 1944, South China Sea"
+  },
+  "sources": [
+    "Wikipedia, \"Etorofu class escort ship\", and the works it cites: completion and fate from the article's table of ships."
+  ],
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+}

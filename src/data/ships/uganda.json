@@ -1,0 +1,19 @@
+{
+  "name": "Uganda",
+  "class": "fiji",
+  "navy": "britain",
+  "commissioned": "1943-01-03",
+  "joins": {
+    "date": "1945-02-15",
+    "base": "trincomalee",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to Royal Canadian Navy"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Uganda (66)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+}

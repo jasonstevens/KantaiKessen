@@ -1,0 +1,19 @@
+{
+  "name": "Nigeria",
+  "class": "fiji",
+  "navy": "britain",
+  "commissioned": "1940-09-23",
+  "joins": {
+    "date": "1944-02-15",
+    "base": "trincomalee",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped, 1986"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Nigeria (60)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+}

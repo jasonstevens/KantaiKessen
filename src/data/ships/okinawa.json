@@ -1,0 +1,20 @@
+{
+  "name": "Okinawa",
+  "class": "ukuru",
+  "navy": "japan",
+  "commissioned": "1944-08-16",
+  "joins": {
+    "date": "1944-08-16",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-11-05",
+    "how": "Okinawa was damaged by a bomb in an air attack by P-38s while escorting TA no"
+  },
+  "sources": [
+    "Wikipedia, \"Ukuru class escort ship\", and the works it cites: completion and fate from the article's table of ships."
+  ],
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+}

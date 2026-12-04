@@ -591,6 +591,65 @@
         "tomozuru"
       ],
       "notes": "Placed by rule (b2): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
+    },
+    {
+      "base": "kwajalein",
+      "ships": [
+        "i-153",
+        "i-154",
+        "i-155",
+        "i-156",
+        "i-157",
+        "i-158",
+        "i-159",
+        "i-60",
+        "i-63",
+        "i-162",
+        "i-164",
+        "i-165",
+        "i-166",
+        "i-169",
+        "i-70",
+        "i-171",
+        "i-172",
+        "i-73",
+        "i-174",
+        "i-175",
+        "i-6",
+        "i-7",
+        "i-1",
+        "i-2",
+        "i-3",
+        "i-4"
+      ],
+      "notes": "Placed by rule (b5): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
+    },
+    {
+      "base": "mako",
+      "ships": [
+        "chidori",
+        "manazuru",
+        "hatsukari"
+      ],
+      "notes": "Placed by rule (b5): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
+    },
+    {
+      "base": "truk",
+      "ships": [
+        "ro-57",
+        "ro-58",
+        "ro-59",
+        "ro-60",
+        "ro-61",
+        "ro-62",
+        "ro-63",
+        "ro-64",
+        "ro-65",
+        "ro-66",
+        "ro-67",
+        "ro-68"
+      ],
+      "notes": "Placed by rule (b5): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
     }
   ],
   "laidUp": [],

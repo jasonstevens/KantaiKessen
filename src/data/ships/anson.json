@@ -1,0 +1,19 @@
+{
+  "name": "Anson",
+  "class": "king-george-v",
+  "navy": "britain",
+  "commissioned": "1942-04-14",
+  "joins": {
+    "date": "1945-07-20",
+    "base": "sydney",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Anson (79)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+}

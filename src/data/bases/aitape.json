@@ -1,0 +1,34 @@
+{
+  "name": "Aitape",
+  "position": {
+    "lat": -3.122,
+    "lon": 142.35
+  },
+  "owners": [
+    {
+      "from": "1941-01-01",
+      "side": "allies",
+      "navy": "australia"
+    },
+    {
+      "from": "1942-12-18",
+      "side": "japan",
+      "navy": "japan"
+    },
+    {
+      "from": "1944-04-22",
+      "side": "allies",
+      "navy": "unitedStates"
+    }
+  ],
+  "port": "anchorage",
+  "airfield": {
+    "land": true,
+    "seaplanes": false,
+    "landFrom": "1943-06-01"
+  },
+  "sources": [
+    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+  ],
+  "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water."
+}

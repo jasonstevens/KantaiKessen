@@ -1,0 +1,17 @@
+{
+  "name": "Tinosa",
+  "class": "gato",
+  "navy": "unitedStates",
+  "commissioned": "1943-01-15",
+  "joins": {
+    "date": "1943-04-16",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Tinosa (SS-283)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

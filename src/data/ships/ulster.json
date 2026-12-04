@@ -1,0 +1,19 @@
+{
+  "name": "Ulster",
+  "class": "war-emergency-destroyer",
+  "navy": "britain",
+  "commissioned": "1943-06-30",
+  "joins": {
+    "date": "1943-10-28",
+    "base": "trincomalee",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Withdrawn from service 1977; Broken up"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Ulster (R83)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: four months after she commissioned, her article giving no day. UNSURE."
+}

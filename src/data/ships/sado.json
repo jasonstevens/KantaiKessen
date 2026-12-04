@@ -1,0 +1,20 @@
+{
+  "name": "Sado",
+  "class": "etorofu",
+  "navy": "japan",
+  "commissioned": "1943-03-27",
+  "joins": {
+    "date": "1943-03-27",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-08-22",
+    "how": "Sunk by USS Haddo on 22 August 1944, Hidai Bay, Philippines"
+  },
+  "sources": [
+    "Wikipedia, \"Etorofu class escort ship\", and the works it cites: completion and fate from the article's table of ships."
+  ],
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+}

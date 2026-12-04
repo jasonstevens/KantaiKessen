@@ -1,0 +1,20 @@
+{
+  "name": "I-183",
+  "class": "kaidai",
+  "navy": "japan",
+  "commissioned": "1943-10-03",
+  "joins": {
+    "date": "1943-10-03",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-04-28",
+    "how": "Sunk by Pogy south of Shikoku on 28 April 1944"
+  },
+  "sources": [
+    "Wikipedia, \"Kaidai type submarine\", and the works it cites: completion and fate from the article's table of ships."
+  ],
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+}

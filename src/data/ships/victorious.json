@@ -1,0 +1,18 @@
+{
+  "name": "Victorious",
+  "class": "illustrious",
+  "navy": "britain",
+  "commissioned": "1941-05-14",
+  "joins": {
+    "date": "1944-07-05",
+    "base": "trincomalee",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Victorious (R38)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

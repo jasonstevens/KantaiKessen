@@ -1,0 +1,14 @@
+{
+  "name": "I-67",
+  "class": "kaidai",
+  "navy": "japan",
+  "commissioned": "1932-11-10",
+  "fate": {
+    "kind": "sunk",
+    "date": "1940-08-29",
+    "how": "Lost in an accident at Minami Torishima on 29 August 1940"
+  },
+  "sources": [
+    "Wikipedia, \"Kaidai type submarine\", and the works it cites: completion and fate from the article's table of ships."
+  ]
+}

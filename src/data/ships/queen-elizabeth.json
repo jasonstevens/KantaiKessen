@@ -1,0 +1,19 @@
+{
+  "name": "Queen Elizabeth",
+  "class": "warspite",
+  "navy": "britain",
+  "commissioned": "1914-12-22",
+  "joins": {
+    "date": "1944-01-28",
+    "base": "trincomalee",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Queen Elizabeth (1913)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+}

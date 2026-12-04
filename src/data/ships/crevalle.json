@@ -1,0 +1,18 @@
+{
+  "name": "Crevalle",
+  "class": "balao",
+  "navy": "unitedStates",
+  "commissioned": "1943-06-24",
+  "joins": {
+    "date": "1943-10-11",
+    "base": "brisbane",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Crevalle (SS-291)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

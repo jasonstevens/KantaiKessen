@@ -1,0 +1,12 @@
+{
+  "name": "Cessnock",
+  "class": "bathurst",
+  "navy": "australia",
+  "commissioned": "1942-01-26",
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"HMAS Cessnock (J175)\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

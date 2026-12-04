@@ -1,0 +1,14 @@
+{
+  "name": "Manazuru",
+  "class": "chidori",
+  "navy": "japan",
+  "commissioned": "1934-01-31",
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-03-01",
+    "how": "Sunk 1 March 1945 by air raid at Naha"
+  },
+  "sources": [
+    "Wikipedia, \"Chidori class torpedo boat\", and the works it cites: completion and fate from the article's table of ships."
+  ]
+}

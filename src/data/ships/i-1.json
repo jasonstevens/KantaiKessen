@@ -1,0 +1,14 @@
+{
+  "name": "I-1",
+  "class": "junsen",
+  "navy": "japan",
+  "commissioned": "1926-03-10",
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-01-29",
+    "how": "Wrecked"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine I-1 (1924)\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

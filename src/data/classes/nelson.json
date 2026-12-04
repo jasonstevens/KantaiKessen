@@ -1,0 +1,110 @@
+{
+  "name": "Nelson",
+  "navy": "britain",
+  "type": "battleship",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 33950,
+    "fullLoadTons": 41250
+  },
+  "dimensions": {
+    "lengthM": 216.4,
+    "beamM": 32.3,
+    "draughtM": 9.6
+  },
+  "machinery": {
+    "shaftHorsepower": 45000,
+    "shafts": 2,
+    "boilers": 8,
+    "maxSpeedKnots": 23
+  },
+  "fuel": {
+    "tons": 4000,
+    "enduranceNmi": 7000,
+    "atKnots": 16
+  },
+  "armour": {
+    "belt": 356,
+    "deck": 159,
+    "turretFace": 406,
+    "barbette": 381,
+    "conningTower": 356
+  },
+  "layout": {
+    "boilerRooms": 4,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 3.7,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "A",
+      "gun": "rn-16in-45-mark-i",
+      "barrels": 3,
+      "station": 0.2,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 40
+    },
+    {
+      "name": "B",
+      "gun": "rn-16in-45-mark-i",
+      "barrels": 3,
+      "station": 0.3,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 40
+    },
+    {
+      "name": "X",
+      "gun": "rn-16in-45-mark-i",
+      "barrels": 3,
+      "station": 0.4,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 40
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "rn-6in-50-mark-xxiii",
+      "mounts": 6,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": false
+    },
+    {
+      "gun": "rn-4-7in-45-mark-ix",
+      "mounts": 6,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": false
+    },
+    {
+      "gun": "rn-2pdr-39-mark-viii",
+      "mounts": 6,
+      "barrels": 8,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-20mm-70-oerlikon",
+      "mounts": 40,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 1361,
+  "sources": [
+    "Wikipedia, \"Nelson-class battleship\", and the works it cites, as remembered.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+  ],
+  "notes": "Entered from memory, with no source open: UNSURE. Her 6-inch and 4.7-inch guns are older marks than the guns named here, which are the nearest in the data. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+}
