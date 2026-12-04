@@ -12,6 +12,7 @@ import { sideOf, timeOfDate } from '../src/sim/data/check.ts'
 import { classOf } from '../src/sim/logistics/fuel.ts'
 import { tick } from '../src/sim/step.ts'
 import { createWar } from '../src/sim/war/scenario.ts'
+import { LOST, standing } from '../src/sim/war/score.ts'
 import { loadWorld } from '../src/sim/world/testWorld.ts'
 
 const days = Number(process.argv[2] ?? 1350)
@@ -51,7 +52,7 @@ function history(from: number, to: number): { bases: string[]; lost: Record<'all
   }
   const lost: Record<'allies' | 'japan', string[]> = { allies: [], japan: [] }
   for (const [id, ship] of Object.entries(world.data.ships)) {
-    if (ship.fate?.kind !== 'sunk' || ship.fate.date === undefined) continue
+    if (!LOST.has(ship.fate.kind) || ship.fate.date === undefined) continue
     const time = timeOfDate(ship.fate.date)
     if (time >= from && time < to) lost[sideOf(ship.navy)].push(id)
   }
@@ -75,6 +76,8 @@ function month(): void {
     console.log(`  ${side} lost: ${describe(lost[side])}`)
     console.log(`    in history: ${describe(was.lost[side])}`)
   }
+  const japan = standing(state, world, 'japan')
+  console.log(`  Japan against history: ${japan.score} (bases ${japan.basesScore}, ships ${japan.shipsScore}); merchant ships lost: allies ${japan.enemyMerchantsLost}, japan ${japan.merchantsLost}`)
   monthFrom = state.time
   taken = []
   lost = { allies: [], japan: [] }
@@ -84,7 +87,7 @@ const began = performance.now()
 for (let day = 0; day < days; day++) {
   const until = state.time + SECONDS_PER_DAY
   let hot = 0
-  while (state.time < until) {
+  while (state.time < until && !state.ended) {
     if (state.hot) hot++
     tick(state, world)
   }
@@ -108,7 +111,11 @@ for (let day = 0; day < days; day++) {
     }
     seenMessage = Math.max(seenMessage, ...state.taskForces.map(taskForce => taskForce.id))
   }
-  if ((day + 1) % 30 === 0 || day === days - 1) month()
+  if ((day + 1) % 30 === 0 || day === days - 1 || state.ended) month()
+  if (state.ended) {
+    console.log(`\nThe war ended on ${formatTime(state.ended.time)}${state.ended.beaten ? `, ${state.ended.beaten} beaten outright` : ''}: allies ${standing(state, world, 'allies').result} (${standing(state, world, 'allies').score}), japan ${standing(state, world, 'japan').result} (${standing(state, world, 'japan').score}).`)
+    break
+  }
 }
 const seconds = (performance.now() - began) / 1000
 const held = { allies: 0, japan: 0 }

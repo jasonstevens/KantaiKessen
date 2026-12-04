@@ -156,6 +156,10 @@
   conns; and her log. It is her plan only, with no profile, and the systems are a list, not a diagram.
 - **Ship lists** note a damaged ship's state, and a decision waiting.
 - **"Intelligence"** lists "Ships lost".
+- **"War"** in the top bar opens the war beside history in the context panel: bases each side holds, "Your
+  ships lost" and "Enemy ships sunk" by type, each under "This war" and "In history", and "Against history"
+  with the score for "Bases", "Ships" and together, and the result "As it stands" (`doc/simulation/war.md`).
+  When the war ends, "The war is over" says how, with the result, "New war" and "Close"; "Close" opens "War".
 - **Messages and alerts:** battle begins and ends, ship hit (at most one every five minutes a ship), ship
   crippled, captain's decision needed, ship sunk and enemy ship sunk. A message about a ship opens her panel.
 

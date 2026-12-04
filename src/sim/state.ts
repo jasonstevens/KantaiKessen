@@ -10,7 +10,7 @@ import type { Position } from './world/geometry.ts'
 import type { LandMask } from './world/landMask.ts'
 
 /** Raised whenever the shape of the state changes; a save from another format is refused, not converted. */
-export const STATE_FORMAT = 10
+export const STATE_FORMAT = 11
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {
@@ -51,7 +51,8 @@ export interface ShipState {
   /** The captain's orders while conned. */
   helm?: { heading: number; speedKnots: number }
   orderedTargetId?: string
-  sunk?: { time: SimTime; position: Position; how: string }
+  /** `seen`: the enemy had her force in sight when she went, so he knows of it. */
+  sunk?: { time: SimTime; position: Position; how: string; seen?: boolean }
   /** A submarine's battery, 0 to 1; unset, it is full. */
   battery?: number
   /** Ordered out of the theatre: she goes when she is next in port. */
@@ -264,6 +265,8 @@ export interface SimState {
   contacts: Contact[]
   /** What each side has been told, the oldest first. */
   messages: Message[]
+  /** Set when the war is over, with the side beaten outright if one was. The clock stops there. */
+  ended?: { time: SimTime; beaten?: Side }
   engagements: Engagement[]
   /**
    * Pairs of opposing task forces that have broken off an action, by their two ids (the lower first, joined by a

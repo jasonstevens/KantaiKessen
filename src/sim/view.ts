@@ -1,3 +1,4 @@
+import { type Standing, standing } from './war/score.ts'
 import { shipRecord } from './data/ships.ts'
 import { ALONGSIDE_NMI } from './command.ts'
 import { type Condition, condition, modelOf } from './combat/damage.ts'
@@ -388,6 +389,9 @@ export interface SideView {
   raids: RaidView[]
   airOrders: AirOrderView[]
   lost: LostShip[]
+  /** How the side stands against history, and the war's ending once it has ended. */
+  war: Standing
+  ended?: { time: SimTime; beaten?: Side }
   /** The side's flotillas, and the enemy's it has in sight. */
   flotillas: FlotillaView[]
   /** What the side's staff runs for it. */
@@ -806,6 +810,8 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
     // The enemy's aircraft only while they are on the plot, and only as many as could be told.
     raids: state.flights.filter(flight => flight.side !== side && isAirborne(flight) && flight.detected !== undefined && state.time - flight.detected <= RAID_SHOWN_SECONDS).map(flight => ({ id: flight.id, position: { ...flight.position }, heading: flight.heading, aircraft: Math.max(1, Math.round(flightCount(flight) * (0.8 + 0.4 * ((flight.id % 7) / 6)))) })),
     airOrders: [...new Map(state.squadrons.filter(squadron => squadron.side === side).map(squadron => [homeKey(squadron.home), squadron.home])).values()].map(home => ({ home: { ...home }, cap: state.airOrders.find(order => homeKey(order.home) === homeKey(home))?.cap ?? 0, staff: staffRuns(state, home, side) })),
+    war: standing(state, world, side),
+    ...(state.ended && { ended: { ...state.ended } }),
     lost: own.flatMap((ship): LostShip[] => {
       const record = shipRecord(world.data, ship.id)
       const shipClass = record && world.data.classes[record.class]

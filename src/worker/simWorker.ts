@@ -123,6 +123,12 @@ setInterval(() => {
   const elapsed = (now - lastFrame) / 1000
   lastFrame = now
   if (!state || !world || paused) return
+  // The war is over: the clock stays stopped.
+  if (state.ended) {
+    paused = true
+    postView()
+    return
+  }
   owedSeconds += elapsed * compression
   if (owedSeconds < tickSeconds(state)) return
   run()

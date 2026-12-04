@@ -217,6 +217,7 @@ export function sinkShip(context: Context, ship: ShipState, how: string): void {
   tell(state, { side: ship.side, kind: 'shipSunk', shipId: ship.id, position, detail: how, ...(taskForce && { taskForceId: taskForce.id, taskForceName: taskForce.name }) })
   // The enemy is told if it has her task force in sight, and by name only if it had made her out.
   const contact = taskForce && state.contacts.find(candidate => candidate.taskForceId === taskForce.id && candidate.side !== ship.side && candidate.held)
+  if (contact) ship.sunk.seen = true
   if (contact) tell(state, { side: contact.side, kind: 'enemyShipSunk', contactId: contact.id, position, detail: contact.level === 'identified' && record ? record.name : `A ship of contact ${contact.id}` })
   if (taskForce) {
     taskForce.shipIds = taskForce.shipIds.filter(id => id !== ship.id)

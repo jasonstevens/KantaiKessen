@@ -5,3 +5,25 @@
 - The score compares the player's war with the historical one at each date: bases held, ships and shipping lost
   and sunk. Japan does well by holding its perimeter longer than it did; the Allies by rolling it up sooner or more
   cheaply. The ending gives one of five results, from decisive victory to decisive defeat.
+
+## As built
+
+`src/sim/war/score.ts`. The figures are the builder's, not the user's, and are there to be tuned.
+
+- **Bases.** A base counts by its port: a fleet base 15, a harbour 5, an anchorage 2. A side's score for bases
+  is what it holds less what it held on the same date in history (each base's `owners`).
+- **Ships.** A named ship counts by her type, as a submarine weighs her as a target (`WARSHIP_VALUE`: a fleet
+  carrier 10, a battleship 6, a heavy cruiser 3, a destroyer 0.5). A side's score for ships is history's losses
+  of its own less its losses, plus the enemy's losses less history's of his. History's losses are the ships
+  whose `fate` is sunk, scuttled or a constructive loss, from the day the war opened to the date.
+- **Merchant ships and transports** are unnamed, so history has no count of them here: "War" shows each side's
+  losses with "Not on record" beside them, and they are not scored.
+- **What a side knows.** While the war goes on, a side's score counts only the enemy ships it saw go down (it
+  had her force in sight). Once the war is over it counts them all.
+- **The result** is read from the score: 150 or more ahead of history is a decisive victory, 40 a victory,
+  within 40 a draw, and the same behind a defeat and a decisive defeat. Both sides open level, at a draw.
+- **The ending.** Checked once a day. The war ends at 00:00 GMT on 15 August 1945. It ends sooner when a side
+  has no carrier, battleship or battlecruiser afloat or still to arrive, and has lost half its harbours and
+  fleet bases (by the same points) of those it held when the war opened: that side has a decisive defeat and
+  its enemy a decisive victory, whatever the score. Once ended the clock stays stopped; a save keeps the ending.
+- **Headless wars** print Japan's score each 30 days, and the ending if one comes.

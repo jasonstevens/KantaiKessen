@@ -1,3 +1,4 @@
+import { dayOfWar } from './war/score.ts'
 import { dayOfTheatre, hourOfMissions } from './ai/theatre.ts'
 import { airStep } from './air/air.ts'
 import { dayOfReplacements } from './air/replacements.ts'
@@ -57,6 +58,7 @@ function theatre(state: SimState, world: World): void {
       dayOfPatrols(state, world)
       dayOfReplacements(state, world)
       dayOfTheatre(state, world)
+      dayOfWar(state, world)
     }
   }
   updateEngagements(state, world)
@@ -64,6 +66,8 @@ function theatre(state: SimState, world: World): void {
 
 /** Advances the war by one tick: a second while ships are close enough to fight, a theatre tick otherwise. */
 export function tick(state: SimState, world: World): void {
+  // The war is over: nothing moves.
+  if (state.ended) return
   if (state.hot) {
     battleStep(state, world, ENGAGEMENT_TICK_SECONDS)
     state.time += ENGAGEMENT_TICK_SECONDS
@@ -85,5 +89,5 @@ export function advance(state: SimState, world: World, ticks: number): void {
 /** Advances the war by a length of time, in whole theatre ticks. */
 export function advanceSeconds(state: SimState, world: World, seconds: number): void {
   const until = state.time + seconds
-  while (state.time < until) tick(state, world)
+  while (state.time < until && !state.ended) tick(state, world)
 }

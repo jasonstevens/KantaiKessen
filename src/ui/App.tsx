@@ -8,6 +8,8 @@ import { AirOperations } from './panels/AirOperations.tsx'
 import { BasePanel } from './panels/BasePanel.tsx'
 import { ContactPanel } from './panels/ContactPanel.tsx'
 import { IntelligencePanel } from './panels/IntelligencePanel.tsx'
+import { WarEndDialog } from './war/WarEndDialog.tsx'
+import { WarPanel } from './war/WarPanel.tsx'
 import { ShipPanel } from './panels/ShipPanel.tsx'
 import { TaskForceLogistics } from './panels/TaskForceLogistics.tsx'
 import { TaskForceMission } from './panels/TaskForceMission.tsx'
@@ -36,6 +38,9 @@ export function App() {
   const [selectedContactId, setSelectedContactId] = useState<number>()
   const [selectedShipId, setSelectedShipId] = useState<string>()
   const [intelligence, setIntelligence] = useState(false)
+  const [war, setWar] = useState(false)
+  /** The ending the player has closed the dialog on, by its time. */
+  const [endSeen, setEndSeen] = useState<number>()
   const [layers, setLayers] = useState<ReadonlySet<ChartLayer>>(new Set(CHART_LAYERS))
   const [dialog, setDialog] = useState<'alerts' | 'save' | 'load' | 'newWar'>()
   /** The task forces there were when one was formed or detached, so the new one can be selected when it appears. */
@@ -76,7 +81,10 @@ export function App() {
     setSelectedBaseId(baseId)
     setSelectedContactId(contactId)
     selectShip(undefined)
-    if (taskForceId !== undefined || baseId !== undefined || contactId !== undefined) setIntelligence(false)
+    if (taskForceId !== undefined || baseId !== undefined || contactId !== undefined) {
+      setIntelligence(false)
+      setWar(false)
+    }
   }
 
   /** Opens a ship's own panel, and has the simulation send everything about her. */
@@ -141,6 +149,12 @@ export function App() {
         onIntelligence={() => {
           select(undefined, undefined)
           setIntelligence(!intelligence)
+          setWar(false)
+        }}
+        onWar={() => {
+          select(undefined, undefined)
+          setWar(!war)
+          setIntelligence(false)
         }}
         onAlertSettings={() => setDialog('alerts')}
         onNewWar={() => setDialog('newWar')}
@@ -295,6 +309,7 @@ export function App() {
               onClose={() => setIntelligence(false)}
             />
           )}
+          {war && !selected && !selectedBase && !selectedContact && <WarPanel war={view.war} startTime={view.startTime} time={view.time} over={view.ended !== undefined} onClose={() => setWar(false)} />}
           <Alerts
             alerts={sim.alerts}
             onGoTo={goToMessage}
@@ -323,6 +338,22 @@ export function App() {
           onSave={async name => {
             const saved = await sim.snapshot()
             await writeSave(name, saved.state, saved.side)
+          }}
+        />
+      )}
+      {view.ended && endSeen !== view.ended.time && !dialog && (
+        <WarEndDialog
+          war={view.war}
+          ended={view.ended}
+          onClose={() => {
+            setEndSeen(view.ended?.time)
+            select(undefined, undefined)
+            setIntelligence(false)
+            setWar(true)
+          }}
+          onNewWar={() => {
+            setEndSeen(view.ended?.time)
+            setDialog('newWar')
           }}
         />
       )}

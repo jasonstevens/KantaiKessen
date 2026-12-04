@@ -1130,3 +1130,47 @@ button.link {
 .chart-layers .check {
   margin: 0;
 }
+
+/* The "War" panel: this war beside history. */
+.war-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.war-table th {
+  padding: 10px 0 4px;
+  text-align: right;
+  font-weight: 600;
+}
+
+.war-table th:first-child,
+.war-table td:first-child {
+  text-align: left;
+}
+
+.war-table td {
+  padding: 2px 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.war-score {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 12px;
+  margin: 0;
+  font-size: 13px;
+}
+
+.war-score dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.war-result {
+  font-size: 22px;
+  font-weight: 600;
+  margin: 8px 0;
+}

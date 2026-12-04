@@ -32,6 +32,9 @@ Each step ends in something that runs. Steps 3b and 5 to 8 can go to parallel se
 9. **Theatre AI and staff.** Estimates, operation templates, each side's priorities, staff control of the player's
    delegated forces.
 10. **The war.** Score against history, endings, the war panel; tuning from headless wars.
+11. **UI optimisation and theming.** The end step (the user's call, 5 December 2026: "an end step of
+    optimising the ui", "UI optimisation and theming"). What it covers is to be settled with the user when it
+    is reached.
 
 ## Roadmapped for later
 
@@ -124,6 +127,8 @@ None on record.
   intercepts, minding its fuel; the player can leave "Fleet operations" to it or hand it one task force. Pilots
   and replacements, owed from step 7, came with it (`doc/simulation/air.md`). Left for later:
   - An estimate of the enemy's fleet from contacts and sinkings, and weighing an operation by its risk.
-- **Step 10:** not started.
+- **Step 10:** the score against history, the ending and "War" are in (`doc/simulation/war.md`, "As built").
+  Tuning from headless wars goes on (`doc/verification.md`, "Wanted from here").
+- **Step 11:** not started.
 - **Alerts:** done for the kinds of event there are so far, each set once for the player's forces and once for the
   staff's (`doc/interface.md`, "Alerts as built").
