@@ -96,6 +96,15 @@ Each step ends in something that runs. Steps 3b and 5 to 8 can go to parallel se
   - **Light.** By day, at dusk and by night as the chart already darkens; fires and gun flashes lighting her.
   - **Cost on the screen.** A ship rendered once to an off-screen picture per size and state and reused, so
     a fleet of them draws as fast as outlines do.
+  - **The study (5 December 2026), for the user to judge:** `mockups/ship-study/index.html`, opened as a file.
+    Enterprise and Nagato traced part by part with heights (`ships.js`) and drawn from that record
+    (`render.js`): shadows on deck and sea from a sun that can be moved, lit and shaded edges, planking, a
+    stained flight deck, a wake, and the same drawing at the chart's smaller sizes. Sources, both marked
+    public domain on the Internet Archive and kept beside the page in `source/`: Nagato from ONI 41-42
+    "Japanese Naval Vessels" (October 1942); Enterprise's plan from FM 30-50 "Identification of United States
+    Naval Vessels" (October 1941), her lifts and heights from ONI 54-R as printed in FM 30-50 of 1943. What
+    the plans don't show is marked `fromPlan: false` and can be switched off on the page: deck lines, arrester
+    wires, catapults and aircraft. Nothing of it is in the chart yet.
 - **Real weather.** Replace the generated weather with the war's own, in the layers `doc/simulation/weather.md`
   sets out: the ERA5 reanalysis for 1941 to 1945 cut to the chart, the typhoon tracks of IBTrACS over it, and
   conditions recorded in action reports over those. The user has a Copernicus licence for ERA5; the download needs
