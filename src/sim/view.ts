@@ -79,6 +79,8 @@ export interface SquadronView {
   /** The task force its ship is in. */
   taskForceId?: number
   strength: number
+  /** The aircraft it should have: what replacements bring it back up to. */
+  establishment: number
   /** Free to be given a mission now. */
   ready: number
   aloft: number
@@ -389,7 +391,7 @@ export interface SideView {
   /** The side's flotillas, and the enemy's it has in sight. */
   flotillas: FlotillaView[]
   /** What the side's staff runs for it. */
-  staff: { convoys: boolean; submarines: boolean }
+  staff: { convoys: boolean; operations: boolean; submarines: boolean }
   /** The ship the player is looking at, in full. */
   detail?: ShipDetail
 }
@@ -769,6 +771,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         homeName: homeName(world, squadron.home),
         ...(taskForceId !== undefined && { taskForceId }),
         strength: squadron.strength,
+        establishment: squadron.establishment ?? squadron.strength,
         ready: available(state, squadron),
         aloft: aloft(state, squadron),
         experience: squadron.experience,

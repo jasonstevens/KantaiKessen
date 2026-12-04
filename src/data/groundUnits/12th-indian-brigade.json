@@ -3,6 +3,7 @@
   "navy": "britain",
   "service": "army",
   "men": 4000,
+  "quality": 0.6,
   "stations": [
     {
       "from": "1941-12-08",
@@ -14,6 +15,7 @@
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all.",
+    "Quality: a formation of the expanded Indian Army or a fortress garrison in Malaya, raw and without tanks or air cover, lost by February 1942. The figure is a judgement, from memory: UNSURE."
   ]
 }

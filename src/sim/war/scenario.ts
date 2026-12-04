@@ -36,7 +36,9 @@ export function createWar(world: World, scenarioId: string, seed: number): SimSt
     torpedoes: [],
     effects: [],
     flotillas: [],
-    staff: { convoys: true, submarines: true },
+    staff: { convoys: true, operations: false, submarines: true },
+    airPool: { allies: 0, japan: 0 },
+    lastRaid: { allies: 0, japan: 0 },
     squadrons: [],
     flights: [],
     airOrders: [],
@@ -100,6 +102,7 @@ export function createWar(world: World, scenarioId: string, seed: number): SimSt
     for (const squadron of group.squadrons) state.squadrons.push({ id: state.nextId++, side, name: squadron.name, aircraft: squadron.aircraft, home: { ...home }, strength: squadron.count, experience: squadron.experience, servicing: [] })
   }
   addFloatplanes(state, data)
+  for (const squadron of state.squadrons) squadron.establishment = squadron.strength
   return state
 }
 

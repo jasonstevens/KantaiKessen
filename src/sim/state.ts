@@ -10,7 +10,7 @@ import type { Position } from './world/geometry.ts'
 import type { LandMask } from './world/landMask.ts'
 
 /** Raised whenever the shape of the state changes; a save from another format is refused, not converted. */
-export const STATE_FORMAT = 8
+export const STATE_FORMAT = 9
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {
@@ -268,7 +268,11 @@ export interface SimState {
   effects: BattleEffect[]
   flotillas: FlotillaState[]
   /** What the human side's staff runs for it; the other side's staff runs everything. */
-  staff: { convoys: boolean; submarines: boolean }
+  staff: { convoys: boolean; operations: boolean; submarines: boolean }
+  /** Aircraft with crews each side has waiting to join its squadrons. */
+  airPool: Record<Side, number>
+  /** When each side's staff last sent its carriers on a raid. */
+  lastRaid: Record<Side, number>
   squadrons: Squadron[]
   flights: Flight[]
   airOrders: AirOrder[]
@@ -285,5 +289,5 @@ export interface World {
 
 /** A new war with nothing in it yet. */
 export function createState(seed: number, startTime: SimTime): SimState {
-  return { format: STATE_FORMAT, seed, startTime, time: startTime, nextId: 1, random: {}, taskForces: [], ships: [], bases: [], contacts: [], messages: [], engagements: [], salvos: [], torpedoes: [], effects: [], flotillas: [], staff: { convoys: true, submarines: true }, squadrons: [], flights: [], airOrders: [], airDays: {}, log: [] }
+  return { format: STATE_FORMAT, seed, startTime, time: startTime, nextId: 1, random: {}, taskForces: [], ships: [], bases: [], contacts: [], messages: [], engagements: [], salvos: [], torpedoes: [], effects: [], flotillas: [], staff: { convoys: true, operations: false, submarines: true }, airPool: { allies: 0, japan: 0 }, lastRaid: { allies: 0, japan: 0 }, squadrons: [], flights: [], airOrders: [], airDays: {}, log: [] }
 }

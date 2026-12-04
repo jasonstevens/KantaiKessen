@@ -38,7 +38,7 @@ const STATION_WITHIN = 0.35
 
 const MERCHANT_TYPES: ReadonlySet<ShipType> = new Set(['cargoShip', 'oiler', 'repairShip', 'seaplaneTender', 'tender', 'transport'])
 /** What a ship is worth a spread to a boat sent after warships. One per line, in name order. */
-const WARSHIP_VALUE: Record<ShipType, number> = {
+export const WARSHIP_VALUE: Record<ShipType, number> = {
   armedMerchantCruiser: 1,
   battlecruiser: 6,
   battleship: 6,

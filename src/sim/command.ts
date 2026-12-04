@@ -2,10 +2,12 @@ import { cancelFlight, planFlight } from './air/flights.ts'
 import { homeInfo, homeKey } from './air/squadrons.ts'
 import { runOn } from './air/staff.ts'
 import type { FlightPart, Home } from './air/types.ts'
+import { markSubmarines } from './combat/submarine.ts'
 import { orderLanding } from './land/invasion.ts'
 import { ALONGSIDE_NMI, type Loading, enterPort, formTaskForce, newTaskForce } from './logistics/convoy.ts'
 import { moveFlotilla } from './logistics/flotilla.ts'
 import { maxSpeedKnots, shipsById } from './logistics/fuel.ts'
+import { joinCargo, splitCargo } from './logistics/supply.ts'
 import type { ShipState, SimState, World } from './state.ts'
 import { condition, decide, modelOf } from './combat/damage.ts'
 import { launchTorpedoes, tubesOf } from './combat/torpedo.ts'
@@ -38,10 +40,11 @@ export type Command =
   | { type: 'SetAirOrders'; home: Home; cap?: number; staff?: boolean }
   | { type: 'SetBattleOrders'; taskForceId: number; orders: BattleOrdersChange }
   | { type: 'SetHelm'; shipId: string; heading: number; speedKnots: number }
+  | { type: 'SetMission'; taskForceId: number; mission: { kind: 'intercept'; contactId: number } | { kind: 'retire'; base: string } | null }
   | { type: 'SetPatrol'; taskForceId: number; patrol: { centre: Position; radiusNmi: number; targets: 'merchants' | 'warships' } | null }
   | { type: 'SetRoute'; taskForceId: number; destination: Position }
   | { type: 'SetSpeed'; taskForceId: number; knots: number }
-  | { type: 'SetStaff'; what: 'convoys' | 'submarines'; on: boolean }
+  | { type: 'SetStaff'; what: 'convoys' | 'operations' | 'submarines'; on: boolean }
   | { type: 'SetTarget'; shipId: string; mark: number | null }
   | { type: 'TakeConn'; shipId: string }
 
@@ -128,6 +131,7 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       taskForce.outOfFuel = taskForce.shipIds.some(id => (shipsById(state).get(id)?.fuelTons ?? 1) <= 0)
       const detached = newTaskForce(state, world, side, command.name.trim(), taskForce.position, taskForce.heading, ships)
       detached.speedKnots = Math.min(taskForce.speedKnots, maxSpeedKnots(world.data, detached) ?? taskForce.speedKnots)
+      splitCargo(state, world.data, taskForce, detached)
       return { ok: true }
     }
     case 'EnterPort': {
@@ -173,6 +177,9 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
         }
       }
       into.shipIds.push(...taskForce.shipIds)
+      joinCargo(taskForce, into)
+      for (const flotilla of state.flotillas) if (flotilla.taskForceId === taskForce.id) flotilla.taskForceId = into.id
+      markSubmarines(state, world.data)
       into.outOfFuel = into.outOfFuel || taskForce.outOfFuel
       into.speedKnots = Math.min(into.speedKnots, maxSpeedKnots(world.data, into) ?? into.speedKnots)
       state.taskForces = state.taskForces.filter(other => other !== taskForce)
@@ -287,6 +294,34 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       ship.helm = { heading: command.heading, speedKnots: command.speedKnots }
       return { ok: true }
     }
+    case 'SetMission': {
+      const taskForce = findTaskForce(state, side, command.taskForceId)
+      if (!taskForce) return refuse('No such task force.')
+      const mission = command.mission
+      if (mission === null) {
+        delete taskForce.mission
+        delete taskForce.staff
+        return { ok: true }
+      }
+      const home = state.bases
+        .filter(base => base.side === side && world.data.bases[base.id] !== undefined && world.data.bases[base.id]?.port !== 'anchorage')
+        .map(base => ({ id: base.id, nmi: distanceNmi(taskForce.position, (world.data.bases[base.id] as NonNullable<(typeof world.data.bases)[string]>).position) }))
+        .sort((a, b) => a.nmi - b.nmi)[0]?.id
+      if (mission.kind === 'retire') {
+        if (!state.bases.some(base => base.id === mission.base && base.side === side)) return refuse('That is not one of your bases.')
+        taskForce.mission = { kind: 'retire', base: mission.base }
+      } else {
+        if (!state.contacts.some(contact => contact.id === mission.contactId && contact.side === side)) return refuse('No such contact.')
+        if (home === undefined) return refuse('There is no port for it to come back to.')
+        taskForce.mission = { kind: 'intercept', contactId: mission.contactId, home }
+      }
+      taskForce.staff = true
+      taskForce.route = []
+      delete taskForce.convoy
+      delete taskForce.landing
+      delete taskForce.patrol
+      return { ok: true }
+    }
     case 'SetPatrol': {
       const taskForce = findTaskForce(state, side, command.taskForceId)
       if (!taskForce) return refuse('No such task force.')
@@ -302,6 +337,7 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       taskForce.patrol = { centre: { ...centre }, radiusNmi, targets }
       taskForce.route = route
       delete taskForce.staff
+      delete taskForce.mission
       return { ok: true }
     }
     case 'SetRoute': {
@@ -313,6 +349,7 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       // A route from the admiral takes the force out of the staff's hands, and off whatever it was about.
       delete taskForce.convoy
       delete taskForce.landing
+      delete taskForce.mission
       delete taskForce.patrol
       delete taskForce.staff
       return { ok: true }

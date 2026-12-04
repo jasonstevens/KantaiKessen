@@ -222,7 +222,9 @@ function rehome(state: SimState, flight: Flight, home: Home): void {
     const squadron = squadronOf(state, part.squadronId)
     if (!squadron || part.count <= 0) continue
     squadron.strength = Math.max(0, squadron.strength - part.count)
-    const moved = { id: state.nextId++, side: squadron.side, name: squadron.name, aircraft: squadron.aircraft, home: { ...home }, strength: part.count, experience: squadron.experience, servicing: [] }
+    // What a squadron is brought back up to goes with its aircraft.
+    if (squadron.establishment !== undefined) squadron.establishment = Math.max(0, squadron.establishment - part.count)
+    const moved = { id: state.nextId++, side: squadron.side, name: squadron.name, aircraft: squadron.aircraft, home: { ...home }, strength: part.count, establishment: part.count, experience: squadron.experience, servicing: [] }
     state.squadrons.push(moved)
     part.squadronId = moved.id
   }

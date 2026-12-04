@@ -314,22 +314,27 @@ const FUEL_AT_SEA_BELOW = 0.7
 /** The room a base's tanks have is for the unloading; an oiler in company fuels ships no faster than the force steams above this. */
 const FUELLING_KNOTS = 14
 
+/** An hour's oil from a cargo to each of some ships that is below a share of her tanks. */
+export function fuelShips(state: SimState, world: World, cargo: { oilTons: number }, shipIds: readonly string[], below: number): void {
+  const index = shipsById(state)
+  for (const id of shipIds) {
+    const ship = index.get(id)
+    const shipClass = classOf(world.data, id)
+    if (!ship || ship.sunk || !shipClass || shipClass.type === 'oiler' || ship.fuelTons >= shipClass.fuel.tons * below) continue
+    const tons = Math.min(AT_SEA_TONS_PER_HOUR, shipClass.fuel.tons - ship.fuelTons, cargo.oilTons)
+    ship.fuelTons += tons
+    cargo.oilTons -= tons
+  }
+}
+
 /** Ships in company with an oiler that has oil in her cargo tanks fuel from her under way. */
 export function hourOfOilers(state: SimState, world: World): void {
-  const index = shipsById(state)
   for (const taskForce of state.taskForces) {
     const cargo = taskForce.cargo
     if (!cargo || cargo.oilTons <= 0 || taskForce.speedKnots > FUELLING_KNOTS) continue
     if (state.engagements.some(engagement => engagement.taskForceIds.includes(taskForce.id))) continue
     const oiler = taskForce.shipIds.map(id => classOf(world.data, id)).find(shipClass => shipClass?.type === 'oiler')
     if (!oiler || timeOfDate(FUELS_AT_SEA_FROM[oiler.navy]) > state.time) continue
-    for (const id of taskForce.shipIds) {
-      const ship = index.get(id)
-      const shipClass = classOf(world.data, id)
-      if (!ship || !shipClass || shipClass.type === 'oiler' || ship.fuelTons >= shipClass.fuel.tons * FUEL_AT_SEA_BELOW) continue
-      const tons = Math.min(AT_SEA_TONS_PER_HOUR, shipClass.fuel.tons - ship.fuelTons, cargo.oilTons)
-      ship.fuelTons += tons
-      cargo.oilTons -= tons
-    }
+    fuelShips(state, world, cargo, taskForce.shipIds, FUEL_AT_SEA_BELOW)
   }
 }

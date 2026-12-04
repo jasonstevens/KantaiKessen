@@ -1,4 +1,6 @@
+import { dayOfTheatre, hourOfMissions } from './ai/theatre.ts'
 import { airStep } from './air/air.ts'
+import { dayOfReplacements } from './air/replacements.ts'
 import { battleStep, damageTick, updateEngagements } from './combat/engagement.ts'
 import { dayOfPatrols, hourOfPatrols, hourOfSubmarines, submergedKnots } from './combat/submarine.ts'
 import { DETECT_EVERY_SECONDS, detect } from './detect/contacts.ts'
@@ -47,11 +49,14 @@ function theatre(state: SimState, world: World): void {
     hourOfPatrols(state, world)
     hourOfLandings(state, world)
     hourOfFlotillas(state, world)
+    hourOfMissions(state, world)
     if (state.time % SECONDS_PER_DAY === 0) {
       dayOfSupply(state, world)
       dayOfLand(state, world)
       dayOfConvoys(state, world)
       dayOfPatrols(state, world)
+      dayOfReplacements(state, world)
+      dayOfTheatre(state, world)
     }
   }
   updateEngagements(state, world)

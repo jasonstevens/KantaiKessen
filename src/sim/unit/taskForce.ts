@@ -46,6 +46,19 @@ export interface ForceBattle {
   torpedoesAt?: number
 }
 
+/**
+ * What a task force left to the staff is about (`doc/ai.md`). `home` is the port it goes back to. One per line, in
+ * name order.
+ */
+export type Mission =
+  | { kind: 'cover'; base: string; home: string; until: number }
+  | { kind: 'fuel'; taskForceId: number; home: string }
+  | { kind: 'intercept'; contactId: number; home: string }
+  | { kind: 'invade'; base: string; home: string }
+  | { kind: 'raid'; base: string; home: string; until?: number; struck?: number }
+  | { kind: 'reinforce'; base: string; home: string }
+  | { kind: 'retire'; base: string }
+
 export interface TaskForce {
   id: number
   side: Side
@@ -79,8 +92,10 @@ export interface TaskForce {
   submerged?: boolean
   /** Troops it has been ordered to land at an enemy base. */
   landing?: { base: string }
-  /** Ordered by the staff, not the player. */
+  /** Run by the staff, not the player. */
   staff?: boolean
+  /** What the staff has it doing. */
+  mission?: Mission
 }
 
 /** What a task force's ships carry between them. */

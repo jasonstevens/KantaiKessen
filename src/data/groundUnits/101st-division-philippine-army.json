@@ -3,6 +3,7 @@
   "navy": "unitedStates",
   "service": "army",
   "men": 7000,
+  "quality": 0.4,
   "stations": [
     {
       "from": "1941-12-08",
@@ -14,6 +15,7 @@
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all.",
+    "Quality: these divisions were mobilised weeks before the war, half trained and short of equipment. The figure is a judgement, from memory: UNSURE."
   ]
 }

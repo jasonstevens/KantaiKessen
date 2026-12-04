@@ -33,6 +33,7 @@ export const MESSAGE_KINDS = [
   'shipHit',
   'shipSunk',
   'shipWithdrawn',
+  'staffOrder',
   'storesLow',
   'strikeAttacked',
   'strikeMissed',
@@ -73,13 +74,16 @@ export interface Message {
   aircraft?: number
   /** A few words more, where the kind needs them: what hit a ship, what a decision is. */
   detail?: string
+  /** About a force the staff runs: it takes the alert setting for those. */
+  staff?: boolean
 }
 
 /** A side's log keeps this many messages; older ones go. */
 const LOG_LENGTH = 400
 
 export function tell(state: SimState, message: Omit<Message, 'id' | 'time'>): void {
-  state.messages.push({ id: state.nextId++, time: state.time, ...message })
+  const staff = message.staff ?? (message.taskForceId !== undefined && state.taskForces.some(taskForce => taskForce.id === message.taskForceId && taskForce.side === message.side && taskForce.staff === true))
+  state.messages.push({ id: state.nextId++, time: state.time, ...message, ...(staff && { staff: true }) })
   const own = state.messages.filter(candidate => candidate.side === message.side)
   if (own.length > LOG_LENGTH) {
     const drop = own[0] as Message

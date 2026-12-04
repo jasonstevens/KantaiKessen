@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { applyCommand } from '../command.ts'
 import { classOf } from '../logistics/fuel.ts'
 import { hourOfFlotillas, moveFlotillas } from '../logistics/flotilla.ts'
-import { menOf } from '../logistics/supply.ts'
+import { menOf, strengthOf } from '../logistics/supply.ts'
 import type { SimState } from '../state.ts'
 import type { TaskForce } from '../unit/taskForce.ts'
 import { createWar } from '../war/scenario.ts'
@@ -29,6 +29,16 @@ function invaders(state: SimState, off: string): TaskForce {
   taskForce.position = { lat: at.lat, lon: at.lon + 0.05 }
   return taskForce
 }
+
+describe('troops', () => {
+  it('are worth their men by their formation\'s quality, a regular counting one', () => {
+    const regular = Object.entries(world.data.groundUnits).find(([, unit]) => unit.quality === undefined)!
+    const raw = Object.entries(world.data.groundUnits).find(([, unit]) => unit.quality !== undefined && unit.quality < 1)!
+    expect(strengthOf(world.data, [{ unitId: regular[0], men: 1000 }])).toBe(1000)
+    expect(strengthOf(world.data, [{ unitId: raw[0], men: 1000 }])).toBeCloseTo(1000 * raw[1].quality!)
+    expect(strengthOf(world.data, [{ unitId: regular[0], men: 1000 }, { unitId: raw[0], men: 1000 }])).toBeLessThan(2000)
+  })
+})
 
 describe('a landing', () => {
   it('needs troops, and a task force lying off an enemy base', () => {

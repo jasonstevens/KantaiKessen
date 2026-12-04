@@ -3,6 +3,7 @@
   "navy": "britain",
   "service": "army",
   "men": 12000,
+  "quality": 0.5,
   "stations": [
     {
       "from": "1941-12-08",
@@ -18,6 +19,7 @@
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all.",
+    "Quality: a colonial or territorial formation, thinly trained and equipped, that broke up in the first months of 1942. The figure is a judgement, from memory: UNSURE."
   ]
 }

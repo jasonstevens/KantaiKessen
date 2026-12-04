@@ -90,6 +90,22 @@ describe('convoys and cargo', () => {
     expect(state.ships.filter(ship => isUnnamed(ship.id) && !ship.sunk)).toEqual([])
   })
 
+  it('keep their cargo when ships are detached or two task forces join', () => {
+    const state = war()
+    expect(applyCommand(state, world, 'japan', { type: 'FormTaskForce', base: 'tokuyama', shipIds: [], name: 'Oil', loading: { merchants: { 'japanese-tanker': 3 }, oilTons: 1e9 } })).toEqual({ ok: true })
+    const convoy = state.taskForces.find(taskForce => taskForce.name === 'Oil')!
+    const all = convoy.cargo!.oilTons
+    expect(applyCommand(state, world, 'japan', { type: 'DetachShips', taskForceId: convoy.id, shipIds: [convoy.shipIds[0]!], name: 'One tanker' })).toEqual({ ok: true })
+    const one = state.taskForces.find(taskForce => taskForce.name === 'One tanker')!
+    expect(one.cargo?.oilTons).toBeCloseTo(all / 3)
+    expect(convoy.cargo?.oilTons).toBeCloseTo((all * 2) / 3)
+    expect(convoy.cargo!.capacity.oilTons + one.cargo!.capacity.oilTons).toBeCloseTo(all)
+    expect(applyCommand(state, world, 'japan', { type: 'JoinTaskForce', taskForceId: one.id, intoId: convoy.id })).toEqual({ ok: true })
+    expect(convoy.cargo?.oilTons).toBeCloseTo(all)
+    expect(convoy.cargo?.capacity.oilTons).toBeCloseTo(all)
+    expect(state.taskForces).not.toContain(one)
+  })
+
   it('refuse more ships than lie there, and troops there is no room for', () => {
     const state = war()
     expect(applyCommand(state, world, 'japan', { type: 'FormTaskForce', base: 'tokuyama', shipIds: [], name: 'Too many', loading: { merchants: { 'japanese-tanker': 999 } } })).toEqual({ ok: false, reason: 'There are not that many merchant ships of that class there.' })

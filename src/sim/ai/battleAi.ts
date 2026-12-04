@@ -31,7 +31,7 @@ export interface ForceShips {
 
 /** Whether a task force fights on its own: the enemy's always, the player's own where left to it. */
 export function isAuto(state: SimState, taskForce: TaskForce): boolean {
-  return taskForce.orders?.auto ?? taskForce.side !== state.human
+  return taskForce.orders?.auto ?? (taskForce.side !== state.human || taskForce.staff === true)
 }
 
 /** How many of her main turrets can fire: in action, with shells left. */

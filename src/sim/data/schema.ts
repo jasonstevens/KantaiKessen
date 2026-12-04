@@ -451,6 +451,8 @@ export const groundUnitSchema = z.strictObject({
   navy,
   service: z.enum(GROUND_SERVICES),
   men: z.number().int().positive(),
+  /** What a man of it is worth in a fight beside a trained and equipped regular, who is 1. Left out, 1. */
+  quality: z.number().positive().max(2).optional(),
   /**
    * Where it was, in date order: the first is when it came into the theatre. A war finds it at the last on or before
    * its opening, and lost if the enemy holds that base by then; one that comes later arrives at its first.

@@ -94,6 +94,13 @@ export function menOf(troops: readonly Troops[]): number {
   return troops.reduce((sum, each) => sum + each.men, 0)
 }
 
+/** What troops are worth in a fight: their men, each formation's by its quality. */
+export function strengthOf(data: GameData, troops: readonly Troops[]): number {
+  let strength = 0
+  for (const each of troops) strength += each.men * (data.groundUnits[each.unitId]?.quality ?? 1)
+  return strength
+}
+
 /** Brings a task force's cargo down to what its ships afloat still carry: a ship sunk took her share with her. */
 export function settleCargo(state: SimState, data: GameData, taskForce: TaskForce): void {
   const cargo = taskForce.cargo
@@ -106,6 +113,41 @@ export function settleCargo(state: SimState, data: GameData, taskForce: TaskForc
   for (const each of cargo.troops) each.men = Math.floor(each.men * men)
   cargo.troops = cargo.troops.filter(each => each.men > 0)
   cargo.capacity = now
+}
+
+/** One task force's cargo goes into another's as they join. */
+export function joinCargo(from: TaskForce, into: TaskForce): void {
+  const cargo = from.cargo
+  if (!cargo) return
+  const there = (into.cargo ??= { oilTons: 0, suppliesTons: 0, troops: [], capacity: { oilTons: 0, suppliesTons: 0, troops: 0 } })
+  there.oilTons += cargo.oilTons
+  there.suppliesTons += cargo.suppliesTons
+  addTroops(there.troops, cargo.troops)
+  there.capacity.oilTons += cargo.capacity.oilTons
+  there.capacity.suppliesTons += cargo.capacity.suppliesTons
+  there.capacity.troops += cargo.capacity.troops
+  delete from.cargo
+}
+
+/** Ships detached from a task force take the share of its cargo they carry. Call once they are out of it. */
+export function splitCargo(state: SimState, data: GameData, from: TaskForce, detached: TaskForce): void {
+  const cargo = from.cargo
+  if (!cargo) return
+  const theirs = capacityOf(state, data, detached)
+  const share = (part: number, whole: number): number => (whole <= 0 ? 0 : Math.min(1, part / whole))
+  const troops = share(theirs.troops, cargo.capacity.troops)
+  const taken = {
+    oilTons: cargo.oilTons * share(theirs.oilTons, cargo.capacity.oilTons),
+    suppliesTons: cargo.suppliesTons * share(theirs.suppliesTons, cargo.capacity.suppliesTons),
+    troops: cargo.troops.map(each => ({ unitId: each.unitId, men: Math.floor(each.men * troops) })).filter(each => each.men > 0),
+    capacity: theirs,
+  }
+  cargo.oilTons -= taken.oilTons
+  cargo.suppliesTons -= taken.suppliesTons
+  for (const each of cargo.troops) each.men -= taken.troops.find(other => other.unitId === each.unitId)?.men ?? 0
+  cargo.troops = cargo.troops.filter(each => each.men > 0)
+  cargo.capacity = capacityOf(state, data, from)
+  if (taken.oilTons > 0 || taken.suppliesTons > 0 || taken.troops.length > 0) detached.cargo = taken
 }
 
 /** Adds troops to a garrison, a formation's men together. */

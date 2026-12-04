@@ -4,7 +4,7 @@ import type { ShipType } from '../data/schema.ts'
 import { tell } from '../detect/messages.ts'
 import { newTaskForce, sailTo } from '../logistics/convoy.ts'
 import { classOf, shipsById } from '../logistics/fuel.ts'
-import { OFF_BASE_NMI, addTroops, menOf, roomOf, settleCargo } from '../logistics/supply.ts'
+import { OFF_BASE_NMI, addTroops, menOf, roomOf, settleCargo, strengthOf } from '../logistics/supply.ts'
 import type { BaseState, SimState, Troops, World } from '../state.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
 import { distanceNmi } from '../world/geometry.ts'
@@ -181,8 +181,8 @@ export function dayOfLand(state: SimState, world: World): void {
     const fed = ashore.suppliesTons >= need
     ashore.suppliesTons = Math.max(0, ashore.suppliesTons - need)
     const roll = (): number => 0.75 + 0.5 * nextRandom(state.random, state.seed, 'land')
-    const attack = attackers * (fed ? 1 : UNSUPPLIED) * (shipsOffshore(state, world, base, ashore.side) ? SHIPS_OFFSHORE : 1)
-    const defence = defenders * DUG_IN * (base.suppliesTons > 0 ? 1 : UNSUPPLIED) * (shipsOffshore(state, world, base, base.side) ? SHIPS_OFFSHORE : 1)
+    const attack = strengthOf(world.data, ashore.troops) * (fed ? 1 : UNSUPPLIED) * (shipsOffshore(state, world, base, ashore.side) ? SHIPS_OFFSHORE : 1)
+    const defence = strengthOf(world.data, base.garrison) * DUG_IN * (base.suppliesTons > 0 ? 1 : UNSUPPLIED) * (shipsOffshore(state, world, base, base.side) ? SHIPS_OFFSHORE : 1)
     base.garrison = lose(base.garrison, attack * DAILY_LOSS * roll())
     ashore.troops = lose(ashore.troops, defence * DAILY_LOSS * roll())
     if (menOf(base.garrison) <= 0) {

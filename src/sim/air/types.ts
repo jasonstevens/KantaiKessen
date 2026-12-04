@@ -16,6 +16,10 @@ export interface Squadron {
   home: Home
   /** The aircraft it has, in the air and not. */
   strength: number
+  /** What it opened with: replacements bring it back up to this. Set the first day it is counted. */
+  establishment?: number
+  /** The share of its crews that came as replacements since it was last judged, 0 to 1. */
+  newCrews?: number
   experience: Experience
   /** Aircraft back from a flight and being struck below, refuelled and checked: how many, and until when. */
   servicing: { count: number; until: SimTime }[]
