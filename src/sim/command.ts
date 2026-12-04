@@ -1,4 +1,4 @@
-import { cancelFlight, planFlight } from './air/flights.ts'
+import { cancelFlight, planFlight, roomAboard } from './air/flights.ts'
 import { homeInfo, homeKey } from './air/squadrons.ts'
 import { runOn } from './air/staff.ts'
 import type { FlightPart, Home } from './air/types.ts'
@@ -229,6 +229,7 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       return typeof flight === 'string' ? refuse(flight) : { ok: true }
     }
     case 'OrderTransfer': {
+      if ('shipId' in command.home && command.squadrons.reduce((sum, part) => sum + part.count, 0) > roomAboard(state, world, command.home.shipId)) return refuse('She has no room for them.')
       const flight = planFlight(state, world, side, { mission: 'transfer', parts: command.squadrons, transferTo: command.home })
       return typeof flight === 'string' ? refuse(flight) : { ok: true }
     }

@@ -43,6 +43,9 @@ const CONTEST_STANDOFF_NMI = 150
 const CONTEST_SECONDS = 6 * SECONDS_PER_DAY
 /** Transports sighted this near a base are taken to be bound for it. */
 const LANDING_NEAR_NMI = 400
+/** The enemy's carriers reported within this far of the base in the last so long are reckoned to be covering the landing. */
+const COVERING_NMI = 600
+const COVERING_SECONDS = 72 * 3600
 /** They don't stand where an enemy airfield is nearer than this. */
 const CONTEST_CLEAR_NMI = 300
 const LANDING_TRANSPORTS = 3
@@ -207,11 +210,15 @@ function contest(state: SimState, world: World, side: Side, flies: Set<string>):
   for (const id of wanted) {
     const at = data.bases[id]?.position
     if (!at || contested.has(id)) continue
+    let covering = 0
+    for (const contact of state.contacts) if (contact.side === side && state.time - contact.lastSeen <= COVERING_SECONDS && distanceNmi(contact.position, at) <= COVERING_NMI) covering += carriersIn(contact)
     for (const { base, nmi } of basesNear(state, world, side, at)) {
       if (nmi > HUNT_FROM_NMI) break
       if (base.id === id) continue
       const found = carriersAt(state, world, side, base.id, flies)
       if (found.carriers.length === 0) continue
+      // Not against carriers it would not seek battle with.
+      if (weightOf(world, found.carriers.map(ship => ship.id), flies) < covering * SEEK_ODDS) continue
       const stand = standOff(world, id, base.id, CONTEST_STANDOFF_NMI)
       if (fields.some(field => distanceNmi(field, stand) < CONTEST_CLEAR_NMI)) continue
       const force = form(state, world, side, base, found, nmi, `${nameOf(world, id)} carrier force`)

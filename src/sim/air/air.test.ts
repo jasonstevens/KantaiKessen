@@ -12,7 +12,7 @@ import { loadWorld } from '../world/testWorld.ts'
 import { createWar } from '../war/scenario.ts'
 import { AIR_BENCHES, type AirBench, airBenchState, runAirBench } from './airBench.ts'
 import { flakOf, intercept } from './attack.ts'
-import { planFlight } from './flights.ts'
+import { planFlight, roomAboard } from './flights.ts'
 import { available, cannotOperate, flightCount, homeInfo, isAirborne } from './squadrons.ts'
 import type { Flight } from './types.ts'
 
@@ -290,6 +290,21 @@ describe('transfers and seaplanes', () => {
   })
 })
 
+describe('a carrier\'s room', () => {
+  it('is what she was built to carry and a quarter more on deck, and a transfer past it is refused', () => {
+    const state = carriers(200, [['VB-6', 'sbd-dauntless', 18, 'trained']], [])
+    const carried = world.data.classes[world.data.ships['enterprise']!.class]!.aircraft.carried
+    expect(roomAboard(state, world, 'enterprise')).toBe(Math.floor(carried * 1.25) - 18)
+    // Another squadron comes aboard and fills her.
+    const first = state.squadrons[0]!
+    state.squadrons.push({ ...first, id: state.nextId++, name: 'Guests', strength: Math.floor(carried * 1.25) - 18 })
+    expect(roomAboard(state, world, 'enterprise')).toBe(0)
+    state.squadrons.push({ ...first, id: state.nextId++, name: 'Ashore', home: { baseId: 'midway' }, strength: 6 })
+    const ashore = state.squadrons.at(-1)!
+    expect(applyCommand(state, world, 'allies', { type: 'OrderTransfer', squadrons: [{ squadronId: ashore.id, count: 6 }], home: { shipId: 'enterprise' } })).toEqual({ ok: false, reason: 'She has no room for them.' })
+  })
+})
+
 describe('what a side sees of the air war', () => {
   it('shows its own flights, and the enemy\'s only once they are found', () => {
     const state = carriers(120, [['VB-6', 'sbd-3', 18, 'trained']], [])
@@ -344,6 +359,16 @@ describe('the staff', () => {
     expect(view.airOrders.find(order => 'baseId' in order.home && order.home.baseId === 'midway')?.staff).toBe(true)
     expect(applyCommand(state, world, 'allies', { type: 'SetAirOrders', home: { baseId: 'midway' }, staff: false }).ok).toBe(true)
     expect(buildView(state, world, 'allies').airOrders.find(order => 'baseId' in order.home && order.home.baseId === 'midway')?.staff).toBe(false)
+  })
+
+  it('sends half a base\'s strike aircraft on its daily raid on an airfield, and keeps the rest for ships', () => {
+    const state = createWar(world, '1941-12-08', 1)
+    const before = state.squadrons.filter(squadron => 'baseId' in squadron.home && squadron.home.baseId === 'saigon' && world.data.aircraft[squadron.aircraft]!.role !== 'fighter').reduce((sum, squadron) => sum + squadron.strength, 0)
+    advanceSeconds(state, world, 3600)
+    const raid = state.flights.find(flight => flight.mission === 'baseAttack' && 'baseId' in flight.home && flight.home.baseId === 'saigon')!
+    const bombers = raid.parts.filter(part => world.data.aircraft[state.squadrons.find(squadron => squadron.id === part.squadronId)!.aircraft]!.role !== 'fighter').reduce((sum, part) => sum + part.count, 0)
+    expect(bombers).toBeGreaterThan(0)
+    expect(bombers).toBeLessThanOrEqual(Math.ceil(before / 2) + 2)
   })
 
   it('keeps a standing fighter patrol up through the day', () => {

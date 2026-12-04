@@ -136,6 +136,22 @@ describe('the staff\'s operations', () => {
     expect(other.route.length).toBe(route)
   })
 
+  it('take a landing force home once it has put everything ashore, with the fight still on', () => {
+    const state = war('allies')
+    dayOfTheatre(state, world)
+    const taskForce = missionsOf(state, 'japan').find(each => each.mission!.kind === 'invade')!
+    const mission = taskForce.mission as { base: string; home: string }
+    const base = state.bases.find(each => each.id === mission.base)!
+    const at = world.data.bases[base.id]!.position
+    taskForce.position = { lat: at.lat, lon: at.lon + 0.05 }
+    taskForce.route = []
+    // Its men are ashore and fighting, its stores landed.
+    base.ashore = { side: 'japan', troops: taskForce.cargo!.troops, since: state.time, suppliesTons: 100 }
+    taskForce.cargo = { ...taskForce.cargo!, troops: [], suppliesTons: 0 }
+    hourOfMissions(state, world)
+    expect(taskForce.mission).toEqual({ kind: 'retire', base: mission.home })
+  })
+
   it('tell the player what the staff has ordered for their own side, as the staff\'s', () => {
     const state = war('japan')
     state.staff.operations = true

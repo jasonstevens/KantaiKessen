@@ -21,6 +21,8 @@ const CAP_THREAT_NMI = 300
 const SEARCH_FRONT_NMI = 1200
 /** The staff strikes on a report no older than this. */
 const STRIKE_REPORT_SECONDS = 3 * 3600
+/** The share of a base's ready aircraft that fly its daily raid on an airfield. */
+const RAID_SHARE = 0.5
 /** A strike is not sent off with less daylight left than this. */
 const STRIKE_DAYLIGHT_SECONDS = 4 * 3600
 
@@ -227,7 +229,9 @@ function runHome(state: SimState, world: World, home: Home, info: HomeInfo, squa
 
   // A strike on the best report in reach, with daylight to fly it and come back.
   const daylight = sunAltitude(state.time + STRIKE_DAYLIGHT_SECONDS, info.position) > 0
-  const striking = ours.some(flight => (flight.mission === 'strike' || flight.mission === 'baseAttack') && flight.armed)
+  // A strike on ships goes whether or not the day's raid on an airfield is out; a second raid waits for the first.
+  const striking = ours.some(flight => flight.mission === 'strike' && flight.armed)
+  const raiding = ours.some(flight => flight.mission === 'baseAttack' && flight.armed)
   if (daylight && !striking) {
     let best: { contact: Contact; at: Position; nmi: number; score: number } | undefined
     for (const contact of contacts) {
@@ -246,7 +250,7 @@ function runHome(state: SimState, world: World, home: Home, info: HomeInfo, squa
       }
     }
     // With no ships to strike, a base's bombers go for the nearest enemy airfield once a day.
-    if (info.kind === 'base' && state.airDays[`raid:${key}`] !== day) {
+    if (info.kind === 'base' && !raiding && state.airDays[`raid:${key}`] !== day) {
       let nearest: { id: string; position: Position; nmi: number; land: boolean } | undefined
       for (const base of state.bases) {
         const record = world.data.bases[base.id]
@@ -255,7 +259,8 @@ function runHome(state: SimState, world: World, home: Home, info: HomeInfo, squa
         if (!nearest || nmi < nearest.nmi) nearest = { id: base.id, position: record.position, nmi, land: record.airfield.land }
       }
       if (nearest) {
-        const parts = strikeParts(ready, nearest.nmi, 0.6)
+        // Half of each squadron goes: the rest are kept armed for ships that are reported.
+        const parts = strikeParts(ready.map(each => ({ ...each, count: Math.ceil(each.count * RAID_SHARE) })), nearest.nmi, 0.6)
         if (parts.length > 0) {
           const flight = planFlight(state, world, info.side, { mission: 'baseAttack', parts, target: { baseId: nearest.id, what: nearest.land ? 'airfield' : 'ships', position: { ...nearest.position } }, staff: true })
           if (typeof flight !== 'string') state.airDays[`raid:${key}`] = day

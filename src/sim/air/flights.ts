@@ -199,6 +199,37 @@ function fanOut(state: SimState, flight: Flight, from: Position): void {
   state.flights = state.flights.filter(candidate => candidate !== flight)
 }
 
+/**
+ * A carrier takes aboard this share more than the aircraft she was built to carry, parked on deck: Enterprise
+ * took Yorktown's at Midway, and Hornet's deck was cleared over the side at Santa Cruz.
+ */
+const DECK_PARK = 1.25
+
+/** How many more aircraft a carrier has room for, those of hers in the air counted as aboard. */
+export function roomAboard(state: SimState, world: World, shipId: string): number {
+  const carried = world.data.classes[shipRecord(world.data, shipId)?.class ?? '']?.aircraft.carried ?? 0
+  let aboard = 0
+  for (const squadron of state.squadrons) if ('shipId' in squadron.home && squadron.home.shipId === shipId) aboard += squadron.strength
+  return Math.max(0, Math.floor(carried * DECK_PARK) - aboard)
+}
+
+/** A flight coming down on another carrier with too little room: those past what she can park go over the side. */
+function crowd(state: SimState, world: World, flight: Flight, home: Home): void {
+  if (!('shipId' in home)) return
+  let over = flightCount(flight) - roomAboard(state, world, home.shipId)
+  if (over <= 0) return
+  const lost = over
+  for (const part of [...flight.parts].reverse()) {
+    const gone = Math.min(part.count, over)
+    if (gone <= 0) continue
+    const squadron = squadronOf(state, part.squadronId)
+    if (squadron) squadron.strength = Math.max(0, squadron.strength - gone)
+    part.count -= gone
+    over -= gone
+  }
+  tell(state, { side: flight.side, kind: 'flightLost', position: { ...flight.position }, detail: `${lost} aircraft pushed over the side: no room for them aboard.`, ...homeFields(home) })
+}
+
 /** The nearest place a flight whose home is gone or can't take it could reach, if any. */
 function divert(state: SimState, world: World, flight: Flight): Home | undefined {
   const types = partsOf(state, world, flight).map(part => part.aircraft)
@@ -211,7 +242,7 @@ function divert(state: SimState, world: World, flight: Flight): Home | undefined
     const nmi = distanceNmi(flight.position, info.position)
     if (nmi <= reach && (!best || nmi < best.nmi)) best = { home, nmi }
   }
-  for (const ship of state.ships) if (ship.side === flight.side && ship.taskForceId !== undefined && world.data.classes[shipRecord(world.data, ship.id)?.class ?? '']?.aircraft.flightDeck && types.every(aircraft => aircraft.carrier)) offer({ shipId: ship.id })
+  for (const ship of state.ships) if (ship.side === flight.side && ship.taskForceId !== undefined && world.data.classes[shipRecord(world.data, ship.id)?.class ?? '']?.aircraft.flightDeck && types.every(aircraft => aircraft.carrier)) if (roomAboard(state, world, ship.id) > 0) offer({ shipId: ship.id })
   for (const base of state.bases) if (base.side === flight.side && (types.every(fromWater) || types.every(aircraft => !fromWater(aircraft)))) offer({ baseId: base.id })
   return best?.home
 }
@@ -420,8 +451,10 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
     case 'returning': {
       if (!info || (blocked && fuelLeft < RESERVE_SECONDS * 2)) {
         const other = divert(state, world, flight)
-        if (other) rehome(state, flight, other)
-        else if (!info) ditch(state, flight, 'lost with nowhere to land.')
+        if (other) {
+          crowd(state, world, flight, other)
+          rehome(state, flight, other)
+        } else if (!info) ditch(state, flight, 'lost with nowhere to land.')
         if (!info) return
       }
       if (fly(flight, info.position, seconds) || distanceNmi(flight.position, info.position) < 3) flight.phase = 'circling'
@@ -432,6 +465,7 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
       if (!info || blocked) {
         const other = !info || fuelLeft < RESERVE_SECONDS ? divert(state, world, flight) : undefined
         if (other) {
+          crowd(state, world, flight, other)
           rehome(state, flight, other)
           flight.phase = 'returning'
         } else if (!info || fuelLeft < -DITCH_AFTER_SECONDS) ditch(state, flight, 'ditched out of fuel.')

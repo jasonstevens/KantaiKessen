@@ -703,7 +703,8 @@ export function hourOfMissions(state: SimState, world: World): void {
       else goHome(target.id)
       continue
     }
-    if (low || (men === 0 && target.ashore?.side !== side)) {
+    // Home when there is nothing left aboard to land: transports don't lie off a beach through the fight ashore.
+    if (low || (men === 0 && !taskForce.landing && (target.ashore?.side !== side || !taskForce.cargo?.suppliesTons))) {
       goHome(mission.home)
       continue
     }

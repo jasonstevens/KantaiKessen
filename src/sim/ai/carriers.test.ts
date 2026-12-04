@@ -108,6 +108,15 @@ describe('the staff\'s carriers', () => {
     expect(force!.mission).toEqual({ kind: 'retire', base: 'pearl-harbor' })
   })
 
+  it('don\'t go against a landing that carriers too many for them are covering', () => {
+    const state = createWar(world, '1941-12-08', 4)
+    inPort(state, 'enterprise', 'pearl-harbor')
+    state.bases.find(base => base.id === 'midway')!.ashore = { side: 'japan', troops: [{ unitId: 'test', men: 2000 }], since: state.time, suppliesTons: 100 }
+    sighting(state, 'allies', destination(at('midway'), 300, 250), 6).lastSeen = state.time - 40 * 3600
+    dayOfCarriers(state, world, 'allies')
+    expect(hunting(state, 'allies')).toEqual([])
+  })
+
   it('are moved from the rear to a port by the front, out of reach of the enemy\'s airfields and of his advance', () => {
     const state = createWar(world, '1941-12-08', 4)
     inPort(state, 'enterprise', 'pearl-harbor')
