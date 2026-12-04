@@ -76,3 +76,12 @@ a judgement (my call), not a figure from a source, and is a named constant in th
   nearest base in reach, or is lost.
 - **Not built:** yard capacity and queues, refits of radar and anti-aircraft guns by date, flotillas fighting in a
   gun action or under air attack, troops carried in barges, and endurance for craft in company with a task force.
+
+## With step 9: cargo, and oil for a force that has run dry
+
+- Ships detached from a task force take the share of its cargo they have the room for, and two forces that join
+  put their cargoes together (`splitCargo` and `joinCargo` in `src/sim/logistics/supply.ts`). Before, a detached
+  ship left her cargo behind and a joining one lost hers.
+- A task force that has stopped for want of fuel is sent an oiler or a tanker, loaded, from the nearest base that
+  has one and 3,000 tons of oil, by whichever staff runs the side's convoys ("Convoys" under "Left to the
+  staff"). She fuels its ships to nine tenths of their tanks and goes home (`rescue` in `src/sim/ai/theatre.ts`).

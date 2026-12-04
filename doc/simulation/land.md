@@ -27,3 +27,10 @@ Code in `src/sim/land/invasion.ts`; the order is `Land`. Every rate is a judgeme
   for the Allies, 60 for Japan.
 - **Not built:** coastal and anti-aircraft guns, air support in the fight ashore, shore bombardment of a
   garrison, and the enemy's own invasions, which wait for the theatre AI (step 9).
+
+## With step 9: quality
+
+A formation may carry a `quality` (`src/data/groundUnits/`): what a man of it is worth in the fight ashore beside
+a trained and equipped regular, who is 1. The daily fight uses each side's men by their quality
+(`strengthOf` in `src/sim/logistics/supply.ts`); losses are still counted in men. The formations that have one, and why, are in
+`doc/data/sources.md`: all are judgements.

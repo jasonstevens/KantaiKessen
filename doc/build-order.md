@@ -103,9 +103,15 @@ Each step ends in something that runs. Steps 3b and 5 to 8 can go to parallel se
   leave on their days, and four rebuilds come back as new classes; submarines patrol, dive, attack and are hunted;
   troops land, fight ashore day by day and take bases; flotillas of small craft are a layer of their own on the
   chart. Left for later steps:
-  - The enemy's invasions, and what its convoys and fleets are for (step 9, the theatre AI).
   - Yard queues and refits by date, coastal guns, air support ashore, anti-submarine air patrols, and the conn of a
     submarine.
-- **Steps 9 and 10:** not started.
-- **Alerts:** done for the kinds of event there are so far (`doc/interface.md`, "Alerts as built"). The second
-  setting for forces left to the staff comes with the staff (step 9).
+- **Step 9, the theatre AI and staff:** done, as far as `doc/ai.md`'s "As built (step 9)" says. Each side's
+  staff takes the bases history has it take, in order, with landings, covering forces, carrier raids, reliefs and
+  intercepts, minding its fuel; the player can leave "Fleet operations" to it or hand it one task force. Pilots
+  and replacements, owed from step 7, came with it (`doc/simulation/air.md`). Left for later:
+  - An estimate of the enemy's fleet from contacts and sinkings, and weighing an operation by its risk.
+  - The Allied counter-offensive is thin against history (`doc/verification.md`, "Headless wars as run"): tuning
+    for step 10.
+- **Step 10:** not started.
+- **Alerts:** done for the kinds of event there are so far, each set once for the player's forces and once for the
+  staff's (`doc/interface.md`, "Alerts as built").

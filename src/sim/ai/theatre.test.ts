@@ -117,6 +117,25 @@ describe('the staff\'s operations', () => {
     expect(forces.reduce((sum, taskForce) => sum + menOf(taskForce.cargo?.troops ?? []), 0)).toBeGreaterThanOrEqual(14_000 * 1.5)
   })
 
+  it('land a force that has reached its beach even while it is in action', () => {
+    const state = war('allies')
+    dayOfTheatre(state, world)
+    const taskForce = missionsOf(state, 'japan').find(each => each.mission!.kind === 'invade')!
+    const base = (taskForce.mission as { base: string }).base
+    const at = world.data.bases[base]!.position
+    taskForce.position = { lat: at.lat, lon: at.lon + 0.05 }
+    state.engagements.push({ id: state.nextId++, taskForceIds: [taskForce.id], opened: state.time, at: { ...taskForce.position } })
+    hourOfMissions(state, world)
+    expect(taskForce.landing).toEqual({ base })
+    // One still on its way is left to the battle.
+    const other = missionsOf(state, 'japan').find(each => each.mission!.kind === 'invade' && each !== taskForce)!
+    const route = other.route.length
+    state.engagements.push({ id: state.nextId++, taskForceIds: [other.id], opened: state.time, at: { ...other.position } })
+    hourOfMissions(state, world)
+    expect(other.landing).toBeUndefined()
+    expect(other.route.length).toBe(route)
+  })
+
   it('tell the player what the staff has ordered for their own side, as the staff\'s', () => {
     const state = war('japan')
     state.staff.operations = true

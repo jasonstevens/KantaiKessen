@@ -99,3 +99,23 @@ Not built, or simpler than the plan:
   it yet.
 - A base's strip built during the war (`airfield.landFrom`) isn't there in a war that opens before that date: land
   aircraft can't use the base until it is built (step 8).
+
+## Pilots and replacements (with step 9)
+
+`src/sim/air/replacements.ts`. Every squadron has an establishment, the strength it began with, and losses are
+made up from its side's output:
+
+- Each side makes so many aircraft with crews a day for the theatre, by date: the Allies 6 a day in December 1941
+  rising to 110 in 1945; Japan 6 rising to 22 in 1944 and falling to 16 in 1945. What is not wanted waits, up to
+  30 days of it.
+- Each day the emptiest squadrons are filled first, each by no more than a tenth of its establishment, and only
+  where they can be reached: on a base of their own side that has supplies and no enemy ashore, or in a carrier
+  lying in port. A carrier at sea is not made up.
+- New crews come at their side's standard for the date (Japan's falls to green from July 1943; the Allies' are
+  trained throughout). A squadron that is more than half new crews drops to their experience, so a group that is
+  thrown away comes back weaker.
+- "Air operations" shows a squadron under strength as "9 of 18".
+
+The rates are from memory of each side's aircraft and pilot output scaled to this theatre: UNSURE, and listed in
+`doc/data/sources.md`. Aircraft types are not replaced by later ones on their dates, and squadrons do not train
+up with time.

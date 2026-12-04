@@ -69,8 +69,7 @@
   - The chart draws the side's own flights and the raids it has detected.
   - Alert kinds added: air raid detected (pauses, as installed), attacked from the air (slows to 1×), enemy
     aircraft sighted and strike returned (log only), and base bombed, flight lost, strike attacked and strike
-    found nothing (show only). With no separate setting yet for forces left to the staff (step 9), a raid seen
-    coming at any of the side's bases pauses the clock.
+    found nothing (show only).
 - **As built (step 4):**
   - The game opens on the setup screen: "New war" with "Start date" and "Side", and "Saved games" with each
     save's "Load" and "Delete". "New war" in the top bar replaces the war in progress.
@@ -166,11 +165,15 @@
   or "Slow to 1×" (`src/worker/simWorker.ts`, `src/worker/alerts.ts`).
 - An alert is a card over the chart: what happened, "Go to", "Don't stop for these" (on one that stopped the clock;
   it sets the kind to "Show only") and "Dismiss"; four show at once, with "Dismiss all".
-- "Alert settings" in the top bar lists every kind by group with its setting, and "Reset". Kept in the browser
-  (`kantai-kessen.alerts`), not in a save.
+- "Alert settings" in the top bar lists every kind by group with two settings, "Your forces" and "Staff
+  forces", and "Reset". Kept in the browser (`kantai-kessen.alerts`), not in a save.
 - As first installed: "Enemy force sighted", "Battle begins" and "Captain's decision needed" pause; "Ship hit",
   "Ship crippled", "Ship sunk" and "Enemy ship sunk" slow to 1×; the rest show only.
-- One setting per kind for now: the separate one for staff forces comes with the staff.
+- An event about a task force the staff is running takes the "Staff forces" setting, and so does an order from
+  the staff. As first installed those never stop the clock: "Ship sunk", "Enemy ship sunk", "Submarine lost"
+  and "Base lost" show only, and the rest are log only. "Don't stop for these" changes the setting the alert
+  came under. Events about a base or an air raid have no task force and take "Your forces".
+- Settings kept before the second column was added are not read: they go back to as installed.
 
 ## Chart art
 
@@ -196,3 +199,15 @@ palette of its own. No sound in this plan.
   calls): a landing begun pauses; a base lost, a ship attacked by a submarine and a submarine lost slow to 1×; a
   convoy arrived, troops arrived and a submarine on station are log only, being the staff's routine; the rest show
   only.
+
+## Step 9 as built
+
+- "Left to the staff" (under the forces tree) gains "Fleet operations", unticked as a war opens. Ticked, the
+  staff plans the side's landings, covering forces, raids and intercepts from the ships in port (`doc/ai.md`).
+- A task force's panel has "Mission" (`src/ui/panels/TaskForceMission.tsx`): what the staff has it doing and
+  "Take command"; or, for a force the player commands, "Return to base" to a port chosen from the nearest and
+  "Intercept" a contact.
+- The forces tree lists the staff's forces on missions under "Staff operations", beside "Staff convoys" and
+  "Staff submarine patrols".
+- A new kind of message, "Order from the staff" (group "Movement"), says what the staff has sent and where.
+- "Air operations" shows a squadron under strength as "9 of 18".

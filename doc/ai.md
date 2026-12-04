@@ -41,3 +41,61 @@ a strike at the best contact report, and a base's daily raid on the nearest enem
 (`doc/simulation/air.md` has the rules). It runs the other side always, the player's bases unless "Staff runs
 air operations" is unticked, and the player's ships only when it is ticked. It plans nothing beyond the day: no
 operations, no moving of squadrons, no holding a strike back for a better target.
+
+## As built (step 9): the theatre staff
+
+`src/sim/ai/theatre.ts` is each side's staff. It runs the other side always, and the player's side where "Fleet
+operations" is ticked under "Left to the staff" (it is not, as a war opens). It gives orders through what the
+player has: it forms task forces from the ships, merchant ships and troops lying at a base, and each carries a
+mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hour by hour.
+
+- **Aims.** A side wants the bases it took in the war, each from 12 days before the day it fell in history
+  (`owners` in `src/data/bases/`), the longest due first; and at once, any base of its own the enemy has taken
+  that never fell in history. A base history saw it lose and never retake was passed by, and is no aim. So the
+  plan starts from history and moves with events: a base that falls late is still wanted, and one the enemy
+  takes out of turn is wanted back.
+- **The estimate.** It thinks an enemy base is held by the formations on record as there when the war opened or
+  as having come into the theatre there since (`garrisonEstimate`), each counted by its quality. It knows the
+  order of battle, not what has happened to a garrison since. An estimate of the enemy's fleet from contacts and
+  claimed sinkings is not built: it goes after a contact on what the contact report says.
+- **Each day** (`dayOfTheatre`), in this order:
+  - A force lying stopped at sea with nothing to do is brought into the nearest port (for the player's side, only one they
+    have handed over).
+  - Troopships are sent to bases whose troops have none to sail in, two forces a day.
+  - A base with the enemy ashore is sent men from the nearest base that can spare them ("relief force").
+  - Landings are launched on what is due: no more than eight on at once and three begun in a day. The staging
+    base is the nearest with the troops and the lift; it sends two and a half times the estimate (at those
+    odds a landing wins with few lost; at less it loses a third or more of its men), or one and a half times
+    once the base is 30 days overdue, and never fewer than 800 men, the fewest formations that will do, and
+    keeps a quarter of its garrison or 800 men (a formation that can't go whole leaves them as a rear party).
+    Where no one base has the men, every base within 1,500
+    nautical miles of the target sends what it can spare, if together that is enough; the forces sail the same
+    day and arrive as their distances have it. Supplies for 45 days go with them. Up to six destroyers, four
+    escorts and a light cruiser go as escort. A covering force of battleships and cruisers comes from within
+    1,000 nautical miles of the staging base and stays 16 days. Where the landing wants 3,000 men or more,
+    carriers from within 2,500 nautical miles raid the base first.
+  - A fresh contact (seen within six hours, classified) within 600 nautical miles of a base is gone after by the
+    gunships there, if they are worth half as much again as it is reported to be; two such in a day.
+  - Every 14 days, carriers in port raid the enemy base nearest them that has ships or an airfield, standing
+    170 nautical miles off for two days.
+- **Each hour** (`hourOfMissions`): a force makes for its place, does its work (lands, lies off, launches a strike
+  once a day by daylight, chases), and comes home when it is done, when the base it was bound for has changed
+  hands, or when a ship of it has only the fuel to get back. A force in action is fought by the battle AI and
+  given no orders, but a landing force that has reached its beach lands under fire.
+- **Fuel.** A ship goes on an operation only if she can steam out and back; where some of a force can't and the
+  base has an oiler or a tanker and the oil, one goes with them loaded, and the force keeps to 14 knots. A force
+  picks the fastest economical speed its fuel allows for the whole trip. One that still runs dry has an oiler
+  sent out to it, by whichever staff runs the side's convoys.
+- **The player's side.** With "Fleet operations" ticked the staff uses any fit ship in port, any troops and any
+  merchant ships, and tells the player each order ("Order from the staff"). In a task force's panel, "Mission"
+  hands that one force to the staff ("Return to base", or "Intercept" a contact) whether or not the box is
+  ticked, and "Take command" takes any staff force back. Giving a staff force a route or a patrol takes it back
+  too.
+
+Not built: the estimate of the enemy's fleet, weighing an operation by risk, bombardment missions, fast transport
+runs, holding carriers back for a fleet action, moving squadrons forward to new bases, moving troops between
+bases except to a landing or a relief, and convoy routing by threat. The invasion convoys at sea on 8 December
+1941 carry no troops in the data, so the staff brings them in and launches the opening landings from its bases a
+day late. Every rate above is this project's call, not a recorded figure.
+
+What the two staffs do with a war against each other is in `doc/verification.md`.
