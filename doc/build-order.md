@@ -70,18 +70,32 @@ Each step ends in something that runs. Steps 3b and 5 to 8 can go to parallel se
      its place.
   3. **A tracing tool.** A page or script that shows the source plan under the outline being drawn, so a
      session traces a class and writes its file, and anyone can see the two laid over each other afterwards.
-  4. **The drawing.** `src/ui/chart/battle.ts` draws from the overhead where a class has one, and as now where
-     it has none yet, with detail coming in by size on the screen as it does today. Paint by part
-     (`src/ui/chart/paint.ts`): deck by its material, flight deck markings, funnel caps.
+  4. **The drawing.** `src/ui/chart/battle.ts` renders a ship from her overhead where her class has one, and
+     as now where it has none yet, with detail coming in by size on the screen as it does today: a finished
+     picture of her, shaded and painted (below), not line art.
   5. **The classes, in this order:** carriers, battleships and battlecruisers; cruisers; destroyers;
      submarines and escorts; auxiliaries and merchant types; then the small craft of the flotillas. The first
      two groups are about 75 classes.
   6. **Aircraft.** Each type's own plan shape on a flight deck and in the air, from the same manuals.
   7. **A gallery.** One page of every class drawn at one scale, for checking them by eye against their
      sources.
-  Open for the user: whether a ship should be the traced outline (sharp at every zoom, in the game's own
-  paint) or the scanned plan itself as a picture (the real drawing, but grey, blurred close in, and of uneven
-  quality); the builder would trace.
+  Settled by the user (5 December 2026): the ships are traced, not shown as scanned plans ("Yes trace"), and
+  they are to look good, not be outlines: "I want really nice looking ships, not just line art". So the record
+  of step 2 must hold enough to draw a ship as a finished picture, and step 4 is a rendering of her, not a
+  stroke round her parts. What "really nice" takes is the builder's proposal, to be shown to the user as a
+  study of one or two ships before it is built into the chart:
+  - **Height.** Each part carries how high it stands (deck, turret, bridge tiers, funnel, mast), so the
+    drawing can shade it: a shadow cast on the deck and sea by the sun where it is for the place and hour,
+    lit and shaded sides, tiers of a bridge reading as tiers.
+  - **Surfaces.** Planking drawn as planks, linoleum with its brass strips, steel with its plating and wear,
+    flight deck markings, lifts, arrester wires, anchor chains, boats, rafts, gun tubs.
+  - **Hull form.** The true waterline and the deck edge inside it, so the flare of the bow and the sheer
+    show; the bow wave and wake shaped by her speed.
+  - **Paint.** The camouflage measures and schemes the paint table leaves out, by ship and date where the
+    record has them.
+  - **Light.** By day, at dusk and by night as the chart already darkens; fires and gun flashes lighting her.
+  - **Cost on the screen.** A ship rendered once to an off-screen picture per size and state and reused, so
+    a fleet of them draws as fast as outlines do.
 - **Real weather.** Replace the generated weather with the war's own, in the layers `doc/simulation/weather.md`
   sets out: the ERA5 reanalysis for 1941 to 1945 cut to the chart, the typhoon tracks of IBTrACS over it, and
   conditions recorded in action reports over those. The user has a Copernicus licence for ERA5; the download needs
