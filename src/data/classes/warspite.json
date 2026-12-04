@@ -1,0 +1,124 @@
+{
+  "name": "Queen Elizabeth class (Warspite, as rebuilt 1934-37)",
+  "navy": "britain",
+  "type": "battleship",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 31315,
+    "fullLoadTons": 36450
+  },
+  "dimensions": {
+    "lengthM": 195.0,
+    "beamM": 31.7,
+    "draughtM": 9.4
+  },
+  "machinery": {
+    "shaftHorsepower": 80000,
+    "shafts": 4,
+    "boilers": 6,
+    "maxSpeedKnots": 23.5
+  },
+  "fuel": {
+    "tons": 3735,
+    "enduranceNmi": 7579,
+    "atKnots": 14
+  },
+  "armour": {
+    "belt": 330,
+    "deck": 140,
+    "turretFace": 330,
+    "barbette": 254,
+    "conningTower": 76
+  },
+  "layout": {
+    "boilerRooms": 6,
+    "engineRooms": 4,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 4.0,
+    "centrelineBulkhead": true
+  },
+  "main": [
+    {
+      "name": "A",
+      "gun": "rn-15in-42-mark-i",
+      "barrels": 2,
+      "station": 0.21,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 100
+    },
+    {
+      "name": "B",
+      "gun": "rn-15in-42-mark-i",
+      "barrels": 2,
+      "station": 0.29,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 100
+    },
+    {
+      "name": "X",
+      "gun": "rn-15in-42-mark-i",
+      "barrels": 2,
+      "station": 0.69,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 100
+    },
+    {
+      "name": "Y",
+      "gun": "rn-15in-42-mark-i",
+      "barrels": 2,
+      "station": 0.77,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 100
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "rn-6in-45-mark-xii",
+      "mounts": 8,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": false
+    },
+    {
+      "gun": "rn-4in-45-mark-xvi",
+      "mounts": 4,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-2pdr-39-mark-viii",
+      "mounts": 4,
+      "barrels": 8,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-0-5in-62-mark-iii",
+      "mounts": 4,
+      "barrels": 4,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 2,
+    "catapults": 1
+  },
+  "crew": 1184,
+  "sources": [
+    "Conway's All the World's Fighting Ships 1922-1946 (1980)",
+    "A. Raven and J. Roberts, British Battleships of World War Two (1976), the reconstruction of Warspite.",
+    "Wikipedia, \"HMS Warspite (03)\", and the works it cites."
+  ],
+  "notes": "Warspite alone of the rebuilt Queen Elizabeths kept 6-inch casemate guns (Queen Elizabeth and Valiant took 4.5-inch dual-purpose turrets), so she has her own file. Endurance is the figure quoted for her after reconstruction; the speed at which it applies is given differently by different writers. Oerlikons were added on her way to the Eastern Fleet in early 1942 and are not listed. Stations along the hull are judged from profile drawings. The depth of torpedo protection and the count of machinery rooms are as near as the published plans and descriptions allow and should be read as approximate."
+}

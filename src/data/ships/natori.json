@@ -1,0 +1,15 @@
+{
+  "name": "Natori",
+  "class": "nagara",
+  "navy": "japan",
+  "commissioned": "1922-09-15",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-08-18",
+    "how": "Torpedoed by USS Hardhead east of Samar"
+  },
+  "sources": [
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Natori: Tabular Record of Movement\" (natori_t.htm).",
+    "Wikipedia, \"Japanese cruiser Natori\", and the works it cites."
+  ]
+}

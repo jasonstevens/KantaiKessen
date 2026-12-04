@@ -1,0 +1,34 @@
+{
+  "forces": [
+    {
+      "name": "Achilles, guardship at Wallis Island",
+      "side": "allies",
+      "position": {
+        "lat": -13.33,
+        "lon": -176.3
+      },
+      "speedKnots": 0,
+      "ships": [
+        "achilles"
+      ],
+      "fix": "estimated",
+      "notes": "Achilles covered the American occupation of Wallis Island (28 May) and lay there as guardship until 20 June (naval-history.net). Wallis was not a naval base and has no base file: she is shown as a stopped force in open water just west of the lagoon pass."
+    }
+  ],
+  "ports": [
+    {
+      "base": "suva",
+      "ships": [
+        "leander"
+      ],
+      "notes": "Leander brought the ships of a convoy to Suva after 4 June and worked from there under the South Pacific command. Her place on the day isn't recorded: Suva is her last known port."
+    }
+  ],
+  "laidUp": [],
+  "elsewhere": [],
+  "sources": [
+    "S. D. Waters, The Royal New Zealand Navy (Official History of New Zealand in the Second World War, 1956).",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2 (the chronology of each ship named).",
+    "uboat.net, Allied Warships: the dated event entries and daily position maps of each ship named."
+  ]
+}

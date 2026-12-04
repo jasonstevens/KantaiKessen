@@ -1,0 +1,16 @@
+{
+  "name": "Naka",
+  "class": "jintsu",
+  "navy": "japan",
+  "commissioned": "1925-11-30",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-02-17",
+    "how": "Carrier aircraft west of Truk"
+  },
+  "sources": [
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Naka: Tabular Record of Movement\" (naka_t.htm).",
+    "Wikipedia, \"Japanese cruiser Naka\", and the works it cites."
+  ],
+  "notes": "The tabular record covers the Truk raid as 17-18 February 1944; she sank on the 17th."
+}

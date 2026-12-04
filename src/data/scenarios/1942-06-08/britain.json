@@ -1,0 +1,110 @@
+{
+  "forces": [],
+  "ports": [
+    {
+      "base": "bombay",
+      "ships": [
+        "hms-enterprise"
+      ],
+      "notes": "Arrived on 7 June with troop convoy WS 18B."
+    },
+    {
+      "base": "colombo",
+      "ships": [
+        "warspite",
+        "illustrious",
+        "formidable",
+        "gambia"
+      ],
+      "notes": "Force A of the Eastern Fleet (Admiral Somerville in Warspite) arrived at Colombo from Kilindini at 1530 on 5 June and sailed again on 12 June."
+    }
+  ],
+  "laidUp": [
+    {
+      "ship": "capetown",
+      "base": "bombay",
+      "until": "1942-07-14",
+      "why": "Under repair at Bombay since her torpedoing off Massawa in April 1941; she sailed on 14 July 1942."
+    }
+  ],
+  "elsewhere": [
+    {
+      "ship": "indomitable",
+      "where": "Kilindini (Mombasa), Kenya, the base of the slow division of the Eastern Fleet."
+    },
+    {
+      "ship": "revenge",
+      "where": "Kilindini (Mombasa), Kenya, the base of the slow division of the Eastern Fleet."
+    },
+    {
+      "ship": "royal-sovereign",
+      "where": "Kilindini (Mombasa), Kenya, the base of the slow division of the Eastern Fleet."
+    },
+    {
+      "ship": "resolution",
+      "where": "Kilindini (Mombasa), Kenya, the base of the slow division of the Eastern Fleet; she next entered the chart escorting convoy CM 28 to Bombay.",
+      "arrives": {
+        "date": "1942-06-21",
+        "base": "bombay"
+      }
+    },
+    {
+      "ship": "ramillies",
+      "where": "On passage from Diego Suarez to Durban, where she arrived on 9 June, for repair of the torpedo damage done by a Japanese midget submarine on 30 May."
+    },
+    {
+      "ship": "devonshire",
+      "where": "Arriving at Kilindini from Diego Suarez on 8 June."
+    },
+    {
+      "ship": "emerald",
+      "where": "Mozambique Channel, covering the passage of Ramillies to Durban."
+    },
+    {
+      "ship": "danae",
+      "where": "Patrolling between Diego Suarez and the Farquhar Islands, north of Madagascar."
+    },
+    {
+      "ship": "dragon",
+      "where": "Patrolling off Kilindini."
+    },
+    {
+      "ship": "caledon",
+      "where": "Patrolling off Kilindini."
+    },
+    {
+      "ship": "newcastle",
+      "where": "Eastern Mediterranean: lent with other Eastern Fleet ships for the Malta convoy operation Vigorous and torpedoed in it on 15 June.",
+      "arrives": {
+        "date": "1942-07-30",
+        "base": "bombay"
+      }
+    },
+    {
+      "ship": "mauritius",
+      "where": "Simonstown, South Africa (6 to 10 June), on her way out to the Eastern Fleet after refit at home.",
+      "arrives": {
+        "date": "1942-07-28",
+        "base": "colombo"
+      }
+    },
+    {
+      "ship": "glasgow",
+      "where": "New York Navy Yard, refitting."
+    },
+    {
+      "ship": "durban",
+      "where": "New York Navy Yard, refitting."
+    },
+    {
+      "ship": "orion",
+      "where": "Home waters, refitting at Devonport after her repairs in the United States."
+    }
+  ],
+  "sources": [
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2 (the chronology of each ship named).",
+    "uboat.net, Allied Warships: the dated event entries and daily position maps of each ship named.",
+    "naval-history.net, Admiralty War Diaries: Eastern Fleet, January to June 1942."
+  ],
+  "notes": "Kilindini lies at 39-40E, west of the chart, so the ships there are outside it. Prince of Wales, Repulse, Hermes, Cornwall, Dorsetshire and Exeter had been lost."
+}

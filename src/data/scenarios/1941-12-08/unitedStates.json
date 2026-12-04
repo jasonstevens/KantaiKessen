@@ -1,0 +1,305 @@
+{
+  "forces": [
+    {
+      "name": "Task Force 8",
+      "side": "allies",
+      "position": {
+        "lat": 21,
+        "lon": -160.3
+      },
+      "speedKnots": 15,
+      "boundFor": "pearl-harbor",
+      "ships": [
+        "enterprise",
+        "chester",
+        "northampton",
+        "salt-lake-city"
+      ],
+      "fix": "estimated",
+      "notes": "Vice Admiral Halsey, returning from flying Marine fighters off to Wake. Recorded at 0700 Hawaiian time on 7 December in 21-11 N, 161-00 W, about 200 miles west of Oahu (CinCPac report). The instant is six and a half hours later, about 1330 Hawaiian time; no fix for the afternoon was found. The force stayed west and south-west of Oahu through the day, searching, launched a strike about 1700 and entered Pearl Harbor on the evening of the 8th, so it is placed about 40 miles east of the morning fix, south of Niihau. The speed is assumed. Vice Admiral Halsey's Enterprise force, returning from Wake. The Dictionary of American Naval Fighting Ships has Salt Lake City about 200 miles west of Pearl Harbor when word of the attack came; the force searched west and south-west of Oahu through the day and entered Pearl Harbor at sundown on the 8th. No afternoon fix was found: placed about 40 miles east of the morning position, south of Niihau, with an assumed speed."
+    },
+    {
+      "name": "Task Force 12",
+      "side": "allies",
+      "position": {
+        "lat": 23.2,
+        "lon": -168.9
+      },
+      "speedKnots": 18,
+      "boundFor": {
+        "lat": 21.9,
+        "lon": -162
+      },
+      "ships": [
+        "lexington",
+        "astoria",
+        "chicago",
+        "portland"
+      ],
+      "fix": "estimated",
+      "notes": "Rear Admiral Newton, taking Marine scout bombers to Midway. Recorded at 0700 Hawaiian time on 7 December in about 23-30 N, 170-30 W, 460 miles bearing 125 degrees from Midway (CinCPac report). On news of the attack the ferry flight was cancelled and the force was ordered to search and to join Vice Admiral Brown's ships 100 miles west of Niihau, the point it is bound for. Placed 90 miles along that track from the morning fix: five hours at an assumed 18 knots, turning about 0830. It returned to Pearl Harbor on 13 December. Rear Admiral Newton's Lexington force, taking Marine aircraft to Midway. Astoria was \"some 700 miles west of Hawaii steaming toward Midway\" on the morning of the 7th (Dictionary of American Naval Fighting Ships). The ferry flight was cancelled and the force turned back to search south-west of Oahu, meeting Indianapolis at 0900 next day. Placed about five hours' steaming at an assumed 18 knots back along that track from the morning position of about 23-30 N, 170-30 W; the bound-for point is the search area west of Niihau. It returned to Pearl Harbor on 12-13 December."
+    },
+    {
+      "name": "Task Force 3",
+      "side": "allies",
+      "position": {
+        "lat": 16.6,
+        "lon": -169.4
+      },
+      "speedKnots": 15,
+      "ships": [
+        "indianapolis"
+      ],
+      "fix": "estimated",
+      "notes": "Vice Admiral Brown in Indianapolis with five destroyer-minesweepers, carrying out a practice bombardment of Johnston Island when the attack came. Placed just off Johnston Island (16-44 N, 169-31 W); how far she had moved by early afternoon is not on record. She joined Task Force 12 at 0900 on 8 December and reached Pearl Harbor on the 13th. The speed is assumed."
+    },
+    {
+      "name": "Task Force 1",
+      "side": "allies",
+      "position": {
+        "lat": 21.05,
+        "lon": -158.2
+      },
+      "speedKnots": 20,
+      "ships": [
+        "detroit",
+        "minneapolis",
+        "phoenix",
+        "st-louis"
+      ],
+      "fix": "estimated",
+      "notes": "The ships that got out of Pearl Harbor during and after the attack, under Rear Admiral Draemel in Detroit, with Minneapolis, which had been at gunnery practice south of Oahu (8 miles from Pearl Harbor by one account, about 20 by the Dictionary of American Naval Fighting Ships). St. Louis cleared the channel about 1000 and Phoenix shortly after noon; with destroyers they searched for the Japanese carriers south-west of Oahu, met the Enterprise force and were back in harbour on 10 December. Placed about 20 miles south-south-west of the harbour entrance; no fix was found, and the speed is assumed."
+    },
+    {
+      "name": "Task Group 15.5 (Pensacola convoy)",
+      "side": "allies",
+      "position": {
+        "lat": -7,
+        "lon": -175
+      },
+      "speedKnots": 10,
+      "boundFor": "manila",
+      "ships": [
+        "pensacola"
+      ],
+      "fix": "estimated",
+      "notes": "Pensacola escorting the transports and freighters from Pearl Harbor (sailed 29 November) for Manila by the southern route. The convoy crossed the Equator on 5 December, was diverted to Suva, which it reached on 12 December, and went on to Brisbane (22 December). No fix was found: placed about three-quarters of the way along the direct track from Pearl Harbor to Suva, two days at about 10 knots beyond the Equator."
+    },
+    {
+      "name": "Louisville and transports from Tarakan",
+      "side": "allies",
+      "position": {
+        "lat": -12,
+        "lon": 163
+      },
+      "speedKnots": 15,
+      "boundFor": "pearl-harbor",
+      "ships": [
+        "louisville"
+      ],
+      "fix": "estimated",
+      "notes": "Louisville escorting the transports President Coolidge and Hugh L. Scott (\"A. T. Scott\" in the Dictionary of American Naval Fighting Ships) from Tarakan, Borneo, to Pearl Harbor. UNSURE: no fix or route was found. A diary kept aboard has her \"just south of the Japanese islands\" when the news came, and she went on to Hawaii and then California. Placed in the open sea south-east of the Solomons, about 3,100 miles from Pearl Harbor on a track from Torres Strait, on the assumption of nine days' steaming at about 15 knots to an arrival in mid December; the speed is assumed."
+    }
+  ],
+  "ports": [
+    {
+      "base": "cebu",
+      "ships": [
+        "boise"
+      ],
+      "notes": "Off Cebu when war broke out; she joined Task Force 5 and went south."
+    },
+    {
+      "base": "iloilo",
+      "ships": [
+        "houston"
+      ],
+      "notes": "Flagship of Task Force 5, at anchor off Iloilo since 2 December, fuelling. Word of the war reached her at 0345 on 8 December local time; Rear Admiral Glassford came aboard by flying boat that afternoon and she sailed south at about 1715. The instant is 0800 local."
+    },
+    {
+      "base": "pearl-harbor",
+      "ships": [
+        "new-orleans"
+      ],
+      "notes": "Moored in the Navy Yard with her engines under repair and taking power from the dock; her engineers raised steam during the attack. She was not able to sail at the instant, but the day she was is not on record: before the engine work was done she escorted troops to Palmyra and Johnston on three of her four shafts later in December, and the repairs were finished at San Francisco (13 January to 12 February 1942). Left in port, not laid up, for want of a date."
+    },
+    {
+      "base": "san-diego",
+      "ships": [
+        "saratoga"
+      ],
+      "notes": "Entering San Diego from her refit at Puget Sound as the attack came, to embark her air group; she sailed for Pearl Harbor the next morning."
+    },
+    {
+      "base": "tarakan",
+      "ships": [
+        "marblehead"
+      ],
+      "notes": "At anchor at Tarakan with destroyers of Task Force 5 since 29 November, sent south from Manila Bay on 25 November."
+    }
+  ],
+  "laidUp": [
+    {
+      "ship": "california",
+      "base": "pearl-harbor",
+      "until": "1944-01-31",
+      "why": "Torpedoed twice and bombed on 7 December and settling on the bottom over the next three days; refloated 25 March 1942, docked 9 April to 9 June, sailed for Puget Sound under her own power on 10 October 1942 and was rebuilt there, finishing on 31 January 1944."
+    },
+    {
+      "ship": "colorado",
+      "base": "puget-sound",
+      "until": "1942-03-31",
+      "why": "Under overhaul at Puget Sound Navy Yard since the summer of 1941, being fitted with bulges; DANFS has the overhaul last until 31 March 1942 (the Wikipedia article on Tennessee has her sail for San Francisco on 25 February)."
+    },
+    {
+      "ship": "maryland",
+      "base": "pearl-harbor",
+      "until": "1942-02-26",
+      "why": "Hit by two bombs on 7 December, inboard of the capsized Oklahoma. Pulled clear on 9 December, patched, and sailed on 20 December for Puget Sound, which she entered on 30 December; repairs and refit finished on 26 February 1942."
+    },
+    {
+      "ship": "nevada",
+      "base": "pearl-harbor",
+      "until": "1942-10-31",
+      "why": "Torpedoed and bombed while under way on 7 December and beached. Refloated 12 February 1942, patched at Pearl Harbor and steamed to Puget Sound in the spring; repaired and modernised there by October 1942 (only the month is recorded in the sources read, so the last day is given)."
+    },
+    {
+      "ship": "pennsylvania",
+      "base": "pearl-harbor",
+      "until": "1942-01-12",
+      "why": "In Dry Dock No. 1 with three of her four screws off, hit by one bomb on 7 December. Undocked 12 December, sailed 20 December for San Francisco; repairs at Hunters Point finished on 12 January 1942."
+    },
+    {
+      "ship": "tennessee",
+      "base": "pearl-harbor",
+      "until": "1942-02-25",
+      "why": "Hit by two bombs on 7 December and wedged against her quays by the sunken West Virginia. Freed when the quays were demolished on 16 December, sailed 20 December for Puget Sound, arriving 29 December; repaired by late February and sailed for San Francisco on 25 February 1942."
+    },
+    {
+      "ship": "west-virginia",
+      "base": "pearl-harbor",
+      "until": "1944-07-12",
+      "why": "Sunk at her berth by torpedoes and bombs on 7 December. Refloated 17 May 1942, docked 9 June, later steamed to Puget Sound and was rebuilt there; her trials ended on 12 July 1944 and she left for Hawaii in September."
+    },
+    {
+      "ship": "raleigh",
+      "base": "pearl-harbor",
+      "until": "1942-07-23",
+      "why": "Torpedoed in No. 2 boiler room on 7 December and kept afloat with difficulty. Patched at Pearl Harbor, she left for Mare Island on 21 February 1942 and cleared San Francisco again on 23 July."
+    },
+    {
+      "ship": "helena",
+      "base": "pearl-harbor",
+      "until": "1942-07-04",
+      "why": "Torpedoed at Ten-Ten Dock on 7 December. Docked and patched at Pearl Harbor, she left for Mare Island on 5 January 1942; repairs and trials were finished on 4 July."
+    },
+    {
+      "ship": "honolulu",
+      "base": "pearl-harbor",
+      "until": "1942-01-12",
+      "why": "A near miss on 7 December holed her hull and flooded magazines. Repaired in the Navy Yard, she sailed with a convoy for San Francisco on 12 January 1942 (one account has the hull patched within five days)."
+    },
+    {
+      "ship": "san-francisco",
+      "base": "pearl-harbor",
+      "until": "1941-12-14",
+      "why": "In the Navy Yard awaiting docking, her machinery largely dismantled for overhaul and her ammunition ashore. She left the yard on 14 December and sailed with Task Force 14 on the 16th."
+    },
+    {
+      "ship": "concord",
+      "base": "san-diego",
+      "until": "1942-02-01",
+      "why": "At San Diego for a shipyard overhaul, completed \"early in February 1942\"; the day is not on record and the first of the month is given."
+    }
+  ],
+  "elsewhere": [
+    {
+      "ship": "hornet",
+      "where": "Atlantic: working up out of Norfolk, Virginia, after commissioning in October. She sailed for the Pacific on 4 March 1942 (San Diego on 20 March by DANFS; the Wikipedia article has her reach Alameda that day).",
+      "arrives": {
+        "date": "1942-03-20",
+        "base": "san-diego"
+      }
+    },
+    {
+      "ship": "idaho",
+      "where": "Atlantic: at Hvalfjordur, Iceland, with the Atlantic Fleet. Left on 9 December for the Pacific by Norfolk and the Panama Canal.",
+      "arrives": {
+        "date": "1942-01-31",
+        "base": "san-francisco"
+      }
+    },
+    {
+      "ship": "long-island",
+      "where": "Atlantic: based on Norfolk, Virginia, escorting a convoy to Newfoundland and qualifying pilots. Left Norfolk on 10 May 1942.",
+      "arrives": {
+        "date": "1942-06-05",
+        "base": "san-francisco"
+      }
+    },
+    {
+      "ship": "mississippi",
+      "where": "Atlantic: in Icelandic waters with the Atlantic Fleet. Left Iceland on 9 December for the Pacific.",
+      "arrives": {
+        "date": "1942-01-22",
+        "base": "san-francisco"
+      }
+    },
+    {
+      "ship": "new-mexico",
+      "where": "Atlantic: off the east coast of the United States with the Atlantic Fleet (on 10 December, bound for Hampton Roads, she ran down the freighter Oregon south of Nantucket). At the Panama Canal by 17 January 1942. ESTIMATED arrival: the day she reached San Francisco was not found; Idaho's is given.",
+      "arrives": {
+        "date": "1942-01-31",
+        "base": "san-francisco"
+      }
+    },
+    {
+      "ship": "yorktown",
+      "where": "Atlantic: in port at Norfolk, Virginia. Sailed for the Pacific on 16 December.",
+      "arrives": {
+        "date": "1941-12-30",
+        "base": "san-diego"
+      }
+    },
+    {
+      "ship": "vincennes",
+      "where": "South Atlantic, escorting convoy WS-12 (American transports carrying British troops) to Cape Town. She passed the Panama Canal on 11 March 1942 with Hornet.",
+      "arrives": {
+        "date": "1942-03-20",
+        "base": "san-diego"
+      }
+    },
+    {
+      "ship": "nashville",
+      "where": "Atlantic Fleet, based on Bermuda on the Neutrality Patrol. She passed the Panama Canal with Hornet in March 1942.",
+      "arrives": {
+        "date": "1942-03-20",
+        "base": "san-diego"
+      }
+    },
+    {
+      "ship": "richmond",
+      "where": "Off the west coast of South America, bound for Valparaiso; recalled to patrol off Panama with the Southeast Pacific Force. She came into the chart with convoys to Bora Bora in 1942, but no date or base is on record."
+    },
+    {
+      "ship": "trenton",
+      "where": "Balboa, Canal Zone, with the Southeast Pacific Force. She came into the chart with convoys to Bora Bora early in 1942, but no date or base is on record."
+    },
+    {
+      "ship": "milwaukee",
+      "where": "New York Navy Yard, under overhaul. She took a convoy from Balboa to Bora Bora in February 1942 and returned through the Canal on 7 March for the South Atlantic."
+    }
+  ],
+  "sources": [
+    "Commander in Chief, Pacific Fleet, report of the Japanese raid on Pearl Harbor, 15 February 1942 (ibiblio.org/hyperwar/USN/rep/Pearl/CinCPac.html): the task forces at sea at 0700 on 7 December, Hawaiian time.",
+    "Wikipedia ship articles, with the Dictionary of American Naval Fighting Ships entries they follow: USS Enterprise (CV-6), USS Lexington (CV-2), USS Saratoga (CV-3), USS Yorktown (CV-5), USS Hornet (CV-8), USS Long Island (CVE-1), USS Nevada (BB-36), USS Pennsylvania (BB-38), USS New Mexico (BB-40), USS Mississippi (BB-41), USS Idaho (BB-42), USS Tennessee (BB-43), USS California (BB-44), USS Colorado (BB-45), USS Maryland (BB-46), USS West Virginia (BB-48).",
+    "Dictionary of American Naval Fighting Ships, Maryland and Colorado (ibiblio.org/hyperwar/USN/ships/dafs/BB/bb46.html and bb45.html).",
+    "Dictionary of American Naval Fighting Ships, the entries for each ship, as transcribed at ibiblio.org/hyperwar/USN/ships/dafs.",
+    "Wikipedia ship articles, with the sources they cite: USS Pensacola (CA-24), USS Salt Lake City (CA-25), USS Northampton (CA-26), USS Chester (CA-27), USS Louisville (CA-28), USS Chicago (CA-29), USS Houston (CA-30), USS Portland (CA-33), USS Indianapolis (CA-35), USS New Orleans (CA-32), USS Astoria (CA-34), USS Minneapolis (CA-36), USS San Francisco (CA-38), USS Vincennes (CA-44), USS Raleigh (CL-7), USS Detroit (CL-8), USS Richmond (CL-9), USS Trenton (CL-11), USS Marblehead (CL-12), USS Concord (CL-10), USS Milwaukee (CL-5), USS Phoenix (CL-46), USS Boise (CL-47), USS Honolulu (CL-48), USS Nashville (CL-43), USS St. Louis (CL-49), USS Helena (CL-50).",
+    "Wikipedia, \"Pensacola Convoy\", and Peter Dunn, \"Pensacola Convoy\" (ozatwar.com/pensacola.htm): sailing on 29 November, the Equator on 5 December, Suva on 12 December.",
+    "Robert J. Cressman, The Official Chronology of the U.S. Navy in World War II (ibiblio.org/hyperwar/USN/USN-Chron), 1941: the task forces at sea on 7 December.",
+    "Josiah B. Henneberger, diary kept in USS Louisville, 7-8 December 1941 (East Carolina University, digital.lib.ecu.edu/pearlharbor).",
+    "uboat.net, Allied Warships, the pages for the United States cruisers: Raleigh under repair until July 1942; Richmond and Trenton off Panama on 14 December 1941."
+  ],
+  "notes": "United States battleships and aircraft carriers at 00:00 GMT on 8 December 1941, about 1330 on 7 December in Hawaii. Arizona and Oklahoma, lost that morning, are not placed. The seaplane tender Langley is not in this data: the schema has no type for her. \"Until\" for the ships damaged at Pearl Harbor is the day each was back in service after repair, as the data README asks, not the day it could first steam: Pennsylvania, Maryland and Tennessee left Pearl Harbor under their own power on 20 December 1941 for west coast yards. Both forces at sea are estimated from the 0700 positions in the CinCPac report. United States heavy and light cruisers at 00:00 GMT on 8 December 1941: about 1330 on 7 December in Hawaii, 0800 on 8 December in the Philippines. Every force at sea is estimated; Louisville's is the weakest. Atlanta and San Diego had not commissioned. Augusta, Tuscaloosa, Quincy, Wichita, Omaha, Cincinnati, Memphis, Brooklyn, Philadelphia and Savannah were in the Atlantic and did not reach the chart by 8 June 1942, so they have no files."
+}

@@ -1,0 +1,29 @@
+{
+  "name": "13 mm/76 Type 93",
+  "navy": "japan",
+  "calibreMm": 13.2,
+  "barrelLengthCalibres": 76,
+  "shells": [
+    {
+      "kind": "armourPiercing",
+      "weightKg": 0.0518,
+      "muzzleVelocityMps": 805
+    }
+  ],
+  "roundsPerMinute": 250,
+  "maxRange": {
+    "yards": 7108,
+    "elevationDegrees": 50
+  },
+  "published": [
+    {
+      "rangeYards": 6560,
+      "elevationDegrees": 45
+    }
+  ],
+  "sources": [
+    "NavWeaps (navweaps.com), Tony DiGiulian, \"Japan 13 mm/76 (0.52\") Type 93\" (WNJAP_13mm-76_mg.php): armour-piercing bullet 51.8 g, 805 m/s, 425-475 rounds a minute cyclic and 250 practical, 6,000 m at 45 degrees and 6,500 m at 50 degrees, ceiling 4,500 m.",
+    "John Campbell, Naval Weapons of World War Two (1985), as cited by NavWeaps."
+  ],
+  "notes": "The 13.2 mm Hotchkiss machine gun built under licence, in twin and quadruple mounts; the navy wrote its calibre as 13 mm. Rate of fire is the practical figure for one barrel. The greatest range is the bullet's carry, not a fighting range: NavWeaps gives 1,500 to 2,000 m as its effective range against aircraft."
+}

@@ -1,0 +1,30 @@
+{
+  "name": "25 mm/60 Type 96",
+  "navy": "japan",
+  "calibreMm": 25,
+  "barrelLengthCalibres": 60,
+  "shells": [
+    {
+      "kind": "highExplosive",
+      "weightKg": 0.25,
+      "burstingChargeKg": 0.01,
+      "muzzleVelocityMps": 900
+    }
+  ],
+  "roundsPerMinute": 110,
+  "maxRange": {
+    "yards": 8200,
+    "elevationDegrees": 50
+  },
+  "published": [
+    {
+      "rangeYards": 7439,
+      "elevationDegrees": 45
+    }
+  ],
+  "sources": [
+    "NavWeaps (navweaps.com), Tony DiGiulian, \"Japan 25 mm/60 (1\") Type 96 Model 1\" (WNJAP_25mm-60_mg.php): shells 0.24-0.26 kg, bursting charge 0.01 kg, 900 m/s, cyclic 200-260 and effective 110-120 rounds a minute, 6,800 m at 45 degrees and 7,500 m at 50 degrees, effective ceiling 3,000 m.",
+    "E. Lacroix and L. Wells, Japanese Cruisers of the Pacific War (1997), whose range figures NavWeaps follows."
+  ],
+  "notes": "The standard Japanese light anti-aircraft gun, a Hotchkiss design built under licence, in twin mounts in 1941 and triple from then on. Rate of fire is the lower effective figure for one barrel, fed by 15-round magazines. The shell is the common (high explosive) round; NavWeaps gives its weight as 0.24 to 0.25 kg and the bursting charge only to one figure. Effective range against aircraft was far less than the greatest range: about 3,000 m ceiling."
+}

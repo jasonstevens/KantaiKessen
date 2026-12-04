@@ -18,6 +18,8 @@ Each step ends in something that runs. Steps 3b and 5 to 8 can go to parallel se
 6. **Surface battle.** Engagement bubbles, ship kinematics, formations, fire control, gunnery, penetration,
    torpedoes, compartments, stability, flooding, fire, ship systems, damage control and its panel, battle zoom
    drawing, battle orders, the captain's conn, ship and task force AI. Tests: each model alone, and the benches of `doc/verification.md`.
+   With battle zoom drawing, the chart's closest zoom goes from 4,000 pixels to a degree to about 40,000 (the
+   user's call, 4 December 2026; `doc/interface.md`, "Battle zoom").
 7. **Air.** Squadrons, missions, air search, the flight deck cycle and its panel, the air operations panel,
    airfields, air combat, anti-aircraft fire, attacks, pilots and replacements.
 8. **Submarines, logistics and land.** Submarines and anti-submarine warfare; convoys, base stocks, ammunition,
@@ -30,12 +32,21 @@ Each step ends in something that runs. Steps 3b and 5 to 8 can go to parallel se
 
 - **Step 1, scaffold:** done.
 - **Step 2, core, chart and movement:** done, with these still to come in it:
-  - The finer land masks around confined waters. The chart draws Natural Earth 1:10m when zoomed in, but the mask
-    ships route and ground by is still built from the 1:50m data at 1/12° (about five nautical miles) a cell, and a
-    cell is land wherever a coastline passes through it. So the drawn coast and the mask can differ by a cell, and
-    straits narrower than about ten nautical miles (Singapore, Surigao, San Bernardino) are closed to routing.
-    Building this mask from the 1:10m coast closes Sunda and Malacca too, which is why it waits for the finer masks.
-  - Routes are found fresh each time; none are cached between bases, since there are no bases yet.
-- Until scenarios exist (step 3) the war opens on 8 December 1941 as the Allies with an empty chart, and "Add task
-  force" in the top bar places one by hand. That button goes when step 4's setup screen and the scenarios replace it.
+  - Routes are found fresh each time; none are cached between bases.
+- **Step 3a, the data's shapes and the capital ships and cruisers:** done. Both start dates open with every
+  battleship, battlecruiser, carrier and cruiser of the six navies that was on the chart on either date or came
+  onto it between them (148 ships of 75 classes), 46 bases, 48 guns and 9 torpedoes, each gun with its generated
+  range table. Still weak in it, and to be put right as the models that use them come (`doc/data/sources.md` has
+  the detail):
+  - Most positions at sea are worked out along a track, not fixes, and are marked so.
+  - The classes' `layout` figures (boiler and engine rooms, torpedo defence depth, centreline bulkhead) are mostly
+    inferred, each flagged in its file's notes. They need a second source before step 6's damage model.
+  - Light anti-aircraft fits for December 1941 are incomplete on several US battleship classes and the Lexingtons.
+  - Bases have a position, holders by date and a kind of port only; docks, stores, airfields, garrisons and guns
+    come with the steps that use them.
+  - Radar and sonar sets (`sensors/`) come with step 5, and crews with steps 5 and 6.
+- **Step 3b:** not started: destroyers, escorts, submarines, tenders (Langley among them), aircraft, the remaining
+  bases, ground units, and the ships that reached the theatre after 8 June 1942.
+- "New war" in the top bar chooses the start date and side until step 4's setup screen replaces it, and "Add task
+  force" still places one by hand; that button goes with step 4, when task forces are formed from ships in port.
 - **Steps 3 to 10:** not started.

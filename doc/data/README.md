@@ -30,3 +30,34 @@ from GNB II's files. Rough counts:
 - **Checks** (`npm test`) test the rule every entry must follow, never a list of entries: a ship's class exists, a
   mount's gun exists, a scenario places every ship in commission on its date exactly once and none on land, a
   base's owner is set for both start dates.
+
+## Compiling an entry
+
+The shapes are in `src/sim/data/schema.ts`, with what each field means; `src/sim/data/check.ts` has the rules between
+files. `npx vitest run src/sim/data` holds every file to both.
+
+- **One entry per file**, named by its id: lower case, words joined by hyphens, `.json`, two-space indent.
+  - Guns: navy prefix (`ijn`, `usn`, `rn` for Britain and the Dominions, `rnln` for the Netherlands), calibre as its
+    navy gave it, length in calibres, then its mark or type: `ijn-36cm-45-41st-year-type`, `usn-5in-38-mark-12`,
+    `rn-6in-50-mark-xxiii`, `ijn-25mm-60-type-96`.
+  - Torpedoes the same way: `ijn-61cm-type-93`, `usn-21in-mark-15`.
+  - Classes: the class's name, with the navy only where two share one: `kongo`, `new-orleans`, `leander`.
+  - Ships: the ship's name without prefix, with the navy's prefix only where two in the data share a name:
+    `enterprise`, `haruna`, `perth`.
+  - Look in the folder first: a gun or torpedo another class already uses has its file, and is used as it is.
+- **Sources.** Every file lists where its figures came from, each as a citation a reader could follow (author and
+  title, or the site and page). Nothing from any game's data files.
+- **Only what is on record.** A figure that can't be found is not guessed: an optional field is left out, and a
+  required one that had to be estimated is said so in `notes`, with how.
+- **Classes are as they went to war** (`asOf`): a ship rebuilt between the wars is given rebuilt. A class whose
+  ships differed in ways that matter (main battery, speed, armour) is two classes.
+- **A scenario places every ship in commission on its date exactly once:** in a force at sea (`forces`), lying at a
+  base (`ports`), unable to sail (`laidUp`, with the day it was fit again), or outside the chart (`elsewhere`, with
+  when and where it joined, if it did). The chart runs 60°E to 110°W and 60°N to 50°S.
+  - A force's position is where it was at the scenario's instant, GMT. Where the record gives a fix that day,
+    `fix` is "recorded"; where it gives only the port left and the port reached, the position is worked out along
+    the track and `fix` is "estimated", with the working in `notes`.
+  - A ship whose whereabouts aren't on record goes at its last known port, with a note saying so.
+  - A base a scenario needs that isn't in `bases/` gets a file. Its position must be water open to the sea in the
+    land mask (the check says if not); a harbour the mask closes needs its entrance `channel`, then
+    `npm run build:land`.

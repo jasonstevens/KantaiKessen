@@ -1,0 +1,25 @@
+{
+  "name": "2-pounder QF Mark VIII (pom-pom)",
+  "navy": "britain",
+  "calibreMm": 40,
+  "barrelLengthCalibres": 39,
+  "shells": [
+    {
+      "kind": "highExplosive",
+      "weightKg": 0.91,
+      "burstingChargeKg": 0.071,
+      "muzzleVelocityMps": 585
+    }
+  ],
+  "roundsPerMinute": 100,
+  "maxRange": {
+    "yards": 3800,
+    "elevationDegrees": 45
+  },
+  "published": [],
+  "sources": [
+    "NavWeaps (navweaps.com), \"2-pdr (4 cm/39) QF Mark VIII\": 2 lb low-velocity HE shell, muzzle velocity, greatest range of the low-velocity shell, rate of fire (96 to 98 rounds a minute with controlled firing gear).",
+    "J. Campbell, Naval Weapons of World War Two (1985)."
+  ],
+  "notes": "In eight-barrelled (Mark V and VI) and four-barrelled (Mark VII) mountings. Effective range was about 1,200 yards. The high-velocity shell (2,400 fps, 5,000 yards) came in from 1938 for guns altered to take it; the elevation of the greatest range isn't published for this mark and 45 degrees is taken from the Mark II's line."
+}

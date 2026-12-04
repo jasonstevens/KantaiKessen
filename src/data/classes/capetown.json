@@ -1,0 +1,124 @@
+{
+  "name": "C class (Carlisle group)",
+  "navy": "britain",
+  "type": "lightCruiser",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 4290,
+    "fullLoadTons": 5250
+  },
+  "dimensions": {
+    "lengthM": 137.6,
+    "beamM": 13.3,
+    "draughtM": 4.4
+  },
+  "machinery": {
+    "shaftHorsepower": 40000,
+    "shafts": 2,
+    "boilers": 6,
+    "maxSpeedKnots": 29
+  },
+  "fuel": {
+    "tons": 950,
+    "enduranceNmi": 5900,
+    "atKnots": 10
+  },
+  "armour": {
+    "belt": 76,
+    "deck": 25,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 76
+  },
+  "layout": {
+    "boilerRooms": 2,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "rn-6in-45-mark-xii",
+      "barrels": 1,
+      "station": 0.15,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30
+    },
+    {
+      "name": "2",
+      "gun": "rn-6in-45-mark-xii",
+      "barrels": 1,
+      "station": 0.21,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 30
+    },
+    {
+      "name": "3",
+      "gun": "rn-6in-45-mark-xii",
+      "barrels": 1,
+      "station": 0.56,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30
+    },
+    {
+      "name": "4",
+      "gun": "rn-6in-45-mark-xii",
+      "barrels": 1,
+      "station": 0.76,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 30
+    },
+    {
+      "name": "5",
+      "gun": "rn-6in-45-mark-xii",
+      "barrels": 1,
+      "station": 0.86,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "rn-3in-45-20cwt-mark-i",
+      "mounts": 2,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-2pdr-39-mark-ii",
+      "mounts": 2,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "rn-21in-mark-iv",
+      "mounts": 4,
+      "tubes": 2,
+      "placing": "sides",
+      "reloads": 0
+    }
+  ],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 432,
+  "sources": [
+    "Conway's All the World's Fighting Ships 1922-1946 (1980)",
+    "A. Raven and J. Roberts, British Cruisers of World War Two (1980), C, D and E classes.",
+    "H. T. Lenton, British and Empire Warships of the Second World War (1998)",
+    "Wikipedia, \"C-class cruiser\", and the works it cites."
+  ],
+  "notes": "Capetown, of the last five C class, with the second gun raised to fire over the first and a trawler bow. The group is named for Carlisle; the file is named for the one ship of it on the chart, since Carlisle and her converted sisters were anti-aircraft ships by 1941 with a different battery. Stations along the hull are judged from profile drawings. The depth of torpedo protection and the count of machinery rooms are as near as the published plans and descriptions allow and should be read as approximate."
+}

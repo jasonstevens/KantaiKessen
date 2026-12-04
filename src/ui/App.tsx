@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
 import { COMPRESSIONS } from '../worker/protocol.ts'
 import { Chart } from './chart/Chart.tsx'
+import { BasePanel } from './panels/BasePanel.tsx'
 import { TaskForcePanel } from './panels/TaskForcePanel.tsx'
 import { LoadDialog } from './save/LoadDialog.tsx'
 import { SaveDialog } from './save/SaveDialog.tsx'
 import { readSave, writeSave } from './save/saves.ts'
+import { NewWarDialog } from './setup/NewWarDialog.tsx'
 import { TopBar } from './shell/TopBar.tsx'
 import { useSim } from './sim/useSim.ts'
 
@@ -12,8 +14,9 @@ export function App() {
   const sim = useSim()
   const { view, paused, compression, setPaused, setCompression } = sim
   const [selectedId, setSelectedId] = useState<number>()
+  const [selectedBaseId, setSelectedBaseId] = useState<string>()
   const [placing, setPlacing] = useState(false)
-  const [dialog, setDialog] = useState<'save' | 'load'>()
+  const [dialog, setDialog] = useState<'save' | 'load' | 'newWar'>()
   /** The task forces there were when one was placed, so the new one can be selected when it appears. */
   const [placedAmong, setPlacedAmong] = useState<number[]>()
   /** The refusal the player has dismissed, by its count. */
@@ -49,6 +52,7 @@ export function App() {
   if (!view) return <p className="loading">Loading the chart…</p>
 
   const selected = view.taskForces.find(taskForce => taskForce.id === selectedId)
+  const selectedBase = selected ? undefined : view.bases.find(base => base.id === selectedBaseId)
   const refusal = sim.refusal && sim.refusal.count > dismissed ? sim.refusal : undefined
 
   return (
@@ -61,15 +65,22 @@ export function App() {
         onPaused={setPaused}
         onCompression={setCompression}
         onPlacing={setPlacing}
+        onNewWar={() => setDialog('newWar')}
         onSave={() => setDialog('save')}
         onLoad={() => setDialog('load')}
       />
       <main className="main">
         <Chart
           taskForces={view.taskForces}
+          bases={view.bases}
+          side={view.side}
           selectedId={selectedId}
+          selectedBaseId={selectedBase?.id}
           placing={placing}
-          onSelect={setSelectedId}
+          onSelect={(taskForceId, baseId) => {
+            setSelectedId(taskForceId)
+            setSelectedBaseId(baseId)
+          }}
           onPlace={position => {
             sim.send({ type: 'AddTaskForce', side: view.side, name: `Task force ${view.taskForces.length + 1}`, position })
             setPlacedAmong(view.taskForces.map(taskForce => taskForce.id))
@@ -88,6 +99,7 @@ export function App() {
             onClearRoute={() => sim.send({ type: 'ClearRoute', taskForceId: selected.id })}
           />
         )}
+        {selectedBase && <BasePanel key={selectedBase.id} base={selectedBase} side={view.side} />}
         {placing && <p className="banner">Click the chart to place a task force. Escape cancels.</p>}
         {refusal && (
           <p className="banner refusal" role="alert">
@@ -102,6 +114,17 @@ export function App() {
           onSave={async name => {
             const saved = await sim.snapshot()
             await writeSave(name, saved.state, saved.side)
+          }}
+        />
+      )}
+      {dialog === 'newWar' && (
+        <NewWarDialog
+          scenarios={sim.scenarios}
+          onClose={() => setDialog(undefined)}
+          onStart={(scenario, side) => {
+            setSelectedId(undefined)
+            setSelectedBaseId(undefined)
+            sim.newWar(scenario, side)
           }}
         />
       )}

@@ -1,0 +1,84 @@
+{
+  "name": "Kaga",
+  "navy": "japan",
+  "type": "fleetCarrier",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 38200,
+    "fullLoadTons": 42541
+  },
+  "dimensions": {
+    "lengthM": 247.65,
+    "beamM": 32.5,
+    "draughtM": 9.48
+  },
+  "machinery": {
+    "shaftHorsepower": 127400,
+    "shafts": 4,
+    "boilers": 8,
+    "maxSpeedKnots": 28
+  },
+  "fuel": {
+    "tons": 7500,
+    "enduranceNmi": 10000,
+    "atKnots": 16
+  },
+  "armour": {
+    "belt": 152,
+    "deck": 38,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 8,
+    "engineRooms": 4,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 2.0,
+    "centrelineBulkhead": true
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "ijn-20cm-50-3rd-year-type-no-1",
+      "mounts": 10,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": false
+    },
+    {
+      "gun": "ijn-12-7cm-40-type-89",
+      "mounts": 8,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 11,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 72,
+    "catapults": 0,
+    "flightDeck": {
+      "lengthM": 248.55,
+      "widthM": 30.48,
+      "lifts": 3,
+      "hangarDecks": 3
+    }
+  },
+  "crew": 1708,
+  "sources": [
+    "Wikipedia, \"Japanese aircraft carrier Kaga\", and the works it cites.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), Japan.",
+    "H. Jentschura, D. Jung and P. Mickel, Warships of the Imperial Japanese Navy 1869-1945 (1977).",
+    "NavWeaps, \"Japan 20 cm/50 (7.9\") 3rd Year Type No. 1\" (ten guns in casemates after modernisation).",
+    "combinedfleet.com, \"IJN Kaga: Tabular Record of Movement\" (air group for the Hawaii operation)."
+  ],
+  "notes": "As modernised in 1933-35. Standard displacement in long tons from Wikipedia; the full-load figure (42,541 long tons) is the one usually given in reference books and was not found in the article. The ten 20 cm guns were in casemates aft, five a side. Light anti-aircraft guns are the eleven twin 25 mm mounts Wikipedia gives; some references give fifteen twin mounts by December 1941. Six 6.5 mm Type 11 machine guns were also carried and are not listed. The air group is the 72 operational aircraft of 7 December 1941 (18 A6M, 27 D3A, 27 B5N); stowage was 90. Three hangar decks: two main hangars and a small lower one. Flight deck length as usually given after the rebuild (248.55 m). Layout figures are estimates: eight boilers taken as a room each, four engine rooms one to a shaft with a centreline bulkhead as in the battleship design, and the torpedo defence depth (the hull's bulge, whose upper part carried 127 mm armour) is a round 2 m."
+}

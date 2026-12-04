@@ -1,0 +1,26 @@
+{
+  "name": "61 cm Type 90",
+  "navy": "japan",
+  "diameterMm": 610,
+  "warheadKg": 375,
+  "settings": [
+    {
+      "knots": 46,
+      "rangeYards": 7650
+    },
+    {
+      "knots": 42,
+      "rangeYards": 10900
+    },
+    {
+      "knots": 35,
+      "rangeYards": 16400
+    }
+  ],
+  "wake": "visible",
+  "sources": [
+    "NavWeaps (navweaps.com), Tony DiGiulian, \"Torpedoes of Japan: Pre-World War II\" (WTJAP_PreWWII.php), 61 cm Type 90: in service 1933, 2,605 kg, 375 kg Type 97 charge, 7,000 m at 46 knots, 10,000 m at 42 knots, 15,000 m at 35 knots, kerosene-air wet-heater.",
+    "John Campbell, Naval Weapons of World War Two (1985), as cited by NavWeaps."
+  ],
+  "notes": "The last air-driven 61 cm torpedo, which the Nagara-class light cruisers other than Abukuma still carried in December 1941. A wet-heater torpedo burning kerosene in air, so it left the usual wake of bubbles. No faults are on record in the sources used."
+}

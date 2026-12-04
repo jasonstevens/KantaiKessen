@@ -1,0 +1,25 @@
+{
+  "name": "4-inch QF Mark V",
+  "navy": "britain",
+  "calibreMm": 101.6,
+  "barrelLengthCalibres": 45,
+  "shells": [
+    {
+      "kind": "highExplosive",
+      "weightKg": 14.06,
+      "burstingChargeKg": 0.82,
+      "muzzleVelocityMps": 728
+    }
+  ],
+  "roundsPerMinute": 10,
+  "maxRange": {
+    "yards": 16430,
+    "elevationDegrees": 44
+  },
+  "published": [],
+  "sources": [
+    "NavWeaps (navweaps.com), \"4\\\"/45 (10.2 cm) QF Mark V\": 31 lb HE shell, fixed-ammunition muzzle velocity 2,387 fps, rate of fire (10 to 15 rounds a minute).",
+    "J. Campbell, Naval Weapons of World War Two (1985), 4in QF Mark V: range 16,430 yards at 44 degrees with the 31 lb shell."
+  ],
+  "notes": "The single high-angle mountings (HA Mark III and IV) elevated to 80 degrees. The greatest range is Campbell's figure for the 31 lb shell; NavWeaps' range table could not be read for this file."
+}

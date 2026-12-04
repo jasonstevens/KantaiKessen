@@ -1,0 +1,121 @@
+{
+  "name": "Pensacola",
+  "navy": "unitedStates",
+  "type": "heavyCruiser",
+  "asOf": "1941-12-07",
+  "displacement": {
+    "standardTons": 9097,
+    "fullLoadTons": 11512
+  },
+  "dimensions": {
+    "lengthM": 178.5,
+    "beamM": 19.9,
+    "draughtM": 5.94
+  },
+  "machinery": {
+    "shaftHorsepower": 107000,
+    "shafts": 4,
+    "boilers": 8,
+    "maxSpeedKnots": 32.5
+  },
+  "fuel": {
+    "tons": 2116,
+    "enduranceNmi": 10000,
+    "atKnots": 15
+  },
+  "armour": {
+    "belt": 102,
+    "deck": 45,
+    "turretFace": 64,
+    "barbette": 19,
+    "conningTower": 32
+  },
+  "layout": {
+    "boilerRooms": 4,
+    "engineRooms": 2,
+    "unitMachinery": true,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "usn-8in-55-mark-9",
+      "barrels": 2,
+      "station": 0.16,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 41,
+      "roundsPerGun": 150
+    },
+    {
+      "name": "2",
+      "gun": "usn-8in-55-mark-9",
+      "barrels": 3,
+      "station": 0.23,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 41,
+      "roundsPerGun": 150
+    },
+    {
+      "name": "3",
+      "gun": "usn-8in-55-mark-9",
+      "barrels": 3,
+      "station": 0.77,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 41,
+      "roundsPerGun": 150
+    },
+    {
+      "name": "4",
+      "gun": "usn-8in-55-mark-9",
+      "barrels": 2,
+      "station": 0.84,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 41,
+      "roundsPerGun": 150
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "usn-5in-25-mark-10",
+      "mounts": 8,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-1-1in-75-mark-1",
+      "mounts": 2,
+      "barrels": 4,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-0-50in-browning-m2",
+      "mounts": 8,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 4,
+    "catapults": 2
+  },
+  "crew": 1200,
+  "sources": [
+    "Navypedia (navypedia.org), \"PENSACOLA heavy cruisers (1929-1930)\" (read from the Internet Archive copy), after Conway's All the World's Fighting Ships 1922-1946: 9,097 tons standard and 11,512 full load; 178.5 m overall, 19.9 m beam, 5.94 m at full load; four shafts, eight White-Forster boilers, 107,000 shp, 32.5 knots; oil 1,411 tons normal and 2,116 at most; 10,000 nmi at 15 knots; belt 102-64 mm, deck 45-25 mm, turret faces 64 mm, barbettes 19 mm, conning tower 32 mm; complement 631 as built; torpedo tubes landed in the mid 1930s, four more 5 in/25 in early 1941, two quadruple 1.1 in mounts in November 1941 and two more in 1942.",
+    "Wikipedia, \"Pensacola-class cruiser\": ten 8 in/55 in two twin and two triple turrets, the triples superfiring; eight 0.50 in machine guns from 1934; torpedo tubes removed by 1936; two catapults and four floatplanes; complement 1,200.",
+    "Wikipedia, \"USS Pensacola (CA-24)\" and \"USS Salt Lake City (CA-25)\": 10,000 nmi at 15 knots; eight 5 in/25 by 1942.",
+    "Norman Friedman, U.S. Cruisers: An Illustrated Design History (1984), as cited by the Wikipedia articles used.",
+    "Conway's All the World's Fighting Ships 1922-1946 (1980), United States section, by way of Navypedia.",
+    "NavWeaps (navweaps.com), \"USA 8\"/55 (20.3 cm) Marks 9, 10, 11, 13 and 14\" (WNUS_8-55_mk9.php): mounts and turrets elevating to 41 degrees, magazines for 150 rounds a gun, and which ships carried the Mark 9.",
+    "US Navy Bureau of Ships war damage reports on Pensacola (Tassafaronga) and Chicago (Rennell Island), as summarised at history.navy.mil and ibiblio.org/hyperwar: forward and after engine rooms and numbered firerooms."
+  ],
+  "notes": "Pensacola and Salt Lake City in December 1941. Fuel is the greatest oil stowage. Crew is the wartime figure Wikipedia gives for the class; 631 as built. Light anti-aircraft guns: Navypedia has two quadruple 1.1 in mounts fitted in November 1941 (two more followed in 1942) and says the eight 0.50 in were landed early in 1941, while Wikipedia has four quadruple mounts by early 1941 and the machine guns still aboard; two quadruple mounts and the eight machine guns are given. No armoured turret faces beyond 64 mm gunhouse plating. Torpedo defence: no anti-torpedo bulkhead system or bulge, so 0. ESTIMATED layout: four firerooms and two engine rooms on the unit system (firerooms 1-2, forward engine room, firerooms 3-4, after engine room) are taken from Navypedia's remark that the New Orleans class gave up the \"en echelon\" arrangement of its predecessors and from the war damage reports, not from a plan; no centreline bulkhead is recorded in the sources read. Turret stations are judged from profile drawings, not measured from plans."
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Hyuga",
+  "class": "ise",
+  "navy": "japan",
+  "commissioned": "1918-04-30",
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-07-24",
+    "how": "Sunk in shallow water near Kure by carrier aircraft"
+  },
+  "sources": [
+    "combinedfleet.com, B. Hackett, S. Kingsepp and L. Ahlberg, \"IJN Hyuga: Tabular Record of Movement\".",
+    "Wikipedia, \"Japanese battleship Hyūga\", and the works it cites."
+  ],
+  "notes": "Bombed on 24 July 1945 and settled on the bottom over the following days. Turret No. 5 was destroyed by a breech explosion on 5 May 1942 and removed; she had ten 36 cm guns at Midway and after."
+}

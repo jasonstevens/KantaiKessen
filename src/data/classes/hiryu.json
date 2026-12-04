@@ -1,0 +1,83 @@
+{
+  "name": "Hiryu",
+  "navy": "japan",
+  "type": "fleetCarrier",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 17300,
+    "fullLoadTons": 21900
+  },
+  "dimensions": {
+    "lengthM": 227.4,
+    "beamM": 22.3,
+    "draughtM": 7.8
+  },
+  "machinery": {
+    "shaftHorsepower": 153000,
+    "shafts": 4,
+    "boilers": 8,
+    "maxSpeedKnots": 34
+  },
+  "fuel": {
+    "tons": 4400,
+    "enduranceNmi": 10330,
+    "atKnots": 18
+  },
+  "armour": {
+    "belt": 150,
+    "deck": 55,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 8,
+    "engineRooms": 4,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": true
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "ijn-12-7cm-40-type-89",
+      "mounts": 6,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 7,
+      "barrels": 3,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 5,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 64,
+    "catapults": 0,
+    "flightDeck": {
+      "lengthM": 216.9,
+      "widthM": 26.8,
+      "lifts": 3,
+      "hangarDecks": 2
+    }
+  },
+  "crew": 1100,
+  "sources": [
+    "Wikipedia, \"Japanese aircraft carrier Hiryū\", and the works it cites.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), Japan.",
+    "H. Jentschura, D. Jung and P. Mickel, Warships of the Imperial Japanese Navy 1869-1945 (1977).",
+    "combinedfleet.com, A. Tully, \"IJN Hiryu: Tabular Record of Movement\"."
+  ],
+  "notes": "A class of her own: designed as Soryu's sister and enlarged, with more beam, a heavier belt and more fuel. Displacement in long tons: standard from Wikipedia, full load Conway's (Wikipedia gives 20,250 normal). The belt is the 150 mm over the magazines (90 mm over machinery and petrol tanks); the deck is the 55 mm over the magazines (25 mm over machinery). Two of the triple 25 mm mounts were under the fore end of the flight deck, the rest along the sides. The air group is Wikipedia's 64 for 7 December 1941, with 9 spares. Cruiser-type machinery: eight boilers a room each and four engine rooms, with a centreline bulkhead. No torpedo defence system beyond the hull's own subdivision and an inner splinter bulkhead, so the depth is given as 0."
+}

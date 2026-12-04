@@ -1,0 +1,143 @@
+{
+  "name": "Sendai class with Type 93 torpedoes (Jintsu and Naka)",
+  "navy": "japan",
+  "type": "lightCruiser",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 5195,
+    "fullLoadTons": 7100
+  },
+  "dimensions": {
+    "lengthM": 162.15,
+    "beamM": 14.17,
+    "draughtM": 4.8
+  },
+  "machinery": {
+    "shaftHorsepower": 90000,
+    "shafts": 4,
+    "boilers": 12,
+    "maxSpeedKnots": 35.25
+  },
+  "fuel": {
+    "tons": 1010,
+    "enduranceNmi": 5000,
+    "atKnots": 14
+  },
+  "armour": {
+    "belt": 64,
+    "deck": 29,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 4,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "ijn-14cm-50-3rd-year-type",
+      "barrels": 1,
+      "station": 0.1,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30
+    },
+    {
+      "name": "2",
+      "gun": "ijn-14cm-50-3rd-year-type",
+      "barrels": 1,
+      "station": 0.16,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30
+    },
+    {
+      "name": "3",
+      "gun": "ijn-14cm-50-3rd-year-type",
+      "barrels": 1,
+      "station": 0.24,
+      "side": "starboard",
+      "superfiring": false,
+      "maxElevationDegrees": 30
+    },
+    {
+      "name": "4",
+      "gun": "ijn-14cm-50-3rd-year-type",
+      "barrels": 1,
+      "station": 0.24,
+      "side": "port",
+      "superfiring": false,
+      "maxElevationDegrees": 30
+    },
+    {
+      "name": "5",
+      "gun": "ijn-14cm-50-3rd-year-type",
+      "barrels": 1,
+      "station": 0.68,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30
+    },
+    {
+      "name": "6",
+      "gun": "ijn-14cm-50-3rd-year-type",
+      "barrels": 1,
+      "station": 0.8,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 30
+    },
+    {
+      "name": "7",
+      "gun": "ijn-14cm-50-3rd-year-type",
+      "barrels": 1,
+      "station": 0.9,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 2,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-13mm-76-type-93",
+      "mounts": 1,
+      "barrels": 4,
+      "placing": "centreline",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "ijn-61cm-type-93",
+      "mounts": 2,
+      "tubes": 4,
+      "placing": "sides",
+      "reloads": 8
+    }
+  ],
+  "aircraft": {
+    "carried": 1,
+    "catapults": 1
+  },
+  "crew": 446,
+  "sources": [
+    "Wikipedia (Japanese), \"川内型軽巡洋艦\" and \"那珂 (軽巡洋艦)\", and the works they cite: 5,195 tons standard, 532 ft (162.15 m), beam 14.17 m, draught 4.80 m, 90,000 shp, 35.25 knots, 1,010 tons of oil and 570 of coal, 5,000 miles at 14 knots, belt 63.5 mm, crew 446, twelve boilers (four mixed-firing); Jintsu and Naka refitted in 1940-41 with two quadruple Type 92 mounts aft for the Type 93 and their forward tubes removed, Sendai going to war with her four twin mounts; Naka in December 1941 with seven 14 cm guns, two quadruple torpedo mounts and 16 Type 93 torpedoes, two twin 25 mm, a quadruple 13 mm, two 7.7 mm, a catapult and a floatplane.",
+    "Wikipedia, \"Japanese cruiser Jintsū\" and \"Japanese cruiser Naka\", and the works they cite: Jintsu's quadruple mounts fitted March-May 1941.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), Japan.",
+    "NavWeaps, \"Japan 14 cm/50 (5.5\") 3rd Year Type\": the mounts by class and their elevation.",
+    "E. Lacroix and L. Wells, Japanese Cruisers of the Pacific War (1997), as cited by those articles and by NavWeaps."
+  ],
+  "notes": "Jintsu and Naka, the Sendai-class ships refitted in 1940-41 as destroyer squadron flagships with two quadruple Type 92 mounts (one a side, aft) for the Type 93 torpedo and eight reloads, their forward tubes removed. The id is not a class name the navy used. The armament is Naka's of December 1941. The full-load figure is Conway's as recalled and was not checked against the book (Wikipedia's 5,595 tons is nearer the normal displacement). Fuel is the oil alone; 570 tons of coal were also carried for four mixed-firing boilers. Two 7.7 mm Lewis guns are left out, no data for them being in the sources used. The deck figure is the Kuma and Nagara classes'. Seven single shielded mounts: 1 and 2 on the forecastle, 3 and 4 abreast the bridge (3 taken as starboard and 4 as port, by the navy's rule of odd numbers to starboard), 5 abaft the funnels, 6 on the after shelter deck firing over 7 on the quarterdeck. Turret stations are judged from profile drawings, not measured from plans. The guns have open-backed shields, so turret face and barbette are 0; the conning tower figure is 0 because none is in the sources used. Boiler and engine rooms are taken as the Kuma class's (four and two), the machinery being the same design; no centreline bulkhead is recorded. The torpedo defence depth is 0: the class had no bulge or torpedo bulkhead."
+}

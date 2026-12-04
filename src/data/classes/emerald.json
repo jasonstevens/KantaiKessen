@@ -1,0 +1,142 @@
+{
+  "name": "Emerald (E) class",
+  "navy": "britain",
+  "type": "lightCruiser",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 7580,
+    "fullLoadTons": 9435
+  },
+  "dimensions": {
+    "lengthM": 173.7,
+    "beamM": 16.6,
+    "draughtM": 5.6
+  },
+  "machinery": {
+    "shaftHorsepower": 80000,
+    "shafts": 4,
+    "boilers": 8,
+    "maxSpeedKnots": 33
+  },
+  "fuel": {
+    "tons": 1746,
+    "enduranceNmi": 8000,
+    "atKnots": 15
+  },
+  "armour": {
+    "belt": 76,
+    "deck": 25,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 4,
+    "engineRooms": 2,
+    "unitMachinery": true,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "rn-6in-45-mark-xii",
+      "barrels": 1,
+      "station": 0.13,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30
+    },
+    {
+      "name": "2",
+      "gun": "rn-6in-45-mark-xii",
+      "barrels": 1,
+      "station": 0.19,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 30
+    },
+    {
+      "name": "3",
+      "gun": "rn-6in-45-mark-xii",
+      "barrels": 1,
+      "station": 0.36,
+      "side": "port",
+      "superfiring": false,
+      "maxElevationDegrees": 30
+    },
+    {
+      "name": "4",
+      "gun": "rn-6in-45-mark-xii",
+      "barrels": 1,
+      "station": 0.36,
+      "side": "starboard",
+      "superfiring": false,
+      "maxElevationDegrees": 30
+    },
+    {
+      "name": "5",
+      "gun": "rn-6in-45-mark-xii",
+      "barrels": 1,
+      "station": 0.62,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30
+    },
+    {
+      "name": "6",
+      "gun": "rn-6in-45-mark-xii",
+      "barrels": 1,
+      "station": 0.78,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 30
+    },
+    {
+      "name": "7",
+      "gun": "rn-6in-45-mark-xii",
+      "barrels": 1,
+      "station": 0.86,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "rn-4in-45-mark-v",
+      "mounts": 3,
+      "barrels": 1,
+      "placing": "centreline",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-2pdr-39-mark-ii",
+      "mounts": 2,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "rn-21in-mark-iv",
+      "mounts": 4,
+      "tubes": 4,
+      "placing": "sides",
+      "reloads": 0
+    }
+  ],
+  "aircraft": {
+    "carried": 1,
+    "catapults": 1
+  },
+  "crew": 572,
+  "sources": [
+    "Conway's All the World's Fighting Ships 1922-1946 (1980)",
+    "A. Raven and J. Roberts, British Cruisers of World War Two (1980), C, D and E classes.",
+    "H. T. Lenton, British and Empire Warships of the Second World War (1998)",
+    "Wikipedia, \"Emerald-class cruiser\", and the works it cites."
+  ],
+  "notes": "Emerald: seven single 6-inch guns. Her machinery was in separated units (boiler rooms and engine rooms alternating), the first British cruiser so arranged. Stations along the hull are judged from profile drawings. The depth of torpedo protection and the count of machinery rooms are as near as the published plans and descriptions allow and should be read as approximate."
+}

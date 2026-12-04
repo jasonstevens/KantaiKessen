@@ -1,0 +1,15 @@
+{
+  "name": "Abukuma",
+  "class": "abukuma",
+  "navy": "japan",
+  "commissioned": "1925-05-26",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-10-26",
+    "how": "Torpedoed by a PT boat in Surigao Strait, then bombed by Army aircraft off Negros"
+  },
+  "sources": [
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Abukuma: Tabular Record of Movement\" (abukuma_t.htm).",
+    "Wikipedia, \"Japanese cruiser Abukuma\", and the works it cites."
+  ]
+}

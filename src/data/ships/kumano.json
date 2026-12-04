@@ -1,0 +1,15 @@
+{
+  "name": "Kumano",
+  "class": "mogami",
+  "navy": "japan",
+  "commissioned": "1937-10-31",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-11-25",
+    "how": "Carrier aircraft at Santa Cruz, Luzon"
+  },
+  "sources": [
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Kumano: Tabular Record of Movement\" (kumano_t.htm).",
+    "Wikipedia, \"Japanese cruiser Kumano\", and the works it cites."
+  ]
+}

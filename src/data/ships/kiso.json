@@ -1,0 +1,15 @@
+{
+  "name": "Kiso",
+  "class": "kuma",
+  "navy": "japan",
+  "commissioned": "1921-05-04",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-11-13",
+    "how": "Carrier aircraft in Manila Bay"
+  },
+  "sources": [
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Kiso: Tabular Record of Movement\" (kiso_t.htm).",
+    "Wikipedia, \"Japanese cruiser Kiso\", and the works it cites."
+  ]
+}

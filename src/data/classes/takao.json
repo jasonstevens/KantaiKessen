@@ -1,0 +1,137 @@
+{
+  "name": "Takao",
+  "navy": "japan",
+  "type": "heavyCruiser",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 13400,
+    "fullLoadTons": 15875
+  },
+  "dimensions": {
+    "lengthM": 203.76,
+    "beamM": 20.4,
+    "draughtM": 6.32
+  },
+  "machinery": {
+    "shaftHorsepower": 130000,
+    "shafts": 4,
+    "boilers": 12,
+    "maxSpeedKnots": 34.2
+  },
+  "fuel": {
+    "tons": 2318,
+    "enduranceNmi": 5050,
+    "atKnots": 18
+  },
+  "armour": {
+    "belt": 127,
+    "deck": 46,
+    "turretFace": 25,
+    "barbette": 38,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 9,
+    "engineRooms": 4,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 2.5,
+    "centrelineBulkhead": true
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "ijn-20cm-50-3rd-year-type-no-2",
+      "barrels": 2,
+      "station": 0.12,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 70,
+      "roundsPerGun": 120
+    },
+    {
+      "name": "2",
+      "gun": "ijn-20cm-50-3rd-year-type-no-2",
+      "barrels": 2,
+      "station": 0.18,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 70,
+      "roundsPerGun": 120
+    },
+    {
+      "name": "3",
+      "gun": "ijn-20cm-50-3rd-year-type-no-2",
+      "barrels": 2,
+      "station": 0.24,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 70,
+      "roundsPerGun": 120
+    },
+    {
+      "name": "4",
+      "gun": "ijn-20cm-50-3rd-year-type-no-2",
+      "barrels": 2,
+      "station": 0.79,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 70,
+      "roundsPerGun": 120
+    },
+    {
+      "name": "5",
+      "gun": "ijn-20cm-50-3rd-year-type-no-2",
+      "barrels": 2,
+      "station": 0.86,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 70,
+      "roundsPerGun": 120
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "ijn-12cm-45-10th-year-type",
+      "mounts": 4,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 4,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-13mm-76-type-93",
+      "mounts": 2,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "ijn-61cm-type-93",
+      "mounts": 4,
+      "tubes": 4,
+      "placing": "sides",
+      "reloads": 8
+    }
+  ],
+  "aircraft": {
+    "carried": 3,
+    "catapults": 2
+  },
+  "crew": 900,
+  "sources": [
+    "Wikipedia (Japanese), \"高雄型重巡洋艦\", and the works it cites: the figures after the 1938-39 modernisation of Takao and Atago (13,400 tons standard, beam 20.4 m, draught 6.32 m, 34.2 knots, 2,318 tons of oil, 5,050 miles at 18 knots, crew 900, armour, four quadruple mounts with 24 Type 93 torpedoes).",
+    "Wikipedia, \"Takao-class cruiser\" and \"Japanese cruiser Takao (1930)\", and the works they cite.",
+    "combinedfleet.com, B. Hackett and S. Kingsepp, Tabular Records of Movement of Takao and Atago (the refits and the armament fitted at each). Atago's single 12 cm guns were replaced by twin 12.7 cm mounts only in the refit of April-May 1942.",
+    "J. Skulski, Anatomy of the Ship: The Heavy Cruiser Takao (1994), and E. Lacroix and L. Wells, Japanese Cruisers of the Pacific War (1997), as cited by those articles and by NavWeaps.",
+    "NavWeaps, \"Japan 20 cm/50 (8\") 3rd Year Type No. 2\": the mounts by class, their elevation, and 120 to 126 rounds a gun."
+  ],
+  "notes": "Takao and Atago only, as modernised in 1938-39: bulges, a smaller bridge, four quadruple torpedo mounts with eight reloads. Their sisters Maya and Chokai were never modernised and are the class \"maya\". In December 1941 both still carried the four single 12 cm high-angle guns; the twin 12.7 cm mounts usually listed for the rebuilt ships came in the spring of 1942. The light anti-aircraft fit is taken as four twin 25 mm and two twin 13 mm mounts; the Japanese article lists four twin 13 mm after the refit and the sources do not agree. The full-load figure (15,875 tons) is Lacroix and Wells's as widely quoted and was not checked against the book. Shaft horsepower is the designed figure. The Model E turrets were built to elevate 70 degrees, though NavWeaps says 55 was the practical limit. Barbettes 38 mm above the deck. No armoured conning tower. Turret 3 stands on the forecastle deck abaft turret 2, which fires over it and turret 1. Turret stations are judged from profile drawings, not measured from plans. Layout figures the schema requires that are not in the sources used are flagged here: the count of boiler rooms and engine rooms is as recalled from Lacroix and Wells's machinery descriptions and was not checked against the book; the torpedo defence depth is an estimate (the depth of bulge and void outboard of the curved torpedo bulkhead, taken as about 2.5 m), not a recorded figure."
+}

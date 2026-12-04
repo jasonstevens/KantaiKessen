@@ -1,0 +1,16 @@
+{
+  "name": "Unyo",
+  "class": "taiyo",
+  "navy": "japan",
+  "commissioned": "1942-05-31",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-09-17",
+    "how": "Torpedoed by USS Barb in the South China Sea"
+  },
+  "sources": [
+    "combinedfleet.com, A. Tully and others, \"IJN Unyo: Tabular Record of Movement\".",
+    "Wikipedia, \"Japanese aircraft carrier Un'yō\", and the works it cites."
+  ],
+  "notes": "Served as Yawata Maru, the liner's name, until renamed Unyo on 31 July 1942. Unlike Taiyo she had four twin 12.7 cm/40 Type 89 mounts in place of six single 12 cm guns."
+}

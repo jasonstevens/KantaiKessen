@@ -1,0 +1,15 @@
+{
+  "name": "Sendai",
+  "class": "sendai",
+  "navy": "japan",
+  "commissioned": "1924-04-29",
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-11-02",
+    "how": "Cruiser gunfire at Empress Augusta Bay"
+  },
+  "sources": [
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Sendai: Tabular Record of Movement\" (sendai_t.htm).",
+    "Wikipedia, \"Japanese cruiser Sendai\", and the works it cites."
+  ]
+}

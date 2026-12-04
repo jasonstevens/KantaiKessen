@@ -1,0 +1,15 @@
+{
+  "name": "Isuzu",
+  "class": "nagara",
+  "navy": "japan",
+  "commissioned": "1923-08-15",
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-04-07",
+    "how": "Torpedoed by USS Gabilan and USS Charr off Bima"
+  },
+  "sources": [
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Isuzu: Tabular Record of Movement\" (isuzu_t.htm).",
+    "Wikipedia, \"Japanese cruiser Isuzu\", and the works it cites."
+  ]
+}

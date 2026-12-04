@@ -1,0 +1,77 @@
+{
+  "name": "Taiyo",
+  "navy": "japan",
+  "type": "escortCarrier",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 17830,
+    "fullLoadTons": 20000
+  },
+  "dimensions": {
+    "lengthM": 180.2,
+    "beamM": 22.5,
+    "draughtM": 7.7
+  },
+  "machinery": {
+    "shaftHorsepower": 25200,
+    "shafts": 2,
+    "boilers": 4,
+    "maxSpeedKnots": 21
+  },
+  "fuel": {
+    "tons": 2250,
+    "enduranceNmi": 6500,
+    "atKnots": 18
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 2,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "ijn-12cm-45-10th-year-type",
+      "mounts": 6,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 4,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 27,
+    "catapults": 0,
+    "flightDeck": {
+      "lengthM": 172,
+      "widthM": 23.5,
+      "lifts": 2,
+      "hangarDecks": 1
+    }
+  },
+  "crew": 747,
+  "sources": [
+    "Wikipedia, \"Taiyō-class escort carrier\", and the works it cites.",
+    "Wikipedia, \"Japanese aircraft carrier Taiyō\", and the works it cites.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), Japan.",
+    "H. Jentschura, D. Jung and P. Mickel, Warships of the Imperial Japanese Navy 1869-1945 (1977).",
+    "combinedfleet.com, A. Tully, \"IJN Taiyo: Tabular Record of Movement\" and \"IJN Unyo: Tabular Record of Movement\"."
+  ],
+  "notes": "The Nitta Maru class liners as converted; figures are Taiyo's (Kasuga Maru, the name she bore until 31 August 1942). Displacement in long tons: the second figure is the normal load, the only loaded figure Wikipedia gives, standing in for full load. Dimensions converted from Wikipedia's feet (591 ft 4 in, 73 ft 10 in, 25 ft 5 in). Armament is Taiyo's: six single 12 cm guns. Unyo (Yawata Maru) and Chuyo were completed with four twin 12.7 cm/40 Type 89 mounts instead and a crew of 850; they are not made a class of their own, the difference being in the anti-aircraft guns alone. Other sources give 8,500 nmi at 18 knots. Twenty-seven aircraft is 23 with 4 spares; she was used as an aircraft ferry. Flight deck as usually given (172 m by 23.5 m), one hangar, two lifts, no catapult, no armour. Layout figures are estimates for a liner's plant: four boilers taken as two rooms, two engine rooms, no centreline bulkhead and no torpedo protection."
+}

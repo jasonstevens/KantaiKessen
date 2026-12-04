@@ -1,0 +1,65 @@
+{
+  "name": "15.5 cm/60 3rd Year Type",
+  "navy": "japan",
+  "calibreMm": 155,
+  "barrelLengthCalibres": 60,
+  "shells": [
+    {
+      "kind": "armourPiercing",
+      "weightKg": 55.87,
+      "burstingChargeKg": 1.15,
+      "muzzleVelocityMps": 920
+    },
+    {
+      "kind": "highExplosive",
+      "weightKg": 55.87,
+      "burstingChargeKg": 3.1,
+      "muzzleVelocityMps": 920
+    }
+  ],
+  "roundsPerMinute": 5,
+  "maxRange": {
+    "yards": 29965,
+    "elevationDegrees": 45
+  },
+  "published": [
+    {
+      "rangeYards": 5468,
+      "elevationDegrees": 2.3,
+      "angleOfFallDegrees": 3.0,
+      "strikingVelocityMps": 663
+    },
+    {
+      "rangeYards": 10936,
+      "elevationDegrees": 5.4,
+      "angleOfFallDegrees": 7.7,
+      "strikingVelocityMps": 465
+    },
+    {
+      "rangeYards": 16404,
+      "elevationDegrees": 11.2,
+      "angleOfFallDegrees": 16.5,
+      "strikingVelocityMps": 340,
+      "sidePenetrationMm": 108
+    },
+    {
+      "rangeYards": 21872,
+      "elevationDegrees": 20,
+      "angleOfFallDegrees": 33.0,
+      "strikingVelocityMps": 320,
+      "sidePenetrationMm": 100
+    },
+    {
+      "rangeYards": 27340,
+      "elevationDegrees": 35,
+      "angleOfFallDegrees": 56.0,
+      "strikingVelocityMps": 350
+    }
+  ],
+  "sources": [
+    "NavWeaps (navweaps.com), Tony DiGiulian, \"Japan 15.5 cm/60 (6.1\") 3rd Year Type\" (WNJAP_61-60_3ns.php): Type 91 AP and Common Type 0 HE 55.87 kg with 1.15 and 3.1 kg bursters at 920-925 m/s, 5 to 6 rounds a minute, the AP range table, side penetration at 15,000 m and 20,000 m, 27,400 m at 45 degrees.",
+    "E. Lacroix and L. Wells, Japanese Cruisers of the Pacific War (1997), as cited by NavWeaps.",
+    "John Campbell, Naval Weapons of World War Two (1985), as cited by NavWeaps."
+  ],
+  "notes": "The triple-mounted gun taken from the Mogami class when they were rearmed, and carried by the Yamato class as secondary battery. Rate of fire is the lower of NavWeaps's 5 to 6 rounds a minute. The penetration table on NavWeaps gives a striking velocity at 15,000 m that disagrees with its own range table; the range table's is kept."
+}

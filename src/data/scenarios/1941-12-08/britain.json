@@ -1,0 +1,236 @@
+{
+  "forces": [
+    {
+      "name": "Exeter and transport Karoa",
+      "side": "allies",
+      "position": {
+        "lat": 16,
+        "lon": 92.8
+      },
+      "speedKnots": 13,
+      "boundFor": "singapore",
+      "ships": [
+        "exeter"
+      ],
+      "fix": "estimated",
+      "notes": "Escorting the transport Karoa from Calcutta to Rangoon; ordered that day to make for Singapore at speed, where she arrived on 10 December. uboat.net maps her noon positions as 18-43N 89-48E on 7 December and 15-13N 93-44E on 8 December; the instant is about 0530 local on the 8th, three quarters of the way between them, and the speed is the run between the two noons."
+    },
+    {
+      "name": "Danae and transport Ellenga",
+      "side": "allies",
+      "position": {
+        "lat": 6.3,
+        "lon": 95.4
+      },
+      "speedKnots": 12,
+      "boundFor": "trincomalee",
+      "ships": [
+        "danae"
+      ],
+      "fix": "estimated",
+      "notes": "Danae met the transport Ellenga at 0830 (zone -7.5) on 7 December in 05-02N 99-53E, off Penang, and took her west across the Bay of Bengal, parting at 0700 on the 11th in 10-26N 80-52E off Ceylon (uboat.net). The position is by dead reckoning along that track round the north of Sumatra at the 12 knots it works out to."
+    },
+    {
+      "name": "Dragon, to meet troopship Erinpura",
+      "side": "allies",
+      "position": {
+        "lat": 10,
+        "lon": 92.83
+      },
+      "speedKnots": 12,
+      "boundFor": "singapore",
+      "ships": [
+        "dragon"
+      ],
+      "fix": "estimated",
+      "notes": "Dragon left Penang on 6 December to meet the troopship Erinpura in 10-00N 92-50E, in the Ten Degree Channel, and bring her to Singapore, where they arrived on 12 December (uboat.net). The hour of meeting isn't recorded: she is placed at the rendezvous, with an assumed speed."
+    },
+    {
+      "name": "Glasgow, Laccadive Islands patrol",
+      "side": "allies",
+      "position": {
+        "lat": 11.3,
+        "lon": 73.6
+      },
+      "speedKnots": 13,
+      "boundFor": "bombay",
+      "ships": [
+        "glasgow"
+      ],
+      "fix": "estimated",
+      "notes": "Glasgow left Colombo at 1730 on 6 December to search the Laccadives and go on to Bombay; shortly after midnight on 8/9 December she was in 15-20N 72-29E, where she sank the Indian patrol vessel Prabhavati in error (uboat.net). The position is by dead reckoning between the two, about 19 hours short of the second; her patrol track among the islands isn't recorded."
+    },
+    {
+      "name": "Revenge, detached from convoy BA 10",
+      "side": "allies",
+      "position": {
+        "lat": 15,
+        "lon": 61
+      },
+      "speedKnots": 15,
+      "boundFor": "colombo",
+      "ships": [
+        "revenge"
+      ],
+      "fix": "estimated",
+      "notes": "Revenge took the transport Nevasa (convoy BA 10) out of Bombay for Aden on 4 December, left her early in the afternoon of the 7th and made for Colombo, arriving on 11 December (uboat.net). Where she turned back isn't recorded: the position is worked back from her arrival at about 15 knots and could be out by a degree or two of longitude; she may still have been just west of 60 E."
+    }
+  ],
+  "ports": [
+    {
+      "base": "colombo",
+      "ships": [
+        "hms-enterprise"
+      ],
+      "notes": "Refitting at Colombo through November; her refit ended in the first days of December and she was at sea escorting by the 12th. Colombo is her last recorded port: her state on the day isn't given."
+    },
+    {
+      "base": "singapore",
+      "ships": [
+        "prince-of-wales",
+        "repulse",
+        "durban"
+      ],
+      "notes": "Force Z (Prince of Wales, Repulse and four destroyers) lay at the naval base and sailed at 1735 local on 8 December, ten hours after the instant. Durban was at Singapore as a China Station cruiser."
+    }
+  ],
+  "laidUp": [
+    {
+      "ship": "mauritius",
+      "base": "singapore",
+      "until": "1941-12-15",
+      "why": "Refitting in the naval base dockyard with her machinery opened up; the refit was cut short and she sailed for home on 15 December."
+    },
+    {
+      "ship": "warspite",
+      "base": "puget-sound",
+      "until": "1942-01-07",
+      "why": "Repairing the bomb damage of Crete at Puget Sound Navy Yard, Bremerton, since August 1941. Recommissioned on 28 December and sailed on 7 January 1942 for Vancouver, Sydney and the Eastern Fleet."
+    },
+    {
+      "ship": "orion",
+      "base": "san-francisco",
+      "until": "1942-02-15",
+      "why": "Repairing the bomb damage of Crete at Mare Island Navy Yard since September 1941. The work ended in mid February 1942 and she left for home by Panama; the day is the middle of the month, the exact one not being recorded."
+    },
+    {
+      "ship": "capetown",
+      "base": "bombay",
+      "until": "1942-07-14",
+      "why": "Torpedoed by an Italian motor torpedo boat off Massawa in April 1941 and under repair at Bombay for a year; she sailed on 14 July 1942."
+    }
+  ],
+  "elsewhere": [
+    {
+      "ship": "hermes",
+      "where": "Simonstown, South Africa, refitting; she joined the Eastern Fleet at Colombo in February 1942.",
+      "arrives": {
+        "date": "1942-02-14",
+        "base": "colombo"
+      }
+    },
+    {
+      "ship": "indomitable",
+      "where": "Kingston, Jamaica, working up after grounding there in November; she came out by the Cape and ferried aircraft to Java before joining the Eastern Fleet.",
+      "arrives": {
+        "date": "1942-02-02",
+        "base": "trincomalee"
+      }
+    },
+    {
+      "ship": "formidable",
+      "where": "On passage from Norfolk, Virginia, to the Clyde after repairs in the United States.",
+      "arrives": {
+        "date": "1942-03-24",
+        "base": "colombo"
+      }
+    },
+    {
+      "ship": "illustrious",
+      "where": "On passage from Norfolk, Virginia, to the Clyde after repairs in the United States; she came out for the Madagascar landing and reached Colombo with Force A in June.",
+      "arrives": {
+        "date": "1942-06-05",
+        "base": "colombo"
+      }
+    },
+    {
+      "ship": "ramillies",
+      "where": "Home waters, between the Clyde and Milford Haven, preparing to escort a troop convoy.",
+      "arrives": {
+        "date": "1942-03-01",
+        "base": "addu-atoll"
+      }
+    },
+    {
+      "ship": "resolution",
+      "where": "Home waters, working up after her repairs in the United States.",
+      "arrives": {
+        "date": "1942-03-23",
+        "base": "addu-atoll"
+      }
+    },
+    {
+      "ship": "royal-sovereign",
+      "where": "Off West Africa with troop convoy WS 12Z, bound round the Cape.",
+      "arrives": {
+        "date": "1942-01-26",
+        "base": "addu-atoll"
+      }
+    },
+    {
+      "ship": "cornwall",
+      "where": "Western Indian Ocean, on passage from Aden (left 1 December) to Durban (arrived 11 December).",
+      "arrives": {
+        "date": "1942-01-06",
+        "base": "bombay"
+      }
+    },
+    {
+      "ship": "dorsetshire",
+      "where": "Simonstown, South Africa, where she arrived on 7 December; sailed to take over the American-manned troop convoy WS 12X for Bombay.",
+      "arrives": {
+        "date": "1941-12-27",
+        "base": "bombay"
+      }
+    },
+    {
+      "ship": "devonshire",
+      "where": "Freetown and the South Atlantic.",
+      "arrives": {
+        "date": "1942-05-29",
+        "base": "bombay"
+      }
+    },
+    {
+      "ship": "emerald",
+      "where": "Western Indian Ocean on convoy escort between Aden and East Africa; she brought convoy DM 1 to Addu Atoll.",
+      "arrives": {
+        "date": "1942-01-04",
+        "base": "addu-atoll"
+      }
+    },
+    {
+      "ship": "caledon",
+      "where": "Aden; she left on 9 December for Bombay.",
+      "arrives": {
+        "date": "1941-12-15",
+        "base": "bombay"
+      }
+    },
+    {
+      "ship": "newcastle",
+      "where": "On passage home from the South Atlantic to refit at Plymouth, where she arrived on 29 December.",
+      "arrives": {
+        "date": "1942-04-12",
+        "base": "bombay"
+      }
+    }
+  ],
+  "sources": [
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2 (the chronology of each ship named).",
+    "uboat.net, Allied Warships: the dated event entries and daily position maps of each ship named.",
+    "naval-history.net, Admiralty War Diaries: China Station (Vice-Admiral Layton), December 1941.",
+    "naval-history.net, Admiralty War Diaries: Eastern Fleet, January to June 1942."
+  ],
+  "notes": "Gambia had not yet commissioned. The instant is 0730 on 8 December in Singapore and 0530 in Ceylon. Arrival dates are those on which each ship first reached a base inside the chart."
+}

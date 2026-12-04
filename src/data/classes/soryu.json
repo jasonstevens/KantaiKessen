@@ -1,0 +1,76 @@
+{
+  "name": "Soryu",
+  "navy": "japan",
+  "type": "fleetCarrier",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 15900,
+    "fullLoadTons": 19800
+  },
+  "dimensions": {
+    "lengthM": 227.5,
+    "beamM": 21.3,
+    "draughtM": 7.6
+  },
+  "machinery": {
+    "shaftHorsepower": 152000,
+    "shafts": 4,
+    "boilers": 8,
+    "maxSpeedKnots": 34
+  },
+  "fuel": {
+    "tons": 3670,
+    "enduranceNmi": 7750,
+    "atKnots": 18
+  },
+  "armour": {
+    "belt": 41,
+    "deck": 55,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 8,
+    "engineRooms": 4,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": true
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "ijn-12-7cm-40-type-89",
+      "mounts": 6,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 14,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 63,
+    "catapults": 0,
+    "flightDeck": {
+      "lengthM": 216.9,
+      "widthM": 26,
+      "lifts": 3,
+      "hangarDecks": 2
+    }
+  },
+  "crew": 1100,
+  "sources": [
+    "Wikipedia, \"Japanese aircraft carrier Sōryū\", and the works it cites.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), Japan.",
+    "H. Jentschura, D. Jung and P. Mickel, Warships of the Imperial Japanese Navy 1869-1945 (1977).",
+    "combinedfleet.com, A. Tully, \"IJN Soryu: Tabular Record of Movement\"."
+  ],
+  "notes": "Displacement is Conway's in long tons (15,900 standard, 19,800 full load); Wikipedia gives 16,200 t standard and 19,100 t normal. The belt is the 41 mm of Ducol steel over machinery and magazines; the deck figure is the 55 mm over the magazines (25 mm over machinery). The air group is the 63 operational aircraft of 7 December 1941, with 9 in reserve. Cruiser-type machinery: eight boilers a room each and four engine rooms, with a centreline bulkhead. No torpedo defence system beyond the hull's own subdivision and an inner splinter bulkhead, so the depth is given as 0."
+}

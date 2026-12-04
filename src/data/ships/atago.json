@@ -1,0 +1,15 @@
+{
+  "name": "Atago",
+  "class": "takao",
+  "navy": "japan",
+  "commissioned": "1932-03-30",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-10-23",
+    "how": "Torpedoed by USS Darter in the Palawan Passage"
+  },
+  "sources": [
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Atago: Tabular Record of Movement\" (atago_t.htm).",
+    "Wikipedia, \"Japanese cruiser Atago\", and the works it cites."
+  ]
+}

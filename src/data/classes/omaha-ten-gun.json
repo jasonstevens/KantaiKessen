@@ -1,0 +1,162 @@
+{
+  "name": "Omaha (ten 6 in guns)",
+  "navy": "unitedStates",
+  "type": "lightCruiser",
+  "asOf": "1941-12-07",
+  "displacement": {
+    "standardTons": 7050,
+    "fullLoadTons": 9508
+  },
+  "dimensions": {
+    "lengthM": 169.4,
+    "beamM": 16.9,
+    "draughtM": 4.11
+  },
+  "machinery": {
+    "shaftHorsepower": 90000,
+    "shafts": 4,
+    "boilers": 12,
+    "maxSpeedKnots": 34
+  },
+  "fuel": {
+    "tons": 1852,
+    "enduranceNmi": 8460,
+    "atKnots": 10
+  },
+  "armour": {
+    "belt": 76,
+    "deck": 38,
+    "turretFace": 6,
+    "barbette": 0,
+    "conningTower": 38
+  },
+  "layout": {
+    "boilerRooms": 4,
+    "engineRooms": 2,
+    "unitMachinery": true,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "Forward twin",
+      "gun": "usn-6in-53-mark-12",
+      "barrels": 2,
+      "station": 0.13,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 200
+    },
+    {
+      "name": "Forward upper port",
+      "gun": "usn-6in-53-mark-12",
+      "barrels": 1,
+      "station": 0.21,
+      "side": "port",
+      "superfiring": false,
+      "maxElevationDegrees": 20,
+      "roundsPerGun": 200
+    },
+    {
+      "name": "Forward upper starboard",
+      "gun": "usn-6in-53-mark-12",
+      "barrels": 1,
+      "station": 0.21,
+      "side": "starboard",
+      "superfiring": false,
+      "maxElevationDegrees": 20,
+      "roundsPerGun": 200
+    },
+    {
+      "name": "Forward lower port",
+      "gun": "usn-6in-53-mark-12",
+      "barrels": 1,
+      "station": 0.21,
+      "side": "port",
+      "superfiring": false,
+      "maxElevationDegrees": 20,
+      "roundsPerGun": 200
+    },
+    {
+      "name": "Forward lower starboard",
+      "gun": "usn-6in-53-mark-12",
+      "barrels": 1,
+      "station": 0.21,
+      "side": "starboard",
+      "superfiring": false,
+      "maxElevationDegrees": 20,
+      "roundsPerGun": 200
+    },
+    {
+      "name": "Aft upper port",
+      "gun": "usn-6in-53-mark-12",
+      "barrels": 1,
+      "station": 0.77,
+      "side": "port",
+      "superfiring": false,
+      "maxElevationDegrees": 20,
+      "roundsPerGun": 200
+    },
+    {
+      "name": "Aft upper starboard",
+      "gun": "usn-6in-53-mark-12",
+      "barrels": 1,
+      "station": 0.77,
+      "side": "starboard",
+      "superfiring": false,
+      "maxElevationDegrees": 20,
+      "roundsPerGun": 200
+    },
+    {
+      "name": "Aft twin",
+      "gun": "usn-6in-53-mark-12",
+      "barrels": 2,
+      "station": 0.87,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 200
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "usn-3in-50-mark-10",
+      "mounts": 8,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-0-50in-browning-m2",
+      "mounts": 8,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "usn-21in-mark-15",
+      "mounts": 2,
+      "tubes": 3,
+      "placing": "sides",
+      "reloads": 0
+    }
+  ],
+  "aircraft": {
+    "carried": 2,
+    "catapults": 2
+  },
+  "crew": 458,
+  "sources": [
+    "Navypedia (navypedia.org), \"OMAHA light cruisers (1923-1925)\" (read from the Internet Archive copy), after Conway's All the World's Fighting Ships 1922-1946: 7,050 tons normal and 9,508 full load; 169.4 m overall, 16.9 m beam, 4.11 m draught; four shafts, twelve Yarrow boilers, 90,000 shp, 34 knots; 1,852 tons of oil; 8,460 nmi at 10 knots; belt 76 mm over the machinery only, deck 38 mm, 6 mm plating to the guns; complement 458; two twin and eight single 6 in/53; the lower aft pair of 6 in landed before 1941 in Cincinnati, Raleigh, Detroit and Richmond and one gun in Marblehead, and in the others in 1942; the twin torpedo tubes landed, leaving two triple mounts; four more 3 in/50 and eight 0.50 in added in 1941 in Omaha, Milwaukee, Detroit, Richmond, Trenton, Marblehead and Memphis; two quadruple 1.1 in mounts in Cincinnati, Raleigh and Concord in 1941.",
+    "Wikipedia, \"Omaha-class cruiser\": machinery on the unit system, with alternating groups of boiler rooms and engine rooms; conning tower 1.5 in; 3 in anti-aircraft guns raised from two to eight in 1933-34; the lower torpedo mounts removed before the war; two floatplanes on two catapults.",
+    "Wikipedia, \"USS Marblehead (CL-12)\": in 1941 two twin and six single 6 in, seven 3 in/50, two triple torpedo mounts and eight 0.50 in machine guns.",
+    "NavWeaps (navweaps.com), \"USA 6\"/53 (15.2 cm) Marks 12, 14, 15 and 18\" (WNUS_6-53_mk12.php): Cincinnati, Raleigh, Detroit, Richmond and Marblehead lost the after lower casemate guns in the 1930s and the rest during the war; Marblehead later lost her centreline gun; twin mounts elevating to 30 degrees and casemates to 20; 200 rounds a gun.",
+    "Bureau of Ordnance administrative history (ibiblio.org/hyperwar/USN/Admin-Hist/BuOrd): surface ships normally carried the Mark 15 torpedo in December 1941.",
+    "Norman Friedman, U.S. Cruisers: An Illustrated Design History (1984), as cited by the Wikipedia articles used.",
+    "Conway's All the World's Fighting Ships 1922-1946 (1980), United States section, by way of Navypedia."
+  ],
+  "notes": "The Omaha-class ships whose lower after casemate guns, too wet to work, had been landed before the war: here Raleigh, Detroit, Richmond and Marblehead (Cincinnati, in the Atlantic, is not in the data). A class of its own because the main battery differs. UNSURE: Navypedia and NavWeaps have Marblehead with eleven guns in 1941, one of the landed pair remounted on the centreline aft, while Wikipedia lists ten; she is given ten here. Anti-aircraft guns are the eight 3 in/50 and eight 0.50 in of Detroit and Richmond; Marblehead had seven 3 in, and Raleigh two quadruple 1.1 in mounts and, by Navypedia, four 3 in. Draught is the mean at normal displacement. Fuel and endurance are Navypedia's; Wikipedia gives 9,000 nmi at 10 knots for the class and 6,500 for Milwaukee. Speed is the 34 knots of service; 35 was designed. Crew is the peacetime complement; no wartime figure was found. The twin gunhouses and casemates had splinter plating only (6 mm) and there were no barbettes. The torpedo carried is taken to be the Mark 15, the surface-ship standard of December 1941; no source read names the mark the class carried, and no reloads are recorded. Torpedo defence: none, so 0. ESTIMATED layout: twelve boilers in four boiler rooms and two engine rooms, two boiler rooms before each engine room, is the unit arrangement as understood from the four widely spaced funnels and Wikipedia's description, not read from a plan; no centreline bulkhead is recorded in the sources read. The guns are given their places rather than their numbers; stations are judged from profile drawings, not measured from plans. The four forward casemate guns could fire ahead and the after ones astern, eight guns on the broadside in the twelve-gun ships."
+}

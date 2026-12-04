@@ -1,0 +1,14 @@
+{
+  "name": "Nevada",
+  "class": "nevada",
+  "navy": "unitedStates",
+  "commissioned": "1916-03-11",
+  "fate": {
+    "kind": "expended",
+    "date": "1948-07-31",
+    "how": "Sunk as a target off Hawaii after the Bikini atomic tests"
+  },
+  "sources": [
+    "Wikipedia, \"USS Nevada (BB-36)\", and the Dictionary of American Naval Fighting Ships entry it follows."
+  ]
+}

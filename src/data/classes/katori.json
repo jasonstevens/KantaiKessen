@@ -1,0 +1,97 @@
+{
+  "name": "Katori",
+  "navy": "japan",
+  "type": "lightCruiser",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 5890,
+    "fullLoadTons": 6720
+  },
+  "dimensions": {
+    "lengthM": 133.5,
+    "beamM": 15.95,
+    "draughtM": 5.75
+  },
+  "machinery": {
+    "shaftHorsepower": 8000,
+    "shafts": 2,
+    "boilers": 3,
+    "maxSpeedKnots": 18
+  },
+  "fuel": {
+    "tons": 600,
+    "enduranceNmi": 7000,
+    "atKnots": 12
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 3,
+    "engineRooms": 4,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": true
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "ijn-14cm-50-3rd-year-type",
+      "barrels": 2,
+      "station": 0.17,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 35
+    },
+    {
+      "name": "2",
+      "gun": "ijn-14cm-50-3rd-year-type",
+      "barrels": 2,
+      "station": 0.8,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 35
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "ijn-12-7cm-40-type-89",
+      "mounts": 1,
+      "barrels": 2,
+      "placing": "centreline",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 2,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "ijn-53cm-6th-year-type",
+      "mounts": 2,
+      "tubes": 2,
+      "placing": "sides",
+      "reloads": 0
+    }
+  ],
+  "aircraft": {
+    "carried": 1,
+    "catapults": 1
+  },
+  "crew": 315,
+  "sources": [
+    "Wikipedia (Japanese), \"香取型練習巡洋艦\", and the works it cites: 5,890 tons standard, 6,720 tons full load, 133.50 m, waterline beam 15.95 m, draught 5.75 m, 8,000 hp (turbines 4,400, diesels 3,600) on two shafts, 18 knots, 600 tons of oil, 7,000 miles at 12 knots, no armour, three boilers each in its own room, four engine rooms fore and aft and port and starboard, two twin 14 cm, one twin 12.7 cm, two twin 25 mm, two twin 53 cm mounts with four 6th Year Type torpedoes, a catapult and one floatplane, crew 315 and cadets.",
+    "Wikipedia, \"Katori-class cruiser\", and the works it cites: the 14 cm turrets fore and aft with the 12.7 cm mount firing over the after one.",
+    "NavWeaps, \"Japan 14 cm/50 (5.5\") 3rd Year Type\": the mounts by class and their elevation.",
+    "E. Lacroix and L. Wells, Japanese Cruisers of the Pacific War (1997), as cited by those articles and by NavWeaps."
+  ],
+  "notes": "Katori, Kashima and Kashii: training cruisers built to merchant standards, serving from 1941 as fleet flagships. Combined steam and diesel machinery. Unarmoured (the English article gives 10 mm on the turrets). The four torpedoes are those in the tubes; no reloads. Four 5 cm saluting guns are left out. Crew is the ship's company without cadets or a flag staff. Kashii, completed in July 1941, is taken as her sisters. Turret stations are judged from profile drawings, not measured from plans. A centreline bulkhead is recorded for the machinery spaces by the Japanese article's division of them into port and starboard rooms. The torpedo defence depth is 0: the class had no bulge or torpedo bulkhead."
+}

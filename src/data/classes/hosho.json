@@ -1,0 +1,76 @@
+{
+  "name": "Hosho",
+  "navy": "japan",
+  "type": "lightCarrier",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 7470,
+    "fullLoadTons": 10500
+  },
+  "dimensions": {
+    "lengthM": 168.25,
+    "beamM": 17.98,
+    "draughtM": 6.17
+  },
+  "machinery": {
+    "shaftHorsepower": 30000,
+    "shafts": 2,
+    "boilers": 8,
+    "maxSpeedKnots": 25
+  },
+  "fuel": {
+    "tons": 2700,
+    "enduranceNmi": 8680,
+    "atKnots": 12
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 4,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "ijn-14cm-50-3rd-year-type",
+      "mounts": 4,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": false
+    },
+    {
+      "gun": "ijn-13mm-76-type-93",
+      "mounts": 6,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 15,
+    "catapults": 0,
+    "flightDeck": {
+      "lengthM": 168.25,
+      "widthM": 22.62,
+      "lifts": 2,
+      "hangarDecks": 1
+    }
+  },
+  "crew": 512,
+  "sources": [
+    "Wikipedia, \"Japanese aircraft carrier Hōshō\", and the works it cites.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), Japan.",
+    "H. Jentschura, D. Jung and P. Mickel, Warships of the Imperial Japanese Navy 1869-1945 (1977).",
+    "combinedfleet.com, A. Tully, \"IJN Hosho: Tabular Record of Movement\" (anti-aircraft guns removed 1936; eight B4Y aboard at Midway)."
+  ],
+  "notes": "As she stood in 1941, after the 1935-36 refit took off her two 8 cm anti-aircraft guns; six twin 13.2 mm machine guns had been fitted, and the four 14 cm guns stayed until some time in the war. Standard displacement and the other figures are as built from Wikipedia (normal load 9,494 long tons); the full-load figure is Jentschura's. Besides the fuel oil she carried 940 tons of coal for the four mixed-firing boilers. Fifteen aircraft is her normal capacity; in 1941-42 she carried about eight B4Y bombers, with A5M fighters at times. Two separate hangars, the after one two decks deep, are given as one hangar deck. Unarmoured, with no torpedo protection. Layout figures are estimates: eight boilers taken as four rooms and two engine rooms one to a shaft; no centreline bulkhead is on record."
+}

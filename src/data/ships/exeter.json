@@ -1,0 +1,15 @@
+{
+  "name": "Exeter",
+  "class": "york",
+  "navy": "britain",
+  "commissioned": "1931-07-23",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-03-01",
+    "how": "Sunk by gunfire and torpedo of Japanese cruisers and destroyers south of Borneo, in the Java Sea"
+  },
+  "sources": [
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Exeter\".",
+    "uboat.net, Allied Warships: HMS Exeter."
+  ]
+}

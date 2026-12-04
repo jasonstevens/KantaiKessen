@@ -1,0 +1,108 @@
+{
+  "name": "Yubari",
+  "navy": "japan",
+  "type": "lightCruiser",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 2890,
+    "fullLoadTons": 4378
+  },
+  "dimensions": {
+    "lengthM": 139.45,
+    "beamM": 12.04,
+    "draughtM": 3.86
+  },
+  "machinery": {
+    "shaftHorsepower": 57900,
+    "shafts": 3,
+    "boilers": 8,
+    "maxSpeedKnots": 34.8
+  },
+  "fuel": {
+    "tons": 916,
+    "enduranceNmi": 3310,
+    "atKnots": 14
+  },
+  "armour": {
+    "belt": 38,
+    "deck": 25,
+    "turretFace": 25,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 3,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "ijn-14cm-50-3rd-year-type",
+      "barrels": 1,
+      "station": 0.14,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30
+    },
+    {
+      "name": "2",
+      "gun": "ijn-14cm-50-3rd-year-type",
+      "barrels": 2,
+      "station": 0.2,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 30
+    },
+    {
+      "name": "3",
+      "gun": "ijn-14cm-50-3rd-year-type",
+      "barrels": 2,
+      "station": 0.78,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 30
+    },
+    {
+      "name": "4",
+      "gun": "ijn-14cm-50-3rd-year-type",
+      "barrels": 1,
+      "station": 0.85,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "ijn-13mm-76-type-93",
+      "mounts": 2,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "ijn-61cm-8th-year-type",
+      "mounts": 2,
+      "tubes": 2,
+      "placing": "centreline",
+      "reloads": 6
+    }
+  ],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 328,
+  "sources": [
+    "Wikipedia, \"Japanese cruiser Yūbari\", and the works it cites (Lacroix and Wells): 139.45 m overall, beam 12.04 m, draught 3.86 m, 57,900 shp on three shafts from eight boilers, 34.8 knots on trial, 916 tons of oil giving 3,310 miles at 14 knots, the internal 38 mm belt and 25.4 mm deck, 25 mm turrets, crew 328, the arrangement of the guns.",
+    "Wikipedia (Japanese), \"夕張 (軽巡洋艦)\", and the works it cites: 2,890 tons standard as published, 4,377.7 tons full load as completed, and the armament estimated for the outbreak of war (two twin and two single 14 cm, two twin 13 mm, two 7.7 mm, two twin tubes with four torpedoes in them and six spare).",
+    "combinedfleet.com, B. Hackett and S. Kingsepp, Tabular Records of Movement of Yubari (the refits and the armament fitted at each). The 8 cm gun was landed in 1932-33, two twin 13.2 mm mounts fitted in 1935 and two more in January 1942.",
+    "NavWeaps, \"Japan 14 cm/50 (5.5\") 3rd Year Type\": the mounts by class and their elevation."
+  ],
+  "notes": "Yubari, the experimental small cruiser of 1923. Six 14 cm guns on the centreline: a single shielded mount on the forecastle and on the quarterdeck, each with a twin turret firing over it. Light anti-aircraft guns in December 1941 are two twin 13.2 mm mounts, following the Japanese article and the tabular record; the English article has them replaced by two twin 25 mm in 1940. Two 7.7 mm guns are left out, no data for them being in the sources used. Speed is the trial figure (35.5 knots designed) and endurance the measured one (5,000 miles designed). The belt is internal, with a further 19 mm of high-tensile hull plating outboard of it. Turret face is the twin turrets' 25 mm; the single mounts have shields. Turret stations are judged from profile drawings, not measured from plans. Boiler rooms and engine rooms (three and two) are as recalled from Lacroix and Wells and were not checked; no centreline bulkhead is recorded. The torpedo defence depth is 0: the class had no bulge or torpedo bulkhead."
+}

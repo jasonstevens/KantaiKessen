@@ -1,0 +1,14 @@
+{
+  "name": "Oklahoma",
+  "class": "nevada",
+  "navy": "unitedStates",
+  "commissioned": "1916-05-02",
+  "fate": {
+    "kind": "constructiveLoss",
+    "date": "1941-12-07",
+    "how": "Torpedoed and capsized at Pearl Harbor; righted in 1943 but never repaired, and sank under tow on 17 May 1947"
+  },
+  "sources": [
+    "Wikipedia, \"USS Oklahoma (BB-37)\", and the Dictionary of American Naval Fighting Ships entry it follows."
+  ]
+}

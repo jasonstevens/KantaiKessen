@@ -1,0 +1,16 @@
+{
+  "name": "Perth",
+  "class": "perth",
+  "navy": "australia",
+  "commissioned": "1939-06-29",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-03-01",
+    "how": "Sunk by gunfire and torpedoes of Japanese cruisers and destroyers in Sunda Strait"
+  },
+  "sources": [
+    "uboat.net, Allied Warships: HMAS Perth.",
+    "G. Hermon Gill, Royal Australian Navy 1939-1942 (Australia in the War of 1939-1945, 1957).",
+    "Wikipedia, \"HMAS Perth\", and the Royal Australian Navy ship history it follows."
+  ]
+}

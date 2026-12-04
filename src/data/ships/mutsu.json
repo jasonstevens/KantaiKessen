@@ -1,0 +1,15 @@
+{
+  "name": "Mutsu",
+  "class": "nagato",
+  "navy": "japan",
+  "commissioned": "1921-10-24",
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-06-08",
+    "how": "Magazine explosion at Hashirajima"
+  },
+  "sources": [
+    "combinedfleet.com, B. Hackett, S. Kingsepp and L. Ahlberg, \"IJN Mutsu: Tabular Record of Movement\".",
+    "Wikipedia, \"Japanese battleship Mutsu\", and the works it cites."
+  ]
+}

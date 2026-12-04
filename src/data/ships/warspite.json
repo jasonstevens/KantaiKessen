@@ -1,0 +1,14 @@
+{
+  "name": "Warspite",
+  "class": "warspite",
+  "navy": "britain",
+  "commissioned": "1915-03-08",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap in 1946; wrecked in tow in Mounts Bay, April 1947"
+  },
+  "sources": [
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Warspite\".",
+    "uboat.net, Allied Warships: HMS Warspite."
+  ]
+}

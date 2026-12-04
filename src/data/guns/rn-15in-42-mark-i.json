@@ -1,0 +1,91 @@
+{
+  "name": "15-inch BL Mark I",
+  "navy": "britain",
+  "calibreMm": 381,
+  "barrelLengthCalibres": 42,
+  "shells": [
+    {
+      "kind": "armourPiercing",
+      "weightKg": 879,
+      "burstingChargeKg": 22.0,
+      "muzzleVelocityMps": 749
+    },
+    {
+      "kind": "armourPiercing",
+      "weightKg": 871,
+      "burstingChargeKg": 20.5,
+      "muzzleVelocityMps": 752
+    }
+  ],
+  "roundsPerMinute": 2,
+  "maxRange": {
+    "yards": 32500,
+    "elevationDegrees": 30.55
+  },
+  "published": [
+    {
+      "rangeYards": 5000,
+      "elevationDegrees": 2.6,
+      "timeOfFlightSeconds": 6.58,
+      "angleOfFallDegrees": 2.83,
+      "strikingVelocityMps": 653
+    },
+    {
+      "rangeYards": 10000,
+      "elevationDegrees": 5.66,
+      "timeOfFlightSeconds": 14.11,
+      "angleOfFallDegrees": 6.58,
+      "strikingVelocityMps": 582,
+      "sidePenetrationMm": 422,
+      "deckPenetrationMm": 32
+    },
+    {
+      "rangeYards": 15000,
+      "elevationDegrees": 9.33,
+      "timeOfFlightSeconds": 22.64,
+      "angleOfFallDegrees": 11.67,
+      "strikingVelocityMps": 521,
+      "sidePenetrationMm": 353,
+      "deckPenetrationMm": 50
+    },
+    {
+      "rangeYards": 20000,
+      "elevationDegrees": 13.77,
+      "timeOfFlightSeconds": 32.52,
+      "angleOfFallDegrees": 18.33,
+      "strikingVelocityMps": 474,
+      "sidePenetrationMm": 297,
+      "deckPenetrationMm": 79
+    },
+    {
+      "rangeYards": 25000,
+      "elevationDegrees": 19.24,
+      "timeOfFlightSeconds": 43.8,
+      "angleOfFallDegrees": 26.28,
+      "strikingVelocityMps": 445,
+      "sidePenetrationMm": 259,
+      "deckPenetrationMm": 109
+    },
+    {
+      "rangeYards": 30000,
+      "elevationDegrees": 26.15,
+      "timeOfFlightSeconds": 57.28,
+      "angleOfFallDegrees": 35.65,
+      "strikingVelocityMps": 437,
+      "sidePenetrationMm": 229,
+      "deckPenetrationMm": 145
+    },
+    {
+      "rangeYards": 32500,
+      "elevationDegrees": 30.55,
+      "timeOfFlightSeconds": 65.41,
+      "angleOfFallDegrees": 40.72,
+      "strikingVelocityMps": 441
+    }
+  ],
+  "sources": [
+    "NavWeaps (navweaps.com), \"15-inch (38.1 cm) Mark I\": range table for the 1,938 lb 6crh APC Mark XVIIB at 2,458 fps, armour penetration table for the 1,938 lb shell, rate of fire and shell weights.",
+    "J. Campbell, Naval Weapons of World War Two (1985), 15in Mark I."
+  ],
+  "notes": "The first shell is the 6crh 1,938 lb APC Mark XVIIB that the modernised ships (Warspite among them) fired, greatest range 32,500 yards at 30.55 degrees. The second is the 4crh 1,920 lb shell: in the unmodified 20-degree mountings of Repulse and the Royal Sovereign class it ranged 23,734 yards, and 29,000 yards at 30 degrees. The bursting charge of the 6crh shell is given by NavWeaps as 48.5 lb (22.0 kg). Penetration is converted here from the inches of the table (its own millimetre figures for 3.10 in and 4.30 in of deck are slips)."
+}

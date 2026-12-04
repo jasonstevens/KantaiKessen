@@ -1,0 +1,44 @@
+{
+  "name": "14 cm/50 3rd Year Type",
+  "navy": "japan",
+  "calibreMm": 140,
+  "barrelLengthCalibres": 50,
+  "shells": [
+    {
+      "kind": "common",
+      "weightKg": 38,
+      "burstingChargeKg": 2.0,
+      "muzzleVelocityMps": 850
+    },
+    {
+      "kind": "highExplosive",
+      "weightKg": 38,
+      "burstingChargeKg": 2.86,
+      "muzzleVelocityMps": 850
+    }
+  ],
+  "roundsPerMinute": 6,
+  "maxRange": {
+    "yards": 22500,
+    "elevationDegrees": 35
+  },
+  "published": [
+    {
+      "rangeYards": 17279,
+      "elevationDegrees": 20
+    },
+    {
+      "rangeYards": 19138,
+      "elevationDegrees": 25
+    },
+    {
+      "rangeYards": 20888,
+      "elevationDegrees": 30
+    }
+  ],
+  "sources": [
+    "NavWeaps (navweaps.com), Tony DiGiulian, \"Japan 14 cm/50 (5.5\") 3rd Year Type\" (WNJAP_55-50_3ns.php): capped common and Common Type 0 HE 38 kg with 2.0 and 2.86 kg bursters at 850-855 m/s, 6 to 10 rounds a minute by the rate of supply, range by elevation to 20,574 m at 35 degrees.",
+    "John Campbell, Naval Weapons of World War Two (1985), as cited by NavWeaps."
+  ],
+  "notes": "The secondary gun of the Ise and Nagato classes in casemates, of Hosho in open mounts, and the main gun of the light cruisers. Rate of fire is the lower of NavWeaps's 6 to 10 rounds a minute. NavWeaps heads its range lines as for high-explosive shell; the capped common shell had the same weight and muzzle velocity. The greatest range is at 35 degrees, the highest elevation NavWeaps lists; casemate mounts gave 20 to 35 degrees by ship. No striking velocities or penetration are published."
+}

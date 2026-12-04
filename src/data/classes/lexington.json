@@ -1,0 +1,121 @@
+{
+  "name": "Lexington",
+  "navy": "unitedStates",
+  "type": "fleetCarrier",
+  "asOf": "1941-12-07",
+  "displacement": {
+    "standardTons": 36000,
+    "fullLoadTons": 43055
+  },
+  "dimensions": {
+    "lengthM": 270.7,
+    "beamM": 32.3,
+    "draughtM": 9.3
+  },
+  "machinery": {
+    "shaftHorsepower": 180000,
+    "shafts": 4,
+    "boilers": 16,
+    "maxSpeedKnots": 33.25
+  },
+  "fuel": {
+    "tons": 6688,
+    "enduranceNmi": 10000,
+    "atKnots": 10
+  },
+  "armour": {
+    "belt": 178,
+    "deck": 51,
+    "turretFace": 19,
+    "barbette": 0,
+    "conningTower": 57
+  },
+  "layout": {
+    "boilerRooms": 16,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 4,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "usn-8in-55-mark-9",
+      "barrels": 2,
+      "station": 0.31,
+      "side": "starboard",
+      "superfiring": false,
+      "maxElevationDegrees": 41
+    },
+    {
+      "name": "2",
+      "gun": "usn-8in-55-mark-9",
+      "barrels": 2,
+      "station": 0.35,
+      "side": "starboard",
+      "superfiring": true,
+      "maxElevationDegrees": 41
+    },
+    {
+      "name": "3",
+      "gun": "usn-8in-55-mark-9",
+      "barrels": 2,
+      "station": 0.61,
+      "side": "starboard",
+      "superfiring": true,
+      "maxElevationDegrees": 41
+    },
+    {
+      "name": "4",
+      "gun": "usn-8in-55-mark-9",
+      "barrels": 2,
+      "station": 0.65,
+      "side": "starboard",
+      "superfiring": false,
+      "maxElevationDegrees": 41
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "usn-5in-25-mark-10",
+      "mounts": 12,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-3in-50-mark-10",
+      "mounts": 5,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-0-50in-browning-m2",
+      "mounts": 24,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 78,
+    "catapults": 0,
+    "flightDeck": {
+      "lengthM": 264,
+      "widthM": 32.3,
+      "lifts": 2,
+      "hangarDecks": 1
+    }
+  },
+  "crew": 2791,
+  "sources": [
+    "Wikipedia, \"Lexington-class aircraft carrier\": 36,000 tons standard, 43,055 at deep load (Saratoga), 888 ft overall, beam 106 ft, 30 ft 5 in at deep load, turbo-electric drive of 180,000 shp on four shafts, sixteen boilers each in a compartment of its own, two main turbine compartments, 33.25 knots designed, 6,688 tons of oil of which 5,400 usable, 10,000 nmi at 10 knots, belt 7-5 in, 2 in deck over machinery and magazines, 0.75 in gunhouses, conning tower 2-2.25 in, three to six torpedo bulkheads, four twin 8 in turrets elevating to 41 degrees, twelve 5 in/25, five 3 in/50 fitted in 1940, flight deck 866 by 106 ft, two lifts, one hangar, bow catapult removed in 1934, designed for 78 aircraft, crew 2,791 in 1942.",
+    "Wikipedia, \"USS Lexington (CV-2)\" and \"USS Saratoga (CV-3)\": the 3 in guns and the first 1.1 in mounts in 1940-41; 65 aircraft aboard Lexington on 5 December 1941.",
+    "R. C. Anderson and A. D. Baker, \"CV-2 Lex and CV-3 Sara\", Warship International (1977), and Norman Friedman, U.S. Aircraft Carriers: An Illustrated Design History (1983), as cited by the Wikipedia article.",
+    "John Campbell, Naval Weapons of World War Two (1985), as cited there for the guns: 24 0.50 in machine guns in Lexington in early 1942.",
+    "NavWeaps (navweaps.com), \"USA 8\"/55 (20.3 cm) Marks 9, 10, 11, 13 and 14\" (WNUS_8-55_mk9.php): the Lexington class's 8 in gun."
+  ],
+  "notes": "Lexington and Saratoga in December 1941, still with their four twin 8 in turrets on the starboard side of the flight deck before and abaft the island and funnel (Saratoga's came out in January 1942, Lexington's in March). The turrets had splinter plating only and stood on the deck without armoured barbettes. Speed is the designed figure; Lexington made 34.59 knots on trial. Engine rooms are the two main turbine compartments; the eight motors were in rooms of their own. Aircraft carried is the designed complement. The light anti-aircraft fit was changing that month: the five 3 in/50 were a stopgap for quadruple 1.1 in mounts, of which Saratoga had received at least one in November 1941 and five were aboard each ship by early 1942; none are listed because no count for 7 December was found. The 0.50 in count is Lexington's of early 1942. ESTIMATED torpedo defence depth: no published depth was found for the three to six bulkheads of the side protection; 4 m is a stand-in until one is. Turret stations are judged from profile drawings, not measured from plans."
+}

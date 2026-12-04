@@ -1,0 +1,37 @@
+{
+  "name": "Maizuru",
+  "position": {
+    "lat": 35.48,
+    "lon": 135.38
+  },
+  "owners": [
+    {
+      "from": "1941-01-01",
+      "side": "japan",
+      "navy": "japan"
+    }
+  ],
+  "port": "fleetBase",
+  "channel": [
+    {
+      "lat": 35.6,
+      "lon": 135.32
+    },
+    {
+      "lat": 35.54,
+      "lon": 135.33
+    },
+    {
+      "lat": 35.5,
+      "lon": 135.35
+    },
+    {
+      "lat": 35.48,
+      "lon": 135.38
+    }
+  ],
+  "sources": [
+    "Positions from the harbours' charted anchorages (latitude and longitude as given in the US Hydrographic Office and Admiralty sailing directions, to the nearest minute).",
+    "Dates of capture from the standard campaign histories (S. E. Morison, History of United States Naval Operations in World War II; S. W. Roskill, The War at Sea)."
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "name": "4.5-inch QF Mark III",
+  "navy": "britain",
+  "calibreMm": 113.0,
+  "barrelLengthCalibres": 45,
+  "shells": [
+    {
+      "kind": "highExplosive",
+      "weightKg": 24.95,
+      "muzzleVelocityMps": 746
+    },
+    {
+      "kind": "semiArmourPiercing",
+      "weightKg": 26.4,
+      "muzzleVelocityMps": 746
+    }
+  ],
+  "roundsPerMinute": 12,
+  "maxRange": {
+    "yards": 20750,
+    "elevationDegrees": 45
+  },
+  "published": [
+    {
+      "rangeYards": 10500,
+      "sidePenetrationMm": 63
+    },
+    {
+      "rangeYards": 19900,
+      "elevationDegrees": 43
+    }
+  ],
+  "sources": [
+    "NavWeaps (navweaps.com), \"4.5\\\"/45 (11.4 cm) QF Marks I, III and IV\": shell weights, muzzle velocity (new gun), range at 45 degrees, rate of fire in the twin between-decks mountings.",
+    "J. Campbell, Naval Weapons of World War Two (1985)."
+  ],
+  "notes": "The Mark III was the gun of the twin BD Mark II mountings in the Illustrious-class carriers; it elevated to 80 degrees. Calibre 4.45 in (113 mm). No bursting charge is on record in the source."
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Chester",
+  "class": "northampton",
+  "navy": "unitedStates",
+  "commissioned": "1930-06-24",
+  "fate": {
+    "kind": "survived",
+    "date": "1946-06-10",
+    "how": "Decommissioned; sold for scrap 1959"
+  },
+  "sources": [
+    "Wikipedia, \"USS Chester (CA-27)\": commissioning and fate.",
+    "Dictionary of American Naval Fighting Ships, \"Chester\" (CA-27), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs."
+  ]
+}

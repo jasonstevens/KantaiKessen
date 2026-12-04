@@ -1,0 +1,15 @@
+{
+  "name": "Vincennes",
+  "class": "tuscaloosa",
+  "navy": "unitedStates",
+  "commissioned": "1937-02-24",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-08-09",
+    "how": "Gunfire and torpedoes of Japanese cruisers off Savo Island"
+  },
+  "sources": [
+    "Wikipedia, \"USS Vincennes (CA-44)\": commissioning and fate.",
+    "Dictionary of American Naval Fighting Ships, \"Vincennes\" (CA-44), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs."
+  ]
+}

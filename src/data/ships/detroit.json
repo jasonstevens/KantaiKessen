@@ -1,0 +1,15 @@
+{
+  "name": "Detroit",
+  "class": "omaha-ten-gun",
+  "navy": "unitedStates",
+  "commissioned": "1923-07-31",
+  "fate": {
+    "kind": "survived",
+    "date": "1946-01-11",
+    "how": "Decommissioned; sold for scrap 1946"
+  },
+  "sources": [
+    "Wikipedia, \"USS Detroit (CL-8)\": commissioning and fate.",
+    "Dictionary of American Naval Fighting Ships, \"Detroit\" (CL-8), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs."
+  ]
+}

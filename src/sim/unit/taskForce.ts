@@ -14,6 +14,8 @@ export interface TaskForce {
   /** Degrees true; the course made good on the last tick, or the last one sailed while stopped. */
   heading: number
   speedKnots: number
+  /** Its ships, by their ids in the data. */
+  shipIds: string[]
   /** Waypoints still to reach, the destination last. Empty when the task force has none. */
   route: Position[]
 }

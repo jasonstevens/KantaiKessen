@@ -1,0 +1,105 @@
+{
+  "name": "York class (Exeter)",
+  "navy": "britain",
+  "type": "heavyCruiser",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 8390,
+    "fullLoadTons": 10490
+  },
+  "dimensions": {
+    "lengthM": 175.3,
+    "beamM": 17.7,
+    "draughtM": 6.2
+  },
+  "machinery": {
+    "shaftHorsepower": 80000,
+    "shafts": 4,
+    "boilers": 8,
+    "maxSpeedKnots": 32
+  },
+  "fuel": {
+    "tons": 1900,
+    "enduranceNmi": 10000,
+    "atKnots": 14
+  },
+  "armour": {
+    "belt": 76,
+    "deck": 38,
+    "turretFace": 25,
+    "barbette": 25,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 2,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "A",
+      "gun": "rn-8in-50-mark-viii",
+      "barrels": 2,
+      "station": 0.2,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 50
+    },
+    {
+      "name": "B",
+      "gun": "rn-8in-50-mark-viii",
+      "barrels": 2,
+      "station": 0.27,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 50
+    },
+    {
+      "name": "Y",
+      "gun": "rn-8in-50-mark-viii",
+      "barrels": 2,
+      "station": 0.73,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 50
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "rn-4in-45-mark-xvi",
+      "mounts": 4,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-2pdr-39-mark-viii",
+      "mounts": 2,
+      "barrels": 8,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "rn-21in-mark-vii",
+      "mounts": 2,
+      "tubes": 3,
+      "placing": "sides",
+      "reloads": 0
+    }
+  ],
+  "aircraft": {
+    "carried": 2,
+    "catapults": 2
+  },
+  "crew": 630,
+  "sources": [
+    "Conway's All the World's Fighting Ships 1922-1946 (1980)",
+    "A. Raven and J. Roberts, British Cruisers of World War Two (1980), York and Exeter.",
+    "Wikipedia, \"HMS Exeter (68)\", and the works it cites."
+  ],
+  "notes": "Exeter after her repair and refit of 1940-41 (twin 4-inch, two eight-barrelled pom-poms). Her magazines had sides of up to 5.5 in. Two fixed catapults angled out abaft the funnels. Stations along the hull are judged from profile drawings. The depth of torpedo protection and the count of machinery rooms are as near as the published plans and descriptions allow and should be read as approximate."
+}

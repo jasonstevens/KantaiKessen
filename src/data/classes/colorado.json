@@ -1,0 +1,118 @@
+{
+  "name": "Colorado",
+  "navy": "unitedStates",
+  "type": "battleship",
+  "asOf": "1941-12-07",
+  "displacement": {
+    "standardTons": 32600,
+    "fullLoadTons": 33590
+  },
+  "dimensions": {
+    "lengthM": 190.3,
+    "beamM": 29.7,
+    "draughtM": 9.3
+  },
+  "machinery": {
+    "shaftHorsepower": 28900,
+    "shafts": 4,
+    "boilers": 8,
+    "maxSpeedKnots": 21
+  },
+  "fuel": {
+    "tons": 4570,
+    "enduranceNmi": 8000,
+    "atKnots": 10
+  },
+  "armour": {
+    "belt": 343,
+    "deck": 89,
+    "turretFace": 457,
+    "barbette": 330,
+    "conningTower": 406
+  },
+  "layout": {
+    "boilerRooms": 8,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 5.3,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "usn-16in-45-mark-5",
+      "barrels": 2,
+      "station": 0.21,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 100
+    },
+    {
+      "name": "2",
+      "gun": "usn-16in-45-mark-5",
+      "barrels": 2,
+      "station": 0.29,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 100
+    },
+    {
+      "name": "3",
+      "gun": "usn-16in-45-mark-5",
+      "barrels": 2,
+      "station": 0.69,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 100
+    },
+    {
+      "name": "4",
+      "gun": "usn-16in-45-mark-5",
+      "barrels": 2,
+      "station": 0.77,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 100
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "usn-5in-51-mark-8",
+      "mounts": 12,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": false
+    },
+    {
+      "gun": "usn-5in-25-mark-10",
+      "mounts": 8,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-0-50in-browning-m2",
+      "mounts": 11,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 3,
+    "catapults": 2
+  },
+  "crew": 1080,
+  "sources": [
+    "Wikipedia, \"Colorado-class battleship\": 32,600 tons normal and 33,590 deep load, 624 ft 3 in overall, beam 97 ft 4 in, draught 30 ft 6 in, turbo-electric drive of 28,900 shp on four shafts, eight boilers each in a compartment of its own to port and starboard, 21 knots, 4,570 tons of oil at most, 8,000 nmi at 10 knots (design), belt 13.5 in, deck 3.5 in, turret faces 18 in, barbettes 13 in, conning tower 16 in, five layers of side protection behind 0.75 in bulkheads, turrets to 30 degrees, 5 in/51 reduced to twelve in 1922, eight 5 in/25 from 1928-29, complement 1,080; Maryland bulged by 1 August 1941 and Colorado by 26 February 1942.",
+    "Wikipedia, \"USS West Virginia (BB-48)\": eleven 0.50 in machine guns by December 1941, old 3 in guns put back in 1941, no 1.1 in mounts yet.",
+    "Norman Friedman, U.S. Battleships: An Illustrated Design History (1985), as cited by the Wikipedia articles used.",
+    "NavWeaps (navweaps.com), \"USA 16\"/45 (40.6 cm) Mark 5 and Mark 8\" (WNUS_16-45_mk5.php): 30 degrees of elevation and 100 rounds a gun."
+  ],
+  "notes": "Colorado, Maryland and West Virginia before their wartime refits, largely as built, since they were never modernised between the wars. Displacement is normal and deep load as built; by 1941 they were heavier. Beam is without bulges: Maryland had been bulged in 1941, for which no beam was found. Endurance is the design figure, which the class article sets against Breyer's 10,000 nmi. Crew is the as-built complement. The 0.50 in count is West Virginia's; she also had 3 in/50 guns put back in 1941, left out because no count was found. Two catapults and three floatplanes are as for the other battleships; the class article gives none. Engine rooms are the two turbo-generator rooms, as in the Tennessee class this one repeats. The depth of the torpedo defence (17 ft 3 in, as in the Tennessee class) is as remembered from Friedman and was not re-read for this file. Turret stations are judged from profile drawings, not measured from plans."
+}

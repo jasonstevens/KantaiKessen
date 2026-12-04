@@ -1,0 +1,15 @@
+{
+  "name": "Astoria",
+  "class": "new-orleans",
+  "navy": "unitedStates",
+  "commissioned": "1934-04-28",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-08-09",
+    "how": "Gunfire of Japanese cruisers off Savo Island"
+  },
+  "sources": [
+    "Wikipedia, \"USS Astoria (CA-34)\": commissioning and fate.",
+    "Dictionary of American Naval Fighting Ships, \"Astoria\" (CA-34), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs."
+  ]
+}

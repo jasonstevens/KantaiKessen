@@ -1,0 +1,125 @@
+{
+  "name": "Tennessee",
+  "navy": "unitedStates",
+  "type": "battleship",
+  "asOf": "1941-12-07",
+  "displacement": {
+    "standardTons": 32300,
+    "fullLoadTons": 33190
+  },
+  "dimensions": {
+    "lengthM": 190.2,
+    "beamM": 29.7,
+    "draughtM": 9.2
+  },
+  "machinery": {
+    "shaftHorsepower": 28600,
+    "shafts": 4,
+    "boilers": 8,
+    "maxSpeedKnots": 21
+  },
+  "fuel": {
+    "tons": 4656,
+    "enduranceNmi": 20500,
+    "atKnots": 10
+  },
+  "armour": {
+    "belt": 343,
+    "deck": 89,
+    "turretFace": 457,
+    "barbette": 330,
+    "conningTower": 406
+  },
+  "layout": {
+    "boilerRooms": 8,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 5.3,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "usn-14in-50-mark-7",
+      "barrels": 3,
+      "station": 0.21,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 100
+    },
+    {
+      "name": "2",
+      "gun": "usn-14in-50-mark-7",
+      "barrels": 3,
+      "station": 0.29,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 100
+    },
+    {
+      "name": "3",
+      "gun": "usn-14in-50-mark-7",
+      "barrels": 3,
+      "station": 0.69,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 100
+    },
+    {
+      "name": "4",
+      "gun": "usn-14in-50-mark-7",
+      "barrels": 3,
+      "station": 0.77,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 100
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "usn-5in-51-mark-8",
+      "mounts": 12,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": false
+    },
+    {
+      "gun": "usn-5in-25-mark-10",
+      "mounts": 8,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-3in-50-mark-10",
+      "mounts": 2,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-0-50in-browning-m2",
+      "mounts": 8,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 3,
+    "catapults": 2
+  },
+  "crew": 1083,
+  "sources": [
+    "Wikipedia, \"Tennessee-class battleship\": 32,300 tons normal and 33,190 full load (37,948 at emergency load), 624 ft overall, beam 97 ft 5 in, draught 30 ft 2 in, turbo-electric drive of 28,600 shp on four shafts, eight boilers, 21 knots, 4,656 tons of oil at most for 20,500 nmi at 10 knots, belt 13.5 in, main armoured deck 3.5 in, turret faces 18 in, barbettes 13 in, conning tower 16 in, four torpedo bulkheads, turrets to 30 degrees, 5 in/51 reduced to twelve in 1922, eight 5 in/25 from 1928-30, three floatplanes, 57 officers and 1,026 men; the two turbo-generators in compartments of their own on the centreline, the boilers each in a room of its own on either side of them, and three motor rooms.",
+    "Wikipedia, \"USS Tennessee (BB-43)\": eight 0.50 in machine guns from about 1935 and two 3 in guns put back in 1940.",
+    "Norman Friedman, U.S. Battleships: An Illustrated Design History (1985), as cited by the Wikipedia articles used.",
+    "NavWeaps (navweaps.com), \"USA 14\"/50 (35.6 cm) Mark 7, Mark 11 and Mark B\" (WNUS_14-50_mk11.php): California rearmed in the 1930s and Tennessee in 1942; 30 degrees of elevation, 100 rounds a gun."
+  ],
+  "notes": "Tennessee and California before their wartime rebuilding: unlike the older classes they were never modernised between the wars, so the figures are largely as built, with the anti-aircraft guns added since. Displacement is normal and full load as built; by 1941 they were heavier (37,948 tons at emergency load). Fuel and endurance are with full emergency oil. Crew is the as-built complement; the wartime complement in 1941 was larger and was not found. Engine rooms are the two turbo-generator rooms; the four motors were in three rooms abaft them. The second catapult (on turret 3) is recorded for Tennessee from the early 1930s and is assumed for California. The 3 in/50 and 0.50 in counts are Tennessee's; California's were not found. Tennessee still had 14 in/50 Mark 4 guns in December 1941 (NavWeaps: rearmed in 1942), with a 1,400 lb shell; the class is given the Mark 7 that California had. The depth of the torpedo defence (17 ft 3 in) is as remembered from Friedman and was not re-read for this file. Turret stations are judged from profile drawings, not measured from plans."
+}

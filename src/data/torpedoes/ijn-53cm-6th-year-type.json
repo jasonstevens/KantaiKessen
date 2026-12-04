@@ -1,0 +1,26 @@
+{
+  "name": "53 cm 6th Year Type",
+  "navy": "japan",
+  "diameterMm": 533,
+  "warheadKg": 203,
+  "settings": [
+    {
+      "knots": 35,
+      "rangeYards": 7650
+    },
+    {
+      "knots": 32,
+      "rangeYards": 10900
+    },
+    {
+      "knots": 26,
+      "rangeYards": 16400
+    }
+  ],
+  "wake": "visible",
+  "sources": [
+    "NavWeaps (navweaps.com), Tony DiGiulian, \"Torpedoes of Japan: Pre-World War II\" (WTJAP_PreWWII.php), 53 cm 6th Year Type: designed 1917, in service 1918, 1,432 kg, 203 kg Shimose charge, 7,000 m at 35 knots, 10,000 m at 32 knots, 15,000 m at 26 knots, kerosene-air wet-heater.",
+    "John Campbell, Naval Weapons of World War Two (1985), as cited by NavWeaps."
+  ],
+  "notes": "The 53.3 cm torpedo adopted in 1917, carried in December 1941 by the Tenryu and Kuma classes and the Katori-class training cruisers. No faults are on record in the sources used."
+}

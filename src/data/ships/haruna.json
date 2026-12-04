@@ -1,0 +1,15 @@
+{
+  "name": "Haruna",
+  "class": "kongo",
+  "navy": "japan",
+  "commissioned": "1915-04-19",
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-07-28",
+    "how": "Sunk at her moorings at Kure by carrier aircraft"
+  },
+  "sources": [
+    "combinedfleet.com, B. Hackett, S. Kingsepp and L. Ahlberg, \"IJN Haruna: Tabular Record of Movement\".",
+    "Wikipedia, \"Japanese battleship Haruna\", and the works it cites."
+  ]
+}

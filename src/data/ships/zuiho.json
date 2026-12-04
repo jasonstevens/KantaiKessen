@@ -1,0 +1,16 @@
+{
+  "name": "Zuiho",
+  "class": "zuiho",
+  "navy": "japan",
+  "commissioned": "1940-12-27",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-10-25",
+    "how": "Carrier aircraft off Cape Engaño"
+  },
+  "sources": [
+    "combinedfleet.com, A. Tully and others, \"IJN Zuiho: Tabular Record of Movement\".",
+    "Wikipedia, \"Japanese aircraft carrier Zuihō\", and the works it cites."
+  ],
+  "notes": "The date is her completion as a carrier at Yokosuka; she was laid down as the submarine tender Takasaki."
+}

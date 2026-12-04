@@ -1,18 +1,25 @@
 import { useEffect, useRef, useState } from 'react'
-import type { TaskForce } from '../../sim/unit/taskForce.ts'
+import type { Side, TaskForce } from '../../sim/unit/taskForce.ts'
+import type { BaseView } from '../../sim/view.ts'
 import { inChart } from '../../sim/world/extent.ts'
 import type { Position } from '../../sim/world/geometry.ts'
 import { formatPosition } from '../format.ts'
 import { drawChart } from './draw.ts'
 import { type LandPiece, type LandTile, loadCoarseLand, loadFineLand } from './land.ts'
+import { scaleBar } from './scaleBar.ts'
 import { type Camera, type ChartView, type Size, clampCamera, initialCamera, panBy, project, unproject, zoomAbout } from './projection.ts'
 
 interface ChartProps {
   taskForces: readonly TaskForce[]
+  bases: readonly BaseView[]
+  /** The side looking at the chart. */
+  side: Side
   selectedId: number | undefined
+  selectedBaseId: string | undefined
   /** When set, the next click on the chart places something there instead of selecting. */
   placing: boolean
-  onSelect: (id: number | undefined) => void
+  /** A click on the chart: the task force under it, else the base under it, else neither. */
+  onSelect: (taskForceId: number | undefined, baseId: string | undefined) => void
   onPlace: (position: Position) => void
   /** A right-click on the chart: where the selected task force is to go. */
   onDestination: (position: Position) => void
@@ -22,6 +29,8 @@ interface ChartProps {
 const PICK_RADIUS = 14
 /** A press that moves further than this is a drag, not a click. */
 const DRAG_THRESHOLD = 4
+/** The scale bar is the longest round length of arc no wider than this. */
+const SCALE_BAR_PIXELS = 160
 /** How long the chart takes to morph between its projections. */
 const MORPH_MS = 900
 /** Where the browser keeps which projection the chart was last in. */
@@ -36,7 +45,7 @@ function storedGlobe(): boolean {
 }
 
 export function Chart(props: ChartProps) {
-  const { taskForces, selectedId, placing, onSelect, onPlace, onDestination } = props
+  const { taskForces, bases, side, selectedId, selectedBaseId, placing, onSelect, onPlace, onDestination } = props
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [size, setSize] = useState<Size>({ width: 0, height: 0 })
   const [camera, setCamera] = useState<Camera>()
@@ -114,8 +123,11 @@ export function Chart(props: ChartProps) {
       canvas.width = Math.round(size.width * pixelRatio)
       canvas.height = Math.round(size.height * pixelRatio)
     }
-    drawChart(context, { view, land: { coarse, fine }, taskForces, selectedId }, pixelRatio)
+    drawChart(context, { view, land: { coarse, fine }, taskForces, bases, side, selectedId, selectedBaseId }, pixelRatio)
   })
+
+  /** The scale at the centre of the view, where it is true in both projections. */
+  const bar = view && scaleBar(view.camera.scale, SCALE_BAR_PIXELS)
 
   function moveCamera(next: Camera): void {
     latestCamera.current = next
@@ -167,6 +179,25 @@ export function Chart(props: ChartProps) {
     return best
   }
 
+  function baseAt(event: React.MouseEvent): string | undefined {
+    if (!view) return undefined
+    const bounds = event.currentTarget.getBoundingClientRect()
+    const x = event.clientX - bounds.left
+    const y = event.clientY - bounds.top
+    let best: string | undefined
+    let bestDistance = PICK_RADIUS
+    for (const base of bases) {
+      const at = project(view, base.position)
+      if (!at) continue
+      const distance = Math.hypot(at.x - x, at.y - y)
+      if (distance <= bestDistance) {
+        best = base.id
+        bestDistance = distance
+      }
+    }
+    return best
+  }
+
   function choose(nextGlobe: boolean): void {
     // The morph starts from the camera as it is shown, so it doesn't jump on the first frame.
     if (view) moveCamera(view.camera)
@@ -207,7 +238,8 @@ export function Chart(props: ChartProps) {
             const position = positionAt(event)
             if (position) onPlace(position)
           } else {
-            onSelect(taskForceAt(event))
+            const taskForceId = taskForceAt(event)
+            onSelect(taskForceId, taskForceId === undefined ? baseAt(event) : undefined)
           }
         }}
         onPointerLeave={() => setPointer(undefined)}
@@ -221,6 +253,14 @@ export function Chart(props: ChartProps) {
         <button type="button" aria-pressed={!globe} onClick={() => choose(false)}>Mercator</button>
         <button type="button" aria-pressed={globe} onClick={() => choose(true)}>Globe</button>
       </div>
+      {bar && (
+        <div className="chart-scale" aria-label={`Scale: ${bar.arc} is ${bar.nauticalMiles}, or ${bar.distance}`}>
+          <span>{bar.arc} · {bar.nauticalMiles} · {bar.distance}</span>
+          <span className="chart-scale-bar" style={{ width: bar.pixels }}>
+            {bar.kilometrePixels !== undefined && <span className="chart-scale-mark" style={{ left: bar.kilometrePixels }}>1 km</span>}
+          </span>
+        </div>
+      )}
       {pointer && <div className="chart-readout">{formatPosition(pointer)}</div>}
     </div>
   )

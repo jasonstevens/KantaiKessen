@@ -1,0 +1,145 @@
+{
+  "name": "8\"/55 Mark 9",
+  "navy": "unitedStates",
+  "calibreMm": 203.2,
+  "barrelLengthCalibres": 55,
+  "shells": [
+    {
+      "kind": "armourPiercing",
+      "weightKg": 118,
+      "burstingChargeKg": 1.7,
+      "muzzleVelocityMps": 853
+    },
+    {
+      "kind": "common",
+      "weightKg": 118,
+      "burstingChargeKg": 4.7,
+      "muzzleVelocityMps": 853
+    },
+    {
+      "kind": "highExplosive",
+      "weightKg": 118,
+      "burstingChargeKg": 9.7,
+      "muzzleVelocityMps": 853
+    }
+  ],
+  "roundsPerMinute": 3,
+  "maxRange": {
+    "yards": 32330,
+    "elevationDegrees": 45
+  },
+  "published": [
+    {
+      "rangeYards": 4000,
+      "elevationDegrees": 1.58,
+      "timeOfFlightSeconds": 4.66,
+      "angleOfFallDegrees": 1.78,
+      "strikingVelocityMps": 721
+    },
+    {
+      "rangeYards": 8000,
+      "elevationDegrees": 3.55,
+      "timeOfFlightSeconds": 10.23,
+      "angleOfFallDegrees": 4.5,
+      "strikingVelocityMps": 603
+    },
+    {
+      "rangeYards": 9000,
+      "sidePenetrationMm": 254
+    },
+    {
+      "rangeYards": 10000,
+      "elevationDegrees": 4.78,
+      "timeOfFlightSeconds": 13.43,
+      "angleOfFallDegrees": 6.42,
+      "strikingVelocityMps": 549
+    },
+    {
+      "rangeYards": 12400,
+      "sidePenetrationMm": 203
+    },
+    {
+      "rangeYards": 13500,
+      "deckPenetrationMm": 25
+    },
+    {
+      "rangeYards": 16000,
+      "elevationDegrees": 9.65,
+      "timeOfFlightSeconds": 25.25,
+      "angleOfFallDegrees": 15.42,
+      "strikingVelocityMps": 421
+    },
+    {
+      "rangeYards": 16600,
+      "sidePenetrationMm": 152
+    },
+    {
+      "rangeYards": 17600,
+      "deckPenetrationMm": 38
+    },
+    {
+      "rangeYards": 19500,
+      "sidePenetrationMm": 127
+    },
+    {
+      "rangeYards": 20000,
+      "elevationDegrees": 14.23,
+      "timeOfFlightSeconds": 35.23,
+      "angleOfFallDegrees": 24.38,
+      "strikingVelocityMps": 374
+    },
+    {
+      "rangeYards": 21200,
+      "deckPenetrationMm": 51
+    },
+    {
+      "rangeYards": 23600,
+      "sidePenetrationMm": 102
+    },
+    {
+      "rangeYards": 26000,
+      "elevationDegrees": 24.1,
+      "timeOfFlightSeconds": 53.92,
+      "angleOfFallDegrees": 40.4,
+      "strikingVelocityMps": 359
+    },
+    {
+      "rangeYards": 26400,
+      "deckPenetrationMm": 76
+    },
+    {
+      "rangeYards": 29600,
+      "sidePenetrationMm": 76
+    },
+    {
+      "rangeYards": 30000,
+      "elevationDegrees": 33.83,
+      "timeOfFlightSeconds": 70.6,
+      "angleOfFallDegrees": 51.37,
+      "strikingVelocityMps": 374
+    },
+    {
+      "rangeYards": 30200,
+      "deckPenetrationMm": 102
+    },
+    {
+      "rangeYards": 32000,
+      "elevationDegrees": 42.03,
+      "timeOfFlightSeconds": 83.45,
+      "angleOfFallDegrees": 57.95,
+      "strikingVelocityMps": 391
+    },
+    {
+      "rangeYards": 32330,
+      "elevationDegrees": 45,
+      "timeOfFlightSeconds": 87.98,
+      "angleOfFallDegrees": 60,
+      "strikingVelocityMps": 397
+    }
+  ],
+  "sources": [
+    "NavWeaps (navweaps.com), Tony DiGiulian, \"USA 8\"/55 (20.3 cm) Marks 9, 10, 11, 13 and 14\" (WNUS_8-55_mk9.php): AP Mark 19 260 lb with 3.64 lb burster, Special Common Mark 17 260 lb with 10.38 lb burster, HC Mark 24 260 lb with 21.34 lb burster, 2,800 ft/s, 3-4 rounds a minute, mounts elevating to 41 degrees, the range table for the 260 lb AP and common shells at 2,800 ft/s (32,330 yards at 45 degrees), and AP penetration from 1942 curves.",
+    "John Campbell, Naval Weapons of World War Two (1985), United States section, which NavWeaps follows with the Bureau of Ordnance range tables."
+  ],
+  "notes": "The 8 in gun of the Lexington-class carriers and the Pensacola, Northampton and Portland classes and three of the New Orleans class; none of them fired the later super-heavy shell. The published table runs to 45 degrees; the mounts elevated to 41, for about 32,000 yards. Rate of fire is the lower published figure. Lines giving only penetration are from the 1942 curves, read at the ranges NavWeaps tabulates. The high-capacity shell was a wartime issue."
+}

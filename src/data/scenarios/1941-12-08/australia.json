@@ -1,0 +1,44 @@
+{
+  "forces": [],
+  "ports": [
+    {
+      "base": "port-moresby",
+      "ships": [
+        "adelaide"
+      ],
+      "notes": "Arrived on 7 December with a convoy from Sydney and left on the 9th."
+    },
+    {
+      "base": "sydney",
+      "ships": [
+        "canberra",
+        "perth"
+      ],
+      "notes": "Both lay at Sydney; they sailed together on 12 December to cover a convoy to New Caledonia and on to Brisbane."
+    }
+  ],
+  "laidUp": [],
+  "elsewhere": [
+    {
+      "ship": "hobart",
+      "where": "Alexandria, with the Mediterranean Fleet; released on 9 December and sent east through the Canal.",
+      "arrives": {
+        "date": "1941-12-18",
+        "base": "colombo"
+      }
+    },
+    {
+      "ship": "australia",
+      "where": "On passage home from South African waters: ordered on 3 December to hand troop convoy WS 12X to Dorsetshire and return to Australia. Her daily run isn't recorded and she may already have been east of 60 E in the southern Indian Ocean; she was at Sydney by 24 December.",
+      "arrives": {
+        "date": "1941-12-24",
+        "base": "sydney"
+      }
+    }
+  ],
+  "sources": [
+    "G. Hermon Gill, Royal Australian Navy 1939-1942 and 1942-1945 (Australia in the War of 1939-1945).",
+    "uboat.net, Allied Warships: the dated event entries and daily position maps of each ship named.",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2 (the chronology of each ship named)."
+  ]
+}

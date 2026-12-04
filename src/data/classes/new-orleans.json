@@ -1,0 +1,110 @@
+{
+  "name": "New Orleans",
+  "navy": "unitedStates",
+  "type": "heavyCruiser",
+  "asOf": "1941-12-07",
+  "displacement": {
+    "standardTons": 10136,
+    "fullLoadTons": 12463
+  },
+  "dimensions": {
+    "lengthM": 179.2,
+    "beamM": 18.8,
+    "draughtM": 6.93
+  },
+  "machinery": {
+    "shaftHorsepower": 107000,
+    "shafts": 4,
+    "boilers": 8,
+    "maxSpeedKnots": 32.7
+  },
+  "fuel": {
+    "tons": 1861,
+    "enduranceNmi": 10000,
+    "atKnots": 15
+  },
+  "armour": {
+    "belt": 127,
+    "deck": 57,
+    "turretFace": 203,
+    "barbette": 127,
+    "conningTower": 127
+  },
+  "layout": {
+    "boilerRooms": 4,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "usn-8in-55-mark-9",
+      "barrels": 3,
+      "station": 0.19,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 41,
+      "roundsPerGun": 150
+    },
+    {
+      "name": "2",
+      "gun": "usn-8in-55-mark-9",
+      "barrels": 3,
+      "station": 0.26,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 41,
+      "roundsPerGun": 150
+    },
+    {
+      "name": "3",
+      "gun": "usn-8in-55-mark-9",
+      "barrels": 3,
+      "station": 0.78,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 41,
+      "roundsPerGun": 150
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "usn-5in-25-mark-10",
+      "mounts": 8,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-1-1in-75-mark-1",
+      "mounts": 4,
+      "barrels": 4,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-0-50in-browning-m2",
+      "mounts": 8,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 4,
+    "catapults": 2
+  },
+  "crew": 868,
+  "sources": [
+    "Navypedia (navypedia.org), \"NEW ORLEANS heavy cruisers (1934-1937)\" (read from the Internet Archive copy), after Conway's All the World's Fighting Ships 1922-1946: 10,136 tons standard and 12,463 full load; 179.2 m overall, 18.8 m beam, 6.93 m at full load; four shafts, eight Babcock & Wilcox boilers, 107,000 shp, 32.7 knots; oil 1,241 tons normal and 1,861 at most; 10,000 nmi at 15 knots; belt 127-76 mm, deck 57 mm, turret faces 203 mm, conning tower 127 mm; barbettes 127 mm in New Orleans, Astoria and Minneapolis, 152 mm in Tuscaloosa and San Francisco, 133 mm in Quincy and Vincennes; the machinery laid out in line, not en echelon as in the earlier classes; complement 868; quadruple 1.1 in mounts: four in Astoria from June 1941, in New Orleans and Minneapolis from November 1941, and in the other four between December 1941 and April 1942.",
+    "Wikipedia, \"New Orleans-class cruiser\": eight 5 in/25 and eight 0.50 in machine guns; 2,195 tons of bunker oil for about 9,000 nmi at 10 knots or 5,280 at 20.",
+    "NavWeaps (navweaps.com), \"USA 8\"/55 (20.3 cm) Marks 9, 10, 11, 13 and 14\" (WNUS_8-55_mk9.php): mounts and turrets elevating to 41 degrees, magazines for 150 rounds a gun, and which ships carried the Mark 9.",
+    "Norman Friedman, U.S. Cruisers: An Illustrated Design History (1984), as cited by the Wikipedia articles used.",
+    "Conway's All the World's Fighting Ships 1922-1946 (1980), United States section, by way of Navypedia.",
+    "US Navy Bureau of Ships War Damage Report No. 29 on Quincy, Astoria and Vincennes (Savo Island), and the Dictionary of American Naval Fighting Ships on Vincennes and Minneapolis: firerooms numbered 1 to 4 and two engine rooms."
+  ],
+  "notes": "New Orleans, Astoria and Minneapolis in December 1941: the three of the class with the 8 in Mark 9 gun and 127 mm barbettes. The four with the lighter Mark 12 gun are the class \"tuscaloosa\". Fuel is the greatest oil stowage as Navypedia gives it; Wikipedia gives 2,195 tons. Crew is the designed complement; no wartime figure was found. Torpedo defence: no anti-torpedo bulkhead system or bulge, so 0. Four firerooms ahead of two engine rooms, in line; no centreline bulkhead is recorded in the sources read. Turret stations are judged from profile drawings, not measured from plans."
+}

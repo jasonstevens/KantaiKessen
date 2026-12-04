@@ -1,0 +1,15 @@
+{
+  "name": "Boise",
+  "class": "brooklyn",
+  "navy": "unitedStates",
+  "commissioned": "1938-08-12",
+  "fate": {
+    "kind": "survived",
+    "date": "1946-07-01",
+    "how": "Decommissioned; sold to Argentina 1951"
+  },
+  "sources": [
+    "Wikipedia, \"USS Boise (CL-47)\": commissioning and fate.",
+    "Dictionary of American Naval Fighting Ships, \"Boise\" (CL-47), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs."
+  ]
+}

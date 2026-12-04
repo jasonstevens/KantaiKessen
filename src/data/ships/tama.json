@@ -1,0 +1,15 @@
+{
+  "name": "Tama",
+  "class": "kuma",
+  "navy": "japan",
+  "commissioned": "1921-01-29",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-10-25",
+    "how": "Torpedoed by USS Jallao after air attack off Cape Engano"
+  },
+  "sources": [
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Tama: Tabular Record of Movement\" (tama_t.htm).",
+    "Wikipedia, \"Japanese cruiser Tama\", and the works it cites."
+  ]
+}

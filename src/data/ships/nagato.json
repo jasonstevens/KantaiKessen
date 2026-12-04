@@ -1,0 +1,15 @@
+{
+  "name": "Nagato",
+  "class": "nagato",
+  "navy": "japan",
+  "commissioned": "1920-11-25",
+  "fate": {
+    "kind": "survived",
+    "date": "1945-09-15",
+    "how": "Surrendered at Yokosuka and struck; expended in the Bikini atomic tests, July 1946"
+  },
+  "sources": [
+    "combinedfleet.com, B. Hackett, S. Kingsepp and L. Ahlberg, \"IJN Nagato: Tabular Record of Movement\".",
+    "Wikipedia, \"Japanese battleship Nagato\", and the works it cites."
+  ]
+}

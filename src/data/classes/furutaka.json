@@ -1,0 +1,117 @@
+{
+  "name": "Furutaka",
+  "navy": "japan",
+  "type": "heavyCruiser",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 8700,
+    "fullLoadTons": 10507
+  },
+  "dimensions": {
+    "lengthM": 185.17,
+    "beamM": 16.93,
+    "draughtM": 5.61
+  },
+  "machinery": {
+    "shaftHorsepower": 103390,
+    "shafts": 4,
+    "boilers": 10,
+    "maxSpeedKnots": 32.95
+  },
+  "fuel": {
+    "tons": 1858,
+    "enduranceNmi": 7000,
+    "atKnots": 14
+  },
+  "armour": {
+    "belt": 76,
+    "deck": 35,
+    "turretFace": 25,
+    "barbette": 25,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 7,
+    "engineRooms": 4,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0.2,
+    "centrelineBulkhead": true
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "ijn-20cm-50-3rd-year-type-no-2",
+      "barrels": 2,
+      "station": 0.17,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 55,
+      "roundsPerGun": 120
+    },
+    {
+      "name": "2",
+      "gun": "ijn-20cm-50-3rd-year-type-no-2",
+      "barrels": 2,
+      "station": 0.24,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 55,
+      "roundsPerGun": 120
+    },
+    {
+      "name": "3",
+      "gun": "ijn-20cm-50-3rd-year-type-no-2",
+      "barrels": 2,
+      "station": 0.8,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 55,
+      "roundsPerGun": 120
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "ijn-12cm-45-10th-year-type",
+      "mounts": 4,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 4,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-13mm-76-type-93",
+      "mounts": 2,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "ijn-61cm-type-93",
+      "mounts": 2,
+      "tubes": 4,
+      "placing": "sides",
+      "reloads": 8
+    }
+  ],
+  "aircraft": {
+    "carried": 2,
+    "catapults": 1
+  },
+  "crew": 639,
+  "sources": [
+    "Wikipedia (Japanese), \"古鷹型重巡洋艦\", and the works it cites: the figures after the 1937-39 reconstruction (8,700 tons standard, 10,507 tons on trial, beam 16.926 m, draught 5.61 m, 103,390 shp and 32.95 knots on trial, 1,858 tons of oil, crew 639, armour, 16 Type 93 torpedoes) and the arrangement of the boiler and engine rooms.",
+    "Wikipedia, \"Furutaka-class cruiser\" and \"Japanese cruiser Furutaka\", and the works they cite.",
+    "combinedfleet.com, B. Hackett and S. Kingsepp, Tabular Records of Movement of Furutaka and Kako (the refits and the armament fitted at each).",
+    "E. Lacroix and L. Wells, Japanese Cruisers of the Pacific War (1997), as cited by those articles and by NavWeaps.",
+    "NavWeaps, \"Japan 20 cm/50 (8\") 3rd Year Type No. 2\": the mounts by class, their elevation, and 120 to 126 rounds a gun."
+  ],
+  "notes": "Furutaka and Kako as rebuilt in 1936-39: three twin 20.3 cm turrets in place of six single mounts, ten oil-fired boilers, bulges, two quadruple torpedo mounts on the upper deck with eight reloads (16 torpedoes; Type 90 at first, Type 93 from 1940). The larger displacement figure is the trial displacement after reconstruction, the heaviest state in the sources used; no full-load figure was found, so it understates full load. Endurance is the 7,000 miles at 14 knots the Japanese article gives without distinguishing before and after the rebuild. The Model E2 turrets elevated to 55 degrees. No armoured conning tower. Turret stations are judged from profile drawings, not measured from plans. Layout figures the schema requires that are not in the sources used are flagged here: boiler rooms are the seven of the ship as built (four across, three of them split by a centreline bulkhead), assumed kept when ten boilers replaced twelve; engine rooms are taken as four, two each side of the centreline bulkhead the Japanese article describes; the torpedo defence depth is an estimate, half the growth in beam from 16.55 m to 16.926 m when the bulges were added."
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Tarakan",
+  "position": {
+    "lat": 3.2,
+    "lon": 117.75
+  },
+  "owners": [
+    {
+      "from": "1941-01-01",
+      "side": "allies",
+      "navy": "netherlands"
+    },
+    {
+      "from": "1942-01-12",
+      "side": "japan",
+      "navy": "japan"
+    },
+    {
+      "from": "1945-05-01",
+      "side": "allies",
+      "navy": "australia"
+    }
+  ],
+  "port": "harbour",
+  "sources": [
+    "Position: the roadstead south-east of Tarakan Island, Borneo, from the charted position of the island (about 3-20 N, 117-35 E); the oil port of Lingkas is on its south-west side.",
+    "Wikipedia, \"USS Marblehead (CL-12)\", quoting her war diary: at anchor at Tarakan from 29 November 1941.",
+    "S. E. Morison, History of United States Naval Operations in World War II, vol. 3, and the Australian official history (G. Long, The Final Campaigns): the Japanese landing of 11 January 1942, the Dutch surrender on the 12th, and the Australian landing of 1 May 1945."
+  ]
+}

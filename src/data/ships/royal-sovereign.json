@@ -1,0 +1,14 @@
+{
+  "name": "Royal Sovereign",
+  "class": "revenge",
+  "navy": "britain",
+  "commissioned": "1916-04-18",
+  "fate": {
+    "kind": "survived",
+    "how": "Lent to the Soviet Navy as Arkhangelsk, 1944-49; scrapped 1949"
+  },
+  "sources": [
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Royal Sovereign\".",
+    "uboat.net, Allied Warships: HMS Royal Sovereign."
+  ]
+}

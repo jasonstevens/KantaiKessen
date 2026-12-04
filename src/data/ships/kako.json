@@ -1,0 +1,15 @@
+{
+  "name": "Kako",
+  "class": "furutaka",
+  "navy": "japan",
+  "commissioned": "1926-07-20",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-08-10",
+    "how": "Torpedoed by USS S-44 off Simbari Island, near Kavieng"
+  },
+  "sources": [
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Kako: Tabular Record of Movement\" (kako_t.htm).",
+    "Wikipedia, \"Japanese cruiser Kako\", and the works it cites."
+  ]
+}

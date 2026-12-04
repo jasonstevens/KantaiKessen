@@ -1,0 +1,16 @@
+{
+  "name": "Shoho",
+  "class": "zuiho",
+  "navy": "japan",
+  "commissioned": "1941-11-30",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-05-07",
+    "how": "Aircraft of USS Lexington and Yorktown in the Coral Sea"
+  },
+  "sources": [
+    "combinedfleet.com, A. Tully and others, \"IJN Shoho: Tabular Record of Movement\".",
+    "Wikipedia, \"Japanese aircraft carrier Shōhō\", and the works it cites."
+  ],
+  "notes": "The date is her commissioning as a carrier at Yokosuka under the name Shoho, as the tabular record has it; she had commissioned as the submarine tender Tsurugizaki on 15 January 1939. Wikipedia dates the end of the conversion work to 26 January 1942."
+}

@@ -1,0 +1,109 @@
+{
+  "name": "5\"/51 Mark 8",
+  "navy": "unitedStates",
+  "calibreMm": 127,
+  "barrelLengthCalibres": 51,
+  "shells": [
+    {
+      "kind": "common",
+      "weightKg": 22.7,
+      "burstingChargeKg": 0.78,
+      "muzzleVelocityMps": 960
+    },
+    {
+      "kind": "armourPiercing",
+      "weightKg": 22.7,
+      "burstingChargeKg": 0.77,
+      "muzzleVelocityMps": 960
+    }
+  ],
+  "roundsPerMinute": 8,
+  "maxRange": {
+    "yards": 18900,
+    "elevationDegrees": 25.23
+  },
+  "published": [
+    {
+      "rangeYards": 1000,
+      "elevationDegrees": 0.3,
+      "timeOfFlightSeconds": 1,
+      "angleOfFallDegrees": 0.32,
+      "strikingVelocityMps": 867
+    },
+    {
+      "rangeYards": 2000,
+      "elevationDegrees": 0.64,
+      "timeOfFlightSeconds": 2.1,
+      "angleOfFallDegrees": 0.73,
+      "strikingVelocityMps": 783
+    },
+    {
+      "rangeYards": 4000,
+      "elevationDegrees": 1.49,
+      "timeOfFlightSeconds": 4.7,
+      "angleOfFallDegrees": 1.97,
+      "strikingVelocityMps": 630
+    },
+    {
+      "rangeYards": 6000,
+      "elevationDegrees": 2.64,
+      "timeOfFlightSeconds": 7.94,
+      "angleOfFallDegrees": 4.05,
+      "strikingVelocityMps": 503
+    },
+    {
+      "rangeYards": 8000,
+      "elevationDegrees": 4.24,
+      "timeOfFlightSeconds": 12.01,
+      "angleOfFallDegrees": 7.55,
+      "strikingVelocityMps": 402
+    },
+    {
+      "rangeYards": 10000,
+      "elevationDegrees": 6.44,
+      "timeOfFlightSeconds": 17,
+      "angleOfFallDegrees": 12.8,
+      "strikingVelocityMps": 337
+    },
+    {
+      "rangeYards": 12000,
+      "elevationDegrees": 9.34,
+      "timeOfFlightSeconds": 22.76,
+      "angleOfFallDegrees": 19.5,
+      "strikingVelocityMps": 309
+    },
+    {
+      "rangeYards": 14000,
+      "elevationDegrees": 12.93,
+      "timeOfFlightSeconds": 29.16,
+      "angleOfFallDegrees": 26.95,
+      "strikingVelocityMps": 297
+    },
+    {
+      "rangeYards": 16000,
+      "elevationDegrees": 17.26,
+      "timeOfFlightSeconds": 36.25,
+      "angleOfFallDegrees": 34.67,
+      "strikingVelocityMps": 295
+    },
+    {
+      "rangeYards": 18000,
+      "elevationDegrees": 22.54,
+      "timeOfFlightSeconds": 44.25,
+      "angleOfFallDegrees": 42.17,
+      "strikingVelocityMps": 299
+    },
+    {
+      "rangeYards": 18900,
+      "elevationDegrees": 25.23,
+      "timeOfFlightSeconds": 48.24,
+      "angleOfFallDegrees": 45.52,
+      "strikingVelocityMps": 303
+    }
+  ],
+  "sources": [
+    "NavWeaps (navweaps.com), Tony DiGiulian, \"USA 5\"/51 (12.7 cm) Marks 7, 8, 9, 14 and 15\" (WNUS_5-51_mk7.php): Common Mark 15 50 lb with 1.73 lb burster, AP 50 lb with 1.7 lb burster, 3,150 ft/s new gun, 8-9 rounds a minute, the range table for the 50 lb shell at 3,150 ft/s from Range and Ballistic Tables 1935 (18,900 yards at 25.23 degrees), and AP penetration from 1942 curves.",
+    "John Campbell, Naval Weapons of World War Two (1985), United States section, which NavWeaps follows with the Bureau of Ordnance range tables."
+  ],
+  "notes": "The anti-surface secondary gun of every US battleship from the Florida class to the Colorado class, in Marks 7, 8 and 15 on single pedestal mounts; it could not engage aircraft. One file stands for all its marks, which shared ammunition and ballistics. The published lines are the trajectory of the 50 lb shell, common and armour-piercing alike. NavWeaps credits the armour-piercing shell with 4.0 in of side armour at 3,200 yards, 3.0 in at 5,200 and 2.0 in at 8,000; these are not in the lines above because the first shell is the common one. The battleship mounts elevated to 20 or 25 degrees, so the last line was at or just past what they could reach."
+}

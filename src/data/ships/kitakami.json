@@ -1,0 +1,16 @@
+{
+  "name": "Kitakami",
+  "class": "kitakami",
+  "navy": "japan",
+  "commissioned": "1921-04-15",
+  "fate": {
+    "kind": "survived",
+    "date": "1945-11-30",
+    "how": "Damaged by carrier aircraft near Kure in July 1945; struck off and scrapped 1946-47"
+  },
+  "sources": [
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Kitakami: Tabular Record of Movement\" (kitakami_t.htm).",
+    "Wikipedia, \"Japanese cruiser Kitakami\", and the works it cites."
+  ],
+  "notes": "The fate date is her removal from the Navy List."
+}

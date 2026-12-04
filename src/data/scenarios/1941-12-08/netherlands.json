@@ -1,0 +1,65 @@
+{
+  "forces": [
+    {
+      "name": "Tromp, patrol north of Karimata Strait",
+      "side": "allies",
+      "position": {
+        "lat": -0.16,
+        "lon": 108.05
+      },
+      "speedKnots": 12,
+      "boundFor": "surabaya",
+      "ships": [
+        "tromp"
+      ],
+      "fix": "estimated",
+      "notes": "Tromp patrolled north of Karimata Strait from 5 December and returned to Surabaya on the 9th. uboat.net maps her at noon (local) on 6 December in 02-21S 107-45E and at noon on 8 December in 00-04N 108-05E; the instant is 0730 local on the 8th and she is placed a few miles short of the second fix. The speed is assumed."
+    },
+    {
+      "name": "Java, to Singapore",
+      "side": "allies",
+      "position": {
+        "lat": -5.3,
+        "lon": 109.5
+      },
+      "speedKnots": 20,
+      "boundFor": "singapore",
+      "ships": [
+        "java"
+      ],
+      "fix": "estimated",
+      "notes": "Java was ordered to leave Surabaya on 7 December and make for Singapore at 20 knots to work under the British Commander-in-Chief, and was on her way on the 8th (netherlandsnavy.nl). The hour she sailed isn't recorded: she is placed in the Java Sea some 200 miles out on the direct track."
+    }
+  ],
+  "ports": [
+    {
+      "base": "surabaya",
+      "ships": [
+        "de-ruyter"
+      ],
+      "notes": "Flagship of Rear-Admiral Doorman's squadron, which was patrolling the eastern approaches to the Java Sea in the first week of December. No position for her on the day was found: Surabaya is her base and last known port."
+    }
+  ],
+  "laidUp": [
+    {
+      "ship": "sumatra",
+      "base": "surabaya",
+      "until": "1942-02-03",
+      "why": "Out of commission at the naval dockyard for a long refit, her machinery dismantled. Hurriedly recommissioned on 27 January 1942 and sailed on two shafts for Ceylon about 3 February, reaching Trincomalee on the 15th."
+    }
+  ],
+  "elsewhere": [
+    {
+      "ship": "jacob-van-heemskerck",
+      "where": "Home waters and the Atlantic, on convoy escort from British ports; sent east in January 1942.",
+      "arrives": {
+        "date": "1942-02-21",
+        "base": "colombo"
+      }
+    }
+  ],
+  "sources": [
+    "netherlandsnavy.nl (Jan Visser), ship histories of De Ruyter, Java, Sumatra, Tromp and Jacob van Heemskerck.",
+    "uboat.net, Allied Warships: the dated event entries and daily position maps of each ship named."
+  ]
+}

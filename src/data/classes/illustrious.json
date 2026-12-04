@@ -1,0 +1,83 @@
+{
+  "name": "Illustrious class",
+  "navy": "britain",
+  "type": "fleetCarrier",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 23000,
+    "fullLoadTons": 28210
+  },
+  "dimensions": {
+    "lengthM": 225.6,
+    "beamM": 29.2,
+    "draughtM": 8.8
+  },
+  "machinery": {
+    "shaftHorsepower": 111000,
+    "shafts": 3,
+    "boilers": 6,
+    "maxSpeedKnots": 30.5
+  },
+  "fuel": {
+    "tons": 4850,
+    "enduranceNmi": 10700,
+    "atKnots": 10
+  },
+  "armour": {
+    "belt": 114,
+    "deck": 76,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0,
+    "flightDeck": 76
+  },
+  "layout": {
+    "boilerRooms": 3,
+    "engineRooms": 3,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 3.0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "rn-4-5in-45-mark-iii",
+      "mounts": 8,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-2pdr-39-mark-viii",
+      "mounts": 6,
+      "barrels": 8,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-20mm-70-oerlikon",
+      "mounts": 10,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 36,
+    "catapults": 1,
+    "flightDeck": {
+      "lengthM": 226,
+      "widthM": 29.0,
+      "lifts": 2,
+      "hangarDecks": 1
+    }
+  },
+  "crew": 1299,
+  "sources": [
+    "Conway's All the World's Fighting Ships 1922-1946 (1980)",
+    "N. Friedman, British Carrier Aviation (1988).",
+    "Wikipedia, \"Illustrious-class aircraft carrier\", and the works it cites."
+  ],
+  "notes": "Illustrious and Formidable. The hangar was an armoured box: 3-inch flight deck, 4.5-inch sides. 36 aircraft was the designed stowage; with a deck park they carried about 40 in 1942. The flight deck length is overall, round-downs included. The Oerlikon count is about what each carried in early 1942 and varied. Stations along the hull are judged from profile drawings. The depth of torpedo protection and the count of machinery rooms are as near as the published plans and descriptions allow and should be read as approximate."
+}

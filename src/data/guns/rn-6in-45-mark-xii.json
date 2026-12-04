@@ -1,0 +1,52 @@
+{
+  "name": "6-inch BL Mark XII",
+  "navy": "britain",
+  "calibreMm": 152.4,
+  "barrelLengthCalibres": 45,
+  "shells": [
+    {
+      "kind": "common",
+      "weightKg": 45.36,
+      "burstingChargeKg": 3.4,
+      "muzzleVelocityMps": 853
+    },
+    {
+      "kind": "highExplosive",
+      "weightKg": 45.3,
+      "burstingChargeKg": 6.0,
+      "muzzleVelocityMps": 853
+    }
+  ],
+  "roundsPerMinute": 6,
+  "maxRange": {
+    "yards": 21500,
+    "elevationDegrees": 40
+  },
+  "published": [
+    {
+      "rangeYards": 7500,
+      "sidePenetrationMm": 89
+    },
+    {
+      "rangeYards": 13500,
+      "elevationDegrees": 15
+    },
+    {
+      "rangeYards": 15660,
+      "elevationDegrees": 20
+    },
+    {
+      "rangeYards": 18750,
+      "elevationDegrees": 30
+    },
+    {
+      "rangeYards": 21500,
+      "elevationDegrees": 40
+    }
+  ],
+  "sources": [
+    "NavWeaps (navweaps.com), \"6\\\"/45 (15.2 cm) BL Mark XII\": 100 lb CPBC shell at 2,800 fps, ranges by elevation, penetration at 7,500 yards, rate of fire (5 to 7 rounds a minute).",
+    "J. Campbell, Naval Weapons of World War Two (1985)."
+  ],
+  "notes": "Ranges are for the 100 lb shell. Mountings differed: battleship casemates 14 to 15 degrees, most cruiser P mountings 30 degrees, Enterprise's twin turret 40 degrees. The bursting charge given is that of the 100 lb CPC shell (7.5 lb)."
+}

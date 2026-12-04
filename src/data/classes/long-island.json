@@ -1,0 +1,76 @@
+{
+  "name": "Long Island",
+  "navy": "unitedStates",
+  "type": "escortCarrier",
+  "asOf": "1941-12-07",
+  "displacement": {
+    "standardTons": 11300,
+    "fullLoadTons": 13499
+  },
+  "dimensions": {
+    "lengthM": 150,
+    "beamM": 21.2,
+    "draughtM": 7.8
+  },
+  "machinery": {
+    "shaftHorsepower": 8500,
+    "shafts": 1,
+    "boilers": 1,
+    "maxSpeedKnots": 16.5
+  },
+  "fuel": {
+    "tons": 1429,
+    "enduranceNmi": 10000,
+    "atKnots": 14
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 1,
+    "engineRooms": 1,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "usn-5in-51-mark-8",
+      "mounts": 1,
+      "barrels": 1,
+      "placing": "centreline",
+      "antiAircraft": false
+    },
+    {
+      "gun": "usn-3in-50-mark-10",
+      "mounts": 2,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 16,
+    "catapults": 1,
+    "flightDeck": {
+      "lengthM": 123.2,
+      "widthM": 21.2,
+      "lifts": 1,
+      "hangarDecks": 1
+    }
+  },
+  "crew": 970,
+  "sources": [
+    "Wikipedia, \"USS Long Island (CVE-1)\": 13,499 tons, 492 ft overall, beam 69 ft 6 in, draught 25 ft 8 in, one diesel of 8,500 hp on one shaft, 16.5 knots, one 5 in/51 and two 3 in/50, complement 970.",
+    "Wikipedia, \"Long Island-class escort carrier\": flight deck 404 ft 2.4 in, 10,000 nmi at 14 knots, one lift, hangar room for 16 aircraft.",
+    "Roger Ford, The Encyclopedia of Ships (2001), as cited by the Wikipedia class article.",
+    "Conway's All the World's Fighting Ships 1922-1946 (1980), United States section."
+  ],
+  "notes": "The first US escort carrier, converted from the C3 motor ship Mormacmail. A SCHEMA LIMIT: she was a diesel ship with no boilers, and the 1 under boilers and boiler rooms is there only because the schema will not take 0. Unarmoured, with no torpedo protection. UNSURE figures: the 13,499 tons the sources give is taken as full load, and the 11,300 tons standard is as remembered from Conway's, not re-read for this file; the 1,429 tons of diesel oil is likewise remembered and unverified; the width of the flight deck was not found and is set to the hull's beam. Aircraft carried is the hangar's capacity; she could park more on deck. The catapult is as remembered from Conway's. Any 0.50 in machine guns are left out for want of a count."
+}

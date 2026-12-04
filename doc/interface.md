@@ -1,6 +1,11 @@
 # Interface
 
-- **Setup:** choose a side and a start date, or load a saved game.
+- **Setup:** choose a side and a start date, or load a saved game. Until step 4's setup screen, "New war" in the
+  top bar asks for both ("Start date", "Side") and replaces the war in progress.
+- **Bases:** every base is a square on the chart in its holder's colour, filled where the player has ships in it,
+  and named when zoomed in or when it holds the player's ships. Clicking one opens its panel: who holds it, its
+  position, and the player's ships there by type, with those laid up and the day each is fit for sea. An enemy
+  base shows only who holds it.
 - **Save and load:** "Save game" in the top bar at any time, paused or running, under a name the player gives it;
   "Load game" there and on the setup screen lists the saves (name, side, start date, the war's date, when saved),
   newest first, each with "Load" and "Delete". Loading puts the war back exactly as it was: every unit, order,
@@ -47,12 +52,24 @@
     arithmetic of its own. Land is projected with `d3-geo`, which cuts it at the globe's horizon, and is kept
     between frames until the projection's outline changes: always in Mercator, and on the globe until it turns.
   - Mid-morph the chart can't be dragged, zoomed or clicked, and the grid goes unnamed.
+- **Scale** (the user's call, 4 December 2026): a bar at the chart's bottom left, the longest round length of arc
+  that fits 160 pixels, named in degrees, minutes or seconds with its distance in nautical miles and in kilometres or metres ("5° ·
+  300 nmi · 556 km"). Where the bar is a few kilometres long, as at full zoom, one kilometre is marked along it. It is true at the centre of the view, in both projections; in Mercator far from the centre's latitude
+  the chart is drawn larger or smaller than the bar says.
 - **Small craft layer:** each of the player's flotillas as a marker with its type and count, in port or at sea,
   and sighted enemy ones as contacts ("about 12 barges"). At battle zoom a flotilla is drawn as that many small
   outlines in formation, thinning as it takes losses. Selecting one opens its panel (class, count, mission, fuel).
 - **Battle zoom:** ships drawn to scale from above as outlines generated from each class's own layout (length,
   beam, turrets, funnels, flight deck), with wakes, gun flashes, shell splashes, own torpedo tracks and sighted
   enemy ones, smoke, star shell and searchlight light, fires. A dark palette at night.
+  - **Closest zoom** (the user's call, 4 December 2026, on my recommendation): raised with this drawing from 4,000
+    pixels to a degree (about 28 metres to a pixel, `MAX_SCALE` in `src/ui/chart/projection.ts`) to about 40,000
+    (about 3 metres to a pixel), so a 200-metre ship is 60 to 100 pixels long, not 7, and a night action fought at
+    2 to 5 km fills the screen. Not before: until ships are drawn to scale there is nothing more to see closer in.
+  - What it needs with it: the 1:10m coast and the half-mile land mask are both too coarse below about 28 metres
+    to a pixel, so a ship would sit beside a blocky coast that doesn't match where it can go. How confined waters
+    are drawn and grounded at that zoom is to be settled in step 6. The scale bar already steps down to seconds
+    of arc and metres.
 - **Context panel (right)**, by selection:
   - Task force: ships, mission, route, speed, formation, fuel and ammunition, orders.
   - Ship: state, speed and heading; the conn (course, engine telegraph, target, hold or open fire, torpedoes,

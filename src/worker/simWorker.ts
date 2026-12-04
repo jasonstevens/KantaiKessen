@@ -1,10 +1,14 @@
 /// <reference lib="webworker" />
 import { applyCommand } from '../sim/command.ts'
-import { STATE_FORMAT, type SimState, type World, createState } from '../sim/state.ts'
+import { bundledData } from '../data/bundle.ts'
+import { scenarioStart } from '../sim/data/check.ts'
+import { STATE_FORMAT, type SimState, type World } from '../sim/state.ts'
 import { THEATRE_TICK_SECONDS, advance } from '../sim/step.ts'
 import type { Side } from '../sim/unit/taskForce.ts'
 import { buildView } from '../sim/view.ts'
+import { createWar } from '../sim/war/scenario.ts'
 import { createLandMask } from '../sim/world/landMask.ts'
+import { isOpenSea } from '../sim/world/pathfinding.ts'
 import { COMPRESSIONS, type FromWorker, type ToWorker } from './protocol.ts'
 
 /** How often the war is advanced and a view posted. */
@@ -26,7 +30,7 @@ function post(message: FromWorker): void {
 }
 
 function postView(): void {
-  if (state) post({ type: 'view', view: buildView(state, side), paused, compression })
+  if (state && world) post({ type: 'view', view: buildView(state, world, side), paused, compression })
 }
 
 self.onmessage = (event: MessageEvent<ToWorker>) => {
@@ -39,7 +43,13 @@ self.onmessage = (event: MessageEvent<ToWorker>) => {
       break
     }
     case 'init':
-      world = { mask: createLandMask(new Uint8Array(message.mask)) }
+      world = { mask: createLandMask(new Uint8Array(message.mask)), data: bundledData() }
+      post({
+        type: 'scenarios',
+        scenarios: Object.entries(world.data.scenarios).map(([id, scenario]) => ({ id, name: scenario.name, startTime: scenarioStart(scenario) })),
+      })
+      // Worked out now, not in the middle of the first order to sail somewhere.
+      isOpenSea(world.mask, { lat: 0, lon: -160 })
       return
     case 'load':
       if (message.state.format !== STATE_FORMAT) {
@@ -52,7 +62,8 @@ self.onmessage = (event: MessageEvent<ToWorker>) => {
       owedSeconds = 0
       break
     case 'new':
-      state = createState(message.seed, message.startTime)
+      if (!world) return
+      state = createWar(world, message.scenario, message.seed)
       side = message.side
       paused = true
       owedSeconds = 0

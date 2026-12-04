@@ -1,0 +1,70 @@
+{
+  "name": "41 cm/45 3rd Year Type",
+  "navy": "japan",
+  "calibreMm": 410,
+  "barrelLengthCalibres": 45,
+  "shells": [
+    {
+      "kind": "armourPiercing",
+      "weightKg": 1020,
+      "burstingChargeKg": 14.89,
+      "muzzleVelocityMps": 780
+    },
+    {
+      "kind": "highExplosive",
+      "weightKg": 938.5,
+      "burstingChargeKg": 44.3,
+      "muzzleVelocityMps": 805
+    }
+  ],
+  "roundsPerMinute": 2,
+  "maxRange": {
+    "yards": 42350,
+    "elevationDegrees": 43
+  },
+  "published": [
+    {
+      "rangeYards": 5468,
+      "elevationDegrees": 2.5,
+      "angleOfFallDegrees": 3.4,
+      "strikingVelocityMps": 685
+    },
+    {
+      "rangeYards": 10936,
+      "elevationDegrees": 5.7,
+      "angleOfFallDegrees": 7.5,
+      "strikingVelocityMps": 610
+    },
+    {
+      "rangeYards": 16404,
+      "elevationDegrees": 9.2,
+      "angleOfFallDegrees": 11.8,
+      "strikingVelocityMps": 539
+    },
+    {
+      "rangeYards": 21872,
+      "elevationDegrees": 13.5,
+      "angleOfFallDegrees": 17.5,
+      "strikingVelocityMps": 495,
+      "sidePenetrationMm": 269
+    },
+    {
+      "rangeYards": 27340,
+      "elevationDegrees": 18.8,
+      "angleOfFallDegrees": 24.5,
+      "strikingVelocityMps": 465
+    },
+    {
+      "rangeYards": 32808,
+      "elevationDegrees": 25.5,
+      "angleOfFallDegrees": 34.0,
+      "strikingVelocityMps": 462,
+      "sidePenetrationMm": 203
+    }
+  ],
+  "sources": [
+    "NavWeaps (navweaps.com), Tony DiGiulian, \"Japan 41 cm/45 (16.1\") 3rd Year Type\" (WNJAP_161-45_3ns.php): Type 91 APC 1,020 kg with 14.89 kg burster at 780 m/s, Common Type 0 HE 938.5 kg with 44.3 kg at 805 m/s, 1.5 to 2.5 rounds a minute, the APC range table, side penetration at 20,000 m and 30,000 m, 38,725 m at 43 degrees.",
+    "John Campbell, Naval Weapons of World War Two (1985), as cited by NavWeaps."
+  ],
+  "notes": "The gun of the Nagato class, as fired from their mounts as modernised (43 degrees). Rate of fire is the middle of NavWeaps's 1.5 to 2.5 rounds a minute. NavWeaps gives side penetration at two ranges only and no deck penetration. The high-explosive shell reached 31,025 m at 43 degrees."
+}

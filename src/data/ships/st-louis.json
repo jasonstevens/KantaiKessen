@@ -1,0 +1,15 @@
+{
+  "name": "St. Louis",
+  "class": "st-louis",
+  "navy": "unitedStates",
+  "commissioned": "1939-05-19",
+  "fate": {
+    "kind": "survived",
+    "date": "1946-06-20",
+    "how": "Decommissioned; sold to Brazil 1951"
+  },
+  "sources": [
+    "Wikipedia, \"USS St. Louis (CL-49)\": commissioning and fate.",
+    "Dictionary of American Naval Fighting Ships, \"St. Louis\" (CL-49), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs."
+  ]
+}

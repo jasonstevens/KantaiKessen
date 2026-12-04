@@ -1,0 +1,105 @@
+{
+  "name": "Tromp class",
+  "navy": "netherlands",
+  "type": "lightCruiser",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 3450,
+    "fullLoadTons": 4800
+  },
+  "dimensions": {
+    "lengthM": 132.0,
+    "beamM": 12.4,
+    "draughtM": 4.3
+  },
+  "machinery": {
+    "shaftHorsepower": 56000,
+    "shafts": 2,
+    "boilers": 4,
+    "maxSpeedKnots": 32.5
+  },
+  "fuel": {
+    "tons": 860,
+    "enduranceNmi": 6000,
+    "atKnots": 12
+  },
+  "armour": {
+    "belt": 16,
+    "deck": 25,
+    "turretFace": 25,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 2,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "A",
+      "gun": "rnln-15cm-50-no-9",
+      "barrels": 2,
+      "station": 0.19,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 45
+    },
+    {
+      "name": "B",
+      "gun": "rnln-15cm-50-no-9",
+      "barrels": 2,
+      "station": 0.27,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 45
+    },
+    {
+      "name": "Y",
+      "gun": "rnln-15cm-50-no-9",
+      "barrels": 2,
+      "station": 0.8,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 45
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "rnln-40mm-56-bofors",
+      "mounts": 2,
+      "barrels": 2,
+      "placing": "centreline",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rnln-12-7mm-62-vickers",
+      "mounts": 2,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "rnln-53cm-v-53",
+      "mounts": 2,
+      "tubes": 3,
+      "placing": "sides",
+      "reloads": 6
+    }
+  ],
+  "aircraft": {
+    "carried": 1,
+    "catapults": 0
+  },
+  "crew": 295,
+  "sources": [
+    "Conway's All the World's Fighting Ships 1922-1946 (1980)",
+    "netherlandsnavy.nl (Jan Visser), class pages for the Dutch cruisers. \"Tromp-class cruisers\": armament as completed, twelve torpedoes for six tubes, one Fokker C.XI-W.",
+    "Wikipedia, \"HNLMS Tromp (1937)\", and the works it cites."
+  ],
+  "notes": "Tromp, the flotilla leader. Fuel, endurance and armour are as usually quoted (belt 16 mm, deck 25 mm) and are not confirmed against a primary source. The floatplane was handled by a derrick. Stations along the hull are judged from profile drawings. The depth of torpedo protection and the count of machinery rooms are as near as the published plans and descriptions allow and should be read as approximate."
+}

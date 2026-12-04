@@ -1,0 +1,15 @@
+{
+  "name": "Tenryu",
+  "class": "tenryu",
+  "navy": "japan",
+  "commissioned": "1919-11-20",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-12-18",
+    "how": "Torpedoed by USS Albacore off Madang"
+  },
+  "sources": [
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Tenryu: Tabular Record of Movement\" (tenryu_t.htm).",
+    "Wikipedia, \"Japanese cruiser Tenryū\", and the works it cites."
+  ]
+}

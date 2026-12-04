@@ -1,0 +1,37 @@
+{
+  "name": "Sasebo",
+  "position": {
+    "lat": 33.15,
+    "lon": 129.72
+  },
+  "owners": [
+    {
+      "from": "1941-01-01",
+      "side": "japan",
+      "navy": "japan"
+    }
+  ],
+  "port": "fleetBase",
+  "channel": [
+    {
+      "lat": 33.07,
+      "lon": 129.63
+    },
+    {
+      "lat": 33.11,
+      "lon": 129.67
+    },
+    {
+      "lat": 33.14,
+      "lon": 129.7
+    },
+    {
+      "lat": 33.15,
+      "lon": 129.72
+    }
+  ],
+  "sources": [
+    "Positions from the harbours' charted anchorages (latitude and longitude as given in the US Hydrographic Office and Admiralty sailing directions, to the nearest minute).",
+    "Dates of capture from the standard campaign histories (S. E. Morison, History of United States Naval Operations in World War II; S. W. Roskill, The War at Sea)."
+  ]
+}

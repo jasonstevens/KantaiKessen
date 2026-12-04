@@ -1,0 +1,77 @@
+{
+  "name": "Hiyo",
+  "navy": "japan",
+  "type": "fleetCarrier",
+  "asOf": "1942-05-03",
+  "displacement": {
+    "standardTons": 24150,
+    "fullLoadTons": 28300
+  },
+  "dimensions": {
+    "lengthM": 219.32,
+    "beamM": 26.7,
+    "draughtM": 8.15
+  },
+  "machinery": {
+    "shaftHorsepower": 56250,
+    "shafts": 2,
+    "boilers": 6,
+    "maxSpeedKnots": 25.5
+  },
+  "fuel": {
+    "tons": 4100,
+    "enduranceNmi": 11700,
+    "atKnots": 18
+  },
+  "armour": {
+    "belt": 50,
+    "deck": 25,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 6,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": true
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "ijn-12-7cm-40-type-89",
+      "mounts": 6,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 8,
+      "barrels": 3,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 48,
+    "catapults": 0,
+    "flightDeck": {
+      "lengthM": 210.3,
+      "widthM": 27.3,
+      "lifts": 2,
+      "hangarDecks": 2
+    }
+  },
+  "crew": 1187,
+  "sources": [
+    "Wikipedia, \"Hiyō-class aircraft carrier\", and the works it cites.",
+    "Wikipedia, \"Japanese aircraft carrier Jun'yō\", and the works it cites.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), Japan.",
+    "H. Jentschura, D. Jung and P. Mickel, Warships of the Imperial Japanese Navy 1869-1945 (1977).",
+    "combinedfleet.com, A. Tully and G. Casse, \"IJN Junyo: Tabular Record of Movement\" (commissioned 3 May 1942; air group May-June 1942)."
+  ],
+  "notes": "Junyo as she commissioned on 3 May 1942, which is why the class is dated then; Hiyo followed on 31 July 1942. Converted on the stocks from the liners Kashiwara Maru and Izumo Maru. Typed fleet carrier, as the navy rated and used them (with the carrier divisions, not as escorts), though at 25.5 knots they were slower than the fleet. Standard displacement in metric tons from Wikipedia; full load is Conway's. The belt is the two 25 mm plates of Ducol steel over the machinery spaces; the deck figure is the 25 mm over magazines and petrol tanks. The air group is the 48 operational aircraft designed for (Wikipedia's ship article gives 42 to 48, its class article 54 with spares); Junyo sailed for the Aleutians with 18 A6M and 15 D3A. A double hull, and a longitudinal bulkhead between the two turbine rooms, are on record; there was no torpedo defence system, so the depth is given as 0. Six boilers taken as a room each is an estimate."
+}

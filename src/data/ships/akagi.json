@@ -1,0 +1,15 @@
+{
+  "name": "Akagi",
+  "class": "akagi",
+  "navy": "japan",
+  "commissioned": "1927-03-25",
+  "fate": {
+    "kind": "scuttled",
+    "date": "1942-06-05",
+    "how": "Bombed at Midway on 4 June and scuttled by destroyers' torpedoes"
+  },
+  "sources": [
+    "combinedfleet.com, A. Tully and others, \"IJN Akagi: Tabular Record of Movement\".",
+    "Wikipedia, \"Japanese aircraft carrier Akagi\", and the works it cites."
+  ]
+}

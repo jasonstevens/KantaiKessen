@@ -1,0 +1,98 @@
+{
+  "name": "6\"/53 Mark 12",
+  "navy": "unitedStates",
+  "calibreMm": 152.4,
+  "barrelLengthCalibres": 53,
+  "shells": [
+    {
+      "kind": "common",
+      "weightKg": 47.6,
+      "burstingChargeKg": 1.0,
+      "muzzleVelocityMps": 914
+    },
+    {
+      "kind": "highExplosive",
+      "weightKg": 47.6,
+      "burstingChargeKg": 6.0,
+      "muzzleVelocityMps": 914
+    }
+  ],
+  "roundsPerMinute": 6,
+  "maxRange": {
+    "yards": 26000,
+    "elevationDegrees": 31.7
+  },
+  "published": [
+    {
+      "rangeYards": 6000,
+      "elevationDegrees": 2.39,
+      "angleOfFallDegrees": 3.08,
+      "strikingVelocityMps": 626
+    },
+    {
+      "rangeYards": 6300,
+      "sidePenetrationMm": 102
+    },
+    {
+      "rangeYards": 9000,
+      "sidePenetrationMm": 76
+    },
+    {
+      "rangeYards": 10000,
+      "elevationDegrees": 4.88,
+      "angleOfFallDegrees": 7.48,
+      "strikingVelocityMps": 482
+    },
+    {
+      "rangeYards": 13800,
+      "sidePenetrationMm": 51
+    },
+    {
+      "rangeYards": 16000,
+      "elevationDegrees": 11.16,
+      "angleOfFallDegrees": 21.1,
+      "strikingVelocityMps": 350
+    },
+    {
+      "rangeYards": 17200,
+      "deckPenetrationMm": 25
+    },
+    {
+      "rangeYards": 20000,
+      "elevationDegrees": 17.82,
+      "angleOfFallDegrees": 33.97,
+      "strikingVelocityMps": 327
+    },
+    {
+      "rangeYards": 20800,
+      "deckPenetrationMm": 38
+    },
+    {
+      "rangeYards": 22000,
+      "elevationDegrees": 21.99,
+      "angleOfFallDegrees": 40.25,
+      "strikingVelocityMps": 329
+    },
+    {
+      "rangeYards": 23600,
+      "deckPenetrationMm": 51
+    },
+    {
+      "rangeYards": 24000,
+      "elevationDegrees": 26.63,
+      "angleOfFallDegrees": 46.13,
+      "strikingVelocityMps": 335
+    },
+    {
+      "rangeYards": 26000,
+      "elevationDegrees": 31.7,
+      "angleOfFallDegrees": 51.43,
+      "strikingVelocityMps": 344
+    }
+  ],
+  "sources": [
+    "NavWeaps (navweaps.com), Tony DiGiulian, \"USA 6\"/53 (15.2 cm) Marks 12, 14, 15 and 18\" (WNUS_6-53_mk12.php): bore 318 in; Special Common Mark 27 105 lb with 2.2 lb burster and HC Mark 34 105 lb with 13.22 lb burster at 3,000 ft/s; 6-7 rounds a minute; the range table for the Special Common and Common shells; penetration of the 105 lb Special Common shell as used in cruisers; twin mounts (Mark 16) elevating to 30 degrees and casemate mounts (Mark 13) to 20; 200 rounds a gun in the Omaha class.",
+    "John Campbell, Naval Weapons of World War Two (1985), United States section, which NavWeaps follows with the Bureau of Ordnance range tables."
+  ],
+  "notes": "The gun of the Omaha-class cruisers, in two twin gunhouses and in casemates. The first shell is the Special Common Mark 27 the published range table is for. Greatest range is the last line of that table (26,000 yards at 31.7 degrees), which is as far as it runs; no greater published figure was found. The mounts could not reach it: the twin mounts elevated to 30 degrees and the casemate guns to 20, for about 25,000 and 21,000 yards by the same table. Lines giving only penetration are NavWeaps' figures for the Special Common shell at the ranges it tabulates. No published time of flight was found. Rate of fire is the lower published figure. The high-capacity shell was a wartime issue."
+}

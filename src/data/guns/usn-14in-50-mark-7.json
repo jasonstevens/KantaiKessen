@@ -1,0 +1,123 @@
+{
+  "name": "14\"/50 Mark 7",
+  "navy": "unitedStates",
+  "calibreMm": 355.6,
+  "barrelLengthCalibres": 50,
+  "shells": [
+    {
+      "kind": "armourPiercing",
+      "weightKg": 680.4,
+      "burstingChargeKg": 10.4,
+      "muzzleVelocityMps": 823
+    },
+    {
+      "kind": "highExplosive",
+      "weightKg": 578,
+      "burstingChargeKg": 47.3,
+      "muzzleVelocityMps": 861
+    }
+  ],
+  "roundsPerMinute": 1.75,
+  "maxRange": {
+    "yards": 36800,
+    "elevationDegrees": 30
+  },
+  "published": [
+    {
+      "rangeYards": 4000,
+      "elevationDegrees": 1.64,
+      "timeOfFlightSeconds": 4.71,
+      "angleOfFallDegrees": 1.67,
+      "strikingVelocityMps": 734
+    },
+    {
+      "rangeYards": 5000,
+      "angleOfFallDegrees": 2.36,
+      "strikingVelocityMps": 709,
+      "sidePenetrationMm": 601,
+      "deckPenetrationMm": 12
+    },
+    {
+      "rangeYards": 10000,
+      "elevationDegrees": 4.62,
+      "timeOfFlightSeconds": 12.86,
+      "angleOfFallDegrees": 5.6,
+      "strikingVelocityMps": 619,
+      "sidePenetrationMm": 511,
+      "deckPenetrationMm": 32
+    },
+    {
+      "rangeYards": 14000,
+      "elevationDegrees": 7.02,
+      "timeOfFlightSeconds": 19.1,
+      "angleOfFallDegrees": 9.1,
+      "strikingVelocityMps": 557
+    },
+    {
+      "rangeYards": 15000,
+      "angleOfFallDegrees": 10.23,
+      "strikingVelocityMps": 545,
+      "sidePenetrationMm": 426,
+      "deckPenetrationMm": 54
+    },
+    {
+      "rangeYards": 20000,
+      "elevationDegrees": 11.31,
+      "timeOfFlightSeconds": 29.59,
+      "angleOfFallDegrees": 15.73,
+      "strikingVelocityMps": 491,
+      "sidePenetrationMm": 349,
+      "deckPenetrationMm": 77
+    },
+    {
+      "rangeYards": 24000,
+      "elevationDegrees": 14.65,
+      "timeOfFlightSeconds": 37.55,
+      "angleOfFallDegrees": 21.17,
+      "strikingVelocityMps": 462
+    },
+    {
+      "rangeYards": 25000,
+      "angleOfFallDegrees": 24.08,
+      "strikingVelocityMps": 443,
+      "sidePenetrationMm": 286,
+      "deckPenetrationMm": 103
+    },
+    {
+      "rangeYards": 30000,
+      "elevationDegrees": 21,
+      "timeOfFlightSeconds": 51.55,
+      "angleOfFallDegrees": 31.1,
+      "strikingVelocityMps": 437,
+      "sidePenetrationMm": 236,
+      "deckPenetrationMm": 135
+    },
+    {
+      "rangeYards": 34000,
+      "elevationDegrees": 26.35,
+      "timeOfFlightSeconds": 62.61,
+      "angleOfFallDegrees": 38.33,
+      "strikingVelocityMps": 436
+    },
+    {
+      "rangeYards": 35000,
+      "angleOfFallDegrees": 42.5,
+      "strikingVelocityMps": 427,
+      "sidePenetrationMm": 199,
+      "deckPenetrationMm": 177
+    },
+    {
+      "rangeYards": 36000,
+      "elevationDegrees": 29.52,
+      "timeOfFlightSeconds": 68.86,
+      "angleOfFallDegrees": 42.12,
+      "strikingVelocityMps": 440
+    }
+  ],
+  "sources": [
+    "NavWeaps (navweaps.com), Tony DiGiulian, \"USA 14\"/50 (35.6 cm) Mark 7, Mark 11 and Mark B\" (WNUS_14-50_mk11.php): AP Mark 16 1,500 lb with 22.90 lb burster at 2,700 ft/s, HC Mark 19 1,275 lb with 104.21 lb burster at 2,825 ft/s, about 1.75 rounds a minute, 100 rounds a gun, turrets elevating to 30 degrees, the range table for AP Mark 16 (about 36,800 yards at 30 degrees), and penetration for AP Mark 16 by the USN empirical formula as given in Garzke and Dulin.",
+    "W. H. Garzke and R. O. Dulin, Battleships: United States Battleships 1935-1992 (1995), the penetration table NavWeaps reproduces.",
+    "John Campbell, Naval Weapons of World War Two (1985), United States section, which NavWeaps follows with the Bureau of Ordnance range tables."
+  ],
+  "notes": "The 14 in/50 Mark 4 of the New Mexico and Tennessee classes as remanufactured in the 1930s with a smaller chamber and uniform rifling (Mark 7), and with a chromium-plated bore as Mark 11; one file stands for both, which shared ammunition and ballistics. NavWeaps says the New Mexico class and California were rearmed in the 1930s and that Tennessee kept the older Mark 4 (a 1,400 lb shell at 2,800 ft/s) until 1942; she is given this gun all the same, and her class file says so. Greatest range is at the turrets' 30 degrees. Lines at 5,000, 15,000, 25,000 and 35,000 yards are from the penetration table, which gives striking velocity and angle of fall a little differently from the range table; where both give a range, the range table's trajectory is kept with the penetration added. The high-capacity shell reached the fleet in 1942."
+}

@@ -1,0 +1,75 @@
+{
+  "name": "6-inch BL Mark XXIII",
+  "navy": "britain",
+  "calibreMm": 152.4,
+  "barrelLengthCalibres": 50,
+  "shells": [
+    {
+      "kind": "common",
+      "weightKg": 50.8,
+      "burstingChargeKg": 1.7,
+      "muzzleVelocityMps": 841
+    },
+    {
+      "kind": "highExplosive",
+      "weightKg": 50.8,
+      "burstingChargeKg": 3.6,
+      "muzzleVelocityMps": 841
+    }
+  ],
+  "roundsPerMinute": 7,
+  "maxRange": {
+    "yards": 25480,
+    "elevationDegrees": 45
+  },
+  "published": [
+    {
+      "rangeYards": 5000,
+      "elevationDegrees": 2.3,
+      "timeOfFlightSeconds": 6.6,
+      "angleOfFallDegrees": 3.0,
+      "strikingVelocityMps": 591
+    },
+    {
+      "rangeYards": 10000,
+      "elevationDegrees": 6.2,
+      "timeOfFlightSeconds": 15.9,
+      "angleOfFallDegrees": 10.0,
+      "strikingVelocityMps": 418
+    },
+    {
+      "rangeYards": 12500,
+      "sidePenetrationMm": 76
+    },
+    {
+      "rangeYards": 15000,
+      "elevationDegrees": 13.1,
+      "timeOfFlightSeconds": 29.4,
+      "angleOfFallDegrees": 23.6,
+      "strikingVelocityMps": 335
+    },
+    {
+      "rangeYards": 20000,
+      "elevationDegrees": 24.1,
+      "timeOfFlightSeconds": 47.2,
+      "angleOfFallDegrees": 39.9,
+      "strikingVelocityMps": 331
+    },
+    {
+      "rangeYards": 22000,
+      "deckPenetrationMm": 51
+    },
+    {
+      "rangeYards": 24500,
+      "elevationDegrees": 41.1,
+      "timeOfFlightSeconds": 71.4,
+      "angleOfFallDegrees": 56.5,
+      "strikingVelocityMps": 353
+    }
+  ],
+  "sources": [
+    "NavWeaps (navweaps.com), \"6\\\"/50 (15.2 cm) BL Mark XXIII\": 112 lb CPBC shell, muzzle velocity of a new gun, range table, penetration, rate of fire (6 to 8 rounds a minute).",
+    "J. Campbell, Naval Weapons of World War Two (1985)."
+  ],
+  "notes": "The shell is the 112 lb common pointed ballistic capped (CPBC); \"common\" is the nearest kind the schema has."
+}

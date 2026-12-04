@@ -1,0 +1,14 @@
+{
+  "name": "Colorado",
+  "class": "colorado",
+  "navy": "unitedStates",
+  "commissioned": "1923-08-30",
+  "fate": {
+    "kind": "survived",
+    "date": "1947-01-07",
+    "how": "Decommissioned into reserve; sold for scrap in 1959"
+  },
+  "sources": [
+    "Wikipedia, \"USS Colorado (BB-45)\", and the Dictionary of American Naval Fighting Ships entry it follows."
+  ]
+}

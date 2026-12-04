@@ -1,0 +1,15 @@
+{
+  "name": "Katori",
+  "class": "katori",
+  "navy": "japan",
+  "commissioned": "1940-04-20",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-02-17",
+    "how": "Carrier aircraft, then cruiser and destroyer gunfire, north-west of Truk"
+  },
+  "sources": [
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Katori: Tabular Record of Movement\" (katori_t.htm).",
+    "Wikipedia, \"Japanese cruiser Katori\", and the works it cites."
+  ]
+}

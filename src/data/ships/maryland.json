@@ -1,0 +1,14 @@
+{
+  "name": "Maryland",
+  "class": "colorado",
+  "navy": "unitedStates",
+  "commissioned": "1921-07-21",
+  "fate": {
+    "kind": "survived",
+    "date": "1947-04-03",
+    "how": "Decommissioned into reserve; sold for scrap in 1959"
+  },
+  "sources": [
+    "Wikipedia, \"USS Maryland (BB-46)\", and the Dictionary of American Naval Fighting Ships entry it follows."
+  ]
+}

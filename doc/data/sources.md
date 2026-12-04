@@ -14,6 +14,50 @@ Naval Battles II's files.
   - `land.json`: the whole chart at 1:50m, drawn while most of the Pacific is on screen.
   - `land-10m.json`: the chart at 1:10m with the minor islands (the atolls), in ten-degree tiles, drawn from about
     a third of the chart across the screen and closer. Only the tiles on screen are drawn.
-  - `land-mask.bin`: one bit per 1/12° cell, land where a cell's centre is inside a polygon or a coastline passes
-    through it. Built from the 1:50m data for now (`doc/build-order.md`).
+  - `land-mask.bin`: the land mask, from the 1:10m data with the minor islands: two bits for each 1/12° block
+    (sea, land or coast), then a bit for each 1/120° cell of every coast block, land where the cell's centre is
+    inside a polygon or a coastline passes through it.
 - The downloaded GeoJSON is not kept in the repo.
+- **Harbour entrances** (my call, not the user's; the other way is to place such a base offshore). The mask's cells
+  are half a nautical mile and a cell is land wherever a coastline passes through it, so an entrance narrower than
+  about a mile and a half is closed. A base in such a harbour carries its entrance channel in its file (`channel`,
+  seaward end first), and the mask builder opens it as sea a cell and a half wide. So `build:land` is run again
+  whenever a channel is added or changed.
+
+## Ships, classes and where they were
+
+- **Sources:** each file names its own. In the main: NavWeaps for guns and torpedoes; combinedfleet.com's tabular
+  records of movement for Japanese ships; the CinCPac reports, DANFS and ships' histories for US ships; uboat.net,
+  naval-history.net and the Australian war diaries for British, Australian, New Zealand and Dutch ships; and the
+  class and ship articles of Wikipedia with the books they cite (Conway's, Lacroix and Wells, Friedman, Whitley,
+  Campbell) for specifications. Several sites could not be read when the files were compiled (the Navy's own DANFS
+  pages, Navypedia, NavSource), so some class figures are as remembered from the books, each flagged in its notes.
+- **Which ships:** every battleship, battlecruiser, carrier and cruiser of the six navies that was on the chart on
+  either start date, or came onto it between them. Ships that arrived after 8 June 1942 come with step 3b.
+- **Classes divided by me, not by their navies**, because sister ships went to war with different main guns or
+  torpedoes and the data has no per-ship differences: `maya` (Maya, Chokai) from `takao`; `kitakami` (Kitakami,
+  Oi) from `kuma`; `abukuma` from `nagara`; `jintsu` (Jintsu, Naka) from `sendai`; `tuscaloosa` (San Francisco,
+  Vincennes) from `new-orleans`; `omaha-ten-gun` from `omaha`.
+- **Positions at sea** are "recorded" where the record gives a fix that day and "estimated" where they were worked
+  out along a track from a port left, a morning fix or a later arrival; each estimate's working is in its notes.
+  Most are estimates. The least sure: the Aleutian Guard Force and Task Force 16 on 8 June 1942, and Louisville's
+  convoy on 8 December 1941.
+- **Laid up** ships are held until the day they returned to service, not the day they could first steam: the
+  battleships damaged at Pearl Harbor stay there, though three of them steamed to west coast yards that December.
+- **At a last known port**, the record being thin for the day:
+  - 8 December 1941: Kitakami (Sasebo), Oi (Hashirajima), Shoho (Yokosuka).
+  - 8 June 1942: Detroit, San Diego and Saratoga (Pearl Harbor; Saratoga sailed on the 7th at an hour not found),
+    Katori (Kwajalein), Natori (Surabaya), Phoenix (Fremantle), Taiyo and Unyo (Kure).
+- **Bases:** positions from the harbours' charted anchorages to the nearest minute, moved where needed to the
+  nearest water the land mask has open to the sea; dates of capture from the standard campaign histories.
+
+## Guns and range tables
+
+- **Source:** each gun's file holds what is published for it: calibre, shells, muzzle velocity, rate of fire, its
+  greatest range and the elevation it was reached at, and lines of its published range table where one is on
+  record.
+- **Generated** (`npm run build:ballistics`, into `src/data/rangeTables/`): the full range table. The trajectory is
+  a point mass under gravity and drag in a standard atmosphere, on the G7 standard drag curve scaled by a form
+  factor fitted so the gun's greatest range comes out as published. Penetration is a de Marre-style rule whose two
+  constants are fitted to every published penetration figure in the gun files, for side and deck separately. The
+  script prints how far the generated tables stand from the published lines.

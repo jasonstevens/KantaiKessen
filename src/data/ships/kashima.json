@@ -1,0 +1,16 @@
+{
+  "name": "Kashima",
+  "class": "katori",
+  "navy": "japan",
+  "commissioned": "1940-05-31",
+  "fate": {
+    "kind": "survived",
+    "date": "1945-10-05",
+    "how": "Struck off after the surrender; repatriation transport, scrapped 1946-47"
+  },
+  "sources": [
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Kashima: Tabular Record of Movement\" (kashima_t.htm).",
+    "Wikipedia, \"Japanese cruiser Kashima\", and the works it cites."
+  ],
+  "notes": "The fate date is her removal from the Navy List."
+}

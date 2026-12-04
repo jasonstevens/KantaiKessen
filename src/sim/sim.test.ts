@@ -77,7 +77,7 @@ describe('the simulation', () => {
   it('shows a side only its own forces', () => {
     const state = play(7, 20)
     for (const side of ['allies', 'japan'] as const) {
-      const view = buildView(state, side)
+      const view = buildView(state, world, side)
       expect(view.taskForces.length).toBeGreaterThan(0)
       expect(view.taskForces.every(taskForce => taskForce.side === side)).toBe(true)
     }

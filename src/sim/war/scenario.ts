@@ -1,0 +1,79 @@
+import { ownerAt, scenarioStart, sideOf, timeOfDate } from '../data/check.ts'
+import { STATE_FORMAT, type ShipState, type SimState, type World } from '../state.ts'
+import { bearingDegrees } from '../world/geometry.ts'
+import { findRoute } from '../world/pathfinding.ts'
+
+/**
+ * A new war opened from a scenario: every base with its holder on the day, every force at sea where it was and
+ * bound where it was bound, every other ship at its base, laid up or still to arrive.
+ */
+export function createWar(world: World, scenarioId: string, seed: number): SimState {
+  const { data } = world
+  const scenario = data.scenarios[scenarioId]
+  if (!scenario) throw new Error(`There is no scenario "${scenarioId}".`)
+  const start = scenarioStart(scenario)
+  const state: SimState = {
+    format: STATE_FORMAT,
+    seed,
+    scenario: scenarioId,
+    startTime: start,
+    time: start,
+    nextId: 1,
+    random: {},
+    taskForces: [],
+    ships: [],
+    bases: [],
+    log: [],
+  }
+  for (const [id, base] of Object.entries(data.bases)) {
+    const owner = ownerAt(base, start)
+    if (owner) state.bases.push({ id, side: owner.side })
+  }
+  const ship = (id: string, where: Omit<ShipState, 'id' | 'side'>): void => {
+    const record = data.ships[id]
+    if (record) state.ships.push({ id, side: sideOf(record.navy), ...where })
+  }
+  for (const force of scenario.forces) {
+    const destination = typeof force.boundFor === 'string' ? data.bases[force.boundFor]?.position : force.boundFor
+    const route = (destination && findRoute(world.mask, force.position, destination)) ?? []
+    const taskForceId = state.nextId++
+    state.taskForces.push({
+      id: taskForceId,
+      side: force.side,
+      name: force.name,
+      position: { ...force.position },
+      heading: route[0] ? bearingDegrees(force.position, route[0]) : 0,
+      speedKnots: force.speedKnots,
+      shipIds: [...force.ships],
+      route,
+    })
+    for (const id of force.ships) ship(id, { taskForceId })
+  }
+  for (const port of scenario.ports) for (const id of port.ships) ship(id, { base: port.base })
+  for (const laidUp of scenario.laidUp) ship(laidUp.ship, { base: laidUp.base, laidUp: { until: timeOfDate(laidUp.until), why: laidUp.why } })
+  for (const elsewhere of scenario.elsewhere) {
+    ship(elsewhere.ship, {
+      elsewhere: {
+        where: elsewhere.where,
+        ...(elsewhere.arrives && { arrives: { time: timeOfDate(elsewhere.arrives.date), base: elsewhere.arrives.base } }),
+      },
+    })
+  }
+  return state
+}
+
+/**
+ * What the calendar does to ships: one laid up is fit for sea on its day, and one due from outside the theatre
+ * arrives at its base on its day, if its side still holds the base. (Where a ship goes when its base has fallen
+ * comes with reinforcements, `doc/simulation/logistics.md`.)
+ */
+export function updateShips(state: SimState): void {
+  for (const ship of state.ships) {
+    if (ship.laidUp && ship.laidUp.until <= state.time) delete ship.laidUp
+    const arrives = ship.elsewhere?.arrives
+    if (arrives && arrives.time <= state.time && state.bases.some(base => base.id === arrives.base && base.side === ship.side)) {
+      ship.base = arrives.base
+      delete ship.elsewhere
+    }
+  }
+}

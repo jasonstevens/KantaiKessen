@@ -1,0 +1,34 @@
+{
+  "name": "5.5-inch BL Mark I",
+  "navy": "britain",
+  "calibreMm": 139.7,
+  "barrelLengthCalibres": 50,
+  "shells": [
+    {
+      "kind": "common",
+      "weightKg": 37.2,
+      "burstingChargeKg": 2.4,
+      "muzzleVelocityMps": 850
+    }
+  ],
+  "roundsPerMinute": 12,
+  "maxRange": {
+    "yards": 17770,
+    "elevationDegrees": 30
+  },
+  "published": [
+    {
+      "rangeYards": 16000,
+      "elevationDegrees": 25
+    },
+    {
+      "rangeYards": 17770,
+      "elevationDegrees": 30
+    }
+  ],
+  "sources": [
+    "NavWeaps (navweaps.com), \"5.5\\\"/50 (14 cm) BL Mark I\": 82 lb shell, muzzle velocity, ranges at 25 and 30 degrees, rate of fire (12 rounds a minute at most).",
+    "J. Campbell, Naval Weapons of World War Two (1985)."
+  ],
+  "notes": "The rate of fire is the published maximum; no sustained figure is on record."
+}

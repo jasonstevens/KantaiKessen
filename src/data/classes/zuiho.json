@@ -1,0 +1,77 @@
+{
+  "name": "Zuiho",
+  "navy": "japan",
+  "type": "lightCarrier",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 11262,
+    "fullLoadTons": 14200
+  },
+  "dimensions": {
+    "lengthM": 205.5,
+    "beamM": 18.2,
+    "draughtM": 6.6
+  },
+  "machinery": {
+    "shaftHorsepower": 52000,
+    "shafts": 2,
+    "boilers": 4,
+    "maxSpeedKnots": 28
+  },
+  "fuel": {
+    "tons": 2600,
+    "enduranceNmi": 7800,
+    "atKnots": 18
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 4,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": true
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "ijn-12-7cm-40-type-89",
+      "mounts": 4,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 4,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 30,
+    "catapults": 0,
+    "flightDeck": {
+      "lengthM": 180,
+      "widthM": 23,
+      "lifts": 2,
+      "hangarDecks": 1
+    }
+  },
+  "crew": 785,
+  "sources": [
+    "Wikipedia, \"Zuihō-class aircraft carrier\", and the works it cites.",
+    "Wikipedia, \"Japanese aircraft carrier Zuihō\", and the works it cites.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), Japan.",
+    "H. Jentschura, D. Jung and P. Mickel, Warships of the Imperial Japanese Navy 1869-1945 (1977).",
+    "combinedfleet.com, A. Tully and G. Casse, \"IJN Shoho: Tabular Record of Movement\" (dimensions, flight deck, lifts and armament as converted)."
+  ],
+  "notes": "Zuiho and Shoho as converted from the submarine tenders Takasaki and Tsurugizaki. Standard displacement in long tons from Wikipedia; full load is Conway's. Dimensions converted from Wikipedia's feet (674 ft, 59 ft 8 in, 21 ft 7 in). One hangar, two lifts, no island and no armour. Layout figures are estimates: four boilers taken as a room each, two engine rooms side by side with a centreline bulkhead as in the destroyer-type turbine plant; no torpedo protection."
+}

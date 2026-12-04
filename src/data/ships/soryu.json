@@ -1,0 +1,16 @@
+{
+  "name": "Soryu",
+  "class": "soryu",
+  "navy": "japan",
+  "commissioned": "1937-12-29",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-06-04",
+    "how": "Dive bombers of USS Yorktown at Midway"
+  },
+  "sources": [
+    "combinedfleet.com, A. Tully and others, \"IJN Soryu: Tabular Record of Movement\".",
+    "Wikipedia, \"Japanese aircraft carrier Sōryū\", and the works it cites."
+  ],
+  "notes": "The loss is dated by Midway local time; it was 5 June by Tokyo time."
+}

@@ -1,0 +1,117 @@
+{
+  "name": "Aoba",
+  "navy": "japan",
+  "type": "heavyCruiser",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 9000,
+    "fullLoadTons": 10822
+  },
+  "dimensions": {
+    "lengthM": 185.17,
+    "beamM": 17.56,
+    "draughtM": 5.66
+  },
+  "machinery": {
+    "shaftHorsepower": 104200,
+    "shafts": 4,
+    "boilers": 12,
+    "maxSpeedKnots": 33.43
+  },
+  "fuel": {
+    "tons": 2040,
+    "enduranceNmi": 8223,
+    "atKnots": 14
+  },
+  "armour": {
+    "belt": 76,
+    "deck": 35,
+    "turretFace": 25,
+    "barbette": 25,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 7,
+    "engineRooms": 4,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0.9,
+    "centrelineBulkhead": true
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "ijn-20cm-50-3rd-year-type-no-2",
+      "barrels": 2,
+      "station": 0.17,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 40,
+      "roundsPerGun": 120
+    },
+    {
+      "name": "2",
+      "gun": "ijn-20cm-50-3rd-year-type-no-2",
+      "barrels": 2,
+      "station": 0.24,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 40,
+      "roundsPerGun": 120
+    },
+    {
+      "name": "3",
+      "gun": "ijn-20cm-50-3rd-year-type-no-2",
+      "barrels": 2,
+      "station": 0.8,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 40,
+      "roundsPerGun": 120
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "ijn-12cm-45-10th-year-type",
+      "mounts": 4,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 4,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-13mm-76-type-93",
+      "mounts": 2,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "ijn-61cm-type-93",
+      "mounts": 2,
+      "tubes": 4,
+      "placing": "sides",
+      "reloads": 8
+    }
+  ],
+  "aircraft": {
+    "carried": 2,
+    "catapults": 1
+  },
+  "crew": 657,
+  "sources": [
+    "Wikipedia (Japanese), \"青葉型重巡洋艦\", and the works it cites: the figures after the 1938-40 modernisation (9,000 tons standard, beam 17.558 m, draught 5.66 m, 104,200 shp, 33.43 knots on Aoba's trial, 2,040 tons of oil, 8,223 miles at 14 knots, crew 657, armament and 16 Type 93 torpedoes).",
+    "Wikipedia, \"Aoba-class cruiser\" and \"Japanese cruiser Aoba\", and the works they cite.",
+    "combinedfleet.com, B. Hackett and S. Kingsepp, Tabular Records of Movement of Aoba and Kinugasa (the refits and the armament fitted at each).",
+    "E. Lacroix and L. Wells, Japanese Cruisers of the Pacific War (1997), as cited by those articles and by NavWeaps.",
+    "NavWeaps, \"Japan 20 cm/50 (8\") 3rd Year Type No. 2\": the mounts by class, their elevation, and 120 to 126 rounds a gun."
+  ],
+  "notes": "Aoba and Kinugasa as modernised at Sasebo in 1938-40: 20.3 cm No. 2 guns in the modified Model C turrets (40 degrees), all twelve boilers oil-fired, bulges, two quadruple torpedo mounts with eight reloads. The larger displacement figure is the trial displacement after modernisation (10,822 tons, Lacroix and Wells as widely quoted; not checked against the book); no full-load figure was found, so it understates full load. No armoured conning tower. Turret stations are judged from profile drawings, not measured from plans. Layout figures the schema requires that are not in the sources used are flagged here: boiler and engine rooms are taken as the Furutaka class's (seven and four, with a centreline bulkhead), the hull and machinery being the same design; the torpedo defence depth is an estimate, half the growth in beam from 15.83 m to 17.558 m when the bulges were added."
+}

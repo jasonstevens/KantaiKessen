@@ -1,0 +1,15 @@
+{
+  "name": "Chokai",
+  "class": "maya",
+  "navy": "japan",
+  "commissioned": "1932-06-30",
+  "fate": {
+    "kind": "scuttled",
+    "date": "1944-10-25",
+    "how": "Crippled off Samar; scuttled by the destroyer Fujinami"
+  },
+  "sources": [
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Chokai: Tabular Record of Movement\" (chokai_t.htm).",
+    "Wikipedia, \"Japanese cruiser Chōkai\", and the works it cites."
+  ]
+}

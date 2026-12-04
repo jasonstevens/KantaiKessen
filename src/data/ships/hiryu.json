@@ -1,0 +1,15 @@
+{
+  "name": "Hiryu",
+  "class": "hiryu",
+  "navy": "japan",
+  "commissioned": "1939-07-05",
+  "fate": {
+    "kind": "scuttled",
+    "date": "1942-06-05",
+    "how": "Bombed at Midway on 4 June and scuttled by destroyers' torpedoes"
+  },
+  "sources": [
+    "combinedfleet.com, A. Tully and others, \"IJN Hiryu: Tabular Record of Movement\".",
+    "Wikipedia, \"Japanese aircraft carrier Hiryū\", and the works it cites."
+  ]
+}

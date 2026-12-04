@@ -1,0 +1,14 @@
+{
+  "name": "Hornet",
+  "class": "yorktown",
+  "navy": "unitedStates",
+  "commissioned": "1941-10-20",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-10-27",
+    "how": "Bombed and torpedoed by carrier aircraft off Santa Cruz; finished off by the destroyers Makigumo and Akigumo"
+  },
+  "sources": [
+    "Wikipedia, \"USS Hornet (CV-8)\", and the Dictionary of American Naval Fighting Ships entry it follows."
+  ]
+}

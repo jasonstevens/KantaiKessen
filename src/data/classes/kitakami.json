@@ -1,0 +1,110 @@
+{
+  "name": "Kuma class torpedo cruisers (Kitakami and Oi)",
+  "navy": "japan",
+  "type": "lightCruiser",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 5100,
+    "fullLoadTons": 7094
+  },
+  "dimensions": {
+    "lengthM": 162.15,
+    "beamM": 14.17,
+    "draughtM": 4.8
+  },
+  "machinery": {
+    "shaftHorsepower": 90000,
+    "shafts": 4,
+    "boilers": 12,
+    "maxSpeedKnots": 36
+  },
+  "fuel": {
+    "tons": 1260,
+    "enduranceNmi": 5300,
+    "atKnots": 14
+  },
+  "armour": {
+    "belt": 64,
+    "deck": 29,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 4,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "ijn-14cm-50-3rd-year-type",
+      "barrels": 1,
+      "station": 0.1,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 25
+    },
+    {
+      "name": "2",
+      "gun": "ijn-14cm-50-3rd-year-type",
+      "barrels": 1,
+      "station": 0.16,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 25
+    },
+    {
+      "name": "3",
+      "gun": "ijn-14cm-50-3rd-year-type",
+      "barrels": 1,
+      "station": 0.24,
+      "side": "starboard",
+      "superfiring": false,
+      "maxElevationDegrees": 25
+    },
+    {
+      "name": "4",
+      "gun": "ijn-14cm-50-3rd-year-type",
+      "barrels": 1,
+      "station": 0.24,
+      "side": "port",
+      "superfiring": false,
+      "maxElevationDegrees": 25
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 2,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "ijn-61cm-type-93",
+      "mounts": 10,
+      "tubes": 4,
+      "placing": "sides",
+      "reloads": 0
+    }
+  ],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 446,
+  "sources": [
+    "Wikipedia (Japanese), \"球磨型軽巡洋艦\", and the works it cites: 5,100 tons standard, 532 ft (162.15 m), beam 46 ft 6 in (14.17 m), draught 15 ft 9 in (4.80 m), 90,000 shp on four shafts, 36 knots, 1,260 tons of oil and 370 of coal, 5,300 miles at 14 knots, belt 63.5 mm, deck up to 28.6 mm, twelve boilers in four boiler rooms, fore and aft engine rooms, four twin 53 cm mounts with 16 6th Year Type torpedoes, crew 450.",
+    "combinedfleet.com, B. Hackett and S. Kingsepp, Tabular Records of Movement of Kitakami and Oi (the refits and the armament fitted at each). Converted August-September 1941 with ten shielded quadruple Type 92 Model 3 mounts, five a side, 40 tubes; reduced to six mounts and given two triple 25 mm in August-September 1942.",
+    "Wikipedia, \"Japanese cruiser Kitakami\" and \"Japanese cruiser Ōi\", and Wikipedia (Japanese), \"北上 (軽巡洋艦)\" (crew 446 as a torpedo cruiser), and the works they cite.",
+    "M. J. Whitley, Cruisers of World War Two: An International Encyclopedia (1995).",
+    "NavWeaps, \"Japan 14 cm/50 (5.5\") 3rd Year Type\": the mounts by class and their elevation.",
+    "E. Lacroix and L. Wells, Japanese Cruisers of the Pacific War (1997), as cited by those articles and by NavWeaps."
+  ],
+  "notes": "Kitakami and Oi as they stood from 30 September 1941 to August 1942: the three after 14 cm guns, the aircraft and the old tubes removed, and ten quadruple 61 cm mounts for the Type 93 on sponsoned upper decks, five a side, with no reloads. The id is not a class name the navy used. Displacement, speed and endurance are the unconverted Kuma class's: the converted ships were heavier and slower, but their figures are not in the sources used. The light anti-aircraft fit is taken as two twin 25 mm mounts, the fit before the triples of 1942; it was not confirmed. Guns 1 and 2 are on the forecastle, 3 and 4 abreast the bridge (3 taken as starboard, 4 as port). Turret stations are judged from profile drawings, not measured from plans. The guns have open-backed shields, so turret face and barbette are 0; the conning tower figure is 0 because none is in the sources used. Engine rooms are the fore and aft rooms of the class; no centreline bulkhead is recorded. The torpedo defence depth is 0: the class had no bulge or torpedo bulkhead."
+}

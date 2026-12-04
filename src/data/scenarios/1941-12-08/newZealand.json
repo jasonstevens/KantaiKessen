@@ -1,0 +1,26 @@
+{
+  "forces": [],
+  "ports": [
+    {
+      "base": "auckland",
+      "ships": [
+        "leander"
+      ],
+      "notes": "Leander had come home from the Mediterranean in September and was refitted at Auckland; she patrolled north of New Zealand in the days after the attack. Her place on the day isn't recorded: Auckland is her last known port."
+    },
+    {
+      "base": "suva",
+      "ships": [
+        "achilles"
+      ],
+      "notes": "At Suva; she sailed on the 8th (local) for Port Moresby and the convoys to New Caledonia."
+    }
+  ],
+  "laidUp": [],
+  "elsewhere": [],
+  "sources": [
+    "S. D. Waters, The Royal New Zealand Navy (Official History of New Zealand in the Second World War, 1956).",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2 (the chronology of each ship named).",
+    "uboat.net, Allied Warships: the dated event entries and daily position maps of each ship named."
+  ]
+}

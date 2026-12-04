@@ -1,0 +1,16 @@
+{
+  "name": "Hiei",
+  "class": "kongo",
+  "navy": "japan",
+  "commissioned": "1914-08-04",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-11-13",
+    "how": "Crippled by gunfire and aircraft off Guadalcanal, abandoned and sank"
+  },
+  "sources": [
+    "combinedfleet.com, B. Hackett, S. Kingsepp and L. Ahlberg, \"IJN Hiei: Tabular Record of Movement\".",
+    "Wikipedia, \"Japanese battleship Hiei\", and the works it cites."
+  ],
+  "notes": "Whether she sank from her damage or was scuttled after being abandoned is not settled; given as sunk."
+}

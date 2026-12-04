@@ -1,0 +1,15 @@
+{
+  "name": "Portland",
+  "class": "portland",
+  "navy": "unitedStates",
+  "commissioned": "1933-02-23",
+  "fate": {
+    "kind": "survived",
+    "date": "1946-07-12",
+    "how": "Decommissioned; sold for scrap 1959"
+  },
+  "sources": [
+    "Wikipedia, \"USS Portland (CA-33)\": commissioning and fate.",
+    "Dictionary of American Naval Fighting Ships, \"Portland\" (CA-33), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs."
+  ]
+}

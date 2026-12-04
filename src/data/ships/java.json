@@ -1,0 +1,16 @@
+{
+  "name": "Java",
+  "class": "java",
+  "navy": "netherlands",
+  "commissioned": "1925-05-01",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-02-27",
+    "how": "Torpedoed by the Japanese cruiser Nachi in the Battle of the Java Sea"
+  },
+  "sources": [
+    "netherlandsnavy.nl (Jan Visser), ship histories of the Dutch cruisers.",
+    "uboat.net, Allied Warships: HNLMS Java.",
+    "Wikipedia, \"HNLMS Java\", and the works it cites."
+  ]
+}

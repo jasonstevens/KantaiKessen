@@ -1,0 +1,15 @@
+{
+  "name": "Yamato",
+  "class": "yamato",
+  "navy": "japan",
+  "commissioned": "1941-12-16",
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-04-07",
+    "how": "Carrier aircraft north of Okinawa"
+  },
+  "sources": [
+    "combinedfleet.com, B. Hackett, S. Kingsepp and L. Ahlberg, \"IJN Yamato: Tabular Record of Movement\".",
+    "Wikipedia, \"Japanese battleship Yamato\", and the works it cites."
+  ]
+}

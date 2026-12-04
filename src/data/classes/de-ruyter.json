@@ -1,0 +1,106 @@
+{
+  "name": "De Ruyter",
+  "navy": "netherlands",
+  "type": "lightCruiser",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 6442,
+    "fullLoadTons": 7822
+  },
+  "dimensions": {
+    "lengthM": 170.9,
+    "beamM": 15.7,
+    "draughtM": 5.1
+  },
+  "machinery": {
+    "shaftHorsepower": 66000,
+    "shafts": 2,
+    "boilers": 6,
+    "maxSpeedKnots": 32
+  },
+  "fuel": {
+    "tons": 1300,
+    "enduranceNmi": 6800,
+    "atKnots": 12
+  },
+  "armour": {
+    "belt": 50,
+    "deck": 33,
+    "turretFace": 30,
+    "barbette": 30,
+    "conningTower": 30
+  },
+  "layout": {
+    "boilerRooms": 3,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "A",
+      "gun": "rnln-15cm-50-no-9",
+      "barrels": 2,
+      "station": 0.2,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 60
+    },
+    {
+      "name": "B",
+      "gun": "rnln-15cm-50-no-9",
+      "barrels": 1,
+      "station": 0.27,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 60
+    },
+    {
+      "name": "X",
+      "gun": "rnln-15cm-50-no-9",
+      "barrels": 2,
+      "station": 0.7,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 60
+    },
+    {
+      "name": "Y",
+      "gun": "rnln-15cm-50-no-9",
+      "barrels": 2,
+      "station": 0.78,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 60
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "rnln-40mm-56-bofors",
+      "mounts": 5,
+      "barrels": 2,
+      "placing": "centreline",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rnln-12-7mm-62-vickers",
+      "mounts": 4,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 2,
+    "catapults": 1
+  },
+  "crew": 435,
+  "sources": [
+    "Conway's All the World's Fighting Ships 1922-1946 (1980)",
+    "netherlandsnavy.nl (Jan Visser), class pages for the Dutch cruisers.",
+    "Wikipedia, \"HNLMS De Ruyter (1935)\", and the works it cites."
+  ],
+  "notes": "Seven 15 cm guns: three twin turrets and a single shielded No. 10 gun firing over the forward turret. The five twin Bofors, with their own directors, were grouped together on the after superstructure. Stations along the hull are judged from profile drawings. The depth of torpedo protection and the count of machinery rooms are as near as the published plans and descriptions allow and should be read as approximate."
+}

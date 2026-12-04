@@ -1,0 +1,336 @@
+import { z } from 'zod'
+
+/**
+ * The shape of every kind of historical data file (`src/data/`, one entry per file, named by its id). The types the
+ * simulation uses come from these, and `data.test.ts` holds every file to them.
+ *
+ * Units: metric as the sources give them for ships (metres, millimetres of armour, kilograms), tons for
+ * displacement and fuel, knots, nautical miles, and yards for gunnery ranges, as range tables were kept.
+ * A date is "YYYY-MM-DD".
+ */
+
+const id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/)
+const date = z.string().regex(/^19[0-4]\d-[01]\d-[0-3]\d$/)
+const position = z.strictObject({ lat: z.number().min(-90).max(90), lon: z.number().min(-180).max(180) })
+
+/** Where a file's figures come from, and anything a reader should know about them. */
+const sourced = {
+  sources: z.array(z.string().min(1)).min(1),
+  notes: z.string().optional(),
+}
+
+export const NAVIES = ['australia', 'britain', 'japan', 'netherlands', 'newZealand', 'unitedStates'] as const
+const navy = z.enum(NAVIES)
+
+/** One per line, in name order. */
+export const SHIP_TYPES = [
+  'battlecruiser',
+  'battleship',
+  'escortCarrier',
+  'fleetCarrier',
+  'heavyCruiser',
+  'lightCarrier',
+  'lightCruiser',
+] as const
+
+/** A shell a gun fires. Range tables are generated for the first one listed (`scripts/ballistics.ts`). */
+const shell = z.strictObject({
+  /** One per line, in name order. */
+  kind: z.enum([
+    'armourPiercing',
+    'common',
+    'highExplosive',
+    'semiArmourPiercing',
+  ]),
+  weightKg: z.number().positive(),
+  burstingChargeKg: z.number().positive().optional(),
+  muzzleVelocityMps: z.number().positive(),
+})
+
+/** A line of a published range table, kept so the generated table can be held against it. */
+const publishedRange = z.strictObject({
+  rangeYards: z.number().positive(),
+  elevationDegrees: z.number().optional(),
+  timeOfFlightSeconds: z.number().positive().optional(),
+  angleOfFallDegrees: z.number().positive().optional(),
+  strikingVelocityMps: z.number().positive().optional(),
+  sidePenetrationMm: z.number().positive().optional(),
+  deckPenetrationMm: z.number().positive().optional(),
+})
+
+export const gunSchema = z.strictObject({
+  /** As its navy called it, e.g. `16"/45 Mark 6`. */
+  name: z.string().min(1),
+  navy,
+  calibreMm: z.number().positive(),
+  barrelLengthCalibres: z.number().positive(),
+  /** The first is the shell its range table is generated for. */
+  shells: z.array(shell).min(1),
+  /** Sustained rounds a minute for each barrel. */
+  roundsPerMinute: z.number().positive(),
+  /** The published greatest range and the elevation it was reached at, which the generated trajectory is fitted to. */
+  maxRange: z.strictObject({ yards: z.number().positive(), elevationDegrees: z.number().positive() }),
+  /** Lines of the published range table, where one is on record. */
+  published: z.array(publishedRange).default([]),
+  ...sourced,
+})
+
+export const torpedoSchema = z.strictObject({
+  name: z.string().min(1),
+  navy,
+  diameterMm: z.number().positive(),
+  warheadKg: z.number().positive(),
+  /** Each speed it could be set to and how far it ran at it. */
+  settings: z.array(z.strictObject({ knots: z.number().positive(), rangeYards: z.number().positive() })).min(1),
+  /** How plainly its track showed. */
+  wake: z.enum(['faint', 'visible']),
+  /** Recorded faults and when each was put right, e.g. the Mark 14's depth keeping. */
+  faults: z.array(z.strictObject({ fault: z.string().min(1), until: date.optional() })).default([]),
+  ...sourced,
+})
+
+/** One turret or mount of the main battery, placed on the hull. */
+const turret = z.strictObject({
+  /** As the ship knew it: "A", "B", "X", "Y"; "1", "2", "3". */
+  name: z.string().min(1),
+  gun: id,
+  barrels: z.number().int().min(1).max(4),
+  /** How far aft of the bow its centre is, as a share of the ship's length. */
+  station: z.number().min(0).max(1),
+  side: z.enum(['centre', 'port', 'starboard']),
+  /** Whether it fires over the turret next to it towards the nearer end. */
+  superfiring: z.boolean(),
+  maxElevationDegrees: z.number().positive(),
+  roundsPerGun: z.number().positive().optional(),
+})
+
+/** Guns carried in several like mounts: the secondary battery and the anti-aircraft guns. */
+const battery = z.strictObject({
+  gun: id,
+  /** The number of mounts and the barrels in each; a ship with twelve twin mounts has `mounts: 12, barrels: 2`. */
+  mounts: z.number().int().positive(),
+  barrels: z.number().int().min(1).max(8),
+  /** Whether the mounts are split between the two sides or on the centreline. */
+  placing: z.enum(['centreline', 'sides']),
+  /** Whether the gun could engage aircraft. */
+  antiAircraft: z.boolean(),
+})
+
+const torpedoTubes = z.strictObject({
+  torpedo: id,
+  mounts: z.number().int().positive(),
+  tubes: z.number().int().min(1).max(5),
+  placing: z.enum(['centreline', 'sides', 'submerged']),
+  /** Torpedoes carried beyond those in the tubes. */
+  reloads: z.number().int().min(0),
+})
+
+/** A class as built or as it stood at a date, the later states as refits. Every figure is the class's recorded one. */
+export const classSchema = z.strictObject({
+  name: z.string().min(1),
+  navy,
+  type: z.enum(SHIP_TYPES),
+  /** The state these figures describe: classes rebuilt between the wars are given as they went to war. */
+  asOf: date,
+  displacement: z.strictObject({ standardTons: z.number().positive(), fullLoadTons: z.number().positive() }),
+  dimensions: z.strictObject({ lengthM: z.number().positive(), beamM: z.number().positive(), draughtM: z.number().positive() }),
+  machinery: z.strictObject({
+    shaftHorsepower: z.number().positive(),
+    shafts: z.number().int().min(1).max(4),
+    boilers: z.number().int().positive(),
+    maxSpeedKnots: z.number().positive(),
+  }),
+  fuel: z.strictObject({ tons: z.number().positive(), enduranceNmi: z.number().positive(), atKnots: z.number().positive() }),
+  /** Greatest thicknesses in millimetres; 0 where the class had none. */
+  armour: z.strictObject({
+    belt: z.number().min(0),
+    deck: z.number().min(0),
+    turretFace: z.number().min(0),
+    barbette: z.number().min(0),
+    conningTower: z.number().min(0),
+    /** Carriers: an armoured flight deck. */
+    flightDeck: z.number().min(0).optional(),
+  }),
+  /** What the damage model builds the ship's compartments from (`doc/simulation/damage.md`). */
+  layout: z.strictObject({
+    boilerRooms: z.number().int().positive(),
+    engineRooms: z.number().int().positive(),
+    /** Whether boiler and engine rooms alternate (the unit system), so one hit can't stop the ship. */
+    unitMachinery: z.boolean(),
+    /** The depth of the side protection against torpedoes at its deepest, in metres; 0 for none. */
+    torpedoDefenceDepthM: z.number().min(0),
+    /** Whether a centreline bulkhead divides the machinery spaces, which makes flooding one-sided. */
+    centrelineBulkhead: z.boolean(),
+  }),
+  main: z.array(turret),
+  batteries: z.array(battery),
+  torpedoes: z.array(torpedoTubes),
+  aircraft: z.strictObject({
+    /** Aircraft normally carried: a carrier's air group, a cruiser's floatplanes. */
+    carried: z.number().int().min(0),
+    catapults: z.number().int().min(0),
+    /** Carriers only. */
+    flightDeck: z.strictObject({ lengthM: z.number().positive(), widthM: z.number().positive(), lifts: z.number().int().positive(), hangarDecks: z.number().int().positive() }).optional(),
+  }),
+  crew: z.number().int().positive(),
+  ...sourced,
+})
+
+/** One per line, in name order. */
+const FATES = [
+  'constructiveLoss',
+  'expended',
+  'scuttled',
+  'sunk',
+  'survived',
+] as const
+
+export const shipSchema = z.strictObject({
+  name: z.string().min(1),
+  class: id,
+  navy,
+  commissioned: date,
+  /** What became of it, for the score against history; the war itself may go otherwise. */
+  fate: z.strictObject({
+    kind: z.enum(FATES),
+    /** The day it was lost, or for a survivor the day it left service. */
+    date: date.optional(),
+    /** In a few words: "Torpedoed by I-19 off Guadalcanal". */
+    how: z.string().optional(),
+  }),
+  ...sourced,
+})
+
+const side = z.enum(['allies', 'japan'])
+
+export const baseSchema = z.strictObject({
+  name: z.string().min(1),
+  /** Where ships lie: a point on water open to the sea in the land mask. */
+  position,
+  /** Who held it from each date, the first entry on or before 8 December 1941. */
+  owners: z.array(z.strictObject({ from: date, side, navy })).min(1),
+  /** One per line, in name order. */
+  port: z.enum([
+    'anchorage',
+    'fleetBase',
+    'harbour',
+  ]),
+  /** The largest ship its dry or floating docks could lift, in tons; left out where it had none. */
+  dockTons: z.number().positive().optional(),
+  /**
+   * The entrance channel, seaward end first, where the entrance is narrower than the land mask can show
+   * (`scripts/buildLand.ts` opens it as sea).
+   */
+  channel: z.array(position).min(2).optional(),
+  ...sourced,
+})
+
+/** A group of ships at sea when the war opens. */
+const scenarioForce = z.strictObject({
+  name: z.string().min(1),
+  side,
+  position,
+  speedKnots: z.number().min(0),
+  /** Where it was bound, where that is on record: a base, or a position. */
+  boundFor: z.union([id, position]).optional(),
+  ships: z.array(id).min(1),
+  /** How its place is known; "estimated" where the record gives a day's run rather than a fix. */
+  fix: z.enum(['estimated', 'recorded']),
+  notes: z.string().optional(),
+})
+
+/** Ships lying at a base when the war opens. */
+const scenarioPort = z.strictObject({
+  base: id,
+  ships: z.array(id).min(1),
+  notes: z.string().optional(),
+})
+
+/** A ship in commission that can't sail: sunk in harbour and to be raised, under repair, in refit. */
+const scenarioLaidUp = z.strictObject({
+  ship: id,
+  base: id,
+  /** The day it was fit for sea again in the event. */
+  until: date,
+  why: z.string().min(1),
+})
+
+/** A ship in commission that is outside the chart or not yet assigned to the theatre. */
+const scenarioElsewhere = z.strictObject({
+  ship: id,
+  where: z.string().min(1),
+  /** When and where it joined the theatre, where it did. */
+  arrives: z.strictObject({ date, base: id }).optional(),
+})
+
+/**
+ * A scenario is a folder, `src/data/scenarios/<start date>/`: `scenario.json` (this) and a file for each navy's
+ * ships (`scenarioNavySchema`), so each navy's can be compiled on its own.
+ */
+export const scenarioSchema = z.strictObject({
+  name: z.string().min(1),
+  /** The instant the war opens, GMT. */
+  start: z.strictObject({ date, hourGmt: z.number().int().min(0).max(23) }),
+})
+
+/** Where one navy's ships were when a scenario opens. A force goes in the file of the navy that commanded it. */
+export const scenarioNavySchema = z.strictObject({
+  forces: z.array(scenarioForce),
+  ports: z.array(scenarioPort),
+  laidUp: z.array(scenarioLaidUp),
+  elsewhere: z.array(scenarioElsewhere),
+  ...sourced,
+})
+
+/** One line of a generated range table (`scripts/ballistics.ts`). */
+const rangeLine = z.strictObject({
+  rangeYards: z.number(),
+  elevationDegrees: z.number(),
+  timeOfFlightSeconds: z.number(),
+  angleOfFallDegrees: z.number(),
+  strikingVelocityMps: z.number(),
+  sidePenetrationMm: z.number(),
+  deckPenetrationMm: z.number(),
+})
+
+export const rangeTableSchema = z.strictObject({
+  /** The shell's form factor against the drag curve, fitted so the greatest range comes out as published. */
+  formFactor: z.number().positive(),
+  lines: z.array(rangeLine).min(1),
+})
+
+export type Gun = z.infer<typeof gunSchema>
+export type Torpedo = z.infer<typeof torpedoSchema>
+export type ShipClass = z.infer<typeof classSchema>
+export type ShipRecord = z.infer<typeof shipSchema>
+export type Base = z.infer<typeof baseSchema>
+export type ScenarioNavy = z.infer<typeof scenarioNavySchema>
+/** A scenario with every navy's ships together. */
+export type Scenario = z.infer<typeof scenarioSchema> & Pick<ScenarioNavy, 'forces' | 'ports' | 'laidUp' | 'elsewhere'>
+export type RangeTable = z.infer<typeof rangeTableSchema>
+export type Navy = (typeof NAVIES)[number]
+export type ShipType = (typeof SHIP_TYPES)[number]
+
+/** Every kind of data, each entry under its id (its file's name). */
+export interface GameData {
+  bases: Record<string, Base>
+  classes: Record<string, ShipClass>
+  guns: Record<string, Gun>
+  rangeTables: Record<string, RangeTable>
+  scenarios: Record<string, Scenario>
+  ships: Record<string, ShipRecord>
+  torpedoes: Record<string, Torpedo>
+}
+
+/**
+ * Each kind's folder under `src/data/` and the schema its files are held to. One per line, in name order.
+ * Scenarios are folders of their own (`scenarioSchema`).
+ */
+export const DATA_KINDS = {
+  bases: baseSchema,
+  classes: classSchema,
+  guns: gunSchema,
+  rangeTables: rangeTableSchema,
+  ships: shipSchema,
+  torpedoes: torpedoSchema,
+} as const

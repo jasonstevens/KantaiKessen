@@ -1,0 +1,139 @@
+{
+  "name": "Ise",
+  "navy": "japan",
+  "type": "battleship",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 36000,
+    "fullLoadTons": 42001
+  },
+  "dimensions": {
+    "lengthM": 215.8,
+    "beamM": 31.75,
+    "draughtM": 9.45
+  },
+  "machinery": {
+    "shaftHorsepower": 80000,
+    "shafts": 4,
+    "boilers": 8,
+    "maxSpeedKnots": 25
+  },
+  "fuel": {
+    "tons": 5113,
+    "enduranceNmi": 7870,
+    "atKnots": 16
+  },
+  "armour": {
+    "belt": 299,
+    "deck": 140,
+    "turretFace": 254,
+    "barbette": 299,
+    "conningTower": 305
+  },
+  "layout": {
+    "boilerRooms": 8,
+    "engineRooms": 4,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 1.55,
+    "centrelineBulkhead": true
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "ijn-36cm-45-41st-year-type",
+      "barrels": 2,
+      "station": 0.16,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 43,
+      "roundsPerGun": 80
+    },
+    {
+      "name": "2",
+      "gun": "ijn-36cm-45-41st-year-type",
+      "barrels": 2,
+      "station": 0.23,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 43,
+      "roundsPerGun": 80
+    },
+    {
+      "name": "3",
+      "gun": "ijn-36cm-45-41st-year-type",
+      "barrels": 2,
+      "station": 0.47,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 43,
+      "roundsPerGun": 80
+    },
+    {
+      "name": "4",
+      "gun": "ijn-36cm-45-41st-year-type",
+      "barrels": 2,
+      "station": 0.54,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 43,
+      "roundsPerGun": 80
+    },
+    {
+      "name": "5",
+      "gun": "ijn-36cm-45-41st-year-type",
+      "barrels": 2,
+      "station": 0.73,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 43,
+      "roundsPerGun": 80
+    },
+    {
+      "name": "6",
+      "gun": "ijn-36cm-45-41st-year-type",
+      "barrels": 2,
+      "station": 0.81,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 43,
+      "roundsPerGun": 80
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "ijn-14cm-50-3rd-year-type",
+      "mounts": 16,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": false
+    },
+    {
+      "gun": "ijn-12-7cm-40-type-89",
+      "mounts": 4,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 10,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 3,
+    "catapults": 1
+  },
+  "crew": 1376,
+  "sources": [
+    "Wikipedia, \"Ise-class battleship\", and the works it cites.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), Japan.",
+    "H. Jentschura, D. Jung and P. Mickel, Warships of the Imperial Japanese Navy 1869-1945 (1977).",
+    "combinedfleet.com, B. Hackett, S. Kingsepp and L. Ahlberg, \"IJN Hyuga: Tabular Record of Movement\" (turret No. 5 lost to an explosion, 5 May 1942).",
+    "NavWeaps, \"Japan 14\"/45 (35.6 cm) 41st Year Type\"."
+  ],
+  "notes": "As rebuilt in 1934-37, before the conversion to hybrid carriers in 1943. Displacement in long tons: full load is Wikipedia's deep load after reconstruction; the standard figure is the round 36,000 usually given after reconstruction (reference books give 35,800 to 36,000). Deck armour is the total over machinery and magazines after the rebuild; turret face as built. The turrets of the after two pairs stood back to back in pairs, 3 firing over 4 and 5 over 6. Hyuga's turret 5 was wrecked by a breech explosion on 5 May 1942 and removed that month, four triple 25 mm mounts going on its barbette, so she fought from then with ten guns; the class file gives the ships with all six turrets. Turret stations are judged from profile drawings. Torpedo defence depth is an estimate: the bulges' width, taken as half the growth in beam from 28.65 m to 31.75 m. Layout: the count of boiler rooms assumes the navy's practice of a room to each boiler in ships built or reboilered in the 1930s, and the engine rooms one to a shaft; neither was checked against plans."
+}

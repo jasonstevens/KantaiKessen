@@ -1,0 +1,29 @@
+{
+  "name": "15 cm/50 No. 9, No. 10 and No. 11 (Bofors, Wilton-Fijenoord)",
+  "navy": "netherlands",
+  "calibreMm": 149.1,
+  "barrelLengthCalibres": 50,
+  "shells": [
+    {
+      "kind": "armourPiercing",
+      "weightKg": 46.7,
+      "muzzleVelocityMps": 900
+    },
+    {
+      "kind": "highExplosive",
+      "weightKg": 46.0,
+      "muzzleVelocityMps": 900
+    }
+  ],
+  "roundsPerMinute": 5.5,
+  "maxRange": {
+    "yards": 23200,
+    "elevationDegrees": 29
+  },
+  "published": [],
+  "sources": [
+    "NavWeaps (navweaps.com), \"Netherlands 15 cm/50 (5.9\\\") Marks 9, 10 and 11\": shell weights, muzzle velocity, range at 29 degrees, rate of fire (5 to 6 rounds a minute), elevations.",
+    "J. Campbell, Naval Weapons of World War Two (1985)."
+  ],
+  "notes": "De Ruyter carried the No. 9 in twin turrets and one No. 10 in a single shielded mounting (both elevating to 60 degrees); Tromp the No. 11 in twin turrets (45 degrees). The ballistics were the same. NavWeaps gives 23,200 yards at 29 degrees and \"about 30,000 yards\" at 45 degrees; the firmer figure is used."
+}

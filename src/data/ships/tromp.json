@@ -1,0 +1,15 @@
+{
+  "name": "Tromp",
+  "class": "tromp",
+  "navy": "netherlands",
+  "commissioned": "1938-08-18",
+  "fate": {
+    "kind": "survived",
+    "how": "Stricken in 1968 and scrapped"
+  },
+  "sources": [
+    "netherlandsnavy.nl (Jan Visser), ship histories of the Dutch cruisers.",
+    "uboat.net, Allied Warships: HNLMS Tromp.",
+    "Wikipedia, \"HNLMS Tromp\", and the works it cites."
+  ]
+}

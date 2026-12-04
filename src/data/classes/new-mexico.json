@@ -1,0 +1,111 @@
+{
+  "name": "New Mexico",
+  "navy": "unitedStates",
+  "type": "battleship",
+  "asOf": "1941-12-07",
+  "displacement": {
+    "standardTons": 33420,
+    "fullLoadTons": 36157
+  },
+  "dimensions": {
+    "lengthM": 190.2,
+    "beamM": 32.4,
+    "draughtM": 9.1
+  },
+  "machinery": {
+    "shaftHorsepower": 40000,
+    "shafts": 4,
+    "boilers": 6,
+    "maxSpeedKnots": 22
+  },
+  "fuel": {
+    "tons": 2200,
+    "enduranceNmi": 8000,
+    "atKnots": 10
+  },
+  "armour": {
+    "belt": 343,
+    "deck": 140,
+    "turretFace": 457,
+    "barbette": 330,
+    "conningTower": 406
+  },
+  "layout": {
+    "boilerRooms": 6,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 4.2,
+    "centrelineBulkhead": true
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "usn-14in-50-mark-7",
+      "barrels": 3,
+      "station": 0.21,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 100
+    },
+    {
+      "name": "2",
+      "gun": "usn-14in-50-mark-7",
+      "barrels": 3,
+      "station": 0.29,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 100
+    },
+    {
+      "name": "3",
+      "gun": "usn-14in-50-mark-7",
+      "barrels": 3,
+      "station": 0.69,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 100
+    },
+    {
+      "name": "4",
+      "gun": "usn-14in-50-mark-7",
+      "barrels": 3,
+      "station": 0.77,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 100
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "usn-5in-51-mark-8",
+      "mounts": 12,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": false
+    },
+    {
+      "gun": "usn-5in-25-mark-10",
+      "mounts": 8,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 3,
+    "catapults": 2
+  },
+  "crew": 1443,
+  "sources": [
+    "Wikipedia, \"New Mexico-class battleship\": after the 1931-34 modernisation: 33,420 tons standard and 36,157 full load, new geared turbines and six express boilers, 40,000 shp for 22 knots, 2 in added to the deck for 5.5 in, a second torpedo bulkhead and bulges, turrets to 30 degrees, two 5 in/51 removed leaving twelve, eight 5 in/25, crew 1,443; as built: 624 ft overall, 30 ft draught, 2,200 tons of oil at most for about 8,000 nmi at 10 knots, belt 13.5 in, turret faces 18 in, barbettes 13 in, conning tower 16 in.",
+    "Norman Friedman, U.S. Battleships: An Illustrated Design History (1985), as cited by the Wikipedia articles used.",
+    "Conway's All the World's Fighting Ships 1922-1946 (1980), United States section.",
+    "NavWeaps (navweaps.com), \"USA 14\"/50 (35.6 cm) Mark 7, Mark 11 and Mark B\" (WNUS_14-50_mk11.php): rearmed in the 1930s refits, 30 degrees of elevation, 100 rounds a gun."
+  ],
+  "notes": "New Mexico, Mississippi and Idaho as modernised in 1931-34. Fuel and endurance are the as-built figures: the oil carried after bulging was greater, but no figure was found. Beam over the bulges (106 ft 3 in) is as remembered from Conway's and was not re-read for this file. Two catapults and three floatplanes are as for the other modernised battleships; the class article gives no count. The light anti-aircraft guns aboard in December 1941 (0.50 in machine guns, and 3 in/50 or 1.1 in mounts fitted in the Atlantic that year, if any) were not found and are left out; the class article says a 1.1 in battery came after Pearl Harbor. ESTIMATED torpedo defence depth: taken as the Pennsylvania class's (9 ft 6 in to the torpedo bulkhead) plus a bulge of about 4 ft 5 in, worked from the growth in beam (97 ft 5 in to 106 ft 3 in); no figure for this class was found. ESTIMATED layout: no source read for this file gives the number of boiler and engine rooms after the modernisation; one boiler to a room and two engine rooms abreast, divided by a centreline bulkhead as in US battleships of the period, are assumed. Turret stations are judged from profile drawings, not measured from plans."
+}

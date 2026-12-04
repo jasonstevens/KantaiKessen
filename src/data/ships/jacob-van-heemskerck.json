@@ -1,0 +1,16 @@
+{
+  "name": "Jacob van Heemskerck",
+  "class": "jacob-van-heemskerck",
+  "navy": "netherlands",
+  "commissioned": "1940-05-10",
+  "fate": {
+    "kind": "survived",
+    "how": "Stricken in 1970 and scrapped"
+  },
+  "sources": [
+    "netherlandsnavy.nl (Jan Visser), ship histories of the Dutch cruisers.",
+    "uboat.net, Allied Warships: HNLMS Jacob van Heemskerck.",
+    "Wikipedia, \"HNLMS Jacob van Heemskerck\", and the works it cites."
+  ],
+  "notes": "Commissioned unfinished on 10 May 1940 to escape to Britain; completed as an anti-aircraft cruiser at Portsmouth and in service from 11 February 1941."
+}

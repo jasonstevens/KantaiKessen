@@ -1,0 +1,161 @@
+{
+  "name": "Atlanta",
+  "navy": "unitedStates",
+  "type": "lightCruiser",
+  "asOf": "1942-04-05",
+  "displacement": {
+    "standardTons": 6718,
+    "fullLoadTons": 8340
+  },
+  "dimensions": {
+    "lengthM": 165.1,
+    "beamM": 16.2,
+    "draughtM": 6.25
+  },
+  "machinery": {
+    "shaftHorsepower": 75000,
+    "shafts": 2,
+    "boilers": 4,
+    "maxSpeedKnots": 32.5
+  },
+  "fuel": {
+    "tons": 1360,
+    "enduranceNmi": 8500,
+    "atKnots": 15
+  },
+  "armour": {
+    "belt": 95,
+    "deck": 32,
+    "turretFace": 32,
+    "barbette": 0,
+    "conningTower": 64
+  },
+  "layout": {
+    "boilerRooms": 2,
+    "engineRooms": 2,
+    "unitMachinery": true,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "usn-5in-38-mark-12",
+      "barrels": 2,
+      "station": 0.13,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 85,
+      "roundsPerGun": 450
+    },
+    {
+      "name": "2",
+      "gun": "usn-5in-38-mark-12",
+      "barrels": 2,
+      "station": 0.18,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 85,
+      "roundsPerGun": 450
+    },
+    {
+      "name": "3",
+      "gun": "usn-5in-38-mark-12",
+      "barrels": 2,
+      "station": 0.23,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 85,
+      "roundsPerGun": 450
+    },
+    {
+      "name": "4",
+      "gun": "usn-5in-38-mark-12",
+      "barrels": 2,
+      "station": 0.66,
+      "side": "port",
+      "superfiring": false,
+      "maxElevationDegrees": 85,
+      "roundsPerGun": 450
+    },
+    {
+      "name": "5",
+      "gun": "usn-5in-38-mark-12",
+      "barrels": 2,
+      "station": 0.66,
+      "side": "starboard",
+      "superfiring": false,
+      "maxElevationDegrees": 85,
+      "roundsPerGun": 450
+    },
+    {
+      "name": "6",
+      "gun": "usn-5in-38-mark-12",
+      "barrels": 2,
+      "station": 0.73,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 85,
+      "roundsPerGun": 450
+    },
+    {
+      "name": "7",
+      "gun": "usn-5in-38-mark-12",
+      "barrels": 2,
+      "station": 0.79,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 85,
+      "roundsPerGun": 450
+    },
+    {
+      "name": "8",
+      "gun": "usn-5in-38-mark-12",
+      "barrels": 2,
+      "station": 0.85,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 85,
+      "roundsPerGun": 450
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "usn-1-1in-75-mark-1",
+      "mounts": 4,
+      "barrels": 4,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-20mm-70-oerlikon",
+      "mounts": 8,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "usn-21in-mark-15",
+      "mounts": 2,
+      "tubes": 4,
+      "placing": "sides",
+      "reloads": 0
+    }
+  ],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 673,
+  "sources": [
+    "Navypedia (navypedia.org), \"ATLANTA light cruisers (1941-1946)\" (read from the Internet Archive copy), after Conway's All the World's Fighting Ships 1922-1946: 165.1 m overall, 16.2 m beam, 6.25 m draught; two shafts, four Babcock & Wilcox boilers, 75,000 shp, 32.5 knots; 1,360 tons of oil; 8,500 nmi at 15 knots; belt 95 mm, deck 32 mm, gunhouses 32-25 mm, conning tower 63 mm; Atlanta and Juneau completed with three quadruple 1.1 in mounts and given a fourth early in 1942; San Diego and San Juan completed with four and eight 20 mm; two quadruple torpedo mounts.",
+    "Wikipedia, \"Atlanta-class cruiser\" and \"USS Atlanta (CL-51)\": 6,718 tons standard and 8,340 at most; 541 ft 6 in overall; eight twin 5 in/38 mounts, sixteen 1.1 in in four quadruple mounts, eight 20 mm, eight 21 in torpedo tubes in two quadruple mounts; 673 officers and men; a fourth quadruple 1.1 in mount on the quarterdeck by early 1942; unit machinery.",
+    "USS Atlanta design history (oocities.org/Pentagon/4072/desig.html) and Osprey Publishing's note on Mark Stille, US Navy Atlanta-class Light Cruisers 1940-49: alternating fireroom and engine room spaces.",
+    "NavWeaps (navweaps.com), \"USA 5\"/38 (12.7 cm) Mark 12\" (WNUS_5-38_mk12.php): twin mounts elevating to 85 degrees, 450 rounds a gun in the Atlanta class; and \"United States of America Torpedoes of World War II\": the Mark 15 in the Atlanta class.",
+    "Norman Friedman, U.S. Cruisers: An Illustrated Design History (1984), as cited by the Wikipedia articles used.",
+    "Conway's All the World's Fighting Ships 1922-1946 (1980), United States section, by way of Navypedia."
+  ],
+  "notes": "Atlanta and San Diego as they came to the Pacific in the spring of 1942 (Atlanta left New York on 5 April), with the fourth quadruple 1.1 in mount; the class commissioned from 24 December 1941. The sixteen 5 in/38 are the main battery: three twin mounts forward and three aft on the centreline, each firing over the one beyond it, and one on each beam aft. Which wing mount was numbered 4 and which 5 is not confirmed. Full load is Wikipedia's greatest displacement. No floatplanes. The mounts stood on unarmoured bases, so barbette is 0. Six depth-charge throwers and two tracks were also carried. No torpedo reloads are recorded. Torpedo defence: no anti-torpedo bulkhead system or bulge, so 0. ESTIMATED layout: four boilers in two firerooms alternating with two engine rooms is the unit arrangement as described, not read from a plan; no centreline bulkhead is recorded in the sources read. Mount stations are judged from profile drawings, not measured from plans."
+}

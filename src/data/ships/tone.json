@@ -1,0 +1,16 @@
+{
+  "name": "Tone",
+  "class": "tone",
+  "navy": "japan",
+  "commissioned": "1938-11-20",
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-07-28",
+    "how": "Bombed by carrier aircraft near Kure on 24 and 28 July and settled on the bottom"
+  },
+  "sources": [
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Tone: Tabular Record of Movement\" (tone_t.htm).",
+    "Wikipedia, \"Japanese cruiser Tone (1937)\", and the works it cites."
+  ],
+  "notes": "The tabular record has her hit on 24 and 28 July 1945 and settled on the bottom on the 29th; Wikipedia dates the sinking 24 July."
+}

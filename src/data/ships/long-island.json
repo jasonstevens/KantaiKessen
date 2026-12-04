@@ -1,0 +1,14 @@
+{
+  "name": "Long Island",
+  "class": "long-island",
+  "navy": "unitedStates",
+  "commissioned": "1941-06-02",
+  "fate": {
+    "kind": "survived",
+    "date": "1946-03-26",
+    "how": "Decommissioned; sold into merchant service"
+  },
+  "sources": [
+    "Wikipedia, \"USS Long Island (CVE-1)\", and the Dictionary of American Naval Fighting Ships entry it follows."
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "name": "15 cm/50 41st Year Type",
+  "navy": "japan",
+  "calibreMm": 152.4,
+  "barrelLengthCalibres": 50,
+  "shells": [
+    {
+      "kind": "common",
+      "weightKg": 45.36,
+      "burstingChargeKg": 2.7,
+      "muzzleVelocityMps": 850
+    },
+    {
+      "kind": "highExplosive",
+      "weightKg": 45.36,
+      "burstingChargeKg": 2.9,
+      "muzzleVelocityMps": 850
+    }
+  ],
+  "roundsPerMinute": 5,
+  "maxRange": {
+    "yards": 22970,
+    "elevationDegrees": 45
+  },
+  "published": [
+    {
+      "rangeYards": 5468,
+      "elevationDegrees": 2.7,
+      "angleOfFallDegrees": 3.8,
+      "strikingVelocityMps": 530
+    },
+    {
+      "rangeYards": 10936,
+      "elevationDegrees": 8.0,
+      "angleOfFallDegrees": 12.5,
+      "strikingVelocityMps": 350
+    },
+    {
+      "rangeYards": 15420,
+      "elevationDegrees": 15.0
+    },
+    {
+      "rangeYards": 16404,
+      "elevationDegrees": 17.5,
+      "angleOfFallDegrees": 28.0,
+      "strikingVelocityMps": 320
+    },
+    {
+      "rangeYards": 21325,
+      "elevationDegrees": 30.0
+    },
+    {
+      "rangeYards": 21872,
+      "elevationDegrees": 34.0,
+      "angleOfFallDegrees": 52.0,
+      "strikingVelocityMps": 320
+    }
+  ],
+  "sources": [
+    "NavWeaps (navweaps.com), Tony DiGiulian, \"Japan 6\"/50 (15.2 cm) Vickers Mark M, 15 cm/50 41st Year Type\" (WNJAP_6-50_t41.php): Common Type 4 and Type 0 HE 45.36 kg with 2.7 and 2.9 kg bursters at 850-855 m/s, 10 rounds a minute in theory and 5 to 6 effective, the Common Type 4 range table, 21,000 m at 45 degrees.",
+    "John Campbell, Naval Weapons of World War Two (1985), as cited by NavWeaps."
+  ],
+  "notes": "The Vickers 6-inch casemate gun of the Kongo and Fuso classes; the bore is 152.4 mm. Rate of fire is the lower effective figure for a hand-worked casemate gun. The greatest range is the gun's at 45 degrees; the battleships' casemate mounts as modernised elevated to 30 degrees, for about 19,500 m."
+}

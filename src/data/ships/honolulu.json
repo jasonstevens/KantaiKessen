@@ -1,0 +1,15 @@
+{
+  "name": "Honolulu",
+  "class": "brooklyn",
+  "navy": "unitedStates",
+  "commissioned": "1938-06-15",
+  "fate": {
+    "kind": "survived",
+    "date": "1947-02-03",
+    "how": "Decommissioned; sold for scrap 1959"
+  },
+  "sources": [
+    "Wikipedia, \"USS Honolulu (CL-48)\": commissioning and fate.",
+    "Dictionary of American Naval Fighting Ships, \"Honolulu\" (CL-48), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs."
+  ]
+}

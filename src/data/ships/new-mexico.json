@@ -1,0 +1,14 @@
+{
+  "name": "New Mexico",
+  "class": "new-mexico",
+  "navy": "unitedStates",
+  "commissioned": "1918-05-20",
+  "fate": {
+    "kind": "survived",
+    "date": "1946-07-19",
+    "how": "Decommissioned at Boston; sold for scrap in 1947"
+  },
+  "sources": [
+    "Wikipedia, \"USS New Mexico (BB-40)\", and the Dictionary of American Naval Fighting Ships entry it follows."
+  ]
+}

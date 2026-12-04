@@ -1,0 +1,82 @@
+{
+  "name": "Yorktown",
+  "navy": "unitedStates",
+  "type": "fleetCarrier",
+  "asOf": "1941-12-07",
+  "displacement": {
+    "standardTons": 19800,
+    "fullLoadTons": 25500
+  },
+  "dimensions": {
+    "lengthM": 251.4,
+    "beamM": 25.3,
+    "draughtM": 7.9
+  },
+  "machinery": {
+    "shaftHorsepower": 120000,
+    "shafts": 4,
+    "boilers": 9,
+    "maxSpeedKnots": 32.5
+  },
+  "fuel": {
+    "tons": 4280,
+    "enduranceNmi": 12500,
+    "atKnots": 15
+  },
+  "armour": {
+    "belt": 102,
+    "deck": 38,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 102
+  },
+  "layout": {
+    "boilerRooms": 3,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 3.4,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "usn-5in-38-mark-12",
+      "mounts": 8,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-1-1in-75-mark-1",
+      "mounts": 4,
+      "barrels": 4,
+      "placing": "centreline",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-0-50in-browning-m2",
+      "mounts": 24,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 90,
+    "catapults": 3,
+    "flightDeck": {
+      "lengthM": 248.1,
+      "widthM": 26.2,
+      "lifts": 3,
+      "hangarDecks": 1
+    }
+  },
+  "crew": 2217,
+  "sources": [
+    "Wikipedia, \"Yorktown-class aircraft carrier\": 19,800 tons standard and 25,500 full load, 824 ft 9 in overall, beam 83 ft at the waterline, draught 26 ft, nine boilers, geared turbines of 120,000 shp on four shafts, 32.5 knots designed (33.85 on trial), 4,280 tons of oil, 12,500 nmi at 15 knots, belt 2.5-4 in, 1.5 in protective deck, conning tower 4 in, torpedo bulkheads 3.0-4.5 ft apart, eight 5 in/38, four quadruple 1.1 in mounts, 24 0.50 in machine guns (replaced by 20 mm guns from January 1942), two flight-deck catapults and one in the hangar, flight deck 814 by 86 ft, three lifts, one hangar, 90 aircraft, complement 2,217.",
+    "Wikipedia, \"USS Hornet (CV-8)\": Hornet as completed: the same guns, and a conning tower with splinter protection only.",
+    "Norman Friedman, U.S. Aircraft Carriers: An Illustrated Design History (1983), as cited by the Wikipedia article."
+  ],
+  "notes": "Yorktown, Enterprise and Hornet. Hornet, completed in October 1941 to a slightly altered design, is kept in the class: her guns, speed and side armour were the same, though her conning tower had splinter plating only. The four 1.1 in mounts stood before and abaft the island, entered as centreline. Aircraft carried is the designed figure; air groups in 1941-42 were nearer 70 to 80. The 20 mm guns that replaced the machine guns came after the date given (Yorktown's before she left Norfolk on 16 December 1941, by her article). ESTIMATED layout: three boiler rooms of three boilers ahead of two engine rooms is the arrangement as remembered from Friedman, not re-read for this file. ESTIMATED torpedo defence depth: three spaces at the middle of the published 3.0-4.5 ft spacing of the torpedo bulkheads; the number of spaces is assumed."
+}

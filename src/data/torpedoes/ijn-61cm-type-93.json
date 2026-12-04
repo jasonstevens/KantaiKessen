@@ -1,0 +1,31 @@
+{
+  "name": "61 cm Type 93 Model 1",
+  "navy": "japan",
+  "diameterMm": 610,
+  "warheadKg": 490,
+  "settings": [
+    {
+      "knots": 48,
+      "rangeYards": 21900
+    },
+    {
+      "knots": 40,
+      "rangeYards": 35000
+    },
+    {
+      "knots": 36,
+      "rangeYards": 43700
+    }
+  ],
+  "wake": "faint",
+  "faults": [
+    {
+      "fault": "Exploders set too sensitive: torpedoes detonated early after arming or in ships' wakes, about a third of those fired at the Java Sea in February 1942"
+    }
+  ],
+  "sources": [
+    "NavWeaps (navweaps.com), Tony DiGiulian, \"Torpedoes of Japan: World War II\" (WTJAP_WWII.php), 61 cm Type 93 Model 1: in service 1935, 2,700 kg, 490 kg Type 97 charge, 20,000 m at 48-50 knots, 32,000 m at 40-42 knots, 40,000 m at 36-38 knots, kerosene-oxygen wet-heater; and its note on premature detonations in the battles of 1942.",
+    "John Campbell, Naval Weapons of World War Two (1985), and E. Lacroix and L. Wells, Japanese Cruisers of the Pacific War (1997), as cited by NavWeaps."
+  ],
+  "notes": "The oxygen-fuelled \"Long Lance\". Each setting takes the lower of the two speeds NavWeaps gives for it; ranges are NavWeaps's yards. Its track was almost invisible because the oxygen left little but steam and carbon dioxide. NavWeaps gives no date by which the over-sensitive exploder settings were corrected, so the fault has no end date."
+}

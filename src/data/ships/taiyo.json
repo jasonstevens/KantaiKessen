@@ -1,0 +1,16 @@
+{
+  "name": "Taiyo",
+  "class": "taiyo",
+  "navy": "japan",
+  "commissioned": "1941-09-02",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-08-18",
+    "how": "Torpedoed by USS Rasher off Luzon"
+  },
+  "sources": [
+    "combinedfleet.com, A. Tully and others, \"IJN Taiyo: Tabular Record of Movement\".",
+    "Wikipedia, \"Japanese aircraft carrier Taiyō\", and the works it cites."
+  ],
+  "notes": "Served as Kasuga Maru, the liner's name, until renamed Taiyo on 31 August 1942: the name she had on both scenario dates. The date is the completion of her conversion at Sasebo."
+}

@@ -1,0 +1,73 @@
+{
+  "name": "8-inch BL Mark VIII",
+  "navy": "britain",
+  "calibreMm": 203.2,
+  "barrelLengthCalibres": 50,
+  "shells": [
+    {
+      "kind": "semiArmourPiercing",
+      "weightKg": 116.1,
+      "burstingChargeKg": 5.2,
+      "muzzleVelocityMps": 855
+    },
+    {
+      "kind": "highExplosive",
+      "weightKg": 115.7,
+      "burstingChargeKg": 10.0,
+      "muzzleVelocityMps": 855
+    }
+  ],
+  "roundsPerMinute": 4,
+  "maxRange": {
+    "yards": 30650,
+    "elevationDegrees": 45
+  },
+  "published": [
+    {
+      "rangeYards": 5000,
+      "elevationDegrees": 2.1,
+      "timeOfFlightSeconds": 6.2,
+      "angleOfFallDegrees": 2.5,
+      "strikingVelocityMps": 657
+    },
+    {
+      "rangeYards": 10000,
+      "elevationDegrees": 5.2,
+      "timeOfFlightSeconds": 14.1,
+      "angleOfFallDegrees": 7.3,
+      "strikingVelocityMps": 513
+    },
+    {
+      "rangeYards": 15000,
+      "elevationDegrees": 9.8,
+      "timeOfFlightSeconds": 24.7,
+      "angleOfFallDegrees": 15.8,
+      "strikingVelocityMps": 403
+    },
+    {
+      "rangeYards": 20000,
+      "elevationDegrees": 16.5,
+      "timeOfFlightSeconds": 38.4,
+      "angleOfFallDegrees": 28.5,
+      "strikingVelocityMps": 356
+    },
+    {
+      "rangeYards": 25000,
+      "elevationDegrees": 26.7,
+      "timeOfFlightSeconds": 55.9,
+      "angleOfFallDegrees": 43.1,
+      "strikingVelocityMps": 355
+    },
+    {
+      "rangeYards": 29000,
+      "elevationDegrees": 41.5,
+      "timeOfFlightSeconds": 78.6,
+      "strikingVelocityMps": 378
+    }
+  ],
+  "sources": [
+    "NavWeaps (navweaps.com), \"8\\\"/50 (20.3 cm) Mark VIII\": shell weights, muzzle velocity, range table, rate of fire (3 to 6 rounds a minute).",
+    "J. Campbell, Naval Weapons of World War Two (1985)."
+  ],
+  "notes": "Rate of fire is taken as 4 rounds a minute within the published 3 to 6. The angle of fall printed for 29,000 yards (78.9 degrees) is plainly a slip in the source and is left out."
+}

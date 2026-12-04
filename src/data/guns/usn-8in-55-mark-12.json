@@ -1,0 +1,87 @@
+{
+  "name": "8\"/55 Mark 12",
+  "navy": "unitedStates",
+  "calibreMm": 203.2,
+  "barrelLengthCalibres": 55,
+  "shells": [
+    {
+      "kind": "armourPiercing",
+      "weightKg": 118,
+      "burstingChargeKg": 1.7,
+      "muzzleVelocityMps": 823
+    },
+    {
+      "kind": "common",
+      "weightKg": 118,
+      "burstingChargeKg": 4.7,
+      "muzzleVelocityMps": 823
+    },
+    {
+      "kind": "highExplosive",
+      "weightKg": 118,
+      "burstingChargeKg": 9.7,
+      "muzzleVelocityMps": 823
+    }
+  ],
+  "roundsPerMinute": 3,
+  "maxRange": {
+    "yards": 30500,
+    "elevationDegrees": 41.92
+  },
+  "published": [
+    {
+      "rangeYards": 4000,
+      "elevationDegrees": 1.71,
+      "timeOfFlightSeconds": 4.86,
+      "angleOfFallDegrees": 1.92,
+      "strikingVelocityMps": 691
+    },
+    {
+      "rangeYards": 10000,
+      "elevationDegrees": 5.22,
+      "timeOfFlightSeconds": 14.03,
+      "angleOfFallDegrees": 7.03,
+      "strikingVelocityMps": 525
+    },
+    {
+      "rangeYards": 16000,
+      "elevationDegrees": 10.55,
+      "angleOfFallDegrees": 16.8,
+      "strikingVelocityMps": 408
+    },
+    {
+      "rangeYards": 20000,
+      "elevationDegrees": 14.64,
+      "timeOfFlightSeconds": 36.91,
+      "angleOfFallDegrees": 26.43,
+      "strikingVelocityMps": 365
+    },
+    {
+      "rangeYards": 24000,
+      "elevationDegrees": 22.4,
+      "timeOfFlightSeconds": 49.46,
+      "angleOfFallDegrees": 37.43,
+      "strikingVelocityMps": 355
+    },
+    {
+      "rangeYards": 30000,
+      "elevationDegrees": 39.03,
+      "timeOfFlightSeconds": 76.88,
+      "angleOfFallDegrees": 55.0,
+      "strikingVelocityMps": 381
+    },
+    {
+      "rangeYards": 30500,
+      "elevationDegrees": 41.92,
+      "timeOfFlightSeconds": 81.18,
+      "angleOfFallDegrees": 57.25,
+      "strikingVelocityMps": 386
+    }
+  ],
+  "sources": [
+    "NavWeaps (navweaps.com), Tony DiGiulian, \"USA 8\"/55 (20.3 cm) Marks 12 and 15\" (WNUS_8-55_mk12-15.php): the Mark 12 in Tuscaloosa, San Francisco, Quincy, Vincennes and Wichita; AP Mark 19, Special Common Mark 17 and HC Marks 24 and 25, all 260 lb, at 2,700 ft/s with a new gun; 3-4 rounds a minute; turrets elevating to 41 degrees; the range table for the 260 lb AP and common shells at 2,700 ft/s, ending at 30,500 yards and 41.92 degrees.",
+    "NavWeaps, \"USA 8\"/55 (20.3 cm) Marks 9, 10, 11, 13 and 14\" (WNUS_8-55_mk9.php): bursting charges of the 260 lb shells (AP Mark 19 3.64 lb, Special Common Mark 17 10.38 lb, HC Mark 24 21.34 lb).",
+    "John Campbell, Naval Weapons of World War Two (1985), United States section, which NavWeaps follows with the Bureau of Ordnance range tables."
+  ],
+  "notes": "The lighter 8 in gun of the later New Orleans-class ships (Tuscaloosa, San Francisco, Quincy, Vincennes) and Wichita, firing the same 260 lb shells as the Mark 9 at 2,700 ft/s. The 335 lb super-heavy AP Mark 21 was, by NavWeaps, issued only to the Baltimore and later classes, so it is not listed. Greatest range is the last line of the published table, at the turrets' limit of elevation. NavWeaps gives no penetration for the 260 lb shell from this gun (its table is for the 335 lb shell), so no penetration lines are given. The published time of flight at 16,000 yards (20.41 s) is plainly a misprint and is left out. Rate of fire is the lower published figure. The high-capacity shell was a wartime issue."
+}

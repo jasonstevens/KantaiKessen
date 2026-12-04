@@ -1,0 +1,16 @@
+{
+  "name": "Yubari",
+  "class": "yubari",
+  "navy": "japan",
+  "commissioned": "1923-07-31",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-04-28",
+    "how": "Torpedoed by USS Bluegill off Sonsorol, sinking the next day"
+  },
+  "sources": [
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Yubari: Tabular Record of Movement\" (yubari_t.htm).",
+    "Wikipedia, \"Japanese cruiser Yūbari\", and the works it cites."
+  ],
+  "notes": "Torpedoed on 27 April 1944; sank at 10:15 on the 28th."
+}

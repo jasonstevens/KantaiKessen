@@ -1,0 +1,29 @@
+{
+  "name": "3-inch 20 cwt QF Mark I",
+  "navy": "britain",
+  "calibreMm": 76.2,
+  "barrelLengthCalibres": 45,
+  "shells": [
+    {
+      "kind": "highExplosive",
+      "weightKg": 7.26,
+      "muzzleVelocityMps": 610
+    }
+  ],
+  "roundsPerMinute": 12,
+  "maxRange": {
+    "yards": 12950,
+    "elevationDegrees": 40
+  },
+  "published": [
+    {
+      "rangeYards": 10900,
+      "elevationDegrees": 45
+    }
+  ],
+  "sources": [
+    "NavWeaps (navweaps.com), \"3\\\"/45 (7.62 cm) 20 cwt QF HA Marks I to IV\": 16 lb shell of the Second World War, muzzle velocity, ranges, rate of fire (12 to 14 rounds a minute).",
+    "J. Campbell, Naval Weapons of World War Two (1985)."
+  ],
+  "notes": "NavWeaps gives 2,024 to 2,100 fps for the 16 lb shell; 2,000 fps (610 m/s) is used. It prints 10,900 yards at 45 degrees and 12,950 yards at 40 degrees, for different shells; the larger is taken as the greatest range."
+}

@@ -1,0 +1,80 @@
+{
+  "name": "6\"/47 Mark 16",
+  "navy": "unitedStates",
+  "calibreMm": 152.4,
+  "barrelLengthCalibres": 47,
+  "shells": [
+    {
+      "kind": "armourPiercing",
+      "weightKg": 59.0,
+      "burstingChargeKg": 0.9,
+      "muzzleVelocityMps": 762
+    },
+    {
+      "kind": "common",
+      "weightKg": 47.6,
+      "burstingChargeKg": 2.6,
+      "muzzleVelocityMps": 853
+    },
+    {
+      "kind": "highExplosive",
+      "weightKg": 47.6,
+      "burstingChargeKg": 6.0,
+      "muzzleVelocityMps": 812
+    }
+  ],
+  "roundsPerMinute": 8,
+  "maxRange": {
+    "yards": 26118,
+    "elevationDegrees": 47.48
+  },
+  "published": [
+    {
+      "rangeYards": 6000,
+      "elevationDegrees": 3.22,
+      "timeOfFlightSeconds": 8.51,
+      "angleOfFallDegrees": 4.15,
+      "strikingVelocityMps": 548
+    },
+    {
+      "rangeYards": 10000,
+      "elevationDegrees": 6.26,
+      "timeOfFlightSeconds": 16.15,
+      "angleOfFallDegrees": 9.67,
+      "strikingVelocityMps": 435
+    },
+    {
+      "rangeYards": 16000,
+      "elevationDegrees": 14.48,
+      "timeOfFlightSeconds": 31.62,
+      "angleOfFallDegrees": 24.3,
+      "strikingVelocityMps": 344
+    },
+    {
+      "rangeYards": 20000,
+      "elevationDegrees": 22.33,
+      "timeOfFlightSeconds": 44.86,
+      "angleOfFallDegrees": 36.63,
+      "strikingVelocityMps": 336
+    },
+    {
+      "rangeYards": 26000,
+      "elevationDegrees": 44.4,
+      "timeOfFlightSeconds": 77.27,
+      "angleOfFallDegrees": 58.12,
+      "strikingVelocityMps": 369
+    },
+    {
+      "rangeYards": 26118,
+      "elevationDegrees": 47.48,
+      "timeOfFlightSeconds": 81.3,
+      "angleOfFallDegrees": 60.22,
+      "strikingVelocityMps": 372
+    }
+  ],
+  "sources": [
+    "NavWeaps (navweaps.com), Tony DiGiulian, \"USA 6\"/47 (15.2 cm) Mark 16\" (WNUS_6-47_mk16.php): bore 282.3 in; AP Mark 35 130 lb with 1.95 lb burster at 2,500 ft/s, Common Mark 28 105 lb with 5.72 lb burster at 2,800 ft/s, HC Mark 34 105 lb with 13.22 lb burster at 2,665 ft/s; 8-10 rounds a minute; the range table for the AP Mark 35 (26,118 yards at 47.48 degrees); Brooklyn and St. Louis class turrets elevating to 40 degrees as designed, later 60; 200 rounds a gun.",
+    "John Campbell, Naval Weapons of World War Two (1985), United States section, which NavWeaps follows with the Bureau of Ordnance range tables."
+  ],
+  "notes": "The gun of the Brooklyn and St. Louis classes, in triple turrets. The first shell is the 130 lb super-heavy AP Mark 35 the published table is for. Greatest range is the published one at 47.48 degrees; the turrets as designed elevated to 40 degrees, for about 24,500 yards by the same table. NavWeaps gives no penetration table for this gun, so no penetration lines are given. Rate of fire is the lower published figure. The high-capacity shell was a wartime issue."
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Enterprise",
+  "class": "yorktown",
+  "navy": "unitedStates",
+  "commissioned": "1938-05-12",
+  "fate": {
+    "kind": "survived",
+    "date": "1947-02-17",
+    "how": "Decommissioned; sold for scrap in 1958"
+  },
+  "sources": [
+    "Wikipedia, \"USS Enterprise (CV-6)\", and the Dictionary of American Naval Fighting Ships entry it follows."
+  ]
+}

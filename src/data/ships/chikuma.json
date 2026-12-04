@@ -1,0 +1,16 @@
+{
+  "name": "Chikuma",
+  "class": "tone",
+  "navy": "japan",
+  "commissioned": "1939-05-20",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-10-25",
+    "how": "Aircraft torpedoes off Samar"
+  },
+  "sources": [
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Chikuma: Tabular Record of Movement\" (chikuma_t.htm).",
+    "Wikipedia, \"Japanese cruiser Chikuma (1938)\", and the works it cites."
+  ],
+  "notes": "The tabular record has her capsize and sink after the aircraft torpedo hits; other accounts have the destroyer Nowaki scuttle her."
+}

@@ -1,0 +1,124 @@
+{
+  "name": "Yamato",
+  "navy": "japan",
+  "type": "battleship",
+  "asOf": "1941-12-16",
+  "displacement": {
+    "standardTons": 64000,
+    "fullLoadTons": 71659
+  },
+  "dimensions": {
+    "lengthM": 263,
+    "beamM": 38.9,
+    "draughtM": 10.4
+  },
+  "machinery": {
+    "shaftHorsepower": 150000,
+    "shafts": 4,
+    "boilers": 12,
+    "maxSpeedKnots": 27
+  },
+  "fuel": {
+    "tons": 6300,
+    "enduranceNmi": 7200,
+    "atKnots": 16
+  },
+  "armour": {
+    "belt": 410,
+    "deck": 230,
+    "turretFace": 650,
+    "barbette": 560,
+    "conningTower": 500
+  },
+  "layout": {
+    "boilerRooms": 12,
+    "engineRooms": 4,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 5.1,
+    "centrelineBulkhead": true
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "ijn-46cm-45-type-94",
+      "barrels": 3,
+      "station": 0.25,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 45,
+      "roundsPerGun": 100
+    },
+    {
+      "name": "2",
+      "gun": "ijn-46cm-45-type-94",
+      "barrels": 3,
+      "station": 0.33,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 45,
+      "roundsPerGun": 100
+    },
+    {
+      "name": "3",
+      "gun": "ijn-46cm-45-type-94",
+      "barrels": 3,
+      "station": 0.73,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 45,
+      "roundsPerGun": 100
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "ijn-15-5cm-60-3rd-year-type",
+      "mounts": 2,
+      "barrels": 3,
+      "placing": "centreline",
+      "antiAircraft": false
+    },
+    {
+      "gun": "ijn-15-5cm-60-3rd-year-type",
+      "mounts": 2,
+      "barrels": 3,
+      "placing": "sides",
+      "antiAircraft": false
+    },
+    {
+      "gun": "ijn-12-7cm-40-type-89",
+      "mounts": 6,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 8,
+      "barrels": 3,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-13mm-76-type-93",
+      "mounts": 2,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 7,
+    "catapults": 2
+  },
+  "crew": 2767,
+  "sources": [
+    "Wikipedia, \"Yamato-class battleship\", and the works it cites.",
+    "Wikipedia, \"Japanese battleship Yamato\", and the works it cites.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), Japan.",
+    "H. Jentschura, D. Jung and P. Mickel, Warships of the Imperial Japanese Navy 1869-1945 (1977).",
+    "NavWeaps, \"Japan 46 cm/45 (18.1\") Type 94\" (100 rounds a gun, 45 degrees).",
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Yamato: Tabular Record of Movement\"."
+  ],
+  "notes": "As Yamato commissioned on 16 December 1941, which is why the class is dated then and not 8 December; Musashi followed in August 1942. Displacement in long tons (64,000 standard is the usual round figure; 71,659 full load). The deck is the 230 mm over the magazines (200 mm over machinery); barbettes 560 mm and conning tower 500 mm as the reference books usually give them. The four triple 15.5 cm turrets were two on the centreline, superfiring over the main turrets fore and aft, and one on each beam; they are not counted as anti-aircraft guns though they elevated to 55 degrees. Twelve boilers each in its own room, four abreast in three rows, and four engine rooms abreast, on record. Torpedo defence depth (5.1 m) is the figure usually quoted for the side protective system amidships and was not checked against the US Naval Technical Mission's drawings. Turret stations are judged from profile drawings."
+}

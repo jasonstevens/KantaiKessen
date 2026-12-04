@@ -1,0 +1,15 @@
+{
+  "name": "Enterprise",
+  "class": "enterprise",
+  "navy": "britain",
+  "commissioned": "1926-04-07",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap in 1946"
+  },
+  "sources": [
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Enterprise\".",
+    "uboat.net, Allied Warships: HMS Enterprise."
+  ],
+  "notes": "The file is named with her navy because USS Enterprise holds \"enterprise\"."
+}

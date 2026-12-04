@@ -1,0 +1,96 @@
+{
+  "name": "5\"/38 Mark 12",
+  "navy": "unitedStates",
+  "calibreMm": 127,
+  "barrelLengthCalibres": 38,
+  "shells": [
+    {
+      "kind": "highExplosive",
+      "weightKg": 25,
+      "burstingChargeKg": 3.3,
+      "muzzleVelocityMps": 792
+    },
+    {
+      "kind": "common",
+      "weightKg": 25,
+      "burstingChargeKg": 0.9,
+      "muzzleVelocityMps": 792
+    }
+  ],
+  "roundsPerMinute": 15,
+  "maxRange": {
+    "yards": 18200,
+    "elevationDegrees": 43.3
+  },
+  "published": [
+    {
+      "rangeYards": 1000,
+      "elevationDegrees": 0.44,
+      "timeOfFlightSeconds": 1.21,
+      "angleOfFallDegrees": 0.47,
+      "strikingVelocityMps": 721
+    },
+    {
+      "rangeYards": 4000,
+      "elevationDegrees": 2.18,
+      "timeOfFlightSeconds": 5.71,
+      "angleOfFallDegrees": 2.85,
+      "strikingVelocityMps": 526
+    },
+    {
+      "rangeYards": 6000,
+      "elevationDegrees": 3.89,
+      "timeOfFlightSeconds": 9.67,
+      "angleOfFallDegrees": 5.97,
+      "strikingVelocityMps": 418
+    },
+    {
+      "rangeYards": 8000,
+      "elevationDegrees": 6.34,
+      "timeOfFlightSeconds": 14.73,
+      "angleOfFallDegrees": 11.1,
+      "strikingVelocityMps": 344
+    },
+    {
+      "rangeYards": 10000,
+      "elevationDegrees": 9.79,
+      "timeOfFlightSeconds": 20.81,
+      "angleOfFallDegrees": 18.33,
+      "strikingVelocityMps": 306,
+      "sidePenetrationMm": 38
+    },
+    {
+      "rangeYards": 12000,
+      "elevationDegrees": 14.33,
+      "timeOfFlightSeconds": 27.78,
+      "angleOfFallDegrees": 26.63,
+      "strikingVelocityMps": 290
+    },
+    {
+      "rangeYards": 14000,
+      "elevationDegrees": 20.06,
+      "timeOfFlightSeconds": 35.81,
+      "angleOfFallDegrees": 35.38,
+      "strikingVelocityMps": 287
+    },
+    {
+      "rangeYards": 16000,
+      "elevationDegrees": 27.47,
+      "timeOfFlightSeconds": 45.44,
+      "angleOfFallDegrees": 44.6,
+      "strikingVelocityMps": 294
+    },
+    {
+      "rangeYards": 18200,
+      "elevationDegrees": 43.3,
+      "timeOfFlightSeconds": 64.4,
+      "angleOfFallDegrees": 59.37,
+      "strikingVelocityMps": 314
+    }
+  ],
+  "sources": [
+    "NavWeaps (navweaps.com), Tony DiGiulian, \"USA 5\"/38 (12.7 cm) Mark 12\" (WNUS_5-38_mk12.php): AA Common Mark 35 55.18 lb with 7.25 lb burster, Special Common Mark 38 55.18 lb with 2.04 lb burster, 2,600 ft/s new gun, 12-15 rounds a minute on pedestal mounts and 15-22 on base-ring mounts with integral hoists, the range table for the 55.18 lb shell at 2,600 ft/s (18,200 yards at 43.30 degrees), and penetration of 1.5 in of side armour at 10,000 yards with AA Common.",
+    "John Campbell, Naval Weapons of World War Two (1985), United States section, which NavWeaps follows with the Bureau of Ordnance range tables."
+  ],
+  "notes": "The standard US dual-purpose gun. The first shell is AA Common Mark 35 (a high-explosive shell with a time fuze), the second Special Common Mark 38, which NavWeaps credits with 5.0 in of side armour at 4,000 yards, 4.0 in at 5,400, 3.0 in at 7,400, 2.0 in at 11,000 and 1.0 in of deck at 13,800. Rate of fire is the upper figure for the open pedestal mounts the carriers of 1941 had; enclosed twin mounts with hoists did better. The 2,000-yard line of the published table is left out because the copy read gave it the 1,000-yard elevation."
+}

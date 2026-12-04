@@ -1,0 +1,116 @@
+{
+  "name": "Tenryu",
+  "navy": "japan",
+  "type": "lightCruiser",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 3230,
+    "fullLoadTons": 4350
+  },
+  "dimensions": {
+    "lengthM": 142.65,
+    "beamM": 12.34,
+    "draughtM": 3.96
+  },
+  "machinery": {
+    "shaftHorsepower": 51000,
+    "shafts": 3,
+    "boilers": 10,
+    "maxSpeedKnots": 33
+  },
+  "fuel": {
+    "tons": 920,
+    "enduranceNmi": 5000,
+    "atKnots": 14
+  },
+  "armour": {
+    "belt": 63,
+    "deck": 25,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 51
+  },
+  "layout": {
+    "boilerRooms": 3,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "ijn-14cm-50-3rd-year-type",
+      "barrels": 1,
+      "station": 0.13,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 20
+    },
+    {
+      "name": "2",
+      "gun": "ijn-14cm-50-3rd-year-type",
+      "barrels": 1,
+      "station": 0.27,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 20
+    },
+    {
+      "name": "3",
+      "gun": "ijn-14cm-50-3rd-year-type",
+      "barrels": 1,
+      "station": 0.77,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 20
+    },
+    {
+      "name": "4",
+      "gun": "ijn-14cm-50-3rd-year-type",
+      "barrels": 1,
+      "station": 0.88,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 20
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "ijn-8cm-40-3rd-year-type",
+      "mounts": 1,
+      "barrels": 1,
+      "placing": "centreline",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-13mm-76-type-93",
+      "mounts": 2,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "ijn-53cm-6th-year-type",
+      "mounts": 2,
+      "tubes": 3,
+      "placing": "centreline",
+      "reloads": 6
+    }
+  ],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 327,
+  "sources": [
+    "Wikipedia (Japanese), \"天龍型軽巡洋艦\", and the works it cites: 3,230 tons standard, 468 ft (142.65 m), beam 40 ft 6 in (12.34 m), draught 13 ft (3.96 m), 51,000 shp on three shafts, 33 knots, 920 tons of oil and 150 of coal, 5,000 miles at 14 knots, belt 51 to 63 mm, deck 16 to 25 mm, ten boilers in three boiler rooms, two engine rooms (the wing turbines forward, the centre one aft), two triple 53 cm mounts with 12 torpedoes.",
+    "Wikipedia, \"Tenryū-class cruiser\", and the works it cites: 4,350 long tons full load, crew 327, conning tower 51 mm, the layout of the guns.",
+    "combinedfleet.com, B. Hackett and S. Kingsepp, Tabular Records of Movement of Tenryu and Tatsuta (the refits and the armament fitted at each). Two single 13.2 mm machine guns by the fore funnel from 1937 were replaced by twin 25 mm mounts only at Truk in February 1942.",
+    "NavWeaps, \"Japan 14 cm/50 (5.5\") 3rd Year Type\": the mounts by class and their elevation.",
+    "E. Lacroix and L. Wells, Japanese Cruisers of the Pacific War (1997), as cited by those articles and by NavWeaps."
+  ],
+  "notes": "Tenryu and Tatsuta, little altered since 1919. Light anti-aircraft guns in December 1941 follow the tabular records (one 8 cm high-angle gun and two single 13.2 mm, the 25 mm twins coming in February 1942); the English Wikipedia article has the 25 mm fitted and the 8 cm gun landed in 1940. Fuel is the oil alone; 150 tons of coal were also carried for two mixed-firing boilers, which the English article says were converted to oil before the war. The torpedoes are given as the 6th Year Type for the 6th Year Type triple tubes; the Japanese article lists the older 53 cm Type 44 No. 2 as built, and what was aboard in 1941 is not in the sources used. Six reloads (12 torpedoes). Four single shielded mounts on the centreline: 1 on the forecastle, 2 abaft the bridge, 3 on the after deckhouse firing over 4 on the quarterdeck. Turret stations are judged from profile drawings, not measured from plans. The guns have open-backed shields, so turret face and barbette are 0. No centreline bulkhead is recorded. The torpedo defence depth is 0: the class had no bulge or torpedo bulkhead."
+}

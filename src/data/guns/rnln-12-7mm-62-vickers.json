@@ -1,0 +1,24 @@
+{
+  "name": "12.7 mm Vickers machine gun",
+  "navy": "netherlands",
+  "calibreMm": 12.7,
+  "barrelLengthCalibres": 62,
+  "shells": [
+    {
+      "kind": "armourPiercing",
+      "weightKg": 0.0376,
+      "muzzleVelocityMps": 768
+    }
+  ],
+  "roundsPerMinute": 600,
+  "maxRange": {
+    "yards": 5000,
+    "elevationDegrees": 45
+  },
+  "published": [],
+  "sources": [
+    "NavWeaps (navweaps.com), \"0.50\\\"/62 (12.7 mm) Vickers Mark III\": the same Vickers gun as the Dutch cruisers' 12.7 mm mountings; bullet, muzzle velocity, cyclic rate and greatest range from that page.",
+    "netherlandsnavy.nl (Jan Visser), \"Tromp-class cruisers\": 4 x .50 (2x2) machine guns as completed."
+  ],
+  "notes": "No separate published table for the Dutch mounting was found; the figures are those of the British Vickers 0.5-inch, which fired the same cartridge. Solid ball: \"armourPiercing\" is the nearest kind the schema has; 45 degrees is assumed for the greatest range."
+}

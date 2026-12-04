@@ -1,0 +1,25 @@
+{
+  "name": "12.7 cm/40 Type 89",
+  "navy": "japan",
+  "calibreMm": 127,
+  "barrelLengthCalibres": 40,
+  "shells": [
+    {
+      "kind": "highExplosive",
+      "weightKg": 23.45,
+      "burstingChargeKg": 1.88,
+      "muzzleVelocityMps": 720
+    }
+  ],
+  "roundsPerMinute": 8,
+  "maxRange": {
+    "yards": 16185,
+    "elevationDegrees": 45
+  },
+  "published": [],
+  "sources": [
+    "NavWeaps (navweaps.com), Tony DiGiulian, \"Japan 12.7 cm/40 (5\") Type 88 and Type 89\" (WNJAP_5-40_t89.php): Common Type 0 HE 23.45 kg with 1.88 kg burster, muzzle velocity 700-725 m/s, 14 rounds a minute at first and 8 sustained, 14,800 m at 45 degrees, ceiling 9,400 m at 75 degrees.",
+    "John Campbell, Naval Weapons of World War Two (1985), as cited by NavWeaps."
+  ],
+  "notes": "The standard heavy anti-aircraft gun of Japanese battleships, carriers and cruisers, in twin mounts. Muzzle velocity is given by NavWeaps as a span of 700 to 725 m/s; 720 m/s, the figure usually quoted for a new gun, is used. Rate of fire is the sustained figure. NavWeaps heads its range line as for the incendiary shrapnel round; it is the only surface range on record and is the figure other references give for the gun. No range table is published. Anti-aircraft ceiling 9,400 m at 75 degrees."
+}

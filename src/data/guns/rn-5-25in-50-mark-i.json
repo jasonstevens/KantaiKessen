@@ -1,0 +1,40 @@
+{
+  "name": "5.25-inch QF Mark I",
+  "navy": "britain",
+  "calibreMm": 133.4,
+  "barrelLengthCalibres": 50,
+  "shells": [
+    {
+      "kind": "semiArmourPiercing",
+      "weightKg": 36.3,
+      "burstingChargeKg": 1.47,
+      "muzzleVelocityMps": 814
+    },
+    {
+      "kind": "highExplosive",
+      "weightKg": 36.3,
+      "burstingChargeKg": 2.95,
+      "muzzleVelocityMps": 814
+    }
+  ],
+  "roundsPerMinute": 7.5,
+  "maxRange": {
+    "yards": 23400,
+    "elevationDegrees": 45
+  },
+  "published": [
+    {
+      "rangeYards": 9500,
+      "sidePenetrationMm": 76
+    },
+    {
+      "rangeYards": 13000,
+      "sidePenetrationMm": 64
+    }
+  ],
+  "sources": [
+    "NavWeaps (navweaps.com), \"5.25\\\"/50 (13.3 cm) QF Mark I\": shell weights, muzzle velocity, rate of fire (7 to 8 rounds a minute), range at 45 degrees, penetration.",
+    "J. Campbell, Naval Weapons of World War Two (1985)."
+  ],
+  "notes": "The mounting elevated to 70 degrees; the anti-aircraft ceiling was 46,500 feet."
+}

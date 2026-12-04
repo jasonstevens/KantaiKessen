@@ -1,0 +1,116 @@
+{
+  "name": "16\"/45 Mark 5",
+  "navy": "unitedStates",
+  "calibreMm": 406.4,
+  "barrelLengthCalibres": 45,
+  "shells": [
+    {
+      "kind": "armourPiercing",
+      "weightKg": 1016,
+      "burstingChargeKg": 15.2,
+      "muzzleVelocityMps": 768
+    },
+    {
+      "kind": "highExplosive",
+      "weightKg": 862,
+      "burstingChargeKg": 69.67,
+      "muzzleVelocityMps": 803
+    }
+  ],
+  "roundsPerMinute": 1.5,
+  "maxRange": {
+    "yards": 35000,
+    "elevationDegrees": 30
+  },
+  "published": [
+    {
+      "rangeYards": 4000,
+      "elevationDegrees": 1.85,
+      "timeOfFlightSeconds": 4.99,
+      "angleOfFallDegrees": 1.97,
+      "strikingVelocityMps": 703
+    },
+    {
+      "rangeYards": 5000,
+      "angleOfFallDegrees": 3.03,
+      "strikingVelocityMps": 687,
+      "sidePenetrationMm": 661,
+      "deckPenetrationMm": 19
+    },
+    {
+      "rangeYards": 10000,
+      "elevationDegrees": 5.11,
+      "timeOfFlightSeconds": 13.4,
+      "angleOfFallDegrees": 5.92,
+      "strikingVelocityMps": 612,
+      "sidePenetrationMm": 572,
+      "deckPenetrationMm": 39
+    },
+    {
+      "rangeYards": 14000,
+      "elevationDegrees": 7.68,
+      "timeOfFlightSeconds": 19.76,
+      "angleOfFallDegrees": 9.47,
+      "strikingVelocityMps": 559
+    },
+    {
+      "rangeYards": 15000,
+      "angleOfFallDegrees": 10.5,
+      "strikingVelocityMps": 547,
+      "sidePenetrationMm": 488,
+      "deckPenetrationMm": 64
+    },
+    {
+      "rangeYards": 20000,
+      "elevationDegrees": 12.3,
+      "timeOfFlightSeconds": 30.58,
+      "angleOfFallDegrees": 16.33,
+      "strikingVelocityMps": 497,
+      "sidePenetrationMm": 412,
+      "deckPenetrationMm": 90
+    },
+    {
+      "rangeYards": 24000,
+      "elevationDegrees": 15.98,
+      "timeOfFlightSeconds": 38.83,
+      "angleOfFallDegrees": 22,
+      "strikingVelocityMps": 469
+    },
+    {
+      "rangeYards": 25000,
+      "angleOfFallDegrees": 23.55,
+      "strikingVelocityMps": 464,
+      "sidePenetrationMm": 349,
+      "deckPenetrationMm": 121
+    },
+    {
+      "rangeYards": 30000,
+      "elevationDegrees": 22.73,
+      "timeOfFlightSeconds": 53.07,
+      "angleOfFallDegrees": 31.68,
+      "strikingVelocityMps": 449,
+      "sidePenetrationMm": 297,
+      "deckPenetrationMm": 158
+    },
+    {
+      "rangeYards": 34000,
+      "elevationDegrees": 28.32,
+      "timeOfFlightSeconds": 64.2,
+      "angleOfFallDegrees": 38.65,
+      "strikingVelocityMps": 450
+    },
+    {
+      "rangeYards": 35000,
+      "strikingVelocityMps": 453,
+      "sidePenetrationMm": 255,
+      "deckPenetrationMm": 207
+    }
+  ],
+  "sources": [
+    "NavWeaps (navweaps.com), Tony DiGiulian, \"USA 16\"/45 (40.6 cm) Mark 5 and Mark 8\" (WNUS_16-45_mk5.php): AP Mark 5 2,240 lb with 33.6 lb burster at 2,520 ft/s, HC Mark 13 1,900 lb with 153.6 lb burster at 2,635 ft/s, about 1.5 rounds a minute, 100 rounds a gun, turrets elevating to 30 degrees, the range table for AP Mark 5 (about 35,000 yards at 30 degrees), and penetration for AP Mark 5 by the USN empirical formula as given in Garzke and Dulin.",
+    "NavWeaps (navweaps.com), Tony DiGiulian, \"USA 16\"/45 (40.6 cm) Mark 1\" (WNUS_16-45_mk1.php): the original gun, rebuilt in the 1930s and redesignated Mark 5; AP Mark 3 2,110 lb at 2,600 ft/s.",
+    "W. H. Garzke and R. O. Dulin, Battleships: United States Battleships 1935-1992 (1995), the penetration table NavWeaps reproduces.",
+    "John Campbell, Naval Weapons of World War Two (1985), United States section, which NavWeaps follows with the Bureau of Ordnance range tables."
+  ],
+  "notes": "The Colorado class's gun: the 16 in/45 Mark 1 rebuilt in the 1930s as Mark 5 (in service about 1938 by NavWeaps), firing the 2,240 lb AP Mark 5 that replaced the 2,110 lb AP Mark 3 in the late 1930s. NavWeaps does not date each ship's regunning, so that all three carried Mark 5 guns in December 1941 is taken from its \"about 1938\", not from a ship-by-ship record. Greatest range is at the turrets' 30 degrees. Lines at 5,000, 15,000, 25,000 and 35,000 yards are from the penetration table; its angle of fall at 35,000 yards is left out as a misprint in the copy read. The high-capacity shell reached the fleet in 1942."
+}

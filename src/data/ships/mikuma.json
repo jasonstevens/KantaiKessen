@@ -1,0 +1,16 @@
+{
+  "name": "Mikuma",
+  "class": "mogami",
+  "navy": "japan",
+  "commissioned": "1935-08-29",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-06-06",
+    "how": "Carrier dive-bombers west of Midway"
+  },
+  "sources": [
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Mikuma: Tabular Record of Movement\" (mikuma_t.htm).",
+    "Wikipedia, \"Japanese cruiser Mikuma\", and the works it cites."
+  ],
+  "notes": "The date is Midway's (west longitude) date, as the tabular record gives it; it was 7 June in Tokyo."
+}

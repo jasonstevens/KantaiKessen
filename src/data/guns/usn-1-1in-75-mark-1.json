@@ -1,0 +1,61 @@
+{
+  "name": "1.1\"/75 Mark 1",
+  "navy": "unitedStates",
+  "calibreMm": 28,
+  "barrelLengthCalibres": 75,
+  "shells": [
+    {
+      "kind": "highExplosive",
+      "weightKg": 0.416,
+      "burstingChargeKg": 0.017,
+      "muzzleVelocityMps": 823
+    }
+  ],
+  "roundsPerMinute": 100,
+  "maxRange": {
+    "yards": 7400,
+    "elevationDegrees": 40.88
+  },
+  "published": [
+    {
+      "rangeYards": 1000,
+      "elevationDegrees": 0.52,
+      "timeOfFlightSeconds": 1.37,
+      "angleOfFallDegrees": 0.67,
+      "strikingVelocityMps": 554
+    },
+    {
+      "rangeYards": 2000,
+      "elevationDegrees": 1.45,
+      "timeOfFlightSeconds": 3.47,
+      "angleOfFallDegrees": 2.42,
+      "strikingVelocityMps": 359
+    },
+    {
+      "rangeYards": 4000,
+      "elevationDegrees": 5.52,
+      "timeOfFlightSeconds": 9.97,
+      "angleOfFallDegrees": 11.37,
+      "strikingVelocityMps": 236
+    },
+    {
+      "rangeYards": 6000,
+      "elevationDegrees": 14.6,
+      "timeOfFlightSeconds": 21.1,
+      "angleOfFallDegrees": 34.85,
+      "strikingVelocityMps": 150
+    },
+    {
+      "rangeYards": 7400,
+      "elevationDegrees": 40.88,
+      "timeOfFlightSeconds": 47.7,
+      "angleOfFallDegrees": 78.45,
+      "strikingVelocityMps": 132
+    }
+  ],
+  "sources": [
+    "NavWeaps (navweaps.com), Tony DiGiulian, \"USA 1.1\"/75 (28 mm) Mark 1 and Mark 2\" (WNUS_1-1-75_mk1.php): HE-T Mark 1 0.917 lb with 0.037 lb burster, 2,700 ft/s new gun, 150 rounds a minute cyclic and about 100 practical, the range table for HE at 2,600 ft/s (7,400 yards at 40.88 degrees), 19,000 ft at 90 degrees.",
+    "John Campbell, Naval Weapons of World War Two (1985), United States section, which NavWeaps follows with the Bureau of Ordnance range tables."
+  ],
+  "notes": "The \"Chicago piano\", in quadruple mounts: the US Navy's first automatic anti-aircraft gun, reaching the fleet in 1941 and prone to jamming. Rate of fire is the practical figure for one barrel. The published lines are for an average gun at 2,600 ft/s (792 m/s)."
+}

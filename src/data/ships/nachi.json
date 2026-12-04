@@ -1,0 +1,16 @@
+{
+  "name": "Nachi",
+  "class": "myoko",
+  "navy": "japan",
+  "commissioned": "1928-11-26",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-11-05",
+    "how": "Carrier aircraft in Manila Bay"
+  },
+  "sources": [
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Nachi: Tabular Record of Movement\" (nachi_t.htm).",
+    "Wikipedia, \"Japanese cruiser Nachi\", and the works it cites."
+  ],
+  "notes": "Commissioned is 26 November 1928, when she was named and taken into the fleet for the Coronation Review with work still to finish; she was completed in April 1929."
+}

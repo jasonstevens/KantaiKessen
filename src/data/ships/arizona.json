@@ -1,0 +1,14 @@
+{
+  "name": "Arizona",
+  "class": "pennsylvania",
+  "navy": "unitedStates",
+  "commissioned": "1916-10-17",
+  "fate": {
+    "kind": "sunk",
+    "date": "1941-12-07",
+    "how": "Blown up by a bomb in her forward magazines at Pearl Harbor"
+  },
+  "sources": [
+    "Wikipedia, \"USS Arizona\", and the Dictionary of American Naval Fighting Ships entry it follows."
+  ]
+}

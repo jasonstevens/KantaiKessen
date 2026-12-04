@@ -1,0 +1,15 @@
+{
+  "name": "Yura",
+  "class": "nagara",
+  "navy": "japan",
+  "commissioned": "1923-03-20",
+  "fate": {
+    "kind": "scuttled",
+    "date": "1942-10-25",
+    "how": "Bombed by aircraft from Guadalcanal off Santa Isabel; scuttled by the destroyers Harusame and Yudachi"
+  },
+  "sources": [
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Yura: Tabular Record of Movement\" (yura_t.htm).",
+    "Wikipedia, \"Japanese cruiser Yura\", and the works it cites."
+  ]
+}

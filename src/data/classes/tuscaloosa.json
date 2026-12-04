@@ -1,0 +1,104 @@
+{
+  "name": "New Orleans (Tuscaloosa group)",
+  "navy": "unitedStates",
+  "type": "heavyCruiser",
+  "asOf": "1941-12-07",
+  "displacement": {
+    "standardTons": 9950,
+    "fullLoadTons": 12463
+  },
+  "dimensions": {
+    "lengthM": 179.2,
+    "beamM": 18.8,
+    "draughtM": 6.93
+  },
+  "machinery": {
+    "shaftHorsepower": 107000,
+    "shafts": 4,
+    "boilers": 8,
+    "maxSpeedKnots": 32.7
+  },
+  "fuel": {
+    "tons": 1861,
+    "enduranceNmi": 10000,
+    "atKnots": 15
+  },
+  "armour": {
+    "belt": 127,
+    "deck": 57,
+    "turretFace": 203,
+    "barbette": 152,
+    "conningTower": 127
+  },
+  "layout": {
+    "boilerRooms": 4,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "usn-8in-55-mark-12",
+      "barrels": 3,
+      "station": 0.19,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 41,
+      "roundsPerGun": 150
+    },
+    {
+      "name": "2",
+      "gun": "usn-8in-55-mark-12",
+      "barrels": 3,
+      "station": 0.26,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 41,
+      "roundsPerGun": 150
+    },
+    {
+      "name": "3",
+      "gun": "usn-8in-55-mark-12",
+      "barrels": 3,
+      "station": 0.78,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 41,
+      "roundsPerGun": 150
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "usn-5in-25-mark-10",
+      "mounts": 8,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-0-50in-browning-m2",
+      "mounts": 8,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 4,
+    "catapults": 2
+  },
+  "crew": 868,
+  "sources": [
+    "Navypedia (navypedia.org), \"NEW ORLEANS heavy cruisers (1934-1937)\" (read from the Internet Archive copy), after Conway's All the World's Fighting Ships 1922-1946: 10,136 tons standard and 12,463 full load; 179.2 m overall, 18.8 m beam, 6.93 m at full load; four shafts, eight Babcock & Wilcox boilers, 107,000 shp, 32.7 knots; oil 1,241 tons normal and 1,861 at most; 10,000 nmi at 15 knots; belt 127-76 mm, deck 57 mm, turret faces 203 mm, conning tower 127 mm; barbettes 127 mm in New Orleans, Astoria and Minneapolis, 152 mm in Tuscaloosa and San Francisco, 133 mm in Quincy and Vincennes; the machinery laid out in line, not en echelon as in the earlier classes; complement 868; quadruple 1.1 in mounts: four in Astoria from June 1941, in New Orleans and Minneapolis from November 1941, and in the other four between December 1941 and April 1942.",
+    "Wikipedia, \"New Orleans-class cruiser\": eight 5 in/25 and eight 0.50 in machine guns; 2,195 tons of bunker oil for about 9,000 nmi at 10 knots or 5,280 at 20.",
+    "NavWeaps (navweaps.com), \"USA 8\"/55 (20.3 cm) Marks 12 and 15\" (WNUS_8-55_mk12-15.php): the Mark 12 in the \"Tuscaloosa (CA-37) sub-class\" (Tuscaloosa, San Francisco, Quincy, Vincennes), triple turrets elevating to 41 degrees, 150 rounds a gun.",
+    "Norman Friedman, U.S. Cruisers: An Illustrated Design History (1984), as cited by the Wikipedia articles used.",
+    "Conway's All the World's Fighting Ships 1922-1946 (1980), United States section, by way of Navypedia.",
+    "US Navy Bureau of Ships War Damage Report No. 29 on Quincy, Astoria and Vincennes (Savo Island), and the Dictionary of American Naval Fighting Ships on Vincennes and Minneapolis: firerooms numbered 1 to 4 and two engine rooms.",
+    "Wikipedia, \"USS San Francisco (CA-38)\": 9,950 tons standard; on 7 December 1941 her 3 in guns had been landed for four quadruple 1.1 in mounts not yet fitted."
+  ],
+  "notes": "The later ships of the New Orleans class, with the lighter 8 in Mark 12 gun (2,700 ft/s against the Mark 9's 2,800) in smaller turrets: here San Francisco and Vincennes. Tuscaloosa and Quincy were in the Atlantic and are not in the data. A class of its own because the main battery differs. Standard displacement is San Francisco's; Vincennes is given 9,400 tons. Barbettes are San Francisco's and Tuscaloosa's 152 mm; Vincennes and Quincy had 133 mm. Light anti-aircraft guns in December 1941 were the eight 0.50 in only: the quadruple 1.1 in mounts came between December 1941 and April 1942, and the interim 3 in/50 they replaced (San Francisco's had just been landed) are not counted, their number not being on record in the sources read. Fuel is the greatest oil stowage as Navypedia gives it; Wikipedia gives 2,195 tons. Crew is the designed complement. Torpedo defence: no anti-torpedo bulkhead system or bulge, so 0. Four firerooms ahead of two engine rooms, in line; no centreline bulkhead is recorded in the sources read. Turret stations are judged from profile drawings, not measured from plans."
+}

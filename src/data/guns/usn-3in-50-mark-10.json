@@ -1,0 +1,61 @@
+{
+  "name": "3\"/50 Mark 10",
+  "navy": "unitedStates",
+  "calibreMm": 76.2,
+  "barrelLengthCalibres": 50,
+  "shells": [
+    {
+      "kind": "highExplosive",
+      "weightKg": 5.9,
+      "burstingChargeKg": 0.34,
+      "muzzleVelocityMps": 823
+    }
+  ],
+  "roundsPerMinute": 15,
+  "maxRange": {
+    "yards": 14590,
+    "elevationDegrees": 43.03
+  },
+  "published": [
+    {
+      "rangeYards": 3000,
+      "elevationDegrees": 1.57,
+      "timeOfFlightSeconds": 4.21,
+      "angleOfFallDegrees": 2.43,
+      "strikingVelocityMps": 514
+    },
+    {
+      "rangeYards": 5000,
+      "elevationDegrees": 3.87,
+      "timeOfFlightSeconds": 8.5,
+      "angleOfFallDegrees": 6.52,
+      "strikingVelocityMps": 363
+    },
+    {
+      "rangeYards": 10000,
+      "elevationDegrees": 13.92,
+      "timeOfFlightSeconds": 25.52,
+      "angleOfFallDegrees": 27.58,
+      "strikingVelocityMps": 246
+    },
+    {
+      "rangeYards": 14000,
+      "elevationDegrees": 33.1,
+      "timeOfFlightSeconds": 48.8,
+      "angleOfFallDegrees": 54.83,
+      "strikingVelocityMps": 256
+    },
+    {
+      "rangeYards": 14590,
+      "elevationDegrees": 43.03,
+      "timeOfFlightSeconds": 59.48,
+      "angleOfFallDegrees": 63.28,
+      "strikingVelocityMps": 269
+    }
+  ],
+  "sources": [
+    "NavWeaps (navweaps.com), Tony DiGiulian, \"USA 3\"/50 (7.62 cm) Marks 10, 17, 18, 19, 20, 21 and 22\" (WNUS_3-50_mk10-22.php): AA Mark 27 13 lb with 0.74 lb burster, 2,700 ft/s, 15-20 rounds a minute, the range table for 13 lb AA Common at 2,700 ft/s (14,590 yards at 43.03 degrees), 29,800 ft at 85 degrees.",
+    "John Campbell, Naval Weapons of World War Two (1985), United States section, which NavWeaps follows with the Bureau of Ordnance range tables."
+  ],
+  "notes": "The hand-worked dual-purpose 3 in gun, in Marks 10 and 17 to 22 on single mounts: the anti-aircraft gun of the older cruisers, and put back aboard battleships and carriers in 1940-41 as a stopgap until the 1.1 in quadruple mounts arrived. One file stands for all its marks. Rate of fire is the lower published figure."
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Lexington",
+  "class": "lexington",
+  "navy": "unitedStates",
+  "commissioned": "1927-12-14",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-05-08",
+    "how": "Bombed and torpedoed by carrier aircraft in the Coral Sea; scuttled by the destroyer Phelps"
+  },
+  "sources": [
+    "Wikipedia, \"USS Lexington (CV-2)\", and the Dictionary of American Naval Fighting Ships entry it follows."
+  ]
+}

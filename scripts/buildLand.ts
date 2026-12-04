@@ -9,10 +9,9 @@
  * - `land.json`: the whole chart at 1:50m, for when most of the Pacific is on screen.
  * - `land-10m.json`: the chart at 1:10m with the minor islands, cut into ten-degree tiles so only those on screen
  *   are drawn.
- * - `land-mask.bin`: the land mask the simulation routes and grounds by. A cell is land if its centre is inside a
- *   polygon or a coastline passes through it, so no track can cross land between two cells. It is built from the
- *   1:50m data: at five nautical miles a cell, the 1:10m coast's extra islets close straits (Sunda, Malacca) that
- *   the coarser coast leaves open. It moves to the 1:10m data with the finer masks (`doc/build-order.md`).
+ * - `land-mask.bin`: the land mask the simulation routes and grounds by (`src/sim/world/landMask.ts`), from the
+ *   1:10m data. A cell is land if its centre is inside a polygon or a coastline passes through it, so no track can
+ *   cross land between two cells.
  *
  * Polygons and coastlines are in chart longitude (60 to 250), as flat lists of longitude then latitude. Rings are
  * wound as d3-geo reads them (the land on the inside of an outer ring, a hole the other way), which the chart's
@@ -23,7 +22,8 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { geoArea } from 'd3-geo'
 import { CHART_EAST, CHART_NORTH, CHART_SOUTH, CHART_WEST } from '../src/sim/world/extent.ts'
-import { MASK_CELLS_PER_DEGREE, MASK_COLS, MASK_ROWS, emptyLandMask, setLandCell } from '../src/sim/world/landMask.ts'
+import { readData } from '../src/sim/data/readData.ts'
+import { CELLS_PER_DEGREE, CELL_COLS, CELL_ROWS, createLandMask, packLandMask } from '../src/sim/world/landMask.ts'
 
 type Point = [number, number]
 type Ring = Point[]
@@ -241,36 +241,47 @@ writeFileSync('public/world/land-10m.json', JSON.stringify({
   tiles,
 }))
 
-// The land mask, from the 1:50m data.
-const mask = emptyLandMask()
+// The land mask, from the 1:10m data: first a bit for every cell of the chart, then packed into its two levels.
+const allCells = new Uint8Array(Math.ceil((CELL_COLS * CELL_ROWS) / 8))
 
-// Cells whose centre is inside a polygon, by even-odd crossings along each row of cell centres.
-for (const rings of CHART_BOXES.flatMap(box => clipPolygons(coarsePolygons, box))) {
+function setCell(col: number, row: number): void {
+  const index = row * CELL_COLS + col
+  allCells[index >> 3] = (allCells[index >> 3] as number) | (1 << (index & 7))
+}
+
+// Cells whose centre is inside a polygon, by even-odd crossings along each row of cell centres. Each edge adds its
+// crossing to the rows it spans, so a continent's hundred thousand edges aren't tested against every row.
+for (const rings of CHART_BOXES.flatMap(box => clipPolygons(finePolygons, box))) {
   const bounds = boundsOf(rings[0] as Ring)
-  const firstRow = Math.max(0, Math.floor((CHART_NORTH - bounds.north) * MASK_CELLS_PER_DEGREE))
-  const lastRow = Math.min(MASK_ROWS - 1, Math.floor((CHART_NORTH - bounds.south) * MASK_CELLS_PER_DEGREE))
-  for (let row = firstRow; row <= lastRow; row++) {
-    const lat = CHART_NORTH - (row + 0.5) / MASK_CELLS_PER_DEGREE
-    const crossings: number[] = []
-    for (const ring of rings) {
-      for (let index = 0; index < ring.length; index++) {
-        const [x1, y1] = ring[index] as Point
-        const [x2, y2] = ring[(index + 1) % ring.length] as Point
-        if ((y1 > lat) !== (y2 > lat)) crossings.push(x1 + ((lat - y1) / (y2 - y1)) * (x2 - x1))
+  const firstRow = Math.max(0, Math.floor((CHART_NORTH - bounds.north) * CELLS_PER_DEGREE))
+  const lastRow = Math.min(CELL_ROWS - 1, Math.floor((CHART_NORTH - bounds.south) * CELLS_PER_DEGREE))
+  if (lastRow < firstRow) continue
+  const crossings: number[][] = Array.from({ length: lastRow - firstRow + 1 }, () => [])
+  for (const ring of rings) {
+    for (let index = 0; index < ring.length; index++) {
+      const [x1, y1] = ring[index] as Point
+      const [x2, y2] = ring[(index + 1) % ring.length] as Point
+      const from = Math.max(firstRow, Math.floor((CHART_NORTH - Math.max(y1, y2)) * CELLS_PER_DEGREE - 0.5))
+      const to = Math.min(lastRow, Math.ceil((CHART_NORTH - Math.min(y1, y2)) * CELLS_PER_DEGREE - 0.5))
+      for (let row = from; row <= to; row++) {
+        const lat = CHART_NORTH - (row + 0.5) / CELLS_PER_DEGREE
+        if ((y1 > lat) !== (y2 > lat)) (crossings[row - firstRow] as number[]).push(x1 + ((lat - y1) / (y2 - y1)) * (x2 - x1))
       }
     }
-    crossings.sort((a, b) => a - b)
-    for (let pair = 0; pair + 1 < crossings.length; pair += 2) {
-      const firstCol = Math.ceil(((crossings[pair] as number) - CHART_WEST) * MASK_CELLS_PER_DEGREE - 0.5)
-      const lastCol = Math.floor(((crossings[pair + 1] as number) - CHART_WEST) * MASK_CELLS_PER_DEGREE - 0.5)
-      for (let col = Math.max(0, firstCol); col <= Math.min(MASK_COLS - 1, lastCol); col++) setLandCell(mask, col, row)
+  }
+  for (let row = firstRow; row <= lastRow; row++) {
+    const inRow = (crossings[row - firstRow] as number[]).sort((a, b) => a - b)
+    for (let pair = 0; pair + 1 < inRow.length; pair += 2) {
+      const firstCol = Math.ceil(((inRow[pair] as number) - CHART_WEST) * CELLS_PER_DEGREE - 0.5)
+      const lastCol = Math.floor(((inRow[pair + 1] as number) - CHART_WEST) * CELLS_PER_DEGREE - 0.5)
+      for (let col = Math.max(0, firstCol); col <= Math.min(CELL_COLS - 1, lastCol); col++) setCell(col, row)
     }
   }
 }
 
 // Every cell a coastline passes through, so thin land and diagonal coasts leave no gap.
-const SUBSTEP = 1 / (MASK_CELLS_PER_DEGREE * 8)
-for (const line of clipLines(coarseLines, CHART_BOX)) {
+const SUBSTEP = 1 / (CELLS_PER_DEGREE * 8)
+for (const line of clipLines(fineLines, CHART_BOX)) {
   for (let index = 0; index + 1 < line.length; index++) {
     const [x1, y1] = line[index] as Point
     const [x2, y2] = line[index + 1] as Point
@@ -279,13 +290,40 @@ for (const line of clipLines(coarseLines, CHART_BOX)) {
       const x = x1 + ((x2 - x1) * step) / steps
       const lat = y1 + ((y2 - y1) * step) / steps
       if (x < CHART_WEST || x >= CHART_EAST || lat <= CHART_SOUTH || lat > CHART_NORTH) continue
-      setLandCell(mask, Math.floor((x - CHART_WEST) * MASK_CELLS_PER_DEGREE), Math.min(MASK_ROWS - 1, Math.floor((CHART_NORTH - lat) * MASK_CELLS_PER_DEGREE)))
+      setCell(Math.floor((x - CHART_WEST) * CELLS_PER_DEGREE), Math.min(CELL_ROWS - 1, Math.floor((CHART_NORTH - lat) * CELLS_PER_DEGREE)))
     }
   }
 }
-writeFileSync('public/world/land-mask.bin', mask.bits)
+// Harbour entrances narrower than a cell or two, which the coast above closes: each base's recorded entrance
+// channel is opened as sea, a cell and a half wide so a ship can follow it corner to corner.
+let channels = 0
+for (const base of Object.values(readData().bases)) {
+  if (!base.channel) continue
+  channels++
+  for (let index = 0; index + 1 < base.channel.length; index++) {
+    const from = base.channel[index] as { lat: number; lon: number }
+    const to = base.channel[index + 1] as { lat: number; lon: number }
+    const x1 = from.lon < 0 ? from.lon + 360 : from.lon
+    const x2 = to.lon < 0 ? to.lon + 360 : to.lon
+    const steps = Math.max(1, Math.ceil(Math.max(Math.abs(x2 - x1), Math.abs(to.lat - from.lat)) / SUBSTEP))
+    for (let step = 0; step <= steps; step++) {
+      const x = x1 + ((x2 - x1) * step) / steps
+      const lat = from.lat + ((to.lat - from.lat) * step) / steps
+      for (const dx of [-0.25, 0.25]) {
+        for (const dy of [-0.25, 0.25]) {
+          const col = Math.floor((x - CHART_WEST) * CELLS_PER_DEGREE + dx)
+          const row = Math.floor((CHART_NORTH - lat) * CELLS_PER_DEGREE + dy)
+          if (col < 0 || col >= CELL_COLS || row < 0 || row >= CELL_ROWS) continue
+          const cell = row * CELL_COLS + col
+          allCells[cell >> 3] = (allCells[cell >> 3] as number) & ~(1 << (cell & 7))
+        }
+      }
+    }
+  }
+}
+const packed = packLandMask(allCells)
+writeFileSync('public/world/land-mask.bin', packed)
 
-let landCells = 0
-for (const byte of mask.bits) for (let bit = 0; bit < 8; bit++) if (byte & (1 << bit)) landCells++
+const mask = createLandMask(packed)
 console.log(`1:50m: ${coarse.polygons.length} polygons. 1:10m: ${Object.keys(tiles).length} tiles, ${finePoints} points. `
-  + `Mask: ${landCells} of ${MASK_COLS * MASK_ROWS} cells land`)
+  + `Mask: ${channels} entrance channels opened, ${mask.coastBlocks.length} coast blocks of ${mask.blocks.length}, ${packed.length} bytes`)

@@ -1,0 +1,16 @@
+{
+  "name": "Sumatra",
+  "class": "java",
+  "navy": "netherlands",
+  "commissioned": "1926-05-26",
+  "fate": {
+    "kind": "expended",
+    "date": "1944-06-09",
+    "how": "Sunk as a breakwater blockship off Ouistreham, Normandy"
+  },
+  "sources": [
+    "netherlandsnavy.nl (Jan Visser), ship histories of the Dutch cruisers.",
+    "uboat.net, Allied Warships: HNLMS Sumatra.",
+    "Wikipedia, \"HNLMS Sumatra\", and the works it cites."
+  ]
+}

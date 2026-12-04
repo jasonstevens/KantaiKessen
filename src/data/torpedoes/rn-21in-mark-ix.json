@@ -1,0 +1,23 @@
+{
+  "name": "21-inch Mark IX",
+  "navy": "britain",
+  "diameterMm": 533,
+  "warheadKg": 340,
+  "settings": [
+    {
+      "knots": 36,
+      "rangeYards": 10500
+    },
+    {
+      "knots": 30,
+      "rangeYards": 13500
+    }
+  ],
+  "wake": "visible",
+  "faults": [],
+  "sources": [
+    "NavWeaps (navweaps.com), \"Torpedoes of the United Kingdom, World War II\": 21\\\" Mark IX, 750 lb TNT, 10,500 yards at 36 knots, 13,500 yards at 30 knots.",
+    "J. Campbell, Naval Weapons of World War Two (1985)."
+  ],
+  "notes": "The Mark IX of 1930, in the Leander class and later cruisers. The Mark IX** (11,000 yards at 41 knots, 15,000 at 35) replaced it during the war. A burner-cycle torpedo running on air: its track showed."
+}

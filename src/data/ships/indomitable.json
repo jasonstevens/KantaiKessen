@@ -1,0 +1,14 @@
+{
+  "name": "Indomitable",
+  "class": "indomitable",
+  "navy": "britain",
+  "commissioned": "1941-10-10",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap in 1955"
+  },
+  "sources": [
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Indomitable\".",
+    "uboat.net, Allied Warships: HMS Indomitable."
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "name": "Nagato",
+  "navy": "japan",
+  "type": "battleship",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 39130,
+    "fullLoadTons": 46690
+  },
+  "dimensions": {
+    "lengthM": 224.94,
+    "beamM": 34.6,
+    "draughtM": 9.49
+  },
+  "machinery": {
+    "shaftHorsepower": 82300,
+    "shafts": 4,
+    "boilers": 10,
+    "maxSpeedKnots": 25
+  },
+  "fuel": {
+    "tons": 5560,
+    "enduranceNmi": 8650,
+    "atKnots": 16
+  },
+  "armour": {
+    "belt": 305,
+    "deck": 207,
+    "turretFace": 460,
+    "barbette": 457,
+    "conningTower": 369
+  },
+  "layout": {
+    "boilerRooms": 10,
+    "engineRooms": 4,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 2.84,
+    "centrelineBulkhead": true
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "ijn-41cm-45-3rd-year-type",
+      "barrels": 2,
+      "station": 0.2,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 43,
+      "roundsPerGun": 90
+    },
+    {
+      "name": "2",
+      "gun": "ijn-41cm-45-3rd-year-type",
+      "barrels": 2,
+      "station": 0.27,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 43,
+      "roundsPerGun": 90
+    },
+    {
+      "name": "3",
+      "gun": "ijn-41cm-45-3rd-year-type",
+      "barrels": 2,
+      "station": 0.7,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 43,
+      "roundsPerGun": 90
+    },
+    {
+      "name": "4",
+      "gun": "ijn-41cm-45-3rd-year-type",
+      "barrels": 2,
+      "station": 0.78,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 43,
+      "roundsPerGun": 90
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "ijn-14cm-50-3rd-year-type",
+      "mounts": 18,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": false
+    },
+    {
+      "gun": "ijn-12-7cm-40-type-89",
+      "mounts": 4,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 10,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 3,
+    "catapults": 1
+  },
+  "crew": 1368,
+  "sources": [
+    "Wikipedia, \"Nagato-class battleship\", and the works it cites.",
+    "Wikipedia, \"Japanese battleship Nagato\", and the works it cites.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), Japan.",
+    "H. Jentschura, D. Jung and P. Mickel, Warships of the Imperial Japanese Navy 1869-1945 (1977).",
+    "NavWeaps, \"Japan 41 cm/45 (16.1\") 3rd Year Type\" (about 90 rounds a gun, 43 degrees as modernised)."
+  ],
+  "notes": "As rebuilt in 1934-36, with the barbette armour added in early 1941. Displacement in metric tons as Wikipedia gives it (standard and deep load). Deck armour is the sum of the three decks over machinery and magazines after the rebuild (69 mm, 100 mm and 38 mm), not a single plate; the barbette figure includes the plates added in 1941; the turret-face figure is the 460 mm usually given for the turrets as rearmoured in the rebuild, where Wikipedia's box gives only a range from 280 mm. The crew is the usual figure after reconstruction; 1,734 were aboard in 1944. The torpedo tubes were removed in the rebuild. Torpedo defence depth is the recorded depth of the bulges (2.84 m), outside the original torpedo bulkhead and its 3.13 m of oil tanks. Turret stations are judged from profile drawings. Layout: the count of boiler rooms assumes the navy's practice of a room to each boiler in ships built or reboilered in the 1930s, and the engine rooms one to a shaft; neither was checked against plans."
+}

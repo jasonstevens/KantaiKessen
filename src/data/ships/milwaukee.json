@@ -1,0 +1,15 @@
+{
+  "name": "Milwaukee",
+  "class": "omaha",
+  "navy": "unitedStates",
+  "commissioned": "1923-06-20",
+  "fate": {
+    "kind": "survived",
+    "date": "1944-04-20",
+    "how": "Lent to the Soviet Navy as Murmansk; returned 1949 and sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Milwaukee (CL-5)\": commissioning and fate.",
+    "Dictionary of American Naval Fighting Ships, \"Milwaukee\" (CL-5), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs."
+  ]
+}

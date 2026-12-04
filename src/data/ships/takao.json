@@ -1,0 +1,16 @@
+{
+  "name": "Takao",
+  "class": "takao",
+  "navy": "japan",
+  "commissioned": "1932-05-31",
+  "fate": {
+    "kind": "survived",
+    "date": "1945-09-21",
+    "how": "Surrendered at Singapore, crippled since October 1944; scuttled in the Strait of Malacca, October 1946"
+  },
+  "sources": [
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Takao: Tabular Record of Movement\" (takao_t.htm).",
+    "Wikipedia, \"Japanese cruiser Takao (1930)\", and the works it cites."
+  ],
+  "notes": "The fate date is the surrender at Seletar; she was scuttled on 29 October 1946."
+}

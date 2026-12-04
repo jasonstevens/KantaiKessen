@@ -1,0 +1,15 @@
+{
+  "name": "Salt Lake City",
+  "class": "pensacola",
+  "navy": "unitedStates",
+  "commissioned": "1929-12-11",
+  "fate": {
+    "kind": "expended",
+    "date": "1948-05-25",
+    "how": "Target at the Bikini atomic tests, then sunk as a target off California"
+  },
+  "sources": [
+    "Wikipedia, \"USS Salt Lake City (CA-25)\": commissioning and fate.",
+    "Dictionary of American Naval Fighting Ships, \"Salt Lake City\" (CA-25), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs."
+  ]
+}

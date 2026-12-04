@@ -88,6 +88,9 @@ that zooms from the whole ocean down to a single formation.
   before the files are committed), and cutting it to a 1° grid every six hours.
 - Damage control: the list of captain's decisions, and that an unanswered one is decided by the ship at its
   deadline.
+- Harbours whose entrance the land mask closes are opened by an entrance channel in the base's data, not by placing
+  the base offshore (`doc/data/sources.md`).
+- Ships laid up when a scenario opens stay so until the day they returned to service.
 - Alerts: the four things an alert can do, the list of kinds, the separate setting for staff forces, the settings
   as first installed, and that they are kept in the browser, not in a save.
 - The war ends on 15 August 1945 or at a decisive result, scored against the historical war.

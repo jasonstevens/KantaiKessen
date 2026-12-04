@@ -1,0 +1,122 @@
+{
+  "name": "Kent class (Canberra, not reconstructed)",
+  "navy": "australia",
+  "type": "heavyCruiser",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 9850,
+    "fullLoadTons": 13450
+  },
+  "dimensions": {
+    "lengthM": 192.0,
+    "beamM": 20.8,
+    "draughtM": 6.4
+  },
+  "machinery": {
+    "shaftHorsepower": 80000,
+    "shafts": 4,
+    "boilers": 8,
+    "maxSpeedKnots": 31.5
+  },
+  "fuel": {
+    "tons": 3400,
+    "enduranceNmi": 13300,
+    "atKnots": 12
+  },
+  "armour": {
+    "belt": 25,
+    "deck": 35,
+    "turretFace": 25,
+    "barbette": 25,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 2,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 1.5,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "A",
+      "gun": "rn-8in-50-mark-viii",
+      "barrels": 2,
+      "station": 0.19,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 70
+    },
+    {
+      "name": "B",
+      "gun": "rn-8in-50-mark-viii",
+      "barrels": 2,
+      "station": 0.26,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 70
+    },
+    {
+      "name": "X",
+      "gun": "rn-8in-50-mark-viii",
+      "barrels": 2,
+      "station": 0.7,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 70
+    },
+    {
+      "name": "Y",
+      "gun": "rn-8in-50-mark-viii",
+      "barrels": 2,
+      "station": 0.77,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 70
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "rn-4in-45-mark-v",
+      "mounts": 4,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-2pdr-39-mark-ii",
+      "mounts": 4,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-0-5in-62-mark-iii",
+      "mounts": 2,
+      "barrels": 4,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "rn-21in-mark-vii",
+      "mounts": 2,
+      "tubes": 4,
+      "placing": "sides",
+      "reloads": 0
+    }
+  ],
+  "aircraft": {
+    "carried": 1,
+    "catapults": 1
+  },
+  "crew": 819,
+  "sources": [
+    "Conway's All the World's Fighting Ships 1922-1946 (1980)",
+    "A. Raven and J. Roberts, British Cruisers of World War Two (1980), County classes.",
+    "Wikipedia, \"County-class cruiser\", and the works it cites.",
+    "Wikipedia, \"HMAS Canberra (D33)\", and the works it cites."
+  ],
+  "notes": "Canberra was never given the belt armour and twin 4-inch guns of her rebuilt sisters (her side was 1 in of plating), so she is a class of her own here. Light anti-aircraft guns as usually listed for 1941; she was given more in her refit of February to May 1942. Stations along the hull are judged from profile drawings. The depth of torpedo protection and the count of machinery rooms are as near as the published plans and descriptions allow and should be read as approximate."
+}

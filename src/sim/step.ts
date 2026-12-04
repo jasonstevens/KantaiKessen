@@ -1,5 +1,6 @@
 import type { SimState, World } from './state.ts'
 import { moveTaskForce } from './unit/taskForce.ts'
+import { updateShips } from './war/scenario.ts'
 
 /** The theatre tick: task force movement and everything else that needn't be finer. */
 export const THEATRE_TICK_SECONDS = 60
@@ -8,6 +9,7 @@ export const THEATRE_TICK_SECONDS = 60
 export function tick(state: SimState, _world: World): void {
   for (const taskForce of state.taskForces) moveTaskForce(taskForce, THEATRE_TICK_SECONDS)
   state.time += THEATRE_TICK_SECONDS
+  if (state.time % 3600 === 0) updateShips(state)
 }
 
 /** Advances the war by a number of whole ticks. */

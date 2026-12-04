@@ -1,0 +1,15 @@
+{
+  "name": "Pensacola",
+  "class": "pensacola",
+  "navy": "unitedStates",
+  "commissioned": "1930-02-06",
+  "fate": {
+    "kind": "expended",
+    "date": "1948-11-10",
+    "how": "Target at the Bikini atomic tests, then sunk as a target off Washington"
+  },
+  "sources": [
+    "Wikipedia, \"USS Pensacola (CA-24)\": commissioning and fate.",
+    "Dictionary of American Naval Fighting Ships, \"Pensacola\" (CA-24), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs."
+  ]
+}

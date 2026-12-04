@@ -1,0 +1,119 @@
+{
+  "name": "Modified Leander (Perth) class",
+  "navy": "australia",
+  "type": "lightCruiser",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 6980,
+    "fullLoadTons": 9150
+  },
+  "dimensions": {
+    "lengthM": 171.4,
+    "beamM": 17.3,
+    "draughtM": 5.8
+  },
+  "machinery": {
+    "shaftHorsepower": 72000,
+    "shafts": 4,
+    "boilers": 4,
+    "maxSpeedKnots": 32.5
+  },
+  "fuel": {
+    "tons": 1800,
+    "enduranceNmi": 6060,
+    "atKnots": 22
+  },
+  "armour": {
+    "belt": 76,
+    "deck": 51,
+    "turretFace": 25,
+    "barbette": 25,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 2,
+    "engineRooms": 2,
+    "unitMachinery": true,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "A",
+      "gun": "rn-6in-50-mark-xxiii",
+      "barrels": 2,
+      "station": 0.2,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 60,
+      "roundsPerGun": 200
+    },
+    {
+      "name": "B",
+      "gun": "rn-6in-50-mark-xxiii",
+      "barrels": 2,
+      "station": 0.27,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 60,
+      "roundsPerGun": 200
+    },
+    {
+      "name": "X",
+      "gun": "rn-6in-50-mark-xxiii",
+      "barrels": 2,
+      "station": 0.71,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 60,
+      "roundsPerGun": 200
+    },
+    {
+      "name": "Y",
+      "gun": "rn-6in-50-mark-xxiii",
+      "barrels": 2,
+      "station": 0.78,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 60,
+      "roundsPerGun": 200
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "rn-4in-45-mark-xvi",
+      "mounts": 4,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-0-5in-62-mark-iii",
+      "mounts": 3,
+      "barrels": 4,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "rn-21in-mark-ix",
+      "mounts": 2,
+      "tubes": 4,
+      "placing": "sides",
+      "reloads": 0
+    }
+  ],
+  "aircraft": {
+    "carried": 1,
+    "catapults": 1
+  },
+  "crew": 646,
+  "sources": [
+    "Conway's All the World's Fighting Ships 1922-1946 (1980)",
+    "A. Raven and J. Roberts, British Cruisers of World War Two (1980), Amphion class.",
+    "Wikipedia, \"HMAS Perth (D29)\", and the works it cites.",
+    "Wikipedia, \"HMAS Hobart (D63)\", and the works it cites."
+  ],
+  "notes": "Perth and Hobart (and the lost Sydney): the Leander design with the machinery divided into two units, each a boiler room and an engine room, and so two funnels. Hobart mounted a four-barrelled pom-pom at Colombo in December 1941. Stations along the hull are judged from profile drawings. The depth of torpedo protection and the count of machinery rooms are as near as the published plans and descriptions allow and should be read as approximate."
+}

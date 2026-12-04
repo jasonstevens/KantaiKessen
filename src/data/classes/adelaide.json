@@ -1,0 +1,135 @@
+{
+  "name": "Town class of 1910 (Adelaide)",
+  "navy": "australia",
+  "type": "lightCruiser",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 5100,
+    "fullLoadTons": 6160
+  },
+  "dimensions": {
+    "lengthM": 138.8,
+    "beamM": 14.9,
+    "draughtM": 5.7
+  },
+  "machinery": {
+    "shaftHorsepower": 25000,
+    "shafts": 2,
+    "boilers": 10,
+    "maxSpeedKnots": 24.3
+  },
+  "fuel": {
+    "tons": 1412,
+    "enduranceNmi": 4500,
+    "atKnots": 11
+  },
+  "armour": {
+    "belt": 76,
+    "deck": 38,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 102
+  },
+  "layout": {
+    "boilerRooms": 3,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "rn-6in-45-mark-xii",
+      "barrels": 1,
+      "station": 0.13,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30
+    },
+    {
+      "name": "2",
+      "gun": "rn-6in-45-mark-xii",
+      "barrels": 1,
+      "station": 0.27,
+      "side": "port",
+      "superfiring": false,
+      "maxElevationDegrees": 30
+    },
+    {
+      "name": "3",
+      "gun": "rn-6in-45-mark-xii",
+      "barrels": 1,
+      "station": 0.27,
+      "side": "starboard",
+      "superfiring": false,
+      "maxElevationDegrees": 30
+    },
+    {
+      "name": "4",
+      "gun": "rn-6in-45-mark-xii",
+      "barrels": 1,
+      "station": 0.5,
+      "side": "port",
+      "superfiring": false,
+      "maxElevationDegrees": 30
+    },
+    {
+      "name": "5",
+      "gun": "rn-6in-45-mark-xii",
+      "barrels": 1,
+      "station": 0.5,
+      "side": "starboard",
+      "superfiring": false,
+      "maxElevationDegrees": 30
+    },
+    {
+      "name": "6",
+      "gun": "rn-6in-45-mark-xii",
+      "barrels": 1,
+      "station": 0.68,
+      "side": "port",
+      "superfiring": false,
+      "maxElevationDegrees": 30
+    },
+    {
+      "name": "7",
+      "gun": "rn-6in-45-mark-xii",
+      "barrels": 1,
+      "station": 0.68,
+      "side": "starboard",
+      "superfiring": false,
+      "maxElevationDegrees": 30
+    },
+    {
+      "name": "8",
+      "gun": "rn-6in-45-mark-xii",
+      "barrels": 1,
+      "station": 0.87,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "rn-4in-45-mark-v",
+      "mounts": 3,
+      "barrels": 1,
+      "placing": "centreline",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 462,
+  "sources": [
+    "Conway's All the World's Fighting Ships 1922-1946 (1980)",
+    "Wikipedia, \"HMAS Adelaide (1918)\", and the works it cites.",
+    "Royal Australian Navy, Sea Power Centre, ship history of HMAS Adelaide (I)."
+  ],
+  "notes": "As converted to oil firing in 1938-39: the boilers of the forward funnel out, one 6-inch gun landed and three 4-inch anti-aircraft guns shipped. Standard and full-load displacement, fuel and endurance after the conversion are not well published: the figures are approximate (Wikipedia gives 5,560 tons normal as built), the endurance an estimate from that of her class. The placing of the eight guns (one forward, one aft, three each side) is judged from photographs. Stations along the hull are judged from profile drawings. The depth of torpedo protection and the count of machinery rooms are as near as the published plans and descriptions allow and should be read as approximate."
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Raleigh",
+  "class": "omaha-ten-gun",
+  "navy": "unitedStates",
+  "commissioned": "1924-02-06",
+  "fate": {
+    "kind": "survived",
+    "date": "1945-11-02",
+    "how": "Decommissioned; sold for scrap 1946"
+  },
+  "sources": [
+    "Wikipedia, \"USS Raleigh (CL-7)\": commissioning and fate.",
+    "Dictionary of American Naval Fighting Ships, \"Raleigh\" (CL-7), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs."
+  ]
+}

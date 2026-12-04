@@ -1,0 +1,15 @@
+{
+  "name": "Kashii",
+  "class": "katori",
+  "navy": "japan",
+  "commissioned": "1941-07-15",
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-01-12",
+    "how": "Carrier aircraft off Qui Nhon, Indochina"
+  },
+  "sources": [
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Kashii: Tabular Record of Movement\" (kashii_t.htm).",
+    "Wikipedia, \"Japanese cruiser Kashii\", and the works it cites."
+  ]
+}

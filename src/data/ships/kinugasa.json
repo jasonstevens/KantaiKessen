@@ -1,0 +1,15 @@
+{
+  "name": "Kinugasa",
+  "class": "aoba",
+  "navy": "japan",
+  "commissioned": "1927-09-30",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-11-14",
+    "how": "Bombed by Navy and Marine aircraft south-west of Rendova"
+  },
+  "sources": [
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Kinugasa: Tabular Record of Movement\" (kinugasa_t.htm).",
+    "Wikipedia, \"Japanese cruiser Kinugasa\", and the works it cites."
+  ]
+}

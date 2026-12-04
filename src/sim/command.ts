@@ -46,6 +46,7 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
         position: { ...command.position },
         heading: 0,
         speedKnots: 15,
+        shipIds: [],
         route: [],
       })
       return { ok: true }

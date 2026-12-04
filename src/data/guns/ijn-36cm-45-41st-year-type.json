@@ -1,0 +1,68 @@
+{
+  "name": "36 cm/45 41st Year Type",
+  "navy": "japan",
+  "calibreMm": 355.6,
+  "barrelLengthCalibres": 45,
+  "shells": [
+    {
+      "kind": "armourPiercing",
+      "weightKg": 673.5,
+      "burstingChargeKg": 11.1,
+      "muzzleVelocityMps": 775
+    },
+    {
+      "kind": "highExplosive",
+      "weightKg": 625,
+      "burstingChargeKg": 29.5,
+      "muzzleVelocityMps": 805
+    }
+  ],
+  "roundsPerMinute": 2,
+  "maxRange": {
+    "yards": 38770,
+    "elevationDegrees": 43
+  },
+  "published": [
+    {
+      "rangeYards": 5468,
+      "elevationDegrees": 2.6,
+      "angleOfFallDegrees": 3.5,
+      "strikingVelocityMps": 670
+    },
+    {
+      "rangeYards": 10936,
+      "elevationDegrees": 6.1,
+      "angleOfFallDegrees": 7.5,
+      "strikingVelocityMps": 576
+    },
+    {
+      "rangeYards": 16404,
+      "elevationDegrees": 9.9,
+      "angleOfFallDegrees": 12.4,
+      "strikingVelocityMps": 510
+    },
+    {
+      "rangeYards": 21872,
+      "elevationDegrees": 14.4,
+      "angleOfFallDegrees": 18.9,
+      "strikingVelocityMps": 459
+    },
+    {
+      "rangeYards": 27340,
+      "elevationDegrees": 20.0,
+      "angleOfFallDegrees": 27.5,
+      "strikingVelocityMps": 420
+    },
+    {
+      "rangeYards": 32808,
+      "elevationDegrees": 28.7,
+      "angleOfFallDegrees": 35.9,
+      "strikingVelocityMps": 414
+    }
+  ],
+  "sources": [
+    "NavWeaps (navweaps.com), Tony DiGiulian, \"Japan 14\"/45 (35.6 cm) Vickers Mark A, 36 cm/45 41st Year Type\" (WNJAP_14-45_t41.php): Type 91 APC 673.5 kg with 11.1 kg burster at 770-775 m/s, Common Type 0 HE 625 kg with 29.5 kg at 805 m/s, 2 rounds a minute, the Type 91 range table, 35,450 m at 43 degrees.",
+    "John Campbell, Naval Weapons of World War Two (1985), as cited by NavWeaps."
+  ],
+  "notes": "The Vickers 14-inch gun of the Kongo, Fuso and Ise classes; the bore is 355.6 mm, which the navy called 36 cm. Figures are for the Type 91 armour-piercing shell of 1931 as fired from the rebuilt ships' mounts, which elevated to 43 degrees. Muzzle velocity is the upper of NavWeaps's 770 to 775 m/s. NavWeaps gives no armour penetration table for this gun. The high-explosive shell reached 28,025 m at 43 degrees."
+}

@@ -1,0 +1,111 @@
+{
+  "name": "Northampton",
+  "navy": "unitedStates",
+  "type": "heavyCruiser",
+  "asOf": "1941-12-07",
+  "displacement": {
+    "standardTons": 9006,
+    "fullLoadTons": 11420
+  },
+  "dimensions": {
+    "lengthM": 183.0,
+    "beamM": 20.1,
+    "draughtM": 5.92
+  },
+  "machinery": {
+    "shaftHorsepower": 107000,
+    "shafts": 4,
+    "boilers": 8,
+    "maxSpeedKnots": 32.5
+  },
+  "fuel": {
+    "tons": 2108,
+    "enduranceNmi": 10000,
+    "atKnots": 15
+  },
+  "armour": {
+    "belt": 95,
+    "deck": 51,
+    "turretFace": 64,
+    "barbette": 38,
+    "conningTower": 32
+  },
+  "layout": {
+    "boilerRooms": 4,
+    "engineRooms": 2,
+    "unitMachinery": true,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "usn-8in-55-mark-9",
+      "barrels": 3,
+      "station": 0.17,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 41,
+      "roundsPerGun": 150
+    },
+    {
+      "name": "2",
+      "gun": "usn-8in-55-mark-9",
+      "barrels": 3,
+      "station": 0.24,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 41,
+      "roundsPerGun": 150
+    },
+    {
+      "name": "3",
+      "gun": "usn-8in-55-mark-9",
+      "barrels": 3,
+      "station": 0.79,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 41,
+      "roundsPerGun": 150
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "usn-5in-25-mark-10",
+      "mounts": 8,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-1-1in-75-mark-1",
+      "mounts": 4,
+      "barrels": 4,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-0-50in-browning-m2",
+      "mounts": 8,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 4,
+    "catapults": 2
+  },
+  "crew": 1100,
+  "sources": [
+    "Navypedia (navypedia.org), \"NORTHAMPTON heavy cruisers (1930-1931)\" (read from the Internet Archive copy), after Conway's All the World's Fighting Ships 1922-1946: 9,006 tons standard and 11,420 full load; 183.0 m overall, 20.1 m beam, 5.92 m at full load; four shafts, eight White-Forster boilers, 107,000 shp, 32.5 knots; oil 1,417 tons normal and 2,108 at most; 10,000 nmi at 15 knots; belt 95-76 mm, deck 51-25 mm, turret faces 64 mm, barbettes 38 mm, conning tower 32 mm; complement 617 (734-748 in the three fitted as flagships); torpedo tubes landed, eight 0.50 in added 1933, four more 5 in/25 in 1938-39; quadruple 1.1 in mounts: four each in Chester, Louisville, Chicago and Augusta from mid 1941, in Northampton from late 1941 (replacing four 3 in/50), and in Houston by late 1941.",
+    "Wikipedia, \"Northampton-class cruiser\": three triple 8 in/55 turrets, two catapults amidships and a hangar for four floatplanes, complement 1,100.",
+    "Wikipedia, \"USS Houston (CA-30)\" and \"USS Chicago (CA-29)\": eight 5 in/25, four quadruple 1.1 in mounts and eight 0.50 in machine guns in 1942; 10,000 nmi at 15 knots.",
+    "Norman Friedman, U.S. Cruisers: An Illustrated Design History (1984), as cited by the Wikipedia articles used.",
+    "Conway's All the World's Fighting Ships 1922-1946 (1980), United States section, by way of Navypedia.",
+    "NavWeaps (navweaps.com), \"USA 8\"/55 (20.3 cm) Marks 9, 10, 11, 13 and 14\" (WNUS_8-55_mk9.php): mounts and turrets elevating to 41 degrees, magazines for 150 rounds a gun, and which ships carried the Mark 9.",
+    "US Navy Bureau of Ships war damage report on Chicago (Rennell Island, January 1943), ibiblio.org/hyperwar/USN/rep/WDR: hits in way of the after engine room (frame 100) and No. 3 fireroom (frame 80), No. 4 fireroom flooded, the two forward firerooms undamaged beyond bulkhead 64."
+  ],
+  "notes": "Northampton, Chester, Louisville, Chicago and Houston in December 1941 (Augusta, the sixth, was in the Atlantic). Fuel is the greatest oil stowage. Crew is the wartime figure Wikipedia gives for the class; 617 as built. Torpedo defence: no anti-torpedo bulkhead system or bulge, so 0. ESTIMATED layout: four firerooms and two engine rooms on the unit system (firerooms 1-2, forward engine room, firerooms 3-4, after engine room) are read from the Chicago damage report and Navypedia's remark that the New Orleans class gave up the \"en echelon\" arrangement of its predecessors, not from a plan; no centreline bulkhead is recorded in the sources read. Turret stations are judged from profile drawings, not measured from plans."
+}

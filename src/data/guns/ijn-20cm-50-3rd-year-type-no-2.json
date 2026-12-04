@@ -1,0 +1,77 @@
+{
+  "name": "20 cm/50 3rd Year Type No. 2",
+  "navy": "japan",
+  "calibreMm": 203.2,
+  "barrelLengthCalibres": 50,
+  "shells": [
+    {
+      "kind": "armourPiercing",
+      "weightKg": 125.85,
+      "burstingChargeKg": 3.11,
+      "muzzleVelocityMps": 840
+    },
+    {
+      "kind": "common",
+      "weightKg": 125.85,
+      "burstingChargeKg": 8.2,
+      "muzzleVelocityMps": 840
+    }
+  ],
+  "roundsPerMinute": 3,
+  "maxRange": {
+    "yards": 32150,
+    "elevationDegrees": 45
+  },
+  "published": [
+    {
+      "rangeYards": 5470,
+      "elevationDegrees": 2.4,
+      "angleOfFallDegrees": 3,
+      "strikingVelocityMps": 650
+    },
+    {
+      "rangeYards": 10940,
+      "elevationDegrees": 5.3,
+      "angleOfFallDegrees": 7.5,
+      "strikingVelocityMps": 498,
+      "sidePenetrationMm": 190
+    },
+    {
+      "rangeYards": 16400,
+      "elevationDegrees": 10.5,
+      "angleOfFallDegrees": 15.8,
+      "strikingVelocityMps": 396
+    },
+    {
+      "rangeYards": 19690,
+      "sidePenetrationMm": 120
+    },
+    {
+      "rangeYards": 21870,
+      "elevationDegrees": 18,
+      "angleOfFallDegrees": 29,
+      "strikingVelocityMps": 364
+    },
+    {
+      "rangeYards": 27340,
+      "elevationDegrees": 30,
+      "angleOfFallDegrees": 47,
+      "strikingVelocityMps": 380
+    },
+    {
+      "rangeYards": 31600,
+      "elevationDegrees": 40
+    },
+    {
+      "rangeYards": 32150,
+      "elevationDegrees": 45,
+      "sidePenetrationMm": 74
+    }
+  ],
+  "sources": [
+    "NavWeaps (navweaps.com), Tony DiGiulian, \"Japan 20 cm/50 (8\") 3rd Year Type No. 2\" (WNJAP_8-50_3ns.php): Type 91 AP and Common Type 91/Type 0 HE both 125.85 kg, bursters 3.11 kg and 8.2 kg, 840 m/s, 3 to 4 rounds a minute, the range table with the 125.85 kg AP shell (5,000 m to 29,400 m) and the armour penetration lines.",
+    "J. Skulski, Anatomy of the Ship: The Heavy Cruiser Takao (1994), as cited by NavWeaps for penetration of NVNC armour (190 mm at 10,000 m, 120 mm at 18,000 m, 74 mm at 29,400 m).",
+    "E. Lacroix and L. Wells, Japanese Cruisers of the Pacific War (1997), and John Campbell, Naval Weapons of World War Two (1985), as cited by NavWeaps."
+  ],
+  "notes": "The 203.2 mm gun of every Japanese heavy cruiser by 1941 (Takao and Tone classes as built, Furutaka, Aoba, Myoko and Mogami classes as rearmed). Rate of fire is the lower of NavWeaps's 3 to 4 rounds a minute: the hoists of the Aoba and Furutaka classes supplied three rounds a gun each minute, the later classes four, falling to 2 to 3 at high elevation as the guns loaded at +5 degrees. The published lines are NavWeaps's range table (metres converted to yards as NavWeaps gives them); the side penetration figures are against New Vickers non-cemented armour. No times of flight or deck penetration are published."
+}

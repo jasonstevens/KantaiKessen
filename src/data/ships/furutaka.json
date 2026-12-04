@@ -1,0 +1,15 @@
+{
+  "name": "Furutaka",
+  "class": "furutaka",
+  "navy": "japan",
+  "commissioned": "1926-03-31",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-10-12",
+    "how": "Gunfire and a torpedo at the Battle of Cape Esperance, off Savo Island"
+  },
+  "sources": [
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Furutaka: Tabular Record of Movement\" (furuta_t.htm).",
+    "Wikipedia, \"Japanese cruiser Furutaka\", and the works it cites."
+  ]
+}

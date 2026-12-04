@@ -1,0 +1,15 @@
+{
+  "name": "Minneapolis",
+  "class": "new-orleans",
+  "navy": "unitedStates",
+  "commissioned": "1934-05-19",
+  "fate": {
+    "kind": "survived",
+    "date": "1947-02-10",
+    "how": "Decommissioned; scrapped 1960"
+  },
+  "sources": [
+    "Wikipedia, \"USS Minneapolis (CA-36)\": commissioning and fate.",
+    "Dictionary of American Naval Fighting Ships, \"Minneapolis\" (CA-36), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs."
+  ]
+}

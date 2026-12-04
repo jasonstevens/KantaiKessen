@@ -1,0 +1,34 @@
+{
+  "forces": [],
+  "ports": [
+    {
+      "base": "brisbane",
+      "ships": [
+        "canberra",
+        "hobart"
+      ],
+      "notes": "Task Force 44 (Rear-Admiral Crutchley from 13 June) returned to Moreton Bay on 5 June and sailed again on the 14th."
+    },
+    {
+      "base": "sydney",
+      "ships": [
+        "australia"
+      ],
+      "notes": "Detached from Task Force 44 on 4 June for Sydney and a short docking; no day on which she was unable to sail is recorded, so she is shown in port."
+    }
+  ],
+  "laidUp": [
+    {
+      "ship": "adelaide",
+      "base": "sydney",
+      "until": "1942-07-11",
+      "why": "Refitting at Garden Island from 5 May; first at sea on trials on 11 July."
+    }
+  ],
+  "elsewhere": [],
+  "sources": [
+    "G. Hermon Gill, Royal Australian Navy 1939-1942 and 1942-1945 (Australia in the War of 1939-1945).",
+    "uboat.net, Allied Warships: the dated event entries and daily position maps of each ship named."
+  ],
+  "notes": "Perth had been lost."
+}

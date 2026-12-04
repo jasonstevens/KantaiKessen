@@ -1,0 +1,24 @@
+{
+  "name": "0.50\"/90 Browning M2",
+  "navy": "unitedStates",
+  "calibreMm": 12.7,
+  "barrelLengthCalibres": 90,
+  "shells": [
+    {
+      "kind": "armourPiercing",
+      "weightKg": 0.0485,
+      "muzzleVelocityMps": 893
+    }
+  ],
+  "roundsPerMinute": 450,
+  "maxRange": {
+    "yards": 7400,
+    "elevationDegrees": 35
+  },
+  "published": [],
+  "sources": [
+    "NavWeaps (navweaps.com), Tony DiGiulian, \"USA 0.50\"/90 (12.7 mm) M2 Browning MG\" (WNUS_50cal-M2_MG.php): ball bullet 1.71 oz (48.5 g), 2,930 ft/s water-cooled, 450-600 rounds a minute cyclic water-cooled, 7,400 yards greatest range and 2,600 yards effective for the 1940s water-cooled gun, ceiling about 15,000 ft greatest and 5,000 ft effective.",
+    "John Campbell, Naval Weapons of World War Two (1985), United States section, which NavWeaps follows with the Bureau of Ordnance range tables."
+  ],
+  "notes": "The water-cooled Browning heavy machine gun on single mounts, the only close-range anti-aircraft weapon most US ships had in December 1941. The bullet is solid ball with no burster, entered as armour-piercing because the schema has no kind for it. ESTIMATED: the elevation for the greatest range is not published; 35 degrees is the usual figure for a rifle bullet of this form. Rate of fire is the lower cyclic figure, since no practical rate is published. NavWeaps puts its practical range against aircraft at about 1,500 yards."
+}

@@ -1,0 +1,90 @@
+{
+  "name": "14-inch BL Mark VII",
+  "navy": "britain",
+  "calibreMm": 355.6,
+  "barrelLengthCalibres": 45,
+  "shells": [
+    {
+      "kind": "armourPiercing",
+      "weightKg": 721.2,
+      "burstingChargeKg": 18.1,
+      "muzzleVelocityMps": 757
+    }
+  ],
+  "roundsPerMinute": 2,
+  "maxRange": {
+    "yards": 38560,
+    "elevationDegrees": 40
+  },
+  "published": [
+    {
+      "rangeYards": 5000,
+      "elevationDegrees": 2.5,
+      "timeOfFlightSeconds": 6.59,
+      "angleOfFallDegrees": 2.8,
+      "strikingVelocityMps": 658
+    },
+    {
+      "rangeYards": 10000,
+      "elevationDegrees": 5.5,
+      "timeOfFlightSeconds": 14.06,
+      "angleOfFallDegrees": 6.5,
+      "strikingVelocityMps": 587,
+      "sidePenetrationMm": 396,
+      "deckPenetrationMm": 29
+    },
+    {
+      "rangeYards": 15000,
+      "elevationDegrees": 9.25,
+      "timeOfFlightSeconds": 22.57,
+      "angleOfFallDegrees": 11.5,
+      "strikingVelocityMps": 526,
+      "sidePenetrationMm": 335,
+      "deckPenetrationMm": 50
+    },
+    {
+      "rangeYards": 20000,
+      "elevationDegrees": 13.75,
+      "timeOfFlightSeconds": 32.41,
+      "angleOfFallDegrees": 18.2,
+      "strikingVelocityMps": 476,
+      "sidePenetrationMm": 285,
+      "deckPenetrationMm": 73
+    },
+    {
+      "rangeYards": 25000,
+      "elevationDegrees": 19.25,
+      "timeOfFlightSeconds": 43.86,
+      "angleOfFallDegrees": 26.4,
+      "strikingVelocityMps": 445,
+      "sidePenetrationMm": 241,
+      "deckPenetrationMm": 102
+    },
+    {
+      "rangeYards": 30000,
+      "elevationDegrees": 26.2,
+      "timeOfFlightSeconds": 57.43,
+      "angleOfFallDegrees": 35.6,
+      "strikingVelocityMps": 436
+    },
+    {
+      "rangeYards": 35000,
+      "elevationDegrees": 36.0,
+      "timeOfFlightSeconds": 74.97,
+      "angleOfFallDegrees": 46.1,
+      "strikingVelocityMps": 452
+    },
+    {
+      "rangeYards": 36500,
+      "elevationDegrees": 40.7,
+      "timeOfFlightSeconds": 82.42,
+      "angleOfFallDegrees": 50.3,
+      "strikingVelocityMps": 464
+    }
+  ],
+  "sources": [
+    "NavWeaps (navweaps.com), \"14-inch (35.6 cm) Mark VII\": range table (average gun, 2,400 fps), armour penetration table, greatest range of a new gun.",
+    "J. Campbell, Naval Weapons of World War Two (1985), 14in Mark VII."
+  ],
+  "notes": "Muzzle velocity and greatest range are for a new gun (2,483 fps, 38,560 yards at 40 degrees); the published range table lines are for an average-wear gun at 2,400 fps, which ranged 36,500 yards at 40.7 degrees."
+}

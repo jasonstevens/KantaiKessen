@@ -1,0 +1,51 @@
+{
+  "name": "5\"/25 Mark 10",
+  "navy": "unitedStates",
+  "calibreMm": 127,
+  "barrelLengthCalibres": 25,
+  "shells": [
+    {
+      "kind": "highExplosive",
+      "weightKg": 24.49,
+      "burstingChargeKg": 3.32,
+      "muzzleVelocityMps": 657
+    }
+  ],
+  "roundsPerMinute": 15,
+  "maxRange": {
+    "yards": 14500,
+    "elevationDegrees": 45
+  },
+  "published": [
+    {
+      "rangeYards": 4000,
+      "elevationDegrees": 3.63,
+      "timeOfFlightSeconds": 7.28,
+      "angleOfFallDegrees": 4.82,
+      "strikingVelocityMps": 396
+    },
+    {
+      "rangeYards": 10000,
+      "elevationDegrees": 15.83,
+      "timeOfFlightSeconds": 26.07,
+      "angleOfFallDegrees": 26.42,
+      "strikingVelocityMps": 273
+    },
+    {
+      "rangeYards": 14000,
+      "elevationDegrees": 33.22,
+      "timeOfFlightSeconds": 47.12,
+      "angleOfFallDegrees": 49.53,
+      "strikingVelocityMps": 274
+    },
+    {
+      "rangeYards": 14200,
+      "elevationDegrees": 40
+    }
+  ],
+  "sources": [
+    "NavWeaps (navweaps.com), Tony DiGiulian, \"USA 5\"/25 (12.7 cm) Marks 10, 11, 13 and 17\" (WNUS_5-25_mk10.php): AA Common Mark 28 54.0 lb with 7.33 lb burster, 2,155 ft/s new gun, 15-20 rounds a minute, the range table for AA Common Mark 36 at 2,110 ft/s (14,500 yards at 45 degrees), 27,400 ft at 85 degrees.",
+    "John Campbell, Naval Weapons of World War Two (1985), United States section, which NavWeaps follows with the Bureau of Ordnance range tables."
+  ],
+  "notes": "The heavy anti-aircraft gun of the battleships, the Lexington class and the treaty cruisers in 1941, on open single mounts. The shell is AA Common Mark 28, a high-explosive shell with a time fuze. The published lines are for an average gun at 2,110 ft/s (643 m/s), a little under the new-gun velocity given for the shell. Rate of fire is the lower published figure."
+}

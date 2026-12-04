@@ -1,0 +1,127 @@
+{
+  "name": "Tone",
+  "navy": "japan",
+  "type": "heavyCruiser",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 11213,
+    "fullLoadTons": 15200
+  },
+  "dimensions": {
+    "lengthM": 201.6,
+    "beamM": 19.4,
+    "draughtM": 6.23
+  },
+  "machinery": {
+    "shaftHorsepower": 152000,
+    "shafts": 4,
+    "boilers": 8,
+    "maxSpeedKnots": 35
+  },
+  "fuel": {
+    "tons": 2690,
+    "enduranceNmi": 8000,
+    "atKnots": 18
+  },
+  "armour": {
+    "belt": 145,
+    "deck": 65,
+    "turretFace": 25,
+    "barbette": 25,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 8,
+    "engineRooms": 4,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 2.5,
+    "centrelineBulkhead": true
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "ijn-20cm-50-3rd-year-type-no-2",
+      "barrels": 2,
+      "station": 0.12,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 55,
+      "roundsPerGun": 120
+    },
+    {
+      "name": "2",
+      "gun": "ijn-20cm-50-3rd-year-type-no-2",
+      "barrels": 2,
+      "station": 0.18,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 55,
+      "roundsPerGun": 120
+    },
+    {
+      "name": "3",
+      "gun": "ijn-20cm-50-3rd-year-type-no-2",
+      "barrels": 2,
+      "station": 0.24,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 55,
+      "roundsPerGun": 120
+    },
+    {
+      "name": "4",
+      "gun": "ijn-20cm-50-3rd-year-type-no-2",
+      "barrels": 2,
+      "station": 0.3,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 55,
+      "roundsPerGun": 120
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "ijn-12-7cm-40-type-89",
+      "mounts": 4,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 6,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-13mm-76-type-93",
+      "mounts": 2,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "ijn-61cm-type-93",
+      "mounts": 4,
+      "tubes": 3,
+      "placing": "sides",
+      "reloads": 12
+    }
+  ],
+  "aircraft": {
+    "carried": 5,
+    "catapults": 2
+  },
+  "crew": 874,
+  "sources": [
+    "Wikipedia (Japanese), \"利根型重巡洋艦\", and the works it cites: 11,213 tons standard, 13,320 tons on trial, 201.6 m, beam 19.4 m, draught 6.23 m, 152,000 shp, 35 knots, 2,690 tons of oil, 8,000 miles at 18 knots, belt 145 mm, eight boilers, six twin 25 mm and two twin 13 mm mounts, four triple torpedo mounts.",
+    "Wikipedia, \"Tone-class cruiser\" and \"Japanese cruiser Tone (1937)\", and the works they cite: 15,200 long tons full load, crew 874, deck up to 65 mm.",
+    "combinedfleet.com, B. Hackett and S. Kingsepp, Tabular Records of Movement of Tone and Chikuma (the refits and the armament fitted at each). Each flew Aichi E13A1 and Nakajima E8N2 floatplanes at Pearl Harbor and Midway.",
+    "E. Lacroix and L. Wells, Japanese Cruisers of the Pacific War (1997), as cited by those articles and by NavWeaps.",
+    "NavWeaps, \"Japan 20 cm/50 (8\") 3rd Year Type No. 2\": the mounts by class, their elevation, and 120 to 126 rounds a gun."
+  ],
+  "notes": "Tone and Chikuma: all four turrets forward, the quarterdeck given to aircraft. Turret 2 fires over turret 1; turrets 3 and 4 stand on the forecastle deck facing aft. Designed for six floatplanes, they carried about five in 1941-42 (the figure given). The belt is the 145 mm by the magazines (100 mm by the machinery). The deck figure follows the English article's 65 mm maximum; the Japanese article gives 35 mm. Barbette thickness is taken as the turrets' 25 mm and the conning tower as unarmoured, neither being in the sources used. The two twin 13 mm mounts are from the Japanese article's list as completed. Twelve reloads for the twelve tubes, as in the Mogami class. Turret stations are judged from profile drawings, not measured from plans. Layout figures the schema requires that are not in the sources used are flagged here: the count of boiler rooms and engine rooms is as recalled from Lacroix and Wells's machinery descriptions and was not checked against the book; the torpedo defence depth is an estimate (the depth of bulge and void outboard of the curved torpedo bulkhead, taken as about 2.5 m), not a recorded figure."
+}

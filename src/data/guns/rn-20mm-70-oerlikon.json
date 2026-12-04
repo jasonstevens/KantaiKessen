@@ -1,0 +1,25 @@
+{
+  "name": "20 mm Oerlikon Mark II",
+  "navy": "britain",
+  "calibreMm": 20,
+  "barrelLengthCalibres": 70,
+  "shells": [
+    {
+      "kind": "highExplosive",
+      "weightKg": 0.123,
+      "burstingChargeKg": 0.011,
+      "muzzleVelocityMps": 831
+    }
+  ],
+  "roundsPerMinute": 450,
+  "maxRange": {
+    "yards": 4800,
+    "elevationDegrees": 35
+  },
+  "published": [],
+  "sources": [
+    "NavWeaps (navweaps.com), \"20 mm/70 (0.79\\\") Oerlikon Marks 1 to 4\" (British Mark I and II): 0.272 lb HE shell, 2,725 fps, 450 rounds a minute cyclic, 4,800 yards at 35 degrees.",
+    "J. Campbell, Naval Weapons of World War Two (1985)."
+  ],
+  "notes": "The rate is cyclic; 60-round drums kept practice to 250 to 320 rounds a minute. Effective range about 1,000 yards."
+}

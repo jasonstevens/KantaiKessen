@@ -1,0 +1,15 @@
+{
+  "name": "Chicago",
+  "class": "northampton",
+  "navy": "unitedStates",
+  "commissioned": "1931-03-09",
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-01-30",
+    "how": "Torpedoed by aircraft off Rennell Island"
+  },
+  "sources": [
+    "Wikipedia, \"USS Chicago (CA-29)\": commissioning and fate.",
+    "Dictionary of American Naval Fighting Ships, \"Chicago\" (CA-29), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs."
+  ]
+}

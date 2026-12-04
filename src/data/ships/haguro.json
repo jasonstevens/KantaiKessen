@@ -1,0 +1,15 @@
+{
+  "name": "Haguro",
+  "class": "myoko",
+  "navy": "japan",
+  "commissioned": "1929-04-25",
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-05-16",
+    "how": "Torpedoed by British destroyers off Penang"
+  },
+  "sources": [
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Haguro: Tabular Record of Movement\" (haguro_t.htm).",
+    "Wikipedia, \"Japanese cruiser Haguro\", and the works it cites."
+  ]
+}

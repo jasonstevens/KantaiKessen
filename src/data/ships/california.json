@@ -1,0 +1,14 @@
+{
+  "name": "California",
+  "class": "tennessee",
+  "navy": "unitedStates",
+  "commissioned": "1921-08-10",
+  "fate": {
+    "kind": "survived",
+    "date": "1947-02-14",
+    "how": "Decommissioned into reserve; sold for scrap in 1959"
+  },
+  "sources": [
+    "Wikipedia, \"USS California (BB-44)\", and the Dictionary of American Naval Fighting Ships entry it follows."
+  ]
+}

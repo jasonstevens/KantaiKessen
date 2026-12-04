@@ -1,0 +1,77 @@
+{
+  "name": "Shokaku",
+  "navy": "japan",
+  "type": "fleetCarrier",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 25675,
+    "fullLoadTons": 32105
+  },
+  "dimensions": {
+    "lengthM": 257.5,
+    "beamM": 26,
+    "draughtM": 8.87
+  },
+  "machinery": {
+    "shaftHorsepower": 160000,
+    "shafts": 4,
+    "boilers": 8,
+    "maxSpeedKnots": 34.2
+  },
+  "fuel": {
+    "tons": 5000,
+    "enduranceNmi": 9700,
+    "atKnots": 18
+  },
+  "armour": {
+    "belt": 165,
+    "deck": 132,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 8,
+    "engineRooms": 4,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 3.0,
+    "centrelineBulkhead": true
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "ijn-12-7cm-40-type-89",
+      "mounts": 8,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 12,
+      "barrels": 3,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 72,
+    "catapults": 0,
+    "flightDeck": {
+      "lengthM": 242.2,
+      "widthM": 29,
+      "lifts": 3,
+      "hangarDecks": 2
+    }
+  },
+  "crew": 1660,
+  "sources": [
+    "Wikipedia, \"Shōkaku-class aircraft carrier\", and the works it cites.",
+    "Wikipedia, \"Japanese aircraft carrier Shōkaku\", and the works it cites.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), Japan.",
+    "H. Jentschura, D. Jung and P. Mickel, Warships of the Imperial Japanese Navy 1869-1945 (1977).",
+    "combinedfleet.com, A. Tully, \"IJN Shokaku: Tabular Record of Movement\"."
+  ],
+  "notes": "Displacement in long tons (standard and full load) from Wikipedia's article on Shokaku; its class article gives 32,105 t deep load and a beam of 29 m, where the ship article and Conway's give 26 m at the waterline, used here. Belt and deck are the greatest thicknesses, over the magazines (46 mm belt and 65 mm deck over machinery). The air group is the 72 operational aircraft of 7 December 1941 (18 A6M, 27 D3A, 27 B5N), with 12 spares. No catapults were fitted, though designed for. Eight boilers a room each and four engine rooms with a centreline bulkhead. The class was the first Japanese carrier with a torpedo belt system (a bulkhead inboard of oil-filled compartments); its depth is not given in the sources used and the 3 m here is an estimate."
+}

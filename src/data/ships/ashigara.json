@@ -1,0 +1,16 @@
+{
+  "name": "Ashigara",
+  "class": "myoko",
+  "navy": "japan",
+  "commissioned": "1929-08-20",
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-06-08",
+    "how": "Torpedoed by HMS Trenchant in the Bangka Strait"
+  },
+  "sources": [
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Ashigara: Tabular Record of Movement\" (ashigara_t.htm).",
+    "Wikipedia, \"Japanese cruiser Ashigara\", and the works it cites."
+  ],
+  "notes": "The tabular record heads the entry 7 June 1945, the day she sailed from Batavia; she was torpedoed and sank on 8 June."
+}

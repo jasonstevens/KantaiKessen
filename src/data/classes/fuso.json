@@ -1,0 +1,139 @@
+{
+  "name": "Fuso",
+  "navy": "japan",
+  "type": "battleship",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 34700,
+    "fullLoadTons": 39154
+  },
+  "dimensions": {
+    "lengthM": 212.75,
+    "beamM": 33.1,
+    "draughtM": 9.69
+  },
+  "machinery": {
+    "shaftHorsepower": 75000,
+    "shafts": 4,
+    "boilers": 6,
+    "maxSpeedKnots": 24.5
+  },
+  "fuel": {
+    "tons": 5100,
+    "enduranceNmi": 11800,
+    "atKnots": 16
+  },
+  "armour": {
+    "belt": 305,
+    "deck": 114,
+    "turretFace": 279,
+    "barbette": 305,
+    "conningTower": 351
+  },
+  "layout": {
+    "boilerRooms": 6,
+    "engineRooms": 4,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 2.2,
+    "centrelineBulkhead": true
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "ijn-36cm-45-41st-year-type",
+      "barrels": 2,
+      "station": 0.16,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 43,
+      "roundsPerGun": 80
+    },
+    {
+      "name": "2",
+      "gun": "ijn-36cm-45-41st-year-type",
+      "barrels": 2,
+      "station": 0.23,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 43,
+      "roundsPerGun": 80
+    },
+    {
+      "name": "3",
+      "gun": "ijn-36cm-45-41st-year-type",
+      "barrels": 2,
+      "station": 0.42,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 43,
+      "roundsPerGun": 80
+    },
+    {
+      "name": "4",
+      "gun": "ijn-36cm-45-41st-year-type",
+      "barrels": 2,
+      "station": 0.58,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 43,
+      "roundsPerGun": 80
+    },
+    {
+      "name": "5",
+      "gun": "ijn-36cm-45-41st-year-type",
+      "barrels": 2,
+      "station": 0.74,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 43,
+      "roundsPerGun": 80
+    },
+    {
+      "name": "6",
+      "gun": "ijn-36cm-45-41st-year-type",
+      "barrels": 2,
+      "station": 0.82,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 43,
+      "roundsPerGun": 80
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "ijn-15cm-50-41st-year-type",
+      "mounts": 14,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": false
+    },
+    {
+      "gun": "ijn-12-7cm-40-type-89",
+      "mounts": 4,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 8,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 3,
+    "catapults": 1
+  },
+  "crew": 1396,
+  "sources": [
+    "Wikipedia, \"Fusō-class battleship\", and the works it cites.",
+    "Wikipedia, \"Japanese battleship Fusō\", and the works it cites.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), Japan.",
+    "H. Jentschura, D. Jung and P. Mickel, Warships of the Imperial Japanese Navy 1869-1945 (1977).",
+    "NavWeaps, \"Japan 14\"/45 (35.6 cm) 41st Year Type\"."
+  ],
+  "notes": "As rebuilt in the 1930s; figures are Fuso's (Yamashiro's beam was 30.64 m and her length 212.75 m). Displacement in long tons, the full-load figure Wikipedia's deep load after reconstruction. Deck armour is the greatest thickness after the rebuild. The crew is the figure after the first reconstruction (1935); about 1,900 were aboard by 1944. The torpedo tubes were removed in the rebuilds. Turret stations are judged from profile drawings; turrets 3 and 4 are on the same deck amidships, either side of the funnel, and neither fires over another. Torpedo defence depth is an estimate: the bulges' width, taken as half the growth in beam from 28.7 m to 33.1 m. Layout: the count of boiler rooms assumes the navy's practice of a room to each boiler in ships built or reboilered in the 1930s, and the engine rooms one to a shaft; neither was checked against plans."
+}

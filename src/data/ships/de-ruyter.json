@@ -1,0 +1,16 @@
+{
+  "name": "De Ruyter",
+  "class": "de-ruyter",
+  "navy": "netherlands",
+  "commissioned": "1936-10-03",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-02-28",
+    "how": "Torpedoed by the Japanese cruiser Haguro in the Battle of the Java Sea late on 27 February; sank about two hours later"
+  },
+  "sources": [
+    "netherlandsnavy.nl (Jan Visser), ship histories of the Dutch cruisers.",
+    "uboat.net, Allied Warships: HNLMS De Ruyter.",
+    "Wikipedia, \"HNLMS De Ruyter\", and the works it cites."
+  ]
+}

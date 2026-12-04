@@ -38,6 +38,11 @@ doc/                     design notes per area (this plan, split up), data sourc
   it at the next tick and logs it, so a war can be replayed from its seed and command log.
 - **Views.** The worker posts the player's side's view up to ten times a second; the chart interpolates between
   views to draw at 60 frames a second. The interface never sees the enemy's true state.
+- **Data.** The files of `src/data/` reach the simulation as one object, `World.data` (`src/sim/data/schema.ts`
+  has every shape): the worker builds it from the bundle (`src/data/bundle.ts`), tests and scripts read it from
+  disk and hold every file to its schema (`src/sim/data/readData.ts`). A war opens from a scenario
+  (`src/sim/war/scenario.ts`): each force at sea where it was and bound where it was bound, each other ship at
+  its base, laid up until its day, or outside the theatre until it arrives.
 - **Headless.** `src/sim/` never imports from `src/ui/`, so `scripts/headless.ts` plays whole wars AI against AI
   from Node for tuning and tests.
 - **Saves.** The simulation state and seed, written to IndexedDB with a format version. A save from an older format
@@ -49,10 +54,17 @@ doc/                     design notes per area (this plan, split up), data sourc
 - **Chart:** 60°E to 110°W (across the date line) and 60°N to 50°S: the Indian Ocean to the US west coast, the
   Aleutians to New Zealand. Drawn in Mercator or on a globe, as the player chooses (`interface.md`); the simulation
   knows only latitude and longitude.
-- **Land:** Natural Earth coastlines (public domain). 1:50m for drawing the theatre; 1:10m for battle zoom. A land
-  mask rasterised to 1/12° cells (about five nautical miles) for grounding checks, with finer masks around the
-  island groups where battles were fought in confined water (Solomons, Dutch East Indies, Philippines, Surigao).
-- **Routes:** A* over a 1/4° grid with the path straightened afterwards; cached between bases.
+- **Land:** Natural Earth coastlines (public domain). 1:50m for drawing the theatre; 1:10m for battle zoom. The
+  land mask ships route and ground by is built from the 1:10m data in two levels (`src/sim/world/landMask.ts`):
+  blocks of 1/12° (about five nautical miles) that are all sea or all land, and those with a coast in them cut
+  into cells of 1/120° (half a nautical mile). The whole chart is at the finer level wherever there is a coast,
+  so every strait a mile and a half wide or more is open, and the mask agrees with the coast drawn close in.
+- **Routes** (`src/sim/world/pathfinding.ts`): A* over squares of sea in three sizes (1/4° of open ocean, a sea
+  block, a sea cell), each joined to those touching it, with the path straightened afterwards. A sketch is found
+  first, with each water of a coast block as one step, and the cell-by-cell search keeps to the blocks along it;
+  if that corridor fails it searches everywhere. On 120 random voyages through the island belt the corridor's
+  routes were within about 1% of the exhaustive search's, in a quarter of the time. Which water is joined to the
+  open ocean is worked out once, so a destination on shut-in water is refused at once. Not yet cached between bases.
 - **Two tick rates.** Theatre tick, 60 seconds: task force movement, air missions in transit, searches, fuel,
   repairs, weather. Engagement tick, one second: runs inside an engagement bubble, which opens wherever opposing
   units come within 50 nautical miles with either side aware, an air attack is in progress or a torpedo is running.

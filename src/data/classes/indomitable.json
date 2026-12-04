@@ -1,0 +1,83 @@
+{
+  "name": "Illustrious class (Indomitable)",
+  "navy": "britain",
+  "type": "fleetCarrier",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 23000,
+    "fullLoadTons": 29730
+  },
+  "dimensions": {
+    "lengthM": 230.0,
+    "beamM": 29.2,
+    "draughtM": 8.8
+  },
+  "machinery": {
+    "shaftHorsepower": 111000,
+    "shafts": 3,
+    "boilers": 6,
+    "maxSpeedKnots": 30.5
+  },
+  "fuel": {
+    "tons": 4500,
+    "enduranceNmi": 11000,
+    "atKnots": 14
+  },
+  "armour": {
+    "belt": 114,
+    "deck": 76,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0,
+    "flightDeck": 76
+  },
+  "layout": {
+    "boilerRooms": 3,
+    "engineRooms": 3,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 3.0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "rn-4-5in-45-mark-iii",
+      "mounts": 8,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-2pdr-39-mark-viii",
+      "mounts": 6,
+      "barrels": 8,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-20mm-70-oerlikon",
+      "mounts": 8,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 45,
+    "catapults": 1,
+    "flightDeck": {
+      "lengthM": 227,
+      "widthM": 29.0,
+      "lifts": 2,
+      "hangarDecks": 2
+    }
+  },
+  "crew": 1392,
+  "sources": [
+    "Conway's All the World's Fighting Ships 1922-1946 (1980)",
+    "N. Friedman, British Carrier Aviation (1988).",
+    "Wikipedia, \"HMS Indomitable (92)\", and the works it cites."
+  ],
+  "notes": "Built to a changed design with a second half-length hangar below the first and the hangar side armour thinned to 1.5 in, so she carried 45 aircraft or more against 36 in her half-sisters: a class of her own here. Stations along the hull are judged from profile drawings. The depth of torpedo protection and the count of machinery rooms are as near as the published plans and descriptions allow and should be read as approximate."
+}

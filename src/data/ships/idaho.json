@@ -1,0 +1,14 @@
+{
+  "name": "Idaho",
+  "class": "new-mexico",
+  "navy": "unitedStates",
+  "commissioned": "1919-03-24",
+  "fate": {
+    "kind": "survived",
+    "date": "1946-07-03",
+    "how": "Decommissioned; sold for scrap in 1947"
+  },
+  "sources": [
+    "Wikipedia, \"USS Idaho (BB-42)\", and the Dictionary of American Naval Fighting Ships entry it follows."
+  ]
+}

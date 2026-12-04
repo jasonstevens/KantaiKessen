@@ -1,0 +1,15 @@
+{
+  "name": "Indianapolis",
+  "class": "portland",
+  "navy": "unitedStates",
+  "commissioned": "1932-11-15",
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-07-30",
+    "how": "Torpedoed by I-58 in the Philippine Sea"
+  },
+  "sources": [
+    "Wikipedia, \"USS Indianapolis (CA-35)\": commissioning and fate.",
+    "Dictionary of American Naval Fighting Ships, \"Indianapolis\" (CA-35), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs."
+  ]
+}

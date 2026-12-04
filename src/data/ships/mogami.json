@@ -1,0 +1,15 @@
+{
+  "name": "Mogami",
+  "class": "mogami",
+  "navy": "japan",
+  "commissioned": "1935-07-28",
+  "fate": {
+    "kind": "scuttled",
+    "date": "1944-10-25",
+    "how": "Crippled by gunfire, collision and aircraft at Surigao Strait; scuttled by the destroyer Akebono"
+  },
+  "sources": [
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Mogami: Tabular Record of Movement\" (mogami_t.htm).",
+    "Wikipedia, \"Japanese cruiser Mogami (1934)\", and the works it cites."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Nashville",
+  "class": "brooklyn",
+  "navy": "unitedStates",
+  "commissioned": "1938-06-06",
+  "fate": {
+    "kind": "survived",
+    "date": "1946-06-24",
+    "how": "Decommissioned; sold to Chile 1951"
+  },
+  "sources": [
+    "Wikipedia, \"USS Nashville (CL-43)\": commissioning and fate.",
+    "Dictionary of American Naval Fighting Ships, \"Nashville\" (CL-43), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs."
+  ]
+}

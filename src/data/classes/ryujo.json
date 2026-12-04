@@ -1,0 +1,83 @@
+{
+  "name": "Ryujo",
+  "navy": "japan",
+  "type": "lightCarrier",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 10600,
+    "fullLoadTons": 13450
+  },
+  "dimensions": {
+    "lengthM": 179.9,
+    "beamM": 20.78,
+    "draughtM": 7.08
+  },
+  "machinery": {
+    "shaftHorsepower": 65000,
+    "shafts": 2,
+    "boilers": 6,
+    "maxSpeedKnots": 29
+  },
+  "fuel": {
+    "tons": 2490,
+    "enduranceNmi": 10000,
+    "atKnots": 14
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 6,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": true
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "ijn-12-7cm-40-type-89",
+      "mounts": 4,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 2,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-13mm-76-type-93",
+      "mounts": 12,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 26,
+    "catapults": 0,
+    "flightDeck": {
+      "lengthM": 156.5,
+      "widthM": 23,
+      "lifts": 2,
+      "hangarDecks": 2
+    }
+  },
+  "crew": 934,
+  "sources": [
+    "Wikipedia, \"Japanese aircraft carrier Ryūjō\", and the works it cites.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), Japan.",
+    "H. Jentschura, D. Jung and P. Mickel, Warships of the Imperial Japanese Navy 1869-1945 (1977).",
+    "combinedfleet.com, A. Tully and G. Casse, \"IJN Ryujo: Tabular Record of Movement\" (air group, 5 December 1941)."
+  ],
+  "notes": "As rebuilt in 1934-36 after the Tomozuru and Fourth Fleet incidents. Standard displacement in metric tons from Wikipedia (normal 12,732 t); the full-load figure is Conway's. Six boilers, as Wikipedia's text and Jentschura give (its box says twelve). The twenty-four 13.2 mm machine guns are given as twelve twin mounts, as Wikipedia's box has them; its text says twin and quadruple mounts, and they were replaced by six triple 25 mm mounts in April-May 1942. The air group is the 26 operational aircraft of 5 December 1941 (12 A5M and 14 B5N, with 8 spares); in June 1942 she carried 12 A6M and 18 B5N, and the hangars held 48. Unarmoured in any way that mattered; bulges were added in the rebuild for stability, not protection, so torpedo defence depth is given as 0. Layout figures are estimates: six boilers taken as a room each, two engine rooms side by side with a centreline bulkhead as in the destroyer-type plant."
+}

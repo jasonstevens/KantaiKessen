@@ -1,0 +1,130 @@
+{
+  "name": "Renown class (Repulse, as refitted 1933-36)",
+  "navy": "britain",
+  "type": "battlecruiser",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 32000,
+    "fullLoadTons": 38300
+  },
+  "dimensions": {
+    "lengthM": 242.0,
+    "beamM": 27.4,
+    "draughtM": 9.7
+  },
+  "machinery": {
+    "shaftHorsepower": 112000,
+    "shafts": 4,
+    "boilers": 42,
+    "maxSpeedKnots": 29
+  },
+  "fuel": {
+    "tons": 4250,
+    "enduranceNmi": 4000,
+    "atKnots": 18
+  },
+  "armour": {
+    "belt": 229,
+    "deck": 102,
+    "turretFace": 229,
+    "barbette": 178,
+    "conningTower": 254
+  },
+  "layout": {
+    "boilerRooms": 6,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 4.3,
+    "centrelineBulkhead": true
+  },
+  "main": [
+    {
+      "name": "A",
+      "gun": "rn-15in-42-mark-i",
+      "barrels": 2,
+      "station": 0.22,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 20,
+      "roundsPerGun": 120
+    },
+    {
+      "name": "B",
+      "gun": "rn-15in-42-mark-i",
+      "barrels": 2,
+      "station": 0.29,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 20,
+      "roundsPerGun": 120
+    },
+    {
+      "name": "Y",
+      "gun": "rn-15in-42-mark-i",
+      "barrels": 2,
+      "station": 0.76,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 20,
+      "roundsPerGun": 120
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "rn-4in-45-mark-ix",
+      "mounts": 3,
+      "barrels": 3,
+      "placing": "centreline",
+      "antiAircraft": false
+    },
+    {
+      "gun": "rn-4in-45-mark-v",
+      "mounts": 6,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-2pdr-39-mark-viii",
+      "mounts": 3,
+      "barrels": 8,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-20mm-70-oerlikon",
+      "mounts": 8,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-0-5in-62-mark-iii",
+      "mounts": 4,
+      "barrels": 4,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "rn-21in-mark-iv",
+      "mounts": 4,
+      "tubes": 2,
+      "placing": "sides",
+      "reloads": 0
+    }
+  ],
+  "aircraft": {
+    "carried": 4,
+    "catapults": 1
+  },
+  "crew": 1309,
+  "sources": [
+    "Conway's All the World's Fighting Ships 1922-1946 (1980)",
+    "A. Raven and J. Roberts, British Battleships of World War Two (1976), Renown class.",
+    "Wikipedia, \"HMS Repulse (1916)\", and the works it cites.",
+    "M. Middlebrook and P. Mahoney, Battleship (1977): the anti-aircraft guns of Repulse in December 1941."
+  ],
+  "notes": "Repulse was never rebuilt as her sister Renown was (new machinery, dual-purpose guns), so she is a class of her own here; Renown, when she reaches the chart, needs her own file. Standard displacement after the 1933-36 refit is not published consistently (Wikipedia gives 34,600 tons load; deep about 38,300) and 32,000 is an approximation. Speed as built was 31.7 knots; about 29 is the figure usually given for 1941. Endurance is the as-built figure. The deck figure is the greatest thickness over the magazines after the refit, on which sources differ (3.5 to 5.75 in); 4 in is taken. The 15-inch mountings kept their 20-degree elevation. Torpedoes: eight above-water tubes in fixed pairs; no reloads are on record. Stations along the hull are judged from profile drawings. The depth of torpedo protection and the count of machinery rooms are as near as the published plans and descriptions allow and should be read as approximate."
+}

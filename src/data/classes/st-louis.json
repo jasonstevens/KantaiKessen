@@ -1,0 +1,138 @@
+{
+  "name": "St. Louis",
+  "navy": "unitedStates",
+  "type": "lightCruiser",
+  "asOf": "1941-12-07",
+  "displacement": {
+    "standardTons": 10000,
+    "fullLoadTons": 13327
+  },
+  "dimensions": {
+    "lengthM": 185.4,
+    "beamM": 18.8,
+    "draughtM": 7.37
+  },
+  "machinery": {
+    "shaftHorsepower": 100000,
+    "shafts": 4,
+    "boilers": 8,
+    "maxSpeedKnots": 32.5
+  },
+  "fuel": {
+    "tons": 1982,
+    "enduranceNmi": 10000,
+    "atKnots": 15
+  },
+  "armour": {
+    "belt": 127,
+    "deck": 51,
+    "turretFace": 165,
+    "barbette": 152,
+    "conningTower": 127
+  },
+  "layout": {
+    "boilerRooms": 2,
+    "engineRooms": 2,
+    "unitMachinery": true,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "usn-6in-47-mark-16",
+      "barrels": 3,
+      "station": 0.13,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 40,
+      "roundsPerGun": 200
+    },
+    {
+      "name": "2",
+      "gun": "usn-6in-47-mark-16",
+      "barrels": 3,
+      "station": 0.19,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 40,
+      "roundsPerGun": 200
+    },
+    {
+      "name": "3",
+      "gun": "usn-6in-47-mark-16",
+      "barrels": 3,
+      "station": 0.25,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 40,
+      "roundsPerGun": 200
+    },
+    {
+      "name": "4",
+      "gun": "usn-6in-47-mark-16",
+      "barrels": 3,
+      "station": 0.79,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 40,
+      "roundsPerGun": 200
+    },
+    {
+      "name": "5",
+      "gun": "usn-6in-47-mark-16",
+      "barrels": 3,
+      "station": 0.86,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 40,
+      "roundsPerGun": 200
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "usn-5in-38-mark-12",
+      "mounts": 4,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-3in-50-mark-10",
+      "mounts": 2,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-1-1in-75-mark-1",
+      "mounts": 2,
+      "barrels": 4,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-0-50in-browning-m2",
+      "mounts": 8,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 4,
+    "catapults": 2
+  },
+  "crew": 888,
+  "sources": [
+    "Navypedia (navypedia.org), \"BROOKLYN light cruisers (1937-1939)\" (read from the Internet Archive copy), after Conway's All the World's Fighting Ships 1922-1946: Brooklyn to Honolulu 9,475-9,800 tons standard and 12,243-12,700 full load, St. Louis and Helena 10,560 and 13,327; 185.4 m overall, 18.8 m beam, 6.54-6.94 m at full load (6.96-7.37 m in the last two); four shafts, eight Babcock & Wilcox boilers, 100,000 shp, 32.5 knots; oil 1,321 tons normal and 1,982 at most; 10,000 nmi at 15 knots; belt 127-83 mm, deck 51 mm, barbettes 152 mm, turret faces 165 mm, conning tower 127 mm; machinery in line in the first seven and en echelon in St. Louis and Helena, with compact high-pressure boilers; complement 868; in mid 1941 two 3 in/50 and two quadruple 1.1 in mounts each, with two more quadruple mounts replacing the 3 in in Helena late in 1941, Honolulu and Phoenix in December 1941, and St. Louis, Nashville and Boise in 1942.",
+    "Wikipedia, \"Brooklyn-class cruiser\": 9,767 tons standard and 12,207 full load; five triple 6 in/47 turrets; eight 5 in/25 (four twin 5 in/38 in St. Louis and Helena); eight 0.50 in machine guns; four floatplanes and two catapults; St. Louis and Helena on the unit system, alternating boiler and engine rooms.",
+    "Wikipedia, \"USS St. Louis (CL-49)\" and \"USS Helena (CL-50)\": 10,000 tons standard and 13,327 full load, 888 officers and men; Helena had her four quadruple 1.1 in mounts by November 1941 and fired them on 7 December.",
+    "NavWeaps (navweaps.com), \"USA 6\"/47 (15.2 cm) Mark 16\" (WNUS_6-47_mk16.php): triple turrets elevating to 40 degrees as designed, later 60; 200 rounds a gun; turret faces 6.5 in.",
+    "NavWeaps, \"USA 5\"/38 (12.7 cm) Mark 12\" (WNUS_5-38_mk12.php): twin mounts elevating to 85 degrees, 500 rounds a gun in the St. Louis class.",
+    "Norman Friedman, U.S. Cruisers: An Illustrated Design History (1984), as cited by the Wikipedia articles used.",
+    "Conway's All the World's Fighting Ships 1922-1946 (1980), United States section, by way of Navypedia."
+  ],
+  "notes": "St. Louis and Helena in December 1941: the Brooklyn design with high-pressure boilers on the unit system and four twin 5 in/38 mounts in place of eight single 5 in/25. Standard displacement is Wikipedia's 10,000 tons; Navypedia gives 10,560. Draught is the deepest full-load figure, fuel the greatest oil stowage. The light anti-aircraft guns are St. Louis's by Navypedia (two 3 in/50 and two quadruple 1.1 in mounts until January 1942); Helena had four quadruple 1.1 in mounts and no 3 in. Turret elevation is the 40 degrees of the design; NavWeaps says it was later raised to 60 without a date. Torpedo defence: no anti-torpedo bulkhead system or bulge, so 0. ESTIMATED layout: two boiler rooms alternating with two engine rooms is the unit arrangement as described, without a plan to give the number of boiler rooms; no centreline bulkhead is recorded in the sources read. Turret stations are judged from profile drawings, not measured from plans."
+}

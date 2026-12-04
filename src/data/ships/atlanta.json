@@ -1,0 +1,15 @@
+{
+  "name": "Atlanta",
+  "class": "atlanta",
+  "navy": "unitedStates",
+  "commissioned": "1941-12-24",
+  "fate": {
+    "kind": "scuttled",
+    "date": "1942-11-13",
+    "how": "Scuttled off Lunga Point after torpedo and gunfire damage in the Naval Battle of Guadalcanal"
+  },
+  "sources": [
+    "Wikipedia, \"USS Atlanta (CL-51)\": commissioning and fate.",
+    "Dictionary of American Naval Fighting Ships, \"Atlanta\" (CL-51), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs."
+  ]
+}

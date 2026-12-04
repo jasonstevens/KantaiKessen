@@ -1,0 +1,84 @@
+{
+  "name": "Akagi",
+  "navy": "japan",
+  "type": "fleetCarrier",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 36500,
+    "fullLoadTons": 41300
+  },
+  "dimensions": {
+    "lengthM": 260.67,
+    "beamM": 31.32,
+    "draughtM": 8.71
+  },
+  "machinery": {
+    "shaftHorsepower": 133000,
+    "shafts": 4,
+    "boilers": 19,
+    "maxSpeedKnots": 31.5
+  },
+  "fuel": {
+    "tons": 7500,
+    "enduranceNmi": 10000,
+    "atKnots": 16
+  },
+  "armour": {
+    "belt": 152,
+    "deck": 79,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 8,
+    "engineRooms": 4,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 2.0,
+    "centrelineBulkhead": true
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "ijn-20cm-50-3rd-year-type-no-1",
+      "mounts": 6,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": false
+    },
+    {
+      "gun": "ijn-12cm-45-10th-year-type",
+      "mounts": 6,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 14,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 66,
+    "catapults": 0,
+    "flightDeck": {
+      "lengthM": 249.17,
+      "widthM": 30.48,
+      "lifts": 3,
+      "hangarDecks": 3
+    }
+  },
+  "crew": 1630,
+  "sources": [
+    "Wikipedia, \"Japanese aircraft carrier Akagi\", and the works it cites.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), Japan.",
+    "H. Jentschura, D. Jung and P. Mickel, Warships of the Imperial Japanese Navy 1869-1945 (1977).",
+    "NavWeaps, \"Japan 20 cm/50 (7.9\") 3rd Year Type No. 1\" (six guns in casemates after modernisation).",
+    "combinedfleet.com, \"IJN Akagi: Tabular Record of Movement\" (air group for the Hawaii operation)."
+  ],
+  "notes": "As modernised in 1935-38. Displacement in long tons (standard and deep load). The six 20 cm guns were in casemates aft, three a side, elevating to 25 degrees. The air group is the 66 operational aircraft of 7 December 1941 (21 A6M, 18 D3A, 27 B5N); stowage was 91 with reserves. Three hangar decks: two main hangars and a small lower one aft for stored aircraft, all reached by the after lift. The crew is Wikipedia's box figure; its text gives about 2,000 after the reconstruction. Layout figures are estimates: the nineteen boilers' rooms are not on record in the sources used and are taken as eight, four engine rooms one to a shaft with a centreline bulkhead as in the battlecruiser design, and the torpedo defence depth (the hull's bulge) is a round 2 m."
+}

@@ -1,0 +1,25 @@
+{
+  "name": "12 cm/45 10th Year Type",
+  "navy": "japan",
+  "calibreMm": 120,
+  "barrelLengthCalibres": 45,
+  "shells": [
+    {
+      "kind": "highExplosive",
+      "weightKg": 20.3,
+      "burstingChargeKg": 1.7,
+      "muzzleVelocityMps": 825
+    }
+  ],
+  "roundsPerMinute": 6,
+  "maxRange": {
+    "yards": 17500,
+    "elevationDegrees": 45
+  },
+  "published": [],
+  "sources": [
+    "NavWeaps (navweaps.com), Tony DiGiulian, \"Japan 12 cm/45 (4.7\") 10th Year Type\" (WNJAP_47-45_10ns.php): Common Type 0 HE 20.3 kg with 1.7 kg burster at 825-830 m/s, 10 to 11 rounds a minute at most and 6 to 8 effective, 16,000 m at 45 degrees, ceiling 10,000 m at 75 degrees.",
+    "John Campbell, Naval Weapons of World War Two (1985), as cited by NavWeaps."
+  ],
+  "notes": "The anti-aircraft gun of the 1920s, still carried in 1941 by Akagi in twin mounts and by the converted liner Kasuga Maru (Taiyo) in singles. Rate of fire is the lower effective figure. No range table is published. Anti-aircraft ceiling 10,000 m at 75 degrees."
+}

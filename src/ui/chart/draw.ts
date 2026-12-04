@@ -1,5 +1,6 @@
 import { type GeoPermissibleObjects, type GeoProjection, geoArea, geoDistance, geoPath } from 'd3-geo'
-import type { TaskForce } from '../../sim/unit/taskForce.ts'
+import type { Side, TaskForce } from '../../sim/unit/taskForce.ts'
+import type { BaseView } from '../../sim/view.ts'
 import { CHART_EAST, CHART_NORTH, CHART_SOUTH, CHART_WEST, chartLon, fromChartLon } from '../../sim/world/extent.ts'
 import { type Position, destination } from '../../sim/world/geometry.ts'
 import type { Land, LandPiece } from './land.ts'
@@ -9,7 +10,11 @@ export interface ChartScene {
   view: ChartView
   land: Land
   taskForces: readonly TaskForce[]
+  bases: readonly BaseView[]
+  /** The side looking at the chart. */
+  side: Side
   selectedId: number | undefined
+  selectedBaseId: string | undefined
 }
 
 const COLOURS = {
@@ -23,6 +28,8 @@ const COLOURS = {
   parallel: 'rgba(255, 244, 200, 0.75)',
   own: '#ffffff',
   ownFill: '#1f5a80',
+  enemy: '#ff8f7a',
+  baseEmpty: 'rgba(12, 36, 54, 0.6)',
   route: 'rgba(255, 255, 255, 0.9)',
   selected: '#ffdc5e',
   label: '#ffffff',
@@ -255,6 +262,55 @@ function drawRoute(context: CanvasRenderingContext2D, { view }: ChartScene, task
   }
 }
 
+/** A name to write beside a marker. The lower its rank, the sooner it is written: the selection, then task forces, then bases. */
+interface Name {
+  text: string
+  x: number
+  y: number
+  font: string
+  rank: number
+}
+
+/** The names waiting to be written on the chart being drawn. */
+let names: Name[] = []
+
+/** Writes the waiting names in rank order, leaving out any that would lie over one already written. */
+function drawNames(context: CanvasRenderingContext2D): void {
+  const written: { left: number; right: number; top: number; bottom: number }[] = []
+  for (const name of names.toSorted((a, b) => a.rank - b.rank)) {
+    context.font = name.font
+    const box = { left: name.x - 2, right: name.x + context.measureText(name.text).width + 2, top: name.y - 12, bottom: name.y + 4 }
+    if (name.rank > 0 && written.some(other => box.left < other.right && box.right > other.left && box.top < other.bottom && box.bottom > other.top)) continue
+    written.push(box)
+    drawText(context, name.text, name.x, name.y, COLOURS.label)
+  }
+  names = []
+}
+
+/** Bases are named from this many pixels to a degree; further out only those with ships in them are. */
+const BASE_NAMES_SCALE = 14
+
+/** A base: a square in its holder's colour, filled where the viewing side has ships in it, and its name. */
+function drawBase(context: CanvasRenderingContext2D, { view, side, selectedBaseId }: ChartScene, base: BaseView): void {
+  const at = project(view, base.position)
+  if (!at) return
+  const { x, y } = at
+  const half = 4
+  const colour = base.side === side ? COLOURS.own : COLOURS.enemy
+  context.lineWidth = 1.5
+  context.strokeStyle = base.id === selectedBaseId ? COLOURS.selected : colour
+  context.fillStyle = base.ships.length > 0 ? colour : COLOURS.baseEmpty
+  context.fillRect(x - half, y - half, half * 2, half * 2)
+  context.strokeRect(x - half, y - half, half * 2, half * 2)
+  if (base.id === selectedBaseId) {
+    context.lineWidth = 1
+    context.strokeRect(x - half - 4, y - half - 4, half * 2 + 8, half * 2 + 8)
+  }
+  if (view.camera.scale >= BASE_NAMES_SCALE || base.ships.length > 0 || base.id === selectedBaseId) {
+    names.push({ text: base.name, x: x + half + 5, y: y + 4, font: '11px system-ui, sans-serif', rank: base.id === selectedBaseId ? 0 : 2 })
+  }
+}
+
 /** A task force: a diamond with a line ahead of it on its heading, and its name. */
 function drawTaskForce(context: CanvasRenderingContext2D, { view, selectedId }: ChartScene, taskForce: TaskForce): void {
   const at = project(view, taskForce.position)
@@ -292,8 +348,7 @@ function drawTaskForce(context: CanvasRenderingContext2D, { view, selectedId }: 
     context.lineWidth = 1
     context.stroke()
   }
-  context.font = '600 12px system-ui, sans-serif'
-  drawText(context, taskForce.name, x + radius + 8, y + 4, COLOURS.label)
+  names.push({ text: taskForce.name, x: x + radius + 8, y: y + 4, font: '600 12px system-ui, sans-serif', rank: selected ? 0 : 1 })
 }
 
 /** Draws the whole chart. */
@@ -325,5 +380,7 @@ export function drawChart(context: CanvasRenderingContext2D, scene: ChartScene, 
   drawNamedParallels(context, scene, path)
   const selected = scene.taskForces.find(taskForce => taskForce.id === scene.selectedId)
   if (selected) drawRoute(context, scene, selected, path)
+  for (const base of scene.bases) drawBase(context, scene, base)
   for (const taskForce of scene.taskForces) drawTaskForce(context, scene, taskForce)
+  drawNames(context)
 }

@@ -1,0 +1,143 @@
+{
+  "name": "Kuma",
+  "navy": "japan",
+  "type": "lightCruiser",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 5100,
+    "fullLoadTons": 7094
+  },
+  "dimensions": {
+    "lengthM": 162.15,
+    "beamM": 14.17,
+    "draughtM": 4.8
+  },
+  "machinery": {
+    "shaftHorsepower": 90000,
+    "shafts": 4,
+    "boilers": 12,
+    "maxSpeedKnots": 36
+  },
+  "fuel": {
+    "tons": 1260,
+    "enduranceNmi": 5300,
+    "atKnots": 14
+  },
+  "armour": {
+    "belt": 64,
+    "deck": 29,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 4,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "ijn-14cm-50-3rd-year-type",
+      "barrels": 1,
+      "station": 0.1,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 25
+    },
+    {
+      "name": "2",
+      "gun": "ijn-14cm-50-3rd-year-type",
+      "barrels": 1,
+      "station": 0.16,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 25
+    },
+    {
+      "name": "3",
+      "gun": "ijn-14cm-50-3rd-year-type",
+      "barrels": 1,
+      "station": 0.24,
+      "side": "starboard",
+      "superfiring": false,
+      "maxElevationDegrees": 25
+    },
+    {
+      "name": "4",
+      "gun": "ijn-14cm-50-3rd-year-type",
+      "barrels": 1,
+      "station": 0.24,
+      "side": "port",
+      "superfiring": false,
+      "maxElevationDegrees": 25
+    },
+    {
+      "name": "5",
+      "gun": "ijn-14cm-50-3rd-year-type",
+      "barrels": 1,
+      "station": 0.68,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 25
+    },
+    {
+      "name": "6",
+      "gun": "ijn-14cm-50-3rd-year-type",
+      "barrels": 1,
+      "station": 0.8,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 25
+    },
+    {
+      "name": "7",
+      "gun": "ijn-14cm-50-3rd-year-type",
+      "barrels": 1,
+      "station": 0.9,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 25
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 2,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-13mm-76-type-93",
+      "mounts": 2,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "ijn-53cm-6th-year-type",
+      "mounts": 4,
+      "tubes": 2,
+      "placing": "sides",
+      "reloads": 8
+    }
+  ],
+  "aircraft": {
+    "carried": 1,
+    "catapults": 1
+  },
+  "crew": 450,
+  "sources": [
+    "Wikipedia (Japanese), \"球磨型軽巡洋艦\", and the works it cites: 5,100 tons standard, 532 ft (162.15 m), beam 46 ft 6 in (14.17 m), draught 15 ft 9 in (4.80 m), 90,000 shp on four shafts, 36 knots, 1,260 tons of oil and 370 of coal, 5,300 miles at 14 knots, belt 63.5 mm, deck up to 28.6 mm, twelve boilers in four boiler rooms, fore and aft engine rooms, four twin 53 cm mounts with 16 6th Year Type torpedoes, crew 450.",
+    "Wikipedia, \"Kuma-class cruiser\", and the works it cites: by 1941 the 8 cm guns had given way to twin 25 mm mounts and the 6.5 mm machine guns to 13.2 mm; a catapult between guns 5 and 6 on Kuma and Tama.",
+    "M. J. Whitley, Cruisers of World War Two: An International Encyclopedia (1995). Full load 7,094 tons.",
+    "NavWeaps, \"Japan 14 cm/50 (5.5\") 3rd Year Type\": the mounts by class and their elevation.",
+    "E. Lacroix and L. Wells, Japanese Cruisers of the Pacific War (1997), as cited by those articles and by NavWeaps."
+  ],
+  "notes": "Kuma, Tama and Kiso; their sisters Kitakami and Oi, converted to torpedo cruisers in 1941, are the class \"kitakami\". The full-load figure is Whitley's as recalled and was not checked against the book (Wikipedia's 5,832 tons is nearer the normal displacement). Fuel is the oil alone; 350 to 370 tons of coal were also carried for two mixed-firing boilers. Light anti-aircraft guns are two twin 25 mm and two single 13.2 mm, following the English article's statement for 1941; ship-by-ship fits are not in the sources used. Kuma and Tama carried a floatplane and catapult; Kiso had neither. Seven single shielded mounts: 1 and 2 on the forecastle, 3 and 4 abreast the bridge (3 taken as starboard and 4 as port, by the navy's rule of odd numbers to starboard), 5 abaft the funnels, 6 on the after shelter deck firing over 7 on the quarterdeck. Turret stations are judged from profile drawings, not measured from plans. The guns have open-backed shields, so turret face and barbette are 0; the conning tower figure is 0 because none is in the sources used. Engine rooms are the fore and aft rooms the Japanese article describes; no centreline bulkhead is recorded. The torpedo defence depth is 0: the class had no bulge or torpedo bulkhead."
+}

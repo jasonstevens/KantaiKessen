@@ -1,0 +1,217 @@
+{
+  "forces": [
+    {
+      "name": "Task Force 16",
+      "side": "allies",
+      "position": {
+        "lat": 30.9,
+        "lon": -179.6
+      },
+      "speedKnots": 15,
+      "boundFor": "pearl-harbor",
+      "ships": [
+        "enterprise",
+        "hornet",
+        "atlanta",
+        "minneapolis",
+        "new-orleans",
+        "northampton",
+        "pensacola",
+        "vincennes"
+      ],
+      "fix": "estimated",
+      "notes": "Rear Admiral Spruance, retiring east after Midway. No fix for 7 June was found. Enterprise's action report ends on the evening of 6 June (west longitude date), after the day's strikes on Mikuma and Mogami, which were then near 29-30 N, 173-175 E; CinCPac's report has the force following them west at 15 knots from the evening of the 5th. Spruance broke off about sunset on the 6th, some 400 miles west of Midway, and steered east to meet his oilers on the 8th. The force is placed 17 hours on at an assumed 15 knots from an assumed turning point of 30-30 N, 175-30 E. It met Saratoga on 11 June for replacement aircraft and reached Pearl Harbor on 13 June. Rear Admiral Spruance's Enterprise and Hornet force, retiring east after Midway. After the strikes that sank Mikuma on 6 June (west longitude date) the force \"changes course to eastward to refuel and breaks contact\" (Cressman). No fix for the 7th was found: placed 17 hours on at an assumed 15 knots from an assumed turning point of about 30-30 N, 175-30 E. It reached Pearl Harbor on 13 June. UNSURE: Pensacola and Vincennes were sent to Yorktown's side on 4 June and screened her that afternoon; they are placed back with Task Force 16, but the record read does not say when they rejoined."
+    },
+    {
+      "name": "Task Force 1",
+      "side": "allies",
+      "position": {
+        "lat": 37.8,
+        "lon": -138.8
+      },
+      "speedKnots": 14,
+      "boundFor": {
+        "lat": 33.5,
+        "lon": -152
+      },
+      "ships": [
+        "colorado",
+        "idaho",
+        "long-island",
+        "maryland",
+        "mississippi",
+        "new-mexico",
+        "pennsylvania",
+        "tennessee"
+      ],
+      "fix": "estimated",
+      "notes": "Vice Admiral Pye's battleships with the escort carrier Long Island and a destroyer screen, out from San Francisco to cover the west coast in case the carriers lost at Midway. Long Island reached San Francisco on 5 June and the force sailed at once (Wikipedia on Long Island and Tennessee); Colorado and Maryland had gone out on 31 May after a false report of a carrier and were to be rejoined (Bennighof). The force made for a point about halfway to Midway, turned back on 14 June and was home by the 20th, Long Island leaving on the 17th. No position was found. Placed 770 miles out on the great circle from the Golden Gate towards Midway: 55 hours from an assumed sailing at 1000 Pacific War Time on 5 June at an assumed 14 knots. The bound-for point is 1,400 miles out on the same track, about halfway. UNSURE: all seven battleships are put in the one force, as the Long Island article counts them; Bennighof's account makes it six, and whether New Mexico (in dockyard hands at Puget Sound in May) and the two sent out on 31 May were in company at this instant is not on record in the sources read."
+    },
+    {
+      "name": "Task Force 17",
+      "side": "allies",
+      "position": {
+        "lat": 30,
+        "lon": -172
+      },
+      "speedKnots": 12,
+      "ships": [
+        "astoria"
+      ],
+      "fix": "estimated",
+      "notes": "Rear Admiral Fletcher's flagship since Yorktown was abandoned. Yorktown sank at dawn on 7 June in 30-36 N, 176-34 W; Astoria \"remained as flagship for TF 17, as it operated north of Midway, until shortly after midday on 8 June\", when Saratoga arrived and Fletcher shifted his flag (Dictionary of American Naval Fighting Ships). No fix was found: placed some 240 miles east of where Yorktown sank, on the way to meet Saratoga coming up from Pearl Harbor. The speed is assumed."
+    },
+    {
+      "name": "Portland (detached from Task Force 17)",
+      "side": "allies",
+      "position": {
+        "lat": 26,
+        "lon": -166
+      },
+      "speedKnots": 15,
+      "ships": [
+        "portland"
+      ],
+      "fix": "estimated",
+      "notes": "Portland took off 2,046 of Yorktown's men on 4 June and steamed towards Pearl Harbor to meet the submarine tender Fulton, to which she passed them on 7 June (Cressman; her Wikipedia article says the 6th); she then searched for downed airmen and joined Saratoga's group next day. No position for the transfer was found: placed about 500 miles north-west of Oahu on the track from the battle to Pearl Harbor. The speed is assumed."
+    },
+    {
+      "name": "Task Force 8 main body",
+      "side": "allies",
+      "position": {
+        "lat": 51.5,
+        "lon": -148.5
+      },
+      "speedKnots": 12,
+      "ships": [
+        "honolulu",
+        "indianapolis",
+        "louisville",
+        "nashville",
+        "st-louis"
+      ],
+      "fix": "estimated",
+      "notes": "Rear Admiral Theobald's cruisers, two heavy and three light with four destroyers, which cruised \"about 400 miles southeast of Kodiak Island\" (Office of Naval Intelligence combat narrative; about 400 miles south by other accounts) through the Japanese attacks on Dutch Harbor of 3-4 June and returned to Kodiak about 11 June. Placed 400 miles south-south-east of Kodiak. Theobald took Nashville into Kodiak to confer and started back on the afternoon of the 5th, leaving Captain Hanson of Indianapolis in command; she is taken to have rejoined. Louisville had sailed from San Francisco on 31 May to join. The speed is assumed."
+    },
+    {
+      "name": "Convoy PW 2076",
+      "side": "allies",
+      "position": {
+        "lat": -5,
+        "lon": -167
+      },
+      "speedKnots": 12,
+      "boundFor": "suva",
+      "ships": [
+        "san-francisco"
+      ],
+      "fix": "estimated",
+      "notes": "San Francisco escorting transports with the 37th Division from San Francisco to Suva, and others on to Auckland, whence she returned to Pearl Harbor on 29 June. UNSURE: the record read says only that she \"headed west at the end of May\". Placed about three-quarters of the way along the direct track from San Francisco to Suva, on the assumption of sailing on 26 May and reaching Fiji about 10-11 June at 12 knots, the dates remembered from the Army's account of the division's move and not re-read."
+    }
+  ],
+  "ports": [
+    {
+      "base": "brisbane",
+      "ships": [
+        "chicago",
+        "salt-lake-city"
+      ],
+      "notes": "With Task Force 44 (Rear Admiral Crace), which exercised off Brisbane on 3-5 June and returned to Brisbane and Moreton Bay on the 5th; it next sailed on 23 June for a sweep of the Coral Sea (uboat.net, from the Australian war diaries). Chicago had left Sydney on 1 June after the midget submarine attack."
+    },
+    {
+      "base": "fremantle",
+      "ships": [
+        "phoenix"
+      ],
+      "notes": "Last known port. She took convoy SU 4D out of Fremantle on 17 May and turned back for Fremantle on the 20th; her next recorded movement is from Fremantle with a troop convoy in July."
+    },
+    {
+      "base": "pearl-harbor",
+      "ships": [
+        "saratoga",
+        "detroit",
+        "san-diego"
+      ],
+      "notes": "Arrived from San Diego on 6 June and sailed again on 7 June, Hawaiian date, as Task Force 11 (Rear Admiral Fitch) with replacement aircraft for Enterprise and Hornet, meeting them on 11 June. The hour she sailed was not found, and the instant is about 1430 on the 7th in Hawaii, so she is left at her last known port. San Diego came out with Saratoga from San Diego, reaching Pearl Harbor on 6 June, and sailed with her again on 7 June, Hawaiian date, as Task Force 11; the hour is not on record and the instant is about 1330 that day, so she is left at her last known port. Detroit was escorting convoys between Pearl Harbor and the west coast; her whereabouts on the day are not on record, and she is put at her home port."
+    }
+  ],
+  "laidUp": [
+    {
+      "ship": "california",
+      "base": "pearl-harbor",
+      "until": "1944-01-31",
+      "why": "Sunk at Pearl Harbor on 7 December 1941 and refloated on 25 March 1942; in Dry Dock No. 2 from 9 April to 9 June. Sailed for Puget Sound on 10 October 1942 and was rebuilt there, finishing on 31 January 1944."
+    },
+    {
+      "ship": "nevada",
+      "base": "puget-sound",
+      "until": "1942-10-31",
+      "why": "Under repair and modernisation at Puget Sound Navy Yard after being torpedoed, bombed and beached at Pearl Harbor; finished in October 1942 (only the month is recorded in the sources read, so the last day is given)."
+    },
+    {
+      "ship": "west-virginia",
+      "base": "pearl-harbor",
+      "until": "1944-07-12",
+      "why": "Sunk at Pearl Harbor on 7 December 1941 and refloated on 17 May 1942; entered Dry Dock No. 1 on 9 June. Later steamed to Puget Sound and was rebuilt there; her trials ended on 12 July 1944."
+    },
+    {
+      "ship": "raleigh",
+      "base": "san-francisco",
+      "until": "1942-07-23",
+      "why": "At Mare Island completing repair of the torpedo damage of 7 December 1941 and an overhaul; she cleared San Francisco on 23 July."
+    },
+    {
+      "ship": "helena",
+      "base": "san-francisco",
+      "until": "1942-07-04",
+      "why": "At Mare Island under repair and refit after the torpedo hit of 7 December 1941; work and trials were finished on 4 July."
+    },
+    {
+      "ship": "boise",
+      "base": "san-francisco",
+      "until": "1942-06-22",
+      "why": "At Mare Island repairing the damage of her grounding in Sape Strait on 21 January 1942; she sailed on 22 June with a convoy for Auckland."
+    },
+    {
+      "ship": "chester",
+      "base": "san-francisco",
+      "until": "1942-08-06",
+      "why": "West coast overhaul after the Coral Sea, where she landed Lexington's survivors at Tongatabu on 15 May. UNSURE: neither the day she arrived nor the day she finished is on record; a Navy photograph shows her off Mare Island \"following overhaul\" on 6 August 1942, the date given, and she reached Noumea on 21 September."
+    }
+  ],
+  "elsewhere": [
+    {
+      "ship": "concord",
+      "where": "Southeast Pacific Force, based on Balboa: convoys to Bora Bora and patrols off South America. Her whereabouts on the day are not on record."
+    },
+    {
+      "ship": "richmond",
+      "where": "Southeast Pacific Force, based on Balboa: convoys to the Galapagos and Society Islands and patrols between Panama and Chile. Her whereabouts on the day are not on record."
+    },
+    {
+      "ship": "trenton",
+      "where": "Southeast Pacific Force, based on Balboa, patrolling the west coast of South America. Her whereabouts on the day are not on record."
+    },
+    {
+      "ship": "milwaukee",
+      "where": "South Atlantic Patrol Force, working from Recife between Brazil and Africa."
+    },
+    {
+      "ship": "marblehead",
+      "where": "New York Navy Yard, repairing the bomb damage of 4 February 1942 in the Flores Sea; she had come home by Ceylon and South Africa, arriving on 4 May, and went to sea again on 15 October for the South Atlantic."
+    }
+  ],
+  "sources": [
+    "Commander in Chief, Pacific Fleet, \"Battle of Midway\" report of 28 June 1942 (ibiblio.org/hyperwar/USN/rep/Midway/Midway-CinCPac.html): Task Force 16 turning west at 15 knots on the evening of 5 June, Task Force 1 on the west coast, Yorktown sinking at 0501 on 7 June.",
+    "USS Enterprise, action report of the Battle of Midway, 8 June 1942 (ibiblio.org/hyperwar/USN/ships/logs/CV/cv6-Midway.html): course 280 degrees at 16 knots on the night of 5-6 June and the positions of the targets struck on 6 June.",
+    "Mike Bennighof, \"Forgotten Fleet: Task Force One, Part Three\", Avalanche Press (avalanchepress.com/Midway10.php), a historical essay: two battleships out on 31 May, the rest with Long Island on her arrival, turning back on 14 June and home on the 20th.",
+    "Wikipedia ship articles, with the Dictionary of American Naval Fighting Ships entries they follow: USS Enterprise (CV-6), USS Hornet (CV-8), USS Saratoga (CV-3), USS Long Island (CVE-1), USS Nevada (BB-36), USS Pennsylvania (BB-38), USS New Mexico (BB-40), USS Tennessee (BB-43), USS California (BB-44), USS Colorado (BB-45), USS Maryland (BB-46), USS West Virginia (BB-48).",
+    "Dictionary of American Naval Fighting Ships, the entries for each ship, as transcribed at ibiblio.org/hyperwar/USN/ships/dafs.",
+    "Wikipedia ship articles, with the sources they cite: USS Pensacola (CA-24), USS Salt Lake City (CA-25), USS Northampton (CA-26), USS Chester (CA-27), USS Louisville (CA-28), USS Chicago (CA-29), USS Portland (CA-33), USS Indianapolis (CA-35), USS New Orleans (CA-32), USS Astoria (CA-34), USS Minneapolis (CA-36), USS San Francisco (CA-38), USS Vincennes (CA-44), USS Raleigh (CL-7), USS Detroit (CL-8), USS Richmond (CL-9), USS Trenton (CL-11), USS Marblehead (CL-12), USS Concord (CL-10), USS Milwaukee (CL-5), USS Phoenix (CL-46), USS Boise (CL-47), USS Honolulu (CL-48), USS Nashville (CL-43), USS St. Louis (CL-49), USS Helena (CL-50), USS Atlanta (CL-51), USS San Diego (CL-53).",
+    "Robert J. Cressman, The Official Chronology of the U.S. Navy in World War II (ibiblio.org/hyperwar/USN/USN-Chron), 4-10 June 1942: Mikuma sunk and Task Force 16 turning east on the 6th, Yorktown sinking in 30-36 N, 176-34 W and Fulton taking off her survivors on the 7th, Saratoga meeting Task Force 16 on the 10th.",
+    "Office of Naval Intelligence, Combat Narratives: The Aleutians Campaign, chapter 1 (ibiblio.org/hyperwar/USN/Aleutians): the main body of Task Force 8 about 400 miles south-east of Kodiak, and Theobald's visit to Kodiak in Nashville.",
+    "uboat.net, Allied Warships, the pages for USS Chicago, USS Salt Lake City and USS Phoenix, from the Australian and British war diaries: Task Force 44 at Brisbane on 2-5 and 23 June 1942; Phoenix and convoy SU 4D from Fremantle, 17-20 May 1942.",
+    "US Naval History and Heritage Command photograph of USS Chester off Mare Island Navy Yard following overhaul, 6 August 1942."
+  ],
+  "notes": "United States battleships and aircraft carriers at 00:00 GMT on 8 June 1942: noon on 7 June at Midway, mid-afternoon in Hawaii. Lexington (Coral Sea, 8 May) and Yorktown (sunk at dawn on 7 June) are not placed, nor Arizona and Oklahoma. Wasp, North Carolina, Washington, South Dakota and the other Atlantic ships had not reached the chart: Wasp and North Carolina passed the Panama Canal on 10 June. Both forces at sea are estimated, and Task Force 1's make-up at the instant is uncertain; see their notes. United States heavy and light cruisers at 00:00 GMT on 8 June 1942: noon on 7 June at Midway, about 1330 in Hawaii, 1000 on 8 June at Brisbane. Houston (Sunda Strait, 1 March) is not placed. Every force at sea is estimated. Detroit and Phoenix are at last known ports for want of a record; Chester's overhaul dates and San Francisco's convoy dates are uncertain; see their notes. Salt Lake City is put with Task Force 44 at Brisbane on the Australian war diaries, against the Dictionary of American Naval Fighting Ships, which has her guarding the Hawaiian islands during Midway. Juneau, San Juan and Quincy came to the Pacific after this date."
+}

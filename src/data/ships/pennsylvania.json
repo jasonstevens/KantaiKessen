@@ -1,0 +1,14 @@
+{
+  "name": "Pennsylvania",
+  "class": "pennsylvania",
+  "navy": "unitedStates",
+  "commissioned": "1916-06-12",
+  "fate": {
+    "kind": "scuttled",
+    "date": "1948-02-10",
+    "how": "Scuttled off Kwajalein after the Bikini atomic tests"
+  },
+  "sources": [
+    "Wikipedia, \"USS Pennsylvania (BB-38)\", and the Dictionary of American Naval Fighting Ships entry it follows."
+  ]
+}

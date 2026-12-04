@@ -1,0 +1,15 @@
+{
+  "name": "Richmond",
+  "class": "omaha-ten-gun",
+  "navy": "unitedStates",
+  "commissioned": "1923-07-02",
+  "fate": {
+    "kind": "survived",
+    "date": "1945-12-21",
+    "how": "Decommissioned; sold for scrap 1946"
+  },
+  "sources": [
+    "Wikipedia, \"USS Richmond (CL-9)\": commissioning and fate.",
+    "Dictionary of American Naval Fighting Ships, \"Richmond\" (CL-9), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs."
+  ]
+}

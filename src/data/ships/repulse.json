@@ -1,0 +1,15 @@
+{
+  "name": "Repulse",
+  "class": "repulse",
+  "navy": "britain",
+  "commissioned": "1916-08-18",
+  "fate": {
+    "kind": "sunk",
+    "date": "1941-12-10",
+    "how": "Torpedoed by Japanese naval aircraft off Kuantan, Malaya"
+  },
+  "sources": [
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Repulse\".",
+    "uboat.net, Allied Warships: HMS Repulse."
+  ]
+}

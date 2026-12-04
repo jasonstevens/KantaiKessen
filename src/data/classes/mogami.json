@@ -1,0 +1,136 @@
+{
+  "name": "Mogami",
+  "navy": "japan",
+  "type": "heavyCruiser",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 12400,
+    "fullLoadTons": 15057
+  },
+  "dimensions": {
+    "lengthM": 200.6,
+    "beamM": 20.6,
+    "draughtM": 6.15
+  },
+  "machinery": {
+    "shaftHorsepower": 152000,
+    "shafts": 4,
+    "boilers": 10,
+    "maxSpeedKnots": 35
+  },
+  "fuel": {
+    "tons": 2280,
+    "enduranceNmi": 8000,
+    "atKnots": 14
+  },
+  "armour": {
+    "belt": 140,
+    "deck": 60,
+    "turretFace": 25,
+    "barbette": 25,
+    "conningTower": 100
+  },
+  "layout": {
+    "boilerRooms": 10,
+    "engineRooms": 4,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 2.5,
+    "centrelineBulkhead": true
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "ijn-20cm-50-3rd-year-type-no-2",
+      "barrels": 2,
+      "station": 0.12,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 55,
+      "roundsPerGun": 120
+    },
+    {
+      "name": "2",
+      "gun": "ijn-20cm-50-3rd-year-type-no-2",
+      "barrels": 2,
+      "station": 0.185,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 55,
+      "roundsPerGun": 120
+    },
+    {
+      "name": "3",
+      "gun": "ijn-20cm-50-3rd-year-type-no-2",
+      "barrels": 2,
+      "station": 0.25,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 55,
+      "roundsPerGun": 120
+    },
+    {
+      "name": "4",
+      "gun": "ijn-20cm-50-3rd-year-type-no-2",
+      "barrels": 2,
+      "station": 0.76,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 55,
+      "roundsPerGun": 120
+    },
+    {
+      "name": "5",
+      "gun": "ijn-20cm-50-3rd-year-type-no-2",
+      "barrels": 2,
+      "station": 0.83,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 55,
+      "roundsPerGun": 120
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "ijn-12-7cm-40-type-89",
+      "mounts": 4,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 4,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-13mm-76-type-93",
+      "mounts": 2,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "ijn-61cm-type-93",
+      "mounts": 4,
+      "tubes": 3,
+      "placing": "sides",
+      "reloads": 12
+    }
+  ],
+  "aircraft": {
+    "carried": 3,
+    "catapults": 2
+  },
+  "crew": 850,
+  "sources": [
+    "Wikipedia (Japanese), \"最上型重巡洋艦\", and the works it cites: length 200.6 m, beam 20.6 m (Mogami and Mikuma) or 20.2 m (Suzuya and Kumano), draught 6.15 m, 152,000 shp, 35 knots, 2,280 tons of oil, 8,000 miles at 14 knots, armour (belt 100 mm, 140 mm by the magazines, deck 35 to 60 mm), ten boilers in the first pair and eight in the second, and the armament as heavy cruisers.",
+    "Wikipedia, \"Mogami-class cruiser\" and \"Japanese cruiser Mogami (1934)\", and the works they cite: twelve tubes with twelve reloads, crew 850.",
+    "E. Lacroix and L. Wells, Japanese Cruisers of the Pacific War (1997), as cited by those articles and by NavWeaps.",
+    "NavWeaps, \"Japan 20 cm/50 (8\") 3rd Year Type No. 2\": the mounts by class, their elevation, and 120 to 126 rounds a gun."
+  ],
+  "notes": "Mogami, Mikuma, Suzuya and Kumano as regunned in 1939-40 with twin 20.3 cm turrets in place of the triple 15.5 cm. Displacement (12,400 tons standard, 15,057 full load) is Lacroix and Wells's for the regunned ships as widely quoted and was not checked against the book; the Japanese article gives 11,200 tons for Mogami as completed. Beam, boilers and boiler rooms are Mogami's and Mikuma's; Suzuya and Kumano were 20.2 m in the beam with eight boilers in eight rooms. Belt is the 140 mm by the magazines (100 mm by the machinery). The conning tower figure (100 mm) is Lacroix and Wells's as recalled, not checked. Turret 3 fires over turrets 1 and 2, which stand on the same deck; turret 2 cannot depress below 12 degrees on the centreline. Turret stations are judged from profile drawings, not measured from plans. Layout figures the schema requires that are not in the sources used are flagged here: the count of boiler rooms and engine rooms is as recalled from Lacroix and Wells's machinery descriptions and was not checked against the book; the torpedo defence depth is an estimate (the depth of bulge and void outboard of the curved torpedo bulkhead, taken as about 2.5 m), not a recorded figure."
+}

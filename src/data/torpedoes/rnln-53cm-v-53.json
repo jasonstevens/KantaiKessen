@@ -1,0 +1,23 @@
+{
+  "name": "53 cm V 53",
+  "navy": "netherlands",
+  "diameterMm": 533,
+  "warheadKg": 300,
+  "settings": [
+    {
+      "knots": 45,
+      "rangeYards": 4400
+    },
+    {
+      "knots": 28,
+      "rangeYards": 13100
+    }
+  ],
+  "wake": "visible",
+  "faults": [],
+  "sources": [
+    "netherlandsnavy.nl (Jan Visser), \"Tromp-class cruisers\": 6 x 533 mm tubes (2x3), 12 torpedoes.",
+    "H. T. Lenton, Royal Netherlands Navy (Navies of the Second World War, 1968): 21-inch torpedoes of the Tromp class."
+  ],
+  "notes": "The Whitehead (Weymouth) 53 cm torpedo of the Dutch cruisers and destroyers. Its warhead (300 kg TNT) and settings (4,000 m at 45 knots, 12,000 m at 28 knots) are as commonly quoted for the type; NavWeaps has no Dutch torpedo page and no primary table was found, so treat them as unconfirmed."
+}

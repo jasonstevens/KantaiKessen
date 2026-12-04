@@ -1,0 +1,29 @@
+{
+  "name": "4-inch QF Mark XVI",
+  "navy": "britain",
+  "calibreMm": 101.6,
+  "barrelLengthCalibres": 45,
+  "shells": [
+    {
+      "kind": "highExplosive",
+      "weightKg": 15.88,
+      "muzzleVelocityMps": 811
+    },
+    {
+      "kind": "semiArmourPiercing",
+      "weightKg": 17.35,
+      "muzzleVelocityMps": 811
+    }
+  ],
+  "roundsPerMinute": 15,
+  "maxRange": {
+    "yards": 19850,
+    "elevationDegrees": 45
+  },
+  "published": [],
+  "sources": [
+    "NavWeaps (navweaps.com), \"4\\\"/45 (10.2 cm) QF Mark XVI\": shell weights, muzzle velocity, range at 45 degrees, rate of fire (15 to 20 rounds a minute).",
+    "J. Campbell, Naval Weapons of World War Two (1985)."
+  ],
+  "notes": "In the twin HA/LA Mark XIX mounting, elevating to 80 degrees; anti-aircraft ceiling 39,000 feet. Rate of fire is the lower end of the published 15 to 20."
+}

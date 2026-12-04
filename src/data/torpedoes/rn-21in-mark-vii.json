@@ -1,0 +1,19 @@
+{
+  "name": "21-inch Mark VII",
+  "navy": "britain",
+  "diameterMm": 533,
+  "warheadKg": 336,
+  "settings": [
+    {
+      "knots": 35,
+      "rangeYards": 5700
+    }
+  ],
+  "wake": "visible",
+  "faults": [],
+  "sources": [
+    "NavWeaps (navweaps.com), \"Torpedoes of the United Kingdom, pre-World War II\": 21\\\" Mark VII, 740 lb TNT; Mark VIIC 5,700 yards at 35 knots; used in the 8-inch cruisers.",
+    "J. Campbell, Naval Weapons of World War Two (1985)."
+  ],
+  "notes": "Designed for oxygen-enriched air and converted to run on air alone (the Mark VIIC), which is the setting given. The Kent class were first issued the Mark V; NavWeaps gives no warhead for it, and the Mark VII is used for every 8-inch cruiser here."
+}

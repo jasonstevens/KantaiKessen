@@ -1,0 +1,16 @@
+{
+  "name": "Aoba",
+  "class": "aoba",
+  "navy": "japan",
+  "commissioned": "1927-09-20",
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-07-24",
+    "how": "Bombed by carrier aircraft and settled on the bottom at Kure; hit again on 28 July"
+  },
+  "sources": [
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Aoba: Tabular Record of Movement\" (aoba_t.htm).",
+    "Wikipedia, \"Japanese cruiser Aoba\", and the works it cites."
+  ],
+  "notes": "The date is the day she settled on the bottom (tabular record); the hulk was hit again on 28 July, the date Wikipedia gives."
+}

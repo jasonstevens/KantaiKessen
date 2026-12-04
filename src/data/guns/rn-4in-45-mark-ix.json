@@ -1,0 +1,24 @@
+{
+  "name": "4-inch BL Mark IX",
+  "navy": "britain",
+  "calibreMm": 101.6,
+  "barrelLengthCalibres": 45,
+  "shells": [
+    {
+      "kind": "highExplosive",
+      "weightKg": 14.1,
+      "muzzleVelocityMps": 800
+    }
+  ],
+  "roundsPerMinute": 10,
+  "maxRange": {
+    "yards": 13840,
+    "elevationDegrees": 30
+  },
+  "published": [],
+  "sources": [
+    "NavWeaps (navweaps.com), \"4\\\"/45 (10.2 cm) BL Mark IX\": 31 lb shell, muzzle velocity, range at 30 degrees, rate of fire (10 to 12 rounds a minute).",
+    "J. Campbell, Naval Weapons of World War Two (1985)."
+  ],
+  "notes": "The low-angle gun of Repulse's triple mountings, which elevated to 30 degrees."
+}

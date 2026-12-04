@@ -32,7 +32,8 @@ test('a task force is placed, routed, sailed, saved and loaded', async ({ page }
   await page.getByRole('button', { name: 'Add task force' }).click()
   await clickChart(page, offOahu)
   const panel = page.getByRole('complementary', { name: 'Task force' })
-  await expect(panel.getByRole('heading')).toHaveText('Task force 1')
+  // Numbered after the forces the scenario opens with.
+  await expect(panel.getByRole('heading')).toHaveText(/^Task force \d+$/)
   await expect(panel).toContainText('21°00′N 158°00′W')
   await expect(panel).toContainText('GMT-11')
 
@@ -157,4 +158,22 @@ test('every wheel event counts, however many arrive between two paints', async (
   const expected = Math.exp(0.0015 * bursts * -burst.reduce((sum, deltaY) => sum + deltaY, 0))
   expect(after / before).toBeGreaterThan(expected * 0.93)
   expect(after / before).toBeLessThan(expected * 1.07)
+})
+
+test('a war opens from either start date on either side, with the fleets where they were', async ({ page }) => {
+  await page.goto('/')
+  for (const [scenario, side] of [['1941-12-08', 'allies'], ['1942-06-08', 'japan']] as const) {
+    await page.getByRole('button', { name: 'New war' }).click()
+    await page.getByLabel('Start date').selectOption(scenario)
+    await page.getByLabel('Side').selectOption(side)
+    await page.getByRole('button', { name: 'Start' }).click()
+    await expect(page.locator('.clock')).toContainText(scenario === '1942-06-08' ? '8 June 1942' : '8 December 1941')
+  }
+  // Japan after Midway: Kure holds carriers, one of them in dock with the day she is fit for sea.
+  await clickChart(page, { lat: 34.22, lon: 132.53 })
+  const panel = page.getByRole('complementary', { name: 'Base' })
+  await expect(panel.getByRole('heading', { level: 2 })).toHaveText('Kure')
+  await expect(panel).toContainText('Held by')
+  await expect(panel).toContainText('Fleet carriers')
+  await expect(panel).toContainText('fit for sea')
 })

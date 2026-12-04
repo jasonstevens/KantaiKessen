@@ -1,0 +1,25 @@
+{
+  "name": "2-pounder QF Mark II (pom-pom)",
+  "navy": "britain",
+  "calibreMm": 40,
+  "barrelLengthCalibres": 39,
+  "shells": [
+    {
+      "kind": "highExplosive",
+      "weightKg": 0.9,
+      "burstingChargeKg": 0.1,
+      "muzzleVelocityMps": 585
+    }
+  ],
+  "roundsPerMinute": 60,
+  "maxRange": {
+    "yards": 3800,
+    "elevationDegrees": 45
+  },
+  "published": [],
+  "sources": [
+    "NavWeaps (navweaps.com), \"2-pdr (4 cm/39) QF Mark II\": shell, muzzle velocity, range at 45 degrees, practical rate of fire (50 to 75 rounds a minute).",
+    "J. Campbell, Naval Weapons of World War Two (1985)."
+  ],
+  "notes": "The single hand-worked pom-pom of the older cruisers. Effective range about 1,200 yards."
+}

@@ -1,11 +1,13 @@
 import { useState } from 'react'
 import { formatTime, formatZone, zoneOffsetHours } from '../../sim/core/clock.ts'
-import { MAX_SPEED_KNOTS, type TaskForce } from '../../sim/unit/taskForce.ts'
+import { MAX_SPEED_KNOTS } from '../../sim/unit/taskForce.ts'
+import type { TaskForceView } from '../../sim/view.ts'
 import { routeLengthNmi } from '../../sim/world/pathfinding.ts'
 import { formatBearing, formatDuration, formatNmi, formatPosition } from '../format.ts'
+import { ShipList } from './ShipList.tsx'
 
 interface TaskForcePanelProps {
-  taskForce: TaskForce
+  taskForce: TaskForceView
   time: number
   onSpeed: (knots: number) => void
   onClearRoute: () => void
@@ -69,6 +71,7 @@ export function TaskForcePanel({ taskForce, time, onSpeed, onClearRoute }: TaskF
       ) : (
         <p className="hint">Right-click the chart to set a destination.</p>
       )}
+      <ShipList ships={taskForce.ships} />
     </aside>
   )
 }

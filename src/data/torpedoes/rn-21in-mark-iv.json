@@ -1,0 +1,27 @@
+{
+  "name": "21-inch Mark IV",
+  "navy": "britain",
+  "diameterMm": 533,
+  "warheadKg": 234,
+  "settings": [
+    {
+      "knots": 35,
+      "rangeYards": 8000
+    },
+    {
+      "knots": 29,
+      "rangeYards": 10000
+    },
+    {
+      "knots": 25,
+      "rangeYards": 13500
+    }
+  ],
+  "wake": "visible",
+  "faults": [],
+  "sources": [
+    "NavWeaps (navweaps.com), \"Torpedoes of the United Kingdom, pre-World War II\": 21\\\" Mark IV and IV*, 515 lb TNT, 8,000 yards at 35 knots, 10,000 at 29, 13,500 at 25; used in the Second World War by Hood and older ships.",
+    "J. Campbell, Naval Weapons of World War Two (1985)."
+  ],
+  "notes": "The torpedo of the C, D and E class cruisers and of Repulse's above-water tubes."
+}

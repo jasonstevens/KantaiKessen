@@ -1,0 +1,25 @@
+{
+  "name": "8 cm/40 3rd Year Type",
+  "navy": "japan",
+  "calibreMm": 76.2,
+  "barrelLengthCalibres": 40,
+  "shells": [
+    {
+      "kind": "highExplosive",
+      "weightKg": 5.99,
+      "burstingChargeKg": 0.48,
+      "muzzleVelocityMps": 680
+    }
+  ],
+  "roundsPerMinute": 13,
+  "maxRange": {
+    "yards": 11800,
+    "elevationDegrees": 45
+  },
+  "published": [],
+  "sources": [
+    "NavWeaps (navweaps.com), Tony DiGiulian, \"Japan 3\"/40 (7.62 cm) 3rd Year Type / 8 cm/40 3rd Year Type\" (WNJAP_3-40_3ns.php): Common Type 0 HE 5.99 kg with 0.48 kg burster, 680 to 685 m/s, 13 to 20 rounds a minute, 10,800 m at 45 degrees, ceiling 7,200 m at 75 degrees; pedestal mounts elevating -7/+75 degrees on Tenryu (1), Kuma (2), Nagara (2), Sendai (2) and Yubari (1).",
+    "John Campbell, Naval Weapons of World War Two (1985), as cited by NavWeaps."
+  ],
+  "notes": "The 76.2 mm high-angle gun of the light cruisers of the 1920s, which the navy wrote as 8 cm; by December 1941 only the Tenryu class still carried it. Muzzle velocity and rate of fire are the lower ends of NavWeaps's ranges. NavWeaps publishes only the greatest range (45 degrees) and the ceiling, so there are no range-table lines."
+}

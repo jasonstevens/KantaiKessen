@@ -1,0 +1,60 @@
+{
+  "name": "20 mm/70 Oerlikon Mark 2",
+  "navy": "unitedStates",
+  "calibreMm": 20,
+  "barrelLengthCalibres": 70,
+  "shells": [
+    {
+      "kind": "highExplosive",
+      "weightKg": 0.123,
+      "burstingChargeKg": 0.011,
+      "muzzleVelocityMps": 844
+    }
+  ],
+  "roundsPerMinute": 250,
+  "maxRange": {
+    "yards": 4800,
+    "elevationDegrees": 45
+  },
+  "published": [
+    {
+      "rangeYards": 1000,
+      "elevationDegrees": 0.7,
+      "timeOfFlightSeconds": 1.71,
+      "angleOfFallDegrees": 1.25,
+      "strikingVelocityMps": 369
+    },
+    {
+      "rangeYards": 2000,
+      "elevationDegrees": 2.77,
+      "timeOfFlightSeconds": 5.01,
+      "angleOfFallDegrees": 5.82,
+      "strikingVelocityMps": 236
+    },
+    {
+      "rangeYards": 3000,
+      "elevationDegrees": 7.02,
+      "timeOfFlightSeconds": 9.95,
+      "angleOfFallDegrees": 15.47,
+      "strikingVelocityMps": 173
+    },
+    {
+      "rangeYards": 4000,
+      "elevationDegrees": 15.33,
+      "timeOfFlightSeconds": 17.51,
+      "angleOfFallDegrees": 35.25,
+      "strikingVelocityMps": 137
+    },
+    {
+      "rangeYards": 4734,
+      "elevationDegrees": 35.32,
+      "timeOfFlightSeconds": 31.74,
+      "angleOfFallDegrees": 68.33
+    }
+  ],
+  "sources": [
+    "NavWeaps (navweaps.com), Tony DiGiulian, \"USA 20 mm/70 (0.79\") Oerlikon Marks 1, 2, 3 and 4\" (WNUS_2cm-70_mk234.php): HE Mark 3 0.271 lb with 0.024 lb burster, 2,770 ft/s new gun, 450 rounds a minute cyclic and 250-320 practical, the range table for HE at 2,725 ft/s (4,800 yards at 45 degrees), 10,000 ft at 90 degrees.",
+    "John Campbell, Naval Weapons of World War Two (1985), United States section, which NavWeaps follows with the Bureau of Ordnance range tables."
+  ],
+  "notes": "The Swiss Oerlikon built under licence, on single free-swinging mounts; it began replacing the 0.50 in machine gun in US ships at the turn of 1941-42. Rate of fire is the lower practical figure, with 60-round drums. The published lines are for an average gun at 2,725 ft/s (835 m/s); the 1,500-yard line is left out because its elevation in the copy read was plainly wrong, and the striking velocity at 4,734 yards for the same reason."
+}

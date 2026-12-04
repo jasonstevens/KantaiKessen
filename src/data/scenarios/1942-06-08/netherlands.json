@@ -1,0 +1,32 @@
+{
+  "forces": [],
+  "ports": [
+    {
+      "base": "bombay",
+      "ships": [
+        "sumatra"
+      ],
+      "notes": "Arrived at Bombay on 20 April 1942 from Colombo for repairs and was listed at Indian ports at the end of May; no day she was fit for sea is recorded, so she is shown in port rather than laid up. She left for Britain later in the year."
+    }
+  ],
+  "laidUp": [
+    {
+      "ship": "tromp",
+      "base": "sydney",
+      "until": "1942-06-15",
+      "why": "In dock at Cockatoo Island, Sydney, from 7 to 15 June."
+    }
+  ],
+  "elsewhere": [
+    {
+      "ship": "jacob-van-heemskerck",
+      "where": "Durban, South Africa, with rudder defects, after the Madagascar operation."
+    }
+  ],
+  "sources": [
+    "netherlandsnavy.nl (Jan Visser), ship histories of De Ruyter, Java, Sumatra, Tromp and Jacob van Heemskerck.",
+    "uboat.net, Allied Warships: the dated event entries and daily position maps of each ship named.",
+    "naval-history.net, Admiralty War Diaries: Eastern Fleet, January to June 1942."
+  ],
+  "notes": "De Ruyter and Java had been lost."
+}

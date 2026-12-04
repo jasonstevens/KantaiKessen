@@ -1,0 +1,16 @@
+{
+  "name": "Myoko",
+  "class": "myoko",
+  "navy": "japan",
+  "commissioned": "1929-07-31",
+  "fate": {
+    "kind": "survived",
+    "date": "1945-09-21",
+    "how": "Surrendered at Singapore, unrepaired after torpedo damage; scuttled in the Strait of Malacca, July 1946"
+  },
+  "sources": [
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Myoko: Tabular Record of Movement\" (myoko_t.htm).",
+    "Wikipedia, \"Japanese cruiser Myōkō\", and the works it cites."
+  ],
+  "notes": "The fate date is the surrender at Seletar; she was scuttled on 8 July 1946."
+}

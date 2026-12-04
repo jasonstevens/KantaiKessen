@@ -1,0 +1,30 @@
+{
+  "name": "Cebu",
+  "position": {
+    "lat": 10.25,
+    "lon": 123.9
+  },
+  "owners": [
+    {
+      "from": "1941-01-01",
+      "side": "allies",
+      "navy": "unitedStates"
+    },
+    {
+      "from": "1942-04-10",
+      "side": "japan",
+      "navy": "japan"
+    },
+    {
+      "from": "1945-03-26",
+      "side": "allies",
+      "navy": "unitedStates"
+    }
+  ],
+  "port": "harbour",
+  "sources": [
+    "Position: the southern approach to Cebu harbour in Cebu Strait, from the charted position of the port (about 10-18 N, 123-54 E); the harbour itself lies in the narrow channel behind Mactan.",
+    "Wikipedia, \"USS Boise (CL-47)\", and the Dictionary of American Naval Fighting Ships: Boise off Cebu on 8 December 1941.",
+    "S. E. Morison, History of United States Naval Operations in World War II, vols. 3 and 13: the Japanese landing on Cebu on 10 April 1942 and the American landing on 26 March 1945."
+  ]
+}

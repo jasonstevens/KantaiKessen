@@ -1,0 +1,119 @@
+{
+  "name": "Nevada",
+  "navy": "unitedStates",
+  "type": "battleship",
+  "asOf": "1941-12-07",
+  "displacement": {
+    "standardTons": 30500,
+    "fullLoadTons": 33901
+  },
+  "dimensions": {
+    "lengthM": 177.7,
+    "beamM": 32.9,
+    "draughtM": 9
+  },
+  "machinery": {
+    "shaftHorsepower": 25000,
+    "shafts": 2,
+    "boilers": 6,
+    "maxSpeedKnots": 20.5
+  },
+  "fuel": {
+    "tons": 6274,
+    "enduranceNmi": 15700,
+    "atKnots": 10
+  },
+  "armour": {
+    "belt": 343,
+    "deck": 127,
+    "turretFace": 457,
+    "barbette": 330,
+    "conningTower": 406
+  },
+  "layout": {
+    "boilerRooms": 6,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 1.9,
+    "centrelineBulkhead": true
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "usn-14in-45-mark-8",
+      "barrels": 3,
+      "station": 0.2,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 100
+    },
+    {
+      "name": "2",
+      "gun": "usn-14in-45-mark-8",
+      "barrels": 2,
+      "station": 0.28,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 100
+    },
+    {
+      "name": "3",
+      "gun": "usn-14in-45-mark-8",
+      "barrels": 2,
+      "station": 0.68,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 100
+    },
+    {
+      "name": "4",
+      "gun": "usn-14in-45-mark-8",
+      "barrels": 3,
+      "station": 0.76,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 100
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "usn-5in-51-mark-8",
+      "mounts": 12,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": false
+    },
+    {
+      "gun": "usn-5in-25-mark-10",
+      "mounts": 8,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-0-50in-browning-m2",
+      "mounts": 8,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 3,
+    "catapults": 2
+  },
+  "crew": 1374,
+  "sources": [
+    "Wikipedia, \"Nevada-class battleship\": after the 1927-30 modernisation: 30,500 tons standard and 33,901 full load, beam 107 ft 11 in over the bulges, six Bureau Express boilers, 25,000 shp design (Nevada, geared turbines from North Dakota), 20.5 knots, 6,274 tons of oil at wartime load, 15,700 nmi at 10 knots, deck raised by 2 in to 5 in, turrets elevating to 30 degrees, twelve 5 in/51, eight 5 in/25, eight 0.50 in machine guns, two catapults, crew 1,374; as built: 583 ft overall, 29 ft 6 in at full load, belt 13.5 in, turret faces 18 in (triple) and 16 in (twin), barbettes 13 in, conning tower 16 in.",
+    "Wikipedia, \"USS Nevada (BB-36)\" and \"USS Oklahoma (BB-37)\": three floatplanes; Oklahoma kept two triple-expansion engines of 24,800 ihp and made 19.68 knots after modernisation.",
+    "Norman Friedman, U.S. Battleships: An Illustrated Design History (1985), as cited by the Wikipedia articles used.",
+    "Siegfried Breyer, Battleships and Battle Cruisers 1905-1970 (1973), as cited by the Wikipedia article for the modernised displacement and armament.",
+    "NavWeaps (navweaps.com), \"USA 14\"/45 (35.6 cm) Marks 8, 9, 10 and 12\" (WNUS_14-45_mk10.php): 30 degrees of elevation and 100 rounds a gun."
+  ],
+  "notes": "Nevada and Oklahoma as modernised in 1927-30. Machinery is Nevada's; Oklahoma had reciprocating engines and was about a knot slower. Draught is the as-built full-load figure, the only one found. Turret face is the triple turrets'; the twin turrets had 16 in (406 mm). The casemate conning tower and the eight 0.50 in guns are as the class article lists them; 3 in/50 guns put back aboard in 1941 are not included because no count for these two ships was found. ESTIMATED torpedo defence depth: 1.9 m is only the width of the bulge added in the modernisation, worked from the growth in beam (95 ft 2.5 in to 107 ft 11 in); the depth of the original protection inboard of it was not found, so the true figure is larger. ESTIMATED layout: no source read for this file gives the number of boiler and engine rooms after the modernisation; one boiler to a room and two engine rooms abreast, divided by a centreline bulkhead as in US battleships of the period, are assumed. Turret stations are judged from profile drawings, not measured from plans."
+}

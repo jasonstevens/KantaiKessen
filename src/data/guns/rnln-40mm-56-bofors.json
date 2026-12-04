@@ -1,0 +1,25 @@
+{
+  "name": "40 mm Bofors No. 3",
+  "navy": "netherlands",
+  "calibreMm": 40,
+  "barrelLengthCalibres": 56.3,
+  "shells": [
+    {
+      "kind": "highExplosive",
+      "weightKg": 0.894,
+      "burstingChargeKg": 0.068,
+      "muzzleVelocityMps": 881
+    }
+  ],
+  "roundsPerMinute": 120,
+  "maxRange": {
+    "yards": 10750,
+    "elevationDegrees": 45
+  },
+  "published": [],
+  "sources": [
+    "NavWeaps (navweaps.com), \"Bofors 40 mm/60 (1.57\\\") Model 1936\" as used by the Netherlands (twin stabilised Hazemeyer mountings in De Ruyter, Tromp and Java): shell, muzzle velocity, cyclic rate, range at 45 degrees.",
+    "J. Campbell, Naval Weapons of World War Two (1985)."
+  ],
+  "notes": "The rate is cyclic. The Dutch twin mountings were triaxially stabilised with their own fire control."
+}

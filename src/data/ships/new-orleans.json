@@ -1,0 +1,15 @@
+{
+  "name": "New Orleans",
+  "class": "new-orleans",
+  "navy": "unitedStates",
+  "commissioned": "1934-02-15",
+  "fate": {
+    "kind": "survived",
+    "date": "1947-02-10",
+    "how": "Decommissioned; sold for scrap 1959"
+  },
+  "sources": [
+    "Wikipedia, \"USS New Orleans (CA-32)\": commissioning and fate.",
+    "Dictionary of American Naval Fighting Ships, \"New Orleans\" (CA-32), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs."
+  ]
+}

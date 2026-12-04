@@ -1,0 +1,29 @@
+{
+  "name": "15 cm/50 No. 6 (Bofors)",
+  "navy": "netherlands",
+  "calibreMm": 149.1,
+  "barrelLengthCalibres": 50,
+  "shells": [
+    {
+      "kind": "armourPiercing",
+      "weightKg": 46.7,
+      "muzzleVelocityMps": 900
+    },
+    {
+      "kind": "highExplosive",
+      "weightKg": 46.0,
+      "muzzleVelocityMps": 900
+    }
+  ],
+  "roundsPerMinute": 7.5,
+  "maxRange": {
+    "yards": 23200,
+    "elevationDegrees": 29
+  },
+  "published": [],
+  "sources": [
+    "NavWeaps (navweaps.com), \"Netherlands 15 cm/50 (5.9\\\") Marks 6, 7 and 8\": shell weights, muzzle velocity, range at 29 degrees, rate of fire (7 to 8 rounds a minute), elevations.",
+    "J. Campbell, Naval Weapons of World War Two (1985)."
+  ],
+  "notes": "The Java class's No. 6 in single shielded mountings elevated to 25 degrees only; the published range of 23,200 yards at 29 degrees is that of the later No. 7 and No. 8 mountings with the same gun and shell, so Java and Sumatra could not reach it."
+}

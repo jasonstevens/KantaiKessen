@@ -1,0 +1,15 @@
+{
+  "name": "Maya",
+  "class": "maya",
+  "navy": "japan",
+  "commissioned": "1932-06-30",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-10-23",
+    "how": "Torpedoed by USS Dace in the Palawan Passage"
+  },
+  "sources": [
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Maya: Tabular Record of Movement\" (maya_t.htm).",
+    "Wikipedia, \"Japanese cruiser Maya\", and the works it cites."
+  ]
+}

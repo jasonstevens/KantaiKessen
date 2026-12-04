@@ -7,12 +7,19 @@ import type { SideView } from '../sim/view.ts'
 /** How many times faster than real time the war can run; the last is four hours a second. */
 export const COMPRESSIONS: readonly number[] = [1, 10, 60, 600, 3600, 14400]
 
+/** A scenario a war can open from. */
+export interface ScenarioChoice {
+  id: string
+  name: string
+  startTime: SimTime
+}
+
 /** One member per line, in name order. */
 export type ToWorker =
   | { type: 'command'; command: Command }
   | { type: 'init'; mask: ArrayBuffer }
   | { type: 'load'; state: SimState; side: Side }
-  | { type: 'new'; seed: number; side: Side; startTime: SimTime }
+  | { type: 'new'; seed: number; side: Side; scenario: string }
   | { type: 'save'; requestId: number }
   | { type: 'time'; paused?: boolean; compression?: number }
 
@@ -20,4 +27,5 @@ export type ToWorker =
 export type FromWorker =
   | { type: 'refused'; reason: string }
   | { type: 'saved'; requestId: number; state: SimState; side: Side }
+  | { type: 'scenarios'; scenarios: ScenarioChoice[] }
   | { type: 'view'; view: SideView; paused: boolean; compression: number }

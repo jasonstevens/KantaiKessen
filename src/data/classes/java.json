@@ -1,0 +1,160 @@
+{
+  "name": "Java class",
+  "navy": "netherlands",
+  "type": "lightCruiser",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 6670,
+    "fullLoadTons": 8208
+  },
+  "dimensions": {
+    "lengthM": 155.3,
+    "beamM": 16.0,
+    "draughtM": 6.1
+  },
+  "machinery": {
+    "shaftHorsepower": 72000,
+    "shafts": 3,
+    "boilers": 8,
+    "maxSpeedKnots": 31
+  },
+  "fuel": {
+    "tons": 1200,
+    "enduranceNmi": 3600,
+    "atKnots": 12
+  },
+  "armour": {
+    "belt": 75,
+    "deck": 50,
+    "turretFace": 100,
+    "barbette": 0,
+    "conningTower": 125
+  },
+  "layout": {
+    "boilerRooms": 4,
+    "engineRooms": 3,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "rnln-15cm-50-no-6",
+      "barrels": 1,
+      "station": 0.12,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 25
+    },
+    {
+      "name": "2",
+      "gun": "rnln-15cm-50-no-6",
+      "barrels": 1,
+      "station": 0.19,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 25
+    },
+    {
+      "name": "3",
+      "gun": "rnln-15cm-50-no-6",
+      "barrels": 1,
+      "station": 0.33,
+      "side": "port",
+      "superfiring": false,
+      "maxElevationDegrees": 25
+    },
+    {
+      "name": "4",
+      "gun": "rnln-15cm-50-no-6",
+      "barrels": 1,
+      "station": 0.33,
+      "side": "starboard",
+      "superfiring": false,
+      "maxElevationDegrees": 25
+    },
+    {
+      "name": "5",
+      "gun": "rnln-15cm-50-no-6",
+      "barrels": 1,
+      "station": 0.52,
+      "side": "port",
+      "superfiring": false,
+      "maxElevationDegrees": 25
+    },
+    {
+      "name": "6",
+      "gun": "rnln-15cm-50-no-6",
+      "barrels": 1,
+      "station": 0.52,
+      "side": "starboard",
+      "superfiring": false,
+      "maxElevationDegrees": 25
+    },
+    {
+      "name": "7",
+      "gun": "rnln-15cm-50-no-6",
+      "barrels": 1,
+      "station": 0.66,
+      "side": "port",
+      "superfiring": false,
+      "maxElevationDegrees": 25
+    },
+    {
+      "name": "8",
+      "gun": "rnln-15cm-50-no-6",
+      "barrels": 1,
+      "station": 0.66,
+      "side": "starboard",
+      "superfiring": false,
+      "maxElevationDegrees": 25
+    },
+    {
+      "name": "9",
+      "gun": "rnln-15cm-50-no-6",
+      "barrels": 1,
+      "station": 0.8,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 25
+    },
+    {
+      "name": "10",
+      "gun": "rnln-15cm-50-no-6",
+      "barrels": 1,
+      "station": 0.88,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 25
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "rnln-40mm-56-bofors",
+      "mounts": 4,
+      "barrels": 2,
+      "placing": "centreline",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rnln-12-7mm-62-vickers",
+      "mounts": 8,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 2,
+    "catapults": 0
+  },
+  "crew": 525,
+  "sources": [
+    "Conway's All the World's Fighting Ships 1922-1946 (1980)",
+    "netherlandsnavy.nl (Jan Visser), class pages for the Dutch cruisers.",
+    "Wikipedia, \"Java-class cruiser\", and the works it cites."
+  ],
+  "notes": "Java and Sumatra after their refits of the 1930s. The anti-aircraft guns are those of Java (eight 40 mm in twin mountings grouped aft); Sumatra had six 40 mm. The turbines of Sumatra gave 82,000 shp. The \"turret face\" is the 10 cm gun shield; the deck figure is the 5 cm slope (2.5 cm on the flat). Two Fokker floatplanes were handled by derricks: there was no catapult. Displacements are converted from metric tons (6,776 and 8,339). Stations along the hull are judged from profile drawings. The depth of torpedo protection and the count of machinery rooms are as near as the published plans and descriptions allow and should be read as approximate."
+}

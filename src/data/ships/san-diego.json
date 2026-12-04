@@ -1,0 +1,15 @@
+{
+  "name": "San Diego",
+  "class": "atlanta",
+  "navy": "unitedStates",
+  "commissioned": "1942-01-10",
+  "fate": {
+    "kind": "survived",
+    "date": "1946-11-04",
+    "how": "Decommissioned; sold for scrap 1960"
+  },
+  "sources": [
+    "Wikipedia, \"USS San Diego (CL-53)\": commissioning and fate.",
+    "Dictionary of American Naval Fighting Ships, \"San Diego\" (CL-53), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs."
+  ]
+}

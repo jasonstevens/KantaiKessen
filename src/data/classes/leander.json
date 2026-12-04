@@ -1,0 +1,119 @@
+{
+  "name": "Leander class",
+  "navy": "britain",
+  "type": "lightCruiser",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 7270,
+    "fullLoadTons": 9280
+  },
+  "dimensions": {
+    "lengthM": 169.0,
+    "beamM": 17.1,
+    "draughtM": 5.8
+  },
+  "machinery": {
+    "shaftHorsepower": 72000,
+    "shafts": 4,
+    "boilers": 6,
+    "maxSpeedKnots": 32.5
+  },
+  "fuel": {
+    "tons": 1720,
+    "enduranceNmi": 5730,
+    "atKnots": 13
+  },
+  "armour": {
+    "belt": 76,
+    "deck": 51,
+    "turretFace": 25,
+    "barbette": 25,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 3,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "A",
+      "gun": "rn-6in-50-mark-xxiii",
+      "barrels": 2,
+      "station": 0.2,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 60,
+      "roundsPerGun": 200
+    },
+    {
+      "name": "B",
+      "gun": "rn-6in-50-mark-xxiii",
+      "barrels": 2,
+      "station": 0.27,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 60,
+      "roundsPerGun": 200
+    },
+    {
+      "name": "X",
+      "gun": "rn-6in-50-mark-xxiii",
+      "barrels": 2,
+      "station": 0.7,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 60,
+      "roundsPerGun": 200
+    },
+    {
+      "name": "Y",
+      "gun": "rn-6in-50-mark-xxiii",
+      "barrels": 2,
+      "station": 0.77,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 60,
+      "roundsPerGun": 200
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "rn-4in-45-mark-v",
+      "mounts": 4,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-0-5in-62-mark-iii",
+      "mounts": 3,
+      "barrels": 4,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "rn-21in-mark-ix",
+      "mounts": 2,
+      "tubes": 4,
+      "placing": "sides",
+      "reloads": 0
+    }
+  ],
+  "aircraft": {
+    "carried": 1,
+    "catapults": 1
+  },
+  "crew": 570,
+  "sources": [
+    "Conway's All the World's Fighting Ships 1922-1946 (1980)",
+    "A. Raven and J. Roberts, British Cruisers of World War Two (1980), Leander class.",
+    "Wikipedia, \"Leander-class cruiser (1931)\", and the works it cites.",
+    "Wikipedia, \"HMNZS Leander\", and the works it cites."
+  ],
+  "notes": "Leander, Achilles and Orion. The two New Zealand ships kept their four single 4-inch guns; Orion had been given four twin 4-inch Mark XVI in their place before the war. The belt was 3 in abreast the machinery, the magazines boxes with 3.5-inch sides and 2-inch crowns (the deck figure). All boilers were grouped ahead of the engine rooms, hence the single funnel. Stations along the hull are judged from profile drawings. The depth of torpedo protection and the count of machinery rooms are as near as the published plans and descriptions allow and should be read as approximate."
+}

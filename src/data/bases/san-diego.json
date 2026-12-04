@@ -1,0 +1,37 @@
+{
+  "name": "San Diego",
+  "position": {
+    "lat": 32.7,
+    "lon": -117.19
+  },
+  "owners": [
+    {
+      "from": "1941-01-01",
+      "side": "allies",
+      "navy": "unitedStates"
+    }
+  ],
+  "port": "fleetBase",
+  "channel": [
+    {
+      "lat": 32.63,
+      "lon": -117.225
+    },
+    {
+      "lat": 32.7,
+      "lon": -117.233
+    },
+    {
+      "lat": 32.72,
+      "lon": -117.21
+    },
+    {
+      "lat": 32.7,
+      "lon": -117.19
+    }
+  ],
+  "sources": [
+    "Positions from the harbours' charted anchorages (latitude and longitude as given in the US Hydrographic Office and Admiralty sailing directions, to the nearest minute).",
+    "Dates of capture from the standard campaign histories (S. E. Morison, History of United States Naval Operations in World War II; S. W. Roskill, The War at Sea)."
+  ]
+}

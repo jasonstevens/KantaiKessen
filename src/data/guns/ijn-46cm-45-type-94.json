@@ -1,0 +1,98 @@
+{
+  "name": "46 cm/45 Type 94",
+  "navy": "japan",
+  "calibreMm": 460,
+  "barrelLengthCalibres": 45,
+  "shells": [
+    {
+      "kind": "armourPiercing",
+      "weightKg": 1460,
+      "burstingChargeKg": 23.9,
+      "muzzleVelocityMps": 780
+    },
+    {
+      "kind": "highExplosive",
+      "weightKg": 1360,
+      "burstingChargeKg": 61.7,
+      "muzzleVelocityMps": 805
+    }
+  ],
+  "roundsPerMinute": 1.5,
+  "maxRange": {
+    "yards": 46050,
+    "elevationDegrees": 48
+  },
+  "published": [
+    {
+      "rangeYards": 5468,
+      "elevationDegrees": 2.4,
+      "angleOfFallDegrees": 3.3,
+      "strikingVelocityMps": 690
+    },
+    {
+      "rangeYards": 10936,
+      "elevationDegrees": 5.4,
+      "angleOfFallDegrees": 7.2,
+      "strikingVelocityMps": 620
+    },
+    {
+      "rangeYards": 16404,
+      "elevationDegrees": 8.6,
+      "angleOfFallDegrees": 11.5,
+      "strikingVelocityMps": 562
+    },
+    {
+      "rangeYards": 18406,
+      "elevationDegrees": 10.0,
+      "timeOfFlightSeconds": 26.05
+    },
+    {
+      "rangeYards": 21872,
+      "elevationDegrees": 12.6,
+      "angleOfFallDegrees": 16.5,
+      "strikingVelocityMps": 521,
+      "sidePenetrationMm": 494,
+      "deckPenetrationMm": 109
+    },
+    {
+      "rangeYards": 27340,
+      "elevationDegrees": 17.2,
+      "angleOfFallDegrees": 23.0,
+      "strikingVelocityMps": 490
+    },
+    {
+      "rangeYards": 30534,
+      "elevationDegrees": 20.0,
+      "timeOfFlightSeconds": 49.21
+    },
+    {
+      "rangeYards": 32808,
+      "elevationDegrees": 23.2,
+      "angleOfFallDegrees": 31.4,
+      "strikingVelocityMps": 475,
+      "sidePenetrationMm": 360,
+      "deckPenetrationMm": 189
+    },
+    {
+      "rangeYards": 39184,
+      "elevationDegrees": 30.0,
+      "timeOfFlightSeconds": 70.27
+    },
+    {
+      "rangeYards": 44510,
+      "elevationDegrees": 40.0,
+      "timeOfFlightSeconds": 89.42
+    },
+    {
+      "rangeYards": 45965,
+      "elevationDegrees": 45.0,
+      "timeOfFlightSeconds": 98.6
+    }
+  ],
+  "sources": [
+    "NavWeaps (navweaps.com), Tony DiGiulian, \"Japan 46 cm/45 (18.1\") Type 94\" (WNJAP_18-45_t94.php): Type 91 and Type 1 APC 1,460 kg with 23.9 kg burster at 780 m/s, Common Type 0 HE 1,360 kg with 61.7 kg at 805 m/s, 1.5 to 2 rounds a minute, the APC range table with times of flight, the first armour penetration table, 42,030 m at the turret's 45 degrees and 42,110 m at 48 degrees.",
+    "John Campbell, Naval Weapons of World War Two (1985), as cited by NavWeaps.",
+    "US Naval Technical Mission to Japan, report O-45(N), Japanese 18-inch Gun Mounts (1946), as cited by NavWeaps."
+  ],
+  "notes": "The gun of the Yamato class, officially the \"40 cm/45 Type 94\" to hide its size. The greatest range is the ballistic one at 48 degrees; the turrets elevated to 45 degrees, where it reached 42,030 m (45,960 yards). Rate of fire is the lower of NavWeaps's 1.5 to 2 rounds a minute. The bursting charge is as NavWeaps gives it (52.6 lb); other references give 33.85 kg. NavWeaps prints two penetration tables: the first is used here; the second, from the striking velocities and angles of fall, gives 566 mm side and 167 mm deck at 20,000 m and 416 mm and 230 mm at 30,000 m. The high-explosive shell reached 32,550 m at 45 degrees."
+}

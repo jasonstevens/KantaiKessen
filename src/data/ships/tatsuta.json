@@ -1,0 +1,15 @@
+{
+  "name": "Tatsuta",
+  "class": "tenryu",
+  "navy": "japan",
+  "commissioned": "1919-03-31",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-03-13",
+    "how": "Torpedoed by USS Sand Lance off Hachijo Jima"
+  },
+  "sources": [
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Tatsuta: Tabular Record of Movement\" (tatsuta_t.htm).",
+    "Wikipedia, \"Japanese cruiser Tatsuta (1918)\", and the works it cites."
+  ]
+}

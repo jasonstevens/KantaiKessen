@@ -1,0 +1,14 @@
+{
+  "name": "Mauritius",
+  "class": "fiji",
+  "navy": "britain",
+  "commissioned": "1941-01-01",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap in 1965"
+  },
+  "sources": [
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Mauritius\".",
+    "uboat.net, Allied Warships: HMS Mauritius."
+  ]
+}
