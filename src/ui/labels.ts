@@ -1,3 +1,4 @@
+import type { CraftKind } from '../sim/data/schema.ts'
 import type { Navy, ShipType } from '../sim/data/schema.ts'
 import type { Side } from '../sim/unit/taskForce.ts'
 
@@ -60,4 +61,15 @@ export const SHIP_PREFIXES: Record<Navy, string> = {
 export const SIDE_LABELS: Record<Side, string> = {
   allies: 'Allies',
   japan: 'Japan',
+}
+
+/** Kinds of small craft, as one and as many. One per line, in name order. */
+export const CRAFT_KIND_LABELS: Record<CraftKind, { one: string; many: string }> = {
+  barge: { one: 'Barge', many: 'Barges' },
+  landingCraft: { one: 'Landing craft', many: 'Landing craft' },
+  landingShip: { one: 'Landing ship', many: 'Landing ships' },
+  minesweeper: { one: 'Minesweeper', many: 'Minesweepers' },
+  motorTorpedoBoat: { one: 'Motor torpedo boat', many: 'Motor torpedo boats' },
+  patrolCraft: { one: 'Patrol craft', many: 'Patrol craft' },
+  submarineChaser: { one: 'Submarine chaser', many: 'Submarine chasers' },
 }

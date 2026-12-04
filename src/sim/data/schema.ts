@@ -388,6 +388,7 @@ export const CRAFT_KINDS = [
   'patrolCraft',
   'submarineChaser',
 ] as const
+export type CraftKind = (typeof CRAFT_KINDS)[number]
 
 /** A class of small craft: they sail, fight and are lost as a flotilla's count, never one by one. */
 export const craftSchema = z.strictObject({

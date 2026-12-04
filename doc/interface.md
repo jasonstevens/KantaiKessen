@@ -176,3 +176,23 @@
 
 All original: symbols for forces and contacts drawn for this game, ship outlines generated from class data, a
 palette of its own. No sound in this plan.
+
+## Step 8 as built
+
+- **Base panel:** "Stocks" (oil and supplies against the room for them, and an airstrip being built), "Garrison",
+  "Merchant ships" and "Small craft", each flotilla with "Send to" another base in its reach and "Send flotilla".
+  The form that forms a task force has "Merchant ships and cargo": how many of each class, "Oil (tons)",
+  "Supplies (tons)", and a tick for each formation and flotilla to take.
+- **Task force panel:** what it carries, a convoy's run, "Troops aboard", "Small craft in company", and "Land
+  troops at" the enemy base it lies off. A submarine force has "Patrol": "Station" (where she is, or one of the
+  staff's stations), "Radius (nautical miles)", "Hunt", "Order patrol" and "End patrol".
+- **Forces tree:** "Staff convoys" and "Staff submarine patrols" are lists of their own, closed until wanted, and
+  "Left to the staff" under them has "Convoys" and "Submarine patrols".
+- **Chart:** "Layers" has "Small craft": each of the side's flotillas as a small triangle by the base or task
+  force it is with, or on its own on passage, and the enemy's in sight as "About 12 barges". At battle zoom a
+  flotilla is as many small marks as it has craft. A flotilla can't be picked on the chart: its orders are in
+  the panel of the base it lies at.
+- **Alerts:** new kinds under two new groups, "Bases and landings" and "Submarines". As first installed (my
+  calls): a landing begun pauses; a base lost, a ship attacked by a submarine and a submarine lost slow to 1×; a
+  convoy arrived, troops arrived and a submarine on station are log only, being the staff's routine; the rest show
+  only.

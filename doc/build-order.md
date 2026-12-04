@@ -68,9 +68,7 @@ Each step ends in something that runs. Steps 3b and 5 to 8 can go to parallel se
   forces, the bases its ships lie in and the ships still outside the theatre; task forces are formed from ships in
   port, divided, joined and brought back into port; ships burn fuel and fill their tanks in port
   (`doc/simulation/logistics.md`, `doc/interface.md`). Left for later steps:
-  - Fuelling at sea and bases' own stocks of fuel (step 8, once step 3b has the oilers and tankers). Until then a
-    force that history fuelled from oilers can't steam as far as it did: the Carrier Striking Force of 8 December
-    1941 can't reach home at its recorded 26 knots, and has to slow down.
+  - Fuelling at sea and bases' own stocks of fuel came with step 8.
   - Missions, formations and ammunition in the task force panel, and the base panel's facilities, stores and
     repair queue, come with the steps that model them.
   - The forces tree's air groups, submarines and convoys, and its marking of what the staff runs.
@@ -99,6 +97,17 @@ Each step ends in something that runs. Steps 3b and 5 to 8 can go to parallel se
   the chart (`doc/simulation/air.md`, which lists what is not built; `doc/interface.md`). One air bench, Midway
   (`doc/verification.md`). All the aircraft and air group data is from memory and flagged
   (`doc/data/sources.md`, "Aircraft and air groups").
-- **Steps 8 to 10:** not started.
+- **Step 8, submarines, logistics and land:** done, as far as each area's "As built (step 8)" says
+  (`doc/simulation/logistics.md`, `submarines.md`, `land.md`). Bases hold oil, supplies, merchant ships and
+  garrisons; task forces carry cargo and troops, and the staff runs convoys; ships are repaired in port, join and
+  leave on their days, and four rebuilds come back as new classes; submarines patrol, dive, attack and are hunted;
+  troops land, fight ashore day by day and take bases; flotillas of small craft are a layer of their own on the
+  chart. Left for later steps:
+  - The enemy's invasions, and what its convoys and fleets are for (step 9, the theatre AI).
+  - Yard queues and refits by date, coastal guns, air support ashore, anti-submarine air patrols, and the conn of a
+    submarine.
+  - Speed: a headless war runs at about 20 seconds for 30 days, well outside the ten-minute target for the whole
+    war. Step 10's tuning has to bring it back.
+- **Steps 9 and 10:** not started.
 - **Alerts:** done for the kinds of event there are so far (`doc/interface.md`, "Alerts as built"). The second
   setting for forces left to the staff comes with the staff (step 9).

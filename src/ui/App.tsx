@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { MessageView } from '../sim/view.ts'
+import type { FlotillaView, MessageView } from '../sim/view.ts'
 import type { Position } from '../sim/world/geometry.ts'
 import { COMPRESSIONS } from '../worker/protocol.ts'
 import { BATTLE_SCALE } from './chart/battle.ts'
@@ -9,6 +9,7 @@ import { BasePanel } from './panels/BasePanel.tsx'
 import { ContactPanel } from './panels/ContactPanel.tsx'
 import { IntelligencePanel } from './panels/IntelligencePanel.tsx'
 import { ShipPanel } from './panels/ShipPanel.tsx'
+import { TaskForceLogistics } from './panels/TaskForceLogistics.tsx'
 import { TaskForcePanel } from './panels/TaskForcePanel.tsx'
 import { LoadDialog } from './save/LoadDialog.tsx'
 import { SaveDialog } from './save/SaveDialog.tsx'
@@ -17,10 +18,14 @@ import { NewWarDialog } from './setup/NewWarDialog.tsx'
 import { SetupScreen } from './setup/SetupScreen.tsx'
 import { AlertSettingsDialog } from './shell/AlertSettingsDialog.tsx'
 import { Alerts } from './shell/Alerts.tsx'
+import { CHART_LAYERS, type ChartLayer, ChartLayers } from './shell/ChartLayers.tsx'
 import { ForcesTree } from './shell/ForcesTree.tsx'
 import { MessageLog } from './shell/MessageLog.tsx'
+import { StaffSettings } from './shell/StaffSettings.tsx'
 import { TopBar } from './shell/TopBar.tsx'
 import { useSim } from './sim/useSim.ts'
+
+const NO_FLOTILLAS: readonly FlotillaView[] = []
 
 export function App() {
   const sim = useSim()
@@ -30,6 +35,7 @@ export function App() {
   const [selectedContactId, setSelectedContactId] = useState<number>()
   const [selectedShipId, setSelectedShipId] = useState<string>()
   const [intelligence, setIntelligence] = useState(false)
+  const [layers, setLayers] = useState<ReadonlySet<ChartLayer>>(new Set(CHART_LAYERS))
   const [dialog, setDialog] = useState<'alerts' | 'save' | 'load' | 'newWar'>()
   /** The task forces there were when one was formed or detached, so the new one can be selected when it appears. */
   const [formedAmong, setFormedAmong] = useState<number[]>()
@@ -145,6 +151,7 @@ export function App() {
           view={view}
           selectedId={selected?.id}
           selectedBaseId={selectedBase?.id}
+          footer={<StaffSettings staff={view.staff} onStaff={(what, on) => sim.send({ type: 'SetStaff', what, on })} />}
           onTaskForce={id => {
             select(id, undefined)
             const taskForce = view.taskForces.find(candidate => candidate.id === id)
@@ -164,6 +171,7 @@ export function App() {
             contacts={view.contacts}
             flights={view.flights}
             raids={view.raids}
+            flotillas={layers.has('smallCraft') ? view.flotillas : NO_FLOTILLAS}
             battle={view.battle}
             selectedShipId={selectedShip?.id}
             onShip={(shipId, taskForceId) => {
@@ -187,7 +195,17 @@ export function App() {
               const base = view.bases.find(candidate => candidate.id === baseId)
               if (selected) sim.send({ type: 'SetRoute', taskForceId: selected.id, destination: base?.position ?? position })
             }}
-          />
+          >
+            <ChartLayers
+              shown={layers}
+              onShow={(layer, on) => {
+                const next = new Set(layers)
+                if (on) next.add(layer)
+                else next.delete(layer)
+                setLayers(next)
+              }}
+            />
+          </Chart>
           {selected && selectedShip && (
             <ShipPanel
               key={selectedShip.id}
@@ -215,6 +233,16 @@ export function App() {
               time={view.time}
               suggestedName={suggestedName}
               air={<AirOperations squadrons={view.squadrons.filter(squadron => squadron.taskForceId === selected.id)} flights={view.flights} orders={view.airOrders} contacts={view.contacts} bases={view.bases} side={view.side} at={selected.position} onCommand={sim.send} />}
+              logistics={
+                <TaskForceLogistics
+                  taskForce={selected}
+                  side={view.side}
+                  bases={view.bases}
+                  flotillas={view.flotillas.filter(flotilla => flotilla.own && flotilla.taskForceId === selected.id)}
+                  onLand={baseId => sim.send({ type: 'Land', taskForceId: selected.id, base: baseId })}
+                  onPatrol={patrol => sim.send({ type: 'SetPatrol', taskForceId: selected.id, patrol })}
+                />
+              }
               onShip={selectShip}
               onOrders={orders => sim.send({ type: 'SetBattleOrders', taskForceId: selected.id, orders })}
               onLaunchTorpedoes={() => sim.send({ type: 'LaunchTorpedoes', taskForceId: selected.id })}
@@ -242,8 +270,11 @@ export function App() {
               side={view.side}
               suggestedName={suggestedName}
               air={<AirOperations squadrons={view.squadrons.filter(squadron => 'baseId' in squadron.home && squadron.home.baseId === selectedBase.id)} flights={view.flights} orders={view.airOrders} contacts={view.contacts} bases={view.bases} side={view.side} at={selectedBase.position} onCommand={sim.send} />}
-              onForm={(shipIds, name) => {
-                sim.send({ type: 'FormTaskForce', base: selectedBase.id, shipIds, name })
+              flotillas={view.flotillas.filter(flotilla => flotilla.own && flotilla.base === selectedBase.id)}
+              bases={view.bases}
+              onMoveFlotilla={(flotillaId, baseId, suppliesTons) => sim.send({ type: 'MoveFlotilla', flotillaId, base: baseId, suppliesTons })}
+              onForm={(shipIds, name, loading) => {
+                sim.send({ type: 'FormTaskForce', base: selectedBase.id, shipIds, name, loading })
                 setFormedAmong(others)
               }}
             />

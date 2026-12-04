@@ -17,14 +17,21 @@ const AS_INSTALLED: Partial<Record<MessageKind, AlertAction>> = {
   airAttack: 'slow',
   airRaidDetected: 'pause',
   aircraftSighted: 'log',
+  baseLost: 'slow',
   battleBegins: 'pause',
   contactSighted: 'pause',
+  convoyArrived: 'log',
   decisionNeeded: 'pause',
   enemyShipSunk: 'slow',
+  landingBegun: 'pause',
+  reinforcementArrived: 'log',
   shipCrippled: 'slow',
   shipHit: 'slow',
   shipSunk: 'slow',
   strikeReturned: 'log',
+  submarineAttacked: 'slow',
+  submarineLost: 'slow',
+  submarineOnStation: 'log',
 }
 
 export function defaultAlertSettings(): AlertSettings {

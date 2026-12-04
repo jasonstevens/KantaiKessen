@@ -28,6 +28,8 @@ interface TaskForcePanelProps {
   onBattleView: () => void
   /** Its air operations, where it has aircraft. */
   air?: ReactNode
+  /** Its cargo, convoy run, landing or patrol, where it has one. */
+  logistics?: ReactNode
 }
 
 export function TaskForcePanel(props: TaskForcePanelProps) {
@@ -72,6 +74,7 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
         <dd>{taskForce.conditions.weather.windKnots} knots from {formatBearing(taskForce.conditions.weather.windFrom)}, sea state {taskForce.conditions.weather.seaState}</dd>
       </dl>
       {taskForce.engaged && <BattleOrders taskForce={taskForce} contacts={props.contacts} time={time} onOrders={props.onOrders} onLaunchTorpedoes={props.onLaunchTorpedoes} onBattleView={props.onBattleView} />}
+      {props.logistics}
       {props.air}
       <label className="field">
         <span>Speed (knots)</span>

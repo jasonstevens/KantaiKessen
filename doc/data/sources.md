@@ -145,3 +145,12 @@ the weakest data in the repo and wants checking against published tables before 
   factor fitted so the gun's greatest range comes out as published. Penetration is a de Marre-style rule whose two
   constants are fitted to every published penetration figure in the gun files, for side and deck separately. The
   script prints how far the generated tables stand from the published lines.
+
+## Step 8: stocks, rebuilds and stations
+
+- **Base oil and supplies** (`oil`, `suppliesPerDay` on 53 bases): from memory, with no source open: UNSURE. They
+  are of the right order (Palembang's fields far above Tarakan's, Pearl Harbor's tank farm) and no better.
+- **Rebuilds** (`chitose-chitose-carrier`, `chiyoda-chitose-carrier`, `ise-ise-hybrid`, `hyuga-ise-hybrid`, and the
+  `ise-hybrid` class): the days each went into the yard and came out are from memory: UNSURE.
+- **Generated**, where there is no record in the data: a new carrier's air group, the staff's patrol stations, and
+  every rate in `doc/simulation/logistics.md`, `submarines.md` and `land.md`.

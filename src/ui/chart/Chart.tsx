@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { type ReactNode, useEffect, useRef, useState } from 'react'
 import type { Side } from '../../sim/unit/taskForce.ts'
-import type { BaseView, BattleView, ContactView, FlightView, RaidView, TaskForceView } from '../../sim/view.ts'
+import type { BaseView, BattleView, ContactView, FlightView, FlotillaView, RaidView, TaskForceView } from '../../sim/view.ts'
 import { lightAt } from '../../sim/world/sky.ts'
 import { BATTLE_SCALE, shipsInAction } from './battle.ts'
 import { inChart } from '../../sim/world/extent.ts'
@@ -19,6 +19,10 @@ interface ChartProps {
   contacts: readonly ContactView[]
   flights: readonly FlightView[]
   raids: readonly RaidView[]
+  /** The small craft to draw: none when their layer is off. */
+  flotillas: readonly FlotillaView[]
+  /** Controls set over the chart's corner. */
+  children?: ReactNode
   /** The war's time. */
   time: number
   /** The side looking at the chart. */
@@ -62,7 +66,7 @@ function storedGlobe(): boolean {
 }
 
 export function Chart(props: ChartProps) {
-  const { taskForces, battle, selectedShipId, bases, contacts, flights, raids, time, side, selectedId, selectedContactId, selectedBaseId, focus, onSelect, onDestination, onShip, onMark } = props
+  const { taskForces, battle, selectedShipId, bases, contacts, flights, raids, flotillas, time, side, selectedId, selectedContactId, selectedBaseId, focus, onSelect, onDestination, onShip, onMark } = props
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [size, setSize] = useState<Size>({ width: 0, height: 0 })
   const [camera, setCamera] = useState<Camera>()
@@ -142,7 +146,7 @@ export function Chart(props: ChartProps) {
     }
     // The chart goes dark for a night action only close in, where it is one place's night.
     const night = view.camera.scale >= NIGHT_SCALE ? 1 - lightAt(time - (time % 300), { lat: view.camera.lat, lon: view.camera.lon }).daylight : 0
-    drawChart(context, { view, land: { coarse, fine }, taskForces, battle, selectedShipId, night, bases, contacts, flights, raids, time, side, selectedId, selectedContactId, selectedBaseId }, pixelRatio)
+    drawChart(context, { view, land: { coarse, fine }, taskForces, battle, selectedShipId, night, bases, contacts, flights, raids, flotillas, time, side, selectedId, selectedContactId, selectedBaseId }, pixelRatio)
   })
 
   /** The scale at the centre of the view, where it is true in both projections. */
@@ -292,6 +296,7 @@ export function Chart(props: ChartProps) {
           if (position) onDestination(position, baseAt(event))
         }}
       />
+      {props.children}
       <div className="chart-projection" role="group" aria-label="Projection">
         <button type="button" aria-pressed={!globe} onClick={() => choose(false)}>Mercator</button>
         <button type="button" aria-pressed={globe} onClick={() => choose(true)}>Globe</button>

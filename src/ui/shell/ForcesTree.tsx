@@ -1,5 +1,6 @@
+import type { ReactNode } from 'react'
 import { formatTime } from '../../sim/core/clock.ts'
-import type { ShipView, SideView } from '../../sim/view.ts'
+import type { ShipView, SideView, TaskForceView } from '../../sim/view.ts'
 import { SHIP_TYPE_LABELS, SHIP_TYPE_ORDER } from '../labels.ts'
 import { ShipTypeSymbol } from '../symbols/ShipTypeSymbol.tsx'
 import { shipTitle } from '../panels/ShipList.tsx'
@@ -10,6 +11,8 @@ interface ForcesTreeProps {
   selectedBaseId: string | undefined
   onTaskForce: (id: number) => void
   onBase: (id: string) => void
+  /** What goes under the lists. */
+  footer?: ReactNode
 }
 
 /** How many ships of each type there are, each type as its silhouette, the heaviest first. */
@@ -31,8 +34,28 @@ function TypeCounts({ ships }: { ships: readonly ShipView[] }) {
 }
 
 /** The side's forces: its task forces at sea, the bases its ships lie in, and the ships still to reach the theatre. */
-export function ForcesTree({ view, selectedId, selectedBaseId, onTaskForce, onBase }: ForcesTreeProps) {
-  const taskForces = [...view.taskForces].sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }))
+export function ForcesTree({ view, selectedId, selectedBaseId, onTaskForce, onBase, footer }: ForcesTreeProps) {
+  const all = [...view.taskForces].sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }))
+  // The staff's convoys and patrols are many: each kind has a list of its own, closed until wanted.
+  const convoys = all.filter(taskForce => taskForce.staff && taskForce.convoy)
+  const patrols = all.filter(taskForce => taskForce.staff && !taskForce.convoy && taskForce.submerged !== undefined)
+  const taskForces = all.filter(taskForce => !convoys.includes(taskForce) && !patrols.includes(taskForce))
+  const staffList = (title: string, forces: readonly TaskForceView[]) =>
+    forces.length > 0 && (
+      <details>
+        <summary>{title} <span className="count">{forces.length}</span></summary>
+        <ul>
+          {forces.map(taskForce => (
+            <li key={taskForce.id}>
+              <button type="button" aria-pressed={taskForce.id === selectedId} onClick={() => onTaskForce(taskForce.id)}>
+                <span className="forces-name">{taskForce.name}</span>
+                <TypeCounts ships={taskForce.ships} />
+              </button>
+            </li>
+          ))}
+        </ul>
+      </details>
+    )
   const bases = view.bases.filter(base => base.side === view.side && base.ships.length > 0).sort((a, b) => a.name.localeCompare(b.name))
   const expected = [...view.expected].sort((a, b) => (a.arrives?.time ?? Infinity) - (b.arrives?.time ?? Infinity) || a.name.localeCompare(b.name))
   const baseNames = new Map(view.bases.map(base => [base.id, base.name]))
@@ -53,6 +76,8 @@ export function ForcesTree({ view, selectedId, selectedBaseId, onTaskForce, onBa
           ))}
         </ul>
       </details>
+      {staffList('Staff convoys', convoys)}
+      {staffList('Staff submarine patrols', patrols)}
       <details open>
         <summary>Ships in port <span className="count">{bases.reduce((sum, base) => sum + base.ships.length, 0)}</span></summary>
         {bases.length === 0 && <p className="hint">None in port.</p>}
@@ -88,6 +113,7 @@ export function ForcesTree({ view, selectedId, selectedBaseId, onTaskForce, onBa
           </ul>
         </details>
       )}
+      {footer}
     </nav>
   )
 }

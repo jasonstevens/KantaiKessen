@@ -5,11 +5,13 @@ import type { CompartmentKind, SystemKind } from './combat/shipModel.ts'
 import type { SimTime } from './core/clock.ts'
 import { aloft, available, cannotOperate, flightCount, homeInfo, homeKey, isAirborne, staffRuns } from './air/squadrons.ts'
 import type { AirMission, FlightPhase, Home } from './air/types.ts'
-import type { AircraftRole, Experience, Navy, ShipType } from './data/schema.ts'
+import type { AircraftRole, CraftKind, Experience, Navy, ShipType } from './data/schema.ts'
 import type { Contact } from './detect/contacts.ts'
 import type { Message } from './detect/messages.ts'
+import { flotillaPosition } from './logistics/flotilla.ts'
 import { classOf, maxSpeedKnots, rangeNmi } from './logistics/fuel.ts'
-import type { BattleEffect, Decision, RepairParty, ShipState, SimState, World } from './state.ts'
+import { OFF_BASE_NMI, carries, menOf, roomOf } from './logistics/supply.ts'
+import type { BattleEffect, Decision, RepairParty, ShipState, SimState, Troops, World } from './state.ts'
 import { MAX_SPEED_KNOTS, type Side, type TaskForce } from './unit/taskForce.ts'
 import { type Position, distanceNmi } from './world/geometry.ts'
 import { type LightLevel, lightAt } from './world/sky.ts'
@@ -293,6 +295,50 @@ export interface TaskForceView extends Omit<TaskForce, 'orders'> {
   atBase: string | undefined
   /** The side's other task forces close enough to join. */
   alongside: number[]
+  /** The enemy base it lies off, close enough to land troops. */
+  offBase: string | undefined
+  /** The troops it carries, by formation. */
+  troops: TroopsView[]
+}
+
+/** So many men of a formation. */
+export interface TroopsView {
+  unitId: string
+  name: string
+  men: number
+}
+
+/** Merchant ships of a class lying at a base, and what one of them carries. */
+export interface ShippingView {
+  classId: string
+  name: string
+  type: ShipType
+  count: number
+  oilTons: number
+  suppliesTons: number
+  troops: number
+}
+
+/** A flotilla of small craft: the side's own, or the enemy's as sighted, its count only about right. */
+export interface FlotillaView {
+  id: number
+  own: boolean
+  kind: CraftKind
+  count: number
+  position: Position
+  /** The rest only of the side's own. */
+  name?: string
+  craftName?: string
+  base?: string
+  taskForceId?: number
+  /** On passage: the base it is bound for. */
+  to?: string
+  /** What the whole flotilla can carry in supplies, how far its craft go, and whether they carry torpedoes or depth charges. */
+  carriesTons?: number
+  enduranceNmi?: number
+  speedKnots?: number
+  torpedoes?: boolean
+  depthCharges?: boolean
 }
 
 /** A base. Both sides know where the bases are and who holds them; only the holder sees the ships in it. */
@@ -305,6 +351,14 @@ export interface BaseView {
   airfield?: { land: boolean; seaplanes: boolean; damage?: number }
   /** The viewing side's ships lying there, those laid up among them. Empty at the enemy's bases. */
   ships: ShipView[]
+  /** The rest only for the side that holds it. What it has in its tanks and dumps, and the room it has for them. */
+  stocks?: { oilTons: number; suppliesTons: number; roomOilTons: number; roomSuppliesTons: number }
+  shipping: ShippingView[]
+  garrison: TroopsView[]
+  /** How far along its airstrip is, 0 to 1, while one is being built. */
+  building?: number
+  /** A fight ashore: whose landing it is, and for the side whose men they are, how many are left. */
+  ashore?: { side: Side; men?: number }
 }
 
 /** A ship of the viewing side still outside the theatre. */
@@ -332,8 +386,60 @@ export interface SideView {
   raids: RaidView[]
   airOrders: AirOrderView[]
   lost: LostShip[]
+  /** The side's flotillas, and the enemy's it has in sight. */
+  flotillas: FlotillaView[]
+  /** What the side's staff runs for it. */
+  staff: { convoys: boolean; submarines: boolean }
   /** The ship the player is looking at, in full. */
   detail?: ShipDetail
+}
+
+/** An enemy flotilla on passage is seen from a task force or base this near. */
+const FLOTILLA_SEEN_NMI = 12
+
+function troopsView(world: World, troops: readonly Troops[]): TroopsView[] {
+  return troops.map(each => ({ unitId: each.unitId, name: world.data.groundUnits[each.unitId]?.name ?? each.unitId, men: each.men }))
+}
+
+function flotillaViews(state: SimState, world: World, side: Side): FlotillaView[] {
+  const views: FlotillaView[] = []
+  for (const flotilla of state.flotillas) {
+    const craft = world.data.craft[flotilla.craft]
+    const position = flotillaPosition(state, world, flotilla)
+    if (!craft || !position || flotilla.count <= 0) continue
+    if (flotilla.side === side) {
+      views.push({
+        id: flotilla.id,
+        own: true,
+        kind: craft.kind,
+        count: flotilla.count,
+        position: { ...position },
+        name: flotilla.name,
+        craftName: craft.name,
+        ...(flotilla.base !== undefined && { base: flotilla.base }),
+        ...(flotilla.taskForceId !== undefined && { taskForceId: flotilla.taskForceId }),
+        ...(flotilla.sea && { to: flotilla.sea.to }),
+        carriesTons: (craft.carries?.cargoTons ?? 0) * flotilla.count,
+        enduranceNmi: craft.enduranceNmi,
+        speedKnots: craft.speedKnots,
+        torpedoes: craft.torpedoes !== undefined,
+        depthCharges: craft.depthCharges !== undefined,
+      })
+      continue
+    }
+    // The enemy's: with a task force the side has in sight, or on passage close by one of its own forces or bases.
+    const about = Math.max(1, Math.round(flotilla.count / 4) * 4 || flotilla.count)
+    if (flotilla.taskForceId !== undefined) {
+      const contact = state.contacts.find(candidate => candidate.side === side && candidate.taskForceId === flotilla.taskForceId && candidate.held && candidate.level !== 'detected')
+      if (contact) views.push({ id: flotilla.id, own: false, kind: craft.kind, count: about, position: { ...contact.position } })
+      continue
+    }
+    if (!flotilla.sea) continue
+    const near = (at: Position | undefined): boolean => at !== undefined && Math.abs(at.lat - position.lat) < 0.5 && distanceNmi(at, position) <= FLOTILLA_SEEN_NMI
+    const seen = state.taskForces.some(taskForce => taskForce.side === side && !taskForce.submerged && near(taskForce.position)) || state.bases.some(base => base.side === side && near(world.data.bases[base.id]?.position))
+    if (seen) views.push({ id: flotilla.id, own: false, kind: craft.kind, count: about, position: { ...position } })
+  }
+  return views
 }
 
 /** Guns that fired within this many seconds are drawn firing. */
@@ -607,6 +713,15 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
           return base.side === side && record !== undefined && distanceNmi(taskForce.position, record.position) <= ALONGSIDE_NMI
         })?.id,
         alongside: ownForces.filter(other => other !== taskForce && distanceNmi(taskForce.position, other.position) <= ALONGSIDE_NMI).map(other => other.id),
+        offBase: state.bases.find(base => {
+          const record = world.data.bases[base.id]
+          return base.side !== side && record !== undefined && distanceNmi(taskForce.position, record.position) <= OFF_BASE_NMI
+        })?.id,
+        troops: troopsView(world, taskForce.cargo?.troops ?? []),
+        ...(taskForce.cargo && { cargo: { ...taskForce.cargo, troops: taskForce.cargo.troops.map(each => ({ ...each })), capacity: { ...taskForce.cargo.capacity } } }),
+        ...(taskForce.patrol && { patrol: { ...taskForce.patrol, centre: { ...taskForce.patrol.centre } } }),
+        ...(taskForce.convoy && { convoy: { ...taskForce.convoy } }),
+        ...(taskForce.landing && { landing: { ...taskForce.landing } }),
       }
     }),
     bases: state.bases.flatMap(base => {
@@ -619,6 +734,14 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         side: base.side,
         ...(record.airfield && { airfield: { ...record.airfield, ...(base.side === side && { damage: base.airfieldDamage ?? 0 }) } }),
         ships: base.side === side ? own.filter(ship => ship.base === base.id).flatMap(ship => views.get(ship.id) ?? []) : [],
+        ...(base.side === side && { stocks: { oilTons: Math.round(base.oilTons), suppliesTons: Math.round(base.suppliesTons), roomOilTons: roomOf(record).oilTons, roomSuppliesTons: roomOf(record).suppliesTons } }),
+        shipping: base.side !== side ? [] : Object.entries(base.shipping).flatMap(([classId, count]): ShippingView[] => {
+          const shipClass = world.data.classes[classId]
+          return shipClass && count > 0 ? [{ classId, name: shipClass.name, type: shipClass.type, count, ...carries(shipClass) }] : []
+        }).sort((a, b) => a.name.localeCompare(b.name)),
+        garrison: base.side === side ? troopsView(world, base.garrison) : [],
+        ...(base.side === side && base.building !== undefined && { building: base.building }),
+        ...(base.ashore && { ashore: { side: base.ashore.side, ...(base.ashore.side === side && { men: menOf(base.ashore.troops) }) } }),
       }]
     }),
     expected,
@@ -685,6 +808,8 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
       const shipClass = record && world.data.classes[record.class]
       return ship.sunk && record && shipClass ? [{ id: ship.id, name: record.name, navy: record.navy, type: shipClass.type, time: ship.sunk.time, position: { ...ship.sunk.position }, how: ship.sunk.how }] : []
     }),
+    flotillas: flotillaViews(state, world, side),
+    staff: { ...state.staff },
     ...(detail && { detail }),
   }
 }

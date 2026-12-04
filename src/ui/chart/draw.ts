@@ -1,6 +1,7 @@
 import { type GeoPermissibleObjects, type GeoProjection, geoArea, geoDistance, geoPath } from 'd3-geo'
 import type { Side } from '../../sim/unit/taskForce.ts'
-import type { BaseView, BattleView, ContactView, FlightView, RaidView, TaskForceView } from '../../sim/view.ts'
+import type { BaseView, BattleView, ContactView, FlightView, FlotillaView, RaidView, TaskForceView } from '../../sim/view.ts'
+import { CRAFT_KIND_LABELS } from '../labels.ts'
 import { BATTLE_SCALE, drawBattle } from './battle.ts'
 import { CHART_EAST, CHART_NORTH, CHART_SOUTH, CHART_WEST, chartLon, fromChartLon } from '../../sim/world/extent.ts'
 import { type Position, destination } from '../../sim/world/geometry.ts'
@@ -19,6 +20,8 @@ export interface ChartScene {
   contacts: readonly ContactView[]
   flights: readonly FlightView[]
   raids: readonly RaidView[]
+  /** The small craft layer: empty when it is switched off. */
+  flotillas: readonly FlotillaView[]
   /** The war's time, for a contact's age. */
   time: number
   selectedContactId: number | undefined
@@ -369,6 +372,42 @@ function drawTaskForce(context: CanvasRenderingContext2D, { view, selectedId }: 
   names.push({ text: taskForce.name, x: x + radius + 8, y: y + 4, font: '600 12px system-ui, sans-serif', rank: selected ? 0 : 1 })
 }
 
+/** Flotillas are named from this many pixels to a degree; further out they are only their markers. */
+const FLOTILLA_NAMES_SCALE = 40
+
+/**
+ * A flotilla of small craft: a small triangle, beside the base or task force it is with, in its side's colour. Close
+ * in it is as many small marks as it has craft, in rows, thinning as it takes losses.
+ */
+function drawFlotilla(context: CanvasRenderingContext2D, { view }: ChartScene, flotilla: FlotillaView, nth: number): void {
+  const at = project(view, flotilla.position)
+  if (!at) return
+  const colour = flotilla.own ? COLOURS.own : COLOURS.enemy
+  // Those lying together are set out in a row below what they are with.
+  const moving = flotilla.own && flotilla.base === undefined && flotilla.taskForceId === undefined
+  const x = at.x + (moving ? 0 : -8 + nth * 9)
+  const y = at.y + (moving ? 0 : 13)
+  context.lineWidth = 1
+  context.strokeStyle = colour
+  context.fillStyle = flotilla.own ? COLOURS.ownFill : COLOURS.enemy
+  if (view.camera.scale >= BATTLE_SCALE) {
+    const shown = Math.min(flotilla.count, 48)
+    for (let each = 0; each < shown; each++) context.fillRect(x + (each % 8) * 4, y + Math.floor(each / 8) * 4, 2, 2)
+  } else {
+    context.beginPath()
+    context.moveTo(x, y - 4)
+    context.lineTo(x + 4, y + 3)
+    context.lineTo(x - 4, y + 3)
+    context.closePath()
+    context.fill()
+    context.stroke()
+  }
+  if (view.camera.scale >= FLOTILLA_NAMES_SCALE || moving || !flotilla.own) {
+    const kind = (flotilla.count === 1 ? CRAFT_KIND_LABELS[flotilla.kind].one : CRAFT_KIND_LABELS[flotilla.kind].many).toLowerCase()
+    names.push({ text: flotilla.own ? `${flotilla.count} ${kind}` : `About ${flotilla.count} ${kind}`, x: x + 7, y: y + 4 + (moving ? 0 : nth * 11), font: '10px system-ui, sans-serif', rank: 3, ...(!flotilla.own && { colour: COLOURS.enemy }) })
+  }
+}
+
 /** How long ago, briefly: "25 min", "7 h", "3 d". */
 /** An aircraft seen from above, nose up the screen, about ten pixels long. */
 const AIRCRAFT = new Path2D('M0 -6 L1.2 -1.5 L6 0.5 L6 2 L1.2 1.2 L0.8 4.5 L2.5 5.6 L2.5 6.4 L0 5.8 L-2.5 6.4 L-2.5 5.6 L-0.8 4.5 L-1.2 1.2 L-6 2 L-6 0.5 L-1.2 -1.5 Z')
@@ -479,6 +518,13 @@ export function drawChart(context: CanvasRenderingContext2D, scene: ChartScene, 
   const selected = scene.taskForces.find(taskForce => taskForce.id === scene.selectedId)
   if (selected) drawRoute(context, scene, selected, path)
   for (const base of scene.bases) drawBase(context, scene, base)
+  const together = new Map<string, number>()
+  for (const flotilla of scene.flotillas) {
+    const key = flotilla.base ?? (flotilla.taskForceId === undefined ? `f${flotilla.id}` : `t${flotilla.taskForceId}`)
+    const nth = together.get(key) ?? 0
+    together.set(key, nth + 1)
+    drawFlotilla(context, scene, flotilla, nth)
+  }
   for (const contact of scene.contacts) drawContact(context, scene, contact)
   for (const taskForce of scene.taskForces) drawTaskForce(context, scene, taskForce)
   for (const flight of scene.flights) if (flight.aloft && flight.mission !== 'cap' && flight.phase !== 'formingUp' && flight.phase !== 'circling') drawAircraft(context, scene, flight.position, flight.heading, true, flight.aircraft > 1 ? String(flight.aircraft) : undefined)

@@ -6,3 +6,24 @@
   from strengths, supply, and air and naval support. The game doesn't model ground manoeuvre.
 - A captured base changes owner. Airfield sites (data) can be built up over time by the holder, as Henderson Field
   was.
+
+## As built (step 8)
+
+Code in `src/sim/land/invasion.ts`; the order is `Land`. Every rate is a judgement (my call).
+
+- **Garrisons** are the formations of `groundUnits/` at their stations on the day, each a count of men. They can be
+  embarked whole in transports and landed anywhere.
+- **A landing** is ordered from a task force with troops aboard lying within 10 nautical miles of an enemy base.
+  Each hour 600 men and 150 tons of supplies go ashore, more with landing craft in company; against a garrison up
+  to 15% of a wave is lost on the way in. A base with no garrison falls to the first wave.
+- **The fight ashore** is settled once a day. Each side's strength is its men; the defenders count half as much
+  again for being dug in; a side out of supplies counts half; a side with battleships, cruisers or destroyers
+  within 15 nautical miles counts a quarter more. Each loses 5% of the other's strength, give or take a quarter.
+  When the garrison is gone the base is taken; when the landing is, it has failed.
+- **A base taken** changes hands with half its oil and supplies. Ships in port that can sail get away as a task
+  force bound for the nearest of their side's ports; those laid up are scuttled. Merchant ships, flotillas and
+  aircraft there are lost.
+- **Construction.** Where a base has a site for a strip and none built, 500 men with supplies build one: 30 days
+  for the Allies, 60 for Japan.
+- **Not built:** coastal and anti-aircraft guns, air support in the fight ashore, shore bombardment of a
+  garrison, and the enemy's own invasions, which wait for the theatre AI (step 9).
