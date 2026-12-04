@@ -102,6 +102,8 @@ export const aircraftSchema = z.strictObject({
   /** The navy or air force that flew it, by its country's navy. */
   navy,
   role: z.enum(AIRCRAFT_ROLES),
+  /** On floats, so worked from the water, where its role would not say so: a float fighter. */
+  floats: z.boolean().optional(),
   /** Whether it could fly from a carrier's deck. */
   carrier: z.boolean(),
   /** The day it entered service. */
@@ -367,6 +369,86 @@ const scenarioAirGroup = z.strictObject({
   squadrons: z.array(z.strictObject({ name: z.string().min(1), aircraft: id, count: z.number().int().positive(), experience: z.enum(EXPERIENCE) })).min(1),
 })
 
+/** One per line, in name order. */
+export const CRAFT_KINDS = [
+  'barge',
+  'landingCraft',
+  'landingShip',
+  'minesweeper',
+  'motorTorpedoBoat',
+  'patrolCraft',
+  'submarineChaser',
+] as const
+
+/** A class of small craft: they sail, fight and are lost as a flotilla's count, never one by one. */
+export const craftSchema = z.strictObject({
+  name: z.string().min(1),
+  navy,
+  kind: z.enum(CRAFT_KINDS),
+  tons: z.number().positive(),
+  speedKnots: z.number().positive(),
+  enduranceNmi: z.number().positive(),
+  guns: z.array(z.strictObject({ gun: id, barrels: z.number().int().positive() })),
+  torpedoes: z.strictObject({ torpedo: id, tubes: z.number().int().positive() }).optional(),
+  depthCharges: z.number().int().positive().optional(),
+  sonar: z.boolean().optional(),
+  /** What one craft lands or carries. */
+  carries: z.strictObject({ troops: z.number().int().positive().optional(), cargoTons: z.number().positive().optional() }).optional(),
+  crew: z.number().int().positive(),
+  ...sourced,
+})
+
+/**
+ * When a flotilla or a stock of merchant ships is there: in a war opening on `scenario`, from its first day; or, with
+ * `from`, arriving on that date in any war then under way (new building, or ships sent from another theatre).
+ */
+const present = {
+  scenario: date.optional(),
+  from: date.optional(),
+}
+
+/** A flotilla: so many craft of a class at a base. */
+export const flotillaSchema = z.strictObject({
+  name: z.string().min(1),
+  navy,
+  craft: id,
+  count: z.number().int().positive(),
+  base: id,
+  ...present,
+  ...sourced,
+})
+
+/** Merchant ships of a class at a base: unnamed, and a count until a convoy takes them to sea. */
+export const merchantSchema = z.strictObject({
+  navy,
+  class: id,
+  count: z.number().int().positive(),
+  base: id,
+  ...present,
+  ...sourced,
+})
+
+/** One per line, in name order. */
+export const GROUND_SERVICES = [
+  'army',
+  'marines',
+  'navalLanding',
+] as const
+
+/** A named formation of troops. */
+export const groundUnitSchema = z.strictObject({
+  name: z.string().min(1),
+  navy,
+  service: z.enum(GROUND_SERVICES),
+  men: z.number().int().positive(),
+  /**
+   * Where it was, in date order: the first is when it came into the theatre. A war finds it at the last on or before
+   * its opening, and lost if the enemy holds that base by then; one that comes later arrives at its first.
+   */
+  stations: z.array(z.strictObject({ from: date, base: id })).min(1),
+  ...sourced,
+})
+
 /** A scenario's air groups: `air.json` in its folder. */
 export const scenarioAirSchema = z.strictObject({
   groups: z.array(scenarioAirGroup),
@@ -419,6 +501,10 @@ export type ShipClass = z.infer<typeof classSchema>
 export type ShipRecord = z.infer<typeof shipSchema>
 export type Sensor = z.infer<typeof sensorSchema>
 export type Base = z.infer<typeof baseSchema>
+export type Craft = z.infer<typeof craftSchema>
+export type Flotilla = z.infer<typeof flotillaSchema>
+export type GroundUnit = z.infer<typeof groundUnitSchema>
+export type Merchant = z.infer<typeof merchantSchema>
 export type ScenarioNavy = z.infer<typeof scenarioNavySchema>
 /** A scenario with every navy's ships together. */
 export type Scenario = z.infer<typeof scenarioSchema> & Pick<ScenarioNavy, 'forces' | 'ports' | 'laidUp' | 'elsewhere'> & { airGroups: ScenarioAirGroup[] }
@@ -431,7 +517,11 @@ export interface GameData {
   aircraft: Record<string, Aircraft>
   bases: Record<string, Base>
   classes: Record<string, ShipClass>
+  craft: Record<string, Craft>
+  flotillas: Record<string, Flotilla>
+  groundUnits: Record<string, GroundUnit>
   guns: Record<string, Gun>
+  merchants: Record<string, Merchant>
   rangeTables: Record<string, RangeTable>
   scenarios: Record<string, Scenario>
   sensors: Record<string, Sensor>
@@ -447,7 +537,11 @@ export const DATA_KINDS = {
   aircraft: aircraftSchema,
   bases: baseSchema,
   classes: classSchema,
+  craft: craftSchema,
+  flotillas: flotillaSchema,
+  groundUnits: groundUnitSchema,
   guns: gunSchema,
+  merchants: merchantSchema,
   rangeTables: rangeTableSchema,
   sensors: sensorSchema,
   ships: shipSchema,

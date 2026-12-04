@@ -69,6 +69,43 @@ Naval Battles II's files.
 - **USS Quincy (CA-39)** was added for the Savo Island bench: her class, and her arrival at San Diego from the
   Atlantic on 19 June 1942, are from memory and flagged in her file.
 
+## The rest of step 3b: later ships, auxiliaries, submarines, escorts, bases, shipping and troops
+
+Compiled in one session with no reference book open, so every file from it says UNSURE where its figures are from
+memory. What was read from a source and what was not:
+
+- **Classes** (about 200 more, `classes/`): every figure from memory. Several stand for more than one class or type
+  and say so in their notes: Junsen, Kaidai and Kaichu submarines, the War Emergency Programme destroyers (Q to Z),
+  the Ruler and Attacker escort carriers, each merchant type, the merchant seaplane tenders and armed merchant
+  cruisers. Alaska is typed as a battlecruiser. Queen Elizabeth and Valiant use the "warspite" class.
+- **Ships' commissioning and fate** (about 1,900 more, `ships/`): read from Wikipedia's API, from each ship's own
+  article's summary box, or, for Japanese escorts and older submarines with no article of their own, from the
+  table of ships in their class's article. A ship lost after 2 September 1945 counts as having survived. A few
+  auxiliaries with no article are from memory and say so.
+- **When a ship reached the theatre** (`joins` in her file): for American and British ships, the first dated
+  sentence of her article that names a place in the theatre after she commissioned ("recorded"), which is a
+  heuristic and wrong for some; where the article gives none, 120 days after commissioning ("estimated"). The
+  larger British ships' dates are from memory instead. A Japanese ship joins at Kure the day she commissioned, and
+  an Australian one at Sydney. A ship whose article never places her in the theatre is left out, so the count of
+  destroyer escorts and frigates is those that came to the Pacific.
+- **Where the new ships lie on the two start dates**: by rule, not by record (each says "Placed by rule"): Japanese
+  submarines at Kwajalein and Truk, American submarines at Manila and Pearl Harbor (Fremantle and Pearl Harbor in
+  June 1942), auxiliaries at their fleets' main bases, with a short table of exceptions for the Asiatic Fleet and
+  the Japanese seaplane carriers, minelayers and tenders.
+- **Bases** (183 more, `bases/`): positions, the dates they changed hands, and `airfield.landFrom` (the day a strip
+  built during the war was first fit to fly from) from memory. A position that fell on land in the land mask was
+  moved to the nearest open water, and its file says how far. Thailand's ports are Japan's from 8 December 1941,
+  and the French islands and Dili are entered under the navy that held them.
+- **Small craft** (`craft/`), **flotillas** (`flotillas/`) and **merchant shipping** (`merchants/`): classes and
+  counts from memory, the counts round figures judged from each navy's tonnage and the craft it is known to have had.
+  Stocks are given for each start date; ships built or sent later arrive in batches on a date. Dutch small craft
+  and the American fast transports converted from destroyers are not in yet.
+- **Ground units** (`groundUnits/`, 218): formations, their strength and where they were on dates up to June 1942,
+  and for later arrivals the base they first came to, all from memory.
+
+Not found: public-domain profile drawings of auxiliaries and submarines, so the eleven new ship types borrow other
+types' silhouettes (`art/silhouettes/README.md`).
+
 ## Radar
 
 - `src/data/sensors/` has one file per set, with the day it first went to sea and the range at which it finds a

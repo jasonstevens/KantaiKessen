@@ -1,0 +1,19 @@
+{
+  "name": "Yokosuka 1st Special Naval Landing Force (parachute)",
+  "navy": "japan",
+  "service": "navalLanding",
+  "men": 850,
+  "stations": [
+    {
+      "from": "1941-12-08",
+      "base": "takao"
+    },
+    {
+      "from": "1942-01-11",
+      "base": "menado"
+    }
+  ],
+  "sources": [
+    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+  ]
+}

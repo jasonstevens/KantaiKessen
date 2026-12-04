@@ -1,0 +1,24 @@
+{
+  "name": "No. 13-class submarine chaser",
+  "navy": "japan",
+  "kind": "submarineChaser",
+  "tons": 438,
+  "speedKnots": 16,
+  "enduranceNmi": 3500,
+  "guns": [
+    {
+      "gun": "ijn-8cm-40-3rd-year-type",
+      "barrels": 1
+    },
+    {
+      "gun": "ijn-13mm-76-type-93",
+      "barrels": 2
+    }
+  ],
+  "depthCharges": 36,
+  "sonar": true,
+  "crew": 68,
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

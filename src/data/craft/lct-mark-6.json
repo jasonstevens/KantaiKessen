@@ -1,0 +1,21 @@
+{
+  "name": "LCT Mark 6 tank landing craft",
+  "navy": "unitedStates",
+  "kind": "landingCraft",
+  "tons": 309,
+  "speedKnots": 8,
+  "enduranceNmi": 700,
+  "guns": [
+    {
+      "gun": "usn-20mm-70-oerlikon",
+      "barrels": 2
+    }
+  ],
+  "carries": {
+    "cargoTons": 150
+  },
+  "crew": 12,
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

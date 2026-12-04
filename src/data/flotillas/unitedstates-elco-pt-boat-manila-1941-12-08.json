@@ -1,0 +1,11 @@
+{
+  "name": "Motor torpedo boats, Manila Bay",
+  "navy": "unitedStates",
+  "craft": "elco-pt-boat",
+  "count": 6,
+  "base": "manila",
+  "scenario": "1941-12-08",
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

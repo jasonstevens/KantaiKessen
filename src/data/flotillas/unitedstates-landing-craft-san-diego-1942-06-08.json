@@ -1,0 +1,11 @@
+{
+  "name": "Landing craft, San Diego",
+  "navy": "unitedStates",
+  "craft": "landing-craft",
+  "count": 160,
+  "base": "san-diego",
+  "scenario": "1942-06-08",
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

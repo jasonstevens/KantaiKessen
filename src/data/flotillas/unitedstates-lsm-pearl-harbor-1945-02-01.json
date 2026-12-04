@@ -1,0 +1,11 @@
+{
+  "name": "Medium landing ships, Pearl Harbor",
+  "navy": "unitedStates",
+  "craft": "lsm",
+  "count": 50,
+  "base": "pearl-harbor",
+  "from": "1945-02-01",
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "navy": "unitedStates",
+  "class": "attack-transport",
+  "count": 60,
+  "base": "san-diego",
+  "from": "1945-02-01",
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

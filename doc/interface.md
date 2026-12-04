@@ -111,7 +111,8 @@
     with it; each repair party's place, strength and task; the officer's assessment and recommendations; decisions
     waiting for the captain; a log of the damage as it happened.
   - Flight deck: the deck and hangar with every aircraft's state, the launch and recovery queue, what's airborne.
-  - Air operations: plan searches, patrols and strikes for a carrier force or an airfield.
+  - Air operations: plan searches, patrols and strikes for a carrier force or an airfield, and transfer aircraft to
+    another base or ship (`doc/simulation/air.md`).
   - Base: facilities, stores, air groups, ships in port, the repair queue, garrison.
   - Intelligence: contacts, the enemy's known order of battle, sinkings claimed and confirmed.
   - War: losses, bases, score against history.

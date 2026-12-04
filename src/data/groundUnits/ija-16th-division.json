@@ -1,0 +1,23 @@
+{
+  "name": "16th Division",
+  "navy": "japan",
+  "service": "army",
+  "men": 14000,
+  "stations": [
+    {
+      "from": "1941-12-08",
+      "base": "amami-oshima"
+    },
+    {
+      "from": "1941-12-24",
+      "base": "legaspi"
+    },
+    {
+      "from": "1942-01-02",
+      "base": "manila"
+    }
+  ],
+  "sources": [
+    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+  ]
+}

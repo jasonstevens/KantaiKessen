@@ -1,0 +1,11 @@
+{
+  "name": "Minesweepers, Mako",
+  "navy": "japan",
+  "craft": "ijn-minesweeper-no-13",
+  "count": 6,
+  "base": "mako",
+  "scenario": "1941-12-08",
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

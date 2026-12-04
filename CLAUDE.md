@@ -32,7 +32,8 @@ The design is in `doc/` (start at `doc/README.md`); `doc/build-order.md` says wh
 - Historical data (the user's rule): "Keep any data historical that can be, and only generate where we don't have
   data." Every data file names its sources, and `doc/data/sources.md` says how each kind was made.
 - Data is one entry per file in `src/data/`, and its tests check the rule every entry must follow, never a list of
-  entries.
+  entries. The app gets it as one module, `virtual:game-data` (`vite.config.ts`), so the dev server isn't asked for
+  thousands of files.
 - Lists that grow: a union, registry or switch that gains a member per feature (the `Command` union, the worker's
   messages) keeps one member per line in name order, so branches adding to it don't collide.
 - Units: positions in degrees (longitude -180 to 180), distances in nautical miles, speeds in knots, time in seconds

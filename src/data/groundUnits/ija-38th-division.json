@@ -1,0 +1,23 @@
+{
+  "name": "38th Division",
+  "navy": "japan",
+  "service": "army",
+  "men": 14000,
+  "stations": [
+    {
+      "from": "1941-12-08",
+      "base": "amoy"
+    },
+    {
+      "from": "1941-12-25",
+      "base": "hong-kong"
+    },
+    {
+      "from": "1942-02-16",
+      "base": "palembang"
+    }
+  ],
+  "sources": [
+    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+  ]
+}

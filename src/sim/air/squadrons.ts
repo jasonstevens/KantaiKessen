@@ -1,6 +1,7 @@
 import { shipPosition } from '../combat/damage.ts'
 import { nextRandom } from '../core/random.ts'
 import type { Aircraft, Base, Experience, ShipClass } from '../data/schema.ts'
+import { timeOfDate } from '../data/check.ts'
 import { classOf } from '../logistics/fuel.ts'
 import type { BaseState, ShipState, SimState, World } from '../state.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
@@ -128,7 +129,22 @@ export function homeInfo(state: SimState, world: World, home: Home): HomeInfo | 
 
 /** Whether an aircraft is one that works from the water. */
 export function fromWater(aircraft: Aircraft): boolean {
-  return aircraft.role === 'floatplane' || aircraft.role === 'flyingBoat'
+  return aircraft.role === 'floatplane' || aircraft.role === 'flyingBoat' || aircraft.floats === true
+}
+
+/** Whether a seaplane tender or seaplane carrier of a side lies at a base: she makes its anchorage a seaplane base while she is there. */
+export function tended(state: SimState, world: World, baseId: string, side: Side): boolean {
+  return state.ships.some(ship => {
+    if (ship.base !== baseId || ship.side !== side || ship.sunk || ship.elsewhere || ship.taskForceId !== undefined) return false
+    const type = classOf(world.data, ship.id)?.type
+    return type === 'seaplaneTender' || type === 'seaplaneCarrier'
+  })
+}
+
+/** Whether a base has a strip land aircraft can use: one it had when the war opened, or one built since. */
+export function hasStrip(state: SimState, record: Base, base: SimState['bases'][number]): boolean {
+  if (!record.airfield?.land) return false
+  return base.strip ?? (record.airfield.landFrom === undefined || timeOfDate(record.airfield.landFrom) <= state.startTime)
 }
 
 /** Past this much list a carrier can't work aircraft. */
@@ -138,11 +154,11 @@ const DECK_LIST_DEGREES = 8
  * Why a home can't fly an aircraft of a type just now, or undefined if it can. With `landing`, why it can't take one
  * coming down: a cratered field still can, between the holes.
  */
-export function cannotOperate(state: SimState, info: HomeInfo, aircraft: Aircraft, landing = false): string | undefined {
+export function cannotOperate(state: SimState, world: World, info: HomeInfo, aircraft: Aircraft, landing = false): string | undefined {
   if (info.kind === 'base') {
+    if (fromWater(aircraft)) return info.record.airfield?.seaplanes || tended(state, world, info.base.id, info.side) ? undefined : 'Seaplanes can\'t work from there without a tender.'
     if (!info.record.airfield) return 'There is no airfield there.'
-    if (fromWater(aircraft)) return info.record.airfield.seaplanes ? undefined : 'Seaplanes can\'t work from there.'
-    if (!info.record.airfield.land) return 'There is no airfield for land aircraft there.'
+    if (!hasStrip(state, info.record, info.base)) return 'There is no airfield for land aircraft there.'
     return !landing && (info.base.airfieldDamage ?? 0) >= 0.5 ? 'The airfield is out of action.' : undefined
   }
   if (!info.taskForce) return 'She is in port.'

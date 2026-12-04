@@ -1,0 +1,15 @@
+{
+  "name": "3rd Special Base Force",
+  "navy": "japan",
+  "service": "navalLanding",
+  "men": 2600,
+  "stations": [
+    {
+      "from": "1943-02-15",
+      "base": "tarawa"
+    }
+  ],
+  "sources": [
+    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+  ]
+}

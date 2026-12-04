@@ -1,0 +1,19 @@
+{
+  "name": "Maizuru 3rd Special Naval Landing Force",
+  "navy": "japan",
+  "service": "navalLanding",
+  "men": 1250,
+  "stations": [
+    {
+      "from": "1942-05-20",
+      "base": "ominato"
+    },
+    {
+      "from": "1942-06-07",
+      "base": "kiska"
+    }
+  ],
+  "sources": [
+    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+  ]
+}

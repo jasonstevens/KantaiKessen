@@ -1,0 +1,21 @@
+{
+  "name": "LCI(L) infantry landing craft",
+  "navy": "unitedStates",
+  "kind": "landingCraft",
+  "tons": 387,
+  "speedKnots": 15.5,
+  "enduranceNmi": 4000,
+  "guns": [
+    {
+      "gun": "usn-20mm-70-oerlikon",
+      "barrels": 4
+    }
+  ],
+  "carries": {
+    "troops": 188
+  },
+  "crew": 24,
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Patrol craft, Pearl Harbor",
+  "navy": "unitedStates",
+  "craft": "pc-461",
+  "count": 6,
+  "base": "pearl-harbor",
+  "from": "1942-10-01",
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

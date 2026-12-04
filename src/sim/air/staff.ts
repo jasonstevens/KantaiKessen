@@ -134,7 +134,7 @@ function readyAt(state: SimState, world: World, info: HomeInfo, squadrons: Squad
     if (squadron.strength <= 0) return []
     const aircraft = world.data.aircraft[squadron.aircraft]
     const count = available(state, squadron)
-    return aircraft && count > 0 && !cannotOperate(state, info, aircraft) ? [{ squadron, aircraft, count }] : []
+    return aircraft && count > 0 && !cannotOperate(state, world, info, aircraft) ? [{ squadron, aircraft, count }] : []
   })
 }
 

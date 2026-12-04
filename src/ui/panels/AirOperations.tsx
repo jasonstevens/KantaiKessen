@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { AirTransfer } from './AirTransfer.tsx'
 import type { Command } from '../../sim/command.ts'
 import type { Home } from '../../sim/air/types.ts'
 import type { Side } from '../../sim/unit/taskForce.ts'
@@ -216,6 +217,7 @@ export function AirOperations({ squadrons, flights, orders, contacts, bases, sid
           <p className="hint">Fighters sent go as escort. A strike flies to where the contact should be when it arrives, and hunts round it if the sea is empty.</p>
         </form>
       )}
+      <AirTransfer squadrons={squadrons} bases={bases} side={side} at={at} onCommand={onCommand} />
     </section>
   )
 }

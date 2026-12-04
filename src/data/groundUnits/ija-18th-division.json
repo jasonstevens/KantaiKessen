@@ -1,0 +1,23 @@
+{
+  "name": "18th Division",
+  "navy": "japan",
+  "service": "army",
+  "men": 15000,
+  "stations": [
+    {
+      "from": "1941-12-08",
+      "base": "samah"
+    },
+    {
+      "from": "1942-02-15",
+      "base": "singapore"
+    },
+    {
+      "from": "1942-04-08",
+      "base": "rangoon"
+    }
+  ],
+  "sources": [
+    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+  ]
+}

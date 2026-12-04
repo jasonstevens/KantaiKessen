@@ -27,6 +27,7 @@ export const AIR_MISSIONS = [
   'cap',
   'search',
   'strike',
+  'transfer',
 ] as const
 
 export type AirMission = (typeof AIR_MISSIONS)[number]
@@ -86,6 +87,8 @@ export interface Flight {
   search?: { fromBearing: number; toBearing: number; rangeNmi: number }
   /** A search aircraft holding a task force in sight until a time. */
   shadowing?: { taskForceId: number; until: SimTime }
+  /** A transfer's new home, until it has formed up and taken it as its own. */
+  transferTo?: Home
   /** When its fuel is gone. */
   enduranceEnds?: SimTime
   /** Still carrying its bombs or torpedoes. */

@@ -1,0 +1,10 @@
+{
+  "navy": "japan",
+  "class": "japanese-tanker",
+  "count": 28,
+  "base": "tokuyama",
+  "scenario": "1941-12-08",
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

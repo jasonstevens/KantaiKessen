@@ -1,0 +1,11 @@
+{
+  "name": "Landing barges, Amami Oshima",
+  "navy": "japan",
+  "craft": "daihatsu",
+  "count": 30,
+  "base": "amami-oshima",
+  "scenario": "1941-12-08",
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

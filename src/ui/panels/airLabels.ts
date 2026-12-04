@@ -28,6 +28,7 @@ export const MISSION_LABELS: Record<AirMission, string> = {
   cap: 'Combat air patrol',
   search: 'Search',
   strike: 'Strike',
+  transfer: 'Transfer',
 }
 
 /** One per line, in name order. */

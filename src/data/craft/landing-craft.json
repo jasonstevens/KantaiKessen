@@ -1,0 +1,17 @@
+{
+  "name": "Landing craft (LCVP and LCM)",
+  "navy": "unitedStates",
+  "kind": "landingCraft",
+  "tons": 26,
+  "speedKnots": 9,
+  "enduranceNmi": 100,
+  "guns": [],
+  "carries": {
+    "troops": 36,
+    "cargoTons": 8
+  },
+  "crew": 4,
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "navy": "newZealand",
+  "class": "empire-cargo-ship",
+  "count": 8,
+  "base": "auckland",
+  "scenario": "1942-06-08",
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

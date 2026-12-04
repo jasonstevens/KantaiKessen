@@ -1,0 +1,10 @@
+{
+  "navy": "japan",
+  "class": "standard-cargo-ship-2a",
+  "count": 30,
+  "base": "kobe",
+  "from": "1944-10-01",
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

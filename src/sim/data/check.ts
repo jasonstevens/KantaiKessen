@@ -103,6 +103,39 @@ export function checkData(data: GameData, mask: LandMask): string[] {
     for (const owner of base.owners) if (sideOf(owner.navy) !== owner.side) problems.push(`${at}: an owner's navy is not on its side.`)
   }
 
+  for (const [id, craft] of Object.entries(data.craft)) {
+    for (const mount of craft.guns) if (!data.guns[mount.gun]) problems.push(`craft/${id}: its gun "${mount.gun}" is not in guns/.`)
+    if (craft.torpedoes && !data.torpedoes[craft.torpedoes.torpedo]) problems.push(`craft/${id}: its torpedo "${craft.torpedoes.torpedo}" is not in torpedoes/.`)
+  }
+  /** A flotilla or a stock of merchant ships must be somewhere its side holds on the day it is first there. */
+  const stationed = (at: string, entry: { navy: Navy; base: string; scenario?: string | undefined; from?: string | undefined }): void => {
+    const day = entry.scenario ?? entry.from
+    if (!day || (entry.scenario !== undefined && entry.from !== undefined)) return void problems.push(`${at}: names one of a scenario or a date it arrives, not both or neither.`)
+    if (entry.scenario !== undefined && !data.scenarios[entry.scenario]) problems.push(`${at}: its scenario "${entry.scenario}" is not in scenarios/.`)
+    const base = data.bases[entry.base]
+    if (!base) return void problems.push(`${at}: its base "${entry.base}" is not in bases/.`)
+    if (ownerAt(base, timeOfDate(day))?.side !== sideOf(entry.navy)) problems.push(`${at}: its side does not hold "${entry.base}" on ${day}.`)
+  }
+  for (const [id, flotilla] of Object.entries(data.flotillas)) {
+    if (!data.craft[flotilla.craft]) problems.push(`flotillas/${id}: its craft "${flotilla.craft}" is not in craft/.`)
+    stationed(`flotillas/${id}`, flotilla)
+  }
+  for (const [id, merchant] of Object.entries(data.merchants)) {
+    const shipClass = data.classes[merchant.class]
+    if (!shipClass) problems.push(`merchants/${id}: its class "${merchant.class}" is not in classes/.`)
+    else if (!['cargoShip', 'oiler', 'transport'].includes(shipClass.type)) problems.push(`merchants/${id}: its class is not a cargo ship, an oiler or a transport.`)
+    stationed(`merchants/${id}`, merchant)
+  }
+  for (const [id, unit] of Object.entries(data.groundUnits)) {
+    const at = `groundUnits/${id}`
+    unit.stations.forEach((station, index) => {
+      const base = data.bases[station.base]
+      if (!base) return void problems.push(`${at}: its station "${station.base}" is not in bases/.`)
+      if (ownerAt(base, timeOfDate(station.from))?.side !== sideOf(unit.navy)) problems.push(`${at}: its side does not hold "${station.base}" on ${station.from}.`)
+      if (index > 0 && station.from <= (unit.stations[index - 1] as (typeof unit.stations)[number]).from) problems.push(`${at}: its stations are not in date order.`)
+    })
+  }
+
   for (const [id, scenario] of Object.entries(data.scenarios)) {
     const at = `scenarios/${id}`
     if (id !== scenario.start.date) problems.push(`${at}: its folder is not named for its start date.`)
@@ -169,8 +202,8 @@ export function checkData(data: GameData, mask: LandMask): string[] {
         }
         if (timeOfDate(aircraft.from) > start) problems.push(`${at}: ${squadron.name} at ${group_} flies ${squadron.aircraft} before it entered service.`)
         if (shipClass && !aircraft.carrier) problems.push(`${at}: ${squadron.name} in ${group_} flies ${squadron.aircraft}, which can't fly from a carrier.`)
-        const water = aircraft.role === 'floatplane' || aircraft.role === 'flyingBoat'
-        if (base?.airfield && !(water ? base.airfield.seaplanes : base.airfield.land)) problems.push(`${at}: ${squadron.name} at ${group_} flies ${squadron.aircraft}, which can't fly from there.`)
+        const water = aircraft.role === 'floatplane' || aircraft.role === 'flyingBoat' || aircraft.floats === true
+        if (base?.airfield && !(water ? base.airfield.seaplanes : base.airfield.land && (base.airfield.landFrom === undefined || timeOfDate(base.airfield.landFrom) <= start))) problems.push(`${at}: ${squadron.name} at ${group_} flies ${squadron.aircraft}, which can't fly from there.`)
       }
       // A deck park took a carrier past the figure her class is given, and further when she ferried aircraft; not by more than two fifths.
       if (shipClass && count > shipClass.aircraft.carried * 1.4) problems.push(`${at}: ${group_} carries ${count} aircraft, and her class ${shipClass.aircraft.carried}.`)

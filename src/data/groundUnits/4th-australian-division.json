@@ -1,0 +1,15 @@
+{
+  "name": "4th Australian Division",
+  "navy": "australia",
+  "service": "army",
+  "men": 12000,
+  "stations": [
+    {
+      "from": "1941-12-08",
+      "base": "fremantle"
+    }
+  ],
+  "sources": [
+    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+  ]
+}

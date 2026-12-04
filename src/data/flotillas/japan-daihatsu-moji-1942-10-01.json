@@ -1,0 +1,11 @@
+{
+  "name": "Landing barges, Moji",
+  "navy": "japan",
+  "craft": "daihatsu",
+  "count": 200,
+  "base": "moji",
+  "from": "1942-10-01",
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

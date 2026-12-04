@@ -1,0 +1,15 @@
+{
+  "name": "33rd Infantry Division",
+  "navy": "unitedStates",
+  "service": "army",
+  "men": 14000,
+  "stations": [
+    {
+      "from": "1943-07-12",
+      "base": "pearl-harbor"
+    }
+  ],
+  "sources": [
+    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+  ]
+}

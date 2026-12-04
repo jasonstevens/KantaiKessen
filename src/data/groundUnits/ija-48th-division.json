@@ -1,0 +1,23 @@
+{
+  "name": "48th Division",
+  "navy": "japan",
+  "service": "army",
+  "men": 15000,
+  "stations": [
+    {
+      "from": "1941-12-08",
+      "base": "takao"
+    },
+    {
+      "from": "1941-12-22",
+      "base": "lingayen"
+    },
+    {
+      "from": "1942-03-08",
+      "base": "surabaya"
+    }
+  ],
+  "sources": [
+    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+  ]
+}

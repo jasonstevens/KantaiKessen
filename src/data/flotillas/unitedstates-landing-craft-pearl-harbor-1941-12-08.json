@@ -1,0 +1,11 @@
+{
+  "name": "Landing craft, Pearl Harbor",
+  "navy": "unitedStates",
+  "craft": "landing-craft",
+  "count": 20,
+  "base": "pearl-harbor",
+  "scenario": "1941-12-08",
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

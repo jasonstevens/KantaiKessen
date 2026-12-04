@@ -83,3 +83,19 @@ Not built, or simpler than the plan:
 - Kamikazes.
 - Japanese army aircraft, and most land-based units after the opening days, are absent from `air.json`.
 - Carriers don't turn into the wind to launch.
+
+## Seaplanes, tenders and transfers (with step 3b)
+
+- A seaplane carrier is a ship with her own floatplane squadron, flown off her catapults or hoisted out. A seaplane
+  tender has none: lying in port (not in a task force at sea) she makes that base a seaplane base while she is
+  there, so flying boats and floatplanes can be moved to an anchorage that has no seaplane station of its own (my
+  call).
+- A float fighter (the A6M2-N; `floats` in its data) works from the water like a floatplane and flies combat air
+  patrol like a fighter (my call).
+- "Transfer" in "Air operations" moves aircraft to another of the side's bases or to another ship of the task
+  force: they arm for ten minutes, take off, and land at their new home as a squadron there. They go no further
+  than 1.8 times their radius, and nowhere their type can't work from. A ship with catapults takes only her own.
+  Sending aircraft from a base out to a carrier is in the simulation (`OrderTransfer`) but the panel doesn't offer
+  it yet.
+- A base's strip built during the war (`airfield.landFrom`) isn't there in a war that opens before that date: land
+  aircraft can't use the base until it is built (step 8).

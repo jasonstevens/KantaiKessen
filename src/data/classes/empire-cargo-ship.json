@@ -1,0 +1,70 @@
+{
+  "name": "British freighter",
+  "navy": "britain",
+  "type": "cargoShip",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 4000,
+    "fullLoadTons": 13500
+  },
+  "dimensions": {
+    "lengthM": 136,
+    "beamM": 17.4,
+    "draughtM": 8.2
+  },
+  "machinery": {
+    "shaftHorsepower": 2500,
+    "shafts": 1,
+    "boilers": 3,
+    "maxSpeedKnots": 11
+  },
+  "fuel": {
+    "tons": 1300,
+    "enduranceNmi": 11000,
+    "atKnots": 10
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 1,
+    "engineRooms": 1,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "rn-4in-40-mark-xii",
+      "mounts": 1,
+      "barrels": 1,
+      "placing": "centreline",
+      "antiAircraft": false
+    },
+    {
+      "gun": "rn-20mm-70-oerlikon",
+      "mounts": 4,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 55,
+  "carries": {
+    "cargoTons": 9500
+  },
+  "sources": [
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+  ],
+  "notes": "A merchant type, not one class: the figures are those of a ship typical of it. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+}

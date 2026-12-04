@@ -1,0 +1,11 @@
+{
+  "name": "Patrol craft, San Pedro",
+  "navy": "unitedStates",
+  "craft": "pc-461",
+  "count": 4,
+  "base": "san-pedro",
+  "scenario": "1942-06-08",
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

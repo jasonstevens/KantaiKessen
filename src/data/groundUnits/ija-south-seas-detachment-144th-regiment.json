@@ -1,0 +1,23 @@
+{
+  "name": "South Seas Detachment (144th Regiment)",
+  "navy": "japan",
+  "service": "army",
+  "men": 5000,
+  "stations": [
+    {
+      "from": "1941-12-08",
+      "base": "chichi-jima"
+    },
+    {
+      "from": "1941-12-10",
+      "base": "guam"
+    },
+    {
+      "from": "1942-01-23",
+      "base": "rabaul"
+    }
+  ],
+  "sources": [
+    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+  ]
+}

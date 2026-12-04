@@ -237,7 +237,7 @@ test('the enemy is shown only as contacts, which the message log and intelligenc
   await intelligence.getByRole('button', { name: 'Close' }).click()
   await expect(intelligence).toBeHidden()
 
-  // Search aircraft make the first sightings; Midway's lookouts sight the two destroyers come to shell it on the night
+  // Search aircraft and the lookouts ashore where the landings come in make the first sightings; Midway's lookouts sight the two destroyers come to shell it on the night
   // of 7 December, and then make them out.
   await page.getByRole('button', { name: '14,400×' }).click()
   await page.getByRole('button', { name: 'Resume' }).click()
@@ -245,9 +245,9 @@ test('the enemy is shown only as contacts, which the message log and intelligenc
   // The sighting stops the clock and says so, as "Alert settings" has it when first installed.
   const alerts = page.getByRole('region', { name: 'Alerts' })
   const sighted = alerts.getByRole('alert').filter({ hasText: 'Enemy force sighted.' })
-  await expect(sighted).toContainText(/Contact \d+ sighted(?: by aircraft)?: about \d+ ships?\. The clock has been paused\./, { timeout: 30_000 })
+  await expect(sighted).toContainText(/Contact \d+ sighted(?: by aircraft)?: [^.]+\. The clock has been paused\./, { timeout: 30_000 })
   await expect(page.getByRole('button', { name: 'Resume' })).toBeVisible()
-  await expect(log.getByText(/^Contact \d+ sighted(?: by aircraft)?: about \d+ ships?\.$/).first()).toBeVisible()
+  await expect(log.getByText(/^Contact \d+ sighted(?: by aircraft)?: [^.]+\.$/).first()).toBeVisible()
 
   // "Don't stop for these" turns that kind to "Show only", which the settings then show and keep.
   await sighted.getByRole('button', { name: "Don't stop for these" }).click()
@@ -262,7 +262,7 @@ test('the enemy is shown only as contacts, which the message log and intelligenc
   // Each contact made out stops the clock; it is run on until Midway's two destroyers are.
   const identified = alerts.getByRole('alert').filter({ hasText: 'Contact identified.' })
   const destroyers = log.getByText(/^Contact \d+ identified: 2 destroyers\.$/)
-  for (let stops = 0; stops < 12; stops++) {
+  for (let stops = 0; stops < 40; stops++) {
     await page.getByRole('button', { name: 'Resume' }).click()
     await expect(identified.first()).toBeVisible({ timeout: 30_000 })
     await expect(page.getByRole('button', { name: 'Resume' })).toBeVisible()

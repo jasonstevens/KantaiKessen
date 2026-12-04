@@ -1,0 +1,11 @@
+{
+  "name": "Motor torpedo boats, Nouméa",
+  "navy": "unitedStates",
+  "craft": "elco-pt-boat",
+  "count": 36,
+  "base": "noumea",
+  "from": "1944-03-01",
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

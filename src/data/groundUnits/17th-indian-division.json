@@ -1,0 +1,19 @@
+{
+  "name": "17th Indian Division",
+  "navy": "britain",
+  "service": "army",
+  "men": 14000,
+  "stations": [
+    {
+      "from": "1942-01-16",
+      "base": "rangoon"
+    },
+    {
+      "from": "1942-03-08",
+      "base": "chittagong"
+    }
+  ],
+  "sources": [
+    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+  ]
+}

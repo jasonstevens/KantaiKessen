@@ -198,6 +198,8 @@ export interface Engagement {
 export interface BaseState {
   id: string
   side: Side
+  /** Whether it has a strip for land aircraft, where that differs from what it had when the war opened: one built since. */
+  strip?: boolean
   /** How badly its airfield is cratered, 0 to 1; land aircraft can't fly from it past a half. */
   airfieldDamage?: number
   /** When its airfield was last bombed; unset until it first is. */

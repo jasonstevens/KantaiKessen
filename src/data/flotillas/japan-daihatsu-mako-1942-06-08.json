@@ -1,0 +1,11 @@
+{
+  "name": "Landing barges, Mako",
+  "navy": "japan",
+  "craft": "daihatsu",
+  "count": 10,
+  "base": "mako",
+  "scenario": "1942-06-08",
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

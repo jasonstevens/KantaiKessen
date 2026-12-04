@@ -1,0 +1,27 @@
+{
+  "name": "No. 1-class landing ship",
+  "navy": "japan",
+  "kind": "landingShip",
+  "tons": 1500,
+  "speedKnots": 22,
+  "enduranceNmi": 3700,
+  "guns": [
+    {
+      "gun": "ijn-12-7cm-40-type-89",
+      "barrels": 2
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "barrels": 15
+    }
+  ],
+  "depthCharges": 18,
+  "carries": {
+    "troops": 480,
+    "cargoTons": 260
+  },
+  "crew": 148,
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Motor torpedo boats, Midway",
+  "navy": "unitedStates",
+  "craft": "elco-pt-boat",
+  "count": 8,
+  "base": "midway",
+  "scenario": "1942-06-08",
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

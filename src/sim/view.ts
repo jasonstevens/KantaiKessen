@@ -434,7 +434,7 @@ function deckView(state: SimState, world: World, ship: ShipState, lifts: number)
     if (homeKey(squadron.home) !== key) continue
     const aircraft = world.data.aircraft[squadron.aircraft]
     if (!aircraft) continue
-    cannot ??= info ? cannotOperate(state, info, aircraft) : undefined
+    cannot ??= info ? cannotOperate(state, world, info, aircraft) : undefined
     const put = (to: DeckState, count: number): void => {
       if (count <= 0) return
       const entry = states[to].find(each => each.aircraft === squadron.aircraft)
@@ -633,7 +633,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
       const aircraft = world.data.aircraft[squadron.aircraft]
       if (squadron.side !== side || !aircraft) return []
       const info = homeInfo(state, world, squadron.home)
-      const cannot = info ? cannotOperate(state, info, aircraft) : 'Its ship is not in the theatre.'
+      const cannot = info ? cannotOperate(state, world, info, aircraft) : 'Its ship is not in the theatre.'
       const taskForceId = 'shipId' in squadron.home ? own.find(ship => 'shipId' in squadron.home && ship.id === squadron.home.shipId)?.taskForceId : undefined
       return [{
         id: squadron.id,

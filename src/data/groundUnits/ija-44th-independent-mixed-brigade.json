@@ -1,0 +1,15 @@
+{
+  "name": "44th Independent Mixed Brigade",
+  "navy": "japan",
+  "service": "army",
+  "men": 5000,
+  "stations": [
+    {
+      "from": "1944-07-01",
+      "base": "naha"
+    }
+  ],
+  "sources": [
+    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "9th Indian Division",
+  "navy": "britain",
+  "service": "army",
+  "men": 10000,
+  "stations": [
+    {
+      "from": "1941-12-08",
+      "base": "kota-bharu"
+    },
+    {
+      "from": "1941-12-09",
+      "base": "kuantan"
+    },
+    {
+      "from": "1942-01-01",
+      "base": "singapore"
+    }
+  ],
+  "sources": [
+    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+  ]
+}

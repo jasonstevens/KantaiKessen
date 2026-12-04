@@ -1,0 +1,15 @@
+{
+  "name": "15th Division",
+  "navy": "japan",
+  "service": "army",
+  "men": 13000,
+  "stations": [
+    {
+      "from": "1943-08-01",
+      "base": "bangkok"
+    }
+  ],
+  "sources": [
+    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+  ]
+}

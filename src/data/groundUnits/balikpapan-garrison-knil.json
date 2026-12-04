@@ -1,0 +1,15 @@
+{
+  "name": "Balikpapan garrison (KNIL)",
+  "navy": "netherlands",
+  "service": "army",
+  "men": 1100,
+  "stations": [
+    {
+      "from": "1941-12-08",
+      "base": "balikpapan"
+    }
+  ],
+  "sources": [
+    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+  ]
+}

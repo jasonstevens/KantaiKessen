@@ -41,7 +41,7 @@ const DITCH_AFTER_SECONDS = 1200
 /** How long a type takes to fuel and arm for a mission. */
 function armSeconds(aircraft: Aircraft, mission: AirMission): number {
   if (mission === 'cap') return 300
-  if (mission === 'search') return 600
+  if (mission === 'search' || mission === 'transfer') return 600
   if (aircraft.role === 'fighter' || aircraft.role === 'floatplane') return 900
   return aircraft.role === 'diveBomber' ? 1500 : 2100
 }
@@ -60,11 +60,16 @@ export function airSightNmi(state: SimState, at: Position): number {
   return light.level === 'twilight' ? clear * 0.5 : clear
 }
 
+/** How far aircraft fly one way to a new home, in their radii of action: with no fight to allow for, and nothing to carry. */
+const FERRY_RADII = 1.8
+
 export interface FlightPlan {
   mission: AirMission
   parts: FlightPart[]
   target?: FlightTarget
   search?: NonNullable<Flight['search']>
+  /** A transfer's new home. */
+  transferTo?: Home
   staff?: boolean
 }
 
@@ -72,6 +77,8 @@ export interface FlightPlan {
 export function planFlight(state: SimState, world: World, side: Side, plan: FlightPlan): Flight | string {
   const parts = plan.parts.filter(part => part.count > 0)
   if (parts.length === 0) return 'No aircraft were chosen.'
+  const to = plan.mission === 'transfer' && plan.transferTo ? homeInfo(state, world, plan.transferTo) : undefined
+  if (plan.mission === 'transfer' && (!to || to.side !== side)) return 'They can only move to a ship or base of their own side.'
   let home: Home | undefined
   let info: HomeInfo | undefined
   let arm = 0
@@ -85,10 +92,15 @@ export function planFlight(state: SimState, world: World, side: Side, plan: Flig
     home = squadron.home
     info ??= homeInfo(state, world, home)
     if (!info) return 'Its ship or base is not in the theatre.'
-    const why = cannotOperate(state, info, aircraft)
+    const why = cannotOperate(state, world, info, aircraft)
     if (why) return why
     if (!Number.isInteger(part.count) || part.count > available(state, squadron)) return `${squadron.name} has not that many aircraft ready.`
     if (plan.mission === 'cap' && aircraft.role !== 'fighter') return 'Only fighters fly a combat air patrol.'
+    if (to) {
+      if (to.kind === 'catapult') return 'A ship with catapults takes only her own aircraft.'
+      const there = cannotOperate(state, world, to, aircraft, true)
+      if (there) return there
+    }
     if ((plan.mission === 'strike' || plan.mission === 'baseAttack') && aircraft.role !== 'fighter' && !aircraft.bombs && !aircraft.torpedo) return `${squadron.name}'s aircraft carry no bombs or torpedoes.`
     arm = Math.max(arm, armSeconds(aircraft, plan.mission))
     knots = Math.min(knots, aircraft.cruiseKnots)
@@ -98,6 +110,8 @@ export function planFlight(state: SimState, world: World, side: Side, plan: Flig
   if (plan.target && distanceNmi(info.position, plan.target.position) > radius) return 'The target is beyond their radius.'
   if (plan.search && (plan.search.rangeNmi > radius * 1.2 || plan.search.rangeNmi < 10)) return 'The search is further than they can fly and return.'
   if (plan.search && parts.length !== 1) return 'A search is flown by one squadron.'
+  if (to && homeKey(plan.transferTo as Home) === homeKey(home)) return 'They are there already.'
+  if (to && distanceNmi(info.position, to.position) > radius * FERRY_RADII) return 'It is further than they can fly.'
   const flight: Flight = {
     id: state.nextId++,
     side,
@@ -114,6 +128,7 @@ export function planFlight(state: SimState, world: World, side: Side, plan: Flig
     armed: plan.mission === 'strike' || plan.mission === 'baseAttack',
     ...(plan.target && { target: { ...plan.target, position: { ...plan.target.position } } }),
     ...(plan.search && { search: { ...plan.search } }),
+    ...(to && plan.transferTo && { transferTo: { ...plan.transferTo } }),
     ...(plan.staff && { staff: true }),
   }
   state.flights.push(flight)
@@ -191,7 +206,7 @@ function divert(state: SimState, world: World, flight: Flight): Home | undefined
   const offer = (home: Home): void => {
     if (homeKey(home) === homeKey(flight.home)) return
     const info = homeInfo(state, world, home)
-    if (!info || info.side !== flight.side || types.some(aircraft => cannotOperate(state, info, aircraft, true) !== undefined)) return
+    if (!info || info.side !== flight.side || types.some(aircraft => cannotOperate(state, world, info, aircraft, true) !== undefined)) return
     const nmi = distanceNmi(flight.position, info.position)
     if (nmi <= reach && (!best || nmi < best.nmi)) best = { home, nmi }
   }
@@ -254,7 +269,7 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
   const landing = isAirborne(flight) || flight.phase === 'landing'
   const working = flight.phase !== 'outbound' && flight.phase !== 'onStation' && flight.phase !== 'formingUp'
   const types = working ? partsOf(state, world, flight).map(part => part.aircraft) : []
-  const blocked = info ? types.map(aircraft => cannotOperate(state, info, aircraft, landing)).find(why => why !== undefined) : 'gone'
+  const blocked = info ? types.map(aircraft => cannotOperate(state, world, info, aircraft, landing)).find(why => why !== undefined) : 'gone'
 
   if (!isAirborne(flight) && flight.phase !== 'landing') {
     // Still aboard or on the field: nothing moves while the home can't work aircraft.
@@ -319,7 +334,12 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
       if (info) flight.position = { ...info.position }
       if (state.time < (flight.phaseEnds ?? 0)) return
       if (flight.search) fanOut(state, flight, flight.position)
-      else flight.phase = flight.mission === 'cap' ? 'onStation' : 'outbound'
+      else if (flight.transferTo) {
+        // A transfer makes its new home its own, and from there on is a flight coming back to it.
+        rehome(state, flight, flight.transferTo)
+        delete flight.transferTo
+        turnHome(flight)
+      } else flight.phase = flight.mission === 'cap' ? 'onStation' : 'outbound'
       return
     }
     case 'onStation': {

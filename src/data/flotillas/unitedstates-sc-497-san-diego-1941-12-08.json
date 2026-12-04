@@ -1,0 +1,11 @@
+{
+  "name": "Submarine chasers, San Diego",
+  "navy": "unitedStates",
+  "craft": "sc-497",
+  "count": 2,
+  "base": "san-diego",
+  "scenario": "1941-12-08",
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

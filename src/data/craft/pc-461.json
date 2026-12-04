@@ -1,0 +1,28 @@
+{
+  "name": "PC-461-class patrol craft",
+  "navy": "unitedStates",
+  "kind": "patrolCraft",
+  "tons": 450,
+  "speedKnots": 20,
+  "enduranceNmi": 3000,
+  "guns": [
+    {
+      "gun": "usn-3in-50-mark-10",
+      "barrels": 1
+    },
+    {
+      "gun": "usn-40mm-56-bofors",
+      "barrels": 1
+    },
+    {
+      "gun": "usn-20mm-70-oerlikon",
+      "barrels": 3
+    }
+  ],
+  "depthCharges": 24,
+  "sonar": true,
+  "crew": 65,
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Auxiliary submarine chasers, Yokosuka",
+  "navy": "japan",
+  "craft": "ijn-auxiliary-submarine-chaser",
+  "count": 10,
+  "base": "yokosuka",
+  "scenario": "1942-06-08",
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

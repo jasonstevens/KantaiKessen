@@ -1,0 +1,23 @@
+{
+  "name": "1st Burma Division",
+  "navy": "britain",
+  "service": "army",
+  "men": 12000,
+  "stations": [
+    {
+      "from": "1941-12-08",
+      "base": "rangoon"
+    },
+    {
+      "from": "1942-03-08",
+      "base": "akyab"
+    },
+    {
+      "from": "1942-05-04",
+      "base": "chittagong"
+    }
+  ],
+  "sources": [
+    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+  ]
+}

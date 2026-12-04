@@ -1,0 +1,20 @@
+{
+  "name": "No. 1-class auxiliary submarine chaser",
+  "navy": "japan",
+  "kind": "submarineChaser",
+  "tons": 130,
+  "speedKnots": 11,
+  "enduranceNmi": 1000,
+  "guns": [
+    {
+      "gun": "ijn-13mm-76-type-93",
+      "barrels": 1
+    }
+  ],
+  "depthCharges": 22,
+  "sonar": true,
+  "crew": 32,
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

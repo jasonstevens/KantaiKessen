@@ -1,0 +1,11 @@
+{
+  "name": "Submarine chasers, San Francisco Bay",
+  "navy": "unitedStates",
+  "craft": "sc-497",
+  "count": 6,
+  "base": "san-francisco",
+  "scenario": "1942-06-08",
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

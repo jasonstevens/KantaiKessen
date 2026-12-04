@@ -1,0 +1,27 @@
+{
+  "name": "Sasebo Combined Special Naval Landing Force",
+  "navy": "japan",
+  "service": "navalLanding",
+  "men": 1600,
+  "stations": [
+    {
+      "from": "1941-12-08",
+      "base": "palau"
+    },
+    {
+      "from": "1941-12-20",
+      "base": "davao"
+    },
+    {
+      "from": "1942-01-11",
+      "base": "menado"
+    },
+    {
+      "from": "1942-02-09",
+      "base": "makassar"
+    }
+  ],
+  "sources": [
+    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+  ]
+}

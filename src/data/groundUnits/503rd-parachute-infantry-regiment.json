@@ -1,0 +1,15 @@
+{
+  "name": "503rd Parachute Infantry Regiment",
+  "navy": "unitedStates",
+  "service": "army",
+  "men": 2000,
+  "stations": [
+    {
+      "from": "1942-12-02",
+      "base": "cairns"
+    }
+  ],
+  "sources": [
+    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+  ]
+}

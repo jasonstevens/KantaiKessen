@@ -1,0 +1,15 @@
+{
+  "name": "Kure 6th Special Naval Landing Force",
+  "navy": "japan",
+  "service": "navalLanding",
+  "men": 2000,
+  "stations": [
+    {
+      "from": "1943-02-01",
+      "base": "rabaul"
+    }
+  ],
+  "sources": [
+    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+  ]
+}

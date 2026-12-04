@@ -1,0 +1,15 @@
+{
+  "name": "67th Guard Unit",
+  "navy": "japan",
+  "service": "navalLanding",
+  "men": 1400,
+  "stations": [
+    {
+      "from": "1943-03-01",
+      "base": "nauru"
+    }
+  ],
+  "sources": [
+    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Submarine chasers, Pearl Harbor",
+  "navy": "unitedStates",
+  "craft": "sc-497",
+  "count": 4,
+  "base": "pearl-harbor",
+  "scenario": "1942-06-08",
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "14th Brigade",
+  "navy": "australia",
+  "service": "army",
+  "men": 3500,
+  "stations": [
+    {
+      "from": "1942-05-21",
+      "base": "port-moresby"
+    }
+  ],
+  "sources": [
+    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "navy": "japan",
+  "class": "japanese-cargo-liner",
+  "count": 30,
+  "base": "osaka",
+  "scenario": "1941-12-08",
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

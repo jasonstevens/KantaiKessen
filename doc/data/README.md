@@ -13,10 +13,16 @@ from GNB II's files. Rough counts:
 | `sensors/` | radar or sonar | 30 | range by target size, reliability, limits |
 | `aircraft/` | type | 80 | role, speeds, radius, loads, guns, durability, service dates |
 | `bases/` | base | 250 | position, owner by date, port, yard, airfield, stores, garrison, guns |
-| `groundUnits/` | formation | 150 | navy or army, strength, available from |
+| `groundUnits/` | formation | 150 | navy, service, strength, where it was by date |
+| `craft/` | class of small craft | 20 | kind, size, speed, guns, torpedoes, depth charges, what it carries |
+| `flotillas/` | flotilla | 170 | craft, count, base, the start date it is there for or the day it arrives |
+| `merchants/` | stock of merchant ships | 250 | class, count, base, the start date it is there for or the day it arrives |
 | `crews/` | navy and date | 20 | gunnery, night fighting, radar, pilots, damage control training and equipment |
 | `weather/` | month, and recorded fix | 45 months | reanalysis grids, typhoon tracks, recorded conditions with sources |
 | `scenarios/` | start date | 2 | every ship's position, task force and condition; air groups; stocks; reinforcements and withdrawals |
+
+As compiled so far: 266 classes, 2,249 ships, 230 bases, 218 ground units, 17 craft, 167 flotillas and 251 stocks of
+merchant ships; `crews/` and `weather/` are not begun.
 
 - **Navies:** Japan, the United States, Britain, Australia, New Zealand and the Netherlands. Named ships from
   destroyers and destroyer escorts up, plus submarines; merchant ships are unnamed ships of a class, and smaller

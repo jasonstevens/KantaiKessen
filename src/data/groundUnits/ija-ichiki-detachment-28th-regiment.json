@@ -1,0 +1,19 @@
+{
+  "name": "Ichiki Detachment (28th Regiment)",
+  "navy": "japan",
+  "service": "army",
+  "men": 2400,
+  "stations": [
+    {
+      "from": "1942-05-25",
+      "base": "saipan"
+    },
+    {
+      "from": "1942-06-07",
+      "base": "guam"
+    }
+  ],
+  "sources": [
+    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+  ]
+}

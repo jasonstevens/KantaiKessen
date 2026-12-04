@@ -1,0 +1,19 @@
+{
+  "name": "Yokosuka 5th Special Naval Landing Force",
+  "navy": "japan",
+  "service": "navalLanding",
+  "men": 1500,
+  "stations": [
+    {
+      "from": "1942-05-25",
+      "base": "saipan"
+    },
+    {
+      "from": "1942-06-07",
+      "base": "truk"
+    }
+  ],
+  "sources": [
+    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+  ]
+}

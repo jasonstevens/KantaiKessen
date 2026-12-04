@@ -1,0 +1,23 @@
+{
+  "name": "Sakaguchi Detachment (56th Infantry Group)",
+  "navy": "japan",
+  "service": "army",
+  "men": 5500,
+  "stations": [
+    {
+      "from": "1941-12-08",
+      "base": "palau"
+    },
+    {
+      "from": "1941-12-20",
+      "base": "davao"
+    },
+    {
+      "from": "1942-01-24",
+      "base": "balikpapan"
+    }
+  ],
+  "sources": [
+    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+  ]
+}

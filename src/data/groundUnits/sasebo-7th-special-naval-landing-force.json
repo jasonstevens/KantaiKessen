@@ -1,0 +1,15 @@
+{
+  "name": "Sasebo 7th Special Naval Landing Force",
+  "navy": "japan",
+  "service": "navalLanding",
+  "men": 1500,
+  "stations": [
+    {
+      "from": "1943-03-01",
+      "base": "truk"
+    }
+  ],
+  "sources": [
+    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+  ]
+}

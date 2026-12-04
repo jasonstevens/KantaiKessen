@@ -1,0 +1,10 @@
+{
+  "navy": "britain",
+  "class": "british-tanker",
+  "count": 3,
+  "base": "trincomalee",
+  "scenario": "1941-12-08",
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

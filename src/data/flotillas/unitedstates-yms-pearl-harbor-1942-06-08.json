@@ -1,0 +1,11 @@
+{
+  "name": "Motor minesweepers, Pearl Harbor",
+  "navy": "unitedStates",
+  "craft": "yms",
+  "count": 4,
+  "base": "pearl-harbor",
+  "scenario": "1942-06-08",
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

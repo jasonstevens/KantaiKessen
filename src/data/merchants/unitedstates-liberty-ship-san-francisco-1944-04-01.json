@@ -1,0 +1,10 @@
+{
+  "navy": "unitedStates",
+  "class": "liberty-ship",
+  "count": 60,
+  "base": "san-francisco",
+  "from": "1944-04-01",
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

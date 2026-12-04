@@ -1,0 +1,19 @@
+{
+  "name": "4th Division",
+  "navy": "japan",
+  "service": "army",
+  "men": 12000,
+  "stations": [
+    {
+      "from": "1941-12-08",
+      "base": "shanghai"
+    },
+    {
+      "from": "1942-02-27",
+      "base": "lingayen"
+    }
+  ],
+  "sources": [
+    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+  ]
+}

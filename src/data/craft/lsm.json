@@ -1,0 +1,26 @@
+{
+  "name": "LSM medium landing ship",
+  "navy": "unitedStates",
+  "kind": "landingShip",
+  "tons": 1095,
+  "speedKnots": 13,
+  "enduranceNmi": 4900,
+  "guns": [
+    {
+      "gun": "usn-40mm-56-bofors",
+      "barrels": 2
+    },
+    {
+      "gun": "usn-20mm-70-oerlikon",
+      "barrels": 4
+    }
+  ],
+  "carries": {
+    "troops": 54,
+    "cargoTons": 165
+  },
+  "crew": 58,
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

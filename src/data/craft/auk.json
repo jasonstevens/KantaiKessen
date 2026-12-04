@@ -1,0 +1,28 @@
+{
+  "name": "Auk-class minesweeper",
+  "navy": "unitedStates",
+  "kind": "minesweeper",
+  "tons": 890,
+  "speedKnots": 18,
+  "enduranceNmi": 6500,
+  "guns": [
+    {
+      "gun": "usn-3in-50-mark-10",
+      "barrels": 1
+    },
+    {
+      "gun": "usn-40mm-56-bofors",
+      "barrels": 2
+    },
+    {
+      "gun": "usn-20mm-70-oerlikon",
+      "barrels": 8
+    }
+  ],
+  "depthCharges": 20,
+  "sonar": true,
+  "crew": 100,
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

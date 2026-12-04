@@ -1,0 +1,10 @@
+{
+  "navy": "britain",
+  "class": "british-troopship",
+  "count": 4,
+  "base": "bombay",
+  "from": "1943-06-01",
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

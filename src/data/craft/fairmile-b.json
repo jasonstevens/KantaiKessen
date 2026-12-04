@@ -1,0 +1,24 @@
+{
+  "name": "Fairmile B motor launch",
+  "navy": "australia",
+  "kind": "patrolCraft",
+  "tons": 85,
+  "speedKnots": 20,
+  "enduranceNmi": 1500,
+  "guns": [
+    {
+      "gun": "rn-2pdr-39-mark-ii",
+      "barrels": 1
+    },
+    {
+      "gun": "rn-20mm-70-oerlikon",
+      "barrels": 1
+    }
+  ],
+  "depthCharges": 12,
+  "sonar": true,
+  "crew": 16,
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

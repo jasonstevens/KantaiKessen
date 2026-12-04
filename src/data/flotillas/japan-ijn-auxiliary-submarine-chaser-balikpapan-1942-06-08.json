@@ -1,0 +1,11 @@
+{
+  "name": "Auxiliary submarine chasers, Balikpapan",
+  "navy": "japan",
+  "craft": "ijn-auxiliary-submarine-chaser",
+  "count": 4,
+  "base": "balikpapan",
+  "scenario": "1942-06-08",
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "12th Indian Brigade",
+  "navy": "britain",
+  "service": "army",
+  "men": 4000,
+  "stations": [
+    {
+      "from": "1941-12-08",
+      "base": "port-swettenham"
+    },
+    {
+      "from": "1942-01-11",
+      "base": "singapore"
+    }
+  ],
+  "sources": [
+    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+  ]
+}

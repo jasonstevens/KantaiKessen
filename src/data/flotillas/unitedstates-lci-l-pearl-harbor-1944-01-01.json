@@ -1,0 +1,11 @@
+{
+  "name": "Infantry landing craft, Pearl Harbor",
+  "navy": "unitedStates",
+  "craft": "lci-l",
+  "count": 48,
+  "base": "pearl-harbor",
+  "from": "1944-01-01",
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

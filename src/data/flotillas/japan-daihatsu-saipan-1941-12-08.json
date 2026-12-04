@@ -1,0 +1,11 @@
+{
+  "name": "Landing barges, Saipan",
+  "navy": "japan",
+  "craft": "daihatsu",
+  "count": 20,
+  "base": "saipan",
+  "scenario": "1941-12-08",
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

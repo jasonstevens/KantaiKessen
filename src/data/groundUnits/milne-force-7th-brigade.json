@@ -1,0 +1,15 @@
+{
+  "name": "Milne Force (7th Brigade)",
+  "navy": "australia",
+  "service": "army",
+  "men": 4500,
+  "stations": [
+    {
+      "from": "1942-07-11",
+      "base": "milne-bay"
+    }
+  ],
+  "sources": [
+    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+  ]
+}

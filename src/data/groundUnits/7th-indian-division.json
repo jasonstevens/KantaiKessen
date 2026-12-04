@@ -1,0 +1,15 @@
+{
+  "name": "7th Indian Division",
+  "navy": "britain",
+  "service": "army",
+  "men": 14000,
+  "stations": [
+    {
+      "from": "1943-09-01",
+      "base": "chittagong"
+    }
+  ],
+  "sources": [
+    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+  ]
+}

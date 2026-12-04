@@ -1,0 +1,11 @@
+{
+  "name": "Motor torpedo boats, Yokosuka",
+  "navy": "japan",
+  "craft": "ijn-motor-torpedo-boat-t-14",
+  "count": 60,
+  "base": "yokosuka",
+  "from": "1944-07-01",
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

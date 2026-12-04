@@ -13,7 +13,7 @@ import { createWar } from '../war/scenario.ts'
 import { AIR_BENCHES, type AirBench, airBenchState, runAirBench } from './airBench.ts'
 import { flakOf, intercept } from './attack.ts'
 import { planFlight } from './flights.ts'
-import { available, flightCount, isAirborne } from './squadrons.ts'
+import { available, cannotOperate, flightCount, homeInfo, isAirborne } from './squadrons.ts'
 import type { Flight } from './types.ts'
 
 const world = loadWorld()
@@ -236,6 +236,55 @@ describe('strikes', () => {
     expect(planFlight(state, world, 'allies', { mission: 'cap', parts: [{ squadronId: bombers, count: 4 }] })).toBe('Only fighters fly a combat air patrol.')
     expect(planFlight(state, world, 'allies', { mission: 'strike', parts: [{ squadronId: bombers, count: 19 }], target: { position: destination(SEA, 90, 100) } })).toBe('VB-6 has not that many aircraft ready.')
     expect(planFlight(state, world, 'japan', { mission: 'cap', parts: [{ squadronId: squadronId(state, 'VF-6'), count: 4 }] })).toBe('There is no such squadron.')
+  })
+})
+
+describe('transfers and seaplanes', () => {
+  const war = (): SimState => {
+    const state = createWar(world, '1942-06-08', 3)
+    state.human = 'japan'
+    for (const base of state.bases) state.airOrders.push({ home: { baseId: base.id }, cap: 0, staff: false })
+    return state
+  }
+
+  it('fly aircraft one way to a new home, where they stay', () => {
+    const state = war()
+    const squadron = state.squadrons.find(each => 'baseId' in each.home && each.home.baseId === 'rabaul' && world.data.aircraft[each.aircraft]?.role === 'fighter')!
+    const before = squadron.strength
+    order(state, 'japan', { mission: 'transfer', parts: [{ squadronId: squadron.id, count: 6 }], transferTo: { baseId: 'kavieng' } })
+    advanceSeconds(state, world, 3 * 3600)
+    expect(state.flights.filter(flight => flight.mission === 'transfer')).toEqual([])
+    expect(squadron.strength).toBe(before - 6)
+    const moved = state.squadrons.filter(each => 'baseId' in each.home && each.home.baseId === 'kavieng' && each.name === squadron.name)
+    expect(moved.map(each => each.strength)).toEqual([6])
+  })
+
+  it('are refused to the enemy\'s base, to where they are, and further than they can fly', () => {
+    const state = war()
+    const squadron = state.squadrons.find(each => 'baseId' in each.home && each.home.baseId === 'rabaul' && world.data.aircraft[each.aircraft]?.role === 'fighter')!
+    const parts = [{ squadronId: squadron.id, count: 3 }]
+    expect(planFlight(state, world, 'japan', { mission: 'transfer', parts, transferTo: { baseId: 'port-moresby' } })).toBe('They can only move to a ship or base of their own side.')
+    expect(planFlight(state, world, 'japan', { mission: 'transfer', parts, transferTo: { baseId: 'rabaul' } })).toBe('They are there already.')
+    expect(planFlight(state, world, 'japan', { mission: 'transfer', parts, transferTo: { baseId: 'kure' } })).toBe('It is further than they can fly.')
+  })
+
+  it('lets seaplanes work from an anchorage only while a tender lies there, and land aircraft only from a strip that is built', () => {
+    const state = war()
+    const info = homeInfo(state, world, { baseId: 'guadalcanal' })!
+    const boat = world.data.aircraft['h6k4']!
+    expect(cannotOperate(state, world, info, boat)).toBe('Seaplanes can\'t work from there without a tender.')
+    const tender = state.ships.find(ship => ship.id === 'akitsushima')!
+    tender.base = 'guadalcanal'
+    delete tender.elsewhere
+    expect(cannotOperate(state, world, info, boat)).toBeUndefined()
+    expect(cannotOperate(state, world, info, world.data.aircraft['a6m2']!)).toBe('There is no airfield for land aircraft there.')
+  })
+
+  it('flies float fighters on patrol from a seaplane base', () => {
+    const state = war()
+    const flight = order(state, 'japan', { mission: 'cap', parts: [{ squadronId: squadronId(state, 'Yokohama Air Group float fighters'), count: 3 }] })
+    advanceSeconds(state, world, 1800)
+    expect(flight.phase).toBe('onStation')
   })
 })
 

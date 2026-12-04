@@ -1,0 +1,11 @@
+{
+  "name": "Minesweepers, Rabaul",
+  "navy": "japan",
+  "craft": "ijn-minesweeper-no-13",
+  "count": 4,
+  "base": "rabaul",
+  "scenario": "1942-06-08",
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

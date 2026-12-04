@@ -1,0 +1,23 @@
+{
+  "name": "Takumi Detachment (56th Regiment)",
+  "navy": "japan",
+  "service": "army",
+  "men": 5500,
+  "stations": [
+    {
+      "from": "1941-12-08",
+      "base": "samah"
+    },
+    {
+      "from": "1941-12-09",
+      "base": "kota-bharu"
+    },
+    {
+      "from": "1942-02-15",
+      "base": "singapore"
+    }
+  ],
+  "sources": [
+    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+  ]
+}

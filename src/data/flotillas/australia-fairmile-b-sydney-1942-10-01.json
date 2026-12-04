@@ -1,0 +1,11 @@
+{
+  "name": "Motor launches, Sydney",
+  "navy": "australia",
+  "craft": "fairmile-b",
+  "count": 6,
+  "base": "sydney",
+  "from": "1942-10-01",
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

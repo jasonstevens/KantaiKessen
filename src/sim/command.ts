@@ -28,6 +28,7 @@ export type Command =
   | { type: 'OrderBaseAttack'; squadrons: FlightPart[]; baseId: string; what: 'airfield' | 'ships' }
   | { type: 'OrderSearch'; squadronId: number; aircraft: number; fromBearing: number; toBearing: number; rangeNmi: number }
   | { type: 'OrderStrike'; squadrons: FlightPart[]; contactId: number }
+  | { type: 'OrderTransfer'; squadrons: FlightPart[]; home: Home }
   | { type: 'ReleaseConn'; shipId: string }
   | { type: 'SetAirOrders'; home: Home; cap?: number; staff?: boolean }
   | { type: 'SetBattleOrders'; taskForceId: number; orders: BattleOrdersChange }
@@ -238,6 +239,10 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       // It is sent to where the contact should be when it gets there, run on from the last report.
       const position = runOn(contact, state.time, (distanceNmi(from.position, contact.position) / 150) * 3600 + 2400)
       const flight = planFlight(state, world, side, { mission: 'strike', parts: command.squadrons, target: { taskForceId: contact.taskForceId, position } })
+      return typeof flight === 'string' ? refuse(flight) : { ok: true }
+    }
+    case 'OrderTransfer': {
+      const flight = planFlight(state, world, side, { mission: 'transfer', parts: command.squadrons, transferTo: command.home })
       return typeof flight === 'string' ? refuse(flight) : { ok: true }
     }
     case 'ReleaseConn': {

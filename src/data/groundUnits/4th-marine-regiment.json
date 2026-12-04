@@ -1,0 +1,19 @@
+{
+  "name": "4th Marine Regiment",
+  "navy": "unitedStates",
+  "service": "marines",
+  "men": 1500,
+  "stations": [
+    {
+      "from": "1941-12-08",
+      "base": "subic-bay"
+    },
+    {
+      "from": "1941-12-27",
+      "base": "corregidor"
+    }
+  ],
+  "sources": [
+    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+  ]
+}

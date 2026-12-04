@@ -1,0 +1,23 @@
+{
+  "name": "Maizuru 2nd Special Naval Landing Force",
+  "navy": "japan",
+  "service": "navalLanding",
+  "men": 1000,
+  "stations": [
+    {
+      "from": "1941-12-08",
+      "base": "kwajalein"
+    },
+    {
+      "from": "1941-12-23",
+      "base": "wake"
+    },
+    {
+      "from": "1942-01-23",
+      "base": "kavieng"
+    }
+  ],
+  "sources": [
+    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+  ]
+}

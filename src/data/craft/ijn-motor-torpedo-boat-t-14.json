@@ -1,0 +1,22 @@
+{
+  "name": "T-14-class motor torpedo boat",
+  "navy": "japan",
+  "kind": "motorTorpedoBoat",
+  "tons": 15,
+  "speedKnots": 33,
+  "enduranceNmi": 300,
+  "guns": [
+    {
+      "gun": "ijn-13mm-76-type-93",
+      "barrels": 1
+    }
+  ],
+  "torpedoes": {
+    "torpedo": "ijn-45cm-type-91",
+    "tubes": 2
+  },
+  "crew": 7,
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Tank landing ships, Pearl Harbor",
+  "navy": "unitedStates",
+  "craft": "lst",
+  "count": 60,
+  "base": "pearl-harbor",
+  "from": "1945-03-01",
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

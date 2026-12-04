@@ -1,0 +1,23 @@
+{
+  "name": "Kure 1st Special Naval Landing Force",
+  "navy": "japan",
+  "service": "navalLanding",
+  "men": 1400,
+  "stations": [
+    {
+      "from": "1941-12-08",
+      "base": "palau"
+    },
+    {
+      "from": "1941-12-12",
+      "base": "legaspi"
+    },
+    {
+      "from": "1942-02-03",
+      "base": "ambon"
+    }
+  ],
+  "sources": [
+    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+  ]
+}

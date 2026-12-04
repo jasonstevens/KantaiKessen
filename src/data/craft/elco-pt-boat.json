@@ -1,0 +1,23 @@
+{
+  "name": "PT boat (Elco 80-foot)",
+  "navy": "unitedStates",
+  "kind": "motorTorpedoBoat",
+  "tons": 56,
+  "speedKnots": 41,
+  "enduranceNmi": 500,
+  "guns": [
+    {
+      "gun": "usn-20mm-70-oerlikon",
+      "barrels": 1
+    }
+  ],
+  "torpedoes": {
+    "torpedo": "usn-21in-mark-8",
+    "tubes": 4
+  },
+  "depthCharges": 2,
+  "crew": 14,
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

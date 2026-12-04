@@ -1,0 +1,23 @@
+{
+  "name": "Yokosuka 2nd Special Naval Landing Force",
+  "navy": "japan",
+  "service": "navalLanding",
+  "men": 1000,
+  "stations": [
+    {
+      "from": "1941-12-08",
+      "base": "cam-ranh-bay"
+    },
+    {
+      "from": "1941-12-16",
+      "base": "miri"
+    },
+    {
+      "from": "1942-01-19",
+      "base": "sandakan"
+    }
+  ],
+  "sources": [
+    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+  ]
+}

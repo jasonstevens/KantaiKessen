@@ -1,0 +1,15 @@
+{
+  "name": "36th Division",
+  "navy": "japan",
+  "service": "army",
+  "men": 11000,
+  "stations": [
+    {
+      "from": "1943-12-25",
+      "base": "halmahera"
+    }
+  ],
+  "sources": [
+    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+  ]
+}

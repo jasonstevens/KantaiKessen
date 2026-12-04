@@ -1,0 +1,77 @@
+{
+  "name": "T2 tanker",
+  "navy": "unitedStates",
+  "type": "oiler",
+  "asOf": "1942-10-01",
+  "displacement": {
+    "standardTons": 5730,
+    "fullLoadTons": 21880
+  },
+  "dimensions": {
+    "lengthM": 159.6,
+    "beamM": 20.7,
+    "draughtM": 9.2
+  },
+  "machinery": {
+    "shaftHorsepower": 6000,
+    "shafts": 1,
+    "boilers": 2,
+    "maxSpeedKnots": 14.5
+  },
+  "fuel": {
+    "tons": 1500,
+    "enduranceNmi": 12600,
+    "atKnots": 14
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 1,
+    "engineRooms": 1,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "usn-5in-38-mark-12",
+      "mounts": 1,
+      "barrels": 1,
+      "placing": "centreline",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-3in-50-mark-10",
+      "mounts": 1,
+      "barrels": 1,
+      "placing": "centreline",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-20mm-70-oerlikon",
+      "mounts": 8,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 60,
+  "carries": {
+    "oilTons": 16500
+  },
+  "sources": [
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+  ],
+  "notes": "The T2-SE-A1 standard tanker. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+}

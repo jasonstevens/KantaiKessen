@@ -1,0 +1,11 @@
+{
+  "name": "Motor minesweepers, San Francisco Bay",
+  "navy": "unitedStates",
+  "craft": "yms",
+  "count": 30,
+  "base": "san-francisco",
+  "from": "1944-06-01",
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

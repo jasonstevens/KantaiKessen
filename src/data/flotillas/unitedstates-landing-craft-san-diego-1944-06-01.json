@@ -1,0 +1,11 @@
+{
+  "name": "Landing craft, San Diego",
+  "navy": "unitedStates",
+  "craft": "landing-craft",
+  "count": 1000,
+  "base": "san-diego",
+  "from": "1944-06-01",
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

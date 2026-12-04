@@ -1,0 +1,70 @@
+{
+  "name": "Liberty ship",
+  "navy": "unitedStates",
+  "type": "cargoShip",
+  "asOf": "1942-01-01",
+  "displacement": {
+    "standardTons": 3480,
+    "fullLoadTons": 14245
+  },
+  "dimensions": {
+    "lengthM": 134.6,
+    "beamM": 17.3,
+    "draughtM": 8.5
+  },
+  "machinery": {
+    "shaftHorsepower": 2500,
+    "shafts": 1,
+    "boilers": 2,
+    "maxSpeedKnots": 11
+  },
+  "fuel": {
+    "tons": 1600,
+    "enduranceNmi": 17000,
+    "atKnots": 10
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 1,
+    "engineRooms": 1,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "usn-3in-50-mark-10",
+      "mounts": 1,
+      "barrels": 1,
+      "placing": "centreline",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-20mm-70-oerlikon",
+      "mounts": 8,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 62,
+  "carries": {
+    "cargoTons": 10800
+  },
+  "sources": [
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+  ],
+  "notes": "The EC2-S-C1 emergency cargo ship, built to one design. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+}

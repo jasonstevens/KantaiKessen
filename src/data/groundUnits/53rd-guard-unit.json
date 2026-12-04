@@ -1,0 +1,15 @@
+{
+  "name": "53rd Guard Unit",
+  "navy": "japan",
+  "service": "navalLanding",
+  "men": 700,
+  "stations": [
+    {
+      "from": "1941-12-08",
+      "base": "wotje"
+    }
+  ],
+  "sources": [
+    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+  ]
+}

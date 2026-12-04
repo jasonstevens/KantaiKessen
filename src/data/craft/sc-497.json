@@ -1,0 +1,24 @@
+{
+  "name": "SC-497-class submarine chaser",
+  "navy": "unitedStates",
+  "kind": "submarineChaser",
+  "tons": 148,
+  "speedKnots": 15.6,
+  "enduranceNmi": 1500,
+  "guns": [
+    {
+      "gun": "usn-40mm-56-bofors",
+      "barrels": 1
+    },
+    {
+      "gun": "usn-20mm-70-oerlikon",
+      "barrels": 2
+    }
+  ],
+  "depthCharges": 14,
+  "sonar": true,
+  "crew": 27,
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

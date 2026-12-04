@@ -1,0 +1,15 @@
+{
+  "name": "103rd Division",
+  "navy": "japan",
+  "service": "army",
+  "men": 10000,
+  "stations": [
+    {
+      "from": "1944-06-15",
+      "base": "aparri"
+    }
+  ],
+  "sources": [
+    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+  ]
+}

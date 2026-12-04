@@ -1,0 +1,23 @@
+{
+  "name": "No. 13-class minesweeper",
+  "navy": "japan",
+  "kind": "minesweeper",
+  "tons": 630,
+  "speedKnots": 20,
+  "enduranceNmi": 2600,
+  "guns": [
+    {
+      "gun": "ijn-12cm-45-3rd-year-type",
+      "barrels": 2
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "barrels": 2
+    }
+  ],
+  "depthCharges": 36,
+  "crew": 100,
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "3rd Commando Brigade",
+  "navy": "britain",
+  "service": "marines",
+  "men": 3500,
+  "stations": [
+    {
+      "from": "1944-01-25",
+      "base": "bombay"
+    }
+  ],
+  "sources": [
+    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+  ]
+}

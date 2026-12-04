@@ -1,0 +1,23 @@
+{
+  "name": "Kure 2nd Special Naval Landing Force",
+  "navy": "japan",
+  "service": "navalLanding",
+  "men": 1400,
+  "stations": [
+    {
+      "from": "1941-12-08",
+      "base": "palau"
+    },
+    {
+      "from": "1942-01-12",
+      "base": "tarakan"
+    },
+    {
+      "from": "1942-01-24",
+      "base": "balikpapan"
+    }
+  ],
+  "sources": [
+    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+  ]
+}

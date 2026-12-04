@@ -1,0 +1,17 @@
+{
+  "name": "Daihatsu landing barge",
+  "navy": "japan",
+  "kind": "barge",
+  "tons": 21,
+  "speedKnots": 8,
+  "enduranceNmi": 100,
+  "guns": [],
+  "carries": {
+    "troops": 70,
+    "cargoTons": 12
+  },
+  "crew": 12,
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

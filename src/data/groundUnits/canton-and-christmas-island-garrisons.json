@@ -1,0 +1,15 @@
+{
+  "name": "Canton and Christmas Island garrisons",
+  "navy": "unitedStates",
+  "service": "army",
+  "men": 3000,
+  "stations": [
+    {
+      "from": "1942-02-12",
+      "base": "canton-island"
+    }
+  ],
+  "sources": [
+    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+  ]
+}

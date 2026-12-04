@@ -1,0 +1,15 @@
+{
+  "name": "3rd Marine Division",
+  "navy": "unitedStates",
+  "service": "marines",
+  "men": 17000,
+  "stations": [
+    {
+      "from": "1943-02-20",
+      "base": "auckland"
+    }
+  ],
+  "sources": [
+    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+  ]
+}

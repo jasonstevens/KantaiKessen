@@ -1,0 +1,11 @@
+{
+  "name": "Landing ships, Kure",
+  "navy": "japan",
+  "craft": "ijn-landing-ship-no-1",
+  "count": 5,
+  "base": "kure",
+  "from": "1944-05-15",
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

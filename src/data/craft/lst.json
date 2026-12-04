@@ -1,0 +1,26 @@
+{
+  "name": "LST tank landing ship",
+  "navy": "unitedStates",
+  "kind": "landingShip",
+  "tons": 4080,
+  "speedKnots": 11,
+  "enduranceNmi": 24000,
+  "guns": [
+    {
+      "gun": "usn-40mm-56-bofors",
+      "barrels": 7
+    },
+    {
+      "gun": "usn-20mm-70-oerlikon",
+      "barrels": 12
+    }
+  ],
+  "carries": {
+    "troops": 160,
+    "cargoTons": 1900
+  },
+  "crew": 110,
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

@@ -11,6 +11,9 @@ Each step ends in something that runs. Steps 3b and 5 to 8 can go to parallel se
 3. **Data.** (a) The schemas, checks, ballistics generator and both scenarios' carriers, battleships and cruisers,
    with their bases. (b) In parallel batches by navy and type: destroyers, escorts, submarines, aircraft, the
    remaining bases, ground units, reinforcements. Runs: both start dates open with the fleets where they were.
+   As built, (b) also has seaplane carriers and tenders, oilers, repair ships, tenders, minelayers and armed merchant
+   cruisers as ship types of their own, merchant shipping, small craft and their flotillas; how each was compiled, and
+   how much of it is from memory, is in `doc/data/sources.md`.
 4. **Setup and forces.** Side and start date, the forces tree, the task force and base panels, forming and
    splitting task forces, fuel and refuelling. Runs: sail the fleet about the Pacific on either side.
 5. **Detection.** Weather, sun and moon, visual and radar spotting, contacts, the fog-of-war view, the message log

@@ -1,0 +1,11 @@
+{
+  "name": "Landing barges, Cam Ranh Bay",
+  "navy": "japan",
+  "craft": "daihatsu",
+  "count": 40,
+  "base": "cam-ranh-bay",
+  "scenario": "1941-12-08",
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}
