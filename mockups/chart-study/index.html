@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Chart study: land and sea</title>
+    <style>
+      body { margin: 0; background: #10161c; color: #d5dde3; font: 15px/1.5 system-ui, sans-serif; }
+      main { max-width: 1150px; margin: 0 auto; padding: 24px; }
+      h1 { font-size: 24px; margin: 0 0 4px; }
+      h2 { font-size: 18px; margin: 40px 0 2px; }
+      p { margin: 4px 0 12px; max-width: 900px; color: #a9b6c0; }
+      canvas { display: block; width: 100%; border-radius: 6px; margin-top: 10px; }
+      .controls { position: sticky; top: 0; z-index: 1; display: flex; gap: 8px 28px; padding: 12px 0; background: #10161c; }
+      .controls label { display: flex; gap: 8px; align-items: center; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Chart study: land and sea</h1>
+      <p>
+        Six ways of drawing the chart's land and sea, each over the Western Pacific and over the Solomons close in.
+        Depths and heights are NOAA's ETOPO1 (public domain); the coast here is that grid's own zero line, where the
+        game would keep its Natural Earth coastline. The markers and names are samples in the game's colours, to judge
+        how well they read over each. Nothing here is in the game.
+      </p>
+      <div class="controls">
+        <label><input id="furniture" type="checkbox" checked /> Markers, names and grid</label>
+        <label>Light from <select id="light"><option value="315">north-west</option><option value="45">north-east</option><option value="225">south-west</option></select></label>
+      </div>
+      <div id="options"></div>
+    </main>
+    <script src="relief.js"></script>
+    <script>
+      'use strict'
+      const RAD = Math.PI / 180
+      const merc = (lat) => Math.log(Math.tan(Math.PI / 4 + (lat * RAD) / 2))
+      const unmerc = (y) => (2 * Math.atan(Math.exp(y)) - Math.PI / 2) / RAD
+      for (const grid of Object.values(RELIEF)) {
+        const bytes = Uint8Array.from(atob(grid.data), (c) => c.charCodeAt(0))
+        grid.values = new Int16Array(bytes.buffer)
+      }
+      const VIEWS = [
+        { grid: 'theatre', title: 'Western Pacific', west: 95, east: 185, south: -22, north: 46, step: 10, exaggerate: 5,
+          places: [['Truk', 7.4, 151.8, 'enemy'], ['Rabaul', -4.2, 152.2, 'enemy'], ['Manila Bay', 14.5, 120.9, 'own'], ['Singapore', 1.3, 103.9, 'own'], ['Kure', 34.2, 132.5, 'enemy'], ['Darwin', -12.4, 130.8, 'own'], ['Kwajalein', 8.7, 167.7, 'enemy'], ['Palau', 7.3, 134.5, 'enemy']],
+          force: ['Southern Force Main Body', 10, 113] },
+        { grid: 'solomons', title: 'The Solomons', west: 149.2, east: 162.8, south: -12.3, north: -3.7, step: 2, exaggerate: 1.2,
+          places: [['Rabaul', -4.2, 152.2, 'enemy'], ['Kavieng', -2.6, 150.8, 'enemy'], ['Tulagi', -9.1, 160.15, 'own'], ['Guadalcanal', -9.43, 160.05, 'own'], ['Buin', -6.75, 155.7, 'enemy'], ['Rekata Bay', -7.55, 158.75, 'enemy'], ['Milne Bay', -10.3, 150.45, 'own']],
+          force: ['Cruiser Division 6', -7.6, 157.2] },
+      ]
+      const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]
+      const hex = (text) => [parseInt(text.slice(1, 3), 16), parseInt(text.slice(3, 5), 16), parseInt(text.slice(5, 7), 16)]
+      /** A colour from stops of [value, '#rrggbb'], in rising order. */
+      function ramp(stops) {
+        const colours = stops.map(([at, colour]) => [at, hex(colour)])
+        return (value) => {
+          if (value <= colours[0][0]) return colours[0][1]
+          for (let i = 1; i < colours.length; i++) {
+            if (value <= colours[i][0]) return mix(colours[i - 1][1], colours[i][1], (value - colours[i - 1][0]) / (colours[i][0] - colours[i - 1][0]))
+          }
+          return colours[colours.length - 1][1]
+        }
+      }
+      const shadeBy = (colour, light, strength) => {
+        const k = 1 + (light - 0.5) * 2 * strength
+        return [colour[0] * k, colour[1] * k, colour[2] * k]
+      }
+      const DEPTH_BLUE = ramp([[-9000, '#123a66'], [-6000, '#1c4f84'], [-4000, '#2a659d'], [-2000, '#3a7bb2'], [-1000, '#4b8dc0'], [-200, '#66a5d0'], [-50, '#8fc3e0'], [0, '#b5dcec']])
+      const LAND_NATURAL = ramp([[0, '#9fb07a'], [150, '#b3bb84'], [600, '#cdbf8c'], [1500, '#bfa079'], [2500, '#a48a70'], [4000, '#d9d5cf']])
+      const DEPTH_MUTED = ramp([[-9000, '#27496b'], [-5000, '#31597e'], [-3000, '#3b688f'], [-1000, '#47789f'], [-200, '#5d8fb3'], [0, '#7ba9c6']])
+      const LAND_MUTED = ramp([[0, '#c2bd96'], [400, '#cdc49b'], [1500, '#c4b28f'], [3500, '#d8d2c6']])
+      const DEPTH_DARK = ramp([[-9000, '#07131f'], [-5000, '#0b1c2d'], [-2000, '#11283e'], [-200, '#1a3b57'], [0, '#27536f']])
+      const LAND_DARK = ramp([[0, '#3d4638'], [600, '#4b5140'], [2000, '#5d5a48'], [4000, '#8a8880']])
+      const CONTOURS = [-6000, -4000, -2000, -1000, -200]
+      const band = (height) => CONTOURS.findIndex((level) => height < level)
+
+      const OPTIONS = [
+        { id: 'now', name: 'As it is now', note: 'Flat sea and flat land, for comparison.',
+          paint: (h) => (h >= 0 ? hex('#cfc590') : hex('#3d84b8')) },
+        { id: 'depth', name: '1. Depth tints', note: 'The sea shaded by depth: pale over the shelves and reefs, deep blue over the trenches. Land stays flat. Shows at a glance where the shallow water is, which matters to submarines and to grounding.',
+          paint: (h) => (h >= 0 ? hex('#cfc590') : DEPTH_BLUE(h)) },
+        { id: 'relief', name: '2. Depth tints and shaded relief', note: 'As 1, with the sea floor and the land modelled by light, and the land tinted by height: green lowlands, tan hills, pale peaks. The richest of the six; the busiest under markers.',
+          paint: (h, light) => (h >= 0 ? shadeBy(LAND_NATURAL(h), light, 0.55) : shadeBy(DEPTH_BLUE(h), light, 0.22)) },
+        { id: 'muted', name: '3. Muted relief', note: 'The same modelling held back: fewer colours, lower contrast, so forces and names stay the loudest things on the chart.',
+          paint: (h, light) => (h >= 0 ? shadeBy(LAND_MUTED(h), light, 0.38) : shadeBy(DEPTH_MUTED(h), light, 0.12)) },
+        { id: 'period', name: '4. Period chart', note: 'In the manner of a wartime navigation chart: paper sea, the shallows tinted, depth contours at 200, 1,000, 2,000, 4,000 and 6,000 metres, buff land with its hills in brown shading and an inked coast.',
+          paint: (h, light, edge, coast) => {
+            if (coast) return hex('#5b4a33')
+            if (h >= 0) return shadeBy(hex('#e6d3a4'), 0.5 + (light - 0.5) * 1.1, 0.5)
+            if (edge) return hex('#7f9db0')
+            return h > -200 ? hex('#cfe3ea') : h > -1000 ? hex('#e3ecdf') : hex('#efe8d2')
+          } },
+        { id: 'dark', name: '5. Dark chart', note: 'A plotting-room look: deep navy sea still shaded by depth, dark land in relief. Markers and names stand out most of all; the daylight shading the game already has would need rethinking.',
+          paint: (h, light) => (h >= 0 ? shadeBy(LAND_DARK(h), light, 0.5) : shadeBy(DEPTH_DARK(h), light, 0.2)) },
+      ]
+
+      function sample(grid, lat, lon) {
+        const r = ((lat - grid.south) / (grid.north - grid.south)) * (grid.rows - 1)
+        const c = ((lon - grid.west) / (grid.east - grid.west)) * (grid.cols - 1)
+        const r0 = Math.max(0, Math.min(grid.rows - 2, Math.floor(r)))
+        const c0 = Math.max(0, Math.min(grid.cols - 2, Math.floor(c)))
+        const fr = r - r0
+        const fc = c - c0
+        const v = grid.values
+        const i = r0 * grid.cols + c0
+        return (v[i] * (1 - fc) + v[i + 1] * fc) * (1 - fr) + (v[i + grid.cols] * (1 - fc) + v[i + grid.cols + 1] * fc) * fr
+      }
+
+      /** The heights under every pixel of a view, worked out once and shared by the options. */
+      function heightsOf(view, width) {
+        const top = merc(view.north)
+        const bottom = merc(view.south)
+        const height = Math.round((width * (top - bottom)) / ((view.east - view.west) * RAD))
+        const heights = new Float32Array(width * height)
+        const grid = RELIEF[view.grid]
+        for (let y = 0; y < height; y++) {
+          const lat = unmerc(top - ((y + 0.5) / height) * (top - bottom))
+          for (let x = 0; x < width; x++) heights[y * width + x] = sample(grid, lat, view.west + ((x + 0.5) / width) * (view.east - view.west))
+        }
+        return { width, height, heights, top, bottom }
+      }
+
+      function drawOption(canvas, view, field, option, settings) {
+        const { width, height, heights } = field
+        canvas.width = width
+        canvas.height = height
+        const context = canvas.getContext('2d')
+        const image = context.createImageData(width, height)
+        const bearing = settings.light * RAD
+        const lx = Math.sin(bearing)
+        const ly = -Math.cos(bearing)
+        // Metres to a pixel across, for the slope; the relief is stood up more the further out the view.
+        const metres = ((view.east - view.west) * 111_000) / width / view.exaggerate
+        for (let y = 0; y < height; y++) {
+          for (let x = 0; x < width; x++) {
+            const i = y * width + x
+            const h = heights[i]
+            const west = heights[y * width + Math.max(0, x - 1)]
+            const east = heights[y * width + Math.min(width - 1, x + 1)]
+            const north = heights[Math.max(0, y - 1) * width + x]
+            const south = heights[Math.min(height - 1, y + 1) * width + x]
+            const dx = (east - west) / (2 * metres)
+            const dy = (south - north) / (2 * metres)
+            // Light along the ground from its bearing, 45 degrees up.
+            const light = Math.max(0, Math.min(1, 0.5 + (-(dx * lx + dy * ly) * 0.7) / Math.sqrt(1 + dx * dx + dy * dy)))
+            const coast = h >= 0 !== east >= 0 || h >= 0 !== south >= 0
+            const edge = h < 0 && (band(h) !== band(east) || band(h) !== band(south))
+            const [r, g, b] = option.paint(h, light, edge, coast)
+            image.data[i * 4] = r
+            image.data[i * 4 + 1] = g
+            image.data[i * 4 + 2] = b
+            image.data[i * 4 + 3] = 255
+          }
+        }
+        context.putImageData(image, 0, 0)
+        if (!settings.furniture) return
+        const px = (lon) => ((lon - view.west) / (view.east - view.west)) * width
+        const py = (lat) => ((field.top - merc(lat)) / (field.top - field.bottom)) * height
+        const dark = option.id === 'period'
+        context.strokeStyle = dark ? 'rgba(60, 60, 60, 0.25)' : 'rgba(255, 255, 255, 0.22)'
+        context.lineWidth = 1
+        context.font = '11px system-ui, sans-serif'
+        const text = (label, x, y, font = '11px system-ui, sans-serif') => {
+          context.font = font
+          context.lineWidth = 3
+          context.strokeStyle = dark ? 'rgba(244, 238, 220, 0.9)' : 'rgba(10, 22, 34, 0.75)'
+          context.strokeText(label, x, y)
+          context.fillStyle = dark ? '#1c2630' : '#ffffff'
+          context.fillText(label, x, y)
+        }
+        for (let lon = Math.ceil(view.west / view.step) * view.step; lon < view.east; lon += view.step) {
+          context.strokeStyle = dark ? 'rgba(60, 60, 60, 0.25)' : 'rgba(255, 255, 255, 0.22)'
+          context.lineWidth = 1
+          context.beginPath()
+          context.moveTo(Math.round(px(lon)) + 0.5, 0)
+          context.lineTo(Math.round(px(lon)) + 0.5, height)
+          context.stroke()
+          text(`${lon > 180 ? 360 - lon : lon}°${lon > 180 ? 'W' : 'E'}`, px(lon) + 4, height - 6)
+        }
+        for (let lat = Math.ceil(view.south / view.step) * view.step; lat < view.north; lat += view.step) {
+          context.strokeStyle = dark ? 'rgba(60, 60, 60, 0.25)' : 'rgba(255, 255, 255, 0.22)'
+          context.lineWidth = 1
+          context.beginPath()
+          context.moveTo(0, Math.round(py(lat)) + 0.5)
+          context.lineTo(width, Math.round(py(lat)) + 0.5)
+          context.stroke()
+          text(lat === 0 ? '0°' : `${Math.abs(lat)}°${lat > 0 ? 'N' : 'S'}`, 6, py(lat) - 4)
+        }
+        for (const [name, lat, lon, whose] of view.places) {
+          const x = px(lon)
+          const y = py(lat)
+          context.lineWidth = 1.5
+          context.strokeStyle = whose === 'own' ? (dark ? '#1c2630' : '#ffffff') : '#e0503c'
+          context.fillStyle = whose === 'own' ? (dark ? '#1c2630' : '#ffffff') : 'rgba(30, 30, 40, 0.55)'
+          context.fillRect(x - 4, y - 4, 8, 8)
+          context.strokeRect(x - 4, y - 4, 8, 8)
+          text(name, x + 9, y + 4)
+        }
+        const [name, lat, lon] = view.force
+        const x = px(lon)
+        const y = py(lat)
+        context.beginPath()
+        context.moveTo(x, y - 7)
+        context.lineTo(x + 7, y)
+        context.lineTo(x, y + 7)
+        context.lineTo(x - 7, y)
+        context.closePath()
+        context.fillStyle = dark ? '#f4eedc' : '#13202c'
+        context.fill()
+        context.lineWidth = 2
+        context.strokeStyle = dark ? '#1c2630' : '#ffffff'
+        context.stroke()
+        text(name, x + 13, y + 4, '600 12px system-ui, sans-serif')
+      }
+
+      const fields = VIEWS.map((view) => heightsOf(view, 1100))
+      const holder = document.getElementById('options')
+      const canvases = []
+      for (const option of OPTIONS) {
+        const heading = document.createElement('h2')
+        heading.textContent = option.name
+        const note = document.createElement('p')
+        note.textContent = option.note
+        holder.append(heading, note)
+        VIEWS.forEach((view, index) => {
+          const canvas = document.createElement('canvas')
+          canvas.id = `${option.id}-${view.grid}`
+          holder.append(canvas)
+          canvases.push({ canvas, view, field: fields[index], option })
+        })
+      }
+      function draw() {
+        const settings = { furniture: document.getElementById('furniture').checked, light: Number(document.getElementById('light').value) }
+        for (const each of canvases) drawOption(each.canvas, each.view, each.field, each.option, settings)
+      }
+      for (const input of document.querySelectorAll('.controls input, .controls select')) input.addEventListener('input', draw)
+      draw()
+    </script>
+  </body>
+</html>
