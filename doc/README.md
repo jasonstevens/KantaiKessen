@@ -77,7 +77,7 @@ that zooms from the whole ocean down to a single formation.
 - No server; saves stay in the browser, so a save made in one browser is not on another machine; an older save
   format is refused. Saves are named by the player, with no limit on their number.
 - Desktop browsers, English only, no sound.
-- The chart's extent (60°E to 110°W, 60°N to 50°S) and the navies included.
+- The chart's extent (60°E to 110°W, 70°N to 60°S; widened by ten degrees north and south at the user's call, 5 December 2026) and the navies included.
 - Named ships from destroyer escorts up; which craft count as small (patrol craft, minesweepers, submarine
   chasers, motor torpedo boats, landing craft, barges), and that a flotilla fights as a count.
 - The exact start instants (8 December 1941 and 8 June 1942, 00:00 GMT).

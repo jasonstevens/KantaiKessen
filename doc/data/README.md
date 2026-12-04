@@ -59,7 +59,7 @@ files. `npx vitest run src/sim/data` holds every file to both.
   ships differed in ways that matter (main battery, speed, armour) is two classes.
 - **A scenario places every ship in commission on its date exactly once:** in a force at sea (`forces`), lying at a
   base (`ports`), unable to sail (`laidUp`, with the day it was fit again), or outside the chart (`elsewhere`, with
-  when and where it joined, if it did). The chart runs 60°E to 110°W and 60°N to 50°S.
+  when and where it joined, if it did). The chart runs 60°E to 110°W and 70°N to 60°S.
   - A force's position is where it was at the scenario's instant, GMT. Where the record gives a fix that day,
     `fix` is "recorded"; where it gives only the port left and the port reached, the position is worked out along
     the track and `fix` is "estimated", with the working in `notes`.

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { CHART_EAST, CHART_NORTH, CHART_SOUTH } from '../../sim/world/extent.ts'
 import { distanceNmi } from '../../sim/world/geometry.ts'
 import { type ChartView, clampCamera, initialCamera, panBy, project, unproject, zoomAbout } from './projection.ts'
 
@@ -112,9 +113,9 @@ describe('the chart\'s projections', () => {
   it('never lets the camera leave the chart', () => {
     for (const isGlobe of [false, true]) {
       const camera = panBy(clampCamera({ ...offOahu, scale: 40 }, size, isGlobe), size, isGlobe, -1e6, 1e6)
-      expect(camera.lat).toBeLessThanOrEqual(60)
-      expect(camera.lat).toBeGreaterThanOrEqual(-50)
-      expect(camera.lon < 0 ? camera.lon + 360 : camera.lon).toBeLessThanOrEqual(250)
+      expect(camera.lat).toBeLessThanOrEqual(CHART_NORTH)
+      expect(camera.lat).toBeGreaterThanOrEqual(CHART_SOUTH)
+      expect(camera.lon < 0 ? camera.lon + 360 : camera.lon).toBeLessThanOrEqual(CHART_EAST)
     }
   })
 })

@@ -10,7 +10,7 @@ Naval Battles II's files.
   `nvkelso/natural-earth-vector` repository: 1:50m land and coastline, and 1:10m land, coastline, minor islands and
   minor islands' coastline.
 - **Made by:** `node scripts/buildLand.ts <directory of the six GeoJSON files>`, which clips them to the chart (60°E
-  to 110°W, 60°N to 50°S) and writes, under `public/world/`:
+  to 110°W, 70°N to 60°S) and writes, under `public/world/`:
   - `land.json`: the whole chart at 1:50m, drawn while most of the Pacific is on screen.
   - `land-10m.json`: the chart at 1:10m with the minor islands (the atolls), in ten-degree tiles, drawn from about
     a third of the chart across the screen and closer. Only the tiles on screen are drawn.

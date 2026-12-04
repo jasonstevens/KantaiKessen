@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { CHART_NORTH, CHART_SOUTH } from './extent.ts'
 import { type Position, distanceNmi, samplePath } from './geometry.ts'
 import { CELL_COLS, CELL_ROWS, cellCol, cellIsLand, cellRow, createLandMask, isLand, packLandMask, segmentIsClear } from './landMask.ts'
 import { findRoute, isOpenSea, routeLengthNmi } from './pathfinding.ts'
@@ -35,7 +36,8 @@ describe('the land mask', () => {
 
   it('counts everywhere off the chart as land', () => {
     expect(isLand(mask, 0, 0)).toBe(true)
-    expect(isLand(mask, 70, 170)).toBe(true)
+    expect(isLand(mask, CHART_NORTH + 1, 170)).toBe(true)
+    expect(isLand(mask, CHART_SOUTH - 1, 170)).toBe(true)
   })
 
   it('reads back from its file what was packed into it', () => {

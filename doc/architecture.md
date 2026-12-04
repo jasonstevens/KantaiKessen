@@ -51,7 +51,7 @@ doc/                     design notes per area (this plan, split up), data sourc
 ## Time, space and scale
 
 - **Clock:** GMT inside the simulation; the interface shows the local zone time of whatever is selected.
-- **Chart:** 60°E to 110°W (across the date line) and 60°N to 50°S: the Indian Ocean to the US west coast, the
+- **Chart:** 60°E to 110°W (across the date line) and 70°N to 60°S: the Indian Ocean to the US west coast, the
   Aleutians to New Zealand. Drawn in Mercator or on a globe, as the player chooses (`interface.md`); the simulation
   knows only latitude and longitude.
 - **Land:** Natural Earth coastlines (public domain). 1:50m for drawing the theatre; 1:10m for battle zoom. The
