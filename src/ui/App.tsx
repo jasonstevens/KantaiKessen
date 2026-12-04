@@ -187,7 +187,6 @@ export function App() {
             flights={view.flights}
             raids={view.raids}
             flotillas={layers.has('smallCraft') ? view.flotillas : NO_FLOTILLAS}
-            dayAndNight={layers.has('dayAndNight')}
             battle={view.battle}
             selectedShipId={selectedShip?.id}
             onShip={(shipId, taskForceId) => {

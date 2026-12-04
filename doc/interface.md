@@ -238,12 +238,12 @@ palette of its own. No sound in this plan.
   chart, to three figures (`formatZoom` in `scaleBar.ts`). It is there to quote when reporting how the chart behaves
   at a zoom, and is in the unit the code's own thresholds use: ships are drawn from 1,500 (`BATTLE_SCALE`), the
   chart darkens for night from 300 (`NIGHT_SCALE`), and it stops at 200,000 (`MAX_SCALE`).
-- **Day and night (5 December 2026):** "Layers" has "Day and night": the night side of the Earth shaded across
-  the chart, moving with the clock, from where the sun really is at that instant (`sunOverhead` in
-  `src/sim/world/sky.ts`, the same almanac formulae sightings use). It darkens smoothly, not in
-  bands (the user's call, 5 December 2026), from sunset (the sun 0.83 degrees down) to full dark at the end of
-  astronomical twilight (18 degrees down). Close in (300
-  pixels to a degree and more) the whole chart is one place's night and darkens as before instead.
+- **Day and night (5 December 2026):** the night side of the Earth is shaded across the chart, moving with the
+  clock, always: it is not a layer that can be switched off (the user's call: "it needs to always be on"). It is
+  drawn from where the sun really is at that instant (`sunOverhead` in `src/sim/world/sky.ts`, the same almanac
+  formulae sightings use). It darkens smoothly, not in bands (the user's call), from sunset (the sun 0.83 degrees
+  down) to full dark at the end of astronomical twilight (18 degrees down). Close in (300 pixels to a degree and
+  more) the whole chart is one place's night and darkens as before instead.
 - **Chart:** "Layers" has "Small craft": each of the side's flotillas as a small triangle by the base or task
   force it is with, or on its own on passage, and the enemy's in sight as "About 12 barges". At battle zoom a
   flotilla is as many small marks as it has craft. A flotilla can't be picked on the chart: its orders are in

@@ -17,8 +17,8 @@ export interface ChartScene {
   selectedShipId: string | undefined
   /** How dark it is where the chart is looking, 0 by day to 1 at night; 0 when zoomed out. */
   night: number
-  /** The "Day and night" layer: the night side of the Earth shaded across the chart. */
-  dayAndNight: boolean
+  /** The night side of the Earth is shaded across the chart: always, but close in, where `night` darkens it all. */
+  nightSide: boolean
   bases: readonly BaseView[]
   contacts: readonly ContactView[]
   flights: readonly FlightView[]
@@ -564,7 +564,7 @@ export function drawChart(context: CanvasRenderingContext2D, scene: ChartScene, 
 
   drawLand(context, scene, pixelRatio)
   // Close in the whole chart is one place's night, darkened below; further out the night is seen crossing it.
-  if (scene.dayAndNight && scene.night === 0) drawNight(context, scene, path)
+  if (scene.nightSide) drawNight(context, scene, path)
   if (scene.night > 0) {
     // The dark palette of a night action.
     context.fillStyle = `rgba(4, 10, 24, ${0.62 * scene.night})`

@@ -1,12 +1,10 @@
 /** The chart's layers that can be switched off. One per line, in name order. */
 export const CHART_LAYERS = [
-  'dayAndNight',
   'smallCraft',
 ] as const
 export type ChartLayer = (typeof CHART_LAYERS)[number]
 
 const LAYER_LABELS: Record<ChartLayer, string> = {
-  dayAndNight: 'Day and night',
   smallCraft: 'Small craft',
 }
 
