@@ -73,7 +73,8 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
     Where no one base has the men, every base within 1,500
     nautical miles of the target sends what it can spare, if together that is enough; the forces sail the same
     day and arrive as their distances have it. Supplies for 45 days go with them. Up to six destroyers, four
-    escorts and a light cruiser go as escort. A covering force of battleships and cruisers comes from within
+    escorts and a light cruiser go as escort. A landing force goes home once its men and stores are ashore,
+    with the fight still on: transports don't lie off a beach under the enemy's aircraft. A covering force of battleships and cruisers comes from within
     1,000 nautical miles of the staging base and stays 16 days. Where the landing wants 3,000 men or more,
     carriers from within 2,500 nautical miles raid the base first.
   - A fresh contact (seen within six hours, classified) within 600 nautical miles of a base is gone after by the
@@ -114,7 +115,8 @@ carriers with aircraft aboard count; escort carriers ferry and escort.
     when it has fewer than 12 strike aircraft left.
 - **Against a landing.** A base of the side's with the enemy ashore, or with three or more transports sighted
   within 400 miles of it, has the carriers of the nearest base within 2,000 miles sent to stand 150 miles off
-  it on the side towards their home, for six days from when they get there. They don't go where that station is
+  it on the side towards their home, for six days from when they get there. They don't go against carriers they would not seek battle
+  with (those reported within 600 miles of the base in the last 72 hours), nor where that station is
   within 300 miles of an enemy airfield with aircraft on it (the staff knows where his air groups are based, as
   it knows his order of battle; an empty strip is no danger). Carriers sighted meanwhile are hunted as above, and the force goes home
   once the base is lost.

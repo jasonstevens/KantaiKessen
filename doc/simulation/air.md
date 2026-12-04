@@ -63,10 +63,15 @@ Code in `src/sim/air/`; orders in `src/sim/command.ts` (`OrderSearch`, `OrderStr
 - **Raids on bases** wreck aircraft on the ground (0.008 for each bomber that gets through, 0.6 of them at most,
   and 0.4 of that on a field already bombed that day) and crater the field: at half damage nothing takes off,
   though aircraft can still land. Half of a field's full damage is repaired in a day.
+- **A carrier's room.** A carrier takes aboard a quarter more than the aircraft she was built to carry, parked
+  on deck. A flight whose own carrier can't take it lands on another only where she has room; what is past her
+  room goes over the side, and a transfer to a carrier without room is refused ("She has no room for them.").
 - **The air staff** (`staff.ts`), every ten minutes by day: keeps the standing patrol up; sends fighters up when
   a raid is seen or the enemy is within 300 miles; flies morning searches when the enemy could be within
   1,200 miles; sends a strike at the best contact report under three hours old, with four hours of daylight
-  left; and sends a base's bombers against the nearest enemy airfield once a day. It runs the other side's air
+  left; and sends half of a base's bombers against the nearest enemy airfield once a day, keeping the rest armed for
+  ships that are reported (with all of them on the dawn raid, the bombers at Saigon let Prince of Wales and
+  Repulse pass). It runs the other side's air
   operations always, the player's bases unless told not to, and the player's ships only when told to
   ("Staff runs air operations").
 
