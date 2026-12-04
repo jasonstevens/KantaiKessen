@@ -89,11 +89,15 @@ export function updateEngagements(state: SimState, world: World): void {
   }
   const together = (a: number, b: number): boolean => state.engagements.some(engagement => engagement.taskForceIds.includes(a) && engagement.taskForceIds.includes(b))
   let hot = state.salvos.length > 0 || state.torpedoes.length > 0
-  for (let i = 0; i < forces.length; i++) {
-    const a = forces[i] as TaskForce
-    for (let j = i + 1; j < forces.length; j++) {
-      const b = forces[j] as TaskForce
-      if (a.side === b.side || Math.abs(a.position.lat - b.position.lat) > 1.1) continue
+  // Each side's forces against the other's. Submarines fight their own way (`submarine.ts`), never in a gun action.
+  const first = forces[0]?.side
+  const ours: TaskForce[] = []
+  const theirs: TaskForce[] = []
+  for (const taskForce of forces) if (taskForce.submerged === undefined) (taskForce.side === first ? ours : theirs).push(taskForce)
+  for (const a of ours) {
+    const lat = a.position.lat
+    for (const b of theirs) {
+      if (Math.abs(lat - b.position.lat) > 1.1) continue
       const nmi = distanceNmi(a.position, b.position)
       if (nmi > (together(a.id, b.id) ? RELEASE_NMI : ENGAGE_NMI)) continue
       if (!state.contacts.some(contact => contact.held && ((contact.side === a.side && contact.taskForceId === b.id) || (contact.side === b.side && contact.taskForceId === a.id)))) continue

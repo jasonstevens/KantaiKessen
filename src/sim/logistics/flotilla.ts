@@ -1,0 +1,133 @@
+import { applyTorpedoHit } from '../combat/damage.ts'
+import { reliability } from '../combat/torpedo.ts'
+import { nextRandom } from '../core/random.ts'
+import { tell } from '../detect/messages.ts'
+import type { FlotillaState, SimState, World } from '../state.ts'
+import { moveTaskForce } from '../unit/taskForce.ts'
+import { type Position, bearingDegrees, distanceNmi } from '../world/geometry.ts'
+import { findRoute } from '../world/pathfinding.ts'
+import { lightAt } from '../world/sky.ts'
+import { classOf, shipsById } from './fuel.ts'
+import { roomOf } from './supply.ts'
+
+/**
+ * Small craft (`doc/simulation/logistics.md`): a flotilla is so many craft of a kind in one place, at a base, in
+ * company with a task force, or on passage between two of its side's bases. It fights and is lost as a count.
+ */
+
+/** Torpedo boats go out after what comes this near their base by night, and find it this often in an hour. */
+const BOATS_REACH_NMI = 25
+const BOATS_FIND = 0.3
+/** No more than this many boats get in at once; each hits this often, and is lost this often to each ship that can fire on her. */
+const BOATS_IN_ATTACK = 6
+const BOAT_HITS = 0.05
+const BOAT_LOST_PER_SHIP = 0.012
+
+/** Where a flotilla is. */
+export function flotillaPosition(state: SimState, world: World, flotilla: FlotillaState): Position | undefined {
+  if (flotilla.sea) return flotilla.sea.position
+  if (flotilla.taskForceId !== undefined) return state.taskForces.find(taskForce => taskForce.id === flotilla.taskForceId)?.position
+  return flotilla.base === undefined ? undefined : world.data.bases[flotilla.base]?.position
+}
+
+/** Sends a flotilla from the base it lies at to another of its side's, with supplies if it can carry them. Returns why not, if it can't go. */
+export function moveFlotilla(state: SimState, world: World, flotilla: FlotillaState, baseId: string, suppliesTons = 0): string | undefined {
+  const craft = world.data.craft[flotilla.craft]
+  const from = flotilla.base === undefined ? undefined : state.bases.find(base => base.id === flotilla.base)
+  const fromRecord = from && world.data.bases[from.id]
+  const toRecord = world.data.bases[baseId]
+  if (!craft || !from || !fromRecord) return 'That flotilla is not lying at a base.'
+  if (!toRecord || !state.bases.some(base => base.id === baseId && base.side === flotilla.side)) return 'That is not one of your bases.'
+  if (baseId === from.id) return 'The flotilla is there already.'
+  const route = findRoute(world.mask, fromRecord.position, toRecord.position)
+  if (!route) return 'There is no way there by sea.'
+  let nmi = 0
+  let last = fromRecord.position
+  for (const point of route) {
+    nmi += distanceNmi(last, point)
+    last = point
+  }
+  if (nmi > craft.enduranceNmi) return `That is ${Math.round(nmi)} nautical miles, and these craft make ${craft.enduranceNmi}.`
+  const load = Math.max(0, Math.min(Number.isFinite(suppliesTons) ? suppliesTons : 0, (craft.carries?.cargoTons ?? 0) * flotilla.count, from.suppliesTons))
+  from.suppliesTons -= load
+  delete flotilla.base
+  flotilla.sea = { position: { ...fromRecord.position }, heading: route[0] ? bearingDegrees(fromRecord.position, route[0]) : 0, speedKnots: craft.speedKnots, route, to: baseId, suppliesTons: load }
+  return undefined
+}
+
+/** Every theatre tick: flotillas on passage move, and those that have arrived tie up and unload. */
+export function moveFlotillas(state: SimState, world: World, seconds: number): void {
+  for (const flotilla of state.flotillas) {
+    const sea = flotilla.sea
+    if (!sea) continue
+    moveTaskForce(sea, seconds)
+    if (sea.route.length > 0) continue
+    const base = state.bases.find(candidate => candidate.id === sea.to && candidate.side === flotilla.side)
+    delete flotilla.sea
+    if (!base) {
+      // Its port fell while it was on its way: it is lost with it.
+      flotilla.count = 0
+      continue
+    }
+    flotilla.base = base.id
+    base.suppliesTons = Math.min(Math.max(base.suppliesTons, roomOf(world.data.bases[base.id]).suppliesTons), base.suppliesTons + sea.suppliesTons)
+  }
+}
+
+/** Once an hour: flotillas left without their task force make their nearest base, emptied ones are struck off, and torpedo boats attack by night. */
+export function hourOfFlotillas(state: SimState, world: World): void {
+  const data = world.data
+  for (const flotilla of state.flotillas) {
+    if (flotilla.taskForceId === undefined) continue
+    const taskForce = state.taskForces.find(candidate => candidate.id === flotilla.taskForceId)
+    if (taskForce) continue
+    delete flotilla.taskForceId
+    // Its ships are gone. The craft make for the nearest of their side's bases, if one is in reach.
+    const last = state.ships.findLast(ship => ship.side === flotilla.side && ship.sunk !== undefined)?.sunk?.position
+    let nearest: { id: string; nmi: number } | undefined
+    for (const base of state.bases) {
+      const record = data.bases[base.id]
+      if (base.side !== flotilla.side || !record || !last) continue
+      const nmi = distanceNmi(last, record.position)
+      if (!nearest || nmi < nearest.nmi) nearest = { id: base.id, nmi }
+    }
+    if (nearest && nearest.nmi <= (data.craft[flotilla.craft]?.enduranceNmi ?? 0)) flotilla.base = nearest.id
+    else flotilla.count = 0
+  }
+  if (state.flotillas.some(flotilla => flotilla.count <= 0)) state.flotillas = state.flotillas.filter(flotilla => flotilla.count > 0)
+
+  const index = shipsById(state)
+  const roll = (): number => nextRandom(state.random, state.seed, 'flotilla')
+  for (const flotilla of state.flotillas) {
+    const craft = data.craft[flotilla.craft]
+    const torpedo = craft?.torpedoes && data.torpedoes[craft.torpedoes.torpedo]
+    const record = flotilla.base === undefined ? undefined : data.bases[flotilla.base]
+    if (!craft?.torpedoes || !torpedo || !record || flotilla.count <= 0) continue
+    if (lightAt(state.time, record.position).daylight >= 0.5) continue
+    const target = state.taskForces.find(taskForce => taskForce.side !== flotilla.side && taskForce.submerged === undefined && Math.abs(taskForce.position.lat - record.position.lat) < 1 && distanceNmi(taskForce.position, record.position) <= BOATS_REACH_NMI)
+    if (!target || roll() > BOATS_FIND) continue
+    const boats = Math.min(flotilla.count, BOATS_IN_ATTACK)
+    const ships = target.shipIds.map(id => index.get(id)).filter(ship => ship !== undefined && !ship.sunk)
+    if (ships.length === 0) continue
+    const works = reliability(torpedo, state.time)
+    let hits = 0
+    for (let boat = 0; boat < boats; boat++) {
+      for (let tube = 0; tube < Math.min(2, craft.torpedoes.tubes); tube++) {
+        if (roll() > BOAT_HITS || roll() > works) continue
+        const ship = ships[Math.floor(roll() * ships.length)]
+        if (!ship) continue
+        hits++
+        applyTorpedoHit({ state, world }, ship, { along: 0.1 + 0.8 * roll(), from: roll() < 0.5 ? 'port' : 'starboard', warheadKg: torpedo.warheadKg })
+      }
+    }
+    const guns = ships.filter(ship => ship !== undefined && classOf(data, ship.id)?.type !== 'submarine').length
+    let lost = 0
+    for (let boat = 0; boat < boats; boat++) if (roll() < Math.min(0.5, guns * BOAT_LOST_PER_SHIP)) lost++
+    flotilla.count -= lost
+    const claimed = hits === 0 ? 'no hits' : hits === 1 ? 'one hit' : `${hits} hits`
+    const losses = lost === 0 ? 'none lost' : lost === 1 ? 'one boat lost' : `${lost} boats lost`
+    tell(state, { side: flotilla.side, kind: 'flotillaAttacked', baseId: record === undefined ? undefined : flotilla.base, position: { ...target.position }, detail: `${flotilla.name} attacked off ${record.name}: ${claimed}, ${losses}.` })
+    tell(state, { side: target.side, kind: 'flotillaAttacked', taskForceId: target.id, taskForceName: target.name, position: { ...target.position }, detail: `${target.name} was attacked by torpedo boats off ${record.name}${hits > 0 ? `, and hit ${hits === 1 ? 'once' : `${hits} times`}` : ', and not hit'}.` })
+  }
+  if (state.flotillas.some(flotilla => flotilla.count <= 0)) state.flotillas = state.flotillas.filter(flotilla => flotilla.count > 0)
+}

@@ -72,7 +72,9 @@ export interface TaskForce {
   /** A convoy the staff runs: where it loaded, where it is bound, and whether it has unloaded and is coming back. */
   convoy?: { from: string; to: string; back?: boolean }
   /** A submarine's patrol: where, how far round it she hunts, and what she hunts first. */
-  patrol?: { centre: Position; radiusNmi: number; targets: 'merchants' | 'warships'; onStation?: boolean; home?: string }
+  patrol?: { centre: Position; radiusNmi: number; targets: 'merchants' | 'warships'; onStation?: boolean; home?: string; until?: number; back?: boolean }
+  /** When a submarine force last attacked: it is held down for a while after. */
+  attackedAt?: number
   /** Submarines running under water. */
   submerged?: boolean
   /** Troops it has been ordered to land at an enemy base. */
@@ -91,7 +93,7 @@ export interface Cargo {
 }
 
 /** Sails a task force along its route for a number of seconds, by great circle from waypoint to waypoint. */
-export function moveTaskForce(taskForce: TaskForce, seconds: number): void {
+export function moveTaskForce(taskForce: Pick<TaskForce, 'heading' | 'position' | 'route' | 'speedKnots'>, seconds: number): void {
   let remaining = (taskForce.speedKnots * seconds) / 3600
   while (remaining > 0) {
     const waypoint = taskForce.route[0]

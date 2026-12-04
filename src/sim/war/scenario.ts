@@ -1,3 +1,4 @@
+import { markSubmarines } from '../combat/submarine.ts'
 import { ownerAt, scenarioStart, sideOf, timeOfDate } from '../data/check.ts'
 import type { GameData, Navy } from '../data/schema.ts'
 import { tell } from '../detect/messages.ts'
@@ -91,6 +92,7 @@ export function createWar(world: World, scenarioId: string, seed: number): SimSt
     ship(id, { elsewhere: { where: 'not yet in the theatre', arrives: { time: timeOfDate(joins.date), base: joins.base } } })
   }
   openStocks(state, data, scenarioId)
+  markSubmarines(state, data)
   for (const group of scenario.airGroups) {
     const home = group.ship !== undefined ? { shipId: group.ship } : { baseId: group.base as string }
     const side = group.ship !== undefined ? state.ships.find(candidate => candidate.id === group.ship)?.side : state.bases.find(base => base.id === group.base)?.side

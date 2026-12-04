@@ -44,6 +44,8 @@ export function newTaskForce(state: SimState, world: World, side: Side, name: st
     route: [],
   }
   taskForce.speedKnots = Math.min(taskForce.speedKnots, maxSpeedKnots(world.data, taskForce) ?? taskForce.speedKnots)
+  // Nothing but submarines is a submarine force from the moment it forms (`combat/submarine.ts`).
+  if (ships.length > 0 && ships.every(ship => classOf(world.data, ship.id)?.type === 'submarine')) taskForce.submerged = false
   for (const ship of ships) {
     delete ship.base
     delete ship.battle

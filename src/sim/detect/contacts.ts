@@ -191,7 +191,8 @@ export function detect(state: SimState, world: World): void {
       if (target.side === side) continue
       const types = Object.keys(typesOf(world.data, target)) as ShipType[]
       if (types.length === 0) continue
-      const sighting = sight(state, side, observers, target, types)
+      // A boat that is down is not seen.
+      const sighting = target.submerged ? undefined : sight(state, side, observers, target, types)
       let contact = state.contacts.find(candidate => candidate.side === side && candidate.taskForceId === target.id)
       if (!sighting) continue
       // An aircraft's report is out by its own navigation as well: more the further it has flown.

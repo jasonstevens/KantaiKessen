@@ -1,8 +1,11 @@
 import { airStep } from './air/air.ts'
 import { battleStep, damageTick, updateEngagements } from './combat/engagement.ts'
+import { dayOfPatrols, hourOfPatrols, hourOfSubmarines, submergedKnots } from './combat/submarine.ts'
 import { DETECT_EVERY_SECONDS, detect } from './detect/contacts.ts'
 import { tell } from './detect/messages.ts'
+import { dayOfLand, hourOfLandings } from './land/invasion.ts'
 import { dayOfConvoys, hourOfConvoys, hourOfOilers } from './logistics/convoy.ts'
+import { hourOfFlotillas, moveFlotillas } from './logistics/flotilla.ts'
 import { hourOfFuel } from './logistics/fuel.ts'
 import { SECONDS_PER_DAY, dayOfSupply, hourOfPort } from './logistics/supply.ts'
 import type { SimState, World } from './state.ts'
@@ -26,9 +29,12 @@ function theatre(state: SimState, world: World): void {
   const engaged = new Set(state.engagements.flatMap(engagement => engagement.taskForceIds))
   for (const taskForce of state.taskForces) {
     if (engaged.has(taskForce.id) || taskForce.outOfFuel || taskForce.route.length === 0) continue
-    moveTaskForce(taskForce, THEATRE_TICK_SECONDS)
-    if (taskForce.route.length === 0) tell(state, { side: taskForce.side, kind: 'taskForceArrived', taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...taskForce.position } })
+    // A boat that is down makes only what her battery gives.
+    moveTaskForce(taskForce, taskForce.submerged ? (THEATRE_TICK_SECONDS * submergedKnots(world.data, taskForce)) / Math.max(1, taskForce.speedKnots) : THEATRE_TICK_SECONDS)
+    // The staff's own convoys and patrols report when they unload or reach their station, not at each leg's end.
+    if (taskForce.route.length === 0 && !taskForce.staff) tell(state, { side: taskForce.side, kind: 'taskForceArrived', taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...taskForce.position } })
   }
+  moveFlotillas(state, world, THEATRE_TICK_SECONDS)
   airStep(state, world, THEATRE_TICK_SECONDS)
   if (state.time % DETECT_EVERY_SECONDS === 0) detect(state, world)
   if (state.time % 3600 === 0) {
@@ -37,9 +43,15 @@ function theatre(state: SimState, world: World): void {
     hourOfOilers(state, world)
     hourOfPort(state, world.data)
     hourOfConvoys(state, world)
+    hourOfSubmarines(state, world)
+    hourOfPatrols(state, world)
+    hourOfLandings(state, world)
+    hourOfFlotillas(state, world)
     if (state.time % SECONDS_PER_DAY === 0) {
       dayOfSupply(state, world)
+      dayOfLand(state, world)
       dayOfConvoys(state, world)
+      dayOfPatrols(state, world)
     }
   }
   updateEngagements(state, world)

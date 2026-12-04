@@ -10,7 +10,7 @@ import type { Position } from './world/geometry.ts'
 import type { LandMask } from './world/landMask.ts'
 
 /** Raised whenever the shape of the state changes; a save from another format is refused, not converted. */
-export const STATE_FORMAT = 7
+export const STATE_FORMAT = 8
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {
@@ -215,6 +215,8 @@ export interface FlotillaState {
   count: number
   base?: string
   taskForceId?: number
+  /** On passage on its own between two of its side's bases, with what supplies it carries. */
+  sea?: { position: Position; heading: number; speedKnots: number; route: Position[]; to: string; suppliesTons: number }
 }
 
 /** A base as the war has it: who holds it now, and what it has. */
@@ -228,7 +230,7 @@ export interface BaseState {
   shipping: Record<string, number>
   garrison: Troops[]
   /** The enemy's troops ashore and fighting for it, since they first landed. */
-  ashore?: { side: Side; troops: Troops[]; since: SimTime }
+  ashore?: { side: Side; troops: Troops[]; since: SimTime; suppliesTons: number }
   /** How far a strip being built there has got, 0 to 1. */
   building?: number
   /** Whether it has a strip for land aircraft, where that differs from what it had when the war opened: one built since. */

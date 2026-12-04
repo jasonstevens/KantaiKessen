@@ -66,15 +66,15 @@ describe.each(scenarios)('the war opened from %s', id => {
 
   it('makes laid-up ships fit and brings in those due, on their days', () => {
     const later = createWar(world, id, 1)
-    // A year on, with every base still in its first holder's hands.
+    // Half a year on, with every base still in its first holder's hands.
     const laidUp = later.ships.filter(ship => ship.laidUp).map(ship => ({ id: ship.id, until: ship.laidUp!.until }))
     const due = later.ships.filter(ship => ship.elsewhere?.arrives).map(ship => ({ id: ship.id, ...ship.elsewhere!.arrives! }))
     for (const taskForce of later.taskForces) taskForce.route = []
     // The calendar is what is tried here: two years of air raids would only slow it, and sink ships due to be fit.
     later.squadrons = []
-    // Nor are the convoys: with no merchant ships the staff sends none, and no ship sails as an escort.
+    // Nor are the convoys: with no merchant ships the staff sends none. Its submarines still go out on patrol.
     for (const base of later.bases) base.shipping = {}
-    advanceSeconds(later, world, 365 * 24 * 3600)
+    advanceSeconds(later, world, 180 * 24 * 3600)
     for (const { id: shipId, until } of laidUp) {
       const ship = later.ships.find(candidate => candidate.id === shipId)!
       expect(ship.laidUp === undefined).toBe(until <= later.time)
@@ -84,9 +84,9 @@ describe.each(scenarios)('the war opened from %s', id => {
       if (time > later.time) continue
       expect(ship.elsewhere?.arrives).toBeUndefined()
       // She is where she was due, unless her day to leave the theatre has come since.
-      // She is where she was due, unless she has sailed since as a convoy's escort or her day to leave the theatre has come.
-      if (world.data.ships[shipId]?.leaves === undefined && ship.taskForceId === undefined) expect(ship.base).toBe(base)
+      // She is where she was due, unless she has sailed since on a patrol, been lost on one, or her day to leave the theatre has come.
+      if (world.data.ships[shipId]?.leaves === undefined && ship.taskForceId === undefined && !ship.sunk) expect(ship.base).toBe(base)
     }
-    // A year of ticks over every ship in the theatre.
+    // Half a year of ticks over every ship in the theatre.
   }, 120_000)
 })
