@@ -156,7 +156,9 @@ function build(shipClass: ShipClass, calibreOf: (gun: string) => number): ShipMo
     while (kinds[section] === 'boilerRoom' || kinds[section] === 'engineRoom') section += turret.station < 0.5 ? -1 : 1
     kinds[clamp(section, 0, sections - 1)] = 'magazine'
   }
-  if (!kinds.includes('magazine')) kinds[Math.max(1, firstMachinery - 1)] = 'magazine'
+  // A ship with no main battery has a magazine that can destroy her only where she carries bombs or torpedoes:
+  // a transport's few rounds for her deck guns are not one.
+  if (!kinds.includes('magazine') && (shipClass.aircraft.carried > 0 || shipClass.torpedoes.length > 0)) kinds[Math.max(1, firstMachinery - 1)] = 'magazine'
   kinds[sections - 1] = 'steering'
   for (let section = 0; section < sections; section++) {
     if (kinds[section] !== 'stores') continue

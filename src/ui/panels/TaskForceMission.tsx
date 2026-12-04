@@ -20,6 +20,9 @@ function describeMission(mission: Mission, baseName: (id: string) => string, tas
   switch (mission.kind) {
     case 'cover': return `Covering the landing at ${baseName(mission.base)}, then back to ${baseName(mission.home)}.`
     case 'fuel': return `Taking oil to ${taskForceName(mission.taskForceId)}, then back to ${baseName(mission.home)}.`
+    case 'hunt': return mission.contactId !== undefined
+      ? `Seeking battle with the carriers of contact ${mission.contactId}, then back to ${baseName(mission.home)}.`
+      : `Standing off ${baseName(mission.base ?? mission.home)} to strike the enemy's landing there, then back to ${baseName(mission.home)}.`
     case 'intercept': return `Intercepting contact ${mission.contactId}, then back to ${baseName(mission.home)}.`
     case 'invade': return `Landing troops at ${baseName(mission.base)}.`
     case 'raid': return `Raiding ${baseName(mission.base)} with its aircraft, then back to ${baseName(mission.home)}.`

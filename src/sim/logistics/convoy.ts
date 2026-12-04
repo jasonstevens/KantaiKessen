@@ -4,7 +4,8 @@ import { isUnnamed, unnamedClass, unnamedId } from '../data/ships.ts'
 import { tell } from '../detect/messages.ts'
 import type { BaseState, ShipState, SimState, World } from '../state.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
-import { type Position, bearingDegrees, distanceNmi } from '../world/geometry.ts'
+import { type Position, bearingDegrees, destination as positionFrom, distanceNmi } from '../world/geometry.ts'
+import { isLand } from '../world/landMask.ts'
 import { findRoute } from '../world/pathfinding.ts'
 import { classOf, maxSpeedKnots, shipsById } from './fuel.ts'
 import { carries, dock, menOf, settleCargo, unload } from './supply.ts'
@@ -152,7 +153,19 @@ export function enterPort(state: SimState, world: World, taskForce: TaskForce, b
 
 /** Gives a task force a route to a place by sea. Returns whether there is one. */
 export function sailTo(world: World, taskForce: TaskForce, destination: Position): boolean {
-  const route = findRoute(world.mask, taskForce.position, destination)
+  let route = findRoute(world.mask, taskForce.position, destination)
+  if (!route && isLand(world.mask, taskForce.position.lat, taskForce.position.lon)) {
+    // Fought or drifted onto a shore the mask calls land: she works clear to the nearest open water first.
+    for (const nmi of [2, 4, 6, 8, 12, 16, 24]) {
+      for (let bearing = 0; bearing < 360 && !route; bearing += 30) {
+        const clear = positionFrom(taskForce.position, bearing, nmi)
+        if (isLand(world.mask, clear.lat, clear.lon)) continue
+        const onward = findRoute(world.mask, clear, destination)
+        if (onward) route = [clear, ...onward]
+      }
+      if (route) break
+    }
+  }
   if (!route) return false
   taskForce.route = route
   if (route[0]) taskForce.heading = bearingDegrees(taskForce.position, route[0])

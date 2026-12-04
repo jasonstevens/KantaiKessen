@@ -53,6 +53,8 @@ export interface ForceBattle {
 export type Mission =
   | { kind: 'cover'; base: string; home: string; until: number }
   | { kind: 'fuel'; taskForceId: number; home: string }
+  /** Carriers after the enemy's: those of a contact, or whatever comes against a base of their side's. */
+  | { kind: 'hunt'; contactId?: number; base?: string; home: string; until?: number }
   | { kind: 'intercept'; contactId: number; home: string }
   | { kind: 'invade'; base: string; home: string }
   | { kind: 'raid'; base: string; home: string; until?: number; struck?: number }

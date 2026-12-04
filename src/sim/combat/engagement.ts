@@ -42,6 +42,33 @@ const ACTION_RATE = 0.4
 const HIT_SHAKES_SOLUTION = 0.08
 /** A battle is over when no one has fired for this long. */
 const QUIET_SECONDS = 30 * 60
+/**
+ * An action is broken off when for this long no one has fired, no ship has an enemy she could fire on and no
+ * force is closing: the forces go back to steaming as task forces, though still near each other.
+ */
+const BREAK_OFF_SECONDS = 2 * 3600
+/** Forces that have broken off are in action again when one has closed the other by this much, in nautical miles. */
+const CLOSED_BY_NMI = 5
+
+const pairKey = (a: number, b: number): string => (a < b ? `${a}-${b}` : `${b}-${a}`)
+
+/** Breaks off the actions in which nobody is fighting or means to, and forgets the pairs that have drawn apart or gone. */
+function breakOff(state: SimState): void {
+  const forces = new Map(state.taskForces.map(taskForce => [taskForce.id, taskForce]))
+  for (const key of Object.keys(state.brokenOff)) {
+    const [a, b] = key.split('-').map(id => forces.get(Number(id)))
+    if (!a || !b || distanceNmi(a.position, b.position) > RELEASE_NMI) delete state.brokenOff[key]
+  }
+  if (state.engagements.length === 0) return
+  const ships = shipsById(state)
+  for (const engagement of state.engagements) {
+    if (state.time - Math.max(engagement.opened, engagement.lastFire ?? engagement.opened) < BREAK_OFF_SECONDS) continue
+    const inIt = engagement.taskForceIds.flatMap(id => forces.get(id) ?? [])
+    const fighting = inIt.some(taskForce => taskForce.battle?.mode === 'close' || taskForce.battle?.mode === 'engage' || taskForce.orders?.targetTaskForceId !== undefined || taskForce.shipIds.some(id => ships.get(id)?.battle?.targetId !== undefined || ships.get(id)?.conned))
+    if (fighting) continue
+    for (const a of inIt) for (const b of inIt) if (a.side !== b.side && a.id < b.id) state.brokenOff[pairKey(a.id, b.id)] = distanceNmi(a.position, b.position)
+  }
+}
 
 function forcesOf(state: SimState, engagement: Engagement): ForceShips[] {
   const ships = shipsById(state)
@@ -88,6 +115,7 @@ export function updateEngagements(state: SimState, world: World): void {
     return root
   }
   const together = (a: number, b: number): boolean => state.engagements.some(engagement => engagement.taskForceIds.includes(a) && engagement.taskForceIds.includes(b))
+  breakOff(state)
   let hot = state.salvos.length > 0 || state.torpedoes.length > 0
   // Each side's forces against the other's. Submarines fight their own way (`submarine.ts`), never in a gun action.
   const first = forces[0]?.side
@@ -100,6 +128,11 @@ export function updateEngagements(state: SimState, world: World): void {
       if (Math.abs(lat - b.position.lat) > 1.1) continue
       const nmi = distanceNmi(a.position, b.position)
       if (nmi > (together(a.id, b.id) ? RELEASE_NMI : ENGAGE_NMI)) continue
+      const brokenAt = state.brokenOff[pairKey(a.id, b.id)]
+      if (brokenAt !== undefined) {
+        if (nmi > brokenAt - CLOSED_BY_NMI) continue
+        delete state.brokenOff[pairKey(a.id, b.id)]
+      }
       if (!state.contacts.some(contact => contact.held && ((contact.side === a.side && contact.taskForceId === b.id) || (contact.side === b.side && contact.taskForceId === a.id)))) continue
       const rootA = find(a.id)
       const rootB = find(b.id)

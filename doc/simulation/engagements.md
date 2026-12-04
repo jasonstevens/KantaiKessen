@@ -5,6 +5,11 @@ Where opposing ships are near each other the war is fought ship by ship (`src/si
 - **Opening.** Two opposing task forces are in action once they are within 50 nautical miles and either side holds
   a contact on the other; they stay so until 60 miles apart. Forces joined by such pairs share one engagement.
   Each side is told "battle begins" once it knows of the enemy.
+- **Breaking off.** An action is broken off when for two hours nobody has fired, no ship has an enemy she could
+  fire on, no force is closing or engaging and none has a target or a ship conned: forces lying near each other
+  with neither willing or able to fight. Their ships ride on their task forces again and take orders. The two
+  are not in action again until one has closed the other by five miles from where they broke off, or they have
+  drawn 60 miles apart and met afresh (`brokenOff` in the state).
 - **Ships of their own.** On entering, every ship takes her station in her task force's formation and from then on
   has her own position, heading and speed (`ShipBattle`). The task force's position is its guide's. On leaving,
   the ships ride on the task force's position again.

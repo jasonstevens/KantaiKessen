@@ -265,6 +265,43 @@ describe('engagements', () => {
     expect(state.ships.every(ship => ship.battle === undefined)).toBe(true)
   })
 
+  it('breaks off an action in which nobody fights, until one force closes the other', () => {
+    // Two oilers in sight of each other: neither can fire, and both turn away.
+    const state = meeting(NOON, 13, { japan: ['erimo'], allies: ['brazos'] })
+    advanceSeconds(state, world, 600)
+    expect(state.engagements).toHaveLength(1)
+    // Two hours of that, told short: left to it they would draw right apart.
+    state.engagements[0]!.opened -= 2 * 3600
+    advanceSeconds(state, world, 120)
+    expect(state.engagements).toEqual([])
+    expect(state.ships.every(ship => ship.battle === undefined)).toBe(true)
+    expect(Object.keys(state.brokenOff)).toHaveLength(1)
+    const apart = Object.values(state.brokenOff)[0]!
+    // Still near each other, and still not in action.
+    advanceSeconds(state, world, 600)
+    expect(state.engagements).toEqual([])
+    // One closes the other: they are in action again.
+    const [north, south] = state.taskForces as [typeof state.taskForces[number], typeof state.taskForces[number]]
+    north.position = destination(south.position, 0, Math.max(1, apart - 8))
+    advanceSeconds(state, world, 120)
+    expect(state.engagements).toHaveLength(1)
+    expect(state.brokenOff).toEqual({})
+    // And drawn right apart, the pair is forgotten.
+    state.engagements[0]!.opened -= 2 * 3600
+    advanceSeconds(state, world, 120)
+    expect(Object.keys(state.brokenOff)).toHaveLength(1)
+    north.position = destination(south.position, 0, 400)
+    advanceSeconds(state, world, 120)
+    expect(state.brokenOff).toEqual({})
+  })
+
+  it('keeps an action going while ships are fighting', () => {
+    const state = meeting(NOON, 6)
+    advanceSeconds(state, world, 900)
+    expect(state.engagements).toHaveLength(1)
+    expect(state.brokenOff).toEqual({})
+  })
+
   it('plays the same battle from the same seed, and carries on the same from a save made in the middle of it', () => {
     const play = (state: SimState, seconds: number): SimState => {
       advanceSeconds(state, world, seconds)

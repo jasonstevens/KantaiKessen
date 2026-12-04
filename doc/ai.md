@@ -94,9 +94,43 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
   ticked, and "Take command" takes any staff force back. Giving a staff force a route or a patrol takes it back
   too.
 
-Defect: the staff never seeks a carrier battle, as both sides did (`doc/build-order.md`, "Defects").
+### Carrier battles
 
-Not built: the estimate of the enemy's fleet, weighing an operation by risk, bombardment missions, fast transport
+Both navies sought the other's carriers: Japan to destroy them, the Americans to meet each advance with theirs.
+The staff does so each day, after its landings and intercepts (`src/sim/ai/carriers.ts`). Only fleet and light
+carriers with aircraft aboard count; escort carriers ferry and escort.
+
+- **After carriers that are sighted** ("hunt"). A contact classified or better, reported in the last 12 hours,
+  with carriers in it, has carriers sent after it: first a carrier force already at sea on a raid or standing
+  off a base, then the carriers of the nearest base within 2,000 nautical miles, up to four Japanese or three
+  Allied in a force, with two heavy cruisers, a light cruiser and six destroyers where the base has them.
+  - It goes only with at least half the carriers reported, a fleet carrier counting 1, a light carrier a half
+    and an escort carrier 0.3. Nimitz sent three against four at Midway. A report can be wrong: an oiler taken
+    for a carrier is hunted as one.
+  - A carrier force at sea that will not fight carriers reported within 400 miles of it turns for home.
+  - The force closes to four fifths of its shortest-legged strike aircraft's radius (no nearer than 120 miles,
+    no further than 220) on its own side of the quarry, and keeps there; the air staff searches and strikes.
+  - It goes home when the contact has not been seen for 48 hours, after eight days, when its fuel says so, or
+    when it has fewer than 12 strike aircraft left.
+- **Against a landing.** A base of the side's with the enemy ashore, or with three or more transports sighted
+  within 400 miles of it, has the carriers of the nearest base within 2,000 miles sent to stand 150 miles off
+  it on the side towards their home, for six days from when they get there. They don't go where that station is
+  within 300 miles of an enemy airfield. Carriers sighted meanwhile are hunted as above, and the force goes home
+  once the base is lost.
+- **Forward to the front.** Carriers lying in the rear are moved to a port by a front. A front is what has
+  happened within 1,500 miles in the last 60 days: a base changing hands, an aim of the side's falling due
+  (within 30 days), the enemy ashore on one of its bases (counting three), each for less the further off. A port
+  is by a front with a score of 1.5 or more (capped at 3, so one busy front is not worth leaving another for),
+  oil for the ships, no enemy airfield within 600 miles and no base lately lost within 900. Each group goes to
+  the port worth most to it, the score divided by 1,000 miles plus the distance, and stays while its own port is
+  worth seven tenths of that. A port more than 4,500 miles off is reached by way of the nearest fleet base.
+  Each navy keeps to its own command's ports: the American carriers to American, Australian and New Zealand
+  ones, the British to British, Dutch, Australian and New Zealand ones.
+- The staff's own large landings still take carriers with them (above), and that is where the carriers of the
+  two sides mostly meet.
+
+Not built: an estimate of the enemy's whole fleet from contacts and sinkings (the staff weighs a carrier action
+on the one contact report), bombardment missions, fast transport
 runs, moving squadrons forward to new bases, moving troops between
 bases except to a landing or a relief, and convoy routing by threat. The invasion convoys at sea on 8 December
 1941 carry no troops in the data, so the staff brings them in and launches the opening landings from its bases a

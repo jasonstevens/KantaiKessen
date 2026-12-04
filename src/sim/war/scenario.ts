@@ -32,6 +32,7 @@ export function createWar(world: World, scenarioId: string, seed: number): SimSt
     contacts: [],
     messages: [],
     engagements: [],
+    brokenOff: {},
     salvos: [],
     torpedoes: [],
     effects: [],

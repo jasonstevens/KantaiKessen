@@ -10,7 +10,7 @@ import type { Position } from './world/geometry.ts'
 import type { LandMask } from './world/landMask.ts'
 
 /** Raised whenever the shape of the state changes; a save from another format is refused, not converted. */
-export const STATE_FORMAT = 9
+export const STATE_FORMAT = 10
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {
@@ -239,6 +239,8 @@ export interface BaseState {
   airfieldDamage?: number
   /** When its airfield was last bombed; unset until it first is. */
   bombed?: SimTime
+  /** When it last changed hands; unset while it has its first holder. */
+  taken?: SimTime
 }
 
 /** The whole truth of a war. Plain data only, so it can be saved and restored as it is. */
@@ -263,6 +265,11 @@ export interface SimState {
   /** What each side has been told, the oldest first. */
   messages: Message[]
   engagements: Engagement[]
+  /**
+   * Pairs of opposing task forces that have broken off an action, by their two ids (the lower first, joined by a
+   * dash), with how far apart they were in nautical miles. They are not in action again until one closes the other.
+   */
+  brokenOff: Record<string, number>
   salvos: Salvo[]
   torpedoes: Torpedo[]
   effects: BattleEffect[]
@@ -289,5 +296,5 @@ export interface World {
 
 /** A new war with nothing in it yet. */
 export function createState(seed: number, startTime: SimTime): SimState {
-  return { format: STATE_FORMAT, seed, startTime, time: startTime, nextId: 1, random: {}, taskForces: [], ships: [], bases: [], contacts: [], messages: [], engagements: [], salvos: [], torpedoes: [], effects: [], flotillas: [], staff: { convoys: true, operations: false, submarines: true }, airPool: { allies: 0, japan: 0 }, lastRaid: { allies: 0, japan: 0 }, squadrons: [], flights: [], airOrders: [], airDays: {}, log: [] }
+  return { format: STATE_FORMAT, seed, startTime, time: startTime, nextId: 1, random: {}, taskForces: [], ships: [], bases: [], contacts: [], messages: [], engagements: [], brokenOff: {}, salvos: [], torpedoes: [], effects: [], flotillas: [], staff: { convoys: true, operations: false, submarines: true }, airPool: { allies: 0, japan: 0 }, lastRaid: { allies: 0, japan: 0 }, squadrons: [], flights: [], airOrders: [], airDays: {}, log: [] }
 }

@@ -86,6 +86,7 @@ export function capture(state: SimState, world: World, base: BaseState, to: Side
   state.squadrons = state.squadrons.filter(squadron => !('baseId' in squadron.home && squadron.home.baseId === base.id && squadron.side === from))
   state.flights = state.flights.filter(flight => !('baseId' in flight.home && flight.home.baseId === base.id && flight.side === from))
   base.side = to
+  base.taken = state.time
   base.garrison = troops.filter(each => each.men > 0)
   base.shipping = {}
   // Half of what was in the tanks and dumps is fired or spoiled before it falls.

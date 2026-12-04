@@ -16,6 +16,7 @@ import type { BaseState, ShipState, SimState, Troops, World } from '../state.ts'
 import type { Mission, Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, bearingDegrees, destination, distanceNmi } from '../world/geometry.ts'
 import { lightAt } from '../world/sky.ts'
+import { dayOfCarriers, hourOfHunt } from './carriers.ts'
 
 /**
  * The theatre AI (`doc/ai.md`): each side's staff. Once a day it decides what its ships in port are to do
@@ -87,7 +88,7 @@ export function staffRunsOperations(state: SimState, side: Side): boolean {
   return state.human !== side || state.staff.operations
 }
 
-const nameOf = (world: World, baseId: string): string => (world.data.bases[baseId]?.name ?? baseId).replace(/ \(.*/, '')
+export const nameOf = (world: World, baseId: string): string => (world.data.bases[baseId]?.name ?? baseId).replace(/ \(.*/, '')
 
 /** The side's ports (not bare anchorages), nearest a place first. */
 function portsNear(state: SimState, world: World, side: Side, at: Position): { base: BaseState; nmi: number }[] {
@@ -101,7 +102,7 @@ function portsNear(state: SimState, world: World, side: Side, at: Position): { b
 }
 
 /** All the side's bases not under attack, nearest a place first. */
-function basesNear(state: SimState, world: World, side: Side, at: Position): { base: BaseState; nmi: number }[] {
+export function basesNear(state: SimState, world: World, side: Side, at: Position): { base: BaseState; nmi: number }[] {
   const bases: { base: BaseState; nmi: number }[] = []
   for (const base of state.bases) {
     const record = world.data.bases[base.id]
@@ -111,7 +112,7 @@ function basesNear(state: SimState, world: World, side: Side, at: Position): { b
 }
 
 /** The ships lying at a base that could sail on an operation, by type. */
-function fitShips(state: SimState, data: GameData, baseId: string, side: Side): { ship: ShipState; type: ShipType }[] {
+export function fitShips(state: SimState, data: GameData, baseId: string, side: Side): { ship: ShipState; type: ShipType }[] {
   const fit: { ship: ShipState; type: ShipType }[] = []
   for (const ship of state.ships) {
     if (ship.base !== baseId || ship.side !== side || ship.laidUp || ship.sunk || ship.elsewhere || ship.withdraw || ship.damage || isUnnamed(ship.id)) continue
@@ -122,7 +123,7 @@ function fitShips(state: SimState, data: GameData, baseId: string, side: Side): 
 }
 
 /** So many of the fit ships of some types, the first found. */
-function take(fit: { ship: ShipState; type: ShipType }[], types: ReadonlySet<ShipType> | ShipType, count: number): ShipState[] {
+export function take(fit: { ship: ShipState; type: ShipType }[], types: ReadonlySet<ShipType> | ShipType, count: number): ShipState[] {
   return fit.filter(each => (typeof types === 'string' ? each.type === types : types.has(each.type))).slice(0, count).map(each => each.ship)
 }
 
@@ -163,7 +164,7 @@ export function aims(state: SimState, world: World, side: Side): { base: BaseSta
   return wanted.sort((a, b) => a.due - b.due || a.base.id.localeCompare(b.base.id))
 }
 
-function order(state: SimState, world: World, taskForce: TaskForce, mission: Mission, detail: string): void {
+export function order(state: SimState, world: World, taskForce: TaskForce, mission: Mission, detail: string): void {
   taskForce.mission = mission
   taskForce.staff = true
   if (taskForce.side === state.human) tell(state, { side: taskForce.side, kind: 'staffOrder', taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...taskForce.position }, detail, staff: true })
@@ -176,7 +177,7 @@ function order(state: SimState, world: World, taskForce: TaskForce, mission: Mis
  * The fastest economical speed, up to a ceiling, at which every ship of a force can steam so far with a fifth to
  * spare; its slowest worth having if none will do. A force with an oiler's cargo keeps to fuelling speed.
  */
-function cruise(state: SimState, world: World, taskForce: TaskForce, nmi: number, ceiling: number): number {
+export function cruise(state: SimState, world: World, taskForce: TaskForce, nmi: number, ceiling: number): number {
   const index = shipsById(state)
   const top = Math.min(taskForce.cargo?.oilTons ? WITH_OILER_KNOTS : ceiling, maxSpeedKnots(world.data, taskForce) ?? ceiling)
   if (taskForce.cargo?.oilTons) return top
@@ -196,7 +197,7 @@ function cruise(state: SimState, world: World, taskForce: TaskForce, nmi: number
  * The ships of those chosen that can go so far and come back. Where some can't and the base has an oiler or a
  * tanker and oil for her, they all go, and she goes with them, loaded.
  */
-function outfit(world: World, base: BaseState, fit: { ship: ShipState; type: ShipType }[], ships: ShipState[], nmi: number): { ships: ShipState[]; loading: Loading } {
+export function outfit(world: World, base: BaseState, fit: { ship: ShipState; type: ShipType }[], ships: ShipState[], nmi: number): { ships: ShipState[]; loading: Loading } {
   const reaches = (ship: ShipState): boolean => {
     const shipClass = classOf(world.data, ship.id)
     return shipClass !== undefined && rangeNmi(shipClass, ship.fuelTons, 14) >= nmi * OUT_AND_BACK
@@ -212,7 +213,7 @@ function outfit(world: World, base: BaseState, fit: { ship: ShipState; type: Shi
 }
 
 /** Sends a new force on its way, or puts it back in port if there is no way there. Returns whether it sailed. */
-function sail(state: SimState, world: World, taskForce: TaskForce, to: Position, home: string, knots: number): boolean {
+export function sail(state: SimState, world: World, taskForce: TaskForce, to: Position, home: string, knots: number): boolean {
   const back = world.data.bases[home]?.position
   taskForce.speedKnots = cruise(state, world, taskForce, (distanceNmi(taskForce.position, to) + (back ? distanceNmi(to, back) : 0)) * 1.15, knots)
   if (sailTo(world, taskForce, to)) return true
@@ -375,7 +376,7 @@ function launch(state: SimState, world: World, side: Side, target: BaseState, ne
   return sent
 }
 
-function standOff(world: World, baseId: string, homeId: string, nmi: number): Position {
+export function standOff(world: World, baseId: string, homeId: string, nmi: number): Position {
   const at = world.data.bases[baseId]?.position ?? { lat: 0, lon: 0 }
   const home = world.data.bases[homeId]?.position
   return home ? destination(at, bearingDegrees(at, home), nmi) : at
@@ -548,6 +549,9 @@ export function dayOfTheatre(state: SimState, world: World): void {
       }
     }
 
+    // The carriers: after the enemy's, against his landings, and forward to the front.
+    dayOfCarriers(state, world, side)
+
     // A carrier raid now and then, on the nearest of the enemy's airfields.
     if (state.time - state.lastRaid[side] >= RAID_EVERY_SECONDS && !missions.some(mission => mission.kind === 'raid')) {
       let best: { base: BaseState; nmi: number } | undefined
@@ -644,6 +648,10 @@ export function hourOfMissions(state: SimState, world: World): void {
       } else if (taskForce.route.length === 0 || state.time % 21_600 === 0) {
         if (!sailTo(world, taskForce, other.position)) goHome(mission.home)
       }
+      continue
+    }
+    if (mission.kind === 'hunt') {
+      if (low || hourOfHunt(state, world, taskForce, mission, toHome)) goHome(mission.home)
       continue
     }
     if (mission.kind === 'intercept') {

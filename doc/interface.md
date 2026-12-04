@@ -207,6 +207,8 @@ palette of its own. No sound in this plan.
 - A task force's panel has "Mission" (`src/ui/panels/TaskForceMission.tsx`): what the staff has it doing and
   "Take command"; or, for a force the player commands, "Return to base" to a port chosen from the nearest and
   "Intercept" a contact.
+- A carrier force the staff has sent out reads "Seeking battle with the carriers of contact 12, then back to
+  Truk." or "Standing off Midway to strike the enemy's landing there, then back to Pearl Harbor."
 - The forces tree lists the staff's forces on missions under "Staff operations", beside "Staff convoys" and
   "Staff submarine patrols".
 - A new kind of message, "Order from the staff" (group "Movement"), says what the staff has sent and where.
