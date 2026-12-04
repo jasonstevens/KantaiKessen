@@ -56,6 +56,14 @@ export function sunAltitude(time: SimTime, at: Position): number {
   return altitude(fromEcliptic(sunLongitude(days), 0, 23.439 - 0.0000004 * days), days, at)
 }
 
+/** Where the sun is overhead at a time: the middle of the Earth's day side. */
+export function sunOverhead(time: SimTime): Position {
+  const days = daysFromEpoch(time)
+  const sun = fromEcliptic(sunLongitude(days), 0, 23.439 - 0.0000004 * days)
+  const lon = sun.rightAscension - (280.46061837 + 360.98564736629 * days)
+  return { lat: sun.declination, lon: ((((lon + 180) % 360) + 360) % 360) - 180 }
+}
+
 /** The moon's height above the horizon in degrees, as seen from the surface, and how much of its face is lit, 0 to 1. */
 export function moon(time: SimTime, at: Position): { altitude: number; fraction: number } {
   const days = daysFromEpoch(time)

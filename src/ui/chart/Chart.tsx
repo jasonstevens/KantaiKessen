@@ -21,6 +21,8 @@ interface ChartProps {
   raids: readonly RaidView[]
   /** The small craft to draw: none when their layer is off. */
   flotillas: readonly FlotillaView[]
+  /** The "Day and night" layer. */
+  dayAndNight: boolean
   /** Controls set over the chart's corner. */
   children?: ReactNode
   /** The war's time. */
@@ -66,7 +68,7 @@ function storedGlobe(): boolean {
 }
 
 export function Chart(props: ChartProps) {
-  const { taskForces, battle, selectedShipId, bases, contacts, flights, raids, flotillas, time, side, selectedId, selectedContactId, selectedBaseId, focus, onSelect, onDestination, onShip, onMark } = props
+  const { taskForces, battle, selectedShipId, bases, contacts, flights, raids, flotillas, dayAndNight, time, side, selectedId, selectedContactId, selectedBaseId, focus, onSelect, onDestination, onShip, onMark } = props
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [size, setSize] = useState<Size>({ width: 0, height: 0 })
   const [camera, setCamera] = useState<Camera>()
@@ -145,8 +147,9 @@ export function Chart(props: ChartProps) {
       canvas.height = Math.round(size.height * pixelRatio)
     }
     // The chart goes dark for a night action only close in, where it is one place's night.
-    const night = view.camera.scale >= NIGHT_SCALE ? 1 - lightAt(time - (time % 300), { lat: view.camera.lat, lon: view.camera.lon }).daylight : 0
-    drawChart(context, { view, land: { coarse, fine }, taskForces, battle, selectedShipId, night, bases, contacts, flights, raids, flotillas, time, side, selectedId, selectedContactId, selectedBaseId }, pixelRatio)
+    const close = view.camera.scale >= NIGHT_SCALE
+    const night = close ? 1 - lightAt(time - (time % 300), { lat: view.camera.lat, lon: view.camera.lon }).daylight : 0
+    drawChart(context, { view, land: { coarse, fine }, taskForces, battle, selectedShipId, night, bases, contacts, flights, raids, flotillas, dayAndNight: dayAndNight && !close, time, side, selectedId, selectedContactId, selectedBaseId }, pixelRatio)
   })
 
   /** The scale at the centre of the view, where it is true in both projections. */

@@ -11,5 +11,5 @@
     "typescript/no-floating-promises": "error",
     "typescript/no-misused-promises": ["error", { "checksVoidReturn": { "attributes": false } }]
   },
-  "ignorePatterns": ["dist", "node_modules", "public"]
+  "ignorePatterns": ["dist", "mockups", "node_modules", "public"]
 }

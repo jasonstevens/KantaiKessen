@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { timeFromGmt } from '../core/clock.ts'
-import { lightAt, moon, sunAltitude } from './sky.ts'
+import { lightAt, moon, sunAltitude, sunOverhead } from './sky.ts'
 
 const PEARL_HARBOR = { lat: 21.35, lon: -157.95 }
 const SAVO_ISLAND = { lat: -9.13, lon: 159.82 }
@@ -10,6 +10,15 @@ describe('the sun and moon', () => {
     const recorded = timeFromGmt(1941, 12, 7, 16, 56)
     expect(sunAltitude(recorded - 240, PEARL_HARBOR)).toBeLessThan(-0.83)
     expect(sunAltitude(recorded + 240, PEARL_HARBOR)).toBeGreaterThan(-0.83)
+  })
+
+  it('puts the sun overhead where it stands straight up, on the tropic of Capricorn at the December solstice', () => {
+    const solstice = timeFromGmt(1941, 12, 22, 6, 44)
+    const overhead = sunOverhead(solstice)
+    expect(sunAltitude(solstice, overhead)).toBeGreaterThan(89.99)
+    expect(overhead.lat).toBeCloseTo(-23.44, 1)
+    // 06:44 GMT is a little before noon at 80 degrees east.
+    expect(overhead.lon).toBeCloseTo(78.6, 0)
   })
 
   it('has the moon full and new when it was', () => {

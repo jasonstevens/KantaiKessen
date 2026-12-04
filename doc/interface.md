@@ -18,7 +18,9 @@
   - "Show only": shows the alert; the clock runs on.
   - "Log only": no alert; the event is just a line in the message log.
   Each kind is set twice: once for forces the player commands and once for forces left to the staff. An alert
-  itself carries "Don't stop for these", which changes that kind's setting on the spot. The settings are kept in
+  itself carries "Don't stop for these", which changes that kind's setting on the spot. "Enemy force sighted", where it
+  has paused the clock, also carries "Dismiss and resume" (the user's call, 5 December 2026), which dismisses it
+  and sets the clock running again. The settings are kept in
   the browser and apply to every war, not stored in a save. The kinds:
   - Air raid: incoming raid detected; own strike sights its target; strike returned.
   - Base: under attack; airfield out of action; stores low; captured or lost.
@@ -227,6 +229,11 @@ palette of its own. No sound in this plan.
   staff's stations), "Radius (nautical miles)", "Hunt", "Order patrol" and "End patrol".
 - **Forces tree:** "Staff convoys" and "Staff submarine patrols" are lists of their own, closed until wanted, and
   "Left to the staff" under them has "Convoys" and "Submarine patrols".
+- **Day and night (5 December 2026):** "Layers" has "Day and night": the night side of the Earth shaded across
+  the chart, moving with the clock, from where the sun really is at that instant (`sunOverhead` in
+  `src/sim/world/sky.ts`, the same almanac formulae sightings use). It darkens in four bands, at sunset and the
+  ends of civil, nautical and astronomical twilight (the sun 0.83, 6, 12 and 18 degrees down). Close in (300
+  pixels to a degree and more) the whole chart is one place's night and darkens as before instead.
 - **Chart:** "Layers" has "Small craft": each of the side's flotillas as a small triangle by the base or task
   force it is with, or on its own on passage, and the enemy's in sight as "About 12 barges". At battle zoom a
   flotilla is as many small marks as it has craft. A flotilla can't be picked on the chart: its orders are in

@@ -187,6 +187,7 @@ export function App() {
             flights={view.flights}
             raids={view.raids}
             flotillas={layers.has('smallCraft') ? view.flotillas : NO_FLOTILLAS}
+            dayAndNight={layers.has('dayAndNight')}
             battle={view.battle}
             selectedShipId={selectedShip?.id}
             onShip={(shipId, taskForceId) => {
@@ -314,6 +315,10 @@ export function App() {
             alerts={sim.alerts}
             onGoTo={goToMessage}
             onDismiss={sim.dismissAlerts}
+            onResume={messageId => {
+              sim.dismissAlerts([messageId])
+              setPaused(false)
+            }}
             onShowOnly={message => {
               const forces = message.staff ? 'staff' : 'own'
               sim.setAlertSettings({ ...sim.alertSettings, [forces]: { ...sim.alertSettings[forces], [message.kind]: 'show' } })

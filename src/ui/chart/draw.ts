@@ -1,10 +1,11 @@
-import { type GeoPermissibleObjects, type GeoProjection, geoArea, geoDistance, geoPath } from 'd3-geo'
+import { type GeoPermissibleObjects, type GeoProjection, geoArea, geoCircle, geoDistance, geoPath } from 'd3-geo'
 import type { Side } from '../../sim/unit/taskForce.ts'
 import type { BaseView, BattleView, ContactView, FlightView, FlotillaView, RaidView, TaskForceView } from '../../sim/view.ts'
 import { CRAFT_KIND_LABELS } from '../labels.ts'
 import { BATTLE_SCALE, anchorageOf, drawBattle, drawCraft } from './battle.ts'
 import { CHART_EAST, CHART_NORTH, CHART_SOUTH, CHART_WEST, chartLon, fromChartLon } from '../../sim/world/extent.ts'
 import { type Position, destination } from '../../sim/world/geometry.ts'
+import { sunOverhead } from '../../sim/world/sky.ts'
 import type { Land, LandPiece } from './land.ts'
 import { type ChartView, globeRadius, placement, project, screenProjection, unitProjection, unproject, visibleArc } from './projection.ts'
 
@@ -16,6 +17,8 @@ export interface ChartScene {
   selectedShipId: string | undefined
   /** How dark it is where the chart is looking, 0 by day to 1 at night; 0 when zoomed out. */
   night: number
+  /** The "Day and night" layer: the night side of the Earth shaded across the chart. */
+  dayAndNight: boolean
   bases: readonly BaseView[]
   contacts: readonly ContactView[]
   flights: readonly FlightView[]
@@ -149,6 +152,32 @@ function drawLand(context: CanvasRenderingContext2D, scene: ChartScene, pixelRat
 }
 
 /** Text with a dark edge, so it reads over sea and land alike. */
+/**
+ * How far below the horizon the sun is at the edge of each band of the night side, in degrees: sunset, then the
+ * ends of civil, nautical and astronomical twilight. Each band is laid over the last, so the dark deepens by steps
+ * from dusk to full night.
+ */
+const NIGHT_BANDS = [0.83, 6, 12, 18]
+const NIGHT_BAND = 'rgba(4, 10, 24, 0.12)'
+
+/** The night side of the Earth as it is at the scene's time, from where the sun really is. */
+function drawNight(context: CanvasRenderingContext2D, { time }: ChartScene, path: (object: GeoPermissibleObjects) => void): void {
+  const sun = sunOverhead(time)
+  const midnight: [number, number] = [sun.lon > 0 ? sun.lon - 180 : sun.lon + 180, -sun.lat]
+  context.save()
+  // Inside the chart only: beyond it there is nothing to shade.
+  context.beginPath()
+  path(CHART_SEA)
+  context.clip()
+  context.fillStyle = NIGHT_BAND
+  for (const below of NIGHT_BANDS) {
+    context.beginPath()
+    path(geoCircle().center(midnight).radius(90 - below).precision(2)())
+    context.fill()
+  }
+  context.restore()
+}
+
 function drawText(context: CanvasRenderingContext2D, text: string, x: number, y: number, colour: string): void {
   context.lineJoin = 'round'
   context.lineWidth = 3
@@ -519,6 +548,8 @@ export function drawChart(context: CanvasRenderingContext2D, scene: ChartScene, 
   context.fill()
 
   drawLand(context, scene, pixelRatio)
+  // Close in the whole chart is one place's night, darkened below; further out the night is seen crossing it.
+  if (scene.dayAndNight && scene.night === 0) drawNight(context, scene, path)
   if (scene.night > 0) {
     // The dark palette of a night action.
     context.fillStyle = `rgba(4, 10, 24, ${0.62 * scene.night})`

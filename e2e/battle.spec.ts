@@ -84,7 +84,7 @@ test('a night action is fought from the battle view and from a ship, with her da
   await expect(conn.getByRole('heading')).toHaveText('You have the conn')
   await conn.getByLabel('Course (degrees)').fill('90')
   await conn.getByLabel('Course (degrees)').press('Enter')
-  await page.getByRole('button', { name: 'Resume' }).click()
+  await page.getByRole('button', { name: 'Resume', exact: true }).click()
   await page.waitForTimeout(6000)
   await page.getByRole('button', { name: 'Pause' }).click()
   await expect(conn.getByLabel('Course (degrees)')).toHaveValue('90')

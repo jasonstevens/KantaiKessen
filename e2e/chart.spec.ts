@@ -92,7 +92,7 @@ test('a task force is formed, divided, joined, docked, sailed, saved and loaded'
   await panel.getByLabel('Speed (knots)').press('Enter')
   const startedAt = await panel.locator('dl').first().textContent()
   await page.getByRole('button', { name: '600×', exact: true }).click()
-  await page.getByRole('button', { name: 'Resume' }).click()
+  await page.getByRole('button', { name: 'Resume', exact: true }).click()
   await expect(panel).not.toContainText('100% in the lowest ship', { timeout: 20000 })
   await page.getByRole('button', { name: 'Pause' }).click()
   expect(await panel.locator('dl').first().textContent()).not.toBe(startedAt)
@@ -111,7 +111,7 @@ test('a task force is formed, divided, joined, docked, sailed, saved and loaded'
   await expect(saveDialog).toContainText('A save named “Off Sydney” exists. Replace it?')
   await saveDialog.getByRole('button', { name: 'Cancel' }).click()
 
-  await page.getByRole('button', { name: 'Resume' }).click()
+  await page.getByRole('button', { name: 'Resume', exact: true }).click()
   await expect(clock).not.toHaveText(savedClock!, { timeout: 15000 })
   await page.getByRole('button', { name: 'Pause' }).click()
 
@@ -121,7 +121,7 @@ test('a task force is formed, divided, joined, docked, sailed, saved and loaded'
   await loadDialog.getByRole('button', { name: 'Load', exact: true }).click()
   await expect(loadDialog).toBeHidden()
   await expect(clock).toHaveText(savedClock!)
-  await expect(page.getByRole('button', { name: 'Resume' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Resume', exact: true })).toBeVisible()
 
   // The game opens on its setup screen, which lists the save; loading it has the task force still at sea.
   await page.reload()
@@ -240,13 +240,14 @@ test('the enemy is shown only as contacts, which the message log and intelligenc
   // Search aircraft and the lookouts ashore where the landings come in make the first sightings; Midway's lookouts sight the two destroyers come to shell it on the night
   // of 7 December, and then make them out.
   await page.getByRole('button', { name: '14,400×' }).click()
-  await page.getByRole('button', { name: 'Resume' }).click()
+  await page.getByRole('button', { name: 'Resume', exact: true }).click()
 
   // The sighting stops the clock and says so, as "Alert settings" has it when first installed.
   const alerts = page.getByRole('region', { name: 'Alerts' })
   const sighted = alerts.getByRole('alert').filter({ hasText: 'Enemy force sighted.' })
   await expect(sighted).toContainText(/Contact \d+ sighted(?: by aircraft)?: [^.]+\. The clock has been paused\./, { timeout: 30_000 })
-  await expect(page.getByRole('button', { name: 'Resume' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Resume', exact: true })).toBeVisible()
+  await expect(sighted.first().getByRole('button', { name: 'Dismiss and resume' })).toBeVisible()
   await expect(log.getByText(/^Contact \d+ sighted(?: by aircraft)?: [^.]+\.$/).first()).toBeVisible()
 
   // "Don't stop for these" turns that kind to "Show only", which the settings then show and keep.
@@ -263,9 +264,9 @@ test('the enemy is shown only as contacts, which the message log and intelligenc
   const identified = alerts.getByRole('alert').filter({ hasText: 'Contact identified.' })
   const destroyers = log.getByText(/^Contact \d+ identified: 2 destroyers\.$/)
   for (let stops = 0; stops < 40; stops++) {
-    await page.getByRole('button', { name: 'Resume' }).click()
+    await page.getByRole('button', { name: 'Resume', exact: true }).click()
     await expect(identified.first()).toBeVisible({ timeout: 30_000 })
-    await expect(page.getByRole('button', { name: 'Resume' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Resume', exact: true })).toBeVisible()
     if ((await destroyers.count()) > 0) break
     await alerts.getByRole('button', { name: 'Dismiss all' }).or(identified.first().getByRole('button', { name: 'Dismiss' })).first().click()
     await expect(identified).toHaveCount(0)
