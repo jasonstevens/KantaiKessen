@@ -1,3 +1,4 @@
+import { shipRecord } from '../data/ships.ts'
 import { tell } from '../detect/messages.ts'
 import type { Aircraft } from '../data/schema.ts'
 import type { SimState, World } from '../state.ts'
@@ -210,7 +211,7 @@ function divert(state: SimState, world: World, flight: Flight): Home | undefined
     const nmi = distanceNmi(flight.position, info.position)
     if (nmi <= reach && (!best || nmi < best.nmi)) best = { home, nmi }
   }
-  for (const ship of state.ships) if (ship.side === flight.side && ship.taskForceId !== undefined && world.data.classes[world.data.ships[ship.id]?.class ?? '']?.aircraft.flightDeck && types.every(aircraft => aircraft.carrier)) offer({ shipId: ship.id })
+  for (const ship of state.ships) if (ship.side === flight.side && ship.taskForceId !== undefined && world.data.classes[shipRecord(world.data, ship.id)?.class ?? '']?.aircraft.flightDeck && types.every(aircraft => aircraft.carrier)) offer({ shipId: ship.id })
   for (const base of state.bases) if (base.side === flight.side && (types.every(fromWater) || types.every(aircraft => !fromWater(aircraft)))) offer({ baseId: base.id })
   return best?.home
 }

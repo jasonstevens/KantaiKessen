@@ -9,10 +9,11 @@
       "from": "1942-05-01"
     }
   ],
+  "leaves": "1943-02-23",
   "fate": {
-    "kind": "sunk",
-    "date": "1945-07-28",
-    "how": "Sunk in shallow water at Kure by carrier aircraft"
+    "kind": "survived",
+    "date": "1943-02-23",
+    "how": "Taken in hand to be rebuilt as a hybrid carrier"
   },
   "sources": [
     "combinedfleet.com, B. Hackett, S. Kingsepp and L. Ahlberg, \"IJN Ise: Tabular Record of Movement\".",

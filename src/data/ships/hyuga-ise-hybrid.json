@@ -1,0 +1,29 @@
+{
+  "name": "Hyuga",
+  "class": "ise-hybrid",
+  "navy": "japan",
+  "commissioned": "1943-11-30",
+  "joins": {
+    "date": "1943-11-30",
+    "base": "sasebo",
+    "fix": "estimated"
+  },
+  "convertedFrom": "hyuga",
+  "sensors": [
+    {
+      "sensor": "ijn-type-22",
+      "from": "1942-05-01"
+    }
+  ],
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-07-24",
+    "how": "Sunk in shallow water near Kure by carrier aircraft"
+  },
+  "sources": [
+    "combinedfleet.com, B. Hackett, S. Kingsepp and L. Ahlberg, \"IJN Hyuga: Tabular Record of Movement\".",
+    "Wikipedia, \"Japanese battleship Hyūga\", and the works it cites.",
+    "From memory: the first Type 22 set, fitted for trial in May 1942.",
+    "The days she went into the yard and came out rebuilt are from memory, with no source open: UNSURE."
+  ]
+}

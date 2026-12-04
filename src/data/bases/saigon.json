@@ -16,8 +16,12 @@
     "land": true,
     "seaplanes": true
   },
+  "oil": {
+    "depotTons": 30000
+  },
   "sources": [
-    "Position: the roads off Cap Saint-Jacques at the mouth of the Saigon River, as remembered from the Admiralty sailing directions."
+    "Position: the roads off Cap Saint-Jacques at the mouth of the Saigon River, as remembered from the Admiralty sailing directions.",
+    "Its oil and supplies are round figures from memory of the oil histories (the United States Strategic Bombing Survey's oil report among them), with no source open: UNSURE."
   ],
   "notes": "UNSURE: the position is from memory. French Indochina was under Vichy administration with Japanese forces based there from July 1941; it is given as Japan's. The port itself lies 40 miles up the river, which the chart can't show; ships lie in the roads. Its airfields stand for those round Saigon (Tan Son Nhut, Thu Dau Mot, Soc Trang)."
 }

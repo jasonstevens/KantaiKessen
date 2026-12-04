@@ -26,9 +26,14 @@
     "land": true,
     "seaplanes": true
   },
+  "oil": {
+    "perDay": 1500,
+    "depotTons": 40000
+  },
   "sources": [
     "Position: the roadstead south-east of Tarakan Island, Borneo, from the charted position of the island (about 3-20 N, 117-35 E); the oil port of Lingkas is on its south-west side.",
     "Wikipedia, \"USS Marblehead (CL-12)\", quoting her war diary: at anchor at Tarakan from 29 November 1941.",
-    "S. E. Morison, History of United States Naval Operations in World War II, vol. 3, and the Australian official history (G. Long, The Final Campaigns): the Japanese landing of 11 January 1942, the Dutch surrender on the 12th, and the Australian landing of 1 May 1945."
+    "S. E. Morison, History of United States Naval Operations in World War II, vol. 3, and the Australian official history (G. Long, The Final Campaigns): the Japanese landing of 11 January 1942, the Dutch surrender on the 12th, and the Australian landing of 1 May 1945.",
+    "Its oil and supplies are round figures from memory of the oil histories (the United States Strategic Bombing Survey's oil report among them), with no source open: UNSURE."
   ]
 }

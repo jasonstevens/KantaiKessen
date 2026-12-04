@@ -276,6 +276,8 @@ describe('transfers and seaplanes', () => {
     const tender = state.ships.find(ship => ship.id === 'akitsushima')!
     tender.base = 'guadalcanal'
     delete tender.elsewhere
+    // Which bases are tended is worked out once an hour of the war: the next hour has it.
+    state.time += 3600
     expect(cannotOperate(state, world, info, boat)).toBeUndefined()
     expect(cannotOperate(state, world, info, world.data.aircraft['a6m2']!)).toBe('There is no airfield for land aircraft there.')
   })

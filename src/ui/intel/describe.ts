@@ -41,57 +41,85 @@ export function describeMessage(message: MessageView): string {
     case 'airAttack': return `${message.taskForceName} attacked from the air by ${message.detail}`
     case 'airRaidDetected': return `${watcher}: air raid coming in${means}, ${aircraft}, ${message.detail}.`
     case 'aircraftSighted': return `${watcher}: enemy ${message.aircraft === 1 ? 'aircraft' : aircraft} sighted${means}, ${message.detail}.`
+    case 'airfieldBuilt': return `The airfield at ${message.baseName ?? 'a base'} is ready for aircraft.`
     case 'baseBombed': return `${message.baseName ?? 'A base'}: ${message.detail}`
+    case 'baseCaptured': return `${message.baseName ?? 'A base'} has been taken${message.detail ? `: ${message.detail}` : ''}.`
+    case 'baseLost': return `${message.baseName ?? 'A base'} has fallen to the enemy${message.detail ? `: ${message.detail}` : ''}.`
     case 'battleBegins': return `${message.taskForceName} is in action${message.contactId === undefined ? '' : ` with contact ${message.contactId}`}.`
     case 'battleEnds': return `${message.taskForceName}'s action is over.`
     case 'contactIdentified': return `Contact ${message.contactId} identified: ${estimate}.`
     case 'contactLost': return `Contact ${message.contactId} lost (${estimate}).`
     case 'contactSighted': return `Contact ${message.contactId} sighted${means}: ${estimate}.`
+    case 'convoyArrived': return `${message.taskForceName} has unloaded at ${message.baseName ?? 'its port'}${message.detail ? `: ${message.detail}` : ''}.`
     case 'decisionNeeded': return `${shipName(message)}: the captain's decision is needed${message.detail ? ` (${message.detail})` : ''}.`
     case 'enemyShipSunk': return `${message.detail ?? 'An enemy ship'} has sunk.`
     case 'flightLost': return `${home}: ${message.detail}`
+    case 'flotillaAttacked': return `${message.detail}`
+    case 'landingBegun': return `${message.baseName ?? 'A base'}: ${message.detail}`
+    case 'landingFought': return `${message.baseName ?? 'A base'}: ${message.detail}`
     case 'outOfFuel': return `${message.taskForceName} is out of fuel and has stopped.`
+    case 'reinforcementArrived': return `${message.detail ?? 'Troops'} has arrived at ${message.baseName ?? 'its base'}.`
     case 'shipArrived': return `${shipName(message)} has arrived at ${message.baseName ?? 'her base'}.`
     case 'shipCrippled': return `${shipName(message)} is crippled${message.detail ? `: ${message.detail.charAt(0).toLowerCase()}${message.detail.slice(1)}` : ''}.`
     case 'shipFit': return `${shipName(message)} is fit to sail${message.baseName ? ` at ${message.baseName}` : ''}.`
     case 'shipHit': return `${shipName(message)} has been hit${message.detail ? ` ${message.detail}` : ''}.`
     case 'shipSunk': return `${shipName(message)} has sunk${message.detail ? `: ${message.detail}` : ''}.`
+    case 'shipWithdrawn': return `${shipName(message)} has left the theatre${message.baseName ? ` from ${message.baseName}` : ''}.`
+    case 'storesLow': return `${message.baseName ?? 'A base'} is out of supplies: its garrison is going hungry.`
     case 'strikeAttacked': return `${home}'s strike has attacked${message.contactId === undefined ? '' : ` contact ${message.contactId}`}. ${message.detail}`
     case 'strikeMissed': return `${home}'s strike found nothing where it was sent and is coming back.`
     case 'strikeReturned': return `${home}'s strike has landed: ${message.detail}`
+    case 'submarineAttack': return `${shipName(message)} ${message.detail}`
+    case 'submarineAttacked': return `${message.taskForceName} attacked by a submarine: ${message.detail}`
+    case 'submarineLost': return `${shipName(message)} is overdue and must be presumed lost${message.detail ? ` (${message.detail})` : ''}.`
+    case 'submarineOnStation': return `${shipName(message)} is on station.`
     case 'taskForceArrived': return `${message.taskForceName} has reached the end of its route.`
   }
 }
 
 /** The groups the log can be narrowed to. */
-export const MESSAGE_GROUPS = ['air', 'contacts', 'damage', 'engagement', 'movement', 'ships'] as const
+export const MESSAGE_GROUPS = ['air', 'bases', 'contacts', 'damage', 'engagement', 'movement', 'ships', 'submarines'] as const
 export type MessageGroup = (typeof MESSAGE_GROUPS)[number]
 
-export const GROUP_LABELS: Record<MessageGroup, string> = { air: 'Air', contacts: 'Contacts', damage: 'Damage', engagement: 'Engagement', movement: 'Movement', ships: 'Ships' }
+export const GROUP_LABELS: Record<MessageGroup, string> = { air: 'Air', bases: 'Bases and landings', contacts: 'Contacts', damage: 'Damage', engagement: 'Engagement', movement: 'Movement', ships: 'Ships', submarines: 'Submarines' }
 
 /** One per line, in name order. */
 export const GROUP_OF: Record<MessageView['kind'], MessageGroup> = {
   airAttack: 'air',
   airRaidDetected: 'air',
   aircraftSighted: 'air',
+  airfieldBuilt: 'bases',
   baseBombed: 'air',
+  baseCaptured: 'bases',
+  baseLost: 'bases',
   battleBegins: 'engagement',
   battleEnds: 'engagement',
   contactIdentified: 'contacts',
   contactLost: 'contacts',
   contactSighted: 'contacts',
+  convoyArrived: 'movement',
   decisionNeeded: 'damage',
   enemyShipSunk: 'damage',
   flightLost: 'air',
+  flotillaAttacked: 'damage',
+  landingBegun: 'bases',
+  landingFought: 'bases',
   outOfFuel: 'movement',
+  reinforcementArrived: 'ships',
   shipArrived: 'ships',
   shipCrippled: 'damage',
   shipFit: 'ships',
   shipHit: 'damage',
   shipSunk: 'damage',
+  shipWithdrawn: 'ships',
+  storesLow: 'bases',
   strikeAttacked: 'air',
   strikeMissed: 'air',
   strikeReturned: 'air',
+  submarineAttack: 'submarines',
+  submarineAttacked: 'submarines',
+  submarineLost: 'submarines',
+  submarineOnStation: 'submarines',
   taskForceArrived: 'movement',
 }
 
@@ -100,23 +128,37 @@ export const KIND_LABELS: Record<MessageView['kind'], string> = {
   airAttack: 'Ships attacked from the air',
   airRaidDetected: 'Air raid detected',
   aircraftSighted: 'Enemy aircraft sighted',
+  airfieldBuilt: 'Airfield built',
   baseBombed: 'Base bombed',
+  baseCaptured: 'Base captured',
+  baseLost: 'Base lost',
   battleBegins: 'Battle begins',
   battleEnds: 'Battle ends',
   contactIdentified: 'Contact identified',
   contactLost: 'Contact lost',
   contactSighted: 'Enemy force sighted',
+  convoyArrived: 'Convoy arrived',
   decisionNeeded: "Captain's decision needed",
   enemyShipSunk: 'Enemy ship sunk',
   flightLost: 'Aircraft lost',
+  flotillaAttacked: 'Small craft in action',
+  landingBegun: 'Landing begun',
+  landingFought: 'Fight ashore',
   outOfFuel: 'Task force out of fuel',
+  reinforcementArrived: 'Troops arrived',
   shipArrived: 'Reinforcement arrived',
   shipCrippled: 'Ship crippled',
   shipFit: 'Repair finished',
   shipHit: 'Ship hit',
   shipSunk: 'Ship sunk',
+  shipWithdrawn: 'Ship withdrawn',
+  storesLow: 'Stores low',
   strikeAttacked: 'Strike attacks its target',
   strikeMissed: 'Strike finds nothing',
   strikeReturned: 'Strike returned',
+  submarineAttack: 'Submarine attacks',
+  submarineAttacked: 'Ship attacked by a submarine',
+  submarineLost: 'Submarine lost',
+  submarineOnStation: 'Submarine on station',
   taskForceArrived: 'Task force arrived',
 }

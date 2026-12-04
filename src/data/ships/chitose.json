@@ -3,9 +3,11 @@
   "class": "chitose",
   "navy": "japan",
   "commissioned": "1938-07-25",
+  "leaves": "1943-01-26",
   "fate": {
-    "kind": "sunk",
-    "date": "1944-10-25"
+    "kind": "survived",
+    "date": "1943-01-26",
+    "how": "Taken in hand to be rebuilt as a light carrier"
   },
   "sources": [
     "Wikipedia, \"Japanese aircraft carrier Chitose\", and the works it cites: commissioning and fate from the article's summary box."

@@ -1,0 +1,21 @@
+{
+  "name": "Chiyoda",
+  "class": "chitose-carrier",
+  "navy": "japan",
+  "commissioned": "1943-12-21",
+  "joins": {
+    "date": "1943-12-21",
+    "base": "yokosuka",
+    "fix": "estimated"
+  },
+  "convertedFrom": "chiyoda",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-10-25",
+    "how": "Sunk during the Battle of Leyte Gulf"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese aircraft carrier Chiyoda\", and the works it cites: commissioning and fate from the article's summary box.",
+    "The days she went into the yard and came out rebuilt are from memory, with no source open: UNSURE."
+  ]
+}

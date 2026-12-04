@@ -1,3 +1,4 @@
+import { shipRecord } from './data/ships.ts'
 import { ALONGSIDE_NMI } from './command.ts'
 import { type Condition, condition, modelOf } from './combat/damage.ts'
 import type { CompartmentKind, SystemKind } from './combat/shipModel.ts'
@@ -421,7 +422,7 @@ const RAID_SHOWN_SECONDS = 900
 
 /** A home's name: the ship's or the base's. */
 function homeName(world: World, home: Home): string {
-  return ('shipId' in home ? world.data.ships[home.shipId]?.name : world.data.bases[home.baseId]?.name) ?? ''
+  return ('shipId' in home ? shipRecord(world.data, home.shipId)?.name : world.data.bases[home.baseId]?.name) ?? ''
 }
 
 /** Every aircraft a carrier has, by where it is in the cycle of her deck. */
@@ -482,7 +483,7 @@ function deckView(state: SimState, world: World, ship: ShipState, lifts: number)
 }
 
 function shipView(state: SimState, world: World, ship: ShipState): ShipView | undefined {
-  const record = world.data.ships[ship.id]
+  const record = shipRecord(world.data, ship.id)
   const shipClass = record && world.data.classes[record.class]
   if (!record || !shipClass) return undefined
   const battle = ship.battle
@@ -522,7 +523,7 @@ function shipView(state: SimState, world: World, ship: ShipState): ShipView | un
 function contactView(world: World, contact: Contact): ContactView {
   const { side: _side, taskForceId: _taskForceId, ...known } = contact
   const ships = contact.estimate.shipIds?.flatMap((id): KnownShip[] => {
-    const record = world.data.ships[id]
+    const record = shipRecord(world.data, id)
     const shipClass = record && world.data.classes[record.class]
     return record && shipClass ? [{ name: record.name, className: shipClass.name, type: shipClass.type, navy: record.navy }] : []
   })
@@ -530,7 +531,7 @@ function contactView(world: World, contact: Contact): ContactView {
 }
 
 export function messageView(world: World, message: Message): MessageView {
-  const ship = message.shipId === undefined ? undefined : world.data.ships[message.shipId]
+  const ship = message.shipId === undefined ? undefined : shipRecord(world.data, message.shipId)
   const base = message.baseId === undefined ? undefined : world.data.bases[message.baseId]
   return { ...message, ...(ship && { shipName: ship.name, shipNavy: ship.navy }), ...(base && { baseName: base.name }) }
 }
@@ -542,7 +543,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
   const marks: EnemyMark[] = []
   state.ships.forEach((ship, mark) => {
     if (ship.side === side || !ship.battle?.seen || ship.sunk) return
-    const record = world.data.ships[ship.id]
+    const record = shipRecord(world.data, ship.id)
     const shipClass = record && world.data.classes[record.class]
     if (!record || !shipClass) return
     const contact = ship.taskForceId === undefined ? undefined : contactOf.get(ship.taskForceId)
@@ -680,7 +681,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
     raids: state.flights.filter(flight => flight.side !== side && isAirborne(flight) && flight.detected !== undefined && state.time - flight.detected <= RAID_SHOWN_SECONDS).map(flight => ({ id: flight.id, position: { ...flight.position }, heading: flight.heading, aircraft: Math.max(1, Math.round(flightCount(flight) * (0.8 + 0.4 * ((flight.id % 7) / 6)))) })),
     airOrders: [...new Map(state.squadrons.filter(squadron => squadron.side === side).map(squadron => [homeKey(squadron.home), squadron.home])).values()].map(home => ({ home: { ...home }, cap: state.airOrders.find(order => homeKey(order.home) === homeKey(home))?.cap ?? 0, staff: staffRuns(state, home, side) })),
     lost: own.flatMap((ship): LostShip[] => {
-      const record = world.data.ships[ship.id]
+      const record = shipRecord(world.data, ship.id)
       const shipClass = record && world.data.classes[record.class]
       return ship.sunk && record && shipClass ? [{ id: ship.id, name: record.name, navy: record.navy, type: shipClass.type, time: ship.sunk.time, position: { ...ship.sunk.position }, how: ship.sunk.how }] : []
     }),

@@ -1,3 +1,4 @@
+import { shipRecord } from '../data/ships.ts'
 import type { GameData, ShipClass } from '../data/schema.ts'
 import { tell } from '../detect/messages.ts'
 import type { ShipState, SimState } from '../state.ts'
@@ -27,7 +28,7 @@ export function rangeNmi(shipClass: ShipClass, fuelTons: number, knots: number):
 }
 
 export function classOf(data: GameData, shipId: string): ShipClass | undefined {
-  const record = data.ships[shipId]
+  const record = shipRecord(data, shipId)
   return record && data.classes[record.class]
 }
 
@@ -76,10 +77,5 @@ export function hourOfFuel(state: SimState, data: GameData): void {
     }
     if (dry && !taskForce.outOfFuel) tell(state, { side: taskForce.side, kind: 'outOfFuel', taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...taskForce.position } })
     taskForce.outOfFuel = dry
-  }
-  for (const ship of state.ships) {
-    if (ship.base === undefined) continue
-    const shipClass = classOf(data, ship.id)
-    if (shipClass) ship.fuelTons = Math.min(shipClass.fuel.tons, ship.fuelTons + PORT_FUELLING_TONS_PER_HOUR)
   }
 }

@@ -1,0 +1,320 @@
+import { sideOf, timeOfDate } from '../data/check.ts'
+import type { Base, GameData, Navy, ShipClass, ShipType } from '../data/schema.ts'
+import { isUnnamed } from '../data/ships.ts'
+import { tell } from '../detect/messages.ts'
+import type { BaseState, ShipState, SimState, Troops, World } from '../state.ts'
+import type { Cargo, Side, TaskForce } from '../unit/taskForce.ts'
+import { distanceNmi } from '../world/geometry.ts'
+import { PORT_FUELLING_TONS_PER_HOUR, classOf, shipsById } from './fuel.ts'
+
+/**
+ * What a base has and uses: oil, supplies (ammunition, stores and food as one), the merchant ships lying there, and
+ * what ships in port take from it. The rates are judgements, set out in `doc/simulation/logistics.md`.
+ */
+
+export const SECONDS_PER_DAY = 86_400
+
+/** The oil and supplies a base opens the war with where none is on record, by the size of its port. One per line, in name order. */
+const DEPOT_TONS: Record<Base['port'], number> = {
+  anchorage: 2000,
+  fleetBase: 100_000,
+  harbour: 20_000,
+}
+const DUMP_TONS: Record<Base['port'], number> = {
+  anchorage: 1500,
+  fleetBase: 50_000,
+  harbour: 10_000,
+}
+
+/** A base's tanks and dumps hold this many times what they opened the war with. */
+const ROOM = 1.5
+/** A man ashore eats and shoots this much a day, in tons; an aircraft uses this much in supplies and in petrol. */
+const TONS_PER_MAN = 0.004
+const SUPPLIES_PER_AIRCRAFT = 0.15
+const OIL_PER_AIRCRAFT = 0.25
+/** A garrison with nothing coming in loses this share of its men a day to hunger and sickness. */
+const STARVING = 0.015
+/** Filling a ship's magazines and store rooms takes this share of her standard displacement in supplies. */
+const REARM_SHARE = 0.01
+/** A strip takes this many days to build: the Americans' construction battalions were far the quicker. One per line, in name order. */
+const BUILD_DAYS: Record<Side, number> = {
+  allies: 30,
+  japan: 60,
+}
+/** Building needs this many men ashore. */
+const BUILDERS = 500
+
+/** Troops a warship takes as a fast transport, where her class's data gives no figure. */
+const FAST_TROOPS: Partial<Record<ShipType, number>> = {
+  destroyer: 150,
+  lightCruiser: 300,
+}
+
+/** A base as a war opens: its tanks and dumps as recorded, or by the size of its port. */
+export function newBase(data: GameData, id: string, side: Side): BaseState {
+  const record = data.bases[id]
+  const port = record?.port ?? 'anchorage'
+  return { id, side, oilTons: record?.oil?.depotTons ?? DEPOT_TONS[port], suppliesTons: DUMP_TONS[port], shipping: {}, garrison: [] }
+}
+
+/** How much oil and how many tons of supplies a base can hold. */
+export function roomOf(record: Base | undefined): { oilTons: number; suppliesTons: number } {
+  const port = record?.port ?? 'anchorage'
+  return {
+    oilTons: Math.max(record?.oil?.depotTons ?? 0, DEPOT_TONS[port], (record?.oil?.perDay ?? 0) * 60) * ROOM,
+    suppliesTons: Math.max(DUMP_TONS[port], (record?.suppliesPerDay ?? 0) * 60) * ROOM,
+  }
+}
+
+/** What a ship of a class carries for others: oil in an oiler's cargo tanks, supplies in a hold, troops. */
+export function carries(shipClass: ShipClass): { oilTons: number; suppliesTons: number; troops: number } {
+  return {
+    oilTons: shipClass.type === 'oiler' ? (shipClass.carries?.oilTons ?? 0) : 0,
+    suppliesTons: shipClass.carries?.cargoTons ?? 0,
+    troops: shipClass.carries?.troops ?? FAST_TROOPS[shipClass.type] ?? 0,
+  }
+}
+
+/** What a task force's ships afloat can carry between them. */
+export function capacityOf(state: SimState, data: GameData, taskForce: TaskForce): Cargo['capacity'] {
+  const total = { oilTons: 0, suppliesTons: 0, troops: 0 }
+  const ships = shipsById(state)
+  for (const id of taskForce.shipIds) {
+    const shipClass = classOf(data, id)
+    if (!shipClass || ships.get(id)?.sunk) continue
+    const each = carries(shipClass)
+    total.oilTons += each.oilTons
+    total.suppliesTons += each.suppliesTons
+    total.troops += each.troops
+  }
+  return total
+}
+
+export function menOf(troops: readonly Troops[]): number {
+  return troops.reduce((sum, each) => sum + each.men, 0)
+}
+
+/** Brings a task force's cargo down to what its ships afloat still carry: a ship sunk took her share with her. */
+export function settleCargo(state: SimState, data: GameData, taskForce: TaskForce): void {
+  const cargo = taskForce.cargo
+  if (!cargo) return
+  const now = capacityOf(state, data, taskForce)
+  const share = (left: number, was: number): number => (was <= 0 ? 0 : Math.min(1, left / was))
+  cargo.oilTons *= share(now.oilTons, cargo.capacity.oilTons)
+  cargo.suppliesTons *= share(now.suppliesTons, cargo.capacity.suppliesTons)
+  const men = share(now.troops, cargo.capacity.troops)
+  for (const each of cargo.troops) each.men = Math.floor(each.men * men)
+  cargo.troops = cargo.troops.filter(each => each.men > 0)
+  cargo.capacity = now
+}
+
+/** Adds troops to a garrison, a formation's men together. */
+export function addTroops(to: Troops[], troops: readonly Troops[]): void {
+  for (const each of troops) {
+    const there = to.find(candidate => candidate.unitId === each.unitId)
+    if (there) there.men += each.men
+    else to.push({ ...each })
+  }
+}
+
+/** A task force's cargo goes ashore at a base of its side's. */
+export function unload(state: SimState, world: World, taskForce: TaskForce, base: BaseState): void {
+  settleCargo(state, world.data, taskForce)
+  const cargo = taskForce.cargo
+  if (!cargo) return
+  const room = roomOf(world.data.bases[base.id])
+  base.oilTons = Math.min(room.oilTons, base.oilTons + cargo.oilTons)
+  base.suppliesTons = Math.min(room.suppliesTons, base.suppliesTons + cargo.suppliesTons)
+  addTroops(base.garrison, cargo.troops)
+  delete taskForce.cargo
+}
+
+/** Where a navy's ships, craft and troops come out to when the base they were bound for is the enemy's. One per line, in name order. */
+const REAR: Record<Navy, string[]> = {
+  australia: ['sydney', 'melbourne', 'fremantle'],
+  britain: ['colombo', 'bombay', 'karachi'],
+  japan: ['kure', 'yokosuka', 'sasebo'],
+  netherlands: ['surabaya', 'fremantle', 'colombo'],
+  newZealand: ['auckland', 'wellington', 'sydney'],
+  unitedStates: ['pearl-harbor', 'san-francisco', 'san-diego'],
+}
+
+/** The base something of a navy's arrives at: the one named if its side holds it, or the first of its rear bases that it does. */
+export function arrivalBase(state: SimState, navy: Navy, baseId: string): BaseState | undefined {
+  const side = sideOf(navy)
+  const held = (id: string): BaseState | undefined => state.bases.find(base => base.id === id && base.side === side)
+  return held(baseId) ?? REAR[navy].map(held).find(base => base !== undefined)
+}
+
+/** What a war opens with besides its ships: merchant shipping, flotillas and garrisons. */
+export function openStocks(state: SimState, data: GameData, scenarioId: string): void {
+  const base = (id: string, side: Side): BaseState | undefined => state.bases.find(candidate => candidate.id === id && candidate.side === side)
+  for (const merchant of Object.values(data.merchants)) {
+    if (merchant.scenario !== scenarioId) continue
+    const at = base(merchant.base, sideOf(merchant.navy))
+    if (at) at.shipping[merchant.class] = (at.shipping[merchant.class] ?? 0) + merchant.count
+  }
+  for (const flotilla of Object.values(data.flotillas)) {
+    if (flotilla.scenario !== scenarioId || !base(flotilla.base, sideOf(flotilla.navy))) continue
+    state.flotillas.push({ id: state.nextId++, side: sideOf(flotilla.navy), name: flotilla.name, craft: flotilla.craft, count: flotilla.count, base: flotilla.base })
+  }
+  for (const [unitId, unit] of Object.entries(data.groundUnits)) {
+    // Where it was on the day; a formation whose station the enemy holds by then has been lost.
+    const station = unit.stations.findLast(each => timeOfDate(each.from) <= state.startTime)
+    const at = station && base(station.base, sideOf(unit.navy))
+    if (at) at.garrison.push({ unitId, men: unit.men })
+  }
+}
+
+/** Whether a date fell in the day just ended, in a war that opened before it. */
+function fellToday(state: SimState, date: string | undefined): boolean {
+  if (date === undefined) return false
+  const time = timeOfDate(date)
+  return time > state.startTime && time > state.time - SECONDS_PER_DAY && time <= state.time
+}
+
+/** The day's arrivals: merchant ships built or sent out, flotillas, and formations coming into the theatre. */
+function arrivals(state: SimState, data: GameData): void {
+  for (const merchant of Object.values(data.merchants)) {
+    if (!fellToday(state, merchant.from)) continue
+    const at = arrivalBase(state, merchant.navy, merchant.base)
+    if (at) at.shipping[merchant.class] = (at.shipping[merchant.class] ?? 0) + merchant.count
+  }
+  for (const flotilla of Object.values(data.flotillas)) {
+    if (!fellToday(state, flotilla.from)) continue
+    const at = arrivalBase(state, flotilla.navy, flotilla.base)
+    if (!at) continue
+    const there = state.flotillas.find(each => each.base === at.id && each.craft === flotilla.craft && each.side === at.side)
+    if (there) there.count += flotilla.count
+    else state.flotillas.push({ id: state.nextId++, side: at.side, name: flotilla.name, craft: flotilla.craft, count: flotilla.count, base: at.id })
+  }
+  for (const [unitId, unit] of Object.entries(data.groundUnits)) {
+    const first = unit.stations[0]
+    if (!first || !fellToday(state, first.from)) continue
+    const at = arrivalBase(state, unit.navy, first.base)
+    if (!at) continue
+    at.garrison.push({ unitId, men: unit.men })
+    const position = data.bases[at.id]?.position
+    tell(state, { side: at.side, kind: 'reinforcementArrived', baseId: at.id, detail: unit.name, ...(position && { position: { ...position } }) })
+  }
+}
+
+/** Ships whose day to leave the theatre has come go when they are in port. */
+function withdrawals(state: SimState, data: GameData): void {
+  for (const ship of state.ships) {
+    if (ship.base === undefined || ship.sunk || ship.elsewhere || isUnnamed(ship.id)) continue
+    const leaves = data.ships[ship.id]?.leaves
+    if (leaves === undefined || timeOfDate(leaves) > state.time || timeOfDate(leaves) <= state.startTime) continue
+    const position = data.bases[ship.base]?.position
+    tell(state, { side: ship.side, kind: 'shipWithdrawn', shipId: ship.id, baseId: ship.base, ...(position && { position: { ...position } }) })
+    delete ship.base
+    delete ship.laidUp
+    ship.elsewhere = { where: 'withdrawn from the theatre' }
+  }
+}
+
+/** Whether a base has a strip land aircraft can use: one it had when the war opened, or one built since. */
+export function hasStrip(state: SimState, record: Base, base: BaseState): boolean {
+  if (!record.airfield?.land) return false
+  return base.strip ?? (record.airfield.landFrom === undefined || timeOfDate(record.airfield.landFrom) <= state.startTime)
+}
+
+/** What happens to every base once a day: what comes in, what is used, what is built. */
+export function dayOfSupply(state: SimState, world: World): void {
+  const { data } = world
+  const aircraft = new Map<string, number>()
+  for (const squadron of state.squadrons) if ('baseId' in squadron.home) aircraft.set(squadron.home.baseId, (aircraft.get(squadron.home.baseId) ?? 0) + squadron.strength)
+  for (const base of state.bases) {
+    const record = data.bases[base.id]
+    if (!record) continue
+    const room = roomOf(record)
+    // A field's oil and a hinterland's supplies belong to whoever holds them; what came from outside the theatre came for its first owner.
+    const local = record.owners.every(owner => owner.side === (record.owners[0] as Base['owners'][number]).side) || base.side === (record.owners[0] as Base['owners'][number]).side || OIL_FIELDS.has(base.id)
+    if (local) {
+      base.oilTons = Math.min(Math.max(room.oilTons, base.oilTons), base.oilTons + (record.oil?.perDay ?? 0))
+      base.suppliesTons = Math.min(Math.max(room.suppliesTons, base.suppliesTons), base.suppliesTons + (record.suppliesPerDay ?? 0))
+    }
+    const planes = aircraft.get(base.id) ?? 0
+    base.oilTons = Math.max(0, base.oilTons - planes * OIL_PER_AIRCRAFT)
+    const men = menOf(base.garrison)
+    const need = men * TONS_PER_MAN + planes * SUPPLIES_PER_AIRCRAFT
+    if (need > base.suppliesTons && men > 0) {
+      for (const each of base.garrison) each.men = Math.floor(each.men * (1 - STARVING))
+      base.garrison = base.garrison.filter(each => each.men > 0)
+      if (Math.floor(state.time / SECONDS_PER_DAY) % 10 === 0) tell(state, { side: base.side, kind: 'storesLow', baseId: base.id, position: { ...record.position } })
+    }
+    base.suppliesTons = Math.max(0, base.suppliesTons - need)
+    if (record.airfield?.land && !hasStrip(state, record, base) && !base.ashore && men >= BUILDERS && base.suppliesTons > 0) {
+      base.building = (base.building ?? 0) + 1 / BUILD_DAYS[base.side]
+      if (base.building >= 1) {
+        base.strip = true
+        delete base.building
+        tell(state, { side: base.side, kind: 'airfieldBuilt', baseId: base.id, position: { ...record.position } })
+      }
+    }
+  }
+  arrivals(state, data)
+  withdrawals(state, data)
+}
+
+/** Bases whose oil comes out of the ground there, and so goes to whoever holds them. */
+const OIL_FIELDS = new Set(['balikpapan', 'belawan', 'miri', 'palembang', 'rangoon', 'surabaya', 'tarakan'])
+
+/** What ships in port take from their base in an hour: oil for their tanks, and shells and stores once they have fired. */
+export function hourOfPort(state: SimState, data: GameData): void {
+  const bases = new Map(state.bases.map(base => [base.id, base]))
+  for (const ship of state.ships) {
+    if (ship.base === undefined || ship.sunk || ship.elsewhere) continue
+    const base = bases.get(ship.base)
+    const shipClass = classOf(data, ship.id)
+    if (!base || !shipClass || base.side !== ship.side) continue
+    const fuel = Math.min(PORT_FUELLING_TONS_PER_HOUR, shipClass.fuel.tons - ship.fuelTons, base.oilTons)
+    if (fuel > 0) {
+      ship.fuelTons += fuel
+      base.oilTons -= fuel
+    }
+    if (ship.rounds !== undefined || ship.tubes !== undefined || ship.reloads !== undefined) {
+      const cost = shipClass.displacement.standardTons * REARM_SHARE
+      if (base.suppliesTons >= cost) {
+        base.suppliesTons -= cost
+        delete ship.rounds
+        delete ship.tubes
+        delete ship.reloads
+        delete ship.reloadAt
+      }
+    }
+  }
+}
+
+/** How long a ship's damage takes to make good at a base, in days; 0 for none worth a yard. */
+export function repairDays(state: SimState, world: World, ship: ShipState, baseId: string): number {
+  const damage = ship.damage
+  const record = world.data.bases[baseId]
+  const shipClass = classOf(world.data, ship.id)
+  if (!damage || !record || !shipClass) return 0
+  const wrecked = damage.systems.filter(system => system < 0.5).length
+  const flooded = damage.flood.filter(water => water > 1).length
+  const work = damage.shellHits * 0.5 + damage.bombHits * 3 + damage.torpedoHits * 12 + wrecked * 2 + flooded
+  if (work < 1) return 0
+  // A fleet base's yard does the work at its pace; a harbour takes twice as long, and an anchorage has only a ship's own men.
+  let pace = record.port === 'fleetBase' ? 1 : record.port === 'harbour' ? 2 : 4
+  if (record.dockTons !== undefined && shipClass.displacement.standardTons > record.dockTons) pace *= 1.5
+  const repairShip = state.ships.some(other => other.base === baseId && other.side === ship.side && !other.sunk && !other.laidUp && classOf(world.data, other.id)?.type === 'repairShip')
+  if (repairShip) pace = Math.max(1, pace * 0.6)
+  return Math.min(365, Math.ceil(work * pace))
+}
+
+/** A ship come into port with damage is taken in hand: laid up until it is made good. */
+export function dock(state: SimState, world: World, ship: ShipState, baseId: string): void {
+  const days = repairDays(state, world, ship, baseId)
+  delete ship.damage
+  if (days > 0) ship.laidUp = { until: state.time + days * SECONDS_PER_DAY, why: 'Under repair' }
+}
+
+/** How far a ship could be from a base and still be counted as lying off it. */
+export const OFF_BASE_NMI = 10
+
+/** The enemy base a task force lies off, if it does. */
+export function baseOff(state: SimState, world: World, taskForce: TaskForce, side: 'own' | 'enemy'): BaseState | undefined {
+  return state.bases.find(base => (base.side === taskForce.side) === (side === 'own') && distanceNmi(taskForce.position, world.data.bases[base.id]?.position ?? { lat: 90, lon: 0 }) <= OFF_BASE_NMI)
+}

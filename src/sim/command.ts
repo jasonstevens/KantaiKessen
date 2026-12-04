@@ -2,7 +2,8 @@ import { cancelFlight, planFlight } from './air/flights.ts'
 import { homeInfo, homeKey } from './air/squadrons.ts'
 import { runOn } from './air/staff.ts'
 import type { FlightPart, Home } from './air/types.ts'
-import { classOf, maxSpeedKnots, shipsById } from './logistics/fuel.ts'
+import { ALONGSIDE_NMI, type Loading, enterPort, formTaskForce, newTaskForce } from './logistics/convoy.ts'
+import { maxSpeedKnots, shipsById } from './logistics/fuel.ts'
 import type { ShipState, SimState, World } from './state.ts'
 import { condition, decide, modelOf } from './combat/damage.ts'
 import { launchTorpedoes, tubesOf } from './combat/torpedo.ts'
@@ -22,7 +23,7 @@ export type Command =
   | { type: 'DetachShips'; taskForceId: number; shipIds: string[]; name: string }
   | { type: 'EnterPort'; taskForceId: number; base: string }
   | { type: 'FireTorpedoes'; shipId: string }
-  | { type: 'FormTaskForce'; base: string; shipIds: string[]; name: string }
+  | { type: 'FormTaskForce'; base: string; shipIds: string[]; name: string; loading?: Loading }
   | { type: 'JoinTaskForce'; taskForceId: number; intoId: number }
   | { type: 'LaunchTorpedoes'; taskForceId: number }
   | { type: 'OrderBaseAttack'; squadrons: FlightPart[]; baseId: string; what: 'airfield' | 'ships' }
@@ -49,13 +50,9 @@ export interface BattleOrdersChange {
   targetContactId?: number | null
 }
 
+export { ALONGSIDE_NMI }
+
 export type CommandResult = { ok: true } | { ok: false; reason: string }
-
-/** A task force enters a port, or joins another task force, from no further off than this. */
-export const ALONGSIDE_NMI = 3
-
-/** The speed a task force is given when it forms, unless its slowest ship can't make it. */
-const FORMING_SPEED_KNOTS = 15
 
 function refuse(reason: string): CommandResult {
   return { ok: false, reason }
@@ -73,28 +70,6 @@ export function applyCommand(state: SimState, world: World, side: Side, command:
   const result = apply(state, world, side, command)
   if (result.ok) state.log.push({ time: state.time, command })
   return result
-}
-
-function newTaskForce(state: SimState, world: World, side: Side, name: string, position: Position, heading: number, ships: ShipState[]): TaskForce {
-  const taskForce: TaskForce = {
-    id: state.nextId++,
-    side,
-    name,
-    position: { ...position },
-    heading,
-    speedKnots: FORMING_SPEED_KNOTS,
-    shipIds: ships.map(ship => ship.id),
-    outOfFuel: ships.some(ship => ship.fuelTons <= 0),
-    route: [],
-  }
-  taskForce.speedKnots = Math.min(taskForce.speedKnots, maxSpeedKnots(world.data, taskForce) ?? taskForce.speedKnots)
-  for (const ship of ships) {
-    delete ship.base
-    delete ship.battle
-    ship.taskForceId = taskForce.id
-  }
-  state.taskForces.push(taskForce)
-  return taskForce
 }
 
 /** The ships named, if each is one of the side's and there is at least one, none twice. */
@@ -152,19 +127,11 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
     case 'EnterPort': {
       const taskForce = findTaskForce(state, side, command.taskForceId)
       if (!taskForce) return refuse('No such task force.')
-      const base = world.data.bases[command.base]
-      if (!base || !state.bases.some(held => held.id === command.base && held.side === side)) return refuse('That is not one of your bases.')
-      if (distanceNmi(taskForce.position, base.position) > ALONGSIDE_NMI) return refuse(`The task force must be within ${ALONGSIDE_NMI} nautical miles of the base to enter port.`)
-      const index = shipsById(state)
-      for (const id of taskForce.shipIds) {
-        const ship = index.get(id)
-        if (!ship) continue
-        delete ship.taskForceId
-        delete ship.battle
-        delete ship.conned
-        ship.base = command.base
-      }
-      state.taskForces = state.taskForces.filter(other => other !== taskForce)
+      const record = world.data.bases[command.base]
+      const base = state.bases.find(held => held.id === command.base && held.side === side)
+      if (!record || !base) return refuse('That is not one of your bases.')
+      if (distanceNmi(taskForce.position, record.position) > ALONGSIDE_NMI) return refuse(`The task force must be within ${ALONGSIDE_NMI} nautical miles of the base to enter port.`)
+      enterPort(state, world, taskForce, base)
       return { ok: true }
     }
     case 'FireTorpedoes': {
@@ -181,15 +148,10 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       return { ok: true }
     }
     case 'FormTaskForce': {
-      const base = world.data.bases[command.base]
-      if (!base || !state.bases.some(held => held.id === command.base && held.side === side)) return refuse('That is not one of your bases.')
-      if (command.name.trim() === '') return refuse('A task force needs a name.')
-      const ships = namedShips(state, side, command.shipIds)
-      if (!ships || ships.some(ship => ship.base !== command.base)) return refuse('Those ships are not all at that base.')
-      if (ships.some(ship => ship.laidUp)) return refuse('A ship that is laid up cannot sail.')
-      if (ships.some(ship => !classOf(world.data, ship.id))) return refuse('Those ships are not all known.')
-      newTaskForce(state, world, side, command.name.trim(), base.position, 0, ships)
-      return { ok: true }
+      const ships = command.shipIds.length === 0 ? [] : namedShips(state, side, command.shipIds)
+      if (!ships) return refuse('Those ships are not all at that base.')
+      const formed = formTaskForce(state, world, side, command.base, ships, command.name, command.loading)
+      return typeof formed === 'string' ? refuse(formed) : { ok: true }
     }
     case 'JoinTaskForce': {
       const taskForce = findTaskForce(state, side, command.taskForceId)

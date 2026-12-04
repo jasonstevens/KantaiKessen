@@ -3,10 +3,11 @@
   "class": "chitose",
   "navy": "japan",
   "commissioned": "1938-12-15",
+  "leaves": "1943-02-01",
   "fate": {
-    "kind": "sunk",
-    "date": "1944-10-25",
-    "how": "Sunk during the Battle of Leyte Gulf"
+    "kind": "survived",
+    "date": "1943-02-01",
+    "how": "Taken in hand to be rebuilt as a light carrier"
   },
   "sources": [
     "Wikipedia, \"Japanese aircraft carrier Chiyoda\", and the works it cites: commissioning and fate from the article's summary box."

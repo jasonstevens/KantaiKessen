@@ -1,0 +1,115 @@
+{
+  "name": "Ise class (hybrid carrier)",
+  "navy": "japan",
+  "type": "battleship",
+  "asOf": "1943-09-05",
+  "displacement": {
+    "standardTons": 36000,
+    "fullLoadTons": 42001
+  },
+  "dimensions": {
+    "lengthM": 215.8,
+    "beamM": 31.75,
+    "draughtM": 9.45
+  },
+  "machinery": {
+    "shaftHorsepower": 80000,
+    "shafts": 4,
+    "boilers": 8,
+    "maxSpeedKnots": 25
+  },
+  "fuel": {
+    "tons": 5113,
+    "enduranceNmi": 7870,
+    "atKnots": 16
+  },
+  "armour": {
+    "belt": 299,
+    "deck": 140,
+    "turretFace": 254,
+    "barbette": 299,
+    "conningTower": 305
+  },
+  "layout": {
+    "boilerRooms": 8,
+    "engineRooms": 4,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 1.55,
+    "centrelineBulkhead": true
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "ijn-36cm-45-41st-year-type",
+      "barrels": 2,
+      "station": 0.16,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 43,
+      "roundsPerGun": 80
+    },
+    {
+      "name": "2",
+      "gun": "ijn-36cm-45-41st-year-type",
+      "barrels": 2,
+      "station": 0.23,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 43,
+      "roundsPerGun": 80
+    },
+    {
+      "name": "3",
+      "gun": "ijn-36cm-45-41st-year-type",
+      "barrels": 2,
+      "station": 0.47,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 43,
+      "roundsPerGun": 80
+    },
+    {
+      "name": "4",
+      "gun": "ijn-36cm-45-41st-year-type",
+      "barrels": 2,
+      "station": 0.54,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 43,
+      "roundsPerGun": 80
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "ijn-14cm-50-3rd-year-type",
+      "mounts": 16,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": false
+    },
+    {
+      "gun": "ijn-12-7cm-40-type-89",
+      "mounts": 4,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 10,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 2
+  },
+  "crew": 1376,
+  "sources": [
+    "The Ise class as in classes/ise.json, with the two after turrets landed for a hangar and flight deck aft: entered from memory, with no source open, UNSURE."
+  ],
+  "notes": "Ise and Hyuga as rebuilt in 1943. The 22 aircraft the deck was built for never flew from them in action, and none are given here."
+}

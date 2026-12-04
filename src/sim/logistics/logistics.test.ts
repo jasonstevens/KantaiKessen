@@ -1,0 +1,213 @@
+import { describe, expect, it } from 'vitest'
+import { applyCommand } from '../command.ts'
+import { timeOfDate } from '../data/check.ts'
+import { isUnnamed } from '../data/ships.ts'
+import type { SimState } from '../state.ts'
+import { advanceSeconds } from '../step.ts'
+import { createWar, updateShips } from '../war/scenario.ts'
+import { loadWorld } from '../world/testWorld.ts'
+import { dayOfConvoys, hourOfOilers } from './convoy.ts'
+import { classOf } from './fuel.ts'
+import { SECONDS_PER_DAY, dayOfSupply, hasStrip, hourOfPort, menOf, repairDays, settleCargo } from './supply.ts'
+
+const world = loadWorld()
+
+/** A war with nothing flying and no staff convoys unless a test sends them, so each test sees only what it does. */
+function war(scenario = '1941-12-08', human: 'allies' | 'japan' = 'japan'): SimState {
+  const state = createWar(world, scenario, 5)
+  state.human = human
+  state.squadrons = []
+  return state
+}
+
+const baseOf = (state: SimState, id: string): SimState['bases'][number] => state.bases.find(base => base.id === id)!
+
+describe('what a war opens with', () => {
+  it('has merchant ships, flotillas and garrisons where they were, and none where the enemy has since come', () => {
+    const first = war('1941-12-08')
+    const second = war('1942-06-08')
+    expect(baseOf(first, 'moji').shipping['japanese-freighter']).toBeGreaterThan(50)
+    expect(first.flotillas.some(flotilla => flotilla.base === 'takao' && flotilla.craft === 'daihatsu')).toBe(true)
+    expect(baseOf(first, 'rabaul').garrison.map(each => each.unitId)).toEqual(['lark-force-2-22nd-battalion'])
+    expect(baseOf(second, 'rabaul').garrison.map(each => each.unitId)).toContain('ija-south-seas-detachment-144th-regiment')
+    expect(second.bases.flatMap(base => base.garrison).some(each => each.unitId === 'lark-force-2-22nd-battalion')).toBe(false)
+    expect(baseOf(first, 'tokuyama').oilTons).toBe(world.data.bases.tokuyama!.oil!.depotTons)
+  })
+
+  it('brings out each ship still to commission on her day, at her base, and a carrier with an air group', () => {
+    const state = war('1942-06-08', 'allies')
+    const essex = state.ships.find(ship => ship.id === 'essex')!
+    expect(essex.elsewhere?.arrives?.base).toBe('pearl-harbor')
+    state.time = essex.elsewhere!.arrives!.time
+    updateShips(state, world.data)
+    expect(essex.base).toBe('pearl-harbor')
+    const group = state.squadrons.filter(squadron => 'shipId' in squadron.home && squadron.home.shipId === 'essex')
+    expect(group.reduce((sum, squadron) => sum + squadron.strength, 0)).toBeGreaterThan(80)
+  })
+
+  it('brings a rebuilt ship back under her new class only once the ship she was has gone into the yard', () => {
+    const state = war('1942-06-08')
+    const old = state.ships.find(ship => ship.id === 'chitose')!
+    const rebuilt = state.ships.find(ship => ship.id === 'chitose-chitose-carrier')!
+    state.time = rebuilt.elsewhere!.arrives!.time
+    updateShips(state, world.data)
+    expect(rebuilt.base).toBeUndefined()
+    // Her day to leave comes while she lies in port.
+    delete old.taskForceId
+    old.base = 'kure'
+    state.time = Math.ceil(state.time / SECONDS_PER_DAY) * SECONDS_PER_DAY
+    dayOfSupply(state, world)
+    expect(old.elsewhere?.where).toBe('withdrawn from the theatre')
+    updateShips(state, world.data)
+    expect(rebuilt.base).toBeDefined()
+    expect(classOf(world.data, rebuilt.id)?.type).toBe('lightCarrier')
+  })
+})
+
+describe('convoys and cargo', () => {
+  it('take merchant ships out of those lying at a base, load them from its stocks, and put both ashore where they enter port', () => {
+    const state = war()
+    const from = baseOf(state, 'tokuyama')
+    const tankers = from.shipping['japanese-tanker']!
+    const oil = from.oilTons
+    expect(applyCommand(state, world, 'japan', { type: 'FormTaskForce', base: 'tokuyama', shipIds: [], name: 'Oil for Kure', loading: { merchants: { 'japanese-tanker': 3 }, oilTons: 1e9 } })).toEqual({ ok: true })
+    const convoy = state.taskForces.find(taskForce => taskForce.name === 'Oil for Kure')!
+    expect(convoy.shipIds.every(isUnnamed)).toBe(true)
+    expect(convoy.cargo?.oilTons).toBe(30_000)
+    expect(from.shipping['japanese-tanker']).toBe(tankers - 3)
+    expect(from.oilTons).toBe(oil - 30_000)
+    // One is sunk on the way, and takes her oil with her.
+    state.ships.find(ship => ship.id === convoy.shipIds[0])!.sunk = { time: state.time, position: convoy.position, how: 'Torpedoed' }
+    settleCargo(state, world.data, convoy)
+    expect(convoy.cargo?.oilTons).toBeCloseTo(20_000)
+    const kure = baseOf(state, 'kure')
+    const before = kure.oilTons
+    const lying = kure.shipping['japanese-tanker'] ?? 0
+    convoy.position = { ...world.data.bases.kure!.position }
+    expect(applyCommand(state, world, 'japan', { type: 'EnterPort', taskForceId: convoy.id, base: 'kure' })).toEqual({ ok: true })
+    expect(kure.oilTons).toBeCloseTo(before + 20_000)
+    expect(kure.shipping['japanese-tanker']).toBe(lying + 2)
+    expect(state.ships.filter(ship => isUnnamed(ship.id) && !ship.sunk)).toEqual([])
+  })
+
+  it('refuse more ships than lie there, and troops there is no room for', () => {
+    const state = war()
+    expect(applyCommand(state, world, 'japan', { type: 'FormTaskForce', base: 'tokuyama', shipIds: [], name: 'Too many', loading: { merchants: { 'japanese-tanker': 999 } } })).toEqual({ ok: false, reason: 'There are not that many merchant ships of that class there.' })
+    const order = applyCommand(state, world, 'japan', { type: 'FormTaskForce', base: 'palau', shipIds: [], name: 'No room', loading: { merchants: { 'japanese-transport': 1 }, units: ['ija-sakaguchi-detachment-56th-infantry-group'] } })
+    expect(order).toEqual({ ok: false, reason: 'There is room for 2500 men, and those troops are 5500.' })
+    expect(baseOf(state, 'palau').garrison.some(each => each.unitId === 'ija-sakaguchi-detachment-56th-infantry-group')).toBe(true)
+  })
+
+  it('are sent by the staff to a base that has run short, unload there, and come home', () => {
+    const state = war('1941-12-08', 'allies')
+    const truk = baseOf(state, 'truk')
+    truk.oilTons = 0
+    // Only Truk is short, so only Truk is sent to.
+    for (const base of state.bases) if (base !== truk) base.suppliesTons = 1e7
+    state.time = Math.ceil(state.time / SECONDS_PER_DAY) * SECONDS_PER_DAY
+    dayOfConvoys(state, world)
+    const convoy = state.taskForces.find(taskForce => taskForce.convoy?.to === 'truk')!
+    expect(convoy.cargo!.oilTons).toBeGreaterThan(10_000)
+    const home = convoy.convoy!.from
+    const ships = convoy.shipIds.length
+    const classId = convoy.shipIds[0]!.split('~')[0]!
+    const left = baseOf(state, home).shipping[classId]!
+    // The staff has sent the one convoy; the rest of its work is left undone, to follow this one.
+    state.human = 'japan'
+    state.staff.convoys = false
+    for (const base of state.bases) base.oilTons = Math.max(base.oilTons, base === truk ? 0 : 1e7)
+    for (let day = 0; day < 30 && !state.messages.some(message => message.kind === 'convoyArrived' && message.baseId === 'truk'); day++) advanceSeconds(state, world, SECONDS_PER_DAY)
+    expect(truk.oilTons).toBeGreaterThan(10_000)
+    for (let day = 0; day < 30 && state.taskForces.includes(convoy); day++) advanceSeconds(state, world, SECONDS_PER_DAY)
+    expect(state.taskForces.some(taskForce => taskForce.id === convoy.id)).toBe(false)
+    expect(baseOf(state, home).shipping[classId]).toBe(left + ships)
+  }, 120_000)
+})
+
+describe('a base\'s stocks', () => {
+  it('fill a ship\'s tanks and magazines while there is oil and there are supplies, and not when there are none', () => {
+    const state = war()
+    const kure = baseOf(state, 'kure')
+    const ship = state.ships.find(each => each.base === 'kure' && !each.laidUp && classOf(world.data, each.id)!.fuel.tons > 400)!
+    ship.fuelTons = 100
+    ship.rounds = [0]
+    kure.oilTons = 0
+    kure.suppliesTons = 0
+    hourOfPort(state, world.data)
+    expect(ship.fuelTons).toBe(100)
+    expect(ship.rounds).toEqual([0])
+    kure.oilTons = 250
+    kure.suppliesTons = 10_000
+    hourOfPort(state, world.data)
+    expect(ship.fuelTons).toBe(350)
+    expect(kure.oilTons).toBe(0)
+    expect(ship.rounds).toBeUndefined()
+    expect(kure.suppliesTons).toBeLessThan(10_000)
+  })
+
+  it('grow by what a field or a hinterland gives, feed the garrison, and leave it to starve when nothing comes', () => {
+    const state = war('1942-06-08')
+    const palembang = baseOf(state, 'palembang')
+    const oil = palembang.oilTons
+    const rabaul = baseOf(state, 'rabaul')
+    const men = menOf(rabaul.garrison)
+    rabaul.suppliesTons = 0
+    state.time = Math.ceil(state.time / SECONDS_PER_DAY) * SECONDS_PER_DAY
+    state.staff.convoys = false
+    dayOfSupply(state, world)
+    expect(palembang.oilTons).toBe(oil + world.data.bases.palembang!.oil!.perDay!)
+    expect(menOf(rabaul.garrison)).toBeLessThan(men)
+    const truk = baseOf(state, 'truk')
+    const supplies = truk.suppliesTons
+    dayOfSupply(state, world)
+    expect(truk.suppliesTons).toBeLessThan(supplies)
+  })
+
+  it('build a strip where there is a site, men and supplies, in the days its side takes', () => {
+    const state = war('1942-06-08')
+    const base = baseOf(state, 'guadalcanal')
+    const record = world.data.bases.guadalcanal!
+    expect(hasStrip(state, record, base)).toBe(false)
+    base.garrison.push({ unitId: 'kure-3rd-special-naval-landing-force', men: 1000 })
+    base.suppliesTons = 5000
+    for (let day = 0; day < 59; day++) dayOfSupply(state, world)
+    expect(hasStrip(state, record, base)).toBe(false)
+    for (let day = 0; day < 2; day++) dayOfSupply(state, world)
+    expect(hasStrip(state, record, base)).toBe(true)
+    expect(state.messages.some(message => message.kind === 'airfieldBuilt' && message.baseId === 'guadalcanal')).toBe(true)
+  })
+})
+
+describe('repairs and fuelling at sea', () => {
+  it('take a damaged ship in hand when she enters port, for longer the worse she is hit and the smaller the port', () => {
+    const state = war()
+    const ship = state.ships.find(each => each.id === 'haruna')!
+    const damage = { flood: [], breach: [], leak: [], fire: [], burnt: [], heat: [], systems: [], deliberate: [], parties: [], crewLost: 0, shellHits: 4, torpedoHits: 1, bombHits: 0, list: 0, trimM: 0, floodTons: 0, decisions: [], declined: [], jettisoned: false, log: [] }
+    ship.damage = damage
+    const yard = repairDays(state, world, ship, 'kure')
+    expect(yard).toBe(14)
+    expect(repairDays(state, world, ship, 'truk')).toBeGreaterThanOrEqual(yard)
+    expect(repairDays(state, world, ship, 'jaluit')).toBe(56)
+    ship.damage = { ...damage, torpedoHits: 3 }
+    expect(repairDays(state, world, ship, 'kure')).toBeGreaterThan(yard)
+  })
+
+  it('pass oil from an oiler\'s cargo to the ships in company that are low', () => {
+    const state = war('1941-12-08', 'allies')
+    const ships = ['neosho', 'enterprise'].map(id => state.ships.find(ship => ship.id === id)!)
+    for (const ship of ships) {
+      delete ship.taskForceId
+      ship.base = 'pearl-harbor'
+    }
+    for (const taskForce of state.taskForces) taskForce.shipIds = taskForce.shipIds.filter(id => !ships.some(ship => ship.id === id))
+    expect(applyCommand(state, world, 'allies', { type: 'FormTaskForce', base: 'pearl-harbor', shipIds: ships.map(ship => ship.id), name: 'Fuelling group', loading: { oilTons: 10_000 } })).toEqual({ ok: true })
+    const group = state.taskForces.find(taskForce => taskForce.name === 'Fuelling group')!
+    group.speedKnots = 10
+    const carrier = ships[1]!
+    carrier.fuelTons = 1000
+    hourOfOilers(state, world)
+    expect(carrier.fuelTons).toBe(1150)
+    expect(group.cargo!.oilTons).toBe(9850)
+    expect(timeOfDate('1942-01-01')).toBeGreaterThan(state.time)
+  })
+})

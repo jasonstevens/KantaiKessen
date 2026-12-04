@@ -1,7 +1,8 @@
 import { ownerAt, scenarioStart, sideOf, timeOfDate } from '../data/check.ts'
-import type { GameData } from '../data/schema.ts'
+import type { GameData, Navy } from '../data/schema.ts'
 import { tell } from '../detect/messages.ts'
 import { classOf, maxSpeedKnots } from '../logistics/fuel.ts'
+import { arrivalBase, newBase, openStocks } from '../logistics/supply.ts'
 import type { TaskForce } from '../unit/taskForce.ts'
 import { STATE_FORMAT, type ShipState, type SimState, type World } from '../state.ts'
 import { bearingDegrees } from '../world/geometry.ts'
@@ -33,6 +34,8 @@ export function createWar(world: World, scenarioId: string, seed: number): SimSt
     salvos: [],
     torpedoes: [],
     effects: [],
+    flotillas: [],
+    staff: { convoys: true, submarines: true },
     squadrons: [],
     flights: [],
     airOrders: [],
@@ -41,7 +44,7 @@ export function createWar(world: World, scenarioId: string, seed: number): SimSt
   }
   for (const [id, base] of Object.entries(data.bases)) {
     const owner = ownerAt(base, start)
-    if (owner) state.bases.push({ id, side: owner.side })
+    if (owner) state.bases.push(newBase(data, id, owner.side))
   }
   const ship = (id: string, where: Omit<ShipState, 'id' | 'side' | 'fuelTons'>): void => {
     const record = data.ships[id]
@@ -79,6 +82,15 @@ export function createWar(world: World, scenarioId: string, seed: number): SimSt
       },
     })
   }
+  // Every ship still to commission or come out, with the day and the base she joins at.
+  const placed = new Set(state.ships.map(each => each.id))
+  for (const [id, record] of Object.entries(data.ships)) {
+    if (placed.has(id)) continue
+    const joins = record.joins ?? { date: record.commissioned, base: (REAR_BASE[record.navy]) }
+    if (timeOfDate(joins.date) <= start) continue
+    ship(id, { elsewhere: { where: 'not yet in the theatre', arrives: { time: timeOfDate(joins.date), base: joins.base } } })
+  }
+  openStocks(state, data, scenarioId)
   for (const group of scenario.airGroups) {
     const home = group.ship !== undefined ? { shipId: group.ship } : { baseId: group.base as string }
     const side = group.ship !== undefined ? state.ships.find(candidate => candidate.id === group.ship)?.side : state.bases.find(base => base.id === group.base)?.side
@@ -89,6 +101,16 @@ export function createWar(world: World, scenarioId: string, seed: number): SimSt
   return state
 }
 
+/** Where a ship with no joining base on record comes out to. One per line, in name order. */
+const REAR_BASE: Record<Navy, string> = {
+  australia: 'sydney',
+  britain: 'colombo',
+  japan: 'kure',
+  netherlands: 'fremantle',
+  newZealand: 'auckland',
+  unitedStates: 'pearl-harbor',
+}
+
 /** Each cruiser and battleship flies the floatplanes her class carried. */
 export function addFloatplanes(state: SimState, data: GameData): void {
   for (const each of state.ships) {
@@ -97,6 +119,43 @@ export function addFloatplanes(state: SimState, data: GameData): void {
     if (!record || !shipClass?.aircraft.floatplane) continue
     state.squadrons.push({ id: state.nextId++, side: each.side, name: `${record.name} floatplanes`, aircraft: shipClass.aircraft.floatplane, home: { shipId: each.id }, strength: shipClass.aircraft.carried, experience: 'trained', servicing: [] })
   }
+}
+
+/**
+ * A carrier that comes out during the war brings an air group. Which squadrons each had is not in the data, so one
+ * is made for her: the newest carrier types her navy has in service by then, fighters for two fifths of what she
+ * carries and the rest bombers, her pilots trained but new to the war.
+ */
+export function addAirGroup(state: SimState, data: GameData, ship: ShipState): void {
+  const record = data.ships[ship.id]
+  const shipClass = record && data.classes[record.class]
+  if (!record || !shipClass?.aircraft.flightDeck || state.squadrons.some(squadron => 'shipId' in squadron.home && squadron.home.shipId === ship.id)) return
+  const newest = (role: string): string | undefined => {
+    let best: [string, string] | undefined
+    for (const [id, aircraft] of Object.entries(data.aircraft)) {
+      const flies = aircraft.navy === record.navy || (sideOf(aircraft.navy) === ship.side && aircraft.navy === 'unitedStates' && record.navy !== 'japan')
+      if (aircraft.role !== role || !aircraft.carrier || aircraft.floats || !flies || timeOfDate(aircraft.from) > state.time) continue
+      if (!best || aircraft.from > best[1] || (aircraft.from === best[1] && aircraft.navy === record.navy)) best = [id, aircraft.from]
+    }
+    return best?.[0]
+  }
+  const carried = shipClass.aircraft.carried
+  const small = shipClass.type === 'escortCarrier'
+  const shares: [string, string, number][] = small
+    ? [['fighter', 'fighters', 0.55], ['torpedoBomber', 'torpedo bombers', 0.45]]
+    : [['fighter', 'fighters', 0.4], ['diveBomber', 'bombers', 0.3], ['torpedoBomber', 'torpedo bombers', 0.3]]
+  for (const [role, label, share] of shares) {
+    const aircraft = newest(role)
+    const count = Math.round(carried * share)
+    if (aircraft && count > 0) state.squadrons.push({ id: state.nextId++, side: ship.side, name: `${record.name} ${label}`, aircraft, home: { shipId: ship.id }, strength: count, experience: 'trained', servicing: [] })
+  }
+}
+
+/** Whether the ship another was rebuilt from has gone into the yard: no ship at all, where she was rebuilt from none. */
+function converted(state: SimState, from: string | undefined): boolean {
+  if (from === undefined) return true
+  const old = state.ships.find(ship => ship.id === from)
+  return old !== undefined && !old.sunk && old.elsewhere !== undefined
 }
 
 /**
@@ -112,10 +171,14 @@ export function updateShips(state: SimState, data: GameData): void {
       tell(state, { side: ship.side, kind: 'shipFit', shipId: ship.id, ...(ship.base !== undefined && { baseId: ship.base }), ...(position && { position: { ...position } }) })
     }
     const arrives = ship.elsewhere?.arrives
-    if (arrives && arrives.time <= state.time && state.bases.some(base => base.id === arrives.base && base.side === ship.side)) {
+    const record = arrives && arrives.time <= state.time ? data.ships[ship.id] : undefined
+    const at = record && arrives && converted(state, record.convertedFrom) ? arrivalBase(state, record.navy, arrives.base) : undefined
+    if (arrives && at) {
+      arrives.base = at.id
       ship.base = arrives.base
       ship.fuelTons = classOf(data, ship.id)?.fuel.tons ?? ship.fuelTons
       delete ship.elsewhere
+      addAirGroup(state, data, ship)
       const position = data.bases[arrives.base]?.position
       tell(state, { side: ship.side, kind: 'shipArrived', shipId: ship.id, baseId: arrives.base, ...(position && { position: { ...position } }) })
     }

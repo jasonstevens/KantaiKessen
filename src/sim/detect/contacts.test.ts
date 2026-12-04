@@ -1,3 +1,4 @@
+import { newBase } from '../logistics/supply.ts'
 import { describe, expect, it } from 'vitest'
 import { timeFromGmt } from '../core/clock.ts'
 import { type SimState, createState } from '../state.ts'
@@ -119,7 +120,7 @@ describe('contacts', () => {
 
   it('sights from a base as from a ship', () => {
     const state = createState(SEED, NOON)
-    state.bases.push({ id: 'truk', side: 'japan' })
+    state.bases.push(newBase(world.data, 'truk', 'japan'))
     const truk = world.data.bases.truk!.position
     force(state, 'allies', destination(truk, 90, 4), ['northampton'])
     advance(state, world, 10)

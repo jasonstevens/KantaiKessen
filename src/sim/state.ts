@@ -10,7 +10,7 @@ import type { Position } from './world/geometry.ts'
 import type { LandMask } from './world/landMask.ts'
 
 /** Raised whenever the shape of the state changes; a save from another format is refused, not converted. */
-export const STATE_FORMAT = 6
+export const STATE_FORMAT = 7
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {
@@ -52,6 +52,10 @@ export interface ShipState {
   helm?: { heading: number; speedKnots: number }
   orderedTargetId?: string
   sunk?: { time: SimTime; position: Position; how: string }
+  /** A submarine's battery, 0 to 1; unset, it is full. */
+  battery?: number
+  /** Ordered out of the theatre: she goes when she is next in port. */
+  withdraw?: boolean
 }
 
 export interface RepairParty {
@@ -194,10 +198,39 @@ export interface Engagement {
   lastFire?: SimTime
 }
 
-/** A base as the war has it: who holds it now. */
+/** Troops of a formation in one place: a base's garrison, a landing's men ashore, or a task force's passengers. */
+export interface Troops {
+  /** The formation, by its id in the data. */
+  unitId: string
+  men: number
+}
+
+/** A flotilla: small craft of one class, counted, never told apart. In port, or with a task force at sea. */
+export interface FlotillaState {
+  id: number
+  side: Side
+  name: string
+  /** Its class, by its id in the data's craft. */
+  craft: string
+  count: number
+  base?: string
+  taskForceId?: number
+}
+
+/** A base as the war has it: who holds it now, and what it has. */
 export interface BaseState {
   id: string
   side: Side
+  /** Oil in its tanks, and ammunition and stores in its dumps, in tons. */
+  oilTons: number
+  suppliesTons: number
+  /** Merchant ships lying there, by class: a count, until a convoy takes them to sea. */
+  shipping: Record<string, number>
+  garrison: Troops[]
+  /** The enemy's troops ashore and fighting for it, since they first landed. */
+  ashore?: { side: Side; troops: Troops[]; since: SimTime }
+  /** How far a strip being built there has got, 0 to 1. */
+  building?: number
   /** Whether it has a strip for land aircraft, where that differs from what it had when the war opened: one built since. */
   strip?: boolean
   /** How badly its airfield is cratered, 0 to 1; land aircraft can't fly from it past a half. */
@@ -231,6 +264,9 @@ export interface SimState {
   salvos: Salvo[]
   torpedoes: Torpedo[]
   effects: BattleEffect[]
+  flotillas: FlotillaState[]
+  /** What the human side's staff runs for it; the other side's staff runs everything. */
+  staff: { convoys: boolean; submarines: boolean }
   squadrons: Squadron[]
   flights: Flight[]
   airOrders: AirOrder[]
@@ -247,5 +283,5 @@ export interface World {
 
 /** A new war with nothing in it yet. */
 export function createState(seed: number, startTime: SimTime): SimState {
-  return { format: STATE_FORMAT, seed, startTime, time: startTime, nextId: 1, random: {}, taskForces: [], ships: [], bases: [], contacts: [], messages: [], engagements: [], salvos: [], torpedoes: [], effects: [], squadrons: [], flights: [], airOrders: [], airDays: {}, log: [] }
+  return { format: STATE_FORMAT, seed, startTime, time: startTime, nextId: 1, random: {}, taskForces: [], ships: [], bases: [], contacts: [], messages: [], engagements: [], salvos: [], torpedoes: [], effects: [], flotillas: [], staff: { convoys: true, submarines: true }, squadrons: [], flights: [], airOrders: [], airDays: {}, log: [] }
 }

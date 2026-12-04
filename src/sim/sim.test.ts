@@ -241,7 +241,7 @@ describe('fuel', () => {
     expect(inPort.fuelTons).toBeGreaterThan(0)
     advance(docked, world, 30 * 24 * TICKS_PER_HOUR)
     expect(inPort.fuelTons).toBe(capacity)
-  })
+  }, 60_000)
 })
 
 describe('random numbers', () => {

@@ -275,6 +275,8 @@ export const shipSchema = z.strictObject({
    */
   joins: z.strictObject({ date, base: id, fix: z.enum(['recorded', 'estimated']) }).optional(),
   leaves: date.optional(),
+  /** The ship she was rebuilt from, where she is one ship under two classes: she joins only if that ship lived to go into the yard. */
+  convertedFrom: id.optional(),
   /** The radar sets she carried, each from the day it was fitted until the day it was taken out, if it was. */
   sensors: z.array(z.strictObject({ sensor: id, from: date, until: date.optional() })).optional(),
   /** What became of it, for the score against history; the war itself may go otherwise. */
@@ -316,6 +318,13 @@ export const baseSchema = z.strictObject({
     /** When its strip was first fit to fly from, where that was after the war opened: until then it is a site to build on. */
     landFrom: date.optional(),
   }).optional(),
+  /**
+   * Its oil: what its fields give, or what reaches it from outside the theatre, in tons a day; and what its tanks
+   * held when the war opened. Where neither is on record the war gives it a stock by the size of its port.
+   */
+  oil: z.strictObject({ perDay: z.number().positive().optional(), depotTons: z.number().positive().optional() }).optional(),
+  /** The supplies (ammunition, stores, food) its hinterland or the world outside the theatre sends it, in tons a day. */
+  suppliesPerDay: z.number().positive().optional(),
   /** Its air warning radar: when it began to work and how far it found aircraft. */
   airWarning: z.strictObject({ from: date, rangeNmi: z.number().positive() }).optional(),
   ...sourced,

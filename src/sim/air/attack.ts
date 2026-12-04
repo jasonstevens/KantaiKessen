@@ -1,3 +1,4 @@
+import { shipRecord } from '../data/ships.ts'
 import { applyBombHit, applyNearMiss, applyTorpedoHit, condition, modelOf } from '../combat/damage.ts'
 import { reliability } from '../combat/torpedo.ts'
 import { timeOfDate } from '../data/check.ts'
@@ -285,7 +286,7 @@ function suffered(world: World, result: AttackResult): string {
   for (const [id, hits] of result.hit) {
     if (hits.bombs + hits.torpedoes === 0) continue
     const what = [hits.bombs > 0 ? `${hits.bombs} bomb${hits.bombs === 1 ? '' : 's'}` : '', hits.torpedoes > 0 ? `${hits.torpedoes} torpedo${hits.torpedoes === 1 ? '' : 'es'}` : ''].filter(Boolean).join(' and ')
-    parts.push(`${world.data.ships[id]?.name ?? 'a ship'} hit by ${what}`)
+    parts.push(`${shipRecord(world.data, id)?.name ?? 'a ship'} hit by ${what}`)
   }
   return parts.length > 0 ? parts.join('; ') : 'no hits'
 }

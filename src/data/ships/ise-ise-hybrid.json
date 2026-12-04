@@ -1,0 +1,29 @@
+{
+  "name": "Ise",
+  "class": "ise-hybrid",
+  "navy": "japan",
+  "commissioned": "1943-09-05",
+  "joins": {
+    "date": "1943-09-05",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "convertedFrom": "ise",
+  "sensors": [
+    {
+      "sensor": "ijn-type-21",
+      "from": "1942-05-01"
+    }
+  ],
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-07-28",
+    "how": "Sunk in shallow water at Kure by carrier aircraft"
+  },
+  "sources": [
+    "combinedfleet.com, B. Hackett, S. Kingsepp and L. Ahlberg, \"IJN Ise: Tabular Record of Movement\".",
+    "Wikipedia, \"Japanese battleship Ise\", and the works it cites.",
+    "From memory: the first Type 21 set, fitted for trial in May 1942.",
+    "The days she went into the yard and came out rebuilt are from memory, with no source open: UNSURE."
+  ]
+}

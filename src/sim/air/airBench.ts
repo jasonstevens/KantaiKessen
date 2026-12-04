@@ -1,3 +1,5 @@
+import { newBase } from '../logistics/supply.ts'
+import { shipRecord } from '../data/ships.ts'
 import { type BenchForce, benchState } from '../combat/bench.ts'
 import { timeFromGmt } from '../core/clock.ts'
 import type { Experience } from '../data/schema.ts'
@@ -67,7 +69,7 @@ export const AIR_BENCHES: Record<string, AirBench> = {
 
 export function airBenchState(world: World, seed: number, bench: AirBench): SimState {
   const state = benchState(world, seed, bench.time, bench.forces)
-  for (const base of bench.bases) state.bases.push({ id: base.id, side: base.side })
+  for (const base of bench.bases) state.bases.push(newBase(world.data, base.id, base.side))
   for (const group of bench.groups) {
     for (const [name, aircraft, count, experience] of group.squadrons) state.squadrons.push({ id: state.nextId++, side: group.side, name, aircraft, home: { ...group.home }, strength: count, experience, servicing: [] })
   }
@@ -100,7 +102,7 @@ export function runAirBench(world: World, state: SimState, hours: number): Recor
   const outcome: Record<Side, AirOutcome> = { allies: { sunk: [], carriersSunk: 0, carriersAbandoned: 0, carriersOut: 0, bombHits: 0, torpedoHits: 0, aircraftLost: before.allies }, japan: { sunk: [], carriersSunk: 0, carriersAbandoned: 0, carriersOut: 0, bombHits: 0, torpedoHits: 0, aircraftLost: before.japan } }
   for (const squadron of state.squadrons) outcome[squadron.side].aircraftLost -= squadron.strength
   for (const ship of state.ships) {
-    const carrier = world.data.classes[world.data.ships[ship.id]?.class ?? '']?.aircraft.flightDeck !== undefined
+    const carrier = world.data.classes[shipRecord(world.data, ship.id)?.class ?? '']?.aircraft.flightDeck !== undefined
     const side = outcome[ship.side]
     side.bombHits += ship.damage?.bombHits ?? 0
     side.torpedoHits += ship.damage?.torpedoHits ?? 0

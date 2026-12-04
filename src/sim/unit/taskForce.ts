@@ -67,6 +67,27 @@ export interface TaskForce {
   battle?: ForceBattle
   /** When its ships are, or will be, closed up at action stations; before then they can't fire. Unset out of action. */
   readyAt?: number
+  /** What its ships carry, and what they could when it was loaded: a ship lost since has taken her share with her. */
+  cargo?: Cargo
+  /** A convoy the staff runs: where it loaded, where it is bound, and whether it has unloaded and is coming back. */
+  convoy?: { from: string; to: string; back?: boolean }
+  /** A submarine's patrol: where, how far round it she hunts, and what she hunts first. */
+  patrol?: { centre: Position; radiusNmi: number; targets: 'merchants' | 'warships'; onStation?: boolean; home?: string }
+  /** Submarines running under water. */
+  submerged?: boolean
+  /** Troops it has been ordered to land at an enemy base. */
+  landing?: { base: string }
+  /** Ordered by the staff, not the player. */
+  staff?: boolean
+}
+
+/** What a task force's ships carry between them. */
+export interface Cargo {
+  oilTons: number
+  suppliesTons: number
+  troops: { unitId: string; men: number }[]
+  /** What its ships could carry when it loaded. */
+  capacity: { oilTons: number; suppliesTons: number; troops: number }
 }
 
 /** Sails a task force along its route for a number of seconds, by great circle from waypoint to waypoint. */

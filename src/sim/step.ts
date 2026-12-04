@@ -2,7 +2,9 @@ import { airStep } from './air/air.ts'
 import { battleStep, damageTick, updateEngagements } from './combat/engagement.ts'
 import { DETECT_EVERY_SECONDS, detect } from './detect/contacts.ts'
 import { tell } from './detect/messages.ts'
+import { dayOfConvoys, hourOfConvoys, hourOfOilers } from './logistics/convoy.ts'
 import { hourOfFuel } from './logistics/fuel.ts'
+import { SECONDS_PER_DAY, dayOfSupply, hourOfPort } from './logistics/supply.ts'
 import type { SimState, World } from './state.ts'
 import { moveTaskForce } from './unit/taskForce.ts'
 import { updateShips } from './war/scenario.ts'
@@ -32,6 +34,13 @@ function theatre(state: SimState, world: World): void {
   if (state.time % 3600 === 0) {
     updateShips(state, world.data)
     hourOfFuel(state, world.data)
+    hourOfOilers(state, world)
+    hourOfPort(state, world.data)
+    hourOfConvoys(state, world)
+    if (state.time % SECONDS_PER_DAY === 0) {
+      dayOfSupply(state, world)
+      dayOfConvoys(state, world)
+    }
   }
   updateEngagements(state, world)
 }

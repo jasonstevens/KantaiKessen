@@ -1,8 +1,8 @@
 import { shipPosition } from '../combat/damage.ts'
 import { nextRandom } from '../core/random.ts'
 import type { Aircraft, Base, Experience, ShipClass } from '../data/schema.ts'
-import { timeOfDate } from '../data/check.ts'
 import { classOf } from '../logistics/fuel.ts'
+import { hasStrip } from '../logistics/supply.ts'
 import type { BaseState, ShipState, SimState, World } from '../state.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
 import type { Position } from '../world/geometry.ts'
@@ -132,19 +132,21 @@ export function fromWater(aircraft: Aircraft): boolean {
   return aircraft.role === 'floatplane' || aircraft.role === 'flyingBoat' || aircraft.floats === true
 }
 
+/** The bases with a tender lying in them, by side, as of an hour of a war: worked out once for all who ask in it. */
+let tenders: { ships: ShipState[]; time: number; at: Set<string> } | undefined
+
 /** Whether a seaplane tender or seaplane carrier of a side lies at a base: she makes its anchorage a seaplane base while she is there. */
 export function tended(state: SimState, world: World, baseId: string, side: Side): boolean {
-  return state.ships.some(ship => {
-    if (ship.base !== baseId || ship.side !== side || ship.sunk || ship.elsewhere || ship.taskForceId !== undefined) return false
-    const type = classOf(world.data, ship.id)?.type
-    return type === 'seaplaneTender' || type === 'seaplaneCarrier'
-  })
-}
-
-/** Whether a base has a strip land aircraft can use: one it had when the war opened, or one built since. */
-export function hasStrip(state: SimState, record: Base, base: SimState['bases'][number]): boolean {
-  if (!record.airfield?.land) return false
-  return base.strip ?? (record.airfield.landFrom === undefined || timeOfDate(record.airfield.landFrom) <= state.startTime)
+  if (!tenders || tenders.ships !== state.ships || tenders.time !== state.time) {
+    const at = new Set<string>()
+    for (const ship of state.ships) {
+      if (ship.base === undefined || ship.sunk || ship.elsewhere) continue
+      const type = classOf(world.data, ship.id)?.type
+      if (type === 'seaplaneTender' || type === 'seaplaneCarrier') at.add(`${ship.side}|${ship.base}`)
+    }
+    tenders = { ships: state.ships, time: state.time, at }
+  }
+  return tenders.at.has(`${side}|${baseId}`)
 }
 
 /** Past this much list a carrier can't work aircraft. */

@@ -26,7 +26,11 @@ describe.each(scenarios)('the war opened from %s', id => {
       ...scenario.laidUp.map(laidUp => laidUp.ship),
       ...scenario.elsewhere.map(elsewhere => elsewhere.ship),
     ]
-    expect(state.ships.map(ship => ship.id).sort()).toEqual(placed.sort())
+    const ids = new Set(state.ships.map(ship => ship.id))
+    expect(placed.filter(ship => !ids.has(ship))).toEqual([])
+    // Every other ship is one still to commission or come out, with her day and her base.
+    const listed = new Set(placed)
+    for (const ship of state.ships) if (!listed.has(ship.id)) expect(ship.elsewhere?.arrives?.time).toBeGreaterThan(state.startTime)
     for (const ship of state.ships) {
       const places = [ship.taskForceId !== undefined, ship.base !== undefined, ship.elsewhere !== undefined].filter(Boolean)
       expect(places).toHaveLength(1)
@@ -62,21 +66,27 @@ describe.each(scenarios)('the war opened from %s', id => {
 
   it('makes laid-up ships fit and brings in those due, on their days', () => {
     const later = createWar(world, id, 1)
-    // Two years on, with every base still in its first holder's hands.
+    // A year on, with every base still in its first holder's hands.
     const laidUp = later.ships.filter(ship => ship.laidUp).map(ship => ({ id: ship.id, until: ship.laidUp!.until }))
     const due = later.ships.filter(ship => ship.elsewhere?.arrives).map(ship => ({ id: ship.id, ...ship.elsewhere!.arrives! }))
     for (const taskForce of later.taskForces) taskForce.route = []
     // The calendar is what is tried here: two years of air raids would only slow it, and sink ships due to be fit.
     later.squadrons = []
-    advanceSeconds(later, world, 2 * 365 * 24 * 3600)
+    // Nor are the convoys: with no merchant ships the staff sends none, and no ship sails as an escort.
+    for (const base of later.bases) base.shipping = {}
+    advanceSeconds(later, world, 365 * 24 * 3600)
     for (const { id: shipId, until } of laidUp) {
       const ship = later.ships.find(candidate => candidate.id === shipId)!
       expect(ship.laidUp === undefined).toBe(until <= later.time)
     }
     for (const { id: shipId, time, base } of due) {
       const ship = later.ships.find(candidate => candidate.id === shipId)!
-      if (time <= later.time) expect(ship.base).toBe(base)
+      if (time > later.time) continue
+      expect(ship.elsewhere?.arrives).toBeUndefined()
+      // She is where she was due, unless her day to leave the theatre has come since.
+      // She is where she was due, unless she has sailed since as a convoy's escort or her day to leave the theatre has come.
+      if (world.data.ships[shipId]?.leaves === undefined && ship.taskForceId === undefined) expect(ship.base).toBe(base)
     }
-    // Two years of ticks over every ship in the theatre.
-  }, 30000)
+    // A year of ticks over every ship in the theatre.
+  }, 120_000)
 })

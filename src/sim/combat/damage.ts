@@ -1,3 +1,4 @@
+import { shipRecord } from '../data/ships.ts'
 import { nextRandom } from '../core/random.ts'
 import type { GameData, ShipClass } from '../data/schema.ts'
 import { tell } from '../detect/messages.ts'
@@ -212,7 +213,7 @@ export function sinkShip(context: Context, ship: ShipState, how: string): void {
   const position = { ...(shipPosition(state, ship) ?? (ship.base === undefined ? undefined : world.data.bases[ship.base]?.position) ?? { lat: 0, lon: 0 }) }
   ship.sunk = { time: state.time, position, how }
   const taskForce = state.taskForces.find(candidate => candidate.id === ship.taskForceId)
-  const record = world.data.ships[ship.id]
+  const record = shipRecord(world.data, ship.id)
   tell(state, { side: ship.side, kind: 'shipSunk', shipId: ship.id, position, detail: how, ...(taskForce && { taskForceId: taskForce.id, taskForceName: taskForce.name }) })
   // The enemy is told if it has her task force in sight, and by name only if it had made her out.
   const contact = taskForce && state.contacts.find(candidate => candidate.taskForceId === taskForce.id && candidate.side !== ship.side && candidate.held)

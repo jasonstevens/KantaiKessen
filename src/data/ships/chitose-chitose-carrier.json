@@ -1,0 +1,20 @@
+{
+  "name": "Chitose",
+  "class": "chitose-carrier",
+  "navy": "japan",
+  "commissioned": "1944-01-01",
+  "joins": {
+    "date": "1944-01-01",
+    "base": "sasebo",
+    "fix": "estimated"
+  },
+  "convertedFrom": "chitose",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-10-25"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese aircraft carrier Chitose\", and the works it cites: commissioning and fate from the article's summary box.",
+    "The days she went into the yard and came out rebuilt are from memory, with no source open: UNSURE."
+  ]
+}
