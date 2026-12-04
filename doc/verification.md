@@ -122,10 +122,11 @@ From 8 December 1941, seed 1, 600 days, as step 9 was finished:
   month, Repulse in March; Pensacola, Exeter, Houston, Java and Boise go, and Japan loses Mogami, Mikuma, Naka and
   Sendai. No carrier is lost by either side in 600 days: the staff goes after a sighted force only from a base
   within 600 nautical miles, and never seeks a carrier battle. History's Coral Sea, Midway and the Solomons
-  actions have no counterpart.
+  actions have no counterpart. A defect: both sides sought carrier battles (`doc/build-order.md`, "Defects").
 - The run took 2,180 seconds, and 20 million of the war's 52 million seconds were spent with some force in
-  action: forces lying off a base the enemy also lies off stay "in action" for days without firing. That is
-  measured, not a target (`CLAUDE.md`), but the long actions are a fault in how an engagement ends.
+  action: forces lying off a base the enemy also lies off stay "in action" for days without firing. The
+  time is measured, not a target (`CLAUDE.md`); the actions that never end are a defect (`doc/build-order.md`,
+  "Defects").
 
-Wanted from here, for step 10's tuning: fleet actions after the first months, an end to actions in which nobody
-fires, the staff's escorts for its own landings (the Singapore convoys sailed with none), and Rangoon.
+Wanted from here, besides the two defects: the staff's escorts for its own landings (the Singapore convoys sailed
+with none), and Rangoon.

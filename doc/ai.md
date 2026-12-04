@@ -94,8 +94,10 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
   ticked, and "Take command" takes any staff force back. Giving a staff force a route or a patrol takes it back
   too.
 
+Defect: the staff never seeks a carrier battle, as both sides did (`doc/build-order.md`, "Defects").
+
 Not built: the estimate of the enemy's fleet, weighing an operation by risk, bombardment missions, fast transport
-runs, holding carriers back for a fleet action, moving squadrons forward to new bases, moving troops between
+runs, moving squadrons forward to new bases, moving troops between
 bases except to a landing or a relief, and convoy routing by threat. The invasion convoys at sea on 8 December
 1941 carry no troops in the data, so the staff brings them in and launches the opening landings from its bases a
 day late. Every rate above is this project's call, not a recorded figure.

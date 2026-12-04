@@ -44,6 +44,22 @@ Each step ends in something that runs. Steps 3b and 5 to 8 can go to parallel se
   ICOADS. The simulation asks for weather only through `weatherAt(seed, time, position)` in
   `src/sim/world/weather.ts`, so the record goes in behind that with nothing else changed.
 
+## Defects
+
+Things the game gets wrong, to be put right; not tuning, and not features left for later. A defect is taken off
+this list when it is fixed.
+
+- **No carrier battles.** Both sides sought them: Japan to destroy the American carriers (Midway was planned for
+  it), the Americans to meet each Japanese advance with theirs (Coral Sea, Midway, the Eastern Solomons, Santa
+  Cruz). The staff never does. It sends carriers only to raid a base, and goes after a sighted force only with
+  gunships from a base within 600 nautical miles, so in 600 days with nobody playing neither side loses a carrier
+  (`doc/verification.md`, "Headless wars as run"; `doc/ai.md`, "As built (step 9)").
+- **Actions that never end.** Forces within 50 nautical miles of each other stay "in action" for days with
+  nobody firing: off Singapore, transports a mile from the port were held in one for five days by two
+  destroyers 28 miles off, both sides retiring. In the same 600 days, 20 million of the war's 52 million seconds
+  had some force in action. A force in action runs on the one-second clock and takes no orders from the staff
+  (`doc/simulation/engagements.md` has how an engagement opens and closes).
+
 ## Where the build has got to
 
 - **Step 1, scaffold:** done.
@@ -110,8 +126,7 @@ Each step ends in something that runs. Steps 3b and 5 to 8 can go to parallel se
   intercepts, minding its fuel; the player can leave "Fleet operations" to it or hand it one task force. Pilots
   and replacements, owed from step 7, came with it (`doc/simulation/air.md`). Left for later:
   - An estimate of the enemy's fleet from contacts and sinkings, and weighing an operation by its risk.
-  - The Allied counter-offensive is thin against history (`doc/verification.md`, "Headless wars as run"): tuning
-    for step 10.
+  - The two defects above, which the headless war showed.
 - **Step 10:** not started.
 - **Alerts:** done for the kinds of event there are so far, each set once for the player's forces and once for the
   staff's (`doc/interface.md`, "Alerts as built").
