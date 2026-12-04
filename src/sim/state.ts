@@ -6,7 +6,7 @@ import type { Side, TaskForce } from './unit/taskForce.ts'
 import type { LandMask } from './world/landMask.ts'
 
 /** Raised whenever the shape of the state changes; a save from another format is refused, not converted. */
-export const STATE_FORMAT = 2
+export const STATE_FORMAT = 3
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {
@@ -21,6 +21,8 @@ export interface LoggedCommand {
 export interface ShipState {
   id: string
   side: Side
+  /** The fuel in her tanks, in tons. */
+  fuelTons: number
   taskForceId?: number
   base?: string
   /** Unable to sail until this time, and why. */

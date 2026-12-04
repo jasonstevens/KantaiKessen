@@ -90,6 +90,10 @@ that zooms from the whole ocean down to a single formation.
   deadline.
 - Harbours whose entrance the land mask closes are opened by an entrance channel in the base's data, not by placing
   the base offshore (`doc/data/sources.md`).
+- Fuel: the cube-law curve generated from each class's one recorded endurance, tanks full when a scenario opens,
+  300 tons an hour taken on in port from a stock that never runs out (until step 8), and a task force stopping
+  when one ship is dry.
+- Task forces join, and enter port, from within three nautical miles.
 - Ships laid up when a scenario opens stay so until the day they returned to service.
 - Alerts: the four things an alert can do, the list of kinds, the separate setting for staff forces, the settings
   as first installed, and that they are kept in the browser, not in a save.

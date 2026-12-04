@@ -105,9 +105,16 @@ input {
   flex: 1;
 }
 
+.body {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  min-height: 0;
+}
+
 .main {
   position: relative;
   min-height: 0;
+  min-width: 0;
 }
 
 .chart {
@@ -121,10 +128,6 @@ input {
   height: 100%;
   cursor: grab;
   touch-action: none;
-}
-
-.chart-canvas.placing {
-  cursor: crosshair;
 }
 
 .chart-readout {
@@ -181,6 +184,7 @@ dd {
 }
 
 .field span {
+  white-space: nowrap;
   color: var(--ink-dim);
 }
 
@@ -304,7 +308,15 @@ dd {
 }
 
 .ship-class {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  font-size: 12px;
   color: var(--ink-dim);
+}
+
+.ship-group li:has(input) .ship-class,
+.ship-group li:has(input) .ship-laid-up {
+  padding-left: 22px;
 }
 
 .ship-laid-up {
@@ -355,4 +367,185 @@ dd {
 
 .chart-scale:has(.chart-scale-mark) {
   bottom: 38px;
+}
+
+.ship-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ship-fuel {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-dim);
+}
+
+.ship-fuel.low,
+.forces-note.low {
+  color: var(--warn);
+}
+
+.panel-form {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.panel-form .field input {
+  flex: 1;
+  min-width: 0;
+}
+
+.panel-form .hint {
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.panel-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0;
+}
+
+/* The forces tree, down the chart's left side. */
+.forces {
+  overflow-y: auto;
+  padding: 8px 0;
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+}
+
+.forces summary {
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-dim);
+  cursor: pointer;
+}
+
+.forces .count {
+  font-weight: 400;
+}
+
+.forces ul {
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.forces li button,
+.forces-expected {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  width: 100%;
+  padding: 4px 12px 4px 24px;
+  text-align: left;
+}
+
+.forces li button {
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+
+.forces li button:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.forces li button[aria-pressed='true'] {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.forces-note {
+  font-size: 12px;
+  color: var(--ink-dim);
+}
+
+.forces .hint {
+  padding: 0 12px 8px 24px;
+  font-size: 12px;
+}
+
+/* The setup screen. */
+.setup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  height: 100%;
+  overflow-y: auto;
+  padding: 48px 24px;
+}
+
+.setup h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.setup-lead {
+  margin: 0 0 8px;
+  color: var(--ink-dim);
+}
+
+.setup-card {
+  width: 420px;
+  max-width: 100%;
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.setup-card.wide {
+  width: 760px;
+}
+
+.setup-card h2 {
+  margin: 0 0 12px;
+  font-size: 15px;
+}
+
+.setup-card .field select {
+  width: 100%;
+}
+
+/* Ship type silhouettes. */
+.ship-symbol {
+  flex: none;
+  display: block;
+  color: var(--ink);
+}
+
+.ship-group h3 {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.forces-types {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 3px 8px;
+  margin: 2px 0;
+}
+
+.forces-type {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  font-size: 11px;
+  line-height: 1;
+  color: var(--ink-dim);
+}
+
+.forces-type .ship-symbol {
+  opacity: 0.85;
 }

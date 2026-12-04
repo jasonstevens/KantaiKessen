@@ -12,7 +12,9 @@ export interface SavedState {
 }
 
 export interface Sim {
-  /** Undefined until the war has loaded. */
+  /** The land mask and the scenarios have loaded, so a war can be started or loaded. */
+  ready: boolean
+  /** Undefined until a war is started or loaded. */
   view: SideView | undefined
   /** The land mask, for the chart to tell land from sea under the pointer. */
   mask: LandMask | undefined
@@ -31,10 +33,6 @@ export interface Sim {
   snapshot: () => Promise<SavedState>
   load: (saved: SavedState) => void
 }
-
-/** The scenario and side the app opens on, until the player starts another war. */
-const FIRST_SCENARIO = '1941-12-08'
-const FIRST_SIDE: Side = 'allies'
 
 /** Runs the simulation in its worker and keeps the latest view of it. */
 export function useSim(): Sim {
@@ -82,7 +80,6 @@ export function useSim(): Sim {
         if (cancelled) return
         setMask(createLandMask(new Uint8Array(buffer.slice(0))))
         worker.postMessage({ type: 'init', mask: buffer } satisfies ToWorker, [buffer])
-        worker.postMessage({ type: 'new', seed: Date.now() >>> 0, side: FIRST_SIDE, scenario: FIRST_SCENARIO } satisfies ToWorker)
       })
     return () => {
       cancelled = true
@@ -101,5 +98,5 @@ export function useSim(): Sim {
     post({ type: 'save', requestId })
   }), [post])
 
-  return { view, mask, scenarios, paused, compression, refusal, send, setPaused, setCompression, newWar, snapshot, load }
+  return { ready: mask !== undefined && scenarios.length > 0, view, mask, scenarios, paused, compression, refusal, send, setPaused, setCompression, newWar, snapshot, load }
 }

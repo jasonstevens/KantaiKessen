@@ -1,29 +1,44 @@
 import { useState } from 'react'
 import { formatTime, formatZone, zoneOffsetHours } from '../../sim/core/clock.ts'
-import { MAX_SPEED_KNOTS } from '../../sim/unit/taskForce.ts'
-import type { TaskForceView } from '../../sim/view.ts'
+import type { BaseView, TaskForceView } from '../../sim/view.ts'
 import { routeLengthNmi } from '../../sim/world/pathfinding.ts'
 import { formatBearing, formatDuration, formatNmi, formatPosition } from '../format.ts'
-import { ShipList } from './ShipList.tsx'
+import { ShipList, fuelPercent } from './ShipList.tsx'
 
 interface TaskForcePanelProps {
   taskForce: TaskForceView
+  /** The side's other task forces and its bases, to name the ones this force can join or enter. */
+  taskForces: readonly TaskForceView[]
+  bases: readonly BaseView[]
   time: number
+  /** The name offered for a task force detached from this one. */
+  suggestedName: string
   onSpeed: (knots: number) => void
   onClearRoute: () => void
+  onDetach: (shipIds: string[], name: string) => void
+  onEnterPort: (baseId: string) => void
+  onJoin: (intoId: number) => void
 }
 
-export function TaskForcePanel({ taskForce, time, onSpeed, onClearRoute }: TaskForcePanelProps) {
+export function TaskForcePanel(props: TaskForcePanelProps) {
+  const { taskForce, time } = props
   // The speed being typed, until it is entered; undefined shows the task force's own.
   const [typed, setTyped] = useState<string>()
+  const [chosen, setChosen] = useState<ReadonlySet<string>>(new Set())
+  const [typedName, setTypedName] = useState<string>()
   const zone = zoneOffsetHours(taskForce.position.lon)
   const remaining = routeLengthNmi(taskForce.position, taskForce.route)
-  const under = taskForce.route.length > 0 && taskForce.speedKnots > 0
+  const under = taskForce.route.length > 0 && taskForce.speedKnots > 0 && !taskForce.outOfFuel
+  const picked = taskForce.ships.filter(ship => chosen.has(ship.id)).map(ship => ship.id)
+  const name = typedName ?? props.suggestedName
+  const lowest = taskForce.ships.reduce<number | undefined>((least, ship) => Math.min(least ?? 100, fuelPercent(ship)), undefined)
+  const base = props.bases.find(candidate => candidate.id === taskForce.atBase)
+  const alongside = props.taskForces.filter(other => taskForce.alongside.includes(other.id))
 
   function enter(): void {
     if (typed === undefined) return
     const knots = Number(typed)
-    if (typed.trim() !== '' && knots >= 0 && knots <= MAX_SPEED_KNOTS) onSpeed(knots)
+    if (typed.trim() !== '' && knots >= 0) props.onSpeed(knots)
     setTyped(undefined)
   }
 
@@ -43,7 +58,8 @@ export function TaskForcePanel({ taskForce, time, onSpeed, onClearRoute }: TaskF
         <input
           type="number"
           min={0}
-          max={MAX_SPEED_KNOTS}
+          max={taskForce.maxSpeedKnots}
+          step="any"
           value={typed ?? taskForce.speedKnots}
           onChange={event => setTyped(event.target.value)}
           onBlur={enter}
@@ -52,6 +68,23 @@ export function TaskForcePanel({ taskForce, time, onSpeed, onClearRoute }: TaskF
           }}
         />
       </label>
+      <dl>
+        <dt>Top speed</dt>
+        <dd>{taskForce.maxSpeedKnots} knots</dd>
+        {lowest !== undefined && (
+          <>
+            <dt>Fuel</dt>
+            <dd>{lowest}% in the lowest ship</dd>
+          </>
+        )}
+        {taskForce.rangeNmi !== undefined && (
+          <>
+            <dt>Range</dt>
+            <dd>{formatNmi(taskForce.rangeNmi)} at {taskForce.speedKnots} knots</dd>
+          </>
+        )}
+      </dl>
+      {taskForce.outOfFuel && <p className="warning">Out of fuel: a ship's tanks are dry, and the task force can't make way.</p>}
       {taskForce.route.length > 0 ? (
         <>
           <dl>
@@ -61,17 +94,61 @@ export function TaskForcePanel({ taskForce, time, onSpeed, onClearRoute }: TaskF
             <dd>{formatNmi(remaining)}</dd>
             <dt>Arrives</dt>
             <dd>
-              {taskForce.speedKnots > 0
+              {under
                 ? `${formatTime(time + (remaining / taskForce.speedKnots) * 3600)} GMT, in ${formatDuration((remaining / taskForce.speedKnots) * 3600)}`
                 : 'Never, while stopped'}
             </dd>
           </dl>
-          <button type="button" onClick={onClearRoute}>Clear route</button>
+          {taskForce.rangeNmi !== undefined && taskForce.rangeNmi < remaining && !taskForce.outOfFuel && (
+            <p className="warning">Not enough fuel to get there at this speed.</p>
+          )}
+          <button type="button" onClick={props.onClearRoute}>Clear route</button>
         </>
       ) : (
-        <p className="hint">Right-click the chart to set a destination.</p>
+        <p className="hint">Right-click the chart, or a base on it, to set a destination.</p>
       )}
-      <ShipList ships={taskForce.ships} />
+      {(base || alongside.length > 0) && (
+        <div className="panel-buttons">
+          {base && <button type="button" className="primary" onClick={() => props.onEnterPort(base.id)}>Enter port at {base.name}</button>}
+          {alongside.map(other => (
+            <button key={other.id} type="button" onClick={() => props.onJoin(other.id)}>Join {other.name}</button>
+          ))}
+        </div>
+      )}
+      {taskForce.ships.length > 1 ? (
+        <>
+          <ShipList
+            ships={taskForce.ships}
+            chosen={chosen}
+            onChoose={(shipId, on) => {
+              const next = new Set(chosen)
+              if (on) next.add(shipId)
+              else next.delete(shipId)
+              setChosen(next)
+            }}
+          />
+          <form
+            className="panel-form"
+            onSubmit={event => {
+              event.preventDefault()
+              props.onDetach(picked, name.trim())
+              setChosen(new Set())
+              setTypedName(undefined)
+            }}
+          >
+            <label className="field">
+              <span>Name</span>
+              <input type="text" required value={name} onChange={event => setTypedName(event.target.value)} />
+            </label>
+            <button type="submit" disabled={picked.length === 0 || picked.length === taskForce.ships.length || name.trim() === ''}>
+              Detach{picked.length > 0 ? ` (${picked.length})` : ''}
+            </button>
+            <p className="hint">Tick ships to detach them as a task force of their own.</p>
+          </form>
+        </>
+      ) : (
+        <ShipList ships={taskForce.ships} />
+      )}
     </aside>
   )
 }

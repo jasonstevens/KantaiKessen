@@ -15,6 +15,7 @@ The design is in `doc/` (start at `doc/README.md`); `doc/build-order.md` says wh
 - `npm run typecheck`: `tsc -b`.
 - `npm run lint`: OxLint, type-aware.
 - `npm run build`: typecheck and production build.
+- `npm run build:silhouettes`: retraces the ship type symbols from the drawings in `art/silhouettes/`.
 - `npm run build:land -- <directory of Natural Earth GeoJSON>`: rebuilds the chart's land (`doc/data/sources.md`).
 - `npm run headless`: plays the war without a browser and prints how fast it ran.
 

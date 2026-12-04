@@ -5,10 +5,8 @@ interface TopBarProps {
   time: number
   paused: boolean
   compression: number
-  placing: boolean
   onPaused: (paused: boolean) => void
   onCompression: (compression: number) => void
-  onPlacing: (placing: boolean) => void
   onNewWar: () => void
   onSave: () => void
   onLoad: () => void
@@ -35,9 +33,6 @@ export function TopBar(props: TopBarProps) {
         ))}
       </div>
       <span className="spacer" />
-      <button type="button" aria-pressed={props.placing} onClick={() => props.onPlacing(!props.placing)}>
-        Add task force
-      </button>
       <button type="button" onClick={props.onNewWar}>New war</button>
       <button type="button" onClick={props.onSave}>Save game</button>
       <button type="button" onClick={props.onLoad}>Load game</button>

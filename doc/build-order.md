@@ -47,6 +47,14 @@ Each step ends in something that runs. Steps 3b and 5 to 8 can go to parallel se
   - Radar and sonar sets (`sensors/`) come with step 5, and crews with steps 5 and 6.
 - **Step 3b:** not started: destroyers, escorts, submarines, tenders (Langley among them), aircraft, the remaining
   bases, ground units, and the ships that reached the theatre after 8 June 1942.
-- "New war" in the top bar chooses the start date and side until step 4's setup screen replaces it, and "Add task
-  force" still places one by hand; that button goes with step 4, when task forces are formed from ships in port.
+- **Step 4, setup and forces:** done. The game opens on its setup screen; the forces tree lists the side's task
+  forces, the bases its ships lie in and the ships still outside the theatre; task forces are formed from ships in
+  port, divided, joined and brought back into port; ships burn fuel and fill their tanks in port
+  (`doc/simulation/logistics.md`, `doc/interface.md`). Left for later steps:
+  - Fuelling at sea and bases' own stocks of fuel (step 8, once step 3b has the oilers and tankers). Until then a
+    force that history fuelled from oilers can't steam as far as it did: the Carrier Striking Force of 8 December
+    1941 can't reach home at its recorded 26 knots, and has to slow down.
+  - Missions, formations and ammunition in the task force panel, and the base panel's facilities, stores and
+    repair queue, come with the steps that model them.
+  - The forces tree's air groups, submarines and convoys, and its marking of what the staff runs.
 - **Steps 3 to 10:** not started.

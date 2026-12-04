@@ -2,10 +2,6 @@ import { type Page, expect, test } from '@playwright/test'
 import type { Position } from '../src/sim/world/geometry.ts'
 import { initialCamera, project } from '../src/ui/chart/projection.ts'
 
-const offOahu = { lat: 21, lon: -158 }
-const offSydney = { lat: -33.9, lon: 151.6 }
-const centralAustralia = { lat: -25, lon: 135 }
-
 /** Where a position is on the page while the chart shows the whole Pacific, as it does when it opens. */
 async function pagePoint(page: Page, position: Position): Promise<{ x: number; y: number }> {
   const box = (await page.locator('canvas').boundingBox())!
@@ -19,50 +15,92 @@ async function clickChart(page: Page, position: Position, button: 'left' | 'righ
   await page.mouse.click(point.x, point.y, { button })
 }
 
-test('a task force is placed, routed, sailed, saved and loaded', async ({ page }) => {
+/** Starts a war from the setup screen the game opens on. */
+async function startWar(page: Page, scenario = '1941-12-08', side = 'allies'): Promise<void> {
   await page.goto('/')
+  const setup = page.getByRole('form', { name: 'New war' })
+  await setup.getByLabel('Start date').selectOption(scenario)
+  await setup.getByLabel('Side').selectOption(side)
+  await setup.getByRole('button', { name: 'Start' }).click()
+  await expect(page.locator('.clock')).toBeVisible()
+}
+
+test('a task force is formed, divided, joined, docked, sailed, saved and loaded', async ({ page }) => {
+  await startWar(page)
   const clock = page.locator('.clock')
   await expect(clock).toHaveText('8 December 1941, 00:00 GMT')
-
-  await page.getByRole('button', { name: 'Add task force' }).click()
-  await clickChart(page, centralAustralia)
-  await expect(page.getByRole('alert')).toContainText('That position is on land.')
-  await page.getByRole('button', { name: 'Dismiss' }).click()
-
-  await page.getByRole('button', { name: 'Add task force' }).click()
-  await clickChart(page, offOahu)
+  const forces = page.getByRole('navigation', { name: 'Forces' })
+  const basePanel = page.getByRole('complementary', { name: 'Base' })
   const panel = page.getByRole('complementary', { name: 'Task force' })
-  // Numbered after the forces the scenario opens with.
-  await expect(panel.getByRole('heading')).toHaveText(/^Task force \d+$/)
-  await expect(panel).toContainText('21°00′N 158°00′W')
-  await expect(panel).toContainText('GMT-11')
 
-  await clickChart(page, offSydney, 'right')
+  // Sydney's ships form a task force, which lies off the base.
+  await forces.getByRole('button', { name: /^Sydney/ }).click()
+  await expect(basePanel.getByRole('heading', { level: 2 })).toHaveText('Sydney')
+  const form = basePanel.getByRole('button', { name: /^Form task force/ })
+  await expect(form).toBeDisabled()
+  await basePanel.getByRole('button', { name: 'Select all' }).click()
+  const count = await basePanel.getByRole('checkbox').count()
+  expect(count).toBeGreaterThan(1)
+  await basePanel.getByLabel('Name').fill('Anzac Squadron')
+  await form.click()
+  await expect(panel.getByRole('heading', { level: 2 })).toHaveText('Anzac Squadron')
+  await expect(panel.getByRole('checkbox')).toHaveCount(count)
+  await expect(panel).toContainText('Top speed')
+  await expect(panel).toContainText('100% in the lowest ship')
+  await expect(forces.getByRole('button', { name: /^Anzac Squadron/ }).getByLabel(`${count} ships`)).toBeVisible()
+
+  // One ship is detached, and joins again.
+  await panel.getByRole('checkbox').first().check()
+  await panel.getByLabel('Name').fill('Detachment')
+  await panel.getByRole('button', { name: 'Detach (1)' }).click()
+  await expect(panel.getByRole('heading', { level: 2 })).toHaveText('Detachment')
+  await expect(forces.getByRole('button', { name: /^Anzac Squadron/ }).getByLabel(new RegExp(`^${count - 1} ships?$`))).toBeVisible()
+  await panel.getByRole('button', { name: 'Join Anzac Squadron' }).click()
+  await expect(panel.getByRole('heading', { level: 2 })).toHaveText('Anzac Squadron')
+  await expect(panel.getByRole('checkbox')).toHaveCount(count)
+
+  // It enters port, and its ships are back in the base.
+  await panel.getByRole('button', { name: 'Enter port at Sydney' }).click()
+  await expect(basePanel.getByRole('checkbox')).toHaveCount(count)
+  await expect(forces.getByRole('button', { name: /^Anzac Squadron/ })).toHaveCount(0)
+
+  // Formed again and sent to sea. The tree brought the chart in on Sydney, so the destination is a base in the tree's own list.
+  await basePanel.getByRole('button', { name: 'Select all' }).click()
+  await basePanel.getByLabel('Name').fill('Anzac Squadron')
+  await form.click()
+  await expect(panel.getByRole('heading', { level: 2 })).toHaveText('Anzac Squadron')
+  const box = (await page.locator('canvas').boundingBox())!
+  // Right of centre is the Tasman Sea, east of Sydney.
+  await page.mouse.click(box.x + box.width / 2 + 200, box.y + box.height / 2, { button: 'right' })
   await expect(panel).toContainText('Destination')
-  // A pixel is several minutes of arc with the whole Pacific on screen, so the click lands near, not on.
-  await expect(panel).toContainText(/Destination3[34]°\d\d′S 151°\d\d′E/)
+  await expect(panel).toContainText('Range')
 
-  await panel.getByLabel('Speed (knots)').fill('25')
+  // No faster than the slowest ship.
+  await panel.getByLabel('Speed (knots)').fill('60')
   await panel.getByLabel('Speed (knots)').press('Enter')
-  await page.getByRole('button', { name: '14,400×' }).click()
+  await expect(page.getByRole('alert')).toContainText('its slowest ship makes')
+  await page.getByRole('button', { name: 'Dismiss' }).click()
+  await panel.getByLabel('Speed (knots)').fill('20')
+  await panel.getByLabel('Speed (knots)').press('Enter')
+  const startedAt = await panel.locator('dl').first().textContent()
+  await page.getByRole('button', { name: '600×', exact: true }).click()
   await page.getByRole('button', { name: 'Resume' }).click()
-  await expect(clock).not.toContainText('8 December', { timeout: 15000 })
+  await expect(panel).not.toContainText('100% in the lowest ship', { timeout: 20000 })
   await page.getByRole('button', { name: 'Pause' }).click()
-  await expect(panel).not.toContainText('21°00′N 158°00′W')
+  expect(await panel.locator('dl').first().textContent()).not.toBe(startedAt)
   const savedClock = await clock.textContent()
-  const savedPanel = await panel.locator('dl').first().textContent()
 
   await page.getByRole('button', { name: 'Save game' }).click()
   const saveDialog = page.getByRole('dialog', { name: 'Save game' })
-  await saveDialog.getByLabel('Name').fill('Off Oahu')
+  await saveDialog.getByLabel('Name').fill('Off Sydney')
   await saveDialog.getByRole('button', { name: 'Save' }).click()
   await expect(saveDialog).toBeHidden()
 
   // Saving under a name already used asks before replacing.
   await page.getByRole('button', { name: 'Save game' }).click()
-  await saveDialog.getByLabel('Name').fill('Off Oahu')
+  await saveDialog.getByLabel('Name').fill('Off Sydney')
   await saveDialog.getByRole('button', { name: 'Save' }).click()
-  await expect(saveDialog).toContainText('A save named “Off Oahu” exists. Replace it?')
+  await expect(saveDialog).toContainText('A save named “Off Sydney” exists. Replace it?')
   await saveDialog.getByRole('button', { name: 'Cancel' }).click()
 
   await page.getByRole('button', { name: 'Resume' }).click()
@@ -71,20 +109,19 @@ test('a task force is placed, routed, sailed, saved and loaded', async ({ page }
 
   await page.getByRole('button', { name: 'Load game' }).click()
   const loadDialog = page.getByRole('dialog', { name: 'Load game' })
-  await expect(loadDialog.getByRole('row', { name: /Off Oahu/ })).toContainText('Allies')
+  await expect(loadDialog.getByRole('row', { name: /Off Sydney/ })).toContainText('Allies')
   await loadDialog.getByRole('button', { name: 'Load', exact: true }).click()
   await expect(loadDialog).toBeHidden()
   await expect(clock).toHaveText(savedClock!)
   await expect(page.getByRole('button', { name: 'Resume' })).toBeVisible()
 
-  // The loaded war has the task force where it was saved, still under way.
+  // The game opens on its setup screen, which lists the save; loading it has the task force still at sea.
   await page.reload()
-  await expect(clock).toHaveText('8 December 1941, 00:00 GMT')
-  await page.getByRole('button', { name: 'Load game' }).click()
-  await loadDialog.getByRole('button', { name: 'Load', exact: true }).click()
+  const saved = page.getByRole('region', { name: 'Saved games' })
+  await saved.getByRole('button', { name: 'Load', exact: true }).click()
   await expect(clock).toHaveText(savedClock!)
+  await expect(forces.getByRole('button', { name: /^Anzac Squadron/ })).toBeVisible()
   await page.screenshot({ path: process.env.SCREENSHOT_DIR ? `${process.env.SCREENSHOT_DIR}/loaded.png` : 'test-results/loaded.png' })
-  expect(savedPanel).toContain('Position')
 
   await page.getByRole('button', { name: 'Load game' }).click()
   await loadDialog.getByRole('button', { name: 'Delete' }).click()
@@ -92,7 +129,7 @@ test('a task force is placed, routed, sailed, saved and loaded', async ({ page }
 })
 
 test('the chart morphs to the globe and back, and the globe is remembered', async ({ page }) => {
-  await page.goto('/')
+  await startWar(page)
   const globe = page.getByRole('button', { name: 'Globe' })
   const mercator = page.getByRole('button', { name: 'Mercator' })
   await expect(mercator).toHaveAttribute('aria-pressed', 'true')
@@ -110,7 +147,7 @@ test('the chart morphs to the globe and back, and the globe is remembered', asyn
   await page.mouse.move(box.x + 30, box.y + 30)
   await expect(readout).toBeHidden()
 
-  await page.reload()
+  await startWar(page)
   await expect(globe).toHaveAttribute('aria-pressed', 'true')
   await mercator.click()
   await page.waitForTimeout(1300)
@@ -126,7 +163,7 @@ function readoutLon(text: string): number {
 }
 
 test('every wheel event counts, however many arrive between two paints', async ({ page }) => {
-  await page.goto('/')
+  await startWar(page)
   const box = (await page.locator('canvas').boundingBox())!
   const readout = page.locator('.chart-readout')
   const x = box.x + 560
@@ -161,14 +198,15 @@ test('every wheel event counts, however many arrive between two paints', async (
 })
 
 test('a war opens from either start date on either side, with the fleets where they were', async ({ page }) => {
-  await page.goto('/')
-  for (const [scenario, side] of [['1941-12-08', 'allies'], ['1942-06-08', 'japan']] as const) {
-    await page.getByRole('button', { name: 'New war' }).click()
-    await page.getByLabel('Start date').selectOption(scenario)
-    await page.getByLabel('Side').selectOption(side)
-    await page.getByRole('button', { name: 'Start' }).click()
-    await expect(page.locator('.clock')).toContainText(scenario === '1942-06-08' ? '8 June 1942' : '8 December 1941')
-  }
+  await startWar(page, '1941-12-08', 'japan')
+  await expect(page.locator('.clock')).toContainText('8 December 1941')
+  // "New war" in the top bar replaces the war in progress.
+  await page.getByRole('button', { name: 'New war' }).click()
+  const dialog = page.getByRole('dialog', { name: 'New war' })
+  await dialog.getByLabel('Start date').selectOption('1942-06-08')
+  await dialog.getByLabel('Side').selectOption('japan')
+  await dialog.getByRole('button', { name: 'Start' }).click()
+  await expect(page.locator('.clock')).toContainText('8 June 1942')
   // Japan after Midway: Kure holds carriers, one of them in dock with the day she is fit for sea.
   await clickChart(page, { lat: 34.22, lon: 132.53 })
   const panel = page.getByRole('complementary', { name: 'Base' })

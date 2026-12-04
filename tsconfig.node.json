@@ -18,5 +18,5 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedIndexedAccess": true
   },
-  "include": ["vite.config.ts", "playwright.config.ts", "scripts", "e2e", "src/sim", "src/ui/chart/projection.ts", "src/ui/chart/projection.test.ts", "src/ui/chart/scaleBar.ts", "src/ui/chart/scaleBar.test.ts"]
+  "include": ["vite.config.ts", "playwright.config.ts", "scripts", "e2e", "src/sim", "src/ui/chart/projection.ts", "src/ui/chart/projection.test.ts", "src/ui/chart/scaleBar.ts", "src/ui/chart/scaleBar.test.ts", "src/ui/symbols/shipSilhouettes.ts", "src/ui/symbols/shipSilhouettes.test.ts"]
 }

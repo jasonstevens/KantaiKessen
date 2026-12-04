@@ -1,4 +1,7 @@
 import { ownerAt, scenarioStart, sideOf, timeOfDate } from '../data/check.ts'
+import type { GameData } from '../data/schema.ts'
+import { classOf, maxSpeedKnots } from '../logistics/fuel.ts'
+import type { TaskForce } from '../unit/taskForce.ts'
 import { STATE_FORMAT, type ShipState, type SimState, type World } from '../state.ts'
 import { bearingDegrees } from '../world/geometry.ts'
 import { findRoute } from '../world/pathfinding.ts'
@@ -29,15 +32,17 @@ export function createWar(world: World, scenarioId: string, seed: number): SimSt
     const owner = ownerAt(base, start)
     if (owner) state.bases.push({ id, side: owner.side })
   }
-  const ship = (id: string, where: Omit<ShipState, 'id' | 'side'>): void => {
+  const ship = (id: string, where: Omit<ShipState, 'id' | 'side' | 'fuelTons'>): void => {
     const record = data.ships[id]
-    if (record) state.ships.push({ id, side: sideOf(record.navy), ...where })
+    const shipClass = record && data.classes[record.class]
+    // Tanks full: what each ship had in them on the day is not on record.
+    if (record && shipClass) state.ships.push({ id, side: sideOf(record.navy), fuelTons: shipClass.fuel.tons, ...where })
   }
   for (const force of scenario.forces) {
     const destination = typeof force.boundFor === 'string' ? data.bases[force.boundFor]?.position : force.boundFor
     const route = (destination && findRoute(world.mask, force.position, destination)) ?? []
     const taskForceId = state.nextId++
-    state.taskForces.push({
+    const taskForce: TaskForce = {
       id: taskForceId,
       side: force.side,
       name: force.name,
@@ -45,8 +50,12 @@ export function createWar(world: World, scenarioId: string, seed: number): SimSt
       heading: route[0] ? bearingDegrees(force.position, route[0]) : 0,
       speedKnots: force.speedKnots,
       shipIds: [...force.ships],
+      outOfFuel: false,
       route,
-    })
+    }
+    // No faster than its slowest ship, whatever the record's speed for the formation.
+    taskForce.speedKnots = Math.min(taskForce.speedKnots, maxSpeedKnots(data, taskForce) ?? taskForce.speedKnots)
+    state.taskForces.push(taskForce)
     for (const id of force.ships) ship(id, { taskForceId })
   }
   for (const port of scenario.ports) for (const id of port.ships) ship(id, { base: port.base })
@@ -67,12 +76,13 @@ export function createWar(world: World, scenarioId: string, seed: number): SimSt
  * arrives at its base on its day, if its side still holds the base. (Where a ship goes when its base has fallen
  * comes with reinforcements, `doc/simulation/logistics.md`.)
  */
-export function updateShips(state: SimState): void {
+export function updateShips(state: SimState, data: GameData): void {
   for (const ship of state.ships) {
     if (ship.laidUp && ship.laidUp.until <= state.time) delete ship.laidUp
     const arrives = ship.elsewhere?.arrives
     if (arrives && arrives.time <= state.time && state.bases.some(base => base.id === arrives.base && base.side === ship.side)) {
       ship.base = arrives.base
+      ship.fuelTons = classOf(data, ship.id)?.fuel.tons ?? ship.fuelTons
       delete ship.elsewhere
     }
   }

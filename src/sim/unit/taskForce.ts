@@ -16,6 +16,8 @@ export interface TaskForce {
   speedKnots: number
   /** Its ships, by their ids in the data. */
   shipIds: string[]
+  /** A ship of it has run dry, so it can't make way. Brought up to date each hour. */
+  outOfFuel: boolean
   /** Waypoints still to reach, the destination last. Empty when the task force has none. */
   route: Position[]
 }

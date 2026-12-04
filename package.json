@@ -14,6 +14,7 @@
     "typecheck": "tsc -b",
     "build:ballistics": "node scripts/ballistics.ts",
     "build:land": "node scripts/buildLand.ts",
+    "build:silhouettes": "node scripts/traceSilhouettes.ts",
     "headless": "node scripts/headless.ts"
   },
   "dependencies": {

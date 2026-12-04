@@ -1,51 +1,96 @@
 /**
  * Plays the war without a browser and prints how fast it ran:
  *
- *   node scripts/headless.ts [days]
+ *   node scripts/headless.ts [days] [scenario]
  *
- * Until the scenarios and the AI exist it sails a handful of task forces back and forth across the Pacific; it
- * becomes the AI-against-AI war of `doc/verification.md`.
+ * Until the AI exists it runs a shuttle: at every base, each side's able ships form a task force, sail to another
+ * of the side's bases, enter port to fuel, and sail on the next day. It becomes the AI-against-AI war of
+ * `doc/verification.md`.
  */
 import { applyCommand } from '../src/sim/command.ts'
-import { SECONDS_PER_DAY, formatTime, timeFromGmt } from '../src/sim/core/clock.ts'
-import { createState } from '../src/sim/state.ts'
+import { SECONDS_PER_DAY, formatTime } from '../src/sim/core/clock.ts'
+import { classOf, rangeNmi } from '../src/sim/logistics/fuel.ts'
 import { THEATRE_TICK_SECONDS, advance } from '../src/sim/step.ts'
-import type { Side } from '../src/sim/unit/taskForce.ts'
-import { type Position, distanceNmi } from '../src/sim/world/geometry.ts'
+import { distanceNmi } from '../src/sim/world/geometry.ts'
 import { loadWorld } from '../src/sim/world/testWorld.ts'
+import { createWar } from '../src/sim/war/scenario.ts'
+
+/** Every class in the data makes this, and it is near most classes' cruising speed. */
+const SHUTTLE_KNOTS = 14
 
 const days = Number(process.argv[2] ?? 1350)
 const world = loadWorld()
-const state = createState(1, timeFromGmt(1941, 12, 8))
+const state = createWar(world, process.argv[3] ?? '1941-12-08', 1)
 
-const voyages: { side: Side; name: string; ends: [Position, Position] }[] = [
-  { side: 'allies', name: 'Oahu and the Coral Sea', ends: [{ lat: 21, lon: -158 }, { lat: -15, lon: 155 }] },
-  { side: 'allies', name: 'San Diego and Sydney', ends: [{ lat: 32.5, lon: -118 }, { lat: -33.9, lon: 151.6 }] },
-  { side: 'japan', name: 'Tokyo Bay and Truk', ends: [{ lat: 34.5, lon: 140.2 }, { lat: 7, lon: 152.2 }] },
-  { side: 'japan', name: 'The South China Sea and the Bay of Bengal', ends: [{ lat: 12, lon: 114 }, { lat: 12, lon: 88 }] },
-]
-
-for (const voyage of voyages) {
-  const added = applyCommand(state, world, voyage.side, { type: 'AddTaskForce', side: voyage.side, name: voyage.name, position: voyage.ends[0] })
-  if (!added.ok) throw new Error(added.reason)
-}
+/** Where each task force is bound, by its id. */
+const boundFor = new Map<number, string>()
+let routes = 0
+let formed = 0
+let docked = 0
 
 const began = performance.now()
 const ticksPerDay = SECONDS_PER_DAY / THEATRE_TICK_SECONDS
-let routes = 0
 for (let day = 0; day < days; day++) {
-  // A task force that has arrived turns round for its other end.
-  for (const [index, taskForce] of state.taskForces.entries()) {
+  for (const taskForce of [...state.taskForces]) {
     if (taskForce.route.length > 0) continue
-    const voyage = voyages[index]
-    if (!voyage) continue
-    const atFirst = distanceNmi(taskForce.position, voyage.ends[0]) < 1
-    const routed = applyCommand(state, world, voyage.side, { type: 'SetRoute', taskForceId: taskForce.id, destination: voyage.ends[atFirst ? 1 : 0] })
-    if (!routed.ok) throw new Error(`${voyage.name}: ${routed.reason}`)
-    routes++
+    const base = boundFor.get(taskForce.id)
+    if (base !== undefined) {
+      // Task forces that have arrived enter port.
+      if (applyCommand(state, world, taskForce.side, { type: 'EnterPort', taskForceId: taskForce.id, base }).ok) docked++
+      boundFor.delete(taskForce.id)
+      continue
+    }
+    // The forces the scenario opened with, once they are where they were bound: home to the side's nearest base.
+    let nearest: { id: string; nmi: number } | undefined
+    for (const held of state.bases) {
+      const position = world.data.bases[held.id]?.position
+      if (held.side !== taskForce.side || !position) continue
+      const nmi = distanceNmi(taskForce.position, position)
+      if (!nearest || nmi < nearest.nmi) nearest = { id: held.id, nmi }
+    }
+    const destination = nearest && world.data.bases[nearest.id]?.position
+    // Some open stopped, off a landing beach.
+    if (taskForce.speedKnots === 0) applyCommand(state, world, taskForce.side, { type: 'SetSpeed', taskForceId: taskForce.id, knots: SHUTTLE_KNOTS })
+    if (nearest && destination && applyCommand(state, world, taskForce.side, { type: 'SetRoute', taskForceId: taskForce.id, destination }).ok) {
+      routes++
+      boundFor.set(taskForce.id, nearest.id)
+    }
+  }
+  // Ships in port sail for the side's next base along.
+  for (const [index, held] of state.bases.entries()) {
+    // Only ships that have filled their tanks since they came in.
+    const shipIds = state.ships
+      .filter(ship => ship.base === held.id && ship.side === held.side && !ship.laidUp && ship.fuelTons >= (classOf(world.data, ship.id)?.fuel.tons ?? Infinity))
+      .map(ship => ship.id)
+    if (shipIds.length === 0) continue
+    // Bound for one of the side's bases its shortest-legged ship can reach with fuel to spare, a different one by turns.
+    const from = world.data.bases[held.id]?.position
+    if (!from) continue
+    const reach = Math.min(...shipIds.map(id => {
+      const shipClass = classOf(world.data, id)
+      return shipClass ? rangeNmi(shipClass, shipClass.fuel.tons, SHUTTLE_KNOTS) : 0
+    }))
+    const within = state.bases.filter(base => {
+      const to = world.data.bases[base.id]?.position
+      return base.side === held.side && base !== held && to !== undefined && distanceNmi(from, to) < reach * 0.5
+    })
+    const next = within[day % Math.max(1, within.length)]
+    if (!next) continue
+    if (!applyCommand(state, world, held.side, { type: 'FormTaskForce', base: held.id, shipIds, name: `Shuttle ${index}` }).ok) continue
+    formed++
+    const taskForce = state.taskForces.at(-1)
+    const destination = world.data.bases[next.id]?.position
+    if (!taskForce || !destination) continue
+    applyCommand(state, world, held.side, { type: 'SetSpeed', taskForceId: taskForce.id, knots: SHUTTLE_KNOTS })
+    if (applyCommand(state, world, held.side, { type: 'SetRoute', taskForceId: taskForce.id, destination }).ok) {
+      routes++
+      boundFor.set(taskForce.id, next.id)
+    }
   }
   advance(state, world, ticksPerDay)
 }
 const seconds = (performance.now() - began) / 1000
+const dry = state.taskForces.filter(taskForce => taskForce.outOfFuel).length
 
-console.log(`${days} days to ${formatTime(state.time)} GMT in ${seconds.toFixed(2)} s, ${routes} routes found`)
+for (const taskForce of state.taskForces) if (taskForce.outOfFuel) console.log(`Out of fuel: ${taskForce.name} at ${taskForce.position.lat.toFixed(1)}, ${taskForce.position.lon.toFixed(1)}`)
+console.log(`${days} days to ${formatTime(state.time)} GMT in ${seconds.toFixed(2)} s: ${formed} task forces formed, ${routes} routes found, ${docked} entered port, ${state.taskForces.length} at sea at the end (${dry} out of fuel)`)

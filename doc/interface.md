@@ -52,6 +52,25 @@
     arithmetic of its own. Land is projected with `d3-geo`, which cuts it at the globe's horizon, and is kept
     between frames until the projection's outline changes: always in Mercator, and on the globe until it turns.
   - Mid-morph the chart can't be dragged, zoomed or clicked, and the grid goes unnamed.
+- **Ship type symbols** (the user's call, 4 December 2026: "symbology for ship type", "I'd like to use real ship
+  silhouettes"): each type's symbol is the side profile of a real ship of that type, bow to the right, all to one
+  scale. They are traced from the US Navy's public-domain wartime recognition drawings (`art/silhouettes/`, with
+  each source) by `npm run build:silhouettes`, not drawn by hand and not copied from another game's art. Kongo is
+  the battleship (the user's call). They head each type in a ship list, and in the forces tree show what each task
+  force and base holds, with a count. A type added to the data gets its silhouette with it.
+- **As built (step 4):**
+  - The game opens on the setup screen: "New war" with "Start date" and "Side", and "Saved games" with each
+    save's "Load" and "Delete". "New war" in the top bar replaces the war in progress.
+  - The forces tree, down the left: "Task forces" (each with its number of ships, or "Out of fuel"), "Ships in
+    port" (each base with ships, and how many are laid up) and "Outside the theatre" (ships due, with the base and
+    day). Choosing a task force or base selects it and centres the chart on it, coming in closer if the whole
+    theatre was showing.
+  - The base panel ticks ships and forms them into a named task force ("Select all", "Select none", "Name", "Form
+    task force"). Laid-up ships can't be ticked.
+  - The task force panel shows "Top speed", "Fuel" (the lowest ship's) and "Range" at the present speed, warns when
+    the route is longer than the range, and has "Enter port at …" beside one of the side's bases, "Join …" beside
+    another of its task forces, and ticks with "Detach" to divide it. Each ship shows her fuel as a percentage.
+  - A right-click on a base sends the selected task force to the base itself.
 - **Scale** (the user's call, 4 December 2026): a bar at the chart's bottom left, the longest round length of arc
   that fits 160 pixels, named in degrees, minutes or seconds with its distance in nautical miles and in kilometres or metres ("5° ·
   300 nmi · 556 km"). Where the bar is a few kilometres long, as at full zoom, one kilometre is marked along it. It is true at the centre of the view, in both projections; in Mercator far from the centre's latitude

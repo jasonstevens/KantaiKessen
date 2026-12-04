@@ -16,13 +16,12 @@ interface ChartProps {
   side: Side
   selectedId: number | undefined
   selectedBaseId: string | undefined
-  /** When set, the next click on the chart places something there instead of selecting. */
-  placing: boolean
+  /** Where the chart is to centre, each time its key changes. */
+  focus: { position: Position; key: number } | undefined
   /** A click on the chart: the task force under it, else the base under it, else neither. */
   onSelect: (taskForceId: number | undefined, baseId: string | undefined) => void
-  onPlace: (position: Position) => void
-  /** A right-click on the chart: where the selected task force is to go. */
-  onDestination: (position: Position) => void
+  /** A right-click on the chart: where the selected task force is to go, and the base there if it was on one. */
+  onDestination: (position: Position, baseId: string | undefined) => void
 }
 
 /** How near the pointer must be to a task force to pick it, in pixels. */
@@ -31,6 +30,8 @@ const PICK_RADIUS = 14
 const DRAG_THRESHOLD = 4
 /** The scale bar is the longest round length of arc no wider than this. */
 const SCALE_BAR_PIXELS = 160
+/** The chart comes in at least this close, in pixels to a degree, when asked to centre on something. */
+const FOCUS_SCALE = 30
 /** How long the chart takes to morph between its projections. */
 const MORPH_MS = 900
 /** Where the browser keeps which projection the chart was last in. */
@@ -45,7 +46,7 @@ function storedGlobe(): boolean {
 }
 
 export function Chart(props: ChartProps) {
-  const { taskForces, bases, side, selectedId, selectedBaseId, placing, onSelect, onPlace, onDestination } = props
+  const { taskForces, bases, side, selectedId, selectedBaseId, focus, onSelect, onDestination } = props
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [size, setSize] = useState<Size>({ width: 0, height: 0 })
   const [camera, setCamera] = useState<Camera>()
@@ -134,6 +135,18 @@ export function Chart(props: ChartProps) {
     setCamera(next)
   }
 
+  // Centres on what was asked for, at the zoom the chart is at.
+  const focusKey = focus?.key
+  useEffect(() => {
+    if (!focus) return
+    if (size.width === 0) return
+    const from = latestCamera.current ?? camera ?? initialCamera(size)
+    // Close enough to see what was asked for, if the chart was further out than that.
+    moveCamera({ lat: focus.position.lat, lon: focus.position.lon, scale: Math.max(from.scale, FOCUS_SCALE) })
+    // Only when another place is asked for, not as the thing there moves.
+    // oxlint-disable-next-line react-hooks/exhaustive-deps
+  }, [focusKey])
+
   // Wheel listeners that prevent the page scrolling can't be passive, which React's are.
   const wheel = useRef<(event: WheelEvent) => void>(undefined)
   useEffect(() => {
@@ -213,7 +226,7 @@ export function Chart(props: ChartProps) {
     <div className="chart">
       <canvas
         ref={canvasRef}
-        className={placing ? 'chart-canvas placing' : 'chart-canvas'}
+        className="chart-canvas"
         aria-label="Chart of the Pacific"
         onPointerDown={event => {
           if (event.button !== 0) return
@@ -234,19 +247,14 @@ export function Chart(props: ChartProps) {
           const dragging = drag.current
           drag.current = undefined
           if (!dragging || dragging.moved) return
-          if (placing) {
-            const position = positionAt(event)
-            if (position) onPlace(position)
-          } else {
-            const taskForceId = taskForceAt(event)
-            onSelect(taskForceId, taskForceId === undefined ? baseAt(event) : undefined)
-          }
+          const taskForceId = taskForceAt(event)
+          onSelect(taskForceId, taskForceId === undefined ? baseAt(event) : undefined)
         }}
         onPointerLeave={() => setPointer(undefined)}
         onContextMenu={event => {
           event.preventDefault()
           const position = positionAt(event)
-          if (position) onDestination(position)
+          if (position) onDestination(position, baseAt(event))
         }}
       />
       <div className="chart-projection" role="group" aria-label="Projection">
