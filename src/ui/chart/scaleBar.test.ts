@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { MAX_SCALE } from './projection.ts'
-import { scaleBar } from './scaleBar.ts'
+import { formatZoom, scaleBar } from './scaleBar.ts'
 
 describe('the scale bar', () => {
   it('shows a round length of arc and its distance over the ground', () => {
@@ -33,5 +33,14 @@ describe('the scale bar', () => {
       expect(bar.pixels).toBeLessThanOrEqual(160)
       expect(bar.pixels).toBeGreaterThan(50)
     }
+  })
+})
+
+describe('the zoom number', () => {
+  it('gives pixels to a degree to three figures', () => {
+    expect(formatZoom(7.1234)).toBe('7.12')
+    expect(formatZoom(1500)).toBe('1,500')
+    expect(formatZoom(18764.2)).toBe('18,800')
+    expect(formatZoom(MAX_SCALE)).toBe('200,000')
   })
 })

@@ -105,6 +105,26 @@ Each step ends in something that runs. Steps 3b and 5 to 8 can go to parallel se
     Naval Vessels" (October 1941), her lifts and heights from ONI 54-R as printed in FM 30-50 of 1943. What
     the plans don't show is marked `fromPlan: false` and can be switched off on the page: deck lines, arrester
     wires, catapults and aircraft. Nothing of it is in the chart yet.
+  - **The study's verdict, and how tracing changes (the user, 5 December 2026):** the look is "exactly what
+    I'm after"; the layouts are not good enough: "There's still a lot of inaccuracies on the Japanese ships."
+    On Nagato: the secondary guns were drawn as domes on the deck where the plan has them in recesses in the
+    hull side a deck lower, the deck edge stepping in round each; the after end of the forecastle deck was a
+    guessed point; the central superstructure was one plain polygon and a few tiers where the plan has the
+    platform round the funnel with its searchlight tubs, the bridge's angular base and wings, and several
+    levels. The cause was the method: positions read by eye off gridded pictures of the plan, a grid line to
+    one percent of her length, and shapes simplified wherever the shading was hard to read. Tracing is to be
+    done this way instead, starting with Nagato again and those three places:
+    - **Outlines from the plan's own pixels.** An ONI plan is shaded in a few flat greys, a tone to a level, so
+      each deck and platform is separated by tone and its edge traced by the computer (a script under
+      `scripts/`), not estimated. A line drawing like FM 30-50's is traced along its lines the same way.
+    - **The best scan.** The Internet Archive's `oni-4142` holds 600 dpi scans (`ONI4142 600dpi Scans.zip`);
+      the study used a page image 3,000 pixels wide.
+    - **Checked place by place.** The drawing laid over the plan at high zoom, a stretch of the ship at a
+      time, and corrected until they agree; one look at the whole ship is not a check.
+    - **A fuller record.** Recesses and stepped deck edges (a cut in a deck's outline with the level it drops
+      to), so casemates sit where they did; a part's outline as traced, not fitted to a rectangle or circle.
+    - **Effort.** Close, repetitive checking: worth running at a higher effort level, though it is the method,
+      not the effort, that was wrong.
 - **Real weather.** Replace the generated weather with the war's own, in the layers `doc/simulation/weather.md`
   sets out: the ERA5 reanalysis for 1941 to 1945 cut to the chart, the typhoon tracks of IBTrACS over it, and
   conditions recorded in action reports over those. The user has a Copernicus licence for ERA5; the download needs

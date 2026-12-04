@@ -229,6 +229,10 @@ palette of its own. No sound in this plan.
   staff's stations), "Radius (nautical miles)", "Hunt", "Order patrol" and "End patrol".
 - **Forces tree:** "Staff convoys" and "Staff submarine patrols" are lists of their own, closed until wanted, and
   "Left to the staff" under them has "Convoys" and "Submarine patrols".
+- **Zoom (5 December 2026):** above the scale bar, "Zoom" and a number: pixels to a degree at the centre of the
+  chart, to three figures (`formatZoom` in `scaleBar.ts`). It is there to quote when reporting how the chart behaves
+  at a zoom, and is in the unit the code's own thresholds use: ships are drawn from 1,500 (`BATTLE_SCALE`), the
+  chart darkens for night from 300 (`NIGHT_SCALE`), and it stops at 200,000 (`MAX_SCALE`).
 - **Day and night (5 December 2026):** "Layers" has "Day and night": the night side of the Earth shaded across
   the chart, moving with the clock, from where the sun really is at that instant (`sunOverhead` in
   `src/sim/world/sky.ts`, the same almanac formulae sightings use). It darkens smoothly, not in

@@ -8,7 +8,7 @@ import type { Position } from '../../sim/world/geometry.ts'
 import { formatPosition } from '../format.ts'
 import { drawChart } from './draw.ts'
 import { type LandPiece, type LandTile, loadCoarseLand, loadFineLand } from './land.ts'
-import { scaleBar } from './scaleBar.ts'
+import { formatZoom, scaleBar } from './scaleBar.ts'
 import { type Camera, type ChartView, type Size, clampCamera, initialCamera, panBy, project, unproject, zoomAbout } from './projection.ts'
 
 interface ChartProps {
@@ -311,6 +311,7 @@ export function Chart(props: ChartProps) {
       </div>
       {bar && (
         <div className="chart-scale" aria-label={`Scale: ${bar.arc} is ${bar.nauticalMiles}, or ${bar.distance}`}>
+          <span className="chart-zoom" title="Pixels to a degree of latitude at the centre of the chart">Zoom {formatZoom(view.camera.scale)}</span>
           <span>{bar.arc} · {bar.nauticalMiles} · {bar.distance}</span>
           <span className="chart-scale-bar" style={{ width: bar.pixels }}>
             {bar.kilometrePixels !== undefined && <span className="chart-scale-mark" style={{ left: bar.kilometrePixels }}>1 km</span>}

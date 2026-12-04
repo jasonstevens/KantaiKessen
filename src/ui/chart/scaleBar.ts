@@ -58,3 +58,11 @@ export function scaleBar(pixelsPerDegree: number, maxPixels: number): ScaleBar {
     kilometrePixels: kilometre >= KILOMETRE_MARK_ROOM && pixels - kilometre >= KILOMETRE_MARK_ROOM ? kilometre : undefined,
   }
 }
+
+/**
+ * The zoom as a number to quote: pixels to a degree at the centre of the chart, the unit every zoom threshold in the
+ * code is in (`BATTLE_SCALE`, `NIGHT_SCALE`), to three figures.
+ */
+export function formatZoom(scale: number): string {
+  return Number(scale.toPrecision(3)).toLocaleString('en-GB', { maximumFractionDigits: 2 })
+}
