@@ -1,0 +1,14 @@
+{
+  "name": "Asagumo",
+  "class": "asashio",
+  "navy": "japan",
+  "commissioned": "1938-03-30",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-10-25",
+    "how": "Sunk in Battle of Surigao Strait"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Asagumo (1937)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

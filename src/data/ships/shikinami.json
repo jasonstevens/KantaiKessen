@@ -1,0 +1,14 @@
+{
+  "name": "Shikinami",
+  "class": "fubuki",
+  "navy": "japan",
+  "commissioned": "1929-12-24",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-09-12",
+    "how": "Torpedoed and sunk"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Shikinami (1929)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

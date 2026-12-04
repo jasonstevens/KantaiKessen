@@ -1,0 +1,13 @@
+{
+  "name": "Russell",
+  "class": "sims",
+  "navy": "unitedStates",
+  "commissioned": "1939-11-03",
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped September"
+  },
+  "sources": [
+    "Wikipedia, \"USS Russell (DD-414)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

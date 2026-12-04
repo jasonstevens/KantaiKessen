@@ -1,0 +1,14 @@
+{
+  "name": "Tsuga",
+  "class": "momi",
+  "navy": "japan",
+  "commissioned": "1920-07-20",
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-01-15",
+    "how": "Sunk by American aircraft"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Tsuga\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

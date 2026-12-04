@@ -1,0 +1,13 @@
+{
+  "name": "Makigumo",
+  "class": "yugumo",
+  "navy": "japan",
+  "commissioned": "1942-03-14",
+  "fate": {
+    "kind": "scuttled",
+    "date": "1943-02-01"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Makigumo (1941)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

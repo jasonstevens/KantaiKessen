@@ -1,0 +1,14 @@
+{
+  "name": "Shinonome",
+  "class": "fubuki",
+  "navy": "japan",
+  "commissioned": "1928-07-25",
+  "fate": {
+    "kind": "sunk",
+    "date": "1941-12-17",
+    "how": "Sunk, bombed by Dutch Aircraft"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Shinonome (1927)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

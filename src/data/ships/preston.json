@@ -1,0 +1,14 @@
+{
+  "name": "Preston",
+  "class": "mahan",
+  "navy": "unitedStates",
+  "commissioned": "1936-10-27",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-11-14",
+    "how": "Sunk by the Japanese cruiser Nagara"
+  },
+  "sources": [
+    "Wikipedia, \"USS Preston (DD-379)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

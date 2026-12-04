@@ -12,12 +12,28 @@
       "base": "sydney",
       "ships": [
         "canberra",
-        "perth"
+        "perth",
+        "stuart",
+        "voyager"
       ],
       "notes": "Both lay at Sydney; they sailed together on 12 December to cover a convoy to New Caledonia and on to Brisbane."
+    },
+    {
+      "base": "singapore",
+      "ships": [
+        "vampire"
+      ],
+      "notes": "Destroyers, at their flotilla's base or last known port."
     }
   ],
-  "laidUp": [],
+  "laidUp": [
+    {
+      "ship": "vendetta",
+      "base": "singapore",
+      "until": "1942-09-29",
+      "why": "In refit at Singapore, her machinery opened up; towed away in February 1942 and completed in Australia"
+    }
+  ],
   "elsewhere": [
     {
       "ship": "hobart",
@@ -34,11 +50,45 @@
         "date": "1941-12-24",
         "base": "sydney"
       }
+    },
+    {
+      "ship": "napier",
+      "where": "Mediterranean Fleet",
+      "arrives": {
+        "date": "1942-01-20",
+        "base": "colombo"
+      }
+    },
+    {
+      "ship": "nizam",
+      "where": "Mediterranean Fleet",
+      "arrives": {
+        "date": "1942-01-20",
+        "base": "colombo"
+      }
+    },
+    {
+      "ship": "nestor",
+      "where": "Mediterranean Fleet",
+      "arrives": {
+        "date": "1942-01-20",
+        "base": "colombo"
+      }
+    },
+    {
+      "ship": "norman",
+      "where": "Home Fleet",
+      "arrives": {
+        "date": "1942-02-15",
+        "base": "colombo"
+      }
     }
   ],
   "sources": [
     "G. Hermon Gill, Royal Australian Navy 1939-1942 and 1942-1945 (Australia in the War of 1939-1945).",
     "uboat.net, Allied Warships: the dated event entries and daily position maps of each ship named.",
-    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2 (the chronology of each ship named)."
-  ]
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2 (the chronology of each ship named).",
+    "Destroyers: the orders of battle for 8 December 1941 and for the Midway and Aleutians operations as given in S. E. Morison, History of United States Naval Operations in World War II, vols 3 and 4, and in the Wikipedia order-of-battle articles, as remembered."
+  ],
+  "notes": "Destroyers: From the orders of battle as remembered, not from each ship's record for the day; those in port are at their flotilla's base or last known port (`doc/data/sources.md`)."
 }

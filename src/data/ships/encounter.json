@@ -1,0 +1,14 @@
+{
+  "name": "Encounter",
+  "class": "e-class",
+  "navy": "britain",
+  "commissioned": "1934-11-02",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-03-01",
+    "how": "Sunk in the Second Battle of the Java Sea"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Encounter (H10)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

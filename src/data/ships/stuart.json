@@ -1,0 +1,13 @@
+{
+  "name": "Stuart",
+  "class": "scott-class",
+  "navy": "australia",
+  "commissioned": "1918-12-21",
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to the Royal Australian Navy in 1933"
+  },
+  "sources": [
+    "Wikipedia, \"HMAS Stuart (D00)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

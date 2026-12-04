@@ -1,0 +1,13 @@
+{
+  "name": "Asanagi",
+  "class": "kamikaze",
+  "navy": "japan",
+  "commissioned": "1924-12-29",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-05-22"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Asanagi\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

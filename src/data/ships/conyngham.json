@@ -1,0 +1,14 @@
+{
+  "name": "Conyngham",
+  "class": "mahan",
+  "navy": "unitedStates",
+  "commissioned": "1936-11-04",
+  "fate": {
+    "kind": "expended",
+    "date": "1948-07-02",
+    "how": "Sunk in tests after Operation Crossroads"
+  },
+  "sources": [
+    "Wikipedia, \"USS Conyngham (DD-371)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Amagiri",
+  "class": "fubuki",
+  "navy": "japan",
+  "commissioned": "1930-11-10",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-04-23"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Amagiri (1930)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

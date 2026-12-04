@@ -1,0 +1,12 @@
+{
+  "name": "Norman",
+  "class": "n-class",
+  "navy": "australia",
+  "commissioned": "1941-09-29",
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"HMAS Norman (G49)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

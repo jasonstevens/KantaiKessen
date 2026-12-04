@@ -1,0 +1,13 @@
+{
+  "name": "Shaw",
+  "class": "mahan",
+  "navy": "unitedStates",
+  "commissioned": "1936-09-18",
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped July"
+  },
+  "sources": [
+    "Wikipedia, \"USS Shaw (DD-373)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Ushio",
+  "class": "fubuki",
+  "navy": "japan",
+  "commissioned": "1931-11-14",
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Ushio (1930)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

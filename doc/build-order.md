@@ -58,8 +58,9 @@ Each step ends in something that runs. Steps 3b and 5 to 8 can go to parallel se
   - Bases have a position, holders by date and a kind of port only; docks, stores, airfields, garrisons and guns
     come with the steps that use them.
   - Radar and sonar sets (`sensors/`) come with step 5, and crews with steps 5 and 6.
-- **Step 3b:** not started: destroyers, escorts, submarines, tenders (Langley among them), aircraft, the remaining
-  bases, ground units, and the ships that reached the theatre after 8 June 1942.
+- **Step 3b:** the destroyers are in (239 ships of 38 classes, with the destroyer type, its guns and its symbol;
+  `doc/data/sources.md` says how sure each part is). Not started: escorts, submarines, tenders (Langley among
+  them), aircraft, the remaining bases, ground units, and the ships that reached the theatre after 8 June 1942.
 - **Step 4, setup and forces:** done. The game opens on its setup screen; the forces tree lists the side's task
   forces, the bases its ships lie in and the ships still outside the theatre; task forces are formed from ships in
   port, divided, joined and brought back into port; ships burn fuel and fill their tanks in port

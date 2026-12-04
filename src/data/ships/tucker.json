@@ -1,0 +1,13 @@
+{
+  "name": "Tucker",
+  "class": "mahan",
+  "navy": "unitedStates",
+  "commissioned": "1936-07-23",
+  "fate": {
+    "kind": "survived",
+    "how": "Struck mine off Espiritu Santo, New Hebrides, 4August"
+  },
+  "sources": [
+    "Wikipedia, \"USS Tucker (DD-374)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

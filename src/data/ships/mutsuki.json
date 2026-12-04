@@ -1,0 +1,14 @@
+{
+  "name": "Mutsuki",
+  "class": "mutsuki",
+  "navy": "japan",
+  "commissioned": "1926-03-25",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-08-25",
+    "how": "Sunk by American bombers"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Mutsuki\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

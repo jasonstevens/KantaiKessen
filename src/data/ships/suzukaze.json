@@ -1,0 +1,14 @@
+{
+  "name": "Suzukaze",
+  "class": "shiratsuyu",
+  "navy": "japan",
+  "commissioned": "1937-08-31",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-01-25",
+    "how": "Torpedoed and sunk"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Suzukaze\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

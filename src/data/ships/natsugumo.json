@@ -1,0 +1,14 @@
+{
+  "name": "Natsugumo",
+  "class": "asashio",
+  "navy": "japan",
+  "commissioned": "1938-02-10",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-10-12",
+    "how": "Sunk in air attack"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Natsugumo (1937)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

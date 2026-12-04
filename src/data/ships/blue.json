@@ -1,0 +1,14 @@
+{
+  "name": "Blue",
+  "class": "bagley",
+  "navy": "unitedStates",
+  "commissioned": "1937-08-14",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-08-22",
+    "how": "Sunk Battle of Guadalcanal"
+  },
+  "sources": [
+    "Wikipedia, \"USS Blue (DD-387)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

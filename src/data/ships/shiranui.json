@@ -1,0 +1,13 @@
+{
+  "name": "Shiranui",
+  "class": "kagero",
+  "navy": "japan",
+  "commissioned": "1939-12-20",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-10-27"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Shiranui (1938)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

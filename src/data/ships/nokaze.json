@@ -1,0 +1,14 @@
+{
+  "name": "Nokaze",
+  "class": "minekaze",
+  "navy": "japan",
+  "commissioned": "1922-03-31",
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-02-20",
+    "how": "Torpedoed and sunk"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Nokaze\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

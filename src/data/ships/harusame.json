@@ -1,0 +1,14 @@
+{
+  "name": "Harusame",
+  "class": "shiratsuyu",
+  "navy": "japan",
+  "commissioned": "1937-08-26",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-06-08",
+    "how": "Sunk off New Guinea"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Harusame (1935)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

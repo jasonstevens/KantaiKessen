@@ -1,0 +1,13 @@
+{
+  "name": "Chew",
+  "class": "wickes",
+  "navy": "unitedStates",
+  "commissioned": "1918-12-12",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold"
+  },
+  "sources": [
+    "Wikipedia, \"USS Chew (DD-106)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

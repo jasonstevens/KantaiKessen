@@ -1,0 +1,13 @@
+{
+  "name": "Scout",
+  "class": "s-class",
+  "navy": "britain",
+  "commissioned": "1918-06-15",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold to be broken up"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Scout (1918)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Dent",
+  "class": "wickes",
+  "navy": "unitedStates",
+  "commissioned": "1918-09-09",
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Dent (DD-116)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Schley",
+  "class": "wickes",
+  "navy": "unitedStates",
+  "commissioned": "1918-09-20",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold and broken up for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Schley (DD-103)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

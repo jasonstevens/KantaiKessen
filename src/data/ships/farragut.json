@@ -1,0 +1,13 @@
+{
+  "name": "Farragut",
+  "class": "farragut",
+  "navy": "unitedStates",
+  "commissioned": "1934-06-18",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Farragut (DD-348)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

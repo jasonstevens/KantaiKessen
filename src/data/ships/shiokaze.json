@@ -1,0 +1,13 @@
+{
+  "name": "Shiokaze",
+  "class": "minekaze",
+  "navy": "japan",
+  "commissioned": "1921-07-29",
+  "fate": {
+    "kind": "survived",
+    "how": "Scuttled as a breakwater after the war"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Shiokaze\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

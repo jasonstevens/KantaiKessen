@@ -1,0 +1,13 @@
+{
+  "name": "Thanet",
+  "class": "s-class",
+  "navy": "britain",
+  "commissioned": "1919-08-03",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-01-27"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Thanet (H29)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

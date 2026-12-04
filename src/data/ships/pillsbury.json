@@ -1,0 +1,13 @@
+{
+  "name": "Pillsbury",
+  "class": "clemson",
+  "navy": "unitedStates",
+  "commissioned": "1920-12-15",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-03-02"
+  },
+  "sources": [
+    "Wikipedia, \"USS Pillsbury (DD-227)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

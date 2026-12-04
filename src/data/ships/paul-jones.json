@@ -1,0 +1,13 @@
+{
+  "name": "Paul Jones",
+  "class": "clemson",
+  "navy": "unitedStates",
+  "commissioned": "1921-04-19",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Paul Jones (DD-230)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

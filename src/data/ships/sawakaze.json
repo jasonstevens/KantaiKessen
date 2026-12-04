@@ -1,0 +1,13 @@
+{
+  "name": "Sawakaze",
+  "class": "minekaze",
+  "navy": "japan",
+  "commissioned": "1920-03-06",
+  "fate": {
+    "kind": "survived",
+    "how": "Scuttled as a breakwater in 1948"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Sawakaze (1919)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

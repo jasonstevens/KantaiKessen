@@ -1,0 +1,13 @@
+{
+  "name": "Smith",
+  "class": "mahan",
+  "navy": "unitedStates",
+  "commissioned": "1936-09-19",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrapping, August"
+  },
+  "sources": [
+    "Wikipedia, \"USS Smith (DD-378)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

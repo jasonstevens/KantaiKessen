@@ -1,0 +1,13 @@
+{
+  "name": "Namikaze",
+  "class": "minekaze",
+  "navy": "japan",
+  "commissioned": "1922-11-11",
+  "fate": {
+    "kind": "survived",
+    "how": "Prize of war to ROC Navy"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Namikaze\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

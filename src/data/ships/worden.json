@@ -1,0 +1,13 @@
+{
+  "name": "Worden",
+  "class": "farragut",
+  "navy": "unitedStates",
+  "commissioned": "1935-01-15",
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-01-12"
+  },
+  "sources": [
+    "Wikipedia, \"USS Worden (DD-352)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

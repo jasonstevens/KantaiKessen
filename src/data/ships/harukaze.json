@@ -1,0 +1,13 @@
+{
+  "name": "Harukaze",
+  "class": "kamikaze",
+  "navy": "japan",
+  "commissioned": "1923-05-31",
+  "fate": {
+    "kind": "survived",
+    "how": "Scuttled as a breakwater in 1947"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Harukaze (1922)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Yayoi",
+  "class": "mutsuki",
+  "navy": "japan",
+  "commissioned": "1926-08-28",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-09-11",
+    "how": "Sunk by American aircraft"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Yayoi (1925)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

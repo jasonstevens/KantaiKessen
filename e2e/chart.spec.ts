@@ -229,7 +229,7 @@ test('the enemy is shown only as contacts, which the message log and intelligenc
   await intelligence.getByRole('button', { name: 'Close' }).click()
   await expect(intelligence).toBeHidden()
 
-  // Guam's lookouts sight the cruisers covering its invasion on 9 December, and then make them out.
+  // Midway's lookouts sight the two destroyers come to shell it on the night of 7 December, and then make them out.
   await page.getByRole('button', { name: '14,400×' }).click()
   await page.getByRole('button', { name: 'Resume' }).click()
 
@@ -253,19 +253,19 @@ test('the enemy is shown only as contacts, which the message log and intelligenc
   await page.getByRole('button', { name: 'Resume' }).click()
   await expect(alerts.getByRole('alert').filter({ hasText: 'Contact identified.' })).toBeVisible({ timeout: 30_000 })
   await expect(page.getByRole('button', { name: 'Resume' })).toBeVisible()
-  await expect(log.getByText(/^Contact \d+ identified: 4 heavy cruisers\.$/)).toBeVisible()
+  await expect(log.getByText(/^Contact \d+ identified: 2 destroyers\.$/)).toBeVisible()
   await alerts.getByRole('alert').filter({ hasText: 'Contact identified.' }).getByRole('button', { name: 'Go to' }).click()
   await expect(page.getByRole('complementary', { name: 'Contact' })).toBeVisible()
 
   // The message goes to the contact.
   await log.getByText(/^Contact \d+ identified/).click()
   await expect(contact.getByRole('heading', { level: 2 })).toHaveText(/^Contact \d+$/)
-  await expect(contact.getByRole('listitem').filter({ hasText: 'Furutaka' }).first()).toBeVisible()
-  await expect(contact.getByText('4 heavy cruisers')).toBeVisible()
+  await expect(contact.getByRole('listitem').filter({ hasText: 'Ushio' }).first()).toBeVisible()
+  await expect(contact.getByText('2 destroyers')).toBeVisible()
 
   // So does the intelligence panel, and the log can be narrowed and hidden.
   await page.getByRole('button', { name: /^Intelligence/ }).click()
-  await expect(intelligence.getByText('Aoba, Kinugasa, Furutaka, Kako')).toBeVisible()
+  await expect(intelligence.getByText(/Ushio, Sazanami|Sazanami, Ushio/)).toBeVisible()
   await intelligence.getByRole('button', { name: /^Contact \d+/ }).click()
   await expect(contact).toBeVisible()
   await log.getByLabel('Show').selectOption('ships')

@@ -1,0 +1,14 @@
+{
+  "name": "Michishio",
+  "class": "asashio",
+  "navy": "japan",
+  "commissioned": "1937-10-31",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-10-25",
+    "how": "Sunk by USS McDermut and USS Hutchins during the Battle of Surigao Strait"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Michishio\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

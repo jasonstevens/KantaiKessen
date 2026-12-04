@@ -45,6 +45,8 @@ export interface ShipState {
   reloadAt?: SimTime
   /** The player has her conn: her helm, target and torpedoes are theirs. */
   conned?: boolean
+  /** When her own crew is closed up, where her force was caught unready and she has been hit. */
+  readyAt?: SimTime
   /** The captain's orders while conned. */
   helm?: { heading: number; speedKnots: number }
   orderedTargetId?: string

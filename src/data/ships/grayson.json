@@ -1,0 +1,13 @@
+{
+  "name": "Grayson",
+  "class": "gleaves",
+  "navy": "unitedStates",
+  "commissioned": "1941-02-14",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold *and broken up for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Grayson (DD-435)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

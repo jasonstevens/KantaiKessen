@@ -1,0 +1,13 @@
+{
+  "name": "Arrow",
+  "class": "a-class",
+  "navy": "britain",
+  "commissioned": "1930-04-14",
+  "fate": {
+    "kind": "survived",
+    "how": "Damaged and written off as a constructive total loss"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Arrow (H42)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Clark",
+  "class": "porter",
+  "navy": "unitedStates",
+  "commissioned": "1936-05-20",
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"USS Clark (DD-361)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Hibiki",
+  "class": "akatsuki",
+  "navy": "japan",
+  "commissioned": "1933-03-31",
+  "fate": {
+    "kind": "survived",
+    "how": "Handed over to USSR"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Hibiki (1932)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

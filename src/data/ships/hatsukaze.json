@@ -1,0 +1,13 @@
+{
+  "name": "Hatsukaze",
+  "class": "kagero",
+  "navy": "japan",
+  "commissioned": "1940-02-15",
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-11-02"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Hatsukaze\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

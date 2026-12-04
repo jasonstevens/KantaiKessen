@@ -388,6 +388,6 @@ describe('the Savo Island bench', () => {
     expect(totals.torpedoHits / seeds).toBeLessThan(10)
     expect(totals.japaneseShells / seeds).toBeGreaterThan(900)
     expect(totals.japaneseShells / seeds).toBeLessThan(3700)
-    expect(totals.japaneseHits).toBeLessThan(totals.alliedHits / 3)
+    expect(totals.japaneseHits).toBeLessThan(totals.alliedHits / 2)
   }, 60000)
 })

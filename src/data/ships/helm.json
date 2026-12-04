@@ -1,0 +1,13 @@
+{
+  "name": "Helm",
+  "class": "bagley",
+  "navy": "unitedStates",
+  "commissioned": "1937-10-16",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Helm (DD-388)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

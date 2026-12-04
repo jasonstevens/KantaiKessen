@@ -1,0 +1,14 @@
+{
+  "name": "Stronghold",
+  "class": "s-class",
+  "navy": "britain",
+  "commissioned": "1919-07-02",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-03-02",
+    "how": "Sunk by Japanese warships south of Java"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Stronghold\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

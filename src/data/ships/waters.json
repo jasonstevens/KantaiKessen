@@ -1,0 +1,13 @@
+{
+  "name": "Waters",
+  "class": "wickes",
+  "navy": "unitedStates",
+  "commissioned": "1918-08-08",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Waters (DD-115)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Fanning",
+  "class": "mahan",
+  "navy": "unitedStates",
+  "commissioned": "1937-10-08",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold, broken up for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Fanning (DD-385)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

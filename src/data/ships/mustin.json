@@ -1,0 +1,14 @@
+{
+  "name": "Mustin",
+  "class": "sims",
+  "navy": "unitedStates",
+  "commissioned": "1939-09-15",
+  "fate": {
+    "kind": "expended",
+    "date": "1948-04-18",
+    "how": "Scuttled off Kwajalein after Operation Crossroads"
+  },
+  "sources": [
+    "Wikipedia, \"USS Mustin (DD-413)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Ikazuchi",
+  "class": "akatsuki",
+  "navy": "japan",
+  "commissioned": "1932-08-15",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-04-13"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Ikazuchi (1931)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

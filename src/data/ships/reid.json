@@ -1,0 +1,14 @@
+{
+  "name": "Reid",
+  "class": "mahan",
+  "navy": "unitedStates",
+  "commissioned": "1936-11-02",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-12-11",
+    "how": "Sunk by kamikazes"
+  },
+  "sources": [
+    "Wikipedia, \"USS Reid (DD-369)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

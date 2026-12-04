@@ -1,0 +1,13 @@
+{
+  "name": "Piet Hein",
+  "class": "admiralen",
+  "navy": "netherlands",
+  "commissioned": "1929-01-25",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-02-19"
+  },
+  "sources": [
+    "Wikipedia, \"HNLMS Piet Hein (1927)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

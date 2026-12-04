@@ -1,0 +1,13 @@
+{
+  "name": "Kisaragi",
+  "class": "mutsuki",
+  "navy": "japan",
+  "commissioned": "1925-12-21",
+  "fate": {
+    "kind": "sunk",
+    "date": "1941-12-11"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Kisaragi (1925)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

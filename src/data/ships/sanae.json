@@ -1,0 +1,14 @@
+{
+  "name": "Sanae",
+  "class": "wakatake",
+  "navy": "japan",
+  "commissioned": "1923-11-05",
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-11-18",
+    "how": "Torpedoed by USS Bluefish in the Celebes Sea"
+  },
+  "sources": [
+    "Entered from memory of the standard references (Jentschura, Jung and Mickel, Warships of the Imperial Japanese Navy; DANFS; M. J. Whitley, Destroyers of World War Two), not held against them: UNSURE."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Ellet",
+  "class": "benham",
+  "navy": "unitedStates",
+  "commissioned": "1939-02-17",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold"
+  },
+  "sources": [
+    "Wikipedia, \"USS Ellet (DD-398)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

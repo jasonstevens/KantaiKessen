@@ -1,0 +1,13 @@
+{
+  "name": "Paladin",
+  "class": "p-class",
+  "navy": "britain",
+  "commissioned": "1941-12-12",
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped in 1962"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Paladin (G69)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

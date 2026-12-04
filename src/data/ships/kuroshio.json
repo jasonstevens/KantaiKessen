@@ -1,0 +1,13 @@
+{
+  "name": "Kuroshio",
+  "class": "kagero",
+  "navy": "japan",
+  "commissioned": "1940-01-27",
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-05-08"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Kuroshio\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

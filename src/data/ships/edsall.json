@@ -1,0 +1,14 @@
+{
+  "name": "Edsall",
+  "class": "clemson",
+  "navy": "unitedStates",
+  "commissioned": "1920-11-26",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-03-01",
+    "how": "Sunk by Japanese surface warships ~200 mi SSE of Christmas Island"
+  },
+  "sources": [
+    "Wikipedia, \"USS Edsall (DD-219)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

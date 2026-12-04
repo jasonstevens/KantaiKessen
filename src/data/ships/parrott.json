@@ -1,0 +1,13 @@
+{
+  "name": "Parrott",
+  "class": "clemson",
+  "navy": "unitedStates",
+  "commissioned": "1920-05-11",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrapping"
+  },
+  "sources": [
+    "Wikipedia, \"USS Parrott (DD-218)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

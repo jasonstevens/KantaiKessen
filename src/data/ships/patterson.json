@@ -1,0 +1,13 @@
+{
+  "name": "Patterson",
+  "class": "bagley",
+  "navy": "unitedStates",
+  "commissioned": "1937-09-22",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold and broken up for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Patterson (DD-392)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

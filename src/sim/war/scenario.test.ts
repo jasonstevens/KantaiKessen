@@ -75,5 +75,6 @@ describe.each(scenarios)('the war opened from %s', id => {
       const ship = later.ships.find(candidate => candidate.id === shipId)!
       if (time <= later.time) expect(ship.base).toBe(base)
     }
-  })
+    // Two years of ticks over every ship in the theatre.
+  }, 30000)
 })

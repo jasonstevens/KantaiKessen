@@ -1,0 +1,14 @@
+{
+  "name": "Porter",
+  "class": "porter",
+  "navy": "unitedStates",
+  "commissioned": "1936-08-25",
+  "fate": {
+    "kind": "scuttled",
+    "date": "1942-10-26",
+    "how": "Scuttled following Battle of the Santa Cruz Islands, *"
+  },
+  "sources": [
+    "Wikipedia, \"USS Porter (DD-356)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

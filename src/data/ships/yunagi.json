@@ -1,0 +1,13 @@
+{
+  "name": "Yunagi",
+  "class": "kamikaze",
+  "navy": "japan",
+  "commissioned": "1925-05-24",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-08-25"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Yūnagi (1924)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

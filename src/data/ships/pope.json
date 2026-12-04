@@ -1,0 +1,14 @@
+{
+  "name": "Pope",
+  "class": "clemson",
+  "navy": "unitedStates",
+  "commissioned": "1920-10-27",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-03-01",
+    "how": "Sunk by Japanese aircraft"
+  },
+  "sources": [
+    "Wikipedia, \"USS Pope (DD-225)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

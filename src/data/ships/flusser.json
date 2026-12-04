@@ -1,0 +1,13 @@
+{
+  "name": "Flusser",
+  "class": "mahan",
+  "navy": "unitedStates",
+  "commissioned": "1936-10-01",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold"
+  },
+  "sources": [
+    "Wikipedia, \"USS Flusser (DD-368)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

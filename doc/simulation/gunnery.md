@@ -20,7 +20,8 @@
 `src/sim/combat/gunnery.ts`, with the firing itself in `engagement.ts`.
 
 - **Opening fire.** A ship takes a target she can see inside 80% of her main guns' greatest range, preferring the
-  nearer, the one she is already on (so she doesn't swap with every salvo) and one fewer other ships are firing at.
+  nearer, the heavier (in proportion to displacement, so a cruiser is fired on before a destroyer several times
+  nearer), the one she is already on (so she doesn't swap with every salvo) and one fewer other ships are firing at.
 - **Solution.** It builds from 0.1 towards a cap over 150 seconds at short range by day, longer with range, at
   night (twice as long, 1.2 times with a gunnery radar), without a director (2.5 times) and for each other ship
   firing on the same target. The cap is 0.85 by day, 0.6 at night and 0.75 with radar, a tenth more inside 6,000

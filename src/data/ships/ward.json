@@ -1,0 +1,14 @@
+{
+  "name": "Ward",
+  "class": "wickes",
+  "navy": "unitedStates",
+  "commissioned": "1918-07-24",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-12-07",
+    "how": "Sunk by kamikaze"
+  },
+  "sources": [
+    "Wikipedia, \"USS Ward (DD-139)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

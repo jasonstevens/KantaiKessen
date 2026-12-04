@@ -1,0 +1,14 @@
+{
+  "name": "Kortenaer",
+  "class": "admiralen",
+  "navy": "netherlands",
+  "commissioned": "1928-09-03",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-02-27",
+    "how": "Torpedoed and sunk during the Battle of the Java Sea"
+  },
+  "sources": [
+    "Wikipedia, \"HNLMS Kortenaer (1927)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

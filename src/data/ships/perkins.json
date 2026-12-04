@@ -1,0 +1,14 @@
+{
+  "name": "Perkins",
+  "class": "mahan",
+  "navy": "unitedStates",
+  "commissioned": "1936-09-18",
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-11-29",
+    "how": "Accidentally rammed and sunk by Australian troopship Duntroon"
+  },
+  "sources": [
+    "Wikipedia, \"USS Perkins (DD-377)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

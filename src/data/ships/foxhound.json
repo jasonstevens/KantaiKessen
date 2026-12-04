@@ -1,0 +1,13 @@
+{
+  "name": "Foxhound",
+  "class": "f-class",
+  "navy": "britain",
+  "commissioned": "1935-06-06",
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to the Royal Canadian Navy"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Foxhound (H69)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

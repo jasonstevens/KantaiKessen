@@ -1,0 +1,14 @@
+{
+  "name": "Hatakaze",
+  "class": "kamikaze",
+  "navy": "japan",
+  "commissioned": "1924-08-30",
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-01-15",
+    "how": "Sunk by aircraft"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Hatakaze (1923)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

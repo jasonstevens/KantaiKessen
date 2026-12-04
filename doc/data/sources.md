@@ -51,6 +51,21 @@ Naval Battles II's files.
 - **Bases:** positions from the harbours' charted anchorages to the nearest minute, moved where needed to the
   nearest water the land mask has open to the sea; dates of capture from the standard campaign histories.
 
+- **Destroyers** (239 ships of 38 classes: every destroyer of the six navies on the chart on either start date or
+  between them, as far as the orders of battle I worked from go):
+  - Each ship's commissioning and fate are read from the summary box of her Wikipedia article, which her file
+    names. A parser read them, and its misses that I caught are put right by hand; a fate given only as "Sunk" has
+    no more said of it. Six ships of the Wakatake class had no article I could reach and are from memory, each
+    flagged UNSURE in her file. HMS Tenedos has only a month for her completion.
+  - The classes' figures are as remembered from the standard references and flagged so in each file. Three were
+    held against their articles (Minekaze, Mutsuki, Fubuki) and agree; Wikipedia stopped answering before the
+    rest could be. Their gun stations and machinery rooms are judged, not measured.
+  - Where they were on each start date is from the orders of battle as remembered (Morison; Dull; the Japanese
+    monograph orders for the southern operations and for Midway), not from each ship's record for the day: a
+    force's destroyers are with it, and the rest are at their flotilla's base or last known port. This is the
+    least sure part of the data.
+  - Not in: destroyers that reached the theatre after 8 June 1942 (Wilson among them), destroyer escorts, and the
+    old destroyers already converted to minelayers, minesweepers, seaplane tenders and fast transports.
 - **USS Quincy (CA-39)** was added for the Savo Island bench: her class, and her arrival at San Diego from the
   Atlantic on 19 June 1942, are from memory and flagged in her file.
 

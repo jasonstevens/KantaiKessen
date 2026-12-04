@@ -35,7 +35,14 @@
     {
       "base": "surabaya",
       "ships": [
-        "de-ruyter"
+        "de-ruyter",
+        "van-ghent",
+        "kortenaer",
+        "piet-hein",
+        "banckert",
+        "van-nes",
+        "witte-de-with",
+        "evertsen"
       ],
       "notes": "Flagship of Rear-Admiral Doorman's squadron, which was patrolling the eastern approaches to the Java Sea in the first week of December. No position for her on the day was found: Surabaya is her base and last known port."
     }
@@ -56,10 +63,20 @@
         "date": "1942-02-21",
         "base": "colombo"
       }
+    },
+    {
+      "ship": "isaac-sweers",
+      "where": "Mediterranean Fleet",
+      "arrives": {
+        "date": "1942-02-08",
+        "base": "colombo"
+      }
     }
   ],
   "sources": [
     "netherlandsnavy.nl (Jan Visser), ship histories of De Ruyter, Java, Sumatra, Tromp and Jacob van Heemskerck.",
-    "uboat.net, Allied Warships: the dated event entries and daily position maps of each ship named."
-  ]
+    "uboat.net, Allied Warships: the dated event entries and daily position maps of each ship named.",
+    "Destroyers: the orders of battle for 8 December 1941 and for the Midway and Aleutians operations as given in S. E. Morison, History of United States Naval Operations in World War II, vols 3 and 4, and in the Wikipedia order-of-battle articles, as remembered."
+  ],
+  "notes": "Destroyers: From the orders of battle as remembered, not from each ship's record for the day; those in port are at their flotilla's base or last known port (`doc/data/sources.md`)."
 }

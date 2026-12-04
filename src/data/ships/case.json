@@ -1,0 +1,13 @@
+{
+  "name": "Case",
+  "class": "mahan",
+  "navy": "unitedStates",
+  "commissioned": "1936-09-15",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold"
+  },
+  "sources": [
+    "Wikipedia, \"USS Case (DD-370)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

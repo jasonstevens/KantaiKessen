@@ -1,0 +1,13 @@
+{
+  "name": "Vendetta",
+  "class": "v-and-w-class",
+  "navy": "australia",
+  "commissioned": "1917-10-17",
+  "fate": {
+    "kind": "survived",
+    "how": "Scuttled off Sydney in 1948"
+  },
+  "sources": [
+    "Wikipedia, \"HMAS Vendetta (D69)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Usugumo",
+  "class": "fubuki",
+  "navy": "japan",
+  "commissioned": "1928-07-26",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-07-05",
+    "how": "Torpedoed and sunk"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Usugumo (1927)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

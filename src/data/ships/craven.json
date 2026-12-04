@@ -1,0 +1,13 @@
+{
+  "name": "Craven",
+  "class": "gridley",
+  "navy": "unitedStates",
+  "commissioned": "1937-09-02",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold"
+  },
+  "sources": [
+    "Wikipedia, \"USS Craven (DD-382)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

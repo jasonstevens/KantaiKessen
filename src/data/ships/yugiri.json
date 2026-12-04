@@ -1,0 +1,13 @@
+{
+  "name": "Yugiri",
+  "class": "fubuki",
+  "navy": "japan",
+  "commissioned": "1930-12-03",
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-11-25"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Yugiri (1930)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

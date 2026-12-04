@@ -17,10 +17,19 @@
         "new-orleans",
         "northampton",
         "pensacola",
-        "vincennes"
+        "vincennes",
+        "phelps",
+        "worden",
+        "monaghan",
+        "aylwin",
+        "balch",
+        "conyngham",
+        "benham",
+        "ellet",
+        "maury"
       ],
       "fix": "estimated",
-      "notes": "Rear Admiral Spruance, retiring east after Midway. No fix for 7 June was found. Enterprise's action report ends on the evening of 6 June (west longitude date), after the day's strikes on Mikuma and Mogami, which were then near 29-30 N, 173-175 E; CinCPac's report has the force following them west at 15 knots from the evening of the 5th. Spruance broke off about sunset on the 6th, some 400 miles west of Midway, and steered east to meet his oilers on the 8th. The force is placed 17 hours on at an assumed 15 knots from an assumed turning point of 30-30 N, 175-30 E. It met Saratoga on 11 June for replacement aircraft and reached Pearl Harbor on 13 June. Rear Admiral Spruance's Enterprise and Hornet force, retiring east after Midway. After the strikes that sank Mikuma on 6 June (west longitude date) the force \"changes course to eastward to refuel and breaks contact\" (Cressman). No fix for the 7th was found: placed 17 hours on at an assumed 15 knots from an assumed turning point of about 30-30 N, 175-30 E. It reached Pearl Harbor on 13 June. UNSURE: Pensacola and Vincennes were sent to Yorktown's side on 4 June and screened her that afternoon; they are placed back with Task Force 16, but the record read does not say when they rejoined."
+      "notes": "Rear Admiral Spruance, retiring east after Midway. No fix for 7 June was found. Enterprise's action report ends on the evening of 6 June (west longitude date), after the day's strikes on Mikuma and Mogami, which were then near 29-30 N, 173-175 E; CinCPac's report has the force following them west at 15 knots from the evening of the 5th. Spruance broke off about sunset on the 6th, some 400 miles west of Midway, and steered east to meet his oilers on the 8th. The force is placed 17 hours on at an assumed 15 knots from an assumed turning point of 30-30 N, 175-30 E. It met Saratoga on 11 June for replacement aircraft and reached Pearl Harbor on 13 June. Rear Admiral Spruance's Enterprise and Hornet force, retiring east after Midway. After the strikes that sank Mikuma on 6 June (west longitude date) the force \"changes course to eastward to refuel and breaks contact\" (Cressman). No fix for the 7th was found: placed 17 hours on at an assumed 15 knots from an assumed turning point of about 30-30 N, 175-30 E. It reached Pearl Harbor on 13 June. UNSURE: Pensacola and Vincennes were sent to Yorktown's side on 4 June and screened her that afternoon; they are placed back with Task Force 16, but the record read does not say when they rejoined. Its destroyers are from the order of battle as remembered."
     },
     {
       "name": "Task Force 1",
@@ -42,10 +51,14 @@
         "mississippi",
         "new-mexico",
         "pennsylvania",
-        "tennessee"
+        "tennessee",
+        "porter",
+        "drayton",
+        "cummings",
+        "cushing"
       ],
       "fix": "estimated",
-      "notes": "Vice Admiral Pye's battleships with the escort carrier Long Island and a destroyer screen, out from San Francisco to cover the west coast in case the carriers lost at Midway. Long Island reached San Francisco on 5 June and the force sailed at once (Wikipedia on Long Island and Tennessee); Colorado and Maryland had gone out on 31 May after a false report of a carrier and were to be rejoined (Bennighof). The force made for a point about halfway to Midway, turned back on 14 June and was home by the 20th, Long Island leaving on the 17th. No position was found. Placed 770 miles out on the great circle from the Golden Gate towards Midway: 55 hours from an assumed sailing at 1000 Pacific War Time on 5 June at an assumed 14 knots. The bound-for point is 1,400 miles out on the same track, about halfway. UNSURE: all seven battleships are put in the one force, as the Long Island article counts them; Bennighof's account makes it six, and whether New Mexico (in dockyard hands at Puget Sound in May) and the two sent out on 31 May were in company at this instant is not on record in the sources read."
+      "notes": "Vice Admiral Pye's battleships with the escort carrier Long Island and a destroyer screen, out from San Francisco to cover the west coast in case the carriers lost at Midway. Long Island reached San Francisco on 5 June and the force sailed at once (Wikipedia on Long Island and Tennessee); Colorado and Maryland had gone out on 31 May after a false report of a carrier and were to be rejoined (Bennighof). The force made for a point about halfway to Midway, turned back on 14 June and was home by the 20th, Long Island leaving on the 17th. No position was found. Placed 770 miles out on the great circle from the Golden Gate towards Midway: 55 hours from an assumed sailing at 1000 Pacific War Time on 5 June at an assumed 14 knots. The bound-for point is 1,400 miles out on the same track, about halfway. UNSURE: all seven battleships are put in the one force, as the Long Island article counts them; Bennighof's account makes it six, and whether New Mexico (in dockyard hands at Puget Sound in May) and the two sent out on 31 May were in company at this instant is not on record in the sources read. Its destroyers are from the order of battle as remembered."
     },
     {
       "name": "Task Force 17",
@@ -56,10 +69,15 @@
       },
       "speedKnots": 12,
       "ships": [
-        "astoria"
+        "astoria",
+        "morris",
+        "russell",
+        "anderson",
+        "hughes",
+        "gwin"
       ],
       "fix": "estimated",
-      "notes": "Rear Admiral Fletcher's flagship since Yorktown was abandoned. Yorktown sank at dawn on 7 June in 30-36 N, 176-34 W; Astoria \"remained as flagship for TF 17, as it operated north of Midway, until shortly after midday on 8 June\", when Saratoga arrived and Fletcher shifted his flag (Dictionary of American Naval Fighting Ships). No fix was found: placed some 240 miles east of where Yorktown sank, on the way to meet Saratoga coming up from Pearl Harbor. The speed is assumed."
+      "notes": "Rear Admiral Fletcher's flagship since Yorktown was abandoned. Yorktown sank at dawn on 7 June in 30-36 N, 176-34 W; Astoria \"remained as flagship for TF 17, as it operated north of Midway, until shortly after midday on 8 June\", when Saratoga arrived and Fletcher shifted his flag (Dictionary of American Naval Fighting Ships). No fix was found: placed some 240 miles east of where Yorktown sank, on the way to meet Saratoga coming up from Pearl Harbor. The speed is assumed. Its destroyers are from the order of battle as remembered."
     },
     {
       "name": "Portland (detached from Task Force 17)",
@@ -88,10 +106,16 @@
         "indianapolis",
         "louisville",
         "nashville",
-        "st-louis"
+        "st-louis",
+        "case",
+        "reid",
+        "gridley",
+        "mccall",
+        "humphreys",
+        "gilmer"
       ],
       "fix": "estimated",
-      "notes": "Rear Admiral Theobald's cruisers, two heavy and three light with four destroyers, which cruised \"about 400 miles southeast of Kodiak Island\" (Office of Naval Intelligence combat narrative; about 400 miles south by other accounts) through the Japanese attacks on Dutch Harbor of 3-4 June and returned to Kodiak about 11 June. Placed 400 miles south-south-east of Kodiak. Theobald took Nashville into Kodiak to confer and started back on the afternoon of the 5th, leaving Captain Hanson of Indianapolis in command; she is taken to have rejoined. Louisville had sailed from San Francisco on 31 May to join. The speed is assumed."
+      "notes": "Rear Admiral Theobald's cruisers, two heavy and three light with four destroyers, which cruised \"about 400 miles southeast of Kodiak Island\" (Office of Naval Intelligence combat narrative; about 400 miles south by other accounts) through the Japanese attacks on Dutch Harbor of 3-4 June and returned to Kodiak about 11 June. Placed 400 miles south-south-east of Kodiak. Theobald took Nashville into Kodiak to confer and started back on the afternoon of the 5th, leaving Captain Hanson of Indianapolis in command; she is taken to have rejoined. Louisville had sailed from San Francisco on 31 May to join. The speed is assumed. Its destroyers are from the order of battle as remembered."
     },
     {
       "name": "Convoy PW 2076",
@@ -114,7 +138,18 @@
       "base": "brisbane",
       "ships": [
         "chicago",
-        "salt-lake-city"
+        "salt-lake-city",
+        "henley",
+        "helm",
+        "mugford",
+        "patterson",
+        "ralph-talbot",
+        "bagley",
+        "jarvis",
+        "blue",
+        "selfridge",
+        "perkins",
+        "flusser"
       ],
       "notes": "With Task Force 44 (Rear Admiral Crace), which exercised off Brisbane on 3-5 June and returned to Brisbane and Moreton Bay on the 5th; it next sailed on 23 June for a sweep of the Coral Sea (uboat.net, from the Australian war diaries). Chicago had left Sydney on 1 June after the midget submarine attack."
     },
@@ -130,9 +165,74 @@
       "ships": [
         "saratoga",
         "detroit",
-        "san-diego"
+        "san-diego",
+        "mahan",
+        "smith",
+        "preston",
+        "dewey",
+        "hull",
+        "macdonough",
+        "farragut",
+        "dale",
+        "craven",
+        "dunlap",
+        "fanning",
+        "clark",
+        "lamson",
+        "tucker",
+        "mustin",
+        "monssen",
+        "ward",
+        "allen",
+        "chew",
+        "schley",
+        "litchfield",
+        "alden",
+        "barker",
+        "bulmer",
+        "john-d-edwards",
+        "john-d-ford",
+        "parrott",
+        "paul-jones",
+        "whipple"
       ],
       "notes": "Arrived from San Diego on 6 June and sailed again on 7 June, Hawaiian date, as Task Force 11 (Rear Admiral Fitch) with replacement aircraft for Enterprise and Hornet, meeting them on 11 June. The hour she sailed was not found, and the instant is about 1430 on the 7th in Hawaii, so she is left at her last known port. San Diego came out with Saratoga from San Diego, reaching Pearl Harbor on 6 June, and sailed with her again on 7 June, Hawaiian date, as Task Force 11; the hour is not on record and the instant is about 1330 that day, so she is left at her last known port. Detroit was escorting convoys between Pearl Harbor and the west coast; her whereabouts on the day are not on record, and she is put at her home port."
+    },
+    {
+      "base": "dutch-harbor",
+      "ships": [
+        "sands",
+        "kane",
+        "dent",
+        "talbot",
+        "king",
+        "waters",
+        "brooks"
+      ],
+      "notes": "Destroyers, at their flotilla's base or last known port."
+    },
+    {
+      "base": "san-diego",
+      "ships": [
+        "walke",
+        "obrien",
+        "meredith",
+        "grayson",
+        "crane",
+        "crosby",
+        "kennison",
+        "kilty"
+      ],
+      "notes": "Destroyers, at their flotilla's base or last known port."
+    },
+    {
+      "base": "puget-sound",
+      "ships": [
+        "fox",
+        "hatfield",
+        "lawrence"
+      ],
+      "notes": "Destroyers, at their flotilla's base or last known port."
     }
   ],
   "laidUp": [
@@ -177,6 +277,24 @@
       "base": "san-francisco",
       "until": "1942-08-06",
       "why": "West coast overhaul after the Coral Sea, where she landed Lexington's survivors at Tongatabu on 15 May. UNSURE: neither the day she arrived nor the day she finished is on record; a Navy photograph shows her off Mare Island \"following overhaul\" on 6 August 1942, the date given, and she reached Noumea on 21 September."
+    },
+    {
+      "ship": "cassin",
+      "base": "pearl-harbor",
+      "until": "1944-02-05",
+      "why": "Wrecked in dry dock at Pearl Harbor; her machinery rebuilt into a new hull"
+    },
+    {
+      "ship": "downes",
+      "base": "pearl-harbor",
+      "until": "1943-11-15",
+      "why": "Wrecked in dry dock at Pearl Harbor; her machinery rebuilt into a new hull"
+    },
+    {
+      "ship": "shaw",
+      "base": "pearl-harbor",
+      "until": "1942-08-31",
+      "why": "Bow blown off in the floating dock at Pearl Harbor"
     }
   ],
   "elsewhere": [
@@ -219,7 +337,8 @@
     "Robert J. Cressman, The Official Chronology of the U.S. Navy in World War II (ibiblio.org/hyperwar/USN/USN-Chron), 4-10 June 1942: Mikuma sunk and Task Force 16 turning east on the 6th, Yorktown sinking in 30-36 N, 176-34 W and Fulton taking off her survivors on the 7th, Saratoga meeting Task Force 16 on the 10th.",
     "Office of Naval Intelligence, Combat Narratives: The Aleutians Campaign, chapter 1 (ibiblio.org/hyperwar/USN/Aleutians): the main body of Task Force 8 about 400 miles south-east of Kodiak, and Theobald's visit to Kodiak in Nashville.",
     "uboat.net, Allied Warships, the pages for USS Chicago, USS Salt Lake City and USS Phoenix, from the Australian and British war diaries: Task Force 44 at Brisbane on 2-5 and 23 June 1942; Phoenix and convoy SU 4D from Fremantle, 17-20 May 1942.",
-    "US Naval History and Heritage Command photograph of USS Chester off Mare Island Navy Yard following overhaul, 6 August 1942."
+    "US Naval History and Heritage Command photograph of USS Chester off Mare Island Navy Yard following overhaul, 6 August 1942.",
+    "Destroyers: the orders of battle for 8 December 1941 and for the Midway and Aleutians operations as given in S. E. Morison, History of United States Naval Operations in World War II, vols 3 and 4, and in the Wikipedia order-of-battle articles, as remembered."
   ],
-  "notes": "United States battleships and aircraft carriers at 00:00 GMT on 8 June 1942: noon on 7 June at Midway, mid-afternoon in Hawaii. Lexington (Coral Sea, 8 May) and Yorktown (sunk at dawn on 7 June) are not placed, nor Arizona and Oklahoma. Wasp, North Carolina, Washington, South Dakota and the other Atlantic ships had not reached the chart: Wasp and North Carolina passed the Panama Canal on 10 June. Both forces at sea are estimated, and Task Force 1's make-up at the instant is uncertain; see their notes. United States heavy and light cruisers at 00:00 GMT on 8 June 1942: noon on 7 June at Midway, about 1330 in Hawaii, 1000 on 8 June at Brisbane. Houston (Sunda Strait, 1 March) is not placed. Every force at sea is estimated. Detroit and Phoenix are at last known ports for want of a record; Chester's overhaul dates and San Francisco's convoy dates are uncertain; see their notes. Salt Lake City is put with Task Force 44 at Brisbane on the Australian war diaries, against the Dictionary of American Naval Fighting Ships, which has her guarding the Hawaiian islands during Midway. Juneau, San Juan and Quincy came to the Pacific after this date."
+  "notes": "United States battleships and aircraft carriers at 00:00 GMT on 8 June 1942: noon on 7 June at Midway, mid-afternoon in Hawaii. Lexington (Coral Sea, 8 May) and Yorktown (sunk at dawn on 7 June) are not placed, nor Arizona and Oklahoma. Wasp, North Carolina, Washington, South Dakota and the other Atlantic ships had not reached the chart: Wasp and North Carolina passed the Panama Canal on 10 June. Both forces at sea are estimated, and Task Force 1's make-up at the instant is uncertain; see their notes. United States heavy and light cruisers at 00:00 GMT on 8 June 1942: noon on 7 June at Midway, about 1330 in Hawaii, 1000 on 8 June at Brisbane. Houston (Sunda Strait, 1 March) is not placed. Every force at sea is estimated. Detroit and Phoenix are at last known ports for want of a record; Chester's overhaul dates and San Francisco's convoy dates are uncertain; see their notes. Salt Lake City is put with Task Force 44 at Brisbane on the Australian war diaries, against the Dictionary of American Naval Fighting Ships, which has her guarding the Hawaiian islands during Midway. Juneau, San Juan and Quincy came to the Pacific after this date. Destroyers: From the orders of battle as remembered, not from each ship's record for the day; those in port are at their flotilla's base or last known port (`doc/data/sources.md`)."
 }

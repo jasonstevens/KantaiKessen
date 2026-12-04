@@ -1,0 +1,13 @@
+{
+  "name": "John D. Ford",
+  "class": "clemson",
+  "navy": "unitedStates",
+  "commissioned": "1920-12-30",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS John D. Ford (DD-228)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

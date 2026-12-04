@@ -1,0 +1,14 @@
+{
+  "name": "Panther",
+  "class": "p-class",
+  "navy": "britain",
+  "commissioned": "1941-12-12",
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-10-09",
+    "how": "Sunk by Aerial attack"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Panther (G41)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

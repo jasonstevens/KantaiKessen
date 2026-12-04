@@ -317,8 +317,10 @@ export function battleStep(state: SimState, world: World, seconds: number): void
         }
         const target = battle.targetId === undefined ? undefined : ships.get(battle.targetId)
         // A ship hit before her crew is closed up has them there three minutes later, whatever she had been told.
-        if (ship.damage && (force.taskForce.readyAt ?? 0) > state.time + ACTION_STATIONS_SECONDS) force.taskForce.readyAt = state.time + ACTION_STATIONS_SECONDS
-        if (seconds > 1 || !target?.battle?.seen || target.sunk || ship.damage?.abandoned !== undefined || (force.taskForce.readyAt ?? -Infinity) > state.time) continue
+        // The rest of a force caught unready stay as they were: on the nights it happened they did not know what was on them.
+        if (ship.damage) ship.readyAt ??= state.time + ACTION_STATIONS_SECONDS
+        const readyAt = Math.min(force.taskForce.readyAt ?? -Infinity, ship.readyAt ?? Infinity)
+        if (seconds > 1 || !target?.battle?.seen || target.sunk || ship.damage?.abandoned !== undefined || readyAt > state.time) continue
         if (shouldLaunch(state, world, force.taskForce, ship, found.shipClass, now, target) && (state.time + ship.id.length) % 5 === 0) {
           tubesOf(ship, found.shipClass)
           if (launchTorpedoes(state, world, ship, found.shipClass, now, target, night) > 0) {
@@ -326,7 +328,7 @@ export function battleStep(state: SimState, world: World, seconds: number): void
             if (force.taskForce.battle) force.taskForce.battle.torpedoesAt ??= state.time
           }
         }
-        if (!force.taskForce.orders?.holdFire && (force.taskForce.battle?.gunsFree ?? true)) {
+        if (!force.taskForce.orders?.holdFire && (force.taskForce.orders?.holdFireUntil ?? -Infinity) <= state.time && (force.taskForce.battle?.gunsFree ?? true)) {
           fireGuns(state, world, engagement, forces, force, ship, found.shipClass, target, sky, Math.max(0, (firingOn.get(target.id) ?? 1) - 1))
         }
       }

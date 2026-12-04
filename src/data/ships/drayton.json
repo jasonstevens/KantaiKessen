@@ -1,0 +1,13 @@
+{
+  "name": "Drayton",
+  "class": "mahan",
+  "navy": "unitedStates",
+  "commissioned": "1936-09-01",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Drayton (DD-366)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

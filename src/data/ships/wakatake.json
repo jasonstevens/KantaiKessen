@@ -1,0 +1,14 @@
+{
+  "name": "Wakatake",
+  "class": "wakatake",
+  "navy": "japan",
+  "commissioned": "1922-09-30",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-03-30",
+    "how": "Sunk by carrier aircraft at Palau"
+  },
+  "sources": [
+    "Entered from memory of the standard references (Jentschura, Jung and Mickel, Warships of the Imperial Japanese Navy; DANFS; M. J. Whitley, Destroyers of World War Two), not held against them: UNSURE."
+  ]
+}

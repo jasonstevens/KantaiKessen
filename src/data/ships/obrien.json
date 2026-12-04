@@ -1,0 +1,14 @@
+{
+  "name": "O'Brien",
+  "class": "sims",
+  "navy": "unitedStates",
+  "commissioned": "1940-03-02",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-09-15",
+    "how": "Torpedoed by Japanese submarine I-19, foundered"
+  },
+  "sources": [
+    "Wikipedia, \"USS O'Brien (DD-415)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

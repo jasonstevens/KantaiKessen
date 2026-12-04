@@ -1,0 +1,14 @@
+{
+  "name": "Umikaze",
+  "class": "shiratsuyu",
+  "navy": "japan",
+  "commissioned": "1937-05-31",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-02-01",
+    "how": "Torpedoed and sunk"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Umikaze (1936)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

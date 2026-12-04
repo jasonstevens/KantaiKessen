@@ -240,7 +240,9 @@ export function chooseTarget(world: World, taskForce: TaskForce, ship: ShipState
     // She stays on the target she has unless another is much the better: a new one means finding the range again.
     const mine = enemy.id === battle.targetId
     const others = (firingOn.get(enemy.id) ?? 0) - (mine ? 1 : 0)
-    const score = yards * (1 + 0.15 * others) * (mine ? 0.6 : 1) * (finished(enemy) ? 4 : 1)
+    // The heavier ship is the greater danger and the better target: a cruiser is fired on before a destroyer several times nearer.
+    const tons = modelOf(world.data, enemy.id)?.model.displacementTons ?? 10000
+    const score = yards * (1 + 0.15 * others) * (mine ? 0.6 : 1) * (finished(enemy) ? 4 : 1) * (10000 / tons)
     if (score < bestScore) {
       best = enemy.id
       bestScore = score

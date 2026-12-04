@@ -1,0 +1,14 @@
+{
+  "name": "Isonami",
+  "class": "fubuki",
+  "navy": "japan",
+  "commissioned": "1928-06-30",
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-04-09",
+    "how": "Torpedoed and sunk"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Isonami (1927)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

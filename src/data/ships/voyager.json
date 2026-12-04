@@ -1,0 +1,14 @@
+{
+  "name": "Voyager",
+  "class": "v-and-w-class",
+  "navy": "australia",
+  "commissioned": "1918-06-24",
+  "fate": {
+    "kind": "scuttled",
+    "date": "1942-09-23",
+    "how": "Ran aground and was scuttled"
+  },
+  "sources": [
+    "Wikipedia, \"HMAS Voyager (D31)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

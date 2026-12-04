@@ -1,0 +1,14 @@
+{
+  "name": "Cushing",
+  "class": "mahan",
+  "navy": "unitedStates",
+  "commissioned": "1936-08-28",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-11-13",
+    "how": "Sunk during Naval Battle of Guadalcanal"
+  },
+  "sources": [
+    "Wikipedia, \"USS Cushing (DD-376)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

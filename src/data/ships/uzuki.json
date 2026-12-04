@@ -1,0 +1,14 @@
+{
+  "name": "Uzuki",
+  "class": "mutsuki",
+  "navy": "japan",
+  "commissioned": "1926-09-14",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-12-12",
+    "how": "Sunk by PT boats"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Uzuki (1925)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

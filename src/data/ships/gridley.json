@@ -1,0 +1,13 @@
+{
+  "name": "Gridley",
+  "class": "gridley",
+  "navy": "unitedStates",
+  "commissioned": "1937-06-24",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold and scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"USS Gridley (DD-380)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

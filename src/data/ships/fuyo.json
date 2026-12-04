@@ -1,0 +1,14 @@
+{
+  "name": "Fuyo",
+  "class": "wakatake",
+  "navy": "japan",
+  "commissioned": "1923-03-16",
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-12-20",
+    "how": "Torpedoed by USS Puffer off Manila Bay"
+  },
+  "sources": [
+    "Entered from memory of the standard references (Jentschura, Jung and Mickel, Warships of the Imperial Japanese Navy; DANFS; M. J. Whitley, Destroyers of World War Two), not held against them: UNSURE."
+  ]
+}

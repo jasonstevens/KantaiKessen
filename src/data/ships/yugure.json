@@ -1,0 +1,13 @@
+{
+  "name": "Yugure",
+  "class": "hatsuharu",
+  "navy": "japan",
+  "commissioned": "1935-03-30",
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-07-20"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Yūgure (1934)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

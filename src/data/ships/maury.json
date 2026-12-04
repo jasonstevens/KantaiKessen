@@ -1,0 +1,13 @@
+{
+  "name": "Maury",
+  "class": "gridley",
+  "navy": "unitedStates",
+  "commissioned": "1938-08-05",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrapping"
+  },
+  "sources": [
+    "Wikipedia, \"USS Maury (DD-401)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

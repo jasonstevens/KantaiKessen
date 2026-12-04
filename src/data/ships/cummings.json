@@ -1,0 +1,13 @@
+{
+  "name": "Cummings",
+  "class": "mahan",
+  "navy": "unitedStates",
+  "commissioned": "1936-11-25",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold"
+  },
+  "sources": [
+    "Wikipedia, \"USS Cummings (DD-365)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

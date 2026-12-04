@@ -1,0 +1,14 @@
+{
+  "name": "Fubuki",
+  "class": "fubuki",
+  "navy": "japan",
+  "commissioned": "1928-08-10",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-10-11",
+    "how": "Sunk in the Battle of Cape Esperance"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Fubuki (1927)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

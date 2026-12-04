@@ -1,0 +1,13 @@
+{
+  "name": "Tanikaze",
+  "class": "kagero",
+  "navy": "japan",
+  "commissioned": "1919-01-30",
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped, after 1945"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Tanikaze (1918)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

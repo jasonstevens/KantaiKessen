@@ -1,0 +1,14 @@
+{
+  "name": "Hatsushimo",
+  "class": "hatsuharu",
+  "navy": "japan",
+  "commissioned": "1934-09-27",
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-07-30",
+    "how": "Mined and run aground"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Hatsushimo (1933)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

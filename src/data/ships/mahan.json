@@ -1,0 +1,14 @@
+{
+  "name": "Mahan",
+  "class": "mahan",
+  "navy": "unitedStates",
+  "commissioned": "1936-09-18",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-12-07",
+    "how": "Disabled by Japanese kamikaze; sunk by US destroyer"
+  },
+  "sources": [
+    "Wikipedia, \"USS Mahan (DD-364)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

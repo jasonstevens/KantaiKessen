@@ -1,0 +1,13 @@
+{
+  "name": "King",
+  "class": "clemson",
+  "navy": "unitedStates",
+  "commissioned": "1920-12-16",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrapping"
+  },
+  "sources": [
+    "Wikipedia, \"USS King (DD-242)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

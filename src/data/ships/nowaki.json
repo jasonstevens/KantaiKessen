@@ -1,0 +1,14 @@
+{
+  "name": "Nowaki",
+  "class": "kagero",
+  "navy": "japan",
+  "commissioned": "1941-04-28",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-10-26",
+    "how": "Sunk with all hands by US cruisers and destroyers during the Battle of Leyte Gulf"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Nowaki (1940)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

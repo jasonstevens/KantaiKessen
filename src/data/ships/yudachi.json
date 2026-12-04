@@ -1,0 +1,14 @@
+{
+  "name": "Yudachi",
+  "class": "shiratsuyu",
+  "navy": "japan",
+  "commissioned": "1937-01-07",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-11-13",
+    "how": "Sunk by USS Portland"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Yūdachi (1936)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

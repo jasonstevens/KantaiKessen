@@ -1,0 +1,13 @@
+{
+  "name": "Hatsuharu",
+  "class": "hatsuharu",
+  "navy": "japan",
+  "commissioned": "1933-09-30",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-11-13"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Hatsuharu (1933)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

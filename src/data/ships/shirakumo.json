@@ -1,0 +1,14 @@
+{
+  "name": "Shirakumo",
+  "class": "fubuki",
+  "navy": "japan",
+  "commissioned": "1928-07-28",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-03-16",
+    "how": "Torpedoed and sunk"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Shirakumo (1927)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

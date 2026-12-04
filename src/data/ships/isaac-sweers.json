@@ -1,0 +1,14 @@
+{
+  "name": "Isaac Sweers",
+  "class": "gerard-callenburgh",
+  "navy": "netherlands",
+  "commissioned": "1941-05-29",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-11-13",
+    "how": "Torpedoed and sunk"
+  },
+  "sources": [
+    "Wikipedia, \"HNLMS Isaac Sweers (1940)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

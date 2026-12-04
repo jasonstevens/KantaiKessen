@@ -1,3 +1,4 @@
+import type { SimTime } from '../core/clock.ts'
 import { type Position, bearingDegrees, destination, distanceNmi } from '../world/geometry.ts'
 
 export type Side = 'allies' | 'japan'
@@ -21,6 +22,8 @@ export interface BattleOrders {
   heading?: number
   speedKnots?: number
   holdFire?: boolean
+  /** Guns held until a time, as a force that means its torpedoes to arrive first holds them; set only by the benches. */
+  holdFireUntil?: SimTime
   /** Left to fight on its own, as the enemy's task forces always are. */
   auto?: boolean
   /** The enemy task force its ships are to fire on, where one is ordered. */

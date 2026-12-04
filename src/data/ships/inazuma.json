@@ -1,0 +1,14 @@
+{
+  "name": "Inazuma",
+  "class": "akatsuki",
+  "navy": "japan",
+  "commissioned": "1932-11-15",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-05-14",
+    "how": "Torpedoed and sunk"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Inazuma (1932)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

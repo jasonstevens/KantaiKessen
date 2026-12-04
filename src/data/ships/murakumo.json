@@ -1,0 +1,13 @@
+{
+  "name": "Murakumo",
+  "class": "fubuki",
+  "navy": "japan",
+  "commissioned": "1929-05-10",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-10-12"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Murakumo (1928)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

@@ -13,10 +13,19 @@
         "enterprise",
         "chester",
         "northampton",
-        "salt-lake-city"
+        "salt-lake-city",
+        "balch",
+        "gridley",
+        "craven",
+        "mccall",
+        "maury",
+        "dunlap",
+        "fanning",
+        "benham",
+        "ellet"
       ],
       "fix": "estimated",
-      "notes": "Vice Admiral Halsey, returning from flying Marine fighters off to Wake. Recorded at 0700 Hawaiian time on 7 December in 21-11 N, 161-00 W, about 200 miles west of Oahu (CinCPac report). The instant is six and a half hours later, about 1330 Hawaiian time; no fix for the afternoon was found. The force stayed west and south-west of Oahu through the day, searching, launched a strike about 1700 and entered Pearl Harbor on the evening of the 8th, so it is placed about 40 miles east of the morning fix, south of Niihau. The speed is assumed. Vice Admiral Halsey's Enterprise force, returning from Wake. The Dictionary of American Naval Fighting Ships has Salt Lake City about 200 miles west of Pearl Harbor when word of the attack came; the force searched west and south-west of Oahu through the day and entered Pearl Harbor at sundown on the 8th. No afternoon fix was found: placed about 40 miles east of the morning position, south of Niihau, with an assumed speed."
+      "notes": "Vice Admiral Halsey, returning from flying Marine fighters off to Wake. Recorded at 0700 Hawaiian time on 7 December in 21-11 N, 161-00 W, about 200 miles west of Oahu (CinCPac report). The instant is six and a half hours later, about 1330 Hawaiian time; no fix for the afternoon was found. The force stayed west and south-west of Oahu through the day, searching, launched a strike about 1700 and entered Pearl Harbor on the evening of the 8th, so it is placed about 40 miles east of the morning fix, south of Niihau. The speed is assumed. Vice Admiral Halsey's Enterprise force, returning from Wake. The Dictionary of American Naval Fighting Ships has Salt Lake City about 200 miles west of Pearl Harbor when word of the attack came; the force searched west and south-west of Oahu through the day and entered Pearl Harbor at sundown on the 8th. No afternoon fix was found: placed about 40 miles east of the morning position, south of Niihau, with an assumed speed. Its destroyers are from the order of battle as remembered."
     },
     {
       "name": "Task Force 12",
@@ -34,10 +43,15 @@
         "lexington",
         "astoria",
         "chicago",
-        "portland"
+        "portland",
+        "porter",
+        "flusser",
+        "drayton",
+        "lamson",
+        "mahan"
       ],
       "fix": "estimated",
-      "notes": "Rear Admiral Newton, taking Marine scout bombers to Midway. Recorded at 0700 Hawaiian time on 7 December in about 23-30 N, 170-30 W, 460 miles bearing 125 degrees from Midway (CinCPac report). On news of the attack the ferry flight was cancelled and the force was ordered to search and to join Vice Admiral Brown's ships 100 miles west of Niihau, the point it is bound for. Placed 90 miles along that track from the morning fix: five hours at an assumed 18 knots, turning about 0830. It returned to Pearl Harbor on 13 December. Rear Admiral Newton's Lexington force, taking Marine aircraft to Midway. Astoria was \"some 700 miles west of Hawaii steaming toward Midway\" on the morning of the 7th (Dictionary of American Naval Fighting Ships). The ferry flight was cancelled and the force turned back to search south-west of Oahu, meeting Indianapolis at 0900 next day. Placed about five hours' steaming at an assumed 18 knots back along that track from the morning position of about 23-30 N, 170-30 W; the bound-for point is the search area west of Niihau. It returned to Pearl Harbor on 12-13 December."
+      "notes": "Rear Admiral Newton, taking Marine scout bombers to Midway. Recorded at 0700 Hawaiian time on 7 December in about 23-30 N, 170-30 W, 460 miles bearing 125 degrees from Midway (CinCPac report). On news of the attack the ferry flight was cancelled and the force was ordered to search and to join Vice Admiral Brown's ships 100 miles west of Niihau, the point it is bound for. Placed 90 miles along that track from the morning fix: five hours at an assumed 18 knots, turning about 0830. It returned to Pearl Harbor on 13 December. Rear Admiral Newton's Lexington force, taking Marine aircraft to Midway. Astoria was \"some 700 miles west of Hawaii steaming toward Midway\" on the morning of the 7th (Dictionary of American Naval Fighting Ships). The ferry flight was cancelled and the force turned back to search south-west of Oahu, meeting Indianapolis at 0900 next day. Placed about five hours' steaming at an assumed 18 knots back along that track from the morning position of about 23-30 N, 170-30 W; the bound-for point is the search area west of Niihau. It returned to Pearl Harbor on 12-13 December. Its destroyers are from the order of battle as remembered."
     },
     {
       "name": "Task Force 3",
@@ -119,23 +133,95 @@
     {
       "base": "pearl-harbor",
       "ships": [
-        "new-orleans"
+        "new-orleans",
+        "allen",
+        "aylwin",
+        "bagley",
+        "blue",
+        "case",
+        "chew",
+        "conyngham",
+        "cummings",
+        "dale",
+        "dewey",
+        "farragut",
+        "helm",
+        "henley",
+        "hull",
+        "jarvis",
+        "macdonough",
+        "monaghan",
+        "mugford",
+        "patterson",
+        "phelps",
+        "ralph-talbot",
+        "reid",
+        "schley",
+        "selfridge",
+        "tucker",
+        "ward",
+        "worden",
+        "litchfield"
       ],
       "notes": "Moored in the Navy Yard with her engines under repair and taking power from the dock; her engineers raised steam during the attack. She was not able to sail at the instant, but the day she was is not on record: before the engine work was done she escorted troops to Palmyra and Johnston on three of her four shafts later in December, and the repairs were finished at San Francisco (13 January to 12 February 1942). Left in port, not laid up, for want of a date."
     },
     {
       "base": "san-diego",
       "ships": [
-        "saratoga"
+        "saratoga",
+        "clark",
+        "cushing",
+        "perkins",
+        "preston",
+        "smith",
+        "crane",
+        "crosby",
+        "kennison",
+        "kilty",
+        "talbot",
+        "dent",
+        "waters"
       ],
       "notes": "Entering San Diego from her refit at Puget Sound as the attack came, to embark her air group; she sailed for Pearl Harbor the next morning."
     },
     {
       "base": "tarakan",
       "ships": [
-        "marblehead"
+        "marblehead",
+        "paul-jones",
+        "stewart",
+        "barker",
+        "parrott",
+        "bulmer",
+        "whipple",
+        "alden",
+        "john-d-edwards",
+        "edsall"
       ],
       "notes": "At anchor at Tarakan with destroyers of Task Force 5 since 29 November, sent south from Manila Bay on 25 November."
+    },
+    {
+      "base": "puget-sound",
+      "ships": [
+        "gilmer",
+        "humphreys",
+        "sands",
+        "kane",
+        "king",
+        "brooks",
+        "fox",
+        "hatfield",
+        "lawrence"
+      ],
+      "notes": "Destroyers, at their flotilla's base or last known port."
+    },
+    {
+      "base": "manila",
+      "ships": [
+        "john-d-ford",
+        "pope"
+      ],
+      "notes": "Destroyers, at their flotilla's base or last known port."
     }
   ],
   "laidUp": [
@@ -210,6 +296,36 @@
       "base": "san-diego",
       "until": "1942-02-01",
       "why": "At San Diego for a shipyard overhaul, completed \"early in February 1942\"; the day is not on record and the first of the month is given."
+    },
+    {
+      "ship": "cassin",
+      "base": "pearl-harbor",
+      "until": "1944-02-05",
+      "why": "Wrecked in dry dock at Pearl Harbor; her machinery rebuilt into a new hull"
+    },
+    {
+      "ship": "downes",
+      "base": "pearl-harbor",
+      "until": "1943-11-15",
+      "why": "Wrecked in dry dock at Pearl Harbor; her machinery rebuilt into a new hull"
+    },
+    {
+      "ship": "shaw",
+      "base": "pearl-harbor",
+      "until": "1942-08-31",
+      "why": "Bow blown off in the floating dock at Pearl Harbor"
+    },
+    {
+      "ship": "peary",
+      "base": "manila",
+      "until": "1941-12-26",
+      "why": "Under repair at Cavite after a collision"
+    },
+    {
+      "ship": "pillsbury",
+      "base": "manila",
+      "until": "1941-12-26",
+      "why": "Under repair at Cavite after a collision"
     }
   ],
   "elsewhere": [
@@ -296,6 +412,110 @@
         "date": "1942-06-19",
         "base": "san-diego"
       }
+    },
+    {
+      "ship": "sims",
+      "where": "Atlantic Fleet, with Yorktown",
+      "arrives": {
+        "date": "1941-12-30",
+        "base": "san-diego"
+      }
+    },
+    {
+      "ship": "hughes",
+      "where": "Atlantic Fleet, with Yorktown",
+      "arrives": {
+        "date": "1941-12-30",
+        "base": "san-diego"
+      }
+    },
+    {
+      "ship": "anderson",
+      "where": "Atlantic Fleet, with Yorktown",
+      "arrives": {
+        "date": "1941-12-30",
+        "base": "san-diego"
+      }
+    },
+    {
+      "ship": "hammann",
+      "where": "Atlantic Fleet, with Yorktown",
+      "arrives": {
+        "date": "1941-12-30",
+        "base": "san-diego"
+      }
+    },
+    {
+      "ship": "mustin",
+      "where": "Atlantic Fleet, with Yorktown",
+      "arrives": {
+        "date": "1941-12-30",
+        "base": "san-diego"
+      }
+    },
+    {
+      "ship": "russell",
+      "where": "Atlantic Fleet, with Yorktown",
+      "arrives": {
+        "date": "1941-12-30",
+        "base": "san-diego"
+      }
+    },
+    {
+      "ship": "obrien",
+      "where": "Atlantic Fleet, with Yorktown",
+      "arrives": {
+        "date": "1941-12-30",
+        "base": "san-diego"
+      }
+    },
+    {
+      "ship": "walke",
+      "where": "Atlantic Fleet, with Yorktown",
+      "arrives": {
+        "date": "1941-12-30",
+        "base": "san-diego"
+      }
+    },
+    {
+      "ship": "morris",
+      "where": "Atlantic Fleet, with Yorktown",
+      "arrives": {
+        "date": "1941-12-30",
+        "base": "san-diego"
+      }
+    },
+    {
+      "ship": "gwin",
+      "where": "Atlantic Fleet",
+      "arrives": {
+        "date": "1942-03-20",
+        "base": "san-diego"
+      }
+    },
+    {
+      "ship": "meredith",
+      "where": "Atlantic Fleet",
+      "arrives": {
+        "date": "1942-03-20",
+        "base": "san-diego"
+      }
+    },
+    {
+      "ship": "grayson",
+      "where": "Atlantic Fleet",
+      "arrives": {
+        "date": "1942-03-20",
+        "base": "san-diego"
+      }
+    },
+    {
+      "ship": "monssen",
+      "where": "Atlantic Fleet",
+      "arrives": {
+        "date": "1942-03-20",
+        "base": "san-diego"
+      }
     }
   ],
   "sources": [
@@ -307,7 +527,8 @@
     "Wikipedia, \"Pensacola Convoy\", and Peter Dunn, \"Pensacola Convoy\" (ozatwar.com/pensacola.htm): sailing on 29 November, the Equator on 5 December, Suva on 12 December.",
     "Robert J. Cressman, The Official Chronology of the U.S. Navy in World War II (ibiblio.org/hyperwar/USN/USN-Chron), 1941: the task forces at sea on 7 December.",
     "Josiah B. Henneberger, diary kept in USS Louisville, 7-8 December 1941 (East Carolina University, digital.lib.ecu.edu/pearlharbor).",
-    "uboat.net, Allied Warships, the pages for the United States cruisers: Raleigh under repair until July 1942; Richmond and Trenton off Panama on 14 December 1941."
+    "uboat.net, Allied Warships, the pages for the United States cruisers: Raleigh under repair until July 1942; Richmond and Trenton off Panama on 14 December 1941.",
+    "Destroyers: the orders of battle for 8 December 1941 and for the Midway and Aleutians operations as given in S. E. Morison, History of United States Naval Operations in World War II, vols 3 and 4, and in the Wikipedia order-of-battle articles, as remembered."
   ],
-  "notes": "United States battleships and aircraft carriers at 00:00 GMT on 8 December 1941, about 1330 on 7 December in Hawaii. Arizona and Oklahoma, lost that morning, are not placed. The seaplane tender Langley is not in this data: the schema has no type for her. \"Until\" for the ships damaged at Pearl Harbor is the day each was back in service after repair, as the data README asks, not the day it could first steam: Pennsylvania, Maryland and Tennessee left Pearl Harbor under their own power on 20 December 1941 for west coast yards. Both forces at sea are estimated from the 0700 positions in the CinCPac report. United States heavy and light cruisers at 00:00 GMT on 8 December 1941: about 1330 on 7 December in Hawaii, 0800 on 8 December in the Philippines. Every force at sea is estimated; Louisville's is the weakest. Atlanta and San Diego had not commissioned. Augusta, Tuscaloosa, Quincy, Wichita, Omaha, Cincinnati, Memphis, Brooklyn, Philadelphia and Savannah were in the Atlantic and did not reach the chart by 8 June 1942, so they have no files."
+  "notes": "United States battleships and aircraft carriers at 00:00 GMT on 8 December 1941, about 1330 on 7 December in Hawaii. Arizona and Oklahoma, lost that morning, are not placed. The seaplane tender Langley is not in this data: the schema has no type for her. \"Until\" for the ships damaged at Pearl Harbor is the day each was back in service after repair, as the data README asks, not the day it could first steam: Pennsylvania, Maryland and Tennessee left Pearl Harbor under their own power on 20 December 1941 for west coast yards. Both forces at sea are estimated from the 0700 positions in the CinCPac report. United States heavy and light cruisers at 00:00 GMT on 8 December 1941: about 1330 on 7 December in Hawaii, 0800 on 8 December in the Philippines. Every force at sea is estimated; Louisville's is the weakest. Atlanta and San Diego had not commissioned. Augusta, Tuscaloosa, Quincy, Wichita, Omaha, Cincinnati, Memphis, Brooklyn, Philadelphia and Savannah were in the Atlantic and did not reach the chart by 8 June 1942, so they have no files. Destroyers: From the orders of battle as remembered, not from each ship's record for the day; those in port are at their flotilla's base or last known port (`doc/data/sources.md`)."
 }

@@ -22,33 +22,38 @@ they steered on the day (`track`), firing as they can, and be set as caught unre
 ### Savo Island, 9 August 1942
 
 Mikawa's seven cruisers on their recorded track round Savo; the Allied southern (Canberra, Chicago) and northern
-(Vincennes, Quincy, Astoria) groups caught unready. No destroyers on either side until step 3b has them. Sixty
-seeds of two hours:
+(Vincennes, Quincy, Astoria) groups caught unready, with the destroyers that were there and are in the data:
+Yunagi; Patterson and Bagley; Helm (Wilson reached the Pacific after 8 June 1942 and is not in yet; the pickets
+Blue and Ralph Talbot took no part). The Japanese hold their gunfire for five minutes, as they did until their
+torpedoes had run, and an Allied ship fires only once she herself has been hit. Sixty seeds of two hours:
 
 | | Recorded | The bench, a seed |
 | --- | --- | --- |
-| Japanese shells fired | about 1,850 | 1,700 |
-| Japanese torpedoes fired | 61 | 87 |
-| Shell hits on Allied ships | about 200 | 187 |
-| Torpedo hits on Allied ships | about 5 | 6.0 |
-| Allied cruisers sunk | 4 of 5 | 2.0 |
-| Hits on Japanese ships | about 10 | 38 |
-| Japanese ships sunk | 0 | 0.18 |
+| Japanese shells fired | about 1,850 | 1,950 |
+| Japanese torpedoes fired | 61 | 99 |
+| Shell hits on Allied ships | about 200 | 215 |
+| Torpedo hits on Allied ships | about 5 | 6.7 |
+| Allied ships sunk | 4 cruisers of 5 | 2.8, one of them a destroyer |
+| Hits on Japanese ships | about 10 | 66 |
+| Japanese ships sunk | 0 | 0.27 |
 
 Where it departs from the night:
 
-- Chicago is sunk in nine seeds of ten; she was torpedoed in the bow and survived.
-- The northern group is wrecked but mostly still afloat at two hours (Astoria sunk in one seed of eight; Vincennes
-  and Quincy went down within the hour, Astoria the next day). Ships take too long to founder from gunfire.
-- Allied return fire is about four times too effective.
+- Chicago is sunk in seven seeds of ten; she was torpedoed in the bow and survived.
+- Bagley is sunk in nearly every seed; she was not hit. She is the nearest ship to the Japanese column as it
+  comes in, the first seen and so the first fired on.
+- The northern group is wrecked but mostly still afloat at two hours (Quincy sunk in one seed of fifteen;
+  Vincennes and Quincy went down within the hour, Astoria the next day). Ships take too long to founder from
+  gunfire.
+- Allied return fire is about six times too effective.
 - Left to itself the battle AI fights a circling broadside action, not Mikawa's run through, which is why the bench
   steers the recorded tracks.
 
-Still to be set up: Java Sea, Cape Esperance, the two November nights, Tassafaronga and Surigao Strait, which
-need the destroyers.
+Still to be set up: Java Sea, which the data now has the ships for, and Cape Esperance, the two November nights,
+Tassafaronga and Surigao Strait, which need ships that reached the theatre after 8 June 1942.
 
 ## Headless wars as run
 
 `node scripts/headless.ts [days] [scenario]` (`--engaged` prints the forces in action after any day spent mostly
 fighting, to find a fight that never ends). With no theatre AI yet the forces only shuttle between bases, meeting
-by chance: 120 days from 8 December 1941 run in about 13 seconds, with some 11 hours in action.
+by chance: 120 days from 8 December 1941 run in about 10 seconds.

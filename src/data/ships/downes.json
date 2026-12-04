@@ -1,0 +1,13 @@
+{
+  "name": "Downes",
+  "class": "mahan",
+  "navy": "unitedStates",
+  "commissioned": "1937-01-15",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Downes (DD-375)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

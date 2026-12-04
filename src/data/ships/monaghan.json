@@ -1,0 +1,14 @@
+{
+  "name": "Monaghan",
+  "class": "farragut",
+  "navy": "unitedStates",
+  "commissioned": "1935-04-19",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-12-18",
+    "how": "Foundered in Typhoon Cobra"
+  },
+  "sources": [
+    "Wikipedia, \"USS Monaghan (DD-354)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

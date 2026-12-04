@@ -1,0 +1,13 @@
+{
+  "name": "Uranami",
+  "class": "fubuki",
+  "navy": "japan",
+  "commissioned": "1929-06-30",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-10-26"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Uranami (1928)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

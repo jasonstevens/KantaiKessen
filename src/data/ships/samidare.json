@@ -1,0 +1,14 @@
+{
+  "name": "Samidare",
+  "class": "shiratsuyu",
+  "navy": "japan",
+  "commissioned": "1937-01-19",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-08-26",
+    "how": "Torpedoed and sunk by USS Batfish"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Samidare (1935)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Stewart",
+  "class": "clemson",
+  "navy": "unitedStates",
+  "commissioned": "1920-09-15",
+  "fate": {
+    "kind": "scuttled",
+    "date": "1942-03-02",
+    "how": "Scuttled at Surabaya, Java; later raised and commissioned into Imperial Japanese Navy"
+  },
+  "sources": [
+    "Wikipedia, \"USS Stewart (DD-224)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

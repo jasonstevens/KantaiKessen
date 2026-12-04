@@ -1,0 +1,14 @@
+{
+  "name": "Banckert",
+  "class": "admiralen",
+  "navy": "netherlands",
+  "commissioned": "1930-11-14",
+  "fate": {
+    "kind": "scuttled",
+    "date": "1942-03-02",
+    "how": "Scuttled at Surabaya; later raised and repaired by Imperial Japanese Navy"
+  },
+  "sources": [
+    "Wikipedia, \"HNLMS Banckert (1929)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

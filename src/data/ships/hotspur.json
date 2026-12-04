@@ -1,0 +1,13 @@
+{
+  "name": "Hotspur",
+  "class": "h-class",
+  "navy": "britain",
+  "commissioned": "1936-12-29",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold to the Dominican Republic"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Hotspur (H01)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

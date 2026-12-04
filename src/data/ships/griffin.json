@@ -1,0 +1,13 @@
+{
+  "name": "Griffin",
+  "class": "g-class",
+  "navy": "britain",
+  "commissioned": "1936-06-06",
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to Canada"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Griffin (H31)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Mugford",
+  "class": "bagley",
+  "navy": "unitedStates",
+  "commissioned": "1937-08-16",
+  "fate": {
+    "kind": "expended",
+    "date": "1948-03-22",
+    "how": "Scuttled off Kwajalein after Operation Crossroads"
+  },
+  "sources": [
+    "Wikipedia, \"USS Mugford (DD-389)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

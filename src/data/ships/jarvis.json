@@ -1,0 +1,14 @@
+{
+  "name": "Jarvis",
+  "class": "bagley",
+  "navy": "unitedStates",
+  "commissioned": "1937-10-27",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-08-09",
+    "how": "Sunk by Japanese aircraft off Guadalcanal"
+  },
+  "sources": [
+    "Wikipedia, \"USS Jarvis (DD-393)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

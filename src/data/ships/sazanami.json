@@ -1,0 +1,13 @@
+{
+  "name": "Sazanami",
+  "class": "fubuki",
+  "navy": "japan",
+  "commissioned": "1932-05-19",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-01-14"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Sazanami (1931)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

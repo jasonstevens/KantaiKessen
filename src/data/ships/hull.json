@@ -1,0 +1,14 @@
+{
+  "name": "Hull",
+  "class": "farragut",
+  "navy": "unitedStates",
+  "commissioned": "1935-01-11",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-12-18",
+    "how": "Foundered in Typhoon Cobra"
+  },
+  "sources": [
+    "Wikipedia, \"USS Hull (DD-350)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

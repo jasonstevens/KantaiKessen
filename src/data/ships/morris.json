@@ -1,0 +1,13 @@
+{
+  "name": "Morris",
+  "class": "sims",
+  "navy": "unitedStates",
+  "commissioned": "1940-03-05",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold, scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"USS Morris (DD-417)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

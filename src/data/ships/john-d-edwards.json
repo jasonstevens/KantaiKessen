@@ -1,0 +1,13 @@
+{
+  "name": "John D. Edwards",
+  "class": "clemson",
+  "navy": "unitedStates",
+  "commissioned": "1920-04-06",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS John D. Edwards (DD-216)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

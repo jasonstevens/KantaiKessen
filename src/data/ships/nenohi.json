@@ -1,0 +1,14 @@
+{
+  "name": "Nenohi",
+  "class": "hatsuharu",
+  "navy": "japan",
+  "commissioned": "1933-09-30",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-07-04",
+    "how": "Torpedoed and sunk"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Nenohi (1932)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

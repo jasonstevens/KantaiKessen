@@ -1,0 +1,14 @@
+{
+  "name": "Nagatsuki",
+  "class": "mutsuki",
+  "navy": "japan",
+  "commissioned": "1927-04-30",
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-07-06",
+    "how": "Beached and destroyed"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Nagatsuki (1926)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

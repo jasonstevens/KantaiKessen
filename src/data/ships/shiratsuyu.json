@@ -1,0 +1,14 @@
+{
+  "name": "Shiratsuyu",
+  "class": "shiratsuyu",
+  "navy": "japan",
+  "commissioned": "1936-09-07",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-06-15",
+    "how": "Sunk in collisi"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Shiratsuyu (1935)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

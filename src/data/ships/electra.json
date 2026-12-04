@@ -1,0 +1,14 @@
+{
+  "name": "Electra",
+  "class": "e-class",
+  "navy": "britain",
+  "commissioned": "1934-09-13",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-02-27",
+    "how": "Sunk, Battle of the Java Sea"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Electra (H27)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

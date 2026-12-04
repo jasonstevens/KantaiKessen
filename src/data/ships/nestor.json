@@ -1,0 +1,14 @@
+{
+  "name": "Nestor",
+  "class": "n-class",
+  "navy": "australia",
+  "commissioned": "1941-02-03",
+  "fate": {
+    "kind": "scuttled",
+    "date": "1942-06-16",
+    "how": "Scuttled following damage from bombing"
+  },
+  "sources": [
+    "Wikipedia, \"HMAS Nestor (G02)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

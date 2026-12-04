@@ -1,0 +1,14 @@
+{
+  "name": "Asashio",
+  "class": "asashio",
+  "navy": "japan",
+  "commissioned": "1937-08-31",
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-03-03",
+    "how": "Sunk by air attack in Battle of the Bismarck Sea"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Asashio (1936)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

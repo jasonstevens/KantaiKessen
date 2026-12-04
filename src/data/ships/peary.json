@@ -1,0 +1,13 @@
+{
+  "name": "Peary",
+  "class": "clemson",
+  "navy": "unitedStates",
+  "commissioned": "1920-10-22",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-02-19"
+  },
+  "sources": [
+    "Wikipedia, \"USS Peary\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

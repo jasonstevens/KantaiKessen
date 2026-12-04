@@ -1,0 +1,13 @@
+{
+  "name": "Asakaze",
+  "class": "kamikaze",
+  "navy": "japan",
+  "commissioned": "1923-06-16",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-08-23"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Asakaze (1922)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

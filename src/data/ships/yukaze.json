@@ -1,0 +1,13 @@
+{
+  "name": "Yukaze",
+  "class": "minekaze",
+  "navy": "japan",
+  "commissioned": "1921-08-24",
+  "fate": {
+    "kind": "survived",
+    "how": "Royal Navy 1947-later scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Yūkaze\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

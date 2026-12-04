@@ -1,0 +1,14 @@
+{
+  "name": "Shirayuki",
+  "class": "fubuki",
+  "navy": "japan",
+  "commissioned": "1928-12-18",
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-03-03",
+    "how": "Sunk in air attack by American and Australian aircraft bombs"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Shirayuki (1928)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

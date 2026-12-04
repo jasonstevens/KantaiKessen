@@ -1,0 +1,13 @@
+{
+  "name": "Crosby",
+  "class": "wickes",
+  "navy": "unitedStates",
+  "commissioned": "1919-01-24",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrapping"
+  },
+  "sources": [
+    "Wikipedia, \"USS Crosby (DD-164)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

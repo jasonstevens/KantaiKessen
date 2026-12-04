@@ -1,0 +1,13 @@
+{
+  "name": "Isokaze",
+  "class": "kagero",
+  "navy": "japan",
+  "commissioned": "1940-11-30",
+  "fate": {
+    "kind": "scuttled",
+    "date": "1945-04-07"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Isokaze (1939)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

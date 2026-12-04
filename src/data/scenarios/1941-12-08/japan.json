@@ -20,10 +20,19 @@
         "kirishima",
         "tone",
         "chikuma",
-        "abukuma"
+        "abukuma",
+        "urakaze",
+        "isokaze",
+        "tanikaze",
+        "hamakaze",
+        "kagero",
+        "shiranui",
+        "arare",
+        "kasumi",
+        "akigumo"
       ],
       "fix": "estimated",
-      "notes": "Nagumo's six carriers with the 1st section of Battleship Division 3 (and, from other files, Cruiser Division 8, Abukuma and the destroyers). 00:00 GMT is 13:30 on 7 December in Hawaii. The first wave was flown off from 06:00 with the force 230 miles due north of Pearl Harbor (Japanese Monograph No. 97); the standard accounts have it close Oahu during the strike, to about 190 miles, and turn away to the north-west once the last aircraft were aboard, soon after 13:00. That closing and hour were not checked against a text for this file, and no fix for the instant is in the sources used: the position is 190 nautical miles due north of Oahu's northern point, on the 158th meridian. Speed is the high speed of the withdrawal's first hours, an estimate. The main body reached Hashirajima on 23 December; Soryu and Hiryu were detached on 16 December for Wake. Cruiser Division 8 (Tone, Chikuma) and Abukuma, flagship of Destroyer Squadron 1, screening Nagumo's carriers (in the battleship and carrier file, whose position and speed for this force are used here so the two agree). Their tabular records give no position after the launch 230 miles north of Oahu; the position is that file's estimate, 190 nautical miles north of Oahu as the force turned away after recovering its aircraft. Tone and Chikuma were detached with Soryu and Hiryu on 16 December for Wake."
+      "notes": "Nagumo's six carriers with the 1st section of Battleship Division 3 (and, from other files, Cruiser Division 8, Abukuma and the destroyers). 00:00 GMT is 13:30 on 7 December in Hawaii. The first wave was flown off from 06:00 with the force 230 miles due north of Pearl Harbor (Japanese Monograph No. 97); the standard accounts have it close Oahu during the strike, to about 190 miles, and turn away to the north-west once the last aircraft were aboard, soon after 13:00. That closing and hour were not checked against a text for this file, and no fix for the instant is in the sources used: the position is 190 nautical miles due north of Oahu's northern point, on the 158th meridian. Speed is the high speed of the withdrawal's first hours, an estimate. The main body reached Hashirajima on 23 December; Soryu and Hiryu were detached on 16 December for Wake. Cruiser Division 8 (Tone, Chikuma) and Abukuma, flagship of Destroyer Squadron 1, screening Nagumo's carriers (in the battleship and carrier file, whose position and speed for this force are used here so the two agree). Their tabular records give no position after the launch 230 miles north of Oahu; the position is that file's estimate, 190 nautical miles north of Oahu as the force turned away after recovering its aircraft. Tone and Chikuma were detached with Soryu and Hiryu on 16 December for Wake. Its destroyers are from the order of battle as remembered."
     },
     {
       "name": "Main Body, Combined Fleet",
@@ -45,10 +54,20 @@
         "ise",
         "hyuga",
         "hosho",
-        "zuiho"
+        "zuiho",
+        "hatsuharu",
+        "nenohi",
+        "hatsushimo",
+        "wakaba",
+        "ariake",
+        "yugure",
+        "shiratsuyu",
+        "shigure",
+        "mikazuki",
+        "yukaze"
       ],
       "fix": "recorded",
-      "notes": "Yamamoto's battle line (Battleship Divisions 1 and 2) with Carrier Division 3, which left Hashirajima about midnight on 7 December, Tokyo time, to stand by for the returning carriers. The carriers' tabular records have the Main Body passing out through the Bungo Strait into the Pacific at 08:30 on 8 December, Tokyo time, half an hour before the scenario's instant (09:00 in Tokyo); the position is the strait's seaward end. Bound for the waters of the Bonin Islands, given as a position off Chichi Jima; it turned back and was at Hashirajima again on 13 December. Speed is not on record and is an estimate. Hosho and Zuiho steamed apart astern with two destroyers."
+      "notes": "Yamamoto's battle line (Battleship Divisions 1 and 2) with Carrier Division 3, which left Hashirajima about midnight on 7 December, Tokyo time, to stand by for the returning carriers. The carriers' tabular records have the Main Body passing out through the Bungo Strait into the Pacific at 08:30 on 8 December, Tokyo time, half an hour before the scenario's instant (09:00 in Tokyo); the position is the strait's seaward end. Bound for the waters of the Bonin Islands, given as a position off Chichi Jima; it turned back and was at Hashirajima again on 13 December. Speed is not on record and is an estimate. Hosho and Zuiho steamed apart astern with two destroyers. Its destroyers are from the order of battle as remembered."
     },
     {
       "name": "Southern Force Main Body (Second Fleet)",
@@ -62,10 +81,20 @@
         "kongo",
         "haruna",
         "atago",
-        "takao"
+        "takao",
+        "arashi",
+        "hagikaze",
+        "nowaki",
+        "maikaze",
+        "hibiki",
+        "akatsuki",
+        "asashio",
+        "oshio",
+        "michishio",
+        "arashio"
       ],
       "fix": "estimated",
-      "notes": "Kondo's distant cover for the Malaya and Philippines landings: the 2nd section of Battleship Division 3 (with, from other files, Atago, Takao and destroyers; Maya was detached that day). It left Mako on 4 December and the tabular records next place it south-east of Indochina near Poulo Condore on 9 December, about 1,150 nautical miles on; no fix for 8 December is in the sources used. The position is on that track off the Indochina coast east of Cam Ranh Bay, about 320 miles (a day's steaming at 12 to 14 knots) short of Poulo Condore. Speed is an estimate. It put into Cam Ranh Bay on 11 December. Kondo's flagship Atago and Takao of Cruiser Division 4 with Kongo and Haruna (in the battleship and carrier file, whose position and speed for this force are used here). The Main Body left Mako on 4 December for the South China Sea and the cruisers' tabular records next place it south-east of Indochina near Poulo Condore on 9 December; no fix for 8 December is in the sources used. It reached Cam Ranh Bay on 11 December. Maya stayed at Mako."
+      "notes": "Kondo's distant cover for the Malaya and Philippines landings: the 2nd section of Battleship Division 3 (with, from other files, Atago, Takao and destroyers; Maya was detached that day). It left Mako on 4 December and the tabular records next place it south-east of Indochina near Poulo Condore on 9 December, about 1,150 nautical miles on; no fix for 8 December is in the sources used. The position is on that track off the Indochina coast east of Cam Ranh Bay, about 320 miles (a day's steaming at 12 to 14 knots) short of Poulo Condore. Speed is an estimate. It put into Cam Ranh Bay on 11 December. Kondo's flagship Atago and Takao of Cruiser Division 4 with Kongo and Haruna (in the battleship and carrier file, whose position and speed for this force are used here). The Main Body left Mako on 4 December for the South China Sea and the cruisers' tabular records next place it south-east of Indochina near Poulo Condore on 9 December; no fix for 8 December is in the sources used. It reached Cam Ranh Bay on 11 December. Maya stayed at Mako. Its destroyers are from the order of battle as remembered."
     },
     {
       "name": "Southern Philippines Support Force, Air Attack Unit",
@@ -81,10 +110,19 @@
         "myoko",
         "nachi",
         "haguro",
-        "jintsu"
+        "jintsu",
+        "shiokaze",
+        "kuroshio",
+        "oyashio",
+        "hayashio",
+        "natsushio",
+        "yukikaze",
+        "tokitsukaze",
+        "amatsukaze",
+        "hatsukaze"
       ],
       "fix": "estimated",
-      "notes": "Ryujo with the destroyer Shiokaze, covered by Cruiser Division 5 and Destroyer Squadron 2 (other files), which left Palau on 6 December. She flew off her strike on Davao at 04:00 on 8 December, Tokyo time, and a second small strike later in the day; at 09:00 in Tokyo, two hours after the first struck, she was about to recover it. Her tabular record gives no position; one account of the raid (weaponsandwarfare.com) puts her about 100 miles east of Davao, and the position is that, east of Mindanao's coast. Her movement in the five hours after launching is not on record. Speed is an estimate. She covered the Legaspi landing on 12 December and was back at Palau on the 14th. Takagi's Cruiser Division 5 (Myoko, Nachi, Haguro) and Jintsu, flagship of Destroyer Squadron 2, which left Palau on 6 December as the covering force for the Davao strike and the Legaspi landing, with Ryujo (in the battleship and carrier file, whose position and speed are used here: about 100 miles east of Davao). The cruisers' tabular records give no position for 8 December, and how close they kept to the carrier is not on record. Jintsu was detached on 10 December to cover minelaying in Surigao Strait; the force covered the Legaspi landing on 11-12 December and Jintsu was back at Palau on the 14th."
+      "notes": "Ryujo with the destroyer Shiokaze, covered by Cruiser Division 5 and Destroyer Squadron 2 (other files), which left Palau on 6 December. She flew off her strike on Davao at 04:00 on 8 December, Tokyo time, and a second small strike later in the day; at 09:00 in Tokyo, two hours after the first struck, she was about to recover it. Her tabular record gives no position; one account of the raid (weaponsandwarfare.com) puts her about 100 miles east of Davao, and the position is that, east of Mindanao's coast. Her movement in the five hours after launching is not on record. Speed is an estimate. She covered the Legaspi landing on 12 December and was back at Palau on the 14th. Takagi's Cruiser Division 5 (Myoko, Nachi, Haguro) and Jintsu, flagship of Destroyer Squadron 2, which left Palau on 6 December as the covering force for the Davao strike and the Legaspi landing, with Ryujo (in the battleship and carrier file, whose position and speed are used here: about 100 miles east of Davao). The cruisers' tabular records give no position for 8 December, and how close they kept to the carrier is not on record. Jintsu was detached on 10 December to cover minelaying in Surigao Strait; the force covered the Legaspi landing on 11-12 December and Jintsu was back at Palau on the 14th. Its destroyers are from the order of battle as remembered."
     },
     {
       "name": "Guam Invasion Force, Support Group (Cruiser Division 6)",
@@ -99,10 +137,14 @@
         "aoba",
         "kinugasa",
         "furutaka",
-        "kako"
+        "kako",
+        "kikuzuki",
+        "uzuki",
+        "yuzuki",
+        "oboro"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. Goto's Cruiser Division 6 left Haha Jima in the Bonins on 4 December in support of the Guam invasion; the landing was early on 10 December and the division reached Truk that day. Its tabular records give no position between. The position is worked along the direct track from Haha Jima (26.6N, 142.2E) to Guam (13.5N, 144.7E), about 800 nautical miles, at the proportion of the time run by the instant (four days of the five and three-quarters to the landing), which puts it west of the northern Marianas. Speed is the average that implies, rounded up for a convoy's pace; whether the cruisers kept with the transports is not on record."
+      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. Goto's Cruiser Division 6 left Haha Jima in the Bonins on 4 December in support of the Guam invasion; the landing was early on 10 December and the division reached Truk that day. Its tabular records give no position between. The position is worked along the direct track from Haha Jima (26.6N, 142.2E) to Guam (13.5N, 144.7E), about 800 nautical miles, at the proportion of the time run by the instant (four days of the five and three-quarters to the landing), which puts it west of the northern Marianas. Speed is the average that implies, rounded up for a convoy's pace; whether the cruisers kept with the transports is not on record. Its destroyers are from the order of battle as remembered."
     },
     {
       "name": "Malaya Force Main Body (Southern Expeditionary Fleet)",
@@ -118,10 +160,13 @@
         "suzuya",
         "mikuma",
         "mogami",
-        "yura"
+        "yura",
+        "fubuki",
+        "shirayuki",
+        "hatsuyuki"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. Ozawa's flagship Chokai, Kurita's Cruiser Division 7 (Kumano, Suzuya, Mikuma, Mogami) and Yura, flagship of Submarine Squadron 5, which left Samah on 4-5 December as close support for the Malaya landings. The tabular records place Cruiser Division 7 \"off Cap Camau\" during the landings of 8 December and Yura \"south of Cape Camau\", without a fix: the position is about 45 nautical miles south of the cape (8.6N, 104.7E). Speed is an estimate. Yura is placed with the cruisers she sailed with; her own station may have been apart from theirs. On 9-10 December they hunted Force Z."
+      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. Ozawa's flagship Chokai, Kurita's Cruiser Division 7 (Kumano, Suzuya, Mikuma, Mogami) and Yura, flagship of Submarine Squadron 5, which left Samah on 4-5 December as close support for the Malaya landings. The tabular records place Cruiser Division 7 \"off Cap Camau\" during the landings of 8 December and Yura \"south of Cape Camau\", without a fix: the position is about 45 nautical miles south of the cape (8.6N, 104.7E). Speed is an estimate. Yura is placed with the cruisers she sailed with; her own station may have been apart from theirs. On 9-10 December they hunted Force Z. Its destroyers are from the order of battle as remembered."
     },
     {
       "name": "Submarine Squadron 4 flagship (Kinu)",
@@ -146,10 +191,14 @@
       },
       "speedKnots": 0,
       "ships": [
-        "sendai"
+        "sendai",
+        "ayanami",
+        "isonami",
+        "shikinami",
+        "uranami"
       ],
       "fix": "recorded",
-      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. Sendai, flagship of Destroyer Squadron 3, with Destroyer Division 19 and three transports. Her tabular record has her open the bombardment of Kota Bharu at 23:45 on 7 December and the landing begin at 00:45 on the 8th, local time; RAAF Hudsons attacked the anchored transports from 02:10 and Awajisan Maru was left burning. The position is the anchorage off the Kota Bharu beaches (6.2N, 102.3E), where the record places her that morning; at the instant the surviving transports were withdrawing northward, the hour of which is not in the record. She reached Cam Ranh Bay on 11 December."
+      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. Sendai, flagship of Destroyer Squadron 3, with Destroyer Division 19 and three transports. Her tabular record has her open the bombardment of Kota Bharu at 23:45 on 7 December and the landing begin at 00:45 on the 8th, local time; RAAF Hudsons attacked the anchored transports from 02:10 and Awajisan Maru was left burning. The position is the anchorage off the Kota Bharu beaches (6.2N, 102.3E), where the record places her that morning; at the instant the surviving transports were withdrawing northward, the hour of which is not in the record. She reached Cam Ranh Bay on 11 December. Its destroyers are from the order of battle as remembered."
     },
     {
       "name": "Malaya Invasion Force, Kra Isthmus landings",
@@ -160,10 +209,17 @@
       },
       "speedKnots": 0,
       "ships": [
-        "kashii"
+        "kashii",
+        "murakumo",
+        "shinonome",
+        "shirakumo",
+        "amagiri",
+        "asagiri",
+        "yugiri",
+        "sagiri"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. Kashii left Cap St Jacques on 5 December escorting seven transports with the 143rd Infantry Regiment, which landed at four points on the Kra Isthmus (Prachuap, Chumphon, Ban Don and Nakhon) from 10:00 Tokyo time on 8 December, an hour after the instant. Which landing Kashii herself lay off is not in her tabular record: she is placed off Chumphon, in the middle of the four. She was at Cam Ranh Bay by 13 December."
+      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. Kashii left Cap St Jacques on 5 December escorting seven transports with the 143rd Infantry Regiment, which landed at four points on the Kra Isthmus (Prachuap, Chumphon, Ban Don and Nakhon) from 10:00 Tokyo time on 8 December, an hour after the instant. Which landing Kashii herself lay off is not in her tabular record: she is placed off Chumphon, in the middle of the four. She was at Cam Ranh Bay by 13 December. Its destroyers are from the order of battle as remembered."
     },
     {
       "name": "First Surprise Attack Force (Aparri)",
@@ -178,10 +234,19 @@
         "lon": 121.6
       },
       "ships": [
-        "natori"
+        "natori",
+        "asakaze",
+        "harukaze",
+        "matsukaze",
+        "hatakaze",
+        "fumizuki",
+        "minazuki",
+        "nagatsuki",
+        "satsuki",
+        "yamagumo"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. Natori, flagship of Destroyer Squadron 5, left Mako on 7 December with Destroyer Divisions 5 and 22 and six transports of the 48th Division for the landing in northern Luzon at dawn on 10 December. Her tabular record gives no hour of sailing or position, and names Vigan as her group's objective; the standard accounts (Morison, vol. III) give the First Surprise Attack Force, hers, to Aparri and the Second, Naka's, to Vigan, and that is followed. The position is about 120 nautical miles out from Mako (23.55N, 119.55E) towards the Bashi Channel, taking the convoy to have sailed on the evening of the 7th and made 8 knots: both are assumptions. She was back at Mako on 11 December."
+      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. Natori, flagship of Destroyer Squadron 5, left Mako on 7 December with Destroyer Divisions 5 and 22 and six transports of the 48th Division for the landing in northern Luzon at dawn on 10 December. Her tabular record gives no hour of sailing or position, and names Vigan as her group's objective; the standard accounts (Morison, vol. III) give the First Surprise Attack Force, hers, to Aparri and the Second, Naka's, to Vigan, and that is followed. The position is about 120 nautical miles out from Mako (23.55N, 119.55E) towards the Bashi Channel, taking the convoy to have sailed on the evening of the 7th and made 8 knots: both are assumptions. She was back at Mako on 11 December. Its destroyers are from the order of battle as remembered."
     },
     {
       "name": "Second Surprise Attack Force (Vigan)",
@@ -196,10 +261,17 @@
         "lon": 120.3
       },
       "ships": [
-        "naka"
+        "naka",
+        "murasame",
+        "yudachi",
+        "harusame",
+        "samidare",
+        "asagumo",
+        "minegumo",
+        "natsugumo"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. Naka, flagship of Destroyer Squadron 4, left Mako on 7 December escorting six transports with the Kanno Detachment, which landed at Pandan near Vigan on 10 December. Her tabular record gives no hour of sailing or position. The position is about 120 nautical miles south of Mako on the track to Vigan, taking the convoy to have sailed on the evening of the 7th and made 8 knots: both are assumptions. She left Vigan on 12 December and reached Mako on the 14th."
+      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. Naka, flagship of Destroyer Squadron 4, left Mako on 7 December escorting six transports with the Kanno Detachment, which landed at Pandan near Vigan on 10 December. Her tabular record gives no hour of sailing or position. The position is about 120 nautical miles south of Mako on the track to Vigan, taking the convoy to have sailed on the evening of the 7th and made 8 knots: both are assumptions. She left Vigan on 12 December and reached Mako on the 14th. Its destroyers are from the order of battle as remembered."
     },
     {
       "name": "Northern Force patrol (Cruiser Division 21)",
@@ -225,10 +297,31 @@
       },
       "speedKnots": 10,
       "ships": [
-        "isuzu"
+        "isuzu",
+        "ikazuchi",
+        "inazuma"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. Isuzu, of the 15th Escort Squadron, left Amoy on 4 December for the invasion of Hong Kong, which opened on 8 December; her floatplane bombed a gunboat off Brothers Point on the 9th. Her tabular record gives no position: she is placed in the open sea about 20 nautical miles south of Hong Kong island, with the blockading squadron. Speed is an estimate."
+      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. Isuzu, of the 15th Escort Squadron, left Amoy on 4 December for the invasion of Hong Kong, which opened on 8 December; her floatplane bombed a gunboat off Brothers Point on the 9th. Her tabular record gives no position: she is placed in the open sea about 20 nautical miles south of Hong Kong island, with the blockading squadron. Speed is an estimate. Its destroyers are from the order of battle as remembered."
+    },
+    {
+      "name": "Midway Neutralisation Unit (Destroyer Division 7)",
+      "side": "japan",
+      "position": {
+        "lat": 28,
+        "lon": 179.4
+      },
+      "speedKnots": 20,
+      "boundFor": {
+        "lat": 28.2,
+        "lon": -177.4
+      },
+      "ships": [
+        "ushio",
+        "sazanami"
+      ],
+      "fix": "estimated",
+      "notes": "Ushio and Sazanami shelled Midway on the night of 7 December local time, about 08:30 GMT on the 8th; they are placed eight and a half hours short of it at 20 knots, on an approach from the west."
     }
   ],
   "ports": [
@@ -245,7 +338,15 @@
         "tenryu",
         "tatsuta",
         "yubari",
-        "katori"
+        "katori",
+        "oite",
+        "hayate",
+        "asanagi",
+        "yunagi",
+        "kisaragi",
+        "mochizuki",
+        "mutsuki",
+        "yayoi"
       ],
       "notes": "Yubari (Destroyer Squadron 6) and Cruiser Division 18 (Tenryu, Tatsuta) lay at Roi, at the north end of Kwajalein Atoll, and sailed on 8 December for the first attack on Wake of 11 December; the hour is not on record. Katori, flagship of the Sixth Fleet (submarines), had been at Kwajalein since 5 December."
     },
@@ -262,14 +363,22 @@
       "base": "palau",
       "ships": [
         "taiyo",
-        "nagara"
+        "nagara",
+        "umikaze",
+        "kawakaze",
+        "yamakaze",
+        "suzukaze"
       ],
       "notes": "As Kasuga Maru. Arrived on 6 December with Type 96 fighters for the 11th Air Fleet, and sailed on 8 December for the Inland Sea, reaching Tokuyama on the 12th. Nagara, flagship of the Fourth Surprise Attack Force, had been at Kossol Roads, Palau, since 1 December. Her tabular record has her sail on 8 December with seven transports for Legaspi (Jintsu's dates the convoy's sailing 6 December); the hour is not on record and she is placed at Palau. The landing was on 12 December."
     },
     {
       "base": "sasebo",
       "ships": [
-        "kitakami"
+        "kitakami",
+        "minekaze",
+        "asagao",
+        "fuyo",
+        "karukaya"
       ],
       "notes": "Kitakami, converted to a torpedo cruiser at Sasebo by 30 September 1941. Her tabular record has no entry for early December beyond her assignment to Cruiser Division 9, and next has her leave Sasebo for Kure on 27 December: she is placed at Sasebo, her last known port."
     },
@@ -283,13 +392,60 @@
     {
       "base": "yokosuka",
       "ships": [
-        "shoho"
+        "shoho",
+        "okikaze",
+        "sawakaze",
+        "yugumo"
       ],
       "notes": "Commissioned as a carrier at Yokosuka on 30 November 1941 and next recorded there on 22 December; her air group began training on 4 January 1942 and she first sailed on 4 February. She had no aircraft aboard and was still completing."
+    },
+    {
+      "base": "takao",
+      "ships": [
+        "akikaze",
+        "hakaze",
+        "tachikaze"
+      ],
+      "notes": "Destroyers, at their flotilla's base or last known port."
+    },
+    {
+      "base": "ominato",
+      "ships": [
+        "kamikaze",
+        "nokaze",
+        "namikaze",
+        "numakaze",
+        "usugumo"
+      ],
+      "notes": "Destroyers, at their flotilla's base or last known port."
+    },
+    {
+      "base": "kure",
+      "ships": [
+        "akebono",
+        "hokaze",
+        "wakatake",
+        "kuretake",
+        "sanae"
+      ],
+      "notes": "Destroyers, at their flotilla's base or last known port."
     }
   ],
   "laidUp": [],
-  "elsewhere": [],
+  "elsewhere": [
+    {
+      "ship": "kuri",
+      "where": "China Area Fleet, at Shanghai and on the Yangtze"
+    },
+    {
+      "ship": "tsuga",
+      "where": "China Area Fleet, at Shanghai and on the Yangtze"
+    },
+    {
+      "ship": "hasu",
+      "where": "China Area Fleet, at Shanghai and on the Yangtze"
+    }
+  ],
   "sources": [
     "combinedfleet.com, A. Tully and others, Tabular Records of Movement of the carriers Akagi, Kaga, Soryu, Hiryu, Shokaku, Zuikaku, Hosho, Ryujo, Zuiho, Shoho and Taiyo.",
     "combinedfleet.com, B. Hackett, S. Kingsepp and L. Ahlberg, Tabular Records of Movement of the battleships Kongo, Hiei, Kirishima, Haruna, Fuso, Yamashiro, Ise, Hyuga, Nagato, Mutsu and Yamato.",
@@ -298,7 +454,8 @@
     "combinedfleet.com, B. Hackett and S. Kingsepp, Tabular Records of Movement of the heavy cruisers Furutaka, Kako, Aoba, Kinugasa, Myoko, Nachi, Haguro, Ashigara, Takao, Atago, Maya, Chokai, Mogami, Mikuma, Suzuya, Kumano, Tone and Chikuma.",
     "combinedfleet.com, B. Hackett and S. Kingsepp, Tabular Records of Movement of the light cruisers Tenryu, Tatsuta, Kuma, Tama, Kitakami, Oi, Kiso, Nagara, Isuzu, Yura, Natori, Kinu, Abukuma, Sendai, Jintsu, Naka, Yubari, Katori, Kashima and Kashii.",
     "S. E. Morison, History of United States Naval Operations in World War II, vol. III, The Rising Sun in the Pacific (1948): the northern Luzon landing forces and their objectives.",
-    "The battleship and carrier fragment for this scenario, for the positions of the three forces the cruisers shared with capital ships."
+    "The battleship and carrier fragment for this scenario, for the positions of the three forces the cruisers shared with capital ships.",
+    "Destroyers: the orders of battle for 8 December 1941 and for the Midway and Aleutians operations as given in S. E. Morison, History of United States Naval Operations in World War II, vols 3 and 4, and in the Wikipedia order-of-battle articles, as remembered."
   ],
-  "notes": "Japan's battleships and carriers. Yamato had not commissioned (16 December 1941); Junyo and Unyo commissioned in May 1942. Three of the four forces are placed by estimate, each with its working: only the Main Body has a time and place on record that morning. Japan's 18 heavy and 20 light cruisers (the three Katori-class training cruisers among them) at 00:00 GMT on 8 December 1941. The tabular records give the day's events but almost no positions, so every force at sea but one is placed by estimate, each with its working; Sendai's is called recorded because the record puts her at the Kota Bharu beaches that morning. Ships whose records date their sailing 8 December without an hour (Ashigara, Maya, Kuma, Nagara, Tenryu, Tatsuta, Yubari) are placed in the port they sailed from. Kitakami is at her last known port."
+  "notes": "Japan's battleships and carriers. Yamato had not commissioned (16 December 1941); Junyo and Unyo commissioned in May 1942. Three of the four forces are placed by estimate, each with its working: only the Main Body has a time and place on record that morning. Japan's 18 heavy and 20 light cruisers (the three Katori-class training cruisers among them) at 00:00 GMT on 8 December 1941. The tabular records give the day's events but almost no positions, so every force at sea but one is placed by estimate, each with its working; Sendai's is called recorded because the record puts her at the Kota Bharu beaches that morning. Ships whose records date their sailing 8 December without an hour (Ashigara, Maya, Kuma, Nagara, Tenryu, Tatsuta, Yubari) are placed in the port they sailed from. Kitakami is at her last known port. Destroyers: From the orders of battle as remembered, not from each ship's record for the day; those in port are at their flotilla's base or last known port (`doc/data/sources.md`)."
 }

@@ -1,0 +1,13 @@
+{
+  "name": "Yukikaze",
+  "class": "kagero",
+  "navy": "japan",
+  "commissioned": "1940-01-20",
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to the Republic of China Navy"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Yukikaze (1939)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Kikuzuki",
+  "class": "mutsuki",
+  "navy": "japan",
+  "commissioned": "1926-11-20",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-05-05"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Kikuzuki (1926)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

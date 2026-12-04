@@ -1,0 +1,14 @@
+{
+  "name": "Murasame",
+  "class": "shiratsuyu",
+  "navy": "japan",
+  "commissioned": "1937-01-07",
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-03-05",
+    "how": "Sunk by American cruisers"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Murasame (1935)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

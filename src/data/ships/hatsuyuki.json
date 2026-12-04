@@ -1,0 +1,14 @@
+{
+  "name": "Hatsuyuki",
+  "class": "fubuki",
+  "navy": "japan",
+  "commissioned": "1929-03-30",
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-07-17",
+    "how": "Sunk in air raid"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Hatsuyuki (1928)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

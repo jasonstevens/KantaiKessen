@@ -1,0 +1,13 @@
+{
+  "name": "Bulmer",
+  "class": "clemson",
+  "navy": "unitedStates",
+  "commissioned": "1920-08-16",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Bulmer (DD-222)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

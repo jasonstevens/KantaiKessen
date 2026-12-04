@@ -1,0 +1,13 @@
+{
+  "name": "Yamakaze",
+  "class": "shiratsuyu",
+  "navy": "japan",
+  "commissioned": "1937-06-30",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-06-25"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Yamakaze (1936)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

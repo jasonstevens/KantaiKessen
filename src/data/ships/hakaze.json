@@ -1,0 +1,13 @@
+{
+  "name": "Hakaze",
+  "class": "minekaze",
+  "navy": "japan",
+  "commissioned": "1920-09-16",
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-01-23"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Hakaze\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Cassin",
+  "class": "mahan",
+  "navy": "unitedStates",
+  "commissioned": "1936-08-21",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Cassin (DD-372)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

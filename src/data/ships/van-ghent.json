@@ -1,0 +1,13 @@
+{
+  "name": "Van Ghent",
+  "class": "admiralen",
+  "navy": "netherlands",
+  "commissioned": "1928-05-31",
+  "fate": {
+    "kind": "scuttled",
+    "date": "1942-02-15"
+  },
+  "sources": [
+    "Wikipedia, \"HNLMS Van Ghent (1926)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

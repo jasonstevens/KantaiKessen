@@ -1,0 +1,13 @@
+{
+  "name": "McCall",
+  "class": "gridley",
+  "navy": "unitedStates",
+  "commissioned": "1938-06-22",
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"USS McCall (DD-400)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

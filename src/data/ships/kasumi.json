@@ -1,0 +1,13 @@
+{
+  "name": "Kasumi",
+  "class": "asashio",
+  "navy": "japan",
+  "commissioned": "1939-06-28",
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-04-07"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Kasumi (1937)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

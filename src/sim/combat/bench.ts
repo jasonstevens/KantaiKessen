@@ -24,6 +24,8 @@ export interface BenchForce {
   track?: Position[]
   /** Whether a force on a track fires its torpedoes when they bear, as one fighting on its own always does. */
   torpedoes?: boolean
+  /** It holds its gunfire for this many minutes, as a force did that meant its torpedoes to arrive first. */
+  gunsAfterMinutes?: number
   /** Not at action stations and not expecting an enemy, so it fires only some minutes after it is first hit. */
   surprised?: boolean
 }
@@ -66,7 +68,7 @@ export function benchState(world: World, seed: number, time: SimTime, forces: Be
       route: onwards(force),
     }
     // The order to fire torpedoes stands for ten minutes from when it is given, so it is given for an hour on.
-    if (force.track) taskForce.orders = { auto: false, ...(force.torpedoes && { launchOrdered: time + 3600 }) }
+    if (force.track) taskForce.orders = { auto: false, ...(force.torpedoes && { launchOrdered: time + 3600 }), ...(force.gunsAfterMinutes !== undefined && { holdFireUntil: time + force.gunsAfterMinutes * 60 }) }
     taskForce.readyAt = force.surprised ? time + 1e9 : time
     state.taskForces.push(taskForce)
     for (const id of force.ships) {

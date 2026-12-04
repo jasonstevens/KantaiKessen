@@ -1,0 +1,13 @@
+{
+  "name": "Henley",
+  "class": "bagley",
+  "navy": "unitedStates",
+  "commissioned": "1937-08-14",
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-10-03"
+  },
+  "sources": [
+    "Wikipedia, \"USS Henley (DD-391)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Asagiri",
+  "class": "fubuki",
+  "navy": "japan",
+  "commissioned": "1930-06-30",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-08-28"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Asagiri (1929)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

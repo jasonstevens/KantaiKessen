@@ -1,0 +1,13 @@
+{
+  "name": "Decoy",
+  "class": "d-class",
+  "navy": "britain",
+  "commissioned": "1933-04-04",
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to RCN"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Decoy (H75)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

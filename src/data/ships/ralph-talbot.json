@@ -1,0 +1,14 @@
+{
+  "name": "Ralph Talbot",
+  "class": "bagley",
+  "navy": "unitedStates",
+  "commissioned": "1937-10-14",
+  "fate": {
+    "kind": "expended",
+    "date": "1948-03-08",
+    "how": "Scuttled off Kwajalein after Operation Crossroads"
+  },
+  "sources": [
+    "Wikipedia, \"USS Ralph Talbot (DD-390)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

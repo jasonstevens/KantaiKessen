@@ -1,0 +1,13 @@
+{
+  "name": "Asagao",
+  "class": "wakatake",
+  "navy": "japan",
+  "commissioned": "1923-05-10",
+  "fate": {
+    "kind": "survived",
+    "how": "Mined in Shimonoseki Strait in August 1945; scrapped in 1948"
+  },
+  "sources": [
+    "Entered from memory of the standard references (Jentschura, Jung and Mickel, Warships of the Imperial Japanese Navy; DANFS; M. J. Whitley, Destroyers of World War Two), not held against them: UNSURE."
+  ]
+}

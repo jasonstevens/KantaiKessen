@@ -1,0 +1,14 @@
+{
+  "name": "Natsushio",
+  "class": "kagero",
+  "navy": "japan",
+  "commissioned": "1940-08-31",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-02-09",
+    "how": "Torpedoed and sunk"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Natsushio\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

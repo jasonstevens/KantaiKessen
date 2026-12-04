@@ -1,0 +1,13 @@
+{
+  "name": "Allen",
+  "class": "sampson",
+  "navy": "unitedStates",
+  "commissioned": "1917-01-24",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Allen (DD-66)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

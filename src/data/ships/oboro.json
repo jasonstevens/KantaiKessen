@@ -1,0 +1,14 @@
+{
+  "name": "Oboro",
+  "class": "fubuki",
+  "navy": "japan",
+  "commissioned": "1931-10-31",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-10-17",
+    "how": "Sunk in air attack"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Oboro (1930)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Yamagumo",
+  "class": "asashio",
+  "navy": "japan",
+  "commissioned": "1938-01-15",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-10-25"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Yamagumo (1937)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

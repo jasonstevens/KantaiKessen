@@ -1,0 +1,13 @@
+{
+  "name": "Van Nes",
+  "class": "admiralen",
+  "navy": "netherlands",
+  "commissioned": "1931-03-12",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-02-17"
+  },
+  "sources": [
+    "Wikipedia, \"HNLMS Van Nes (1930)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

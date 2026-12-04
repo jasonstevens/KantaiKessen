@@ -1,0 +1,13 @@
+{
+  "name": "Talbot",
+  "class": "wickes",
+  "navy": "unitedStates",
+  "commissioned": "1918-07-20",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrapping"
+  },
+  "sources": [
+    "Wikipedia, \"USS Talbot (DD-114)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Oshio",
+  "class": "asashio",
+  "navy": "japan",
+  "commissioned": "1937-10-31",
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-02-20",
+    "how": "Torpedoed and sunk"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Ōshio\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

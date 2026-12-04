@@ -1,0 +1,13 @@
+{
+  "name": "Witte de With",
+  "class": "admiralen",
+  "navy": "netherlands",
+  "commissioned": "1930-02-20",
+  "fate": {
+    "kind": "scuttled",
+    "date": "1942-03-02"
+  },
+  "sources": [
+    "Wikipedia, \"HNLMS Witte de With (1928)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

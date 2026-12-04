@@ -1,0 +1,12 @@
+{
+  "name": "Arunta",
+  "class": "tribal-class",
+  "navy": "australia",
+  "commissioned": "1942-03-30",
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"HMAS Arunta (I30)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

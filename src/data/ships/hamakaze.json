@@ -1,0 +1,13 @@
+{
+  "name": "Hamakaze",
+  "class": "kagero",
+  "navy": "japan",
+  "commissioned": "1941-06-30",
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-04-07"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Hamakaze (1940)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

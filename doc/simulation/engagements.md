@@ -23,7 +23,8 @@ Where opposing ships are near each other the war is fought ship by ship (`src/si
 - **Seeing.** A ship is seen, and so can be fired on, inside the range at which her type is classified, or three
   quarters of the range at which she is detected; lit by her own fires or gunfire within 10 miles at night; or by
   a gunnery radar within 15 miles.
-- **Action stations.** A force's guns are ready 180 seconds after it enters an engagement or is first hit.
+- **Action stations.** A force's guns are ready 180 seconds after it enters an engagement. In a force caught
+  unready (the benches only, so far) a ship fires only once she herself has been hit, 180 seconds after.
 - **Battle orders** (the `SetBattleOrders` command): a course and battle speed, a formation, a target contact,
   "Hold fire", and "Fight on its own", which hands the force to the battle AI (`doc/ai.md`). "Launch torpedoes"
   has each ship fire hers when they bear, for ten minutes.

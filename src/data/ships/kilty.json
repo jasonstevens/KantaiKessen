@@ -1,0 +1,12 @@
+{
+  "name": "Kilty",
+  "class": "wickes",
+  "navy": "unitedStates",
+  "commissioned": "1918-12-17",
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Kilty (DD-137)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

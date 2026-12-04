@@ -1,0 +1,13 @@
+{
+  "name": "Lawrence",
+  "class": "clemson",
+  "navy": "unitedStates",
+  "commissioned": "1921-04-18",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Lawrence (DD-250)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

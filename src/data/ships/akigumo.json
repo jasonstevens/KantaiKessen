@@ -1,0 +1,14 @@
+{
+  "name": "Akigumo",
+  "class": "kagero",
+  "navy": "japan",
+  "commissioned": "1941-09-27",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-04-11",
+    "how": "Torpedoed and sunk"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Akigumo (1941)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

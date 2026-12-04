@@ -1,0 +1,14 @@
+{
+  "name": "Thracian",
+  "class": "s-class",
+  "navy": "britain",
+  "commissioned": "1922-04-01",
+  "fate": {
+    "kind": "sunk",
+    "date": "1941-12-17",
+    "how": "Grounded at Ngan Chau, Hong Kong"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Thracian (1920)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

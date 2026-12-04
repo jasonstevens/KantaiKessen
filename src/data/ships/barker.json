@@ -1,0 +1,13 @@
+{
+  "name": "Barker",
+  "class": "clemson",
+  "navy": "unitedStates",
+  "commissioned": "1919-12-27",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold"
+  },
+  "sources": [
+    "Wikipedia, \"USS Barker (DD-213)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

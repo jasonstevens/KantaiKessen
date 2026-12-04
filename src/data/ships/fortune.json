@@ -1,0 +1,13 @@
+{
+  "name": "Fortune",
+  "class": "f-class",
+  "navy": "britain",
+  "commissioned": "1935-04-27",
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to the Royal Canadian Navy"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Fortune (H70)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

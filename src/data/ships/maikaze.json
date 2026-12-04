@@ -1,0 +1,14 @@
+{
+  "name": "Maikaze",
+  "class": "kagero",
+  "navy": "japan",
+  "commissioned": "1941-07-15",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-02-17",
+    "how": "Sunk in action by USS New Jersey, USS Minneapolis, and USS New Orleans"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Maikaze\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

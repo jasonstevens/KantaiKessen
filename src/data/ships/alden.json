@@ -1,0 +1,13 @@
+{
+  "name": "Alden",
+  "class": "clemson",
+  "navy": "unitedStates",
+  "commissioned": "1919-11-24",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrapping"
+  },
+  "sources": [
+    "Wikipedia, \"USS Alden (DD-211)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

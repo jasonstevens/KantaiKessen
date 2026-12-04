@@ -1,0 +1,13 @@
+{
+  "name": "Gilmer",
+  "class": "clemson",
+  "navy": "unitedStates",
+  "commissioned": "1920-04-30",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrapping"
+  },
+  "sources": [
+    "Wikipedia, \"USS Gilmer (DD-233)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

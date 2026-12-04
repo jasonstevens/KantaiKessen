@@ -19,10 +19,31 @@
         "sendai",
         "nagara",
         "tone",
-        "chikuma"
+        "chikuma",
+        "fubuki",
+        "shirayuki",
+        "hatsuyuki",
+        "murakumo",
+        "isonami",
+        "uranami",
+        "shikinami",
+        "ayanami",
+        "nowaki",
+        "arashi",
+        "hagikaze",
+        "maikaze",
+        "kazagumo",
+        "yugumo",
+        "makigumo",
+        "akigumo",
+        "urakaze",
+        "isokaze",
+        "tanikaze",
+        "hamakaze",
+        "yukaze"
       ],
       "fix": "estimated",
-      "notes": "Yamamoto's Main Body, which Nagumo's surviving ships (Haruna and Kirishima, with Nagara, Cruiser Division 8 and destroyers in other files) joined on 5-6 June after the four carriers were lost. 00:00 GMT is 09:00 on 8 June in Tokyo. The fleet gathered near the date line about 31 to 32 degrees north on 6 June (Zuiho's record has a fix of 31-50N, 179-50W that evening); at 12:50 on 7 June Yamamoto took the Main Body south in support of Kondo, who was covering the crippled Mogami; the operation was called off on the morning of the 8th and the fleet steered for home, reaching Hashirajima on 14 June. No fix for the instant is in the sources used: the position is worked back from the arrival, about 2,000 nautical miles from the Bungo Strait at 14 knots over six days, and placed north of Kondo's force. Speed is that average. Sendai (Destroyer Squadron 3), screening Yamamoto's Main Body since it left on 29 May, and the survivors of Nagumo's force that joined it after the carriers were lost: Nagara (Destroyer Squadron 10, carrying Nagumo's staff until they moved to Yamato on 9 June), Tone and Chikuma. The position and speed are those of the battleship and carrier file for this force, an estimate worked back from the arrival at Hashirajima on 14 June. Tone's and Chikuma's tabular records date their detachment to the Aleutians force, with Battleship Division 3 and Zuiho, 6 June; that file keeps those ships with the fleet until the order of 8 June, and the cruisers are kept with it too. They reached Ominato on 24 June; Sendai and Nagara reached Kure on 13-14 June."
+      "notes": "Yamamoto's Main Body, which Nagumo's surviving ships (Haruna and Kirishima, with Nagara, Cruiser Division 8 and destroyers in other files) joined on 5-6 June after the four carriers were lost. 00:00 GMT is 09:00 on 8 June in Tokyo. The fleet gathered near the date line about 31 to 32 degrees north on 6 June (Zuiho's record has a fix of 31-50N, 179-50W that evening); at 12:50 on 7 June Yamamoto took the Main Body south in support of Kondo, who was covering the crippled Mogami; the operation was called off on the morning of the 8th and the fleet steered for home, reaching Hashirajima on 14 June. No fix for the instant is in the sources used: the position is worked back from the arrival, about 2,000 nautical miles from the Bungo Strait at 14 knots over six days, and placed north of Kondo's force. Speed is that average. Sendai (Destroyer Squadron 3), screening Yamamoto's Main Body since it left on 29 May, and the survivors of Nagumo's force that joined it after the carriers were lost: Nagara (Destroyer Squadron 10, carrying Nagumo's staff until they moved to Yamato on 9 June), Tone and Chikuma. The position and speed are those of the battleship and carrier file for this force, an estimate worked back from the arrival at Hashirajima on 14 June. Tone's and Chikuma's tabular records date their detachment to the Aleutians force, with Battleship Division 3 and Zuiho, 6 June; that file keeps those ships with the fleet until the order of 8 June, and the cruisers are kept with it too. They reached Ominato on 24 June; Sendai and Nagara reached Kure on 13-14 June. Its destroyers are from the order of battle as remembered."
     },
     {
       "name": "Midway Invasion Force Main Body (Second Fleet)",
@@ -43,10 +64,20 @@
         "yura",
         "kumano",
         "suzuya",
-        "mogami"
+        "mogami",
+        "murasame",
+        "samidare",
+        "harusame",
+        "yudachi",
+        "asagumo",
+        "minegumo",
+        "natsugumo",
+        "mikazuki",
+        "asashio",
+        "arashio"
       ],
       "fix": "estimated",
-      "notes": "Kondo's force (with Cruiser Divisions 4 and 5 and destroyers in other files), sent south-west on 7 June to cover the retirement of Mogami after Mikuma was sunk near 29-20N, 173-30E. Zuiho with a destroyer had gone ahead at 00:15 on 7 June and on the morning of the 8th had a strike ranged, which was never flown; she is placed with the force. No fix for the instant is in the sources used: the position is where Mogami, making about 12 knots west-south-west for Truk for some 21 hours after the last attack, would have met the covering force that morning. Speed is an estimate. That day the Midway operation was cancelled and Kongo, Hiei and Zuiho were ordered north to the Aleutians force (the battleships' records date the order 6 June and Zuiho's 8 June); they reached Mutsu Bay on 24 June, so no destination is given. 00:00 GMT is 09:00 on 8 June in Tokyo and noon on 7 June at Midway. Kondo's flagship Atago and Chokai (Cruiser Division 4), Myoko and Haguro (Cruiser Division 5) and Yura (Destroyer Squadron 4), sent south-west on 7 June to cover Mogami after Mikuma was sunk at 29-28N, 173-11E on the evening of 6 June, Midway time. The position and speed are those of the battleship and carrier file for this force: where Mogami, making about 12 knots for Truk, would have met it that morning. Mogami, badly damaged, and Kurita's Kumano and Suzuya are placed with it: the tabular records have Mogami rejoin Cruiser Division 7 and Mikuma's survivors go across to Kumano and Suzuya on 8 June, but give no hour or position, and where Kumano and Suzuya were in the two days after they left the collision is not on record. Mogami, Kumano and Suzuya reached Truk on 13-14 June; Atago and Chokai, Hashirajima on 14 June; Myoko and Haguro were sent to the Northern Force on 13 June."
+      "notes": "Kondo's force (with Cruiser Divisions 4 and 5 and destroyers in other files), sent south-west on 7 June to cover the retirement of Mogami after Mikuma was sunk near 29-20N, 173-30E. Zuiho with a destroyer had gone ahead at 00:15 on 7 June and on the morning of the 8th had a strike ranged, which was never flown; she is placed with the force. No fix for the instant is in the sources used: the position is where Mogami, making about 12 knots west-south-west for Truk for some 21 hours after the last attack, would have met the covering force that morning. Speed is an estimate. That day the Midway operation was cancelled and Kongo, Hiei and Zuiho were ordered north to the Aleutians force (the battleships' records date the order 6 June and Zuiho's 8 June); they reached Mutsu Bay on 24 June, so no destination is given. 00:00 GMT is 09:00 on 8 June in Tokyo and noon on 7 June at Midway. Kondo's flagship Atago and Chokai (Cruiser Division 4), Myoko and Haguro (Cruiser Division 5) and Yura (Destroyer Squadron 4), sent south-west on 7 June to cover Mogami after Mikuma was sunk at 29-28N, 173-11E on the evening of 6 June, Midway time. The position and speed are those of the battleship and carrier file for this force: where Mogami, making about 12 knots for Truk, would have met it that morning. Mogami, badly damaged, and Kurita's Kumano and Suzuya are placed with it: the tabular records have Mogami rejoin Cruiser Division 7 and Mikuma's survivors go across to Kumano and Suzuya on 8 June, but give no hour or position, and where Kumano and Suzuya were in the two days after they left the collision is not on record. Mogami, Kumano and Suzuya reached Truk on 13-14 June; Atago and Chokai, Hashirajima on 14 June; Myoko and Haguro were sent to the Northern Force on 13 June. Its destroyers are from the order of battle as remembered."
     },
     {
       "name": "Aleutian Guard Force (First Fleet)",
@@ -63,10 +94,22 @@
         "ise",
         "hyuga",
         "kitakami",
-        "oi"
+        "oi",
+        "asagiri",
+        "yugiri",
+        "shirakumo",
+        "amagiri",
+        "umikaze",
+        "yamakaze",
+        "kawakaze",
+        "suzukaze",
+        "ariake",
+        "yugure",
+        "shigure",
+        "shiratsuyu"
       ],
       "fix": "estimated",
-      "notes": "Takasu's Battleship Division 2 (with Kitakami, Oi and destroyers in other files), which left Hashirajima on 29 May, parted from the Main Body on 4 June to stand between Midway and the Aleutians, and on 6 June was sent north in support of the Aleutians landings. No position for it is in the sources used at any point of the cruise: it is placed about 500 nautical miles south of Kiska, where accounts of the Midway plan put the Guard Force's station (not checked against a text for this file), and this is the least sure position in the file. Speed is an estimate. The division was back at Yokosuka on 14 June by Fuso's and Yamashiro's records (17 June by Ise's and Hyuga's). The torpedo cruisers Kitakami and Oi (Cruiser Division 9) with Takasu's Battleship Division 2 (in the battleship and carrier file, whose position and speed for this force are used here: about 500 nautical miles south of Kiska). They sailed on 29 May; their tabular records give no position at any point of the cruise. They reached Yokosuka on 17 June."
+      "notes": "Takasu's Battleship Division 2 (with Kitakami, Oi and destroyers in other files), which left Hashirajima on 29 May, parted from the Main Body on 4 June to stand between Midway and the Aleutians, and on 6 June was sent north in support of the Aleutians landings. No position for it is in the sources used at any point of the cruise: it is placed about 500 nautical miles south of Kiska, where accounts of the Midway plan put the Guard Force's station (not checked against a text for this file), and this is the least sure position in the file. Speed is an estimate. The division was back at Yokosuka on 14 June by Fuso's and Yamashiro's records (17 June by Ise's and Hyuga's). The torpedo cruisers Kitakami and Oi (Cruiser Division 9) with Takasu's Battleship Division 2 (in the battleship and carrier file, whose position and speed for this force are used here: about 500 nautical miles south of Kiska). They sailed on 29 May; their tabular records give no position at any point of the cruise. They reached Yokosuka on 17 June. Its destroyers are from the order of battle as remembered."
     },
     {
       "name": "Second Carrier Striking Force",
@@ -81,10 +124,14 @@
         "ryujo",
         "junyo",
         "takao",
-        "maya"
+        "maya",
+        "akebono",
+        "ushio",
+        "sazanami",
+        "shiokaze"
       ],
       "fix": "estimated",
-      "notes": "Kakuta's Carrier Division 4 (with Takao, Maya and destroyers in other files). After the Dutch Harbor strikes of 3 and 4 June it ran south to join Nagumo, was recalled on 5 June, and from 6 June covered the landings on Kiska and Attu (7 and 8 June, Tokyo time) from the south. No fix is in the sources used: the position is about 300 nautical miles south of Kiska, between the island and the support forces' station further south. Speed is an estimate. It stayed in northern waters and reached Ominato on 24 June. Takao and Maya (2nd section, Cruiser Division 4) with Kakuta's Junyo and Ryujo (in the battleship and carrier file, whose position and speed for this force are used here: about 300 nautical miles south of Kiska). After the Dutch Harbor strikes of 3-5 June the force rejoined the Northern Force on 6 June and from the 7th covered the Attu landing; the cruisers' tabular records give no position. They reached Ominato on 24 June."
+      "notes": "Kakuta's Carrier Division 4 (with Takao, Maya and destroyers in other files). After the Dutch Harbor strikes of 3 and 4 June it ran south to join Nagumo, was recalled on 5 June, and from 6 June covered the landings on Kiska and Attu (7 and 8 June, Tokyo time) from the south. No fix is in the sources used: the position is about 300 nautical miles south of Kiska, between the island and the support forces' station further south. Speed is an estimate. It stayed in northern waters and reached Ominato on 24 June. Takao and Maya (2nd section, Cruiser Division 4) with Kakuta's Junyo and Ryujo (in the battleship and carrier file, whose position and speed for this force are used here: about 300 nautical miles south of Kiska). After the Dutch Harbor strikes of 3-5 June the force rejoined the Northern Force on 6 June and from the 7th covered the Attu landing; the cruisers' tabular records give no position. They reached Ominato on 24 June. Its destroyers are from the order of battle as remembered."
     },
     {
       "name": "Northern Force Main Body (Fifth Fleet)",
@@ -96,10 +143,12 @@
       "speedKnots": 12,
       "boundFor": "ominato",
       "ships": [
-        "nachi"
+        "nachi",
+        "inazuma",
+        "ikazuchi"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 09:00 on 8 June in Tokyo and noon on 7 June at Midway. Nachi, Hosogaya's flagship, left Paramushiro on 3 June; her tabular record has her cruising south of Attu from 6 June while the island was occupied, without a fix. The position is about 100 nautical miles south of Attu (52.9N, 172.9E). Speed is an estimate. She was back at Ominato on 23 June."
+      "notes": "00:00 GMT is 09:00 on 8 June in Tokyo and noon on 7 June at Midway. Nachi, Hosogaya's flagship, left Paramushiro on 3 June; her tabular record has her cruising south of Attu from 6 June while the island was occupied, without a fix. The position is about 100 nautical miles south of Attu (52.9N, 172.9E). Speed is an estimate. She was back at Ominato on 23 June. Its destroyers are from the order of battle as remembered."
     },
     {
       "name": "Attu Invasion Force",
@@ -110,10 +159,14 @@
       },
       "speedKnots": 10,
       "ships": [
-        "abukuma"
+        "abukuma",
+        "wakaba",
+        "nenohi",
+        "hatsuharu",
+        "hatsushimo"
       ],
       "fix": "recorded",
-      "notes": "00:00 GMT is 09:00 on 8 June in Tokyo and noon on 7 June at Midway. Abukuma, flagship of Omori's Destroyer Squadron 1, with four destroyers, a transport and a minelayer. Her tabular record has the force land its troops on Attu on 7 June (the landing at Holtz Bay was in the small hours of 8 June, Tokyo time) with Abukuma and the destroyer Wakaba patrolling the area and looking at Shemya. The position is off Holtz Bay on Attu's north-east coast, where the record places her that day. Speed is an estimate. She left the Attu area on 18 June."
+      "notes": "00:00 GMT is 09:00 on 8 June in Tokyo and noon on 7 June at Midway. Abukuma, flagship of Omori's Destroyer Squadron 1, with four destroyers, a transport and a minelayer. Her tabular record has the force land its troops on Attu on 7 June (the landing at Holtz Bay was in the small hours of 8 June, Tokyo time) with Abukuma and the destroyer Wakaba patrolling the area and looking at Shemya. The position is off Holtz Bay on Attu's north-east coast, where the record places her that day. Speed is an estimate. She left the Attu area on 18 June. Its destroyers are from the order of battle as remembered."
     },
     {
       "name": "Kiska Invasion Force",
@@ -125,10 +178,13 @@
       "speedKnots": 0,
       "ships": [
         "tama",
-        "kiso"
+        "kiso",
+        "hibiki",
+        "akatsuki",
+        "hokaze"
       ],
       "fix": "recorded",
-      "notes": "00:00 GMT is 09:00 on 8 June in Tokyo and noon on 7 June at Midway. Cruiser Division 21 (Tama, Kiso) with three destroyers, an auxiliary cruiser, a seaplane tender and two transports, which left Paramushiro on 1 June and landed its troops on Kiska on 7 June (the tabular records' date; the evening of 6 June by Aleutian time). The position is off Kiska Harbor on the island's east side, where the records have the force that day and Kiso still on 10 June. Tama left on 13 June and Kiso on the 18th."
+      "notes": "00:00 GMT is 09:00 on 8 June in Tokyo and noon on 7 June at Midway. Cruiser Division 21 (Tama, Kiso) with three destroyers, an auxiliary cruiser, a seaplane tender and two transports, which left Paramushiro on 1 June and landed its troops on Kiska on 7 June (the tabular records' date; the evening of 6 June by Aleutian time). The position is off Kiska Harbor on the island's east side, where the records have the force that day and Kiso still on 10 June. Tama left on 13 June and Kiso on the 18th. Its destroyers are from the order of battle as remembered."
     },
     {
       "name": "Midway Invasion Force, Transport Group",
@@ -140,10 +196,21 @@
       "speedKnots": 9,
       "boundFor": "truk",
       "ships": [
-        "jintsu"
+        "jintsu",
+        "kuroshio",
+        "oyashio",
+        "hayashio",
+        "yukikaze",
+        "amatsukaze",
+        "tokitsukaze",
+        "hatsukaze",
+        "shiranui",
+        "kasumi",
+        "kagero",
+        "arare"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 09:00 on 8 June in Tokyo and noon on 7 June at Midway. Jintsu, flagship of Tanaka's Destroyer Squadron 2, escorting the Midway transports, which left Saipan on 28 May, were bombed on 3 June about 570 miles west of Midway, turned back when the operation was abandoned on 5 June and reached Truk on 13 June. Her tabular record gives no position between. The position is worked along a direct track of about 1,650 nautical miles from the convoy's turning point, taken as about 27N, 172E, to Truk, three-eighths of the way along at the instant; it falls near Wake. Speed is the average that implies. Both the turning point and the directness of the track are assumptions."
+      "notes": "00:00 GMT is 09:00 on 8 June in Tokyo and noon on 7 June at Midway. Jintsu, flagship of Tanaka's Destroyer Squadron 2, escorting the Midway transports, which left Saipan on 28 May, were bombed on 3 June about 570 miles west of Midway, turned back when the operation was abandoned on 5 June and reached Truk on 13 June. Her tabular record gives no position between. The position is worked along a direct track of about 1,650 nautical miles from the convoy's turning point, taken as about 27N, 172E, to Truk, three-eighths of the way along at the instant; it falls near Wake. Speed is the average that implies. Both the turning point and the directness of the track are assumptions. Its destroyers are from the order of battle as remembered."
     },
     {
       "name": "Kinu, on passage to Tarakan",
@@ -167,7 +234,10 @@
       "ships": [
         "zuikaku",
         "taiyo",
-        "unyo"
+        "unyo",
+        "wakatake",
+        "kuretake",
+        "sanae"
       ],
       "notes": "Zuikaku, her air group depleted in the Coral Sea, had been at Kure since 21 May and sailed on 11 June. Taiyo (as Kasuga Maru) left dock at Kure on 25 May and her record is then blank until August: she is placed at this, her last known port. Unyo (as Yawata Maru) commissioned at Kure on 31 May and first sailed on 25 July; her record is blank between, and she is placed at Kure likewise."
     },
@@ -181,7 +251,11 @@
     {
       "base": "mako",
       "ships": [
-        "naka"
+        "naka",
+        "fumizuki",
+        "minazuki",
+        "nagatsuki",
+        "satsuki"
       ],
       "notes": "Naka, torpedoed by USS Seawolf off Christmas Island on 1 April and patched in dock at Singapore until 2 June, left Singapore on 3 June and arrived at Mako on 8 June, sailing on the 9th for Yokosuka and permanent repair at Maizuru. The hour of her arrival is not on record: she is placed at Mako. Able to steam, but not fit for action until her repairs were finished in 1943."
     },
@@ -196,7 +270,11 @@
       "base": "surabaya",
       "ships": [
         "isuzu",
-        "natori"
+        "natori",
+        "asakaze",
+        "harukaze",
+        "matsukaze",
+        "hatakaze"
       ],
       "notes": "Cruiser Division 16 of the Second Southern Expeditionary Fleet. Isuzu, its flagship, had been at Surabaya since 25 May and left for Batavia on 9 June. Natori's tabular record has her patrol the Java Sea from Batavia in May, come round to Surabaya in June on a day it does not give, and leave Surabaya on 9 June for Mako and a refit at Maizuru: she is placed at Surabaya, her last known port before that sailing."
     },
@@ -206,6 +284,53 @@
         "kashima"
       ],
       "notes": "Kashima, flagship of the Fourth Fleet, at Truk as guard ship from 16 May until July."
+    },
+    {
+      "base": "rabaul",
+      "ships": [
+        "mutsuki",
+        "yayoi",
+        "mochizuki",
+        "uzuki",
+        "yuzuki",
+        "oite",
+        "asanagi",
+        "yunagi",
+        "akikaze",
+        "hakaze",
+        "tachikaze"
+      ],
+      "notes": "Destroyers, at their flotilla's base or last known port."
+    },
+    {
+      "base": "ominato",
+      "ships": [
+        "kamikaze",
+        "nokaze",
+        "namikaze",
+        "numakaze",
+        "usugumo"
+      ],
+      "notes": "Destroyers, at their flotilla's base or last known port."
+    },
+    {
+      "base": "sasebo",
+      "ships": [
+        "minekaze",
+        "asagao",
+        "fuyo",
+        "karukaya"
+      ],
+      "notes": "Destroyers, at their flotilla's base or last known port."
+    },
+    {
+      "base": "yokosuka",
+      "ships": [
+        "okikaze",
+        "sawakaze",
+        "oboro"
+      ],
+      "notes": "Destroyers, at their flotilla's base or last known port."
     }
   ],
   "laidUp": [
@@ -268,16 +393,48 @@
       "base": "singapore",
       "until": "1942-06-14",
       "why": "In dry dock at Keppel Harbour, Singapore, 3-14 June; flagship and guardship of the First Southern Expeditionary Fleet."
+    },
+    {
+      "ship": "oshio",
+      "base": "sasebo",
+      "until": "1942-12-27",
+      "why": "Torpedoed in Badung Strait in February 1942; under repair"
+    },
+    {
+      "ship": "michishio",
+      "base": "yokosuka",
+      "until": "1942-10-20",
+      "why": "Crippled by gunfire in Badung Strait in February 1942; under repair"
+    },
+    {
+      "ship": "yamagumo",
+      "base": "yokosuka",
+      "until": "1942-09-15",
+      "why": "Mined off Lingayen in December 1941; under repair"
     }
   ],
-  "elsewhere": [],
+  "elsewhere": [
+    {
+      "ship": "kuri",
+      "where": "China Area Fleet, at Shanghai and on the Yangtze"
+    },
+    {
+      "ship": "tsuga",
+      "where": "China Area Fleet, at Shanghai and on the Yangtze"
+    },
+    {
+      "ship": "hasu",
+      "where": "China Area Fleet, at Shanghai and on the Yangtze"
+    }
+  ],
   "sources": [
     "combinedfleet.com, A. Tully and others, Tabular Records of Movement of the carriers Shokaku, Zuikaku, Hosho, Ryujo, Zuiho, Junyo, Taiyo and Unyo.",
     "combinedfleet.com, B. Hackett, S. Kingsepp and L. Ahlberg, Tabular Records of Movement of the battleships Kongo, Hiei, Kirishima, Haruna, Fuso, Yamashiro, Ise, Hyuga, Nagato, Mutsu and Yamato.",
     "Wikipedia, \"Japanese cruiser Mikuma\" (sunk at 29-20N, 173-30E on the evening of 6 June, Midway time), \"Japanese cruiser Mogami (1934)\" (rejoined the fleet on 8 June) and \"Battle of Dutch Harbor\", and the works they cite.",
     "combinedfleet.com, B. Hackett and S. Kingsepp, Tabular Records of Movement of the heavy cruisers Furutaka, Kako, Aoba, Kinugasa, Myoko, Nachi, Haguro, Ashigara, Takao, Atago, Maya, Chokai, Mogami, Mikuma, Suzuya, Kumano, Tone and Chikuma.",
     "combinedfleet.com, B. Hackett and S. Kingsepp, Tabular Records of Movement of the light cruisers Tenryu, Tatsuta, Kuma, Tama, Kitakami, Oi, Kiso, Nagara, Isuzu, Yura, Natori, Kinu, Abukuma, Sendai, Jintsu, Naka, Yubari, Katori, Kashima and Kashii.",
-    "The battleship and carrier fragment for this scenario, for the positions of the four forces the cruisers shared with capital ships."
+    "The battleship and carrier fragment for this scenario, for the positions of the four forces the cruisers shared with capital ships.",
+    "Destroyers: the orders of battle for 8 December 1941 and for the Midway and Aleutians operations as given in S. E. Morison, History of United States Naval Operations in World War II, vols 3 and 4, and in the Wikipedia order-of-battle articles, as remembered."
   ],
-  "notes": "Japan's battleships and carriers the day after Midway. Akagi, Kaga, Soryu and Hiryu (lost 4-5 June) and Shoho (7 May) are gone. Every force at sea is placed by estimate, each with its working: the tabular records give the days' events for 4 to 8 June but no positions for the retiring fleet at the instant. Taiyo and Unyo are at their last known port. Japan's 17 heavy and 20 light cruisers at 00:00 GMT on 8 June 1942, the day after Midway; Mikuma, sunk on 6 June (Midway time), is gone. The tabular records give the days' events but no positions for the retiring fleets, so the forces at sea are placed by estimate, each with its working, except the two invasion forces lying off the islands they had just taken. Natori and Katori are at their last known ports. For ships in refit the day given is the day each next sailed, which is the first day the record shows it fit for sea."
+  "notes": "Japan's battleships and carriers the day after Midway. Akagi, Kaga, Soryu and Hiryu (lost 4-5 June) and Shoho (7 May) are gone. Every force at sea is placed by estimate, each with its working: the tabular records give the days' events for 4 to 8 June but no positions for the retiring fleet at the instant. Taiyo and Unyo are at their last known port. Japan's 17 heavy and 20 light cruisers at 00:00 GMT on 8 June 1942, the day after Midway; Mikuma, sunk on 6 June (Midway time), is gone. The tabular records give the days' events but no positions for the retiring fleets, so the forces at sea are placed by estimate, each with its working, except the two invasion forces lying off the islands they had just taken. Natori and Katori are at their last known ports. For ships in refit the day given is the day each next sailed, which is the first day the record shows it fit for sea. Destroyers: From the orders of battle as remembered, not from each ship's record for the day; those in port are at their flotilla's base or last known port (`doc/data/sources.md`)."
 }

@@ -14,7 +14,8 @@
         "warspite",
         "illustrious",
         "formidable",
-        "gambia"
+        "gambia",
+        "scout"
       ],
       "notes": "Force A of the Eastern Fleet (Admiral Somerville in Warspite) arrived at Colombo from Kilindini at 1530 on 5 June and sailed again on 12 June."
     }
@@ -99,12 +100,49 @@
     {
       "ship": "orion",
       "where": "Home waters, refitting at Devonport after her repairs in the United States."
+    },
+    {
+      "ship": "foxhound",
+      "where": "Eastern Fleet, at Kilindini"
+    },
+    {
+      "ship": "decoy",
+      "where": "Eastern Fleet, at Kilindini"
+    },
+    {
+      "ship": "arrow",
+      "where": "Eastern Fleet, at Kilindini"
+    },
+    {
+      "ship": "panther",
+      "where": "Eastern Fleet, at Kilindini"
+    },
+    {
+      "ship": "express",
+      "where": "Under refit at Simonstown"
+    },
+    {
+      "ship": "fortune",
+      "where": "Mediterranean, lent for the Malta convoy from Alexandria"
+    },
+    {
+      "ship": "griffin",
+      "where": "Mediterranean, lent for the Malta convoy from Alexandria"
+    },
+    {
+      "ship": "hotspur",
+      "where": "Mediterranean, lent for the Malta convoy from Alexandria"
+    },
+    {
+      "ship": "paladin",
+      "where": "Mediterranean, lent for the Malta convoy from Alexandria"
     }
   ],
   "sources": [
     "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2 (the chronology of each ship named).",
     "uboat.net, Allied Warships: the dated event entries and daily position maps of each ship named.",
-    "naval-history.net, Admiralty War Diaries: Eastern Fleet, January to June 1942."
+    "naval-history.net, Admiralty War Diaries: Eastern Fleet, January to June 1942.",
+    "Destroyers: the orders of battle for 8 December 1941 and for the Midway and Aleutians operations as given in S. E. Morison, History of United States Naval Operations in World War II, vols 3 and 4, and in the Wikipedia order-of-battle articles, as remembered."
   ],
-  "notes": "Kilindini lies at 39-40E, west of the chart, so the ships there are outside it. Prince of Wales, Repulse, Hermes, Cornwall, Dorsetshire and Exeter had been lost."
+  "notes": "Kilindini lies at 39-40E, west of the chart, so the ships there are outside it. Prince of Wales, Repulse, Hermes, Cornwall, Dorsetshire and Exeter had been lost. Destroyers: From the orders of battle as remembered, not from each ship's record for the day; those in port are at their flotilla's base or last known port (`doc/data/sources.md`)."
 }

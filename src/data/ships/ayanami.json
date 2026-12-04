@@ -1,0 +1,14 @@
+{
+  "name": "Ayanami",
+  "class": "fubuki",
+  "navy": "japan",
+  "commissioned": "1930-04-30",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-11-15",
+    "how": "Sunk by gunfire from USS Washington"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Ayanami (1929)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

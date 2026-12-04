@@ -1,0 +1,13 @@
+{
+  "name": "Dewey",
+  "class": "farragut",
+  "navy": "unitedStates",
+  "commissioned": "1934-10-04",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Dewey (DD-349)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

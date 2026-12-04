@@ -1,0 +1,13 @@
+{
+  "name": "Hasu",
+  "class": "momi",
+  "navy": "japan",
+  "commissioned": "1922-07-31",
+  "fate": {
+    "kind": "survived",
+    "how": "Scuttled as a breakwater in 1946"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Hasu\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

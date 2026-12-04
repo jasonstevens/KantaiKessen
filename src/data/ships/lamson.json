@@ -1,0 +1,14 @@
+{
+  "name": "Lamson",
+  "class": "mahan",
+  "navy": "unitedStates",
+  "commissioned": "1936-10-21",
+  "fate": {
+    "kind": "expended",
+    "date": "1946-07-02",
+    "how": "Sunk in the Operation Crossroads atomic test at Bikini"
+  },
+  "sources": [
+    "Wikipedia, \"USS Lamson (DD-367)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

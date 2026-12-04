@@ -1,0 +1,13 @@
+{
+  "name": "Evertsen",
+  "class": "admiralen",
+  "navy": "netherlands",
+  "commissioned": "1928-04-12",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-03-01"
+  },
+  "sources": [
+    "Wikipedia, \"HNLMS Evertsen (1926)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

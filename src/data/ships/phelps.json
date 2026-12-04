@@ -1,0 +1,13 @@
+{
+  "name": "Phelps",
+  "class": "porter",
+  "navy": "unitedStates",
+  "commissioned": "1936-02-26",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold, scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"USS Phelps (DD-360)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

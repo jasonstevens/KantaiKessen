@@ -1,0 +1,14 @@
+{
+  "name": "Jupiter",
+  "class": "j-class",
+  "navy": "britain",
+  "commissioned": "1939-06-25",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-02-27",
+    "how": "Struck a mine and sank"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Jupiter (F85)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

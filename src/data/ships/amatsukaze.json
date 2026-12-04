@@ -1,0 +1,14 @@
+{
+  "name": "Amatsukaze",
+  "class": "kagero",
+  "navy": "japan",
+  "commissioned": "1940-10-26",
+  "fate": {
+    "kind": "scuttled",
+    "date": "1945-04-10",
+    "how": "Scuttled after air attack"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Amatsukaze (1939)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

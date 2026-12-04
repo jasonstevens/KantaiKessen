@@ -1,0 +1,14 @@
+{
+  "name": "Kuretake",
+  "class": "wakatake",
+  "navy": "japan",
+  "commissioned": "1922-12-21",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-12-30",
+    "how": "Torpedoed by USS Razorback in the Bashi Channel"
+  },
+  "sources": [
+    "Entered from memory of the standard references (Jentschura, Jung and Mickel, Warships of the Imperial Japanese Navy; DANFS; M. J. Whitley, Destroyers of World War Two), not held against them: UNSURE."
+  ]
+}

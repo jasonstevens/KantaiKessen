@@ -1,0 +1,13 @@
+{
+  "name": "Tokitsukaze",
+  "class": "kagero",
+  "navy": "japan",
+  "commissioned": "1940-12-15",
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-03-04"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Tokitsukaze (1939)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

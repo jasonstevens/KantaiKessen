@@ -1,0 +1,13 @@
+{
+  "name": "Hayashio",
+  "class": "kagero",
+  "navy": "japan",
+  "commissioned": "1940-08-31",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-11-24"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Hayashio\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

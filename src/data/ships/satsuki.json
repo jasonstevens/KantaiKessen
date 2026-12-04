@@ -1,0 +1,14 @@
+{
+  "name": "Satsuki",
+  "class": "mutsuki",
+  "navy": "japan",
+  "commissioned": "1925-11-15",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-09-21",
+    "how": "Sunk in air attack"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Satsuki (1925)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

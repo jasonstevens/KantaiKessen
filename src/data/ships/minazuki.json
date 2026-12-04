@@ -1,0 +1,13 @@
+{
+  "name": "Minazuki",
+  "class": "mutsuki",
+  "navy": "japan",
+  "commissioned": "1927-03-22",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-06-06"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Minazuki (1926)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Shigure",
+  "class": "shiratsuyu",
+  "navy": "japan",
+  "commissioned": "1936-09-07",
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-01-24",
+    "how": "Torpedoed and sunk"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Shigure (1935)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

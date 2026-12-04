@@ -1,0 +1,14 @@
+{
+  "name": "Akatsuki",
+  "class": "akatsuki",
+  "navy": "japan",
+  "commissioned": "1932-11-30",
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-11-13",
+    "how": "Sunk in action off Guadalcanal"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Akatsuki (1932)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

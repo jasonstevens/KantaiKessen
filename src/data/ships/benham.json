@@ -1,0 +1,14 @@
+{
+  "name": "Benham",
+  "class": "benham",
+  "navy": "unitedStates",
+  "commissioned": "1939-02-02",
+  "fate": {
+    "kind": "scuttled",
+    "date": "1942-11-15",
+    "how": "Scuttled following a torpedo hit from the Japanese destroyer Uranami during the Battle of Guadalcanal"
+  },
+  "sources": [
+    "Wikipedia, \"USS Benham (DD-397)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}

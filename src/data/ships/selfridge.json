@@ -1,0 +1,13 @@
+{
+  "name": "Selfridge",
+  "class": "porter",
+  "navy": "unitedStates",
+  "commissioned": "1936-11-25",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold and scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"USS Selfridge (DD-357)\", and the works it cites: commissioning and fate, read from the article's summary box."
+  ]
+}
