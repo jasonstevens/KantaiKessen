@@ -1,0 +1,79 @@
+{
+  "name": "Type D (transport submarines)",
+  "navy": "japan",
+  "type": "submarine",
+  "asOf": "1944-05-25",
+  "displacement": {
+    "standardTons": 1440,
+    "fullLoadTons": 2215
+  },
+  "dimensions": {
+    "lengthM": 73.5,
+    "beamM": 8.9,
+    "draughtM": 4.8
+  },
+  "machinery": {
+    "shaftHorsepower": 1850,
+    "shafts": 2,
+    "boilers": 2,
+    "maxSpeedKnots": 13,
+    "diesel": true
+  },
+  "fuel": {
+    "tons": 280,
+    "enduranceNmi": 15000,
+    "atKnots": 10
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 1,
+    "engineRooms": 1,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "ijn-14cm-40-11th-year-type",
+      "mounts": 1,
+      "barrels": 1,
+      "placing": "centreline",
+      "antiAircraft": false
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 2,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 55,
+  "submerged": {
+    "maxSpeedKnots": 6.5,
+    "enduranceNmi": 120,
+    "atKnots": 3,
+    "testDepthM": 75
+  },
+  "carries": {
+    "cargoTons": 82,
+    "troops": 110
+  },
+  "sources": [
+    "Wikipedia, \"Type D submarine\", and the works it cites, as remembered.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+  ],
+  "notes": "Displacement is surfaced and submerged; the deck gun is listed with her batteries. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Windham Bay",
+  "class": "casablanca",
+  "navy": "unitedStates",
+  "commissioned": "1944-05-03",
+  "joins": {
+    "date": "1944-06-06",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped in February"
+  },
+  "sources": [
+    "Wikipedia, \"USS Windham Bay (CVE-92)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

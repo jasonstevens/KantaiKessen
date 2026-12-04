@@ -1,0 +1,89 @@
+{
+  "name": "Grimsby",
+  "navy": "australia",
+  "type": "escort",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 1060,
+    "fullLoadTons": 1500
+  },
+  "dimensions": {
+    "lengthM": 81.2,
+    "beamM": 11,
+    "draughtM": 2.3
+  },
+  "machinery": {
+    "shaftHorsepower": 2000,
+    "shafts": 2,
+    "boilers": 2,
+    "maxSpeedKnots": 16.5
+  },
+  "fuel": {
+    "tons": 275,
+    "enduranceNmi": 6000,
+    "atKnots": 10
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 1,
+    "engineRooms": 1,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "rn-4in-45-mark-v",
+      "barrels": 1,
+      "station": 0.18,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 80
+    },
+    {
+      "name": "2",
+      "gun": "rn-4in-45-mark-v",
+      "barrels": 1,
+      "station": 0.26,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 80
+    },
+    {
+      "name": "3",
+      "gun": "rn-4in-45-mark-v",
+      "barrels": 1,
+      "station": 0.85,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 80
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "rn-0-5in-62-mark-iii",
+      "mounts": 1,
+      "barrels": 4,
+      "placing": "centreline",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 100,
+  "sources": [
+    "Wikipedia, \"Grimsby-class sloop\", and the works it cites, as remembered.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+  ],
+  "notes": "A sloop. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+}

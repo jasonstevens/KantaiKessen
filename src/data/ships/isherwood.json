@@ -1,0 +1,18 @@
+{
+  "name": "Isherwood",
+  "class": "fletcher",
+  "navy": "unitedStates",
+  "commissioned": "1943-04-12",
+  "joins": {
+    "date": "1943-11-14",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Loaned to Peru"
+  },
+  "sources": [
+    "Wikipedia, \"USS Isherwood (DD-520)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Wickes",
+  "class": "fletcher",
+  "navy": "unitedStates",
+  "commissioned": "1943-06-16",
+  "joins": {
+    "date": "1943-11-15",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Wickes (DD-578)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Robinson",
+  "class": "fletcher",
+  "navy": "unitedStates",
+  "commissioned": "1944-01-31",
+  "joins": {
+    "date": "1944-04-08",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Robinson (DD-562)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

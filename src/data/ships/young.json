@@ -1,0 +1,17 @@
+{
+  "name": "Young",
+  "class": "fletcher",
+  "navy": "unitedStates",
+  "commissioned": "1943-07-31",
+  "joins": {
+    "date": "1943-11-24",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Young (DD-580)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

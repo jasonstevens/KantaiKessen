@@ -1,0 +1,18 @@
+{
+  "name": "Samuel N. Moore",
+  "class": "allen-m-sumner",
+  "navy": "unitedStates",
+  "commissioned": "1944-06-24",
+  "joins": {
+    "date": "1944-11-03",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to the Republic of China"
+  },
+  "sources": [
+    "Wikipedia, \"USS Samuel N. Moore (DD-747)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

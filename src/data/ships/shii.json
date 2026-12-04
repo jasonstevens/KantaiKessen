@@ -1,0 +1,19 @@
+{
+  "name": "Shii",
+  "class": "matsu",
+  "navy": "japan",
+  "commissioned": "1945-03-13",
+  "joins": {
+    "date": "1945-03-13",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Turned over to the Soviet Navy"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Shii\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+}

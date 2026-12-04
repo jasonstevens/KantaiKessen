@@ -1,0 +1,18 @@
+{
+  "name": "Coghlan",
+  "class": "benson",
+  "navy": "unitedStates",
+  "commissioned": "1942-07-10",
+  "joins": {
+    "date": "1942-09-22",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Coghlan (DD-606)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "La Vallette",
+  "class": "fletcher",
+  "navy": "unitedStates",
+  "commissioned": "1942-08-12",
+  "joins": {
+    "date": "1942-12-16",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold to Peru as parts donor, scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"USS La Vallette (DD-448)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

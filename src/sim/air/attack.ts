@@ -117,14 +117,25 @@ export function flakOf(world: World, shipClass: ShipClass, side: Side, time: num
 
 /** How much a type of ship is worth a bomb, beside the others in sight. */
 const TARGET_VALUE: Record<ShipType, number> = {
+  armedMerchantCruiser: 1,
   battlecruiser: 5,
   battleship: 5,
+  cargoShip: 1,
   destroyer: 0.4,
+  escort: 0.3,
   escortCarrier: 6,
   fleetCarrier: 12,
   heavyCruiser: 2,
   lightCarrier: 8,
   lightCruiser: 1.2,
+  minelayer: 0.5,
+  oiler: 2.5,
+  repairShip: 1.5,
+  seaplaneCarrier: 3,
+  seaplaneTender: 2,
+  submarine: 0.6,
+  tender: 1.5,
+  transport: 2,
 }
 
 interface Target {

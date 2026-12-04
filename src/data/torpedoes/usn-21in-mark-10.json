@@ -1,0 +1,22 @@
+{
+  "name": "21\" Mark 10",
+  "navy": "unitedStates",
+  "diameterMm": 533,
+  "warheadKg": 225,
+  "settings": [
+    {
+      "knots": 36,
+      "rangeYards": 3500
+    }
+  ],
+  "wake": "visible",
+  "faults": [
+    {
+      "fault": "Ran deeper than set",
+      "until": "1942-08-01"
+    }
+  ],
+  "sources": [
+    "Entered from memory of NavWeaps (navweaps.com) and John Campbell, Naval Weapons of World War Two (1985), not held against them: UNSURE."
+  ]
+}

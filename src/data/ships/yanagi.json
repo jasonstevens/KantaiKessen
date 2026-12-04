@@ -1,0 +1,19 @@
+{
+  "name": "Yanagi",
+  "class": "matsu",
+  "navy": "japan",
+  "commissioned": "1945-01-18",
+  "joins": {
+    "date": "1945-01-18",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped April"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Yanagi (1944)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+}

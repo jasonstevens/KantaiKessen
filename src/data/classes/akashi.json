@@ -1,0 +1,69 @@
+{
+  "name": "Akashi",
+  "navy": "japan",
+  "type": "repairShip",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 9000,
+    "fullLoadTons": 10500
+  },
+  "dimensions": {
+    "lengthM": 158.5,
+    "beamM": 20.5,
+    "draughtM": 6.3
+  },
+  "machinery": {
+    "shaftHorsepower": 10000,
+    "shafts": 2,
+    "boilers": 2,
+    "maxSpeedKnots": 19.2,
+    "diesel": true
+  },
+  "fuel": {
+    "tons": 1500,
+    "enduranceNmi": 8000,
+    "atKnots": 14
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 1,
+    "engineRooms": 1,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "ijn-12-7cm-40-type-89",
+      "mounts": 2,
+      "barrels": 2,
+      "placing": "centreline",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 2,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 779,
+  "sources": [
+    "Wikipedia, \"Japanese repair ship Akashi\", and the works it cites, as remembered.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+  ],
+  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Halligan",
+  "class": "fletcher",
+  "navy": "unitedStates",
+  "commissioned": "1943-08-19",
+  "joins": {
+    "date": "1944-01-04",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-03-26",
+    "how": "Lost to mine"
+  },
+  "sources": [
+    "Wikipedia, \"USS Halligan (DD-584)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

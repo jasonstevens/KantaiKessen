@@ -1,0 +1,78 @@
+{
+  "name": "Cimarron",
+  "navy": "unitedStates",
+  "type": "oiler",
+  "asOf": "1941-12-07",
+  "displacement": {
+    "standardTons": 7256,
+    "fullLoadTons": 24830
+  },
+  "dimensions": {
+    "lengthM": 168.6,
+    "beamM": 22.9,
+    "draughtM": 9.8
+  },
+  "machinery": {
+    "shaftHorsepower": 13500,
+    "shafts": 2,
+    "boilers": 4,
+    "maxSpeedKnots": 18
+  },
+  "fuel": {
+    "tons": 2000,
+    "enduranceNmi": 14500,
+    "atKnots": 15
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 2,
+    "engineRooms": 1,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "usn-5in-38-mark-12",
+      "mounts": 4,
+      "barrels": 1,
+      "placing": "centreline",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-40mm-56-bofors",
+      "mounts": 4,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-20mm-70-oerlikon",
+      "mounts": 12,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 304,
+  "carries": {
+    "oilTons": 18300
+  },
+  "sources": [
+    "Wikipedia, \"Cimarron-class oiler (1939)\", and the works it cites, as remembered.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+  ],
+  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+}

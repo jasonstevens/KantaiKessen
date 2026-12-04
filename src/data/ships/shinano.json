@@ -1,0 +1,20 @@
+{
+  "name": "Shinano",
+  "class": "shinano",
+  "navy": "japan",
+  "commissioned": "1944-11-19",
+  "joins": {
+    "date": "1944-11-19",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-11-29",
+    "how": "Sunk by the submarine USS Archerfish"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese aircraft carrier Shinano\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+}

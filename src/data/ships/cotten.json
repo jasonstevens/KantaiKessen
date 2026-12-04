@@ -1,0 +1,18 @@
+{
+  "name": "Cotten",
+  "class": "fletcher",
+  "navy": "unitedStates",
+  "commissioned": "1943-07-24",
+  "joins": {
+    "date": "1943-10-09",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Cotten (DD-669)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

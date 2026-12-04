@@ -1,0 +1,19 @@
+{
+  "name": "Juneau",
+  "class": "atlanta",
+  "navy": "unitedStates",
+  "commissioned": "1942-02-14",
+  "joins": {
+    "date": "1942-08-22",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-11-13",
+    "how": "Torpedoed and sunk during Naval Battle of Guadalcanal Shipwreck found, 17 March 2018"
+  },
+  "sources": [
+    "Wikipedia, \"USS Juneau (CL-52)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

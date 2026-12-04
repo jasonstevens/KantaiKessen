@@ -1,0 +1,17 @@
+{
+  "name": "Haraden",
+  "class": "fletcher",
+  "navy": "unitedStates",
+  "commissioned": "1943-09-16",
+  "joins": {
+    "date": "1943-12-21",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Haraden (DD-585)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

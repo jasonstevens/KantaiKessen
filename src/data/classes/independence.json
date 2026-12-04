@@ -1,0 +1,81 @@
+{
+  "name": "Independence",
+  "navy": "unitedStates",
+  "type": "lightCarrier",
+  "asOf": "1943-01-14",
+  "displacement": {
+    "standardTons": 11000,
+    "fullLoadTons": 15100
+  },
+  "dimensions": {
+    "lengthM": 189.7,
+    "beamM": 21.8,
+    "draughtM": 7.4
+  },
+  "machinery": {
+    "shaftHorsepower": 100000,
+    "shafts": 4,
+    "boilers": 4,
+    "maxSpeedKnots": 31.6
+  },
+  "fuel": {
+    "tons": 2630,
+    "enduranceNmi": 13000,
+    "atKnots": 15
+  },
+  "armour": {
+    "belt": 127,
+    "deck": 51,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 4,
+    "engineRooms": 2,
+    "unitMachinery": true,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "usn-40mm-56-bofors",
+      "mounts": 2,
+      "barrels": 4,
+      "placing": "centreline",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-40mm-56-bofors",
+      "mounts": 8,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-20mm-70-oerlikon",
+      "mounts": 16,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 33,
+    "catapults": 2,
+    "flightDeck": {
+      "lengthM": 168.2,
+      "widthM": 22.3,
+      "lifts": 2,
+      "hangarDecks": 1
+    }
+  },
+  "crew": 1569,
+  "sources": [
+    "Wikipedia, \"Independence-class aircraft carrier\", and the works it cites, as remembered.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+  ],
+  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+}

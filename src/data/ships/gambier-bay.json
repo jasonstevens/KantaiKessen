@@ -1,0 +1,19 @@
+{
+  "name": "Gambier Bay",
+  "class": "casablanca",
+  "navy": "unitedStates",
+  "commissioned": "1943-12-28",
+  "joins": {
+    "date": "1944-02-07",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-10-25",
+    "how": "Sunk by Japanese battleship Yamato in the Battle off Samar"
+  },
+  "sources": [
+    "Wikipedia, \"USS Gambier Bay (CVE-73)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

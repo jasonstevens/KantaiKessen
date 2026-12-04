@@ -1,0 +1,18 @@
+{
+  "name": "McCalla",
+  "class": "gleaves",
+  "navy": "unitedStates",
+  "commissioned": "1942-05-27",
+  "joins": {
+    "date": "1942-09-28",
+    "base": "noumea",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "To Turkish Navy"
+  },
+  "sources": [
+    "Wikipedia, \"USS McCalla (DD-488)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

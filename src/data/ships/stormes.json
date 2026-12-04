@@ -1,0 +1,18 @@
+{
+  "name": "Stormes",
+  "class": "allen-m-sumner",
+  "navy": "unitedStates",
+  "commissioned": "1945-01-27",
+  "joins": {
+    "date": "1945-02-14",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold to Iran"
+  },
+  "sources": [
+    "Wikipedia, \"USS Stormes (DD-780)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

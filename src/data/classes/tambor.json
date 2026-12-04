@@ -1,0 +1,83 @@
+{
+  "name": "Tambor",
+  "navy": "unitedStates",
+  "type": "submarine",
+  "asOf": "1941-12-07",
+  "displacement": {
+    "standardTons": 1475,
+    "fullLoadTons": 2370
+  },
+  "dimensions": {
+    "lengthM": 93.6,
+    "beamM": 8.3,
+    "draughtM": 4.6
+  },
+  "machinery": {
+    "shaftHorsepower": 5400,
+    "shafts": 2,
+    "boilers": 4,
+    "maxSpeedKnots": 20.4,
+    "diesel": true
+  },
+  "fuel": {
+    "tons": 385,
+    "enduranceNmi": 11000,
+    "atKnots": 10
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 2,
+    "engineRooms": 1,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "usn-3in-50-mark-10",
+      "mounts": 1,
+      "barrels": 1,
+      "placing": "centreline",
+      "antiAircraft": false
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "usn-21in-mark-14",
+      "mounts": 2,
+      "tubes": 3,
+      "placing": "submerged",
+      "reloads": 10
+    },
+    {
+      "torpedo": "usn-21in-mark-14",
+      "mounts": 1,
+      "tubes": 4,
+      "placing": "submerged",
+      "reloads": 4
+    }
+  ],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 60,
+  "submerged": {
+    "maxSpeedKnots": 8.75,
+    "enduranceNmi": 96,
+    "atKnots": 2,
+    "testDepthM": 76
+  },
+  "sources": [
+    "Wikipedia, \"Tambor-class submarine\", and the works it cites, as remembered.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+  ],
+  "notes": "Displacement is surfaced and submerged; the deck gun is listed with her batteries. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+}

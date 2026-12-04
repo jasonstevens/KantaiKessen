@@ -1,0 +1,18 @@
+{
+  "name": "Charles Ausburne",
+  "class": "fletcher",
+  "navy": "unitedStates",
+  "commissioned": "1942-11-24",
+  "joins": {
+    "date": "1943-06-28",
+    "base": "noumea",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to West German Navy"
+  },
+  "sources": [
+    "Wikipedia, \"USS Charles Ausburne (DD-570)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

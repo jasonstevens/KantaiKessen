@@ -1,0 +1,14 @@
+{
+  "name": "Wasp",
+  "class": "wasp",
+  "navy": "unitedStates",
+  "commissioned": "1940-04-25",
+  "fate": {
+    "kind": "scuttled",
+    "date": "1942-09-15",
+    "how": "Scuttled after attack by the Japanese submarine I-19  and destroyer USS O'Brien were also hit by torpedoes"
+  },
+  "sources": [
+    "Wikipedia, \"USS Wasp (CV-7)\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

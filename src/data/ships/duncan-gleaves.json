@@ -1,0 +1,18 @@
+{
+  "name": "Duncan",
+  "class": "gleaves",
+  "navy": "unitedStates",
+  "commissioned": "1942-04-16",
+  "joins": {
+    "date": "1942-06-20",
+    "base": "noumea",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sank during the Battle of Cape Esperance, north of Savo Island"
+  },
+  "sources": [
+    "Wikipedia, \"USS Duncan (DD-485)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

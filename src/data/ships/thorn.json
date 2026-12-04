@@ -1,0 +1,17 @@
+{
+  "name": "Thorn",
+  "class": "gleaves",
+  "navy": "unitedStates",
+  "commissioned": "1943-04-01",
+  "joins": {
+    "date": "1944-01-29",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Thorn (DD-647)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

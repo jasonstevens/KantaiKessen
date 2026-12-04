@@ -1,0 +1,68 @@
+{
+  "name": "Monowai",
+  "navy": "newZealand",
+  "type": "armedMerchantCruiser",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 11000,
+    "fullLoadTons": 14500
+  },
+  "dimensions": {
+    "lengthM": 158,
+    "beamM": 19.3,
+    "draughtM": 7.8
+  },
+  "machinery": {
+    "shaftHorsepower": 13000,
+    "shafts": 2,
+    "boilers": 6,
+    "maxSpeedKnots": 19
+  },
+  "fuel": {
+    "tons": 2000,
+    "enduranceNmi": 10000,
+    "atKnots": 14
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 2,
+    "engineRooms": 1,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "rn-6in-45-mark-xii",
+      "mounts": 8,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": false
+    },
+    {
+      "gun": "rn-3in-45-20cwt-mark-i",
+      "mounts": 2,
+      "barrels": 1,
+      "placing": "centreline",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 366,
+  "sources": [
+    "Wikipedia, \"HMNZS Monowai (F59)\", and the works it cites, as remembered.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+  ],
+  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+}

@@ -1,0 +1,23 @@
+{
+  "name": "8.8 cm/45 No. 2",
+  "navy": "netherlands",
+  "calibreMm": 88,
+  "barrelLengthCalibres": 45,
+  "shells": [
+    {
+      "kind": "highExplosive",
+      "weightKg": 10,
+      "burstingChargeKg": 0.6,
+      "muzzleVelocityMps": 700
+    }
+  ],
+  "roundsPerMinute": 10,
+  "maxRange": {
+    "yards": 12000,
+    "elevationDegrees": 30
+  },
+  "published": [],
+  "sources": [
+    "Entered from memory of NavWeaps (navweaps.com) and John Campbell, Naval Weapons of World War Two (1985), not held against them: UNSURE."
+  ]
+}

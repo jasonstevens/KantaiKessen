@@ -1,0 +1,17 @@
+{
+  "name": "Gillespie",
+  "class": "benson",
+  "navy": "unitedStates",
+  "commissioned": "1942-09-18",
+  "joins": {
+    "date": "1942-11-01",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Gillespie (DD-609)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

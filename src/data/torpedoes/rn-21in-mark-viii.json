@@ -1,0 +1,21 @@
+{
+  "name": "21\" Mark VIII",
+  "navy": "britain",
+  "diameterMm": 533,
+  "warheadKg": 327,
+  "settings": [
+    {
+      "knots": 45.5,
+      "rangeYards": 5000
+    },
+    {
+      "knots": 41,
+      "rangeYards": 7000
+    }
+  ],
+  "wake": "visible",
+  "faults": [],
+  "sources": [
+    "Entered from memory of NavWeaps (navweaps.com) and John Campbell, Naval Weapons of World War Two (1985), not held against them: UNSURE."
+  ]
+}

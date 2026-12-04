@@ -1,0 +1,18 @@
+{
+  "name": "Shipley Bay",
+  "class": "casablanca",
+  "navy": "unitedStates",
+  "commissioned": "1944-03-21",
+  "joins": {
+    "date": "1944-05-03",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Shipley Bay (CVE-85)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

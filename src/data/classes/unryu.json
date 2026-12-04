@@ -1,0 +1,74 @@
+{
+  "name": "Unryu",
+  "navy": "japan",
+  "type": "fleetCarrier",
+  "asOf": "1944-08-06",
+  "displacement": {
+    "standardTons": 17150,
+    "fullLoadTons": 22400
+  },
+  "dimensions": {
+    "lengthM": 227.4,
+    "beamM": 22,
+    "draughtM": 7.8
+  },
+  "machinery": {
+    "shaftHorsepower": 152000,
+    "shafts": 4,
+    "boilers": 8,
+    "maxSpeedKnots": 34
+  },
+  "fuel": {
+    "tons": 3670,
+    "enduranceNmi": 8000,
+    "atKnots": 18
+  },
+  "armour": {
+    "belt": 46,
+    "deck": 25,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 8,
+    "engineRooms": 4,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "ijn-12-7cm-40-type-89",
+      "mounts": 6,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 17,
+      "barrels": 3,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 57,
+    "catapults": 0,
+    "flightDeck": {
+      "lengthM": 216.9,
+      "widthM": 27,
+      "lifts": 2,
+      "hangarDecks": 2
+    }
+  },
+  "crew": 1595,
+  "sources": [
+    "Wikipedia, \"Unryū-class aircraft carrier\", and the works it cites, as remembered.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+  ],
+  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+}

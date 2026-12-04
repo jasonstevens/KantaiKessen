@@ -1,0 +1,70 @@
+{
+  "name": "Kamikawa Maru",
+  "navy": "japan",
+  "type": "seaplaneCarrier",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 10000,
+    "fullLoadTons": 15000
+  },
+  "dimensions": {
+    "lengthM": 146.2,
+    "beamM": 19,
+    "draughtM": 8.2
+  },
+  "machinery": {
+    "shaftHorsepower": 7600,
+    "shafts": 1,
+    "boilers": 1,
+    "maxSpeedKnots": 19.5,
+    "diesel": true
+  },
+  "fuel": {
+    "tons": 1500,
+    "enduranceNmi": 15000,
+    "atKnots": 14
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 1,
+    "engineRooms": 1,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "ijn-14cm-50-3rd-year-type",
+      "mounts": 2,
+      "barrels": 1,
+      "placing": "centreline",
+      "antiAircraft": false
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 2,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 12,
+    "catapults": 2,
+    "floatplane": "f1m2"
+  },
+  "crew": 250,
+  "sources": [
+    "Wikipedia, \"Kamikawa Maru-class seaplane tender\", and the works it cites, as remembered.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+  ],
+  "notes": "Stands for every merchant ship converted to a seaplane tender, on the figures of the Kamikawa Maru class; tonnage is a judgement from her 6,863 gross tons. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+}

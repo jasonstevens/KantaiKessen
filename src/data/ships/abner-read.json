@@ -1,0 +1,19 @@
+{
+  "name": "Abner Read",
+  "class": "fletcher",
+  "navy": "unitedStates",
+  "commissioned": "1943-02-05",
+  "joins": {
+    "date": "1943-05-16",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-11-01",
+    "how": "Sunk by kamikaze"
+  },
+  "sources": [
+    "Wikipedia, \"USS Abner Read (DD-526)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

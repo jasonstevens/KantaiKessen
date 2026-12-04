@@ -1,0 +1,19 @@
+{
+  "name": "Kusunoki",
+  "class": "matsu",
+  "navy": "japan",
+  "commissioned": "1945-04-28",
+  "joins": {
+    "date": "1945-04-28",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Turned over to the Royal Navy, and scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Kusunoki (1945)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+}

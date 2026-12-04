@@ -1,0 +1,107 @@
+{
+  "name": "North Carolina",
+  "navy": "unitedStates",
+  "type": "battleship",
+  "asOf": "1942-06-08",
+  "displacement": {
+    "standardTons": 36600,
+    "fullLoadTons": 44800
+  },
+  "dimensions": {
+    "lengthM": 222.1,
+    "beamM": 33,
+    "draughtM": 10
+  },
+  "machinery": {
+    "shaftHorsepower": 121000,
+    "shafts": 4,
+    "boilers": 8,
+    "maxSpeedKnots": 28
+  },
+  "fuel": {
+    "tons": 6590,
+    "enduranceNmi": 17450,
+    "atKnots": 15
+  },
+  "armour": {
+    "belt": 305,
+    "deck": 127,
+    "turretFace": 406,
+    "barbette": 406,
+    "conningTower": 406
+  },
+  "layout": {
+    "boilerRooms": 4,
+    "engineRooms": 4,
+    "unitMachinery": true,
+    "torpedoDefenceDepthM": 5.6,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "usn-16in-45-mark-6",
+      "barrels": 3,
+      "station": 0.26,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 45,
+      "roundsPerGun": 110
+    },
+    {
+      "name": "2",
+      "gun": "usn-16in-45-mark-6",
+      "barrels": 3,
+      "station": 0.34,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 45,
+      "roundsPerGun": 110
+    },
+    {
+      "name": "3",
+      "gun": "usn-16in-45-mark-6",
+      "barrels": 3,
+      "station": 0.72,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 45,
+      "roundsPerGun": 110
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "usn-5in-38-mark-12",
+      "mounts": 10,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-1-1in-75-mark-1",
+      "mounts": 4,
+      "barrels": 4,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-20mm-70-oerlikon",
+      "mounts": 40,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 3,
+    "catapults": 2,
+    "floatplane": "os2u-3"
+  },
+  "crew": 1880,
+  "sources": [
+    "Wikipedia, \"North Carolina-class battleship\", and the works it cites, as remembered.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+  ],
+  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+}

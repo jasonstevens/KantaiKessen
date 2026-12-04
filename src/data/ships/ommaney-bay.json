@@ -1,0 +1,19 @@
+{
+  "name": "Ommaney Bay",
+  "class": "casablanca",
+  "navy": "unitedStates",
+  "commissioned": "1944-02-11",
+  "joins": {
+    "date": "1944-03-13",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "scuttled",
+    "date": "1945-01-04",
+    "how": "Struck by kamikaze aircraft and scuttled"
+  },
+  "sources": [
+    "Wikipedia, \"USS Ommaney Bay (CVE-79)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

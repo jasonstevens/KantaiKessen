@@ -1,0 +1,19 @@
+{
+  "name": "Enoki",
+  "class": "matsu",
+  "navy": "japan",
+  "commissioned": "1945-03-31",
+  "joins": {
+    "date": "1945-03-31",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sunk by naval mine, and scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Enoki (1945)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+}

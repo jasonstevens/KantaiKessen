@@ -1,0 +1,18 @@
+{
+  "name": "Myles C. Fox",
+  "class": "gearing",
+  "navy": "unitedStates",
+  "commissioned": "1945-03-20",
+  "joins": {
+    "date": "1945-07-05",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to Greece for spare parts"
+  },
+  "sources": [
+    "Wikipedia, \"USS Myles C. Fox (DD-829)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

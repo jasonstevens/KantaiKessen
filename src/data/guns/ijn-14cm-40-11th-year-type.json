@@ -1,0 +1,23 @@
+{
+  "name": "14 cm/40 11th Year Type",
+  "navy": "japan",
+  "calibreMm": 140,
+  "barrelLengthCalibres": 40,
+  "shells": [
+    {
+      "kind": "common",
+      "weightKg": 38,
+      "burstingChargeKg": 2,
+      "muzzleVelocityMps": 705
+    }
+  ],
+  "roundsPerMinute": 5,
+  "maxRange": {
+    "yards": 17500,
+    "elevationDegrees": 30
+  },
+  "published": [],
+  "sources": [
+    "Entered from memory of NavWeaps (navweaps.com) and John Campbell, Naval Weapons of World War Two (1985), not held against them: UNSURE."
+  ]
+}

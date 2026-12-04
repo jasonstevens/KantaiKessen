@@ -1,0 +1,18 @@
+{
+  "name": "Hilary P. Jones",
+  "class": "benson",
+  "navy": "unitedStates",
+  "commissioned": "1940-09-06",
+  "joins": {
+    "date": "1943-03-06",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Loaned to Taiwan"
+  },
+  "sources": [
+    "Wikipedia, \"USS Hilary P. Jones\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

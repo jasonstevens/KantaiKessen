@@ -1,0 +1,19 @@
+{
+  "name": "Barton",
+  "class": "benson",
+  "navy": "unitedStates",
+  "commissioned": "1942-05-29",
+  "joins": {
+    "date": "1942-11-12",
+    "base": "noumea",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-11-13",
+    "how": "Sunk by Japanese destroyer Amatsukaze, Battle of Guadalcanal"
+  },
+  "sources": [
+    "Wikipedia, \"USS Barton (DD-599)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

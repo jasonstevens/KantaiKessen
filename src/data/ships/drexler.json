@@ -1,0 +1,19 @@
+{
+  "name": "Drexler",
+  "class": "allen-m-sumner",
+  "navy": "unitedStates",
+  "commissioned": "1944-11-14",
+  "joins": {
+    "date": "1945-01-23",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-05-28",
+    "how": "Sunk by kamikaze"
+  },
+  "sources": [
+    "Wikipedia, \"USS Drexler (DD-741)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

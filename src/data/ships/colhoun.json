@@ -1,0 +1,19 @@
+{
+  "name": "Colhoun",
+  "class": "fletcher",
+  "navy": "unitedStates",
+  "commissioned": "1944-07-08",
+  "joins": {
+    "date": "1944-10-10",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-04-06",
+    "how": "Sunk by Kamikaze"
+  },
+  "sources": [
+    "Wikipedia, \"USS Colhoun (DD-801)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

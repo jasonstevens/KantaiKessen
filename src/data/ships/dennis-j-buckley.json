@@ -1,0 +1,19 @@
+{
+  "name": "Dennis J. Buckley",
+  "class": "gearing",
+  "navy": "unitedStates",
+  "commissioned": "1945-03-02",
+  "joins": {
+    "date": "1945-06-30",
+    "base": "pearl-harbor",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Dennis J. Buckley (DD-808)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: four months after she commissioned, her article giving no day. UNSURE."
+}

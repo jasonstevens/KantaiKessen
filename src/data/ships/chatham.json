@@ -1,0 +1,19 @@
+{
+  "name": "Chatham",
+  "class": "bogue",
+  "navy": "unitedStates",
+  "commissioned": "1942-09-19",
+  "joins": {
+    "date": "1945-08-15",
+    "base": "sydney",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to Royal Navy"
+  },
+  "sources": [
+    "Wikipedia, \"USS Chatham (CVE-32)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+}

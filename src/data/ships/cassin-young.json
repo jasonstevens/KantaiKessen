@@ -1,0 +1,17 @@
+{
+  "name": "Cassin Young",
+  "class": "fletcher",
+  "navy": "unitedStates",
+  "commissioned": "1943-12-31",
+  "joins": {
+    "date": "1944-03-19",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Cassin Young (DD-793)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

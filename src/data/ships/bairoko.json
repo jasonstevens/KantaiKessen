@@ -1,0 +1,19 @@
+{
+  "name": "Bairoko",
+  "class": "commencement-bay",
+  "navy": "unitedStates",
+  "commissioned": "1945-07-16",
+  "joins": {
+    "date": "1945-08-15",
+    "base": "pearl-harbor",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"USS Bairoko\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+}

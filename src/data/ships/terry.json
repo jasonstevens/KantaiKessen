@@ -1,0 +1,18 @@
+{
+  "name": "Terry",
+  "class": "fletcher",
+  "navy": "unitedStates",
+  "commissioned": "1943-01-26",
+  "joins": {
+    "date": "1943-11-03",
+    "base": "noumea",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to Peru for spare parts"
+  },
+  "sources": [
+    "Wikipedia, \"USS Terry (DD-513)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

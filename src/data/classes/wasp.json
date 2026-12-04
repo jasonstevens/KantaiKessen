@@ -1,0 +1,81 @@
+{
+  "name": "Wasp",
+  "navy": "unitedStates",
+  "type": "fleetCarrier",
+  "asOf": "1942-06-08",
+  "displacement": {
+    "standardTons": 14700,
+    "fullLoadTons": 19116
+  },
+  "dimensions": {
+    "lengthM": 225.9,
+    "beamM": 24.6,
+    "draughtM": 6.1
+  },
+  "machinery": {
+    "shaftHorsepower": 70000,
+    "shafts": 2,
+    "boilers": 6,
+    "maxSpeedKnots": 29.5
+  },
+  "fuel": {
+    "tons": 2400,
+    "enduranceNmi": 12000,
+    "atKnots": 15
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 32,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 38
+  },
+  "layout": {
+    "boilerRooms": 3,
+    "engineRooms": 2,
+    "unitMachinery": true,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "usn-5in-25-mark-10",
+      "mounts": 8,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-1-1in-75-mark-1",
+      "mounts": 4,
+      "barrels": 4,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-20mm-70-oerlikon",
+      "mounts": 30,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 76,
+    "catapults": 2,
+    "flightDeck": {
+      "lengthM": 221.6,
+      "widthM": 28,
+      "lifts": 3,
+      "hangarDecks": 1
+    }
+  },
+  "crew": 2167,
+  "sources": [
+    "Wikipedia, \"USS Wasp (CV-7)\", and the works it cites, as remembered.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+  ],
+  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+}

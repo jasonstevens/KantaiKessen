@@ -1,0 +1,19 @@
+{
+  "name": "Twiggs",
+  "class": "fletcher",
+  "navy": "unitedStates",
+  "commissioned": "1943-11-04",
+  "joins": {
+    "date": "1944-06-06",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-06-16",
+    "how": "Sunk off Okinawa"
+  },
+  "sources": [
+    "Wikipedia, \"USS Twiggs (DD-591)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

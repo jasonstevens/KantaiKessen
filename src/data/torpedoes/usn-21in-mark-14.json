@@ -1,0 +1,34 @@
+{
+  "name": "21\" Mark 14",
+  "navy": "unitedStates",
+  "diameterMm": 533,
+  "warheadKg": 292,
+  "settings": [
+    {
+      "knots": 46,
+      "rangeYards": 4500
+    },
+    {
+      "knots": 31.5,
+      "rangeYards": 9000
+    }
+  ],
+  "wake": "visible",
+  "faults": [
+    {
+      "fault": "Ran deeper than set",
+      "until": "1942-08-01"
+    },
+    {
+      "fault": "Mark 6 magnetic exploder fired early or not at all",
+      "until": "1943-06-24"
+    },
+    {
+      "fault": "Contact exploder failed on a square hit",
+      "until": "1943-09-30"
+    }
+  ],
+  "sources": [
+    "Entered from memory of NavWeaps (navweaps.com) and John Campbell, Naval Weapons of World War Two (1985), not held against them: UNSURE."
+  ]
+}

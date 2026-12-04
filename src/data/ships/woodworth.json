@@ -1,0 +1,19 @@
+{
+  "name": "Woodworth",
+  "class": "benson",
+  "navy": "unitedStates",
+  "commissioned": "1942-04-30",
+  "joins": {
+    "date": "1943-01-15",
+    "base": "noumea",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to Italy"
+  },
+  "sources": [
+    "Wikipedia, \"USS Woodworth (DD-460)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+}

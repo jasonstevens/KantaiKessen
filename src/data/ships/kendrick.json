@@ -1,0 +1,17 @@
+{
+  "name": "Kendrick",
+  "class": "benson",
+  "navy": "unitedStates",
+  "commissioned": "1942-09-12",
+  "joins": {
+    "date": "1942-12-11",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Kendrick (DD-612)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

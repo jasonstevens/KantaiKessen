@@ -1,0 +1,19 @@
+{
+  "name": "Hoel",
+  "class": "fletcher",
+  "navy": "unitedStates",
+  "commissioned": "1943-07-19",
+  "joins": {
+    "date": "1943-08-07",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-10-25",
+    "how": "Sunk by Japanese battleships Yamato and Nagato and heavy cruiser Haguro , Battle off Samar"
+  },
+  "sources": [
+    "Wikipedia, \"USS Hoel (DD-533)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

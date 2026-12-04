@@ -1,0 +1,17 @@
+{
+  "name": "Picking",
+  "class": "fletcher",
+  "navy": "unitedStates",
+  "commissioned": "1943-09-21",
+  "joins": {
+    "date": "1943-12-28",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Picking (DD-685)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

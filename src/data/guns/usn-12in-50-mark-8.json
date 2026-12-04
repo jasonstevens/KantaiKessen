@@ -1,0 +1,29 @@
+{
+  "name": "12\"/50 Mark 8",
+  "navy": "unitedStates",
+  "calibreMm": 304.8,
+  "barrelLengthCalibres": 50,
+  "shells": [
+    {
+      "kind": "armourPiercing",
+      "weightKg": 517,
+      "burstingChargeKg": 7.8,
+      "muzzleVelocityMps": 762
+    },
+    {
+      "kind": "highExplosive",
+      "weightKg": 426,
+      "burstingChargeKg": 36.3,
+      "muzzleVelocityMps": 808
+    }
+  ],
+  "roundsPerMinute": 2.7,
+  "maxRange": {
+    "yards": 38573,
+    "elevationDegrees": 45
+  },
+  "published": [],
+  "sources": [
+    "Entered from memory of NavWeaps (navweaps.com) and John Campbell, Naval Weapons of World War Two (1985), not held against them: UNSURE."
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "name": "Griffin",
+  "navy": "unitedStates",
+  "type": "tender",
+  "asOf": "1941-12-07",
+  "displacement": {
+    "standardTons": 8600,
+    "fullLoadTons": 14500
+  },
+  "dimensions": {
+    "lengthM": 150,
+    "beamM": 21.2,
+    "draughtM": 7.3
+  },
+  "machinery": {
+    "shaftHorsepower": 8500,
+    "shafts": 1,
+    "boilers": 2,
+    "maxSpeedKnots": 16.5
+  },
+  "fuel": {
+    "tons": 1500,
+    "enduranceNmi": 12000,
+    "atKnots": 12
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 1,
+    "engineRooms": 1,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "usn-5in-38-mark-12",
+      "mounts": 1,
+      "barrels": 1,
+      "placing": "centreline",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-3in-50-mark-10",
+      "mounts": 4,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 900,
+  "sources": [
+    "Wikipedia, \"USS Griffin (AS-13)\", and the works it cites, as remembered.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+  ],
+  "notes": "The submarine tenders converted from C3 cargo hulls. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+}

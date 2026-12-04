@@ -1,0 +1,23 @@
+{
+  "name": "10 cm/50 Type 88",
+  "navy": "japan",
+  "calibreMm": 100,
+  "barrelLengthCalibres": 50,
+  "shells": [
+    {
+      "kind": "highExplosive",
+      "weightKg": 13,
+      "burstingChargeKg": 0.95,
+      "muzzleVelocityMps": 885
+    }
+  ],
+  "roundsPerMinute": 10,
+  "maxRange": {
+    "yards": 17700,
+    "elevationDegrees": 45
+  },
+  "published": [],
+  "sources": [
+    "Entered from memory of NavWeaps (navweaps.com) and John Campbell, Naval Weapons of World War Two (1985), not held against them: UNSURE."
+  ]
+}

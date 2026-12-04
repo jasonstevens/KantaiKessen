@@ -1,0 +1,18 @@
+{
+  "name": "Nields",
+  "class": "benson",
+  "navy": "unitedStates",
+  "commissioned": "1943-01-15",
+  "joins": {
+    "date": "1943-04-11",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold and broken up for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Nields (DD-616)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

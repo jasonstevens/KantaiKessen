@@ -1,0 +1,18 @@
+{
+  "name": "Hugh W. Hadley",
+  "class": "allen-m-sumner",
+  "navy": "unitedStates",
+  "commissioned": "1944-11-25",
+  "joins": {
+    "date": "1945-02-21",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Severely damaged by MXY-7 kamikaze aircraft, scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"USS Hugh W. Hadley (DD-774)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Little",
+  "class": "fletcher",
+  "navy": "unitedStates",
+  "commissioned": "1944-08-19",
+  "joins": {
+    "date": "1944-11-11",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-05-03",
+    "how": "Sunk by Kamikaze"
+  },
+  "sources": [
+    "Wikipedia, \"USS Little (DD-803)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

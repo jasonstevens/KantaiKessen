@@ -1,0 +1,19 @@
+{
+  "name": "Bismarck Sea",
+  "class": "casablanca",
+  "navy": "unitedStates",
+  "commissioned": "1944-05-20",
+  "joins": {
+    "date": "1944-07-01",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-02-21",
+    "how": "Sunk during the Battle of Iwo Jima by kamikaze aircraft"
+  },
+  "sources": [
+    "Wikipedia, \"USS Bismarck Sea (CVE-95)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Swanson",
+  "class": "gleaves",
+  "navy": "unitedStates",
+  "commissioned": "1941-05-29",
+  "joins": {
+    "date": "1944-10-20",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Swanson (DD-443)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

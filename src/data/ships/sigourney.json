@@ -1,0 +1,18 @@
+{
+  "name": "Sigourney",
+  "class": "fletcher",
+  "navy": "unitedStates",
+  "commissioned": "1943-06-29",
+  "joins": {
+    "date": "1943-10-03",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Sigourney (DD-643)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

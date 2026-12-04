@@ -1,0 +1,107 @@
+{
+  "name": "Alaska",
+  "navy": "unitedStates",
+  "type": "battlecruiser",
+  "asOf": "1944-06-17",
+  "displacement": {
+    "standardTons": 29779,
+    "fullLoadTons": 34253
+  },
+  "dimensions": {
+    "lengthM": 246.4,
+    "beamM": 27.8,
+    "draughtM": 9.7
+  },
+  "machinery": {
+    "shaftHorsepower": 150000,
+    "shafts": 4,
+    "boilers": 8,
+    "maxSpeedKnots": 33
+  },
+  "fuel": {
+    "tons": 3710,
+    "enduranceNmi": 12000,
+    "atKnots": 15
+  },
+  "armour": {
+    "belt": 229,
+    "deck": 102,
+    "turretFace": 325,
+    "barbette": 330,
+    "conningTower": 269
+  },
+  "layout": {
+    "boilerRooms": 4,
+    "engineRooms": 2,
+    "unitMachinery": true,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "usn-12in-50-mark-8",
+      "barrels": 3,
+      "station": 0.24,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 45,
+      "roundsPerGun": 166
+    },
+    {
+      "name": "2",
+      "gun": "usn-12in-50-mark-8",
+      "barrels": 3,
+      "station": 0.32,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 45,
+      "roundsPerGun": 166
+    },
+    {
+      "name": "3",
+      "gun": "usn-12in-50-mark-8",
+      "barrels": 3,
+      "station": 0.72,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 45,
+      "roundsPerGun": 166
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "usn-5in-38-mark-12",
+      "mounts": 6,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-40mm-56-bofors",
+      "mounts": 14,
+      "barrels": 4,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-20mm-70-oerlikon",
+      "mounts": 34,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 4,
+    "catapults": 2,
+    "floatplane": "os2u-3"
+  },
+  "crew": 1517,
+  "sources": [
+    "Wikipedia, \"Alaska-class cruiser\", and the works it cites, as remembered.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+  ],
+  "notes": "Rated a large cruiser by her navy; a battlecruiser here for want of a type of her own. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+}

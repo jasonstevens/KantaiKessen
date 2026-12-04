@@ -1,0 +1,18 @@
+{
+  "name": "McLanahan",
+  "class": "benson",
+  "navy": "unitedStates",
+  "commissioned": "1942-12-19",
+  "joins": {
+    "date": "1943-02-19",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"USS McLanahan (DD-615)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

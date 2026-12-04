@@ -84,14 +84,25 @@ export interface ShipModel {
 
 /** Typical figures by type where the class's data has none. One per line, in name order. */
 const BY_TYPE: Record<ShipType, { gmM: number; reserve: number }> = {
+  armedMerchantCruiser: { gmM: 1, reserve: 0.3 },
   battlecruiser: { gmM: 2.2, reserve: 0.42 },
   battleship: { gmM: 2.5, reserve: 0.45 },
+  cargoShip: { gmM: 1, reserve: 0.28 },
   destroyer: { gmM: 0.75, reserve: 0.33 },
+  escort: { gmM: 0.8, reserve: 0.32 },
   escortCarrier: { gmM: 1.5, reserve: 0.38 },
   fleetCarrier: { gmM: 2, reserve: 0.4 },
   heavyCruiser: { gmM: 1.4, reserve: 0.4 },
   lightCarrier: { gmM: 1.5, reserve: 0.38 },
   lightCruiser: { gmM: 1.1, reserve: 0.38 },
+  minelayer: { gmM: 0.9, reserve: 0.32 },
+  oiler: { gmM: 1.2, reserve: 0.25 },
+  repairShip: { gmM: 1, reserve: 0.3 },
+  seaplaneCarrier: { gmM: 1.2, reserve: 0.35 },
+  seaplaneTender: { gmM: 1.1, reserve: 0.32 },
+  submarine: { gmM: 0.4, reserve: 0.2 },
+  tender: { gmM: 1, reserve: 0.3 },
+  transport: { gmM: 1, reserve: 0.3 },
 }
 
 /** How much of a space water can fill. One per line, in name order. */

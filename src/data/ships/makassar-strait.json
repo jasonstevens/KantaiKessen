@@ -1,0 +1,17 @@
+{
+  "name": "Makassar Strait",
+  "class": "casablanca",
+  "navy": "unitedStates",
+  "commissioned": "1944-04-27",
+  "joins": {
+    "date": "1944-06-06",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Makassar Strait (CVE-91)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

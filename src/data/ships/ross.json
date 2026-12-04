@@ -1,0 +1,17 @@
+{
+  "name": "Ross",
+  "class": "fletcher",
+  "navy": "unitedStates",
+  "commissioned": "1944-02-21",
+  "joins": {
+    "date": "1944-05-05",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Ross (DD-563)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

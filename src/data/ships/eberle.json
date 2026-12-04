@@ -1,0 +1,18 @@
+{
+  "name": "Eberle",
+  "class": "gleaves",
+  "navy": "unitedStates",
+  "commissioned": "1940-12-04",
+  "joins": {
+    "date": "1945-06-08",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to Greece"
+  },
+  "sources": [
+    "Wikipedia, \"USS Eberle (DD-430)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

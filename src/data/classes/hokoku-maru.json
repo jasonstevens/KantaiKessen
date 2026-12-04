@@ -1,0 +1,85 @@
+{
+  "name": "Hokoku Maru",
+  "navy": "japan",
+  "type": "armedMerchantCruiser",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 13000,
+    "fullLoadTons": 20000
+  },
+  "dimensions": {
+    "lengthM": 160.8,
+    "beamM": 20.2,
+    "draughtM": 8.8
+  },
+  "machinery": {
+    "shaftHorsepower": 13000,
+    "shafts": 2,
+    "boilers": 2,
+    "maxSpeedKnots": 20.9,
+    "diesel": true
+  },
+  "fuel": {
+    "tons": 3000,
+    "enduranceNmi": 20000,
+    "atKnots": 15
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 1,
+    "engineRooms": 1,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "ijn-14cm-50-3rd-year-type",
+      "mounts": 8,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": false
+    },
+    {
+      "gun": "ijn-8cm-40-3rd-year-type",
+      "mounts": 2,
+      "barrels": 1,
+      "placing": "centreline",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 2,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "ijn-53cm-6th-year-type",
+      "mounts": 2,
+      "tubes": 2,
+      "placing": "sides",
+      "reloads": 0
+    }
+  ],
+  "aircraft": {
+    "carried": 2,
+    "catapults": 0,
+    "floatplane": "e7k2"
+  },
+  "crew": 350,
+  "sources": [
+    "Wikipedia, \"Hōkoku Maru-class ocean liner\", and the works it cites, as remembered.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+  ],
+  "notes": "Tonnage is a judgement from her 10,438 gross tons. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+}

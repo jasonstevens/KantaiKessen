@@ -1,0 +1,23 @@
+{
+  "name": "4\"/40 QF Mark XII",
+  "navy": "britain",
+  "calibreMm": 101.6,
+  "barrelLengthCalibres": 40,
+  "shells": [
+    {
+      "kind": "semiArmourPiercing",
+      "weightKg": 15.9,
+      "burstingChargeKg": 0.6,
+      "muzzleVelocityMps": 573
+    }
+  ],
+  "roundsPerMinute": 10,
+  "maxRange": {
+    "yards": 10450,
+    "elevationDegrees": 20
+  },
+  "published": [],
+  "sources": [
+    "Entered from memory of NavWeaps (navweaps.com) and John Campbell, Naval Weapons of World War Two (1985), not held against them: UNSURE."
+  ]
+}

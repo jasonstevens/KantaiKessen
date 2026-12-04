@@ -1,0 +1,18 @@
+{
+  "name": "Charles S. Sperry",
+  "class": "allen-m-sumner",
+  "navy": "unitedStates",
+  "commissioned": "1944-05-17",
+  "joins": {
+    "date": "1944-12-28",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold to Chile"
+  },
+  "sources": [
+    "Wikipedia, \"USS Charles S. Sperry (DD-697)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

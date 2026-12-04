@@ -1,0 +1,21 @@
+{
+  "name": "53 cm Type 95",
+  "navy": "japan",
+  "diameterMm": 533,
+  "warheadKg": 405,
+  "settings": [
+    {
+      "knots": 49,
+      "rangeYards": 9850
+    },
+    {
+      "knots": 45,
+      "rangeYards": 13100
+    }
+  ],
+  "wake": "faint",
+  "faults": [],
+  "sources": [
+    "Entered from memory of NavWeaps (navweaps.com) and John Campbell, Naval Weapons of World War Two (1985), not held against them: UNSURE."
+  ]
+}

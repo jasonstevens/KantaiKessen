@@ -1,0 +1,17 @@
+{
+  "name": "Wilkes-Barre",
+  "class": "cleveland",
+  "navy": "unitedStates",
+  "commissioned": "1944-07-01",
+  "joins": {
+    "date": "1944-10-23",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Wilkes-Barre (CL-103)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

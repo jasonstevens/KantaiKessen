@@ -1,0 +1,13 @@
+{
+  "name": "Buchanan",
+  "class": "gleaves",
+  "navy": "unitedStates",
+  "commissioned": "1942-03-21",
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to Turkey"
+  },
+  "sources": [
+    "Wikipedia, \"USS Buchanan (DD-484)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

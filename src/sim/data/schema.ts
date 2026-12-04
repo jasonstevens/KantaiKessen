@@ -24,14 +24,25 @@ const navy = z.enum(NAVIES)
 
 /** One per line, in name order. */
 export const SHIP_TYPES = [
+  'armedMerchantCruiser',
   'battlecruiser',
   'battleship',
+  'cargoShip',
   'destroyer',
+  'escort',
   'escortCarrier',
   'fleetCarrier',
   'heavyCruiser',
   'lightCarrier',
   'lightCruiser',
+  'minelayer',
+  'oiler',
+  'repairShip',
+  'seaplaneCarrier',
+  'seaplaneTender',
+  'submarine',
+  'tender',
+  'transport',
 ] as const
 
 /** A shell a gun fires. Range tables are generated for the first one listed (`scripts/ballistics.ts`). */
@@ -178,8 +189,10 @@ export const classSchema = z.strictObject({
   machinery: z.strictObject({
     shaftHorsepower: z.number().positive(),
     shafts: z.number().int().min(1).max(4),
+    /** A motor ship's main engines are counted here, and its engine rooms as boiler rooms, with `diesel` set. */
     boilers: z.number().int().positive(),
     maxSpeedKnots: z.number().positive(),
+    diesel: z.boolean().optional(),
   }),
   fuel: z.strictObject({ tons: z.number().positive(), enduranceNmi: z.number().positive(), atKnots: z.number().positive() }),
   /** Greatest thicknesses in millimetres; 0 where the class had none. */
@@ -216,6 +229,10 @@ export const classSchema = z.strictObject({
     flightDeck: z.strictObject({ lengthM: z.number().positive(), widthM: z.number().positive(), lifts: z.number().int().positive(), hangarDecks: z.number().int().positive() }).optional(),
   }),
   crew: z.number().int().positive(),
+  /** A submarine under water: her best speed, how far her battery took her and at what speed, and her test depth. */
+  submerged: z.strictObject({ maxSpeedKnots: z.number().positive(), enduranceNmi: z.number().positive(), atKnots: z.number().positive(), testDepthM: z.number().positive() }).optional(),
+  /** What an auxiliary or merchant ship carried: cargo, oil for other ships, troops, aircraft as cargo. */
+  carries: z.strictObject({ cargoTons: z.number().min(0).optional(), oilTons: z.number().min(0).optional(), troops: z.number().int().min(0).optional(), aircraft: z.number().int().min(0).optional() }).optional(),
   ...sourced,
 })
 
@@ -250,6 +267,12 @@ export const shipSchema = z.strictObject({
   class: id,
   navy,
   commissioned: date,
+  /**
+   * When and where she joined the theatre, for a ship that commissioned or came out after 8 June 1942, and when
+   * she left it for good where she did. A ship that never came is not in the data.
+   */
+  joins: z.strictObject({ date, base: id, fix: z.enum(['recorded', 'estimated']) }).optional(),
+  leaves: date.optional(),
   /** The radar sets she carried, each from the day it was fitted until the day it was taken out, if it was. */
   sensors: z.array(z.strictObject({ sensor: id, from: date, until: date.optional() })).optional(),
   /** What became of it, for the score against history; the war itself may go otherwise. */

@@ -1,0 +1,83 @@
+{
+  "name": "Cachalot",
+  "navy": "unitedStates",
+  "type": "submarine",
+  "asOf": "1941-12-07",
+  "displacement": {
+    "standardTons": 1110,
+    "fullLoadTons": 1650
+  },
+  "dimensions": {
+    "lengthM": 82.9,
+    "beamM": 7.5,
+    "draughtM": 4.3
+  },
+  "machinery": {
+    "shaftHorsepower": 3100,
+    "shafts": 2,
+    "boilers": 2,
+    "maxSpeedKnots": 17,
+    "diesel": true
+  },
+  "fuel": {
+    "tons": 330,
+    "enduranceNmi": 9000,
+    "atKnots": 12
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 1,
+    "engineRooms": 1,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "usn-3in-50-mark-10",
+      "mounts": 1,
+      "barrels": 1,
+      "placing": "centreline",
+      "antiAircraft": false
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "usn-21in-mark-14",
+      "mounts": 1,
+      "tubes": 4,
+      "placing": "submerged",
+      "reloads": 8
+    },
+    {
+      "torpedo": "usn-21in-mark-14",
+      "mounts": 1,
+      "tubes": 2,
+      "placing": "submerged",
+      "reloads": 2
+    }
+  ],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 45,
+  "submerged": {
+    "maxSpeedKnots": 8,
+    "enduranceNmi": 50,
+    "atKnots": 5,
+    "testDepthM": 76
+  },
+  "sources": [
+    "Wikipedia, \"Cachalot-class submarine\", and the works it cites, as remembered.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+  ],
+  "notes": "Displacement is surfaced and submerged; the deck gun is listed with her batteries. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+}

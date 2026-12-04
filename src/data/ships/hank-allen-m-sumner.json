@@ -1,0 +1,18 @@
+{
+  "name": "Hank",
+  "class": "allen-m-sumner",
+  "navy": "unitedStates",
+  "commissioned": "1944-08-28",
+  "joins": {
+    "date": "1944-10-18",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "To Argentina"
+  },
+  "sources": [
+    "Wikipedia, \"USS Hank (DD-702)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

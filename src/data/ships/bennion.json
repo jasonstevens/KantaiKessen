@@ -1,0 +1,18 @@
+{
+  "name": "Bennion",
+  "class": "fletcher",
+  "navy": "unitedStates",
+  "commissioned": "1943-12-14",
+  "joins": {
+    "date": "1944-05-29",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Bennion (DD-662)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

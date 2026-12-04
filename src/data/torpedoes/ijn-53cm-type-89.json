@@ -1,0 +1,21 @@
+{
+  "name": "53 cm Type 89",
+  "navy": "japan",
+  "diameterMm": 533,
+  "warheadKg": 300,
+  "settings": [
+    {
+      "knots": 45,
+      "rangeYards": 6000
+    },
+    {
+      "knots": 35,
+      "rangeYards": 11000
+    }
+  ],
+  "wake": "visible",
+  "faults": [],
+  "sources": [
+    "Entered from memory of NavWeaps (navweaps.com) and John Campbell, Naval Weapons of World War Two (1985), not held against them: UNSURE."
+  ]
+}

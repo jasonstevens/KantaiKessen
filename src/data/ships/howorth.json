@@ -1,0 +1,17 @@
+{
+  "name": "Howorth",
+  "class": "fletcher",
+  "navy": "unitedStates",
+  "commissioned": "1944-04-03",
+  "joins": {
+    "date": "1944-07-22",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Howorth (DD-592)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

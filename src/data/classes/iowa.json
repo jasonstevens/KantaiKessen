@@ -1,0 +1,107 @@
+{
+  "name": "Iowa",
+  "navy": "unitedStates",
+  "type": "battleship",
+  "asOf": "1943-02-22",
+  "displacement": {
+    "standardTons": 48110,
+    "fullLoadTons": 57540
+  },
+  "dimensions": {
+    "lengthM": 270.4,
+    "beamM": 33,
+    "draughtM": 11
+  },
+  "machinery": {
+    "shaftHorsepower": 212000,
+    "shafts": 4,
+    "boilers": 8,
+    "maxSpeedKnots": 32.5
+  },
+  "fuel": {
+    "tons": 8841,
+    "enduranceNmi": 14890,
+    "atKnots": 15
+  },
+  "armour": {
+    "belt": 307,
+    "deck": 152,
+    "turretFace": 432,
+    "barbette": 439,
+    "conningTower": 439
+  },
+  "layout": {
+    "boilerRooms": 4,
+    "engineRooms": 4,
+    "unitMachinery": true,
+    "torpedoDefenceDepthM": 5.5,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "usn-16in-50-mark-7",
+      "barrels": 3,
+      "station": 0.25,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 45,
+      "roundsPerGun": 130
+    },
+    {
+      "name": "2",
+      "gun": "usn-16in-50-mark-7",
+      "barrels": 3,
+      "station": 0.33,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 45,
+      "roundsPerGun": 130
+    },
+    {
+      "name": "3",
+      "gun": "usn-16in-50-mark-7",
+      "barrels": 3,
+      "station": 0.7,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 45,
+      "roundsPerGun": 130
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "usn-5in-38-mark-12",
+      "mounts": 10,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-40mm-56-bofors",
+      "mounts": 15,
+      "barrels": 4,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-20mm-70-oerlikon",
+      "mounts": 60,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 3,
+    "catapults": 2,
+    "floatplane": "os2u-3"
+  },
+  "crew": 2700,
+  "sources": [
+    "Wikipedia, \"Iowa-class battleship\", and the works it cites, as remembered.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+  ],
+  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Altamaha",
+  "class": "bogue",
+  "navy": "unitedStates",
+  "commissioned": "1942-10-31",
+  "joins": {
+    "date": "1944-12-09",
+    "base": "sydney",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Allocated to the Royal Navy * Transferred to the Royal Navy"
+  },
+  "sources": [
+    "Wikipedia, \"USS Altamaha (CVE-6)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

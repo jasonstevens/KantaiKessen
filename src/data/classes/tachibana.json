@@ -1,0 +1,95 @@
+{
+  "name": "Tachibana",
+  "navy": "japan",
+  "type": "destroyer",
+  "asOf": "1945-01-20",
+  "displacement": {
+    "standardTons": 1289,
+    "fullLoadTons": 1580
+  },
+  "dimensions": {
+    "lengthM": 100,
+    "beamM": 9.35,
+    "draughtM": 3.4
+  },
+  "machinery": {
+    "shaftHorsepower": 19000,
+    "shafts": 2,
+    "boilers": 2,
+    "maxSpeedKnots": 27.3
+  },
+  "fuel": {
+    "tons": 370,
+    "enduranceNmi": 4680,
+    "atKnots": 16
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 2,
+    "engineRooms": 2,
+    "unitMachinery": true,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "ijn-12-7cm-40-type-89",
+      "barrels": 1,
+      "station": 0.14,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 90
+    },
+    {
+      "name": "2",
+      "gun": "ijn-12-7cm-40-type-89",
+      "barrels": 2,
+      "station": 0.86,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 90
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 4,
+      "barrels": 3,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 13,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "ijn-61cm-type-93",
+      "mounts": 1,
+      "tubes": 4,
+      "placing": "centreline",
+      "reloads": 0
+    }
+  ],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 211,
+  "sources": [
+    "Wikipedia, \"Tachibana-class destroyer\", and the works it cites, as remembered.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+  ],
+  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+}

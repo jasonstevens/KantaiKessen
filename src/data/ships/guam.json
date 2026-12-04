@@ -1,0 +1,18 @@
+{
+  "name": "Guam",
+  "class": "alaska",
+  "navy": "unitedStates",
+  "commissioned": "1944-09-17",
+  "joins": {
+    "date": "1945-01-17",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped in May 1961"
+  },
+  "sources": [
+    "Wikipedia, \"USS Guam (CB-2)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

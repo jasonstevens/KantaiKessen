@@ -1,0 +1,74 @@
+{
+  "name": "Chitose (as carriers)",
+  "navy": "japan",
+  "type": "lightCarrier",
+  "asOf": "1944-01-01",
+  "displacement": {
+    "standardTons": 11190,
+    "fullLoadTons": 15300
+  },
+  "dimensions": {
+    "lengthM": 192.5,
+    "beamM": 20.8,
+    "draughtM": 7.5
+  },
+  "machinery": {
+    "shaftHorsepower": 56800,
+    "shafts": 2,
+    "boilers": 4,
+    "maxSpeedKnots": 29
+  },
+  "fuel": {
+    "tons": 2600,
+    "enduranceNmi": 11000,
+    "atKnots": 18
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 2,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "ijn-12-7cm-40-type-89",
+      "mounts": 4,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 10,
+      "barrels": 3,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 30,
+    "catapults": 0,
+    "flightDeck": {
+      "lengthM": 180,
+      "widthM": 23,
+      "lifts": 2,
+      "hangarDecks": 1
+    }
+  },
+  "crew": 800,
+  "sources": [
+    "Wikipedia, \"Chitose-class aircraft carrier\", and the works it cites, as remembered.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+  ],
+  "notes": "Chitose and Chiyoda as rebuilt from seaplane carriers in 1943; turbines and diesels together. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Fullam",
+  "class": "fletcher",
+  "navy": "unitedStates",
+  "commissioned": "1943-03-02",
+  "joins": {
+    "date": "1943-06-28",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Fullam (DD-474)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

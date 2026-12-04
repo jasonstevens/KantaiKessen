@@ -1,0 +1,19 @@
+{
+  "name": "Zellars",
+  "class": "allen-m-sumner",
+  "navy": "unitedStates",
+  "commissioned": "1944-10-25",
+  "joins": {
+    "date": "1945-03-15",
+    "base": "pearl-harbor",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "To Iran"
+  },
+  "sources": [
+    "Wikipedia, \"USS Zellars (DD-777)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+}

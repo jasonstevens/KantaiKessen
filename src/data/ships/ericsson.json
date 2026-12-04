@@ -1,0 +1,12 @@
+{
+  "name": "Ericsson",
+  "class": "gleaves",
+  "navy": "unitedStates",
+  "commissioned": "1941-03-13",
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Ericsson (DD-440)\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

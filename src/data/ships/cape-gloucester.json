@@ -1,0 +1,18 @@
+{
+  "name": "Cape Gloucester",
+  "class": "commencement-bay",
+  "navy": "unitedStates",
+  "commissioned": "1945-03-05",
+  "joins": {
+    "date": "1945-06-29",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped, 1971"
+  },
+  "sources": [
+    "Wikipedia, \"USS Cape Gloucester\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

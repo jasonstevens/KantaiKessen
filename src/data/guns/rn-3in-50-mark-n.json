@@ -1,0 +1,23 @@
+{
+  "name": "3\"/50 (American, in lend-lease ships)",
+  "navy": "britain",
+  "calibreMm": 76.2,
+  "barrelLengthCalibres": 50,
+  "shells": [
+    {
+      "kind": "highExplosive",
+      "weightKg": 5.9,
+      "burstingChargeKg": 0.34,
+      "muzzleVelocityMps": 823
+    }
+  ],
+  "roundsPerMinute": 15,
+  "maxRange": {
+    "yards": 14600,
+    "elevationDegrees": 43
+  },
+  "published": [],
+  "sources": [
+    "Entered from memory of NavWeaps (navweaps.com) and John Campbell, Naval Weapons of World War Two (1985), not held against them: UNSURE."
+  ]
+}

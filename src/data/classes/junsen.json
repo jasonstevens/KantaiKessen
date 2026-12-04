@@ -1,0 +1,83 @@
+{
+  "name": "Junsen (cruiser submarines)",
+  "navy": "japan",
+  "type": "submarine",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 2135,
+    "fullLoadTons": 2791
+  },
+  "dimensions": {
+    "lengthM": 97.5,
+    "beamM": 9.2,
+    "draughtM": 5
+  },
+  "machinery": {
+    "shaftHorsepower": 6000,
+    "shafts": 2,
+    "boilers": 2,
+    "maxSpeedKnots": 18,
+    "diesel": true
+  },
+  "fuel": {
+    "tons": 580,
+    "enduranceNmi": 24400,
+    "atKnots": 10
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 1,
+    "engineRooms": 1,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "ijn-14cm-40-11th-year-type",
+      "mounts": 2,
+      "barrels": 1,
+      "placing": "centreline",
+      "antiAircraft": false
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "ijn-53cm-type-89",
+      "mounts": 1,
+      "tubes": 4,
+      "placing": "submerged",
+      "reloads": 10
+    },
+    {
+      "torpedo": "ijn-53cm-type-89",
+      "mounts": 1,
+      "tubes": 2,
+      "placing": "submerged",
+      "reloads": 4
+    }
+  ],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 92,
+  "submerged": {
+    "maxSpeedKnots": 8,
+    "enduranceNmi": 60,
+    "atKnots": 3,
+    "testDepthM": 80
+  },
+  "sources": [
+    "Wikipedia, \"Junsen type submarine\", and the works it cites, as remembered.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+  ],
+  "notes": "Stands for all the Junsen types, on the figures of the first; the later ones carried a floatplane, which is not given here. Displacement is surfaced and submerged. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+}

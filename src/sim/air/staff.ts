@@ -25,14 +25,25 @@ const STRIKE_REPORT_SECONDS = 3 * 3600
 const STRIKE_DAYLIGHT_SECONDS = 4 * 3600
 
 const SHIP_WORTH: Record<ShipType, number> = {
+  armedMerchantCruiser: 1,
   battlecruiser: 5,
   battleship: 5,
+  cargoShip: 1,
   destroyer: 0.5,
+  escort: 0.3,
   escortCarrier: 6,
   fleetCarrier: 12,
   heavyCruiser: 2,
   lightCarrier: 8,
   lightCruiser: 1.2,
+  minelayer: 0.5,
+  oiler: 2.5,
+  repairShip: 1.5,
+  seaplaneCarrier: 3,
+  seaplaneTender: 2,
+  submarine: 0.6,
+  tender: 1.5,
+  transport: 2,
 }
 
 const airRadar = new WeakMap<object, Map<string, { from: number; until: number; rangeNmi: number }[]>>()

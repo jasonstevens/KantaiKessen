@@ -1,0 +1,19 @@
+{
+  "name": "Ōnami",
+  "class": "yugumo",
+  "navy": "japan",
+  "commissioned": "1943-01-20",
+  "joins": {
+    "date": "1943-01-20",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-11-25"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Ōnami (1942)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+}

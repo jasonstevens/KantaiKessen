@@ -1,0 +1,61 @@
+{
+  "name": "Altair",
+  "navy": "unitedStates",
+  "type": "tender",
+  "asOf": "1941-12-07",
+  "displacement": {
+    "standardTons": 6250,
+    "fullLoadTons": 13925
+  },
+  "dimensions": {
+    "lengthM": 129.2,
+    "beamM": 16.5,
+    "draughtM": 6.1
+  },
+  "machinery": {
+    "shaftHorsepower": 2500,
+    "shafts": 1,
+    "boilers": 3,
+    "maxSpeedKnots": 10.5
+  },
+  "fuel": {
+    "tons": 1000,
+    "enduranceNmi": 6000,
+    "atKnots": 10
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 2,
+    "engineRooms": 1,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "usn-5in-51-mark-8",
+      "mounts": 4,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": false
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 481,
+  "sources": [
+    "Wikipedia, \"Altair-class destroyer tender\", and the works it cites, as remembered.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+  ],
+  "notes": "Destroyer tenders; Rigel served as a repair ship. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+}

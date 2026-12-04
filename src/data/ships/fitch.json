@@ -1,0 +1,17 @@
+{
+  "name": "Fitch",
+  "class": "gleaves",
+  "navy": "unitedStates",
+  "commissioned": "1942-02-03",
+  "joins": {
+    "date": "1942-11-24",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Fitch (DD-462)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

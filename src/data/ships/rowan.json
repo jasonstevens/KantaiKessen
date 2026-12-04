@@ -1,0 +1,18 @@
+{
+  "name": "Rowan",
+  "class": "gearing",
+  "navy": "unitedStates",
+  "commissioned": "1945-03-31",
+  "joins": {
+    "date": "1945-07-20",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to the Republic of China"
+  },
+  "sources": [
+    "Wikipedia, \"USS Rowan (DD-782)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Saint Paul",
+  "class": "baltimore",
+  "navy": "unitedStates",
+  "commissioned": "1945-02-17",
+  "joins": {
+    "date": "1945-05-15",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"USS Saint Paul (CA-73)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Bache",
+  "class": "fletcher",
+  "navy": "unitedStates",
+  "commissioned": "1942-11-14",
+  "joins": {
+    "date": "1943-03-04",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Bache (DD-470)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

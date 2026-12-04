@@ -18,6 +18,10 @@ Wikimedia Commons. Nothing is taken from another game's art.
 | Light carrier | Ryujo | `ryujo.jpg` | Commons, "Japanese aircraft carrier Ryujo, diagrams, 1935": US Navy recognition model drawings (Lot-2406-5). |
 | Light cruiser | Sendai class | `sendai.jpg` | Commons, "Oni-Sendai.jpg": ONI 41-42, November 1942. |
 
+The types added with the auxiliaries and submarines (armed merchant cruiser, cargo ship, escort, minelayer, oiler,
+repair ship, seaplane carrier, seaplane tender, submarine, tender, transport) borrow the nearest of the profiles above
+until a public-domain drawing of each is found: the script's `SOURCES` says which.
+
 A type added to the data needs a drawing here and a line in the script's `SOURCES`. Other profiles in the same
 series on Commons ("Category:ONI identification images"): Nagato, Ise, Mogami, Nachi, Aoba, Kuma, Natori, Tenryu,
 Yubari, Katori, Asashio, Mutsuki, Minekaze, and the US battleship classes.

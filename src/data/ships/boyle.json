@@ -1,0 +1,17 @@
+{
+  "name": "Boyle",
+  "class": "benson",
+  "navy": "unitedStates",
+  "commissioned": "1942-08-15",
+  "joins": {
+    "date": "1945-05-01",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Boyle (DD-600)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

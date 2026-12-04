@@ -1,0 +1,17 @@
+{
+  "name": "21\" Mark 18",
+  "navy": "unitedStates",
+  "diameterMm": 533,
+  "warheadKg": 261,
+  "settings": [
+    {
+      "knots": 29,
+      "rangeYards": 4000
+    }
+  ],
+  "wake": "faint",
+  "faults": [],
+  "sources": [
+    "Entered from memory of NavWeaps (navweaps.com) and John Campbell, Naval Weapons of World War Two (1985), not held against them: UNSURE."
+  ]
+}

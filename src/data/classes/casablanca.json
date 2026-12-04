@@ -1,0 +1,81 @@
+{
+  "name": "Casablanca",
+  "navy": "unitedStates",
+  "type": "escortCarrier",
+  "asOf": "1943-07-08",
+  "displacement": {
+    "standardTons": 7800,
+    "fullLoadTons": 10902
+  },
+  "dimensions": {
+    "lengthM": 156.1,
+    "beamM": 19.9,
+    "draughtM": 6.3
+  },
+  "machinery": {
+    "shaftHorsepower": 9000,
+    "shafts": 2,
+    "boilers": 4,
+    "maxSpeedKnots": 19
+  },
+  "fuel": {
+    "tons": 2228,
+    "enduranceNmi": 10240,
+    "atKnots": 15
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 2,
+    "engineRooms": 2,
+    "unitMachinery": true,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "usn-5in-38-mark-12",
+      "mounts": 1,
+      "barrels": 1,
+      "placing": "centreline",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-40mm-56-bofors",
+      "mounts": 8,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-20mm-70-oerlikon",
+      "mounts": 20,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 28,
+    "catapults": 1,
+    "flightDeck": {
+      "lengthM": 145.7,
+      "widthM": 24.4,
+      "lifts": 2,
+      "hangarDecks": 1
+    }
+  },
+  "crew": 860,
+  "sources": [
+    "Wikipedia, \"Casablanca-class escort carrier\", and the works it cites, as remembered.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+  ],
+  "notes": "Reciprocating engines, not turbines. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+}

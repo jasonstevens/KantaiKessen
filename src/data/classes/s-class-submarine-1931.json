@@ -1,0 +1,76 @@
+{
+  "name": "S (submarine)",
+  "navy": "britain",
+  "type": "submarine",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 814,
+    "fullLoadTons": 990
+  },
+  "dimensions": {
+    "lengthM": 66.1,
+    "beamM": 7.2,
+    "draughtM": 4.4
+  },
+  "machinery": {
+    "shaftHorsepower": 1900,
+    "shafts": 2,
+    "boilers": 2,
+    "maxSpeedKnots": 14.75,
+    "diesel": true
+  },
+  "fuel": {
+    "tons": 70,
+    "enduranceNmi": 6000,
+    "atKnots": 10
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 1,
+    "engineRooms": 1,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "rn-3in-45-20cwt-mark-i",
+      "mounts": 1,
+      "barrels": 1,
+      "placing": "centreline",
+      "antiAircraft": false
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "rn-21in-mark-viii",
+      "mounts": 2,
+      "tubes": 3,
+      "placing": "submerged",
+      "reloads": 6
+    }
+  ],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 48,
+  "submerged": {
+    "maxSpeedKnots": 9,
+    "enduranceNmi": 120,
+    "atKnots": 3,
+    "testDepthM": 91
+  },
+  "sources": [
+    "Wikipedia, \"British S-class submarine (1931)\", and the works it cites, as remembered.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+  ],
+  "notes": "Displacement is surfaced and submerged; the deck gun is listed with her batteries. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+}

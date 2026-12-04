@@ -1,0 +1,88 @@
+{
+  "name": "Essex",
+  "navy": "unitedStates",
+  "type": "fleetCarrier",
+  "asOf": "1942-12-31",
+  "displacement": {
+    "standardTons": 27100,
+    "fullLoadTons": 36380
+  },
+  "dimensions": {
+    "lengthM": 265.8,
+    "beamM": 28.3,
+    "draughtM": 8.7
+  },
+  "machinery": {
+    "shaftHorsepower": 150000,
+    "shafts": 4,
+    "boilers": 8,
+    "maxSpeedKnots": 33
+  },
+  "fuel": {
+    "tons": 6330,
+    "enduranceNmi": 15000,
+    "atKnots": 15
+  },
+  "armour": {
+    "belt": 102,
+    "deck": 64,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 38
+  },
+  "layout": {
+    "boilerRooms": 4,
+    "engineRooms": 2,
+    "unitMachinery": true,
+    "torpedoDefenceDepthM": 5.2,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "usn-5in-38-mark-12",
+      "mounts": 4,
+      "barrels": 2,
+      "placing": "centreline",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-5in-38-mark-12",
+      "mounts": 4,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-40mm-56-bofors",
+      "mounts": 8,
+      "barrels": 4,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-20mm-70-oerlikon",
+      "mounts": 46,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 90,
+    "catapults": 2,
+    "flightDeck": {
+      "lengthM": 262.7,
+      "widthM": 32.9,
+      "lifts": 3,
+      "hangarDecks": 1
+    }
+  },
+  "crew": 2600,
+  "sources": [
+    "Wikipedia, \"Essex-class aircraft carrier\", and the works it cites, as remembered.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+  ],
+  "notes": "As the first ships completed; the long-bow ships and the later anti-aircraft fits are not told apart. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+}

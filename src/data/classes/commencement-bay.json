@@ -1,0 +1,88 @@
+{
+  "name": "Commencement Bay",
+  "navy": "unitedStates",
+  "type": "escortCarrier",
+  "asOf": "1944-11-27",
+  "displacement": {
+    "standardTons": 11373,
+    "fullLoadTons": 24275
+  },
+  "dimensions": {
+    "lengthM": 169.9,
+    "beamM": 22.9,
+    "draughtM": 8.5
+  },
+  "machinery": {
+    "shaftHorsepower": 16000,
+    "shafts": 2,
+    "boilers": 4,
+    "maxSpeedKnots": 19
+  },
+  "fuel": {
+    "tons": 3134,
+    "enduranceNmi": 8320,
+    "atKnots": 15
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 2,
+    "engineRooms": 2,
+    "unitMachinery": true,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "usn-5in-38-mark-12",
+      "mounts": 2,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-40mm-56-bofors",
+      "mounts": 3,
+      "barrels": 4,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-40mm-56-bofors",
+      "mounts": 12,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-20mm-70-oerlikon",
+      "mounts": 20,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 33,
+    "catapults": 2,
+    "flightDeck": {
+      "lengthM": 152.7,
+      "widthM": 24.4,
+      "lifts": 2,
+      "hangarDecks": 1
+    }
+  },
+  "crew": 1066,
+  "sources": [
+    "Wikipedia, \"Commencement Bay-class escort carrier\", and the works it cites, as remembered.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+  ],
+  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+}

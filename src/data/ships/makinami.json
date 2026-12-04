@@ -1,0 +1,20 @@
+{
+  "name": "Makinami",
+  "class": "yugumo",
+  "navy": "japan",
+  "commissioned": "1942-08-18",
+  "joins": {
+    "date": "1942-08-18",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-11-25",
+    "how": "Sunk in Battle of Cape St"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Makinami (1941)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+}

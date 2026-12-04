@@ -1,0 +1,19 @@
+{
+  "name": "Nicholson",
+  "class": "gleaves",
+  "navy": "unitedStates",
+  "commissioned": "1941-06-03",
+  "joins": {
+    "date": "1945-02-15",
+    "base": "pearl-harbor",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to Italy, *"
+  },
+  "sources": [
+    "Wikipedia, \"USS Nicholson (DD-442)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+}

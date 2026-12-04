@@ -1,0 +1,18 @@
+{
+  "name": "Metcalf",
+  "class": "fletcher",
+  "navy": "unitedStates",
+  "commissioned": "1944-11-18",
+  "joins": {
+    "date": "1945-02-19",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Metcalf (DD-595)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

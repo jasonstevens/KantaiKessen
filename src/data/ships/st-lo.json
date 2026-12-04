@@ -1,0 +1,19 @@
+{
+  "name": "St. Lo",
+  "class": "casablanca",
+  "navy": "unitedStates",
+  "commissioned": "1943-10-23",
+  "joins": {
+    "date": "1943-11-13",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-10-25",
+    "how": "Sunk by kamikaze aircraft"
+  },
+  "sources": [
+    "Wikipedia, \"USS St. Lo (CVE-63)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

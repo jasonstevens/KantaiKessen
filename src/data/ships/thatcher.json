@@ -1,0 +1,18 @@
+{
+  "name": "Thatcher",
+  "class": "fletcher",
+  "navy": "unitedStates",
+  "commissioned": "1943-02-10",
+  "joins": {
+    "date": "1943-07-31",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Thatcher (DD-514)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

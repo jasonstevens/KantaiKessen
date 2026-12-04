@@ -1,0 +1,23 @@
+{
+  "name": "10 cm/65 Type 98",
+  "navy": "japan",
+  "calibreMm": 100,
+  "barrelLengthCalibres": 65,
+  "shells": [
+    {
+      "kind": "highExplosive",
+      "weightKg": 13,
+      "burstingChargeKg": 0.95,
+      "muzzleVelocityMps": 1000
+    }
+  ],
+  "roundsPerMinute": 15,
+  "maxRange": {
+    "yards": 21300,
+    "elevationDegrees": 45
+  },
+  "published": [],
+  "sources": [
+    "Entered from memory of NavWeaps (navweaps.com) and John Campbell, Naval Weapons of World War Two (1985), not held against them: UNSURE."
+  ]
+}

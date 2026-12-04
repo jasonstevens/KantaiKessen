@@ -1,0 +1,83 @@
+{
+  "name": "Type C (attack submarines)",
+  "navy": "japan",
+  "type": "submarine",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 2554,
+    "fullLoadTons": 3561
+  },
+  "dimensions": {
+    "lengthM": 109.3,
+    "beamM": 9.1,
+    "draughtM": 5.3
+  },
+  "machinery": {
+    "shaftHorsepower": 12400,
+    "shafts": 2,
+    "boilers": 2,
+    "maxSpeedKnots": 23.6,
+    "diesel": true
+  },
+  "fuel": {
+    "tons": 774,
+    "enduranceNmi": 14000,
+    "atKnots": 16
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 1,
+    "engineRooms": 1,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "ijn-14cm-40-11th-year-type",
+      "mounts": 1,
+      "barrels": 1,
+      "placing": "centreline",
+      "antiAircraft": false
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 1,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "ijn-53cm-type-95",
+      "mounts": 2,
+      "tubes": 4,
+      "placing": "submerged",
+      "reloads": 12
+    }
+  ],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 95,
+  "submerged": {
+    "maxSpeedKnots": 8,
+    "enduranceNmi": 60,
+    "atKnots": 3,
+    "testDepthM": 100
+  },
+  "sources": [
+    "Wikipedia, \"Type C submarine\", and the works it cites, as remembered.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+  ],
+  "notes": "Displacement is surfaced and submerged; the deck gun is listed with her batteries. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+}

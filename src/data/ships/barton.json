@@ -1,0 +1,17 @@
+{
+  "name": "Barton",
+  "class": "allen-m-sumner",
+  "navy": "unitedStates",
+  "commissioned": "1943-12-30",
+  "joins": {
+    "date": "1944-07-10",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Barton (DD-722)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

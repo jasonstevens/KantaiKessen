@@ -1,0 +1,18 @@
+{
+  "name": "Siboney",
+  "class": "commencement-bay",
+  "navy": "unitedStates",
+  "commissioned": "1945-05-14",
+  "joins": {
+    "date": "1945-05-31",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped 1971"
+  },
+  "sources": [
+    "Wikipedia, \"USS Siboney (CVE-112)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

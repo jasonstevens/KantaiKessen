@@ -1,0 +1,17 @@
+{
+  "name": "Independence",
+  "class": "independence",
+  "navy": "unitedStates",
+  "commissioned": "1943-01-14",
+  "joins": {
+    "date": "1943-07-03",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Independence (CVL-22)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

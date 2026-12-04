@@ -1,0 +1,19 @@
+{
+  "name": "Luce",
+  "class": "fletcher",
+  "navy": "unitedStates",
+  "commissioned": "1943-06-21",
+  "joins": {
+    "date": "1943-09-05",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-05-04",
+    "how": "Sunk by kamikazes"
+  },
+  "sources": [
+    "Wikipedia, \"USS Luce (DD-522)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

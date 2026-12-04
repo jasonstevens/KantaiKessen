@@ -1,0 +1,18 @@
+{
+  "name": "Strong",
+  "class": "fletcher",
+  "navy": "unitedStates",
+  "commissioned": "1942-08-07",
+  "joins": {
+    "date": "1943-01-27",
+    "base": "noumea",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-07-05"
+  },
+  "sources": [
+    "Wikipedia, \"USS Strong (DD-467)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

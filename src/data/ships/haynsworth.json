@@ -1,0 +1,18 @@
+{
+  "name": "Haynsworth",
+  "class": "allen-m-sumner",
+  "navy": "unitedStates",
+  "commissioned": "1944-06-22",
+  "joins": {
+    "date": "1944-12-16",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to Taiwan"
+  },
+  "sources": [
+    "Wikipedia, \"USS Haynsworth (DD-700)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

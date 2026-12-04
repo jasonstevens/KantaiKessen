@@ -1,0 +1,18 @@
+{
+  "name": "Willard Keith",
+  "class": "allen-m-sumner",
+  "navy": "unitedStates",
+  "commissioned": "1944-12-27",
+  "joins": {
+    "date": "1945-04-16",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "To Colombia"
+  },
+  "sources": [
+    "Wikipedia, \"USS Willard Keith (DD-775)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

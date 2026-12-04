@@ -1,0 +1,20 @@
+{
+  "name": "Longshaw",
+  "class": "fletcher",
+  "navy": "unitedStates",
+  "commissioned": "1943-12-04",
+  "joins": {
+    "date": "1944-01-15",
+    "base": "pearl-harbor",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "scuttled",
+    "date": "1945-05-18",
+    "how": "Scuttled after running aground and receiving heavy shore fire south of Naha"
+  },
+  "sources": [
+    "Wikipedia, \"USS Longshaw (DD-559)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+}

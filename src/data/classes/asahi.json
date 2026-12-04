@@ -1,0 +1,53 @@
+{
+  "name": "Asahi",
+  "navy": "japan",
+  "type": "repairShip",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 11441,
+    "fullLoadTons": 14765
+  },
+  "dimensions": {
+    "lengthM": 129.6,
+    "beamM": 22.9,
+    "draughtM": 8.3
+  },
+  "machinery": {
+    "shaftHorsepower": 15000,
+    "shafts": 2,
+    "boilers": 4,
+    "maxSpeedKnots": 12
+  },
+  "fuel": {
+    "tons": 1500,
+    "enduranceNmi": 4000,
+    "atKnots": 10
+  },
+  "armour": {
+    "belt": 229,
+    "deck": 64,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 2,
+    "engineRooms": 1,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 286,
+  "sources": [
+    "Wikipedia, \"Japanese battleship Asahi\", and the works it cites, as remembered.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+  ],
+  "notes": "The battleship of 1900, disarmed and a repair ship since 1937. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+}

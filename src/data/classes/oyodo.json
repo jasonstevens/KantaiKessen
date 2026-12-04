@@ -1,0 +1,88 @@
+{
+  "name": "Oyodo",
+  "navy": "japan",
+  "type": "lightCruiser",
+  "asOf": "1943-02-28",
+  "displacement": {
+    "standardTons": 8164,
+    "fullLoadTons": 11433
+  },
+  "dimensions": {
+    "lengthM": 192,
+    "beamM": 16.6,
+    "draughtM": 5.9
+  },
+  "machinery": {
+    "shaftHorsepower": 110000,
+    "shafts": 4,
+    "boilers": 6,
+    "maxSpeedKnots": 35
+  },
+  "fuel": {
+    "tons": 2360,
+    "enduranceNmi": 10600,
+    "atKnots": 18
+  },
+  "armour": {
+    "belt": 60,
+    "deck": 30,
+    "turretFace": 25,
+    "barbette": 25,
+    "conningTower": 40
+  },
+  "layout": {
+    "boilerRooms": 3,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "ijn-15-5cm-60-3rd-year-type",
+      "barrels": 3,
+      "station": 0.2,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 55
+    },
+    {
+      "name": "2",
+      "gun": "ijn-15-5cm-60-3rd-year-type",
+      "barrels": 3,
+      "station": 0.28,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 55
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "ijn-10cm-65-type-98",
+      "mounts": 4,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 6,
+      "barrels": 3,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 2,
+    "catapults": 1,
+    "floatplane": "e13a1"
+  },
+  "crew": 782,
+  "sources": [
+    "Wikipedia, \"Japanese cruiser Ōyodo\", and the works it cites, as remembered.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+  ],
+  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+}

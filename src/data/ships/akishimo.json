@@ -1,0 +1,19 @@
+{
+  "name": "Akishimo",
+  "class": "yugumo",
+  "navy": "japan",
+  "commissioned": "1944-03-11",
+  "joins": {
+    "date": "1944-03-11",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-11-14"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Akishimo\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+}

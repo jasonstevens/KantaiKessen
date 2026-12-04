@@ -1,0 +1,18 @@
+{
+  "name": "Savo Island",
+  "class": "casablanca",
+  "navy": "unitedStates",
+  "commissioned": "1944-02-03",
+  "joins": {
+    "date": "1944-09-06",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Savo Island (CVE-78)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Pringle",
+  "class": "fletcher",
+  "navy": "unitedStates",
+  "commissioned": "1942-09-15",
+  "joins": {
+    "date": "1943-02-06",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-04-16",
+    "how": "Sunk by Kamikaze off Okinawa"
+  },
+  "sources": [
+    "Wikipedia, \"USS Pringle (DD-477)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

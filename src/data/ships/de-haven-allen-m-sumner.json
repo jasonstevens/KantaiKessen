@@ -1,0 +1,18 @@
+{
+  "name": "De Haven",
+  "class": "allen-m-sumner",
+  "navy": "unitedStates",
+  "commissioned": "1944-03-31",
+  "joins": {
+    "date": "1944-08-03",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to South Korea"
+  },
+  "sources": [
+    "Wikipedia, \"USS De Haven (DD-727)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

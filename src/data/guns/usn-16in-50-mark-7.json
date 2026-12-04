@@ -1,0 +1,29 @@
+{
+  "name": "16\"/50 Mark 7",
+  "navy": "unitedStates",
+  "calibreMm": 406.4,
+  "barrelLengthCalibres": 50,
+  "shells": [
+    {
+      "kind": "armourPiercing",
+      "weightKg": 1225,
+      "burstingChargeKg": 18.4,
+      "muzzleVelocityMps": 762
+    },
+    {
+      "kind": "highExplosive",
+      "weightKg": 862,
+      "burstingChargeKg": 69.7,
+      "muzzleVelocityMps": 820
+    }
+  ],
+  "roundsPerMinute": 2,
+  "maxRange": {
+    "yards": 42345,
+    "elevationDegrees": 45
+  },
+  "published": [],
+  "sources": [
+    "Entered from memory of NavWeaps (navweaps.com) and John Campbell, Naval Weapons of World War Two (1985), not held against them: UNSURE."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Leutze",
+  "class": "fletcher",
+  "navy": "unitedStates",
+  "commissioned": "1944-03-04",
+  "joins": {
+    "date": "1944-06-15",
+    "base": "pearl-harbor",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Leutze (DD-481)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+}

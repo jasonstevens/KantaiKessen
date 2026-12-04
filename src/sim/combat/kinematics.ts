@@ -4,14 +4,25 @@ import { type Position, destination } from '../world/geometry.ts'
 
 /** How a ship of each type gathers way from rest, in knots a second. One per line, in name order. */
 const ACCELERATION: Record<ShipType, number> = {
+  armedMerchantCruiser: 0.05,
   battlecruiser: 0.07,
   battleship: 0.06,
+  cargoShip: 0.04,
   destroyer: 0.25,
+  escort: 0.2,
   escortCarrier: 0.05,
   fleetCarrier: 0.08,
   heavyCruiser: 0.12,
   lightCarrier: 0.08,
   lightCruiser: 0.15,
+  minelayer: 0.1,
+  oiler: 0.04,
+  repairShip: 0.04,
+  seaplaneCarrier: 0.06,
+  seaplaneTender: 0.05,
+  submarine: 0.12,
+  tender: 0.04,
+  transport: 0.04,
 }
 
 /** A ship's tactical diameter is about this many of her lengths. */

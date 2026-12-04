@@ -1,0 +1,23 @@
+{
+  "name": "40 mm/56 Bofors Mark 1 and 2",
+  "navy": "unitedStates",
+  "calibreMm": 40,
+  "barrelLengthCalibres": 56.25,
+  "shells": [
+    {
+      "kind": "highExplosive",
+      "weightKg": 0.9,
+      "burstingChargeKg": 0.068,
+      "muzzleVelocityMps": 881
+    }
+  ],
+  "roundsPerMinute": 120,
+  "maxRange": {
+    "yards": 11000,
+    "elevationDegrees": 42
+  },
+  "published": [],
+  "sources": [
+    "Entered from memory of NavWeaps (navweaps.com) and John Campbell, Naval Weapons of World War Two (1985), not held against them: UNSURE."
+  ]
+}

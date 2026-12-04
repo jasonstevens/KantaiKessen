@@ -1,0 +1,18 @@
+{
+  "name": "O'Brien",
+  "class": "allen-m-sumner",
+  "navy": "unitedStates",
+  "commissioned": "1944-02-25",
+  "joins": {
+    "date": "1944-06-24",
+    "base": "pearl-harbor",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS O'Brien (DD-725)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: four months after she commissioned, her article giving no day. UNSURE."
+}

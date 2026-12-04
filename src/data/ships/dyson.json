@@ -1,0 +1,18 @@
+{
+  "name": "Dyson",
+  "class": "fletcher",
+  "navy": "unitedStates",
+  "commissioned": "1942-12-30",
+  "joins": {
+    "date": "1943-05-14",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to West German Navy"
+  },
+  "sources": [
+    "Wikipedia, \"USS Dyson (DD-572)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

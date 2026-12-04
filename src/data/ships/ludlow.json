@@ -1,0 +1,18 @@
+{
+  "name": "Ludlow",
+  "class": "gleaves",
+  "navy": "unitedStates",
+  "commissioned": "1941-03-05",
+  "joins": {
+    "date": "1945-06-27",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to Greece"
+  },
+  "sources": [
+    "Wikipedia, \"USS Ludlow (DD-438)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

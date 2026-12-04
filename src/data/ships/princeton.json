@@ -1,0 +1,19 @@
+{
+  "name": "Princeton",
+  "class": "independence",
+  "navy": "unitedStates",
+  "commissioned": "1943-02-25",
+  "joins": {
+    "date": "1943-07-15",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "scuttled",
+    "date": "1944-10-24",
+    "how": "Scuttled after being severely damaged by Japanese air attack in the Battle of Leyte Gulf"
+  },
+  "sources": [
+    "Wikipedia, \"USS Princeton (CVL-23)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

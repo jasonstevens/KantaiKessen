@@ -40,14 +40,25 @@ interface Source {
 
 /** One per line, in name order. */
 const SOURCES: Record<ShipType, Source> = {
+  armedMerchantCruiser: { ship: 'Sangamon class', lengthM: 169, file: 'sangamon.png', crop: [12, 4, 604, 134], delta: 40, darkOnly: true },
   battlecruiser: { ship: 'Kongo class', lengthM: 222, file: 'kongo.png', crop: [10, 30, 1795, 395], delta: 90, darkOnly: true },
   battleship: { ship: 'Kongo class', lengthM: 222, file: 'kongo.png', crop: [10, 30, 1795, 395], delta: 90, darkOnly: true },
+  cargoShip: { ship: 'Sangamon class', lengthM: 169, file: 'sangamon.png', crop: [12, 4, 604, 134], delta: 40, darkOnly: true },
   destroyer: { ship: 'Fubuki class', lengthM: 118.4, file: 'fubuki.jpg', crop: [190, 70, 736, 154], delta: 22, darkOnly: true, open: 1, closeShape: 3 },
+  escort: { ship: 'Fubuki class', lengthM: 118.4, file: 'fubuki.jpg', crop: [190, 70, 736, 154], delta: 22, darkOnly: true, open: 1, closeShape: 3 },
   escortCarrier: { ship: 'Sangamon class', lengthM: 169, file: 'sangamon.png', crop: [12, 4, 604, 134], delta: 40, darkOnly: true },
   fleetCarrier: { ship: 'Shokaku class', lengthM: 257.5, file: 'shokaku.jpg', crop: [16, 25, 1284, 160], delta: 60, darkOnly: true, close: 5 },
   heavyCruiser: { ship: 'Takao class', lengthM: 203.8, file: 'takao.jpg', crop: [80, 84, 1622, 322], delta: 22, darkOnly: true, open: 1, closeShape: 3 },
   lightCarrier: { ship: 'Ryujo', lengthM: 180, file: 'ryujo.jpg', crop: [0, 12, 1920, 306], delta: 30, unevenPaper: true, blur: 2, open: 2 },
   lightCruiser: { ship: 'Sendai class', lengthM: 163, file: 'sendai.jpg', crop: [70, 84, 1250, 242], delta: 22, darkOnly: true, open: 1, closeShape: 3 },
+  minelayer: { ship: 'Sendai class', lengthM: 163, file: 'sendai.jpg', crop: [70, 84, 1250, 242], delta: 22, darkOnly: true, open: 1, closeShape: 3 },
+  oiler: { ship: 'Sangamon class', lengthM: 169, file: 'sangamon.png', crop: [12, 4, 604, 134], delta: 40, darkOnly: true },
+  repairShip: { ship: 'Sangamon class', lengthM: 169, file: 'sangamon.png', crop: [12, 4, 604, 134], delta: 40, darkOnly: true },
+  seaplaneCarrier: { ship: 'Ryujo', lengthM: 180, file: 'ryujo.jpg', crop: [0, 12, 1920, 306], delta: 30, unevenPaper: true, blur: 2, open: 2 },
+  seaplaneTender: { ship: 'Ryujo', lengthM: 180, file: 'ryujo.jpg', crop: [0, 12, 1920, 306], delta: 30, unevenPaper: true, blur: 2, open: 2 },
+  submarine: { ship: 'Fubuki class', lengthM: 118.4, file: 'fubuki.jpg', crop: [190, 70, 736, 154], delta: 22, darkOnly: true, open: 1, closeShape: 3 },
+  tender: { ship: 'Sangamon class', lengthM: 169, file: 'sangamon.png', crop: [12, 4, 604, 134], delta: 40, darkOnly: true },
+  transport: { ship: 'Sangamon class', lengthM: 169, file: 'sangamon.png', crop: [12, 4, 604, 134], delta: 40, darkOnly: true },
 }
 
 /** Path units to a metre. */

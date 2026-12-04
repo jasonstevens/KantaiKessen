@@ -1,0 +1,61 @@
+{
+  "name": "Lapwing",
+  "navy": "unitedStates",
+  "type": "seaplaneTender",
+  "asOf": "1941-12-07",
+  "displacement": {
+    "standardTons": 950,
+    "fullLoadTons": 1400
+  },
+  "dimensions": {
+    "lengthM": 57.6,
+    "beamM": 10.8,
+    "draughtM": 3
+  },
+  "machinery": {
+    "shaftHorsepower": 1400,
+    "shafts": 1,
+    "boilers": 2,
+    "maxSpeedKnots": 14
+  },
+  "fuel": {
+    "tons": 275,
+    "enduranceNmi": 6850,
+    "atKnots": 8
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 1,
+    "engineRooms": 1,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "usn-3in-50-mark-10",
+      "mounts": 2,
+      "barrels": 1,
+      "placing": "centreline",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 85,
+  "sources": [
+    "Wikipedia, \"Lapwing-class minesweeper\", and the works it cites, as remembered.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+  ],
+  "notes": "The old minesweepers serving as small seaplane tenders. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+}

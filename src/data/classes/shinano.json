@@ -1,0 +1,75 @@
+{
+  "name": "Shinano",
+  "navy": "japan",
+  "type": "fleetCarrier",
+  "asOf": "1944-11-19",
+  "displacement": {
+    "standardTons": 62000,
+    "fullLoadTons": 71890
+  },
+  "dimensions": {
+    "lengthM": 266,
+    "beamM": 36.3,
+    "draughtM": 10.3
+  },
+  "machinery": {
+    "shaftHorsepower": 150000,
+    "shafts": 4,
+    "boilers": 12,
+    "maxSpeedKnots": 27
+  },
+  "fuel": {
+    "tons": 9000,
+    "enduranceNmi": 10000,
+    "atKnots": 18
+  },
+  "armour": {
+    "belt": 205,
+    "deck": 100,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0,
+    "flightDeck": 75
+  },
+  "layout": {
+    "boilerRooms": 12,
+    "engineRooms": 4,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 5.1,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "ijn-12-7cm-40-type-89",
+      "mounts": 8,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 35,
+      "barrels": 3,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 47,
+    "catapults": 0,
+    "flightDeck": {
+      "lengthM": 256,
+      "widthM": 40,
+      "lifts": 2,
+      "hangarDecks": 1
+    }
+  },
+  "crew": 2400,
+  "sources": [
+    "Wikipedia, \"Japanese aircraft carrier Shinano\", and the works it cites, as remembered.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+  ],
+  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+}

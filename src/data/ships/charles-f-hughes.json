@@ -1,0 +1,17 @@
+{
+  "name": "Charles F. Hughes",
+  "class": "benson",
+  "navy": "unitedStates",
+  "commissioned": "1940-09-05",
+  "joins": {
+    "date": "1945-06-13",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Charles F. Hughes (DD-428)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

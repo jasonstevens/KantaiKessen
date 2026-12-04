@@ -1,0 +1,18 @@
+{
+  "name": "Block Island",
+  "class": "commencement-bay",
+  "navy": "unitedStates",
+  "commissioned": "1944-12-30",
+  "joins": {
+    "date": "1945-06-19",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"USS Block Island (CVE-106)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

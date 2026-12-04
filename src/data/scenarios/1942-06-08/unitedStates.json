@@ -233,6 +233,19 @@
         "lawrence"
       ],
       "notes": "Destroyers, at their flotilla's base or last known port."
+    },
+    {
+      "base": "pearl-harbor",
+      "ships": [
+        "wasp",
+        "san-juan",
+        "edison",
+        "ericsson",
+        "hambleton",
+        "aaron-ward",
+        "buchanan"
+      ],
+      "notes": "Placed by rule (b1): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
     }
   ],
   "laidUp": [
@@ -324,6 +337,302 @@
       "arrives": {
         "date": "1942-06-19",
         "base": "san-diego"
+      }
+    },
+    {
+      "ship": "north-carolina",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1942-06-10",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "washington",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1942-08-23",
+        "base": "noumea"
+      }
+    },
+    {
+      "ship": "south-dakota",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1942-09-04",
+        "base": "noumea"
+      }
+    },
+    {
+      "ship": "indiana",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1942-11-09",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "massachusetts",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1943-03-04",
+        "base": "noumea"
+      }
+    },
+    {
+      "ship": "juneau",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1942-08-22",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "nicholas",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1942-08-23",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "benson",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1945-05-12",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "mayo",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1945-05-05",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "madison",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1943-03-06",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "hilary-p-jones",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1943-03-06",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "charles-f-hughes",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1945-06-13",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "laffey-benson",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1942-08-28",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "woodworth",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1943-01-15",
+        "base": "noumea"
+      }
+    },
+    {
+      "ship": "farenholt",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1942-07-01",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "bailey",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1943-04-08",
+        "base": "dutch-harbor"
+      }
+    },
+    {
+      "ship": "bancroft",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1942-09-17",
+        "base": "dutch-harbor"
+      }
+    },
+    {
+      "ship": "barton-benson",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1942-11-12",
+        "base": "noumea"
+      }
+    },
+    {
+      "ship": "benson-benson",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1945-05-12",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "hilary-p-jones-benson",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1943-03-06",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "woodworth-benson",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1943-01-15",
+        "base": "noumea"
+      }
+    },
+    {
+      "ship": "livermore",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1942-06-22",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "kearny",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1942-09-28",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "macomb",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1945-01-03",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "eberle",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1945-06-08",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "ludlow",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1945-06-27",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "wilkes",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1943-05-21",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "nicholson",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1945-02-15",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "swanson",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1944-10-20",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "fitch",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1942-11-24",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "duncan-gleaves",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1942-06-20",
+        "base": "noumea"
+      }
+    },
+    {
+      "ship": "lansdowne",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1942-07-13",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "lardner",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1942-09-15",
+        "base": "noumea"
+      }
+    },
+    {
+      "ship": "mccalla",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1942-09-28",
+        "base": "noumea"
+      }
+    },
+    {
+      "ship": "cowie",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1945-06-24",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "beatty",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1942-09-10",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "tillman",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1945-03-28",
+        "base": "pearl-harbor"
       }
     }
   ],

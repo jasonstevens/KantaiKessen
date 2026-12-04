@@ -35,14 +35,25 @@ interface Profile {
  * are not in its data yet. One per line, in name order.
  */
 const PROFILES: Record<ShipType, Profile> = {
+  armedMerchantCruiser: { lookoutM: 18, mastheadM: 30, nightSize: 0.95 },
   battlecruiser: { lookoutM: 33, mastheadM: 45, nightSize: 1.3 },
   battleship: { lookoutM: 35, mastheadM: 45, nightSize: 1.35 },
+  cargoShip: { lookoutM: 15, mastheadM: 28, nightSize: 0.9 },
   destroyer: { lookoutM: 14, mastheadM: 24, nightSize: 0.6 },
+  escort: { lookoutM: 11, mastheadM: 20, nightSize: 0.5 },
   escortCarrier: { lookoutM: 18, mastheadM: 28, nightSize: 1.1 },
   fleetCarrier: { lookoutM: 26, mastheadM: 38, nightSize: 1.4 },
   heavyCruiser: { lookoutM: 28, mastheadM: 38, nightSize: 1 },
   lightCarrier: { lookoutM: 18, mastheadM: 26, nightSize: 1.15 },
   lightCruiser: { lookoutM: 22, mastheadM: 32, nightSize: 0.85 },
+  minelayer: { lookoutM: 12, mastheadM: 22, nightSize: 0.6 },
+  oiler: { lookoutM: 15, mastheadM: 28, nightSize: 0.95 },
+  repairShip: { lookoutM: 15, mastheadM: 28, nightSize: 0.9 },
+  seaplaneCarrier: { lookoutM: 18, mastheadM: 30, nightSize: 1 },
+  seaplaneTender: { lookoutM: 16, mastheadM: 28, nightSize: 0.9 },
+  submarine: { lookoutM: 6, mastheadM: 9, nightSize: 0.3 },
+  tender: { lookoutM: 15, mastheadM: 28, nightSize: 0.9 },
+  transport: { lookoutM: 16, mastheadM: 30, nightSize: 0.95 },
 }
 
 /** A lookout post ashore: a signal station or a hill above the anchorage. */
@@ -97,14 +108,25 @@ export function sightingRanges(lookoutM: number, observer: Side, target: ShipTyp
 
 /** How much of a radar set's range against a large ship it has against a ship of a type. One per line, in name order. */
 const RADAR_SIZE: Record<ShipType, number> = {
+  armedMerchantCruiser: 0.8,
   battlecruiser: 1,
   battleship: 1,
+  cargoShip: 0.75,
   destroyer: 0.55,
+  escort: 0.45,
   escortCarrier: 0.9,
   fleetCarrier: 1,
   heavyCruiser: 0.85,
   lightCarrier: 0.9,
   lightCruiser: 0.75,
+  minelayer: 0.5,
+  oiler: 0.8,
+  repairShip: 0.75,
+  seaplaneCarrier: 0.85,
+  seaplaneTender: 0.75,
+  submarine: 0.25,
+  tender: 0.75,
+  transport: 0.8,
 }
 
 /** The range at which a radar set with a range against a large ship finds a ship of a type. */

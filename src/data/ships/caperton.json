@@ -1,0 +1,17 @@
+{
+  "name": "Caperton",
+  "class": "fletcher",
+  "navy": "unitedStates",
+  "commissioned": "1943-07-30",
+  "joins": {
+    "date": "1943-10-08",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Caperton (DD-650)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

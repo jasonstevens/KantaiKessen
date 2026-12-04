@@ -1,0 +1,19 @@
+{
+  "name": "Yoizuki",
+  "class": "akizuki",
+  "navy": "japan",
+  "commissioned": "1945-01-31",
+  "joins": {
+    "date": "1945-01-31",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to Republic of China Navy"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Yoizuki\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+}

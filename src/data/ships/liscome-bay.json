@@ -1,0 +1,19 @@
+{
+  "name": "Liscome Bay",
+  "class": "casablanca",
+  "navy": "unitedStates",
+  "commissioned": "1943-08-07",
+  "joins": {
+    "date": "1943-09-22",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-11-24",
+    "how": "Torpedoed and sunk by I-175"
+  },
+  "sources": [
+    "Wikipedia, \"USS Liscome Bay (CVE-56)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "name": "Cleveland",
+  "navy": "unitedStates",
+  "type": "lightCruiser",
+  "asOf": "1942-06-15",
+  "displacement": {
+    "standardTons": 11744,
+    "fullLoadTons": 14131
+  },
+  "dimensions": {
+    "lengthM": 186,
+    "beamM": 20.2,
+    "draughtM": 7.5
+  },
+  "machinery": {
+    "shaftHorsepower": 100000,
+    "shafts": 4,
+    "boilers": 4,
+    "maxSpeedKnots": 32.5
+  },
+  "fuel": {
+    "tons": 2100,
+    "enduranceNmi": 11000,
+    "atKnots": 15
+  },
+  "armour": {
+    "belt": 127,
+    "deck": 51,
+    "turretFace": 165,
+    "barbette": 152,
+    "conningTower": 127
+  },
+  "layout": {
+    "boilerRooms": 4,
+    "engineRooms": 2,
+    "unitMachinery": true,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "usn-6in-47-mark-16",
+      "barrels": 3,
+      "station": 0.2,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 60
+    },
+    {
+      "name": "2",
+      "gun": "usn-6in-47-mark-16",
+      "barrels": 3,
+      "station": 0.28,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 60
+    },
+    {
+      "name": "3",
+      "gun": "usn-6in-47-mark-16",
+      "barrels": 3,
+      "station": 0.72,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 60
+    },
+    {
+      "name": "4",
+      "gun": "usn-6in-47-mark-16",
+      "barrels": 3,
+      "station": 0.8,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 60
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "usn-5in-38-mark-12",
+      "mounts": 6,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-40mm-56-bofors",
+      "mounts": 4,
+      "barrels": 4,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-40mm-56-bofors",
+      "mounts": 6,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-20mm-70-oerlikon",
+      "mounts": 13,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 4,
+    "catapults": 2,
+    "floatplane": "os2u-3"
+  },
+  "crew": 1255,
+  "sources": [
+    "Wikipedia, \"Cleveland-class cruiser\", and the works it cites, as remembered.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+  ],
+  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+}

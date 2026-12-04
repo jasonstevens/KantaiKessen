@@ -1,0 +1,18 @@
+{
+  "name": "Cowell",
+  "class": "fletcher",
+  "navy": "unitedStates",
+  "commissioned": "1943-08-23",
+  "joins": {
+    "date": "1943-10-28",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to Argentina"
+  },
+  "sources": [
+    "Wikipedia, \"USS Cowell (DD-547)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

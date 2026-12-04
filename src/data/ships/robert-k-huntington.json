@@ -1,0 +1,18 @@
+{
+  "name": "Robert K. Huntington",
+  "class": "allen-m-sumner",
+  "navy": "unitedStates",
+  "commissioned": "1945-03-03",
+  "joins": {
+    "date": "1945-05-31",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "To Venezuelan Navy"
+  },
+  "sources": [
+    "Wikipedia, \"USS Robert K. Huntington (DD-781)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

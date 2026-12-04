@@ -1,0 +1,18 @@
+{
+  "name": "Alaska",
+  "class": "alaska",
+  "navy": "unitedStates",
+  "commissioned": "1944-06-17",
+  "joins": {
+    "date": "1944-12-02",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"USS Alaska (CB-1)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

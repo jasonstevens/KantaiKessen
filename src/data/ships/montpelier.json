@@ -1,0 +1,18 @@
+{
+  "name": "Montpelier",
+  "class": "cleveland",
+  "navy": "unitedStates",
+  "commissioned": "1942-09-09",
+  "joins": {
+    "date": "1943-01-18",
+    "base": "noumea",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"USS Montpelier (CL-57)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

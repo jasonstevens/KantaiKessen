@@ -1,0 +1,83 @@
+{
+  "name": "Barnegat",
+  "navy": "unitedStates",
+  "type": "seaplaneTender",
+  "asOf": "1941-12-07",
+  "displacement": {
+    "standardTons": 1766,
+    "fullLoadTons": 2592
+  },
+  "dimensions": {
+    "lengthM": 94.7,
+    "beamM": 12.5,
+    "draughtM": 3.8
+  },
+  "machinery": {
+    "shaftHorsepower": 6000,
+    "shafts": 2,
+    "boilers": 4,
+    "maxSpeedKnots": 18.6,
+    "diesel": true
+  },
+  "fuel": {
+    "tons": 270,
+    "enduranceNmi": 6000,
+    "atKnots": 12
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 2,
+    "engineRooms": 1,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "usn-5in-38-mark-12",
+      "mounts": 2,
+      "barrels": 1,
+      "placing": "centreline",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-40mm-56-bofors",
+      "mounts": 1,
+      "barrels": 4,
+      "placing": "centreline",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-40mm-56-bofors",
+      "mounts": 2,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-20mm-70-oerlikon",
+      "mounts": 8,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 215,
+  "sources": [
+    "Wikipedia, \"Barnegat-class seaplane tender\", and the works it cites, as remembered.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+  ],
+  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+}

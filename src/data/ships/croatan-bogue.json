@@ -1,0 +1,18 @@
+{
+  "name": "Croatan",
+  "class": "bogue",
+  "navy": "unitedStates",
+  "commissioned": "1943-04-28",
+  "joins": {
+    "date": "1943-07-02",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Croatan (CVE-25)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

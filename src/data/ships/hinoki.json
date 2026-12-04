@@ -1,0 +1,20 @@
+{
+  "name": "Hinoki",
+  "class": "matsu",
+  "navy": "japan",
+  "commissioned": "1944-09-30",
+  "joins": {
+    "date": "1944-09-30",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-01-07",
+    "how": "Sunk by gunfire"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Hinoki (1944)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+}

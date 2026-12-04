@@ -1,0 +1,70 @@
+{
+  "name": "Mizuho",
+  "navy": "japan",
+  "type": "seaplaneCarrier",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 10929,
+    "fullLoadTons": 12150
+  },
+  "dimensions": {
+    "lengthM": 192.5,
+    "beamM": 18.8,
+    "draughtM": 7.1
+  },
+  "machinery": {
+    "shaftHorsepower": 15200,
+    "shafts": 2,
+    "boilers": 4,
+    "maxSpeedKnots": 22,
+    "diesel": true
+  },
+  "fuel": {
+    "tons": 2300,
+    "enduranceNmi": 8000,
+    "atKnots": 16
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 2,
+    "engineRooms": 1,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "ijn-12-7cm-40-type-89",
+      "mounts": 3,
+      "barrels": 2,
+      "placing": "centreline",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 10,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 24,
+    "catapults": 4,
+    "floatplane": "f1m2"
+  },
+  "crew": 689,
+  "sources": [
+    "Wikipedia, \"Japanese seaplane carrier Mizuho\", and the works it cites, as remembered.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+  ],
+  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+}

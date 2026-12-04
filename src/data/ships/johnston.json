@@ -1,0 +1,20 @@
+{
+  "name": "Johnston",
+  "class": "fletcher",
+  "navy": "unitedStates",
+  "commissioned": "1943-10-27",
+  "joins": {
+    "date": "1943-11-15",
+    "base": "pearl-harbor",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-10-25",
+    "how": "Sunk, Battle off Samar"
+  },
+  "sources": [
+    "Wikipedia, \"USS Johnston (DD-557)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+}

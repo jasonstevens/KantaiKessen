@@ -1,0 +1,97 @@
+{
+  "name": "Shimakaze",
+  "navy": "japan",
+  "type": "destroyer",
+  "asOf": "1943-05-10",
+  "displacement": {
+    "standardTons": 2567,
+    "fullLoadTons": 3300
+  },
+  "dimensions": {
+    "lengthM": 129.5,
+    "beamM": 11.2,
+    "draughtM": 4.15
+  },
+  "machinery": {
+    "shaftHorsepower": 75000,
+    "shafts": 2,
+    "boilers": 3,
+    "maxSpeedKnots": 39
+  },
+  "fuel": {
+    "tons": 635,
+    "enduranceNmi": 6000,
+    "atKnots": 18
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 3,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "ijn-12-7cm-50-3rd-year-type",
+      "barrels": 2,
+      "station": 0.13,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 75
+    },
+    {
+      "name": "2",
+      "gun": "ijn-12-7cm-50-3rd-year-type",
+      "barrels": 2,
+      "station": 0.77,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 75
+    },
+    {
+      "name": "3",
+      "gun": "ijn-12-7cm-50-3rd-year-type",
+      "barrels": 2,
+      "station": 0.88,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 75
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 2,
+      "barrels": 3,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "ijn-61cm-type-93",
+      "mounts": 3,
+      "tubes": 5,
+      "placing": "centreline",
+      "reloads": 0
+    }
+  ],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 267,
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Shimakaze (1942)\", and the works it cites, as remembered.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+  ],
+  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+}

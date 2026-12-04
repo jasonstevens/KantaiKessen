@@ -1,0 +1,18 @@
+{
+  "name": "Clarence K. Bronson",
+  "class": "fletcher",
+  "navy": "unitedStates",
+  "commissioned": "1943-06-11",
+  "joins": {
+    "date": "1943-11-21",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to Turkey"
+  },
+  "sources": [
+    "Wikipedia, \"USS Clarence K. Bronson (DD-668)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

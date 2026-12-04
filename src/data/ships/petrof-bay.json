@@ -1,0 +1,18 @@
+{
+  "name": "Petrof Bay",
+  "class": "casablanca",
+  "navy": "unitedStates",
+  "commissioned": "1944-02-18",
+  "joins": {
+    "date": "1944-04-14",
+    "base": "noumea",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped in September"
+  },
+  "sources": [
+    "Wikipedia, \"USS Petrof Bay (CVE-80)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

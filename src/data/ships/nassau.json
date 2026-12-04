@@ -1,0 +1,18 @@
+{
+  "name": "Nassau",
+  "class": "bogue",
+  "navy": "unitedStates",
+  "commissioned": "1942-08-20",
+  "joins": {
+    "date": "1942-10-10",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Nassau (CVE-16)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

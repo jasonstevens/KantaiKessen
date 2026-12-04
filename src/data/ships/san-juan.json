@@ -1,0 +1,13 @@
+{
+  "name": "San Juan",
+  "class": "atlanta",
+  "navy": "unitedStates",
+  "commissioned": "1942-02-28",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrapping"
+  },
+  "sources": [
+    "Wikipedia, \"USS San Juan (CL-54)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

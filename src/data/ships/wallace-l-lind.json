@@ -1,0 +1,18 @@
+{
+  "name": "Wallace L. Lind",
+  "class": "allen-m-sumner",
+  "navy": "unitedStates",
+  "commissioned": "1944-09-08",
+  "joins": {
+    "date": "1944-11-14",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to South Korea"
+  },
+  "sources": [
+    "Wikipedia, \"USS Wallace L. Lind (DD-703)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

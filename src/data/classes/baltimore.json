@@ -1,0 +1,107 @@
+{
+  "name": "Baltimore",
+  "navy": "unitedStates",
+  "type": "heavyCruiser",
+  "asOf": "1943-04-15",
+  "displacement": {
+    "standardTons": 14472,
+    "fullLoadTons": 17031
+  },
+  "dimensions": {
+    "lengthM": 205.3,
+    "beamM": 21.6,
+    "draughtM": 7.3
+  },
+  "machinery": {
+    "shaftHorsepower": 120000,
+    "shafts": 4,
+    "boilers": 4,
+    "maxSpeedKnots": 33
+  },
+  "fuel": {
+    "tons": 2250,
+    "enduranceNmi": 10000,
+    "atKnots": 15
+  },
+  "armour": {
+    "belt": 152,
+    "deck": 64,
+    "turretFace": 203,
+    "barbette": 160,
+    "conningTower": 152
+  },
+  "layout": {
+    "boilerRooms": 4,
+    "engineRooms": 2,
+    "unitMachinery": true,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "usn-8in-55-mark-12",
+      "barrels": 3,
+      "station": 0.22,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 41,
+      "roundsPerGun": 150
+    },
+    {
+      "name": "2",
+      "gun": "usn-8in-55-mark-12",
+      "barrels": 3,
+      "station": 0.3,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 41,
+      "roundsPerGun": 150
+    },
+    {
+      "name": "3",
+      "gun": "usn-8in-55-mark-12",
+      "barrels": 3,
+      "station": 0.74,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 41,
+      "roundsPerGun": 150
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "usn-5in-38-mark-12",
+      "mounts": 6,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-40mm-56-bofors",
+      "mounts": 12,
+      "barrels": 4,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-20mm-70-oerlikon",
+      "mounts": 24,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 4,
+    "catapults": 2,
+    "floatplane": "os2u-3"
+  },
+  "crew": 1142,
+  "sources": [
+    "Wikipedia, \"Baltimore-class cruiser\", and the works it cites, as remembered.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+  ],
+  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+}

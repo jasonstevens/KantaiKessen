@@ -1,0 +1,19 @@
+{
+  "name": "Amagi",
+  "class": "unryu",
+  "navy": "japan",
+  "commissioned": "1944-08-10",
+  "joins": {
+    "date": "1944-08-10",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Capsized after air attacks, scrapped 1946–1947"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese aircraft carrier Amagi\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+}

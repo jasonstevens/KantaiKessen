@@ -1,0 +1,17 @@
+{
+  "name": "Missouri",
+  "class": "iowa",
+  "navy": "unitedStates",
+  "commissioned": "1944-06-11",
+  "joins": {
+    "date": "1945-01-13",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Missouri (BB-63)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

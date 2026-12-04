@@ -1,0 +1,19 @@
+{
+  "name": "Oyodo",
+  "class": "oyodo",
+  "navy": "japan",
+  "commissioned": "1943-02-28",
+  "joins": {
+    "date": "1943-02-28",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sunk by aircraft, salvaged and scrapped, 1947–1948"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese cruiser Ōyodo\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+}

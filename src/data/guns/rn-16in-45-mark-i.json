@@ -1,0 +1,23 @@
+{
+  "name": "16\"/45 BL Mark I",
+  "navy": "britain",
+  "calibreMm": 406.4,
+  "barrelLengthCalibres": 45,
+  "shells": [
+    {
+      "kind": "armourPiercing",
+      "weightKg": 929,
+      "burstingChargeKg": 23.2,
+      "muzzleVelocityMps": 788
+    }
+  ],
+  "roundsPerMinute": 1.5,
+  "maxRange": {
+    "yards": 39780,
+    "elevationDegrees": 40
+  },
+  "published": [],
+  "sources": [
+    "Entered from memory of NavWeaps (navweaps.com) and John Campbell, Naval Weapons of World War Two (1985), not held against them: UNSURE."
+  ]
+}

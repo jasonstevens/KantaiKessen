@@ -1,0 +1,19 @@
+{
+  "name": "Take",
+  "class": "matsu",
+  "navy": "japan",
+  "commissioned": "1944-06-16",
+  "joins": {
+    "date": "1944-06-16",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Turned over to Great Britain, *Scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Take (1944)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+}

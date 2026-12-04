@@ -1,0 +1,19 @@
+{
+  "name": "Ryuho",
+  "class": "ryuho",
+  "navy": "japan",
+  "commissioned": "1942-11-30",
+  "joins": {
+    "date": "1942-11-30",
+    "base": "kure",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Converted into a light aircraft carrier"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese aircraft carrier Ryūhō\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+}

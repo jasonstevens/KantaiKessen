@@ -1,0 +1,17 @@
+{
+  "name": "Bailey",
+  "class": "benson",
+  "navy": "unitedStates",
+  "commissioned": "1942-05-11",
+  "joins": {
+    "date": "1943-04-08",
+    "base": "dutch-harbor",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Bailey (DD-492)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "name": "Armed merchant cruiser",
+  "navy": "britain",
+  "type": "armedMerchantCruiser",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 16000,
+    "fullLoadTons": 21000
+  },
+  "dimensions": {
+    "lengthM": 173,
+    "beamM": 21.6,
+    "draughtM": 8.5
+  },
+  "machinery": {
+    "shaftHorsepower": 15000,
+    "shafts": 2,
+    "boilers": 6,
+    "maxSpeedKnots": 17
+  },
+  "fuel": {
+    "tons": 3000,
+    "enduranceNmi": 10000,
+    "atKnots": 14
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 2,
+    "engineRooms": 1,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "rn-6in-45-mark-xii",
+      "mounts": 7,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": false
+    },
+    {
+      "gun": "rn-3in-45-20cwt-mark-i",
+      "mounts": 2,
+      "barrels": 1,
+      "placing": "centreline",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 350,
+  "sources": [
+    "Wikipedia, \"Armed merchant cruiser\", and the works it cites, as remembered.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+  ],
+  "notes": "Stands for each liner the Royal Navy armed with old 6-inch guns and kept in the Indian Ocean. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+}

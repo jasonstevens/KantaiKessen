@@ -1,0 +1,19 @@
+{
+  "name": "Shangri-La",
+  "class": "essex",
+  "navy": "unitedStates",
+  "commissioned": "1944-09-15",
+  "joins": {
+    "date": "1945-01-15",
+    "base": "sydney",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"USS Shangri-La (CV-38)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+}
