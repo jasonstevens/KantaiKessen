@@ -1,0 +1,13 @@
+{
+  "name": "SC",
+  "navy": "unitedStates",
+  "kind": "radar",
+  "role": "airSearch",
+  "from": "1941-12-31",
+  "surfaceRangeNmi": 10,
+  "airRangeNmi": 30,
+  "sources": [
+    "From memory of NavWeaps, \"United States of America Radar Equipment of World War II\", and N. Friedman, Naval Radar (1981); neither open in this session."
+  ],
+  "notes": "UNSURE: from memory. The first SC sets went to sea in 1941, the last day of which stands for it; the ranges are of the early set (SC-2, from 1942, saw aircraft about twice as far)."
+}

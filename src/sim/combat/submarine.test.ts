@@ -98,6 +98,7 @@ describe('a submarine force', () => {
     let hit = false
     for (let tries = 0; tries < 60 && !hit; tries++) {
       delete boats.attackedAt
+      for (const each of state.taskForces) delete each.submarineAlert
       delete boats.passedBy
       delete boat.tubes
       delete boat.reloads
@@ -121,6 +122,7 @@ describe('a submarine force', () => {
     until(state, false)
     for (let tries = 0; tries < 400 && !boat.sunk; tries++) {
       delete boats.attackedAt
+      for (const each of state.taskForces) delete each.submarineAlert
       delete boats.passedBy
       delete boat.tubes
       delete boat.reloads
@@ -142,6 +144,7 @@ describe('a submarine force', () => {
     let attacks = 0
     for (let tries = 0; tries < 200 && !boat.sunk; tries++) {
       delete boats.attackedAt
+      for (const each of state.taskForces) delete each.submarineAlert
       delete boats.passedBy
       delete boat.tubes
       delete boat.reloads

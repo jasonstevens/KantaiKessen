@@ -8,12 +8,23 @@
     "base": "sydney",
     "fix": "estimated"
   },
+  "sensors": [
+    {
+      "sensor": "usn-sk",
+      "from": "1944-09-15"
+    },
+    {
+      "sensor": "usn-sg",
+      "from": "1944-09-15"
+    }
+  ],
   "fate": {
     "kind": "survived",
     "how": "Scrapped"
   },
   "sources": [
-    "Wikipedia, \"USS Shangri-La (CV-38)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"USS Shangri-La (CV-38)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Her radar is her class's as completed, from the day she commissioned (or the day the set first went to sea, if later): by rule, not from her own record."
   ],
   "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
 }

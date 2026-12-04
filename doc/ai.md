@@ -136,8 +136,8 @@ carriers with aircraft aboard count; escort carriers ferry and escort.
   happened within 1,600 miles in the last 60 days: a base changing hands, an aim of the side's falling due
   (within 30 days), the enemy ashore on one of its bases (counting three), each for less the further off (a
   quarter at the edge). A port is by a front with a score of 1 or more (capped at 3, so one busy front is not
-  worth leaving another for), oil for the ships, no enemy airfield with aircraft within 800 miles and no base
-  lately lost within 900. Each group goes to the port it can reach that is worth most to it, the score divided by 1,000 miles plus
+  worth leaving another for), oil for the ships, no enemy airfield with aircraft within 800 miles, none of his
+  fleet bases within 1,000 and no base lately lost within 900. Each group goes to the port it can reach that is worth most to it, the score divided by 1,000 miles plus
   the distance, and stays while its own port is worth seven tenths of that. A port more than 4,500 miles off is
   reached by way of the nearest fleet base. Each navy keeps to its own command's ports: the American carriers
   to American, Australian and New Zealand ones, the British to British, Dutch, Australian and New Zealand ones.

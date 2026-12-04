@@ -116,7 +116,14 @@ types' silhouettes (`art/silhouettes/README.md`).
 - **From memory, to be checked against a source:** the Japanese Type 21 and Type 22 (NavWeaps' Japanese radar page
   could not be fetched), and the fits of Prince of Wales, Repulse, Ise and Hyuga. Each says so in its file.
 - Where a source gives a set's year but not the day it was fitted, a stated day stands for it, noted in the file.
-- Not in yet: SC, SK, FC and FD, Type 13, and every fit after mid-1942, which come with the ships' refits.
+- **Added 5 December 2026, all from memory and marked UNSURE:** SC, SK, FC (Mark 3) and FD (Mark 4). The search
+  sets are fitted by rule, not by each ship's record, to the 299 ships of the classes built with them, from the
+  day each commissioned: SC and SG to the Fletcher, Allen M. Sumner, Gearing and South Dakota classes, SC to
+  the Atlantas, SK and SG to the Essex, Independence, Iowa, Cleveland, Baltimore and Alaska classes. FC and FD
+  are in the data but on no ship: detection counts any set a ship has as one she searches with, which a
+  fire-control set was not.
+- Not in yet: the Japanese Type 13 (it found aircraft only, and a set's file must give a range against ships),
+  and the sets fitted to older ships after mid-1942, which come with the ships' refits.
 
 ## Paint
 
@@ -143,12 +150,14 @@ paints named, not measured chips.
 Everything here was written from memory in one pass, with no source open, and each file's notes say so. It is
 the weakest data in the repo and wants checking against published tables before any tuning leans on it.
 
-- **Aircraft** (`aircraft/`, 44 types): role, speeds, range and radius, bomb and torpedo loads, a fighter rating
+- **Aircraft** (`aircraft/`, 50 types; four of the Japanese army's added 5 December 2026: Ki-21, Ki-27, Ki-43
+  and Ki-48, entered under Japan's navy): role, speeds, range and radius, bomb and torpedo loads, a fighter rating
   and a durability figure (both judgements, not data), and service dates.
 - **Air torpedoes** (`torpedoes/`): the Japanese Type 91, the American Mark 13 and the British Mark XII.
 - **Air groups** (`scenarios/*/air.json`): each carrier's squadrons on both start dates are close to the record
   in type and number; land-based units are placed at the nearest base the data has, with round numbers, and many
-  are missing (Japanese army aircraft entirely). `bases/saigon.json` was added to hold the Japanese naval
+  are missing. Of the Japanese army's, only the two air divisions of the opening are in (December 1941: the
+  3rd at Saigon, the 5th at Takao, as groups of regiments); none in June 1942. `bases/saigon.json` was added to hold the Japanese naval
   bombers that sank Prince of Wales and Repulse.
 - **Floatplanes:** each cruiser and battleship class names one type (`aircraft.floatplane`), whatever mix she
   carried.

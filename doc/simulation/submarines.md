@@ -19,7 +19,8 @@ Code in `src/sim/combat/submarine.ts`; orders `SetPatrol` and `SetStaff`. Every 
   miles (40 on her station) more often the nearer and slower it is: submerged by day she has no chance on one
   making 24 knots, and on the surface by night none on one making 34; each destroyer or escort screening it is
   one more to get past (her chance is divided by 1 plus a fifth for each); and a force making 10 knots or more
-  that she fails to get in on has gone by, with no second approach at it for six hours. Before 5 December 2026
+  that she fails to get in on has gone by, with no second approach at it for six hours. A force a boat has fired on is alert for six hours, and
+  another boat's chance of getting in on it is a quarter of what it was. Before 5 December 2026
   every boat near a force tried again each hour whatever its speed and screen, and the boats off a port sank
   two carriers in an afternoon. She picks the ship worth most to what she hunts
   (merchant ships or warships first); and fires six torpedoes at a heavy ship or three at a lesser one. Each hits

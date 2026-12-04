@@ -3,6 +3,12 @@
   "class": "atlanta",
   "navy": "unitedStates",
   "commissioned": "1942-01-10",
+  "sensors": [
+    {
+      "sensor": "usn-sc",
+      "from": "1942-01-10"
+    }
+  ],
   "fate": {
     "kind": "survived",
     "date": "1946-11-04",
@@ -10,6 +16,7 @@
   },
   "sources": [
     "Wikipedia, \"USS San Diego (CL-53)\": commissioning and fate.",
-    "Dictionary of American Naval Fighting Ships, \"San Diego\" (CL-53), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs."
+    "Dictionary of American Naval Fighting Ships, \"San Diego\" (CL-53), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs.",
+    "Her radar is her class's as completed, from the day she commissioned (or the day the set first went to sea, if later): by rule, not from her own record."
   ]
 }

@@ -1,0 +1,25 @@
+{
+  "name": "Mitsubishi Ki-21-II Type 97 heavy bomber",
+  "navy": "japan",
+  "role": "levelBomber",
+  "carrier": false,
+  "from": "1940-12-01",
+  "crew": 5,
+  "cruiseKnots": 205,
+  "maxKnots": 262,
+  "rangeNmi": 1460,
+  "radiusNmi": 500,
+  "bombs": {
+    "kg": 250,
+    "count": 3
+  },
+  "fixedGuns": [],
+  "flexibleGuns": 5,
+  "armour": false,
+  "selfSealingTanks": false,
+  "airCombat": 0,
+  "sources": [
+    "Figures as remembered from R. J. Francillon, Japanese Aircraft of the Pacific War (1970); not held against the book in this session."
+  ],
+  "notes": "UNSURE: every figure is from memory. An army aircraft, entered under Japan's navy as the data has no army of its own. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't."
+}

@@ -8,12 +8,23 @@
     "base": "pearl-harbor",
     "fix": "recorded"
   },
+  "sensors": [
+    {
+      "sensor": "usn-sc",
+      "from": "1943-07-19"
+    },
+    {
+      "sensor": "usn-sg",
+      "from": "1943-07-19"
+    }
+  ],
   "fate": {
     "kind": "sunk",
     "date": "1944-10-25",
     "how": "Sunk by Japanese battleships Yamato and Nagato and heavy cruiser Haguro , Battle off Samar"
   },
   "sources": [
-    "Wikipedia, \"USS Hoel (DD-533)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+    "Wikipedia, \"USS Hoel (DD-533)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Her radar is her class's as completed, from the day she commissioned (or the day the set first went to sea, if later): by rule, not from her own record."
   ]
 }

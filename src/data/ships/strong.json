@@ -8,11 +8,22 @@
     "base": "noumea",
     "fix": "recorded"
   },
+  "sensors": [
+    {
+      "sensor": "usn-sc",
+      "from": "1942-08-07"
+    },
+    {
+      "sensor": "usn-sg",
+      "from": "1942-08-07"
+    }
+  ],
   "fate": {
     "kind": "sunk",
     "date": "1943-07-05"
   },
   "sources": [
-    "Wikipedia, \"USS Strong (DD-467)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+    "Wikipedia, \"USS Strong (DD-467)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Her radar is her class's as completed, from the day she commissioned (or the day the set first went to sea, if later): by rule, not from her own record."
   ]
 }

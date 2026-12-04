@@ -76,6 +76,8 @@ const FRONT_SECONDS = 60 * SECONDS_PER_DAY
 /** Carriers are not kept at a port nearer an enemy airfield than this, nor one with less oil than this. */
 const SAFE_NMI = 800
 const STATION_OIL_TONS = 10_000
+/** Nor at one this near one of the enemy's fleet bases. */
+const FLEET_BASE_NMI = 1000
 /** Nor at one this near a base the enemy has lately taken: the front is coming that way. */
 const BEHIND_NMI = 900
 /** A port is by a front when this much has happened near it: a base changing hands alongside, or three some way off. */
@@ -300,7 +302,9 @@ function station(state: SimState, world: World, side: Side, flies: Set<string>):
     }
     return sum
   }
-  const safe = (at: Position): boolean => fields.every(field => distanceNmi(field, at) >= SAFE_NMI) && lost.every(each => distanceNmi(each, at) >= BEHIND_NMI)
+  // His fleet bases, where his own fleet lies, whatever aircraft are known to be on them.
+  const fleets = state.bases.flatMap(base => (base.side !== side && data.bases[base.id]?.port === 'fleetBase' ? [data.bases[base.id]!.position] : []))
+  const safe = (at: Position): boolean => fields.every(field => distanceNmi(field, at) >= SAFE_NMI) && lost.every(each => distanceNmi(each, at) >= BEHIND_NMI) && fleets.every(each => distanceNmi(each, at) >= FLEET_BASE_NMI)
   // The ports by a front: enough has happened near them, and they are out of the enemy's reach.
   const ports: { base: BaseState; at: Position; fleetBase: boolean; safe: boolean; heat: number; navy: Navy | undefined }[] = []
   for (const base of state.bases) {

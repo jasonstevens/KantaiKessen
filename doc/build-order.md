@@ -178,9 +178,14 @@ None recorded.
   - Bases have a position, holders by date and a kind of port only; docks, stores, airfields, garrisons and guns
     come with the steps that use them.
   - Radar and sonar sets (`sensors/`) come with step 5, and crews with steps 5 and 6.
-- **Step 3b:** the destroyers are in (239 ships of 38 classes, with the destroyer type, its guns and its symbol;
-  `doc/data/sources.md` says how sure each part is). Not started: escorts, submarines, tenders (Langley among
-  them), aircraft, the remaining bases, ground units, and the ships that reached the theatre after 8 June 1942.
+- **Step 3b:** in, as `doc/data/sources.md` says of each part: destroyers, escorts, submarines, auxiliaries,
+  merchant shipping, small craft, aircraft, 230 bases, 218 ground units and the ships that reached the theatre
+  later. Added 5 December 2026: four more American radar sets and the search sets of the classes built with
+  them, and the Japanese army's aircraft and its two air divisions of December 1941. Still missing:
+  - the American fast transports converted from destroyers, and Dutch small craft;
+  - radar fitted to older ships after mid-1942, ship by ship, and the Japanese Type 13;
+  - many land-based air units, the Japanese army's after the opening among them, and none at Johnston Island;
+  - the aircraft figures checked against published tables (all are from memory).
 - **Step 4, setup and forces:** done. The game opens on its setup screen; the forces tree lists the side's task
   forces, the bases its ships lie in and the ships still outside the theatre; task forces are formed from ships in
   port, divided, joined and brought back into port; ships burn fuel and fill their tanks in port

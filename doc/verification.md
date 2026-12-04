@@ -131,13 +131,17 @@ From 8 December 1941, seed 1, 600 days, with the score, escort groups and fighte
     no more than two or three days off; a submarine gets one approach at a fast force and must pass its
     screen; carrier forces search again after noon and close on a base that is being bombed; and Japan mounts
     an operation to draw the carriers out, which the Allies may have warning of.
-  - **As run after it** (seed 1, 300 days, 5 December 2026): no carrier of either side is lost before the
-    summer. Japan goes against Johnston Island on 19 July 1942 with Akagi, Kaga, Soryu and Hiryu; the Allies
-    have warning, and Enterprise, Lexington and Saratoga meet it; all four Japanese carriers are sunk on 1 to
-    3 August for no Allied carrier, and the island falls to the landing all the same. History's Midway cost
-    Japan the same four and the Americans Yorktown. One seed only: an earlier run of the same day, before the
-    afternoon search, had Enterprise and Hornet sunk there without sighting the enemy. The table above is of
-    the run before these changes and has not been redone.
+  - **As run after it** (seed 1, 300 days, 5 December 2026, with the radar and army air units added the same
+    day): no carrier of either side is lost before the summer. Japan goes against Johnston Island on 24 July
+    1942 with a carrier striking force; an Allied carrier force sails the next day to meet it. Japan loses
+    Zuikaku, Hosho and Zuiho in the 30 days from 6 July and Shokaku in the next 30; the Allies lose no carrier
+    in the 300 days. The island falls to the landing on 6 August and the Allies retake it on 23 August.
+    History to the same date: Lexington, Yorktown and Wasp; Shoho, Akagi, Kaga, Soryu, Hiryu and Ryujo.
+  - **Still to watch:** it is one seed, and the result swings. Earlier runs of the same day, as each rule went
+    in, had Enterprise and Hornet sunk off Johnston without sighting the enemy (before the afternoon search),
+    and then all four of Akagi, Kaga, Soryu and Hiryu sunk for no Allied carrier. The Allies losing none in
+    300 days is fewer than history's three. The table above is of the run before these changes and has not
+    been redone.
 - Japan loses 58 merchant ships and transports in the first 90 days (62 before escort groups and fighter
   cover; about 90 before transports left the beach when unloaded) and 94 in 600. Of its 103 landing forces
   in the first 120 days, 33 never had a warship with them, against 88 before.

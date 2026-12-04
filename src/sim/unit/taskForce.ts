@@ -92,6 +92,8 @@ export interface TaskForce {
   patrol?: { centre: Position; radiusNmi: number; targets: 'merchants' | 'warships'; onStation?: boolean; home?: string; until?: number; back?: boolean }
   /** When a submarine force last attacked: it is held down for a while after. */
   attackedAt?: number
+  /** When a submarine last fired on this force: it is alert for some hours after. */
+  submarineAlert?: number
   /** Submarines: the force that last went by without their getting in on it, and when. */
   passedBy?: { taskForceId: number; time: number }
   /** Submarines running under water. */

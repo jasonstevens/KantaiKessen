@@ -1,0 +1,12 @@
+{
+  "name": "FC (Mark 3)",
+  "navy": "unitedStates",
+  "kind": "radar",
+  "role": "fireControl",
+  "from": "1941-12-31",
+  "surfaceRangeNmi": 20,
+  "sources": [
+    "From memory of NavWeaps, \"United States of America Radar Equipment of World War II\", and N. Friedman, Naval Radar (1981); neither open in this session."
+  ],
+  "notes": "UNSURE: from memory (40,000 yards on a battleship). Main battery fire control; first fitted in 1941, the last day of which stands for it. No ship in the data carries it yet: detection counts any set a ship has as one she searches with (`radarOf` in `src/sim/detect/contacts.ts`), which a fire-control set was not."
+}

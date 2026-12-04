@@ -8,12 +8,23 @@
     "base": "noumea",
     "fix": "recorded"
   },
+  "sensors": [
+    {
+      "sensor": "usn-sc",
+      "from": "1942-07-20"
+    },
+    {
+      "sensor": "usn-sg",
+      "from": "1942-07-20"
+    }
+  ],
   "fate": {
     "kind": "scuttled",
     "date": "1943-10-07",
     "how": "Scuttled after being torpedoed and accidentally rammed"
   },
   "sources": [
-    "Wikipedia, \"USS Chevalier (DD-451)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+    "Wikipedia, \"USS Chevalier (DD-451)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Her radar is her class's as completed, from the day she commissioned (or the day the set first went to sea, if later): by rule, not from her own record."
   ]
 }

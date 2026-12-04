@@ -1,0 +1,26 @@
+{
+  "name": "Nakajima Ki-27b Type 97 fighter",
+  "navy": "japan",
+  "role": "fighter",
+  "carrier": false,
+  "from": "1938-03-01",
+  "crew": 1,
+  "cruiseKnots": 189,
+  "maxKnots": 254,
+  "rangeNmi": 340,
+  "radiusNmi": 150,
+  "fixedGuns": [
+    {
+      "calibreMm": 7.7,
+      "count": 2
+    }
+  ],
+  "flexibleGuns": 0,
+  "armour": false,
+  "selfSealingTanks": false,
+  "airCombat": 4,
+  "sources": [
+    "Figures as remembered from R. J. Francillon, Japanese Aircraft of the Pacific War (1970); not held against the book in this session."
+  ],
+  "notes": "UNSURE: every figure is from memory. An army aircraft, entered under Japan's navy as the data has no army of its own. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't."
+}

@@ -8,13 +8,24 @@
     "base": "pearl-harbor",
     "fix": "estimated"
   },
+  "sensors": [
+    {
+      "sensor": "usn-sc",
+      "from": "1943-12-04"
+    },
+    {
+      "sensor": "usn-sg",
+      "from": "1943-12-04"
+    }
+  ],
   "fate": {
     "kind": "scuttled",
     "date": "1945-05-18",
     "how": "Scuttled after running aground and receiving heavy shore fire south of Naha"
   },
   "sources": [
-    "Wikipedia, \"USS Longshaw (DD-559)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"USS Longshaw (DD-559)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Her radar is her class's as completed, from the day she commissioned (or the day the set first went to sea, if later): by rule, not from her own record."
   ],
   "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
 }

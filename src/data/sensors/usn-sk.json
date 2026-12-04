@@ -1,0 +1,13 @@
+{
+  "name": "SK",
+  "navy": "unitedStates",
+  "kind": "radar",
+  "role": "airSearch",
+  "from": "1943-01-01",
+  "surfaceRangeNmi": 15,
+  "airRangeNmi": 100,
+  "sources": [
+    "From memory of NavWeaps, \"United States of America Radar Equipment of World War II\", and N. Friedman, Naval Radar (1981); neither open in this session."
+  ],
+  "notes": "UNSURE: from memory. The first sets were fitted over the winter of 1942 to 1943, the first day of 1943 standing for it; its range against ships was to the radar horizon, given here as for a large ship."
+}

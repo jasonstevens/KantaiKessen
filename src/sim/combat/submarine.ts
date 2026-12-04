@@ -37,6 +37,8 @@ const SURFACED_CHASE_KNOTS = 34
 const SCREEN_EACH = 0.2
 /** A force making this speed that she fails to get in on has passed her, and she gets no second approach at it. */
 const PASSES_ABOVE_KNOTS = 10
+/** For six hours after a boat has fired on it a force is alert, and another boat's chance of getting in is this share of what it was. */
+const ALERT_SHARE = 0.25
 /** The staff keeps a boat on her station this long, and brings her home sooner below this share of her fuel. */
 const ON_STATION_SECONDS = 30 * 24 * 3600
 const HOME_BELOW_FUEL = 0.4
@@ -192,7 +194,9 @@ function attack(state: SimState, world: World, boats: TaskForce, boat: ShipState
     const type = classOf(data, id)?.type
     if (!index.get(id)?.sunk && (type === 'destroyer' || type === 'escort')) screen++
   }
-  const approach = (Math.min(1, reach / Math.max(1, nmi)) * Math.max(0.05, 1 - target.speedKnots / (night ? SURFACED_CHASE_KNOTS : SUBMERGED_CHASE_KNOTS))) / (1 + SCREEN_EACH * screen)
+  // A force a boat has lately fired on is alert: zigzagging, its screen hunting.
+  const alert = target.submarineAlert !== undefined && state.time - target.submarineAlert < AFTER_ATTACK_SECONDS ? ALERT_SHARE : 1
+  const approach = (alert * Math.min(1, reach / Math.max(1, nmi)) * Math.max(0.05, 1 - target.speedKnots / (night ? SURFACED_CHASE_KNOTS : SUBMERGED_CHASE_KNOTS))) / (1 + SCREEN_EACH * screen)
   if (roll() > approach) {
     // A force under way that she could not get in on has gone by: she is left astern of it.
     if (target.speedKnots >= PASSES_ABOVE_KNOTS) boats.passedBy = { taskForceId: target.id, time: state.time }
@@ -237,6 +241,7 @@ function attack(state: SimState, world: World, boats: TaskForce, boat: ShipState
   })
   boats.attackedAt = state.time
   boats.submerged = true
+  target.submarineAlert = state.time
   // The escorts hunt her: each has its chance, and a flotilla of small craft in company counts as one more.
   let hunters = 0
   for (const id of target.shipIds) {
