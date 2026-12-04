@@ -152,13 +152,15 @@ function drawLand(context: CanvasRenderingContext2D, scene: ChartScene, pixelRat
 }
 
 /** Text with a dark edge, so it reads over sea and land alike. */
-/**
- * How far below the horizon the sun is at the edge of each band of the night side, in degrees: sunset, then the
- * ends of civil, nautical and astronomical twilight. Each band is laid over the last, so the dark deepens by steps
- * from dusk to full night.
- */
-const NIGHT_BANDS = [0.83, 6, 12, 18]
-const NIGHT_BAND = 'rgba(4, 10, 24, 0.12)'
+/** The night side starts to darken where the sun sets, its upper edge on the horizon with refraction, in degrees below. */
+const DUSK_FROM = 0.83
+/** And is fully dark where astronomical twilight ends. */
+const DUSK_TO = 18
+/** How dark full night is on the chart. */
+const NIGHT_DARKNESS = 0.4
+/** The fade from dusk to night is laid down in this many steps, each too slight to be seen as an edge. */
+const DUSK_STEPS = 48
+const DUSK_STEP = `rgba(4, 10, 24, ${1 - (1 - NIGHT_DARKNESS) ** (1 / DUSK_STEPS)})`
 
 /** The night side of the Earth as it is at the scene's time, from where the sun really is. */
 function drawNight(context: CanvasRenderingContext2D, { time }: ChartScene, path: (object: GeoPermissibleObjects) => void): void {
@@ -169,8 +171,9 @@ function drawNight(context: CanvasRenderingContext2D, { time }: ChartScene, path
   context.beginPath()
   path(CHART_SEA)
   context.clip()
-  context.fillStyle = NIGHT_BAND
-  for (const below of NIGHT_BANDS) {
+  context.fillStyle = DUSK_STEP
+  for (let step = 0; step < DUSK_STEPS; step++) {
+    const below = DUSK_FROM + ((DUSK_TO - DUSK_FROM) * step) / (DUSK_STEPS - 1)
     context.beginPath()
     path(geoCircle().center(midnight).radius(90 - below).precision(2)())
     context.fill()

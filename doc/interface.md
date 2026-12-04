@@ -231,8 +231,9 @@ palette of its own. No sound in this plan.
   "Left to the staff" under them has "Convoys" and "Submarine patrols".
 - **Day and night (5 December 2026):** "Layers" has "Day and night": the night side of the Earth shaded across
   the chart, moving with the clock, from where the sun really is at that instant (`sunOverhead` in
-  `src/sim/world/sky.ts`, the same almanac formulae sightings use). It darkens in four bands, at sunset and the
-  ends of civil, nautical and astronomical twilight (the sun 0.83, 6, 12 and 18 degrees down). Close in (300
+  `src/sim/world/sky.ts`, the same almanac formulae sightings use). It darkens smoothly, not in
+  bands (the user's call, 5 December 2026), from sunset (the sun 0.83 degrees down) to full dark at the end of
+  astronomical twilight (18 degrees down). Close in (300
   pixels to a degree and more) the whole chart is one place's night and darkens as before instead.
 - **Chart:** "Layers" has "Small craft": each of the side's flotillas as a small triangle by the base or task
   force it is with, or on its own on passage, and the enemy's in sight as "About 12 barges". At battle zoom a
