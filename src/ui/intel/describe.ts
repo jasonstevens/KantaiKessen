@@ -35,29 +35,61 @@ export function describeMessage(message: MessageView): string {
   const estimate = message.estimate ? describeEstimate(message.estimate) : 'ships'
   const means = message.by === 'radar' ? ' by radar' : ''
   switch (message.kind) {
+    case 'battleBegins': return `${message.taskForceName} is in action${message.contactId === undefined ? '' : ` with contact ${message.contactId}`}.`
+    case 'battleEnds': return `${message.taskForceName}'s action is over.`
     case 'contactIdentified': return `Contact ${message.contactId} identified: ${estimate}.`
     case 'contactLost': return `Contact ${message.contactId} lost (${estimate}).`
     case 'contactSighted': return `Contact ${message.contactId} sighted${means}: ${estimate}.`
+    case 'decisionNeeded': return `${shipName(message)}: the captain's decision is needed${message.detail ? ` (${message.detail})` : ''}.`
+    case 'enemyShipSunk': return `${message.detail ?? 'An enemy ship'} has sunk.`
     case 'outOfFuel': return `${message.taskForceName} is out of fuel and has stopped.`
     case 'shipArrived': return `${shipName(message)} has arrived at ${message.baseName ?? 'her base'}.`
+    case 'shipCrippled': return `${shipName(message)} is crippled${message.detail ? `: ${message.detail}` : ''}.`
     case 'shipFit': return `${shipName(message)} is fit to sail${message.baseName ? ` at ${message.baseName}` : ''}.`
+    case 'shipHit': return `${shipName(message)} has been hit${message.detail ? ` ${message.detail}` : ''}.`
+    case 'shipSunk': return `${shipName(message)} has sunk${message.detail ? `: ${message.detail}` : ''}.`
     case 'taskForceArrived': return `${message.taskForceName} has reached the end of its route.`
   }
 }
 
 /** The groups the log can be narrowed to. */
-export const MESSAGE_GROUPS = ['contacts', 'movement', 'ships'] as const
+export const MESSAGE_GROUPS = ['contacts', 'damage', 'engagement', 'movement', 'ships'] as const
 export type MessageGroup = (typeof MESSAGE_GROUPS)[number]
 
-export const GROUP_LABELS: Record<MessageGroup, string> = { contacts: 'Contacts', movement: 'Movement', ships: 'Ships' }
+export const GROUP_LABELS: Record<MessageGroup, string> = { contacts: 'Contacts', damage: 'Damage', engagement: 'Engagement', movement: 'Movement', ships: 'Ships' }
 
 /** One per line, in name order. */
 export const GROUP_OF: Record<MessageView['kind'], MessageGroup> = {
+  battleBegins: 'engagement',
+  battleEnds: 'engagement',
   contactIdentified: 'contacts',
   contactLost: 'contacts',
   contactSighted: 'contacts',
+  decisionNeeded: 'damage',
+  enemyShipSunk: 'damage',
   outOfFuel: 'movement',
   shipArrived: 'ships',
+  shipCrippled: 'damage',
   shipFit: 'ships',
+  shipHit: 'damage',
+  shipSunk: 'damage',
   taskForceArrived: 'movement',
+}
+
+/** What each kind is called in "Alert settings". One per line, in name order. */
+export const KIND_LABELS: Record<MessageView['kind'], string> = {
+  battleBegins: 'Battle begins',
+  battleEnds: 'Battle ends',
+  contactIdentified: 'Contact identified',
+  contactLost: 'Contact lost',
+  contactSighted: 'Enemy force sighted',
+  decisionNeeded: "Captain's decision needed",
+  enemyShipSunk: 'Enemy ship sunk',
+  outOfFuel: 'Task force out of fuel',
+  shipArrived: 'Reinforcement arrived',
+  shipCrippled: 'Ship crippled',
+  shipFit: 'Repair finished',
+  shipHit: 'Ship hit',
+  shipSunk: 'Ship sunk',
+  taskForceArrived: 'Task force arrived',
 }

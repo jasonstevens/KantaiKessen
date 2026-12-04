@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import type { MessageView } from '../sim/view.ts'
 import type { Position } from '../sim/world/geometry.ts'
 import { COMPRESSIONS } from '../worker/protocol.ts'
 import { Chart } from './chart/Chart.tsx'
@@ -11,6 +12,8 @@ import { SaveDialog } from './save/SaveDialog.tsx'
 import { type SaveSummary, readSave, writeSave } from './save/saves.ts'
 import { NewWarDialog } from './setup/NewWarDialog.tsx'
 import { SetupScreen } from './setup/SetupScreen.tsx'
+import { AlertSettingsDialog } from './shell/AlertSettingsDialog.tsx'
+import { Alerts } from './shell/Alerts.tsx'
 import { ForcesTree } from './shell/ForcesTree.tsx'
 import { MessageLog } from './shell/MessageLog.tsx'
 import { TopBar } from './shell/TopBar.tsx'
@@ -23,7 +26,7 @@ export function App() {
   const [selectedBaseId, setSelectedBaseId] = useState<string>()
   const [selectedContactId, setSelectedContactId] = useState<number>()
   const [intelligence, setIntelligence] = useState(false)
-  const [dialog, setDialog] = useState<'save' | 'load' | 'newWar'>()
+  const [dialog, setDialog] = useState<'alerts' | 'save' | 'load' | 'newWar'>()
   /** The task forces there were when one was formed or detached, so the new one can be selected when it appears. */
   const [formedAmong, setFormedAmong] = useState<number[]>()
   /** Where the chart was last asked to centre, with a count so the same place can be asked for again. */
@@ -83,6 +86,15 @@ export function App() {
   if (!sim.ready) return <p className="loading">Loading the chart…</p>
   if (!view) return <SetupScreen scenarios={sim.scenarios} onStart={startWar} onLoad={loadSave} />
 
+  const current = view
+  /** The chart goes to a message's place, and what it speaks of is selected. */
+  function goToMessage(message: MessageView): void {
+    if (message.contactId !== undefined && current.contacts.some(contact => contact.id === message.contactId)) select(undefined, undefined, message.contactId)
+    else if (message.taskForceId !== undefined && current.taskForces.some(taskForce => taskForce.id === message.taskForceId)) select(message.taskForceId, undefined)
+    else if (message.baseId !== undefined) select(undefined, message.baseId)
+    if (message.position) goTo(message.position)
+  }
+
   const selected = view.taskForces.find(taskForce => taskForce.id === selectedId)
   const selectedBase = selected ? undefined : view.bases.find(base => base.id === selectedBaseId)
   const selectedContact = view.contacts.find(contact => contact.id === selectedContactId)
@@ -105,6 +117,7 @@ export function App() {
           select(undefined, undefined)
           setIntelligence(!intelligence)
         }}
+        onAlertSettings={() => setDialog('alerts')}
         onNewWar={() => setDialog('newWar')}
         onSave={() => setDialog('save')}
         onLoad={() => setDialog('load')}
@@ -193,6 +206,12 @@ export function App() {
               onClose={() => setIntelligence(false)}
             />
           )}
+          <Alerts
+            alerts={sim.alerts}
+            onGoTo={goToMessage}
+            onDismiss={sim.dismissAlerts}
+            onShowOnly={kind => sim.setAlertSettings({ ...sim.alertSettings, [kind]: 'show' })}
+          />
           {refusal && (
             <p className="banner refusal" role="alert">
               {refusal.reason}
@@ -202,12 +221,7 @@ export function App() {
         </main>
         <MessageLog
           messages={view.messages}
-          onMessage={message => {
-            if (message.contactId !== undefined && view.contacts.some(contact => contact.id === message.contactId)) select(undefined, undefined, message.contactId)
-            else if (message.taskForceId !== undefined && view.taskForces.some(taskForce => taskForce.id === message.taskForceId)) select(message.taskForceId, undefined)
-            else if (message.baseId !== undefined) select(undefined, message.baseId)
-            if (message.position) goTo(message.position)
-          }}
+          onMessage={goToMessage}
         />
         </div>
       </div>
@@ -220,6 +234,7 @@ export function App() {
           }}
         />
       )}
+      {dialog === 'alerts' && <AlertSettingsDialog settings={sim.alertSettings} onChange={sim.setAlertSettings} onClose={() => setDialog(undefined)} />}
       {dialog === 'newWar' && <NewWarDialog scenarios={sim.scenarios} onClose={() => setDialog(undefined)} onStart={startWar} />}
       {dialog === 'load' && <LoadDialog onClose={() => setDialog(undefined)} onLoad={loadSave} />}
     </div>

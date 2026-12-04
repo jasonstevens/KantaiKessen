@@ -654,3 +654,58 @@ dd {
   padding: 0;
   list-style: none;
 }
+
+.alerts {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  gap: 6px;
+  width: min(520px, calc(100% - 660px));
+  min-width: 340px;
+}
+
+.alert {
+  padding: 8px 12px;
+  background: rgba(15, 27, 38, 0.96);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.alert.stopping {
+  border-color: #ffdc5e;
+}
+
+.alert p {
+  margin: 0 0 6px;
+}
+
+.alert-buttons,
+.alert-all {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+}
+
+.alert-settings {
+  max-height: 60vh;
+  overflow-y: auto;
+  margin-bottom: 12px;
+}
+
+.alert-settings fieldset {
+  margin: 0 0 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.alert-setting {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0;
+}

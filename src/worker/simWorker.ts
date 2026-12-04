@@ -5,10 +5,11 @@ import { scenarioStart } from '../sim/data/check.ts'
 import { STATE_FORMAT, type SimState, type World } from '../sim/state.ts'
 import { THEATRE_TICK_SECONDS, advance } from '../sim/step.ts'
 import type { Side } from '../sim/unit/taskForce.ts'
-import { buildView } from '../sim/view.ts'
+import { buildView, messageView } from '../sim/view.ts'
 import { createWar } from '../sim/war/scenario.ts'
 import { createLandMask } from '../sim/world/landMask.ts'
 import { isOpenSea } from '../sim/world/pathfinding.ts'
+import { type AlertSettings, defaultAlertSettings } from './alerts.ts'
 import { COMPRESSIONS, type FromWorker, type ToWorker } from './protocol.ts'
 
 /** How often the war is advanced and a view posted. */
@@ -24,6 +25,33 @@ let compression = 60
 /** Seconds of the war owed but not yet a whole tick. */
 let owedSeconds = 0
 let lastFrame = performance.now()
+let alertSettings: AlertSettings = defaultAlertSettings()
+
+/**
+ * Advances the war, stopping on the tick something happens that the player's settings pause or slow the clock for,
+ * and posts what happened as alerts.
+ */
+function run(ticks: number): void {
+  if (!state || !world) return
+  const alerts: Extract<FromWorker, { type: 'alerts' }>['alerts'] = []
+  let stopped = false
+  for (let count = 0; count < ticks && !stopped; count++) {
+    const known = state.messages.at(-1)?.id ?? 0
+    advance(state, world, 1)
+    if ((state.messages.at(-1)?.id ?? 0) === known) continue
+    for (const message of state.messages) {
+      if (message.id <= known || message.side !== side) continue
+      const action = alertSettings[message.kind]
+      if (action === 'log') continue
+      alerts.push({ message: messageView(world, message), action })
+      if (action === 'pause') paused = true
+      if (action === 'slow') compression = 1
+      if (action !== 'show') stopped = true
+    }
+  }
+  if (stopped) owedSeconds = 0
+  if (alerts.length > 0) post({ type: 'alerts', alerts })
+}
 
 function post(message: FromWorker): void {
   self.postMessage(message)
@@ -36,6 +64,9 @@ function postView(): void {
 self.onmessage = (event: MessageEvent<ToWorker>) => {
   const message = event.data
   switch (message.type) {
+    case 'alertSettings':
+      alertSettings = message.settings
+      return
     case 'command': {
       if (!state || !world) return
       const result = applyCommand(state, world, side, message.command)
@@ -89,6 +120,6 @@ setInterval(() => {
   if (ticks === 0) return
   owedSeconds -= ticks * THEATRE_TICK_SECONDS
   if (ticks === MAX_TICKS_PER_FRAME) owedSeconds = 0
-  advance(state, world, ticks)
+  run(ticks)
   postView()
 }, FRAME_MS)

@@ -2,9 +2,29 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Command } from '../../sim/command.ts'
 import type { SimState } from '../../sim/state.ts'
 import type { Side } from '../../sim/unit/taskForce.ts'
-import type { SideView } from '../../sim/view.ts'
+import type { MessageView, SideView } from '../../sim/view.ts'
 import { createLandMask, type LandMask } from '../../sim/world/landMask.ts'
+import { type AlertAction, type AlertSettings, readAlertSettings } from '../../worker/alerts.ts'
 import type { FromWorker, ScenarioChoice, ToWorker } from '../../worker/protocol.ts'
+
+/** Something the player is being told of, until they dismiss it. */
+export interface Alert {
+  message: MessageView
+  action: AlertAction
+}
+
+/** Where the browser keeps the alert settings, which apply to every war. */
+const ALERTS_KEY = 'kantai-kessen.alerts'
+/** No more alerts than this wait to be dismissed; the oldest go. */
+const ALERTS_KEPT = 30
+
+function storedAlertSettings(): AlertSettings {
+  try {
+    return readAlertSettings(JSON.parse(localStorage.getItem(ALERTS_KEY) ?? 'null'))
+  } catch {
+    return readAlertSettings(undefined)
+  }
+}
 
 export interface SavedState {
   state: SimState
@@ -24,6 +44,11 @@ export interface Sim {
   compression: number
   /** The last refusal from the simulation, with a count so the same reason shows again. */
   refusal: { reason: string; count: number } | undefined
+  /** Alerts not yet dismissed, the oldest first. */
+  alerts: Alert[]
+  dismissAlerts: (messageIds: number[]) => void
+  alertSettings: AlertSettings
+  setAlertSettings: (settings: AlertSettings) => void
   send: (command: Command) => void
   setPaused: (paused: boolean) => void
   setCompression: (compression: number) => void
@@ -45,6 +70,8 @@ export function useSim(): Sim {
   const [paused, setPausedState] = useState(true)
   const [compression, setCompressionState] = useState(60)
   const [refusal, setRefusal] = useState<{ reason: string; count: number }>()
+  const [alerts, setAlerts] = useState<Alert[]>([])
+  const [alertSettings, setAlertSettingsState] = useState(storedAlertSettings)
 
   const post = useCallback((message: ToWorker, transfer: Transferable[] = []) => {
     workerRef.current?.postMessage(message, transfer)
@@ -56,6 +83,9 @@ export function useSim(): Sim {
     worker.onmessage = (event: MessageEvent<FromWorker>) => {
       const message = event.data
       switch (message.type) {
+        case 'alerts':
+          setAlerts(previous => [...previous, ...message.alerts].slice(-ALERTS_KEPT))
+          break
         case 'refused':
           setRefusal(previous => ({ reason: message.reason, count: (previous?.count ?? 0) + 1 }))
           break
@@ -80,6 +110,7 @@ export function useSim(): Sim {
         if (cancelled) return
         setMask(createLandMask(new Uint8Array(buffer.slice(0))))
         worker.postMessage({ type: 'init', mask: buffer } satisfies ToWorker, [buffer])
+        worker.postMessage({ type: 'alertSettings', settings: storedAlertSettings() } satisfies ToWorker)
       })
     return () => {
       cancelled = true
@@ -90,13 +121,29 @@ export function useSim(): Sim {
   const send = useCallback((command: Command) => post({ type: 'command', command }), [post])
   const setPaused = useCallback((value: boolean) => post({ type: 'time', paused: value }), [post])
   const setCompression = useCallback((value: number) => post({ type: 'time', compression: value }), [post])
-  const newWar = useCallback((scenario: string, side: Side) => post({ type: 'new', seed: Date.now() >>> 0, side, scenario }), [post])
-  const load = useCallback((saved: SavedState) => post({ type: 'load', state: saved.state, side: saved.side }), [post])
+  const newWar = useCallback((scenario: string, side: Side) => {
+    setAlerts([])
+    post({ type: 'new', seed: Date.now() >>> 0, side, scenario })
+  }, [post])
+  const load = useCallback((saved: SavedState) => {
+    setAlerts([])
+    post({ type: 'load', state: saved.state, side: saved.side })
+  }, [post])
+  const dismissAlerts = useCallback((messageIds: number[]) => setAlerts(previous => previous.filter(alert => !messageIds.includes(alert.message.id))), [])
+  const setAlertSettings = useCallback((settings: AlertSettings) => {
+    setAlertSettingsState(settings)
+    post({ type: 'alertSettings', settings })
+    try {
+      localStorage.setItem(ALERTS_KEY, JSON.stringify(settings))
+    } catch {
+      // Without storage the settings last until the page is closed.
+    }
+  }, [post])
   const snapshot = useCallback(() => new Promise<SavedState>(resolve => {
     const requestId = nextRequest.current++
     pendingSaves.current.set(requestId, resolve)
     post({ type: 'save', requestId })
   }), [post])
 
-  return { ready: mask !== undefined && scenarios.length > 0, view, mask, scenarios, paused, compression, refusal, send, setPaused, setCompression, newWar, snapshot, load }
+  return { ready: mask !== undefined && scenarios.length > 0, view, mask, scenarios, paused, compression, refusal, alerts, dismissAlerts, alertSettings, setAlertSettings, send, setPaused, setCompression, newWar, snapshot, load }
 }

@@ -6,12 +6,19 @@ import type { Position } from '../world/geometry.ts'
 
 /** The kinds of thing a side is told of. One per line, in name order; each feature adds its own. */
 export const MESSAGE_KINDS = [
+  'battleBegins',
+  'battleEnds',
   'contactIdentified',
   'contactLost',
   'contactSighted',
+  'decisionNeeded',
+  'enemyShipSunk',
   'outOfFuel',
   'shipArrived',
+  'shipCrippled',
   'shipFit',
+  'shipHit',
+  'shipSunk',
   'taskForceArrived',
 ] as const
 
@@ -40,6 +47,8 @@ export interface Message {
   shipId?: string
   estimate?: Estimate
   by?: 'radar' | 'visual'
+  /** A few words more, where the kind needs them: what hit a ship, what a decision is. */
+  detail?: string
 }
 
 /** A side's log keeps this many messages; older ones go. */

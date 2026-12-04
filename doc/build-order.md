@@ -79,8 +79,9 @@ Each step ends in something that runs. Steps 3b and 5 to 8 can go to parallel se
     its reliability (step 6).
   - Coastwatchers and signals intelligence; the enemy's known order of battle and sinkings in the intelligence
     panel (steps 8 to 10).
-  - Alerts and their settings: a sighting is a line in the message log and doesn't stop the clock yet.
   - A class's own masthead and lookout heights, and each navy's lookouts by date in `crews/`: both are per type
     and per side in `src/sim/detect/sighting.ts` for now.
   - Radar fits are in for the ships whose sets are on record before mid-1942 (`doc/data/sources.md`, "Radar");
     several are from memory and flagged in their files.
+- **Alerts:** done for the kinds of event there are so far (`doc/interface.md`, "Alerts as built"). The second
+  setting for forces left to the staff comes with the staff (step 9).

@@ -232,9 +232,30 @@ test('the enemy is shown only as contacts, which the message log and intelligenc
   // Guam's lookouts sight the cruisers covering its invasion on 9 December, and then make them out.
   await page.getByRole('button', { name: '14,400×' }).click()
   await page.getByRole('button', { name: 'Resume' }).click()
-  await expect(log.getByText(/^Contact \d+ identified: 4 heavy cruisers\.$/)).toBeVisible({ timeout: 30_000 })
-  await page.getByRole('button', { name: 'Pause' }).click()
+
+  // The sighting stops the clock and says so, as "Alert settings" has it when first installed.
+  const alerts = page.getByRole('region', { name: 'Alerts' })
+  const sighted = alerts.getByRole('alert').filter({ hasText: 'Enemy force sighted.' })
+  await expect(sighted).toContainText(/Contact \d+ sighted: about \d+ ships?\. The clock has been paused\./, { timeout: 30_000 })
+  await expect(page.getByRole('button', { name: 'Resume' })).toBeVisible()
   await expect(log.getByText(/^Contact \d+ sighted: about \d+ ships?\.$/)).toBeVisible()
+
+  // "Don't stop for these" turns that kind to "Show only", which the settings then show and keep.
+  await sighted.getByRole('button', { name: "Don't stop for these" }).click()
+  await page.getByRole('button', { name: 'Alert settings' }).click()
+  const settings = page.getByRole('dialog', { name: 'Alert settings' })
+  await expect(settings.getByLabel('Enemy force sighted')).toHaveValue('show')
+  await settings.getByLabel('Contact identified').selectOption('pause')
+  await settings.getByRole('button', { name: 'Close' }).click()
+  await alerts.getByRole('button', { name: 'Dismiss all' }).or(sighted.getByRole('button', { name: 'Dismiss' })).first().click()
+  await expect(sighted).toBeHidden()
+
+  await page.getByRole('button', { name: 'Resume' }).click()
+  await expect(alerts.getByRole('alert').filter({ hasText: 'Contact identified.' })).toBeVisible({ timeout: 30_000 })
+  await expect(page.getByRole('button', { name: 'Resume' })).toBeVisible()
+  await expect(log.getByText(/^Contact \d+ identified: 4 heavy cruisers\.$/)).toBeVisible()
+  await alerts.getByRole('alert').filter({ hasText: 'Contact identified.' }).getByRole('button', { name: 'Go to' }).click()
+  await expect(page.getByRole('complementary', { name: 'Contact' })).toBeVisible()
 
   // The message goes to the contact.
   await log.getByText(/^Contact \d+ identified/).click()

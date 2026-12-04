@@ -129,7 +129,7 @@ function contactView(world: World, contact: Contact): ContactView {
   return { ...known, position: { ...contact.position }, estimate: { ...contact.estimate }, ...(ships && { ships }) }
 }
 
-function messageView(world: World, message: Message): MessageView {
+export function messageView(world: World, message: Message): MessageView {
   const ship = message.shipId === undefined ? undefined : world.data.ships[message.shipId]
   const base = message.baseId === undefined ? undefined : world.data.bases[message.baseId]
   return { ...message, ...(ship && { shipName: ship.name, shipNavy: ship.navy }), ...(base && { baseName: base.name }) }

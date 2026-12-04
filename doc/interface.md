@@ -119,7 +119,19 @@
   "Show" narrows it to "Contacts", "Movement" or "Ships"; "Hide" folds it away; a message goes to its place and
   selects what it speaks of.
 - **Task force panel:** "Light" (day, twilight or night, and the moon), "Weather", "Visibility" and "Wind".
-- Not yet: alerts, the weather and day and night layers on the chart, a contact's uncertainty circle.
+- Not yet: the weather and day and night layers on the chart, a contact's uncertainty circle.
+
+## Alerts as built
+
+- The worker advances the war a tick at a time and stops on the tick an event happens whose kind is set to "Pause"
+  or "Slow to 1×" (`src/worker/simWorker.ts`, `src/worker/alerts.ts`).
+- An alert is a card over the chart: what happened, "Go to", "Don't stop for these" (on one that stopped the clock;
+  it sets the kind to "Show only") and "Dismiss"; four show at once, with "Dismiss all".
+- "Alert settings" in the top bar lists every kind by group with its setting, and "Reset". Kept in the browser
+  (`kantai-kessen.alerts`), not in a save.
+- As first installed: "Enemy force sighted", "Battle begins" and "Captain's decision needed" pause; "Ship hit",
+  "Ship crippled", "Ship sunk" and "Enemy ship sunk" slow to 1×; the rest show only.
+- One setting per kind for now: the separate one for staff forces comes with the staff.
 
 ## Chart art
 
