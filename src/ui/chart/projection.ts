@@ -178,10 +178,13 @@ export function clampCamera(camera: Camera, size: Size, globe: boolean): Camera 
   }
 }
 
-/** The camera the chart opens with: the whole theatre in Mercator. */
+/** The chart opens this many times closer than the whole theatre, on the waters the war opens in. */
+const OPENING_ZOOM = 2
+const OPENING_CENTRE = { lat: 12, lon: 140 }
+
+/** The camera the chart opens with: the western Pacific in Mercator, from Japan to northern Australia. */
 export function initialCamera(size: Size): Camera {
-  const lat = latFromChartY((CHART_TOP + CHART_BOTTOM) / 2)
-  return clampCamera({ lat, lon: fromChartLon(MERCATOR_MERIDIAN), scale: fitScale(size) / Math.cos(lat * RADIANS) }, size, false)
+  return clampCamera({ ...OPENING_CENTRE, scale: (fitScale(size) * OPENING_ZOOM) / Math.cos(OPENING_CENTRE.lat * RADIANS) }, size, false)
 }
 
 /** A camera after the chart is dragged by a number of pixels. */

@@ -8,7 +8,8 @@ const guadalcanal = { lat: -9.5, lon: 160 }
 const offOahu = { lat: 21, lon: -158 }
 const places = [tokyo, guadalcanal, offOahu, { lat: -33.9, lon: 151.6 }, { lat: 52, lon: -175 }]
 
-const mercator: ChartView = { camera: initialCamera(size), size, blend: 0 }
+/** Mercator zoomed out as far as it goes: the whole theatre. */
+const mercator: ChartView = { camera: clampCamera({ lat: 0, lon: 180, scale: 0 }, size, false), size, blend: 0 }
 const globe: ChartView = { camera: clampCamera({ ...guadalcanal, scale: 12 }, size, true), size, blend: 1 }
 
 describe('the chart\'s projections', () => {
@@ -21,7 +22,20 @@ describe('the chart\'s projections', () => {
     }
   })
 
-  it('opens with the whole theatre on the canvas in Mercator', () => {
+  it('opens on the western Pacific, twice as close as the whole theatre', () => {
+    const camera = initialCamera(size)
+    const opening: ChartView = { camera, size, blend: 0 }
+    expect(camera.scale * Math.cos(camera.lat * Math.PI / 180)).toBeCloseTo(mercator.camera.scale * Math.cos(mercator.camera.lat * Math.PI / 180) * 2)
+    for (const place of [tokyo, guadalcanal, { lat: 1.3, lon: 103.8 }]) {
+      const at = project(opening, place)!
+      expect(at.x).toBeGreaterThan(0)
+      expect(at.x).toBeLessThan(size.width)
+      expect(at.y).toBeGreaterThan(0)
+      expect(at.y).toBeLessThan(size.height)
+    }
+  })
+
+  it('shows the whole theatre on the canvas in Mercator when zoomed right out', () => {
     for (const corner of [{ lat: 60, lon: 60 }, { lat: -50, lon: -110 }]) {
       const at = project(mercator, corner)!
       expect(at.x).toBeGreaterThanOrEqual(-0.5)
