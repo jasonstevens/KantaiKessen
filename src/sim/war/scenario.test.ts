@@ -66,6 +66,8 @@ describe.each(scenarios)('the war opened from %s', id => {
     const laidUp = later.ships.filter(ship => ship.laidUp).map(ship => ({ id: ship.id, until: ship.laidUp!.until }))
     const due = later.ships.filter(ship => ship.elsewhere?.arrives).map(ship => ({ id: ship.id, ...ship.elsewhere!.arrives! }))
     for (const taskForce of later.taskForces) taskForce.route = []
+    // The calendar is what is tried here: two years of air raids would only slow it, and sink ships due to be fit.
+    later.squadrons = []
     advanceSeconds(later, world, 2 * 365 * 24 * 3600)
     for (const { id: shipId, until } of laidUp) {
       const ship = later.ships.find(candidate => candidate.id === shipId)!

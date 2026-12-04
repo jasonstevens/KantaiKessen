@@ -52,8 +52,44 @@ Where it departs from the night:
 Still to be set up: Java Sea, which the data now has the ships for, and Cape Esperance, the two November nights,
 Tassafaronga and Surigao Strait, which need ships that reached the theatre after 8 June 1942.
 
+## Air benches as run
+
+`node scripts/airBench.ts [bench] [seeds] [--log]` puts a carrier battle's forces and air groups where they were
+at dawn, leaves each side's staff to fly it, and prints the spread (`src/sim/air/airBench.ts`;
+`src/sim/air/air.test.ts` holds it to broad brackets).
+
+### Midway, 4 June 1942
+
+The four carriers of the striking force 240 miles north-west of Midway with their morning strike on the island
+already ordered; Task Forces 16 and 17 north-east of it; Midway's own aircraft. Twenty hours, 100 seeds.
+
+| | Recorded | A seed, on average |
+| --- | --- | --- |
+| Japanese carriers lost | 4 | 0.84 sunk and 1.25 abandoned, with 0.73 more unable to fly |
+| American carriers lost | 1 (Yorktown, finished by a submarine) | 0.31 sunk and 0.03 abandoned |
+| Japanese aircraft lost | about 250 | 155 |
+| American aircraft lost | about 150 | 83 |
+| Bomb hits on Japanese ships | about 13 on the carriers | 20.4 on all ships |
+
+Where it departs from the day:
+
+- It gets the direction and misses the scale: Japan loses about two carriers of four. The American strikes
+  arrive over several hours against a patrol that is up, where on the day the dive bombers came down in five
+  minutes on decks full of armed aircraft with the patrol drawn down to the torpedo bombers. Nothing here draws
+  a patrol down to low level.
+- A carrier burning and abandoned stays afloat: nothing scuttles her (the admiral's scuttle order is not built),
+  so those are counted apart from the sunk.
+- Aircraft losses are low on both sides, Japan's most of all: with half its carriers afloat, half its aircraft
+  have a deck to come back to.
+- The staff strikes at the best report it holds, so a seed where the flying boats find the carriers late is a
+  seed where the American strike goes late.
+
+Still to be set up: Coral Sea, which the data has the ships for, and Eastern Solomons and Santa Cruz, which need
+ships and air groups from after 8 June 1942.
+
 ## Headless wars as run
 
 `node scripts/headless.ts [days] [scenario]` (`--engaged` prints the forces in action after any day spent mostly
 fighting, to find a fight that never ends). With no theatre AI yet the forces only shuttle between bases, meeting
-by chance: 120 days from 8 December 1941 run in about 10 seconds.
+by chance. With the air war in it, 120 days from 8 December 1941 run in about 41 seconds, which is about eight
+minutes for the whole war, inside the ten-minute target.

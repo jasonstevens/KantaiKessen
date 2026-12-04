@@ -950,3 +950,121 @@ button.link {
 .panel:has(.damage-control) {
   width: 380px;
 }
+
+/* Air operations and the flight deck, in a task force's, a base's and a carrier's panels. */
+.air-operations,
+.flight-deck {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.air-operations h4,
+.flight-deck h4 {
+  margin: 12px 0 4px;
+  font-size: 13px;
+}
+
+.air-squadrons,
+.deck-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.air-squadrons th,
+.air-squadrons td,
+.deck-table th,
+.deck-table td {
+  padding: 2px 4px 2px 0;
+  text-align: left;
+  font-weight: 400;
+  vertical-align: top;
+}
+
+.air-squadrons thead th {
+  opacity: 0.75;
+}
+
+.air-squadrons .number,
+.deck-table .number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.air-squadrons input[type='number'] {
+  width: 56px;
+}
+
+.air-flights {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+}
+
+.air-flights li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 0;
+}
+
+.flight-deck svg {
+  display: block;
+  width: 100%;
+  margin: 6px 0;
+}
+
+.deck-plan {
+  fill: #6b5b3e;
+  stroke: rgba(255, 255, 255, 0.5);
+  stroke-width: 0.6;
+}
+
+.deck-hangar {
+  fill: rgba(255, 255, 255, 0.06);
+  stroke: rgba(255, 255, 255, 0.35);
+  stroke-width: 0.6;
+  stroke-dasharray: 3 2;
+}
+
+.deck-lift {
+  fill: rgba(0, 0, 0, 0.25);
+  stroke: rgba(255, 255, 255, 0.45);
+  stroke-width: 0.5;
+}
+
+.deck-note {
+  fill: rgba(255, 255, 255, 0.6);
+  font-size: 6px;
+}
+
+.deck-plane {
+  stroke: rgba(0, 0, 0, 0.55);
+  stroke-width: 0.5;
+}
+
+.deck-plane.armed {
+  stroke: #ff5a4a;
+  stroke-width: 0.9;
+}
+
+.deck-table tr.none {
+  opacity: 0.45;
+}
+
+.deck-type {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: 8px;
+  white-space: nowrap;
+}
+
+.deck-type i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}

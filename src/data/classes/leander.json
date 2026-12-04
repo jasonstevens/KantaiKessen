@@ -8,7 +8,7 @@
     "fullLoadTons": 9280
   },
   "dimensions": {
-    "lengthM": 169.0,
+    "lengthM": 169,
     "beamM": 17.1,
     "draughtM": 5.8
   },
@@ -106,7 +106,8 @@
   ],
   "aircraft": {
     "carried": 1,
-    "catapults": 1
+    "catapults": 1,
+    "floatplane": "walrus"
   },
   "crew": 570,
   "sources": [

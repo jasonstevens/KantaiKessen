@@ -1,5 +1,6 @@
 import type { SimTime } from './core/clock.ts'
 import type { RandomState } from './core/random.ts'
+import type { AirOrder, Flight, Squadron } from './air/types.ts'
 import type { Command } from './command.ts'
 import type { GameData } from './data/schema.ts'
 import type { Contact } from './detect/contacts.ts'
@@ -9,7 +10,7 @@ import type { Position } from './world/geometry.ts'
 import type { LandMask } from './world/landMask.ts'
 
 /** Raised whenever the shape of the state changes; a save from another format is refused, not converted. */
-export const STATE_FORMAT = 5
+export const STATE_FORMAT = 6
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {
@@ -105,6 +106,9 @@ export interface ShipDamage {
   crewLost: number
   shellHits: number
   torpedoHits: number
+  bombHits: number
+  /** A carrier's flight deck is holed and can't work aircraft until this time. */
+  deckOutUntil?: SimTime
   /** Degrees, positive to starboard. */
   list: number
   /** Metres by the bow, negative by the stern. */
@@ -194,6 +198,10 @@ export interface Engagement {
 export interface BaseState {
   id: string
   side: Side
+  /** How badly its airfield is cratered, 0 to 1; land aircraft can't fly from it past a half. */
+  airfieldDamage?: number
+  /** When its airfield was last bombed; unset until it first is. */
+  bombed?: SimTime
 }
 
 /** The whole truth of a war. Plain data only, so it can be saved and restored as it is. */
@@ -221,6 +229,11 @@ export interface SimState {
   salvos: Salvo[]
   torpedoes: Torpedo[]
   effects: BattleEffect[]
+  squadrons: Squadron[]
+  flights: Flight[]
+  airOrders: AirOrder[]
+  /** The local day on which each home last flew its morning search or its raid, by its key. */
+  airDays: Record<string, number>
   log: LoggedCommand[]
 }
 
@@ -232,5 +245,5 @@ export interface World {
 
 /** A new war with nothing in it yet. */
 export function createState(seed: number, startTime: SimTime): SimState {
-  return { format: STATE_FORMAT, seed, startTime, time: startTime, nextId: 1, random: {}, taskForces: [], ships: [], bases: [], contacts: [], messages: [], engagements: [], salvos: [], torpedoes: [], effects: [], log: [] }
+  return { format: STATE_FORMAT, seed, startTime, time: startTime, nextId: 1, random: {}, taskForces: [], ships: [], bases: [], contacts: [], messages: [], engagements: [], salvos: [], torpedoes: [], effects: [], squadrons: [], flights: [], airOrders: [], airDays: {}, log: [] }
 }

@@ -1,0 +1,221 @@
+import { useState } from 'react'
+import type { Command } from '../../sim/command.ts'
+import type { Home } from '../../sim/air/types.ts'
+import type { Side } from '../../sim/unit/taskForce.ts'
+import type { AirOrderView, BaseView, ContactView, FlightView, SquadronView } from '../../sim/view.ts'
+import { type Position, bearingDegrees, distanceNmi } from '../../sim/world/geometry.ts'
+import { formatBearing, formatNmi } from '../format.ts'
+import { describeContact } from '../intel/describe.ts'
+import { MISSION_LABELS, PHASE_LABELS, ROLE_LABELS, shortAircraft } from './airLabels.ts'
+
+interface AirOperationsProps {
+  /** The squadrons of the task force's ships, or of the base. */
+  squadrons: readonly SquadronView[]
+  /** Every flight of the side's; those from here are picked out. */
+  flights: readonly FlightView[]
+  orders: readonly AirOrderView[]
+  contacts: readonly ContactView[]
+  bases: readonly BaseView[]
+  side: Side
+  /** Where the task force or base is, to give each target's bearing and distance. */
+  at: Position
+  onCommand: (command: Command) => void
+}
+
+const keyOf = (home: Home): string => ('shipId' in home ? `ship:${home.shipId}` : `base:${home.baseId}`)
+
+/** Flights that read the same in the list: one line for a search's aircraft, not one each. */
+function flightLines(flights: readonly FlightView[]): { key: string; text: string; ids: number[]; verb: 'Cancel' | 'Recall' | undefined }[] {
+  const lines = new Map<string, { key: string; text: string; ids: number[]; aircraft: number; verb: 'Cancel' | 'Recall' | undefined; flight: FlightView }>()
+  for (const flight of flights) {
+    const target = flight.target?.contactId !== undefined ? ` on contact ${flight.target.contactId}` : flight.target?.baseName ? ` on ${flight.target.baseName}${flight.target.what === 'ships' ? ' harbour' : ''}` : flight.mission === 'strike' ? ' on a reported position' : ''
+    const key = `${keyOf(flight.home)}|${flight.mission}|${flight.phase}|${target}`
+    const verb = flight.phase === 'arming' || flight.phase === 'spotting' || flight.phase === 'ready' ? 'Cancel' as const : flight.phase === 'formingUp' || flight.phase === 'outbound' || flight.phase === 'onStation' ? 'Recall' as const : undefined
+    const line = lines.get(key) ?? { key, text: '', ids: [], aircraft: 0, verb, flight }
+    line.ids.push(flight.id)
+    line.aircraft += flight.aircraft
+    line.text = `${flight.homeName}: ${MISSION_LABELS[flight.mission].toLowerCase()}${target}, ${line.aircraft} aircraft, ${PHASE_LABELS[flight.phase]}${flight.staff ? ' (staff)' : ''}`
+    lines.set(key, line)
+  }
+  return [...lines.values()]
+}
+
+/** A task force's or a base's air operations: its squadrons, what is flying, and orders for searches, fighter patrols and strikes. */
+export function AirOperations({ squadrons, flights, orders, contacts, bases, side, at, onCommand }: AirOperationsProps) {
+  const [searchSquadron, setSearchSquadron] = useState<number>()
+  const [search, setSearch] = useState({ aircraft: '4', from: '0', to: '360', range: '250' })
+  const [target, setTarget] = useState('')
+  const [send, setSend] = useState<Record<number, string>>({})
+  const [caps, setCaps] = useState<Record<string, string>>({})
+  const homes = [...new Map(squadrons.map(squadron => [keyOf(squadron.home), squadron])).values()]
+  const homeKeys = new Set(homes.map(squadron => keyOf(squadron.home)))
+  const ours = flights.filter(flight => homeKeys.has(keyOf(flight.home)))
+  const scouts = squadrons.filter(squadron => squadron.ready > 0 && !squadron.cannot && squadron.role !== 'fighter')
+  const scout = scouts.find(squadron => squadron.id === searchSquadron) ?? scouts[0]
+  const able = squadrons.filter(squadron => squadron.ready > 0 && !squadron.cannot && (squadron.strikes || squadron.role === 'fighter') && squadron.role !== 'floatplane')
+  const held = contacts.filter(contact => contact.held || contact.lastSeen !== undefined).slice(0, 12)
+  const enemyBases = bases.filter(base => base.side !== side && base.airfield)
+    .map(base => ({ base, nmi: distanceNmi(at, base.position) }))
+    .filter(each => each.nmi <= 1000)
+    .sort((a, b) => a.nmi - b.nmi)
+  const where = (position: Position): string => `${formatNmi(distanceNmi(at, position))}, ${formatBearing(bearingDegrees(at, position))}`
+  const chosen = able.flatMap(squadron => {
+    const count = Math.min(squadron.ready, Math.floor(Number(send[squadron.id] ?? 0)))
+    return count > 0 ? [{ squadron, count }] : []
+  })
+
+  function orderStrike(): void {
+    // One flight from each ship: each carrier ranges and launches her own.
+    const byHome = new Map<string, { squadronId: number; count: number }[]>()
+    for (const { squadron, count } of chosen) byHome.set(keyOf(squadron.home), [...(byHome.get(keyOf(squadron.home)) ?? []), { squadronId: squadron.id, count }])
+    const [kind, id, what] = target.split(':') as [string, string, string | undefined]
+    for (const parts of byHome.values()) {
+      if (kind === 'contact') onCommand({ type: 'OrderStrike', squadrons: parts, contactId: Number(id) })
+      else onCommand({ type: 'OrderBaseAttack', squadrons: parts, baseId: id, what: what === 'ships' ? 'ships' : 'airfield' })
+    }
+    setSend({})
+  }
+
+  if (squadrons.length === 0) return null
+  return (
+    <section className="air-operations" aria-label="Air operations">
+      <h3>Air operations</h3>
+      {homes.map(first => {
+        const key = keyOf(first.home)
+        const order = orders.find(each => keyOf(each.home) === key)
+        const here = squadrons.filter(squadron => keyOf(squadron.home) === key)
+        const cannot = here.find(squadron => squadron.cannot)?.cannot
+        const fighters = here.some(squadron => squadron.role === 'fighter')
+        return (
+          <div key={key} className="air-home">
+            <h4>{first.homeName}</h4>
+            {cannot && <p className="hint">{cannot}</p>}
+            <table className="air-squadrons">
+              <thead>
+                <tr><th scope="col">Squadron</th><th scope="col">Aircraft</th><th scope="col" className="number">Ready</th><th scope="col" className="number">Aloft</th><th scope="col" className="number">Strength</th></tr>
+              </thead>
+              <tbody>
+                {here.map(squadron => (
+                  <tr key={squadron.id}>
+                    <td>{squadron.name}</td>
+                    <td title={`${squadron.aircraftName} (${ROLE_LABELS[squadron.role]}), radius ${formatNmi(squadron.radiusNmi)}`}>{shortAircraft(squadron.aircraftName)}</td>
+                    <td className="number">{squadron.ready}</td>
+                    <td className="number">{squadron.aloft}</td>
+                    <td className="number">{squadron.strength}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <label className="check">
+              <input type="checkbox" checked={order?.staff ?? false} onChange={event => onCommand({ type: 'SetAirOrders', home: first.home, staff: event.target.checked })} />
+              Staff runs air operations
+            </label>
+            {fighters && !(order?.staff ?? false) && (
+              <label className="field">
+                <span>Fighters aloft</span>
+                <input
+                  type="number"
+                  min={0}
+                  step={1}
+                  value={caps[key] ?? order?.cap ?? 0}
+                  onChange={event => setCaps({ ...caps, [key]: event.target.value })}
+                  onBlur={() => {
+                    const typed = caps[key]
+                    if (typed !== undefined && typed.trim() !== '' && Number(typed) >= 0) onCommand({ type: 'SetAirOrders', home: first.home, cap: Math.floor(Number(typed)) })
+                    const { [key]: _done, ...rest } = caps
+                    setCaps(rest)
+                  }}
+                  onKeyDown={event => {
+                    if (event.key === 'Enter') event.currentTarget.blur()
+                  }}
+                />
+              </label>
+            )}
+          </div>
+        )
+      })}
+
+      <h4>Flights</h4>
+      {ours.length === 0 && <p className="hint">Nothing is flying or being readied.</p>}
+      <ul className="air-flights">
+        {flightLines(ours).map(line => (
+          <li key={line.key}>
+            <span>{line.text}</span>
+            {line.verb && <button type="button" onClick={() => line.ids.forEach(flightId => onCommand({ type: 'CancelFlight', flightId }))}>{line.verb}</button>}
+          </li>
+        ))}
+      </ul>
+
+      {scout && (
+        <form
+          className="panel-form"
+          aria-label="Order search"
+          onSubmit={event => {
+            event.preventDefault()
+            onCommand({ type: 'OrderSearch', squadronId: scout.id, aircraft: Math.floor(Number(search.aircraft)), fromBearing: Number(search.from), toBearing: Number(search.to), rangeNmi: Number(search.range) })
+          }}
+        >
+          <h4>Search</h4>
+          <label className="field">
+            <span>Squadron</span>
+            <select value={scout.id} onChange={event => setSearchSquadron(Number(event.target.value))}>
+              {scouts.map(squadron => <option key={squadron.id} value={squadron.id}>{squadron.name} ({squadron.ready} {shortAircraft(squadron.aircraftName)})</option>)}
+            </select>
+          </label>
+          <div className="conn-fields">
+            <label className="field"><span>Aircraft</span><input type="number" min={1} max={scout.ready} step={1} required value={search.aircraft} onChange={event => setSearch({ ...search, aircraft: event.target.value })} /></label>
+            <label className="field"><span>Range (nautical miles)</span><input type="number" min={10} max={Math.round(scout.radiusNmi * 1.2)} step={10} required value={search.range} onChange={event => setSearch({ ...search, range: event.target.value })} /></label>
+            <label className="field"><span>From bearing (degrees)</span><input type="number" min={0} max={360} step={1} required value={search.from} onChange={event => setSearch({ ...search, from: event.target.value })} /></label>
+            <label className="field"><span>To bearing (degrees)</span><input type="number" min={0} max={360} step={1} required value={search.to} onChange={event => setSearch({ ...search, to: event.target.value })} /></label>
+          </div>
+          <p className="hint">Each aircraft flies its own leg out, across and back, clockwise from the first bearing to the second. Its radius is {formatNmi(scout.radiusNmi)}.</p>
+          <div className="panel-buttons"><button type="submit">Order search</button></div>
+        </form>
+      )}
+
+      {able.length > 0 && (
+        <form
+          className="panel-form"
+          aria-label="Order strike"
+          onSubmit={event => {
+            event.preventDefault()
+            orderStrike()
+          }}
+        >
+          <h4>Strike</h4>
+          <label className="field">
+            <span>Target</span>
+            <select value={target} required onChange={event => setTarget(event.target.value)}>
+              <option value="">Choose a target</option>
+              {held.map(contact => <option key={contact.id} value={`contact:${contact.id}`}>Contact {contact.id}: {describeContact(contact)} ({where(contact.position)})</option>)}
+              {enemyBases.flatMap(({ base }) => [
+                <option key={`${base.id}a`} value={`base:${base.id}:airfield`}>{base.name} airfield ({where(base.position)})</option>,
+                <option key={`${base.id}s`} value={`base:${base.id}:ships`}>{base.name} harbour ({where(base.position)})</option>,
+              ])}
+            </select>
+          </label>
+          <table className="air-squadrons">
+            <thead>
+              <tr><th scope="col">Squadron</th><th scope="col" className="number">Radius</th><th scope="col" className="number">Ready</th><th scope="col" className="number">Send</th></tr>
+            </thead>
+            <tbody>
+              {able.map(squadron => (
+                <tr key={squadron.id}>
+                  <td>{squadron.name} <span className="hint">{shortAircraft(squadron.aircraftName)}</span></td>
+                  <td className="number">{formatNmi(squadron.radiusNmi)}</td>
+                  <td className="number">{squadron.ready}</td>
+                  <td className="number"><input type="number" aria-label={`Send from ${squadron.name}`} min={0} max={squadron.ready} step={1} value={send[squadron.id] ?? ''} onChange={event => setSend({ ...send, [squadron.id]: event.target.value })} /></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <div className="panel-buttons">
+            <button type="button" onClick={() => setSend(Object.fromEntries(able.map(squadron => [squadron.id, String(squadron.role === 'fighter' ? Math.floor(squadron.ready / 2) : squadron.ready)])))}>Fill with all ready</button>
+            <button type="submit" className="primary" disabled={chosen.length === 0 || target === ''}>Order strike</button>
+          </div>
+          <p className="hint">Fighters sent go as escort. A strike flies to where the contact should be when it arrives, and hunts round it if the sea is empty.</p>
+        </form>
+      )}
+    </section>
+  )
+}

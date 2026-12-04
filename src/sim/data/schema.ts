@@ -76,6 +76,46 @@ export const gunSchema = z.strictObject({
   ...sourced,
 })
 
+/** One per line, in name order. */
+export const AIRCRAFT_ROLES = [
+  'diveBomber',
+  'fighter',
+  'floatplane',
+  'flyingBoat',
+  'levelBomber',
+  'torpedoBomber',
+] as const
+
+export const aircraftSchema = z.strictObject({
+  name: z.string().min(1),
+  /** The navy or air force that flew it, by its country's navy. */
+  navy,
+  role: z.enum(AIRCRAFT_ROLES),
+  /** Whether it could fly from a carrier's deck. */
+  carrier: z.boolean(),
+  /** The day it entered service. */
+  from: date,
+  crew: z.number().int().positive(),
+  cruiseKnots: z.number().positive(),
+  maxKnots: z.number().positive(),
+  /** How far it flew with its usual load. */
+  rangeNmi: z.number().positive(),
+  /** How far out it could strike and return with a reserve. */
+  radiusNmi: z.number().positive(),
+  /** Its usual bomb load. */
+  bombs: z.strictObject({ kg: z.number().positive(), count: z.number().int().positive() }).optional(),
+  /** The torpedo it could carry in place of bombs. */
+  torpedo: id.optional(),
+  fixedGuns: z.array(z.strictObject({ calibreMm: z.number().positive(), count: z.number().int().positive() })),
+  /** Guns its crew could train: a bomber's defence. */
+  flexibleGuns: z.number().int().min(0),
+  armour: z.boolean(),
+  selfSealingTanks: z.boolean(),
+  /** A judged rating of the type as a fighter, 0 to 10; 0 for one that isn't. */
+  airCombat: z.number().min(0).max(10),
+  ...sourced,
+})
+
 export const torpedoSchema = z.strictObject({
   name: z.string().min(1),
   navy,
@@ -170,6 +210,8 @@ export const classSchema = z.strictObject({
     /** Aircraft normally carried: a carrier's air group, a cruiser's floatplanes. */
     carried: z.number().int().min(0),
     catapults: z.number().int().min(0),
+    /** The floatplane a ship that isn't a carrier flew. */
+    floatplane: id.optional(),
     /** Carriers only. */
     flightDeck: z.strictObject({ lengthM: z.number().positive(), widthM: z.number().positive(), lifts: z.number().int().positive(), hangarDecks: z.number().int().positive() }).optional(),
   }),
@@ -198,6 +240,8 @@ export const sensorSchema = z.strictObject({
   from: date,
   /** The range at which it finds a large ship, in nautical miles. */
   surfaceRangeNmi: z.number().positive(),
+  /** The range at which it finds a single aircraft, where it could find aircraft at all. */
+  airRangeNmi: z.number().positive().optional(),
   ...sourced,
 })
 
@@ -240,6 +284,10 @@ export const baseSchema = z.strictObject({
    * (`scripts/buildLand.ts` opens it as sea).
    */
   channel: z.array(position).min(2).optional(),
+  /** What could fly from it: land aircraft, seaplanes and flying boats, or both. Left out where nothing could. */
+  airfield: z.strictObject({ land: z.boolean(), seaplanes: z.boolean() }).optional(),
+  /** Its air warning radar: when it began to work and how far it found aircraft. */
+  airWarning: z.strictObject({ from: date, rangeNmi: z.number().positive() }).optional(),
   ...sourced,
 })
 
@@ -281,6 +329,22 @@ const scenarioElsewhere = z.strictObject({
   arrives: z.strictObject({ date, base: id }).optional(),
 })
 
+export const EXPERIENCE = ['green', 'trained', 'veteran'] as const
+
+/** The squadrons at a carrier or a base when a scenario opens. */
+const scenarioAirGroup = z.strictObject({
+  /** The carrier or the base they are at: one of the two. */
+  ship: id.optional(),
+  base: id.optional(),
+  squadrons: z.array(z.strictObject({ name: z.string().min(1), aircraft: id, count: z.number().int().positive(), experience: z.enum(EXPERIENCE) })).min(1),
+})
+
+/** A scenario's air groups: `air.json` in its folder. */
+export const scenarioAirSchema = z.strictObject({
+  groups: z.array(scenarioAirGroup),
+  ...sourced,
+})
+
 /**
  * A scenario is a folder, `src/data/scenarios/<start date>/`: `scenario.json` (this) and a file for each navy's
  * ships (`scenarioNavySchema`), so each navy's can be compiled on its own.
@@ -317,6 +381,10 @@ export const rangeTableSchema = z.strictObject({
   lines: z.array(rangeLine).min(1),
 })
 
+export type Aircraft = z.infer<typeof aircraftSchema>
+export type AircraftRole = (typeof AIRCRAFT_ROLES)[number]
+export type Experience = (typeof EXPERIENCE)[number]
+export type ScenarioAirGroup = z.infer<typeof scenarioAirGroup>
 export type Gun = z.infer<typeof gunSchema>
 export type Torpedo = z.infer<typeof torpedoSchema>
 export type ShipClass = z.infer<typeof classSchema>
@@ -325,13 +393,14 @@ export type Sensor = z.infer<typeof sensorSchema>
 export type Base = z.infer<typeof baseSchema>
 export type ScenarioNavy = z.infer<typeof scenarioNavySchema>
 /** A scenario with every navy's ships together. */
-export type Scenario = z.infer<typeof scenarioSchema> & Pick<ScenarioNavy, 'forces' | 'ports' | 'laidUp' | 'elsewhere'>
+export type Scenario = z.infer<typeof scenarioSchema> & Pick<ScenarioNavy, 'forces' | 'ports' | 'laidUp' | 'elsewhere'> & { airGroups: ScenarioAirGroup[] }
 export type RangeTable = z.infer<typeof rangeTableSchema>
 export type Navy = (typeof NAVIES)[number]
 export type ShipType = (typeof SHIP_TYPES)[number]
 
 /** Every kind of data, each entry under its id (its file's name). */
 export interface GameData {
+  aircraft: Record<string, Aircraft>
   bases: Record<string, Base>
   classes: Record<string, ShipClass>
   guns: Record<string, Gun>
@@ -347,6 +416,7 @@ export interface GameData {
  * Scenarios are folders of their own (`scenarioSchema`).
  */
 export const DATA_KINDS = {
+  aircraft: aircraftSchema,
   bases: baseSchema,
   classes: classSchema,
   guns: gunSchema,

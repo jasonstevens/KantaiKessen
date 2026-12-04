@@ -1,0 +1,25 @@
+{
+  "name": "Boeing B-17D Flying Fortress",
+  "navy": "unitedStates",
+  "role": "levelBomber",
+  "carrier": false,
+  "from": "1941-02-01",
+  "crew": 8,
+  "cruiseKnots": 180,
+  "maxKnots": 280,
+  "rangeNmi": 1740,
+  "radiusNmi": 700,
+  "bombs": {
+    "kg": 227,
+    "count": 8
+  },
+  "fixedGuns": [],
+  "flexibleGuns": 7,
+  "armour": true,
+  "selfSealingTanks": true,
+  "airCombat": 0,
+  "sources": [
+    "Figures as remembered from G. Swanborough and P. M. Bowers, United States Navy Aircraft since 1911 and United States Military Aircraft since 1909; not held against the book in this session."
+  ],
+  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't."
+}

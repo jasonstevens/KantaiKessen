@@ -22,6 +22,10 @@
     }
   ],
   "port": "harbour",
+  "airfield": {
+    "land": true,
+    "seaplanes": true
+  },
   "sources": [
     "Position: the southern approach to Cebu harbour in Cebu Strait, from the charted position of the port (about 10-18 N, 123-54 E); the harbour itself lies in the narrow channel behind Mactan.",
     "Wikipedia, \"USS Boise (CL-47)\", and the Dictionary of American Naval Fighting Ships: Boise off Cebu on 8 December 1941.",

@@ -1,0 +1,25 @@
+{
+  "name": "Dornier Do 24K",
+  "navy": "netherlands",
+  "role": "flyingBoat",
+  "carrier": false,
+  "from": "1937-11-01",
+  "crew": 6,
+  "cruiseKnots": 130,
+  "maxKnots": 184,
+  "rangeNmi": 1565,
+  "radiusNmi": 600,
+  "bombs": {
+    "kg": 50,
+    "count": 12
+  },
+  "fixedGuns": [],
+  "flexibleGuns": 3,
+  "armour": false,
+  "selfSealingTanks": false,
+  "airCombat": 0,
+  "sources": [
+    "Figures as remembered from P. C. Boer, The Loss of Java (2011), and the type histories it draws on; not held against the book in this session."
+  ],
+  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't."
+}

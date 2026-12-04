@@ -2,7 +2,9 @@ import { ALONGSIDE_NMI } from './command.ts'
 import { type Condition, condition, modelOf } from './combat/damage.ts'
 import type { CompartmentKind, SystemKind } from './combat/shipModel.ts'
 import type { SimTime } from './core/clock.ts'
-import type { Navy, ShipType } from './data/schema.ts'
+import { aloft, available, cannotOperate, flightCount, homeInfo, homeKey, isAirborne, staffRuns } from './air/squadrons.ts'
+import type { AirMission, FlightPhase, Home } from './air/types.ts'
+import type { AircraftRole, Experience, Navy, ShipType } from './data/schema.ts'
 import type { Contact } from './detect/contacts.ts'
 import type { Message } from './detect/messages.ts'
 import { classOf, maxSpeedKnots, rangeNmi } from './logistics/fuel.ts'
@@ -35,6 +37,87 @@ export interface ShipView {
   conned?: boolean
   /** Unset while she is undamaged. */
   damage?: DamageSummary
+  /** A carrier's deck and hangar. */
+  deck?: DeckView
+}
+
+/** Where a carrier's aircraft are, from the hangar round to the hangar again. One per line, in the order of the cycle. */
+export const DECK_STATES = [
+  'hangar',
+  'arming',
+  'lift',
+  'spotted',
+  'ready',
+  'launching',
+  'airborne',
+  'circling',
+  'recovered',
+] as const
+
+export type DeckState = (typeof DECK_STATES)[number]
+
+/** A carrier's flight deck and hangar: every aircraft she has, by where it is in the cycle. */
+export interface DeckView {
+  lifts: number
+  /** For each state, the aircraft in it by type. */
+  states: Record<DeckState, { aircraft: string; name: string; role: AircraftRole; count: number }[]>
+  /** Why she can't work aircraft just now. */
+  cannot?: string
+}
+
+export interface SquadronView {
+  id: number
+  name: string
+  aircraft: string
+  aircraftName: string
+  role: AircraftRole
+  home: Home
+  homeName: string
+  /** The task force its ship is in. */
+  taskForceId?: number
+  strength: number
+  /** Free to be given a mission now. */
+  ready: number
+  aloft: number
+  experience: Experience
+  radiusNmi: number
+  /** Whether it carries bombs or torpedoes. */
+  strikes: boolean
+  /** Why its home can't fly it just now. */
+  cannot?: string
+}
+
+export interface FlightView {
+  id: number
+  mission: AirMission
+  phase: FlightPhase
+  home: Home
+  homeName: string
+  aircraft: number
+  parts: { squadronId: number; name: string; aircraftName: string; count: number }[]
+  position: Position
+  heading: number
+  /** In the air. */
+  aloft: boolean
+  waypoints: Position[]
+  target?: { contactId?: number; baseId?: string; baseName?: string; what?: 'airfield' | 'ships'; position: Position }
+  staff: boolean
+}
+
+/** Enemy aircraft the side has on its radar or in sight. */
+export interface RaidView {
+  id: number
+  position: Position
+  heading: number
+  /** As near as can be told. */
+  aircraft: number
+}
+
+/** A home's standing air orders, as they stand: the staff's part worked out. */
+export interface AirOrderView {
+  home: Home
+  cap: number
+  staff: boolean
 }
 
 export interface ShipBattleView {
@@ -217,6 +300,8 @@ export interface BaseView {
   name: string
   position: Position
   side: Side
+  /** What can fly from it, and for the side that holds it how badly its field is cratered, 0 to 1. */
+  airfield?: { land: boolean; seaplanes: boolean; damage?: number }
   /** The viewing side's ships lying there, those laid up among them. Empty at the enemy's bases. */
   ships: ShipView[]
 }
@@ -241,6 +326,10 @@ export interface SideView {
   /** What the side has been told, the oldest first. */
   messages: MessageView[]
   battle: BattleView
+  squadrons: SquadronView[]
+  flights: FlightView[]
+  raids: RaidView[]
+  airOrders: AirOrderView[]
   lost: LostShip[]
   /** The ship the player is looking at, in full. */
   detail?: ShipDetail
@@ -327,6 +416,71 @@ export function shipDetail(world: World, ship: ShipState): ShipDetail | undefine
   }
 }
 
+/** A raid stays on the plot this long after it was last seen. */
+const RAID_SHOWN_SECONDS = 900
+
+/** A home's name: the ship's or the base's. */
+function homeName(world: World, home: Home): string {
+  return ('shipId' in home ? world.data.ships[home.shipId]?.name : world.data.bases[home.baseId]?.name) ?? ''
+}
+
+/** Every aircraft a carrier has, by where it is in the cycle of her deck. */
+function deckView(state: SimState, world: World, ship: ShipState, lifts: number): DeckView {
+  const key = homeKey({ shipId: ship.id })
+  const states = Object.fromEntries(DECK_STATES.map(each => [each, []])) as unknown as DeckView['states']
+  let cannot: string | undefined
+  const info = homeInfo(state, world, { shipId: ship.id })
+  for (const squadron of state.squadrons) {
+    if (homeKey(squadron.home) !== key) continue
+    const aircraft = world.data.aircraft[squadron.aircraft]
+    if (!aircraft) continue
+    cannot ??= info ? cannotOperate(state, info, aircraft) : undefined
+    const put = (to: DeckState, count: number): void => {
+      if (count <= 0) return
+      const entry = states[to].find(each => each.aircraft === squadron.aircraft)
+      if (entry) entry.count += count
+      else states[to].push({ aircraft: squadron.aircraft, name: aircraft.name, role: aircraft.role, count })
+    }
+    let servicing = 0
+    for (const batch of squadron.servicing) servicing += batch.count
+    put('recovered', servicing)
+    put('hangar', available(state, squadron))
+    for (const flight of state.flights) {
+      const all = flightCount(flight)
+      for (const part of flight.parts) {
+        if (part.squadronId !== squadron.id || part.count <= 0) continue
+        // A flight's aircraft go through each step together, in the order they are listed; a part's share is by its numbers.
+        const through = Math.min(part.count, Math.floor((flight.moved * part.count) / Math.max(1, all)))
+        switch (flight.phase) {
+          case 'arming': put('arming', part.count); break
+          case 'spotting': {
+            const moving = Math.min(part.count - through, lifts)
+            put('spotted', through)
+            put('lift', moving)
+            put('arming', part.count - through - moving)
+            break
+          }
+          case 'ready': put('ready', part.count); break
+          case 'launching': {
+            put('airborne', through)
+            put('launching', Math.min(1, part.count - through))
+            put('ready', part.count - through - Math.min(1, part.count - through))
+            break
+          }
+          case 'circling': put('circling', part.count); break
+          case 'landing': {
+            put('recovered', through)
+            put('circling', part.count - through)
+            break
+          }
+          default: put('airborne', part.count)
+        }
+      }
+    }
+  }
+  return { lifts, states, ...(cannot && { cannot }) }
+}
+
 function shipView(state: SimState, world: World, ship: ShipState): ShipView | undefined {
   const record = world.data.ships[ship.id]
   const shipClass = record && world.data.classes[record.class]
@@ -352,6 +506,7 @@ function shipView(state: SimState, world: World, ship: ShipState): ShipView | un
     }),
     ...(ship.conned && { conned: true }),
     ...(damage && { damage }),
+    ...(shipClass.aircraft.flightDeck && { deck: deckView(state, world, ship, shipClass.aircraft.flightDeck.lifts) }),
     id: ship.id,
     name: record.name,
     className: shipClass.name,
@@ -461,6 +616,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         name: record.name,
         position: { ...record.position },
         side: base.side,
+        ...(record.airfield && { airfield: { ...record.airfield, ...(base.side === side && { damage: base.airfieldDamage ?? 0 }) } }),
         ships: base.side === side ? own.filter(ship => ship.base === base.id).flatMap(ship => views.get(ship.id) ?? []) : [],
       }]
     }),
@@ -473,6 +629,56 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
       // A side sees what its own fire does, and what falls round its own ships.
       effects: state.effects.filter(effect => effect.side === side || own.some(ship => ship.battle && Math.abs(ship.battle.position.lat - effect.position.lat) < 0.02 && Math.abs(ship.battle.position.lon - effect.position.lon) < 0.02)).map(effect => ({ ...effect, position: { ...effect.position } })),
     },
+    squadrons: state.squadrons.flatMap((squadron): SquadronView[] => {
+      const aircraft = world.data.aircraft[squadron.aircraft]
+      if (squadron.side !== side || !aircraft) return []
+      const info = homeInfo(state, world, squadron.home)
+      const cannot = info ? cannotOperate(state, info, aircraft) : 'Its ship is not in the theatre.'
+      const taskForceId = 'shipId' in squadron.home ? own.find(ship => 'shipId' in squadron.home && ship.id === squadron.home.shipId)?.taskForceId : undefined
+      return [{
+        id: squadron.id,
+        name: squadron.name,
+        aircraft: squadron.aircraft,
+        aircraftName: aircraft.name,
+        role: aircraft.role,
+        home: { ...squadron.home },
+        homeName: homeName(world, squadron.home),
+        ...(taskForceId !== undefined && { taskForceId }),
+        strength: squadron.strength,
+        ready: available(state, squadron),
+        aloft: aloft(state, squadron),
+        experience: squadron.experience,
+        radiusNmi: aircraft.radiusNmi,
+        strikes: aircraft.bombs !== undefined || aircraft.torpedo !== undefined,
+        ...(cannot && { cannot }),
+      }]
+    }),
+    flights: state.flights.flatMap((flight): FlightView[] => {
+      if (flight.side !== side) return []
+      const target = flight.target
+      const contact = target?.taskForceId === undefined ? undefined : contactOf.get(target.taskForceId)
+      return [{
+        id: flight.id,
+        mission: flight.mission,
+        phase: flight.phase,
+        home: { ...flight.home },
+        homeName: homeName(world, flight.home),
+        aircraft: flightCount(flight),
+        parts: flight.parts.flatMap(part => {
+          const squadron = state.squadrons.find(candidate => candidate.id === part.squadronId)
+          return squadron && part.count > 0 ? [{ squadronId: part.squadronId, name: squadron.name, aircraftName: world.data.aircraft[squadron.aircraft]?.name ?? '', count: part.count }] : []
+        }),
+        position: { ...flight.position },
+        heading: flight.heading,
+        aloft: isAirborne(flight),
+        waypoints: flight.waypoints.map(waypoint => ({ ...waypoint })),
+        ...(target && { target: { position: { ...target.position }, ...(contact && { contactId: contact.id }), ...(target.baseId !== undefined && { baseId: target.baseId, baseName: world.data.bases[target.baseId]?.name ?? '' }), ...(target.what && { what: target.what }) } }),
+        staff: flight.staff === true,
+      }]
+    }),
+    // The enemy's aircraft only while they are on the plot, and only as many as could be told.
+    raids: state.flights.filter(flight => flight.side !== side && isAirborne(flight) && flight.detected !== undefined && state.time - flight.detected <= RAID_SHOWN_SECONDS).map(flight => ({ id: flight.id, position: { ...flight.position }, heading: flight.heading, aircraft: Math.max(1, Math.round(flightCount(flight) * (0.8 + 0.4 * ((flight.id % 7) / 6)))) })),
+    airOrders: [...new Map(state.squadrons.filter(squadron => squadron.side === side).map(squadron => [homeKey(squadron.home), squadron.home])).values()].map(home => ({ home: { ...home }, cap: state.airOrders.find(order => homeKey(order.home) === homeKey(home))?.cap ?? 0, staff: staffRuns(state, home, side) })),
     lost: own.flatMap((ship): LostShip[] => {
       const record = world.data.ships[ship.id]
       const shipClass = record && world.data.classes[record.class]

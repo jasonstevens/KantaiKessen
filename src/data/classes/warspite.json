@@ -8,7 +8,7 @@
     "fullLoadTons": 36450
   },
   "dimensions": {
-    "lengthM": 195.0,
+    "lengthM": 195,
     "beamM": 31.7,
     "draughtM": 9.4
   },
@@ -34,7 +34,7 @@
     "boilerRooms": 6,
     "engineRooms": 4,
     "unitMachinery": false,
-    "torpedoDefenceDepthM": 4.0,
+    "torpedoDefenceDepthM": 4,
     "centrelineBulkhead": true
   },
   "main": [
@@ -112,7 +112,8 @@
   "torpedoes": [],
   "aircraft": {
     "carried": 2,
-    "catapults": 1
+    "catapults": 1,
+    "floatplane": "walrus"
   },
   "crew": 1184,
   "sources": [

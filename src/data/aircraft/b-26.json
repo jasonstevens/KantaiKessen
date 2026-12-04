@@ -1,0 +1,26 @@
+{
+  "name": "Martin B-26 Marauder",
+  "navy": "unitedStates",
+  "role": "levelBomber",
+  "carrier": false,
+  "from": "1942-04-01",
+  "crew": 7,
+  "cruiseKnots": 200,
+  "maxKnots": 274,
+  "rangeNmi": 870,
+  "radiusNmi": 350,
+  "bombs": {
+    "kg": 227,
+    "count": 6
+  },
+  "torpedo": "usn-22in-mark-13",
+  "fixedGuns": [],
+  "flexibleGuns": 5,
+  "armour": true,
+  "selfSealingTanks": true,
+  "airCombat": 0,
+  "sources": [
+    "Figures as remembered from G. Swanborough and P. M. Bowers, United States Navy Aircraft since 1911 and United States Military Aircraft since 1909; not held against the book in this session."
+  ],
+  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't."
+}

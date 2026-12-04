@@ -5,6 +5,7 @@
   "role": "airSearch",
   "from": "1940-07-01",
   "surfaceRangeNmi": 14,
+  "airRangeNmi": 50,
   "sources": [
     "Wikipedia, \"CXAM radar\", citing \"U.S. Radar: Operational Characteristics of Radar Classified by Tactical Application\" (1943): single aircraft at 50 miles, large ships at 14 miles; six sets installed July and August 1940."
   ]

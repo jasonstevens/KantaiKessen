@@ -22,6 +22,10 @@
     }
   ],
   "port": "harbour",
+  "airfield": {
+    "land": true,
+    "seaplanes": true
+  },
   "sources": [
     "Position: the roadstead south-east of Tarakan Island, Borneo, from the charted position of the island (about 3-20 N, 117-35 E); the oil port of Lingkas is on its south-west side.",
     "Wikipedia, \"USS Marblehead (CL-12)\", quoting her war diary: at anchor at Tarakan from 29 November 1941.",

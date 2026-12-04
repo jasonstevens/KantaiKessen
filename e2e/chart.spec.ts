@@ -1,4 +1,5 @@
 import { type Page, expect, test } from '@playwright/test'
+import { MESSAGE_KINDS } from '../src/sim/detect/messages.ts'
 import type { Position } from '../src/sim/world/geometry.ts'
 import { initialCamera, project } from '../src/ui/chart/projection.ts'
 
@@ -16,7 +17,13 @@ async function clickChart(page: Page, position: Position, button: 'left' | 'righ
 }
 
 /** Starts a war from the setup screen the game opens on. */
-async function startWar(page: Page, scenario = '1941-12-08', side = 'allies'): Promise<void> {
+/** The air war's alerts, which these tests are not about: left in the log, so the raids of the first days don't stop the clock under them. */
+const AIR_KINDS = ['airAttack', 'airRaidDetected', 'aircraftSighted', 'baseBombed', 'flightLost', 'strikeAttacked', 'strikeMissed', 'strikeReturned']
+
+async function startWar(page: Page, scenario = '1941-12-08', side = 'allies', quiet: readonly string[] = AIR_KINDS): Promise<void> {
+  await page.addInitScript(kinds => {
+    if (localStorage.getItem('kantai-kessen.alerts') === null) localStorage.setItem('kantai-kessen.alerts', JSON.stringify(Object.fromEntries(kinds.map(kind => [kind, 'log']))))
+  }, quiet)
   await page.goto('/')
   const setup = page.getByRole('form', { name: 'New war' })
   await setup.getByLabel('Start date').selectOption(scenario)
@@ -26,7 +33,8 @@ async function startWar(page: Page, scenario = '1941-12-08', side = 'allies'): P
 }
 
 test('a task force is formed, divided, joined, docked, sailed, saved and loaded', async ({ page }) => {
-  await startWar(page)
+  // Nothing the war reports stops the clock here: search aircraft sight the enemy within the hour.
+  await startWar(page, '1941-12-08', 'allies', MESSAGE_KINDS)
   const clock = page.locator('.clock')
   await expect(clock).toHaveText('8 December 1941, 00:00 GMT')
   const forces = page.getByRole('navigation', { name: 'Forces' })
@@ -39,29 +47,29 @@ test('a task force is formed, divided, joined, docked, sailed, saved and loaded'
   const form = basePanel.getByRole('button', { name: /^Form task force/ })
   await expect(form).toBeDisabled()
   await basePanel.getByRole('button', { name: 'Select all' }).click()
-  const count = await basePanel.getByRole('checkbox').count()
+  const count = await basePanel.locator('.ship-name').getByRole('checkbox').count()
   expect(count).toBeGreaterThan(1)
   await basePanel.getByLabel('Name').fill('Anzac Squadron')
   await form.click()
   await expect(panel.getByRole('heading', { level: 2 })).toHaveText('Anzac Squadron')
-  await expect(panel.getByRole('checkbox')).toHaveCount(count)
+  await expect(panel.locator('.ship-name').getByRole('checkbox')).toHaveCount(count)
   await expect(panel).toContainText('Top speed')
   await expect(panel).toContainText('100% in the lowest ship')
   await expect(forces.getByRole('button', { name: /^Anzac Squadron/ }).getByLabel(`${count} ships`)).toBeVisible()
 
   // One ship is detached, and joins again.
-  await panel.getByRole('checkbox').first().check()
+  await panel.locator('.ship-name').getByRole('checkbox').first().check()
   await panel.getByLabel('Name').fill('Detachment')
   await panel.getByRole('button', { name: 'Detach (1)' }).click()
   await expect(panel.getByRole('heading', { level: 2 })).toHaveText('Detachment')
   await expect(forces.getByRole('button', { name: /^Anzac Squadron/ }).getByLabel(new RegExp(`^${count - 1} ships?$`))).toBeVisible()
   await panel.getByRole('button', { name: 'Join Anzac Squadron' }).click()
   await expect(panel.getByRole('heading', { level: 2 })).toHaveText('Anzac Squadron')
-  await expect(panel.getByRole('checkbox')).toHaveCount(count)
+  await expect(panel.locator('.ship-name').getByRole('checkbox')).toHaveCount(count)
 
   // It enters port, and its ships are back in the base.
   await panel.getByRole('button', { name: 'Enter port at Sydney' }).click()
-  await expect(basePanel.getByRole('checkbox')).toHaveCount(count)
+  await expect(basePanel.locator('.ship-name').getByRole('checkbox')).toHaveCount(count)
   await expect(forces.getByRole('button', { name: /^Anzac Squadron/ })).toHaveCount(0)
 
   // Formed again and sent to sea. The tree brought the chart in on Sydney, so the destination is a base in the tree's own list.
@@ -229,16 +237,17 @@ test('the enemy is shown only as contacts, which the message log and intelligenc
   await intelligence.getByRole('button', { name: 'Close' }).click()
   await expect(intelligence).toBeHidden()
 
-  // Midway's lookouts sight the two destroyers come to shell it on the night of 7 December, and then make them out.
+  // Search aircraft make the first sightings; Midway's lookouts sight the two destroyers come to shell it on the night
+  // of 7 December, and then make them out.
   await page.getByRole('button', { name: '14,400×' }).click()
   await page.getByRole('button', { name: 'Resume' }).click()
 
   // The sighting stops the clock and says so, as "Alert settings" has it when first installed.
   const alerts = page.getByRole('region', { name: 'Alerts' })
   const sighted = alerts.getByRole('alert').filter({ hasText: 'Enemy force sighted.' })
-  await expect(sighted).toContainText(/Contact \d+ sighted: about \d+ ships?\. The clock has been paused\./, { timeout: 30_000 })
+  await expect(sighted).toContainText(/Contact \d+ sighted(?: by aircraft)?: about \d+ ships?\. The clock has been paused\./, { timeout: 30_000 })
   await expect(page.getByRole('button', { name: 'Resume' })).toBeVisible()
-  await expect(log.getByText(/^Contact \d+ sighted: about \d+ ships?\.$/)).toBeVisible()
+  await expect(log.getByText(/^Contact \d+ sighted(?: by aircraft)?: about \d+ ships?\.$/).first()).toBeVisible()
 
   // "Don't stop for these" turns that kind to "Show only", which the settings then show and keep.
   await sighted.getByRole('button', { name: "Don't stop for these" }).click()
@@ -250,15 +259,23 @@ test('the enemy is shown only as contacts, which the message log and intelligenc
   await alerts.getByRole('button', { name: 'Dismiss all' }).or(sighted.getByRole('button', { name: 'Dismiss' })).first().click()
   await expect(sighted).toBeHidden()
 
-  await page.getByRole('button', { name: 'Resume' }).click()
-  await expect(alerts.getByRole('alert').filter({ hasText: 'Contact identified.' })).toBeVisible({ timeout: 30_000 })
-  await expect(page.getByRole('button', { name: 'Resume' })).toBeVisible()
-  await expect(log.getByText(/^Contact \d+ identified: 2 destroyers\.$/)).toBeVisible()
-  await alerts.getByRole('alert').filter({ hasText: 'Contact identified.' }).getByRole('button', { name: 'Go to' }).click()
+  // Each contact made out stops the clock; it is run on until Midway's two destroyers are.
+  const identified = alerts.getByRole('alert').filter({ hasText: 'Contact identified.' })
+  const destroyers = log.getByText(/^Contact \d+ identified: 2 destroyers\.$/)
+  for (let stops = 0; stops < 12; stops++) {
+    await page.getByRole('button', { name: 'Resume' }).click()
+    await expect(identified.first()).toBeVisible({ timeout: 30_000 })
+    await expect(page.getByRole('button', { name: 'Resume' })).toBeVisible()
+    if ((await destroyers.count()) > 0) break
+    await alerts.getByRole('button', { name: 'Dismiss all' }).or(identified.first().getByRole('button', { name: 'Dismiss' })).first().click()
+    await expect(identified).toHaveCount(0)
+  }
+  await expect(destroyers).toBeVisible()
+  await identified.last().getByRole('button', { name: 'Go to' }).click()
   await expect(page.getByRole('complementary', { name: 'Contact' })).toBeVisible()
 
   // The message goes to the contact.
-  await log.getByText(/^Contact \d+ identified/).click()
+  await destroyers.click()
   await expect(contact.getByRole('heading', { level: 2 })).toHaveText(/^Contact \d+$/)
   await expect(contact.getByRole('listitem').filter({ hasText: 'Ushio' }).first()).toBeVisible()
   await expect(contact.getByText('2 destroyers')).toBeVisible()
@@ -266,7 +283,7 @@ test('the enemy is shown only as contacts, which the message log and intelligenc
   // So does the intelligence panel, and the log can be narrowed and hidden.
   await page.getByRole('button', { name: /^Intelligence/ }).click()
   await expect(intelligence.getByText(/Ushio, Sazanami|Sazanami, Ushio/)).toBeVisible()
-  await intelligence.getByRole('button', { name: /^Contact \d+/ }).click()
+  await intelligence.getByRole('button', { name: /^Contact \d+/ }).first().click()
   await expect(contact).toBeVisible()
   await log.getByLabel('Show').selectOption('ships')
   await expect(log.getByText(/^Contact \d+ sighted/)).toBeHidden()

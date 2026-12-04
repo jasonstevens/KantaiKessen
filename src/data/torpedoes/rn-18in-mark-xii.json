@@ -1,0 +1,22 @@
+{
+  "name": "18 in Mark XII",
+  "navy": "britain",
+  "diameterMm": 450,
+  "warheadKg": 176,
+  "settings": [
+    {
+      "knots": 40,
+      "rangeYards": 1500
+    },
+    {
+      "knots": 37,
+      "rangeYards": 3500
+    }
+  ],
+  "wake": "visible",
+  "faults": [],
+  "sources": [
+    "Figures as remembered from NavWeaps (navweaps.com), Tony DiGiulian, and John Campbell, Naval Weapons of World War Two (1985); not held against them in this session."
+  ],
+  "notes": "UNSURE: from memory. An aircraft torpedo."
+}

@@ -1,0 +1,26 @@
+{
+  "name": "Nakajima B5N2 Type 97 carrier attack bomber",
+  "navy": "japan",
+  "role": "torpedoBomber",
+  "carrier": true,
+  "from": "1939-12-01",
+  "crew": 3,
+  "cruiseKnots": 140,
+  "maxKnots": 204,
+  "rangeNmi": 530,
+  "radiusNmi": 250,
+  "bombs": {
+    "kg": 800,
+    "count": 1
+  },
+  "torpedo": "ijn-45cm-type-91",
+  "fixedGuns": [],
+  "flexibleGuns": 1,
+  "armour": false,
+  "selfSealingTanks": false,
+  "airCombat": 0,
+  "sources": [
+    "Figures as remembered from R. J. Francillon, Japanese Aircraft of the Pacific War (1970); not held against the book in this session."
+  ],
+  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't."
+}

@@ -1,0 +1,25 @@
+{
+  "name": "Martin Model 139WH-3",
+  "navy": "netherlands",
+  "role": "levelBomber",
+  "carrier": false,
+  "from": "1938-01-01",
+  "crew": 4,
+  "cruiseKnots": 168,
+  "maxKnots": 208,
+  "rangeNmi": 1080,
+  "radiusNmi": 400,
+  "bombs": {
+    "kg": 227,
+    "count": 4
+  },
+  "fixedGuns": [],
+  "flexibleGuns": 3,
+  "armour": false,
+  "selfSealingTanks": false,
+  "airCombat": 0,
+  "sources": [
+    "Figures as remembered from P. C. Boer, The Loss of Java (2011), and the type histories it draws on; not held against the book in this session."
+  ],
+  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't."
+}

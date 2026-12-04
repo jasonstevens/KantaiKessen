@@ -18,3 +18,68 @@
 - **Pilots and replacements:** each navy's training output and aircraft replacement rate follow history, so
   squandered air groups are slow to rebuild.
 - **Airfields** have capacity, stores and damage, and can be suppressed by bombing or bombardment.
+
+## As built (step 7)
+
+Code in `src/sim/air/`; orders in `src/sim/command.ts` (`OrderSearch`, `OrderStrike`, `OrderBaseAttack`,
+`CancelFlight`, `SetAirOrders`). Every rate below is a judgement fitted to the Midway bench
+(`doc/verification.md`), not a figure from a source, unless it says so.
+
+- **Squadrons** (`squadrons.ts`): a type, a strength, an experience (green, trained, veteran) and a home, which is
+  a ship or a base. A scenario's `air.json` gives each carrier's and base's squadrons; every cruiser and
+  battleship gets a squadron of her class's floatplanes.
+- **Flights** (`flights.ts`): aircraft sent on a mission are one flight from the hangar to landing: arming,
+  spotting, ready (warming up), launching, forming up, outbound or on station, returning, circling, landing.
+  Missions: search, combat air patrol, strike (on a contact) and raid (on a base's airfield or harbour).
+- **The flight deck cycle.** Arming: 5 minutes for a patrol, 10 for a search, 15 for fighters, 25 for dive
+  bombers, 35 for torpedo and level bombers. A carrier's lifts bring up one aircraft each every 45 seconds;
+  engines warm for 10 minutes (3 for a patrol); one aircraft leaves every 20 seconds from a Japanese deck and 30
+  from an Allied one, and lands every 40. One flight is spotted at a time; nothing lands while a flight is on
+  deck, and nothing is spotted while aircraft circle. Fighters waiting to go up are sent first, and a patrol that
+  would run dry while a strike is spotted is landed before it. No deck launches at night. Airfields launch one
+  every 20 seconds and land one every 30; a ship's catapults launch one every 3 minutes each and hoist one in
+  every 5. Landed aircraft are serviced for 30 minutes before they can go again.
+- **Searches** fan out, one aircraft a leg: out, across and back, between two bearings. An aircraft sights what
+  its visibility lets it (`src/sim/detect/contacts.ts`), reports types wrongly and positions tens of miles out,
+  and shadows what it finds for 40 minutes.
+- **Strikes** fly to where the contact should be when they arrive. They attack any enemy force they sight there;
+  otherwise they hunt on 30-mile legs while fuel allows, then report they found nothing and bring their bombs
+  home. Fighters sent go as escort.
+- **Raid warning:** air search radar (`airRangeNmi` on the set), a base's `airWarning`, or lookouts at 12 miles
+  (3 at night), checked every 5 minutes.
+- **Interception** (`attack.ts`): the patrol within 25 miles meets the raid, all of it if warned and 0.4 of it if
+  not. Escorts hold off their own number, weighted by type rating and experience; the fighters left over shoot
+  at the bombers.
+- **Anti-aircraft fire** comes from each class's own batteries: heavy (75 mm and over, and dual-purpose main
+  guns) and light, from the ships of the force. Japanese fire is counted at 0.6 (heavy)
+  and 0.8 (light) of American for its directors and mounts; American heavy fire is 1.6 times as deadly from
+  5 January 1943, when the proximity fuze was first used in action.
+- **Attacks** go in by sections of three. Chance of a hit for each aircraft
+  before fire, fighters, cloud, the target's speed and the pilots' experience: torpedo 0.11, dive bombing 0.25,
+  level bombing 0.008 a bomb on a ship under way and 0.05 on one stopped. Bombs go through the damage model
+  (`applyBombHit`, `applyNearMiss` in `src/sim/combat/damage.ts`): the deck armour is tested, a bomb that holes a
+  flight deck closes it until it is plated over, and fuelled and armed aircraft aboard feed the fire (a Japanese
+  hangar counted three times as loaded as an American one). A carrier whose hangars are all ablaze is abandoned.
+- **Raids on bases** wreck aircraft on the ground (0.008 for each bomber that gets through, 0.6 of them at most,
+  and 0.4 of that on a field already bombed that day) and crater the field: at half damage nothing takes off,
+  though aircraft can still land. Half of a field's full damage is repaired in a day.
+- **The air staff** (`staff.ts`), every ten minutes by day: keeps the standing patrol up; sends fighters up when
+  a raid is seen or the enemy is within 300 miles; flies morning searches when the enemy could be within
+  1,200 miles; sends a strike at the best contact report under three hours old, with four hours of daylight
+  left; and sends a base's bombers against the nearest enemy airfield once a day. It runs the other side's air
+  operations always, the player's bases unless told not to, and the player's ships only when told to
+  ("Staff runs air operations").
+
+Not built, or simpler than the plan:
+
+- **Pilots and replacements.** A squadron's experience never changes and lost aircraft are never replaced.
+- Anti-submarine patrols, long-range reconnaissance as its own mission, and transfers between homes.
+- Air attacks are resolved in one step on the theatre tick, not aircraft by aircraft inside the engagement, so a
+  ship's helm can't comb an air-dropped torpedo, and the conn has no part in an air attack.
+- A base's anti-aircraft guns are one figure for every base; `bases/` has none yet. Airfields have no capacity
+  or stores.
+- Radar-directed interception is only the warned and unwarned shares above; there is no fighter direction by
+  date and navy.
+- Kamikazes.
+- Japanese army aircraft, and most land-based units after the opening days, are absent from `air.json`.
+- Carriers don't turn into the wind to launch.

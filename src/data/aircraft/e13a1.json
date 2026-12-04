@@ -1,0 +1,25 @@
+{
+  "name": "Aichi E13A1 Type 0 reconnaissance seaplane",
+  "navy": "japan",
+  "role": "floatplane",
+  "carrier": false,
+  "from": "1941-01-01",
+  "crew": 3,
+  "cruiseKnots": 120,
+  "maxKnots": 203,
+  "rangeNmi": 1128,
+  "radiusNmi": 450,
+  "bombs": {
+    "kg": 250,
+    "count": 1
+  },
+  "fixedGuns": [],
+  "flexibleGuns": 1,
+  "armour": false,
+  "selfSealingTanks": false,
+  "airCombat": 0,
+  "sources": [
+    "Figures as remembered from R. J. Francillon, Japanese Aircraft of the Pacific War (1970); not held against the book in this session."
+  ],
+  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't."
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Kawanishi E7K2 Type 94 reconnaissance seaplane",
+  "navy": "japan",
+  "role": "floatplane",
+  "carrier": false,
+  "from": "1938-11-01",
+  "crew": 3,
+  "cruiseKnots": 100,
+  "maxKnots": 149,
+  "rangeNmi": 1000,
+  "radiusNmi": 400,
+  "bombs": {
+    "kg": 30,
+    "count": 4
+  },
+  "fixedGuns": [
+    {
+      "calibreMm": 7.7,
+      "count": 1
+    }
+  ],
+  "flexibleGuns": 2,
+  "armour": false,
+  "selfSealingTanks": false,
+  "airCombat": 0,
+  "sources": [
+    "Figures as remembered from R. J. Francillon, Japanese Aircraft of the Pacific War (1970); not held against the book in this session."
+  ],
+  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't."
+}

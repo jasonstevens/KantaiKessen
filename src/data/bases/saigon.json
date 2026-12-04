@@ -1,0 +1,23 @@
+{
+  "name": "Saigon",
+  "position": {
+    "lat": 10.3,
+    "lon": 107.1
+  },
+  "owners": [
+    {
+      "from": "1941-01-01",
+      "side": "japan",
+      "navy": "japan"
+    }
+  ],
+  "port": "harbour",
+  "airfield": {
+    "land": true,
+    "seaplanes": true
+  },
+  "sources": [
+    "Position: the roads off Cap Saint-Jacques at the mouth of the Saigon River, as remembered from the Admiralty sailing directions."
+  ],
+  "notes": "UNSURE: the position is from memory. French Indochina was under Vichy administration with Japanese forces based there from July 1941; it is given as Japan's. The port itself lies 40 miles up the river, which the chart can't show; ships lie in the roads. Its airfields stand for those round Saigon (Tan Son Nhut, Thu Dau Mot, Soc Trang)."
+}

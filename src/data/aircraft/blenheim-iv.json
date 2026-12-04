@@ -1,0 +1,30 @@
+{
+  "name": "Bristol Blenheim Mk IV",
+  "navy": "britain",
+  "role": "levelBomber",
+  "carrier": false,
+  "from": "1939-03-01",
+  "crew": 3,
+  "cruiseKnots": 172,
+  "maxKnots": 231,
+  "rangeNmi": 1270,
+  "radiusNmi": 500,
+  "bombs": {
+    "kg": 113,
+    "count": 4
+  },
+  "fixedGuns": [
+    {
+      "calibreMm": 7.7,
+      "count": 1
+    }
+  ],
+  "flexibleGuns": 3,
+  "armour": true,
+  "selfSealingTanks": true,
+  "airCombat": 0,
+  "sources": [
+    "Figures as remembered from O. Thetford, British Naval Aircraft since 1912 and Aircraft of the Royal Air Force since 1918; not held against the book in this session."
+  ],
+  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't."
+}

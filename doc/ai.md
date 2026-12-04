@@ -33,3 +33,11 @@ can see; it runs a task force that is the enemy's, or one of the player's set to
 - **Land:** it turns away from land found up to three miles ahead.
 - **Not built:** missions, divisions, zigzagging, collision avoidance, falling out when crippled, US radar-laid
   gunnery in column as a doctrine of its own, and doctrine by date.
+
+## As built (step 7): the air staff
+
+`src/sim/air/staff.ts` flies a side's air operations: standing and scrambled fighter patrols, morning searches,
+a strike at the best contact report, and a base's daily raid on the nearest enemy airfield
+(`doc/simulation/air.md` has the rules). It runs the other side always, the player's bases unless "Staff runs
+air operations" is unticked, and the player's ships only when it is ticked. It plans nothing beyond the day: no
+operations, no moving of squadrons, no holding a strike back for a better target.

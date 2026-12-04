@@ -58,6 +58,19 @@
   each source) by `npm run build:silhouettes`, not drawn by hand and not copied from another game's art. Kongo is
   the battleship (the user's call). They head each type in a ship list, and in the forces tree show what each task
   force and base holds, with a count. A type added to the data gets its silhouette with it.
+- **As built (step 7), air:**
+  - "Air operations" opens in a task force's or a base's panel when it has aircraft: each home's squadrons with
+    what is ready, aloft and their strength; "Staff runs air operations"; "Fighters aloft" (the standing patrol);
+    "Flights", each with "Cancel" or "Recall"; "Order search" ("Squadron", "Aircraft", "Range (nautical miles)",
+    "From bearing (degrees)", "To bearing (degrees)"); and "Order strike" ("Target", a contact or an enemy base's
+    airfield or harbour, how many to send from each squadron, and "Fill with all ready").
+  - "Flight deck" opens in a carrier's ship panel: the deck and hangar drawn from above with each aircraft
+    coloured by role, and a count by state from "In the hangar" to "Recovered". It is read-only.
+  - The chart draws the side's own flights and the raids it has detected.
+  - Alert kinds added: air raid detected (pauses, as installed), attacked from the air (slows to 1×), enemy
+    aircraft sighted and strike returned (log only), and base bombed, flight lost, strike attacked and strike
+    found nothing (show only). With no separate setting yet for forces left to the staff (step 9), a raid seen
+    coming at any of the side's bases pauses the clock.
 - **As built (step 4):**
   - The game opens on the setup screen: "New war" with "Start date" and "Side", and "Saved games" with each
     save's "Load" and "Delete". "New war" in the top bar replaces the war in progress.

@@ -1,0 +1,31 @@
+{
+  "name": "Grumman TBF-1 Avenger",
+  "navy": "unitedStates",
+  "role": "torpedoBomber",
+  "carrier": true,
+  "from": "1942-05-01",
+  "crew": 3,
+  "cruiseKnots": 126,
+  "maxKnots": 235,
+  "rangeNmi": 1055,
+  "radiusNmi": 225,
+  "bombs": {
+    "kg": 227,
+    "count": 4
+  },
+  "torpedo": "usn-22in-mark-13",
+  "fixedGuns": [
+    {
+      "calibreMm": 7.62,
+      "count": 1
+    }
+  ],
+  "flexibleGuns": 2,
+  "armour": true,
+  "selfSealingTanks": true,
+  "airCombat": 0,
+  "sources": [
+    "Figures as remembered from G. Swanborough and P. M. Bowers, United States Navy Aircraft since 1911 and United States Military Aircraft since 1909; not held against the book in this session."
+  ],
+  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't."
+}

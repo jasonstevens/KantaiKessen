@@ -22,6 +22,10 @@
     }
   ],
   "port": "harbour",
+  "airfield": {
+    "land": true,
+    "seaplanes": false
+  },
   "sources": [
     "Position: the anchorage in Iloilo Strait off the town, Panay, from the charted position of the port (about 10-41 N, 122-34 E).",
     "Wikipedia, \"USS Houston (CA-30)\": Houston anchored off Iloilo from 2 to 8 December 1941.",

@@ -33,6 +33,10 @@ export function createWar(world: World, scenarioId: string, seed: number): SimSt
     salvos: [],
     torpedoes: [],
     effects: [],
+    squadrons: [],
+    flights: [],
+    airOrders: [],
+    airDays: {},
     log: [],
   }
   for (const [id, base] of Object.entries(data.bases)) {
@@ -75,7 +79,24 @@ export function createWar(world: World, scenarioId: string, seed: number): SimSt
       },
     })
   }
+  for (const group of scenario.airGroups) {
+    const home = group.ship !== undefined ? { shipId: group.ship } : { baseId: group.base as string }
+    const side = group.ship !== undefined ? state.ships.find(candidate => candidate.id === group.ship)?.side : state.bases.find(base => base.id === group.base)?.side
+    if (!side) continue
+    for (const squadron of group.squadrons) state.squadrons.push({ id: state.nextId++, side, name: squadron.name, aircraft: squadron.aircraft, home: { ...home }, strength: squadron.count, experience: squadron.experience, servicing: [] })
+  }
+  addFloatplanes(state, data)
   return state
+}
+
+/** Each cruiser and battleship flies the floatplanes her class carried. */
+export function addFloatplanes(state: SimState, data: GameData): void {
+  for (const each of state.ships) {
+    const record = data.ships[each.id]
+    const shipClass = record && data.classes[record.class]
+    if (!record || !shipClass?.aircraft.floatplane) continue
+    state.squadrons.push({ id: state.nextId++, side: each.side, name: `${record.name} floatplanes`, aircraft: shipClass.aircraft.floatplane, home: { shipId: each.id }, strength: shipClass.aircraft.carried, experience: 'trained', servicing: [] })
+  }
 }
 
 /**

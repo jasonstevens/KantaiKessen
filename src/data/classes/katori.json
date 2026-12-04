@@ -84,7 +84,8 @@
   ],
   "aircraft": {
     "carried": 1,
-    "catapults": 1
+    "catapults": 1,
+    "floatplane": "e7k2"
   },
   "crew": 315,
   "sources": [

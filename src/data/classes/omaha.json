@@ -166,7 +166,8 @@
   ],
   "aircraft": {
     "carried": 2,
-    "catapults": 2
+    "catapults": 2,
+    "floatplane": "soc-3"
   },
   "crew": 458,
   "sources": [

@@ -81,6 +81,23 @@ Naval Battles II's files.
 - Where a source gives a set's year but not the day it was fitted, a stated day stands for it, noted in the file.
 - Not in yet: SC, SK, FC and FD, Type 13, and every fit after mid-1942, which come with the ships' refits.
 
+## Aircraft and air groups
+
+Everything here was written from memory in one pass, with no source open, and each file's notes say so. It is
+the weakest data in the repo and wants checking against published tables before any tuning leans on it.
+
+- **Aircraft** (`aircraft/`, 44 types): role, speeds, range and radius, bomb and torpedo loads, a fighter rating
+  and a durability figure (both judgements, not data), and service dates.
+- **Air torpedoes** (`torpedoes/`): the Japanese Type 91, the American Mark 13 and the British Mark XII.
+- **Air groups** (`scenarios/*/air.json`): each carrier's squadrons on both start dates are close to the record
+  in type and number; land-based units are placed at the nearest base the data has, with round numbers, and many
+  are missing (Japanese army aircraft entirely). `bases/saigon.json` was added to hold the Japanese naval
+  bombers that sank Prince of Wales and Repulse.
+- **Floatplanes:** each cruiser and battleship class names one type (`aircraft.floatplane`), whatever mix she
+  carried.
+- **Airfields** (`airfield` on 46 bases: land, seaplanes or both) and **air warning radar** (`airWarning` on
+  Pearl Harbor, Manila, Midway, Darwin and Colombo; `airRangeNmi` on four ship sets) are from memory too.
+
 ## Guns and range tables
 
 - **Source:** each gun's file holds what is published for it: calibre, shells, muzzle velocity, rate of fire, its

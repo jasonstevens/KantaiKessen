@@ -9,7 +9,7 @@
   },
   "dimensions": {
     "lengthM": 155.3,
-    "beamM": 16.0,
+    "beamM": 16,
     "draughtM": 6.1
   },
   "machinery": {
@@ -148,7 +148,8 @@
   "torpedoes": [],
   "aircraft": {
     "carried": 2,
-    "catapults": 0
+    "catapults": 0,
+    "floatplane": "fokker-c-xi-w"
   },
   "crew": 525,
   "sources": [

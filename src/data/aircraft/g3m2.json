@@ -1,0 +1,26 @@
+{
+  "name": "Mitsubishi G3M2 Type 96 land attack bomber",
+  "navy": "japan",
+  "role": "levelBomber",
+  "carrier": false,
+  "from": "1937-06-01",
+  "crew": 7,
+  "cruiseKnots": 150,
+  "maxKnots": 203,
+  "rangeNmi": 2365,
+  "radiusNmi": 800,
+  "bombs": {
+    "kg": 250,
+    "count": 3
+  },
+  "torpedo": "ijn-45cm-type-91",
+  "fixedGuns": [],
+  "flexibleGuns": 4,
+  "armour": false,
+  "selfSealingTanks": false,
+  "airCombat": 0,
+  "sources": [
+    "Figures as remembered from R. J. Francillon, Japanese Aircraft of the Pacific War (1970); not held against the book in this session."
+  ],
+  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't."
+}

@@ -5,6 +5,7 @@
   "role": "airSearch",
   "from": "1942-05-01",
   "surfaceRangeNmi": 11,
+  "airRangeNmi": 38,
   "sources": [
     "From memory of the standard accounts (Nakagawa, \"Japanese Radar and Related Weapons of World War II\"; combinedfleet.com): first fitted to Ise in May 1942; surface ships at about 20 km."
   ],

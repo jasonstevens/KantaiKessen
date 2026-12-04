@@ -1,0 +1,18 @@
+{
+  "name": "45 cm Type 91 Mod 2",
+  "navy": "japan",
+  "diameterMm": 450,
+  "warheadKg": 205,
+  "settings": [
+    {
+      "knots": 42,
+      "rangeYards": 2200
+    }
+  ],
+  "wake": "visible",
+  "faults": [],
+  "sources": [
+    "Figures as remembered from NavWeaps (navweaps.com), Tony DiGiulian, and John Campbell, Naval Weapons of World War Two (1985); not held against them in this session."
+  ],
+  "notes": "UNSURE: from memory. An aircraft torpedo."
+}

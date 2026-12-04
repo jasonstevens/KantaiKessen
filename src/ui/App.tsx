@@ -4,6 +4,7 @@ import type { Position } from '../sim/world/geometry.ts'
 import { COMPRESSIONS } from '../worker/protocol.ts'
 import { BATTLE_SCALE } from './chart/battle.ts'
 import { Chart } from './chart/Chart.tsx'
+import { AirOperations } from './panels/AirOperations.tsx'
 import { BasePanel } from './panels/BasePanel.tsx'
 import { ContactPanel } from './panels/ContactPanel.tsx'
 import { IntelligencePanel } from './panels/IntelligencePanel.tsx'
@@ -161,6 +162,8 @@ export function App() {
             taskForces={view.taskForces}
             bases={view.bases}
             contacts={view.contacts}
+            flights={view.flights}
+            raids={view.raids}
             battle={view.battle}
             selectedShipId={selectedShip?.id}
             onShip={(shipId, taskForceId) => {
@@ -211,6 +214,7 @@ export function App() {
               contacts={view.contacts}
               time={view.time}
               suggestedName={suggestedName}
+              air={<AirOperations squadrons={view.squadrons.filter(squadron => squadron.taskForceId === selected.id)} flights={view.flights} orders={view.airOrders} contacts={view.contacts} bases={view.bases} side={view.side} at={selected.position} onCommand={sim.send} />}
               onShip={selectShip}
               onOrders={orders => sim.send({ type: 'SetBattleOrders', taskForceId: selected.id, orders })}
               onLaunchTorpedoes={() => sim.send({ type: 'LaunchTorpedoes', taskForceId: selected.id })}
@@ -237,6 +241,7 @@ export function App() {
               base={selectedBase}
               side={view.side}
               suggestedName={suggestedName}
+              air={<AirOperations squadrons={view.squadrons.filter(squadron => 'baseId' in squadron.home && squadron.home.baseId === selectedBase.id)} flights={view.flights} orders={view.airOrders} contacts={view.contacts} bases={view.bases} side={view.side} at={selectedBase.position} onCommand={sim.send} />}
               onForm={(shipIds, name) => {
                 sim.send({ type: 'FormTaskForce', base: selectedBase.id, shipIds, name })
                 setFormedAmong(others)

@@ -66,6 +66,17 @@ export function checkData(data: GameData, mask: LandMask): string[] {
     if (shipClass.displacement.fullLoadTons <= shipClass.displacement.standardTons) problems.push(`${at}: full load is not above standard displacement.`)
     if (isCarrier(shipClass.type) !== (shipClass.aircraft.flightDeck !== undefined)) problems.push(`${at}: a carrier, and only a carrier, has a flight deck.`)
     if (new Set(shipClass.main.map(turret => turret.name)).size !== shipClass.main.length) problems.push(`${at}: two turrets share a name.`)
+    const floatplane = shipClass.aircraft.floatplane
+    if (floatplane !== undefined && !data.aircraft[floatplane]) problems.push(`${at}: its floatplane "${floatplane}" is not in aircraft/.`)
+    if ((floatplane !== undefined) !== (shipClass.aircraft.carried > 0 && !isCarrier(shipClass.type))) problems.push(`${at}: a ship that carries aircraft and isn't a carrier, and only she, names her floatplane.`)
+  }
+
+  for (const [id, aircraft] of Object.entries(data.aircraft)) {
+    const at = `aircraft/${id}`
+    if (aircraft.torpedo !== undefined && !data.torpedoes[aircraft.torpedo]) problems.push(`${at}: its torpedo "${aircraft.torpedo}" is not in torpedoes/.`)
+    if (aircraft.maxKnots <= aircraft.cruiseKnots) problems.push(`${at}: cruises no slower than its greatest speed.`)
+    if (aircraft.radiusNmi * 2 > aircraft.rangeNmi) problems.push(`${at}: its radius is more than half its range.`)
+    if ((aircraft.role === 'fighter') !== (aircraft.airCombat >= 4)) problems.push(`${at}: a fighter, and only a fighter, is rated 4 or more in air combat.`)
   }
 
   for (const [id, ship] of Object.entries(data.ships)) {
@@ -138,6 +149,33 @@ export function checkData(data: GameData, mask: LandMask): string[] {
         if (timeOfDate(elsewhere.arrives.date) <= start) problems.push(`${at}: ${elsewhere.ship} arrives on a day already past.`)
       }
     }
+    for (const group of scenario.airGroups) {
+      const group_ = group.ship ?? group.base ?? ''
+      const base = group.base === undefined ? undefined : data.bases[group.base]
+      const record = group.ship === undefined ? undefined : data.ships[group.ship]
+      const shipClass = record && data.classes[record.class]
+      if ((group.ship === undefined) === (group.base === undefined)) problems.push(`${at}: an air group is at a ship or at a base, one of the two.`)
+      if (!base && !shipClass) problems.push(`${at}: an air group is at "${group_}", which is not in the data.`)
+      if (shipClass && !isCarrier(shipClass.type)) problems.push(`${at}: an air group is in ${group_}, which is not a carrier.`)
+      if (shipClass && !placed.has(group_)) problems.push(`${at}: an air group is in ${group_}, which the scenario doesn't place.`)
+      if (base && !base.airfield) problems.push(`${at}: an air group is at ${group_}, which has no airfield.`)
+      let count = 0
+      for (const squadron of group.squadrons) {
+        count += squadron.count
+        const aircraft = data.aircraft[squadron.aircraft]
+        if (!aircraft) {
+          problems.push(`${at}: ${squadron.name} at ${group_} flies "${squadron.aircraft}", which is not in aircraft/.`)
+          continue
+        }
+        if (timeOfDate(aircraft.from) > start) problems.push(`${at}: ${squadron.name} at ${group_} flies ${squadron.aircraft} before it entered service.`)
+        if (shipClass && !aircraft.carrier) problems.push(`${at}: ${squadron.name} in ${group_} flies ${squadron.aircraft}, which can't fly from a carrier.`)
+        const water = aircraft.role === 'floatplane' || aircraft.role === 'flyingBoat'
+        if (base?.airfield && !(water ? base.airfield.seaplanes : base.airfield.land)) problems.push(`${at}: ${squadron.name} at ${group_} flies ${squadron.aircraft}, which can't fly from there.`)
+      }
+      // A deck park took a carrier past the figure her class is given, and further when she ferried aircraft; not by more than two fifths.
+      if (shipClass && count > shipClass.aircraft.carried * 1.4) problems.push(`${at}: ${group_} carries ${count} aircraft, and her class ${shipClass.aircraft.carried}.`)
+    }
+    if (new Set(scenario.airGroups.map(group => group.ship ?? `base ${group.base}`)).size !== scenario.airGroups.length) problems.push(`${at}: two air groups are at one place.`)
     for (const [ship, count] of placed) {
       if (!data.ships[ship]) problems.push(`${at}: places "${ship}", which is not in ships/.`)
       else if (count > 1) problems.push(`${at}: places ${ship} ${count} times.`)

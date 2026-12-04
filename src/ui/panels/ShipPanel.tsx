@@ -4,6 +4,7 @@ import { formatBearing } from '../format.ts'
 import { SHIP_TYPE_LABELS } from '../labels.ts'
 import { ShipTypeSymbol } from '../symbols/ShipTypeSymbol.tsx'
 import { DamageControl } from './DamageControl.tsx'
+import { FlightDeck } from './FlightDeck.tsx'
 import { fuelPercent, shipTitle } from './ShipList.tsx'
 
 interface ShipPanelProps {
@@ -68,6 +69,7 @@ export function ShipPanel(props: ShipPanelProps) {
           </>
         )}
       </dl>
+      {ship.deck && <FlightDeck deck={ship.deck} />}
       {!battle && <p className="hint">Her captain's orders can be given once her task force is in action: within 50 nautical miles of an enemy it knows of.</p>}
       {battle && !ship.conned && (
         <div className="panel-buttons">

@@ -1,0 +1,23 @@
+{
+  "name": "22.4 in Mark 13",
+  "navy": "unitedStates",
+  "diameterMm": 569,
+  "warheadKg": 182,
+  "settings": [
+    {
+      "knots": 33.5,
+      "rangeYards": 6300
+    }
+  ],
+  "wake": "visible",
+  "faults": [
+    {
+      "fault": "Broke up, dived or ran erratically unless dropped below 110 knots and 50 feet, until the drogue and shroud ring of 1944",
+      "until": "1944-08-01"
+    }
+  ],
+  "sources": [
+    "Figures as remembered from NavWeaps (navweaps.com), Tony DiGiulian, and John Campbell, Naval Weapons of World War Two (1985); not held against them in this session."
+  ],
+  "notes": "UNSURE: from memory. An aircraft torpedo."
+}

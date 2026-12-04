@@ -90,6 +90,12 @@ Each step ends in something that runs. Steps 3b and 5 to 8 can go to parallel se
   One bench so far, Savo Island, with where it departs from the night (`doc/verification.md`). Each of those docs
   lists what of its part is not built; the largest are smoke, star shell and searchlights, secondary batteries,
   divisions, the admiral's stand-by, tow and scuttle, the repair bill, and the benches that need destroyers.
-- **Steps 7 to 10:** not started.
+- **Step 7, air:** done but for pilots and replacements. Squadrons from both start dates' air groups, searches,
+  patrols, strikes and raids, the flight deck cycle, interception, anti-aircraft fire, bombs and air torpedoes
+  through the damage model, airfields, an air staff, the "Air operations" and "Flight deck" panels and aircraft on
+  the chart (`doc/simulation/air.md`, which lists what is not built; `doc/interface.md`). One air bench, Midway
+  (`doc/verification.md`). All the aircraft and air group data is from memory and flagged
+  (`doc/data/sources.md`, "Aircraft and air groups").
+- **Steps 8 to 10:** not started.
 - **Alerts:** done for the kinds of event there are so far (`doc/interface.md`, "Alerts as built"). The second
   setting for forces left to the staff comes with the staff (step 9).

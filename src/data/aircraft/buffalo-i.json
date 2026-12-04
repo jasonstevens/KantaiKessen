@@ -1,0 +1,26 @@
+{
+  "name": "Brewster Buffalo Mk I",
+  "navy": "britain",
+  "role": "fighter",
+  "carrier": false,
+  "from": "1941-03-01",
+  "crew": 1,
+  "cruiseKnots": 160,
+  "maxKnots": 254,
+  "rangeNmi": 840,
+  "radiusNmi": 250,
+  "fixedGuns": [
+    {
+      "calibreMm": 12.7,
+      "count": 4
+    }
+  ],
+  "flexibleGuns": 0,
+  "armour": true,
+  "selfSealingTanks": false,
+  "airCombat": 4,
+  "sources": [
+    "Figures as remembered from O. Thetford, British Naval Aircraft since 1912 and Aircraft of the Royal Air Force since 1918; not held against the book in this session."
+  ],
+  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't."
+}

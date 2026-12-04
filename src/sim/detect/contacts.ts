@@ -1,4 +1,8 @@
 import type { SimTime } from '../core/clock.ts'
+import { SHADOW_SECONDS, airSightNmi } from '../air/flights.ts'
+import { homeInfo, isAirborne } from '../air/squadrons.ts'
+import { shadow } from '../air/staff.ts'
+import type { Flight } from '../air/types.ts'
 import { nextRandom } from '../core/random.ts'
 import { timeOfDate } from '../data/check.ts'
 import type { GameData, ShipType } from '../data/schema.ts'
@@ -15,6 +19,19 @@ import { BASE_LOOKOUT_M, type ContactLevel, LEVEL_RANK, lookoutHeightM, radarRan
  * What one side knows of an enemy task force: where it was last reported, when, how well it was made out and by
  * what. The side's view is built from this, never from the task force itself.
  */
+/** An aircraft's report puts a ship up a class about one time in four: a destroyer a cruiser, a cruiser a battleship. */
+const HEAVIER: Partial<Record<ShipType, ShipType>> = { destroyer: 'lightCruiser', heavyCruiser: 'battleship', lightCruiser: 'heavyCruiser' }
+
+/** A count of ships by type as an aircraft reports it. Which types it gets wrong is fixed for a contact, so the report doesn't flicker. */
+function garbled(types: Partial<Record<ShipType, number>>, contactId: number): Partial<Record<ShipType, number>> {
+  const reported: Partial<Record<ShipType, number>> = {}
+  Object.entries(types).forEach(([type, count], index) => {
+    const as = (contactId * 7 + index * 3) % 4 === 0 ? HEAVIER[type as ShipType] ?? (type as ShipType) : (type as ShipType)
+    reported[as] = (reported[as] ?? 0) + count
+  })
+  return reported
+}
+
 export interface Contact {
   id: number
   /** The side that holds it. */
@@ -23,7 +40,7 @@ export interface Contact {
   taskForceId: number
   /** The best it has been made out. */
   level: ContactLevel
-  by: 'radar' | 'visual'
+  by: 'aircraft' | 'radar' | 'visual'
   firstSeen: SimTime
   lastSeen: SimTime
   /** Whether it is in sight or on a screen now. */
@@ -81,6 +98,8 @@ interface Observer {
   position: Position
   lookoutM: number
   radarNmi: number
+  /** An aircraft, which sees by its own rule. */
+  flight?: Flight
 }
 
 function observersOf(state: SimState, world: World, side: Side): Observer[] {
@@ -100,6 +119,7 @@ function observersOf(state: SimState, world: World, side: Side): Observer[] {
     const record = world.data.bases[base.id]
     if (base.side === side && record) observers.push({ position: record.position, lookoutM: BASE_LOOKOUT_M, radarNmi: 0 })
   }
+  for (const flight of state.flights) if (flight.side === side && isAirborne(flight) && flight.phase !== 'formingUp') observers.push({ position: flight.position, lookoutM: 0, radarNmi: 0, flight })
   return observers
 }
 
@@ -115,8 +135,9 @@ function typesOf(data: GameData, taskForce: TaskForce): Partial<Record<ShipType,
 
 interface Sighting {
   level: ContactLevel
-  by: 'radar' | 'visual'
+  by: 'aircraft' | 'radar' | 'visual'
   rangeNmi: number
+  flight?: Flight
 }
 
 /** The best any of a side's observers makes of an enemy task force just now, if any makes it out at all. */
@@ -129,7 +150,16 @@ function sight(state: SimState, side: Side, observers: Observer[], target: TaskF
     if (rangeNmi > FURTHEST_DEGREES * 60) continue
     conditions ??= { light: lightAt(state.time, target.position), weather: weatherAt(state.seed, state.time, target.position) }
     let level: ContactLevel | undefined
-    let by: 'radar' | 'visual' = 'visual'
+    let by: 'aircraft' | 'radar' | 'visual' = 'visual'
+    if (observer.flight) {
+      // From the air a force is seen as far as the air is clear, and its ships told apart from nearer in; never by name.
+      const reach = airSightNmi(state, observer.position)
+      if (rangeNmi <= reach) {
+        level = rangeNmi <= reach * 0.4 ? 'classified' : 'detected'
+        if (!best || LEVEL_RANK[level] > LEVEL_RANK[best.level]) best = { level, by: 'aircraft', rangeNmi, flight: observer.flight }
+      }
+      continue
+    }
     // The largest ship is seen first; every type present can be told once any is.
     for (const type of types) {
       const ranges = sightingRanges(observer.lookoutM, side, type, conditions.light, conditions.weather)
@@ -145,9 +175,9 @@ function sight(state: SimState, side: Side, observers: Observer[], target: TaskF
   return best
 }
 
-function estimateOf(state: SimState, world: World, target: TaskForce, level: ContactLevel): Estimate {
+function estimateOf(state: SimState, world: World, target: TaskForce, level: ContactLevel, fromAir?: number): Estimate {
   if (level === 'identified') return { count: target.shipIds.length, types: typesOf(world.data, target), shipIds: [...target.shipIds] }
-  if (level === 'classified') return { count: target.shipIds.length, types: typesOf(world.data, target) }
+  if (level === 'classified') return { count: target.shipIds.length, types: fromAir === undefined ? typesOf(world.data, target) : garbled(typesOf(world.data, target), fromAir) }
   // Hull down or a blur on a screen: the count is a guess, off by up to a third.
   const guess = Math.round(target.shipIds.length * (0.67 + 0.66 * nextRandom(state.random, state.seed, 'detect')))
   return { count: Math.max(1, guess) }
@@ -164,7 +194,10 @@ export function detect(state: SimState, world: World): void {
       const sighting = sight(state, side, observers, target, types)
       let contact = state.contacts.find(candidate => candidate.side === side && candidate.taskForceId === target.id)
       if (!sighting) continue
-      const error = sighting.rangeNmi * POSITION_ERROR[sighting.level]
+      // An aircraft's report is out by its own navigation as well: more the further it has flown.
+      const flown = sighting.flight ? distanceNmi(homeInfo(state, world, sighting.flight.home)?.position ?? sighting.flight.position, sighting.flight.position) : 0
+      const error = sighting.rangeNmi * POSITION_ERROR[sighting.level] + (sighting.flight ? 5 + 0.04 * flown : 0)
+      if (sighting.flight) shadow(state, sighting.flight, target.id, SHADOW_SECONDS)
       const reported = destination(
         target.position,
         nextRandom(state.random, state.seed, 'detect') * 360,
@@ -181,8 +214,9 @@ export function detect(state: SimState, world: World): void {
           lastSeen: state.time,
           held: true,
           position: reported,
-          estimate: estimateOf(state, world, target, sighting.level),
+          estimate: { count: 0 },
         }
+        contact.estimate = estimateOf(state, world, target, sighting.level, sighting.by === 'aircraft' ? contact.id : undefined)
         state.contacts.push(contact)
         tell(state, { side, kind: 'contactSighted', contactId: contact.id, position: reported, estimate: contact.estimate, by: sighting.by })
       } else {
@@ -194,7 +228,7 @@ export function detect(state: SimState, world: World): void {
         }
         // What is seen now replaces what was known, where it is seen at least as well: ships may have joined or left.
         if (better || LEVEL_RANK[sighting.level] === LEVEL_RANK[contact.level]) {
-          if (sighting.level !== 'detected' || better) contact.estimate = estimateOf(state, world, target, contact.level)
+          if (sighting.level !== 'detected' || better) contact.estimate = estimateOf(state, world, target, contact.level, contact.by === 'aircraft' ? contact.id : undefined)
         }
         contact.held = true
         contact.lastSeen = state.time

@@ -1,0 +1,31 @@
+{
+  "name": "Douglas TBD-1 Devastator",
+  "navy": "unitedStates",
+  "role": "torpedoBomber",
+  "carrier": true,
+  "from": "1937-10-01",
+  "crew": 3,
+  "cruiseKnots": 111,
+  "maxKnots": 179,
+  "rangeNmi": 378,
+  "radiusNmi": 150,
+  "bombs": {
+    "kg": 454,
+    "count": 1
+  },
+  "torpedo": "usn-22in-mark-13",
+  "fixedGuns": [
+    {
+      "calibreMm": 7.62,
+      "count": 1
+    }
+  ],
+  "flexibleGuns": 1,
+  "armour": false,
+  "selfSealingTanks": false,
+  "airCombat": 0,
+  "sources": [
+    "Figures as remembered from G. Swanborough and P. M. Bowers, United States Navy Aircraft since 1911 and United States Military Aircraft since 1909; not held against the book in this session."
+  ],
+  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't."
+}

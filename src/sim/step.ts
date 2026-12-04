@@ -1,3 +1,4 @@
+import { airStep } from './air/air.ts'
 import { battleStep, damageTick, updateEngagements } from './combat/engagement.ts'
 import { DETECT_EVERY_SECONDS, detect } from './detect/contacts.ts'
 import { tell } from './detect/messages.ts'
@@ -26,6 +27,7 @@ function theatre(state: SimState, world: World): void {
     moveTaskForce(taskForce, THEATRE_TICK_SECONDS)
     if (taskForce.route.length === 0) tell(state, { side: taskForce.side, kind: 'taskForceArrived', taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...taskForce.position } })
   }
+  airStep(state, world, THEATRE_TICK_SECONDS)
   if (state.time % DETECT_EVERY_SECONDS === 0) detect(state, world)
   if (state.time % 3600 === 0) {
     updateShips(state, world.data)

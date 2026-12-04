@@ -1,0 +1,26 @@
+{
+  "name": "Mitsubishi G4M1 Type 1 land attack bomber",
+  "navy": "japan",
+  "role": "levelBomber",
+  "carrier": false,
+  "from": "1941-04-01",
+  "crew": 7,
+  "cruiseKnots": 170,
+  "maxKnots": 231,
+  "rangeNmi": 2300,
+  "radiusNmi": 850,
+  "bombs": {
+    "kg": 250,
+    "count": 3
+  },
+  "torpedo": "ijn-45cm-type-91",
+  "fixedGuns": [],
+  "flexibleGuns": 5,
+  "armour": false,
+  "selfSealingTanks": false,
+  "airCombat": 0,
+  "sources": [
+    "Figures as remembered from R. J. Francillon, Japanese Aircraft of the Pacific War (1970); not held against the book in this session."
+  ],
+  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't."
+}

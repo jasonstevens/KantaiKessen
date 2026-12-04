@@ -70,6 +70,7 @@ export function ensureDamage(ship: ShipState, model: ShipModel): ShipDamage {
     crewLost: 0,
     shellHits: 0,
     torpedoHits: 0,
+    bombHits: 0,
     list: 0,
     trimM: 0,
     floodTons: 0,
@@ -208,7 +209,7 @@ export function shipPosition(state: SimState, ship: ShipState): Position | undef
 export function sinkShip(context: Context, ship: ShipState, how: string): void {
   const { state, world } = context
   if (ship.sunk) return
-  const position = { ...(shipPosition(state, ship) ?? { lat: 0, lon: 0 }) }
+  const position = { ...(shipPosition(state, ship) ?? (ship.base === undefined ? undefined : world.data.bases[ship.base]?.position) ?? { lat: 0, lon: 0 }) }
   ship.sunk = { time: state.time, position, how }
   const taskForce = state.taskForces.find(candidate => candidate.id === ship.taskForceId)
   const record = world.data.ships[ship.id]
@@ -224,6 +225,7 @@ export function sinkShip(context: Context, ship: ShipState, how: string): void {
     }
   }
   delete ship.taskForceId
+  delete ship.base
   delete ship.battle
   delete ship.conned
 }
@@ -351,6 +353,86 @@ export function applyShellHit(context: Context, ship: ShipState, hit: ShellHit):
   }
   refresh(context, ship, model, damage)
   return result
+}
+
+export interface BombHit {
+  bombKg: number
+  /** Where along her length it struck, 0 at the bow and 1 at the stern. */
+  along: number
+  /** Dropped from a height in level flight, which strikes harder than one from a dive. */
+  level: boolean
+  /** What was burning to be had where it struck: armed and fuelled aircraft, 0 for none and 1 for a deck or hangar full. */
+  aircraft: number
+}
+
+/** How much deck armour a bomb goes through, in millimetres: by its weight, and more from a height. */
+export function bombPenetrationMm(bombKg: number, level: boolean): number {
+  return 4.5 * Math.sqrt(bombKg) * (level ? 1.25 : 1)
+}
+
+/** A bomb strikes a ship's deck: whether it gets through, and what it does where it bursts. */
+export function applyBombHit(context: Context, ship: ShipState, hit: BombHit): 'deck' | 'hold' | undefined {
+  const { state, world } = context
+  const found = modelOf(world.data, ship.id)
+  if (!found || ship.sunk) return undefined
+  const { shipClass, model } = found
+  const damage = ensureDamage(ship, model)
+  damage.bombHits++
+  const section = Math.min(model.sections - 1, Math.floor(hit.along * model.sections))
+  const inCitadel = section >= model.citadel[0] && section <= model.citadel[1]
+  const deckIndex = (model.compartments.find(c => c.section === section && c.level === 'deck') as Compartment).index
+  const centreIndex = (model.compartments.find(c => c.section === section && c.level === 'hold' && c.side === 'centre') as Compartment).index
+  // About a third of a bomb's weight is its filling, which bursts in the open or in large spaces: it does there what
+  // a shell's much smaller burster does shut inside a compartment, so it is counted at a seventh.
+  const charge = Math.min(25, hit.bombKg * 0.3 * 0.15)
+  const penetration = bombPenetrationMm(hit.bombKg, hit.level)
+  let result: 'deck' | 'hold' = 'deck'
+  if (shipClass.aircraft.flightDeck) {
+    if (penetration >= (shipClass.armour.flightDeck ?? 0)) {
+      // Each hole takes hours to plate over; aircraft can't be worked across it.
+      damage.deckOutUntil = Math.max(damage.deckOutUntil ?? state.time, state.time) + (ship.side === 'allies' ? 1.5 : 4) * 3600
+      note(state, damage, 'Bomb through the flight deck.')
+    } else {
+      note(state, damage, 'Bomb burst on the armoured flight deck.')
+      damage.fire[deckIndex] = Math.min(1, (damage.fire[deckIndex] as number) + 0.05)
+      refresh(context, ship, model, damage)
+      return result
+    }
+  }
+  if (inCitadel && penetration >= shipClass.armour.deck + (shipClass.aircraft.flightDeck ? 25 : 0) && roll(context) < 0.6) {
+    result = 'hold'
+    // What gets through an armoured deck is the bomb's case more than its filling: less than half the burst of one on deck.
+    burst(context, model, damage, centreIndex, charge * 0.4)
+    if ((model.compartments[centreIndex] as Compartment).kind === 'magazine' && !damage.deliberate.includes(centreIndex) && roll(context) < MAGAZINE_RISK + charge / 400) {
+      magazineExplosion(context, ship)
+      return result
+    }
+  } else {
+    burst(context, model, damage, deckIndex, charge)
+  }
+  // Armed and fuelled aircraft where it burst feed the fire, and the hangar's length with it.
+  if (hit.aircraft > 0) {
+    for (const compartment of model.compartments) {
+      if (compartment.kind !== 'hangar') continue
+      const near = Math.abs(compartment.section - section) <= 1 ? 1 : 0.5
+      damage.fire[compartment.index] = Math.min(1, (damage.fire[compartment.index] as number) + 0.6 * hit.aircraft * near)
+    }
+    note(state, damage, 'Aircraft on fire; bombs and fuel going up among them.')
+  }
+  refresh(context, ship, model, damage)
+  return result
+}
+
+/** A bomb bursts in the water close alongside, which opens her plating a little. */
+export function applyNearMiss(context: Context, ship: ShipState, bombKg: number, along: number, from: 'port' | 'starboard'): void {
+  const found = modelOf(context.world.data, ship.id)
+  if (!found || ship.sunk) return
+  const { model } = found
+  const damage = ensureDamage(ship, model)
+  const section = Math.min(model.sections - 1, Math.floor(along * model.sections))
+  const wing = model.compartments.find(c => c.section === section && c.level === 'hold' && c.side === (model.wide ? from : 'centre')) as Compartment
+  damage.breach[wing.index] = (damage.breach[wing.index] as number) + 0.02 + bombKg / 5000
+  refresh(context, ship, model, damage)
 }
 
 export interface TorpedoHit {
@@ -511,7 +593,10 @@ function officer(context: Context, ship: ShipState, shipClass: ShipClass, model:
   const burning = damage.fire.filter(fire => fire > 0.6).length / damage.fire.length
   const sinking = damage.floodTons > model.reserveTons * 0.85 || Math.abs(damage.list) > 25
   const crewGone = damage.crewLost > shipClass.crew * CREW_LOST_SHARE
-  if (sinking || crewGone || (burning > 0.5 && state_.power === 0)) raise(context, ship, damage, 'abandonShip', [], sinking ? 'She is going; nothing more can be done' : crewGone ? 'Too few men are left to fight her or save her' : 'Fires are out of control and there is no power to fight them', 300)
+  // A carrier's hangar alight from end to end can't be fought: it is the ship's whole length, open and full of fuel.
+  const hangars = model.compartments.filter(c => c.kind === 'hangar')
+  const hangarAblaze = hangars.length > 0 && hangars.every(c => (damage.fire[c.index] as number) > 0.6)
+  if (sinking || crewGone || hangarAblaze || (burning > 0.5 && state_.power === 0)) raise(context, ship, damage, 'abandonShip', [], sinking ? 'She is going; nothing more can be done' : crewGone ? 'Too few men are left to fight her or save her' : hangarAblaze ? 'The hangar is ablaze from end to end and can\'t be fought' : 'Fires are out of control and there is no power to fight them', 300)
 
   // A ship no one is conning decides as her officer recommends; a conned one's decision waits for its deadline.
   for (const decision of [...damage.decisions]) {

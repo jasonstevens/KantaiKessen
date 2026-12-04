@@ -1,0 +1,564 @@
+{
+  "groups": [
+    {
+      "ship": "zuikaku",
+      "squadrons": [
+        {
+          "name": "Zuikaku fighter unit",
+          "aircraft": "a6m2",
+          "count": 24,
+          "experience": "veteran"
+        },
+        {
+          "name": "Zuikaku bomber unit",
+          "aircraft": "d3a1",
+          "count": 14,
+          "experience": "veteran"
+        },
+        {
+          "name": "Zuikaku attack unit",
+          "aircraft": "b5n2",
+          "count": 12,
+          "experience": "veteran"
+        }
+      ]
+    },
+    {
+      "ship": "ryujo",
+      "squadrons": [
+        {
+          "name": "Ryujo fighter unit",
+          "aircraft": "a6m2",
+          "count": 11,
+          "experience": "trained"
+        },
+        {
+          "name": "Ryujo attack unit",
+          "aircraft": "b5n2",
+          "count": 16,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "ship": "junyo",
+      "squadrons": [
+        {
+          "name": "Junyo fighter unit",
+          "aircraft": "a6m2",
+          "count": 17,
+          "experience": "trained"
+        },
+        {
+          "name": "Junyo bomber unit",
+          "aircraft": "d3a1",
+          "count": 11,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "ship": "zuiho",
+      "squadrons": [
+        {
+          "name": "Zuiho fighter unit",
+          "aircraft": "a6m2",
+          "count": 6,
+          "experience": "trained"
+        },
+        {
+          "name": "Zuiho fighter unit (Type 96)",
+          "aircraft": "a5m4",
+          "count": 6,
+          "experience": "trained"
+        },
+        {
+          "name": "Zuiho attack unit",
+          "aircraft": "b5n2",
+          "count": 12,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "ship": "hosho",
+      "squadrons": [
+        {
+          "name": "Hosho attack unit",
+          "aircraft": "b4y1",
+          "count": 8,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "rabaul",
+      "squadrons": [
+        {
+          "name": "Tainan Air Group",
+          "aircraft": "a6m2",
+          "count": 45,
+          "experience": "veteran"
+        },
+        {
+          "name": "4th Air Group",
+          "aircraft": "g4m1",
+          "count": 30,
+          "experience": "veteran"
+        },
+        {
+          "name": "Genzan Air Group",
+          "aircraft": "g3m2",
+          "count": 24,
+          "experience": "veteran"
+        },
+        {
+          "name": "Yokohama Air Group",
+          "aircraft": "h6k4",
+          "count": 12,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "tulagi",
+      "squadrons": [
+        {
+          "name": "Yokohama Air Group detachment",
+          "aircraft": "h6k4",
+          "count": 6,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "kwajalein",
+      "squadrons": [
+        {
+          "name": "Chitose Air Group",
+          "aircraft": "g3m2",
+          "count": 27,
+          "experience": "trained"
+        },
+        {
+          "name": "Chitose Air Group fighters",
+          "aircraft": "a6m2",
+          "count": 18,
+          "experience": "trained"
+        },
+        {
+          "name": "14th Air Group",
+          "aircraft": "h6k4",
+          "count": 12,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "wake",
+      "squadrons": [
+        {
+          "name": "14th Air Group detachment",
+          "aircraft": "h6k4",
+          "count": 6,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "yokosuka",
+      "squadrons": [
+        {
+          "name": "Kisarazu Air Group",
+          "aircraft": "g3m2",
+          "count": 27,
+          "experience": "trained"
+        },
+        {
+          "name": "Misawa Air Group",
+          "aircraft": "g4m1",
+          "count": 27,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "ship": "enterprise",
+      "squadrons": [
+        {
+          "name": "VF-6",
+          "aircraft": "f4f-4",
+          "count": 26,
+          "experience": "veteran"
+        },
+        {
+          "name": "VB-6",
+          "aircraft": "sbd-3",
+          "count": 12,
+          "experience": "veteran"
+        },
+        {
+          "name": "VS-6",
+          "aircraft": "sbd-3",
+          "count": 10,
+          "experience": "veteran"
+        },
+        {
+          "name": "VB-3",
+          "aircraft": "sbd-3",
+          "count": 14,
+          "experience": "veteran"
+        },
+        {
+          "name": "VT-6",
+          "aircraft": "tbd-1",
+          "count": 3,
+          "experience": "veteran"
+        }
+      ]
+    },
+    {
+      "ship": "hornet",
+      "squadrons": [
+        {
+          "name": "VF-8",
+          "aircraft": "f4f-4",
+          "count": 19,
+          "experience": "trained"
+        },
+        {
+          "name": "VB-8",
+          "aircraft": "sbd-3",
+          "count": 16,
+          "experience": "trained"
+        },
+        {
+          "name": "VS-8",
+          "aircraft": "sbd-3",
+          "count": 15,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "ship": "saratoga",
+      "squadrons": [
+        {
+          "name": "Fighters, replacement air group",
+          "aircraft": "f4f-4",
+          "count": 47,
+          "experience": "trained"
+        },
+        {
+          "name": "Dive bombers, replacement air group",
+          "aircraft": "sbd-3",
+          "count": 45,
+          "experience": "trained"
+        },
+        {
+          "name": "Torpedo bombers, replacement air group",
+          "aircraft": "tbd-1",
+          "count": 5,
+          "experience": "trained"
+        },
+        {
+          "name": "VT-8 detachment",
+          "aircraft": "tbf-1",
+          "count": 10,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "ship": "long-island",
+      "squadrons": [
+        {
+          "name": "VGS-1",
+          "aircraft": "f4f-4",
+          "count": 12,
+          "experience": "green"
+        }
+      ]
+    },
+    {
+      "ship": "indomitable",
+      "squadrons": [
+        {
+          "name": "800 Squadron",
+          "aircraft": "fulmar-ii",
+          "count": 12,
+          "experience": "trained"
+        },
+        {
+          "name": "880 Squadron",
+          "aircraft": "sea-hurricane-ib",
+          "count": 9,
+          "experience": "trained"
+        },
+        {
+          "name": "827 Squadron",
+          "aircraft": "albacore",
+          "count": 12,
+          "experience": "trained"
+        },
+        {
+          "name": "831 Squadron",
+          "aircraft": "albacore",
+          "count": 12,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "ship": "formidable",
+      "squadrons": [
+        {
+          "name": "888 Squadron",
+          "aircraft": "martlet-ii",
+          "count": 12,
+          "experience": "trained"
+        },
+        {
+          "name": "818 Squadron",
+          "aircraft": "albacore",
+          "count": 9,
+          "experience": "trained"
+        },
+        {
+          "name": "820 Squadron",
+          "aircraft": "albacore",
+          "count": 12,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "ship": "illustrious",
+      "squadrons": [
+        {
+          "name": "881 Squadron",
+          "aircraft": "martlet-ii",
+          "count": 12,
+          "experience": "trained"
+        },
+        {
+          "name": "882 Squadron",
+          "aircraft": "martlet-ii",
+          "count": 8,
+          "experience": "trained"
+        },
+        {
+          "name": "810 Squadron",
+          "aircraft": "swordfish",
+          "count": 9,
+          "experience": "trained"
+        },
+        {
+          "name": "829 Squadron",
+          "aircraft": "swordfish",
+          "count": 11,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "midway",
+      "squadrons": [
+        {
+          "name": "VMF-221",
+          "aircraft": "f4f-3",
+          "count": 3,
+          "experience": "trained"
+        },
+        {
+          "name": "VMF-221 (F2A)",
+          "aircraft": "f2a-3",
+          "count": 4,
+          "experience": "trained"
+        },
+        {
+          "name": "VMSB-241",
+          "aircraft": "sbd-3",
+          "count": 6,
+          "experience": "trained"
+        },
+        {
+          "name": "VMSB-241 (SB2U)",
+          "aircraft": "sb2u-3",
+          "count": 5,
+          "experience": "trained"
+        },
+        {
+          "name": "Patrol Wings 1 and 2 detachment",
+          "aircraft": "pby-5",
+          "count": 30,
+          "experience": "trained"
+        },
+        {
+          "name": "7th Air Force detachment",
+          "aircraft": "b-17e",
+          "count": 15,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "pearl-harbor",
+      "squadrons": [
+        {
+          "name": "7th Air Force bombers",
+          "aircraft": "b-17e",
+          "count": 40,
+          "experience": "trained"
+        },
+        {
+          "name": "7th Fighter Command",
+          "aircraft": "p-40e",
+          "count": 100,
+          "experience": "trained"
+        },
+        {
+          "name": "Patrol Wings 1 and 2",
+          "aircraft": "pby-5",
+          "count": 40,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "port-moresby",
+      "squadrons": [
+        {
+          "name": "8th and 35th Fighter Groups",
+          "aircraft": "p-39d",
+          "count": 50,
+          "experience": "green"
+        },
+        {
+          "name": "No. 32 Squadron RAAF",
+          "aircraft": "hudson",
+          "count": 12,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "darwin",
+      "squadrons": [
+        {
+          "name": "49th Fighter Group",
+          "aircraft": "p-40e",
+          "count": 60,
+          "experience": "trained"
+        },
+        {
+          "name": "Nos. 2 and 13 Squadrons RAAF",
+          "aircraft": "hudson",
+          "count": 20,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "noumea",
+      "squadrons": [
+        {
+          "name": "67th Fighter Squadron",
+          "aircraft": "p-39d",
+          "count": 40,
+          "experience": "green"
+        },
+        {
+          "name": "Patrol Wing 1 detachment",
+          "aircraft": "pby-5",
+          "count": 12,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "suva",
+      "squadrons": [
+        {
+          "name": "70th Fighter Squadron",
+          "aircraft": "p-39d",
+          "count": 25,
+          "experience": "green"
+        },
+        {
+          "name": "70th Bombardment Squadron",
+          "aircraft": "b-26",
+          "count": 12,
+          "experience": "green"
+        }
+      ]
+    },
+    {
+      "base": "colombo",
+      "squadrons": [
+        {
+          "name": "Nos. 30 and 258 Squadrons",
+          "aircraft": "hurricane-iib",
+          "count": 30,
+          "experience": "trained"
+        },
+        {
+          "name": "No. 11 Squadron",
+          "aircraft": "blenheim-iv",
+          "count": 12,
+          "experience": "trained"
+        },
+        {
+          "name": "Nos. 205, 240 and 413 Squadrons",
+          "aircraft": "pby-5",
+          "count": 8,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "trincomalee",
+      "squadrons": [
+        {
+          "name": "No. 261 Squadron",
+          "aircraft": "hurricane-iib",
+          "count": 15,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "dutch-harbor",
+      "squadrons": [
+        {
+          "name": "11th Air Force fighters",
+          "aircraft": "p-40e",
+          "count": 20,
+          "experience": "green"
+        },
+        {
+          "name": "11th Air Force bombers",
+          "aircraft": "b-26",
+          "count": 8,
+          "experience": "green"
+        },
+        {
+          "name": "11th Air Force heavy bombers",
+          "aircraft": "b-17e",
+          "count": 6,
+          "experience": "green"
+        },
+        {
+          "name": "Patrol Wing 4",
+          "aircraft": "pby-5",
+          "count": 20,
+          "experience": "trained"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "Air groups and their strengths as remembered from the orders of battle in S. E. Morison, History of United States Naval Operations in World War II, vols. 3 and 4; J. B. Lundstrom, The First Team (1984); C. Shores, B. Cull and Y. Izawa, Bloody Shambles (1992-93); and J. Parshall and A. Tully, Shattered Sword (2005). Not held against the books in this session."
+  ],
+  "notes": "The carriers' groups as they stood after Midway and the Aleutians raids; Midway's own after the battle. Saratoga carried replacement aircraft for the other carriers. UNSURE: every strength is from memory, and experience is judged. A group is at the base in the data nearest where it was: Formosa's at Takao, southern Indochina's at Saigon, Malaya's at Singapore, Luzon's (and the B-17s at Del Monte) at Manila, the Marshalls' at Kwajalein. Army air forces of Japan are not in; nor are types the data has no file for (P-36, Wirraway, CW-21, A-20, B-18). Each cruiser and battleship flies the floatplanes her class carried, which aren't listed here."
+}

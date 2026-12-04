@@ -120,7 +120,8 @@
   ],
   "aircraft": {
     "carried": 1,
-    "catapults": 1
+    "catapults": 1,
+    "floatplane": "walrus"
   },
   "crew": 572,
   "sources": [

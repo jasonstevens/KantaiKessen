@@ -1,0 +1,64 @@
+import type { AirMission, FlightPhase } from '../../sim/air/types.ts'
+import type { AircraftRole } from '../../sim/data/schema.ts'
+import type { DeckState } from '../../sim/view.ts'
+
+/** One per line, in name order. */
+export const ROLE_LABELS: Record<AircraftRole, string> = {
+  diveBomber: 'Dive bomber',
+  fighter: 'Fighter',
+  floatplane: 'Floatplane',
+  flyingBoat: 'Flying boat',
+  levelBomber: 'Bomber',
+  torpedoBomber: 'Torpedo bomber',
+}
+
+/** One per line, in name order. */
+export const ROLE_COLOURS: Record<AircraftRole, string> = {
+  diveBomber: '#f2b84b',
+  fighter: '#8fd3ff',
+  floatplane: '#b9e3c0',
+  flyingBoat: '#b9e3c0',
+  levelBomber: '#e9a07c',
+  torpedoBomber: '#d7a4e8',
+}
+
+/** One per line, in name order. */
+export const MISSION_LABELS: Record<AirMission, string> = {
+  baseAttack: 'Raid',
+  cap: 'Combat air patrol',
+  search: 'Search',
+  strike: 'Strike',
+}
+
+/** One per line, in name order. */
+export const PHASE_LABELS: Record<FlightPhase, string> = {
+  arming: 'fuelling and arming',
+  circling: 'waiting to land',
+  formingUp: 'forming up',
+  landing: 'landing',
+  launching: 'taking off',
+  onStation: 'on station',
+  outbound: 'outbound',
+  ready: 'warming up',
+  returning: 'returning',
+  spotting: 'being spotted',
+}
+
+/** One per line, in name order. */
+export const DECK_STATE_LABELS: Record<DeckState, string> = {
+  airborne: 'In the air',
+  arming: 'Fuelling and arming',
+  circling: 'In the landing circle',
+  hangar: 'In the hangar',
+  launching: 'Taking off',
+  lift: 'On the lifts',
+  ready: 'Ready on deck',
+  recovered: 'Recovered',
+  spotted: 'Spotted on deck',
+}
+
+/** A type's name without its maker and its long official style: "A6M2", "F4F-3 Wildcat", "Swordfish". */
+export function shortAircraft(name: string): string {
+  const words = name.split(' ').slice(1).join(' ')
+  return words.split(/ Type | Mk | carrier | Model \d/)[0] || name
+}

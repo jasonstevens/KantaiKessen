@@ -1,0 +1,30 @@
+{
+  "name": "Douglas SBD-3 Dauntless",
+  "navy": "unitedStates",
+  "role": "diveBomber",
+  "carrier": true,
+  "from": "1941-03-01",
+  "crew": 2,
+  "cruiseKnots": 132,
+  "maxKnots": 217,
+  "rangeNmi": 950,
+  "radiusNmi": 250,
+  "bombs": {
+    "kg": 454,
+    "count": 1
+  },
+  "fixedGuns": [
+    {
+      "calibreMm": 12.7,
+      "count": 2
+    }
+  ],
+  "flexibleGuns": 2,
+  "armour": true,
+  "selfSealingTanks": true,
+  "airCombat": 3,
+  "sources": [
+    "Figures as remembered from G. Swanborough and P. M. Bowers, United States Navy Aircraft since 1911 and United States Military Aircraft since 1909; not held against the book in this session."
+  ],
+  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't."
+}

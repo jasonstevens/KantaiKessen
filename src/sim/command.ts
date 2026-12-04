@@ -1,3 +1,7 @@
+import { cancelFlight, planFlight } from './air/flights.ts'
+import { homeInfo, homeKey } from './air/squadrons.ts'
+import { runOn } from './air/staff.ts'
+import type { FlightPart, Home } from './air/types.ts'
 import { classOf, maxSpeedKnots, shipsById } from './logistics/fuel.ts'
 import type { ShipState, SimState, World } from './state.ts'
 import { condition, decide, modelOf } from './combat/damage.ts'
@@ -12,6 +16,7 @@ import { findRoute } from './world/pathfinding.ts'
  * (see CLAUDE.md, "Lists that grow").
  */
 export type Command =
+  | { type: 'CancelFlight'; flightId: number }
   | { type: 'ClearRoute'; taskForceId: number }
   | { type: 'Decide'; shipId: string; decisionId: number; accept: boolean }
   | { type: 'DetachShips'; taskForceId: number; shipIds: string[]; name: string }
@@ -20,7 +25,11 @@ export type Command =
   | { type: 'FormTaskForce'; base: string; shipIds: string[]; name: string }
   | { type: 'JoinTaskForce'; taskForceId: number; intoId: number }
   | { type: 'LaunchTorpedoes'; taskForceId: number }
+  | { type: 'OrderBaseAttack'; squadrons: FlightPart[]; baseId: string; what: 'airfield' | 'ships' }
+  | { type: 'OrderSearch'; squadronId: number; aircraft: number; fromBearing: number; toBearing: number; rangeNmi: number }
+  | { type: 'OrderStrike'; squadrons: FlightPart[]; contactId: number }
   | { type: 'ReleaseConn'; shipId: string }
+  | { type: 'SetAirOrders'; home: Home; cap?: number; staff?: boolean }
   | { type: 'SetBattleOrders'; taskForceId: number; orders: BattleOrdersChange }
   | { type: 'SetHelm'; shipId: string; heading: number; speedKnots: number }
   | { type: 'SetRoute'; taskForceId: number; destination: Position }
@@ -107,6 +116,14 @@ function findShip(state: SimState, side: Side, id: string): ShipState | undefine
 
 function apply(state: SimState, world: World, side: Side, command: Command): CommandResult {
   switch (command.type) {
+    case 'CancelFlight': {
+      const flight = state.flights.find(candidate => candidate.id === command.flightId && candidate.side === side)
+      if (!flight) return refuse('No such flight.')
+      if (flight.phase === 'returning' || flight.phase === 'circling' || flight.phase === 'landing') return refuse('It is already on its way back.')
+      if (flight.phase === 'launching') return refuse('It is taking off; recall it once it has formed up.')
+      cancelFlight(state, flight)
+      return { ok: true }
+    }
     case 'ClearRoute': {
       const taskForce = findTaskForce(state, side, command.taskForceId)
       if (!taskForce) return refuse('No such task force.')
@@ -199,12 +216,50 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       taskForce.orders = { ...taskForce.orders, launchOrdered: state.time }
       return { ok: true }
     }
+    case 'OrderBaseAttack': {
+      const base = state.bases.find(candidate => candidate.id === command.baseId)
+      const record = world.data.bases[command.baseId]
+      if (!base || !record || base.side === side) return refuse('That is not an enemy base.')
+      const flight = planFlight(state, world, side, { mission: 'baseAttack', parts: command.squadrons, target: { baseId: command.baseId, what: command.what, position: { ...record.position } } })
+      return typeof flight === 'string' ? refuse(flight) : { ok: true }
+    }
+    case 'OrderSearch': {
+      const valid = [command.fromBearing, command.toBearing].every(bearing => Number.isFinite(bearing) && bearing >= 0 && bearing <= 360) && Number.isFinite(command.rangeNmi)
+      if (!valid) return refuse('A search needs its two bearings, 0 to 360, and a range.')
+      const flight = planFlight(state, world, side, { mission: 'search', parts: [{ squadronId: command.squadronId, count: command.aircraft }], search: { fromBearing: command.fromBearing % 360, toBearing: command.toBearing % 360, rangeNmi: command.rangeNmi } })
+      return typeof flight === 'string' ? refuse(flight) : { ok: true }
+    }
+    case 'OrderStrike': {
+      const contact = state.contacts.find(candidate => candidate.id === command.contactId && candidate.side === side)
+      if (!contact) return refuse('No such contact.')
+      const first = state.squadrons.find(squadron => squadron.id === command.squadrons[0]?.squadronId && squadron.side === side)
+      const from = first && homeInfo(state, world, first.home)
+      if (!from) return refuse('There is no such squadron.')
+      // It is sent to where the contact should be when it gets there, run on from the last report.
+      const position = runOn(contact, state.time, (distanceNmi(from.position, contact.position) / 150) * 3600 + 2400)
+      const flight = planFlight(state, world, side, { mission: 'strike', parts: command.squadrons, target: { taskForceId: contact.taskForceId, position } })
+      return typeof flight === 'string' ? refuse(flight) : { ok: true }
+    }
     case 'ReleaseConn': {
       const ship = findShip(state, side, command.shipId)
       if (!ship?.conned) return refuse('You do not have the conn of that ship.')
       delete ship.conned
       delete ship.helm
       delete ship.orderedTargetId
+      return { ok: true }
+    }
+    case 'SetAirOrders': {
+      const info = homeInfo(state, world, command.home)
+      if (!info || info.side !== side) return refuse('No such ship or base.')
+      if (command.cap !== undefined && (!Number.isInteger(command.cap) || command.cap < 0 || command.cap > 99)) return refuse('Fighters aloft is a whole number.')
+      const key = homeKey(command.home)
+      let order = state.airOrders.find(candidate => homeKey(candidate.home) === key)
+      if (!order) {
+        order = { home: { ...command.home }, cap: 0 }
+        state.airOrders.push(order)
+      }
+      if (command.cap !== undefined) order.cap = command.cap
+      if (command.staff !== undefined) order.staff = command.staff
       return { ok: true }
     }
     case 'SetBattleOrders': {

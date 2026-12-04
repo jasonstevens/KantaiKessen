@@ -1,0 +1,197 @@
+import { shipPosition } from '../combat/damage.ts'
+import { nextRandom } from '../core/random.ts'
+import type { Aircraft, Base, Experience, ShipClass } from '../data/schema.ts'
+import { classOf } from '../logistics/fuel.ts'
+import type { BaseState, ShipState, SimState, World } from '../state.ts'
+import type { Side, TaskForce } from '../unit/taskForce.ts'
+import type { Position } from '../world/geometry.ts'
+import type { Flight, FlightPhase, Home, Squadron } from './types.ts'
+
+/** How much better or worse than a trained crew one of each experience flies, fights and bombs. */
+export const EXPERIENCE_FACTOR: Record<Experience, number> = { green: 0.7, trained: 1, veteran: 1.3 }
+
+/** The phases in which a flight is in the air. */
+const AIRBORNE: readonly FlightPhase[] = ['formingUp', 'outbound', 'onStation', 'returning', 'circling']
+
+export function isAirborne(flight: Flight): boolean {
+  return AIRBORNE.includes(flight.phase)
+}
+
+/** A home as a string, to tell two apart and to key what is kept by home. */
+export function homeKey(home: Home): string {
+  return 'shipId' in home ? `ship:${home.shipId}` : `base:${home.baseId}`
+}
+
+/** A home as the fields a message names it by. */
+export function homeFields(home: Home): { shipId: string } | { baseId: string } {
+  return 'shipId' in home ? { shipId: home.shipId } : { baseId: home.baseId }
+}
+
+export function roll(state: SimState): number {
+  return nextRandom(state.random, state.seed, 'air')
+}
+
+export function flightCount(flight: Flight): number {
+  let count = 0
+  for (const part of flight.parts) count += part.count
+  return count
+}
+
+/** Lookups by id, kept for as long as the list they were built from is the same list of the same length. */
+const squadronIndex = new WeakMap<Squadron[], Map<number, Squadron>>()
+const shipIndex = new WeakMap<ShipState[], Map<string, ShipState>>()
+const baseIndex = new WeakMap<BaseState[], Map<string, BaseState>>()
+
+export function squadronOf(state: SimState, id: number): Squadron | undefined {
+  let index = squadronIndex.get(state.squadrons)
+  if (!index || index.size !== state.squadrons.length) {
+    index = new Map(state.squadrons.map(squadron => [squadron.id, squadron]))
+    squadronIndex.set(state.squadrons, index)
+  }
+  return index.get(id)
+}
+
+function shipOf(state: SimState, id: string): ShipState | undefined {
+  let index = shipIndex.get(state.ships)
+  if (!index || index.size !== state.ships.length) {
+    index = new Map(state.ships.map(ship => [ship.id, ship]))
+    shipIndex.set(state.ships, index)
+  }
+  return index.get(id)
+}
+
+function baseOf(state: SimState, id: string): BaseState | undefined {
+  let index = baseIndex.get(state.bases)
+  if (!index || index.size !== state.bases.length) {
+    index = new Map(state.bases.map(base => [base.id, base]))
+    baseIndex.set(state.bases, index)
+  }
+  return index.get(id)
+}
+
+/** A flight's aircraft with their squadrons and types, leaving out any whose squadron or type has gone. */
+export function partsOf(state: SimState, world: World, flight: Flight): { index: number; count: number; squadron: Squadron; aircraft: Aircraft }[] {
+  return flight.parts.flatMap((part, index) => {
+    const squadron = squadronOf(state, part.squadronId)
+    const aircraft = squadron && world.data.aircraft[squadron.aircraft]
+    return squadron && aircraft && part.count > 0 ? [{ index, count: part.count, squadron, aircraft }] : []
+  })
+}
+
+/** The aircraft of a squadron that are out in flights, from the hangar to the landing circle. */
+export function committed(state: SimState, squadron: Squadron): number {
+  let count = 0
+  for (const flight of state.flights) for (const part of flight.parts) if (part.squadronId === squadron.id) count += part.count
+  return count
+}
+
+/** The aircraft of a squadron in the air. */
+export function aloft(state: SimState, squadron: Squadron): number {
+  let count = 0
+  for (const flight of state.flights) {
+    if (!isAirborne(flight) && flight.phase !== 'launching' && flight.phase !== 'landing') continue
+    for (const part of flight.parts) {
+      if (part.squadronId !== squadron.id) continue
+      count += flight.phase === 'launching' ? Math.min(part.count, Math.floor(flight.moved)) : flight.phase === 'landing' ? Math.max(0, part.count - Math.floor(flight.moved)) : part.count
+    }
+  }
+  return count
+}
+
+/** The aircraft of a squadron free to be given a mission now. */
+export function available(state: SimState, squadron: Squadron): number {
+  let servicing = 0
+  for (const batch of squadron.servicing) servicing += batch.count
+  return Math.max(0, squadron.strength - committed(state, squadron) - servicing)
+}
+
+/** What a home is, with whatever of it the war holds. */
+export type HomeInfo =
+  | { kind: 'base'; base: BaseState; record: Base; position: Position; side: Side }
+  | { kind: 'carrier' | 'catapult'; ship: ShipState; shipClass: ShipClass; taskForce: TaskForce | undefined; position: Position; side: Side }
+
+export function homeInfo(state: SimState, world: World, home: Home): HomeInfo | undefined {
+  if ('baseId' in home) {
+    const base = baseOf(state, home.baseId)
+    const record = world.data.bases[home.baseId]
+    return base && record ? { kind: 'base', base, record, position: record.position, side: base.side } : undefined
+  }
+  const ship = shipOf(state, home.shipId)
+  if (!ship || ship.sunk || ship.elsewhere) return undefined
+  const shipClass = classOf(world.data, home.shipId)
+  if (!shipClass) return undefined
+  const position = shipPosition(state, ship) ?? (ship.base === undefined ? undefined : world.data.bases[ship.base]?.position)
+  if (!position) return undefined
+  const taskForce = ship.taskForceId === undefined ? undefined : state.taskForces.find(candidate => candidate.id === ship.taskForceId)
+  return { kind: shipClass.aircraft.flightDeck ? 'carrier' : 'catapult', ship, shipClass, taskForce, position, side: ship.side }
+}
+
+/** Whether an aircraft is one that works from the water. */
+export function fromWater(aircraft: Aircraft): boolean {
+  return aircraft.role === 'floatplane' || aircraft.role === 'flyingBoat'
+}
+
+/** Past this much list a carrier can't work aircraft. */
+const DECK_LIST_DEGREES = 8
+
+/**
+ * Why a home can't fly an aircraft of a type just now, or undefined if it can. With `landing`, why it can't take one
+ * coming down: a cratered field still can, between the holes.
+ */
+export function cannotOperate(state: SimState, info: HomeInfo, aircraft: Aircraft, landing = false): string | undefined {
+  if (info.kind === 'base') {
+    if (!info.record.airfield) return 'There is no airfield there.'
+    if (fromWater(aircraft)) return info.record.airfield.seaplanes ? undefined : 'Seaplanes can\'t work from there.'
+    if (!info.record.airfield.land) return 'There is no airfield for land aircraft there.'
+    return !landing && (info.base.airfieldDamage ?? 0) >= 0.5 ? 'The airfield is out of action.' : undefined
+  }
+  if (!info.taskForce) return 'She is in port.'
+  const damage = info.ship.damage
+  if (damage?.abandoned !== undefined) return 'She has been abandoned.'
+  if (info.kind === 'catapult') return undefined
+  if (!aircraft.carrier) return 'It can\'t fly from a carrier.'
+  if (damage && (damage.deckOutUntil ?? -Infinity) > state.time) return 'Her flight deck is out of action.'
+  if (damage && Math.abs(damage.list) > DECK_LIST_DEGREES) return 'She is listing too far to work aircraft.'
+  return undefined
+}
+
+/** A home's standing orders, made with none where it has none yet. */
+export function airOrderOf(state: SimState, home: Home): { cap: number; staff?: boolean } {
+  const key = homeKey(home)
+  return state.airOrders.find(order => homeKey(order.home) === key) ?? { cap: 0 }
+}
+
+/** Whether the staff runs a home's air operations: the other side's always, and a base's unless the player has taken them. */
+export function staffRuns(state: SimState, home: Home, side: Side): boolean {
+  if (state.human !== side) return true
+  return airOrderOf(state, home).staff ?? 'baseId' in home
+}
+
+/** Takes aircraft out of a flight for good, from the parts given, each chosen by how many it has. Returns how many went. */
+export function lose(state: SimState, flight: Flight, indices: number[], count: number): number {
+  let lost = 0
+  for (let each = 0; each < count; each++) {
+    let total = 0
+    for (const index of indices) total += (flight.parts[index] as Flight['parts'][number]).count
+    if (total <= 0) break
+    let pick = roll(state) * total
+    for (const index of indices) {
+      const part = flight.parts[index] as Flight['parts'][number]
+      pick -= part.count
+      if (pick < 0) {
+        part.count--
+        const squadron = squadronOf(state, part.squadronId)
+        if (squadron) squadron.strength = Math.max(0, squadron.strength - 1)
+        lost++
+        break
+      }
+    }
+  }
+  return lost
+}
+
+/** A whole number near a value: its whole part, and one more as often as its fraction. */
+export function chance(state: SimState, value: number): number {
+  const whole = Math.floor(value)
+  return whole + (roll(state) < value - whole ? 1 : 0)
+}

@@ -125,7 +125,8 @@
   "torpedoes": [],
   "aircraft": {
     "carried": 3,
-    "catapults": 1
+    "catapults": 1,
+    "floatplane": "e8n2"
   },
   "crew": 1376,
   "sources": [

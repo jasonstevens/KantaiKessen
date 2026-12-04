@@ -1,0 +1,108 @@
+import type { SimTime } from '../core/clock.ts'
+import type { Experience } from '../data/schema.ts'
+import type { Side } from '../unit/taskForce.ts'
+import type { Position } from '../world/geometry.ts'
+
+/** Where a squadron lives and a flight returns to: a ship (a carrier, or a ship with catapults) or a base. */
+export type Home = { shipId: string } | { baseId: string }
+
+/** A squadron: aircraft of one type with one home. Those in the air are in flights; the rest are aboard or on the field. */
+export interface Squadron {
+  id: number
+  side: Side
+  name: string
+  /** Its type, by id in the data. */
+  aircraft: string
+  home: Home
+  /** The aircraft it has, in the air and not. */
+  strength: number
+  experience: Experience
+  /** Aircraft back from a flight and being struck below, refuelled and checked: how many, and until when. */
+  servicing: { count: number; until: SimTime }[]
+}
+
+/** One per line, in name order. */
+export const AIR_MISSIONS = [
+  'baseAttack',
+  'cap',
+  'search',
+  'strike',
+] as const
+
+export type AirMission = (typeof AIR_MISSIONS)[number]
+
+/**
+ * Where a flight is in its life. On a carrier each step takes the time her lifts and deck give it: fuelled and
+ * armed in the hangar, brought up and spotted, engines warmed, launched, formed up; then out, on station, back, in
+ * the landing circle and down.
+ */
+export type FlightPhase =
+  | 'arming'
+  | 'spotting'
+  | 'ready'
+  | 'launching'
+  | 'formingUp'
+  | 'outbound'
+  | 'onStation'
+  | 'returning'
+  | 'circling'
+  | 'landing'
+
+export interface FlightPart {
+  squadronId: number
+  count: number
+}
+
+/** What a flight is sent against. */
+export interface FlightTarget {
+  /** The enemy task force, as its contact was held when the flight was ordered. */
+  taskForceId?: number
+  baseId?: string
+  /** A base's airfield or the ships lying there. */
+  what?: 'airfield' | 'ships'
+  /** Where the flight is told it is: for a task force, the contact's reported position run on to the hour it arrives. */
+  position: Position
+}
+
+/** Aircraft sent out together on one mission, from the hangar until they are down again. */
+export interface Flight {
+  id: number
+  side: Side
+  mission: AirMission
+  home: Home
+  parts: FlightPart[]
+  phase: FlightPhase
+  /** When the phase ends, for those that run by the clock: arming, ready, forming up. */
+  phaseEnds?: SimTime
+  /** Aircraft through the present deck step: spotted, launched or landed. */
+  moved: number
+  position: Position
+  heading: number
+  knots: number
+  /** The legs still to fly: a search's, or a strike's hunt round an empty sea. */
+  waypoints: Position[]
+  target?: FlightTarget
+  /** A search to be split into its aircraft once formed up: the sector's edges in degrees true and how far out. */
+  search?: { fromBearing: number; toBearing: number; rangeNmi: number }
+  /** A search aircraft holding a task force in sight until a time. */
+  shadowing?: { taskForceId: number; until: SimTime }
+  /** When its fuel is gone. */
+  enduranceEnds?: SimTime
+  /** Still carrying its bombs or torpedoes. */
+  armed: boolean
+  /** When the other side found it, by radar or by eye. */
+  detected?: SimTime
+  /** Ordered by the staff, not the player. */
+  staff?: boolean
+  /** What it claims and what it lost over the target, for its side's report when it is back. */
+  report?: string
+}
+
+/** A home's standing air orders. */
+export interface AirOrder {
+  home: Home
+  /** Fighters to keep overhead by day. */
+  cap: number
+  /** Whether the staff runs its air operations; unset, they run a base's and the other side's. */
+  staff?: boolean
+}

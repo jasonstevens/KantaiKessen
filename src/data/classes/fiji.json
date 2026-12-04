@@ -10,7 +10,7 @@
   "dimensions": {
     "lengthM": 169.3,
     "beamM": 18.9,
-    "draughtM": 6.0
+    "draughtM": 6
   },
   "machinery": {
     "shaftHorsepower": 80000,
@@ -113,7 +113,8 @@
   ],
   "aircraft": {
     "carried": 2,
-    "catapults": 1
+    "catapults": 1,
+    "floatplane": "walrus"
   },
   "crew": 733,
   "sources": [

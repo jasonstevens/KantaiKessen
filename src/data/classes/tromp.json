@@ -8,7 +8,7 @@
     "fullLoadTons": 4800
   },
   "dimensions": {
-    "lengthM": 132.0,
+    "lengthM": 132,
     "beamM": 12.4,
     "draughtM": 4.3
   },
@@ -93,7 +93,8 @@
   ],
   "aircraft": {
     "carried": 1,
-    "catapults": 0
+    "catapults": 0,
+    "floatplane": "fokker-c-xi-w"
   },
   "crew": 295,
   "sources": [

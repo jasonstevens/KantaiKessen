@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { type ReactNode, useState } from 'react'
 import type { BaseView } from '../../sim/view.ts'
 import type { Side } from '../../sim/unit/taskForce.ts'
 import { formatPosition } from '../format.ts'
@@ -12,9 +12,11 @@ interface BasePanelProps {
   /** The name offered for a task force formed here. */
   suggestedName: string
   onForm: (shipIds: string[], name: string) => void
+  /** Its air operations, where the side has aircraft there. */
+  air?: ReactNode
 }
 
-export function BasePanel({ base, side, suggestedName, onForm }: BasePanelProps) {
+export function BasePanel({ base, side, suggestedName, onForm, air }: BasePanelProps) {
   const [chosen, setChosen] = useState<ReadonlySet<string>>(new Set())
   // The name being typed; undefined shows the one suggested.
   const [typed, setTyped] = useState<string>()
@@ -31,7 +33,14 @@ export function BasePanel({ base, side, suggestedName, onForm }: BasePanelProps)
         <dd>{SIDE_LABELS[base.side]}</dd>
         <dt>Position</dt>
         <dd>{formatPosition(base.position)}</dd>
+        {base.airfield && (
+          <>
+            <dt>Airfield</dt>
+            <dd>{base.airfield.land ? (base.airfield.seaplanes ? 'Land aircraft and seaplanes' : 'Land aircraft') : 'Seaplanes only'}{(base.airfield.damage ?? 0) >= 0.5 ? '; out of action' : (base.airfield.damage ?? 0) > 0.05 ? '; cratered' : ''}</dd>
+          </>
+        )}
       </dl>
+      {air}
       {base.side === side && base.ships.length === 0 && <p className="hint">No ships in port.</p>}
       {base.side === side && base.ships.length > 0 && (
         <>

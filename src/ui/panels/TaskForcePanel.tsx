@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { type ReactNode, useState } from 'react'
 import { formatTime, formatZone, zoneOffsetHours } from '../../sim/core/clock.ts'
 import type { BattleOrdersChange } from '../../sim/command.ts'
 import type { BaseView, ContactView, TaskForceView } from '../../sim/view.ts'
@@ -26,6 +26,8 @@ interface TaskForcePanelProps {
   onOrders: (orders: BattleOrdersChange) => void
   onLaunchTorpedoes: () => void
   onBattleView: () => void
+  /** Its air operations, where it has aircraft. */
+  air?: ReactNode
 }
 
 export function TaskForcePanel(props: TaskForcePanelProps) {
@@ -70,6 +72,7 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
         <dd>{taskForce.conditions.weather.windKnots} knots from {formatBearing(taskForce.conditions.weather.windFrom)}, sea state {taskForce.conditions.weather.seaState}</dd>
       </dl>
       {taskForce.engaged && <BattleOrders taskForce={taskForce} contacts={props.contacts} time={time} onOrders={props.onOrders} onLaunchTorpedoes={props.onLaunchTorpedoes} onBattleView={props.onBattleView} />}
+      {props.air}
       <label className="field">
         <span>Speed (knots)</span>
         <input

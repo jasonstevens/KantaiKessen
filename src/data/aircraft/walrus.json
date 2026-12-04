@@ -1,0 +1,25 @@
+{
+  "name": "Supermarine Walrus Mk I",
+  "navy": "britain",
+  "role": "floatplane",
+  "carrier": false,
+  "from": "1936-03-01",
+  "crew": 3,
+  "cruiseKnots": 83,
+  "maxKnots": 117,
+  "rangeNmi": 520,
+  "radiusNmi": 220,
+  "bombs": {
+    "kg": 113,
+    "count": 2
+  },
+  "fixedGuns": [],
+  "flexibleGuns": 2,
+  "armour": false,
+  "selfSealingTanks": false,
+  "airCombat": 0,
+  "sources": [
+    "Figures as remembered from O. Thetford, British Naval Aircraft since 1912 and Aircraft of the Royal Air Force since 1918; not held against the book in this session."
+  ],
+  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't."
+}

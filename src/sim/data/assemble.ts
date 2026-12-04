@@ -1,4 +1,4 @@
-import { DATA_KINDS, type GameData, NAVIES, type Scenario, type ScenarioNavy, scenarioNavySchema, scenarioSchema } from './schema.ts'
+import { DATA_KINDS, type GameData, NAVIES, type Scenario, type ScenarioAirGroup, type ScenarioNavy, scenarioAirSchema, scenarioNavySchema, scenarioSchema } from './schema.ts'
 
 /** The id a data file's path gives its entry: its name without ".json". */
 function idOf(path: string): string {
@@ -11,8 +11,9 @@ function idOf(path: string): string {
  * files are trusted as the tests have already held them.
  */
 export function assembleData(files: Record<string, unknown>, validate: boolean): GameData {
-  const data: GameData = { bases: {}, classes: {}, guns: {}, rangeTables: {}, scenarios: {}, sensors: {}, ships: {}, torpedoes: {} }
+  const data: GameData = { aircraft: {}, bases: {}, classes: {}, guns: {}, rangeTables: {}, scenarios: {}, sensors: {}, ships: {}, torpedoes: {} }
   const scenarioNavies: Record<string, ScenarioNavy[]> = {}
+  const airGroups: Record<string, ScenarioAirGroup[]> = {}
   const paths = Object.keys(files).sort()
   for (const path of paths) {
     const [kind, ...rest] = path.split('/') as [string, ...string[]]
@@ -27,9 +28,11 @@ export function assembleData(files: Record<string, unknown>, validate: boolean):
     if (kind === 'scenarios') {
       const [start, file] = rest as [string, string]
       if (file === 'scenario.json') {
-        data.scenarios[start] = { ...(read(scenarioSchema) as Scenario), forces: [], ports: [], laidUp: [], elsewhere: [] }
+        data.scenarios[start] = { ...(read(scenarioSchema) as Scenario), forces: [], ports: [], laidUp: [], elsewhere: [], airGroups: [] }
+      } else if (file === 'air.json') {
+        ;(airGroups[start] ??= []).push(...(read(scenarioAirSchema) as { groups: ScenarioAirGroup[] }).groups)
       } else {
-        if (!(NAVIES as readonly string[]).includes(idOf(file))) throw new Error(`${path}: a scenario's files are scenario.json and one named for each navy.`)
+        if (!(NAVIES as readonly string[]).includes(idOf(file))) throw new Error(`${path}: a scenario's files are scenario.json, air.json and one named for each navy.`)
         ;(scenarioNavies[start] ??= []).push(read(scenarioNavySchema) as ScenarioNavy)
       }
       continue
@@ -47,6 +50,11 @@ export function assembleData(files: Record<string, unknown>, validate: boolean):
       scenario.laidUp.push(...part.laidUp)
       scenario.elsewhere.push(...part.elsewhere)
     }
+  }
+  for (const [start, groups] of Object.entries(airGroups)) {
+    const scenario = data.scenarios[start]
+    if (!scenario) throw new Error(`scenarios/${start}: no scenario.json.`)
+    scenario.airGroups.push(...groups)
   }
   return data
 }

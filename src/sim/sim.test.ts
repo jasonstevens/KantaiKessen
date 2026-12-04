@@ -232,6 +232,8 @@ describe('fuel', () => {
 
     // In port a ship fills her tanks and no further.
     const docked = createWar(world, SCENARIO, 1)
+    // Fuel is what is tried here; a month of air raids would only slow it.
+    docked.squadrons = []
     const inPort = docked.ships.find(ship => ship.base !== undefined)!
     const capacity = classOf(world.data, inPort.id)!.fuel.tons
     inPort.fuelTons = 0

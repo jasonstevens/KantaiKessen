@@ -1,6 +1,6 @@
 import { type GeoPermissibleObjects, type GeoProjection, geoArea, geoDistance, geoPath } from 'd3-geo'
 import type { Side } from '../../sim/unit/taskForce.ts'
-import type { BaseView, BattleView, ContactView, TaskForceView } from '../../sim/view.ts'
+import type { BaseView, BattleView, ContactView, FlightView, RaidView, TaskForceView } from '../../sim/view.ts'
 import { BATTLE_SCALE, drawBattle } from './battle.ts'
 import { CHART_EAST, CHART_NORTH, CHART_SOUTH, CHART_WEST, chartLon, fromChartLon } from '../../sim/world/extent.ts'
 import { type Position, destination } from '../../sim/world/geometry.ts'
@@ -17,6 +17,8 @@ export interface ChartScene {
   night: number
   bases: readonly BaseView[]
   contacts: readonly ContactView[]
+  flights: readonly FlightView[]
+  raids: readonly RaidView[]
   /** The war's time, for a contact's age. */
   time: number
   selectedContactId: number | undefined
@@ -368,6 +370,27 @@ function drawTaskForce(context: CanvasRenderingContext2D, { view, selectedId }: 
 }
 
 /** How long ago, briefly: "25 min", "7 h", "3 d". */
+/** An aircraft seen from above, nose up the screen, about ten pixels long. */
+const AIRCRAFT = new Path2D('M0 -6 L1.2 -1.5 L6 0.5 L6 2 L1.2 1.2 L0.8 4.5 L2.5 5.6 L2.5 6.4 L0 5.8 L-2.5 6.4 L-2.5 5.6 L-0.8 4.5 L-1.2 1.2 L-6 2 L-6 0.5 L-1.2 -1.5 Z')
+
+/** Aircraft in the air: the side's own flights, and the enemy's while they are on the plot. Fighter patrols sit over what they cover and aren't drawn. */
+function drawAircraft(context: CanvasRenderingContext2D, { view }: ChartScene, position: Position, heading: number, own: boolean, label: string | undefined): void {
+  const at = project(view, position)
+  if (!at) return
+  const ahead = project(view, destination(position, heading, (60 * 20) / view.camera.scale))
+  const angle = ahead ? Math.atan2(ahead.x - at.x, at.y - ahead.y) : 0
+  context.save()
+  context.translate(at.x, at.y)
+  context.rotate(angle)
+  context.fillStyle = own ? COLOURS.own : COLOURS.enemy
+  context.strokeStyle = COLOURS.halo
+  context.lineWidth = 1.5
+  context.stroke(AIRCRAFT)
+  context.fill(AIRCRAFT)
+  context.restore()
+  if (label) names.push({ text: label, x: at.x + 9, y: at.y + 4, font: '11px system-ui, sans-serif', rank: 3, ...(own ? {} : { colour: COLOURS.enemy }) })
+}
+
 export function contactAge(seconds: number): string {
   const minutes = Math.round(seconds / 60)
   if (minutes < 60) return `${minutes} min`
@@ -458,6 +481,8 @@ export function drawChart(context: CanvasRenderingContext2D, scene: ChartScene, 
   for (const base of scene.bases) drawBase(context, scene, base)
   for (const contact of scene.contacts) drawContact(context, scene, contact)
   for (const taskForce of scene.taskForces) drawTaskForce(context, scene, taskForce)
+  for (const flight of scene.flights) if (flight.aloft && flight.mission !== 'cap' && flight.phase !== 'formingUp' && flight.phase !== 'circling') drawAircraft(context, scene, flight.position, flight.heading, true, flight.aircraft > 1 ? String(flight.aircraft) : undefined)
+  for (const raid of scene.raids) drawAircraft(context, scene, raid.position, raid.heading, false, `About ${raid.aircraft}`)
   if (view.camera.scale >= BATTLE_SCALE) drawBattle(context, view, scene, names)
   drawNames(context)
 }

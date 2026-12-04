@@ -14,6 +14,9 @@ export type AlertSettings = Record<MessageKind, AlertAction>
 
 /** As first installed: a sighting pauses, and the rest are shown. One per line, in name order. */
 const AS_INSTALLED: Partial<Record<MessageKind, AlertAction>> = {
+  airAttack: 'slow',
+  airRaidDetected: 'pause',
+  aircraftSighted: 'log',
   battleBegins: 'pause',
   contactSighted: 'pause',
   decisionNeeded: 'pause',
@@ -21,6 +24,7 @@ const AS_INSTALLED: Partial<Record<MessageKind, AlertAction>> = {
   shipCrippled: 'slow',
   shipHit: 'slow',
   shipSunk: 'slow',
+  strikeReturned: 'log',
 }
 
 export function defaultAlertSettings(): AlertSettings {
