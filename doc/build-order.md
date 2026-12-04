@@ -59,7 +59,7 @@ Each step ends in something that runs. Steps 3b and 5 to 8 can go to parallel se
      government works should be public domain; the US Navy's Booklets of General Plans for its own ships; and
      for what those miss, photographs taken from the air. A class with no usable source is listed, not guessed.
      This weighs against the plan's "chart art all original, outlines generated from class data"
-     (`doc/art.md`): tracing a public-domain plan keeps the art ours, copying a modern author's drawing would
+     (`doc/interface.md`, "Chart art"): tracing a public-domain plan keeps the art ours, copying a modern author's drawing would
      not.
   2. **The record.** An overhead per class and state (as built, and after each refit that changed her look),
      one file each in `src/data/overheads/`, sourced like the rest of the data: the hull's outline as points
