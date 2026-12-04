@@ -35,6 +35,13 @@ Each step ends in something that runs. Steps 3b and 5 to 8 can go to parallel se
 
 ## Roadmapped for later
 
+- **Japan drawing out the American carriers.** The Japanese high command was trying to bring the American
+  carriers to battle and destroy them: Midway was mounted to make them come out. The staff seeks carriers that
+  are sighted and covers its landings (`doc/ai.md`, "Carrier battles"), but it only goes where history's
+  landings went and never mounts an operation for the sake of the battle, so the headless wars have no Midway
+  and Japan loses a third of the carriers it did (`doc/verification.md`, "Headless wars as run"). Wanted: the
+  Japanese staff choosing an objective the Americans must defend, sending its carriers and a landing against
+  it, and the Allied staff deciding whether to meet it.
 - **Real weather.** Replace the generated weather with the war's own, in the layers `doc/simulation/weather.md`
   sets out: the ERA5 reanalysis for 1941 to 1945 cut to the chart, the typhoon tracks of IBTrACS over it, and
   conditions recorded in action reports over those. The user has a Copernicus licence for ERA5; the download needs
