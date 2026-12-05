@@ -23,29 +23,32 @@ they steered on the day (`track`), firing as they can, and be set as caught unre
 
 Mikawa's seven cruisers on their recorded track round Savo; the Allied southern (Canberra, Chicago) and northern
 (Vincennes, Quincy, Astoria) groups caught unready, with the destroyers that were there and are in the data:
-Yunagi; Patterson and Bagley; Helm (Wilson reached the Pacific after 8 June 1942 and is not in yet; the pickets
+Yunagi; Patterson and Bagley; Helm and Wilson (the pickets
 Blue and Ralph Talbot took no part). The Japanese hold their gunfire for five minutes, as they did until their
-torpedoes had run, and an Allied ship fires only once she herself has been hit. Sixty seeds of two hours:
+torpedoes had run, and an Allied ship fires only once she herself has been hit. Thirty seeds of two hours, as run on 5 December 2026 with radar fitted to the
+Allied cruisers by rule (`doc/data/sources.md`, "Radar"):
 
 | | Recorded | The bench, a seed |
 | --- | --- | --- |
-| Japanese shells fired | about 1,850 | 1,950 |
-| Japanese torpedoes fired | 61 | 99 |
-| Shell hits on Allied ships | about 200 | 215 |
-| Torpedo hits on Allied ships | about 5 | 6.7 |
-| Allied ships sunk | 4 cruisers of 5 | 2.8, one of them a destroyer |
-| Hits on Japanese ships | about 10 | 66 |
-| Japanese ships sunk | 0 | 0.27 |
+| Japanese shells fired | about 1,850 | 2,430 |
+| Japanese torpedoes fired | 61 | 100 |
+| Shell hits on Allied ships | about 200 | 247 |
+| Torpedo hits on Allied ships | about 5 | 5.6 |
+| Allied ships sunk | 4 cruisers of 5 | 3.2, one of them a destroyer |
+| Hits on Japanese ships | about 10 | 93 |
+| Japanese ships sunk | 0 | 0.6 |
 
 Where it departs from the night:
 
-- Chicago is sunk in seven seeds of ten; she was torpedoed in the bow and survived.
+- Chicago is sunk in three seeds of four; she was torpedoed in the bow and survived.
 - Bagley is sunk in nearly every seed; she was not hit. She is the nearest ship to the Japanese column as it
   comes in, the first seen and so the first fired on.
-- The northern group is wrecked but mostly still afloat at two hours (Quincy sunk in one seed of fifteen;
+- The northern group is wrecked but mostly still afloat at two hours (Quincy sunk in one seed of four;
   Vincennes and Quincy went down within the hour, Astoria the next day). Ships take too long to founder from
   gunfire.
-- Allied return fire is about six times too effective.
+- Allied return fire is about nine times too effective, and Chokai is lost in half the seeds: the cruisers'
+  fire-control radar, fitted by rule, serves ships that on the night never found their target. It was six times
+  before the radar.
 - Left to itself the battle AI fights a circling broadside action, not Mikawa's run through, which is why the bench
   steers the recorded tracks.
 
@@ -56,12 +59,12 @@ a recorded track. Thirty seeds each. "Lost" is sunk, or afloat and abandoned: no
 
 | Bench | Recorded | The bench, a seed |
 | --- | --- | --- |
-| Cape Esperance, 11 October 1942 | Furutaka and Fubuki sunk, Aoba wrecked; Duncan sunk, Boise badly hit | Japan loses 0.7 ships and has 0.4 more crippled, taking 51 shell hits; the Allies lose 0.07 and take 4 hits |
-| Guadalcanal, the first night, 13 November 1942 | Atlanta and four destroyers lost, three cruisers crippled; Akatsuki and Yudachi sunk, Hiei crippled | The Allies lose 5.9 ships and Japan 3.6, with some 400 shell hits and 8 to 27 torpedo hits a side |
-| Guadalcanal, the second night, 14 November 1942 | Kirishima and Ayanami sunk; three destroyers lost, South Dakota hit 26 times, Washington untouched | The Allies lose 1.7 ships and Japan 2.1; Sendai is lost in nine seeds of ten, Kirishima in one of thirty, Washington in one of five |
+| Cape Esperance, 11 October 1942 | Furutaka and Fubuki sunk, Aoba wrecked; Duncan sunk, Boise badly hit | Japan loses 1.0 ship and has 0.3 more crippled, taking 146 shell hits; Furutaka is lost in one seed of four; the Allies lose 0.03 and take 5 hits |
+| Guadalcanal, the first night, 13 November 1942 | Atlanta and four destroyers lost, three cruisers crippled; Akatsuki and Yudachi sunk, Hiei crippled | The Allies lose 6.5 ships and Japan 3.4, with some 350 shell hits a side and 28 and 11 torpedo hits |
+| Guadalcanal, the second night, 14 November 1942 | Kirishima and Ayanami sunk; three destroyers lost, South Dakota hit 26 times, Washington untouched | The Allies lose 1.8 ships and Japan 1.8; Sendai is lost in nine seeds of ten, South Dakota in two of five, Washington in one of five, Kirishima in one of thirty |
 | Java Sea, 27 February 1942 | Two cruisers and three destroyers lost, Exeter crippled; no Japanese ship lost | The Allies lose 3.1 ships and Japan 1.0 |
-| Surigao Strait, 25 October 1944 | Six of seven Japanese ships lost; no Allied ship | Japan loses 4.9 of seven, Yamashiro and Fuso in every seed; the destroyers fire 150 torpedoes (about 130 on the night); the Allies lose 3.1 destroyers |
-| Tassafaronga, 30 November 1942 | Takanami sunk; Northampton sunk and three cruisers crippled by torpedoes | Japan fires 114 torpedoes for 5.6 hits and loses 1.0 ship; the Allies lose 1.0, a destroyer more often than a cruiser |
+| Surigao Strait, 25 October 1944 | Six of seven Japanese ships lost; no Allied ship | Japan loses 4.7 of seven, Yamashiro, Fuso and Mogami in every seed; the destroyers fire 144 torpedoes (about 130 on the night); the Allies lose 2.8 destroyers |
+| Tassafaronga, 30 November 1942 | Takanami sunk; Northampton sunk and three cruisers crippled by torpedoes | Japan fires 115 torpedoes for 5.6 hits and loses 1.0 ship; the Allies lose 1.1, a destroyer more often than a cruiser |
 
 Two rules came of setting them up (`doc/ai.md`, "The battle AI as built"):
 
@@ -76,14 +79,15 @@ Where they depart from the nights:
 - **A close night action goes on too long and hits too often.** The first night off Guadalcanal has about four
   times the hits of the night. The forces fight to a finish, where on the night both broke off in confusion
   inside forty minutes.
-- **Radar gives the Allies too little.** Washington is hit, and lost in one seed of five, where she was not
-  touched; Kirishima survives. The data has no radar refits to older ships after mid-1942 (`doc/data/sources.md`).
+- **The second night goes against the battleships.** Washington is lost in one seed of five where she was not
+  touched, and Kirishima survives, with radar fitted or without: Japan's 165 torpedoes make ten hits, where on
+  the night every one fired at the battleships missed, and the three Japanese groups now stand together.
+- **Radar tells at Cape Esperance**: with it the surprised column takes 146 hits, where it took 51 without.
 - **Destroyers are sunk in place of cruisers**: off Tassafaronga the torpedoes find the van destroyers, and at
   Surigao the destroyers press in to gun range and are lost, where they fired and turned away.
 - **Long-range fire by day hits too often**: at Java Sea the two sides fire some 22,000 shells for 270 hits, where
   Japan's 1,600 8-inch shells made five. The forces close to 10,000 to 20,000 yards, where on the day they held
   off at 22,000 to 28,000.
-- Sterett (the first night) and Wilson (Savo) are not in the data.
 
 ## Air benches as run
 
@@ -94,15 +98,16 @@ at dawn, leaves each side's staff to fly it, and prints the spread (`src/sim/air
 ### Midway, 4 June 1942
 
 The four carriers of the striking force 240 miles north-west of Midway with their morning strike on the island
-already ordered; Task Forces 16 and 17 north-east of it; Midway's own aircraft. Twenty hours, 100 seeds.
+already ordered; Task Forces 16 and 17 north-east of it; Midway's own aircraft. Twenty hours, 30 seeds, as run
+on 5 December 2026.
 
 | | Recorded | A seed, on average |
 | --- | --- | --- |
-| Japanese carriers lost | 4 | 0.84 sunk and 1.25 abandoned, with 0.73 more unable to fly |
-| American carriers lost | 1 (Yorktown, finished by a submarine) | 0.31 sunk and 0.03 abandoned |
-| Japanese aircraft lost | about 250 | 155 |
-| American aircraft lost | about 150 | 83 |
-| Bomb hits on Japanese ships | about 13 on the carriers | 20.4 on all ships |
+| Japanese carriers lost | 4 | 0.73 sunk and 1.53 abandoned, with 0.6 more unable to fly |
+| American carriers lost | 1 (Yorktown, finished by a submarine) | 0.40 sunk and 0.03 abandoned |
+| Japanese aircraft lost | about 250 | 156 |
+| American aircraft lost | about 150 | 90 |
+| Bomb hits on Japanese ships | about 13 on the carriers | 19.0 on all ships |
 
 Where it departs from the day:
 
@@ -124,13 +129,19 @@ Each from dawn with the air groups of the day, each side's staff flying it. Thir
 | Bench | Recorded | A seed, on average |
 | --- | --- | --- |
 | Coral Sea, 7 and 8 May 1942 (38 hours) | Shoho sunk, Shokaku bombed; Lexington lost, Yorktown bombed, Neosho and Sims sunk; about 90 Japanese aircraft and 70 American | Neosho sunk in every seed and Sims in four of five; Shoho in one of five; an Allied carrier lost in one of thirty; 21 Japanese aircraft and 26 American |
-| Eastern Solomons, 24 August 1942 | Ryujo sunk; Enterprise bombed; about 75 Japanese aircraft and 20 American | Enterprise sunk in two seeds of five; a Japanese carrier lost in one of six; 38 Japanese aircraft and 46 American |
+| Eastern Solomons, 24 August 1942 | Ryujo sunk; Enterprise bombed; about 75 Japanese aircraft and 20 American | Enterprise sunk in two seeds of five; a Japanese carrier lost in one of six; 39 Japanese aircraft and 47 American |
 | Santa Cruz, 26 October 1942 | Hornet lost, Enterprise bombed; Shokaku and Zuiho bombed out of action; about 100 Japanese aircraft and 80 American | 0.43 Allied carriers lost; 0.66 Japanese lost and 0.7 more unable to fly; 110 Japanese aircraft and 78 American |
 
 - **Santa Cruz is close to the day** in aircraft and in carriers hit.
 - **At Coral Sea and Eastern Solomons the carriers too seldom find each other.** A morning search and one after
   noon, twelve aircraft over the whole circle, pass the enemy about half the time; the strikes that do fly go at
   the oiler, the light carrier's force or a base. Ryujo is not the bait she was.
+- **Tried and taken back out:** a force's morning search over the half-circle facing the enemy's nearest base
+  or latest report, its scouts twice as close. Shoho was then sunk in four seeds of five and Midway and Eastern
+  Solomons came nearer the day, but Santa Cruz fell to half its losses and Japan no longer found the American
+  carriers at Coral Sea: its striking force has only its cruisers' few floatplanes to search with. The search
+  wants each navy's own practice (the carriers' own aircraft for the Americans, the cruisers' for Japan) before
+  its shape is changed.
 - A scout now holds what she finds until her fuel sends her home (four hours at most; it was forty minutes), and
   one that comes on a force on her homeward leg stays with it. Before, no scout in these benches shadowed
   anything: each sighting was made on the way home, where the rule did not apply.
@@ -143,29 +154,67 @@ has for the same days (from the dates in `bases/` and the fates in `ships/`). `-
 sends and each base as it falls; `--engaged` prints the forces in action after any day spent mostly fighting, to
 find a fight that never ends. How long a run takes is printed for interest, and held to no target.
 
-From 8 December 1941, seed 1, 600 days, with the score, escort groups and fighters over landings in
-(5 December 2026). "Japan against history" is its score at the end of the 30 days (`doc/simulation/war.md`):
+`--seed=2` plays another seed and `--causes` adds how each side's ships went down. Each run ends with the losses
+by type of ship beside history's for the same days.
 
-| 30 days from | Bases taken | In history | The same ones | Japan against history |
+### As run on 5 December 2026
+
+Four wars of 600 days, after the rules and data of that day. Each cell is the run, with history for the same
+days in brackets:
+
+| Lost in 600 days: the run (history) | 8 December 1941, seed 1 | 8 December 1941, seed 2 | 8 December 1941, seed 3 | 8 June 1942, seed 1 |
 | --- | --- | --- | --- | --- |
-| 8 December 1941 | 20 | 18 | 16 | −16.6 |
-| 7 January 1942 | 15 | 15 | 10 | −19.1 |
-| 6 February 1942 | 14 | 12 | 8 | −61.6 |
-| 8 March 1942 | 20 | 19 | 11 | −39.9 |
-| 7 April 1942 | 8 | 16 | 7 | −53.9 |
-| 7 May 1942 | 10 | 3 | 3 | +2.9 |
-| 6 June 1942 | 1 | 5 | 0 | −18.4 |
-| 6 July 1942 | 1 | 2 | 1 | −20.8 |
-| 5 August 1942 | 5 | 4 | 4 | −53.2 |
-| 4 September 1942 | 3 | 3 | 2 | −70.9 |
-| 3 December 1942 | 2 | 4 | 1 | −78.3 |
-| 1 July 1943 | 1 | 0 | 0 | −43.5 |
+| Allied fleet carriers | 2 (4) | 4 (4) | 1 (4) | 3 (2) |
+| Allied light carriers | 0 (1) | 0 (1) | 1 (1) | 0 (0) |
+| Allied battleships | 1 (1) | 1 (1) | 1 (1) | 0 (0) |
+| Allied battlecruisers | 0 (1) | 1 (1) | 1 (1) | 0 (0) |
+| Allied heavy cruisers | 3 (10) | 2 (10) | 3 (10) | 1 (6) |
+| Allied light cruisers | 5 (7) | 8 (7) | 13 (7) | 1 (5) |
+| Allied destroyers | 20 (43) | 23 (43) | 37 (43) | 15 (27) |
+| Allied submarines | 5 (15) | 6 (15) | 3 (15) | 2 (16) |
+| Japanese fleet carriers | 5 (4) | 0 (4) | 1 (4) | 1 (0) |
+| Japanese light carriers | 0 (2) | 0 (2) | 0 (2) | 0 (1) |
+| Japanese battleships | 1 (3) | 0 (3) | 2 (3) | 2 (3) |
+| Japanese battlecruisers | 0 (0) | 0 (0) | 0 (0) | 0 (0) |
+| Japanese heavy cruisers | 9 (4) | 7 (4) | 10 (4) | 9 (3) |
+| Japanese light cruisers | 5 (3) | 4 (3) | 5 (3) | 2 (5) |
+| Japanese destroyers | 46 (43) | 42 (43) | 23 (43) | 13 (52) |
+| Japanese submarines | 25 (29) | 17 (29) | 10 (29) | 17 (36) |
+| Merchant ships lost, Allied and Japanese | 31 and 162 | 49 and 117 | 46 and 143 | 60 and 58 |
+| Bases held at the end, Allied and Japanese | 88 and 142 | 77 and 153 | 74 and 156 | 88 and 142 |
+| Japan against history at the end (bases, ships) | −130.1 (−64, −66.1) | −22.5 (−7, −15.5) | 3.1 (−1, 4.1) | −11.3 (3, −14.3) |
+| Seconds to run | 604.0 | 572.5 | 553.2 | 753.4 |
 
-- Japan's opening follows history, and its score stays within a draw or a defeat of it: behind chiefly on
-  ships, since it loses cruisers history did not (nine in the 30 days from 5 August 1942).
-- Prince of Wales and Repulse are sunk on 10 December 1941 (history: the same day), off southern Indochina
-  where they went after a contact, not off Kuantan. On seeds 2 and 3 Prince of Wales goes the same day and
-  Repulse that day or the next.
+What the runs of that day found, and what was done:
+
+- **The Allies could not hold what they took.** From June 1942 they landed on the days history has, and lost
+  Guadalcanal, Tulagi, Attu and Buna again within weeks: the staff lifted each garrison back off for its next
+  landing. With a base the enemy has landed on keeping its men (`doc/ai.md`), the war from June 1942 takes
+  Guadalcanal and Tulagi in August 1942 and holds them, and goes on to Munda, Lae and Salamaua, the Treasury
+  Islands, Torokina, the Gilberts, Cape Gloucester, Kwajalein and Majuro, each within a month or two of its day.
+  Its bases score stays within six points of history throughout.
+- **Allied submarines were sunk by air strikes**: 42 to 52 in 600 days against 15, some by ten aerial torpedoes.
+  Put right (`doc/simulation/submarines.md`); they now lose 3 to 6, which is too few.
+- **Bombers sank ships in port too easily** (`doc/simulation/air.md`).
+
+Where the runs still depart:
+
+- **Japan loses two to three times the heavy cruisers it did** (7 to 10 against 3 or 4), most of them blown up
+  by bombs.
+- **The Allies lose a third of the heavy cruisers and half the destroyers they did**: the cruiser nights of
+  the Solomons are mostly not fought.
+- **Carriers swing by the seed**: Japan loses five in one war from December 1941 and none in the next.
+- **The Allies lose three or four times the merchant ships to Japan's two or three**, where Japan's shipping
+  was the one being sunk; Allied submarines sink little.
+- **Seed 1 from December 1941 goes badly for Japan** (64 points behind on bases): its advance stalls in the
+  spring of 1942. Seeds 2 and 3 end within 25 points of history.
+- A war takes nine to twelve minutes to play, up from five to seven: more of it is spent in action. The time is
+  measured, not a target (`CLAUDE.md`).
+
+### Earlier findings
+
+From the run of seed 1 before these changes:
+
 - **Carriers: the Allies lost five and Japan none** in that run: Lexington (January 1942), Indomitable
   (February), Enterprise (March), Illustrious (May) and Saratoga (February 1943). History to the same date:
   Lexington, Yorktown, Wasp and Hornet; Shoho, Akagi, Kaga, Soryu, Hiryu and Ryujo.
