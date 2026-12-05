@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Interface study: messages and the right bar</title>
+    <style>
+      :root { --ink: #dbe8f0; --dim: #8da3b3; --surface: #0f1b26; --raised: #17293a; --line: #2a4257; --accent: #8fd0ff; --warn: #ffd27a; --bad: #ff8f7a; --good: #9fe0a8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #0b1118; color: var(--ink); font: 14px/1.4 system-ui, -apple-system, sans-serif; }
+      main { max-width: 1330px; margin: 0 auto; padding: 24px; }
+      h1 { font-size: 24px; margin: 0 0 4px; }
+      h2 { font-size: 20px; margin: 48px 0 4px; }
+      h3 { font-size: 16px; margin: 32px 0 2px; }
+      p { margin: 4px 0 10px; max-width: 900px; color: #a9b6c0; }
+      button { font: inherit; color: inherit; background: var(--raised); border: 1px solid var(--line); border-radius: 4px; padding: 3px 9px; cursor: pointer; }
+      button.on { border-color: var(--accent); color: var(--accent); }
+
+      .screen { position: relative; height: 640px; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; display: grid; grid-template: 36px 1fr / 150px 1fr; background: var(--surface); }
+      .top { grid-column: 1 / -1; display: flex; gap: 8px; align-items: center; padding: 0 10px; border-bottom: 1px solid var(--line); font-size: 12px; }
+      .top b { letter-spacing: 0.2em; font-size: 12px; }
+      .top span { color: var(--dim); }
+      .top i { flex: 1; }
+      .left { border-right: 1px solid var(--line); padding: 8px 10px; font-size: 12px; color: var(--dim); overflow: hidden; }
+      .left div { color: var(--ink); margin: 5px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .left .sel { background: var(--raised); margin: 5px -10px; padding: 2px 10px; }
+      .mid { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+      .chart { position: relative; flex: 1; background: url(chart.jpg) center / cover; min-height: 0; }
+
+      /* Messages */
+      .msg { display: grid; grid-template-columns: 14px 5.6em 1fr; gap: 8px; align-items: baseline; padding: 2px 0; }
+      .msg time { color: var(--dim); font-variant-numeric: tabular-nums; }
+      .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dim); display: inline-block; }
+      .urgent .dot { background: var(--bad); } .urgent span { color: #ffd9d2; }
+      .notable .dot { background: var(--warn); }
+      .staff span { color: var(--dim); }
+      .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+      .chip { border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; font-size: 12px; color: var(--dim); white-space: nowrap; }
+      .chip b { color: var(--ink); font-weight: 600; }
+      .chip.hot { border-color: var(--bad); } .chip.hot b { color: var(--bad); }
+      .chip.on { border-color: var(--accent); color: var(--accent); }
+
+      .strip { display: flex; gap: 12px; align-items: center; padding: 6px 10px; border-top: 1px solid var(--line); background: var(--surface); }
+      .strip .msg { flex: 1; min-width: 0; } .strip .msg span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .drawer { position: absolute; left: 0; right: 0; bottom: 0; max-height: 60%; overflow: auto; background: rgb(15 27 38 / 0.96); border-top: 1px solid var(--line); padding: 8px 12px; }
+      .day { color: var(--dim); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; margin: 8px 0 2px; }
+
+      .toasts { position: absolute; left: 12px; bottom: 12px; width: 400px; display: flex; flex-direction: column; gap: 6px; }
+      .toast { background: rgb(15 27 38 / 0.9); border: 1px solid var(--line); border-left: 3px solid var(--dim); border-radius: 4px; padding: 5px 9px; }
+      .toast.urgent { border-left-color: var(--bad); } .toast.notable { border-left-color: var(--warn); }
+      .toast small { color: var(--dim); display: block; }
+      .toast.old { opacity: 0.45; }
+
+      .lefttabs { display: flex; gap: 4px; margin-bottom: 8px; }
+      .wideleft { grid-template-columns: 330px 1fr; }
+      .wideleft .left div.msg { white-space: normal; margin: 0; grid-template-columns: 14px 3.2em 1fr; }
+
+      .board { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); background: var(--surface); height: 150px; }
+      .board section { padding: 6px 10px; border-right: 1px solid var(--line); overflow: hidden; font-size: 13px; }
+      .board h4 { margin: 0 0 4px; font-size: 12px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.06em; display: flex; justify-content: space-between; }
+      .board .msg { grid-template-columns: 14px 3.2em 1fr; }
+
+      /* Right bar */
+      .panel { position: absolute; top: 10px; right: 10px; bottom: 10px; width: 300px; background: rgb(15 27 38 / 0.96); border: 1px solid var(--line); border-radius: 6px; padding: 12px; overflow: auto; }
+      .panel h4 { margin: 0; font-size: 16px; }
+      .facts { color: var(--dim); font-size: 13px; margin: 2px 0 10px; }
+      .facts b { color: var(--ink); font-weight: 500; }
+      .tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line); margin: 0 -12px 10px; padding: 0 12px; }
+      .tabs button { border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; padding: 5px 7px; color: var(--dim); }
+      .tabs button.on { color: var(--accent); border-bottom-color: var(--accent); }
+      dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin: 0 0 10px; }
+      dt { color: var(--dim); } dd { margin: 0; }
+      table { border-collapse: collapse; width: 100%; font-size: 13px; }
+      th { text-align: left; color: var(--dim); font-weight: 400; } td, th { padding: 2px 8px 2px 0; }
+      td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+      details { border-top: 1px solid var(--line); margin: 0 -12px; padding: 0 12px; }
+      summary { cursor: pointer; padding: 7px 0; display: grid; grid-template-columns: 7.5em 1fr; gap: 6px; list-style: none; }
+      summary::-webkit-details-marker { display: none; }
+      summary b { font-weight: 600; } summary span { color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      details[open] summary span { visibility: hidden; }
+      details > div { padding: 0 0 10px; }
+      .row { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
+      .card { width: 250px; bottom: auto; }
+      .card .row button { flex: 1 1 45%; text-align: left; }
+      .sheet { position: absolute; left: 10px; right: 270px; bottom: 10px; height: 300px; background: rgb(15 27 38 / 0.97); border: 1px solid var(--line); border-radius: 6px; padding: 12px; display: grid; grid-template-columns: 1.3fr 1fr 190px; gap: 18px; }
+      .sheet h4 { margin: 0 0 6px; font-size: 15px; grid-column: 1 / -1; display: flex; justify-content: space-between; }
+      .sheet h5 { margin: 0 0 4px; font-size: 12px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 400; }
+      .fan { width: 180px; height: 180px; }
+      .rail { position: absolute; top: 0; right: 0; bottom: 0; width: 46px; background: var(--surface); border-left: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; gap: 6px; padding-top: 8px; }
+      .rail button { width: 34px; height: 34px; padding: 0; font-size: 11px; }
+      .win { position: absolute; background: rgb(15 27 38 / 0.97); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 6px 24px rgb(0 0 0 / 0.5); }
+      .win header { display: flex; justify-content: space-between; padding: 5px 10px; border-bottom: 1px solid var(--line); font-weight: 600; cursor: move; }
+      .win header span { color: var(--dim); font-weight: 400; }
+      .win > div { padding: 8px 10px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Interface study: messages and the right bar</h1>
+      <p>Eight sketches over a picture of the chart: four for the messages, four for the right bar. The messages and figures are made up for the sketch. Tabs, sections and “All messages” work; nothing else does.</p>
+
+      <h2>Messages</h2>
+      <p>In all four: a mark for how much a message matters (red, a ship hit or a decision wanted; amber, a sighting or an arrival; grey, routine), what the staff did on its own dimmed, and the groups as buttons with counts where there is room, not a drop-down.</p>
+
+      <h3>M1. Signal strip</h3>
+      <p>One line under the chart: the latest message and how many unread in each group. “All messages” lifts the log over the chart, grouped by day. The chart gets back about 110 pixels of height.</p>
+      <div class="screen" id="m1"></div>
+
+      <h3>M2. Signals on the chart</h3>
+      <p>No bar. A new message appears at the chart’s lower left and fades after a time; the ones that matter stay until looked at. The whole log is “Messages” in the top bar.</p>
+      <div class="screen" id="m2"></div>
+
+      <h3>M3. A tab in the left bar</h3>
+      <p>The left bar is “Forces” or “Messages”. A tall narrow log shows far more lines than a wide short one, and the chart takes the full height. The left bar is wider while it shows messages.</p>
+      <div class="screen wideleft" id="m3"></div>
+
+      <h3>M4. Signals board</h3>
+      <p>The bar stays, cut into four columns that each keep their own latest lines, so a hit is never pushed out of sight by a run of arrivals.</p>
+      <div class="screen" id="m4"></div>
+
+      <h2>The right bar</h2>
+      <p>Shown for a carrier task force, the longest panel there is: about 3,000 pixels of scrolling today.</p>
+
+      <h3>P1. Tabs</h3>
+      <p>The name and the four figures that matter stay at the head; below, one subject at a time. Nothing scrolls unless a single subject is long.</p>
+      <div class="screen" id="p1"></div>
+
+      <h3>P2. Sections that fold</h3>
+      <p>Every section is one line saying how it stands; open the ones wanted, and they stay open for the next task force. Still one column, but it fits without scrolling when folded.</p>
+      <div class="screen" id="p2"></div>
+
+      <h3>P3. A card and workspaces</h3>
+      <p>The right bar shrinks to a card: where she is, how she stands, and a button for each function. A function opens as a wide sheet across the foot of the chart, with room for real tables and diagrams, as each had a screen of its own in the old games. One sheet at a time.</p>
+      <div class="screen" id="p3"></div>
+
+      <h3>P4. A rail and windows</h3>
+      <p>A rail of functions down the right edge. Each opens a small window on the chart that can be dragged, kept open beside another, and closed; the chart is otherwise bare.</p>
+      <div class="screen" id="p4"></div>
+    </main>
+    <script>
+      'use strict'
+      const MESSAGES = [
+        ['7 Dec', '13:05', 'notable', 'contacts', 'Contact 389 sighted: 1 light cruiser, 4 destroyers.'],
+        ['7 Dec', '13:40', 'staff', 'movement', 'The staff has sent Task Force 3 to Johnston Island.'],
+        ['7 Dec', '14:10', '', 'movement', 'Task Force 12 has reached the end of its route.'],
+        ['7 Dec', '15:22', 'notable', 'air', 'Enterprise’s search has sighted contact 391: 2 carriers, 2 battleships.'],
+        ['7 Dec', '16:02', '', 'submarines', 'Gudgeon is on station.'],
+        ['7 Dec', '17:48', 'notable', 'air', 'Air raid detected: about 40 aircraft, 62 nmi from Task Force 8.'],
+        ['7 Dec', '18:11', 'urgent', 'damage', 'Enterprise has been hit by a torpedo, port side aft.'],
+        ['7 Dec', '18:12', 'urgent', 'damage', 'Enterprise: the captain’s decision is wanted on counter-flooding.'],
+        ['7 Dec', '18:30', '', 'air', 'Enterprise’s strike has landed: 31 of 36 back.'],
+        ['8 Dec', '02:15', 'staff', 'movement', 'Convoy 4002 has arrived at Pearl Harbor.'],
+        ['8 Dec', '03:40', 'notable', 'bases', 'Wake has been bombed: 7 aircraft destroyed on the ground.'],
+        ['8 Dec', '04:05', '', 'ships', 'Saratoga has arrived at Pearl Harbor.'],
+      ]
+      const line = ([, time, weight, , text]) => `<div class="msg ${weight}"><i class="dot"></i><time>${time}</time><span>${text}</span></div>`
+      const byDay = list => { let day = ''; return list.map(m => (m[0] === day ? '' : `<div class="day">${day = m[0]} 1941</div>`) + line(m)).join('') }
+      const chips = `<div class="chips"><span class="chip on">All <b>12</b></span><span class="chip hot">Damage <b>2</b></span><span class="chip">Air <b>3</b></span><span class="chip">Contacts <b>1</b></span><span class="chip">Bases <b>1</b></span><span class="chip">Movement <b>3</b></span><span class="chip">Ships <b>1</b></span><span class="chip">Submarines <b>1</b></span></div>`
+      const bar = extra => `<div class="top"><b>KANTAI KESSEN</b><span>8 December 1941, 04:05 GMT</span><button>Pause</button><button class="on">600×</button><i></i>${extra ?? ''}<button>Intelligence</button><button>War</button><button>Save game</button></div>`
+      const forces = `<div class="left">Task forces 13<div>Task Force 1</div><div>Task Force 3</div><div class="sel">Task Force 8</div><div>Task Force 12</div><div>Task Group 15.5</div><br>Ships in port 223<div>Auckland</div><div>Bombay</div><div>Cebu</div><div>Colombo</div><div>Hong Kong</div><div>Manila</div><div>Pearl Harbor</div></div>`
+      const screen = (id, html) => { document.getElementById(id).innerHTML = html }
+
+      screen('m1', bar() + forces + `<div class="mid"><div class="chart"><div class="drawer" id="drawer" hidden>${chips}${byDay(MESSAGES)}</div></div>
+        <div class="strip">${line(MESSAGES.at(-1))}<span class="chip hot">Damage <b>2</b></span><span class="chip">Air <b>3</b></span><span class="chip">Contacts <b>1</b></span><span class="chip">Other <b>5</b></span><button id="all">All messages</button></div></div>`)
+      document.getElementById('all').onclick = event => { const drawer = document.getElementById('drawer'); drawer.hidden = !drawer.hidden; event.target.classList.toggle('on', !drawer.hidden) }
+
+      const toast = (m, old) => `<div class="toast ${m[2]} ${old ? 'old' : ''}"><small>${m[0]}, ${m[1]}</small>${m[4]}</div>`
+      screen('m2', bar('<button class="on">Messages 12</button>') + forces + `<div class="mid"><div class="chart"><div class="toasts">${toast(MESSAGES[6])}${toast(MESSAGES[7])}${toast(MESSAGES[10], true)}${toast(MESSAGES[11])}</div></div></div>`)
+
+      screen('m3', bar() + `<div class="left"><div class="lefttabs"><button>Forces</button><button class="on">Messages 12</button></div>${chips}${byDay(MESSAGES)}</div><div class="mid"><div class="chart"></div></div>`)
+
+      const column = (title, groups) => { const own = MESSAGES.filter(m => groups.includes(m[3])); return `<section><h4>${title}<span>${own.length}</span></h4>${own.slice(-4).map(line).join('')}</section>` }
+      screen('m4', bar() + forces + `<div class="mid"><div class="chart"></div><div class="board">${column('Damage and battle', ['damage', 'engagement'])}${column('Contacts and air', ['contacts', 'air'])}${column('Bases and landings', ['bases'])}${column('Movement and ships', ['movement', 'ships', 'submarines'])}</div></div>`)
+
+      const head = `<h4>Task Force 8</h4><div class="facts"><b>18 knots</b> on 082° · fuel <b>84%</b> · <b>63</b> aircraft ready<br>To Wake, 1,140 nmi, arrives 9 Dec 20:30</div>`
+      const SECTIONS = {
+        Orders: ['To Wake at 18 knots, no mission', `<dl><dt>Destination</dt><dd>Wake</dd><dt>Distance</dt><dd>1,140 nmi</dd><dt>Arrives</dt><dd>9 Dec 20:30 GMT</dd><dt>Speed</dt><dd>18 knots (top 30)</dd></dl><div class="row"><button>Return to base</button><button>Intercept</button><button>Clear route</button><button>Split</button></div><p>Right-click the chart to set a destination.</p>`],
+        Air: ['63 ready, 0 aloft, no search out', `<table><tr><th>Squadron</th><th>Aircraft</th><th class="n">Ready</th><th class="n">Aloft</th></tr><tr><td>VF-6</td><td>F4F-3 Wildcat</td><td class="n">16</td><td class="n">0</td></tr><tr><td>VB-6</td><td>SBD-3 Dauntless</td><td class="n">17</td><td class="n">0</td></tr><tr><td>VS-6</td><td>SBD-3 Dauntless</td><td class="n">12</td><td class="n">0</td></tr><tr><td>VT-6</td><td>TBD-1 Devastator</td><td class="n">18</td><td class="n">0</td></tr></table><div class="row"><button>Order search</button><button>Order strike</button><button>Air patrol</button><button>Flight deck</button></div>`],
+        Ships: ['1 carrier, 3 cruisers, 9 destroyers', `<table><tr><th>Ship</th><th>Type</th><th class="n">Fuel</th><th>State</th></tr><tr><td>Enterprise</td><td>Carrier</td><td class="n">91%</td><td>Sound</td></tr><tr><td>Northampton</td><td>Heavy cruiser</td><td class="n">88%</td><td>Sound</td></tr><tr><td>Chester</td><td>Heavy cruiser</td><td class="n">87%</td><td>Sound</td></tr><tr><td>Salt Lake City</td><td>Heavy cruiser</td><td class="n">90%</td><td>Sound</td></tr><tr><td>Balch and 8 more</td><td>Destroyers</td><td class="n">84%</td><td>Sound</td></tr></table>`],
+        Supply: ['Fuel 84% lowest, range 5,200 nmi', `<dl><dt>Fuel</dt><dd>84% in the lowest ship</dd><dt>Range</dt><dd>5,200 nmi at 18 knots</dd><dt>Ammunition</dt><dd>Full</dd><dt>Troops</dt><dd>None aboard</dd></dl>`],
+        Conditions: ['Day, scattered cloud, 19 nmi', `<dl><dt>Position</dt><dd>21°00′N 160°17′W</dd><dt>Local time</dt><dd>7 Dec, 17:05 (GMT−11)</dd><dt>Light</dt><dd>Day</dd><dt>Weather</dt><dd>Scattered cloud</dd><dt>Visibility</dt><dd>19.3 nmi</dd><dt>Wind</dt><dd>7 knots from 042°, sea state 3</dd></dl>`],
+      }
+      const names = Object.keys(SECTIONS)
+
+      screen('p1', bar() + forces + `<div class="mid"><div class="chart"><div class="panel">${head}<div class="tabs">${names.map((n, i) => `<button class="${i === 1 ? 'on' : ''}" data-tab="${n}">${n}</button>`).join('')}</div><div id="tab">${SECTIONS.Air[1]}</div></div></div></div>`)
+      for (const button of document.querySelectorAll('[data-tab]')) button.onclick = () => { for (const other of document.querySelectorAll('[data-tab]')) other.classList.toggle('on', other === button); document.getElementById('tab').innerHTML = SECTIONS[button.dataset.tab][1] }
+
+      screen('p2', bar() + forces + `<div class="mid"><div class="chart"><div class="panel"><h4>Task Force 8</h4><div class="facts">21°00′N 160°17′W</div>${names.map((n, i) => `<details ${i === 0 ? 'open' : ''}><summary><b>${n}</b><span>${SECTIONS[n][0]}</span></summary><div>${SECTIONS[n][1]}</div></details>`).join('')}</div></div></div>`)
+
+      const fan = `<svg class="fan" viewBox="-100 -100 200 200"><circle r="96" fill="none" stroke="#2a4257"/><circle r="48" fill="none" stroke="#2a4257"/>${[250, 270, 290, 310, 330].map(a => { const r = (a - 90) * Math.PI / 180; return `<line x2="${96 * Math.cos(r)}" y2="${96 * Math.sin(r)}" stroke="#8fd0ff"/>` }).join('')}<path d="M0 0 L${96 * Math.cos(150 * Math.PI / 180)} ${96 * Math.sin(150 * Math.PI / 180)} A96 96 0 0 1 ${96 * Math.cos(250 * Math.PI / 180)} ${96 * Math.sin(250 * Math.PI / 180)} Z" fill="rgb(143 208 255 / 0.15)"/><circle r="3" fill="#dbe8f0"/><text y="-80" x="6" fill="#8da3b3" font-size="10">300 nmi</text></svg>`
+      screen('p3', bar() + forces + `<div class="mid"><div class="chart"><div class="panel card">${head}<div class="row"><button>Orders</button><button class="on">Air operations</button><button>Flight deck</button><button>Ships</button><button>Supply</button><button>Conditions</button></div></div>
+        <div class="sheet"><h4>Air operations: Enterprise<button>Close</button></h4><div><h5>Squadrons</h5>${SECTIONS.Air[1].split('<div class="row">')[0]}<h5 style="margin-top:12px">Aloft</h5><p>Nothing in the air.</p></div>
+        <div><h5>Order a search</h5><dl><dt>Sector</dt><dd>240° to 340°</dd><dt>Range</dt><dd>300 nmi</dd><dt>Aircraft</dt><dd>6 SBD-3 of VS-6</dd><dt>Away</dt><dd>4 h 10 min</dd></dl><div class="row"><button>Order search</button><button>Order strike</button><button>Air patrol</button></div></div><div>${fan}</div></div></div></div>`)
+
+      screen('p4', bar() + forces + `<div class="mid"><div class="chart">
+        <div class="win" style="left:330px;top:40px;width:330px"><header>Air operations <span>Task Force 8 ×</span></header><div>${SECTIONS.Air[1]}</div></div>
+        <div class="win" style="left:700px;top:250px;width:300px"><header>Orders <span>Task Force 8 ×</span></header><div>${SECTIONS.Orders[1]}</div></div>
+        <div class="rail"><button class="on" title="Orders">Ord</button><button class="on" title="Air operations">Air</button><button title="Flight deck">Deck</button><button title="Ships">Ships</button><button title="Supply">Sup</button><button title="Conditions">Wx</button></div></div></div>`)
+    </script>
+  </body>
+</html>
