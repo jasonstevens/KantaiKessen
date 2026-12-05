@@ -881,7 +881,7 @@ dd {
   bottom: 12px;
   display: flex;
   flex-direction: column;
-  max-height: min(340px, calc(100% - 70px));
+  max-height: min(360px, calc(100% - 70px));
   background: rgba(15, 27, 38, 0.97);
   border: 1px solid var(--line);
   border-radius: 6px;
@@ -939,9 +939,11 @@ dd {
 }
 
 /* A carrier on the "Flight deck" sheet: her deck drawn at the left, the counts beside it. */
+/* Tall enough for a hangar of four types listed one to a line, so the sheet is one height whichever carrier is shown. */
 .sheet-body > .sheet-carrier {
-  flex: 1 1 560px;
-  max-width: 760px;
+  flex: 1 1 620px;
+  max-width: none;
+  min-height: 240px;
 }
 
 .sheet-carrier .flight-deck {
@@ -972,7 +974,7 @@ dd {
 .sheet-carrier .deck-table {
   grid-column: 2;
   grid-row: 2 / span 2;
-  width: auto;
+  width: 100%;
 }
 
 .sheet-carrier .flight-deck > .hint {
@@ -982,6 +984,7 @@ dd {
 }
 
 .sheet-carrier .deck-table td:last-child {
+  width: 100%;
   padding-left: 6px;
 }
 

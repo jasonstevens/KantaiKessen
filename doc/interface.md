@@ -120,7 +120,7 @@
   - Its ships, always on the card (the user's call): each with her type, fuel and a mark of her state, her name
     opening her own panel. A type with more than six ships folds into one line ("9 destroyers").
   - The sheets: "Orders" has "Mission", "Speed (knots)", the route and "Clear route", landing troops and a
-    submarine's patrol; "Air operations" a column for each carrier; "Flight deck" each carrier under her name, her deck drawn at the left with the counts beside it; "Ships"
+    submarine's patrol; "Air operations" a column for each carrier; "Flight deck" each carrier under her name, her deck drawn at the left with the counts beside it, the sheet one height whichever carrier it is; "Ships"
     the full list, with ticking ships to detach; "Supply" cargo, troops, small craft in company, "Top speed",
     "Fuel" and "Range"; "Conditions" position, local time, light, weather, visibility and wind.
   - The icons are solid silhouettes (`src/ui/symbols/FunctionIcon.tsx`), of the period (the user's call):
