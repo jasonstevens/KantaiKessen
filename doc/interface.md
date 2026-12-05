@@ -112,7 +112,8 @@
   Selecting a task force shows a card at the chart's top right (`src/ui/panels/TaskForcePanel.tsx`):
   - Its name; a line of facts (speed and course, the lowest ship's fuel, aircraft ready, where it is bound and
     when it arrives); "Enter port at" and "Join" where they apply; its battle orders while it is in action.
-  - A button for each function it has, an icon on each with its name on hover: "Orders", "Air operations",
+  - A button for each function, always the same six in the same places, one the force hasn't being greyed
+    out; an icon on each with its name on hover: "Orders", "Air operations",
     "Flight deck", "Ships", "Supply" and "Conditions". A function opens as a sheet across the foot of the chart,
     one at a time; the same button or "Close" shuts it. The open sheet is remembered from one task force to the
     next (the user's call), and is shut for a force that hasn't that function.

@@ -117,8 +117,8 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
           </div>
         )}
         <div className="card-functions" role="group" aria-label="Functions">
-          {TASK_FORCE_FUNCTIONS.filter(name => has[name]).map(name => (
-            <button key={name} type="button" title={FUNCTION_LABELS[name]} aria-label={FUNCTION_LABELS[name]} aria-pressed={sheet === name} onClick={() => props.onSheet(sheet === name ? undefined : name)}>
+          {TASK_FORCE_FUNCTIONS.map(name => (
+            <button key={name} type="button" disabled={!has[name]} title={FUNCTION_LABELS[name]} aria-label={FUNCTION_LABELS[name]} aria-pressed={sheet === name} onClick={() => props.onSheet(sheet === name ? undefined : name)}>
               <FunctionIcon name={name satisfies FunctionIconName} height={name === 'flightDeck' || name === 'ships' ? 15 : 34} />
             </button>
           ))}
