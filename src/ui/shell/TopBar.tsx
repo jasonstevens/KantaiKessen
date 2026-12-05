@@ -18,23 +18,42 @@ interface TopBarProps {
   onLoad: () => void
 }
 
+/** Each speed by what a second of the player's time covers. One per line, slowest first. */
+const SPEED_LABELS: Record<number, { short: string; long: string }> = {
+  1: { short: '1 s', long: 'Real time: 1 second' },
+  10: { short: '10 s', long: '10 seconds' },
+  60: { short: '1 min', long: '1 minute' },
+  600: { short: '10 min', long: '10 minutes' },
+  3600: { short: '1 hr', long: '1 hour' },
+  14400: { short: '4 hr', long: '4 hours' },
+}
+
+/**
+ * The top bar. The clock is run from a strip like an engine-order telegraph: "Stop" and the speeds, the one in force
+ * lit. Choosing a speed sets the clock going at it; the speed last in force stays marked while the clock is stopped.
+ */
 export function TopBar(props: TopBarProps) {
   return (
     <header className="top-bar">
       <Logo />
       <time className="clock">{formatTime(props.time)} GMT</time>
-      <button type="button" className="pause" onClick={() => props.onPaused(!props.paused)}>
-        {props.paused ? 'Resume' : 'Pause'}
-      </button>
-      <div className="compression" role="group" aria-label="Time compression">
+      <div className="telegraph" role="group" aria-label="Time compression">
+        <button type="button" className="telegraph-stop" aria-label="Stop" aria-pressed={props.paused} onClick={() => props.onPaused(true)}>
+          Stop<small>{props.paused ? 'paused' : 'the clock'}</small>
+        </button>
         {COMPRESSIONS.map(value => (
           <button
             key={value}
             type="button"
-            aria-pressed={value === props.compression}
-            onClick={() => props.onCompression(value)}
+            title={`${SPEED_LABELS[value]?.long ?? value} a second (${value.toLocaleString('en-GB')}×)`}
+            aria-pressed={!props.paused && value === props.compression}
+            aria-current={value === props.compression ? 'true' : undefined}
+            onClick={() => {
+              props.onCompression(value)
+              if (props.paused) props.onPaused(false)
+            }}
           >
-            {value.toLocaleString('en-GB')}×
+            {SPEED_LABELS[value]?.short ?? `${value.toLocaleString('en-GB')}×`}<small>a second</small>
           </button>
         ))}
       </div>

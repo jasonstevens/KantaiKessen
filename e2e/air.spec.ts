@@ -75,10 +75,9 @@ test('a search and a strike are flown from a carrier force, and her flight deck 
   if (shots) await panel.screenshot({ path: `${shots}/air-operations.png` })
 
   // The clock runs: the deck crews arm and spot them.
-  await page.getByRole('group', { name: 'Time compression' }).getByRole('button', { name: '60×' }).click()
-  await page.getByRole('button', { name: 'Resume', exact: true }).click()
+  await page.getByRole('group', { name: 'Time compression' }).getByRole('button', { name: '1 min a second', exact: true }).click()
   await page.waitForTimeout(20000)
-  await page.getByRole('button', { name: 'Pause' }).click()
+  await page.getByRole('button', { name: 'Stop', exact: true }).click()
   if (shots) await page.screenshot({ path: `${shots}/air-chart.png` })
 
   await panel.getByRole('button', { name: /Enterprise/ }).click()

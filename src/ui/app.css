@@ -134,13 +134,59 @@ input {
   font-variant-numeric: tabular-nums;
 }
 
-.pause {
-  min-width: 5.5em;
+/* The clock's control: a strip like an engine-order telegraph, set into the bar. */
+.telegraph {
+  display: flex;
+  padding: 3px;
+  background: var(--well);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow: inset 1px 1px 0 var(--edge-dark), inset -1px -1px 0 var(--edge-light);
 }
 
-.compression {
-  display: flex;
-  gap: 2px;
+.top-bar button {
+  white-space: nowrap;
+}
+
+.telegraph button {
+  padding: 2px 9px;
+  background: none;
+  border: 0;
+  border-radius: 3px;
+  box-shadow: none;
+  color: var(--ink-dim);
+  font-size: 12.5px;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.telegraph button small {
+  display: block;
+  font-size: 10px;
+  opacity: 0.75;
+}
+
+.telegraph button:hover {
+  color: var(--ink);
+}
+
+/* The speed last in force, while the clock is stopped. */
+.telegraph button[aria-current='true'] {
+  box-shadow: 0 0 0 1px var(--line);
+  color: var(--ink);
+}
+
+.telegraph button[aria-pressed='true'] {
+  background: var(--pressed);
+  background-image: linear-gradient(rgba(255, 255, 255, 0.12), rgba(0, 0, 0, 0.2)), var(--grain);
+  box-shadow: var(--raise), 0 0 0 1px var(--accent);
+  color: var(--pressed-ink);
+}
+
+.telegraph .telegraph-stop[aria-pressed='true'] {
+  background-color: #5a2f2a;
+  box-shadow: var(--raise), 0 0 0 1px #ff8a7a;
+  color: #ffc9c0;
 }
 
 .spacer {
