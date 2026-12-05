@@ -81,7 +81,16 @@
       .row { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
       .card { width: 250px; bottom: auto; }
       .card .row button { flex: 1 1 45%; text-align: left; }
-      .sheet { position: absolute; left: 10px; right: 270px; bottom: 10px; height: 300px; background: rgb(15 27 38 / 0.97); border: 1px solid var(--line); border-radius: 6px; padding: 12px; display: grid; grid-template-columns: 1.3fr 1fr 190px; gap: 18px; }
+      .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+      .tiles button { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 2px 5px; font-size: 11px; color: var(--dim); }
+      .tiles button.on, .icons button.on { color: var(--accent); }
+      .tiles svg, .icons svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+      .tiles button svg { color: var(--ink); } .tiles button.on svg { color: var(--accent); }
+      .icons { display: flex; gap: 5px; margin-top: 8px; }
+      .icons button { flex: 1; padding: 6px 0 3px; }
+      .card.second { top: 330px; }
+      .card h6 { margin: 0 0 6px; font-size: 11px; font-weight: 400; color: var(--dim); text-transform: uppercase; letter-spacing: 0.06em; }
+      .sheet { position: absolute; left: 10px; right: 280px; bottom: 10px; height: 260px; background: rgb(15 27 38 / 0.97); border: 1px solid var(--line); border-radius: 6px; padding: 12px; display: grid; grid-template-columns: 1.3fr 1fr 190px; gap: 18px; }
       .sheet h4 { margin: 0 0 6px; font-size: 15px; grid-column: 1 / -1; display: flex; justify-content: space-between; }
       .sheet h5 { margin: 0 0 4px; font-size: 12px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 400; }
       .fan { width: 180px; height: 180px; }
@@ -129,7 +138,7 @@
       <div class="screen" id="p2"></div>
 
       <h3>P3. A card and workspaces</h3>
-      <p>The right bar shrinks to a card: where she is, how she stands, and a button for each function. A function opens as a wide sheet across the foot of the chart, with room for real tables and diagrams, as each had a screen of its own in the old games. One sheet at a time.</p>
+      <p>The right bar shrinks to a card: where she is, how she stands, and a button for each function, with an icon (two forms shown: with its label, and alone). A function opens as a wide sheet across the foot of the chart, with room for real tables and diagrams, as each had a screen of its own in the old games. One sheet at a time.</p>
       <div class="screen" id="p3"></div>
 
       <h3>P4. A rail and windows</h3>
@@ -187,7 +196,18 @@
       screen('p2', bar() + forces + `<div class="mid"><div class="chart"><div class="panel"><h4>Task Force 8</h4><div class="facts">21°00′N 160°17′W</div>${names.map((n, i) => `<details ${i === 0 ? 'open' : ''}><summary><b>${n}</b><span>${SECTIONS[n][0]}</span></summary><div>${SECTIONS[n][1]}</div></details>`).join('')}</div></div></div>`)
 
       const fan = `<svg class="fan" viewBox="-100 -100 200 200"><circle r="96" fill="none" stroke="#2a4257"/><circle r="48" fill="none" stroke="#2a4257"/>${[250, 270, 290, 310, 330].map(a => { const r = (a - 90) * Math.PI / 180; return `<line x2="${96 * Math.cos(r)}" y2="${96 * Math.sin(r)}" stroke="#8fd0ff"/>` }).join('')}<path d="M0 0 L${96 * Math.cos(150 * Math.PI / 180)} ${96 * Math.sin(150 * Math.PI / 180)} A96 96 0 0 1 ${96 * Math.cos(250 * Math.PI / 180)} ${96 * Math.sin(250 * Math.PI / 180)} Z" fill="rgb(143 208 255 / 0.15)"/><circle r="3" fill="#dbe8f0"/><text y="-80" x="6" fill="#8da3b3" font-size="10">300 nmi</text></svg>`
-      screen('p3', bar() + forces + `<div class="mid"><div class="chart"><div class="panel card">${head}<div class="row"><button>Orders</button><button class="on">Air operations</button><button>Flight deck</button><button>Ships</button><button>Supply</button><button>Conditions</button></div></div>
+      const ICONS = {
+        Orders: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+        'Air operations': '<path d="M12 3v18M12 9l-9 4v1.5l9-2 9 2V13zM12 18l-3 2v1l3-.7 3 .7v-1z"/>',
+        'Flight deck': '<path d="M8 2.5h7l2 3v15l-1.5 1h-8L6 20.5v-15zM11.5 5v14" stroke-dasharray="none"/><rect x="14" y="9" width="2" height="4"/>',
+        Ships: '<path d="M12 2c3 3 4 6 4 10v8l-4 2-4-2v-8c0-4 1-7 4-10z"/><circle cx="12" cy="9" r="1.3"/><circle cx="12" cy="16" r="1.3"/>',
+        Supply: '<path d="M12 3c3.5 4.5 6 7.500 6 11a6 6 0 0 1-12 0c0-3.500 2.500-6.500 6-11z"/><path d="M9.500 14.500a2.500 2.500 0 0 0 2.500 2.500"/>',
+        Conditions: '<circle cx="8" cy="8" r="3"/><path d="M8 2v1.500M2 8h1.500M3.800 3.800l1 1M12.200 3.800l-1 1M9 19h9a3.500 3.500 0 0 0 .500-7 5 5 0 0 0-9.500 1.500A3 3 0 0 0 9 19z"/>',
+      }
+      const icon = name => `<svg viewBox="0 0 24 24">${ICONS[name]}</svg>`
+      const cardNames = Object.keys(ICONS)
+      screen('p3', bar() + forces + `<div class="mid"><div class="chart"><div class="panel card"><h6>P3a. Icon and label</h6>${head}<div class="tiles">${cardNames.map(n => `<button class="${n === 'Air operations' ? 'on' : ''}">${icon(n)}${n}</button>`).join('')}</div></div>
+        <div class="panel card second" style="bottom:auto"><h6>P3b. Icon alone, the name on hover</h6>${head}<div class="icons">${cardNames.map(n => `<button title="${n}" class="${n === 'Air operations' ? 'on' : ''}">${icon(n)}</button>`).join('')}</div></div>
         <div class="sheet"><h4>Air operations: Enterprise<button>Close</button></h4><div><h5>Squadrons</h5>${SECTIONS.Air[1].split('<div class="row">')[0]}<h5 style="margin-top:12px">Aloft</h5><p>Nothing in the air.</p></div>
         <div><h5>Order a search</h5><dl><dt>Sector</dt><dd>240° to 340°</dd><dt>Range</dt><dd>300 nmi</dd><dt>Aircraft</dt><dd>6 SBD-3 of VS-6</dd><dt>Away</dt><dd>4 h 10 min</dd></dl><div class="row"><button>Order search</button><button>Order strike</button><button>Air patrol</button></div></div><div>${fan}</div></div></div></div>`)
 
