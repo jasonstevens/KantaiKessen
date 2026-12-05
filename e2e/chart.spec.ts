@@ -264,8 +264,11 @@ test('the enemy is shown only as contacts, which the message log and intelligenc
   await expect(sighted.first().getByRole('button', { name: 'Dismiss and resume' })).toBeVisible()
   await expect(log.getByText(/^Contact \d+ sighted(?: by aircraft)?: [^.]+\.$/).first()).toBeVisible()
 
-  // "Don't stop for these" turns that kind to "Show only", which the settings then show and keep.
-  await sighted.getByRole('button', { name: "Don't stop for these" }).click()
+  // The alert shows what its kind does, lit among the four, and picking another changes it there and in the settings, which keep it.
+  const forThese = sighted.first().getByRole('group', { name: 'For these:' })
+  await expect(forThese.getByRole('button', { name: 'Pause' })).toHaveAttribute('aria-pressed', 'true')
+  await forThese.getByRole('button', { name: 'Show only' }).click()
+  await expect(forThese.getByRole('button', { name: 'Show only' })).toHaveAttribute('aria-pressed', 'true')
   await page.getByRole('button', { name: 'Alert settings' }).click()
   const settings = page.getByRole('dialog', { name: 'Alert settings' })
   await expect(settings.getByLabel('Enemy force sighted: your forces')).toHaveValue('show')

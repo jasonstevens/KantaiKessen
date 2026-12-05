@@ -1,6 +1,7 @@
 import { MESSAGE_KINDS } from '../../sim/detect/messages.ts'
 import { ALERT_ACTIONS, ALERT_FORCES, type AlertAction, type AlertForces, type AlertSettings, defaultAlertSettings } from '../../worker/alerts.ts'
 import { GROUP_LABELS, GROUP_OF, KIND_LABELS, MESSAGE_GROUPS } from '../intel/describe.ts'
+import { ACTION_LABELS, ACTION_ORDER } from './alertActions.ts'
 
 interface AlertSettingsDialogProps {
   settings: AlertSettings
@@ -8,21 +9,11 @@ interface AlertSettingsDialogProps {
   onClose: () => void
 }
 
-/** One per line, in name order. */
-const ACTION_LABELS: Record<AlertAction, string> = {
-  log: 'Log only',
-  pause: 'Pause',
-  show: 'Show only',
-  slow: 'Slow to 1×',
-}
-
 const FORCES_LABELS: Record<AlertForces, string> = {
   own: 'Your forces',
   staff: 'Staff forces',
 }
 
-/** The order the choices are offered in: the most interrupting first. */
-const ACTION_ORDER: readonly AlertAction[] = ['pause', 'slow', 'show', 'log']
 
 /** What each kind of event does when it happens. Kept in the browser, for every war. */
 export function AlertSettingsDialog({ settings, onChange, onClose }: AlertSettingsDialogProps) {

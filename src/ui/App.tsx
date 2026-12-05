@@ -336,9 +336,10 @@ export function App() {
               sim.dismissAlerts([messageId])
               setPaused(false)
             }}
-            onShowOnly={message => {
+            settings={sim.alertSettings}
+            onSet={(message, action) => {
               const forces = message.staff ? 'staff' : 'own'
-              sim.setAlertSettings({ ...sim.alertSettings, [forces]: { ...sim.alertSettings[forces], [message.kind]: 'show' } })
+              sim.setAlertSettings({ ...sim.alertSettings, [forces]: { ...sim.alertSettings[forces], [message.kind]: action } })
             }}
           />
           {refusal && (

@@ -23,7 +23,8 @@
   - "Show only": shows the alert; the clock runs on.
   - "Log only": no alert; the event is just a line in the message log.
   Each kind is set twice: once for forces the player commands and once for forces left to the staff. An alert
-  itself carries "Don't stop for these", which changes that kind's setting on the spot. "Enemy force sighted", where it
+  itself carries the four choices under "For these:", the one in force lit, and picking another changes that
+  kind's setting on the spot (the user's call, 6 December 2026: "use S3", of four ways studied). "Enemy force sighted", where it
   has paused the clock, also carries "Dismiss and resume" (the user's call, 5 December 2026), which dismisses it
   and sets the clock running again. The settings are kept in
   the browser and apply to every war, not stored in a save. The kinds:
@@ -266,15 +267,17 @@ From 1,500 pixels to a degree every ship of the side's is drawn from above, to s
 
 - The worker advances the war a tick at a time and stops on the tick an event happens whose kind is set to "Pause"
   or "Slow to 1×" (`src/worker/simWorker.ts`, `src/worker/alerts.ts`).
-- An alert is a card over the chart: what happened, "Go to", "Don't stop for these" (on one that stopped the clock;
-  it sets the kind to "Show only") and "Dismiss"; four show at once, with "Dismiss all".
+- An alert is a card over the chart: what happened, "For these:" with "Pause", "Slow to 1×", "Show only" and "Log only" (the kind's
+  setting lit, changed by picking another; `src/ui/shell/Alerts.tsx`), "Go to" and "Dismiss"; four show at once,
+  with "Dismiss all". The card's yellow edge follows the setting, and the sentence saying the clock was paused or
+  slowed stays, since it was.
 - "Alert settings" in the top bar lists every kind by group with two settings, "Your forces" and "Staff
   forces", and "Reset". Kept in the browser (`kantai-kessen.alerts`), not in a save.
 - As first installed: "Enemy force sighted", "Battle begins" and "Captain's decision needed" pause; "Ship hit",
   "Ship crippled", "Ship sunk" and "Enemy ship sunk" slow to 1×; the rest show only.
 - An event about a task force the staff is running takes the "Staff forces" setting, and so does an order from
   the staff. As first installed those never stop the clock: "Ship sunk", "Enemy ship sunk", "Submarine lost"
-  and "Base lost" show only, and the rest are log only. "Don't stop for these" changes the setting the alert
+  and "Base lost" show only, and the rest are log only. "For these:" changes the setting the alert
   came under. Events about a base or an air raid have no task force and take "Your forces".
 - Settings kept before the second column was added are not read: they go back to as installed.
 
