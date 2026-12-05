@@ -3,6 +3,16 @@
   "class": "canberra",
   "navy": "australia",
   "commissioned": "1928-07-09",
+  "sensors": [
+    {
+      "sensor": "rn-type-273",
+      "from": "1942-03-01"
+    },
+    {
+      "sensor": "rn-type-284",
+      "from": "1942-03-01"
+    }
+  ],
   "fate": {
     "kind": "sunk",
     "date": "1942-08-09",
@@ -12,5 +22,6 @@
     "uboat.net, Allied Warships: HMAS Canberra.",
     "G. Hermon Gill, Royal Australian Navy 1939-1942 (Australia in the War of 1939-1945, 1957).",
     "Wikipedia, \"HMAS Canberra\", and the Royal Australian Navy ship history it follows."
-  ]
+  ],
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

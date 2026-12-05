@@ -16,6 +16,10 @@
     {
       "sensor": "usn-sg",
       "from": "1945-03-02"
+    },
+    {
+      "sensor": "usn-fd",
+      "from": "1945-03-02"
     }
   ],
   "fate": {
@@ -26,5 +30,5 @@
     "Wikipedia, \"USS Dennis J. Buckley (DD-808)\", and the works it cites: commissioning and fate from the article's summary box.",
     "Her radar is her class's as completed, from the day she commissioned (or the day the set first went to sea, if later): by rule, not from her own record."
   ],
-  "notes": "The day she joined the theatre is an estimate: four months after she commissioned, her article giving no day. UNSURE."
+  "notes": "The day she joined the theatre is an estimate: four months after she commissioned, her article giving no day. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

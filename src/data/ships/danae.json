@@ -3,6 +3,16 @@
   "class": "danae",
   "navy": "britain",
   "commissioned": "1918-06-18",
+  "sensors": [
+    {
+      "sensor": "rn-type-273",
+      "from": "1942-03-01"
+    },
+    {
+      "sensor": "rn-type-284",
+      "from": "1942-03-01"
+    }
+  ],
   "fate": {
     "kind": "survived",
     "how": "Lent to the Polish Navy as Conrad, 1944-46; sold for scrap in 1948"
@@ -10,5 +20,6 @@
   "sources": [
     "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Danae\".",
     "uboat.net, Allied Warships: HMS Danae."
-  ]
+  ],
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

@@ -3,6 +3,16 @@
   "class": "tuscaloosa",
   "navy": "unitedStates",
   "commissioned": "1937-02-24",
+  "sensors": [
+    {
+      "sensor": "usn-sc",
+      "from": "1942-06-01"
+    },
+    {
+      "sensor": "usn-fc",
+      "from": "1942-06-01"
+    }
+  ],
   "fate": {
     "kind": "sunk",
     "date": "1942-08-09",
@@ -11,5 +21,6 @@
   "sources": [
     "Wikipedia, \"USS Vincennes (CA-44)\": commissioning and fate.",
     "Dictionary of American Naval Fighting Ships, \"Vincennes\" (CA-44), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs."
-  ]
+  ],
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

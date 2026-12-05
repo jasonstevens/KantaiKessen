@@ -1,0 +1,23 @@
+{
+  "name": "TM-4-class motor torpedo boat",
+  "navy": "netherlands",
+  "kind": "motorTorpedoBoat",
+  "tons": 18,
+  "speedKnots": 36,
+  "enduranceNmi": 350,
+  "guns": [
+    {
+      "gun": "rnln-12-7mm-62-vickers",
+      "barrels": 2
+    }
+  ],
+  "torpedoes": {
+    "torpedo": "rn-18in-mark-xii",
+    "tubes": 2
+  },
+  "crew": 6,
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ],
+  "notes": "UNSURE. Built at Surabaya from 1940. She carried two 45 cm torpedoes of her own navy, which the data has not: the British 18-inch stands for them."
+}

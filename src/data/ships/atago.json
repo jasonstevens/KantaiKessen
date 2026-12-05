@@ -3,6 +3,16 @@
   "class": "takao",
   "navy": "japan",
   "commissioned": "1932-03-30",
+  "sensors": [
+    {
+      "sensor": "ijn-type-21",
+      "from": "1943-04-01"
+    },
+    {
+      "sensor": "ijn-type-22",
+      "from": "1943-10-01"
+    }
+  ],
   "fate": {
     "kind": "sunk",
     "date": "1944-10-23",
@@ -11,5 +21,6 @@
   "sources": [
     "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Atago: Tabular Record of Movement\" (atago_t.htm).",
     "Wikipedia, \"Japanese cruiser Atago\", and the works it cites."
-  ]
+  ],
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

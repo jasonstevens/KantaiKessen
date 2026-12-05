@@ -3,11 +3,18 @@
   "class": "e-class",
   "navy": "britain",
   "commissioned": "1934-11-02",
+  "sensors": [
+    {
+      "sensor": "rn-type-273",
+      "from": "1943-01-01"
+    }
+  ],
   "fate": {
     "kind": "survived",
     "how": "Transferred to Canada in June 1943"
   },
   "sources": [
     "Wikipedia, \"HMS Express (H61)\", and the works it cites: commissioning and fate, read from the article's summary box."
-  ]
+  ],
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

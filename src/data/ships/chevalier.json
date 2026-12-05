@@ -16,6 +16,10 @@
     {
       "sensor": "usn-sg",
       "from": "1942-07-20"
+    },
+    {
+      "sensor": "usn-fd",
+      "from": "1942-07-20"
     }
   ],
   "fate": {
@@ -26,5 +30,6 @@
   "sources": [
     "Wikipedia, \"USS Chevalier (DD-451)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Her radar is her class's as completed, from the day she commissioned (or the day the set first went to sea, if later): by rule, not from her own record."
-  ]
+  ],
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

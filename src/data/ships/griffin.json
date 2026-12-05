@@ -3,11 +3,18 @@
   "class": "g-class",
   "navy": "britain",
   "commissioned": "1936-06-06",
+  "sensors": [
+    {
+      "sensor": "rn-type-273",
+      "from": "1943-01-01"
+    }
+  ],
   "fate": {
     "kind": "survived",
     "how": "Transferred to Canada"
   },
   "sources": [
     "Wikipedia, \"HMS Griffin (H31)\", and the works it cites: commissioning and fate, read from the article's summary box."
-  ]
+  ],
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

@@ -43,6 +43,8 @@ const FEWEST_MEN = 800
 const STAGING_REACH_NMI = 3000
 const KEEP_SHARE = 0.25
 const KEEP_MEN = 800
+/** A base the enemy has landed on keeps all its men for this long after: no landing is mounted from a garrison he is trying to throw out. */
+const HOLD_LANDED_ON_SECONDS = 120 * SECONDS_PER_DAY
 /** Where no one base has the men, those within this of the target each send what they can spare, if together it is enough. */
 const TOGETHER_REACH_NMI = 1500
 /** The landing takes this many days of supplies for its men. */
@@ -251,6 +253,7 @@ export function sail(state: SimState, world: World, taskForce: TaskForce, to: Po
 function expedition(state: SimState, world: World, base: BaseState, need: number, part = false): { units: Troops[]; strength: number; stay: Troops[]; loading: Loading } | undefined {
   const record = world.data.bases[base.id]
   const all = menOf(base.garrison)
+  if (base.ashore || (base.landedOn !== undefined && state.time - base.landedOn < HOLD_LANDED_ON_SECONDS)) return undefined
   const keep = record?.port === 'anchorage' ? 0 : Math.min(KEEP_MEN, all * KEEP_SHARE)
   // The fewest formations that are enough: the smallest that covers what is still wanted, else the largest and on.
   const units: Troops[] = []

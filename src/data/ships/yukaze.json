@@ -3,11 +3,18 @@
   "class": "minekaze",
   "navy": "japan",
   "commissioned": "1921-08-24",
+  "sensors": [
+    {
+      "sensor": "ijn-type-22",
+      "from": "1944-04-01"
+    }
+  ],
   "fate": {
     "kind": "survived",
     "how": "Royal Navy 1947-later scrapped"
   },
   "sources": [
     "Wikipedia, \"Japanese destroyer Yūkaze\", and the works it cites: commissioning and fate, read from the article's summary box."
-  ]
+  ],
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

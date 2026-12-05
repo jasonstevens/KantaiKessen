@@ -3,6 +3,16 @@
   "class": "perth",
   "navy": "australia",
   "commissioned": "1938-09-28",
+  "sensors": [
+    {
+      "sensor": "rn-type-273",
+      "from": "1942-03-01"
+    },
+    {
+      "sensor": "rn-type-284",
+      "from": "1942-03-01"
+    }
+  ],
   "fate": {
     "kind": "survived",
     "how": "Sold for scrap in 1962"
@@ -11,5 +21,6 @@
     "uboat.net, Allied Warships: HMAS Hobart.",
     "G. Hermon Gill, Royal Australian Navy 1939-1942 (Australia in the War of 1939-1945, 1957).",
     "Wikipedia, \"HMAS Hobart\", and the Royal Australian Navy ship history it follows."
-  ]
+  ],
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

@@ -561,10 +561,84 @@
           "experience": "trained"
         }
       ]
+    },
+    {
+      "base": "johnston-island",
+      "squadrons": [
+        {
+          "name": "Johnston Island patrol detachment",
+          "aircraft": "pby-5",
+          "count": 6,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "rangoon",
+      "squadrons": [
+        {
+          "name": "5th Air Division fighters",
+          "aircraft": "ki-43-i",
+          "count": 30,
+          "experience": "veteran"
+        },
+        {
+          "name": "5th Air Division fighters (Type 97)",
+          "aircraft": "ki-27b",
+          "count": 30,
+          "experience": "trained"
+        },
+        {
+          "name": "5th Air Division heavy bombers",
+          "aircraft": "ki-21-ii",
+          "count": 36,
+          "experience": "trained"
+        },
+        {
+          "name": "5th Air Division light bombers",
+          "aircraft": "ki-48-i",
+          "count": 24,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "singapore",
+      "squadrons": [
+        {
+          "name": "3rd Air Division fighters",
+          "aircraft": "ki-43-i",
+          "count": 24,
+          "experience": "veteran"
+        },
+        {
+          "name": "3rd Air Division heavy bombers",
+          "aircraft": "ki-21-ii",
+          "count": 24,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "palembang",
+      "squadrons": [
+        {
+          "name": "3rd Air Division fighters, Palembang",
+          "aircraft": "ki-27b",
+          "count": 24,
+          "experience": "trained"
+        },
+        {
+          "name": "3rd Air Division light bombers",
+          "aircraft": "ki-48-i",
+          "count": 18,
+          "experience": "trained"
+        }
+      ]
     }
   ],
   "sources": [
     "Air groups and their strengths as remembered from the orders of battle in S. E. Morison, History of United States Naval Operations in World War II, vols. 3 and 4; J. B. Lundstrom, The First Team (1984); C. Shores, B. Cull and Y. Izawa, Bloody Shambles (1992-93); and J. Parshall and A. Tully, Shattered Sword (2005). Not held against the books in this session."
   ],
-  "notes": "The carriers' groups as they stood after Midway and the Aleutians raids; Midway's own after the battle. Saratoga carried replacement aircraft for the other carriers. UNSURE: every strength is from memory, and experience is judged. A group is at the base in the data nearest where it was: Formosa's at Takao, southern Indochina's at Saigon, Malaya's at Singapore, Luzon's (and the B-17s at Del Monte) at Manila, the Marshalls' at Kwajalein. Army air forces of Japan are not in; nor are types the data has no file for (P-36, Wirraway, CW-21, A-20, B-18). Each cruiser and battleship flies the floatplanes her class carried, which aren't listed here."
+  "notes": "The carriers' groups as they stood after Midway and the Aleutians raids; Midway's own after the battle. Saratoga carried replacement aircraft for the other carriers. UNSURE: every strength is from memory, and experience is judged. A group is at the base in the data nearest where it was: Formosa's at Takao, southern Indochina's at Saigon, Malaya's at Singapore, Luzon's (and the B-17s at Del Monte) at Manila, the Marshalls' at Kwajalein. Army air forces of Japan are not in; nor are types the data has no file for (P-36, Wirraway, CW-21, A-20, B-18). Each cruiser and battleship flies the floatplanes her class carried, which aren't listed here. Added 5 December 2026, from memory and UNSURE: a patrol detachment at Johnston Island, and the Japanese army's 5th Air Division in Burma and 3rd in Malaya and Sumatra, as groups of regiments in round numbers."
 }

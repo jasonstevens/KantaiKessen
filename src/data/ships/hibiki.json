@@ -3,11 +3,18 @@
   "class": "akatsuki",
   "navy": "japan",
   "commissioned": "1933-03-31",
+  "sensors": [
+    {
+      "sensor": "ijn-type-22",
+      "from": "1944-04-01"
+    }
+  ],
   "fate": {
     "kind": "survived",
     "how": "Handed over to USSR"
   },
   "sources": [
     "Wikipedia, \"Japanese destroyer Hibiki (1932)\", and the works it cites: commissioning and fate, read from the article's summary box."
-  ]
+  ],
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

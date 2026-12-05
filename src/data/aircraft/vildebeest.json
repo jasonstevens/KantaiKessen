@@ -7,7 +7,7 @@
   "crew": 3,
   "cruiseKnots": 100,
   "maxKnots": 124,
-  "rangeNmi": 550,
+  "rangeNmi": 1086,
   "radiusNmi": 250,
   "bombs": {
     "kg": 227,
@@ -25,7 +25,8 @@
   "selfSealingTanks": false,
   "airCombat": 0,
   "sources": [
-    "Figures as remembered from O. Thetford, British Naval Aircraft since 1912 and Aircraft of the Royal Air Force since 1918; not held against the book in this session."
+    "Figures as remembered from O. Thetford, British Naval Aircraft since 1912 and Aircraft of the Royal Air Force since 1918; not held against the book in this session.",
+    "Wikipedia, \"Vickers Vildebeest\", specifications (Vildebeest III), and the works it cites: maximum speed, cruising speed and range held against it on 5 December 2026."
   ],
-  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't."
+  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't. Checked: the maximum speed, cruising speed and range agree with the published table, which corrected the range 550 to 1086. The radius, loads and ratings remain from memory."
 }

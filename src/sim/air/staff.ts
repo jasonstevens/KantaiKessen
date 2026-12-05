@@ -48,7 +48,7 @@ const SHIP_WORTH: Record<ShipType, number> = {
   repairShip: 1.5,
   seaplaneCarrier: 3,
   seaplaneTender: 2,
-  submarine: 0.6,
+  submarine: 0,
   tender: 1.5,
   transport: 2,
 }
@@ -268,6 +268,8 @@ function runHome(state: SimState, world: World, home: Home, info: HomeInfo, squa
       const nmi = distanceNmi(info.position, contact.position)
       if (nmi > 900) continue
       const at = runOn(contact, state.time, (nmi / 150) * 3600 + 2400)
+      // Nothing is flown at a force worth nothing to a strike: submarines, which dive before it arrives.
+      if (worth(contact) <= 0) continue
       const score = worth(contact) / (100 + nmi)
       if (!best || score > best.score) best = { contact, at, nmi: distanceNmi(info.position, at), score }
     }
@@ -374,7 +376,11 @@ export function airStaff(state: SimState, world: World): void {
 
 /** A search aircraft that has found a force holds it in sight. */
 export function shadow(state: SimState, flight: Flight, taskForceId: number, seconds: number): void {
-  if (flight.mission === 'search' && flight.phase === 'outbound' && !flight.shadowing) flight.shadowing = { taskForceId, until: state.time + seconds }
+  // On her way out or her way home: a scout that comes on a force on the homeward leg stays with it while her fuel lasts.
+  if (flight.mission !== 'search' || flight.shadowing || flight.shadowDone || (flight.phase !== 'outbound' && flight.phase !== 'returning')) return
+  flight.shadowing = { taskForceId, until: state.time + seconds }
+  flight.phase = 'outbound'
+  flight.waypoints = []
 }
 
 export { airOrderOf, partsOf, homeFields, chance }

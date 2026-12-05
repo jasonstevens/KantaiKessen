@@ -37,6 +37,56 @@ const G: Experience = 'green'
 
 /** One per line, in name order. */
 export const AIR_BENCHES: Record<string, AirBench> = {
+  coralSea: {
+    name: 'Coral Sea, 7 and 8 May 1942',
+    recorded: 'Shoho sunk on the 7th and Shokaku bombed out of action on the 8th; Lexington lost and Yorktown bombed, with Neosho and Sims sunk; Japan lost about 90 aircraft and the United States about 70',
+    // Dawn on the 7th in the Coral Sea (GMT+11).
+    time: timeFromGmt(1942, 5, 6, 19, 30),
+    hours: 38,
+    forces: [
+      { side: 'japan', name: 'Carrier Striking Force', position: { lat: -13.3, lon: 158 }, heading: 180, speedKnots: 20, ships: ['shokaku', 'zuikaku', 'myoko', 'haguro', 'ariake', 'yugure', 'shiratsuyu', 'shigure', 'ushio', 'akebono'] },
+      { side: 'japan', name: 'Main Force', position: { lat: -10.5, lon: 152.7 }, heading: 150, speedKnots: 16, ships: ['shoho', 'aoba', 'kako', 'kinugasa', 'furutaka', 'sazanami'] },
+      { side: 'allies', name: 'Task Force 17', position: { lat: -13.3, lon: 154.6 }, heading: 0, speedKnots: 16, ships: ['yorktown', 'lexington', 'minneapolis', 'new-orleans', 'astoria', 'chester', 'portland', 'phelps', 'dewey', 'aylwin', 'monaghan', 'morris', 'anderson', 'hammann', 'russell'] },
+      { side: 'allies', name: 'Support Group', position: { lat: -12.6, lon: 153.3 }, heading: 315, speedKnots: 20, ships: ['australia', 'chicago', 'hobart', 'perkins', 'walke', 'farragut'] },
+      { side: 'allies', name: 'Fuelling Group', position: { lat: -16, lon: 158 }, heading: 180, speedKnots: 12, ships: ['neosho', 'sims'] },
+    ],
+    bases: [{ id: 'port-moresby', side: 'allies' }, { id: 'rabaul', side: 'japan' }, { id: 'tulagi', side: 'japan' }],
+    groups: [
+      { home: { shipId: 'shokaku' }, side: 'japan', squadrons: [['Shokaku fighter unit', 'a6m2', 18, V], ['Shokaku bomber unit', 'd3a1', 21, V], ['Shokaku attack unit', 'b5n2', 19, V]] },
+      { home: { shipId: 'zuikaku' }, side: 'japan', squadrons: [['Zuikaku fighter unit', 'a6m2', 20, V], ['Zuikaku bomber unit', 'd3a1', 22, V], ['Zuikaku attack unit', 'b5n2', 21, V]] },
+      { home: { shipId: 'shoho' }, side: 'japan', squadrons: [['Shoho fighter unit', 'a6m2', 8, T], ['Shoho fighter unit (A5M)', 'a5m4', 4, T], ['Shoho attack unit', 'b5n2', 6, T]] },
+      { home: { shipId: 'yorktown' }, side: 'allies', squadrons: [['VF-42', 'f4f-3', 17, T], ['VB-5', 'sbd-3', 18, T], ['VS-5', 'sbd-3', 17, T], ['VT-5', 'tbd-1', 13, T]] },
+      { home: { shipId: 'lexington' }, side: 'allies', squadrons: [['VF-2', 'f4f-3', 21, T], ['VB-2', 'sbd-3', 18, T], ['VS-2', 'sbd-3', 17, T], ['VT-2', 'tbd-1', 12, T]] },
+      { home: { baseId: 'rabaul' }, side: 'japan', squadrons: [['Tainan Air Group', 'a6m2', 18, V], ['4th Air Group', 'g4m1', 18, T], ['Genzan Air Group', 'g3m2', 18, T]] },
+      { home: { baseId: 'tulagi' }, side: 'japan', squadrons: [['Yokohama Air Group', 'h6k4', 6, T]] },
+      { home: { baseId: 'port-moresby' }, side: 'allies', squadrons: [['8th Pursuit Group', 'p-39d', 20, G], ['19th Bombardment Group', 'b-17e', 8, T]] },
+    ],
+    opening: [],
+  },
+  easternSolomons: {
+    name: 'Eastern Solomons, 24 August 1942',
+    recorded: 'Ryujo sunk; Enterprise hit by three bombs and sent home; Japan lost about 75 aircraft and the United States about 20',
+    // Dawn east of the Solomons (GMT+11).
+    time: timeFromGmt(1942, 8, 23, 19, 0),
+    hours: 20,
+    forces: [
+      { side: 'japan', name: 'Carrier Striking Force', position: { lat: -5.3, lon: 162.6 }, heading: 150, speedKnots: 20, ships: ['shokaku', 'zuikaku', 'hiei', 'kirishima', 'kumano', 'suzuya', 'chikuma', 'nagara', 'akigumo', 'yugumo', 'makigumo', 'kazagumo', 'hatsukaze', 'akizuki'] },
+      { side: 'japan', name: 'Detached Force', position: { lat: -6.2, lon: 161.4 }, heading: 180, speedKnots: 22, ships: ['ryujo', 'tone', 'amatsukaze', 'tokitsukaze'] },
+      { side: 'allies', name: 'Task Force 11', position: { lat: -9.5, lon: 162.9 }, heading: 0, speedKnots: 15, ships: ['saratoga', 'minneapolis', 'new-orleans', 'australia', 'hobart', 'phelps', 'farragut', 'worden', 'macdonough', 'dale'] },
+      { side: 'allies', name: 'Task Force 16', position: { lat: -9.55, lon: 163.05 }, heading: 0, speedKnots: 15, ships: ['enterprise', 'north-carolina', 'portland', 'atlanta', 'balch', 'maury', 'benham', 'ellet', 'grayson', 'monssen'] },
+    ],
+    bases: [{ id: 'guadalcanal', side: 'allies' }, { id: 'rabaul', side: 'japan' }],
+    groups: [
+      { home: { shipId: 'shokaku' }, side: 'japan', squadrons: [['Shokaku fighter unit', 'a6m2', 27, V], ['Shokaku bomber unit', 'd3a1', 27, V], ['Shokaku attack unit', 'b5n2', 18, V]] },
+      { home: { shipId: 'zuikaku' }, side: 'japan', squadrons: [['Zuikaku fighter unit', 'a6m2', 27, V], ['Zuikaku bomber unit', 'd3a1', 27, V], ['Zuikaku attack unit', 'b5n2', 18, V]] },
+      { home: { shipId: 'ryujo' }, side: 'japan', squadrons: [['Ryujo fighter unit', 'a6m2', 24, T], ['Ryujo attack unit', 'b5n2', 9, T]] },
+      { home: { shipId: 'saratoga' }, side: 'allies', squadrons: [['VF-5', 'f4f-4', 28, T], ['VB-3', 'sbd-3', 17, V], ['VS-3', 'sbd-3', 15, T], ['VT-8', 'tbf-1', 13, T]] },
+      { home: { shipId: 'enterprise' }, side: 'allies', squadrons: [['VF-6', 'f4f-4', 29, V], ['VB-6', 'sbd-3', 17, V], ['VS-5', 'sbd-3', 18, V], ['VT-3', 'tbf-1', 15, T]] },
+      { home: { baseId: 'guadalcanal' }, side: 'allies', squadrons: [['VMF-223', 'f4f-4', 19, T], ['VMSB-232', 'sbd-3', 12, T]] },
+      { home: { baseId: 'rabaul' }, side: 'japan', squadrons: [['Tainan Air Group', 'a6m2', 24, V], ['4th Air Group', 'g4m1', 24, T]] },
+    ],
+    opening: [],
+  },
   midway: {
     name: 'Midway, 4 June 1942',
     recorded: 'Akagi, Kaga, Soryu and Hiryu sunk for Yorktown crippled (and sunk by a submarine three days on); Japan lost every aircraft it had there, the United States about 150',
@@ -64,6 +114,31 @@ export const AIR_BENCHES: Record<string, AirBench> = {
       { home: { shipId: 'soryu' }, side: 'japan', squadrons: [['Soryu attack unit', 18], ['Soryu fighter unit', 9]], target: { baseId: 'midway', what: 'airfield', position: MIDWAY } },
       { home: { shipId: 'hiryu' }, side: 'japan', squadrons: [['Hiryu attack unit', 18], ['Hiryu fighter unit', 9]], target: { baseId: 'midway', what: 'airfield', position: MIDWAY } },
     ],
+  },
+  santaCruz: {
+    name: 'Santa Cruz, 26 October 1942',
+    recorded: 'Hornet lost and Enterprise bombed; Shokaku and Zuiho bombed out of action; Japan lost about 100 aircraft and the United States about 80',
+    // Dawn north of the Santa Cruz Islands (GMT+11).
+    time: timeFromGmt(1942, 10, 25, 18, 0),
+    hours: 20,
+    forces: [
+      { side: 'japan', name: 'Carrier Group', position: { lat: -7.1, lon: 163.5 }, heading: 150, speedKnots: 20, ships: ['shokaku', 'zuikaku', 'zuiho', 'kumano', 'amatsukaze', 'hatsukaze', 'tokitsukaze', 'yukikaze', 'arashi', 'maikaze', 'teruzuki', 'hamakaze'] },
+      { side: 'japan', name: 'Vanguard Group', position: { lat: -7.8, lon: 164.1 }, heading: 150, speedKnots: 20, ships: ['hiei', 'kirishima', 'tone', 'chikuma', 'suzuya', 'nagara', 'isokaze', 'tanikaze', 'urakaze', 'akigumo', 'makigumo', 'kazagumo', 'yugumo'] },
+      { side: 'japan', name: 'Advance Force', position: { lat: -7.3, lon: 162.2 }, heading: 150, speedKnots: 20, ships: ['junyo', 'kongo', 'haruna', 'atago', 'takao', 'myoko', 'maya', 'kuroshio', 'oyashio', 'hayashio'] },
+      { side: 'allies', name: 'Task Force 16', position: { lat: -8.75, lon: 166.6 }, heading: 330, speedKnots: 20, ships: ['enterprise', 'south-dakota', 'portland', 'san-juan', 'porter', 'mahan', 'cushing', 'preston', 'smith', 'maury', 'conyngham', 'shaw'] },
+      { side: 'allies', name: 'Task Force 17', position: { lat: -8.85, lon: 166.75 }, heading: 330, speedKnots: 20, ships: ['hornet', 'northampton', 'pensacola', 'san-diego', 'juneau', 'morris', 'anderson', 'hughes', 'mustin', 'russell', 'barton-benson'] },
+    ],
+    bases: [{ id: 'espiritu-santo', side: 'allies' }],
+    groups: [
+      { home: { shipId: 'shokaku' }, side: 'japan', squadrons: [['Shokaku fighter unit', 'a6m2', 20, V], ['Shokaku bomber unit', 'd3a1', 21, V], ['Shokaku attack unit', 'b5n2', 24, V]] },
+      { home: { shipId: 'zuikaku' }, side: 'japan', squadrons: [['Zuikaku fighter unit', 'a6m2', 20, V], ['Zuikaku bomber unit', 'd3a1', 23, V], ['Zuikaku attack unit', 'b5n2', 20, V]] },
+      { home: { shipId: 'zuiho' }, side: 'japan', squadrons: [['Zuiho fighter unit', 'a6m2', 20, T], ['Zuiho attack unit', 'b5n2', 6, T]] },
+      { home: { shipId: 'junyo' }, side: 'japan', squadrons: [['Junyo fighter unit', 'a6m2', 20, T], ['Junyo bomber unit', 'd3a1', 18, T], ['Junyo attack unit', 'b5n2', 7, T]] },
+      { home: { shipId: 'enterprise' }, side: 'allies', squadrons: [['VF-10', 'f4f-4', 34, T], ['VB-10', 'sbd-3', 18, T], ['VS-10', 'sbd-3', 18, T], ['VT-10', 'tbf-1', 12, T]] },
+      { home: { shipId: 'hornet' }, side: 'allies', squadrons: [['VF-72', 'f4f-4', 36, T], ['VB-8', 'sbd-3', 18, T], ['VS-8', 'sbd-3', 18, T], ['VT-6', 'tbf-1', 15, T]] },
+      { home: { baseId: 'espiritu-santo' }, side: 'allies', squadrons: [['VP-11', 'pby-5', 12, T], ['11th Bombardment Group', 'b-17e', 12, T]] },
+    ],
+    opening: [],
   },
 }
 

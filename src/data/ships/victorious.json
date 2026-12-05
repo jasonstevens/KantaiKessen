@@ -8,11 +8,18 @@
     "base": "trincomalee",
     "fix": "recorded"
   },
+  "sensors": [
+    {
+      "sensor": "rn-type-273",
+      "from": "1942-03-01"
+    }
+  ],
   "fate": {
     "kind": "survived",
     "how": "Scrapped"
   },
   "sources": [
     "Wikipedia, \"HMS Victorious (R38)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+  ],
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

@@ -7,6 +7,14 @@
     {
       "sensor": "usn-cxam",
       "from": "1940-08-31"
+    },
+    {
+      "sensor": "usn-fc",
+      "from": "1942-06-01"
+    },
+    {
+      "sensor": "usn-sg",
+      "from": "1943-01-01"
     }
   ],
   "fate": {
@@ -18,5 +26,6 @@
     "Wikipedia, \"USS Pensacola (CA-24)\": commissioning and fate.",
     "Dictionary of American Naval Fighting Ships, \"Pensacola\" (CA-24), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs.",
     "Wikipedia, \"CXAM radar\": the ships the first six CXAM and fourteen CXAM-1 sets went to."
-  ]
+  ],
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

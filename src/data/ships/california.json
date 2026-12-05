@@ -8,6 +8,14 @@
       "sensor": "usn-cxam",
       "from": "1940-08-31",
       "until": "1941-12-08"
+    },
+    {
+      "sensor": "usn-fc",
+      "from": "1942-06-01"
+    },
+    {
+      "sensor": "usn-sg",
+      "from": "1943-01-01"
     }
   ],
   "fate": {
@@ -19,5 +27,5 @@
     "Wikipedia, \"USS California (BB-44)\", and the Dictionary of American Naval Fighting Ships entry it follows.",
     "Wikipedia, \"CXAM radar\": the ships the first six CXAM and fourteen CXAM-1 sets went to."
   ],
-  "notes": "Her CXAM was taken out after she sank at Pearl Harbor, and went to Hornet in the summer of 1942."
+  "notes": "Her CXAM was taken out after she sank at Pearl Harbor, and went to Hornet in the summer of 1942. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

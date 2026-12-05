@@ -8,11 +8,22 @@
     "base": "pearl-harbor",
     "fix": "recorded"
   },
+  "sensors": [
+    {
+      "sensor": "usn-sc",
+      "from": "1944-03-28"
+    },
+    {
+      "sensor": "usn-sg",
+      "from": "1944-03-28"
+    }
+  ],
   "fate": {
     "kind": "survived",
     "how": "Scrapped in January"
   },
   "sources": [
     "Wikipedia, \"USS Sitkoh Bay (CVE-86)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+  ],
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

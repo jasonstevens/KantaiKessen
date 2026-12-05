@@ -183,10 +183,11 @@ None recorded.
   merchant shipping, small craft, aircraft, 230 bases, 218 ground units and the ships that reached the theatre
   later. Added 5 December 2026: four more American radar sets and the search sets of the classes built with
   them, and the Japanese army's aircraft and its two air divisions of December 1941. Still missing:
-  - the American fast transports converted from destroyers, and Dutch small craft;
-  - radar fitted to older ships after mid-1942, ship by ship, and the Japanese Type 13;
-  - many land-based air units, the Japanese army's after the opening among them, and none at Johnston Island;
-  - the aircraft figures checked against published tables (all are from memory).
+  - each older ship's own radar refit dates (they are fitted by rule for now), and the Japanese Type 13;
+  - many land-based air units after each start date;
+  - every aircraft type later than 1942, and a rule by which a squadron takes a newer one;
+  - the aircraft's radius, loads and ratings checked against published tables (the speeds and ranges of 30
+    types were, on 5 December 2026; `doc/data/sources.md`).
 - **Step 4, setup and forces:** done. The game opens on its setup screen; the forces tree lists the side's task
   forces, the bases its ships lie in and the ships still outside the theatre; task forces are formed from ships in
   port, divided, joined and brought back into port; ships burn fuel and fill their tanks in port
@@ -211,13 +212,13 @@ None recorded.
   torpedoes, compartments, systems, stability, flooding, fire, repair parties and the captain's decisions, the
   battle view, battle orders, the conn, the ship and damage control panels, and a battle AI
   (`doc/simulation/engagements.md`, `gunnery.md`, `torpedoes.md`, `damage.md`, `doc/ai.md`, `doc/interface.md`).
-  One bench so far, Savo Island, with where it departs from the night (`doc/verification.md`). Each of those docs
+  Seven benches, with where each departs from its night (`doc/verification.md`). Each of those docs
   lists what of its part is not built; the largest are smoke, star shell and searchlights, secondary batteries,
   divisions, the admiral's stand-by, tow and scuttle, the repair bill, and the benches that need destroyers.
 - **Step 7, air:** done but for pilots and replacements. Squadrons from both start dates' air groups, searches,
   patrols, strikes and raids, the flight deck cycle, interception, anti-aircraft fire, bombs and air torpedoes
   through the damage model, airfields, an air staff, the "Air operations" and "Flight deck" panels and aircraft on
-  the chart (`doc/simulation/air.md`, which lists what is not built; `doc/interface.md`). One air bench, Midway
+  the chart (`doc/simulation/air.md`, which lists what is not built; `doc/interface.md`). Four air benches
   (`doc/verification.md`). All the aircraft and air group data is from memory and flagged
   (`doc/data/sources.md`, "Aircraft and air groups").
 - **Step 8, submarines, logistics and land:** done, as far as each area's "As built (step 8)" says
@@ -235,7 +236,7 @@ None recorded.
   - An estimate of the enemy's fleet from contacts and sinkings, and weighing an operation by its risk.
 - **Step 10:** the score against history, the ending and "War" are in (`doc/simulation/war.md`, "As built").
   Tuning from headless wars goes on (`doc/verification.md`, "Wanted from here").
-- **Step 11:** not started.
+- **Step 11:** under way, part by part as the user names them (the list is under step 11 above).
 - **Step 12:** not started in the chart. The method is settled and Nagato is traced in the study
   (`mockups/ship-study/`); to be tackled later, at the user's call.
 - **Alerts:** done for the kinds of event there are so far, each set once for the player's forces and once for the

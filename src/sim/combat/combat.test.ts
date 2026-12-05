@@ -5,6 +5,7 @@ import type { ShipBattle, ShipState, SimState } from '../state.ts'
 import { advanceSeconds, tick, tickSeconds } from '../step.ts'
 import { buildView } from '../view.ts'
 import { destination } from '../world/geometry.ts'
+import { isLand } from '../world/landMask.ts'
 import { lightAt } from '../world/sky.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { type BenchForce, benchState, runBench } from './bench.ts'
@@ -426,5 +427,73 @@ describe('the Savo Island bench', () => {
     expect(totals.japaneseShells / seeds).toBeGreaterThan(900)
     expect(totals.japaneseShells / seeds).toBeLessThan(3700)
     expect(totals.japaneseHits).toBeLessThan(totals.alliedHits / 2)
+  }, 60000)
+})
+
+describe('the other surface benches', () => {
+  /** A bench over a few seeds: what each side lost (sunk or abandoned), fired and took, a seed. */
+  function spread(key: string, seeds: number) {
+    const bench = BENCHES[key]!
+    const totals = { allies: { lost: 0, torpedoes: 0, shellHits: 0, torpedoHits: 0 }, japan: { lost: 0, torpedoes: 0, shellHits: 0, torpedoHits: 0 } }
+    const lostIn = new Map<string, number>()
+    for (let seed = 1; seed <= seeds; seed++) {
+      const outcome = runBench(world, benchState(world, seed, bench.time, bench.forces), bench.minutes)
+      for (const side of ['allies', 'japan'] as const) {
+        totals[side].lost += (outcome[side].sunk.length + outcome[side].abandoned.length) / seeds
+        totals[side].torpedoes += outcome[side].torpedoes / seeds
+        totals[side].shellHits += outcome[side].shellHits / seeds
+        totals[side].torpedoHits += outcome[side].torpedoHits / seeds
+        for (const id of [...outcome[side].sunk, ...outcome[side].abandoned]) lostIn.set(id, (lostIn.get(id) ?? 0) + 1)
+      }
+    }
+    return { ...totals, lostIn }
+  }
+
+  it('every bench names ships the data has, at sea', () => {
+    for (const bench of Object.values(BENCHES)) {
+      for (const force of bench.forces) {
+        expect(isLand(world.mask, force.position.lat, force.position.lon), `${bench.name}: ${force.name}`).toBe(false)
+        for (const id of force.ships) expect(world.data.ships[id], `${bench.name}: ${id}`).toBeDefined()
+      }
+    }
+  })
+
+  it('Cape Esperance: the column caught unready takes far the worse of the gunfire', () => {
+    const { allies, japan } = spread('capeEsperance', 6)
+    expect(japan.shellHits).toBeGreaterThan(allies.shellHits * 3)
+    expect(allies.lost).toBeLessThan(1)
+  }, 60000)
+
+  it('Guadalcanal, the first night: a melee that costs both sides ships', () => {
+    const { allies, japan } = spread('guadalcanalFirst', 4)
+    expect(allies.lost).toBeGreaterThan(2)
+    expect(japan.lost).toBeGreaterThan(1)
+  }, 60000)
+
+  it('Guadalcanal, the second night: destroyers lost on both sides', () => {
+    const { allies, japan } = spread('guadalcanalSecond', 4)
+    expect(allies.lost).toBeGreaterThan(0.5)
+    expect(japan.lost).toBeGreaterThan(0.5)
+  }, 60000)
+
+  it('Java Sea: the Allied force loses the more ships', () => {
+    const { allies, japan } = spread('javaSea', 4)
+    expect(allies.lost).toBeGreaterThan(japan.lost)
+    expect(allies.lost).toBeGreaterThan(1)
+  }, 90000)
+
+  it('Surigao Strait: the destroyers attack with torpedoes and the battleships do not get through', () => {
+    const { allies, japan, lostIn } = spread('surigaoStrait', 4)
+    expect(allies.torpedoes).toBeGreaterThan(60)
+    expect(japan.lost).toBeGreaterThan(3)
+    expect(lostIn.get('yamashiro')).toBe(4)
+    expect(lostIn.get('fuso')).toBe(4)
+  }, 90000)
+
+  it('Tassafaronga: destroyers breaking off fire their torpedoes, and they hit', () => {
+    const { allies, japan } = spread('tassafaronga', 6)
+    expect(japan.torpedoes).toBeGreaterThan(40)
+    expect(allies.torpedoHits).toBeGreaterThan(2)
+    expect(japan.lost).toBeLessThan(3)
   }, 60000)
 })

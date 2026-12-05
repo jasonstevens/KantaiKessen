@@ -3,6 +3,16 @@
   "class": "enterprise",
   "navy": "britain",
   "commissioned": "1926-04-07",
+  "sensors": [
+    {
+      "sensor": "rn-type-273",
+      "from": "1942-03-01"
+    },
+    {
+      "sensor": "rn-type-284",
+      "from": "1942-03-01"
+    }
+  ],
   "fate": {
     "kind": "survived",
     "how": "Sold for scrap in 1946"
@@ -11,5 +21,5 @@
     "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Enterprise\".",
     "uboat.net, Allied Warships: HMS Enterprise."
   ],
-  "notes": "The file is named with her navy because USS Enterprise holds \"enterprise\"."
+  "notes": "The file is named with her navy because USS Enterprise holds \"enterprise\". UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

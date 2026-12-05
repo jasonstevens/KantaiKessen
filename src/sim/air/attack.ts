@@ -224,7 +224,8 @@ function attackShips(state: SimState, world: World, raid: Flight, targets: Targe
       const dropping = section - downed
       result.attacked += dropping
       // By its kind of attack, its crew, her size and how she can turn away, the fire it flew through and the cloud.
-      const base = torpedo ? 0.11 : dive ? 0.25 : target.knots < 1 ? 0.05 : 0.008
+      // A bomb dropped from height on a ship lying still hits about one time in fifty; on one under way, far fewer.
+      const base = torpedo ? 0.11 : dive ? 0.25 : target.knots < 1 ? 0.02 : 0.008
       const size = clamp(target.shipClass.dimensions.lengthM / 240, 0.35, 1.2) * (target.shipClass.type === 'destroyer' ? 0.6 : 1)
       const evading = level && target.knots < 1 ? 1 : target.knots >= 20 ? 1 : target.knots >= 8 ? 1.4 : 2
       // A dive bomber is committed once it tips over, and comes down through a gap in the cloud; fire and cloud spoil it least.
@@ -297,8 +298,18 @@ function fought(met: Interception): string {
 }
 
 /** A strike falls on a task force at sea. */
+/** The chance aircraft catch a submarine still on the surface: she dives as soon as she sees them. */
+const CAUGHT_SURFACED = 0.1
+
 export function attackTaskForce(state: SimState, world: World, raid: Flight, taskForce: TaskForce): void {
   const before = flightCount(raid)
+  // Submarines dive as a raid comes in, and it has nothing to attack unless it catches one on the surface.
+  if (taskForce.shipIds.length > 0 && taskForce.shipIds.every(id => classOf(world.data, id)?.type === 'submarine') && roll(state) > CAUGHT_SURFACED) {
+    taskForce.submerged = true
+    raid.report = 'The submarine dived before the attack.'
+    tell(state, { side: raid.side, kind: 'strikeAttacked', position: { ...taskForce.position }, detail: raid.report, ...homeFields(raid.home) })
+    return
+  }
   const met = intercept(state, world, raid, patrolsOver(state, raid.side, taskForce.position))
   const ships = taskForce.shipIds.flatMap(id => state.ships.find(ship => ship.id === id) ?? [])
   // Ships at sea work up to speed as a raid comes in, as far as their engines let them.

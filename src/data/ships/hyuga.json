@@ -7,6 +7,10 @@
     {
       "sensor": "ijn-type-22",
       "from": "1942-05-01"
+    },
+    {
+      "sensor": "ijn-type-21",
+      "from": "1943-04-01"
     }
   ],
   "leaves": "1943-05-02",
@@ -20,5 +24,5 @@
     "Wikipedia, \"Japanese battleship Hyūga\", and the works it cites.",
     "From memory: the first Type 22 set, fitted for trial in May 1942."
   ],
-  "notes": "Bombed on 24 July 1945 and settled on the bottom over the following days. Turret No. 5 was destroyed by a breech explosion on 5 May 1942 and removed; she had ten 36 cm guns at Midway and after. Her radar fit is from memory of her standard histories, not re-read, and needs a source checked."
+  "notes": "Bombed on 24 July 1945 and settled on the bottom over the following days. Turret No. 5 was destroyed by a breech explosion on 5 May 1942 and removed; she had ten 36 cm guns at Midway and after. Her radar fit is from memory of her standard histories, not re-read, and needs a source checked. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

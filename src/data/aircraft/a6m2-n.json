@@ -24,8 +24,9 @@
   "selfSealingTanks": false,
   "airCombat": 6,
   "sources": [
-    "Entered from memory (R. J. Francillon, Japanese Aircraft of the Pacific War, as recalled), with no source open: UNSURE. The Zero on floats: her guns and build are the A6M2's."
+    "Entered from memory (R. J. Francillon, Japanese Aircraft of the Pacific War, as recalled), with no source open: UNSURE. The Zero on floats: her guns and build are the A6M2's.",
+    "Wikipedia, \"Nakajima A6M2-N\", specifications (A6M2-N), and the works it cites: maximum speed, cruising speed and range held against it on 5 December 2026."
   ],
-  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't.",
+  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't. Checked: the maximum speed, cruising speed and range agree with the published table. The radius, loads and ratings remain from memory.",
   "floats": true
 }

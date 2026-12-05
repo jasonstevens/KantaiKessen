@@ -3,6 +3,20 @@
   "class": "omaha-ten-gun",
   "navy": "unitedStates",
   "commissioned": "1924-09-08",
+  "sensors": [
+    {
+      "sensor": "usn-sc",
+      "from": "1942-06-01"
+    },
+    {
+      "sensor": "usn-fc",
+      "from": "1942-06-01"
+    },
+    {
+      "sensor": "usn-sg",
+      "from": "1943-01-01"
+    }
+  ],
   "fate": {
     "kind": "survived",
     "date": "1945-11-01",
@@ -12,5 +26,5 @@
     "Wikipedia, \"USS Marblehead (CL-12)\": commissioning and fate.",
     "Dictionary of American Naval Fighting Ships, \"Marblehead\" (CL-12), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs."
   ],
-  "notes": "Navypedia and NavWeaps have her with eleven 6 in guns in 1941 (one on the centreline aft); Wikipedia lists ten, the fit of her class file."
+  "notes": "Navypedia and NavWeaps have her with eleven 6 in guns in 1941 (one on the centreline aft); Wikipedia lists ten, the fit of her class file. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

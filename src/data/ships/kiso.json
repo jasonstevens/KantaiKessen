@@ -3,6 +3,12 @@
   "class": "kuma",
   "navy": "japan",
   "commissioned": "1921-05-04",
+  "sensors": [
+    {
+      "sensor": "ijn-type-22",
+      "from": "1943-10-01"
+    }
+  ],
   "fate": {
     "kind": "sunk",
     "date": "1944-11-13",
@@ -11,5 +17,6 @@
   "sources": [
     "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Kiso: Tabular Record of Movement\" (kiso_t.htm).",
     "Wikipedia, \"Japanese cruiser Kiso\", and the works it cites."
-  ]
+  ],
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

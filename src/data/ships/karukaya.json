@@ -3,6 +3,12 @@
   "class": "wakatake",
   "navy": "japan",
   "commissioned": "1923-08-20",
+  "sensors": [
+    {
+      "sensor": "ijn-type-22",
+      "from": "1944-04-01"
+    }
+  ],
   "fate": {
     "kind": "sunk",
     "date": "1944-05-10",
@@ -10,5 +16,6 @@
   },
   "sources": [
     "Entered from memory of the standard references (Jentschura, Jung and Mickel, Warships of the Imperial Japanese Navy; DANFS; M. J. Whitley, Destroyers of World War Two), not held against them: UNSURE."
-  ]
+  ],
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

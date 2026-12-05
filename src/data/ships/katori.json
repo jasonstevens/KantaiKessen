@@ -3,6 +3,12 @@
   "class": "katori",
   "navy": "japan",
   "commissioned": "1940-04-20",
+  "sensors": [
+    {
+      "sensor": "ijn-type-22",
+      "from": "1943-10-01"
+    }
+  ],
   "fate": {
     "kind": "sunk",
     "date": "1944-02-17",
@@ -11,5 +17,6 @@
   "sources": [
     "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Katori: Tabular Record of Movement\" (katori_t.htm).",
     "Wikipedia, \"Japanese cruiser Katori\", and the works it cites."
-  ]
+  ],
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

@@ -8,11 +8,27 @@
     "base": "noumea",
     "fix": "recorded"
   },
+  "sensors": [
+    {
+      "sensor": "usn-sc",
+      "from": "1942-06-01"
+    },
+    {
+      "sensor": "usn-sg",
+      "from": "1943-04-01"
+    },
+    {
+      "sensor": "usn-fd",
+      "from": "1942-06-01"
+    }
+  ],
   "fate": {
-    "kind": "survived",
-    "how": "Sank during the Battle of Cape Esperance, north of Savo Island"
+    "kind": "sunk",
+    "date": "1942-10-12",
+    "how": "Sunk by gunfire at the Battle of Cape Esperance, north of Savo Island"
   },
   "sources": [
     "Wikipedia, \"USS Duncan (DD-485)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+  ],
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

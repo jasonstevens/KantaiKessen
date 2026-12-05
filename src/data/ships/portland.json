@@ -3,6 +3,20 @@
   "class": "portland",
   "navy": "unitedStates",
   "commissioned": "1933-02-23",
+  "sensors": [
+    {
+      "sensor": "usn-sc",
+      "from": "1942-06-01"
+    },
+    {
+      "sensor": "usn-fc",
+      "from": "1942-06-01"
+    },
+    {
+      "sensor": "usn-sg",
+      "from": "1942-10-15"
+    }
+  ],
   "fate": {
     "kind": "survived",
     "date": "1946-07-12",
@@ -11,5 +25,6 @@
   "sources": [
     "Wikipedia, \"USS Portland (CA-33)\": commissioning and fate.",
     "Dictionary of American Naval Fighting Ships, \"Portland\" (CA-33), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs."
-  ]
+  ],
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

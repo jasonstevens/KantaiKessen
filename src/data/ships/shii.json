@@ -8,6 +8,12 @@
     "base": "kure",
     "fix": "estimated"
   },
+  "sensors": [
+    {
+      "sensor": "ijn-type-22",
+      "from": "1945-03-13"
+    }
+  ],
   "fate": {
     "kind": "survived",
     "how": "Turned over to the Soviet Navy"
@@ -15,5 +21,5 @@
   "sources": [
     "Wikipedia, \"Japanese destroyer Shii\", and the works it cites: commissioning and fate from the article's summary box."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

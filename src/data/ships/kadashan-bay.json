@@ -8,11 +8,22 @@
     "base": "pearl-harbor",
     "fix": "recorded"
   },
+  "sensors": [
+    {
+      "sensor": "usn-sc",
+      "from": "1944-01-18"
+    },
+    {
+      "sensor": "usn-sg",
+      "from": "1944-01-18"
+    }
+  ],
   "fate": {
     "kind": "survived",
     "how": "Sold for scrap, February"
   },
   "sources": [
     "Wikipedia, \"USS Kadashan Bay (CVE-76)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+  ],
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

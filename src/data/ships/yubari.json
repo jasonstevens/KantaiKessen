@@ -3,6 +3,12 @@
   "class": "yubari",
   "navy": "japan",
   "commissioned": "1923-07-31",
+  "sensors": [
+    {
+      "sensor": "ijn-type-22",
+      "from": "1943-10-01"
+    }
+  ],
   "fate": {
     "kind": "sunk",
     "date": "1944-04-28",
@@ -12,5 +18,5 @@
     "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Yubari: Tabular Record of Movement\" (yubari_t.htm).",
     "Wikipedia, \"Japanese cruiser Yūbari\", and the works it cites."
   ],
-  "notes": "Torpedoed on 27 April 1944; sank at 10:15 on the 28th."
+  "notes": "Torpedoed on 27 April 1944; sank at 10:15 on the 28th. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

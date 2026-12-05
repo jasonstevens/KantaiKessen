@@ -18,6 +18,8 @@ import type { Light } from '../world/sky.ts'
 
 /** A force retires when what it can fight with is less than this share of what it sees against it. */
 const RETIRE_RATIO = 0.5
+/** How near a force of its own side must be to count in the fight. */
+const SUPPORT_YARDS = 40000
 /** The range a force tries to fight at by night, in yards, by side: Japanese torpedo doctrine closed further. */
 const NIGHT_RANGE = { allies: 8000, japan: 5000 }
 /** A force that holds its gunfire for its torpedoes opens fire this long after launching them, or inside this range. */
@@ -82,7 +84,7 @@ export function finished(ship: ShipState): boolean {
 }
 
 /** Decides what a task force does in an engagement: the course and speed its guide steers, and whether its guns are free. */
-export function forceAi(state: SimState, world: World, force: ForceShips, enemies: ForceShips[], light: Light): void {
+export function forceAi(state: SimState, world: World, force: ForceShips, enemies: ForceShips[], light: Light, friends: ForceShips[] = []): void {
   const { taskForce, ships } = force
   const guide = ships.find(ship => ship.battle)
   if (!guide?.battle) return
@@ -117,7 +119,13 @@ export function forceAi(state: SimState, world: World, force: ForceShips, enemie
     return
   }
 
-  const own = ships.reduce((sum, ship) => sum + fightingValue(world, ship), 0)
+  const mine = ships.reduce((sum, ship) => sum + fightingValue(world, ship), 0)
+  // It weighs the fight with the forces of its own side that are in it and standing: destroyers do not run from
+  // battleships their own battle line is there to meet.
+  const beside = friends
+    .filter(friend => friend.taskForce.battle?.mode !== 'retire' && friend.ships.some(ship => ship.battle && rangeYards(from, ship.battle.position) < SUPPORT_YARDS))
+    .reduce((sum, friend) => sum + friend.ships.reduce((value, ship) => value + fightingValue(world, ship), 0), 0)
+  const own = mine === 0 ? 0 : mine + beside
   const against = seen.length > 0 ? seen.reduce((sum, ship) => sum + fightingValue(world, ship), 0) : (contact?.estimate.count ?? 1) * 6000
   const far = (ship: ShipState): number => rangeYards(from, (ship.battle as NonNullable<typeof ship.battle>).position)
   const nearest = seen.reduce<ShipState | undefined>((best, ship) => (!best || far(ship) < far(best) ? ship : best), undefined)
@@ -259,8 +267,9 @@ export function shouldLaunch(state: SimState, world: World, taskForce: TaskForce
   const ordered = taskForce.orders?.launchOrdered
   if (ordered !== undefined && state.time - ordered < 600) return yards < reach * 0.8
   if (!isAuto(state, taskForce) || ship.conned) return false
-  // At a target worth them, inside half their run, and not at one that is already finished.
-  return yards < Math.min(reach * 0.5, 12000) && target.damage?.abandoned === undefined && (taskForce.battle?.mode === 'engage' || taskForce.battle?.mode === 'close' || yards < 4000)
+  // At a target worth them, inside half their run, and not at one that is already finished. A force breaking off
+  // fires them too, to cover its turn away, as Tanaka's destroyers did off Tassafaronga.
+  return yards < Math.min(reach * 0.5, 12000) && target.damage?.abandoned === undefined
 }
 
 export { YARDS_PER_NMI }

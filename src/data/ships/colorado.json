@@ -3,6 +3,20 @@
   "class": "colorado",
   "navy": "unitedStates",
   "commissioned": "1923-08-30",
+  "sensors": [
+    {
+      "sensor": "usn-sc",
+      "from": "1942-06-01"
+    },
+    {
+      "sensor": "usn-fc",
+      "from": "1942-06-01"
+    },
+    {
+      "sensor": "usn-sg",
+      "from": "1943-01-01"
+    }
+  ],
   "fate": {
     "kind": "survived",
     "date": "1947-01-07",
@@ -10,5 +24,6 @@
   },
   "sources": [
     "Wikipedia, \"USS Colorado (BB-45)\", and the Dictionary of American Naval Fighting Ships entry it follows."
-  ]
+  ],
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

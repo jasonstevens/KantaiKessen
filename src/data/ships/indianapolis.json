@@ -3,6 +3,20 @@
   "class": "portland",
   "navy": "unitedStates",
   "commissioned": "1932-11-15",
+  "sensors": [
+    {
+      "sensor": "usn-sc",
+      "from": "1942-06-01"
+    },
+    {
+      "sensor": "usn-fc",
+      "from": "1942-06-01"
+    },
+    {
+      "sensor": "usn-sg",
+      "from": "1943-01-01"
+    }
+  ],
   "fate": {
     "kind": "sunk",
     "date": "1945-07-30",
@@ -11,5 +25,6 @@
   "sources": [
     "Wikipedia, \"USS Indianapolis (CA-35)\": commissioning and fate.",
     "Dictionary of American Naval Fighting Ships, \"Indianapolis\" (CA-35), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs."
-  ]
+  ],
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

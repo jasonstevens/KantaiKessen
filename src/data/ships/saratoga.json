@@ -7,6 +7,10 @@
     {
       "sensor": "usn-cxam-1",
       "from": "1941-10-01"
+    },
+    {
+      "sensor": "usn-sg",
+      "from": "1943-01-01"
     }
   ],
   "fate": {
@@ -18,5 +22,5 @@
     "Wikipedia, \"USS Saratoga (CV-3)\", and the Dictionary of American Naval Fighting Ships entry it follows.",
     "Wikipedia, \"CXAM radar\": the ships the first six CXAM and fourteen CXAM-1 sets went to."
   ],
-  "notes": "The day her CXAM-1 was fitted is not in the source; October 1941, the one dated installation of the batch, stands for it."
+  "notes": "The day her CXAM-1 was fitted is not in the source; October 1941, the one dated installation of the batch, stands for it. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

@@ -3,6 +3,12 @@
   "class": "nagato",
   "navy": "japan",
   "commissioned": "1921-10-24",
+  "sensors": [
+    {
+      "sensor": "ijn-type-21",
+      "from": "1943-04-01"
+    }
+  ],
   "fate": {
     "kind": "sunk",
     "date": "1943-06-08",
@@ -11,5 +17,6 @@
   "sources": [
     "combinedfleet.com, B. Hackett, S. Kingsepp and L. Ahlberg, \"IJN Mutsu: Tabular Record of Movement\".",
     "Wikipedia, \"Japanese battleship Mutsu\", and the works it cites."
-  ]
+  ],
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

@@ -1,0 +1,11 @@
+{
+  "name": "Motor torpedo boats, Surabaya",
+  "navy": "netherlands",
+  "craft": "knm-tm-4",
+  "count": 12,
+  "base": "surabaya",
+  "scenario": "1941-12-08",
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ]
+}

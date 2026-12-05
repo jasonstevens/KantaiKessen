@@ -1,0 +1,32 @@
+{
+  "name": "Sterett",
+  "class": "benham",
+  "navy": "unitedStates",
+  "commissioned": "1939-08-15",
+  "joins": {
+    "date": "1942-06-19",
+    "base": "san-diego",
+    "fix": "estimated"
+  },
+  "sensors": [
+    {
+      "sensor": "usn-sc",
+      "from": "1942-06-01"
+    },
+    {
+      "sensor": "usn-sg",
+      "from": "1943-04-01"
+    },
+    {
+      "sensor": "usn-fd",
+      "from": "1942-06-01"
+    }
+  ],
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "From memory of the Dictionary of American Naval Fighting Ships; not open in this session."
+  ],
+  "notes": "UNSURE: from memory, with no source open: her dates, and the day and place she joined the theatre. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+}

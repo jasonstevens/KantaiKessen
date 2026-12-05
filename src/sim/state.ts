@@ -242,6 +242,8 @@ export interface BaseState {
   bombed?: SimTime
   /** When it last changed hands; unset while it has its first holder. */
   taken?: SimTime
+  /** When the enemy last put men ashore on it under its present holder; unset until he does. */
+  landedOn?: SimTime
 }
 
 /** The whole truth of a war. Plain data only, so it can be saved and restored as it is. */

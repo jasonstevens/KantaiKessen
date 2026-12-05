@@ -3,6 +3,16 @@
   "class": "sims",
   "navy": "unitedStates",
   "commissioned": "1939-08-11",
+  "sensors": [
+    {
+      "sensor": "usn-sc",
+      "from": "1942-06-01"
+    },
+    {
+      "sensor": "usn-fd",
+      "from": "1942-06-01"
+    }
+  ],
   "fate": {
     "kind": "sunk",
     "date": "1942-06-06",
@@ -10,5 +20,6 @@
   },
   "sources": [
     "Wikipedia, \"USS Hammann (DD-412)\", and the works it cites: commissioning and fate, read from the article's summary box."
-  ]
+  ],
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

@@ -91,6 +91,8 @@ export interface Flight {
   search?: { fromBearing: number; toBearing: number; rangeNmi: number }
   /** A search aircraft holding a task force in sight until a time. */
   shadowing?: { taskForceId: number; until: SimTime }
+  /** She has held a force as long as she could and is going home: she takes up no other. */
+  shadowDone?: true
   /** A transfer's new home, until it has formed up and taken it as its own. */
   transferTo?: Home
   /** When its fuel is gone. */

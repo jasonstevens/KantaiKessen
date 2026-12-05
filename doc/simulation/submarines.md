@@ -39,3 +39,7 @@ Code in `src/sim/combat/submarine.ts`; orders `SetPatrol` and `SetStaff`. Every 
 - **Not built:** the conn of a submarine, sonar searches by escorts before an attack, aircraft anti-submarine
   patrols (a surfaced boat is sighted and struck like any ship), and submarines sighting for the fleet beyond the
   ordinary lookout.
+
+Added 5 December 2026: submarines dive as an air raid comes in, and it attacks only the one time in ten it
+catches a boat on the surface; the air staff flies no strike at them (`doc/ai.md`). Before, strikes with bombs
+and torpedoes sank some 40 Allied boats in the first 200 days, against eight in history; after, six.

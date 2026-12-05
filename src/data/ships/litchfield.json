@@ -3,11 +3,22 @@
   "class": "clemson",
   "navy": "unitedStates",
   "commissioned": "1920-05-12",
+  "sensors": [
+    {
+      "sensor": "usn-sc",
+      "from": "1942-06-01"
+    },
+    {
+      "sensor": "usn-sg",
+      "from": "1943-04-01"
+    }
+  ],
   "fate": {
     "kind": "survived",
     "how": "Sold for scrap"
   },
   "sources": [
     "Wikipedia, \"USS Litchfield (DD-336)\", and the works it cites: commissioning and fate, read from the article's summary box."
-  ]
+  ],
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

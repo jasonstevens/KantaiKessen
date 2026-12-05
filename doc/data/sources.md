@@ -128,8 +128,17 @@ memory. What was read from a source and what was not:
   and the French islands and Dili are entered under the navy that held them.
 - **Small craft** (`craft/`), **flotillas** (`flotillas/`) and **merchant shipping** (`merchants/`): classes and
   counts from memory, the counts round figures judged from each navy's tonnage and the craft it is known to have had.
-  Stocks are given for each start date; ships built or sent later arrive in batches on a date. Dutch small craft
-  and the American fast transports converted from destroyers are not in yet.
+  Stocks are given for each start date; ships built or sent later arrive in batches on a date. The Dutch motor
+  torpedo boats and minesweepers at Surabaya in December 1941 were added on 5 December 2026, from memory, with a
+  British torpedo and a Dutch 8.8 cm gun standing for weapons the data has not. The American fast transports
+  converted from destroyers are left out: a destroyer already lifts 150 men, which is what one did, and the staff
+  mounts its landings from stocks of shipping, so named transports would give it nothing it uses.
+- **Added 5 December 2026, from memory and marked UNSURE:** the destroyers Lang, Stack, Sterett and Wilson (they
+  came through the canal with Wasp in June 1942 and are placed outside the theatre until 19 June) and Edwards,
+  which the benches found missing; the rule above leaves out a ship whose article's first dated sentence names
+  no place in the theatre, and there will be others. Duncan (DD-485) was entered as having survived and is now
+  sunk at Cape Esperance, 12 October 1942. Warrington and Sampson, in the Pacific in 1943 and 1944 and then
+  sent back, are still out.
 - **Ground units** (`groundUnits/`, 218): formations, their strength and where they were on dates up to June 1942,
   and for later arrivals the base they first came to, all from memory.
 
@@ -152,8 +161,21 @@ types' silhouettes (`art/silhouettes/README.md`).
   the Atlantas, SK and SG to the Essex, Independence, Iowa, Cleveland, Baltimore and Alaska classes. FC and FD
   are in the data but on no ship: detection counts any set a ship has as one she searches with, which a
   fire-control set was not.
+- **Fitted by rule to the older ships, 5 December 2026, all from memory and marked UNSURE in each ship's notes**
+  (the benches of late 1942 had the Allies fighting without it, `doc/verification.md`): 833 ships.
+  - United States: battleships and cruisers SC and FC from 1 June 1942 and SG from 1 January 1943; carriers
+    SG from 1 January 1943; escort carriers SC and SG from completion; destroyers SC from 1 June 1942 and SG
+    from 1 April 1943, with FD on the Sims, Benham, Benson and Gleaves classes and those built with radar. SG
+    earlier, as remembered, on Washington (August 1942), Helena and Boise (September), Juneau, Portland and
+    Enterprise (October), Minneapolis and Honolulu (November).
+  - Britain, Australia and New Zealand: Type 273 and Type 284 on battleships, battlecruisers and cruisers,
+    and Type 273 on carriers, from 1 March 1942; Type 273 on destroyers from 1 January 1943.
+  - Japan: Type 21 from 1 April 1943 and Type 22 from 1 October 1943 on battleships, carriers and heavy
+    cruisers; Type 22 on light cruisers from 1 October 1943 and on destroyers from 1 April 1944.
+  - A ship lost before a set's day never has it. A set dated before a ship commissioned is hers from that day.
+  - A fire-control set (FC, FD, Type 284) lays the guns and no longer counts as one a ship searches with.
 - Not in yet: the Japanese Type 13 (it found aircraft only, and a set's file must give a range against ships),
-  and the sets fitted to older ships after mid-1942, which come with the ships' refits.
+  each older ship's own refit dates in place of the rule, and radar on destroyer escorts and frigates.
 
 ## Paint
 
@@ -177,8 +199,24 @@ paints named, not measured chips.
 
 ## Aircraft and air groups
 
-Everything here was written from memory in one pass, with no source open, and each file's notes say so. It is
-the weakest data in the repo and wants checking against published tables before any tuning leans on it.
+Everything here was written from memory in one pass, with no source open, and each file's notes say so.
+
+**Checked 5 December 2026** against the specification table of each type's Wikipedia article (read through
+Wikipedia's API), for the 30 types whose table is of the same variant: maximum speed, cruising speed and range.
+The memory held: 23 agreed within 8% on every figure the table gives. Six were corrected: the Albacore's and
+the F2A-3's cruising speeds (100 to 122 knots, 160 to 140), the H6K4's maximum speed (208 to 184), and the ranges
+of the P-40E (565 to 622 nautical miles), the Vildebeest (550 to 1,086) and the Fokker C.XI-W (394 to 362). The
+G4M1's range is left at 2,300, between the table's normal 1,540 and ferry 2,721, since the check that a radius
+is no more than half a range would otherwise fail on the radius it flew. Each checked file names the article
+and says what was changed. Not checked, because the article's table is of another variant or the type has no
+table of its own: B-17D and E, B-26, D3A1, Do 24K, F4F-3 and -4, Martlet, Hurricane IIB and Sea Hurricane,
+Ki-43-I, Ki-48-I, Martin 139, OS2U-3 (the table disagrees with the remembered source by 4 to 13%), P-39D,
+P-40B, Buffalo I, SBD-3 and TBF-1. Still from memory on every type: radius, loads, guns, the fighter rating and
+durability.
+
+**Only the types of 1941 and 1942 are in.** Nothing later (F6F, F4U, SB2C, TBM, P-38, B-24, B-25; A6M5, B6N,
+D4Y, N1K, Ki-61), and no rule by which a squadron takes a newer type, so a war run to 1945 is flown in the
+aircraft of 1942.
 
 - **Aircraft** (`aircraft/`, 50 types; four of the Japanese army's added 5 December 2026: Ki-21, Ki-27, Ki-43
   and Ki-48, entered under Japan's navy): role, speeds, range and radius, bomb and torpedo loads, a fighter rating
@@ -187,7 +225,9 @@ the weakest data in the repo and wants checking against published tables before 
 - **Air groups** (`scenarios/*/air.json`): each carrier's squadrons on both start dates are close to the record
   in type and number; land-based units are placed at the nearest base the data has, with round numbers, and many
   are missing. Of the Japanese army's, only the two air divisions of the opening are in (December 1941: the
-  3rd at Saigon, the 5th at Takao, as groups of regiments); none in June 1942. `bases/saigon.json` was added to hold the Japanese naval
+  3rd at Saigon, the 5th at Takao, as groups of regiments). For June 1942, added 5 December 2026 from memory:
+  the 5th Air Division at Rangoon and the 3rd at Singapore and Palembang, in round numbers, and a patrol
+  detachment of flying boats at Johnston Island. `bases/saigon.json` was added to hold the Japanese naval
   bombers that sank Prince of Wales and Repulse.
 - **Floatplanes:** each cruiser and battleship class names one type (`aircraft.floatplane`), whatever mix she
   carried.

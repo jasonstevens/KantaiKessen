@@ -8,6 +8,16 @@
     "base": "sydney",
     "fix": "estimated"
   },
+  "sensors": [
+    {
+      "sensor": "usn-sc",
+      "from": "1942-09-19"
+    },
+    {
+      "sensor": "usn-sg",
+      "from": "1942-09-19"
+    }
+  ],
   "fate": {
     "kind": "survived",
     "how": "Transferred to Royal Navy"
@@ -15,5 +25,5 @@
   "sources": [
     "Wikipedia, \"USS Chatham (CVE-32)\", and the works it cites: commissioning and fate from the article's summary box."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

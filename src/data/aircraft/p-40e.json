@@ -7,7 +7,7 @@
   "crew": 1,
   "cruiseKnots": 200,
   "maxKnots": 313,
-  "rangeNmi": 565,
+  "rangeNmi": 622,
   "radiusNmi": 200,
   "fixedGuns": [
     {
@@ -20,7 +20,8 @@
   "selfSealingTanks": true,
   "airCombat": 6,
   "sources": [
-    "Figures as remembered from G. Swanborough and P. M. Bowers, United States Navy Aircraft since 1911 and United States Military Aircraft since 1909; not held against the book in this session."
+    "Figures as remembered from G. Swanborough and P. M. Bowers, United States Navy Aircraft since 1911 and United States Military Aircraft since 1909; not held against the book in this session.",
+    "Wikipedia, \"Curtiss P-40 Warhawk\", specifications (P-40E), and the works it cites: maximum speed, cruising speed and range held against it on 5 December 2026."
   ],
-  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't."
+  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't. Checked: the maximum speed, cruising speed and range agree with the published table, which corrected the range 565 to 622; its cruising speed there (268 knots) is a fast cruise and is not used. The radius, loads and ratings remain from memory."
 }

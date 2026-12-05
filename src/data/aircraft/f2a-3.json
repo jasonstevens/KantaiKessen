@@ -5,7 +5,7 @@
   "carrier": true,
   "from": "1941-07-01",
   "crew": 1,
-  "cruiseKnots": 160,
+  "cruiseKnots": 140,
   "maxKnots": 279,
   "rangeNmi": 840,
   "radiusNmi": 250,
@@ -20,7 +20,8 @@
   "selfSealingTanks": true,
   "airCombat": 5,
   "sources": [
-    "Figures as remembered from G. Swanborough and P. M. Bowers, United States Navy Aircraft since 1911 and United States Military Aircraft since 1909; not held against the book in this session."
+    "Figures as remembered from G. Swanborough and P. M. Bowers, United States Navy Aircraft since 1911 and United States Military Aircraft since 1909; not held against the book in this session.",
+    "Wikipedia, \"Brewster F2A Buffalo\", specifications (F2A-3), and the works it cites: maximum speed, cruising speed and range held against it on 5 December 2026."
   ],
-  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't."
+  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't. Checked: the maximum speed, cruising speed and range agree with the published table, which corrected the cruising speed 160 to 140. The radius, loads and ratings remain from memory."
 }

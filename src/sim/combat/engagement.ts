@@ -318,7 +318,7 @@ export function battleStep(state: SimState, world: World, seconds: number): void
     }
     if (seconds > 1 || state.time % 5 === 0) lookOut(state, world, forces, sky)
     if (seconds > 1 || state.time % 15 === 0 || forces.some(force => !force.taskForce.battle)) {
-      for (const force of forces) forceAi(state, world, force, forces.filter(other => other.taskForce.side !== force.taskForce.side), sky.light)
+      for (const force of forces) forceAi(state, world, force, forces.filter(other => other.taskForce.side !== force.taskForce.side), sky.light, forces.filter(other => other !== force && other.taskForce.side === force.taskForce.side))
     }
     const night = sky.light.daylight < 0.5
     const choose = seconds > 1 || state.time % 10 === 0

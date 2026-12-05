@@ -34,8 +34,11 @@ const RESERVE_SECONDS = 1800
 const CAP_RELIEF_SECONDS = 3600
 /** A strike that finds nothing where it was sent hunts round it on legs this long. */
 const HUNT_LEG_NMI = 30
-/** A search aircraft holds a force in sight for this long. */
-export const SHADOW_SECONDS = 2400
+/**
+ * A search aircraft holds a force in sight for this long, or until her fuel sends her home: long enough for a
+ * strike armed on her report to reach it, as the scouts of 1942 held theirs.
+ */
+export const SHADOW_SECONDS = 4 * 3600
 /** Aircraft out of fuel in the landing circle are lost after this long. */
 const DITCH_AFTER_SECONDS = 1200
 
@@ -413,13 +416,17 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
       const home = info?.position ?? flight.position
       if (fuelLeft < RESERVE_SECONDS + (distanceNmi(flight.position, home) / flight.knots) * 3600) {
         if (flight.armed) flight.report = 'Turned back short of fuel.'
+        if (flight.shadowing) flight.shadowDone = true
         turnHome(flight)
         return
       }
       if (flight.mission === 'search') {
         if (flight.shadowing) {
           const shadowed = state.taskForces.find(taskForce => taskForce.id === flight.shadowing?.taskForceId)
-          if (!shadowed || state.time >= flight.shadowing.until) turnHome(flight)
+          if (!shadowed || state.time >= flight.shadowing.until) {
+            flight.shadowDone = true
+            turnHome(flight)
+          }
           else if (distanceNmi(flight.position, shadowed.position) > airSightNmi(state, flight.position) * 0.4) fly(flight, shadowed.position, seconds)
           return
         }

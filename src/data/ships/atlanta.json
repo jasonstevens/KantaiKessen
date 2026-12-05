@@ -7,6 +7,10 @@
     {
       "sensor": "usn-sc",
       "from": "1941-12-31"
+    },
+    {
+      "sensor": "usn-fc",
+      "from": "1942-06-01"
     }
   ],
   "fate": {
@@ -18,5 +22,6 @@
     "Wikipedia, \"USS Atlanta (CL-51)\": commissioning and fate.",
     "Dictionary of American Naval Fighting Ships, \"Atlanta\" (CL-51), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs.",
     "Her radar is her class's as completed, from the day she commissioned (or the day the set first went to sea, if later): by rule, not from her own record."
-  ]
+  ],
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

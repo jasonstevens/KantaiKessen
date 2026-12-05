@@ -8,11 +8,17 @@
     "base": "trincomalee",
     "fix": "estimated"
   },
+  "sensors": [
+    {
+      "sensor": "rn-type-273",
+      "from": "1943-02-20"
+    }
+  ],
   "fate": {
     "kind": "survived"
   },
   "sources": [
     "Wikipedia, \"HMS Rapid (H32)\", and the works it cites: commissioning and fate from the article's summary box."
   ],
-  "notes": "The day she joined the theatre is an estimate: four months after she commissioned, her article giving no day. UNSURE."
+  "notes": "The day she joined the theatre is an estimate: four months after she commissioned, her article giving no day. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

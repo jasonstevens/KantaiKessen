@@ -69,10 +69,9 @@ const fits = new WeakMap<GameData, Map<string, { from: SimTime; until: SimTime; 
 
 /** The radar a ship carries on a day: how far her best set finds a large ship, and whether any set can lay her guns. */
 export function radarFit(data: GameData, shipId: string, time: SimTime): { rangeNmi: number; gunnery: boolean } {
-  let rangeNmi = radarOf(data, shipId, time)
+  const rangeNmi = radarOf(data, shipId, time)
   let gunnery = false
-  if (rangeNmi > 0) for (const set of fits.get(data)?.get(shipId) ?? []) if (set.from <= time && time < set.until && set.gunnery) gunnery = true
-  if (rangeNmi === 0) rangeNmi = 0
+  for (const set of fits.get(data)?.get(shipId) ?? []) if (set.from <= time && time < set.until && set.gunnery) gunnery = true
   return { rangeNmi, gunnery }
 }
 
@@ -83,7 +82,8 @@ function radarOf(data: GameData, shipId: string, time: SimTime): number {
     for (const [id, ship] of Object.entries(data.ships)) {
       const sets = (ship.sensors ?? []).flatMap(fit => {
         const sensor = data.sensors[fit.sensor]
-        return sensor ? [{ from: timeOfDate(fit.from), until: fit.until ? timeOfDate(fit.until) : Infinity, rangeNmi: sensor.surfaceRangeNmi, gunnery: sensor.role !== 'airSearch' }] : []
+        // A fire-control set lays the guns and searches for nothing.
+        return sensor ? [{ from: timeOfDate(fit.from), until: fit.until ? timeOfDate(fit.until) : Infinity, rangeNmi: sensor.role === 'fireControl' ? 0 : sensor.surfaceRangeNmi, gunnery: sensor.role !== 'airSearch' }] : []
       })
       if (sets.length > 0) byShip.set(id, sets)
     }

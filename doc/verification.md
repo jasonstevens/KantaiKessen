@@ -49,8 +49,41 @@ Where it departs from the night:
 - Left to itself the battle AI fights a circling broadside action, not Mikawa's run through, which is why the bench
   steers the recorded tracks.
 
-Still to be set up: Java Sea, which the data now has the ships for, and Cape Esperance, the two November nights,
-Tassafaronga and Surigao Strait, which need ships that reached the theatre after 8 June 1942.
+### The other six surface actions (set up 5 December 2026)
+
+Each puts the forces where they were as the first gun fired and leaves both sides to the battle AI; none steers
+a recorded track. Thirty seeds each. "Lost" is sunk, or afloat and abandoned: nothing scuttles a ship yet.
+
+| Bench | Recorded | The bench, a seed |
+| --- | --- | --- |
+| Cape Esperance, 11 October 1942 | Furutaka and Fubuki sunk, Aoba wrecked; Duncan sunk, Boise badly hit | Japan loses 0.7 ships and has 0.4 more crippled, taking 51 shell hits; the Allies lose 0.07 and take 4 hits |
+| Guadalcanal, the first night, 13 November 1942 | Atlanta and four destroyers lost, three cruisers crippled; Akatsuki and Yudachi sunk, Hiei crippled | The Allies lose 5.9 ships and Japan 3.6, with some 400 shell hits and 8 to 27 torpedo hits a side |
+| Guadalcanal, the second night, 14 November 1942 | Kirishima and Ayanami sunk; three destroyers lost, South Dakota hit 26 times, Washington untouched | The Allies lose 1.7 ships and Japan 2.1; Sendai is lost in nine seeds of ten, Kirishima in one of thirty, Washington in one of five |
+| Java Sea, 27 February 1942 | Two cruisers and three destroyers lost, Exeter crippled; no Japanese ship lost | The Allies lose 3.1 ships and Japan 1.0 |
+| Surigao Strait, 25 October 1944 | Six of seven Japanese ships lost; no Allied ship | Japan loses 4.9 of seven, Yamashiro and Fuso in every seed; the destroyers fire 150 torpedoes (about 130 on the night); the Allies lose 3.1 destroyers |
+| Tassafaronga, 30 November 1942 | Takanami sunk; Northampton sunk and three cruisers crippled by torpedoes | Japan fires 114 torpedoes for 5.6 hits and loses 1.0 ship; the Allies lose 1.0, a destroyer more often than a cruiser |
+
+Two rules came of setting them up (`doc/ai.md`, "The battle AI as built"):
+
+- **A force breaking off fires its torpedoes** as it turns away, if the enemy is inside their run. Before, a force
+  that judged itself outmatched fired none: Tanaka's eight destroyers off Tassafaronga fired no torpedo in any seed.
+- **A force weighs the fight with the forces of its own side that are in it.** Before, each force weighed only
+  itself, so the destroyer squadrons in Surigao Strait ran from two battleships with six of their own behind
+  them: one torpedo fired a seed, and Japan lost 0.15 ships.
+
+Where they depart from the nights:
+
+- **A close night action goes on too long and hits too often.** The first night off Guadalcanal has about four
+  times the hits of the night. The forces fight to a finish, where on the night both broke off in confusion
+  inside forty minutes.
+- **Radar gives the Allies too little.** Washington is hit, and lost in one seed of five, where she was not
+  touched; Kirishima survives. The data has no radar refits to older ships after mid-1942 (`doc/data/sources.md`).
+- **Destroyers are sunk in place of cruisers**: off Tassafaronga the torpedoes find the van destroyers, and at
+  Surigao the destroyers press in to gun range and are lost, where they fired and turned away.
+- **Long-range fire by day hits too often**: at Java Sea the two sides fire some 22,000 shells for 270 hits, where
+  Japan's 1,600 8-inch shells made five. The forces close to 10,000 to 20,000 yards, where on the day they held
+  off at 22,000 to 28,000.
+- Sterett (the first night) and Wilson (Savo) are not in the data.
 
 ## Air benches as run
 
@@ -84,8 +117,23 @@ Where it departs from the day:
 - The staff strikes at the best report it holds, so a seed where the flying boats find the carriers late is a
   seed where the American strike goes late.
 
-Still to be set up: Coral Sea, which the data has the ships for, and Eastern Solomons and Santa Cruz, which need
-ships and air groups from after 8 June 1942.
+### Coral Sea, Eastern Solomons and Santa Cruz (set up 5 December 2026)
+
+Each from dawn with the air groups of the day, each side's staff flying it. Thirty seeds.
+
+| Bench | Recorded | A seed, on average |
+| --- | --- | --- |
+| Coral Sea, 7 and 8 May 1942 (38 hours) | Shoho sunk, Shokaku bombed; Lexington lost, Yorktown bombed, Neosho and Sims sunk; about 90 Japanese aircraft and 70 American | Neosho sunk in every seed and Sims in four of five; Shoho in one of five; an Allied carrier lost in one of thirty; 21 Japanese aircraft and 26 American |
+| Eastern Solomons, 24 August 1942 | Ryujo sunk; Enterprise bombed; about 75 Japanese aircraft and 20 American | Enterprise sunk in two seeds of five; a Japanese carrier lost in one of six; 38 Japanese aircraft and 46 American |
+| Santa Cruz, 26 October 1942 | Hornet lost, Enterprise bombed; Shokaku and Zuiho bombed out of action; about 100 Japanese aircraft and 80 American | 0.43 Allied carriers lost; 0.66 Japanese lost and 0.7 more unable to fly; 110 Japanese aircraft and 78 American |
+
+- **Santa Cruz is close to the day** in aircraft and in carriers hit.
+- **At Coral Sea and Eastern Solomons the carriers too seldom find each other.** A morning search and one after
+  noon, twelve aircraft over the whole circle, pass the enemy about half the time; the strikes that do fly go at
+  the oiler, the light carrier's force or a base. Ryujo is not the bait she was.
+- A scout now holds what she finds until her fuel sends her home (four hours at most; it was forty minutes), and
+  one that comes on a force on her homeward leg stays with it. Before, no scout in these benches shadowed
+  anything: each sighting was made on the way home, where the rule did not apply.
 
 ## Headless wars as run
 

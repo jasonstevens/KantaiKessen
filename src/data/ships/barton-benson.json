@@ -8,6 +8,16 @@
     "base": "noumea",
     "fix": "recorded"
   },
+  "sensors": [
+    {
+      "sensor": "usn-sc",
+      "from": "1942-06-01"
+    },
+    {
+      "sensor": "usn-fd",
+      "from": "1942-06-01"
+    }
+  ],
   "fate": {
     "kind": "sunk",
     "date": "1942-11-13",
@@ -15,5 +25,6 @@
   },
   "sources": [
     "Wikipedia, \"USS Barton (DD-599)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+  ],
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

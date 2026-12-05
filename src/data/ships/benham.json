@@ -3,6 +3,16 @@
   "class": "benham",
   "navy": "unitedStates",
   "commissioned": "1939-02-02",
+  "sensors": [
+    {
+      "sensor": "usn-sc",
+      "from": "1942-06-01"
+    },
+    {
+      "sensor": "usn-fd",
+      "from": "1942-06-01"
+    }
+  ],
   "fate": {
     "kind": "scuttled",
     "date": "1942-11-15",
@@ -10,5 +20,6 @@
   },
   "sources": [
     "Wikipedia, \"USS Benham (DD-397)\", and the works it cites: commissioning and fate, read from the article's summary box."
-  ]
+  ],
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

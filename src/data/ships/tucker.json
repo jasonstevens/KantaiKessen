@@ -3,11 +3,22 @@
   "class": "mahan",
   "navy": "unitedStates",
   "commissioned": "1936-07-23",
+  "sensors": [
+    {
+      "sensor": "usn-sc",
+      "from": "1942-06-01"
+    },
+    {
+      "sensor": "usn-sg",
+      "from": "1943-04-01"
+    }
+  ],
   "fate": {
     "kind": "survived",
     "how": "Struck mine off Espiritu Santo, New Hebrides, 4August"
   },
   "sources": [
     "Wikipedia, \"USS Tucker (DD-374)\", and the works it cites: commissioning and fate, read from the article's summary box."
-  ]
+  ],
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

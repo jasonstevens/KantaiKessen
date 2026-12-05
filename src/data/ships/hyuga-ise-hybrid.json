@@ -8,13 +8,17 @@
     "base": "sasebo",
     "fix": "estimated"
   },
-  "convertedFrom": "hyuga",
   "sensors": [
     {
       "sensor": "ijn-type-22",
       "from": "1942-05-01"
+    },
+    {
+      "sensor": "ijn-type-21",
+      "from": "1943-11-30"
     }
   ],
+  "convertedFrom": "hyuga",
   "fate": {
     "kind": "sunk",
     "date": "1945-07-24",
@@ -25,5 +29,6 @@
     "Wikipedia, \"Japanese battleship Hyūga\", and the works it cites.",
     "From memory: the first Type 22 set, fitted for trial in May 1942.",
     "The days she went into the yard and came out rebuilt are from memory, with no source open: UNSURE."
-  ]
+  ],
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

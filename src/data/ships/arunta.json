@@ -3,10 +3,17 @@
   "class": "tribal-class",
   "navy": "australia",
   "commissioned": "1942-03-30",
+  "sensors": [
+    {
+      "sensor": "rn-type-273",
+      "from": "1943-01-01"
+    }
+  ],
   "fate": {
     "kind": "survived"
   },
   "sources": [
     "Wikipedia, \"HMAS Arunta (I30)\", and the works it cites: commissioning and fate, read from the article's summary box."
-  ]
+  ],
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

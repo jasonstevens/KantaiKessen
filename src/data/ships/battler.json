@@ -8,11 +8,18 @@
     "base": "colombo",
     "fix": "recorded"
   },
+  "sensors": [
+    {
+      "sensor": "rn-type-273",
+      "from": "1942-10-31"
+    }
+  ],
   "fate": {
     "kind": "survived",
     "how": "Allocated to the Royal Navy * Transferred to the Royal Navy"
   },
   "sources": [
     "Wikipedia, \"HMS Battler (D18)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+  ],
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

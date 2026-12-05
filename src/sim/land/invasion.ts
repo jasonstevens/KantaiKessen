@@ -93,6 +93,7 @@ export function capture(state: SimState, world: World, base: BaseState, to: Side
   base.oilTons = Math.round(base.oilTons / 2)
   base.suppliesTons = Math.round(base.suppliesTons / 2) + (base.ashore?.suppliesTons ?? 0)
   delete base.ashore
+  delete base.landedOn
   delete base.building
   tell(state, { side: to, kind: 'baseCaptured', baseId: base.id, position })
   tell(state, { side: from, kind: 'baseLost', baseId: base.id, position })
@@ -147,6 +148,7 @@ export function hourOfLandings(state: SimState, world: World): void {
     }
     if (base.ashore && base.ashore.side !== taskForce.side) continue
     base.ashore ??= { side: taskForce.side, troops: [], since: state.time, suppliesTons: 0 }
+    base.landedOn = state.time
     const already = menOf(base.ashore.troops)
     const lost = menOf(wave) * Math.min(WORST_WAVE_LOSS, (0.03 * defenders) / Math.max(1, already + menOf(wave))) * (0.5 + nextRandom(state.random, state.seed, 'land'))
     addTroops(base.ashore.troops, lose(wave, lost))

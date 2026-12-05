@@ -3,6 +3,16 @@
   "class": "aoba",
   "navy": "japan",
   "commissioned": "1927-09-20",
+  "sensors": [
+    {
+      "sensor": "ijn-type-21",
+      "from": "1943-04-01"
+    },
+    {
+      "sensor": "ijn-type-22",
+      "from": "1943-10-01"
+    }
+  ],
   "fate": {
     "kind": "sunk",
     "date": "1945-07-24",
@@ -12,5 +22,5 @@
     "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Aoba: Tabular Record of Movement\" (aoba_t.htm).",
     "Wikipedia, \"Japanese cruiser Aoba\", and the works it cites."
   ],
-  "notes": "The date is the day she settled on the bottom (tabular record); the hulk was hit again on 28 July, the date Wikipedia gives."
+  "notes": "The date is the day she settled on the bottom (tabular record); the hulk was hit again on 28 July, the date Wikipedia gives. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

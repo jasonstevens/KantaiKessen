@@ -8,11 +8,18 @@
     "base": "sydney",
     "fix": "recorded"
   },
+  "sensors": [
+    {
+      "sensor": "rn-type-273",
+      "from": "1945-02-08"
+    }
+  ],
   "fate": {
     "kind": "survived",
     "how": "Sold for scrap, September"
   },
   "sources": [
     "Wikipedia, \"HMS Pioneer (R76)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+  ],
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

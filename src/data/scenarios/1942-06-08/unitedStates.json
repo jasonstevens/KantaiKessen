@@ -980,6 +980,38 @@
         "date": "1942-07-30",
         "base": "pearl-harbor"
       }
+    },
+    {
+      "ship": "lang",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1942-06-19",
+        "base": "san-diego"
+      }
+    },
+    {
+      "ship": "stack",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1942-06-19",
+        "base": "san-diego"
+      }
+    },
+    {
+      "ship": "sterett",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1942-06-19",
+        "base": "san-diego"
+      }
+    },
+    {
+      "ship": "wilson",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1942-06-19",
+        "base": "san-diego"
+      }
     }
   ],
   "sources": [

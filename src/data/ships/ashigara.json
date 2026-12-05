@@ -3,6 +3,16 @@
   "class": "myoko",
   "navy": "japan",
   "commissioned": "1929-08-20",
+  "sensors": [
+    {
+      "sensor": "ijn-type-21",
+      "from": "1943-04-01"
+    },
+    {
+      "sensor": "ijn-type-22",
+      "from": "1943-10-01"
+    }
+  ],
   "fate": {
     "kind": "sunk",
     "date": "1945-06-08",
@@ -12,5 +22,5 @@
     "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Ashigara: Tabular Record of Movement\" (ashigara_t.htm).",
     "Wikipedia, \"Japanese cruiser Ashigara\", and the works it cites."
   ],
-  "notes": "The tabular record heads the entry 7 June 1945, the day she sailed from Batavia; she was torpedoed and sank on 8 June."
+  "notes": "The tabular record heads the entry 7 June 1945, the day she sailed from Batavia; she was torpedoed and sank on 8 June. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

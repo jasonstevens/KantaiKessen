@@ -3,6 +3,16 @@
   "class": "tone",
   "navy": "japan",
   "commissioned": "1939-05-20",
+  "sensors": [
+    {
+      "sensor": "ijn-type-21",
+      "from": "1943-04-01"
+    },
+    {
+      "sensor": "ijn-type-22",
+      "from": "1943-10-01"
+    }
+  ],
   "fate": {
     "kind": "sunk",
     "date": "1944-10-25",
@@ -12,5 +22,5 @@
     "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Chikuma: Tabular Record of Movement\" (chikuma_t.htm).",
     "Wikipedia, \"Japanese cruiser Chikuma (1938)\", and the works it cites."
   ],
-  "notes": "The tabular record has her capsize and sink after the aircraft torpedo hits; other accounts have the destroyer Nowaki scuttle her."
+  "notes": "The tabular record has her capsize and sink after the aircraft torpedo hits; other accounts have the destroyer Nowaki scuttle her. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

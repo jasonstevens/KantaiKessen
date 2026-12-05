@@ -1,11 +1,12 @@
 /**
  * Plays the war without a browser, each side's staff against the other's, and prints what happened:
  *
- *   node scripts/headless.ts [days] [scenario] [--engaged] [--log]
+ *   node scripts/headless.ts [days] [scenario] [--seed=1] [--engaged] [--log] [--causes]
  *
  * Each month it prints the bases that changed hands and the ships each side lost, beside what history has for the
  * same month (from the dates in `bases/` and the fates in `ships/`). `--log` prints the staff's landings and the
- * bases taken as they happen. How long the run took is printed for interest; it is held to no target.
+ * bases taken as they happen. It ends with each side's losses by type of ship beside history's for the same days,
+ * so runs of several seeds can be set side by side; `--causes` adds how each side's ships went down. How long the run took is printed for interest; it is held to no target.
  */
 import { SECONDS_PER_DAY, formatTime } from '../src/sim/core/clock.ts'
 import { sideOf, timeOfDate } from '../src/sim/data/check.ts'
@@ -17,7 +18,7 @@ import { loadWorld } from '../src/sim/world/testWorld.ts'
 
 const days = Number(process.argv[2] ?? 1350)
 const world = loadWorld()
-const state = createWar(world, process.argv.slice(3).find(argument => !argument.startsWith('--')) ?? '1941-12-08', 1)
+const state = createWar(world, process.argv.slice(3).find(argument => !argument.startsWith('--')) ?? '1941-12-08', Number(process.argv.find(argument => argument.startsWith('--seed='))?.slice(7) ?? 1))
 const log = process.argv.includes('--log')
 
 /** With --engaged, prints the forces in action after any day spent mostly in action, to find fights that never end. */
@@ -84,6 +85,7 @@ function month(): void {
 }
 
 const began = performance.now()
+const startedAt = state.time
 for (let day = 0; day < days; day++) {
   const until = state.time + SECONDS_PER_DAY
   let hot = 0
@@ -121,3 +123,29 @@ const seconds = (performance.now() - began) / 1000
 const held = { allies: 0, japan: 0 }
 for (const base of state.bases) held[base.side]++
 console.log(`\n${days} days to ${formatTime(state.time)} in ${seconds.toFixed(1)} s (${hotSeconds} s of it in action): Allies hold ${held.allies} bases and Japan ${held.japan}; ${state.taskForces.length} task forces at sea.`)
+
+/** Each side's losses over the whole run by type of ship, beside history's for the same days. */
+const whole = history(startedAt, state.time)
+const typeOf = (id: string): string => classOf(world.data, id)?.type ?? 'unknown'
+for (const side of ['allies', 'japan'] as const) {
+  const mine = [...sunk].filter(id => state.ships.find(ship => ship.id === id)?.side === side)
+  const types = [...new Set([...mine, ...whole.lost[side]].map(typeOf))].sort()
+  console.log(`${side} lost by type (history): ${types.map(type => `${type} ${mine.filter(id => typeOf(id) === type).length} (${whole.lost[side].filter(id => typeOf(id) === type).length})`).join(', ')}`)
+}
+
+/** How each side's ships went down, with --causes: the cause as the sinking recorded it, shorn of names and places. */
+if (process.argv.includes('--causes')) {
+  for (const side of ['allies', 'japan'] as const) {
+    const causes = new Map<string, number>()
+    for (const ship of state.ships) {
+      if (!ship.sunk || ship.side !== side || ship.id.includes('~')) continue
+      // What hit her: whichever of shells, bombs and torpedoes she took, a torpedo counting as ten shells and a bomb as four.
+      const hits = { shells: ship.damage?.shellHits ?? 0, bombs: 4 * (ship.damage?.bombHits ?? 0), torpedoes: 10 * (ship.damage?.torpedoHits ?? 0) }
+      const most = Object.entries(hits).sort((a, b) => b[1] - a[1])[0]
+      const from = most && most[1] > 0 ? `, mostly ${most[0]}` : ''
+      const key = `${typeOf(ship.id) === 'submarine' ? 'submarine' : HEAVY.has(typeOf(ship.id)) ? 'heavy ship' : 'light ship'}: ${ship.sunk.how.replace(/ (at|off|by|in|of) .*/, '')}${from}`
+      causes.set(key, (causes.get(key) ?? 0) + 1)
+    }
+    console.log(`${side} lost by cause: ${[...causes].sort((a, b) => b[1] - a[1]).map(([cause, count]) => `${cause} ${count}`).join('; ')}`)
+  }
+}

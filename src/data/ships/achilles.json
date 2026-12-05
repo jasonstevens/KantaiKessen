@@ -3,6 +3,16 @@
   "class": "leander",
   "navy": "newZealand",
   "commissioned": "1933-10-10",
+  "sensors": [
+    {
+      "sensor": "rn-type-273",
+      "from": "1942-03-01"
+    },
+    {
+      "sensor": "rn-type-284",
+      "from": "1942-03-01"
+    }
+  ],
   "fate": {
     "kind": "survived",
     "how": "Returned to the Royal Navy in 1946; sold to India as Delhi in 1948"
@@ -12,5 +22,5 @@
     "uboat.net, Allied Warships: HMNZS Achilles.",
     "S. D. Waters, The Royal New Zealand Navy (Official History of New Zealand in the Second World War, 1956)."
   ],
-  "notes": "First commissioned in the Royal Navy on 10 October 1933 and recommissioned for the New Zealand Division on 31 March 1936 (uboat.net gives 24 March 1936). The Royal New Zealand Navy was formed on 1 October 1941."
+  "notes": "First commissioned in the Royal Navy on 10 October 1933 and recommissioned for the New Zealand Division on 31 March 1936 (uboat.net gives 24 March 1936). The Royal New Zealand Navy was formed on 1 October 1941. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

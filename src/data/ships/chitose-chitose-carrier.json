@@ -8,6 +8,16 @@
     "base": "sasebo",
     "fix": "estimated"
   },
+  "sensors": [
+    {
+      "sensor": "ijn-type-21",
+      "from": "1944-01-01"
+    },
+    {
+      "sensor": "ijn-type-22",
+      "from": "1944-01-01"
+    }
+  ],
   "convertedFrom": "chitose",
   "fate": {
     "kind": "sunk",
@@ -16,5 +26,6 @@
   "sources": [
     "Wikipedia, \"Japanese aircraft carrier Chitose\", and the works it cites: commissioning and fate from the article's summary box.",
     "The days she went into the yard and came out rebuilt are from memory, with no source open: UNSURE."
-  ]
+  ],
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

@@ -8,6 +8,16 @@
     "base": "pearl-harbor",
     "fix": "recorded"
   },
+  "sensors": [
+    {
+      "sensor": "usn-sc",
+      "from": "1944-02-11"
+    },
+    {
+      "sensor": "usn-sg",
+      "from": "1944-02-11"
+    }
+  ],
   "fate": {
     "kind": "scuttled",
     "date": "1945-01-04",
@@ -15,5 +25,6 @@
   },
   "sources": [
     "Wikipedia, \"USS Ommaney Bay (CVE-79)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+  ],
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

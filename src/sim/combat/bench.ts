@@ -32,6 +32,8 @@ export interface BenchForce {
 
 export interface BenchOutcome {
   sunk: string[]
+  /** Ships afloat and abandoned: lost, though nothing here scuttles them. */
+  abandoned: string[]
   /** Ships left unable to make half their speed or to fire their main battery. */
   crippled: string[]
   /** Ships hit at all. */
@@ -81,7 +83,7 @@ export function benchState(world: World, seed: number, time: SimTime, forces: Be
 
 /** Plays a bench for a number of minutes and counts what happened to each side. */
 export function runBench(world: World, state: SimState, minutes: number): Record<Side, BenchOutcome> {
-  const outcome: Record<Side, BenchOutcome> = { allies: { sunk: [], crippled: [], hit: [], shells: 0, torpedoes: 0, shellHits: 0, torpedoHits: 0 }, japan: { sunk: [], crippled: [], hit: [], shells: 0, torpedoes: 0, shellHits: 0, torpedoHits: 0 } }
+  const outcome: Record<Side, BenchOutcome> = { allies: { sunk: [], abandoned: [], crippled: [], hit: [], shells: 0, torpedoes: 0, shellHits: 0, torpedoHits: 0 }, japan: { sunk: [], abandoned: [], crippled: [], hit: [], shells: 0, torpedoes: 0, shellHits: 0, torpedoHits: 0 } }
   advanceSeconds(state, world, minutes * 60)
   for (const ship of state.ships) {
     const found = modelOf(world.data, ship.id)
@@ -92,6 +94,7 @@ export function runBench(world: World, state: SimState, minutes: number): Record
     side.shellHits += ship.damage?.shellHits ?? 0
     side.torpedoHits += ship.damage?.torpedoHits ?? 0
     if (ship.sunk) side.sunk.push(ship.id)
+    else if (ship.damage?.abandoned !== undefined) side.abandoned.push(ship.id)
     else if (ship.damage) {
       side.hit.push(ship.id)
       const now = condition(found.shipClass, found.model, ship.damage)

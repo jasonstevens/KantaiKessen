@@ -3,11 +3,18 @@
   "class": "minekaze",
   "navy": "japan",
   "commissioned": "1922-11-11",
+  "sensors": [
+    {
+      "sensor": "ijn-type-22",
+      "from": "1944-04-01"
+    }
+  ],
   "fate": {
     "kind": "survived",
     "how": "Prize of war to ROC Navy"
   },
   "sources": [
     "Wikipedia, \"Japanese destroyer Namikaze\", and the works it cites: commissioning and fate, read from the article's summary box."
-  ]
+  ],
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

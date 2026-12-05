@@ -8,6 +8,16 @@
     "base": "pearl-harbor",
     "fix": "recorded"
   },
+  "sensors": [
+    {
+      "sensor": "usn-sc",
+      "from": "1943-10-23"
+    },
+    {
+      "sensor": "usn-sg",
+      "from": "1943-10-23"
+    }
+  ],
   "fate": {
     "kind": "sunk",
     "date": "1944-10-25",
@@ -15,5 +25,6 @@
   },
   "sources": [
     "Wikipedia, \"USS St. Lo (CVE-63)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+  ],
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

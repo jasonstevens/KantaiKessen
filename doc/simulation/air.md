@@ -56,7 +56,8 @@ Code in `src/sim/air/`; orders in `src/sim/command.ts` (`OrderSearch`, `OrderStr
   5 January 1943, when the proximity fuze was first used in action.
 - **Attacks** go in by sections of three. Chance of a hit for each aircraft
   before fire, fighters, cloud, the target's speed and the pilots' experience: torpedo 0.11, dive bombing 0.25,
-  level bombing 0.008 a bomb on a ship under way and 0.05 on one stopped. Bombs go through the damage model
+  level bombing 0.008 a bomb on a ship under way and 0.02 on one lying still (0.05 until 5 December 2026: Allied
+  bombers were sinking some twenty Japanese ships in port in the first 200 days). Bombs go through the damage model
   (`applyBombHit`, `applyNearMiss` in `src/sim/combat/damage.ts`): the deck armour is tested, a bomb that holes a
   flight deck closes it until it is plated over, and fuelled and armed aircraft aboard feed the fire (a Japanese
   hangar counted three times as loaded as an American one). A carrier whose hangars are all ablaze is abandoned.

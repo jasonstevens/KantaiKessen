@@ -1,0 +1,24 @@
+{
+  "name": "Jan van Amstel-class minesweeper",
+  "navy": "netherlands",
+  "kind": "minesweeper",
+  "tons": 460,
+  "speedKnots": 15,
+  "enduranceNmi": 1600,
+  "guns": [
+    {
+      "gun": "rnln-8-8cm-45-no-2",
+      "barrels": 1
+    },
+    {
+      "gun": "rnln-12-7mm-62-vickers",
+      "barrels": 4
+    }
+  ],
+  "depthCharges": 20,
+  "crew": 45,
+  "sources": [
+    "Entered from memory, with no source open: UNSURE."
+  ],
+  "notes": "UNSURE. Her gun was a 7.5 cm, which the data has not: the 8.8 cm stands for it."
+}

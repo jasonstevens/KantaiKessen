@@ -3,6 +3,16 @@
   "class": "new-orleans",
   "navy": "unitedStates",
   "commissioned": "1934-04-28",
+  "sensors": [
+    {
+      "sensor": "usn-sc",
+      "from": "1942-06-01"
+    },
+    {
+      "sensor": "usn-fc",
+      "from": "1942-06-01"
+    }
+  ],
   "fate": {
     "kind": "sunk",
     "date": "1942-08-09",
@@ -11,5 +21,6 @@
   "sources": [
     "Wikipedia, \"USS Astoria (CA-34)\": commissioning and fate.",
     "Dictionary of American Naval Fighting Ships, \"Astoria\" (CA-34), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs."
-  ]
+  ],
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

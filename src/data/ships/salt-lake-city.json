@@ -3,6 +3,20 @@
   "class": "pensacola",
   "navy": "unitedStates",
   "commissioned": "1929-12-11",
+  "sensors": [
+    {
+      "sensor": "usn-sc",
+      "from": "1942-06-01"
+    },
+    {
+      "sensor": "usn-fc",
+      "from": "1942-06-01"
+    },
+    {
+      "sensor": "usn-sg",
+      "from": "1943-01-01"
+    }
+  ],
   "fate": {
     "kind": "expended",
     "date": "1948-05-25",
@@ -11,5 +25,6 @@
   "sources": [
     "Wikipedia, \"USS Salt Lake City (CA-25)\": commissioning and fate.",
     "Dictionary of American Naval Fighting Ships, \"Salt Lake City\" (CA-25), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs."
-  ]
+  ],
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

@@ -3,11 +3,18 @@
   "class": "scott-class",
   "navy": "australia",
   "commissioned": "1918-12-21",
+  "sensors": [
+    {
+      "sensor": "rn-type-273",
+      "from": "1943-01-01"
+    }
+  ],
   "fate": {
     "kind": "survived",
     "how": "Transferred to the Royal Australian Navy in 1933"
   },
   "sources": [
     "Wikipedia, \"HMAS Stuart (D00)\", and the works it cites: commissioning and fate, read from the article's summary box."
-  ]
+  ],
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

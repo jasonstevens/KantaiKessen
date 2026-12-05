@@ -3,6 +3,16 @@
   "class": "bagley",
   "navy": "unitedStates",
   "commissioned": "1937-08-16",
+  "sensors": [
+    {
+      "sensor": "usn-sc",
+      "from": "1942-06-01"
+    },
+    {
+      "sensor": "usn-sg",
+      "from": "1943-04-01"
+    }
+  ],
   "fate": {
     "kind": "expended",
     "date": "1948-03-22",
@@ -10,5 +20,6 @@
   },
   "sources": [
     "Wikipedia, \"USS Mugford (DD-389)\", and the works it cites: commissioning and fate, read from the article's summary box."
-  ]
+  ],
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

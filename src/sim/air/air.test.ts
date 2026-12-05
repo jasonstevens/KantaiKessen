@@ -445,3 +445,48 @@ describe('the air war as a whole', () => {
     expect(totals.japanBombs).toBeGreaterThan(totals.alliesBombs)
   }, 60_000)
 })
+
+describe('the other air benches', () => {
+  /** A bench over a few seeds: what each side lost and took, a seed. */
+  function spread(key: string, seeds: number) {
+    const bench = AIR_BENCHES[key]!
+    const totals = { allies: { carriers: 0, aircraft: 0, hits: 0 }, japan: { carriers: 0, aircraft: 0, hits: 0 } }
+    const sunkIn = new Map<string, number>()
+    for (let seed = 1; seed <= seeds; seed++) {
+      const outcome = runAirBench(world, airBenchState(world, seed, bench), bench.hours)
+      for (const side of ['allies', 'japan'] as const) {
+        totals[side].carriers += (outcome[side].carriersSunk + outcome[side].carriersAbandoned + outcome[side].carriersOut) / seeds
+        totals[side].aircraft += outcome[side].aircraftLost / seeds
+        totals[side].hits += (outcome[side].bombHits + outcome[side].torpedoHits) / seeds
+        for (const id of outcome[side].sunk) sunkIn.set(id, (sunkIn.get(id) ?? 0) + 1)
+      }
+    }
+    return { ...totals, sunkIn }
+  }
+
+  it('Coral Sea: both sides strike, and the oiler and her destroyer are found', () => {
+    const { allies, japan, sunkIn } = spread('coralSea', 5)
+    expect(sunkIn.get('neosho') ?? 0).toBeGreaterThan(2)
+    expect(allies.hits).toBeGreaterThan(5)
+    expect(japan.hits).toBeGreaterThan(1)
+    expect(allies.carriers).toBeLessThan(1.5)
+  }, 60_000)
+
+  it('Eastern Solomons: aircraft lost on both sides, and neither fleet destroyed', () => {
+    const { allies, japan } = spread('easternSolomons', 5)
+    expect(allies.aircraft).toBeGreaterThan(10)
+    expect(japan.aircraft).toBeGreaterThan(10)
+    expect(allies.carriers).toBeLessThan(1.5)
+    expect(japan.carriers).toBeLessThan(1.5)
+  }, 60_000)
+
+  it('Santa Cruz: about a hundred Japanese aircraft and eighty American, with carriers hit on both sides', () => {
+    const { allies, japan } = spread('santaCruz', 5)
+    expect(japan.aircraft).toBeGreaterThan(60)
+    expect(japan.aircraft).toBeLessThan(170)
+    expect(allies.aircraft).toBeGreaterThan(40)
+    expect(allies.aircraft).toBeLessThan(140)
+    expect(allies.hits).toBeGreaterThan(4)
+    expect(japan.hits).toBeGreaterThan(4)
+  }, 60_000)
+})

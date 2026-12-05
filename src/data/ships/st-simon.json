@@ -8,6 +8,16 @@
     "base": "pearl-harbor",
     "fix": "estimated"
   },
+  "sensors": [
+    {
+      "sensor": "usn-sc",
+      "from": "1943-09-09"
+    },
+    {
+      "sensor": "usn-sg",
+      "from": "1943-09-09"
+    }
+  ],
   "fate": {
     "kind": "survived",
     "how": "Transferred to Royal Navy"
@@ -15,5 +25,5 @@
   "sources": [
     "Wikipedia, \"USS St. Simon (CVE-51)\", and the works it cites: commissioning and fate from the article's summary box."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

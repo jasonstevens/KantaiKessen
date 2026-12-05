@@ -3,11 +3,18 @@
   "class": "v-and-w-class",
   "navy": "australia",
   "commissioned": "1917-10-17",
+  "sensors": [
+    {
+      "sensor": "rn-type-273",
+      "from": "1943-01-01"
+    }
+  ],
   "fate": {
     "kind": "survived",
     "how": "Scuttled off Sydney in 1948"
   },
   "sources": [
     "Wikipedia, \"HMAS Vendetta (D69)\", and the works it cites: commissioning and fate, read from the article's summary box."
-  ]
+  ],
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

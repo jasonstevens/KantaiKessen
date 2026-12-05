@@ -3,6 +3,12 @@
   "class": "kitakami",
   "navy": "japan",
   "commissioned": "1921-04-15",
+  "sensors": [
+    {
+      "sensor": "ijn-type-22",
+      "from": "1943-10-01"
+    }
+  ],
   "fate": {
     "kind": "survived",
     "date": "1945-11-30",
@@ -12,5 +18,5 @@
     "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Kitakami: Tabular Record of Movement\" (kitakami_t.htm).",
     "Wikipedia, \"Japanese cruiser Kitakami\", and the works it cites."
   ],
-  "notes": "The fate date is her removal from the Navy List."
+  "notes": "The fate date is her removal from the Navy List. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }
