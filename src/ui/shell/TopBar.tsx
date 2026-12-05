@@ -39,7 +39,7 @@ export function TopBar(props: TopBarProps) {
       <time className="clock">{formatTime(props.time)} GMT</time>
       <div className="telegraph" role="group" aria-label="Time compression">
         <button type="button" className="telegraph-stop" aria-label="Stop" aria-pressed={props.paused} onClick={() => props.onPaused(true)}>
-          Stop<small>{props.paused ? 'paused' : 'the clock'}</small>
+          Stop<small>paused</small>
         </button>
         {COMPRESSIONS.map(value => (
           <button
