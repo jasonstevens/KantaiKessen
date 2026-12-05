@@ -162,6 +162,8 @@ Each step ends in something that runs. Steps 3b and 5 to 8 can go to parallel se
     heights. Not in the drawing, and so not in her record: the six-inch guns in their battery, boats, and the
     tiers of the tower bridge beyond stretches of their edges. She is in the study page, not yet judged by the
     user.
+    The user owns a book of her detailed plans (5 December 2026: "we can come back to this later"): she is to be
+    redone from those when they take it up, so nothing more is spent on the line drawing meanwhile.
 - **Real weather.** Replace the generated weather with the war's own, in the layers `doc/simulation/weather.md`
   sets out: the ERA5 reanalysis for 1941 to 1945 cut to the chart, the typhoon tracks of IBTrACS over it, and
   conditions recorded in action reports over those. The user has a Copernicus licence for ERA5; the download needs
