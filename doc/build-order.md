@@ -44,6 +44,11 @@ Each step ends in something that runs. Steps 3b and 5 to 8 can go to parallel se
 
 ## Roadmapped for later
 
+- **Aircraft that come into service as the war goes on** (the user's call, 5 December 2026: "we need new aircraft
+  to become available over time"). Today only the types of 1941 and 1942 are in the data, and a squadron keeps
+  the type it opens with, so a war run to 1945 is flown in the aircraft of 1942 (`doc/data/sources.md`,
+  "Aircraft and air groups"). It wants the later types' records, and a rule by which a squadron takes a newer
+  type once it is in service.
 - **Step 12: ships drawn from their real overheads** (the user's call, 5 December 2026: "we need a roadmap of how to
   get accurate / better ship graphics based on their real overheads"). Today a ship is drawn from her class's
   figures: hull to length and beam, turrets at their recorded stations, a flight deck to its recorded size,
@@ -185,7 +190,7 @@ None recorded.
   them, and the Japanese army's aircraft and its two air divisions of December 1941. Still missing:
   - each older ship's own radar refit dates (they are fitted by rule for now), and the Japanese Type 13;
   - many land-based air units after each start date;
-  - every aircraft type later than 1942, and a rule by which a squadron takes a newer one;
+  - every aircraft type later than 1942 ("Roadmapped for later");
   - the aircraft's radius, loads and ratings checked against published tables (the speeds and ranges of 30
     types were, on 5 December 2026; `doc/data/sources.md`).
 - **Step 4, setup and forces:** done. The game opens on its setup screen; the forces tree lists the side's task
