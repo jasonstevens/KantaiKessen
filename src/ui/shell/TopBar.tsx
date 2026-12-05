@@ -1,4 +1,5 @@
 import { formatTime } from '../../sim/core/clock.ts'
+import { FunctionIcon, type FunctionIconName } from '../symbols/FunctionIcon.tsx'
 import { COMPRESSIONS } from '../../worker/protocol.ts'
 import { Logo } from './Logo.tsx'
 
@@ -16,6 +17,25 @@ interface TopBarProps {
   onNewWar: () => void
   onSave: () => void
   onLoad: () => void
+}
+
+interface BarButtonProps {
+  icon: FunctionIconName
+  /** Its name, shown on hover and read to a screen reader. */
+  name: string
+  /** A count shown on its corner, where there is one. */
+  badge?: number
+  onClick: () => void
+}
+
+/** One of the bar's icon buttons. */
+function BarButton({ icon, name, badge, onClick }: BarButtonProps) {
+  return (
+    <button type="button" className="bar-button" title={name} aria-label={name} onClick={onClick}>
+      <FunctionIcon name={icon} height={22} />
+      {badge !== undefined && badge > 0 && <span className="bar-badge" aria-hidden>{badge}</span>}
+    </button>
+  )
 }
 
 /** Each speed by what a second of the player's time covers. One per line, slowest first. */
@@ -58,12 +78,16 @@ export function TopBar(props: TopBarProps) {
         ))}
       </div>
       <span className="spacer" />
-      <button type="button" onClick={props.onIntelligence}>Intelligence{props.contactsHeld > 0 ? ` (${props.contactsHeld})` : ''}</button>
-      <button type="button" onClick={props.onWar}>War</button>
-      <button type="button" onClick={props.onAlertSettings}>Alert settings</button>
-      <button type="button" onClick={props.onNewWar}>New war</button>
-      <button type="button" onClick={props.onSave}>Save game</button>
-      <button type="button" onClick={props.onLoad}>Load game</button>
+      <div className="bar-buttons" role="group" aria-label="This war">
+        <BarButton icon="binoculars" name={`Intelligence${props.contactsHeld > 0 ? ` (${props.contactsHeld})` : ''}`} badge={props.contactsHeld} onClick={props.onIntelligence} />
+        <BarButton icon="scales" name="War" onClick={props.onWar} />
+        <BarButton icon="bell" name="Alert settings" onClick={props.onAlertSettings} />
+      </div>
+      <div className="bar-buttons" role="group" aria-label="Wars">
+        <BarButton icon="pennant" name="New war" onClick={props.onNewWar} />
+        <BarButton icon="logSave" name="Save game" onClick={props.onSave} />
+        <BarButton icon="logLoad" name="Load game" onClick={props.onLoad} />
+      </div>
     </header>
   )
 }

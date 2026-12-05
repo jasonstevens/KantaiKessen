@@ -135,6 +135,10 @@
   panels are raised by a light and a dark edge, and the panels over the chart (a card, a sheet) have a rivet at
   each corner. The chart keeps its own colours. All of it is set in `:root` at the top of `src/ui/app.css`
   (`--grain`, `--raise`, `--rivets` and the colours); nothing else names a colour of the theme.
+- **The bar's buttons** (the user's call, 5 December 2026): icons alone at the bar's right, each named on hover:
+  "Intelligence" (binoculars, with the count of contacts held as a brass badge), "War" (scales) and "Alert
+  settings" (a ship's bell); then, past a rule, "New war" (a pennant and a plus), "Save game" and "Load game"
+  (the log).
 - **The clock's control** (the user's call, 5 December 2026): a strip in the top bar like an engine-order
   telegraph, "Stop" and then the six speeds, each named by what a second covers ("1 min a second", for 60×;
   the multiple is in its tooltip). The one in force is lit in brass, and "Stop" in red while the clock is
