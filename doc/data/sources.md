@@ -28,10 +28,15 @@ Naval Battles II's files.
 
 - **Source:** NOAA's ETOPO1 global relief model (public domain), one point to a minute of arc, from the ERDDAP
   server at `upwell.pfeg.noaa.gov` (dataset `etopo360`).
-- **Made by:** `node scripts/buildRelief.ts <folder>`, which fetches the chart's part of it into the folder (about
-  360 MB, kept there so a second run fetches nothing) and writes the chart's relief under `public/world/relief/`:
-  a picture of the sea and one of the land, each once whole at 15 pixels to a degree and as tiles at 30 and 60, with
-  `index.json` saying what there is. How they are painted and drawn: "The chart's land and sea" in
+- **Finer source:** NOAA's ETOPO 2022 (public domain), a cell to 15 seconds of arc, from the ERDDAP server at
+  `oceanwatch.pifsc.noaa.gov` (dataset `ETOPO_2022_v1_15s`). The user asked for finer detail (5 December 2026). It is
+  fetched and used only where ETOPO1 shows land or water shallower than 200 metres (575 of the chart's 988
+  five-degree blocks): the deep sea has no such detail to show.
+- **Made by:** `node scripts/buildRelief.ts <folder>`, which fetches the chart's part of both into the folder (about
+  360 MB and 3.3 GB, kept there so a second run fetches nothing) and writes the chart's relief under
+  `public/world/relief/`: a picture of the sea and one of the land, each once whole at 15 pixels to a degree and as
+  tiles at 30 and 60 from ETOPO1, and by land and shallows at 120 and 240 from ETOPO 2022, with `index.json` saying
+  what there is: 9,558 pictures, 72 MB. How they are painted and drawn: "The chart's land and sea" in
   `doc/interface.md`.
 - The downloaded elevations are not kept in the repo.
 - The depths and heights are drawn only: the simulation does not read them.

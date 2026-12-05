@@ -235,11 +235,12 @@ tinted by depth and only lightly modelled, so forces and names stay the loudest 
   - **The globe** has the relief too, from the whole-chart pictures, worked out for the globe's face roughly while
     it turns and pixel by pixel once it is still. While the chart morphs between Mercator and the globe (under a
     second) land and sea are flat colour.
-  - **Close in** the finest pictures are a pixel to a nautical mile, so at battle zoom the relief is soft: broad
-    tints with no detail. It does not fade out.
+  - **Close in** the finest pictures are four pixels to a nautical mile, by land and in water shallower than 200
+    metres (the user asked for finer detail than the first build's one to a mile). In the open sea they stay one
+    to a mile. Closer than that the relief is soft, and does not fade out.
   - **Night** is as it was: the same darkening laid over the relief.
-  - The relief is stood up more the further out the picture (seven times at the whole-chart level, one and a half
-    at the finest), as the study's two views were.
+  - The relief is stood up more the further out the picture (four times at the whole-chart level, one and a half at
+    60 pixels to a degree, true height at the two finest), as the study's two views were.
 - Until the pictures have loaded, or if they cannot be had, land and sea are flat colours near the relief's own
   middle tones.
 - Not built: the study's period chart (its option 4) as a second look, which the user thought "could be cool as an

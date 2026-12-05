@@ -13,6 +13,8 @@ interface Level {
   rows: number
   /** The tiles with any land in them, as "col-row": the only ones the land picture has. */
   land: string[]
+  /** The sea's tiles, where a level has only some of them (the finest, made only by land and shallows); undefined for all. */
+  sea?: string[]
 }
 
 interface Index {
@@ -27,7 +29,8 @@ export interface Relief {
   base: Record<ReliefLayer, HTMLImageElement>
   /** Tiles by "layer/level/col-row": the picture, or undefined while it is on its way. */
   tiles: Map<string, HTMLImageElement | undefined>
-  landTiles: Set<string>[]
+  /** Each level's tiles of each layer; undefined where a level has them all. */
+  held: Record<ReliefLayer, Set<string> | undefined>[]
   /** Called when a picture has arrived or been made, for the chart to draw again. */
   changed: () => void
   globe: Globe | undefined
@@ -39,7 +42,7 @@ const RADIANS = Math.PI / 180
 /** A finer level is used once the one below would be stretched more than this. */
 const STRETCH = 1.3
 /** Tiles kept; the least lately asked for go first. */
-const TILES_KEPT = 160
+const TILES_KEPT = 480
 /** On the globe the pictures are worked out a block of this many pixels at a time while it turns, then every pixel. */
 const GLOBE_MOVING = 4
 const GLOBE_SETTLED_MS = 350
@@ -58,7 +61,7 @@ function picture(path: string): Promise<HTMLImageElement> {
 export async function loadRelief(changed: () => void): Promise<Relief> {
   const index = await (await fetch(url('index.json'))).json() as Index
   const [sea, land] = await Promise.all([picture('sea.webp'), picture('land.webp')])
-  return { index, base: { land, sea }, tiles: new Map(), landTiles: index.levels.map(level => new Set(level.land)), changed, globe: undefined, scratch: document.createElement('canvas') }
+  return { index, base: { land, sea }, tiles: new Map(), held: index.levels.map(level => ({ land: new Set(level.land), sea: level.sea && new Set(level.sea) })), changed, globe: undefined, scratch: document.createElement('canvas') }
 }
 
 /** A tile's picture if it has come, asking for it if `fetch` and it has not been asked for. */
@@ -85,8 +88,8 @@ function tile(relief: Relief, layer: ReliefLayer, level: number, key: string, fe
 }
 
 /**
- * A layer of the relief over a Mercator view: the whole-chart picture, then the tiles of the level the zoom wants
- * where they have come, with any of the level between that are already held under them.
+ * A layer of the relief over a Mercator view: the whole-chart picture, then each level's tiles up to the level the
+ * zoom wants, as they come, the finer over the coarser.
  */
 function drawMercator(context: CanvasRenderingContext2D, relief: Relief, layer: ReliefLayer, view: ChartView, pixelRatio: number): void {
   const { k, x, y } = placement(view)
@@ -104,6 +107,10 @@ function drawMercator(context: CanvasRenderingContext2D, relief: Relief, layer: 
   if (shown <= index.base.pixelsPerDegree * STRETCH) return
   const found = index.levels.findIndex(level => shown <= level.pixelsPerDegree * STRETCH)
   const wanted = found === -1 ? index.levels.length - 1 : found
+  // The finest level up to the one wanted that covers the whole chart. Levels below it are drawn only if already held;
+  // it and those above it, which cover only land and shallows, are fetched.
+  let whole = 0
+  for (let at = 0; at <= wanted; at++) if (!index.levels[at]?.sea) whole = at
   for (let at = 0; at <= wanted; at++) {
     const level = index.levels[at] as Level
     const side = (index.tile / level.pixelsPerDegree) * RADIANS
@@ -114,8 +121,9 @@ function drawMercator(context: CanvasRenderingContext2D, relief: Relief, layer: 
     for (let row = firstRow; row <= lastRow; row++) {
       for (let col = firstCol; col <= lastCol; col++) {
         const key = `${col}-${row}`
-        if (layer === 'land' && !relief.landTiles[at]?.has(key)) continue
-        const image = tile(relief, layer, at, key, at === wanted)
+        const held = relief.held[at]?.[layer]
+        if (held && !held.has(key)) continue
+        const image = tile(relief, layer, at, key, at >= whole)
         // Without its edge of neighbours' pixels, which are there only for the smoothing to draw on.
         if (image) context.drawImage(image, index.gutter, index.gutter, index.tile, index.tile, west + col * side, north + row * side, side, side)
       }
