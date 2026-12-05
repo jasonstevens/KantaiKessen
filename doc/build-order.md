@@ -35,7 +35,7 @@ Each step ends in something that runs. Steps 3b and 5 to 8 can go to parallel se
 10. **The war.** Score against history, endings, the war panel; tuning from headless wars.
 11. **UI optimisation and theming.** The end step (the user's call, 5 December 2026: "an end step of
     optimising the ui", "UI optimisation and theming"). What it covers is settled with the user part by part. Built: the
-    messages strip, a task force's card and sheets with their icons, and the chart's icon controls
+    messages strip, a task force's card and sheets with their icons, the chart's icon controls and the deck grey theme
     (`doc/interface.md`). Not yet: the ship, base and contact panels, and whatever else the user names.
 12. **Ships drawn from their real overheads.** Tracing each class from her plan and building the study's
     drawing into the chart (the user's call, 5 December 2026: "Rename item 3 as Step 12. It's a major item

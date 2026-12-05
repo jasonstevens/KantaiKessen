@@ -127,6 +127,11 @@
     dividers, a Dauntless from above, Enterprise with aircraft on deck, Nagato, two shells and a drum, sun and
     cloud over waves. Their sources are in `art/silhouettes/README.md`.
   - The ship, base and contact panels are still single panels.
+- **Theme: deck grey** (the user's call, 5 December 2026): the interface is the charcoal of painted steel, not
+  dark blue, with brass for what is pressed or chosen. Every bar and panel carries a fine grain, buttons and
+  panels are raised by a light and a dark edge, and the panels over the chart (a card, a sheet) have a rivet at
+  each corner. The chart keeps its own colours. All of it is set in `:root` at the top of `src/ui/app.css`
+  (`--grain`, `--raise`, `--rivets` and the colours); nothing else names a colour of the theme.
 - **Context panel (right)**, by selection:
   - Task force: ships, mission, route, speed, formation, fuel and ammunition, orders.
   - Ship: state, speed and heading; the conn (course, engine telegraph, target, hold or open fire, torpedoes,
