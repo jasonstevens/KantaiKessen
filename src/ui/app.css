@@ -928,6 +928,53 @@ dd {
   max-width: 460px;
 }
 
+/* A carrier on the "Flight deck" sheet: her deck drawn at the left, the counts beside it. */
+.sheet-body > .sheet-carrier {
+  flex: 1 1 560px;
+  max-width: 760px;
+}
+
+.sheet-carrier .flight-deck {
+  display: grid;
+  grid-template-columns: minmax(260px, 380px) minmax(200px, 1fr);
+  grid-template-rows: auto auto 1fr;
+  align-items: start;
+  gap: 0 20px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.sheet-carrier .flight-deck > h3 {
+  display: none;
+}
+
+.sheet-carrier .flight-deck > .warning {
+  grid-column: 1 / -1;
+}
+
+.sheet-carrier .flight-deck svg {
+  grid-column: 1;
+  grid-row: 2;
+  margin: 0;
+}
+
+.sheet-carrier .deck-table {
+  grid-column: 2;
+  grid-row: 2 / span 2;
+  width: auto;
+}
+
+.sheet-carrier .flight-deck > .hint {
+  grid-column: 1;
+  grid-row: 3;
+  margin: 6px 0 0;
+}
+
+.sheet-carrier .deck-table td:last-child {
+  padding-left: 6px;
+}
+
 .sheet-body h4 {
   margin: 0 0 6px;
   font-size: 13px;
@@ -1375,6 +1422,11 @@ button.link {
 .deck-plane.armed {
   stroke: #ff5a4a;
   stroke-width: 0.9;
+}
+
+.deck-table th {
+  padding-right: 10px;
+  white-space: nowrap;
 }
 
 .deck-table tr.none {

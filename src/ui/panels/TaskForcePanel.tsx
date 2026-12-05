@@ -210,7 +210,7 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
             )}
             {sheet === 'airOperations' && props.air}
             {sheet === 'flightDeck' && carriers.map(ship => (
-              <section key={ship.id}>
+              <section key={ship.id} className="sheet-carrier">
                 <h4>{shipTitle(ship)}</h4>
                 {ship.deck && <FlightDeck deck={ship.deck} />}
               </section>
