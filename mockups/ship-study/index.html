@@ -23,13 +23,15 @@
   </head>
   <body>
     <main>
-      <h1>Ship study: Enterprise and Nagato</h1>
+      <h1>Ship study: Enterprise, Nagato and Warspite</h1>
       <p>
         Both ships are traced from wartime recognition manuals in the public domain, part by part with heights, and
         drawn from those records by the page: nothing here is a picture file. Tick “Tracing over the plan” to check
         the tracing against its source. Nagato has been redone from the 600 dpi scan of her plan, outlined by
         script; <a href="trace.html?ship=nagato&amp;from=36&amp;to=70">the tracing check</a> shows her record over the
-        plan stretch by stretch. Enterprise is still the first tracing.
+        plan stretch by stretch. Warspite is traced the same way from a line drawing, which shows less than Nagato's
+        shaded plan; <a href="trace.html?ship=warspite&amp;from=40&amp;to=72&amp;smooth=0">her tracing check</a>. Enterprise is
+        still the first tracing.
       </p>
       <div class="controls">
         <label>Sun from <input id="bearing" type="range" min="0" max="359" value="315" /><output id="bearingOut"></output></label>
@@ -72,11 +74,30 @@
         <figure><img src="source/nagato-sheet.jpg" alt="ONI 41-42's sheet for the Nagato class" /></figure>
       </details>
 
+      <h2>HMS Warspite</h2>
+      <canvas id="warspite" data-ship="warspite"></canvas>
+      <figure>
+        <img src="../../art/plans/warspite-fm-30-50.jpg" alt="The plan of Warspite in ONI 201 as printed for FM 30-50" />
+        <figcaption>
+          The source: ONI 201, “Warships of the British Commonwealth”, Division of Naval Intelligence, as condensed
+          and printed for FM 30-50, “Recognition Pictorial Manual of Naval Vessels”, War and Navy Departments, 1943,
+          from East Carolina University's scan,
+          <a href="https://digital.lib.ecu.edu/11462">https://digital.lib.ecu.edu/11462</a>. A line drawing: it has
+          no guns in the six-inch battery, no boats and no tones, so which level each outline belongs to, and every
+          height, is read from the sheet's side view.
+        </figcaption>
+      </figure>
+      <details>
+        <summary>The sheet in full</summary>
+        <figure><img src="source/warspite-sheet.jpg" alt="ONI 201's sheet for Warspite, as printed for FM 30-50" /></figure>
+      </details>
+
       <h2>At the chart's sizes</h2>
       <p>The same drawing at smaller sizes and other headings, as a force would show on the chart. The sun stays where it is set above.</p>
       <canvas id="sizes"></canvas>
     </main>
     <script src="traced/nagato.js"></script>
+    <script src="traced/warspite.js"></script>
     <script src="ships.js"></script>
     <script src="render.js"></script>
     <script>
@@ -132,7 +153,7 @@
           drawShip(context, scratch, ship, view, light, { ...options, underWay: options.underWay && !overlay })
           context.globalAlpha = 1
         }
-        const context = size(value('sizes'), 1400, 520)
+        const context = size(value('sizes'), 1400, 760)
         drawSea(context)
         const places = [
           ['enterprise', 300, 130, 5, 82],
@@ -143,6 +164,10 @@
           ['nagato', 1100, 330, 1.1, 250],
           ['enterprise', 1270, 200, 0.5, 45],
           ['nagato', 1290, 400, 0.5, 160],
+          ['warspite', 320, 630, 5, 80],
+          ['warspite', 800, 620, 2.4, 330],
+          ['warspite', 1100, 600, 1.1, 120],
+          ['warspite', 1290, 640, 0.5, 210],
         ]
         for (const [id, x, y, scale, heading] of places) drawShip(context, scratch, SHIPS[id], { x: x * ratio, y: y * ratio, scale: scale * ratio, heading }, light, options)
       }

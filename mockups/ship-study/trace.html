@@ -34,19 +34,22 @@
         <label><input id="light" type="checkbox" /> Light patches</label>
         <label><input id="lit" type="checkbox" /> Lit deck</label>
         <label><input id="shadow" type="checkbox" /> Shadows</label>
+        <label><input id="paper" type="checkbox" /> Enclosed paper (line drawings)</label>
+        <label><input id="solid" type="checkbox" /> Printed solid (line drawings)</label>
         <label><input id="ids" type="checkbox" checked /> Numbers</label>
       </div>
       <canvas id="sideView"></canvas>
       <canvas id="view"></canvas>
     </main>
     <script src="traced/nagato.js"></script>
+    <script src="traced/warspite.js"></script>
     <script src="ships.js"></script>
     <script src="render.js"></script>
     <script>
       'use strict'
       const query = new URLSearchParams(location.search)
       const value = (id) => document.getElementById(id)
-      const LEVELS = { bright: '#ff2fd0', light: '#ff7a00', lit: '#00a2ff', shadow: '#19c37d' }
+      const LEVELS = { bright: '#ff2fd0', light: '#ff7a00', lit: '#00a2ff', shadow: '#19c37d', paper: '#00a2ff', solid: '#ff7a00' }
       for (const name of Object.keys(TRACED)) value('ship').add(new Option(SHIPS[name]?.name ?? name, name))
       value('ship').value = query.get('ship') ?? Object.keys(TRACED)[0]
       value('from').value = query.get('from') ?? 0

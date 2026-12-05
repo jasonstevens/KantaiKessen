@@ -9,6 +9,9 @@
  * tone asked for (`levels`) is outlined. Each outline is given in the ship's own terms: x a percentage of her length
  * from the stern (0) to the bow (100), y the same unit from the centre line, positive to starboard.
  *
+ * A plan printed as a line drawing (`spars` set) is taken the other way round: the patches are the paper its lines
+ * enclose and whatever it prints solid, and every stroke of any size counts as the ship's when the hull is found.
+ *
  * Nothing here decides what a patch is. A ship's record (`mockups/ship-study/ships.js`) names the patches it takes as
  * parts, each by a point inside it, and gives them their heights; `mockups/ship-study/trace.html` shows the plan,
  * the patches and the record over one another to check them. Sources and their origins: `art/plans/README.md`.
@@ -43,7 +46,12 @@ interface Source {
    * `heights` (feet above the waterline, highest first), found in the columns `clear` of the ship; the waterline
    * and the scale are fitted through them, and her ends are the ends of what is darker than the paper below `deck`.
    */
-  profile?: { file: string; heights: number[]; clear: [number, number]; deck: number }
+  profile?: { file: string; heights: number[]; clear: [number, number]; deck: number } | { file: string; waterlineLengthFt: number; deck: number }
+  /**
+   * For a line drawing: spars drawn out over the ship's side are taken off the hull, which keeps nothing narrower
+   * than twice this many pixels.
+   */
+  spars?: number
 }
 
 /** One per line, in name order. */
@@ -59,6 +67,19 @@ const SOURCES: Record<string, Source> = {
       { name: 'light', tone: 174, side: 'above', minArea: 120 },
       { name: 'lit', tone: 137, side: 'above', minArea: 400 },
       { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
+    ],
+  },
+  // A line drawing: the patches are the paper the lines enclose, and what is printed solid.
+  warspite: {
+    file: 'warspite-fm-30-50.jpg',
+    profile: { file: 'warspite-fm-30-50-profile.jpg', waterlineLengthFt: 634.5, deck: 22 },
+    blur: 1,
+    paper: 120,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 120, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
 }
@@ -196,7 +217,45 @@ async function trace(dataUrl: string, profileUrl: string | undefined, source: So
 
   // The side view first, while the size is its own.
   let profile: Traced['profile']
-  if (profileUrl && source.profile) {
+  if (profileUrl && source.profile && 'waterlineLengthFt' in source.profile) {
+    // A side view with no ruled heights: the hull is the deepest band of rows dark right across her middle, the
+    // waterline its lower edge, and the scale her stated length along it.
+    const tones = smoothed(await tonesOf(profileUrl))
+    const paperTone = [...tones.subarray(0, width * 8)].sort((p, q) => p - q)[width * 4]!
+    // Her side is printed lightest along the waterline, so the band is looked for at a tone little under the paper's.
+    const dark = (x: number, y: number, under = 12): boolean => tones[y * width + x]! < paperTone - under
+    const from = Math.round(width / 3)
+    const to = Math.round((2 * width) / 3)
+    let best = [0, 0]
+    let start = -1
+    for (let y = 0; y <= height; y++) {
+      let count = 0
+      if (y < height) for (let x = from; x < to; x++) if (dark(x, y)) count++
+      const full = count > 0.9 * (to - from)
+      if (full && start < 0) start = y
+      if (!full && start >= 0) {
+        if (y - start > best[1]! - best[0]!) best = [start, y]
+        start = -1
+      }
+    }
+    const waterline = best[1]!
+    const ends = (top: number, bottom: number, under?: number): [number, number] => {
+      let stern = width
+      let bow = 0
+      for (let y = Math.max(0, top); y < bottom; y++) {
+        for (let x = 0; x < width; x++) {
+          if (!dark(x, y, under)) continue
+          stern = Math.min(stern, x)
+          bow = Math.max(bow, x + 1)
+        }
+      }
+      return [stern, bow]
+    }
+    const [aft, fore] = ends(waterline - 8, waterline - 2)
+    const pixelsPerFoot = (fore - aft) / source.profile.waterlineLengthFt
+    const [stern, bow] = ends(Math.round(waterline - source.profile.deck * pixelsPerFoot), Math.round(waterline - 3 * pixelsPerFoot), 40)
+    profile = { width, height, stern, bow, waterline, pixelsPerFoot }
+  } else if (profileUrl && source.profile && 'heights' in source.profile) {
     const raw = await tonesOf(profileUrl)
     // The ruled lines: the darkest rows of the columns clear of the ship, a line's spacing apart.
     const [from, to] = source.profile.clear
@@ -265,16 +324,53 @@ async function trace(dataUrl: string, profileUrl: string | undefined, source: So
   for (let i = 0; i < tone.length; i++) ink[i] = tone[i]! < source.paper ? 1 : 0
   const inked = label(ink)
   const largest = inked.sizes.indexOf(Math.max(...inked.sizes))
+  // A line drawing's outline is in stretches that don't all join: every stroke of any size is the ship's.
+  const ofHull = (id: number): boolean => (source.spars ? id > 0 && inked.sizes[id]! >= 200 : id === largest)
   const hull = new Uint8Array(tone.length)
   for (let y = 0; y < height; y++) {
     let first = -1
     let last = -1
     for (let x = 0; x < width; x++) {
-      if (inked.labels[y * width + x] !== largest) continue
+      if (!ofHull(inked.labels[y * width + x]!)) continue
       if (first < 0) first = x
       last = x
     }
     for (let x = first; first >= 0 && x <= last; x++) hull[y * width + x] = 1
+  }
+  if (source.spars) {
+    // Between two spars the rows are filled out to their ends: only what a column's strokes span as well is hull.
+    for (let x = 0; x < width; x++) {
+      let first = -1
+      let last = -1
+      for (let y = 0; y < height; y++) {
+        if (!ofHull(inked.labels[y * width + x]!)) continue
+        if (first < 0) first = y
+        last = y
+      }
+      for (let y = 0; y < height; y++) if (first < 0 || y < first || y > last) hull[y * width + x] = 0
+    }
+    // Worn back by so many pixels and grown again by as many: what is narrower than that is gone.
+    const reach = source.spars
+    const pass = (from: Uint8Array, keep: 0 | 1): Uint8Array => {
+      const to = new Uint8Array(from.length)
+      for (let y = 0; y < height; y++) {
+        for (let x = 0; x < width; x++) {
+          let all = true
+          for (let dy = -reach; dy <= reach && all; dy++) {
+            for (let dx = -reach; dx <= reach && all; dx++) {
+              if (dx * dx + dy * dy > reach * reach) continue
+              const px = x + dx
+              const py = y + dy
+              const value = px < 0 || py < 0 || px >= width || py >= height ? 0 : from[py * width + px]!
+              if (value !== keep) all = false
+            }
+          }
+          to[y * width + x] = all ? keep : keep ? 0 : 1
+        }
+      }
+      return to
+    }
+    hull.set(pass(pass(hull, 1), 0))
   }
 
   // Her centre line: fitted through the middle of the hull at each station of its middle two thirds.

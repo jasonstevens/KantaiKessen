@@ -151,6 +151,17 @@ Each step ends in something that runs. Steps 3b and 5 to 8 can go to parallel se
     - Her record now has the plan's levels: the bulges, the upper deck (quarterdeck and the ledges inboard of
       the bulge), the forecastle deck with a recess cut round each lower casemate, the deckhouse aft of the
       break that the catapult stands on, and the shelter deck recessed the same way round the upper casemates.
+  - **Warspite (5 December 2026), the first from a line drawing.** The only plan of her found in the public
+    domain is the small line drawing on her ONI 201 sheet as printed for FM 30-50 of 1943 (`art/plans/README.md`);
+    no shaded overhead like Nagato's was found (the Internet Archive's copy is smaller and watermarked, HyperWar's
+    smaller still). `scripts/tracePlan.ts` now takes such a drawing: every stroke is the hull's, spars drawn over
+    the side are taken off it, the patches are the paper the lines enclose and what is printed solid, and a side
+    view with no ruled heights is scaled from her stated waterline length (her funnel then reads 82 feet against
+    the sheet's 79, her foretop 121 against 120). From the pixels: the hull's breadth, the four gun houses. By
+    eye over the plan: every other outline. From the side view only: which level each outline is, and all
+    heights. Not in the drawing, and so not in her record: the six-inch guns in their battery, boats, and the
+    tiers of the tower bridge beyond stretches of their edges. She is in the study page, not yet judged by the
+    user.
 - **Real weather.** Replace the generated weather with the war's own, in the layers `doc/simulation/weather.md`
   sets out: the ERA5 reanalysis for 1941 to 1945 cut to the chart, the typhoon tracks of IBTrACS over it, and
   conditions recorded in action reports over those. The user has a Copernicus licence for ERA5; the download needs
