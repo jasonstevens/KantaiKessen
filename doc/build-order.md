@@ -172,6 +172,28 @@ Each step ends in something that runs. Steps 3b and 5 to 8 can go to parallel se
   public domain), ERA-20C and CERA-20C, the ARCO copy of ERA5 on Google's cloud, and the ship observations of
   ICOADS. The simulation asks for weather only through `weatherAt(seed, time, position)` in
   `src/sim/world/weather.ts`, so the record goes in behind that with nothing else changed.
+- **Rebuilds as an order** (the user's call, 6 December 2026, agreeing the builder's proposal: "Yeah, agree with
+  those proposals", then "All, but put on backlog"). Raised by Mogami's conversion to an aircraft cruiser. Today
+  four rebuilds happen by the calendar, each as two ship records (`doc/simulation/logistics.md`, "Rebuilds").
+  As agreed:
+  - Each state of a ship is a class record of its own, and a rebuild is a line on the ship: the class she
+    becomes, the date it is open from, how long it takes and the yard it needs. Per ship, not per class.
+  - It is an order, the player's choice and never forced: from its date the ship's and the base's panels offer
+    it, with the time it will take. The ship must be in a yard big enough, can't sail while in hand, and comes
+    out as the new class; time in for repairs overlaps it. Once started it can't be cancelled.
+  - It is open from its historical date whatever has happened in the war (no "after four carriers are lost").
+  - Staff and the enemy's planner give the same order; staff ships are rebuilt at their first home yard visit
+    after the date.
+  - Chitose, Chiyoda, Ise and Hyuga move onto it and the two-record mechanism (`convertedFrom`) goes.
+  - The rebuilds to add, each wanting its new class record: Mogami as an aircraft cruiser (1943); Tennessee,
+    California and West Virginia as rebuilt after Pearl Harbor; Nevada as rebuilt in 1942; Saratoga with twin
+    5-inch mounts for her 8-inch turrets (1942); Maya (1943-44) and Isuzu (1944) as anti-aircraft cruisers;
+    Kitakami as a fast transport (1942) and as a kaiten carrier (1945); Taigei to Ryuho (1942); Kaiyo and
+    Shinyo from their liners (1943).
+  - The builder's calls, not the user's: which bases count as yards is taken from the record, there being no
+    yards in the data yet; a rebuilt ship is drawn as a likeness of her new class until that state is traced.
+  - Not part of it: the small fits (radar and light anti-aircraft guns by date), still unbuilt and automatic
+    when built (`doc/simulation/logistics.md`).
 
 ## Defects
 
