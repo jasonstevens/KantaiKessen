@@ -575,6 +575,17 @@ dd {
   list-style: none;
 }
 
+/* The search over the forces tree: it narrows every list to what it finds. */
+.forces-search {
+  display: block;
+  width: calc(100% - 16px);
+  margin: 0 8px 8px;
+}
+
+.forces-note.found {
+  color: var(--pressed-ink);
+}
+
 .forces li button,
 .forces-expected {
   display: flex;
@@ -1670,4 +1681,12 @@ summary {
   background-image: none;
   box-shadow: none;
   text-shadow: none;
+}
+
+/* What has the keyboard is ringed in brass, not the browser's blue. */
+input:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
 }

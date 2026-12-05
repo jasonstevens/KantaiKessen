@@ -41,6 +41,16 @@ test('a task force is formed, divided, joined, docked, sailed, saved and loaded'
   const basePanel = page.getByRole('complementary', { name: 'Base' })
   const panel = page.getByRole('complementary', { name: 'Task force' })
 
+  // The search narrows the tree to what it finds: a base by its name, and one by a ship in it, who is then named.
+  const search = forces.getByLabel('Search forces')
+  await search.fill('sydn')
+  await expect(forces.getByRole('button', { name: /^Sydney/ })).toBeVisible()
+  await expect(forces.getByRole('button', { name: /^Pearl Harbor/ })).toHaveCount(0)
+  await search.fill('zzzz')
+  await expect(forces.getByText('Nothing matches.')).toBeVisible()
+  await search.press('Escape')
+  await expect(forces.getByRole('button', { name: /^Pearl Harbor/ })).toBeVisible()
+
   // Sydney's ships form a task force, which lies off the base.
   await forces.getByRole('button', { name: /^Sydney/ }).click()
   await expect(basePanel.getByRole('heading', { level: 2 })).toHaveText('Sydney')

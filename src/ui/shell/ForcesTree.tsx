@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { type ReactNode, useState } from 'react'
 import { formatTime } from '../../sim/core/clock.ts'
 import type { ShipView, SideView, TaskForceView } from '../../sim/view.ts'
 import { SHIP_TYPE_LABELS, SHIP_TYPE_ORDER } from '../labels.ts'
@@ -35,7 +35,18 @@ function TypeCounts({ ships }: { ships: readonly ShipView[] }) {
 
 /** The side's forces: its task forces at sea, the bases its ships lie in, and the ships still to reach the theatre. */
 export function ForcesTree({ view, selectedId, selectedBaseId, onTaskForce, onBase, footer }: ForcesTreeProps) {
-  const all = [...view.taskForces].sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }))
+  const [typed, setTyped] = useState('')
+  const query = typed.trim().toLowerCase()
+  const has = (text: string): boolean => text.toLowerCase().includes(query)
+  /** The ships a search finds by their own name, class or type; none where the force or base is itself what was found. */
+  const found = (name: string, ships: readonly ShipView[]): readonly ShipView[] | undefined => {
+    if (query === '') return []
+    if (has(name)) return []
+    const matched = ships.filter(ship => has(shipTitle(ship)) || has(ship.className) || has(SHIP_TYPE_LABELS[ship.type].one))
+    return matched.length > 0 ? matched : undefined
+  }
+  const foundNote = (ships: readonly ShipView[]) => ships.length > 0 && <span className="forces-note found">{ships.slice(0, 4).map(shipTitle).join(', ')}{ships.length > 4 ? ` and ${ships.length - 4} more` : ''}</span>
+  const all = [...view.taskForces].filter(taskForce => found(taskForce.name, taskForce.ships) !== undefined).sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }))
   // The staff's convoys, operations and patrols are many: each kind has a list of its own, closed until wanted.
   const convoys = all.filter(taskForce => taskForce.staff && taskForce.convoy)
   const patrols = all.filter(taskForce => taskForce.staff && !taskForce.convoy && !taskForce.mission && taskForce.submerged !== undefined)
@@ -43,7 +54,7 @@ export function ForcesTree({ view, selectedId, selectedBaseId, onTaskForce, onBa
   const taskForces = all.filter(taskForce => !convoys.includes(taskForce) && !operations.includes(taskForce) && !patrols.includes(taskForce))
   const staffList = (title: string, forces: readonly TaskForceView[]) =>
     forces.length > 0 && (
-      <details>
+      <details open={query !== '' ? true : undefined}>
         <summary>{title} <span className="count">{forces.length}</span></summary>
         <ul>
           {forces.map(taskForce => (
@@ -51,26 +62,40 @@ export function ForcesTree({ view, selectedId, selectedBaseId, onTaskForce, onBa
               <button type="button" aria-pressed={taskForce.id === selectedId} onClick={() => onTaskForce(taskForce.id)}>
                 <span className="forces-name">{taskForce.name}</span>
                 <TypeCounts ships={taskForce.ships} />
+                {foundNote(found(taskForce.name, taskForce.ships) ?? [])}
               </button>
             </li>
           ))}
         </ul>
       </details>
     )
-  const bases = view.bases.filter(base => base.side === view.side && base.ships.length > 0).sort((a, b) => a.name.localeCompare(b.name))
-  const expected = [...view.expected].sort((a, b) => (a.arrives?.time ?? Infinity) - (b.arrives?.time ?? Infinity) || a.name.localeCompare(b.name))
+  const bases = view.bases.filter(base => base.side === view.side && base.ships.length > 0 && found(base.name, base.ships) !== undefined).sort((a, b) => a.name.localeCompare(b.name))
+  const expected = view.expected.filter(ship => query === '' || has(shipTitle(ship)) || has(ship.className) || has(SHIP_TYPE_LABELS[ship.type].one)).sort((a, b) => (a.arrives?.time ?? Infinity) - (b.arrives?.time ?? Infinity) || a.name.localeCompare(b.name))
   const baseNames = new Map(view.bases.map(base => [base.id, base.name]))
   return (
     <nav className="forces" aria-label="Forces">
+      <input
+        type="search"
+        className="forces-search"
+        aria-label="Search forces"
+        placeholder="Search forces and ships"
+        value={typed}
+        onChange={event => setTyped(event.target.value)}
+        onKeyDown={event => {
+          if (event.key === 'Escape') setTyped('')
+        }}
+      />
+      {query !== '' && all.length === 0 && bases.length === 0 && expected.length === 0 && <p className="hint">Nothing matches.</p>}
       <details open>
         <summary>Task forces <span className="count">{taskForces.length}</span></summary>
-        {taskForces.length === 0 && <p className="hint">None at sea.</p>}
+        {taskForces.length === 0 && query === '' && <p className="hint">None at sea.</p>}
         <ul>
           {taskForces.map(taskForce => (
             <li key={taskForce.id}>
               <button type="button" aria-pressed={taskForce.id === selectedId} onClick={() => onTaskForce(taskForce.id)}>
                 <span className="forces-name">{taskForce.name}</span>
                 <TypeCounts ships={taskForce.ships} />
+                {foundNote(found(taskForce.name, taskForce.ships) ?? [])}
                 {taskForce.outOfFuel && <span className="forces-note low">Out of fuel</span>}
               </button>
             </li>
@@ -82,7 +107,7 @@ export function ForcesTree({ view, selectedId, selectedBaseId, onTaskForce, onBa
       {staffList('Staff submarine patrols', patrols)}
       <details open>
         <summary>Ships in port <span className="count">{bases.reduce((sum, base) => sum + base.ships.length, 0)}</span></summary>
-        {bases.length === 0 && <p className="hint">None in port.</p>}
+        {bases.length === 0 && query === '' && <p className="hint">None in port.</p>}
         <ul>
           {bases.map(base => {
             const laidUp = base.ships.filter(ship => ship.laidUp).length
@@ -91,6 +116,7 @@ export function ForcesTree({ view, selectedId, selectedBaseId, onTaskForce, onBa
                 <button type="button" aria-pressed={base.id === selectedBaseId && selectedId === undefined} onClick={() => onBase(base.id)}>
                   <span className="forces-name">{base.name}</span>
                   <TypeCounts ships={base.ships} />
+                  {foundNote(found(base.name, base.ships) ?? [])}
                   {laidUp > 0 && <span className="forces-note">{laidUp} laid up</span>}
                 </button>
               </li>
@@ -99,7 +125,7 @@ export function ForcesTree({ view, selectedId, selectedBaseId, onTaskForce, onBa
         </ul>
       </details>
       {expected.length > 0 && (
-        <details>
+        <details open={query !== '' ? true : undefined}>
           <summary>Outside the theatre <span className="count">{expected.length}</span></summary>
           <ul>
             {expected.map(ship => (

@@ -41,6 +41,9 @@
   and everything else is log only.
 - **Forces tree (left):** fleets, task forces and ships; bases; air groups; submarines; convoys; each marked as the
   player's or the staff's.
+  "Search forces and ships" at its head narrows every list as it is typed in: to the task forces and bases
+  whose name has the words, and to those holding a ship whose name, class or type has them, which are then named
+  under it. Escape clears it.
 - **Chart (centre).** Layers, each switchable: coastlines, bases by owner, own forces, small craft, contacts with
   age and uncertainty, routes, search sectors, air missions, range rings (guns, radar, aircraft radius), weather,
   day and night, a latitude and longitude grid, a ruler. The equator and the tropics of Cancer and Capricorn are
