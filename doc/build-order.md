@@ -267,10 +267,19 @@ None recorded.
     her lifts and funnels from the written record, marked as not from the plan). The record is the Shokaku
     class as the US Navy drew it in 1942; her three lifts and second funnel are added, their places approximate.
     To be redone when a better plan turns up. Yamato waits for one: the user has nothing better for her yet.
+  - **Kongo and Mogami (6 December 2026).** Asked for: "the other Battleships and Carriers in the Kido Butai",
+    and "Also Mogami". The Kongo class (Hiei and Kirishima sailed with the carriers) and the Mogami class are
+    traced from their ONI 41-42 sheets, first tracings with the bridge tiers simplified and light guns, boats
+    and torpedo tubes left out. Akagi, Kaga, Soryu and Hiryu are not traced, for want of a plan: ONI 41-42
+    was printed after Midway and has no sheet for them, and FM 30-58 of December 1941 has only solid black
+    silhouettes (Kaga's overhead outline with three gun positions a side; Akagi's is Kaga's drawing again,
+    island on the starboard side; the Soryu class a side view only). Put to the user.
+  - **Refits are not drawn yet.** A traced record is one state of a class (`asOf`), keyed by class alone, so
+    Mogami is a ten-gun cruiser all war. Raised by the user; how to handle it is with them.
 - **Step 10:** the score against history, the ending and "War" are in (`doc/simulation/war.md`, "As built").
   Tuning from headless wars goes on (`doc/verification.md`, "Wanted from here").
 - **Step 11:** under way, part by part as the user names them (the list is under step 11 above).
-- **Step 12:** in the chart for five classes (Lexington, Nagato, Shokaku, Warspite, Yorktown); every other class is drawn through
+- **Step 12:** in the chart for seven classes (Kongo, Lexington, Mogami, Nagato, Shokaku, Warspite, Yorktown); every other class is drawn through
   the same renderer as a likeness of her type until she is traced (`doc/interface.md`, "Her picture"). Tracing
   the rest goes on at the user's call.
 - **Alerts:** done for the kinds of event there are so far, each set once for the player's forces and once for the
