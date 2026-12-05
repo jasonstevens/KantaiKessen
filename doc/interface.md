@@ -197,7 +197,7 @@ From 1,500 pixels to a degree every ship of the side's is drawn from above, to s
   taken lower than 40 degrees so shadows don't swallow her. A picture is drawn once for a class, a size, a
   paint and a sun, and kept (`sprite.ts`), so a fleet costs a picture each to draw.
   - **Traced classes** are drawn from their plans (`records/`, one file a class; `art/plans/README.md`): the
-    Yorktown class (Enterprise's plan), the Nagato class and Warspite.
+    Lexington class, the Nagato class, Warspite and the Yorktown class (Enterprise's plan).
   - **Every other class** is a likeness of her type made from her class's data (`generated.ts`): the hull to her
     length and beam (a merchant ship's fuller, a submarine's finer), each main turret at its recorded station
     with its barrels laid fore or aft, raised a step for each turret between it and her end, a carrier's flight

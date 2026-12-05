@@ -56,6 +56,19 @@ interface Source {
 
 /** One per line, in name order. */
 const SOURCES: Record<string, Source> = {
+  // A line drawing, scanned in black and white. Her side view shows her below the waterline too and has no rule
+  // under her, so heights are read from it by hand (`art/plans/README.md`).
+  lexington: {
+    file: 'lexington-fm-30-50.jpg',
+    blur: 1,
+    paper: 120,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 120, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   nagato: {
     file: 'nagato-oni-41-42.jpg',
     profile: { file: 'nagato-oni-41-42-profile.jpg', heights: [135, 120, 105, 90, 75, 60, 45], clear: [200, 1000], deck: 26 },

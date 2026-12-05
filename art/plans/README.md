@@ -10,6 +10,7 @@ cut from.
 
 | Ship | Files | Source |
 | --- | --- | --- |
+| Lexington | `lexington-fm-30-50.jpg` (plan), `lexington-fm-30-50-profile.jpg` (side view) | FM 30-50, "Identification of United States Naval Vessels" (War Department, 11 October 1941): the Lexington-Saratoga class, page 52, from the Internet Archive's scan (`https://archive.org/details/Fm30-50-nsia`, leaf 55, Public Domain Mark). A black and white scan, about 3.7 pixels to a foot. Cut from the page and turned bow to the right; the side view is also mirrored, the page printing it the other way up. |
 | Nagato | `nagato-oni-41-42.jpg` (plan), `nagato-oni-41-42-profile.jpg` (side view) | ONI 41-42, "Japanese Naval Vessels", Division of Naval Intelligence, October 1942: the Nagato class sheet, page 59 of the Internet Archive's 600 dpi scans (`https://archive.org/details/oni-4142`, "ONI4142 600dpi Scans.zip", Public Domain Mark). Cropped from the page, nothing else done to them. |
 | Warspite | `warspite-fm-30-50.jpg` (plan), `warspite-fm-30-50-profile.jpg` (side view) | ONI 201, "Warships of the British Commonwealth", Division of Naval Intelligence, as condensed and printed for FM 30-50, "Recognition Pictorial Manual of Naval Vessels" (War and Navy Departments, 1943): the Warspite sheet, from East Carolina University's scan of the manual (`https://digital.lib.ecu.edu/11462`, image 281, about 500 dpi). A publication of the United States government; the library's own page gives its scan a rights statement for educational use, which the user has been told of. Cropped from the page, nothing else done to them. A line drawing, not a shaded plan. |
 
@@ -18,3 +19,8 @@ it: the script finds the waterline and the scale from those lines.
 
 A sheet with no ruled height lines (Warspite's) is cut with the heavy rule under the ship left in: the script
 takes the waterline as the lower edge of her side and the scale from her stated length along it.
+
+A side view that shows the ship below the waterline as well, with no rule under her (Lexington's), is not given to
+the script: heights are read from it by hand at the plan's scale, above the line of the sea drawn at her ends (row
+617 of Lexington's, at 3.736 pixels to a foot). It draws her at her deepest draught, 32 feet, so her flight deck
+stands 37 feet above the water.

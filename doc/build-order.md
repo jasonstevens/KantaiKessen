@@ -258,10 +258,15 @@ None recorded.
     to `records/` and a line to its `index.ts`; nothing else changes. Still to do there: Enterprise retraced
     from her plan's pixels (hers is the first tracing, by eye), turrets trained on their targets, and funnels
     and bridges in the class data so a likeness is closer to her.
+  - **Lexington (6 December 2026).** From the line drawing in FM 30-50 of October 1941, with her 8-inch
+    turrets (`art/plans/README.md`). Asked for with her: Yamato and Zuikaku, neither traced, for want of a plan
+    good enough. ONI 41-42 has no Yamato sheet, and its Shokaku class sheet is marked "based on incomplete
+    information" (no lifts or funnels drawn, 826 feet long where she was 844). The US Naval Technical Mission to Japan's damage report on Yamato (S-06-2, 1946) has her inboard
+    profile and hold plans, not her decks. Put to the user: which source to use.
 - **Step 10:** the score against history, the ending and "War" are in (`doc/simulation/war.md`, "As built").
   Tuning from headless wars goes on (`doc/verification.md`, "Wanted from here").
 - **Step 11:** under way, part by part as the user names them (the list is under step 11 above).
-- **Step 12:** in the chart for three classes (Yorktown, Nagato, Warspite); every other class is drawn through
+- **Step 12:** in the chart for four classes (Lexington, Nagato, Warspite, Yorktown); every other class is drawn through
   the same renderer as a likeness of her type until she is traced (`doc/interface.md`, "Her picture"). Tracing
   the rest goes on at the user's call.
 - **Alerts:** done for the kinds of event there are so far, each set once for the player's forces and once for the
