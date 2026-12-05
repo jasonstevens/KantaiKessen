@@ -6,7 +6,26 @@ import { routeLengthNmi } from '../../sim/world/pathfinding.ts'
 import { formatBearing, formatDuration, formatNmi, formatPosition } from '../format.ts'
 import { describeLight, describeWeather } from '../intel/conditions.ts'
 import { BattleOrders } from './BattleOrders.tsx'
-import { ShipList, fuelPercent } from './ShipList.tsx'
+import { FunctionIcon, type FunctionIconName } from '../symbols/FunctionIcon.tsx'
+import { SHIP_TYPE_LABELS, SHIP_TYPE_ORDER } from '../labels.ts'
+import { FlightDeck } from './FlightDeck.tsx'
+import { ShipList, damageNote, fuelPercent, shipTitle } from './ShipList.tsx'
+
+/** What a task force's card opens as a sheet. In the order of its buttons. */
+export const TASK_FORCE_FUNCTIONS = ['orders', 'airOperations', 'flightDeck', 'ships', 'supply', 'conditions'] as const
+export type TaskForceFunction = (typeof TASK_FORCE_FUNCTIONS)[number]
+
+const FUNCTION_LABELS: Record<TaskForceFunction, string> = {
+  airOperations: 'Air operations',
+  conditions: 'Conditions',
+  flightDeck: 'Flight deck',
+  orders: 'Orders',
+  ships: 'Ships',
+  supply: 'Supply',
+}
+
+/** A type's ships fold into one line on the card once there are more than this many. */
+const FOLD_ABOVE = 6
 
 interface TaskForcePanelProps {
   taskForce: TaskForceView
@@ -26,10 +45,17 @@ interface TaskForcePanelProps {
   onOrders: (orders: BattleOrdersChange) => void
   onLaunchTorpedoes: () => void
   onBattleView: () => void
+  /** The sheet that is open, kept by the caller so it stays open from one task force to the next. */
+  sheet: TaskForceFunction | undefined
+  onSheet: (sheet: TaskForceFunction | undefined) => void
+  /** Its aircraft free to be given a mission; undefined where it has no squadrons. */
+  aircraftReady: number | undefined
   /** Its air operations, where it has aircraft. */
   air?: ReactNode
   /** Its cargo, convoy run, landing or patrol, where it has one. */
   logistics?: ReactNode
+  /** What its cargo and boats can be ordered to do: land troops, patrol. */
+  logisticsOrders?: ReactNode
   mission?: ReactNode
 }
 
@@ -55,125 +81,216 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
     setTyped(undefined)
   }
 
+  const carriers = taskForce.ships.filter(ship => ship.deck)
+  const has: Record<TaskForceFunction, boolean> = {
+    airOperations: props.aircraftReady !== undefined,
+    conditions: true,
+    flightDeck: carriers.length > 0,
+    orders: true,
+    ships: true,
+    supply: true,
+  }
+  const sheet = props.sheet !== undefined && has[props.sheet] ? props.sheet : undefined
+  const destination = taskForce.route.at(-1)
+
   return (
-    <aside className="panel" aria-label="Task force">
-      <h2>{taskForce.name}</h2>
-      <dl>
-        <dt>Position</dt>
-        <dd>{formatPosition(taskForce.position)}</dd>
-        <dt>Local time</dt>
-        <dd>{formatTime(time, zone)} ({formatZone(zone)})</dd>
-        <dt>Course</dt>
-        <dd>{under ? formatBearing(taskForce.heading) : 'Stopped'}</dd>
-        <dt>Light</dt>
-        <dd>{describeLight(taskForce.conditions)}</dd>
-        <dt>Weather</dt>
-        <dd>{describeWeather(taskForce.conditions.weather)}</dd>
-        <dt>Visibility</dt>
-        <dd>{taskForce.conditions.weather.visibilityNmi.toLocaleString('en-GB')} nmi</dd>
-        <dt>Wind</dt>
-        <dd>{taskForce.conditions.weather.windKnots} knots from {formatBearing(taskForce.conditions.weather.windFrom)}, sea state {taskForce.conditions.weather.seaState}</dd>
-      </dl>
-      {taskForce.engaged && <BattleOrders taskForce={taskForce} contacts={props.contacts} time={time} onOrders={props.onOrders} onLaunchTorpedoes={props.onLaunchTorpedoes} onBattleView={props.onBattleView} />}
-      {props.logistics}
-      {props.mission}
-      {props.air}
-      <label className="field">
-        <span>Speed (knots)</span>
-        <input
-          type="number"
-          min={0}
-          max={taskForce.maxSpeedKnots}
-          step="any"
-          value={typed ?? taskForce.speedKnots}
-          onChange={event => setTyped(event.target.value)}
-          onBlur={enter}
-          onKeyDown={event => {
-            if (event.key === 'Enter') enter()
-          }}
-        />
-      </label>
-      <dl>
-        <dt>Top speed</dt>
-        <dd>{taskForce.maxSpeedKnots} knots</dd>
-        {lowest !== undefined && (
-          <>
-            <dt>Fuel</dt>
-            <dd>{lowest}% in the lowest ship</dd>
-          </>
+    <aside className="function-panel" aria-label="Task force">
+      <div className="panel card">
+        <h2>{taskForce.name}</h2>
+        <p className="card-facts">
+          <span>{under ? <><b>{taskForce.speedKnots} knots</b> on {formatBearing(taskForce.heading)}</> : <b>Stopped</b>}</span>
+          {lowest !== undefined && <> · <span>fuel <b>{lowest}%</b></span></>}
+          {props.aircraftReady !== undefined && <> · <span><b>{props.aircraftReady}</b> aircraft ready</span></>}
+          <br />
+          {destination
+            ? <>To {formatPosition(destination)}, {formatNmi(remaining)}{under ? `, arrives ${formatTime(time + (remaining / taskForce.speedKnots) * 3600)} GMT` : ''}</>
+            : 'No destination: right-click the chart, or a base on it, to set one.'}
+        </p>
+        {taskForce.outOfFuel && <p className="warning">Out of fuel: a ship's tanks are dry, and the task force can't make way.</p>}
+        {taskForce.engaged && <BattleOrders taskForce={taskForce} contacts={props.contacts} time={time} onOrders={props.onOrders} onLaunchTorpedoes={props.onLaunchTorpedoes} onBattleView={props.onBattleView} />}
+        {(base || alongside.length > 0) && (
+          <div className="panel-buttons">
+            {base && <button type="button" className="primary" onClick={() => props.onEnterPort(base.id)}>Enter port at {base.name}</button>}
+            {alongside.map(other => (
+              <button key={other.id} type="button" onClick={() => props.onJoin(other.id)}>Join {other.name}</button>
+            ))}
+          </div>
         )}
-        {taskForce.rangeNmi !== undefined && (
-          <>
-            <dt>Range</dt>
-            <dd>{formatNmi(taskForce.rangeNmi)} at {taskForce.speedKnots} knots</dd>
-          </>
-        )}
-      </dl>
-      {taskForce.outOfFuel && <p className="warning">Out of fuel: a ship's tanks are dry, and the task force can't make way.</p>}
-      {taskForce.route.length > 0 ? (
-        <>
-          <dl>
-            <dt>Destination</dt>
-            <dd>{formatPosition(taskForce.route.at(-1)!)}</dd>
-            <dt>Distance to run</dt>
-            <dd>{formatNmi(remaining)}</dd>
-            <dt>Arrives</dt>
-            <dd>
-              {under
-                ? `${formatTime(time + (remaining / taskForce.speedKnots) * 3600)} GMT, in ${formatDuration((remaining / taskForce.speedKnots) * 3600)}`
-                : 'Never, while stopped'}
-            </dd>
-          </dl>
-          {taskForce.rangeNmi !== undefined && taskForce.rangeNmi < remaining && !taskForce.outOfFuel && (
-            <p className="warning">Not enough fuel to get there at this speed.</p>
-          )}
-          <button type="button" onClick={props.onClearRoute}>Clear route</button>
-        </>
-      ) : (
-        <p className="hint">Right-click the chart, or a base on it, to set a destination.</p>
-      )}
-      {(base || alongside.length > 0) && (
-        <div className="panel-buttons">
-          {base && <button type="button" className="primary" onClick={() => props.onEnterPort(base.id)}>Enter port at {base.name}</button>}
-          {alongside.map(other => (
-            <button key={other.id} type="button" onClick={() => props.onJoin(other.id)}>Join {other.name}</button>
+        <div className="card-functions" role="group" aria-label="Functions">
+          {TASK_FORCE_FUNCTIONS.filter(name => has[name]).map(name => (
+            <button key={name} type="button" title={FUNCTION_LABELS[name]} aria-label={FUNCTION_LABELS[name]} aria-pressed={sheet === name} onClick={() => props.onSheet(sheet === name ? undefined : name)}>
+              <FunctionIcon name={name satisfies FunctionIconName} height={name === 'flightDeck' || name === 'ships' ? 15 : 34} />
+            </button>
           ))}
         </div>
-      )}
-      {taskForce.ships.length > 1 ? (
-        <>
-          <ShipList
-            ships={taskForce.ships}
-            onShip={props.onShip}
-            chosen={chosen}
-            onChoose={(shipId, on) => {
-              const next = new Set(chosen)
-              if (on) next.add(shipId)
-              else next.delete(shipId)
-              setChosen(next)
-            }}
-          />
-          <form
-            className="panel-form"
-            onSubmit={event => {
-              event.preventDefault()
-              props.onDetach(picked, name.trim())
-              setChosen(new Set())
-              setTypedName(undefined)
-            }}
-          >
-            <label className="field">
-              <span>Name</span>
-              <input type="text" required value={name} onChange={event => setTypedName(event.target.value)} />
-            </label>
-            <button type="submit" disabled={picked.length === 0 || picked.length === taskForce.ships.length || name.trim() === ''}>
-              Detach{picked.length > 0 ? ` (${picked.length})` : ''}
-            </button>
-            <p className="hint">Tick ships to detach them as a task force of their own.</p>
-          </form>
-        </>
-      ) : (
-        <ShipList ships={taskForce.ships} onShip={props.onShip} />
+        <div className="card-ships">
+          {SHIP_TYPE_ORDER.map(type => {
+            const ofType = taskForce.ships.filter(ship => ship.type === type).sort((a, b) => a.name.localeCompare(b.name))
+            if (ofType.length === 0) return null
+            const lines = ofType.map(ship => {
+              const damage = damageNote(ship)
+              const percent = fuelPercent(ship)
+              return (
+                <div key={ship.id} className="card-ship">
+                  <button type="button" className="link" onClick={() => props.onShip(ship.id)}>{shipTitle(ship)}</button>
+                  <span>{SHIP_TYPE_LABELS[type].one}</span>
+                  <span className={percent <= 25 ? 'ship-fuel low' : 'ship-fuel'}>{percent}%</span>
+                  <i className={damage ? 'state hurt' : 'state'} title={damage ?? 'Sound'} />
+                </div>
+              )
+            })
+            if (ofType.length <= FOLD_ABOVE) return lines
+            const least = Math.min(...ofType.map(fuelPercent))
+            const hurt = ofType.filter(ship => damageNote(ship)).length
+            return (
+              <details key={type}>
+                <summary className="card-ship">
+                  <b>{ofType.length} {SHIP_TYPE_LABELS[type].many.toLowerCase()}</b>
+                  <span />
+                  <span className={least <= 25 ? 'ship-fuel low' : 'ship-fuel'}>{least}%</span>
+                  <i className={hurt > 0 ? 'state hurt' : 'state'} title={hurt > 0 ? `${hurt} damaged` : 'Sound'} />
+                </summary>
+                {lines}
+              </details>
+            )
+          })}
+        </div>
+      </div>
+      {sheet && (
+        <section className="sheet" aria-label={FUNCTION_LABELS[sheet]}>
+          <header>
+            <h3>{FUNCTION_LABELS[sheet]}</h3>
+            <button type="button" onClick={() => props.onSheet(undefined)}>Close</button>
+          </header>
+          <div className="sheet-body">
+            {sheet === 'orders' && (
+              <>
+                {props.mission}
+                <section>
+                  <label className="field">
+                    <span>Speed (knots)</span>
+                    <input
+                      type="number"
+                      min={0}
+                      max={taskForce.maxSpeedKnots}
+                      step="any"
+                      value={typed ?? taskForce.speedKnots}
+                      onChange={event => setTyped(event.target.value)}
+                      onBlur={enter}
+                      onKeyDown={event => {
+                        if (event.key === 'Enter') enter()
+                      }}
+                    />
+                  </label>
+                  {destination ? (
+                    <>
+                      <dl>
+                        <dt>Destination</dt>
+                        <dd>{formatPosition(destination)}</dd>
+                        <dt>Distance to run</dt>
+                        <dd>{formatNmi(remaining)}</dd>
+                        <dt>Arrives</dt>
+                        <dd>
+                          {under
+                            ? `${formatTime(time + (remaining / taskForce.speedKnots) * 3600)} GMT, in ${formatDuration((remaining / taskForce.speedKnots) * 3600)}`
+                            : 'Never, while stopped'}
+                        </dd>
+                      </dl>
+                      {taskForce.rangeNmi !== undefined && taskForce.rangeNmi < remaining && !taskForce.outOfFuel && (
+                        <p className="warning">Not enough fuel to get there at this speed.</p>
+                      )}
+                      <button type="button" onClick={props.onClearRoute}>Clear route</button>
+                    </>
+                  ) : (
+                    <p className="hint">Right-click the chart, or a base on it, to set a destination.</p>
+                  )}
+                </section>
+                {props.logisticsOrders}
+              </>
+            )}
+            {sheet === 'airOperations' && props.air}
+            {sheet === 'flightDeck' && carriers.map(ship => (
+              <section key={ship.id}>
+                <h4>{shipTitle(ship)}</h4>
+                {ship.deck && <FlightDeck deck={ship.deck} />}
+              </section>
+            ))}
+            {sheet === 'ships' && (
+              taskForce.ships.length > 1 ? (
+                <>
+                  <ShipList
+                    ships={taskForce.ships}
+                    onShip={props.onShip}
+                    chosen={chosen}
+                    onChoose={(shipId, on) => {
+                      const next = new Set(chosen)
+                      if (on) next.add(shipId)
+                      else next.delete(shipId)
+                      setChosen(next)
+                    }}
+                  />
+                  <form
+                    className="panel-form"
+                    onSubmit={event => {
+                      event.preventDefault()
+                      props.onDetach(picked, name.trim())
+                      setChosen(new Set())
+                      setTypedName(undefined)
+                    }}
+                  >
+                    <label className="field">
+                      <span>Name</span>
+                      <input type="text" required value={name} onChange={event => setTypedName(event.target.value)} />
+                    </label>
+                    <button type="submit" disabled={picked.length === 0 || picked.length === taskForce.ships.length || name.trim() === ''}>
+                      Detach{picked.length > 0 ? ` (${picked.length})` : ''}
+                    </button>
+                    <p className="hint">Tick ships to detach them as a task force of their own.</p>
+                  </form>
+                </>
+              ) : (
+                <ShipList ships={taskForce.ships} onShip={props.onShip} />
+              )
+            )}
+            {sheet === 'supply' && props.logistics}
+            {sheet === 'supply' && (
+              <dl>
+                <dt>Top speed</dt>
+                <dd>{taskForce.maxSpeedKnots} knots</dd>
+                {lowest !== undefined && (
+                  <>
+                    <dt>Fuel</dt>
+                    <dd>{lowest}% in the lowest ship</dd>
+                  </>
+                )}
+                {taskForce.rangeNmi !== undefined && (
+                  <>
+                    <dt>Range</dt>
+                    <dd>{formatNmi(taskForce.rangeNmi)} at {taskForce.speedKnots} knots</dd>
+                  </>
+                )}
+              </dl>
+            )}
+            {sheet === 'conditions' && (
+              <dl>
+                <dt>Position</dt>
+                <dd>{formatPosition(taskForce.position)}</dd>
+                <dt>Local time</dt>
+                <dd>{formatTime(time, zone)} ({formatZone(zone)})</dd>
+                <dt>Course</dt>
+                <dd>{under ? formatBearing(taskForce.heading) : 'Stopped'}</dd>
+                <dt>Light</dt>
+                <dd>{describeLight(taskForce.conditions)}</dd>
+                <dt>Weather</dt>
+                <dd>{describeWeather(taskForce.conditions.weather)}</dd>
+                <dt>Visibility</dt>
+                <dd>{taskForce.conditions.weather.visibilityNmi.toLocaleString('en-GB')} nmi</dd>
+                <dt>Wind</dt>
+                <dd>{taskForce.conditions.weather.windKnots} knots from {formatBearing(taskForce.conditions.weather.windFrom)}, sea state {taskForce.conditions.weather.seaState}</dd>
+              </dl>
+            )}
+          </div>
+        </section>
       )}
     </aside>
   )

@@ -51,7 +51,8 @@ test('a search and a strike are flown from a carrier force, and her flight deck 
 
   await page.getByRole('navigation', { name: 'Forces' }).getByRole('button', { name: /^Task Force 16/ }).click()
   const panel = page.getByRole('complementary', { name: 'Task force' })
-  const air = panel.getByRole('region', { name: 'Air operations' })
+  await panel.getByRole('group', { name: 'Functions' }).getByRole('button', { name: 'Air operations' }).click()
+  const air = panel.getByRole('region', { name: 'Air operations' }).last()
   await expect(air.getByRole('heading', { name: 'Enterprise' })).toBeVisible()
   await expect(air).toContainText('VB-6')
   await expect(air).toContainText('Nothing is flying or being readied.')

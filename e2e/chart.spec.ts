@@ -52,9 +52,11 @@ test('a task force is formed, divided, joined, docked, sailed, saved and loaded'
   await basePanel.getByLabel('Name').fill('Anzac Squadron')
   await form.click()
   await expect(panel.getByRole('heading', { level: 2 })).toHaveText('Anzac Squadron')
-  await expect(panel.locator('.ship-name').getByRole('checkbox')).toHaveCount(count)
+  await panel.getByRole('group', { name: 'Functions' }).getByRole('button', { name: 'Supply' }).click()
   await expect(panel).toContainText('Top speed')
   await expect(panel).toContainText('100% in the lowest ship')
+  await panel.getByRole('group', { name: 'Functions' }).getByRole('button', { name: 'Ships' }).click()
+  await expect(panel.locator('.ship-name').getByRole('checkbox')).toHaveCount(count)
   await expect(forces.getByRole('button', { name: /^Anzac Squadron/ }).getByLabel(`${count} ships`)).toBeVisible()
 
   // One ship is detached, and joins again.
@@ -80,8 +82,10 @@ test('a task force is formed, divided, joined, docked, sailed, saved and loaded'
   const box = (await page.locator('canvas').boundingBox())!
   // Right of centre is the Tasman Sea, east of Sydney.
   await page.mouse.click(box.x + box.width / 2 + 200, box.y + box.height / 2, { button: 'right' })
-  await expect(panel).toContainText('Destination')
+  await panel.getByRole('group', { name: 'Functions' }).getByRole('button', { name: 'Supply' }).click()
   await expect(panel).toContainText('Range')
+  await panel.getByRole('group', { name: 'Functions' }).getByRole('button', { name: 'Orders' }).click()
+  await expect(panel).toContainText('Destination')
 
   // No faster than the slowest ship.
   await panel.getByLabel('Speed (knots)').fill('60')
@@ -93,7 +97,7 @@ test('a task force is formed, divided, joined, docked, sailed, saved and loaded'
   const startedAt = await panel.locator('dl').first().textContent()
   await page.getByRole('button', { name: '600×', exact: true }).click()
   await page.getByRole('button', { name: 'Resume', exact: true }).click()
-  await expect(panel).not.toContainText('100% in the lowest ship', { timeout: 20000 })
+  await expect(panel).not.toContainText('fuel 100%', { timeout: 20000 })
   await page.getByRole('button', { name: 'Pause' }).click()
   expect(await panel.locator('dl').first().textContent()).not.toBe(startedAt)
   const savedClock = await clock.textContent()
@@ -230,6 +234,8 @@ test('the enemy is shown only as contacts, which the message log and intelligenc
   const intelligence = page.getByRole('complementary', { name: 'Intelligence' })
   const contact = page.getByRole('complementary', { name: 'Contact' })
   await expect(log.getByText('Nothing yet.')).toBeVisible()
+  // The whole log is lifted over the chart, where the strip has only the latest message.
+  await log.getByRole('button', { name: 'All messages' }).click()
 
   // Nothing of the enemy is known when the war opens.
   await page.getByRole('button', { name: 'Intelligence', exact: true }).click()
@@ -262,7 +268,7 @@ test('the enemy is shown only as contacts, which the message log and intelligenc
 
   // Each contact made out stops the clock; it is run on until Midway's two destroyers are.
   const identified = alerts.getByRole('alert').filter({ hasText: 'Contact identified.' })
-  const destroyers = log.getByText(/^Contact \d+ identified: 2 destroyers\.$/)
+  const destroyers = log.getByRole('list').getByText(/^Contact \d+ identified: 2 destroyers\.$/)
   for (let stops = 0; stops < 40; stops++) {
     await page.getByRole('button', { name: 'Resume', exact: true }).click()
     await expect(identified.first()).toBeVisible({ timeout: 30_000 })
@@ -276,7 +282,8 @@ test('the enemy is shown only as contacts, which the message log and intelligenc
   await expect(page.getByRole('complementary', { name: 'Contact' })).toBeVisible()
 
   // The message goes to the contact.
-  await destroyers.click()
+  // The alerts lie over the middle of the open log: the message is clicked at its start.
+  await destroyers.click({ position: { x: 4, y: 4 } })
   await expect(contact.getByRole('heading', { level: 2 })).toHaveText(/^Contact \d+$/)
   await expect(contact.getByRole('listitem').filter({ hasText: 'Ushio' }).first()).toBeVisible()
   await expect(contact.getByText('2 destroyers')).toBeVisible()
@@ -286,9 +293,9 @@ test('the enemy is shown only as contacts, which the message log and intelligenc
   await expect(intelligence.getByText(/Ushio, Sazanami|Sazanami, Ushio/)).toBeVisible()
   await intelligence.getByRole('button', { name: /^Contact \d+/ }).first().click()
   await expect(contact).toBeVisible()
-  await log.getByLabel('Show').selectOption('ships')
-  await expect(log.getByText(/^Contact \d+ sighted/)).toBeHidden()
-  await log.getByRole('button', { name: 'Hide' }).click()
+  await log.getByRole('group', { name: 'Show' }).getByRole('button', { name: /^Ships/ }).click()
+  await expect(log.getByRole('list').getByText(/^Contact \d+ sighted/)).toBeHidden()
+  await log.getByRole('button', { name: 'All messages' }).click()
   await expect(log.getByRole('list')).toBeHidden()
 
   // A task force's panel says what it can see by.
@@ -296,6 +303,7 @@ test('the enemy is shown only as contacts, which the message log and intelligenc
   await page.getByRole('complementary', { name: 'Base' }).getByRole('button', { name: 'Select all' }).click()
   await page.getByRole('complementary', { name: 'Base' }).getByRole('button', { name: /^Form task force/ }).click()
   const panel = page.getByRole('complementary', { name: 'Task force' })
+  await panel.getByRole('group', { name: 'Functions' }).getByRole('button', { name: 'Conditions' }).click()
   await expect(panel.getByText('Visibility')).toBeVisible()
   await expect(panel.getByText(/^(Day|Night|Twilight)/)).toBeVisible()
 })

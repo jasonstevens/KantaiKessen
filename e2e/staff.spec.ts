@@ -30,6 +30,7 @@ test('a task force is handed to the staff and taken back, and alerts are set apa
   await basePanel.getByLabel('Name').fill('Argonaut alone')
   await basePanel.getByRole('button', { name: 'Form task force (1)' }).click()
   await expect(panel.getByRole('heading', { level: 2 })).toHaveText('Argonaut alone')
+  await panel.getByRole('group', { name: 'Functions' }).getByRole('button', { name: 'Orders' }).click()
   const mission = panel.getByRole('region', { name: 'Mission' })
   // The nearest port is offered first.
   await expect(mission.getByLabel('Port')).toHaveValue('pearl-harbor')

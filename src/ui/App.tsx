@@ -13,7 +13,7 @@ import { WarPanel } from './war/WarPanel.tsx'
 import { ShipPanel } from './panels/ShipPanel.tsx'
 import { TaskForceLogistics } from './panels/TaskForceLogistics.tsx'
 import { TaskForceMission } from './panels/TaskForceMission.tsx'
-import { TaskForcePanel } from './panels/TaskForcePanel.tsx'
+import { type TaskForceFunction, TaskForcePanel } from './panels/TaskForcePanel.tsx'
 import { LoadDialog } from './save/LoadDialog.tsx'
 import { SaveDialog } from './save/SaveDialog.tsx'
 import { type SaveSummary, readSave, writeSave } from './save/saves.ts'
@@ -39,6 +39,8 @@ export function App() {
   const [selectedShipId, setSelectedShipId] = useState<string>()
   const [intelligence, setIntelligence] = useState(false)
   const [war, setWar] = useState(false)
+  /** The sheet open on a task force's card. It outlasts the selection, so it is still open on the next task force. */
+  const [sheet, setSheet] = useState<TaskForceFunction>()
   /** The ending the player has closed the dialog on, by its time. */
   const [endSeen, setEndSeen] = useState<number>()
   const [layers, setLayers] = useState<ReadonlySet<ChartLayer>>(new Set(CHART_LAYERS))
@@ -128,6 +130,7 @@ export function App() {
   }
 
   const selected = view.taskForces.find(taskForce => taskForce.id === selectedId)
+  const ownSquadrons = selected ? view.squadrons.filter(squadron => squadron.taskForceId === selected.id) : []
   const selectedBase = selected ? undefined : view.bases.find(base => base.id === selectedBaseId)
   const selectedContact = view.contacts.find(contact => contact.id === selectedContactId)
   const selectedShip = selected?.ships.find(ship => ship.id === selectedShipId)
@@ -247,10 +250,25 @@ export function App() {
               contacts={view.contacts}
               time={view.time}
               suggestedName={suggestedName}
-              air={<AirOperations squadrons={view.squadrons.filter(squadron => squadron.taskForceId === selected.id)} flights={view.flights} orders={view.airOrders} contacts={view.contacts} bases={view.bases} side={view.side} at={selected.position} onCommand={sim.send} />}
+              sheet={sheet}
+              onSheet={setSheet}
+              aircraftReady={ownSquadrons.length > 0 ? ownSquadrons.reduce((sum, squadron) => sum + squadron.ready, 0) : undefined}
+              air={<AirOperations squadrons={ownSquadrons} flights={view.flights} orders={view.airOrders} contacts={view.contacts} bases={view.bases} side={view.side} at={selected.position} onCommand={sim.send} />}
               mission={<TaskForceMission taskForce={selected} bases={view.bases} contacts={view.contacts} taskForces={view.taskForces} onMission={mission => sim.send({ type: 'SetMission', taskForceId: selected.id, mission })} />}
               logistics={
                 <TaskForceLogistics
+                  part="carried"
+                  taskForce={selected}
+                  side={view.side}
+                  bases={view.bases}
+                  flotillas={view.flotillas.filter(flotilla => flotilla.own && flotilla.taskForceId === selected.id)}
+                  onLand={baseId => sim.send({ type: 'Land', taskForceId: selected.id, base: baseId })}
+                  onPatrol={patrol => sim.send({ type: 'SetPatrol', taskForceId: selected.id, patrol })}
+                />
+              }
+              logisticsOrders={
+                <TaskForceLogistics
+                  part="orders"
                   taskForce={selected}
                   side={view.side}
                   bases={view.bases}

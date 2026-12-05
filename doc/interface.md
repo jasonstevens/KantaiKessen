@@ -46,8 +46,8 @@
   day and night, a latitude and longitude grid, a ruler. The equator and the tropics of Cancer and Capricorn are
   drawn across the chart as dashed lines, each named. By day the chart is bright: a mid-blue sea and sand-coloured
   land (the user's call: the first, dark chart was "very dark / dim").
-- **Projections** (the user's call, 3 December 2026): the chart has two, chosen with "Mercator" and "Globe" at its
-  bottom left, and morphs from one to the other in under a second. The choice is remembered in the browser.
+- **Projections** (the user's call, 3 December 2026): the chart has two, chosen with "Globe" and "Mercator", a joined pair of
+  icon buttons at its top left, and morphs from one to the other in under a second. The choice is remembered in the browser.
   - Mercator shows the whole theatre flat with north up and compass courses straight, but swells with latitude
     (twice as long at 60° as at the equator).
   - The globe (orthographic, centred on the middle of the view and turning as it is dragged) shows sizes as they
@@ -108,6 +108,24 @@
     to a pixel, so a ship would sit beside a blocky coast that doesn't match where it can go. How confined waters
     are drawn and grounded at that zoom is to be settled in step 6. The scale bar already steps down to seconds
     of arc and metres.
+- **A task force's card and sheets** (the user's call, 5 December 2026, in place of one long scrolling panel).
+  Selecting a task force shows a card at the chart's top right (`src/ui/panels/TaskForcePanel.tsx`):
+  - Its name; a line of facts (speed and course, the lowest ship's fuel, aircraft ready, where it is bound and
+    when it arrives); "Enter port at" and "Join" where they apply; its battle orders while it is in action.
+  - A button for each function it has, an icon on each with its name on hover: "Orders", "Air operations",
+    "Flight deck", "Ships", "Supply" and "Conditions". A function opens as a sheet across the foot of the chart,
+    one at a time; the same button or "Close" shuts it. The open sheet is remembered from one task force to the
+    next (the user's call), and is shut for a force that hasn't that function.
+  - Its ships, always on the card (the user's call): each with her type, fuel and a mark of her state, her name
+    opening her own panel. A type with more than six ships folds into one line ("9 destroyers").
+  - The sheets: "Orders" has "Mission", "Speed (knots)", the route and "Clear route", landing troops and a
+    submarine's patrol; "Air operations" a column for each carrier; "Flight deck" each carrier's deck; "Ships"
+    the full list, with ticking ships to detach; "Supply" cargo, troops, small craft in company, "Top speed",
+    "Fuel" and "Range"; "Conditions" position, local time, light, weather, visibility and wind.
+  - The icons are solid silhouettes (`src/ui/symbols/FunctionIcon.tsx`), of the period (the user's call):
+    dividers, a Dauntless from above, Enterprise with aircraft on deck, Nagato, two shells and a drum, sun and
+    cloud over waves. Their sources are in `art/silhouettes/README.md`.
+  - The ship, base and contact panels are still single panels.
 - **Context panel (right)**, by selection:
   - Task force: ships, mission, route, speed, formation, fuel and ammunition, orders.
   - Ship: state, speed and heading; the conn (course, engine telegraph, target, hold or open fire, torpedoes,
@@ -122,8 +140,12 @@
   - Base: facilities, stores, air groups, ships in port, the repair queue, garrison.
   - Intelligence: contacts, the enemy's known order of battle, sinkings claimed and confirmed.
   - War: losses, bases, score against history.
-- **Message log (bottom):** sighting reports, action reports, arrivals, losses; filterable; a message jumps the
-  chart to its place.
+- **Messages (bottom)** (`src/ui/shell/MessageLog.tsx`; the user's call, 5 December 2026): a strip under the
+  chart with the latest message and how many are unread ("Damage", "Air", "Contacts" and "Other"). "All
+  messages", or a count, lifts the whole log over the chart, by day, with a button for each group and how many it
+  holds; opening or shutting it marks everything read. Each message is marked by its weight (urgent red, notable
+  amber, routine grey; `WEIGHT_OF` in `src/ui/intel/describe.ts`), and one about a force the staff runs is dimmed.
+  A message jumps the chart to its place.
 - **Orders:** click the chart to set waypoints, drag to change a route, a menu of orders on any selection. Space
   pauses; plus and minus change compression.
 
@@ -287,7 +309,7 @@ palette of its own. No sound in this plan.
   formulae sightings use). It darkens smoothly, not in bands (the user's call), from sunset (the sun 0.83 degrees
   down) to full dark at the end of astronomical twilight (18 degrees down). Close in (300 pixels to a degree and
   more) the whole chart is one place's night and darkens as before instead.
-- **Chart:** "Layers" has "Small craft": each of the side's flotillas as a small triangle by the base or task
+- **Chart:** "Small craft", an icon button at the chart's top left (a landing craft), shows or hides each of the side's flotillas as a small triangle by the base or task
   force it is with, or on its own on passage, and the enemy's in sight as "About 12 barges". At battle zoom a
   flotilla is as many small marks as it has craft. A flotilla can't be picked on the chart: its orders are in
   the panel of the base it lies at.

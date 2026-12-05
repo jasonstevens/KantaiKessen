@@ -34,13 +34,15 @@ test('a base shows what it holds, a convoy is formed with cargo, and a submarine
   await basePanel.getByLabel('Name').fill('Supply run')
   await basePanel.getByRole('button', { name: 'Form task force (2)' }).click()
   await expect(panel.getByRole('heading', { level: 2 })).toHaveText('Supply run')
-  await expect(panel.getByRole('region', { name: 'Cargo and orders' })).toContainText(/(Oil|Supplies) carried[\d,]+ tons/)
+  await panel.getByRole('group', { name: 'Functions' }).getByRole('button', { name: 'Supply' }).click()
+  await expect(panel.getByRole('region', { name: 'Cargo' })).toContainText(/(Oil|Supplies) carried[\d,]+ tons/)
 
   // The small craft layer can be switched off and on, and the staff's work taken from it.
-  const layers = page.getByRole('group', { name: 'Layers' })
-  await expect(layers.getByLabel('Small craft')).toBeChecked()
-  await layers.getByLabel('Small craft').uncheck()
-  await layers.getByLabel('Small craft').check()
+  const smallCraft = page.getByRole('group', { name: 'Layers' }).getByRole('button', { name: 'Small craft' })
+  await expect(smallCraft).toHaveAttribute('aria-pressed', 'true')
+  await smallCraft.click()
+  await expect(smallCraft).toHaveAttribute('aria-pressed', 'false')
+  await smallCraft.click()
   const staff = page.getByRole('group', { name: 'Left to the staff' })
   await expect(staff.getByLabel('Convoys')).toBeChecked()
   // The box follows the war, which hears of the change a moment later.
@@ -53,6 +55,7 @@ test('a base shows what it holds, a convoy is formed with cargo, and a submarine
   await basePanel.getByLabel('Name').fill('Argonaut patrol')
   await basePanel.getByRole('button', { name: 'Form task force (1)' }).click()
   await expect(panel.getByRole('heading', { level: 2 })).toHaveText('Argonaut patrol')
+  await panel.getByRole('group', { name: 'Functions' }).getByRole('button', { name: 'Orders' }).click()
   const patrol = panel.getByRole('region', { name: 'Submarine patrol' })
   await expect(patrol).toContainText('On the surface')
   await patrol.getByLabel('Station').selectOption('Marshall Islands')

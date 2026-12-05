@@ -22,6 +22,19 @@ The types added with the auxiliaries and submarines (armed merchant cruiser, car
 repair ship, seaplane carrier, seaplane tender, submarine, tender, transport) borrow the nearest of the profiles above
 until a public-domain drawing of each is found: the script's `SOURCES` says which.
 
+## The interface's icons
+
+`scripts/traceSilhouettes.ts` traces three more the same way (`ICON_SOURCES`), for buttons and not for a ship type
+(`ICON_SILHOUETTES`, drawn by `src/ui/symbols/FunctionIcon.tsx`). All are United States government works in the
+public domain.
+
+| Icon | Subject | File | Source |
+| --- | --- | --- | --- |
+| "Air operations" | Douglas SBD Dauntless, from above | `dauntless.jpg` | Commons, "Douglas SBD-5 BuAer 3 view drawing.jpg": Bureau of Aeronautics, US Navy. Her outline is traced by hand-run script and mirrored about her centre line, not by `traceSilhouettes.ts`; canopy, insignia and propeller are drawn in. |
+| "Flight deck" | USS Enterprise (CV-6) | `enterprise.png` | FM 30-50, "Identification of United States Naval Vessels", War Department, October 1941, https://archive.org/details/Fm30-50-nsia. The aircraft on her deck are drawn in. |
+| "Ships" | Nagato class | `../plans/nagato-oni-41-42-profile.jpg` | ONI 41-42, "Japanese Naval Vessels", October 1942, https://archive.org/details/oni-4142. |
+| "Small craft" | Type A landing craft | `landing-craft.jpg` | ONI 41-42, the same, its page of landing craft. |
+
 A type added to the data needs a drawing here and a line in the script's `SOURCES`. Other profiles in the same
 series on Commons ("Category:ONI identification images"): Nagato, Ise, Mogami, Nachi, Aoba, Kuma, Natori, Tenryu,
 Yubari, Katori, Asashio, Mutsuki, Minekaze, and the US battleship classes.

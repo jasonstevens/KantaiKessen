@@ -36,6 +36,10 @@ interface Source {
   blur?: number
   /** Drawn marks thinner than this many pixels each way are dropped before filling: grid dots and the like. */
   open?: number
+  /** The cut's bottom edge counts as drawn, for a line drawing cut at the waterline, whose hull is open there. */
+  floor?: boolean
+  /** Path units to a metre, for a craft too small to draw at the ships' scale. */
+  unitsPerMetre?: number
 }
 
 /** One per line, in name order. */
@@ -60,6 +64,13 @@ const SOURCES: Record<ShipType, Source> = {
   tender: { ship: 'Sangamon class', lengthM: 169, file: 'sangamon.png', crop: [12, 4, 604, 134], delta: 40, darkOnly: true },
   transport: { ship: 'Sangamon class', lengthM: 169, file: 'sangamon.png', crop: [12, 4, 604, 134], delta: 40, darkOnly: true },
 }
+
+/** The ships drawn on the interface's buttons, which stand for a function and not a type of ship. One per line, in name order. */
+const ICON_SOURCES = {
+  enterprise: { ship: 'USS Enterprise (CV-6)', lengthM: 246.7, file: 'enterprise.png', crop: [112, 0, 2040, 332], delta: 60, darkOnly: true, close: 2, floor: true },
+  landingCraft: { ship: 'Type A landing craft', lengthM: 14.3, unitsPerMetre: 7, file: 'landing-craft.jpg', crop: [10, 8, 880, 176], delta: 22, darkOnly: true, open: 1, closeShape: 3 },
+  nagato: { ship: 'Nagato class', lengthM: 221, file: '../plans/nagato-oni-41-42-profile.jpg', crop: [40, 0, 5010, 1024], delta: 22, darkOnly: true, open: 2, closeShape: 6 },
+} satisfies Record<string, Source>
 
 /** Path units to a metre. */
 const UNITS_PER_METRE = 0.5
@@ -184,6 +195,7 @@ async function trace(dataUrl: string, source: Source, unitsPerMetre: number): Pr
     return outside.map(value => 1 - value)
   }
   if (source.close) ink = morph(morph(ink, source.close, false), source.close, true)
+  if (source.floor) ink.fill(1, ink.length - width * 2)
   let solid: Uint8Array = fill(ink)
   if (source.open) solid = morph(morph(solid, source.open, true), source.open, false)
 
@@ -338,12 +350,13 @@ const checks = process.argv[2]
 const browser = await chromium.launch()
 const page = await browser.newPage()
 const entries: string[] = []
-for (const [type, source] of Object.entries(SOURCES)) {
+const iconEntries: string[] = []
+for (const [type, source, into] of [...Object.entries(SOURCES).map(([type, source]) => [type, source, entries] as const), ...Object.entries(ICON_SOURCES).map(([type, source]) => [type, source as Source, iconEntries] as const)]) {
   const bytes = readFileSync(join(root, 'art/silhouettes', source.file))
   const dataUrl = `data:image/${source.file.endsWith('.png') ? 'png' : 'jpeg'};base64,${bytes.toString('base64')}`
-  const traced = await page.evaluate(`(${trace.toString()})(${JSON.stringify(dataUrl)}, ${JSON.stringify(source)}, ${UNITS_PER_METRE})`) as Traced
+  const traced = await page.evaluate(`(${trace.toString()})(${JSON.stringify(dataUrl)}, ${JSON.stringify(source)}, ${source.unitsPerMetre ?? UNITS_PER_METRE})`) as Traced
   if (checks) writeFileSync(join(checks, `trace-${type}.png`), Buffer.from(traced.check.split(',')[1]!, 'base64'))
-  entries.push(`  ${type}: { ship: ${JSON.stringify(source.ship)}, width: ${traced.width}, height: ${traced.height}, path: '${traced.path}' },`)
+  into.push(`  ${type}: { ship: ${JSON.stringify(source.ship)}, width: ${traced.width}, height: ${traced.height}, path: '${traced.path}' },`)
   console.log(`${type}: ${source.ship}, ${traced.width} by ${traced.height}, ${traced.path.length} characters`)
 }
 await browser.close()
@@ -369,4 +382,12 @@ export interface Silhouette {
 export const SILHOUETTES: Record<ShipType, Silhouette> = {
 ${entries.join('\n')}
 }
+
+/**
+ * The ships drawn on the interface's buttons, traced the same way; the two ships to the ship types' scale and the landing
+ * craft, a fifteenth their length, to a scale of her own.
+ */
+export const ICON_SILHOUETTES = {
+${iconEntries.join('\n')}
+} satisfies Record<string, Silhouette>
 `)

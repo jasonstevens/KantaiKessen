@@ -1,11 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { SHIP_TYPES } from '../../sim/data/schema.ts'
-import { SILHOUETTES } from './shipSilhouettes.ts'
+import { ICON_SILHOUETTES, SILHOUETTES } from './shipSilhouettes.ts'
 
 describe('ship type silhouettes', () => {
-  it('has one for every ship type: a closed path inside its box, long and low as a ship is', () => {
-    for (const type of SHIP_TYPES) {
-      const { path, width, height, ship } = SILHOUETTES[type]
+  it('has one for every ship type, and each ship drawn on an icon: a closed path inside its box, long and low as a ship is', () => {
+    for (const { path, width, height, ship } of [...SHIP_TYPES.map(type => SILHOUETTES[type]), ...Object.values(ICON_SILHOUETTES)]) {
       expect(ship).not.toBe('')
       expect(path.startsWith('M')).toBe(true)
       expect(path.endsWith('Z')).toBe(true)

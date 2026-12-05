@@ -168,3 +168,48 @@ export const KIND_LABELS: Record<MessageView['kind'], string> = {
   submarineOnStation: 'Submarine on station',
   taskForceArrived: 'Task force arrived',
 }
+
+/** How much a message matters: the log marks each by it. */
+export type MessageWeight = 'notable' | 'routine' | 'urgent'
+
+/** One per line, in name order. */
+export const WEIGHT_OF: Record<MessageView['kind'], MessageWeight> = {
+  airAttack: 'urgent',
+  airRaidDetected: 'notable',
+  aircraftSighted: 'notable',
+  airfieldBuilt: 'routine',
+  baseBombed: 'notable',
+  baseCaptured: 'notable',
+  baseLost: 'urgent',
+  battleBegins: 'urgent',
+  battleEnds: 'notable',
+  contactIdentified: 'notable',
+  contactLost: 'routine',
+  contactSighted: 'notable',
+  convoyArrived: 'routine',
+  decisionNeeded: 'urgent',
+  enemyShipSunk: 'notable',
+  flightLost: 'notable',
+  flotillaAttacked: 'urgent',
+  landingBegun: 'notable',
+  landingFought: 'notable',
+  outOfFuel: 'urgent',
+  reinforcementArrived: 'routine',
+  shipArrived: 'routine',
+  shipCrippled: 'urgent',
+  shipFit: 'routine',
+  shipHit: 'urgent',
+  shipSunk: 'urgent',
+  shipWithdrawn: 'routine',
+  signalsIntelligence: 'notable',
+  staffOrder: 'routine',
+  storesLow: 'notable',
+  strikeAttacked: 'notable',
+  strikeMissed: 'notable',
+  strikeReturned: 'routine',
+  submarineAttack: 'notable',
+  submarineAttacked: 'urgent',
+  submarineLost: 'urgent',
+  submarineOnStation: 'routine',
+  taskForceArrived: 'routine',
+}

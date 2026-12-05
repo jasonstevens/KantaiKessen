@@ -1,4 +1,5 @@
 import { type ReactNode, useEffect, useRef, useState } from 'react'
+import { FunctionIcon } from '../symbols/FunctionIcon.tsx'
 import type { Side } from '../../sim/unit/taskForce.ts'
 import type { BaseView, BattleView, ContactView, FlightView, FlotillaView, RaidView, TaskForceView } from '../../sim/view.ts'
 import { lightAt } from '../../sim/world/sky.ts'
@@ -314,8 +315,8 @@ export function Chart(props: ChartProps) {
       />
       {props.children}
       <div className="chart-projection" role="group" aria-label="Projection">
-        <button type="button" aria-pressed={!globe} onClick={() => choose(false)}>Mercator</button>
-        <button type="button" aria-pressed={globe} onClick={() => choose(true)}>Globe</button>
+        <button type="button" title="Globe" aria-label="Globe" aria-pressed={globe} onClick={() => choose(true)}><FunctionIcon name="globe" height={20} /></button>
+        <button type="button" title="Mercator" aria-label="Mercator" aria-pressed={!globe} onClick={() => choose(false)}><FunctionIcon name="mercator" height={20} /></button>
       </div>
       {bar && (
         <div className="chart-scale" aria-label={`Scale: ${bar.arc} is ${bar.nauticalMiles}, or ${bar.distance}`}>
