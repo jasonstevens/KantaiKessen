@@ -93,7 +93,8 @@ input {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 4px 12px;
+  height: 45px;
+  padding: 0 12px;
   background: var(--surface);
   border-bottom: 1px solid var(--line);
 }
@@ -119,14 +120,14 @@ input {
 .top-bar .logo {
   gap: 9px;
   margin-right: 8px;
-  font-size: 22px;
+  font-size: 27px;
   line-height: 1;
   letter-spacing: 0.18em;
 }
 
 .top-bar .logo img {
-  width: 30px;
-  height: 30px;
+  width: 36px;
+  height: 36px;
 }
 
 .clock {
@@ -137,7 +138,7 @@ input {
 /* The clock's control: a strip like an engine-order telegraph, set into the bar. */
 .telegraph {
   display: flex;
-  padding: 1px;
+  padding: 2px;
   background: var(--well);
   border: 1px solid var(--line);
   border-radius: 4px;
@@ -149,20 +150,20 @@ input {
 }
 
 .telegraph button {
-  padding: 1px 7px;
+  padding: 2px 8px;
   background: none;
   border: 0;
   border-radius: 3px;
   box-shadow: none;
   color: var(--ink-dim);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.1;
   text-align: center;
 }
 
 .telegraph button small {
   display: block;
-  font-size: 9.5px;
+  font-size: 10px;
   opacity: 0.75;
 }
 
