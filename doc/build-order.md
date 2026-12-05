@@ -263,10 +263,14 @@ None recorded.
     good enough. ONI 41-42 has no Yamato sheet, and its Shokaku class sheet is marked "based on incomplete
     information" (no lifts or funnels drawn, 826 feet long where she was 844). The US Naval Technical Mission to Japan's damage report on Yamato (S-06-2, 1946) has her inboard
     profile and hold plans, not her decks. Put to the user: which source to use.
+  - **Zuikaku (6 December 2026), from that sheet at the user's call** ("2 for zui": trace the ONI sheet and add
+    her lifts and funnels from the written record, marked as not from the plan). The record is the Shokaku
+    class as the US Navy drew it in 1942; her three lifts and second funnel are added, their places approximate.
+    To be redone when a better plan turns up. Yamato waits for one: the user has nothing better for her yet.
 - **Step 10:** the score against history, the ending and "War" are in (`doc/simulation/war.md`, "As built").
   Tuning from headless wars goes on (`doc/verification.md`, "Wanted from here").
 - **Step 11:** under way, part by part as the user names them (the list is under step 11 above).
-- **Step 12:** in the chart for four classes (Lexington, Nagato, Warspite, Yorktown); every other class is drawn through
+- **Step 12:** in the chart for five classes (Lexington, Nagato, Shokaku, Warspite, Yorktown); every other class is drawn through
   the same renderer as a likeness of her type until she is traced (`doc/interface.md`, "Her picture"). Tracing
   the rest goes on at the user's call.
 - **Alerts:** done for the kinds of event there are so far, each set once for the player's forces and once for the

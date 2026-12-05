@@ -82,6 +82,19 @@ const SOURCES: Record<string, Source> = {
       { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
     ],
   },
+  shokaku: {
+    file: 'shokaku-oni-41-42.jpg',
+    profile: { file: 'shokaku-oni-41-42-profile.jpg', heights: [120, 105, 90, 75], clear: [200, 2800], deck: 26 },
+    blur: 2,
+    paper: 196,
+    tolerance: 0.8,
+    levels: [
+      { name: 'bright', tone: 208, side: 'above', minArea: 60 },
+      { name: 'light', tone: 174, side: 'above', minArea: 120 },
+      { name: 'lit', tone: 137, side: 'above', minArea: 400 },
+      { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
+    ],
+  },
   // A line drawing: the patches are the paper the lines enclose, and what is printed solid.
   warspite: {
     file: 'warspite-fm-30-50.jpg',

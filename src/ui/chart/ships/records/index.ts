@@ -1,6 +1,7 @@
 import type { ShipRecord } from '../record.ts'
 import { lexington } from './lexington.ts'
 import { nagato } from './nagato.ts'
+import { shokaku } from './shokaku.ts'
 import { warspite } from './warspite.ts'
 import { enterprise } from './yorktown.ts'
 
@@ -8,6 +9,7 @@ import { enterprise } from './yorktown.ts'
 export const TRACED: Readonly<Record<string, ShipRecord>> = {
   lexington,
   nagato,
+  shokaku,
   warspite,
   yorktown: enterprise,
 }
