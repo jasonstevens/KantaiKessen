@@ -948,10 +948,10 @@ dd {
 
 .sheet-carrier .flight-deck {
   display: grid;
-  grid-template-columns: minmax(260px, 380px) minmax(200px, 1fr);
+  grid-template-columns: minmax(260px, 380px) max-content minmax(200px, 1fr);
   grid-template-rows: auto auto 1fr;
   align-items: start;
-  gap: 0 20px;
+  gap: 0 28px;
   margin: 0;
   padding: 0;
   border: 0;
@@ -965,27 +965,33 @@ dd {
   grid-column: 1 / -1;
 }
 
-.sheet-carrier .flight-deck svg {
+.sheet-carrier .flight-deck > svg {
   grid-column: 1;
   grid-row: 2;
   margin: 0;
 }
 
-.sheet-carrier .deck-table {
+.sheet-carrier .deck-in-hangar {
   grid-column: 2;
   grid-row: 2 / span 2;
-  width: 100%;
+  width: auto;
+}
+
+.sheet-carrier .deck-cycle {
+  grid-column: 3;
+  grid-row: 2 / span 2;
+  width: auto;
+  justify-self: start;
+}
+
+.sheet-carrier .deck-cycle td:last-child {
+  padding-left: 6px;
 }
 
 .sheet-carrier .flight-deck > .hint {
   grid-column: 1;
   grid-row: 3;
   margin: 6px 0 0;
-}
-
-.sheet-carrier .deck-table td:last-child {
-  width: 100%;
-  padding-left: 6px;
 }
 
 .sheet-body h4 {
@@ -1397,10 +1403,22 @@ button.link {
   padding: 2px 0;
 }
 
-.flight-deck svg {
+.flight-deck > svg {
   display: block;
   width: 100%;
   margin: 6px 0;
+}
+
+.role-symbol {
+  flex: none;
+}
+
+.deck-in-hangar {
+  margin-bottom: 6px;
+}
+
+.deck-in-hangar thead th {
+  font-weight: 600;
 }
 
 .deck-plan {
@@ -1452,12 +1470,6 @@ button.link {
   gap: 4px;
   margin-right: 8px;
   white-space: nowrap;
-}
-
-.deck-type i {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
 }
 
 .check {

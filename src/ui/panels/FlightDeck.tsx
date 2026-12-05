@@ -1,12 +1,10 @@
 import { DECK_STATES, type DeckState, type DeckView } from '../../sim/view.ts'
+import { ROLE_SHAPES, RoleSymbol } from '../symbols/RoleSymbol.tsx'
 import { DECK_STATE_LABELS, ROLE_COLOURS, ROLE_LABELS, shortAircraft } from './airLabels.ts'
 
 interface FlightDeckProps {
   deck: DeckView
 }
-
-/** An aircraft seen from above, nose to the right. */
-const PLANE = 'M5 0 L1.5 -1 L0.5 -4.5 L-1 -4.5 L-0.5 -1 L-4 -0.8 L-4.8 -2.2 L-5.6 -2.2 L-5.2 0 L-5.6 2.2 L-4.8 2.2 L-4 0.8 L-0.5 1 L-1 4.5 L0.5 4.5 L1.5 1 Z'
 
 interface Zone {
   states: DeckState[]
@@ -53,7 +51,7 @@ export function FlightDeck({ deck }: FlightDeckProps) {
           return shown.map((each, index) => (
             <path
               key={`${zone.states[0]}${index}`}
-              d={PLANE}
+              d={ROLE_SHAPES[each.role]}
               transform={`translate(${zone.x + ((index % columns) + 0.5) * (zone.width / columns)} ${zone.y + (Math.floor(index / columns) + 0.5) * (zone.height / rows)}) scale(${size})`}
               fill={ROLE_COLOURS[each.role]}
               className={each.armed ? 'deck-plane armed' : 'deck-plane'}
@@ -61,13 +59,29 @@ export function FlightDeck({ deck }: FlightDeckProps) {
           ))
         })}
       </svg>
-      <table className="deck-table">
+      <table className="deck-table deck-in-hangar">
+        <thead>
+          <tr>
+            <th scope="col">{DECK_STATE_LABELS.hangar}</th>
+            <td className="number">{total('hangar')}</td>
+          </tr>
+        </thead>
         <tbody>
-          {DECK_STATES.map(state => (
+          {deck.states.hangar.map(each => (
+            <tr key={each.aircraft} title={`${each.name} (${ROLE_LABELS[each.role]})`}>
+              <th scope="row"><span className="deck-type"><RoleSymbol role={each.role} size={16} />{shortAircraft(each.name)}</span></th>
+              <td className="number">{each.count}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <table className="deck-table deck-cycle">
+        <tbody>
+          {DECK_STATES.filter(state => state !== 'hangar').map(state => (
             <tr key={state} className={total(state) === 0 ? 'none' : undefined}>
               <th scope="row">{DECK_STATE_LABELS[state]}</th>
               <td className="number">{total(state)}</td>
-              <td>{deck.states[state].map(each => <span key={each.aircraft} className="deck-type" title={`${each.name} (${ROLE_LABELS[each.role]})`}><i style={{ background: ROLE_COLOURS[each.role] }} />{each.count} {shortAircraft(each.name)}</span>)}</td>
+              <td>{deck.states[state].map(each => <span key={each.aircraft} className="deck-type" title={`${each.name} (${ROLE_LABELS[each.role]})`}><RoleSymbol role={each.role} size={16} />{each.count} {shortAircraft(each.name)}</span>)}</td>
             </tr>
           ))}
         </tbody>
