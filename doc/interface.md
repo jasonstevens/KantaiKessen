@@ -150,8 +150,8 @@
   - Base: facilities, stores, air groups, ships in port, the repair queue, garrison.
   - Intelligence: contacts, the enemy's known order of battle, sinkings claimed and confirmed.
   - War: losses, bases, score against history.
-- **Messages (bottom)** (`src/ui/shell/MessageLog.tsx`; the user's call, 5 December 2026): a strip under the
-  chart with the latest message and how many are unread ("Damage", "Air", "Contacts" and "Other"). "All
+- **Messages (bottom)** (`src/ui/shell/MessageLog.tsx`; the user's call, 5 December 2026): a strip across the
+  foot of the window, under the forces tree and the chart, with the latest message and how many are unread ("Damage", "Air", "Contacts" and "Other"). "All
   messages", or a count, lifts the whole log over the chart, by day, with a button for each group and how many it
   holds; opening or shutting it marks everything read. Each message is marked by its weight (urgent red, notable
   amber, routine grey; `WEIGHT_OF` in `src/ui/intel/describe.ts`), and one about a force the staff runs is dimmed.

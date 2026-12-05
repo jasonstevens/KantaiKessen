@@ -85,6 +85,7 @@ input {
 
 .app {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto 1fr;
   height: 100%;
 }
@@ -92,9 +93,10 @@ input {
 .top-bar {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   height: 45px;
   padding: 0 12px;
+  overflow: hidden;
   background: var(--surface);
   border-bottom: 1px solid var(--line);
 }
@@ -131,7 +133,7 @@ input {
 }
 
 .clock {
-  min-width: 15em;
+  min-width: 13.5em;
   font-variant-numeric: tabular-nums;
 }
 
@@ -194,9 +196,11 @@ input {
   flex: 1;
 }
 
+/* The forces tree and the chart side by side, and the messages strip under both, the window's whole width. */
 .body {
   display: grid;
   grid-template-columns: 250px 1fr;
+  grid-template-rows: minmax(0, 1fr) auto;
   min-height: 0;
 }
 
@@ -691,16 +695,15 @@ dd {
 }
 
 /* The chart with the message log under it. */
+/* The chart and the messages are placed by the body's own grid. */
 .centre {
-  display: grid;
-  grid-template-rows: 1fr auto;
-  min-height: 0;
-  min-width: 0;
+  display: contents;
 }
 
 /* Messages: a strip under the chart, and the whole log lifted over the chart from it. */
 .log {
   position: relative;
+  grid-column: 1 / -1;
   border-top: 1px solid var(--line);
   background: var(--surface);
 }
@@ -749,7 +752,7 @@ dd {
 
 .log-drawer {
   position: absolute;
-  left: 0;
+  left: 250px;
   right: 0;
   bottom: 100%;
   z-index: 2;
