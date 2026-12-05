@@ -302,15 +302,27 @@ None recorded.
     carriers the earlier note leaves untraced are now put together from the written record
     (`records/carrierFromRecord.ts`): the builder's reading of "finish", having found no other source. They
     are not tracings.
+  - **The two navies' battleships and carriers (6 December 2026; the user: "Do all major US and Japanese
+    carriers and battleships").** Twenty more classes traced. American, from FM 30-50 of October 1941: the
+    Colorado, Nevada, New Mexico, Pennsylvania and Tennessee classes and Wasp; from the Recognition Pictorial
+    Manual of 1943: the North Carolina, South Dakota and Iowa classes, the Essex class and the Independence
+    class. Japanese, from ONI 41-42: the Fuso class, the Ise class, Hosho and Ryujo; from ONI 222-J of June
+    1945: the Ise class with its flight deck, the Hiyo class, the Unryu class, the Zuiho class and Ryuho.
+    "Major" was read by the builder as battleships and fleet and light carriers: escort and seaplane carriers
+    and the Alaska class are not done. No plan was found for Yamato, Taiho, Shinano or the Chitose class as
+    carriers, and nothing was made up for them. Each pre-war American battleship is as she stood in 1941, so
+    the rebuilt Nevada, Pennsylvania, Tennessee, California and West Virginia are still to come with
+    "Rebuilds as an order".
   - **Refits are not drawn yet.** A traced record is one state of a class (`asOf`), keyed by class alone, so
     Mogami is a ten-gun cruiser all war. Raised by the user; how to handle it is with them.
 - **Step 10:** the score against history, the ending and "War" are in (`doc/simulation/war.md`, "As built").
   Tuning from headless wars goes on (`doc/verification.md`, "Wanted from here").
 - **Step 11:** under way, part by part as the user names them (the list is under step 11 above).
-- **Step 12:** in the chart for ten traced classes (Asashio, Kongo, Lexington, Mogami, Nagara, Nagato, Shokaku, Tone,
-  Warspite, Yorktown), two more that share a tracing (Abukuma, Kagero) and four carriers put together from
-  the written record (Akagi, Hiryu, Kaga, Soryu); every other class is drawn through
-  the same renderer as a likeness of her type until she is traced (`doc/interface.md`, "Her picture"). Tracing
-  the rest goes on at the user's call.
+- **Step 12:** in the chart for 30 traced classes, two more that share a tracing (Abukuma, Kagero) and four
+  carriers put together from the written record (Akagi, Hiryu, Kaga, Soryu); the list is in `doc/interface.md`,
+  "Her picture". Of the two navies' battleships and fleet and light carriers, Yamato, Taiho, Shinano and the
+  Chitose class as carriers have no plan yet (`art/plans/README.md`, "No plan"). Every other class is drawn
+  through the same renderer as a likeness of her type until she is traced. Tracing the rest goes on at the
+  user's call.
 - **Alerts:** done for the kinds of event there are so far, each set once for the player's forces and once for the
   staff's (`doc/interface.md`, "Alerts as built").

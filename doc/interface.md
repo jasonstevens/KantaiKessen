@@ -196,11 +196,18 @@ From 1,500 pixels to a degree every ship of the side's is drawn from above, to s
   the sun, and her decks show their planking or steel. The sun is the real one for the time and place, never
   taken lower than 40 degrees so shadows don't swallow her. A picture is drawn once for a class, a size, a
   paint and a sun, and kept (`sprite.ts`), so a fleet costs a picture each to draw.
-  - **Traced classes** are drawn from their plans (`records/`, one file a class; `art/plans/README.md`): the
-    Asashio class (and the Kagero class, which the manual took to be like her), the Kongo class, the Lexington
-    class, the Mogami class (as heavy cruisers, before Mogami's rebuilding in 1943), the Nagara class (and
-    Abukuma), the Nagato class, the Shokaku class (as a wartime manual drew it, not as built), the Tone class,
-    Warspite and the Yorktown class (Enterprise's plan).
+  - **Traced classes** are drawn from their plans (`records/`, one file a class; `art/plans/README.md`).
+    Japanese: the Asashio class (and the Kagero class, which the manual took to be like her), the Fuso class,
+    the Hiyo class, Hosho, the Ise class as battleships and again with their flight deck, the Kongo class, the
+    Mogami class (as heavy cruisers, before Mogami's rebuilding in 1943), the Nagara class (and Abukuma), the
+    Nagato class, Ryuho, Ryujo, the Shokaku class (as a wartime manual drew it, not as built), the Tone class,
+    the Unryu class and the Zuiho class. American: the Colorado, Nevada, New Mexico, Pennsylvania and Tennessee
+    classes as they stood in 1941, the North Carolina, South Dakota and Iowa classes, the Essex class, the
+    Independence class, the Lexington class, Wasp and the Yorktown class (Enterprise's plan). British:
+    Warspite. The plans differ in what they show: the American manuals' are line diagrams, small in the 1943
+    one, and the 1945 Japanese ones are outlines with little inside them, so those ships carry less detail
+    than the ones from the shaded 1942 sheets. Each record's comment says what its plan gave and what was
+    left out.
   - **Akagi, Kaga, Soryu and Hiryu** have no plan to trace, and are put together from the written record
     (`records/carrierFromRecord.ts`): the flight deck to its recorded size, the island on its recorded side,
     funnels, lifts and gun mounts in about their places. Not tracings, and to be replaced by them.
