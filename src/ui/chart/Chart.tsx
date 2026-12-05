@@ -100,9 +100,9 @@ export function Chart(props: ChartProps) {
       if (!cancelled) setFine(tiles)
     })
     // A chart with no relief to be had is drawn in flat colour.
-    loadRelief(() => {
-      if (!cancelled) setReliefArrived(count => count + 1)
-    }).then(loaded => {
+    // The count is raised whether or not this run of the effect is still the current one: a picture asked for before
+    // a hot reload must still get the chart drawn again when it comes.
+    loadRelief(() => setReliefArrived(count => count + 1)).then(loaded => {
       if (!cancelled) setRelief(loaded)
     }, () => undefined)
     return () => {
