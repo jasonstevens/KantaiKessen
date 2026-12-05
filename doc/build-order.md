@@ -296,12 +296,20 @@ None recorded.
     was printed after Midway and has no sheet for them, and FM 30-58 of December 1941 has only solid black
     silhouettes (Kaga's overhead outline with three gun positions a side; Akagi's is Kaga's drawing again,
     island on the starboard side; the Soryu class a side view only). Put to the user.
+  - **The rest of Kido Butai (6 December 2026; the user: "Finish Kido Butai").** Traced from their ONI 41-42
+    sheets: the Tone class; the Nagara class, whose sheet takes in Abukuma; and the Asashio class, which also
+    stands for the Kagero class (the sheet: "believed similar"; the manual has no plan of them). The four
+    carriers the earlier note leaves untraced are now put together from the written record
+    (`records/carrierFromRecord.ts`): the builder's reading of "finish", having found no other source. They
+    are not tracings.
   - **Refits are not drawn yet.** A traced record is one state of a class (`asOf`), keyed by class alone, so
     Mogami is a ten-gun cruiser all war. Raised by the user; how to handle it is with them.
 - **Step 10:** the score against history, the ending and "War" are in (`doc/simulation/war.md`, "As built").
   Tuning from headless wars goes on (`doc/verification.md`, "Wanted from here").
 - **Step 11:** under way, part by part as the user names them (the list is under step 11 above).
-- **Step 12:** in the chart for seven classes (Kongo, Lexington, Mogami, Nagato, Shokaku, Warspite, Yorktown); every other class is drawn through
+- **Step 12:** in the chart for ten traced classes (Asashio, Kongo, Lexington, Mogami, Nagara, Nagato, Shokaku, Tone,
+  Warspite, Yorktown), two more that share a tracing (Abukuma, Kagero) and four carriers put together from
+  the written record (Akagi, Hiryu, Kaga, Soryu); every other class is drawn through
   the same renderer as a likeness of her type until she is traced (`doc/interface.md`, "Her picture"). Tracing
   the rest goes on at the user's call.
 - **Alerts:** done for the kinds of event there are so far, each set once for the player's forces and once for the

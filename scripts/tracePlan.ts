@@ -56,6 +56,19 @@ interface Source {
 
 /** One per line, in name order. */
 const SOURCES: Record<string, Source> = {
+  asashio: {
+    file: 'asashio-oni-41-42.jpg',
+    profile: { file: 'asashio-oni-41-42-profile.jpg', heights: [75, 60, 45, 30], clear: [150, 900], deck: 26 },
+    blur: 2,
+    paper: 196,
+    tolerance: 0.8,
+    levels: [
+      { name: 'bright', tone: 208, side: 'above', minArea: 60 },
+      { name: 'light', tone: 174, side: 'above', minArea: 120 },
+      { name: 'lit', tone: 137, side: 'above', minArea: 400 },
+      { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
+    ],
+  },
   kongo: {
     file: 'kongo-oni-41-42.jpg',
     profile: { file: 'kongo-oni-41-42-profile.jpg', heights: [135, 120, 105, 90, 75, 60, 45], clear: [150, 900], deck: 26 },
@@ -95,6 +108,19 @@ const SOURCES: Record<string, Source> = {
       { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
     ],
   },
+  nagara: {
+    file: 'nagara-oni-41-42.jpg',
+    profile: { file: 'nagara-oni-41-42-profile.jpg', heights: [105, 90, 75, 60, 45], clear: [150, 900], deck: 26 },
+    blur: 2,
+    paper: 196,
+    tolerance: 0.8,
+    levels: [
+      { name: 'bright', tone: 208, side: 'above', minArea: 60 },
+      { name: 'light', tone: 174, side: 'above', minArea: 120 },
+      { name: 'lit', tone: 137, side: 'above', minArea: 400 },
+      { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
+    ],
+  },
   nagato: {
     file: 'nagato-oni-41-42.jpg',
     profile: { file: 'nagato-oni-41-42-profile.jpg', heights: [135, 120, 105, 90, 75, 60, 45], clear: [200, 1000], deck: 26 },
@@ -122,6 +148,19 @@ const SOURCES: Record<string, Source> = {
     ],
   },
   // A line drawing: the patches are the paper the lines enclose, and what is printed solid.
+  tone: {
+    file: 'tone-oni-41-42.jpg',
+    profile: { file: 'tone-oni-41-42-profile.jpg', heights: [120, 105, 90, 75, 60, 45], clear: [150, 900], deck: 26 },
+    blur: 2,
+    paper: 196,
+    tolerance: 0.8,
+    levels: [
+      { name: 'bright', tone: 208, side: 'above', minArea: 60 },
+      { name: 'light', tone: 174, side: 'above', minArea: 120 },
+      { name: 'lit', tone: 137, side: 'above', minArea: 400 },
+      { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
+    ],
+  },
   warspite: {
     file: 'warspite-fm-30-50.jpg',
     profile: { file: 'warspite-fm-30-50-profile.jpg', waterlineLengthFt: 634.5, deck: 22 },
