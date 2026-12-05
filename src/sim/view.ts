@@ -73,6 +73,8 @@ export function outlineOf(data: GameData, shipClass: ShipClass): ShipOutline {
 export interface ShipView {
   id: string
   name: string
+  /** Her class's id in the data, by which she is drawn. */
+  classId: string
   className: string
   type: ShipType
   navy: Navy
@@ -278,6 +280,8 @@ export interface EnemyMark {
   outline: ShipOutline
   burning: boolean
   name?: string
+  /** Her class, once she is identified. */
+  classId?: string
 }
 
 export interface TorpedoView {
@@ -685,6 +689,7 @@ function shipView(state: SimState, world: World, ship: ShipState): ShipView | un
     ...(shipClass.aircraft.flightDeck && { deck: deckView(state, world, ship, shipClass.aircraft.flightDeck.lifts) }),
     id: ship.id,
     name: record.name,
+    classId: record.class,
     className: shipClass.name,
     type: shipClass.type,
     navy: record.navy,
@@ -734,7 +739,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
       beamM: shipClass.dimensions.beamM,
       outline: outlineOf(world.data, shipClass),
       burning: ship.damage?.fire.some(fire => fire > 0.3) ?? false,
-      ...(contact?.level === 'identified' && { name: record.name }),
+      ...(contact?.level === 'identified' && { name: record.name, classId: record.class }),
     })
   })
   const watched = watch === undefined ? undefined : own.find(ship => ship.id === watch)

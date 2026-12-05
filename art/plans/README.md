@@ -3,8 +3,10 @@
 A ship drawn from overhead (`doc/build-order.md`, "Ships drawn from their real overheads") is traced from a
 public-domain plan of her kept here. `scripts/tracePlan.ts` outlines the plan's tones and fits the ship's own
 coordinates to it; run `npm run build:plans` after changing a source or its settings (the script's `SOURCES`), which
-rewrites `mockups/ship-study/traced/<name>.js`. `mockups/ship-study/trace.html`, opened as a file, shows a plan, its
-side view, what was traced and the ship's record over one another.
+rewrites `traced/<name>.js`. `trace.html`, opened from the dev server (`npm run dev`, then `/art/plans/trace.html`),
+shows a plan, its side view, what was traced and the ship's record over one another. A ship's record is the chart's
+own (`src/ui/chart/ships/records/`, one file a class). `sheets/` holds the whole recognition sheets the plans were
+cut from.
 
 | Ship | Files | Source |
 | --- | --- | --- |

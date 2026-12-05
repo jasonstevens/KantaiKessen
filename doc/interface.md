@@ -191,19 +191,28 @@ From 1,500 pixels to a degree every ship of the side's is drawn from above, to s
 - **In port** a base's ships lie in rows, bows north, in the nearest water the chart draws that has room for
   them: eight to a row, or more for a large fleet. The record has no berths, so the rows are for the eye only.
   A click on one opens the base.
-- **Her outline** is from her class's record: the hull to her length and beam (a merchant ship's fuller, a
-  submarine's finer), each main turret at its recorded station with its barrels laid fore or aft, a carrier's
-  flight deck to its recorded length and width with her lifts, guns of 75 mm and over outside the turrets along
-  her sides or centreline, torpedo mounts and catapults. Turrets and deck show from 28 pixels of length, the
-  rest from 60. The bridge and deckhouse are placed in the space between the forward and after turrets, and a
-  merchant ship's bridge and hatches by her type: generated, since the record has neither. **Funnels and a
-  carrier's island are not drawn: the class data has none.**
+- **Her picture** (`src/ui/chart/ships/`), from 24 pixels of length: she is drawn from a record of her parts,
+  each with its height, so each throws its shadow on the decks below it and on the sea, its edges catch or lose
+  the sun, and her decks show their planking or steel. The sun is the real one for the time and place, never
+  taken lower than 40 degrees so shadows don't swallow her. A picture is drawn once for a class, a size, a
+  paint and a sun, and kept (`sprite.ts`), so a fleet costs a picture each to draw.
+  - **Traced classes** are drawn from their plans (`records/`, one file a class; `art/plans/README.md`): the
+    Yorktown class (Enterprise's plan), the Nagato class and Warspite.
+  - **Every other class** is a likeness of her type made from her class's data (`generated.ts`): the hull to her
+    length and beam (a merchant ship's fuller, a submarine's finer), each main turret at its recorded station
+    with its barrels laid fore or aft, raised a step for each turret between it and her end, a carrier's flight
+    deck to its recorded length and width with her lifts, guns of 75 mm and over outside the turrets along her
+    sides or centreline, torpedo mounts and catapults. **Her bridge, deckhouses, funnels, masts, a carrier's
+    island and every height are those of her type, not hers: the class data has none of them.**
+  - An enemy ship is drawn from her plan only once she is identified; until then as her type.
+  - Smaller than 24 pixels she is a plain hull in her deck's paint.
 - **Her paint** is her navy's for her kind of ship on the day (`src/ui/chart/paint.ts`; `doc/data/sources.md`,
-  "Paint"): the deck fills her hull, her turrets and upperworks are in her vertical paint, and a carrier's
-  flight deck in its own. Her side shows in the line round her: white for the player's, red for the enemy's,
-  yellow when selected.
+  "Paint"): her decks, her turrets and upperworks in her vertical paint, and a carrier's flight deck in its own.
+  A traced ship is in the same paints as the rest of her navy, not her record's own. A line round her
+  waterline marks an enemy (red) or a selected ship or force (yellow); the player's others have none. At night
+  her picture is dimmed.
 - **Aircraft on deck:** a carrier 120 pixels long or more shows those spotted, ready or launching aft and
-  those just recovered forward, up to 36 each.
+  those just recovered forward, two abreast, up to 16 each.
 - **Flotillas** are that many small hulls (60 at most), four abreast, beside their base's anchorage or their
   task force; a craft's length is worked out from her tonnage. Until they are four pixels long they stay dots.
 - **Closest zoom** is 200,000 pixels to a degree (about half a metre to a pixel), up from 40,000, so a
@@ -218,8 +227,7 @@ From 1,500 pixels to a degree every ship of the side's is drawn from above, to s
   above once she is large enough to see (hull from her length and beam, main turrets, a carrier's flight deck),
   with her wake, gun flashes, shell splashes and hits, torpedo tracks (the side's own, and the enemy's once
   sighted), fires, and enemy ships in sight in the enemy's colour. The chart zooms to 200,000 pixels to a degree
-  and is darkened at night from 300. Not drawn yet: outlines from each class's own layout (funnels,
-  superstructure), smoke, star shell and searchlights.
+  and is darkened at night from 300. Not drawn yet: smoke, star shell and searchlights.
 - **Picking.** In the battle view a click on one of the side's ships opens her panel; a click on an enemy ship
   opens its contact, or with the conn of a ship gives her that target.
 - **Task force panel, "In action":** "Battle view", "Fight on its own", "Course (degrees)", "Battle speed

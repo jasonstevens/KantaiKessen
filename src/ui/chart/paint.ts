@@ -91,5 +91,5 @@ export function paintOf(navy: Navy, type: ShipType, time: number): Paint {
 /** A paint a little lighter, for upperworks that would otherwise be lost against a deck of nearly the same colour. */
 function lighter(hex: string): string {
   const part = (from: number): number => Math.min(255, Math.round(parseInt(hex.slice(from, from + 2), 16) * 1.3 + 14))
-  return `rgb(${part(1)}, ${part(3)}, ${part(5)})`
+  return `#${[part(1), part(3), part(5)].map(each => each.toString(16).padStart(2, '0')).join('')}`
 }

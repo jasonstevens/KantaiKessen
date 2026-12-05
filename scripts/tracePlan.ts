@@ -1,5 +1,5 @@
 /**
- * Traces a ship's plan (her view from overhead) from its source drawing and writes `mockups/ship-study/traced/<name>.js`:
+ * Traces a ship's plan (her view from overhead) from its source drawing and writes `art/plans/traced/<name>.js`:
  *
  *   node scripts/tracePlan.ts [name ...]
  *
@@ -12,8 +12,8 @@
  * A plan printed as a line drawing (`spars` set) is taken the other way round: the patches are the paper its lines
  * enclose and whatever it prints solid, and every stroke of any size counts as the ship's when the hull is found.
  *
- * Nothing here decides what a patch is. A ship's record (`mockups/ship-study/ships.js`) names the patches it takes as
- * parts, each by a point inside it, and gives them their heights; `mockups/ship-study/trace.html` shows the plan,
+ * Nothing here decides what a patch is. A ship's record (`src/ui/chart/ships/records/`) names the patches it takes as
+ * parts, each by a point inside it, and gives them their heights; `art/plans/trace.html` shows the plan,
  * the patches and the record over one another to check them. Sources and their origins: `art/plans/README.md`.
  * Runs in a browser (Playwright's) for its image decoding.
  */
@@ -669,9 +669,9 @@ for (const name of names) {
   console.log(`${name}: ${Math.round(traced.length)} pixels long, ${traced.skew.toFixed(3)} degrees off level, hull of ${traced.hull.length} points; ${counts.join(', ')}`)
   console.log(`  centre line moved ${shift.toFixed(3)} to starboard, to lie midway between her paired round fittings`)
   if (traced.profile) console.log(`  side view: stern at ${traced.profile.stern}, bow at ${traced.profile.bow}, waterline at row ${traced.profile.waterline.toFixed(1)}, ${traced.profile.pixelsPerFoot.toFixed(3)} pixels to a foot (${((traced.profile.bow - traced.profile.stern) / traced.profile.pixelsPerFoot).toFixed(0)} feet long)`)
-  const body = JSON.stringify({ file: `../../art/plans/${source.file}`, profileFile: source.profile && `../../art/plans/${source.profile.file}`, flip: source.flip === true, ...traced })
+  const body = JSON.stringify({ file: source.file, profileFile: source.profile && source.profile.file, flip: source.flip === true, ...traced })
   writeFileSync(
-    join(root, 'mockups/ship-study/traced', `${name}.js`),
+    join(root, 'art/plans/traced', `${name}.js`),
     `// Written by scripts/tracePlan.ts from art/plans/${source.file}. Don't edit by hand.\n;(globalThis.TRACED ??= {})[${JSON.stringify(name)}] = ${body}\n`,
   )
 }

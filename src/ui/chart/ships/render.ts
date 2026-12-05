@@ -1,14 +1,44 @@
-'use strict'
-/*
- * Draws a traced ship (ships.js) from overhead as a finished picture: each part has a height, so it throws a shadow
- * on whatever lies below it and its edges catch or lose the sun; decks carry their surface (planking, a stained
- * flight deck, steel); the hull sits in water with a wake.
+/**
+ * Draws a ship from overhead as a finished picture, from a record of her parts (`record.ts`): each part has a
+ * height, so it throws a shadow on whatever lies below it and its edges catch or lose the sun; decks carry their
+ * surface (planking, a stained flight deck, steel).
  *
  * A ship is drawn in her own space: x from the stern (0) to the bow (100), y to starboard, a unit being one
  * hundredth of her length.
  */
+import type { Decor, Part, Point, ShipColours, ShipRecord, Surface } from './record.ts'
 
-function seeded(seed) {
+/** Where the sun is, in the ship's own space, and how large she is drawn. */
+interface Env {
+  /** Pixels to a unit. */
+  scale: number
+  toSun: Point
+  /** The way shadows fall. */
+  cast: Point
+  /** A shadow's length for each unit of height. */
+  perUnit: number
+}
+
+type Draw = (context: CanvasRenderingContext2D, env: Env) => void
+
+/** One thing to draw: its outline and the heights of its foot and top, in units. */
+export interface Item {
+  poly: Point[]
+  z0: number
+  z1: number
+  casts: boolean
+  receives: boolean
+  draw: Draw
+  decor: Decor[]
+}
+
+export interface DrawOptions {
+  /** What a traced ship's plan doesn't show: deck lines, wires, catapult tracks. */
+  extras: boolean
+  aircraft: boolean
+}
+
+function seeded(seed: number): () => number {
   let a = seed >>> 0
   return () => {
     a = (a + 0x6d2b79f5) | 0
@@ -20,20 +50,20 @@ function seeded(seed) {
 
 // Shapes, all as lists of points.
 
-function rectOf([x0, x1, y0, y1]) {
+function rectOf([x0, x1, y0, y1]: readonly [number, number, number, number]): Point[] {
   return [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]
 }
 
-function circleOf([cx, cy, r], sides = 22) {
-  const points = []
+function circleOf([cx, cy, r]: readonly [number, number, number], sides = 22): Point[] {
+  const points: Point[] = []
   for (let i = 0; i < sides; i++) points.push([cx + r * Math.cos((2 * Math.PI * i) / sides), cy + r * Math.sin((2 * Math.PI * i) / sides)])
   return points
 }
 
-function capsuleOf([x0, x1, y0, y1], sides = 9) {
+function capsuleOf([x0, x1, y0, y1]: readonly [number, number, number, number], sides = 9): Point[] {
   const r = (y1 - y0) / 2
   const cy = (y0 + y1) / 2
-  const points = []
+  const points: Point[] = []
   for (let i = 0; i <= sides; i++) {
     const a = -Math.PI / 2 + (Math.PI * i) / sides
     points.push([x1 - r + r * Math.cos(a), cy + r * Math.sin(a)])
@@ -45,18 +75,12 @@ function capsuleOf([x0, x1, y0, y1], sides = 9) {
   return points
 }
 
-const mirrored = (poly) => poly.map(([x, y]) => [x, -y]).reverse()
-/** A shape that is the same on both sides, from its starboard half: points from one end to the other, y at or over 0. */
-const bothSides = (half) => [...half, ...half.filter(([, y]) => y > 0).map(([x, y]) => [x, -y]).reverse()]
-const inset = (poly, by) => {
-  const [cx, cy] = centre(poly)
-  return poly.map(([x, y]) => {
-    const d = Math.hypot(x - cx, y - cy) || 1
-    return [x - ((x - cx) / d) * by, y - ((y - cy) / d) * by]
-  })
-}
+const mirrored = (poly: readonly Point[]): Point[] => poly.map(([x, y]): Point => [x, -y]).reverse()
 
-function centre(poly) {
+/** A shape that is the same on both sides, from its starboard half: points from one end to the other, y at or over 0. */
+const bothSides = (half: readonly Point[]): Point[] => [...half, ...half.filter(([, y]) => y > 0).map(([x, y]): Point => [x, -y]).reverse()]
+
+function centre(poly: readonly Point[]): Point {
   let x = 0
   let y = 0
   for (const point of poly) {
@@ -66,15 +90,25 @@ function centre(poly) {
   return [x / poly.length, y / poly.length]
 }
 
+function inset(poly: readonly Point[], by: number): Point[] {
+  const [cx, cy] = centre(poly)
+  return poly.map(([x, y]): Point => {
+    const d = Math.hypot(x - cx, y - cy) || 1
+    return [x - ((x - cx) / d) * by, y - ((y - cy) / d) * by]
+  })
+}
+
 /** A hull's half breadth at x, through its traced points. */
-function halfBreadth(points, x) {
-  if (x <= points[0][0] || x >= points[points.length - 1][0]) return 0
+export function halfBreadth(points: readonly Point[], x: number): number {
+  const first = points[0]
+  const last = points[points.length - 1]
+  if (!first || !last || x <= first[0] || x >= last[0]) return 0
   let i = 0
-  while (points[i + 1][0] < x) i++
-  const [x0, y0] = points[i]
-  const [x1, y1] = points[i + 1]
-  const before = points[i - 1] ?? points[i]
-  const after = points[i + 2] ?? points[i + 1]
+  while (points[i + 1]![0] < x) i++
+  const [x0, y0] = points[i]!
+  const [x1, y1] = points[i + 1]!
+  const before = points[i - 1] ?? points[i]!
+  const after = points[i + 2] ?? points[i + 1]!
   const m0 = (y1 - before[1]) / (x1 - before[0] || 1)
   const m1 = (after[1] - y0) / (after[0] - x0 || 1)
   const h = x1 - x0
@@ -85,27 +119,27 @@ function halfBreadth(points, x) {
 }
 
 /** A hull's outline between two stations, drawn in from its side by `by`. */
-function hullOutline(points, from = 0, to = 100, by = 0) {
-  const side = []
+function hullOutline(points: readonly Point[], from = 0, to = 100, by = 0): Point[] {
+  const side: Point[] = []
   for (let x = from; x < to; x += 0.5) side.push([x, Math.max(0, halfBreadth(points, x) - by)])
   side.push([to, Math.max(0, halfBreadth(points, to) - by)])
-  return [...side.map(([x, y]) => [x, -y]), ...side.reverse()]
+  return [...side.map(([x, y]): Point => [x, -y]), ...side.reverse()]
 }
 
 // Colour.
 
-function shade(hex, by) {
+export function shade(hex: string, by: number): string {
   const n = parseInt(hex.slice(1), 16)
-  const mix = (c) => Math.max(0, Math.min(255, Math.round(by >= 0 ? c + (255 - c) * by : c * (1 + by))))
+  const mix = (c: number): number => Math.max(0, Math.min(255, Math.round(by >= 0 ? c + (255 - c) * by : c * (1 + by))))
   return `#${((1 << 24) | (mix(n >> 16) << 16) | (mix((n >> 8) & 255) << 8) | mix(n & 255)).toString(16).slice(1)}`
 }
 
-let noise
-function noisePattern(context) {
+let noise: HTMLCanvasElement | undefined
+function noisePattern(context: CanvasRenderingContext2D): CanvasPattern | string {
   if (!noise) {
     noise = document.createElement('canvas')
     noise.width = noise.height = 256
-    const g = noise.getContext('2d')
+    const g = noise.getContext('2d')!
     const image = g.createImageData(256, 256)
     const random = seeded(7)
     for (let i = 0; i < image.data.length; i += 4) {
@@ -115,20 +149,22 @@ function noisePattern(context) {
     }
     g.putImageData(image, 0, 0)
   }
-  return context.createPattern(noise, 'repeat')
+  return context.createPattern(noise, 'repeat') ?? 'rgba(0, 0, 0, 0)'
 }
 
 // Drawing.
 
-function trace(context, poly, dx = 0, dy = 0) {
+function trace(context: CanvasRenderingContext2D, poly: readonly Point[], dx = 0, dy = 0): void {
   context.beginPath()
-  context.moveTo(poly[0][0] + dx, poly[0][1] + dy)
-  for (let i = 1; i < poly.length; i++) context.lineTo(poly[i][0] + dx, poly[i][1] + dy)
+  poly.forEach(([x, y], i) => {
+    if (i === 0) context.moveTo(x + dx, y + dy)
+    else context.lineTo(x + dx, y + dy)
+  })
   context.closePath()
 }
 
 /** Grain over whatever is clipped, in screen pixels so it doesn't swim with the ship's size. */
-function grain(context, alpha) {
+function grain(context: CanvasRenderingContext2D, alpha: number): void {
   context.save()
   context.setTransform(1, 0, 0, 1, 0, 0)
   context.globalAlpha = alpha
@@ -138,17 +174,18 @@ function grain(context, alpha) {
 }
 
 /** A part's edges, lit where they face the sun and dark where they face away. */
-function bevel(context, env, poly, strength = 1) {
+function bevel(context: CanvasRenderingContext2D, env: Env, poly: readonly Point[], strength = 1): void {
   const [cx, cy] = centre(poly)
   context.save()
   trace(context, poly)
   context.clip()
-  context.lineWidth = Math.max(0.22, 2.4 / env.scale)
+  // At a small size the edge stays a thin line: at its full pixel width it would cover the part.
+  context.lineWidth = Math.min(0.45, Math.max(0.22, 2.4 / env.scale))
   // Square ends: round ones overlap at each corner, and a finely traced outline then prints as a row of dots.
   context.lineCap = 'butt'
   for (let i = 0; i < poly.length; i++) {
-    const a = poly[i]
-    const b = poly[(i + 1) % poly.length]
+    const a = poly[i]!
+    const b = poly[(i + 1) % poly.length]!
     let nx = b[1] - a[1]
     let ny = a[0] - b[0]
     const length = Math.hypot(nx, ny)
@@ -169,8 +206,20 @@ function bevel(context, env, poly, strength = 1) {
   context.restore()
 }
 
+/** The same outline twice, the second moved: filled by the even-odd rule, what only one of them covers. */
+function twice(context: CanvasRenderingContext2D, poly: readonly Point[], dx: number, dy: number): void {
+  context.beginPath()
+  for (const [mx, my] of [[0, 0], [dx, dy]] as const) {
+    poly.forEach(([x, y], i) => {
+      if (i === 0) context.moveTo(x + mx, y + my)
+      else context.lineTo(x + mx, y + my)
+    })
+    context.closePath()
+  }
+}
+
 /** A flat top in one paint, brighter toward the sun, with grain and lit edges. */
-function flat(context, env, poly, colour, options = {}) {
+function flat(context: CanvasRenderingContext2D, env: Env, poly: readonly Point[], colour: string, options: { surface?: () => void; wall?: number | undefined; grain?: number; bevel?: number } = {}): void {
   const [cx, cy] = centre(poly)
   const reach = 6
   const gradient = context.createLinearGradient(cx - env.toSun[0] * reach, cy - env.toSun[1] * reach, cx + env.toSun[0] * reach, cy + env.toSun[1] * reach)
@@ -185,13 +234,8 @@ function flat(context, env, poly, colour, options = {}) {
   if (options.wall) {
     // A screen round the edge shades the floor inside it on the sun's side: all of the floor that the same
     // outline, moved down-sun by the screen's shadow, doesn't cover.
-    const reach = options.wall * env.perUnit
-    context.beginPath()
-    for (const [dx, dy] of [[0, 0], [env.cast[0] * reach, env.cast[1] * reach]]) {
-      context.moveTo(poly[0][0] + dx, poly[0][1] + dy)
-      for (let i = 1; i < poly.length; i++) context.lineTo(poly[i][0] + dx, poly[i][1] + dy)
-      context.closePath()
-    }
+    const shadow = options.wall * env.perUnit
+    twice(context, poly, env.cast[0] * shadow, env.cast[1] * shadow)
     context.fillStyle = 'rgba(0, 0, 0, 0.4)'
     context.fill('evenodd')
   }
@@ -200,8 +244,15 @@ function flat(context, env, poly, colour, options = {}) {
   bevel(context, env, poly, options.bevel ?? 1)
 }
 
+interface Box {
+  x0: number
+  x1: number
+  y0: number
+  y1: number
+}
+
 /** Lines across whatever is clipped, never closer than a couple of pixels. */
-function ruled(context, env, box, pitch, along, style, width) {
+function ruled(context: CanvasRenderingContext2D, env: Env, box: Box, pitch: number, along: boolean, style: string, width: number): void {
   const step = Math.max(pitch, 2.2 / env.scale)
   context.strokeStyle = style
   context.lineWidth = Math.max(width, 0.7 / env.scale)
@@ -220,13 +271,27 @@ function ruled(context, env, box, pitch, along, style, width) {
   context.stroke()
 }
 
-function boxOf(poly) {
-  const xs = poly.map((point) => point[0])
-  const ys = poly.map((point) => point[1])
+function boxOf(poly: readonly Point[]): Box {
+  const xs = poly.map(point => point[0])
+  const ys = poly.map(point => point[1])
   return { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) }
 }
 
-const SURFACES = {
+/** One per line, in name order. */
+const SURFACES: Record<Surface, (context: CanvasRenderingContext2D, env: Env, poly: readonly Point[]) => void> = {
+  // A carrier's planks run across her, with the steel tie-down strips between them.
+  flight(context, env, poly) {
+    const box = boxOf(poly)
+    ruled(context, env, box, 0.3, false, 'rgba(8, 14, 20, 0.2)', 0.04)
+    ruled(context, env, box, 1.8, false, 'rgba(190, 205, 215, 0.13)', 0.07)
+    // Wear down the middle, where aircraft land and are run forward.
+    const wear = context.createLinearGradient(0, box.y0, 0, box.y1)
+    wear.addColorStop(0, 'rgba(0, 0, 0, 0.1)')
+    wear.addColorStop(0.5, 'rgba(210, 215, 215, 0.09)')
+    wear.addColorStop(1, 'rgba(0, 0, 0, 0.1)')
+    context.fillStyle = wear
+    context.fillRect(box.x0, box.y0, box.x1 - box.x0, box.y1 - box.y0)
+  },
   // Planks run fore and aft, with butts scattered along them.
   planking(context, env, poly) {
     const box = boxOf(poly)
@@ -244,124 +309,123 @@ const SURFACES = {
     }
     context.stroke()
   },
-  // A carrier's planks run across her, with the steel tie-down strips between them.
-  flight(context, env, poly) {
-    const box = boxOf(poly)
-    ruled(context, env, box, 0.3, false, 'rgba(8, 14, 20, 0.2)', 0.04)
-    ruled(context, env, box, 1.8, false, 'rgba(190, 205, 215, 0.13)', 0.07)
-    // Wear down the middle, where aircraft land and are run forward.
-    const wear = context.createLinearGradient(0, box.y0, 0, box.y1)
-    wear.addColorStop(0, 'rgba(0, 0, 0, 0.1)')
-    wear.addColorStop(0.5, 'rgba(210, 215, 215, 0.09)')
-    wear.addColorStop(1, 'rgba(0, 0, 0, 0.1)')
-    context.fillStyle = wear
-    context.fillRect(box.x0, box.y0, box.x1 - box.x0, box.y1 - box.y0)
-  },
   steel() {},
 }
 
-const DECOR = {
-  chain(context, env, part) {
-    context.strokeStyle = 'rgba(30, 28, 26, 0.75)'
-    context.lineWidth = 0.16
-    context.setLineDash([0.22, 0.14])
-    context.beginPath()
-    context.moveTo(...part.points[0])
-    context.lineTo(...part.points[1])
-    context.stroke()
-    context.setLineDash([])
-  },
-  dots(context, env, part) {
-    context.fillStyle = part.light ? 'rgba(206, 208, 204, 0.9)' : 'rgba(48, 50, 52, 0.85)'
-    for (const [x, y] of part.at) {
+function drawDecor(context: CanvasRenderingContext2D, env: Env, part: Decor): void {
+  switch (part.kind) {
+    case 'chain':
+      context.strokeStyle = 'rgba(30, 28, 26, 0.75)'
+      context.lineWidth = 0.16
+      context.setLineDash([0.22, 0.14])
       context.beginPath()
-      context.arc(x, y, part.r, 0, 2 * Math.PI)
-      context.fill()
+      context.moveTo(...part.points[0])
+      context.lineTo(...part.points[1])
+      context.stroke()
+      context.setLineDash([])
+      break
+    case 'dots':
+      context.fillStyle = part.light ? 'rgba(206, 208, 204, 0.9)' : 'rgba(48, 50, 52, 0.85)'
+      for (const [x, y] of part.at) {
+        context.beginPath()
+        context.arc(x, y, part.r, 0, 2 * Math.PI)
+        context.fill()
+      }
+      break
+    case 'hatch': {
+      const [x0, x1, y0, y1] = part.rect
+      context.fillStyle = 'rgba(196, 198, 194, 0.9)'
+      context.fillRect(x0, y0, x1 - x0, y1 - y0)
+      context.strokeStyle = 'rgba(30, 30, 30, 0.6)'
+      context.lineWidth = 0.06
+      context.strokeRect(x0, y0, x1 - x0, y1 - y0)
+      break
     }
-  },
-  hatch(context, env, part) {
-    const [x0, x1, y0, y1] = part.rect
-    context.fillStyle = 'rgba(196, 198, 194, 0.9)'
-    context.fillRect(x0, y0, x1 - x0, y1 - y0)
-    context.strokeStyle = 'rgba(30, 30, 30, 0.6)'
-    context.lineWidth = 0.06
-    context.strokeRect(x0, y0, x1 - x0, y1 - y0)
-  },
-  lift(context, env, part) {
-    const x = part.x - part.length / 2
-    const y = part.y - part.width / 2
-    context.fillStyle = 'rgba(0, 0, 0, 0.1)'
-    context.fillRect(x, y, part.length, part.width)
-    context.lineWidth = 0.12
-    context.strokeStyle = 'rgba(6, 10, 14, 0.7)'
-    context.strokeRect(x, y, part.length, part.width)
-    context.lineWidth = 0.05
-    context.strokeStyle = 'rgba(210, 220, 228, 0.3)'
-    context.strokeRect(x + 0.12, y + 0.12, part.length - 0.24, part.width - 0.24)
-  },
-  stripes(context, env, part) {
-    context.strokeStyle = 'rgba(214, 205, 160, 0.42)'
-    context.lineWidth = 0.14
-    context.setLineDash([1.5, 1.5])
-    context.beginPath()
-    for (const y of part.y) {
-      context.moveTo(part.from, y)
-      context.lineTo(part.to, y)
+    case 'lift': {
+      const x = part.x - part.length / 2
+      const y = part.y - part.width / 2
+      context.fillStyle = 'rgba(0, 0, 0, 0.1)'
+      context.fillRect(x, y, part.length, part.width)
+      context.lineWidth = 0.12
+      context.strokeStyle = 'rgba(6, 10, 14, 0.7)'
+      context.strokeRect(x, y, part.length, part.width)
+      context.lineWidth = 0.05
+      context.strokeStyle = 'rgba(210, 220, 228, 0.3)'
+      context.strokeRect(x + 0.12, y + 0.12, part.length - 0.24, part.width - 0.24)
+      break
     }
-    context.stroke()
-    context.setLineDash([])
-  },
-  track(context, env, part) {
-    context.strokeStyle = 'rgba(8, 12, 16, 0.6)'
-    context.lineWidth = 0.2
-    context.beginPath()
-    context.moveTo(part.from, part.y)
-    context.lineTo(part.to, part.y)
-    context.stroke()
-    context.strokeStyle = 'rgba(200, 210, 218, 0.35)'
-    context.lineWidth = 0.05
-    context.stroke()
-  },
-  wires(context, env, part) {
-    context.strokeStyle = 'rgba(205, 212, 218, 0.5)'
-    context.lineWidth = Math.max(0.05, 0.8 / env.scale)
-    context.beginPath()
-    for (let i = 0; i < part.count; i++) {
-      const x = part.from + ((part.to - part.from) * i) / (part.count - 1)
-      context.moveTo(x, -part.halfWidth)
-      context.lineTo(x, part.halfWidth)
-    }
-    context.stroke()
-  },
+    case 'stripes':
+      context.strokeStyle = 'rgba(214, 205, 160, 0.42)'
+      context.lineWidth = 0.14
+      context.setLineDash([1.5, 1.5])
+      context.beginPath()
+      for (const y of part.y) {
+        context.moveTo(part.from, y)
+        context.lineTo(part.to, y)
+      }
+      context.stroke()
+      context.setLineDash([])
+      break
+    case 'track':
+      context.strokeStyle = 'rgba(8, 12, 16, 0.6)'
+      context.lineWidth = 0.2
+      context.beginPath()
+      context.moveTo(part.from, part.y)
+      context.lineTo(part.to, part.y)
+      context.stroke()
+      context.strokeStyle = 'rgba(200, 210, 218, 0.35)'
+      context.lineWidth = 0.05
+      context.stroke()
+      break
+    case 'wires':
+      context.strokeStyle = 'rgba(205, 212, 218, 0.5)'
+      context.lineWidth = Math.max(0.05, 0.8 / env.scale)
+      context.beginPath()
+      for (let i = 0; i < part.count; i++) {
+        const x = part.from + ((part.to - part.from) * i) / (part.count - 1)
+        context.moveTo(x, -part.halfWidth)
+        context.lineTo(x, part.halfWidth)
+      }
+      context.stroke()
+      break
+  }
 }
 
 /** A gun barrel as a tapering shape from its mount. */
-function barrelOf(x, y, dir, length, width) {
+function barrelOf(x: number, y: number, dir: number, length: number, width: number): Point[] {
   const cos = Math.cos((dir * Math.PI) / 180)
   const sin = Math.sin((dir * Math.PI) / 180)
-  const at = (along, across) => [x + along * cos - across * sin, y + along * sin + across * cos]
+  const at = (along: number, across: number): Point => [x + along * cos - across * sin, y + along * sin + across * cos]
   return [at(0, -width / 2), at(length, -width * 0.32), at(length, width * 0.32), at(0, width / 2)]
 }
 
-function drawBarrel(context, env, poly, colour) {
+function drawBarrel(context: CanvasRenderingContext2D, env: Env, poly: readonly Point[], colour: string): void {
   trace(context, poly)
   context.fillStyle = shade(colour, -0.18)
   context.fill()
   bevel(context, env, poly, 1.3)
 }
 
+function shapeOf(part: Extract<Part, { kind: 'block' | 'funnel' }>): Point[] {
+  if (part.half) return bothSides(part.half)
+  if (part.poly) return part.poly
+  if (part.rect) return rectOf(part.rect)
+  if (part.circle) return circleOf(part.circle)
+  if (part.capsule) return capsuleOf(part.capsule)
+  throw new Error(`A ${part.kind} with no shape`)
+}
+
 /**
  * Every part of a ship as something to draw: its outline, the heights of its foot and its top (in units), whether
- * it throws a shadow and takes one, and how it is painted.
+ * it throws a shadow and takes one, and how it is painted. Lowest first.
  */
-function build(ship, options) {
+export function build(ship: ShipRecord, paint: ShipColours, options: DrawOptions): Item[] {
   const feet = ship.planLengthFt / 100
-  const paint = ship.paint
   const colours = { ...paint, upperLight: shade(paint.upper, 0.14), boat: '#8d8f8b' }
-  const items = []
-  const decks = new Map()
-  const add = (poly, z0, z, draw, more = {}) => {
-    const item = { poly, z0: z0 / feet, z1: z / feet, casts: true, receives: false, draw, ...more }
+  const items: Item[] = []
+  const decks = new Map<string, Item>()
+  const add = (poly: Point[], z0: number, z: number, draw: Draw, more: { casts?: boolean; receives?: boolean } = {}): Item => {
+    const item: Item = { poly, z0: z0 / feet, z1: z / feet, casts: more.casts ?? true, receives: more.receives ?? false, draw, decor: [] }
     items.push(item)
     return item
   }
@@ -377,22 +441,21 @@ function build(ship, options) {
   for (const part of ship.parts) {
     if (part.fromPlan === false && !options.extras && part.kind !== 'aircraft') continue
     if (part.kind === 'aircraft' && !options.aircraft) continue
-    if (part.on) {
-      decks.get(part.on).decor.push(part)
+    if ('on' in part) {
+      const deck = decks.get(part.on)
+      if (!deck) throw new Error(`${ship.name} has a ${part.kind} on a deck called ${part.on}, which she has not`)
+      deck.decor.push(part)
       continue
     }
-    const sides = part.mirror ? [1, -1] : [1]
-    for (const side of sides) {
-      const flip = (poly) => (side === 1 ? poly : mirrored(poly))
-      const shape = () => flip(part.half ? bothSides(part.half) : (part.poly ?? (part.rect ? rectOf(part.rect) : part.circle ? circleOf(part.circle) : capsuleOf(part.capsule))))
+    for (const side of 'mirror' in part && part.mirror ? [1, -1] : [1]) {
+      const flip = (poly: Point[]): Point[] => (side === 1 ? poly : mirrored(poly))
       switch (part.kind) {
         case 'aircraft': {
-          const m = (ship.planLengthFt * 0.3048) / 100
-          const span = part.spanM / m / 2
+          const span = part.spanM / ((ship.planLengthFt * 0.3048) / 100) / 2
           for (const [x, y] of part.at) {
-            const wing = [[x + 0.95, y - 0.2], [x + 0.75, y - span], [x + 0.3, y - span], [x + 0.05, y - 0.2], [x + 0.05, y + 0.2], [x + 0.3, y + span], [x + 0.75, y + span], [x + 0.95, y + 0.2]]
-            const body = [[x + 1.75, y - 0.2], [x + 1.95, y], [x + 1.75, y + 0.2], [x - 0.4, y + 0.22], [x - 1.85, y + 0.07], [x - 1.85, y - 0.07], [x - 0.4, y - 0.22]]
-            const tail = [[x - 1.3, y - 0.85], [x - 1.7, y - 0.85], [x - 1.8, y], [x - 1.7, y + 0.85], [x - 1.3, y + 0.85], [x - 1.15, y]]
+            const wing: Point[] = [[x + 0.95, y - 0.2], [x + 0.75, y - span], [x + 0.3, y - span], [x + 0.05, y - 0.2], [x + 0.05, y + 0.2], [x + 0.3, y + span], [x + 0.75, y + span], [x + 0.95, y + 0.2]]
+            const body: Point[] = [[x + 1.75, y - 0.2], [x + 1.95, y], [x + 1.75, y + 0.2], [x - 0.4, y + 0.22], [x - 1.85, y + 0.07], [x - 1.85, y - 0.07], [x - 0.4, y - 0.22]]
+            const tail: Point[] = [[x - 1.3, y - 0.85], [x - 1.7, y - 0.85], [x - 1.8, y], [x - 1.7, y + 0.85], [x - 1.3, y + 0.85], [x - 1.15, y]]
             for (const poly of [tail, wing, body]) {
               add(poly, part.z - 3, part.z, (context, env) => {
                 trace(context, poly)
@@ -405,9 +468,9 @@ function build(ship, options) {
           break
         }
         case 'block': {
-          const poly = shape()
+          const poly = flip(shapeOf(part))
           const colour = colours[part.colour]
-          add(poly, part.z0 ?? 0, part.z, (context, env) => flat(context, env, poly, colour, { wall: part.wall && part.wall / feet }), { receives: part.receives === true })
+          add(poly, part.z0 ?? 0, part.z, (context, env) => flat(context, env, poly, colour, { wall: part.wall === undefined ? undefined : part.wall / feet }), { receives: part.receives === true })
           break
         }
         case 'casemate': {
@@ -439,9 +502,8 @@ function build(ship, options) {
           break
         }
         case 'deck': {
-          const body = part.hull ? hullOutline(ship.hull, part.hull.from, part.hull.to, part.hull.inset) : part.half ? bothSides(part.half) : part.poly
-          // A deck that ends in a point: its after end is replaced by the points given.
-          const poly = part.tail ? [...body.slice(0, body.length / 2), ...body.slice(body.length / 2, -1), ...part.tail] : body
+          const poly = part.hull ? hullOutline(ship.hull, part.hull.from, part.hull.to, part.hull.inset) : part.half ? bothSides(part.half) : part.poly
+          if (!poly) throw new Error(`${ship.name}'s deck ${part.id} has no outline`)
           const colour = part.surface === 'flight' ? paint.flight : part.surface === 'planking' ? paint.deck : paint.steel
           const item = add(poly, part.z0, part.z, (context, env) => {
             flat(context, env, poly, colour, {
@@ -449,15 +511,15 @@ function build(ship, options) {
               grain: 0.75,
               surface: () => {
                 SURFACES[part.surface](context, env, poly)
-                for (const decor of item.decor) DECOR[decor.kind](context, env, decor)
+                for (const decor of item.decor) drawDecor(context, env, decor)
               },
             })
-          }, { receives: true, decor: [] })
+          }, { receives: true })
           decks.set(part.id, item)
           break
         }
         case 'funnel': {
-          const poly = shape()
+          const poly = flip(shapeOf(part))
           const mouth = inset(poly, 0.27)
           add(poly, 0, part.z, (context, env) => {
             flat(context, env, poly, part.blackTop ? '#232527' : colours.upper)
@@ -475,8 +537,9 @@ function build(ship, options) {
             context.strokeStyle = shade(colours.upper, -0.25)
             context.lineWidth = 0.14
             context.beginPath()
-            for (let i = 1; i < (part.uptakes ?? 1); i++) {
-              const x = box.x0 + ((box.x1 - box.x0) * i) / part.uptakes
+            const uptakes = part.uptakes ?? 1
+            for (let i = 1; i < uptakes; i++) {
+              const x = box.x0 + ((box.x1 - box.x0) * i) / uptakes
               context.moveTo(x, box.y0)
               context.lineTo(x, box.y1)
             }
@@ -495,8 +558,7 @@ function build(ship, options) {
         case 'jib': {
           const [x0, y0] = part.from
           const [x1, y1] = part.to
-          const length = Math.hypot(x1 - x0, y1 - y0)
-          const poly = barrelOf(x0, y0, (Math.atan2(y1 - y0, x1 - x0) * 180) / Math.PI, length, part.width ?? 0.36)
+          const poly = barrelOf(x0, y0, (Math.atan2(y1 - y0, x1 - x0) * 180) / Math.PI, Math.hypot(x1 - x0, y1 - y0), part.width ?? 0.36)
           add(poly, part.z - 2, part.z, (context, env) => drawBarrel(context, env, poly, part.light ? shade(colours.upperLight, 0.35) : colours.upper), { casts: part.casts !== false })
           break
         }
@@ -508,7 +570,7 @@ function build(ship, options) {
             add(poly, part.platformZ - 30, part.platformZ, (context, env) => drawBarrel(context, env, poly, colours.upper))
           }
           add(platform, part.platformZ - 3, part.platformZ, (context, env) => flat(context, env, platform, colours.upperLight, { grain: 0.3 }))
-          add(pole, 0, part.z, (context) => {
+          add(pole, 0, part.z, context => {
             trace(context, pole)
             context.fillStyle = '#2c2f32'
             context.fill()
@@ -519,7 +581,7 @@ function build(ship, options) {
           // A shielded twin mount: its gun house, and its barrels out of one face of it.
           const house = flip(rectOf(part.rect))
           const dir = part.dir * side
-          const along = [Math.cos((dir * Math.PI) / 180), Math.sin((dir * Math.PI) / 180)]
+          const across = Math.abs(Math.sin((dir * Math.PI) / 180)) > 0.5
           for (const [bx, by] of part.barrels) {
             const barrel = barrelOf(bx, by * side, dir, part.length, 0.15)
             add(barrel, part.z - 4, part.z - 2.5, (context, env) => drawBarrel(context, env, barrel, colours.upperLight))
@@ -532,7 +594,7 @@ function build(ship, options) {
             context.lineWidth = Math.max(0.05, 0.7 / env.scale)
             context.beginPath()
             for (const t of [0.3, 0.5, 0.7]) {
-              if (Math.abs(along[1]) > 0.5) {
+              if (across) {
                 context.moveTo(box.x0 + (box.x1 - box.x0) * t, box.y0 + 0.15)
                 context.lineTo(box.x0 + (box.x1 - box.x0) * t, box.y1 - 0.15)
               } else {
@@ -552,8 +614,7 @@ function build(ship, options) {
           add(platform, part.z - 3, part.z, (context, env) => flat(context, env, platform, shade(colours.upperLight, 0.18), { grain: 0.3, wall: 2.5 / feet }), { receives: true })
           add(drum, part.z, part.z + 5, (context, env) => {
             flat(context, env, drum, '#3a3d40', { grain: 0.2 })
-            const lens = circleOf([part.x + 0.05, y, part.r * 0.2], 10)
-            trace(context, lens)
+            trace(context, circleOf([part.x + 0.05, y, part.r * 0.2], 10))
             context.fillStyle = 'rgba(205, 215, 222, 0.75)'
             context.fill()
           })
@@ -571,13 +632,8 @@ function build(ship, options) {
             context.fill()
             context.save()
             context.clip()
-            const reach = ((part.z - part.z0) / feet) * env.perUnit
-            context.beginPath()
-            for (const [dx, dy] of [[0, 0], [env.cast[0] * reach, env.cast[1] * reach]]) {
-              context.moveTo(floor[0][0] + dx, floor[0][1] + dy)
-              for (let i = 1; i < floor.length; i++) context.lineTo(floor[i][0] + dx, floor[i][1] + dy)
-              context.closePath()
-            }
+            const shadow = ((part.z - part.z0) / feet) * env.perUnit
+            twice(context, floor, env.cast[0] * shadow, env.cast[1] * shadow)
             context.fillStyle = 'rgba(0, 0, 0, 0.42)'
             context.fill('evenodd')
             context.restore()
@@ -589,20 +645,24 @@ function build(ship, options) {
           // its guns out of the end it faces.
           const house = bothSides(part.half)
           const forward = part.dir === 0
-          const face = forward ? part.half[part.half.length - 1][0] : part.half[0][0]
-          const back = forward ? part.half[0][0] : part.half[part.half.length - 1][0]
+          const first = part.half[0]![0]
+          const last = part.half[part.half.length - 1]![0]
+          const face = forward ? last : first
+          const back = forward ? first : last
           const toFace = forward ? 1 : -1
           const length = Math.abs(face - back)
-          const widest = Math.max(...part.half.map((point) => point[1]))
+          const widest = Math.max(...part.half.map(point => point[1]))
           const barbette = circleOf([part.barbette[0], 0, part.barbette[1]], 30)
           add(barbette, part.z0 ?? 0, part.barbetteZ, (context, env) => flat(context, env, barbette, shade(colours.upper, -0.12)), { receives: true })
           for (const y of part.barrels) {
-            const barrel = barrelOf(face - toFace * 0.3, y, part.dir, Math.abs(part.muzzle - face) + 0.3, 0.36)
-            const bag = capsuleOf(forward ? [face - 0.45, face + 1.15, y - 0.27, y + 0.27] : [face - 1.15, face + 0.45, y - 0.27, y + 0.27], 5)
+            const barrel = barrelOf(face - toFace * 0.3, y, part.dir, Math.abs(part.muzzle - face) + 0.3, part.barrelWidth ?? 0.36)
             add(barrel, part.barrelZ - 1.5, part.barrelZ + 1, (context, env) => drawBarrel(context, env, barrel, colours.upper))
+            // Only heavy guns wear a bag at the root.
+            if (part.barrelWidth !== undefined) continue
+            const bag = capsuleOf(forward ? [face - 0.45, face + 1.15, y - 0.27, y + 0.27] : [face - 1.15, face + 0.45, y - 0.27, y + 0.27], 5)
             add(bag, part.barrelZ - 2, part.barrelZ + 1.5, (context, env) => {
               trace(context, bag)
-              context.fillStyle = colours.bag ?? colours.upperLight
+              context.fillStyle = colours.bag
               context.fill()
               bevel(context, env, bag, 0.9)
             })
@@ -628,8 +688,6 @@ function build(ship, options) {
           }, { receives: true })
           break
         }
-        default:
-          throw new Error(`No drawing for a ${part.kind}`)
       }
     }
   }
@@ -637,14 +695,14 @@ function build(ship, options) {
 }
 
 /** The swept shape something throws between two heights: its outline at each, and the sides joining them. */
-function sweep(context, poly, from, to) {
+function sweep(context: CanvasRenderingContext2D, poly: readonly Point[], from: Point, to: Point): void {
   trace(context, poly, from[0], from[1])
   context.fill()
   trace(context, poly, to[0], to[1])
   context.fill()
   for (let i = 0; i < poly.length; i++) {
-    const a = poly[i]
-    const b = poly[(i + 1) % poly.length]
+    const a = poly[i]!
+    const b = poly[(i + 1) % poly.length]!
     context.beginPath()
     context.moveTo(a[0] + from[0], a[1] + from[1])
     context.lineTo(b[0] + from[0], b[1] + from[1])
@@ -655,58 +713,27 @@ function sweep(context, poly, from, to) {
   }
 }
 
-function drawWake(context, env, ship, beam) {
-  // Soft-edged throughout: churned water has no outline.
-  context.save()
-  context.filter = `blur(${Math.max(0.6, env.scale * 0.55)}px)`
-  const run = 80
-  const lane = context.createLinearGradient(6, 0, -run, 0)
-  lane.addColorStop(0, 'rgba(214, 234, 238, 0.5)')
-  lane.addColorStop(0.25, 'rgba(170, 208, 218, 0.24)')
-  lane.addColorStop(1, 'rgba(150, 195, 208, 0)')
-  context.fillStyle = lane
-  context.beginPath()
-  context.moveTo(10, -beam * 0.5)
-  context.lineTo(-run, -beam * 0.95)
-  context.lineTo(-run, beam * 0.95)
-  context.lineTo(10, beam * 0.5)
-  context.closePath()
-  context.fill()
-  const churn = context.createLinearGradient(3, 0, -run * 0.4, 0)
-  churn.addColorStop(0, 'rgba(244, 250, 250, 0.75)')
-  churn.addColorStop(1, 'rgba(230, 244, 246, 0)')
-  context.fillStyle = churn
-  context.beginPath()
-  context.moveTo(5, -beam * 0.25)
-  context.lineTo(-run * 0.4, -beam * 0.4)
-  context.lineTo(-run * 0.4, beam * 0.4)
-  context.lineTo(5, beam * 0.25)
-  context.closePath()
-  context.fill()
-  // The bow wave: white where it breaks at the stem, thinning to a faint arm that spreads astern.
-  const reach = 70
-  for (const side of [-1, 1]) {
-    const arm = context.createLinearGradient(99, 0, 99 - reach, 0)
-    arm.addColorStop(0, 'rgba(240, 248, 250, 0.55)')
-    arm.addColorStop(0.2, 'rgba(225, 240, 244, 0.2)')
-    arm.addColorStop(1, 'rgba(225, 240, 244, 0)')
-    context.strokeStyle = arm
-    context.lineWidth = 0.9
-    context.beginPath()
-    context.moveTo(99.5, side * 0.3)
-    context.quadraticCurveTo(84, side * (beam * 0.75 + 0.6), 99 - reach, side * (beam + 1 + reach * 0.2))
-    context.stroke()
-  }
-  context.restore()
+/** Where a ship is drawn: the middle of her length on the canvas in pixels, pixels to a unit, and her heading in degrees. */
+export interface Placing {
+  x: number
+  y: number
+  scale: number
+  heading: number
+}
+
+/** Where the sun is: its bearing and its height, in degrees. */
+export interface Sun {
+  bearing: number
+  height: number
 }
 
 /**
- * Draws a ship. `view` places her: the centre of her length on the canvas in pixels, pixels to a unit, and her
- * heading in degrees. `light` is where the sun is: its bearing and its height, in degrees.
+ * Draws a ship on a canvas, with her shadow on the water. `scratch` is a canvas of the same size, which the
+ * shadows are worked out on.
  */
-function drawShip(context, scratch, ship, view, light, options) {
+export function drawShip(context: CanvasRenderingContext2D, scratch: HTMLCanvasElement, ship: ShipRecord, paint: ShipColours, view: Placing, light: Sun, options: DrawOptions): void {
   const turn = ((view.heading - 90) * Math.PI) / 180
-  const place = (target) => {
+  const place = (target: CanvasRenderingContext2D): void => {
     target.setTransform(1, 0, 0, 1, 0, 0)
     target.translate(view.x, view.y)
     target.rotate(turn)
@@ -714,32 +741,26 @@ function drawShip(context, scratch, ship, view, light, options) {
     target.translate(-50, 0)
   }
   // The shadow's direction on the canvas, turned into the ship's own space.
-  const away = [-Math.sin((light.bearing * Math.PI) / 180), Math.cos((light.bearing * Math.PI) / 180)]
-  const cast = [away[0] * Math.cos(turn) + away[1] * Math.sin(turn), -away[0] * Math.sin(turn) + away[1] * Math.cos(turn)]
+  const away: Point = [-Math.sin((light.bearing * Math.PI) / 180), Math.cos((light.bearing * Math.PI) / 180)]
+  const cast: Point = [away[0] * Math.cos(turn) + away[1] * Math.sin(turn), -away[0] * Math.sin(turn) + away[1] * Math.cos(turn)]
   const perUnit = 1 / Math.tan((light.height * Math.PI) / 180)
-  const env = { scale: view.scale, toSun: [-cast[0], -cast[1]], cast, perUnit }
-  const items = build(ship, options)
-  const beam = Math.max(...ship.hull.map((point) => point[1]))
+  const env: Env = { scale: view.scale, toSun: [-cast[0], -cast[1]], cast, perUnit }
+  const items = build(ship, paint, options)
+  const g = scratch.getContext('2d')!
+  const { width, height } = context.canvas
 
-  // Only the patch of canvas the ship and her shadows can reach is worked on.
-  const reach = 75 * view.scale
-  const patch = { x: Math.max(0, Math.floor(view.x - reach)), y: Math.max(0, Math.floor(view.y - reach)) }
-  patch.w = Math.min(context.canvas.width, Math.ceil(view.x + reach)) - patch.x
-  patch.h = Math.min(context.canvas.height, Math.ceil(view.y + reach)) - patch.y
-  const g = scratch.getContext('2d')
-
-  const shadowOn = (receiver, alpha, blur) => {
-    const height = receiver?.z1 ?? 0
+  const shadowOn = (receiver: Item | undefined, alpha: number, blur: number): void => {
+    const floor = receiver?.z1 ?? 0
     g.setTransform(1, 0, 0, 1, 0, 0)
     g.globalCompositeOperation = 'source-over'
-    g.clearRect(patch.x, patch.y, patch.w, patch.h)
+    g.clearRect(0, 0, width, height)
     place(g)
     g.fillStyle = '#000'
     let any = false
     for (const item of items) {
-      if (!item.casts || item === receiver || item.z1 <= height + 0.01) continue
-      const from = Math.max(item.z0 - height, 0) * perUnit
-      const to = (item.z1 - height) * perUnit
+      if (!item.casts || item === receiver || item.z1 <= floor + 0.01) continue
+      const from = Math.max(item.z0 - floor, 0) * perUnit
+      const to = (item.z1 - floor) * perUnit
       sweep(g, item.poly, [cast[0] * from, cast[1] * from], [cast[0] * to, cast[1] * to])
       any = true
     }
@@ -753,18 +774,10 @@ function drawShip(context, scratch, ship, view, light, options) {
     context.setTransform(1, 0, 0, 1, 0, 0)
     context.globalAlpha = alpha
     if (blur) context.filter = `blur(${blur}px)`
-    context.drawImage(scratch, patch.x, patch.y, patch.w, patch.h, patch.x, patch.y, patch.w, patch.h)
+    context.drawImage(scratch, 0, 0)
     context.restore()
   }
 
-  place(context)
-  if (options.underWay) drawWake(context, env, ship, beam)
-  // Water breaking white along her side.
-  trace(context, items[0].poly)
-  context.strokeStyle = options.underWay ? 'rgba(226, 240, 244, 0.5)' : 'rgba(200, 222, 230, 0.22)'
-  context.lineWidth = options.underWay ? 0.7 : 0.4
-  context.lineJoin = 'round'
-  context.stroke()
   shadowOn(undefined, 0.42, Math.min(3, view.scale * 0.12))
   for (const item of items) {
     place(context)
@@ -772,32 +785,4 @@ function drawShip(context, scratch, ship, view, light, options) {
     if (item.receives) shadowOn(item, 0.45, 0)
   }
   context.setTransform(1, 0, 0, 1, 0, 0)
-}
-
-/** Open sea: deep blue, grain, and short streaks of swell. */
-function drawSea(context) {
-  const { width, height } = context.canvas
-  const sea = context.createLinearGradient(0, 0, width, height)
-  sea.addColorStop(0, '#1f4059')
-  sea.addColorStop(1, '#17334a')
-  context.setTransform(1, 0, 0, 1, 0, 0)
-  context.fillStyle = sea
-  context.fillRect(0, 0, width, height)
-  const random = seeded(3)
-  context.lineCap = 'round'
-  for (let i = 0; i < (width * height) / 2600; i++) {
-    const x = random() * width
-    const y = random() * height
-    const length = 14 + random() * 60
-    context.strokeStyle = random() < 0.5 ? 'rgba(170, 205, 225, 0.05)' : 'rgba(4, 16, 30, 0.07)'
-    context.lineWidth = 1 + random() * 2.5
-    context.beginPath()
-    context.moveTo(x, y)
-    context.lineTo(x + length, y + length * 0.16)
-    context.stroke()
-  }
-  context.globalAlpha = 0.5
-  context.fillStyle = noisePattern(context)
-  context.fillRect(0, 0, width, height)
-  context.globalAlpha = 1
 }

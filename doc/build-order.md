@@ -99,15 +99,15 @@ Each step ends in something that runs. Steps 3b and 5 to 8 can go to parallel se
   - **Light.** By day, at dusk and by night as the chart already darkens; fires and gun flashes lighting her.
   - **Cost on the screen.** A ship rendered once to an off-screen picture per size and state and reused, so
     a fleet of them draws as fast as outlines do.
-  - **The study (5 December 2026), for the user to judge:** `mockups/ship-study/index.html`, opened as a file.
-    Enterprise and Nagato traced part by part with heights (`ships.js`) and drawn from that record
-    (`render.js`): shadows on deck and sea from a sun that can be moved, lit and shaded edges, planking, a
+  - **The study (5 December 2026), for the user to judge** (a page since deleted, its renderer and records now
+    the chart's: see "In the chart" below). Enterprise and Nagato traced part by part with heights and drawn
+    from that record: shadows on deck and sea from a sun that can be moved, lit and shaded edges, planking, a
     stained flight deck, a wake, and the same drawing at the chart's smaller sizes. Sources, both marked
-    public domain on the Internet Archive and kept beside the page in `source/`: Nagato from ONI 41-42
+    public domain on the Internet Archive and kept in `art/plans/sheets/`: Nagato from ONI 41-42
     "Japanese Naval Vessels" (October 1942); Enterprise's plan from FM 30-50 "Identification of United States
     Naval Vessels" (October 1941), her lifts and heights from ONI 54-R as printed in FM 30-50 of 1943. What
     the plans don't show is marked `fromPlan: false` and can be switched off on the page: deck lines, arrester
-    wires, catapults and aircraft. Nothing of it is in the chart yet.
+    wires, catapults and aircraft.
   - **The study's verdict, and how tracing changes (the user, 5 December 2026):** the look is "exactly what
     I'm after"; the layouts are not good enough: "There's still a lot of inaccuracies on the Japanese ships."
     On Nagato: the secondary guns were drawn as domes on the deck where the plan has them in recesses in the
@@ -132,9 +132,9 @@ Each step ends in something that runs. Steps 3b and 5 to 8 can go to parallel se
     commit that and we'll use that as the approach." Every ship drawn from overhead is traced like this.
     - `scripts/tracePlan.ts` (`npm run build:plans`) reads a plan kept in `art/plans/` (origins in its
       `README.md`): smooths the halftone, finds the hull, fits the ship's own coordinates to it and outlines
-      every patch of each tone, written to `mockups/ship-study/traced/<name>.js`. It also fits the sheet's
+      every patch of each tone, written to `art/plans/traced/<name>.js`. It also fits the sheet's
       side view from its ruled height lines, so heights are read against a scale.
-    - `mockups/ship-study/trace.html`, opened as a file, lays the plan, the side view, the traced patches and
+    - `art/plans/trace.html`, opened from the dev server, lays the plan, the side view, the traced patches and
       the record's outlines over one another for any stretch of the ship (its address takes `from`, `to`,
       `top`, `bottom` and `width`). The record is right when its outlines sit on the plan's edges there.
     - From the pixels directly: the hull's breadth at each station, the four gun houses' outlines, and the
@@ -252,10 +252,17 @@ None recorded.
   intercepts, minding its fuel; the player can leave "Fleet operations" to it or hand it one task force. Pilots
   and replacements, owed from step 7, came with it (`doc/simulation/air.md`). Left for later:
   - An estimate of the enemy's fleet from contacts and sinkings, and weighing an operation by its risk.
+  - **In the chart (5 December 2026).** The study's renderer is the battle chart's (`src/ui/chart/ships/`):
+    the three traced classes are drawn from their records, and every other class from a record made from her
+    class's data, so the fleet is in one style while the tracing goes on. A class is traced by adding her file
+    to `records/` and a line to its `index.ts`; nothing else changes. Still to do there: Enterprise retraced
+    from her plan's pixels (hers is the first tracing, by eye), turrets trained on their targets, and funnels
+    and bridges in the class data so a likeness is closer to her.
 - **Step 10:** the score against history, the ending and "War" are in (`doc/simulation/war.md`, "As built").
   Tuning from headless wars goes on (`doc/verification.md`, "Wanted from here").
 - **Step 11:** under way, part by part as the user names them (the list is under step 11 above).
-- **Step 12:** not started in the chart. The method is settled and Nagato is traced in the study
-  (`mockups/ship-study/`); to be tackled later, at the user's call.
+- **Step 12:** in the chart for three classes (Yorktown, Nagato, Warspite); every other class is drawn through
+  the same renderer as a likeness of her type until she is traced (`doc/interface.md`, "Her picture"). Tracing
+  the rest goes on at the user's call.
 - **Alerts:** done for the kinds of event there are so far, each set once for the player's forces and once for the
   staff's (`doc/interface.md`, "Alerts as built").

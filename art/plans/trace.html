@@ -19,7 +19,7 @@
       <h1>Tracing check</h1>
       <p>
         A stretch of a ship's source plan, with what <code>scripts/tracePlan.ts</code> outlined from its tones and what
-        her record (<code>ships.js</code>) makes of it drawn over it. The grid is in hundredths of her length: along
+        her record (<code>src/ui/chart/ships/records/</code>) makes of it drawn over it. The grid is in hundredths of her length: along
         from the stern, and out from the centre line with starboard downward.
       </p>
       <div class="controls">
@@ -43,10 +43,14 @@
     </main>
     <script src="traced/nagato.js"></script>
     <script src="traced/warspite.js"></script>
-    <script src="ships.js"></script>
-    <script src="render.js"></script>
-    <script>
-      'use strict'
+    <script type="module">
+      // The records and the renderer are the chart's own, so this page is opened from the dev server
+      // (`npm run dev`, then /art/plans/trace.html), which serves them.
+      import { TRACED as RECORDS } from '/src/ui/chart/ships/records/index.ts'
+      import { build } from '/src/ui/chart/ships/render.ts'
+      // A record is kept by her class, which for these is the name her tracing goes by.
+      const SHIPS = RECORDS
+      const PAINT = { side: '#5c6268', upper: '#5c6268', deck: '#a8946c', steel: '#525a62', flight: '#4a5762', aircraft: '#8fa0ad', bag: '#d6cfba' }
       const query = new URLSearchParams(location.search)
       const value = (id) => document.getElementById(id)
       const LEVELS = { bright: '#ff2fd0', light: '#ff7a00', lit: '#00a2ff', shadow: '#19c37d', paper: '#00a2ff', solid: '#ff7a00' }
@@ -200,7 +204,7 @@
         if (value('parts').checked && SHIPS[name]) {
           let items = []
           try {
-            items = build(SHIPS[name], { extras: false, aircraft: false })
+            items = build(SHIPS[name], PAINT, { extras: false, aircraft: false })
           } catch (error) {
             label(String(error), 10, 30, '#c00000')
           }
