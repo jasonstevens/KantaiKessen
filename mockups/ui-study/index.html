@@ -86,13 +86,13 @@
       .tiles button.on, .icons button.on { color: var(--accent); }
       .tiles svg, .icons svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
       .tiles button svg { color: var(--ink); } .tiles button.on svg { color: var(--accent); }
-      .icons { display: flex; gap: 5px; margin-top: 8px; }
-      .icons button { flex: 1; height: 56px; padding: 0; display: grid; place-items: center; }
-      .icons svg { width: 38px; height: 38px; stroke-width: 1; }
+      .icons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 8px; }
+      .icons button { height: 48px; padding: 0; display: grid; place-items: center; }
+      .icons svg { width: 80px; height: 40px; stroke-width: 1; }
       .icons svg *, .specimens svg * { vector-effect: non-scaling-stroke; }
       .card.second { top: 230px; }
       .card h6 { margin: 0 0 6px; font-size: 11px; font-weight: 400; color: var(--dim); text-transform: uppercase; letter-spacing: 0.06em; }
-      .specimens { display: flex; gap: 22px; margin: 8px 0; } .specimens figure { margin: 0; text-align: center; color: var(--dim); font-size: 12px; } .specimens svg { display: block; width: 88px; height: 88px; fill: none; stroke: currentColor; stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 8px; margin-bottom: 4px; }
+      .specimens { display: flex; gap: 22px; margin: 8px 0; } .specimens figure { margin: 0; text-align: center; color: var(--dim); font-size: 12px; } .specimens svg { display: block; width: 176px; height: 88px; fill: none; stroke: currentColor; stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 8px; margin-bottom: 4px; }
       .sheet { position: absolute; left: 10px; right: 330px; bottom: 10px; height: 260px; background: rgb(15 27 38 / 0.97); border: 1px solid var(--line); border-radius: 6px; padding: 12px; display: grid; grid-template-columns: 1.3fr 1fr 190px; gap: 18px; }
       .sheet h4 { margin: 0 0 6px; font-size: 15px; grid-column: 1 / -1; display: flex; justify-content: space-between; }
       .sheet h5 { margin: 0 0 4px; font-size: 12px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 400; }
@@ -141,9 +141,9 @@
       <div class="screen" id="p2"></div>
 
       <h3>P3. A card and workspaces</h3>
-      <p>The right bar shrinks to a card: where she is, how she stands, and a button for each function, an icon alone, its name shown on hover. A function opens as a wide sheet across the foot of the chart, with room for real tables and diagrams, as each had a screen of its own in the old games. One sheet at a time.</p>
+      <p>The right bar shrinks to a card: where she is, how she stands, and a button for each function, an icon alone, its name shown on hover, in two rows of three. A function opens as a wide sheet across the foot of the chart, with room for real tables and diagrams, as each had a screen of its own in the old games. One sheet at a time.</p>
       <div class="screen" id="p3"></div>
-      <p>The icons larger. Air operations is a Dauntless, traced from a plan of her.</p>
+      <p>The icons larger. Air operations is a Dauntless traced from a plan of her. Ships is Nagato and Flight deck is Enterprise, each the skyline of her profile in a wartime recognition manual (ONI 41-42 and FM 30-50), drawn half as tall again as they are so they read at this size.</p>
       <div class="specimens" id="specimens"></div>
 
       <h3>P4. A rail and windows</h3>
@@ -205,12 +205,13 @@
       const ICONS = {
         Orders: '<circle cx="12" cy="4.2" r="1.700"/><path d="M12 1v1.500M11.300 5.800L6.500 22M12.700 5.800L17.500 22M8.300 16.500q3.700 2 7.400 0"/>',
         'Air operations': DAUNTLESS,
-        'Flight deck': '<path d="M8.5 1.5h7q1 0 1 1v19q0 1-1 1h-7q-1 0-1-1v-19q0-1 1-1zM16.5 7h1.8v4.5h-1.8"/><path d="M12 3v8" stroke-dasharray="1.5 1.5"/><path d="M10.2 12.6v3.4M8.4 13.8h3.6M9.4 15.8h1.6M13.8 12.6v3.4M12 13.8h3.6M13 15.8h1.6M10.2 17.4v3.4M8.4 18.6h3.6M9.4 20.6h1.6M13.8 17.4v3.4M12 18.6h3.6M13 20.6h1.6"/>',
-        Ships: '<path d="M12 1c2.500 3.500 3.500 7 3.500 11v8l-1.500 3h-4l-1.500-3v-8c0-4 1-7.500 3.500-11z"/><circle cx="12" cy="9" r="1.500"/><path d="M12 7.500V4.500M12 19v3"/><circle cx="12" cy="17.500" r="1.500"/><rect x="10.700" y="11.800" width="2.600" height="3"/>',
+        'Flight deck': '<path d="M2 20.500L2 20.5L2.03 18.09L2.68 17.95L2.74 15.98L4.53 15.41L8.64 15.46L8.73 11.17L8.94 15.67L9.03 15.41L17.69 15.46L19 15.28L19.03 13.18L21.65 13.18L21.8 9.75L22.24 10.23L22.33 9.75L22.36 10.4L22.69 10.4L22.72 11.35L25.22 11.35L25.52 11.57L25.55 12.14L25.88 12.5L26.11 12.01L26.32 12.32L26.53 9.75L27.51 9.75L27.66 11.83L28.17 12.05L28.2 12.96L28.53 12.96L28.61 12.46L29.06 12.6L29.27 13L29.39 14.96L29.86 14.96L29.92 15.41L40.43 15.46L40.7 11.79L40.79 15.41L43.59 15.41L44.66 15.76L44.69 17.25L45.94 17.34L45.97 20.5L46 20.500"/><path d="M0.5 20.500H47.500"/>',
+        Ships: '<path d="M2 20.500L2 20.5L2.22 16.91L2.36 18.61L2.53 18.89L3.15 18.94L3.43 18.68L5.03 18.98L5.26 18.68L5.37 18.98L6.38 18.77L7.05 19.03L7.19 18.22L9.77 18.22L10.05 17.14L12.41 17.14L12.94 16.7L14.07 16.8L14.12 16.38L14.57 16.42L14.8 17.68L18.05 17.68L18.08 13.77L18.36 13.68L18.39 12.93L18.58 12.93L18.61 10.99L19.48 10.82L19.51 7.4L19.65 10.23L19.99 10.18L20.02 10.44L20.46 10.02L20.49 12.13L20.89 12.71L20.91 16.42L20.97 11.92L21.03 16.42L21.05 11.92L21.11 16.42L21.14 11.92L21.19 16.42L21.22 11.92L21.28 16.42L21.31 11.92L21.36 16.42L21.39 11.92L21.45 13.72L21.59 11.95L21.61 13.98L21.64 11.92L21.67 14.06L21.73 11.92L21.76 14.19L21.81 11.92L21.84 14.3L21.87 11.92L22.01 14.3L22.06 11.92L22.09 14.44L22.15 11.92L22.18 14.53L22.23 11.95L22.26 14.65L22.32 11.95L22.34 14.74L22.46 11.92L22.48 14.95L22.54 11.92L22.57 15.07L22.63 11.92L22.65 15.16L22.68 11.92L22.82 12.88L22.85 11.92L22.91 12.25L22.93 11.92L22.99 12.16L23.02 11.92L23.86 11.92L23.89 12.25L24.11 11.92L24.14 12.34L24.17 11.92L24.22 13.72L24.34 11.92L24.36 13.81L24.42 11.92L24.45 14.19L24.59 11.92L24.62 14.44L24.67 11.92L24.7 14.95L24.73 11.92L24.79 14.95L24.81 11.92L24.87 14.65L24.9 11.92L25.04 14.61L25.09 11.95L25.12 14.95L25.15 11.92L25.21 14.95L25.32 11.92L25.38 15.49L25.49 11.92L25.54 15.54L25.66 11.92L25.71 15.58L25.74 11.92L25.91 16.96L27.09 16.96L27.11 15.91L27.54 15.91L27.68 16.68L27.76 15.58L28.13 15.58L28.15 15.16L28.27 15.58L28.29 15.12L28.52 15.58L28.63 10.11L28.91 10.06L28.97 7.33L29.02 8.67L29.14 7.33L29.28 8.08L29.3 7.71L29.78 7.71L29.86 8.08L30.48 8.42L30.68 9.94L30.88 9.94L30.96 13.04L31.32 13.68L31.63 13.72L31.72 15.75L32.08 15.75L32.28 16.16L32.76 15.96L32.81 16.21L33.4 16.12L33.65 16.42L36.23 16.5L36.26 17.14L36.54 17.43L39.13 17.52L39.18 18.19L40.08 17.89L40.14 18.14L43.11 18.1L45.49 17.8L45.75 17.21L45.83 15.28L45.97 20.5L46 20.500"/><path d="M0.5 20.500H47.500"/>',
         Supply: '<rect x="6" y="2.500" width="12" height="19" rx="1.500"/><path d="M6 8.500h12M6 15.500h12"/><circle cx="14.500" cy="5.300" r="0.900"/>',
         Conditions: '<path d="M5 9.3a3.2 3.2 0 1 1 5.3-3.4M7 1v1.3M2 6.700h1.300M3.300 3l.9.9M11 2.800l-.8.9M8 15h9.500a3 3 0 0 0 .300-6a4.500 4.500 0 0 0-8.600-.9A3.500 3.500 0 0 0 8 15zM3 19.200q2.250-2 4.500 0t4.500 0t4.500 0t4.500 0M3 22.200q2.250-2 4.500 0t4.500 0t4.500 0t4.500 0"/>',
       }
-      const icon = name => `<svg viewBox="0 0 24 24">${ICONS[name]}</svg>`
+      const WIDE = ['Flight deck', 'Ships']
+      const icon = name => `<svg viewBox="0 0 48 24">${WIDE.includes(name) ? ICONS[name] : `<g transform="translate(12 0)">${ICONS[name]}</g>`}</svg>`
       const cardNames = Object.keys(ICONS)
       screen('p3', bar() + forces + `<div class="mid"><div class="chart"><div class="panel card">${head}<div class="icons">${cardNames.map(n => `<button title="${n}" class="${n === 'Air operations' ? 'on' : ''}">${icon(n)}</button>`).join('')}</div></div>
         <div class="sheet"><h4>Air operations: Enterprise<button>Close</button></h4><div><h5>Squadrons</h5>${SECTIONS.Air[1].split('<div class="row">')[0]}<h5 style="margin-top:12px">Aloft</h5><p>Nothing in the air.</p></div>
