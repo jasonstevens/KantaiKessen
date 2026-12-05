@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><title>"Don't stop for these" study</title>
+<style>
+:root {
+  /* Deck grey: the charcoal of painted steel, with brass for what is pressed or chosen (`doc/interface.md`). */
+  --ink: #e9ecee;
+  --ink-dim: #a3acb3;
+  --surface: #2d3236;
+  --surface-raised: #444c52;
+  --panel: #343a3f;
+  --well: #262b2f;
+  --line: #5b646d;
+  --accent: #d9a441;
+  --pressed: #4a4230;
+  --pressed-ink: #f3d089;
+  /* The light and dark edges that raise a surface, and the grain of paint over steel laid on every surface. */
+  --edge-light: rgba(255, 255, 255, 0.13);
+  --edge-dark: rgba(0, 0, 0, 0.55);
+  --raise: inset 1px 1px 0 var(--edge-light), inset -1px -1px 0 var(--edge-dark);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%' height='100%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.272 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%' height='100%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.374 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480'%3E%3Cfilter id='n' x='0' y='0' width='100%' height='100%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.374 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* A rivet at each corner of a panel over the chart. */
+  --rivets: radial-gradient(circle at 8px 8px, rgba(0, 0, 0, 0.55) 1.7px, rgba(255, 255, 255, 0.12) 2.4px, transparent 3px), radial-gradient(circle at calc(100% - 8px) 8px, rgba(0, 0, 0, 0.55) 1.7px, rgba(255, 255, 255, 0.12) 2.4px, transparent 3px), radial-gradient(circle at 8px calc(100% - 8px), rgba(0, 0, 0, 0.55) 1.7px, rgba(255, 255, 255, 0.12) 2.4px, transparent 3px), radial-gradient(circle at calc(100% - 8px) calc(100% - 8px), rgba(0, 0, 0, 0.55) 1.7px, rgba(255, 255, 255, 0.12) 2.4px, transparent 3px);
+  --sheen: linear-gradient(rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.1));
+  --warn: #ffd27a;
+  color-scheme: dark;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 14px;
+}
+
+body { margin: 0; background: #1f2326; color: var(--ink); }
+main { max-width: 1100px; margin: 0 auto; padding: 20px 24px 60px; }
+h1 { margin: 0 0 4px; font-size: 22px; } h2 { margin: 34px 0 2px; font-size: 17px; display: flex; gap: 12px; align-items: baseline; }
+h2 button { font-size: 12px; }
+p { max-width: 860px; margin: 4px 0 10px; color: var(--ink-dim); }
+button, select { font: inherit; color: var(--ink); background: var(--surface-raised); background-image: linear-gradient(rgba(255,255,255,.1), rgba(0,0,0,.14)), var(--grain); border: 1px solid var(--line); border-radius: 4px; padding: 4px 10px; box-shadow: var(--raise); text-shadow: 0 1px 0 rgba(0,0,0,.5); cursor: pointer; white-space: nowrap; }
+button:hover { border-color: var(--accent); }
+button.on { background: var(--pressed); color: var(--pressed-ink); border-color: var(--accent); }
+.stage { position: relative; height: 190px; background: #2c5f8a url(../chart-study/none) center / cover; background-image: linear-gradient(135deg, #2f6692, #1d466b); border: 1px solid #000; }
+.alert { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: 520px; padding: 8px 12px; background: rgba(52,58,63,.96); background-image: var(--grain); border: 1px solid var(--line); border-radius: 6px; box-shadow: var(--raise), 0 3px 10px rgba(0,0,0,.5); transition: border-color .2s; }
+.alert.stopping { border-color: #ffdc5e; }
+.alert p { margin: 0 0 6px; color: var(--ink); max-width: none; }
+.btns { display: flex; justify-content: flex-end; align-items: center; gap: 8px; flex-wrap: wrap; }
+.said { margin: 0 0 6px !important; padding: 5px 8px; background: var(--well); border-left: 3px solid var(--accent); border-radius: 3px; color: var(--pressed-ink) !important; display: flex; gap: 10px; align-items: center; }
+.said span { flex: 1; } .said a { color: var(--ink); text-decoration: underline; cursor: pointer; white-space: nowrap; }
+.toast { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); padding: 6px 12px; background: var(--pressed); background-image: var(--grain); border: 1px solid var(--accent); border-radius: 4px; color: var(--pressed-ink); display: flex; gap: 14px; box-shadow: 0 3px 10px rgba(0,0,0,.5); }
+.toast a { color: var(--ink); text-decoration: underline; cursor: pointer; }
+.pick { display: inline-flex; padding: 2px; background: var(--well); border: 1px solid var(--line); border-radius: 4px; }
+.pick button { background: none; border: 0; box-shadow: none; padding: 2px 8px; font-size: 12.5px; color: var(--ink-dim); border-radius: 3px; }
+.pick button.on { background: var(--pressed); color: var(--pressed-ink); box-shadow: 0 0 0 1px var(--accent); }
+.lab { color: var(--ink-dim); font-size: 12.5px; margin-right: auto; }
+.gone { display: none; }
+</style></head><body><main>
+<h1>"Don't stop for these" study</h1>
+<p>Today the button changes the setting and nothing on screen says so. Four ways to make it plain, each working: click "Don't stop for these" (or the choices) in each, and "Again" to put it back. All four change the same setting as now, that kind of alert for your own forces going from "Pause" to "Show only".</p>
+<div id="out"></div>
+</main><script>
+'use strict'
+const KIND = 'Enemy force sighted'
+const TEXT = '<strong>Enemy force sighted.</strong> Contact 389 sighted: 1 light cruiser, 4 destroyers.'
+const state = { S1: 'pause', S2: 'pause', S3: 'pause', S4: 'pause' }
+const gone = { S2: false }
+const NOTES = {
+  S1: ['S1. The alert says so, with an undo', 'The alert stays and changes on the spot: its yellow edge goes, "The clock has been paused" gives way to a line saying this kind will no longer stop the clock, and the button becomes "Undo". "Alert settings" opens the full list.'],
+  S2: ['S2. The alert goes, and a notice says so', 'Clicking dismisses the alert, since you have dealt with it, and a brass notice at the foot of the chart says what changed, with "Undo". The notice fades after a few seconds (it stays here until "Again").'],
+  S3: ['S3. Choose what these do, in the alert', 'In place of one button, the four things an alert can do, the one in force lit, as the time strip is: the alert shows the setting and changes it in one place, and you can pick "Slow to 1×" or "Log only" as well.'],
+  S4: ['S4. A switch', 'The button is a switch that stays pressed once clicked and reads as what it now does: "Stops the clock" becomes "Doesn\'t stop the clock". Click again to put it back.'],
+}
+const said = k => `<p class="said"><span>${KIND} will no longer stop the clock for your forces. It will still be shown.</span><a data-k="${k}" data-set="pause">Undo</a><a>Alert settings</a></p>`
+const VIEWS = {
+  S1: s => `<div class="alert ${s === 'pause' ? 'stopping' : ''}"><p>${TEXT}${s === 'pause' ? ' The clock has been paused.' : ''}</p>${s === 'pause' ? '' : said('S1')}<div class="btns"><button>Go to</button>${s === 'pause' ? '<button data-k="S1" data-set="show">Don\'t stop for these</button>' : ''}<button>Dismiss</button>${s === 'pause' ? '<button>Dismiss and resume</button>' : ''}</div></div>`,
+  S2: s => `<div class="alert stopping ${s === 'pause' ? '' : 'gone'}"><p>${TEXT} The clock has been paused.</p><div class="btns"><button>Go to</button><button data-k="S2" data-set="show">Don't stop for these</button><button>Dismiss</button><button>Dismiss and resume</button></div></div>${s === 'pause' ? '' : `<div class="toast"><span>${KIND}: no longer stops the clock for your forces.</span><a data-k="S2" data-set="pause">Undo</a></div>`}`,
+  S3: s => `<div class="alert ${s === 'pause' || s === 'slow' ? 'stopping' : ''}"><p>${TEXT}${s === 'pause' ? ' The clock has been paused.' : ''}</p><div class="btns"><span class="lab">For these:</span><span class="pick">${[['pause', 'Pause'], ['slow', 'Slow to 1×'], ['show', 'Show only'], ['log', 'Log only']].map(([v, l]) => `<button class="${s === v ? 'on' : ''}" data-k="S3" data-set="${v}">${l}</button>`).join('')}</span><button>Go to</button><button>Dismiss</button></div></div>`,
+  S4: s => `<div class="alert ${s === 'pause' ? 'stopping' : ''}"><p>${TEXT}${s === 'pause' ? ' The clock has been paused.' : ''}</p><div class="btns"><button>Go to</button><button class="${s === 'pause' ? '' : 'on'}" data-k="S4" data-set="${s === 'pause' ? 'show' : 'pause'}">${s === 'pause' ? 'These stop the clock' : 'These don\'t stop the clock ✓'}</button><button>Dismiss</button></div></div>`,
+}
+function draw() { document.getElementById('out').innerHTML = Object.keys(VIEWS).map(k => `<h2>${NOTES[k][0]} <button data-k="${k}" data-set="pause">Again</button></h2><p>${NOTES[k][1]}</p><div class="stage">${VIEWS[k](state[k])}</div>`).join('') }
+document.addEventListener('click', e => { const el = e.target.closest('[data-set]'); if (!el) return; state[el.dataset.k] = el.dataset.set; draw() })
+draw()
+</script></body></html>
