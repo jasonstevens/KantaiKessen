@@ -36,6 +36,19 @@ Naval Battles II's files.
 - The downloaded elevations are not kept in the repo.
 - The depths and heights are drawn only: the simulation does not read them.
 
+## The logo's typefaces
+
+- **The seal's characters:** Chongxi Small Seal (崇羲篆體), by the Chongxi seal script project at Academia Sinica's
+  Institute of Information Science, `xiaoxue.iis.sinica.edu.tw/chongxi/`, under Creative Commons
+  Attribution-NoDerivatives 3.0 Taiwan or later (CC-BY-ND-3.0-TW-or-later): free to use, commercially too, with the
+  author credited and the work not modified. This entry is the credit. The font is used as it is, at its own line
+  weight, to draw `public/logo/seal.png` and `public/favicon.png` (`node scripts/buildLogo.ts <path to
+  chongxi_seal.otf>`), and is not kept in the repo. On 5 December 2026 the site would not resolve, and the font
+  (`files/chongxi_seal.zip`) and the licence page were read from the Internet Archive's copies of it.
+- The font has no 戦, the modern Japanese form: the seal carries the older 戰, as a seal would.
+- **The name:** Saira Extra Condensed, weight 700 (Omnibus-Type, SIL Open Font Licence 1.1), its Latin part from
+  Google Fonts, kept at `src/ui/fonts/` so the game asks no other site for it.
+
 ## Ships, classes and where they were
 
 - **Sources:** each file names its own. In the main: NavWeaps for guns and torpedoes; combinedfleet.com's tabular

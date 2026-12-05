@@ -3,6 +3,7 @@ import type { Side } from '../../sim/unit/taskForce.ts'
 import type { ScenarioChoice } from '../../worker/protocol.ts'
 import { SavesList } from '../save/SavesList.tsx'
 import type { SaveSummary } from '../save/saves.ts'
+import { Logo } from '../shell/Logo.tsx'
 import { WarChoice, type WarChosen, orderedScenarios } from './WarChoice.tsx'
 
 interface SetupScreenProps {
@@ -17,7 +18,7 @@ export function SetupScreen({ scenarios, onStart, onLoad }: SetupScreenProps) {
   const value = chosen ?? { scenario: orderedScenarios(scenarios)[0]?.id ?? '', side: 'allies' }
   return (
     <main className="setup">
-      <h1>Kantai Kessen</h1>
+      <Logo />
       <p className="setup-lead">The war in the Pacific, 1941 to 1945.</p>
       <form
         className="setup-card"

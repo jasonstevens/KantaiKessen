@@ -1,5 +1,6 @@
 import { formatTime } from '../../sim/core/clock.ts'
 import { COMPRESSIONS } from '../../worker/protocol.ts'
+import { Logo } from './Logo.tsx'
 
 interface TopBarProps {
   time: number
@@ -20,7 +21,7 @@ interface TopBarProps {
 export function TopBar(props: TopBarProps) {
   return (
     <header className="top-bar">
-      <h1>Kantai Kessen</h1>
+      <Logo />
       <time className="clock">{formatTime(props.time)} GMT</time>
       <button type="button" className="pause" onClick={() => props.onPaused(!props.paused)}>
         {props.paused ? 'Resume' : 'Pause'}

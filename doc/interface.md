@@ -245,6 +245,15 @@ tinted by depth and only lightly modelled, so forces and names stay the loudest 
 - Not built: the study's period chart (its option 4) as a second look, which the user thought "could be cool as an
   option". The study stays in `mockups/chart-study` for it.
 
+## The logo (5 December 2026)
+
+The user's choice from `mockups/logo-study` (since removed): a seal, 艦隊決戰 in seal script cut pale into a
+vermilion stamp with a hand-stamped edge and specks in the ink, beside the name in a condensed modern face. It
+heads the setup screen and the top bar (`src/ui/shell/Logo.tsx`), and the seal alone is the tab's icon. The seal is
+a picture drawn by `scripts/buildLogo.ts`; its typefaces and their licences are in `doc/data/sources.md`. The seal
+script is at the typeface's own line weight (the builder's call, to stay inside its no-derivatives licence), so at
+the top bar's size the characters are texture more than text.
+
 ## Chart art
 
 All original: symbols for forces and contacts drawn for this game, ship outlines generated from class data, a

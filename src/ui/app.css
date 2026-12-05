@@ -79,12 +79,35 @@ input {
   border-bottom: 1px solid var(--line);
 }
 
-.top-bar h1 {
-  margin: 0 8px 0 0;
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+/* The name's face: Saira Extra Condensed (SIL Open Font Licence), kept with the app so it asks no other site for it. */
+@font-face {
+  font-family: 'Saira Extra Condensed';
+  font-weight: 700;
+  font-display: swap;
+  src: url('./fonts/saira-extra-condensed-700.woff2') format('woff2');
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  font-family: 'Saira Extra Condensed', system-ui, sans-serif;
+  font-weight: 700;
   text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.top-bar .logo {
+  gap: 9px;
+  margin-right: 8px;
+  font-size: 22px;
+  line-height: 1;
+  letter-spacing: 0.18em;
+}
+
+.top-bar .logo img {
+  width: 30px;
+  height: 30px;
 }
 
 .clock {
@@ -485,12 +508,16 @@ dd {
   padding: 48px 24px;
 }
 
-.setup h1 {
-  margin: 0;
-  font-size: 26px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+.setup .logo {
+  gap: 22px;
+  font-size: 62px;
+  line-height: 1;
+  letter-spacing: 0.2em;
+}
+
+.setup .logo img {
+  width: 120px;
+  height: 120px;
 }
 
 .setup-lead {

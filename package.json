@@ -14,6 +14,7 @@
     "typecheck": "tsc -b",
     "build:ballistics": "node scripts/ballistics.ts",
     "build:land": "node scripts/buildLand.ts",
+    "build:logo": "node scripts/buildLogo.ts",
     "build:plans": "node scripts/tracePlan.ts",
     "build:relief": "node scripts/buildRelief.ts",
     "build:silhouettes": "node scripts/traceSilhouettes.ts",
