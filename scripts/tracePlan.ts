@@ -148,6 +148,61 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  'south-dakota': {
+    file: 'south-dakota-fm-30-50-1943.jpg',
+    blur: 1,
+    paper: 120,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 120, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  iowa: {
+    file: 'iowa-fm-30-50-1943.jpg',
+    blur: 1,
+    paper: 180,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 180, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  'north-carolina': {
+    file: 'north-carolina-fm-30-50-1943.jpg',
+    blur: 1,
+    paper: 120,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 120, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  essex: {
+    file: 'essex-fm-30-50-1943.jpg',
+    blur: 1,
+    paper: 120,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 120, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  independence: {
+    file: 'independence-fm-30-50-1943.jpg',
+    blur: 1,
+    paper: 180,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 180, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   // A line drawing, scanned in black and white. Her side view shows her below the waterline too and has no rule
   // under her, so heights are read from it by hand (`art/plans/README.md`).
   lexington: {
