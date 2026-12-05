@@ -37,7 +37,7 @@ export const colorado: ShipRecord = {
     { kind: 'block', id: 'afterHouse', half: [[37.4, 0], [37.4, 2.4], [39.2, 2.4], [40.5, 1.8], [45.2, 3.3], [47.2, 3.3], [47.2, 0]], z0: 36, z: 46, colour: 'upper', receives: true },
     { kind: 'block', circle: [39.9, 0, 1.3], z0: 46, z: 56, colour: 'upperLight' },
     { kind: 'mast', x: 44.6, y: 0, legs: [], z: 137, platform: 1.3, platformZ: 115 },
-    { kind: 'funnel', circle: [50.2, 0, 1.1], z: 74, grating: true },
+    { kind: 'funnel', circle: [51.2, 0, 1.1], z: 74, grating: true },
     { kind: 'funnel', circle: [59, 0, 1.1], z: 74, grating: true },
     { kind: 'jib', from: [50.6, -5.1], to: [57.2, -5.1], z: 50 },
     { kind: 'jib', from: [50.6, 5.1], to: [57.2, 5.1], z: 50 },
