@@ -3,7 +3,8 @@ import { timeOfDate } from '../data/check.ts'
 import type { SimState } from '../state.ts'
 import { createWar } from '../war/scenario.ts'
 import { loadWorld } from '../world/testWorld.ts'
-import { dayOfReplacements, replacementRate } from './replacements.ts'
+import { VETERAN_IN_ACTIONS, WORKING_UP_DAYS, dayOfReplacements, replacementRate, successor } from './replacements.ts'
+import { available, sawAction } from './squadrons.ts'
 
 const world = loadWorld()
 
@@ -57,6 +58,8 @@ describe('replacements', () => {
 
   it('keep what is not wanted, up to a month of it', () => {
     const state = war()
+    // With no squadron flying a type that has been taken over from, nothing draws on it.
+    for (const squadron of state.squadrons) squadron.aircraft = squadron.side === 'allies' ? 'pby-5' : squadron.aircraft
     for (let day = 0; day < 90; day++) dayOfReplacements(state, world)
     expect(state.airPool.allies).toBe(replacementRate('allies', state.time).perDay * 30)
   })
@@ -78,5 +81,73 @@ describe('replacements', () => {
     squadron.strength = 1
     for (let day = 0; day < 60; day++) dayOfReplacements(state, world)
     expect(squadron.experience).toBe(replacementRate('japan', state.time).crews)
+  })
+
+  it('make green crews trained with time together, and trained crews veterans only by meeting the enemy', () => {
+    const state = war()
+    const squadron = ashore(state, 'allies')
+    squadron.experience = 'green'
+    for (let day = 0; day < 30; day++) dayOfReplacements(state, world)
+    expect(squadron.experience).toBe('green')
+    for (let day = 0; day < 400; day++) dayOfReplacements(state, world)
+    expect(squadron.experience).toBe('trained')
+    for (let day = 0; day < VETERAN_IN_ACTIONS; day++) {
+      state.time += 86400
+      sawAction(state, squadron)
+      // A second fight the same day counts no more.
+      sawAction(state, squadron)
+      expect(squadron.experience).toBe('trained')
+      dayOfReplacements(state, world)
+    }
+    expect(squadron.experience).toBe('veteran')
+  })
+})
+
+describe('newer aircraft', () => {
+  const data = world.data
+  const at = (date: string): number => timeOfDate(date)
+
+  it('follow every type on in its own work, from its own side, later than it', () => {
+    for (const [id, aircraft] of Object.entries(data.aircraft)) {
+      for (const date of ['1941-12-08', '1943-01-01', '1944-06-01', '1945-08-01']) {
+        for (const deck of [false, true]) {
+          const newer = successor(data, id, at(date), deck)
+          if (newer === undefined) continue
+          const next = data.aircraft[newer]!
+          expect(next.role, `${id} to ${newer}`).toBe(aircraft.role)
+          expect(next.from > aircraft.from && at(next.from) <= at(date), `${id} to ${newer}`).toBe(true)
+          if (deck) expect(next.carrier, `${id} to ${newer}`).toBe(true)
+        }
+      }
+    }
+  })
+
+  it('are none before their day, the newest after it, and only deck aircraft for a carrier', () => {
+    expect(successor(data, 'f4f-4', at('1942-06-08'), true)).toBeUndefined()
+    expect(successor(data, 'f4f-4', at('1943-03-01'), true)).toBeUndefined()
+    expect(successor(data, 'f4f-4', at('1943-03-01'), false)).toBe('f4u-1')
+    expect(successor(data, 'f4f-3', at('1943-09-01'), true)).toBe('f6f-3')
+    expect(successor(data, 'a5m4', at('1942-01-01'), true)).toBe('a6m2')
+  })
+
+  it('reach a squadron from what its side has to spare, and keep it out of the line while it learns them', () => {
+    const state = war()
+    const squadron = state.squadrons.find(each => each.aircraft === 'a5m4' && 'baseId' in each.home)!
+    const base = state.bases.find(each => 'baseId' in squadron.home && each.id === squadron.home.baseId)!
+    base.suppliesTons = Math.max(base.suppliesTons, 1000)
+    // Nothing is spare on the first day: what there is is kept for losses.
+    dayOfReplacements(state, world)
+    expect(squadron.aircraft).toBe('a5m4')
+    let days = 0
+    while (squadron.aircraft === 'a5m4' && days < 200) {
+      state.time += 86400
+      dayOfReplacements(state, world)
+      days++
+    }
+    expect(squadron.aircraft).toBe('a6m2')
+    expect(available(state, squadron)).toBe(0)
+    expect(state.messages.some(message => message.kind === 'squadronReequipped' && message.side === 'japan')).toBe(true)
+    state.time += WORKING_UP_DAYS * 86400
+    expect(available(state, squadron)).toBe(squadron.strength)
   })
 })

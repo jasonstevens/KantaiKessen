@@ -99,8 +99,22 @@ export function aloft(state: SimState, squadron: Squadron): number {
   return count
 }
 
+/** Whether a squadron is still learning a type it has just been given. */
+export function isReequipping(state: SimState, squadron: Squadron): boolean {
+  return (squadron.reequipping ?? -Infinity) > state.time
+}
+
+/** A squadron has met the enemy: counted once a day, towards its crews' experience (`replacements.ts`). */
+export function sawAction(state: SimState, squadron: Squadron): void {
+  const day = Math.floor(state.time / 86400)
+  if (squadron.lastAction === day) return
+  squadron.lastAction = day
+  squadron.actions = (squadron.actions ?? 0) + 1
+}
+
 /** The aircraft of a squadron free to be given a mission now. */
 export function available(state: SimState, squadron: Squadron): number {
+  if (isReequipping(state, squadron)) return 0
   let servicing = 0
   for (const batch of squadron.servicing) servicing += batch.count
   return Math.max(0, squadron.strength - committed(state, squadron) - servicing)

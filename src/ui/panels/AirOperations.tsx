@@ -7,7 +7,7 @@ import type { AirOrderView, BaseView, ContactView, FlightView, SquadronView } fr
 import { type Position, bearingDegrees, distanceNmi } from '../../sim/world/geometry.ts'
 import { formatBearing, formatNmi } from '../format.ts'
 import { describeContact } from '../intel/describe.ts'
-import { MISSION_LABELS, PHASE_LABELS, ROLE_LABELS, shortAircraft } from './airLabels.ts'
+import { EXPERIENCE_LABELS, MISSION_LABELS, PHASE_LABELS, ROLE_LABELS, shortAircraft } from './airLabels.ts'
 
 interface AirOperationsProps {
   /** The squadrons of the task force's ships, or of the base. */
@@ -93,14 +93,15 @@ export function AirOperations({ squadrons, flights, orders, contacts, bases, sid
             {cannot && <p className="hint">{cannot}</p>}
             <table className="air-squadrons">
               <thead>
-                <tr><th scope="col">Squadron</th><th scope="col">Aircraft</th><th scope="col" className="number">Ready</th><th scope="col" className="number">Aloft</th><th scope="col" className="number">Strength</th></tr>
+                <tr><th scope="col">Squadron</th><th scope="col">Aircraft</th><th scope="col">Crews</th><th scope="col" className="number">Ready</th><th scope="col" className="number">Aloft</th><th scope="col" className="number">Strength</th></tr>
               </thead>
               <tbody>
                 {here.map(squadron => (
                   <tr key={squadron.id}>
                     <td>{squadron.name}</td>
                     <td title={`${squadron.aircraftName} (${ROLE_LABELS[squadron.role]}), radius ${formatNmi(squadron.radiusNmi)}`}>{shortAircraft(squadron.aircraftName)}</td>
-                    <td className="number">{squadron.ready}</td>
+                    <td>{EXPERIENCE_LABELS[squadron.experience]}</td>
+                    <td className="number">{squadron.reequipping ? 'Working up' : squadron.ready}</td>
                     <td className="number">{squadron.aloft}</td>
                     <td className="number">{squadron.strength < squadron.establishment ? `${squadron.strength} of ${squadron.establishment}` : squadron.strength}</td>
                   </tr>

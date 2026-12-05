@@ -4,6 +4,9 @@
   "role": "fighter",
   "carrier": false,
   "from": "1941-08-01",
+  "replaces": [
+    "p-40b"
+  ],
   "crew": 1,
   "cruiseKnots": 200,
   "maxKnots": 313,

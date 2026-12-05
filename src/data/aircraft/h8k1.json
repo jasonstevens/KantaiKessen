@@ -4,6 +4,9 @@
   "role": "flyingBoat",
   "carrier": false,
   "from": "1942-02-01",
+  "replaces": [
+    "h6k4"
+  ],
   "crew": 10,
   "cruiseKnots": 160,
   "maxKnots": 233,

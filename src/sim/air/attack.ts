@@ -9,7 +9,7 @@ import type { ShipState, SimState, World } from '../state.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
 import { distanceNmi } from '../world/geometry.ts'
 import { weatherAt } from '../world/weather.ts'
-import { EXPERIENCE_FACTOR, chance, flightCount, homeFields, homeKey, isAirborne, lose, partsOf, roll } from './squadrons.ts'
+import { EXPERIENCE_FACTOR, chance, flightCount, homeFields, homeKey, isAirborne, lose, partsOf, roll, sawAction } from './squadrons.ts'
 import type { Flight } from './types.ts'
 
 /** A fighter patrol meets a raid on what it covers within this far of it. */
@@ -74,6 +74,7 @@ export function intercept(state: SimState, world: World, raid: Flight, patrols: 
     const engaged = chance(state, fighters.count * share)
     if (engaged <= 0 || fighters.rating <= 0) continue
     result.engaged += engaged
+    for (const flight of [raid, patrol]) for (const part of partsOf(state, world, flight)) sawAction(state, part.squadron)
     const escortsLeft = group(state, world, raid, true)
     const edge = escortsLeft.count > 0 ? clamp(fighters.rating / Math.max(0.5, escortsLeft.rating), 0.4, 2.5) : 2.5
     const pairs = Math.min(engaged, escortsLeft.count)
@@ -203,6 +204,7 @@ function attackShips(state: SimState, world: World, raid: Flight, targets: Targe
   for (const part of partsOf(state, world, raid)) {
     const { aircraft, squadron } = part
     if (aircraft.role === 'fighter' || (!aircraft.bombs && !aircraft.torpedo)) continue
+    sawAction(state, squadron)
     const torpedo = !stationary && aircraft.torpedo !== undefined && aircraft.role !== 'flyingBoat' ? world.data.torpedoes[aircraft.torpedo] : undefined
     const dive = aircraft.role === 'diveBomber'
     const level = !torpedo && !dive
@@ -342,6 +344,7 @@ export function attackBase(state: SimState, world: World, raid: Flight, baseId: 
     const bombers = partsOf(state, world, raid).filter(part => part.aircraft.role !== 'fighter' && part.aircraft.bombs)
     let effective = 0
     for (const part of bombers) {
+      sawAction(state, part.squadron)
       lose(state, raid, [part.index], chance(state, part.count * (1 - Math.exp(-BASE_FLAK / 400)) * fragility(part.aircraft)))
       effective += (raid.parts[part.index]?.count ?? 0) * 0.5 * EXPERIENCE_FACTOR[part.squadron.experience] * (met.harried ? 0.8 : 1) * Math.min(1.5, ((part.aircraft.bombs?.kg ?? 0) * (part.aircraft.bombs?.count ?? 0)) / 500)
     }

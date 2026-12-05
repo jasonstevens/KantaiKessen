@@ -4,6 +4,9 @@
   "role": "torpedoBomber",
   "carrier": true,
   "from": "1939-12-01",
+  "replaces": [
+    "b4y1"
+  ],
   "crew": 3,
   "cruiseKnots": 140,
   "maxKnots": 204,

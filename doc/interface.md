@@ -371,4 +371,5 @@ palette of its own. No sound in this plan.
 - The forces tree lists the staff's forces on missions under "Staff operations", beside "Staff convoys" and
   "Staff submarine patrols".
 - A new kind of message, "Order from the staff" (group "Movement"), says what the staff has sent and where.
-- "Air operations" shows a squadron under strength as "9 of 18".
+- "Air operations" shows a squadron under strength as "9 of 18", its crews as "Green", "Trained" or "Veteran" under
+  "Crews", and "Working up" under "Ready" while it learns a type it has just been given.

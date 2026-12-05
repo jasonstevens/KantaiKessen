@@ -1,0 +1,29 @@
+{
+  "name": "Nakajima Ki-43-II Army Type 1 fighter Model 2",
+  "navy": "japan",
+  "role": "fighter",
+  "carrier": false,
+  "from": "1943-01-01",
+  "replaces": [
+    "ki-43-i"
+  ],
+  "crew": 1,
+  "cruiseKnots": 190,
+  "maxKnots": 286,
+  "rangeNmi": 950,
+  "radiusNmi": 350,
+  "fixedGuns": [
+    {
+      "calibreMm": 12.7,
+      "count": 2
+    }
+  ],
+  "flexibleGuns": 0,
+  "armour": true,
+  "selfSealingTanks": true,
+  "airCombat": 7,
+  "sources": [
+    "Figures as remembered from R. J. Francillon, Japanese Aircraft of the Pacific War (1970); not held against the book in this session."
+  ],
+  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't. \"from\" is when it reached units in this theatre, to the month, also from memory."
+}

@@ -1,0 +1,33 @@
+{
+  "name": "Vought F4U-1D Corsair",
+  "navy": "unitedStates",
+  "role": "fighter",
+  "carrier": true,
+  "from": "1945-01-01",
+  "replaces": [
+    "f4u-1"
+  ],
+  "crew": 1,
+  "cruiseKnots": 182,
+  "maxKnots": 369,
+  "rangeNmi": 880,
+  "radiusNmi": 340,
+  "bombs": {
+    "kg": 454,
+    "count": 2
+  },
+  "fixedGuns": [
+    {
+      "calibreMm": 12.7,
+      "count": 6
+    }
+  ],
+  "flexibleGuns": 0,
+  "armour": true,
+  "selfSealingTanks": true,
+  "airCombat": 9,
+  "sources": [
+    "Figures as remembered from G. Swanborough and P. M. Bowers, United States Navy Aircraft since 1911 and United States Military Aircraft since 1909; not held against the book in this session."
+  ],
+  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't. \"from\" is when it reached units in this theatre, to the month, also from memory."
+}

@@ -1,0 +1,33 @@
+{
+  "name": "Lockheed P-38G Lightning",
+  "navy": "unitedStates",
+  "role": "fighter",
+  "carrier": false,
+  "from": "1942-11-01",
+  "replaces": [
+    "p-39d"
+  ],
+  "crew": 1,
+  "cruiseKnots": 215,
+  "maxKnots": 348,
+  "rangeNmi": 1500,
+  "radiusNmi": 500,
+  "fixedGuns": [
+    {
+      "calibreMm": 20,
+      "count": 1
+    },
+    {
+      "calibreMm": 12.7,
+      "count": 4
+    }
+  ],
+  "flexibleGuns": 0,
+  "armour": true,
+  "selfSealingTanks": true,
+  "airCombat": 8,
+  "sources": [
+    "Figures as remembered from G. Swanborough and P. M. Bowers, United States Navy Aircraft since 1911 and United States Military Aircraft since 1909; not held against the book in this session."
+  ],
+  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't. \"from\" is when it reached units in this theatre, to the month, also from memory."
+}

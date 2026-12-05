@@ -1,0 +1,28 @@
+{
+  "name": "Kawasaki Ki-48-II Army Type 99 twin-engined light bomber Model 2",
+  "navy": "japan",
+  "role": "levelBomber",
+  "carrier": false,
+  "from": "1942-07-01",
+  "replaces": [
+    "ki-48-i"
+  ],
+  "crew": 4,
+  "cruiseKnots": 189,
+  "maxKnots": 273,
+  "rangeNmi": 1100,
+  "radiusNmi": 430,
+  "bombs": {
+    "kg": 50,
+    "count": 8
+  },
+  "fixedGuns": [],
+  "flexibleGuns": 3,
+  "armour": true,
+  "selfSealingTanks": true,
+  "airCombat": 0,
+  "sources": [
+    "Figures as remembered from R. J. Francillon, Japanese Aircraft of the Pacific War (1970); not held against the book in this session."
+  ],
+  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't. \"from\" is when it reached units in this theatre, to the month, also from memory."
+}

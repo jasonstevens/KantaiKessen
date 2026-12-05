@@ -1,6 +1,13 @@
 import type { AirMission, FlightPhase } from '../../sim/air/types.ts'
-import type { AircraftRole } from '../../sim/data/schema.ts'
+import type { AircraftRole, Experience } from '../../sim/data/schema.ts'
 import type { DeckState } from '../../sim/view.ts'
+
+/** How good a squadron's crews are. One per line, in name order. */
+export const EXPERIENCE_LABELS: Record<Experience, string> = {
+  green: 'Green',
+  trained: 'Trained',
+  veteran: 'Veteran',
+}
 
 /** One per line, in name order. */
 export const ROLE_LABELS: Record<AircraftRole, string> = {

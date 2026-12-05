@@ -1,0 +1,29 @@
+{
+  "name": "Mitsubishi Ki-67-I Army Type 4 heavy bomber",
+  "navy": "japan",
+  "role": "levelBomber",
+  "carrier": false,
+  "from": "1944-10-01",
+  "replaces": [
+    "ki-21-ii"
+  ],
+  "crew": 7,
+  "cruiseKnots": 216,
+  "maxKnots": 290,
+  "rangeNmi": 1500,
+  "radiusNmi": 600,
+  "bombs": {
+    "kg": 250,
+    "count": 3
+  },
+  "torpedo": "ijn-45cm-type-91",
+  "fixedGuns": [],
+  "flexibleGuns": 5,
+  "armour": true,
+  "selfSealingTanks": true,
+  "airCombat": 0,
+  "sources": [
+    "Figures as remembered from R. J. Francillon, Japanese Aircraft of the Pacific War (1970); not held against the book in this session."
+  ],
+  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't. \"from\" is when it reached units in this theatre, to the month, also from memory."
+}

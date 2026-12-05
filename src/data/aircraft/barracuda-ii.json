@@ -1,0 +1,30 @@
+{
+  "name": "Fairey Barracuda II",
+  "navy": "britain",
+  "role": "torpedoBomber",
+  "carrier": true,
+  "from": "1944-04-01",
+  "replaces": [
+    "albacore",
+    "swordfish"
+  ],
+  "crew": 3,
+  "cruiseKnots": 150,
+  "maxKnots": 198,
+  "rangeNmi": 597,
+  "radiusNmi": 250,
+  "bombs": {
+    "kg": 227,
+    "count": 3
+  },
+  "torpedo": "rn-18in-mark-xii",
+  "fixedGuns": [],
+  "flexibleGuns": 2,
+  "armour": true,
+  "selfSealingTanks": true,
+  "airCombat": 0,
+  "sources": [
+    "Figures as remembered from O. Thetford, British Naval Aircraft since 1912 and Aircraft of the Royal Air Force since 1918; not held against the book in this session."
+  ],
+  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't. \"from\" is when it reached units in this theatre, to the month, also from memory."
+}

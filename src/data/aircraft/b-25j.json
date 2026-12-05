@@ -1,0 +1,33 @@
+{
+  "name": "North American B-25J Mitchell",
+  "navy": "unitedStates",
+  "role": "levelBomber",
+  "carrier": false,
+  "from": "1944-03-01",
+  "replaces": [
+    "b-25c"
+  ],
+  "crew": 6,
+  "cruiseKnots": 200,
+  "maxKnots": 236,
+  "rangeNmi": 1170,
+  "radiusNmi": 500,
+  "bombs": {
+    "kg": 227,
+    "count": 6
+  },
+  "fixedGuns": [
+    {
+      "calibreMm": 12.7,
+      "count": 4
+    }
+  ],
+  "flexibleGuns": 7,
+  "armour": true,
+  "selfSealingTanks": true,
+  "airCombat": 0,
+  "sources": [
+    "Figures as remembered from G. Swanborough and P. M. Bowers, United States Navy Aircraft since 1911 and United States Military Aircraft since 1909; not held against the book in this session."
+  ],
+  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't. \"from\" is when it reached units in this theatre, to the month, also from memory."
+}

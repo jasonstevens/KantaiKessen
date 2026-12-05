@@ -4,6 +4,9 @@
   "role": "levelBomber",
   "carrier": false,
   "from": "1941-11-01",
+  "replaces": [
+    "b-17d"
+  ],
   "crew": 10,
   "cruiseKnots": 180,
   "maxKnots": 276,

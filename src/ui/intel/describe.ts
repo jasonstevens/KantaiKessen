@@ -66,6 +66,7 @@ export function describeMessage(message: MessageView): string {
     case 'shipSunk': return `${shipName(message)} has sunk${message.detail ? `: ${message.detail}` : ''}.`
     case 'shipWithdrawn': return `${shipName(message)} has left the theatre${message.baseName ? ` from ${message.baseName}` : ''}.`
     case 'signalsIntelligence': return message.detail ?? 'Signals intelligence has come in.'
+    case 'squadronReequipped': return `${home}: ${message.detail}`
     case 'staffOrder': return message.detail ?? 'The staff has given an order.'
     case 'storesLow': return `${message.baseName ?? 'A base'} is out of supplies: its garrison is going hungry.`
     case 'strikeAttacked': return `${home}'s strike has attacked${message.contactId === undefined ? '' : ` contact ${message.contactId}`}. ${message.detail}`
@@ -115,6 +116,7 @@ export const GROUP_OF: Record<MessageView['kind'], MessageGroup> = {
   shipSunk: 'damage',
   shipWithdrawn: 'ships',
   signalsIntelligence: 'contacts',
+  squadronReequipped: 'air',
   staffOrder: 'movement',
   storesLow: 'bases',
   strikeAttacked: 'air',
@@ -157,6 +159,7 @@ export const KIND_LABELS: Record<MessageView['kind'], string> = {
   shipSunk: 'Ship sunk',
   shipWithdrawn: 'Ship withdrawn',
   signalsIntelligence: 'Signals intelligence',
+  squadronReequipped: 'Squadron re-equipped',
   staffOrder: 'Order from the staff',
   storesLow: 'Stores low',
   strikeAttacked: 'Strike attacks its target',
@@ -202,6 +205,7 @@ export const WEIGHT_OF: Record<MessageView['kind'], MessageWeight> = {
   shipSunk: 'urgent',
   shipWithdrawn: 'routine',
   signalsIntelligence: 'notable',
+  squadronReequipped: 'routine',
   staffOrder: 'routine',
   storesLow: 'notable',
   strikeAttacked: 'notable',

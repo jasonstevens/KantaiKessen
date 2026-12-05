@@ -21,6 +21,13 @@ export interface Squadron {
   /** The share of its crews that came as replacements since it was last judged, 0 to 1. */
   newCrews?: number
   experience: Experience
+  /** Days its crews have flown together since they were last judged: green crews become trained with enough of them. */
+  seasoning?: number
+  /** Days it has met the enemy since its crews were last judged, and the last such day. */
+  actions?: number
+  lastAction?: number
+  /** Taking over a newer type: none of it flies until this time. */
+  reequipping?: SimTime
   /** Aircraft back from a flight and being struck below, refuelled and checked: how many, and until when. */
   servicing: { count: number; until: SimTime }[]
 }

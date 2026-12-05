@@ -4,6 +4,9 @@
   "role": "torpedoBomber",
   "carrier": true,
   "from": "1942-05-01",
+  "replaces": [
+    "tbd-1"
+  ],
   "crew": 3,
   "cruiseKnots": 126,
   "maxKnots": 235,

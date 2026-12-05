@@ -4,6 +4,9 @@
   "role": "fighter",
   "carrier": true,
   "from": "1940-07-01",
+  "replaces": [
+    "a5m4"
+  ],
   "crew": 1,
   "cruiseKnots": 180,
   "maxKnots": 288,

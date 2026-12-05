@@ -1,0 +1,28 @@
+{
+  "name": "Consolidated B-24D Liberator",
+  "navy": "unitedStates",
+  "role": "levelBomber",
+  "carrier": false,
+  "from": "1942-11-01",
+  "replaces": [
+    "b-17e"
+  ],
+  "crew": 10,
+  "cruiseKnots": 174,
+  "maxKnots": 263,
+  "rangeNmi": 2000,
+  "radiusNmi": 900,
+  "bombs": {
+    "kg": 227,
+    "count": 10
+  },
+  "fixedGuns": [],
+  "flexibleGuns": 10,
+  "armour": true,
+  "selfSealingTanks": true,
+  "airCombat": 0,
+  "sources": [
+    "Figures as remembered from G. Swanborough and P. M. Bowers, United States Navy Aircraft since 1911 and United States Military Aircraft since 1909; not held against the book in this session."
+  ],
+  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't. \"from\" is when it reached units in this theatre, to the month, also from memory."
+}

@@ -4,6 +4,9 @@
   "role": "levelBomber",
   "carrier": false,
   "from": "1941-04-01",
+  "replaces": [
+    "g3m2"
+  ],
   "crew": 7,
   "cruiseKnots": 170,
   "maxKnots": 231,

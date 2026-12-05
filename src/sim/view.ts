@@ -4,7 +4,7 @@ import { ALONGSIDE_NMI } from './command.ts'
 import { type Condition, condition, modelOf } from './combat/damage.ts'
 import type { CompartmentKind, SystemKind } from './combat/shipModel.ts'
 import type { SimTime } from './core/clock.ts'
-import { aloft, available, cannotOperate, flightCount, homeInfo, homeKey, isAirborne, staffRuns } from './air/squadrons.ts'
+import { aloft, available, cannotOperate, flightCount, homeInfo, homeKey, isAirborne, isReequipping, staffRuns } from './air/squadrons.ts'
 import type { AirMission, FlightPhase, Home } from './air/types.ts'
 import { stations } from './combat/formation.ts'
 import type { AircraftRole, Base, CraftKind, Experience, GameData, Navy, ShipClass, ShipType } from './data/schema.ts'
@@ -147,6 +147,8 @@ export interface SquadronView {
   strikes: boolean
   /** Why its home can't fly it just now. */
   cannot?: string
+  /** Its crews are learning a type they have just been given, and none of it flies yet. */
+  reequipping?: true
 }
 
 export interface FlightView {
@@ -840,6 +842,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
       if (squadron.side !== side || !aircraft) return []
       const info = homeInfo(state, world, squadron.home)
       const cannot = info ? cannotOperate(state, world, info, aircraft) : 'Its ship is not in the theatre.'
+      const reequipping = isReequipping(state, squadron)
       const taskForceId = 'shipId' in squadron.home ? own.find(ship => 'shipId' in squadron.home && ship.id === squadron.home.shipId)?.taskForceId : undefined
       return [{
         id: squadron.id,
@@ -858,6 +861,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         radiusNmi: aircraft.radiusNmi,
         strikes: aircraft.bombs !== undefined || aircraft.torpedo !== undefined,
         ...(cannot && { cannot }),
+        ...(reequipping && { reequipping }),
       }]
     }),
     flights: state.flights.flatMap((flight): FlightView[] => {

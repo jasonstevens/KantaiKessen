@@ -53,6 +53,7 @@ test('a search and a strike are flown from a carrier force, and her flight deck 
   const panel = page.getByRole('complementary', { name: 'Task force' })
   await panel.getByRole('group', { name: 'Functions' }).getByRole('button', { name: 'Air operations' }).click()
   const air = panel.getByRole('region', { name: 'Air operations' }).last()
+  if (shots) await air.locator('table').first().screenshot({ path: `${shots}/air-squadrons.png` })
   await expect(air.getByRole('heading', { name: 'Enterprise' })).toBeVisible()
   await expect(air).toContainText('VB-6')
   await expect(air).toContainText('Nothing is flying or being readied.')
@@ -72,7 +73,7 @@ test('a search and a strike are flown from a carrier force, and her flight deck 
   await strike.getByRole('button', { name: 'Fill with all ready' }).click()
   await strike.getByRole('button', { name: 'Order strike' }).click()
   await expect(air.locator('.air-flights')).toContainText(/strike on contact \d+, \d+ aircraft/)
-  if (shots) await panel.screenshot({ path: `${shots}/air-operations.png` })
+  if (shots) await air.screenshot({ path: `${shots}/air-operations.png` })
 
   // The clock runs: the deck crews arm and spot them.
   await page.getByRole('group', { name: 'Time compression' }).getByRole('button', { name: '1 min a second', exact: true }).click()

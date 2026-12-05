@@ -108,6 +108,8 @@ export const aircraftSchema = z.strictObject({
   carrier: z.boolean(),
   /** The day it entered service. */
   from: date,
+  /** The types it took over from: a squadron flying one of those re-equips with this once it is in service. In name order. */
+  replaces: z.array(id).min(1).optional(),
   crew: z.number().int().positive(),
   cruiseKnots: z.number().positive(),
   maxKnots: z.number().positive(),

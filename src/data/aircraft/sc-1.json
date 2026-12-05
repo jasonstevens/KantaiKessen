@@ -1,0 +1,34 @@
+{
+  "name": "Curtiss SC-1 Seahawk",
+  "navy": "unitedStates",
+  "role": "floatplane",
+  "carrier": false,
+  "from": "1944-10-01",
+  "replaces": [
+    "os2u-3",
+    "soc-3"
+  ],
+  "crew": 1,
+  "cruiseKnots": 109,
+  "maxKnots": 272,
+  "rangeNmi": 540,
+  "radiusNmi": 220,
+  "bombs": {
+    "kg": 113,
+    "count": 2
+  },
+  "fixedGuns": [
+    {
+      "calibreMm": 12.7,
+      "count": 2
+    }
+  ],
+  "flexibleGuns": 0,
+  "armour": true,
+  "selfSealingTanks": true,
+  "airCombat": 3,
+  "sources": [
+    "Figures as remembered from G. Swanborough and P. M. Bowers, United States Navy Aircraft since 1911 and United States Military Aircraft since 1909; not held against the book in this session."
+  ],
+  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't. \"from\" is when it reached units in this theatre, to the month, also from memory."
+}

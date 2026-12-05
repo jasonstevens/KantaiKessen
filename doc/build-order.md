@@ -44,11 +44,6 @@ Each step ends in something that runs. Steps 3b and 5 to 8 can go to parallel se
 
 ## Roadmapped for later
 
-- **Aircraft that come into service as the war goes on** (the user's call, 5 December 2026: "we need new aircraft
-  to become available over time"). Today only the types of 1941 and 1942 are in the data, and a squadron keeps
-  the type it opens with, so a war run to 1945 is flown in the aircraft of 1942 (`doc/data/sources.md`,
-  "Aircraft and air groups"). It wants the later types' records, and a rule by which a squadron takes a newer
-  type once it is in service.
 - **Step 12: ships drawn from their real overheads** (the user's call, 5 December 2026: "we need a roadmap of how to
   get accurate / better ship graphics based on their real overheads"). Today a ship is drawn from her class's
   figures: hull to length and beam, turrets at their recorded stations, a flight deck to its recorded size,
@@ -255,7 +250,8 @@ None recorded.
   Seven benches, with where each departs from its night (`doc/verification.md`). Each of those docs
   lists what of its part is not built; the largest are smoke, star shell and searchlights, secondary batteries,
   divisions, the admiral's stand-by, tow and scuttle, the repair bill, and the benches that need destroyers.
-- **Step 7, air:** done but for pilots and replacements. Squadrons from both start dates' air groups, searches,
+- **Step 7, air:** done, with crews that gain experience and squadrons that take newer types as they come into
+  service (6 December 2026; `doc/simulation/air.md`, "Newer aircraft"). Squadrons from both start dates' air groups, searches,
   patrols, strikes and raids, the flight deck cycle, interception, anti-aircraft fire, bombs and air torpedoes
   through the damage model, airfields, an air staff, the "Air operations" and "Flight deck" panels and aircraft on
   the chart (`doc/simulation/air.md`, which lists what is not built; `doc/interface.md`). Four air benches

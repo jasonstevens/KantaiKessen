@@ -1,8 +1,9 @@
 import { timeOfDate } from '../data/check.ts'
-import type { Experience } from '../data/schema.ts'
+import type { Experience, GameData } from '../data/schema.ts'
+import { tell } from '../detect/messages.ts'
 import type { SimState, World } from '../state.ts'
 import type { Side } from '../unit/taskForce.ts'
-import { homeInfo } from './squadrons.ts'
+import { committed, fromWater, homeFields, homeInfo, isReequipping } from './squadrons.ts'
 import type { Squadron } from './types.ts'
 
 /**
@@ -10,6 +11,9 @@ import type { Squadron } from './types.ts'
  * the war goes on; they fill the squadrons that have fallen below what they opened with, at bases and aboard
  * carriers in port. New crews are as good as their navy was training them by then, and a squadron that is mostly
  * new crews is no better than they are.
+ *
+ * Crews get better with time together and with action, and a squadron takes a newer type once it is in service and
+ * its side has the aircraft to spare.
  */
 
 /** Aircraft with crews reaching the theatre a day, from each date. In date order. */
@@ -44,6 +48,23 @@ const NEW_CREWS: Record<Side, [string, Experience][]> = {
 const MOSTLY_NEW = 0.5
 /** No more than this share of what a squadron opened with joins it in a day. */
 const JOIN_A_DAY = 0.1
+/** Days of output held back for losses: squadrons take a newer type only from what the side has above it. */
+const KEPT_FOR_LOSSES_DAYS = 10
+/** How long a squadron is out of the line learning a type it has just been given. */
+export const WORKING_UP_DAYS = 14
+/** Days together that make green crews trained, from each date: Japan had little fuel to train with from 1944. In date order. */
+const TRAINED_IN_DAYS: Record<Side, [string, number][]> = {
+  allies: [['1941-12-01', 60]],
+  japan: [
+    ['1941-12-01', 90],
+    ['1944-01-01', 180],
+  ],
+}
+/** A day on which a squadron met the enemy teaches its crews as much as this many without. */
+const ACTION_WORTH_DAYS = 5
+/** Days in action that make trained crews veterans. */
+export const VETERAN_IN_ACTIONS = 8
+const DAY = 86400
 const RANK: Record<Experience, number> = { green: 0, trained: 1, veteran: 2 }
 
 function latest<T>(table: [string, T][], time: number): T {
@@ -81,11 +102,84 @@ export function dayOfReplacements(state: SimState, world: World): void {
       if (join <= 0) break
       state.airPool[side] -= join
       squadron.newCrews = ((squadron.newCrews ?? 0) * squadron.strength + join) / (squadron.strength + join)
+      // What the old hands had learnt is spread over more crews.
+      const old = squadron.strength / (squadron.strength + join)
+      squadron.seasoning = (squadron.seasoning ?? 0) * old
+      squadron.actions = (squadron.actions ?? 0) * old
       squadron.strength += join
       if (squadron.newCrews > MOSTLY_NEW && RANK[crews] < RANK[squadron.experience]) {
         squadron.experience = crews
         squadron.newCrews = 0
+        squadron.seasoning = 0
+        squadron.actions = 0
       }
     }
+    reequip(state, world, side, perDay)
+  }
+  for (const squadron of state.squadrons) season(state, squadron)
+}
+
+/** A day more together: green crews become trained with time, sooner if they have fought, and trained crews veterans only by fighting. */
+function season(state: SimState, squadron: Squadron): void {
+  if (squadron.strength <= 0 || squadron.experience === 'veteran') return
+  squadron.seasoning = (squadron.seasoning ?? 0) + 1
+  const actions = squadron.actions ?? 0
+  const judged = squadron.experience === 'green'
+    ? squadron.seasoning + actions * ACTION_WORTH_DAYS >= latest(TRAINED_IN_DAYS[squadron.side], state.time)
+    : actions >= VETERAN_IN_ACTIONS
+  if (!judged) return
+  squadron.experience = squadron.experience === 'green' ? 'trained' : 'veteran'
+  squadron.seasoning = 0
+  squadron.actions = 0
+  squadron.newCrews = 0
+}
+
+/**
+ * The newest type in service that took over from a squadron's own, straight or through types between, and that can
+ * work from where it lives: a carrier's squadron takes only what flies from a deck.
+ */
+export function successor(data: GameData, type: string, time: number, deck: boolean): string | undefined {
+  const own = data.aircraft[type]
+  if (!own) return undefined
+  const line = new Set([type])
+  for (let grew = true; grew;) {
+    grew = false
+    for (const [id, aircraft] of Object.entries(data.aircraft)) {
+      if (line.has(id) || !aircraft.replaces?.some(old => line.has(old))) continue
+      line.add(id)
+      grew = true
+    }
+  }
+  let best: string | undefined
+  for (const id of [...line].sort()) {
+    const aircraft = data.aircraft[id]
+    if (id === type || !aircraft || timeOfDate(aircraft.from) > time || aircraft.from <= own.from || (deck && !aircraft.carrier) || fromWater(aircraft) !== fromWater(own)) continue
+    if (!best || aircraft.from > (data.aircraft[best]?.from ?? '')) best = id
+  }
+  return best
+}
+
+/**
+ * Squadrons flying a type that has been taken over from are given the newer one, those with the oldest aircraft
+ * first: where replacements can reach them, with none of their aircraft out, and from what their side has made
+ * beyond what it keeps for losses. They are then out of the line while they learn it.
+ */
+function reequip(state: SimState, world: World, side: Side, perDay: number): void {
+  const spare = perDay * (30 - KEPT_FOR_LOSSES_DAYS)
+  const due = state.squadrons.flatMap(squadron => {
+    if (squadron.side !== side || squadron.strength <= 0 || isReequipping(state, squadron) || squadron.servicing.length > 0 || committed(state, squadron) > 0 || !reachable(state, world, squadron)) return []
+    const info = homeInfo(state, world, squadron.home)
+    const newer = successor(world.data, squadron.aircraft, state.time, info?.kind === 'carrier')
+    return newer ? [{ squadron, newer, from: world.data.aircraft[squadron.aircraft]?.from ?? '' }] : []
+  }).sort((a, b) => a.from.localeCompare(b.from) || a.squadron.id - b.squadron.id)
+  for (const { squadron, newer } of due) {
+    // A squadron larger than all the side can ever have spare is not kept waiting for ever.
+    const cost = Math.min(squadron.strength, spare)
+    if (state.airPool[side] - cost < perDay * KEPT_FOR_LOSSES_DAYS) break
+    state.airPool[side] -= cost
+    squadron.aircraft = newer
+    squadron.reequipping = state.time + WORKING_UP_DAYS * DAY
+    const info = homeInfo(state, world, squadron.home)
+    tell(state, { side, kind: 'squadronReequipped', ...homeFields(squadron.home), detail: `${squadron.name} has been given the ${world.data.aircraft[newer]?.name ?? newer}.`, ...(info && { position: { ...info.position } }) })
   }
 }

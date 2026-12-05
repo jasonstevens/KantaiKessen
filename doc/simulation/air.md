@@ -85,7 +85,6 @@ Code in `src/sim/air/`; orders in `src/sim/command.ts` (`OrderSearch`, `OrderStr
 
 Not built, or simpler than the plan:
 
-- **Pilots and replacements.** A squadron's experience never changes and lost aircraft are never replaced.
 - Anti-submarine patrols, long-range reconnaissance as its own mission, and transfers between homes.
 - Air attacks are resolved in one step on the theatre tick, not aircraft by aircraft inside the engagement, so a
   ship's helm can't comb an air-dropped torpedo, and the conn has no part in an air attack.
@@ -129,6 +128,33 @@ made up from its side's output:
   thrown away comes back weaker.
 - "Air operations" shows a squadron under strength as "9 of 18".
 
-The rates are from memory of each side's aircraft and pilot output scaled to this theatre: UNSURE, and listed in
-`doc/data/sources.md`. Aircraft types are not replaced by later ones on their dates, and squadrons do not train
-up with time.
+- Crews get better (the user's call, 6 December 2026: "let's do pilots and aircraft now"; the figures are the
+  builder's). Green crews become trained after so many days together: 60 for the Allies, 90 for Japan and 180
+  from 1944, when it had little fuel to train with. A day on which the squadron met the enemy (fought in the air,
+  or attacked ships or a base) counts as five. Trained crews become veterans only by fighting: after eight such
+  days. Replacements spread what a squadron has learnt over more crews, so one kept full of new crews gets there
+  slowly, and one brought down to its new crews' standard starts again.
+- "Air operations" shows a squadron under strength as "9 of 18", and its crews as "Green", "Trained" or "Veteran".
+
+## Newer aircraft (6 December 2026)
+
+The user's call ("we need new aircraft to become available over time"). A type's record names the types it took
+over from (`replaces` in `src/data/aircraft/`), and a squadron flying one of those is given the newer type once it
+is in service (`reequip` in `src/sim/air/replacements.ts`):
+
+- It takes the newest type in service that follows its own, straight or through types between, in the same work.
+  A carrier's squadron takes only what flies from a deck, so the Wildcats ashore go to the F4U-1 in February 1943
+  and those afloat wait for the F6F-3 in August.
+- Only where replacements can reach it, and with none of its aircraft out or being serviced.
+- The aircraft come from the same output as replacements, after losses are made up, and only from what the side
+  has beyond ten days of output, which is kept for losses. So a new type spreads through a side over months,
+  the squadrons with the oldest aircraft first, and Japan's more slowly than the Allies'.
+- The squadron is then out of the line for 14 days while it learns the type: "Ready" shows "Working up". Its side
+  is told ("Squadron re-equipped", logged only as first installed).
+- A carrier that comes out during the war brings the newest carrier types in service that day, as before.
+
+Not in: types nothing in the war opens with would turn into (the B-29, the Ki-61, the J2M), since land-based units
+that arrive after the opening days are still absent from `air.json`; and escort carriers' own fighter, the FM-2.
+
+The rates, the days and every later type's figures are from memory: UNSURE, and listed in
+`doc/data/sources.md`.

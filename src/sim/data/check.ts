@@ -77,6 +77,17 @@ export function checkData(data: GameData, mask: LandMask): string[] {
     if (aircraft.maxKnots <= aircraft.cruiseKnots) problems.push(`${at}: cruises no slower than its greatest speed.`)
     if (aircraft.radiusNmi * 2 > aircraft.rangeNmi) problems.push(`${at}: its radius is more than half its range.`)
     if ((aircraft.role === 'fighter') !== (aircraft.airCombat >= 4)) problems.push(`${at}: a fighter, and only a fighter, is rated 4 or more in air combat.`)
+    for (const old of aircraft.replaces ?? []) {
+      const older = data.aircraft[old]
+      if (!older) {
+        problems.push(`${at}: it replaces "${old}", which is not in aircraft/.`)
+        continue
+      }
+      if (older.role !== aircraft.role || (older.floats ?? false) !== (aircraft.floats ?? false)) problems.push(`${at}: it replaces "${old}", which does other work.`)
+      if (sideOf(older.navy) !== sideOf(aircraft.navy)) problems.push(`${at}: it replaces "${old}", which the other side flew.`)
+      if (older.from >= aircraft.from) problems.push(`${at}: it replaces "${old}", which is no older.`)
+    }
+    if (aircraft.replaces && aircraft.replaces.join() !== aircraft.replaces.toSorted().join()) problems.push(`${at}: what it replaces is not in name order.`)
   }
 
   // One record a ship: two of a navy with one name, commissioned within two months of each other, are the same ship

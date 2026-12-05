@@ -4,6 +4,9 @@
   "role": "fighter",
   "carrier": false,
   "from": "1941-10-01",
+  "replaces": [
+    "ki-27b"
+  ],
   "crew": 1,
   "cruiseKnots": 173,
   "maxKnots": 268,

@@ -4,6 +4,10 @@
   "role": "fighter",
   "carrier": true,
   "from": "1942-01-01",
+  "replaces": [
+    "f2a-3",
+    "f4f-3"
+  ],
   "crew": 1,
   "cruiseKnots": 160,
   "maxKnots": 278,

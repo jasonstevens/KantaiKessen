@@ -214,11 +214,16 @@ Ki-43-I, Ki-48-I, Martin 139, OS2U-3 (the table disagrees with the remembered so
 P-40B, Buffalo I, SBD-3 and TBF-1. Still from memory on every type: radius, loads, guns, the fighter rating and
 durability.
 
-**Only the types of 1941 and 1942 are in.** Nothing later (F6F, F4U, SB2C, TBM, P-38, B-24, B-25; A6M5, B6N,
-D4Y, N1K, Ki-61), and no rule by which a squadron takes a newer type, so a war run to 1945 is flown in the
-aircraft of 1942.
+**The later types** (added 6 December 2026): 39 that came into service from mid-1942 to 1945, among them the
+F6F, F4U, SBD-5, SB2C, TBM, P-38, P-40N, P-47, P-51, B-24 and B-25; the A6M3 and A6M5, D3A2, D4Y, B6N, G4M2, P1Y,
+H8K2, N1K2-J, Ki-43-II, Ki-48-II, Ki-67 and Ki-84; the Seafire, Hellcat, Firefly, Barracuda, Avenger, Spitfire
+and Beaufort. Every figure is from memory and none was held against a published table: UNSURE, and each file's
+notes say so. `from` on these is the month the type reached units in this theatre, also from memory, and
+`replaces` (which types each took over from) is the builder's reading of what happened to the units that flew
+them. The Hurricane IIB does not replace the Buffalo, though it did in Malaya: both records give March 1941 as the
+day they entered service, and a type follows only an older one.
 
-- **Aircraft** (`aircraft/`, 50 types; four of the Japanese army's added 5 December 2026: Ki-21, Ki-27, Ki-43
+- **Aircraft** (`aircraft/`, 89 types; four of the Japanese army's added 5 December 2026: Ki-21, Ki-27, Ki-43
   and Ki-48, entered under Japan's navy): role, speeds, range and radius, bomb and torpedo loads, a fighter rating
   and a durability figure (both judgements, not data), and service dates.
 - **Air torpedoes** (`torpedoes/`): the Japanese Type 91, the American Mark 13 and the British Mark XII.
@@ -259,6 +264,9 @@ aircraft of 1942.
 - **Replacement aircraft and crews** (`PER_DAY` and `NEW_CREWS` in `src/sim/air/replacements.ts`): a figure a day
   for each side by date, from memory of each side's output and how much of it reached the Pacific. Not from a
   table: UNSURE, all of it.
+- **Crews' experience and re-equipping** (the same file): the days that make green crews trained, the days in
+  action that make trained crews veterans, the ten days of output kept for losses and the 14 days a squadron
+  takes to learn a new type are judgements with no table behind them: UNSURE.
 - **Troop quality** (`quality` in `src/data/groundUnits/`), each a judgement and UNSURE, each said in the file's
   `sources`: the ten Philippine Army divisions 0.4 (mobilised weeks before the war); the Dutch East Indies army's
   divisions and garrisons and the 1st Burma Division 0.5; the 9th and 11th Indian Divisions, the 12th Indian

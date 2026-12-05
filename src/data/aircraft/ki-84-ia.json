@@ -1,0 +1,33 @@
+{
+  "name": "Nakajima Ki-84-Ia Army Type 4 fighter",
+  "navy": "japan",
+  "role": "fighter",
+  "carrier": false,
+  "from": "1944-08-01",
+  "replaces": [
+    "ki-43-ii"
+  ],
+  "crew": 1,
+  "cruiseKnots": 205,
+  "maxKnots": 341,
+  "rangeNmi": 905,
+  "radiusNmi": 350,
+  "fixedGuns": [
+    {
+      "calibreMm": 20,
+      "count": 2
+    },
+    {
+      "calibreMm": 12.7,
+      "count": 2
+    }
+  ],
+  "flexibleGuns": 0,
+  "armour": true,
+  "selfSealingTanks": true,
+  "airCombat": 9,
+  "sources": [
+    "Figures as remembered from R. J. Francillon, Japanese Aircraft of the Pacific War (1970); not held against the book in this session."
+  ],
+  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't. \"from\" is when it reached units in this theatre, to the month, also from memory."
+}

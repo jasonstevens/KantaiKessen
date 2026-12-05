@@ -1,0 +1,29 @@
+{
+  "name": "Yokosuka P1Y1 Ginga Model 11 land bomber",
+  "navy": "japan",
+  "role": "levelBomber",
+  "carrier": false,
+  "from": "1944-10-01",
+  "replaces": [
+    "g4m2"
+  ],
+  "crew": 3,
+  "cruiseKnots": 200,
+  "maxKnots": 295,
+  "rangeNmi": 1900,
+  "radiusNmi": 800,
+  "bombs": {
+    "kg": 500,
+    "count": 2
+  },
+  "torpedo": "ijn-45cm-type-91",
+  "fixedGuns": [],
+  "flexibleGuns": 2,
+  "armour": false,
+  "selfSealingTanks": true,
+  "airCombat": 0,
+  "sources": [
+    "Figures as remembered from R. J. Francillon, Japanese Aircraft of the Pacific War (1970); not held against the book in this session."
+  ],
+  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't. \"from\" is when it reached units in this theatre, to the month, also from memory."
+}

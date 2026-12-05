@@ -1,0 +1,33 @@
+{
+  "name": "Grumman Avenger I",
+  "navy": "britain",
+  "role": "torpedoBomber",
+  "carrier": true,
+  "from": "1944-10-01",
+  "replaces": [
+    "barracuda-ii"
+  ],
+  "crew": 3,
+  "cruiseKnots": 126,
+  "maxKnots": 235,
+  "rangeNmi": 1055,
+  "radiusNmi": 225,
+  "bombs": {
+    "kg": 227,
+    "count": 4
+  },
+  "fixedGuns": [
+    {
+      "calibreMm": 12.7,
+      "count": 2
+    }
+  ],
+  "flexibleGuns": 2,
+  "armour": true,
+  "selfSealingTanks": true,
+  "airCombat": 0,
+  "sources": [
+    "Figures as remembered from O. Thetford, British Naval Aircraft since 1912 and Aircraft of the Royal Air Force since 1918; not held against the book in this session."
+  ],
+  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't. \"from\" is when it reached units in this theatre, to the month, also from memory."
+}
