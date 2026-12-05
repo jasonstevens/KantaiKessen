@@ -97,6 +97,12 @@
       .shiplist div { display: grid; grid-template-columns: 1fr auto 3em 10px; gap: 8px; padding: 2px 0; align-items: center; cursor: pointer; }
       .shiplist b { font-weight: 500; } .shiplist span { color: var(--dim); text-align: right; font-variant-numeric: tabular-nums; }
       .shiplist i { width: 8px; height: 8px; border-radius: 50%; background: var(--good); } .shiplist i.hurt { background: var(--warn); }
+      .tools { position: absolute; left: 10px; top: 10px; display: flex; gap: 8px; }
+      .tools > div { display: flex; }
+      .tools > div button:first-child { border-radius: 4px 0 0 4px; } .tools > div button:last-child { border-radius: 0 4px 4px 0; margin-left: -1px; }
+      .tools button { width: 38px; height: 34px; padding: 0; display: grid; place-items: center; background: rgb(15 27 38 / 0.92); color: var(--dim); }
+      .tools button.on { color: var(--accent); border-color: var(--accent); position: relative; }
+      .tools svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-linecap: round; }
       .sheet { position: absolute; left: 10px; right: 330px; bottom: 10px; height: 260px; background: rgb(15 27 38 / 0.97); border: 1px solid var(--line); border-radius: 6px; padding: 12px; display: grid; grid-template-columns: 1.3fr 1fr 190px; gap: 18px; }
       .sheet h4 { margin: 0 0 6px; font-size: 15px; grid-column: 1 / -1; display: flex; justify-content: space-between; }
       .sheet h5 { margin: 0 0 4px; font-size: 12px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 400; }
@@ -145,7 +151,7 @@
       <div class="screen" id="p2"></div>
 
       <h3>P3. A card and workspaces</h3>
-      <p>The right bar shrinks to a card: where she is, how she stands, and a button for each function, an icon alone, its name shown on hover, in two rows of three. A function opens as a wide sheet across the foot of the chart, with room for real tables and diagrams, as each had a screen of its own in the old games. One sheet at a time, and the one that is open stays open when another task force is selected. The force’s ships are listed on the card itself, with fuel and a mark for damage; “Ships” opens the full table.</p>
+      <p>The right bar shrinks to a card: where she is, how she stands, and a button for each function, an icon alone, its name shown on hover, in two rows of three. A function opens as a wide sheet across the foot of the chart, with room for real tables and diagrams, as each had a screen of its own in the old games. One sheet at a time, and the one that is open stays open when another task force is selected. The force’s ships are listed on the card itself, with fuel and a mark for damage; “Ships” opens the full table. At the chart’s top left, the globe and Mercator are a pair of icon buttons and small craft is an icon that switches the layer on and off; the “Layers” box is gone.</p>
       <div class="screen" id="p3"></div>
       <p>The icons larger. Air operations is a Dauntless traced from a plan of her. Ships is Nagato and Flight deck is Enterprise, each her silhouette from her profile in a wartime recognition manual (ONI 41-42 and FM 30-50), true to scale; the aircraft on Enterprise’s deck are added.</p>
       <div class="specimens" id="specimens"></div>
@@ -217,7 +223,8 @@
       const WIDE = ['Flight deck', 'Ships']
       const icon = name => `<svg viewBox="0 0 48 24">${WIDE.includes(name) ? ICONS[name] : `<g transform="translate(12 0)">${ICONS[name]}</g>`}</svg>`
       const cardNames = Object.keys(ICONS)
-      screen('p3', bar() + forces + `<div class="mid"><div class="chart"><div class="panel card">${head}<div class="icons">${cardNames.map(n => `<button title="${n}" class="${n === 'Air operations' ? 'on' : ''}">${icon(n)}</button>`).join('')}</div>
+      const TOOLS = '<div class="tools"><div><button class="on" title="Globe"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2.5 12a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0 -19 0zM7 12a5 9.5 0 1 0 10 0a5 9.5 0 1 0 -10 0zM7.9 12a4.1 9.5 0 1 0 8.2 0a4.1 9.5 0 1 0 -8.2 0zM2.5 11.5h19v1h-19zM3.800 7h16.400v.9H3.800zM3.800 16.100h16.400v.9H3.800z" style="fill:currentColor;stroke:none"/></svg></button><button title="Mercator"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3.500 4.500h17q1 0 1 1v13q0 1-1 1h-17q-1 0-1-1v-13q0-1 1-1zM8.300 4.500h.9v15h-.9zM14.800 4.500h.9v15h-.9zM2.500 9h19v.9h-19zM2.500 14.100h19v.9h-19z" style="fill:currentColor;stroke:none"/></svg></button></div><button class="on" title="Small craft"><svg viewBox="0 0 24 24"><path d="M2.500 13.500h19l-2.200 4.200H5zM8.500 13.500v-3.200h5.500l1.800 3.200zM10.800 10.300V6.800h.9v3.500zM17 13.500l2.500-2 .5.600-1.800 1.400z" style="fill:currentColor;stroke:none"/><path d="M2.500 20.500q2.400-1.800 4.750 0t4.750 0t4.750 0t4.750 0" style="stroke-width:1.500px"/></svg></button></div>'
+      screen('p3', bar() + forces + `<div class="mid"><div class="chart">${TOOLS}<div class="panel card">${head}<div class="icons">${cardNames.map(n => `<button title="${n}" class="${n === 'Air operations' ? 'on' : ''}">${icon(n)}</button>`).join('')}</div>
         <div class="shiplist"><div><b>Enterprise</b><span>Carrier</span><span>91%</span><i></i></div><div><b>Northampton</b><span>Heavy cruiser</span><span>88%</span><i></i></div><div><b>Chester</b><span>Heavy cruiser</span><span>87%</span><i class="hurt"></i></div><div><b>Salt Lake City</b><span>Heavy cruiser</span><span>90%</span><i></i></div><div><b>▸ 9 destroyers</b><span></span><span>84%</span><i></i></div></div></div>
         <div class="sheet"><h4>Air operations: Enterprise<button>Close</button></h4><div><h5>Squadrons</h5>${SECTIONS.Air[1].split('<div class="row">')[0]}<h5 style="margin-top:12px">Aloft</h5><p>Nothing in the air.</p></div>
         <div><h5>Order a search</h5><dl><dt>Sector</dt><dd>240° to 340°</dd><dt>Range</dt><dd>300 nmi</dd><dt>Aircraft</dt><dd>6 SBD-3 of VS-6</dd><dt>Away</dt><dd>4 h 10 min</dd></dl><div class="row"><button>Order search</button><button>Order strike</button><button>Air patrol</button></div></div><div>${fan}</div></div></div></div>`)
