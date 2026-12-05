@@ -25,6 +25,8 @@ The design is in `doc/` (start at `doc/README.md`); `doc/build-order.md` says wh
 
 ## Rules of the code
 
+- The globe is the chart's main view (the user, 5 December 2026: "Globe is the main view"). Build and check
+  anything the chart draws on the globe first, zoomed in as well as out, and in Mercator second.
 - `src/sim/` is pure TypeScript and deterministic: no DOM, no `Date.now()`, no `Math.random()` (use
   `core/random.ts`, a stream per subsystem), and it never imports from `src/ui/` or `src/worker/`.
 - The interface and the AI change the war only through `src/sim/command.ts`, and see it only through a side's view

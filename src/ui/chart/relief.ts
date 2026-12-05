@@ -1,5 +1,5 @@
 import { CHART_EAST, CHART_NORTH, CHART_SOUTH, CHART_WEST, chartLon } from '../../sim/world/extent.ts'
-import { type ChartView, MERCATOR_MERIDIAN, chartY, placement } from './projection.ts'
+import { type ChartView, MERCATOR_MERIDIAN, chartY, placement, visibleArc } from './projection.ts'
 
 /**
  * The chart's relief: pictures of the sea floor and of the land, made by `scripts/buildRelief.ts` in the chart's own
@@ -88,6 +88,20 @@ function tile(relief: Relief, layer: ReliefLayer, level: number, key: string, fe
 }
 
 /**
+ * The levels of tiles a view wants, from the pixels it shows to a degree: `wanted` the finest worth drawing, and
+ * `whole` the finest up to it that covers the whole chart. Levels below `whole` are drawn only if already held; it and
+ * those above it, which cover only land and shallows, are fetched. Undefined where the whole-chart picture is enough.
+ */
+function levelsFor(index: Index, shown: number): { wanted: number; whole: number } | undefined {
+  if (shown <= index.base.pixelsPerDegree * STRETCH) return undefined
+  const found = index.levels.findIndex(level => shown <= level.pixelsPerDegree * STRETCH)
+  const wanted = found === -1 ? index.levels.length - 1 : found
+  let whole = 0
+  for (let at = 0; at <= wanted; at++) if (!index.levels[at]?.sea) whole = at
+  return { wanted, whole }
+}
+
+/**
  * A layer of the relief over a Mercator view: the whole-chart picture, then each level's tiles up to the level the
  * zoom wants, as they come, the finer over the coarser.
  */
@@ -103,14 +117,9 @@ function drawMercator(context: CanvasRenderingContext2D, relief: Relief, layer: 
   const { index } = relief
   context.drawImage(relief.base[layer], west, north, (index.base.width / index.base.pixelsPerDegree) * RADIANS, (index.base.height / index.base.pixelsPerDegree) * RADIANS)
 
-  const shown = k * RADIANS * pixelRatio
-  if (shown <= index.base.pixelsPerDegree * STRETCH) return
-  const found = index.levels.findIndex(level => shown <= level.pixelsPerDegree * STRETCH)
-  const wanted = found === -1 ? index.levels.length - 1 : found
-  // The finest level up to the one wanted that covers the whole chart. Levels below it are drawn only if already held;
-  // it and those above it, which cover only land and shallows, are fetched.
-  let whole = 0
-  for (let at = 0; at <= wanted; at++) if (!index.levels[at]?.sea) whole = at
+  const levels = levelsFor(index, k * RADIANS * pixelRatio)
+  if (!levels) return
+  const { wanted, whole } = levels
   for (let at = 0; at <= wanted; at++) {
     const level = index.levels[at] as Level
     const side = (index.tile / level.pixelsPerDegree) * RADIANS
@@ -220,6 +229,84 @@ function drawGlobe(context: CanvasRenderingContext2D, relief: Relief, layer: Rel
   context.imageSmoothingQuality = 'low'
   const picture = globe.pictures[layer]
   context.drawImage(picture, 0, 0, picture.width * globe.block, picture.height * globe.block)
+  drawGlobeTiles(context, relief, layer, view, pixelRatio)
+}
+
+/** Each tile is laid on the globe in this many pieces a side, each piece flat: small enough that the globe's curve within one is under a pixel. */
+const GLOBE_PIECES = 4
+/** Beyond this much of the globe in view, in degrees from its centre, the whole-chart picture is all that is drawn. */
+const GLOBE_TILES_WITHIN = 50
+
+/**
+ * The finer tiles over a globe zoomed in, where the whole-chart picture is too coarse. A tile is in Mercator and the
+ * globe is not, so each is cut into pieces and every piece laid where its corners fall.
+ */
+function drawGlobeTiles(context: CanvasRenderingContext2D, relief: Relief, layer: ReliefLayer, view: ChartView, pixelRatio: number): void {
+  const { index } = relief
+  const radius = placement(view).k
+  const levels = levelsFor(index, radius * RADIANS * pixelRatio)
+  const arc = visibleArc(view)
+  if (!levels || arc > GLOBE_TILES_WITHIN) return
+  const lat0 = view.camera.lat * RADIANS
+  const lon0 = chartLon(view.camera.lon)
+  const sin0 = Math.sin(lat0)
+  const cos0 = Math.cos(lat0)
+  const top = -chartY(CHART_NORTH)
+  /** Where a place in a level's own pixels falls on the canvas, or undefined over the horizon. */
+  const place = (pixelsPerDegree: number, px: number, py: number): [number, number] | undefined => {
+    const lat = 2 * Math.atan(Math.exp((top - py / pixelsPerDegree) * RADIANS)) - Math.PI / 2
+    const along = (CHART_WEST + px / pixelsPerDegree - lon0) * RADIANS
+    const cosLat = Math.cos(lat)
+    const sinLat = Math.sin(lat)
+    if (sin0 * sinLat + cos0 * cosLat * Math.cos(along) <= 0) return undefined
+    return [view.size.width / 2 + radius * cosLat * Math.sin(along), view.size.height / 2 - radius * (cos0 * sinLat - sin0 * cosLat * Math.cos(along))]
+  }
+  // The view's bounds: its reach in latitude, and in longitude widened by how far from the equator it gets.
+  const lonReach = arc / Math.max(0.1, Math.cos(Math.min(85, Math.abs(view.camera.lat) + arc) * RADIANS))
+  const north = Math.min(CHART_NORTH, view.camera.lat + arc)
+  const south = Math.max(CHART_SOUTH, view.camera.lat - arc)
+  const west = Math.max(CHART_WEST, lon0 - lonReach)
+  const east = Math.min(CHART_EAST, lon0 + lonReach)
+  context.imageSmoothingEnabled = true
+  context.imageSmoothingQuality = 'low'
+  for (let at = 0; at <= levels.wanted; at++) {
+    const level = index.levels[at] as Level
+    const { pixelsPerDegree } = level
+    const firstCol = Math.max(0, Math.floor(((west - CHART_WEST) * pixelsPerDegree) / index.tile))
+    const lastCol = Math.min(level.cols - 1, Math.floor(((east - CHART_WEST) * pixelsPerDegree) / index.tile))
+    const firstRow = Math.max(0, Math.floor(((top + chartY(north)) * pixelsPerDegree) / index.tile))
+    const lastRow = Math.min(level.rows - 1, Math.floor(((top + chartY(south)) * pixelsPerDegree) / index.tile))
+    const piece = index.tile / GLOBE_PIECES
+    for (let row = firstRow; row <= lastRow; row++) {
+      for (let col = firstCol; col <= lastCol; col++) {
+        const key = `${col}-${row}`
+        const held = relief.held[at]?.[layer]
+        if (held && !held.has(key)) continue
+        const image = tile(relief, layer, at, key, at >= levels.whole)
+        if (!image) continue
+        for (let down = 0; down < GLOBE_PIECES; down++) {
+          for (let across = 0; across < GLOBE_PIECES; across++) {
+            const x = col * index.tile + across * piece
+            const y = row * index.tile + down * piece
+            const corner = place(pixelsPerDegree, x, y)
+            const right = place(pixelsPerDegree, x + piece, y)
+            const below = place(pixelsPerDegree, x, y + piece)
+            if (!corner || !right || !below) continue
+            // The piece as a unit square, sheared to its three corners; half a pixel more of the tile all round, so
+            // pieces overlap by a hair and show no seam.
+            context.setTransform(
+              pixelRatio * (right[0] - corner[0]), pixelRatio * (right[1] - corner[1]),
+              pixelRatio * (below[0] - corner[0]), pixelRatio * (below[1] - corner[1]),
+              pixelRatio * corner[0], pixelRatio * corner[1],
+            )
+            const edge = 0.5 / piece
+            context.drawImage(image, index.gutter + across * piece - 0.5, index.gutter + down * piece - 0.5, piece + 1, piece + 1, -edge, -edge, 1 + edge * 2, 1 + edge * 2)
+          }
+        }
+      }
+    }
+  }
+  context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
 }
 
 /** Whether the relief can be drawn over this view: not while it morphs between Mercator and the globe. */

@@ -232,9 +232,10 @@ tinted by depth and only lightly modelled, so forces and names stay the loudest 
   is as sharp as before at any zoom, and where the two sources disagree about the coast neither shows a gap: sea
   the elevations call land is drawn as the shallowest water, land they call sea as the lowest land.
 - The builder's calls, none of them the user's:
-  - **The globe** has the relief too, from the whole-chart pictures, worked out for the globe's face roughly while
-    it turns and pixel by pixel once it is still. While the chart morphs between Mercator and the globe (under a
-    second) land and sea are flat colour.
+  - **The globe**, the chart's main view, has the same relief. Far out it is the whole-chart pictures worked out
+    for the globe's face, roughly while it turns and pixel by pixel once it is still. Closer in, the tiles are laid
+    over that as in Mercator, each cut into sixteen flat pieces set where their corners fall on the globe. While
+    the chart morphs between Mercator and the globe (under a second) land and sea are flat colour.
   - **Close in** the finest pictures are four pixels to a nautical mile, by land and in water shallower than 200
     metres (the user asked for finer detail than the first build's one to a mile). In the open sea they stay one
     to a mile. Closer than that the relief is soft, and does not fade out.
