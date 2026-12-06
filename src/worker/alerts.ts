@@ -22,6 +22,7 @@ export type AlertSettings = Record<AlertForces, Record<MessageKind, AlertAction>
 const AS_INSTALLED: Partial<Record<MessageKind, AlertAction>> = {
   airAttack: 'slow',
   airRaidDetected: 'pause',
+  airUnitArrived: 'log',
   aircraftSighted: 'log',
   baseLost: 'slow',
   battleBegins: 'pause',

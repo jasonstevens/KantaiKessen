@@ -223,7 +223,12 @@ notes say so. `from` on these is the month the type reached units in this theatr
 them. The Hurricane IIB does not replace the Buffalo, though it did in Malaya: both records give March 1941 as the
 day they entered service, and a type follows only an older one.
 
-- **Aircraft** (`aircraft/`, 89 types; four of the Japanese army's added 5 December 2026: Ki-21, Ki-27, Ki-43
+- **Air units that arrive** (`airUnits/`, 79 units, added 6 December 2026): each unit's day, base, type and
+  strength are from memory of its history, with no source open, the strengths in round numbers and the base the
+  one in the data nearest where it was: UNSURE, all of it, and each file says so. A unit that could not have been
+  at its base before history's date for the base (its capture, its strip) is given that date. With them came the
+  B-29, the Ki-61-I and the J2M3, from memory like the other later types.
+- **Aircraft** (`aircraft/`, 92 types; four of the Japanese army's added 5 December 2026: Ki-21, Ki-27, Ki-43
   and Ki-48, entered under Japan's navy): role, speeds, range and radius, bomb and torpedo loads, a fighter rating
   and a durability figure (both judgements, not data), and service dates.
 - **Air torpedoes** (`torpedoes/`): the Japanese Type 91, the American Mark 13 and the British Mark XII.

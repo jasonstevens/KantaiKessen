@@ -1,0 +1,25 @@
+{
+  "name": "Boeing B-29 Superfortress",
+  "navy": "unitedStates",
+  "role": "levelBomber",
+  "carrier": false,
+  "from": "1944-04-01",
+  "crew": 11,
+  "cruiseKnots": 200,
+  "maxKnots": 310,
+  "rangeNmi": 2820,
+  "radiusNmi": 1400,
+  "bombs": {
+    "kg": 227,
+    "count": 20
+  },
+  "fixedGuns": [],
+  "flexibleGuns": 12,
+  "armour": true,
+  "selfSealingTanks": true,
+  "airCombat": 0,
+  "sources": [
+    "Figures as remembered from G. Swanborough and P. M. Bowers, United States Military Aircraft since 1909; not held against the book in this session."
+  ],
+  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't. \"from\" is when it reached units in this theatre, to the month, also from memory."
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Marine Aircraft Group 33",
+  "navy": "unitedStates",
+  "aircraft": "f4u-1d",
+  "count": 72,
+  "experience": "trained",
+  "base": "naha",
+  "from": "1945-06-23",
+  "sources": [
+    "Entered from memory of the unit's history, with no source open: UNSURE."
+  ],
+  "notes": "UNSURE: the day, the strength and the base are from memory, the strength in round numbers and the base the one in the data nearest where the unit was; its crews' experience is judged."
+}

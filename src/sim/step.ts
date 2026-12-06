@@ -1,6 +1,7 @@
 import { dayOfWar } from './war/score.ts'
 import { dayOfTheatre, hourOfMissions } from './ai/theatre.ts'
 import { airStep } from './air/air.ts'
+import { dayOfAirArrivals } from './air/arrivals.ts'
 import { dayOfReplacements } from './air/replacements.ts'
 import { battleStep, damageTick, updateEngagements } from './combat/engagement.ts'
 import { dayOfPatrols, hourOfPatrols, hourOfSubmarines, submergedKnots } from './combat/submarine.ts'
@@ -56,6 +57,7 @@ function theatre(state: SimState, world: World): void {
       dayOfLand(state, world)
       dayOfConvoys(state, world)
       dayOfPatrols(state, world)
+      dayOfAirArrivals(state, world)
       dayOfReplacements(state, world)
       dayOfTheatre(state, world)
       dayOfWar(state, world)

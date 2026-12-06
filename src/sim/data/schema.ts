@@ -419,6 +419,21 @@ const present = {
   from: date.optional(),
 }
 
+/**
+ * An air unit that comes into the theatre during the war: so many aircraft of a type, at a base, from a day. Those
+ * there when a scenario opens are in its `air.json`.
+ */
+export const airUnitSchema = z.strictObject({
+  name: z.string().min(1),
+  navy,
+  aircraft: id,
+  count: z.number().int().positive(),
+  experience: z.enum(EXPERIENCE),
+  base: id,
+  from: date,
+  ...sourced,
+})
+
 /** A flotilla: so many craft of a class at a base. */
 export const flotillaSchema = z.strictObject({
   name: z.string().min(1),
@@ -505,6 +520,7 @@ export const rangeTableSchema = z.strictObject({
   lines: z.array(rangeLine).min(1),
 })
 
+export type AirUnit = z.infer<typeof airUnitSchema>
 export type Aircraft = z.infer<typeof aircraftSchema>
 export type AircraftRole = (typeof AIRCRAFT_ROLES)[number]
 export type Experience = (typeof EXPERIENCE)[number]
@@ -528,6 +544,7 @@ export type ShipType = (typeof SHIP_TYPES)[number]
 
 /** Every kind of data, each entry under its id (its file's name). */
 export interface GameData {
+  airUnits: Record<string, AirUnit>
   aircraft: Record<string, Aircraft>
   bases: Record<string, Base>
   classes: Record<string, ShipClass>
@@ -548,6 +565,7 @@ export interface GameData {
  * Scenarios are folders of their own (`scenarioSchema`).
  */
 export const DATA_KINDS = {
+  airUnits: airUnitSchema,
   aircraft: aircraftSchema,
   bases: baseSchema,
   classes: classSchema,

@@ -40,6 +40,7 @@ export function describeMessage(message: MessageView): string {
   switch (message.kind) {
     case 'airAttack': return `${message.taskForceName} attacked from the air by ${message.detail}`
     case 'airRaidDetected': return `${watcher}: air raid coming in${means}, ${aircraft}, ${message.detail}.`
+    case 'airUnitArrived': return `${home}: ${message.detail}`
     case 'aircraftSighted': return `${watcher}: enemy ${message.aircraft === 1 ? 'aircraft' : aircraft} sighted${means}, ${message.detail}.`
     case 'airfieldBuilt': return `The airfield at ${message.baseName ?? 'a base'} is ready for aircraft.`
     case 'baseBombed': return `${message.baseName ?? 'A base'}: ${message.detail}`
@@ -90,6 +91,7 @@ export const GROUP_LABELS: Record<MessageGroup, string> = { air: 'Air', bases: '
 export const GROUP_OF: Record<MessageView['kind'], MessageGroup> = {
   airAttack: 'air',
   airRaidDetected: 'air',
+  airUnitArrived: 'air',
   aircraftSighted: 'air',
   airfieldBuilt: 'bases',
   baseBombed: 'air',
@@ -133,6 +135,7 @@ export const GROUP_OF: Record<MessageView['kind'], MessageGroup> = {
 export const KIND_LABELS: Record<MessageView['kind'], string> = {
   airAttack: 'Ships attacked from the air',
   airRaidDetected: 'Air raid detected',
+  airUnitArrived: 'Air unit arrived',
   aircraftSighted: 'Enemy aircraft sighted',
   airfieldBuilt: 'Airfield built',
   baseBombed: 'Base bombed',
@@ -179,6 +182,7 @@ export type MessageWeight = 'notable' | 'routine' | 'urgent'
 export const WEIGHT_OF: Record<MessageView['kind'], MessageWeight> = {
   airAttack: 'urgent',
   airRaidDetected: 'notable',
+  airUnitArrived: 'routine',
   aircraftSighted: 'notable',
   airfieldBuilt: 'routine',
   baseBombed: 'notable',

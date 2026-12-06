@@ -8,6 +8,7 @@ import type { Position } from '../world/geometry.ts'
 export const MESSAGE_KINDS = [
   'airAttack',
   'airRaidDetected',
+  'airUnitArrived',
   'aircraftSighted',
   'airfieldBuilt',
   'baseBombed',

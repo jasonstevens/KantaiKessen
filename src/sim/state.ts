@@ -291,6 +291,8 @@ export interface SimState {
    */
   drawOut?: { base: string; time: number; known: boolean }
   squadrons: Squadron[]
+  /** The air units that have come into the theatre during this war, by id (`air/arrivals.ts`). */
+  airUnitsIn?: string[]
   flights: Flight[]
   airOrders: AirOrder[]
   /** The local day on which each home last flew its morning search or its raid, by its key. */

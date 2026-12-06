@@ -141,6 +141,25 @@ export function checkData(data: GameData, mask: LandMask): string[] {
     if (!base) return void problems.push(`${at}: its base "${entry.base}" is not in bases/.`)
     if (ownerAt(base, timeOfDate(day))?.side !== sideOf(entry.navy)) problems.push(`${at}: its side does not hold "${entry.base}" on ${day}.`)
   }
+  const unitNames = new Set<string>()
+  for (const [id, unit] of Object.entries(data.airUnits)) {
+    const at = `airUnits/${id}`
+    stationed(at, unit)
+    if (unitNames.has(unit.name)) problems.push(`${at}: another air unit has its name.`)
+    if (Object.values(data.scenarios).some(scenario => scenario.airGroups.some(group => group.squadrons.some(squadron => squadron.name === unit.name)))) problems.push(`${at}: a scenario opens with it, so it does not arrive.`)
+    unitNames.add(unit.name)
+    const aircraft = data.aircraft[unit.aircraft]
+    if (!aircraft) {
+      problems.push(`${at}: it flies "${unit.aircraft}", which is not in aircraft/.`)
+      continue
+    }
+    if (sideOf(aircraft.navy) !== sideOf(unit.navy)) problems.push(`${at}: it flies ${unit.aircraft}, which the other side flew.`)
+    if (aircraft.from > unit.from) problems.push(`${at}: it flies ${unit.aircraft} before it entered service.`)
+    const airfield = data.bases[unit.base]?.airfield
+    const water = aircraft.role === 'floatplane' || aircraft.role === 'flyingBoat' || aircraft.floats === true
+    if (airfield && !(water ? airfield.seaplanes : airfield.land && (airfield.landFrom ?? '') <= unit.from)) problems.push(`${at}: "${unit.base}" has nowhere for ${unit.aircraft} to work from on ${unit.from}.`)
+    if (data.bases[unit.base] && !airfield) problems.push(`${at}: "${unit.base}" has no airfield.`)
+  }
   for (const [id, flotilla] of Object.entries(data.flotillas)) {
     if (!data.craft[flotilla.craft]) problems.push(`flotillas/${id}: its craft "${flotilla.craft}" is not in craft/.`)
     stationed(`flotillas/${id}`, flotilla)

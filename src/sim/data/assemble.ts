@@ -11,7 +11,7 @@ function idOf(path: string): string {
  * files are trusted as the tests have already held them.
  */
 export function assembleData(files: Record<string, unknown>, validate: boolean): GameData {
-  const data: GameData = { aircraft: {}, bases: {}, classes: {}, craft: {}, flotillas: {}, groundUnits: {}, guns: {}, merchants: {}, rangeTables: {}, scenarios: {}, sensors: {}, ships: {}, torpedoes: {} }
+  const data: GameData = { airUnits: {}, aircraft: {}, bases: {}, classes: {}, craft: {}, flotillas: {}, groundUnits: {}, guns: {}, merchants: {}, rangeTables: {}, scenarios: {}, sensors: {}, ships: {}, torpedoes: {} }
   const scenarioNavies: Record<string, ScenarioNavy[]> = {}
   const airGroups: Record<string, ScenarioAirGroup[]> = {}
   const paths = Object.keys(files).sort()

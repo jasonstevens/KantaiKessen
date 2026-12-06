@@ -1,0 +1,13 @@
+{
+  "name": "42nd Bombardment Group",
+  "navy": "unitedStates",
+  "aircraft": "b-25c",
+  "count": 48,
+  "experience": "trained",
+  "base": "guadalcanal",
+  "from": "1943-06-01",
+  "sources": [
+    "Entered from memory of the unit's history, with no source open: UNSURE."
+  ],
+  "notes": "UNSURE: the day, the strength and the base are from memory, the strength in round numbers and the base the one in the data nearest where the unit was; its crews' experience is judged."
+}

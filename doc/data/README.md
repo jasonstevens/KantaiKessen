@@ -12,6 +12,7 @@ from GNB II's files. Rough counts:
 | `torpedoes/` | torpedo | 15 | settings, warhead, wake, reliability by date |
 | `sensors/` | radar or sonar | 30 | range by target size, reliability, limits |
 | `aircraft/` | type | 80 | role, speeds, radius, loads, guns, durability, service dates |
+| `airUnits/` | air unit that arrives during the war | 80 | type, strength, crews, base, the day it arrives |
 | `bases/` | base | 250 | position, owner by date, port, yard, airfield, stores, garrison, guns |
 | `groundUnits/` | formation | 150 | navy, service, strength, where it was by date |
 | `craft/` | class of small craft | 20 | kind, size, speed, guns, torpedoes, depth charges, what it carries |

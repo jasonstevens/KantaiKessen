@@ -93,7 +93,8 @@ Not built, or simpler than the plan:
 - Radar-directed interception is only the warned and unwarned shares above; there is no fighter direction by
   date and navy.
 - Kamikazes.
-- Japanese army aircraft, and most land-based units after the opening days, are absent from `air.json`.
+- Most of the land-based units that moved about the theatre after the opening days: "Air units that arrive" below
+  has 79 of those that came into it.
 - Carriers don't turn into the wind to launch.
 
 ## Seaplanes, tenders and transfers (with step 3b)
@@ -153,8 +154,32 @@ is in service (`reequip` in `src/sim/air/replacements.ts`):
   is told ("Squadron re-equipped", logged only as first installed).
 - A carrier that comes out during the war brings the newest carrier types in service that day, as before.
 
-Not in: types nothing in the war opens with would turn into (the B-29, the Ki-61, the J2M), since land-based units
-that arrive after the opening days are still absent from `air.json`; and escort carriers' own fighter, the FM-2.
+Not in: escort carriers' own fighter, the FM-2. The B-29, the Ki-61 and the J2M follow no earlier type, and come
+only with the units below that fly them.
+
+## Air units that arrive (6 December 2026)
+
+The user's call ("deal with the extra aircraft arriving issue"). `src/data/airUnits/` has a file for each air unit
+that came into the theatre during the war: its name, type, strength, crews, base and day. `src/sim/air/arrivals.ts`
+brings each in as a squadron at its base on its day, and its side is told ("Air unit arrived", logged only as
+first installed).
+
+- A unit waits where its side does not hold its base that day, the enemy is ashore there, or there is nowhere yet
+  for its aircraft to work from, and comes in the first day it can. So the marines meant for Guadalcanal come
+  when it is taken and its strip built, and the B-29s when the Marianas are, whenever that is in this war; a
+  side that never takes the base never gets the unit (the builder's call).
+- A unit whose day is on or before a war's opening is not brought in: it is among that scenario's opening groups.
+  No unit in the data is a scenario's own squadron under the same name (a check): those moved, and did not arrive.
+- From then on it is a squadron like any other: replacements keep it up to the strength it came with, it takes
+  newer types, and "Transfer" moves it.
+- 79 units: 46 of the Allies' (the marines and army air forces on Guadalcanal and up the Solomons, the Fifth Air
+  Force's groups in New Guinea, the Aleutians, the central Pacific, the B-29 wings in India and the Marianas, the
+  fighters on Iwo Jima and Okinawa, the RAF in Bengal) and 33 of Japan's (the navy's air groups sent to Rabaul and
+  the Marshalls, the army's regiments in New Guinea, the First Air Fleet in the Marianas, the Philippines in 1944,
+  and the home islands' interceptors).
+- Not in: the 314th and 315th Bombardment Wings, since Guam has no land airfield in `bases/`; units flying types
+  with no file (the Beaufighter, the A-20, the PB4Y, the Ki-45); and many more of both sides, the Japanese army's
+  most of all. Every unit is from memory: UNSURE.
 
 The rates, the days and every later type's figures are from memory: UNSURE, and listed in
 `doc/data/sources.md`.

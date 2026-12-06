@@ -251,7 +251,8 @@ None recorded.
   lists what of its part is not built; the largest are smoke, star shell and searchlights, secondary batteries,
   divisions, the admiral's stand-by, tow and scuttle, the repair bill, and the benches that need destroyers.
 - **Step 7, air:** done, with crews that gain experience and squadrons that take newer types as they come into
-  service (6 December 2026; `doc/simulation/air.md`, "Newer aircraft"). Squadrons from both start dates' air groups, searches,
+  service, and 79 air units that come into the theatre during the war (6 December 2026; `doc/simulation/air.md`,
+  "Newer aircraft" and "Air units that arrive"). Squadrons from both start dates' air groups, searches,
   patrols, strikes and raids, the flight deck cycle, interception, anti-aircraft fire, bombs and air torpedoes
   through the damage model, airfields, an air staff, the "Air operations" and "Flight deck" panels and aircraft on
   the chart (`doc/simulation/air.md`, which lists what is not built; `doc/interface.md`). Four air benches
