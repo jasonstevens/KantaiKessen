@@ -56,6 +56,18 @@ interface Source {
 
 /** One per line, in name order. */
 const SOURCES: Record<string, Source> = {
+  akatsuki: {
+    file: 'akatsuki-oni-41-42.jpg',
+    blur: 2,
+    paper: 196,
+    tolerance: 0.8,
+    levels: [
+      { name: 'bright', tone: 208, side: 'above', minArea: 60 },
+      { name: 'light', tone: 174, side: 'above', minArea: 120 },
+      { name: 'lit', tone: 137, side: 'above', minArea: 400 },
+      { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
+    ],
+  },
   aoba: {
     file: 'aoba-oni-41-42.jpg',
     blur: 2,
@@ -103,6 +115,18 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  fubuki: {
+    file: 'fubuki-oni-41-42.jpg',
+    blur: 2,
+    paper: 196,
+    tolerance: 0.8,
+    levels: [
+      { name: 'bright', tone: 208, side: 'above', minArea: 60 },
+      { name: 'light', tone: 174, side: 'above', minArea: 120 },
+      { name: 'lit', tone: 137, side: 'above', minArea: 400 },
+      { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
+    ],
+  },
   furutaka: {
     file: 'furutaka-oni-41-42.jpg',
     blur: 2,
@@ -117,6 +141,18 @@ const SOURCES: Record<string, Source> = {
   },
   fuso: {
     file: 'fuso-oni-41-42.jpg',
+    blur: 2,
+    paper: 196,
+    tolerance: 0.8,
+    levels: [
+      { name: 'bright', tone: 208, side: 'above', minArea: 60 },
+      { name: 'light', tone: 174, side: 'above', minArea: 120 },
+      { name: 'lit', tone: 137, side: 'above', minArea: 400 },
+      { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
+    ],
+  },
+  hatsuharu: {
+    file: 'hatsuharu-oni-41-42.jpg',
     blur: 2,
     paper: 196,
     tolerance: 0.8,
@@ -246,6 +282,18 @@ const SOURCES: Record<string, Source> = {
       { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
     ],
   },
+  mutsuki: {
+    file: 'mutsuki-oni-41-42.jpg',
+    blur: 2,
+    paper: 196,
+    tolerance: 0.8,
+    levels: [
+      { name: 'bright', tone: 208, side: 'above', minArea: 60 },
+      { name: 'light', tone: 174, side: 'above', minArea: 120 },
+      { name: 'lit', tone: 137, side: 'above', minArea: 400 },
+      { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
+    ],
+  },
   myoko: {
     file: 'myoko-oni-41-42.jpg',
     blur: 2,
@@ -351,6 +399,30 @@ const SOURCES: Record<string, Source> = {
       { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
     ],
   },
+  sendai: {
+    file: 'sendai-oni-41-42.jpg',
+    blur: 2,
+    paper: 196,
+    tolerance: 0.8,
+    levels: [
+      { name: 'bright', tone: 208, side: 'above', minArea: 60 },
+      { name: 'light', tone: 174, side: 'above', minArea: 120 },
+      { name: 'lit', tone: 137, side: 'above', minArea: 400 },
+      { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
+    ],
+  },
+  shiratsuyu: {
+    file: 'shiratsuyu-oni-41-42.jpg',
+    blur: 2,
+    paper: 196,
+    tolerance: 0.8,
+    levels: [
+      { name: 'bright', tone: 208, side: 'above', minArea: 60 },
+      { name: 'light', tone: 174, side: 'above', minArea: 120 },
+      { name: 'lit', tone: 137, side: 'above', minArea: 400 },
+      { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
+    ],
+  },
   shokaku: {
     file: 'shokaku-oni-41-42.jpg',
     profile: { file: 'shokaku-oni-41-42-profile.jpg', heights: [120, 105, 90, 75], clear: [200, 2800], deck: 26 },
@@ -396,6 +468,18 @@ const SOURCES: Record<string, Source> = {
     levels: [
       { name: 'paper', tone: 120, side: 'above', minArea: 30 },
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  tenryu: {
+    file: 'tenryu-oni-41-42.jpg',
+    blur: 2,
+    paper: 196,
+    tolerance: 0.8,
+    levels: [
+      { name: 'bright', tone: 208, side: 'above', minArea: 60 },
+      { name: 'light', tone: 174, side: 'above', minArea: 120 },
+      { name: 'lit', tone: 137, side: 'above', minArea: 400 },
+      { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
     ],
   },
   // A line drawing: the patches are the paper the lines enclose, and what is printed solid.
@@ -444,6 +528,18 @@ const SOURCES: Record<string, Source> = {
     levels: [
       { name: 'paper', tone: 120, side: 'above', minArea: 30 },
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  yubari: {
+    file: 'yubari-oni-41-42.jpg',
+    blur: 2,
+    paper: 196,
+    tolerance: 0.8,
+    levels: [
+      { name: 'bright', tone: 208, side: 'above', minArea: 60 },
+      { name: 'light', tone: 174, side: 'above', minArea: 120 },
+      { name: 'lit', tone: 137, side: 'above', minArea: 400 },
+      { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
     ],
   },
   zuiho: {

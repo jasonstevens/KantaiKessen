@@ -1,11 +1,14 @@
 import type { ShipRecord } from '../record.ts'
 import { akagi } from './akagi.ts'
+import { akatsuki } from './akatsuki.ts'
 import { aoba } from './aoba.ts'
 import { asashio } from './asashio.ts'
 import { colorado } from './colorado.ts'
 import { essex } from './essex.ts'
+import { fubuki } from './fubuki.ts'
 import { furutaka } from './furutaka.ts'
 import { fuso } from './fuso.ts'
+import { hatsuharu } from './hatsuharu.ts'
 import { hiryu } from './hiryu.ts'
 import { hiyo } from './hiyo.ts'
 import { hosho } from './hosho.ts'
@@ -18,6 +21,7 @@ import { kent } from './kent.ts'
 import { kongo } from './kongo.ts'
 import { lexington } from './lexington.ts'
 import { mogami } from './mogami.ts'
+import { mutsuki } from './mutsuki.ts'
 import { myoko } from './myoko.ts'
 import { nagara } from './nagara.ts'
 import { nagato } from './nagato.ts'
@@ -27,15 +31,19 @@ import { northCarolina } from './north-carolina.ts'
 import { pennsylvania } from './pennsylvania.ts'
 import { ryuho } from './ryuho.ts'
 import { ryujo } from './ryujo.ts'
+import { sendai } from './sendai.ts'
+import { shiratsuyu } from './shiratsuyu.ts'
 import { shokaku } from './shokaku.ts'
 import { soryu } from './soryu.ts'
 import { southDakota } from './south-dakota.ts'
 import { takao } from './takao.ts'
 import { tennessee } from './tennessee.ts'
+import { tenryu } from './tenryu.ts'
 import { tone } from './tone.ts'
 import { unryu } from './unryu.ts'
 import { warspite } from './warspite.ts'
 import { wasp } from './wasp.ts'
+import { yubari } from './yubari.ts'
 import { zuiho } from './zuiho.ts'
 import { enterprise } from './yorktown.ts'
 
@@ -43,13 +51,16 @@ import { enterprise } from './yorktown.ts'
 export const TRACED: Readonly<Record<string, ShipRecord>> = {
   abukuma: nagara,
   akagi,
+  akatsuki,
   aoba,
   asashio,
   canberra: kent,
   colorado,
   essex,
+  fubuki,
   furutaka,
   fuso,
+  hatsuharu,
   hiryu,
   hiyo,
   hosho,
@@ -57,6 +68,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   iowa,
   ise,
   'ise-hybrid': iseHybrid,
+  jintsu: sendai,
   kaga,
   kagero: asashio,
   kent,
@@ -64,6 +76,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   lexington,
   maya: takao,
   mogami,
+  mutsuki,
   myoko,
   nagara,
   nagato,
@@ -73,15 +86,19 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   pennsylvania,
   ryuho,
   ryujo,
+  sendai,
+  shiratsuyu,
   shokaku,
   soryu,
   'south-dakota': southDakota,
   takao,
   tennessee,
+  tenryu,
   tone,
   unryu,
   warspite,
   wasp,
   yorktown: enterprise,
+  yubari,
   zuiho,
 }
