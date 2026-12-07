@@ -200,15 +200,23 @@ From 1,500 pixels to a degree every ship of the side's is drawn from above, to s
   taken lower than 40 degrees so shadows don't swallow her. A picture is drawn once for a class, a size, a
   paint and a sun, and kept (`sprite.ts`), so a fleet costs a picture each to draw.
   - **Traced classes** are drawn from their plans (`records/`, one file a class; `art/plans/README.md`).
-    Japanese: the Aoba class, the Asashio class (and the Kagero class, which the manual took to be like her),
-    the Furutaka class, the Fuso class,
+    Japanese: the Akatsuki class, the Akizuki class, the Aoba class, the Asashio class (and the Kagero and
+    Yugumo classes, which the manual took to be like her), the Chitose class as seaplane carriers, the Fubuki
+    class, the Furutaka class, the Fuso class, the Hatsuharu class,
     the Hiyo class, Hosho, the Ise class as battleships and again with their flight deck, the Kongo class, the
-    Mogami class (as heavy cruisers, before Mogami's rebuilding in 1943), the Myoko class, the Nagara class (and Abukuma), the
-    Nagato class, Ryuho, Ryujo, the Shokaku class (as a wartime manual drew it, not as built), the Takao class
-    (and Maya and Chokai, drawn as their sisters), the Tone class, the Unryu class and the Zuiho class. American: the Colorado, Nevada, New Mexico, Pennsylvania and Tennessee
+    Mizuho class (and Nisshin, as the manual has her), the Mogami class (as heavy cruisers, before Mogami's
+    rebuilding in 1943), the Mutsuki class, the Myoko class, the Nagara class (and Abukuma), the
+    Nagato class, Ryuho, Ryujo, the Sendai class (and Jintsu), the Shiratsuyu class, the Shokaku class (as a
+    wartime manual drew it, not as built), the Takao class (and Maya and Chokai, drawn as their sisters), the
+    Tenryu class, the Tone class, the Unryu class, Yubari and the Zuiho class. American: the Colorado, Nevada,
+    New Mexico, Pennsylvania and Tennessee
     classes as they stood in 1941, the North Carolina, South Dakota and Iowa classes, the Essex class, the
-    Independence class, the Lexington class, Wasp and the Yorktown class (Enterprise's plan). British:
-    Warspite and the Kent class of County class cruisers (as reconstructed; Australia and Canberra are drawn
+    Independence class, the Lexington class, Wasp and the Yorktown class (Enterprise's plan); the Atlanta,
+    Brooklyn (and St. Louis), Cleveland, New Orleans (and Tuscaloosa), Northampton, Pensacola and Portland
+    class cruisers; and the Benson (and Gleaves), Farragut, Fletcher, Gridley (and Bagley, Benham and Sims),
+    Mahan and Porter class destroyers. British:
+    Warspite, the King George V class, Renown (and Repulse, who was never rebuilt as she was), the Leander
+    class and the Kent class of County class cruisers (as reconstructed; Australia and Canberra are drawn
     from it too). The plans differ in what they show: the American manuals' are line diagrams, small in the 1943
     one, and the 1945 Japanese ones are outlines with little inside them, so those ships carry less detail
     than the ones from the shaded 1942 sheets. Each record's comment says what its plan gave and what was

@@ -294,14 +294,35 @@ None recorded.
     class (its "Atago class") are traced from their sheets of October 1942, first tracings with the bridge
     tiers simplified and torpedo tubes, light guns and boats left out. Maya and Chokai are drawn from Takao's
     record. The Aoba and Furutaka classes followed the same day ("Do Aobo and
-    Furataka"), from their sheets of December 1942 and April 1943. Still likenesses among the cruisers: every
-    Japanese light cruiser but the Nagara class, and every Allied cruiser.
+    Furataka"), from their sheets of December 1942 and April 1943. Still likenesses among the cruisers then: every
+    Japanese light cruiser but the Nagara class, and every Allied cruiser (many traced since, below).
   - **The Kent class (7 December 2026).** Asked for: "I'd like the county class ... HMAS Canberra, etc.,
     Australia". Traced from the 1943 FM 30-50's condensed ONI 201 sheet on the Internet Archive, a small line
     plan of the ships as reconstructed with a hangar. Canberra (never reconstructed) and Australia (no
     hangar) are drawn from it all the same: the builder's call, to be redone if a plan of either turns up.
     The London and Norfolk classes of the County class (Devonshire, Shropshire, Sussex, Dorsetshire) have a
     sheet of their own in the same manual (leaf 184), not traced.
+  - **Guadalcanal, Prince of Wales and Repulse (7 December 2026).** Asked for: "do every ship that fought at
+    Guadalcanal next. And Prince of Wales and Repulse". Which classes that means is the builder's reading: the
+    cruisers, destroyers and seaplane carriers of the campaign of August 1942 to February 1943 that the data
+    holds and that weren't traced already.
+    - Japanese, from their ONI 41-42 sheets: the Sendai class (with Jintsu), the Tenryu class, Yubari, the
+      Fubuki, Akatsuki, Hatsuharu, Shiratsuyu, Mutsuki and Akizuki (the manual's "DD UN-1") class destroyers, and
+      the Chitose and Mizuho class seaplane carriers.
+    - American, from the line plans in FM 30-50 of 1941: the New Orleans, Northampton, Pensacola, Portland and
+      Brooklyn class cruisers and the Farragut, Mahan, Gridley, Porter and Benson class destroyers. Their side
+      views are silhouettes with no scale, so their heights are judged. From the small line plans in the 1943
+      FM 30-50: the Atlanta and Cleveland classes and the Fletcher class.
+    - British, from the 1943 FM 30-50's condensed ONI 201: the King George V class (Prince of Wales), Renown,
+      and the Leander class (Achilles, hit off Guadalcanal in January 1943).
+    - Classes given a near sister's record, each the builder's call and each to be redone if its own plan turns
+      up: Repulse takes Renown's (the manual's "Repulse class (1 unit: Renown)" shows Renown as rebuilt;
+      Repulse never was, and differed above the deck); Nisshin takes Mizuho's (the manual's classing; she
+      differed); Yugumo takes the Asashio record Kagero uses; Tuscaloosa takes New Orleans's; St. Louis takes
+      Brooklyn's (the manual gives one plan for both); Bagley, Benham and Sims take Gridley's; Gleaves takes
+      Benson's.
+    - Not done: the Perth class (Hobart), which has no sheet in either manual, and the old Wickes and Clemson
+      class conversions (fast transports and minesweepers).
   - **Refits are not drawn yet.** A traced record is one state of a class (`asOf`), keyed by class alone, so
     Mogami is a ten-gun cruiser all war. Raised by the user; how to handle it is with them.
 - **Step 10:** the score against history, the ending and "War" are in (`doc/simulation/war.md`, "As built").

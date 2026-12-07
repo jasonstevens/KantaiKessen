@@ -105,6 +105,17 @@ const SOURCES: Record<string, Source> = {
       { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
     ],
   },
+  atlanta: {
+    file: 'atlanta-fm-30-50-1943.jpg',
+    blur: 1,
+    paper: 120,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 120, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   benson: {
     file: 'benson-fm-30-50.jpg',
     blur: 1,
@@ -139,6 +150,23 @@ const SOURCES: Record<string, Source> = {
       { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
     ],
   },
+  cleveland: {
+    file: 'cleveland-fm-30-50-1943.jpg',
+    blur: 1,
+    paper: 120,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 120, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  // A small line drawing, enlarged fourfold so its lines are wide enough to follow.
+  // A small line drawing, enlarged fourfold so its lines are wide enough to follow.
+  // A small line drawing, enlarged fourfold so its lines are wide enough to follow.
+  // A small line drawing, enlarged fourfold so its lines are wide enough to follow.
+  // A small line drawing, enlarged fourfold so its lines are wide enough to follow.
+  // A small line drawing, enlarged fourfold so its lines are wide enough to follow.
   colorado: {
     file: 'colorado-fm-30-50.jpg',
     blur: 1,
@@ -163,6 +191,17 @@ const SOURCES: Record<string, Source> = {
   },
   farragut: {
     file: 'farragut-fm-30-50.jpg',
+    blur: 1,
+    paper: 120,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 120, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  fletcher: {
+    file: 'fletcher-fm-30-50-1943.jpg',
     blur: 1,
     paper: 120,
     tolerance: 0.6,
@@ -311,6 +350,17 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  'king-george-v': {
+    file: 'king-george-v-fm-30-50-1943.jpg',
+    blur: 1,
+    paper: 120,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 120, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   kongo: {
     file: 'kongo-oni-41-42.jpg',
     profile: { file: 'kongo-oni-41-42-profile.jpg', heights: [135, 120, 105, 90, 75, 60, 45], clear: [150, 900], deck: 26 },
@@ -322,6 +372,17 @@ const SOURCES: Record<string, Source> = {
       { name: 'light', tone: 174, side: 'above', minArea: 120 },
       { name: 'lit', tone: 137, side: 'above', minArea: 400 },
       { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
+    ],
+  },
+  leander: {
+    file: 'leander-fm-30-50-1943.jpg',
+    blur: 1,
+    paper: 120,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 120, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
   // A line drawing, scanned in black and white. Her side view shows her below the waterline too and has no rule
@@ -513,6 +574,17 @@ const SOURCES: Record<string, Source> = {
   },
   portland: {
     file: 'portland-fm-30-50.jpg',
+    blur: 1,
+    paper: 120,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 120, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  renown: {
+    file: 'renown-fm-30-50-1943.jpg',
     blur: 1,
     paper: 120,
     tolerance: 0.6,

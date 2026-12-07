@@ -4,12 +4,15 @@ import { akatsuki } from './akatsuki.ts'
 import { akizuki } from './akizuki.ts'
 import { aoba } from './aoba.ts'
 import { asashio } from './asashio.ts'
+import { atlanta } from './atlanta.ts'
 import { benson } from './benson.ts'
 import { brooklyn } from './brooklyn.ts'
 import { chitose } from './chitose.ts'
+import { cleveland } from './cleveland.ts'
 import { colorado } from './colorado.ts'
 import { essex } from './essex.ts'
 import { farragut } from './farragut.ts'
+import { fletcher } from './fletcher.ts'
 import { fubuki } from './fubuki.ts'
 import { furutaka } from './furutaka.ts'
 import { fuso } from './fuso.ts'
@@ -24,7 +27,9 @@ import { ise } from './ise.ts'
 import { iseHybrid } from './ise-hybrid.ts'
 import { kaga } from './kaga.ts'
 import { kent } from './kent.ts'
+import { kingGeorgeV } from './king-george-v.ts'
 import { kongo } from './kongo.ts'
+import { leander } from './leander.ts'
 import { lexington } from './lexington.ts'
 import { mahan } from './mahan.ts'
 import { mizuho } from './mizuho.ts'
@@ -42,6 +47,7 @@ import { pennsylvania } from './pennsylvania.ts'
 import { pensacola } from './pensacola.ts'
 import { porter } from './porter.ts'
 import { portland } from './portland.ts'
+import { renown } from './renown.ts'
 import { ryuho } from './ryuho.ts'
 import { ryujo } from './ryujo.ts'
 import { sendai } from './sendai.ts'
@@ -68,15 +74,18 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   akizuki,
   aoba,
   asashio,
+  atlanta,
   bagley: gridley,
   benham: gridley,
   benson,
   brooklyn,
   canberra: kent,
   chitose,
+  cleveland,
   colorado,
   essex,
   farragut,
+  fletcher,
   fubuki,
   furutaka,
   fuso,
@@ -94,7 +103,9 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   kaga,
   kagero: asashio,
   kent,
+  'king-george-v': kingGeorgeV,
   kongo,
+  leander,
   lexington,
   mahan,
   maya: takao,
@@ -114,6 +125,8 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   pensacola,
   porter,
   portland,
+  renown,
+  repulse: renown,
   ryuho,
   ryujo,
   sendai,
