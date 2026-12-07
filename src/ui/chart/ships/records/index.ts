@@ -1,8 +1,10 @@
 import type { ShipRecord } from '../record.ts'
 import { akagi } from './akagi.ts'
 import { akatsuki } from './akatsuki.ts'
+import { akizuki } from './akizuki.ts'
 import { aoba } from './aoba.ts'
 import { asashio } from './asashio.ts'
+import { chitose } from './chitose.ts'
 import { colorado } from './colorado.ts'
 import { essex } from './essex.ts'
 import { fubuki } from './fubuki.ts'
@@ -20,6 +22,7 @@ import { kaga } from './kaga.ts'
 import { kent } from './kent.ts'
 import { kongo } from './kongo.ts'
 import { lexington } from './lexington.ts'
+import { mizuho } from './mizuho.ts'
 import { mogami } from './mogami.ts'
 import { mutsuki } from './mutsuki.ts'
 import { myoko } from './myoko.ts'
@@ -52,9 +55,11 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   abukuma: nagara,
   akagi,
   akatsuki,
+  akizuki,
   aoba,
   asashio,
   canberra: kent,
+  chitose,
   colorado,
   essex,
   fubuki,
@@ -75,6 +80,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   kongo,
   lexington,
   maya: takao,
+  mizuho,
   mogami,
   mutsuki,
   myoko,
@@ -82,6 +88,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   nagato,
   nevada,
   'new-mexico': newMexico,
+  nisshin: mizuho,
   'north-carolina': northCarolina,
   pennsylvania,
   ryuho,
@@ -100,5 +107,6 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   wasp,
   yorktown: enterprise,
   yubari,
+  yugumo: asashio,
   zuiho,
 }
