@@ -202,9 +202,9 @@ From 1,500 pixels to a degree every ship of the side's is drawn from above, to s
   - **Traced classes** are drawn from their plans (`records/`, one file a class; `art/plans/README.md`).
     Japanese: the Asashio class (and the Kagero class, which the manual took to be like her), the Fuso class,
     the Hiyo class, Hosho, the Ise class as battleships and again with their flight deck, the Kongo class, the
-    Mogami class (as heavy cruisers, before Mogami's rebuilding in 1943), the Nagara class (and Abukuma), the
-    Nagato class, Ryuho, Ryujo, the Shokaku class (as a wartime manual drew it, not as built), the Tone class,
-    the Unryu class and the Zuiho class. American: the Colorado, Nevada, New Mexico, Pennsylvania and Tennessee
+    Mogami class (as heavy cruisers, before Mogami's rebuilding in 1943), the Myoko class, the Nagara class (and Abukuma), the
+    Nagato class, Ryuho, Ryujo, the Shokaku class (as a wartime manual drew it, not as built), the Takao class
+    (and Maya and Chokai, drawn as their sisters), the Tone class, the Unryu class and the Zuiho class. American: the Colorado, Nevada, New Mexico, Pennsylvania and Tennessee
     classes as they stood in 1941, the North Carolina, South Dakota and Iowa classes, the Essex class, the
     Independence class, the Lexington class, Wasp and the Yorktown class (Enterprise's plan). British:
     Warspite. The plans differ in what they show: the American manuals' are line diagrams, small in the 1943

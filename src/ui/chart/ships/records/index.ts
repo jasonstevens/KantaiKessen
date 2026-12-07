@@ -15,6 +15,7 @@ import { kaga } from './kaga.ts'
 import { kongo } from './kongo.ts'
 import { lexington } from './lexington.ts'
 import { mogami } from './mogami.ts'
+import { myoko } from './myoko.ts'
 import { nagara } from './nagara.ts'
 import { nagato } from './nagato.ts'
 import { nevada } from './nevada.ts'
@@ -26,6 +27,7 @@ import { ryujo } from './ryujo.ts'
 import { shokaku } from './shokaku.ts'
 import { soryu } from './soryu.ts'
 import { southDakota } from './south-dakota.ts'
+import { takao } from './takao.ts'
 import { tennessee } from './tennessee.ts'
 import { tone } from './tone.ts'
 import { unryu } from './unryu.ts'
@@ -53,7 +55,9 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   kagero: asashio,
   kongo,
   lexington,
+  maya: takao,
   mogami,
+  myoko,
   nagara,
   nagato,
   nevada,
@@ -65,6 +69,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   shokaku,
   soryu,
   'south-dakota': southDakota,
+  takao,
   tennessee,
   tone,
   unryu,

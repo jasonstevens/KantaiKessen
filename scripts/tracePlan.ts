@@ -210,6 +210,18 @@ const SOURCES: Record<string, Source> = {
       { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
     ],
   },
+  myoko: {
+    file: 'myoko-oni-41-42.jpg',
+    blur: 2,
+    paper: 196,
+    tolerance: 0.8,
+    levels: [
+      { name: 'bright', tone: 208, side: 'above', minArea: 60 },
+      { name: 'light', tone: 174, side: 'above', minArea: 120 },
+      { name: 'lit', tone: 137, side: 'above', minArea: 400 },
+      { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
+    ],
+  },
   nagara: {
     file: 'nagara-oni-41-42.jpg',
     profile: { file: 'nagara-oni-41-42-profile.jpg', heights: [105, 90, 75, 60, 45], clear: [150, 900], deck: 26 },
@@ -325,6 +337,18 @@ const SOURCES: Record<string, Source> = {
     levels: [
       { name: 'paper', tone: 120, side: 'above', minArea: 30 },
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  takao: {
+    file: 'takao-oni-41-42.jpg',
+    blur: 2,
+    paper: 196,
+    tolerance: 0.8,
+    levels: [
+      { name: 'bright', tone: 208, side: 'above', minArea: 60 },
+      { name: 'light', tone: 174, side: 'above', minArea: 120 },
+      { name: 'lit', tone: 137, side: 'above', minArea: 400 },
+      { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
     ],
   },
   tennessee: {
