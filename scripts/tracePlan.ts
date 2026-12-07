@@ -195,6 +195,18 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  // A small line drawing, enlarged fourfold so its lines are wide enough to follow.
+  kent: {
+    file: 'kent-fm-30-50-1943.jpg',
+    blur: 1,
+    paper: 120,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 120, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   kongo: {
     file: 'kongo-oni-41-42.jpg',
     profile: { file: 'kongo-oni-41-42-profile.jpg', heights: [135, 120, 105, 90, 75, 60, 45], clear: [150, 900], deck: 26 },

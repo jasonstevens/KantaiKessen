@@ -14,6 +14,7 @@ import { iowa } from './iowa.ts'
 import { ise } from './ise.ts'
 import { iseHybrid } from './ise-hybrid.ts'
 import { kaga } from './kaga.ts'
+import { kent } from './kent.ts'
 import { kongo } from './kongo.ts'
 import { lexington } from './lexington.ts'
 import { mogami } from './mogami.ts'
@@ -44,6 +45,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   akagi,
   aoba,
   asashio,
+  canberra: kent,
   colorado,
   essex,
   furutaka,
@@ -57,6 +59,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'ise-hybrid': iseHybrid,
   kaga,
   kagero: asashio,
+  kent,
   kongo,
   lexington,
   maya: takao,

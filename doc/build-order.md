@@ -296,6 +296,12 @@ None recorded.
     record. The Aoba and Furutaka classes followed the same day ("Do Aobo and
     Furataka"), from their sheets of December 1942 and April 1943. Still likenesses among the cruisers: every
     Japanese light cruiser but the Nagara class, and every Allied cruiser.
+  - **The Kent class (7 December 2026).** Asked for: "I'd like the county class ... HMAS Canberra, etc.,
+    Australia". Traced from the 1943 FM 30-50's condensed ONI 201 sheet on the Internet Archive, a small line
+    plan of the ships as reconstructed with a hangar. Canberra (never reconstructed) and Australia (no
+    hangar) are drawn from it all the same: the builder's call, to be redone if a plan of either turns up.
+    The London and Norfolk classes of the County class (Devonshire, Shropshire, Sussex, Dorsetshire) have a
+    sheet of their own in the same manual (leaf 184), not traced.
   - **Refits are not drawn yet.** A traced record is one state of a class (`asOf`), keyed by class alone, so
     Mogami is a ten-gun cruiser all war. Raised by the user; how to handle it is with them.
 - **Step 10:** the score against history, the ending and "War" are in (`doc/simulation/war.md`, "As built").

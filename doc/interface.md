@@ -208,7 +208,8 @@ From 1,500 pixels to a degree every ship of the side's is drawn from above, to s
     (and Maya and Chokai, drawn as their sisters), the Tone class, the Unryu class and the Zuiho class. American: the Colorado, Nevada, New Mexico, Pennsylvania and Tennessee
     classes as they stood in 1941, the North Carolina, South Dakota and Iowa classes, the Essex class, the
     Independence class, the Lexington class, Wasp and the Yorktown class (Enterprise's plan). British:
-    Warspite. The plans differ in what they show: the American manuals' are line diagrams, small in the 1943
+    Warspite and the Kent class of County class cruisers (as reconstructed; Australia and Canberra are drawn
+    from it too). The plans differ in what they show: the American manuals' are line diagrams, small in the 1943
     one, and the 1945 Japanese ones are outlines with little inside them, so those ships carry less detail
     than the ones from the shaded 1942 sheets. Each record's comment says what its plan gave and what was
     left out.
