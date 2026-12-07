@@ -3,6 +3,18 @@
   "class": "mogami",
   "navy": "japan",
   "commissioned": "1935-07-28",
+  "rebuilds": [
+    {
+      "class": "mogami-aircraft-cruiser",
+      "from": "1942-08-25",
+      "days": 248,
+      "yards": [
+        "kure",
+        "sasebo",
+        "yokosuka"
+      ]
+    }
+  ],
   "sensors": [
     {
       "sensor": "ijn-type-21",
@@ -20,7 +32,8 @@
   },
   "sources": [
     "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Mogami: Tabular Record of Movement\" (mogami_t.htm).",
-    "Wikipedia, \"Japanese cruiser Mogami (1934)\", and the works it cites."
+    "Wikipedia, \"Japanese cruiser Mogami (1934)\", and the works it cites.",
+    "The days her rebuild was open, how long it took and the yards are from memory, with no source open: UNSURE."
   ],
   "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

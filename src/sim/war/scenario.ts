@@ -3,6 +3,7 @@ import { ownerAt, scenarioStart, sideOf, timeOfDate } from '../data/check.ts'
 import type { GameData, Navy } from '../data/schema.ts'
 import { tell } from '../detect/messages.ts'
 import { classOf, maxSpeedKnots } from '../logistics/fuel.ts'
+import { openRebuilds, syncRebuilds } from '../logistics/rebuild.ts'
 import { arrivalBase, newBase, openStocks } from '../logistics/supply.ts'
 import type { TaskForce } from '../unit/taskForce.ts'
 import { STATE_FORMAT, type ShipState, type SimState, type World } from '../state.ts'
@@ -46,6 +47,8 @@ export function createWar(world: World, scenarioId: string, seed: number): SimSt
     airDays: {},
     log: [],
   }
+  // The data's records are as written until this war's own rebuilds are known.
+  syncRebuilds(state, world)
   for (const [id, base] of Object.entries(data.bases)) {
     const owner = ownerAt(base, start)
     if (owner) state.bases.push(newBase(data, id, owner.side))
@@ -94,6 +97,8 @@ export function createWar(world: World, scenarioId: string, seed: number): SimSt
     if (timeOfDate(joins.date) <= start) continue
     ship(id, { elsewhere: { where: 'not yet in the theatre', arrives: { time: timeOfDate(joins.date), base: joins.base } } })
   }
+  openRebuilds(state, world, scenario.laidUp)
+  for (const each of state.ships) if (state.rebuilt?.[each.id] !== undefined && !each.taskForceId) each.fuelTons = classOf(data, each.id)?.fuel.tons ?? each.fuelTons
   openStocks(state, data, scenarioId)
   markSubmarines(state, data)
   for (const group of scenario.airGroups) {
@@ -119,12 +124,14 @@ const REAR_BASE: Record<Navy, string> = {
 
 /** Each cruiser and battleship flies the floatplanes her class carried. */
 export function addFloatplanes(state: SimState, data: GameData): void {
-  for (const each of state.ships) {
-    const record = data.ships[each.id]
-    const shipClass = record && data.classes[record.class]
-    if (!record || !shipClass?.aircraft.floatplane) continue
-    state.squadrons.push({ id: state.nextId++, side: each.side, name: `${record.name} floatplanes`, aircraft: shipClass.aircraft.floatplane, home: { shipId: each.id }, strength: shipClass.aircraft.carried, experience: 'trained', servicing: [] })
-  }
+  for (const each of state.ships) addFloatplanesTo(state, data, each)
+}
+
+export function addFloatplanesTo(state: SimState, data: GameData, each: ShipState): void {
+  const record = data.ships[each.id]
+  const shipClass = record && data.classes[record.class]
+  if (!record || !shipClass?.aircraft.floatplane) return
+  state.squadrons.push({ id: state.nextId++, side: each.side, name: `${record.name} floatplanes`, aircraft: shipClass.aircraft.floatplane, home: { shipId: each.id }, strength: shipClass.aircraft.carried, experience: 'trained', servicing: [] })
 }
 
 /**
@@ -157,13 +164,6 @@ export function addAirGroup(state: SimState, data: GameData, ship: ShipState): v
   }
 }
 
-/** Whether the ship another was rebuilt from has gone into the yard: no ship at all, where she was rebuilt from none. */
-function converted(state: SimState, from: string | undefined): boolean {
-  if (from === undefined) return true
-  const old = state.ships.find(ship => ship.id === from)
-  return old !== undefined && !old.sunk && old.elsewhere !== undefined
-}
-
 /**
  * What the calendar does to ships: one laid up is fit for sea on its day, and one due from outside the theatre
  * arrives at its base on its day, if its side still holds the base. (Where a ship goes when its base has fallen
@@ -173,12 +173,14 @@ export function updateShips(state: SimState, data: GameData): void {
   for (const ship of state.ships) {
     if (ship.laidUp && ship.laidUp.until <= state.time) {
       delete ship.laidUp
+      // One come out of a rebuild is told of as that (`logistics/rebuild.ts`).
+      if (ship.rebuilding) continue
       const position = ship.base === undefined ? undefined : data.bases[ship.base]?.position
       tell(state, { side: ship.side, kind: 'shipFit', shipId: ship.id, ...(ship.base !== undefined && { baseId: ship.base }), ...(position && { position: { ...position } }) })
     }
     const arrives = ship.elsewhere?.arrives
     const record = arrives && arrives.time <= state.time ? data.ships[ship.id] : undefined
-    const at = record && arrives && converted(state, record.convertedFrom) ? arrivalBase(state, record.navy, arrives.base) : undefined
+    const at = record && arrives ? arrivalBase(state, record.navy, arrives.base) : undefined
     if (arrives && at) {
       arrives.base = at.id
       ship.base = arrives.base

@@ -14,6 +14,7 @@ import { hourOfFuel } from './logistics/fuel.ts'
 import { SECONDS_PER_DAY, dayOfSupply, hourOfPort } from './logistics/supply.ts'
 import type { SimState, World } from './state.ts'
 import { moveTaskForce } from './unit/taskForce.ts'
+import { dayOfRebuilds, syncRebuilds, updateRebuilds } from './logistics/rebuild.ts'
 import { updateShips } from './war/scenario.ts'
 
 /** The theatre tick: task force movement and everything else that needn't be finer. */
@@ -43,6 +44,7 @@ function theatre(state: SimState, world: World): void {
   if (state.time % DETECT_EVERY_SECONDS === 0) detect(state, world)
   if (state.time % 3600 === 0) {
     updateShips(state, world.data)
+    updateRebuilds(state, world)
     hourOfFuel(state, world.data)
     hourOfOilers(state, world)
     hourOfPort(state, world.data)
@@ -57,6 +59,7 @@ function theatre(state: SimState, world: World): void {
       dayOfLand(state, world)
       dayOfConvoys(state, world)
       dayOfPatrols(state, world)
+      dayOfRebuilds(state, world)
       dayOfAirArrivals(state, world)
       dayOfReplacements(state, world)
       dayOfTheatre(state, world)
@@ -70,6 +73,7 @@ function theatre(state: SimState, world: World): void {
 export function tick(state: SimState, world: World): void {
   // The war is over: nothing moves.
   if (state.ended) return
+  syncRebuilds(state, world)
   if (state.hot) {
     battleStep(state, world, ENGAGEMENT_TICK_SECONDS)
     state.time += ENGAGEMENT_TICK_SECONDS

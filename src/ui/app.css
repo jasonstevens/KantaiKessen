@@ -502,6 +502,13 @@ dd {
   color: var(--ink-dim);
 }
 
+.ship-rebuild {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
 .dialog .field select {
   width: 100%;
 }

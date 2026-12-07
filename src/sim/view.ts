@@ -1,3 +1,4 @@
+import { cannotRebuild, rebuildsOpen, syncRebuilds } from './logistics/rebuild.ts'
 import { type Standing, standing } from './war/score.ts'
 import { shipRecord } from './data/ships.ts'
 import { ALONGSIDE_NMI } from './command.ts'
@@ -71,6 +72,8 @@ export function outlineOf(data: GameData, shipClass: ShipClass): ShipOutline {
 
 /** A ship as its own side sees it. */
 export interface ShipView {
+  /** The rebuilds open to her today: what she would become, how long it takes, where it can be done, and why not here and now. */
+  rebuilds?: { class: string; as: string; days: number; yards: string[]; cannot?: string }[]
   id: string
   name: string
   /** Her class's id in the data, by which she is drawn. */
@@ -669,6 +672,10 @@ function shipView(state: SimState, world: World, ship: ShipState): ShipView | un
   const battle = ship.battle
   const target = battle?.targetId === undefined ? -1 : state.ships.findIndex(candidate => candidate.id === battle.targetId)
   const damage = damageSummary(world, ship)
+  const rebuilds = rebuildsOpen(state, world.data, ship).map(line => {
+    const cannot = cannotRebuild(state, world.data, ship, line.class)
+    return { class: line.class, as: line.name ?? world.data.classes[line.class]?.name ?? line.class, days: line.days, yards: line.yards.map(id => world.data.bases[id]?.name ?? id), ...(cannot && { cannot }) }
+  })
   return {
     lengthM: shipClass.dimensions.lengthM,
     beamM: shipClass.dimensions.beamM,
@@ -699,6 +706,7 @@ function shipView(state: SimState, world: World, ship: ShipState): ShipView | un
     fuelCapacityTons: shipClass.fuel.tons,
     maxSpeedKnots: shipClass.machinery.maxSpeedKnots,
     ...(ship.laidUp && { laidUp: { ...ship.laidUp } }),
+    ...(rebuilds.length > 0 && { rebuilds }),
   }
 }
 
@@ -720,6 +728,7 @@ export function messageView(world: World, message: Message): MessageView {
 
 /** Builds a side's view: its own forces, every base, and of the enemy only its contacts. */
 export function buildView(state: SimState, world: World, side: Side, watch?: string): SideView {
+  syncRebuilds(state, world)
   const own = state.ships.filter(ship => ship.side === side)
   const contactOf = new Map(state.contacts.filter(contact => contact.side === side).map(contact => [contact.taskForceId, contact]))
   const marks: EnemyMark[] = []

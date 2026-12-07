@@ -1,0 +1,107 @@
+{
+  "name": "Mogami (aircraft cruiser)",
+  "navy": "japan",
+  "type": "heavyCruiser",
+  "asOf": "1943-04-30",
+  "displacement": {
+    "standardTons": 12200,
+    "fullLoadTons": 15000
+  },
+  "dimensions": {
+    "lengthM": 200.6,
+    "beamM": 20.6,
+    "draughtM": 6.15
+  },
+  "machinery": {
+    "shaftHorsepower": 152000,
+    "shafts": 4,
+    "boilers": 10,
+    "maxSpeedKnots": 35
+  },
+  "fuel": {
+    "tons": 2280,
+    "enduranceNmi": 8000,
+    "atKnots": 14
+  },
+  "armour": {
+    "belt": 140,
+    "deck": 60,
+    "turretFace": 25,
+    "barbette": 25,
+    "conningTower": 100
+  },
+  "layout": {
+    "boilerRooms": 10,
+    "engineRooms": 4,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 2.5,
+    "centrelineBulkhead": true
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "ijn-20cm-50-3rd-year-type-no-2",
+      "barrels": 2,
+      "station": 0.12,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 55,
+      "roundsPerGun": 120
+    },
+    {
+      "name": "2",
+      "gun": "ijn-20cm-50-3rd-year-type-no-2",
+      "barrels": 2,
+      "station": 0.185,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 55,
+      "roundsPerGun": 120
+    },
+    {
+      "name": "3",
+      "gun": "ijn-20cm-50-3rd-year-type-no-2",
+      "barrels": 2,
+      "station": 0.25,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 55,
+      "roundsPerGun": 120
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "ijn-12-7cm-40-type-89",
+      "mounts": 4,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 10,
+      "barrels": 3,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "ijn-61cm-type-93",
+      "mounts": 4,
+      "tubes": 3,
+      "placing": "sides",
+      "reloads": 12
+    }
+  ],
+  "aircraft": {
+    "carried": 11,
+    "catapults": 2,
+    "floatplane": "e13a1"
+  },
+  "crew": 850,
+  "sources": [
+    "Made from classes/mogami.json with the changes of the rebuild, from memory of the ships' standard histories; not held against a source in this session."
+  ],
+  "notes": "UNSURE: her state after the rebuild is from memory, with no source open: the guns and their numbers, the displacement and the speed are as remembered."
+}

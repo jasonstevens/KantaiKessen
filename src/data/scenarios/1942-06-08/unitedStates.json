@@ -375,19 +375,22 @@
       "ship": "california",
       "base": "pearl-harbor",
       "until": "1944-01-31",
-      "why": "Sunk at Pearl Harbor on 7 December 1941 and refloated on 25 March 1942; in Dry Dock No. 2 from 9 April to 9 June. Sailed for Puget Sound on 10 October 1942 and was rebuilt there, finishing on 31 January 1944."
+      "why": "Sunk at Pearl Harbor on 7 December 1941 and refloated on 25 March 1942; in Dry Dock No. 2 from 9 April to 9 June. Sailed for Puget Sound on 10 October 1942 and was rebuilt there, finishing on 31 January 1944.",
+      "rebuilding": "tennessee-rebuilt"
     },
     {
       "ship": "nevada",
       "base": "puget-sound",
       "until": "1942-10-31",
-      "why": "Under repair and modernisation at Puget Sound Navy Yard after being torpedoed, bombed and beached at Pearl Harbor; finished in October 1942 (only the month is recorded in the sources read, so the last day is given)."
+      "why": "Under repair and modernisation at Puget Sound Navy Yard after being torpedoed, bombed and beached at Pearl Harbor; finished in October 1942 (only the month is recorded in the sources read, so the last day is given).",
+      "rebuilding": "nevada-rebuilt"
     },
     {
       "ship": "west-virginia",
       "base": "pearl-harbor",
       "until": "1944-07-12",
-      "why": "Sunk at Pearl Harbor on 7 December 1941 and refloated on 17 May 1942; entered Dry Dock No. 1 on 9 June. Later steamed to Puget Sound and was rebuilt there; her trials ended on 12 July 1944."
+      "why": "Sunk at Pearl Harbor on 7 December 1941 and refloated on 17 May 1942; entered Dry Dock No. 1 on 9 June. Later steamed to Puget Sound and was rebuilt there; her trials ended on 12 July 1944.",
+      "rebuilding": "west-virginia-rebuilt"
     },
     {
       "ship": "raleigh",

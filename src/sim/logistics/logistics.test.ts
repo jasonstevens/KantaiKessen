@@ -44,24 +44,6 @@ describe('what a war opens with', () => {
     const group = state.squadrons.filter(squadron => 'shipId' in squadron.home && squadron.home.shipId === 'essex')
     expect(group.reduce((sum, squadron) => sum + squadron.strength, 0)).toBeGreaterThan(80)
   })
-
-  it('brings a rebuilt ship back under her new class only once the ship she was has gone into the yard', () => {
-    const state = war('1942-06-08')
-    const old = state.ships.find(ship => ship.id === 'chitose')!
-    const rebuilt = state.ships.find(ship => ship.id === 'chitose-chitose-carrier')!
-    state.time = rebuilt.elsewhere!.arrives!.time
-    updateShips(state, world.data)
-    expect(rebuilt.base).toBeUndefined()
-    // Her day to leave comes while she lies in port.
-    delete old.taskForceId
-    old.base = 'kure'
-    state.time = Math.ceil(state.time / SECONDS_PER_DAY) * SECONDS_PER_DAY
-    dayOfSupply(state, world)
-    expect(old.elsewhere?.where).toBe('withdrawn from the theatre')
-    updateShips(state, world.data)
-    expect(rebuilt.base).toBeDefined()
-    expect(classOf(world.data, rebuilt.id)?.type).toBe('lightCarrier')
-  })
 })
 
 describe('convoys and cargo', () => {

@@ -1,0 +1,64 @@
+{
+  "name": "Argentina Maru",
+  "navy": "japan",
+  "type": "transport",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 12750,
+    "fullLoadTons": 17000
+  },
+  "dimensions": {
+    "lengthM": 155,
+    "beamM": 21,
+    "draughtM": 8.8
+  },
+  "machinery": {
+    "shaftHorsepower": 16500,
+    "shafts": 2,
+    "boilers": 4,
+    "maxSpeedKnots": 21.5
+  },
+  "fuel": {
+    "tons": 2500,
+    "enduranceNmi": 9000,
+    "atKnots": 16
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 1,
+    "engineRooms": 1,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "ijn-8cm-40-3rd-year-type",
+      "mounts": 2,
+      "barrels": 1,
+      "placing": "centreline",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 200,
+  "carries": {
+    "troops": 1500,
+    "cargoTons": 2000
+  },
+  "sources": [
+    "Made from classes/japanese-transport.json with the changes of the rebuild, from memory of the ships' standard histories; not held against a source in this session."
+  ],
+  "notes": "UNSURE: her state after the rebuild is from memory, with no source open: the guns and their numbers, the displacement and the speed are as remembered."
+}

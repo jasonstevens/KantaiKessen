@@ -1,9 +1,9 @@
-import { type Page, expect, test } from '@playwright/test'
+import { expect, test } from '@playwright/test'
 import { AIR_BENCHES, airBenchState } from '../src/sim/air/airBench.ts'
 import type { SimState } from '../src/sim/state.ts'
 import { advanceSeconds } from '../src/sim/step.ts'
-import type { Side } from '../src/sim/unit/taskForce.ts'
 import { loadWorld } from '../src/sim/world/testWorld.ts'
+import { loadWar } from './support/loadWar.ts'
 
 /** With SHOTS set to a folder, the test leaves pictures of the panels there. */
 const shots = process.env.SHOTS
@@ -17,33 +17,6 @@ function midwayFound(): SimState {
   for (let minutes = 0; minutes < 600 && !found(); minutes++) advanceSeconds(state, world, 60)
   expect(found()).toBe(true)
   return state
-}
-
-/** Puts a war among the saved games, as a save of it would be, and loads it from the setup screen. */
-async function loadWar(page: Page, state: SimState, side: Side, name: string): Promise<void> {
-  await page.goto('/')
-  await page.evaluate(
-    ({ saved, savedSide, savedName }) =>
-      new Promise<void>((resolve, reject) => {
-        const request = indexedDB.open('kantai-kessen', 1)
-        request.onupgradeneeded = () => {
-          request.result.createObjectStore('saveSummaries', { keyPath: 'name' })
-          request.result.createObjectStore('saveStates')
-        }
-        request.onerror = () => reject(new Error('The saved games could not be opened.'))
-        request.onsuccess = () => {
-          const transaction = request.result.transaction(['saveSummaries', 'saveStates'], 'readwrite')
-          transaction.objectStore('saveSummaries').put({ name: savedName, side: savedSide, startTime: saved.startTime, warTime: saved.time, savedAt: Date.now() })
-          transaction.objectStore('saveStates').put(saved, savedName)
-          transaction.oncomplete = () => resolve()
-          transaction.onerror = () => reject(new Error('The save could not be written.'))
-        }
-      }),
-    { saved: state, savedSide: side, savedName: name },
-  )
-  await page.reload()
-  await page.getByRole('region', { name: 'Saved games' }).getByRole('row').filter({ hasText: name }).getByRole('button', { name: 'Load' }).click()
-  await expect(page.locator('.clock')).toBeVisible()
 }
 
 test('a search and a strike are flown from a carrier force, and her flight deck shows them going', async ({ page }) => {

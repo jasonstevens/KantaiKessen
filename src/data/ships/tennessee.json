@@ -3,6 +3,17 @@
   "class": "tennessee",
   "navy": "unitedStates",
   "commissioned": "1920-06-03",
+  "rebuilds": [
+    {
+      "class": "tennessee-rebuilt",
+      "from": "1942-08-27",
+      "days": 253,
+      "yards": [
+        "puget-sound",
+        "san-francisco"
+      ]
+    }
+  ],
   "sensors": [
     {
       "sensor": "usn-sc",
@@ -23,7 +34,8 @@
     "how": "Decommissioned into reserve; sold for scrap in 1959"
   },
   "sources": [
-    "Wikipedia, \"USS Tennessee (BB-43)\", and the Dictionary of American Naval Fighting Ships entry it follows."
+    "Wikipedia, \"USS Tennessee (BB-43)\", and the Dictionary of American Naval Fighting Ships entry it follows.",
+    "The days her rebuild was open, how long it took and the yards are from memory, with no source open: UNSURE."
   ],
   "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

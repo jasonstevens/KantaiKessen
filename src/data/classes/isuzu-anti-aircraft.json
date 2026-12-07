@@ -1,0 +1,82 @@
+{
+  "name": "Isuzu (anti-aircraft cruiser)",
+  "navy": "japan",
+  "type": "lightCruiser",
+  "asOf": "1944-09-14",
+  "displacement": {
+    "standardTons": 5170,
+    "fullLoadTons": 7203
+  },
+  "dimensions": {
+    "lengthM": 162.15,
+    "beamM": 14.17,
+    "draughtM": 4.8
+  },
+  "machinery": {
+    "shaftHorsepower": 90000,
+    "shafts": 4,
+    "boilers": 12,
+    "maxSpeedKnots": 36
+  },
+  "fuel": {
+    "tons": 1260,
+    "enduranceNmi": 5000,
+    "atKnots": 14
+  },
+  "armour": {
+    "belt": 64,
+    "deck": 29,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 4,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "ijn-12-7cm-40-type-89",
+      "mounts": 3,
+      "barrels": 2,
+      "placing": "centreline",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 11,
+      "barrels": 3,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 5,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "ijn-61cm-type-93",
+      "mounts": 2,
+      "tubes": 4,
+      "placing": "sides",
+      "reloads": 0
+    }
+  ],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 450,
+  "sources": [
+    "Made from classes/nagara.json with the changes of the rebuild, from memory of the ships' standard histories; not held against a source in this session."
+  ],
+  "notes": "UNSURE: her state after the rebuild is from memory, with no source open: the guns and their numbers, the displacement and the speed are as remembered."
+}

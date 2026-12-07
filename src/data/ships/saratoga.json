@@ -3,6 +3,17 @@
   "class": "lexington",
   "navy": "unitedStates",
   "commissioned": "1927-11-16",
+  "rebuilds": [
+    {
+      "class": "saratoga-rebuilt",
+      "from": "1942-02-09",
+      "days": 102,
+      "yards": [
+        "puget-sound",
+        "san-francisco"
+      ]
+    }
+  ],
   "sensors": [
     {
       "sensor": "usn-cxam-1",
@@ -20,7 +31,8 @@
   },
   "sources": [
     "Wikipedia, \"USS Saratoga (CV-3)\", and the Dictionary of American Naval Fighting Ships entry it follows.",
-    "Wikipedia, \"CXAM radar\": the ships the first six CXAM and fourteen CXAM-1 sets went to."
+    "Wikipedia, \"CXAM radar\": the ships the first six CXAM and fourteen CXAM-1 sets went to.",
+    "The days her rebuild was open, how long it took and the yards are from memory, with no source open: UNSURE."
   ],
   "notes": "The day her CXAM-1 was fitted is not in the source; October 1941, the one dated installation of the batch, stands for it. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

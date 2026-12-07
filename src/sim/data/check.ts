@@ -94,7 +94,6 @@ export function checkData(data: GameData, mask: LandMask): string[] {
   // entered twice. (A name used again, or a ship rebuilt as another class, is years apart or says what she was.)
   const named = new Map<string, { id: string; commissioned: number }[]>()
   for (const [id, ship] of Object.entries(data.ships)) {
-    if (ship.convertedFrom !== undefined) continue
     const key = `${ship.navy}:${ship.name}`
     const others = named.get(key) ?? []
     const commissioned = timeOfDate(ship.commissioned)
@@ -109,6 +108,22 @@ export function checkData(data: GameData, mask: LandMask): string[] {
     if (!data.classes[ship.class]) problems.push(`${at}: its class "${ship.class}" is not in classes/.`)
     if (LOSSES.includes(ship.fate.kind) && !ship.fate.date) problems.push(`${at}: a lost ship needs the date it was lost.`)
     if (ship.fate.date && ship.fate.date < ship.commissioned) problems.push(`${at}: its fate is dated before it commissioned.`)
+    let last = ship.commissioned
+    const became = new Set([ship.class])
+    for (const rebuild of ship.rebuilds ?? []) {
+      const next = data.classes[rebuild.class]
+      if (!next) problems.push(`${at}: the class "${rebuild.class}" she is rebuilt as is not in classes/.`)
+      else if (next.navy !== ship.navy) problems.push(`${at}: she is rebuilt as "${rebuild.class}", another navy's class.`)
+      if (became.has(rebuild.class)) problems.push(`${at}: she is rebuilt as "${rebuild.class}", which she already was.`)
+      became.add(rebuild.class)
+      if (rebuild.from < last) problems.push(`${at}: her rebuilds are not in date order, each after she commissioned.`)
+      last = rebuild.from
+      for (const yard of rebuild.yards) {
+        const base = data.bases[yard]
+        if (!base) problems.push(`${at}: the yard "${yard}" is not in bases/.`)
+        else if (ownerAt(base, timeOfDate(rebuild.from))?.side !== sideOf(ship.navy)) problems.push(`${at}: her side does not hold the yard "${yard}" on ${rebuild.from}.`)
+      }
+    }
     for (const fit of ship.sensors ?? []) {
       const sensor = data.sensors[fit.sensor]
       if (!sensor) problems.push(`${at}: its sensor "${fit.sensor}" is not in sensors/.`)
@@ -224,6 +239,18 @@ export function checkData(data: GameData, mask: LandMask): string[] {
       if (elsewhere.arrives) {
         if (!data.bases[elsewhere.arrives.base]) problems.push(`${at}: ${elsewhere.ship} arrives at "${elsewhere.arrives.base}", which is not in bases/.`)
         if (timeOfDate(elsewhere.arrives.date) <= start) problems.push(`${at}: ${elsewhere.ship} arrives on a day already past.`)
+      }
+    }
+    // A ship history had in a yard being rebuilt on the day is laid up there for it, and comes out as that class.
+    const DAY = 86_400
+    for (const laidUp of scenario.laidUp) {
+      if (laidUp.rebuilding !== undefined && !data.ships[laidUp.ship]?.rebuilds?.some(rebuild => rebuild.class === laidUp.rebuilding)) problems.push(`${at}: ${laidUp.ship} is being rebuilt as "${laidUp.rebuilding}", which is not among her rebuilds.`)
+    }
+    for (const [id, ship] of Object.entries(data.ships)) {
+      for (const rebuild of ship.rebuilds ?? []) {
+        const from = timeOfDate(rebuild.from)
+        if (from > start || from + rebuild.days * DAY <= start) continue
+        if (!scenario.laidUp.some(laidUp => laidUp.ship === id && laidUp.rebuilding === rebuild.class)) problems.push(`${at}: ${id} was being rebuilt as "${rebuild.class}" on the day, and is not laid up for it.`)
       }
     }
     for (const group of scenario.airGroups) {

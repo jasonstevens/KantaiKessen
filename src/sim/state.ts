@@ -57,6 +57,8 @@ export interface ShipState {
   battery?: number
   /** Ordered out of the theatre: she goes when she is next in port. */
   withdraw?: boolean
+  /** In a yard being rebuilt: the class she comes out as, and when (`logistics/rebuild.ts`). */
+  rebuilding?: { class: string; until: SimTime }
 }
 
 export interface RepairParty {
@@ -290,6 +292,8 @@ export interface SimState {
    * carriers"): the base it went against, when, and whether the Allies' codebreakers had warning of it.
    */
   drawOut?: { base: string; time: number; known: boolean }
+  /** The ships rebuilt in this war and the class each now is, by ship (`logistics/rebuild.ts`). */
+  rebuilt?: Record<string, string>
   squadrons: Squadron[]
   /** The air units that have come into the theatre during this war, by id (`air/arrivals.ts`). */
   airUnitsIn?: string[]

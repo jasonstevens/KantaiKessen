@@ -65,9 +65,7 @@ a judgement (my call), not a figure from a source, and is a named constant in th
   air group made up for her (the newest carrier types her navy has by then; fighters two fifths of what she
   carries). A ship with `leaves` goes on that day if she is in port, or when she next enters one. Ground units
   arrive at their stations by date, and merchant ships and flotillas on theirs.
-- **Rebuilds.** Chitose and Chiyoda (seaplane carriers to light carriers) and Ise and Hyuga (battleships to hybrid
-  carriers) are each two ship records: the old one leaves on the day she was taken in hand, and the new one
-  (`convertedFrom`) arrives when she came out, only if the old one lived to go in.
+- **Rebuilds** are an order: "Rebuilds as an order" below.
 - **Small craft.** A flotilla lies at a base, is in company with a task force (ticked when the task force forms,
   and landed again when it enters port), or is on passage alone to another of its side's bases within its craft's
   endurance, carrying supplies if its craft can. Landing craft in company speed a landing; craft with depth
@@ -85,3 +83,41 @@ a judgement (my call), not a figure from a source, and is a named constant in th
 - A task force that has stopped for want of fuel is sent an oiler or a tanker, loaded, from the nearest base that
   has one and 3,000 tons of oil, by whichever staff runs the side's convoys ("Convoys" under "Left to the
   staff"). She fuels its ships to nine tenths of their tanks and goes home (`rescue` in `src/sim/ai/theatre.ts`).
+
+## Rebuilds as an order (7 December 2026)
+
+The user's call (6 December 2026, agreeing the builder's proposal: "Yeah, agree with those proposals"; built on
+"do staff airstrips rebuild as an order"). `src/sim/logistics/rebuild.ts`.
+
+- Each state of a ship is a class record of its own, and a rebuild is a line on the ship (`rebuilds` in
+  `src/data/ships/`): the class she becomes, the day it is open from, how many days it takes, the yards it can be
+  done at, and her new name where she took one. Per ship, not per class.
+- It is an order ("Rebuild as ..." beside her in her base's panel), the player's choice and never forced. From its
+  day the ship's and the base's panels say what she could become, where and how long. She must be lying in port
+  at one of the yards; the order asks once more, since it can't be cancelled. She can't sail while in hand, and
+  comes out as the new class with its guns, tubes and aircraft and full tanks; her side is told ("Rebuild
+  finished"). Time she was to spend under repair runs alongside it.
+- It is open from its day in history whatever has happened in the war.
+- A ship with two rebuilds (Kitakami) is offered both once both are open; having taken the later she is not
+  offered the earlier.
+- The staff gives the same order for the ships it runs, the first day one lies at one of her yards with a rebuild
+  open: the other side's always, the player's where "Fleet operations" is left to it. It does not send a ship to a
+  yard for the purpose.
+- A war that opens after history finished a rebuild has it done (Saratoga in June 1942). A ship history had in
+  the yard on the opening day is laid up there and comes out rebuilt on history's day (`rebuilding` on the
+  scenario's laid-up entry): Nevada, California and West Virginia in both wars, and Taigei in June 1942. For those
+  the player is not asked (the builder's call): it is how the war found them.
+- The rebuilds: Chitose and Chiyoda to light carriers and Ise and Hyuga to hybrid carriers (moved off the old
+  two-record mechanism, which is gone); Mogami as an aircraft cruiser; Tennessee, California, West Virginia and
+  Nevada as rebuilt after Pearl Harbor; Saratoga with 5-inch twin mounts for her 8-inch turrets; Maya and Isuzu as
+  anti-aircraft cruisers; Kitakami and Oi as fast transports, and Kitakami as a kaiten carrier; Taigei to Ryuho;
+  Argentina Maru to Kaiyo; Scharnhorst to Shinyo. Twelve class records were made for them.
+- The builder's calls: a rebuild names its yards, there being no docks in `bases/` (Kure, Sasebo and Yokosuka for
+  Japan, with Nagasaki for Kaiyo; Puget Sound and San Francisco for the United States); a rebuilt ship is drawn
+  as a likeness of her new class until that state is traced; Scharnhorst comes into Japan's hands at Kobe on 21
+  September 1942, the day her conversion could begin, as a transport that can sail until she is taken in hand.
+- How it works inside: a war keeps which of its ships have been rebuilt (`rebuilt` in its state). The data is
+  shared by every war, so a rebuilt ship's record in it is swapped for one of her new class while her war is the
+  one being run (`syncRebuilds`, at each tick, command and view). Nothing else knows a ship can change class.
+- Not in: kaiten themselves, and Mogami's own floatplanes (she flies eleven of the type she had). The small fits
+  (radar and light anti-aircraft guns by date) are still unbuilt, and automatic when built.

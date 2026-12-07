@@ -3,6 +3,18 @@
   "class": "nagara",
   "navy": "japan",
   "commissioned": "1923-08-15",
+  "rebuilds": [
+    {
+      "class": "isuzu-anti-aircraft",
+      "from": "1944-05-01",
+      "days": 136,
+      "yards": [
+        "kure",
+        "sasebo",
+        "yokosuka"
+      ]
+    }
+  ],
   "sensors": [
     {
       "sensor": "ijn-type-22",
@@ -16,7 +28,8 @@
   },
   "sources": [
     "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Isuzu: Tabular Record of Movement\" (isuzu_t.htm).",
-    "Wikipedia, \"Japanese cruiser Isuzu\", and the works it cites."
+    "Wikipedia, \"Japanese cruiser Isuzu\", and the works it cites.",
+    "The days her rebuild was open, how long it took and the yards are from memory, with no source open: UNSURE."
   ],
   "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

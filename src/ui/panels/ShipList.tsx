@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { formatTime } from '../../sim/core/clock.ts'
 import type { ShipView } from '../../sim/view.ts'
 import { ShipTypeSymbol } from '../symbols/ShipTypeSymbol.tsx'
@@ -10,6 +11,13 @@ interface ShipListProps {
   onChoose?: (shipId: string, chosen: boolean) => void
   /** With this, each ship's name opens her own panel. */
   onShip?: (shipId: string) => void
+  /** With this, a ship lying where she can be rebuilt has the order for it. */
+  onRebuild?: (shipId: string, classId: string) => void
+}
+
+/** A rebuild open to a ship, in words: what she would become, where and how long. */
+export function rebuildNote(rebuild: NonNullable<ShipView['rebuilds']>[number]): string {
+  return `Can be rebuilt as ${rebuild.as} at ${rebuild.yards.join(' or ')}: ${rebuild.days} days in the yard.`
 }
 
 /** A damaged ship's state in a few words. */
@@ -38,7 +46,8 @@ export function fuelPercent(ship: ShipView): number {
 }
 
 /** Ships listed under their types, the heaviest first, each with its class, fuel and whether it can sail. */
-export function ShipList({ ships, chosen, onChoose, onShip }: ShipListProps) {
+export function ShipList({ ships, chosen, onChoose, onShip, onRebuild }: ShipListProps) {
+  const [asked, setAsked] = useState<string>()
   return (
     <>
       {SHIP_TYPE_ORDER.map(type => {
@@ -72,6 +81,23 @@ export function ShipList({ ships, chosen, onChoose, onShip }: ShipListProps) {
                     </span>
                     {damage && <span className="ship-damage">{ship.damage && ship.damage.decisions > 0 ? `${damage}. Decision waiting` : damage}</span>}
                     {ship.laidUp && <span className="ship-laid-up">{ship.laidUp.why}; fit for sea {formatTime(ship.laidUp.until).split(',')[0]}</span>}
+                    {ship.rebuilds?.map(rebuild => {
+                      const key = `${ship.id}:${rebuild.class}`
+                      if (rebuild.cannot || !onRebuild) return <span key={key} className="ship-laid-up">{rebuildNote(rebuild)}</span>
+                      return (
+                        <span key={key} className="ship-laid-up ship-rebuild">
+                          {asked === key ? (
+                            <>
+                              {rebuild.days} days in the yard, and it can't be cancelled.
+                              <button type="button" className="primary" onClick={() => { setAsked(undefined); onRebuild(ship.id, rebuild.class) }}>Rebuild</button>
+                              <button type="button" onClick={() => setAsked(undefined)}>Not now</button>
+                            </>
+                          ) : (
+                            <button type="button" onClick={() => setAsked(key)}>Rebuild as {rebuild.as}</button>
+                          )}
+                        </span>
+                      )
+                    })}
                   </li>
                 )
               })}

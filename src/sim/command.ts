@@ -1,3 +1,4 @@
+import { cannotRebuild, startRebuild, syncRebuilds } from './logistics/rebuild.ts'
 import { cancelFlight, planFlight, roomAboard } from './air/flights.ts'
 import { homeInfo, homeKey } from './air/squadrons.ts'
 import { runOn } from './air/staff.ts'
@@ -35,6 +36,7 @@ export type Command =
   | { type: 'OrderSearch'; squadronId: number; aircraft: number; fromBearing: number; toBearing: number; rangeNmi: number }
   | { type: 'OrderStrike'; squadrons: FlightPart[]; contactId: number }
   | { type: 'OrderTransfer'; squadrons: FlightPart[]; home: Home }
+  | { type: 'Rebuild'; shipId: string; class: string }
   | { type: 'ReleaseConn'; shipId: string }
   | { type: 'SetAirOrders'; home: Home; cap?: number; staff?: boolean }
   | { type: 'SetBattleOrders'; taskForceId: number; orders: BattleOrdersChange }
@@ -75,6 +77,7 @@ function findTaskForce(state: SimState, side: Side, id: number): TaskForce | und
  * Applied commands are logged.
  */
 export function applyCommand(state: SimState, world: World, side: Side, command: Command): CommandResult {
+  syncRebuilds(state, world)
   const result = apply(state, world, side, command)
   if (result.ok) state.log.push({ time: state.time, command })
   return result
@@ -217,6 +220,14 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       if ('shipId' in command.home && command.squadrons.reduce((sum, part) => sum + part.count, 0) > roomAboard(state, world, command.home.shipId)) return refuse('She has no room for them.')
       const flight = planFlight(state, world, side, { mission: 'transfer', parts: command.squadrons, transferTo: command.home })
       return typeof flight === 'string' ? refuse(flight) : { ok: true }
+    }
+    case 'Rebuild': {
+      const ship = state.ships.find(each => each.id === command.shipId && each.side === side && !each.sunk)
+      if (!ship) return refuse('No such ship.')
+      const cannot = cannotRebuild(state, world.data, ship, command.class)
+      if (cannot) return refuse(cannot)
+      startRebuild(state, world.data, ship, command.class)
+      return { ok: true }
     }
     case 'ReleaseConn': {
       const ship = findShip(state, side, command.shipId)

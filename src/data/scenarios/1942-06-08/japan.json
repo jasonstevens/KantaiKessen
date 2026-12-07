@@ -523,6 +523,13 @@
         "ro-68"
       ],
       "notes": "Placed by rule (b5): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
+    },
+    {
+      "base": "yokosuka",
+      "ships": [
+        "argentina-maru"
+      ],
+      "notes": "Argentina Maru, back from carrying troops for the Midway landing. UNSURE: placed at Yokosuka from memory."
     }
   ],
   "laidUp": [
@@ -603,6 +610,13 @@
       "base": "yokosuka",
       "until": "1942-09-15",
       "why": "Mined off Lingayen in December 1941; under repair"
+    },
+    {
+      "ship": "taigei",
+      "base": "yokosuka",
+      "until": "1942-11-30",
+      "why": "At Yokosuka Navy Yard being rebuilt as the light carrier Ryuho, and hit there in the raid of 18 April",
+      "rebuilding": "ryuho"
     }
   ],
   "elsewhere": [

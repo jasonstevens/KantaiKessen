@@ -1,0 +1,68 @@
+{
+  "name": "Taigei",
+  "navy": "japan",
+  "type": "tender",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 10000,
+    "fullLoadTons": 14400
+  },
+  "dimensions": {
+    "lengthM": 215.6,
+    "beamM": 18.1,
+    "draughtM": 5.3
+  },
+  "machinery": {
+    "shaftHorsepower": 13000,
+    "shafts": 2,
+    "boilers": 4,
+    "maxSpeedKnots": 18.5,
+    "diesel": true
+  },
+  "fuel": {
+    "tons": 2000,
+    "enduranceNmi": 10000,
+    "atKnots": 16
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 2,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "ijn-12-7cm-40-type-89",
+      "mounts": 2,
+      "barrels": 2,
+      "placing": "centreline",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-13mm-76-type-93",
+      "mounts": 6,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 440,
+  "sources": [
+    "Made from classes/jingei.json with the changes of the rebuild, from memory of the ships' standard histories; not held against a source in this session."
+  ],
+  "notes": "UNSURE: her state after the rebuild is from memory, with no source open: the guns and their numbers, the displacement and the speed are as remembered."
+}

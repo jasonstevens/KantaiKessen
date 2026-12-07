@@ -1,0 +1,124 @@
+{
+  "name": "Maya (anti-aircraft cruiser)",
+  "navy": "japan",
+  "type": "heavyCruiser",
+  "asOf": "1944-04-09",
+  "displacement": {
+    "standardTons": 13350,
+    "fullLoadTons": 15160
+  },
+  "dimensions": {
+    "lengthM": 203.76,
+    "beamM": 19,
+    "draughtM": 6.11
+  },
+  "machinery": {
+    "shaftHorsepower": 130000,
+    "shafts": 4,
+    "boilers": 12,
+    "maxSpeedKnots": 35.5
+  },
+  "fuel": {
+    "tons": 2645,
+    "enduranceNmi": 8000,
+    "atKnots": 14
+  },
+  "armour": {
+    "belt": 127,
+    "deck": 46,
+    "turretFace": 25,
+    "barbette": 38,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 9,
+    "engineRooms": 4,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 2.5,
+    "centrelineBulkhead": true
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "ijn-20cm-50-3rd-year-type-no-2",
+      "barrels": 2,
+      "station": 0.12,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 55,
+      "roundsPerGun": 120
+    },
+    {
+      "name": "2",
+      "gun": "ijn-20cm-50-3rd-year-type-no-2",
+      "barrels": 2,
+      "station": 0.18,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 55,
+      "roundsPerGun": 120
+    },
+    {
+      "name": "4",
+      "gun": "ijn-20cm-50-3rd-year-type-no-2",
+      "barrels": 2,
+      "station": 0.79,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 55,
+      "roundsPerGun": 120
+    },
+    {
+      "name": "5",
+      "gun": "ijn-20cm-50-3rd-year-type-no-2",
+      "barrels": 2,
+      "station": 0.86,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 55,
+      "roundsPerGun": 120
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "ijn-12-7cm-40-type-89",
+      "mounts": 6,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 13,
+      "barrels": 3,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 9,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "ijn-61cm-type-93",
+      "mounts": 4,
+      "tubes": 4,
+      "placing": "sides",
+      "reloads": 0
+    }
+  ],
+  "aircraft": {
+    "carried": 2,
+    "catapults": 2,
+    "floatplane": "e13a1"
+  },
+  "crew": 773,
+  "sources": [
+    "Made from classes/maya.json with the changes of the rebuild, from memory of the ships' standard histories; not held against a source in this session."
+  ],
+  "notes": "UNSURE: her state after the rebuild is from memory, with no source open: the guns and their numbers, the displacement and the speed are as remembered."
+}

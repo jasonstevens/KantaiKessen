@@ -259,8 +259,12 @@ day they entered service, and a type follows only an older one.
 
 - **Base oil and supplies** (`oil`, `suppliesPerDay` on 53 bases): from memory, with no source open: UNSURE. They
   are of the right order (Palembang's fields far above Tarakan's, Pearl Harbor's tank farm) and no better.
-- **Rebuilds** (`chitose-chitose-carrier`, `chiyoda-chitose-carrier`, `ise-ise-hybrid`, `hyuga-ise-hybrid`, and the
-  `ise-hybrid` class): the days each went into the yard and came out are from memory: UNSURE.
+- **Rebuilds** (`rebuilds` on 17 ships, 7 December 2026): the day each is open from, the days it takes and its
+  yards are from memory: UNSURE. So are the twelve class records made for them, each from the class before it
+  with the rebuild's changes as remembered (`mogami-aircraft-cruiser`, `tennessee-rebuilt`,
+  `west-virginia-rebuilt`, `nevada-rebuilt`, `saratoga-rebuilt`, `maya-anti-aircraft`, `isuzu-anti-aircraft`,
+  `kitakami-transport`, `kitakami-kaiten`) or from a like ship with the remembered size and speed (`taigei`,
+  `argentina-maru`, `scharnhorst-liner`), and where Taigei and Argentina Maru lay on each opening day.
 - **Generated**, where there is no record in the data: a new carrier's air group, the staff's patrol stations, and
   every rate in `doc/simulation/logistics.md`, `submarines.md` and `land.md`.
 

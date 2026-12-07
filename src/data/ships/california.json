@@ -3,6 +3,17 @@
   "class": "tennessee",
   "navy": "unitedStates",
   "commissioned": "1921-08-10",
+  "rebuilds": [
+    {
+      "class": "tennessee-rebuilt",
+      "from": "1942-10-20",
+      "days": 468,
+      "yards": [
+        "puget-sound",
+        "san-francisco"
+      ]
+    }
+  ],
   "sensors": [
     {
       "sensor": "usn-cxam",
@@ -25,7 +36,8 @@
   },
   "sources": [
     "Wikipedia, \"USS California (BB-44)\", and the Dictionary of American Naval Fighting Ships entry it follows.",
-    "Wikipedia, \"CXAM radar\": the ships the first six CXAM and fourteen CXAM-1 sets went to."
+    "Wikipedia, \"CXAM radar\": the ships the first six CXAM and fourteen CXAM-1 sets went to.",
+    "The days her rebuild was open, how long it took and the yards are from memory, with no source open: UNSURE."
   ],
   "notes": "Her CXAM was taken out after she sank at Pearl Harbor, and went to Hornet in the summer of 1942. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

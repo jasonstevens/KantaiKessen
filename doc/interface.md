@@ -9,7 +9,9 @@
   zooms are the builder's, `BASE_NAMES_SCALE` in `src/ui/chart/draw.ts`). One that holds the player's ships, or
   is selected, is named at any zoom. Where names would overlap the greater place is written, and the grid's own
   labels give way to any name. Clicking one opens its panel: who holds it, its
-  position, and the player's ships there by type, with those laid up and the day each is fit for sea. An enemy
+  position, and the player's ships there by type, with those laid up and the day each is fit for sea, and for a
+  ship with a rebuild open what she could become, where and how long, or "Rebuild as ..." where she lies at one
+  of its yards (then "Rebuild" or "Not now", since it can't be cancelled). An enemy
   base shows only who holds it.
 - **Save and load:** "Save game" in the top bar at any time, paused or running, under a name the player gives it;
   "Load game" there and on the setup screen lists the saves (name, side, start date, the war's date, when saved),
@@ -246,7 +248,8 @@ From 1,500 pixels to a degree every ship of the side's is drawn from above, to s
   opens its contact, or with the conn of a ship gives her that target.
 - **Task force panel, "In action":** "Battle view", "Fight on its own", "Course (degrees)", "Battle speed
   (knots)", "Formation", "Target", "Hold fire" and "Launch torpedoes".
-- **Ship panel** (a ship's name in any ship list): class, type, course, speed, fuel, target and fire control
+- **Ship panel** (a ship's name in any ship list): class, "Rebuild" (what she could be rebuilt as, where and how
+  long, once it is open), type, course, speed, fuel, target and fire control
   solution; "Take the conn" while her task force is in action, then "Course (degrees)", "Speed (knots)", "Target",
   "Fire torpedoes" and "Release the conn"; "Main battery" and "Torpedoes" with what is left in each.
 - **Damage control** in the ship panel: her compartments from bow to stern (above the waterline, and port, centre

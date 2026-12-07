@@ -1,0 +1,33 @@
+{
+  "name": "Scharnhorst",
+  "class": "scharnhorst-liner",
+  "navy": "japan",
+  "commissioned": "1942-09-21",
+  "joins": {
+    "date": "1942-09-21",
+    "base": "kobe",
+    "fix": "estimated"
+  },
+  "rebuilds": [
+    {
+      "class": "shinyo",
+      "from": "1942-09-21",
+      "days": 450,
+      "yards": [
+        "kure",
+        "sasebo",
+        "yokosuka"
+      ],
+      "name": "Shinyo"
+    }
+  ],
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-11-17"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese aircraft carrier Shin'yō\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Her earlier state and service are from memory, with no source open: UNSURE.",
+    "The days her rebuild was open, how long it took and the yards are from memory, with no source open: UNSURE."
+  ]
+}

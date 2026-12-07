@@ -3,6 +3,18 @@
   "class": "maya",
   "navy": "japan",
   "commissioned": "1932-06-30",
+  "rebuilds": [
+    {
+      "class": "maya-anti-aircraft",
+      "from": "1943-12-05",
+      "days": 126,
+      "yards": [
+        "kure",
+        "sasebo",
+        "yokosuka"
+      ]
+    }
+  ],
   "sensors": [
     {
       "sensor": "ijn-type-21",
@@ -20,7 +32,8 @@
   },
   "sources": [
     "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Maya: Tabular Record of Movement\" (maya_t.htm).",
-    "Wikipedia, \"Japanese cruiser Maya\", and the works it cites."
+    "Wikipedia, \"Japanese cruiser Maya\", and the works it cites.",
+    "The days her rebuild was open, how long it took and the yards are from memory, with no source open: UNSURE."
   ],
   "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

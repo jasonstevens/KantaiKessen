@@ -329,7 +329,8 @@
       "ship": "california",
       "base": "pearl-harbor",
       "until": "1944-01-31",
-      "why": "Torpedoed twice and bombed on 7 December and settling on the bottom over the next three days; refloated 25 March 1942, docked 9 April to 9 June, sailed for Puget Sound under her own power on 10 October 1942 and was rebuilt there, finishing on 31 January 1944."
+      "why": "Torpedoed twice and bombed on 7 December and settling on the bottom over the next three days; refloated 25 March 1942, docked 9 April to 9 June, sailed for Puget Sound under her own power on 10 October 1942 and was rebuilt there, finishing on 31 January 1944.",
+      "rebuilding": "tennessee-rebuilt"
     },
     {
       "ship": "colorado",
@@ -347,7 +348,8 @@
       "ship": "nevada",
       "base": "pearl-harbor",
       "until": "1942-10-31",
-      "why": "Torpedoed and bombed while under way on 7 December and beached. Refloated 12 February 1942, patched at Pearl Harbor and steamed to Puget Sound in the spring; repaired and modernised there by October 1942 (only the month is recorded in the sources read, so the last day is given)."
+      "why": "Torpedoed and bombed while under way on 7 December and beached. Refloated 12 February 1942, patched at Pearl Harbor and steamed to Puget Sound in the spring; repaired and modernised there by October 1942 (only the month is recorded in the sources read, so the last day is given).",
+      "rebuilding": "nevada-rebuilt"
     },
     {
       "ship": "pennsylvania",
@@ -365,7 +367,8 @@
       "ship": "west-virginia",
       "base": "pearl-harbor",
       "until": "1944-07-12",
-      "why": "Sunk at her berth by torpedoes and bombs on 7 December. Refloated 17 May 1942, docked 9 June, later steamed to Puget Sound and was rebuilt there; her trials ended on 12 July 1944 and she left for Hawaii in September."
+      "why": "Sunk at her berth by torpedoes and bombs on 7 December. Refloated 17 May 1942, docked 9 June, later steamed to Puget Sound and was rebuilt there; her trials ended on 12 July 1944 and she left for Hawaii in September.",
+      "rebuilding": "west-virginia-rebuilt"
     },
     {
       "ship": "raleigh",

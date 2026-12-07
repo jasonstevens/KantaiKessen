@@ -650,6 +650,20 @@
         "ro-68"
       ],
       "notes": "Placed by rule (b5): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
+    },
+    {
+      "base": "kure",
+      "ships": [
+        "taigei"
+      ],
+      "notes": "Taigei, the submarine depot ship, before she went to Yokosuka on 20 December to be made a carrier. UNSURE: placed at Kure from memory."
+    },
+    {
+      "base": "yokosuka",
+      "ships": [
+        "argentina-maru"
+      ],
+      "notes": "Argentina Maru, taken up as a naval transport. UNSURE: placed at Yokosuka from memory."
     }
   ],
   "laidUp": [],

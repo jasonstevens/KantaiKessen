@@ -1,0 +1,116 @@
+{
+  "name": "Nevada (as rebuilt)",
+  "navy": "unitedStates",
+  "type": "battleship",
+  "asOf": "1942-10-31",
+  "displacement": {
+    "standardTons": 30500,
+    "fullLoadTons": 33901
+  },
+  "dimensions": {
+    "lengthM": 177.7,
+    "beamM": 32.9,
+    "draughtM": 9
+  },
+  "machinery": {
+    "shaftHorsepower": 25000,
+    "shafts": 2,
+    "boilers": 6,
+    "maxSpeedKnots": 20
+  },
+  "fuel": {
+    "tons": 6274,
+    "enduranceNmi": 15700,
+    "atKnots": 10
+  },
+  "armour": {
+    "belt": 343,
+    "deck": 127,
+    "turretFace": 457,
+    "barbette": 330,
+    "conningTower": 406
+  },
+  "layout": {
+    "boilerRooms": 6,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 1.9,
+    "centrelineBulkhead": true
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "usn-14in-45-mark-8",
+      "barrels": 3,
+      "station": 0.2,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 100
+    },
+    {
+      "name": "2",
+      "gun": "usn-14in-45-mark-8",
+      "barrels": 2,
+      "station": 0.28,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 100
+    },
+    {
+      "name": "3",
+      "gun": "usn-14in-45-mark-8",
+      "barrels": 2,
+      "station": 0.68,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 100
+    },
+    {
+      "name": "4",
+      "gun": "usn-14in-45-mark-8",
+      "barrels": 3,
+      "station": 0.76,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 100
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "usn-5in-38-mark-12",
+      "mounts": 8,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-40mm-56-bofors",
+      "mounts": 8,
+      "barrels": 4,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-20mm-70-oerlikon",
+      "mounts": 40,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 3,
+    "catapults": 2,
+    "floatplane": "os2u-3"
+  },
+  "crew": 2100,
+  "sources": [
+    "Made from classes/nevada.json with the changes of the rebuild, from memory of the ships' standard histories; not held against a source in this session."
+  ],
+  "notes": "UNSURE: her state after the rebuild is from memory, with no source open: the guns and their numbers, the displacement and the speed are as remembered."
+}

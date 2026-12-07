@@ -1,0 +1,29 @@
+{
+  "name": "Argentina Maru",
+  "class": "argentina-maru",
+  "navy": "japan",
+  "commissioned": "1939-05-31",
+  "rebuilds": [
+    {
+      "class": "kaiyo",
+      "from": "1942-12-10",
+      "days": 348,
+      "yards": [
+        "kure",
+        "nagasaki",
+        "sasebo",
+        "yokosuka"
+      ],
+      "name": "Kaiyo"
+    }
+  ],
+  "fate": {
+    "kind": "survived",
+    "how": "Sold to the Imperial Japanese Navy"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese aircraft carrier Kaiyō\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Her earlier state and service are from memory, with no source open: UNSURE.",
+    "The days her rebuild was open, how long it took and the yards are from memory, with no source open: UNSURE."
+  ]
+}

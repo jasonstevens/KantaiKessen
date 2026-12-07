@@ -19,6 +19,7 @@ interface BasePanelProps {
   bases: readonly BaseView[]
   onForm: (shipIds: string[], name: string, loading: Loading) => void
   onMoveFlotilla: (flotillaId: number, baseId: string, suppliesTons: number) => void
+  onRebuild: (shipId: string, classId: string) => void
   /** Its air operations, where the side has aircraft there. */
   air?: ReactNode
 }
@@ -65,6 +66,7 @@ export function BasePanel(props: BasePanelProps) {
             else next.delete(shipId)
             setChosen(next)
           }}
+          onRebuild={props.onRebuild}
         />
       )}
       {base.side === side && (able.length > 0 || base.shipping.length > 0) && (

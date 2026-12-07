@@ -1,0 +1,87 @@
+{
+  "name": "Saratoga (as rebuilt)",
+  "navy": "unitedStates",
+  "type": "fleetCarrier",
+  "asOf": "1942-05-22",
+  "displacement": {
+    "standardTons": 36000,
+    "fullLoadTons": 43055
+  },
+  "dimensions": {
+    "lengthM": 270.7,
+    "beamM": 32.3,
+    "draughtM": 9.3
+  },
+  "machinery": {
+    "shaftHorsepower": 180000,
+    "shafts": 4,
+    "boilers": 16,
+    "maxSpeedKnots": 33.25
+  },
+  "fuel": {
+    "tons": 6688,
+    "enduranceNmi": 10000,
+    "atKnots": 10
+  },
+  "armour": {
+    "belt": 178,
+    "deck": 51,
+    "turretFace": 19,
+    "barbette": 0,
+    "conningTower": 57
+  },
+  "layout": {
+    "boilerRooms": 16,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 4,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "usn-5in-38-mark-12",
+      "mounts": 4,
+      "barrels": 2,
+      "placing": "centreline",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-5in-38-mark-12",
+      "mounts": 8,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-1-1in-75-mark-1",
+      "mounts": 9,
+      "barrels": 4,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-20mm-70-oerlikon",
+      "mounts": 32,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 78,
+    "catapults": 0,
+    "flightDeck": {
+      "lengthM": 264,
+      "widthM": 32.3,
+      "lifts": 2,
+      "hangarDecks": 1
+    }
+  },
+  "crew": 2791,
+  "sources": [
+    "Made from classes/lexington.json with the changes of the rebuild, from memory of the ships' standard histories; not held against a source in this session."
+  ],
+  "notes": "UNSURE: her state after the rebuild is from memory, with no source open: the guns and their numbers, the displacement and the speed are as remembered."
+}

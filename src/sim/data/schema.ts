@@ -277,8 +277,11 @@ export const shipSchema = z.strictObject({
    */
   joins: z.strictObject({ date, base: id, fix: z.enum(['recorded', 'estimated']) }).optional(),
   leaves: date.optional(),
-  /** The ship she was rebuilt from, where she is one ship under two classes: she joins only if that ship lived to go into the yard. */
-  convertedFrom: id.optional(),
+  /**
+   * The classes she could be rebuilt as, in date order: each open from a day, taking so many days, at the yards
+   * named, and under a new name where she took one (`doc/simulation/logistics.md`, "Rebuilds as an order").
+   */
+  rebuilds: z.array(z.strictObject({ class: id, from: date, days: z.number().int().positive(), yards: z.array(id).min(1), name: z.string().min(1).optional() })).min(1).optional(),
   /** The radar sets she carried, each from the day it was fitted until the day it was taken out, if it was. */
   sensors: z.array(z.strictObject({ sensor: id, from: date, until: date.optional() })).optional(),
   /** What became of it, for the score against history; the war itself may go otherwise. */
@@ -360,6 +363,8 @@ const scenarioLaidUp = z.strictObject({
   /** The day it was fit for sea again in the event. */
   until: date,
   why: z.string().min(1),
+  /** The class she is being rebuilt as, where that is why she is laid up: she comes out as it. */
+  rebuilding: id.optional(),
 })
 
 /** A ship in commission that is outside the chart or not yet assigned to the theatre. */

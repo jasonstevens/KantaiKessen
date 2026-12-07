@@ -1,10 +1,11 @@
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import { type EnemyMark, NO_OUTLINE, type ShipDetail, type ShipView, type TaskForceView } from '../../sim/view.ts'
 import { formatBearing } from '../format.ts'
 import { SHIP_TYPE_LABELS } from '../labels.ts'
 import { ShipTypeSymbol } from '../symbols/ShipTypeSymbol.tsx'
 import { DamageControl } from './DamageControl.tsx'
 import { FlightDeck } from './FlightDeck.tsx'
+import { rebuildNote } from './ShipList.tsx'
 import { fuelPercent, shipTitle } from './ShipList.tsx'
 
 interface ShipPanelProps {
@@ -52,6 +53,12 @@ export function ShipPanel(props: ShipPanelProps) {
       <dl>
         <dt>Class</dt>
         <dd>{ship.className} class</dd>
+        {ship.rebuilds?.map(rebuild => (
+          <Fragment key={rebuild.class}>
+            <dt>Rebuild</dt>
+            <dd>{rebuildNote(rebuild)}</dd>
+          </Fragment>
+        ))}
         <dt>Type</dt>
         <dd>{SHIP_TYPE_LABELS[ship.type].one}</dd>
         <dt>Course</dt>
