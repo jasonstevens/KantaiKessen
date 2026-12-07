@@ -293,8 +293,9 @@ None recorded.
     cruisers; which ones was the builder's choice. The Myoko class (ONI 41-42's "Nachi class") and the Takao
     class (its "Atago class") are traced from their sheets of October 1942, first tracings with the bridge
     tiers simplified and torpedo tubes, light guns and boats left out. Maya and Chokai are drawn from Takao's
-    record. Still likenesses among the cruisers: the Aoba and Furutaka classes (their sheets are in the same
-    manual), every Japanese light cruiser but the Nagara class, and every Allied cruiser.
+    record. The Aoba and Furutaka classes followed the same day ("Do Aobo and
+    Furataka"), from their sheets of December 1942 and April 1943. Still likenesses among the cruisers: every
+    Japanese light cruiser but the Nagara class, and every Allied cruiser.
   - **Refits are not drawn yet.** A traced record is one state of a class (`asOf`), keyed by class alone, so
     Mogami is a ten-gun cruiser all war. Raised by the user; how to handle it is with them.
 - **Step 10:** the score against history, the ending and "War" are in (`doc/simulation/war.md`, "As built").

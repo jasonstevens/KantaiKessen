@@ -200,7 +200,8 @@ From 1,500 pixels to a degree every ship of the side's is drawn from above, to s
   taken lower than 40 degrees so shadows don't swallow her. A picture is drawn once for a class, a size, a
   paint and a sun, and kept (`sprite.ts`), so a fleet costs a picture each to draw.
   - **Traced classes** are drawn from their plans (`records/`, one file a class; `art/plans/README.md`).
-    Japanese: the Asashio class (and the Kagero class, which the manual took to be like her), the Fuso class,
+    Japanese: the Aoba class, the Asashio class (and the Kagero class, which the manual took to be like her),
+    the Furutaka class, the Fuso class,
     the Hiyo class, Hosho, the Ise class as battleships and again with their flight deck, the Kongo class, the
     Mogami class (as heavy cruisers, before Mogami's rebuilding in 1943), the Myoko class, the Nagara class (and Abukuma), the
     Nagato class, Ryuho, Ryujo, the Shokaku class (as a wartime manual drew it, not as built), the Takao class

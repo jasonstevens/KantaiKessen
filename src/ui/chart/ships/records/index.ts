@@ -1,8 +1,10 @@
 import type { ShipRecord } from '../record.ts'
 import { akagi } from './akagi.ts'
+import { aoba } from './aoba.ts'
 import { asashio } from './asashio.ts'
 import { colorado } from './colorado.ts'
 import { essex } from './essex.ts'
+import { furutaka } from './furutaka.ts'
 import { fuso } from './fuso.ts'
 import { hiryu } from './hiryu.ts'
 import { hiyo } from './hiyo.ts'
@@ -40,9 +42,11 @@ import { enterprise } from './yorktown.ts'
 export const TRACED: Readonly<Record<string, ShipRecord>> = {
   abukuma: nagara,
   akagi,
+  aoba,
   asashio,
   colorado,
   essex,
+  furutaka,
   fuso,
   hiryu,
   hiyo,
