@@ -5,14 +5,14 @@ import { WARSHIP_VALUE } from '../combat/submarine.ts'
 import { applyCommand } from '../command.ts'
 import { nextRandom } from '../core/random.ts'
 import { timeOfDate } from '../data/check.ts'
-import type { GameData, ShipType } from '../data/schema.ts'
+import type { Base, GameData, ShipType } from '../data/schema.ts'
 import { isUnnamed } from '../data/ships.ts'
 import type { Contact } from '../detect/contacts.ts'
 import { tell } from '../detect/messages.ts'
 import { orderLanding } from '../land/invasion.ts'
 import { ALONGSIDE_NMI, type Loading, enterPort, formTaskForce, fuelShips, joinTaskForces, sailTo, staffRunsConvoys } from '../logistics/convoy.ts'
 import { classOf, maxSpeedKnots, rangeNmi, shipsById } from '../logistics/fuel.ts'
-import { OFF_BASE_NMI, SECONDS_PER_DAY, addTroops, carries, menOf, settleCargo } from '../logistics/supply.ts'
+import { BUILDERS, OFF_BASE_NMI, SECONDS_PER_DAY, addTroops, carries, hasStrip, menOf, settleCargo } from '../logistics/supply.ts'
 import type { BaseState, ShipState, SimState, Troops, World } from '../state.ts'
 import type { Mission, Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, bearingDegrees, destination, distanceNmi } from '../world/geometry.ts'
@@ -610,6 +610,14 @@ export function dayOfTheatre(state: SimState, world: World): void {
     for (const base of state.bases) {
       if (base.side !== side || !base.ashore || missions.some(mission => mission.kind === 'reinforce' && mission.base === base.id)) continue
       launch(state, world, side, base, Math.max(500, Math.round(menOf(base.ashore.troops) * 0.5)), 'reinforce')
+    }
+
+    // A base with a site for a strip, due by now and with too few men to build it, is sent builders: one such party a day.
+    for (const base of state.bases) {
+      const strip = data.bases[base.id]?.airfield
+      if (base.side !== side || base.ashore || !strip?.land || strip.landFrom === undefined || timeOfDate(strip.landFrom) > state.time) continue
+      if (hasStrip(state, data.bases[base.id] as Base, base) || menOf(base.garrison) >= BUILDERS || missions.some(mission => mission.kind === 'reinforce' && mission.base === base.id)) continue
+      if (launch(state, world, side, base, BUILDERS, 'reinforce')) break
     }
 
     // Landings on the bases that are due.

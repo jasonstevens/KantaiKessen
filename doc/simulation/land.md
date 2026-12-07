@@ -25,6 +25,11 @@ Code in `src/sim/land/invasion.ts`; the order is `Land`. Every rate is a judgeme
   aircraft there are lost.
 - **Construction.** Where a base has a site for a strip and none built, 500 men with supplies build one: 30 days
   for the Allies, 60 for Japan.
+  The staff sends builders (7 December 2026): a base of its side with a site, on or after the day history has the
+  strip fit to fly from (`landFrom`), and fewer than 500 men there, is sent a reinforcement of at least that many
+  from the nearest base that can spare them, one such party a day (`dayOfTheatre` in `src/sim/ai/theatre.ts`).
+  Before, bases held from the start with no garrison (Espiritu Santo, Adak) never got their strips. It sends
+  whole formations as any reinforcement does, so a site may get far more men than it needs.
 - **Not built:** coastal and anti-aircraft guns, air support in the fight ashore, shore bombardment of a
   garrison, and the enemy's own invasions, which wait for the theatre AI (step 9).
 

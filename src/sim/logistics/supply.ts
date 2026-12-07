@@ -42,7 +42,7 @@ const BUILD_DAYS: Record<Side, number> = {
   japan: 60,
 }
 /** Building needs this many men ashore. */
-const BUILDERS = 500
+export const BUILDERS = 500
 
 /** Troops a warship takes as a fast transport, where her class's data gives no figure. */
 const FAST_TROOPS: Partial<Record<ShipType, number>> = {
