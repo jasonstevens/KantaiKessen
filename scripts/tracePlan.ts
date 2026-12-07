@@ -105,6 +105,28 @@ const SOURCES: Record<string, Source> = {
       { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
     ],
   },
+  benson: {
+    file: 'benson-fm-30-50.jpg',
+    blur: 1,
+    paper: 120,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 120, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  brooklyn: {
+    file: 'brooklyn-fm-30-50.jpg',
+    blur: 1,
+    paper: 120,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 120, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   chitose: {
     file: 'chitose-oni-41-42.jpg',
     blur: 2,
@@ -130,6 +152,17 @@ const SOURCES: Record<string, Source> = {
   },
   essex: {
     file: 'essex-fm-30-50-1943.jpg',
+    blur: 1,
+    paper: 120,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 120, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  farragut: {
+    file: 'farragut-fm-30-50.jpg',
     blur: 1,
     paper: 120,
     tolerance: 0.6,
@@ -173,6 +206,17 @@ const SOURCES: Record<string, Source> = {
       { name: 'light', tone: 174, side: 'above', minArea: 120 },
       { name: 'lit', tone: 137, side: 'above', minArea: 400 },
       { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
+    ],
+  },
+  gridley: {
+    file: 'gridley-fm-30-50.jpg',
+    blur: 1,
+    paper: 120,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 120, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
   hatsuharu: {
@@ -293,6 +337,17 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  mahan: {
+    file: 'mahan-fm-30-50.jpg',
+    blur: 1,
+    paper: 120,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 120, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   mizuho: {
     file: 'mizuho-oni-41-42.jpg',
     blur: 2,
@@ -390,6 +445,17 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  'new-orleans': {
+    file: 'new-orleans-fm-30-50.jpg',
+    blur: 1,
+    paper: 120,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 120, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   'north-carolina': {
     file: 'north-carolina-fm-30-50-1943.jpg',
     blur: 1,
@@ -401,8 +467,52 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  northampton: {
+    file: 'northampton-fm-30-50.jpg',
+    blur: 1,
+    paper: 120,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 120, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   pennsylvania: {
     file: 'pennsylvania-fm-30-50.jpg',
+    blur: 1,
+    paper: 120,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 120, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  pensacola: {
+    file: 'pensacola-fm-30-50.jpg',
+    blur: 1,
+    paper: 120,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 120, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  porter: {
+    file: 'porter-fm-30-50.jpg',
+    blur: 1,
+    paper: 120,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 120, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  portland: {
+    file: 'portland-fm-30-50.jpg',
     blur: 1,
     paper: 120,
     tolerance: 0.6,

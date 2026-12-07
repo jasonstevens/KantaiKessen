@@ -4,12 +4,16 @@ import { akatsuki } from './akatsuki.ts'
 import { akizuki } from './akizuki.ts'
 import { aoba } from './aoba.ts'
 import { asashio } from './asashio.ts'
+import { benson } from './benson.ts'
+import { brooklyn } from './brooklyn.ts'
 import { chitose } from './chitose.ts'
 import { colorado } from './colorado.ts'
 import { essex } from './essex.ts'
+import { farragut } from './farragut.ts'
 import { fubuki } from './fubuki.ts'
 import { furutaka } from './furutaka.ts'
 import { fuso } from './fuso.ts'
+import { gridley } from './gridley.ts'
 import { hatsuharu } from './hatsuharu.ts'
 import { hiryu } from './hiryu.ts'
 import { hiyo } from './hiyo.ts'
@@ -22,6 +26,7 @@ import { kaga } from './kaga.ts'
 import { kent } from './kent.ts'
 import { kongo } from './kongo.ts'
 import { lexington } from './lexington.ts'
+import { mahan } from './mahan.ts'
 import { mizuho } from './mizuho.ts'
 import { mogami } from './mogami.ts'
 import { mutsuki } from './mutsuki.ts'
@@ -30,8 +35,13 @@ import { nagara } from './nagara.ts'
 import { nagato } from './nagato.ts'
 import { nevada } from './nevada.ts'
 import { newMexico } from './new-mexico.ts'
+import { newOrleans } from './new-orleans.ts'
 import { northCarolina } from './north-carolina.ts'
+import { northampton } from './northampton.ts'
 import { pennsylvania } from './pennsylvania.ts'
+import { pensacola } from './pensacola.ts'
+import { porter } from './porter.ts'
+import { portland } from './portland.ts'
 import { ryuho } from './ryuho.ts'
 import { ryujo } from './ryujo.ts'
 import { sendai } from './sendai.ts'
@@ -58,13 +68,20 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   akizuki,
   aoba,
   asashio,
+  bagley: gridley,
+  benham: gridley,
+  benson,
+  brooklyn,
   canberra: kent,
   chitose,
   colorado,
   essex,
+  farragut,
   fubuki,
   furutaka,
   fuso,
+  gleaves: benson,
+  gridley,
   hatsuharu,
   hiryu,
   hiyo,
@@ -79,6 +96,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   kent,
   kongo,
   lexington,
+  mahan,
   maya: takao,
   mizuho,
   mogami,
@@ -88,20 +106,28 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   nagato,
   nevada,
   'new-mexico': newMexico,
+  'new-orleans': newOrleans,
   nisshin: mizuho,
   'north-carolina': northCarolina,
+  northampton,
   pennsylvania,
+  pensacola,
+  porter,
+  portland,
   ryuho,
   ryujo,
   sendai,
   shiratsuyu,
   shokaku,
+  sims: gridley,
   soryu,
   'south-dakota': southDakota,
+  'st-louis': brooklyn,
   takao,
   tennessee,
   tenryu,
   tone,
+  tuscaloosa: newOrleans,
   unryu,
   warspite,
   wasp,
