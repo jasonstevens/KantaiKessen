@@ -46,7 +46,7 @@ interface Source {
    * `heights` (feet above the waterline, highest first), found in the columns `clear` of the ship; the waterline
    * and the scale are fitted through them, and her ends are the ends of what is darker than the paper below `deck`.
    */
-  profile?: { file: string; heights: number[]; clear: [number, number]; deck: number } | { file: string; waterlineLengthFt: number; deck: number }
+  profile?: { file: string; heights: number[]; clear: [number, number]; deck: number } | { file: string; waterlineLengthFt: number; deck: number; waterline?: number }
   /**
    * For a line drawing: spars drawn out over the ship's side are taken off the hull, which keeps nothing narrower
    * than twice this many pixels.
@@ -1093,6 +1093,19 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  // The Bureau of Ships' camouflage design for West Virginia as rebuilt, Measure 32 Design 7D (1944; Naval History
+  // and Heritage Command photo 80-G-109734, on Wikimedia Commons, public domain): a line plan under the dazzle's
+  // tones, cut from the sheet and enlarged fourfold. Only the hull is traced; the rest is read off it by hand.
+  'west-virginia-rebuilt': {
+    file: 'west-virginia-rebuilt-commons-1944.png',
+    profile: { file: 'west-virginia-rebuilt-commons-1944-profile.png', waterlineLengthFt: 600, deck: 20, waterline: 1080 },
+    blur: 2,
+    paper: 235,
+    tolerance: 0.8,
+    levels: [
+      { name: 'hull', tone: 235, side: 'below', minArea: 2000 },
+    ],
+  },
   yamato: {
     // Alexpl's drawing of her as of 7 April 1945 (Wikimedia Commons, CC BY-SA 3.0), shaded in greys over flat
     // colours: the planked deck's tan read as a tone of its own above the steel's greys.
@@ -1414,7 +1427,9 @@ async function trace(dataUrl: string, profileUrl: string | undefined, source: So
         start = -1
       }
     }
-    const waterline = best[1]!
+    // A side view in dazzle paint, its side light and dark in patches, has no band dark right across her: its
+    // waterline is given instead, as a row of the side view.
+    const waterline = source.profile.waterline ?? best[1]!
     const ends = (top: number, bottom: number, under?: number): [number, number] => {
       let stern = width
       let bow = 0

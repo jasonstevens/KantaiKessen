@@ -75,6 +75,7 @@ import { tone } from './tone.ts'
 import { unryu } from './unryu.ts'
 import { warspite } from './warspite.ts'
 import { wasp } from './wasp.ts'
+import { westVirginiaRebuilt } from './west-virginia-rebuilt.ts'
 import { yamato } from './yamato.ts'
 import { yamato1942 } from './yamato-1942.ts'
 import { yamato1944 } from './yamato-1944.ts'
@@ -169,6 +170,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   unryu,
   warspite,
   wasp,
+  'west-virginia-rebuilt': westVirginiaRebuilt,
   yamato,
   yorktown: enterprise,
   yubari,
