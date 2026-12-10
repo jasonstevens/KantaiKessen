@@ -17,6 +17,7 @@ import { fletcher } from './fletcher.ts'
 import { fubuki } from './fubuki.ts'
 import { furutaka } from './furutaka.ts'
 import { fuso } from './fuso.ts'
+import { fuso1942 } from './fuso-1942.ts'
 import { gridley } from './gridley.ts'
 import { hatsuharu } from './hatsuharu.ts'
 import { hiryu } from './hiryu.ts'
@@ -31,6 +32,7 @@ import { kaga } from './kaga.ts'
 import { kent } from './kent.ts'
 import { kingGeorgeV } from './king-george-v.ts'
 import { kongo } from './kongo.ts'
+import { kongo1942 } from './kongo-1942.ts'
 import { leander } from './leander.ts'
 import { lexington } from './lexington.ts'
 import { mahan } from './mahan.ts'
@@ -41,6 +43,7 @@ import { mutsuki } from './mutsuki.ts'
 import { myoko } from './myoko.ts'
 import { nagara } from './nagara.ts'
 import { nagato } from './nagato.ts'
+import { nagato1942 } from './nagato-1942.ts'
 import { nelson } from './nelson.ts'
 import { nevada } from './nevada.ts'
 import { newMexico } from './new-mexico.ts'
@@ -185,6 +188,12 @@ export interface DatedRecord {
 
 /** Records of a class at other dates than her own record, each class's in date order. */
 export const FITS: Readonly<Record<string, readonly DatedRecord[]>> = {
+  // Light guns added through 1943-44; her own record is as in October 1944.
+  fuso: [{ name: 'fuso-1942', until: Date.UTC(1944, 0, 1) / 1000, record: fuso1942 }],
+  // Hiei and Kirishima, lost in November 1942, never had Kongo's and Haruna's refits of 1943-44.
+  kongo: [{ name: 'kongo-1942', until: Date.UTC(1944, 0, 1) / 1000, record: kongo1942 }],
+  // Mutsu was lost in June 1943; Nagato's light guns were added in 1944.
+  nagato: [{ name: 'nagato-1942', until: Date.UTC(1944, 5, 1) / 1000, record: nagato1942 }],
   // Rebuilt at Mare Island, October 1942 to February 1943.
   pennsylvania: [{ name: 'pennsylvania-1943', from: Date.UTC(1943, 1, 1) / 1000, record: pennsylvania1943 }],
 }

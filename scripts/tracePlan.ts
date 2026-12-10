@@ -305,7 +305,19 @@ const SOURCES: Record<string, Source> = {
       { name: 'steel', tone: 60, side: 'above', minArea: 200 },
       { name: 'dark', tone: 40, side: 'below', minArea: 60 },
     ],
+  },  'fuso-1942': {
+    file: 'fuso-1942-oni-41-42.jpg',
+    blur: 2,
+    paper: 196,
+    tolerance: 0.8,
+    levels: [
+      { name: 'bright', tone: 208, side: 'above', minArea: 60 },
+      { name: 'light', tone: 174, side: 'above', minArea: 120 },
+      { name: 'lit', tone: 137, side: 'above', minArea: 400 },
+      { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
+    ],
   },
+
   gridley: {
     file: 'gridley-fm-30-50.jpg',
     blur: 1,
@@ -470,7 +482,22 @@ const SOURCES: Record<string, Source> = {
       { name: 'steel', tone: 90, side: 'above', minArea: 200 },
       { name: 'black', tone: 60, side: 'below', minArea: 60 },
     ],
+  },  'kongo-1942': {
+    file: 'kongo-1942-oni-41-42.jpg',
+    profile: { file: 'kongo-1942-oni-41-42-profile.jpg', heights: [135, 120, 105, 90, 75, 60, 45, 30], clear: [150, 900], deck: 26 },
+    blur: 2,
+    booms: 9,
+    faces: { blur: 2, tolerance: 8, merge: 4, sharp: 10, minArea: 300 },
+    paper: 196,
+    tolerance: 0.8,
+    levels: [
+      { name: 'bright', tone: 208, side: 'above', minArea: 60 },
+      { name: 'light', tone: 174, side: 'above', minArea: 120 },
+      { name: 'lit', tone: 137, side: 'above', minArea: 400 },
+      { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
+    ],
   },
+
   leander: {
     file: 'leander-fm-30-50-1943.jpg',
     blur: 1,
@@ -610,7 +637,20 @@ const SOURCES: Record<string, Source> = {
       { name: 'steel', tone: 60, side: 'above', minArea: 200 },
       { name: 'dark', tone: 40, side: 'below', minArea: 60 },
     ],
+  },  'nagato-1942': {
+    file: 'nagato-1942-oni-41-42.jpg',
+    profile: { file: 'nagato-1942-oni-41-42-profile.jpg', heights: [135, 120, 105, 90, 75, 60, 45], clear: [200, 1000], deck: 26 },
+    blur: 2,
+    paper: 196,
+    tolerance: 0.8,
+    levels: [
+      { name: 'bright', tone: 208, side: 'above', minArea: 60 },
+      { name: 'light', tone: 174, side: 'above', minArea: 120 },
+      { name: 'lit', tone: 137, side: 'above', minArea: 400 },
+      { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
+    ],
   },
+
   nelson: {
     // Emoscopes' (Andrew Arthur's) drawing of her as in 1931 (Wikimedia Commons, CC BY 2.5), in flat colours with
     // black outlines: the planked decks' yellow and the steel's grey each read as a tone of their own, the grey
