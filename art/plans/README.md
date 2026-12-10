@@ -103,7 +103,7 @@ brackets after it. Within a tier, classes are listed in name order, not ranked.
    off a gridded picture of the plan rather than the plan itself, and has no fit in `traced/`, so the gallery
    can't lay her on her plan.
 4. **From the written record.** No plan to trace; put together from recorded dimensions and descriptions, each
-   part marked `fromPlan: false` (`carrierFromRecord.ts`; see "No plan" below). Akagi, Hiryu, Kaga, Soryu.
+   part marked `offPlan` (`carrierFromRecord.ts`; see "No plan" below). Akagi, Hiryu, Kaga, Soryu.
 5. **Likeness of her type.** No record: every other class is drawn as a generic ship of her type until she is
    traced.
 
@@ -226,6 +226,28 @@ The checklist for the pictures, with the plan beside them:
 - Is every gun drawn as a gun, on its platform, as long as the plan draws it?
 - Are the decks timber and steel where they should be?
 - Laid on the plan with the Wipe, does every part sit on the plan's own lines?
+- Is every departure from the plan marked, with its source (the Departures view), and nothing the plan draws left
+  out without a `leftOut` entry saying why?
+
+## Where the record departs from the plan
+
+A plan is one source among others, and a recognition manual's is not always right: ONI 41-42 draws Shokaku with
+one funnel, and a photograph of her starboard side shows two. Where the written record or a photograph says
+otherwise, the record follows it, and says so, so that it is never a question afterwards which the drawing is
+from:
+
+- **A part the plan doesn't draw,** or draws otherwise, carries `offPlan` (`src/ui/chart/ships/record.ts`):
+  `plan: 'added'` or `plan: 'differs'` with `drawn`, what the plan draws instead; `source`, what the part is taken
+  from, named (her written record, a photograph and what it shows); and, where its kind doesn't say what it is,
+  `what` (a funnel drawn as a block).
+- **Something the plan draws that the record leaves out** goes in the record's `leftOut`, with where it is and the
+  source that says it wasn't there. Nothing the plan draws is dropped silently.
+- **Things no recognition plan draws** (arrester wires, painted lines, catapult tracks) are `added` too, their
+  source saying so.
+
+The gallery's "Departures from the plan" marks each of these on her picture, numbered, and lists them with their
+sources; `planCheck.ts` lists them too, and doesn't ask to confirm a round face inside what is left out on
+purpose. `shipShot.ts --marked` draws them.
 
 ## No plan
 
@@ -234,7 +256,7 @@ for them; FM 30-58, "Identification of Japanese Naval Vessels" (War Department, 
 `https://archive.org/details/Fm30-58-nsia`), has only solid black silhouettes: Kaga's overhead outline with
 three gun positions a side, the same drawing again for Akagi with her island on the wrong side, and a side view
 alone for the Soryu class. Their records are put together from the written record instead
-(`src/ui/chart/ships/records/carrierFromRecord.ts`), each part marked `fromPlan: false`, and are to be replaced
+(`src/ui/chart/ships/records/carrierFromRecord.ts`), each part marked `offPlan`, and are to be replaced
 by tracings when a plan turns up.
 
 Yamato, Taiho, Shinano and the Chitose class as carriers have no plan either, and are still likenesses of their

@@ -17,7 +17,8 @@
  *   planked deck raised above the lowest and running less than a quarter of her length (not a forecastle or
  *   quarterdeck) is listed to be confirmed against the plan.
  *
- * Prints each disagreement, and exits with 1 if there are any but the last kind, which are only to be confirmed.
+ * It also lists every departure the record marks from the plan (`offPlan`, `leftOut`) with its source, so each
+ * is seen to be meant. Prints each disagreement, and exits with 1 if there are any but the last kind, which are only to be confirmed.
  * What the plan was not traced for (faces, gratings, booms) is not checked, and is said so.
  */
 import { readFileSync } from 'node:fs'
@@ -175,6 +176,8 @@ for (const { id, circle } of rounds) {
     return each.box !== undefined && each.box[0] <= x && x <= each.box[1] && each.box[2] <= y && y <= each.box[3]
   })
   if (held) continue
+  // What the record leaves out on purpose, and says why.
+  if ((record.leftOut ?? []).some(({ at }) => at[0] <= x && x <= at[1] && at[2] <= y && y <= at[3])) continue
   const nearest = fittings.map(each => ({ ...each, off: Math.hypot(each.at[0] - x, each.at[1] - y) })).sort((a, b) => a.off - b.off)[0]
   const near = nearest && nearest.off < 1.5 ? `; the nearest fitting of the record is at (${round(nearest.at[0])}, ${round(nearest.at[1])})` : ''
   confirm.push(`${id}: the plan draws something round at (${round(x)}, ${round(y)}), radius ${round(r)}, and the record has nothing there${near}: a fitting missed, or a printed shadow or curved rail? Check it close up`)
@@ -192,6 +195,13 @@ for (const deck of planked) {
   if (deck.z - lowest > 6 && span(deck) < 25) confirm.push(`the deck ${deck.id} is planked ${round(deck.z - lowest)} feet above the lowest planked deck: the levels above the main decks are steel as a rule; confirm it on the plan`)
 }
 
+// Where the record departs from the plan, each with its source: listed, not judged, so that every departure is
+// seen to be meant (`art/plans/README.md`, "Where the record departs from the plan").
+const { departuresOf } = await import('../src/ui/chart/ships/departures.ts')
+for (const departure of departuresOf(record)) {
+  const how = departure.plan === 'added' ? 'added' : departure.plan === 'differs' ? `differs (the plan draws ${departure.drawn})` : 'left out'
+  console.log(`departs: ${departure.what}${departure.boxes.length > 1 ? ` (${departure.boxes.length})` : ''}, ${how}: ${departure.source}`)
+}
 for (const note of notes) console.log(`note: ${note}`)
 for (const problem of problems) console.log(`wrong: ${problem}`)
 for (const each of confirm) console.log(`confirm: ${each}`)

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { readData } from '../../../sim/data/readData.ts'
 import { outlineOf } from '../../../sim/view.ts'
 import { paintOf } from '../paint.ts'
+import { departuresOf } from './departures.ts'
 import { TRACED } from './records/index.ts'
 import { build } from './render.ts'
 import { coloursOf, recordOf } from './sprite.ts'
@@ -24,6 +25,18 @@ describe('the ships as drawn', () => {
           expect(x, classId).toBeLessThan(108)
           expect(Math.abs(y), classId).toBeLessThan(20)
         }
+      }
+    }
+  })
+
+  it('says, for every part not as her plan draws it, where it lies and what it is taken from instead', () => {
+    for (const [classId, shipClass] of Object.entries(data.classes)) {
+      const record = recordOf({ classId, type: shipClass.type, lengthM: shipClass.dimensions.lengthM, beamM: shipClass.dimensions.beamM, outline: outlineOf(data, shipClass) })
+      for (const departure of departuresOf(record)) {
+        expect(departure.source.trim().length, `${classId}: ${departure.what}`).toBeGreaterThan(0)
+        if (departure.plan === 'differs') expect(departure.drawn?.trim().length, `${classId}: ${departure.what}`).toBeGreaterThan(0)
+        expect(departure.boxes.length, `${classId}: ${departure.what}`).toBeGreaterThan(0)
+        for (const [x0, x1, y0, y1] of departure.boxes) expect(x1 >= x0 && y1 >= y0, `${classId}: ${departure.what}`).toBe(true)
       }
     }
   })

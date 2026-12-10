@@ -101,8 +101,8 @@ Each step ends in something that runs. Steps 3b and 5 to 8 can go to parallel se
     public domain on the Internet Archive and kept in `art/plans/sheets/`: Nagato from ONI 41-42
     "Japanese Naval Vessels" (October 1942); Enterprise's plan from FM 30-50 "Identification of United States
     Naval Vessels" (October 1941), her lifts and heights from ONI 54-R as printed in FM 30-50 of 1943. What
-    the plans don't show is marked `fromPlan: false` and can be switched off on the page: deck lines, arrester
-    wires, catapults and aircraft.
+    the plans don't show is marked `fromPlan: false` (since `offPlan`, with its source) and can be switched
+    off on the page: deck lines, arrester wires, catapults and aircraft.
   - **The study's verdict, and how tracing changes (the user, 5 December 2026):** the look is "exactly what
     I'm after"; the layouts are not good enough: "There's still a lot of inaccuracies on the Japanese ships."
     On Nagato: the secondary guns were drawn as domes on the deck where the plan has them in recesses in the

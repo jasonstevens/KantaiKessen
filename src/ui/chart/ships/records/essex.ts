@@ -6,7 +6,7 @@ import type { ShipRecord } from '../record.ts'
  * round it, with no hull under it: the deck's edge, three lifts, gun galleries and island are read off it over
  * a grid of hundredths of her length, her centre line taken as the middle of the deck's two ends, and the hull
  * under it is her recorded waterline beam. No arrester wires are drawn, and the ones here are added
- * (`fromPlan: false`). Heights are from the side view's scale.
+ * (`offPlan`). Heights are from the side view's scale.
  */
 export const essex: ShipRecord = {
   name: 'Essex class',
@@ -33,7 +33,7 @@ export const essex: ShipRecord = {
     { kind: 'lift', on: 'flight', x: 34.5, y: 0.3, length: 5.5, width: 5.4 },
     { kind: 'lift', on: 'flight', x: 55.9, y: -7.8, length: 6.8, width: 4 },
     { kind: 'lift', on: 'flight', x: 82.9, y: -0.1, length: 5.7, width: 5.6 },
-    { kind: 'wires', on: 'flight', fromPlan: false, from: 8, to: 28, count: 8, halfWidth: 5.4 },
+    { kind: 'wires', on: 'flight', offPlan: { plan: 'added', source: 'arrester gear, which recognition plans never draw: its span and number of wires approximate' }, from: 8, to: 28, count: 8, halfWidth: 5.4 },
     // The island: twin 5-inch mounts before and abaft it, the funnel, the bridge and the mast.
     { kind: 'block', id: 'island', rect: [37.4, 69.8, 3.6, 7.2], z0: 52, z: 60, colour: 'upper', receives: true },
     { kind: 'mount', rect: [37.6, 39.2, 4.2, 5.8], dir: 180, barrels: [[37.6, 4.7], [37.6, 5.3]], length: 1.4, z: 66 },

@@ -8,7 +8,8 @@ import type { GameData, Navy, ShipType } from '../../sim/data/schema.ts'
 import readme from '../../../art/plans/README.md?raw'
 import { CRAFT_KIND_LABELS, FATE_LABELS, NAVY_LABELS, SHIP_TYPE_LABELS, SHIP_TYPE_ORDER } from '../labels.ts'
 import { ShipTypeSymbol } from '../symbols/ShipTypeSymbol.tsx'
-import { Overhead, type Underlay } from './Overhead.tsx'
+import { departuresOf } from '../chart/ships/departures.ts'
+import { Overhead, recordFor, type Underlay } from './Overhead.tsx'
 import { type ClassEntry, type CraftEntry, type Entry, type Plan, formatDay, plansOf, registerOf, searchFor, shipsOf, titleOf } from './register.ts'
 
 const PLANS = plansOf(readme)
@@ -164,6 +165,11 @@ function ClassView({ data, entry }: { data: GameData; entry: ClassEntry }) {
   const { shipClass: c, plan } = entry
   const [mode, setMode] = useState<'both' | 'wipe'>('both')
   const [wipe, setWipe] = useState(0.5)
+  const [marked, setMarked] = useState(false)
+  const departures = useMemo(() => {
+    const record = recordFor(data, entry.id)
+    return record ? departuresOf(record) : []
+  }, [data, entry.id])
   const { url, fit, fitted } = usePlan(plan)
   const underlay = useMemo(() => (mode === 'wipe' && fit ? { ...fit, wipe } : undefined), [mode, fit, wipe])
   const title = titleOf(entry)
@@ -192,11 +198,16 @@ function ClassView({ data, entry }: { data: GameData; entry: ClassEntry }) {
           <button type="button" aria-pressed={mode === 'both'} onClick={() => setMode('both')}>Plan and render</button>
           <button type="button" aria-pressed={mode === 'wipe'} disabled={!fitted} title={fitted ? undefined : 'No tracing of a plan to lay her on'} onClick={() => setMode('wipe')}>Wipe</button>
         </div>
+        <div role="group" aria-label="Sources">
+          <button type="button" aria-pressed={marked} disabled={departures.length === 0} title={departures.length ? undefined : 'Drawn as her plan draws her throughout'} onClick={() => setMarked(!marked)}>
+            Departures from the plan{departures.length > 0 && ` (${departures.length})`}
+          </button>
+        </div>
       </div>
       {mode === 'wipe' && fitted ? (
         <figure className="gallery-picture">
           <div className="gallery-wipe">
-            <Overhead data={data} classId={entry.id} underlay={underlay} label={`${title} from overhead, laid on the plan`} />
+            <Overhead data={data} classId={entry.id} underlay={underlay} marked={marked} label={`${title} from overhead, laid on the plan`} />
             <input type="range" min={0} max={100} value={Math.round(wipe * 100)} aria-label="Wipe between the plan and the render" onChange={event => setWipe(Number(event.target.value) / 100)} />
           </div>
           <figcaption>Drag across to wipe between the plan and the game's drawing of her. The plan lies where the tracer fitted it, so her turrets and funnels lie on the plan's.</figcaption>
@@ -213,10 +224,26 @@ function ClassView({ data, entry }: { data: GameData; entry: ClassEntry }) {
             <figcaption><b>Reference plan</b> <span className="badge">{plan ? plan.manual : 'None'}</span> {plan && <span>{plan.source.split(':')[0]}</span>}</figcaption>
           </figure>
           <figure className="gallery-picture render">
-            <Overhead data={data} classId={entry.id} label={`${title} from overhead, as the game draws her`} />
+            <Overhead data={data} classId={entry.id} marked={marked} label={`${title} from overhead, as the game draws her`} />
             <figcaption><b>In the game, overhead</b> <span className="badge">{picture}</span> <span>In her paint of {formatDay(c.asOf)}</span></figcaption>
           </figure>
         </div>
+      )}
+      {marked && departures.length > 0 && (
+        <section aria-label="Departures from the plan">
+          <h3>Where she departs from her plan</h3>
+          <p className="gallery-note">Each is marked on her picture by its number. A plan is one source among others, and a recognition manual's is not always right.</p>
+          <ol className="gallery-departures">
+            {departures.map((departure, i) => (
+              <li key={i}>
+                <b>{departure.what}{departure.boxes.length > 1 ? ` (${departure.boxes.length})` : ''}</b>{' '}
+                <span className="badge">{departure.plan === 'added' ? 'Not in the plan' : departure.plan === 'differs' ? 'Differs from the plan' : 'Left out'}</span>{' '}
+                {departure.plan === 'differs' && <span>The plan draws {departure.drawn}. </span>}
+                <span>{departure.plan === 'leftOut' ? 'The plan draws it; left out on ' : 'From '}{departure.source}.</span>
+              </li>
+            ))}
+          </ol>
+        </section>
       )}
       <Figures data={data} entry={entry} />
       <Armament data={data} entry={entry} />

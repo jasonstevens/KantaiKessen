@@ -5,7 +5,7 @@ import type { ShipRecord } from '../record.ts'
  * are her flight deck, which it draws as a plain rectangle with her hull dashed in under it; the deck's edge,
  * her gun galleries, lifts and island are read off it over a grid of hundredths of that length. It is a
  * diagram, not a survey: no arrester wires, deck-edge lift or light guns are drawn, and the wires here are
- * added (`fromPlan: false`). Heights are from its side silhouette.
+ * added (`offPlan`). Heights are from its side silhouette.
  */
 export const wasp: ShipRecord = {
   name: 'Wasp',
@@ -29,7 +29,7 @@ export const wasp: ShipRecord = {
     { kind: 'lift', on: 'flight', x: 9.8, y: 0.4, length: 6.5, width: 4.2 },
     { kind: 'lift', on: 'flight', x: 36.9, y: 1.65, length: 3.8, width: 1.9 },
     { kind: 'lift', on: 'flight', x: 48.2, y: -1, length: 7.5, width: 4 },
-    { kind: 'wires', on: 'flight', fromPlan: false, from: 14, to: 34, count: 8, halfWidth: 4.2 },
+    { kind: 'wires', on: 'flight', offPlan: { plan: 'added', source: 'arrester gear, which recognition plans never draw: its span and number of wires approximate' }, from: 14, to: 34, count: 8, halfWidth: 4.2 },
     // The island: the funnel in its after part, the bridge before it, and the mast.
     { kind: 'block', id: 'island', rect: [43.2, 58.8, 1.9, 5.5], z0: 55, z: 62, colour: 'upper', receives: true },
     { kind: 'funnel', capsule: [44.6, 49.8, 2.2, 4.6], z: 100, grating: true },

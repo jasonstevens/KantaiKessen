@@ -3,13 +3,14 @@ import type { ShipRecord } from '../record.ts'
 /**
  * Shokaku and Zuikaku, from the shaded plan in ONI 41-42 of October 1942 (`art/plans/README.md`), which the sheet
  * itself marks "based on incomplete information": it is what the US Navy knew of them then, not the ships as built.
- * It draws no lifts, one funnel where they had two, and makes them 826 feet long where they were 844; the record
- * follows it, one funnel. Outlines are
+ * It draws no lifts, one funnel where they had two, and makes them 826 feet long where they were 844. Outlines are
  * from the plan's own pixels by `scripts/tracePlan.ts`, with its faces (`art/plans/README.md`, "Writing a full
  * tracing"): each sponson's shape, the island's tiers, the mast, and the deck's painted line and ring; heights from
  * the sheet's side view against its scale, whose dotted lines fall at 45 to 120 feet by fifteens.
- * `fromPlan: false` marks what is added from the written record: the three lifts, their places approximate, and
- * the arrester wires.
+ * Where the record departs from the plan each part says so, with its source (`offPlan`), and what the plan draws
+ * that the record leaves out is listed (`leftOut`): the second funnel and the three lifts are added, from a
+ * photograph of her starboard side and her written record, and two light-gun tubs the plan draws where the after
+ * funnel stood are left out.
  */
 export const shokaku: ShipRecord = {
   name: 'Shokaku class',
@@ -39,7 +40,7 @@ export const shokaku: ShipRecord = {
     { kind: 'block', oval: [59.62, 62.27, 5.7, 7.43], z0: 20, z: 35, colour: 'steel', receives: true, mirror: true },
     { kind: 'mount', rect: [59.93, 62.03, 6.15, 7], dir: 90, barrels: [[60.86, 7], [61.1, 7]], length: 0.8, z: 43, mirror: true },
     // The light guns: each in a tub on a half-round sponson bulging from the deck's edge, its top 41 feet up on a
-    // conical support; seven a side along the middle, an eighth to port where the funnels are to starboard, and
+    // conical support; five a side along the middle, and three more to port where the funnels are to starboard, and
     // three a side forward. Each gun's barrel crosses its tub's middle, abeam, so the tracer finds the tub as two
     // round halves either side of it.
     { kind: 'block', circle: [30.07, 6, 0.8], z0: 24, z: 41, colour: 'steel', receives: true, mirror: true },
@@ -52,10 +53,10 @@ export const shokaku: ShipRecord = {
     { kind: 'gun', x: 38.79, y: 6.35, r: 0.3, dir: 90, length: 0.45, z: 44, mirror: true },
     { kind: 'block', circle: [41.68, 6, 0.8], z0: 24, z: 41, colour: 'steel', receives: true, mirror: true },
     { kind: 'gun', x: 41.68, y: 6.35, r: 0.3, dir: 90, length: 0.45, z: 44, mirror: true },
-    { kind: 'block', circle: [44.57, 6, 0.8], z0: 24, z: 41, colour: 'steel', receives: true, mirror: true },
-    { kind: 'gun', x: 44.57, y: 6.35, r: 0.3, dir: 90, length: 0.45, z: 44, mirror: true },
-    { kind: 'block', circle: [47.48, 6, 0.8], z0: 24, z: 41, colour: 'steel', receives: true, mirror: true },
-    { kind: 'gun', x: 47.48, y: 6.35, r: 0.3, dir: 90, length: 0.45, z: 44, mirror: true },
+    { kind: 'block', circle: [44.57, -6, 0.8], z0: 24, z: 41, colour: 'steel', receives: true },
+    { kind: 'gun', x: 44.57, y: -6.35, r: 0.3, dir: -90, length: 0.45, z: 44 },
+    { kind: 'block', circle: [47.48, -6, 0.8], z0: 24, z: 41, colour: 'steel', receives: true },
+    { kind: 'gun', x: 47.48, y: -6.35, r: 0.3, dir: -90, length: 0.45, z: 44 },
     { kind: 'block', circle: [50.3, -6, 0.8], z0: 24, z: 41, colour: 'steel', receives: true },
     { kind: 'gun', x: 50.3, y: -6.35, r: 0.3, dir: -90, length: 0.45, z: 44 },
     { kind: 'block', circle: [69.17, 5.97, 0.62], z0: 24, z: 41, colour: 'steel', receives: true, mirror: true },
@@ -64,8 +65,11 @@ export const shokaku: ShipRecord = {
     { kind: 'gun', x: 71.2, y: 6.25, r: 0.28, dir: 90, length: 0.5, z: 44, mirror: true },
     { kind: 'block', circle: [77.35, 5.97, 0.62], z0: 24, z: 41, colour: 'steel', receives: true, mirror: true },
     { kind: 'gun', x: 77.35, y: 6.25, r: 0.28, dir: 90, length: 0.5, z: 44, mirror: true },
-    // The funnel the plan draws, turned out and down over the starboard side abaft the island, so that from above
-    // it is its rounded casing that shows and not its mouth: its outline is the plan's, fuller aft.
+    // Her two funnels, turned out and down over the starboard side abaft the island, so that from above it is
+    // their rounded casings that show and not their mouths. The plan draws only the forward one, whose outline,
+    // fuller aft, is the plan's; a photograph of her starboard side shows the after one close abaft it, the same
+    // shape, its middle about 5.3 aft (measured against the island, which the photograph and the plan put alike).
+    { kind: 'block', offPlan: { plan: 'added', what: 'After funnel', source: 'a photograph of her starboard side at anchor, which shows two funnels where the plan draws one' }, poly: [[44.54, 5.8], [44.54, 6.11], [44.4, 6.79], [44.59, 7.35], [45.1, 7.75], [45.89, 7.82], [46.62, 7.69], [47.07, 7.35], [47.36, 6.79], [47.64, 6.11], [47.64, 5.8]], z0: 30, z: 42, colour: 'steel', receives: true },
     { kind: 'block', poly: [[49.87, 5.8], [49.87, 6.11], [49.73, 6.79], [49.92, 7.35], [50.43, 7.75], [51.22, 7.82], [51.95, 7.69], [52.4, 7.35], [52.69, 6.79], [52.97, 6.11], [52.97, 5.8]], z0: 30, z: 42, colour: 'steel', receives: true },
     // The flight deck, which stops short of the bow.
     {
@@ -81,10 +85,10 @@ export const shokaku: ShipRecord = {
     { kind: 'line', on: 'flight', points: [[58.55, -6], [58.55, 6.05]] },
     { kind: 'ring', on: 'flight', circle: [79.46, 0.03, 4.15] },
     { kind: 'stripes', on: 'flight', from: 0.5, to: 94, y: [-2.15, 0.05, 2.15] },
-    { kind: 'lift', on: 'flight', fromPlan: false, x: 22, y: 0, length: 5, width: 4.7 },
-    { kind: 'lift', on: 'flight', fromPlan: false, x: 47, y: 0, length: 5, width: 4.7 },
-    { kind: 'lift', on: 'flight', fromPlan: false, x: 72, y: 0, length: 5, width: 6.2 },
-    { kind: 'wires', on: 'flight', fromPlan: false, from: 10, to: 40, count: 9, halfWidth: 4.6 },
+    { kind: 'lift', on: 'flight', offPlan: { plan: 'added', source: 'her written record, three lifts: the plan draws none; their places approximate' }, x: 22, y: 0, length: 5, width: 4.7 },
+    { kind: 'lift', on: 'flight', offPlan: { plan: 'added', source: 'her written record, three lifts: the plan draws none; their places approximate' }, x: 47, y: 0, length: 5, width: 4.7 },
+    { kind: 'lift', on: 'flight', offPlan: { plan: 'added', source: 'her written record, three lifts: the plan draws none; their places approximate' }, x: 72, y: 0, length: 5, width: 6.2 },
+    { kind: 'wires', on: 'flight', offPlan: { plan: 'added', source: 'arrester gear, which recognition plans never draw: its span and number of wires approximate' }, from: 10, to: 40, count: 9, halfWidth: 4.6 },
     // The island, a tier to each step the side view shows, each at the stations the plan draws it: its base on the
     // flight deck, rounded at its corners; the wide platform over its after part, its edge the rounded outline the
     // plan draws round the director; forward of that, the tiers' tops as the light terraces the plan draws stepping
@@ -100,5 +104,9 @@ export const shokaku: ShipRecord = {
     { kind: 'block', circle: [62.73, 5.18, 0.2], z0: 80.5, z: 84, colour: 'upperLight' },
     // The tripod mast abaft it, its top over the end of the line painted across the deck, leaning aft.
     { kind: 'mast', x: 58.72, y: 5.15, legs: [[58.15, 5.15]], z: 95, platform: 0.3, platformZ: 70 },
+  ],
+  leftOut: [
+    { what: 'a light-gun tub at the starboard deck edge', at: [43.77, 45.37, 5.2, 6.8], source: 'a photograph of her starboard side, which shows her after funnel there' },
+    { what: 'a light-gun tub at the starboard deck edge', at: [46.68, 48.28, 5.2, 6.8], source: 'a photograph of her starboard side, which shows her after funnel there' },
   ],
 }

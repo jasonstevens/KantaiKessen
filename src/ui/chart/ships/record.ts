@@ -42,9 +42,31 @@ interface Shape {
   oval?: [number, number, number, number]
 }
 
+/**
+ * Where a part is not as the ship's plan draws it, and what it is taken from instead (`art/plans/README.md`, "Where
+ * the record departs from the plan"). A plan is a source like any other, and a recognition manual's is often wrong
+ * (Shokaku's draws one funnel where she had two), so where the written record or a photograph says otherwise the
+ * record follows them, and says so here. The gallery marks each such part on her picture and lists it, by `what`
+ * if it is given (a funnel drawn as a block, say) and otherwise by its kind.
+ */
+export type OffPlan =
+  /** The plan doesn't draw it: taken from `source`. */
+  | { plan: 'added'; source: string; what?: string }
+  /** The plan draws it otherwise, as `drawn` says: taken from `source`. */
+  | { plan: 'differs'; source: string; drawn: string; what?: string }
+
+/** Something the plan draws that the record leaves out, because another source says it wasn't there. */
+export interface LeftOut {
+  /** What the plan draws, and where it is: from x, to x, from y, to y. */
+  what: string
+  at: [number, number, number, number]
+  /** What says otherwise. */
+  source: string
+}
+
 interface Common {
-  /** Not on the ship's plan: left out unless extras are asked for. */
-  fromPlan?: false
+  /** Not as the ship's plan draws it: left out unless extras are asked for. */
+  offPlan?: OffPlan
 }
 
 interface Mirrored extends Common {
@@ -106,4 +128,6 @@ export interface ShipRecord {
   /** The height of her side. */
   hullZ: number
   parts: Part[]
+  /** What her plan draws that the record leaves out, each with the source that says it wasn't there. */
+  leftOut?: LeftOut[]
 }

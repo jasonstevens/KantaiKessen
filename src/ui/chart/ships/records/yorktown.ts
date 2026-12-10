@@ -3,7 +3,7 @@ import type { ShipRecord } from '../record.ts'
 /**
  * Enterprise, Hornet and Yorktown, from the plan in FM 30-50 of October 1941; her lifts from ONI 54-R as printed in
  * FM 30-50 of 1943 (`art/plans/README.md`). The first tracing, by eye off a gridded picture of the plan: to be
- * redone from the plan's own pixels as Nagato was. `fromPlan: false` marks what the plan doesn't show.
+ * redone from the plan's own pixels as Nagato was. `offPlan` marks what the plan doesn't show.
  */
 export const enterprise: ShipRecord = {
   name: 'USS Enterprise (CV-6)',
@@ -43,10 +43,10 @@ export const enterprise: ShipRecord = {
     { kind: 'lift', on: 'flight', x: 39.2, y: 0, length: 5.5, width: 5.4 },
     { kind: 'lift', on: 'flight', x: 80, y: 0, length: 5.5, width: 5.4 },
     // Not in either plan: arrester wires, the two flight deck catapults and the deck's painted lines.
-    { kind: 'wires', on: 'flight', fromPlan: false, from: 14, to: 33, count: 9, halfWidth: 3.9 },
-    { kind: 'track', on: 'flight', fromPlan: false, from: 83, to: 94.5, y: -1.9 },
-    { kind: 'track', on: 'flight', fromPlan: false, from: 83, to: 94.5, y: 1.9 },
-    { kind: 'stripes', on: 'flight', fromPlan: false, from: 3, to: 94.5, y: [-3.3, 0, 3.3] },
+    { kind: 'wires', on: 'flight', offPlan: { plan: 'added', source: 'arrester gear, which recognition plans never draw: its span and number of wires approximate' }, from: 14, to: 33, count: 9, halfWidth: 3.9 },
+    { kind: 'track', on: 'flight', offPlan: { plan: 'added', source: 'her two flight deck catapults, in the written record; their places approximate' }, from: 83, to: 94.5, y: -1.9 },
+    { kind: 'track', on: 'flight', offPlan: { plan: 'added', source: 'her two flight deck catapults, in the written record; their places approximate' }, from: 83, to: 94.5, y: 1.9 },
+    { kind: 'stripes', on: 'flight', offPlan: { plan: 'added', source: 'the painted lines of US carriers of the time, which the plan leaves off' }, from: 3, to: 94.5, y: [-3.3, 0, 3.3] },
     // The island.
     { kind: 'block', id: 'island', capsule: [45.5, 63, 3.35, 5.65], z: 70, colour: 'upper', receives: true },
     { kind: 'block', rect: [43.2, 44.9, 4.25, 5.65], z: 62, colour: 'upper' },
@@ -60,6 +60,6 @@ export const enterprise: ShipRecord = {
     { kind: 'funnel', capsule: [47.2, 54, 3.75, 5.35], z: 105, uptakes: 3 },
     { kind: 'mast', x: 53.9, y: 4.45, legs: [[53.6, 3.3], [53.4, 5.6]], z: 143, platform: 0.55, platformZ: 118 },
     // Not in the plan: a deck park, to see aircraft against the deck.
-    { kind: 'aircraft', fromPlan: false, spanM: 12.6, at: [[20, -2.75], [24.4, -2.75], [28.8, -2.75], [33.2, -2.75], [22.2, 2.75], [26.6, 2.75], [31, 2.75], [35.4, 2.75]], z: 62 },
+    { kind: 'aircraft', offPlan: { plan: 'added', source: 'none: a deck park, to see aircraft against the deck' }, spanM: 12.6, at: [[20, -2.75], [24.4, -2.75], [28.8, -2.75], [33.2, -2.75], [22.2, 2.75], [26.6, 2.75], [31, 2.75], [35.4, 2.75]], z: 62 },
   ],
 }

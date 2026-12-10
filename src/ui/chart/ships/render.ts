@@ -471,7 +471,7 @@ export function build(ship: ShipRecord, paint: ShipColours, options: DrawOptions
   })
 
   for (const part of ship.parts) {
-    if (part.fromPlan === false && !options.extras && part.kind !== 'aircraft') continue
+    if (part.offPlan && !options.extras && part.kind !== 'aircraft') continue
     if (part.kind === 'aircraft' && !options.aircraft) continue
     if ('on' in part) {
       const deck = decks.get(part.on)

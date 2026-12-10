@@ -4,7 +4,7 @@ import type { ShipRecord } from '../record.ts'
  * Lexington and Saratoga as they began the war, with their 8-inch turrets, from the line drawing in FM 30-50 of
  * October 1941 (`art/plans/README.md`). The scan is black and white and its lines heavy: outlines are the plan's
  * lines, traced by `scripts/tracePlan.ts` and checked against it; heights are read off the same page's side view
- * at the plan's scale, above the waterline it draws. `fromPlan: false` marks what the plan doesn't show.
+ * at the plan's scale, above the waterline it draws. `offPlan` marks what the plan doesn't show.
  */
 export const lexington: ShipRecord = {
   name: 'USS Lexington (CV-2)',
@@ -49,8 +49,8 @@ export const lexington: ShipRecord = {
     { kind: 'lift', on: 'flight', x: 62.7, y: -0.3, length: 4, width: 4.4 },
     { kind: 'track', on: 'flight', from: 82, to: 99.5, y: 2.4 },
     // Not in the plan: arrester wires and the deck's painted lines.
-    { kind: 'wires', on: 'flight', fromPlan: false, from: 8, to: 30, count: 8, halfWidth: 4.1 },
-    { kind: 'stripes', on: 'flight', fromPlan: false, from: 3, to: 98, y: [-3.2, 0, 3.2] },
+    { kind: 'wires', on: 'flight', offPlan: { plan: 'added', source: 'arrester gear, which recognition plans never draw: its span and number of wires approximate' }, from: 8, to: 30, count: 8, halfWidth: 4.1 },
+    { kind: 'stripes', on: 'flight', offPlan: { plan: 'added', source: 'the painted lines of US carriers of the time, which the plan leaves off' }, from: 3, to: 98, y: [-3.2, 0, 3.2] },
     // Along the starboard side: two 8-inch turrets, the funnel, the bridge and two more turrets, the inner turret
     // of each pair firing over the outer.
     { kind: 'mount', rect: [38.4, 40.6, 3.75, 5.25], dir: 180, barrels: [[38.4, 4.2], [38.4, 4.8]], length: 2.2, z: 47 },

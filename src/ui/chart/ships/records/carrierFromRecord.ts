@@ -1,11 +1,14 @@
-import type { Part, Point, ShipRecord } from '../record.ts'
+import type { OffPlan, Part, Point, ShipRecord } from '../record.ts'
 
 /**
  * A carrier put together from the written record, for one no plan could be found for: her flight deck to its
  * recorded length and width, her island on its recorded side, her funnels, lifts and gun mounts in about their
- * recorded places. Nothing here is traced, and every part says so (`fromPlan: false`); a record made this way
+ * recorded places. Nothing here is traced, and every part says so (`offPlan`); a record made this way
  * is to be replaced by a tracing when a plan turns up (`art/plans/README.md`, "No plan").
  */
+/** Every part of such a record: there is no plan, so all of it is taken from her written record. */
+const RECORD: OffPlan = { plan: 'added', source: 'her written record: no plan of her was found' }
+
 export interface CarrierFigures {
   name: string
   lengthFt: number
@@ -35,36 +38,36 @@ export function carrierFromRecord(figures: CarrierFigures): ShipRecord {
   const outer = side * (deck.half + 0.2)
   const islandY = (inset: number): [number, number] => (side === 1 ? [inner + inset, outer - inset] : [outer + inset, inner - inset])
   const parts: Part[] = [
-    { kind: 'deck', id: 'upper', surface: 'steel', fromPlan: false, z0: sideZ - 4, z: sideZ, hull: { from: 0.5, to: 100, inset: 0.1 } },
-    { kind: 'block', fromPlan: false, half: [[deck.from + 6, 0], [deck.from + 6, beam * 0.95], [78, beam * 0.95], [deck.to - 5, beam * 0.5], [deck.to - 5, 0]], z0: sideZ, z: deckZ - 4, colour: 'upper' },
+    { kind: 'deck', id: 'upper', surface: 'steel', offPlan: RECORD, z0: sideZ - 4, z: sideZ, hull: { from: 0.5, to: 100, inset: 0.1 } },
+    { kind: 'block', offPlan: RECORD, half: [[deck.from + 6, 0], [deck.from + 6, beam * 0.95], [78, beam * 0.95], [deck.to - 5, beam * 0.5], [deck.to - 5, 0]], z0: sideZ, z: deckZ - 4, colour: 'upper' },
   ]
-  for (const x of figures.casemates) parts.push({ kind: 'casemate', fromPlan: false, x, y: beam * 0.95, dir: 120, length: 1.4, r: 0.4, z0: sideZ - 14, z: sideZ - 6, mirror: true })
+  for (const x of figures.casemates) parts.push({ kind: 'casemate', offPlan: RECORD, x, y: beam * 0.95, dir: 120, length: 1.4, r: 0.4, z0: sideZ - 14, z: sideZ - 6, mirror: true })
   for (const x of figures.mounts) {
     const dir = x < 50 ? 180 : 0
     const y = deck.half + 0.75
     const muzzle = dir === 0 ? x + 0.6 : x - 0.6
-    parts.push({ kind: 'block', fromPlan: false, circle: [x, y, 1.25], z0: sideZ, z: deckZ - 14, colour: 'steel', receives: true, mirror: true })
-    parts.push({ kind: 'mount', fromPlan: false, rect: [x - 0.6, x + 0.6, y - 0.55, y + 0.55], dir, barrels: [[muzzle, y - 0.25], [muzzle, y + 0.25]], length: 1.1, z: deckZ - 4, mirror: true })
+    parts.push({ kind: 'block', offPlan: RECORD, circle: [x, y, 1.25], z0: sideZ, z: deckZ - 14, colour: 'steel', receives: true, mirror: true })
+    parts.push({ kind: 'mount', offPlan: RECORD, rect: [x - 0.6, x + 0.6, y - 0.55, y + 0.55], dir, barrels: [[muzzle, y - 0.25], [muzzle, y + 0.25]], length: 1.1, z: deckZ - 4, mirror: true })
   }
-  for (const [from, to] of figures.funnels) parts.push({ kind: 'funnel', fromPlan: false, capsule: [from, to, deck.half - 0.2, deck.half + 1.6], z: deckZ - 6 })
+  for (const [from, to] of figures.funnels) parts.push({ kind: 'funnel', offPlan: RECORD, capsule: [from, to, deck.half - 0.2, deck.half + 1.6], z: deckZ - 6 })
   parts.push({
     kind: 'deck',
     id: 'flight',
     surface: 'flight',
-    fromPlan: false,
+    offPlan: RECORD,
     z0: deckZ - 4,
     z: deckZ,
     poly: [[deck.from, -deck.aft], [deck.from + 7, -deck.half], [72, -deck.half], [deck.to - 6, -deck.fore], [deck.to, -deck.fore * 0.9], [deck.to, deck.fore * 0.9], [deck.to - 6, deck.fore], [72, deck.half], [deck.from + 7, deck.half], [deck.from, deck.aft]],
   })
-  parts.push({ kind: 'stripes', on: 'flight', fromPlan: false, from: deck.from + 0.5, to: deck.to - 0.5, y: [0] })
-  for (const lift of figures.lifts) parts.push({ kind: 'lift', on: 'flight', fromPlan: false, x: lift.x, y: 0, length: lift.length, width: lift.width })
-  parts.push({ kind: 'wires', on: 'flight', fromPlan: false, from: deck.from + 9, to: deck.from + 36, count: 9, halfWidth: deck.half - 1 })
+  parts.push({ kind: 'stripes', on: 'flight', offPlan: RECORD, from: deck.from + 0.5, to: deck.to - 0.5, y: [0] })
+  for (const lift of figures.lifts) parts.push({ kind: 'lift', on: 'flight', offPlan: RECORD, x: lift.x, y: 0, length: lift.length, width: lift.width })
+  parts.push({ kind: 'wires', on: 'flight', offPlan: RECORD, from: deck.from + 9, to: deck.from + 36, count: 9, halfWidth: deck.half - 1 })
   const [low0, low1] = islandY(0)
   const [high0, high1] = islandY(0.2)
   const middle = (island.from + island.to) / 2
-  parts.push({ kind: 'block', id: 'island', fromPlan: false, rect: [island.from, island.to, low0, low1], z0: deckZ, z: deckZ + 12, colour: 'upper', receives: true })
-  parts.push({ kind: 'block', fromPlan: false, rect: [middle - 1.2, island.to - 0.4, high0, high1], z0: deckZ + 12, z: deckZ + 24, colour: 'upperLight', receives: true })
-  parts.push({ kind: 'mast', fromPlan: false, x: island.from + 0.6, y: (low0 + low1) / 2, legs: [], z: deckZ + 50, platform: 0.3, platformZ: deckZ + 34 })
+  parts.push({ kind: 'block', id: 'island', offPlan: RECORD, rect: [island.from, island.to, low0, low1], z0: deckZ, z: deckZ + 12, colour: 'upper', receives: true })
+  parts.push({ kind: 'block', offPlan: RECORD, rect: [middle - 1.2, island.to - 0.4, high0, high1], z0: deckZ + 12, z: deckZ + 24, colour: 'upperLight', receives: true })
+  parts.push({ kind: 'mast', offPlan: RECORD, x: island.from + 0.6, y: (low0 + low1) / 2, legs: [], z: deckZ + 50, platform: 0.3, platformZ: deckZ + 34 })
   return {
     name: figures.name,
     asOf: 'put together from the written record for December 1941, not traced from a plan',
