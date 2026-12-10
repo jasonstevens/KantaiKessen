@@ -107,7 +107,7 @@ brackets after it. Within a tier, classes are listed in name order, not ranked.
    side view. This is the standard the other tiers are to be brought up to; "Writing a full tracing" below says
    how. Colorado (Maryland, West Virginia), Fuso (Yamashiro), Hiyo (Junyo, as in 1944-45), Hosho, Ise (Hyuga), King George V, Kongo (Haruna,
    Hiei, Kirishima), Lexington (Saratoga), Matsu, Nelson, Nevada (Oklahoma), New Mexico, North Carolina (Washington), Renown
-   (Repulse), Ryuho (as in 1945, her flight deck lengthened in 1944), Ryujo, Shokaku (Zuikaku), South Dakota, Tachibana, Tennessee (California), Warspite, Yamato (Musashi),
+   (Repulse), Ryuho (as in 1945, her flight deck lengthened in 1944), Ryujo, Shokaku (Zuikaku), South Dakota, Tachibana, Tennessee (California), Unryu (Amagi, Katsuragi), Warspite, Yamato (Musashi),
    Zuiho (Shoho); and the fits Kongo, Nagato and Shokaku before their refits, and Yamato as built and in 1944
    ("Fits at other dates" below). Fuso, Hosho, Kongo, Matsu, Nelson, Shokaku, Tachibana, Yamato and Zuiho are
    drawn from Wikimedia Commons drawings (11 December 2026), far fuller than the wartime manuals: those in flat
@@ -125,7 +125,7 @@ brackets after it. Within a tier, classes are listed in name order, not ranked.
    (Canberra), Leander, Mahan, Mizuho (Nisshin), Mogami, Mutsuki, Myoko, Nagara (Abukuma), Nagato (Mutsu),
    New Orleans (Tuscaloosa), Northampton, Pennsylvania (Arizona), Pensacola, Porter, Revenge,
    Saratoga as rebuilt (put together from Lexington's record and her 1944 camouflage drawing's side views, having no plan of her own), Sendai (Jintsu), Shiratsuyu, Taiho, Takao (Maya), Tennessee as rebuilt (California), Tenryu, Tone,
-   Unryu, Wasp, West Virginia as rebuilt, Nevada as rebuilt, Yorktown (Enterprise, Hornet), Yubari; and the fits Fuso before 1944 and Pennsylvania as rebuilt in 1943. Of these, Alaska,
+   Wasp, West Virginia as rebuilt, Nevada as rebuilt, Yorktown (Enterprise, Hornet), Yubari; and the fits Fuso before 1944 and Pennsylvania as rebuilt in 1943. Of these, Alaska,
    Illustrious, Iowa, Ise as a hybrid carrier, Nagato, Pennsylvania, Revenge, Taiho and Tennessee as rebuilt
    were drawn on 11 December 2026 with their guns, light guns and fittings as well, short of a full tracing only
    in their superstructure (Nagato's drawing is small, Revenge's side guns and booms are read with doubt,
