@@ -35,6 +35,7 @@ import { kongo } from './kongo.ts'
 import { kongo1942 } from './kongo-1942.ts'
 import { leander } from './leander.ts'
 import { lexington } from './lexington.ts'
+import { london } from './london.ts'
 import { mahan } from './mahan.ts'
 import { matsu } from './matsu.ts'
 import { mayaAntiAircraft } from './maya-anti-aircraft.ts'
@@ -132,6 +133,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   kongo,
   leander,
   lexington,
+  london,
   mahan,
   matsu,
   maya: takao,
@@ -149,6 +151,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'new-mexico': newMexico,
   'new-orleans': newOrleans,
   nisshin: mizuho,
+  norfolk: london,
   'north-carolina': northCarolina,
   northampton,
   pennsylvania,

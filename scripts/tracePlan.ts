@@ -543,6 +543,21 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  // The "Devonshire class — Norfolk class" sheet of the 1943 FM 30-50: a line plan enlarged threefold, and a solid
+  // side view at the sheet's own scale with no ruled heights, cut with the heavy rule under her left in; its scale
+  // is her 624 feet on the waterline, which the sheet gives.
+  london: {
+    file: 'london-fm-30-50-1943.png',
+    profile: { file: 'london-fm-30-50-1943-profile.png', waterlineLengthFt: 624, deck: 22 },
+    blur: 1,
+    paper: 120,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 120, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   mahan: {
     file: 'mahan-fm-30-50.jpg',
     blur: 1,
