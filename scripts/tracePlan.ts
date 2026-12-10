@@ -1265,6 +1265,21 @@ const SOURCES: Record<string, Source> = {
       { name: 'dark', tone: 100, side: 'below', minArea: 80 },
     ],
   },
+  // Exeter in FM 30-51 (1941): a solid black plan with its decks and fittings in white lines, enlarged threefold,
+  // and a hatched side view at the plan's scale, with no ruled heights. The ends the tracer finds in it are her
+  // ends at the deck, 4,823 pixels against the plan's 4,824 for her 575 feet over all, so that is its length.
+  york: {
+    file: 'york-fm-30-51-1941.png',
+    profile: { file: 'york-fm-30-51-1941-profile.png', waterlineLengthFt: 575, deck: 15 },
+    blur: 1,
+    paper: 120,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 120, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   yorktown: {
     // Yorktown's booklet of general plans (Newport News, 1937; the National Archives, public domain): the plate of
     // her forecastle deck and the platforms above the main deck, which draws the flight deck, the gallery walkways

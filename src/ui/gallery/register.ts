@@ -55,6 +55,7 @@ export type Entry = ClassEntry | CraftEntry
  */
 const MANUALS: [RegExp, string][] = [
   [/^[^:]*Wikimedia Commons/, 'Wikimedia Commons'],
+  [/^[^:]*FM 30-51/, 'FM 30-51 (1941)'],
   [/^[^:]*Internet Archive/, 'Internet Archive'],
   [/^[^:]*Naval Technical Mission to Japan/, 'NavTechJap'],
   [/ONI 222-J/, 'ONI 222-J'],

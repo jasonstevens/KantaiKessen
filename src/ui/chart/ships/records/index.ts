@@ -82,6 +82,7 @@ import { westVirginiaRebuilt } from './west-virginia-rebuilt.ts'
 import { yamato } from './yamato.ts'
 import { yamato1942 } from './yamato-1942.ts'
 import { yamato1944 } from './yamato-1944.ts'
+import { york } from './york.ts'
 import { yubari } from './yubari.ts'
 import { zuiho } from './zuiho.ts'
 import { enterprise } from './yorktown.ts'
@@ -178,6 +179,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   wasp,
   'west-virginia-rebuilt': westVirginiaRebuilt,
   yamato,
+  york,
   yorktown: enterprise,
   yubari,
   yugumo: asashio,
