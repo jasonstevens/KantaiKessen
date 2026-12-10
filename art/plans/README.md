@@ -95,20 +95,25 @@ brackets after it. Within a tier, classes are listed in name order, not ranked.
    smaller fittings, is taken from the plan at its full size, from the tracer's own patches where they are whole
    and edge by edge off the plan where they are not, and checked against it, with its height from the sheet's
    side view. This is the standard the other tiers are to be brought up to; "Writing a full tracing" below says
-   how. Kongo (Haruna, Hiei, Kirishima), Lexington (Saratoga), Nagato, Shokaku (Zuikaku), Warspite. Kongo's is
-   taken with the tracer's faces, gratings and funnel casings and checked with `planCheck.ts`, so hers is the one
-   whose every level, recess, sponson and fitting is the plan's own; the others are to have the same pass.
-   Shokaku's is measured off the pixels of a drawing in flat colours, whose every edge is exact, so it is read
-   colour by colour across and along her rather than through the tracer's faces.
+   how. Fuso (Yamashiro), Hosho, Kongo (Haruna, Hiei, Kirishima), Lexington (Saratoga), Matsu, Nelson, Shokaku
+   (Zuikaku), Tachibana, Warspite, Yamato (Musashi), Zuiho (Shoho). All but Lexington and Warspite are drawn
+   from Wikimedia Commons drawings (11 December 2026), far fuller than the wartime manuals: those in flat
+   colours (SnowCloudInSummer's, Alexpl's, Emoscopes') are measured colour by colour off their pixels, across
+   and along her, rather than through the tracer's faces. Yamato's superstructure levels are each one outline,
+   without their small recesses, and Fuso's pagoda breadths between the levels the plan shows are graded.
 2. **First tracing.** The hull is the tracer's outline of the plan. Turrets, funnels, deckhouses and the bridge
    are read off the plan over a grid of hundredths of her length, as simple shapes, with heights from the side
    view. Light guns, boats and booms are mostly left out. Akatsuki, Akizuki, Aoba, Asashio (Kagero, Yugumo),
-   Atlanta, Benson (Gleaves), Chitose, Cleveland, Colorado, Farragut, Fubuki, Furutaka, Fuso, Gridley (Bagley,
-   Benham, Sims), Hatsuharu, Hiyo, Hosho, Independence, Iowa, Ise, Ise as a hybrid carrier, Kent (Canberra), King
-   George V, Leander, Mahan, Mizuho (Nisshin), Mogami, Mutsuki, Myoko, Nagara (Abukuma), Nevada, New
-   Mexico, New Orleans (Tuscaloosa), North Carolina, Northampton, Pennsylvania, Pensacola, Porter, Renown
-   (Repulse), Ryuho, Ryujo, Sendai (Jintsu), Shiratsuyu, South Dakota, Takao (Maya), Tennessee, Tenryu, Tone,
-   Unryu, Wasp, Yubari, Zuiho.
+   Alaska, Atlanta, Benson (Gleaves), Chitose, Cleveland, Colorado, Farragut, Fubuki, Furutaka, Gridley (Bagley,
+   Benham, Sims), Hatsuharu, Hiyo, Illustrious (Indomitable), Independence, Iowa, Ise, Ise as a hybrid carrier,
+   Kent (Canberra), King George V, Leander, Mahan, Mizuho (Nisshin), Mogami, Mutsuki, Myoko, Nagara (Abukuma),
+   Nagato (Mutsu), Nevada, New Mexico, New Orleans (Tuscaloosa), North Carolina, Northampton, Pennsylvania,
+   Pensacola, Porter, Renown (Repulse), Revenge, Ryuho, Ryujo, Sendai (Jintsu), Shiratsuyu, South Dakota, Taiho,
+   Takao (Maya), Tennessee, Tennessee as rebuilt (California), Tenryu, Tone, Unryu, Wasp, Yubari. Of these,
+   Alaska, Illustrious, Iowa, Ise as a hybrid carrier, Nagato, Revenge, Taiho and Tennessee as rebuilt were
+   drawn from Commons drawings on 11 December 2026 with their guns, light guns and fittings as well, short of a
+   full tracing only in their superstructure (Nagato's drawing is small, Revenge's side guns and booms are read
+   with doubt).
 3. **By eye.** Nothing in the drawing is the tracer's, the hull included: the plan's dashed or broken outline
    defeats the tracer, or it draws a deck with no hull under it, so everything is read off it over the grid.
    Brooklyn (St. Louis), Essex, Fletcher, Portland. The Yorktown class (Enterprise, Hornet) is read by eye
@@ -272,8 +277,8 @@ alone for the Soryu class. Their records are put together from the written recor
 (`src/ui/chart/ships/records/carrierFromRecord.ts`), each part marked `offPlan`, and are to be replaced
 by tracings when a plan turns up.
 
-Yamato, Taiho, Shinano and the Chitose class as carriers have no plan either, and are still likenesses of their
-types. ONI 41-42 has no sheet for any of them (its page of "CV-CVE escort aircraft carriers", August 1943, has
+Shinano and the Chitose class as carriers have no plan either, and are still likenesses of their types (Yamato
+and Taiho, once here too, are now drawn from Commons drawings). ONI 41-42 has no sheet for any of them (its page of "CV-CVE escort aircraft carriers", August 1943, has
 one side silhouette marked "probably Zuiho class" and no plan), and ONI 222-J of June 1945 covers only what was
 still afloat, which by then none of them was.
 

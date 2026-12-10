@@ -268,6 +268,14 @@ None recorded.
     Redone (11 December 2026) from SnowCloudInSummer's drawing of her as of October 1942 on Wikimedia Commons
     (CC BY-SA 3.0), at the user's suggestion that such drawings are more accurate than the ONI's: her lifts,
     funnels, island, mounts and deck markings are now all the drawing's own (`art/plans/README.md`).
+  - **Commons drawings for the fleet (11 December 2026).** Asked for: every Creative Commons or public-domain
+    drawing on Wikipedia and Commons the survey found, "as parallel as you can". Drawn new from them: Yamato
+    (Alexpl, 1945), Alaska, Illustrious (and Indomitable), Matsu, Nelson, Revenge, Taiho, Tachibana and
+    Tennessee as rebuilt. Redrawn from them: Fuso, Hosho, Iowa, Ise as a hybrid carrier, Kongo, Nagato and
+    Zuiho. Pennsylvania's was drawn too, from a 1943 drawing, and set aside: the class's data is December 1941
+    and takes Arizona, who never had that fit. Kongo, Fuso and Nagato are now their 1944 fits, which Hiei,
+    Kirishima and Mutsu, lost before it, never carried. Each source, its author and licence are in its row in
+    `art/plans/README.md`; the tiers there say how full each is.
   - **Kongo and Mogami (6 December 2026).** Asked for: "the other Battleships and Carriers in the Kido Butai",
     and "Also Mogami". The Kongo class (Hiei and Kirishima sailed with the carriers) and the Mogami class are
     traced from their ONI 41-42 sheets, first tracings with the bridge tiers simplified and light guns, boats

@@ -10,7 +10,7 @@ test('the ship gallery shows a class beside her plan, finds her by a ship, and c
   await index.getByRole('button', { name: /^Nagato class/ }).click()
   await expect(index.getByRole('button', { name: /^Nagato class/ })).toContainText('includes Mutsu')
   const entry = page.getByRole('article', { name: 'Nagato class' })
-  await expect(entry.getByRole('img', { name: /as printed in ONI 41-42/ })).toBeVisible()
+  await expect(entry.getByRole('img', { name: /as drawn in Wikimedia Commons/ })).toBeVisible()
   await expect(entry.getByRole('img', { name: /as the game draws her/ })).toBeVisible()
   await expect(entry).toContainText('Traced from the plan')
   await expect(entry.getByRole('row', { name: /^Mutsu/ })).toContainText('Magazine explosion at Hashirajima')

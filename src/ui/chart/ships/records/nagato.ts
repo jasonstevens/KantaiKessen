@@ -96,7 +96,7 @@ export const nagato: ShipRecord = {
     { kind: 'casemate', x: 51.6, y: 6.1, dir: 15, length: 1.3, r: 0.4, z0: 15, z: 21, mirror: true },
     { kind: 'casemate', x: 55.3, y: 5.8, dir: 15, length: 1.3, r: 0.4, z0: 15, z: 21, mirror: true },
     { kind: 'casemate', x: 59.0, y: 5.5, dir: 15, length: 1.3, r: 0.4, z0: 15, z: 21, mirror: true },
-    { kind: 'casemate', x: 62.7, y: 5.2, dir: 15, length: 1.3, r: 0.4, z0: 15, z: 21, mirror: true },
+    { kind: 'casemate', x: 62.36, y: 5.3, dir: 15, length: 1.3, r: 0.4, z0: 15, z: 21, mirror: true },
     // The mainmast: its house, the round tubs of the after twin 5-inch mounts either side, the platform over it, the
     // director on its after side, and the mast.
     { kind: 'block', rect: [37.2, 41.1, -1.6, 1.6], z0: 22.5, z: 43.7, colour: 'upper', receives: true },
