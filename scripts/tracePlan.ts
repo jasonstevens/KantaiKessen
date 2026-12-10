@@ -898,6 +898,31 @@ const SOURCES: Record<string, Source> = {
       { name: 'dark', tone: 115, side: 'below', minArea: 60 },
     ],
   },
+  'shokaku-1941': {
+    // SnowCloudInSummer's drawing of Zuikaku as of December 1941 (Wikimedia Commons, CC BY-SA 3.0), the same series
+    // and palette as Shokaku's of October 1942, so read with the same settings.
+    file: 'shokaku-1941-commons-1941.png',
+    // The middle of the flight deck's middle white line, rows 488 to 499.
+    centre: 494,
+    profile: { file: 'shokaku-1941-commons-1941-profile.png', waterlineLengthFt: 820.2, deck: 60 },
+    blur: 1,
+    booms: 6,
+    faces: { blur: 1, tolerance: 8, merge: 4, sharp: 10, minArea: 120 },
+    colours: [
+      [[202, 169, 126], 200],
+      [[155, 155, 155], 140],
+      [[165, 165, 169], 160],
+      [[168, 168, 172], 160],
+      [[98, 100, 105], 100],
+    ],
+    paper: 240,
+    tolerance: 0.8,
+    levels: [
+      { name: 'deck', tone: 185, side: 'above', minArea: 200 },
+      { name: 'steel', tone: 130, side: 'above', minArea: 120 },
+      { name: 'dark', tone: 115, side: 'below', minArea: 60 },
+    ],
+  },
   'south-dakota': {
     file: 'south-dakota-fm-30-50-1943.jpg',
     blur: 1,
