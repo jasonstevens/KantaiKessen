@@ -688,7 +688,9 @@ const SOURCES: Record<string, Source> = {
     ],
   },
   nevada: {
-    file: 'nevada-fm-30-50.jpg',
+    file: 'nevada-commons-1941.png',
+    // The centre line the plans print, level across the sheet.
+    centre: 420,
     blur: 1,
     paper: 120,
     tolerance: 0.6,
