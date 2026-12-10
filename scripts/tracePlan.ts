@@ -461,6 +461,13 @@ const SOURCES: Record<string, Source> = {
   },
   'king-george-v': {
     file: 'king-george-v-fm-30-50-1943.jpg',
+    // The side view has no ruled heights: its waterline is the foot of her dark side, and its scale her 740 feet
+    // on the waterline.
+    profile: { file: 'king-george-v-fm-30-50-1943-profile.jpg', waterlineLengthFt: 740, deck: 22 },
+    // Her centre line, halfway between her paired guns and fittings: the plan is printed a little askew, the line
+    // running from row 191 at the stern to 196 at the stem, and its port edge is cut off amidships, which would
+    // throw a fit through the hull to port.
+    centre: 193.6,
     blur: 1,
     paper: 120,
     tolerance: 0.6,
