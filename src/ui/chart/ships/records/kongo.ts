@@ -125,13 +125,13 @@ export const kongo: ShipRecord = {
     // The 6-inch casemates, seven a side in the side under the deck above, their shields where the tracer found
     // them round at its edge (`planOutline.ts --fittings`), each in the deck's recess. The two aftermost train aft along the edge, the foremost forward, and the four
     // between abeam, their barrels drawn out over the side.
-    { kind: 'casemate', x: 34.63, y: 4.56, dir: 188, length: 3.2, r: 0.45, z0: 15, z: 20, mirror: true },
-    { kind: 'casemate', x: 38.99, y: 6.02, dir: 190, length: 3.2, r: 0.45, z0: 15, z: 20, mirror: true },
-    { kind: 'casemate', x: 44.8, y: 6.28, dir: 90, length: 3.2, r: 0.45, z0: 15, z: 20, mirror: true },
-    { kind: 'casemate', x: 51.13, y: 6.28, dir: 90, length: 3.2, r: 0.45, z0: 15, z: 20, mirror: true },
-    { kind: 'casemate', x: 57.82, y: 6.14, dir: 90, length: 3.2, r: 0.45, z0: 15, z: 20, mirror: true },
-    { kind: 'casemate', x: 64.8, y: 5.79, dir: 90, length: 3.2, r: 0.45, z0: 15, z: 20, mirror: true },
-    { kind: 'casemate', x: 70.1, y: 5.09, dir: 5, length: 3.2, r: 0.45, z0: 15, z: 20, mirror: true },
+    { kind: 'casemate', x: 34.63, y: 4.56, dir: 188, length: 2.5, r: 0.45, z0: 15, z: 20, mirror: true },
+    { kind: 'casemate', x: 38.99, y: 6.02, dir: 190, length: 2.5, r: 0.45, z0: 15, z: 20, mirror: true },
+    { kind: 'casemate', x: 44.8, y: 6.28, dir: 90, length: 2.5, r: 0.45, z0: 15, z: 20, mirror: true },
+    { kind: 'casemate', x: 51.13, y: 6.28, dir: 90, length: 2.5, r: 0.45, z0: 15, z: 20, mirror: true },
+    { kind: 'casemate', x: 57.82, y: 6.14, dir: 90, length: 2.5, r: 0.45, z0: 15, z: 20, mirror: true },
+    { kind: 'casemate', x: 64.8, y: 5.79, dir: 90, length: 2.5, r: 0.45, z0: 15, z: 20, mirror: true },
+    { kind: 'casemate', x: 70.1, y: 5.09, dir: 5, length: 2.5, r: 0.45, z0: 15, z: 20, mirror: true },
     // The after superstructure, read off the plan close up and its heights off the side view: its base, and the
     // control tower on it, rounded aft and cut diagonally across its forward end, up to the platform at 54 feet;
     // above that the tower's narrower top with the director on it, a searchlight on the platform aft of it, and
