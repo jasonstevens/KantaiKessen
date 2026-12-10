@@ -435,18 +435,19 @@ const SOURCES: Record<string, Source> = {
     ],
   },
   kongo: {
-    file: 'kongo-oni-41-42.jpg',
-    profile: { file: 'kongo-oni-41-42-profile.jpg', heights: [135, 120, 105, 90, 75, 60, 45, 30], clear: [150, 900], deck: 26 },
-    blur: 2,
-    booms: 9,
-    faces: { blur: 2, tolerance: 8, merge: 4, sharp: 10, minArea: 300 },
-    paper: 196,
+    // Alexpl's drawing of Kongo as of 1944 (Wikimedia Commons, CC BY 3.0): a shaded plan and side view at 15.19
+    // pixels to the metre, her decks' planking tan, the steel grey.
+    file: 'kongo-commons-1944.png',
+    profile: { file: 'kongo-commons-1944-profile.png', waterlineLengthFt: 714, deck: 30 },
+    blur: 1,
+    booms: 6,
+    faces: { blur: 1, tolerance: 8, merge: 4, sharp: 10, minArea: 200 },
+    paper: 240,
     tolerance: 0.8,
     levels: [
-      { name: 'bright', tone: 208, side: 'above', minArea: 60 },
-      { name: 'light', tone: 174, side: 'above', minArea: 120 },
-      { name: 'lit', tone: 137, side: 'above', minArea: 400 },
-      { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
+      { name: 'planking', tone: 140, side: 'above', minArea: 100 },
+      { name: 'steel', tone: 90, side: 'above', minArea: 200 },
+      { name: 'black', tone: 60, side: 'below', minArea: 60 },
     ],
   },
   leander: {

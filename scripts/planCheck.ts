@@ -82,6 +82,8 @@ const funnels = parts.filter((part): part is Extract<Part, { kind: 'funnel' }> =
 if (!fit.gratings) notes.push('no faces traced, so no gratings or round fittings: give her source `faces` settings in scripts/tracePlan.ts')
 for (const grating of fit.gratings ?? []) {
   const middle: Point = [(grating.box[0] + grating.box[1]) / 2, (grating.box[2] + grating.box[3]) / 2]
+  // A grid of small fittings the tracer took for a grating, which the record leaves out on purpose.
+  if ((record.leftOut ?? []).some(({ at }) => at[0] <= middle[0] && middle[0] <= at[1] && at[2] <= middle[1] && middle[1] <= at[3])) continue
   const funnel = funnels.find(each => {
     const box = boxOf(each)
     return box && box[0] <= middle[0] && middle[0] <= box[1] && box[2] <= middle[1] && middle[1] <= box[3]
