@@ -581,9 +581,10 @@ export function build(ship: ShipRecord, paint: ShipColours, options: DrawOptions
               context.save()
               trace(context, mouth)
               context.clip()
-              context.strokeStyle = 'rgba(150, 154, 158, 0.95)'
+              context.strokeStyle = 'rgba(170, 174, 178, 1)'
               context.lineCap = 'butt'
-              context.lineWidth = across.bar
+              // No finer than a line the screen can show, or the grating is lost in its mouth drawn small.
+              context.lineWidth = Math.max(across.bar, 0.9 / env.scale)
               context.beginPath()
               for (const x of across.at) {
                 const line = flip([[x, my0 - 1], [x, my1 + 1]])
@@ -591,7 +592,7 @@ export function build(ship: ShipRecord, paint: ShipColours, options: DrawOptions
                 context.lineTo(...line[1]!)
               }
               context.stroke()
-              context.lineWidth = along.bar
+              context.lineWidth = Math.max(along.bar, 0.9 / env.scale)
               context.beginPath()
               for (const y of along.at) {
                 const line = flip([[mx0 - 1, y], [mx1 + 1, y]])

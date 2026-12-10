@@ -167,24 +167,29 @@ export const kongo: ShipRecord = {
       },
     },
     // The mainmast between the funnels: a tripod with its legs aft, the yard across her, and a boat derrick lying
-    // out from its foot each side. The platform round its foot, cut diagonally across its after corners, with an
-    // open round tub either side of the mast's foot. Out at the platform's corners, a twin 5-inch high-angle mount
+    // out from its foot each side. The boat deck round its foot, planked, cut diagonally across its after
+    // corners, with an open round tub either side of the mast's foot. Out at the platform's corners, a twin 5-inch high-angle mount
     // each side on its own railed platform, its barrels trained out over the side (the plan draws the port one's
     // barrels and the starboard one's shield, end on).
-    { kind: 'block', id: 'boatDeck', half: [[46.4, 0], [46.4, 1.6], [49.4, 4.25], [50.9, 4.25], [50.9, 0]], z0: 20, z: 32, colour: 'steel', receives: true },
+    { kind: 'deck', id: 'boatDeck', surface: 'planking', z0: 20, z: 32, half: [[46.4, 0], [46.4, 1.6], [49.4, 4.25], [50.9, 4.25], [50.9, 0]] },
     { kind: 'tub', x: 48.1, y: 1.15, r: 0.45, z0: 32, z: 36, mirror: true },
-    { kind: 'block', poly: [[48.3, 2.2], [48.3, 3.4], [49.1, 4.2], [50.9, 4.2], [51.2, 3.9], [51.2, 2.2]], z0: 32, z: 33, colour: 'steel', mirror: true },
-    { kind: 'mount', rect: [49.5, 50.6, 2.25, 3.3], dir: 90, barrels: [[49.85, 3.3], [50.25, 3.3]], length: 1.1, z: 38, mirror: true },
+    { kind: 'block', poly: [[48.3, 2.7], [48.8, 2.2], [50.8, 2.2], [51.25, 2.65], [51.25, 3.8], [50.85, 4.2], [49.1, 4.2], [48.3, 3.4]], z0: 32, z: 33, colour: 'steel', mirror: true },
+    { kind: 'mount', rect: [49.6, 50.5, 2.45, 3.15], dir: 90, barrels: [[49.85, 3.15], [50.25, 3.15]], length: 1.05, z: 37, mirror: true },
     { kind: 'mast', x: 48.05, y: 0.05, legs: [[46.4, -2], [46.4, 2]], z: 133, platform: 0.5, platformZ: 95 },
     { kind: 'jib', from: [47.6, -2.7], to: [47.6, 2.2], z: 106, width: 0.12 },
     { kind: 'jib', from: [47.9, -0.4], to: [45.1, -2.9], z: 48, width: 0.2, light: true },
     { kind: 'jib', from: [47.9, 0.4], to: [45, 3.15], z: 48, width: 0.2, light: true },
-    // Round platforms at the forward funnel's after corners, and forward of it the searchlight platform with its
-    // four searchlights on their pedestals.
+    // Round platforms at the forward funnel's after corners. Forward of the funnel the searchlight platform, as the
+    // plan draws it an H: a bar along the centre line joining four round tubs, each with its searchlight, the
+    // forward pair on tall pedestals and the after pair on the house under the platform's forward end.
     { kind: 'tub', x: 51.8, y: 1.9, r: 0.5, z0: 30, z: 36, mirror: true },
-    { kind: 'block', id: 'searchlightPlatform', rect: [54.7, 57.3, -1, 1], z0: 30, z: 50, colour: 'upper', receives: true },
-    { kind: 'searchlight', x: 55, y: 0.95, r: 0.5, z: 64, mirror: true },
-    { kind: 'searchlight', x: 56.75, y: 1.2, r: 0.45, z: 59, mirror: true },
+    { kind: 'block', id: 'searchlightHouse', rect: [56.4, 58.1, -1.1, 1.1], z0: 30, z: 54, colour: 'upper', receives: true },
+    { kind: 'block', id: 'searchlightPlatform', half: [[54.4, 0], [54.4, 0.6], [57.4, 0.6], [57.4, 0]], z0: 53, z: 54, colour: 'steel', receives: true },
+    { kind: 'block', circle: [55.2, 0.95, 0.12], z0: 30, z: 59, colour: 'upper', mirror: true },
+    { kind: 'tub', x: 55.2, y: 0.95, r: 0.62, z0: 58, z: 60, mirror: true },
+    { kind: 'searchlight', x: 55.2, y: 0.95, r: 0.45, z: 63, mirror: true },
+    { kind: 'tub', x: 56.93, y: 1.2, r: 0.6, z0: 54, z: 56, mirror: true },
+    { kind: 'searchlight', x: 56.93, y: 1.2, r: 0.45, z: 59, mirror: true },
     // Abreast the bridge each side, a twin 5-inch mount at the deck's edge and a smaller round platform inboard of
     // it.
     { kind: 'tub', x: 57.75, y: 4.85, r: 0.65, z0: 20, z: 24, mirror: true },
@@ -211,11 +216,15 @@ export const kongo: ShipRecord = {
     // which reaches aft round the tower's foot; the compass bridge, its front a chevron, with the level above it;
     // the wide platform at 81 feet; the narrower levels above that, each with its platform; and the tower itself,
     // tapering up through them to its head, with the director forward of the head on its octagonal platform. Out
-    // over the second turret's rear, a platform with its point forward; a searchlight on each side of the base.
+    // over the second turret's rear, the block from 50 to 60 feet whose point reaches forward over its roof; a searchlight on each side of the base.
     { kind: 'block', id: 'bridgeBase', half: [[59.7, 0], [59.7, 1.5], [60.4, 2.3], [60.9, 2.55], [62.6, 2.55], [64.9, 1.95], [66.4, 0.85], [66.4, 0]], z0: 30, z: 50, colour: 'upper', receives: true },
-    { kind: 'block', id: 'overTurret', half: [[65.9, 0], [65.9, 2.2], [67.1, 2.2], [68.8, 0.7], [68.8, 0]], z0: 50, z: 53, colour: 'steel', receives: true },
+    { kind: 'block', id: 'overTurret', half: [[64.9, 0], [64.9, 2.2], [67.1, 2.2], [68.8, 0.7], [68.8, 0]], z0: 50, z: 60, colour: 'upper', receives: true },
     { kind: 'searchlight', x: 66.68, y: 2.33, r: 0.43, z: 60, mirror: true },
     { kind: 'block', id: 'bridge60', half: [[59.5, 0], [59.5, 1.4], [60.4, 2.2], [62.6, 2.45], [64.9, 1.85], [65.9, 0.8], [65.9, 0]], z0: 50, z: 60, colour: 'upper', receives: true },
+    // Aft of the tower, the railed platforms the light guns stand on: the outer at 52 feet, rounded at its corners,
+    // and a smaller one raised on it.
+    { kind: 'block', id: 'gunPlatform52', half: [[58.6, 0], [58.6, 2], [58.85, 2.25], [60.15, 2.25], [60.4, 2], [60.4, 0]], z0: 50, z: 52, colour: 'steel', receives: true },
+    { kind: 'block', id: 'gunPlatform56', half: [[58.97, 0], [58.97, 1.35], [59.2, 1.55], [59.45, 1.55], [59.66, 1.35], [59.66, 0]], z0: 52, z: 56, colour: 'steel', receives: true },
     { kind: 'block', id: 'platform64', half: [[59.1, 0], [59.1, 1.5], [60.4, 2.45], [60.9, 2.7], [62.6, 2.7], [65, 1.95], [65.95, 0.85], [65.95, 0]], z0: 60, z: 64.4, colour: 'steel', receives: true },
     { kind: 'block', id: 'compassBridge', half: [[60.3, 0], [60.3, 1.5], [60.8, 1.95], [65, 1.95], [65.9, 0.85], [65.9, 0]], z0: 64.4, z: 71.7, colour: 'upper', receives: true },
     { kind: 'block', id: 'bridge77', half: [[61.2, 0], [61.2, 1.3], [64.6, 1.3], [65.3, 0.6], [65.3, 0]], z0: 71.7, z: 77.5, colour: 'upper', receives: true },
