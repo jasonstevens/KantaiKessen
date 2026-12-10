@@ -137,6 +137,17 @@ function outlinesOf(record: { hull: [number, number][]; parts: Record<string, un
     if (circle) add(Array.from({ length: 24 }, (_, i): [number, number] => [circle[0] + circle[2] * Math.cos((i * Math.PI) / 12), circle[1] + circle[2] * Math.sin((i * Math.PI) / 12)]))
     const capsule = part.capsule as [number, number, number, number] | undefined
     if (capsule) add([[capsule[0], capsule[2]], [capsule[1], capsule[2]], [capsule[1], capsule[3]], [capsule[0], capsule[3]]])
+    // An oval as the renderer draws it (`ovalOf` in src/ui/chart/ships/render.ts): a superellipse, squarer than an
+    // ellipse.
+    const oval = part.oval as [number, number, number, number] | undefined
+    if (oval) {
+      const [x0, x1, y0, y1] = oval
+      add(Array.from({ length: 28 }, (_, i): [number, number] => {
+        const c = Math.cos((2 * Math.PI * i) / 28)
+        const s = Math.sin((2 * Math.PI * i) / 28)
+        return [(x0 + x1) / 2 + ((x1 - x0) / 2) * Math.sign(c) * Math.abs(c) ** 0.7, (y0 + y1) / 2 + ((y1 - y0) / 2) * Math.sign(s) * Math.abs(s) ** 0.7]
+      }))
+    }
     if (part.kind === 'turret') add(whole(part.half as [number, number][]))
     // A casemate's barrel: dir is degrees from the bow towards starboard, as the renderer takes it.
     if (part.kind === 'casemate') add([[Number(part.x), Number(part.y)], [Number(part.x) + Number(part.length) * Math.cos((Number(part.dir) * Math.PI) / 180), Number(part.y) + Number(part.length) * Math.sin((Number(part.dir) * Math.PI) / 180)]])
