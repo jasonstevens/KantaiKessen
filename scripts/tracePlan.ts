@@ -334,15 +334,26 @@ const SOURCES: Record<string, Source> = {
     ],
   },
   hosho: {
-    file: 'hosho-oni-41-42.jpg',
-    blur: 2,
-    paper: 196,
+    // SnowCloudInSummer's drawing of her in 1939 (Wikimedia Commons, CC BY-SA 3.0), in flat colours outlined in
+    // black: the planked flight deck's tan and its seams, and the steel's grey, each read as a tone of its own.
+    file: 'hosho-commons-1939.png',
+    // Midway between her sides' outlines forward, rows 232 and 289 of the drawing, enlarged fivefold.
+    centre: 414.5,
+    profile: { file: 'hosho-commons-1939-profile.png', waterlineLengthFt: 545.4, deck: 30 },
+    blur: 1,
+    booms: 6,
+    faces: { blur: 1, tolerance: 8, merge: 4, sharp: 10, minArea: 120 },
+    colours: [
+      [[202, 169, 126], 200],
+      [[168, 168, 172], 200],
+      [[162, 162, 166], 150],
+    ],
+    paper: 240,
     tolerance: 0.8,
     levels: [
-      { name: 'bright', tone: 208, side: 'above', minArea: 60 },
-      { name: 'light', tone: 174, side: 'above', minArea: 120 },
-      { name: 'lit', tone: 137, side: 'above', minArea: 400 },
-      { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
+      { name: 'deck', tone: 185, side: 'above', minArea: 200 },
+      { name: 'steel', tone: 130, side: 'above', minArea: 120 },
+      { name: 'dark', tone: 115, side: 'below', minArea: 60 },
     ],
   },
   independence: {
