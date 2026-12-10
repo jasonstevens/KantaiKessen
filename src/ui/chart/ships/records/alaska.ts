@@ -8,7 +8,12 @@ import type { Part, ShipRecord } from '../record.ts'
  * hundred units, her length overall of 808 feet: her three triple 12-inch turrets, six twin 5-inch mounts, fourteen
  * 40 mm quadruple mounts in their tubs, the oval tubs of her paired 20 mm guns, the funnel with its grating, the
  * towers and the catapults. Heights are from its profile, at 0.86 pixels to the foot above the waterline it draws,
- * and so are good to two or three feet.
+ * and so are good to two or three feet (4.3 pixels to the foot in the enlarged file, its waterline at row 649).
+ *
+ * The drawing stays her source (11 December 2026): Commons has the class's booklet of general plans of July 1943
+ * (DPLA), but as an inboard and outboard profile only, its deck plans not among the NARA sheets there, and the
+ * Bureau of Ships' camouflage sheets (Measure 32, Designs 1D and 7C) draw her plan under the pattern's paint, too
+ * faintly to trace. The fittings amidships are her two catapults, and the cranes are the pair beside the funnel.
  */
 
 /** A twin 5-inch mount: its body from x to x and y to y, trained ahead (0) or astern (180), its barrels `length` long. */
@@ -86,10 +91,19 @@ export const alaska: ShipRecord = {
     { kind: 'mast', x: 38.5, y: 0, legs: [], z: 80, platform: 0.3, platformZ: 72 },
     // The funnel, its grating across its mouth.
     { kind: 'funnel', capsule: [41.1, 43.8, -0.85, 0.85], z: 92, grating: true, blackTop: true },
-    // The catapults a side amidships, each with its turntable aft.
-    { kind: 'catapult', x0: 45.5, x1: 54.4, y: -4.65, width: 0.35, z: 27 },
-    { kind: 'catapult', x0: 45.5, x1: 54.4, y: 4.65, width: 0.35, z: 27 },
-    { kind: 'tub', x: 48.6, y: 4.7, r: 0.6, z0: 25, z: 28, mirror: true },
+    // The catapults a side amidships, from 45.6 to 54.3, each on its turntable a third of the way along: catapults,
+    // not cranes, as the profile shows them, long and low at the deck's height (a crane stands tall), and as
+    // photographs of her show them (Commons, "Forward superstructure and aircraft catapult of USS Alaska (CB-1) circa
+    // 1945"), and as the Bureau of Ships' camouflage sheet for the class (Measure 32, Design 7C) draws them.
+    { kind: 'catapult', x0: 45.6, x1: 54.3, y: -4.75, width: 0.35, z: 27 },
+    { kind: 'catapult', x0: 45.6, x1: 54.3, y: 4.75, width: 0.35, z: 27 },
+    { kind: 'tub', x: 48.8, y: 4.75, r: 0.7, z0: 25, z: 28, mirror: true },
+    // The aircraft cranes, one a side of the funnel: each kingpost a lattice standing to 87 feet in the profile, its
+    // boom stowed reaching aft and outboard, drawn on the plan as the chained line from 41.0 to 36.5 and raised at its
+    // head to about 59 feet.
+    { kind: 'block', circle: [41.0, 2.45, 0.3], z0: 33, z: 87, colour: 'upper', mirror: true },
+    { kind: 'jib', from: [41.0, 2.45], to: [36.5, 3.75], z: 59, width: 0.2 },
+    { kind: 'jib', from: [41.0, -2.45], to: [36.5, -3.75], z: 59, width: 0.2 },
     // The forward tower: its levels to the bridge, the director tower and the main director at the top, the
     // foremast.
     { kind: 'block', half: [[50.9, 0], [50.9, 1.4], [53.7, 1.4], [53.7, 0]], z0: 47, z: 62, colour: 'upperLight', receives: true },
