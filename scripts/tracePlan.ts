@@ -869,9 +869,13 @@ const SOURCES: Record<string, Source> = {
     ],
   },
   portland: {
-    file: 'portland-fm-30-50.jpg',
-    blur: 1,
-    paper: 120,
+    // The main deck plan of Indianapolis's booklet of general plans (1945), a line drawing on white, reduced to 0.4:
+    // her deck edge from stern to stem.
+    file: 'portland-archive-1945.png',
+    // The centre line the plan prints.
+    centre: 400,
+    blur: 2,
+    paper: 200,
     tolerance: 0.6,
     spars: 6,
     levels: [
