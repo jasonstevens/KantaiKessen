@@ -476,6 +476,30 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  matsu: {
+    // SnowCloudInSummer's drawing of Take as of June 1944 (Wikimedia Commons, CC BY-SA 3.0), in flat colours outlined
+    // in black: the steel's grey, the brown linoleum, the light tan of rafts and gun tops, the dark grey fittings.
+    file: 'matsu-commons-1944.png',
+    // Midway between her sides' outlines amidships, enlarged eightfold.
+    centre: 195.5,
+    profile: { file: 'matsu-commons-1944-profile.png', waterlineLengthFt: 324.0, deck: 20 },
+    blur: 1,
+    booms: 6,
+    faces: { blur: 1, tolerance: 8, merge: 4, sharp: 10, minArea: 120 },
+    colours: [
+      [[220, 171, 131], 210],
+      [[168, 168, 172], 170],
+      [[136, 89, 50], 120],
+      [[46, 46, 47], 60],
+    ],
+    paper: 240,
+    tolerance: 0.8,
+    levels: [
+      { name: 'light', tone: 190, side: 'above', minArea: 120 },
+      { name: 'steel', tone: 150, side: 'above', minArea: 120 },
+      { name: 'dark', tone: 130, side: 'below', minArea: 60 },
+    ],
+  },
   mizuho: {
     file: 'mizuho-oni-41-42.jpg',
     blur: 2,

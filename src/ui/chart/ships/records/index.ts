@@ -33,6 +33,7 @@ import { kongo } from './kongo.ts'
 import { leander } from './leander.ts'
 import { lexington } from './lexington.ts'
 import { mahan } from './mahan.ts'
+import { matsu } from './matsu.ts'
 import { mizuho } from './mizuho.ts'
 import { mogami } from './mogami.ts'
 import { mutsuki } from './mutsuki.ts'
@@ -111,6 +112,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   leander,
   lexington,
   mahan,
+  matsu,
   maya: takao,
   mizuho,
   mogami,
