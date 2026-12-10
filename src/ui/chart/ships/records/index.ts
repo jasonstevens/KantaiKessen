@@ -62,6 +62,7 @@ import { ryujo } from './ryujo.ts'
 import { sendai } from './sendai.ts'
 import { shiratsuyu } from './shiratsuyu.ts'
 import { shokaku } from './shokaku.ts'
+import { shokaku1941 } from './shokaku-1941.ts'
 import { soryu } from './soryu.ts'
 import { southDakota } from './south-dakota.ts'
 import { tachibana } from './tachibana.ts'
@@ -76,6 +77,7 @@ import { warspite } from './warspite.ts'
 import { wasp } from './wasp.ts'
 import { yamato } from './yamato.ts'
 import { yamato1942 } from './yamato-1942.ts'
+import { yamato1944 } from './yamato-1944.ts'
 import { yubari } from './yubari.ts'
 import { zuiho } from './zuiho.ts'
 import { enterprise } from './yorktown.ts'
@@ -195,11 +197,17 @@ export const FITS: Readonly<Record<string, readonly DatedRecord[]>> = {
   kongo: [{ name: 'kongo-1942', until: Date.UTC(1944, 0, 1) / 1000, record: kongo1942 }],
   // Mutsu was lost in June 1943; Nagato's light guns were added in 1944.
   nagato: [{ name: 'nagato-1942', until: Date.UTC(1944, 5, 1) / 1000, record: nagato1942 }],
-  // As built, with her wing 6.1-inch turrets: Yamato until her Kure refit of February to April 1944, Musashi until
-  // hers of April 1944.
-  yamato: [{ name: 'yamato-1942', until: Date.UTC(1944, 1, 1) / 1000, record: yamato1942 }],
   // Rebuilt at Mare Island, October 1942 to February 1943.
   pennsylvania: [{ name: 'pennsylvania-1943', from: Date.UTC(1943, 1, 1) / 1000, record: pennsylvania1943 }],
+  // Radar and more 25 mm guns at Kure in mid-1942 (Shokaku from 16 June; Zuikaku's date is not recorded).
+  shokaku: [{ name: 'shokaku-1941', until: Date.UTC(1942, 6, 1) / 1000, record: shokaku1941 }],
+  // Her own record is Yamato as in April 1945, after her refit at Kure from November 1944.
+  yamato: [
+    // As built, with her wing 6.1-inch turrets.
+    { name: 'yamato-1942', until: Date.UTC(1944, 1, 1) / 1000, record: yamato1942 },
+    // Wing turrets off and light guns added at Kure, Yamato from February 1944 and Musashi from April.
+    { name: 'yamato-1944', from: Date.UTC(1944, 1, 1) / 1000, until: Date.UTC(1944, 10, 1) / 1000, record: yamato1944 },
+  ],
 }
 
 /** The record a class is drawn from at a time: her fit then, or her own record. */

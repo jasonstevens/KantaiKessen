@@ -73,7 +73,7 @@ const FIVE_INCH: [number, number, number, number][] = [
 
 export const yamato1944: ShipRecord = {
   name: 'Yamato class',
-  asOf: '24 October 1944',
+  asOf: 'February to November 1944, as Musashi was at her loss on 24 October 1944',
   planLengthFt: 862.9,
   // Her deck's edge as drawn: the pointed stern, the narrower stretch abreast the aircraft deck, her full beam of 127
   // feet amidships, and the long bow.

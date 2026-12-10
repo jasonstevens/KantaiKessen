@@ -59,7 +59,7 @@ const GALLERIES: [number, number, number][] = [
 
 export const shokaku1941: ShipRecord = {
   name: 'Shokaku class',
-  asOf: 'December 1941',
+  asOf: 'until July 1942, as Zuikaku was in December 1941',
   planLengthFt: 844,
   // Her hull: the stern and bow as the drawing draws them, and between, under the flight deck, her beam of 85 feet.
   // Astern it is the gallery's outline, narrower than in 1942, with no gun tubs on it.
