@@ -123,7 +123,7 @@ brackets after it. Within a tier, classes are listed in name order, not ranked.
    view. Light guns, boats and booms are mostly left out. Akatsuki, Akizuki, Aoba, Asashio (Kagero, Yugumo),
    Alaska, Atlanta, Benson (Gleaves), Chitose, Cleveland, Essex, Farragut, Fubuki, Furutaka, Gridley (Bagley, Benham,
    Sims), Hatsuharu, Illustrious (Indomitable), Independence, Iowa, Ise as a hybrid carrier, Kent
-   (Canberra), Leander, Mahan, Mizuho (Nisshin), Mogami, Mutsuki, Myoko, Nagara (Abukuma), Nagato (Mutsu),
+   (Canberra), Leander, Mahan, Mizuho (Nisshin), Mogami, Mogami as an aircraft cruiser, Mutsuki, Myoko, Nagara (Abukuma), Nagato (Mutsu),
    New Orleans (Tuscaloosa), Northampton, Pennsylvania (Arizona), Pensacola, Porter, Revenge,
    Saratoga as rebuilt (put together from Lexington's record and her 1944 camouflage drawing's side views, having no plan of her own), Sendai (Jintsu), Shiratsuyu, Taiho, Takao (Maya), Tennessee as rebuilt (California), Tenryu, Tone,
    Wasp, West Virginia as rebuilt, Nevada as rebuilt, Yorktown (Enterprise, Hornet), Yubari; and the fits Fuso before 1944 and Pennsylvania as rebuilt in 1943. Of these, Alaska,
