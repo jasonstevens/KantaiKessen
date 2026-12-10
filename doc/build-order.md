@@ -265,6 +265,9 @@ None recorded.
     her lifts and funnels from the written record, marked as not from the plan). The record is the Shokaku
     class as the US Navy drew it in 1942; her three lifts and second funnel are added, their places approximate.
     To be redone when a better plan turns up. Yamato waits for one: the user has nothing better for her yet.
+    Redone (11 December 2026) from SnowCloudInSummer's drawing of her as of October 1942 on Wikimedia Commons
+    (CC BY-SA 3.0), at the user's suggestion that such drawings are more accurate than the ONI's: her lifts,
+    funnels, island, mounts and deck markings are now all the drawing's own (`art/plans/README.md`).
   - **Kongo and Mogami (6 December 2026).** Asked for: "the other Battleships and Carriers in the Kido Butai",
     and "Also Mogami". The Kongo class (Hiei and Kirishima sailed with the carriers) and the Mogami class are
     traced from their ONI 41-42 sheets, first tracings with the bridge tiers simplified and light guns, boats

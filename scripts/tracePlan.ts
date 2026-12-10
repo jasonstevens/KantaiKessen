@@ -63,6 +63,18 @@ interface Source {
    * funnel's grating (`Grating`). Set when a ship's record is written as a full tracing (`art/plans/README.md`).
    */
   faces?: FaceSettings
+  /**
+   * For a drawing in flat colours rather than a printed sheet's tones: each colour (red, green, blue), and pixels
+   * within 10 of it, read as the tone given, so that colours of one brightness are kept apart. The rest are read by
+   * their brightness, as a sheet's are.
+   */
+  colours?: [[number, number, number], number][]
+  /**
+   * For a drawing that prints her centre line (a flight deck's middle line): its row, in the drawing's pixels. The
+   * drawing is taken as level and her centre line as that row, rather than fitted through her hull, which a
+   * drawing's folded masts and sponsons, all to one side, would tilt.
+   */
+  centre?: number
 }
 
 interface FaceSettings {
@@ -671,17 +683,28 @@ const SOURCES: Record<string, Source> = {
     ],
   },
   shokaku: {
-    file: 'shokaku-oni-41-42.jpg',
-    profile: { file: 'shokaku-oni-41-42-profile.jpg', heights: [120, 105, 90, 75], clear: [200, 2800], deck: 26 },
-    blur: 2,
-    faces: { blur: 2, tolerance: 8, merge: 4, sharp: 10, minArea: 300 },
-    paper: 196,
+    // SnowCloudInSummer's drawing of her as of October 1942 (Wikimedia Commons, CC BY-SA 3.0), in flat colours:
+    // the planked flight deck's tan, the steel's greys and the fittings' darker grey each read as a tone of its own.
+    file: 'shokaku-commons-1942.png',
+    // The middle of the flight deck's middle white line, rows 488 to 499.
+    centre: 494,
+    profile: { file: 'shokaku-commons-1942-profile.png', waterlineLengthFt: 820.2, deck: 60 },
+    blur: 1,
+    booms: 6,
+    faces: { blur: 1, tolerance: 8, merge: 4, sharp: 10, minArea: 120 },
+    colours: [
+      [[202, 169, 126], 200],
+      [[155, 155, 155], 140],
+      [[165, 165, 169], 160],
+      [[168, 168, 172], 160],
+      [[98, 100, 105], 100],
+    ],
+    paper: 240,
     tolerance: 0.8,
     levels: [
-      { name: 'bright', tone: 208, side: 'above', minArea: 60 },
-      { name: 'light', tone: 174, side: 'above', minArea: 120 },
-      { name: 'lit', tone: 137, side: 'above', minArea: 400 },
-      { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
+      { name: 'deck', tone: 185, side: 'above', minArea: 200 },
+      { name: 'steel', tone: 130, side: 'above', minArea: 120 },
+      { name: 'dark', tone: 115, side: 'below', minArea: 60 },
     ],
   },
   'south-dakota': {
@@ -892,7 +915,20 @@ async function trace(dataUrl: string, profileUrl: string | undefined, source: So
     context.drawImage(image, 0, 0)
     const pixels = context.getImageData(0, 0, width, height).data
     const tones = new Float32Array(width * height)
-    for (let i = 0; i < tones.length; i++) tones[i] = 0.299 * pixels[i * 4]! + 0.587 * pixels[i * 4 + 1]! + 0.114 * pixels[i * 4 + 2]!
+    for (let i = 0; i < tones.length; i++) {
+      const r = pixels[i * 4]!
+      const g = pixels[i * 4 + 1]!
+      const b = pixels[i * 4 + 2]!
+      tones[i] = 0.299 * r + 0.587 * g + 0.114 * b
+      // A flat-coloured drawing's colours, each read as the tone it is given, so that two colours of one brightness
+      // (a planked deck's tan and the grey of the steel beside it) are not read as one.
+      for (const [[cr, cg, cb], tone] of source.colours ?? []) {
+        if ((r - cr) ** 2 + (g - cg) ** 2 + (b - cb) ** 2 <= 100) {
+          tones[i] = tone
+          break
+        }
+      }
+    }
     return tones
   }
 
@@ -1182,8 +1218,9 @@ async function trace(dataUrl: string, profileUrl: string | undefined, source: So
     sumXX += x * x
     sumXY += x * middle
   }
-  const slope = (n * sumXY - sumX * sumY) / (n * sumXX - sumX * sumX)
-  const intercept = (sumY - slope * sumX) / n
+  // A drawing that prints her centre line is drawn level, and its line is hers.
+  const slope = source.centre !== undefined ? 0 : (n * sumXY - sumX * sumY) / (n * sumXX - sumX * sumX)
+  const intercept = source.centre ?? (sumY - slope * sumX) / n
   const norm = Math.hypot(1, slope)
   const along: Point = [1 / norm, slope / norm]
   const across: Point = [-slope / norm, 1 / norm]

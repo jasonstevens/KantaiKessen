@@ -15,7 +15,7 @@ export interface Plan {
   ship: string
   /** Where the plan came from, as the row says it. */
   source: string
-  /** The manual, shortly: "ONI 41-42", "FM 30-50 (1943)". */
+  /** The manual, shortly: "ONI 41-42", "FM 30-50 (1943)"; or the collection a drawing is from, "Wikimedia Commons". */
   manual: string
   /** The name its tracing is kept under in `art/plans/traced/`, which is also the name it begins with. */
   name: string
@@ -46,17 +46,25 @@ export interface CraftEntry {
 
 export type Entry = ClassEntry | CraftEntry
 
-/** The manual a plan was printed in, by what its row says of it; the first that matches. */
+/**
+ * The manual a plan was printed in, or the collection a drawing is from, by what its row says; the first that
+ * matches. A drawing's collection is looked for first, and only in its credit before the row's first colon, as the
+ * rest of its row may name a manual too.
+ */
 const MANUALS: [RegExp, string][] = [
+  [/^[^:]*Wikimedia Commons/, 'Wikimedia Commons'],
   [/ONI 222-J/, 'ONI 222-J'],
   [/ONI 41-42/, 'ONI 41-42'],
   [/Recognition Pictorial Manual/, 'FM 30-50 (1943)'],
   [/FM 30-50/, 'FM 30-50 (1941)'],
 ]
 
-/** A plan file's name without its folder, its manual and its kind: "ise-hybrid-oni-222-j.jpg" is "ise-hybrid". */
+/**
+ * A plan file's name without its folder, its manual or collection and its kind: "ise-hybrid-oni-222-j.jpg" is
+ * "ise-hybrid", "shokaku-commons-1942.png" is "shokaku".
+ */
 function nameOfFile(file: string): string {
-  return (file.split('/').pop() ?? file).replace(/\.[a-z]+$/, '').replace(/-(oni|fm)-.*$/, '').replace(/-plan$/, '')
+  return (file.split('/').pop() ?? file).replace(/\.[a-z]+$/, '').replace(/-(oni|fm|commons)-.*$/, '').replace(/-plan$/, '')
 }
 
 /** The row's name for the ship as a class's id would spell it: "Yorktown class" is "yorktown". */

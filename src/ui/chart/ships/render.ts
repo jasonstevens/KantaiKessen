@@ -412,8 +412,7 @@ function drawDecor(context: CanvasRenderingContext2D, env: Env, part: Decor): vo
       context.strokeStyle = 'rgba(205, 212, 218, 0.5)'
       context.lineWidth = Math.max(0.05, 0.8 / env.scale)
       context.beginPath()
-      for (let i = 0; i < part.count; i++) {
-        const x = part.from + ((part.to - part.from) * i) / (part.count - 1)
+      for (const x of part.at ?? Array.from({ length: part.count }, (_, i) => part.from + ((part.to - part.from) * i) / (part.count - 1))) {
         context.moveTo(x, -part.halfWidth)
         context.lineTo(x, part.halfWidth)
       }

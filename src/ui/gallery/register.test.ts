@@ -39,8 +39,8 @@ describe('the ship gallery', () => {
     }
   })
 
-  it('says which manual every plan came from', () => {
-    for (const plan of plans) expect(plan.manual, plan.file).toMatch(/^(ONI|FM) /)
+  it('says which manual or collection every plan came from', () => {
+    for (const plan of plans) expect(plan.manual, plan.file).toMatch(/^(ONI|FM) |^Wikimedia Commons$/)
   })
 
   it('titles every class with "class" at most once', () => {

@@ -1,7 +1,9 @@
 # Ship plans: the source drawings
 
-A ship drawn from overhead (`doc/build-order.md`, "Ships drawn from their real overheads") is traced from a
-public-domain plan of her kept here. `scripts/tracePlan.ts` outlines the plan's tones and fits the ship's own
+A ship drawn from overhead (`doc/build-order.md`, "Ships drawn from their real overheads") is traced from a plan
+of her kept here: a public-domain plan from a wartime manual, or a drawing under a Creative Commons licence, whose
+row credits its author and licence as the licence asks (the user, 11 December 2026: the Commons drawings are "more
+accurate than what you get out of the ONI"). `scripts/tracePlan.ts` outlines the plan's tones and fits the ship's own
 coordinates to it; run `npm run build:plans` after changing a source or its settings (the script's `SOURCES`), which
 rewrites `traced/<name>.js`. `trace.html`, opened from the dev server (`npm run dev`, then `/art/plans/trace.html`),
 shows a plan, its side view, what was traced and the ship's record over one another. A ship's record is the chart's
@@ -61,7 +63,7 @@ shown beside the class drawn from it, with the row's source as its caption, so a
 | Ryujo | `ryujo-oni-41-42.jpg` (plan), `ryujo-oni-41-42-profile.jpg` (side view) | ONI 41-42, the same scan as Kongo's: Ryujo's sheet, dated November 1942. A shaded plan and side view at 600 dots to the inch, cut from the page with its captions painted out. |
 | Sendai class | `sendai-oni-41-42.jpg` (plan), `sendai-oni-41-42-profile.jpg` (side view) | ONI 41-42, "Japanese Naval Vessels", November 1942: the Sendai class sheet, page 163 of the same 600 dpi scans as Nagato's. Found on the page and cut from it by the builder's script, bow already to the right, with everything round the plan painted out. It takes Sendai, Jintsu and Naka as one class, so the record serves both of the data's classes. |
 | Shiratsuyu class | `shiratsuyu-oni-41-42.jpg` (plan), `shiratsuyu-oni-41-42-profile.jpg` (side view) | ONI 41-42, "Japanese Naval Vessels", April 1943: the "Shigure class" sheet, page 192 of the same 600 dpi scans as Nagato's. Found on the page and cut from it by the builder's script, bow already to the right, with everything round the plan painted out. The plan is printed smaller on this sheet, about 3,300 pixels long, with her stern cut square. |
-| Shokaku class | `shokaku-oni-41-42.jpg` (plan), `shokaku-oni-41-42-profile.jpg` (side view) | ONI 41-42, "Japanese Naval Vessels", October 1942: the Shokaku class sheet, page 78 of the same 600 dpi scans as Nagato's. The sheet is marked "based on incomplete information": no lifts, one funnel, 826 feet long. Cut from the page; the plan turned half round and the side view mirrored, to put her bow to the right, and the page's text beside the plan painted out. |
+| Shokaku class | `shokaku-commons-1942.png` (plan), `shokaku-commons-1942-profile.png` (side view) | SnowCloudInSummer, "Figure of Japanese aircraft carrier SHOKAKU on October 1942" (2009), Wikimedia Commons, CC BY-SA 3.0: <https://commons.wikimedia.org/wiki/File:Fig_of_japanese_aircraft_carrier_Shokaku_in_1942.gif>, licence <https://creativecommons.org/licenses/by-sa/3.0/>. A plan and side view in flat colours, 1,100 by 500 pixels, about four pixels to the metre, with a scale of 50 metres. Each view cut from the drawing and enlarged fourfold, pixel for pixel; the drawing's title, its scale and the aircraft drawn beside her painted out. Bow to the right, starboard at the foot of the plan. Fuller than ONI 41-42's sheet of the same month, which the manual marked "based on incomplete information" and drew with one funnel and no lifts, and it agrees with photographs of her. |
 | South Dakota class | `south-dakota-fm-30-50-1943.jpg` (plan), `south-dakota-fm-30-50-1943-profile.jpg` (side view) | FM 30-50, "Recognition Pictorial Manual of Naval Vessels" (War Department and Navy Department, 1943), <https://archive.org/details/FM_30_50_R_P_M_N_V_1943>: South Dakota, leaf 43 of the scan. A small plan and a side view with a scale of heights, about 2 pixels to a foot, under the scanning library's grey watermark, which the tracer's threshold passes over. |
 | Takao class | `takao-oni-41-42.jpg` (plan), `takao-oni-41-42-profile.jpg` (side view) | ONI 41-42, "Japanese Naval Vessels", October 1942: the "Atago class, CA 9-10" sheet (Atago and Takao), page 119 of the same 600 dpi scans as Nagato's. Cut from the page, bow already to the right; the page's text beside the plan painted out. The manual gives Chokai and Maya a sheet of their own (page 125), not traced: the record serves them too, as sisters of the same layout. |
 | Tennessee class | `tennessee-fm-30-50.jpg` (plan), `tennessee-fm-30-50-profile.jpg` (side view) | FM 30-50, "Identification of United States Naval Vessels" (War Department, 11 October 1941): the "California class", page 34, from the same scan as Lexington's (leaf 37). A line diagram with a side silhouette, about 5 pixels to a foot. Cut from the page and turned bow to the right. |
@@ -84,10 +86,11 @@ brackets after it. Within a tier, classes are listed in name order, not ranked.
    smaller fittings, is taken from the plan at its full size, from the tracer's own patches where they are whole
    and edge by edge off the plan where they are not, and checked against it, with its height from the sheet's
    side view. This is the standard the other tiers are to be brought up to; "Writing a full tracing" below says
-   how. Kongo (Haruna, Hiei, Kirishima), Lexington (Saratoga), Nagato, Shokaku (Zuikaku), Warspite. Kongo's and
-   Shokaku's are taken with the tracer's faces, gratings and funnel casings and checked with `planCheck.ts`, so
-   theirs are the ones whose every level, recess, sponson and fitting is the plan's own; the others are to have
-   the same pass.
+   how. Kongo (Haruna, Hiei, Kirishima), Lexington (Saratoga), Nagato, Shokaku (Zuikaku), Warspite. Kongo's is
+   taken with the tracer's faces, gratings and funnel casings and checked with `planCheck.ts`, so hers is the one
+   whose every level, recess, sponson and fitting is the plan's own; the others are to have the same pass.
+   Shokaku's is measured off the pixels of a drawing in flat colours, whose every edge is exact, so it is read
+   colour by colour across and along her rather than through the tracer's faces.
 2. **First tracing.** The hull is the tracer's outline of the plan. Turrets, funnels, deckhouses and the bridge
    are read off the plan over a grid of hundredths of her length, as simple shapes, with heights from the side
    view. Light guns, boats and booms are mostly left out. Akatsuki, Akizuki, Aoba, Asashio (Kagero, Yugumo),
@@ -231,8 +234,9 @@ The checklist for the pictures, with the plan beside them:
 
 ## Where the record departs from the plan
 
-A plan is one source among others, and a recognition manual's is not always right: ONI 41-42 draws Shokaku with
-one funnel, and a photograph of her starboard side shows two. Where the written record or a photograph says
+A plan is one source among others, and a recognition manual's is not always right: ONI 41-42 drew Shokaku with
+one funnel, and a photograph of her starboard side shows two (her record has since been redrawn from a fuller
+drawing, which draws both). Where the written record or a photograph says
 otherwise, the record follows it, and says so, so that it is never a question afterwards which the drawing is
 from:
 

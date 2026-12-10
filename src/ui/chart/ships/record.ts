@@ -86,7 +86,11 @@ export type Decor =
   | (Common & { kind: 'ring'; on: string; circle: [number, number, number] })
   | (Common & { kind: 'stripes'; on: string; from: number; to: number; y: number[] })
   | (Common & { kind: 'track'; on: string; from: number; to: number; y: number })
-  | (Common & { kind: 'wires'; on: string; from: number; to: number; count: number; halfWidth: number })
+  /**
+   * Arrester wires across a deck: `count` of them evenly from `from` to `to`, or, where a plan draws them unevenly,
+   * one at each station of `at` (which `from` and `to` then span).
+   */
+  | (Common & { kind: 'wires'; on: string; from: number; to: number; count: number; halfWidth: number; at?: number[] })
 
 /**
  * A funnel's grating as its plan prints it, traced (`scripts/tracePlan.ts`, its gratings): the oval mouth it fills,
