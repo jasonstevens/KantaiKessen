@@ -393,14 +393,22 @@ const SOURCES: Record<string, Source> = {
     ],
   },
   'ise-hybrid': {
-    file: 'ise-hybrid-oni-222-j.jpg',
+    // Alexpl's drawing of Ise as of 1944 (Wikimedia Commons, CC BY-SA 3.0), shaded in grey and the planking's tan,
+    // enlarged fourfold. Its side view's waterline is the drawing's blue line, and its length along it, 904 of the
+    // drawing's pixels, is 697 feet by the drawing's 219-metre scale.
+    file: 'ise-hybrid-commons-1944.png',
+    // Her centre line: the middle of the hull, row 89 of the drawing, at every station.
+    centre: 357.5,
+    profile: { file: 'ise-hybrid-commons-1944-profile.png', waterlineLengthFt: 697, deck: 20 },
     blur: 1,
-    paper: 120,
-    tolerance: 0.6,
-    spars: 6,
+    booms: 6,
+    faces: { blur: 1, tolerance: 8, merge: 4, sharp: 10, minArea: 120 },
+    paper: 240,
+    tolerance: 0.8,
     levels: [
-      { name: 'paper', tone: 120, side: 'above', minArea: 30 },
-      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+      { name: 'deck', tone: 150, side: 'above', minArea: 200 },
+      { name: 'steel', tone: 100, side: 'above', minArea: 120 },
+      { name: 'dark', tone: 85, side: 'below', minArea: 60 },
     ],
   },
   // A small line drawing, enlarged fourfold so its lines are wide enough to follow.
