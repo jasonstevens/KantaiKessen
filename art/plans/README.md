@@ -126,9 +126,12 @@ entry; Kongo's settings are the ones to start from.
   a tub or a searchlight.
 - **Gratings:** grids of small dark cells close together in rows and columns, as a funnel's grating is printed,
   each with its columns and rows of cells.
-- **Funnel casings:** rays cast out from each grating's middle find where the light rim the plan prints round the
-  funnel's mouth ends. A capsule fitted to those points is the funnel's size as drawn, so funnels of different
-  sizes come out different.
+- **Funnel mouths and casings:** a grating fills its funnel's oval mouth, its bars running across the whole of it
+  so that the cells round the edge are cut off by the oval; only the whole cells are found as cells. Rays cast out
+  from the grating's middle find where the light rim the plan prints round the mouth begins (the mouth's edge) and
+  where it ends; the casing is the mouth with the rim's median width all round. A ray running into a printed
+  shadow, or on into a tub beside the funnel, is dropped, so funnels of different sizes come out different and a
+  neighbouring fitting can't stretch one.
 
 - `node scripts/planPatches.ts <name> [from] [to] [--levels a,b] [--scale n] [--beam n] [--record] [--profile]`
   draws the plan between two stations, enlarged and ruled every 1 per cent of her length and every unit across,
@@ -144,8 +147,11 @@ entry; Kongo's settings are the ones to start from.
   keeps each cut-in and step at its corners. A round fitting at the edge cuts the edge in to the fitting's inner
   side, as the deck is cut round a casemate. A house standing at the deck's edge is given with the deck's id
   (`F261,F180`) so the edge runs round it. `--at x,y;x,y` names the patch and face under each point, to find which
-  face is which deck. `--fittings` prints each funnel ready for a record (its casing, and its grating's cells as
-  `grating: { columns, rows }`, drawn as the plan prints them) and the round faces paired port and starboard.
+  face is which deck. `--fittings` prints each funnel ready for a record (its casing as an `oval`, and its grating
+  as `grating: { mouth, columns, rows }`, drawn with its bars across the whole mouth as the plan prints them) and
+  the round faces paired port and starboard. `--section x,x,...` lists, at each station, the faces a cut from the
+  centre line out to one side passes through, with their tones. A bridge's levels share their tones, so their
+  faces are small and many, but each level's edge is the step found at the same place station after station.
 
 The steps:
 
@@ -166,7 +172,10 @@ The steps:
    size with its own grating, the casemates at their shields' centres, and each deck from its own face. Every
    face a few shades off the deck round it, with an edge drawn between them, is a level of its own. Find its
    height in the side view and give it a part of its own, as Kongo's 30-foot deck under her bridge. Take a
-   deck's edge with `--edge` from the clean side, so the recesses round its casemates come with it.
+   deck's edge with `--edge` from the clean side, so the recesses round its casemates come with it. For a bridge
+   or tower, cut sections every half per cent with `--section`, follow each step from station to station, and
+   give every level the side view shows a part of its own (platforms too, not only the houses between them).
+   Look at every gun close up, bare: a mount is drawn as its barrels or as its shield end on, never as a box.
 5. **Take other outlines from the patches where they are whole:** the hull, gun houses, funnel tops, round platforms
    and casemate shields usually are. Where a patch is broken by shadows or joined to its neighbours, read the
    edge off the ruled picture at full size instead, from the clean side and mirrored. Where one of several like

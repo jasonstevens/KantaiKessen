@@ -839,9 +839,11 @@ interface Grating {
   /** Each row of cells, from y to y, port first. */
   rows: [number, number][]
   box: [number, number, number, number]
-  /** Where rays out from its middle found the edge of the funnel's casing (the outside of its light rim). */
+  /** Where rays out from its middle found the edge of the funnel's mouth (the inside of its light rim). */
   edges: Point[]
-  /** The casing as a capsule fitted to those edges, [x0, x1, y0, y1]: the funnel's size as the plan draws it. */
+  /** The mouth as an oval fitted to those edges, [x0, x1, y0, y1]: the grating fills it, cut off by its edge. */
+  mouth?: [number, number, number, number]
+  /** The casing, the mouth with its rim all round, [x0, x1, y0, y1]: the funnel's size as the plan draws it. */
   casing?: [number, number, number, number]
 }
 
@@ -1617,67 +1619,86 @@ async function trace(dataUrl: string, profileUrl: string | undefined, source: So
     gratings.forEach((grating, i) => {
       grating.id = `G${i + 1}`
     })
-    // Each funnel's casing, by rays out from its grating's middle: past the grating and the dark mouth round it the
-    // plan prints the casing's rim as a light ring, and the casing ends where the ring falls away. A ray that never
-    // finds the ring fall away (it runs on into a light deck) is dropped.
+    // Each funnel's mouth and casing, by rays out from its grating's middle. The grating fills the mouth, its
+    // outer cells cut off by it, and round the mouth the plan prints the casing's rim as a light ring: the mouth
+    // ends where the ring begins, and the casing where the ring falls away again. A ray that finds no ring (the
+    // mouth's side in a printed shadow) or no fall within half a unit of it (the ring running on into a light deck
+    // or a tub beside the funnel) is dropped.
     const det = toShip[0] * toShip[3] - toShip[1] * toShip[2]
     const toPx = (x: number, y: number): Point => [(toShip[3] * (x - toShip[4]) - toShip[2] * (y - toShip[5])) / det, (-toShip[1] * (x - toShip[4]) + toShip[0] * (y - toShip[5])) / det]
     const unit = 1 / k
+    const median = (values: number[]): number | undefined => {
+      if (values.length === 0) return undefined
+      const sorted = [...values].sort((p, q) => p - q)
+      return sorted[Math.floor(sorted.length / 2)]
+    }
     for (const grating of gratings) {
       const [x0, x1, y0, y1] = grating.box
       const middle: Point = [(x0 + x1) / 2, (y0 + y1) / 2]
       const [cx, cy] = toPx(...middle)
-      const edges: Point[] = []
-      for (let ray = 0; ray < 32; ray++) {
-        const angle = (ray / 32) * 2 * Math.PI
+      const mouths: Point[] = []
+      const rims: number[] = []
+      for (let ray = 0; ray < 48; ray++) {
+        const angle = (ray / 48) * 2 * Math.PI
         const [ex, ey] = toPx(middle[0] + Math.cos(angle), middle[1] + Math.sin(angle))
         const dx = (ex - cx) / unit
         const dy = (ey - cy) / unit
-        // Out of the grating's box first.
-        const reachX = ((x1 - x0) / 2) * unit / Math.max(1e-6, Math.abs(Math.cos(angle)))
-        const reachY = ((y1 - y0) / 2) * unit / Math.max(1e-6, Math.abs(Math.sin(angle)))
-        const start = Math.min(reachX, reachY) + 2
+        // From just inside the grating's outer cells, so a cell cut off by the mouth is passed through.
+        const reachX = (((x1 - x0) / 2) * unit) / Math.max(1e-6, Math.abs(Math.cos(angle)))
+        const reachY = (((y1 - y0) / 2) * unit) / Math.max(1e-6, Math.abs(Math.sin(angle)))
+        const start = Math.min(reachX, reachY) - 4
         let ring = -1
         let peak = 0
-        let edge = -1
         for (let r = start; r < start + unit * 1.2; r++) {
           const px = Math.round(cx + dx * r)
           const py = Math.round(cy + dy * r)
           if (px < 0 || py < 0 || px >= width || py >= height) break
           const value = flat[py * width + px]!
           if (ring < 0) {
-            if (value >= 160) [ring, peak] = [r, value]
-            else if (r - start > unit * 0.6) break
+            // The rim, not one of the grating's bars: light for a run, where a bar is light for a pixel or two.
+            const held = (): boolean => {
+              for (let ahead = 1; ahead <= 6; ahead++) {
+                const qx = Math.round(cx + dx * (r + ahead))
+                const qy = Math.round(cy + dy * (r + ahead))
+                if (qx < 0 || qy < 0 || qx >= width || qy >= height || flat[qy * width + qx]! < 150) return false
+              }
+              return true
+            }
+            if (value >= 160 && held()) {
+              ;[ring, peak] = [r, value]
+              mouths.push(ship(cx + dx * r, cy + dy * r).map(round) as Point)
+            } else if (r - start > unit * 0.6) break
           } else {
             peak = Math.max(peak, value)
             if (value < peak - 45) {
-              if (r - ring >= 4) edge = r
+              if (r - ring >= 3) rims.push((r - ring) / unit)
               break
             }
+            if (r - ring > unit * 0.5) break
           }
         }
-        if (edge > 0) edges.push(ship(cx + dx * edge, cy + dy * edge).map(round) as Point)
       }
-      grating.edges = edges
-      // The casing as a capsule: its ends from the rays most nearly fore and aft, its half-breadth from those most
-      // nearly abeam, each the median of what was found; an end or a side no ray found is taken as the other's
-      // mirror about the grating's middle.
-      const median = (values: number[]): number | undefined => {
-        if (values.length === 0) return undefined
-        const sorted = [...values].sort((p, q) => p - q)
-        return sorted[Math.floor(sorted.length / 2)]
-      }
+      grating.edges = mouths
+      // The mouth as an oval: its ends from the rays most nearly fore and aft, its half-breadth from those most
+      // nearly abeam, each the median of what was found; an end or a side no ray found is the other's mirror
+      // about the grating's middle. The casing is the mouth with the rim's median width all round.
       const along = (point: Point): number => Math.atan2(point[1] - middle[1], point[0] - middle[0])
-      const near = (point: Point, to: number): boolean => Math.abs(Math.atan2(Math.sin(along(point) - to), Math.cos(along(point) - to))) < Math.PI / 6
-      const fore = median(edges.filter(point => near(point, 0)).map(point => point[0] - middle[0]))
-      const aft = median(edges.filter(point => near(point, Math.PI)).map(point => middle[0] - point[0]))
-      const starboard = median(edges.filter(point => near(point, Math.PI / 2)).map(point => point[1] - middle[1]))
-      const port = median(edges.filter(point => near(point, -Math.PI / 2)).map(point => middle[1] - point[1]))
+      const near = (point: Point, to: number): boolean => Math.abs(Math.atan2(Math.sin(along(point) - to), Math.cos(along(point) - to))) < Math.PI / 8
+      const fore = median(mouths.filter(point => near(point, 0)).map(point => point[0] - middle[0]))
+      const aft = median(mouths.filter(point => near(point, Math.PI)).map(point => middle[0] - point[0]))
+      const starboard = median(mouths.filter(point => near(point, Math.PI / 2)).map(point => point[1] - middle[1]))
+      const port = median(mouths.filter(point => near(point, -Math.PI / 2)).map(point => middle[1] - point[1]))
       const reachFore = fore ?? aft
       const reachAft = aft ?? fore
-      const reachSide = starboard ?? port
-      if (reachFore !== undefined && reachAft !== undefined && reachSide !== undefined) {
-        grating.casing = [round(middle[0] - reachAft), round(middle[0] + reachFore), round(middle[1] - reachSide), round(middle[1] + reachSide)]
+      const reachStarboard = starboard ?? port
+      const reachPort = port ?? starboard
+      const rim = median(rims)
+      if (reachFore !== undefined && reachAft !== undefined && reachStarboard !== undefined && reachPort !== undefined) {
+        grating.mouth = [round(middle[0] - reachAft), round(middle[0] + reachFore), round(middle[1] - reachPort), round(middle[1] + reachStarboard)]
+        if (rim !== undefined) {
+          const [m0, m1, m2, m3] = grating.mouth
+          grating.casing = [round(m0 - rim), round(m1 + rim), round(m2 - rim), round(m3 + rim)]
+        }
       }
     }
   }

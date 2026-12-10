@@ -60,6 +60,22 @@ function circleOf([cx, cy, r]: readonly [number, number, number], sides = 22): P
   return points
 }
 
+/** An oval filling a box: a superellipse, squarer than an ellipse and rounder than a rectangle. */
+function ovalOf([x0, x1, y0, y1]: readonly [number, number, number, number], sides = 28): Point[] {
+  const cx = (x0 + x1) / 2
+  const cy = (y0 + y1) / 2
+  const rx = (x1 - x0) / 2
+  const ry = (y1 - y0) / 2
+  const points: Point[] = []
+  for (let i = 0; i < sides; i++) {
+    const a = (2 * Math.PI * i) / sides
+    const c = Math.cos(a)
+    const s = Math.sin(a)
+    points.push([cx + rx * Math.sign(c) * Math.abs(c) ** 0.7, cy + ry * Math.sign(s) * Math.abs(s) ** 0.7])
+  }
+  return points
+}
+
 function capsuleOf([x0, x1, y0, y1]: readonly [number, number, number, number], sides = 9): Point[] {
   const r = (y1 - y0) / 2
   const cy = (y0 + y1) / 2
@@ -412,6 +428,7 @@ function shapeOf(part: Extract<Part, { kind: 'block' | 'funnel' }>): Point[] {
   if (part.rect) return rectOf(part.rect)
   if (part.circle) return circleOf(part.circle)
   if (part.capsule) return capsuleOf(part.capsule)
+  if (part.oval) return ovalOf(part.oval)
   throw new Error(`A ${part.kind} with no shape`)
 }
 
@@ -520,7 +537,7 @@ export function build(ship: ShipRecord, paint: ShipColours, options: DrawOptions
         }
         case 'funnel': {
           const poly = flip(shapeOf(part))
-          const mouth = inset(poly, 0.27)
+          const mouth = typeof part.grating === 'object' ? flip(ovalOf(part.grating.mouth)) : inset(poly, 0.27)
           add(poly, 0, part.z, (context, env) => {
             flat(context, env, poly, part.blackTop ? '#232527' : colours.upper)
             trace(context, mouth)
@@ -546,23 +563,43 @@ export function build(ship: ShipRecord, paint: ShipColours, options: DrawOptions
             context.stroke()
             context.restore()
             if (typeof part.grating === 'object') {
-              // The traced grating: its bars over the whole grid, half a bar beyond its outer cells, then its cells.
+              // The traced grating: its bars between its cells, and on beyond them at the same spacing, across the
+              // whole mouth and cut off by its edge.
               const { columns, rows } = part.grating
-              const bar = Math.max(0.04, Math.min(...columns.slice(1).map(([x0], i) => x0 - columns[i]![1]), ...rows.slice(1).map(([y0], i) => y0 - rows[i]![1])))
-              const x0 = columns[0]![0] - bar
-              const x1 = columns[columns.length - 1]![1] + bar
-              const y0 = rows[0]![0] - bar
-              const y1 = rows[rows.length - 1]![1] + bar
-              trace(context, flip(rectOf([x0, x1, y0, y1])))
-              context.fillStyle = 'rgba(128, 132, 136, 0.9)'
-              context.fill()
-              context.fillStyle = '#0b0c0d'
-              for (const [cx0, cx1] of columns) {
-                for (const [cy0, cy1] of rows) {
-                  trace(context, flip(rectOf([cx0, cx1, cy0, cy1])))
-                  context.fill()
-                }
+              const lines = (cells: [number, number][]): { at: number[]; bar: number } => {
+                const gaps = cells.slice(1).map(([from], i) => from - cells[i]![1])
+                const bar = Math.max(0.04, gaps.reduce((sum, gap) => sum + gap, 0) / Math.max(1, gaps.length))
+                const pitch = (cells[cells.length - 1]![1] - cells[0]![0] + bar) / cells.length
+                const at = cells.slice(1).map(([from], i) => (from + cells[i]![1]) / 2)
+                for (let next = cells[0]![0] - bar / 2, n = 0; n < 6; next -= pitch, n++) at.push(next)
+                for (let next = cells[cells.length - 1]![1] + bar / 2, n = 0; n < 6; next += pitch, n++) at.push(next)
+                return { at, bar }
               }
+              const across = lines(columns)
+              const along = lines(rows)
+              const [mx0, mx1, my0, my1] = part.grating.mouth
+              context.save()
+              trace(context, mouth)
+              context.clip()
+              context.strokeStyle = 'rgba(150, 154, 158, 0.95)'
+              context.lineCap = 'butt'
+              context.lineWidth = across.bar
+              context.beginPath()
+              for (const x of across.at) {
+                const line = flip([[x, my0 - 1], [x, my1 + 1]])
+                context.moveTo(...line[0]!)
+                context.lineTo(...line[1]!)
+              }
+              context.stroke()
+              context.lineWidth = along.bar
+              context.beginPath()
+              for (const y of along.at) {
+                const line = flip([[mx0 - 1, y], [mx1 + 1, y]])
+                context.moveTo(...line[0]!)
+                context.lineTo(...line[1]!)
+              }
+              context.stroke()
+              context.restore()
             }
           })
           break

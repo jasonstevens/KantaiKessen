@@ -5,6 +5,7 @@
  *   node scripts/planOutline.ts <name> <id,id...> [--half | --edge starboard|port] [--from x] [--to x] [--step n] [--tolerance n]
  *   node scripts/planOutline.ts <name> --at x,y[;x,y...]
  *   node scripts/planOutline.ts <name> --fittings
+ *   node scripts/planOutline.ts <name> --section x[,x...] [--edge starboard|port] [--from y] [--to y]
  *
  * Without `--half`: each patch's outline in ship units, simplified so that no point dropped lay further than
  * `tolerance` (default 0.05) from the line kept, and its box. With `--half`: the patches taken together as one shape
@@ -21,8 +22,15 @@
  *
  * `--at` names the patch and the face under each point, with their tones and boxes, to find which face is which deck.
  * `--fittings` prints, as lines to put in a record, what the tracer recognised as fittings: each funnel's casing
- * (its size, fitted to the light rim the plan prints round its mouth) and the cells of its grating; and the round
+ * (its size: its mouth, to where the light rim the plan prints round it begins, and the rim) and its grating (the
+ * mouth, and the cells within it whole); and the round
  * faces, paired port and starboard, as a casemate's shield, a tub or a searchlight is drawn.
+ *
+ * `--section` cuts across her at each station given and lists the faces the cut passes through, from the centre line
+ * out to one side (starboard unless `--edge port`), each with the stretch of the cut it holds and its tone. Where a
+ * structure's levels share their tones, as a bridge's tiers do, its faces are many and small, but each boundary is
+ * still a drawn edge: a level's edge is the step found at the same place station after station, and the stations
+ * where it moves are its corners.
  */
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -43,6 +51,7 @@ interface Grating {
   columns: Point[]
   rows: Point[]
   box: [number, number, number, number]
+  mouth?: [number, number, number, number]
   casing?: [number, number, number, number]
 }
 
@@ -67,9 +76,10 @@ const stretchFrom = flag('--from')
 const stretchTo = flag('--to')
 const half = args.includes('--half')
 const at = flag('--at')
+const section = flag('--section')
 const fittings = args.includes('--fittings')
 const [name, ids = ''] = args.filter((arg) => arg !== '--half' && arg !== '--fittings')
-if (!name || (!ids && !at && !fittings)) throw new Error('usage: node scripts/planOutline.ts <name> <id,id...> [--half | --edge starboard|port] [--from x] [--to x] [--step n] [--tolerance n]')
+if (!name || (!ids && !at && !fittings && !section)) throw new Error('usage: node scripts/planOutline.ts <name> <id,id...> [--half | --edge starboard|port] [--from x] [--to x] [--step n] [--tolerance n]')
 
 const text = readFileSync(join(root, 'art/plans/traced', `${name}.js`), 'utf8')
 const fit = JSON.parse(text.slice(text.indexOf('] = ') + 4).trim()) as { hull: Point[]; regions: Region[]; faces?: Face[]; gratings?: Grating[] }
@@ -152,7 +162,27 @@ function simplifyOpen(points: Point[], tolerance: number): Point[] {
   return points.filter((p, i) => i === 0 || i === points.length - 1 || kept.has(`${p[0]},${p[1]}`) || p === first || p === last)
 }
 
-if (at) {
+if (section) {
+  const sign = edge === 'port' ? -1 : 1
+  const out = Number(stretchTo ?? 8)
+  const inward = Number(stretchFrom ?? 0)
+  for (const x of section.split(',').map(Number)) {
+    const runs: string[] = []
+    let current: Face | undefined
+    let start = inward
+    const faceAt = (y: number): Face | undefined => facesOf().find((face) => inside(face.outline, [x, y]) && !face.holes.some((hole) => inside(hole, [x, y])))
+    for (let y = inward; y <= out + 1e-9; y += 0.02) {
+      const face = faceAt(sign * y)
+      if (face !== current) {
+        if (y > inward) runs.push(`${round(start)}-${round(y)} ${current ? `${current.id}·${current.tone}` : '—'}`)
+        current = face
+        start = y
+      }
+    }
+    runs.push(`${round(start)}-${round(out)} ${current ? `${current.id}·${current.tone}` : '—'}`)
+    console.log(`${x}: ${runs.join(' | ')}`)
+  }
+} else if (at) {
   for (const point of at.split(';').map((pair) => pair.split(',').map(Number) as Point)) {
     const holds = <T extends { outline: Point[]; holes: Point[][] }>(each: T): boolean => inside(each.outline, point) && !each.holes.some((hole) => inside(hole, point))
     const region = fit.regions.filter(holds).map((each) => `${each.id} (${each.level})`)
@@ -161,10 +191,10 @@ if (at) {
   }
 } else if (fittings) {
   for (const grating of fit.gratings ?? []) {
-    const cells = `{ columns: ${JSON.stringify(grating.columns.map(([a, b]) => [round(a), round(b)]))}, rows: ${JSON.stringify(grating.rows.map(([a, b]) => [round(a), round(b)]))} }`
-    const casing = grating.casing ? `[${grating.casing.map(round).join(', ')}]` : '(no casing found: read it off the plan)'
-    console.log(`// ${grating.id}: a grating of ${grating.columns.length} by ${grating.rows.length} cells`)
-    console.log(`{ kind: 'funnel', capsule: ${casing}, z: 0, grating: ${cells} },`)
+    const box = (value: [number, number, number, number] | undefined, what: string): string => (value ? `[${value.map(round).join(', ')}]` : `(no ${what} found: read it off the plan)`)
+    const cells = `{ mouth: ${box(grating.mouth, 'mouth')}, columns: ${JSON.stringify(grating.columns.map(([a, b]) => [round(a), round(b)]))}, rows: ${JSON.stringify(grating.rows.map(([a, b]) => [round(a), round(b)]))} }`
+    console.log(`// ${grating.id}: a grating of ${grating.columns.length} by ${grating.rows.length} whole cells, filling its mouth`)
+    console.log(`{ kind: 'funnel', oval: ${box(grating.casing, 'casing')}, z: 0, grating: ${cells} },`)
   }
   const rounds = facesOf().filter((face) => face.circle).map((face) => ({ id: face.id, tone: face.tone, c: face.circle! }))
   const used = new Set<string>()

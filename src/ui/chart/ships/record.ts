@@ -38,6 +38,8 @@ interface Shape {
   circle?: [number, number, number]
   /** A rectangle with rounded ends: from x, to x, from y, to y. */
   capsule?: [number, number, number, number]
+  /** An oval filling a box, squarer than an ellipse, as a funnel's casing is drawn: from x, to x, from y, to y. */
+  oval?: [number, number, number, number]
 }
 
 interface Common {
@@ -61,10 +63,13 @@ export type Decor =
   | (Common & { kind: 'wires'; on: string; from: number; to: number; count: number; halfWidth: number })
 
 /**
- * A funnel's grating as its plan prints it, traced (`scripts/tracePlan.ts`, its gratings): the dark cells between its
- * bars, each column from x to x and each row from y to y. `true` instead stands for a grating of no traced pattern.
+ * A funnel's grating as its plan prints it, traced (`scripts/tracePlan.ts`, its gratings): the oval mouth it fills,
+ * and the dark cells between its bars, each column from x to x and each row from y to y. Its bars run on across the
+ * whole mouth at the same spacing, so the cells round its edge are cut off by the mouth as the plan draws them.
+ * `true` instead stands for a grating of no traced pattern.
  */
 export interface Grating {
+  mouth: [number, number, number, number]
   columns: [number, number][]
   rows: [number, number][]
 }

@@ -43,6 +43,7 @@ interface Grating {
   rows: [number, number][]
   box: [number, number, number, number]
   edges: [number, number][]
+  mouth?: [number, number, number, number]
   casing?: [number, number, number, number]
 }
 
@@ -88,7 +89,8 @@ if (withFaces) {
     })))),
     // Each funnel's casing as the tracer fitted it, and the edge points it was fitted to, as small squares.
     ...(fit.gratings ?? []).flatMap((grating) => [
-      ...(grating.casing ? [capsule(grating.casing, grating.id)] : []),
+      ...(grating.casing ? [capsule(grating.casing, `${grating.id} casing`)] : []),
+      ...(grating.mouth ? [capsule(grating.mouth, `${grating.id} mouth`)] : []),
       ...grating.edges.map(([x, y]) => ({ id: '', level: 'grating', seed: [x, y] as [number, number], box: [x - 0.04, x + 0.04, y - 0.04, y + 0.04] as [number, number, number, number], outline: [[x - 0.04, y - 0.04], [x + 0.04, y - 0.04], [x + 0.04, y + 0.04], [x - 0.04, y + 0.04]] as [number, number][], holes: [] })),
     ]),
   ]
@@ -105,7 +107,7 @@ function capsule([x0, x1, y0, y1]: [number, number, number, number], id: string)
   const outline: [number, number][] = []
   for (let i = 0; i <= 12; i++) outline.push([x1 - r + r * Math.sin((i / 12) * Math.PI), y - r * Math.cos((i / 12) * Math.PI)])
   for (let i = 0; i <= 12; i++) outline.push([x0 + r - r * Math.sin((i / 12) * Math.PI), y + r * Math.cos((i / 12) * Math.PI)])
-  return { id: `${id} casing`, level: 'casing', seed: [x0, y1 + 0.3], box: [x0, x1, y0, y1], outline, holes: [] }
+  return { id, level: 'casing', seed: [x0, y1 + 0.3], box: [x0, x1, y0, y1], outline, holes: [] }
 }
 
 /** The outlines of a record's parts in ship units, each as a closed or open line. */

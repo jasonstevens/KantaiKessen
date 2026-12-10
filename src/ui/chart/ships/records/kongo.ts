@@ -130,39 +130,51 @@ export const kongo: ShipRecord = {
     { kind: 'casemate', x: 57.82, y: 6.14, dir: 90, length: 3.2, r: 0.45, z0: 15, z: 20, mirror: true },
     { kind: 'casemate', x: 64.8, y: 5.79, dir: 90, length: 3.2, r: 0.45, z0: 15, z: 20, mirror: true },
     { kind: 'casemate', x: 70.1, y: 5.09, dir: 5, length: 3.2, r: 0.45, z0: 15, z: 20, mirror: true },
-    // The after superstructure: its base, the control tower on it with the director on top, a round platform
-    // either side of the tower, and a searchlight on its after end.
-    { kind: 'block', id: 'afterBase', rect: [39.4, 43.9, -1.25, 1.25], z0: 20, z: 30, colour: 'upper', receives: true },
-    { kind: 'block', id: 'afterTower', half: [[40, 0], [40, 0.6], [40.5, 0.86], [41, 0.85], [43.8, 0.65], [43.8, 0]], z0: 30, z: 62, colour: 'upper', receives: true },
-    { kind: 'block', circle: [42.3, 0.1, 0.55], z0: 62, z: 69, colour: 'upperLight' },
-    { kind: 'tub', x: 41.48, y: 1.5, r: 0.45, z0: 48, z: 53, mirror: true },
-    { kind: 'searchlight', x: 40.9, y: 0.1, r: 0.3, z: 58 },
-    // The two funnels, the forward one the larger, as the tracer measured them to the outside of the light rim the
-    // plan prints round each mouth; and each one's grating as the plan prints it, its cells as the tracer found
-    // them (`planOutline.ts --fittings`): four by four over the after funnel, five by four over the forward one.
+    // The after superstructure, read off the plan close up and its heights off the side view: its base, and the
+    // control tower on it, rounded aft and cut diagonally across its forward end, up to the platform at 54 feet;
+    // above that the tower's narrower top with the director on it, a searchlight on the platform aft of it, and
+    // either side a round tub with a rangefinder's arms reaching fore and aft across it.
+    { kind: 'block', id: 'afterBase', half: [[39.6, 0], [39.6, 1.05], [40, 1.25], [43.9, 1.25], [43.9, 0]], z0: 20, z: 30, colour: 'upper', receives: true },
+    { kind: 'block', id: 'afterTower', half: [[39.95, 0], [39.95, 0.8], [40.25, 1.05], [43.2, 1.05], [43.9, 0.6], [43.9, 0]], z0: 30, z: 54, colour: 'upper', receives: true },
+    { kind: 'block', id: 'afterTop', half: [[41.8, 0], [41.8, 0.7], [43, 0.7], [43.35, 0.3], [43.35, 0]], z0: 54, z: 62, colour: 'upper', receives: true },
+    { kind: 'block', circle: [42.36, -0.05, 0.5], z0: 62, z: 68.5, colour: 'upperLight' },
+    { kind: 'searchlight', x: 40.91, y: 0, r: 0.34, z: 58 },
+    { kind: 'tub', x: 41.47, y: 1.64, r: 0.45, z0: 50, z: 55, mirror: true },
+    { kind: 'jib', from: [40.35, -1.64], to: [42.64, -1.64], z: 57, width: 0.1 },
+    { kind: 'jib', from: [40.35, 1.64], to: [42.64, 1.64], z: 57, width: 0.1 },
+    // The two funnels, the forward one the larger, as the tracer measured them (`planOutline.ts --fittings`): each
+    // one's oval mouth, to where the light rim the plan prints round it begins, and the rim round that. The grating
+    // fills each mouth, its bars running across the whole of it so the cells round its edge are cut off: four
+    // whole cells by four over the after funnel, five by four over the forward one.
     {
       kind: 'funnel',
-      capsule: [43.74, 47.02, -1.3, 1.3],
+      oval: [43.73, 47.03, -1.26, 1.17],
       z: 73,
       grating: {
+        mouth: [44.09, 46.67, -0.9, 0.81],
         columns: [[44.51, 44.75], [44.89, 45.23], [45.29, 45.73], [45.83, 46.25]],
         rows: [[-0.9, -0.48], [-0.36, -0.04], [0.08, 0.41], [0.51, 0.81]],
       },
     },
     {
       kind: 'funnel',
-      capsule: [50.79, 54.93, -1.45, 1.45],
+      oval: [50.83, 54.79, -1.42, 1.5],
       z: 72,
       grating: {
+        mouth: [51.21, 54.41, -1.03, 1.11],
         columns: [[51.64, 52], [52.08, 52.54], [52.66, 53.12], [53.24, 53.75], [53.81, 54.37]],
         rows: [[-1.03, -0.61], [-0.49, -0.03], [0.09, 0.57], [0.67, 1.11]],
       },
     },
     // The mainmast between the funnels: a tripod with its legs aft, the yard across her, and a boat derrick lying
-    // out from its foot each side. The platform round its foot, cut diagonally across its after corners, with a
-    // light gun house on it each side.
+    // out from its foot each side. The platform round its foot, cut diagonally across its after corners, with an
+    // open round tub either side of the mast's foot. Out at the platform's corners, a twin 5-inch high-angle mount
+    // each side on its own railed platform, its barrels trained out over the side (the plan draws the port one's
+    // barrels and the starboard one's shield, end on).
     { kind: 'block', id: 'boatDeck', half: [[46.4, 0], [46.4, 1.6], [49.4, 4.25], [50.9, 4.25], [50.9, 0]], z0: 20, z: 32, colour: 'steel', receives: true },
-    { kind: 'block', rect: [48.7, 50.6, 2.6, 4.1], z0: 32, z: 38, colour: 'upper', mirror: true },
+    { kind: 'tub', x: 48.1, y: 1.15, r: 0.45, z0: 32, z: 36, mirror: true },
+    { kind: 'block', poly: [[48.3, 2.2], [48.3, 3.4], [49.1, 4.2], [50.9, 4.2], [51.2, 3.9], [51.2, 2.2]], z0: 32, z: 33, colour: 'steel', mirror: true },
+    { kind: 'mount', rect: [49.5, 50.6, 2.25, 3.3], dir: 90, barrels: [[49.85, 3.3], [50.25, 3.3]], length: 1.1, z: 38, mirror: true },
     { kind: 'mast', x: 48.05, y: 0.05, legs: [[46.4, -2], [46.4, 2]], z: 133, platform: 0.5, platformZ: 95 },
     { kind: 'jib', from: [47.6, -2.7], to: [47.6, 2.2], z: 106, width: 0.12 },
     { kind: 'jib', from: [47.9, -0.4], to: [45.1, -2.9], z: 48, width: 0.2, light: true },
@@ -193,20 +205,32 @@ export const kongo: ShipRecord = {
         [68.9, 2.96], [69.9, 2.4], [70.1, 2.22], [70.7, 2.2], [70.7, 0],
       ],
     },
-    // The bridge: its base, cut to a point over the second turret's rear and carrying a searchlight each side,
-    // then the pagoda's tiers inboard of one another, each from the plan's outline of its edge, with the tower
-    // head and the director on top, the rangefinder across the head, and the yards out aft from it.
-    { kind: 'block', id: 'bridgeBase', half: [[58.5, 0], [58.5, 2.75], [66, 2.95], [68.7, 0.6], [68.7, 0]], z0: 30, z: 50, colour: 'upper', receives: true },
-    { kind: 'searchlight', x: 66.5, y: 2.4, r: 0.45, z: 56, mirror: true },
-    { kind: 'block', id: 'tier62', half: [[59, 0], [59, 2.8], [64.8, 2.7], [65.8, 1.5], [65.8, 0]], z0: 50, z: 62, colour: 'upper', receives: true },
-    { kind: 'block', id: 'tier75', half: [[60, 0], [60, 2.55], [63.6, 2.5], [64.2, 1.8], [64.2, 0]], z0: 62, z: 75, colour: 'upper', receives: true },
-    { kind: 'block', id: 'tier88', half: [[60.1, 0], [60.1, 1.9], [63.8, 1.9], [63.8, 0]], z0: 75, z: 88, colour: 'upper', receives: true },
-    { kind: 'block', id: 'tier100', half: [[60.2, 0], [60.2, 1.3], [63.5, 1.3], [63.5, 0]], z0: 88, z: 100, colour: 'upperLight', receives: true },
-    { kind: 'block', circle: [60.75, 0, 0.6], z0: 100, z: 120, colour: 'upperLight' },
-    { kind: 'block', circle: [62.6, 0, 0.75], z0: 100, z: 115, colour: 'upperLight' },
-    { kind: 'jib', from: [59.3, 0], to: [62.3, 0], z: 119, width: 0.25 },
-    { kind: 'jib', from: [60.3, -0.7], to: [58.2, -2.8], z: 100, width: 0.12 },
-    { kind: 'jib', from: [60.1, 0.85], to: [58.25, 2.9], z: 100, width: 0.12 },
-    { kind: 'mast', x: 60.75, y: 0, legs: [], z: 127, platform: 0.3, platformZ: 121 },
+    // The bridge, its pagoda built up level on level. Each level's outline is the plan's, from its starboard side
+    // where the levels' edges are steps in the faces station by station (`planOutline.ts --section`), and its
+    // heights are the side view's: the base on the 30-foot deck; the block on it and the railed platform at 64 feet,
+    // which reaches aft round the tower's foot; the compass bridge, its front a chevron, with the level above it;
+    // the wide platform at 81 feet; the narrower levels above that, each with its platform; and the tower itself,
+    // tapering up through them to its head, with the director forward of the head on its octagonal platform. Out
+    // over the second turret's rear, a platform with its point forward; a searchlight on each side of the base.
+    { kind: 'block', id: 'bridgeBase', half: [[59.7, 0], [59.7, 1.5], [60.4, 2.3], [60.9, 2.55], [62.6, 2.55], [64.9, 1.95], [66.4, 0.85], [66.4, 0]], z0: 30, z: 50, colour: 'upper', receives: true },
+    { kind: 'block', id: 'overTurret', half: [[65.9, 0], [65.9, 2.2], [67.1, 2.2], [68.8, 0.7], [68.8, 0]], z0: 50, z: 53, colour: 'steel', receives: true },
+    { kind: 'searchlight', x: 66.68, y: 2.33, r: 0.43, z: 60, mirror: true },
+    { kind: 'block', id: 'bridge60', half: [[59.5, 0], [59.5, 1.4], [60.4, 2.2], [62.6, 2.45], [64.9, 1.85], [65.9, 0.8], [65.9, 0]], z0: 50, z: 60, colour: 'upper', receives: true },
+    { kind: 'block', id: 'platform64', half: [[59.1, 0], [59.1, 1.5], [60.4, 2.45], [60.9, 2.7], [62.6, 2.7], [65, 1.95], [65.95, 0.85], [65.95, 0]], z0: 60, z: 64.4, colour: 'steel', receives: true },
+    { kind: 'block', id: 'compassBridge', half: [[60.3, 0], [60.3, 1.5], [60.8, 1.95], [65, 1.95], [65.9, 0.85], [65.9, 0]], z0: 64.4, z: 71.7, colour: 'upper', receives: true },
+    { kind: 'block', id: 'bridge77', half: [[61.2, 0], [61.2, 1.3], [64.6, 1.3], [65.3, 0.6], [65.3, 0]], z0: 71.7, z: 77.5, colour: 'upper', receives: true },
+    { kind: 'block', id: 'platform81', half: [[59.3, 0], [59.3, 1.2], [59.8, 1.6], [64, 1.6], [64.5, 1], [64.5, 0]], z0: 77.5, z: 80.8, colour: 'steel', receives: true },
+    { kind: 'block', id: 'bridge87', half: [[61.2, 0], [61.2, 1.1], [64.5, 1.1], [64.5, 0]], z0: 80.8, z: 87.5, colour: 'upper', receives: true },
+    { kind: 'block', id: 'platform90', half: [[61.2, 0], [61.2, 1.25], [64.5, 1.25], [64.5, 0]], z0: 87.5, z: 90, colour: 'steel', receives: true },
+    { kind: 'block', id: 'bridge95', half: [[61.85, 0], [61.85, 1], [64.5, 1], [64.5, 0]], z0: 90, z: 95, colour: 'upper', receives: true },
+    { kind: 'block', id: 'platform100', oval: [60.35, 63.9, -1.15, 1.15], z0: 95, z: 100, colour: 'upperLight', receives: true },
+    { kind: 'block', id: 'tower', oval: [60.2, 61.85, -0.75, 0.75], z0: 50, z: 113, colour: 'upper', receives: true },
+    { kind: 'block', id: 'directorPlatform', half: [[61.7, 0], [61.7, 0.55], [62.1, 0.95], [63.45, 0.95], [63.85, 0.55], [63.85, 0]], z0: 106.7, z: 110, colour: 'upperLight', receives: true },
+    { kind: 'block', circle: [62.8, 0, 0.63], z0: 110, z: 115.5, colour: 'upperLight' },
+    { kind: 'block', circle: [61, 0, 0.6], z0: 113, z: 120, colour: 'upperLight' },
+    { kind: 'jib', from: [59.3, 0], to: [62.3, 0], z: 120, width: 0.25 },
+    { kind: 'jib', from: [60.3, -0.7], to: [58.4, -2.9], z: 100, width: 0.12 },
+    { kind: 'jib', from: [60.3, 0.85], to: [58.4, 2.95], z: 100, width: 0.12 },
+    { kind: 'mast', x: 61, y: 0, legs: [], z: 127, platform: 0.3, platformZ: 121 },
   ],
 }
