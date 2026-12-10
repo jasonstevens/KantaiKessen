@@ -57,9 +57,9 @@ export const kongo: ShipRecord = {
     { kind: 'chain', on: 'forecastle', points: [[83.2, 1.3], [95, 1.55]] },
     { kind: 'dots', on: 'forecastle', at: [[82.75, -1.55], [82.85, 1.55]], r: 0.25 },
     { kind: 'dots', on: 'forecastle', at: [[84.5, -0.1], [86.9, 0], [90.5, 0]], r: 0.22 },
-    // The house the catapult stands on, steel, rounded at its after end: the deck above's after end, carried aft
+    // The house the catapult stands on, planked, rounded at its after end: the deck above's after end, carried aft
     // between the after turrets.
-    { kind: 'block', id: 'catapultHouse', half: [[22.3, 0], [22.5, 0.98], [23, 1.24], [23.5, 1.48], [24, 1.62], [31.1, 1.62], [31.1, 0]], z0: 15, z: 20, colour: 'steel', receives: true },
+    { kind: 'deck', id: 'catapultHouse', surface: 'planking', z0: 15, z: 20, half: [[22.3, 0], [22.5, 0.98], [23, 1.24], [23.5, 1.48], [24, 1.62], [31.1, 1.62], [31.1, 0]] },
     // The catapult on the house, trained fore and aft on its turntable, and the crane on its post to starboard,
     // its jib lying aft along the house.
     { kind: 'block', circle: [25.3, 0, 0.6], z0: 20, z: 24, colour: 'steel' },
