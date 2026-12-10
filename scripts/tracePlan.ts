@@ -904,6 +904,20 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  // ONI 54-B's Tennessee class card of November 1943 (Office of Naval Intelligence, on Wikimedia Commons, public
+  // domain), the ship as rebuilt: a small line plan and a shaded side view, each enlarged sixfold.
+  'tennessee-rebuilt': {
+    file: 'tennessee-rebuilt-commons-1943.png',
+    profile: { file: 'tennessee-rebuilt-commons-1943-profile.png', waterlineLengthFt: 600, deck: 20 },
+    blur: 2,
+    paper: 200,
+    tolerance: 0.8,
+    spars: 9,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 100, side: 'below', minArea: 200 },
+    ],
+  },
   tenryu: {
     file: 'tenryu-oni-41-42.jpg',
     blur: 2,

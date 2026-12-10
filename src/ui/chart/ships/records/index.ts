@@ -63,6 +63,7 @@ import { tachibana } from './tachibana.ts'
 import { taiho } from './taiho.ts'
 import { takao } from './takao.ts'
 import { tennessee } from './tennessee.ts'
+import { tennesseeRebuilt } from './tennessee-rebuilt.ts'
 import { tenryu } from './tenryu.ts'
 import { tone } from './tone.ts'
 import { unryu } from './unryu.ts'
@@ -151,6 +152,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   taiho,
   takao,
   tennessee,
+  'tennessee-rebuilt': tennesseeRebuilt,
   tenryu,
   tone,
   tuscaloosa: newOrleans,
