@@ -1102,13 +1102,22 @@ const SOURCES: Record<string, Source> = {
     ],
   },
   unryu: {
-    file: 'unryu-oni-222-j.jpg',
+    // Katsuragi's plate in the US Naval Technical Mission to Japan's report S-06-1 (December 1945; public domain): a
+    // line drawing in black on white, scanned at 300 dpi in two halves joined on the drawing's own lines, with the
+    // damage survey's marks painted out. Marked "not to scale", but its plan and side view are one length, 2,975
+    // pixels for her 745 feet 11 inches overall, and her flight deck's length and breadth agree with her record.
+    file: 'unryu-archive-1945.png',
+    // The row midway between the flight deck's edges, which lie level.
+    centre: 281,
+    // The waterline as the plate marks it at her ends (row 390); along it she is 2,930 pixels, at the plan's scale
+    // (4.0 pixels to the foot) 732.7 feet.
+    profile: { file: 'unryu-archive-1945-profile.png', waterlineLengthFt: 732.7, deck: 30, waterline: 390 },
     blur: 1,
-    paper: 120,
+    paper: 200,
     tolerance: 0.6,
     spars: 6,
     levels: [
-      { name: 'paper', tone: 120, side: 'above', minArea: 30 },
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
