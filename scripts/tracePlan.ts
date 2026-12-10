@@ -801,6 +801,33 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  yamato: {
+    // Alexpl's drawing of her as of 7 April 1945 (Wikimedia Commons, CC BY-SA 3.0), shaded in greys over flat
+    // colours: the planked deck's tan read as a tone of its own above the steel's greys.
+    file: 'yamato-commons-1945.png',
+    // She is drawn level and mirrored about row 352, where her hull's edges meet at every station.
+    centre: 352,
+    profile: { file: 'yamato-commons-1945-profile.png', waterlineLengthFt: 839.9, deck: 40 },
+    blur: 1,
+    booms: 6,
+    faces: { blur: 1, tolerance: 8, merge: 4, sharp: 10, minArea: 200 },
+    colours: [
+      [[165, 157, 132], 200],
+      [[172, 164, 137], 200],
+      [[166, 157, 127], 200],
+      [[161, 151, 128], 200],
+      [[180, 171, 143], 200],
+      // The seams between its planks.
+      [[126, 116, 95], 200],
+    ],
+    paper: 240,
+    tolerance: 0.8,
+    levels: [
+      { name: 'deck', tone: 185, side: 'above', minArea: 300 },
+      { name: 'steel', tone: 120, side: 'above', minArea: 200 },
+      { name: 'dark', tone: 100, side: 'below', minArea: 80 },
+    ],
+  },
   yubari: {
     file: 'yubari-oni-41-42.jpg',
     blur: 2,

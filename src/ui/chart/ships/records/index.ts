@@ -62,6 +62,7 @@ import { tone } from './tone.ts'
 import { unryu } from './unryu.ts'
 import { warspite } from './warspite.ts'
 import { wasp } from './wasp.ts'
+import { yamato } from './yamato.ts'
 import { yubari } from './yubari.ts'
 import { zuiho } from './zuiho.ts'
 import { enterprise } from './yorktown.ts'
@@ -144,6 +145,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   unryu,
   warspite,
   wasp,
+  yamato,
   yorktown: enterprise,
   yubari,
   yugumo: asashio,
