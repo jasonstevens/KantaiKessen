@@ -593,6 +593,23 @@ const SOURCES: Record<string, Source> = {
       { name: 'dark', tone: 130, side: 'below', minArea: 60 },
     ],
   },
+  maya: {
+    // ONI 41-42's sheet of Chokai and Maya (page 125), unmodernised, cut and read as Takao's.
+    file: 'maya-oni-41-42.jpg',
+    // The side view cut to the plan's columns (her stern at column 49 of both), the sheet's figures painted out.
+    profile: { file: 'maya-oni-41-42-profile.jpg', heights: [120, 105, 90, 75, 60, 45, 30], clear: [150, 900], deck: 26 },
+    blur: 2,
+    booms: 9,
+    faces: { blur: 2, tolerance: 8, merge: 4, sharp: 10, minArea: 300 },
+    paper: 196,
+    tolerance: 0.8,
+    levels: [
+      { name: 'bright', tone: 208, side: 'above', minArea: 60 },
+      { name: 'light', tone: 174, side: 'above', minArea: 120 },
+      { name: 'lit', tone: 137, side: 'above', minArea: 400 },
+      { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
+    ],
+  },
   mizuho: {
     file: 'mizuho-oni-41-42.jpg',
     blur: 2,

@@ -38,6 +38,7 @@ import { lexington } from './lexington.ts'
 import { london } from './london.ts'
 import { mahan } from './mahan.ts'
 import { matsu } from './matsu.ts'
+import { maya } from './maya.ts'
 import { mayaAntiAircraft } from './maya-anti-aircraft.ts'
 import { mizuho } from './mizuho.ts'
 import { mogami } from './mogami.ts'
@@ -136,7 +137,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   london,
   mahan,
   matsu,
-  maya: takao,
+  maya,
   'maya-anti-aircraft': mayaAntiAircraft,
   mizuho,
   mogami,
