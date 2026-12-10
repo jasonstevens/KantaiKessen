@@ -124,19 +124,19 @@ brackets after it. Within a tier, classes are listed in name order, not ranked.
    (Canberra), Leander, Mahan, Mizuho (Nisshin), Mogami, Mutsuki, Myoko, Nagara (Abukuma), Nagato (Mutsu),
    New Orleans (Tuscaloosa), Northampton, Pennsylvania (Arizona), Pensacola, Porter, Revenge, Ryuho,
    Ryujo, Saratoga as rebuilt (put together from Lexington's record and her 1944 camouflage drawing's side views, having no plan of her own), Sendai (Jintsu), Shiratsuyu, Taiho, Takao (Maya), Tennessee as rebuilt (California), Tenryu, Tone,
-   Unryu, Wasp, Yubari; and the fits Fuso before 1944 and Pennsylvania as rebuilt in 1943. Of these, Alaska,
+   Unryu, Wasp, Yorktown (Enterprise, Hornet), Yubari; and the fits Fuso before 1944 and Pennsylvania as rebuilt in 1943. Of these, Alaska,
    Illustrious, Iowa, Ise as a hybrid carrier, Nagato, Pennsylvania, Revenge, Taiho and Tennessee as rebuilt
    were drawn on 11 December 2026 with their guns, light guns and fittings as well, short of a full tracing only
    in their superstructure (Nagato's drawing is small, Revenge's side guns and booms are read with doubt,
    Pennsylvania's bridge breadths are rough and her small deck fittings left out). Pennsylvania's is from
    Arizona's booklet of general plans (the National Archives), the builder's own drawing; Nevada's, in tier 1,
    from Oklahoma's, with each bridge level from its own plan and the small deck fittings drawn. Essex's is from
-   Bunker Hill's booklet (the Internet Archive), short of full in her island's upper levels and heights.
+   Bunker Hill's booklet (the Internet Archive), short of full in her island's upper levels and heights. Yorktown's is from
+   her own booklet's deck plan of 1937, the only sheet of it in a public scan: no flight deck plan or side view,
+   so her flight deck's sides amidships, her island's upper levels and all her heights are marked `offPlan`.
 3. **By eye.** Nothing in the drawing is the tracer's, the hull included: the plan's dashed or broken outline
    defeats the tracer, or it draws a deck with no hull under it, so everything is read off it over the grid.
-   Brooklyn (St. Louis), Fletcher, Portland. The Yorktown class (Enterprise, Hornet) is read by eye
-   off a gridded picture of the plan rather than the plan itself, and has no fit in `traced/`, so the gallery
-   can't lay her on her plan.
+   Brooklyn (St. Louis), Fletcher, Portland.
 4. **From the written record.** No plan to trace; put together from recorded dimensions and descriptions, each
    part marked `offPlan` (`carrierFromRecord.ts`; see "No plan" below). Akagi, Hiryu, Kaga, Soryu.
 5. **Likeness of her type.** No record: every other class is drawn as a generic ship of her type until she is
