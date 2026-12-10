@@ -84,7 +84,9 @@ brackets after it. Within a tier, classes are listed in name order, not ranked.
    smaller fittings, is taken from the plan at its full size, from the tracer's own patches where they are whole
    and edge by edge off the plan where they are not, and checked against it, with its height from the sheet's
    side view. This is the standard the other tiers are to be brought up to; "Writing a full tracing" below says
-   how. Kongo (Haruna, Hiei, Kirishima), Lexington (Saratoga), Nagato, Shokaku (Zuikaku), Warspite.
+   how. Kongo (Haruna, Hiei, Kirishima), Lexington (Saratoga), Nagato, Shokaku (Zuikaku), Warspite. Kongo's is
+   the only one yet taken with the tracer's faces, gratings and funnel casings, so the only one whose every deck
+   level, casemate recess, funnel size and grating is the plan's own; the others are to have the same pass.
 2. **First tracing.** The hull is the tracer's outline of the plan. Turrets, funnels, deckhouses and the bridge
    are read off the plan over a grid of hundredths of her length, as simple shapes, with heights from the side
    view. Light guns, boats and booms are mostly left out. Akatsuki, Akizuki, Aoba, Asashio (Kagero, Yugumo),
@@ -112,15 +114,38 @@ or the builder's general plans) is what lets a tier 2 or 3 record be redone as a
 How Kongo's record was redone from a first tracing (11 December 2026), to be followed for the next. Two scripts
 show and measure what `scripts/tracePlan.ts` traced; their pictures go to `patches/`, which is not committed.
 
+Patches split the plan by tone alone, and a plan's decks are often only a few shades apart, so for a full tracing
+the tracer also reads the plan in three further ways. These are switched on by `faces` in the plan's `SOURCES`
+entry; Kongo's settings are the ones to start from.
+
+- **Faces:** every stretch of one flat tone, whatever the tone, bounded by an edge the plan draws. Faces are grown
+  pixel by pixel. Neighbouring faces are joined where their tones match, or where no step in tone crosses their
+  border (the print's tone drifting across one deck). So each deck, house and platform comes out as its own face,
+  with its edge as drawn: the steps in a deck's side, and the recess cut into it round each casemate's shield. A
+  face that fills the circle its box would hold is marked round, with its centre and radius: a casemate's shield,
+  a tub or a searchlight.
+- **Gratings:** grids of small dark cells close together in rows and columns, as a funnel's grating is printed,
+  each with its columns and rows of cells.
+- **Funnel casings:** rays cast out from each grating's middle find where the light rim the plan prints round the
+  funnel's mouth ends. A capsule fitted to those points is the funnel's size as drawn, so funnels of different
+  sizes come out different.
+
 - `node scripts/planPatches.ts <name> [from] [to] [--levels a,b] [--scale n] [--beam n] [--record] [--profile]`
   draws the plan between two stations, enlarged and ruled every 1 per cent of her length and every unit across,
   with each patch outlined in its tone's colour and labelled with its id. `--levels none` draws the plan bare,
   which is often the clearer for seeing what a shape is. `--record` draws the record's outlines over it in black.
   `--profile` draws the side view instead, ruled at the same stations and every 5 feet above the waterline.
+  `--faces` draws the faces instead of the patches, each labelled with its id and tone, round ones yellow, with
+  the gratings' cells in cyan and each funnel's fitted casing in green.
 - `node scripts/planOutline.ts <name> <id,id...> [--half | --edge starboard|port] [--from x] [--to x] [--step n]`
   prints patches as outlines in ship units to paste into a record: a patch's own outline, simplified; or a shape
   astride the centre line as its starboard `half`, the mean of its two sides; or how far patches reach to one
-  side over a stretch (`--edge`). `hull` stands for the hull.
+  side over a stretch (`--edge`). `hull` stands for the hull, and ids from F are faces. For a deck's face, `--edge`
+  keeps each cut-in and step at its corners. A round fitting at the edge cuts the edge in to the fitting's inner
+  side, as the deck is cut round a casemate. A house standing at the deck's edge is given with the deck's id
+  (`F261,F180`) so the edge runs round it. `--at x,y;x,y` names the patch and face under each point, to find which
+  face is which deck. `--fittings` prints each funnel ready for a record (its casing, and its grating's cells as
+  `grating: { columns, rows }`, drawn as the plan prints them) and the round faces paired port and starboard.
 
 The steps:
 
@@ -137,15 +162,20 @@ The steps:
    levels there are), what stands on them, and which dark patches are the sheet's printed shadows rather than
    anything on the ship. ONI's shaded plans are lit from one side, so a shadow falls the same way off
    everything tall; on Kongo's the port side is crossed by them and the starboard side is clean.
-4. **Take outlines from the patches where they are whole:** the hull, gun houses, funnel tops, round platforms
+4. **Run `--fittings` and draw `--faces`,** and take from them what the tracer recognised: each funnel at its own
+   size with its own grating, the casemates at their shields' centres, and each deck from its own face. Every
+   face a few shades off the deck round it, with an edge drawn between them, is a level of its own. Find its
+   height in the side view and give it a part of its own, as Kongo's 30-foot deck under her bridge. Take a
+   deck's edge with `--edge` from the clean side, so the recesses round its casemates come with it.
+5. **Take other outlines from the patches where they are whole:** the hull, gun houses, funnel tops, round platforms
    and casemate shields usually are. Where a patch is broken by shadows or joined to its neighbours, read the
    edge off the ruled picture at full size instead, from the clean side and mirrored. Where one of several like
    parts is whole (one gun house of four), use its outline for the others, set by a mark each shows clearly,
    such as where its barrels leave it.
-5. **Take heights from the side view,** each part's top and foot against the 5-foot rules.
-6. **Write the record,** each group of parts under a comment saying what it is and where on the plan it came
+6. **Take heights from the side view,** each part's top and foot against the 5-foot rules.
+7. **Write the record,** each group of parts under a comment saying what it is and where on the plan it came
    from, and its header saying how the record was made.
-7. **Check it against the plan:** draw it with `--record`, stretch by stretch, and correct what doesn't sit on
+8. **Check it against the plan:** draw it with `--record`, stretch by stretch, and correct what doesn't sit on
    the plan's own lines; then see it drawn in the gallery, whose Wipe lays it on the plan. Move the class up in
    "Tracing tiers" above.
 

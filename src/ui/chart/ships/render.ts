@@ -533,7 +533,7 @@ export function build(ship: ShipRecord, paint: ShipColours, options: DrawOptions
             const box = boxOf(mouth)
             context.save()
             context.clip()
-            if (part.grating) ruled(context, env, box, 0.34, false, 'rgba(120, 124, 128, 0.75)', 0.07)
+            if (part.grating === true) ruled(context, env, box, 0.34, false, 'rgba(120, 124, 128, 0.75)', 0.07)
             context.strokeStyle = shade(colours.upper, -0.25)
             context.lineWidth = 0.14
             context.beginPath()
@@ -545,6 +545,25 @@ export function build(ship: ShipRecord, paint: ShipColours, options: DrawOptions
             }
             context.stroke()
             context.restore()
+            if (typeof part.grating === 'object') {
+              // The traced grating: its bars over the whole grid, half a bar beyond its outer cells, then its cells.
+              const { columns, rows } = part.grating
+              const bar = Math.max(0.04, Math.min(...columns.slice(1).map(([x0], i) => x0 - columns[i]![1]), ...rows.slice(1).map(([y0], i) => y0 - rows[i]![1])))
+              const x0 = columns[0]![0] - bar
+              const x1 = columns[columns.length - 1]![1] + bar
+              const y0 = rows[0]![0] - bar
+              const y1 = rows[rows.length - 1]![1] + bar
+              trace(context, flip(rectOf([x0, x1, y0, y1])))
+              context.fillStyle = 'rgba(128, 132, 136, 0.9)'
+              context.fill()
+              context.fillStyle = '#0b0c0d'
+              for (const [cx0, cx1] of columns) {
+                for (const [cy0, cy1] of rows) {
+                  trace(context, flip(rectOf([cx0, cx1, cy0, cy1])))
+                  context.fill()
+                }
+              }
+            }
           })
           break
         }

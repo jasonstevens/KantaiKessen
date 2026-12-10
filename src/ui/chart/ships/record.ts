@@ -60,6 +60,15 @@ export type Decor =
   | (Common & { kind: 'track'; on: string; from: number; to: number; y: number })
   | (Common & { kind: 'wires'; on: string; from: number; to: number; count: number; halfWidth: number })
 
+/**
+ * A funnel's grating as its plan prints it, traced (`scripts/tracePlan.ts`, its gratings): the dark cells between its
+ * bars, each column from x to x and each row from y to y. `true` instead stands for a grating of no traced pattern.
+ */
+export interface Grating {
+  columns: [number, number][]
+  rows: [number, number][]
+}
+
 /** One per line, in name order. */
 export type Part =
   | Decor
@@ -68,7 +77,7 @@ export type Part =
   | (Mirrored & { kind: 'casemate'; x: number; y: number; dir: number; length: number; r?: number; z0: number; z: number })
   | (Common & { kind: 'catapult'; x0: number; x1: number; y: number; width: number; z: number })
   | (Common & { kind: 'deck'; id: string; surface: Surface; z0: number; z: number; half?: Point[]; poly?: Point[]; hull?: { from: number; to: number; inset: number } })
-  | (Mirrored & Shape & { kind: 'funnel'; z: number; grating?: boolean; blackTop?: boolean; uptakes?: number })
+  | (Mirrored & Shape & { kind: 'funnel'; z: number; grating?: boolean | Grating; blackTop?: boolean; uptakes?: number })
   | (Mirrored & { kind: 'gun'; x: number; y: number; r?: number; dir: number; length: number; z: number })
   | (Common & { kind: 'jib'; from: Point; to: Point; z: number; width?: number; light?: boolean; casts?: boolean })
   | (Common & { kind: 'mast'; x: number; y: number; legs: Point[]; z: number; platform: number; platformZ: number })

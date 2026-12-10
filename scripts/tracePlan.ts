@@ -57,6 +57,28 @@ interface Source {
    * drawing's spars, keeping nothing narrower than twice this many pixels.
    */
   booms?: number
+  /**
+   * The plan as faces as well as patches (`Face`): every stretch of one flat tone bounded by an edge the plan draws,
+   * whatever its tone, so that decks a few shades apart come apart along their own edges; with the grids of a
+   * funnel's grating (`Grating`). Set when a ship's record is written as a full tracing (`art/plans/README.md`).
+   */
+  faces?: FaceSettings
+}
+
+interface FaceSettings {
+  /** The halftone is smoothed over this many pixels each way, three times over, before faces are grown. */
+  blur: number
+  /** A pixel joins a face while it is this near the face's mean tone, and a third of this near its neighbour. */
+  tolerance: number
+  /** Two touching faces nearer in mean tone than this are one. */
+  merge: number
+  /**
+   * Two touching faces are one if the tone a few pixels either side of their shared border differs by less than
+   * this on average: the print's tone drifting across a deck, not an edge it draws.
+   */
+  sharp: number
+  /** Faces smaller than this many pixels are given to the neighbour nearest them in tone. */
+  minArea: number
 }
 
 /** One per line, in name order. */
@@ -371,6 +393,7 @@ const SOURCES: Record<string, Source> = {
     profile: { file: 'kongo-oni-41-42-profile.jpg', heights: [135, 120, 105, 90, 75, 60, 45, 30], clear: [150, 900], deck: 26 },
     blur: 2,
     booms: 9,
+    faces: { blur: 2, tolerance: 8, merge: 4, sharp: 10, minArea: 300 },
     paper: 196,
     tolerance: 0.8,
     levels: [
@@ -793,6 +816,35 @@ interface Region {
   holes: Point[][]
 }
 
+/** A stretch of the plan in one flat tone, bounded by edges the plan draws (`FaceSettings`). */
+interface Face {
+  /** F and a number, counted from the stern. */
+  id: string
+  /** Its mean tone, 0 black to 255 white. */
+  tone: number
+  area: number
+  seed: Point
+  box: [number, number, number, number]
+  outline: Point[]
+  holes: Point[][]
+  /** For a round face (a gun's shield, a tub, a searchlight): its centre and radius. */
+  circle?: [number, number, number]
+}
+
+/** A grid of dark cells, as a funnel's grating is printed: its columns and rows of cells, and the face round it. */
+interface Grating {
+  id: string
+  /** Each column of cells, from x to x, stern first. */
+  columns: [number, number][]
+  /** Each row of cells, from y to y, port first. */
+  rows: [number, number][]
+  box: [number, number, number, number]
+  /** Where rays out from its middle found the edge of the funnel's casing (the outside of its light rim). */
+  edges: Point[]
+  /** The casing as a capsule fitted to those edges, [x0, x1, y0, y1]: the funnel's size as the plan draws it. */
+  casing?: [number, number, number, number]
+}
+
 interface Traced {
   /** Places an image pixel in the ship's terms: x = a·px + c·py + e, y = b·px + d·py + f. */
   toShip: [number, number, number, number, number, number]
@@ -804,6 +856,8 @@ interface Traced {
   length: number
   hull: Point[]
   regions: Region[]
+  faces?: Face[]
+  gratings?: Grating[]
   /** Where the ship lies in her side view, in its pixels: her stern, her bow and her waterline. */
   profile?: { width: number; height: number; stern: number; bow: number; waterline: number; pixelsPerFoot: number }
 }
@@ -1015,7 +1069,8 @@ async function trace(dataUrl: string, profileUrl: string | undefined, source: So
     profile = { width, height, stern, bow, waterline, pixelsPerFoot }
   }
 
-  const tone = smoothed(await tonesOf(dataUrl))
+  const plain = await tonesOf(dataUrl)
+  const tone = smoothed(plain)
 
   // The hull: the largest shape darker than the paper, with everything it encloses.
   const ink = new Uint8Array(tone.length)
@@ -1286,6 +1341,347 @@ async function trace(dataUrl: string, profileUrl: string | undefined, source: So
     regions.push(...found)
   }
 
+  /** Three passes of a running mean over `r` pixels each way. */
+  const blurred = (from: Float32Array, r: number): Float32Array => {
+    let out = from
+    for (let pass = 0; pass < 3; pass++) {
+      const across = new Float32Array(out.length)
+      const down = new Float32Array(out.length)
+      for (let y = 0; y < height; y++) {
+        let sum = 0
+        for (let x = -r; x <= r; x++) sum += out[y * width + Math.min(width - 1, Math.max(0, x))]!
+        for (let x = 0; x < width; x++) {
+          across[y * width + x] = sum / (2 * r + 1)
+          sum += out[y * width + Math.min(width - 1, x + r + 1)]! - out[y * width + Math.max(0, x - r)]!
+        }
+      }
+      for (let x = 0; x < width; x++) {
+        let sum = 0
+        for (let y = -r; y <= r; y++) sum += across[Math.min(height - 1, Math.max(0, y)) * width + x]!
+        for (let y = 0; y < height; y++) {
+          down[y * width + x] = sum / (2 * r + 1)
+          sum += across[Math.min(height - 1, y + r + 1) * width + x]! - across[Math.max(0, y - r) * width + x]!
+        }
+      }
+      out = down
+    }
+    return out
+  }
+
+  let faces: Face[] | undefined
+  let gratings: Grating[] | undefined
+  if (source.faces) {
+    const settings = source.faces
+    const flat = blurred(plain, settings.blur)
+    const n = width * height
+    // Faces grown from every pixel inside the hull in turn: a pixel joins while it is near the face's running mean
+    // and nearer still to the pixel it is reached from, so a face can't creep through a gradual edge.
+    const labels = new Int32Array(n)
+    const sums: number[] = [0]
+    const counts: number[] = [0]
+    const queue = new Int32Array(n)
+    let next = 1
+    for (let start = 0; start < n; start++) {
+      if (labels[start] || !within[start]) continue
+      const id = next++
+      labels[start] = id
+      let sum = flat[start]!
+      let count = 1
+      let head = 0
+      let tail = 0
+      queue[tail++] = start
+      while (head < tail) {
+        const p = queue[head++]!
+        const px = p % width
+        for (const q of [p - 1, p + 1, p - width, p + width]) {
+          if (q < 0 || q >= n || labels[q] || !within[q] || Math.abs((q % width) - px) > 1) continue
+          if (Math.abs(flat[q]! - sum / count) > settings.tolerance || Math.abs(flat[q]! - flat[p]!) > settings.tolerance / 3) continue
+          labels[q] = id
+          sum += flat[q]!
+          count++
+          queue[tail++] = q
+        }
+      }
+      sums.push(sum)
+      counts.push(count)
+    }
+    const parent = Array.from({ length: next }, (_, i) => i)
+    const find = (i: number): number => {
+      while (parent[i] !== i) {
+        parent[i] = parent[parent[i]!]!
+        i = parent[i]!
+      }
+      return i
+    }
+    const join = (a: number, b: number): boolean => {
+      const A = find(a)
+      const B = find(b)
+      if (A === B) return false
+      parent[B] = A
+      sums[A]! += sums[B]!
+      counts[A]! += counts[B]!
+      return true
+    }
+    const relabel = (): void => {
+      for (let p = 0; p < n; p++) if (labels[p]) labels[p] = find(labels[p]!)
+    }
+    // The smallest faces are edges and specks: each pixel of one goes to the neighbour nearest it in tone.
+    const absorb = (): void => {
+      for (let pass = 0; pass < 4; pass++) {
+        for (let p = 0; p < n; p++) {
+          const id = labels[p]!
+          if (!id || counts[id]! >= settings.minArea) continue
+          const px = p % width
+          let best = 0
+          let bestDiff = Infinity
+          for (const q of [p - 1, p + 1, p - width, p + width]) {
+            if (q < 0 || q >= n || Math.abs((q % width) - px) > 1) continue
+            const other = labels[q]!
+            if (!other || other === id || counts[other]! < settings.minArea) continue
+            const diff = Math.abs(sums[other]! / counts[other]! - flat[p]!)
+            if (diff < bestDiff) [best, bestDiff] = [other, diff]
+          }
+          if (best) {
+            labels[p] = best
+            counts[id]!--
+            sums[id]! -= flat[p]!
+            counts[best]!++
+            sums[best]! += flat[p]!
+          }
+        }
+      }
+    }
+    absorb()
+    // Touching faces nearly the same tone are one.
+    for (let round = 0; round < 6; round++) {
+      let joined = 0
+      for (let p = 0; p < n; p++) {
+        if (!labels[p]) continue
+        for (const q of [p + 1, p + width]) {
+          if (q >= n || !labels[q] || (q === p + 1 && q % width === 0)) continue
+          const A = find(labels[p]!)
+          const B = find(labels[q]!)
+          if (A !== B && Math.abs(sums[A]! / counts[A]! - sums[B]! / counts[B]!) < settings.merge && join(A, B)) joined++
+        }
+      }
+      relabel()
+      if (!joined) break
+    }
+    // Touching faces with no step across their border are one: the print's tone drifting, not a drawn edge.
+    const reach = 4
+    for (let round = 0; round < 4; round++) {
+      const pairs = new Map<number, { sum: number; count: number }>()
+      for (let p = 0; p < n; p++) {
+        const A = labels[p]!
+        if (!A) continue
+        const px = p % width
+        const py = (p - px) / width
+        for (const [dx, dy] of [[1, 0], [0, 1]] as const) {
+          const qx = px + dx
+          const qy = py + dy
+          if (qx >= width || qy >= height) continue
+          const B = labels[qy * width + qx]!
+          if (!B || A === B) continue
+          const before = flat[Math.max(0, py - dy * reach) * width + Math.max(0, px - dx * reach)]!
+          const after = flat[Math.min(height - 1, qy + dy * reach) * width + Math.min(width - 1, qx + dx * reach)]!
+          const key = A < B ? A * 1048576 + B : B * 1048576 + A
+          const pair = pairs.get(key)
+          if (pair) {
+            pair.sum += Math.abs(after - before)
+            pair.count++
+          } else pairs.set(key, { sum: Math.abs(after - before), count: 1 })
+        }
+      }
+      let joined = 0
+      for (const [key, pair] of pairs) if (pair.sum / pair.count < settings.sharp && join(Math.floor(key / 1048576), key % 1048576)) joined++
+      relabel()
+      if (!joined) break
+    }
+    absorb()
+
+    // Each face's seed (the middle of its longest run along a row), its centre and its pixel count.
+    const seeds = new Map<number, { x: number; y: number; run: number }>()
+    const centres = new Map<number, { x: number; y: number; count: number }>()
+    for (let y = 0; y < height; y++) {
+      let x = 0
+      while (x < width) {
+        const id = labels[y * width + x]!
+        let end = x + 1
+        while (end < width && labels[y * width + end] === id) end++
+        if (id) {
+          if (end - x > (seeds.get(id)?.run ?? 0)) seeds.set(id, { x: (x + end) / 2, y: y + 0.5, run: end - x })
+          const centre = centres.get(id) ?? { x: 0, y: 0, count: 0 }
+          centre.x += ((x + end) / 2) * (end - x)
+          centre.y += (y + 0.5) * (end - x)
+          centre.count += end - x
+          centres.set(id, centre)
+        }
+        x = end
+      }
+    }
+    faces = []
+    for (const [id, list] of loopsOf(labels)) {
+      const centre = centres.get(id)
+      if (!centre || centre.count < settings.minArea) continue
+      const sorted = list.sort((a, b) => Math.abs(signedArea(b)) - Math.abs(signedArea(a)))
+      const outline = inShip(outlineOf(sorted[0]!))
+      const holes = sorted.slice(1).filter(loop => Math.abs(signedArea(loop)) >= settings.minArea / 2).map(loop => inShip(outlineOf(loop)))
+      const xs = outline.map(point => point[0])
+      const ys = outline.map(point => point[1])
+      const seed = seeds.get(id)!
+      const box: Face['box'] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)]
+      const face: Face = { id: '', tone: Math.round(sums[id]! / counts[id]!), area: round(centre.count * k * k), seed: ship(seed.x, seed.y).map(round) as Point, box, outline, holes }
+      // Round: it fills the circle its box would hold, and its box is square.
+      const across = box[1] - box[0]
+      const along = box[3] - box[2]
+      const fill = (centre.count * k * k) / ((Math.PI * across * along) / 4)
+      if (holes.length === 0 && fill > 0.85 && fill < 1.12 && across / along > 0.8 && across / along < 1.25) {
+        const [cx, cy] = ship(centre.x / centre.count, centre.y / centre.count)
+        face.circle = [round(cx), round(cy), round(Math.sqrt((centre.count * k * k) / Math.PI))]
+      }
+      faces.push(face)
+    }
+    faces.sort((a, b) => a.seed[0] - b.seed[0])
+    faces.forEach((face, i) => {
+      face.id = `F${i + 1}`
+    })
+
+    // Gratings: dark cells, near square and much of a size, lying in rows and columns close together. Looked for in
+    // the plan smoothed just enough to take out the halftone, as heavier smoothing fills the cells in.
+    const sharp = blurred(plain, 1)
+    const local = blurred(plain, 12)
+    const dark = new Uint8Array(n)
+    for (let p = 0; p < n; p++) dark[p] = within[p] && sharp[p]! < local[p]! - 18 ? 1 : 0
+    const cells = label(dark)
+    const boxes = new Map<number, { x0: number; x1: number; y0: number; y1: number }>()
+    for (let p = 0; p < n; p++) {
+      const id = cells.labels[p]!
+      if (!id) continue
+      const x = p % width
+      const y = (p - x) / width
+      const b = boxes.get(id)
+      if (b) {
+        b.x0 = Math.min(b.x0, x)
+        b.x1 = Math.max(b.x1, x + 1)
+        b.y0 = Math.min(b.y0, y)
+        b.y1 = Math.max(b.y1, y + 1)
+      } else boxes.set(id, { x0: x, x1: x + 1, y0: y, y1: y + 1 })
+    }
+    const candidates = [...boxes].map(([id, b]) => ({ id, ...b, w: b.x1 - b.x0, h: b.y1 - b.y0, size: cells.sizes[id]! }))
+      .filter(c => c.size >= 20 && c.w <= 80 && c.h <= 80 && c.w / c.h < 2.2 && c.h / c.w < 2.2 && c.size / (c.w * c.h) > 0.55)
+    // Cells a cell's width or less apart are of one grating.
+    const group = candidates.map((_, i) => i)
+    const top = (i: number): number => (group[i] === i ? i : (group[i] = top(group[i]!)))
+    for (let i = 0; i < candidates.length; i++) {
+      for (let j = i + 1; j < candidates.length; j++) {
+        const a = candidates[i]!
+        const b = candidates[j]!
+        const gap = Math.max(a.x0 - b.x1, b.x0 - a.x1, a.y0 - b.y1, b.y0 - a.y1)
+        const size = Math.max(a.w, a.h, b.w, b.h)
+        if (gap <= size && Math.abs(a.w - b.w) < 0.6 * size && Math.abs(a.h - b.h) < 0.6 * size) group[top(j)] = top(i)
+      }
+    }
+    const clusters = new Map<number, typeof candidates>()
+    candidates.forEach((cell, i) => {
+      const list = clusters.get(top(i)) ?? []
+      list.push(cell)
+      clusters.set(top(i), list)
+    })
+    /** Cells whose middles lie within half a cell of one another along an axis are one column, or one row. */
+    const lines = (list: typeof candidates, from: 'x0' | 'y0', to: 'x1' | 'y1'): [number, number][] => {
+      const sorted = list.map(cell => [cell[from], cell[to]] as [number, number]).sort((a, b) => a[0] + a[1] - b[0] - b[1])
+      const out: [number, number][] = []
+      for (const [a, b] of sorted) {
+        const last = out[out.length - 1]
+        if (last && (a + b) / 2 - (last[0] + last[1]) / 2 < (b - a) / 2 + 1) {
+          last[0] = Math.min(last[0], a)
+          last[1] = Math.max(last[1], b)
+        } else out.push([a, b])
+      }
+      return out
+    }
+    gratings = []
+    for (const list of clusters.values()) {
+      if (list.length < 6) continue
+      const columns = lines(list, 'x0', 'x1')
+      const rows = lines(list, 'y0', 'y1')
+      if (columns.length < 2 || rows.length < 2 || list.length < 0.6 * columns.length * rows.length) continue
+      const midX = (Math.min(...list.map(c => c.x0)) + Math.max(...list.map(c => c.x1))) / 2
+      const midY = (Math.min(...list.map(c => c.y0)) + Math.max(...list.map(c => c.y1))) / 2
+      const shipColumns = columns.map(([a, b]) => [round(ship(a, midY)[0]), round(ship(b, midY)[0])].sort((p, q) => p - q) as [number, number]).sort((p, q) => p[0] - q[0])
+      const shipRows = rows.map(([a, b]) => [round(ship(midX, a)[1]), round(ship(midX, b)[1])].sort((p, q) => p - q) as [number, number]).sort((p, q) => p[0] - q[0])
+      const box: Grating['box'] = [shipColumns[0]![0], shipColumns[shipColumns.length - 1]![1], shipRows[0]![0], shipRows[shipRows.length - 1]![1]]
+      gratings.push({ id: '', columns: shipColumns, rows: shipRows, box, edges: [] })
+    }
+    gratings.sort((a, b) => a.box[0] - b.box[0])
+    gratings.forEach((grating, i) => {
+      grating.id = `G${i + 1}`
+    })
+    // Each funnel's casing, by rays out from its grating's middle: past the grating and the dark mouth round it the
+    // plan prints the casing's rim as a light ring, and the casing ends where the ring falls away. A ray that never
+    // finds the ring fall away (it runs on into a light deck) is dropped.
+    const det = toShip[0] * toShip[3] - toShip[1] * toShip[2]
+    const toPx = (x: number, y: number): Point => [(toShip[3] * (x - toShip[4]) - toShip[2] * (y - toShip[5])) / det, (-toShip[1] * (x - toShip[4]) + toShip[0] * (y - toShip[5])) / det]
+    const unit = 1 / k
+    for (const grating of gratings) {
+      const [x0, x1, y0, y1] = grating.box
+      const middle: Point = [(x0 + x1) / 2, (y0 + y1) / 2]
+      const [cx, cy] = toPx(...middle)
+      const edges: Point[] = []
+      for (let ray = 0; ray < 32; ray++) {
+        const angle = (ray / 32) * 2 * Math.PI
+        const [ex, ey] = toPx(middle[0] + Math.cos(angle), middle[1] + Math.sin(angle))
+        const dx = (ex - cx) / unit
+        const dy = (ey - cy) / unit
+        // Out of the grating's box first.
+        const reachX = ((x1 - x0) / 2) * unit / Math.max(1e-6, Math.abs(Math.cos(angle)))
+        const reachY = ((y1 - y0) / 2) * unit / Math.max(1e-6, Math.abs(Math.sin(angle)))
+        const start = Math.min(reachX, reachY) + 2
+        let ring = -1
+        let peak = 0
+        let edge = -1
+        for (let r = start; r < start + unit * 1.2; r++) {
+          const px = Math.round(cx + dx * r)
+          const py = Math.round(cy + dy * r)
+          if (px < 0 || py < 0 || px >= width || py >= height) break
+          const value = flat[py * width + px]!
+          if (ring < 0) {
+            if (value >= 160) [ring, peak] = [r, value]
+            else if (r - start > unit * 0.6) break
+          } else {
+            peak = Math.max(peak, value)
+            if (value < peak - 45) {
+              if (r - ring >= 4) edge = r
+              break
+            }
+          }
+        }
+        if (edge > 0) edges.push(ship(cx + dx * edge, cy + dy * edge).map(round) as Point)
+      }
+      grating.edges = edges
+      // The casing as a capsule: its ends from the rays most nearly fore and aft, its half-breadth from those most
+      // nearly abeam, each the median of what was found; an end or a side no ray found is taken as the other's
+      // mirror about the grating's middle.
+      const median = (values: number[]): number | undefined => {
+        if (values.length === 0) return undefined
+        const sorted = [...values].sort((p, q) => p - q)
+        return sorted[Math.floor(sorted.length / 2)]
+      }
+      const along = (point: Point): number => Math.atan2(point[1] - middle[1], point[0] - middle[0])
+      const near = (point: Point, to: number): boolean => Math.abs(Math.atan2(Math.sin(along(point) - to), Math.cos(along(point) - to))) < Math.PI / 6
+      const fore = median(edges.filter(point => near(point, 0)).map(point => point[0] - middle[0]))
+      const aft = median(edges.filter(point => near(point, Math.PI)).map(point => middle[0] - point[0]))
+      const starboard = median(edges.filter(point => near(point, Math.PI / 2)).map(point => point[1] - middle[1]))
+      const port = median(edges.filter(point => near(point, -Math.PI / 2)).map(point => middle[1] - point[1]))
+      const reachFore = fore ?? aft
+      const reachAft = aft ?? fore
+      const reachSide = starboard ?? port
+      if (reachFore !== undefined && reachAft !== undefined && reachSide !== undefined) {
+        grating.casing = [round(middle[0] - reachAft), round(middle[0] + reachFore), round(middle[1] - reachSide), round(middle[1] + reachSide)]
+      }
+    }
+  }
+
   return {
     toShip: toShip.map(value => Math.round(value * 1e7) / 1e7) as Traced['toShip'],
     width,
@@ -1294,6 +1690,7 @@ async function trace(dataUrl: string, profileUrl: string | undefined, source: So
     length,
     hull: inShip(outlineOf(hullLoop)),
     regions,
+    ...(faces ? { faces, gratings } : {}),
     profile,
   }
 }
@@ -1346,6 +1743,20 @@ function moveAcross(traced: Traced, by: number): void {
     for (const hole of region.holes) move(hole)
     move([region.seed])
     region.box = [region.box[0], region.box[1], region.box[2] - by, region.box[3] - by]
+  }
+  for (const face of traced.faces ?? []) {
+    move(face.outline)
+    for (const hole of face.holes) move(hole)
+    move([face.seed])
+    face.box = [face.box[0], face.box[1], face.box[2] - by, face.box[3] - by]
+    if (face.circle) face.circle[1] = Math.round((face.circle[1] - by) * 1000) / 1000
+  }
+  for (const grating of traced.gratings ?? []) {
+    for (const row of grating.rows) {
+      row[0] = Math.round((row[0] - by) * 1000) / 1000
+      row[1] = Math.round((row[1] - by) * 1000) / 1000
+    }
+    grating.box = [grating.box[0], grating.box[1], grating.box[2] - by, grating.box[3] - by]
   }
   traced.toShip[5] -= by
 }

@@ -2,7 +2,7 @@
  * Draws what `scripts/tracePlan.ts` traced from a plan over the plan itself, as pictures to write a ship's record
  * from (`art/plans/README.md`, "Writing a full tracing"):
  *
- *   node scripts/planPatches.ts <name> [from] [to] [--levels a,b] [--scale n] [--beam n] [--record] [--profile]
+ *   node scripts/planPatches.ts <name> [from] [to] [--levels a,b] [--scale n] [--beam n] [--record] [--profile] [--faces]
  *
  * Writes `art/plans/patches/<name>-<from>-<to>.png`: the plan between `from` and `to` (percent of her length from
  * the stern, default all of her), enlarged `scale` times (default 2), ruled every 1 per cent of her length and every
@@ -10,7 +10,9 @@
  * its seed point. `--levels` keeps only those levels. `--record` draws the ship's record over it too, its parts'
  * outlines in black, to check the record against the plan stretch by stretch. `--profile` draws the sheet's side
  * view instead, ruled at the same stations and every 5 feet above the waterline the tracer found, to read heights
- * from. The folder is not committed.
+ * from. `--faces` draws the plan's faces instead of its patches (its stretches of one flat tone, bounded by the edges
+ * the plan draws: the decks and houses a record is written from), red, each labelled with its id and its tone, round
+ * ones yellow; and the cells of each funnel's grating cyan, with the grating's id. The folder is not committed.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -25,7 +27,28 @@ interface Region {
   holes: [number, number][][]
 }
 
+interface Face {
+  id: string
+  tone: number
+  seed: [number, number]
+  box: [number, number, number, number]
+  outline: [number, number][]
+  holes: [number, number][][]
+  circle?: [number, number, number]
+}
+
+interface Grating {
+  id: string
+  columns: [number, number][]
+  rows: [number, number][]
+  box: [number, number, number, number]
+  edges: [number, number][]
+  casing?: [number, number, number, number]
+}
+
 interface Fit {
+  faces?: Face[]
+  gratings?: Grating[]
   file: string
   profileFile?: string
   profile?: { waterline: number; pixelsPerFoot: number }
@@ -44,15 +67,46 @@ const scale = Number(flag('--scale') ?? 2)
 const beam = Number(flag('--beam') ?? 9)
 const withRecord = args.includes('--record')
 const withProfile = args.includes('--profile')
-const [name, from = '0', to = '100'] = args.filter((arg) => arg !== '--record' && arg !== '--profile')
+const withFaces = args.includes('--faces')
+const [name, from = '0', to = '100'] = args.filter((arg) => !['--record', '--profile', '--faces'].includes(arg))
 if (!name) throw new Error('usage: node scripts/planPatches.ts <name> [from] [to] [--levels a,b] [--scale n] [--record]')
 
 const text = readFileSync(join(root, 'art/plans/traced', `${name}.js`), 'utf8')
 const fit = JSON.parse(text.slice(text.indexOf('] = ') + 4).trim()) as Fit
+if (withFaces) {
+  if (!fit.faces) throw new Error(`${name} has no faces traced: give her source \`faces\` settings in scripts/tracePlan.ts`)
+  // Drawn as patches of their own levels, so the drawing below needs no second way of drawing them.
+  fit.regions = [
+    ...fit.faces.map((face) => ({ id: `${face.id} ${face.tone}`, level: face.circle ? 'round' : 'face', seed: face.seed, box: face.box, outline: face.outline, holes: face.holes })),
+    ...(fit.gratings ?? []).flatMap((grating) => grating.columns.flatMap(([x0, x1], i) => grating.rows.map(([y0, y1], j) => ({
+      id: i === 0 && j === 0 ? grating.id : '',
+      level: 'grating',
+      seed: [x0, y0 - 0.25] as [number, number],
+      box: [x0, x1, y0, y1] as [number, number, number, number],
+      outline: [[x0, y0], [x1, y0], [x1, y1], [x0, y1]] as [number, number][],
+      holes: [],
+    })))),
+    // Each funnel's casing as the tracer fitted it, and the edge points it was fitted to, as small squares.
+    ...(fit.gratings ?? []).flatMap((grating) => [
+      ...(grating.casing ? [capsule(grating.casing, grating.id)] : []),
+      ...grating.edges.map(([x, y]) => ({ id: '', level: 'grating', seed: [x, y] as [number, number], box: [x - 0.04, x + 0.04, y - 0.04, y + 0.04] as [number, number, number, number], outline: [[x - 0.04, y - 0.04], [x + 0.04, y - 0.04], [x + 0.04, y + 0.04], [x - 0.04, y + 0.04]] as [number, number][], holes: [] })),
+    ]),
+  ]
+}
 const imageFile = withProfile ? fit.profileFile : fit.file
 if (!imageFile || (withProfile && !fit.profile)) throw new Error(`${name} has no side view traced`)
 const bytes = readFileSync(join(root, 'art/plans', imageFile))
 const plan = `data:image/${imageFile.endsWith('.png') ? 'png' : 'jpeg'};base64,${bytes.toString('base64')}`
+
+/** A capsule [x0, x1, y0, y1] drawn as a patch of the casing level: its ends half-rounds the breadth of it. */
+function capsule([x0, x1, y0, y1]: [number, number, number, number], id: string): Region {
+  const r = (y1 - y0) / 2
+  const y = (y0 + y1) / 2
+  const outline: [number, number][] = []
+  for (let i = 0; i <= 12; i++) outline.push([x1 - r + r * Math.sin((i / 12) * Math.PI), y - r * Math.cos((i / 12) * Math.PI)])
+  for (let i = 0; i <= 12; i++) outline.push([x0 + r - r * Math.sin((i / 12) * Math.PI), y + r * Math.cos((i / 12) * Math.PI)])
+  return { id: `${id} casing`, level: 'casing', seed: [x0, y1 + 0.3], box: [x0, x1, y0, y1], outline, holes: [] }
+}
 
 /** The outlines of a record's parts in ship units, each as a closed or open line. */
 let outlines: [number, number][][] = []
@@ -92,7 +146,7 @@ function draw(plan: string, fit: Fit, from: number, to: number, scale: number, l
   const [a, b, c, d, e, f] = fit.toShip
   const det = a * d - b * c
   const toPx = (x: number, y: number): [number, number] => [(d * (x - e) - c * (y - f)) / det, (-b * (x - e) + a * (y - f)) / det]
-  const colours: Record<string, string> = { bright: '#00a0ff', light: '#00b43c', lit: '#ff7800', shadow: '#e600c8', paper: '#00a0ff', solid: '#e600c8' }
+  const colours: Record<string, string> = { bright: '#00a0ff', light: '#00b43c', lit: '#ff7800', shadow: '#e600c8', paper: '#00a0ff', solid: '#e600c8', face: '#ff2020', round: '#ffd000', grating: '#00e0e0', casing: '#00ff60' }
   return new Promise((resolve) => {
     const image = new Image()
     image.onload = () => {
@@ -215,6 +269,6 @@ const png = (withProfile
   : await page.evaluate(`(${draw.toString()})(${JSON.stringify(plan)}, ${JSON.stringify(fit)}, ${from}, ${to}, ${scale}, ${JSON.stringify(levels)}, ${JSON.stringify(outlines)}, ${beam})`)) as string
 await browser.close()
 mkdirSync(join(root, 'art/plans/patches'), { recursive: true })
-const out = join(root, 'art/plans/patches', `${name}-${from}-${to}${levels ? `-${levels.join('-')}` : ''}${withRecord ? '-record' : ''}${withProfile ? '-profile' : ''}.png`)
+const out = join(root, 'art/plans/patches', `${name}-${from}-${to}${levels ? `-${levels.join('-')}` : ''}${withRecord ? '-record' : ''}${withProfile ? '-profile' : ''}${withFaces ? '-faces' : ''}.png`)
 writeFileSync(out, Buffer.from(png.slice(png.indexOf(',') + 1), 'base64'))
 console.log(out)

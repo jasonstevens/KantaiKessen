@@ -31,9 +31,10 @@ export const kongo: ShipRecord = {
     { kind: 'hatch', on: 'upper', rect: [4.95, 5.5, -0.7, 0.4] },
     { kind: 'dots', on: 'upper', at: [[8.65, -3.05], [9.6, -3.3], [10, -3.35], [9.65, 3.03], [10.1, 3.13]], r: 0.12 },
     // The deck above, 20 feet up. Aft it is only the house the catapult stands on, rounded at its after end; abaft
-    // the third turret it widens out to the casemates either side, its edge running diagonally from one to the
-    // next, then on inboard of the bulge past the casemates amidships. Beside the forward turrets it steps in
-    // twice, as the plan draws it, and meets the side where the bulge ends.
+    // the third turret it widens out to the casemates either side, then runs on inboard of the bulge to the
+    // forward turrets, where it steps in twice and meets the side where the bulge ends. Its edge is the plan's own
+    // (the deck's face, `planOutline.ts --edge`): cut back round each casemate's shield, in diagonally beside the
+    // gun and out again along its field of fire.
     {
       kind: 'deck',
       id: 'forecastle',
@@ -41,9 +42,14 @@ export const kongo: ShipRecord = {
       z0: 15,
       z: 20,
       half: [
-        [22.3, 0], [22.5, 0.98], [23, 1.24], [23.5, 1.48], [24, 1.62], [31.1, 1.62], [31.5, 2.6], [32.5, 3.14], [33.5, 3.69], [34.3, 4.1], [38.9, 5.95],
-        [44.8, 6.2], [51.1, 6.27], [57.6, 6.2], [61, 6.1], [64, 6], [67, 6.05], [69, 5.9], [70.4, 5.55], [70.6, 4.5], [75.4, 4.5], [75.6, 3.65],
-        [78, 3.55], [80, 3.45], [82, 3.37], [84, 3.3], [86, 3.32], [88, 3.25], [90, 3.2], [92, 2.85], [94, 2.35], [96, 1.72], [97, 1.4], [98, 1.03],
+        [22.3, 0], [22.5, 0.98], [23, 1.24], [23.5, 1.48], [24, 1.62], [31.1, 1.62], [31.5, 2.6], [32.5, 3.14], [33.45, 3.7], [34, 3.97],
+        [34.2, 4.13], [34.95, 4.13], [35.05, 4.55], [35.45, 4.81], [35.9, 5.28], [38.7, 5.38], [38.85, 5.56], [39.5, 5.77], [40.4, 6.73],
+        [42.95, 6.77], [44, 6.09], [44.4, 6.06], [44.6, 5.85], [45, 5.85], [45.5, 6.06], [45.9, 6.37], [46.7, 6.85], [49.15, 6.85], [49.6, 6.69],
+        [50, 6.42], [50.45, 6.15], [50.85, 5.94], [51.15, 5.84], [51.45, 5.99], [51.8, 6.2], [52.2, 6.37], [52.8, 6.84], [55.9, 6.86], [56.25, 6.54],
+        [57, 6.05], [57.3, 5.9], [57.8, 5.7], [58.15, 5.86], [58.6, 6.02], [59.45, 6.6], [59.9, 6.67], [61.2, 6.66], [62.15, 6.8], [62.55, 6.54],
+        [62.9, 6.53], [63.6, 5.98], [64.25, 5.59], [64.75, 5.36], [65.05, 5.45], [65.25, 5.7], [66.2, 6.03], [66.55, 6.15], [68.85, 5.91],
+        [69.3, 5.76], [69.45, 5.06], [69.75, 4.8], [70.1, 4.65], [70.35, 4.76], [70.55, 5.18], [72.55, 5.21], [72.65, 4.4], [73.35, 4.5],
+        [74.8, 4.52], [75.25, 4.36], [75.65, 4.09], [75.8, 3.84], [76.15, 3.6], [77.9, 3.53], [80, 3.45], [82, 3.37], [84, 3.3], [86, 3.32], [88, 3.25], [90, 3.2], [92, 2.85], [94, 2.35], [96, 1.72], [97, 1.4], [98, 1.03],
         [99, 0.63], [99.5, 0.4], [99.9, 0],
       ],
     },
@@ -114,16 +120,16 @@ export const kongo: ShipRecord = {
     { kind: 'mast', x: 18.45, y: 0, legs: [[17.9, 0], [19.3, 0]], z: 75, platform: 0.15, platformZ: 75 },
     { kind: 'mast', x: 37.9, y: 0, legs: [[37.5, 0], [38.3, 0]], z: 47, platform: 0.12, platformZ: 47 },
     { kind: 'mast', x: 70.5, y: 0, legs: [[70.25, 0], [70.8, 0]], z: 54, platform: 0.12, platformZ: 54 },
-    // The 6-inch casemates, seven a side in the side under the deck above, their shields where the plan prints
-    // them round at its edge. The two aftermost train aft along the edge, the foremost forward, and the four
+    // The 6-inch casemates, seven a side in the side under the deck above, their shields where the tracer found
+    // them round at its edge (`planOutline.ts --fittings`), each in the deck's recess. The two aftermost train aft along the edge, the foremost forward, and the four
     // between abeam, their barrels drawn out over the side.
-    { kind: 'casemate', x: 34.65, y: 4.55, dir: 188, length: 3.2, r: 0.45, z0: 15, z: 20, mirror: true },
-    { kind: 'casemate', x: 39, y: 5.98, dir: 190, length: 3.2, r: 0.45, z0: 15, z: 20, mirror: true },
-    { kind: 'casemate', x: 44.8, y: 6.2, dir: 90, length: 3.2, r: 0.45, z0: 15, z: 20, mirror: true },
-    { kind: 'casemate', x: 51.1, y: 6.27, dir: 90, length: 3.2, r: 0.45, z0: 15, z: 20, mirror: true },
-    { kind: 'casemate', x: 57.75, y: 6.2, dir: 90, length: 3.2, r: 0.45, z0: 15, z: 20, mirror: true },
-    { kind: 'casemate', x: 64.75, y: 5.85, dir: 90, length: 3.2, r: 0.45, z0: 15, z: 20, mirror: true },
-    { kind: 'casemate', x: 70.1, y: 5.15, dir: 5, length: 3.2, r: 0.45, z0: 15, z: 20, mirror: true },
+    { kind: 'casemate', x: 34.63, y: 4.56, dir: 188, length: 3.2, r: 0.45, z0: 15, z: 20, mirror: true },
+    { kind: 'casemate', x: 38.99, y: 6.02, dir: 190, length: 3.2, r: 0.45, z0: 15, z: 20, mirror: true },
+    { kind: 'casemate', x: 44.8, y: 6.28, dir: 90, length: 3.2, r: 0.45, z0: 15, z: 20, mirror: true },
+    { kind: 'casemate', x: 51.13, y: 6.28, dir: 90, length: 3.2, r: 0.45, z0: 15, z: 20, mirror: true },
+    { kind: 'casemate', x: 57.82, y: 6.14, dir: 90, length: 3.2, r: 0.45, z0: 15, z: 20, mirror: true },
+    { kind: 'casemate', x: 64.8, y: 5.79, dir: 90, length: 3.2, r: 0.45, z0: 15, z: 20, mirror: true },
+    { kind: 'casemate', x: 70.1, y: 5.09, dir: 5, length: 3.2, r: 0.45, z0: 15, z: 20, mirror: true },
     // The after superstructure: its base, the control tower on it with the director on top, a round platform
     // either side of the tower, and a searchlight on its after end.
     { kind: 'block', id: 'afterBase', rect: [39.4, 43.9, -1.25, 1.25], z0: 20, z: 30, colour: 'upper', receives: true },
@@ -131,9 +137,27 @@ export const kongo: ShipRecord = {
     { kind: 'block', circle: [42.3, 0.1, 0.55], z0: 62, z: 69, colour: 'upperLight' },
     { kind: 'tub', x: 41.48, y: 1.5, r: 0.45, z0: 48, z: 53, mirror: true },
     { kind: 'searchlight', x: 40.9, y: 0.1, r: 0.3, z: 58 },
-    // The two funnels, each with the grating across its top.
-    { kind: 'funnel', capsule: [43.6, 46.9, -1.35, 1.35], z: 73, grating: true },
-    { kind: 'funnel', capsule: [51.3, 54.6, -1.4, 1.4], z: 72, grating: true },
+    // The two funnels, the forward one the larger, as the tracer measured them to the outside of the light rim the
+    // plan prints round each mouth; and each one's grating as the plan prints it, its cells as the tracer found
+    // them (`planOutline.ts --fittings`): four by four over the after funnel, five by four over the forward one.
+    {
+      kind: 'funnel',
+      capsule: [43.74, 47.02, -1.3, 1.3],
+      z: 73,
+      grating: {
+        columns: [[44.51, 44.75], [44.89, 45.23], [45.29, 45.73], [45.83, 46.25]],
+        rows: [[-0.9, -0.48], [-0.36, -0.04], [0.08, 0.41], [0.51, 0.81]],
+      },
+    },
+    {
+      kind: 'funnel',
+      capsule: [50.79, 54.93, -1.45, 1.45],
+      z: 72,
+      grating: {
+        columns: [[51.64, 52], [52.08, 52.54], [52.66, 53.12], [53.24, 53.75], [53.81, 54.37]],
+        rows: [[-1.03, -0.61], [-0.49, -0.03], [0.09, 0.57], [0.67, 1.11]],
+      },
+    },
     // The mainmast between the funnels: a tripod with its legs aft, the yard across her, and a boat derrick lying
     // out from its foot each side. The platform round its foot, cut diagonally across its after corners, with a
     // light gun house on it each side.
@@ -154,6 +178,21 @@ export const kongo: ShipRecord = {
     { kind: 'tub', x: 57.75, y: 4.85, r: 0.65, z0: 20, z: 24, mirror: true },
     { kind: 'mount', rect: [57.35, 58.15, 4.45, 5.25], dir: 90, barrels: [[57.55, 5.25], [57.95, 5.25]], length: 1.6, z: 28, mirror: true },
     { kind: 'tub', x: 57.8, y: 3.4, r: 0.4, z0: 20, z: 30, mirror: true },
+    // The deck a level up again, 30 feet, that the bridge and the second turret stand on: a face of its own in the
+    // plan, its edge drawn between it and the deck below, and its front the house with a row of scuttles in the
+    // side view. Its edge is the plan's, from the starboard side: out beside the bridge, then diagonally in to the
+    // turret's barbette.
+    {
+      kind: 'deck',
+      id: 'shelter',
+      surface: 'planking',
+      z0: 20,
+      z: 30,
+      half: [
+        [61.2, 0], [61.2, 3.1], [61.3, 3.76], [62.6, 3.77], [63, 4.08], [63.2, 4.41], [65.7, 4.45], [66.3, 4.18], [67.3, 3.71], [68.2, 3.33],
+        [68.9, 2.96], [69.9, 2.4], [70.1, 2.22], [70.7, 2.2], [70.7, 0],
+      ],
+    },
     // The bridge: its base, cut to a point over the second turret's rear and carrying a searchlight each side,
     // then the pagoda's tiers inboard of one another, each from the plan's outline of its edge, with the tower
     // head and the director on top, the rangefinder across the head, and the yards out aft from it.
