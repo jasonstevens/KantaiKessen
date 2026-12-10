@@ -168,6 +168,21 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  baltimore: {
+    // The plan view of Boston's and Canberra's rigging plan of 1947 (Internet Archive, public domain): a line
+    // drawing on white, its red channel reduced to a fifth, each column shifted to bring the printed centre line
+    // (bowed by the paper) level at row 330.
+    file: 'baltimore-archive-1947.png',
+    centre: 330,
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 120, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   benson: {
     file: 'benson-fm-30-50.jpg',
     blur: 1,
