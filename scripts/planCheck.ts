@@ -39,8 +39,12 @@ const name = process.argv[2]
 if (!name) throw new Error('usage: node scripts/planCheck.ts <name>')
 const text = readFileSync(join(root, 'art/plans/traced', `${name}.js`), 'utf8')
 const fit = JSON.parse(text.slice(text.indexOf('] = ') + 4).trim()) as Fit
-const { TRACED } = (await import('../src/ui/chart/ships/records/index.ts')) as { TRACED: Record<string, ShipRecord> }
-const record = TRACED[name]
+const { FITS, TRACED } = (await import('../src/ui/chart/ships/records/index.ts')) as {
+  FITS: Record<string, readonly { name: string; record: ShipRecord }[]>
+  TRACED: Record<string, ShipRecord>
+}
+// A record of a class at another date (`FITS`) is checked by its own tracing's name.
+const record = TRACED[name] ?? Object.values(FITS).flat().find(each => each.name === name)?.record
 if (!record) throw new Error(`no record ${name} in src/ui/chart/ships/records/index.ts`)
 
 const round = (value: number): number => Math.round(value * 100) / 100

@@ -4,7 +4,7 @@
  * what a side has seen (`doc/interface.md`, "Ship gallery").
  */
 import type { Craft, GameData, ShipClass, ShipRecord } from '../../sim/data/schema.ts'
-import { TRACED } from '../chart/ships/records/index.ts'
+import { FITS, TRACED } from '../chart/ships/records/index.ts'
 import { SHIP_TYPE_ORDER } from '../labels.ts'
 
 /** A plan a ship's overhead was traced from: a row of `art/plans/README.md`. */
@@ -36,6 +36,8 @@ export interface ClassEntry {
   merchant: boolean
   plan: Plan | undefined
   picture: Picture
+  /** Her records at other dates than her own (`FITS`), each with the plan it was traced from. */
+  fits: { name: string; asOf: string; plan: Plan | undefined }[]
 }
 
 export interface CraftEntry {
@@ -127,7 +129,8 @@ export function registerOf(data: GameData, plans: readonly Plan[]): Entry[] {
     ).sort((a, b) => a.from.localeCompare(b.from) || a.ship.name.localeCompare(b.ship.name))
     const plan = planOf(id, plans)
     const picture: Picture = plan ? 'plan' : TRACED[id] ? 'record' : 'generated'
-    return { kind: 'class', id, shipClass, ships, rebuiltFrom, merchant: merchant.has(id), plan, picture }
+    const fits = (FITS[id] ?? []).map(fit => ({ name: fit.name, asOf: fit.record.asOf, plan: plans.find(each => each.name === fit.name) }))
+    return { kind: 'class', id, shipClass, ships, rebuiltFrom, merchant: merchant.has(id), plan, picture, fits }
   })
   classes.sort((a, b) => SHIP_TYPE_ORDER.indexOf(a.shipClass.type) - SHIP_TYPE_ORDER.indexOf(b.shipClass.type) || a.shipClass.name.localeCompare(b.shipClass.name))
   const craft: CraftEntry[] = Object.entries(data.craft).map(([id, each]) => ({ kind: 'craft' as const, id, craft: each })).sort((a, b) => a.craft.name.localeCompare(b.craft.name))

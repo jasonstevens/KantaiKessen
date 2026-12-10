@@ -162,14 +162,18 @@ function usePlan(plan: Plan | undefined): { url?: string; fit?: Omit<Underlay, '
 }
 
 function ClassView({ data, entry }: { data: GameData; entry: ClassEntry }) {
-  const { shipClass: c, plan } = entry
+  const { shipClass: c } = entry
+  // One of her fits at other dates, by name, or her own record.
+  const [chosen, setChosen] = useState<string>()
+  const dated = entry.fits.find(each => each.name === chosen)
+  const plan = dated ? dated.plan : entry.plan
   const [mode, setMode] = useState<'both' | 'wipe'>('both')
   const [wipe, setWipe] = useState(0.5)
   const [marked, setMarked] = useState(false)
   const departures = useMemo(() => {
-    const record = recordFor(data, entry.id)
+    const record = recordFor(data, entry.id, chosen)
     return record ? departuresOf(record) : []
-  }, [data, entry.id])
+  }, [data, entry.id, chosen])
   const { url, fit, fitted } = usePlan(plan)
   const underlay = useMemo(() => (mode === 'wipe' && fit ? { ...fit, wipe } : undefined), [mode, fit, wipe])
   const title = titleOf(entry)
@@ -194,6 +198,16 @@ function ClassView({ data, entry }: { data: GameData; entry: ClassEntry }) {
           <button type="button" aria-pressed="true">Overhead</button>
           <button type="button" disabled title="Not yet">Profile</button>
         </div>
+        {entry.fits.length > 0 && (
+          <div role="group" aria-label="Fit">
+            <button type="button" aria-pressed={dated === undefined} onClick={() => setChosen(undefined)}>As of {formatDay(c.asOf)}</button>
+            {entry.fits.map(each => (
+              <button key={each.name} type="button" aria-pressed={dated === each} title={each.asOf} onClick={() => setChosen(each.name)}>
+                {sentenceOf(each.asOf.split(',')[0]!)}
+              </button>
+            ))}
+          </div>
+        )}
         <div role="group" aria-label="Pictures">
           <button type="button" aria-pressed={mode === 'both'} onClick={() => setMode('both')}>Plan and render</button>
           <button type="button" aria-pressed={mode === 'wipe'} disabled={!fitted} title={fitted ? undefined : 'No tracing of a plan to lay her on'} onClick={() => setMode('wipe')}>Wipe</button>
@@ -207,7 +221,7 @@ function ClassView({ data, entry }: { data: GameData; entry: ClassEntry }) {
       {mode === 'wipe' && fitted ? (
         <figure className="gallery-picture">
           <div className="gallery-wipe">
-            <Overhead data={data} classId={entry.id} underlay={underlay} marked={marked} label={`${title} from overhead, laid on the plan`} />
+            <Overhead data={data} classId={entry.id} fit={dated?.name} underlay={underlay} marked={marked} label={`${title} from overhead, laid on the plan`} />
             <input type="range" min={0} max={100} value={Math.round(wipe * 100)} aria-label="Wipe between the plan and the render" onChange={event => setWipe(Number(event.target.value) / 100)} />
           </div>
           <figcaption>Drag across to wipe between the plan and the game's drawing of her. The plan lies where the tracer fitted it, so her turrets and funnels lie on the plan's.</figcaption>
@@ -224,8 +238,8 @@ function ClassView({ data, entry }: { data: GameData; entry: ClassEntry }) {
             <figcaption><b>Reference plan</b> <span className="badge">{plan ? plan.manual : 'None'}</span> {plan && <span>{plan.source.split(':')[0]}</span>}</figcaption>
           </figure>
           <figure className="gallery-picture render">
-            <Overhead data={data} classId={entry.id} marked={marked} label={`${title} from overhead, as the game draws her`} />
-            <figcaption><b>In the game, overhead</b> <span className="badge">{picture}</span> <span>In her paint of {formatDay(c.asOf)}</span></figcaption>
+            <Overhead data={data} classId={entry.id} fit={dated?.name} marked={marked} label={`${title} from overhead, as the game draws her`} />
+            <figcaption><b>In the game, overhead</b> <span className="badge">{picture}</span> <span>{dated ? sentenceOf(dated.asOf) : `In her paint of ${formatDay(c.asOf)}`}</span></figcaption>
           </figure>
         </div>
       )}

@@ -3,7 +3,7 @@ import { readData } from '../../../sim/data/readData.ts'
 import { outlineOf } from '../../../sim/view.ts'
 import { paintOf } from '../paint.ts'
 import { departuresOf } from './departures.ts'
-import { TRACED } from './records/index.ts'
+import { FITS, TRACED, tracedAt } from './records/index.ts'
 import { build } from './render.ts'
 import { coloursOf, recordOf } from './sprite.ts'
 
@@ -50,5 +50,25 @@ describe('the ships as drawn', () => {
     const look = { type: nagato.type, lengthM: nagato.dimensions.lengthM, beamM: nagato.dimensions.beamM, outline: outlineOf(data, nagato) }
     expect(recordOf(look)).not.toBe(TRACED.nagato)
     expect(recordOf({ ...look, classId: 'nagato' })).toBe(TRACED.nagato)
+  })
+
+  it('keeps a class\'s fits in date order, apart, and each her own', () => {
+    for (const [classId, fits] of Object.entries(FITS)) {
+      expect(TRACED[classId], classId).toBeDefined()
+      for (const [index, fit] of fits.entries()) {
+        expect(fit.from ?? fit.until, `${classId}: a fit holds for some dates`).toBeDefined()
+        if (fit.from !== undefined && fit.until !== undefined) expect(fit.from, classId).toBeLessThan(fit.until)
+        expect(fit.record, classId).not.toBe(TRACED[classId])
+        const next = fits[index + 1]
+        if (next) expect(fit.until !== undefined && next.from !== undefined && fit.until <= next.from, `${classId}: fits overlap`).toBe(true)
+      }
+    }
+  })
+
+  it('draws a class at a date her fit holds from that fit', () => {
+    for (const [classId, fits] of Object.entries(FITS)) {
+      for (const fit of fits) expect(tracedAt(classId, fit.from ?? fit.until! - 1)).toBe(fit.record)
+      expect(tracedAt(classId, undefined)).toBe(TRACED[classId])
+    }
   })
 })

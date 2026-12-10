@@ -9,6 +9,7 @@
  * thinner than a pixel); `-close.png`, the same drawn three times as finely, to see each part; and `-wipe.png`, the
  * drawing laid half over the plan with the gallery's Wipe. `--marked` marks on all three where she departs from her
  * plan (the gallery's "Departures from the plan").
+ * `--fit` shows one of her fits at other dates (`FITS`) instead of her own record.
  */
 import { mkdirSync } from 'node:fs'
 import { join } from 'node:path'
@@ -20,11 +21,14 @@ const port = at < 0 ? '5173' : args.splice(at, 2)[1]!
 const marking = args.indexOf('--marked')
 const marked = marking >= 0
 if (marked) args.splice(marking, 1)
+// One of her fits at other dates, by the start of its button's name in the gallery's Fit group: "From February 1943".
+const fitting = args.indexOf('--fit')
+const fit = fitting < 0 ? undefined : args.splice(fitting, 2)[1]
 const search = args[0]
-if (!search) throw new Error('usage: node scripts/shipShot.ts <class or ship> [--port n]')
+if (!search) throw new Error('usage: node scripts/shipShot.ts <class or ship> [--port n] [--marked] [--fit <its button>]')
 const folder = join(import.meta.dirname, '..', 'art/plans/patches')
 mkdirSync(folder, { recursive: true })
-const out = join(folder, search.toLowerCase().replace(/[^a-z0-9]+/g, '-'))
+const out = join(folder, [search, fit].filter(Boolean).join(' ').toLowerCase().replace(/[^a-z0-9]+/g, '-'))
 
 const browser = await chromium.launch()
 for (const [scale, suffix] of [[1, 'render'], [3, 'close']] as const) {
@@ -35,6 +39,7 @@ for (const [scale, suffix] of [[1, 'render'], [3, 'close']] as const) {
   await page.getByRole('navigation', { name: 'Classes' }).getByRole('button').first().click()
   const render = page.getByRole('img', { name: /as the game draws her/ })
   await render.waitFor()
+  if (fit) await page.getByRole('group', { name: 'Fit' }).getByRole('button', { name: fit }).click()
   if (marked) await page.getByRole('button', { name: /Departures from the plan/ }).click()
   await page.waitForTimeout(1500)
   await render.screenshot({ path: `${out}-${suffix}.png` })

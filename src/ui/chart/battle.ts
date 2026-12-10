@@ -91,6 +91,8 @@ interface Hull {
   outline: ShipOutline
   /** Her class, where it is known. */
   classId?: string | undefined
+  /** The chart's time, which picks her class's fit then. */
+  time?: number | undefined
   /** Aircraft on a carrier's deck: those spotted aft to go, and those just down forward. */
   aircraft?: { aft: number; forward: number }
 }
@@ -327,7 +329,7 @@ export function drawBattle(context: CanvasRenderingContext2D, view: ChartView, s
     const marked = selected || (scene.selectedShipId === undefined && shown.taskForce !== undefined && shown.taskForce.id === scene.selectedId)
     const deck = ship.deck?.states
     const count = (states: readonly DeckState[]): number => states.reduce((sum, state) => sum + (deck?.[state] ?? []).reduce((all, each) => all + each.count, 0), 0)
-    const hull = { position: shown.position, heading: shown.heading, speedKnots: shown.speedKnots, lengthM: ship.lengthM, beamM: ship.beamM, type: ship.type, navy: ship.navy, outline: ship.outline, classId: ship.classId, ...(deck && { aircraft: { aft: count(['spotted', 'ready', 'launching']), forward: count(['recovered']) } }) }
+    const hull = { time, position: shown.position, heading: shown.heading, speedKnots: shown.speedKnots, lengthM: ship.lengthM, beamM: ship.beamM, type: ship.type, navy: ship.navy, outline: ship.outline, classId: ship.classId, ...(deck && { aircraft: { aft: count(['spotted', 'ready', 'launching']), forward: count(['recovered']) } }) }
     const at = drawHull(context, view, hull, marked ? COLOURS.selected : undefined, time, scene.night)
     if (!at) continue
     if ((ship.damage?.fires ?? 0) > 2) drawFire(context, at)

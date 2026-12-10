@@ -703,6 +703,20 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  'pennsylvania-1943': {
+    // The Bureau of Ships' camouflage base drawing of her of about 1943 (Wikimedia Commons, public domain), a line
+    // drawing in black on white, enlarged fourfold: her fit from 1943 (`FITS`).
+    file: 'pennsylvania-1943-commons-1943.png',
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+
   pensacola: {
     file: 'pensacola-fm-30-50.jpg',
     blur: 1,

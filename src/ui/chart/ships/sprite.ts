@@ -6,7 +6,7 @@
 import type { Paint } from '../paint.ts'
 import { type ShipKind, deckPark, generatedRecord } from './generated.ts'
 import type { Part, ShipColours, ShipRecord } from './record.ts'
-import { TRACED } from './records/index.ts'
+import { FITS, tracedAt } from './records/index.ts'
 import { drawShip, shade } from './render.ts'
 
 export interface ShipLook extends ShipKind {
@@ -14,6 +14,8 @@ export interface ShipLook extends ShipKind {
   classId?: string | undefined
   /** Aircraft on a carrier's deck: those spotted aft to go, and those just down forward. */
   aircraft?: { aft: number; forward: number } | undefined
+  /** The chart's time, for a class whose fit changed in the war (`FITS`); her own record without it. */
+  time?: number | undefined
 }
 
 export interface Sprite {
@@ -54,7 +56,7 @@ function flightDeck(record: ShipRecord): { from: number; to: number; half: numbe
 
 /** The record a ship is drawn from, with the aircraft on her deck. */
 export function recordOf(look: ShipLook): ShipRecord {
-  let record = look.classId === undefined ? undefined : TRACED[look.classId]
+  let record = look.classId === undefined ? undefined : tracedAt(look.classId, look.time)
   if (!record) {
     const key = `${look.type}|${look.lengthM}|${look.beamM}|${JSON.stringify(look.outline)}`
     record = generated.get(key)
@@ -82,7 +84,10 @@ export function spriteOf(look: ShipLook, paint: Paint, pixelsLong: number, sunFr
   const height = Math.max(LOWEST_SUN, Math.min(80, nearest(sunHeight, HEIGHT_STEP)))
   // On deck, aircraft are drawn to the nearest two, and no more than fit.
   const parked = look.aircraft && { aft: Math.min(16, nearest(look.aircraft.aft, 2)), forward: Math.min(16, nearest(look.aircraft.forward, 2)) }
-  const key = [look.classId !== undefined && TRACED[look.classId] ? look.classId : `${look.type}|${look.lengthM}|${look.beamM}|${JSON.stringify(look.outline)}`, paint.deck, paint.upper, paint.flight, scale.toFixed(3), bearing, height, parked?.aft ?? 0, parked?.forward ?? 0].join('/')
+  const traced = look.classId === undefined ? undefined : tracedAt(look.classId, look.time)
+  // A fit is told from her own record by where it sits among her fits.
+  const fit = look.classId === undefined ? -1 : (FITS[look.classId] ?? []).findIndex(each => each.record === traced)
+  const key = [traced ? `${look.classId}#${fit}` : `${look.type}|${look.lengthM}|${look.beamM}|${JSON.stringify(look.outline)}`, paint.deck, paint.upper, paint.flight, scale.toFixed(3), bearing, height, parked?.aft ?? 0, parked?.forward ?? 0].join('/')
   const known = sprites.get(key)
   if (known) {
     // Moved to the end: the first in the map is the longest unused.

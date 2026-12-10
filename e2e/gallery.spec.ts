@@ -21,6 +21,14 @@ test('the ship gallery shows a class beside her plan, finds her by a ship, and c
   await expect(entry.getByRole('img', { name: /laid on the plan/ })).toBeVisible()
   await entry.getByLabel('Wipe between the plan and the render').fill('20')
 
+  // A class whose fit changed in the war shows each fit beside its own plan.
+  await index.getByLabel('Search classes and ships').fill('Arizona')
+  await index.getByRole('button', { name: /^Pennsylvania class/ }).click()
+  const pennsylvania = page.getByRole('article', { name: 'Pennsylvania class' })
+  await pennsylvania.getByRole('group', { name: 'Fit' }).getByRole('button', { name: 'From February 1943' }).click()
+  await expect(pennsylvania.getByRole('img', { name: /as drawn in Wikimedia Commons/ })).toBeVisible()
+  await expect(pennsylvania).toContainText('as rebuilt in 1942-43')
+
   // A class with no plan says so, and small craft have their own entries.
   await index.getByLabel('Search classes and ships').fill('')
   await page.getByLabel('Type').selectOption('craft')

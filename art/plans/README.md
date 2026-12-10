@@ -59,6 +59,7 @@ shown beside the class drawn from it, with the row's source as its caption, so a
 | North Carolina class | `north-carolina-fm-30-50-1943.jpg` (plan), `north-carolina-fm-30-50-1943-profile.jpg` (side view) | FM 30-50, "Recognition Pictorial Manual of Naval Vessels" (War Department and Navy Department, 1943), <https://archive.org/details/FM_30_50_R_P_M_N_V_1943>: North Carolina, leaf 45 of the scan. A small plan and a side view with a scale of heights, about 2 pixels to a foot, under the scanning library's grey watermark, which the tracer's threshold passes over. |
 | Northampton class | `northampton-fm-30-50.jpg` (plan), `northampton-fm-30-50-profile.jpg` (side view) | FM 30-50, "Identification of United States Naval Vessels" (War Department, 11 October 1941): the Northampton class, page 78 (leaf 81), from the same scan as Lexington's. A line diagram with a side silhouette that has no scale. Cut from the page and flipped bow to the right, which swaps her sides. |
 | Pennsylvania class | `pennsylvania-fm-30-50.jpg` (plan), `pennsylvania-fm-30-50-profile.jpg` (side view) | FM 30-50, "Identification of United States Naval Vessels" (War Department, 11 October 1941): the "Arizona class", page 22, from the same scan as Lexington's (leaf 25). A line diagram with a side silhouette, about 5 pixels to a foot. Cut from the page and turned bow to the right. |
+| Pennsylvania class (1943 fit) | `pennsylvania-1943-commons-1943.png` (plan), `pennsylvania-1943-commons-1943-profile.png` (side view) | US Navy, Bureau of Ships, "USS Pennsylvania (BB-38) drawing 1943" (about 1943), Wikimedia Commons, public domain: <https://commons.wikimedia.org/wiki/File:USS_Pennsylvania_(BB-38)_drawing_1943.PNG>. The base drawing for her camouflage designs: profile, plan and three end elevations in fine black line, 1,170 by 568 pixels, about two pixels to the foot. Plan and profile each cut from the drawing and enlarged fourfold, pixel for pixel; the end elevations, their labels and brackets, the title and the scale of frame numbers painted out of the profile. Bow to the right, starboard at the foot of the plan. Her fit as rebuilt in 1942-43, drawn from February 1943 (`FITS` in `src/ui/chart/ships/records/index.ts`); before it, and for Arizona, the class's own record. |
 | Pensacola class | `pensacola-fm-30-50.jpg` (plan), `pensacola-fm-30-50-profile.jpg` (side view) | FM 30-50, "Identification of United States Naval Vessels" (War Department, 11 October 1941): the Pensacola class, page 82 (leaf 85), from the same scan as Lexington's. A line diagram with a side silhouette that has no scale. Cut from the page and flipped bow to the right, which swaps her sides. |
 | Porter class | `porter-fm-30-50.jpg` (plan), `porter-fm-30-50-profile.jpg` (side view) | FM 30-50, "Identification of United States Naval Vessels" (War Department, 11 October 1941): the Porter class, page 126 (leaf 129), from the same scan as Lexington's. A line diagram with a side silhouette that has no scale. Cut from the page and flipped bow to the right, which swaps her sides. |
 | Portland class | `portland-fm-30-50.jpg` (plan), `portland-fm-30-50-profile.jpg` (side view) | FM 30-50, "Identification of United States Naval Vessels" (War Department, 11 October 1941): the Portland class, page 70 (leaf 73), from the same scan as Lexington's. A line diagram with a side silhouette that has no scale. Cut from the page and flipped bow to the right, which swaps her sides. Her bow is drawn in broken line, which the tracer loses, so the record's hull is read off the grid. |
@@ -126,6 +127,15 @@ brackets after it. Within a tier, classes are listed in name order, not ranked.
 
 A class moves up a tier when her record is redone, not when her plan is replaced. A better plan (a larger scan,
 or the builder's general plans) is what lets a tier 2 or 3 record be redone as a full tracing.
+
+## Fits at other dates
+
+A class's record shows her at one date, her `asOf`. Where her fit changed in the war enough to see from overhead, a
+record of her at another date is a fit (`FITS` in `src/ui/chart/ships/records/index.ts`): its own file
+(`<class>-<year>.ts`), plan (`<class>-<year>-commons-....png`, a row "<Class> class (<year> fit)" here) and tracing
+(`'<class>-<year>'` in `scripts/tracePlan.ts`), with the dates it holds for. The chart draws a ship from her class's
+fit at the chart's time, or from the class's own record when none holds; the gallery shows each fit by its plan
+(the "Fit" choice), `planCheck.ts` checks one by its tracing's name, and `shipShot.ts --fit` photographs one.
 
 ## Writing a full tracing
 

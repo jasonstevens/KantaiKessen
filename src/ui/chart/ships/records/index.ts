@@ -48,6 +48,7 @@ import { newOrleans } from './new-orleans.ts'
 import { northCarolina } from './north-carolina.ts'
 import { northampton } from './northampton.ts'
 import { pennsylvania } from './pennsylvania.ts'
+import { pennsylvania1943 } from './pennsylvania-1943.ts'
 import { pensacola } from './pensacola.ts'
 import { porter } from './porter.ts'
 import { portland } from './portland.ts'
@@ -167,4 +168,33 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   yubari,
   yugumo: asashio,
   zuiho,
+}
+
+/**
+ * A class's record for part of the war, where her fit changed: drawn while the chart's time is from `from` (if
+ * given) until `until` (if given), times in seconds since the epoch. A class's record in `TRACED` is drawn at every
+ * time none of her fits holds, and in the gallery.
+ */
+export interface DatedRecord {
+  /** The name her tracing and plan are kept under in `art/plans/`: "pennsylvania-1943". */
+  name: string
+  from?: number
+  until?: number
+  record: ShipRecord
+}
+
+/** Records of a class at other dates than her own record, each class's in date order. */
+export const FITS: Readonly<Record<string, readonly DatedRecord[]>> = {
+  // Rebuilt at Mare Island, October 1942 to February 1943.
+  pennsylvania: [{ name: 'pennsylvania-1943', from: Date.UTC(1943, 1, 1) / 1000, record: pennsylvania1943 }],
+}
+
+/** The record a class is drawn from at a time: her fit then, or her own record. */
+export function tracedAt(classId: string, time: number | undefined): ShipRecord | undefined {
+  if (time !== undefined) {
+    for (const fit of FITS[classId] ?? []) {
+      if ((fit.from === undefined || time >= fit.from) && (fit.until === undefined || time < fit.until)) return fit.record
+    }
+  }
+  return TRACED[classId]
 }

@@ -10,6 +10,7 @@ import { outlineOf } from '../../sim/view.ts'
 import { paintOf } from '../chart/paint.ts'
 import { departuresOf } from '../chart/ships/departures.ts'
 import type { ShipRecord } from '../chart/ships/record.ts'
+import { FITS } from '../chart/ships/records/index.ts'
 import { drawShip } from '../chart/ships/render.ts'
 import { coloursOf, recordOf } from '../chart/ships/sprite.ts'
 
@@ -35,16 +36,23 @@ export interface Underlay {
   wipe: number
 }
 
-/** A class's record, as the chart draws her: traced, from her written record, or her type's likeness. */
-export function recordFor(data: GameData, classId: string): ShipRecord | undefined {
+/**
+ * A class's record, as the chart draws her: traced, from her written record, or her type's likeness; or, named, one
+ * of her fits at other dates (`FITS`).
+ */
+export function recordFor(data: GameData, classId: string, fit?: string): ShipRecord | undefined {
   const shipClass = data.classes[classId]
   if (!shipClass) return undefined
+  const dated = fit === undefined ? undefined : FITS[classId]?.find(each => each.name === fit)
+  if (dated) return dated.record
   return recordOf({ classId, type: shipClass.type, lengthM: shipClass.dimensions.lengthM, beamM: shipClass.dimensions.beamM, outline: outlineOf(data, shipClass) })
 }
 
 interface OverheadProps {
   data: GameData
   classId: string
+  /** One of her fits at other dates, by its name, rather than her own record. */
+  fit?: string | undefined
   /** Draw her only once she is scrolled into view: for the small pictures in a long list. */
   lazy?: boolean
   underlay?: Underlay | undefined
@@ -53,7 +61,7 @@ interface OverheadProps {
   label: string
 }
 
-export function Overhead({ data, classId, lazy = false, underlay, marked = false, label }: OverheadProps) {
+export function Overhead({ data, classId, fit, lazy = false, underlay, marked = false, label }: OverheadProps) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const [width, setWidth] = useState(0)
   const [seen, setSeen] = useState(!lazy)
@@ -75,7 +83,7 @@ export function Overhead({ data, classId, lazy = false, underlay, marked = false
   const layer = useMemo(() => {
     const shipClass = data.classes[classId]
     if (!shipClass || !seen || width === 0) return undefined
-    const record = recordFor(data, classId)!
+    const record = recordFor(data, classId, fit)!
     // Her widest: the hull, or a flight deck or sponson standing out over it.
     const across = (points: readonly (readonly number[])[] | undefined) => (points ?? []).map(point => Math.abs(point[1] ?? 0))
     const beam = Math.max(...across(record.hull), ...record.parts.flatMap(part => [...across('half' in part ? part.half : undefined), ...across('poly' in part ? part.poly : undefined)]))
@@ -90,7 +98,7 @@ export function Overhead({ data, classId, lazy = false, underlay, marked = false
     const view = { x: drawn.width / 2, y: drawn.height / 2, scale, heading: 90 }
     drawShip(drawn.getContext('2d')!, scratch, record, coloursOf(paintOf(shipClass.navy, shipClass.type, timeOfDate(shipClass.asOf))), view, SUN, { extras: true, aircraft: true })
     return { canvas: drawn, scale, record }
-  }, [data, classId, width, seen])
+  }, [data, classId, fit, width, seen])
 
   useEffect(() => {
     const element = canvas.current
