@@ -39,6 +39,7 @@ import { mahan } from './mahan.ts'
 import { matsu } from './matsu.ts'
 import { mizuho } from './mizuho.ts'
 import { mogami } from './mogami.ts'
+import { mogamiAircraftCruiser } from './mogami-aircraft-cruiser.ts'
 import { mutsuki } from './mutsuki.ts'
 import { myoko } from './myoko.ts'
 import { nagara } from './nagara.ts'
@@ -134,6 +135,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   maya: takao,
   mizuho,
   mogami,
+  'mogami-aircraft-cruiser': mogamiAircraftCruiser,
   mutsuki,
   myoko,
   nagara,

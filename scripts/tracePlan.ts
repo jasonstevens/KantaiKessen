@@ -603,6 +603,35 @@ const SOURCES: Record<string, Source> = {
       { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
     ],
   },
+  'mogami-aircraft-cruiser': {
+    // Alexpl's drawing of her sister Suzuya in 1944 (Wikimedia Commons, CC BY-SA 3.0), enlarged fourfold: shaded
+    // colour with its edges drawn in black. The planked deck's browns are read as a tone of their own above the
+    // steel's greys, which are as bright.
+    file: 'mogami-aircraft-cruiser-commons-1944.png',
+    // Level, and symmetrical about row 65 of the drawing (row 262 enlarged).
+    centre: 262,
+    // Her waterline in the side view as the tracer finds its ends, 3,124 pixels, at the drawing's scale (794 pixels
+    // to its 201 metres before enlarging, 4.816 to the foot after).
+    profile: { file: 'mogami-aircraft-cruiser-commons-1944-profile.png', waterlineLengthFt: 648.7, deck: 30 },
+    faces: { blur: 1, tolerance: 8, merge: 4, sharp: 10, minArea: 120 },
+    blur: 1,
+    booms: 6,
+    colours: [
+      [[147, 117, 108], 200],
+      [[160, 130, 121], 200],
+      [[137, 110, 102], 200],
+      [[128, 102, 96], 200],
+      // The seams between its planks.
+      [[120, 96, 90], 200],
+    ],
+    paper: 240,
+    tolerance: 0.8,
+    levels: [
+      { name: 'deck', tone: 185, side: 'above', minArea: 200 },
+      { name: 'steel', tone: 110, side: 'above', minArea: 120 },
+      { name: 'dark', tone: 80, side: 'below', minArea: 60 },
+    ],
+  },
   mutsuki: {
     file: 'mutsuki-oni-41-42.jpg',
     blur: 2,
