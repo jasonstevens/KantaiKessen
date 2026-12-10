@@ -363,6 +363,20 @@ const SOURCES: Record<string, Source> = {
       { name: 'dark', tone: 115, side: 'below', minArea: 60 },
     ],
   },
+  // ONI 201's Illustrious class card, as printed for FM 30-50 (Office of Naval Intelligence, on Wikimedia Commons,
+  // public domain): a small line plan, enlarged sixfold, and a shaded side view.
+  illustrious: {
+    file: 'illustrious-commons-1943.png',
+    profile: { file: 'illustrious-commons-1943-profile.png', waterlineLengthFt: 710, deck: 30 },
+    blur: 2,
+    paper: 200,
+    tolerance: 0.8,
+    spars: 9,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 100, side: 'below', minArea: 200 },
+    ],
+  },
   independence: {
     file: 'independence-fm-30-50-1943.jpg',
     blur: 1,

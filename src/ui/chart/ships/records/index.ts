@@ -22,6 +22,7 @@ import { hatsuharu } from './hatsuharu.ts'
 import { hiryu } from './hiryu.ts'
 import { hiyo } from './hiyo.ts'
 import { hosho } from './hosho.ts'
+import { illustrious } from './illustrious.ts'
 import { independence } from './independence.ts'
 import { iowa } from './iowa.ts'
 import { ise } from './ise.ts'
@@ -104,7 +105,9 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   hiryu,
   hiyo,
   hosho,
+  illustrious,
   independence,
+  indomitable: illustrious,
   iowa,
   ise,
   'ise-hybrid': iseHybrid,
