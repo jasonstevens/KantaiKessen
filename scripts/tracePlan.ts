@@ -923,14 +923,26 @@ const SOURCES: Record<string, Source> = {
     ],
   },
   zuiho: {
-    file: 'zuiho-oni-222-j.jpg',
+    // SnowCloudInSummer's drawing of Shoho in 1942 (Wikimedia Commons, CC BY-SA 3.0), in flat colours like
+    // Shokaku's: the planked flight deck's tan, the steel's grey and the fittings' dark grey each a tone of its own.
+    file: 'zuiho-commons-1942.png',
+    // The middle of the flight deck's middle white line, row 275 of the drawing.
+    centre: 481.5,
+    profile: { file: 'zuiho-commons-1942-profile.png', waterlineLengthFt: 663.6, deck: 40 },
     blur: 1,
-    paper: 120,
-    tolerance: 0.6,
-    spars: 6,
+    booms: 6,
+    faces: { blur: 1, tolerance: 8, merge: 4, sharp: 10, minArea: 120 },
+    colours: [
+      [[202, 169, 126], 200],
+      [[168, 168, 172], 160],
+      [[55, 55, 55], 60],
+    ],
+    paper: 240,
+    tolerance: 0.8,
     levels: [
-      { name: 'paper', tone: 120, side: 'above', minArea: 30 },
-      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+      { name: 'deck', tone: 185, side: 'above', minArea: 200 },
+      { name: 'steel', tone: 130, side: 'above', minArea: 120 },
+      { name: 'dark', tone: 115, side: 'below', minArea: 60 },
     ],
   },
 }
