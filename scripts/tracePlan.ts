@@ -579,16 +579,22 @@ const SOURCES: Record<string, Source> = {
     ],
   },
   nagato: {
-    file: 'nagato-oni-41-42.jpg',
-    profile: { file: 'nagato-oni-41-42-profile.jpg', heights: [135, 120, 105, 90, 75, 60, 45], clear: [200, 1000], deck: 26 },
-    blur: 2,
-    paper: 196,
+    // Alexpl's drawing of her in mid-1944 (Wikimedia Commons, CC BY 3.0), enlarged fourfold: shaded colour with its
+    // edges drawn in black, read by brightness.
+    file: 'nagato-commons-1944.png',
+    // Level, and symmetrical about row 310 (176 to 444 abaft her boats).
+    centre: 310,
+    // Her waterline in the side view as the tracer finds its ends, at the drawing's scale (942 pixels to its 225
+    // metres before enlarging, 5.105 to the foot after).
+    profile: { file: 'nagato-commons-1944-profile.png', waterlineLengthFt: 723, deck: 40 },
+    faces: { blur: 1, tolerance: 8, merge: 4, sharp: 10, minArea: 120 },
+    blur: 1,
+    paper: 240,
     tolerance: 0.8,
     levels: [
-      { name: 'bright', tone: 208, side: 'above', minArea: 60 },
-      { name: 'light', tone: 174, side: 'above', minArea: 120 },
-      { name: 'lit', tone: 137, side: 'above', minArea: 400 },
-      { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
+      { name: 'deck', tone: 140, side: 'above', minArea: 200 },
+      { name: 'steel', tone: 60, side: 'above', minArea: 200 },
+      { name: 'dark', tone: 40, side: 'below', minArea: 60 },
     ],
   },
   nelson: {

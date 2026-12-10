@@ -1,161 +1,150 @@
-import type { ShipRecord } from '../record.ts'
+import type { Part, Point, ShipRecord } from '../record.ts'
 
 /**
- * Nagato and Mutsu, traced from the shaded plan in ONI 41-42 of October 1942 (`art/plans/README.md`): outlines from
- * the plan's own pixels by `scripts/tracePlan.ts`, checked stretch by stretch against it.
+ * Nagato and Mutsu, from Alexpl's drawing of Nagato as of mid-1944 on Wikimedia Commons ("Nagato1944.png", CC BY 3.0;
+ * `art/plans/README.md`): a plan, side view and bow view in shaded colour with every edge drawn in black, 1,000 pixels
+ * wide at 4.19 pixels to the metre, enlarged fourfold. `scripts/tracePlan.ts` fits the record's hundred units to the
+ * plan (level, her centre line row 310 of the enlargement), and the outlines and stations here are measured off its
+ * pixels: the hull and the decks' edges, the turrets from the first turret's outline set on each by its blast bags,
+ * the casemates by their blast bags, the mounts, tubs, boats and searchlights at their centres. Heights are from its
+ * side view, at 5.1 pixels to the foot (the drawing's scale of 225 metres). The pagoda's tiers hide one another from
+ * above: their fore and aft reach and heights are the side view's, their breadths stepped in between the plan's
+ * widest level and its compass platform. Mutsu, lost in June 1943, never had this rig; the class shares the record.
  */
+
+/** The first turret's gun house, from its blast bags at 0: x aft (-) and forward, y out from her centre line. */
+const HOUSE: Point[] = [[-5.46, 0], [-5.4, 1.2], [-5.0, 1.9], [-4.2, 2.4], [-2.0, 2.45], [-0.6, 2.0], [0.3, 1.2], [0.57, 0]]
+
+/** A twin 16-inch turret laid as the first is, its blast bags at `bag`, trained ahead (0) or astern (180). */
+function turret(bag: number, dir: 0 | 180, muzzle: number, z0: number, barbetteZ: number, z: number, barrelZ: number): Part {
+  const s = dir === 0 ? 1 : -1
+  const half = HOUSE.map(([dx, y]): Point => [Math.round((bag + s * dx) * 100) / 100, y])
+  if (s < 0) half.reverse()
+  return { kind: 'turret', dir, half, barbette: [Math.round((bag - s * 2.7) * 100) / 100, 2.45], barrels: [-0.45, 0.45], muzzle, z0, barbetteZ, z, barrelZ }
+}
+
+/** A triple 25 mm mount: a dark body, its three barrels trained out to starboard, its middle at x, y; and to port. */
+function triples(x: number, y: number, z: number): Part[] {
+  return [1, -1].map((side): Part => {
+    const edge = side * (y + 0.3)
+    return { kind: 'mount', rect: [x - 0.45, x + 0.45, side * y - 0.3, side * y + 0.3], dir: side * 90, barrels: [[x - 0.18, edge], [x, edge], [x + 0.18, edge]], length: 0.6, z }
+  })
+}
+
 export const nagato: ShipRecord = {
   name: 'Nagato',
-  asOf: 'as in the manual of October 1942',
-  planLengthFt: 700,
-  // Her outline in the plan, which is her bulges at the waterline: half her breadth at each station, the mean of
-  // the two sides as scripts/tracePlan.ts traced them.
+  asOf: 'mid-1944',
+  planLengthFt: 731,
+  // Her outline at its widest, her bulges amidships.
   hull: [
-    [0, 0], [0.2, 0.45], [0.5, 0.66], [1, 0.93], [1.5, 1.16], [2, 1.37], [2.5, 1.56], [3, 1.76], [3.5, 1.95], [4, 2.12], [6, 2.75], [8, 3.39], [10, 3.92], [12, 4.35],
-    [14, 4.73], [16, 5.07], [18, 5.4], [20, 5.69], [22, 6.01], [24, 6.3], [26, 6.53], [28, 6.75], [30, 6.94], [32, 7.09], [34, 7.19], [36, 7.25], [38, 7.31],
-    [40, 7.36], [42, 7.39], [44, 7.45], [46, 7.46], [48, 7.46], [50, 7.49], [52, 7.49], [54, 7.46], [56, 7.44], [58, 7.39], [60, 7.32], [62, 7.26], [64, 7.19],
-    [66, 7.05], [68, 6.91], [70, 6.79], [72, 6.58], [74, 6.33], [76, 6.02], [78, 5.59], [80, 5.45], [82, 5.43], [84, 5.23], [86, 4.84], [88, 4.42], [90, 3.95],
-    [92, 3.43], [94, 2.87], [96, 2.21], [96.5, 2.07], [97, 1.88], [97.5, 1.69], [98, 1.49], [98.5, 1.28], [99, 1.05], [99.5, 0.78], [100, 0],
+    [0, 0], [0.1, 0.16], [0.3, 0.48], [0.6, 0.7], [1, 0.8], [1.5, 0.91], [2, 1.13], [3, 1.45], [4, 1.77], [5, 2.09], [6, 2.41], [8, 2.95], [10, 3.59], [12, 4.13],
+    [14, 4.56], [16, 4.99], [18, 5.41], [20, 5.74], [22, 6.06], [24, 6.49], [26, 6.7], [28, 6.92], [30, 7.13], [32, 7.34], [34, 7.45], [37, 7.5], [44, 7.56],
+    [50, 7.6], [56, 7.45], [58, 7.34], [60, 7.13], [62, 6.92], [64, 6.7], [66, 6.49], [68, 6.27], [70, 6.06], [72, 5.84], [74, 5.52], [76, 5.2], [78, 4.7],
+    [80, 4.66], [82, 4.56], [84, 4.34], [86, 4.13], [88, 3.91], [90, 3.48], [92, 3.06], [94, 2.63], [95, 2.31], [96, 1.98], [97, 1.66], [98, 1.34], [99, 0.8],
+    [99.5, 0.59], [100, 0],
   ],
-  // The top of the bulges.
-  hullZ: 9,
+  hullZ: 8,
   parts: [
-    // The upper deck: the quarterdeck aft, and forward of the break a ledge along each side inboard of the bulge,
-    // on which the lower casemates' guns lie. Its edge leaves the outline where the bulge begins (37.5) and
-    // rejoins it where the bulge ends (78.5).
+    // The quarterdeck, planked, to the forecastle's break.
     {
       kind: 'deck',
       id: 'upper',
       surface: 'planking',
-      z0: 9,
-      z: 14,
-      half: [
-        [0.15, 0], [0.5, 0.6], [1, 0.88], [2, 1.32], [3, 1.71], [4, 2.07], [6, 2.7], [8, 3.34], [10, 3.87], [12, 4.3], [14, 4.68], [16, 5.02], [18, 5.35], [20, 5.64],
-        [22, 5.96], [24, 6.25], [26, 6.48], [28, 6.7], [30, 6.89], [32, 7.04], [34, 7.14], [36, 7.2], [37.5, 7.24], [37.75, 6.97], [44, 6.97], [50, 6.98], [57, 7],
-        [61, 6.92], [64.8, 6.8], [68, 6.6], [70, 6.5], [72, 6.27], [74, 6.1], [76, 5.92], [78.5, 5.5], [80, 5.4], [82, 5.38], [84, 5.18], [86, 4.79], [88, 4.37],
-        [90, 3.9], [92, 3.38], [94, 2.82], [96, 2.16], [97, 1.83], [98, 1.44], [99, 1], [99.6, 0.6], [99.9, 0],
-      ],
+      z0: 8,
+      z: 12.3,
+      half: [[0.1, 0], [0.3, 0.38], [1, 0.7], [2, 1.02], [4, 1.66], [6, 2.31], [8, 2.84], [10, 3.48], [12, 3.91], [14, 4.23], [16, 4.56], [18, 4.88], [20, 5.31], [22, 5.52], [24, 5.84], [26, 5.95], [27.3, 6.0], [27.3, 0]],
     },
-    { kind: 'hatch', on: 'upper', rect: [3, 3.4, -0.35, 0.65] },
-    { kind: 'hatch', on: 'upper', rect: [5.95, 6.35, -0.05, 0.35] },
-    { kind: 'dots', on: 'upper', light: true, at: [[4.3, 0.15], [7.15, 0.1], [8.4, 0.1], [14.13, -0.28]], r: 0.14 },
-    { kind: 'dots', on: 'upper', light: true, at: [[4.3, -1.8], [4.6, -1.85], [4.25, 2.15], [4.55, 2.25], [7.3, -2.7], [7.55, 3.15], [10.2, -3.5], [10.6, -3.65], [10.1, 3.85], [10.6, 3.95]], r: 0.11 },
-    // The ledge abreast the two aftermost casemates each side, which the plan prints in the tone of the steel decks,
-    // and the low screen across its after end at the break.
-    { kind: 'block', poly: [[37.6, 5.5], [38.2, 5.75], [38.65, 5.8], [39, 5.88], [41.1, 5.88], [41.8, 6.28], [42.15, 6.55], [42.5, 6.88], [42.6, 6.97], [37.75, 6.97], [37.6, 7]], z0: 14, z: 14.3, colour: 'steel', receives: true, mirror: true },
-    { kind: 'block', rect: [37.1, 37.6, 5.55, 7], z0: 14, z: 16.5, colour: 'upperLight', mirror: true },
-    // A deck up. Aft of the break it is only the deckhouse the catapult stands on, which runs back to a point
-    // either side of the third turret's barbette; it is steel as far forward as the second casemate.
-    {
-      kind: 'deck',
-      id: 'deckhouse',
-      surface: 'steel',
-      z0: 14,
-      z: 21,
-      half: [[25.8, 0], [25.8, 2.5], [26.05, 3], [27.1, 4], [27.55, 4], [29.2, 4.95], [38.05, 5], [38.36, 5.42], [38.65, 5.8], [39, 5.88], [41.1, 5.88], [41.5, 6.1], [41.5, 0]],
-    },
-    // The forecastle deck. Its edge is cut back in a recess round each of the lower casemates: in beside the gun's
-    // shield, then out again to the ship's side along the gun's field of fire. Forward of the last it stands
-    // inboard of the side until the bulge ends.
+    // The forecastle deck, a deck up, from its break (cut in at the corners where the ladders come up) to the bow.
     {
       kind: 'deck',
       id: 'forecastle',
       surface: 'planking',
-      z0: 14,
-      z: 21,
+      z0: 12.3,
+      z: 22.5,
       half: [
-        [41.5, 0], [41.5, 6.1], [41.8, 6.28], [42.15, 6.55], [42.5, 6.88], [52.35, 6.93], [52.6, 6.75], [53.05, 6.45], [53.35, 6.1], [55.5, 6.68], [56.35, 6.95],
-        [56.6, 6.8], [57.06, 6.42], [57.35, 6.1], [59.5, 6.63], [60.2, 6.82], [60.45, 6.68], [60.88, 6.3], [61.15, 5.98], [63.3, 6.52], [64.1, 6.68], [64.4, 6.52],
-        [64.8, 6.12], [65.05, 5.78], [67, 6.15], [68, 6.28], [69.5, 6.42], [70.1, 6.22], [70.9, 5.78], [71.5, 5.67], [76, 5.62], [78.5, 5.5], [80, 5.4], [82, 5.38],
-        [84, 5.18], [86, 4.79], [88, 4.37], [90, 3.9], [92, 3.38], [94, 2.82], [96, 2.16], [97, 1.83], [98, 1.44], [99, 1], [99.6, 0.6], [99.9, 0],
+        [27.3, 0], [27.3, 4.24], [27.9, 4.9], [27.9, 6.08], [30, 6.16], [32, 6.27], [34, 6.38], [36, 6.49], [38, 6.49], [42, 6.49], [44, 6.59], [48, 6.59], [50, 6.49],
+        [52, 6.1], [54, 5.95], [56, 5.6], [58, 5.6], [60, 5.31], [62, 5.31], [64, 4.99], [66, 4.66], [68, 4.4], [70, 4.45], [74, 4.45], [76, 4.56], [80, 4.56],
+        [82, 4.45], [84, 4.23], [86, 4.02], [88, 3.81], [90, 3.38], [92, 2.95], [94, 2.52], [96, 1.88], [97, 1.5], [98, 1.1], [99, 0.7], [99.7, 0.27], [100, 0],
       ],
     },
-    { kind: 'chain', on: 'forecastle', points: [[85, -0.95], [96.6, -1.1]] },
-    { kind: 'chain', on: 'forecastle', points: [[85, 1.2], [96.65, 1.45]] },
-    { kind: 'dots', on: 'forecastle', at: [[96.6, -1.1], [96.7, 1.45]], r: 0.22 },
-    { kind: 'dots', on: 'forecastle', light: true, at: [[84, -1], [84.05, 1.4], [86.8, 0.1]], r: 0.29 },
-    { kind: 'dots', on: 'forecastle', light: true, at: [[82.6, -4.95], [82.9, -5], [88.5, -3.8], [88.8, -3.85], [89.2, -1.35], [89.6, -1.3], [89.4, 1.65], [89.75, 1.7], [88.6, 4], [88.95, 4.05], [82.7, 5], [83.05, 4.95]], r: 0.11 },
-    // The lower casemates, six a side, on the upper deck: their centres are the plan's own, from the trace. The
-    // two aftermost fire aft, the first through the break.
-    { kind: 'casemate', x: 38.35, y: 5.42, dir: 180, length: 2.65, z0: 14, z: 21, mirror: true },
-    { kind: 'casemate', x: 41.8, y: 6.28, dir: 180, length: 2.55, z0: 14, z: 21, mirror: true },
-    { kind: 'casemate', x: 53.05, y: 6.45, dir: 14, length: 2.35, z0: 14, z: 21, mirror: true },
-    { kind: 'casemate', x: 57.06, y: 6.42, dir: 12, length: 2.4, z0: 14, z: 21, mirror: true },
-    { kind: 'casemate', x: 60.88, y: 6.3, dir: 11, length: 2.15, z0: 14, z: 21, mirror: true },
-    { kind: 'casemate', x: 64.8, y: 6.12, dir: 8, length: 2.55, z0: 14, z: 21, mirror: true },
-    // The two light anti-aircraft mounts in their tubs at the deck's edge.
-    { kind: 'tub', x: 48.75, y: 6.15, r: 1, z0: 21, z: 24.5, mirror: true },
-    { kind: 'mount', rect: [48.3, 48.95, 5.85, 6.9], dir: 90, barrels: [[48.5, 6.9], [48.75, 6.9]], length: 0.6, z: 28, mirror: true },
-    // The shelter deck, a deck up again, recessed the same way round the three upper casemates each side. It
-    // begins round the mainmast and ends in a curve round the second turret's barbette.
-    {
-      kind: 'deck',
-      id: 'shelter',
-      surface: 'steel',
-      z0: 21,
-      z: 28,
-      half: [
-        [38.7, 0], [38.75, 1.6], [38.95, 2.4], [39, 3.2], [39.45, 3.75], [40.27, 4.04], [41, 3.85], [41.4, 3.6], [41.4, 4.55], [53, 4.52], [53, 5.25], [54.05, 5.25],
-        [54.45, 5.05], [54.82, 4.77], [55.05, 4.38], [56.6, 4.8], [58.2, 5.1], [58.45, 5], [58.82, 4.74], [59.05, 4.35], [62.3, 4.95], [62.7, 4.6], [62.95, 4.25],
-        [68.4, 4.25], [69, 4], [69.6, 3.8], [70.15, 3.65], [71, 3.05], [72, 2.75], [72.9, 2.35], [73.1, 1.8], [73.15, 0],
-      ],
-    },
-    { kind: 'casemate', x: 54.8, y: 4.78, dir: 12, length: 2.3, z0: 21, z: 28, mirror: true },
-    { kind: 'casemate', x: 58.82, y: 4.74, dir: 12, length: 2.2, z0: 21, z: 28, mirror: true },
-    { kind: 'casemate', x: 62.7, y: 4.6, dir: -1, length: 2.5, z0: 21, z: 28, mirror: true },
-    // The catapult on the deckhouse, on its turntable.
-    { kind: 'block', circle: [31.45, 0.05, 0.55], z0: 21, z: 27, colour: 'upper' },
-    { kind: 'catapult', x0: 29.3, x1: 37.25, y: 0, width: 0.9, z: 31.5 },
-    // The main battery, each gun house from the plan's own outline of it. The after turrets train aft; the higher
-    // of each pair fires over the lower.
-    { kind: 'turret', dir: 180, half: [[16.8, 1.3], [17.2, 1.8], [17.75, 2.05], [18.25, 2.36], [19.25, 2.47], [20.25, 2.56], [20.75, 2.55], [21.25, 2.39], [22.25, 2.08], [22.6, 1.6], [22.75, 0.9]], barbette: [19.9, 2.25], barrels: [-0.73, 0.73], muzzle: 11.7, z0: 14, barbetteZ: 17, barrelZ: 21.5, z: 26 },
-    { kind: 'turret', dir: 180, half: [[23.45, 1.3], [23.75, 1.75], [24.25, 2], [24.75, 2.35], [25.25, 2.45], [25.75, 2.51], [26.25, 2.56], [26.75, 2.58], [27.25, 2.52], [27.75, 2.35], [28.25, 2.17], [28.75, 2.05], [29.1, 1.6], [29.25, 0.9]], barbette: [26.5, 2.25], barrels: [-0.73, 0.73], muzzle: 18.2, z0: 14, barbetteZ: 28, barrelZ: 33, z: 39 },
-    { kind: 'turret', dir: 0, half: [[67.85, 0.9], [67.95, 1.7], [68.25, 2.01], [68.75, 2.2], [69.25, 2.36], [69.75, 2.46], [70.25, 2.46], [71.25, 2.38], [71.75, 2.32], [72.25, 2.23], [72.75, 2.05], [73.1, 1.6], [73.45, 1.3]], barbette: [70.5, 2.25], barrels: [-0.73, 0.73], muzzle: 78.3, z0: 21, barbetteZ: 35, barrelZ: 40.5, z: 44.5 },
-    { kind: 'turret', dir: 0, half: [[74.3, 0.9], [74.45, 1.7], [74.75, 2.08], [75.25, 2.25], [75.75, 2.38], [76.25, 2.5], [77.25, 2.56], [78.25, 2.56], [78.75, 2.45], [79.25, 2.12], [79.75, 1.55], [80, 1.3]], barbette: [77.2, 2.25], barrels: [-0.73, 0.73], muzzle: 84.95, z0: 21, barbetteZ: 24, barrelZ: 30, z: 33 },
-    // The mainmast: its tower, the three round platforms on the tower's after side, the two posts abreast it, the
-    // tripod, the yard the plan draws right across her, and the boat derrick's boom lying forward to starboard.
-    { kind: 'block', poly: [[38.4, -0.9], [39.2, -1.25], [40.1, -0.9], [40.1, 0.9], [39.2, 1.25], [38.4, 0.9]], z0: 28, z: 47, colour: 'upper', receives: true },
-    { kind: 'block', circle: [37.97, 1.47, 0.72], z0: 60, z: 64, colour: 'upperLight', mirror: true },
-    { kind: 'block', circle: [37.97, 0.05, 0.47], z0: 64, z: 80, colour: 'upperLight' },
-    { kind: 'block', circle: [40.45, 1.4, 0.42], z0: 28, z: 58, colour: 'upperLight', mirror: true },
-    { kind: 'mast', x: 39.9, y: 0.05, legs: [[38.45, -0.85], [38.45, 0.95]], z: 137, platform: 0.4, platformZ: 100 },
-    { kind: 'jib', from: [40.07, -6.1], to: [40.07, 6.2], z: 104, width: 0.12, light: true, casts: false },
-    { kind: 'jib', from: [40.4, 0.15], to: [49.3, 1.75], z: 60, width: 0.22, light: true },
-    // The after pair of twin five-inch mounts, each in its tub, guns trained outboard as the plan has them.
-    { kind: 'tub', x: 40.27, y: 2.72, r: 1.32, z0: 28, z: 31.5, mirror: true },
-    { kind: 'mount', rect: [39.35, 41.05, 1.95, 3.45], dir: 90, barrels: [[39.65, 3.45], [40.05, 3.45]], length: 1, z: 37, mirror: true },
-    // The funnel, the casing abaft it, and the searchlight towers round its fore side on their base: three
-    // searchlights a side, and the rangefinder ahead of them.
-    { kind: 'block', half: [[44.6, 0], [45.3, 0.85], [47.6, 1.15], [47.6, 0]], z0: 28, z: 40, colour: 'upper', receives: true },
-    { kind: 'block', circle: [45.3, 0.1, 0.25], z0: 40, z: 46, colour: 'upperLight' },
-    { kind: 'block', id: 'lights', half: [[49.3, 0], [49.3, 1.9], [49.6, 2.5], [52.9, 2.5], [53.3, 2.05], [53.8, 1.5], [54.5, 0.7], [54.65, 0.2], [54.65, 0]], z0: 28, z: 45, colour: 'upper', receives: true },
-    { kind: 'funnel', capsule: [47.5, 50.7, -1.3, 1.3], z: 88, grating: true, blackTop: true },
-    { kind: 'searchlight', x: 49.95, y: 1.9, r: 0.7, z: 56, mirror: true },
-    { kind: 'searchlight', x: 52.45, y: 1.7, r: 0.78, z: 56, mirror: true },
-    { kind: 'searchlight', x: 50.85, y: 1.4, r: 0.72, z: 61, mirror: true },
-    { kind: 'block', circle: [53.57, 0.05, 0.25], z0: 45, z: 52, colour: 'upperLight' },
-    { kind: 'block', rect: [52.85, 54.3, -0.03, 0.13], z0: 49, z: 51, colour: 'upperLight' },
-    // The screened platform each side abaft the searchlights, with its two light mounts.
-    { kind: 'block', poly: [[49.9, 2.55], [52.2, 2.45], [52.95, 3.8], [52.9, 4.2], [51.3, 4.95], [50.94, 5.2], [50.5, 5], [50.15, 4]], z0: 28, z: 35, colour: 'upperLight', wall: 3, receives: true, mirror: true },
-    { kind: 'gun', x: 51.08, y: 3.83, r: 0.33, dir: 0, length: 0.9, z: 41, mirror: true },
-    { kind: 'block', circle: [50.94, 4.83, 0.33], z0: 35, z: 40, colour: 'upperLight', mirror: true },
-    // The low house between the searchlights and the bridge.
-    { kind: 'block', rect: [53.25, 57.5, -2.05, 2.05], z0: 28, z: 32, colour: 'upper', receives: true },
-    // The base of the forward superstructure: square across its after face, running out to a corner each side
-    // where the forward five-inch mounts stand, then in to the second turret.
-    { kind: 'block', id: 'bridgeBase', half: [[57.5, 0], [57.5, 3.9], [58.3, 4.25], [59.05, 4.35], [60.45, 5.4], [63.1, 3.4], [64.6, 2.5], [65.55, 2.3], [67.8, 1.2], [67.85, 0]], z0: 28, z: 43, colour: 'upper', receives: true },
-    { kind: 'block', rect: [57.55, 58.25, -0.45, 0.5], z0: 43, z: 46, colour: 'upperLight' },
-    { kind: 'mount', rect: [59.55, 61.35, 3.15, 4.75], dir: 90, barrels: [[59.75, 4.75], [60.15, 4.75]], length: 0.75, z: 50, mirror: true },
-    // The pagoda. The plan shows only stretches of each tier's edge under the tiers above (the after face and
-    // the slanting sides of the lowest, arcs of the next two round the top); the rest of each outline is filled
-    // in between those stretches, and its fore and aft reach and height are the side view's.
-    { kind: 'block', id: 'pagoda1', half: [[58.9, 0], [58.9, 1.4], [60.6, 2.2], [62.2, 2.9], [63.9, 2.45], [65.3, 2.1], [67, 1.2], [67.6, 0.6], [67.6, 0]], z0: 43, z: 60, colour: 'upper', receives: true },
-    { kind: 'block', id: 'pagoda2', half: [[60.55, 0], [60.7, 0.9], [61.2, 1.65], [62, 2.2], [62.9, 2.35], [63.8, 2.2], [64.6, 1.65], [65.3, 1.2], [67.2, 0.75], [67.2, 0]], z0: 60, z: 75, colour: 'upper', receives: true },
-    { kind: 'tub', x: 65.35, y: 0.05, r: 0.65, z0: 75, z: 78 },
-    { kind: 'block', id: 'pagoda3', half: [[60.7, 0], [60.9, 0.8], [61.5, 1.45], [62.6, 1.65], [63.7, 1.45], [64.6, 0.9], [65.3, 0.6], [65.3, 0]], z0: 75, z: 92, colour: 'upper', receives: true },
-    { kind: 'block', id: 'pagoda4', half: [[60.6, 0], [60.6, 0.55], [61.6, 1.2], [63, 1.3], [64.4, 1.1], [65.5, 0.5], [65.5, 0]], z0: 92, z: 108, colour: 'upper', receives: true },
-    { kind: 'block', id: 'pagoda5', half: [[61.3, 0], [61.4, 0.6], [62.2, 1], [63.6, 1], [64.6, 0.6], [64.8, 0]], z0: 108, z: 125, colour: 'upper', receives: true },
-    { kind: 'block', rect: [63.2, 63.5, -1.4, 1.4], z0: 125, z: 128, colour: 'upperLight' },
-    { kind: 'block', circle: [62.9, 0, 0.75], z0: 125, z: 135, colour: 'upperLight' },
+    // The aircraft deck amidships aft, which the drawing colours as bare steel: its rails across her, the turntable and
+    // the cranes' posts at its sides.
+    { kind: 'block', rect: [29.75, 39.84, -4.85, 4.85], z0: 22.5, z: 22.6, colour: 'steel', receives: true },
+    { kind: 'block', rect: [30.0, 30.3, -4.4, 4.4], z0: 22.6, z: 23.2, colour: 'upper' },
+    { kind: 'block', rect: [33.9, 34.5, -4.35, 4.35], z0: 22.6, z: 23.6, colour: 'upper' },
+    { kind: 'block', circle: [34.4, 0, 0.5], z0: 22.6, z: 23.6, colour: 'upper' },
+    { kind: 'block', circle: [31.1, 4.4, 0.35], z0: 22.6, z: 27, colour: 'upper', mirror: true },
+    // The cables from the capstans to the hawse pipes.
+    { kind: 'chain', on: 'forecastle', points: [[84.1, -0.87], [95.8, -0.87]] },
+    { kind: 'chain', on: 'forecastle', points: [[84.1, 0.87], [95.8, 0.87]] },
+    { kind: 'dots', on: 'forecastle', at: [[84.1, -0.87], [84.1, 0.87]], r: 0.3 },
+    // Astern, three tubs of triple 25 mm mounts.
+    { kind: 'tub', x: 3.54, y: 0, r: 0.9, z0: 12.3, z: 15 },
+    { kind: 'tub', x: 6.6, y: 1.5, r: 0.9, z0: 12.3, z: 15, mirror: true },
+    { kind: 'mount', rect: [3.24, 3.84, -0.45, 0.45], dir: 180, barrels: [[3.24, -0.18], [3.24, 0], [3.24, 0.18]], length: 0.6, z: 17 },
+    ...triples(6.6, 1.5, 17),
+    // The four twin 16-inch turrets; the inner pair fire over the outer, with rangefinders across their rears.
+    turret(17.56, 180, 12.33, 12.3, 14, 28, 21.5),
+    turret(24.4, 180, 19.17, 22.5, 30.4, 41.7, 34.9),
+    turret(72.43, 0, 77.66, 22.5, 40, 50.7, 44.5),
+    turret(79.1, 0, 84.77, 22.5, 25.8, 39.6, 32.4),
+    { kind: 'block', rect: [28.8, 30.0, -2.4, 2.4], z0: 30.4, z: 40, colour: 'upper' },
+    { kind: 'block', rect: [66.8, 68.1, -2.36, 2.36], z0: 40, z: 49, colour: 'upper' },
+    // The secondary guns in their casemates, six a side: two firing aft, four ahead.
+    { kind: 'casemate', x: 37.3, y: 5.4, dir: 165, length: 1.6, r: 0.4, z0: 15, z: 21, mirror: true },
+    { kind: 'casemate', x: 39.6, y: 6.15, dir: 165, length: 1.4, r: 0.4, z0: 15, z: 21, mirror: true },
+    { kind: 'casemate', x: 51.6, y: 6.1, dir: 15, length: 1.3, r: 0.4, z0: 15, z: 21, mirror: true },
+    { kind: 'casemate', x: 55.3, y: 5.8, dir: 15, length: 1.3, r: 0.4, z0: 15, z: 21, mirror: true },
+    { kind: 'casemate', x: 59.0, y: 5.5, dir: 15, length: 1.3, r: 0.4, z0: 15, z: 21, mirror: true },
+    { kind: 'casemate', x: 62.7, y: 5.2, dir: 15, length: 1.3, r: 0.4, z0: 15, z: 21, mirror: true },
+    // The mainmast: its house, the round tubs of the after twin 5-inch mounts either side, the platform over it, the
+    // director on its after side, and the mast.
+    { kind: 'block', rect: [37.2, 41.1, -1.6, 1.6], z0: 22.5, z: 43.7, colour: 'upper', receives: true },
+    { kind: 'tub', x: 39.75, y: 2.6, r: 1.25, z0: 22.5, z: 43.7, mirror: true },
+    { kind: 'mount', rect: [39.15, 40.35, 2.1, 3.1], dir: 90, barrels: [[39.6, 3.1], [39.95, 3.1]], length: 1.1, z: 47, mirror: true },
+    { kind: 'block', rect: [36.9, 40.4, -1.2, 1.2], z0: 50.5, z: 53.5, colour: 'steel', receives: true },
+    { kind: 'block', circle: [38.0, 0, 0.7], z0: 53.5, z: 88, colour: 'upperLight' },
+    { kind: 'mast', x: 39.6, y: 0, legs: [], z: 183, platform: 0.4, platformZ: 128 },
+    // The boats abreast the mainmast and funnel, and the house between with the boat crane's boom lying aft on it.
+    { kind: 'block', oval: [41.4, 46.3, -4.2, -3.2], z0: 22.5, z: 27, colour: 'boat' },
+    { kind: 'block', oval: [41.4, 46.3, -3.0, -1.8], z0: 22.5, z: 27, colour: 'boat' },
+    { kind: 'block', oval: [41.4, 46.3, 1.1, 2.3], z0: 22.5, z: 27, colour: 'boat' },
+    { kind: 'block', oval: [41.4, 46.8, 2.5, 3.7], z0: 22.5, z: 27, colour: 'upperLight' },
+    { kind: 'block', rect: [43.2, 46.4, -1.0, 0.9], z0: 22.5, z: 30, colour: 'upper', receives: true },
+    { kind: 'jib', from: [46.0, 0], to: [40.8, 0], z: 31, width: 0.25 },
+    // The funnel on its base, and the searchlight towers either side of it.
+    { kind: 'block', rect: [46.3, 52.6, -1.9, 1.9], z0: 22.5, z: 40, colour: 'upper', receives: true },
+    { kind: 'funnel', oval: [47.2, 50.7, -1.45, 1.45], z: 91.7, grating: true, blackTop: true },
+    { kind: 'block', rect: [48.8, 51.5, 2.6, 5.6], z0: 22.5, z: 58, colour: 'upper', receives: true, mirror: true },
+    { kind: 'searchlight', x: 49.6, y: 4.6, r: 0.5, z: 63, mirror: true },
+    { kind: 'searchlight', x: 50.9, y: 3.4, r: 0.5, z: 63, mirror: true },
+    // The house forward of the funnel.
+    { kind: 'block', half: [[53.4, 0], [53.4, 1.0], [55.0, 2.45], [57.1, 2.45], [57.1, 0]], z0: 22.5, z: 40, colour: 'upper', receives: true },
+    // The pagoda: its base, the forward twin 5-inch mounts on its wings, its tiers to the compass platform and the
+    // rangefinder, and the foremast.
+    { kind: 'block', id: 'pagodaBase', half: [[57.0, 0], [57.0, 3.4], [60.8, 4.5], [62.6, 4.0], [66.2, 1.4], [66.2, 0]], z0: 22.5, z: 50.7, colour: 'upper', receives: true },
+    { kind: 'block', rect: [57.0, 59.2, 2.5, 5.2], z0: 22.5, z: 44, colour: 'steel', receives: true, mirror: true },
+    { kind: 'mount', rect: [57.5, 58.7, 3.6, 4.5], dir: 90, barrels: [[57.9, 4.5], [58.3, 4.5]], length: 1.1, z: 47, mirror: true },
+    { kind: 'block', half: [[59.3, 0], [59.3, 2.4], [66.0, 2.0], [66.0, 0]], z0: 50.7, z: 69, colour: 'upper', receives: true },
+    { kind: 'block', half: [[59.3, 0], [59.3, 2.1], [65.5, 1.8], [65.5, 0]], z0: 69, z: 79.6, colour: 'upper', receives: true },
+    { kind: 'block', half: [[59.5, 0], [59.5, 1.9], [65.0, 1.6], [65.0, 0]], z0: 79.6, z: 90.3, colour: 'upper', receives: true },
+    { kind: 'block', half: [[59.6, 0], [59.6, 1.6], [64.5, 1.4], [64.5, 0]], z0: 90.3, z: 102.4, colour: 'upper', receives: true },
+    { kind: 'block', half: [[59.7, 0], [59.7, 1.4], [64.2, 1.2], [64.2, 0]], z0: 102.4, z: 120.7, colour: 'upper', receives: true },
+    { kind: 'block', half: [[60.0, 0], [60.0, 1.1], [63.9, 1.0], [63.9, 0]], z0: 120.7, z: 139, colour: 'upper', receives: true },
+    { kind: 'block', circle: [61.0, 0, 0.85], z0: 139, z: 145, colour: 'upperLight' },
+    { kind: 'block', rect: [61.8, 63.4, -0.8, 0.8], z0: 139, z: 149.6, colour: 'upperLight' },
+    { kind: 'mast', x: 61.0, y: 0, legs: [], z: 156.5, platform: 0.3, platformZ: 145 },
+    // Forward, triple 25 mm mounts in tubs abreast the second turret.
+    { kind: 'tub', x: 73.05, y: 3.43, r: 0.85, z0: 22.5, z: 25, mirror: true },
+    ...triples(73.05, 3.43, 27),
+    // Single 25 mm guns along her decks.
+    ...[[10.45, 3.38, 14], [14.34, 3.43, 14], [16.62, 3.97, 14], [19.17, 4.5, 14], [23.3, 5.04, 14], [25.34, 5.31, 14], [28.28, 4.42, 24], [41.6, 6.25, 24], [46.9, 6.25, 24], [55.9, 4.37, 24],
+      [62.9, 3.03, 52], [76.86, 3.97, 24], [79.14, 3.83, 24], [81.4, 3.57, 24], [86.5, 3.1, 24], [88.65, 2.76, 24]].map(
+      ([x, y, z]): Part => ({ kind: 'gun', x: x!, y: y!, r: 0.18, dir: 90, length: 0.35, z: z!, mirror: true }),
+    ),
+  ],
+  leftOut: [
+    { what: 'the small fittings on her decks: ventilators, bollards, skylights and lockers', at: [0, 100, -7.6, 7.6], source: 'too small to draw at any scale the chart shows her' },
+    { what: 'the rigging and aerials', at: [0, 100, -7.6, 7.6], source: 'too fine to draw at any scale the chart shows her' },
   ],
 }
