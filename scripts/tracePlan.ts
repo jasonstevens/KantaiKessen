@@ -874,7 +874,15 @@ const SOURCES: Record<string, Source> = {
     ],
   },
   ryuho: {
-    file: 'ryuho-oni-222-j.jpg',
+    // Plate VII of the Naval Technical Mission to Japan's report S-06-1 (December 1945): a line drawing of her
+    // flight deck's outline, her lifts and two sponsons, its two scanned halves joined on the drawing's own lines and
+    // the damage plotted on it painted out. The middle of the deck's parallel edges, level, and the plate's centre
+    // line marks at either end.
+    file: 'ryuho-navtechjap-1945.png',
+    centre: 265,
+    // Her length overall of 707.5 feet is 2,663 pixels of the side view, and her waterline (the plate's marks, row
+    // 331) 2,616 of them: 695 feet, given as 699.5 so that the tracer's ends, taken a few rows above it, make her 707.5.
+    profile: { file: 'ryuho-navtechjap-1945-profile.png', waterlineLengthFt: 699.5, deck: 40, waterline: 331 },
     blur: 1,
     paper: 120,
     tolerance: 0.6,

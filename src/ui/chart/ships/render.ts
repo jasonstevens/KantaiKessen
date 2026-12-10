@@ -360,6 +360,30 @@ function drawDecor(context: CanvasRenderingContext2D, env: Env, part: Decor): vo
     case 'lift': {
       const x = part.x - part.length / 2
       const y = part.y - part.width / 2
+      if (part.poly) {
+        const outline = (inset: number): void => {
+          // Drawn a little within itself, toward the lift's middle, for the inner line.
+          context.beginPath()
+          part.poly!.forEach(([px, py], i) => {
+            const ix = px + Math.sign(part.x - px) * inset
+            const iy = py + Math.sign(part.y - py) * inset
+            if (i === 0) context.moveTo(ix, iy)
+            else context.lineTo(ix, iy)
+          })
+          context.closePath()
+        }
+        outline(0)
+        context.fillStyle = 'rgba(0, 0, 0, 0.1)'
+        context.fill()
+        context.lineWidth = 0.12
+        context.strokeStyle = 'rgba(6, 10, 14, 0.7)'
+        context.stroke()
+        outline(0.12)
+        context.lineWidth = 0.05
+        context.strokeStyle = 'rgba(210, 220, 228, 0.3)'
+        context.stroke()
+        break
+      }
       context.fillStyle = 'rgba(0, 0, 0, 0.1)'
       context.fillRect(x, y, part.length, part.width)
       context.lineWidth = 0.12

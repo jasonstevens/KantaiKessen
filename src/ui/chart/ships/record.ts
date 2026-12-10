@@ -79,7 +79,11 @@ export type Decor =
   | (Common & { kind: 'chain'; on: string; points: [Point, Point] })
   | (Common & { kind: 'dots'; on: string; at: Point[]; r: number; light?: boolean })
   | (Common & { kind: 'hatch'; on: string; rect: [number, number, number, number] })
-  | (Common & { kind: 'lift'; on: string; x: number; y: number; length: number; width: number })
+  /**
+   * A lift: its middle, its length along her and its width across. `poly` gives an outline other than a rectangle,
+   * as the plan draws it (Ryuho's after lift, its after corners cut off), within the rectangle the others bound.
+   */
+  | (Common & { kind: 'lift'; on: string; x: number; y: number; length: number; width: number; poly?: Point[] })
   /** A line painted across a deck, from one point to the other. */
   | (Common & { kind: 'line'; on: string; points: [Point, Point] })
   /** A ring painted on a deck: its centre and radius. */
