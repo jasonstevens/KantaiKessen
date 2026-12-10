@@ -7,7 +7,12 @@ import type { Part, Point, ShipRecord } from '../record.ts'
  * than the small plan in FM 30-50 of 1943 the record was first read from: her eighteen 40 mm quadruple mounts in their
  * tubs and her 20 mm guns, the fire-control towers and directors, the two catapults and the crane. Every outline and
  * station here is measured off its pixels, which `scripts/tracePlan.ts` fits to the record's hundred units, her
- * length overall of 887 feet; heights from its profile, at 2.07 pixels to the foot above the waterline it draws.
+ * length overall of 887 feet; heights from its profile, at 2.07 pixels to the foot above the waterline it draws
+ * (4.16 in the enlarged plan file). Her superstructure (redrawn 11 December 2026) is built level by level as the
+ * profile rules it: the 01 deck at 31 feet, the 02 at 40 and the 03 at 50, each to its own outline on the plan (the
+ * after end's point standing sheer through all three, as the profile draws it), the 04 level before the tower at 65,
+ * the bridge to 88 and the fire-control tower and director above it. No larger plan of her was found in the public
+ * domain: Commons has no booklet of general plans or camouflage design sheet of BB-61 to BB-64.
  * The drawing makes her beam a little wider than her 108 feet (about 115), and the record follows it.
  * What the drawing shows that the record leaves out is listed (`leftOut`): the lockers and the 20 mm guns' shields.
  */
@@ -62,11 +67,21 @@ export const iowa: ShipRecord = {
     { kind: 'jib', from: [0.7, 0], to: [5.3, 0], z: 45 },
     // The 20 mm gallery round the back of the third turret.
     { kind: 'block', half: [[16.0, 0], [16.0, 2.95], [16.3, 3.15], [18.8, 3.15], [19.4, 3.45], [20.4, 3.45], [20.8, 2.6], [22.9, 2.6], [22.9, 0]], z0: 23, z: 25.5, colour: 'steel', receives: true },
-    // The superstructure deck (01), pointed aft, reaching out nearly to her sides amidships and pointed again forward.
-    { kind: 'block', id: 'level01', half: [[29.07, 0], [35.7, 4.62], [41.9, 4.62], [41.9, 5.6], [55.3, 5.6], [60.0, 2.15], [60.0, 0]], z0: 23, z: 31, colour: 'steel', receives: true },
-    // The 02 level, carrying the upper 5-inch mounts, and the 03 deckhouse down her middle.
-    { kind: 'block', id: 'level02', half: [[33.5, 0], [33.5, 4.5], [45.7, 4.5], [45.7, 4.6], [54.4, 4.6], [55.5, 3.9], [58.5, 1.8], [59.2, 0]], z0: 31, z: 40, colour: 'steel', receives: true },
-    { kind: 'block', id: 'house', half: [[34.9, 0], [34.9, 1.1], [57.2, 1.1], [57.2, 0]], z0: 40, z: 50, colour: 'upper', receives: true },
+    // The superstructure deck (01), pointed aft, reaching out nearly to her sides amidships, and forward of the tower
+    // carried on at the drawing's outline (5.4 out, closing to 5.0) to the second turret's barbette, where the
+    // profile's 30-foot line ends.
+    { kind: 'block', id: 'level01', half: [[29.07, 0], [35.7, 4.62], [41.9, 4.62], [41.9, 5.6], [55.3, 5.6], [55.3, 5.37], [61.2, 5.0], [62.2, 4.3], [62.4, 3.0], [62.4, 0]], z0: 23, z: 31, colour: 'steel', receives: true },
+    // The 02 level, carrying the upper 5-inch mounts and the lobed tubs of the after 40 mm mounts: pointed aft on the
+    // 01 deck's outline (the profile's after end stands sheer to 50 feet), and forward running to the point inside the
+    // 01 deck's that the drawing draws before the tower.
+    { kind: 'block', id: 'level02', half: [[29.17, 0], [35.6, 4.5], [45.7, 4.5], [45.7, 4.6], [51.5, 4.6], [51.5, 4.12], [55.05, 3.9], [58.4, 1.75], [60.0, 1.05], [60.0, 0]], z0: 31, z: 40, colour: 'steel', receives: true },
+    // The 03 level: aft, the pointed end again, carrying the after 40 mm pair, and the house down her middle that the
+    // drawing rules 1.3 and then 1.0 out; forward, the deck before the tower, its own point inside the 02 deck's.
+    { kind: 'block', id: 'afterEnd', half: [[29.27, 0], [33.0, 2.95], [34.4, 2.95], [34.4, 0]], z0: 40, z: 50, colour: 'steel', receives: true },
+    { kind: 'block', id: 'house', half: [[30.5, 0], [30.5, 1.33], [31.5, 1.33], [31.5, 1.0], [57.2, 1.0], [57.2, 0]], z0: 40, z: 50, colour: 'upper', receives: true },
+    { kind: 'block', id: 'level03', half: [[53.5, 0], [53.5, 3.0], [55.8, 2.7], [58.4, 1.7], [60.0, 1.0], [60.0, 0]], z0: 40, z: 50, colour: 'steel', receives: true },
+    // The 04 level forward, 65 feet up in the profile, carrying the 40 mm directors.
+    { kind: 'block', id: 'level04', half: [[54.6, 0], [54.6, 1.6], [58.4, 1.5], [59.8, 0.9], [59.8, 0]], z0: 50, z: 65, colour: 'upper', receives: true },
     // The secondary battery: ten twin 5-inch mounts, the outer five a side on the 01 level and the inner on the 02,
     // the after two pairs trained astern and the forward three ahead, as drawn.
     twin(36.37, 38.2, -4.5, -2.65, 180, 48),
@@ -78,7 +93,7 @@ export const iowa: ShipRecord = {
     // superstructure, eight on its levels by the after funnel, two by the tower and four forward.
     ...quad(1.45, -1.7, 1.0, 23, 180),
     ...quad(31.77, -5.39, 0.95, 23, 180),
-    ...quad(33.4, -2.05, 0.9, 31, 180),
+    ...quad(33.4, -2.05, 0.9, 50, 180),
     ...quad(39.9, -2.35, 0.9, 40, 180),
     ...quad(41.85, -2.2, 0.9, 40, 180),
     ...quad(43.75, -2.25, 0.9, 40, 180),
@@ -110,11 +125,13 @@ export const iowa: ShipRecord = {
     { kind: 'block', rect: [51.9, 52.8, -0.9, 0.9], z0: 118, z: 128, colour: 'upperLight' },
     { kind: 'block', rect: [52.25, 52.55, -1.6, 1.6], z0: 123, z: 127, colour: 'upperLight' },
     { kind: 'mast', x: 51.0, y: 0, legs: [], z: 158, platform: 0.5, platformZ: 140 },
-    // Forward of the tower, the conning tower and the light directors' tubs on the 02 level.
-    { kind: 'block', half: [[53.7, 0], [53.7, 1.0], [55.0, 0.6], [55.0, 0]], z0: 50, z: 66, colour: 'upper', receives: true },
-    { kind: 'block', rect: [55.3, 56.8, -0.55, 0.55], z0: 40, z: 48, colour: 'upper', receives: true },
-    { kind: 'block', circle: [57.45, 0, 0.45], z0: 48, z: 52, colour: 'upperLight' },
-    { kind: 'block', circle: [58.75, 0, 0.95], z0: 40, z: 45, colour: 'steel', receives: true },
+    // The bridge: its rounded face from 52.4 to 54.5 and the levels behind it, 74 to 88 feet up in the profile.
+    { kind: 'block', id: 'bridge', half: [[50.3, 0], [50.3, 1.3], [52.4, 1.5], [53.6, 1.6], [54.3, 1.15], [54.5, 0]], z0: 74, z: 88, colour: 'upper', receives: true },
+    // Forward of the tower, the conning tower, 70 feet up, and on the 04 level its house and the 40 mm directors.
+    { kind: 'block', oval: [53.97, 54.87, -0.75, 0.75], z0: 50, z: 70, colour: 'upper', receives: true },
+    { kind: 'block', rect: [55.3, 56.8, -0.55, 0.55], z0: 65, z: 70, colour: 'upper', receives: true },
+    { kind: 'block', circle: [57.45, 0, 0.45], z0: 65, z: 73, colour: 'upperLight' },
+    { kind: 'block', circle: [58.75, 0, 0.8], z0: 65, z: 69, colour: 'steel', receives: true },
   ],
   leftOut: [
     { what: 'the ready-use lockers drawn as small boxes and rings round the light guns', at: [15, 66, -6.2, 6.2], source: 'too small to draw at any scale the chart shows her' },
