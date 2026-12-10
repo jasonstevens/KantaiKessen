@@ -345,11 +345,19 @@ const SOURCES: Record<string, Source> = {
     ],
   },
   hiyo: {
-    file: 'hiyo-oni-222-j.jpg',
+    // ONI 222-J's "Hayataka (Junyo) class" (June 1945), a line plan cut from the Internet Archive's 300 dpi page
+    // scan, levelled by 0.12 degrees and enlarged twofold, pixel for pixel.
+    file: 'hiyo-oni-222-j-1945.png',
+    // Midway between the two lines the plan prints along the flight deck's middle, rows 352-355 and 380-383.
+    centre: 367.5,
+    // Cut at the drawing's waterline rule (its scale's 0, row 758), 4.94 pixels to the foot by the scale's 15-foot
+    // ticks; the rule is 715 feet long, her length between perpendiculars.
+    profile: { file: 'hiyo-oni-222-j-1945-profile.png', waterlineLengthFt: 715, deck: 30, waterline: 758 },
     blur: 1,
     paper: 190,
     tolerance: 0.6,
-    spars: 6,
+    spars: 12,
+    faces: { blur: 1, tolerance: 8, merge: 4, sharp: 10, minArea: 60 },
     levels: [
       { name: 'paper', tone: 190, side: 'above', minArea: 30 },
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
