@@ -1188,6 +1188,22 @@ const SOURCES: Record<string, Source> = {
       { name: 'dark', tone: 100, side: 'below', minArea: 80 },
     ],
   },
+  yorktown: {
+    // Yorktown's booklet of general plans (Newport News, 1937; the National Archives, public domain): the plate of
+    // her forecastle deck and the platforms above the main deck, which draws the flight deck, the gallery walkways
+    // and the gun platforms over it dashed. A line drawing in black on white, levelled and reduced to 0.3.
+    file: 'yorktown-commons-1937.png',
+    // The centre line the plate prints, level once the sheet was turned 0.285 degrees.
+    centre: 349,
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   yubari: {
     file: 'yubari-oni-41-42.jpg',
     blur: 2,
