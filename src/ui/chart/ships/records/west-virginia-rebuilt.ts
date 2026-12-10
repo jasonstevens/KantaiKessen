@@ -1,4 +1,4 @@
-import type { Part, ShipRecord } from '../record.ts'
+import type { OffPlan, Part, ShipRecord } from '../record.ts'
 
 /**
  * West Virginia as rebuilt in 1942-44, from the Bureau of Ships' camouflage design for her, Measure 32 Design 7D for
@@ -10,9 +10,16 @@ import type { Part, ShipRecord } from '../record.ts'
  * the forecastle's fittings are read off the plan over a grid of hundredths of her length, as simple shapes. She was
  * rebuilt to the same plan as Tennessee and California (`tennessee-rebuilt.ts`), and the superstructure's levels,
  * which the dazzle hides on this sheet, are laid out as theirs; the stations are this plan's. Heights are from the
- * sheet's side view, about 1.71 pixels to the foot on the sheet. The plan is too small, and too crossed by the
- * paint, to show her 20 mm guns or her boats, which are left out.
+ * sheet's side view, about 1.71 pixels to the foot on the sheet. What the plan draws too small, or too crossed by the
+ * paint, to place is listed (`leftOut`).
  */
+
+/** The superstructure's levels, which the dazzle hides on this sheet, laid out as her rebuilt sister's. */
+const SISTER: OffPlan = {
+  plan: 'added',
+  source: "Tennessee's rebuilt superstructure (tennessee-rebuilt.ts, from ONI 54-B), to which West Virginia was rebuilt; set at this plan's stations",
+  what: 'a superstructure level',
+}
 
 /** A twin 5-inch/38 mount, as the plan draws one: a round house with its two barrels trained outboard. */
 function fiveInch(x: number, y: number, z: number): Part {
@@ -61,10 +68,10 @@ export const westVirginiaRebuilt: ShipRecord = {
     { kind: 'turret', dir: 0, half: [[69.8, 0], [69.8, 2.0], [70.6, 2.6], [74.0, 2.6], [74.8, 1.4]], barbette: [72.3, 2.3], barrels: [-0.65, 0.65], muzzle: 82.0, z0: 26, barbetteZ: 28, z: 36, barrelZ: 32 },
     // The superstructure in its levels, as Tennessee's: the deck over the main deck from the after turrets to the
     // forward, a level over that, the block round the tower's foot, and the bridge.
-    { kind: 'block', id: 'shelter', half: [[33, 0], [33, 3.3], [35.5, 5.2], [37.5, 6.3], [59.5, 6.3], [62.5, 3.5], [62.5, 0]], z0: 26, z: 35, colour: 'steel', receives: true },
-    { kind: 'block', half: [[36, 0], [36, 3.5], [38, 4.5], [59, 4.5], [61, 3.0], [61, 0]], z0: 35, z: 43, colour: 'steel', receives: true },
-    { kind: 'block', rect: [43.5, 56.5, -3, 3], z0: 43, z: 52, colour: 'upper', receives: true },
-    { kind: 'block', rect: [45, 55.2, -2, 2], z0: 52, z: 66, colour: 'upperLight', receives: true },
+    { kind: 'block', id: 'shelter', half: [[33, 0], [33, 3.3], [35.5, 5.2], [37.5, 6.3], [59.5, 6.3], [62.5, 3.5], [62.5, 0]], z0: 26, z: 35, colour: 'steel', receives: true, offPlan: SISTER },
+    { kind: 'block', half: [[36, 0], [36, 3.5], [38, 4.5], [59, 4.5], [61, 3.0], [61, 0]], z0: 35, z: 43, colour: 'steel', receives: true, offPlan: SISTER },
+    { kind: 'block', rect: [43.5, 56.5, -3, 3], z0: 43, z: 52, colour: 'upper', receives: true, offPlan: SISTER },
+    { kind: 'block', rect: [45, 55.2, -2, 2], z0: 52, z: 66, colour: 'upperLight', receives: true, offPlan: SISTER },
     // The capped stack, faired into the tower foremast forward of it (the plan's six-sided outline at 49 to 55),
     // with the director on the tower's top.
     { kind: 'funnel', oval: [44.8, 48.8, -1.2, 1.2], z: 80, blackTop: true },
@@ -92,5 +99,10 @@ export const westVirginiaRebuilt: ShipRecord = {
     // On the forecastle, the D-shaped platform the plan draws on her centre line and the round gear before it.
     { kind: 'block', poly: [[83.8, -1.5], [85.4, -1.5], [86.0, -0.8], [86.0, 0.8], [85.4, 1.5], [83.8, 1.5]], z0: 26, z: 29, colour: 'steel' },
     { kind: 'block', circle: [87.2, 0, 0.7], z0: 26, z: 29, colour: 'steel' },
+  ],  leftOut: [
+    { what: 'the 20 mm guns, drawn as small round tubs along the decks and the superstructure', at: [10, 75, -9.2, 9.2], source: 'too small on this sheet (each tub a few pixels across), and crossed by the camouflage patches, to place one by one' },
+    { what: 'the boats and their cradles amidships', at: [37, 50, -6, 6], source: 'hidden under the camouflage patches on this sheet, which leave their outlines too faint to read' },
+    { what: 'the 40 mm sponsons\' outer edges round the stern quarters, outside the hull line', at: [0, 4, -2.9, 2.9], source: 'painted out with the paper round her outline when the plan was cut for the tracer; the mounts on them are drawn' },
+    { what: 'the rigging, radar aerials and small fittings on the bridge and the tower', at: [44, 56, -2, 2], source: 'too fine to read at this sheet\'s size' },
   ],
 }
