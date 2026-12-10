@@ -719,6 +719,31 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  revenge: {
+    // Emoscopes' (Andrew Arthur's) drawing of Revenge as in 1918 (Wikimedia Commons, CC BY 2.5), in flat colours with
+    // black outlines, read as Nelson's is.
+    file: 'revenge-commons-1918.png',
+    // Halfway between her sides at their widest, rows 12 and 477 of the cut plan.
+    centre: 244,
+    // Its waterline (the boot-topping's foot) is 1,570 pixels against the plan's 1,564 for her 620 feet 7 inches
+    // overall, the stem raking forward under the forecastle's edge.
+    profile: { file: 'revenge-commons-1918-profile.png', waterlineLengthFt: 623, deck: 20 },
+    blur: 1,
+    booms: 6,
+    faces: { blur: 1, tolerance: 8, merge: 4, sharp: 10, minArea: 120 },
+    colours: [
+      [[255, 204, 102], 200],
+      [[150, 160, 165], 184],
+      [[0, 0, 0], 40],
+    ],
+    paper: 240,
+    tolerance: 0.8,
+    levels: [
+      { name: 'deck', tone: 192, side: 'above', minArea: 200 },
+      { name: 'steel', tone: 130, side: 'above', minArea: 120 },
+      { name: 'dark', tone: 115, side: 'below', minArea: 60 },
+    ],
+  },
   ryuho: {
     file: 'ryuho-oni-222-j.jpg',
     blur: 1,

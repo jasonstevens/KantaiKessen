@@ -51,6 +51,7 @@ import { pensacola } from './pensacola.ts'
 import { porter } from './porter.ts'
 import { portland } from './portland.ts'
 import { renown } from './renown.ts'
+import { revenge } from './revenge.ts'
 import { ryuho } from './ryuho.ts'
 import { ryujo } from './ryujo.ts'
 import { sendai } from './sendai.ts'
@@ -135,6 +136,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   portland,
   renown,
   repulse: renown,
+  revenge,
   ryuho,
   ryujo,
   sendai,
