@@ -46,7 +46,7 @@ const FIVE_INCH: [number, number, number, number][] = [
 
 export const yamato1942: ShipRecord = {
   name: 'Yamato class',
-  asOf: '1942, as Musashi was completed',
+  asOf: 'until February 1944, as Musashi was completed in 1942',
   planLengthFt: 862.9,
   // Her deck's edge as drawn: the pointed stern, the narrower stretch abreast the aircraft deck, stepping out where the
   // stowage for her aircraft begins, her full beam of 127 feet amidships, and the long bow.

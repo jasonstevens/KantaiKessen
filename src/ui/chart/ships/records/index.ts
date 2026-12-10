@@ -75,6 +75,7 @@ import { unryu } from './unryu.ts'
 import { warspite } from './warspite.ts'
 import { wasp } from './wasp.ts'
 import { yamato } from './yamato.ts'
+import { yamato1942 } from './yamato-1942.ts'
 import { yubari } from './yubari.ts'
 import { zuiho } from './zuiho.ts'
 import { enterprise } from './yorktown.ts'
@@ -194,6 +195,9 @@ export const FITS: Readonly<Record<string, readonly DatedRecord[]>> = {
   kongo: [{ name: 'kongo-1942', until: Date.UTC(1944, 0, 1) / 1000, record: kongo1942 }],
   // Mutsu was lost in June 1943; Nagato's light guns were added in 1944.
   nagato: [{ name: 'nagato-1942', until: Date.UTC(1944, 5, 1) / 1000, record: nagato1942 }],
+  // As built, with her wing 6.1-inch turrets: Yamato until her Kure refit of February to April 1944, Musashi until
+  // hers of April 1944.
+  yamato: [{ name: 'yamato-1942', until: Date.UTC(1944, 1, 1) / 1000, record: yamato1942 }],
   // Rebuilt at Mare Island, October 1942 to February 1943.
   pennsylvania: [{ name: 'pennsylvania-1943', from: Date.UTC(1943, 1, 1) / 1000, record: pennsylvania1943 }],
 }
