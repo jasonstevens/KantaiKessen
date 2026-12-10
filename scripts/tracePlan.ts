@@ -807,6 +807,8 @@ const SOURCES: Record<string, Source> = {
   },
   renown: {
     file: 'renown-fm-30-50-1943.jpg',
+    // No ruled heights: the waterline is the foot of her dark side, the scale her 787 feet 9 inches along it.
+    profile: { file: 'renown-fm-30-50-1943-profile.jpg', waterlineLengthFt: 787.75, deck: 22 },
     blur: 1,
     paper: 120,
     tolerance: 0.6,
