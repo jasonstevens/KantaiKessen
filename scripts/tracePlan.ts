@@ -1073,6 +1073,32 @@ const SOURCES: Record<string, Source> = {
       { name: 'dark', tone: 100, side: 'below', minArea: 80 },
     ],
   },
+  'yamato-1942': {
+    // Alexpl's drawing of Musashi as completed in 1942 (Wikimedia Commons, CC BY-SA 4.0), on the same sheet as his
+    // Yamato of 1945 with her hull at the same pixels, and cut the same way: so the same settings.
+    file: 'yamato-1942-commons-1942.png',
+    centre: 352,
+    profile: { file: 'yamato-1942-commons-1942-profile.png', waterlineLengthFt: 839.9, deck: 40 },
+    blur: 1,
+    booms: 6,
+    faces: { blur: 1, tolerance: 8, merge: 4, sharp: 10, minArea: 200 },
+    colours: [
+      [[165, 157, 132], 200],
+      [[172, 164, 137], 200],
+      [[166, 157, 127], 200],
+      [[161, 151, 128], 200],
+      [[180, 171, 143], 200],
+      // The seams between its planks.
+      [[126, 116, 95], 200],
+    ],
+    paper: 240,
+    tolerance: 0.8,
+    levels: [
+      { name: 'deck', tone: 185, side: 'above', minArea: 300 },
+      { name: 'steel', tone: 120, side: 'above', minArea: 200 },
+      { name: 'dark', tone: 100, side: 'below', minArea: 80 },
+    ],
+  },
   yubari: {
     file: 'yubari-oni-41-42.jpg',
     blur: 2,
