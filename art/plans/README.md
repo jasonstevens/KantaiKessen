@@ -125,7 +125,7 @@ brackets after it. Within a tier, classes are listed in name order, not ranked.
    (Canberra), Leander, Mahan, Mizuho (Nisshin), Mogami, Mutsuki, Myoko, Nagara (Abukuma), Nagato (Mutsu),
    New Orleans (Tuscaloosa), Northampton, Pennsylvania (Arizona), Pensacola, Porter, Revenge, Ryuho,
    Ryujo, Saratoga as rebuilt (put together from Lexington's record and her 1944 camouflage drawing's side views, having no plan of her own), Sendai (Jintsu), Shiratsuyu, Taiho, Takao (Maya), Tennessee as rebuilt (California), Tenryu, Tone,
-   Unryu, Wasp, Yorktown (Enterprise, Hornet), Yubari; and the fits Fuso before 1944 and Pennsylvania as rebuilt in 1943. Of these, Alaska,
+   Unryu, Wasp, West Virginia as rebuilt, Nevada as rebuilt, Yorktown (Enterprise, Hornet), Yubari; and the fits Fuso before 1944 and Pennsylvania as rebuilt in 1943. Of these, Alaska,
    Illustrious, Iowa, Ise as a hybrid carrier, Nagato, Pennsylvania, Revenge, Taiho and Tennessee as rebuilt
    were drawn on 11 December 2026 with their guns, light guns and fittings as well, short of a full tracing only
    in their superstructure (Nagato's drawing is small, Revenge's side guns and booms are read with doubt,
@@ -134,7 +134,9 @@ brackets after it. Within a tier, classes are listed in name order, not ranked.
    from Oklahoma's, with each bridge level from its own plan and the small deck fittings drawn. Essex's is from
    Bunker Hill's booklet (the Internet Archive), short of full in her island's upper levels and heights. Yorktown's is from
    her own booklet's deck plan of 1937, the only sheet of it in a public scan: no flight deck plan or side view,
-   so her flight deck's sides amidships, her island's upper levels and all her heights are marked `offPlan`.
+   so her flight deck's sides amidships, her island's upper levels and all her heights are marked `offPlan`. West Virginia and Nevada as
+   rebuilt are from the Bureau of Ships' camouflage designs of 1944, their outlines measured off the sheets by
+   hand where the paint broke the tracer's; West Virginia's superstructure levels are her sister Tennessee's.
 3. **By eye.** Nothing in the drawing is the tracer's, the hull included: the plan's dashed or broken outline
    defeats the tracer, or it draws a deck with no hull under it, so everything is read off it over the grid.
    Brooklyn (St. Louis), Fletcher, Portland.
