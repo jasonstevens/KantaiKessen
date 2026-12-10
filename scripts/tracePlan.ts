@@ -1069,7 +1069,11 @@ const SOURCES: Record<string, Source> = {
   },
   takao: {
     file: 'takao-oni-41-42.jpg',
+    // The side view cut to the plan's columns (her stern at column 33 of both), the sheet's figures painted out.
+    profile: { file: 'takao-oni-41-42-profile.jpg', heights: [120, 105, 90, 75, 60, 45, 30], clear: [150, 900], deck: 26 },
     blur: 2,
+    booms: 9,
+    faces: { blur: 2, tolerance: 8, merge: 4, sharp: 10, minArea: 300 },
     paper: 196,
     tolerance: 0.8,
     levels: [
