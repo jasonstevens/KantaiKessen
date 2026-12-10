@@ -112,7 +112,7 @@ brackets after it. Within a tier, classes are listed in name order, not ranked.
    side view. This is the standard the other tiers are to be brought up to; "Writing a full tracing" below says
    how. Colorado (Maryland, West Virginia), Fuso (Yamashiro), Hiyo (Junyo, as in 1944-45), Hosho, Ise (Hyuga), King George V, Kongo (Haruna,
    Hiei, Kirishima), Lexington (Saratoga), Matsu, Nelson, Nevada (Oklahoma), New Mexico, North Carolina (Washington), Renown
-   (Repulse), Ryuho (as in 1945, her flight deck lengthened in 1944), Ryujo, Shokaku (Zuikaku), South Dakota, Tachibana, Takao (Atago; and for now Maya and Chokai unmodernised), Tennessee (California), Unryu (Amagi, Katsuragi), Warspite, Yamato (Musashi),
+   (Repulse), Ryuho (as in 1945, her flight deck lengthened in 1944), Ryujo, Shokaku (Zuikaku), South Dakota, Tachibana, Takao (Atago), Takao unmodernised (Maya, Chokai), Tennessee (California), Unryu (Amagi, Katsuragi), Warspite, Yamato (Musashi),
    Zuiho (Shoho); and the fits Kongo, Nagato and Shokaku before their refits, and Yamato as built and in 1944
    ("Fits at other dates" below). Fuso, Hosho, Kongo, Matsu, Nelson, Shokaku, Tachibana, Yamato and Zuiho are
    drawn from Wikimedia Commons drawings (11 December 2026), far fuller than the wartime manuals: those in flat
@@ -127,7 +127,7 @@ brackets after it. Within a tier, classes are listed in name order, not ranked.
    view. Light guns, boats and booms are mostly left out. Akatsuki, Akizuki, Aoba, Asashio (Kagero, Yugumo),
    Alaska, Atlanta, Benson (Gleaves), Chitose, Cleveland, Essex, Farragut, Fubuki, Furutaka, Gridley (Bagley, Benham,
    Sims), Hatsuharu, Illustrious (Indomitable), Independence, Iowa, Ise as a hybrid carrier, Kent
-   (Canberra), Leander, London (Devonshire, Shropshire, Sussex; and Norfolk, Dorsetshire), Mahan, Mizuho (Nisshin), Mogami, Mogami as an aircraft cruiser, Maya as an anti-aircraft cruiser (Takao's record with her rebuild marked `offPlan`), Mutsuki, Myoko, Nagara (Abukuma), Nagato (Mutsu),
+   (Canberra), Leander, London (Devonshire, Shropshire, Sussex; and Norfolk, Dorsetshire), Mahan, Mizuho (Nisshin), Mogami, Mogami as an aircraft cruiser, Maya as an anti-aircraft cruiser (her unmodernised record with the rebuild marked `offPlan`), Mutsuki, Myoko, Nagara (Abukuma), Nagato (Mutsu),
    New Orleans (Tuscaloosa), Northampton, Pennsylvania (Arizona), Pensacola, Portland (Indianapolis), Porter, Revenge,
    Saratoga as rebuilt (put together from Lexington's record and her 1944 camouflage drawing's side views, having no plan of her own), Sendai (Jintsu), Shiratsuyu, Taiho, Tennessee as rebuilt (California), Tenryu, Tone,
    Wasp, West Virginia as rebuilt, York (Exeter), Nevada as rebuilt, Yorktown (Enterprise, Hornet), Yubari; and the fits Fuso before 1944 and Pennsylvania as rebuilt in 1943. Of these, Alaska,
