@@ -596,15 +596,13 @@ const SOURCES: Record<string, Source> = {
     ],
   },
   pennsylvania: {
-    // The Bureau of Ships' camouflage base drawing of her of about 1943 (Wikimedia Commons, public domain), a line
-    // drawing in black on white, enlarged fourfold.
-    file: 'pennsylvania-commons-1943.png',
+    file: 'pennsylvania-fm-30-50.jpg',
     blur: 1,
-    paper: 200,
+    paper: 120,
     tolerance: 0.6,
     spars: 6,
     levels: [
-      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'paper', tone: 120, side: 'above', minArea: 30 },
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
