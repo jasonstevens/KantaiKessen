@@ -288,15 +288,22 @@ const SOURCES: Record<string, Source> = {
     ],
   },
   fuso: {
-    file: 'fuso-oni-41-42.jpg',
-    blur: 2,
-    paper: 196,
+    // Alexpl's drawing of her as of October 1944 (Wikimedia Commons, CC BY-SA 3.0): shaded colour, every edge drawn
+    // in black, so its tan planking, greys and black lines are read by their brightness.
+    file: 'fuso-commons-1944.png',
+    // Level, and symmetrical about row 305 (from 62 to 548 at her widest).
+    centre: 305.5,
+    // Her waterline in the side view as the tracer finds its ends, 3,230 pixels, at the drawing's scale (3,280 pixels
+    // to its 213 metres, 4.694 to the foot).
+    profile: { file: 'fuso-commons-1944-profile.png', waterlineLengthFt: 688, deck: 40 },
+    faces: { blur: 1, tolerance: 8, merge: 4, sharp: 10, minArea: 120 },
+    blur: 1,
+    paper: 240,
     tolerance: 0.8,
     levels: [
-      { name: 'bright', tone: 208, side: 'above', minArea: 60 },
-      { name: 'light', tone: 174, side: 'above', minArea: 120 },
-      { name: 'lit', tone: 137, side: 'above', minArea: 400 },
-      { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
+      { name: 'deck', tone: 150, side: 'above', minArea: 200 },
+      { name: 'steel', tone: 60, side: 'above', minArea: 200 },
+      { name: 'dark', tone: 40, side: 'below', minArea: 60 },
     ],
   },
   gridley: {
