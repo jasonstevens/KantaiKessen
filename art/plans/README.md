@@ -126,8 +126,8 @@ brackets after it. Within a tier, classes are listed in name order, not ranked.
    view. Light guns, boats and booms are mostly left out. Akatsuki, Akizuki, Aoba, Asashio (Kagero, Yugumo),
    Alaska, Atlanta, Benson (Gleaves), Chitose, Cleveland, Essex, Farragut, Fubuki, Furutaka, Gridley (Bagley, Benham,
    Sims), Hatsuharu, Illustrious (Indomitable), Independence, Iowa, Ise as a hybrid carrier, Kent
-   (Canberra), Leander, Mahan, Mizuho (Nisshin), Mogami, Mogami as an aircraft cruiser, Maya as an anti-aircraft cruiser (Takao's record with her rebuild marked `offPlan`), Mutsuki, Myoko, Nagara (Abukuma), Nagato (Mutsu),
-   New Orleans (Tuscaloosa), Northampton, Pennsylvania (Arizona), Pensacola, Porter, Revenge,
+   (Canberra), Leander, London (Devonshire, Shropshire, Sussex; and Norfolk, Dorsetshire), Mahan, Mizuho (Nisshin), Mogami, Mogami as an aircraft cruiser, Maya as an anti-aircraft cruiser (Takao's record with her rebuild marked `offPlan`), Mutsuki, Myoko, Nagara (Abukuma), Nagato (Mutsu),
+   New Orleans (Tuscaloosa), Northampton, Pennsylvania (Arizona), Pensacola, Portland (Indianapolis), Porter, Revenge,
    Saratoga as rebuilt (put together from Lexington's record and her 1944 camouflage drawing's side views, having no plan of her own), Sendai (Jintsu), Shiratsuyu, Taiho, Tennessee as rebuilt (California), Tenryu, Tone,
    Wasp, West Virginia as rebuilt, York (Exeter), Nevada as rebuilt, Yorktown (Enterprise, Hornet), Yubari; and the fits Fuso before 1944 and Pennsylvania as rebuilt in 1943. Of these, Alaska,
    Illustrious, Iowa, Ise as a hybrid carrier, Nagato, Pennsylvania, Revenge, Taiho and Tennessee as rebuilt
@@ -143,7 +143,7 @@ brackets after it. Within a tier, classes are listed in name order, not ranked.
    hand where the paint broke the tracer's; West Virginia's superstructure levels are her sister Tennessee's.
 3. **By eye.** Nothing in the drawing is the tracer's, the hull included: the plan's dashed or broken outline
    defeats the tracer, or it draws a deck with no hull under it, so everything is read off it over the grid.
-   Brooklyn (St. Louis), Fletcher, Portland.
+   Brooklyn (St. Louis), Fletcher.
 4. **From the written record.** No plan to trace; put together from recorded dimensions and descriptions, each
    part marked `offPlan` (`carrierFromRecord.ts`; see "No plan" below). Akagi, Hiryu, Kaga, Soryu.
 5. **Likeness of her type.** No record: every other class is drawn as a generic ship of her type until she is
