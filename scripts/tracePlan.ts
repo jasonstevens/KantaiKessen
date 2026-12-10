@@ -877,8 +877,16 @@ const SOURCES: Record<string, Source> = {
     ],
   },
   ryujo: {
+    // ONI 41-42's sheet of November 1942 at 600 dots to the inch. The side view is turned a third of a degree level
+    // (the scan is askew, its rules lower at the bow) and its height figures and frame painted out; its rules are
+    // read in the margin ahead of her, where they are evenly spaced. The plan is turned half a degree level by its
+    // three painted deck stripes, which run straight along her.
     file: 'ryujo-oni-41-42.jpg',
+    // The middle of the flight deck's middle stripe, midway between the outer two.
+    centre: 512.7,
+    profile: { file: 'ryujo-oni-41-42-profile.jpg', heights: [90, 75, 60, 45, 30, 15], clear: [5200, 5390], deck: 26 },
     blur: 2,
+    faces: { blur: 2, tolerance: 8, merge: 4, sharp: 10, minArea: 300 },
     paper: 196,
     tolerance: 0.8,
     levels: [
