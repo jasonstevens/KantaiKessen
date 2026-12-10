@@ -276,6 +276,17 @@ None recorded.
     and takes Arizona, who never had that fit. Kongo, Fuso and Nagato are now their 1944 fits, which Hiei,
     Kirishima and Mutsu, lost before it, never carried. Each source, its author and licence are in its row in
     `art/plans/README.md`; the tiers there say how full each is.
+  - **Fits, and the battleships brought up (11 December 2026).** Asked for: "add the earlier fits. Focus on the
+    major battleships for everything and particularly if we've got lower-grade ones, do higher grades now." A
+    class can now have records at other dates (`FITS` in `src/ui/chart/ships/records/index.ts`): the chart draws
+    a ship from her class's fit at its time, and the gallery shows each beside its plan. Fits: Kongo, Fuso and
+    Nagato before their 1944 refits (their ONI records of 1942, which today's redraws had replaced, so Hiei,
+    Kirishima, Mutsu and Yamashiro carry no guns they never had); Yamato as built and in 1944 (Alexpl's Musashi);
+    Shokaku as at Pearl Harbor (SnowCloudInSummer's Zuikaku); Pennsylvania as rebuilt from February 1943 (the
+    drawing set aside before). Redone as full tracings: Colorado, Ise, King George V, New Mexico (her plan had
+    been cut end for end), North Carolina, Renown, South Dakota and Tennessee, from the same manuals' diagrams,
+    as no larger public-domain plan of them was found; Pennsylvania from Arizona's booklet of general plans in
+    the National Archives, the builder's drawing, short of full only in her bridges and small fittings.
   - **Kongo and Mogami (6 December 2026).** Asked for: "the other Battleships and Carriers in the Kido Butai",
     and "Also Mogami". The Kongo class (Hiei and Kirishima sailed with the carriers) and the Mogami class are
     traced from their ONI 41-42 sheets, first tracings with the bridge tiers simplified and light guns, boats
