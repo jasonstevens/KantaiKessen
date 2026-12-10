@@ -46,6 +46,7 @@ import { nagato } from './nagato.ts'
 import { nagato1942 } from './nagato-1942.ts'
 import { nelson } from './nelson.ts'
 import { nevada } from './nevada.ts'
+import { nevadaRebuilt } from './nevada-rebuilt.ts'
 import { newMexico } from './new-mexico.ts'
 import { newOrleans } from './new-orleans.ts'
 import { northCarolina } from './north-carolina.ts'
@@ -139,6 +140,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   nagato,
   nelson,
   nevada,
+  'nevada-rebuilt': nevadaRebuilt,
   'new-mexico': newMexico,
   'new-orleans': newOrleans,
   nisshin: mizuho,

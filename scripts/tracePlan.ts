@@ -703,6 +703,21 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  // The Bureau of Ships' camouflage design for Nevada as rebuilt, Measure 31a Design 6B (1944; photo 19-N-73630, on
+  // Wikimedia Commons, public domain): a clean line plan, and a side view in dazzle, each enlarged fourfold.
+  'nevada-rebuilt': {
+    file: 'nevada-rebuilt-commons-1944.png',
+    profile: { file: 'nevada-rebuilt-commons-1944-profile.png', waterlineLengthFt: 575, deck: 20, waterline: 840 },
+    centre: 402,
+    blur: 2,
+    paper: 200,
+    tolerance: 0.8,
+    spars: 8,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 110, side: 'below', minArea: 200 },
+    ],
+  },
   'new-mexico': {
     file: 'new-mexico-fm-30-50.jpg',
     blur: 1,
