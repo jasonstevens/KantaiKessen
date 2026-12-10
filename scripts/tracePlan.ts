@@ -233,7 +233,7 @@ const SOURCES: Record<string, Source> = {
   essex: {
     // The flight deck plan of Bunker Hill's booklet of general plans (a blueprint, its red channel, levelled and
     // reduced to a quarter), a line drawing on white with its centre line printed.
-    file: 'essex-commons-1946.png',
+    file: 'essex-archive-1946.png',
     centre: 342,
     blur: 2,
     paper: 200,

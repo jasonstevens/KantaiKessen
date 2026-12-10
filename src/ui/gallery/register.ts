@@ -55,6 +55,7 @@ export type Entry = ClassEntry | CraftEntry
  */
 const MANUALS: [RegExp, string][] = [
   [/^[^:]*Wikimedia Commons/, 'Wikimedia Commons'],
+  [/^[^:]*Internet Archive/, 'Internet Archive'],
   [/ONI 222-J/, 'ONI 222-J'],
   [/ONI 41-42/, 'ONI 41-42'],
   [/Recognition Pictorial Manual/, 'FM 30-50 (1943)'],
@@ -66,7 +67,7 @@ const MANUALS: [RegExp, string][] = [
  * "ise-hybrid", "shokaku-commons-1942.png" is "shokaku".
  */
 function nameOfFile(file: string): string {
-  return (file.split('/').pop() ?? file).replace(/\.[a-z]+$/, '').replace(/-(oni|fm|commons)-.*$/, '').replace(/-plan$/, '')
+  return (file.split('/').pop() ?? file).replace(/\.[a-z]+$/, '').replace(/-(oni|fm|commons|archive)-.*$/, '').replace(/-plan$/, '')
 }
 
 /** The row's name for the ship as a class's id would spell it: "Yorktown class" is "yorktown". */
