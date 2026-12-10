@@ -858,6 +858,11 @@ interface Traced {
   length: number
   hull: Point[]
   regions: Region[]
+  /**
+   * What `spars` or `booms` took off the hull, each as its box [x0, x1, y0, y1]: on a shaded plan the guns and booms
+   * drawn out over her side, so a casemate gun's length can be read from its barrel (`scripts/planCheck.ts`).
+   */
+  booms?: [number, number, number, number][]
   faces?: Face[]
   gratings?: Grating[]
   /** Where the ship lies in her side view, in its pixels: her stern, her bow and her waterline. */
@@ -1092,6 +1097,7 @@ async function trace(dataUrl: string, profileUrl: string | undefined, source: So
     }
     for (let x = first; first >= 0 && x <= last; x++) hull[y * width + x] = 1
   }
+  const boomBoxes = new Map<number, [number, number, number, number]>()
   if (source.spars || source.booms) {
     // Between two spars the rows are filled out to their ends: only what a column's strokes span as well is hull.
     for (let x = 0; x < width; x++) {
@@ -1125,7 +1131,25 @@ async function trace(dataUrl: string, profileUrl: string | undefined, source: So
       }
       return to
     }
+    const before = hull.slice()
     hull.set(pass(pass(hull, 1), 0))
+    // What was taken off, kept: each piece of it a spar or a boom, or a gun's barrel.
+    const off = new Uint8Array(hull.length)
+    for (let i = 0; i < hull.length; i++) off[i] = before[i] && !hull[i] ? 1 : 0
+    const pieces = label(off)
+    for (let i = 0; i < off.length; i++) {
+      const id = pieces.labels[i]!
+      if (!id || pieces.sizes[id]! < 20) continue
+      const x = i % width
+      const y = (i - x) / width
+      const box = boomBoxes.get(id)
+      if (box) {
+        box[0] = Math.min(box[0], x)
+        box[1] = Math.max(box[1], x + 1)
+        box[2] = Math.min(box[2], y)
+        box[3] = Math.max(box[3], y + 1)
+      } else boomBoxes.set(id, [x, x + 1, y, y + 1])
+    }
   }
 
   // Her centre line: fitted through the middle of the hull at each station of its middle two thirds.
@@ -1711,6 +1735,16 @@ async function trace(dataUrl: string, profileUrl: string | undefined, source: So
     length,
     hull: inShip(outlineOf(hullLoop)),
     regions,
+    ...(boomBoxes.size > 0
+      ? {
+          booms: [...boomBoxes.values()].map(([x0, x1, y0, y1]) => {
+            const corners = [ship(x0, y0), ship(x1, y0), ship(x0, y1), ship(x1, y1)]
+            const xs = corners.map(point => point[0])
+            const ys = corners.map(point => point[1])
+            return [round(Math.min(...xs)), round(Math.max(...xs)), round(Math.min(...ys)), round(Math.max(...ys))] as [number, number, number, number]
+          }).sort((a, b) => a[0] - b[0]),
+        }
+      : {}),
     ...(faces ? { faces, gratings } : {}),
     profile,
   }
@@ -1771,6 +1805,10 @@ function moveAcross(traced: Traced, by: number): void {
     move([face.seed])
     face.box = [face.box[0], face.box[1], face.box[2] - by, face.box[3] - by]
     if (face.circle) face.circle[1] = Math.round((face.circle[1] - by) * 1000) / 1000
+  }
+  for (const boom of traced.booms ?? []) {
+    boom[2] = Math.round((boom[2] - by) * 1000) / 1000
+    boom[3] = Math.round((boom[3] - by) * 1000) / 1000
   }
   for (const grating of traced.gratings ?? []) {
     for (const row of grating.rows) {

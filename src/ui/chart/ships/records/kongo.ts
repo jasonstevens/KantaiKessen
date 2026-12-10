@@ -129,7 +129,7 @@ export const kongo: ShipRecord = {
     { kind: 'casemate', x: 38.99, y: 6.02, dir: 190, length: 2.5, r: 0.45, z0: 15, z: 20, mirror: true },
     { kind: 'casemate', x: 44.8, y: 6.28, dir: 90, length: 2.5, r: 0.45, z0: 15, z: 20, mirror: true },
     { kind: 'casemate', x: 51.13, y: 6.28, dir: 90, length: 2.5, r: 0.45, z0: 15, z: 20, mirror: true },
-    { kind: 'casemate', x: 57.82, y: 6.14, dir: 90, length: 2.5, r: 0.45, z0: 15, z: 20, mirror: true },
+    { kind: 'casemate', x: 57.82, y: 6.14, dir: 90, length: 2.7, r: 0.45, z0: 15, z: 20, mirror: true },
     { kind: 'casemate', x: 64.8, y: 5.79, dir: 90, length: 2.5, r: 0.45, z0: 15, z: 20, mirror: true },
     { kind: 'casemate', x: 70.1, y: 5.09, dir: 5, length: 2.5, r: 0.45, z0: 15, z: 20, mirror: true },
     // The after superstructure, read off the plan close up and its heights off the side view: its base, and the

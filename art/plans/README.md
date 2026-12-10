@@ -112,7 +112,9 @@ or the builder's general plans) is what lets a tier 2 or 3 record be redone as a
 ## Writing a full tracing
 
 How Kongo's record was redone from a first tracing (11 December 2026), to be followed for the next. Two scripts
-show and measure what `scripts/tracePlan.ts` traced; their pictures go to `patches/`, which is not committed.
+show and measure what `scripts/tracePlan.ts` traced, a third checks the record against it, and a fourth shows the
+record drawn; their pictures go to `patches/`, which is not committed. The rules and the checklist after the steps
+are what Kongo's record was corrected for in review, so the next is right the first time.
 
 Patches split the plan by tone alone, and a plan's decks are often only a few shades apart, so for a full tracing
 the tracer also reads the plan in three further ways. These are switched on by `faces` in the plan's `SOURCES`
@@ -132,6 +134,8 @@ entry; Kongo's settings are the ones to start from.
   where it ends; the casing is the mouth with the rim's median width all round. A ray running into a printed
   shadow, or on into a tub beside the funnel, is dropped, so funnels of different sizes come out different and a
   neighbouring fitting can't stretch one.
+- **Booms:** what `booms` (or a line drawing's `spars`) takes off the hull is kept, each piece as its box: the
+  guns and booms drawn out over her side, from which a casemate gun's length is read.
 
 - `node scripts/planPatches.ts <name> [from] [to] [--levels a,b] [--scale n] [--beam n] [--record] [--profile]`
   draws the plan between two stations, enlarged and ruled every 1 per cent of her length and every unit across,
@@ -152,6 +156,13 @@ entry; Kongo's settings are the ones to start from.
   the round faces paired port and starboard. `--section x,x,...` lists, at each station, the faces a cut from the
   centre line out to one side passes through, with their tones. A bridge's levels share their tones, so their
   faces are small and many, but each level's edge is the step found at the same place station after station.
+- `node scripts/planCheck.ts <name>` checks the record against the tracing, for each fault Kongo's record was found
+  to have: a funnel missing over a traced grating, drawn with a ruled grating instead of the traced one, or not
+  the traced size; a casemate not on its shield or not as long as its barrel is drawn; a round fitting of the plan
+  with nothing of the record there; and, to confirm, a raised planked deck that is not a main deck. It exits with
+  1 while anything is wrong.
+- `node scripts/shipShot.ts <class> [--port n]`, with a dev server running, draws her as the gallery does: at the
+  size shown, three times as finely, and wiped half over the plan.
 
 The steps:
 
@@ -184,9 +195,36 @@ The steps:
 6. **Take heights from the side view,** each part's top and foot against the 5-foot rules.
 7. **Write the record,** each group of parts under a comment saying what it is and where on the plan it came
    from, and its header saying how the record was made.
-8. **Check it against the plan:** draw it with `--record`, stretch by stretch, and correct what doesn't sit on
-   the plan's own lines; then see it drawn in the gallery, whose Wipe lays it on the plan. Move the class up in
+8. **Check it against the plan:** run `planCheck.ts` until it finds nothing wrong, and look at each thing it asks
+   to confirm. Draw the record with `--record`, stretch by stretch, and correct what doesn't sit on the plan's own
+   lines. Then draw her with `shipShot.ts` and go through the checklist below on all three pictures: the one at the
+   size shown as well as the close one, as what is too fine to see is lost only there. Move the class up in
    "Tracing tiers" above.
+
+The rules a full tracing keeps, each one a correction made to Kongo's record:
+
+- **Every level is a part.** Each level the side view shows is a part of its own, at its own height and with its
+  own outline: platforms as well as the houses between them, and each tier of a bridge, so a pagoda is built up
+  level by level and not as a few stacked boxes. The small railed platforms the light guns stand on are levels too.
+- **Decks have their edges as drawn,** cut back round each casemate's shield, stepping where the plan steps.
+- **Timber or steel.** The main decks (her upper deck, forecastle and quarterdeck, and a house that carries the
+  deck over itself, as Kongo's catapult house does) are planked. The levels above them (a shelter deck, a boat
+  deck, a bridge's levels, gun platforms) are steel, unless the plan or the written record says otherwise.
+- **Guns are guns.** A mount is drawn as the plan draws it, its barrels or its shield end on, on the platform it
+  stands on; never as a box. Each barrel is as long as the plan draws it, read off the plan, not from a type's
+  length.
+- **Funnels are their own size,** each with its grating as traced: its bars across the whole oval mouth.
+- **Read from the clean side,** and mirror; a printed shadow hides fittings on the other, which `planCheck.ts`
+  asks to confirm rather than calling them missing.
+
+The checklist for the pictures, with the plan beside them:
+
+- Do the funnels differ in size as the plan's do, and does each grating fill its mouth, seen at the size shown?
+- Does every deck edge cut in round its casemates, and step where the plan's does?
+- Is every level of the bridge and the towers there, from its base to its top, with its own outline?
+- Is every gun drawn as a gun, on its platform, as long as the plan draws it?
+- Are the decks timber and steel where they should be?
+- Laid on the plan with the Wipe, does every part sit on the plan's own lines?
 
 ## No plan
 
