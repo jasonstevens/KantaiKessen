@@ -40,6 +40,7 @@ import { mutsuki } from './mutsuki.ts'
 import { myoko } from './myoko.ts'
 import { nagara } from './nagara.ts'
 import { nagato } from './nagato.ts'
+import { nelson } from './nelson.ts'
 import { nevada } from './nevada.ts'
 import { newMexico } from './new-mexico.ts'
 import { newOrleans } from './new-orleans.ts'
@@ -121,6 +122,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   myoko,
   nagara,
   nagato,
+  nelson,
   nevada,
   'new-mexico': newMexico,
   'new-orleans': newOrleans,
