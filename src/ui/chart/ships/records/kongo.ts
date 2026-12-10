@@ -30,8 +30,7 @@ export const kongo: ShipRecord = {
     { kind: 'deck', id: 'upper', surface: 'planking', z0: 9, z: 15, hull: { from: 0, to: 100, inset: 0.1 } },
     { kind: 'hatch', on: 'upper', rect: [4.95, 5.5, -0.7, 0.4] },
     { kind: 'dots', on: 'upper', at: [[8.65, -3.05], [9.6, -3.3], [10, -3.35], [9.65, 3.03], [10.1, 3.13]], r: 0.12 },
-    // The deck above, 20 feet up. Aft it is only the house the catapult stands on, rounded at its after end; abaft
-    // the third turret it widens out to the casemates either side, then runs on inboard of the bulge to the
+    // The deck above, 20 feet up, planked from abaft the third turret, where it widens out to the casemates either side, then runs on inboard of the bulge to the
     // forward turrets, where it steps in twice and meets the side where the bulge ends. Its edge is the plan's own
     // (the deck's face, `planOutline.ts --edge`): cut back round each casemate's shield, in diagonally beside the
     // gun and out again along its field of fire.
@@ -42,7 +41,7 @@ export const kongo: ShipRecord = {
       z0: 15,
       z: 20,
       half: [
-        [22.3, 0], [22.5, 0.98], [23, 1.24], [23.5, 1.48], [24, 1.62], [31.1, 1.62], [31.5, 2.6], [32.5, 3.14], [33.45, 3.7], [34, 3.97],
+        [31.1, 0], [31.1, 1.62], [31.5, 2.6], [32.5, 3.14], [33.45, 3.7], [34, 3.97],
         [34.2, 4.13], [34.95, 4.13], [35.05, 4.55], [35.45, 4.81], [35.9, 5.28], [38.7, 5.38], [38.85, 5.56], [39.5, 5.77], [40.4, 6.73],
         [42.95, 6.77], [44, 6.09], [44.4, 6.06], [44.6, 5.85], [45, 5.85], [45.5, 6.06], [45.9, 6.37], [46.7, 6.85], [49.15, 6.85], [49.6, 6.69],
         [50, 6.42], [50.45, 6.15], [50.85, 5.94], [51.15, 5.84], [51.45, 5.99], [51.8, 6.2], [52.2, 6.37], [52.8, 6.84], [55.9, 6.86], [56.25, 6.54],
@@ -58,6 +57,9 @@ export const kongo: ShipRecord = {
     { kind: 'chain', on: 'forecastle', points: [[83.2, 1.3], [95, 1.55]] },
     { kind: 'dots', on: 'forecastle', at: [[82.75, -1.55], [82.85, 1.55]], r: 0.25 },
     { kind: 'dots', on: 'forecastle', at: [[84.5, -0.1], [86.9, 0], [90.5, 0]], r: 0.22 },
+    // The house the catapult stands on, steel, rounded at its after end: the deck above's after end, carried aft
+    // between the after turrets.
+    { kind: 'block', id: 'catapultHouse', half: [[22.3, 0], [22.5, 0.98], [23, 1.24], [23.5, 1.48], [24, 1.62], [31.1, 1.62], [31.1, 0]], z0: 15, z: 20, colour: 'steel', receives: true },
     // The catapult on the house, trained fore and aft on its turntable, and the crane on its post to starboard,
     // its jib lying aft along the house.
     { kind: 'block', circle: [25.3, 0, 0.6], z0: 20, z: 24, colour: 'steel' },
@@ -167,11 +169,11 @@ export const kongo: ShipRecord = {
       },
     },
     // The mainmast between the funnels: a tripod with its legs aft, the yard across her, and a boat derrick lying
-    // out from its foot each side. The boat deck round its foot, planked, cut diagonally across its after
+    // out from its foot each side. The steel boat deck round its foot, cut diagonally across its after
     // corners, with an open round tub either side of the mast's foot. Out at the platform's corners, a twin 5-inch high-angle mount
     // each side on its own railed platform, its barrels trained out over the side (the plan draws the port one's
     // barrels and the starboard one's shield, end on).
-    { kind: 'deck', id: 'boatDeck', surface: 'planking', z0: 20, z: 32, half: [[46.4, 0], [46.4, 1.6], [49.4, 4.25], [50.9, 4.25], [50.9, 0]] },
+    { kind: 'block', id: 'boatDeck', half: [[46.4, 0], [46.4, 1.6], [49.4, 4.25], [50.9, 4.25], [50.9, 0]], z0: 20, z: 32, colour: 'steel', receives: true },
     { kind: 'tub', x: 48.1, y: 1.15, r: 0.45, z0: 32, z: 36, mirror: true },
     { kind: 'block', poly: [[48.3, 2.7], [48.8, 2.2], [50.8, 2.2], [51.25, 2.65], [51.25, 3.8], [50.85, 4.2], [49.1, 4.2], [48.3, 3.4]], z0: 32, z: 33, colour: 'steel', mirror: true },
     { kind: 'mount', rect: [49.6, 50.5, 2.45, 3.15], dir: 90, barrels: [[49.85, 3.15], [50.25, 3.15]], length: 1.05, z: 37, mirror: true },
