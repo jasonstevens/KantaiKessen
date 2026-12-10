@@ -144,6 +144,19 @@ const SOURCES: Record<string, Source> = {
       { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
     ],
   },
+  alaska: {
+    // The US Navy's recognition drawing of the class of about 1945 (Wikimedia Commons, public domain), a line
+    // drawing with the turrets and mounts printed solid, enlarged fivefold.
+    file: 'alaska-commons-1945.png',
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   atlanta: {
     file: 'atlanta-fm-30-50-1943.jpg',
     blur: 1,

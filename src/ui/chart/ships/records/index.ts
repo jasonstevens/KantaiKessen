@@ -2,6 +2,7 @@ import type { ShipRecord } from '../record.ts'
 import { akagi } from './akagi.ts'
 import { akatsuki } from './akatsuki.ts'
 import { akizuki } from './akizuki.ts'
+import { alaska } from './alaska.ts'
 import { aoba } from './aoba.ts'
 import { asashio } from './asashio.ts'
 import { atlanta } from './atlanta.ts'
@@ -73,6 +74,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   akagi,
   akatsuki,
   akizuki,
+  alaska,
   aoba,
   asashio,
   atlanta,
