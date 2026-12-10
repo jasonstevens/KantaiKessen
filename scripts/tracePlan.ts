@@ -344,13 +344,15 @@ const SOURCES: Record<string, Source> = {
     ],
   },
   iowa: {
-    file: 'iowa-fm-30-50-1943.jpg',
+    // The US Navy's drawing of the class on Wikimedia Commons (public domain), a line drawing in black on white with
+    // the turrets and mounts printed solid, enlarged twofold.
+    file: 'iowa-commons-1944.png',
     blur: 1,
-    paper: 180,
+    paper: 200,
     tolerance: 0.6,
     spars: 6,
     levels: [
-      { name: 'paper', tone: 180, side: 'above', minArea: 30 },
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
