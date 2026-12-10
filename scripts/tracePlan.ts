@@ -704,6 +704,7 @@ const SOURCES: Record<string, Source> = {
     paper: 120,
     tolerance: 0.6,
     spars: 6,
+    faces: { blur: 1, tolerance: 8, merge: 4, sharp: 10, minArea: 60 },
     levels: [
       { name: 'paper', tone: 120, side: 'above', minArea: 30 },
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
