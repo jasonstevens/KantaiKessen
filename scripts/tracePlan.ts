@@ -1161,7 +1161,7 @@ const SOURCES: Record<string, Source> = {
   // A line drawing: the patches are the paper the lines enclose, and what is printed solid.
   tone: {
     file: 'tone-oni-41-42.jpg',
-    profile: { file: 'tone-oni-41-42-profile.jpg', heights: [120, 105, 90, 75, 60, 45], clear: [150, 900], deck: 26 },
+    profile: { file: 'tone-oni-41-42-profile.jpg', heights: [120, 105, 90, 75, 60, 45, 30], clear: [150, 900], deck: 26 },
     blur: 2,
     booms: 9,
     faces: { blur: 2, tolerance: 8, merge: 4, sharp: 10, minArea: 300 },
