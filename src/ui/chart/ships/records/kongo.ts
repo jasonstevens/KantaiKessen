@@ -195,21 +195,11 @@ export const kongo: ShipRecord = {
     { kind: 'tub', x: 57.75, y: 4.85, r: 0.65, z0: 20, z: 24, mirror: true },
     { kind: 'mount', rect: [57.35, 58.15, 4.45, 5.25], dir: 90, barrels: [[57.55, 5.25], [57.95, 5.25]], length: 1.6, z: 28, mirror: true },
     { kind: 'tub', x: 57.8, y: 3.4, r: 0.4, z0: 20, z: 30, mirror: true },
-    // The deck a level up again, 30 feet, that the bridge and the second turret stand on: a face of its own in the
+    // The steel deck a level up again, 30 feet, that the bridge and the second turret stand on: a face of its own in the
     // plan, its edge drawn between it and the deck below, and its front the house with a row of scuttles in the
     // side view. Its edge is the plan's, from the starboard side: out beside the bridge, then diagonally in to the
     // turret's barbette.
-    {
-      kind: 'deck',
-      id: 'shelter',
-      surface: 'planking',
-      z0: 20,
-      z: 30,
-      half: [
-        [61.2, 0], [61.2, 3.1], [61.3, 3.76], [62.6, 3.77], [63, 4.08], [63.2, 4.41], [65.7, 4.45], [66.3, 4.18], [67.3, 3.71], [68.2, 3.33],
-        [68.9, 2.96], [69.9, 2.4], [70.1, 2.22], [70.7, 2.2], [70.7, 0],
-      ],
-    },
+    { kind: 'block', id: 'shelter', half: [[61.2, 0], [61.2, 3.1], [61.3, 3.76], [62.6, 3.77], [63, 4.08], [63.2, 4.41], [65.7, 4.45], [66.3, 4.18], [67.3, 3.71], [68.2, 3.33], [68.9, 2.96], [69.9, 2.4], [70.1, 2.22], [70.7, 2.2], [70.7, 0]], z0: 20, z: 30, colour: 'steel', receives: true },
     // The bridge, its pagoda built up level on level. Each level's outline is the plan's, from its starboard side
     // where the levels' edges are steps in the faces station by station (`planOutline.ts --section`), and its
     // heights are the side view's: the base on the 30-foot deck; the block on it and the railed platform at 64 feet,
