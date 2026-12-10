@@ -10,7 +10,9 @@
  *   a ruled pattern), and the funnel the size of the casing traced round it;
  * - every casemate gun stands where the plan's round shield is, and is as long as its barrel is drawn out over the
  *   side (the `booms` the tracer took off the hull);
- * - every round fitting the plan draws (a shield, tub, searchlight or round house) has a part of the record there;
+ * - every round fitting the plan draws (a shield, tub, searchlight or round house) has a part of the record centred
+ *   on it, within 0.2, or lies inside one; one with nothing there is listed to confirm, as a printed shadow or a
+ *   curved rail is traced round as well;
  * - no deck above the main decks is planked, without a reason: the levels above them are steel as a rule, so each
  *   planked deck raised above the lowest and running less than a quarter of her length (not a forecastle or
  *   quarterdeck) is listed to be confirmed against the plan.
@@ -129,8 +131,16 @@ for (const gun of casemates) {
   }
 }
 
-// Round fittings the plan draws, each with something of the record there.
-const centres: { at: Point; r: number }[] = parts.flatMap((part): { at: Point; r: number }[] => {
+// Round fittings the plan draws, each with something of the record there: a part centred on it, or one it lies
+// inside (a tub crossed by its gun's barrel is traced as two round halves, and a gun house's shaded side as a round
+// face of its own). A dark round face with nothing there may be a printed shadow, or a curved rail at a platform's
+// corner, as well as a fitting missed, so it is listed to confirm close up rather than called wrong.
+interface Fitting {
+  at: Point
+  r: number
+  box?: Box
+}
+const fittings: Fitting[] = parts.flatMap((part): Fitting[] => {
   switch (part.kind) {
     case 'casemate':
       return [{ at: [part.x, part.y], r: part.r ?? 0.45 }]
@@ -143,11 +153,14 @@ const centres: { at: Point; r: number }[] = parts.flatMap((part): { at: Point; r
     case 'turret':
       return [{ at: [part.barbette[0], 0], r: part.barbette[1] }]
     case 'mount':
-      return [{ at: [(part.rect[0] + part.rect[1]) / 2, (part.rect[2] + part.rect[3]) / 2], r: Math.max(part.rect[1] - part.rect[0], part.rect[3] - part.rect[2]) / 2 }]
+      return [{ at: [(part.rect[0] + part.rect[1]) / 2, (part.rect[2] + part.rect[3]) / 2], r: 0, box: part.rect }]
     case 'block':
     case 'funnel': {
       const box = boxOf(part)
-      return box ? [{ at: [(box[0] + box[1]) / 2, (box[2] + box[3]) / 2], r: Math.max(box[1] - box[0], box[3] - box[2]) / 2 }] : []
+      // Only what is small enough to be a fitting: a house or a deck holds whatever stands on it.
+      if (!box || Math.max(box[1] - box[0], box[3] - box[2]) > 3) return []
+      if ('circle' in part && part.circle) return [{ at: [part.circle[0], part.circle[1]], r: part.circle[2] }]
+      return [{ at: [(box[0] + box[1]) / 2, (box[2] + box[3]) / 2], r: 0, box }]
     }
     default:
       return []
@@ -155,9 +168,16 @@ const centres: { at: Point; r: number }[] = parts.flatMap((part): { at: Point; r
 })
 for (const { id, circle } of rounds) {
   const [x, y, r] = circle
-  if (r < 0.25) continue
-  const held = centres.some(each => Math.hypot(each.at[0] - x, each.at[1] - y) <= Math.max(0.35, each.r))
-  if (!held) problems.push(`${id}: the plan draws a round fitting at (${round(x)}, ${round(y)}), radius ${round(r)}, and the record has nothing there`)
+  if (r < 0.2) continue
+  const held = fittings.some(each => {
+    const off = Math.hypot(each.at[0] - x, each.at[1] - y)
+    if (off <= 0.2 || off <= each.r) return true
+    return each.box !== undefined && each.box[0] <= x && x <= each.box[1] && each.box[2] <= y && y <= each.box[3]
+  })
+  if (held) continue
+  const nearest = fittings.map(each => ({ ...each, off: Math.hypot(each.at[0] - x, each.at[1] - y) })).sort((a, b) => a.off - b.off)[0]
+  const near = nearest && nearest.off < 1.5 ? `; the nearest fitting of the record is at (${round(nearest.at[0])}, ${round(nearest.at[1])})` : ''
+  confirm.push(`${id}: the plan draws something round at (${round(x)}, ${round(y)}), radius ${round(r)}, and the record has nothing there${near}: a fitting missed, or a printed shadow or curved rail? Check it close up`)
 }
 
 // Planked decks above the main decks.

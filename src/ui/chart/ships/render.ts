@@ -370,6 +370,21 @@ function drawDecor(context: CanvasRenderingContext2D, env: Env, part: Decor): vo
       context.strokeRect(x + 0.12, y + 0.12, part.length - 0.24, part.width - 0.24)
       break
     }
+    case 'line':
+      context.strokeStyle = 'rgba(214, 205, 160, 0.42)'
+      context.lineWidth = 0.12
+      context.beginPath()
+      context.moveTo(part.points[0][0], part.points[0][1])
+      context.lineTo(part.points[1][0], part.points[1][1])
+      context.stroke()
+      break
+    case 'ring':
+      context.strokeStyle = 'rgba(214, 205, 160, 0.42)'
+      context.lineWidth = 0.12
+      context.beginPath()
+      context.arc(part.circle[0], part.circle[1], part.circle[2], 0, Math.PI * 2)
+      context.stroke()
+      break
     case 'stripes':
       context.strokeStyle = 'rgba(214, 205, 160, 0.42)'
       context.lineWidth = 0.14

@@ -84,9 +84,10 @@ brackets after it. Within a tier, classes are listed in name order, not ranked.
    smaller fittings, is taken from the plan at its full size, from the tracer's own patches where they are whole
    and edge by edge off the plan where they are not, and checked against it, with its height from the sheet's
    side view. This is the standard the other tiers are to be brought up to; "Writing a full tracing" below says
-   how. Kongo (Haruna, Hiei, Kirishima), Lexington (Saratoga), Nagato, Shokaku (Zuikaku), Warspite. Kongo's is
-   the only one yet taken with the tracer's faces, gratings and funnel casings, so the only one whose every deck
-   level, casemate recess, funnel size and grating is the plan's own; the others are to have the same pass.
+   how. Kongo (Haruna, Hiei, Kirishima), Lexington (Saratoga), Nagato, Shokaku (Zuikaku), Warspite. Kongo's and
+   Shokaku's are taken with the tracer's faces, gratings and funnel casings and checked with `planCheck.ts`, so
+   theirs are the ones whose every level, recess, sponson and fitting is the plan's own; the others are to have
+   the same pass.
 2. **First tracing.** The hull is the tracer's outline of the plan. Turrets, funnels, deckhouses and the bridge
    are read off the plan over a grid of hundredths of her length, as simple shapes, with heights from the side
    view. Light guns, boats and booms are mostly left out. Akatsuki, Akizuki, Aoba, Asashio (Kagero, Yugumo),

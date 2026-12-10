@@ -58,6 +58,10 @@ export type Decor =
   | (Common & { kind: 'dots'; on: string; at: Point[]; r: number; light?: boolean })
   | (Common & { kind: 'hatch'; on: string; rect: [number, number, number, number] })
   | (Common & { kind: 'lift'; on: string; x: number; y: number; length: number; width: number })
+  /** A line painted across a deck, from one point to the other. */
+  | (Common & { kind: 'line'; on: string; points: [Point, Point] })
+  /** A ring painted on a deck: its centre and radius. */
+  | (Common & { kind: 'ring'; on: string; circle: [number, number, number] })
   | (Common & { kind: 'stripes'; on: string; from: number; to: number; y: number[] })
   | (Common & { kind: 'track'; on: string; from: number; to: number; y: number })
   | (Common & { kind: 'wires'; on: string; from: number; to: number; count: number; halfWidth: number })
