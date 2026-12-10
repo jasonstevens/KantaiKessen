@@ -59,6 +59,7 @@ import { renown } from './renown.ts'
 import { revenge } from './revenge.ts'
 import { ryuho } from './ryuho.ts'
 import { ryujo } from './ryujo.ts'
+import { saratogaRebuilt } from './saratoga-rebuilt.ts'
 import { sendai } from './sendai.ts'
 import { shiratsuyu } from './shiratsuyu.ts'
 import { shokaku } from './shokaku.ts'
@@ -152,6 +153,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   revenge,
   ryuho,
   ryujo,
+  'saratoga-rebuilt': saratogaRebuilt,
   sendai,
   shiratsuyu,
   shokaku,
