@@ -74,6 +74,38 @@ shown beside the class drawn from it, with the row's source as its caption, so a
 | Yubari | `yubari-oni-41-42.jpg` (plan), `yubari-oni-41-42-profile.jpg` (side view) | ONI 41-42, "Japanese Naval Vessels", April 1943: Yubari's sheet, page 157 of the same 600 dpi scans as Nagato's. Found on the page and cut from it by the builder's script, bow already to the right, with everything round the plan painted out. |
 | Zuiho class | `zuiho-oni-222-j.jpg` (plan), `zuiho-oni-222-j-profile.jpg` (side view) | ONI 222-J, "The Japanese Navy" (Office of Naval Intelligence, June 1945), <https://archive.org/details/ONI222JTheJapaneseNavy>: the plan and side view of Zuiho as sunk in October 1944, on the "Zuiho class" sheet, leaf 44 of the scan. A line plan and a side view with a scale of heights, about 2.5 pixels to a foot. |
 
+## Tracing tiers
+
+Each class's drawing sits in one of five tiers, set by how its record was made, not by how good it looks. A
+record's own header (`src/ui/chart/ships/records/`) says which. Classes drawn from another's record are in
+brackets after it. Within a tier, classes are listed in name order, not ranked.
+
+1. **Full tracing.** Every outline the plan shows, the decks, each tier of the bridge, turrets, funnels and the
+   smaller fittings, is the tracer's own patch, named in the record by a point inside it, with its height from
+   the sheet's side view. This is the standard the other tiers are to be brought up to.
+   Lexington (Saratoga), Nagato, Shokaku (Zuikaku), Warspite.
+2. **First tracing.** The hull is the tracer's outline of the plan. Turrets, funnels, deckhouses and the bridge
+   are read off the plan over a grid of hundredths of her length, as simple shapes, with heights from the side
+   view. Light guns, boats and booms are mostly left out. Akatsuki, Akizuki, Aoba, Asashio (Kagero, Yugumo),
+   Atlanta, Benson (Gleaves), Chitose, Cleveland, Colorado, Farragut, Fubuki, Furutaka, Fuso, Gridley (Bagley,
+   Benham, Sims), Hatsuharu, Hiyo, Hosho, Independence, Iowa, Ise, Ise as a hybrid carrier, Kent (Canberra), King
+   George V, Kongo, Leander, Mahan, Mizuho (Nisshin), Mogami, Mutsuki, Myoko, Nagara (Abukuma), Nevada, New
+   Mexico, New Orleans (Tuscaloosa), North Carolina, Northampton, Pennsylvania, Pensacola, Porter, Renown
+   (Repulse), Ryuho, Ryujo, Sendai (Jintsu), Shiratsuyu, South Dakota, Takao (Maya), Tennessee, Tenryu, Tone,
+   Unryu, Wasp, Yubari, Zuiho.
+3. **By eye.** Nothing in the drawing is the tracer's, the hull included: the plan's dashed or broken outline
+   defeats the tracer, or it draws a deck with no hull under it, so everything is read off it over the grid.
+   Brooklyn (St. Louis), Essex, Fletcher, Portland. The Yorktown class (Enterprise, Hornet) is read by eye
+   off a gridded picture of the plan rather than the plan itself, and has no fit in `traced/`, so the gallery
+   can't lay her on her plan.
+4. **From the written record.** No plan to trace; put together from recorded dimensions and descriptions, each
+   part marked `fromPlan: false` (`carrierFromRecord.ts`; see "No plan" below). Akagi, Hiryu, Kaga, Soryu.
+5. **Likeness of her type.** No record: every other class is drawn as a generic ship of her type until she is
+   traced.
+
+A class moves up a tier when her record is redone, not when her plan is replaced. A better plan (a larger scan,
+or the builder's general plans) is what lets a tier 2 or 3 record be redone as a full tracing.
+
 ## No plan
 
 Akagi, Kaga, Soryu and Hiryu have no file here. ONI 41-42 as scanned was printed after Midway and has no sheet
