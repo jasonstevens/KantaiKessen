@@ -129,7 +129,7 @@ brackets after it. Within a tier, classes are listed in name order, not ranked.
    Alaska, Atlanta, Baltimore, Benson (Gleaves), Chitose, Cleveland, Essex, Farragut, Fubuki, Furutaka, Gridley (Bagley, Benham,
    Sims), Hatsuharu, Illustrious (Indomitable), Independence, Iowa, Ise as a hybrid carrier, Kent
    (Canberra), Leander, London (Devonshire, Shropshire, Sussex; and Norfolk, Dorsetshire), Mahan, Mizuho (Nisshin), Mogami as an aircraft cruiser, Maya as an anti-aircraft cruiser (her unmodernised record with the rebuild marked `offPlan`), Mutsuki, Nagara (Abukuma), Nagato (Mutsu),
-   New Orleans (Tuscaloosa), Northampton, Pennsylvania (Arizona), Pensacola, Portland (Indianapolis), Porter, Revenge,
+   New Orleans (Tuscaloosa; from Vincennes's builder's plans, all but the after superstructure's breadths traced), Northampton, Pennsylvania (Arizona), Pensacola, Portland (Indianapolis), Porter, Revenge,
    Saratoga as rebuilt (put together from Lexington's record and her 1944 camouflage drawing's side views, having no plan of her own), Sendai (Jintsu), Shiratsuyu, Taiho, Tennessee as rebuilt (California), Tenryu,
    Wasp, West Virginia as rebuilt, York (Exeter), Nevada as rebuilt, Yorktown (Enterprise, Hornet), Yubari; and the fits Fuso before 1944 and Pennsylvania as rebuilt in 1943. Of these, Alaska,
    Illustrious, Iowa, Ise as a hybrid carrier, Nagato, Pennsylvania, Revenge, Taiho and Tennessee as rebuilt

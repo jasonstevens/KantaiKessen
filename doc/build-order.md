@@ -276,6 +276,19 @@ None recorded.
     and takes Arizona, who never had that fit. Kongo, Fuso and Nagato are now their 1944 fits, which Hiei,
     Kirishima and Mutsu, lost before it, never carried. Each source, its author and licence are in its row in
     `art/plans/README.md`; the tiers there say how full each is.
+  - **The larger ships, carriers and cruisers (11 December 2026).** Asked for: "Keep going from larger vessels
+    to smaller. List vessels we still don't have data for please." New records, where the class had been drawn
+    as a ship of her type: Iowa, Alaska, Essex, Baltimore (Boston's and Canberra's builder's rigging plan of
+    1947), York (Exeter, FM 30-51 of 1941), and London with Norfolk (one record, FM 30-50's sheet of 1943).
+    Classes as rebuilt, each its own record: Saratoga (put together from Lexington's record and her 1944
+    camouflage drawing, having no plan of her own), West Virginia, Nevada, Mogami as an aircraft cruiser, and
+    Maya as an anti-aircraft cruiser (her own record with the 1943-44 rebuild marked as departures). Maya and
+    Chokai unmodernised, which had borrowed Takao's modernised record, have their own. Redone higher: Yorktown,
+    Ryujo, Hiyo, Ryuho and Unryu among the carriers; Takao, Myoko, Mogami and Tone as full tracings of the
+    600 dpi ONI sheets; Portland from Indianapolis's booklet of general plans and New Orleans from Vincennes's,
+    each a composite of deck plans set in register by frame numbers. No plan was found for Akagi, Kaga, Soryu,
+    Hiryu, Shinano, Northampton or Pensacola; Kent's manual page has side views only; Cleveland is next, from
+    Denver's contract plans of 1940 (as designed, before the war's light guns).
   - **Fits, and the battleships brought up (11 December 2026).** Asked for: "add the earlier fits. Focus on the
     major battleships for everything and particularly if we've got lower-grade ones, do higher grades now." A
     class can now have records at other dates (`FITS` in `src/ui/chart/ships/records/index.ts`): the chart draws
