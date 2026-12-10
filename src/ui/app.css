@@ -1793,22 +1793,89 @@ button:focus-visible {
 }
 
 .gallery-bar h1 {
-  margin: 0 auto 0 0;
+  margin: 0 8px 0 0;
   font-family: 'Saira Extra Condensed', system-ui, sans-serif;
   font-size: 30px;
   line-height: 1;
 }
 
-.gallery-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
+/* The bar's controls stand one height, so the navies, the type and "Close" read as one row. */
+.gallery-bar button,
+.gallery-select {
+  height: 30px;
+  padding: 0 12px;
+  line-height: 28px;
+  white-space: nowrap;
 }
 
+/* The navies as one joined strip: one choice of several. */
+.gallery-segments {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.gallery-segments button {
+  margin-left: -1px;
+  border-radius: 0;
+}
+
+.gallery-segments button:first-child {
+  margin-left: 0;
+  border-radius: 4px 0 0 4px;
+}
+
+.gallery-segments button:last-child {
+  border-radius: 0 4px 4px 0;
+}
+
+/* The chosen navy's brass edge and a hovered one's sit over their neighbours'. */
+.gallery-segments button[aria-pressed='true'],
+.gallery-segments button:hover {
+  position: relative;
+}
+
+/* The type: a raised control like the buttons beside it, with its own caret, wide enough for its longest choice. */
+.gallery-select {
+  min-width: 13em;
+  padding-right: 30px;
+  font: inherit;
+  color: var(--ink);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  appearance: none;
+  background-color: var(--surface-raised);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23e9ecee' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"), linear-gradient(rgba(255, 255, 255, 0.1), rgba(0, 0, 0, 0.14)), var(--grain);
+  background-repeat: no-repeat, repeat, repeat, repeat, repeat;
+  background-position: right 11px center, 0 0, 0 0, 0 0, 0 0;
+  background-size: 10px 6px, auto, auto, auto, auto;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow: var(--raise);
+}
+
+.gallery-select:hover {
+  border-color: var(--accent);
+}
+
+.gallery-select option {
+  color: var(--ink);
+  background: var(--panel);
+}
+
+/* The count is set to its widest, so the bar doesn't shift as the filters change it. */
 .gallery-count {
+  width: 15em;
+  margin-left: auto;
+  text-align: right;
+  white-space: nowrap;
+  font-size: 13px;
   color: var(--ink-dim);
-  font-size: 12px;
   font-variant-numeric: tabular-nums;
+}
+
+.gallery-count b {
+  color: var(--ink);
+  font-weight: 600;
 }
 
 .gallery-body {
@@ -1832,7 +1899,11 @@ button:focus-visible {
 }
 
 .gallery-index h2 {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
   margin: 14px 4px 6px;
+  line-height: 1;
   font-family: 'Saira Extra Condensed', system-ui, sans-serif;
   font-size: 18px;
   color: var(--accent);
@@ -1898,6 +1969,10 @@ button:focus-visible {
 }
 
 .gallery-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 4px 16px;
   margin: 0 0 6px;
   font-family: 'Saira Extra Condensed', system-ui, sans-serif;
   font-size: 46px;
@@ -2179,4 +2254,8 @@ button:focus-visible {
   opacity: 0.45;
   cursor: not-allowed;
   border-color: var(--line);
+}
+
+.gallery-index h2 .ship-symbol {
+  color: var(--accent);
 }

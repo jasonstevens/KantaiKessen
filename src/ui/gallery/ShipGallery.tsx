@@ -7,6 +7,7 @@ import { useEffect, useMemo, useState } from 'react'
 import type { GameData, Navy, ShipType } from '../../sim/data/schema.ts'
 import readme from '../../../art/plans/README.md?raw'
 import { CRAFT_KIND_LABELS, FATE_LABELS, NAVY_LABELS, SHIP_TYPE_LABELS, SHIP_TYPE_ORDER } from '../labels.ts'
+import { ShipTypeSymbol } from '../symbols/ShipTypeSymbol.tsx'
 import { Overhead, type Underlay } from './Overhead.tsx'
 import { type ClassEntry, type CraftEntry, type Entry, type Plan, formatDay, plansOf, registerOf, searchFor, shipsOf, titleOf } from './register.ts'
 
@@ -56,26 +57,42 @@ export function ShipGallery({ onClose }: ShipGalleryProps) {
   })
   const groups = [...SHIP_TYPE_ORDER, 'craft' as const].filter(group => shown.some(each => each.group === group))
   const current = register.find(entry => key(entry) === selected) ?? shown[0]?.entry
+  const classCount = shown.filter(each => each.entry.kind === 'class').length
+  const craftCount = shown.length - classCount
   const ships = shown.reduce((sum, { entry }) => sum + (entry.kind === 'class' ? entry.ships.length : 0), 0)
 
   return (
     <div className="gallery">
       <header className="gallery-bar">
         <h1>Ship gallery</h1>
-        <div className="gallery-filters" role="group" aria-label="Navy">
+        <div className="gallery-segments" role="group" aria-label="Navy">
           <button type="button" aria-pressed={!navy} onClick={() => setNavy(undefined)}>All navies</button>
           {navies.map(each => (
             <button key={each} type="button" aria-pressed={navy === each} onClick={() => setNavy(each)}>{NAVY_LABELS[each]}</button>
           ))}
         </div>
-        <select aria-label="Type" value={type ?? ''} onChange={event => setType((event.target.value || undefined) as TypeChoice | undefined)}>
+        <select className="gallery-select" aria-label="Type" value={type ?? ''} onChange={event => setType((event.target.value || undefined) as TypeChoice | undefined)}>
           <option value="">Every type</option>
           {SHIP_TYPE_ORDER.filter(each => register.some(entry => entry.kind === 'class' && entry.shipClass.type === each)).map(each => (
             <option key={each} value={each}>{SHIP_TYPE_LABELS[each].many}</option>
           ))}
           <option value="craft">Small craft</option>
         </select>
-        <span className="gallery-count">{data ? `${number(shown.filter(each => each.entry.kind === 'class').length)} classes · ${number(ships)} ships` : ''}</span>
+        <span className="gallery-count" aria-live="polite">
+          {data && (
+            <>
+              {classCount > 0 || craftCount === 0 ? (
+                <>
+                  <b>{number(classCount)}</b> {classCount === 1 ? 'class' : 'classes'} · <b>{number(ships)}</b> {ships === 1 ? 'ship' : 'ships'}
+                </>
+              ) : (
+                <>
+                  <b>{number(craftCount)}</b> {craftCount === 1 ? 'kind' : 'kinds'} of small craft
+                </>
+              )}
+            </>
+          )}
+        </span>
         <button type="button" onClick={onClose}>Close</button>
       </header>
       <div className="gallery-body">
@@ -85,7 +102,10 @@ export function ShipGallery({ onClose }: ShipGalleryProps) {
           {data && shown.length === 0 && <p className="gallery-empty">No class or ship by that name.</p>}
           {data && groups.map(group => (
             <section key={group}>
-              <h2>{group === 'craft' ? 'Small craft' : SHIP_TYPE_LABELS[group].many}</h2>
+              <h2>
+                {group !== 'craft' && <ShipTypeSymbol type={group} scale={0.55} />}
+                {group === 'craft' ? 'Small craft' : SHIP_TYPE_LABELS[group].many}
+              </h2>
               {shown.filter(each => each.group === group).map(({ entry, ship }) => (
                 <button key={key(entry)} type="button" className="gallery-row" aria-current={entry === current} onClick={() => setSelected(key(entry))}>
                   {entry.kind === 'class' ? <Overhead data={data} classId={entry.id} lazy label="" /> : <span className="overhead" />}
@@ -152,7 +172,10 @@ function ClassView({ data, entry }: { data: GameData; entry: ClassEntry }) {
 
   return (
     <article aria-label={title}>
-      <h2 className="gallery-title">{title}</h2>
+      <h2 className="gallery-title">
+        <ShipTypeSymbol type={c.type} scale={1.4} />
+        <span>{title}</span>
+      </h2>
       <p className="gallery-facts">
         <b>{NAVY_LABELS[c.navy]}</b>
         <b>{SHIP_TYPE_LABELS[c.type].one}</b>

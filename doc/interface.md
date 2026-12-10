@@ -398,8 +398,12 @@ user approved ("Build it") in `src/ui/gallery/`.
   data as it stands (the data module, fetched only when the gallery opens) and not a side's view: it shows every
   class whatever either side has seen (the builder's call, given in the mockup and not answered; an in-war gallery
   that keeps to what the side knows would read the side's view instead). "Close" goes back to the setup screen.
+- **Bar:** the navies as one joined strip, the type as a list styled like the buttons, and the count of classes and
+  ships shown (or of kinds of small craft) at a fixed width at the right, so nothing in the bar moves as they change
+  (the user, 10 December 2026: "it changes the width so we need to fix that").
 - **Index (left):** every class, by type in `SHIP_TYPE_ORDER` and by name within it, then the small craft; each
-  with her overhead, her navy, her number of ships (or how many are rebuilt as her) and which manual her plan is
+  type headed by its silhouette (`symbols/ShipTypeSymbol.tsx`), as is a class's title (the user: "beside the class
+  titles ... their icon"); each class with her overhead, her navy, her number of ships (or how many are rebuilt as her) and which manual her plan is
   from, "from the record" or "no plan yet". Navy buttons and a type list narrow it; "Search classes and ships"
   finds a class by her name or any of her ships', and says which ship ("includes Mutsu").
 - **A class's entry:** her title ("Nagato class", "Nevada class (as rebuilt)", "Hosho" for a ship alone in her
