@@ -60,6 +60,7 @@ import { shokaku } from './shokaku.ts'
 import { soryu } from './soryu.ts'
 import { southDakota } from './south-dakota.ts'
 import { tachibana } from './tachibana.ts'
+import { taiho } from './taiho.ts'
 import { takao } from './takao.ts'
 import { tennessee } from './tennessee.ts'
 import { tenryu } from './tenryu.ts'
@@ -147,6 +148,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'south-dakota': southDakota,
   'st-louis': brooklyn,
   tachibana,
+  taiho,
   takao,
   tennessee,
   tenryu,

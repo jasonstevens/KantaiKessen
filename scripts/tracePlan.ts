@@ -865,6 +865,22 @@ const SOURCES: Record<string, Source> = {
       { name: 'dark', tone: 130, side: 'below', minArea: 60 },
     ],
   },
+  // ONI 41-42's weekly insert of 1944 (Naval History and Heritage Command, NH 111667; public domain), a shaded
+  // plan and side view: the flight deck printed dark, the hull's ends beyond it light.
+  taiho: {
+    file: 'taiho-commons-1944.png',
+    // The middle of the black bars across her ends (the plan levelled by 0.16 degrees when it was cut).
+    centre: 446.3,
+    profile: { file: 'taiho-commons-1944-profile.png', waterlineLengthFt: 827, deck: 50 },
+    blur: 2,
+    paper: 217,
+    tolerance: 0.8,
+    levels: [
+      { name: 'light', tone: 150, side: 'above', minArea: 200 },
+      { name: 'lit', tone: 90, side: 'above', minArea: 200 },
+      { name: 'dark', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
   takao: {
     file: 'takao-oni-41-42.jpg',
     blur: 2,
