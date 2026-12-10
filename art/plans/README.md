@@ -103,7 +103,7 @@ brackets after it. Within a tier, classes are listed in name order, not ranked.
    and edge by edge off the plan where they are not, and checked against it, with its height from the sheet's
    side view. This is the standard the other tiers are to be brought up to; "Writing a full tracing" below says
    how. Colorado (Maryland, West Virginia), Fuso (Yamashiro), Hosho, Ise (Hyuga), King George V, Kongo (Haruna,
-   Hiei, Kirishima), Lexington (Saratoga), Matsu, Nelson, New Mexico, North Carolina (Washington), Renown
+   Hiei, Kirishima), Lexington (Saratoga), Matsu, Nelson, Nevada (Oklahoma), New Mexico, North Carolina (Washington), Renown
    (Repulse), Shokaku (Zuikaku), South Dakota, Tachibana, Tennessee (California), Warspite, Yamato (Musashi),
    Zuiho (Shoho); and the fits Kongo, Nagato and Shokaku before their refits, and Yamato as built and in 1944
    ("Fits at other dates" below). Fuso, Hosho, Kongo, Matsu, Nelson, Shokaku, Tachibana, Yamato and Zuiho are
@@ -120,14 +120,15 @@ brackets after it. Within a tier, classes are listed in name order, not ranked.
    Alaska, Atlanta, Benson (Gleaves), Chitose, Cleveland, Farragut, Fubuki, Furutaka, Gridley (Bagley, Benham,
    Sims), Hatsuharu, Hiyo, Illustrious (Indomitable), Independence, Iowa, Ise as a hybrid carrier, Kent
    (Canberra), Leander, Mahan, Mizuho (Nisshin), Mogami, Mutsuki, Myoko, Nagara (Abukuma), Nagato (Mutsu),
-   Nevada, New Orleans (Tuscaloosa), Northampton, Pennsylvania (Arizona), Pensacola, Porter, Revenge, Ryuho,
+   New Orleans (Tuscaloosa), Northampton, Pennsylvania (Arizona), Pensacola, Porter, Revenge, Ryuho,
    Ryujo, Sendai (Jintsu), Shiratsuyu, Taiho, Takao (Maya), Tennessee as rebuilt (California), Tenryu, Tone,
    Unryu, Wasp, Yubari; and the fits Fuso before 1944 and Pennsylvania as rebuilt in 1943. Of these, Alaska,
    Illustrious, Iowa, Ise as a hybrid carrier, Nagato, Pennsylvania, Revenge, Taiho and Tennessee as rebuilt
    were drawn on 11 December 2026 with their guns, light guns and fittings as well, short of a full tracing only
    in their superstructure (Nagato's drawing is small, Revenge's side guns and booms are read with doubt,
    Pennsylvania's bridge breadths are rough and her small deck fittings left out). Pennsylvania's is from
-   Arizona's booklet of general plans (the National Archives), the builder's own drawing.
+   Arizona's booklet of general plans (the National Archives), the builder's own drawing; Nevada's, in tier 1,
+   from Oklahoma's, with each bridge level from its own plan and the small deck fittings drawn.
 3. **By eye.** Nothing in the drawing is the tracer's, the hull included: the plan's dashed or broken outline
    defeats the tracer, or it draws a deck with no hull under it, so everything is read off it over the grid.
    Brooklyn (St. Louis), Essex, Fletcher, Portland. The Yorktown class (Enterprise, Hornet) is read by eye
