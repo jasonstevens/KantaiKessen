@@ -105,7 +105,7 @@ brackets after it. Within a tier, classes are listed in name order, not ranked.
    smaller fittings, is taken from the plan at its full size, from the tracer's own patches where they are whole
    and edge by edge off the plan where they are not, and checked against it, with its height from the sheet's
    side view. This is the standard the other tiers are to be brought up to; "Writing a full tracing" below says
-   how. Colorado (Maryland, West Virginia), Fuso (Yamashiro), Hosho, Ise (Hyuga), King George V, Kongo (Haruna,
+   how. Colorado (Maryland, West Virginia), Fuso (Yamashiro), Hiyo (Junyo, as in 1944-45), Hosho, Ise (Hyuga), King George V, Kongo (Haruna,
    Hiei, Kirishima), Lexington (Saratoga), Matsu, Nelson, Nevada (Oklahoma), New Mexico, North Carolina (Washington), Renown
    (Repulse), Ryujo, Shokaku (Zuikaku), South Dakota, Tachibana, Tennessee (California), Warspite, Yamato (Musashi),
    Zuiho (Shoho); and the fits Kongo, Nagato and Shokaku before their refits, and Yamato as built and in 1944
@@ -121,7 +121,7 @@ brackets after it. Within a tier, classes are listed in name order, not ranked.
    are read off the plan over a grid of hundredths of her length, as simple shapes, with heights from the side
    view. Light guns, boats and booms are mostly left out. Akatsuki, Akizuki, Aoba, Asashio (Kagero, Yugumo),
    Alaska, Atlanta, Benson (Gleaves), Chitose, Cleveland, Essex, Farragut, Fubuki, Furutaka, Gridley (Bagley, Benham,
-   Sims), Hatsuharu, Hiyo, Illustrious (Indomitable), Independence, Iowa, Ise as a hybrid carrier, Kent
+   Sims), Hatsuharu, Illustrious (Indomitable), Independence, Iowa, Ise as a hybrid carrier, Kent
    (Canberra), Leander, Mahan, Mizuho (Nisshin), Mogami, Mutsuki, Myoko, Nagara (Abukuma), Nagato (Mutsu),
    New Orleans (Tuscaloosa), Northampton, Pennsylvania (Arizona), Pensacola, Porter, Revenge, Ryuho,
    Saratoga as rebuilt (put together from Lexington's record and her 1944 camouflage drawing's side views, having no plan of her own), Sendai (Jintsu), Shiratsuyu, Taiho, Takao (Maya), Tennessee as rebuilt (California), Tenryu, Tone,
