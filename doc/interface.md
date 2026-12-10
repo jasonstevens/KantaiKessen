@@ -386,3 +386,36 @@ palette of its own. No sound in this plan.
 - A new kind of message, "Order from the staff" (group "Movement"), says what the staff has sent and where.
 - "Air operations" shows a squadron under strength as "9 of 18", its crews as "Green", "Trained" or "Veteran" under
   "Crews", and "Working up" under "Ready" while it learns a type it has just been given.
+
+## Ship gallery (10 December 2026)
+
+The user's call (10 December 2026): "a ship gallery ... almost like an encyclopedia ... every vessel available in the
+game with all of the stats in the game and any little history details that we've got", each showing "the original
+ONI reference image and, alongside it, the in-game render ... the overhead just for now". Built from the mockup the
+user approved ("Build it") in `src/ui/gallery/`.
+
+- **Where:** "Open the ship gallery" on the setup screen. It is a reference outside any war, so it reads the game's
+  data as it stands (the data module, fetched only when the gallery opens) and not a side's view: it shows every
+  class whatever either side has seen (the builder's call, given in the mockup and not answered; an in-war gallery
+  that keeps to what the side knows would read the side's view instead). "Close" goes back to the setup screen.
+- **Index (left):** every class, by type in `SHIP_TYPE_ORDER` and by name within it, then the small craft; each
+  with her overhead, her navy, her number of ships (or how many are rebuilt as her) and which manual her plan is
+  from, "from the record" or "no plan yet". Navy buttons and a type list narrow it; "Search classes and ships"
+  finds a class by her name or any of her ships', and says which ship ("includes Mutsu").
+- **A class's entry:** her title ("Nagato class", "Nevada class (as rebuilt)", "Hosho" for a ship alone in her
+  class), navy, type, the date her figures are for, her ships, length and speed. "Overhead" is the one view;
+  "Profile" is there, greyed, for the side view later.
+  - "Plan and render": the plan from `art/plans/` on its paper, captioned with its manual and sheet, above the
+    game's own drawing of her (`chart/ships/render.ts`) on the sea, in her paint on the day her figures are for.
+    Its badge says how she is drawn: "Traced from the plan", "Drawn from the written record" (the four carriers no
+    plan was found for) or "Generated likeness". With no plan the plan's place says why.
+  - "Wipe" (classes with a tracing in `art/plans/traced/`): the plan laid in her own space by the tracer's fit of
+    it (`toShip`), and her drawing over it from a line dragged across, so each turret and funnel lies on the plan's.
+  - "Figures" (size, speed and endurance, below decks, aircraft, submerged, what she carries), "Armour" as bars to
+    the thickest plate in the game, "Armament", "Ships of the class" (commissioned, fate, how and when), "Rebuilt as
+    this class", "History and notes" (the class's notes and the plan's full source) and "Sources".
+- **A kind of small craft:** its figures, armament, notes and sources; no picture, as the chart draws small craft
+  only as flotillas.
+- **Plans** are found from `art/plans/README.md`'s table: a class's plan is the row whose "(plan)" file begins with
+  the name of her record, or of a class sharing it, or whose row names her class. A new plan shows once its row is
+  there. Plans are fetched one by one as they are shown (37 MB between them in the build).

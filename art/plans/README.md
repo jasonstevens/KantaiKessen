@@ -6,7 +6,8 @@ coordinates to it; run `npm run build:plans` after changing a source or its sett
 rewrites `traced/<name>.js`. `trace.html`, opened from the dev server (`npm run dev`, then `/art/plans/trace.html`),
 shows a plan, its side view, what was traced and the ship's record over one another. A ship's record is the chart's
 own (`src/ui/chart/ships/records/`, one file a class). `sheets/` holds the whole recognition sheets the plans were
-cut from.
+cut from. The ship gallery (`src/ui/gallery/register.ts`) reads the table below: each row's "(plan)" file is
+shown beside the class drawn from it, with the row's source as its caption, so a new plan needs its row here.
 
 | Ship | Files | Source |
 | --- | --- | --- |
@@ -69,6 +70,7 @@ cut from.
 | Unryu class | `unryu-oni-222-j.jpg` (plan), `unryu-oni-222-j-profile.jpg` (side view) | ONI 222-J, "The Japanese Navy" (Office of Naval Intelligence, June 1945), <https://archive.org/details/ONI222JTheJapaneseNavy>: the Unryu class, her length an estimate and her side view provisional, leaf 38 of the scan. A line plan and a side view with a scale of heights, about 2.5 pixels to a foot. |
 | Warspite | `warspite-fm-30-50.jpg` (plan), `warspite-fm-30-50-profile.jpg` (side view) | ONI 201, "Warships of the British Commonwealth", Division of Naval Intelligence, as condensed and printed for FM 30-50, "Recognition Pictorial Manual of Naval Vessels" (War and Navy Departments, 1943): the Warspite sheet, from East Carolina University's scan of the manual (`https://digital.lib.ecu.edu/11462`, image 281, about 500 dpi). A publication of the United States government; the library's own page gives its scan a rights statement for educational use, which the user has been told of. Cropped from the page, nothing else done to them. A line drawing, not a shaded plan. |
 | Wasp | `wasp-fm-30-50.jpg` (plan), `wasp-fm-30-50-profile.jpg` (side view) | FM 30-50, "Identification of United States Naval Vessels" (War Department, 11 October 1941): Wasp, page 44, from the same scan as Lexington's (leaf 47). A line diagram with a side silhouette, about 5 pixels to a foot. Cut from the page and turned bow to the right. |
+| Yorktown class | `sheets/enterprise-plan.png` (plan), `sheets/enterprise-sheet.png` (the sheet it was cut from) | FM 30-50, "Identification of United States Naval Vessels" (War Department, 11 October 1941): the plan of Enterprise and her sisters, a line diagram with no scale. Traced by eye off a gridded picture of it rather than by `scripts/tracePlan.ts`, so it has no fit in `traced/`; her lifts are from ONI 54-R as printed in the 1943 FM 30-50 (`src/ui/chart/ships/records/yorktown.ts`). Enterprise, Hornet and Yorktown take the same record. |
 | Yubari | `yubari-oni-41-42.jpg` (plan), `yubari-oni-41-42-profile.jpg` (side view) | ONI 41-42, "Japanese Naval Vessels", April 1943: Yubari's sheet, page 157 of the same 600 dpi scans as Nagato's. Found on the page and cut from it by the builder's script, bow already to the right, with everything round the plan painted out. |
 | Zuiho class | `zuiho-oni-222-j.jpg` (plan), `zuiho-oni-222-j-profile.jpg` (side view) | ONI 222-J, "The Japanese Navy" (Office of Naval Intelligence, June 1945), <https://archive.org/details/ONI222JTheJapaneseNavy>: the plan and side view of Zuiho as sunk in October 1944, on the "Zuiho class" sheet, leaf 44 of the scan. A line plan and a side view with a scale of heights, about 2.5 pixels to a foot. |
 

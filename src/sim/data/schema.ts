@@ -529,6 +529,7 @@ export type AirUnit = z.infer<typeof airUnitSchema>
 export type Aircraft = z.infer<typeof aircraftSchema>
 export type AircraftRole = (typeof AIRCRAFT_ROLES)[number]
 export type Experience = (typeof EXPERIENCE)[number]
+export type Fate = (typeof FATES)[number]
 export type ScenarioAirGroup = z.infer<typeof scenarioAirGroup>
 export type Gun = z.infer<typeof gunSchema>
 export type Torpedo = z.infer<typeof torpedoSchema>

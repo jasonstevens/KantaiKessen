@@ -10,10 +10,11 @@ interface SetupScreenProps {
   scenarios: readonly ScenarioChoice[]
   onStart: (scenario: string, side: Side) => void
   onLoad: (save: SaveSummary) => Promise<void>
+  onGallery: () => void
 }
 
 /** What the game opens on: start a war from a date and a side, or load a saved one. */
-export function SetupScreen({ scenarios, onStart, onLoad }: SetupScreenProps) {
+export function SetupScreen({ scenarios, onStart, onLoad, onGallery }: SetupScreenProps) {
   const [chosen, setChosen] = useState<WarChosen>()
   const value = chosen ?? { scenario: orderedScenarios(scenarios)[0]?.id ?? '', side: 'allies' }
   return (
@@ -37,6 +38,11 @@ export function SetupScreen({ scenarios, onStart, onLoad }: SetupScreenProps) {
       <section className="setup-card wide" aria-label="Saved games">
         <h2>Saved games</h2>
         <SavesList onLoad={onLoad} />
+      </section>
+      <section className="setup-card wide setup-gallery" aria-label="Ship gallery">
+        <h2>Ship gallery</h2>
+        <p>Every class in the war: her figures, her ships and what became of them, and the plan she was drawn from.</p>
+        <button type="button" onClick={onGallery}>Open the ship gallery</button>
       </section>
     </main>
   )

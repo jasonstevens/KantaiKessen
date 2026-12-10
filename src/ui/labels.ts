@@ -1,5 +1,5 @@
 import type { CraftKind } from '../sim/data/schema.ts'
-import type { Navy, ShipType } from '../sim/data/schema.ts'
+import type { Fate, Navy, ShipType } from '../sim/data/schema.ts'
 import type { Side } from '../sim/unit/taskForce.ts'
 
 /** One per line, in name order. */
@@ -47,6 +47,25 @@ export const SHIP_TYPE_ORDER: readonly ShipType[] = [
   'transport',
   'cargoShip',
 ]
+
+/** The navies by name. One per line, in name order. */
+export const NAVY_LABELS: Record<Navy, string> = {
+  australia: 'Australia',
+  britain: 'Britain',
+  japan: 'Japan',
+  netherlands: 'Netherlands',
+  newZealand: 'New Zealand',
+  unitedStates: 'United States',
+}
+
+/** What became of a ship. One per line, in name order. */
+export const FATE_LABELS: Record<Fate, string> = {
+  constructiveLoss: 'Constructive loss',
+  expended: 'Expended',
+  scuttled: 'Scuttled',
+  sunk: 'Sunk',
+  survived: 'Survived',
+}
 
 /** What goes before a ship's name. One per line, in name order. */
 export const SHIP_PREFIXES: Record<Navy, string> = {

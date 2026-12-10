@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { Suspense, lazy, useEffect, useState } from 'react'
 import type { FlotillaView, MessageView } from '../sim/view.ts'
 import type { Position } from '../sim/world/geometry.ts'
 import { COMPRESSIONS } from '../worker/protocol.ts'
@@ -29,6 +29,8 @@ import { TopBar } from './shell/TopBar.tsx'
 import { useSim } from './sim/useSim.ts'
 
 const NO_FLOTILLAS: readonly FlotillaView[] = []
+/** The gallery and the data it reads come only when it is opened. */
+const ShipGallery = lazy(() => import('./gallery/ShipGallery.tsx').then(module => ({ default: module.ShipGallery })))
 
 export function App() {
   const sim = useSim()
@@ -51,6 +53,7 @@ export function App() {
   const [focus, setFocus] = useState<{ position: Position; key: number; scale?: number }>()
   /** The refusal the player has dismissed, by its count. */
   const [dismissed, setDismissed] = useState(0)
+  const [gallery, setGallery] = useState(false)
 
   // Space pauses; plus and minus change compression. Not while typing in a field or a dialog.
   useEffect(() => {
@@ -113,7 +116,14 @@ export function App() {
   }
 
   if (!sim.ready) return <p className="loading">Loading the chart…</p>
-  if (!view) return <SetupScreen scenarios={sim.scenarios} onStart={startWar} onLoad={loadSave} />
+  if (!view && gallery) {
+    return (
+      <Suspense fallback={<p className="loading">Opening the ship gallery…</p>}>
+        <ShipGallery onClose={() => setGallery(false)} />
+      </Suspense>
+    )
+  }
+  if (!view) return <SetupScreen scenarios={sim.scenarios} onStart={startWar} onLoad={loadSave} onGallery={() => setGallery(true)} />
 
   const current = view
   /** The chart goes to a message's place, and what it speaks of is selected. */
