@@ -37,7 +37,7 @@ shown beside the class drawn from it, with the row's source as its caption, so a
 | Ise class, with flight deck | `ise-hybrid-oni-222-j.jpg` (plan), `ise-hybrid-oni-222-j-profile.jpg` (side view) | ONI 222-J, "The Japanese Navy" (Office of Naval Intelligence, June 1945), <https://archive.org/details/ONI222JTheJapaneseNavy>: the Ise class as refitted, the upper of its two plans, leaf 29 of the scan. A line plan and a side view with a scale of heights, about 2.5 pixels to a foot. |
 | Kent class | `kent-fm-30-50-1943.jpg` (plan), `kent-fm-30-50-1943-profile.jpg` (side view) | ONI 201, "Warships of the British Commonwealth", as condensed and printed for FM 30-50, "Recognition Pictorial Manual of Naval Vessels" (War Department and Navy Department, 1943), <https://archive.org/details/FM_30_50_R_P_M_N_V_1943>: the "Kent class (5 units)" sheet, leaf 180 of the Internet Archive's scan, under the scanning library's grey watermark, which the tracer's threshold passes over. A line plan about 730 pixels long, enlarged fourfold for tracing, and a solid side view with no scale of heights: heights are scaled by the two the sheet gives (79 feet from the waterline to the top of the funnels, 73½ to the top of the bridge). It draws the ships as reconstructed, with a hangar; Australia and Canberra, which had none, are drawn from it all the same. |
 | King George V class | `king-george-v-fm-30-50-1943.jpg` (plan), `king-george-v-fm-30-50-1943-profile.jpg` (side view) | ONI 201 as condensed and printed for the 1943 FM 30-50, "Recognition Pictorial Manual of Naval Vessels" (War Department and Navy Department, 1943), <https://archive.org/details/FM_30_50_R_P_M_N_V_1943>: the "King George V class (4 units)" sheet, leaf 156 of the Internet Archive's scan, under the scanning library's grey watermark, which the tracer's threshold passes over. A small line plan, enlarged fourfold for tracing. About 710 pixels long before enlarging. |
-| Kongo class | `kongo-oni-41-42.jpg` (plan), `kongo-oni-41-42-profile.jpg` (side view) | ONI 41-42, "Japanese Naval Vessels", November 1942: the Kongo class sheet, page 35 of the same 600 dpi scans as Nagato's. Cut from the page, bow already to the right; the page's text beside the plan painted out. |
+| Kongo class | `kongo-oni-41-42.jpg` (plan), `kongo-oni-41-42-profile.jpg` (side view) | ONI 41-42, "Japanese Naval Vessels", November 1942: the Kongo class sheet, page 35 of the same 600 dpi scans as Nagato's. Cut from the page, bow already to the right; the page's text beside the plan painted out. The side view rules a line at 30 feet as well as those from 45 up, and the plan draws her casemate guns trained abeam out over the side, which the tracer takes off her hull (`booms`). |
 | Leander class | `leander-fm-30-50-1943.jpg` (plan), `leander-fm-30-50-1943-profile.jpg` (side view) | ONI 201 as condensed and printed for the 1943 FM 30-50, "Recognition Pictorial Manual of Naval Vessels" (War Department and Navy Department, 1943), <https://archive.org/details/FM_30_50_R_P_M_N_V_1943>: the "Leander class (4 units)" sheet, leaf 190 of the Internet Archive's scan, under the scanning library's grey watermark, which the tracer's threshold passes over. A small line plan, enlarged fourfold for tracing. About 700 pixels long before enlarging. |
 | Lexington | `lexington-fm-30-50.jpg` (plan), `lexington-fm-30-50-profile.jpg` (side view) | FM 30-50, "Identification of United States Naval Vessels" (War Department, 11 October 1941): the Lexington-Saratoga class, page 52, from the Internet Archive's scan (`https://archive.org/details/Fm30-50-nsia`, leaf 55, Public Domain Mark). A black and white scan, about 3.7 pixels to a foot. Cut from the page and turned bow to the right; the side view is also mirrored, the page printing it the other way up. |
 | Mahan class | `mahan-fm-30-50.jpg` (plan), `mahan-fm-30-50-profile.jpg` (side view) | FM 30-50, "Identification of United States Naval Vessels" (War Department, 11 October 1941): the Mahan class, page 130 (leaf 133), from the same scan as Lexington's. A line diagram with a side silhouette that has no scale. Cut from the page and flipped bow to the right, which swaps her sides. |
@@ -81,15 +81,16 @@ record's own header (`src/ui/chart/ships/records/`) says which. Classes drawn fr
 brackets after it. Within a tier, classes are listed in name order, not ranked.
 
 1. **Full tracing.** Every outline the plan shows, the decks, each tier of the bridge, turrets, funnels and the
-   smaller fittings, is the tracer's own patch, named in the record by a point inside it, with its height from
-   the sheet's side view. This is the standard the other tiers are to be brought up to.
-   Lexington (Saratoga), Nagato, Shokaku (Zuikaku), Warspite.
+   smaller fittings, is taken from the plan at its full size, from the tracer's own patches where they are whole
+   and edge by edge off the plan where they are not, and checked against it, with its height from the sheet's
+   side view. This is the standard the other tiers are to be brought up to; "Writing a full tracing" below says
+   how. Kongo (Haruna, Hiei, Kirishima), Lexington (Saratoga), Nagato, Shokaku (Zuikaku), Warspite.
 2. **First tracing.** The hull is the tracer's outline of the plan. Turrets, funnels, deckhouses and the bridge
    are read off the plan over a grid of hundredths of her length, as simple shapes, with heights from the side
    view. Light guns, boats and booms are mostly left out. Akatsuki, Akizuki, Aoba, Asashio (Kagero, Yugumo),
    Atlanta, Benson (Gleaves), Chitose, Cleveland, Colorado, Farragut, Fubuki, Furutaka, Fuso, Gridley (Bagley,
    Benham, Sims), Hatsuharu, Hiyo, Hosho, Independence, Iowa, Ise, Ise as a hybrid carrier, Kent (Canberra), King
-   George V, Kongo, Leander, Mahan, Mizuho (Nisshin), Mogami, Mutsuki, Myoko, Nagara (Abukuma), Nevada, New
+   George V, Leander, Mahan, Mizuho (Nisshin), Mogami, Mutsuki, Myoko, Nagara (Abukuma), Nevada, New
    Mexico, New Orleans (Tuscaloosa), North Carolina, Northampton, Pennsylvania, Pensacola, Porter, Renown
    (Repulse), Ryuho, Ryujo, Sendai (Jintsu), Shiratsuyu, South Dakota, Takao (Maya), Tennessee, Tenryu, Tone,
    Unryu, Wasp, Yubari, Zuiho.
@@ -105,6 +106,48 @@ brackets after it. Within a tier, classes are listed in name order, not ranked.
 
 A class moves up a tier when her record is redone, not when her plan is replaced. A better plan (a larger scan,
 or the builder's general plans) is what lets a tier 2 or 3 record be redone as a full tracing.
+
+## Writing a full tracing
+
+How Kongo's record was redone from a first tracing (11 December 2026), to be followed for the next. Two scripts
+show and measure what `scripts/tracePlan.ts` traced; their pictures go to `patches/`, which is not committed.
+
+- `node scripts/planPatches.ts <name> [from] [to] [--levels a,b] [--scale n] [--beam n] [--record] [--profile]`
+  draws the plan between two stations, enlarged and ruled every 1 per cent of her length and every unit across,
+  with each patch outlined in its tone's colour and labelled with its id. `--levels none` draws the plan bare,
+  which is often the clearer for seeing what a shape is. `--record` draws the record's outlines over it in black.
+  `--profile` draws the side view instead, ruled at the same stations and every 5 feet above the waterline.
+- `node scripts/planOutline.ts <name> <id,id...> [--half | --edge starboard|port] [--from x] [--to x] [--step n]`
+  prints patches as outlines in ship units to paste into a record: a patch's own outline, simplified; or a shape
+  astride the centre line as its starboard `half`, the mean of its two sides; or how far patches reach to one
+  side over a stretch (`--edge`). `hull` stands for the hull.
+
+The steps:
+
+1. **Check the side view's fit first.** Draw it with `--profile` and see that the sheet's waterline rule reads 0
+   and its ruled lines read their heights. A sheet may rule more lines than its `heights` list says (Kongo's
+   rules one at 30 feet below the 45), and the tracer then takes the wrong run of lines and puts every height
+   15 feet out: list every ruled line. Fix `SOURCES` and retrace (`npm run build:plans`; only the traced files
+   of the plans changed should differ).
+2. **Check the hull.** Print it with `planOutline.ts <name> hull --half` and look for jumps. Anything drawn out
+   over the side (Kongo's casemate guns, drawn trained abeam) is taken into the hull, and the rows between two
+   of them filled out to a box; `booms` in the plan's `SOURCES` entry takes them off.
+3. **Read the plan stretch by stretch,** 10 to 15 per cent of her length at a time, with patches and bare, and
+   the side view over the same stretch. Name each shape: which deck each tone is (the side view says which
+   levels there are), what stands on them, and which dark patches are the sheet's printed shadows rather than
+   anything on the ship. ONI's shaded plans are lit from one side, so a shadow falls the same way off
+   everything tall; on Kongo's the port side is crossed by them and the starboard side is clean.
+4. **Take outlines from the patches where they are whole:** the hull, gun houses, funnel tops, round platforms
+   and casemate shields usually are. Where a patch is broken by shadows or joined to its neighbours, read the
+   edge off the ruled picture at full size instead, from the clean side and mirrored. Where one of several like
+   parts is whole (one gun house of four), use its outline for the others, set by a mark each shows clearly,
+   such as where its barrels leave it.
+5. **Take heights from the side view,** each part's top and foot against the 5-foot rules.
+6. **Write the record,** each group of parts under a comment saying what it is and where on the plan it came
+   from, and its header saying how the record was made.
+7. **Check it against the plan:** draw it with `--record`, stretch by stretch, and correct what doesn't sit on
+   the plan's own lines; then see it drawn in the gallery, whose Wipe lays it on the plan. Move the class up in
+   "Tracing tiers" above.
 
 ## No plan
 

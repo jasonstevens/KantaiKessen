@@ -52,6 +52,11 @@ interface Source {
    * than twice this many pixels.
    */
   spars?: number
+  /**
+   * For a shaded plan: booms drawn out over the ship's side are taken off the hull in the same way as a line
+   * drawing's spars, keeping nothing narrower than twice this many pixels.
+   */
+  booms?: number
 }
 
 /** One per line, in name order. */
@@ -363,8 +368,9 @@ const SOURCES: Record<string, Source> = {
   },
   kongo: {
     file: 'kongo-oni-41-42.jpg',
-    profile: { file: 'kongo-oni-41-42-profile.jpg', heights: [135, 120, 105, 90, 75, 60, 45], clear: [150, 900], deck: 26 },
+    profile: { file: 'kongo-oni-41-42-profile.jpg', heights: [135, 120, 105, 90, 75, 60, 45, 30], clear: [150, 900], deck: 26 },
     blur: 2,
+    booms: 9,
     paper: 196,
     tolerance: 0.8,
     levels: [
@@ -971,8 +977,11 @@ async function trace(dataUrl: string, profileUrl: string | undefined, source: So
         const gap = lines[j]! - lines[i]!
         if (gap < 40) continue
         const run = [lines[i]!, lines[j]!]
+        // Each next line is looked for a mean spacing on from the last, so a print's slightly uneven lines don't
+        // drift out of reach.
         while (run.length < wanted.length) {
-          const next = lines.find(row => Math.abs(row - (run[run.length - 1]! + gap)) <= 6)
+          const spacing = (run[run.length - 1]! - run[0]!) / (run.length - 1)
+          const next = lines.find(row => Math.abs(row - (run[run.length - 1]! + spacing)) <= 6)
           if (next === undefined) break
           run.push(next)
         }
@@ -1026,7 +1035,7 @@ async function trace(dataUrl: string, profileUrl: string | undefined, source: So
     }
     for (let x = first; first >= 0 && x <= last; x++) hull[y * width + x] = 1
   }
-  if (source.spars) {
+  if (source.spars || source.booms) {
     // Between two spars the rows are filled out to their ends: only what a column's strokes span as well is hull.
     for (let x = 0; x < width; x++) {
       let first = -1
@@ -1039,7 +1048,7 @@ async function trace(dataUrl: string, profileUrl: string | undefined, source: So
       for (let y = 0; y < height; y++) if (first < 0 || y < first || y > last) hull[y * width + x] = 0
     }
     // Worn back by so many pixels and grown again by as many: what is narrower than that is gone.
-    const reach = source.spars
+    const reach = (source.spars ?? source.booms)!
     const pass = (from: Uint8Array, keep: 0 | 1): Uint8Array => {
       const to = new Uint8Array(from.length)
       for (let y = 0; y < height; y++) {
