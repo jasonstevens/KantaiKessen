@@ -822,11 +822,15 @@ const SOURCES: Record<string, Source> = {
     ],
   },
   'new-orleans': {
-    file: 'new-orleans-fm-30-50.jpg',
+    // Vincennes's upper deck plan of her booklet of general plans (1942), with Tuscaloosa's main deck aft of the
+    // hangar set in register by frame numbers (`art/plans/README.md`); the centre line the plans print.
+    file: 'new-orleans-archive-1942.png',
+    centre: 380,
     blur: 1,
-    paper: 120,
+    paper: 180,
     tolerance: 0.6,
     spars: 6,
+    faces: { blur: 1, tolerance: 8, merge: 4, sharp: 10, minArea: 60 },
     levels: [
       { name: 'paper', tone: 120, side: 'above', minArea: 30 },
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
