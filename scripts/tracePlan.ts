@@ -732,8 +732,13 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  // Arizona's booklet of general plans, after her 1929-31 modernisation (NARA, public domain): the main, upper and
+  // superstructure deck plans laid over one another in register, a line drawing at about 7.3 pixels to a foot. Its
+  // side view draws her below the waterline too, with no rule under her, so heights are read from it by hand.
   pennsylvania: {
-    file: 'pennsylvania-fm-30-50.jpg',
+    file: 'pennsylvania-commons-1941.png',
+    // The centre line the plans print, level across the sheet.
+    centre: 503,
     blur: 1,
     paper: 120,
     tolerance: 0.6,
