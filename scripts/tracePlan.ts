@@ -474,6 +474,20 @@ const SOURCES: Record<string, Source> = {
     ],
   },
   // A small line drawing, enlarged fourfold so its lines are wide enough to follow.
+  kaga: {
+    // A photograph, not a drawing: Commons "Kaga Reconstruction overhead.jpg" (public domain), corrected to a true
+    // overhead and scaled to her flight deck's recorded 248.55 by 30.48 metres, the sea painted out to paper
+    // (art/plans/README.md, her row). The flight deck's middle dashed line is row 360.
+    file: 'kaga-photo-1936.png',
+    centre: 360,
+    blur: 1,
+    paper: 240,
+    tolerance: 0.8,
+    levels: [
+      { name: 'deck', tone: 170, side: 'above', minArea: 400 },
+      { name: 'dark', tone: 130, side: 'below', minArea: 200 },
+    ],
+  },
   kent: {
     file: 'kent-fm-30-50-1943.jpg',
     blur: 1,
