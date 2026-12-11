@@ -1,0 +1,153 @@
+{
+  "name": "Modified Leander (Hobart, 1945) class",
+  "navy": "australia",
+  "type": "lightCruiser",
+  "asOf": "1944-12-15",
+  "displacement": {
+    "standardTons": 6980,
+    "fullLoadTons": 9150
+  },
+  "dimensions": {
+    "lengthM": 171.4,
+    "beamM": 17.3,
+    "draughtM": 5.8
+  },
+  "machinery": {
+    "shaftHorsepower": 72000,
+    "shafts": 4,
+    "boilers": 4,
+    "maxSpeedKnots": 32.5
+  },
+  "fuel": {
+    "tons": 1800,
+    "enduranceNmi": 6060,
+    "atKnots": 22
+  },
+  "armour": {
+    "belt": 76,
+    "deck": 51,
+    "turretFace": 25,
+    "barbette": 25,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 2,
+    "engineRooms": 2,
+    "unitMachinery": true,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "A",
+      "gun": "rn-6in-50-mark-xxiii",
+      "barrels": 2,
+      "station": 0.2,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 60,
+      "roundsPerGun": 200
+    },
+    {
+      "name": "B",
+      "gun": "rn-6in-50-mark-xxiii",
+      "barrels": 2,
+      "station": 0.27,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 60,
+      "roundsPerGun": 200
+    },
+    {
+      "name": "X",
+      "gun": "rn-6in-50-mark-xxiii",
+      "barrels": 2,
+      "station": 0.71,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 60,
+      "roundsPerGun": 200
+    },
+    {
+      "name": "Y",
+      "gun": "rn-6in-50-mark-xxiii",
+      "barrels": 2,
+      "station": 0.78,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 60,
+      "roundsPerGun": 200
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "rn-4in-45-mark-xvi",
+      "mounts": 4,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-2pdr-39-mark-viii",
+      "mounts": 1,
+      "barrels": 4,
+      "placing": "centreline",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-40mm-56-bofors",
+      "mounts": 3,
+      "barrels": 2,
+      "placing": "centreline",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-40mm-56-bofors",
+      "mounts": 5,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-20mm-70-oerlikon",
+      "mounts": 1,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-20mm-70-oerlikon",
+      "mounts": 2,
+      "barrels": 1,
+      "placing": "centreline",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "rn-21in-mark-ix",
+      "mounts": 2,
+      "tubes": 4,
+      "placing": "sides",
+      "reloads": 0
+    }
+  ],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 646,
+  "sources": [
+    "Conway's All the World's Fighting Ships 1922-1946 (1980)",
+    "A. Raven and J. Roberts, British Cruisers of World War Two (1980), Amphion class.",
+    "Wikipedia, \"HMAS Hobart (D63)\", and the works it cites (Bastock, Cassells, Gill).",
+    "Sea Power Centre - Australia, HMAS Hobart (I), seapower.navy.gov.au (read 12 December 2026).",
+    "uboat.net, Allied Warships: HMAS Hobart (D 63), her day-by-day history (read 12 December 2026).",
+    "Navypedia, Sydney class light cruisers (Wayback Machine copy of 19 December 2024): Hobart's modernisations.",
+    "Australian War Memorial, \"Aerial port side view of the cruiser HMAS Hobart (I)\", 8 June 1943 (C227586; Naval Historical Collection): \"a quadruple 2 pounder AA mounting on the quarterdeck\" and Oerlikons on B and X turrets, before the bridge and in the after superstructure.",
+    "Portsmouth Dockyard, \"Amphion\" (HMAS Perth), general arrangement as fitted, June 1939: National Archives of Australia, series MP551/1, items 137/1P to 137/4P (her sister's; none of Hobart's own was found).",
+    "Navypedia, Sydney class light cruisers (Wayback Machine copy of 19 December 2024), Modernizations: \"1/1945, Hobart: - 4 x 2 - 20/70, type 272, type 279, type 284 radars; + 3 x 2 - 40/56 Bofors Mk 1.2, 5 x 1 - 40/56 Bofors Mk 1.2, 1 x 1 - 20/70 Oerlikon Mk II/IV, type 276, type 277, type 281B, SG-1, Mk 3 Mod 1 radars\".",
+    "Sea Power Centre - Australia, HMAS Hobart (I) (navy.gov.au's copy, Wayback Machine, 2023): she \"arrived on 26 August [1943] for extensive repairs which kept her out of service until December 1944\"; \"She was back at sea on 15 December 1944 for sea trials and work up\"."
+  ],
+  "notes": "Hobart as she came back from her repairs after her torpedoing of 20 July 1943: in hand at Cockatoo Island, Sydney, from 26 August 1943, back at sea for trials on 15 December 1944 (the Sea Power Centre; Cassells, pp. 73-5, via Wikipedia, \"HMAS Hobart (D63)\"), the day taken as her asOf. Her light guns by Navypedia's line for her of 1/1945, the only source found giving them: four of her five twin Oerlikons off; three twin and five single 40 mm Bofors and a single Oerlikon on, so one twin and two single Oerlikons. Navypedia's \"Bofors Mk 1.2\" is taken as the British Bofors in the data, the twins given on the centre line and the singles at her sides (their places UNSURE). The count of each is Navypedia's alone (UNSURE). Her quadruple pom-pom is kept: Navypedia takes none off (it gives her two from 1942, the hobart class one, after the photograph of June 1943). Her torpedo tubes are kept: no source found has them off. Her crew is the hobart class's (UNSURE). Her hull, machinery, main battery, twin 4-inch mounts and torpedo tubes as the perth class's, and its caveats. Her radar is her ship record's."
+}

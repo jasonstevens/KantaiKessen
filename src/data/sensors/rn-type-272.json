@@ -1,0 +1,12 @@
+{
+  "name": "Type 272",
+  "navy": "britain",
+  "kind": "radar",
+  "role": "surfaceSearch",
+  "from": "1941-12-31",
+  "surfaceRangeNmi": 25,
+  "sources": [
+    "NavWeaps, \"British Radar Equipment of World War II\" (navweaps.com/Weapons/WNBR_Radar.php, read 12 December 2026): Type 272, surface warning, 10 cm, range 10 to 25 nm, operational 1941, \"Used operationally in war on destroyers and cruisers\"."
+  ],
+  "notes": "The upper figure of the range is taken as a large ship's, as for Type 273, whose range NavWeaps gives as the same. NavWeaps gives only the year; its last day stands for it (UNSURE)."
+}
