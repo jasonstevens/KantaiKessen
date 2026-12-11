@@ -2,6 +2,7 @@ import { formatTime } from '../../sim/core/clock.ts'
 import type { Side } from '../../sim/unit/taskForce.ts'
 import type { ScenarioChoice } from '../../worker/protocol.ts'
 import { SIDE_LABELS } from '../labels.ts'
+import { Flag, SIDE_FLAGS } from '../symbols/Flag.tsx'
 
 export interface WarChosen {
   scenario: string
@@ -33,6 +34,7 @@ export function WarChoice({ scenarios, value, onChange }: WarChoiceProps) {
       </label>
       <label className="field">
         <span>Side</span>
+        <Flag name={SIDE_FLAGS[value.side]} height={20} decorative />
         <select value={value.side} onChange={event => onChange({ ...value, side: event.target.value as Side })}>
           <option value="allies">{SIDE_LABELS.allies}</option>
           <option value="japan">{SIDE_LABELS.japan}</option>

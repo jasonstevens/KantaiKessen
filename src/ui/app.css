@@ -3163,3 +3163,34 @@ button.setup-gallery:hover .setup-gallery-line {
 button.setup-gallery:hover {
   border-color: var(--accent);
 }
+
+/* Flags, and where they fly. */
+.flag {
+  flex: none;
+  display: block;
+  border-radius: 1px;
+}
+.field > .flag {
+  margin-left: auto;
+}
+.gallery-row {
+  grid-template-columns: 96px minmax(0, 1fr) auto;
+}
+.gallery-row small {
+  grid-column: 2 / -1;
+}
+.gallery-navy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+/* How many ships a class has, where it has more than one. */
+.gallery-ships {
+  padding: 0 6px;
+  color: var(--ink);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  background: var(--well);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}

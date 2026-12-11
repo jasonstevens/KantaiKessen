@@ -575,3 +575,21 @@ ideas there." How it folds is my call, offered as the recommendation and built o
 - "Keep the list open" (a pin beside the search) keeps it open whatever is selected; the browser remembers it
   (`kantai-kessen.forces`). "Hide forces" beside it folds the list by hand while something is selected.
 - The browser tests run with it kept open (`playwright.config.ts`), and one test unpins it.
+
+## Flags (11 December 2026)
+
+The user's call, 11 December 2026: "Something I want to introduce in general is to have an Allies versus Japanese
+flag. For Japan it should be the Rising Sun flag, like the naval ensign of World War II, with all the rays and
+everything. For the Allies, to be fair, it probably should be a US flag but I'm open to other options".
+
+- `src/ui/symbols/Flag.tsx` draws them, every one 60 by 40 so they line up in a list: the Rising Sun ensign (the sun
+  set towards the hoist, sixteen rays), the United States' flag of the war (48 stars, six rows of eight), the White
+  Ensign and the Netherlands' flag.
+- A side's flag (`SIDE_FLAGS`): Japan the ensign, the Allies the United States' flag. It flies beside "Side" on the
+  new war form, changing with the choice.
+- A navy's flag (`NAVY_FLAGS`) is the ensign its ships flew: Australia's and New Zealand's ships flew the White
+  Ensign through the war (my call, from the record).
+- **The gallery's list:** each row has its navy's flag before the navy's name, and a class of more than one ship
+  has its count at the right ("×11"). Where its picture came from is no longer said in the list (the user's call:
+  "I don't need to care ... in the list at least, where the images come from"); the class's own page still says.
+
