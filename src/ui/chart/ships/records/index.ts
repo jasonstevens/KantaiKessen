@@ -48,6 +48,7 @@ import { kagero } from './kagero.ts'
 import { kent } from './kent.ts'
 import { kingGeorgeV } from './king-george-v.ts'
 import { kingGeorgeV1944 } from './king-george-v-1944.ts'
+import { kitakami, kitakamiKaiten, kitakamiTransport } from './kitakami.ts'
 import { kongo } from './kongo.ts'
 import { kongo1942 } from './kongo-1942.ts'
 import { kuma } from './kuma.ts'
@@ -172,6 +173,9 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   kent,
   'king-george-v': kingGeorgeV,
   'king-george-v-1944': kingGeorgeV1944,
+  kitakami,
+  'kitakami-kaiten': kitakamiKaiten,
+  'kitakami-transport': kitakamiTransport,
   kongo,
   kuma,
   leander,
