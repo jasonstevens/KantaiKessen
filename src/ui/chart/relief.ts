@@ -1,5 +1,6 @@
 import { CHART_EAST, CHART_NORTH, CHART_SOUTH, CHART_WEST, chartLon } from '../../sim/world/extent.ts'
-import { type ChartView, MERCATOR_MERIDIAN, chartY, placement, visibleArc } from './projection.ts'
+import { type SpherePicture, layOnSphere } from './globeGl.ts'
+import { type ChartView, MERCATOR_MERIDIAN, chartY, latFromChartY, placement, projector, unproject, visibleArc } from './projection.ts'
 
 /**
  * The chart's relief: pictures of the sea floor and of the land, made by `scripts/buildRelief.ts` in the chart's own
@@ -31,9 +32,8 @@ export interface Relief {
   tiles: Map<string, HTMLImageElement | undefined>
   /** Each level's tiles of each layer; undefined where a level has them all. */
   held: Record<ReliefLayer, Set<string> | undefined>[]
-  /** Called when a picture has arrived or been made, for the chart to draw again. */
+  /** Called when a picture has arrived, for the chart to draw again. */
   changed: () => void
-  globe: Globe | undefined
   /** A canvas the size of the chart's, for laying the land picture through the shape of the land. */
   scratch: HTMLCanvasElement
 }
@@ -43,9 +43,6 @@ const RADIANS = Math.PI / 180
 const STRETCH = 1.3
 /** Tiles kept; the least lately asked for go first. */
 const TILES_KEPT = 480
-/** On the globe the pictures are worked out a block of this many pixels at a time while it turns, then every pixel. */
-const GLOBE_MOVING = 4
-const GLOBE_SETTLED_MS = 350
 
 const url = (path: string): string => `${import.meta.env.BASE_URL}world/relief/${path}`
 
@@ -61,7 +58,7 @@ function picture(path: string): Promise<HTMLImageElement> {
 export async function loadRelief(changed: () => void): Promise<Relief> {
   const index = await (await fetch(url('index.json'))).json() as Index
   const [sea, land] = await Promise.all([picture('sea.webp'), picture('land.webp')])
-  return { index, base: { land, sea }, tiles: new Map(), held: index.levels.map(level => ({ land: new Set(level.land), sea: level.sea && new Set(level.sea) })), changed, globe: undefined, scratch: document.createElement('canvas') }
+  return { index, base: { land, sea }, tiles: new Map(), held: index.levels.map(level => ({ land: new Set(level.land), sea: level.sea && new Set(level.sea) })), changed, scratch: document.createElement('canvas') }
 }
 
 /** A tile's picture if it has come, asking for it if `fetch` and it has not been asked for. */
@@ -140,182 +137,135 @@ function drawMercator(context: CanvasRenderingContext2D, relief: Relief, layer: 
   }
 }
 
-interface Globe {
-  key: string
-  block: number
-  pictures: Record<ReliefLayer, HTMLCanvasElement>
-  texture: Record<ReliefLayer, Uint32Array> | undefined
-  timer: ReturnType<typeof setTimeout> | undefined
-}
-
-function textureOf(image: HTMLImageElement): Uint32Array {
-  const canvas = document.createElement('canvas')
-  canvas.width = image.naturalWidth
-  canvas.height = image.naturalHeight
-  const context = canvas.getContext('2d', { willReadFrequently: true }) as CanvasRenderingContext2D
-  context.drawImage(image, 0, 0)
-  return new Uint32Array(context.getImageData(0, 0, canvas.width, canvas.height).data.buffer)
-}
-
-/**
- * Both whole-chart pictures as the globe shows them: for each block of pixels on the globe's face, the place it
- * looks at and that place's pixel in each picture. Outside the chart it is left clear.
- */
-function wrap(relief: Relief, globe: Globe, view: ChartView, block: number): void {
-  const texture = globe.texture ??= { land: textureOf(relief.base.land), sea: textureOf(relief.base.sea) }
-  const { base } = relief.index
-  const width = Math.ceil(view.size.width / block)
-  const height = Math.ceil(view.size.height / block)
-  const radius = placement(view).k
-  const lat0 = view.camera.lat * RADIANS
-  const lon0 = chartLon(view.camera.lon)
-  const sin0 = Math.sin(lat0)
-  const cos0 = Math.cos(lat0)
-  const top = -chartY(CHART_NORTH)
-  const sinSouth = Math.sin(CHART_SOUTH * RADIANS)
-  const sinNorth = Math.sin(CHART_NORTH * RADIANS)
-  const pixels: Record<ReliefLayer, ImageData> = { land: new ImageData(width, height), sea: new ImageData(width, height) }
-  const out: Record<ReliefLayer, Uint32Array> = { land: new Uint32Array(pixels.land.data.buffer), sea: new Uint32Array(pixels.sea.data.buffer) }
-  for (let row = 0; row < height; row++) {
-    const v = -((row + 0.5) * block - view.size.height / 2) / radius
-    for (let col = 0; col < width; col++) {
-      const u = ((col + 0.5) * block - view.size.width / 2) / radius
-      const flat = u * u + v * v
-      if (flat >= 1) continue
-      const w = Math.sqrt(1 - flat)
-      const sinLat = v * cos0 + w * sin0
-      if (sinLat <= sinSouth || sinLat >= sinNorth) continue
-      let lon = lon0 + Math.atan2(u, w * cos0 - v * sin0) / RADIANS
-      if (lon < CHART_WEST) lon += 360
-      else if (lon >= CHART_WEST + 360) lon -= 360
-      if (lon >= CHART_EAST) continue
-      const x = Math.min(base.width - 1, Math.floor((lon - CHART_WEST) * base.pixelsPerDegree))
-      // Mercator's ordinate from the sine of the latitude, in degrees.
-      const y = Math.min(base.height - 1, Math.max(0, Math.floor((top - (0.5 * Math.log((1 + sinLat) / (1 - sinLat))) / RADIANS) * base.pixelsPerDegree)))
-      const from = y * base.width + x
-      const to = row * width + col
-      out.land[to] = texture.land[from] as number
-      out.sea[to] = texture.sea[from] as number
-    }
-  }
-  for (const layer of ['land', 'sea'] as const) {
-    const canvas = globe.pictures[layer]
-    // Sized only when it changes: setting a canvas's size makes it anew.
-    if (canvas.width !== width || canvas.height !== height) {
-      canvas.width = width
-      canvas.height = height
-    }
-    ;(canvas.getContext('2d', { willReadFrequently: true }) as CanvasRenderingContext2D).putImageData(pixels[layer], 0, 0)
-  }
-  globe.block = block
-}
-
-function drawGlobe(context: CanvasRenderingContext2D, relief: Relief, layer: ReliefLayer, view: ChartView, pixelRatio: number): void {
-  const globe = relief.globe ??= { key: '', block: 0, pictures: { land: document.createElement('canvas'), sea: document.createElement('canvas') }, texture: undefined, timer: undefined }
-  const key = `${view.camera.lon}|${view.camera.lat}|${view.camera.scale}|${view.size.width}|${view.size.height}`
-  if (globe.key !== key) {
-    // Roughly while the globe turns, and every pixel once it has been still a moment.
-    globe.key = key
-    wrap(relief, globe, view, GLOBE_MOVING)
-    clearTimeout(globe.timer)
-    globe.timer = setTimeout(() => {
-      if (globe.key !== key) return
-      wrap(relief, globe, view, 1)
-      relief.changed()
-    }, GLOBE_SETTLED_MS)
-  }
-  context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
-  context.imageSmoothingEnabled = true
-  context.imageSmoothingQuality = 'low'
-  const picture = globe.pictures[layer]
-  context.drawImage(picture, 0, 0, picture.width * globe.block, picture.height * globe.block)
-  drawGlobeTiles(context, relief, layer, view, pixelRatio)
-}
-
-/** Each tile is laid on the globe in this many pieces a side, each piece flat: small enough that the globe's curve within one is under a pixel. */
-const GLOBE_PIECES = 4
 /** Beyond this much of the globe in view, in degrees from its centre, the whole-chart picture is all that is drawn. */
 const GLOBE_TILES_WITHIN = 50
+/** A tile's box on the canvas is found from this many points along each of its edges, and widened by a little more. */
+const EDGE_POINTS = 9
+const BOX_MARGIN = 2
+
+/** The whole-chart picture of a layer, as the sphere's shader reads it. */
+function basePicture(relief: Relief, layer: ReliefLayer, view: ChartView): SpherePicture {
+  const { base } = relief.index
+  return {
+    source: relief.base[layer],
+    version: 'base',
+    rect: { west: CHART_WEST, top: chartY(CHART_NORTH), width: base.width / base.pixelsPerDegree, height: base.height / base.pixelsPerDegree },
+    chartOnly: true,
+    mipmap: true,
+    ...(view.blend >= 1 && { box: globeBox(view) }),
+  }
+}
+
+/** The square round the globe on the canvas, which nothing on it falls outside. */
+function globeBox(view: ChartView): NonNullable<SpherePicture['box']> {
+  const radius = placement(view).k
+  const x = view.size.width / 2
+  const y = view.size.height / 2
+  return { left: x - radius - BOX_MARGIN, top: y - radius - BOX_MARGIN, right: x + radius + BOX_MARGIN, bottom: y + radius + BOX_MARGIN }
+}
+
+/** The box of chart longitude and latitude the sphere shows: on the globe, and mid-morph also as much as Mercator would. */
+function sphereBounds(view: ChartView): { west: number; east: number; south: number; north: number } {
+  const arc = visibleArc(view)
+  const lon0 = chartLon(view.camera.lon)
+  // Its reach in latitude, and in longitude widened by how far from the equator it gets.
+  const lonReach = arc / Math.max(0.1, Math.cos(Math.min(85, Math.abs(view.camera.lat) + arc) * RADIANS))
+  const bounds = { west: lon0 - lonReach, east: lon0 + lonReach, south: view.camera.lat - arc, north: view.camera.lat + arc }
+  if (view.blend < 1) {
+    const flat = { ...view, blend: 0 }
+    for (const [x, y] of [[0, 0], [view.size.width, view.size.height]] as const) {
+      const corner = unproject(flat, x, y)
+      if (!corner) continue
+      bounds.west = Math.min(bounds.west, chartLon(corner.lon))
+      bounds.east = Math.max(bounds.east, chartLon(corner.lon))
+      bounds.south = Math.min(bounds.south, corner.lat)
+      bounds.north = Math.max(bounds.north, corner.lat)
+    }
+  }
+  return { west: Math.max(CHART_WEST, bounds.west), east: Math.min(CHART_EAST, bounds.east), south: Math.max(CHART_SOUTH, bounds.south), north: Math.min(CHART_NORTH, bounds.north) }
+}
 
 /**
- * The finer tiles over a globe zoomed in, where the whole-chart picture is too coarse. A tile is in Mercator and the
- * globe is not, so each is cut into pieces and every piece laid where its corners fall.
+ * Where a box of chart longitude and Mercator degrees falls on the canvas, from points along its edges: undefined if
+ * none of it is in front, the whole canvas if it reaches over the horizon.
  */
-function drawGlobeTiles(context: CanvasRenderingContext2D, relief: Relief, layer: ReliefLayer, view: ChartView, pixelRatio: number): void {
-  const { index } = relief
-  const radius = placement(view).k
-  const levels = levelsFor(index, radius * RADIANS * pixelRatio)
-  const arc = visibleArc(view)
-  if (!levels || arc > GLOBE_TILES_WITHIN) return
-  const lat0 = view.camera.lat * RADIANS
-  const lon0 = chartLon(view.camera.lon)
-  const sin0 = Math.sin(lat0)
-  const cos0 = Math.cos(lat0)
-  const top = -chartY(CHART_NORTH)
-  /** Where a place in a level's own pixels falls on the canvas, or undefined over the horizon. */
-  const place = (pixelsPerDegree: number, px: number, py: number): [number, number] | undefined => {
-    const lat = 2 * Math.atan(Math.exp((top - py / pixelsPerDegree) * RADIANS)) - Math.PI / 2
-    const along = (CHART_WEST + px / pixelsPerDegree - lon0) * RADIANS
-    const cosLat = Math.cos(lat)
-    const sinLat = Math.sin(lat)
-    if (sin0 * sinLat + cos0 * cosLat * Math.cos(along) <= 0) return undefined
-    return [view.size.width / 2 + radius * cosLat * Math.sin(along), view.size.height / 2 - radius * (cos0 * sinLat - sin0 * cosLat * Math.cos(along))]
+function boxOnCanvas(view: ChartView, project: ReturnType<typeof projector>, west: number, top: number, side: number): SpherePicture['box'] | 'none' {
+  let left = Infinity
+  let right = -Infinity
+  let up = Infinity
+  let down = -Infinity
+  let seen = 0
+  let hidden = 0
+  for (let at = 0; at < EDGE_POINTS; at++) {
+    const along = (at / (EDGE_POINTS - 1)) * side
+    for (const [lon, y] of [[west + along, top], [west + along, top + side], [west, top + along], [west + side, top + along]] as const) {
+      const point = project(lon, latFromChartY(y))
+      if (!point) {
+        hidden++
+        continue
+      }
+      seen++
+      left = Math.min(left, point.x)
+      right = Math.max(right, point.x)
+      up = Math.min(up, point.y)
+      down = Math.max(down, point.y)
+    }
   }
-  // The view's bounds: its reach in latitude, and in longitude widened by how far from the equator it gets.
-  const lonReach = arc / Math.max(0.1, Math.cos(Math.min(85, Math.abs(view.camera.lat) + arc) * RADIANS))
-  const north = Math.min(CHART_NORTH, view.camera.lat + arc)
-  const south = Math.max(CHART_SOUTH, view.camera.lat - arc)
-  const west = Math.max(CHART_WEST, lon0 - lonReach)
-  const east = Math.min(CHART_EAST, lon0 + lonReach)
-  context.imageSmoothingEnabled = true
-  context.imageSmoothingQuality = 'low'
+  if (seen === 0) return 'none'
+  if (hidden > 0) return undefined
+  // Widened for the curve of its edges between the points.
+  const margin = BOX_MARGIN + 0.02 * Math.max(right - left, down - up)
+  if (right + margin < 0 || down + margin < 0 || left - margin > view.size.width || up - margin > view.size.height) return 'none'
+  return { left: left - margin, top: up - margin, right: right + margin, bottom: down + margin }
+}
+
+/**
+ * A layer of the relief as the sphere shows it: the whole-chart picture, and closer in each level's tiles up to the
+ * level the zoom wants, as they come, the finer over the coarser.
+ */
+function spherePictures(relief: Relief, layer: ReliefLayer, view: ChartView, pixelRatio: number): SpherePicture[] {
+  const pictures = [basePicture(relief, layer, view)]
+  const { index } = relief
+  const levels = levelsFor(index, placement(view).k * RADIANS * pixelRatio)
+  if (!levels || visibleArc(view) > GLOBE_TILES_WITHIN) return pictures
+  const { west, east, south, north } = sphereBounds(view)
+  const top = chartY(CHART_NORTH)
+  const project = projector(view)
   for (let at = 0; at <= levels.wanted; at++) {
     const level = index.levels[at] as Level
     const { pixelsPerDegree } = level
-    const firstCol = Math.max(0, Math.floor(((west - CHART_WEST) * pixelsPerDegree) / index.tile))
-    const lastCol = Math.min(level.cols - 1, Math.floor(((east - CHART_WEST) * pixelsPerDegree) / index.tile))
-    const firstRow = Math.max(0, Math.floor(((top + chartY(north)) * pixelsPerDegree) / index.tile))
-    const lastRow = Math.min(level.rows - 1, Math.floor(((top + chartY(south)) * pixelsPerDegree) / index.tile))
-    const piece = index.tile / GLOBE_PIECES
+    const side = index.tile / pixelsPerDegree
+    const firstCol = Math.max(0, Math.floor((west - CHART_WEST) / side))
+    const lastCol = Math.min(level.cols - 1, Math.floor((east - CHART_WEST) / side))
+    const firstRow = Math.max(0, Math.floor((chartY(north) - top) / side))
+    const lastRow = Math.min(level.rows - 1, Math.floor((chartY(south) - top) / side))
     for (let row = firstRow; row <= lastRow; row++) {
       for (let col = firstCol; col <= lastCol; col++) {
         const key = `${col}-${row}`
         const held = relief.held[at]?.[layer]
         if (held && !held.has(key)) continue
+        const box = boxOnCanvas(view, project, CHART_WEST + col * side, top + row * side, side)
+        if (box === 'none') continue
         const image = tile(relief, layer, at, key, at >= levels.whole)
         if (!image) continue
-        for (let down = 0; down < GLOBE_PIECES; down++) {
-          for (let across = 0; across < GLOBE_PIECES; across++) {
-            const x = col * index.tile + across * piece
-            const y = row * index.tile + down * piece
-            const corner = place(pixelsPerDegree, x, y)
-            const right = place(pixelsPerDegree, x + piece, y)
-            const below = place(pixelsPerDegree, x, y + piece)
-            if (!corner || !right || !below) continue
-            // The piece as a unit square, sheared to its three corners; half a pixel more of the tile all round, so
-            // pieces overlap by a hair and show no seam.
-            context.setTransform(
-              pixelRatio * (right[0] - corner[0]), pixelRatio * (right[1] - corner[1]),
-              pixelRatio * (below[0] - corner[0]), pixelRatio * (below[1] - corner[1]),
-              pixelRatio * corner[0], pixelRatio * corner[1],
-            )
-            const edge = 0.5 / piece
-            context.drawImage(image, index.gutter + across * piece - 0.5, index.gutter + down * piece - 0.5, piece + 1, piece + 1, -edge, -edge, 1 + edge * 2, 1 + edge * 2)
-          }
-        }
+        pictures.push({
+          source: image,
+          version: 'tile',
+          rect: { west: CHART_WEST + col * side, top: top + row * side, width: side, height: side },
+          // Without its edge of neighbours' pixels, which are there only for the smoothing to draw on.
+          inner: { x: index.gutter, y: index.gutter, width: index.tile, height: index.tile },
+          chartOnly: false,
+          mipmap: false,
+          ...(box && { box }),
+        })
       }
     }
   }
-  context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
-}
-
-/** Whether the relief can be drawn over this view: not while it morphs between Mercator and the globe. */
-export function reliefShows(view: ChartView): boolean {
-  return view.blend <= 0 || view.blend >= 1
+  return pictures
 }
 
 /** A layer of the relief over the view; the transform is left for the caller to set again. */
 export function drawRelief(context: CanvasRenderingContext2D, relief: Relief, layer: ReliefLayer, view: ChartView, pixelRatio: number): void {
   if (view.blend <= 0) drawMercator(context, relief, layer, view, pixelRatio)
-  else if (view.blend >= 1) drawGlobe(context, relief, layer, view, pixelRatio)
+  else layOnSphere(context, view, spherePictures(relief, layer, view, pixelRatio))
 }

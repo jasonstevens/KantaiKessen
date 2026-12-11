@@ -341,10 +341,15 @@ tinted by depth and only lightly modelled, so forces and names stay the loudest 
   is as sharp as before at any zoom, and where the two sources disagree about the coast neither shows a gap: sea
   the elevations call land is drawn as the shallowest water, land they call sea as the lowest land.
 - The builder's calls, none of them the user's:
-  - **The globe**, the chart's main view, has the same relief. Far out it is the whole-chart pictures worked out
-    for the globe's face, roughly while it turns and pixel by pixel once it is still. Closer in, the tiles are laid
-    over that as in Mercator, each cut into sixteen flat pieces set where their corners fall on the globe. While
-    the chart morphs between Mercator and the globe (under a second) land and sea are flat colour.
+  - **The globe**, the chart's main view, has the same relief. Since 12 December 2026 it is drawn by WebGL
+    (`src/ui/chart/globeGl.ts`), at the canvas's full resolution on every frame, so it is as sharp while the globe
+    turns as when it is still: a shader works out the place under each pixel (`globeMaths.ts`, checked against
+    `projection.ts`) and reads the whole-chart picture there and, closer in (within 50 degrees of the centre), each
+    level's tiles over it as in Mercator. The result is laid on the chart's 2D canvas where the relief always lay, the
+    land's through the shape of the land. Through the morph between Mercator and the globe (under a second) the same
+    shader draws it, so land and sea keep their relief. The flat chart still lays its pictures down on the 2D canvas.
+    WebGL is required (the user's call, 12 December 2026, in `CLAUDE.md`): without it the chart says so in place of
+    its terrain, and land and sea are flat colour on the globe.
   - **Close in** the finest pictures are four pixels to a nautical mile, by land and in water shallower than 200
     metres (the user asked for finer detail than the first build's one to a mile). In the open sea they stay one
     to a mile. Closer than that the relief is soft, and does not fade out.
@@ -718,8 +723,8 @@ Layers panel). Each is drawn true on the sphere, on the flat chart and the globe
   it with the sea, so cloud still reads at night without glowing; its names and arrows lie over the night, and all of
   it under everything else drawn on the sea. The view carries the weather on a one-degree grid, made once an hour of
   the war. The haze is one picture of the whole chart in its own Mercator, made once an hour: flat, the part in view
-  is laid in one piece; on the globe it is worked out a block of pixels at a time and kept while the globe is still;
-  through the morph it isn't drawn, as the relief isn't.
+  is laid in one piece; on the globe and through the morph WebGL reads it for every pixel, as it does the relief, so
+  it is as soft and as sharp while the globe turns as when it is still.
 - **Ruler:** pressed while on; Escape or the button turns it off. A drag draws a dashed great circle with marks at a
   round distance apart and a box at its middle: "1,992 nmi · 273° · 5 d 13 hr at 15 knots", at the selected task
   force's present speed, or 15 knots with none selected or it stopped. Under a day the time reads "7 hr" or "40 min".

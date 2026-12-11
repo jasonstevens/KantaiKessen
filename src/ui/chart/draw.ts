@@ -15,7 +15,7 @@ import { type BaseMarker, baseMarker, baseNameOffset, markerOutlines, OUTLINE_WI
 import { drawArt } from '../symbols/flagArt.ts'
 import { forceTitle } from '../panels/ShipList.tsx'
 import type { Land, LandPiece } from './land.ts'
-import { type Relief, drawRelief, reliefShows } from './relief.ts'
+import { type Relief, drawRelief } from './relief.ts'
 import { type ChartView, globeRadius, placement, project, screenProjection, unitProjection, unproject, visibleArc } from './projection.ts'
 
 export interface ChartScene {
@@ -56,7 +56,7 @@ export interface ChartScene {
 const COLOURS = {
   beyond: '#0b1118',
   globe: '#1b3a52',
-  // The flat colours, seen until the relief has loaded and while the chart morphs: near the relief's own middle tones.
+  // The flat colours, seen until the relief has loaded: near the relief's own middle tones.
   sea: '#3b688f',
   land: '#a9b47f',
   coast: '#6f6a45',
@@ -165,7 +165,7 @@ function drawLand(context: CanvasRenderingContext2D, scene: ChartScene, pixelRat
   const paths = landInView(scene).map(piece => landPaths(piece, key, projection))
   context.setTransform(pixelRatio * k, 0, 0, pixelRatio * k, pixelRatio * x, pixelRatio * y)
   const { relief } = scene
-  if (relief && reliefShows(scene.view)) {
+  if (relief) {
     // The land's picture through the shape of the land: on a canvas of its own, where it is drawn only onto the
     // land already filled, and then laid on the chart.
     const { scratch } = relief
@@ -700,7 +700,7 @@ export function drawChart(context: CanvasRenderingContext2D, scene: ChartScene, 
   path(CHART_SEA)
   context.fillStyle = COLOURS.sea
   context.fill()
-  if (scene.relief && reliefShows(view)) {
+  if (scene.relief) {
     drawRelief(context, scene.relief, 'sea', view, pixelRatio)
     context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
   }

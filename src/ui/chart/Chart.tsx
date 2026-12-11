@@ -12,6 +12,7 @@ import { formatPosition } from '../format.ts'
 import { drawChart } from './draw.ts'
 import { baseMarker, markerDistance } from './baseMarker.ts'
 import { type LandPiece, type LandTile, loadCoarseLand, loadFineLand } from './land.ts'
+import { onWebglRestored, webglMissing } from './globeGl.ts'
 import { type Relief, loadRelief } from './relief.ts'
 import { formatZoom, scaleBar } from './scaleBar.ts'
 import { type Camera, type ChartView, type Size, clampCamera, initialCamera, panBy, project, unproject, zoomAbout } from './projection.ts'
@@ -99,6 +100,8 @@ export function Chart(props: ChartProps) {
   const [relief, setRelief] = useState<Relief>()
   /** Counts the relief's pictures as they arrive, each a reason to draw again. */
   const [, setReliefArrived] = useState(0)
+  /** WebGL draws the globe's terrain; without it the chart says so in its place. */
+  const [noWebgl] = useState(webglMissing)
   const [pointer, setPointer] = useState<Position>()
   const drag = useRef<{ x: number; y: number; moved: boolean; from?: Position | undefined } | undefined>(undefined)
   /** The line last measured: it stays until another is drawn or the ruler is put away. */
@@ -120,8 +123,11 @@ export function Chart(props: ChartProps) {
     loadRelief(() => setReliefArrived(count => count + 1)).then(loaded => {
       if (!cancelled) setRelief(loaded)
     }, () => undefined)
+    // WebGL lost and given back has lost its pictures too, which are sent again as the chart is drawn.
+    const stop = onWebglRestored(() => setReliefArrived(count => count + 1))
     return () => {
       cancelled = true
+      stop()
     }
   }, [])
 
@@ -352,6 +358,7 @@ export function Chart(props: ChartProps) {
         }}
       />
       {props.children}
+      {noWebgl && <p className="chart-no-webgl" role="alert">The chart's land and sea can't be drawn: this browser has no WebGL 2, which Kantai Kessen needs. Turn on hardware acceleration in its settings, or use another browser.</p>}
       <div className="chart-projection" role="group" aria-label="Projection">
         <button type="button" title="Globe" aria-label="Globe" aria-pressed={globe} onClick={() => choose(true)}><FunctionIcon name="globe" height={20} /></button>
         <button type="button" title="Mercator" aria-label="Mercator" aria-pressed={!globe} onClick={() => choose(false)}><FunctionIcon name="mercator" height={20} /></button>

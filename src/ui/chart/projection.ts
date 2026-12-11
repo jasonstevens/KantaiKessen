@@ -107,13 +107,33 @@ export function unitProjection(view: ChartView): { key: string; projection: GeoP
   return { key: shape.key, projection: build(shape, 0) }
 }
 
-/** How a view's unit projection is sized and placed on the canvas: pixel = unit × k + (x, y). */
-export function placement(view: ChartView): { k: number; x: number; y: number } {
-  const { camera, size, blend } = view
+/**
+ * What is needed to work a view backwards from the canvas to the sphere, point by point, as the terrain's shader does
+ * (`globeMaths.ts`): the unit projection's scale on the canvas, where the centre of the canvas falls in it, the place
+ * it is rotated to face (in chart longitude and latitude, degrees) and its horizon in degrees (undefined in Mercator).
+ */
+export interface ViewFrame {
+  k: number
+  centre: [number, number]
+  rotateLon: number
+  rotateLat: number
+  horizon: number | undefined
+  blend: number
+}
+
+export function viewFrame(view: ChartView): ViewFrame {
+  const { camera, blend } = view
+  const shape = shapeOf(view)
   // Mercator's scale along the equator is the centre's true scale shrunk by the cosine of its latitude.
   const k = (camera.scale / RADIANS) * mix(Math.cos(camera.lat * RADIANS), 1, clamp(blend, 0, 1))
-  const centre = build(shapeOf(view), 0)([chartLon(camera.lon), camera.lat]) ?? [0, 0]
-  return { k, x: size.width / 2 - k * centre[0], y: size.height / 2 - k * centre[1] }
+  const centre = build(shape, 0)([chartLon(camera.lon), camera.lat]) ?? [0, 0]
+  return { k, centre, rotateLon: -shape.rotate[0], rotateLat: -shape.rotate[1], horizon: shape.horizon, blend: clamp(blend, 0, 1) }
+}
+
+/** How a view's unit projection is sized and placed on the canvas: pixel = unit × k + (x, y). */
+export function placement(view: ChartView): { k: number; x: number; y: number } {
+  const { k, centre } = viewFrame(view)
+  return { k, x: view.size.width / 2 - k * centre[0], y: view.size.height / 2 - k * centre[1] }
 }
 
 /** A view's projection onto the canvas, for drawing lines, which it bends along great circles as it goes. */

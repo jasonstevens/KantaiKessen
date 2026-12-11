@@ -272,6 +272,20 @@ input {
   pointer-events: none;
 }
 
+.chart-no-webgl {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  max-width: 420px;
+  margin: 0;
+  padding: 10px 14px;
+  transform: translate(-50%, -50%);
+  background: rgba(45, 50, 54, 0.92);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  pointer-events: none;
+}
+
 .panel {
   position: absolute;
   top: 12px;

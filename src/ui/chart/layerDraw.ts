@@ -5,6 +5,7 @@ import { CHART_EAST, CHART_NORTH, CHART_SOUTH, CHART_WEST, chartLon, fromChartLo
 import { type Position, destination, distanceNmi } from '../../sim/world/geometry.ts'
 import { FAN_DEGREES, type LonLat, type LowVisibility, type Ring, type RulerReading, lostContactReach, lowVisibility, lowVisibilityText, polygon, ringPoints, wedgePoints, windAt } from './layers.ts'
 import type { ContactView } from '../../sim/view.ts'
+import { layOnSphere } from './globeGl.ts'
 import { type ChartView, MERCATOR_MERIDIAN, chartY, latFromChartY, placement, projector } from './projection.ts'
 
 /**
@@ -373,14 +374,12 @@ function warpOf(): NonNullable<typeof warp> {
   return made
 }
 
-/** The weather's picture: kept while the weather is the same. Its pixels are kept too, for laying it on the globe. */
+/** The weather's picture: kept while the weather is the same. */
 interface WeatherPicture {
   key: string
   /** The picture before it is softened. */
   sharp: HTMLCanvasElement
   picture: HTMLCanvasElement
-  /** Each pixel's colour and opacity, not premultiplied. */
-  pixels: Uint8ClampedArray
   areas: ReturnType<typeof lowVisibility>
 }
 
@@ -487,27 +486,24 @@ function pictureOf(weather: WeatherChart): WeatherPicture {
     }
   }
   ;(sharp.getContext('2d') as CanvasRenderingContext2D).putImageData(pixels, 0, 0)
-  const soft = picture.getContext('2d', { willReadFrequently: true }) as CanvasRenderingContext2D
+  const soft = picture.getContext('2d') as CanvasRenderingContext2D
   soft.clearRect(0, 0, PICTURE_WIDTH, PICTURE_HEIGHT)
   soft.filter = `blur(${PICTURE_BLUR}px)`
   soft.drawImage(sharp, 0, 0)
   soft.filter = 'none'
-  const softened = soft.getImageData(0, 0, PICTURE_WIDTH, PICTURE_HEIGHT).data
-  weatherPicture = { key, sharp, picture, pixels: softened, areas: lowVisibility(weather) }
-  globeWeather.key = ''
+  weatherPicture = { key, sharp, picture, areas: lowVisibility(weather) }
   return weatherPicture
 }
 
 /**
  * The weather's haze: cloud pale and see-through, rain darker and fog greyer inside it, with soft, irregular edges;
  * a clear sky leaves the chart untouched. It is drawn before the night, which darkens it with the sea. Flat, it is
- * one picture laid over the view; on the globe it is worked out a block of pixels at a time from the picture's
- * pixels and held while the globe is still. Not drawn through the morph, as the relief isn't.
+ * one picture laid over the view; on the globe and through the morph WebGL lays it on the sphere (`globeGl.ts`).
  */
 export function drawWeatherHaze(context: CanvasRenderingContext2D, view: ChartView, weather: WeatherChart, pixelRatio: number): void {
   const picture = pictureOf(weather)
   if (view.blend <= 0) layFlat(context, view, picture, pixelRatio)
-  else if (view.blend >= 1) layGlobe(context, view, picture, pixelRatio)
+  else laySphere(context, view, picture)
   context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
 }
 
@@ -530,76 +526,15 @@ function layFlat(context: CanvasRenderingContext2D, view: ChartView, { picture }
   context.drawImage(picture, left, top, right - left, bottom - top, west + left * unit, north + top * unit, (right - left) * unit, (bottom - top) * unit)
 }
 
-/** The haze on the globe is worked out for each block of this many of the canvas's points: it is soft, so finer shows nothing more. */
-const GLOBE_BLOCK = 8
-
-/** The haze as last worked out for the globe, kept while neither the globe nor the weather moves. */
-const globeWeather: { key: string; canvas: HTMLCanvasElement | undefined } = { key: '', canvas: undefined }
-
-function layGlobe(context: CanvasRenderingContext2D, view: ChartView, { pixels }: WeatherPicture, pixelRatio: number): void {
-  const key = `${view.camera.lon}|${view.camera.lat}|${view.camera.scale}|${view.size.width}|${view.size.height}`
-  const canvas = globeWeather.canvas ??= document.createElement('canvas')
-  const width = Math.ceil(view.size.width / GLOBE_BLOCK)
-  const height = Math.ceil(view.size.height / GLOBE_BLOCK)
-  if (globeWeather.key !== key) {
-    globeWeather.key = key
-    const radius = placement(view).k
-    const lat0 = view.camera.lat * RADIANS
-    const lon0 = chartLon(view.camera.lon)
-    const sin0 = Math.sin(lat0)
-    const cos0 = Math.cos(lat0)
-    const sinSouth = Math.sin(CHART_SOUTH * RADIANS)
-    const sinNorth = Math.sin(CHART_NORTH * RADIANS)
-    const shown = new ImageData(width, height)
-    const out = shown.data
-    for (let row = 0; row < height; row++) {
-      const v = -((row + 0.5) * GLOBE_BLOCK - view.size.height / 2) / radius
-      for (let col = 0; col < width; col++) {
-        const u = ((col + 0.5) * GLOBE_BLOCK - view.size.width / 2) / radius
-        const flat = u * u + v * v
-        if (flat >= 1) continue
-        const w = Math.sqrt(1 - flat)
-        const sinLat = v * cos0 + w * sin0
-        if (sinLat <= sinSouth || sinLat >= sinNorth) continue
-        let lon = lon0 + Math.atan2(u, w * cos0 - v * sin0) / RADIANS
-        if (lon < CHART_WEST) lon += 360
-        else if (lon >= CHART_WEST + 360) lon -= 360
-        if (lon >= CHART_EAST) continue
-        // The picture's pixel, from the Mercator ordinate of the sine of the latitude, read between its four nearest.
-        const px = (lon - CHART_WEST) * PICTURE_SCALE - 0.5
-        const py = (-(0.5 * Math.log((1 + sinLat) / (1 - sinLat))) / RADIANS - PICTURE_TOP) * PICTURE_SCALE - 0.5
-        const x0 = Math.max(0, Math.min(PICTURE_WIDTH - 2, Math.floor(px)))
-        const y0 = Math.max(0, Math.min(PICTURE_HEIGHT - 2, Math.floor(py)))
-        const fx = Math.min(1, Math.max(0, px - x0))
-        const fy = Math.min(1, Math.max(0, py - y0))
-        const a = (y0 * PICTURE_WIDTH + x0) * 4
-        const b = a + 4
-        const c = a + PICTURE_WIDTH * 4
-        const d = c + 4
-        // Weighted by each one's opacity, so a clear pixel's colour counts for nothing.
-        const wa = (1 - fx) * (1 - fy) * (pixels[a + 3] as number)
-        const wb = fx * (1 - fy) * (pixels[b + 3] as number)
-        const wc = (1 - fx) * fy * (pixels[c + 3] as number)
-        const wd = fx * fy * (pixels[d + 3] as number)
-        const alpha = wa + wb + wc + wd
-        if (alpha < 1) continue
-        const at = (row * width + col) * 4
-        for (let channel = 0; channel < 3; channel++) {
-          out[at + channel] = ((pixels[a + channel] as number) * wa + (pixels[b + channel] as number) * wb + (pixels[c + channel] as number) * wc + (pixels[d + channel] as number) * wd) / alpha
-        }
-        out[at + 3] = alpha
-      }
-    }
-    if (canvas.width !== width || canvas.height !== height) {
-      canvas.width = width
-      canvas.height = height
-    }
-    ;(canvas.getContext('2d') as CanvasRenderingContext2D).putImageData(shown, 0, 0)
-  }
-  context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
-  context.imageSmoothingEnabled = true
-  context.imageSmoothingQuality = 'low'
-  context.drawImage(canvas, 0, 0, width * GLOBE_BLOCK, height * GLOBE_BLOCK)
+/** The haze on the globe and through the morph, read by WebGL from the picture for every pixel of the canvas. */
+function laySphere(context: CanvasRenderingContext2D, view: ChartView, { key, picture }: WeatherPicture): void {
+  layOnSphere(context, view, [{
+    source: picture,
+    version: key,
+    rect: { west: CHART_WEST, top: PICTURE_TOP, width: PICTURE_WIDTH / PICTURE_SCALE, height: PICTURE_HEIGHT / PICTURE_SCALE },
+    chartOnly: true,
+    mipmap: false,
+  }])
 }
 
 /** Only an area of rain or fog of at least this many points of the grid is named, and no more than this many in view, this far apart. */
