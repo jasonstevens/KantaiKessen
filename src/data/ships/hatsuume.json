@@ -5,8 +5,8 @@
   "commissioned": "1945-06-18",
   "joins": {
     "date": "1945-06-18",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "maizuru",
+    "fix": "recorded"
   },
   "sensors": [
     {
@@ -16,10 +16,12 @@
   ],
   "fate": {
     "kind": "survived",
-    "how": "Turned over to the Republic of China Navy"
+    "date": "1945-10-05",
+    "how": "Surrendered at Maizuru; repatriation ship; turned over to China in 1947"
   },
   "sources": [
-    "Wikipedia, \"Japanese destroyer Hatsuume\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese destroyer Hatsuume\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Hatsuume: Tabular Record of Movement\", http://www.combinedfleet.com/hatsuu_t.htm: her completion, where, and her fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She joins on the day she was completed, at Maizuru, where her record of movement has her completed. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

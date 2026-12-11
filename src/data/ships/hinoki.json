@@ -5,8 +5,8 @@
   "commissioned": "1944-09-30",
   "joins": {
     "date": "1944-09-30",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "yokosuka",
+    "fix": "recorded"
   },
   "sensors": [
     {
@@ -17,10 +17,11 @@
   "fate": {
     "kind": "sunk",
     "date": "1945-01-07",
-    "how": "Sunk by gunfire"
+    "how": "Sunk by the gunfire of four US destroyers off Manila Bay"
   },
   "sources": [
-    "Wikipedia, \"Japanese destroyer Hinoki (1944)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese destroyer Hinoki (1944)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Hinoki: Tabular Record of Movement\", http://www.combinedfleet.com/hinoki_t.htm: her completion, where, and her fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She joins on the day she was completed, at Yokosuka, where her record of movement has her completed. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

@@ -5,8 +5,8 @@
   "commissioned": "1945-03-31",
   "joins": {
     "date": "1945-03-31",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "maizuru",
+    "fix": "recorded"
   },
   "sensors": [
     {
@@ -15,11 +15,13 @@
     }
   ],
   "fate": {
-    "kind": "survived",
-    "how": "Sunk by naval mine, and scrapped"
+    "kind": "sunk",
+    "date": "1945-06-26",
+    "how": "Mined in Obama Bay and sank in shallow water; raised and scrapped in 1948"
   },
   "sources": [
-    "Wikipedia, \"Japanese destroyer Enoki (1945)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese destroyer Enoki (1945)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Enoki: Tabular Record of Movement\", http://www.combinedfleet.com/enoki_t.htm: her completion, where, and her fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She joins on the day she was completed, at Maizuru, where her record of movement has her completed. Her fate is from her record of movement (the data had her survived: Sunk by naval mine, and scrapped). UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

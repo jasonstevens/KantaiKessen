@@ -5,8 +5,8 @@
   "commissioned": "1945-01-20",
   "joins": {
     "date": "1945-01-20",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "yokosuka",
+    "fix": "recorded"
   },
   "sensors": [
     {
@@ -17,10 +17,11 @@
   "fate": {
     "kind": "sunk",
     "date": "1945-07-14",
-    "how": "Sunk by US aircraft"
+    "how": "Sunk by carrier aircraft in Hakodate Bay"
   },
   "sources": [
-    "Wikipedia, \"Japanese destroyer Tachibana (1944)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese destroyer Tachibana (1944)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Tachibana: Tabular Record of Movement\", http://www.combinedfleet.com/tachib_t.htm: her completion, where, and her fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She joins on the day she was completed, at Yokosuka, where her record of movement has her completed. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

@@ -5,8 +5,8 @@
   "commissioned": "1944-11-30",
   "joins": {
     "date": "1944-11-30",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "maizuru",
+    "fix": "recorded"
   },
   "sensors": [
     {
@@ -16,10 +16,12 @@
   ],
   "fate": {
     "kind": "survived",
-    "how": "Scrapped"
+    "date": "1945-11-30",
+    "how": "Damaged by aircraft near Okayama in July 1945; surrendered at Kure, broken up in 1948"
   },
   "sources": [
-    "Wikipedia, \"Japanese destroyer Tsubaki (1944)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese destroyer Tsubaki (1944)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Tsubaki: Tabular Record of Movement\", http://www.combinedfleet.com/tsubak_t.htm: her completion, where, and her fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She joins on the day she was completed, at Maizuru, where her record of movement has her completed. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

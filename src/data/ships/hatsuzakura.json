@@ -5,8 +5,8 @@
   "commissioned": "1945-05-28",
   "joins": {
     "date": "1945-05-28",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "yokosuka",
+    "fix": "recorded"
   },
   "sensors": [
     {
@@ -16,10 +16,12 @@
   ],
   "fate": {
     "kind": "survived",
-    "how": "Turned over to the Soviet Navy"
+    "date": "1945-09-15",
+    "how": "Surrendered at Yokosuka; repatriation ship; turned over to the Soviet Union in 1947"
   },
   "sources": [
-    "Wikipedia, \"Japanese destroyer Hatsuzakura\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese destroyer Hatsuzakura\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Hatsuzakura: Tabular Record of Movement\", http://www.combinedfleet.com/hatsua_t.htm: her completion, where, and her fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She joins on the day she was completed, at Yokosuka, where her record of movement has her completed. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

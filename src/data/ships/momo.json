@@ -5,8 +5,8 @@
   "commissioned": "1944-06-10",
   "joins": {
     "date": "1944-06-10",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "maizuru",
+    "fix": "recorded"
   },
   "sensors": [
     {
@@ -17,10 +17,11 @@
   "fate": {
     "kind": "sunk",
     "date": "1944-12-15",
-    "how": "Sunk by USS Hawkbill"
+    "how": "Torpedoed by USS Hawkbill west of Luzon"
   },
   "sources": [
-    "Wikipedia, \"Japanese destroyer Momo (1944)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese destroyer Momo (1944)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Momo: Tabular Record of Movement\", http://www.combinedfleet.com/momo_t.htm: her completion, where, and her fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She joins on the day she was completed, at Maizuru, where her record of movement has her completed. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

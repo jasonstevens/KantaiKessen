@@ -5,8 +5,8 @@
   "commissioned": "1945-03-15",
   "joins": {
     "date": "1945-03-15",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "kobe",
+    "fix": "recorded"
   },
   "sensors": [
     {
@@ -17,10 +17,11 @@
   "fate": {
     "kind": "sunk",
     "date": "1945-07-28",
-    "how": "Sunk *Salvaged, 1955"
+    "how": "Sunk by carrier aircraft near Kure; raised in 1954–1955 and recommissioned in the JMSDF as Wakaba"
   },
   "sources": [
-    "Wikipedia, \"Japanese destroyer Nashi (1945)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese destroyer Nashi (1945)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Nashi: Tabular Record of Movement\", http://www.combinedfleet.com/nashi_t.htm: her completion, where, and her fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She joins on the day she was completed, at Kobe, where her record of movement has her completed. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }
