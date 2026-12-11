@@ -4,8 +4,8 @@
   "navy": "britain",
   "commissioned": "1943-07-20",
   "joins": {
-    "date": "1944-05-15",
-    "base": "trincomalee",
+    "date": "1944-06-02",
+    "base": "bombay",
     "fix": "estimated"
   },
   "sensors": [
@@ -19,7 +19,9 @@
     "how": "Transferred to Royal Navy"
   },
   "sources": [
-    "Wikipedia, \"HMS Ameer (D01)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HMS Ameer (D01)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Ameer, her dated events (uboat.net/allies/warships/ship/3275.html), read 12 December 2026.",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Ameer\", read 12 December 2026."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She came out from the Clyde in May 1944 (Mason) and is first recorded inside the chart sailing from Bombay on 2 June with the troopship General H. W. Butner, parting off Cochin on the 4th (uboat.net); she joins at Bombay that day, the day she arrived not being recorded. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

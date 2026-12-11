@@ -4,9 +4,9 @@
   "navy": "britain",
   "commissioned": "1942-09-30",
   "joins": {
-    "date": "1944-10-31",
-    "base": "trincomalee",
-    "fix": "recorded"
+    "date": "1945-05-01",
+    "base": "colombo",
+    "fix": "estimated"
   },
   "sensors": [
     {
@@ -19,7 +19,8 @@
     "how": "Allocated to the Royal Navy * Transferred to the Royal Navy"
   },
   "sources": [
-    "Wikipedia, \"HMS Attacker (D02)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+    "Wikipedia, \"HMS Attacker (D02)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Attacker\", read 12 December 2026."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She sailed from home on 1 April 1945 and arrived at Colombo in May (Mason; Wikipedia); she joins on the first of May, the day not being recorded. In October 1944 she was in the Aegean. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

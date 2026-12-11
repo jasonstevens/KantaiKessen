@@ -4,8 +4,8 @@
   "navy": "britain",
   "commissioned": "1943-07-22",
   "joins": {
-    "date": "1944-04-14",
-    "base": "trincomalee",
+    "date": "1944-04-04",
+    "base": "colombo",
     "fix": "recorded"
   },
   "sensors": [
@@ -19,7 +19,8 @@
     "how": "Transferred to Royal Navy"
   },
   "sources": [
-    "Wikipedia, \"HMS Begum (D38)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+    "Wikipedia, \"HMS Begum (D38)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "uboat.net, Allied Warships: HMS Begum, her dated events (uboat.net/allies/warships/ship/3276.html), read 12 December 2026."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She joins at Colombo on 4 April 1944, the day convoy AJ 2, which she sailed with from Aden, arrived (uboat.net). UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

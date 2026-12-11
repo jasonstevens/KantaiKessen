@@ -4,9 +4,9 @@
   "navy": "britain",
   "commissioned": "1943-11-20",
   "joins": {
-    "date": "1944-12-15",
-    "base": "trincomalee",
-    "fix": "estimated"
+    "date": "1945-02-04",
+    "base": "colombo",
+    "fix": "recorded"
   },
   "sensors": [
     {
@@ -19,7 +19,8 @@
     "how": "Merchant ship; sold for scrap"
   },
   "sources": [
-    "Wikipedia, \"HMS Speaker (D90)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HMS Speaker (D90)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Speaker, her dated events (uboat.net/allies/warships/ship/3280.html), read 12 December 2026."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She joins at Colombo on 4 February 1945, the day she arrived from Aden with Slinger (uboat.net). UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

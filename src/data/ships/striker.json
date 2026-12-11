@@ -4,9 +4,9 @@
   "navy": "britain",
   "commissioned": "1943-04-28",
   "joins": {
-    "date": "1944-11-15",
+    "date": "1944-11-22",
     "base": "trincomalee",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "sensors": [
     {
@@ -19,7 +19,8 @@
     "how": "Transferred to Royal Navy"
   },
   "sources": [
-    "Wikipedia, \"HMS Striker (D12)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HMS Striker (D12)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Striker, her dated events (uboat.net/allies/warships/ship/3270.html), read 12 December 2026."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She joins at Trincomalee on 22 November 1944, the day she arrived from Suez with Fencer (uboat.net). UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

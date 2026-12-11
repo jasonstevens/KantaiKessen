@@ -4,9 +4,9 @@
   "navy": "britain",
   "commissioned": "1943-03-27",
   "joins": {
-    "date": "1945-02-14",
-    "base": "trincomalee",
-    "fix": "recorded"
+    "date": "1945-04-30",
+    "base": "sydney",
+    "fix": "estimated"
   },
   "sensors": [
     {
@@ -19,7 +19,9 @@
     "how": "Transferred to the Royal Navy"
   },
   "sources": [
-    "Wikipedia, \"HMS Chaser (D32)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+    "Wikipedia, \"HMS Chaser (D32)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "uboat.net, Allied Warships: HMS Chaser, her dated events (uboat.net/allies/warships/ship/3269.html), read 12 December 2026.",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Chaser\", read 12 December 2026."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She left Gibraltar on 17 March 1945 for the Pacific by Suez, crossed the Indian Ocean in April and joined the Fleet Train after arriving at Sydney (Mason); she sailed from Leyte on 14 May (uboat.net). She joins at Sydney at the end of April, the day not being recorded; in February 1945 she was at home. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

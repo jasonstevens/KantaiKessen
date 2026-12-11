@@ -4,9 +4,9 @@
   "navy": "britain",
   "commissioned": "1943-01-30",
   "joins": {
-    "date": "1945-04-15",
-    "base": "trincomalee",
-    "fix": "estimated"
+    "date": "1945-02-03",
+    "base": "cochin",
+    "fix": "recorded"
   },
   "sensors": [
     {
@@ -19,7 +19,9 @@
     "how": "Transferred to Royal Navy"
   },
   "sources": [
-    "Wikipedia, \"HMS Khedive (D62)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HMS Khedive (D62)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Khedive, her dated events (uboat.net/allies/warships/ship/3279.html), read 12 December 2026.",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Khedive\", read 12 December 2026."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She joins at Cochin on 3 February 1945, the day she arrived from Aden (uboat.net). UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

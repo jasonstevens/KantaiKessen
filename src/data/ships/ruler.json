@@ -4,8 +4,8 @@
   "navy": "britain",
   "commissioned": "1943-08-21",
   "joins": {
-    "date": "1945-03-15",
-    "base": "trincomalee",
+    "date": "1945-03-01",
+    "base": "colombo",
     "fix": "estimated"
   },
   "sensors": [
@@ -19,7 +19,9 @@
     "how": "Transferred to Royal Navy"
   },
   "sources": [
-    "Wikipedia, \"HMS Ruler (D72)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HMS Ruler (D72)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Ruler, her dated events (uboat.net/allies/warships/ship/3290.html), read 12 December 2026.",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Ruler\", read 12 December 2026."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She sailed from the Clyde on 28 January 1945 and sailed from Colombo on 2 March (uboat.net) for Sydney, which she reached on 16 March (Mason); she joins at Colombo the day before she sailed from it, her arrival not being recorded. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

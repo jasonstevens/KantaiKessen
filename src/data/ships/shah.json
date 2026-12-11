@@ -4,9 +4,9 @@
   "navy": "britain",
   "commissioned": "1943-04-21",
   "joins": {
-    "date": "1944-08-12",
-    "base": "trincomalee",
-    "fix": "recorded"
+    "date": "1944-02-01",
+    "base": "melbourne",
+    "fix": "estimated"
   },
   "sensors": [
     {
@@ -19,7 +19,9 @@
     "how": "Transferred to Royal Navy"
   },
   "sources": [
-    "Wikipedia, \"HMS Shah (D21)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+    "Wikipedia, \"HMS Shah (D21)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "uboat.net, Allied Warships: HMS Shah, her dated events (uboat.net/allies/warships/ship/3283.html), read 12 December 2026.",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Shah\", read 12 December 2026."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She came out from San Francisco on 15 January 1944 with aircraft for Australia, was at Melbourne in February and sailed for Colombo by Fremantle on 8 February (Mason), leaving Fremantle on the 13th (uboat.net); she joins at Melbourne on the first of February, the day not being recorded. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

@@ -4,8 +4,8 @@
   "navy": "britain",
   "commissioned": "1943-09-09",
   "joins": {
-    "date": "1945-01-15",
-    "base": "trincomalee",
+    "date": "1945-04-01",
+    "base": "sydney",
     "fix": "estimated"
   },
   "sensors": [
@@ -19,7 +19,8 @@
     "how": "Transferred to Royal Navy"
   },
   "sources": [
-    "Wikipedia, \"HMS Arbiter (D31)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HMS Arbiter (D31)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Arbiter\", read 12 December 2026."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She was at the Clyde in February 1945 and made her passage to Sydney in March (Mason); she joins on the first of April, the day not being recorded. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }
