@@ -5,15 +5,17 @@
   "commissioned": "1943-11-30",
   "joins": {
     "date": "1943-11-30",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "kobe",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
-    "date": "1945-02-01"
+    "date": "1945-02-01",
+    "how": "Probably sunk by USS Ulvert M. Moore and destroyers southwest of Manila"
   },
   "sources": [
-    "Wikipedia, \"Japanese submarine Ro-115\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese submarine Ro-115\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Submarine RO-115: Tabular Record of Movement\", https://www.combinedfleet.com/RO-115.htm: her completion, first assignment and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement: completed at Kawasaki's Kobe yard on 30 November 1943 and assigned to SubRon 11 to work up; she joins there, at Kobe."
 }

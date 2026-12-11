@@ -5,15 +5,17 @@
   "commissioned": "1943-09-14",
   "joins": {
     "date": "1943-09-14",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "osaka",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
-    "date": "1945-02-11"
+    "date": "1945-02-11",
+    "how": "Torpedoed by USS Batfish off Camiguin Island, Luzon Strait"
   },
   "sources": [
-    "Wikipedia, \"Japanese submarine Ro-112\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese submarine Ro-112\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Submarine RO-112: Tabular Record of Movement\", https://www.combinedfleet.com/RO-112.htm: her completion, first assignment and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement: completed at Kawasaki's Senshu yard at Izumiotsu on 14 September 1943 and assigned to SubRon 11 to work up; she joins there, at Osaka (Izumiotsu is on Osaka Bay, by Osaka)."
 }

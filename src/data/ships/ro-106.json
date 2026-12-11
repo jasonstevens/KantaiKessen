@@ -6,14 +6,16 @@
   "joins": {
     "date": "1942-12-26",
     "base": "kure",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
-    "date": "1944-05-22"
+    "date": "1944-05-22",
+    "how": "Sunk by USS England north of the Admiralty Islands"
   },
   "sources": [
-    "Wikipedia, \"Japanese submarine Ro-106\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese submarine Ro-106\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Submarine RO-106: Tabular Record of Movement\", https://www.combinedfleet.com/RO-106.htm: her completion, first assignment and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement: completed at Kure Navy Yard on 26 December 1942 and assigned to the Kure Submarine Squadron to work up; she joins there, at Kure."
 }

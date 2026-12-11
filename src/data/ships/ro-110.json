@@ -5,15 +5,17 @@
   "commissioned": "1943-07-06",
   "joins": {
     "date": "1943-07-06",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "kobe",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
-    "date": "1944-02-11"
+    "date": "1944-02-11",
+    "how": "Sunk by HMIS Jumna, HMAS Ipswich and Launceston in the Bay of Bengal after attacking convoy JC 36"
   },
   "sources": [
-    "Wikipedia, \"Japanese submarine Ro-110\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese submarine Ro-110\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Submarine RO-110: Tabular Record of Movement\", https://www.combinedfleet.com/RO-110.htm: her completion, first assignment and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement: completed at Kawasaki's Kobe yard on 6 July 1943 and assigned to SubRon 11 from 10 July; she joins there, at Kobe. The record gives the sinking no day of its own (it follows her sailing from Penang on 2 February 1944): the 11 February of the summary box is kept, UNSURE."
 }

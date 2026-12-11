@@ -5,15 +5,17 @@
   "commissioned": "1943-04-20",
   "joins": {
     "date": "1943-04-20",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "kobe",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
-    "date": "1944-05-26"
+    "date": "1944-05-26",
+    "how": "Sunk by USS England northeast of Manus"
   },
   "sources": [
-    "Wikipedia, \"Japanese submarine Ro-108\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese submarine Ro-108\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Submarine RO-108: Tabular Record of Movement\", https://www.combinedfleet.com/RO-108.htm: her completion, first assignment and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement: completed at Kawasaki's Kobe yard on 20 April 1943 and assigned to the Kure Submarine Squadron to work up; she joins there, at Kobe."
 }

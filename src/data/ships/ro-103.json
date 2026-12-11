@@ -6,15 +6,16 @@
   "joins": {
     "date": "1942-10-21",
     "base": "kure",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
     "date": "1943-07-28",
-    "how": "Missing after"
+    "how": "Missing after her last signal of 28 July 1943 north of New Georgia, perhaps mined; presumed lost 10 August"
   },
   "sources": [
-    "Wikipedia, \"Japanese submarine Ro-103\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese submarine Ro-103\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Submarine RO-103: Tabular Record of Movement\", https://www.combinedfleet.com/RO-103.htm: her completion, first assignment and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement: completed at Kure Navy Yard on 21 October 1942 and assigned to the Kure Submarine Squadron to work up; she joins there, at Kure. The record says how she was lost is unknown: the date is her last signal."
 }

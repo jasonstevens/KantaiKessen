@@ -6,15 +6,16 @@
   "joins": {
     "date": "1942-12-26",
     "base": "kure",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
     "date": "1943-07-06",
-    "how": "Missing after"
+    "how": "Missing after her last signal of 6 July 1943 east of Rendova; presumed lost 1 August"
   },
   "sources": [
-    "Wikipedia, \"Japanese submarine Ro-107\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese submarine Ro-107\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Submarine RO-107: Tabular Record of Movement\", https://www.combinedfleet.com/RO-107.htm: her completion, first assignment and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement: completed at Kure Navy Yard on 26 December 1942 and assigned to the Kure Submarine Squadron to work up; she joins there, at Kure. The record says she is often listed as sunk by USS Taylor on 12 July 1943, but that was RO-101: the date is her last signal."
 }
