@@ -278,6 +278,21 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  // The D class in FM 30-51 (1941), drawn as Exeter's page is: a solid black plan with its decks and fittings in
+  // white lines, enlarged threefold, and the page's side view of the Danae group (no trawler bow) at the plan's
+  // scale, with no ruled heights; its scale is her 472 feet over all.
+  danae: {
+    file: 'danae-fm-30-51-1941.png',
+    profile: { file: 'danae-fm-30-51-1941-profile.png', waterlineLengthFt: 472, deck: 14, waterline: 1173 },
+    blur: 1,
+    paper: 120,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 120, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   'de-ruyter': {
     // The Ingenieurskantoor voor Scheepsbouw's top view of the "Kruiser voor Nederland", 1:100 (drawing S.0203,
     // updated 15 September 1932; Nationaal Archief 4.MST inv. 3240, public domain): its two photographs joined in
