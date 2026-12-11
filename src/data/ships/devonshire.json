@@ -3,6 +3,7 @@
   "class": "london",
   "navy": "britain",
   "commissioned": "1929-03-18",
+  "leaves": "1943-03-09",
   "sensors": [
     {
       "sensor": "rn-type-273",
@@ -21,5 +22,5 @@
     "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Devonshire\".",
     "uboat.net, Allied Warships: HMS Devonshire."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She leaves on 9 March 1943, the day she sailed from Colombo, out of dock, for Kilindini, from where she escorted convoy MC 6 to Durban and went home to refit (uboat.net). In July and August 1945 she made one passage by Colombo and Fremantle to Sydney and back as a transport for men going home (uboat.net); that is not modelled. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

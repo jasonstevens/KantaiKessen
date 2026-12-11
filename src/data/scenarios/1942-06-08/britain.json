@@ -26,14 +26,6 @@
         "hector"
       ],
       "notes": "Placed by rule (b4): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
-    },
-    {
-      "base": "colombo",
-      "ships": [
-        "birmingham-southampton",
-        "manchester"
-      ],
-      "notes": "Placed by rule (b7): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
     }
   ],
   "laidUp": [
@@ -47,7 +39,11 @@
   "elsewhere": [
     {
       "ship": "indomitable",
-      "where": "Kilindini (Mombasa), Kenya, the base of the slow division of the Eastern Fleet."
+      "where": "Kilindini (Mombasa), Kenya, about to go home; she came back to the theatre at Bombay with Victorious on 3 July 1944.",
+      "arrives": {
+        "date": "1944-07-03",
+        "base": "bombay"
+      }
     },
     {
       "ship": "revenge",
@@ -71,11 +67,15 @@
     },
     {
       "ship": "devonshire",
-      "where": "Arriving at Kilindini from Diego Suarez on 8 June."
+      "where": "Patrolling in the northern entrance of the Mozambique Channel: she reached Kilindini from Bombay on 6 June, sailed on patrol the same day and put in at Diego Suarez on the 9th."
     },
     {
       "ship": "emerald",
-      "where": "Mozambique Channel, covering the passage of Ramillies to Durban."
+      "where": "Mozambique Channel, covering the passage of Ramillies to Durban; she went home that summer and came back to Bombay with convoy WS 32 on 10 September 1943.",
+      "arrives": {
+        "date": "1943-09-10",
+        "base": "bombay"
+      }
     },
     {
       "ship": "danae",
@@ -91,9 +91,9 @@
     },
     {
       "ship": "newcastle",
-      "where": "Eastern Mediterranean: lent with other Eastern Fleet ships for the Malta convoy operation Vigorous and torpedoed in it on 15 June.",
+      "where": "Eastern Mediterranean: lent with other Eastern Fleet ships for the Malta convoy operation Vigorous and torpedoed in it on 15 June; she reached Bombay for repair with convoy CM 29B on 21 July.",
       "arrives": {
-        "date": "1942-07-30",
+        "date": "1942-07-21",
         "base": "bombay"
       }
     },
@@ -111,7 +111,11 @@
     },
     {
       "ship": "durban",
-      "where": "New York Navy Yard, refitting."
+      "where": "New York Navy Yard, refitting; she came back to Bombay on 30 December 1942.",
+      "arrives": {
+        "date": "1942-12-30",
+        "base": "bombay"
+      }
     },
     {
       "ship": "orion",
@@ -177,72 +181,72 @@
       "ship": "renown",
       "where": "home waters or the Mediterranean",
       "arrives": {
-        "date": "1944-01-28",
-        "base": "trincomalee"
+        "date": "1944-01-27",
+        "base": "colombo"
       }
     },
     {
       "ship": "nelson-nelson",
       "where": "home waters or the Mediterranean",
       "arrives": {
-        "date": "1945-07-09",
-        "base": "trincomalee"
+        "date": "1945-07-07",
+        "base": "colombo"
       }
     },
     {
       "ship": "sussex",
       "where": "home waters or the Mediterranean",
       "arrives": {
-        "date": "1943-01-15",
-        "base": "trincomalee"
+        "date": "1943-06-04",
+        "base": "colombo"
       }
     },
     {
       "ship": "cumberland",
       "where": "home waters or the Mediterranean",
       "arrives": {
-        "date": "1943-09-15",
-        "base": "trincomalee"
+        "date": "1944-03-13",
+        "base": "colombo"
       }
     },
     {
       "ship": "suffolk",
       "where": "home waters or the Mediterranean",
       "arrives": {
-        "date": "1943-04-15",
-        "base": "trincomalee"
+        "date": "1943-08-07",
+        "base": "bombay"
       }
     },
     {
       "ship": "victorious",
-      "where": "home waters or the Mediterranean",
+      "where": "Home Fleet; lent to the United States Navy, she came out by Panama to Pearl Harbor in March 1943.",
       "arrives": {
-        "date": "1944-07-05",
-        "base": "trincomalee"
+        "date": "1943-03-04",
+        "base": "pearl-harbor"
       }
     },
     {
       "ship": "king-george-v",
       "where": "home waters or the Mediterranean",
       "arrives": {
-        "date": "1944-12-15",
-        "base": "trincomalee"
+        "date": "1944-12-12",
+        "base": "colombo"
       }
     },
     {
       "ship": "anson",
       "where": "home waters or the Mediterranean",
       "arrives": {
-        "date": "1945-07-20",
-        "base": "sydney"
+        "date": "1945-06-30",
+        "base": "colombo"
       }
     },
     {
       "ship": "nigeria",
       "where": "home waters or the Mediterranean",
       "arrives": {
-        "date": "1944-02-15",
-        "base": "trincomalee"
+        "date": "1944-03-24",
+        "base": "colombo"
       }
     },
     {
@@ -257,16 +261,24 @@
       "ship": "euryalus",
       "where": "home waters or the Mediterranean",
       "arrives": {
-        "date": "1945-01-15",
-        "base": "trincomalee"
+        "date": "1945-01-09",
+        "base": "colombo"
       }
     },
     {
       "ship": "phoebe",
       "where": "home waters or the Mediterranean",
       "arrives": {
-        "date": "1944-03-15",
-        "base": "trincomalee"
+        "date": "1944-05-19",
+        "base": "colombo"
+      }
+    },
+    {
+      "ship": "birmingham-southampton",
+      "where": "Refitting at Simonstown, South Africa; she came out by Kilindini and first reached Colombo with Force A in July.",
+      "arrives": {
+        "date": "1942-07-28",
+        "base": "colombo"
       }
     }
   ],

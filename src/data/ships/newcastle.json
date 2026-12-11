@@ -3,6 +3,7 @@
   "class": "southampton",
   "navy": "britain",
   "commissioned": "1937-03-05",
+  "leaves": "1945-05-07",
   "sensors": [
     {
       "sensor": "rn-type-273",
@@ -21,5 +22,5 @@
     "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Newcastle\".",
     "uboat.net, Allied Warships: HMS Newcastle."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She leaves on 7 May 1945, the day she sailed from Colombo for Suez and home (uboat.net). Her repairs in the United States, September 1942 to the summer of 1943, and her refit at Simonstown in 1944 are not modelled as absences. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

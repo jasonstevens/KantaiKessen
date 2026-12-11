@@ -4,10 +4,11 @@
   "navy": "britain",
   "commissioned": "1928-05-31",
   "joins": {
-    "date": "1943-04-15",
-    "base": "trincomalee",
-    "fix": "estimated"
+    "date": "1943-08-07",
+    "base": "bombay",
+    "fix": "recorded"
   },
+  "leaves": "1945-07-06",
   "sensors": [
     {
       "sensor": "rn-type-273",
@@ -23,7 +24,8 @@
     "how": "Scrapped, vessel was allocated to BISCO and was scrapped at J Cashmore's, Newport, Wales, 1948"
   },
   "sources": [
-    "Wikipedia, \"HMS Suffolk (55)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HMS Suffolk (55)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Suffolk, her dated events (uboat.net/allies/warships/ship/1181.html), read 12 December 2026."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She joins at Bombay on 7 August 1943, the day convoy CM 43, which she escorted from Diego Suarez, arrived; she was docked there on the 9th (uboat.net). She leaves on 6 July 1945, the day she sailed from Colombo for Aden and home (uboat.net). UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

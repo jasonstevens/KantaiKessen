@@ -3,6 +3,7 @@
   "class": "leander",
   "navy": "britain",
   "commissioned": "1934-01-18",
+  "leaves": "1942-03-01",
   "sensors": [
     {
       "sensor": "rn-type-273",
@@ -21,5 +22,5 @@
     "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Orion\".",
     "uboat.net, Allied Warships: HMS Orion."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She leaves on 1 March 1942: her repairs at Mare Island ended with sea trials on 15 February and she sailed for Plymouth by Panama in March, the day not given (Mason). UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

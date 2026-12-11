@@ -3,6 +3,7 @@
   "class": "enterprise",
   "navy": "britain",
   "commissioned": "1926-04-07",
+  "leaves": "1942-09-27",
   "sensors": [
     {
       "sensor": "rn-type-273",
@@ -21,5 +22,5 @@
     "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Enterprise\".",
     "uboat.net, Allied Warships: HMS Enterprise."
   ],
-  "notes": "The file is named with her navy because USS Enterprise holds \"enterprise\". UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She leaves on 27 September 1942, about the day she left Bombay for Aden, Kilindini and home, the day Mason has her nominated for return to the UK; the exact day she sailed isn't given. UNSURE. The file is named with her navy because USS Enterprise holds \"enterprise\". UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

@@ -114,13 +114,6 @@
         "hector"
       ],
       "notes": "Placed by rule (b4): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
-    },
-    {
-      "base": "colombo",
-      "ships": [
-        "manchester"
-      ],
-      "notes": "Placed by rule (b7): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
     }
   ],
   "laidUp": [
@@ -186,8 +179,8 @@
       "ship": "ramillies",
       "where": "Home waters, between the Clyde and Milford Haven, preparing to escort a troop convoy.",
       "arrives": {
-        "date": "1942-03-01",
-        "base": "addu-atoll"
+        "date": "1942-03-04",
+        "base": "colombo"
       }
     },
     {
@@ -330,64 +323,64 @@
       "ship": "renown",
       "where": "home waters or the Mediterranean",
       "arrives": {
-        "date": "1944-01-28",
-        "base": "trincomalee"
+        "date": "1944-01-27",
+        "base": "colombo"
       }
     },
     {
       "ship": "nelson-nelson",
       "where": "home waters or the Mediterranean",
       "arrives": {
-        "date": "1945-07-09",
-        "base": "trincomalee"
+        "date": "1945-07-07",
+        "base": "colombo"
       }
     },
     {
       "ship": "sussex",
       "where": "home waters or the Mediterranean",
       "arrives": {
-        "date": "1943-01-15",
-        "base": "trincomalee"
+        "date": "1943-06-04",
+        "base": "colombo"
       }
     },
     {
       "ship": "cumberland",
       "where": "home waters or the Mediterranean",
       "arrives": {
-        "date": "1943-09-15",
-        "base": "trincomalee"
+        "date": "1944-03-13",
+        "base": "colombo"
       }
     },
     {
       "ship": "suffolk",
       "where": "home waters or the Mediterranean",
       "arrives": {
-        "date": "1943-04-15",
-        "base": "trincomalee"
+        "date": "1943-08-07",
+        "base": "bombay"
       }
     },
     {
       "ship": "victorious",
-      "where": "home waters or the Mediterranean",
+      "where": "home waters; lent to the United States Navy, she came out by Panama to Pearl Harbor in March 1943.",
       "arrives": {
-        "date": "1944-07-05",
-        "base": "trincomalee"
+        "date": "1943-03-04",
+        "base": "pearl-harbor"
       }
     },
     {
       "ship": "king-george-v",
       "where": "home waters or the Mediterranean",
       "arrives": {
-        "date": "1944-12-15",
-        "base": "trincomalee"
+        "date": "1944-12-12",
+        "base": "colombo"
       }
     },
     {
       "ship": "nigeria",
       "where": "home waters or the Mediterranean",
       "arrives": {
-        "date": "1944-02-15",
-        "base": "trincomalee"
+        "date": "1944-03-24",
+        "base": "colombo"
       }
     },
     {
@@ -402,24 +395,24 @@
       "ship": "euryalus",
       "where": "home waters or the Mediterranean",
       "arrives": {
-        "date": "1945-01-15",
-        "base": "trincomalee"
+        "date": "1945-01-09",
+        "base": "colombo"
       }
     },
     {
       "ship": "phoebe",
       "where": "home waters or the Mediterranean",
       "arrives": {
-        "date": "1944-03-15",
-        "base": "trincomalee"
+        "date": "1944-05-19",
+        "base": "colombo"
       }
     },
     {
       "ship": "birmingham-southampton",
-      "where": "home waters or the Mediterranean",
+      "where": "South Atlantic; she refitted at Simonstown in the first half of 1942 and first reached Colombo with Force A in July.",
       "arrives": {
-        "date": "1942-02-15",
-        "base": "trincomalee"
+        "date": "1942-07-28",
+        "base": "colombo"
       }
     }
   ],

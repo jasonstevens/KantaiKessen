@@ -3,6 +3,7 @@
   "class": "southampton",
   "navy": "britain",
   "commissioned": "1937-09-09",
+  "leaves": "1942-03-15",
   "sensors": [
     {
       "sensor": "rn-type-273",
@@ -21,5 +22,5 @@
     "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Glasgow\".",
     "uboat.net, Allied Warships: HMS Glasgow."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She leaves on 15 March 1942, the day she sailed from Colombo for Durban, on her way to refit at New York; she came back only in October 1945 (uboat.net; Mason). UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

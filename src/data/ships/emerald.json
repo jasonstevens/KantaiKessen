@@ -3,6 +3,7 @@
   "class": "emerald",
   "navy": "britain",
   "commissioned": "1926-01-14",
+  "leaves": "1944-03-08",
   "sensors": [
     {
       "sensor": "rn-type-273",
@@ -21,5 +22,5 @@
     "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Emerald\".",
     "uboat.net, Allied Warships: HMS Emerald."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She leaves on 8 March 1944, the day she sailed from Trincomalee for home (uboat.net; Mason has the 3rd). Her absence of mid 1942 to September 1943 is not modelled. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

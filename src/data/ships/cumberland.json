@@ -4,9 +4,9 @@
   "navy": "britain",
   "commissioned": "1928-02-23",
   "joins": {
-    "date": "1943-09-15",
-    "base": "trincomalee",
-    "fix": "estimated"
+    "date": "1944-03-13",
+    "base": "colombo",
+    "fix": "recorded"
   },
   "sensors": [
     {
@@ -23,7 +23,8 @@
     "how": "Sold for scrap"
   },
   "sources": [
-    "Wikipedia, \"HMS Cumberland (57)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HMS Cumberland (57)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Cumberland, her dated events (uboat.net/allies/warships/ship/1175.html), read 12 December 2026."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She joins at Colombo on 13 March 1944, the day she arrived from Aden (uboat.net); the files had her at Trincomalee in September 1943, when she was with the Home Fleet. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

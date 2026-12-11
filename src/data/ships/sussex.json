@@ -4,9 +4,9 @@
   "navy": "britain",
   "commissioned": "1929-03-19",
   "joins": {
-    "date": "1943-01-15",
-    "base": "trincomalee",
-    "fix": "estimated"
+    "date": "1943-06-04",
+    "base": "colombo",
+    "fix": "recorded"
   },
   "sensors": [
     {
@@ -23,7 +23,8 @@
     "how": "Scrapping started at Arnott Young, Dalmuir"
   },
   "sources": [
-    "Wikipedia, \"HMS Sussex (96)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HMS Sussex (96)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Sussex, her dated events (uboat.net/allies/warships/ship/1182.html), read 12 December 2026."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She joins at Colombo on 4 June 1943, the day she arrived with the Nieuw Amsterdam (uboat.net). She sailed from Colombo for Aden and home on 8 May 1944 and came back with Nelson on 7 July 1945; that absence is not modelled. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

@@ -4,9 +4,9 @@
   "navy": "britain",
   "commissioned": "1940-09-27",
   "joins": {
-    "date": "1944-03-15",
-    "base": "trincomalee",
-    "fix": "estimated"
+    "date": "1944-05-19",
+    "base": "colombo",
+    "fix": "recorded"
   },
   "sensors": [
     {
@@ -24,7 +24,8 @@
   },
   "sources": [
     "Wikipedia, \"HMS Phoebe (43)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "Navypedia, \"Dido light cruisers (11, 1940 - 1942)\" (Internet Archive copy of 10 November 2026): her armament and modernizations."
+    "Navypedia, \"Dido light cruisers (11, 1940 - 1942)\" (Internet Archive copy of 10 November 2026): her armament and modernizations.",
+    "uboat.net, Allied Warships: HMS Phoebe, her dated events (uboat.net/allies/warships/ship/4013.html), read 12 December 2026."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She served in the theatre with four twin 5.25-inch turrets, never having had a Q turret (completed with a 4-inch star-shell gun in its place), and is on the dido-four-turret class (Navypedia, \"Dido light cruisers\")."
+  "notes": "She joins at Colombo on 19 May 1944, the day she arrived from Aden (uboat.net). UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She served in the theatre with four twin 5.25-inch turrets, never having had a Q turret (completed with a 4-inch star-shell gun in its place), and is on the dido-four-turret class (Navypedia, \"Dido light cruisers\")."
 }

@@ -4,9 +4,9 @@
   "navy": "britain",
   "commissioned": "1941-06-30",
   "joins": {
-    "date": "1945-01-15",
-    "base": "trincomalee",
-    "fix": "estimated"
+    "date": "1945-01-09",
+    "base": "colombo",
+    "fix": "recorded"
   },
   "sensors": [
     {
@@ -24,7 +24,8 @@
   },
   "sources": [
     "Wikipedia, \"HMS Euryalus (42)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "Navypedia, \"Dido light cruisers (11, 1940 - 1942)\" (Internet Archive copy of 10 November 2026): her armament and modernizations."
+    "Navypedia, \"Dido light cruisers (11, 1940 - 1942)\" (Internet Archive copy of 10 November 2026): her armament and modernizations.",
+    "uboat.net, Allied Warships: HMS Euryalus, her dated events (uboat.net/allies/warships/ship/4011.html), read 12 December 2026."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). Her Q turret was landed in her refit of 7/1944, before she came east, so she is on the dido-four-turret class from the start (Navypedia, \"Dido light cruisers\")."
+  "notes": "She joins at Colombo on 9 January 1945, the day she arrived from Aden (uboat.net). UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). Her Q turret was landed in her refit of 7/1944, before she came east, so she is on the dido-four-turret class from the start (Navypedia, \"Dido light cruisers\")."
 }

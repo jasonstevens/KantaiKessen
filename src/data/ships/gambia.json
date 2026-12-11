@@ -3,6 +3,11 @@
   "class": "fiji",
   "navy": "britain",
   "commissioned": "1942-02-21",
+  "joins": {
+    "date": "1942-06-05",
+    "base": "colombo",
+    "fix": "recorded"
+  },
   "sensors": [
     {
       "sensor": "rn-type-273",
@@ -21,5 +26,5 @@
     "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Gambia\".",
     "uboat.net, Allied Warships: HMS Gambia."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She first reached a base inside the chart at Colombo on 5 June 1942 with Force A from Kilindini (uboat.net; Mason); before then she came out with convoy WS 18 to Simonstown and Kilindini. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }
