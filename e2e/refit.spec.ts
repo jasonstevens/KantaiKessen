@@ -11,8 +11,9 @@ test('a refit due at a yard is shown in her base\'s ship list, and put off and t
   const world = loadWorld()
   const state = createWar(world, '1941-12-08', 1)
   state.human = 'allies'
-  // Canberra lying at Sydney on her refit's day, before the hour takes her in hand (the war loads paused).
-  state.time = timeOfDate('1942-02-01')
+  // Canberra lying at Sydney on her refit's day (from her data), before the hour takes her in hand (the war loads paused).
+  const line = world.data.ships['canberra']!.refits![0]!
+  state.time = timeOfDate(line.from)
   const canberra = state.ships.find(ship => ship.id === 'canberra')!
   for (const taskForce of state.taskForces) taskForce.shipIds = taskForce.shipIds.filter(id => id !== 'canberra')
   state.taskForces = state.taskForces.filter(taskForce => taskForce.shipIds.length > 0)
@@ -22,7 +23,7 @@ test('a refit due at a yard is shown in her base\'s ship list, and put off and t
 
   await page.getByRole('navigation', { name: 'Forces' }).getByRole('group', { name: 'Ships in port' }).getByRole('button', { name: /^Sydney/ }).click()
   const row = page.getByRole('complementary', { name: 'Base' }).getByRole('listitem').filter({ hasText: 'Canberra' })
-  await expect(row).toContainText('Refit due: Kent class (Canberra, not reconstructed) (105 days)')
+  await expect(row).toContainText(`Refit due: ${world.data.classes[line.class]!.name} (${line.days} days)`)
   const defer = row.getByRole('button', { name: 'Defer refit' })
   const before = await defer.boundingBox()
   if (shots) await row.screenshot({ path: `${shots}/refit-due.png` })
