@@ -4,16 +4,17 @@
   "navy": "netherlands",
   "commissioned": "1940-05-13",
   "joins": {
-    "date": "1942-07-15",
+    "date": "1942-10-03",
     "base": "colombo",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "fate": {
     "kind": "survived",
     "how": "Sold for scrapping"
   },
   "sources": [
-    "Wikipedia, \"HNLMS O 24\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HNLMS O 24\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships, \"HNLMS O 24\" (uboat.net/allies/warships/ship/2895.html): in the Mediterranean on 8 December 1941; refit at Dundee 21 January-29 June 1942; out by Gibraltar, Freetown, the Cape and Mauritius to Colombo on 3 October 1942 (the file had about 15 July, estimated); left Colombo for Aden 20 December 1943 and a refit at Philadelphia; back at Colombo 25 March 1945."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+  "notes": "Out of the chart from 20 December 1943 to 25 March 1945 (refit in the United States, then the United Kingdom). The data has no way to show a ship away for a time, so she is kept in it throughout."
 }

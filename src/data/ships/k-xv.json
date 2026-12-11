@@ -5,9 +5,12 @@
   "commissioned": "1933-12-30",
   "fate": {
     "kind": "survived",
-    "how": "Sold for scrap, December"
+    "date": "1946-04-23",
+    "how": "Sold for scrap"
   },
   "sources": [
-    "Wikipedia, \"HNLMS K XV\", and the works it cites: commissioning and fate from the article's summary box."
-  ]
+    "Wikipedia, \"HNLMS K XV\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships, \"HNLMS K XV\" (uboat.net/allies/warships/ship/2878.html): off Tarakan on 8 December 1941; Colombo 13 March 1942; left Colombo for Bombay on 8 June 1942; left Colombo 1 August 1942 for a refit at Philadelphia and the United Kingdom; back at Colombo 25 December 1943; paid off 23 April 1946."
+  ],
+  "notes": "Out of the chart from 1 August 1942 to 25 December 1943 (refit in the United States, then the United Kingdom). The data has no way to show a ship away for a time, so she is kept in it throughout."
 }

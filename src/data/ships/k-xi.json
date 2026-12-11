@@ -3,17 +3,13 @@
   "class": "k-xi",
   "navy": "netherlands",
   "commissioned": "1925-03-24",
-  "joins": {
-    "date": "1945-02-20",
-    "base": "fremantle",
-    "fix": "recorded"
-  },
   "fate": {
     "kind": "scuttled",
     "date": "1945-04-11",
-    "how": "Stripped and scuttled, 1945/46"
+    "how": "Paid off at Fremantle, stripped and later scuttled off Rottnest"
   },
   "sources": [
-    "Wikipedia, \"HNLMS K XI\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+    "Wikipedia, \"HNLMS K XI\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "uboat.net, Allied Warships, \"HNLMS K XI\" (uboat.net/allies/warships/ship/2882.html): left Surabaya on 2 December 1941 to patrol near the Natuna Islands; from Surabaya 3 March 1942 to Colombo 17 March; at Karachi from 4 June 1942; refit at Bombay March 1943-February 1944; \"20 Feb 1945 departed Bombay for Colombo\", ending her seventh patrol at Fremantle on 22 March 1945; paid off there 10 April 1945 (Wikipedia gives the 11th). She never left the theatre: the 20 February 1945 the file had as her joining day was the day she left Bombay."
   ]
 }

@@ -49,18 +49,24 @@
     {
       "base": "surabaya",
       "ships": [
-        "o-16",
         "k-xiv",
         "k-xv",
-        "k-xvii",
-        "k-xviii",
         "k-xii",
         "k-xiii",
         "k-x",
         "o-19",
-        "o-20"
+        "o-20",
+        "k-xi"
       ],
-      "notes": "Placed by rule (b2): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
+      "notes": "At sea or in port at Surabaya: K XI, K XII and K XIII near the Natuna Islands, K XIV in the Makassar Strait, K XV off Tarakan, O 19 and O 20 off Karimata Strait (uboat.net); their positions on the day are not recorded, so they are at their base. UNSURE."
+    },
+    {
+      "base": "singapore",
+      "ships": [
+        "o-16",
+        "k-xvii"
+      ],
+      "notes": "Both left Singapore on 6 December for patrols off the Gulf of Siam (uboat.net); on the day they were at sea off it, their positions not recorded, so they are at Singapore. UNSURE."
     }
   ],
   "laidUp": [
@@ -69,6 +75,12 @@
       "base": "surabaya",
       "until": "1942-02-03",
       "why": "Out of commission at the naval dockyard for a long refit, her machinery dismantled. Hurriedly recommissioned on 27 January 1942 and sailed on two shafts for Ceylon about 3 February, reaching Trincomalee on the 15th."
+    },
+    {
+      "ship": "k-xviii",
+      "base": "surabaya",
+      "until": "1942-01-04",
+      "why": "Refitting at Surabaya; the refit ended on 4 January 1942 (uboat.net)"
     }
   ],
   "elsewhere": [
@@ -82,25 +94,17 @@
     },
     {
       "ship": "isaac-sweers",
-      "where": "Mediterranean Fleet",
+      "where": "Gibraltar, with Force H; sent east from Alexandria on 29 January 1942.",
       "arrives": {
         "date": "1942-02-08",
         "base": "colombo"
       }
     },
     {
-      "ship": "k-xi",
-      "where": "European waters",
-      "arrives": {
-        "date": "1945-02-20",
-        "base": "fremantle"
-      }
-    },
-    {
       "ship": "o-24",
-      "where": "European waters",
+      "where": "The Mediterranean, on patrol near Ustica; refitted at Dundee in 1942 and sent east round the Cape.",
       "arrives": {
-        "date": "1942-07-15",
+        "date": "1942-10-03",
         "base": "colombo"
       }
     }
@@ -108,7 +112,9 @@
   "sources": [
     "netherlandsnavy.nl (Jan Visser), ship histories of De Ruyter, Java, Sumatra, Tromp and Jacob van Heemskerck.",
     "uboat.net, Allied Warships: the dated event entries and daily position maps of each ship named.",
-    "Destroyers: the orders of battle for 8 December 1941 and for the Midway and Aleutians operations as given in S. E. Morison, History of United States Naval Operations in World War II, vols 3 and 4, and in the Wikipedia order-of-battle articles, as remembered."
+    "Destroyers: the orders of battle for 8 December 1941 and for the Midway and Aleutians operations as given in S. E. Morison, History of United States Naval Operations in World War II, vols 3 and 4, and in the Wikipedia order-of-battle articles, as remembered.",
+    "uboat.net, Allied Warships: the dated event entries of the Dutch submarines K XI, K XII, K XIV, K XV, K XVII, K XVIII, O 16, O 19 and O 24, of Isaac Sweers and of Jacob van Heemskerck.",
+    "Admiralty Eastern Fleet War Diaries, 1942 (naval-history.net, xDKWD-EF1942 and EF1942a)."
   ],
   "notes": "Destroyers: From the orders of battle as remembered, not from each ship's record for the day; those in port are at their flotilla's base or last known port (`doc/data/sources.md`)."
 }

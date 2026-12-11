@@ -3,12 +3,14 @@
   "class": "gerard-callenburgh",
   "navy": "netherlands",
   "commissioned": "1941-05-29",
+  "leaves": "1942-04-09",
   "fate": {
     "kind": "sunk",
     "date": "1942-11-13",
-    "how": "Torpedoed and sunk"
+    "how": "Torpedoed by U-431 off Algiers"
   },
   "sources": [
-    "Wikipedia, \"HNLMS Isaac Sweers (1940)\", and the works it cites: commissioning and fate, read from the article's summary box."
+    "Wikipedia, \"HNLMS Isaac Sweers (1940)\", and the works it cites: commissioning and fate, read from the article's summary box.",
+    "uboat.net, Allied Warships, \"HNLMS Isaac Sweers\" (uboat.net/allies/warships/ship/2855.html): at Gibraltar on 8 December 1941; from Alexandria 29 January 1942 by Suez and Aden to Colombo on 8 February (so also Admiralty Eastern Fleet War Diaries (naval-history.net, xDKWD-EF1942, EF1942a, EF1943b) and netherlandsnavy.nl); last left Addu Atoll with Force B on 9 April 1942 for Kilindini, then Durban and home (Portsmouth 22 June); torpedoed by U-431 off Algiers on 13 November 1942."
   ]
 }

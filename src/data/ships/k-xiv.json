@@ -5,9 +5,11 @@
   "commissioned": "1933-07-06",
   "fate": {
     "kind": "survived",
-    "how": "Unknown"
+    "date": "1946-04-23"
   },
   "sources": [
-    "Wikipedia, \"HNLMS K XIV\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+    "Wikipedia, \"HNLMS K XIV\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "uboat.net, Allied Warships, \"HNLMS K XIV\" (uboat.net/allies/warships/ship/2877.html): in the northern Makassar Strait on 8 December 1941; from the Java Sea to Colombo 13 March 1942; at Bombay from 26 April, docked 20 May-11 June 1942; left Colombo 5 August 1942 for Diego Suarez, the Cape and a refit at Philadelphia, then the United Kingdom; back at Colombo 19 February 1944; at Fremantle on 15 August 1945; paid off 23 April 1946."
+  ],
+  "notes": "Out of the chart from 5 August 1942 to 19 February 1944 (refit in the United States, then the United Kingdom). The data has no way to show a ship away for a time, so she is kept in it throughout."
 }

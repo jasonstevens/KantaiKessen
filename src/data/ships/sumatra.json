@@ -3,6 +3,7 @@
   "class": "sumatra",
   "navy": "netherlands",
   "commissioned": "1926-05-26",
+  "leaves": "1942-08-15",
   "fate": {
     "kind": "expended",
     "date": "1944-06-09",
@@ -11,6 +12,8 @@
   "sources": [
     "netherlandsnavy.nl (Jan Visser), ship histories of the Dutch cruisers.",
     "uboat.net, Allied Warships: HNLMS Sumatra.",
-    "Wikipedia, \"HNLMS Sumatra\", and the works it cites."
-  ]
+    "Wikipedia, \"HNLMS Sumatra\", and the works it cites.",
+    "Admiralty Eastern Fleet War Diaries (naval-history.net, xDKWD-EF1942, EF1942a, EF1943b): arrived at Trincomalee 15 February 1942; at Bombay from 20 April 1942 and listed at \"Indian ports\" on 31 May. Wikipedia: refitted in Ceylon and India, the work finished in August 1942. uboat.net (ship 2868): at Pointe Noire on 18 September 1942, Holyhead 11 October, laid up at Portsmouth 6 November."
+  ],
+  "notes": "UNSURE: the day she left Bombay for Britain is not recorded: the middle of August 1942 is taken, her refit having finished that month and her being off West Africa by 18 September."
 }

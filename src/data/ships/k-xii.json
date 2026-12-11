@@ -3,11 +3,14 @@
   "class": "k-xi",
   "navy": "netherlands",
   "commissioned": "1925-05-19",
+  "leaves": "1944-05-05",
   "fate": {
     "kind": "survived",
-    "how": "Sold in 1946 and scrapped"
+    "date": "1944-05-05",
+    "how": "Paid off at Sydney; sold in 1946 and scrapped"
   },
   "sources": [
-    "Wikipedia, \"HNLMS K XII\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+    "Wikipedia, \"HNLMS K XII\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "uboat.net, Allied Warships, \"HNLMS K XII\" (uboat.net/allies/warships/ship/2883.html): at sea near the Natuna Islands on 8 December 1941; from Surabaya 6 March 1942, short of fuel, to Fremantle on 20 March; refit at Cockatoo Island, Sydney, from 12 May (docked 26 May-17 June 1942); arrived at Sydney 12 April 1944 and paid off there (the event entry gives 5 May 1944, the page header 8 May; the entry is followed)."
   ]
 }

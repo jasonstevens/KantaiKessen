@@ -5,9 +5,12 @@
   "commissioned": "1939-07-03",
   "fate": {
     "kind": "scuttled",
-    "date": "1945-07-10"
+    "date": "1945-07-10",
+    "how": "Grounded on Ladd Reef on 8 July and scuttled by USS Cod"
   },
   "sources": [
-    "Wikipedia, \"HNLMS O 19\", and the works it cites: commissioning and fate from the article's summary box."
-  ]
+    "Wikipedia, \"HNLMS O 19\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships, \"HNLMS O 19\" (uboat.net/allies/warships/ship/2890.html): patrolling off Karimata Strait on 8 December 1941; Colombo 21 March 1942; Bombay from 16 May, docked 20 May-15 July 1942; left Colombo 31 July 1942 for Kilindini, the Cape and a refit in the United Kingdom; back at Colombo 27 July 1944; grounded on Ladd Reef 8 July 1945 and scuttled by USS Cod on the 10th."
+  ],
+  "notes": "Out of the chart from 31 July 1942 to 27 July 1944 (refit in the United Kingdom). The data has no way to show a ship away for a time, so she is kept in it throughout."
 }
