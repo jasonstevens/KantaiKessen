@@ -20,7 +20,7 @@ test('a ship lying at a yard is ordered rebuilt from her base, and is then in ha
   mogami.base = 'kure'
   await loadWar(page, state, 'japan', 'Mogami at Kure')
 
-  await page.getByRole('navigation', { name: 'Forces' }).getByRole('button', { name: /^Kure/ }).click()
+  await page.getByRole('navigation', { name: 'Forces' }).getByRole('group', { name: 'Ships in port' }).getByRole('button', { name: /^Kure/ }).click()
   const row = page.getByRole('complementary', { name: 'Base' }).getByRole('listitem').filter({ hasText: 'Mogami' })
   await row.getByRole('button', { name: 'Rebuild as Mogami (aircraft cruiser)' }).click()
   await expect(row).toContainText("248 days in the yard, and it can't be cancelled.")

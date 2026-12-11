@@ -27,7 +27,7 @@ test('a task force is handed to the staff and taken back, and alerts are set apa
   await expect(staff.getByLabel('Fleet operations')).not.toBeChecked()
 
   // A task force is told to return to base: the staff has it, and it is listed with the staff's.
-  await forces.getByRole('button', { name: /^Pearl Harbor/ }).click()
+  await forces.getByRole('group', { name: 'Ships in port' }).getByRole('button', { name: /^Pearl Harbor/ }).click()
   await basePanel.locator('.ship-name', { hasText: 'Argonaut' }).getByRole('checkbox').check()
   await basePanel.getByLabel('Name').fill('Argonaut alone')
   await basePanel.getByRole('button', { name: 'Form task force (1)' }).click()
@@ -35,8 +35,15 @@ test('a task force is handed to the staff and taken back, and alerts are set apa
   await expect(panel.getByRole('heading', { level: 2 })).toContainText('USS Argonaut')
   await expect(panel).toContainText('Argonaut alone')
   await expect(panel.getByRole('tab', { name: 'Orders' })).toHaveAttribute('aria-selected', 'true')
-  // In the forces list she is her own name, the force's after it.
-  await expect(forces.getByRole('button', { name: /^USS Argonaut/ })).toContainText('Argonaut alone')
+  // In the forces list she is her own name alone, among the submarines; a search finds her by the force's name too.
+  const submarines = forces.getByRole('group', { name: 'Submarines' })
+  const argonaut = submarines.getByRole('button', { name: /^USS Argonaut/ })
+  await expect(argonaut).toBeVisible()
+  await expect(argonaut).not.toContainText('Argonaut alone')
+  const search = forces.getByLabel('Search forces')
+  await search.fill('argonaut alone')
+  await expect(argonaut).toBeVisible()
+  await search.press('Escape')
   const mission = panel.getByRole('region', { name: 'Mission' })
   // The nearest port is offered first.
   await expect(mission.getByLabel('Port')).toHaveValue('pearl-harbor')
@@ -45,12 +52,14 @@ test('a task force is handed to the staff and taken back, and alerts are set apa
   // Its panel wears the staff mark beside its name, which stays its own.
   await expect(panel.getByRole('img', { name: 'Run by the staff' })).toBeVisible()
   await expect(panel).toContainText('Argonaut alone')
-  await expect(forces.getByText('Staff operations')).toBeVisible()
+  // In the list she stays among the submarines, with the staff's mark after her name.
+  await expect(argonaut.getByRole('img', { name: 'Run by the staff' })).toBeVisible()
+  await expect(forces.getByText(/^Staff /)).toHaveCount(0)
 
   // Taking command gives it back.
   await mission.getByRole('button', { name: 'Take command' }).click()
   await expect(mission.getByRole('button', { name: 'Return to base' })).toBeVisible()
-  await expect(forces.getByText('Staff operations')).toBeHidden()
+  await expect(argonaut.getByRole('img', { name: 'Run by the staff' })).toHaveCount(0)
 
   // Each kind of alert has a setting for the staff's forces, which as installed never stops the clock.
   await page.getByRole('button', { name: 'Alert settings' }).click()

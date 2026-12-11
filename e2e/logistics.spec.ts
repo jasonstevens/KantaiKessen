@@ -17,7 +17,7 @@ test('a base shows what it holds, a convoy is formed with cargo, and a submarine
   const panel = page.getByRole('complementary', { name: 'Task force' })
 
   // Pearl Harbor: its stocks, garrison, merchant ships and small craft.
-  await forces.getByRole('button', { name: /^Pearl Harbor/ }).click()
+  await forces.getByRole('group', { name: 'Ships in port' }).getByRole('button', { name: /^Pearl Harbor/ }).click()
   await basePanel.getByRole('tab', { name: 'Garrison' }).click()
   await expect(basePanel.getByRole('region', { name: 'Garrison' }).getByRole('listitem').first()).toContainText('men')
   await basePanel.getByRole('tab', { name: 'Stocks' }).click()
@@ -52,7 +52,7 @@ test('a base shows what it holds, a convoy is formed with cargo, and a submarine
   await expect(staff.getByLabel('Submarine patrols')).not.toBeChecked()
 
   // A submarine is sent to a station.
-  await forces.getByRole('button', { name: /^Pearl Harbor/ }).click()
+  await forces.getByRole('group', { name: 'Ships in port' }).getByRole('button', { name: /^Pearl Harbor/ }).click()
   await basePanel.locator('.ship-name', { hasText: 'Argonaut' }).getByRole('checkbox').check()
   await basePanel.getByLabel('Name').fill('Argonaut patrol')
   await basePanel.getByRole('button', { name: 'Form task force (1)' }).click()

@@ -44,15 +44,15 @@ test('a task force is formed, divided, joined, docked, sailed, saved and loaded'
   // The search narrows the tree to what it finds: a base by its name, and one by a ship in it, who is then named.
   const search = forces.getByLabel('Search forces')
   await search.fill('sydn')
-  await expect(forces.getByRole('button', { name: /^Sydney/ })).toBeVisible()
-  await expect(forces.getByRole('button', { name: /^Pearl Harbor/ })).toHaveCount(0)
+  await expect(forces.getByRole('group', { name: 'Ships in port' }).getByRole('button', { name: /^Sydney/ })).toBeVisible()
+  await expect(forces.getByRole('group', { name: 'Ships in port' }).getByRole('button', { name: /^Pearl Harbor/ })).toHaveCount(0)
   await search.fill('zzzz')
   await expect(forces.getByText('Nothing matches.')).toBeVisible()
   await search.press('Escape')
-  await expect(forces.getByRole('button', { name: /^Pearl Harbor/ })).toBeVisible()
+  await expect(forces.getByRole('group', { name: 'Ships in port' }).getByRole('button', { name: /^Pearl Harbor/ })).toBeVisible()
 
   // Sydney's ships form a task force, which lies off the base.
-  await forces.getByRole('button', { name: /^Sydney/ }).click()
+  await forces.getByRole('group', { name: 'Ships in port' }).getByRole('button', { name: /^Sydney/ }).click()
   await expect(basePanel.getByRole('heading', { level: 2 })).toHaveText('Sydney')
   const form = basePanel.getByRole('button', { name: /^Form task force/ })
   await expect(form).toBeDisabled()
@@ -324,13 +324,42 @@ test('the enemy is shown only as contacts, which the message log and intelligenc
   await expect(log.getByRole('list')).toBeHidden()
 
   // A task force's panel says what it can see by.
-  await page.getByRole('navigation', { name: 'Forces' }).getByRole('button', { name: /^Sydney/ }).click()
+  await page.getByRole('navigation', { name: 'Forces' }).getByRole('group', { name: 'Ships in port' }).getByRole('button', { name: /^Sydney/ }).click()
   await page.getByRole('complementary', { name: 'Base' }).getByRole('button', { name: 'Select all' }).click()
   await page.getByRole('complementary', { name: 'Base' }).getByRole('button', { name: /^Form task force/ }).click()
   const panel = page.getByRole('complementary', { name: 'Task force' })
   await panel.getByRole('group', { name: 'Functions' }).getByRole('button', { name: 'Conditions' }).click()
   await expect(panel.getByText('Visibility')).toBeVisible()
   await expect(panel.getByText(/^(Day|Night|Twilight)/)).toBeVisible()
+})
+
+test('the forces list sorts task forces by kind, and lists the bases with aircraft', async ({ page }) => {
+  await startWar(page, '1941-12-08', 'allies', MESSAGE_KINDS)
+  const forces = page.getByRole('navigation', { name: 'Forces' })
+
+  // The groups that have something in them, in their order, each open.
+  const order = ['Carrier forces', 'Surface forces', 'Convoys and escorts', 'Submarines', 'Air groups', 'Ships in port', 'Outside the theatre']
+  const shown = await forces.locator('details > summary').evaluateAll(summaries => summaries.map(summary => summary.firstChild?.textContent?.trim() ?? ''))
+  expect(shown).toEqual(order.filter(group => shown.includes(group)))
+  expect(shown).toContain('Carrier forces')
+  await expect(forces.getByRole('group', { name: 'Carrier forces' }).getByRole('button', { name: /^Task Force 8/ })).toBeVisible()
+  // A base's aircraft are counted by role, and choosing it opens it on its air operations.
+  const air = forces.getByRole('group', { name: 'Air groups' })
+  const pearl = air.getByRole('button', { name: /^Pearl Harbor/ })
+  await expect(pearl).toContainText(/(Fighters|Bombers|Dive bombers|Torpedo bombers|Flying boats|Floatplanes) \d+/)
+  // A search finds a base's aircraft by their kind.
+  const search = forces.getByLabel('Search forces')
+  await search.fill('flying boats')
+  await expect(air.getByRole('button').first()).toBeVisible()
+  await expect(forces.getByText('Nothing matches.')).toHaveCount(0)
+  await search.press('Escape')
+  await pearl.click()
+  const basePanel = page.getByRole('complementary', { name: 'Base' })
+  await expect(basePanel.getByRole('heading', { level: 2 })).toHaveText('Pearl Harbor')
+  await expect(basePanel.getByRole('tab', { name: 'Air operations' })).toHaveAttribute('aria-selected', 'true')
+  // Chosen under "Ships in port", it opens on its ships.
+  await forces.getByRole('group', { name: 'Ships in port' }).getByRole('button', { name: /^Pearl Harbor/ }).click()
+  await expect(basePanel.getByRole('tab', { name: 'Ships' })).toHaveAttribute('aria-selected', 'true')
 })
 
 test('the forces list folds to a rail for something chosen on the chart, unless it is kept open', async ({ page }) => {
@@ -353,7 +382,7 @@ test('the forces list folds to a rail for something chosen on the chart, unless 
   // Opened from the rail it stays open, and choosing from the list itself doesn't fold it.
   await clickChart(page, { lat: 34.22, lon: 132.53 })
   await forces.getByRole('button', { name: 'Show forces' }).click()
-  await forces.getByRole('button', { name: /^Kure/ }).click()
+  await forces.getByRole('group', { name: 'Ships in port' }).getByRole('button', { name: /^Kure/ }).click()
   await expect(forces.getByRole('searchbox', { name: 'Search forces' })).toBeVisible()
   await forces.getByRole('button', { name: 'Hide forces' }).click()
   await expect(forces.getByRole('button', { name: 'Show forces' })).toBeVisible()
@@ -365,7 +394,7 @@ test('a task force that arrives off a port is offered the way in from its alert'
   const basePanel = page.getByRole('complementary', { name: 'Base' })
   const panel = page.getByRole('complementary', { name: 'Task force' })
   // The list brings the chart in on Pearl Harbor, which is then at its centre.
-  await page.getByRole('navigation', { name: 'Forces' }).getByRole('button', { name: /^Pearl Harbor/ }).click()
+  await page.getByRole('navigation', { name: 'Forces' }).getByRole('group', { name: 'Ships in port' }).getByRole('button', { name: /^Pearl Harbor/ }).click()
   const box = (await page.locator('canvas').boundingBox())!
   const centre = { x: box.x + box.width / 2, y: box.y + box.height / 2 }
   await expect(basePanel.getByRole('heading', { level: 2 })).toHaveText('Pearl Harbor')
