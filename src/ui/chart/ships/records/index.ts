@@ -67,6 +67,7 @@ import { ryuho } from './ryuho.ts'
 import { ryujo } from './ryujo.ts'
 import { saratogaRebuilt } from './saratoga-rebuilt.ts'
 import { sendai } from './sendai.ts'
+import { shinano } from './shinano.ts'
 import { shiratsuyu } from './shiratsuyu.ts'
 import { shokaku } from './shokaku.ts'
 import { shokaku1941 } from './shokaku-1941.ts'
@@ -168,6 +169,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   ryujo,
   'saratoga-rebuilt': saratogaRebuilt,
   sendai,
+  shinano,
   shiratsuyu,
   shokaku,
   sims: gridley,

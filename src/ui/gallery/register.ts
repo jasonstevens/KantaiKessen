@@ -59,6 +59,7 @@ const MANUALS: [RegExp, string][] = [
   [/^[^:]*FM 30-51/, 'FM 30-51 (1941)'],
   [/^[^:]*Internet Archive/, 'Internet Archive'],
   [/^[^:]*Naval Technical Mission to Japan/, 'NavTechJap'],
+  [/^[^:]*National Diet Library/, 'National Diet Library'],
   [/ONI 222-J/, 'ONI 222-J'],
   [/ONI 41-42/, 'ONI 41-42'],
   [/Recognition Pictorial Manual/, 'FM 30-50 (1943)'],
@@ -70,7 +71,7 @@ const MANUALS: [RegExp, string][] = [
  * "ise-hybrid", "shokaku-commons-1942.png" is "shokaku", "kaga-photo-1936.png" (a corrected photograph) "kaga".
  */
 function nameOfFile(file: string): string {
-  return (file.split('/').pop() ?? file).replace(/\.[a-z]+$/, '').replace(/-(oni|fm|commons|archive|navtechjap|photo)-.*$/, '').replace(/-plan$/, '')
+  return (file.split('/').pop() ?? file).replace(/\.[a-z]+$/, '').replace(/-(oni|fm|commons|archive|navtechjap|ndl|photo)-.*$/, '').replace(/-plan$/, '')
 }
 
 /** The row's name for the ship as a class's id would spell it: "Yorktown class" is "yorktown". */

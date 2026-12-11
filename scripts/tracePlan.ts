@@ -1041,6 +1041,23 @@ const SOURCES: Record<string, Source> = {
       { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
     ],
   },
+  shinano: {
+    // The Imperial Navy's general arrangement of her, sheet 1/4 (1/200), as the National Diet Library's microfilm
+    // has it (CPD-1 reel R03, frame 62; public domain): white lines on grey, levelled by 2.86 degrees on its centre
+    // line, its background flattened and its tones turned black on white, the folds painted out, halved. A line
+    // drawing of the flight deck's outline, the lifts, wires and barricades, and the island's footprint.
+    file: 'shinano-ndl-1944.png',
+    // The centre line the sheet draws through the lifts, row 2,181 of the levelled frame.
+    centre: 320.5,
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   shokaku: {
     // SnowCloudInSummer's drawing of her as of October 1942 (Wikimedia Commons, CC BY-SA 3.0), in flat colours:
     // the planked flight deck's tan, the steel's greys and the fittings' darker grey each read as a tone of its own.
