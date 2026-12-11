@@ -11,12 +11,20 @@ import type { Part, Point, ShipRecord } from '../record.ts'
  * read off the plan's pixels over a grid of hundredths of her length, as simple shapes, with heights from the side
  * view. A first tracing.
  *
- * The page draws her as refitted in 1938-39, with three funnels. It draws nine 6-inch guns: a pair abreast on the
- * forecastle, three pairs at her sides and one on the centre line aft, all in open shields; her data has eight, one
- * having been landed in the refit, with one forward on the centre line. The record follows the drawing, which may
- * be older than the refit in its guns. Two small guns at her sides by the mainmast, trained forward, are drawn as
- * light anti-aircraft guns; the three 4-inch guns her data has are not otherwise told apart in the plan.
+ * The page draws her as refitted in 1938-39, with three funnels, but with nine 6-inch guns: a pair abreast on the
+ * forecastle, three pairs at her sides and one on the centre line aft, all in open shields. That is her armament as
+ * built (Cassells, via Wikipedia; Navypedia): the refit landed one 6-inch gun (the Sea Power Centre's history of
+ * her; Cassells; Navypedia), and the Australian War Memorial's photograph of her of 1924 (C351834) notes the pair on
+ * the foredeck as "part of her original configuration", the armament being "later modified and rearranged when she
+ * was refitted in 1939". So the drawing is older than the refit in its guns, and the record departs from it there:
+ * one gun on the forecastle, on the centre line, as her data has it from photographs (`offPlan`). Two small guns at
+ * her sides by the mainmast, trained forward, are drawn as light anti-aircraft guns; the three 4-inch guns her data
+ * has are not otherwise told apart in the plan.
+ *
+ * Her length over all is 462 feet 6.5 inches (Cassells, The Capital Ships, p. 5, via Wikipedia; Navypedia's 141.0 m
+ * agrees), which the drawing is scaled to.
  */
+const refit = 'her written record: one 6-inch gun landed in her refit at Cockatoo Island of 1938-39 (the Sea Power Centre\'s history of her; Cassells, via Wikipedia, "HMAS Adelaide (1918)"; Navypedia), the pair on the foredeck being "part of her original configuration", "modified and rearranged when she was refitted in 1939" (Australian War Memorial, photograph of 1924, C351834); the one left is drawn on the centre line, as her data has it from photographs, at the pair\'s station'
 
 /** A 6-inch gun in its open shield, at the shield's middle, mirrored to port when it is at her side. */
 function sixInch(x: number, y: number, dir: 0 | 180, length: number, z: number): Part {
@@ -81,7 +89,7 @@ export const adelaide: ShipRecord = {
     { kind: 'block', id: 'bridge3', rect: [72.5, 77.2, -1.8, 1.8], z0: 36, z: 44, colour: 'upper', receives: true },
     { kind: 'block', id: 'bridge4', rect: [73, 76.8, -1.5, 1.5], z0: 44, z: 51, colour: 'upper', receives: true },
     { kind: 'block', circle: [71.2, 0, 0.9], z0: 62, z: 80, colour: 'upperLight' },
-    // The forward pair of guns abreast on the forecastle, trained forward.
-    sixInch(81, 3.4, 0, 3.6, 27),
+    // The forward gun on the forecastle, trained forward, where the drawing has a pair abreast.
+    { kind: 'gun', offPlan: { plan: 'differs', source: refit, drawn: 'a pair of 6-inch guns abreast on the forecastle', what: '6-inch gun' }, x: 81, y: 0, r: 0.85, dir: 0, length: 3.6, z: 27 },
   ],
 }

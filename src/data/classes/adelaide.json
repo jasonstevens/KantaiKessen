@@ -8,7 +8,7 @@
     "fullLoadTons": 6160
   },
   "dimensions": {
-    "lengthM": 138.8,
+    "lengthM": 141.0,
     "beamM": 14.9,
     "draughtM": 5.7
   },
@@ -129,7 +129,9 @@
   "sources": [
     "Conway's All the World's Fighting Ships 1922-1946 (1980)",
     "Wikipedia, \"HMAS Adelaide (1918)\", and the works it cites.",
-    "Royal Australian Navy, Sea Power Centre, ship history of HMAS Adelaide (I)."
+    "Royal Australian Navy, Sea Power Centre, ship history of HMAS Adelaide (I).",
+    "Navypedia, Adelaide light cruiser (1922) (Wayback Machine copy of 23 August 2025): her particulars and her refit of 1938-39.",
+    "Australian War Memorial, photograph of her entering Portsmouth, 29 September 1924 (C351834): \"the two 6 inch guns alongside each other on the foredeck, part of her original configuration\"."
   ],
-  "notes": "As converted to oil firing in 1938-39: the boilers of the forward funnel out, one 6-inch gun landed and three 4-inch anti-aircraft guns shipped. Standard and full-load displacement, fuel and endurance after the conversion are not well published: the figures are approximate (Wikipedia gives 5,560 tons normal as built), the endurance an estimate from that of her class. The placing of the eight guns (one forward, one aft, three each side) is judged from photographs. Stations along the hull are judged from profile drawings. The depth of torpedo protection and the count of machinery rooms are as near as the published plans and descriptions allow and should be read as approximate."
+  "notes": "As converted to oil firing in 1938-39: the boilers of the forward funnel out, one 6-inch gun landed and three 4-inch anti-aircraft guns shipped. Standard and full-load displacement, fuel and endurance after the conversion are not well published: the figures are approximate (Wikipedia gives 5,560 tons normal as built), the endurance an estimate from that of her class. The placing of the eight guns (one forward, one aft, three each side) is judged from photographs: she was built with nine, a pair abreast on the forecastle (the Australian War Memorial's photograph of 1924), and the refit landed one (the Sea Power Centre, Cassells, Navypedia), the pair being \"modified and rearranged\" (the AWM); FM 30-51 (December 1941) still draws nine, its drawing being older than the refit in its guns. Length over all 462 ft 6.5 in (Cassells, The Capital Ships, p. 5, via Wikipedia; Navypedia, 141.0 m), corrected from Wikipedia's infobox figure of 138.8 m (455 ft), which its own text contradicts. Stations along the hull are judged from profile drawings. The depth of torpedo protection and the count of machinery rooms are as near as the published plans and descriptions allow and should be read as approximate."
 }
