@@ -1,0 +1,125 @@
+{
+  "name": "Cleveland (1942)",
+  "navy": "unitedStates",
+  "type": "lightCruiser",
+  "asOf": "1942-07-29",
+  "displacement": {
+    "standardTons": 11744,
+    "fullLoadTons": 14131
+  },
+  "dimensions": {
+    "lengthM": 186,
+    "beamM": 20.2,
+    "draughtM": 7.5
+  },
+  "machinery": {
+    "shaftHorsepower": 100000,
+    "shafts": 4,
+    "boilers": 4,
+    "maxSpeedKnots": 32.5
+  },
+  "fuel": {
+    "tons": 2100,
+    "enduranceNmi": 8640,
+    "atKnots": 15
+  },
+  "armour": {
+    "belt": 127,
+    "deck": 51,
+    "turretFace": 165,
+    "barbette": 152,
+    "conningTower": 127
+  },
+  "layout": {
+    "boilerRooms": 4,
+    "engineRooms": 2,
+    "unitMachinery": true,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "usn-6in-47-mark-16",
+      "barrels": 3,
+      "station": 0.2,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 60
+    },
+    {
+      "name": "2",
+      "gun": "usn-6in-47-mark-16",
+      "barrels": 3,
+      "station": 0.28,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 60
+    },
+    {
+      "name": "3",
+      "gun": "usn-6in-47-mark-16",
+      "barrels": 3,
+      "station": 0.72,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 60
+    },
+    {
+      "name": "4",
+      "gun": "usn-6in-47-mark-16",
+      "barrels": 3,
+      "station": 0.8,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 60
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "usn-5in-38-mark-12",
+      "mounts": 6,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-40mm-56-bofors",
+      "mounts": 2,
+      "barrels": 4,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-40mm-56-bofors",
+      "mounts": 2,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-20mm-70-oerlikon",
+      "mounts": 13,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 4,
+    "catapults": 2,
+    "floatplane": "os2u-3"
+  },
+  "crew": 1255,
+  "sources": [
+    "Wikipedia, \"Cleveland-class cruiser\": 11,744 tons standard and 14,131 maximum; 608 ft 4 in overall, 66 ft 4 in beam; four boilers, 100,000 shp, four shafts, 32.5 knots; 8,640 nmi at 15 knots (Friedman, U.S. Cruisers, 1984, p. 479); belt 3.25-5 in, deck 2 in, turret face 6.5 in, barbettes 6 in, conning tower 2.25-5 in; complement 1,255; four floatplanes, two catapults; and its 1944-45 fit (under Vicksburg) of four quadruple and six twin 40 mm and ten 20 mm; the light guns' weight made the class top-heavy (Terzibaschitsch, Kreuzer der U.S. Navy, 1984, p. 174).",
+    "Wikipedia, \"USS Cleveland (CL-55)\" and \"USS Columbia (CL-56)\", after N. Friedman in Conway's All the World's Fighting Ships 1922-1946 (1980), p. 119: as built, two quadruple 40 mm and thirteen single 20 mm.",
+    "US Navy, Bureau of Ships, \"U.S.S. Miami CL-89, Booklet of General Plans\" (1946), Internet Archive cl89bogp1946 (the drawing record's plan): four quadruple and six twin 40 mm and ten 20 mm.",
+    "NavSource, \"CL-55 USS Cleveland\" (navsource.net/archives/04/055/04055.htm), the class's data: 28 x 40 mm, 10 x 20 mm.",
+    "R. E. Davis, \"Calling all USS Cleveland class (CL) fans\", The Ship Model Forum (shipmodels.info, 21 November 2012), a list compiled from DANFS and photographs: each ship's 40 mm as completed (Cleveland 8, Columbia, Montpelier and Denver 12, Santa Fe, Birmingham and Mobile 16, Biloxi to Astoria 20, Pasadena on 28), and four quadruple and six twin authorized on 29 April 1944. A modeller's compilation, not a published source: followed where nothing better was found.",
+    "J. Hays, \"Cleveland Class Light Cruiser History\" (okieboat.com, the USS Oklahoma City veterans' site), after Friedman's U.S. Cruisers: Cleveland completed with four twin 40 mm high on the superstructure; Columbia with two quadruple 40 mm forward of midships and two twin aft of the catapults, and fifteen 20 mm.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered: the fuel."
+  ],
+  "notes": "The first Cleveland-class ships as they joined the theatre in 1942-43, before the light-gun fit of 1944-45 (the class \"cleveland\"): Cleveland, Columbia, Montpelier, Denver, Santa Fe, Birmingham and Mobile, the round-bridge ships. Each comes to \"cleveland\" by a minor refit at a yard period of 1944-45, dated on her ship file. The fit given is Columbia's as completed (commissioned 29 July 1942, the asOf): two quadruple 40 mm forward of midships and two twin abaft the catapults (Hays; Davis), with thirteen single 20 mm (Friedman in Conway's, p. 119; Hays gives fifteen and two more at the bow in 1942). Friedman gives the two quadruple mounts without the twins. UNSURE, the ships' own differences: Cleveland was completed with four twin 40 mm high on the superstructure and no quadruple mounts (Hays, Davis), eight barrels where this gives twelve; Santa Fe, Birmingham and Mobile with two quadruple and four twin (Davis), sixteen; each also gained light guns between completion and her refit (Columbia an FH radar and more; Birmingham's refit of 1944-45 \"additional 20 mm and 40 mm gun mounts\"), not dated here. A class of its own because the ships joined in this fit; Davis's intermediate fits (12, 16, 20) are not given as refits, no source found dating them ship by ship. Everything else as the cleveland class, with its sources and caveats."
+}

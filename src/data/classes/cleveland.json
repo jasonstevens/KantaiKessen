@@ -2,7 +2,7 @@
   "name": "Cleveland",
   "navy": "unitedStates",
   "type": "lightCruiser",
-  "asOf": "1942-06-15",
+  "asOf": "1944-06-08",
   "displacement": {
     "standardTons": 11744,
     "fullLoadTons": 14131
@@ -20,7 +20,7 @@
   },
   "fuel": {
     "tons": 2100,
-    "enduranceNmi": 11000,
+    "enduranceNmi": 8640,
     "atKnots": 15
   },
   "armour": {
@@ -99,7 +99,7 @@
     },
     {
       "gun": "usn-20mm-70-oerlikon",
-      "mounts": 13,
+      "mounts": 10,
       "barrels": 1,
       "placing": "sides",
       "antiAircraft": true
@@ -113,8 +113,13 @@
   },
   "crew": 1255,
   "sources": [
-    "Wikipedia, \"Cleveland-class cruiser\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia, \"Cleveland-class cruiser\": 11,744 tons standard and 14,131 maximum; 608 ft 4 in overall, 66 ft 4 in beam; four boilers, 100,000 shp, four shafts, 32.5 knots; 8,640 nmi at 15 knots (Friedman, U.S. Cruisers, 1984, p. 479); belt 3.25-5 in, deck 2 in, turret face 6.5 in, barbettes 6 in, conning tower 2.25-5 in; complement 1,255; four floatplanes, two catapults; and its 1944-45 fit (under Vicksburg) of four quadruple and six twin 40 mm and ten 20 mm; the light guns' weight made the class top-heavy (Terzibaschitsch, Kreuzer der U.S. Navy, 1984, p. 174).",
+    "Wikipedia, \"USS Cleveland (CL-55)\" and \"USS Columbia (CL-56)\", after N. Friedman in Conway's All the World's Fighting Ships 1922-1946 (1980), p. 119: as built, two quadruple 40 mm and thirteen single 20 mm.",
+    "US Navy, Bureau of Ships, \"U.S.S. Miami CL-89, Booklet of General Plans\" (1946), Internet Archive cl89bogp1946 (the drawing record's plan): four quadruple and six twin 40 mm and ten 20 mm.",
+    "NavSource, \"CL-55 USS Cleveland\" (navsource.net/archives/04/055/04055.htm), the class's data: 28 x 40 mm, 10 x 20 mm.",
+    "R. E. Davis, \"Calling all USS Cleveland class (CL) fans\", The Ship Model Forum (shipmodels.info, 21 November 2012), a list compiled from DANFS and photographs: each ship's 40 mm as completed (Cleveland 8, Columbia, Montpelier and Denver 12, Santa Fe, Birmingham and Mobile 16, Biloxi to Astoria 20, Pasadena on 28), and four quadruple and six twin authorized on 29 April 1944. A modeller's compilation, not a published source: followed where nothing better was found.",
+    "J. Hays, \"Cleveland Class Light Cruiser History\" (okieboat.com, the USS Oklahoma City veterans' site), after Friedman's U.S. Cruisers: Cleveland completed with four twin 40 mm high on the superstructure; Columbia with two quadruple 40 mm forward of midships and two twin aft of the catapults, and fifteen 20 mm.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered: the fuel."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "The class in its fit of 1944-45, as Miami's booklet of general plans draws it: four quadruple and six twin 40 mm, ten 20 mm, the light-gun fit authorized on 29 April 1944 (Davis) and first completed in Pasadena (8 June 1944), whose day is the asOf. The ships completed earlier differed: Cleveland, Columbia, Montpelier, Denver, Santa Fe, Birmingham and Mobile, the round-bridge ships that joined in 1942-43, are the class \"cleveland-1942\" and come to this one by minor refits (dated on each ship). Biloxi, Houston, Miami, Vincennes and Astoria, completed August 1943 to May 1944, are given this class from the start: they were completed with four quadruple 40 mm and two or four twin (20 by Davis, 24 by their Wikipedia articles, Biloxi's adding 21 single 20 mm), within a pair or two of twin 40 mm of this fit, and no source found dates their last twins (UNSURE). The 20 mm count changed through the war, the singles giving way to twins in 1945 in some ships (Columbia, at San Pedro); ten singles is Miami's booklet, as NavSource gives the class. Corrected 12 December 2026 from figures entered from memory: endurance (8,640 nmi at 15 knots, Friedman), the 20 mm (13 to 10) and the asOf (1942-06-15, Cleveland's commissioning, though the fit was 1944's). UNSURE: the fuel, which no source read gives. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not known."
 }

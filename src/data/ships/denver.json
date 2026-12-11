@@ -1,8 +1,15 @@
 {
   "name": "Denver",
-  "class": "cleveland",
+  "class": "cleveland-1942",
   "navy": "unitedStates",
   "commissioned": "1942-10-15",
+  "refits": [
+    {
+      "class": "cleveland",
+      "from": "1944-04-29",
+      "days": 30
+    }
+  ],
   "joins": {
     "date": "1943-01-23",
     "base": "noumea",
@@ -28,7 +35,9 @@
   },
   "sources": [
     "Wikipedia, \"USS Denver (CL-58)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
-    "Her radar is her class's as completed, from the day she commissioned (or the day the set first went to sea, if later): by rule, not from her own record."
+    "Her radar is her class's as completed, from the day she commissioned (or the day the set first went to sea, if later): by rule, not from her own record.",
+    "Dictionary of American Naval Fighting Ships, \"Denver\" (CL-58), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs: her repairs at Mare Island from 2 January 1944, and Eniwetok on 22 June.",
+    "R. E. Davis, \"Calling all USS Cleveland class (CL) fans\", The Ship Model Forum (shipmodels.info, 21 November 2012), compiled from DANFS and photographs: the light-gun fit of 1944-45 authorized on 29 April 1944."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Her refit to the cleveland class is taken as falling in her permanent repairs at Mare Island after her torpedo damage, from 2 January 1944 until she sailed to reach Eniwetok on 22 June (DANFS): it opens on 29 April 1944, the day the fit was authorized (Davis), and its 30 days are judged to end in time for her to sail. No source found says what light guns she was given there (UNSURE). UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

@@ -1,8 +1,15 @@
 {
   "name": "Montpelier",
-  "class": "cleveland",
+  "class": "cleveland-1942",
   "navy": "unitedStates",
   "commissioned": "1942-09-09",
+  "refits": [
+    {
+      "class": "cleveland",
+      "from": "1944-08-17",
+      "days": 75
+    }
+  ],
   "joins": {
     "date": "1943-01-18",
     "base": "noumea",
@@ -28,7 +35,9 @@
   },
   "sources": [
     "Wikipedia, \"USS Montpelier (CL-57)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
-    "Her radar is her class's as completed, from the day she commissioned (or the day the set first went to sea, if later): by rule, not from her own record."
+    "Her radar is her class's as completed, from the day she commissioned (or the day the set first went to sea, if later): by rule, not from her own record.",
+    "Wikipedia, \"USS Montpelier (CL-57)\", and the Dictionary of American Naval Fighting Ships entry it follows: her overhaul in the United States from August 1944.",
+    "R. E. Davis, \"Calling all USS Cleveland class (CL) fans\", The Ship Model Forum (shipmodels.info, 21 November 2012), compiled from DANFS and photographs: the light-gun fit of 1944-45 authorized on 29 April 1944."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Her refit to the cleveland class is taken as the overhaul in the United States she left the Marianas for on 2 August 1944; she rejoined off Leyte Gulf on 25 November (Wikipedia, which shows her at the Mare Island Navy Yard in 1944). No source found gives its days or says what was fitted (UNSURE): it opens on 17 August, judged for the passage, and its 75 days are judged to have her sail at the end of October. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

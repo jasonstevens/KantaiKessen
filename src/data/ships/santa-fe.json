@@ -1,8 +1,15 @@
 {
   "name": "Santa Fe",
-  "class": "cleveland",
+  "class": "cleveland-1942",
   "navy": "unitedStates",
   "commissioned": "1942-11-24",
+  "refits": [
+    {
+      "class": "cleveland",
+      "from": "1945-04-10",
+      "days": 95
+    }
+  ],
   "joins": {
     "date": "1943-03-22",
     "base": "pearl-harbor",
@@ -28,7 +35,9 @@
   },
   "sources": [
     "Wikipedia, \"USS Santa Fe (CL-60)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
-    "Her radar is her class's as completed, from the day she commissioned (or the day the set first went to sea, if later): by rule, not from her own record."
+    "Her radar is her class's as completed, from the day she commissioned (or the day the set first went to sea, if later): by rule, not from her own record.",
+    "Wikipedia, \"USS Santa Fe (CL-60)\", and the Dictionary of American Naval Fighting Ships entry it follows: her overhaul at San Pedro, 10 April to 14 July 1945.",
+    "R. E. Davis, \"Calling all USS Cleveland class (CL) fans\", The Ship Model Forum (shipmodels.info, 21 November 2012), compiled from DANFS and photographs: the light-gun fit of 1944-45 authorized on 29 April 1944."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Her refit to the cleveland class is taken as her overhaul at San Pedro, 10 April to 14 July 1945 (Wikipedia), the only yard period of 1944-45 on record for her; no source found says what was fitted, and she may have had more 40 mm before it (UNSURE). UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

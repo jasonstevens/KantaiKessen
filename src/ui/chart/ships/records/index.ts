@@ -18,6 +18,7 @@ import { benson } from './benson.ts'
 import { brooklyn } from './brooklyn.ts'
 import { chitose } from './chitose.ts'
 import { cleveland } from './cleveland.ts'
+import { cleveland1942 } from './cleveland-1942.ts'
 import { colorado } from './colorado.ts'
 import { danae } from './danae.ts'
 import { deRuyter } from './de-ruyter.ts'
@@ -142,6 +143,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'canberra-1941': canberra1941,
   chitose,
   cleveland,
+  'cleveland-1942': cleveland1942,
   colorado,
   danae,
   'de-ruyter': deRuyter,
