@@ -318,6 +318,22 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  // FM 30-50's "Fiji Class (6 units)" sheet, cut from the page image (1 bit) and the plan enlarged threefold. The side
+  // view has no ruled heights: its waterline is the foot of her dark side (given, as the tracer finds the line printed
+  // along her side), its scale her 550 feet on the waterline.
+  fiji: {
+    file: 'fiji-fm-30-50-1943.png',
+    profile: { file: 'fiji-fm-30-50-1943-profile.png', waterlineLengthFt: 550, deck: 22, waterline: 1044 },
+    blur: 1,
+    paper: 120,
+    tolerance: 0.6,
+    spars: 6,
+    faces: { blur: 1, tolerance: 8, merge: 4, sharp: 10, minArea: 20 },
+    levels: [
+      { name: 'paper', tone: 120, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   fletcher: {
     // Sigsbee's (DD-502) booklet of general plans of 12 January 1944 (Internet Archive, public domain): the main deck
     // plan with the superstructure deck sheet's plans laid over it inside her deck edge from the after deckhouse to the
