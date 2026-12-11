@@ -6,13 +6,16 @@
   "joins": {
     "date": "1945-03-30",
     "base": "kure",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "fate": {
-    "kind": "survived"
+    "kind": "survived",
+    "date": "1945-10-05",
+    "how": "A repatriation ship after the surrender; ceded to the United States in 1947 and scrapped at Uraga"
   },
   "sources": [
-    "Wikipedia, \"Ukuru class escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Ukuru class escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort HOTAKA: Tabular Record of Movement\", https://www.combinedfleet.com/Hotaka_t.htm: completion, first assignment, fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement (combinedfleet.com): (as Hotaka) completed at the Uraga Dock on 30 March 1945, registered in the Yokosuka Naval District and attached to the Kure Guard Unit's anti-submarine training force: she joins at Kure."
 }

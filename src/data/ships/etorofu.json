@@ -5,15 +5,17 @@
   "commissioned": "1943-05-15",
   "joins": {
     "date": "1943-05-15",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "sasebo",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "survived",
-    "how": "Broken up"
+    "date": "1945-10-05",
+    "how": "Struck in October 1945; a repatriation ship, ceded to the United States in 1947 and scrapped at Kure"
   },
   "sources": [
-    "Wikipedia, \"Japanese escort ship Etorofu\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese escort ship Etorofu\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Escort Etorofu: Tabular Record of Movement\", https://www.combinedfleet.com/Etorofu_t.htm: completion, first assignment, fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement (combinedfleet.com): completed at Hitachi, Sakurajima (Osaka), on 15 May 1943 and registered in the Sasebo Naval District: she joins at Sasebo."
 }

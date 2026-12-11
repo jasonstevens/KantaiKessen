@@ -2,17 +2,20 @@
   "name": "CD-85",
   "class": "type-c-escort",
   "navy": "japan",
-  "commissioned": "1945-05-31",
+  "commissioned": "1945-03-31",
   "joins": {
-    "date": "1945-05-31",
-    "base": "kure",
-    "fix": "estimated"
+    "date": "1945-03-31",
+    "base": "maizuru",
+    "fix": "recorded"
   },
   "fate": {
-    "kind": "survived"
+    "kind": "survived",
+    "date": "1945-10-25",
+    "how": "Struck in October 1945; a repatriation ship, ceded to the Republic of China in 1947"
   },
   "sources": [
-    "Wikipedia, \"Type C escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Type C escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort CD-85: Tabular Record of Movement\", https://www.combinedfleet.com/CD-85_t.htm: completion, first assignment, fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement (combinedfleet.com): completed at Nippon Kokan, Tsurumi, on 31 March 1945 (not 31 May), having been provisionally attached to the Maizuru Naval District when numbered: she joins at Maizuru."
 }

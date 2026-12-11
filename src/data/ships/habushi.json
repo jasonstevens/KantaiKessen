@@ -6,15 +6,16 @@
   "joins": {
     "date": "1945-01-10",
     "base": "kure",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "fate": {
-    "kind": "sunk",
-    "date": "1945-04-08",
-    "how": "Habushi struck a mine on 8 April 1945 and was damaged"
+    "kind": "survived",
+    "date": "1945-10-05",
+    "how": "Mined off Woosung on 8 April 1945 and repaired at Shanghai; a repatriation ship, ceded to the United States in 1947 and scrapped"
   },
   "sources": [
-    "Wikipedia, \"Ukuru class escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Ukuru class escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort Habushi: Tabular Record of Movement\", https://www.combinedfleet.com/Habushi_t.htm: completion, first assignment, fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement (combinedfleet.com): completed at Mitsui, Tamano, on 10 January 1945, registered in the Kure Naval District and attached to the Kure Guard Unit: she joins at Kure. She was mined in April 1945 but repaired (the data had her sunk); a Type 13 air-search radar fitted on 15 January 1945 (no Type 13 in the data)."
 }

@@ -2,19 +2,20 @@
   "name": "Chiburi",
   "class": "mikura",
   "navy": "japan",
-  "commissioned": "1944-04-03",
+  "commissioned": "1944-05-13",
   "joins": {
-    "date": "1944-04-03",
+    "date": "1944-05-13",
     "base": "kure",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
     "date": "1945-01-12",
-    "how": "Sunk by USN aircraft 12 January 1945 off Cape St"
+    "how": "Sunk by Task Force 38 carrier aircraft off Cape St Jacques"
   },
   "sources": [
-    "Wikipedia, \"Mikura class escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Mikura class escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort Chiburi: Tabular Record of Movement\", https://www.combinedfleet.com/Chiburi_t.htm: completion, first assignment, fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement (combinedfleet.com): completed at Nippon Kokan, Tsurumi, on 13 May 1944 (not 3 April), registered in the Kure Naval District and assigned to the General Escort Command's First Surface Escort Division: she joins at Kure, where she arrived from Saeki on 14 May."
 }

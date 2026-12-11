@@ -6,15 +6,16 @@
   "joins": {
     "date": "1945-04-30",
     "base": "kure",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "fate": {
-    "kind": "sunk",
-    "date": "1945-08-09",
-    "how": "On 9 August 1945, Ikara struck a mine and sank"
+    "kind": "constructiveLoss",
+    "date": "1945-08-01",
+    "how": "Mined entering Nanao and towed in unnavigable; settled on the bottom there, later a breakwater at Akita"
   },
   "sources": [
-    "Wikipedia, \"Ukuru class escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Ukuru class escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort Ikara: Tabular Record of Movement\", https://www.combinedfleet.com/Ikara_t.htm: completion, first assignment, fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement (combinedfleet.com): completed at the Uraga Dock on 30 April 1945 and attached to the Kure Guard Unit's anti-submarine training force: she joins at Kure. Mined on 1 August 1945, not sunk on 9 August as the data had it."
 }

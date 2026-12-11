@@ -6,13 +6,16 @@
   "joins": {
     "date": "1945-04-07",
     "base": "kure",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "fate": {
-    "kind": "survived"
+    "kind": "survived",
+    "date": "1945-10-23",
+    "how": "Mined in Nanao Bay on 6 June 1945; a repatriation ship, ceded to the United Kingdom in 1947 and scrapped"
   },
   "sources": [
-    "Wikipedia, \"Hiburi class escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Hiburi class escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort Habuto: Tabular Record of Movement\", https://www.combinedfleet.com/Habuto_t.htm: completion, first assignment, fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement (combinedfleet.com): completed at Hitachi, Sakurajima (Osaka), on 7 April 1945 and assigned to the Kure Guard Unit: she joins at Kure."
 }

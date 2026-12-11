@@ -5,14 +5,17 @@
   "commissioned": "1943-06-28",
   "joins": {
     "date": "1943-06-28",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "yokosuka",
+    "fix": "recorded"
   },
   "fate": {
-    "kind": "survived"
+    "kind": "survived",
+    "date": "1945-10-05",
+    "how": "Struck in October 1945; a repatriation ship, ceded to the United Kingdom in 1947 and scrapped"
   },
   "sources": [
-    "Wikipedia, \"Etorofu class escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Etorofu class escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort Fukue: Tabular Record of Movement\", https://www.combinedfleet.com/Fukue_t.htm: completion, first assignment, fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement (combinedfleet.com): (as Fukue) completed at the Uraga Dock on 28 June 1943 and assigned to the Yokosuka Naval District: she joins at Yokosuka, from where she first sailed, for Truk, on 24 July."
 }

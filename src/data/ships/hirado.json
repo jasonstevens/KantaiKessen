@@ -5,16 +5,17 @@
   "commissioned": "1943-09-28",
   "joins": {
     "date": "1943-09-28",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "yokosuka",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
     "date": "1944-09-12",
-    "how": "Sunk by USS Growler on 12 September 1944, South China Sea"
+    "how": "Torpedoed by USS Growler in the South China Sea"
   },
   "sources": [
-    "Wikipedia, \"Etorofu class escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Etorofu class escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort Hirado: Tabular Record of Movement\", https://www.combinedfleet.com/Hirado_t.htm: completion, first assignment, fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement (combinedfleet.com): completed at Hitachi, Sakurajima (Osaka), on 28 September 1943, registered in the Yokosuka Naval District and assigned to the Yokosuka Guard Unit: she joins at Yokosuka."
 }
