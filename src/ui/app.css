@@ -3252,3 +3252,23 @@ button.setup-gallery:hover {
 .gallery-bar {
   gap: 8px 10px;
 }
+
+/* A task force of one ship: the force's actions and functions under her tiles, and her orders as a tab. */
+.panel-lone {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px 4px;
+}
+.panel-lone .card-functions {
+  margin: 0;
+}
+.panel-orders {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.panel-orders .field select {
+  flex: 1;
+  min-width: 0;
+}

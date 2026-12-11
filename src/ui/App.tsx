@@ -1,5 +1,5 @@
-import { Suspense, lazy, useEffect, useState } from 'react'
-import type { FlotillaView, MessageView } from '../sim/view.ts'
+import { type ReactNode, Suspense, lazy, useEffect, useState } from 'react'
+import type { FlotillaView, MessageView, ShipView, TaskForceView } from '../sim/view.ts'
 import type { Position } from '../sim/world/geometry.ts'
 import { COMPRESSIONS } from '../worker/protocol.ts'
 import { BATTLE_SCALE } from './chart/battle.ts'
@@ -10,7 +10,7 @@ import { ContactPanel } from './panels/ContactPanel.tsx'
 import { IntelligencePanel } from './panels/IntelligencePanel.tsx'
 import { WarEndDialog } from './war/WarEndDialog.tsx'
 import { WarPanel } from './war/WarPanel.tsx'
-import { ShipPanel } from './panels/ShipPanel.tsx'
+import { type LoneParts, ShipPanel } from './panels/ShipPanel.tsx'
 import { TaskForceLogistics } from './panels/TaskForceLogistics.tsx'
 import { TaskForceMission } from './panels/TaskForceMission.tsx'
 import { type TaskForceFunction, TaskForcePanel } from './panels/TaskForcePanel.tsx'
@@ -60,6 +60,15 @@ export function App() {
   const [forcesPinned, setForcesPinned] = useState(() => localStorage.getItem(FORCES_KEY) === 'pinned')
   const [forcesOpen, setForcesOpen] = useState(true)
 
+  // A task force of one ship is that ship: the simulation sends everything about her while her force is selected.
+  const selectedForce = view?.taskForces.find(taskForce => taskForce.id === selectedId)
+  const loneId = selectedForce?.ships.length === 1 ? selectedForce.ships[0]?.id : undefined
+  useEffect(() => {
+    if (loneId === undefined) return
+    sim.watch(loneId)
+    // oxlint-disable-next-line react-hooks/exhaustive-deps
+  }, [loneId])
+
   // Space pauses; plus and minus change compression. Not while typing in a field or a dialog.
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -104,6 +113,31 @@ export function App() {
     if (shipId === selectedShipId) return
     setSelectedShipId(shipId)
     sim.watch(shipId)
+  }
+
+  function shipPanel(taskForce: TaskForceView, ship: ShipView, lone?: LoneParts): ReactNode {
+    const current = view
+    if (!current) return null
+    return (
+            <ShipPanel
+              key={ship.id}
+              ship={ship}
+              taskForce={taskForce}
+              detail={current.detail?.shipId === ship.id ? current.detail : undefined}
+              marks={current.battle.marks}
+              time={current.time}
+              onBack={() => selectShip(undefined)}
+              onClose={() => select(undefined, undefined)}
+              onTakeConn={() => sim.send({ type: 'TakeConn', shipId: ship.id })}
+              onReleaseConn={() => sim.send({ type: 'ReleaseConn', shipId: ship.id })}
+              onHelm={(heading, speedKnots) => sim.send({ type: 'SetHelm', shipId: ship.id, heading, speedKnots })}
+              onTarget={mark => sim.send({ type: 'SetTarget', shipId: ship.id, mark })}
+              onFireTorpedoes={() => sim.send({ type: 'FireTorpedoes', shipId: ship.id })}
+              onDecide={(decisionId, accept) => sim.send({ type: 'Decide', shipId: ship.id, decisionId, accept })}
+              onDeferRefit={defer => sim.send({ type: 'DeferRefit', shipId: ship.id, defer })}
+              lone={lone}
+            />
+    )
   }
 
   function goTo(position: Position, scale?: number): void {
@@ -151,7 +185,9 @@ export function App() {
   const selectedBase = selected ? undefined : view.bases.find(base => base.id === selectedBaseId)
   const selectedContact = view.contacts.find(contact => contact.id === selectedContactId)
   const baseSquadrons = selectedBase ? view.squadrons.filter(squadron => 'baseId' in squadron.home && squadron.home.baseId === selectedBase.id) : []
-  const selectedShip = selected?.ships.find(ship => ship.id === selectedShipId)
+  /** A task force of one ship is commanded as that ship: her panel is the force's. */
+  const loneShip = selected?.ships.length === 1 ? selected.ships[0] : undefined
+  const selectedShip = loneShip ?? selected?.ships.find(ship => ship.id === selectedShipId)
   const foldForces = !forcesPinned && !forcesOpen && (selected !== undefined || selectedBase !== undefined || selectedContact !== undefined)
   const refusal = sim.refusal && sim.refusal.count > dismissed ? sim.refusal : undefined
   // The next number not yet used by a "Task force N" of the side's.
@@ -254,28 +290,11 @@ export function App() {
               }}
             />
           </Chart>
-          {selected && selectedShip && (
-            <ShipPanel
-              key={selectedShip.id}
-              ship={selectedShip}
-              taskForce={selected}
-              detail={view.detail?.shipId === selectedShip.id ? view.detail : undefined}
-              marks={view.battle.marks}
-              time={view.time}
-              onBack={() => selectShip(undefined)}
-              onClose={() => select(undefined, undefined)}
-              onTakeConn={() => sim.send({ type: 'TakeConn', shipId: selectedShip.id })}
-              onReleaseConn={() => sim.send({ type: 'ReleaseConn', shipId: selectedShip.id })}
-              onHelm={(heading, speedKnots) => sim.send({ type: 'SetHelm', shipId: selectedShip.id, heading, speedKnots })}
-              onTarget={mark => sim.send({ type: 'SetTarget', shipId: selectedShip.id, mark })}
-              onFireTorpedoes={() => sim.send({ type: 'FireTorpedoes', shipId: selectedShip.id })}
-              onDecide={(decisionId, accept) => sim.send({ type: 'Decide', shipId: selectedShip.id, decisionId, accept })}
-              onDeferRefit={defer => sim.send({ type: 'DeferRefit', shipId: selectedShip.id, defer })}
-            />
-          )}
-          {selected && !selectedShip && (
+          {selected && selectedShip && !loneShip && shipPanel(selected, selectedShip)}
+          {selected && (!selectedShip || loneShip) && (
             <TaskForcePanel
               key={selected.id}
+              lone={loneShip && (parts => shipPanel(selected, loneShip, parts))}
               taskForce={selected}
               taskForces={view.taskForces}
               bases={view.bases}

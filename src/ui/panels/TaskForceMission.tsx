@@ -77,7 +77,7 @@ export function TaskForceMission({ taskForce, bases, contacts, taskForces, onMis
               </div>
             </>
           )}
-          <p className="hint">The staff takes the task force there and brings it into port; "Take command" gives it back to you.</p>
+          <p className="hint">{taskForce.ships.length === 1 ? 'The staff takes her there and brings her into port; "Take command" gives her back to you.' : 'The staff takes the task force there and brings it into port; "Take command" gives it back to you.'}</p>
         </div>
       )}
     </section>

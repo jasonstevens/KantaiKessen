@@ -10,6 +10,7 @@ import { FunctionIcon, type FunctionIconName } from '../symbols/FunctionIcon.tsx
 import { SHIP_TYPE_LABELS, SHIP_TYPE_ORDER } from '../labels.ts'
 import { FlightDeck } from './FlightDeck.tsx'
 import { PanelFrame } from './PanelFrame.tsx'
+import type { LoneParts } from './ShipPanel.tsx'
 import { ShipList, damageNote, fuelPercent, shipTitle } from './ShipList.tsx'
 import { StaffMark } from '../symbols/StaffMark.tsx'
 
@@ -60,7 +61,12 @@ interface TaskForcePanelProps {
   /** What its cargo and boats can be ordered to do: land troops, patrol. */
   logisticsOrders?: ReactNode
   mission?: ReactNode
+  /** Where it is one ship: her own panel, given the force's parts, stands in place of its card. */
+  lone?: ((parts: LoneParts) => ReactNode) | undefined
 }
+
+/** The functions a force of one ship keeps as sheets: her orders and her flight deck are tabs of her panel, and she has no ships to list. */
+const LONE_FUNCTIONS: readonly TaskForceFunction[] = ['airOperations', 'supply', 'conditions']
 
 export function TaskForcePanel(props: TaskForcePanelProps) {
   const { taskForce, time } = props
@@ -93,24 +99,11 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
     ships: true,
     supply: true,
   }
-  const sheet = props.sheet !== undefined && has[props.sheet] ? props.sheet : undefined
+  const sheet = props.sheet !== undefined && has[props.sheet] && (!props.lone || LONE_FUNCTIONS.includes(props.sheet)) ? props.sheet : undefined
   const destination = taskForce.route.at(-1)
 
-  return (
-    <aside className="function-panel" aria-label="Task force">
-      <PanelFrame
-        title={taskForce.name}
-        sub={destination
-          ? <>To {formatPosition(destination)}, {formatNmi(remaining)}{under ? `, arrives ${formatTime(time + (remaining / taskForce.speedKnots) * 3600)} GMT` : ''}</>
-          : 'No destination: right-click the chart, or a base on it, to set one.'}
-        mark={taskForce.staff && <StaffMark side={taskForce.side} />}
-        tiles={[
-          { label: 'Speed', value: under ? `${taskForce.speedKnots} knots` : 'Stopped', ...(under && { note: `on ${formatBearing(taskForce.heading)}` }) },
-          ...(lowest !== undefined ? [{ label: 'Fuel', value: `${lowest}%`, note: 'lowest ship' }] : []),
-          ...(props.aircraftReady !== undefined ? [{ label: 'Aircraft', value: props.aircraftReady, note: 'ready' }] : []),
-        ]}
-        onClose={props.onClose}
-      >
+  const actions = (
+    <>
         {taskForce.outOfFuel && <p className="warning">Out of fuel: a ship's tanks are dry, and the task force can't make way.</p>}
         {taskForce.engaged && <BattleOrders taskForce={taskForce} contacts={props.contacts} time={time} onOrders={props.onOrders} onLaunchTorpedoes={props.onLaunchTorpedoes} onBattleView={props.onBattleView} />}
         {(base || alongside.length > 0) && (
@@ -121,58 +114,18 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
             ))}
           </div>
         )}
+    </>
+  )
+  const functions = (names: readonly TaskForceFunction[]) => (
         <div className="card-functions" role="group" aria-label="Functions">
-          {TASK_FORCE_FUNCTIONS.map(name => (
+          {names.map(name => (
             <button key={name} type="button" disabled={!has[name]} title={FUNCTION_LABELS[name]} aria-label={FUNCTION_LABELS[name]} aria-pressed={sheet === name} onClick={() => props.onSheet(sheet === name ? undefined : name)}>
               <FunctionIcon name={name satisfies FunctionIconName} height={name === 'flightDeck' || name === 'ships' ? 15 : 34} />
             </button>
           ))}
         </div>
-        <div className="card-ships">
-          {SHIP_TYPE_ORDER.map(type => {
-            const ofType = taskForce.ships.filter(ship => ship.type === type).sort((a, b) => a.name.localeCompare(b.name))
-            if (ofType.length === 0) return null
-            const lines = ofType.map(ship => {
-              const damage = damageNote(ship)
-              const percent = fuelPercent(ship)
-              return (
-                <div key={ship.id} className="card-ship">
-                  <button type="button" className="link" onClick={() => props.onShip(ship.id)}>{shipTitle(ship)}</button>
-                  <span>{SHIP_TYPE_LABELS[type].one}</span>
-                  <span className={percent <= 25 ? 'ship-fuel low' : 'ship-fuel'}>{percent}%</span>
-                  <i className={damage ? 'state hurt' : 'state'} title={damage ?? 'Sound'} />
-                </div>
-              )
-            })
-            if (ofType.length <= FOLD_ABOVE) return lines
-            const least = Math.min(...ofType.map(fuelPercent))
-            const hurt = ofType.filter(ship => damageNote(ship)).length
-            return (
-              <details key={type}>
-                <summary className="card-ship">
-                  <b>{ofType.length} {SHIP_TYPE_LABELS[type].many.toLowerCase()}</b>
-                  <span />
-                  <span className={least <= 25 ? 'ship-fuel low' : 'ship-fuel'}>{least}%</span>
-                  <i className={hurt > 0 ? 'state hurt' : 'state'} title={hurt > 0 ? `${hurt} damaged` : 'Sound'} />
-                </summary>
-                {lines}
-              </details>
-            )
-          })}
-        </div>
-      </PanelFrame>
-      {sheet && (
-        <section className="sheet" aria-label={FUNCTION_LABELS[sheet]}>
-          <header>
-            <h3>{FUNCTION_LABELS[sheet]} <span className="sheet-of">· {taskForce.name}</span></h3>
-            <button type="button" className="panel-close" aria-label="Close" title="Close" onClick={() => props.onSheet(undefined)}>
-              <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden>
-                <path d="M6 6L18 18M18 6L6 18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
-              </svg>
-            </button>
-          </header>
-          <div className="sheet-body">
-            {sheet === 'orders' && (
+  )
+  const orders = (
               <>
                 {props.mission}
                 <section>
@@ -216,7 +169,72 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
                 </section>
                 {props.logisticsOrders}
               </>
-            )}
+  )
+
+  return (
+    <aside className="function-panel" aria-label="Task force">
+      {props.lone ? props.lone({ actions, functions: functions(LONE_FUNCTIONS), orders, mark: taskForce.staff && <StaffMark side={taskForce.side} /> }) : (
+      <PanelFrame
+        title={taskForce.name}
+        sub={destination
+          ? <>To {formatPosition(destination)}, {formatNmi(remaining)}{under ? `, arrives ${formatTime(time + (remaining / taskForce.speedKnots) * 3600)} GMT` : ''}</>
+          : 'No destination: right-click the chart, or a base on it, to set one.'}
+        mark={taskForce.staff && <StaffMark side={taskForce.side} />}
+        tiles={[
+          { label: 'Speed', value: under ? `${taskForce.speedKnots} knots` : 'Stopped', ...(under && { note: `on ${formatBearing(taskForce.heading)}` }) },
+          ...(lowest !== undefined ? [{ label: 'Fuel', value: `${lowest}%`, note: 'lowest ship' }] : []),
+          ...(props.aircraftReady !== undefined ? [{ label: 'Aircraft', value: props.aircraftReady, note: 'ready' }] : []),
+        ]}
+        onClose={props.onClose}
+      >
+        {actions}
+        {functions(TASK_FORCE_FUNCTIONS)}
+        <div className="card-ships">
+          {SHIP_TYPE_ORDER.map(type => {
+            const ofType = taskForce.ships.filter(ship => ship.type === type).sort((a, b) => a.name.localeCompare(b.name))
+            if (ofType.length === 0) return null
+            const lines = ofType.map(ship => {
+              const damage = damageNote(ship)
+              const percent = fuelPercent(ship)
+              return (
+                <div key={ship.id} className="card-ship">
+                  <button type="button" className="link" onClick={() => props.onShip(ship.id)}>{shipTitle(ship)}</button>
+                  <span>{SHIP_TYPE_LABELS[type].one}</span>
+                  <span className={percent <= 25 ? 'ship-fuel low' : 'ship-fuel'}>{percent}%</span>
+                  <i className={damage ? 'state hurt' : 'state'} title={damage ?? 'Sound'} />
+                </div>
+              )
+            })
+            if (ofType.length <= FOLD_ABOVE) return lines
+            const least = Math.min(...ofType.map(fuelPercent))
+            const hurt = ofType.filter(ship => damageNote(ship)).length
+            return (
+              <details key={type}>
+                <summary className="card-ship">
+                  <b>{ofType.length} {SHIP_TYPE_LABELS[type].many.toLowerCase()}</b>
+                  <span />
+                  <span className={least <= 25 ? 'ship-fuel low' : 'ship-fuel'}>{least}%</span>
+                  <i className={hurt > 0 ? 'state hurt' : 'state'} title={hurt > 0 ? `${hurt} damaged` : 'Sound'} />
+                </summary>
+                {lines}
+              </details>
+            )
+          })}
+        </div>
+      </PanelFrame>
+      )}
+      {sheet && (
+        <section className="sheet" aria-label={FUNCTION_LABELS[sheet]}>
+          <header>
+            <h3>{FUNCTION_LABELS[sheet]} <span className="sheet-of">· {taskForce.name}</span></h3>
+            <button type="button" className="panel-close" aria-label="Close" title="Close" onClick={() => props.onSheet(undefined)}>
+              <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden>
+                <path d="M6 6L18 18M18 6L6 18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+              </svg>
+            </button>
+          </header>
+          <div className="sheet-body">
+            {sheet === 'orders' && orders}
             {sheet === 'airOperations' && props.air}
             {sheet === 'flightDeck' && carriers.map(ship => (
               <section key={ship.id} className="sheet-carrier">

@@ -597,3 +597,20 @@ everything. For the Allies, to be fair, it probably should be a US flag but I'm 
   the line is cut with an ellipsis, shown whole on hover. No "rebuilt from". Where its picture came from is no longer said in the list (the user's call:
   "I don't need to care ... in the list at least, where the images come from"); the class's own page still says.
 
+## A task force of one ship (11 December 2026)
+
+The user's call, 11 December 2026: single-ship task forces "should probably command just like they're a single ship
+rather than using the task force interface. It doesn't make sense to have to click into the ship to see its details";
+option B of the mockup ("Implement B").
+
+- Selecting a task force of one ship opens her own panel in place of the force's card: her name, class and picture,
+  the force's name after her class where it differs from hers, and no way back, as there is no card behind her.
+- Under her tiles: the force's warnings, "Enter port at {port}" and "Join {force}", and the three functions that
+  still open as sheets ("Air operations", "Supply", "Conditions"). "Orders" and "Flight deck" are her tabs, and
+  there are no ships to list.
+- Her tabs: "Orders" first (mission, speed, destination, and a convoy's, landing's or patrol's orders), then "Conn",
+  "Armament", "Damage control" and a carrier's "Flight deck". She opens on "Orders", or on "Conn" in action (my
+  call, offered with B).
+- It is how she is shown only: she is still a task force in the simulation, so orders, saves and the staff are as
+  they were. When a second ship joins, the force's card is back (`TaskForcePanel`'s `lone`, `ShipPanel`'s `lone`).
+

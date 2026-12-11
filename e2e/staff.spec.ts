@@ -29,8 +29,10 @@ test('a task force is handed to the staff and taken back, and alerts are set apa
   await basePanel.locator('.ship-name', { hasText: 'Argonaut' }).getByRole('checkbox').check()
   await basePanel.getByLabel('Name').fill('Argonaut alone')
   await basePanel.getByRole('button', { name: 'Form task force (1)' }).click()
-  await expect(panel.getByRole('heading', { level: 2 })).toHaveText('Argonaut alone')
-  await panel.getByRole('group', { name: 'Functions' }).getByRole('button', { name: 'Orders' }).click()
+  // A task force of one ship is her own panel, the force's name under hers and its orders her first tab.
+  await expect(panel.getByRole('heading', { level: 2 })).toContainText('USS Argonaut')
+  await expect(panel).toContainText('Argonaut alone')
+  await expect(panel.getByRole('tab', { name: 'Orders' })).toHaveAttribute('aria-selected', 'true')
   const mission = panel.getByRole('region', { name: 'Mission' })
   // The nearest port is offered first.
   await expect(mission.getByLabel('Port')).toHaveValue('pearl-harbor')
@@ -38,7 +40,7 @@ test('a task force is handed to the staff and taken back, and alerts are set apa
   await expect(mission).toContainText(/Returning to Pearl Harbor.*\. The staff is running this task force\./)
   // Its panel wears the staff mark beside its name, which stays its own.
   await expect(panel.getByRole('img', { name: 'Run by the staff' })).toBeVisible()
-  await expect(panel.getByRole('heading', { level: 2 })).toHaveText('Argonaut alone')
+  await expect(panel).toContainText('Argonaut alone')
   await expect(forces.getByText('Staff operations')).toBeVisible()
 
   // Taking command gives it back.
