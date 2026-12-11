@@ -101,7 +101,8 @@
 - **As built (step 4):**
   - The game opens on the setup screen: "New war" with "Start date" and "Side", and "Saved games" with each
     save's "Load" and "Delete". "New war" in the top bar replaces the war in progress.
-  - The forces tree, down the left: "Task forces" (each with its number of ships, or "Out of fuel"), "Ships in
+  - The forces tree, down the left: "Task forces" (each with its number of ships, or "Out of fuel"; since 12
+    December 2026 in groups by kind, "The forces list sorted by kind"), "Ships in
     port" (each base with ships, and how many are laid up) and "Outside the theatre" (ships due, with the base and
     day). Choosing a task force or base selects it and centres the chart on it, coming in closer if the whole
     theatre was showing.
@@ -376,8 +377,9 @@ palette of its own. No sound in this plan.
 - **Task force panel:** what it carries, a convoy's run, "Troops aboard", "Small craft in company", and "Land
   troops at" the enemy base it lies off. A submarine force has "Patrol": "Station" (where she is, or one of the
   staff's stations), "Radius (nautical miles)", "Hunt", "Order patrol" and "End patrol".
-- **Forces tree:** "Staff convoys" and "Staff submarine patrols" are lists of their own, closed until wanted, and
-  "Left to the staff" under them has "Convoys" and "Submarine patrols".
+- **Forces tree:** "Staff convoys" and "Staff submarine patrols" were lists of their own, closed until wanted (since
+  12 December 2026 the staff's forces sit in the groups with the player's: "The forces list sorted by kind"), and
+  "Left to the staff" under the list has "Convoys" and "Submarine patrols".
 - **Drawing is cut to the canvas (5 December 2026).** The sea, the grid, the equator and tropics and routes are
   clipped to the canvas, with a 40-pixel margin, before they are drawn (`clipExtent` on the projection in
   `drawChart`). Without it the chart slowed badly between zooms of about 22,000 and 150,000 even over open sea
@@ -411,8 +413,9 @@ palette of its own. No sound in this plan.
   "Intercept" a contact.
 - A carrier force the staff has sent out reads "Seeking battle with the carriers of contact 12, then back to
   Truk." or "Standing off Midway to strike the enemy's landing there, then back to Pearl Harbor."
-- The forces tree lists the staff's forces on missions under "Staff operations", beside "Staff convoys" and
-  "Staff submarine patrols".
+- The forces tree listed the staff's forces on missions under "Staff operations", beside "Staff convoys" and
+  "Staff submarine patrols" (since 12 December 2026 they sit in the groups with the player's: "The forces list
+  sorted by kind").
 - A new kind of message, "Order from the staff" (group "Movement"), says what the staff has sent and where.
 - "Air operations" shows a squadron under strength as "9 of 18", its crews as "Green", "Trained" or "Veteran" under
   "Crews", and "Working up" under "Ready" while it learns a type it has just been given.
@@ -591,6 +594,33 @@ ideas there." How it folds is my call, offered as the recommendation and built o
   (`kantai-kessen.forces`). "Hide forces" beside it folds the list by hand while something is selected.
 - The browser tests run with it kept open (`playwright.config.ts`), and one test unpins it.
 
+## The forces list sorted by kind (12 December 2026)
+
+The user approved the arrangement in a mockup ("list A"), in place of one list of task forces and the staff's lists
+apart (`src/ui/shell/ForcesTree.tsx`, the grouping in `src/ui/shell/forceGroups.ts`).
+
+- The task forces at sea are in groups, in this order, each a list that can be closed, with its count, open as the
+  war opens, and left out when it has nothing in it: "Carrier forces", "Surface forces", "Convoys and escorts",
+  "Submarines". Then "Air groups", "Ships in port" and "Outside the theatre" (closed until wanted, as before).
+  - "Carrier forces": a task force with an aircraft carrier of any size (fleet, light or escort; a seaplane carrier
+    doesn't count, my call).
+  - "Submarines": a force of submarines only.
+  - "Convoys and escorts": a convoy the staff runs, or a force with transports, cargo ships or tankers in it.
+  - "Surface forces": every other.
+  - A force that fits more than one goes to the first it fits of carriers, submarines only, convoys and escorts,
+    surface (my call): a carrier escorting a convoy is a carrier force.
+- The staff's forces sit in the same groups as the player's, each with the staff mark after its name. There are no
+  lists of the staff's own.
+- A task force of one ship is her title alone; the force's own name isn't written after it. A search still finds her
+  by the force's name.
+- "Air groups": one row for each of the side's bases with aircraft, by name: the base's name, and under it its
+  aircraft by role, each role's count the strength of its squadrons there ("Fighters 24 · Dive bombers 18 ·
+  Flying boats 12"; fighters, then dive, torpedo and level bombers, then flying boats and floatplanes). A carrier's
+  aircraft are with her force, not here. Choosing a row selects the base, as choosing it under "Ships in port" does,
+  and opens its panel on "Air operations". A search finds a row by the base's name, a role or an aircraft's name.
+- Within a group the rows are by name. Search, the rail, pinning, selection, the "Out of fuel" note and the ship
+  type pictures are as they were; the rail's count of task forces at sea counts the staff's forces too.
+
 ## Flags (11 December 2026)
 
 The user's call, 11 December 2026: "Something I want to introduce in general is to have an Allies versus Japanese
@@ -634,8 +664,8 @@ option B of the mockup ("Implement B").
 - It is how she is shown only: she is still a task force in the simulation, so orders, saves and the staff are as
   they were. When a second ship joins, the force's card is back (`TaskForcePanel`'s `lone`, `ShipPanel`'s `lone`).
 - She is her own title everywhere the force would be named (the user's call, 11 December 2026): on the chart
-  ("USS Argonaut", not the force's name), and in the forces list, where the force's name follows hers on the same
-  line, smaller and dimmer, where it differs from hers (cut with an ellipsis where it is too long, whole on hover).
-  The list sorts and searches by what it shows (`forceTitle` in `src/ui/panels/ShipList.tsx`).
+  ("USS Argonaut", not the force's name), and in the forces list, where since 12 December 2026 her title stands
+  alone, the force's name no longer after it ("The forces list sorted by kind"). The list sorts by what it shows
+  (`forceTitle` in `src/ui/panels/ShipList.tsx`), and a search finds her by the force's name as well as her own.
 - Her "Supply" sheet gives her fuel as a bare percentage, not "in the lowest ship".
 

@@ -20,7 +20,7 @@ test('a refit due at a yard is shown in her base\'s ship list, and put off and t
   canberra.base = 'sydney'
   await loadWar(page, state, 'allies', 'Canberra at Sydney')
 
-  await page.getByRole('navigation', { name: 'Forces' }).getByRole('button', { name: /^Sydney/ }).click()
+  await page.getByRole('navigation', { name: 'Forces' }).getByRole('group', { name: 'Ships in port' }).getByRole('button', { name: /^Sydney/ }).click()
   const row = page.getByRole('complementary', { name: 'Base' }).getByRole('listitem').filter({ hasText: 'Canberra' })
   await expect(row).toContainText('Refit due: Kent class (Canberra, not reconstructed) (105 days)')
   const defer = row.getByRole('button', { name: 'Defer refit' })

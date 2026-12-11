@@ -209,7 +209,8 @@ None recorded.
   - Fuelling at sea and bases' own stocks of fuel came with step 8.
   - Missions, formations and ammunition in the task force panel, and the base panel's facilities, stores and
     repair queue, come with the steps that model them.
-  - The forces tree's air groups, submarines and convoys, and its marking of what the staff runs.
+  - The forces tree's air groups, submarines and convoys, and its marking of what the staff runs: done 12 December
+    2026 ("The forces list sorted by kind" in `doc/interface.md`).
 - **Step 5, detection:** done for ships and bases, with generated weather. Each side sees of the other only its
   contacts. Still to come in it, with the steps that bring what they need:
   - Real weather ("Roadmapped for later").

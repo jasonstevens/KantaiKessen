@@ -674,6 +674,11 @@ dd {
   color: var(--ink-dim);
 }
 
+/* An air group's count of a role never breaks across lines. */
+.forces-air-role {
+  white-space: nowrap;
+}
+
 .forces .hint {
   padding: 0 12px 8px 24px;
   font-size: 12px;
@@ -2962,24 +2967,6 @@ button:focus-visible {
 .log-line .staff-mark {
   align-self: center;
 }
-/* A force of one ship is listed as her; the force's own name follows hers, smaller. */
-.forces-name {
-  max-width: 100%;
-}
-.forces-title {
-  flex: none;
-  white-space: nowrap;
-}
-.forces-of {
-  min-width: 0;
-  overflow: hidden;
-  font-size: 12px;
-  font-weight: 400;
-  color: var(--ink-dim);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 /* The flight deck drawn on the carrier's own picture: sea round her, her hangar opened out below. */
 .deck-drawing {
   position: relative;

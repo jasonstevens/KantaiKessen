@@ -19,6 +19,26 @@ export const ROLE_LABELS: Record<AircraftRole, string> = {
   torpedoBomber: 'Torpedo bomber',
 }
 
+/** Several of a role, as the forces list's air groups count them. One per line, in name order. */
+export const ROLE_LABELS_MANY: Record<AircraftRole, string> = {
+  diveBomber: 'Dive bombers',
+  fighter: 'Fighters',
+  floatplane: 'Floatplanes',
+  flyingBoat: 'Flying boats',
+  levelBomber: 'Bombers',
+  torpedoBomber: 'Torpedo bombers',
+}
+
+/** The order roles are counted in: fighters, then the bombers, then those that search. */
+export const ROLE_ORDER: readonly AircraftRole[] = [
+  'fighter',
+  'diveBomber',
+  'torpedoBomber',
+  'levelBomber',
+  'flyingBoat',
+  'floatplane',
+]
+
 /** One per line, in name order. */
 export const ROLE_COLOURS: Record<AircraftRole, string> = {
   diveBomber: '#f2b84b',

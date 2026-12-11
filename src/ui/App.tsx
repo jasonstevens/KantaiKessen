@@ -39,6 +39,8 @@ export function App() {
   const { view, paused, compression, setPaused, setCompression } = sim
   const [selectedId, setSelectedId] = useState<number>()
   const [selectedBaseId, setSelectedBaseId] = useState<string>()
+  /** A base chosen from "Air groups" opens on its air operations; counted, so choosing it again opens them again. */
+  const [baseOnAir, setBaseOnAir] = useState<{ id: string; times: number }>()
   const [selectedContactId, setSelectedContactId] = useState<number>()
   const [selectedShipId, setSelectedShipId] = useState<string>()
   const [intelligence, setIntelligence] = useState(false)
@@ -99,6 +101,7 @@ export function App() {
     setSelectedId(taskForceId)
     setSelectedBaseId(baseId)
     setSelectedContactId(contactId)
+    setBaseOnAir(undefined)
     selectShip(undefined)
     if (taskForceId !== undefined || baseId !== undefined || contactId !== undefined) {
       setIntelligence(false)
@@ -247,6 +250,13 @@ export function App() {
             const base = view.bases.find(candidate => candidate.id === id)
             if (base) goTo(base.position)
           }}
+          onAirGroup={id => {
+            select(undefined, id)
+            setBaseOnAir({ id, times: (baseOnAir?.times ?? 0) + 1 })
+            setForcesOpen(true)
+            const base = view.bases.find(candidate => candidate.id === id)
+            if (base) goTo(base.position)
+          }}
         />
         <div className="centre">
         <main className="main">
@@ -352,8 +362,9 @@ export function App() {
           )}
           {selectedBase && (
             <BasePanel
-              key={selectedBase.id}
+              key={baseOnAir?.id === selectedBase.id ? `${selectedBase.id} air ${baseOnAir.times}` : selectedBase.id}
               base={selectedBase}
+              {...(baseOnAir?.id === selectedBase.id && { openOn: 'air' as const })}
               side={view.side}
               suggestedName={suggestedName}
               aircraftReady={baseSquadrons.length > 0 ? baseSquadrons.reduce((sum, squadron) => sum + squadron.ready, 0) : undefined}

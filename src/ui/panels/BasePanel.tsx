@@ -25,11 +25,13 @@ interface BasePanelProps {
   /** Its air operations, where the side has aircraft there, and how many of them are free to fly. */
   air?: ReactNode
   aircraftReady?: number | undefined
+  /** The tab it opens on: "Ships" unless told otherwise. */
+  openOn?: BaseTab
   onClose: () => void
 }
 
 /** The base panel's tabs. One per line, in the order they are shown. */
-type BaseTab =
+export type BaseTab =
   | 'ships'
   | 'air'
   | 'stocks'
@@ -49,7 +51,7 @@ export function BasePanel(props: BasePanelProps) {
   const sailing = picked.length + merchants
   const hasCargo = base.shipping.length > 0 || base.garrison.length > 0 || flotillas.length > 0
   const own = base.side === side
-  const [tab, setTab] = useState<BaseTab>('ships')
+  const [tab, setTab] = useState<BaseTab>(props.openOn === 'air' && props.aircraftReady === undefined ? 'ships' : (props.openOn ?? 'ships'))
   const tabs: PanelTab<BaseTab>[] = own
     ? [
         { id: 'ships', label: 'Ships' },
