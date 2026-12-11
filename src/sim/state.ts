@@ -263,6 +263,8 @@ export interface SimState {
   seed: number
   /** The scenario the war opened from, where it opened from one. */
   scenario?: string
+  /** The what-ifs chosen at its start, whose ships come into it (`doc/simulation/what-ifs.md`). */
+  whatIfs?: string[]
   /** The side a player commands, whose task forces wait for orders in battle; every other task force fights on its own. */
   human?: Side
   /** Ships are close enough to fight, or shells or torpedoes are on their way, so the war steps a second at a time. */

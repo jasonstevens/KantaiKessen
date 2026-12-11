@@ -15,13 +15,23 @@ export interface ScenarioChoice {
   startTime: SimTime
 }
 
+/** A what-if a war can be started with: ships that never came, brought in on its side. */
+export interface WhatIfChoice {
+  id: string
+  name: string
+  side: Side
+  summary: string
+  /** The ships it brings, by name, and the day each arrives. */
+  ships: { name: string; arrives: SimTime }[]
+}
+
 /** One member per line, in name order. */
 export type ToWorker =
   | { type: 'alertSettings'; settings: AlertSettings }
   | { type: 'command'; command: Command }
   | { type: 'init'; mask: ArrayBuffer }
   | { type: 'load'; state: SimState; side: Side }
-  | { type: 'new'; seed: number; side: Side; scenario: string }
+  | { type: 'new'; seed: number; side: Side; scenario: string; whatIfs: string[] }
   | { type: 'save'; requestId: number }
   | { type: 'time'; paused?: boolean; compression?: number }
   | { type: 'watch'; shipId: string | undefined }
@@ -31,5 +41,5 @@ export type FromWorker =
   | { type: 'alerts'; alerts: { message: MessageView; action: AlertAction }[] }
   | { type: 'refused'; reason: string }
   | { type: 'saved'; requestId: number; state: SimState; side: Side }
-  | { type: 'scenarios'; scenarios: ScenarioChoice[] }
+  | { type: 'scenarios'; scenarios: ScenarioChoice[]; whatIfs: WhatIfChoice[] }
   | { type: 'view'; view: SideView; paused: boolean; compression: number }

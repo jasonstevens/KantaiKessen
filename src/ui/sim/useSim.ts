@@ -5,7 +5,7 @@ import type { Side } from '../../sim/unit/taskForce.ts'
 import type { MessageView, SideView } from '../../sim/view.ts'
 import { createLandMask, type LandMask } from '../../sim/world/landMask.ts'
 import { type AlertAction, type AlertSettings, readAlertSettings } from '../../worker/alerts.ts'
-import type { FromWorker, ScenarioChoice, ToWorker } from '../../worker/protocol.ts'
+import type { FromWorker, ScenarioChoice, ToWorker, WhatIfChoice } from '../../worker/protocol.ts'
 
 /** Something the player is being told of, until they dismiss it. */
 export interface Alert {
@@ -40,6 +40,8 @@ export interface Sim {
   mask: LandMask | undefined
   /** The scenarios a war can open from. */
   scenarios: ScenarioChoice[]
+  /** The what-ifs a war can be started with. */
+  whatIfs: WhatIfChoice[]
   paused: boolean
   compression: number
   /** The last refusal from the simulation, with a count so the same reason shows again. */
@@ -55,7 +57,7 @@ export interface Sim {
   /** Names the ship the player has open, which the view then carries in full. */
   watch: (shipId: string | undefined) => void
   /** Opens a new war from a scenario, in place of the one in progress. */
-  newWar: (scenario: string, side: Side) => void
+  newWar: (scenario: string, side: Side, whatIfs: string[]) => void
   /** The war's whole state as it is now, for saving. */
   snapshot: () => Promise<SavedState>
   load: (saved: SavedState) => void
@@ -69,6 +71,7 @@ export function useSim(): Sim {
   const [view, setView] = useState<SideView>()
   const [mask, setMask] = useState<LandMask>()
   const [scenarios, setScenarios] = useState<ScenarioChoice[]>([])
+  const [whatIfs, setWhatIfs] = useState<WhatIfChoice[]>([])
   const [paused, setPausedState] = useState(true)
   const [compression, setCompressionState] = useState(60)
   const [refusal, setRefusal] = useState<{ reason: string; count: number }>()
@@ -97,6 +100,7 @@ export function useSim(): Sim {
           break
         case 'scenarios':
           setScenarios(message.scenarios)
+          setWhatIfs(message.whatIfs)
           break
         case 'view':
           setView(message.view)
@@ -124,9 +128,9 @@ export function useSim(): Sim {
   const setPaused = useCallback((value: boolean) => post({ type: 'time', paused: value }), [post])
   const setCompression = useCallback((value: number) => post({ type: 'time', compression: value }), [post])
   const watch = useCallback((shipId: string | undefined) => post({ type: 'watch', shipId }), [post])
-  const newWar = useCallback((scenario: string, side: Side) => {
+  const newWar = useCallback((scenario: string, side: Side, whatIfs: string[]) => {
     setAlerts([])
-    post({ type: 'new', seed: Date.now() >>> 0, side, scenario })
+    post({ type: 'new', seed: Date.now() >>> 0, side, scenario, whatIfs })
   }, [post])
   const load = useCallback((saved: SavedState) => {
     setAlerts([])
@@ -148,5 +152,5 @@ export function useSim(): Sim {
     post({ type: 'save', requestId })
   }), [post])
 
-  return { ready: mask !== undefined && scenarios.length > 0, view, mask, scenarios, paused, compression, refusal, alerts, dismissAlerts, alertSettings, setAlertSettings, send, setPaused, setCompression, watch, newWar, snapshot, load }
+  return { ready: mask !== undefined && scenarios.length > 0, view, mask, scenarios, whatIfs, paused, compression, refusal, alerts, dismissAlerts, alertSettings, setAlertSettings, send, setPaused, setCompression, watch, newWar, snapshot, load }
 }

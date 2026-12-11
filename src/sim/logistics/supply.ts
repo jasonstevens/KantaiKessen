@@ -175,6 +175,7 @@ export function unload(state: SimState, world: World, taskForce: TaskForce, base
 const REAR: Record<Navy, string[]> = {
   australia: ['sydney', 'melbourne', 'fremantle'],
   britain: ['colombo', 'bombay', 'karachi'],
+  germany: ['penang', 'singapore', 'kure'],
   japan: ['kure', 'yokosuka', 'sasebo'],
   netherlands: ['surabaya', 'fremantle', 'colombo'],
   newZealand: ['auckland', 'wellington', 'sydney'],

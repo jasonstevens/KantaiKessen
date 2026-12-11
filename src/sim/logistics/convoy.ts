@@ -319,6 +319,7 @@ export function hourOfConvoys(state: SimState, world: World): void {
 const FUELS_AT_SEA_FROM: Record<Navy, string> = {
   australia: '1945-01-01',
   britain: '1945-01-01',
+  germany: '1941-01-01',
   japan: '1941-01-01',
   netherlands: '1945-01-01',
   newZealand: '1945-01-01',

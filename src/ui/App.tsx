@@ -19,6 +19,7 @@ import { SaveDialog } from './save/SaveDialog.tsx'
 import { type SaveSummary, readSave, writeSave } from './save/saves.ts'
 import { NewWarDialog } from './setup/NewWarDialog.tsx'
 import { SetupScreen } from './setup/SetupScreen.tsx'
+import type { WarChosen } from './setup/WarChoice.tsx'
 import { AlertSettingsDialog } from './shell/AlertSettingsDialog.tsx'
 import { Alerts } from './shell/Alerts.tsx'
 import { CHART_LAYERS, type ChartLayer, ChartLayers } from './shell/ChartLayers.tsx'
@@ -157,9 +158,9 @@ export function App() {
     sim.load({ state, side: save.side })
   }
 
-  function startWar(scenario: string, side: 'allies' | 'japan'): void {
+  function startWar(chosen: WarChosen): void {
     select(undefined, undefined)
-    sim.newWar(scenario, side)
+    sim.newWar(chosen.scenario, chosen.side, chosen.whatIfs)
   }
 
   if (!sim.ready) return <p className="loading">Loading the chart…</p>
@@ -170,7 +171,7 @@ export function App() {
       </Suspense>
     )
   }
-  if (!view) return <SetupScreen scenarios={sim.scenarios} onStart={startWar} onLoad={loadSave} onGallery={() => setGallery(true)} />
+  if (!view) return <SetupScreen scenarios={sim.scenarios} whatIfs={sim.whatIfs} onStart={startWar} onLoad={loadSave} onGallery={() => setGallery(true)} />
 
   const current = view
   /** The chart goes to a message's place, and what it speaks of is selected. */
@@ -478,7 +479,7 @@ export function App() {
         </div>
       )}
       {dialog === 'alerts' && <AlertSettingsDialog settings={sim.alertSettings} onChange={sim.setAlertSettings} onClose={() => setDialog(undefined)} />}
-      {dialog === 'newWar' && <NewWarDialog scenarios={sim.scenarios} onClose={() => setDialog(undefined)} onStart={startWar} />}
+      {dialog === 'newWar' && <NewWarDialog scenarios={sim.scenarios} whatIfs={sim.whatIfs} onClose={() => setDialog(undefined)} onStart={startWar} />}
       {dialog === 'load' && <LoadDialog onClose={() => setDialog(undefined)} onLoad={loadSave} />}
     </div>
   )

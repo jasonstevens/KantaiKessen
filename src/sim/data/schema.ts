@@ -19,7 +19,7 @@ const sourced = {
   notes: z.string().optional(),
 }
 
-export const NAVIES = ['australia', 'britain', 'japan', 'netherlands', 'newZealand', 'unitedStates'] as const
+export const NAVIES = ['australia', 'britain', 'germany', 'japan', 'netherlands', 'newZealand', 'unitedStates'] as const
 const navy = z.enum(NAVIES)
 
 /** One per line, in name order. */
@@ -278,6 +278,11 @@ export const shipSchema = z.strictObject({
   joins: z.strictObject({ date, base: id, fix: z.enum(['recorded', 'estimated']) }).optional(),
   leaves: date.optional(),
   /**
+   * The what-if that brings her, for a ship that never came: she is in a war only where it is chosen at the start,
+   * and her `joins` is the day and base the what-if has her arrive (`doc/simulation/what-ifs.md`).
+   */
+  whatIf: id.optional(),
+  /**
    * The classes she could be rebuilt as, in date order: each open from a day, taking so many days, at the yards
    * named, and under a new name where she took one (`doc/simulation/logistics.md`, "Rebuilds as an order").
    */
@@ -302,6 +307,18 @@ export const shipSchema = z.strictObject({
 })
 
 const side = z.enum(['allies', 'japan'])
+
+/**
+ * A what-if chosen at the start of a war: ships of another theatre that never came, brought into this one
+ * (`doc/simulation/what-ifs.md`). Its ships are the records in `ships/` that name it.
+ */
+export const whatIfSchema = z.strictObject({
+  name: z.string().min(1),
+  side,
+  /** What went otherwise, in a sentence or two, as the choice at the start gives it. */
+  summary: z.string().min(1),
+  ...sourced,
+})
 
 export const baseSchema = z.strictObject({
   name: z.string().min(1),
@@ -539,6 +556,7 @@ export type Fate = (typeof FATES)[number]
 export type ScenarioAirGroup = z.infer<typeof scenarioAirGroup>
 export type Gun = z.infer<typeof gunSchema>
 export type Torpedo = z.infer<typeof torpedoSchema>
+export type WhatIf = z.infer<typeof whatIfSchema>
 export type ShipClass = z.infer<typeof classSchema>
 export type ShipRecord = z.infer<typeof shipSchema>
 export type Sensor = z.infer<typeof sensorSchema>
@@ -570,6 +588,7 @@ export interface GameData {
   sensors: Record<string, Sensor>
   ships: Record<string, ShipRecord>
   torpedoes: Record<string, Torpedo>
+  whatIfs: Record<string, WhatIf>
 }
 
 /**
@@ -590,4 +609,5 @@ export const DATA_KINDS = {
   sensors: sensorSchema,
   ships: shipSchema,
   torpedoes: torpedoSchema,
+  whatIfs: whatIfSchema,
 } as const

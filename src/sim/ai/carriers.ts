@@ -97,6 +97,7 @@ const STAY_SHARE = 0.7
 const PORTS_OF: Record<Navy, readonly Navy[]> = {
   australia: ['australia', 'britain', 'newZealand', 'unitedStates'],
   britain: ['australia', 'britain', 'netherlands', 'newZealand'],
+  germany: ['germany', 'japan'],
   japan: ['japan'],
   netherlands: ['australia', 'britain', 'netherlands'],
   newZealand: ['australia', 'britain', 'newZealand', 'unitedStates'],

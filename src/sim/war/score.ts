@@ -91,7 +91,8 @@ export function historyAt(data: GameData, startTime: number, time: number): Reco
     ledgers[holder].basePoints += PORT_POINTS[record.port]
   }
   for (const [id, ship] of Object.entries(data.ships)) {
-    if (!LOST.has(ship.fate.kind) || ship.fate.date === undefined) continue
+    // A ship of a what-if has no fate in this war's history to score against.
+    if (ship.whatIf !== undefined || !LOST.has(ship.fate.kind) || ship.fate.date === undefined) continue
     const when = timeOfDate(ship.fate.date)
     const type = classOf(data, id)?.type
     if (type && when >= startTime && when <= time) count(ledgers[sideOf(ship.navy)].lost, type)

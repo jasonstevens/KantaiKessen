@@ -1,6 +1,5 @@
 import { useState } from 'react'
-import type { Side } from '../../sim/unit/taskForce.ts'
-import type { ScenarioChoice } from '../../worker/protocol.ts'
+import type { ScenarioChoice, WhatIfChoice } from '../../worker/protocol.ts'
 import { SavesList } from '../save/SavesList.tsx'
 import type { SaveSummary } from '../save/saves.ts'
 import { Logo } from '../shell/Logo.tsx'
@@ -16,15 +15,16 @@ const LINE_WIDTH = LINE.reduce((most, each) => Math.max(most, each.x + each.widt
 
 interface SetupScreenProps {
   scenarios: readonly ScenarioChoice[]
-  onStart: (scenario: string, side: Side) => void
+  whatIfs: readonly WhatIfChoice[]
+  onStart: (chosen: WarChosen) => void
   onLoad: (save: SaveSummary) => Promise<void>
   onGallery: () => void
 }
 
 /** What the game opens on: start a war from a date and a side, or load a saved one. */
-export function SetupScreen({ scenarios, onStart, onLoad, onGallery }: SetupScreenProps) {
+export function SetupScreen({ scenarios, whatIfs, onStart, onLoad, onGallery }: SetupScreenProps) {
   const [chosen, setChosen] = useState<WarChosen>()
-  const value = chosen ?? { scenario: orderedScenarios(scenarios)[0]?.id ?? '', side: 'allies' }
+  const value = chosen ?? { scenario: orderedScenarios(scenarios)[0]?.id ?? '', side: 'allies', whatIfs: [] }
   return (
     <main className="setup">
       <Logo />
@@ -34,11 +34,11 @@ export function SetupScreen({ scenarios, onStart, onLoad, onGallery }: SetupScre
         aria-label="New war"
         onSubmit={event => {
           event.preventDefault()
-          onStart(value.scenario, value.side)
+          onStart(value)
         }}
       >
         <h2>New war</h2>
-        <WarChoice scenarios={scenarios} value={value} onChange={setChosen} />
+        <WarChoice scenarios={scenarios} whatIfs={whatIfs} value={value} onChange={setChosen} />
         <div className="dialog-buttons">
           <button type="submit" className="primary" disabled={!value.scenario}>Start</button>
         </div>

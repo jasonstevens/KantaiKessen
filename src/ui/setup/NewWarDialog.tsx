@@ -1,17 +1,17 @@
 import { useState } from 'react'
-import type { Side } from '../../sim/unit/taskForce.ts'
-import type { ScenarioChoice } from '../../worker/protocol.ts'
+import type { ScenarioChoice, WhatIfChoice } from '../../worker/protocol.ts'
 import { WarChoice, type WarChosen, orderedScenarios } from './WarChoice.tsx'
 
 interface NewWarDialogProps {
   scenarios: readonly ScenarioChoice[]
+  whatIfs: readonly WhatIfChoice[]
   onClose: () => void
-  onStart: (scenario: string, side: Side) => void
+  onStart: (chosen: WarChosen) => void
 }
 
 /** Chooses the start date and side of a new war, in place of the one in progress. */
-export function NewWarDialog({ scenarios, onClose, onStart }: NewWarDialogProps) {
-  const [chosen, setChosen] = useState<WarChosen>({ scenario: orderedScenarios(scenarios)[0]?.id ?? '', side: 'allies' })
+export function NewWarDialog({ scenarios, whatIfs, onClose, onStart }: NewWarDialogProps) {
+  const [chosen, setChosen] = useState<WarChosen>({ scenario: orderedScenarios(scenarios)[0]?.id ?? '', side: 'allies', whatIfs: [] })
   return (
     <div className="dialog-backdrop">
       <form
@@ -20,12 +20,12 @@ export function NewWarDialog({ scenarios, onClose, onStart }: NewWarDialogProps)
         aria-label="New war"
         onSubmit={event => {
           event.preventDefault()
-          onStart(chosen.scenario, chosen.side)
+          onStart(chosen)
           onClose()
         }}
       >
         <h2>New war</h2>
-        <WarChoice scenarios={scenarios} value={chosen} onChange={setChosen} />
+        <WarChoice scenarios={scenarios} whatIfs={whatIfs} value={chosen} onChange={setChosen} />
         <p className="hint">The war in progress is replaced. Save it first to keep it.</p>
         <div className="dialog-buttons">
           <button type="button" onClick={onClose}>Cancel</button>
