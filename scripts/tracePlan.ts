@@ -666,6 +666,19 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  katori: {
+    file: 'katori-oni-41-42.jpg',
+    profile: { file: 'katori-oni-41-42-profile.jpg', heights: [90, 75, 60, 45, 30], clear: [150, 900], deck: 26 },
+    blur: 2,
+    paper: 196,
+    tolerance: 0.8,
+    levels: [
+      { name: 'bright', tone: 208, side: 'above', minArea: 60 },
+      { name: 'light', tone: 174, side: 'above', minArea: 120 },
+      { name: 'lit', tone: 137, side: 'above', minArea: 400 },
+      { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
+    ],
+  },
   kent: {
     file: 'kent-fm-30-50-1943.jpg',
     blur: 1,

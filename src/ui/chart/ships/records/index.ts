@@ -45,6 +45,7 @@ import { jacobVanHeemskerck } from './jacob-van-heemskerck.ts'
 import { java } from './java.ts'
 import { kaga } from './kaga.ts'
 import { kagero } from './kagero.ts'
+import { katori } from './katori.ts'
 import { kent } from './kent.ts'
 import { kingGeorgeV } from './king-george-v.ts'
 import { kingGeorgeV1944 } from './king-george-v-1944.ts'
@@ -170,6 +171,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   jintsu: sendai,
   kaga,
   kagero,
+  katori,
   kent,
   'king-george-v': kingGeorgeV,
   'king-george-v-1944': kingGeorgeV1944,
