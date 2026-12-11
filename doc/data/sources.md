@@ -159,7 +159,9 @@ types' silhouettes (`art/silhouettes/README.md`).
 - Read for this: Wikipedia's "CXAM radar" (the range against ships, from "U.S. Radar: Operational Characteristics
   of Radar Classified by Tactical Application", and the ships the twenty sets went to) and NavWeaps' radar pages
   for the United States and Britain (SG, Type 273, Type 284; Type 274 and Type 277, added 11 December 2026 for the
-  King George V class of 1944-45).
+  King George V class of 1944-45; Types 271, 272 and 281, the last with Wikipedia's "Type 281 radar", added
+  12 December 2026 with Adelaide's, Canberra's, Hobart's and Warspite's own fits, the Australian ships' from
+  Navypedia and, for 1942, R. W. Madsen in the Naval Historical Review, September 2019).
 - **From memory, to be checked against a source:** the Japanese Type 21 and Type 22 (NavWeaps' Japanese radar page
   could not be fetched), and the fits of Prince of Wales, Repulse, Ise and Hyuga. Each says so in its file.
 - Where a source gives a set's year but not the day it was fitted, a stated day stands for it, noted in the file.
