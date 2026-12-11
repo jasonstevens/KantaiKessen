@@ -124,13 +124,22 @@ export function screenProjection(view: ChartView): GeoProjection {
 
 /** Where a position is on the canvas, or undefined when it is over the globe's horizon. */
 export function project(view: ChartView, position: Position): { x: number; y: number } | undefined {
+  return projector(view)(chartLon(position.lon), position.lat)
+}
+
+/**
+ * `project` made once for a view, for drawing many points: where a chart longitude and latitude are on the canvas, or
+ * undefined over the globe's horizon.
+ */
+export function projector(view: ChartView): (lon: number, lat: number) => { x: number; y: number } | undefined {
   const shape = shapeOf(view)
-  if (shape.horizon !== undefined) {
-    const fromCentre = geoDistance([chartLon(position.lon), position.lat], [-shape.rotate[0], -shape.rotate[1]]) / RADIANS
-    if (fromCentre > shape.horizon) return undefined
+  const projection = screenProjection(view)
+  const centre: [number, number] = [-shape.rotate[0], -shape.rotate[1]]
+  return (lon, lat) => {
+    if (shape.horizon !== undefined && geoDistance([lon, lat], centre) / RADIANS > shape.horizon) return undefined
+    const point = projection([lon, lat])
+    return point ? { x: point[0], y: point[1] } : undefined
   }
-  const point = screenProjection(view)([chartLon(position.lon), position.lat])
-  return point ? { x: point[0], y: point[1] } : undefined
 }
 
 /** The position under a point on the canvas, or undefined off the globe or in the middle of a morph. */

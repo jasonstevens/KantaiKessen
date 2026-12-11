@@ -50,6 +50,8 @@ export function App() {
   /** The ending the player has closed the dialog on, by its time. */
   const [endSeen, setEndSeen] = useState<number>()
   const [layers, setLayers] = useState<ReadonlySet<ChartLayer>>(new Set(CHART_LAYERS))
+  /** "Ruler": a drag on the chart measures instead of moving it. */
+  const [measuring, setMeasuring] = useState(false)
   const [dialog, setDialog] = useState<'alerts' | 'gallery' | 'save' | 'load' | 'newWar'>()
   /** The task forces there were when one was formed or detached, so the new one can be selected when it appears. */
   const [formedAmong, setFormedAmong] = useState<number[]>()
@@ -267,6 +269,12 @@ export function App() {
             flights={view.flights}
             raids={view.raids}
             flotillas={layers.has('smallCraft') ? view.flotillas : NO_FLOTILLAS}
+            layers={layers}
+            squadrons={view.squadrons}
+            searches={view.searches}
+            enemyAir={view.enemyAir}
+            weather={view.weather}
+            measuring={measuring}
             battle={view.battle}
             selectedShipId={selectedShip?.id}
             onShip={(shipId, taskForceId) => {
@@ -299,6 +307,8 @@ export function App() {
                 else next.delete(layer)
                 setLayers(next)
               }}
+              measuring={measuring}
+              onMeasuring={setMeasuring}
             />
           </Chart>
           {selected && selectedShip && !loneShip && shipPanel(selected, selectedShip)}

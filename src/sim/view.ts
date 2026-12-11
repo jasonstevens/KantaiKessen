@@ -1,4 +1,8 @@
 import { cannotRebuild, rebuildsOpen, syncRebuilds } from './logistics/rebuild.ts'
+import { type SearchView, type WeatherChart, baseRadarNmi, enemyAir, gunRangeNmi, searchViews, weatherChart } from './chartView.ts'
+import { radarFit } from './detect/contacts.ts'
+
+export type { SearchView, WeatherChart } from './chartView.ts'
 import { refitDue } from './logistics/refit.ts'
 import { type Standing, standing } from './war/score.ts'
 import { shipRecord } from './data/ships.ts'
@@ -98,6 +102,8 @@ export interface ShipView {
   beamM: number
   /** How far aft of the bow each main turret is, as a share of her length, for drawing her from above. */
   turretStations: number[]
+  /** How far her main guns reach, in nautical miles; 0 with none. */
+  gunRangeNmi: number
   outline: ShipOutline
   /** Her station in her task force out of action: nautical miles ahead and to starboard of its guide. */
   station?: { ahead: number; right: number }
@@ -375,6 +381,8 @@ export interface TaskForceView extends Omit<TaskForce, 'orders'> {
   offBase: string | undefined
   /** The troops it carries, by formation. */
   troops: TroopsView[]
+  /** How far its best radar set finds a large ship, in nautical miles; 0 with none. */
+  radarNmi: number
 }
 
 /** So many men of a formation. */
@@ -442,6 +450,8 @@ export interface BaseView {
   building?: number
   /** A fight ashore: whose landing it is, and for the side whose men they are, how many are left. */
   ashore?: { side: Side; men?: number }
+  /** Its air warning radar's range in nautical miles, where it has one working: only for the side that holds it. */
+  radarNmi?: number
 }
 
 /** A ship of the viewing side still outside the theatre. */
@@ -478,6 +488,12 @@ export interface SideView {
   staff: { convoys: boolean; operations: boolean; submarines: boolean }
   /** The ship the player is looking at, in full. */
   detail?: ShipDetail
+  /** The side's air searches, ordered or being flown. */
+  searches: SearchView[]
+  /** The enemy's airfields the side knows of, and how far bombers reach from them as it may reckon it from the types in service. */
+  enemyAir: { radiusNmi: number; baseIds: string[] } | undefined
+  /** The weather across the chart, this hour. */
+  weather: WeatherChart
 }
 
 /** An enemy flotilla on passage is seen from a task force or base this near. */
@@ -697,6 +713,7 @@ function shipView(state: SimState, world: World, ship: ShipState): ShipView | un
     lengthM: shipClass.dimensions.lengthM,
     beamM: shipClass.dimensions.beamM,
     turretStations: shipClass.main.map(turret => turret.station),
+    gunRangeNmi: gunRangeNmi(world.data, shipClass),
     outline: outlineOf(world.data, shipClass),
     ...(battle && {
       battle: {
@@ -828,6 +845,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
           return base.side !== side && record !== undefined && distanceNmi(taskForce.position, record.position) <= OFF_BASE_NMI
         })?.id,
         troops: troopsView(world, taskForce.cargo?.troops ?? []),
+        radarNmi: taskForce.shipIds.reduce((best, id) => Math.max(best, radarFit(world.data, id, state.time).rangeNmi), 0),
         ...(taskForce.cargo && { cargo: { ...taskForce.cargo, troops: taskForce.cargo.troops.map(each => ({ ...each })), capacity: { ...taskForce.cargo.capacity } } }),
         ...(taskForce.patrol && { patrol: { ...taskForce.patrol, centre: { ...taskForce.patrol.centre } } }),
         ...(taskForce.convoy && { convoy: { ...taskForce.convoy } }),
@@ -854,6 +872,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         garrison: base.side === side ? troopsView(world, base.garrison) : [],
         ...(base.side === side && base.building !== undefined && { building: base.building }),
         ...(base.ashore && { ashore: { side: base.ashore.side, ...(base.ashore.side === side && { men: menOf(base.ashore.troops) }) } }),
+        ...(base.side === side && baseRadarNmi(world.data, base.id, state.time) > 0 && { radarNmi: baseRadarNmi(world.data, base.id, state.time) }),
       }]
     }),
     expected,
@@ -928,5 +947,8 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
     flotillas: flotillaViews(state, world, side),
     staff: { ...state.staff },
     ...(detail && { detail }),
+    searches: searchViews(state, world, side),
+    enemyAir: enemyAir(state, world.data, side),
+    weather: weatherChart(state.seed, state.time),
   }
 }

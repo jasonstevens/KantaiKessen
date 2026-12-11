@@ -197,6 +197,7 @@ function fanOut(state: SimState, flight: Flight, from: Position): void {
       position: { ...from },
       heading: bearing,
       waypoints: [out, destination(out, (bearing + 90 + each / 2) % 360, across)],
+      sector: { search: flight.id, fromBearing: search.fromBearing, toBearing: search.toBearing, rangeNmi: search.rangeNmi, bearing },
     })
   }
   state.flights = state.flights.filter(candidate => candidate !== flight)

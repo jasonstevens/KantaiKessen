@@ -96,6 +96,11 @@ export interface Flight {
   target?: FlightTarget
   /** A search to be split into its aircraft once formed up: the sector's edges in degrees true and how far out. */
   search?: { fromBearing: number; toBearing: number; rangeNmi: number }
+  /**
+   * One aircraft of a search, once it has been split: the search it was split from (that flight's id), its sector and
+   * range, and the bearing of its own leg out. Only for the chart: nothing in the war reads it.
+   */
+  sector?: { search: number; fromBearing: number; toBearing: number; rangeNmi: number; bearing: number }
   /** A search aircraft holding a task force in sight until a time. */
   shadowing?: { taskForceId: number; until: SimTime }
   /** She has held a force as long as she could and is going home: she takes up no other. */

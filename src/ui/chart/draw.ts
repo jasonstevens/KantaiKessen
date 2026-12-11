@@ -1,6 +1,10 @@
 import { type GeoPermissibleObjects, type GeoProjection, geoArea, geoCircle, geoDistance, geoPath } from 'd3-geo'
 import type { Side } from '../../sim/unit/taskForce.ts'
-import type { BaseView, BattleView, ContactView, FlightView, FlotillaView, RaidView, TaskForceView } from '../../sim/view.ts'
+import type { BaseView, BattleView, ContactView, FlightView, FlotillaView, RaidView, SearchView, TaskForceView } from '../../sim/view.ts'
+import type { WeatherChart } from '../../sim/chartView.ts'
+import type { ChartLayer } from '../shell/ChartLayers.tsx'
+import { contactReachText, drawContactReach, drawRings, drawRuler, drawSearches, drawWeather } from './layerDraw.ts'
+import type { Ring, RulerReading } from './layers.ts'
 import { CRAFT_KIND_LABELS } from '../labels.ts'
 import { BATTLE_SCALE, anchorageOf, drawBattle, drawCraft } from './battle.ts'
 import { CHART_EAST, CHART_NORTH, CHART_SOUTH, CHART_WEST, chartLon, fromChartLon } from '../../sim/world/extent.ts'
@@ -39,6 +43,14 @@ export interface ChartScene {
   side: Side
   selectedId: number | undefined
   selectedBaseId: string | undefined
+  /** The layers switched on. */
+  layers: ReadonlySet<ChartLayer>
+  searches: readonly SearchView[]
+  /** The rings of the selection and of the enemy's airfields, drawn while "Range rings" is on. */
+  rings: readonly Ring[]
+  weather: WeatherChart | undefined
+  /** The line last measured with the ruler, and its reading. */
+  ruler: { from: Position; to: Position; reading: RulerReading } | undefined
 }
 
 const COLOURS = {
@@ -60,6 +72,7 @@ const COLOURS = {
   selected: '#ffdc5e',
   label: '#ffffff',
   halo: 'rgba(12, 36, 54, 0.85)',
+  contactNote: '#c9d2d8',
 }
 
 /**
@@ -238,7 +251,7 @@ function gridLabel(value: number, positive: string, negative: string, step: numb
 }
 
 /** The box of chart longitude and latitude that holds everything in view, within the chart. */
-function boundsInView(view: ChartView): { west: number; east: number; south: number; north: number } {
+export function boundsInView(view: ChartView): { west: number; east: number; south: number; north: number } {
   const centreLon = chartLon(view.camera.lon)
   let lonReach = 180
   let latReach = 180
@@ -363,6 +376,10 @@ interface Name {
   colour?: string
   /** The staff runs it: the side's staff mark is drawn after the name. */
   staff?: Side
+  /** Centred on x, not starting there. */
+  centre?: boolean
+  /** A second line under it, smaller, written with it or not at all. */
+  sub?: { text: string; colour: string }
 }
 
 /** The staff mark beside a name on the chart, in pixels, and the gap before it. */
@@ -372,17 +389,29 @@ const NAME_MARK_GAP = 5
 /** The names waiting to be written on the chart being drawn. */
 let names: Name[] = []
 
+const SUB_FONT = '10px system-ui, sans-serif'
+const SUB_LINE = 13
+
 /** Writes the waiting names in rank order, leaving out any that would lie over one already written. */
 function drawNames(context: CanvasRenderingContext2D): void {
   const written: { left: number; right: number; top: number; bottom: number }[] = []
   for (const name of names.toSorted((a, b) => a.rank - b.rank)) {
+    const { sub, staff } = name
     context.font = name.font
     const wide = context.measureText(name.text).width
-    const box = { left: name.x - 2, right: name.x + wide + (name.staff ? NAME_MARK_GAP + NAME_MARK : 0) + 2, top: name.y - 12, bottom: name.y + 4 }
+    context.font = SUB_FONT
+    const subWide = sub ? context.measureText(sub.text).width : 0
+    const x = name.centre ? name.x - wide / 2 : name.x
+    const box = { left: x - 2, right: x + Math.max(wide + (staff ? NAME_MARK_GAP + NAME_MARK : 0), subWide) + 2, top: name.y - 12, bottom: name.y + 4 + (sub ? SUB_LINE : 0) }
     if (name.rank > 0 && written.some(other => box.left < other.right && box.right > other.left && box.top < other.bottom && box.bottom > other.top)) continue
     written.push(box)
-    drawText(context, name.text, name.x, name.y, name.colour ?? COLOURS.label)
-    if (name.staff) drawStaffMark(context, name.staff, name.x + wide + NAME_MARK_GAP, name.y - NAME_MARK + 2, NAME_MARK)
+    context.font = name.font
+    drawText(context, name.text, x, name.y, name.colour ?? COLOURS.label)
+    if (staff) drawStaffMark(context, staff, x + wide + NAME_MARK_GAP, name.y - NAME_MARK + 2, NAME_MARK)
+    if (sub) {
+      context.font = SUB_FONT
+      drawText(context, sub.text, x, name.y + SUB_LINE, sub.colour)
+    }
   }
   names = []
 }
@@ -652,7 +681,8 @@ function drawContact(context: CanvasRenderingContext2D, { view, time, selectedCo
     context.stroke()
   }
   const age = contact.held ? '' : ` (${contactAge(time - contact.lastSeen)})`
-  names.push({ text: `Contact ${contact.id}${age}`, x: x + radius + 8, y: y + 4, font: '600 12px system-ui, sans-serif', rank: selected ? 0 : 1, colour: COLOURS.enemy })
+  const reach = contactReachText(contact, time)
+  names.push({ text: `Contact ${contact.id}${age}`, x: x + radius + 8, y: y + 4, font: '600 12px system-ui, sans-serif', rank: selected ? 0 : 1, colour: COLOURS.enemy, ...(reach && { sub: { text: reach, colour: COLOURS.contactNote } }) })
 }
 
 /** Draws the whole chart. */
@@ -694,13 +724,24 @@ export function drawChart(context: CanvasRenderingContext2D, scene: ChartScene, 
     context.fillStyle = `rgba(4, 10, 24, ${0.62 * scene.night})`
     context.fillRect(0, 0, size.width, size.height)
   }
-  drawGrid(context, scene, path)
+  const { layers } = scene
+  // The weather lies under everything else drawn on the sea.
+  if (layers.has('weather') && scene.weather) {
+    drawWeather(context, view, scene.weather, boundsInView, pixelRatio)
+    context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
+  }
+  if (layers.has('grid')) drawGrid(context, scene, path)
   drawNamedParallels(context, scene, path)
+  if (layers.has('rings')) drawRings(context, view, path, (other, wide) => geoPath(screenProjection(wide).clipExtent([[-CLIP_MARGIN, -CLIP_MARGIN], [wide.size.width + CLIP_MARGIN, wide.size.height + CLIP_MARGIN]]), other), scene.rings, names, pixelRatio)
+  if (layers.has('searches')) drawSearches(context, view, path, scene.searches, search => searchTitle(scene, search), names)
+  if (layers.has('contacts')) for (const contact of scene.contacts) drawContactReach(context, view, path, contact, scene.time)
   const selected = scene.taskForces.find(taskForce => taskForce.id === scene.selectedId)
-  if (selected) drawRoute(context, scene, selected, path)
-  // The fleet bases' flags over the badges of the lesser places round them.
-  for (const base of scene.bases) if (base.port !== 'fleetBase') drawBase(context, scene, base)
-  for (const base of scene.bases) if (base.port === 'fleetBase') drawBase(context, scene, base)
+  if (selected && layers.has('forces')) drawRoute(context, scene, selected, path)
+  if (layers.has('bases')) {
+    // The fleet bases' flags over the badges of the lesser places round them.
+    for (const base of scene.bases) if (base.port !== 'fleetBase') drawBase(context, scene, base)
+    for (const base of scene.bases) if (base.port === 'fleetBase') drawBase(context, scene, base)
+  }
   const together = new Map<string, number>()
   for (const flotilla of scene.flotillas) {
     const key = flotilla.base ?? (flotilla.taskForceId === undefined ? `f${flotilla.id}` : `t${flotilla.taskForceId}`)
@@ -708,10 +749,19 @@ export function drawChart(context: CanvasRenderingContext2D, scene: ChartScene, 
     together.set(key, nth + 1)
     drawFlotilla(context, scene, flotilla, nth)
   }
-  for (const contact of scene.contacts) drawContact(context, scene, contact)
-  for (const taskForce of scene.taskForces) drawTaskForce(context, scene, taskForce)
-  for (const flight of scene.flights) if (flight.aloft && flight.mission !== 'cap' && flight.phase !== 'formingUp' && flight.phase !== 'circling') drawAircraft(context, scene, flight.position, flight.heading, true, flight.aircraft > 1 ? String(flight.aircraft) : undefined)
-  for (const raid of scene.raids) drawAircraft(context, scene, raid.position, raid.heading, false, `About ${raid.aircraft}`)
+  if (layers.has('contacts')) for (const contact of scene.contacts) drawContact(context, scene, contact)
+  if (layers.has('forces')) for (const taskForce of scene.taskForces) drawTaskForce(context, scene, taskForce)
+  if (layers.has('flights')) {
+    for (const flight of scene.flights) if (flight.aloft && flight.mission !== 'cap' && flight.phase !== 'formingUp' && flight.phase !== 'circling') drawAircraft(context, scene, flight.position, flight.heading, true, flight.aircraft > 1 ? String(flight.aircraft) : undefined)
+    for (const raid of scene.raids) drawAircraft(context, scene, raid.position, raid.heading, false, `About ${raid.aircraft}`)
+  }
   if (view.camera.scale >= BATTLE_SCALE) drawBattle(context, view, scene, names)
   drawNames(context)
+  if (scene.ruler) drawRuler(context, view, path, scene.ruler.from, scene.ruler.to, scene.ruler.reading)
+}
+
+/** What a search is named by: its task force, or its base (or a ship in port's own name). */
+function searchTitle(scene: ChartScene, search: SearchView): string {
+  const taskForce = search.taskForceId === undefined ? undefined : scene.taskForces.find(candidate => candidate.id === search.taskForceId)
+  return taskForce ? forceTitle(taskForce) : search.homeName
 }
