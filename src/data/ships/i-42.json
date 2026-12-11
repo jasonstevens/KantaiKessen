@@ -6,14 +6,16 @@
   "joins": {
     "date": "1943-11-03",
     "base": "kure",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
-    "date": "1944-03-23"
+    "date": "1944-03-23",
+    "how": "Torpedoed by USS Tunny off Palau"
   },
   "sources": [
-    "Wikipedia, \"Japanese submarine I-42\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese submarine I-42\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Submarine I-42: Tabular Record of Movement\", https://www.combinedfleet.com/I-42.htm: her completion, first assignment and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement: completed at Kure Navy Yard on 3 November 1943 and attached to Yokosuka Naval District, working up in the Iyo Nada; she joins there, at Kure."
 }

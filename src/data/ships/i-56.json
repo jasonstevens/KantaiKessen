@@ -5,16 +5,17 @@
   "commissioned": "1944-06-08",
   "joins": {
     "date": "1944-06-08",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "yokosuka",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
-    "date": "1945-06-10",
-    "how": "Missing April"
+    "date": "1945-04-18",
+    "how": "Sunk by aircraft from USS Bataan and destroyers east of Okinawa"
   },
   "sources": [
-    "Wikipedia, \"Japanese submarine I-56 (1943)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese submarine I-56 (1943)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Submarine I-56: Tabular Record of Movement\", https://www.combinedfleet.com/I-56.htm: her completion, first assignment and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement: completed at Yokosuka Navy Yard on 8 June 1944 and assigned to SubRon 11 to work up; she joins there, at Yokosuka. Her loss was dated 10 June 1945, the day she was struck; the record dates it 18 April 1945. It has a Type 22 fitted in early October 1944, with no day: not entered."
 }

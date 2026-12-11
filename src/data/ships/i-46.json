@@ -5,16 +5,17 @@
   "commissioned": "1944-02-29",
   "joins": {
     "date": "1944-02-29",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "sasebo",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
-    "date": "1945-03-10",
-    "how": "Missing October 1944"
+    "date": "1944-10-28",
+    "how": "Sunk by USS Helm and Gridley east of Leyte (or that was I-54); presumed lost 2 December 1944"
   },
   "sources": [
-    "Wikipedia, \"Japanese submarine I-46\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese submarine I-46\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Submarine I-46: Tabular Record of Movement\", https://www.combinedfleet.com/I-46.htm: her completion, first assignment and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement: completed at Sasebo Navy Yard on 29 February 1944 and assigned to SubRon 11 to work up; she joins there, at Sasebo. Her loss was dated 10 March 1945, the day she was struck. The record says the boat Helm and Gridley sank on 28 October 1944 was either I-46 or I-54: UNSURE which, and both are dated so."
 }

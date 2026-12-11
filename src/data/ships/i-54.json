@@ -5,16 +5,17 @@
   "commissioned": "1944-03-31",
   "joins": {
     "date": "1944-03-31",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "yokosuka",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
-    "date": "1944-10-23",
-    "how": "Missing after *Possibly sunk"
+    "date": "1944-10-28",
+    "how": "Sunk by USS Helm and Gridley east of Leyte (or that was I-46); presumed lost 20 November 1944"
   },
   "sources": [
-    "Wikipedia, \"Japanese submarine I-54 (1943)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese submarine I-54 (1943)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Submarine I-54: Tabular Record of Movement\", https://www.combinedfleet.com/I-54.htm: her completion, first assignment and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement: completed at Yokosuka Navy Yard on 31 March 1944 and assigned to SubRon 11 to work up; she joins there, at Yokosuka. The record dates the attack 28 October 1944, not 23 October, and says the boat sunk was either I-54 or I-46: UNSURE which."
 }

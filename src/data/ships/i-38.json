@@ -5,16 +5,17 @@
   "commissioned": "1943-01-31",
   "joins": {
     "date": "1943-01-31",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "sasebo",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
-    "date": "1944-11-07",
-    "how": "Missing after *Probably sunk"
+    "date": "1944-11-13",
+    "how": "Probably sunk by USS Nicholas east of Palau"
   },
   "sources": [
-    "Wikipedia, \"Japanese submarine I-38\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese submarine I-38\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Submarine I-38: Tabular Record of Movement\", https://www.combinedfleet.com/I-38.htm: her completion, first assignment and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement: completed at Sasebo Navy Yard on 31 January 1943 and assigned to the Kure Submarine Squadron; she joins there, at Sasebo. The record dates her sinking 13 November 1944 (about 0030), not 7 November."
 }

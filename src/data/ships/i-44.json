@@ -5,16 +5,23 @@
   "commissioned": "1944-01-31",
   "joins": {
     "date": "1944-01-31",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "yokosuka",
+    "fix": "recorded"
   },
+  "sensors": [
+    {
+      "sensor": "ijn-type-22",
+      "from": "1944-10-22"
+    }
+  ],
   "fate": {
     "kind": "sunk",
-    "date": "1945-04-04",
-    "how": "Missing after *Probably sunk"
+    "date": "1945-04-29",
+    "how": "Sunk by aircraft from USS Tulagi southeast of Okinawa"
   },
   "sources": [
-    "Wikipedia, \"Japanese submarine I-44\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese submarine I-44\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Submarine I-44: Tabular Record of Movement\", https://www.combinedfleet.com/I-44.htm: her completion, first assignment and fate, and her radar."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement: completed at Yokosuka Navy Yard on 31 January 1944 and assigned to SubRon 11 to work up; she joins there, at Yokosuka. The record dates her loss 29 April 1945, not 4 April. It has a Type 13 fitted by 28 April 1944 (not in the data) and a Type 22 on 22 October 1944."
 }

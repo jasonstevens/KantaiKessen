@@ -6,15 +6,16 @@
   "joins": {
     "date": "1944-12-30",
     "base": "kure",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "fate": {
-    "kind": "expended",
-    "date": "1945-08-27",
-    "how": "Surrendered *Sunk as target"
+    "kind": "survived",
+    "date": "1945-09-15",
+    "how": "Surrendered at sea 27 August 1945; sunk as a target off Pearl Harbor, 4 June 1946"
   },
   "sources": [
-    "Wikipedia, \"Japanese submarine I-400\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese submarine I-400\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Submarine I-400: Tabular Record of Movement\", https://www.combinedfleet.com/I-400.htm: her completion, first assignment and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement: completed at Kure Navy Yard on 30 December 1944 and assigned to SubDiv 1, Sixth Fleet, working up with SubRon 11; she joins there, at Kure. Her fate was \"expended\" on the day she surrendered; she was sunk as a target after the war, and a ship lost after 2 September 1945 counts as having survived (doc/data/sources.md)."
 }
