@@ -377,6 +377,16 @@ export function App() {
               const forces = message.staff ? 'staff' : 'own'
               sim.setAlertSettings({ ...sim.alertSettings, [forces]: { ...sim.alertSettings[forces], [message.kind]: action } })
             }}
+            portFor={message => {
+              const baseId = view.taskForces.find(taskForce => taskForce.id === message.taskForceId)?.atBase
+              const base = view.bases.find(candidate => candidate.id === baseId)
+              return base && { id: base.id, name: base.name }
+            }}
+            onEnterPort={(message, baseId) => {
+              if (message.taskForceId !== undefined) sim.send({ type: 'EnterPort', taskForceId: message.taskForceId, base: baseId })
+              sim.dismissAlerts([message.id])
+              if (selected?.id === message.taskForceId) select(undefined, baseId)
+            }}
             refusal={refusal && { reason: refusal.reason, onDismiss: () => setDismissed(refusal.count) }}
           />
         </main>

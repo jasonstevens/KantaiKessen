@@ -522,6 +522,10 @@ way to put the little aircraft icons in there?"
   arrester wires, which the view doesn't carry.
 - An empty deck is dimmed (the user's call: "fade it out when it's blank ... as if it's like night"): her picture
   darkens when nothing is spotted, on a lift, just down or taking off.
+- **Arriving off a port** (the user's call, 11 December 2026: "When they reach a destination they have to be manually
+  entered into port. That doesn't seem great ... even if it's just a check with a pop-up"): the alert that a task
+  force has reached the end of its route carries "Enter port at {port}" when it lies off one it can enter, which
+  takes it in and clears the alert. It is still the player's choice: a force is not taken in unasked.
 - **"Ship gallery"** in the top bar opens the gallery as a window over the war, which stays as it was beneath;
   "Close", Escape or a click outside closes it. The setup screen still opens it full screen.
 - **A sheet's header** is a band like a panel's: the function, the task force's name after it, and "Close" as a
@@ -537,6 +541,11 @@ way to put the little aircraft icons in there?"
     the staff" in the forces list. It is the same size on or off; each ship's button keeps room for the mark; and
     "Fighters aloft" stays in its place, disabled while the staff has it. Nothing moves when it is switched
     (`CLAUDE.md`, "A switch never moves what is round it").
+  - "Staff runs all air operations" heads the ships' buttons where a force has more than one (the user's call, 11
+    December 2026: "a master toggle: it on or off for the entire fleet"): on when every ship's is, and switching it
+    sets them all.
+  - It is the same from ship to ship (the user's call): the ships' buttons are one width, the squadron table's
+    columns are set widths, and the sheet is one height however many squadrons she has.
   - "Search", "Strike" and "Transfer", one at a time, with no heading over them (the user's call: "It's kind of
     obvious what they are"). All three are laid out one over another, so the box is the largest's size whichever
     is shown. They are for the whole force's squadrons, whichever

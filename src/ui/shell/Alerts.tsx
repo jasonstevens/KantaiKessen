@@ -22,6 +22,9 @@ interface AlertsProps {
   onSet: (message: MessageView, action: AlertAction) => void
   /** An order the simulation refused, with the way to dismiss it: the last card of the stack. */
   refusal?: { reason: string; onDismiss: () => void } | undefined
+  /** The port a task force that has arrived lies off, if it can go in: its alert offers to. */
+  portFor: (message: MessageView) => { id: string; name: string } | undefined
+  onEnterPort: (message: MessageView, baseId: string) => void
 }
 
 /** The alerts on screen at once; the rest are counted. */
@@ -37,7 +40,7 @@ function Icon({ children }: { children: ReactNode }) {
  * What the player is being told of, at the chart's bottom left, the latest lowest, until each is dismissed. The
  * stack stands on whatever is open across the foot of the chart: a task force's sheet, or the message log.
  */
-export function Alerts({ alerts, side, onGoTo, onDismiss, onResume, settings, onSet, refusal }: AlertsProps) {
+export function Alerts({ alerts, side, onGoTo, onDismiss, onResume, settings, onSet, refusal, portFor, onEnterPort }: AlertsProps) {
   const stack = useRef<HTMLElement>(null)
   /** The alert whose "For these" is open, by its message. */
   const [picking, setPicking] = useState<number>()
@@ -74,6 +77,7 @@ export function Alerts({ alerts, side, onGoTo, onDismiss, onResume, settings, on
       {latest.map(({ message, action }) => {
         const set = alertAction(settings, message)
         const stopped = action === 'pause' || action === 'slow'
+        const port = message.kind === 'taskForceArrived' ? portFor(message) : undefined
         return (
           <div key={message.id} className={set === 'pause' || set === 'slow' ? 'alert stopping' : 'alert'} role="alert">
             <div className="alert-head">
@@ -99,10 +103,11 @@ export function Alerts({ alerts, side, onGoTo, onDismiss, onResume, settings, on
                 </span>
               </div>
             )}
-            {(stopped || message.position) && (
+            {(stopped || message.position || port) && (
               <div className="alert-buttons">
                 {stopped && <span className="alert-clock">{action === 'pause' ? 'Clock paused' : 'Clock slowed to 1×'}</span>}
                 {message.position && <button type="button" onClick={() => onGoTo(message)}>Go to</button>}
+                {port && <button type="button" className="primary" onClick={() => onEnterPort(message, port.id)}>Enter port at {port.name}</button>}
                 {action === 'pause' && message.kind === 'contactSighted' && <button type="button" className="primary" aria-label="Dismiss and resume" onClick={() => onResume(message.id)}>Resume</button>}
               </div>
             )}

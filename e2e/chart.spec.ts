@@ -348,3 +348,35 @@ test('the forces list folds to a rail for something chosen on the chart, unless 
   await forces.getByRole('button', { name: 'Hide forces' }).click()
   await expect(forces.getByRole('button', { name: 'Show forces' })).toBeVisible()
 })
+
+test('a task force that arrives off a port is offered the way in from its alert', async ({ page }) => {
+  // Only arrivals are shown: the rest would stop the clock under the voyage.
+  await startWar(page, '1941-12-08', 'allies', MESSAGE_KINDS.filter(kind => kind !== 'taskForceArrived'))
+  const basePanel = page.getByRole('complementary', { name: 'Base' })
+  const panel = page.getByRole('complementary', { name: 'Task force' })
+  // The list brings the chart in on Pearl Harbor, which is then at its centre.
+  await page.getByRole('navigation', { name: 'Forces' }).getByRole('button', { name: /^Pearl Harbor/ }).click()
+  const box = (await page.locator('canvas').boundingBox())!
+  const centre = { x: box.x + box.width / 2, y: box.y + box.height / 2 }
+  await expect(basePanel.getByRole('heading', { level: 2 })).toHaveText('Pearl Harbor')
+  await basePanel.locator('.ship-name', { hasText: 'Argonaut' }).getByRole('checkbox').check()
+  await basePanel.getByLabel('Name').fill('Out and back')
+  await basePanel.getByRole('button', { name: 'Form task force' }).click()
+  await expect(panel.getByRole('heading', { level: 2 })).toHaveText('Out and back')
+
+  // Out to open sea south-west of Oahu, where there is no port to offer.
+  const speed = page.getByRole('group', { name: 'Time compression' })
+  await page.mouse.click(centre.x - 50, centre.y + 40, { button: 'right' })
+  await speed.getByRole('button', { name: '4 hr a second', exact: true }).click()
+  const arrived = page.getByRole('alert').filter({ hasText: 'Out and back has reached the end of its route' })
+  await expect(arrived).toBeVisible({ timeout: 30000 })
+  await expect(arrived.getByRole('button', { name: /^Enter port/ })).toHaveCount(0)
+  await arrived.getByRole('button', { name: 'Dismiss' }).click()
+
+  // Back to Pearl Harbor: the alert that she has arrived takes her in.
+  await page.mouse.click(centre.x, centre.y, { button: 'right' })
+  await arrived.getByRole('button', { name: 'Enter port at Pearl Harbor' }).click({ timeout: 30000 })
+  await expect(arrived).toHaveCount(0)
+  await expect(basePanel.getByRole('heading', { level: 2 })).toHaveText('Pearl Harbor')
+  await expect(basePanel.locator('.ship-name', { hasText: 'Argonaut' })).toBeVisible()
+})

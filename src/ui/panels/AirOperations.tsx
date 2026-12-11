@@ -101,8 +101,6 @@ export function AirOperations({ squadrons, flights, orders, contacts, bases, sid
   const cannot = here.find(squadron => squadron.cannot)?.cannot
   const fighters = here.some(squadron => squadron.role === 'fighter')
   const staffed = order?.staff ?? false
-  const ready = here.reduce((sum, squadron) => sum + squadron.ready, 0)
-  const drawn = here.flatMap(squadron => Array.from({ length: squadron.ready }, (_, index) => ({ key: `${squadron.id}:${index}`, role: squadron.role }))).slice(0, DRAWN)
   const orderTabs: OrderTab[] = [...(scout ? ['search' as const] : []), ...(able.length > 0 ? ['strike' as const] : []), ...(canTransfer(squadrons) ? ['transfer' as const] : [])]
   const tab = orderTab !== undefined && orderTabs.includes(orderTab) ? orderTab : orderTabs[0]
   return (
@@ -110,6 +108,15 @@ export function AirOperations({ squadrons, flights, orders, contacts, bases, sid
       <h3>Air operations</h3>
       {homes.length > 1 && (
         <div className="air-homes" role="group" aria-label="Ships and airfields">
+          <StaffToggle
+            side={side}
+            label="Staff runs all air operations"
+            text="All ships"
+            on={homes.every(each => orders.find(other => keyOf(other.home) === keyOf(each.home))?.staff)}
+            onChange={on => {
+              for (const each of homes) onCommand({ type: 'SetAirOrders', home: each.home, staff: on })
+            }}
+          />
           {homes.map(each => {
             const its = keyOf(each.home)
             const count = squadrons.filter(squadron => keyOf(squadron.home) === its).reduce((sum, squadron) => sum + squadron.ready, 0)
@@ -126,12 +133,20 @@ export function AirOperations({ squadrons, flights, orders, contacts, bases, sid
       <div className="air-home">
         <h4 className="marked">{first.homeName}<StaffToggle side={side} label="Staff runs air operations" on={staffed} onChange={on => onCommand({ type: 'SetAirOrders', home: first.home, staff: on })} /></h4>
         {cannot && <p className="hint">{cannot}</p>}
+        {/* Every ship's squadrons are laid out at once, one over another, so what is below stays where it is from ship to ship. */}
+        <div className="air-order-stack">
+          {homes.map(each => {
+            const its = squadrons.filter(squadron => keyOf(squadron.home) === keyOf(each.home))
+            const count = its.reduce((sum, squadron) => sum + squadron.ready, 0)
+            const icons = its.flatMap(squadron => Array.from({ length: squadron.ready }, (_, index) => ({ key: `${squadron.id}:${index}`, role: squadron.role }))).slice(0, DRAWN)
+            return (
+              <div key={keyOf(each.home)} className="air-order" inert={keyOf(each.home) !== key}>
         <table className="air-squadrons">
           <thead>
             <tr><th scope="col">Squadron</th><th scope="col">Aircraft</th><th scope="col">Crews</th><th scope="col" className="number">Ready</th><th scope="col" className="number">Aloft</th><th scope="col" className="number">Strength</th></tr>
           </thead>
           <tbody>
-            {here.map(squadron => (
+            {its.map(squadron => (
               <tr key={squadron.id}>
                 <td>{squadron.name}</td>
                 <td title={`${squadron.aircraftName} (${ROLE_LABELS[squadron.role]}), radius ${formatNmi(squadron.radiusNmi)}`}><span className="air-type"><RoleSymbol role={squadron.role} />{shortAircraft(squadron.aircraftName)}</span></td>
@@ -143,12 +158,16 @@ export function AirOperations({ squadrons, flights, orders, contacts, bases, sid
             ))}
           </tbody>
         </table>
-        {ready > 0 && (
-          <p className="air-ready" role="img" aria-label={`Ready: ${ready} aircraft`}>
-            {drawn.map(each => <RoleSymbol key={each.key} role={each.role} size={13} />)}
-            {ready > DRAWN && <span className="hint">and {ready - DRAWN} more</span>}
+        {count > 0 && (
+          <p className="air-ready" role="img" aria-label={`Ready: ${count} aircraft`}>
+            {icons.map(each => <RoleSymbol key={each.key} role={each.role} size={13} />)}
+            {count > DRAWN && <span className="hint">and {count - DRAWN} more</span>}
           </p>
         )}
+              </div>
+            )
+          })}
+        </div>
         <label className="field air-cap" title={staffed ? 'The staff sets the fighter patrol while it runs air operations.' : undefined}>
           <span>Fighters aloft</span>
           <input

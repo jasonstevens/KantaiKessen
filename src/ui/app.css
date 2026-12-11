@@ -3070,3 +3070,47 @@ button:focus-visible {
   border-radius: 6px;
   box-shadow: 0 18px 60px rgba(0, 0, 0, 0.6);
 }
+
+/* Air operations is the same from ship to ship: her buttons one width, the table's columns set, and the sheet one
+   height however many squadrons she has. */
+.air-homes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  align-content: start;
+}
+.air-homes button > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.air-homes .staff-toggle {
+  justify-content: flex-start;
+  height: auto;
+  padding: 5px 9px 5px 5px;
+}
+.air-homes .staff-toggle > span:last-child {
+  flex: 1;
+  text-align: left;
+}
+.air-squadrons {
+  table-layout: fixed;
+}
+.air-home .air-squadrons th:nth-child(1) { width: 25%; }
+.air-home .air-squadrons th:nth-child(2) { width: 29%; }
+.air-home .air-squadrons th:nth-child(3) { width: 14%; }
+.air-home .air-squadrons th:nth-child(4) { width: 11%; }
+.air-home .air-squadrons th:nth-child(5) { width: 9%; }
+.air-home .air-squadrons th:nth-child(6) { width: 12%; }
+.air-home .air-squadrons td {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sheet-body .air-operations {
+  min-height: 330px;
+}
+@container (min-width: 900px) {
+  .sheet-body .air-homes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

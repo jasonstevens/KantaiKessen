@@ -91,7 +91,7 @@ export function TopBar(props: TopBarProps) {
         <BarButton icon="logLoad" name="Load game" onClick={props.onLoad} />
       </div>
       <div className="bar-buttons" role="group" aria-label="Reference">
-        <BarButton icon="ships" name="Ship gallery" onClick={props.onGallery} />
+        <BarButton icon="gallery" name="Ship gallery" onClick={props.onGallery} />
       </div>
     </header>
   )
