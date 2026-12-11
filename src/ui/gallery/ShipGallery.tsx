@@ -229,7 +229,7 @@ function ClassView({ data, entry }: { data: GameData; entry: ClassEntry }) {
       ) : (
         <div className="gallery-pictures">
           <figure className="gallery-picture plan">
-            {plan ? (url ? <img src={url} alt={plan.manual === 'Photograph' ? `${title} from overhead, from a corrected photograph` : `${title} from overhead, as ${plan.manual === 'Wikimedia Commons' ? 'drawn in' : plan.manual === 'Internet Archive' ? 'scanned in the' : plan.manual === 'NavTechJap' ? 'surveyed by' : plan.manual === 'National Diet Library' ? 'held by the' : 'printed in'} ${plan.manual}`} /> : <div className="gallery-none">Loading the plan…</div>) : (
+            {plan ? (url ? <img src={url} alt={plan.manual === 'Photograph' ? `${title} from overhead, from a corrected photograph` : `${title} from overhead, as ${plan.manual === 'Wikimedia Commons' ? 'drawn in' : plan.manual === 'Internet Archive' ? 'scanned in the' : plan.manual === 'NavTechJap' ? 'surveyed by' : plan.manual === 'National Diet Library' || plan.manual === 'National Archives' ? 'held by the' : 'printed in'} ${plan.manual}`} /> : <div className="gallery-none">Loading the plan…</div>) : (
               <div className="gallery-none">
                 <b>No reference plan.</b>{' '}
                 {entry.picture === 'record' ? 'No plan of her good enough to trace was found, so she is drawn from her written record.' : 'None of the manuals in the game has a plan of her yet, so the chart draws her as a likeness of her type from her layout.'}

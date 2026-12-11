@@ -38,6 +38,13 @@ export interface CarrierFigures {
    * flight deck, in feet: its lower block, its upper bridge, and its mast.
    */
   broadside?: { source: string; islandZ: [number, number, number] }
+  /** What the funnels' places are read from, where not from her written record (a photograph of her side). */
+  funnelSource?: string
+  /**
+   * Her hull's half breadths, stern to bow, where a better source than the type's outline is found (a sister's or
+   * near-sister's tracing), and what it is; the hull's parts name it as theirs.
+   */
+  hull?: { points: Point[]; source: string }
 }
 
 /** What a corrected photograph of her gives: each optional, read off the photo where it shows it. */
@@ -46,6 +53,8 @@ export interface PhotoFigures {
   asOf: string
   /** The starboard half of the flight deck's outline, stern to bow, as the photo shows it; mirrored to port. */
   deck?: Point[]
+  /** Where the record draws the deck otherwise than the photo shows it, and why: the deck then carries it. */
+  deckOffPlan?: OffPlan
   /** The island's breadth across her, from y to y, where it stands out over the deck's edge. */
   islandY?: [number, number]
   /** Heights above the flight deck, in feet: the island's lower block, its upper bridge, and its mast. */
@@ -56,8 +65,6 @@ export interface PhotoFigures {
   ring?: [number, number]
   /** Stations of the long stripes, besides the centre line, at y and -y. */
   stripes?: { from: number; to: number; y: number }
-  /** What the funnels' places are read from, where not from the plan photo (her side photo). */
-  funnelSource?: string
 }
 
 const HULL: Point[] = [[0, 0], [0.5, 0.4], [2, 0.65], [5, 0.82], [10, 0.93], [20, 1], [65, 1], [75, 0.92], [82, 0.8], [88, 0.63], [92, 0.48], [96, 0.28], [98.5, 0.12], [100, 0]]
@@ -70,9 +77,10 @@ export function carrierFromRecord(figures: CarrierFigures): ShipRecord {
   const inner = side * (deck.half - 1.7)
   const outer = side * (deck.half + 0.2)
   const islandY = (inset: number): [number, number] => (side === 1 ? [inner + inset, outer - inset] : [outer + inset, inner - inset])
-  const funnelMark: OffPlan = photo?.funnelSource ? { plan: 'added', source: photo.funnelSource } : mark
+  const funnelMark: OffPlan = figures.funnelSource ? { plan: 'added', source: figures.funnelSource } : mark
+  const hullMark: OffPlan = figures.hull ? { plan: 'added', source: figures.hull.source } : mark
   const parts: Part[] = [
-    { kind: 'deck', id: 'upper', surface: 'steel', offPlan: mark, z0: sideZ - 4, z: sideZ, hull: { from: 0.5, to: 100, inset: 0.1 } },
+    { kind: 'deck', id: 'upper', surface: 'steel', offPlan: hullMark, z0: sideZ - 4, z: sideZ, hull: { from: 0.5, to: 100, inset: 0.1 } },
     { kind: 'block', offPlan: mark, half: [[deck.from + 6, 0], [deck.from + 6, beam * 0.95], [78, beam * 0.95], [deck.to - 5, beam * 0.5], [deck.to - 5, 0]], z0: sideZ, z: deckZ - 4, colour: 'upper' },
   ]
   for (const x of figures.casemates) parts.push({ kind: 'casemate', offPlan: mark, x, y: beam * 0.95, dir: 120, length: 1.4, r: 0.4, z0: sideZ - 14, z: sideZ - 6, mirror: true })
@@ -85,7 +93,7 @@ export function carrierFromRecord(figures: CarrierFigures): ShipRecord {
   }
   for (const [from, to] of figures.funnels) parts.push({ kind: 'funnel', offPlan: funnelMark, capsule: [from, to, deck.half - 0.2, deck.half + 1.6], z: deckZ - 6 })
   if (photo?.deck) {
-    parts.push({ kind: 'deck', id: 'flight', surface: 'flight', z0: deckZ - 4, z: deckZ, half: photo.deck })
+    parts.push({ kind: 'deck', id: 'flight', surface: 'flight', ...(photo.deckOffPlan ? { offPlan: photo.deckOffPlan } : {}), z0: deckZ - 4, z: deckZ, half: photo.deck })
   } else parts.push({
     kind: 'deck',
     id: 'flight',
@@ -116,7 +124,7 @@ export function carrierFromRecord(figures: CarrierFigures): ShipRecord {
     name: figures.name,
     asOf: photo?.asOf ?? 'put together from the written record for December 1941, not traced from a plan',
     planLengthFt: figures.lengthFt,
-    hull: HULL.map(([x, breadth]): Point => [x, breadth * beam]),
+    hull: figures.hull?.points ?? HULL.map(([x, breadth]): Point => [x, breadth * beam]),
     hullZ: sideZ - 4,
     parts,
   }

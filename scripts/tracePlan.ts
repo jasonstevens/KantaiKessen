@@ -1111,6 +1111,18 @@ const SOURCES: Record<string, Source> = {
       { name: 'dark', tone: 115, side: 'below', minArea: 60 },
     ],
   },
+  soryu: {
+    // A photograph, not a drawing: the B-17 print NARA 342-FH-3A40543 (USAF A57576AC) of 4 June 1942, turned into a
+    // true overhead by a homography through six points named on her deck (residual 0.3 m), 16 pixels to the metre,
+    // the sea painted out round her deck and her tones pressed into 30-200 (art/plans/README.md, her row).
+    file: 'soryu-nara-1942.png',
+    // Her deck's middle in the rectified photo, the row the homography put her centre line on.
+    centre: 352,
+    blur: 2,
+    paper: 240,
+    tolerance: 1,
+    levels: [{ name: 'deck', tone: 220, side: 'below', minArea: 4000 }],
+  },
   'south-dakota': {
     file: 'south-dakota-fm-30-50-1943.jpg',
     blur: 1,

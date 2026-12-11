@@ -39,6 +39,6 @@ export const kaga = carrierFromRecord({
     lines: [[9.3, 3.6], [13.5, 6], [21.5, 3.6], [43, 5.9], [60, 5.9]],
     ring: [17.4, 3.77],
     stripes: { from: 1, to: 95.5, y: 3.6 },
-    funnelSource: 'her starboard broadside, NH 73060 (Naval History and Heritage Command, public domain): the funnel turned down over her side abaft the island',
   },
+  funnelSource: 'her starboard broadside, NH 73060 (Naval History and Heritage Command, public domain): the funnel turned down over her side abaft the island',
 })
