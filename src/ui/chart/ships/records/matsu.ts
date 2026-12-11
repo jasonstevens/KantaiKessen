@@ -7,7 +7,7 @@ import type { Part, Point, ShipRecord } from '../record.ts'
  * and station here is measured off its pixels, which `scripts/tracePlan.ts` fits to the record's hundred units (her
  * centre line midway between her sides); heights from its side view, at 9.7 pixels to the foot of its eightfold
  * enlargement above the waterline it draws. The drawing marks its single 25 mm guns as its author's surmise.
- * Her brown linoleum decks are drawn as planking. What it shows that the record leaves out is listed (`leftOut`).
+ * What it shows that the record leaves out is listed (`leftOut`).
  */
 
 /** A triple 25 mm mount: a dark body with its three barrels side by side, trained `dir` (0 ahead, 180 astern). */
@@ -37,10 +37,10 @@ export const matsu: ShipRecord = {
     // The upper deck from the stern to the forecastle's break, and the brown linoleum on it from the depth charge
     // racks to the after deckhouse's end.
     { kind: 'deck', id: 'upper', surface: 'steel', z0: 4, z: 7.4, hull: { from: 0, to: 69, inset: 0.05 } },
-    { kind: 'deck', id: 'lino', surface: 'planking', z0: 4, z: 7.45, hull: { from: 8.3, to: 29.5, inset: 0.35 } },
+    { kind: 'deck', id: 'lino', surface: 'linoleum', z0: 4, z: 7.45, hull: { from: 8.3, to: 29.5, inset: 0.35 } },
     // The forecastle, a deck higher, and its linoleum between the bridge and the forward gun.
     { kind: 'deck', id: 'forecastle', surface: 'steel', z0: 7.4, z: 13.1, hull: { from: 68.8, to: 100, inset: 0.05 } },
-    { kind: 'deck', id: 'forecastleLino', surface: 'planking', z0: 7.4, z: 13.15, hull: { from: 73.3, to: 80.6, inset: 0.4 } },
+    { kind: 'deck', id: 'forecastleLino', surface: 'linoleum', z0: 7.4, z: 13.15, hull: { from: 73.3, to: 80.6, inset: 0.4 } },
     // The depth charge rails along her quarterdeck, and the racks and throwers at their forward ends.
     { kind: 'track', on: 'upper', from: 1.5, to: 12.8, y: -2.65 },
     { kind: 'track', on: 'upper', from: 1.5, to: 12.8, y: 2.65 },
