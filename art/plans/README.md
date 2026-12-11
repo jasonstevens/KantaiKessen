@@ -115,7 +115,7 @@ brackets after it. Within a tier, classes are listed in name order, not ranked.
    and edge by edge off the plan where they are not, and checked against it, with its height from the sheet's
    side view. This is the standard the other tiers are to be brought up to; "Writing a full tracing" below says
    how. Colorado (Maryland, West Virginia), Fuso (Yamashiro), Hiyo (Junyo, as in 1944-45), Hosho, Ise (Hyuga), King George V, Kongo (Haruna,
-   Hiei, Kirishima), Lexington (Saratoga), Matsu, Mogami (Mikuma, Suzuya, Kumano), Myoko (Nachi, Haguro, Ashigara), Nelson, Nevada (Oklahoma), New Mexico, North Carolina (Washington), Renown
+   Hiei, Kirishima), Lexington (Saratoga), Matsu, Mogami (Mikuma, Suzuya, Kumano), Myoko (Nachi, Haguro, Ashigara), Nagato (Mutsu; from the Second Demobilization Bureau's sheet of 1947, a clean recognition drawing rather than a builder's plan), Nelson, Nevada (Oklahoma), New Mexico, North Carolina (Washington), Renown
    (Repulse), Ryuho (as in 1945, her flight deck lengthened in 1944), Ryujo, Shokaku (Zuikaku), South Dakota, Tachibana, Takao (Atago), Takao unmodernised (Maya, Chokai), Tone (Chikuma), Tennessee (California), Unryu (Amagi, Katsuragi), Warspite, Yamato (Musashi),
    Zuiho (Shoho); and the fits Kongo, Nagato and Shokaku before their refits, and Yamato as built and in 1944
    ("Fits at other dates" below). Fuso, Hosho, Kongo, Matsu, Nelson, Shokaku, Tachibana, Yamato and Zuiho are
@@ -131,13 +131,13 @@ brackets after it. Within a tier, classes are listed in name order, not ranked.
    view. Light guns, boats and booms are mostly left out. Akatsuki, Akizuki, Aoba, Asashio (Kagero, Yugumo),
    Alaska, Atlanta, Baltimore, Benson (Gleaves), Chitose, Cleveland, Essex, Farragut, Fubuki, Furutaka, Gridley (Bagley, Benham,
    Sims), Hatsuharu, Illustrious (Indomitable), Independence, Iowa, Kaga (her flight deck traced from a corrected overhead photograph of about 1936, the rest still from her written record), Ise as a hybrid carrier, Kent
-   (Canberra), Leander, London (Devonshire, Shropshire, Sussex; and Norfolk, Dorsetshire), Mahan, Mizuho (Nisshin), Mogami as an aircraft cruiser, Maya as an anti-aircraft cruiser (her unmodernised record with the rebuild marked `offPlan`), Mutsuki, Nagara (Abukuma), Nagato (Mutsu),
+   (Canberra), Leander, London (Devonshire, Shropshire, Sussex; and Norfolk, Dorsetshire), Mahan, Mizuho (Nisshin), Mogami as an aircraft cruiser, Maya as an anti-aircraft cruiser (her unmodernised record with the rebuild marked `offPlan`), Mutsuki, Nagara (Abukuma),
    New Orleans (Tuscaloosa; from Vincennes's builder's plans, all but the after superstructure's breadths traced), Northampton, Pennsylvania (Arizona), Pensacola, Portland (Indianapolis), Porter, Revenge,
    Saratoga as rebuilt (put together from Lexington's record and her 1944 camouflage drawing's side views, having no plan of her own), Sendai (Jintsu), Shinano (her flight deck, lifts, wires and island from the Imperial Navy's general arrangement; her guns not yet drawn), Shiratsuyu, Taiho, Tennessee as rebuilt (California), Tenryu,
    Wasp, West Virginia as rebuilt, York (Exeter), Nevada as rebuilt, Yorktown (Enterprise, Hornet), Yubari; and the fits Fuso before 1944 and Pennsylvania as rebuilt in 1943. Of these, Alaska,
-   Illustrious, Iowa, Ise as a hybrid carrier, Nagato, Pennsylvania, Revenge, Taiho and Tennessee as rebuilt
+   Illustrious, Iowa, Ise as a hybrid carrier, Pennsylvania, Revenge, Taiho and Tennessee as rebuilt
    were drawn on 11 December 2026 with their guns, light guns and fittings as well, short of a full tracing only
-   in their superstructure (Nagato's drawing is small, Revenge's side guns and booms are read with doubt,
+   in their superstructure (Revenge's side guns and booms are read with doubt,
    Pennsylvania's bridge breadths are rough and her small deck fittings left out). Pennsylvania's is from
    Arizona's booklet of general plans (the National Archives), the builder's own drawing; Nevada's, in tier 1,
    from Oklahoma's, with each bridge level from its own plan and the small deck fittings drawn. Essex's is from
@@ -150,7 +150,7 @@ brackets after it. Within a tier, classes are listed in name order, not ranked.
    defeats the tracer, or it draws a deck with no hull under it, so everything is read off it over the grid.
    Brooklyn (St. Louis), Fletcher.
 4. **From the written record.** No plan to trace; put together from recorded dimensions and descriptions, each
-   part marked `offPlan` (`carrierFromRecord.ts`; see "No plan" below). Akagi, Hiryu, Soryu.
+   part marked `offPlan` (`carrierFromRecord.ts`; see "No plan" below). Akagi (her heights and island from her 1939 broadside), Hiryu, Soryu.
 5. **Likeness of her type.** No record: every other class is drawn as a generic ship of her type until she is
    traced.
 
