@@ -95,6 +95,22 @@ interface FaceSettings {
 
 /** One per line, in name order. */
 const SOURCES: Record<string, Source> = {
+  agano: {
+    // The Imperial Navy's general arrangement of Yahagi, sheet 1/5 (1/100), as the National Diet Library's microfilm
+    // has it (CPD-1 reel R04, frames 202 and 204; public domain): its two halves evened out, joined in register and
+    // levelled on her centre line, everything outside her hull painted out, at 0.45 of the film's size. A line drawing.
+    file: 'agano-ndl-1943.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 294,
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   akatsuki: {
     file: 'akatsuki-oni-41-42.jpg',
     blur: 2,

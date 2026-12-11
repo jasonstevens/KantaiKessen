@@ -1,4 +1,5 @@
 import type { ShipRecord } from '../record.ts'
+import { agano } from './agano.ts'
 import { akagi } from './akagi.ts'
 import { akatsuki } from './akatsuki.ts'
 import { akizuki } from './akizuki.ts'
@@ -100,6 +101,7 @@ import { enterprise } from './yorktown.ts'
 /** The classes drawn from a record of their own, by class: traced from a plan, or for want of one put together from the written record. One per line, in name order. */
 export const TRACED: Readonly<Record<string, ShipRecord>> = {
   abukuma: nagara,
+  agano,
   akagi,
   akatsuki,
   akizuki,
