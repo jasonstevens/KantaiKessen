@@ -2,18 +2,20 @@
   "name": "Nōmi",
   "class": "mikura",
   "navy": "japan",
-  "commissioned": "1944-01-28",
+  "commissioned": "1944-02-28",
   "joins": {
-    "date": "1944-01-28",
-    "base": "kure",
-    "fix": "estimated"
+    "date": "1944-02-28",
+    "base": "yokosuka",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
-    "date": "1945-04-14"
+    "date": "1945-04-14",
+    "how": "Torpedoed by USS Tirante off Cheju Island"
   },
   "sources": [
-    "Wikipedia, \"Japanese escort ship Nōmi\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese escort ship Nōmi\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Escort Nomi: Tabular Record of Movement\", https://www.combinedfleet.com/Nomi_t.htm: completion, first assignment, fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement (combinedfleet.com): completed at Nippon Kokan, Tsurumi, on 28 February 1944 (not 28 January), registered in the Yokosuka Naval District and assigned to the Yokosuka Guard Unit: she joins at Yokosuka."
 }
