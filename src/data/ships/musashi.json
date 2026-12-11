@@ -6,25 +6,26 @@
   "joins": {
     "date": "1942-08-05",
     "base": "kure",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "sensors": [
     {
       "sensor": "ijn-type-21",
-      "from": "1943-04-01"
+      "from": "1942-09-28"
     },
     {
       "sensor": "ijn-type-22",
-      "from": "1943-10-01"
+      "from": "1944-04-27"
     }
   ],
   "fate": {
     "kind": "sunk",
     "date": "1944-10-24",
-    "how": "Sunk by American air attack during the Battle of Leyte Gulf"
+    "how": "Sunk by carrier aircraft in the Sibuyan Sea, Battle of Leyte Gulf"
   },
   "sources": [
-    "Wikipedia, \"Japanese battleship Musashi\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese battleship Musashi\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Battleship MUSASHI: Tabular Record of Movement\", http://www.combinedfleet.com/musashi.htm: her completion, where, her radar, and her fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She joins on the day she was completed, at Kure, where her record of movement has her completed after her trials from the yard. Her radar (her record of movement): a Type 21 fitted at Kure after she arrived on 3 September 1942 for her final fitting-out, dated to her sailing on 28 September; two Type 22s (and two Type 13s, not in the data) in dock at Kure from 10 to 27 April 1944, dated to its end. The record names no Type 22 before then."
 }

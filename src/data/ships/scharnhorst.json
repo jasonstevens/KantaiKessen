@@ -2,17 +2,17 @@
   "name": "Scharnhorst",
   "class": "scharnhorst-liner",
   "navy": "japan",
-  "commissioned": "1942-09-21",
+  "commissioned": "1942-06-30",
   "joins": {
-    "date": "1942-09-21",
-    "base": "kobe",
-    "fix": "estimated"
+    "date": "1942-06-30",
+    "base": "kure",
+    "fix": "recorded"
   },
   "rebuilds": [
     {
       "class": "shinyo",
       "from": "1942-09-21",
-      "days": 450,
+      "days": 420,
       "yards": [
         "kure",
         "sasebo",
@@ -23,11 +23,14 @@
   ],
   "fate": {
     "kind": "sunk",
-    "date": "1944-11-17"
+    "date": "1944-11-17",
+    "how": "As Shinyo, torpedoed by USS Spadefish south-west of Cheju Island"
   },
   "sources": [
     "Wikipedia, \"Japanese aircraft carrier Shin'yō\", and the works it cites: commissioning and fate from the article's summary box.",
     "Her earlier state and service are from memory, with no source open: UNSURE.",
-    "The days her rebuild was open, how long it took and the yards are from memory, with no source open: UNSURE."
-  ]
+    "The yards her rebuild is open at are from memory, with no source open: UNSURE; the day it opens and how long it took are from her record of movement.",
+    "combinedfleet.com, \"IJN Shinyo: Tabular Record of Movement\", http://www.combinedfleet.com/ShinyoCVE.htm: her purchase and transfer to Kure, her conversion at Kure as Shinyo, and her fate."
+  ],
+  "notes": "She joins on 30 June 1942, the day her record of movement has her transferred to Kure (bought in the spring of 1942, no day given); her conversion at Kure ran from 21 September 1942 to her commissioning as Shinyo on 15 November 1943 (420 days). Her service as a Japanese ship is taken to begin then (the data had 21 September 1942, the day her conversion began), and her rebuild takes 420 days, not the 450 from memory."
 }

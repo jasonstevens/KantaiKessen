@@ -6,14 +6,16 @@
   "joins": {
     "date": "1942-11-25",
     "base": "kure",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "fate": {
-    "kind": "survived",
-    "how": "Transferred to the Imperial Japanese Navy"
+    "kind": "sunk",
+    "date": "1943-12-04",
+    "how": "Torpedoed by USS Sailfish south-east of Honshu"
   },
   "sources": [
-    "Wikipedia, \"Japanese aircraft carrier Chūyō\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese aircraft carrier Chūyō\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Chuyo: Tabular Record of Movement\", http://www.combinedfleet.com/chuyo.htm: her completion, where, and her fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "She joins on the day she was completed, at Kure, where her record of movement has her completed. Her fate is from her record of movement (the data had her survived: Transferred to the Imperial Japanese Navy)."
 }

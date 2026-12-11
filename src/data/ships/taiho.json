@@ -5,8 +5,8 @@
   "commissioned": "1944-03-07",
   "joins": {
     "date": "1944-03-07",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "kobe",
+    "fix": "recorded"
   },
   "sensors": [
     {
@@ -21,10 +21,11 @@
   "fate": {
     "kind": "sunk",
     "date": "1944-06-19",
-    "how": "Sunk in the Battle of the Philippine Sea"
+    "how": "Torpedoed by USS Albacore in the Battle of the Philippine Sea; sank after a fuel-vapour explosion"
   },
   "sources": [
-    "Wikipedia, \"Japanese aircraft carrier Taihō\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese aircraft carrier Taihō\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN TAIHO: Tabular Record of Movement\", http://www.combinedfleet.com/Taiho.htm: her completion, where, and her fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She joins on the day she was completed, at Kobe, where her record of movement has her completed. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

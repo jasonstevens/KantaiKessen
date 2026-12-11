@@ -5,8 +5,8 @@
   "commissioned": "1944-08-10",
   "joins": {
     "date": "1944-08-10",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "nagasaki",
+    "fix": "recorded"
   },
   "sensors": [
     {
@@ -19,11 +19,13 @@
     }
   ],
   "fate": {
-    "kind": "survived",
-    "how": "Capsized after air attacks, scrapped 1946–1947"
+    "kind": "sunk",
+    "date": "1945-07-29",
+    "how": "Capsized at Kure after the carrier air attacks of 24 and 28 July; raised and scrapped in 1947"
   },
   "sources": [
-    "Wikipedia, \"Japanese aircraft carrier Amagi\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese aircraft carrier Amagi\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Amagi: Tabular Record of Movement\", http://www.combinedfleet.com/amagi.htm: her completion, where, and her fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She joins on the day she was completed, at Nagasaki, where her record of movement has her completed. Her fate is from her record of movement (the data had her survived: Capsized after air attacks, scrapped 1946–1947). UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

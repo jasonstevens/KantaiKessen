@@ -6,15 +6,16 @@
   "joins": {
     "date": "1942-09-25",
     "base": "kure",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
     "date": "1944-11-10",
-    "how": "Torpedoed by USS Barb"
+    "how": "Torpedoed by USS Barb off Koshiki Jima, Kyushu"
   },
   "sources": [
-    "Entered from memory of her record (the tabular records of movement and DANFS), with no source open: UNSURE, her dates most of all."
+    "Entered from memory of her record (the tabular records of movement and DANFS), with no source open: UNSURE, but for her dates, now from her record of movement (below).",
+    "combinedfleet.com, \"IJN GOKOKU MARU: Tabular Record of Movement\", http://www.combinedfleet.com/Gokoku_t.htm: her completion, where, and her fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "She joins on the day she completed her conversion and was registered in the Kure Naval District (her record of movement), at Kure: the conversion yard at Tama (Tamano) is nearer Kobe (116 km) than Kure (133 km), but she was a Kure ship and first sailed from there."
 }
