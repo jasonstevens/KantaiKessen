@@ -62,9 +62,10 @@
   "Search forces and ships" at its head narrows every list as it is typed in: to the task forces and bases
   whose name has the words, and to those holding a ship whose name, class or type has them, which are then named
   under it. Escape clears it.
-- **Chart (centre).** Layers, each switchable: coastlines, bases by owner, own forces, small craft, contacts with
-  age and uncertainty, routes, search sectors, air missions, range rings (guns, radar, aircraft radius), weather,
-  day and night, a latitude and longitude grid, a ruler. The equator and the tropics of Cancer and Capricorn are
+- **Chart (centre).** Layers, each switched in "Layers" ("Show on the chart"): bases, your forces and routes, small
+  craft, contacts (a lost one with how far she could have got), flights and raids, search sectors, range rings
+  (strike radius, radar, a base's fighters, the enemy's airfields, and main guns in the battle view), weather and the
+  grid. Coastlines and day and night are always drawn. "Ruler" beside them measures a great circle. The equator and the tropics of Cancer and Capricorn are
   drawn across the chart as dashed lines, each named. By day the chart is bright: a mid-blue sea and sand-coloured
   land (the user's call: the first, dark chart was "very dark / dim").
 - **Projections** (the user's call, 3 December 2026): the chart has two, chosen with "Globe" and "Mercator", a joined pair of
@@ -669,3 +670,43 @@ option B of the mockup ("Implement B").
   (`forceTitle` in `src/ui/panels/ShipList.tsx`), and a search finds her by the force's name as well as her own.
 - Her "Supply" sheet gives her fuel as a bare percentage, not "in the lowest ship".
 
+## The chart's layers (12 December 2026)
+
+Built from the layer mockups (search sectors, range rings, lost contacts, the soft weather, the ruler and the
+Layers panel). Each is drawn true on the sphere, on the flat chart and the globe and through the morph between them.
+
+- **Layers:** an icon button beside "Small craft" opens "Show on the chart", a panel of switches in this order:
+  "Bases", "Your forces and routes", "Small craft", "Contacts", "Flights and raids", "Search sectors", "Range rings",
+  "Weather" and "Grid". All start on and are kept with the small craft setting, which the "Small craft" button and
+  switch share. It opens over the chart without moving anything, and closes on Escape or a click outside it. What a
+  switch hides can't be picked on the chart. Day and night isn't in the list. With "Grid" off the named parallels
+  (equator and tropics) stay. "Your forces and routes" off hides the forces' markers, names and route, not the battle
+  view's ships.
+- **Search sectors:** each of the side's air searches, ordered or flown, as an amber wedge from its home out to its
+  range between its bearings, lightly filled, with a faint line along each aircraft's leg and the part its aircraft
+  have reached so far brighter; "{home} search · {range} nmi · {n} aircraft". A task force's moves with it. A search
+  keeps its sector on each aircraft once it splits into them (`Flight.sector`); the state's shape changed, so
+  `STATE_FORMAT` is 13 and saves from 12 are refused. An aircraft past the end of its leg out counts as having
+  reached the whole range.
+- **Range rings:** the selected task force's or base's strike radius (amber dashed, "Strike radius {n} nmi": the
+  longest radius among its striking squadrons) and radar (pale blue dotted, "Radar {n} nmi"); a base with fighters
+  and no strikers shows "Fighter radius {n} nmi" instead. A ring with nothing behind it is left out. The enemy's
+  airfields are one red area, very lightly filled, with only its outer edge dashed and a ring named
+  "{base} bombers {n} nmi" where its southern edge falls on that edge. Fog of war: the view gives the side only the
+  enemy bases with a land strip when the war opened and one figure for all of them, the longest radius of the enemy's
+  land-based bomber types in service on the date (850 nmi for Japan's G4M1 in December 1941), never what any field
+  holds. In the battle view the selected ship's main guns' reach, or the force's longest, is ringed in pale cream
+  ("Main guns {n} nmi").
+- **Lost contacts:** with a course and speed reported, a dotted line to where she would be had she held them, a cross
+  there and a dashed, lightly filled red fan 45 degrees either side of that course, out to a third more than her
+  speed for the time since she was seen; with none, a dashed circle at 20 knots. Both grow with time. Her label keeps
+  its age and gains a second line: "course 110°, 22 knots" or "within 540 nmi".
+- **Weather:** the soft version: cloud as a pale haze, rain and fog darker inside it, "Rain · visibility 3 nmi" on
+  each large area, and wind arrows on a grid of whole degrees, about 115 px apart, with the knots beside each. It
+  lies under everything else. The view carries the weather on a one-degree grid, made once an hour of the war; the
+  haze is held on a canvas of its own and only moved as the flat chart pans.
+- **Ruler:** pressed while on; Escape or the button turns it off. A drag draws a dashed great circle with marks at a
+  round distance apart and a box at its middle: "1,992 nmi · 273° · 5 d 13 hr at 15 knots", at the selected task
+  force's present speed, or 15 knots with none selected or it stopped. Under a day the time reads "7 hr" or "40 min".
+  The last line stays until another is drawn or the ruler is turned off.
+- The switches are one `Switch` (`src/ui/symbols/Switch.tsx`), which the staff's toggle now uses too.

@@ -1,5 +1,6 @@
 import type { Side } from '../../sim/unit/taskForce.ts'
 import { StaffMark } from './StaffMark.tsx'
+import { Switch } from './Switch.tsx'
 
 interface StaffToggleProps {
   /** The side the player commands, whose staff mark the switch wears. */
@@ -18,9 +19,14 @@ interface StaffToggleProps {
  */
 export function StaffToggle({ side, label, text, on, onChange }: StaffToggleProps) {
   return (
-    <button type="button" role="switch" className="staff-toggle" aria-checked={on} aria-label={label} title={on ? 'The staff runs this: click to take it back' : 'Click to leave this to the staff'} onClick={() => onChange(!on)}>
-      <StaffMark side={side} size={18} decorative />
-      <span>{text ?? label}</span>
-    </button>
+    <Switch
+      className="staff-toggle"
+      label={label}
+      {...(text !== undefined && { text })}
+      title={on ? 'The staff runs this: click to take it back' : 'Click to leave this to the staff'}
+      mark={<StaffMark side={side} size={18} decorative />}
+      on={on}
+      onChange={onChange}
+    />
   )
 }

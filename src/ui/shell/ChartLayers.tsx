@@ -1,33 +1,102 @@
-import { FunctionIcon, type FunctionIconName } from '../symbols/FunctionIcon.tsx'
+import { useEffect, useRef, useState } from 'react'
+import { FunctionIcon } from '../symbols/FunctionIcon.tsx'
+import { Switch } from '../symbols/Switch.tsx'
 
-/** The chart's layers that can be switched off. One per line, in name order. */
+/**
+ * The chart's layers that can be switched off. One per line, in name order. Day and night is not among them: it is
+ * always drawn (`doc/interface.md`).
+ */
 export const CHART_LAYERS = [
+  'bases',
+  'contacts',
+  'flights',
+  'forces',
+  'grid',
+  'rings',
+  'searches',
   'smallCraft',
+  'weather',
 ] as const
 export type ChartLayer = (typeof CHART_LAYERS)[number]
 
-const LAYER_LABELS: Record<ChartLayer, string> = {
-  smallCraft: 'Small craft',
+/** Each layer's switch: its name, and its place in "Show on the chart", in tens. */
+export const LAYER_SWITCHES: Record<ChartLayer, { label: string; place: number }> = {
+  bases: { label: 'Bases', place: 10 },
+  contacts: { label: 'Contacts', place: 40 },
+  flights: { label: 'Flights and raids', place: 50 },
+  forces: { label: 'Your forces and routes', place: 20 },
+  grid: { label: 'Grid', place: 90 },
+  rings: { label: 'Range rings', place: 70 },
+  searches: { label: 'Search sectors', place: 60 },
+  smallCraft: { label: 'Small craft', place: 30 },
+  weather: { label: 'Weather', place: 80 },
 }
 
-const LAYER_ICONS: Record<ChartLayer, FunctionIconName> = {
-  smallCraft: 'smallCraft',
-}
+const IN_PANEL = CHART_LAYERS.toSorted((a, b) => LAYER_SWITCHES[a].place - LAYER_SWITCHES[b].place)
 
 interface ChartLayersProps {
   shown: ReadonlySet<ChartLayer>
   onShow: (layer: ChartLayer, on: boolean) => void
+  /** Whether a drag on the chart measures instead of moving it. */
+  measuring: boolean
+  onMeasuring: (on: boolean) => void
 }
 
-/** Which of the chart's layers are drawn: a button each, pressed while its layer shows. */
-export function ChartLayers({ shown, onShow }: ChartLayersProps) {
+/**
+ * The chart's buttons beside its projections: "Small craft", "Layers", which opens a switch for each layer, and
+ * "Ruler". The panel lies over the chart, so opening it moves nothing; it closes on Escape or a click outside it.
+ */
+export function ChartLayers({ shown, onShow, measuring, onMeasuring }: ChartLayersProps) {
+  const [open, setOpen] = useState(false)
+  const menu = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (!open && !measuring) return
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      // The panel first, then the ruler.
+      if (open) setOpen(false)
+      else onMeasuring(false)
+    }
+    const onPointer = (event: PointerEvent) => {
+      if (open && menu.current && !menu.current.contains(event.target as Node)) setOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    window.addEventListener('pointerdown', onPointer)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener('pointerdown', onPointer)
+    }
+  }, [open, measuring, onMeasuring])
+
   return (
     <div className="chart-layers" role="group" aria-label="Layers">
-      {CHART_LAYERS.map(layer => (
-        <button key={layer} type="button" title={LAYER_LABELS[layer]} aria-label={LAYER_LABELS[layer]} aria-pressed={shown.has(layer)} onClick={() => onShow(layer, !shown.has(layer))}>
-          <FunctionIcon name={LAYER_ICONS[layer]} height={14} />
+      <button type="button" title="Small craft" aria-label="Small craft" aria-pressed={shown.has('smallCraft')} onClick={() => onShow('smallCraft', !shown.has('smallCraft'))}>
+        <FunctionIcon name="smallCraft" height={14} />
+      </button>
+      <div className="layers-menu" ref={menu}>
+        <button type="button" title="Layers" aria-label="Layers" aria-expanded={open} aria-haspopup="dialog" onClick={() => setOpen(!open)}>
+          <FunctionIcon name="layers" height={20} />
         </button>
-      ))}
+        {open && (
+          <div className="layers-panel" role="dialog" aria-label="Show on the chart">
+            <h2>Show on the chart</h2>
+            {IN_PANEL.map(layer => (
+              <Switch
+                key={layer}
+                className="layer-switch"
+                label={LAYER_SWITCHES[layer].label}
+                mark={<span className="switch-track" aria-hidden><span className="switch-knob" /></span>}
+                on={shown.has(layer)}
+                onChange={on => onShow(layer, on)}
+              />
+            ))}
+          </div>
+        )}
+      </div>
+      <button type="button" title="Ruler: drag on the chart to measure" aria-label="Ruler" aria-pressed={measuring} onClick={() => onMeasuring(!measuring)}>
+        <FunctionIcon name="ruler" height={20} />
+      </button>
     </div>
   )
 }

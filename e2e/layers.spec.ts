@@ -1,0 +1,99 @@
+import { type Page, expect, test } from '@playwright/test'
+import { MESSAGE_KINDS } from '../src/sim/detect/messages.ts'
+import { initialCamera, project } from '../src/ui/chart/projection.ts'
+
+/** Starts a war as the Allies, nothing the war reports stopping the clock. */
+async function startWar(page: Page): Promise<void> {
+  await page.addInitScript(kinds => {
+    if (localStorage.getItem('kantai-kessen.alerts') === null) localStorage.setItem('kantai-kessen.alerts', JSON.stringify({ own: Object.fromEntries(kinds.map(kind => [kind, 'log'])) }))
+  }, MESSAGE_KINDS)
+  await page.goto('/')
+  const setup = page.getByRole('form', { name: 'New war' })
+  await setup.getByLabel('Start date').selectOption('1941-12-08')
+  await setup.getByLabel('Side').selectOption('allies')
+  await setup.getByRole('button', { name: 'Start' }).click()
+  await expect(page.locator('.clock')).toBeVisible()
+  // The clock held, so the chart changes only with what a test switches.
+  const stop = page.getByRole('button', { name: 'Stop', exact: true })
+  await stop.click()
+  await expect(stop).toHaveAttribute('aria-pressed', 'true')
+}
+
+/** What the chart's canvas shows, to tell whether something was drawn. */
+const picture = (page: Page): Promise<string> => page.locator('canvas').first().evaluate(canvas => (canvas as HTMLCanvasElement).toDataURL())
+
+test('the Layers panel switches what the chart shows, without moving anything', async ({ page }) => {
+  await startWar(page)
+  const layers = page.getByRole('group', { name: 'Layers' })
+  const open = layers.getByRole('button', { name: 'Layers' })
+  const smallCraft = layers.getByRole('button', { name: 'Small craft' })
+  const before = await Promise.all([page.getByRole('button', { name: 'Globe' }).boundingBox(), smallCraft.boundingBox(), open.boundingBox()])
+
+  await open.click()
+  await expect(open).toHaveAttribute('aria-expanded', 'true')
+  const panel = page.getByRole('dialog', { name: 'Show on the chart' })
+  const switches = panel.getByRole('switch')
+  // Every switch starts on.
+  for (const each of await switches.all()) await expect(each).toHaveAttribute('aria-checked', 'true')
+  expect(await Promise.all([page.getByRole('button', { name: 'Globe' }).boundingBox(), smallCraft.boundingBox(), open.boundingBox()])).toEqual(before)
+
+  // The Small craft button and switch are the one setting.
+  await panel.getByRole('switch', { name: 'Small craft' }).click()
+  await expect(smallCraft).toHaveAttribute('aria-pressed', 'false')
+  await expect(panel.getByRole('switch', { name: 'Small craft' })).toHaveAttribute('aria-checked', 'false')
+
+  // Grid off changes the chart; on again, it is as it was.
+  const shown = await picture(page)
+  await panel.getByRole('switch', { name: 'Grid' }).click()
+  await expect(panel.getByRole('switch', { name: 'Grid' })).toHaveAttribute('aria-checked', 'false')
+  await expect.poll(() => picture(page)).not.toBe(shown)
+  await panel.getByRole('switch', { name: 'Grid' }).click()
+  await expect.poll(() => picture(page)).toBe(shown)
+
+  await page.keyboard.press('Escape')
+  await expect(panel).toBeHidden()
+  await open.click()
+  await expect(panel).toBeVisible()
+  await page.locator('canvas').first().dispatchEvent('pointerdown')
+  await expect(panel).toBeHidden()
+  await smallCraft.click()
+  await expect(smallCraft).toHaveAttribute('aria-pressed', 'true')
+})
+
+test('the ruler measures a great circle and its passage', async ({ page }) => {
+  await startWar(page)
+  const ruler = page.getByRole('group', { name: 'Layers' }).getByRole('button', { name: 'Ruler' })
+  await ruler.click()
+  await expect(ruler).toHaveAttribute('aria-pressed', 'true')
+  const box = (await page.locator('canvas').first().boundingBox())!
+  const size = { width: box.width, height: box.height }
+  const view = { camera: initialCamera(size), size, blend: 0 }
+  const from = project(view, { lat: 1.3, lon: 103.8 })!
+  const to = project(view, { lat: 35.45, lon: 139.8 })!
+  await page.mouse.move(box.x + from.x, box.y + from.y)
+  await page.mouse.down()
+  await page.mouse.move(box.x + to.x, box.y + to.y, { steps: 6 })
+  await page.mouse.up()
+  const reading = page.getByRole('status', { name: 'Ruler' })
+  // Singapore to Tokyo Bay: about 2,900 nautical miles, a little east of north-east.
+  await expect(reading).toHaveText(/^2,[89]\d\d nmi · 0[3-5]\d° · \d+ d \d+ hr at 15 knots$/)
+  await page.keyboard.press('Escape')
+  await expect(ruler).toHaveAttribute('aria-pressed', 'false')
+  await expect(reading).toBeHidden()
+})
+
+test('a selected carrier force shows its strike radius', async ({ page }) => {
+  await startWar(page)
+  await page.getByRole('navigation', { name: 'Forces' }).getByRole('group', { name: 'Carrier forces' }).getByRole('button').first().click()
+  await expect(page.getByRole('complementary', { name: 'Task force' })).toBeVisible()
+  const layers = page.getByRole('group', { name: 'Layers' })
+  await layers.getByRole('button', { name: 'Layers' }).click()
+  const panel = page.getByRole('dialog', { name: 'Show on the chart' })
+  // Only the rings left to change the chart.
+  const rings = panel.getByRole('switch', { name: 'Range rings' })
+  await rings.click()
+  await expect(rings).toHaveAttribute('aria-checked', 'false')
+  const without = await picture(page)
+  await rings.click()
+  await expect.poll(() => picture(page)).not.toBe(without)
+})

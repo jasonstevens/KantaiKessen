@@ -1,7 +1,9 @@
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { FunctionIcon } from '../symbols/FunctionIcon.tsx'
 import type { Side } from '../../sim/unit/taskForce.ts'
-import type { BaseView, BattleView, ContactView, FlightView, FlotillaView, RaidView, TaskForceView } from '../../sim/view.ts'
+import type { BaseView, BattleView, ContactView, FlightView, FlotillaView, RaidView, SearchView, SideView, SquadronView, TaskForceView, WeatherChart } from '../../sim/view.ts'
+import type { ChartLayer } from '../shell/ChartLayers.tsx'
+import { RULER_KNOTS, enemyAirRings, gunRing, rulerReading, selectionRings } from './layers.ts'
 import { lightAt } from '../../sim/world/sky.ts'
 import { BATTLE_SCALE, shipsShown } from './battle.ts'
 import { inChart } from '../../sim/world/extent.ts'
@@ -24,6 +26,14 @@ interface ChartProps {
   raids: readonly RaidView[]
   /** The small craft to draw: none when their layer is off. */
   flotillas: readonly FlotillaView[]
+  /** The layers switched on. */
+  layers: ReadonlySet<ChartLayer>
+  squadrons: readonly SquadronView[]
+  searches: readonly SearchView[]
+  enemyAir: SideView['enemyAir']
+  weather: WeatherChart
+  /** A drag measures with the ruler instead of moving the chart. */
+  measuring: boolean
   /** Controls set over the chart's corner. */
   children?: ReactNode
   /** The war's time. */
@@ -69,7 +79,7 @@ function storedGlobe(): boolean {
 }
 
 export function Chart(props: ChartProps) {
-  const { taskForces, battle, selectedShipId, bases, contacts, flights, raids, flotillas, time, side, selectedId, selectedContactId, selectedBaseId, focus, onSelect, onDestination, onShip, onMark } = props
+  const { taskForces, battle, selectedShipId, bases, contacts, flights, raids, flotillas, time, side, selectedId, selectedContactId, selectedBaseId, focus, onSelect, onDestination, onShip, onMark, layers, measuring } = props
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [size, setSize] = useState<Size>({ width: 0, height: 0 })
   const [camera, setCamera] = useState<Camera>()
@@ -90,7 +100,10 @@ export function Chart(props: ChartProps) {
   /** Counts the relief's pictures as they arrive, each a reason to draw again. */
   const [, setReliefArrived] = useState(0)
   const [pointer, setPointer] = useState<Position>()
-  const drag = useRef<{ x: number; y: number; moved: boolean } | undefined>(undefined)
+  const drag = useRef<{ x: number; y: number; moved: boolean; from?: Position | undefined } | undefined>(undefined)
+  /** The line last measured: it stays until another is drawn or the ruler is put away. */
+  const [ruler, setRuler] = useState<{ from: Position; to: Position }>()
+  if (!measuring && ruler) setRuler(undefined)
 
   useEffect(() => {
     let cancelled = false
@@ -147,6 +160,20 @@ export function Chart(props: ChartProps) {
     blend: blend * blend * (3 - 2 * blend),
   }
 
+  // The rings of what is selected, the guns' close in, and the enemy's airfields'.
+  const selectedForce = taskForces.find(taskForce => taskForce.id === selectedId)
+  const selectedBase = selectedForce ? undefined : bases.find(base => base.id === selectedBaseId)
+  const guns = view && view.camera.scale >= BATTLE_SCALE ? gunRing(selectedForce, selectedShipId) : undefined
+  const rings = [
+    ...enemyAirRings(bases, props.enemyAir),
+    ...selectionRings({ ...(selectedForce && { taskForce: selectedForce }), ...(selectedBase && { base: selectedBase }) }, props.squadrons),
+    ...(guns ? [guns] : []),
+  ]
+  /** The ruler times a passage at the selected task force's speed. */
+  const rulerKnots = selectedForce && selectedForce.speedKnots > 0 ? selectedForce.speedKnots : RULER_KNOTS
+  const reading = ruler && rulerReading(ruler.from, ruler.to, rulerKnots)
+  const readingAt = reading && view ? project(view, reading.middle) : undefined
+
   useEffect(() => {
     const canvas = canvasRef.current
     const context = canvas?.getContext('2d')
@@ -159,8 +186,9 @@ export function Chart(props: ChartProps) {
     // The chart goes dark for a night action only close in, where it is one place's night.
     const close = view.camera.scale >= NIGHT_SCALE
     const night = close ? 1 - lightAt(time - (time % 300), { lat: view.camera.lat, lon: view.camera.lon }).daylight : 0
-    drawChart(context, { view, land: { coarse, fine }, relief, taskForces, battle, selectedShipId, night, bases, contacts, flights, raids, flotillas, nightSide: !close, time, side, selectedId, selectedContactId, selectedBaseId }, pixelRatio)
+    drawChart(context, { view, land: { coarse, fine }, relief, taskForces, battle, selectedShipId, night, bases, contacts, flights, raids, flotillas, nightSide: !close, time, side, selectedId, selectedContactId, selectedBaseId, layers, searches: props.searches, rings, weather: props.weather, ruler: ruler && reading && { ...ruler, reading } }, pixelRatio)
   })
+
 
   /** The scale at the centre of the view, where it is true in both projections. */
   const bar = view && scaleBar(view.camera.scale, SCALE_BAR_PIXELS)
@@ -229,7 +257,7 @@ export function Chart(props: ChartProps) {
   }
 
   function baseAt(event: React.MouseEvent): string | undefined {
-    if (!view) return undefined
+    if (!view || !layers.has('bases')) return undefined
     const bounds = event.currentTarget.getBoundingClientRect()
     const x = event.clientX - bounds.left
     const y = event.clientY - bounds.top
@@ -263,20 +291,27 @@ export function Chart(props: ChartProps) {
     <div className="chart">
       <canvas
         ref={canvasRef}
-        className="chart-canvas"
         aria-label="Chart of the Pacific"
+        className={measuring ? 'chart-canvas measuring' : 'chart-canvas'}
         onPointerDown={event => {
           if (event.button !== 0) return
           event.currentTarget.setPointerCapture(event.pointerId)
-          drag.current = { x: event.clientX, y: event.clientY, moved: false }
+          drag.current = { x: event.clientX, y: event.clientY, moved: false, ...(measuring && { from: positionAt(event) }) }
         }}
         onPointerMove={event => {
-          setPointer(positionAt(event))
+          const at = positionAt(event)
+          setPointer(at)
           const dragging = drag.current
           if (!dragging || !view || !settled) return
           const deltaX = event.clientX - dragging.x
           const deltaY = event.clientY - dragging.y
           if (!dragging.moved && Math.hypot(deltaX, deltaY) < DRAG_THRESHOLD) return
+          // Measuring, a drag draws the ruler from where it began; otherwise it moves the chart.
+          if (dragging.from) {
+            drag.current = { ...dragging, moved: true }
+            if (at) setRuler({ from: dragging.from, to: at })
+            return
+          }
           drag.current = { x: event.clientX, y: event.clientY, moved: true }
           moveCamera(panBy(latestCamera.current ?? view.camera, size, globe, deltaX, deltaY))
         }}
@@ -304,8 +339,9 @@ export function Chart(props: ChartProps) {
               return
             }
           }
-          const taskForceId = markAt(event, taskForces)
-          const contactId = taskForceId === undefined ? markAt(event, contacts) : undefined
+          // What a layer that is off doesn't show can't be picked.
+          const taskForceId = layers.has('forces') ? markAt(event, taskForces) : undefined
+          const contactId = taskForceId === undefined && layers.has('contacts') ? markAt(event, contacts) : undefined
           onSelect(taskForceId, taskForceId === undefined && contactId === undefined ? baseAt(event) : undefined, contactId)
         }}
         onPointerLeave={() => setPointer(undefined)}
@@ -330,6 +366,7 @@ export function Chart(props: ChartProps) {
         </div>
       )}
       {pointer && <div className="chart-readout">{formatPosition(pointer)}</div>}
+      {reading && readingAt && <div className="chart-ruler" role="status" aria-label="Ruler" style={{ left: readingAt.x, top: readingAt.y + 14 }}>{reading.text}</div>}
     </div>
   )
 }
