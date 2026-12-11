@@ -15,6 +15,8 @@ interface ShipListProps {
   onRebuild?: (shipId: string, classId: string) => void
   /** With this, a ship with a refit due or in hand can have it put off, or the putting off taken back. */
   onDeferRefit?: (shipId: string, defer: boolean) => void
+  /** With this, a recalled ship can be kept in the theatre, or let go after all. */
+  onKeepShip?: (shipId: string, keep: boolean) => void
 }
 
 /** A reason for being laid up longer than this folds away under the day she is fit for sea. */
@@ -55,6 +57,39 @@ export function RefitLine({ refit, onDefer }: { refit: NonNullable<ShipView['ref
   )
 }
 
+/** A ship's recall in words: "Recalled 13 February 1943", or "Kept in the theatre". */
+export function recallNote(recall: NonNullable<ShipView['recall']>): string {
+  return recall.kept ? 'Kept in the theatre' : `Recalled ${formatTime(recall.time).split(',')[0]}`
+}
+
+/**
+ * A ship's recall from the theatre, with the switch that keeps her here for good (or lets her go after all). The
+ * words and the switch keep their size whichever way it is set.
+ */
+export function RecallLine({ recall, onKeep }: { recall: NonNullable<ShipView['recall']>; onKeep?: ((keep: boolean) => void) | undefined }) {
+  const label = recall.kept ? 'Let her go' : 'Keep her'
+  return (
+    <span className="ship-laid-up ship-rebuild">
+      <span className="recall-keep">
+        <span>{recallNote(recall)}</span>
+        <span aria-hidden="true">{recallNote(recall.kept ? { time: recall.time } : { ...recall, kept: true })}</span>
+      </span>
+      {onKeep && (
+        <button
+          type="button"
+          className="recall-keep"
+          aria-pressed={recall.kept ?? false}
+          title={recall.kept ? 'She leaves from the first port she lies at once her recall has come' : 'Keep her in the theatre for the rest of the war'}
+          onClick={() => onKeep(!recall.kept)}
+        >
+          <span>{label}</span>
+          <span aria-hidden="true">{recall.kept ? 'Keep her' : 'Let her go'}</span>
+        </button>
+      )}
+    </span>
+  )
+}
+
 /** A damaged ship's state in a few words. */
 export function damageNote(ship: ShipView): string | undefined {
   const damage = ship.damage
@@ -87,7 +122,7 @@ export function fuelPercent(ship: ShipView): number {
 }
 
 /** Ships listed under their types, the heaviest first, each with its class, fuel and whether it can sail. */
-export function ShipList({ ships, chosen, onChoose, onShip, onRebuild, onDeferRefit }: ShipListProps) {
+export function ShipList({ ships, chosen, onChoose, onShip, onRebuild, onDeferRefit, onKeepShip }: ShipListProps) {
   const [asked, setAsked] = useState<string>()
   return (
     <>
@@ -129,6 +164,7 @@ export function ShipList({ ships, chosen, onChoose, onShip, onRebuild, onDeferRe
                       </details>
                     )}
                     {ship.refit && <RefitLine refit={ship.refit} onDefer={onDeferRefit && (defer => onDeferRefit(ship.id, defer))} />}
+                    {ship.recall && <RecallLine recall={ship.recall} onKeep={onKeepShip && (keep => onKeepShip(ship.id, keep))} />}
                     {ship.rebuilds?.map(rebuild => {
                       const key = `${ship.id}:${rebuild.class}`
                       if (rebuild.cannot || !onRebuild) return <span key={key} className="ship-laid-up">{rebuildNote(rebuild)}</span>

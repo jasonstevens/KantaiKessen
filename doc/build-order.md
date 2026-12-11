@@ -258,6 +258,11 @@ None recorded.
     more Oerlikons; Types 274 and 277 for 273 and 284); Prince of Wales stays on `king-george-v`, her 1941 fit.
     A class, not a minor refit, as none of the three served in the theatre in the old fit. Its drawing record is
     the 1941-43 record with the refit's changes marked as departures, placed from photographs of 1944-45.
+  - **Recalls (12 December 2026).** Asked for, of Warspite and the other ships that left the theatre: "could we
+    have some kind of system option where we'd be able to skip returns out of the theater ... directly into the
+    gameplay as an option". A ship is recalled on her `leaves` day; her side hears 30 days before and can keep her
+    for the rest of the war with "Keep her" in her panel or her base's ship list, at no cost
+    (`doc/simulation/logistics.md`, "Recalls").
   Left for later steps:
   - Yard queues, refits by date for the ships whose fits are not yet in the data, coastal guns, air support ashore,
     anti-submarine air patrols, and the conn of a submarine.

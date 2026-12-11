@@ -1,4 +1,5 @@
 import { cannotRebuild, startRebuild, syncRebuilds } from './logistics/rebuild.ts'
+import { keepShip, recallHeard } from './logistics/recall.ts'
 import { deferRefit, refitDue } from './logistics/refit.ts'
 import { cancelFlight, planFlight, roomAboard } from './air/flights.ts'
 import { homeInfo, homeKey } from './air/squadrons.ts'
@@ -31,6 +32,7 @@ export type Command =
   | { type: 'FireTorpedoes'; shipId: string }
   | { type: 'FormTaskForce'; base: string; shipIds: string[]; name: string; loading?: Loading }
   | { type: 'JoinTaskForce'; taskForceId: number; intoId: number }
+  | { type: 'KeepShip'; shipId: string; keep: boolean }
   | { type: 'Land'; taskForceId: number; base: string }
   | { type: 'LaunchTorpedoes'; taskForceId: number }
   | { type: 'MoveFlotilla'; flotillaId: number; base: string; suppliesTons?: number }
@@ -181,6 +183,13 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       if (!taskForce || !into || taskForce === into) return refuse('No such task force.')
       if (distanceNmi(taskForce.position, into.position) > ALONGSIDE_NMI) return refuse(`The task forces must be within ${ALONGSIDE_NMI} nautical miles of each other to join.`)
       joinTaskForces(state, world, taskForce, into)
+      return { ok: true }
+    }
+    case 'KeepShip': {
+      const ship = state.ships.find(each => each.id === command.shipId && each.side === side && !each.sunk)
+      if (!ship) return refuse('No such ship.')
+      if (recallHeard(state, world.data, ship) === undefined) return refuse('She is not recalled.')
+      keepShip(ship, command.keep)
       return { ok: true }
     }
     case 'Land': {

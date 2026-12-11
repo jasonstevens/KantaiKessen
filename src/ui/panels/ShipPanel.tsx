@@ -7,7 +7,7 @@ import { ShipTypeSymbol } from '../symbols/ShipTypeSymbol.tsx'
 import { DamageControl, Decisions } from './DamageControl.tsx'
 import { FlightDeck } from './FlightDeck.tsx'
 import { PanelFrame, type PanelTab } from './PanelFrame.tsx'
-import { RefitLine, rebuildNote } from './ShipList.tsx'
+import { RecallLine, RefitLine, rebuildNote } from './ShipList.tsx'
 import { fuelPercent, shipTitle } from './ShipList.tsx'
 
 interface ShipPanelProps {
@@ -27,6 +27,7 @@ interface ShipPanelProps {
   onFireTorpedoes: () => void
   onDecide: (decisionId: number, accept: boolean) => void
   onDeferRefit: (defer: boolean) => void
+  onKeepShip: (keep: boolean) => void
   /** She is a task force by herself: her panel is the force's too, with its orders as her first tab. */
   lone?: LoneParts | undefined
 }
@@ -99,6 +100,7 @@ export function ShipPanel(props: ShipPanelProps) {
       pinned={
         <>
           {ship.refit && <div className="panel-pinned"><RefitLine refit={ship.refit} onDefer={props.onDeferRefit} /></div>}
+          {ship.recall && <div className="panel-pinned"><RecallLine recall={ship.recall} onKeep={props.onKeepShip} /></div>}
           {lone && <div className="panel-lone">{lone.actions}{lone.functions}</div>}
           {ship.rebuilds && ship.rebuilds.length > 0 && <div className="panel-pinned">{ship.rebuilds.map(rebuild => <p key={rebuild.class} className="hint">{rebuildNote(rebuild)}</p>)}</div>}
           {detail && detail.decisions.length > 0 && !large && <div className="panel-pinned"><Decisions detail={detail} time={time} conned={ship.conned ?? false} onDecide={props.onDecide} /></div>}

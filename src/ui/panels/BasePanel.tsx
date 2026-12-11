@@ -22,6 +22,7 @@ interface BasePanelProps {
   onMoveFlotilla: (flotillaId: number, baseId: string, suppliesTons: number) => void
   onRebuild: (shipId: string, classId: string) => void
   onDeferRefit: (shipId: string, defer: boolean) => void
+  onKeepShip: (shipId: string, keep: boolean) => void
   /** Its air operations, where the side has aircraft there, and how many of them are free to fly. */
   air?: ReactNode
   aircraftReady?: number | undefined
@@ -127,6 +128,7 @@ export function BasePanel(props: BasePanelProps) {
               }}
               onRebuild={props.onRebuild}
               onDeferRefit={props.onDeferRefit}
+              onKeepShip={props.onKeepShip}
             />
           )}
           {base.ships.length > 0 && <p className="hint">Ships in port take on fuel.</p>}

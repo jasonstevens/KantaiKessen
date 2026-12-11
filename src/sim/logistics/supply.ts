@@ -1,11 +1,11 @@
 import { sideOf, timeOfDate } from '../data/check.ts'
 import type { Base, GameData, Navy, ShipClass, ShipType } from '../data/schema.ts'
-import { isUnnamed } from '../data/ships.ts'
 import { tell } from '../detect/messages.ts'
 import type { BaseState, ShipState, SimState, Troops, World } from '../state.ts'
 import type { Cargo, Side, TaskForce } from '../unit/taskForce.ts'
 import { distanceNmi } from '../world/geometry.ts'
 import { PORT_FUELLING_TONS_PER_HOUR, classOf, shipsById } from './fuel.ts'
+import { dayOfRecalls } from './recall.ts'
 
 /**
  * What a base has and uses: oil, supplies (ammunition, stores and food as one), the merchant ships lying there, and
@@ -241,20 +241,6 @@ function arrivals(state: SimState, data: GameData): void {
   }
 }
 
-/** Ships whose day to leave the theatre has come go when they are in port. */
-function withdrawals(state: SimState, data: GameData): void {
-  for (const ship of state.ships) {
-    if (ship.base === undefined || ship.sunk || ship.elsewhere || isUnnamed(ship.id)) continue
-    const leaves = data.ships[ship.id]?.leaves
-    if (leaves === undefined || timeOfDate(leaves) > state.time || timeOfDate(leaves) <= state.startTime) continue
-    const position = data.bases[ship.base]?.position
-    tell(state, { side: ship.side, kind: 'shipWithdrawn', shipId: ship.id, baseId: ship.base, ...(position && { position: { ...position } }) })
-    delete ship.base
-    delete ship.laidUp
-    ship.elsewhere = { where: 'withdrawn from the theatre' }
-  }
-}
-
 /** Whether a base has a strip land aircraft can use: one it had when the war opened, or one built since. */
 export function hasStrip(state: SimState, record: Base, base: BaseState): boolean {
   if (!record.airfield?.land) return false
@@ -296,7 +282,7 @@ export function dayOfSupply(state: SimState, world: World): void {
     }
   }
   arrivals(state, data)
-  withdrawals(state, data)
+  dayOfRecalls(state, data)
 }
 
 /** Bases whose oil comes out of the ground there, and so goes to whoever holds them. */

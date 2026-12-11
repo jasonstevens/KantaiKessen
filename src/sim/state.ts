@@ -66,6 +66,8 @@ export interface ShipState {
   refitting?: { class: string; until: SimTime; laidUp?: { until: SimTime; why: string } }
   /** Her side has put off her refit until she next sails from port (`logistics/refit.ts`). */
   refitDeferred?: boolean
+  /** Her side keeps her in the theatre for good, whatever recall comes (`logistics/recall.ts`). */
+  kept?: boolean
 }
 
 export interface RepairParty {

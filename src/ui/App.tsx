@@ -140,6 +140,7 @@ export function App() {
               onFireTorpedoes={() => sim.send({ type: 'FireTorpedoes', shipId: ship.id })}
               onDecide={(decisionId, accept) => sim.send({ type: 'Decide', shipId: ship.id, decisionId, accept })}
               onDeferRefit={defer => sim.send({ type: 'DeferRefit', shipId: ship.id, defer })}
+              onKeepShip={keep => sim.send({ type: 'KeepShip', shipId: ship.id, keep })}
               lone={lone}
             />
     )
@@ -385,6 +386,7 @@ export function App() {
               onMoveFlotilla={(flotillaId, baseId, suppliesTons) => sim.send({ type: 'MoveFlotilla', flotillaId, base: baseId, suppliesTons })}
               onRebuild={(shipId, classId) => sim.send({ type: 'Rebuild', shipId, class: classId })}
               onDeferRefit={(shipId, defer) => sim.send({ type: 'DeferRefit', shipId, defer })}
+              onKeepShip={(shipId, keep) => sim.send({ type: 'KeepShip', shipId, keep })}
               onForm={(shipIds, name, loading) => {
                 sim.send({ type: 'FormTaskForce', base: selectedBase.id, shipIds, name, loading })
                 setFormedAmong(others)

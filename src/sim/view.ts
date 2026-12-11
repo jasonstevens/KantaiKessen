@@ -3,6 +3,7 @@ import { type SearchView, type WeatherChart, baseRadarNmi, enemyAir, gunRangeNmi
 import { radarFit } from './detect/contacts.ts'
 
 export type { SearchView, WeatherChart } from './chartView.ts'
+import { recallHeard } from './logistics/recall.ts'
 import { refitDue } from './logistics/refit.ts'
 import { type Standing, standing } from './war/score.ts'
 import { shipRecord } from './data/ships.ts'
@@ -98,6 +99,8 @@ export interface ShipView {
    * it takes (once in hand, how many are left) and when she comes out; and whether her side has put it off until she next sails.
    */
   refit?: { class: string; as: string; days: number; until?: SimTime; deferred?: true }
+  /** Her recall from the theatre, once her side has heard of it and while she is still here: its day, and whether her side keeps her. */
+  recall?: { time: SimTime; kept?: true }
   lengthM: number
   beamM: number
   /** How far aft of the bow each main turret is, as a share of her length, for drawing her from above. */
@@ -709,6 +712,8 @@ function shipView(state: SimState, world: World, ship: ShipState): ShipView | un
     ...('until' in due && { until: due.until }),
     ...(ship.refitDeferred && { deferred: true as const }),
   }
+  const recallTime = recallHeard(state, world.data, ship)
+  const recall = recallTime !== undefined ? { time: recallTime, ...(ship.kept && { kept: true as const }) } : undefined
   return {
     lengthM: shipClass.dimensions.lengthM,
     beamM: shipClass.dimensions.beamM,
@@ -742,6 +747,7 @@ function shipView(state: SimState, world: World, ship: ShipState): ShipView | un
     ...(ship.laidUp && { laidUp: { ...ship.laidUp } }),
     ...(rebuilds.length > 0 && { rebuilds }),
     ...(refit && { refit }),
+    ...(recall && { recall }),
   }
 }
 

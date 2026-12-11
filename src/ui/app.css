@@ -634,14 +634,17 @@ dd {
   gap: 6px;
 }
 
-/* A refit's put-off switch: both its labels one over the other, so it is the same size either way. */
-.refit-defer {
+/* A refit's put-off switch and a recall's keep switch: both labels one over the other, so each is the same size either way. */
+.refit-defer,
+.recall-keep {
   display: inline-grid;
 }
-.refit-defer > span {
+.refit-defer > span,
+.recall-keep > span {
   grid-area: 1 / 1;
 }
-.refit-defer > span[aria-hidden] {
+.refit-defer > span[aria-hidden],
+.recall-keep > span[aria-hidden] {
   visibility: hidden;
 }
 
