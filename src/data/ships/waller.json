@@ -1,8 +1,15 @@
 {
   "name": "Waller",
-  "class": "fletcher",
+  "class": "fletcher-1942",
   "navy": "unitedStates",
   "commissioned": "1942-10-01",
+  "refits": [
+    {
+      "class": "fletcher",
+      "from": "1943-07-01",
+      "days": 30
+    }
+  ],
   "joins": {
     "date": "1943-01-21",
     "base": "noumea",
@@ -27,7 +34,8 @@
   },
   "sources": [
     "Wikipedia, \"USS Waller (DD-466)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
-    "Her radar is her class's as completed, from the day she commissioned (or the day the set first went to sea, if later): by rule, not from her own record."
+    "Her radar is her class's as completed, from the day she commissioned (or the day the set first went to sea, if later): by rule, not from her own record.",
+    "Wikipedia, \"Fletcher-class destroyer\", Armament (citing N. Friedman, US Destroyers: An Illustrated Design History, revised edition, 2004, pp. 111-118, for the class): the first ships completed with a quadruple 1.1 in and six 20 mm (two before and below the bridge, four amidships); the 1.1 in replaced by a twin 40 mm from June 1942, some ships with a second twin on the fantail; in February 1943 the fantail twin removed and a twin either side of the after funnel added; in June-July 1943 two more twins in place of the 20 mm before the bridge, five twin 40 mm in all, and the 20 mm standardized at seven, four amidships and three on the fantail; from July 1945 the forward tubes landed for quadruple 40 mm."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Her refit to the fletcher class (five twin 40 mm) is by the rule in the fletcher-1942 class's notes: no source found dates her own, so it opens on 1 July 1943, after the June 1943 directive, for her first stay at a yard, and takes 30 days, judged (UNSURE). UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

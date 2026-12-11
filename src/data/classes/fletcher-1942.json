@@ -1,0 +1,125 @@
+{
+  "name": "Fletcher (1942)",
+  "navy": "unitedStates",
+  "type": "destroyer",
+  "asOf": "1942-06-30",
+  "displacement": {
+    "standardTons": 2050,
+    "fullLoadTons": 2924
+  },
+  "dimensions": {
+    "lengthM": 114.8,
+    "beamM": 12,
+    "draughtM": 4.2
+  },
+  "machinery": {
+    "shaftHorsepower": 60000,
+    "shafts": 2,
+    "boilers": 4,
+    "maxSpeedKnots": 36.5
+  },
+  "fuel": {
+    "tons": 492,
+    "enduranceNmi": 6500,
+    "atKnots": 15
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 2,
+    "engineRooms": 2,
+    "unitMachinery": true,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "usn-5in-38-mark-12",
+      "barrels": 1,
+      "station": 0.14,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 85
+    },
+    {
+      "name": "2",
+      "gun": "usn-5in-38-mark-12",
+      "barrels": 1,
+      "station": 0.21,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 85
+    },
+    {
+      "name": "3",
+      "gun": "usn-5in-38-mark-12",
+      "barrels": 1,
+      "station": 0.68,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 85
+    },
+    {
+      "name": "4",
+      "gun": "usn-5in-38-mark-12",
+      "barrels": 1,
+      "station": 0.77,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 85
+    },
+    {
+      "name": "5",
+      "gun": "usn-5in-38-mark-12",
+      "barrels": 1,
+      "station": 0.86,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 85
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "usn-40mm-56-bofors",
+      "mounts": 1,
+      "barrels": 2,
+      "placing": "centreline",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-20mm-70-oerlikon",
+      "mounts": 6,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "usn-21in-mark-15",
+      "mounts": 2,
+      "tubes": 5,
+      "placing": "centreline",
+      "reloads": 0
+    }
+  ],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 273,
+  "sources": [
+    "Wikipedia, \"Fletcher-class destroyer\", Armament (citing N. Friedman, US Destroyers: An Illustrated Design History, revised edition, 2004, pp. 111-118, for the class): the first ships completed with a quadruple 1.1 in and six 20 mm (two before and below the bridge, four amidships); the 1.1 in replaced by a twin 40 mm from June 1942, some ships with a second twin on the fantail; in February 1943 the fantail twin removed and a twin either side of the after funnel added; in June-July 1943 two more twins in place of the 20 mm before the bridge, five twin 40 mm in all, and the 20 mm standardized at seven, four amidships and three on the fantail; from July 1945 the forward tubes landed for quadruple 40 mm.",
+    "D. McComb, destroyerhistory.org, \"Fletcher-class destroyer armament in World War II\" (pages \"the first Fletchers\" and \"mid-1943\", and the ships' pages, read through search engine extracts on 12 December 2026, the site not answering): Nicholas, O'Bannon and Chevalier the only Fletchers to sail with the 1.1 in, Fletcher herself with a twin 40 mm from the start; the February 1943 directive (twins abreast the after stack in place of the searchlights, Claxton among the first so fitted) and the June 1943 directive (twins forward in place of the 20 mm by the bridge); Nicholas keeping her 1.1 in until her refit at Mare Island, December 1943 to January 1944, when she was given the ten 40 mm of 1943-44.",
+    "US Navy, Bureau of Ships, \"U.S.S. Sigsbee DD-502, Booklet of General Plans\" (12 January 1944), Internet Archive dd502bogp1944 (the drawing record's plan): five twin 40 mm, and seven 20 mm, four on the main deck abreast the after tube mount and three on the quarterdeck platform (a pair abreast and one on the centre line).",
+    "Wikipedia, \"Fletcher-class destroyer\", and the works it cites, as remembered: the rest of the figures.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+  ],
+  "notes": "The first Fletchers as they joined the theatre in 1942 and the first months of 1943, before the 40 mm of 1943 (the class \"fletcher\"): the ships completed before February 1943 that joined before June 1943. Each comes to \"fletcher\" by a minor refit dated on her ship file. The fit given is the first ships' after the 1.1 in gave way to a twin 40 mm in June 1942: one twin 40 mm on the after deckhouse's gun platform and six 20 mm, two before and below the bridge and four amidships (Wikipedia after Friedman); the asOf is Fletcher's commissioning (30 June 1942), she carrying the twin 40 mm from the start (destroyerhistory.org). UNSURE, the ships' own differences: Nicholas, O'Bannon and Chevalier carried the quadruple 1.1 in in its place; some ships had a second twin 40 mm on the fantail in 1942; the twins abreast the after funnel came from February 1943 (Claxton was so fitted before she joined); and the 20 mm grew in number in service (seven, and up to thirteen in some ships, Wikipedia). Refits, a rule: no source found dates the refit of each early ship, so each opens on 1 July 1943, after the June 1943 directive, for her first stay at a yard after it (in the game a fleet base, Pearl Harbor or Sydney in the South Pacific, or the west coast), and takes 30 days, judged (UNSURE). Nicholas, whose own date is known, refits from December 1943 (Mare Island, December 1943 to January 1944, destroyerhistory.org). Everything else as the fletcher class, with its sources and caveats."
+}

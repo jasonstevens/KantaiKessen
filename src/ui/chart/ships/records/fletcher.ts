@@ -85,9 +85,12 @@ export const fletcher: ShipRecord = {
     { kind: 'tub', x: 89.2, y: 0, r: 0.45, z0: FWD, z: FWD + 1.5 },
     // The depth charge release tracks over the stern, P and S.
     { kind: 'block', rect: [1.2, 4.9, 1.55, 2.3], z0: AFT, z: AFT + 2.5, colour: 'steel', mirror: true },
-    // The 20 mm platform on the quarterdeck, its two guns.
+    // The 20 mm platform on the quarterdeck, its three guns: a pair abreast and one on the centre line at frame 200,
+    // trained aft.
     { kind: 'block', half: [[4.7, 0], [5.2, 1.0], [6.4, 2.9], [7.6, 3.4], [8.8, 3.1], [9.1, 2.3], [8.8, 1.3], [9.2, 0]], z0: AFT, z: 13, colour: 'steel', id: 'stern20' },
     ...oerlikon(7.8, 1.95, 13),
+    { kind: 'tub', x: 5.8, y: 0, r: 0.42, z0: 13, z: 16.5 },
+    { kind: 'gun', x: 5.8, y: 0, r: 0.1, dir: 180, length: 0.75, z: 17.5 },
     // The fifth 5-inch mount, on the main deck, facing aft.
     mount5(15.6, 14.4, 11.6, 180, AFT, 18.5),
     // The after deckhouse, pointed aft, with the fourth and third mounts on it facing aft, and between them the

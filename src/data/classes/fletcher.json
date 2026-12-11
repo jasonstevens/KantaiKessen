@@ -2,7 +2,7 @@
   "name": "Fletcher",
   "navy": "unitedStates",
   "type": "destroyer",
-  "asOf": "1942-06-04",
+  "asOf": "1943-07-01",
   "displacement": {
     "standardTons": 2050,
     "fullLoadTons": 2924
@@ -115,8 +115,11 @@
   },
   "crew": 273,
   "sources": [
-    "Wikipedia, \"Fletcher-class destroyer\", and the works it cites, as remembered.",
+    "Wikipedia, \"Fletcher-class destroyer\", Armament (citing N. Friedman, US Destroyers: An Illustrated Design History, revised edition, 2004, pp. 111-118, for the class): the first ships completed with a quadruple 1.1 in and six 20 mm (two before and below the bridge, four amidships); the 1.1 in replaced by a twin 40 mm from June 1942, some ships with a second twin on the fantail; in February 1943 the fantail twin removed and a twin either side of the after funnel added; in June-July 1943 two more twins in place of the 20 mm before the bridge, five twin 40 mm in all, and the 20 mm standardized at seven, four amidships and three on the fantail; from July 1945 the forward tubes landed for quadruple 40 mm.",
+    "D. McComb, destroyerhistory.org, \"Fletcher-class destroyer armament in World War II\" (pages \"the first Fletchers\" and \"mid-1943\", and the ships' pages, read through search engine extracts on 12 December 2026, the site not answering): Nicholas, O'Bannon and Chevalier the only Fletchers to sail with the 1.1 in, Fletcher herself with a twin 40 mm from the start; the February 1943 directive (twins abreast the after stack in place of the searchlights, Claxton among the first so fitted) and the June 1943 directive (twins forward in place of the 20 mm by the bridge); Nicholas keeping her 1.1 in until her refit at Mare Island, December 1943 to January 1944, when she was given the ten 40 mm of 1943-44.",
+    "US Navy, Bureau of Ships, \"U.S.S. Sigsbee DD-502, Booklet of General Plans\" (12 January 1944), Internet Archive dd502bogp1944 (the drawing record's plan): five twin 40 mm, and seven 20 mm, four on the main deck abreast the after tube mount and three on the quarterdeck platform (a pair abreast and one on the centre line).",
+    "Wikipedia, \"Fletcher-class destroyer\", and the works it cites, as remembered: the rest of the figures.",
     "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
   ],
-  "notes": "With the five twin 40 mm of 1943 on; the first ships completed with a quadruple 1.1-inch mount. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "The class in its 1943-44 fit, as Sigsbee's booklet of January 1944 draws it: five twin 40 mm, from the directive of June 1943 (the asOf: the source dates it June-July 1943), and seven 20 mm (the booklet draws seven, a third on the quarterdeck platform's centre line, as Wikipedia's standard has it). The ships that joined the theatre before June 1943 having been completed before February 1943 are the class \"fletcher-1942\" (one twin 40 mm, six 20 mm), and come to this one by minor refits dated on each ship. Ships completed from February 1943 are given this class from the start, joining after the June directive or within months of it: UNSURE, those that joined before their own refit had three twin 40 mm (the February 1943 fit), not five, and no source found dates the change ship by ship. The 1945 anti-kamikaze fit (forward tubes landed, quadruple 40 mm) is not given. Everything else entered from memory of the standard figures for the class, with no source open: UNSURE, the fuel and endurance most of all (Wikipedia gives 5,500 nmi at 15 knots, after ussbush.com, against the 6,500 here). Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
 }
