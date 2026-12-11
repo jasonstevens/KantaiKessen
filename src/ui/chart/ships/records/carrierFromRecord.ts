@@ -45,6 +45,12 @@ export interface CarrierFigures {
    * near-sister's tracing), and what it is; the hull's parts name it as theirs.
    */
   hull?: { points: Point[]; source: string }
+  /** Where the island's breadth across her is known otherwise than inboard of the deck's edge: from y to y. Its source is the island's (`broadside`). */
+  islandY?: [number, number]
+  /** What her gun mounts' stations are read from, where not from her written record. */
+  mountSource?: string
+  /** What every part with no other source is marked with, where not the default (a sister's design, say). */
+  mark?: OffPlan
 }
 
 /** What a corrected photograph of her gives: each optional, read off the photo where it shows it. */
@@ -72,12 +78,13 @@ const HULL: Point[] = [[0, 0], [0.5, 0.4], [2, 0.65], [5, 0.82], [10, 0.93], [20
 export function carrierFromRecord(figures: CarrierFigures): ShipRecord {
   const { beam, deck, sideZ, deckZ, island, photo } = figures
   /** Parts her corrected photograph doesn't show, if she has one, stay as her written record has them. */
-  const mark: OffPlan = photo ? { plan: 'added', source: 'her written record: her corrected photograph does not show it' } : RECORD
+  const mark: OffPlan = figures.mark ?? (photo ? { plan: 'added', source: 'her written record: her corrected photograph does not show it' } : RECORD)
   const side = island.side === 'starboard' ? 1 : -1
   const inner = side * (deck.half - 1.7)
   const outer = side * (deck.half + 0.2)
   const islandY = (inset: number): [number, number] => (side === 1 ? [inner + inset, outer - inset] : [outer + inset, inner - inset])
   const funnelMark: OffPlan = figures.funnelSource ? { plan: 'added', source: figures.funnelSource } : mark
+  const mountMark: OffPlan = figures.mountSource ? { plan: 'added', source: figures.mountSource } : mark
   const hullMark: OffPlan = figures.hull ? { plan: 'added', source: figures.hull.source } : mark
   const parts: Part[] = [
     { kind: 'deck', id: 'upper', surface: 'steel', offPlan: hullMark, z0: sideZ - 4, z: sideZ, hull: { from: 0.5, to: 100, inset: 0.1 } },
@@ -88,8 +95,8 @@ export function carrierFromRecord(figures: CarrierFigures): ShipRecord {
     const dir = x < 50 ? 180 : 0
     const y = deck.half + 0.75
     const muzzle = dir === 0 ? x + 0.6 : x - 0.6
-    parts.push({ kind: 'block', offPlan: mark, circle: [x, y, 1.25], z0: sideZ, z: deckZ - 14, colour: 'steel', receives: true, mirror: true })
-    parts.push({ kind: 'mount', offPlan: mark, rect: [x - 0.6, x + 0.6, y - 0.55, y + 0.55], dir, barrels: [[muzzle, y - 0.25], [muzzle, y + 0.25]], length: 1.1, z: deckZ - 4, mirror: true })
+    parts.push({ kind: 'block', offPlan: mountMark, circle: [x, y, 1.25], z0: Math.min(sideZ, deckZ - 16), z: deckZ - 14, colour: 'steel', receives: true, mirror: true })
+    parts.push({ kind: 'mount', offPlan: mountMark, rect: [x - 0.6, x + 0.6, y - 0.55, y + 0.55], dir, barrels: [[muzzle, y - 0.25], [muzzle, y + 0.25]], length: 1.1, z: deckZ - 4, mirror: true })
   }
   for (const [from, to] of figures.funnels) parts.push({ kind: 'funnel', offPlan: funnelMark, capsule: [from, to, deck.half - 0.2, deck.half + 1.6], z: deckZ - 6 })
   if (photo?.deck) {
@@ -109,8 +116,9 @@ export function carrierFromRecord(figures: CarrierFigures): ShipRecord {
   if (photo?.ring) parts.push({ kind: 'ring', on: 'flight', circle: [photo.ring[0], 0, photo.ring[1]] })
   for (const lift of figures.lifts) parts.push({ kind: 'lift', on: 'flight', offPlan: mark, x: lift.x, y: 0, length: lift.length, width: lift.width })
   parts.push({ kind: 'wires', on: 'flight', offPlan: mark, from: deck.from + 9, to: deck.from + 36, count: 9, halfWidth: deck.half - 1 })
-  const [low0, low1] = photo?.islandY ?? islandY(0)
-  const [high0, high1] = photo?.islandY ? [low0 + 0.2, low1 - 0.2] : islandY(0.2)
+  const across = photo?.islandY ?? figures.islandY
+  const [low0, low1] = across ?? islandY(0)
+  const [high0, high1] = across ? [low0 + 0.2, low1 - 0.2] : islandY(0.2)
   const middle = (island.from + island.to) / 2
   const broadside = figures.broadside
   const [lowZ, highZ, mastZ] = photo?.islandZ ?? broadside?.islandZ ?? [12, 24, 50]
