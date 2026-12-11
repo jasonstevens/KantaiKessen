@@ -62,6 +62,33 @@ export function baseMarker(view: ChartView, base: Pick<BaseView, 'navy' | 'port'
   return { name: base.side, width, height: width, opacity: base.port === 'anchorage' ? ANCHORAGE_OPACITY : 1, corner: (width * 9) / BADGE_SIZE, art: BADGE_ART[base.side], units: BADGE_SIZE / width, flag: false }
 }
 
+/** The lines drawn round a marker: white where the viewing side has ships there, yellow round the selection. */
+export interface MarkerOutline {
+  kind: 'inPort' | 'selected'
+  /** How far outside the marker's edge the line is drawn, in pixels. */
+  gap: number
+}
+
+const IN_PORT_GAP = 1.5
+const SELECTED_GAP = 4
+/** How wide the lines round a marker are drawn, in pixels. */
+export const OUTLINE_WIDTH = 1.5
+/** The room between the outermost line that can be drawn round a marker and its base's name, in pixels. */
+const NAME_GAP = 3
+
+/** The lines round a base's marker, innermost first. */
+export function markerOutlines(base: Pick<BaseView, 'ships'>, selected: boolean): MarkerOutline[] {
+  return [...(base.ships.length > 0 ? [{ kind: 'inPort' as const, gap: IN_PORT_GAP }] : []), ...(selected ? [{ kind: 'selected' as const, gap: SELECTED_GAP }] : [])]
+}
+
+/**
+ * How far right of a base's centre its name starts, in pixels. Always clear of the selection's ring, the outermost
+ * line that can be drawn round a marker, so the name doesn't move when the base is selected or ships come and go.
+ */
+export function baseNameOffset(marker: Pick<BaseMarker, 'width'>): number {
+  return marker.width / 2 + SELECTED_GAP + OUTLINE_WIDTH / 2 + NAME_GAP
+}
+
 /** How far beyond a marker's edge a click still picks its base, in pixels. */
 const PICK_SLACK = 2
 

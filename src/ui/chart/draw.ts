@@ -11,7 +11,7 @@ import { CHART_EAST, CHART_NORTH, CHART_SOUTH, CHART_WEST, chartLon, fromChartLo
 import { type Position, destination } from '../../sim/world/geometry.ts'
 import { sunOverhead } from '../../sim/world/sky.ts'
 import { drawStaffMark } from './staffMark.ts'
-import { type BaseMarker, baseMarker } from './baseMarker.ts'
+import { type BaseMarker, baseMarker, baseNameOffset, markerOutlines, OUTLINE_WIDTH } from './baseMarker.ts'
 import { drawArt } from '../symbols/flagArt.ts'
 import { forceTitle } from '../panels/ShipList.tsx'
 import type { Land, LandPiece } from './land.ts'
@@ -437,10 +437,6 @@ const BASE_NAME_RANK: Record<BaseView['port'], number> = {
 /** The grid's labels are written last, so any other name lying there takes the place. */
 const GRID_NAME_RANK = 9
 
-/** How far outside a base's marker the line round it is drawn when the side has ships there, and the selection's ring. */
-const IN_PORT_GAP = 1.5
-const SELECTED_GAP = 4
-
 /** A rectangle round a marker's centre, `out` pixels beyond its edge, its corners rounded as the marker's are. */
 function aroundMarker(context: CanvasRenderingContext2D, x: number, y: number, marker: BaseMarker, out: number): void {
   context.beginPath()
@@ -501,22 +497,15 @@ function drawBase(context: CanvasRenderingContext2D, { view, selectedBaseId }: C
     drawMarker(context, marker)
     context.restore()
   }
-  if (base.ships.length > 0) {
-    context.lineWidth = 1.5
-    context.strokeStyle = COLOURS.inPort
-    aroundMarker(context, x, y, marker, IN_PORT_GAP)
-    context.stroke()
-  }
-  if (base.id === selectedBaseId) {
-    context.lineWidth = 1.5
-    context.strokeStyle = COLOURS.selected
-    aroundMarker(context, x, y, marker, SELECTED_GAP)
+  for (const outline of markerOutlines(base, base.id === selectedBaseId)) {
+    context.lineWidth = OUTLINE_WIDTH
+    context.strokeStyle = COLOURS[outline.kind]
+    aroundMarker(context, x, y, marker, outline.gap)
     context.stroke()
   }
   if (view.camera.scale >= BASE_NAMES_SCALE[base.port] || base.ships.length > 0 || base.id === selectedBaseId) {
     const major = base.port === 'fleetBase'
-    const clear = marker.width / 2 + (base.id === selectedBaseId ? SELECTED_GAP : base.ships.length > 0 ? IN_PORT_GAP : 0)
-    names.push({ text: base.name, x: x + clear + 5, y: y + 4, font: `${major ? '600 12px' : '11px'} system-ui, sans-serif`, rank: base.id === selectedBaseId ? 0 : BASE_NAME_RANK[base.port] })
+    names.push({ text: base.name, x: x + baseNameOffset(marker), y: y + 4, font: `${major ? '600 12px' : '11px'} system-ui, sans-serif`, rank: base.id === selectedBaseId ? 0 : BASE_NAME_RANK[base.port] })
   }
 }
 

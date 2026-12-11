@@ -22,7 +22,7 @@
   particularly of fixed locations / etc - so our map isn't flooded when heavily zoomed out"): a fleet base at
   any zoom, in heavier type; a harbour from 24 pixels to a degree; an anchorage or airfield alone from 60 (the
   zooms are the builder's, `BASE_NAMES_SCALE` in `src/ui/chart/draw.ts`). One that holds the player's ships, or
-  is selected, is named at any zoom, beside its marker and clear of it. Where names would overlap the greater place is written, and the grid's own
+  is selected, is named at any zoom, beside its marker and clear of it. The name always keeps clear of the selection's ring, so it stays put when the base is selected or ships come and go (`baseNameOffset` in `src/ui/chart/baseMarker.ts`). Where names would overlap the greater place is written, and the grid's own
   labels give way to any name. Clicking one opens its panel: who holds it, its
   position, and the player's ships there by type, with those laid up and the day each is fit for sea, and for a
   ship with a rebuild open what she could become, where and how long, or "Rebuild as ..." where she lies at one
