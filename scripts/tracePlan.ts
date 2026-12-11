@@ -95,6 +95,21 @@ interface FaceSettings {
 
 /** One per line, in name order. */
 const SOURCES: Record<string, Source> = {
+  // Adelaide in FM 30-51 (1941), drawn as Exeter's page is: a solid black plan with its decks and fittings in white
+  // lines, enlarged threefold, and a hatched side view at the plan's scale with no ruled heights, drawn in a sea
+  // that waves along her waterline: its waterline the waves' mean, its scale her 462 feet over all.
+  adelaide: {
+    file: 'adelaide-fm-30-51-1941.png',
+    profile: { file: 'adelaide-fm-30-51-1941-profile.png', waterlineLengthFt: 462, deck: 14, waterline: 1625 },
+    blur: 1,
+    paper: 120,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 120, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   agano: {
     // The Imperial Navy's general arrangement of Yahagi, sheet 1/5 (1/100), as the National Diet Library's microfilm
     // has it (CPD-1 reel R04, frames 202 and 204; public domain): its two halves evened out, joined in register and
