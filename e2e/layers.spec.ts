@@ -60,6 +60,28 @@ test('the Layers panel switches what the chart shows, without moving anything', 
   await expect(smallCraft).toHaveAttribute('aria-pressed', 'true')
 })
 
+test('the Weather button shows and hides the weather, and moves nothing', async ({ page }) => {
+  await startWar(page)
+  const layers = page.getByRole('group', { name: 'Layers' })
+  const weather = layers.getByRole('button', { name: 'Weather' })
+  const buttons = () => layers.getByRole('button').evaluateAll(all => all.map(each => each.getBoundingClientRect().toJSON() as unknown))
+  // Shown to start, and not among the panel's switches.
+  await expect(weather).toHaveAttribute('aria-pressed', 'true')
+  await layers.getByRole('button', { name: 'Layers' }).click()
+  await expect(page.getByRole('dialog', { name: 'Show on the chart' }).getByRole('switch', { name: 'Weather' })).toHaveCount(0)
+  await page.keyboard.press('Escape')
+
+  const placed = await buttons()
+  const shown = await picture(page)
+  await weather.click()
+  await expect(weather).toHaveAttribute('aria-pressed', 'false')
+  await expect.poll(() => picture(page)).not.toBe(shown)
+  expect(await buttons()).toEqual(placed)
+  await weather.click()
+  await expect(weather).toHaveAttribute('aria-pressed', 'true')
+  await expect.poll(() => picture(page)).toBe(shown)
+})
+
 test('the ruler measures a great circle and its passage', async ({ page }) => {
   await startWar(page)
   const ruler = page.getByRole('group', { name: 'Layers' }).getByRole('button', { name: 'Ruler' })

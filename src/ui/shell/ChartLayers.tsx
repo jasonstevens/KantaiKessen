@@ -19,8 +19,11 @@ export const CHART_LAYERS = [
 ] as const
 export type ChartLayer = (typeof CHART_LAYERS)[number]
 
-/** Each layer's switch: its name, and its place in "Show on the chart", in tens. */
-export const LAYER_SWITCHES: Record<ChartLayer, { label: string; place: number }> = {
+/**
+ * Each layer's name, and its switch's place in "Show on the chart", in tens. Weather has a button of its own beside
+ * the chart's other buttons instead, and no switch.
+ */
+export const LAYER_SWITCHES: Record<ChartLayer, { label: string; place?: number }> = {
   bases: { label: 'Bases', place: 10 },
   contacts: { label: 'Contacts', place: 40 },
   flights: { label: 'Flights and raids', place: 50 },
@@ -29,10 +32,10 @@ export const LAYER_SWITCHES: Record<ChartLayer, { label: string; place: number }
   rings: { label: 'Range rings', place: 70 },
   searches: { label: 'Search sectors', place: 60 },
   smallCraft: { label: 'Small craft', place: 30 },
-  weather: { label: 'Weather', place: 80 },
+  weather: { label: 'Weather' },
 }
 
-const IN_PANEL = CHART_LAYERS.toSorted((a, b) => LAYER_SWITCHES[a].place - LAYER_SWITCHES[b].place)
+const IN_PANEL = CHART_LAYERS.filter(layer => LAYER_SWITCHES[layer].place !== undefined).toSorted((a, b) => (LAYER_SWITCHES[a].place as number) - (LAYER_SWITCHES[b].place as number))
 
 interface ChartLayersProps {
   shown: ReadonlySet<ChartLayer>
@@ -43,8 +46,8 @@ interface ChartLayersProps {
 }
 
 /**
- * The chart's buttons beside its projections: "Small craft", "Layers", which opens a switch for each layer, and
- * "Ruler". The panel lies over the chart, so opening it moves nothing; it closes on Escape or a click outside it.
+ * The chart's buttons beside its projections: "Small craft", "Weather", "Layers", which opens a switch for each other
+ * layer, and "Ruler". The two layers' buttons look pressed while their layer is shown. The panel lies over the chart, so opening it moves nothing; it closes on Escape or a click outside it.
  */
 export function ChartLayers({ shown, onShow, measuring, onMeasuring }: ChartLayersProps) {
   const [open, setOpen] = useState(false)
@@ -73,6 +76,9 @@ export function ChartLayers({ shown, onShow, measuring, onMeasuring }: ChartLaye
     <div className="chart-layers" role="group" aria-label="Layers">
       <button type="button" title="Small craft" aria-label="Small craft" aria-pressed={shown.has('smallCraft')} onClick={() => onShow('smallCraft', !shown.has('smallCraft'))}>
         <FunctionIcon name="smallCraft" height={14} />
+      </button>
+      <button type="button" title="Weather" aria-label="Weather" aria-pressed={shown.has('weather')} onClick={() => onShow('weather', !shown.has('weather'))}>
+        <FunctionIcon name="weather" height={20} />
       </button>
       <div className="layers-menu" ref={menu}>
         <button type="button" title="Layers" aria-label="Layers" aria-expanded={open} aria-haspopup="dialog" onClick={() => setOpen(!open)}>

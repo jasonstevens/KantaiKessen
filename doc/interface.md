@@ -64,8 +64,9 @@
   under it. Escape clears it.
 - **Chart (centre).** Layers, each switched in "Layers" ("Show on the chart"): bases, your forces and routes, small
   craft, contacts (a lost one with how far she could have got), flights and raids, search sectors, range rings
-  (strike radius, radar, a base's fighters, the enemy's airfields, and main guns in the battle view), weather and the
-  grid. Coastlines and day and night are always drawn. "Ruler" beside them measures a great circle. The equator and the tropics of Cancer and Capricorn are
+  (strike radius, radar, a base's fighters, the enemy's airfields, and main guns in the battle view) and the grid;
+  weather has a "Weather" button of its own beside them. Coastlines and day and night are always drawn. "Ruler"
+  beside them measures a great circle. The equator and the tropics of Cancer and Capricorn are
   drawn across the chart as dashed lines, each named. By day the chart is bright: a mid-blue sea and sand-coloured
   land (the user's call: the first, dark chart was "very dark / dim").
 - **Projections** (the user's call, 3 December 2026): the chart has two, chosen with "Globe" and "Mercator", a joined pair of
@@ -675,13 +676,17 @@ option B of the mockup ("Implement B").
 Built from the layer mockups (search sectors, range rings, lost contacts, the soft weather, the ruler and the
 Layers panel). Each is drawn true on the sphere, on the flat chart and the globe and through the morph between them.
 
-- **Layers:** an icon button beside "Small craft" opens "Show on the chart", a panel of switches in this order:
-  "Bases", "Your forces and routes", "Small craft", "Contacts", "Flights and raids", "Search sectors", "Range rings",
-  "Weather" and "Grid". All start on and are kept with the small craft setting, which the "Small craft" button and
-  switch share. It opens over the chart without moving anything, and closes on Escape or a click outside it. What a
-  switch hides can't be picked on the chart. Day and night isn't in the list. With "Grid" off the named parallels
-  (equator and tropics) stay. "Your forces and routes" off hides the forces' markers, names and route, not the battle
-  view's ships.
+- **Layers:** an icon button beside "Weather" opens "Show on the chart", a panel of switches in this order:
+  "Bases", "Your forces and routes", "Small craft", "Contacts", "Flights and raids", "Search sectors", "Range rings"
+  and "Grid". All start on and are kept with the small craft setting, which the "Small craft" button and switch
+  share. It opens over the chart without moving anything, and closes on Escape or a click outside it. What a switch
+  hides can't be picked on the chart. Day and night isn't in the list. With "Grid" off the named parallels (equator
+  and tropics) stay. "Your forces and routes" off hides the forces' markers, names and route, not the battle view's
+  ships.
+- **Weather button:** weather isn't in the panel (the user's call, 12 December 2026): it has its own toggle button,
+  "Weather", between "Small craft" and "Layers", a cloud with rain falling from it (`FunctionIcon`'s `weather`, a
+  cousin of a task force's "Conditions" sun and cloud). Like "Small craft" it looks pressed while the weather is
+  shown, starts on, is kept with the other layers, and changes only its own look when pressed.
 - **Search sectors:** each of the side's air searches, ordered or flown, as an amber wedge from its home out to its
   range between its bearings, lightly filled, with a faint line along each aircraft's leg and the part its aircraft
   have reached so far brighter; "{home} search · {range} nmi · {n} aircraft". A task force's moves with it. A search
@@ -701,10 +706,20 @@ Layers panel). Each is drawn true on the sphere, on the flat chart and the globe
   there and a dashed, lightly filled red fan 45 degrees either side of that course, out to a third more than her
   speed for the time since she was seen; with none, a dashed circle at 20 knots. Both grow with time. Her label keeps
   its age and gains a second line: "course 110°, 22 knots" or "within 540 nmi".
-- **Weather:** the soft version: cloud as a pale haze, rain and fog darker inside it, "Rain · visibility 3 nmi" on
-  each large area, and wind arrows on a grid of whole degrees, about 115 px apart, with the knots beside each. It
-  lies under everything else. The view carries the weather on a one-degree grid, made once an hour of the war; the
-  haze is held on a canvas of its own and only moved as the flat chart pans.
+- **Weather:** the soft version, as its mockup (the user's call, 12 December 2026, after the first build read as dark
+  smudges with the grid showing): cloud as a pale, see-through haze with soft, irregular edges; rain darker and fog
+  greyer inside it, the deeper the less one can see; a clear sky leaves the chart as it is. No point or line of the
+  weather's grid shows at any zoom: the picture reads the grid smoothly between its points, rain and fog are spread
+  over their neighbours so a run of wet points is one area, and where each pixel reads is moved a little by a noise
+  of the picture's own, which plays no part in the war. Only the few areas of rain or fog in view that matter most
+  (the larger and the worse to see in) are named, at most three and well apart, "Rain · visibility 3 nmi", written
+  after every other name on the chart so none lies over a force's, a base's or a contact's. Wind arrows lie on a
+  grid of whole degrees, about 115 px apart, with the knots beside each. The haze lies under the night, which darkens
+  it with the sea, so cloud still reads at night without glowing; its names and arrows lie over the night, and all of
+  it under everything else drawn on the sea. The view carries the weather on a one-degree grid, made once an hour of
+  the war. The haze is one picture of the whole chart in its own Mercator, made once an hour: flat, the part in view
+  is laid in one piece; on the globe it is worked out a block of pixels at a time and kept while the globe is still;
+  through the morph it isn't drawn, as the relief isn't.
 - **Ruler:** pressed while on; Escape or the button turns it off. A drag draws a dashed great circle with marks at a
   round distance apart and a box at its middle: "1,992 nmi · 273° · 5 d 13 hr at 15 knots", at the selected task
   force's present speed, or 15 knots with none selected or it stopped. Under a day the time reads "7 hr" or "40 min".

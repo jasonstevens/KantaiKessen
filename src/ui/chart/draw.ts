@@ -3,7 +3,7 @@ import type { Side } from '../../sim/unit/taskForce.ts'
 import type { BaseView, BattleView, ContactView, FlightView, FlotillaView, RaidView, SearchView, TaskForceView } from '../../sim/view.ts'
 import type { WeatherChart } from '../../sim/chartView.ts'
 import type { ChartLayer } from '../shell/ChartLayers.tsx'
-import { contactReachText, drawContactReach, drawRings, drawRuler, drawSearches, drawWeather } from './layerDraw.ts'
+import { contactReachText, drawContactReach, drawRings, drawRuler, drawSearches, drawWeatherHaze, drawWeatherMarks } from './layerDraw.ts'
 import type { Ring, RulerReading } from './layers.ts'
 import { CRAFT_KIND_LABELS } from '../labels.ts'
 import { BATTLE_SCALE, anchorageOf, drawBattle, drawCraft } from './battle.ts'
@@ -717,6 +717,10 @@ export function drawChart(context: CanvasRenderingContext2D, scene: ChartScene, 
   }
 
   drawLand(context, scene, pixelRatio)
+  const { layers } = scene
+  // The weather's haze lies on the sea and land, under the night, which darkens it with them.
+  const weather = layers.has('weather') ? scene.weather : undefined
+  if (weather) drawWeatherHaze(context, view, weather, pixelRatio)
   // Close in the whole chart is one place's night, darkened below; further out the night is seen crossing it.
   if (scene.nightSide) drawNight(context, scene, path)
   if (scene.night > 0) {
@@ -724,12 +728,8 @@ export function drawChart(context: CanvasRenderingContext2D, scene: ChartScene, 
     context.fillStyle = `rgba(4, 10, 24, ${0.62 * scene.night})`
     context.fillRect(0, 0, size.width, size.height)
   }
-  const { layers } = scene
-  // The weather lies under everything else drawn on the sea.
-  if (layers.has('weather') && scene.weather) {
-    drawWeather(context, view, scene.weather, boundsInView, pixelRatio)
-    context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
-  }
+  // Its words and arrows lie over the night, under everything else drawn on the sea.
+  if (weather) drawWeatherMarks(context, view, weather, boundsInView(view), names)
   if (layers.has('grid')) drawGrid(context, scene, path)
   drawNamedParallels(context, scene, path)
   if (layers.has('rings')) drawRings(context, view, path, (other, wide) => geoPath(screenProjection(wide).clipExtent([[-CLIP_MARGIN, -CLIP_MARGIN], [wide.size.width + CLIP_MARGIN, wide.size.height + CLIP_MARGIN]]), other), scene.rings, names, pixelRatio)
