@@ -5,15 +5,17 @@
   "commissioned": "1945-03-11",
   "joins": {
     "date": "1945-03-11",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "nagasaki",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "survived",
-    "how": "Ceded to the Republic of China"
+    "date": "1945-10-05",
+    "how": "Ceded to the Republic of China, 1947"
   },
   "sources": [
-    "Wikipedia, \"Japanese escort ship CD-198\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese escort ship CD-198\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Escort CD-198: Tabular Record of Movement\", http://www.combinedfleet.com/CD-198_t.htm: her yard, completion and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "She joins on the day she was completed, at Nagasaki, where her record of movement has her completed (built by Mitsubishi at Nagasaki). The fate date is her removal from the Navy List."
 }

@@ -2,17 +2,19 @@
   "name": "CD-207",
   "class": "type-c-escort",
   "navy": "japan",
-  "commissioned": "1944-11-25",
+  "commissioned": "1944-10-15",
   "joins": {
-    "date": "1944-11-25",
-    "base": "kure",
-    "fix": "estimated"
+    "date": "1944-10-15",
+    "base": "osaka",
+    "fix": "recorded"
   },
   "fate": {
-    "kind": "survived"
+    "kind": "survived",
+    "how": "Ceded to the United States, 1947, and sunk as a target"
   },
   "sources": [
-    "Wikipedia, \"Japanese escort ship CD-207\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese escort ship CD-207\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Escort CD-207: Tabular Record of Movement\", http://www.combinedfleet.com/CD-207_t.htm: her yard, completion and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "She joins on the day she was completed, at Osaka, where her record of movement has her completed (built by Naniwa Dock at Osaka). Her record of movement has her completed on 15 October 1944; the Wikipedia source has 25 November 1944. The record of movement is followed. Her record of movement's one removal from the Navy List, dated 10 May 1945, stands among entries of June 1945 and before her service of August 1945, so no fate date is given."
 }

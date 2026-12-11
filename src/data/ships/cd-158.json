@@ -2,17 +2,20 @@
   "name": "CD-158",
   "class": "type-d-escort",
   "navy": "japan",
-  "commissioned": "1945-04-13",
+  "commissioned": "1945-04-23",
   "joins": {
-    "date": "1945-04-13",
-    "base": "kure",
-    "fix": "estimated"
+    "date": "1945-04-23",
+    "base": "kobe",
+    "fix": "recorded"
   },
   "fate": {
-    "kind": "survived"
+    "kind": "survived",
+    "date": "1945-10-05",
+    "how": "Ceded to the United States, 1947, and scrapped at Maizuru"
   },
   "sources": [
-    "Wikipedia, \"Type D escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Type D escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort CD-158: Tabular Record of Movement\", http://www.combinedfleet.com/CD-158_t.htm: her yard, completion and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "She joins on the day she was completed, at Kobe, where her record of movement has her completed (built by Harima at Aioi; Kobe is the nearest base). Her record of movement has her completed on 23 April 1945; the Wikipedia source has 13 April 1945. The record of movement is followed. The fate date is her removal from the Navy List. UNSURE: her record of movement has her completed on 23 April 1944, four months before she was laid down (28 December 1944); 23 April 1945 is taken as meant."
 }

@@ -5,8 +5,8 @@
   "commissioned": "1945-02-15",
   "joins": {
     "date": "1945-02-15",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "nagasaki",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
@@ -14,7 +14,8 @@
     "how": "Sunk by USN aircraft at Amami Ōshima, 2 April 1945"
   },
   "sources": [
-    "Wikipedia, \"Type D escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Type D escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort CD-186: Tabular Record of Movement\", http://www.combinedfleet.com/CD-186_t.htm: her yard, completion and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "She joins on the day she was completed, at Nagasaki, where her record of movement has her completed (built by Mitsubishi at Nagasaki)."
 }

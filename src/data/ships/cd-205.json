@@ -5,14 +5,17 @@
   "commissioned": "1944-10-30",
   "joins": {
     "date": "1944-10-30",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "maizuru",
+    "fix": "recorded"
   },
   "fate": {
-    "kind": "survived"
+    "kind": "survived",
+    "date": "1945-10-05",
+    "how": "Ceded to the Republic of China, 1947"
   },
   "sources": [
-    "Wikipedia, \"Type C escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Type C escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort CD-205: Tabular Record of Movement\", http://www.combinedfleet.com/CD-205_t.htm: her yard, completion and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "She joins on the day she was completed, at Maizuru, where her record of movement has her completed (built by Niigata Iron Works at Niigata; Maizuru is the nearest base). The fate date is her removal from the Navy List. Niigata is mapped to Maizuru, the nearest base by sea (Yokosuka is nearer across Honshu)."
 }

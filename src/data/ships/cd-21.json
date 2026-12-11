@@ -5,8 +5,8 @@
   "commissioned": "1944-07-18",
   "joins": {
     "date": "1944-07-18",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "maizuru",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
@@ -14,7 +14,8 @@
     "how": "Sunk by USS Seahorse to east of Pratas Island, 6 October 1944"
   },
   "sources": [
-    "Wikipedia, \"Type C escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Type C escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort CD-21: Tabular Record of Movement\", http://www.combinedfleet.com/CD-21_t.htm: her yard, completion and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "She joins on the day she was completed, at Maizuru, where her record of movement has her completed (built by Nihonkai Dock; Maizuru is the nearest base). The record of movement names the yard but not its town; Nihonkai Dock was at Toyama, on the Sea of Japan, mapped to Maizuru, the nearest base by sea: UNSURE."
 }
