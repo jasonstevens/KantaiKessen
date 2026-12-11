@@ -738,24 +738,26 @@ const SOURCES: Record<string, Source> = {
     ],
   },
   nagato: {
-    // Alexpl's drawing of her in mid-1944 (Wikimedia Commons, CC BY 3.0), enlarged fourfold: shaded colour with its
-    // edges drawn in black, read by brightness.
-    file: 'nagato-commons-1944.png',
-    // Level, and symmetrical about row 310 (176 to 444 abaft her boats).
-    centre: 310,
-    // Her waterline in the side view as the tracer finds its ends, at the drawing's scale (942 pixels to its 225
-    // metres before enlarging, 5.105 to the foot after).
-    profile: { file: 'nagato-commons-1944-profile.png', waterlineLengthFt: 723, deck: 40 },
+    // The Second Demobilization Bureau's "Japanese Naval Vessels at the End of War" (1947), page 1 (NDL, Public
+    // Domain Mark): a pen line drawing, its mounts drawn as symbols, the page turned 1.58 degrees to lie level and
+    // its tones stretched. Her casemate guns poke out over her side, which `spars` takes off the hull.
+    file: 'nagato-ndl-1947.png',
+    // Level, her ends both on row 347.
+    centre: 347,
+    // Her waterline in the side view as the tracer finds its ends, at the plan's scale (3,330 pixels to her 738 feet
+    // overall, 4.51 to the foot); the sheet gives 221.07 metres (725 feet) on the waterline.
+    profile: { file: 'nagato-ndl-1947-profile.png', waterlineLengthFt: 727, deck: 20 },
     faces: { blur: 1, tolerance: 8, merge: 4, sharp: 10, minArea: 120 },
     blur: 1,
-    paper: 240,
-    tolerance: 0.8,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
     levels: [
-      { name: 'deck', tone: 140, side: 'above', minArea: 200 },
-      { name: 'steel', tone: 60, side: 'above', minArea: 200 },
-      { name: 'dark', tone: 40, side: 'below', minArea: 60 },
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
-  },  'nagato-1942': {
+  },
+  'nagato-1942': {
     file: 'nagato-1942-oni-41-42.jpg',
     profile: { file: 'nagato-1942-oni-41-42-profile.jpg', heights: [135, 120, 105, 90, 75, 60, 45], clear: [200, 1000], deck: 26 },
     blur: 2,
