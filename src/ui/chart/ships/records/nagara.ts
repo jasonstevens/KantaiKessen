@@ -1,5 +1,8 @@
 import type { ShipRecord } from '../record.ts'
 
+const LINOLEUM =
+  "the Imperial Navy's practice for her cruisers' weather decks, as Alexpl's colour drawing of the heavy cruiser Suzuya in 1944 shows it (Wikimedia Commons, CC BY-SA 3.0; `mogami-aircraft-cruiser.ts`): brown linoleum from end to end, bare steel round the anchor gear. The manual's plan doesn't show her decks' finish, and no colour drawing of her class, or of any light cruiser, was found"
+
 /**
  * The Nagara class and Abukuma, from the shaded plan of the "Natori class" in ONI 41-42 of November 1942
  * (`art/plans/README.md`), which takes the six as one class. Her hull is the plan's own outline by
@@ -17,11 +20,12 @@ export const nagara: ShipRecord = {
   parts: [
     // The upper deck from end to end; the shelter deck from the after gun to the torpedo tubes' well; and the
     // forecastle from the well to the bow.
-    { kind: 'deck', id: 'upper', surface: 'steel', z0: 10, z: 12, hull: { from: 0, to: 100, inset: 0.1 } },
-    { kind: 'deck', id: 'shelter', surface: 'steel', z0: 12, z: 20, half: [[13, 0], [13, 3], [16, 3.45], [20, 3.8], [30, 4.25], [65, 4.35], [65, 0]] },
-    { kind: 'deck', id: 'forecastle', surface: 'steel', z0: 12, z: 22, hull: { from: 69.7, to: 100, inset: 0.1 } },
-    { kind: 'chain', on: 'forecastle', points: [[90, -1], [95.6, -1]] },
-    { kind: 'chain', on: 'forecastle', points: [[90, 1], [95.6, 1]] },
+    { kind: 'deck', id: 'upper', surface: 'linoleum', z0: 10, z: 12, hull: { from: 0, to: 100, inset: 0.1 }, offPlan: { plan: 'added', what: 'its linoleum', source: LINOLEUM } },
+    { kind: 'deck', id: 'shelter', surface: 'linoleum', z0: 12, z: 20, half: [[13, 0], [13, 3], [16, 3.45], [20, 3.8], [30, 4.25], [65, 4.35], [65, 0]], offPlan: { plan: 'added', what: 'its linoleum', source: LINOLEUM } },
+    { kind: 'deck', id: 'forecastle', surface: 'linoleum', z0: 12, z: 22, hull: { from: 69.7, to: 100, inset: 0.1 }, offPlan: { plan: 'added', what: 'its linoleum', source: LINOLEUM } },
+    { kind: 'deck', id: 'bow', surface: 'steel', z0: 12, z: 22.05, hull: { from: 89, to: 100, inset: 0.1 }, offPlan: { plan: 'added', what: 'its bare steel', source: LINOLEUM } },
+    { kind: 'chain', on: 'bow', points: [[90, -1], [95.6, -1]] },
+    { kind: 'chain', on: 'bow', points: [[90, 1], [95.6, 1]] },
     // The forward pair of torpedo tubes in their well, one mount a side.
     { kind: 'block', rect: [65.6, 69.3, 2.9, 4.1], z0: 12, z: 17, colour: 'steel', mirror: true },
     // Her seven 5.5-inch guns: three on the centre line aft, two forward, and one a side abreast the bridge.

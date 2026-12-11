@@ -1,5 +1,8 @@
 import type { ShipRecord } from '../record.ts'
 
+const LINOLEUM =
+  "the Imperial Navy's practice for her cruisers' weather decks, as Alexpl's colour drawing of the heavy cruiser Suzuya in 1944 shows it (Wikimedia Commons, CC BY-SA 3.0; `mogami-aircraft-cruiser.ts`): brown linoleum from end to end, bare steel round the anchor gear. The manual's plan doesn't show her decks' finish, and no colour drawing of her class, or of any light cruiser, was found"
+
 /**
  * Yubari, from the shaded plan in ONI 41-42 of April 1943 (`art/plans/README.md`): one great trunked funnel,
  * and a single and a twin 5.5-inch mount at each end, the twin firing over the single. Her hull is the plan's
@@ -14,10 +17,11 @@ export const yubari: ShipRecord = {
   hull: [[0, 0], [0.5, 1.5], [2, 2.2], [4, 2.9], [8, 3.3], [14, 3.9], [20, 4.2], [30, 4.35], [62, 4.35], [68, 4.2], [75, 3.8], [80, 3.3], [85, 2.7], [90, 2], [94, 1.3], [97, 0.7], [100, 0]],
   hullZ: 9,
   parts: [
-    { kind: 'deck', id: 'upper', surface: 'steel', z0: 9, z: 12, hull: { from: 0, to: 100, inset: 0.1 } },
-    { kind: 'deck', id: 'forecastle', surface: 'steel', z0: 12, z: 18, hull: { from: 59, to: 100, inset: 0.1 } },
-    { kind: 'chain', on: 'forecastle', points: [[89.5, -0.6], [94.5, -0.6]] },
-    { kind: 'chain', on: 'forecastle', points: [[89.5, 0.6], [94.5, 0.6]] },
+    { kind: 'deck', id: 'upper', surface: 'linoleum', z0: 9, z: 12, hull: { from: 0, to: 100, inset: 0.1 }, offPlan: { plan: 'added', what: 'its linoleum', source: LINOLEUM } },
+    { kind: 'deck', id: 'forecastle', surface: 'linoleum', z0: 12, z: 18, hull: { from: 59, to: 100, inset: 0.1 }, offPlan: { plan: 'added', what: 'its linoleum', source: LINOLEUM } },
+    { kind: 'deck', id: 'bow', surface: 'steel', z0: 12, z: 18.05, hull: { from: 88.5, to: 100, inset: 0.1 }, offPlan: { plan: 'added', what: 'its bare steel', source: LINOLEUM } },
+    { kind: 'chain', on: 'bow', points: [[89.5, -0.6], [94.5, -0.6]] },
+    { kind: 'chain', on: 'bow', points: [[89.5, 0.6], [94.5, 0.6]] },
     // The main battery: a single mount at each end and a twin mount firing over it.
     { kind: 'gun', x: 78.8, y: 0, r: 1, dir: 0, length: 4.5, z: 26 },
     { kind: 'turret', dir: 0, half: [[72.3, 0], [72.4, 1.1], [75.6, 1.1], [76.2, 0.6]], barbette: [74, 1], barrels: [-0.35, 0.35], muzzle: 80, z0: 18, barbetteZ: 26, z: 33, barrelZ: 30, barrelWidth: 0.2 },

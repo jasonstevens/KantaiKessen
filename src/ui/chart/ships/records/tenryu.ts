@@ -1,5 +1,8 @@
 import type { ShipRecord } from '../record.ts'
 
+const LINOLEUM =
+  "the Imperial Navy's practice for her cruisers' weather decks, as Alexpl's colour drawing of the heavy cruiser Suzuya in 1944 shows it (Wikimedia Commons, CC BY-SA 3.0; `mogami-aircraft-cruiser.ts`): brown linoleum from end to end, bare steel round the anchor gear. The manual's plan doesn't show her decks' finish, and no colour drawing of her class, or of any light cruiser, was found"
+
 /**
  * Tenryu and Tatsuta, from the shaded plan in ONI 41-42 of December 1942 (`art/plans/README.md`): three
  * funnels, four single 5.5-inch guns on the centre line, the second of them abaft the bridge, and two triple
@@ -15,10 +18,11 @@ export const tenryu: ShipRecord = {
   hull: [[0, 0], [0.3, 0.9], [3, 1.6], [6, 2.4], [9, 3.1], [12, 3.6], [16, 3.9], [22, 4.1], [30, 4.2], [70, 4.15], [75, 3.7], [80, 3.2], [85, 2.6], [90, 1.9], [94, 1.2], [97, 0.6], [100, 0]],
   hullZ: 9,
   parts: [
-    { kind: 'deck', id: 'upper', surface: 'steel', z0: 9, z: 12, hull: { from: 0, to: 100, inset: 0.1 } },
-    { kind: 'deck', id: 'forecastle', surface: 'steel', z0: 12, z: 18, hull: { from: 70.5, to: 100, inset: 0.1 } },
-    { kind: 'chain', on: 'forecastle', points: [[91.5, -0.6], [96, -0.6]] },
-    { kind: 'chain', on: 'forecastle', points: [[91.5, 0.6], [96, 0.6]] },
+    { kind: 'deck', id: 'upper', surface: 'linoleum', z0: 9, z: 12, hull: { from: 0, to: 100, inset: 0.1 }, offPlan: { plan: 'added', what: 'its linoleum', source: LINOLEUM } },
+    { kind: 'deck', id: 'forecastle', surface: 'linoleum', z0: 12, z: 18, hull: { from: 70.5, to: 100, inset: 0.1 }, offPlan: { plan: 'added', what: 'its linoleum', source: LINOLEUM } },
+    { kind: 'deck', id: 'bow', surface: 'steel', z0: 12, z: 18.05, hull: { from: 90.5, to: 100, inset: 0.1 }, offPlan: { plan: 'added', what: 'its bare steel', source: LINOLEUM } },
+    { kind: 'chain', on: 'bow', points: [[91.5, -0.6], [96, -0.6]] },
+    { kind: 'chain', on: 'bow', points: [[91.5, 0.6], [96, 0.6]] },
     // The four 5.5-inch guns: one on the forecastle, one abaft the bridge trained aft, two aft.
     { kind: 'gun', x: 85.5, y: 0, r: 1, dir: 0, length: 4, z: 26 },
     { kind: 'gun', x: 72.5, y: 0.3, r: 1, dir: 180, length: 4, z: 26 },

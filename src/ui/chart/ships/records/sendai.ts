@@ -1,5 +1,8 @@
 import type { ShipRecord } from '../record.ts'
 
+const LINOLEUM =
+  "the Imperial Navy's practice for her cruisers' weather decks, as Alexpl's colour drawing of the heavy cruiser Suzuya in 1944 shows it (Wikimedia Commons, CC BY-SA 3.0; `mogami-aircraft-cruiser.ts`): brown linoleum from end to end, bare steel round the anchor gear. The manual's plan doesn't show her decks' finish, and no colour drawing of her class, or of any light cruiser, was found"
+
 /**
  * Sendai, Jintsu and Naka, from the shaded plan in ONI 41-42 of November 1942 (`art/plans/README.md`): four
  * upright funnels, seven single 5.5-inch guns and the catapult aft. Her hull is the plan's own outline by
@@ -15,10 +18,11 @@ export const sendai: ShipRecord = {
   hullZ: 10,
   parts: [
     // The upper deck from end to end, and the forecastle from abreast the last funnel to the bow.
-    { kind: 'deck', id: 'upper', surface: 'steel', z0: 10, z: 13, hull: { from: 0, to: 100, inset: 0.1 } },
-    { kind: 'deck', id: 'forecastle', surface: 'steel', z0: 13, z: 19, hull: { from: 63, to: 100, inset: 0.1 } },
-    { kind: 'chain', on: 'forecastle', points: [[92, -0.6], [96.5, -0.6]] },
-    { kind: 'chain', on: 'forecastle', points: [[92, 0.6], [96.5, 0.6]] },
+    { kind: 'deck', id: 'upper', surface: 'linoleum', z0: 10, z: 13, hull: { from: 0, to: 100, inset: 0.1 }, offPlan: { plan: 'added', what: 'its linoleum', source: LINOLEUM } },
+    { kind: 'deck', id: 'forecastle', surface: 'linoleum', z0: 13, z: 19, hull: { from: 63, to: 100, inset: 0.1 }, offPlan: { plan: 'added', what: 'its linoleum', source: LINOLEUM } },
+    { kind: 'deck', id: 'bow', surface: 'steel', z0: 13, z: 19.05, hull: { from: 91, to: 100, inset: 0.1 }, offPlan: { plan: 'added', what: 'its bare steel', source: LINOLEUM } },
+    { kind: 'chain', on: 'bow', points: [[92, -0.6], [96.5, -0.6]] },
+    { kind: 'chain', on: 'bow', points: [[92, 0.6], [96.5, 0.6]] },
     // The seven 5.5-inch guns: two on the forecastle, one each side of the bridge, three on the centre line aft.
     { kind: 'gun', x: 87.8, y: 0, r: 0.9, dir: 0, length: 3, z: 27 },
     { kind: 'gun', x: 84.2, y: 0, r: 0.9, dir: 0, length: 3, z: 27 },
