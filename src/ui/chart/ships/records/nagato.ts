@@ -91,6 +91,22 @@ export const nagato: ShipRecord = {
         [94, 1.96], [96, 1.44], [97, 1.2], [98, 0.92], [99, 0.64], [99.5, 0.44], [99.95, 0],
       ],
     },
+    // Linoleum laid on the forecastle deck from the third turret's rangefinder to the mainmast's house, the deck her
+    // aircraft were handled on round the catapult, in planking either side. The sheet's pen drawing gives no deck's
+    // finish; this is from the class's colour drawing, measured off its plan (931 pixels long) to a tenth.
+    {
+      kind: 'deck',
+      id: 'aircraftDeck',
+      surface: 'linoleum',
+      z0: 24,
+      z: 24.05,
+      poly: [[30.1, -4.8], [40.0, -4.8], [40.0, 4.8], [30.1, 4.8]],
+      offPlan: {
+        plan: 'added',
+        what: 'linoleum on the forecastle deck abaft the mainmast',
+        source: 'Alexpl\'s colour drawing of Nagato as in mid-1944 on Wikimedia Commons ("Nagato1944.png", 2007, CC BY 3.0, <https://commons.wikimedia.org/wiki/File:Nagato1944.png>), which lays this stretch of the forecastle deck in linoleum, a ruled red-brown, from 30.0 to 40.0 per cent of her length and 4.8 a side, among planked decks',
+      },
+    },
     // The capstans the plan draws as two rings at the bow.
     { kind: 'dots', on: 'forecastle', light: true, at: [[96.2, -0.8], [96.2, 0.8]], r: 0.3 },
     // The four twin 41 cm turrets, each house from the plan's outline of it, the superfiring pair with their
