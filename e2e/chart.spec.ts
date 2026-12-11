@@ -90,8 +90,9 @@ test('a task force is formed, divided, joined, docked, sailed, saved and loaded'
   await form.click()
   await expect(panel.getByRole('heading', { level: 2 })).toHaveText('Anzac Squadron')
   const box = (await page.locator('canvas').boundingBox())!
-  // Right of centre is the Tasman Sea, east of Sydney.
-  await page.mouse.click(box.x + box.width / 2 + 200, box.y + box.height / 2, { button: 'right' })
+  // Right of centre is the sea east of Sydney.
+  // Above the middle too, clear of the sheet open across the foot of the chart.
+  await page.mouse.click(box.x + box.width / 2 + 200, box.y + box.height / 2 - 150, { button: 'right' })
   await panel.getByRole('group', { name: 'Functions' }).getByRole('button', { name: 'Supply' }).click()
   await expect(panel).toContainText('Range')
   await panel.getByRole('group', { name: 'Functions' }).getByRole('button', { name: 'Orders' }).click()

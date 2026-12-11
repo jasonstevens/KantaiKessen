@@ -514,6 +514,12 @@ have data to do that well".
 The user's call, 11 December 2026: "I also intended for this to include the bottom panels"; "AirOps, can we find a
 way to put the little aircraft icons in there?"
 
+- **"Flight deck"** (the user's call, 11 December 2026: "Compared to the real ship images that we now have, the flight
+  deck diagram is hilariously bad"): the aircraft are drawn on the carrier's own picture from above, her deck clear
+  of the chart's parked aircraft (`ShipPicture`'s `bare`): spotted and ready aft, on the lifts amidships, just down
+  forward, taking off at the bow; the landing circle astern of her and those in the air ahead, over the sea; her
+  hangar opened out beneath her. Where on her deck each stands is a share of her length, not her own lifts and
+  arrester wires, which the view doesn't carry.
 - **A sheet's header** is a band like a panel's: the function, the task force's name after it, and "Close" as a
   cross. A sheet is up to 440 pixels tall (360 before).
 - **"Air operations"** (`src/ui/panels/AirOperations.tsx`), on a sheet and in a base's tab:
@@ -535,6 +541,10 @@ way to put the little aircraft icons in there?"
 The user's call, 11 December 2026: "I'm wondering if there's a contextual way we can hide the left panel. Open to
 ideas there." How it folds is my call, offered as the recommendation and built on "build them".
 
+- The chart never changes size or place for it (the user's call, 11 December 2026: the fold "affects the display of
+  the map view when clicking on items. It should not do that"): only the rail's 46 pixels are set aside, and the
+  open list lies over the chart's left edge. The chart's buttons, the alerts, a sheet and the open message log move
+  clear of the open list.
 - Choosing something on the chart (a task force, base, contact or ship), or from a message or alert, folds the list
   to a rail 46 pixels wide: "Show forces", and the counts of task forces at sea and of ports with ships.
 - It comes back when the selection is closed, or from "Show forces", after which it stays until the next thing is

@@ -1088,7 +1088,7 @@ dd {
 
 .sheet-carrier .flight-deck {
   display: grid;
-  grid-template-columns: minmax(260px, 380px) max-content minmax(200px, 1fr);
+  grid-template-columns: 352px max-content minmax(200px, 1fr);
   grid-template-rows: auto auto 1fr;
   align-items: start;
   gap: 0 28px;
@@ -1105,7 +1105,7 @@ dd {
   grid-column: 1 / -1;
 }
 
-.sheet-carrier .flight-deck > svg {
+.sheet-carrier .flight-deck > .deck-drawing {
   grid-column: 1;
   grid-row: 2;
   margin: 0;
@@ -2805,8 +2805,32 @@ button:focus-visible {
 }
 
 /* The forces list folds to a rail while something is selected, unless it is kept open. */
-.app.forces-folded {
+/* The chart is the same size and in the same place whether the list is open or folded: the rail has the only
+   room set aside, and the open list lies over the chart's left edge. What stands at that edge moves clear of it. */
+.app {
   --forces-width: 46px;
+  --forces-over: 204px;
+}
+.app.forces-folded {
+  --forces-over: 0px;
+}
+.forces:not(.rail) {
+  position: relative;
+  z-index: 4;
+  width: calc(var(--forces-width) + var(--forces-over));
+}
+.chart-projection {
+  left: calc(12px + var(--forces-over));
+}
+.chart-layers {
+  left: calc(98px + var(--forces-over));
+}
+.alerts,
+.sheet {
+  left: calc(12px + var(--forces-over));
+}
+.log-drawer {
+  left: calc(var(--forces-width) + var(--forces-over));
 }
 .forces-bar {
   display: flex;
@@ -2926,4 +2950,43 @@ button:focus-visible {
 }
 .log-line .staff-mark {
   align-self: center;
+}
+
+/* The flight deck drawn on the carrier's own picture: sea round her, her hangar opened out below. */
+.deck-drawing {
+  position: relative;
+  max-width: 100%;
+  margin: 6px 0;
+  overflow: hidden;
+  background: #24404d;
+  border: 1px solid var(--well);
+  border-radius: 4px;
+}
+.deck-ship,
+.deck-drawing > svg {
+  position: absolute;
+  left: 0;
+}
+.deck-drawing > svg {
+  top: 0;
+}
+.deck-note {
+  fill: rgba(255, 255, 255, 0.75);
+  font-size: 9px;
+}
+.deck-hangar {
+  fill: rgba(20, 26, 30, 0.72);
+  stroke: rgba(255, 255, 255, 0.4);
+  stroke-width: 0.8;
+  stroke-dasharray: 3 2;
+}
+.deck-hangar-lead {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.3);
+  stroke-width: 0.8;
+  stroke-dasharray: 2 2;
+}
+.deck-plane {
+  stroke: rgba(0, 0, 0, 0.7);
+  stroke-width: 0.6;
 }
