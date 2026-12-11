@@ -16,8 +16,13 @@ import type { Part, Point, ShipRecord } from '../record.ts'
  * The sheet shows her after the refit (Java 1935-37), with her mainmast cut down to a searchlight tower and the anti-
  * aircraft platform aft, which is how she was until she was lost in the Java Sea on 27 February 1942. The builder's
  * 1:50 deck plans (inv. 3532-3534, Vlissingen, 1925) show her as completed, before the refit, and were not used for
- * the record. The plan draws six mounts round the after platform's director and one before it, where her written
- * record gives Java four twin 40 mm (Sumatra three): drawn as the plan draws them.
+ * the record. The plan, of both ships, draws six single-barrelled mounts round the after platform's director and one
+ * on the round seat at the platform's after end: Sumatra's fit, whose refit of 1938 gave her six single 40 mm
+ * (Navypedia; netherlandsnavy.nl), and her record (`sumatra.ts`) has them as drawn. Java had four twin 40 mm No. 3
+ * (two from 1935, two more in 1938: Navypedia; netherlandsnavy.nl, "4 x 2"; Kevin Denlay's survey of her wreck, on
+ * netherlandsnavy.nl, finds "four of these weapons situated in a cluster" at the after station), so this record draws
+ * four twin mounts on the platform, at its corners where the plan has mounts, `offPlan`; their exact seats are
+ * estimated, and the plan's middle pair and its round seat's mount are left out.
  *
  * So this is a first tracing ("Tracing tiers", tier 2): her hull is measured off the plan, but the bridge's levels,
  * the funnels and the mounts are simple shapes read over the grid, and the small deck fittings are not drawn. The
@@ -42,9 +47,19 @@ function aa(x: number, y: number, dir: 0 | 180): Part {
   return { kind: 'mount', rect: [x - 0.35, x + 0.35, y - 0.3, y + 0.3], dir, barrels: [[dir === 0 ? x + 0.35 : x - 0.35, y]], length: 0.8, z: 32, mirror: y !== 0 }
 }
 
+/** The seven single-barrelled mounts on the after platform as the plan draws them: Sumatra's (`sumatra.ts`). */
+export const PLAN_AA: readonly Part[] = [aa(25.15, 0, 0), aa(25.8, 1.6, 180), aa(28.8, 1.6, 180), aa(31.84, 1.6, 180)]
+
+const TWINS = 'her written record: four twin 40 mm Bofors No. 3 (Navypedia, two in 1935 and two in 1938; netherlandsnavy.nl, "8 x 40 mm Bofors No. 3 (4 x 2)"), "four of these weapons situated in a cluster" at the after station (Kevin Denlay\'s survey of her wreck, netherlandsnavy.nl); drawn at the platform\'s corners where the plan, drawing Sumatra\'s single mounts, has mounts, their exact seats estimated'
+
+/** A twin 40 mm Bofors No. 3 on the after platform, trained aft, at x on the starboard side, mirrored to port. */
+function twinAA(x: number): Part {
+  return { kind: 'mount', offPlan: { plan: 'differs', source: TWINS, drawn: 'a single-barrelled mount', what: 'twin 40 mm Bofors' }, rect: [x - 0.45, x + 0.45, 1.15, 2.05], dir: 180, barrels: [[x - 0.45, 1.4], [x - 0.45, 1.8]], length: 0.8, z: 32, mirror: true }
+}
+
 export const java: ShipRecord = {
   name: 'Java class',
-  asOf: 'after her refit of 1935-37, as in 1941-42',
+  asOf: 'Java after her refit of 1937-38, as in 1941-42',
   planLengthFt: 509.5,
   hull: [
     [0, 0.3], [0.5, 1.0], [1, 1.38], [2, 1.82], [3, 2.08], [4, 2.3], [6, 2.7], [8, 3.05], [10, 3.35], [12, 3.62], [14, 3.85], [16, 4.0], [18, 4.12], [20, 4.23],
@@ -86,10 +101,8 @@ export const java: ShipRecord = {
     { kind: 'block', capsule: [24.5, 25.8, -0.85, 0.85], z0: 19.5, z: 28.5, colour: 'steel', receives: true },
     { kind: 'block', rect: [26.35, 27.4, -0.55, 0.55], z0: 28.5, z: 34, colour: 'upper' },
     { kind: 'block', circle: [26.9, 0, 0.42], z0: 34, z: 40.7, colour: 'upperLight' },
-    aa(25.15, 0, 0),
-    aa(25.8, 1.6, 180),
-    aa(28.8, 1.6, 180),
-    aa(31.84, 1.6, 180),
+    twinAA(26.0),
+    twinAA(31.6),
     // The houses on the centre line amidships, with their skylights, from the after platform to the searchlight tower.
     { kind: 'block', rect: [34.7, 35.8, -0.95, 0.95], z0: 19.5, z: 26, colour: 'steel', receives: true },
     { kind: 'block', rect: [35.8, 37.4, -0.9, 0.9], z0: 19.5, z: 22, colour: 'steel' },
@@ -139,6 +152,7 @@ export const java: ShipRecord = {
     { kind: 'dots', on: 'upper', at: [[85.85, -3.3], [86.3, -3.3], [85.85, 3.3], [86.3, 3.3], [91.0, -2.2], [91.5, -2.2], [91.0, 2.2], [91.5, 2.2]], r: 0.18 },
   ],
   leftOut: [
+    { what: 'a single-barrelled mount on the round seat at the after platform\'s after end, and one each side amidships on the platform (Sumatra\'s six single 40 mm and her seventh mount)', at: [24.7, 29.3, -2, 2], source: TWINS },
     { what: 'the boats on davits swung out over her sides (at 13 to 16, 47 to 53) and the accommodation ladders', at: [12, 56, -6.6, 6.6], source: 'the record draws what stands inside her hull; the plan draws them swung out, as in harbour' },
     { what: 'the lines drawn out over her sides to 6.4 from 59 to 68, from the bridge wings aft (the sweep of booms or awning stanchions, not identified in the profile)', at: [59, 68, -6.5, 6.5], source: 'the sheet\'s profile, which draws nothing standing there' },
   ],

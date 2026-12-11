@@ -1,0 +1,163 @@
+{
+  "name": "Java class (Sumatra)",
+  "navy": "netherlands",
+  "type": "lightCruiser",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 6670,
+    "fullLoadTons": 8208
+  },
+  "dimensions": {
+    "lengthM": 155.3,
+    "beamM": 16,
+    "draughtM": 6.1
+  },
+  "machinery": {
+    "shaftHorsepower": 72000,
+    "shafts": 3,
+    "boilers": 8,
+    "maxSpeedKnots": 31
+  },
+  "fuel": {
+    "tons": 1200,
+    "enduranceNmi": 3600,
+    "atKnots": 12
+  },
+  "armour": {
+    "belt": 75,
+    "deck": 50,
+    "turretFace": 100,
+    "barbette": 0,
+    "conningTower": 125
+  },
+  "layout": {
+    "boilerRooms": 4,
+    "engineRooms": 3,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "rnln-15cm-50-no-6",
+      "barrels": 1,
+      "station": 0.12,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 25
+    },
+    {
+      "name": "2",
+      "gun": "rnln-15cm-50-no-6",
+      "barrels": 1,
+      "station": 0.19,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 25
+    },
+    {
+      "name": "3",
+      "gun": "rnln-15cm-50-no-6",
+      "barrels": 1,
+      "station": 0.33,
+      "side": "port",
+      "superfiring": false,
+      "maxElevationDegrees": 25
+    },
+    {
+      "name": "4",
+      "gun": "rnln-15cm-50-no-6",
+      "barrels": 1,
+      "station": 0.33,
+      "side": "starboard",
+      "superfiring": false,
+      "maxElevationDegrees": 25
+    },
+    {
+      "name": "5",
+      "gun": "rnln-15cm-50-no-6",
+      "barrels": 1,
+      "station": 0.52,
+      "side": "port",
+      "superfiring": false,
+      "maxElevationDegrees": 25
+    },
+    {
+      "name": "6",
+      "gun": "rnln-15cm-50-no-6",
+      "barrels": 1,
+      "station": 0.52,
+      "side": "starboard",
+      "superfiring": false,
+      "maxElevationDegrees": 25
+    },
+    {
+      "name": "7",
+      "gun": "rnln-15cm-50-no-6",
+      "barrels": 1,
+      "station": 0.66,
+      "side": "port",
+      "superfiring": false,
+      "maxElevationDegrees": 25
+    },
+    {
+      "name": "8",
+      "gun": "rnln-15cm-50-no-6",
+      "barrels": 1,
+      "station": 0.66,
+      "side": "starboard",
+      "superfiring": false,
+      "maxElevationDegrees": 25
+    },
+    {
+      "name": "9",
+      "gun": "rnln-15cm-50-no-6",
+      "barrels": 1,
+      "station": 0.8,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 25
+    },
+    {
+      "name": "10",
+      "gun": "rnln-15cm-50-no-6",
+      "barrels": 1,
+      "station": 0.88,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 25
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "rnln-40mm-56-bofors",
+      "mounts": 6,
+      "barrels": 1,
+      "placing": "centreline",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rnln-12-7mm-62-vickers",
+      "mounts": 8,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 2,
+    "catapults": 0,
+    "floatplane": "fokker-c-xi-w"
+  },
+  "crew": 525,
+  "sources": [
+    "Conway's All the World's Fighting Ships 1922-1946 (1980)",
+    "netherlandsnavy.nl (Jan Visser), class pages for the Dutch cruisers.",
+    "Wikipedia, \"Java-class cruiser\", and the works it cites.",
+    "Navypedia, Java light cruisers (Wayback Machine copy of 18 April 2026): Java's 40 mm, two twin in 1935 and two more in 1938; Sumatra's three twin of 1935 replaced by six single in 1938.",
+    "netherlandsnavy.nl, \"Java-class cruisers\" (Wayback Machine copy of 7 December 2026): Java \"8 x 40 mm Bofors No. 3 (4 x 2)\", Sumatra \"6 x 40 mm No. 1 (6 x 1)\"; and Kevin Denlay's survey of Java's wreck on its photo page: \"four of these weapons situated in a cluster\" at the after station."
+  ],
+  "notes": "Sumatra after her refit of 1938, as she was in the war with Japan, Java's sister with her own 40 mm: her three twin 40 mm of 1935 replaced by six single (Navypedia; netherlandsnavy.nl, \"6 x 40 mm No. 1 (6 x 1)\"; Wikipedia, \"Java-class cruiser\", after Whitley, gives the three twin of the mid-1930s), round the director on the after platform as the Navy's plan of both ships draws them (Nationaal Archief 4.MST inv. 3529); everything else as the java class's, with its sources. Her eight 0.5-inch machine guns as netherlandsnavy.nl gives them; Navypedia has six, replaced by six Oerlikons in 1942 when she was in Britain (UNSURE). The turbines of Sumatra gave 82,000 shp. The \"turret face\" is the 10 cm gun shield; the deck figure is the 5 cm slope (2.5 cm on the flat). Two Fokker floatplanes were handled by derricks: there was no catapult. Displacements are converted from metric tons (6,776 and 8,339). Stations along the hull are judged from profile drawings. The depth of torpedo protection and the count of machinery rooms are as near as the published plans and descriptions allow and should be read as approximate."
+}
