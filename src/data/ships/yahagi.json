@@ -1,17 +1,38 @@
 {
   "name": "Yahagi",
-  "class": "agano",
+  "class": "yahagi",
   "navy": "japan",
   "commissioned": "1943-12-29",
   "joins": {
     "date": "1943-12-29",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "sasebo",
+    "fix": "recorded"
   },
+  "refits": [
+    {
+      "class": "agano-early-1944",
+      "from": "1944-01-28",
+      "days": 7
+    },
+    {
+      "class": "agano-mid-1944",
+      "from": "1944-06-25",
+      "days": 13
+    },
+    {
+      "class": "yahagi-1945",
+      "from": "1944-11-24",
+      "days": 24
+    }
+  ],
   "sensors": [
     {
-      "sensor": "ijn-type-22",
+      "sensor": "ijn-type-21",
       "from": "1943-12-29"
+    },
+    {
+      "sensor": "ijn-type-22",
+      "from": "1944-07-08"
     }
   ],
   "fate": {
@@ -20,7 +41,9 @@
     "how": "Sunk by USN aircraft south of Kyūshū"
   },
   "sources": [
-    "Wikipedia, \"Japanese cruiser Yahagi (1942)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese cruiser Yahagi (1942)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Yahagi: Tabular Record of Movement\" (yahagi_t.htm): her refits and radar.",
+    "Wikipedia (Japanese), \"矢矧 (軽巡洋艦)\", and the works it cites: a Type 21 radar as completed, two Type 22 and a Type 13 from July 1944 (Lacroix and Wells pp. 578-579)."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She joins on the day she was completed, at Sasebo, where her record of movement has her completed. Her refits (her record of movement): at Kure from 28 January to 3 February 1944; at Kure in late June and early July 1944 (taken as 25 June to 8 July, when she sailed); at Sasebo from 24 November to 18 December 1944. The Type 13 fitted in July 1944 is not in the data."
 }

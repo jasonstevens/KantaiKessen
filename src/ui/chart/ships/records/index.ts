@@ -1,6 +1,6 @@
 import type { ShipRecord } from '../record.ts'
 import { adelaide } from './adelaide.ts'
-import { agano } from './agano.ts'
+import { agano, agano1943, aganoEarly1944, aganoMid1944, yahagi } from './agano.ts'
 import { akagi } from './akagi.ts'
 import { akatsuki } from './akatsuki.ts'
 import { akizuki } from './akizuki.ts'
@@ -132,6 +132,9 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   abukuma: nagara,
   adelaide,
   agano,
+  'agano-1943': agano1943,
+  'agano-early-1944': aganoEarly1944,
+  'agano-mid-1944': aganoMid1944,
   akagi,
   akatsuki,
   akizuki,
@@ -257,6 +260,8 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   warspite,
   wasp,
   'west-virginia-rebuilt': westVirginiaRebuilt,
+  yahagi,
+  'yahagi-1945': aganoMid1944,
   yamato,
   york,
   yorktown: enterprise,

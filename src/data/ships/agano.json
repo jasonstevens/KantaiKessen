@@ -5,13 +5,20 @@
   "commissioned": "1942-10-31",
   "joins": {
     "date": "1942-10-31",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "sasebo",
+    "fix": "recorded"
   },
+  "refits": [
+    {
+      "class": "agano-1943",
+      "from": "1943-06-03",
+      "days": 30
+    }
+  ],
   "sensors": [
     {
-      "sensor": "ijn-type-22",
-      "from": "1943-10-01"
+      "sensor": "ijn-type-21",
+      "from": "1943-07-02"
     }
   ],
   "fate": {
@@ -19,7 +26,8 @@
     "date": "1944-02-15"
   },
   "sources": [
-    "Wikipedia, \"Japanese cruiser Agano\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese cruiser Agano\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Agano: Tabular Record of Movement\" (agano_t.htm): her refits and radar."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She joins on the day she was completed, at Sasebo, where her record of movement has her completed. Her refit at Kure from 3 June to 2 July 1943 (her record of movement) takes her to the agano-1943 fit, with a Type 21 radar. No source used gives her a Type 22."
 }

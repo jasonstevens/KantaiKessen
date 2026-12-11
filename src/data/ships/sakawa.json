@@ -1,14 +1,18 @@
 {
   "name": "Sakawa",
-  "class": "agano",
+  "class": "agano-mid-1944",
   "navy": "japan",
   "commissioned": "1944-11-30",
   "joins": {
     "date": "1944-11-30",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "sasebo",
+    "fix": "recorded"
   },
   "sensors": [
+    {
+      "sensor": "ijn-type-21",
+      "from": "1944-11-30"
+    },
     {
       "sensor": "ijn-type-22",
       "from": "1944-11-30"
@@ -18,7 +22,8 @@
     "kind": "survived"
   },
   "sources": [
-    "Wikipedia, \"Japanese cruiser Sakawa\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese cruiser Sakawa\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Wikipedia, \"Japanese cruiser Sakawa\", and the works it cites: completed with Type 13 and Type 21 air warning and Type 22 surface search radars (Lacroix and Wells pp. 578-581)."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She joins on the day she was completed, at Sasebo, where her record of movement has her completed. Completed in the fit Noshiro and Yahagi had from July 1944 (agano-mid-1944). Her Type 13 is not in the data."
 }

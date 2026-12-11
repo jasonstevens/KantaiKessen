@@ -5,13 +5,29 @@
   "commissioned": "1943-06-30",
   "joins": {
     "date": "1943-06-30",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "yokosuka",
+    "fix": "recorded"
   },
+  "refits": [
+    {
+      "class": "agano-early-1944",
+      "from": "1944-02-01",
+      "days": 48
+    },
+    {
+      "class": "agano-mid-1944",
+      "from": "1944-06-25",
+      "days": 13
+    }
+  ],
   "sensors": [
     {
+      "sensor": "ijn-type-21",
+      "from": "1943-06-30"
+    },
+    {
       "sensor": "ijn-type-22",
-      "from": "1943-10-01"
+      "from": "1944-07-08"
     }
   ],
   "fate": {
@@ -20,7 +36,8 @@
     "how": "Sunk by USN aircraft south of Mindoro Sulu Sea"
   },
   "sources": [
-    "Wikipedia, \"Japanese cruiser Noshiro\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese cruiser Noshiro\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Noshiro: Tabular Record of Movement\" (noshiro_t.htm): her refits and radar."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She joins on the day she was completed, at Yokosuka, where her record of movement has her completed. Her refits (her record of movement): at Yokosuka from 1 February to 19 March 1944 (48 days, with her battle damage of January repaired), and at Kure in late June and early July 1944 (taken as 25 June, the day after she reached Hashirajima, to 8 July, when she sailed: 13 days). A Type 21 radar as built (the record of movement's note), and a Type 22 from her refit of July 1944; the Type 13 fitted then is not in the data."
 }

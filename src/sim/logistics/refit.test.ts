@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { applyCommand } from '../command.ts'
-import { checkData, timeOfDate } from '../data/check.ts'
+import { checkData, sideOf, timeOfDate } from '../data/check.ts'
 import type { GameData } from '../data/schema.ts'
 import type { ShipState, SimState } from '../state.ts'
 import { buildView } from '../view.ts'
@@ -14,8 +14,8 @@ import { hourOfRefits, refitDue, refittedBy } from './refit.ts'
 const world = loadWorld()
 const { data } = world
 
-/** A ship of the data with a refit, and that refit: found by the rule, not by name. */
-const [shipId, line] = Object.entries(data.ships).flatMap(([id, ship]) => (ship.refits ?? []).map(each => [id, each] as const))[0]!
+/** An Allied ship of the data with a refit, and that refit (the orders below are the Allies'): found by the rule, not by name. */
+const [shipId, line] = Object.entries(data.ships).filter(([, ship]) => sideOf(ship.navy) === 'allies').flatMap(([id, ship]) => (ship.refits ?? []).map(each => [id, each] as const))[0]!
 const navy = data.ships[shipId]!.navy
 
 function war(human: 'allies' | 'japan'): SimState {

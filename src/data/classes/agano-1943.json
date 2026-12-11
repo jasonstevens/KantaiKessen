@@ -1,0 +1,114 @@
+{
+  "name": "Agano class (1943)",
+  "navy": "japan",
+  "type": "lightCruiser",
+  "asOf": "1943-07-02",
+  "displacement": {
+    "standardTons": 6652,
+    "fullLoadTons": 8534
+  },
+  "dimensions": {
+    "lengthM": 174.1,
+    "beamM": 15.2,
+    "draughtM": 5.63
+  },
+  "machinery": {
+    "shaftHorsepower": 100000,
+    "shafts": 4,
+    "boilers": 6,
+    "maxSpeedKnots": 35
+  },
+  "fuel": {
+    "tons": 1405,
+    "enduranceNmi": 6300,
+    "atKnots": 18
+  },
+  "armour": {
+    "belt": 60,
+    "deck": 20,
+    "turretFace": 19,
+    "barbette": 25,
+    "conningTower": 40
+  },
+  "layout": {
+    "boilerRooms": 3,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "ijn-15cm-50-41st-year-type",
+      "barrels": 2,
+      "station": 0.17,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 55
+    },
+    {
+      "name": "2",
+      "gun": "ijn-15cm-50-41st-year-type",
+      "barrels": 2,
+      "station": 0.25,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 55
+    },
+    {
+      "name": "3",
+      "gun": "ijn-15cm-50-41st-year-type",
+      "barrels": 2,
+      "station": 0.78,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 55
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "ijn-8cm-60-type-98",
+      "mounts": 2,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 4,
+      "barrels": 3,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 2,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "ijn-61cm-type-93",
+      "mounts": 2,
+      "tubes": 4,
+      "placing": "centreline",
+      "reloads": 8
+    }
+  ],
+  "aircraft": {
+    "carried": 2,
+    "catapults": 1,
+    "floatplane": "e13a1"
+  },
+  "crew": 730,
+  "sources": [
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Agano: Tabular Record of Movement\" (agano_t.htm): her refit at Kure, 3 June to 2 July 1943, with a Type 21 radar and two triple and two twin 25 mm added, 16 barrels in all (4x3, 2x2).",
+    "Wikipedia, \"Agano-class cruiser\" and \"Japanese cruiser Agano\", and the works they cite (M. Stille, Imperial Japanese Navy Light Cruisers 1941-45, pp. 34-39; E. Lacroix and L. Wells, Japanese Cruisers of the Pacific War, 1997): the class as built with two triple 25 mm in front of the bridge and two twin 13.2 mm (Agano's infobox and text, Stille pp. 35-36). Agano's article: the 13.2 mm exchanged for two twin 25 mm and a pair of triples added amidships, sixteen barrels (Lacroix and Wells p. 594).",
+    "Navypedia (navypedia.org), \"AGANO light cruisers (1942-1944)\" (read from the Internet Archive copy of 20 February 2025): 6,652 tons standard and 8,534 full load; 174.5 m overall, 15.2 m beam, 5.63 m draught; four shafts, six boilers, 100,000 shp, 35 knots; 1,405 tons of oil, 6,300 nmi at 18 knots; belt 60 mm, deck 20 mm; complement 730. Agano and Noshiro as built with two triple 25 mm and two twin 13.2 mm; Yahagi as built with two triple and four twin 25 mm; Sakawa with ten triple and eighteen single 25 mm; and the refits by ship and date.",
+    "Wikipedia (Japanese), \"阿賀野型軽巡洋艦\", \"阿賀野 (軽巡洋艦)\", \"能代 (軽巡洋艦)\", \"矢矧 (軽巡洋艦)\" and \"酒匂 (軽巡洋艦)\", and the works they cite: the 13.2 mm twins on the structure just forward of the mainmast (Lacroix and Wells p. 571); Yahagi as completed with two triple and four twin 25 mm (Lacroix and Wells p. 572); Sakawa with ten triple and eighteen single 25 mm and thirteen sockets for more (the post-A-Go table in 世界巡洋艦物語 p. 356). The added triples at the after end of the flying deck, a side (Agano's article, Lacroix and Wells p. 594)."
+  ],
+  "notes": "Agano after her refit at Kure of June 1943: four triple and two twin 25 mm, the 13.2 mm gone. Displacement, dimensions, machinery, fuel, endurance, belt and deck are Navypedia's, agreeing with the English article's (draught 5.63 m; oil 1,405 tons where the entry from memory had 1,420); the turrets' 19 mm is the class article's (Lacroix and Wells pp. 563-564), the conning tower's 40 mm the front of the steering position's (Lacroix and Wells, as the Japanese class article gives them); no source used gives the barbettes, and 25 mm is the shell hoists' ends (Navypedia; UNSURE). Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not in the sources used (UNSURE). Radar is each ship's own (`sensors`)."
+}
