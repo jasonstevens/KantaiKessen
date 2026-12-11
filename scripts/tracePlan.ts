@@ -758,19 +758,20 @@ const SOURCES: Record<string, Source> = {
     ],
   },
   'nagato-1942': {
-    file: 'nagato-1942-oni-41-42.jpg',
-    profile: { file: 'nagato-1942-oni-41-42-profile.jpg', heights: [135, 120, 105, 90, 75, 60, 45], clear: [200, 1000], deck: 26 },
-    blur: 2,
-    paper: 196,
-    tolerance: 0.8,
+    // The same sheet and settings as Nagato's (above): her fit before the light guns of 1943-44.
+    file: 'nagato-1942-ndl-1947.png',
+    centre: 347,
+    profile: { file: 'nagato-1942-ndl-1947-profile.png', waterlineLengthFt: 727, deck: 20 },
+    faces: { blur: 1, tolerance: 8, merge: 4, sharp: 10, minArea: 120 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
     levels: [
-      { name: 'bright', tone: 208, side: 'above', minArea: 60 },
-      { name: 'light', tone: 174, side: 'above', minArea: 120 },
-      { name: 'lit', tone: 137, side: 'above', minArea: 400 },
-      { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
-
   nelson: {
     // Emoscopes' (Andrew Arthur's) drawing of her as in 1931 (Wikimedia Commons, CC BY 2.5), in flat colours with
     // black outlines: the planked decks' yellow and the steel's grey each read as a tone of their own, the grey
