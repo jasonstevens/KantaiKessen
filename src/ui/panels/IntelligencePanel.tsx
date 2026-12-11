@@ -4,8 +4,12 @@ import { SHIP_PREFIXES, SHIP_TYPE_LABELS } from '../labels.ts'
 import { contactAge } from '../chart/draw.ts'
 import { LEVEL_LABELS, describeContact } from '../intel/describe.ts'
 import { PanelFrame } from './PanelFrame.tsx'
+import { Flag, SIDE_FLAGS } from '../symbols/Flag.tsx'
+import type { Side } from '../../sim/unit/taskForce.ts'
 
 interface IntelligencePanelProps {
+  /** The enemy's side, whose flag the panel flies. */
+  enemy: Side
   contacts: readonly ContactView[]
   /** The side's own ships lost. */
   lost: readonly LostShip[]
@@ -15,11 +19,12 @@ interface IntelligencePanelProps {
 }
 
 /** Every contact the side holds, the latest seen first. */
-export function IntelligencePanel({ contacts, lost, time, onContact, onClose }: IntelligencePanelProps) {
+export function IntelligencePanel({ enemy, contacts, lost, time, onContact, onClose }: IntelligencePanelProps) {
   return (
     <PanelFrame
       label="Intelligence"
       title="Intelligence"
+      mark={<Flag name={SIDE_FLAGS[enemy]} height={18} />}
       tiles={[
         { label: 'Contacts', value: contacts.length },
         { label: 'In contact', value: contacts.filter(contact => contact.held).length },

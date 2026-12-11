@@ -2,8 +2,12 @@ import { formatTime } from '../../sim/core/clock.ts'
 import { FunctionIcon, type FunctionIconName } from '../symbols/FunctionIcon.tsx'
 import { COMPRESSIONS } from '../../worker/protocol.ts'
 import { Logo } from './Logo.tsx'
+import { Flag, SIDE_FLAGS } from '../symbols/Flag.tsx'
+import type { Side } from '../../sim/unit/taskForce.ts'
 
 interface TopBarProps {
+  /** The side the player commands, whose flag flies by the clock. */
+  side: Side
   time: number
   paused: boolean
   compression: number
@@ -58,6 +62,7 @@ export function TopBar(props: TopBarProps) {
   return (
     <header className="top-bar">
       <Logo />
+      <Flag name={SIDE_FLAGS[props.side]} height={18} />
       <time className="clock">{formatTime(props.time)} GMT</time>
       <div className="telegraph" role="group" aria-label="Time compression">
         <button type="button" className="telegraph-stop" aria-label="Stop" aria-pressed={props.paused} onClick={() => props.onPaused(true)}>

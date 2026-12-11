@@ -12,6 +12,8 @@ test('a task force is handed to the staff and taken back, and alerts are set apa
   await setup.getByLabel('Side').selectOption('allies')
   await setup.getByRole('button', { name: 'Start' }).click()
   await expect(page.locator('.clock')).toBeVisible()
+  // The side's flag flies by the clock.
+  await expect(page.locator('.top-bar').getByRole('img', { name: 'The flag of the United States, with 48 stars' })).toBeVisible()
   const forces = page.getByRole('navigation', { name: 'Forces' })
   const basePanel = page.getByRole('complementary', { name: 'Base' })
   const panel = page.getByRole('complementary', { name: 'Task force' })
@@ -33,6 +35,8 @@ test('a task force is handed to the staff and taken back, and alerts are set apa
   await expect(panel.getByRole('heading', { level: 2 })).toContainText('USS Argonaut')
   await expect(panel).toContainText('Argonaut alone')
   await expect(panel.getByRole('tab', { name: 'Orders' })).toHaveAttribute('aria-selected', 'true')
+  // In the forces list she is her own name, the force's after it.
+  await expect(forces.getByRole('button', { name: /^USS Argonaut/ })).toContainText('Argonaut alone')
   const mission = panel.getByRole('region', { name: 'Mission' })
   // The nearest port is offered first.
   await expect(mission.getByLabel('Port')).toHaveValue('pearl-harbor')

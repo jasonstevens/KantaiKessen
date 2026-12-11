@@ -197,6 +197,7 @@ export function App() {
   return (
     <div className={foldForces ? 'app forces-folded' : 'app'}>
       <TopBar
+        side={view.side}
         time={view.time}
         paused={paused}
         compression={compression}
@@ -370,6 +371,7 @@ export function App() {
           {selectedContact && <ContactPanel contact={selectedContact} time={view.time} onClose={() => select(undefined, undefined)} />}
           {intelligence && !selected && !selectedBase && !selectedContact && (
             <IntelligencePanel
+              enemy={view.side === 'japan' ? 'allies' : 'japan'}
               contacts={view.contacts}
               lost={view.lost}
               time={view.time}
@@ -381,7 +383,7 @@ export function App() {
               onClose={() => setIntelligence(false)}
             />
           )}
-          {war && !selected && !selectedBase && !selectedContact && <WarPanel war={view.war} startTime={view.startTime} time={view.time} over={view.ended !== undefined} onClose={() => setWar(false)} />}
+          {war && !selected && !selectedBase && !selectedContact && <WarPanel side={view.side} war={view.war} startTime={view.startTime} time={view.time} over={view.ended !== undefined} onClose={() => setWar(false)} />}
           <Alerts
             alerts={sim.alerts}
             side={view.side}

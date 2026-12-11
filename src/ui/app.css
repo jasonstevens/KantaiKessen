@@ -2951,6 +2951,23 @@ button:focus-visible {
 .log-line .staff-mark {
   align-self: center;
 }
+/* A force of one ship is listed as her; the force's own name follows hers, smaller. */
+.forces-name {
+  max-width: 100%;
+}
+.forces-title {
+  flex: none;
+  white-space: nowrap;
+}
+.forces-of {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink-dim);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 
 /* The flight deck drawn on the carrier's own picture: sea round her, her hangar opened out below. */
 .deck-drawing {
@@ -3172,6 +3189,10 @@ button.setup-gallery:hover {
 }
 .field > .flag {
   margin-left: auto;
+}
+/* In a panel's header, level with its "Close". */
+.panel-head > .flag {
+  margin-top: 4px;
 }
 .gallery-row {
   grid-template-columns: 96px minmax(0, 1fr) auto;

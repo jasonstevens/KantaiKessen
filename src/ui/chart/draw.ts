@@ -7,6 +7,7 @@ import { CHART_EAST, CHART_NORTH, CHART_SOUTH, CHART_WEST, chartLon, fromChartLo
 import { type Position, destination } from '../../sim/world/geometry.ts'
 import { sunOverhead } from '../../sim/world/sky.ts'
 import { drawStaffMark } from './staffMark.ts'
+import { forceTitle } from '../panels/ShipList.tsx'
 import type { Land, LandPiece } from './land.ts'
 import { type Relief, drawRelief, reliefShows } from './relief.ts'
 import { type ChartView, globeRadius, placement, project, screenProjection, unitProjection, unproject, visibleArc } from './projection.ts'
@@ -435,7 +436,7 @@ function drawTaskForce(context: CanvasRenderingContext2D, { view, selectedId }: 
   const selected = taskForce.id === selectedId
   // Close in, a task force is its ships, drawn one by one; only its name is written here.
   if (view.camera.scale >= BATTLE_SCALE) {
-    names.push({ text: taskForce.name, x: x + 14, y: y - 12, font: '600 12px system-ui, sans-serif', rank: selected ? 0 : 1, ...(selected && { colour: COLOURS.selected }), ...(taskForce.staff && { staff: taskForce.side }) })
+    names.push({ text: forceTitle(taskForce), x: x + 14, y: y - 12, font: '600 12px system-ui, sans-serif', rank: selected ? 0 : 1, ...(selected && { colour: COLOURS.selected }), ...(taskForce.staff && { staff: taskForce.side }) })
     return
   }
   const radius = 7
@@ -469,7 +470,7 @@ function drawTaskForce(context: CanvasRenderingContext2D, { view, selectedId }: 
     context.lineWidth = 1
     context.stroke()
   }
-  names.push({ text: taskForce.name, x: x + radius + 8, y: y + 4, font: '600 12px system-ui, sans-serif', rank: selected ? 0 : 1, ...(taskForce.staff && { staff: taskForce.side }) })
+  names.push({ text: forceTitle(taskForce), x: x + radius + 8, y: y + 4, font: '600 12px system-ui, sans-serif', rank: selected ? 0 : 1, ...(taskForce.staff && { staff: taskForce.side }) })
 }
 
 /** Flotillas are named from this many pixels to a degree; further out they are only their markers. */

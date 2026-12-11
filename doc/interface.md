@@ -587,6 +587,9 @@ everything. For the Allies, to be fair, it probably should be a US flag but I'm 
   Ensign and the Netherlands' flag.
 - A side's flag (`SIDE_FLAGS`): Japan the ensign, the Allies the United States' flag. It flies beside "Side" on the
   new war form, changing with the choice.
+- The side the player commands flies its flag in the top bar, before the clock, and in the "War" panel's header;
+  the "Intelligence" panel's header flies the enemy's (the user's call, 11 December 2026). In a panel it sits in the
+  header's `mark` slot, beside "Close". At a 1440-pixel window the bar still has about 80 pixels to spare with it.
 - A navy's flag (`NAVY_FLAGS`) is the ensign its ships flew: Australia's and New Zealand's ships flew the White
   Ensign through the war (my call, from the record).
 - **The gallery's navy filter:** each navy's button has its flag before its name (the user's call). The name stays,
@@ -613,4 +616,9 @@ option B of the mockup ("Implement B").
   call, offered with B).
 - It is how she is shown only: she is still a task force in the simulation, so orders, saves and the staff are as
   they were. When a second ship joins, the force's card is back (`TaskForcePanel`'s `lone`, `ShipPanel`'s `lone`).
+- She is her own title everywhere the force would be named (the user's call, 11 December 2026): on the chart
+  ("USS Argonaut", not the force's name), and in the forces list, where the force's name follows hers on the same
+  line, smaller and dimmer, where it differs from hers (cut with an ellipsis where it is too long, whole on hover).
+  The list sorts and searches by what it shows (`forceTitle` in `src/ui/panels/ShipList.tsx`).
+- Her "Supply" sheet gives her fuel as a bare percentage, not "in the lowest ship".
 
