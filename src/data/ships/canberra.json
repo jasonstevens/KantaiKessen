@@ -12,12 +12,8 @@
   ],
   "sensors": [
     {
-      "sensor": "rn-type-273",
-      "from": "1942-03-01"
-    },
-    {
-      "sensor": "rn-type-284",
-      "from": "1942-03-01"
+      "sensor": "rn-type-271",
+      "from": "1942-05-15"
     }
   ],
   "fate": {
@@ -30,7 +26,11 @@
     "G. Hermon Gill, Royal Australian Navy 1939-1942 (Australia in the War of 1939-1945, 1957).",
     "Wikipedia, \"HMAS Canberra\", and the Royal Australian Navy ship history it follows.",
     "Navypedia, Kent class heavy cruisers (Wayback Machine copy of 13 June 2026): her refit of 1942.",
-    "Sea Power Centre - Australia, HMAS Canberra (I), seapower.navy.gov.au (read 12 December 2026); and navy.gov.au's earlier copy, Wayback Machine, 11 December 2023."
+    "Sea Power Centre - Australia, HMAS Canberra (I), seapower.navy.gov.au (read 12 December 2026); and navy.gov.au's earlier copy, Wayback Machine, 11 December 2023.",
+    "Wikipedia, \"HMAS Canberra (D33)\": in her refit of February to May 1942 she \"became the first Australian warship to be fitted with radar (a Type 241 surface search set, and an A290 air-warning set)\" (Clark, The Fighting Canberras, p. 10).",
+    "R. W. Madsen, \"Radar in the South and Southwest Pacific as at Savo Island in August 1942\", Naval Historical Review, September 2019 (navyhistory.au): her Type 271 10 cm surface search set and her acceptance trials of a Type 290 air warning set, fitted in her refit at Garden Island; two magnetrons supplied at Melbourne in late May to get the 271 working; \"the radars on Australia and Hobart at this time did not include the Type 271\".",
+    "Mackenzie J. Gregory, \"HMA Ships Canberra and Shropshire, Radar Equipment Fitted in WW2\" (ahoy.tk-jk.net), an officer of hers: \"About May of 1942, as part of a refit in Sydney ... She had the British Type 271 radar set fitted\"; \"we certainly did not detect by our radar 271, the approaching Japanese surface force\".",
+    "Navypedia, Kent class heavy cruisers (Wayback Machine copy of 13 June 2026), Modernizations: \"early 1941, Canberra: + 4 x 1 - 102/45 QF Mk V, radar\", its type not given; no radar in her line of 6/1942."
   ],
-  "notes": "Her refit at Sydney takes her from her 1941 fit to the canberra class. The Sea Power Centre's history of her (seapower.navy.gov.au, HMAS Canberra (I); navy.gov.au's copy of November 2023, by the Wayback Machine, reads the same) dates it: \"On 7 February 1942 it docked in Sydney for extensive refit work that was not completed until mid-May\", when she escorted a convoy to Melbourne and was back in Sydney for the midget submarine attack of 31 May. Wikipedia, \"HMAS Canberra (D33)\" (after Clark, p. 10), has it \"from February to May 1942\"; Navypedia dates it June 1942, which the Sea Power Centre rules out. It opens on 7 February and its 97 days end it on 15 May, taken for \"mid-May\" (the day UNSURE); neither source names the yard. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Her refit at Sydney takes her from her 1941 fit to the canberra class. The Sea Power Centre's history of her (seapower.navy.gov.au, HMAS Canberra (I); navy.gov.au's copy of November 2023, by the Wayback Machine, reads the same) dates it: \"On 7 February 1942 it docked in Sydney for extensive refit work that was not completed until mid-May\", when she escorted a convoy to Melbourne and was back in Sydney for the midget submarine attack of 31 May. Wikipedia, \"HMAS Canberra (D33)\" (after Clark, p. 10), has it \"from February to May 1942\"; Navypedia dates it June 1942, which the Sea Power Centre rules out. It opens on 7 February and its 97 days end it on 15 May, taken for \"mid-May\" (the day UNSURE); neither source names the yard. Her radar is from her own record: a Type 271 surface warning set fitted in that refit (Madsen; Gregory, who served in her), carried from its end, 15 May (UNSURE: Madsen has it working only once magnetrons were supplied at Melbourne late in May). Wikipedia, after Clark (p. 10), calls it \"Type 241\", a type no other source found knows; Madsen and Gregory both name the 271, and their 271 is followed. Her other set, an A290 (Clark) or Type 290 (Madsen) air warning set on 1.5 metres, was an Australian-built set still on acceptance trials in July 1942 (Madsen); no source found gives its range, and the nearest set in the data, the American SC, is another navy's set with figures from memory, so she is given none (UNSURE). Navypedia's \"radar\" of early 1941 is not followed: every other source has her refit of 1942 as her first. The Types 273 and 284 from March 1942 she had by rule, which no source gives her, are gone."
 }
