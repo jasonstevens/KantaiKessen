@@ -32,6 +32,12 @@ export interface CarrierFigures {
    * are the plan's own and carry no `offPlan`; the rest stay as her written record has them, and say so.
    */
   photo?: PhotoFigures
+  /**
+   * Where a square-on photograph of her side fixes her island along her and its heights better than the written
+   * record: what it is (`source`, which the island's parts name as theirs) and the island's heights above the
+   * flight deck, in feet: its lower block, its upper bridge, and its mast.
+   */
+  broadside?: { source: string; islandZ: [number, number, number] }
 }
 
 /** What a corrected photograph of her gives: each optional, read off the photo where it shows it. */
@@ -98,9 +104,11 @@ export function carrierFromRecord(figures: CarrierFigures): ShipRecord {
   const [low0, low1] = photo?.islandY ?? islandY(0)
   const [high0, high1] = photo?.islandY ? [low0 + 0.2, low1 - 0.2] : islandY(0.2)
   const middle = (island.from + island.to) / 2
-  const [lowZ, highZ, mastZ] = photo?.islandZ ?? [12, 24, 50]
-  const islandMark = photo?.islandY ? {} : { offPlan: mark }
-  const heightMark = photo?.islandZ ? {} : { offPlan: mark }
+  const broadside = figures.broadside
+  const [lowZ, highZ, mastZ] = photo?.islandZ ?? broadside?.islandZ ?? [12, 24, 50]
+  const sideMark: OffPlan | undefined = broadside ? { plan: 'added', source: broadside.source } : undefined
+  const islandMark = photo?.islandY ? {} : { offPlan: sideMark ?? mark }
+  const heightMark = photo?.islandZ ? {} : { offPlan: sideMark ?? mark }
   parts.push({ kind: 'block', id: 'island', ...islandMark, rect: [island.from, island.to, low0, low1], z0: deckZ, z: deckZ + lowZ, colour: 'upper', receives: true })
   parts.push({ kind: 'block', ...islandMark, rect: [middle - 1.2, island.to - 0.4, high0, high1], z0: deckZ + lowZ, z: deckZ + highZ, colour: 'upperLight', receives: true })
   parts.push({ kind: 'mast', ...heightMark, x: island.from + 0.6, y: (low0 + low1) / 2, legs: [], z: deckZ + mastZ, platform: 0.3, platformZ: deckZ + highZ + (mastZ - highZ) / 2 })
