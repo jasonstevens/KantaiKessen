@@ -25,7 +25,7 @@ export function ChartLayers({ shown, onShow }: ChartLayersProps) {
     <div className="chart-layers" role="group" aria-label="Layers">
       {CHART_LAYERS.map(layer => (
         <button key={layer} type="button" title={LAYER_LABELS[layer]} aria-label={LAYER_LABELS[layer]} aria-pressed={shown.has(layer)} onClick={() => onShow(layer, !shown.has(layer))}>
-          <FunctionIcon name={LAYER_ICONS[layer]} height={17} />
+          <FunctionIcon name={LAYER_ICONS[layer]} height={14} />
         </button>
       ))}
     </div>

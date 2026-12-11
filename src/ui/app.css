@@ -437,7 +437,7 @@ dd {
 .chart-layers button {
   width: auto;
   min-width: 38px;
-  padding: 0 7px;
+  padding: 0 5px;
 }
 
 .chart-projection button:first-child {
