@@ -5,16 +5,17 @@
   "commissioned": "1944-02-19",
   "joins": {
     "date": "1944-02-19",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "kobe",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
     "date": "1945-04-17",
-    "how": "Missing after"
+    "how": "Missing after her last signal of 17 April 1945 northeast of Kita-Daito Jima; possibly sunk by aircraft from USS Tulagi on 29 April"
   },
   "sources": [
-    "Wikipedia, \"Japanese submarine Ro-46\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese submarine Ro-46\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Submarine RO-46: Tabular Record of Movement\", https://www.combinedfleet.com/RO-46.htm: her completion, first assignment and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement: completed at Mitsubishi's Kobe yard on 19 February 1944 and attached to Maizuru Naval District; she joins there, at Kobe. The record has her last signal on 17 April 1945 and her possible sinking on 29 April: the date is her last signal, UNSURE."
 }

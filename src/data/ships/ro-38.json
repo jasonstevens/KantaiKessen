@@ -5,16 +5,17 @@
   "commissioned": "1943-07-24",
   "joins": {
     "date": "1943-07-24",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "kobe",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
-    "date": "1943-11-19",
-    "how": "Missing after *Possibly sunk"
+    "date": "1943-11-24",
+    "how": "Probably sunk by USS Cotten west of Tarawa; presumed lost 2 January 1944"
   },
   "sources": [
-    "Wikipedia, \"Japanese submarine Ro-38\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese submarine Ro-38\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Submarine RO-38: Tabular Record of Movement\", https://www.combinedfleet.com/RO-38.htm: her completion, first assignment and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement: completed at Mitsubishi's Kobe yard on 24 July 1943 and assigned to SubRon 11 to work up from 31 July; she joins there, at Kobe. The record's note says she was \"in all likelihood\" sunk by USS Cotten on 24 November west of Tarawa; it prints the year as 1944, evidently for 1943 (she was struck on 30 April 1944): the day is UNSURE."
 }

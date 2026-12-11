@@ -5,15 +5,17 @@
   "commissioned": "1943-09-13",
   "joins": {
     "date": "1943-09-13",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "kobe",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
-    "date": "1944-06-16"
+    "date": "1944-06-16",
+    "how": "Sunk by USS Burden R. Hastings east of Eniwetok"
   },
   "sources": [
-    "Wikipedia, \"Japanese submarine Ro-44\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese submarine Ro-44\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Submarine RO-44: Tabular Record of Movement\", https://www.combinedfleet.com/RO-44.htm: her completion, first assignment and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement: completed at Mitsui's Tamano yard on 13 September 1943 and assigned to SubRon 11 to work up; she joins there, at Kobe (Tamano, on the Inland Sea near Okayama, is nearer Kobe than Kure)."
 }

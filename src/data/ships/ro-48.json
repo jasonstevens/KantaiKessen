@@ -5,15 +5,17 @@
   "commissioned": "1944-03-31",
   "joins": {
     "date": "1944-03-31",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "kobe",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
-    "date": "1944-07-19"
+    "date": "1944-07-19",
+    "how": "Probably sunk by USS Wyman east of Saipan"
   },
   "sources": [
-    "Wikipedia, \"Japanese submarine Ro-48\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese submarine Ro-48\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Submarine RO-48: Tabular Record of Movement\", https://www.combinedfleet.com/RO-48.htm: her completion, first assignment and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement: completed at Mitsubishi's Kobe yard on 31 March 1944 and assigned to SubRon 11 to work up; she joins there, at Kobe. Older sources credit USS Gilmer and William C. Miller with her; the record says their victim was I-55."
 }

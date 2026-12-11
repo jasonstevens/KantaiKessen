@@ -5,16 +5,17 @@
   "commissioned": "1943-05-27",
   "joins": {
     "date": "1943-05-27",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "kobe",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
     "date": "1944-06-13",
-    "how": "Probably sunk"
+    "how": "Probably sunk by USS Melvin east of Saipan"
   },
   "sources": [
-    "Wikipedia, \"Japanese submarine Ro-36\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese submarine Ro-36\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Submarine RO-36: Tabular Record of Movement\", https://www.combinedfleet.com/RO-36.htm: her completion, first assignment and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement: completed at Mitsubishi's Kobe yard on 27 May 1943 and assigned to SubRon 11 to work up from 31 May; she joins there, at Kobe."
 }

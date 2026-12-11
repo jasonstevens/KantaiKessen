@@ -5,15 +5,17 @@
   "commissioned": "1944-11-15",
   "joins": {
     "date": "1944-11-15",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "kobe",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
-    "date": "1945-04-09"
+    "date": "1945-04-09",
+    "how": "Probably sunk by USS Monssen and Mertz west of Okinawa"
   },
   "sources": [
-    "Wikipedia, \"Japanese submarine Ro-56 (1944)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese submarine Ro-56 (1944)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Submarine RO-56: Tabular Record of Movement\", https://www.combinedfleet.com/RO-56.htm: her completion, first assignment and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement: completed at Mitsui's Tamano yard on 15 November 1944 and assigned to SubRon 11 to work up; she joins there, at Kobe (Tamano, on the Inland Sea near Okayama, is nearer Kobe than Kure)."
 }

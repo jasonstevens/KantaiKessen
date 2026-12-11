@@ -5,16 +5,17 @@
   "commissioned": "1943-03-25",
   "joins": {
     "date": "1943-03-25",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "kobe",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
     "date": "1943-08-25",
-    "how": "Missing after *Probably sunk"
+    "how": "Sunk by USS Patterson east of the Solomons, off Ndeni"
   },
   "sources": [
-    "Wikipedia, \"Japanese submarine Ro-35\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese submarine Ro-35\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Submarine RO-35: Tabular Record of Movement\", https://www.combinedfleet.com/RO-35.htm: her completion, first assignment and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement: completed at Mitsubishi's Kobe yard on 25 March 1943 and assigned to SubRon 11 to work up from 1 April; she joins there, at Kobe."
 }

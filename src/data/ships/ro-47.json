@@ -5,15 +5,17 @@
   "commissioned": "1944-01-31",
   "joins": {
     "date": "1944-01-31",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "kobe",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
-    "date": "1944-09-26"
+    "date": "1944-09-26",
+    "how": "Sunk by USS McCoy Reynolds northeast of Palau"
   },
   "sources": [
-    "Wikipedia, \"Japanese submarine Ro-47\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese submarine Ro-47\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Submarine RO-47: Tabular Record of Movement\", https://www.combinedfleet.com/RO-47.htm: her completion, first assignment and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement: completed at Mitsui's Tamano yard on 31 January 1944 and attached to Maizuru Naval District; she joins there, at Kobe (Tamano, on the Inland Sea near Okayama, is nearer Kobe than Kure)."
 }

@@ -5,16 +5,17 @@
   "commissioned": "1944-05-19",
   "joins": {
     "date": "1944-05-19",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "kobe",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
-    "date": "1945-03-25",
-    "how": "Missing after *Possibly sunk"
+    "date": "1945-04-05",
+    "how": "Possibly sunk by USS Hudson off Kume Jima, near Okinawa"
   },
   "sources": [
-    "Wikipedia, \"Japanese submarine Ro-49\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese submarine Ro-49\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Submarine RO-49: Tabular Record of Movement\", https://www.combinedfleet.com/RO-49.htm: her completion, first assignment and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement: completed at Mitsui's Tamano yard on 19 May 1944 and assigned to SubDiv 33 to work up; she joins there, at Kobe (Tamano, on the Inland Sea near Okayama, is nearer Kobe than Kure). The record dates her loss 5 April 1945 (Hudson's attack), not 25 March."
 }

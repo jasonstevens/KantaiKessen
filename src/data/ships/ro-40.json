@@ -5,15 +5,17 @@
   "commissioned": "1943-09-28",
   "joins": {
     "date": "1943-09-28",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "kobe",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
-    "date": "1944-02-16"
+    "date": "1944-02-16",
+    "how": "Sunk by USS Phelps and Sage northwest of Kwajalein"
   },
   "sources": [
-    "Wikipedia, \"Japanese submarine Ro-40\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese submarine Ro-40\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Submarine RO-40: Tabular Record of Movement\", https://www.combinedfleet.com/RO-40.htm: her completion, first assignment and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement: completed at Mitsubishi's Kobe yard on 28 September 1943 and assigned to SubRon 11 to work up; she joins there, at Kobe."
 }
