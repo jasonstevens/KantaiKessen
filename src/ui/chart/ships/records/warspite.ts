@@ -7,6 +7,17 @@ import type { ShipRecord } from '../record.ts'
 // From a line drawing (FM 30-50's printing of ONI 201), which shows less than Nagato's shaded plan: no casemate
 // guns, no boats, and no tones to tell one level from the next. Outlines are the plan's lines; which level each
 // belongs to, and every height, is read from the sheet's side view against its scale.
+//
+// Checked against the public-domain photographs of her rebuilt fit (11 December 2026). Her 1942 starboard
+// broadside, IWM A 9701 (Lt D C Oulds, Wikimedia Commons, public domain), corrected for
+// perspective by the sea's horizon (the line where her centre line on the water meets it fixes the projective scale
+// along her), puts her mainmast at 34.4, funnel at 49.8 to 54.0, foremast at 56.9 and the front of her tower at 65.8
+// to 66.4, each within a hundredth of her length of the plan (the photo's own error); her heights in proportion to
+// her side agree with the sheet's within a twentieth. Nothing is moved on the photographs' evidence. The round
+// platforms abreast the funnel carry the eight-barrel pom-poms, as the plan's symbol in them draws (eight barrels),
+// and the twin four-inch mounts are the shielded pairs at the deck's edge; an earlier reading had them the other way
+// round. Radar from her 1941 refit at Puget Sound, seen in the 1942 photographs, is added and marked. Her 1942
+// Oerlikons are not: no photograph found places them.
 export const warspite: ShipRecord = {
   name: 'Warspite',
   asOf: 'as in the manual of 1943, after her rebuilding of 1934 to 1937',
@@ -79,10 +90,21 @@ export const warspite: ShipRecord = {
     { kind: 'block', rect: [34.1, 35, -0.6, 0.6], z0: 52, z: 57, colour: 'upperLight' },
     { kind: 'mast', x: 34.9, y: 0, legs: [], z: 133, platform: 0.3, platformZ: 76 },
     { kind: 'jib', from: [34.9, -1.4], to: [34.9, 1.4], z: 92, width: 0.1, light: true, casts: false },
+    // The air-warning aerial at her masthead, fitted at Puget Sound in 1941, after the plan's date.
+    {
+      kind: 'jib',
+      from: [34.9, -1.4],
+      to: [34.9, 1.4],
+      z: 131,
+      width: 0.15,
+      light: true,
+      casts: false,
+      offPlan: { plan: 'added', what: 'radar aerial (probably Type 281)', source: 'IWM A 9701 (Lt D C Oulds, 1942, Wikimedia Commons, public domain), her starboard broadside: a frame at the mainmast head, which the 1937 drawing has bare; placed at the mast, its breadth a guess' },
+    },
     // The catapult, right across her on the deck abaft the hangars.
     { kind: 'block', rect: [38.95, 39.6, -7.1, 7.1], z0: 24, z: 26.5, colour: 'upperLight' },
-    // The deck the anti-aircraft guns stand on, either side of the funnel, its edge running out round each of the
-    // twin four-inch mounts; and on it the hangars, a door each side of the centre line facing aft.
+    // The deck the anti-aircraft guns stand on, either side of the funnel, its edge running out round the round
+    // platforms of the eight-barrel pom-poms; and on it the hangars, a door each side of the centre line facing aft.
     {
       kind: 'block',
       id: 'gunDeck',
@@ -96,10 +118,16 @@ export const warspite: ShipRecord = {
       receives: true,
     },
     { kind: 'block', id: 'hangar', half: [[42, 0], [42, 2.45], [43.3, 3.05], [46.65, 3.05], [46.65, 0]], z0: 36, z: 50, colour: 'upper', receives: true },
+    // The eight-barrel pom-poms, each in its round platform: the plan draws the mount trained abeam, a bar along her
+    // with four barrels showing (the upper tier over the lower), muzzles outboard.
     { kind: 'tub', x: 48.5, y: 4.85, r: 1.25, z0: 36, z: 39, mirror: true },
-    { kind: 'mount', rect: [47.6, 49.4, 4.3, 5.45], dir: 90, barrels: [[48.2, 5.45], [48.8, 5.45]], length: 1, z: 44, mirror: true },
+    { kind: 'mount', rect: [47.5, 49.45, 4.45, 4.95], dir: 90, barrels: [[48.07, 4.95], [48.31, 4.95], [48.6, 4.95], [48.86, 4.95]], length: 0.7, z: 43, mirror: true },
     { kind: 'tub', x: 52.8, y: 4.2, r: 1.2, z0: 36, z: 39, mirror: true },
-    { kind: 'mount', rect: [51.9, 53.7, 3.7, 4.75], dir: 90, barrels: [[52.5, 4.75], [53.1, 4.75]], length: 1, z: 44, mirror: true },
+    { kind: 'mount', rect: [51.8, 53.8, 3.85, 4.4], dir: 90, barrels: [[52.33, 4.4], [52.56, 4.4], [52.85, 4.4], [53.09, 4.4]], length: 0.6, z: 43, mirror: true },
+    // The twin four-inch mounts at the deck's edge outboard of the pom-poms, each its shield (printed solid) and two
+    // barrels: the after pair trained aft, the forward pair forward, as the plan draws them.
+    { kind: 'mount', rect: [45.75, 46.55, 5.95, 6.85], dir: 180, barrels: [[45.75, 6.25], [45.75, 6.5]], length: 1, z: 42, mirror: true },
+    { kind: 'mount', rect: [53.6, 54.6, 5.4, 6.4], dir: 0, barrels: [[54.6, 5.7], [54.6, 5.95]], length: 1.2, z: 42, mirror: true },
     // The aircraft cranes, one each side: the post, and the jib lying aft over the catapult.
     { kind: 'block', circle: [44.5, 4.55, 0.6], z0: 36, z: 50, colour: 'upperLight', mirror: true },
     { kind: 'jib', from: [45.3, -4.5], to: [34.8, -3.85], z: 52, width: 0.4, light: true },
@@ -129,6 +157,16 @@ export const warspite: ShipRecord = {
     { kind: 'block', circle: [60.7, 0, 0.55], z0: 88, z: 97, colour: 'upperLight' },
     // The pole foremast abaft the tower with its struts, the platform at its head and the director on that.
     { kind: 'mast', x: 58.3, y: 0, legs: [[56.4, -0.6], [56.4, 0.6]], z: 148, platform: 0.95, platformZ: 108 },
+    {
+      kind: 'jib',
+      from: [58.3, -1.5],
+      to: [58.3, 1.5],
+      z: 145,
+      width: 0.15,
+      light: true,
+      casts: false,
+      offPlan: { plan: 'added', what: 'radar aerial (probably Type 281)', source: '"HMS Warspite, Indian Ocean 1942" (Lt D C Oulds, IWM, 16 July 1942, Wikimedia Commons, public domain): two bars across the foremast head, fitted at Puget Sound in 1941, after the plan\'s date; placed at the mast, its breadth a guess' },
+    },
     { kind: 'block', circle: [58.3, 0, 0.5], z0: 108, z: 121, colour: 'upperLight' },
   ],
 }
