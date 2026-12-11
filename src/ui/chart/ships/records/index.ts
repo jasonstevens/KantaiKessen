@@ -35,6 +35,7 @@ import { independence } from './independence.ts'
 import { iowa } from './iowa.ts'
 import { ise } from './ise.ts'
 import { iseHybrid } from './ise-hybrid.ts'
+import { jacobVanHeemskerck } from './jacob-van-heemskerck.ts'
 import { java } from './java.ts'
 import { kaga } from './kaga.ts'
 import { kent } from './kent.ts'
@@ -146,6 +147,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   iowa,
   ise,
   'ise-hybrid': iseHybrid,
+  'jacob-van-heemskerck': jacobVanHeemskerck,
   java,
   jintsu: sendai,
   kaga,

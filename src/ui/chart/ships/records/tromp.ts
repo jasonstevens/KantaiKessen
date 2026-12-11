@@ -1,4 +1,4 @@
-import type { Point, ShipRecord } from '../record.ts'
+import type { Part, Point, ShipRecord } from '../record.ts'
 
 /**
  * Tromp, from the Nederlandsche Vereenigde Scheepsbouw-Bureaux's "Hr.Ms. Tromp, Bak- en tentdek en hooger gelegen
@@ -39,36 +39,44 @@ function house(face: number, back: number, half: number): Point[] {
   return d === 1 ? pts : pts.reverse()
 }
 
+/** Her hull, measured off the composite plan (`tromp-nlna-1939.png`); her sister Jacob van Heemskerck's too. */
+export const TROMP_HULL: Point[] = [
+  [0, 0], [0.5, 1.3], [1, 1.87], [2, 2.45], [3, 2.82], [4, 3.05], [6, 3.34], [8, 3.5], [10, 3.7], [12, 3.85], [15, 4.0], [18, 4.12], [22, 4.24], [26, 4.38],
+  [30, 4.4], [36, 4.4], [40, 4.4], [44, 4.45], [46, 4.55], [50, 4.59], [62, 4.59], [66, 4.56], [70, 4.52], [74, 4.47], [78, 4.38], [80, 4.27], [83, 4.1],
+  [86, 3.95], [89, 3.55], [92, 3.02], [94, 2.54], [96, 1.91], [98, 1.2], [99, 0.73], [100, 0],
+]
+
+/** Her decks, as the sheets draw them; Jacob van Heemskerck's too, whose deck plan of March 1940 (inv. 3493) draws the same forecastle, tentdek and waist. */
+export const TROMP_DECKS: Part[] = [
+  // The upper deck, 12.5 feet up (the profile): the steel platform round the stern capstan and anchor, then the
+  // planking of the quarterdeck and the waist, as the upper deck plan hatches them.
+  { kind: 'deck', id: 'stern', surface: 'steel', z0: 10, z: 12.5, hull: { from: 0, to: 7.1, inset: 0.1 } },
+  { kind: 'deck', id: 'upperDeck', surface: 'planking', z0: 10, z: 12.5, hull: { from: 7.1, to: 46, inset: 0.1 } },
+  // The tentdek and the forecastle, one level 20 feet up (the profile), joined over the waist by the narrow house
+  // the aircraft stands on: the tentdek's round after end, its sides running in to the house at 29.2 and out again
+  // to the forecastle's sides at 45.
+  {
+    kind: 'deck',
+    id: 'forecastle',
+    surface: 'steel',
+    z0: 12.5,
+    z: 20,
+    half: [
+      [17.5, 0], [17.6, 1.3], [17.9, 2.2], [18.4, 2.9], [19.2, 3.5], [20.3, 3.95], [21.5, 4.18], [23, 4.25], [26, 4.36], [29.2, 4.38], [35.9, 1.33], [38.65, 1.33],
+      [45.0, 4.5], [50, 4.57], [62, 4.57], [66, 4.54], [70, 4.5], [74, 4.45], [78, 4.36], [80, 4.25], [83, 4.08], [86, 3.93], [89, 3.53], [92, 3.0], [94, 2.52],
+      [96, 1.89], [98, 1.18], [99, 0.71], [99.9, 0],
+    ],
+  },
+]
+
 export const tromp: ShipRecord = {
   name: 'Tromp',
   asOf: 'February 1942: her deck plans and profile of August 1939, her fit unchanged to Badung Strait',
   planLengthFt: 433.1,
-  hull: [
-    [0, 0], [0.5, 1.3], [1, 1.87], [2, 2.45], [3, 2.82], [4, 3.05], [6, 3.34], [8, 3.5], [10, 3.7], [12, 3.85], [15, 4.0], [18, 4.12], [22, 4.24], [26, 4.38],
-    [30, 4.4], [36, 4.4], [40, 4.4], [44, 4.45], [46, 4.55], [50, 4.59], [62, 4.59], [66, 4.56], [70, 4.52], [74, 4.47], [78, 4.38], [80, 4.27], [83, 4.1],
-    [86, 3.95], [89, 3.55], [92, 3.02], [94, 2.54], [96, 1.91], [98, 1.2], [99, 0.73], [100, 0],
-  ],
+  hull: TROMP_HULL,
   hullZ: 12.5,
   parts: [
-    // The upper deck, 12.5 feet up (the profile): the steel platform round the stern capstan and anchor, then the
-    // planking of the quarterdeck and the waist, as the upper deck plan hatches them.
-    { kind: 'deck', id: 'stern', surface: 'steel', z0: 10, z: 12.5, hull: { from: 0, to: 7.1, inset: 0.1 } },
-    { kind: 'deck', id: 'upperDeck', surface: 'planking', z0: 10, z: 12.5, hull: { from: 7.1, to: 46, inset: 0.1 } },
-    // The tentdek and the forecastle, one level 20 feet up (the profile), joined over the waist by the narrow house
-    // the aircraft stands on: the tentdek's round after end, its sides running in to the house at 29.2 and out again
-    // to the forecastle's sides at 45.
-    {
-      kind: 'deck',
-      id: 'forecastle',
-      surface: 'steel',
-      z0: 12.5,
-      z: 20,
-      half: [
-        [17.5, 0], [17.6, 1.3], [17.9, 2.2], [18.4, 2.9], [19.2, 3.5], [20.3, 3.95], [21.5, 4.18], [23, 4.25], [26, 4.36], [29.2, 4.38], [35.9, 1.33], [38.65, 1.33],
-        [45.0, 4.5], [50, 4.57], [62, 4.57], [66, 4.54], [70, 4.5], [74, 4.45], [78, 4.36], [80, 4.25], [83, 4.08], [86, 3.93], [89, 3.53], [92, 3.0], [94, 2.52],
-        [96, 1.89], [98, 1.18], [99, 0.71], [99.9, 0],
-      ],
-    },
+    ...TROMP_DECKS,
     // The quarterdeck's fittings: the stern capstan, the bollards and the hatch forward of Y.
     { kind: 'block', circle: [6.05, 0, 0.3], z0: 12.5, z: 14, colour: 'upperLight' },
     { kind: 'dots', on: 'stern', at: [[4.6, -1.6], [5.4, -1.6], [4.6, 1.55], [5.4, 1.55]], r: 0.2 },
