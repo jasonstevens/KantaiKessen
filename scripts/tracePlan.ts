@@ -909,9 +909,21 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
-  // Arizona's booklet of general plans, after her 1929-31 modernisation (NARA, public domain): the main, upper and
-  // superstructure deck plans laid over one another in register, a line drawing at about 7.3 pixels to a foot. Its
-  // side view draws her below the waterline too, with no rule under her, so heights are read from it by hand.
+  omaha: {
+    // Omaha's booklet of general plans of 1943 (Internet Archive, public domain): the upper deck plan, with the
+    // main deck plan's stern aft of the after gun platform, in register by the bows and the stacks, each inverted
+    // from the blueprint, reduced to 0.45 (about 8.4 pixels to the foot), the paper flattened.
+    file: 'omaha-archive-1943.png',
+    centre: 400,
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 120, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   oyodo: {
     // NH 86298 (Naval History and Heritage Command, on Wikimedia Commons; public domain): a line drawing of her plan
     // and profile as completed. The photograph turned 0.33 degrees level, the plan and the profile cut to the same
@@ -928,6 +940,9 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  // Arizona's booklet of general plans, after her 1929-31 modernisation (NARA, public domain): the main, upper and
+  // superstructure deck plans laid over one another in register, a line drawing at about 7.3 pixels to a foot. Its
+  // side view draws her below the waterline too, with no rule under her, so heights are read from it by hand.
   pennsylvania: {
     file: 'pennsylvania-commons-1941.png',
     // The centre line the plans print, level across the sheet.
