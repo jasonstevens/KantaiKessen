@@ -81,7 +81,7 @@ export function ShipGallery({ onClose }: ShipGalleryProps) {
         <div className="gallery-segments" role="group" aria-label="Navy">
           <button type="button" aria-pressed={!navy} onClick={() => setNavy(undefined)}>All navies</button>
           {navies.map(each => (
-            <button key={each} type="button" aria-pressed={navy === each} onClick={() => setNavy(each)}>{NAVY_LABELS[each]}</button>
+            <button key={each} type="button" aria-pressed={navy === each} onClick={() => setNavy(each)}><Flag name={NAVY_FLAGS[each]} height={12} decorative />{NAVY_LABELS[each]}</button>
           ))}
         </div>
         <select className="gallery-select" aria-label="Type" value={type ?? ''} onChange={event => setType((event.target.value || undefined) as TypeChoice | undefined)}>

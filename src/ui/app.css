@@ -3222,3 +3222,10 @@ button.setup-gallery:hover {
 .gallery-row .overhead {
   width: 84px;
 }
+
+/* A navy's filter wears its flag before its name. */
+.gallery-segments button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
