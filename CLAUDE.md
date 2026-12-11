@@ -23,6 +23,20 @@ The design is in `doc/` (start at `doc/README.md`); `doc/build-order.md` says wh
   and the land (`doc/data/sources.md`).
 - `npm run headless`: plays the war without a browser and prints how fast it ran.
 
+## Which model does the work
+
+The user's call, 11 December 2026, to conserve Fable credits: "It tends to be my preference now to conserve my Fable
+credits", and "I need you to tell me what's going to be Opus V Fable so I can approve that".
+
+- A session on Fable is for design: the approach, mockups, the decisions still open, briefs, and checking what a
+  build brought back. It hands a build to a sub-session on Opus with a written brief, and doesn't build it itself.
+- Before any work starts, the session lists what would run on Opus and what would stay on Fable, piece by piece, and
+  waits for the user to approve the split. A go-ahead to build isn't approval of the split unless the split was shown.
+- Quick back-and-forth polish (an icon's size, a row's width) is better run by the user in a fresh session on Opus
+  than relayed through a planning session: the relay costs both sessions and loses detail.
+- A sub-session knows only its brief and the repo, so a call the user makes goes into `doc/` or this file in the
+  same change, in their words.
+
 ## Rules of the code
 
 - A switch never moves what is round it (the user's rule, 11 December 2026: "toggling something like that should
