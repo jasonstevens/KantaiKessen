@@ -50,6 +50,7 @@ import { kingGeorgeV } from './king-george-v.ts'
 import { kingGeorgeV1944 } from './king-george-v-1944.ts'
 import { kongo } from './kongo.ts'
 import { kongo1942 } from './kongo-1942.ts'
+import { kuma } from './kuma.ts'
 import { leander } from './leander.ts'
 import { lexington } from './lexington.ts'
 import { london } from './london.ts'
@@ -172,6 +173,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'king-george-v': kingGeorgeV,
   'king-george-v-1944': kingGeorgeV1944,
   kongo,
+  kuma,
   leander,
   lexington,
   london,
