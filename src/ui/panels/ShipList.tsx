@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { formatTime } from '../../sim/core/clock.ts'
-import type { ShipView } from '../../sim/view.ts'
+import type { ShipView, TaskForceView } from '../../sim/view.ts'
 import { ShipTypeSymbol } from '../symbols/ShipTypeSymbol.tsx'
 import { SHIP_PREFIXES, SHIP_TYPE_LABELS, SHIP_TYPE_ORDER } from '../labels.ts'
 
@@ -73,6 +73,12 @@ export function damageNote(ship: ShipView): string | undefined {
 
 export function shipTitle(ship: ShipView): string {
   return `${SHIP_PREFIXES[ship.navy]} ${ship.name}`.trim()
+}
+
+/** What a task force is listed and charted as: a force of one ship is her own title. */
+export function forceTitle(taskForce: TaskForceView): string {
+  const ship = taskForce.ships.length === 1 ? taskForce.ships[0] : undefined
+  return ship ? shipTitle(ship) : taskForce.name
 }
 
 /** A ship's fuel as a share of what her tanks hold. */

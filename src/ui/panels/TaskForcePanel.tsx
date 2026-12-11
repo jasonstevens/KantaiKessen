@@ -287,7 +287,7 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
                 {lowest !== undefined && (
                   <>
                     <dt>Fuel</dt>
-                    <dd>{lowest}% in the lowest ship</dd>
+                    <dd>{lowest}%{taskForce.ships.length > 1 && ' in the lowest ship'}</dd>
                   </>
                 )}
                 {taskForce.rangeNmi !== undefined && (

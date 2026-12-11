@@ -4,7 +4,7 @@ import type { ShipView, SideView, TaskForceView } from '../../sim/view.ts'
 import { SHIP_TYPE_LABELS, SHIP_TYPE_ORDER } from '../labels.ts'
 import { ShipTypeSymbol } from '../symbols/ShipTypeSymbol.tsx'
 import { StaffMark } from '../symbols/StaffMark.tsx'
-import { shipTitle } from '../panels/ShipList.tsx'
+import { forceTitle, shipTitle } from '../panels/ShipList.tsx'
 
 interface ForcesTreeProps {
   view: SideView
@@ -44,6 +44,20 @@ function TypeCounts({ ships }: { ships: readonly ShipView[] }) {
   )
 }
 
+/** A force's name in the list: hers for a force of one ship, the force's own after it, smaller, where it differs. */
+function ForceName({ taskForce, side }: { taskForce: TaskForceView; side: SideView['side'] }) {
+  const title = forceTitle(taskForce)
+  const ship = taskForce.ships.length === 1 ? taskForce.ships[0] : undefined
+  const named = ship !== undefined && taskForce.name !== ship.name && taskForce.name !== title
+  return (
+    <span className="forces-name">
+      {named ? <span className="forces-title">{title}</span> : title}
+      {named && <span className="forces-of" title={taskForce.name}>{taskForce.name}</span>}
+      {taskForce.staff && <StaffMark side={side} size={15} />}
+    </span>
+  )
+}
+
 /** The side's forces: its task forces at sea, the bases its ships lie in, and the ships still to reach the theatre. */
 export function ForcesTree({ view, selectedId, selectedBaseId, onTaskForce, onBase, footer, folded, pinned, onFold, onPin }: ForcesTreeProps) {
   const [typed, setTyped] = useState('')
@@ -57,7 +71,9 @@ export function ForcesTree({ view, selectedId, selectedBaseId, onTaskForce, onBa
     return matched.length > 0 ? matched : undefined
   }
   const foundNote = (ships: readonly ShipView[]) => ships.length > 0 && <span className="forces-note found">{ships.slice(0, 4).map(shipTitle).join(', ')}{ships.length > 4 ? ` and ${ships.length - 4} more` : ''}</span>
-  const all = [...view.taskForces].filter(taskForce => found(taskForce.name, taskForce.ships) !== undefined).sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }))
+  /** What a search matches a force by: its title in the list, and its own name where that is not it. */
+  const forceText = (taskForce: TaskForceView): string => `${forceTitle(taskForce)} ${taskForce.name}`
+  const all = [...view.taskForces].filter(taskForce => found(forceText(taskForce), taskForce.ships) !== undefined).sort((a, b) => forceTitle(a).localeCompare(forceTitle(b), 'en', { numeric: true }))
   // The staff's convoys, operations and patrols are many: each kind has a list of its own, closed until wanted.
   const convoys = all.filter(taskForce => taskForce.staff && taskForce.convoy)
   const patrols = all.filter(taskForce => taskForce.staff && !taskForce.convoy && !taskForce.mission && taskForce.submerged !== undefined)
@@ -71,9 +87,9 @@ export function ForcesTree({ view, selectedId, selectedBaseId, onTaskForce, onBa
           {forces.map(taskForce => (
             <li key={taskForce.id}>
               <button type="button" aria-pressed={taskForce.id === selectedId} onClick={() => onTaskForce(taskForce.id)}>
-                <span className="forces-name">{taskForce.name}{taskForce.staff && <StaffMark side={view.side} size={15} />}</span>
+                <ForceName taskForce={taskForce} side={view.side} />
                 <TypeCounts ships={taskForce.ships} />
-                {foundNote(found(taskForce.name, taskForce.ships) ?? [])}
+                {foundNote(found(forceText(taskForce), taskForce.ships) ?? [])}
               </button>
             </li>
           ))}
@@ -117,9 +133,9 @@ export function ForcesTree({ view, selectedId, selectedBaseId, onTaskForce, onBa
           {taskForces.map(taskForce => (
             <li key={taskForce.id}>
               <button type="button" aria-pressed={taskForce.id === selectedId} onClick={() => onTaskForce(taskForce.id)}>
-                <span className="forces-name">{taskForce.name}{taskForce.staff && <StaffMark side={view.side} size={15} />}</span>
+                <ForceName taskForce={taskForce} side={view.side} />
                 <TypeCounts ships={taskForce.ships} />
-                {foundNote(found(taskForce.name, taskForce.ships) ?? [])}
+                {foundNote(found(forceText(taskForce), taskForce.ships) ?? [])}
                 {taskForce.outOfFuel && <span className="forces-note low">Out of fuel</span>}
               </button>
             </li>

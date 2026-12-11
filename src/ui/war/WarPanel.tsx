@@ -3,6 +3,8 @@ import { SHIP_TYPES, type ShipType } from '../../sim/data/schema.ts'
 import type { Losses, Result, Standing } from '../../sim/war/score.ts'
 import { SHIP_TYPE_LABELS } from '../labels.ts'
 import { PanelFrame } from '../panels/PanelFrame.tsx'
+import { Flag, SIDE_FLAGS } from '../symbols/Flag.tsx'
+import type { Side } from '../../sim/unit/taskForce.ts'
 
 /** One per line, in name order. */
 export const RESULT_LABELS: Record<Result, string> = {
@@ -17,6 +19,8 @@ export const RESULT_LABELS: Record<Result, string> = {
 export const signed = (points: number): string => `${points > 0 ? '+' : points < 0 ? '−' : ''}${Math.abs(points).toLocaleString('en-GB')}`
 
 interface WarPanelProps {
+  /** The side the player commands, whose flag the panel flies. */
+  side: Side
   war: Standing
   startTime: number
   time: number
@@ -47,12 +51,13 @@ function LossRows({ now, then }: { now: Losses; then: Losses }) {
 }
 
 /** The war so far beside the war as it went: bases held, ships lost, and the score the two make. */
-export function WarPanel({ war, startTime, time, over, onClose }: WarPanelProps) {
+export function WarPanel({ side, war, startTime, time, over, onClose }: WarPanelProps) {
   const day = Math.floor((time - startTime) / SECONDS_PER_DAY) + 1
   return (
     <PanelFrame
       label="War"
       title="War"
+      mark={<Flag name={SIDE_FLAGS[side]} height={18} />}
       sub={`${formatTime(time).split(',')[0]}, day ${day.toLocaleString('en-GB')} of the war`}
       onClose={onClose}
     >
