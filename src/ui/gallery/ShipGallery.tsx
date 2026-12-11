@@ -293,7 +293,7 @@ function ClassView({ data, entry }: { data: GameData; entry: ClassEntry }) {
       )}
       {entry.rebuiltFrom.length > 0 && (
         <section>
-          <h3>Rebuilt as this class</h3>
+          <h3>{entry.rebuiltFrom.every(each => each.refit) ? 'Refitted as this class' : 'Rebuilt as this class'}</h3>
           <div className="gallery-table">
             <table>
               <thead><tr><th>Ship</th><th>As</th><th className="number">Open from</th><th className="number">Days</th></tr></thead>

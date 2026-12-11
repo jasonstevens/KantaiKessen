@@ -1,8 +1,15 @@
 {
   "name": "Canberra",
-  "class": "canberra",
+  "class": "canberra-1941",
   "navy": "australia",
   "commissioned": "1928-07-09",
+  "refits": [
+    {
+      "class": "canberra",
+      "from": "1942-02-01",
+      "days": 105
+    }
+  ],
   "sensors": [
     {
       "sensor": "rn-type-273",
@@ -21,7 +28,8 @@
   "sources": [
     "uboat.net, Allied Warships: HMAS Canberra.",
     "G. Hermon Gill, Royal Australian Navy 1939-1942 (Australia in the War of 1939-1945, 1957).",
-    "Wikipedia, \"HMAS Canberra\", and the Royal Australian Navy ship history it follows."
+    "Wikipedia, \"HMAS Canberra\", and the Royal Australian Navy ship history it follows.",
+    "Navypedia, Kent class heavy cruisers (Wayback Machine copy of 13 June 2026): her refit of 1942."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Her refit at Sydney \"from February to May 1942\" (Wikipedia, \"HMAS Canberra (D33)\"; Navypedia dates it June 1942) takes her from her 1941 fit to the canberra class. The source gives months, not days: it opens on 1 February, the earliest the source allows, and its 105 days are judged to end it in mid-May, before she was at Sydney for the midget submarine attack of 31 May (UNSURE). UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

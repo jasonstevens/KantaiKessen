@@ -1,0 +1,123 @@
+{
+  "name": "Kent class (Australia, 1941)",
+  "navy": "australia",
+  "type": "heavyCruiser",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 10000,
+    "fullLoadTons": 14490
+  },
+  "dimensions": {
+    "lengthM": 192,
+    "beamM": 20.8,
+    "draughtM": 6.5
+  },
+  "machinery": {
+    "shaftHorsepower": 80000,
+    "shafts": 4,
+    "boilers": 8,
+    "maxSpeedKnots": 31
+  },
+  "fuel": {
+    "tons": 3400,
+    "enduranceNmi": 13300,
+    "atKnots": 12
+  },
+  "armour": {
+    "belt": 114,
+    "deck": 35,
+    "turretFace": 25,
+    "barbette": 25,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 2,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 1.5,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "A",
+      "gun": "rn-8in-50-mark-viii",
+      "barrels": 2,
+      "station": 0.17,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 70
+    },
+    {
+      "name": "B",
+      "gun": "rn-8in-50-mark-viii",
+      "barrels": 2,
+      "station": 0.24,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 70
+    },
+    {
+      "name": "X",
+      "gun": "rn-8in-50-mark-viii",
+      "barrels": 2,
+      "station": 0.76,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 70
+    },
+    {
+      "name": "Y",
+      "gun": "rn-8in-50-mark-viii",
+      "barrels": 2,
+      "station": 0.83,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 70
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "rn-4in-45-mark-xvi",
+      "mounts": 4,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-2pdr-39-mark-viii",
+      "mounts": 1,
+      "barrels": 4,
+      "placing": "centreline",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-2pdr-39-mark-ii",
+      "mounts": 4,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-0-5in-62-mark-iii",
+      "mounts": 2,
+      "barrels": 4,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 1,
+    "catapults": 1,
+    "floatplane": "walrus"
+  },
+  "crew": 815,
+  "sources": [
+    "Conway's All the World's Fighting Ships 1922-1946 (1980)",
+    "Navypedia, Kent class heavy cruisers (Wayback Machine copy of 13 June 2026): her modernisations, 1935-1945, and the class's particulars.",
+    "Wikipedia, \"HMAS Australia (D84)\", and the works it cites (Bastock, Cassells, Gill, Gillett).",
+    "John Brown & Co., HMAS Australia, general arrangement as fitted (1928), and her later profile (114A/193): National Archives of Australia, series MP551/1.",
+    "ONI 201 (August 1942), as printed in FM 30-50 (1943): \"AUSTRALIA - the only unit with pole masts and her heavy A.A. battery mounted on the main deck\"."
+  ],
+  "notes": "Australia as she went to war with Japan, to her refit of October 1942, after which she is the australia class: her hull, belt, machinery, main battery, twin 4-inch Mark XVI mounts and Walrus as there. Her light guns by Navypedia: the one quadruple pom-pom of her 1939 modernisation (replaced by two eight-barrelled pom-poms in October 1942), four single 2-pounders and two quadruple 0.5-inch machine guns (both kept until late 1943). Its place on her isn't given in any source found; it is taken as on the centre line, which is UNSURE. The sources differ on her torpedo tubes: Navypedia has them off in December 1940, in her refit at Liverpool of November and December 1940 (Wikipedia), and Cassells and Wikipedia in 1942. Navypedia is followed, as for the rest of her fit, so she carries none here; if Cassells is right she had eight 21-inch tubes until 1942. Her radar is her ship record's, fitted from March 1942. Everything else, and its sources and caveats, as the australia class."
+}

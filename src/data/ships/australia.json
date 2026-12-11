@@ -1,8 +1,15 @@
 {
   "name": "Australia",
-  "class": "australia",
+  "class": "australia-1941",
   "navy": "australia",
   "commissioned": "1928-04-24",
+  "refits": [
+    {
+      "class": "australia",
+      "from": "1942-10-01",
+      "days": 14
+    }
+  ],
   "sensors": [
     {
       "sensor": "rn-type-273",
@@ -20,7 +27,8 @@
   "sources": [
     "uboat.net, Allied Warships: HMAS Australia.",
     "G. Hermon Gill, Royal Australian Navy 1939-1942 (Australia in the War of 1939-1945, 1957).",
-    "Wikipedia, \"HMAS Australia\", and the Royal Australian Navy ship history it follows."
+    "Wikipedia, \"HMAS Australia\", and the Royal Australian Navy ship history it follows.",
+    "Navypedia, Kent class heavy cruisers (Wayback Machine copy of 13 June 2026): her modernisations, 1935-1945."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Her refit of October 1942 (Navypedia: two eight-barrelled pom-poms for her quadruple one) takes her from her 1941 fit to the australia class. No source found gives its days or yard: it opens on 1 October, and its 14 days are judged for a change of light guns, she being on patrol in the Coral Sea from September 1942 to January 1943 (Wikipedia, \"HMAS Australia (D84)\") (UNSURE). UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

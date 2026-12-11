@@ -30,8 +30,8 @@ export interface ClassEntry {
   shipClass: ShipClass
   /** Her ships in the order they commissioned. */
   ships: { id: string; ship: ShipRecord }[]
-  /** Ships of other classes that can be rebuilt as this one. */
-  rebuiltFrom: { id: string; ship: ShipRecord; from: string; days: number; name?: string | undefined }[]
+  /** Ships of other classes that can be rebuilt or refitted (`refit`) as this one. */
+  rebuiltFrom: { id: string; ship: ShipRecord; from: string; days: number; name?: string | undefined; refit?: true }[]
   /** Whether merchant shipping of the class sails in unnamed groups. */
   merchant: boolean
   plan: Plan | undefined
@@ -121,9 +121,9 @@ export function titleOf(entry: Entry): string {
   return members.size === 1 && members.has(base) ? name : `${base} class${state}`
 }
 
-/** How many ships a class has, or for a class ships are only rebuilt as, how many can be: "2 ships", "rebuilt from 2". */
+/** How many ships a class has, or for a class ships are only rebuilt or refitted as, how many can be: "2 ships", "rebuilt from 2", "refitted from 1". */
 export function shipsOf(entry: ClassEntry): string {
-  if (entry.ships.length === 0 && entry.rebuiltFrom.length > 0) return `rebuilt from ${new Set(entry.rebuiltFrom.map(each => each.id)).size}`
+  if (entry.ships.length === 0 && entry.rebuiltFrom.length > 0) return `${entry.rebuiltFrom.every(each => each.refit) ? 'refitted' : 'rebuilt'} from ${new Set(entry.rebuiltFrom.map(each => each.id)).size}`
   return entry.ships.length === 1 ? '1 ship' : `${entry.ships.length} ships`
 }
 
@@ -134,7 +134,10 @@ export function registerOf(data: GameData, plans: readonly Plan[]): Entry[] {
   const classes: ClassEntry[] = Object.entries(data.classes).map(([id, shipClass]) => {
     const ships = Object.entries(data.ships).filter(([, ship]) => ship.class === id).map(([shipId, ship]) => ({ id: shipId, ship })).sort(byCommission)
     const rebuiltFrom = Object.entries(data.ships).flatMap(([shipId, ship]) =>
-      (ship.rebuilds ?? []).filter(rebuild => rebuild.class === id).map(rebuild => ({ id: shipId, ship, from: rebuild.from, days: rebuild.days, name: rebuild.name })),
+      [
+        ...(ship.rebuilds ?? []).filter(rebuild => rebuild.class === id).map(rebuild => ({ id: shipId, ship, from: rebuild.from, days: rebuild.days, name: rebuild.name })),
+        ...(ship.refits ?? []).filter(refit => refit.class === id).map(refit => ({ id: shipId, ship, from: refit.from, days: refit.days, refit: true as const })),
+      ],
     ).sort((a, b) => a.from.localeCompare(b.from) || a.ship.name.localeCompare(b.ship.name))
     const plan = planOf(id, plans)
     const picture: Picture = plan ? 'plan' : TRACED[id] ? 'record' : 'generated'
