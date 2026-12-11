@@ -357,13 +357,8 @@ export function App() {
               const forces = message.staff ? 'staff' : 'own'
               sim.setAlertSettings({ ...sim.alertSettings, [forces]: { ...sim.alertSettings[forces], [message.kind]: action } })
             }}
+            refusal={refusal && { reason: refusal.reason, onDismiss: () => setDismissed(refusal.count) }}
           />
-          {refusal && (
-            <p className="banner refusal" role="alert">
-              {refusal.reason}
-              <button type="button" onClick={() => setDismissed(refusal.count)}>Dismiss</button>
-            </p>
-          )}
         </main>
         <MessageLog
           messages={view.messages}

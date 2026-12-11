@@ -259,13 +259,15 @@ test('the enemy is shown only as contacts, which the message log and intelligenc
 
   // The sighting stops the clock and says so, as "Alert settings" has it when first installed.
   const alerts = page.getByRole('region', { name: 'Alerts' })
-  const sighted = alerts.getByRole('alert').filter({ hasText: 'Enemy force sighted.' })
-  await expect(sighted).toContainText(/Contact \d+ sighted(?: by aircraft)?: [^.]+\. The clock has been paused\./, { timeout: 30_000 })
+  const sighted = alerts.getByRole('alert').filter({ hasText: 'Enemy force sighted' })
+  await expect(sighted).toContainText(/Contact \d+ sighted(?: by aircraft)?: [^.]+\./, { timeout: 30_000 })
+  await expect(sighted.first()).toContainText('Clock paused')
   await expect(page.getByRole('button', { name: 'Stop', exact: true })).toHaveAttribute('aria-pressed', 'true')
   await expect(sighted.first().getByRole('button', { name: 'Dismiss and resume' })).toBeVisible()
   await expect(log.getByText(/^Contact \d+ sighted(?: by aircraft)?: [^.]+\.$/).first()).toBeVisible()
 
   // The alert shows what its kind does, lit among the four, and picking another changes it there and in the settings, which keep it.
+  await sighted.first().getByRole('button', { name: 'What these do' }).click()
   const forThese = sighted.first().getByRole('group', { name: 'For these:' })
   await expect(forThese.getByRole('button', { name: 'Pause' })).toHaveAttribute('aria-pressed', 'true')
   await forThese.getByRole('button', { name: 'Show only' }).click()
@@ -279,7 +281,7 @@ test('the enemy is shown only as contacts, which the message log and intelligenc
   await expect(sighted).toBeHidden()
 
   // Each contact made out stops the clock; it is run on until Midway's two destroyers are.
-  const identified = alerts.getByRole('alert').filter({ hasText: 'Contact identified.' })
+  const identified = alerts.getByRole('alert').filter({ hasText: 'Contact identified' })
   const destroyers = log.getByRole('list').getByText(/^Contact \d+ identified: 2 destroyers\.$/)
   for (let stops = 0; stops < 40; stops++) {
     await page.getByRole('group', { name: 'Time compression' }).locator('[aria-current="true"]').click()
@@ -294,7 +296,7 @@ test('the enemy is shown only as contacts, which the message log and intelligenc
   await expect(page.getByRole('complementary', { name: 'Contact' })).toBeVisible()
 
   // The message goes to the contact.
-  // The alerts lie over the middle of the open log: the message is clicked at its start.
+  // The alerts stand on the open log, clear of it; the message is clicked at its start.
   await destroyers.click({ position: { x: 4, y: 4 } })
   await expect(contact.getByRole('heading', { level: 2 })).toHaveText(/^Contact \d+$/)
   await expect(contact.getByRole('listitem').filter({ hasText: 'Ushio' }).first()).toBeVisible()

@@ -96,7 +96,7 @@
     the route is longer than the range, and has "Enter port at …" beside one of the side's bases, "Join …" beside
     another of its task forces, and ticks with "Detach" to divide it. Each ship shows her fuel as a percentage.
   - A right-click on a base sends the selected task force to the base itself.
-- **Scale** (the user's call, 4 December 2026): a bar at the chart's bottom left, the longest round length of arc
+- **Scale** (the user's call, 4 December 2026): a bar at the chart's bottom right (bottom left until 11 December 2026, when the alerts took that corner), the longest round length of arc
   that fits 160 pixels, named in degrees, minutes or seconds with its distance in nautical miles and in kilometres or metres ("5° ·
   300 nmi · 556 km"). Where the bar is a few kilometres long, as at full zoom, one kilometre is marked along it. It is true at the centre of the view, in both projections; in Mercator far from the centre's latitude
   the chart is drawn larger or smaller than the bar says.
@@ -462,3 +462,18 @@ then, of the mockups, "some of them are a little tight" and the dividers between
   enemy's base has no tabs.
 - **Contact:** how well it is known and when it was last seen under its name; "Strength", "Course" and "Speed".
 - **"War"** has "Against history" first; **"Intelligence"** has "Contacts", "In contact" and "Ships lost" as tiles.
+
+## Alerts at the bottom left (11 December 2026)
+
+The user's call, 11 December 2026: "the notifications being top center is really bad", then "Okay, alerts bottom
+left."
+
+- **Where:** a stack 340 pixels wide at the chart's bottom left (`src/ui/shell/Alerts.tsx`), the latest lowest, four
+  at most with "N more" and "Dismiss all" above them. It stands on whatever is open across the foot of the chart, a
+  task force's sheet or the open message log, never over it.
+- **A card:** the mark of its weight (as in the message log), its kind, the time, then what happened. A bell, "What
+  these do", opens "For these:" with the four choices; a cross is "Dismiss". Under them "Clock paused" or "Clock
+  slowed to 1×" where it did, "Go to", and "Resume" (named "Dismiss and resume") on a sighting that paused the
+  clock. One whose kind stops the clock is edged in brass.
+- **An order refused** ("Order refused" and the reason) is the last card of the same stack, in place of the banner
+  at the top centre (my call: it was the other notice there).
