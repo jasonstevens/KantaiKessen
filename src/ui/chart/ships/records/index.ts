@@ -63,6 +63,7 @@ import { northampton } from './northampton.ts'
 import { pennsylvania } from './pennsylvania.ts'
 import { pennsylvania1943 } from './pennsylvania-1943.ts'
 import { pensacola } from './pensacola.ts'
+import { perth } from './perth.ts'
 import { porter } from './porter.ts'
 import { portland } from './portland.ts'
 import { renown } from './renown.ts'
@@ -167,6 +168,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   northampton,
   pennsylvania,
   pensacola,
+  perth,
   porter,
   portland,
   renown,

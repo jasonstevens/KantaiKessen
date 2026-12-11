@@ -934,6 +934,24 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  // Perth's general arrangement as fitted, June 1939 (National Archives of Australia, MP551/1, 137/3P and 137/4P; the
+  // Internet Archive's copy, d29ga1939): the forecastle deck sheet forward of the forecastle's break and over the
+  // after superstructure, the upper deck sheet (enlarged 1.2 into register) aft of the break; paper made white, each
+  // sheet's centre line set on row 250, everything outside her hull's line painted out and the line drawn over. Her
+  // profile (137/1P) draws her below the waterline too: heights are read by hand.
+  perth: {
+    file: 'perth-naa-1939.png',
+    centre: 250,
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    faces: { blur: 1, tolerance: 8, merge: 4, sharp: 10, minArea: 60 },
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 110, side: 'below', minArea: 60 },
+    ],
+  },
   porter: {
     file: 'porter-fm-30-50.jpg',
     blur: 1,
