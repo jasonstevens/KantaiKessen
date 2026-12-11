@@ -6,13 +6,16 @@
   "joins": {
     "date": "1945-07-17",
     "base": "kure",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "fate": {
-    "kind": "survived"
+    "kind": "survived",
+    "date": "1945-09-15",
+    "how": "A repatriation ship after the surrender; ceded to the Soviet Union in 1947"
   },
   "sources": [
-    "Wikipedia, \"Ukuru class escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Ukuru class escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort Ikino: Tabular Record of Movement\", https://www.combinedfleet.com/Ikino_t.htm: completion, first assignment, fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement (combinedfleet.com): (as Ikino) completed at the Uraga Dock on 17 July 1945 and assigned to the Kure Guard Unit: she joins at Kure."
 }

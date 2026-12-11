@@ -6,14 +6,22 @@
   "joins": {
     "date": "1943-11-30",
     "base": "kure",
-    "fix": "estimated"
+    "fix": "recorded"
   },
+  "sensors": [
+    {
+      "sensor": "ijn-type-22",
+      "from": "1944-01-11"
+    }
+  ],
   "fate": {
     "kind": "survived",
-    "how": "Scrapped"
+    "date": "1945-11-30",
+    "how": "Struck in November 1945; condemned as unseaworthy in 1946 and scrapped at Sasebo in 1948"
   },
   "sources": [
-    "Wikipedia, \"Japanese escort ship Miyake\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese escort ship Miyake\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Escort Miyake: Tabular Record of Movement\", https://www.combinedfleet.com/Miyake_t.htm: completion, first assignment, fate and radar."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement (combinedfleet.com): commissioned at Nippon Kokan, Tsurumi, on 30 November 1943, registered in the Kure Naval District and assigned to the 1st Sea Escort Group: she joins at Kure. Radar: she \"receives radar installation\" at Kure on 11 January 1944; the record next names it as her Model 22 in April 1944, so the Type 22 is dated from January (the set is inferred: UNSURE). A Type 13 fitted at Kure in August 1944 (no Type 13 in the data)."
 }

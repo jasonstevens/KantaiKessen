@@ -5,15 +5,17 @@
   "commissioned": "1943-10-31",
   "joins": {
     "date": "1943-10-31",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "yokosuka",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
-    "date": "1944-11-29"
+    "date": "1945-03-28",
+    "how": "Torpedoed by USS Threadfin off Cape Toi, Kyushu"
   },
   "sources": [
-    "Wikipedia, \"Japanese escort ship Mikura\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese escort ship Mikura\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Escort Mikura: Tabular Record of Movement\", https://www.combinedfleet.com/Mikura_t.htm: completion, first assignment, fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement (combinedfleet.com): completed at Nippon Kokan, Tsurumi, on 31 October 1943, registered in the Yokosuka Naval District and assigned to the Second Surface Escort Division, first sailing from Yokosuka: she joins at Yokosuka. Sunk on 28 March 1945 (the data had 29 November 1944)."
 }

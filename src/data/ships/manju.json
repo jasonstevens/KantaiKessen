@@ -6,13 +6,16 @@
   "joins": {
     "date": "1943-11-30",
     "base": "kure",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "fate": {
-    "kind": "survived"
+    "kind": "survived",
+    "date": "1947-03-05",
+    "how": "Bombed at Hong Kong on 3 April 1945 and settled by the bow; refloated, still in dock at the surrender, scrapped in 1946"
   },
   "sources": [
-    "Wikipedia, \"Etorofu class escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Etorofu class escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort Manju: Tabular Record of Movement\", https://www.combinedfleet.com/Manju_t.htm: completion, first assignment, fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement (combinedfleet.com): completed at Mitsui, Tamano, on 30 November 1943; it names no district or guard force, and she was provisioned and armed at Kure on 1 December: she joins at Kure."
 }

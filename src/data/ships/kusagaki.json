@@ -2,19 +2,20 @@
   "name": "Kusagaki",
   "class": "mikura",
   "navy": "japan",
-  "commissioned": "1944-07-01",
+  "commissioned": "1944-05-31",
   "joins": {
-    "date": "1944-07-01",
+    "date": "1944-05-31",
     "base": "kure",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
-    "date": "1945-04-14",
-    "how": "Sunk by USS Guitarro on 14 April 1945, Off Capones Island, Luzon"
+    "date": "1944-08-07",
+    "how": "Torpedoed by USS Guitarro off Capones Island, Luzon"
   },
   "sources": [
-    "Wikipedia, \"Mikura class escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Mikura class escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort Kusagaki: Tabular Record of Movement\", https://www.combinedfleet.com/Kusagaki_t.htm: completion, first assignment, fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement (combinedfleet.com): completed at Nippon Kokan, Tsurumi, on 31 May 1944 (not 1 July) and registered in the Kure Naval District, attached to the Kure Guard Unit on 1 July: she joins at Kure. Sunk on 7 August 1944 (the data had 14 April 1945)."
 }

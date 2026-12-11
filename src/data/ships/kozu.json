@@ -6,13 +6,16 @@
   "joins": {
     "date": "1945-02-07",
     "base": "kure",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "fate": {
-    "kind": "survived"
+    "kind": "survived",
+    "date": "1945-11-30",
+    "how": "Struck in November 1945; ceded to the Soviet Union in 1947"
   },
   "sources": [
-    "Wikipedia, \"Ukuru class escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Ukuru class escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort Kozu: Tabular Record of Movement\", https://www.combinedfleet.com/Kozu_t.htm: completion, first assignment, fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement (combinedfleet.com): completed at the Uraga Dock on 7 February 1945, registered in the Sasebo Naval District and attached to the Kure Guard Unit's anti-submarine training force: she joins at Kure."
 }

@@ -6,15 +6,16 @@
   "joins": {
     "date": "1945-01-25",
     "base": "kure",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "fate": {
-    "kind": "sunk",
-    "date": "1945-06-25",
-    "how": "Kuga struck a mine on 25 June 1945 and was damaged"
+    "kind": "survived",
+    "date": "1945-11-30",
+    "how": "Mined in Fukagawa Bay on 25 June 1945 and still under repair at Maizuru at the surrender; scrapped in 1948"
   },
   "sources": [
-    "Wikipedia, \"Ukuru class escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Ukuru class escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort Kuga: Tabular Record of Movement\", https://www.combinedfleet.com/Kuga_t.htm: completion, first assignment, fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement (combinedfleet.com): completed at the Sasebo Navy Yard on 25 January 1945, registered in the Kure Naval District and attached to the Kure Guard Unit at Saeki: she joins at Kure. The mine of 25 June 1945 left her unnavigable but she was not sunk (the data had her sunk)."
 }

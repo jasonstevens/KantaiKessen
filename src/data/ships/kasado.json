@@ -6,13 +6,16 @@
   "joins": {
     "date": "1944-02-27",
     "base": "kure",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "fate": {
-    "kind": "survived"
+    "kind": "survived",
+    "date": "1945-11-30",
+    "how": "Struck in November 1945 and scrapped in 1948"
   },
   "sources": [
-    "Wikipedia, \"Etorofu class escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Etorofu class escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort Kasado: Tabular Record of Movement\", https://www.combinedfleet.com/Kasado_t.htm: completion, first assignment, fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement (combinedfleet.com): completed at the Uraga Dock on 27 February 1944, registered in the Kure Naval District and assigned to the Kure Guard Unit: she joins at Kure (she trained at Saeki from 2 March)."
 }

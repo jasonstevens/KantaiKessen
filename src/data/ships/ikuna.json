@@ -6,13 +6,16 @@
   "joins": {
     "date": "1944-10-15",
     "base": "kure",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "fate": {
-    "kind": "survived"
+    "kind": "survived",
+    "date": "1945-11-30",
+    "how": "Struck in November 1945; a repatriation ship, weather ship and Maritime Safety Agency patrol boat until 1963"
   },
   "sources": [
-    "Wikipedia, \"Hiburi class escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Hiburi class escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort Ikuna: Tabular Record of Movement\", https://www.combinedfleet.com/Ikuna_t.htm: completion, first assignment, fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement (combinedfleet.com): completed at Hitachi, Sakurajima (Osaka), on 15 October 1944, registered in the Kure Naval District and attached to the Kure Guard Unit: she joins at Kure. A Type 13 air-search radar fitted in October 1944 (no Type 13 in the data)."
 }

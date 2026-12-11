@@ -2,17 +2,20 @@
   "name": "Kanawa",
   "class": "ukuru",
   "navy": "japan",
-  "commissioned": "1945-03-25",
+  "commissioned": "1945-03-15",
   "joins": {
-    "date": "1945-03-25",
+    "date": "1945-03-15",
     "base": "kure",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "fate": {
-    "kind": "survived"
+    "kind": "survived",
+    "date": "1945-10-05",
+    "how": "A repatriation ship after the surrender; ceded to the United Kingdom in 1947 and scrapped at Singapore"
   },
   "sources": [
-    "Wikipedia, \"Ukuru class escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Ukuru class escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort Kanawa: Tabular Record of Movement\", https://www.combinedfleet.com/Kanawa_t.htm: completion, first assignment, fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement (combinedfleet.com): completed at Mitsui, Tamano, on 15 March 1945 (not 25 March), attached to the Sasebo Naval District and to the Kure Guard Unit's anti-submarine training force, leaving the same day for Kure: she joins at Kure."
 }

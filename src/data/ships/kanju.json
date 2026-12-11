@@ -5,16 +5,17 @@
   "commissioned": "1943-10-30",
   "joins": {
     "date": "1943-10-30",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "yokosuka",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "scuttled",
     "date": "1945-08-15",
-    "how": "Scuttled after mine damage, 15 August 1945, near Wonson, Korea"
+    "how": "Mined leaving Wonsan and scuttled"
   },
   "sources": [
-    "Wikipedia, \"Etorofu class escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Etorofu class escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort Kanju: Tabular Record of Movement\", https://www.combinedfleet.com/Kanju_t.htm: completion, first assignment, fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement (combinedfleet.com): completed at the Uraga Dock on 30 October 1943, at Yokosuka; it names no district or guard force before her escort division on 15 November, so she joins at Yokosuka."
 }

@@ -5,15 +5,17 @@
   "commissioned": "1944-02-19",
   "joins": {
     "date": "1944-02-19",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "yokosuka",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "survived",
-    "how": "Scrapped"
+    "date": "1945-11-30",
+    "how": "Struck in November 1945; ceded to the United Kingdom in 1947 and scrapped at Nagoya"
   },
   "sources": [
-    "Wikipedia, \"Japanese escort ship Kurahashi\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese escort ship Kurahashi\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Escort Kurahashi: Tabular Record of Movement\", https://www.combinedfleet.com/Kurahashi_t.htm: completion, first assignment, fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement (combinedfleet.com): completed at Nippon Kokan, Tsurumi, on 19 February 1944, attached to the Yokosuka Naval District and assigned to the First Surface Escort Division: she joins at Yokosuka, the base nearest her yard and her district's."
 }
