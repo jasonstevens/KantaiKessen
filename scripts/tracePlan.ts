@@ -556,6 +556,24 @@ const SOURCES: Record<string, Source> = {
       { name: 'dark', tone: 130, side: 'below', minArea: 200 },
     ],
   },
+  kagero: {
+    // The Imperial Navy's general arrangement of Kagero (1/100, ND-50-1010.2, NavTechJap Encl. 216), as the National
+    // Diet Library's microfilm has it (CPD-1 reel R05, frame 274; public domain): its forecastle deck plan laid on its
+    // upper deck plan in register (forward of the forecastle's break the forecastle deck plan alone, aft of it both,
+    // the upper deck plan's lines lighter), levelled on her centre line, everything outside her hull painted out, at
+    // half the film's size. A line drawing.
+    file: 'kagero-ndl-1945.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 190,
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   kent: {
     file: 'kent-fm-30-50-1943.jpg',
     blur: 1,
