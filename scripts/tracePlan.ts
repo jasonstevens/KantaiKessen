@@ -251,9 +251,14 @@ const SOURCES: Record<string, Source> = {
     ],
   },
   cleveland: {
-    file: 'cleveland-fm-30-50-1943.jpg',
+    // Miami's booklet of general plans of 1946 (Internet Archive, public domain): the main deck plan with the
+    // communication platform laid over it inside its own outline, in register by frame numbers and the centre line,
+    // each reduced to 30.1 pixels a frame (about 7.5 to the foot), the paper flattened, outside her deck edge
+    // painted out.
+    file: 'cleveland-archive-1946.png',
+    centre: 450,
     blur: 1,
-    paper: 120,
+    paper: 200,
     tolerance: 0.6,
     spars: 6,
     levels: [
@@ -261,11 +266,6 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
-  // A small line drawing, enlarged fourfold so its lines are wide enough to follow.
-  // A small line drawing, enlarged fourfold so its lines are wide enough to follow.
-  // A small line drawing, enlarged fourfold so its lines are wide enough to follow.
-  // A small line drawing, enlarged fourfold so its lines are wide enough to follow.
-  // A small line drawing, enlarged fourfold so its lines are wide enough to follow.
   // A small line drawing, enlarged fourfold so its lines are wide enough to follow.
   colorado: {
     file: 'colorado-fm-30-50.jpg',
