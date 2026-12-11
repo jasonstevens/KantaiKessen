@@ -54,10 +54,13 @@ export type Entry = ClassEntry | CraftEntry
  * rest of its row may name a manual too.
  */
 const MANUALS: [RegExp, string][] = [
+  [/^[^:]*corrected photograph/, 'Photograph'],
   [/^[^:]*Wikimedia Commons/, 'Wikimedia Commons'],
   [/^[^:]*FM 30-51/, 'FM 30-51 (1941)'],
   [/^[^:]*Internet Archive/, 'Internet Archive'],
   [/^[^:]*Naval Technical Mission to Japan/, 'NavTechJap'],
+  [/^[^:]*National Archives/, 'National Archives'],
+  [/^[^:]*National Diet Library/, 'National Diet Library'],
   [/ONI 222-J/, 'ONI 222-J'],
   [/ONI 41-42/, 'ONI 41-42'],
   [/Recognition Pictorial Manual/, 'FM 30-50 (1943)'],
@@ -66,10 +69,11 @@ const MANUALS: [RegExp, string][] = [
 
 /**
  * A plan file's name without its folder, its manual or collection and its kind: "ise-hybrid-oni-222-j.jpg" is
- * "ise-hybrid", "shokaku-commons-1942.png" is "shokaku".
+ * "ise-hybrid", "shokaku-commons-1942.png" is "shokaku", "kaga-photo-1936.png" (a corrected photograph) "kaga",
+ * "soryu-nara-1942.png" (one held by the National Archives) "soryu".
  */
 function nameOfFile(file: string): string {
-  return (file.split('/').pop() ?? file).replace(/\.[a-z]+$/, '').replace(/-(oni|fm|commons|archive|navtechjap)-.*$/, '').replace(/-plan$/, '')
+  return (file.split('/').pop() ?? file).replace(/\.[a-z]+$/, '').replace(/-(oni|fm|commons|archive|nara|navtechjap|ndl|photo)-.*$/, '').replace(/-plan$/, '')
 }
 
 /** The row's name for the ship as a class's id would spell it: "Yorktown class" is "yorktown". */

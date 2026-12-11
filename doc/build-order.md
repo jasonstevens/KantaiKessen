@@ -276,6 +276,17 @@ None recorded.
     and takes Arizona, who never had that fit. Kongo, Fuso and Nagato are now their 1944 fits, which Hiei,
     Kirishima and Mutsu, lost before it, never carried. Each source, its author and licence are in its row in
     `art/plans/README.md`; the tiers there say how full each is.
+  - **The deep search: Shinano, Nagato and Kido Butai (11 December 2026).** Asked for: "a deeper search" for
+    Nagato, Mutsu, the Kido Butai carriers and Shinano, from photos where no plan exists, public domain or CC only.
+    Shinano has her own record for the first time, a first tracing of the Imperial Navy's general arrangement
+    held by the National Diet Library (Japanese organisation works are out of copyright fifty years on); no
+    source found draws her guns, so none are drawn. Nagato and her fit before 1944 are full tracings of the
+    Second Demobilization Bureau's sheet of 1947 (also the National Diet Library). No plan exists of Akagi, Kaga,
+    Soryu or Hiryu as they fought: Kaga's and Soryu's flight decks are traced from corrected overhead
+    photographs (Soryu's a Midway B-17 frame, the frames' disputed identifications settled by measurement, in the
+    plans README), and Akagi's and Hiryu's islands and heights are read from square-on broadsides. Akagi's high
+    oblique and her clouded Midway frame were tried and given up. The gallery knows two more collections, the
+    National Diet Library and the National Archives, and files a plan made from a photograph as one.
   - **The larger ships, carriers and cruisers (11 December 2026).** Asked for: "Keep going from larger vessels
     to smaller. List vessels we still don't have data for please." New records, where the class had been drawn
     as a ship of her type: Iowa, Alaska, Essex, Baltimore (Boston's and Canberra's builder's rigging plan of

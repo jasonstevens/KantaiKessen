@@ -474,6 +474,20 @@ const SOURCES: Record<string, Source> = {
     ],
   },
   // A small line drawing, enlarged fourfold so its lines are wide enough to follow.
+  kaga: {
+    // A photograph, not a drawing: Commons "Kaga Reconstruction overhead.jpg" (public domain), corrected to a true
+    // overhead and scaled to her flight deck's recorded 248.55 by 30.48 metres, the sea painted out to paper
+    // (art/plans/README.md, her row). The flight deck's middle dashed line is row 360.
+    file: 'kaga-photo-1936.png',
+    centre: 360,
+    blur: 1,
+    paper: 240,
+    tolerance: 0.8,
+    levels: [
+      { name: 'deck', tone: 170, side: 'above', minArea: 400 },
+      { name: 'dark', tone: 130, side: 'below', minArea: 200 },
+    ],
+  },
   kent: {
     file: 'kent-fm-30-50-1943.jpg',
     blur: 1,
@@ -724,37 +738,40 @@ const SOURCES: Record<string, Source> = {
     ],
   },
   nagato: {
-    // Alexpl's drawing of her in mid-1944 (Wikimedia Commons, CC BY 3.0), enlarged fourfold: shaded colour with its
-    // edges drawn in black, read by brightness.
-    file: 'nagato-commons-1944.png',
-    // Level, and symmetrical about row 310 (176 to 444 abaft her boats).
-    centre: 310,
-    // Her waterline in the side view as the tracer finds its ends, at the drawing's scale (942 pixels to its 225
-    // metres before enlarging, 5.105 to the foot after).
-    profile: { file: 'nagato-commons-1944-profile.png', waterlineLengthFt: 723, deck: 40 },
+    // The Second Demobilization Bureau's "Japanese Naval Vessels at the End of War" (1947), page 1 (NDL, Public
+    // Domain Mark): a pen line drawing, its mounts drawn as symbols, the page turned 1.58 degrees to lie level and
+    // its tones stretched. Her casemate guns poke out over her side, which `spars` takes off the hull.
+    file: 'nagato-ndl-1947.png',
+    // Level, her ends both on row 347.
+    centre: 347,
+    // Her waterline in the side view as the tracer finds its ends, at the plan's scale (3,330 pixels to her 738 feet
+    // overall, 4.51 to the foot); the sheet gives 221.07 metres (725 feet) on the waterline.
+    profile: { file: 'nagato-ndl-1947-profile.png', waterlineLengthFt: 727, deck: 20 },
     faces: { blur: 1, tolerance: 8, merge: 4, sharp: 10, minArea: 120 },
     blur: 1,
-    paper: 240,
-    tolerance: 0.8,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
     levels: [
-      { name: 'deck', tone: 140, side: 'above', minArea: 200 },
-      { name: 'steel', tone: 60, side: 'above', minArea: 200 },
-      { name: 'dark', tone: 40, side: 'below', minArea: 60 },
-    ],
-  },  'nagato-1942': {
-    file: 'nagato-1942-oni-41-42.jpg',
-    profile: { file: 'nagato-1942-oni-41-42-profile.jpg', heights: [135, 120, 105, 90, 75, 60, 45], clear: [200, 1000], deck: 26 },
-    blur: 2,
-    paper: 196,
-    tolerance: 0.8,
-    levels: [
-      { name: 'bright', tone: 208, side: 'above', minArea: 60 },
-      { name: 'light', tone: 174, side: 'above', minArea: 120 },
-      { name: 'lit', tone: 137, side: 'above', minArea: 400 },
-      { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
-
+  'nagato-1942': {
+    // The same sheet and settings as Nagato's (above): her fit before the light guns of 1943-44.
+    file: 'nagato-1942-ndl-1947.png',
+    centre: 347,
+    profile: { file: 'nagato-1942-ndl-1947-profile.png', waterlineLengthFt: 727, deck: 20 },
+    faces: { blur: 1, tolerance: 8, merge: 4, sharp: 10, minArea: 120 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   nelson: {
     // Emoscopes' (Andrew Arthur's) drawing of her as in 1931 (Wikimedia Commons, CC BY 2.5), in flat colours with
     // black outlines: the planked decks' yellow and the steel's grey each read as a tone of their own, the grey
@@ -1027,6 +1044,23 @@ const SOURCES: Record<string, Source> = {
       { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
     ],
   },
+  shinano: {
+    // The Imperial Navy's general arrangement of her, sheet 1/4 (1/200), as the National Diet Library's microfilm
+    // has it (CPD-1 reel R03, frame 62; public domain): white lines on grey, levelled by 2.86 degrees on its centre
+    // line, its background flattened and its tones turned black on white, the folds painted out, halved. A line
+    // drawing of the flight deck's outline, the lifts, wires and barricades, and the island's footprint.
+    file: 'shinano-ndl-1944.png',
+    // The centre line the sheet draws through the lifts, row 2,181 of the levelled frame.
+    centre: 320.5,
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   shokaku: {
     // SnowCloudInSummer's drawing of her as of October 1942 (Wikimedia Commons, CC BY-SA 3.0), in flat colours:
     // the planked flight deck's tan, the steel's greys and the fittings' darker grey each read as a tone of its own.
@@ -1076,6 +1110,18 @@ const SOURCES: Record<string, Source> = {
       { name: 'steel', tone: 130, side: 'above', minArea: 120 },
       { name: 'dark', tone: 115, side: 'below', minArea: 60 },
     ],
+  },
+  soryu: {
+    // A photograph, not a drawing: the B-17 print NARA 342-FH-3A40543 (USAF A57576AC) of 4 June 1942, turned into a
+    // true overhead by a homography through six points named on her deck (residual 0.3 m), 16 pixels to the metre,
+    // the sea painted out round her deck and her tones pressed into 30-200 (art/plans/README.md, her row).
+    file: 'soryu-nara-1942.png',
+    // Her deck's middle in the rectified photo, the row the homography put her centre line on.
+    centre: 352,
+    blur: 2,
+    paper: 240,
+    tolerance: 1,
+    levels: [{ name: 'deck', tone: 220, side: 'below', minArea: 4000 }],
   },
   'south-dakota': {
     file: 'south-dakota-fm-30-50-1943.jpg',
