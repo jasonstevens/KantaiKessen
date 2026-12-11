@@ -144,8 +144,10 @@
     Rosignoli (1983) and Mollo (2001); not checked against those books. The cuff was not used for Japan: its rings
     were black on the blue uniform until 1944, with a loop and no star.
   - As built it sits at the right of a task force's name in its panel while the staff runs it, and of a carrier's
-    or base's name in "Air operations" while "Staff runs air operations" is ticked. Not yet: the forces tree, the
-    message log, chart labels and alerts.
+    or base's name in "Air operations" while "Staff runs air operations" is ticked. From 11 December 2026 also:
+    after a staff-run task force's name in the forces list and on the chart (`src/ui/chart/staffMark.ts`, the same
+    drawing on the canvas), at the right of a message about the staff's forces in the log, and in the head of an
+    alert about them.
 - **Theme: deck grey** (the user's call, 5 December 2026): the interface is the charcoal of painted steel, not
   dark blue, with brass for what is pressed or chosen. Every bar and panel carries a fine grain, buttons and
   panels are raised by a light and a dark edge, and the panels over the chart (a card, a sheet) have a rivet at
@@ -506,3 +508,37 @@ have data to do that well".
 - **"Larger view"** opens a sheet over the chart (my call, over a full screen: the chart and her panel stay in
   sight): all seven figures as tiles, the two plans large with each space's kind written in it, her log, and the
   decisions, systems and parties in a column at the right. "Close" shuts it.
+
+## Sheets, air operations and the message log as rebuilt (11 December 2026)
+
+The user's call, 11 December 2026: "I also intended for this to include the bottom panels"; "AirOps, can we find a
+way to put the little aircraft icons in there?"
+
+- **A sheet's header** is a band like a panel's: the function, the task force's name after it, and "Close" as a
+  cross. A sheet is up to 440 pixels tall (360 before).
+- **"Air operations"** (`src/ui/panels/AirOperations.tsx`), on a sheet and in a base's tab:
+  - Where a force has more than one ship with aircraft, a button for each ("Ships and airfields") with its aircraft
+    ready and the staff mark; the one chosen is shown. On a sheet 900 pixels wide or more they run down the left,
+    otherwise across the top; in a base's tab everything is one column.
+  - The chosen ship's squadrons, each type with the aircraft icon of its role, then every aircraft ready drawn as
+    its icon (120 at most, the rest counted), "Staff runs air operations" and "Fighters aloft", and "Flights".
+  - "Orders": "Search", "Strike" and "Transfer", one at a time. They are for the whole force's squadrons, whichever
+    ship is chosen (my call: a strike is sent from several carriers at once).
+- **The other sheets** ("Orders", "Flight deck", "Ships", "Supply", "Conditions") keep their contents under the new
+  header (my call, without a mockup round).
+- **Messages:** the strip shows a group's unread count only when it has some ("Air 2 unread"). "All messages" opens
+  a panel across the foot of the chart with its own header ("Messages", the groups, "Close messages"), each day a
+  band, and the staff mark at the right of a message about the staff's forces.
+
+## The forces list folds to a rail (11 December 2026)
+
+The user's call, 11 December 2026: "I'm wondering if there's a contextual way we can hide the left panel. Open to
+ideas there." How it folds is my call, offered as the recommendation and built on "build them".
+
+- Choosing something on the chart (a task force, base, contact or ship), or from a message or alert, folds the list
+  to a rail 46 pixels wide: "Show forces", and the counts of task forces at sea and of ports with ships.
+- It comes back when the selection is closed, or from "Show forces", after which it stays until the next thing is
+  chosen on the chart. Choosing from the list itself never folds it.
+- "Keep the list open" (a pin beside the search) keeps it open whatever is selected; the browser remembers it
+  (`kantai-kessen.forces`). "Hide forces" beside it folds the list by hand while something is selected.
+- The browser tests run with it kept open (`playwright.config.ts`), and one test unpins it.

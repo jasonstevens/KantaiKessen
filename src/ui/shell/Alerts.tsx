@@ -1,13 +1,17 @@
 import { type ReactNode, useLayoutEffect, useRef, useState } from 'react'
 import { formatTime } from '../../sim/core/clock.ts'
+import type { Side } from '../../sim/unit/taskForce.ts'
 import type { MessageView } from '../../sim/view.ts'
 import { ALERT_ACTIONS, type AlertAction, type AlertSettings, alertAction } from '../../worker/alerts.ts'
 import { KIND_LABELS, WEIGHT_OF, describeMessage } from '../intel/describe.ts'
 import type { Alert } from '../sim/useSim.ts'
+import { StaffMark } from '../symbols/StaffMark.tsx'
 import { ACTION_LABELS, ACTION_ORDER } from './alertActions.ts'
 
 interface AlertsProps {
   alerts: readonly Alert[]
+  /** The player's side, whose staff mark an alert about the staff's forces carries. */
+  side: Side
   onGoTo: (message: MessageView) => void
   onDismiss: (messageIds: number[]) => void
   /** "Dismiss and resume": the alert goes and the clock it paused runs again. */
@@ -33,20 +37,29 @@ function Icon({ children }: { children: ReactNode }) {
  * What the player is being told of, at the chart's bottom left, the latest lowest, until each is dismissed. The
  * stack stands on whatever is open across the foot of the chart: a task force's sheet, or the message log.
  */
-export function Alerts({ alerts, onGoTo, onDismiss, onResume, settings, onSet, refusal }: AlertsProps) {
+export function Alerts({ alerts, side, onGoTo, onDismiss, onResume, settings, onSet, refusal }: AlertsProps) {
   const stack = useRef<HTMLElement>(null)
   /** The alert whose "For these" is open, by its message. */
   const [picking, setPicking] = useState<number>()
 
-  // Measured each time the app draws: the sheet and the log open and shut without telling the alerts.
+  // The sheet and the log open and shut without telling the alerts, so the foot of the chart is watched for them.
+  const shown = alerts.length > 0 || refusal !== undefined
   useLayoutEffect(() => {
-    const main = stack.current?.parentElement
-    if (!stack.current || !main) return
-    const sheet = main.querySelector<HTMLElement>('.sheet')
-    const drawer = main.parentElement?.querySelector<HTMLElement>('.log-drawer')
-    const under = Math.max(sheet ? sheet.offsetHeight + GAP : 0, drawer ? drawer.offsetHeight : 0)
-    stack.current.style.bottom = `${under + GAP}px`
-  })
+    const element = stack.current
+    const main = element?.parentElement
+    const centre = main?.parentElement
+    if (!element || !main || !centre) return
+    const stand = (): void => {
+      const sheet = main.querySelector<HTMLElement>('.sheet')
+      const drawer = centre.querySelector<HTMLElement>('.log-drawer')
+      const under = Math.max(sheet ? sheet.offsetHeight + GAP : 0, drawer ? drawer.offsetHeight : 0)
+      element.style.bottom = `${under + GAP}px`
+    }
+    stand()
+    const watcher = new MutationObserver(stand)
+    watcher.observe(centre, { childList: true, subtree: true })
+    return () => watcher.disconnect()
+  }, [shown])
 
   if (alerts.length === 0 && !refusal) return null
   const latest = alerts.slice(-SHOWN)
@@ -67,6 +80,7 @@ export function Alerts({ alerts, onGoTo, onDismiss, onResume, settings, onSet, r
               <i className={`log-mark ${WEIGHT_OF[message.kind]}`} />
               <strong>{KIND_LABELS[message.kind]}</strong>
               <time>{formatTime(message.time).split(', ')[1]}</time>
+              {message.staff && <StaffMark side={side} size={18} />}
               <button type="button" className="alert-icon" aria-label="What these do" title="What these do" aria-expanded={picking === message.id} onClick={() => setPicking(picking === message.id ? undefined : message.id)}>
                 <Icon><path d="M12 2.3a1.6 1.6 0 0 1 1.6 1.8A6.2 6.2 0 0 1 18.2 10v5.2l2.3 3.3H3.5l2.3-3.3V10A6.2 6.2 0 0 1 10.4 4.1 1.6 1.6 0 0 1 12 2.3ZM9.7 19.7h4.6a2.3 2.3 0 0 1-4.6 0Z" /></Icon>
               </button>

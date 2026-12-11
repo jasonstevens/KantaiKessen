@@ -321,3 +321,29 @@ test('the enemy is shown only as contacts, which the message log and intelligenc
   await expect(panel.getByText('Visibility')).toBeVisible()
   await expect(panel.getByText(/^(Day|Night|Twilight)/)).toBeVisible()
 })
+
+test('the forces list folds to a rail for something chosen on the chart, unless it is kept open', async ({ page }) => {
+  await startWar(page, '1942-06-08', 'japan', MESSAGE_KINDS)
+  const forces = page.getByRole('navigation', { name: 'Forces' })
+  const panel = page.getByRole('complementary', { name: 'Base' })
+
+  // Kept open, as the tests have it: a base chosen on the chart leaves the list as it is.
+  await clickChart(page, { lat: 34.22, lon: 132.53 })
+  await expect(panel.getByRole('heading', { level: 2 })).toHaveText('Kure')
+  await expect(forces.getByRole('searchbox', { name: 'Search forces' })).toBeVisible()
+
+  // Let go, it folds for what is chosen on the chart, and comes back when that is closed.
+  await forces.getByRole('button', { name: 'Keep the list open' }).click()
+  await expect(forces.getByRole('button', { name: 'Show forces' })).toBeVisible()
+  await expect(forces.getByRole('searchbox', { name: 'Search forces' })).toBeHidden()
+  await panel.getByRole('button', { name: 'Close' }).click()
+  await expect(forces.getByRole('searchbox', { name: 'Search forces' })).toBeVisible()
+
+  // Opened from the rail it stays open, and choosing from the list itself doesn't fold it.
+  await clickChart(page, { lat: 34.22, lon: 132.53 })
+  await forces.getByRole('button', { name: 'Show forces' }).click()
+  await forces.getByRole('button', { name: /^Kure/ }).click()
+  await expect(forces.getByRole('searchbox', { name: 'Search forces' })).toBeVisible()
+  await forces.getByRole('button', { name: 'Hide forces' }).click()
+  await expect(forces.getByRole('button', { name: 'Show forces' })).toBeVisible()
+})

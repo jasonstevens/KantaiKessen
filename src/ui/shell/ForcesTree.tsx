@@ -3,6 +3,7 @@ import { formatTime } from '../../sim/core/clock.ts'
 import type { ShipView, SideView, TaskForceView } from '../../sim/view.ts'
 import { SHIP_TYPE_LABELS, SHIP_TYPE_ORDER } from '../labels.ts'
 import { ShipTypeSymbol } from '../symbols/ShipTypeSymbol.tsx'
+import { StaffMark } from '../symbols/StaffMark.tsx'
 import { shipTitle } from '../panels/ShipList.tsx'
 
 interface ForcesTreeProps {
@@ -13,6 +14,16 @@ interface ForcesTreeProps {
   onBase: (id: string) => void
   /** What goes under the lists. */
   footer?: ReactNode
+  /** Folded to a rail, to give the chart the room while something is selected. */
+  folded: boolean
+  /** Kept open whatever is selected. */
+  pinned: boolean
+  onFold: (folded: boolean) => void
+  onPin: (pinned: boolean) => void
+}
+
+function Glyph({ d }: { d: string }) {
+  return <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden><path d={d} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
 }
 
 /** How many ships of each type there are, each type as its silhouette, the heaviest first. */
@@ -34,7 +45,7 @@ function TypeCounts({ ships }: { ships: readonly ShipView[] }) {
 }
 
 /** The side's forces: its task forces at sea, the bases its ships lie in, and the ships still to reach the theatre. */
-export function ForcesTree({ view, selectedId, selectedBaseId, onTaskForce, onBase, footer }: ForcesTreeProps) {
+export function ForcesTree({ view, selectedId, selectedBaseId, onTaskForce, onBase, footer, folded, pinned, onFold, onPin }: ForcesTreeProps) {
   const [typed, setTyped] = useState('')
   const query = typed.trim().toLowerCase()
   const has = (text: string): boolean => text.toLowerCase().includes(query)
@@ -60,7 +71,7 @@ export function ForcesTree({ view, selectedId, selectedBaseId, onTaskForce, onBa
           {forces.map(taskForce => (
             <li key={taskForce.id}>
               <button type="button" aria-pressed={taskForce.id === selectedId} onClick={() => onTaskForce(taskForce.id)}>
-                <span className="forces-name">{taskForce.name}</span>
+                <span className="forces-name">{taskForce.name}{taskForce.staff && <StaffMark side={view.side} size={15} />}</span>
                 <TypeCounts ships={taskForce.ships} />
                 {foundNote(found(taskForce.name, taskForce.ships) ?? [])}
               </button>
@@ -72,8 +83,18 @@ export function ForcesTree({ view, selectedId, selectedBaseId, onTaskForce, onBa
   const bases = view.bases.filter(base => base.side === view.side && base.ships.length > 0 && found(base.name, base.ships) !== undefined).sort((a, b) => a.name.localeCompare(b.name))
   const expected = view.expected.filter(ship => query === '' || has(shipTitle(ship)) || has(ship.className) || has(SHIP_TYPE_LABELS[ship.type].one)).sort((a, b) => (a.arrives?.time ?? Infinity) - (b.arrives?.time ?? Infinity) || a.name.localeCompare(b.name))
   const baseNames = new Map(view.bases.map(base => [base.id, base.name]))
+  if (folded) {
+    return (
+      <nav className="forces rail" aria-label="Forces">
+        <button type="button" className="forces-fold" aria-label="Show forces" title="Show forces" aria-expanded={false} onClick={() => onFold(false)}><Glyph d="M9 5L16 12L9 19" /></button>
+        <span className="rail-count" title={`${taskForces.length} task forces at sea`}><b>{taskForces.length}</b>at sea</span>
+        <span className="rail-count" title={`${bases.length} bases with ships in port`}><b>{bases.length}</b>ports</span>
+      </nav>
+    )
+  }
   return (
     <nav className="forces" aria-label="Forces">
+      <div className="forces-bar">
       <input
         type="search"
         className="forces-search"
@@ -85,6 +106,9 @@ export function ForcesTree({ view, selectedId, selectedBaseId, onTaskForce, onBa
           if (event.key === 'Escape') setTyped('')
         }}
       />
+        <button type="button" className="forces-fold" aria-label="Keep the list open" title={pinned ? 'Kept open: click to let it fold away while something is selected' : 'Keep the list open while something is selected'} aria-pressed={pinned} onClick={() => onPin(!pinned)}><Glyph d="M9 4h6l-1 6l3 3H7l3-3ZM12 13v7" /></button>
+        <button type="button" className="forces-fold" aria-label="Hide forces" title="Hide forces" aria-expanded onClick={() => onFold(true)}><Glyph d="M15 5L8 12L15 19" /></button>
+      </div>
       {query !== '' && all.length === 0 && bases.length === 0 && expected.length === 0 && <p className="hint">Nothing matches.</p>}
       <details open>
         <summary>Task forces <span className="count">{taskForces.length}</span></summary>
@@ -93,7 +117,7 @@ export function ForcesTree({ view, selectedId, selectedBaseId, onTaskForce, onBa
           {taskForces.map(taskForce => (
             <li key={taskForce.id}>
               <button type="button" aria-pressed={taskForce.id === selectedId} onClick={() => onTaskForce(taskForce.id)}>
-                <span className="forces-name">{taskForce.name}</span>
+                <span className="forces-name">{taskForce.name}{taskForce.staff && <StaffMark side={view.side} size={15} />}</span>
                 <TypeCounts ships={taskForce.ships} />
                 {foundNote(found(taskForce.name, taskForce.ships) ?? [])}
                 {taskForce.outOfFuel && <span className="forces-note low">Out of fuel</span>}

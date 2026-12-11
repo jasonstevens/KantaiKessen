@@ -41,6 +41,7 @@ test('a search and a strike are flown from a carrier force, and her flight deck 
   await expect(air.locator('.air-flights')).toContainText('search, 4 aircraft')
 
   // A strike on the force the flying boats found.
+  await air.getByRole('tab', { name: 'Strike' }).click()
   const strike = air.getByRole('form', { name: 'Order strike' })
   await strike.getByLabel('Target').selectOption({ index: 1 })
   await strike.getByRole('button', { name: 'Fill with all ready' }).click()
@@ -54,7 +55,7 @@ test('a search and a strike are flown from a carrier force, and her flight deck 
   await page.getByRole('button', { name: 'Stop', exact: true }).click()
   if (shots) await page.screenshot({ path: `${shots}/air-chart.png` })
 
-  await panel.getByRole('button', { name: /Enterprise/ }).click()
+  await panel.getByRole('button', { name: 'USS Enterprise' }).click()
   const ship = page.getByRole('complementary', { name: 'Ship' })
   const deck = ship.getByRole('region', { name: 'Flight deck' })
   await expect(deck.getByRole('img', { name: /flight deck and hangar/ })).toBeVisible()

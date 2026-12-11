@@ -6,6 +6,7 @@ import { BATTLE_SCALE, anchorageOf, drawBattle, drawCraft } from './battle.ts'
 import { CHART_EAST, CHART_NORTH, CHART_SOUTH, CHART_WEST, chartLon, fromChartLon } from '../../sim/world/extent.ts'
 import { type Position, destination } from '../../sim/world/geometry.ts'
 import { sunOverhead } from '../../sim/world/sky.ts'
+import { drawStaffMark } from './staffMark.ts'
 import type { Land, LandPiece } from './land.ts'
 import { type Relief, drawRelief, reliefShows } from './relief.ts'
 import { type ChartView, globeRadius, placement, project, screenProjection, unitProjection, unproject, visibleArc } from './projection.ts'
@@ -357,7 +358,13 @@ interface Name {
   font: string
   rank: number
   colour?: string
+  /** The staff runs it: the side's staff mark is drawn after the name. */
+  staff?: Side
 }
+
+/** The staff mark beside a name on the chart, in pixels, and the gap before it. */
+const NAME_MARK = 12
+const NAME_MARK_GAP = 5
 
 /** The names waiting to be written on the chart being drawn. */
 let names: Name[] = []
@@ -367,10 +374,12 @@ function drawNames(context: CanvasRenderingContext2D): void {
   const written: { left: number; right: number; top: number; bottom: number }[] = []
   for (const name of names.toSorted((a, b) => a.rank - b.rank)) {
     context.font = name.font
-    const box = { left: name.x - 2, right: name.x + context.measureText(name.text).width + 2, top: name.y - 12, bottom: name.y + 4 }
+    const wide = context.measureText(name.text).width
+    const box = { left: name.x - 2, right: name.x + wide + (name.staff ? NAME_MARK_GAP + NAME_MARK : 0) + 2, top: name.y - 12, bottom: name.y + 4 }
     if (name.rank > 0 && written.some(other => box.left < other.right && box.right > other.left && box.top < other.bottom && box.bottom > other.top)) continue
     written.push(box)
     drawText(context, name.text, name.x, name.y, name.colour ?? COLOURS.label)
+    if (name.staff) drawStaffMark(context, name.staff, name.x + wide + NAME_MARK_GAP, name.y - NAME_MARK + 2, NAME_MARK)
   }
   names = []
 }
@@ -426,7 +435,7 @@ function drawTaskForce(context: CanvasRenderingContext2D, { view, selectedId }: 
   const selected = taskForce.id === selectedId
   // Close in, a task force is its ships, drawn one by one; only its name is written here.
   if (view.camera.scale >= BATTLE_SCALE) {
-    names.push({ text: taskForce.name, x: x + 14, y: y - 12, font: '600 12px system-ui, sans-serif', rank: selected ? 0 : 1, ...(selected && { colour: COLOURS.selected }) })
+    names.push({ text: taskForce.name, x: x + 14, y: y - 12, font: '600 12px system-ui, sans-serif', rank: selected ? 0 : 1, ...(selected && { colour: COLOURS.selected }), ...(taskForce.staff && { staff: taskForce.side }) })
     return
   }
   const radius = 7
@@ -460,7 +469,7 @@ function drawTaskForce(context: CanvasRenderingContext2D, { view, selectedId }: 
     context.lineWidth = 1
     context.stroke()
   }
-  names.push({ text: taskForce.name, x: x + radius + 8, y: y + 4, font: '600 12px system-ui, sans-serif', rank: selected ? 0 : 1 })
+  names.push({ text: taskForce.name, x: x + radius + 8, y: y + 4, font: '600 12px system-ui, sans-serif', rank: selected ? 0 : 1, ...(taskForce.staff && { staff: taskForce.side }) })
 }
 
 /** Flotillas are named from this many pixels to a degree; further out they are only their markers. */

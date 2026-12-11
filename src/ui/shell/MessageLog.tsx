@@ -1,10 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import { formatTime } from '../../sim/core/clock.ts'
+import type { Side } from '../../sim/unit/taskForce.ts'
 import type { MessageView } from '../../sim/view.ts'
+import { StaffMark } from '../symbols/StaffMark.tsx'
 import { GROUP_LABELS, GROUP_OF, MESSAGE_GROUPS, type MessageGroup, WEIGHT_OF, describeMessage } from '../intel/describe.ts'
 
 interface MessageLogProps {
   messages: readonly MessageView[]
+  /** The player's side, whose staff mark a message of the staff's forces carries. */
+  side: Side
   /** A message was chosen: the chart goes to its place, and to what it speaks of. */
   onMessage: (message: MessageView) => void
 }
@@ -18,13 +22,14 @@ function dayAndTime(message: MessageView): [string, string] {
   return [day, time]
 }
 
-function Line({ message, withDay, onMessage }: { message: MessageView; withDay?: boolean; onMessage: (message: MessageView) => void }) {
+function Line({ message, side, withDay, onMessage }: { message: MessageView; side: Side; withDay?: boolean; onMessage: (message: MessageView) => void }) {
   const [day, time] = dayAndTime(message)
   return (
     <button type="button" className={`log-line ${WEIGHT_OF[message.kind]}${message.staff ? ' staff' : ''}`} disabled={!message.position} onClick={() => onMessage(message)}>
       <i className="log-mark" />
       <time>{withDay ? `${day}, ${time}` : time}</time>
       <span>{describeMessage(message)}</span>
+      {message.staff && <StaffMark side={side} size={16} />}
     </button>
   )
 }
@@ -33,7 +38,7 @@ function Line({ message, withDay, onMessage }: { message: MessageView; withDay?:
  * What the side has been told. A strip under the chart has the latest message and how many are unread, by group;
  * "All messages" lifts the whole log over the chart, by day, the latest at the foot.
  */
-export function MessageLog({ messages, onMessage }: MessageLogProps) {
+export function MessageLog({ messages, side, onMessage }: MessageLogProps) {
   const [group, setGroup] = useState<MessageGroup | 'all'>('all')
   const [open, setOpen] = useState(false)
   const latest = messages.at(-1)
@@ -61,7 +66,9 @@ export function MessageLog({ messages, onMessage }: MessageLogProps) {
   return (
     <section className="log" aria-label="Messages">
       {open && (
-        <div className="log-drawer" ref={list}>
+        <div className="log-drawer">
+          <header className="log-head">
+            <h2>Messages</h2>
           <div className="log-groups" role="group" aria-label="Show">
             <button type="button" aria-pressed={group === 'all'} onClick={() => setGroup('all')}>All <b>{messages.length}</b></button>
             {MESSAGE_GROUPS.map(value => (
@@ -70,6 +77,13 @@ export function MessageLog({ messages, onMessage }: MessageLogProps) {
               </button>
             ))}
           </div>
+            <button type="button" className="panel-close" aria-label="Close messages" title="Close" onClick={() => show(false, 'all')}>
+              <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden>
+                <path d="M6 6L18 18M18 6L6 18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+              </svg>
+            </button>
+          </header>
+          <div className="log-scroll" ref={list}>
           <ol className="log-list">
             {shown.length === 0 && <li className="hint">Nothing yet.</li>}
             {shown.map((message, index) => {
@@ -79,21 +93,22 @@ export function MessageLog({ messages, onMessage }: MessageLogProps) {
               return (
                 <li key={message.id}>
                   {heading && <h3 className="log-day">{heading}</h3>}
-                  <Line message={message} onMessage={onMessage} />
+                  <Line message={message} side={side} onMessage={onMessage} />
                 </li>
               )
             })}
           </ol>
+          </div>
         </div>
       )}
       <div className="log-strip">
-        {latest ? <Line message={latest} withDay onMessage={onMessage} /> : <span className="hint">Nothing yet.</span>}
-        {STRIP_GROUPS.map(value => (
-          <button key={value} type="button" className={value === 'damage' && counted([value]) > 0 ? 'log-count hot' : 'log-count'} title={`Unread: ${GROUP_LABELS[value]}`} onClick={() => show(true, value)}>
-            {GROUP_LABELS[value]} <b>{counted([value])}</b>
+        {latest ? <Line message={latest} side={side} withDay onMessage={onMessage} /> : <span className="hint">Nothing yet.</span>}
+        {STRIP_GROUPS.filter(value => counted([value]) > 0).map(value => (
+          <button key={value} type="button" className={value === 'damage' ? 'log-count hot' : 'log-count'} onClick={() => show(true, value)}>
+            {GROUP_LABELS[value]} <b>{counted([value])}</b> unread
           </button>
         ))}
-        <button type="button" className="log-count" title="Unread: the rest" onClick={() => show(true, 'all')}>Other <b>{others}</b></button>
+        {others > 0 && <button type="button" className="log-count" onClick={() => show(true, 'all')}>Other <b>{others}</b> unread</button>}
         <button type="button" aria-expanded={open} onClick={() => show(!open, 'all')}>All messages</button>
       </div>
     </section>

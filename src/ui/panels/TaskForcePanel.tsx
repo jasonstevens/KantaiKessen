@@ -164,8 +164,12 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
       {sheet && (
         <section className="sheet" aria-label={FUNCTION_LABELS[sheet]}>
           <header>
-            <h3>{FUNCTION_LABELS[sheet]}</h3>
-            <button type="button" onClick={() => props.onSheet(undefined)}>Close</button>
+            <h3>{FUNCTION_LABELS[sheet]} <span className="sheet-of">· {taskForce.name}</span></h3>
+            <button type="button" className="panel-close" aria-label="Close" title="Close" onClick={() => props.onSheet(undefined)}>
+              <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden>
+                <path d="M6 6L18 18M18 6L6 18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+              </svg>
+            </button>
           </header>
           <div className="sheet-body">
             {sheet === 'orders' && (

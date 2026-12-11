@@ -29,6 +29,8 @@ import { TopBar } from './shell/TopBar.tsx'
 import { useSim } from './sim/useSim.ts'
 
 const NO_FLOTILLAS: readonly FlotillaView[] = []
+/** Where the browser keeps "Keep the list open". */
+const FORCES_KEY = 'kantai-kessen.forces'
 /** The gallery and the data it reads come only when it is opened. */
 const ShipGallery = lazy(() => import('./gallery/ShipGallery.tsx').then(module => ({ default: module.ShipGallery })))
 
@@ -54,6 +56,9 @@ export function App() {
   /** The refusal the player has dismissed, by its count. */
   const [dismissed, setDismissed] = useState(0)
   const [gallery, setGallery] = useState(false)
+  /** The forces list: kept open by the player, or open until the next thing is chosen on the chart. */
+  const [forcesPinned, setForcesPinned] = useState(() => localStorage.getItem(FORCES_KEY) === 'pinned')
+  const [forcesOpen, setForcesOpen] = useState(true)
 
   // Space pauses; plus and minus change compression. Not while typing in a field or a dialog.
   useEffect(() => {
@@ -89,6 +94,8 @@ export function App() {
     if (taskForceId !== undefined || baseId !== undefined || contactId !== undefined) {
       setIntelligence(false)
       setWar(false)
+      // Something chosen gives the chart the list's room; choosing from the list itself keeps it open.
+      setForcesOpen(false)
     }
   }
 
@@ -145,6 +152,7 @@ export function App() {
   const selectedContact = view.contacts.find(contact => contact.id === selectedContactId)
   const baseSquadrons = selectedBase ? view.squadrons.filter(squadron => 'baseId' in squadron.home && squadron.home.baseId === selectedBase.id) : []
   const selectedShip = selected?.ships.find(ship => ship.id === selectedShipId)
+  const foldForces = !forcesPinned && !forcesOpen && (selected !== undefined || selectedBase !== undefined || selectedContact !== undefined)
   const refusal = sim.refusal && sim.refusal.count > dismissed ? sim.refusal : undefined
   // The next number not yet used by a "Task force N" of the side's.
   const numbers = view.taskForces.map(taskForce => /^Task force (\d+)$/.exec(taskForce.name)?.[1]).filter(number => number !== undefined).map(Number)
@@ -152,7 +160,7 @@ export function App() {
   const others = view.taskForces.map(taskForce => taskForce.id)
 
   return (
-    <div className="app">
+    <div className={foldForces ? 'app forces-folded' : 'app'}>
       <TopBar
         time={view.time}
         paused={paused}
@@ -180,14 +188,24 @@ export function App() {
           view={view}
           selectedId={selected?.id}
           selectedBaseId={selectedBase?.id}
+          folded={foldForces}
+          pinned={forcesPinned}
+          onFold={folded => setForcesOpen(!folded)}
+          onPin={pinned => {
+            setForcesPinned(pinned)
+            if (pinned) localStorage.setItem(FORCES_KEY, 'pinned')
+            else localStorage.removeItem(FORCES_KEY)
+          }}
           footer={<StaffSettings staff={view.staff} onStaff={(what, on) => sim.send({ type: 'SetStaff', what, on })} />}
           onTaskForce={id => {
             select(id, undefined)
+            setForcesOpen(true)
             const taskForce = view.taskForces.find(candidate => candidate.id === id)
             if (taskForce) goTo(taskForce.position)
           }}
           onBase={id => {
             select(undefined, id)
+            setForcesOpen(true)
             const base = view.bases.find(candidate => candidate.id === id)
             if (base) goTo(base.position)
           }}
@@ -346,6 +364,7 @@ export function App() {
           {war && !selected && !selectedBase && !selectedContact && <WarPanel war={view.war} startTime={view.startTime} time={view.time} over={view.ended !== undefined} onClose={() => setWar(false)} />}
           <Alerts
             alerts={sim.alerts}
+            side={view.side}
             onGoTo={goToMessage}
             onDismiss={sim.dismissAlerts}
             onResume={messageId => {
@@ -362,6 +381,7 @@ export function App() {
         </main>
         <MessageLog
           messages={view.messages}
+          side={view.side}
           onMessage={goToMessage}
         />
         </div>

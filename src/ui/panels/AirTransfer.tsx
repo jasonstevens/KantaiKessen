@@ -17,6 +17,11 @@ interface AirTransferProps {
 
 const keyOf = (home: Home): string => ('shipId' in home ? `ship:${home.shipId}` : `base:${home.baseId}`)
 
+/** Whether any of these squadrons has aircraft that can be sent to a new home. */
+export function canTransfer(squadrons: readonly SquadronView[]): boolean {
+  return squadrons.some(squadron => squadron.ready > 0 && !squadron.cannot && squadron.role !== 'floatplane')
+}
+
 /** Moves aircraft to a new home: one of the side's bases, or another ship of the task force. */
 export function AirTransfer({ squadrons, bases, side, at, onCommand }: AirTransferProps) {
   const [to, setTo] = useState('')
@@ -51,7 +56,6 @@ export function AirTransfer({ squadrons, bases, side, at, onCommand }: AirTransf
         order()
       }}
     >
-      <h4>Transfer</h4>
       <label className="field">
         <span>To</span>
         <select value={to} required onChange={event => setTo(event.target.value)}>
