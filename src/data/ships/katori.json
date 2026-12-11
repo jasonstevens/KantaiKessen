@@ -3,10 +3,11 @@
   "class": "katori",
   "navy": "japan",
   "commissioned": "1940-04-20",
-  "sensors": [
+  "refits": [
     {
-      "sensor": "ijn-type-22",
-      "from": "1943-10-01"
+      "class": "katori-1942",
+      "from": "1942-08-08",
+      "days": 10
     }
   ],
   "fate": {
@@ -18,5 +19,5 @@
     "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Katori: Tabular Record of Movement\" (katori_t.htm).",
     "Wikipedia, \"Japanese cruiser Katori\", and the works it cites."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Her refit at Yokosuka, 8 to 18 August 1942 (her record of movement: two twin 25 mm forward of the bridge), takes her to katori-1942. No source used gives her a radar: none is fitted (her record of movement records none; UNSURE)."
 }

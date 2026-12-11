@@ -1,0 +1,111 @@
+{
+  "name": "Kashima (1945)",
+  "navy": "japan",
+  "type": "lightCruiser",
+  "asOf": "1945-02-10",
+  "displacement": {
+    "standardTons": 5890,
+    "fullLoadTons": 6720
+  },
+  "dimensions": {
+    "lengthM": 133.5,
+    "beamM": 15.95,
+    "draughtM": 5.75
+  },
+  "machinery": {
+    "shaftHorsepower": 8000,
+    "shafts": 2,
+    "boilers": 3,
+    "maxSpeedKnots": 18
+  },
+  "fuel": {
+    "tons": 600,
+    "enduranceNmi": 7000,
+    "atKnots": 12
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 3,
+    "engineRooms": 4,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": true
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "ijn-14cm-50-3rd-year-type",
+      "barrels": 2,
+      "station": 0.17,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 35
+    },
+    {
+      "name": "2",
+      "gun": "ijn-14cm-50-3rd-year-type",
+      "barrels": 2,
+      "station": 0.8,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 35
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "ijn-12-7cm-40-type-89",
+      "mounts": 1,
+      "barrels": 2,
+      "placing": "centreline",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-12-7cm-40-type-89",
+      "mounts": 2,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 4,
+      "barrels": 3,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 4,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 18,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 1,
+    "catapults": 1,
+    "floatplane": "e7k2"
+  },
+  "crew": 315,
+  "sources": [
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Kashima: Tabular Record of Movement\" (kashima_t.htm): at Kure, 6 to 10 February 1945, eight single 25 mm added, 38 barrels in all, and a Type 13 radar.",
+    "Second Demobilization Bureau, \"Japanese Naval Vessels at the End of War\" (25 April 1947), page 13, Kashima (National Diet Library, CPD-1 reel R01, frame 45, public domain): 6,280 tons, 18 knots, two twin 14 cm, three twin 12.7 cm, four triple, four twin and eighteen single 25 mm, 100 depth charges, one plane and its catapult; the tubes replaced by 12.7 cm in early 1945.",
+    "Wikipedia (Japanese), \"香取型練習巡洋艦\", and the works it cites: two twin 25 mm on the shelter deck abreast the bridge as designed, and Kashii completed with two more in place of two of the four 5 cm saluting guns (東・石橋, 1980, p. 48); the escort conversion: the tubes off and a twin 12.7 cm a side in their place (three in all), four triple 25 mm on the upper deck abreast the catapult and on the superstructure abreast the mainmast, Type 22 radar, depth charge stowage aft; singles added after the A-Go operation.",
+    "Navypedia (navypedia.org), \"KATORI training cruisers (1940-1941)\" (read from the Internet Archive copy of 29 June 2025): Katori and Kashima with two twin 25 mm as built and Kashii with four; two twin 25 mm more for Katori and Kashima in August 1942; Kashii's conversion to an escort flagship in April 1944 and Kashima's in January 1945."
+  ],
+  "notes": "Kashima from February 1945, as the 1947 sheet gives her: three twin 12.7 cm, four triple, four twin and eighteen single 25 mm (38 barrels, as her record of movement), no torpedoes, her plane and catapult kept. The sheet's 6,280 tons (its kind not given) is not used; the class's displacement is kept. Machinery, hull and the rest as the katori class (its sources). Radar is each ship's own (`sensors`)."
+}

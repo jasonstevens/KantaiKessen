@@ -1,0 +1,99 @@
+{
+  "name": "Katori class (1942)",
+  "navy": "japan",
+  "type": "lightCruiser",
+  "asOf": "1942-08-26",
+  "displacement": {
+    "standardTons": 5890,
+    "fullLoadTons": 6720
+  },
+  "dimensions": {
+    "lengthM": 133.5,
+    "beamM": 15.95,
+    "draughtM": 5.75
+  },
+  "machinery": {
+    "shaftHorsepower": 8000,
+    "shafts": 2,
+    "boilers": 3,
+    "maxSpeedKnots": 18
+  },
+  "fuel": {
+    "tons": 600,
+    "enduranceNmi": 7000,
+    "atKnots": 12
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 3,
+    "engineRooms": 4,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": true
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "ijn-14cm-50-3rd-year-type",
+      "barrels": 2,
+      "station": 0.17,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 35
+    },
+    {
+      "name": "2",
+      "gun": "ijn-14cm-50-3rd-year-type",
+      "barrels": 2,
+      "station": 0.8,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 35
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "ijn-12-7cm-40-type-89",
+      "mounts": 1,
+      "barrels": 2,
+      "placing": "centreline",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 4,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "ijn-53cm-6th-year-type",
+      "mounts": 2,
+      "tubes": 2,
+      "placing": "sides",
+      "reloads": 0
+    }
+  ],
+  "aircraft": {
+    "carried": 1,
+    "catapults": 1,
+    "floatplane": "e7k2"
+  },
+  "crew": 315,
+  "sources": [
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Katori: Tabular Record of Movement\" (katori_t.htm): two twin 25 mm fitted forward of the bridge at Yokosuka, 8 to 18 August 1942.",
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Kashima: Tabular Record of Movement\" (kashima_t.htm): at Kure from 26 July 1942, docked 1 to 25 August, two twin 25 mm in place of her four 5 cm saluting guns.",
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Kashii: Tabular Record of Movement\" (kashii_t.htm): four twin 25 mm before her conversion of 1944 (its total of 4x3 and 4x2 after it).",
+    "Wikipedia (Japanese), \"香取型練習巡洋艦\", and the works it cites: two twin 25 mm on the shelter deck abreast the bridge as designed, and Kashii completed with two more in place of two of the four 5 cm saluting guns (東・石橋, 1980, p. 48); the escort conversion: the tubes off and a twin 12.7 cm a side in their place (three in all), four triple 25 mm on the upper deck abreast the catapult and on the superstructure abreast the mainmast, Type 22 radar, depth charge stowage aft; singles added after the A-Go operation.",
+    "Navypedia (navypedia.org), \"KATORI training cruisers (1940-1941)\" (read from the Internet Archive copy of 29 June 2025): Katori and Kashima with two twin 25 mm as built and Kashii with four; two twin 25 mm more for Katori and Kashima in August 1942; Kashii's conversion to an escort flagship in April 1944 and Kashima's in January 1945."
+  ],
+  "notes": "Kashii as completed, 15 July 1941, and Katori and Kashima from their refits of August 1942: four twin 25 mm. Machinery, hull and the rest as the katori class (its sources). Radar is each ship's own (`sensors`)."
+}

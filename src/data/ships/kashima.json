@@ -3,10 +3,27 @@
   "class": "katori",
   "navy": "japan",
   "commissioned": "1940-05-31",
+  "refits": [
+    {
+      "class": "katori-1942",
+      "from": "1942-07-26",
+      "days": 31
+    },
+    {
+      "class": "katori-escort-1944",
+      "from": "1944-12-20",
+      "days": 34
+    },
+    {
+      "class": "katori-escort-1945",
+      "from": "1945-02-06",
+      "days": 4
+    }
+  ],
   "sensors": [
     {
       "sensor": "ijn-type-22",
-      "from": "1943-10-01"
+      "from": "1945-01-23"
     }
   ],
   "fate": {
@@ -18,5 +35,5 @@
     "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Kashima: Tabular Record of Movement\" (kashima_t.htm).",
     "Wikipedia, \"Japanese cruiser Kashima\", and the works it cites."
   ],
-  "notes": "The fate date is her removal from the Navy List. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "The fate date is her removal from the Navy List. Her refits (her record of movement): at Kure from 26 July to 26 August 1942 (two twin 25 mm for her saluting guns); at Kure from 20 December 1944 to 23 January 1945, converted to an escort flagship; at Kure from 6 to 10 February 1945, eight singles more (the 1947 sheet's fit). A Type 22 radar from her conversion; the Type 13 of February 1945 is not in the data."
 }

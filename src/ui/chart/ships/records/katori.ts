@@ -1,4 +1,4 @@
-import type { Part, ShipRecord } from '../record.ts'
+import type { OffPlan, Part, ShipRecord } from '../record.ts'
 import { LINOLEUM } from './kuma.ts'
 
 /**
@@ -22,7 +22,11 @@ import { LINOLEUM } from './kuma.ts'
  *
  * The Second Demobilization Bureau's sheet of Kashima in 1945 ("Japanese Naval Vessels at the End of War", 1947,
  * page 13; National Diet Library, CPD-1 reel R01, frame 45) is a profile only, of her later fit as an escort
- * flagship (tubes off, three twin 12.7 cm), so it is not used here.
+ * flagship (tubes off, three twin 12.7 cm), so it is not traced; it is a source for the escort fit below.
+ *
+ * The sheet draws six twin 25 mm tubs, where the class had two as completed and four from 1942 (the class data says
+ * from what), so the record is each fit's (at the end of this file): the sheet with the tubs that fit had, the rest
+ * left out, and for the escort flagships the 12.7 cm and triple 25 mm their conversions added, marked.
  */
 
 /** A twin 25 mm mount in its tub, at x, y; on both sides. */
@@ -33,7 +37,8 @@ function tub(x: number, y: number, r: number, z0: number, z: number): Part[] {
   ]
 }
 
-export const katori: ShipRecord = {
+/** The sheet as traced: six twin 25 mm tubs, two a side at the after house, the searchlight platform and the bridge. */
+const sheet: ShipRecord = {
   name: 'Katori class',
   asOf: 'as completed, in the manual of April 1943',
   planLengthFt: 452,
@@ -84,5 +89,69 @@ export const katori: ShipRecord = {
     { kind: 'mast', x: 65.8, y: 0, legs: [[64.6, -1], [64.6, 1]], z: 105, platform: 0.5, platformZ: 69 },
     // The forward turret.
     { kind: 'turret', dir: 0, half: [[79.6, 0], [79.6, 1.2], [80, 1.5], [83, 1.5], [83.4, 1.1], [83.45, 0]], barbette: [81.3, 1.3], barrels: [-0.4, 0.4], muzzle: 86, z0: 23, barbetteZ: 24.5, z: 31.5, barrelZ: 28.5, barrelWidth: 0.2 },
+  ],
+}
+
+// Her fits. The class's 25 mm as completed were two twins on the shelter deck abreast the bridge (Wikipedia
+// (Japanese), "香取型練習巡洋艦", after 東・石橋 1980, p. 48): the sheet's bridge-wing pair. Two more twins came in
+// August 1942 forward of the bridge (Katori's record of movement), in the saluting guns' place (Kashima's): the
+// searchlight platform's pair, before the bridge. Kashii had these four from completion. The sheet's pair at the
+// after house's corners is not in any fit's written record before the escort conversions put triples there.
+
+const AFTER_PAIR = 'the class\'s written record: two twin 25 mm as completed, four from 1942, none at the after house before the escort conversions (Wikipedia (Japanese), "香取型練習巡洋艦", after 東・石橋 1980, p. 48; combinedfleet.com\'s tabular records of movement of Katori, Kashima and Kashii; Navypedia, "KATORI training cruisers")'
+const ESCORT = 'the escort flagships\' conversions (Kashii\'s of April 1944, Kashima\'s of January 1945): the tubes off and a twin 12.7 cm a side in their place, four triple 25 mm on the upper deck abreast the catapult and on the superstructure abreast the mainmast (Wikipedia (Japanese), "香取型練習巡洋艦"; combinedfleet.com\'s tabular records of movement of Kashii and Kashima; the Second Demobilization Bureau\'s sheet of Kashima, 1947, page 13, which draws the 12.7 cm abreast the funnel); stations estimated'
+
+/** A tub of the sheet's, by its station. */
+function isTubAt(x: number): (p: Part) => boolean {
+  return (p) => (p.kind === 'tub' && p.x === x) || (p.kind === 'mount' && p.rect[0] === x - 0.3)
+}
+const isAfterPair = isTubAt(29.2)
+const isLightsPair = isTubAt(62.2)
+const isTubes = (p: Part) => p.kind === 'mount' && p.rect[0] === 55.2
+
+const afterPairOff = { what: 'the twin 25 mm tubs at the after house\'s forward corners, a side', at: [27.8, 30.6, -5.9, 5.9] as [number, number, number, number] }
+
+/** Katori and Kashima as completed: the two twins on the bridge wings. */
+export const katori: ShipRecord = {
+  ...sheet,
+  asOf: 'Katori and Kashima as completed, 1940, to August 1942: the manual of April 1943 with two twin 25 mm',
+  parts: sheet.parts.filter((p) => !isAfterPair(p) && !isLightsPair(p)),
+  leftOut: [
+    { ...afterPairOff, source: AFTER_PAIR },
+    { what: 'the twin 25 mm tubs at the searchlight platform\'s ends, a side', at: [61, 63.4, -5.8, 5.8], source: `${AFTER_PAIR}: these two came in August 1942` },
+  ],
+}
+
+/** Kashii as completed, Katori and Kashima from August 1942: four twins, on the bridge wings and before the bridge. */
+export const katori1942: ShipRecord = {
+  ...sheet,
+  name: 'Katori class (1942)',
+  asOf: 'Kashii as completed, and Katori and Kashima from August 1942: the manual of April 1943 with four twin 25 mm',
+  parts: sheet.parts.filter((p) => !isAfterPair(p)),
+  leftOut: [{ ...afterPairOff, source: AFTER_PAIR }],
+}
+
+/** A triple 25 mm mount in its tub, trained outboard, both sides. */
+function triple(x: number, y: number, r: number, z0: number, z: number, offPlan: OffPlan): Part[] {
+  return [
+    { kind: 'tub', x, y, r, z0, z, mirror: true, offPlan },
+    { kind: 'mount', rect: [x - 0.4, x + 0.4, y - 0.35, y + 0.35], dir: 90, barrels: [[x - 0.25, y + 0.35], [x, y + 0.35], [x + 0.25, y + 0.35]], length: 1.1, z: z + 3, mirror: true, offPlan },
+  ]
+}
+
+/**
+ * The escort flagships, Kashii from April 1944 and Kashima from January 1945: three twin 12.7 cm, four triple and
+ * four twin 25 mm. Their single 25 mm (ten, then eighteen in Kashima) are not placed: no source found gives their
+ * stations.
+ */
+export const katoriEscort: ShipRecord = {
+  ...sheet,
+  name: 'Katori class (escort flagship)',
+  asOf: 'Kashii from April 1944 and Kashima from January 1945, as escort flagships: the manual of April 1943 with the conversions\' guns (the single 25 mm are not placed: no source found gives their stations)',
+  parts: [
+    ...sheet.parts.filter((p) => !isAfterPair(p) && !isTubes(p)),
+    { kind: 'mount', rect: [55.2, 56.6, 3.6, 4.8], dir: 0, barrels: [[56.6, 3.95], [56.6, 4.45]], length: 2.4, z: 20, mirror: true, offPlan: { plan: 'differs', drawn: 'a twin torpedo mount', source: ESCORT, what: 'twin 12.7 cm mount' } },
+    ...triple(29.2, 4.6, 1.3, 24, 27, { plan: 'differs', drawn: 'a twin 25 mm tub', source: ESCORT, what: 'triple 25 mm mount' }),
+    ...triple(44.5, 3.6, 1.1, 15.5, 17.5, { plan: 'added', source: ESCORT, what: 'triple 25 mm mount' }),
   ],
 }

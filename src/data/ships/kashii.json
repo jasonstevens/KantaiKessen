@@ -1,12 +1,28 @@
 {
   "name": "Kashii",
-  "class": "katori",
+  "class": "katori-1942",
   "navy": "japan",
   "commissioned": "1941-07-15",
+  "refits": [
+    {
+      "class": "katori-escort",
+      "from": "1944-03-30",
+      "days": 30
+    },
+    {
+      "class": "katori-escort-1944",
+      "from": "1944-06-28",
+      "days": 12
+    }
+  ],
   "sensors": [
     {
+      "sensor": "ijn-type-21",
+      "from": "1944-04-29"
+    },
+    {
       "sensor": "ijn-type-22",
-      "from": "1943-10-01"
+      "from": "1944-07-10"
     }
   ],
   "fate": {
@@ -18,5 +34,5 @@
     "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Kashii: Tabular Record of Movement\" (kashii_t.htm).",
     "Wikipedia, \"Japanese cruiser Kashii\", and the works it cites."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Completed with four twin 25 mm (katori-1942; Navypedia; Wikipedia (Japanese), \"香取型練習巡洋艦\"). Her refits (her record of movement): converted to an escort flagship from 30 March to 29 April 1944; ten single 25 mm added at Kure from 28 June to 10 July 1944. A Type 21 radar from her conversion and a Type 22 from her refit of July 1944 (her record of movement)."
 }
