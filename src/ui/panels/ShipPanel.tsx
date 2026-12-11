@@ -1,10 +1,12 @@
-import { Fragment, useState } from 'react'
-import { type EnemyMark, NO_OUTLINE, type ShipDetail, type ShipView, type TaskForceView } from '../../sim/view.ts'
+import { useState } from 'react'
+import { type EnemyMark, type ShipDetail, type ShipView, type TaskForceView } from '../../sim/view.ts'
 import { formatBearing } from '../format.ts'
 import { SHIP_TYPE_LABELS } from '../labels.ts'
+import { ShipPicture } from '../symbols/ShipPicture.tsx'
 import { ShipTypeSymbol } from '../symbols/ShipTypeSymbol.tsx'
 import { DamageControl } from './DamageControl.tsx'
 import { FlightDeck } from './FlightDeck.tsx'
+import { PanelFrame, type PanelTab } from './PanelFrame.tsx'
 import { rebuildNote } from './ShipList.tsx'
 import { fuelPercent, shipTitle } from './ShipList.tsx'
 
@@ -17,6 +19,7 @@ interface ShipPanelProps {
   marks: readonly EnemyMark[]
   time: number
   onBack: () => void
+  onClose: () => void
   onTakeConn: () => void
   onReleaseConn: () => void
   onHelm: (heading: number, speedKnots: number) => void
@@ -24,6 +27,13 @@ interface ShipPanelProps {
   onFireTorpedoes: () => void
   onDecide: (decisionId: number, accept: boolean) => void
 }
+
+/** The ship panel's tabs. One per line, in the order they are shown. */
+type ShipTab =
+  | 'conn'
+  | 'armament'
+  | 'damage'
+  | 'flightDeck'
 
 function markLabel(mark: EnemyMark): string {
   return `${mark.name ?? SHIP_TYPE_LABELS[mark.type].one}${mark.contactId === undefined ? '' : `, contact ${mark.contactId}`}${mark.burning ? ', on fire' : ''}`
@@ -35,6 +45,15 @@ export function ShipPanel(props: ShipPanelProps) {
   const battle = ship.battle
   const [course, setCourse] = useState<string>()
   const [speed, setSpeed] = useState<string>()
+  // She opens on what there is to do: her conn in action, a carrier's deck out of it, her damage otherwise.
+  const [tab, setTab] = useState<ShipTab>(battle ? 'conn' : ship.deck ? 'flightDeck' : 'damage')
+  const tabs: PanelTab<ShipTab>[] = [
+    { id: 'conn', label: 'Conn' },
+    { id: 'armament', label: 'Armament' },
+    { id: 'damage', label: 'Damage control' },
+    ...(ship.deck ? [{ id: 'flightDeck' as const, label: 'Flight deck' }] : []),
+  ]
+  const target = battle?.targetMark === undefined ? undefined : marks.find(mark => mark.mark === battle.targetMark)
 
   function enterHelm(): void {
     // Leaving a field untouched orders nothing.
@@ -47,72 +66,72 @@ export function ShipPanel(props: ShipPanelProps) {
   }
 
   return (
-    <aside className="panel" aria-label="Ship">
-      <button type="button" className="link" onClick={props.onBack}>← {taskForce.name}</button>
-      <h2><ShipTypeSymbol type={ship.type} /> {shipTitle(ship)}</h2>
-      <dl>
-        <dt>Class</dt>
-        <dd>{ship.className} class</dd>
-        {ship.rebuilds?.map(rebuild => (
-          <Fragment key={rebuild.class}>
-            <dt>Rebuild</dt>
-            <dd>{rebuildNote(rebuild)}</dd>
-          </Fragment>
-        ))}
-        <dt>Type</dt>
-        <dd>{SHIP_TYPE_LABELS[ship.type].one}</dd>
-        <dt>Course</dt>
-        <dd>{battle ? formatBearing(battle.heading) : formatBearing(taskForce.heading)}</dd>
-        <dt>Speed</dt>
-        <dd>{battle ? `${Math.round(battle.speedKnots)} knots` : `${taskForce.speedKnots} knots, with her task force`}</dd>
-        <dt>Fuel</dt>
-        <dd>{fuelPercent(ship)}%</dd>
-        {battle && (
-          <>
-            <dt>Target</dt>
-            <dd>{battle.targetMark === undefined ? 'None' : markLabel(marks.find(mark => mark.mark === battle.targetMark) ?? { mark: -1, position: battle.position, heading: 0, speedKnots: 0, type: 'destroyer', navy: 'japan', lengthM: 0, beamM: 0, outline: NO_OUTLINE, burning: false, name: 'A ship out of sight' })}</dd>
-            <dt>Fire control solution</dt>
-            <dd>{battle.targetMark === undefined ? 'No target' : `${Math.round(battle.solution * 100)}%`}</dd>
-          </>
-        )}
-      </dl>
-      {ship.deck && <FlightDeck deck={ship.deck} />}
-      {!battle && <p className="hint">Her captain's orders can be given once her task force is in action: within 50 nautical miles of an enemy it knows of.</p>}
-      {battle && !ship.conned && (
-        <div className="panel-buttons">
-          <button type="button" className="primary" onClick={props.onTakeConn}>Take the conn</button>
-          <span className="hint">She keeps station and picks her own targets until you do.</span>
-        </div>
-      )}
-      {battle && ship.conned && (
-        <section className="conn" aria-label="Conn">
-          <h3>You have the conn</h3>
-          <div className="conn-fields">
-            <label className="field">
-              <span>Course (degrees)</span>
-              <input type="number" min={0} max={359} step={1} value={course ?? Math.round(battle.orderedHeading)} onChange={event => setCourse(event.target.value)} onBlur={enterHelm} onKeyDown={event => { if (event.key === 'Enter') enterHelm() }} />
-            </label>
-            <label className="field">
-              <span>Speed (knots)</span>
-              <input type="number" min={0} max={ship.maxSpeedKnots} step={1} value={speed ?? Math.round(battle.orderedSpeed)} onChange={event => setSpeed(event.target.value)} onBlur={enterHelm} onKeyDown={event => { if (event.key === 'Enter') enterHelm() }} />
-            </label>
-          </div>
-          <label className="field">
-            <span>Target</span>
-            <select value={battle.targetMark ?? ''} onChange={event => props.onTarget(event.target.value === '' ? null : Number(event.target.value))}>
-              <option value="">Her own choice</option>
-              {marks.map(mark => <option key={mark.mark} value={mark.mark}>{markLabel(mark)}</option>)}
-            </select>
-          </label>
-          <p className="hint">Or click an enemy ship on the chart. Her guns fire on the target themselves.</p>
-          <div className="panel-buttons">
-            <button type="button" disabled={battle.targetMark === undefined || !detail?.torpedoes.some(group => group.loaded > 0)} onClick={props.onFireTorpedoes}>Fire torpedoes</button>
-            <button type="button" onClick={props.onReleaseConn}>Release the conn</button>
-          </div>
-        </section>
-      )}
-      {detail && (
+    <PanelFrame
+      label="Ship"
+      back={{ label: taskForce.name, onBack: props.onBack }}
+      title={<><ShipTypeSymbol type={ship.type} /> {shipTitle(ship)}</>}
+      sub={`${ship.className} class ${SHIP_TYPE_LABELS[ship.type].one.toLowerCase()}`}
+      picture={<div className="panel-picture"><ShipPicture ship={ship} time={time} width={356} /></div>}
+      tiles={[
+        { label: 'Course', value: formatBearing(battle ? battle.heading : taskForce.heading) },
+        { label: 'Speed', value: `${battle ? Math.round(battle.speedKnots) : taskForce.speedKnots} knots`, ...(!battle && { note: 'with her force' }) },
+        { label: 'Fuel', value: `${fuelPercent(ship)}%` },
+      ]}
+      pinned={ship.rebuilds && ship.rebuilds.length > 0 && <div className="panel-pinned">{ship.rebuilds.map(rebuild => <p key={rebuild.class} className="hint">{rebuildNote(rebuild)}</p>)}</div>}
+      tabs={tabs}
+      tab={tab}
+      onTab={setTab}
+      onClose={props.onClose}
+    >
+      {tab === 'conn' && (
         <>
+          {!battle && <p className="hint">Her captain's orders can be given once her task force is in action: within 50 nautical miles of an enemy it knows of.</p>}
+          {battle && (
+            <dl>
+              <dt>Target</dt>
+              <dd>{battle.targetMark === undefined ? 'None' : target ? markLabel(target) : 'Out of sight'}</dd>
+              <dt>Fire control solution</dt>
+              <dd>{battle.targetMark === undefined ? 'No target' : `${Math.round(battle.solution * 100)}%`}</dd>
+            </dl>
+          )}
+          {battle && !ship.conned && (
+            <div className="panel-buttons">
+              <button type="button" className="primary" onClick={props.onTakeConn}>Take the conn</button>
+              <span className="hint">She keeps station and picks her own targets until you do.</span>
+            </div>
+          )}
+          {battle && ship.conned && (
+            <section className="conn" aria-label="Conn">
+              <h3>You have the conn</h3>
+              <div className="conn-fields">
+                <label className="field">
+                  <span>Course (degrees)</span>
+                  <input type="number" min={0} max={359} step={1} value={course ?? Math.round(battle.orderedHeading)} onChange={event => setCourse(event.target.value)} onBlur={enterHelm} onKeyDown={event => { if (event.key === 'Enter') enterHelm() }} />
+                </label>
+                <label className="field">
+                  <span>Speed (knots)</span>
+                  <input type="number" min={0} max={ship.maxSpeedKnots} step={1} value={speed ?? Math.round(battle.orderedSpeed)} onChange={event => setSpeed(event.target.value)} onBlur={enterHelm} onKeyDown={event => { if (event.key === 'Enter') enterHelm() }} />
+                </label>
+              </div>
+              <label className="field">
+                <span>Target</span>
+                <select value={battle.targetMark ?? ''} onChange={event => props.onTarget(event.target.value === '' ? null : Number(event.target.value))}>
+                  <option value="">Her own choice</option>
+                  {marks.map(mark => <option key={mark.mark} value={mark.mark}>{markLabel(mark)}</option>)}
+                </select>
+              </label>
+              <p className="hint">Or click an enemy ship on the chart. Her guns fire on the target themselves.</p>
+              <div className="panel-buttons">
+                <button type="button" disabled={battle.targetMark === undefined || !detail?.torpedoes.some(group => group.loaded > 0)} onClick={props.onFireTorpedoes}>Fire torpedoes</button>
+                <button type="button" onClick={props.onReleaseConn}>Release the conn</button>
+              </div>
+            </section>
+          )}
+        </>
+      )}
+      {tab === 'armament' && detail && (
+        <>
+          {detail.turrets.length === 0 && detail.torpedoes.length === 0 && <p className="hint">She carries no main battery and no torpedoes.</p>}
           {detail.turrets.length > 0 && (
             <>
               <h3>Main battery</h3>
@@ -139,9 +158,11 @@ export function ShipPanel(props: ShipPanelProps) {
               </ul>
             </>
           )}
-          <DamageControl detail={detail} time={time} conned={ship.conned ?? false} onDecide={props.onDecide} />
         </>
       )}
-    </aside>
+      {tab === 'damage' && detail && <DamageControl detail={detail} time={time} conned={ship.conned ?? false} onDecide={props.onDecide} />}
+      {(tab === 'armament' || tab === 'damage') && !detail && <p className="hint">Her report is on its way.</p>}
+      {tab === 'flightDeck' && ship.deck && <FlightDeck deck={ship.deck} />}
+    </PanelFrame>
   )
 }

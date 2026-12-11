@@ -6,6 +6,7 @@ import { formatPosition } from '../format.ts'
 import { SIDE_LABELS } from '../labels.ts'
 import { BaseLoading } from './BaseLoading.tsx'
 import { BaseStocks } from './BaseStocks.tsx'
+import { PanelFrame, type PanelTab, type PanelTile } from './PanelFrame.tsx'
 import { ShipList } from './ShipList.tsx'
 
 interface BasePanelProps {
@@ -20,9 +21,18 @@ interface BasePanelProps {
   onForm: (shipIds: string[], name: string, loading: Loading) => void
   onMoveFlotilla: (flotillaId: number, baseId: string, suppliesTons: number) => void
   onRebuild: (shipId: string, classId: string) => void
-  /** Its air operations, where the side has aircraft there. */
+  /** Its air operations, where the side has aircraft there, and how many of them are free to fly. */
   air?: ReactNode
+  aircraftReady?: number | undefined
+  onClose: () => void
 }
+
+/** The base panel's tabs. One per line, in the order they are shown. */
+type BaseTab =
+  | 'ships'
+  | 'air'
+  | 'stocks'
+  | 'garrison'
 
 export function BasePanel(props: BasePanelProps) {
   const { base, side, suggestedName, onForm, air, flotillas } = props
@@ -37,41 +47,42 @@ export function BasePanel(props: BasePanelProps) {
   const merchants = Object.values(loading.merchants ?? {}).reduce((sum, count) => sum + count, 0)
   const sailing = picked.length + merchants
   const hasCargo = base.shipping.length > 0 || base.garrison.length > 0 || flotillas.length > 0
+  const own = base.side === side
+  const [tab, setTab] = useState<BaseTab>('ships')
+  const tabs: PanelTab<BaseTab>[] = own
+    ? [
+        { id: 'ships', label: 'Ships' },
+        ...(props.aircraftReady !== undefined ? [{ id: 'air' as const, label: 'Air operations' }] : []),
+        { id: 'stocks', label: 'Stocks' },
+        { id: 'garrison', label: 'Garrison' },
+      ]
+    : []
+  const damage = base.airfield?.damage ?? 0
+  const laidUp = base.ships.length - able.length
+  const tiles: PanelTile[] = [
+    ...(own ? [{ label: 'Ships', value: base.ships.length, ...(laidUp > 0 && { note: `${laidUp} laid up` }) }] : [{ label: 'Held by', value: SIDE_LABELS[base.side] }]),
+    ...(props.aircraftReady !== undefined ? [{ label: 'Aircraft', value: props.aircraftReady, note: 'ready' }] : []),
+    {
+      label: 'Airfield',
+      value: !base.airfield ? 'None' : damage >= 0.5 ? 'Out of action' : damage > 0.05 ? 'Cratered' : 'Open',
+      ...(base.airfield && { note: base.airfield.land ? (base.airfield.seaplanes ? 'land and sea' : 'land aircraft') : 'seaplanes only' }),
+    },
+  ]
+  const canForm = own && (able.length > 0 || base.shipping.length > 0)
 
   return (
-    <aside className="panel" aria-label="Base">
-      <h2>{base.name}</h2>
-      <dl>
-        <dt>Held by</dt>
-        <dd>{SIDE_LABELS[base.side]}</dd>
-        <dt>Position</dt>
-        <dd>{formatPosition(base.position)}</dd>
-        {base.airfield && (
-          <>
-            <dt>Airfield</dt>
-            <dd>{base.airfield.land ? (base.airfield.seaplanes ? 'Land aircraft and seaplanes' : 'Land aircraft') : 'Seaplanes only'}{(base.airfield.damage ?? 0) >= 0.5 ? '; out of action' : (base.airfield.damage ?? 0) > 0.05 ? '; cratered' : ''}</dd>
-          </>
-        )}
-      </dl>
-      {air}
-      <BaseStocks base={base} side={side} flotillas={flotillas} bases={props.bases} onMoveFlotilla={props.onMoveFlotilla} />
-      {base.side === side && base.ships.length === 0 && <p className="hint">No ships in port.</p>}
-      {base.side === side && base.ships.length > 0 && (
-        <ShipList
-          ships={base.ships}
-          chosen={chosen}
-          onChoose={(shipId, on) => {
-            const next = new Set(chosen)
-            if (on) next.add(shipId)
-            else next.delete(shipId)
-            setChosen(next)
-          }}
-          onRebuild={props.onRebuild}
-        />
-      )}
-      {base.side === side && (able.length > 0 || base.shipping.length > 0) && (
+    <PanelFrame
+      label="Base"
+      title={base.name}
+      sub={`${SIDE_LABELS[base.side]} · ${formatPosition(base.position)}`}
+      tiles={tiles}
+      tabs={tabs}
+      tab={tab}
+      onTab={setTab}
+      onClose={props.onClose}
+      footer={canForm && tab === 'ships' && (
         <form
-          className="panel-form"
+          className="panel-foot-form"
           onSubmit={event => {
             event.preventDefault()
             onForm(picked, name.trim(), loading)
@@ -80,13 +91,6 @@ export function BasePanel(props: BasePanelProps) {
             setLoading({})
           }}
         >
-          {able.length > 0 && (
-            <div className="panel-buttons">
-              <button type="button" onClick={() => setChosen(new Set(able.map(ship => ship.id)))}>Select all</button>
-              <button type="button" disabled={picked.length === 0} onClick={() => setChosen(new Set())}>Select none</button>
-            </div>
-          )}
-          {hasCargo && <BaseLoading base={base} flotillas={flotillas} loading={loading} onChange={setLoading} />}
           <label className="field">
             <span>Name</span>
             <input type="text" required value={name} onChange={event => setTyped(event.target.value)} />
@@ -94,9 +98,40 @@ export function BasePanel(props: BasePanelProps) {
           <button type="submit" className="primary" disabled={sailing === 0 || name.trim() === ''}>
             Form task force{sailing > 0 ? ` (${sailing})` : ''}
           </button>
-          <p className="hint">Tick the ships to sail. Ships in port take on fuel.</p>
         </form>
       )}
-    </aside>
+    >
+      {!own && <BaseStocks part="garrison" base={base} side={side} flotillas={flotillas} bases={props.bases} onMoveFlotilla={props.onMoveFlotilla} />}
+      {own && tab === 'ships' && (
+        <>
+          {base.ships.length === 0 && <p className="hint">No ships in port.</p>}
+          {able.length > 0 && (
+            <div className="panel-buttons">
+              <span className="hint">{picked.length === 0 ? 'Tick the ships to sail.' : `${picked.length} ${picked.length === 1 ? 'ship' : 'ships'} ticked to sail.`}</span>
+              <button type="button" onClick={() => setChosen(new Set(able.map(ship => ship.id)))}>Select all</button>
+              <button type="button" disabled={picked.length === 0} onClick={() => setChosen(new Set())}>Select none</button>
+            </div>
+          )}
+          {base.ships.length > 0 && (
+            <ShipList
+              ships={base.ships}
+              chosen={chosen}
+              onChoose={(shipId, on) => {
+                const next = new Set(chosen)
+                if (on) next.add(shipId)
+                else next.delete(shipId)
+                setChosen(next)
+              }}
+              onRebuild={props.onRebuild}
+            />
+          )}
+          {base.ships.length > 0 && <p className="hint">Ships in port take on fuel.</p>}
+          {canForm && hasCargo && <BaseLoading base={base} flotillas={flotillas} loading={loading} onChange={setLoading} />}
+        </>
+      )}
+      {own && tab === 'air' && air}
+      {own && tab === 'stocks' && <BaseStocks part="stocks" base={base} side={side} flotillas={flotillas} bases={props.bases} onMoveFlotilla={props.onMoveFlotilla} />}
+      {own && tab === 'garrison' && <BaseStocks part="garrison" base={base} side={side} flotillas={flotillas} bases={props.bases} onMoveFlotilla={props.onMoveFlotilla} />}
+    </PanelFrame>
   )
 }

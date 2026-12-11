@@ -6,6 +6,8 @@ import { formatNmi } from '../format.ts'
 import { CRAFT_KIND_LABELS, SHIP_TYPE_LABELS } from '../labels.ts'
 
 interface BaseStocksProps {
+  /** Which half to show: its oil, supplies, merchant ships and small craft, or its troops and any fight ashore. */
+  part: 'stocks' | 'garrison'
   base: BaseView
   /** The side looking at it. */
   side: Side
@@ -64,16 +66,27 @@ function FlotillaRow({ flotilla, base, bases, onMove }: { flotilla: FlotillaView
 }
 
 /** What a base holds: oil and supplies, its garrison, the merchant ships and small craft lying there, and any fight ashore. */
-export function BaseStocks({ base, side, flotillas, bases, onMoveFlotilla }: BaseStocksProps) {
+export function BaseStocks({ part, base, side, flotillas, bases, onMoveFlotilla }: BaseStocksProps) {
   const own = base.side === side
   const ashore = base.ashore
   return (
-    <section aria-label="Stocks and garrison">
-      {ashore && ashore.side !== side && <p className="warning">The enemy is ashore here, and the garrison is fighting.</p>}
-      {ashore?.side === side && <p className="hint">Our troops are ashore here: {men(ashore.men ?? 0)}.</p>}
+    part === 'garrison' ? (
+      <section aria-label="Garrison">
+        {ashore && ashore.side !== side && <p className="warning">The enemy is ashore here, and the garrison is fighting.</p>}
+        {ashore?.side === side && <p className="hint">Our troops are ashore here: {men(ashore.men ?? 0)}.</p>}
+        {!own && !ashore && <p className="hint">Held by the enemy: what it holds is not known.</p>}
+        {own && base.garrison.length === 0 && <p className="hint">No troops here.</p>}
+        {own && (
+          <ul className="plain-list">
+            {base.garrison.map(troops => <li key={troops.unitId}>{troops.name}: {men(troops.men)}</li>)}
+          </ul>
+        )}
+      </section>
+    ) : (
+    <section aria-label="Stocks">
+      {own && !base.stocks && <p className="hint">No stocks are kept here.</p>}
       {own && base.stocks && (
         <>
-          <h3>Stocks</h3>
           <dl>
             <dt>Oil</dt>
             <dd>{tons(base.stocks.oilTons)} of {tons(base.stocks.roomOilTons)}</dd>
@@ -86,11 +99,6 @@ export function BaseStocks({ base, side, flotillas, bases, onMoveFlotilla }: Bas
               </>
             )}
           </dl>
-          <h3>Garrison</h3>
-          {base.garrison.length === 0 && <p className="hint">No troops here.</p>}
-          <ul className="plain-list">
-            {base.garrison.map(troops => <li key={troops.unitId}>{troops.name}: {men(troops.men)}</li>)}
-          </ul>
           {base.shipping.length > 0 && (
             <>
               <h3>Merchant ships</h3>
@@ -109,11 +117,12 @@ export function BaseStocks({ base, side, flotillas, bases, onMoveFlotilla }: Bas
               <ul className="plain-list">
                 {flotillas.map(flotilla => <FlotillaRow key={flotilla.id} flotilla={flotilla} base={base} bases={bases} onMove={(baseId, suppliesTons) => onMoveFlotilla(flotilla.id, baseId, suppliesTons)} />)}
               </ul>
-              <p className="hint">{[...new Set(flotillas.map(flotilla => CRAFT_KIND_LABELS[flotilla.kind].many))].join(', ')}. Tick a flotilla below to send it with a task force.</p>
+              <p className="hint">{[...new Set(flotillas.map(flotilla => CRAFT_KIND_LABELS[flotilla.kind].many))].join(', ')}. Tick a flotilla under "Ships" to send it with a task force.</p>
             </>
           )}
         </>
       )}
     </section>
+    )
   )
 }

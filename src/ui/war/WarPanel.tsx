@@ -2,6 +2,7 @@ import { SECONDS_PER_DAY, formatTime } from '../../sim/core/clock.ts'
 import { SHIP_TYPES, type ShipType } from '../../sim/data/schema.ts'
 import type { Losses, Result, Standing } from '../../sim/war/score.ts'
 import { SHIP_TYPE_LABELS } from '../labels.ts'
+import { PanelFrame } from '../panels/PanelFrame.tsx'
 
 /** One per line, in name order. */
 export const RESULT_LABELS: Record<Result, string> = {
@@ -49,9 +50,20 @@ function LossRows({ now, then }: { now: Losses; then: Losses }) {
 export function WarPanel({ war, startTime, time, over, onClose }: WarPanelProps) {
   const day = Math.floor((time - startTime) / SECONDS_PER_DAY) + 1
   return (
-    <aside className="panel" aria-label="War">
-      <h2>War</h2>
-      <p className="hint">{formatTime(time).split(',')[0]}, day {day.toLocaleString('en-GB')} of the war. Each figure is beside what it was on this date in history.</p>
+    <PanelFrame
+      label="War"
+      title="War"
+      sub={`${formatTime(time).split(',')[0]}, day ${day.toLocaleString('en-GB')} of the war`}
+      onClose={onClose}
+    >
+      <h3>Against history</h3>
+      <dl className="war-score">
+        <dt>Bases</dt><dd>{signed(war.basesScore)}</dd>
+        <dt>Ships</dt><dd>{signed(war.shipsScore)}</dd>
+        <dt>Score</dt><dd>{signed(war.score)}</dd>
+        <dt>{over ? 'Result' : 'As it stands'}</dt><dd>{RESULT_LABELS[war.result]}</dd>
+      </dl>
+      <p className="hint">Each figure below is beside what it was on this date in history.</p>
       <table className="war-table">
         <tbody>
           <tr><th scope="col">Bases</th><th scope="col">This war</th><th scope="col">In history</th></tr>
@@ -76,16 +88,6 @@ export function WarPanel({ war, startTime, time, over, onClose }: WarPanelProps)
         </tbody>
       </table>
       {!over && <p className="hint">Enemy ships count only where your forces saw them go down, until the war is over.</p>}
-      <h3>Against history</h3>
-      <dl className="war-score">
-        <dt>Bases</dt><dd>{signed(war.basesScore)}</dd>
-        <dt>Ships</dt><dd>{signed(war.shipsScore)}</dd>
-        <dt>Score</dt><dd>{signed(war.score)}</dd>
-        <dt>{over ? 'Result' : 'As it stands'}</dt><dd>{RESULT_LABELS[war.result]}</dd>
-      </dl>
-      <div className="dialog-buttons">
-        <button type="button" onClick={onClose}>Close</button>
-      </div>
-    </aside>
+    </PanelFrame>
   )
 }

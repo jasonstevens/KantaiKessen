@@ -18,13 +18,15 @@ test('a base shows what it holds, a convoy is formed with cargo, and a submarine
 
   // Pearl Harbor: its stocks, garrison, merchant ships and small craft.
   await forces.getByRole('button', { name: /^Pearl Harbor/ }).click()
-  const stocks = basePanel.getByRole('region', { name: 'Stocks and garrison' })
-  await expect(stocks.getByRole('heading', { name: 'Stocks' })).toBeVisible()
+  await basePanel.getByRole('tab', { name: 'Garrison' }).click()
+  await expect(basePanel.getByRole('region', { name: 'Garrison' }).getByRole('listitem').first()).toContainText('men')
+  await basePanel.getByRole('tab', { name: 'Stocks' }).click()
+  const stocks = basePanel.getByRole('region', { name: 'Stocks' })
   await expect(stocks).toContainText(/Oil[\d,]+ tons of [\d,]+ tons/)
-  await expect(stocks.getByRole('heading', { name: 'Garrison' })).toBeVisible()
   await expect(stocks.getByRole('heading', { name: 'Merchant ships' })).toBeVisible()
   await expect(stocks.getByRole('heading', { name: 'Small craft' })).toBeVisible()
   await expect(stocks).toContainText('Elco')
+  await basePanel.getByRole('tab', { name: 'Ships' }).click()
 
   // Two merchant ships sail with what they can carry.
   const loading = basePanel.getByRole('group', { name: 'Merchant ships and cargo' })

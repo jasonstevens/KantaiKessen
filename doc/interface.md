@@ -116,8 +116,8 @@
     of arc and metres.
 - **A task force's card and sheets** (the user's call, 5 December 2026, in place of one long scrolling panel).
   Selecting a task force shows a card at the chart's top right (`src/ui/panels/TaskForcePanel.tsx`):
-  - Its name; a line of facts (speed and course, the lowest ship's fuel, aircraft ready, where it is bound and
-    when it arrives); "Enter port at" and "Join" where they apply; its battle orders while it is in action.
+  - Its name, with where it is bound and when it arrives under it; "Speed", "Fuel" (the lowest ship's) and
+    "Aircraft" (those ready) as tiles; "Enter port at" and "Join" where they apply; its battle orders while it is in action.
   - A button for each function, always the same six in the same places, one the force hasn't being greyed
     out; an icon on each with its name on hover: "Orders", "Air operations",
     "Flight deck", "Ships", "Supply" and "Conditions". A function opens as a sheet across the foot of the chart,
@@ -132,7 +132,7 @@
   - The icons are solid silhouettes (`src/ui/symbols/FunctionIcon.tsx`), of the period (the user's call):
     dividers, a Dauntless from above, Enterprise with aircraft on deck, Nagato, two shells and a drum, sun and
     cloud over waves. Their sources are in `art/silhouettes/README.md`.
-  - The ship, base and contact panels are still single panels.
+  - The card and the ship, base and contact panels share one frame: "The panel frame" below.
 - **The staff mark** (the user's call, 11 December 2026: "a consistent icon used to represent that the staff are
   running things", "in the corner of any panel where the staff are"; "If we're in control of the Japanese, we have
   the Japanese one"): an officer's rank as the player's own navy wore it, a commander's in both, on a square of
@@ -436,3 +436,29 @@ user approved ("Build it") in `src/ui/gallery/`.
 - **Plans** are found from `art/plans/README.md`'s table: a class's plan is the row whose "(plan)" file begins with
   the name of her record, or of a class sharing it, or whose row names her class. A new plan shows once its row is
   there. Plans are fetched one by one as they are shown (37 MB between them in the build).
+
+## The panel frame (11 December 2026)
+
+The user's call, 11 December 2026: "I want all of those panels to look good, work tidily, and just be fairly clean";
+then, of the mockups, "some of them are a little tight" and the dividers between sections "aren't clear enough".
+
+- **One frame** (`src/ui/panels/PanelFrame.tsx`) for every panel at the chart's top right: a task force's card and
+  the ship, base, contact, "Intelligence" and "War" panels. It is 380 pixels wide (300 before) and never taller than
+  the chart: its body scrolls, its header and foot stay put.
+  - **Header:** the title, a line under it saying what it is, the way back above it where there is one (a ship's
+    task force), the staff mark, and "Close" (a cross, named on hover), which clears the selection.
+  - **Tiles:** the two to four figures looked at most, each under its name with a few words below where they help.
+  - **Tabs:** a panel with more than one section shows one at a time. They are words, not icons (my call).
+  - **Body:** a heading is a band from edge to edge, so the end of one section and the start of the next are plain.
+  - **Foot:** the panel's own action, always in reach.
+- **Ship:** her type and class under her name; her picture from above as the chart draws her
+  (`src/ui/symbols/ShipPicture.tsx`); "Course", "Speed" and "Fuel"; tabs "Conn", "Armament", "Damage control" and, on
+  a carrier, "Flight deck". She opens on "Conn" in action, on a carrier's "Flight deck" out of it, and on "Damage
+  control" otherwise (my call).
+- **Base:** its holder and position under its name; "Ships" (with how many are laid up), "Aircraft" (those ready)
+  and "Airfield"; tabs "Ships", "Air operations" (where the side has aircraft there), "Stocks" (oil, supplies,
+  merchant ships and small craft) and "Garrison". "Name" and "Form task force" are the foot of "Ships". A ship laid
+  up for a reason longer than a line shows "Laid up; fit for sea" and the day, the reason opening under it. An
+  enemy's base has no tabs.
+- **Contact:** how well it is known and when it was last seen under its name; "Strength", "Course" and "Speed".
+- **"War"** has "Against history" first; **"Intelligence"** has "Contacts", "In contact" and "Ships lost" as tiles.

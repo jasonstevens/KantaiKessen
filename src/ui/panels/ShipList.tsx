@@ -15,6 +15,9 @@ interface ShipListProps {
   onRebuild?: (shipId: string, classId: string) => void
 }
 
+/** A reason for being laid up longer than this folds away under the day she is fit for sea. */
+const LONG_REASON = 60
+
 /** A rebuild open to a ship, in words: what she would become, where and how long. */
 export function rebuildNote(rebuild: NonNullable<ShipView['rebuilds']>[number]): string {
   return `Can be rebuilt as ${rebuild.as} at ${rebuild.yards.join(' or ')}: ${rebuild.days} days in the yard.`
@@ -80,7 +83,13 @@ export function ShipList({ ships, chosen, onChoose, onShip, onRebuild }: ShipLis
                       {percent}%
                     </span>
                     {damage && <span className="ship-damage">{ship.damage && ship.damage.decisions > 0 ? `${damage}. Decision waiting` : damage}</span>}
-                    {ship.laidUp && <span className="ship-laid-up">{ship.laidUp.why}; fit for sea {formatTime(ship.laidUp.until).split(',')[0]}</span>}
+                    {ship.laidUp && ship.laidUp.why.length <= LONG_REASON && <span className="ship-laid-up">{ship.laidUp.why}; fit for sea {formatTime(ship.laidUp.until).split(',')[0]}</span>}
+                    {ship.laidUp && ship.laidUp.why.length > LONG_REASON && (
+                      <details className="ship-laid-up">
+                        <summary>Laid up; fit for sea {formatTime(ship.laidUp.until).split(',')[0]}</summary>
+                        {ship.laidUp.why}
+                      </details>
+                    )}
                     {ship.rebuilds?.map(rebuild => {
                       const key = `${ship.id}:${rebuild.class}`
                       if (rebuild.cannot || !onRebuild) return <span key={key} className="ship-laid-up">{rebuildNote(rebuild)}</span>

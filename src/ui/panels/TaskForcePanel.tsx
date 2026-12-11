@@ -9,6 +9,7 @@ import { BattleOrders } from './BattleOrders.tsx'
 import { FunctionIcon, type FunctionIconName } from '../symbols/FunctionIcon.tsx'
 import { SHIP_TYPE_LABELS, SHIP_TYPE_ORDER } from '../labels.ts'
 import { FlightDeck } from './FlightDeck.tsx'
+import { PanelFrame } from './PanelFrame.tsx'
 import { ShipList, damageNote, fuelPercent, shipTitle } from './ShipList.tsx'
 import { StaffMark } from '../symbols/StaffMark.tsx'
 
@@ -49,6 +50,7 @@ interface TaskForcePanelProps {
   /** The sheet that is open, kept by the caller so it stays open from one task force to the next. */
   sheet: TaskForceFunction | undefined
   onSheet: (sheet: TaskForceFunction | undefined) => void
+  onClose: () => void
   /** Its aircraft free to be given a mission; undefined where it has no squadrons. */
   aircraftReady: number | undefined
   /** Its air operations, where it has aircraft. */
@@ -96,17 +98,19 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
 
   return (
     <aside className="function-panel" aria-label="Task force">
-      <div className="panel card">
-        <h2 className="marked">{taskForce.name}{taskForce.staff && <StaffMark side={taskForce.side} />}</h2>
-        <p className="card-facts">
-          <span>{under ? <><b>{taskForce.speedKnots} knots</b> on {formatBearing(taskForce.heading)}</> : <b>Stopped</b>}</span>
-          {lowest !== undefined && <> · <span>fuel <b>{lowest}%</b></span></>}
-          {props.aircraftReady !== undefined && <> · <span><b>{props.aircraftReady}</b> aircraft ready</span></>}
-          <br />
-          {destination
-            ? <>To {formatPosition(destination)}, {formatNmi(remaining)}{under ? `, arrives ${formatTime(time + (remaining / taskForce.speedKnots) * 3600)} GMT` : ''}</>
-            : 'No destination: right-click the chart, or a base on it, to set one.'}
-        </p>
+      <PanelFrame
+        title={taskForce.name}
+        sub={destination
+          ? <>To {formatPosition(destination)}, {formatNmi(remaining)}{under ? `, arrives ${formatTime(time + (remaining / taskForce.speedKnots) * 3600)} GMT` : ''}</>
+          : 'No destination: right-click the chart, or a base on it, to set one.'}
+        mark={taskForce.staff && <StaffMark side={taskForce.side} />}
+        tiles={[
+          { label: 'Speed', value: under ? `${taskForce.speedKnots} knots` : 'Stopped', ...(under && { note: `on ${formatBearing(taskForce.heading)}` }) },
+          ...(lowest !== undefined ? [{ label: 'Fuel', value: `${lowest}%`, note: 'lowest ship' }] : []),
+          ...(props.aircraftReady !== undefined ? [{ label: 'Aircraft', value: props.aircraftReady, note: 'ready' }] : []),
+        ]}
+        onClose={props.onClose}
+      >
         {taskForce.outOfFuel && <p className="warning">Out of fuel: a ship's tanks are dry, and the task force can't make way.</p>}
         {taskForce.engaged && <BattleOrders taskForce={taskForce} contacts={props.contacts} time={time} onOrders={props.onOrders} onLaunchTorpedoes={props.onLaunchTorpedoes} onBattleView={props.onBattleView} />}
         {(base || alongside.length > 0) && (
@@ -156,7 +160,7 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
             )
           })}
         </div>
-      </div>
+      </PanelFrame>
       {sheet && (
         <section className="sheet" aria-label={FUNCTION_LABELS[sheet]}>
           <header>

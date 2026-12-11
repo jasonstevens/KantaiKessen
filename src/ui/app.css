@@ -918,9 +918,8 @@ dd {
 
 .card-functions {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 5px;
-  margin-top: 8px;
 }
 
 .card-functions button {
@@ -945,8 +944,8 @@ dd {
 }
 
 .card-ships {
-  margin: 10px -14px -12px;
-  padding: 6px 14px 8px;
+  margin: 0 -14px -14px;
+  padding: 8px 14px 10px;
   border-top: 1px solid var(--line);
   font-size: 13px;
 }
@@ -1004,7 +1003,7 @@ dd {
 .sheet {
   position: absolute;
   left: 12px;
-  right: 324px;
+  right: 404px;
   bottom: 12px;
   display: flex;
   flex-direction: column;
@@ -2286,4 +2285,224 @@ button:focus-visible {
 .staff-mark {
   display: inline-flex;
   flex: none;
+}
+
+/* The frame every panel over the chart shares (`PanelFrame`): header, readouts, tabs, a body that scrolls, a foot. */
+.panel.framed {
+  display: flex;
+  flex-direction: column;
+  width: 380px;
+  padding: 0;
+  overflow: hidden;
+}
+.panel-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 18px 11px;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid var(--well);
+}
+.panel-title {
+  flex: 1;
+  min-width: 0;
+}
+.panel-title > button.link {
+  font-size: 12px;
+  color: var(--ink-dim);
+}
+.panel.framed h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding-left: 0;
+  font-size: 16px;
+}
+.panel-sub {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--ink-dim);
+}
+.panel-close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+}
+.panel-picture {
+  display: grid;
+  place-items: center;
+  padding: 4px 0;
+  background: #24404d;
+  border-bottom: 1px solid var(--well);
+}
+.ship-picture {
+  display: block;
+}
+.panel-tiles {
+  display: grid;
+  gap: 1px;
+  margin: 0;
+  background: var(--well);
+  border-bottom: 1px solid var(--well);
+}
+.panel-tile {
+  min-width: 0;
+  padding: 9px 14px 10px;
+  background: var(--panel);
+}
+.panel-tile dt {
+  font-size: 12px;
+}
+.panel-tile dd {
+  font-size: 15px;
+  font-weight: 600;
+}
+.panel-tile dd.panel-tile-note {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink-dim);
+}
+.panel-pinned {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--well);
+}
+.panel-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 6px 8px 0;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.panel-tabs button {
+  margin-bottom: -1px;
+  padding: 5px 9px;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 4px 4px 0 0;
+  box-shadow: none;
+  color: var(--ink-dim);
+  text-shadow: none;
+}
+.panel-tabs button:hover {
+  color: var(--ink);
+}
+.panel-tabs button[aria-selected='true'] {
+  background: var(--panel);
+  border-color: var(--line);
+  border-bottom-color: var(--panel);
+  color: var(--pressed-ink);
+}
+.panel-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  padding: 14px;
+  overflow-y: auto;
+}
+.panel-body > * {
+  flex: none;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.panel-body:empty {
+  display: none;
+}
+/* A heading in a panel's body is a band from edge to edge, so one section ends and the next begins in plain sight. */
+.panel-body h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px -14px 12px;
+  padding: 6px 14px;
+  background: #272c30;
+  border-top: 1px solid #6a747d;
+  border-bottom: 1px solid #1c2023;
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+.panel-body > h3,
+.panel-body > section > h3:first-child {
+  margin-top: 2px;
+  margin-bottom: 0;
+}
+.panel-body > h3:first-child,
+.panel-body > section:first-child > h3:first-child {
+  margin-top: -14px;
+}
+.panel-body > section > h3:first-child {
+  margin-bottom: 12px;
+}
+.panel-body .panel-buttons {
+  align-items: center;
+  margin: 0;
+}
+.panel-body .panel-buttons > .hint {
+  flex: 1;
+  min-width: 0;
+}
+.panel-body dl {
+  margin-bottom: 0;
+}
+.panel-foot {
+  padding: 10px 14px;
+  background: var(--surface);
+  border-top: 1px solid var(--well);
+}
+.panel-foot-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.panel-foot-form .field {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+.panel-foot-form .field input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Under a tab that names it, a section's own heading says nothing new. */
+.panel-body > .flight-deck > h3,
+.panel-body > .air-operations > h3,
+.panel-body > .damage-control > h3 {
+  display: none;
+}
+.panel-body .air-operations h4 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 14px -14px 10px;
+  padding: 5px 14px;
+  background: #272c30;
+  border-top: 1px solid #6a747d;
+  border-bottom: 1px solid #1c2023;
+  font-size: 12.5px;
+  letter-spacing: 0.03em;
+}
+.panel-body > .air-operations > .air-home:first-of-type > h4 {
+  margin-top: -14px;
+}
+.ship-laid-up summary {
+  color: var(--warn);
+  cursor: pointer;
+}
+/* The selected tab is the same steel as the body it opens on, and so are the tiles. */
+.panel-tabs button[aria-selected='true'],
+.panel-tile {
+  background-image: var(--grain);
+}
+.panel-body > .air-operations,
+.panel-body > .flight-deck {
+  padding-top: 0;
+  border-top: 0;
 }

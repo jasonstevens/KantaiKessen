@@ -3,6 +3,7 @@ import type { ContactView, LostShip } from '../../sim/view.ts'
 import { SHIP_PREFIXES, SHIP_TYPE_LABELS } from '../labels.ts'
 import { contactAge } from '../chart/draw.ts'
 import { LEVEL_LABELS, describeContact } from '../intel/describe.ts'
+import { PanelFrame } from './PanelFrame.tsx'
 
 interface IntelligencePanelProps {
   contacts: readonly ContactView[]
@@ -16,8 +17,16 @@ interface IntelligencePanelProps {
 /** Every contact the side holds, the latest seen first. */
 export function IntelligencePanel({ contacts, lost, time, onContact, onClose }: IntelligencePanelProps) {
   return (
-    <aside className="panel" aria-label="Intelligence">
-      <h2>Intelligence</h2>
+    <PanelFrame
+      label="Intelligence"
+      title="Intelligence"
+      tiles={[
+        { label: 'Contacts', value: contacts.length },
+        { label: 'In contact', value: contacts.filter(contact => contact.held).length },
+        { label: 'Ships lost', value: lost.length },
+      ]}
+      onClose={onClose}
+    >
       {contacts.length === 0 && <p className="hint">No contacts. The enemy is shown only where your ships and bases have seen it.</p>}
       <ul className="contact-list">
         {contacts.map(contact => (
@@ -44,7 +53,6 @@ export function IntelligencePanel({ contacts, lost, time, onContact, onClose }: 
           </ul>
         </>
       )}
-      <button type="button" onClick={onClose}>Close</button>
-    </aside>
+    </PanelFrame>
   )
 }

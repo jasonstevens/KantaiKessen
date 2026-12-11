@@ -143,6 +143,7 @@ export function App() {
   const ownSquadrons = selected ? view.squadrons.filter(squadron => squadron.taskForceId === selected.id) : []
   const selectedBase = selected ? undefined : view.bases.find(base => base.id === selectedBaseId)
   const selectedContact = view.contacts.find(contact => contact.id === selectedContactId)
+  const baseSquadrons = selectedBase ? view.squadrons.filter(squadron => 'baseId' in squadron.home && squadron.home.baseId === selectedBase.id) : []
   const selectedShip = selected?.ships.find(ship => ship.id === selectedShipId)
   const refusal = sim.refusal && sim.refusal.count > dismissed ? sim.refusal : undefined
   // The next number not yet used by a "Task force N" of the side's.
@@ -243,6 +244,7 @@ export function App() {
               marks={view.battle.marks}
               time={view.time}
               onBack={() => selectShip(undefined)}
+              onClose={() => select(undefined, undefined)}
               onTakeConn={() => sim.send({ type: 'TakeConn', shipId: selectedShip.id })}
               onReleaseConn={() => sim.send({ type: 'ReleaseConn', shipId: selectedShip.id })}
               onHelm={(heading, speedKnots) => sim.send({ type: 'SetHelm', shipId: selectedShip.id, heading, speedKnots })}
@@ -262,6 +264,7 @@ export function App() {
               suggestedName={suggestedName}
               sheet={sheet}
               onSheet={setSheet}
+              onClose={() => select(undefined, undefined)}
               aircraftReady={ownSquadrons.length > 0 ? ownSquadrons.reduce((sum, squadron) => sum + squadron.ready, 0) : undefined}
               air={<AirOperations squadrons={ownSquadrons} flights={view.flights} orders={view.airOrders} contacts={view.contacts} bases={view.bases} side={view.side} at={selected.position} onCommand={sim.send} />}
               mission={<TaskForceMission taskForce={selected} bases={view.bases} contacts={view.contacts} taskForces={view.taskForces} onMission={mission => sim.send({ type: 'SetMission', taskForceId: selected.id, mission })} />}
@@ -313,7 +316,9 @@ export function App() {
               base={selectedBase}
               side={view.side}
               suggestedName={suggestedName}
-              air={<AirOperations squadrons={view.squadrons.filter(squadron => 'baseId' in squadron.home && squadron.home.baseId === selectedBase.id)} flights={view.flights} orders={view.airOrders} contacts={view.contacts} bases={view.bases} side={view.side} at={selectedBase.position} onCommand={sim.send} />}
+              aircraftReady={baseSquadrons.length > 0 ? baseSquadrons.reduce((sum, squadron) => sum + squadron.ready, 0) : undefined}
+              onClose={() => select(undefined, undefined)}
+              air={<AirOperations squadrons={baseSquadrons} flights={view.flights} orders={view.airOrders} contacts={view.contacts} bases={view.bases} side={view.side} at={selectedBase.position} onCommand={sim.send} />}
               flotillas={view.flotillas.filter(flotilla => flotilla.own && flotilla.base === selectedBase.id)}
               bases={view.bases}
               onMoveFlotilla={(flotillaId, baseId, suppliesTons) => sim.send({ type: 'MoveFlotilla', flotillaId, base: baseId, suppliesTons })}
@@ -324,7 +329,7 @@ export function App() {
               }}
             />
           )}
-          {selectedContact && <ContactPanel contact={selectedContact} time={view.time} />}
+          {selectedContact && <ContactPanel contact={selectedContact} time={view.time} onClose={() => select(undefined, undefined)} />}
           {intelligence && !selected && !selectedBase && !selectedContact && (
             <IntelligencePanel
               contacts={view.contacts}
