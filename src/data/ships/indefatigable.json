@@ -6,7 +6,7 @@
   "joins": {
     "date": "1944-12-10",
     "base": "colombo",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "sensors": [
     {
@@ -19,7 +19,8 @@
     "how": "Sold for scrap, September"
   },
   "sources": [
-    "Wikipedia, \"HMS Indefatigable (R10)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HMS Indefatigable (R10)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Indefatigable, her dated events (uboat.net/allies/warships/ship/3235.html), read 12 December 2026."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She joins at Colombo on 10 December 1944, the day she arrived from Suez (uboat.net; Mason). UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

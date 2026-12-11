@@ -3,6 +3,7 @@
   "class": "warspite",
   "navy": "britain",
   "commissioned": "1915-03-08",
+  "leaves": "1943-02-13",
   "sensors": [
     {
       "sensor": "rn-type-284",
@@ -23,5 +24,5 @@
     "Navypedia, \"Queen Elizabeth battleships\" (navypedia.org/ships/uk/brit_bb_queen_elizabeth.htm, read through the Internet Archive's copy of 8 September 2019), Modernizations: \"12/1941, Warspite: - 4 x 4 - 12.7/62; + 11 x 1 - 20/70 Oerlikon, type 271, 281, 4x 282, 284, 2x 285 radars\", and \"1942, Warspite: - type 271 radar; + 4 x 1 - 20/70 Oerlikon, type 273 radar\".",
     "Wikipedia, \"HMS Warspite (03)\", and the works it cites: her repairs at Bremerton from August 1941, with \"new surface and anti-aircraft radar\" (Ballantyne, 2013, p. 140); \"Her surface radar was replaced in Durban in October\" 1942."
   ],
-  "notes": "Her radar is from her own record: her refit at Puget Sound Navy Yard, Bremerton, gave her Type 271 for surface warning, Type 281 for air warning (its two aerials at her mastheads, as the photographs of 1942 show), four Type 282, Type 284 for the main armament and two Type 285 (Navypedia, 12/1941), the day she recommissioned, 28 December 1941, standing for the day; at Durban in October 1942 her Type 271 gave way to Type 273 (Navypedia, 1942; Wikipedia, October), the first of the month standing for the day. Types 271, 281, 282 and 285 are not in the data, so before October 1942 the data gives her only her Type 284, her Type 271 having no file of its own."
+  "notes": "She leaves on 13 February 1943, the day Force A sailed from Addu Atoll for the Seychelles and Kilindini, her last time inside the chart: she sailed from Kilindini on 11 March 1943, refitted at Durban and left there for home on 16 April (Mason; uboat.net). Her radar is from her own record: her refit at Puget Sound Navy Yard, Bremerton, gave her Type 271 for surface warning, Type 281 for air warning (its two aerials at her mastheads, as the photographs of 1942 show), four Type 282, Type 284 for the main armament and two Type 285 (Navypedia, 12/1941), the day she recommissioned, 28 December 1941, standing for the day; at Durban in October 1942 her Type 271 gave way to Type 273 (Navypedia, 1942; Wikipedia, October), the first of the month standing for the day. Types 271, 281, 282 and 285 are not in the data, so before October 1942 the data gives her only her Type 284, her Type 271 having no file of its own."
 }

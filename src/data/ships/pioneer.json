@@ -4,8 +4,8 @@
   "navy": "britain",
   "commissioned": "1945-02-08",
   "joins": {
-    "date": "1945-03-30",
-    "base": "sydney",
+    "date": "1945-04-23",
+    "base": "trincomalee",
     "fix": "recorded"
   },
   "sensors": [
@@ -19,7 +19,8 @@
     "how": "Sold for scrap, September"
   },
   "sources": [
-    "Wikipedia, \"HMS Pioneer (R76)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+    "Wikipedia, \"HMS Pioneer (R76)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "uboat.net, Allied Warships: HMS Pioneer, her dated events (uboat.net/allies/warships/ship/3240.html), read 12 December 2026."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She joins at Trincomalee on 23 April 1945, the day she arrived from Suez (uboat.net); she reached Fremantle on 6 May and Sydney after. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

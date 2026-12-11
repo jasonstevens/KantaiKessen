@@ -6,8 +6,9 @@
   "joins": {
     "date": "1944-01-28",
     "base": "trincomalee",
-    "fix": "estimated"
+    "fix": "recorded"
   },
+  "leaves": "1944-10-03",
   "sensors": [
     {
       "sensor": "rn-type-273",
@@ -23,7 +24,8 @@
     "how": "Sold for scrap"
   },
   "sources": [
-    "Wikipedia, \"HMS Valiant (1914)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HMS Valiant (1914)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Valiant, her dated events (uboat.net/allies/warships/ship/4056.html), read 12 December 2026."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She joins at Trincomalee on 28 January 1944, the day she arrived with Queen Elizabeth and Illustrious (uboat.net); her Eastern Fleet service of August 1942 to January 1943 was all at Kilindini, outside the chart. She leaves on 3 October 1944, the day she sailed from Trincomalee for Aden and home after the collapse of floating dock AFD 23 (uboat.net). UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

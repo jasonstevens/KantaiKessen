@@ -4,10 +4,11 @@
   "navy": "britain",
   "commissioned": "1916-09-20",
   "joins": {
-    "date": "1944-01-28",
-    "base": "trincomalee",
-    "fix": "estimated"
+    "date": "1944-01-27",
+    "base": "colombo",
+    "fix": "recorded"
   },
+  "leaves": "1945-03-30",
   "sensors": [
     {
       "sensor": "rn-type-273",
@@ -23,7 +24,8 @@
     "how": "Sold for scrap"
   },
   "sources": [
-    "Wikipedia, \"HMS Renown (1916)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HMS Renown (1916)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Renown, her dated events (uboat.net/allies/warships/ship/4066.html), read 12 December 2026."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She joins at Colombo on 27 January 1944, where she parted from the fleet bound for Trincomalee (uboat.net). She leaves on 30 March 1945, the day she sailed from Colombo for home (uboat.net). Her refit at Durban, December 1944 to February 1945, is not modelled as an absence. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

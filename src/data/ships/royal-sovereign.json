@@ -3,6 +3,7 @@
   "class": "revenge",
   "navy": "britain",
   "commissioned": "1916-04-18",
+  "leaves": "1942-05-22",
   "sensors": [
     {
       "sensor": "rn-type-273",
@@ -21,5 +22,5 @@
     "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Royal Sovereign\".",
     "uboat.net, Allied Warships: HMS Royal Sovereign."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She leaves on 22 May 1942, the day she sailed from Bombay for Kilindini, her last time inside the chart: she left Kilindini on 1 September 1942 for Durban and a refit in the United States, and went home from there (uboat.net). UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

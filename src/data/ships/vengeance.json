@@ -4,9 +4,9 @@
   "navy": "britain",
   "commissioned": "1945-01-15",
   "joins": {
-    "date": "1945-07-20",
-    "base": "sydney",
-    "fix": "estimated"
+    "date": "1945-06-09",
+    "base": "trincomalee",
+    "fix": "recorded"
   },
   "sensors": [
     {
@@ -19,7 +19,8 @@
     "how": "Loaned to Royal Australian Navy"
   },
   "sources": [
-    "Wikipedia, \"HMS Vengeance (R71)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HMS Vengeance (R71)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Vengeance, her dated events (uboat.net/allies/warships/ship/3245.html), read 12 December 2026."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She joins at Trincomalee on 9 June 1945, the day she entered the harbour from Aden (uboat.net). UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

@@ -4,9 +4,9 @@
   "navy": "britain",
   "commissioned": "1944-08-28",
   "joins": {
-    "date": "1945-05-08",
-    "base": "sydney",
-    "fix": "estimated"
+    "date": "1945-04-06",
+    "base": "colombo",
+    "fix": "recorded"
   },
   "sensors": [
     {
@@ -19,7 +19,8 @@
     "how": "Sold for scrap"
   },
   "sources": [
-    "Wikipedia, \"HMS Implacable (R86)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HMS Implacable (R86)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Implacable, her dated events (uboat.net/allies/warships/ship/3234.html), read 12 December 2026."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She joins at Colombo on 6 April 1945, the day she arrived from Suez with Newfoundland (uboat.net). UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

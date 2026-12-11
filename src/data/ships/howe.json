@@ -4,10 +4,11 @@
   "navy": "britain",
   "commissioned": "1942-08-29",
   "joins": {
-    "date": "1944-08-08",
-    "base": "trincomalee",
-    "fix": "estimated"
+    "date": "1944-08-03",
+    "base": "colombo",
+    "fix": "recorded"
   },
+  "leaves": "1945-06-15",
   "sensors": [
     {
       "sensor": "rn-type-273",
@@ -34,7 +35,9 @@
   },
   "sources": [
     "Wikipedia, \"HMS Howe (32)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "Wikipedia, \"HMS Howe (32)\", its refit table after Chesneau p. 63 and Konstam p. 37, and Navypedia, \"King George V battleships (1940-1942)\", Modernizations: her refit at Devonport, December 1943 to May 1944 (Navypedia, 5/1944), which took out her Type 273 and Type 284 and fitted Types 274 and 277 (Types 281B, 282, 285 and 293 also fitted, not in the data)."
+    "Wikipedia, \"HMS Howe (32)\", its refit table after Chesneau p. 63 and Konstam p. 37, and Navypedia, \"King George V battleships (1940-1942)\", Modernizations: her refit at Devonport, December 1943 to May 1944 (Navypedia, 5/1944), which took out her Type 273 and Type 284 and fitted Types 274 and 277 (Types 281B, 282, 285 and 293 also fitted, not in the data).",
+    "uboat.net, Allied Warships: HMS Howe, her dated events (uboat.net/allies/warships/ship/4074.html), read 12 December 2026.",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Howe\", read 12 December 2026."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She joins the theatre in the king-george-v-1944 class, her fit after her refit at Devonport, December 1943 to May 1944. Her Type 273 and Type 284 and the sets that replaced them are from her own record, the day the refit ended standing for the day; the earlier day they were fitted is still the rule's."
+  "notes": "She joins at Colombo on 3 August 1944, the day she arrived from Aden (uboat.net; Mason), and reached Trincomalee on the 9th. She leaves on 15 June 1945, the day she sailed from Fremantle for her refit at Durban, from which she went home (uboat.net; Mason has her leave Sydney on the 8th). UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She joins the theatre in the king-george-v-1944 class, her fit after her refit at Devonport, December 1943 to May 1944. Her Type 273 and Type 284 and the sets that replaced them are from her own record, the day the refit ended standing for the day; the earlier day they were fitted is still the rule's."
 }

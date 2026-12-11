@@ -6,8 +6,9 @@
   "joins": {
     "date": "1944-01-28",
     "base": "trincomalee",
-    "fix": "estimated"
+    "fix": "recorded"
   },
+  "leaves": "1945-07-17",
   "sensors": [
     {
       "sensor": "rn-type-273",
@@ -23,7 +24,8 @@
     "how": "Scrapped"
   },
   "sources": [
-    "Wikipedia, \"HMS Queen Elizabeth (1913)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HMS Queen Elizabeth (1913)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Queen Elizabeth, her dated events (uboat.net/allies/warships/ship/4055.html), read 12 December 2026."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She joins at Trincomalee on 28 January 1944, the day she arrived with Valiant and Illustrious (uboat.net). She leaves on 17 July 1945, the day she sailed from Colombo for Aden and home (uboat.net). Her refit at Durban, September to December 1944, outside the chart, is not modelled as an absence. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }
