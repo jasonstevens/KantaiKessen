@@ -7,6 +7,7 @@ import { aoba } from './aoba.ts'
 import { asashio } from './asashio.ts'
 import { atlanta } from './atlanta.ts'
 import { australia } from './australia.ts'
+import { canberra } from './canberra.ts'
 import { baltimore } from './baltimore.ts'
 import { benson } from './benson.ts'
 import { brooklyn } from './brooklyn.ts'
@@ -109,7 +110,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   benham: gridley,
   benson,
   brooklyn,
-  canberra: kent,
+  canberra,
   chitose,
   cleveland,
   colorado,
