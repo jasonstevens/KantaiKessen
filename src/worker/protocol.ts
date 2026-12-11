@@ -5,8 +5,8 @@ import type { Side } from '../sim/unit/taskForce.ts'
 import type { MessageView, SideView } from '../sim/view.ts'
 import type { AlertAction, AlertSettings } from './alerts.ts'
 
-/** How many times faster than real time the war can run; the last is four hours a second. */
-export const COMPRESSIONS: readonly number[] = [1, 10, 60, 600, 3600, 14400]
+/** How many times faster than real time the war can run; the last is eight hours a second. */
+export const COMPRESSIONS: readonly number[] = [1, 10, 60, 600, 3600, 14400, 28800]
 
 /** A scenario a war can open from. */
 export interface ScenarioChoice {

@@ -156,7 +156,7 @@
   settings" (a ship's bell); then, past a rule, "New war" (a pennant and a plus), "Save game" and "Load game"
   (the log).
 - **The clock's control** (the user's call, 5 December 2026): a strip in the top bar like an engine-order
-  telegraph, "Stop" and then the six speeds, each named by what a second covers ("1 min a second", for 60×;
+  telegraph, "Stop" and then the seven speeds, each named by what a second covers ("1 min a second", for 60×;
   the multiple is in its tooltip). The one in force is lit in brass, and "Stop" in red while the clock is
   stopped. Choosing a speed sets the clock going at it; the speed last in force stays outlined while stopped.
   Space stops and resumes at that speed; plus and minus change it.

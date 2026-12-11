@@ -46,6 +46,7 @@ const SPEED_LABELS: Record<number, { short: string; long: string }> = {
   600: { short: '10 min', long: '10 minutes' },
   3600: { short: '1 hr', long: '1 hour' },
   14400: { short: '4 hr', long: '4 hours' },
+  28800: { short: '8 hr', long: '8 hours' },
 }
 
 /**

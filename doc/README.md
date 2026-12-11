@@ -64,8 +64,8 @@ that zooms from the whole ocean down to a single formation.
   left to the player's own side's AI ("staff"), which uses the same planner as the enemy. Convoys, submarine
   patrols, routine air searches and anti-submarine patrols start under staff control; fleets start under the
   player's.
-- **Time:** real time with pause and compression (1, 10, 60, 600, 3,600 and 14,400 times; the last is four hours a
-  second). Events raise alerts, and what each kind of alert does to the clock is the player's setting (`doc/interface.md`).
+- **Time:** real time with pause and compression (1, 10, 60, 600, 3,600, 14,400 and 28,800 times; the last is eight hours
+  a second, added at the user's call on 11 December 2026: "Let's just go to 8 hours"). Events raise alerts, and what each kind of alert does to the clock is the player's setting (`doc/interface.md`).
 - **Fog of war:** the simulation holds the truth; each side gets only its own forces and its contacts.
 
 ## Claude's calls (not the user's; say if any should change)
