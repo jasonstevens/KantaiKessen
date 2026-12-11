@@ -4,7 +4,7 @@ import { formatBearing } from '../format.ts'
 import { SHIP_TYPE_LABELS } from '../labels.ts'
 import { ShipPicture } from '../symbols/ShipPicture.tsx'
 import { ShipTypeSymbol } from '../symbols/ShipTypeSymbol.tsx'
-import { DamageControl } from './DamageControl.tsx'
+import { DamageControl, Decisions } from './DamageControl.tsx'
 import { FlightDeck } from './FlightDeck.tsx'
 import { PanelFrame, type PanelTab } from './PanelFrame.tsx'
 import { rebuildNote } from './ShipList.tsx'
@@ -47,6 +47,7 @@ export function ShipPanel(props: ShipPanelProps) {
   const [speed, setSpeed] = useState<string>()
   // She opens on what there is to do: her conn in action, a carrier's deck out of it, her damage otherwise.
   const [tab, setTab] = useState<ShipTab>(battle ? 'conn' : ship.deck ? 'flightDeck' : 'damage')
+  const [large, setLarge] = useState(false)
   const tabs: PanelTab<ShipTab>[] = [
     { id: 'conn', label: 'Conn' },
     { id: 'armament', label: 'Armament' },
@@ -66,6 +67,7 @@ export function ShipPanel(props: ShipPanelProps) {
   }
 
   return (
+    <>
     <PanelFrame
       label="Ship"
       back={{ label: taskForce.name, onBack: props.onBack }}
@@ -77,7 +79,12 @@ export function ShipPanel(props: ShipPanelProps) {
         { label: 'Speed', value: `${battle ? Math.round(battle.speedKnots) : taskForce.speedKnots} knots`, ...(!battle && { note: 'with her force' }) },
         { label: 'Fuel', value: `${fuelPercent(ship)}%` },
       ]}
-      pinned={ship.rebuilds && ship.rebuilds.length > 0 && <div className="panel-pinned">{ship.rebuilds.map(rebuild => <p key={rebuild.class} className="hint">{rebuildNote(rebuild)}</p>)}</div>}
+      pinned={
+        <>
+          {ship.rebuilds && ship.rebuilds.length > 0 && <div className="panel-pinned">{ship.rebuilds.map(rebuild => <p key={rebuild.class} className="hint">{rebuildNote(rebuild)}</p>)}</div>}
+          {detail && detail.decisions.length > 0 && !large && <div className="panel-pinned"><Decisions detail={detail} time={time} conned={ship.conned ?? false} onDecide={props.onDecide} /></div>}
+        </>
+      }
       tabs={tabs}
       tab={tab}
       onTab={setTab}
@@ -160,9 +167,11 @@ export function ShipPanel(props: ShipPanelProps) {
           )}
         </>
       )}
-      {tab === 'damage' && detail && <DamageControl detail={detail} time={time} conned={ship.conned ?? false} onDecide={props.onDecide} />}
+      {tab === 'damage' && detail && <DamageControl ship={ship} detail={detail} time={time} conned={ship.conned ?? false} onDecide={props.onDecide} onLarge={setLarge} />}
       {(tab === 'armament' || tab === 'damage') && !detail && <p className="hint">Her report is on its way.</p>}
       {tab === 'flightDeck' && ship.deck && <FlightDeck deck={ship.deck} />}
     </PanelFrame>
+    {large && detail && <DamageControl large ship={ship} detail={detail} time={time} conned={ship.conned ?? false} onDecide={props.onDecide} onLarge={setLarge} />}
+    </>
   )
 }

@@ -477,3 +477,32 @@ left."
   clock. One whose kind stops the clock is edged in brass.
 - **An order refused** ("Order refused" and the reason) is the last card of the same stack, in place of the banner
   at the top centre (my call: it was the other notice there).
+
+## Damage control as rebuilt (11 December 2026)
+
+The user's call, 11 December 2026: "it would be nice if the compartments were wrapped in a rough ship outline of
+some kind"; "we can go a bit bigger if that's what's appropriate"; of the systems, "the numbers are redundant. Maybe
+just have better ways to indicate than just the dots"; and of a side view above the waterline, "We don't actually
+have data to do that well".
+
+- **Her spaces inside her outline** (`HullPlan` in `src/ui/panels/DamageControl.tsx`): two plans from above, bow to
+  the right as her picture has her, port uppermost, the sections numbered from the bow. The outline is her class's
+  own waterline (the record the chart draws her from), drawn broader than life so a space is large enough to read.
+  - "Above the waterline": one space to a section, which is all the simulation holds there, with her main turrets
+    (and a carrier's flight deck) drawn over them from her outline. No side view: there is no data for one.
+  - "Below the waterline": port, centre and starboard rows in a ship wide enough to have them, one row otherwise.
+  - A space is tinted by what it is (machinery, magazine, fuel, hangar), filled blue as it floods, orange as it
+    burns, edged red where it is open to the sea and dashed where it was flooded on purpose. Pointing at one says
+    what it is and its state.
+- **Figures:** "List", "Trim" and "Buoyancy" as tiles; "Water aboard", "Hits", "Casualties" and "Best speed" under
+  the plans.
+- **"Steam, power and systems":** a row for each group, a numbered block for each system: green while it works,
+  amber out of action, red and struck through destroyed. Pointing at one names it. What the losses have taken with
+  them is said in words above.
+- **"Repair parties":** each party's task and place, or one line when all are standing by.
+- **"As it happened":** her log, the latest first.
+- **A decision waiting** is pinned under the ship panel's tiles whichever tab is open, in a brass-edged box: the
+  reason, the time left, "Not now" and the order itself.
+- **"Larger view"** opens a sheet over the chart (my call, over a full screen: the chart and her panel stay in
+  sight): all seven figures as tiles, the two plans large with each space's kind written in it, her log, and the
+  decisions, systems and parties in a column at the right. "Close" shuts it.

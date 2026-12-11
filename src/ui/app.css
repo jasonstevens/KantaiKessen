@@ -1370,8 +1370,7 @@ button.link {
 
 .armament,
 .lost-list,
-.dc-parties,
-.dc-log {
+.armament-none {
   margin: 0 0 0.6rem;
   padding: 0;
   list-style: none;
@@ -1397,149 +1396,294 @@ button.link {
   font-size: 0.82rem;
 }
 
-.dc-ship {
-  display: grid;
-  gap: 2px;
-  align-items: stretch;
-  font-size: 0.68rem;
-}
-
-.dc-row {
-  display: contents;
-}
-
-.dc-end,
-.dc-label {
-  padding-right: 0.4rem;
-  color: rgba(255, 255, 255, 0.7);
-  white-space: nowrap;
-}
-
-.dc-number {
-  color: rgba(255, 255, 255, 0.55);
-  text-align: center;
-}
-
-.dc-cell {
-  position: relative;
+/* Damage control: her spaces inside her outline, bow to the right, port uppermost. */
+.dc-plan {
   display: block;
-  min-width: 0;
-  height: 1.5rem;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  background: rgba(255, 255, 255, 0.08);
+  width: 100%;
+  overflow: visible;
 }
-
-.dc-none {
-  border-color: transparent;
-  background: none;
+.dc-plan-label {
+  margin: 0;
+  color: var(--ink-dim);
+  font-size: 12px;
 }
-
-.dc-boilerRoom,
-.dc-engineRoom {
-  background: rgba(180, 190, 200, 0.28);
+.dc-hull {
+  fill: #2a3035;
 }
-
-.dc-magazine {
-  background: rgba(255, 220, 94, 0.25);
+.dc-hull-line {
+  fill: none;
+  stroke: #dfe5ea;
+  stroke-width: 0.45;
 }
-
-.dc-fuel {
-  background: rgba(120, 90, 60, 0.4);
+.dc-number {
+  fill: var(--ink-dim);
+  font-size: 2.2px;
+  text-anchor: middle;
 }
-
-.dc-hangar {
-  background: rgba(130, 170, 130, 0.3);
+.dc-kind {
+  fill: var(--ink);
+  font-size: 1.9px;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
 }
-
-.dc-breached {
-  border-color: #ff5c4a;
-  border-width: 2px;
+.dc-cell {
+  fill: #4d565e;
+  stroke: #1c2023;
+  stroke-width: 0.25;
 }
-
-.dc-deliberate {
-  border-style: dashed;
+.dc-cell.dc-boilerRoom,
+.dc-cell.dc-engineRoom {
+  fill: #5d6b78;
 }
-
+.dc-cell.dc-magazine {
+  fill: #7d7440;
+}
+.dc-cell.dc-fuel {
+  fill: #5e4c3c;
+}
+.dc-cell.dc-hangar {
+  fill: #57705a;
+}
+.dc-cell.dc-deliberate {
+  stroke-dasharray: 0.8 0.5;
+  stroke: #9ccbf5;
+}
 .dc-water {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  background: rgba(70, 150, 230, 0.85);
+  fill: #4696e6;
+  opacity: 0.9;
+  pointer-events: none;
 }
-
 .dc-flame {
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(45deg, rgba(255, 140, 40, 0.95) 0 3px, rgba(255, 200, 80, 0.6) 3px 6px);
+  fill: #f08a2c;
+  pointer-events: none;
 }
-
+.dc-breached {
+  fill: none;
+  stroke: #ff5c4a;
+  stroke-width: 0.6;
+  pointer-events: none;
+}
+.dc-topside {
+  fill: none;
+  stroke: rgba(233, 236, 238, 0.7);
+  stroke-width: 0.3;
+  pointer-events: none;
+}
+.dc-under {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.dc-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0;
+  color: var(--ink-dim);
+  font-size: 12px;
+}
+.dc-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.dc-key {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.dc-key.water {
+  background: #4696e6;
+}
+.dc-key.fire {
+  background: #f08a2c;
+}
+.dc-key.open {
+  border: 2px solid #ff5c4a;
+}
+.damage-control {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.damage-control > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.panel-body .damage-control > h3 {
+  display: flex;
+  margin: 6px -14px 2px;
+}
+.damage-control > .panel-tiles {
+  margin: -14px -14px 0;
+  border-bottom: 0;
+}
+.damage-control > .panel-tiles + h3 {
+  margin-top: -10px;
+}
+.dc-decisions {
+  display: grid;
+  gap: 8px;
+}
 .dc-decision {
-  margin: 0.4rem 0;
-  padding: 0.5rem 0.6rem;
-  border: 1px solid #ffdc5e;
-  border-radius: 6px;
+  padding: 9px 10px;
+  background: #3d3829;
+  border: 1px solid var(--accent);
+  border-radius: 5px;
 }
-
+.dc-decision h4 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 4px;
+  color: var(--pressed-ink);
+  font-size: 13px;
+}
+.dc-decision h4 .hint {
+  font-size: 12px;
+  font-weight: 400;
+}
 .dc-decision p {
-  margin: 0 0 0.4rem;
+  margin: 0 0 6px;
 }
-
+.dc-decision .panel-buttons {
+  justify-content: flex-end;
+  margin: 0;
+}
 .dc-systems {
   display: grid;
-  gap: 0.3rem;
-  font-size: 0.75rem;
+  gap: 6px;
 }
-
 .dc-group {
-  display: grid;
-  grid-template-columns: 7.5rem 1fr;
-  gap: 0.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
 }
-
 .dc-group-label {
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--ink-dim);
 }
-
 .dc-group ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.2rem;
+  justify-content: flex-end;
+  gap: 4px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-
 .dc-system {
-  padding: 0.05rem 0.35rem;
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  min-width: 24px;
+  padding: 1px 5px;
+  background: #2f5a3c;
+  border: 1px solid #5fae78;
   border-radius: 3px;
+  color: #d6f2de;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
 }
-
 .dc-system.dc-out {
+  background: #5a4a22;
   border-color: #ffb347;
-  color: #ffb347;
+  color: #ffd9a0;
 }
-
 .dc-system.dc-destroyed {
+  background: #5c2a26;
   border-color: #ff5c4a;
-  color: #ff8f7a;
+  color: #ffb0a6;
   text-decoration: line-through;
 }
-
+.dc-parties {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+  margin: 0;
+}
+.dc-parties dt {
+  white-space: nowrap;
+}
+.dc-parties dd {
+  text-align: right;
+}
+.dc-parties > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
 .dc-log {
   max-height: 9rem;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+.dc-log time {
+  margin-right: 6px;
+  color: var(--ink-dim);
+  font-variant-numeric: tabular-nums;
+}
+/* The larger view: a sheet over the chart, as tall as it needs, with every space named. */
+.sheet.dc-large {
+  max-height: calc(100% - 24px);
   overflow-y: auto;
 }
-
-.dc-log time {
-  color: rgba(255, 255, 255, 0.6);
+.sheet.dc-large > header {
+  padding: 10px 14px;
+}
+.sheet.dc-large > .panel-tiles {
+  border-top: 1px solid var(--well);
+}
+.sheet.dc-large > .warning {
+  margin: 10px 14px 0;
+}
+.dc-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+}
+.dc-main,
+.dc-side {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 0 14px 14px;
+}
+.dc-side {
+  border-left: 1px solid var(--well);
+}
+.dc-side > .dc-decisions {
+  margin-top: 12px;
+}
+.dc-columns h4 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0 -14px;
+  padding: 6px 14px;
+  background: #272c30;
+  border-top: 1px solid #6a747d;
+  border-bottom: 1px solid #1c2023;
+  font-size: 12.5px;
+  letter-spacing: 0.03em;
+}
+.dc-columns h4 .hint {
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.dc-columns .dc-decision h4 {
+  margin: 0 0 4px;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+.dc-columns .dc-log {
+  max-height: 11rem;
 }
 
-.panel:has(.damage-control) {
-  width: 380px;
-}
 
 /* Air operations and the flight deck, in a task force's, a base's and a carrier's panels. */
 .air-operations,
@@ -2513,8 +2657,7 @@ button:focus-visible {
 
 /* Under a tab that names it, a section's own heading says nothing new. */
 .panel-body > .flight-deck > h3,
-.panel-body > .air-operations > h3,
-.panel-body > .damage-control > h3 {
+.panel-body > .air-operations > h3 {
   display: none;
 }
 .panel-body .air-operations h4 {
