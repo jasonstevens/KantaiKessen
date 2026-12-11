@@ -1,0 +1,146 @@
+{
+  "name": "Edinburgh class",
+  "navy": "britain",
+  "type": "lightCruiser",
+  "asOf": "1945-08-07",
+  "displacement": {
+    "standardTons": 11500,
+    "fullLoadTons": 14900
+  },
+  "dimensions": {
+    "lengthM": 187,
+    "beamM": 20.2,
+    "draughtM": 7.06
+  },
+  "machinery": {
+    "shaftHorsepower": 80000,
+    "shafts": 4,
+    "boilers": 4,
+    "maxSpeedKnots": 30.5
+  },
+  "fuel": {
+    "tons": 1990,
+    "enduranceNmi": 8664,
+    "atKnots": 13
+  },
+  "armour": {
+    "belt": 114,
+    "deck": 76,
+    "turretFace": 102,
+    "barbette": 51,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 2,
+    "engineRooms": 2,
+    "unitMachinery": true,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "A",
+      "gun": "rn-6in-50-mark-xxiii",
+      "barrels": 3,
+      "station": 0.19,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 45,
+      "roundsPerGun": 200
+    },
+    {
+      "name": "B",
+      "gun": "rn-6in-50-mark-xxiii",
+      "barrels": 3,
+      "station": 0.24,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 45,
+      "roundsPerGun": 200
+    },
+    {
+      "name": "X",
+      "gun": "rn-6in-50-mark-xxiii",
+      "barrels": 3,
+      "station": 0.76,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 45,
+      "roundsPerGun": 200
+    },
+    {
+      "name": "Y",
+      "gun": "rn-6in-50-mark-xxiii",
+      "barrels": 3,
+      "station": 0.83,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 45,
+      "roundsPerGun": 200
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "rn-4in-45-mark-xvi",
+      "mounts": 4,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-2pdr-39-mark-viii",
+      "mounts": 2,
+      "barrels": 8,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-2pdr-39-mark-viii",
+      "mounts": 4,
+      "barrels": 4,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-2pdr-39-mark-viii",
+      "mounts": 4,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-20mm-70-oerlikon",
+      "mounts": 4,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-20mm-70-oerlikon",
+      "mounts": 6,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "rn-21in-mark-ix",
+      "mounts": 2,
+      "tubes": 3,
+      "placing": "sides",
+      "reloads": 0
+    }
+  ],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 850,
+  "sources": [
+    "Navypedia, \"Edinburgh light cruisers (2, 1939)\" (navypedia.org/ships/uk/brit_cr_edinburgh.htm, read through the Internet Archive's copy of 15 April 2026, the site answering with a server error on 12 December 2026): the class's figures, Belfast's rebuilding of November 1939 to October 1942 (bulges, beam 20.2 m, deep draught 7.06 m, 11,500/14,900 t, 30.5 knots) and her refits of June 1943, May 1944, May 1945 and August 1945.",
+    "Wikipedia, \"HMS Belfast (C35)\", and the works it cites: after R. Wingate, HMS Belfast (2004), pp. 39-40 and 58-61, and R. Watton, The Cruiser Belfast (Anatomy of the Ship, 1985), pp. 9-14: her rebuilding, her 1945 refit for the Far East (the two aftmost 4-inch mountings and the catapult removed, thirty-six 2-pounders in two eight-barrelled, four quadruple and four single mountings, fourteen Oerlikons), the five Bofors fitted at Sydney in August 1945, and her range of 8,664 miles at 13 knots on trials.",
+    "War Department, FM 30-51, Identification of British Naval Ships (29 December 1941), pp. 83-84, \"Cruisers, Edinburgh Class\": the layout, from which the turrets' stations are read."
+  ],
+  "notes": "Belfast as she joined the British Pacific Fleet at Sydney on 7 August 1945, in the fit of her refit of 1944-45 (Navypedia dates its armament changes 5/1945). Edinburgh, sunk in May 1942, never served in the theatre. Her guns: four triple 6-inch, four twin 4-inch (the two aftmost of her six mountings landed), two eight-barrelled pom-poms, four quadruple and four single 2-pounders (Navypedia and Watton agree), and four twin and six single Oerlikons: the five twin and eight single of 1942, four singles added in June 1943, one twin landed for six singles in May 1944, and eight singles landed in 1945 (Navypedia), which gives Watton's fourteen barrels. The short refit at Sydney after she arrived, which landed two twin and two single Oerlikons for five single 40 mm Bofors (Navypedia, 8/1945; Wingate), is not given: it was done in the last days of the war. The displacement, beam, draught and speed are after her rebuilding of 1939-42 (Navypedia); the fuel is Navypedia's later figure (2,250 t as built, 1,990 later, undated: UNSURE that it is hers in 1945); the endurance is her trials figure by Wikipedia (Navypedia gives 12,200 miles at 12 knots): UNSURE. The deck is 3 inches over the magazines (2 inches elsewhere). The complement is Navypedia's for the class as built; no figure for her 1945 crew was found: UNSURE. The depth of torpedo protection and the count of machinery rooms are as near as the published plans and descriptions allow and should be read as approximate."
+}

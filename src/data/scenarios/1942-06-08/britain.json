@@ -242,11 +242,11 @@
       }
     },
     {
-      "ship": "belfast-fiji",
+      "ship": "belfast-edinburgh",
       "where": "home waters or the Mediterranean",
       "arrives": {
-        "date": "1944-07-29",
-        "base": "trincomalee"
+        "date": "1945-08-07",
+        "base": "sydney"
       }
     },
     {

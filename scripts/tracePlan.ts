@@ -354,6 +354,22 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  // The Edinburgh class (Edinburgh, Belfast) in FM 30-51 (1941), drawn as Exeter's page is: a solid black plan with
+  // its decks and fittings in white lines, enlarged threefold, and a hatched side view at the plan's scale with no
+  // ruled heights; its scale is her 613½ feet over all, its waterline the foot of her hatched side.
+  edinburgh: {
+    file: 'edinburgh-fm-30-51-1941.png',
+    profile: { file: 'edinburgh-fm-30-51-1941-profile.png', waterlineLengthFt: 613.5, deck: 17, waterline: 1176 },
+    blur: 1,
+    paper: 120,
+    tolerance: 0.6,
+    spars: 6,
+    faces: { blur: 1, tolerance: 8, merge: 4, sharp: 10, minArea: 20 },
+    levels: [
+      { name: 'paper', tone: 120, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   // Emerald in FM 30-51 (1941), drawn as Exeter's page is: a solid black plan with its decks and fittings in white
   // lines, enlarged threefold, and a hatched side view at the plan's scale with no ruled heights; its scale is her
   // 570 feet over all, its waterline the foot of her hatched side.
