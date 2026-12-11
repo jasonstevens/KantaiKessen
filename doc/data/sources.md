@@ -265,6 +265,13 @@ day they entered service, and a type follows only an older one.
   `west-virginia-rebuilt`, `nevada-rebuilt`, `saratoga-rebuilt`, `maya-anti-aircraft`, `isuzu-anti-aircraft`,
   `kitakami-transport`, `kitakami-kaiten`) or from a like ship with the remembered size and speed (`taigei`,
   `argentina-maru`, `scharnhorst-liner`), and where Taigei and Argentina Maru lay on each opening day.
+- **Minor refits** (`refits` on 2 ships, 11 December 2026): Canberra's from Wikipedia, "HMAS Canberra (D33)"
+  (a refit at Sydney "from February to May 1942"; the multiple pom-poms and five Oerlikons of 1942; four
+  2-pounders as built) and Navypedia's Kent class page; Australia's from Navypedia (two eight-barrelled pom-poms for
+  her quadruple one in October 1942), Wikipedia, "HMAS Australia (D84)", giving no refit then. The months are
+  sourced; the opening days and the days taken are judged and marked UNSURE in the ships' notes. The two classes
+  for December 1941 (`canberra-1941`, `australia-1941`) are the 1942 classes with that refit's guns taken off, as
+  their notes say, with the sources' conflict over Australia's torpedo tubes there too.
 - **Generated**, where there is no record in the data: a new carrier's air group, the staff's patrol stations, and
   every rate in `doc/simulation/logistics.md`, `submarines.md` and `land.md`.
 

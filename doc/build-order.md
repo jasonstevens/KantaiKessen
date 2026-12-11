@@ -242,9 +242,17 @@ None recorded.
   garrisons; task forces carry cargo and troops, and the staff runs convoys; ships are repaired in port, join and
   leave on their days, and four rebuilds come back as new classes; submarines patrol, dive, attack and are hunted;
   troops land, fight ashore day by day and take bases; flotillas of small craft are a layer of their own on the
-  chart. Left for later steps:
-  - Yard queues and refits by date, coastal guns, air support ashore, anti-submarine air patrols, and the conn of a
-    submarine.
+  chart.
+  - **Minor refits (11 December 2026).** Asked for, of Canberra's and Australia's classes dated to their 1942
+    fits: "Could we handle this as a minor refit of some kind? ... Maybe we need a minor one that happens
+    automatically or something the next time they go to port." A ship's record lists her refits (the class she
+    becomes, its day, its days); she takes one without an order at any of her side's bases with a yard, and the
+    player can put it off until she next sails (`doc/simulation/logistics.md`, "Minor refits"). In for Canberra
+    (her Sydney refit of February to May 1942) and Australia (October 1942), each with a class and a drawing
+    record for her December 1941 fit.
+  Left for later steps:
+  - Yard queues, refits by date for the ships whose fits are not yet in the data, coastal guns, air support ashore,
+    anti-submarine air patrols, and the conn of a submarine.
 - **Step 9, the theatre AI and staff:** done, as far as `doc/ai.md`'s "As built (step 9)" says. Each side's
   staff takes the bases history has it take, in order, with landings, covering forces, carrier raids, reliefs and
   intercepts, minding its fuel; the player can leave "Fleet operations" to it or hand it one task force. Pilots

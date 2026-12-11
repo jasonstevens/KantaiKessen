@@ -72,7 +72,8 @@ a judgement (my call), not a figure from a source, and is a named constant in th
   charges count as one more escort against a submarine; motor torpedo boats attack what comes within 25 nautical
   miles of their base by night, and are lost to its guns as a count. A flotilla whose task force is sunk makes the
   nearest base in reach, or is lost.
-- **Not built:** yard capacity and queues, refits of radar and anti-aircraft guns by date, flotillas fighting in a
+- **Not built:** yard capacity and queues, the refits of every ship but Canberra and Australia (the mechanism is
+  in: "Minor refits" below), flotillas fighting in a
   gun action or under air attack, troops carried in barges, and endurance for craft in company with a task force.
 
 ## With step 9: cargo, and oil for a force that has run dry
@@ -120,4 +121,53 @@ The user's call (6 December 2026, agreeing the builder's proposal: "Yeah, agree 
   shared by every war, so a rebuilt ship's record in it is swapped for one of her new class while her war is the
   one being run (`syncRebuilds`, at each tick, command and view). Nothing else knows a ship can change class.
 - Not in: kaiten themselves, and Mogami's own floatplanes (she flies eleven of the type she had). The small fits
-  (radar and light anti-aircraft guns by date) are still unbuilt, and automatic when built.
+  of guns by date are minor refits ("Minor refits" below); radar stays the ship's own dated `sensors`.
+
+## Minor refits (11 December 2026)
+
+The user's call, 11 December 2026, asked how to handle Canberra's and Australia's classes being dated to their
+1942 fits, so that the war of December 1941 gave them 1942 guns: "Could we handle this as a minor refit of some
+kind? We already have the major refits. Maybe we need a minor one that happens automatically or something the next
+time they go to port." Then chose, from the builder's proposals: a minor refit is taken at any base with a yard; it
+starts automatically when she is in port on or after its day; and the player can defer it ("Defer refit" in her
+panel), when she takes it the next time she is in port. `src/sim/logistics/refit.ts`.
+
+- A refit is a line on the ship (`refits` in `src/data/ships/`): the class she becomes, the day it is open from and
+  how many days it takes, sourced in her notes. Each fit is a class record of its own, as for rebuilds, and the
+  ship's own `class` is her first fit in the theatre. The class she becomes must be her navy's, of her type and
+  her length (the same hull), and not one she already was. Radar is not a refit: it stays her own dated `sensors`.
+- A yard is a fleet base (`port: "fleetBase"`), the kind `repairDays` in `supply.ts` calls a yard; it must be her
+  side's and not under attack from troops ashore. There is no list of yards per refit.
+- From its day, a ship lying at such a base with a refit due is taken in hand on the hour, without an order, for
+  either side. She can't sail while in hand, and comes out as the new class with its guns, tubes and aircraft; her
+  side is told ("Refit finished"). Time she was to spend under repair runs alongside it: she comes out when the
+  longer is done.
+- What she keeps (where it differs from a rebuild, which fills her tanks and always gives her aircraft again): her
+  fuel, cut to the new tanks if they hold less; her aircraft, given again only where the new class carries other
+  aircraft. Her damage is cleared and her magazines and tubes filled for the new fit, as in a rebuild.
+- Her panel (at sea) and her base's ship list (in port) say "Refit due: <class> (<days> days)" or "In refit until
+  <day>", with "Defer refit". Deferring lasts until she next sails from port (the builder's call on "the next
+  time"): deferred in port, she stays out of the yard while she lies there and takes it on her next stay at a yard
+  after sailing; deferred at sea, it holds through her next stay in port too. Deferred while in hand, she comes
+  out as she was, laid up only for what laid her up before; the days she had done are lost. The switch reads "Take
+  refit" while deferred, and taking it back has her in hand on the next hour if she lies at a yard. Command
+  `DeferRefit` (`defer` true or false).
+- No staff defers a refit: the AI's ships, and the player's under "Fleet operations", take theirs when they lie at
+  a yard. The staff does not send a ship to a yard for the purpose.
+- Refits come in history's order, each opening only after the one before was done (the data checks it). A ship
+  that has let two or more come open (deferred, or at sea) takes the latest, which is her whole fit, for the days
+  of them all together (the builder's call: the later class already includes the earlier work, and the summed
+  days keep deferring from saving yard time).
+- A war that opens after history finished a refit has it done. One that opens before its day, or during it, has
+  it to come: she takes it when she next lies at a yard. A ship laid up at a yard on the opening day with a refit
+  open goes in hand on the first hour, her repair alongside.
+- A ship has refits or rebuilds, not both, for now (the data checks it): both move her along her own list of
+  classes, and one list can't yet tell where she is on the other.
+- How it works inside: a refitted ship is kept in the war's `rebuilt` beside the rebuilt ones, so `syncRebuilds`
+  gives her the new class's record and nothing else need know. `refitting` and `refitDeferred` are on her state
+  (STATE_FORMAT 12).
+- In the data: Canberra, from her December 1941 fit (`canberra-1941`: single 2-pounders, quadruple 0.5-inch, no
+  Oerlikons) to `canberra` by her Sydney refit of February to May 1942 (opening 1 February, 105 days, judged from
+  the months the source gives); Australia, from `australia-1941` (her quadruple pom-pom of 1939, four single
+  2-pounders, two quadruple 0.5-inch) to `australia` in October 1942 (14 days, judged: no source found gives its
+  days). Each new class has a drawing record, her 1942 record with that refit's pom-poms taken off.
