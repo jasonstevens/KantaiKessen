@@ -134,7 +134,7 @@ brackets after it. Within a tier, classes are listed in name order, not ranked.
    Sims), Hatsuharu, Illustrious (Indomitable), Independence, Iowa, Kaga (her flight deck traced from a corrected overhead photograph of about 1936, the rest still from her written record), Ise as a hybrid carrier, Kent
    (Canberra), Leander, London (Devonshire, Shropshire, Sussex; and Norfolk, Dorsetshire), Mahan, Mizuho (Nisshin), Mogami as an aircraft cruiser, Maya as an anti-aircraft cruiser (her unmodernised record with the rebuild marked `offPlan`), Mutsuki, Nagara (Abukuma),
    New Orleans (Tuscaloosa; from Vincennes's builder's plans, all but the after superstructure's breadths traced), Northampton, Pennsylvania (Arizona), Pensacola, Portland (Indianapolis), Porter, Revenge,
-   Saratoga as rebuilt (put together from Lexington's record and her 1944 camouflage drawing's side views, having no plan of her own), Sendai (Jintsu), Shinano (everything her Imperial Navy general arrangement draws, the island checked against her trials photograph; no source found draws her guns, so none are drawn), Shiratsuyu, Taiho, Tennessee as rebuilt (California), Tenryu,
+   Saratoga as rebuilt (put together from Lexington's record and her 1944 camouflage drawing's side views, having no plan of her own), Sendai (Jintsu), Shinano (everything her Imperial Navy general arrangement draws, the island checked against her trials photograph; no source found draws her guns, so none are drawn), Shiratsuyu, Soryu (her flight deck traced from a corrected Midway B-17 photograph, the rest from her written record and trials photograph), Taiho, Tennessee as rebuilt (California), Tenryu,
    Wasp, West Virginia as rebuilt, York (Exeter), Nevada as rebuilt, Yorktown (Enterprise, Hornet), Yubari; and the fits Fuso before 1944 and Pennsylvania as rebuilt in 1943. Of these, Alaska,
    Illustrious, Iowa, Ise as a hybrid carrier, Pennsylvania, Revenge, Taiho and Tennessee as rebuilt
    were drawn on 11 December 2026 with their guns, light guns and fittings as well, short of a full tracing only
@@ -151,7 +151,7 @@ brackets after it. Within a tier, classes are listed in name order, not ranked.
    defeats the tracer, or it draws a deck with no hull under it, so everything is read off it over the grid.
    Brooklyn (St. Louis), Fletcher.
 4. **From the written record.** No plan to trace; put together from recorded dimensions and descriptions, each
-   part marked `offPlan` (`carrierFromRecord.ts`; see "No plan" below). Akagi (her heights and island from her 1939 broadside), Hiryu, Soryu.
+   part marked `offPlan` (`carrierFromRecord.ts`; see "No plan" below). Akagi (her heights and island from her 1939 broadside), Hiryu (checked against her 1939 trials broadside, on the Unryu class's hull).
 5. **Likeness of her type.** No record: every other class is drawn as a generic ship of her type until she is
    traced.
 
@@ -309,18 +309,23 @@ purpose. `shipShot.ts --marked` draws them.
 
 ## No plan
 
-Akagi, Kaga, Soryu and Hiryu have no file here. ONI 41-42 as scanned was printed after Midway and has no sheet
-for them; FM 30-58, "Identification of Japanese Naval Vessels" (War Department, December 1941,
-`https://archive.org/details/Fm30-58-nsia`), has only solid black silhouettes: Kaga's overhead outline with
-three gun positions a side, the same drawing again for Akagi with her island on the wrong side, and a side view
-alone for the Soryu class. Their records are put together from the written record instead
-(`src/ui/chart/ships/records/carrierFromRecord.ts`), each part marked `offPlan`, and are to be replaced
-by tracings when a plan turns up.
+No plan of Akagi, Kaga, Soryu or Hiryu as they were in 1941-42 has been found. ONI 41-42 as scanned was printed
+after Midway and has no sheet for them; FM 30-58 (War Department, December 1941,
+`https://archive.org/details/Fm30-58-nsia`) has only solid black silhouettes of their prewar fits; the Hiraga
+archive at the University of Tokyo has only 1920s design drawings of Akagi and Kaga. Their records are put together
+from the written record (`src/ui/chart/ships/records/carrierFromRecord.ts`), each part marked `offPlan`, and
+brought nearer the ships with photographs (11 December 2026), each part read from a photograph marked with it:
+Kaga's and Soryu's flight decks are traced from corrected overhead photographs (a 1930s aerial of Kaga; a B-17
+photograph of Soryu at Midway); Akagi's and Hiryu's heights and islands are read from square-on broadsides.
+Akagi's high oblique (NH 73059) was corrected and not used: equally good fits put her island 17 m apart.
 
-Shinano and the Chitose class as carriers have no plan either, and are still likenesses of their types (Yamato
-and Taiho, once here too, are now drawn from Commons drawings). ONI 41-42 has no sheet for any of them (its page of "CV-CVE escort aircraft carriers", August 1943, has
-one side silhouette marked "probably Zuiho class" and no plan), and ONI 222-J of June 1945 covers only what was
-still afloat, which by then none of them was.
+Which ship each B-17 photograph of 4 June 1942 shows is argued over, and their 1942 captions name Akagi on all of
+them. Measured at each print's scale and by the island's side: A57576AC is Soryu (about 90% sure); 57576AC Akagi
+(about 85%); 75712AC, 14979AC and 3725AC one ship, probably Hiryu (about 70%: her island is to port and her deck
+markings are not Akagi's, but her deck measures 232 m against Hiryu's 217); 26374AC is not identified.
+
+Shinano is drawn from the Imperial Navy's own general arrangement in the National Diet Library, which draws no
+guns. The Chitose class as carriers has no plan, and is still a likeness of its type.
 
 A sheet's side view is cut to the same width as its plan, with the ruled height lines and the frame's top edge in
 it: the script finds the waterline and the scale from those lines.
