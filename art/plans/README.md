@@ -128,7 +128,7 @@ brackets after it. Within a tier, classes are listed in name order, not ranked.
    are read off the plan over a grid of hundredths of her length, as simple shapes, with heights from the side
    view. Light guns, boats and booms are mostly left out. Akatsuki, Akizuki, Aoba, Asashio (Kagero, Yugumo),
    Alaska, Atlanta, Baltimore, Benson (Gleaves), Chitose, Cleveland, Essex, Farragut, Fubuki, Furutaka, Gridley (Bagley, Benham,
-   Sims), Hatsuharu, Illustrious (Indomitable), Independence, Iowa, Ise as a hybrid carrier, Kent
+   Sims), Hatsuharu, Illustrious (Indomitable), Independence, Iowa, Kaga (her flight deck traced from a corrected overhead photograph of about 1936, the rest still from her written record), Ise as a hybrid carrier, Kent
    (Canberra), Leander, London (Devonshire, Shropshire, Sussex; and Norfolk, Dorsetshire), Mahan, Mizuho (Nisshin), Mogami as an aircraft cruiser, Maya as an anti-aircraft cruiser (her unmodernised record with the rebuild marked `offPlan`), Mutsuki, Nagara (Abukuma), Nagato (Mutsu),
    New Orleans (Tuscaloosa; from Vincennes's builder's plans, all but the after superstructure's breadths traced), Northampton, Pennsylvania (Arizona), Pensacola, Portland (Indianapolis), Porter, Revenge,
    Saratoga as rebuilt (put together from Lexington's record and her 1944 camouflage drawing's side views, having no plan of her own), Sendai (Jintsu), Shiratsuyu, Taiho, Tennessee as rebuilt (California), Tenryu,
@@ -148,7 +148,7 @@ brackets after it. Within a tier, classes are listed in name order, not ranked.
    defeats the tracer, or it draws a deck with no hull under it, so everything is read off it over the grid.
    Brooklyn (St. Louis), Fletcher.
 4. **From the written record.** No plan to trace; put together from recorded dimensions and descriptions, each
-   part marked `offPlan` (`carrierFromRecord.ts`; see "No plan" below). Akagi, Hiryu, Kaga, Soryu.
+   part marked `offPlan` (`carrierFromRecord.ts`; see "No plan" below). Akagi, Hiryu, Soryu.
 5. **Likeness of her type.** No record: every other class is drawn as a generic ship of her type until she is
    traced.
 
