@@ -522,6 +522,21 @@ const SOURCES: Record<string, Source> = {
     ],
   },
   // A small line drawing, enlarged fourfold so its lines are wide enough to follow.
+  java: {
+    // The Navy's "Hr.Ms. Java en Sumatra, Algemeen plan (na verbouwing)", 1:200 (Nationaal Archief 4.MST inv. 3529,
+    // public domain): her top view after her refit of the 1930s, cut from the 5,000-pixel scan as it is, level, outside
+    // her outline painted out. A line drawing.
+    file: 'java-nlna-1937.png',
+    centre: 400,
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   kaga: {
     // A photograph, not a drawing: Commons "Kaga Reconstruction overhead.jpg" (public domain), corrected to a true
     // overhead and scaled to her flight deck's recorded 248.55 by 30.48 metres, the sea painted out to paper
