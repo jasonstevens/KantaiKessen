@@ -1,5 +1,8 @@
 import type { ShipRecord } from '../record.ts'
 
+const LINOLEUM =
+  "SnowCloudInSummer's drawing of Shigure in December 1944 (Wikimedia Commons, \"Fig of IJN DD Shigure(II) in 1944.gif\", CC BY-SA 3.0), a plan in flat colours, which lays brown linoleum on her upper deck from 6.9 to 31 hundredths of her length and on her forecastle from 68 to 87.4, and leaves the rest bare steel. The manual's plan doesn't show her decks' finish"
+
 /**
  * The Shiratsuyu class, from the shaded plan in ONI 41-42 of April 1943, which calls it the Shigure class
  * (`art/plans/README.md`): a twin 5-inch gun house forward, a twin and a single aft, two funnels and two
@@ -19,6 +22,10 @@ export const shiratsuyu: ShipRecord = {
     // The upper deck from end to end, and the forecastle.
     { kind: 'deck', id: 'upper', surface: 'steel', z0: 6, z: 9, hull: { from: 0, to: 100, inset: 0.1 } },
     { kind: 'deck', id: 'forecastle', surface: 'steel', z0: 9, z: 16, hull: { from: 66, to: 100, inset: 0.1 } },
+    // Brown linoleum on the upper deck aft, round the after guns, and on the forecastle from the bridge to
+    // just forward of the first gun; the rest of her deck bare steel.
+    { kind: 'deck', id: 'lino', surface: 'linoleum', z0: 6, z: 9.05, hull: { from: 6.9, to: 31, inset: 0.35 }, offPlan: { plan: 'added', what: 'its linoleum', source: LINOLEUM } },
+    { kind: 'deck', id: 'forecastleLino', surface: 'linoleum', z0: 9, z: 16.05, hull: { from: 68, to: 87.4, inset: 0.4 }, offPlan: { plan: 'added', what: 'its linoleum', source: LINOLEUM } },
     { kind: 'chain', on: 'forecastle', points: [[91.5, -0.5], [97, -0.7]] },
     { kind: 'chain', on: 'forecastle', points: [[91.5, 0.5], [97, 0.7]] },
     // The main battery: a twin gun house forward, and aft a twin trained aft and a single trained forward.

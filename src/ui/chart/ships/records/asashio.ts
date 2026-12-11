@@ -1,5 +1,8 @@
 import type { ShipRecord } from '../record.ts'
 
+const LINOLEUM =
+  "the Imperial Navy's practice for her destroyers' decks, as the colour drawings of her sisters show it: SnowCloudInSummer's Shigure of December 1944 (Wikimedia Commons, \"Fig of IJN DD Shigure(II) in 1944.gif\", CC BY-SA 3.0) and MacMoreno's Kagero class (Wikimedia Commons, \"Kager\u014d class destroyer outline and drawing.png\", CC BY-SA 4.0) both lay brown linoleum on the upper deck from a few feet forward of her stern to about the after deckhouse, and on the forecastle from the bridge to just forward of the first gun, and leave the rest bare steel. The manual's plan doesn't show her decks' finish; the stations here are her own guns' and deckhouses'"
+
 /**
  * The Asashio class, from the shaded plan in ONI 41-42 of April 1943 (`art/plans/README.md`), and the Kagero
  * class with her: the sheet says the Kagero class is "believed similar", and the manual has no plan of its
@@ -18,6 +21,10 @@ export const asashio: ShipRecord = {
     // The upper deck from end to end, the forecastle from the bridge to the bow, and the after deckhouse.
     { kind: 'deck', id: 'upper', surface: 'steel', z0: 6, z: 8, hull: { from: 0, to: 100, inset: 0.12 } },
     { kind: 'deck', id: 'forecastle', surface: 'steel', z0: 8, z: 16, hull: { from: 70.5, to: 100, inset: 0.12 } },
+    // Brown linoleum on the upper deck aft, round the after guns, and on the forecastle from the bridge to
+    // just forward of the first gun; the rest of her deck bare steel.
+    { kind: 'deck', id: 'lino', surface: 'linoleum', z0: 6, z: 8.05, hull: { from: 6, to: 25, inset: 0.35 }, offPlan: { plan: 'added', what: 'its linoleum', source: LINOLEUM } },
+    { kind: 'deck', id: 'forecastleLino', surface: 'linoleum', z0: 8, z: 16.05, hull: { from: 70.5, to: 88.5, inset: 0.4 }, offPlan: { plan: 'added', what: 'its linoleum', source: LINOLEUM } },
     { kind: 'chain', on: 'forecastle', points: [[91.2, -0.1], [94.8, -0.95]] },
     { kind: 'chain', on: 'forecastle', points: [[91.2, 0.1], [94.8, 1.15]] },
     { kind: 'block', id: 'afterHouse', rect: [25, 39, -2, 2], z0: 8, z: 14, colour: 'upper', receives: true },

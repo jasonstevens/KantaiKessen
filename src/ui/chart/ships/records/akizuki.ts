@@ -1,5 +1,8 @@
 import type { ShipRecord } from '../record.ts'
 
+const LINOLEUM =
+  "the Imperial Navy's practice for her destroyers' decks, as the colour drawings of her sisters show it: SnowCloudInSummer's Shigure of December 1944 (Wikimedia Commons, \"Fig of IJN DD Shigure(II) in 1944.gif\", CC BY-SA 3.0) and MacMoreno's Kagero class (Wikimedia Commons, \"Kager\u014d class destroyer outline and drawing.png\", CC BY-SA 4.0) both lay brown linoleum on the upper deck from a few feet forward of her stern to about the after deckhouse, and on the forecastle from the bridge to just forward of the first gun, and leave the rest bare steel. The manual's plan doesn't show her decks' finish; the stations here are her own guns' and deckhouses'"
+
 /**
  * The Akizuki class, from the shaded plan in ONI 41-42 of March 1943 (`art/plans/README.md`), which had not yet
  * learned her name and calls her "DD UN-1": four twin 3.9-inch gun houses, two forward and two aft, one broad
@@ -19,6 +22,10 @@ export const akizuki: ShipRecord = {
     // The upper deck from end to end, and the forecastle.
     { kind: 'deck', id: 'upper', surface: 'steel', z0: 6, z: 9, hull: { from: 0, to: 100, inset: 0.1 } },
     { kind: 'deck', id: 'forecastle', surface: 'steel', z0: 9, z: 16, hull: { from: 65, to: 100, inset: 0.1 } },
+    // Brown linoleum on the upper deck aft, round the after guns, and on the forecastle from the bridge to
+    // just forward of the first gun; the rest of her deck bare steel.
+    { kind: 'deck', id: 'lino', surface: 'linoleum', z0: 6, z: 9.05, hull: { from: 6, to: 37, inset: 0.35 }, offPlan: { plan: 'added', what: 'its linoleum', source: LINOLEUM } },
+    { kind: 'deck', id: 'forecastleLino', surface: 'linoleum', z0: 9, z: 16.05, hull: { from: 65, to: 85, inset: 0.4 }, offPlan: { plan: 'added', what: 'its linoleum', source: LINOLEUM } },
     { kind: 'chain', on: 'forecastle', points: [[91, -0.5], [96.5, -0.7]] },
     { kind: 'chain', on: 'forecastle', points: [[91, 0.5], [96.5, 0.7]] },
     // The four gun houses, the inner of each pair a deck higher.
