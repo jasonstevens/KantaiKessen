@@ -3,6 +3,13 @@
   "class": "omaha",
   "navy": "unitedStates",
   "commissioned": "1924-04-19",
+  "refits": [
+    {
+      "class": "omaha-ten-gun",
+      "from": "1942-01-01",
+      "days": 14
+    }
+  ],
   "sensors": [
     {
       "sensor": "usn-sc",
@@ -24,7 +31,8 @@
   },
   "sources": [
     "Wikipedia, \"USS Trenton (CL-11)\": commissioning and fate.",
-    "Dictionary of American Naval Fighting Ships, \"Trenton\" (CL-11), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs."
+    "Dictionary of American Naval Fighting Ships, \"Trenton\" (CL-11), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs.",
+    "Navypedia (navypedia.org), \"OMAHA light cruisers (1923-1925)\" (read from the Internet Archive copy, as the class file cites): the lower after pair of 6 in landed in 1942 in the ships that still had it."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Her lower after pair of 6 in guns was landed in 1942 (Navypedia, by year only; Wikipedia, after Terzibashitsch, says \"after 1940\"), which takes her from the omaha class to omaha-ten-gun. No source found gives the day or the yard, and DANFS records no yard period for her between December 1941, at Balboa, and her stop at San Francisco in August 1944. The refit opens on 1 January 1942, the earliest the source allows, for her first stay at a yard after it; its 14 days are judged for landing two guns and plating their ports (UNSURE). UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

@@ -3,6 +3,13 @@
   "class": "omaha",
   "navy": "unitedStates",
   "commissioned": "1923-11-03",
+  "refits": [
+    {
+      "class": "omaha-ten-gun",
+      "from": "1942-01-01",
+      "days": 14
+    }
+  ],
   "sensors": [
     {
       "sensor": "usn-sc",
@@ -24,7 +31,9 @@
   },
   "sources": [
     "Wikipedia, \"USS Concord (CL-10)\": commissioning and fate.",
-    "Dictionary of American Naval Fighting Ships, \"Concord\" (CL-10), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs."
+    "Dictionary of American Naval Fighting Ships, \"Concord\" (CL-10), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs.",
+    "Navypedia (navypedia.org), \"OMAHA light cruisers (1923-1925)\" (read from the Internet Archive copy, as the class file cites): the lower after pair of 6 in landed in 1942 in the ships that still had it.",
+    "Naval History and Heritage Command Online Library, \"USS Concord (CL-10), 1923-1947\" (ibiblio.org/hyperwar/OnlineLibrary/photos/sh-usn/usnsh-c/cl10.htm), and NavSource, \"CL-10 USS Concord\" (navsource.net/archives/04/010/04010.htm): photographs of her at the Mare Island Navy Yard, 7 and 9 February 1942."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Her lower after pair of 6 in guns was landed in 1942 (Navypedia, by year only; Wikipedia, after Terzibashitsch, says \"after 1940\"), which takes her from the omaha class to omaha-ten-gun. No source found gives the day or the yard. The refit opens on 1 January 1942, the earliest the source allows, and so falls in the overhaul she was in when the war began, completed \"early in February 1942\" (DANFS), her only yard period on record that year; Bureau of Ships photographs of her at the Mare Island Navy Yard on 7 and 9 February 1942 (19-N-28436, 19-N-28439) mark its end. Its 14 days are judged for landing two guns and plating their ports (UNSURE). UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }
