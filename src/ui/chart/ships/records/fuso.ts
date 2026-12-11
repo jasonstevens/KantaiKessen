@@ -9,7 +9,9 @@ import type { Part, Point, ShipRecord } from '../record.ts'
  * set on each by its blast bags, the casemates, mounts and searchlights at their centres. Heights are from its side
  * view, at 4.69 pixels to the foot (the drawing's scale of 213 metres). The pagoda's tiers hide one another from
  * above: their fore and aft reach and heights are the side view's, their breadths stepped in between the plan's
- * widest level and its compass platform. Small deck fittings and the rigging are left out (`leftOut`).
+ * widest level and its compass platform. Its decks are the drawing's three finishes: planking (pale tan), linoleum
+ * (brown, ruled along her: the quarterdeck and the compass platform) and steel (grey). Small deck fittings and the
+ * rigging are left out (`leftOut`).
  */
 
 /** The first turret's gun house, from its blast bags at 0: x aft (-) and forward, y out from her centre line. */
@@ -54,11 +56,12 @@ export const fuso: ShipRecord = {
   ],
   hullZ: 10,
   parts: [
-    // The quarterdeck astern, which the drawing colours brown, not planked, out to her side.
+    // The quarterdeck astern, out to her side: linoleum, which the drawing colours brown and rules fore and aft, not
+    // planked.
     {
       kind: 'deck',
       id: 'quarterdeck',
-      surface: 'steel',
+      surface: 'linoleum',
       z0: 10,
       z: 12,
       half: [[0.05, 0], [0.3, 0.63], [1, 0.9], [2, 1.45], [4, 2.16], [6, 2.74], [8, 3.23], [10, 3.75], [12, 4.18], [13.4, 4.4], [13.4, 0]],
@@ -167,7 +170,8 @@ export const fuso: ShipRecord = {
     { kind: 'block', half: [[60.6, 0], [60.6, 1.4], [64.0, 1.4], [64.0, 0]], z0: 76, z: 83, colour: 'upper', receives: true },
     { kind: 'block', half: [[59.9, 0], [59.9, 1.5], [64.1, 1.5], [64.1, 0]], z0: 83, z: 95, colour: 'upper', receives: true },
     { kind: 'block', half: [[60.4, 0], [60.4, 1.3], [64.6, 1.3], [64.6, 0]], z0: 95, z: 103, colour: 'upper', receives: true },
-    { kind: 'block', half: [[60.46, 0], [60.46, 1.04], [64.44, 1.04], [64.44, 0]], z0: 103, z: 114, colour: 'upperLight', receives: true },
+    // The compass platform on top, its deck linoleum: the drawing's dark brown between the fittings on its roof.
+    { kind: 'deck', id: 'compassPlatform', surface: 'linoleum', half: [[60.46, 0], [60.46, 1.04], [64.44, 1.04], [64.44, 0]], z0: 103, z: 114 },
     { kind: 'block', circle: [63.0, 0, 0.65], z0: 114, z: 120, colour: 'upperLight' },
     { kind: 'mast', x: 61.9, y: 0, legs: [], z: 131, platform: 0.3, platformZ: 120 },
     // Forward of the pagoda, the platform over the second turret's rear with its searchlights and triple 25 mm mounts.
