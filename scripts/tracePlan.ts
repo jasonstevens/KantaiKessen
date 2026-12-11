@@ -319,11 +319,16 @@ const SOURCES: Record<string, Source> = {
     ],
   },
   fletcher: {
-    file: 'fletcher-fm-30-50-1943.jpg',
+    // Sigsbee's (DD-502) booklet of general plans of 12 January 1944 (Internet Archive, public domain): the main deck
+    // plan with the superstructure deck sheet's plans laid over it inside her deck edge from the after deckhouse to the
+    // bridge, in register by frame numbers and the centre line, each reduced to 18 pixels a frame (about 10.2 to the
+    // foot), outside her deck edge painted out.
+    file: 'fletcher-archive-1944.png',
+    centre: 260,
     blur: 1,
-    paper: 120,
+    paper: 200,
     tolerance: 0.6,
-    spars: 6,
+    spars: 3,
     levels: [
       { name: 'paper', tone: 120, side: 'above', minArea: 30 },
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
