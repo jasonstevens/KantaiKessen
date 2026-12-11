@@ -912,6 +912,22 @@ const SOURCES: Record<string, Source> = {
   // Arizona's booklet of general plans, after her 1929-31 modernisation (NARA, public domain): the main, upper and
   // superstructure deck plans laid over one another in register, a line drawing at about 7.3 pixels to a foot. Its
   // side view draws her below the waterline too, with no rule under her, so heights are read from it by hand.
+  oyodo: {
+    // NH 86298 (Naval History and Heritage Command, on Wikimedia Commons; public domain): a line drawing of her plan
+    // and profile as completed. The photograph turned 0.33 degrees level, the plan and the profile cut to the same
+    // columns, the bow-on view drawn over her stern in the profile painted out. Full size.
+    file: 'oyodo-commons-1943.png',
+    // Her centre line, midway between her sides along her length.
+    centre: 263,
+    blur: 1,
+    paper: 150,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 150, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   pennsylvania: {
     file: 'pennsylvania-commons-1941.png',
     // The centre line the plans print, level across the sheet.
