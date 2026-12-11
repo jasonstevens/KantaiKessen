@@ -13,6 +13,8 @@ export interface Paint {
   upper: string
   /** A carrier's flight deck. */
   flight: string
+  /** Linoleum on a steel deck. Only Japanese records lay it; another navy's is her steel deck's paint. */
+  linoleum: string
   /** Lines drawn on the deck: lifts, tubes, catapults, hatches. */
   trim: string
   /** Aircraft on a carrier's deck. */
@@ -70,22 +72,22 @@ const DARK_TRIM = 'rgba(20, 24, 28, 0.6)'
 
 /** A ship's paint on a day. */
 export function paintOf(navy: Navy, type: ShipType, time: number): Paint {
-  if (MERCHANT.has(type)) return { deck: COLOUR.merchantDeck, upper: COLOUR.merchantGrey, flight: COLOUR.merchantDeck, trim: COLOUR.canvas, aircraft: '#c9cdd0' }
+  if (MERCHANT.has(type)) return { deck: COLOUR.merchantDeck, upper: COLOUR.merchantGrey, flight: COLOUR.merchantDeck, linoleum: COLOUR.merchantDeck, trim: COLOUR.canvas, aircraft: '#c9cdd0' }
   if (navy === 'unitedStates') {
-    if (type === 'submarine') return { deck: COLOUR.boatBlack, upper: '#34383c', flight: COLOUR.boatBlack, trim: LIGHT_TRIM, aircraft: '#c9cdd0' }
+    if (type === 'submarine') return { deck: COLOUR.boatBlack, upper: '#34383c', flight: COLOUR.boatBlack, linoleum: COLOUR.boatBlack, trim: LIGHT_TRIM, aircraft: '#c9cdd0' }
     const upper = time >= US_NAVY_BLUE_FROM ? COLOUR.usNavyBlue5N : time >= US_SEA_BLUE_FROM ? COLOUR.usSeaBlue5S : COLOUR.usDarkGray5D
     // Aircraft in blue-grey over light grey, and from 1943 sea blue: light enough either way to stand off the deck.
-    return { deck: COLOUR.deckBlue20B, upper: lighter(upper), flight: COLOUR.flightDeckStain21, trim: LIGHT_TRIM, aircraft: '#8fa0ad' }
+    return { deck: COLOUR.deckBlue20B, upper: lighter(upper), flight: COLOUR.flightDeckStain21, linoleum: COLOUR.deckBlue20B, trim: LIGHT_TRIM, aircraft: '#8fa0ad' }
   }
   if (navy === 'japan') {
-    if (type === 'submarine') return { deck: '#3a3d40', upper: COLOUR.boatBlack, flight: '#3a3d40', trim: LIGHT_TRIM, aircraft: '#c9cdd0' }
+    if (type === 'submarine') return { deck: '#3a3d40', upper: COLOUR.boatBlack, flight: '#3a3d40', linoleum: '#3a3d40', trim: LIGHT_TRIM, aircraft: '#c9cdd0' }
     const deck = CAPITAL.has(type) ? COLOUR.ijnPlanking : type === 'fleetCarrier' || type === 'lightCarrier' || type === 'escortCarrier' ? COLOUR.ijnGrey : COLOUR.ijnLinoleum
-    return { deck, upper: COLOUR.ijnGrey, flight: time >= IJN_DECK_GREEN_FROM ? COLOUR.ijnDeckGreen : COLOUR.ijnPlanking, trim: DARK_TRIM, aircraft: '#d6d6c8' }
+    return { deck, upper: COLOUR.ijnGrey, flight: time >= IJN_DECK_GREEN_FROM ? COLOUR.ijnDeckGreen : COLOUR.ijnPlanking, linoleum: COLOUR.ijnLinoleum, trim: DARK_TRIM, aircraft: '#d6d6c8' }
   }
-  if (type === 'submarine') return { deck: '#33373a', upper: COLOUR.boatBlack, flight: '#33373a', trim: LIGHT_TRIM, aircraft: '#c9cdd0' }
+  if (type === 'submarine') return { deck: '#33373a', upper: COLOUR.boatBlack, flight: '#33373a', linoleum: '#33373a', trim: LIGHT_TRIM, aircraft: '#c9cdd0' }
   const upper = navy === 'netherlands' ? COLOUR.dutchGrey : COLOUR.admiralty507B
   const planked = CAPITAL.has(type) || CRUISER.has(type)
-  return { deck: planked ? COLOUR.bleachedWood : COLOUR.steelDeck, upper, flight: COLOUR.steelDeck, trim: planked ? DARK_TRIM : LIGHT_TRIM, aircraft: '#8d9488' }
+  return { deck: planked ? COLOUR.bleachedWood : COLOUR.steelDeck, upper, flight: COLOUR.steelDeck, linoleum: COLOUR.steelDeck, trim: planked ? DARK_TRIM : LIGHT_TRIM, aircraft: '#8d9488' }
 }
 
 /** A paint a little lighter, for upperworks that would otherwise be lost against a deck of nearly the same colour. */

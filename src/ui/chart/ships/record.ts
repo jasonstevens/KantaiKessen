@@ -19,13 +19,15 @@ export interface ShipColours {
   steel: string
   /** A carrier's flight deck. */
   flight: string
+  /** Linoleum laid on a steel deck: the Japanese ships' superstructure decks. */
+  linoleum: string
   /** Aircraft on deck. */
   aircraft: string
   /** The canvas bags round the roots of her heavy guns. */
   bag: string
 }
 
-export type Surface = 'flight' | 'planking' | 'steel'
+export type Surface = 'flight' | 'linoleum' | 'planking' | 'steel'
 
 /** One of several ways to give an outline. */
 interface Shape {

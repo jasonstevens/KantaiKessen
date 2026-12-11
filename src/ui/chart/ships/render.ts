@@ -308,6 +308,10 @@ const SURFACES: Record<Surface, (context: CanvasRenderingContext2D, env: Env, po
     context.fillStyle = wear
     context.fillRect(box.x0, box.y0, box.x1 - box.x0, box.y1 - box.y0)
   },
+  // Linoleum is laid in sheets fore and aft, held down by brass strips along their seams.
+  linoleum(context, env, poly) {
+    ruled(context, env, boxOf(poly), 0.9, true, 'rgba(214, 178, 106, 0.32)', 0.04)
+  },
   // Planks run fore and aft, with butts scattered along them.
   planking(context, env, poly) {
     const box = boxOf(poly)
@@ -559,7 +563,7 @@ export function build(ship: ShipRecord, paint: ShipColours, options: DrawOptions
         case 'deck': {
           const poly = part.hull ? hullOutline(ship.hull, part.hull.from, part.hull.to, part.hull.inset) : part.half ? bothSides(part.half) : part.poly
           if (!poly) throw new Error(`${ship.name}'s deck ${part.id} has no outline`)
-          const colour = part.surface === 'flight' ? paint.flight : part.surface === 'planking' ? paint.deck : paint.steel
+          const colour = part.surface === 'flight' ? paint.flight : part.surface === 'linoleum' ? paint.linoleum : part.surface === 'planking' ? paint.deck : paint.steel
           const item = add(poly, part.z0, part.z, (context, env) => {
             flat(context, env, poly, colour, {
               bevel: 0.7,

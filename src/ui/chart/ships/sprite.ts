@@ -43,7 +43,7 @@ let scratch: HTMLCanvasElement | undefined
 
 /** The paints a ship is drawn in, from her navy's paint for her kind and the date. */
 export function coloursOf(paint: Paint): ShipColours {
-  return { side: paint.upper, upper: paint.upper, deck: paint.deck, steel: shade(paint.upper, -0.1), flight: paint.flight, aircraft: paint.aircraft, bag: '#d6cfba' }
+  return { side: paint.upper, upper: paint.upper, deck: paint.deck, steel: shade(paint.upper, -0.1), flight: paint.flight, linoleum: paint.linoleum, aircraft: paint.aircraft, bag: '#d6cfba' }
 }
 
 /** A flight deck's extent in a record, to park aircraft on. */
