@@ -6,13 +6,16 @@
   "joins": {
     "date": "1945-03-20",
     "base": "kure",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "fate": {
-    "kind": "survived"
+    "kind": "survived",
+    "date": "1945-11-30",
+    "how": "A minesweeper and ferry under the occupation, then a Maritime Safety Agency patrol ship"
   },
   "sources": [
-    "Wikipedia, \"Ukuru class escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Ukuru class escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort Shiga: Tabular Record of Movement\", https://www.combinedfleet.com/Shiga_t.htm: completion, first assignment, fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement (combinedfleet.com): completed at the Sasebo Navy Yard on 20 March 1945, assigned to the Kure Naval District and attached to the Kure Guard Unit for working up: she joins at Kure."
 }

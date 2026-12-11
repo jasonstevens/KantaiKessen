@@ -6,15 +6,16 @@
   "joins": {
     "date": "1943-08-10",
     "base": "kure",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
-    "date": "1944-05-24",
-    "how": "Sunk by USS Gato on 24 May 1944, East China Sea"
+    "date": "1943-11-23",
+    "how": "Torpedoed by USS Gudgeon in the East China Sea"
   },
   "sources": [
-    "Wikipedia, \"Etorofu class escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Etorofu class escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort Wakamiya: Tabular Record of Movement\", https://www.combinedfleet.com/Wakamiya_t.htm: completion, first assignment, fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement (combinedfleet.com): completed at Mitsui, Tamano, on 10 August 1943 and registered in the Kure Naval District, arriving at Kure the next day: she joins at Kure. Sunk on 23 November 1943 by USS Gudgeon (the data had 24 May 1944 by USS Gato)."
 }

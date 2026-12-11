@@ -6,13 +6,16 @@
   "joins": {
     "date": "1944-07-31",
     "base": "kure",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "fate": {
-    "kind": "survived"
+    "kind": "survived",
+    "date": "1945-11-30",
+    "how": "A repatriation ship and weather ship; a Maritime Safety Agency patrol ship from 1954 until 1965"
   },
   "sources": [
-    "Wikipedia, \"Ukuru class escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Ukuru class escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort Ukuru: Tabular Record of Movement\", https://www.combinedfleet.com/Ukuru_t.htm: completion, first assignment, fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement (combinedfleet.com): completed at Nippon Kokan, Tsurumi, on 31 July 1944, registered in the Sasebo Naval District and attached to the Kure Guard Unit, based at Saeki: she joins at Kure (she worked up at Yokosuka first, from 5 August)."
 }

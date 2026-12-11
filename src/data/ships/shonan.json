@@ -6,15 +6,16 @@
   "joins": {
     "date": "1944-07-13",
     "base": "kure",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
     "date": "1945-02-25",
-    "how": "Sunk by USS Hoe at south of Hainan Island, 25 February 1945"
+    "how": "Torpedoed by USS Hoe south of Hainan"
   },
   "sources": [
-    "Wikipedia, \"Hiburi class escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Hiburi class escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort Shonan: Tabular Record of Movement\", https://www.combinedfleet.com/ShonanE_t.htm: completion, first assignment, fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement (combinedfleet.com): completed at Hitachi, Sakurajima (Osaka), on 13 July 1944, registered in the Kure Naval District and assigned to the Kure Guard Unit: she joins at Kure."
 }

@@ -6,13 +6,16 @@
   "joins": {
     "date": "1945-01-10",
     "base": "kure",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "fate": {
-    "kind": "survived"
+    "kind": "survived",
+    "date": "1945-11-20",
+    "how": "Under repair at Sasebo at the surrender; struck in November 1945 and scrapped there in 1947"
   },
   "sources": [
-    "Wikipedia, \"Hiburi class escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Hiburi class escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort SAKITO: Tabular Record of Movement\", https://www.combinedfleet.com/Sakito_t.htm: completion, first assignment, fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement (combinedfleet.com): completed at Hitachi, Sakurajima (Osaka), on 10 January 1945 and attached to the Kure Guard Unit for working up: she joins at Kure."
 }

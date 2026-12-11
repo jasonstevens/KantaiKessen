@@ -6,15 +6,16 @@
   "joins": {
     "date": "1943-07-31",
     "base": "kure",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
     "date": "1943-09-02",
-    "how": "Sunk by USS Snapper on 2 September 1943, Philippine Sea"
+    "how": "Torpedoed by USS Snapper north of Truk"
   },
   "sources": [
-    "Wikipedia, \"Etorofu class escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Etorofu class escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort Mutsure: Tabular Record of Movement\", https://www.combinedfleet.com/Mutsure_t.htm: completion, first assignment, fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement (combinedfleet.com): completed at Hitachi, Sakurajima (Osaka), on 31 July 1943 and attached to the Kure Naval District, arriving at Kure on 1 August: she joins at Kure."
 }

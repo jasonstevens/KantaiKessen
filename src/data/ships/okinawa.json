@@ -6,15 +6,16 @@
   "joins": {
     "date": "1944-08-16",
     "base": "kure",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
-    "date": "1944-11-05",
-    "how": "Okinawa was damaged by a bomb in an air attack by P-38s while escorting TA no"
+    "date": "1945-07-30",
+    "how": "Capsized at Maizuru after a near miss from Task Force 38 aircraft; raised and scrapped in 1948"
   },
   "sources": [
-    "Wikipedia, \"Ukuru class escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Ukuru class escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort Okinawa: Tabular Record of Movement\", https://www.combinedfleet.com/Okinawa_t.htm: completion, first assignment, fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement (combinedfleet.com): completed at Nippon Kokan, Tsurumi, on 16 August 1944, registered in the Maizuru Naval District and attached to the Kure Guard Unit, later at Saeki: she joins at Kure. Lost on 30 July 1945; the data had her sunk on 5 November 1944, when she was only damaged."
 }

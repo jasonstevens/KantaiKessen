@@ -6,15 +6,16 @@
   "joins": {
     "date": "1944-12-30",
     "base": "kure",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "fate": {
-    "kind": "sunk",
-    "date": "1945-04-09",
-    "how": "Uku struck a mine on 9 April 1945 and was damaged"
+    "kind": "survived",
+    "date": "1945-10-05",
+    "how": "Damaged by aircraft and a mine in 1945; a repatriation ship, ceded to the United States in 1947 and scrapped"
   },
   "sources": [
-    "Wikipedia, \"Ukuru class escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Ukuru class escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort Uku: Tabular Record of Movement\", https://www.combinedfleet.com/Uku_t.htm: completion, first assignment, fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement (combinedfleet.com): completed at the Sasebo Navy Yard on 30 December 1944, registered in the Kure Naval District and attached to the Kure Guard Unit at Saeki Bay: she joins at Kure. She survived the war (the data had her sunk by a mine on 9 April 1945; the record has her damaged by aircraft on 27 April and by a mine off Futaoi, but repaired)."
 }

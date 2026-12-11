@@ -6,13 +6,16 @@
   "joins": {
     "date": "1945-04-26",
     "base": "kure",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "fate": {
-    "kind": "survived"
+    "kind": "survived",
+    "date": "1945-10-05",
+    "how": "Struck in October 1945 and scrapped in 1947"
   },
   "sources": [
-    "Wikipedia, \"Ukuru class escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Ukuru class escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort Takane: Tabular Record of Movement\", https://www.combinedfleet.com/Takane_t.htm: completion, first assignment, fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement (combinedfleet.com): completed at Mitsui, Tamano, on 26 April 1945, attached to the Kure Naval District and assigned to the Kure Guard Unit's anti-submarine training force, arriving at Kure on 28 April: she joins at Kure."
 }
