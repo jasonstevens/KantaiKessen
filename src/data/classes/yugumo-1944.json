@@ -1,0 +1,106 @@
+{
+  "name": "Yugumo class (1944)",
+  "navy": "japan",
+  "type": "destroyer",
+  "asOf": "1943-11-27",
+  "displacement": {
+    "standardTons": 2077,
+    "fullLoadTons": 2520
+  },
+  "dimensions": {
+    "lengthM": 119.17,
+    "beamM": 10.8,
+    "draughtM": 3.76
+  },
+  "machinery": {
+    "shaftHorsepower": 52000,
+    "shafts": 2,
+    "boilers": 3,
+    "maxSpeedKnots": 35
+  },
+  "fuel": {
+    "tons": 600,
+    "enduranceNmi": 5000,
+    "atKnots": 18
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 3,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "ijn-12-7cm-50-3rd-year-type",
+      "barrels": 2,
+      "station": 0.13,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 75
+    },
+    {
+      "name": "2",
+      "gun": "ijn-12-7cm-50-3rd-year-type",
+      "barrels": 2,
+      "station": 0.77,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 75
+    },
+    {
+      "name": "3",
+      "gun": "ijn-12-7cm-50-3rd-year-type",
+      "barrels": 2,
+      "station": 0.88,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 75
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 4,
+      "barrels": 3,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 1,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "ijn-61cm-type-93",
+      "mounts": 2,
+      "tubes": 4,
+      "placing": "centreline",
+      "reloads": 8
+    }
+  ],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 228,
+  "sources": [
+    "Navypedia (navypedia.org), \"YUGUMO destroyers (1941-1944)\" (read from the Internet Archive copy of 6 December 2025): Yugumo to Onami as built with two twin 25 mm; Tamanami, Suzunami, Fujinami, Kishinami, Hayanami, Kiyonami, Okinami and Hamanami with three twin 25 mm and a Type 22 radar; Asashimo, Kiyoshimo, Hayashimo and Akishimo with four triple and one twin 25 mm and a Type 22 (and only two twin 12.7 cm, which the Japanese article contradicts); in 1943 Yugumo, Kazagumo, Makinami, Naganami and Onami a twin 25 mm and a Type 22 more; in 1944 some lost No. 2 mount for four triples (contradicted by the Japanese article).",
+    "Wikipedia (Japanese), \"夕雲型駆逐艦\", and the works it cites: two twin 25 mm as planned (一般計画要領書 p. 8), more in the ships completed later in the war; Kiyoshimo, completed May 1944, with a twin before the bridge, two triples abaft the fore funnel and two on the enlarged platform before the after funnel, four triple and one twin in all (写真日本の軍艦11 p. 121; 日本海軍全艦艇史 p. 630); the class was left out of the orders to land No. 2 mount for 25 mm, as photographs of Naganami, Asashimo and Okinami from late 1944 show (艦載兵装の変遷 p. 130; 歴群 睦月型 pp. 191-192); the Type 22 from late 1943 (森 1995, p. 164), Hayanami (July 1943) completed with it.",
+    "Wikipedia, \"Yūgumo-class destroyer\", and the works it cites.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), and M. J. Whitley, Destroyers of World War Two (1988), as remembered."
+  ],
+  "notes": "Asashimo, Hayashimo, Akishimo and Kiyoshimo as completed, November 1943 to May 1944 (Navypedia; Kiyoshimo's fit in the Japanese article): four triple and one twin 25 mm. Navypedia has these ships with No. 2 mount landed; the Japanese article, after photographs of Asashimo and others in late 1944, says the class kept it, and is followed: three twin 12.7 cm. The singles added in 1944 (twelve, and four 13.2 mm, Navypedia) are not modelled: no record found dates them (UNSURE). The rest is the yugumo class's."
+}

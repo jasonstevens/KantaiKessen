@@ -1,6 +1,6 @@
 {
   "name": "Tamanami",
-  "class": "yugumo",
+  "class": "yugumo-1943",
   "navy": "japan",
   "commissioned": "1943-04-30",
   "joins": {
@@ -20,7 +20,8 @@
     "how": "Torpedoed and sunk"
   },
   "sources": [
-    "Wikipedia, \"Japanese destroyer Tamanami\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese destroyer Tamanami\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Navypedia, \"YUGUMO destroyers (1941-1944)\": her light guns and radar as completed."
   ],
   "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

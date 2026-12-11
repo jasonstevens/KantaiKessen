@@ -1,6 +1,6 @@
 {
   "name": "Kiyonami",
-  "class": "yugumo",
+  "class": "yugumo-1943",
   "navy": "japan",
   "commissioned": "1943-01-25",
   "joins": {
@@ -13,7 +13,8 @@
     "date": "1943-07-20"
   },
   "sources": [
-    "Wikipedia, \"Japanese destroyer Kiyonami\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese destroyer Kiyonami\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Navypedia, \"YUGUMO destroyers (1941-1944)\": her light guns and radar as completed."
   ],
   "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
 }

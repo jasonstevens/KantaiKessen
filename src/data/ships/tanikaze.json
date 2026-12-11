@@ -2,19 +2,27 @@
   "name": "Tanikaze",
   "class": "kagero",
   "navy": "japan",
-  "commissioned": "1919-01-30",
+  "commissioned": "1941-04-25",
+  "refits": [
+    {
+      "class": "kagero-1944",
+      "from": "1943-11-06",
+      "days": 20
+    }
+  ],
   "sensors": [
     {
       "sensor": "ijn-type-22",
-      "from": "1944-04-01"
+      "from": "1943-11-26"
     }
   ],
   "fate": {
-    "kind": "survived",
-    "how": "Scrapped, after 1945"
+    "kind": "sunk",
+    "date": "1944-06-09"
   },
   "sources": [
-    "Wikipedia, \"Japanese destroyer Tanikaze (1918)\", and the works it cites: commissioning and fate, read from the article's summary box."
+    "Wikipedia, \"Japanese destroyer Tanikaze (1940)\", and the works it cites: commissioning and fate, read from the article's summary box.",
+    "combinedfleet.com, \"IJN Tanikaze: Tabular Record of Movement\" (tanika_t.htm): her refits and repairs."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Her commissioning and fate had been read from the wrong article, the destroyer Tanikaze of 1918; they are the Kagero's (her article and her record of movement: torpedoed by USS Harder on 9 June 1944). Her repair at Kure from 6 November 1943 to her sailing from Yokosuka on 26 November (her record of movement), in which No. 2 mount was \"probably\" landed for two triple 25 mm; her Type 22 is dated to its end (UNSURE)."
 }

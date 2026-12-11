@@ -3,10 +3,17 @@
   "class": "kagero",
   "navy": "japan",
   "commissioned": "1939-12-20",
+  "refits": [
+    {
+      "class": "kagero-1944",
+      "from": "1942-09-03",
+      "days": 438
+    }
+  ],
   "sensors": [
     {
       "sensor": "ijn-type-22",
-      "from": "1944-04-01"
+      "from": "1943-11-15"
     }
   ],
   "fate": {
@@ -14,7 +21,8 @@
     "date": "1944-10-27"
   },
   "sources": [
-    "Wikipedia, \"Japanese destroyer Shiranui (1938)\", and the works it cites: commissioning and fate, read from the article's summary box."
+    "Wikipedia, \"Japanese destroyer Shiranui (1938)\", and the works it cites: commissioning and fate, read from the article's summary box.",
+    "combinedfleet.com, \"IJN Shiranui: Tabular Record of Movement\" (shiran_t.htm): her refits and repairs."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Her repair at Maizuru after her torpedoing at Kiska, from 3 September 1942 to 15 November 1943 (her record of movement), in which No. 2 mount was landed for two triple 25 mm; taken as the whole refit. Her Type 22 radar is dated to its end by Navypedia's and the Japanese article's 1943-44 fitting (UNSURE)."
 }

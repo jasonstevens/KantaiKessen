@@ -3,10 +3,17 @@
   "class": "kagero",
   "navy": "japan",
   "commissioned": "1941-06-30",
+  "refits": [
+    {
+      "class": "kagero-1944",
+      "from": "1943-09-18",
+      "days": 30
+    }
+  ],
   "sensors": [
     {
       "sensor": "ijn-type-22",
-      "from": "1944-04-01"
+      "from": "1943-10-18"
     }
   ],
   "fate": {
@@ -14,7 +21,8 @@
     "date": "1945-04-07"
   },
   "sources": [
-    "Wikipedia, \"Japanese destroyer Hamakaze (1940)\", and the works it cites: commissioning and fate, read from the article's summary box."
+    "Wikipedia, \"Japanese destroyer Hamakaze (1940)\", and the works it cites: commissioning and fate, read from the article's summary box.",
+    "combinedfleet.com, \"IJN Hamakaze: Tabular Record of Movement\" (hamaka_t.htm): her refits and repairs."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Her repair at Kure from 18 September 1943 (her record of movement), in which No. 2 mount was \"probably\" landed for two triple 25 mm; it is back at Kure with Junyo on 27 October, so the 30 days are an estimate (UNSURE), and her Type 22 is dated to its end (UNSURE)."
 }

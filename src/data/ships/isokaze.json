@@ -3,10 +3,17 @@
   "class": "kagero",
   "navy": "japan",
   "commissioned": "1940-11-30",
+  "refits": [
+    {
+      "class": "kagero-1944",
+      "from": "1943-11-18",
+      "days": 41
+    }
+  ],
   "sensors": [
     {
       "sensor": "ijn-type-22",
-      "from": "1944-04-01"
+      "from": "1944-01-21"
     }
   ],
   "fate": {
@@ -14,7 +21,8 @@
     "date": "1945-04-07"
   },
   "sources": [
-    "Wikipedia, \"Japanese destroyer Isokaze (1939)\", and the works it cites: commissioning and fate, read from the article's summary box."
+    "Wikipedia, \"Japanese destroyer Isokaze (1939)\", and the works it cites: commissioning and fate, read from the article's summary box.",
+    "combinedfleet.com, \"IJN Isokaze: Tabular Record of Movement\" (isokaz_t.htm): her refits and repairs."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Her repair at Kure from 18 November 1943, ready to sail on 29 December (her record of movement), in which No. 2 mount was \"probably\" landed for two triple 25 mm. Her captain reported the radar's foundation fitted then and the set to come on 7 January 1944 and take two weeks to fit: dated 21 January (estimated)."
 }

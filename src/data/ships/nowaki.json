@@ -3,10 +3,17 @@
   "class": "kagero",
   "navy": "japan",
   "commissioned": "1941-04-28",
+  "refits": [
+    {
+      "class": "kagero-1944",
+      "from": "1943-12-16",
+      "days": 19
+    }
+  ],
   "sensors": [
     {
       "sensor": "ijn-type-22",
-      "from": "1944-04-01"
+      "from": "1944-01-04"
     }
   ],
   "fate": {
@@ -15,7 +22,8 @@
     "how": "Sunk with all hands by US cruisers and destroyers during the Battle of Leyte Gulf"
   },
   "sources": [
-    "Wikipedia, \"Japanese destroyer Nowaki (1940)\", and the works it cites: commissioning and fate, read from the article's summary box."
+    "Wikipedia, \"Japanese destroyer Nowaki (1940)\", and the works it cites: commissioning and fate, read from the article's summary box.",
+    "combinedfleet.com, \"IJN Nowaki: Tabular Record of Movement\" (nowaki_t.htm): her refits and repairs."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Her repair at Sasebo from 16 December 1943 to her sailing from Yokosuka on 4 January 1944 (her record of movement), in which No. 2 mount was \"probably\" landed for two triple 25 mm; her Type 22 is dated to its end (UNSURE)."
 }

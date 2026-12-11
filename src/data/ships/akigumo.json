@@ -3,10 +3,17 @@
   "class": "kagero",
   "navy": "japan",
   "commissioned": "1941-09-27",
+  "refits": [
+    {
+      "class": "kagero-1944",
+      "from": "1943-12-17",
+      "days": 33
+    }
+  ],
   "sensors": [
     {
       "sensor": "ijn-type-22",
-      "from": "1944-04-01"
+      "from": "1944-01-19"
     }
   ],
   "fate": {
@@ -15,7 +22,8 @@
     "how": "Torpedoed and sunk"
   },
   "sources": [
-    "Wikipedia, \"Japanese destroyer Akigumo (1941)\", and the works it cites: commissioning and fate, read from the article's summary box."
+    "Wikipedia, \"Japanese destroyer Akigumo (1941)\", and the works it cites: commissioning and fate, read from the article's summary box.",
+    "combinedfleet.com, \"IJN Akigumo: Tabular Record of Movement\" (akigum_t.htm): her refits and repairs."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Her repair at Yokosuka from 17 December 1943, out of dock on 13 January and at Tokuyama on 19 January 1944 (her record of movement), in which No. 2 mount was landed for two triple 25 mm; her Type 22 is dated to its end (UNSURE). She is a Kagero (her record of movement, note 1, after 世界の艦船, April 1994), not a Yugumo."
 }

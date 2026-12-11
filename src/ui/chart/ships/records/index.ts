@@ -52,7 +52,7 @@ import { iseHybrid } from './ise-hybrid.ts'
 import { jacobVanHeemskerck } from './jacob-van-heemskerck.ts'
 import { java } from './java.ts'
 import { kaga } from './kaga.ts'
-import { kagero } from './kagero.ts'
+import { kagero, kagero1943, kagero1944 } from './kagero.ts'
 import { katori, katori1942, katoriEscort } from './katori.ts'
 import { kent } from './kent.ts'
 import { kingGeorgeV } from './king-george-v.ts'
@@ -125,7 +125,7 @@ import { york } from './york.ts'
 import { yubari } from './yubari.ts'
 import { zuiho } from './zuiho.ts'
 import { enterprise } from './yorktown.ts'
-import { yugumo } from './yugumo.ts'
+import { yugumo, yugumo1943, yugumo1944 } from './yugumo.ts'
 
 /** The classes drawn from a record of their own, by class: traced from a plan, or for want of one put together from the written record. One per line, in name order. */
 export const TRACED: Readonly<Record<string, ShipRecord>> = {
@@ -191,6 +191,8 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   jintsu: sendai,
   kaga,
   kagero,
+  'kagero-1943': kagero1943,
+  'kagero-1944': kagero1944,
   katori,
   'katori-1942': katori1942,
   'katori-escort': katoriEscort,
@@ -272,6 +274,8 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   yorktown: enterprise,
   yubari,
   yugumo,
+  'yugumo-1943': yugumo1943,
+  'yugumo-1944': yugumo1944,
   zuiho,
 }
 

@@ -1,0 +1,107 @@
+{
+  "name": "Kagero class (1943)",
+  "navy": "japan",
+  "type": "destroyer",
+  "asOf": "1943-06-16",
+  "displacement": {
+    "standardTons": 2033,
+    "fullLoadTons": 2490
+  },
+  "dimensions": {
+    "lengthM": 118.5,
+    "beamM": 10.8,
+    "draughtM": 3.76
+  },
+  "machinery": {
+    "shaftHorsepower": 52000,
+    "shafts": 2,
+    "boilers": 3,
+    "maxSpeedKnots": 35
+  },
+  "fuel": {
+    "tons": 500,
+    "enduranceNmi": 5000,
+    "atKnots": 18
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 3,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "ijn-12-7cm-50-3rd-year-type",
+      "barrels": 2,
+      "station": 0.13,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 55
+    },
+    {
+      "name": "2",
+      "gun": "ijn-12-7cm-50-3rd-year-type",
+      "barrels": 2,
+      "station": 0.77,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 55
+    },
+    {
+      "name": "3",
+      "gun": "ijn-12-7cm-50-3rd-year-type",
+      "barrels": 2,
+      "station": 0.88,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 55
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 2,
+      "barrels": 3,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 1,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "ijn-61cm-type-93",
+      "mounts": 2,
+      "tubes": 4,
+      "placing": "centreline",
+      "reloads": 8
+    }
+  ],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 239,
+  "sources": [
+    "combinedfleet.com, A. Nevitt and others, \"IJN Yukikaze: Tabular Record of Movement\" (yukika_t.htm): at Kure in May 1943, a twin 25 mm added on a bandstand before the bridge, the twins by the after funnel replaced by triples.",
+    "Navypedia (navypedia.org), \"KAGERO destroyers (1939-1941)\" (read from the Internet Archive copy): as built two twin 25 mm; mid-1943, all surviving, one twin 25 mm off and two triples on; late 1943, all surviving, No. 2 mount off for two triples; 1943-44, Type 22 and Type 13 radars; early 1944 four single 25 mm, late 1944 ten more and four 13.2 mm.",
+    "Wikipedia (Japanese), \"陽炎型駆逐艦\", and the works it cites: from 1943 the twin 25 mm became triples and a twin was added before the bridge, and No. 2 mount was landed for two triples, so that at the Battle of the Philippine Sea (June 1944) the class had four triple and one twin 25 mm, singles following (写真日本の軍艦11, p. 120); the Type 22 radar on the foremast from 1943, the Type 13 by June 1944.",
+    "Wikipedia, \"Kagerō-class destroyer\", and the works it cites.",
+    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), and M. J. Whitley, Destroyers of World War Two (1988), as remembered."
+  ],
+  "notes": "The class's first light fit of the war, Yukikaze's of May 1943 (her record of movement) and the mid-1943 fit of Navypedia: two triple 25 mm by the after funnel and a twin before the bridge. A triple counts as one mount of three barrels and is placed as the class's twins were, a side. The rest is the kagero class's."
+}

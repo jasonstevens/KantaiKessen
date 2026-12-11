@@ -1,6 +1,6 @@
 {
   "name": "Suzunami",
-  "class": "yugumo",
+  "class": "yugumo-1943",
   "navy": "japan",
   "commissioned": "1943-07-27",
   "joins": {
@@ -8,12 +8,19 @@
     "base": "kure",
     "fix": "estimated"
   },
+  "sensors": [
+    {
+      "sensor": "ijn-type-22",
+      "from": "1943-07-27"
+    }
+  ],
   "fate": {
     "kind": "sunk",
     "date": "1943-11-11"
   },
   "sources": [
-    "Wikipedia, \"Japanese destroyer Suzunami (1943)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese destroyer Suzunami (1943)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Navypedia, \"YUGUMO destroyers (1941-1944)\": her light guns and radar as completed."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE. Completed with the Type 22 radar (Navypedia; the Japanese article has Hayanami, July 1943, with it from completion, and the later ships a radar room in the bridge)."
 }

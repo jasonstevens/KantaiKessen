@@ -3,10 +3,22 @@
   "class": "kagero",
   "navy": "japan",
   "commissioned": "1940-01-20",
+  "refits": [
+    {
+      "class": "kagero-1943",
+      "from": "1943-05-08",
+      "days": 39
+    },
+    {
+      "class": "kagero-1944",
+      "from": "1943-09-02",
+      "days": 31
+    }
+  ],
   "sensors": [
     {
       "sensor": "ijn-type-22",
-      "from": "1944-04-01"
+      "from": "1943-10-03"
     }
   ],
   "fate": {
@@ -14,7 +26,8 @@
     "how": "Transferred to the Republic of China Navy"
   },
   "sources": [
-    "Wikipedia, \"Japanese destroyer Yukikaze (1939)\", and the works it cites: commissioning and fate, read from the article's summary box."
+    "Wikipedia, \"Japanese destroyer Yukikaze (1939)\", and the works it cites: commissioning and fate, read from the article's summary box.",
+    "combinedfleet.com, \"IJN Yukikaze: Tabular Record of Movement\" (yukika_t.htm): her refits and repairs."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Her refits (her record of movement): at Kure from 8 May 1943, sailing from Yokosuka on 16 June (a twin 25 mm before the bridge, triples by the after funnel); at Kure from 2 September 1943, No. 2 mount off for two triples and the Type 22 radar on the foremast (with a Type 13 on the mainmast, not in the data), the work to be finished on 28 September for her to sail on 3 October."
 }

@@ -148,3 +148,47 @@ export function kageroClass(f: DestroyerFigures): ShipRecord {
 
 /** The compass bridge's outline as the sheet's own small plan draws it (Kagero's): its round front, its body 1.73 either side, the signal flat narrowing aft to the foremast. */
 export const KAGERO_BRIDGE: Point[] = [[67.4, 0], [67.4, 0.15], [69.7, 1.5], [70, 1.73], [74.6, 1.73], [75.1, 1.3], [75.3, 0.6], [75.3, 0]]
+
+/** What a later light fit changes in a Kagero or Yugumo record, each change with its source. */
+export interface LightFit {
+  name: string
+  asOf: string
+  /** The twin 25 mm on a bandstand before the bridge. */
+  bridgeTwin?: OffPlan
+  /** The after funnel's twins replaced by triples. */
+  funnelTriples?: OffPlan
+  /** Two triples on a platform abaft the fore funnel (the Yugumo class's last ships). */
+  foreFunnelTriples?: OffPlan
+  /** No. 2 mount landed for two triples on its platform. */
+  mountTriples?: OffPlan
+}
+
+/** A triple 25 mm mount in its tub at x, y and its mirror, trained outboard. */
+function triple(x: number, y: number, r: number, z0: number, z: number, offPlan: OffPlan): Part[] {
+  return [
+    { kind: 'tub', x, y, r, z0, z, mirror: true, offPlan },
+    { kind: 'mount', rect: [x - 0.4, x + 0.4, y - 0.35, y + 0.35], dir: 90, barrels: [[x - 0.25, y + 0.35], [x, y + 0.35], [x + 0.25, y + 0.35]], length: 1.1, z: z + 1, mirror: true, offPlan },
+  ]
+}
+
+const isFunnelTwin = (p: Part) => (p.kind === 'tub' && p.x === 50.8) || (p.kind === 'mount' && p.rect[0] === 50.45)
+const isNo2 = (p: Part) => p.kind === 'turret' && p.barbette[0] === 26.9
+
+/** A record of the class (`kageroClass`) with a later light fit: the plan's parts the fit took away, and its new ones. */
+export function withLightFit(base: ShipRecord, fit: LightFit): ShipRecord {
+  const parts = base.parts.filter((p) => !(fit.funnelTriples && isFunnelTwin(p)) && !(fit.mountTriples && isNo2(p)))
+  if (fit.bridgeTwin) {
+    // On a bandstand on the forecastle before the bridge, trained ahead (its station estimated).
+    parts.push(
+      { kind: 'tub', x: 76.4, y: 0, r: 0.9, z0: 16, z: 19, offPlan: fit.bridgeTwin },
+      { kind: 'mount', rect: [76.05, 76.75, -0.35, 0.35], dir: 0, barrels: [[76.75, -0.15], [76.75, 0.15]], length: 1, z: 20, offPlan: fit.bridgeTwin },
+    )
+  }
+  if (fit.funnelTriples) parts.push(...triple(50.8, 2.6, 0.95, 17, 20, fit.funnelTriples))
+  if (fit.foreFunnelTriples) {
+    parts.push({ kind: 'block', rect: [56.6, 58.4, -3, 3], z0: 7, z: 13, colour: 'upper', receives: true, offPlan: fit.foreFunnelTriples })
+    parts.push(...triple(57.5, 2.2, 0.9, 13, 15.5, fit.foreFunnelTriples))
+  }
+  if (fit.mountTriples) parts.push(...triple(26.9, 1.15, 0.95, 14, 16.5, fit.mountTriples))
+  return { ...base, name: fit.name, asOf: fit.asOf, parts }
+}

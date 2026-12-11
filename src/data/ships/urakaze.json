@@ -3,10 +3,17 @@
   "class": "kagero",
   "navy": "japan",
   "commissioned": "1940-12-15",
+  "refits": [
+    {
+      "class": "kagero-1944",
+      "from": "1943-12-05",
+      "days": 20
+    }
+  ],
   "sensors": [
     {
       "sensor": "ijn-type-22",
-      "from": "1944-04-01"
+      "from": "1943-12-25"
     }
   ],
   "fate": {
@@ -14,7 +21,8 @@
     "date": "1944-11-21"
   },
   "sources": [
-    "Wikipedia, \"Japanese destroyer Urakaze (1940)\", and the works it cites: commissioning and fate, read from the article's summary box."
+    "Wikipedia, \"Japanese destroyer Urakaze (1940)\", and the works it cites: commissioning and fate, read from the article's summary box.",
+    "combinedfleet.com, \"IJN Urakaze: Tabular Record of Movement\" (urakaz_t.htm): her refits and repairs."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Her repair at Kure from 5 December 1943 to her sailing from Saeki on 25 December (her record of movement), in which No. 2 mount was \"probably\" landed for two triple 25 mm; her Type 22 is dated to its end (UNSURE)."
 }
