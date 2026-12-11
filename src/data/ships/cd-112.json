@@ -5,8 +5,8 @@
   "commissioned": "1944-10-24",
   "joins": {
     "date": "1944-10-24",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "osaka",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
@@ -14,7 +14,8 @@
     "how": "Sunk by USS Barb at northeast of Cape Crillon, 18 July 1945"
   },
   "sources": [
-    "Wikipedia, \"Type D escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Type D escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort CD-112: Tabular Record of Movement\", http://www.combinedfleet.com/CD-112_t.htm: her yard, completion and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "She joins on the day she was completed, at Osaka, where her record of movement has her completed (built by Kawasaki at Senshu, Osaka)."
 }

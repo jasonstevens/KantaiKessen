@@ -2,11 +2,11 @@
   "name": "CD-1",
   "class": "type-c-escort",
   "navy": "japan",
-  "commissioned": "1944-02-29",
+  "commissioned": "1944-02-19",
   "joins": {
-    "date": "1944-02-29",
-    "base": "kure",
-    "fix": "estimated"
+    "date": "1944-02-19",
+    "base": "kobe",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
@@ -14,7 +14,8 @@
     "how": "Sunk by USAAF aircraft south of Xiamen, 6 April 1945"
   },
   "sources": [
-    "Wikipedia, \"Type C escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Type C escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort CD-1: Tabular Record of Movement\", http://www.combinedfleet.com/CD-1_t.htm: her yard, completion and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "She joins on the day she was completed, at Kobe, where her record of movement has her completed (built by Mitsubishi at Kobe). Her record of movement has her completed on 19 February 1944; the Wikipedia source has 29 February 1944. The record of movement is followed."
 }

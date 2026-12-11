@@ -5,15 +5,17 @@
   "commissioned": "1943-11-20",
   "joins": {
     "date": "1943-11-20",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "osaka",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
-    "date": "1945-08-09"
+    "date": "1945-08-09",
+    "how": "Sunk by British carrier aircraft in Onagawa Bay"
   },
   "sources": [
-    "Wikipedia, \"Japanese escort ship Amakusa\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese escort ship Amakusa\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Escort Amakusa: Tabular Record of Movement\", http://www.combinedfleet.com/Amakusa_t.htm: her yard, completion and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "She joins on the day she was completed, at Osaka, where her record of movement has her completed (built by Hitachi Zosen at Sakurajima, Osaka)."
 }

@@ -2,19 +2,20 @@
   "name": "Awaji",
   "class": "mikura",
   "navy": "japan",
-  "commissioned": "1944-01-25",
+  "commissioned": "1944-02-15",
   "joins": {
-    "date": "1944-01-25",
-    "base": "kure",
-    "fix": "estimated"
+    "date": "1944-02-15",
+    "base": "osaka",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
     "date": "1944-06-02",
-    "how": "Sunk by USS Guitarro"
+    "how": "Torpedoed by USS Picuda in the Bashi Strait"
   },
   "sources": [
-    "Wikipedia, \"Japanese escort ship Awaji\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese escort ship Awaji\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Escort Awaji: Tabular Record of Movement\", http://www.combinedfleet.com/Awaji_t.htm: her yard, completion and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "She joins on the day she was completed, at Osaka, where her record of movement has her completed (built by Hitachi Zosen at Sakurajima, Osaka). Her record of movement has her completed on 15 February 1944; the Wikipedia source has 25 January 1944. The record of movement is followed. Wikipedia had her sunk by USS Guitarro; her record of movement names USS Picuda, and is followed."
 }

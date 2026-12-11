@@ -5,8 +5,8 @@
   "commissioned": "1944-04-08",
   "joins": {
     "date": "1944-04-08",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "yokosuka",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
@@ -14,7 +14,8 @@
     "how": "Sunk by USS Raton to west of Spratly Island, 6 June 1944"
   },
   "sources": [
-    "Wikipedia, \"Type C escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Type C escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort CD-15: Tabular Record of Movement\", http://www.combinedfleet.com/CD-15_t.htm: her yard, completion and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "She joins on the day she was completed, at Yokosuka, where her record of movement has her completed (built by Nippon Kokan at Tsurumi; Yokosuka is the nearest base)."
 }

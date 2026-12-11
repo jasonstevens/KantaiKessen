@@ -5,16 +5,17 @@
   "commissioned": "1944-03-15",
   "joins": {
     "date": "1944-03-15",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "kobe",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "scuttled",
     "date": "1944-11-10",
-    "how": "Heavy damaged by USAAF aircraft in Ormoc Bay, 10 November 1944"
+    "how": "Bombed by USAAF aircraft north of Cebu and ran aground; scuttled by CD-13"
   },
   "sources": [
-    "Wikipedia, \"Type C escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Type C escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort CD-11: Tabular Record of Movement\", http://www.combinedfleet.com/CD-11_t.htm: her yard, completion and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "She joins on the day she was completed, at Kobe, where her record of movement has her completed (built by Mitsubishi at Kobe)."
 }
