@@ -1,8 +1,15 @@
 {
   "name": "Hobart",
-  "class": "perth",
+  "class": "hobart-1941",
   "navy": "australia",
   "commissioned": "1938-09-28",
+  "refits": [
+    {
+      "class": "hobart",
+      "from": "1942-10-08",
+      "days": 14
+    }
+  ],
   "sensors": [
     {
       "sensor": "rn-type-273",
@@ -20,7 +27,9 @@
   "sources": [
     "uboat.net, Allied Warships: HMAS Hobart.",
     "G. Hermon Gill, Royal Australian Navy 1939-1942 (Australia in the War of 1939-1945, 1957).",
-    "Wikipedia, \"HMAS Hobart\", and the Royal Australian Navy ship history it follows."
+    "Wikipedia, \"HMAS Hobart\", and the Royal Australian Navy ship history it follows.",
+    "Sea Power Centre - Australia, HMAS Hobart (I), seapower.navy.gov.au (read 12 December 2026).",
+    "uboat.net, Allied Warships: HMAS Hobart (D 63), her day-by-day history (read 12 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Her refit at Sydney \"from 8 to 21 October 1942\" (the Sea Power Centre's history of her; uboat.net: taken in hand at Sydney on the 8th, docked at Cockatoo Island on the 16th, completed on the 21st) takes her from her 1941 fit to the hobart class: it opens on 8 October and takes 14 days. She was torpedoed on 20 July 1943 and under repair at Cockatoo Island to December 1944 (the Sea Power Centre); that is the war's to do, not a line here. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

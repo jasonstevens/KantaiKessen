@@ -5,7 +5,7 @@ import type { Part, ShipRecord } from '../record.ts'
  * in Sunda Strait on 1 March 1942, from her general arrangement "as fitted", June 1939 (Portsmouth Dockyard, M.C.D.
  * 013109, "modified in violet at Portsmouth Yard, June 1939"; National Archives of Australia, series MP551/1, items
  * 137/1P to 137/4P, public domain; the scan used is the Internet Archive's copy, d29ga1939: `art/plans/README.md`).
- * Hobart, who served on, takes the same record.
+ * Hobart, whose fit differed, has records of her own spread from this one (`hobart-1941.ts`, `hobart.ts`).
  *
  * The plan is put together from two sheets of the set at an eighth of an inch to the foot: the forecastle deck
  * (137/3P) forward of the forecastle's break and over the after superstructure, the upper deck (137/4P) aft of the
@@ -31,7 +31,7 @@ import type { Part, ShipRecord } from '../record.ts'
  * insets and her deckhouses are drawn as the superstructure deck that covers them.
  */
 const refit = 'Wikipedia, "HMAS Perth (D29)": in her refit at Cockatoo Island, August to November 1941, "two quadruple 0.5-inch machinegun mounts were reinstalled on her quarterdeck"; their place there is estimated, beside the after superstructure'
-const oerlikon = 'Wikipedia, "HMAS Perth (D29)": in the Cockatoo refit of 1941 she "probably received four 20-millimetre Oerlikon" guns, on the turret roofs and near the bridge (a 1942 photograph shows "20 mm guns atop her turrets"); their places are estimated'
+const oerlikon = 'Wikipedia, "HMAS Perth (D29)": in the Cockatoo refit of 1941 she "probably received four 20-millimetre Oerlikon" guns, on the turret roofs and near the bridge (a 1942 photograph shows "20 mm guns atop her turrets"); Navypedia (Sydney class) has four fitted in July 1941; their places are estimated'
 const walrus = 'her profile of the same set (137/1P), which draws a seaplane on the catapult; she carried a Supermarine Walrus (Wikipedia, "HMAS Perth (D29)")'
 
 /** A twin 4-inch Mark XVI mount trained aft, its shield's middle at x, on the starboard side and mirrored to port. */

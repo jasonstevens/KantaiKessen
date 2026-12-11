@@ -1,0 +1,130 @@
+{
+  "name": "Modified Leander (Hobart, 1941) class",
+  "navy": "australia",
+  "type": "lightCruiser",
+  "asOf": "1941-12-22",
+  "displacement": {
+    "standardTons": 6980,
+    "fullLoadTons": 9150
+  },
+  "dimensions": {
+    "lengthM": 171.4,
+    "beamM": 17.3,
+    "draughtM": 5.8
+  },
+  "machinery": {
+    "shaftHorsepower": 72000,
+    "shafts": 4,
+    "boilers": 4,
+    "maxSpeedKnots": 32.5
+  },
+  "fuel": {
+    "tons": 1800,
+    "enduranceNmi": 6060,
+    "atKnots": 22
+  },
+  "armour": {
+    "belt": 76,
+    "deck": 51,
+    "turretFace": 25,
+    "barbette": 25,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 2,
+    "engineRooms": 2,
+    "unitMachinery": true,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "A",
+      "gun": "rn-6in-50-mark-xxiii",
+      "barrels": 2,
+      "station": 0.2,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 60,
+      "roundsPerGun": 200
+    },
+    {
+      "name": "B",
+      "gun": "rn-6in-50-mark-xxiii",
+      "barrels": 2,
+      "station": 0.27,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 60,
+      "roundsPerGun": 200
+    },
+    {
+      "name": "X",
+      "gun": "rn-6in-50-mark-xxiii",
+      "barrels": 2,
+      "station": 0.71,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 60,
+      "roundsPerGun": 200
+    },
+    {
+      "name": "Y",
+      "gun": "rn-6in-50-mark-xxiii",
+      "barrels": 2,
+      "station": 0.78,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 60,
+      "roundsPerGun": 200
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "rn-4in-45-mark-xvi",
+      "mounts": 4,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-2pdr-39-mark-viii",
+      "mounts": 1,
+      "barrels": 4,
+      "placing": "centreline",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-0-5in-62-mark-iii",
+      "mounts": 3,
+      "barrels": 4,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "rn-21in-mark-ix",
+      "mounts": 2,
+      "tubes": 4,
+      "placing": "sides",
+      "reloads": 0
+    }
+  ],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 646,
+  "sources": [
+    "Conway's All the World's Fighting Ships 1922-1946 (1980)",
+    "A. Raven and J. Roberts, British Cruisers of World War Two (1980), Amphion class.",
+    "Wikipedia, \"HMAS Hobart (D63)\", and the works it cites (Bastock, Cassells, Gill).",
+    "Sea Power Centre - Australia, HMAS Hobart (I), seapower.navy.gov.au (read 12 December 2026).",
+    "uboat.net, Allied Warships: HMAS Hobart (D 63), her day-by-day history (read 12 December 2026).",
+    "Navypedia, Sydney class light cruisers (Wayback Machine copy of 19 December 2024): Hobart's modernisations.",
+    "Australian War Memorial, \"Aerial port side view of the cruiser HMAS Hobart (I)\", 8 June 1943 (C227586; Naval Historical Collection): \"a quadruple 2 pounder AA mounting on the quarterdeck\" and Oerlikons on B and X turrets, before the bridge and in the after superstructure.",
+    "Portsmouth Dockyard, \"Amphion\" (HMAS Perth), general arrangement as fitted, June 1939: National Archives of Australia, series MP551/1, items 137/1P to 137/4P (her sister's; none of Hobart's own was found)."
+  ],
+  "notes": "Hobart as she came into the war with Japan, from Colombo in December 1941 to her refit at Sydney of October 1942, after which she is the hobart class: Perth's sister (she was HMS Apollo), with her own fit. Her catapult and aircraft were landed at Sydney in June 1941, before she went to the Mediterranean, \"to be substituted for more close range AA armament\" (uboat.net; the Sea Power Centre, Bastock and Cassells via Wikipedia), and never put back in the war. At Colombo on 19 to 22 December 1941 the dockyard mounted \"a four barrelled pom-pom which she had taken with her (in a crate) from Alexandria\" (uboat.net); the class's asOf is that day. No source found says where; it is taken as where the Australian War Memorial's photograph of June 1943 shows her quadruple pom-pom, on the quarterdeck (UNSURE). Her three quadruple 0.5-inch machine guns as built are kept: Navypedia has them off only in October 1942. Uboat.net has \"additional close range anti-aircraft armament\" fitted at Alexandria in July 1941 without saying what; Navypedia records nothing for her in 1941, so none is given (UNSURE: Oerlikons or Bredas may have come then). Her hull, machinery, main battery, twin 4-inch mounts and torpedo tubes as the perth class's, and its caveats. Her radar is her ship record's."
+}

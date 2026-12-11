@@ -93,6 +93,13 @@
       "barrels": 4,
       "placing": "sides",
       "antiAircraft": true
+    },
+    {
+      "gun": "rn-20mm-70-oerlikon",
+      "mounts": 4,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
     }
   ],
   "torpedoes": [
@@ -113,8 +120,9 @@
   "sources": [
     "Conway's All the World's Fighting Ships 1922-1946 (1980)",
     "A. Raven and J. Roberts, British Cruisers of World War Two (1980), Amphion class.",
-    "Wikipedia, \"HMAS Perth (D29)\", and the works it cites.",
-    "Wikipedia, \"HMAS Hobart (D63)\", and the works it cites."
+    "Wikipedia, \"HMAS Perth (D29)\", and the works it cites (Carlton, Cruiser, pp. 194-195, 228, 253, 315-325; Friedman, British Cruisers, p. 166; Whitley, Cruisers of World War Two, p. 19).",
+    "Navypedia, Sydney class light cruisers (Wayback Machine copy of 19 December 2024): Perth's modernisations, 1940-1941.",
+    "Portsmouth Dockyard, \"Amphion\" (HMAS Perth), general arrangement as fitted, June 1939: National Archives of Australia, series MP551/1, items 137/1P to 137/4P."
   ],
-  "notes": "Perth and Hobart (and the lost Sydney): the Leander design with the machinery divided into two units, each a boiler room and an engine room, and so two funnels. Hobart mounted a four-barrelled pom-pom at Colombo in December 1941. Stations along the hull are judged from profile drawings. The depth of torpedo protection and the count of machinery rooms are as near as the published plans and descriptions allow and should be read as approximate."
+  "notes": "Perth as she was from her refit at Cockatoo Island of August to November 1941 to her loss in Sunda Strait on 1 March 1942: the Leander design with the machinery divided into two units, each a boiler room and an engine room, and so two funnels. Hobart, the class's other ship in the theatre, differed by then and is the hobart-1941 class. Perth's light guns: the quadruple pom-pom she was given at Alexandria in April 1941 came off there in July (Wikipedia, after Friedman and Raven; Navypedia), so she had none at her loss. Her three quadruple 0.5-inch machine guns as built are kept: Navypedia records no removal, and Wikipedia (after Carlton) has two of them \"reinstalled on her quarterdeck\" in the Cockatoo refit; where the third stood then no source found says (UNSURE). Four single Oerlikons: Navypedia has them fitted in July 1941, Wikipedia (after Carlton, Friedman and Whitley) says she \"probably received four\" in the Cockatoo refit, on the superfiring turrets' roofs and near the bridge; Navypedia's firm figure is followed. Her catapult, landed in February 1941, was put back in July 1941 (both sources), with her Walrus. Stations along the hull are judged from profile drawings. The depth of torpedo protection and the count of machinery rooms are as near as the published plans and descriptions allow and should be read as approximate."
 }

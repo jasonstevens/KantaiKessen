@@ -37,6 +37,8 @@ import { gridley } from './gridley.ts'
 import { hatsuharu } from './hatsuharu.ts'
 import { hiryu } from './hiryu.ts'
 import { hiyo } from './hiyo.ts'
+import { hobart } from './hobart.ts'
+import { hobart1941 } from './hobart-1941.ts'
 import { hosho } from './hosho.ts'
 import { illustrious } from './illustrious.ts'
 import { independence } from './independence.ts'
@@ -163,6 +165,8 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   hatsuharu,
   hiryu,
   hiyo,
+  hobart,
+  'hobart-1941': hobart1941,
   hosho,
   illustrious,
   independence,
