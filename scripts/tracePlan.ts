@@ -238,6 +238,21 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  // Caledon in FM 30-51 (1941), drawn as Exeter's page is: a solid black plan with its decks and fittings in white
+  // lines, enlarged threefold, and a hatched side view at the plan's scale with no ruled heights; its scale is her
+  // 450 feet over all, its waterline the foot of her hatched side amidships.
+  caledon: {
+    file: 'caledon-fm-30-51-1941.png',
+    profile: { file: 'caledon-fm-30-51-1941-profile.png', waterlineLengthFt: 450, deck: 14, waterline: 1186 },
+    blur: 1,
+    paper: 120,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 120, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   chitose: {
     file: 'chitose-oni-41-42.jpg',
     blur: 2,
