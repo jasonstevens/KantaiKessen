@@ -4,7 +4,7 @@
   "navy": "britain",
   "commissioned": "1942-11-03",
   "joins": {
-    "date": "1945-05-16",
+    "date": "1945-06-02",
     "base": "trincomalee",
     "fix": "recorded"
   },
@@ -13,6 +13,8 @@
     "how": "Broken up"
   },
   "sources": [
-    "Wikipedia, \"HMS Sea Nymph (P223)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+    "Wikipedia, \"HMS Sea Nymph (P223)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "uboat.net, Allied Warships: HMS Sea Nymph (uboat.net/allies/warships), the dated events of her passage out and her service in the theatre."
+  ],
+  "notes": "She first reached Aden on 14 April 1945 but went back to Port Said for a new battery, Colombo's yards being full; she left Aden again on 22 May and reached Trincomalee on 2 June 1945 (uboat.net)."
 }

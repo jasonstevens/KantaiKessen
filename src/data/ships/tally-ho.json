@@ -4,15 +4,18 @@
   "navy": "britain",
   "commissioned": "1943-04-12",
   "joins": {
-    "date": "1944-01-11",
-    "base": "trincomalee",
+    "date": "1943-10-14",
+    "base": "colombo",
     "fix": "recorded"
   },
+  "leaves": "1944-12-03",
   "fate": {
     "kind": "survived",
     "how": "Scrapped February"
   },
   "sources": [
-    "Wikipedia, \"HMS Tally-Ho\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+    "Wikipedia, \"HMS Tally-Ho\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "uboat.net, Allied Warships: HMS Tally-Ho (uboat.net/allies/warships), the dated events of her passage out and her service in the theatre."
+  ],
+  "notes": "She reached Colombo from Aden on 14 October 1943; she left Trincomalee for Aden and a refit at home on 3 December 1944, and came out again only after the war (uboat.net)."
 }

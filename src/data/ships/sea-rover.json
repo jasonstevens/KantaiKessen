@@ -4,15 +4,18 @@
   "navy": "britain",
   "commissioned": "1943-07-07",
   "joins": {
-    "date": "1944-02-10",
+    "date": "1944-02-06",
     "base": "colombo",
     "fix": "recorded"
   },
+  "leaves": "1945-01-24",
   "fate": {
     "kind": "survived",
     "how": "Sold for scrap, October"
   },
   "sources": [
-    "Wikipedia, \"HMS Sea Rover (P218)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+    "Wikipedia, \"HMS Sea Rover (P218)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "uboat.net, Allied Warships: HMS Sea Rover (uboat.net/allies/warships), the dated events of her passage out and her service in the theatre."
+  ],
+  "notes": "She reached Colombo from Aden on 6 February 1944 and Trincomalee on the 10th; she left Trincomalee for Aden and home on 24 January 1945 (uboat.net)."
 }

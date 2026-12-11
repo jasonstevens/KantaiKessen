@@ -4,16 +4,18 @@
   "navy": "britain",
   "commissioned": "1943-10-25",
   "joins": {
-    "date": "1944-02-22",
-    "base": "trincomalee",
-    "fix": "estimated"
+    "date": "1944-05-25",
+    "base": "colombo",
+    "fix": "recorded"
   },
+  "leaves": "1945-04-29",
   "fate": {
     "kind": "survived",
     "how": "Broken up"
   },
   "sources": [
-    "Wikipedia, \"HMS Spirit (P245)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HMS Spirit (P245)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Spirit (uboat.net/allies/warships), the dated events of her passage out and her service in the theatre."
   ],
-  "notes": "The day she joined the theatre is an estimate: four months after she commissioned, her article giving no day. UNSURE."
+  "notes": "She reached Colombo from Aden on 25 May 1944 and Trincomalee on 1 June; she left Trincomalee for Aden and a refit at home on 29 April 1945 (uboat.net)."
 }

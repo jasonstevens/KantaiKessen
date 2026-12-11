@@ -4,16 +4,17 @@
   "navy": "britain",
   "commissioned": "1943-12-13",
   "joins": {
-    "date": "1944-04-11",
-    "base": "trincomalee",
-    "fix": "estimated"
+    "date": "1944-07-09",
+    "base": "karachi",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "survived",
     "how": "Sold"
   },
   "sources": [
-    "Wikipedia, \"HMS Statesman (P246)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HMS Statesman (P246)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Statesman (uboat.net/allies/warships), the dated events of her passage out and her service in the theatre."
   ],
-  "notes": "The day she joined the theatre is an estimate: four months after she commissioned, her article giving no day. UNSURE."
+  "notes": "Bound from Aden for Colombo, she put into Karachi on 9 July 1944 to land two sick men, and reached Trincomalee on the 19th (uboat.net)."
 }

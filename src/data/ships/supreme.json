@@ -4,16 +4,17 @@
   "navy": "britain",
   "commissioned": "1944-05-20",
   "joins": {
-    "date": "1944-09-17",
+    "date": "1944-10-24",
     "base": "trincomalee",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "fate": {
     "kind": "survived",
     "how": "Broken up July"
   },
   "sources": [
-    "Wikipedia, \"HMS Supreme (P252)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HMS Supreme (P252)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Supreme (uboat.net/allies/warships), the dated events of her passage out and her service in the theatre."
   ],
-  "notes": "The day she joined the theatre is an estimate: four months after she commissioned, her article giving no day. UNSURE."
+  "notes": "She reached Trincomalee from Aden on 24 October 1944 (uboat.net)."
 }

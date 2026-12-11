@@ -4,15 +4,16 @@
   "navy": "britain",
   "commissioned": "1944-12-09",
   "joins": {
-    "date": "1945-04-08",
+    "date": "1945-07-22",
     "base": "trincomalee",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "fate": {
     "kind": "survived"
   },
   "sources": [
-    "Wikipedia, \"HMS Scotsman (P243)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HMS Scotsman (P243)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Scotsman (uboat.net/allies/warships), the dated events of her passage out and her service in the theatre."
   ],
-  "notes": "The day she joined the theatre is an estimate: four months after she commissioned, her article giving no day. UNSURE."
+  "notes": "She reached Trincomalee from Aden on 22 July 1945 (uboat.net), and sailed on 30 July for Subic Bay."
 }

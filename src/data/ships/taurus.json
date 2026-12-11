@@ -4,16 +4,17 @@
   "navy": "britain",
   "commissioned": "1942-11-03",
   "joins": {
-    "date": "1943-03-03",
-    "base": "trincomalee",
-    "fix": "estimated"
+    "date": "1943-10-12",
+    "base": "colombo",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "survived",
     "how": "Transferred to the Royal Netherlands Navy"
   },
   "sources": [
-    "Wikipedia, \"HMS Taurus (P399)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HMS Taurus (P399)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Taurus (uboat.net/allies/warships), the dated events of her passage out and her service in the theatre."
   ],
-  "notes": "The day she joined the theatre is an estimate: four months after she commissioned, her article giving no day. UNSURE."
+  "notes": "She reached Colombo from Aden on 12 October 1943 (uboat.net). She left Trincomalee for home on 5 May 1944 and came out again, reaching Trincomalee on 11 June 1945; the data has one stay, so she is kept in the theatre between. UNSURE."
 }

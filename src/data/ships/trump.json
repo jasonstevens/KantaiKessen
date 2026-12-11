@@ -4,16 +4,17 @@
   "navy": "britain",
   "commissioned": "1944-07-08",
   "joins": {
-    "date": "1944-11-05",
+    "date": "1945-03-01",
     "base": "trincomalee",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "fate": {
     "kind": "survived",
     "how": "Scrapped at Newport, Wales, August"
   },
   "sources": [
-    "Wikipedia, \"HMS Trump (P333)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HMS Trump (P333)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Trump (uboat.net/allies/warships), the dated events of her passage out and her service in the theatre."
   ],
-  "notes": "The day she joined the theatre is an estimate: four months after she commissioned, her article giving no day. UNSURE."
+  "notes": "She reached Trincomalee from Aden with Tiptoe on 1 March 1945 (uboat.net)."
 }

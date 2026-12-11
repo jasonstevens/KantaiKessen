@@ -4,7 +4,7 @@
   "navy": "britain",
   "commissioned": "1943-06-15",
   "joins": {
-    "date": "1944-01-23",
+    "date": "1944-01-16",
     "base": "colombo",
     "fix": "recorded"
   },
@@ -14,6 +14,8 @@
     "how": "Missing after"
   },
   "sources": [
-    "Wikipedia, \"HMS Stonehenge (P232)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+    "Wikipedia, \"HMS Stonehenge (P232)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "uboat.net, Allied Warships: HMS Stonehenge (uboat.net/allies/warships), the dated events of her passage out and her service in the theatre."
+  ],
+  "notes": "She reached Colombo from Aden on 16 January 1944 and Trincomalee on the 23rd (uboat.net)."
 }

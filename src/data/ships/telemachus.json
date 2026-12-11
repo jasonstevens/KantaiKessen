@@ -4,16 +4,18 @@
   "navy": "britain",
   "commissioned": "1943-10-25",
   "joins": {
-    "date": "1944-07-15",
-    "base": "colombo",
-    "fix": "estimated"
+    "date": "1944-06-19",
+    "base": "trincomalee",
+    "fix": "recorded"
   },
+  "leaves": "1945-05-08",
   "fate": {
     "kind": "survived",
     "how": "Scrapped"
   },
   "sources": [
-    "Wikipedia, \"HMS Telemachus (P321)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HMS Telemachus (P321)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Telemachus (uboat.net/allies/warships), the dated events of her passage out and her service in the theatre."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+  "notes": "She reached Trincomalee from Aden on 19 June 1944; she left Trincomalee for Aden and a refit at home on 8 May 1945 (uboat.net)."
 }

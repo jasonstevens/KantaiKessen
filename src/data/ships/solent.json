@@ -4,16 +4,17 @@
   "navy": "britain",
   "commissioned": "1944-09-07",
   "joins": {
-    "date": "1945-01-05",
-    "base": "trincomalee",
-    "fix": "estimated"
+    "date": "1945-02-25",
+    "base": "colombo",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "survived",
     "how": "Broken up"
   },
   "sources": [
-    "Wikipedia, \"HMS Solent (P262)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HMS Solent (P262)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Solent (uboat.net/allies/warships), the dated events of her passage out and her service in the theatre."
   ],
-  "notes": "The day she joined the theatre is an estimate: four months after she commissioned, her article giving no day. UNSURE."
+  "notes": "She called at Colombo for fuel on 25 February 1945 on passage from Aden, and reached Trincomalee on the 27th (uboat.net)."
 }
