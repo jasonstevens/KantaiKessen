@@ -25,6 +25,11 @@ The design is in `doc/` (start at `doc/README.md`); `doc/build-order.md` says wh
 
 ## Rules of the code
 
+- A switch never moves what is round it (the user's rule, 11 December 2026: "toggling something like that should
+  always make other buttons stay the same. They always need to be big enough or sized or handled appropriately so
+  they don't move when things are changed"). A control is the same size on as off; what a switch turns off is
+  disabled or dimmed in its place, not taken away; a mark that comes and goes has its room kept for it.
+
 - The globe is the chart's main view (the user, 5 December 2026: "Globe is the main view"). Build and check
   anything the chart draws on the globe first, zoomed in as well as out, and in Mercator second.
 - `src/sim/` is pure TypeScript and deterministic: no DOM, no `Date.now()`, no `Math.random()` (use

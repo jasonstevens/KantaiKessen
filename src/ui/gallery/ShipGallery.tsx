@@ -4,6 +4,7 @@
  * the overhead the chart draws of her. Opened from the setup screen, outside any war.
  */
 import { useEffect, useMemo, useState } from 'react'
+import { Flag, NAVY_FLAGS } from '../symbols/Flag.tsx'
 import type { GameData, Navy, ShipType } from '../../sim/data/schema.ts'
 import readme from '../../../art/plans/README.md?raw'
 import { CRAFT_KIND_LABELS, FATE_LABELS, NAVY_LABELS, SHIP_TYPE_LABELS, SHIP_TYPE_ORDER } from '../labels.ts'
@@ -31,6 +32,9 @@ interface ShipGalleryProps {
   onClose: () => void
 }
 
+
+/** Whose she is. */
+const navyOf = (entry: Entry): Navy => (entry.kind === 'class' ? entry.shipClass.navy : entry.craft.navy)
 export function ShipGallery({ onClose }: ShipGalleryProps) {
   const [data, setData] = useState<GameData>()
   const [navy, setNavy] = useState<Navy>()
@@ -46,6 +50,14 @@ export function ShipGallery({ onClose }: ShipGalleryProps) {
       live = false
     }
   }, [])
+  // Escape closes it, as it does a dialog.
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent): void => {
+      if (event.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [onClose])
   const register = useMemo(() => (data ? registerOf(data, PLANS) : []), [data])
   const navies = useMemo(() => [...new Set(register.map(entry => (entry.kind === 'class' ? entry.shipClass.navy : entry.craft.navy)))].sort(), [register])
 
@@ -69,7 +81,7 @@ export function ShipGallery({ onClose }: ShipGalleryProps) {
         <div className="gallery-segments" role="group" aria-label="Navy">
           <button type="button" aria-pressed={!navy} onClick={() => setNavy(undefined)}>All navies</button>
           {navies.map(each => (
-            <button key={each} type="button" aria-pressed={navy === each} onClick={() => setNavy(each)}>{NAVY_LABELS[each]}</button>
+            <button key={each} type="button" aria-pressed={navy === each} onClick={() => setNavy(each)}><Flag name={NAVY_FLAGS[each]} height={12} decorative />{NAVY_LABELS[each]}</button>
           ))}
         </div>
         <select className="gallery-select" aria-label="Type" value={type ?? ''} onChange={event => setType((event.target.value || undefined) as TypeChoice | undefined)}>
@@ -110,13 +122,10 @@ export function ShipGallery({ onClose }: ShipGalleryProps) {
               {shown.filter(each => each.group === group).map(({ entry, ship }) => (
                 <button key={key(entry)} type="button" className="gallery-row" aria-current={entry === current} onClick={() => setSelected(key(entry))}>
                   {entry.kind === 'class' ? <Overhead data={data} classId={entry.id} lazy label="" /> : <span className="overhead" />}
-                  <b>{titleOf(entry)}</b>
-                  <small>
-                    {NAVY_LABELS[entry.kind === 'class' ? entry.shipClass.navy : entry.craft.navy]}
-                    {entry.kind === 'class' && ` · ${shipsOf(entry)} · `}
-                    {entry.kind === 'class' && <span className="nowrap">{entry.plan ? entry.plan.manual : entry.picture === 'record' ? 'from the record' : 'no plan yet'}</span>}
-                    {ship && <span className="gallery-hit">includes {ship}</span>}
-                  </small>
+                  <Flag name={NAVY_FLAGS[navyOf(entry)]} height={12} decorative />
+                  <b title={titleOf(entry)}>{titleOf(entry)}</b>
+                  {entry.kind === 'class' && entry.ships.length > 1 && <span className="gallery-ships" aria-label={shipsOf(entry)}>×{entry.ships.length}</span>}
+                  {ship && <small className="gallery-hit">includes {ship}</small>}
                 </button>
               ))}
             </section>

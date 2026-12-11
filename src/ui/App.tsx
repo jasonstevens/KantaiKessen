@@ -48,7 +48,7 @@ export function App() {
   /** The ending the player has closed the dialog on, by its time. */
   const [endSeen, setEndSeen] = useState<number>()
   const [layers, setLayers] = useState<ReadonlySet<ChartLayer>>(new Set(CHART_LAYERS))
-  const [dialog, setDialog] = useState<'alerts' | 'save' | 'load' | 'newWar'>()
+  const [dialog, setDialog] = useState<'alerts' | 'gallery' | 'save' | 'load' | 'newWar'>()
   /** The task forces there were when one was formed or detached, so the new one can be selected when it appears. */
   const [formedAmong, setFormedAmong] = useState<number[]>()
   /** Where the chart was last asked to centre, with a count so the same place can be asked for again. */
@@ -179,6 +179,7 @@ export function App() {
           setIntelligence(false)
         }}
         onAlertSettings={() => setDialog('alerts')}
+        onGallery={() => setDialog('gallery')}
         onNewWar={() => setDialog('newWar')}
         onSave={() => setDialog('save')}
         onLoad={() => setDialog('load')}
@@ -196,7 +197,7 @@ export function App() {
             if (pinned) localStorage.setItem(FORCES_KEY, 'pinned')
             else localStorage.removeItem(FORCES_KEY)
           }}
-          footer={<StaffSettings staff={view.staff} onStaff={(what, on) => sim.send({ type: 'SetStaff', what, on })} />}
+          footer={<StaffSettings side={view.side} staff={view.staff} onStaff={(what, on) => sim.send({ type: 'SetStaff', what, on })} />}
           onTaskForce={id => {
             select(id, undefined)
             setForcesOpen(true)
@@ -376,6 +377,16 @@ export function App() {
               const forces = message.staff ? 'staff' : 'own'
               sim.setAlertSettings({ ...sim.alertSettings, [forces]: { ...sim.alertSettings[forces], [message.kind]: action } })
             }}
+            portFor={message => {
+              const baseId = view.taskForces.find(taskForce => taskForce.id === message.taskForceId)?.atBase
+              const base = view.bases.find(candidate => candidate.id === baseId)
+              return base && { id: base.id, name: base.name }
+            }}
+            onEnterPort={(message, baseId) => {
+              if (message.taskForceId !== undefined) sim.send({ type: 'EnterPort', taskForceId: message.taskForceId, base: baseId })
+              sim.dismissAlerts([message.id])
+              if (selected?.id === message.taskForceId) select(undefined, baseId)
+            }}
             refusal={refusal && { reason: refusal.reason, onDismiss: () => setDismissed(refusal.count) }}
           />
         </main>
@@ -410,6 +421,15 @@ export function App() {
             setDialog('newWar')
           }}
         />
+      )}
+      {dialog === 'gallery' && (
+        <div className="gallery-popup" role="dialog" aria-modal="true" aria-label="Ship gallery" onClick={event => event.target === event.currentTarget && setDialog(undefined)}>
+          <div className="gallery-window">
+            <Suspense fallback={<p className="loading">Opening the ship gallery…</p>}>
+              <ShipGallery onClose={() => setDialog(undefined)} />
+            </Suspense>
+          </div>
+        </div>
       )}
       {dialog === 'alerts' && <AlertSettingsDialog settings={sim.alertSettings} onChange={sim.setAlertSettings} onClose={() => setDialog(undefined)} />}
       {dialog === 'newWar' && <NewWarDialog scenarios={sim.scenarios} onClose={() => setDialog(undefined)} onStart={startWar} />}

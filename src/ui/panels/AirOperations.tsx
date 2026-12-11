@@ -10,6 +10,7 @@ import { describeContact } from '../intel/describe.ts'
 import { EXPERIENCE_LABELS, MISSION_LABELS, PHASE_LABELS, ROLE_LABELS, shortAircraft } from './airLabels.ts'
 import { RoleSymbol } from '../symbols/RoleSymbol.tsx'
 import { StaffMark } from '../symbols/StaffMark.tsx'
+import { StaffToggle } from '../symbols/StaffToggle.tsx'
 
 interface AirOperationsProps {
   /** The squadrons of the task force's ships, or of the base. */
@@ -99,8 +100,7 @@ export function AirOperations({ squadrons, flights, orders, contacts, bases, sid
   const here = squadrons.filter(squadron => keyOf(squadron.home) === key)
   const cannot = here.find(squadron => squadron.cannot)?.cannot
   const fighters = here.some(squadron => squadron.role === 'fighter')
-  const ready = here.reduce((sum, squadron) => sum + squadron.ready, 0)
-  const drawn = here.flatMap(squadron => Array.from({ length: squadron.ready }, (_, index) => ({ key: `${squadron.id}:${index}`, role: squadron.role }))).slice(0, DRAWN)
+  const staffed = order?.staff ?? false
   const orderTabs: OrderTab[] = [...(scout ? ['search' as const] : []), ...(able.length > 0 ? ['strike' as const] : []), ...(canTransfer(squadrons) ? ['transfer' as const] : [])]
   const tab = orderTab !== undefined && orderTabs.includes(orderTab) ? orderTab : orderTabs[0]
   return (
@@ -108,6 +108,15 @@ export function AirOperations({ squadrons, flights, orders, contacts, bases, sid
       <h3>Air operations</h3>
       {homes.length > 1 && (
         <div className="air-homes" role="group" aria-label="Ships and airfields">
+          <StaffToggle
+            side={side}
+            label="Staff runs all air operations"
+            text="All ships"
+            on={homes.every(each => orders.find(other => keyOf(other.home) === keyOf(each.home))?.staff)}
+            onChange={on => {
+              for (const each of homes) onCommand({ type: 'SetAirOrders', home: each.home, staff: on })
+            }}
+          />
           {homes.map(each => {
             const its = keyOf(each.home)
             const count = squadrons.filter(squadron => keyOf(squadron.home) === its).reduce((sum, squadron) => sum + squadron.ready, 0)
@@ -115,21 +124,29 @@ export function AirOperations({ squadrons, flights, orders, contacts, bases, sid
               <button key={its} type="button" aria-pressed={its === key} onClick={() => setHomeKey(its)}>
                 <span>{each.homeName}</span>
                 <span className="air-home-count">{count}</span>
-                {orders.find(other => keyOf(other.home) === its)?.staff && <StaffMark side={side} size={18} />}
+                <span className={orders.find(other => keyOf(other.home) === its)?.staff ? 'air-home-mark' : 'air-home-mark none'}><StaffMark side={side} size={18} /></span>
               </button>
             )
           })}
         </div>
       )}
       <div className="air-home">
-        <h4 className="marked">{first.homeName}{order?.staff && <StaffMark side={side} />}</h4>
+        <h4 className="marked">{first.homeName}<StaffToggle side={side} label="Staff runs air operations" on={staffed} onChange={on => onCommand({ type: 'SetAirOrders', home: first.home, staff: on })} /></h4>
         {cannot && <p className="hint">{cannot}</p>}
+        {/* Every ship's squadrons are laid out at once, one over another, so what is below stays where it is from ship to ship. */}
+        <div className="air-order-stack">
+          {homes.map(each => {
+            const its = squadrons.filter(squadron => keyOf(squadron.home) === keyOf(each.home))
+            const count = its.reduce((sum, squadron) => sum + squadron.ready, 0)
+            const icons = its.flatMap(squadron => Array.from({ length: squadron.ready }, (_, index) => ({ key: `${squadron.id}:${index}`, role: squadron.role }))).slice(0, DRAWN)
+            return (
+              <div key={keyOf(each.home)} className="air-order" inert={keyOf(each.home) !== key}>
         <table className="air-squadrons">
           <thead>
             <tr><th scope="col">Squadron</th><th scope="col">Aircraft</th><th scope="col">Crews</th><th scope="col" className="number">Ready</th><th scope="col" className="number">Aloft</th><th scope="col" className="number">Strength</th></tr>
           </thead>
           <tbody>
-            {here.map(squadron => (
+            {its.map(squadron => (
               <tr key={squadron.id}>
                 <td>{squadron.name}</td>
                 <td title={`${squadron.aircraftName} (${ROLE_LABELS[squadron.role]}), radius ${formatNmi(squadron.radiusNmi)}`}><span className="air-type"><RoleSymbol role={squadron.role} />{shortAircraft(squadron.aircraftName)}</span></td>
@@ -141,39 +158,36 @@ export function AirOperations({ squadrons, flights, orders, contacts, bases, sid
             ))}
           </tbody>
         </table>
-        {ready > 0 && (
-          <p className="air-ready" role="img" aria-label={`Ready: ${ready} aircraft`}>
-            {drawn.map(each => <RoleSymbol key={each.key} role={each.role} size={13} />)}
-            {ready > DRAWN && <span className="hint">and {ready - DRAWN} more</span>}
+        {count > 0 && (
+          <p className="air-ready" role="img" aria-label={`Ready: ${count} aircraft`}>
+            {icons.map(each => <RoleSymbol key={each.key} role={each.role} size={13} />)}
+            {count > DRAWN && <span className="hint">and {count - DRAWN} more</span>}
           </p>
         )}
-        <div className="air-standing">
-          <label className="check">
-            <input type="checkbox" checked={order?.staff ?? false} onChange={event => onCommand({ type: 'SetAirOrders', home: first.home, staff: event.target.checked })} />
-            Staff runs air operations
-          </label>
-          {fighters && !(order?.staff ?? false) && (
-            <label className="field">
-              <span>Fighters aloft</span>
-              <input
-                type="number"
-                min={0}
-                step={1}
-                value={caps[key] ?? order?.cap ?? 0}
-                onChange={event => setCaps({ ...caps, [key]: event.target.value })}
-                onBlur={() => {
-                  const typed = caps[key]
-                  if (typed !== undefined && typed.trim() !== '' && Number(typed) >= 0) onCommand({ type: 'SetAirOrders', home: first.home, cap: Math.floor(Number(typed)) })
-                  const { [key]: _done, ...rest } = caps
-                  setCaps(rest)
-                }}
-                onKeyDown={event => {
-                  if (event.key === 'Enter') event.currentTarget.blur()
-                }}
-              />
-            </label>
-          )}
+              </div>
+            )
+          })}
         </div>
+        <label className="field air-cap" title={staffed ? 'The staff sets the fighter patrol while it runs air operations.' : undefined}>
+          <span>Fighters aloft</span>
+          <input
+            type="number"
+            min={0}
+            step={1}
+            disabled={!fighters || staffed}
+            value={caps[key] ?? order?.cap ?? 0}
+            onChange={event => setCaps({ ...caps, [key]: event.target.value })}
+            onBlur={() => {
+              const typed = caps[key]
+              if (typed !== undefined && typed.trim() !== '' && Number(typed) >= 0) onCommand({ type: 'SetAirOrders', home: first.home, cap: Math.floor(Number(typed)) })
+              const { [key]: _done, ...rest } = caps
+              setCaps(rest)
+            }}
+            onKeyDown={event => {
+              if (event.key === 'Enter') event.currentTarget.blur()
+            }}
+          />
+        </label>
         <h4>Flights</h4>
         {ours.length === 0 && <p className="hint">Nothing is flying or being readied.</p>}
         <ul className="air-flights">
@@ -188,11 +202,13 @@ export function AirOperations({ squadrons, flights, orders, contacts, bases, sid
 
       {tab && (
         <div className="air-orders">
-          <h4>Orders</h4>
           <div className="air-order-tabs" role="tablist" aria-label="Orders">
             {orderTabs.map(each => <button key={each} type="button" role="tab" aria-selected={each === tab} onClick={() => setOrderTab(each)}>{ORDER_LABELS[each]}</button>)}
           </div>
-          {tab === 'search' && scout && (
+          {/* All of them are laid out at once, one over another, so the box is as large as the largest and never changes. */}
+          <div className="air-order-stack">
+          {orderTabs.includes('search') && scout && (
+            <div className="air-order" inert={tab !== 'search'}>
             <form
               className="panel-form"
               aria-label="Order search"
@@ -216,8 +232,10 @@ export function AirOperations({ squadrons, flights, orders, contacts, bases, sid
               <p className="hint">Each aircraft flies its own leg out, across and back, clockwise from the first bearing to the second. Its radius is {formatNmi(scout.radiusNmi)}.</p>
               <div className="panel-buttons"><button type="submit" className="primary">Order search</button></div>
             </form>
+            </div>
           )}
-          {tab === 'strike' && (
+          {orderTabs.includes('strike') && (
+            <div className="air-order" inert={tab !== 'strike'}>
             <form
               className="panel-form"
               aria-label="Order strike"
@@ -258,8 +276,10 @@ export function AirOperations({ squadrons, flights, orders, contacts, bases, sid
               </div>
               <p className="hint">Fighters sent go as escort. A strike flies to where the contact should be when it arrives, and hunts round it if the sea is empty.</p>
             </form>
+            </div>
           )}
-          {tab === 'transfer' && <AirTransfer squadrons={squadrons} bases={bases} side={side} at={at} onCommand={onCommand} />}
+          {orderTabs.includes('transfer') && <div className="air-order" inert={tab !== 'transfer'}><AirTransfer squadrons={squadrons} bases={bases} side={side} at={at} onCommand={onCommand} /></div>}
+          </div>
         </div>
       )}
     </section>

@@ -514,6 +514,23 @@ have data to do that well".
 The user's call, 11 December 2026: "I also intended for this to include the bottom panels"; "AirOps, can we find a
 way to put the little aircraft icons in there?"
 
+- **"Flight deck"** (the user's call, 11 December 2026: "Compared to the real ship images that we now have, the flight
+  deck diagram is hilariously bad"): the aircraft are drawn on the carrier's own picture from above, her deck clear
+  of the chart's parked aircraft (`ShipPicture`'s `bare`): spotted and ready aft, on the lifts amidships, just down
+  forward, taking off at the bow; the landing circle astern of her and those in the air ahead, over the sea; her
+  hangar opened out beneath her. Where on her deck each stands is a share of her length, not her own lifts and
+  arrester wires, which the view doesn't carry.
+- An empty deck is dimmed (the user's call: "fade it out when it's blank ... as if it's like night"): her picture
+  darkens when nothing is spotted, on a lift, just down or taking off.
+- **Arriving off a port** (the user's call, 11 December 2026: "When they reach a destination they have to be manually
+  entered into port. That doesn't seem great ... even if it's just a check with a pop-up"): the alert that a task
+  force has reached the end of its route carries "Enter port at {port}" when it lies off one it can enter, which
+  takes it in and clears the alert. It is still the player's choice: a force is not taken in unasked.
+- **"Ship gallery"** in the top bar opens the gallery as a window over the war, which stays as it was beneath;
+  "Close", Escape or a click outside closes it. The setup screen still opens it full screen, from one large button
+  (the user's call, 11 December 2026: "Something nice, like a big button"): a carrier, a battleship, two cruisers and
+  a destroyer in line ahead, to one scale, over its name and nothing more (the user's call: it "doesn't need the description"). The top bar's icon is a recognition plate: Nagato over
+  Enterprise, from their traced silhouettes.
 - **A sheet's header** is a band like a panel's: the function, the task force's name after it, and "Close" as a
   cross. A sheet is up to 440 pixels tall (360 before).
 - **"Air operations"** (`src/ui/panels/AirOperations.tsx`), on a sheet and in a base's tab:
@@ -522,7 +539,19 @@ way to put the little aircraft icons in there?"
     otherwise across the top; in a base's tab everything is one column.
   - The chosen ship's squadrons, each type with the aircraft icon of its role, then every aircraft ready drawn as
     its icon (120 at most, the rest counted), "Staff runs air operations" and "Fighters aloft", and "Flights".
-  - "Orders": "Search", "Strike" and "Transfer", one at a time. They are for the whole force's squadrons, whichever
+  - "Staff runs air operations" is a switch wearing the staff mark beside the ship's name (`StaffToggle`, the user's
+    call, 11 December 2026: "Instead of just a checkbox we do do that as a toggle"), as are the three under "Left to
+    the staff" in the forces list. It is the same size on or off; each ship's button keeps room for the mark; and
+    "Fighters aloft" stays in its place, disabled while the staff has it. Nothing moves when it is switched
+    (`CLAUDE.md`, "A switch never moves what is round it").
+  - "Staff runs all air operations" heads the ships' buttons where a force has more than one (the user's call, 11
+    December 2026: "a master toggle: it on or off for the entire fleet"): on when every ship's is, and switching it
+    sets them all.
+  - It is the same from ship to ship (the user's call): the ships' buttons are one width, the squadron table's
+    columns are set widths, and the sheet is one height however many squadrons she has.
+  - "Search", "Strike" and "Transfer", one at a time, with no heading over them (the user's call: "It's kind of
+    obvious what they are"). All three are laid out one over another, so the box is the largest's size whichever
+    is shown. They are for the whole force's squadrons, whichever
     ship is chosen (my call: a strike is sent from several carriers at once).
 - **The other sheets** ("Orders", "Flight deck", "Ships", "Supply", "Conditions") keep their contents under the new
   header (my call, without a mockup round).
@@ -535,6 +564,10 @@ way to put the little aircraft icons in there?"
 The user's call, 11 December 2026: "I'm wondering if there's a contextual way we can hide the left panel. Open to
 ideas there." How it folds is my call, offered as the recommendation and built on "build them".
 
+- The chart never changes size or place for it (the user's call, 11 December 2026: the fold "affects the display of
+  the map view when clicking on items. It should not do that"): only the rail's 46 pixels are set aside, and the
+  open list lies over the chart's left edge. The chart's buttons, the alerts, a sheet and the open message log move
+  clear of the open list.
 - Choosing something on the chart (a task force, base, contact or ship), or from a message or alert, folds the list
   to a rail 46 pixels wide: "Show forces", and the counts of task forces at sea and of ports with ships.
 - It comes back when the selection is closed, or from "Show forces", after which it stays until the next thing is
@@ -542,3 +575,25 @@ ideas there." How it folds is my call, offered as the recommendation and built o
 - "Keep the list open" (a pin beside the search) keeps it open whatever is selected; the browser remembers it
   (`kantai-kessen.forces`). "Hide forces" beside it folds the list by hand while something is selected.
 - The browser tests run with it kept open (`playwright.config.ts`), and one test unpins it.
+
+## Flags (11 December 2026)
+
+The user's call, 11 December 2026: "Something I want to introduce in general is to have an Allies versus Japanese
+flag. For Japan it should be the Rising Sun flag, like the naval ensign of World War II, with all the rays and
+everything. For the Allies, to be fair, it probably should be a US flag but I'm open to other options".
+
+- `src/ui/symbols/Flag.tsx` draws them, every one 60 by 40 so they line up in a list: the Rising Sun ensign (the sun
+  set towards the hoist, sixteen rays), the United States' flag of the war (48 stars, six rows of eight), the White
+  Ensign and the Netherlands' flag.
+- A side's flag (`SIDE_FLAGS`): Japan the ensign, the Allies the United States' flag. It flies beside "Side" on the
+  new war form, changing with the choice.
+- A navy's flag (`NAVY_FLAGS`) is the ensign its ships flew: Australia's and New Zealand's ships flew the White
+  Ensign through the war (my call, from the record).
+- **The gallery's navy filter:** each navy's button has its flag before its name (the user's call). The name stays,
+  as three navies flew the White Ensign.
+- **The gallery's list:** each row is one line (the user's call: "trim these down to a single line"; the flag needs
+  no navy's name beside it): her picture, her navy's flag, her name, and for a class of more than one ship its count
+  at the right ("×11"). The list is 380 pixels wide (300 before; the user's call: "extend the width slightly"), and a name still too long for
+  the line is cut with an ellipsis, shown whole on hover. No "rebuilt from". Where its picture came from is no longer said in the list (the user's call:
+  "I don't need to care ... in the list at least, where the images come from"); the class's own page still says.
+

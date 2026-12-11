@@ -5,6 +5,8 @@ interface StaffMarkProps {
   side: Side
   /** Its height and width in pixels. */
   size?: number
+  /** Worn by a control that names itself: the mark says nothing of its own. */
+  decorative?: boolean
 }
 
 /** What the mark says, on hover and to screen readers. */
@@ -39,10 +41,10 @@ function Blossom({ x, y }: { x: number; y: number }) {
  * stripes with two silver cherry blossoms on them. Its name is the span's, not a title in the drawing, so a
  * heading's text stays its own.
  */
-export function StaffMark({ side, size = 22 }: StaffMarkProps) {
+export function StaffMark({ side, size = 22, decorative }: StaffMarkProps) {
   return (
-    <span className="staff-mark" title={STAFF_MARK_LABEL}>
-      <svg viewBox="0 0 24 24" width={size} height={size} role="img" aria-label={STAFF_MARK_LABEL}>
+    <span className="staff-mark" title={decorative ? undefined : STAFF_MARK_LABEL}>
+      <svg viewBox="0 0 24 24" width={size} height={size} {...(decorative ? { 'aria-hidden': true } : { role: 'img', 'aria-label': STAFF_MARK_LABEL })}>
       <rect x={0.5} y={0.5} width={23} height={23} rx={3} fill={CLOTH} stroke={GOLD} />
       {side === 'japan' ? (
         <>

@@ -169,7 +169,7 @@ export function ShipPanel(props: ShipPanelProps) {
       )}
       {tab === 'damage' && detail && <DamageControl ship={ship} detail={detail} time={time} conned={ship.conned ?? false} onDecide={props.onDecide} onLarge={setLarge} />}
       {(tab === 'armament' || tab === 'damage') && !detail && <p className="hint">Her report is on its way.</p>}
-      {tab === 'flightDeck' && ship.deck && <FlightDeck deck={ship.deck} />}
+      {tab === 'flightDeck' && ship.deck && <FlightDeck deck={ship.deck} ship={ship} time={time} />}
     </PanelFrame>
     {large && detail && <DamageControl large ship={ship} detail={detail} time={time} conned={ship.conned ?? false} onDecide={props.onDecide} onLarge={setLarge} />}
     </>

@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 
 test('the ship gallery shows a class beside her plan, finds her by a ship, and closes to the setup screen', async ({ page }) => {
   await page.goto('/')
-  await page.getByRole('button', { name: 'Open the ship gallery' }).click()
+  await page.getByRole('button', { name: 'Ship gallery' }).click()
   const index = page.getByRole('navigation', { name: 'Classes' })
 
   // A ship's name finds her class.
@@ -37,4 +37,17 @@ test('the ship gallery shows a class beside her plan, finds her by a ship, and c
 
   await page.getByRole('button', { name: 'Close' }).click()
   await expect(page.getByRole('form', { name: 'New war' })).toBeVisible()
+})
+
+test('the ship gallery opens over a war from the top bar, and closes back to it', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('form', { name: 'New war' }).getByRole('button', { name: 'Start' }).click()
+  const clock = page.locator('.clock')
+  await expect(clock).toBeVisible()
+  await page.getByRole('button', { name: 'Ship gallery' }).click()
+  const gallery = page.getByRole('dialog', { name: 'Ship gallery' })
+  await expect(gallery.getByRole('navigation', { name: 'Classes' }).getByRole('button').first()).toBeVisible()
+  await gallery.getByRole('button', { name: 'Close' }).click()
+  await expect(gallery).toBeHidden()
+  await expect(clock).toBeVisible()
 })

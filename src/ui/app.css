@@ -1088,7 +1088,7 @@ dd {
 
 .sheet-carrier .flight-deck {
   display: grid;
-  grid-template-columns: minmax(260px, 380px) max-content minmax(200px, 1fr);
+  grid-template-columns: 352px max-content minmax(200px, 1fr);
   grid-template-rows: auto auto 1fr;
   align-items: start;
   gap: 0 28px;
@@ -1105,7 +1105,7 @@ dd {
   grid-column: 1 / -1;
 }
 
-.sheet-carrier .flight-deck > svg {
+.sheet-carrier .flight-deck > .deck-drawing {
   grid-column: 1;
   grid-row: 2;
   margin: 0;
@@ -2805,8 +2805,32 @@ button:focus-visible {
 }
 
 /* The forces list folds to a rail while something is selected, unless it is kept open. */
-.app.forces-folded {
+/* The chart is the same size and in the same place whether the list is open or folded: the rail has the only
+   room set aside, and the open list lies over the chart's left edge. What stands at that edge moves clear of it. */
+.app {
   --forces-width: 46px;
+  --forces-over: 204px;
+}
+.app.forces-folded {
+  --forces-over: 0px;
+}
+.forces:not(.rail) {
+  position: relative;
+  z-index: 4;
+  width: calc(var(--forces-width) + var(--forces-over));
+}
+.chart-projection {
+  left: calc(12px + var(--forces-over));
+}
+.chart-layers {
+  left: calc(98px + var(--forces-over));
+}
+.alerts,
+.sheet {
+  left: calc(12px + var(--forces-over));
+}
+.log-drawer {
+  left: calc(var(--forces-width) + var(--forces-over));
 }
 .forces-bar {
   display: flex;
@@ -2926,4 +2950,294 @@ button:focus-visible {
 }
 .log-line .staff-mark {
   align-self: center;
+}
+
+/* The flight deck drawn on the carrier's own picture: sea round her, her hangar opened out below. */
+.deck-drawing {
+  position: relative;
+  max-width: 100%;
+  margin: 6px 0;
+  overflow: hidden;
+  background: #24404d;
+  border: 1px solid var(--well);
+  border-radius: 4px;
+}
+.deck-ship,
+.deck-drawing > svg {
+  position: absolute;
+  left: 0;
+}
+.deck-drawing > svg {
+  top: 0;
+}
+.deck-note {
+  fill: rgba(255, 255, 255, 0.75);
+  font-size: 9px;
+}
+.deck-hangar {
+  fill: rgba(20, 26, 30, 0.72);
+  stroke: rgba(255, 255, 255, 0.4);
+  stroke-width: 0.8;
+  stroke-dasharray: 3 2;
+}
+.deck-hangar-lead {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.3);
+  stroke-width: 0.8;
+  stroke-dasharray: 2 2;
+}
+.deck-plane {
+  stroke: rgba(0, 0, 0, 0.7);
+  stroke-width: 0.6;
+}
+
+/* A carrier's picture with nothing on her deck, dimmed as if by night. */
+.deck-ship {
+  transition: filter 0.4s, opacity 0.4s;
+}
+.deck-ship.clear {
+  filter: brightness(0.5) saturate(0.6);
+  opacity: 0.75;
+}
+/* The staff switch: the same size on or off, so nothing beside it moves. */
+.staff-toggle {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 7px;
+  height: 28px;
+  padding: 0 9px 0 5px;
+  font-size: 12.5px;
+  font-weight: 400;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.staff-toggle .staff-mark {
+  filter: grayscale(1);
+  opacity: 0.4;
+}
+.staff-toggle[aria-checked='true'] {
+  background-color: var(--pressed);
+  border-color: var(--accent);
+  color: var(--pressed-ink);
+}
+.staff-toggle[aria-checked='true'] .staff-mark {
+  filter: none;
+  opacity: 1;
+}
+.staff-settings .staff-toggle {
+  display: flex;
+  width: 100%;
+  margin-top: 5px;
+}
+/* A ship's place for the mark is kept whether she wears it or not. */
+.air-home-mark.none {
+  visibility: hidden;
+}
+.air-cap {
+  margin: 8px 0;
+}
+.air-operations h4.marked {
+  min-height: 28px;
+}
+
+/* The orders, one over another in the same place: the box takes the largest's size, whichever is shown. */
+.air-order-stack {
+  display: grid;
+}
+.air-order {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.air-order[inert] {
+  visibility: hidden;
+}
+
+/* The ship gallery opened over a war: a window over the chart, which stays as it was beneath. */
+.gallery-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  padding: 56px 28px 28px;
+  background: rgba(8, 11, 13, 0.62);
+}
+.gallery-window {
+  min-height: 0;
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid #6a747d;
+  border-radius: 6px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.6);
+}
+
+/* Air operations is the same from ship to ship: her buttons one width, the table's columns set, and the sheet one
+   height however many squadrons she has. */
+.air-homes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  align-content: start;
+}
+.air-homes button > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.air-homes .staff-toggle {
+  justify-content: flex-start;
+  height: auto;
+  padding: 5px 9px 5px 5px;
+}
+.air-homes .staff-toggle > span:last-child {
+  flex: 1;
+  text-align: left;
+}
+.air-squadrons {
+  table-layout: fixed;
+}
+.air-home .air-squadrons th:nth-child(1) { width: 25%; }
+.air-home .air-squadrons th:nth-child(2) { width: 29%; }
+.air-home .air-squadrons th:nth-child(3) { width: 14%; }
+.air-home .air-squadrons th:nth-child(4) { width: 11%; }
+.air-home .air-squadrons th:nth-child(5) { width: 9%; }
+.air-home .air-squadrons th:nth-child(6) { width: 12%; }
+.air-home .air-squadrons td {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sheet-body .air-operations {
+  min-height: 330px;
+}
+@container (min-width: 900px) {
+  .sheet-body .air-homes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The front page's way into the ship gallery: one large button, a line of ships over its name. */
+button.setup-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px 20px;
+  width: 760px;
+  max-width: 100%;
+  padding: 22px 26px 20px;
+  text-align: left;
+  border-radius: 6px;
+  box-shadow: var(--raise), 0 3px 10px rgba(0, 0, 0, 0.5);
+}
+.setup-gallery-line {
+  grid-column: 1 / -1;
+  width: 100%;
+  color: var(--ink);
+  opacity: 0.85;
+}
+.setup-gallery-words {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.setup-gallery-words strong {
+  color: var(--pressed-ink);
+  font-family: 'Saira Extra Condensed', system-ui, sans-serif;
+  font-size: 34px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+.setup-gallery-words span {
+  color: var(--ink-dim);
+  font-size: 13px;
+  font-weight: 400;
+  white-space: normal;
+}
+.setup-gallery-go {
+  width: 12px;
+  height: 20px;
+  color: var(--pressed-ink);
+}
+button.setup-gallery:hover .setup-gallery-line {
+  opacity: 1;
+}
+button.setup-gallery:hover {
+  border-color: var(--accent);
+}
+
+/* Flags, and where they fly. */
+.flag {
+  flex: none;
+  display: block;
+  border-radius: 1px;
+}
+.field > .flag {
+  margin-left: auto;
+}
+.gallery-row {
+  grid-template-columns: 96px minmax(0, 1fr) auto;
+}
+.gallery-row small {
+  grid-column: 2 / -1;
+}
+.gallery-navy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+/* How many ships a class has, where it has more than one. */
+.gallery-ships {
+  padding: 0 6px;
+  color: var(--ink);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  background: var(--well);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+
+/* A gallery row is one line: her picture, her flag, her name and how many of her there are. */
+.gallery-row {
+  grid-template-columns: 96px auto minmax(0, 1fr) auto;
+  gap: 2px 8px;
+}
+.gallery-row .overhead {
+  grid-row: auto;
+}
+.gallery-row b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gallery-row small.gallery-hit {
+  grid-column: 2 / -1;
+}
+
+/* The list a little wider and her picture a little narrower, so few names are cut. */
+.gallery-body {
+  grid-template-columns: 380px minmax(0, 1fr);
+}
+.gallery-row {
+  grid-template-columns: 84px auto minmax(0, 1fr) auto;
+}
+.gallery-row .overhead {
+  width: 84px;
+}
+
+/* A navy's filter wears its flag before its name. */
+.gallery-segments button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+/* With the flags in, the bar's controls sit a little closer so it stays one row at 1440 wide. */
+.gallery-segments button {
+  gap: 6px;
+  padding-left: 9px;
+  padding-right: 9px;
+}
+.gallery-select {
+  min-width: 11em;
+}
+.gallery-bar {
+  gap: 8px 10px;
 }
