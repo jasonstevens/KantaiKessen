@@ -1,6 +1,6 @@
 {
   "name": "Uganda",
-  "class": "fiji",
+  "class": "fiji-nine-gun",
   "navy": "britain",
   "commissioned": "1943-01-03",
   "joins": {
@@ -23,7 +23,8 @@
     "how": "Transferred to Royal Canadian Navy"
   },
   "sources": [
-    "Wikipedia, \"HMS Uganda (66)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HMS Uganda (66)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Navypedia, \"Fiji light cruisers (11, 1940 - 1943)\" (Internet Archive copy of 16 June 2025): her armament as completed and her modernizations."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She was completed in January 1943 with nine 6-inch guns and no X turret, and is on the fiji-nine-gun class (Navypedia; Wikipedia, \"Fiji-class cruiser\"). She went to the Royal Canadian Navy in October 1944, before she came east, and served with the British Pacific Fleet as HMCS Uganda; the data has no Canadian navy and keeps her British."
 }

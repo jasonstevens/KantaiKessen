@@ -1,0 +1,116 @@
+{
+  "name": "Fiji (Crown Colony) class (nine guns)",
+  "navy": "britain",
+  "type": "lightCruiser",
+  "asOf": "1944-01-16",
+  "displacement": {
+    "standardTons": 8712,
+    "fullLoadTons": 11024
+  },
+  "dimensions": {
+    "lengthM": 169.3,
+    "beamM": 18.9,
+    "draughtM": 6.2
+  },
+  "machinery": {
+    "shaftHorsepower": 80000,
+    "shafts": 4,
+    "boilers": 4,
+    "maxSpeedKnots": 31.5
+  },
+  "fuel": {
+    "tons": 1700,
+    "enduranceNmi": 6520,
+    "atKnots": 13
+  },
+  "armour": {
+    "belt": 89,
+    "deck": 51,
+    "turretFace": 51,
+    "barbette": 25,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 2,
+    "engineRooms": 2,
+    "unitMachinery": true,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "A",
+      "gun": "rn-6in-50-mark-xxiii",
+      "barrels": 3,
+      "station": 0.2,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 45,
+      "roundsPerGun": 200
+    },
+    {
+      "name": "B",
+      "gun": "rn-6in-50-mark-xxiii",
+      "barrels": 3,
+      "station": 0.27,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 45,
+      "roundsPerGun": 200
+    },
+    {
+      "name": "Y",
+      "gun": "rn-6in-50-mark-xxiii",
+      "barrels": 3,
+      "station": 0.78,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 45,
+      "roundsPerGun": 200
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "rn-4in-45-mark-xvi",
+      "mounts": 4,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-2pdr-39-mark-viii",
+      "mounts": 3,
+      "barrels": 4,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-20mm-70-oerlikon",
+      "mounts": 8,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "rn-21in-mark-ix",
+      "mounts": 2,
+      "tubes": 3,
+      "placing": "sides",
+      "reloads": 0
+    }
+  ],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 920,
+  "sources": [
+    "Navypedia, \"Fiji light cruisers (11, 1940 - 1943)\" (navypedia.org/ships/uk/brit_cr_fiji.htm, read through the Internet Archive's copy of 16 June 2025, the site answering with a server error on 12 December 2026): the 2nd group's armament as completed (Ceylon, Uganda, Newfoundland: three triple 6-inch, four twin 4-inch, three quadruple pom-poms), their modernizations and those of Bermuda, the later full-load draught (6.20-6.32 m) and the wartime complement of 920.",
+    "Wikipedia, \"Fiji-class cruiser\", and the works it cites: \"The Ceylon group were completed without 'X' 6-inch turret\", and between 1944 and 1945 Bermuda, Jamaica, Mauritius and Kenya lost theirs, \"a quadruple QF 2 pdr pom-pom mounting Mark VII generally being carried in 'X' position\".",
+    "Wikipedia, \"HMS Ceylon (C30)\": her standard and full-load displacement (8,712 and 11,024 tons) from the article's summary box, uncited.",
+    "Conway's All the World's Fighting Ships 1922-1946 (1980), and A. Raven and J. Roberts, British Cruisers of World War Two (1980), Fiji class: the hull, machinery, fuel and armour, as the twelve-gun class has them."
+  ],
+  "notes": "The Fiji-class ships that served in the theatre with nine 6-inch guns, X turret landed or never shipped: Ceylon, Uganda and Newfoundland, completed so in 1943, and Bermuda, whose X turret came out in her refit of early 1945 (Navypedia, 3/1945) before she sailed east. All four were in the theatre without aircraft or catapult (Ceylon completed without; Newfoundland's removed 11/1943, Bermuda's 5/1944, Uganda's 12/1944, all by Navypedia). The fit given is Ceylon's as she joined the Eastern Fleet in January 1944, the first of them in the theatre: three quadruple pom-poms (the third in X turret's place) and eight twin Oerlikons, by Navypedia's list for her (her article's summary box gives four quadruple pom-poms and ten twin Oerlikons, undated and uncited: Navypedia followed, as it dates its figures). Her addition of two twin and eight single Oerlikons in 4/1944 (Navypedia), in the theatre, is not given. The others' fits as they joined, by Navypedia: Newfoundland (July 1945) two American quadruple 40 mm Bofors besides her three quadruple pom-poms, ten twin and two single Oerlikons; Uganda (1945) five quadruple and four single pom-poms, four twin and eight single Oerlikons (four twin landed for four single in 6/1945); Bermuda (July 1945) five quadruple and four single pom-poms, four twin and four single Oerlikons. The class has no per-ship differences, so these are in the notes only. Nigeria, Gambia and Mauritius kept X turret while in the theatre (Nigeria until 1954, Gambia through the war, Mauritius until 8/1945, after she had left it) and stay on the fiji class. The standard and full-load displacement are Ceylon's by her article, uncited (Navypedia: full load later 10,830-11,090 t): UNSURE. The complement is Navypedia's wartime figure for the class (Ceylon's article gives 730 wartime): UNSURE. Hull, machinery, fuel and armour as the fiji class, with its caveats."
+}

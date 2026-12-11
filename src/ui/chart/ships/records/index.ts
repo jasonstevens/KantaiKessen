@@ -28,6 +28,7 @@ import { emerald } from './emerald.ts'
 import { essex } from './essex.ts'
 import { farragut } from './farragut.ts'
 import { fiji } from './fiji.ts'
+import { fijiNineGun } from './fiji-nine-gun.ts'
 import { fletcher } from './fletcher.ts'
 import { fletcher1942 } from './fletcher-1942.ts'
 import { fubuki } from './fubuki.ts'
@@ -158,6 +159,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   essex,
   farragut,
   fiji,
+  'fiji-nine-gun': fijiNineGun,
   fletcher,
   'fletcher-1942': fletcher1942,
   fubuki,

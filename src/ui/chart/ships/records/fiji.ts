@@ -16,7 +16,8 @@ import type { Part, Point, ShipRecord } from '../record.ts'
  * 1942 (it lists Fiji, lost in 1941, and Trinidad, lost in 1942): twelve 6-inch guns in four triple turrets, the
  * twin 4-inch, two eight-barrelled pom-poms on the hangar, the catapult between the funnels, and no radar drawn. The
  * class's data is the same fit. Ceylon, Uganda and Newfoundland were completed with nine guns (no X turret), and
- * Kenya, Nigeria, Mauritius, Jamaica, Bermuda and Gambia lost X turret in 1944-45: not drawn here.
+ * Kenya, Mauritius, Jamaica and Bermuda lost X turret in 1944-45 (Nigeria not until 1954, Gambia not in the war):
+ * the nine-gun ships in the theatre are drawn by `fiji-nine-gun.ts`.
  */
 
 /** A twin 4-inch mount at her side in its shield, trained outboard, its barrels drawn out over the side. */
