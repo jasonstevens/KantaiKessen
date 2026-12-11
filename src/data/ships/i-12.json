@@ -5,15 +5,17 @@
   "commissioned": "1944-05-25",
   "joins": {
     "date": "1944-05-25",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "kobe",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
-    "date": "1944-11-13"
+    "date": "1944-11-13",
+    "how": "Probably sunk by USCGC Rockford and USS Ardent in the eastern Pacific; presumed lost 31 January 1945"
   },
   "sources": [
-    "Wikipedia, \"Japanese submarine I-12\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese submarine I-12\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Submarine I-12: Tabular Record of Movement\", https://www.combinedfleet.com/I-12.htm: her completion, first assignment and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement: completed at Kawasaki's Kobe yard on 25 May 1944 and assigned to SubRon 11 to work up; she joins there, at Kobe. The record says a Type 22 radar was \"in all likelihood\" fitted by 20 September 1944: not entered, as it gives no day."
 }

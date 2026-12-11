@@ -5,16 +5,17 @@
   "commissioned": "1943-10-15",
   "joins": {
     "date": "1943-10-15",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "yokosuka",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
     "date": "1944-06-19",
-    "how": "Sunk by aircraft from Suwannee southeast of Saipan on 19 June 1944"
+    "how": "Sunk by aircraft from USS Suwannee southeast of Saipan"
   },
   "sources": [
-    "Wikipedia, \"Kaidai type submarine\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Kaidai type submarine\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Submarine I-184: Tabular Record of Movement\", https://www.combinedfleet.com/I-184.htm: her completion, first assignment and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement: completed at Yokosuka Navy Yard on 15 October 1943 and assigned to SubRon 11 to work up; she joins there, at Yokosuka."
 }

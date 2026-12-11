@@ -5,16 +5,17 @@
   "commissioned": "1943-01-15",
   "joins": {
     "date": "1943-01-15",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "yokosuka",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
-    "date": "1944-04-27",
-    "how": "Sunk by Gilmore at Dutch Harbor  on 27 April 1944"
+    "date": "1944-04-26",
+    "how": "Sunk by USS Gilmore southwest of Kodiak"
   },
   "sources": [
-    "Wikipedia, \"Kaidai type submarine\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Kaidai type submarine\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Submarine I-180: Tabular Record of Movement\", https://www.combinedfleet.com/I-180.htm: her completion, first assignment and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement: completed at Yokosuka Navy Yard on 15 January 1943 and assigned to the Kure Submarine Squadron to work up; she joins there, at Yokosuka. The record dates her sinking 26 April 1944 (0112, by Gilmore), not 27 April, and places it at 55-10N 155-40W, not at Dutch Harbor."
 }

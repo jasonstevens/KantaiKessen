@@ -5,16 +5,17 @@
   "commissioned": "1944-09-04",
   "joins": {
     "date": "1944-09-04",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "kobe",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
     "date": "1945-02-26",
-    "how": "Sunk by USS Finnegan"
+    "how": "Sunk by USS Finnegan south of Iwo Jima"
   },
   "sources": [
-    "Wikipedia, \"Japanese submarine I-370\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese submarine I-370\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Submarine I-370: Tabular Record of Movement\", https://www.combinedfleet.com/I-370.htm: her completion, first assignment and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement: completed at Mitsubishi's Kobe yard on 4 September 1944 and assigned to SubRon 11 to work up; she joins there, at Kobe. The record has a Type 22 fitted for her kaiten conversion in January 1945, with no day: not entered."
 }

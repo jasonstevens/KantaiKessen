@@ -5,16 +5,17 @@
   "commissioned": "1944-11-08",
   "joins": {
     "date": "1944-11-08",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "yokosuka",
+    "fix": "recorded"
   },
   "fate": {
-    "kind": "scuttled",
+    "kind": "sunk",
     "date": "1945-07-18",
-    "how": "Sunk *Stricken *Refloated August 1946 *Scuttled August"
+    "how": "Sunk by carrier aircraft at Yokosuka; raised and scuttled in August 1946"
   },
   "sources": [
-    "Wikipedia, \"Japanese submarine I-372\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese submarine I-372\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Submarine I-372: Tabular Record of Movement\", https://www.combinedfleet.com/I-372.htm: her completion, first assignment and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement: completed at Yokosuka Navy Yard on 8 November 1944 and assigned to SubRon 11 to work up; she joins there, at Yokosuka. Her fate was \"scuttled\": the record has her sunk at her moorings by a near miss in the carrier raid of 18 July 1945; the scuttling was of the raised hulk in 1946."
 }

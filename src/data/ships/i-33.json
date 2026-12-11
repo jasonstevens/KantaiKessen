@@ -5,15 +5,23 @@
   "commissioned": "1942-06-10",
   "joins": {
     "date": "1942-06-10",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "kobe",
+    "fix": "recorded"
   },
+  "sensors": [
+    {
+      "sensor": "ijn-type-22",
+      "from": "1944-06-01"
+    }
+  ],
   "fate": {
-    "kind": "survived",
-    "how": "Sank *Refloated *Repairs completed *Sank during post-repair trials *Stricken *Refloated July–August 1953"
+    "kind": "sunk",
+    "date": "1944-06-13",
+    "how": "Sank at Truk in an accident in September 1942 and was raised; lost in a diving accident in the Iyo Nada, 13 June 1944"
   },
   "sources": [
-    "Wikipedia, \"Japanese submarine I-33\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese submarine I-33\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Submarine I-33: Tabular Record of Movement\", https://www.combinedfleet.com/I-33.htm: her completion, first assignment and fate, and her radar."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement: completed at Mitsubishi's Kobe yard on 10 June 1942 and assigned to SubDiv 15, SubRon 1; she joins there, at Kobe. Her fate was \"survived\": she sank on trials after her repairs, 13 June 1944. The record has a Type 22 fitted in the refit at Kure that ran from 1 April 1944 to 1 June, the day entered."
 }

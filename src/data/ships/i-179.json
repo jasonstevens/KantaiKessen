@@ -2,17 +2,20 @@
   "name": "I-179",
   "class": "kaidai",
   "navy": "japan",
-  "commissioned": "1943-06-08",
+  "commissioned": "1943-06-18",
   "joins": {
-    "date": "1943-06-08",
-    "base": "kure",
-    "fix": "estimated"
+    "date": "1943-06-18",
+    "base": "kobe",
+    "fix": "recorded"
   },
   "fate": {
-    "kind": "survived"
+    "kind": "sunk",
+    "date": "1943-07-14",
+    "how": "Lost with all hands in a diving accident in the Inland Sea, east of the Kunisaki Peninsula"
   },
   "sources": [
-    "Wikipedia, \"Kaidai type submarine\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Kaidai type submarine\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Submarine I-179: Tabular Record of Movement\", https://www.combinedfleet.com/I-179.htm: her completion, first assignment and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement: completed at Kawasaki's Kobe yard on 18 June 1943 and assigned to SubRon 11 to work up; she joins there, at Kobe. The record has her completed on 18 June 1943, not 8 June 1943 as the summary box had it. Her fate was \"survived\": the record has her lost in a diving accident on 14 July 1943, before she ever left the Inland Sea."
 }

@@ -5,14 +5,23 @@
   "commissioned": "1942-09-30",
   "joins": {
     "date": "1942-09-30",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "yokosuka",
+    "fix": "recorded"
   },
+  "sensors": [
+    {
+      "sensor": "ijn-type-22",
+      "from": "1944-01-17"
+    }
+  ],
   "fate": {
-    "kind": "survived"
+    "kind": "survived",
+    "date": "1945-11-30",
+    "how": "Surrendered September 1945; scuttled off the Goto Islands in Operation Road's End, 1 April 1946"
   },
   "sources": [
-    "Wikipedia, \"Japanese submarine I-36\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese submarine I-36\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Submarine I-36: Tabular Record of Movement\", https://www.combinedfleet.com/I-36.htm: her completion, first assignment and fate, and her radar."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement: completed at Yokosuka Navy Yard on 30 September 1942 and assigned to the Kure Submarine Squadron to work up; she joins there, at Yokosuka."
 }

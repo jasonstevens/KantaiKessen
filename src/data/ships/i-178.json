@@ -5,16 +5,17 @@
   "commissioned": "1942-12-26",
   "joins": {
     "date": "1942-12-26",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "kobe",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
     "date": "1943-06-17",
-    "how": "Missing after 17 June 1943 during a patrol off eastern Australia"
+    "how": "Probably sunk by RAAF Beauforts off Coffs Harbour on 17 June 1943; presumed lost 4 August"
   },
   "sources": [
-    "Wikipedia, \"Kaidai type submarine\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Kaidai type submarine\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Submarine I-178: Tabular Record of Movement\", https://www.combinedfleet.com/I-178.htm: her completion, first assignment and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement: completed at Mitsubishi's Kobe yard on 26 December 1942 and assigned to the Kure Submarine Squadron to work up; she joins there, at Kobe."
 }

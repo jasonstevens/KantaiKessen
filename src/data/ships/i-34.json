@@ -5,15 +5,17 @@
   "commissioned": "1942-08-31",
   "joins": {
     "date": "1942-08-31",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "sasebo",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
-    "date": "1943-11-13"
+    "date": "1943-11-13",
+    "how": "Torpedoed by HMS Taurus off Penang"
   },
   "sources": [
-    "Wikipedia, \"Japanese submarine I-34\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese submarine I-34\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"HIJMS Submarine I-34: Tabular Record of Movement\", https://www.combinedfleet.com/I-34.htm: her completion, first assignment and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement: completed at Sasebo Navy Yard on 31 August 1942 and assigned to the Kure Submarine Squadron to work up; she joins there, at Sasebo."
 }

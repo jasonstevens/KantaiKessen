@@ -6,14 +6,16 @@
   "joins": {
     "date": "1944-07-08",
     "base": "kure",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "fate": {
     "kind": "survived",
-    "how": "Surrendered *Sunk *Stricken *Refloated *Scrapped"
+    "date": "1945-11-10",
+    "how": "Surrendered; sunk by a wartime mine off Miyazaki, 29 October 1945"
   },
   "sources": [
-    "Wikipedia, \"Japanese submarine I-363\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese submarine I-363\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Submarine I-363: Tabular Record of Movement\", https://www.combinedfleet.com/I-363.htm: her completion, first assignment and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement: completed at Kure Navy Yard on 8 July 1944 and assigned to SubRon 11 to work up; she joins there, at Kure."
 }

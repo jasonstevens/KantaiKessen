@@ -5,15 +5,17 @@
   "commissioned": "1944-06-14",
   "joins": {
     "date": "1944-06-14",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "kobe",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
-    "date": "1944-09-16"
+    "date": "1944-09-16",
+    "how": "Torpedoed by USS Sea Devil east of the Boso Peninsula"
   },
   "sources": [
-    "Wikipedia, \"Japanese submarine I-364\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese submarine I-364\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Submarine I-364: Tabular Record of Movement\", https://www.combinedfleet.com/I-364.htm: her completion, first assignment and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement: completed at Mitsubishi's Kobe yard on 14 June 1944 and assigned to SubRon 11 to work up; she joins there, at Kobe."
 }

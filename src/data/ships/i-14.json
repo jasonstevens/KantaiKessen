@@ -5,16 +5,17 @@
   "commissioned": "1945-03-14",
   "joins": {
     "date": "1945-03-14",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "kobe",
+    "fix": "recorded"
   },
   "fate": {
-    "kind": "expended",
-    "date": "1945-08-27",
-    "how": "Surrendered *Stricken *Sunk as target"
+    "kind": "survived",
+    "date": "1945-09-15",
+    "how": "Surrendered at sea 27 August 1945; sunk as a target off Pearl Harbor, 28 May 1946"
   },
   "sources": [
-    "Wikipedia, \"Japanese submarine I-14\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese submarine I-14\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Submarine I-14: Tabular Record of Movement\", https://www.combinedfleet.com/I-14.htm: her completion, first assignment and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement: completed at Kawasaki's Kobe yard on 14 March 1945 and assigned to SubDiv 1, Sixth Fleet; she joins there, at Kobe. Her fate was \"expended\" on the day she surrendered; she was sunk as a target after the war, and a ship lost after 2 September 1945 counts as having survived (doc/data/sources.md), so she survived, struck on 15 September 1945."
 }
