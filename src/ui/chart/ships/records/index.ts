@@ -87,6 +87,7 @@ import { shokaku } from './shokaku.ts'
 import { shokaku1941 } from './shokaku-1941.ts'
 import { soryu } from './soryu.ts'
 import { southDakota } from './south-dakota.ts'
+import { southampton } from './southampton.ts'
 import { tachibana } from './tachibana.ts'
 import { taiho } from './taiho.ts'
 import { takao } from './takao.ts'
@@ -203,6 +204,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   sims: gridley,
   soryu,
   'south-dakota': southDakota,
+  southampton,
   'st-louis': brooklyn,
   tachibana,
   taiho,

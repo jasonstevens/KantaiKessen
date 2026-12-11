@@ -1270,6 +1270,22 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  // FM 30-50's "Southampton Class (5 units)" sheet, cut from the page image (1 bit) and the plan enlarged threefold.
+  // The side view has no ruled heights: its waterline is the foot of her dark side, its scale her 584 feet on the
+  // waterline.
+  southampton: {
+    file: 'southampton-fm-30-50-1943.png',
+    profile: { file: 'southampton-fm-30-50-1943-profile.png', waterlineLengthFt: 584, deck: 22 },
+    blur: 1,
+    paper: 120,
+    tolerance: 0.6,
+    spars: 6,
+    faces: { blur: 1, tolerance: 8, merge: 4, sharp: 10, minArea: 20 },
+    levels: [
+      { name: 'paper', tone: 120, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   tachibana: {
     // SnowCloudInSummer's drawing of Tachibana as of January 1945 (Wikimedia Commons, CC BY-SA 3.0), in flat colours
     // outlined in black: the steel's grey, the brown linoleum, the light tan of rafts and gun tops, the dark grey fittings.
