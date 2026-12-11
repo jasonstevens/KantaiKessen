@@ -324,6 +324,21 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  // Emerald in FM 30-51 (1941), drawn as Exeter's page is: a solid black plan with its decks and fittings in white
+  // lines, enlarged threefold, and a hatched side view at the plan's scale with no ruled heights; its scale is her
+  // 570 feet over all, its waterline the foot of her hatched side.
+  emerald: {
+    file: 'emerald-fm-30-51-1941.png',
+    profile: { file: 'emerald-fm-30-51-1941-profile.png', waterlineLengthFt: 570, deck: 14, waterline: 1418 },
+    blur: 1,
+    paper: 120,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 120, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   essex: {
     // The flight deck plan of Bunker Hill's booklet of general plans (a blueprint, its red channel, levelled and
     // reduced to a quarter), a line drawing on white with its centre line printed.

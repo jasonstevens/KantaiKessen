@@ -20,6 +20,7 @@ import { colorado } from './colorado.ts'
 import { danae } from './danae.ts'
 import { deRuyter } from './de-ruyter.ts'
 import { dido } from './dido.ts'
+import { emerald } from './emerald.ts'
 import { essex } from './essex.ts'
 import { farragut } from './farragut.ts'
 import { fiji } from './fiji.ts'
@@ -138,6 +139,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   danae,
   'de-ruyter': deRuyter,
   dido,
+  emerald,
   essex,
   farragut,
   fiji,
