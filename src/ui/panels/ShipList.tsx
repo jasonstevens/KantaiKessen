@@ -13,6 +13,8 @@ interface ShipListProps {
   onShip?: (shipId: string) => void
   /** With this, a ship lying where she can be rebuilt has the order for it. */
   onRebuild?: (shipId: string, classId: string) => void
+  /** With this, a ship with a refit due or in hand can have it put off, or the putting off taken back. */
+  onDeferRefit?: (shipId: string, defer: boolean) => void
 }
 
 /** A reason for being laid up longer than this folds away under the day she is fit for sea. */
@@ -21,6 +23,36 @@ const LONG_REASON = 60
 /** A rebuild open to a ship, in words: what she would become, where and how long. */
 export function rebuildNote(rebuild: NonNullable<ShipView['rebuilds']>[number]): string {
   return `Can be rebuilt as ${rebuild.as} at ${rebuild.yards.join(' or ')}: ${rebuild.days} days in the yard.`
+}
+
+/** A ship's minor refit in words: "Refit due: <class> (<days> days)", or "In refit until <day>". */
+export function refitNote(refit: NonNullable<ShipView['refit']>): string {
+  return refit.until === undefined ? `Refit due: ${refit.as} (${refit.days} days)` : `In refit until ${formatTime(refit.until).split(',')[0]}`
+}
+
+/**
+ * A ship's minor refit, with the switch that puts it off until she next sails from port (or takes that back). The
+ * switch keeps its size whichever way it is set.
+ */
+export function RefitLine({ refit, onDefer }: { refit: NonNullable<ShipView['refit']>; onDefer?: ((defer: boolean) => void) | undefined }) {
+  const label = refit.deferred ? 'Take refit' : 'Defer refit'
+  return (
+    <span className="ship-laid-up ship-rebuild">
+      {refitNote(refit)}
+      {onDefer && (
+        <button
+          type="button"
+          className="refit-defer"
+          aria-pressed={refit.deferred ?? false}
+          title={refit.deferred ? 'Put off until she next sails from port; take it back to have her refitted at the next yard she lies at' : 'Put off until she next sails from port'}
+          onClick={() => onDefer(!refit.deferred)}
+        >
+          <span>{label}</span>
+          <span aria-hidden="true">{refit.deferred ? 'Defer refit' : 'Take refit'}</span>
+        </button>
+      )}
+    </span>
+  )
 }
 
 /** A damaged ship's state in a few words. */
@@ -49,7 +81,7 @@ export function fuelPercent(ship: ShipView): number {
 }
 
 /** Ships listed under their types, the heaviest first, each with its class, fuel and whether it can sail. */
-export function ShipList({ ships, chosen, onChoose, onShip, onRebuild }: ShipListProps) {
+export function ShipList({ ships, chosen, onChoose, onShip, onRebuild, onDeferRefit }: ShipListProps) {
   const [asked, setAsked] = useState<string>()
   return (
     <>
@@ -90,6 +122,7 @@ export function ShipList({ ships, chosen, onChoose, onShip, onRebuild }: ShipLis
                         {ship.laidUp.why}
                       </details>
                     )}
+                    {ship.refit && <RefitLine refit={ship.refit} onDefer={onDeferRefit && (defer => onDeferRefit(ship.id, defer))} />}
                     {ship.rebuilds?.map(rebuild => {
                       const key = `${ship.id}:${rebuild.class}`
                       if (rebuild.cannot || !onRebuild) return <span key={key} className="ship-laid-up">{rebuildNote(rebuild)}</span>

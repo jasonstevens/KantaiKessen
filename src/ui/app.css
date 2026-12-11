@@ -511,6 +511,17 @@ dd {
   gap: 6px;
 }
 
+/* A refit's put-off switch: both its labels one over the other, so it is the same size either way. */
+.refit-defer {
+  display: inline-grid;
+}
+.refit-defer > span {
+  grid-area: 1 / 1;
+}
+.refit-defer > span[aria-hidden] {
+  visibility: hidden;
+}
+
 .dialog .field select {
   width: 100%;
 }

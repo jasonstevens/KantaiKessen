@@ -21,6 +21,7 @@ interface BasePanelProps {
   onForm: (shipIds: string[], name: string, loading: Loading) => void
   onMoveFlotilla: (flotillaId: number, baseId: string, suppliesTons: number) => void
   onRebuild: (shipId: string, classId: string) => void
+  onDeferRefit: (shipId: string, defer: boolean) => void
   /** Its air operations, where the side has aircraft there, and how many of them are free to fly. */
   air?: ReactNode
   aircraftReady?: number | undefined
@@ -123,6 +124,7 @@ export function BasePanel(props: BasePanelProps) {
                 setChosen(next)
               }}
               onRebuild={props.onRebuild}
+              onDeferRefit={props.onDeferRefit}
             />
           )}
           {base.ships.length > 0 && <p className="hint">Ships in port take on fuel.</p>}
