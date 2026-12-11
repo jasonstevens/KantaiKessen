@@ -6,8 +6,8 @@
   "refits": [
     {
       "class": "canberra",
-      "from": "1942-02-01",
-      "days": 105
+      "from": "1942-02-07",
+      "days": 97
     }
   ],
   "sensors": [
@@ -29,7 +29,8 @@
     "uboat.net, Allied Warships: HMAS Canberra.",
     "G. Hermon Gill, Royal Australian Navy 1939-1942 (Australia in the War of 1939-1945, 1957).",
     "Wikipedia, \"HMAS Canberra\", and the Royal Australian Navy ship history it follows.",
-    "Navypedia, Kent class heavy cruisers (Wayback Machine copy of 13 June 2026): her refit of 1942."
+    "Navypedia, Kent class heavy cruisers (Wayback Machine copy of 13 June 2026): her refit of 1942.",
+    "Sea Power Centre - Australia, HMAS Canberra (I), seapower.navy.gov.au (read 12 December 2026); and navy.gov.au's earlier copy, Wayback Machine, 11 December 2023."
   ],
-  "notes": "Her refit at Sydney \"from February to May 1942\" (Wikipedia, \"HMAS Canberra (D33)\"; Navypedia dates it June 1942) takes her from her 1941 fit to the canberra class. The source gives months, not days: it opens on 1 February, the earliest the source allows, and its 105 days are judged to end it in mid-May, before she was at Sydney for the midget submarine attack of 31 May (UNSURE). UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Her refit at Sydney takes her from her 1941 fit to the canberra class. The Sea Power Centre's history of her (seapower.navy.gov.au, HMAS Canberra (I); navy.gov.au's copy of November 2023, by the Wayback Machine, reads the same) dates it: \"On 7 February 1942 it docked in Sydney for extensive refit work that was not completed until mid-May\", when she escorted a convoy to Melbourne and was back in Sydney for the midget submarine attack of 31 May. Wikipedia, \"HMAS Canberra (D33)\" (after Clark, p. 10), has it \"from February to May 1942\"; Navypedia dates it June 1942, which the Sea Power Centre rules out. It opens on 7 February and its 97 days end it on 15 May, taken for \"mid-May\" (the day UNSURE); neither source names the yard. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }
