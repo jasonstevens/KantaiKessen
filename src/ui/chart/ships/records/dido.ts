@@ -12,11 +12,11 @@ import type { Part, Point, ShipRecord } from '../record.ts'
  *
  * A first tracing of a small line drawing: what each outline is (a level, a house, a fitting) is read from the side
  * view, and small fittings the plan doesn't explain are drawn as their outlines and named as such. The sheet draws
- * five twin 5.25-inch turrets, three forward, the two quadruple pom-poms abreast the after funnel and no radar: Dido,
- * Euryalus, Sirius and (from 1942, when her Q turret was fitted) Phoebe as in 1941-42, which is how the class's data
- * has her. Not drawn apart, all on this record: Charybdis, with four twin 4.5-inch in open shields (FM 30-50 page 199,
- * "Charybdis Group"), and the Bellona group, Spartan and Black Prince, with four turrets (no Q turret), a lower
- * bridge and upright funnels and masts.
+ * five twin 5.25-inch turrets, three forward, the two quadruple pom-poms abreast the after funnel and no radar: the
+ * five-turret ships as in 1941-42, which is how the class's data has her. The ships of the class that served in the
+ * theatre had four turrets and are drawn from this record by `dido-four-turret.ts` (Phoebe, Euryalus) and
+ * `bellona.ts` (Black Prince, Royalist). Charybdis, with four twin 4.5-inch in open shields (FM 30-50 page 199,
+ * "Charybdis Group"), never served in the theatre.
  */
 
 /** A twin 5.25-inch turret's house, its starboard half, from its back at `x0` to its face, trained `dir`. */

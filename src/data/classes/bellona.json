@@ -1,0 +1,127 @@
+{
+  "name": "Bellona class",
+  "navy": "britain",
+  "type": "lightCruiser",
+  "asOf": "1944-11-30",
+  "displacement": {
+    "standardTons": 5950,
+    "fullLoadTons": 7410
+  },
+  "dimensions": {
+    "lengthM": 156.1,
+    "beamM": 15.4,
+    "draughtM": 5.46
+  },
+  "machinery": {
+    "shaftHorsepower": 62000,
+    "shafts": 4,
+    "boilers": 4,
+    "maxSpeedKnots": 32
+  },
+  "fuel": {
+    "tons": 1100,
+    "enduranceNmi": 5100,
+    "atKnots": 15
+  },
+  "armour": {
+    "belt": 76,
+    "deck": 51,
+    "turretFace": 13,
+    "barbette": 13,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 2,
+    "engineRooms": 2,
+    "unitMachinery": true,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "A",
+      "gun": "rn-5-25in-50-mark-i",
+      "barrels": 2,
+      "station": 0.14,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 70
+    },
+    {
+      "name": "B",
+      "gun": "rn-5-25in-50-mark-i",
+      "barrels": 2,
+      "station": 0.2,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 70
+    },
+    {
+      "name": "X",
+      "gun": "rn-5-25in-50-mark-i",
+      "barrels": 2,
+      "station": 0.76,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 70
+    },
+    {
+      "name": "Y",
+      "gun": "rn-5-25in-50-mark-i",
+      "barrels": 2,
+      "station": 0.83,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 70
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "rn-2pdr-39-mark-viii",
+      "mounts": 3,
+      "barrels": 4,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-40mm-56-bofors",
+      "mounts": 2,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-20mm-70-oerlikon",
+      "mounts": 8,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-20mm-70-oerlikon",
+      "mounts": 10,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "rn-21in-mark-ix",
+      "mounts": 2,
+      "tubes": 3,
+      "placing": "sides",
+      "reloads": 0
+    }
+  ],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 530,
+  "sources": [
+    "Navypedia, \"Bellona light cruisers (5, 1943 - 1944)\" (navypedia.org/ships/uk/brit_cr_bellona.htm, read through the Internet Archive's copy of 17 November 2025): the class's figures (5,950 t standard, 7,350-7,410 t full load, draught 5.41-5.46 m, 32 knots, 1,042-1,100 t oil, 5,100 miles at 15 knots, belt 76 mm, deck 51-25 mm, turrets 13 mm, complement 530), the armament as completed (four twin 5.25-inch, three quadruple pom-poms, six twin Oerlikons; Royalist two twin and four single) and the modernizations by date.",
+    "Wikipedia, \"Dido-class cruiser\", and the works it cites: the Bellona group's deep-load draught (17 ft 9 in) and complement (530), \"The bridge of the Bellona class was lowered by one deck compared to the previous three groups\", and \"The two funnels were more upright than the raked ones of the original Dido class\"."
+  ],
+  "notes": "The Bellona group of the Dido class, built with four turrets, a third quadruple pom-pom, a bridge a deck lower and upright funnels and masts: Black Prince and Royalist served in the theatre (Spartan, sunk off Anzio in January 1944, and Bellona and Diadem never did). The fit given is Black Prince's as she reached Colombo on 30 November 1944 on her way to the British Pacific Fleet: her refit of 6/1944 added two single 40 mm Bofors, two twin and ten single Oerlikons to her six twins (Navypedia). In 1945 she landed two single Oerlikons for six single Bofors (Navypedia, undated): not given. Royalist, refitted as an escort carrier squadron's flagship on completion, had two twin and four single Oerlikons and no Bofors (Navypedia): not given, the class having no per-ship differences. The full-load displacement is the top of Navypedia's range (UNSURE). No source read gives the barbettes' armour, or a conning tower: as the dido class. Gun stations are judged from the Dido class's profile, Q turret's place empty."
+}

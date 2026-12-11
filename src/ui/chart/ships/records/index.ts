@@ -14,6 +14,7 @@ import { caledon } from './caledon.ts'
 import { canberra } from './canberra.ts'
 import { canberra1941 } from './canberra-1941.ts'
 import { baltimore } from './baltimore.ts'
+import { bellona } from './bellona.ts'
 import { benson } from './benson.ts'
 import { brooklyn } from './brooklyn.ts'
 import { chitose } from './chitose.ts'
@@ -23,6 +24,7 @@ import { colorado } from './colorado.ts'
 import { danae } from './danae.ts'
 import { deRuyter } from './de-ruyter.ts'
 import { dido } from './dido.ts'
+import { didoFourTurret } from './dido-four-turret.ts'
 import { edinburgh } from './edinburgh.ts'
 import { emerald } from './emerald.ts'
 import { essex } from './essex.ts'
@@ -141,6 +143,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'australia-1941': australia1941,
   bagley: gridley,
   baltimore,
+  bellona,
   benham: gridley,
   benson,
   brooklyn,
@@ -154,6 +157,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   danae,
   'de-ruyter': deRuyter,
   dido,
+  'dido-four-turret': didoFourTurret,
   edinburgh,
   emerald,
   essex,

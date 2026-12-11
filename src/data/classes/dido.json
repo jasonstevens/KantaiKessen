@@ -1,5 +1,5 @@
 {
-  "name": "Dido",
+  "name": "Dido class",
   "navy": "britain",
   "type": "lightCruiser",
   "asOf": "1941-12-08",
@@ -10,7 +10,7 @@
   "dimensions": {
     "lengthM": 156.1,
     "beamM": 15.4,
-    "draughtM": 4.3
+    "draughtM": 5.11
   },
   "machinery": {
     "shaftHorsepower": 62000,
@@ -20,15 +20,15 @@
   },
   "fuel": {
     "tons": 1100,
-    "enduranceNmi": 4240,
-    "atKnots": 16
+    "enduranceNmi": 5560,
+    "atKnots": 15
   },
   "armour": {
     "belt": 76,
-    "deck": 25,
-    "turretFace": 25,
+    "deck": 51,
+    "turretFace": 13,
     "barbette": 13,
-    "conningTower": 25
+    "conningTower": 0
   },
   "layout": {
     "boilerRooms": 2,
@@ -94,7 +94,7 @@
     },
     {
       "gun": "rn-20mm-70-oerlikon",
-      "mounts": 8,
+      "mounts": 5,
       "barrels": 1,
       "placing": "sides",
       "antiAircraft": true
@@ -113,10 +113,10 @@
     "carried": 0,
     "catapults": 0
   },
-  "crew": 480,
+  "crew": 487,
   "sources": [
-    "Wikipedia, \"Dido-class cruiser\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Navypedia, \"Dido light cruisers (11, 1940 - 1942)\" (navypedia.org/ships/uk/brit_cr_dido.htm, read through the Internet Archive's copy of 10 November 2026, the site answering with a server error on 12 December 2026): the class's figures (5,600 t standard, 6,850 t full load as built, deep draught 5.11 m, 62,000 shp, 1,042-1,100 t oil, 5,560 miles at 15 knots; belt 76 mm, deck 51-25 mm, turrets up to 13 mm; complement 480-530), each ship's armament as completed and the modernizations by date.",
+    "Wikipedia, \"Dido-class cruiser\", and the works it cites (Raven and Roberts, British Cruisers of World War Two, 1980; Conway's; Friedman, British Cruisers, 2010): 32.25 knots, the complement of 487 and the deep-load draught of 16 ft 10 in (5.1 m) from the article's summary box, which gives the range as 4,850 miles at 11 knots."
   ],
-  "notes": "Entered from memory, with no source open: UNSURE. The Bellona group, with four turrets, is not told apart. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "The five-turret ships as they stood in December 1941 (Naiad, Euryalus and Hermione, and Dido from 9/1941 when her Q turret was shipped): five twin 5.25-inch, two quadruple pom-poms, and five single Oerlikons for the two quadruple machine guns, landed in 9-12/1941 (Navypedia). No ship of the class served in the theatre in this fit: Phoebe and Euryalus came east with four turrets and are the dido-four-turret class, Black Prince and Royalist the bellona class; Argonaut (British Pacific Fleet, 1945, five turrets until 8/1945) and Cleopatra (East Indies Fleet, 1945, four turrets) are not in the data. Charybdis (four twin 4.5-inch), Sirius and Spartan never served in the theatre and are not in the data. The endurance is Navypedia's; the summary box of the class's article gives 4,850 miles at 11 knots (UNSURE). The deck is 2 inches over the magazines (1 inch over machinery and steering gear); the magazines' sides 3 inches (the belt figure). No source read gives the barbettes' armour, or a conning tower: the barbette figure is the turrets' (UNSURE), and no conning tower is given. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not known."
 }

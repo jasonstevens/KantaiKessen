@@ -1,6 +1,6 @@
 {
   "name": "Royalist",
-  "class": "ruler",
+  "class": "bellona",
   "navy": "britain",
   "commissioned": "1943-09-10",
   "joins": {
@@ -19,7 +19,8 @@
     "how": "Sold for scrap, November 1967"
   },
   "sources": [
-    "Wikipedia, \"HMS Royalist (89)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HMS Royalist (89)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Navypedia, \"Bellona light cruisers (5, 1943 - 1944)\" (Internet Archive copy of 17 November 2025): her armament and modernizations."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She was a Bellona-group cruiser of the Dido class, refitted on completion as an escort carrier squadron's flagship (Navypedia, \"Bellona light cruisers\"); her file had her on the ruler class, of escort carriers, in error."
 }

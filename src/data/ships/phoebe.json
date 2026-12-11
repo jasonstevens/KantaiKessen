@@ -1,6 +1,6 @@
 {
   "name": "Phoebe",
-  "class": "dido",
+  "class": "dido-four-turret",
   "navy": "britain",
   "commissioned": "1940-09-27",
   "joins": {
@@ -23,7 +23,8 @@
     "how": "Scrapped"
   },
   "sources": [
-    "Wikipedia, \"HMS Phoebe (43)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HMS Phoebe (43)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Navypedia, \"Dido light cruisers (11, 1940 - 1942)\" (Internet Archive copy of 10 November 2026): her armament and modernizations."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She served in the theatre with four twin 5.25-inch turrets, never having had a Q turret (completed with a 4-inch star-shell gun in its place), and is on the dido-four-turret class (Navypedia, \"Dido light cruisers\")."
 }

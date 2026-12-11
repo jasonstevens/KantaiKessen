@@ -1,6 +1,6 @@
 {
   "name": "Euryalus",
-  "class": "dido",
+  "class": "dido-four-turret",
   "navy": "britain",
   "commissioned": "1941-06-30",
   "joins": {
@@ -23,7 +23,8 @@
     "how": "Scrapped"
   },
   "sources": [
-    "Wikipedia, \"HMS Euryalus (42)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HMS Euryalus (42)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Navypedia, \"Dido light cruisers (11, 1940 - 1942)\" (Internet Archive copy of 10 November 2026): her armament and modernizations."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). Her Q turret was landed in her refit of 7/1944, before she came east, so she is on the dido-four-turret class from the start (Navypedia, \"Dido light cruisers\")."
 }

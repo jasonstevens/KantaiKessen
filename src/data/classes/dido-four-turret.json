@@ -1,0 +1,120 @@
+{
+  "name": "Dido class (four turrets)",
+  "navy": "britain",
+  "type": "lightCruiser",
+  "asOf": "1945-01-15",
+  "displacement": {
+    "standardTons": 5600,
+    "fullLoadTons": 7515
+  },
+  "dimensions": {
+    "lengthM": 156.1,
+    "beamM": 15.4,
+    "draughtM": 5.54
+  },
+  "machinery": {
+    "shaftHorsepower": 62000,
+    "shafts": 4,
+    "boilers": 4,
+    "maxSpeedKnots": 32.25
+  },
+  "fuel": {
+    "tons": 1100,
+    "enduranceNmi": 5560,
+    "atKnots": 15
+  },
+  "armour": {
+    "belt": 76,
+    "deck": 51,
+    "turretFace": 13,
+    "barbette": 13,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 2,
+    "engineRooms": 2,
+    "unitMachinery": true,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "A",
+      "gun": "rn-5-25in-50-mark-i",
+      "barrels": 2,
+      "station": 0.14,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 70
+    },
+    {
+      "name": "B",
+      "gun": "rn-5-25in-50-mark-i",
+      "barrels": 2,
+      "station": 0.2,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 70
+    },
+    {
+      "name": "X",
+      "gun": "rn-5-25in-50-mark-i",
+      "barrels": 2,
+      "station": 0.76,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 70
+    },
+    {
+      "name": "Y",
+      "gun": "rn-5-25in-50-mark-i",
+      "barrels": 2,
+      "station": 0.83,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 70
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "rn-2pdr-39-mark-viii",
+      "mounts": 3,
+      "barrels": 4,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-20mm-70-oerlikon",
+      "mounts": 6,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-20mm-70-oerlikon",
+      "mounts": 5,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "rn-21in-mark-ix",
+      "mounts": 2,
+      "tubes": 3,
+      "placing": "sides",
+      "reloads": 0
+    }
+  ],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 530,
+  "sources": [
+    "Navypedia, \"Dido light cruisers (11, 1940 - 1942)\" (navypedia.org/ships/uk/brit_cr_dido.htm, read through the Internet Archive's copy of 10 November 2026, the site answering with a server error on 12 December 2026): the class's figures (5,600 t standard, 6,850 t full load as built, deep draught 5.11 m, 62,000 shp, 1,042-1,100 t oil, 5,560 miles at 15 knots; belt 76 mm, deck 51-25 mm, turrets up to 13 mm; complement 480-530), each ship's armament as completed and the modernizations by date.",
+    "Wikipedia, \"Dido-class cruiser\", and the works it cites (Raven and Roberts, British Cruisers of World War Two, 1980; Conway's; Friedman, British Cruisers, 2010): 32.25 knots, the complement of 487 and the deep-load draught of 16 ft 10 in (5.1 m) from the article's summary box, which gives the range as 4,850 miles at 11 knots."
+  ],
+  "notes": "The Dido-class ships that served in the theatre with four twin 5.25-inch turrets, no Q turret: Phoebe, completed in 1940 with four (a single 4-inch star-shell gun in Q's place, landed 4/1942 for light guns), and Euryalus, whose Q turret came out in her refit of 7/1944 for a quadruple pom-pom, before she came east (Navypedia). Neither changed between the fits while in the theatre, so they are a class of their own, not a minor refit. The fit given is Euryalus's as she came east in January 1945: three quadruple pom-poms (the third in Q's place), six twin and five single Oerlikons (her two quadruple machine guns landed 9/1941 for five singles, two more singles 9/1942, two singles landed for four twins 4/1943, two twins added 7/1944: Navypedia, whose list for her in January 1946 agrees). Phoebe, from her refits of 4/1942 and 7/1943, had three American quadruple 40 mm Bofors and two quadruple pom-poms, six twin and four single Oerlikons (Navypedia): not given, the class having no per-ship differences. The full-load displacement and draught are the deepest Navypedia gives for the class later in the war (7,515 t, 5.54 m), the standard as built: UNSURE for these two ships. The complement is the top of Navypedia's range (480-530), the wartime figure (UNSURE). Everything else as the dido class, with its caveats."
+}

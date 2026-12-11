@@ -1,6 +1,6 @@
 {
   "name": "Black Prince",
-  "class": "dido",
+  "class": "bellona",
   "navy": "britain",
   "commissioned": "1943-11-30",
   "joins": {
@@ -23,7 +23,8 @@
     "how": "Scrapped"
   },
   "sources": [
-    "Wikipedia, \"HMS Black Prince (81)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+    "Wikipedia, \"HMS Black Prince (81)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Navypedia, \"Bellona light cruisers (5, 1943 - 1944)\" (Internet Archive copy of 17 November 2025): her armament and modernizations."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She was of the Bellona group, with four turrets, and is on the bellona class (Navypedia, \"Bellona light cruisers\")."
 }
