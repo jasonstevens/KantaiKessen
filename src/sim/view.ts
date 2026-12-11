@@ -1,4 +1,5 @@
 import { cannotRebuild, rebuildsOpen, syncRebuilds } from './logistics/rebuild.ts'
+import { refitDue } from './logistics/refit.ts'
 import { type Standing, standing } from './war/score.ts'
 import { shipRecord } from './data/ships.ts'
 import { ALONGSIDE_NMI } from './command.ts'
@@ -87,6 +88,11 @@ export interface ShipView {
   maxSpeedKnots: number
   /** Unable to sail until this time, and why. */
   laidUp?: { until: SimTime; why: string }
+  /**
+   * Her minor refit, where one is due or she is in hand for it: the class she becomes, in words, and how many days
+   * it takes (once in hand, how many are left) and when she comes out; and whether her side has put it off until she next sails.
+   */
+  refit?: { class: string; as: string; days: number; until?: SimTime; deferred?: true }
   lengthM: number
   beamM: number
   /** How far aft of the bow each main turret is, as a share of her length, for drawing her from above. */
@@ -676,6 +682,14 @@ function shipView(state: SimState, world: World, ship: ShipState): ShipView | un
     const cannot = cannotRebuild(state, world.data, ship, line.class)
     return { class: line.class, as: line.name ?? world.data.classes[line.class]?.name ?? line.class, days: line.days, yards: line.yards.map(id => world.data.bases[id]?.name ?? id), ...(cannot && { cannot }) }
   })
+  const due = ship.refitting ?? refitDue(state, world.data, ship)
+  const refit = due && {
+    class: due.class,
+    as: world.data.classes[due.class]?.name ?? due.class,
+    days: 'days' in due ? due.days : Math.ceil((due.until - state.time) / 86400),
+    ...('until' in due && { until: due.until }),
+    ...(ship.refitDeferred && { deferred: true as const }),
+  }
   return {
     lengthM: shipClass.dimensions.lengthM,
     beamM: shipClass.dimensions.beamM,
@@ -707,6 +721,7 @@ function shipView(state: SimState, world: World, ship: ShipState): ShipView | un
     maxSpeedKnots: shipClass.machinery.maxSpeedKnots,
     ...(ship.laidUp && { laidUp: { ...ship.laidUp } }),
     ...(rebuilds.length > 0 && { rebuilds }),
+    ...(refit && { refit }),
   }
 }
 

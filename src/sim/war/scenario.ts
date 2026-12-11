@@ -4,6 +4,7 @@ import type { GameData, Navy } from '../data/schema.ts'
 import { tell } from '../detect/messages.ts'
 import { classOf, maxSpeedKnots } from '../logistics/fuel.ts'
 import { openRebuilds, syncRebuilds } from '../logistics/rebuild.ts'
+import { openRefits } from '../logistics/refit.ts'
 import { arrivalBase, newBase, openStocks } from '../logistics/supply.ts'
 import type { TaskForce } from '../unit/taskForce.ts'
 import { STATE_FORMAT, type ShipState, type SimState, type World } from '../state.ts'
@@ -98,6 +99,7 @@ export function createWar(world: World, scenarioId: string, seed: number): SimSt
     ship(id, { elsewhere: { where: 'not yet in the theatre', arrives: { time: timeOfDate(joins.date), base: joins.base } } })
   }
   openRebuilds(state, world, scenario.laidUp)
+  openRefits(state, world)
   for (const each of state.ships) if (state.rebuilt?.[each.id] !== undefined && !each.taskForceId) each.fuelTons = classOf(data, each.id)?.fuel.tons ?? each.fuelTons
   openStocks(state, data, scenarioId)
   markSubmarines(state, data)
@@ -173,8 +175,8 @@ export function updateShips(state: SimState, data: GameData): void {
   for (const ship of state.ships) {
     if (ship.laidUp && ship.laidUp.until <= state.time) {
       delete ship.laidUp
-      // One come out of a rebuild is told of as that (`logistics/rebuild.ts`).
-      if (ship.rebuilding) continue
+      // One come out of a rebuild or a refit is told of as that (`logistics/rebuild.ts`, `logistics/refit.ts`).
+      if (ship.rebuilding || ship.refitting) continue
       const position = ship.base === undefined ? undefined : data.bases[ship.base]?.position
       tell(state, { side: ship.side, kind: 'shipFit', shipId: ship.id, ...(ship.base !== undefined && { baseId: ship.base }), ...(position && { position: { ...position } }) })
     }

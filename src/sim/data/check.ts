@@ -124,6 +124,22 @@ export function checkData(data: GameData, mask: LandMask): string[] {
         else if (ownerAt(base, timeOfDate(rebuild.from))?.side !== sideOf(ship.navy)) problems.push(`${at}: her side does not hold the yard "${yard}" on ${rebuild.from}.`)
       }
     }
+    // A minor refit is a new fit on the same hull: her navy's class of her type and length, in history's order,
+    // each opening once the one before was done. A ship has refits or rebuilds, not both.
+    if (ship.refits && ship.rebuilds) problems.push(`${at}: she has both refits and rebuilds.`)
+    let refitted = timeOfDate(ship.commissioned)
+    let was = data.classes[ship.class]
+    for (const refit of ship.refits ?? []) {
+      const next = data.classes[refit.class]
+      if (!next) problems.push(`${at}: the class "${refit.class}" she is refitted as is not in classes/.`)
+      else if (next.navy !== ship.navy) problems.push(`${at}: she is refitted as "${refit.class}", another navy's class.`)
+      else if (was && (next.type !== was.type || next.dimensions.lengthM !== was.dimensions.lengthM)) problems.push(`${at}: she is refitted as "${refit.class}", another type or hull.`)
+      if (became.has(refit.class)) problems.push(`${at}: she is refitted as "${refit.class}", which she already was.`)
+      became.add(refit.class)
+      if (timeOfDate(refit.from) < refitted) problems.push(`${at}: her refits are not in date order, each after she commissioned and the one before was done.`)
+      refitted = timeOfDate(refit.from) + refit.days * 86_400
+      was = next ?? was
+    }
     for (const fit of ship.sensors ?? []) {
       const sensor = data.sensors[fit.sensor]
       if (!sensor) problems.push(`${at}: its sensor "${fit.sensor}" is not in sensors/.`)

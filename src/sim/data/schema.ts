@@ -282,6 +282,12 @@ export const shipSchema = z.strictObject({
    * named, and under a new name where she took one (`doc/simulation/logistics.md`, "Rebuilds as an order").
    */
   rebuilds: z.array(z.strictObject({ class: id, from: date, days: z.number().int().positive(), yards: z.array(id).min(1), name: z.string().min(1).optional() })).min(1).optional(),
+  /**
+   * Her minor refits, in date order: the class she becomes (a fit of guns, tubes or aircraft on the same hull), the
+   * day it is open from and how many days it takes. Taken at any of her side's bases with a yard, without an order
+   * (`doc/simulation/logistics.md`, "Minor refits"). A ship has refits or rebuilds, not both.
+   */
+  refits: z.array(z.strictObject({ class: id, from: date, days: z.number().int().positive() })).min(1).optional(),
   /** The radar sets she carried, each from the day it was fitted until the day it was taken out, if it was. */
   sensors: z.array(z.strictObject({ sensor: id, from: date, until: date.optional() })).optional(),
   /** What became of it, for the score against history; the war itself may go otherwise. */

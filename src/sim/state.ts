@@ -10,7 +10,7 @@ import type { Position } from './world/geometry.ts'
 import type { LandMask } from './world/landMask.ts'
 
 /** Raised whenever the shape of the state changes; a save from another format is refused, not converted. */
-export const STATE_FORMAT = 11
+export const STATE_FORMAT = 12
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {
@@ -59,6 +59,13 @@ export interface ShipState {
   withdraw?: boolean
   /** In a yard being rebuilt: the class she comes out as, and when (`logistics/rebuild.ts`). */
   rebuilding?: { class: string; until: SimTime }
+  /**
+   * In a yard for a minor refit: the class she comes out as, when, and what laid her up before it, to go back to if
+   * the refit is put off (`logistics/refit.ts`).
+   */
+  refitting?: { class: string; until: SimTime; laidUp?: { until: SimTime; why: string } }
+  /** Her side has put off her refit until she next sails from port (`logistics/refit.ts`). */
+  refitDeferred?: boolean
 }
 
 export interface RepairParty {
@@ -292,7 +299,7 @@ export interface SimState {
    * carriers"): the base it went against, when, and whether the Allies' codebreakers had warning of it.
    */
   drawOut?: { base: string; time: number; known: boolean }
-  /** The ships rebuilt in this war and the class each now is, by ship (`logistics/rebuild.ts`). */
+  /** The ships rebuilt or refitted in this war and the class each now is, by ship (`logistics/rebuild.ts`, `logistics/refit.ts`). */
   rebuilt?: Record<string, string>
   squadrons: Squadron[]
   /** The air units that have come into the theatre during this war, by id (`air/arrivals.ts`). */

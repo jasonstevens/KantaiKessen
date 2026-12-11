@@ -1,4 +1,5 @@
 import { cannotRebuild, startRebuild, syncRebuilds } from './logistics/rebuild.ts'
+import { deferRefit, refitDue } from './logistics/refit.ts'
 import { cancelFlight, planFlight, roomAboard } from './air/flights.ts'
 import { homeInfo, homeKey } from './air/squadrons.ts'
 import { runOn } from './air/staff.ts'
@@ -24,6 +25,7 @@ export type Command =
   | { type: 'CancelFlight'; flightId: number }
   | { type: 'ClearRoute'; taskForceId: number }
   | { type: 'Decide'; shipId: string; decisionId: number; accept: boolean }
+  | { type: 'DeferRefit'; shipId: string; defer: boolean }
   | { type: 'DetachShips'; taskForceId: number; shipIds: string[]; name: string }
   | { type: 'EnterPort'; taskForceId: number; base: string }
   | { type: 'FireTorpedoes'; shipId: string }
@@ -120,6 +122,14 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
     case 'Decide': {
       const ship = state.ships.find(candidate => candidate.id === command.shipId && candidate.side === side)
       if (!ship || !decide({ state, world }, ship, command.decisionId, command.accept)) return refuse('That decision is no longer waiting.')
+      return { ok: true }
+    }
+    case 'DeferRefit': {
+      const ship = state.ships.find(each => each.id === command.shipId && each.side === side && !each.sunk)
+      if (!ship) return refuse('No such ship.')
+      if (!ship.refitting && !refitDue(state, world.data, ship)) return refuse('She has no refit due.')
+      if (!command.defer && !ship.refitDeferred) return refuse('Her refit is not put off.')
+      deferRefit(state, ship, command.defer)
       return { ok: true }
     }
     case 'DetachShips': {

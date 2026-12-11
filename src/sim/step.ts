@@ -15,6 +15,7 @@ import { SECONDS_PER_DAY, dayOfSupply, hourOfPort } from './logistics/supply.ts'
 import type { SimState, World } from './state.ts'
 import { moveTaskForce } from './unit/taskForce.ts'
 import { dayOfRebuilds, syncRebuilds, updateRebuilds } from './logistics/rebuild.ts'
+import { hourOfRefits } from './logistics/refit.ts'
 import { updateShips } from './war/scenario.ts'
 
 /** The theatre tick: task force movement and everything else that needn't be finer. */
@@ -45,6 +46,7 @@ function theatre(state: SimState, world: World): void {
   if (state.time % 3600 === 0) {
     updateShips(state, world.data)
     updateRebuilds(state, world)
+    hourOfRefits(state, world)
     hourOfFuel(state, world.data)
     hourOfOilers(state, world)
     hourOfPort(state, world.data)

@@ -49,6 +49,8 @@ export function newTaskForce(state: SimState, world: World, side: Side, name: st
   // Nothing but submarines is a submarine force from the moment it forms (`combat/submarine.ts`).
   if (ships.length > 0 && ships.every(ship => classOf(world.data, ship.id)?.type === 'submarine')) taskForce.submerged = false
   for (const ship of ships) {
+    // A refit put off is put off until she sails from port (`refit.ts`).
+    if (ship.base !== undefined) delete ship.refitDeferred
     delete ship.base
     delete ship.battle
     ship.taskForceId = taskForce.id

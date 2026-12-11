@@ -51,7 +51,7 @@ function ahead(data: GameData, ship: ShipState): Rebuild[] {
 
 /** The rebuilds open to a ship today, whether or not she lies where one can be done. */
 export function rebuildsOpen(state: SimState, data: GameData, ship: ShipState): Rebuild[] {
-  if (ship.sunk || ship.elsewhere || ship.rebuilding) return []
+  if (ship.sunk || ship.elsewhere || ship.rebuilding || ship.refitting) return []
   return ahead(data, ship).filter(line => timeOfDate(line.from) <= state.time)
 }
 
