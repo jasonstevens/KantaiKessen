@@ -293,6 +293,22 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  // FM 30-50's "Dido Class" sheet (the five-turret ships), cut from the page image (1 bit) and the plan enlarged
+  // threefold. The side view has no ruled heights: its waterline is the foot of her dark side (given, as the tracer
+  // finds the line printed along her side), its scale her 512 feet overall.
+  dido: {
+    file: 'dido-fm-30-50-1943.png',
+    profile: { file: 'dido-fm-30-50-1943-profile.png', waterlineLengthFt: 512, deck: 18, waterline: 1129 },
+    blur: 1,
+    paper: 120,
+    tolerance: 0.6,
+    spars: 6,
+    faces: { blur: 1, tolerance: 8, merge: 4, sharp: 10, minArea: 20 },
+    levels: [
+      { name: 'paper', tone: 120, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   essex: {
     // The flight deck plan of Bunker Hill's booklet of general plans (a blueprint, its red channel, levelled and
     // reduced to a quarter), a line drawing on white with its centre line printed.
