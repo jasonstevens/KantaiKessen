@@ -122,13 +122,10 @@ export function ShipGallery({ onClose }: ShipGalleryProps) {
               {shown.filter(each => each.group === group).map(({ entry, ship }) => (
                 <button key={key(entry)} type="button" className="gallery-row" aria-current={entry === current} onClick={() => setSelected(key(entry))}>
                   {entry.kind === 'class' ? <Overhead data={data} classId={entry.id} lazy label="" /> : <span className="overhead" />}
-                  <b>{titleOf(entry)}</b>
+                  <Flag name={NAVY_FLAGS[navyOf(entry)]} height={12} decorative />
+                  <b title={titleOf(entry)}>{titleOf(entry)}</b>
                   {entry.kind === 'class' && entry.ships.length > 1 && <span className="gallery-ships" aria-label={shipsOf(entry)}>×{entry.ships.length}</span>}
-                  <small>
-                    <span className="gallery-navy"><Flag name={NAVY_FLAGS[navyOf(entry)]} height={11} decorative />{NAVY_LABELS[navyOf(entry)]}</span>
-                    {entry.kind === 'class' && entry.ships.length === 0 && <span> · {shipsOf(entry)}</span>}
-                    {ship && <span className="gallery-hit">includes {ship}</span>}
-                  </small>
+                  {ship && <small className="gallery-hit">includes {ship}</small>}
                 </button>
               ))}
             </section>

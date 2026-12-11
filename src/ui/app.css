@@ -3194,3 +3194,31 @@ button.setup-gallery:hover {
   border: 1px solid var(--line);
   border-radius: 9px;
 }
+
+/* A gallery row is one line: her picture, her flag, her name and how many of her there are. */
+.gallery-row {
+  grid-template-columns: 96px auto minmax(0, 1fr) auto;
+  gap: 2px 8px;
+}
+.gallery-row .overhead {
+  grid-row: auto;
+}
+.gallery-row b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gallery-row small.gallery-hit {
+  grid-column: 2 / -1;
+}
+
+/* The list a little wider and her picture a little narrower, so few names are cut. */
+.gallery-body {
+  grid-template-columns: 380px minmax(0, 1fr);
+}
+.gallery-row {
+  grid-template-columns: 84px auto minmax(0, 1fr) auto;
+}
+.gallery-row .overhead {
+  width: 84px;
+}

@@ -589,7 +589,9 @@ everything. For the Allies, to be fair, it probably should be a US flag but I'm 
   new war form, changing with the choice.
 - A navy's flag (`NAVY_FLAGS`) is the ensign its ships flew: Australia's and New Zealand's ships flew the White
   Ensign through the war (my call, from the record).
-- **The gallery's list:** each row has its navy's flag before the navy's name, and a class of more than one ship
-  has its count at the right ("×11"). Where its picture came from is no longer said in the list (the user's call:
+- **The gallery's list:** each row is one line (the user's call: "trim these down to a single line"; the flag needs
+  no navy's name beside it): her picture, her navy's flag, her name, and for a class of more than one ship its count
+  at the right ("×11"). The list is 380 pixels wide (300 before; the user's call: "extend the width slightly"), and a name still too long for
+  the line is cut with an ellipsis, shown whole on hover. No "rebuilt from". Where its picture came from is no longer said in the list (the user's call:
   "I don't need to care ... in the list at least, where the images come from"); the class's own page still says.
 
