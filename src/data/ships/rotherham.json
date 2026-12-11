@@ -4,9 +4,9 @@
   "navy": "britain",
   "commissioned": "1942-08-27",
   "joins": {
-    "date": "1944-02-15",
-    "base": "trincomalee",
-    "fix": "estimated"
+    "date": "1943-10-26",
+    "base": "bombay",
+    "fix": "recorded"
   },
   "sensors": [
     {
@@ -18,7 +18,9 @@
     "kind": "survived"
   },
   "sources": [
-    "Wikipedia, \"HMS Rotherham (H09)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HMS Rotherham (H09)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Rotherham (uboat.net/allies/warships), the dated events of her passage out and her service in the theatre.",
+    "naval-history.net, Lt Cdr G. B. Mason, \"HMS Rotherham\", Service Histories of Royal Navy Warships in World War 2."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She arrived at Bombay with Battler from Aden around 1200 on 26 October 1943 (uboat.net). In February and March 1943 she had come to Trincomalee from Kilindini with the Pamphlet convoy and Operation Sleuth and gone back to the South Atlantic (Mason); that visit is left out. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

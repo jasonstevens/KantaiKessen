@@ -4,9 +4,9 @@
   "navy": "britain",
   "commissioned": "1943-10-08",
   "joins": {
-    "date": "1944-01-14",
+    "date": "1945-03-15",
     "base": "trincomalee",
-    "fix": "recorded"
+    "fix": "estimated"
   },
   "sensors": [
     {
@@ -19,7 +19,10 @@
     "how": "Arrived for scrapping"
   },
   "sources": [
-    "Wikipedia, \"HMS Termagant (R89)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+    "Wikipedia, \"HMS Termagant (R89)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "uboat.net, Allied Warships: HMS Termagant (uboat.net/allies/warships), the dated events of her passage out and her service in the theatre.",
+    "naval-history.net, Lt Cdr G. B. Mason, \"HMS Termagant\", Service Histories of Royal Navy Warships in World War 2.",
+    "naval-history.net, Admiralty War Diaries of World War 2: Eastern Fleet, January to October 1945, March: \"reinforcements joined the East Indies Fleet during the month\"."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "The Eastern Fleet's war diary names her among the reinforcements that joined in March 1945, and she was exercising off Trincomalee on the 31st (uboat.net); the day she arrived is not given, so the middle of the month stands for it. UNSURE. The day the data had before, 14 January 1944, was wrong: she was in the Aegean and the Mediterranean until November 1944 (Mason). UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

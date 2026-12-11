@@ -4,8 +4,8 @@
   "navy": "britain",
   "commissioned": "1944-05-11",
   "joins": {
-    "date": "1944-12-22",
-    "base": "trincomalee",
+    "date": "1944-09-14",
+    "base": "colombo",
     "fix": "recorded"
   },
   "sensors": [
@@ -19,7 +19,9 @@
     "how": "Sold to South African Navy"
   },
   "sources": [
-    "Wikipedia, \"HMS Wessex (R78)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+    "Wikipedia, \"HMS Wessex (R78)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "uboat.net, Allied Warships: HMS Wessex (uboat.net/allies/warships), the dated events of her passage out and her service in the theatre.",
+    "naval-history.net, Lt Cdr G. B. Mason, \"HMS Wessex\", Service Histories of Royal Navy Warships in World War 2."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She left Kilindini on 6 September 1944 with Wakeful and two troopships and arrived at Colombo on the 14th (Mason). UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

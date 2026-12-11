@@ -4,9 +4,9 @@
   "navy": "britain",
   "commissioned": "1944-07-14",
   "joins": {
-    "date": "1944-12-15",
-    "base": "trincomalee",
-    "fix": "estimated"
+    "date": "1944-12-12",
+    "base": "colombo",
+    "fix": "recorded"
   },
   "sensors": [
     {
@@ -19,7 +19,9 @@
     "how": "Sold to South African Navy"
   },
   "sources": [
-    "Wikipedia, \"HMS Wrangler (R48)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HMS Wrangler (R48)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Wrangler (uboat.net/allies/warships), the dated events of her passage out and her service in the theatre.",
+    "naval-history.net, Lt Cdr G. B. Mason, \"HMS Wrangler\", Service Histories of Royal Navy Warships in World War 2."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She came out with King George V and Whirlwind from Aden, arriving at Colombo around 1430 on 12 December 1944, and at Trincomalee on the 15th (uboat.net). UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

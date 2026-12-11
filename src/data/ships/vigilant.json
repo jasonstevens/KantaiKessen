@@ -4,9 +4,9 @@
   "navy": "britain",
   "commissioned": "1943-09-10",
   "joins": {
-    "date": "1944-01-08",
-    "base": "trincomalee",
-    "fix": "estimated"
+    "date": "1945-02-08",
+    "base": "colombo",
+    "fix": "recorded"
   },
   "sensors": [
     {
@@ -19,7 +19,9 @@
     "how": "Scrapped"
   },
   "sources": [
-    "Wikipedia, \"HMS Vigilant (R93)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HMS Vigilant (R93)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Vigilant (uboat.net/allies/warships), the dated events of her passage out and her service in the theatre.",
+    "naval-history.net, Lt Cdr G. B. Mason, \"HMS Vigilant\", Service Histories of Royal Navy Warships in World War 2."
   ],
-  "notes": "The day she joined the theatre is an estimate: four months after she commissioned, her article giving no day. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She came out with Formidable and Saumarez from Gibraltar, by Suez and Aden, the group reaching Colombo on 8 February 1945 (Wikipedia, \"HMS Saumarez (G12)\"; uboat.net, at Aden on 1 February and exercising off Trincomalee by the 10th). UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

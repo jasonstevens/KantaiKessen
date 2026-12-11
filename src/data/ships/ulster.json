@@ -4,9 +4,9 @@
   "navy": "britain",
   "commissioned": "1943-06-30",
   "joins": {
-    "date": "1943-10-28",
-    "base": "trincomalee",
-    "fix": "estimated"
+    "date": "1945-01-09",
+    "base": "colombo",
+    "fix": "recorded"
   },
   "sensors": [
     {
@@ -19,7 +19,10 @@
     "how": "Withdrawn from service 1977; Broken up"
   },
   "sources": [
-    "Wikipedia, \"HMS Ulster (R83)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HMS Ulster (R83)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Ulster (uboat.net/allies/warships), the dated events of her passage out and her service in the theatre.",
+    "naval-history.net, Lt Cdr G. B. Mason, \"HMS Ulster\", Service Histories of Royal Navy Warships in World War 2.",
+    "naval-history.net, Admiralty War Diaries of World War 2: Eastern Fleet, January to October 1945, January."
   ],
-  "notes": "The day she joined the theatre is an estimate: four months after she commissioned, her article giving no day. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She escorted the liner Rimutaka, carrying the Duke of Gloucester, with Euryalus and Urchin from Aden, arriving at Colombo on 9 January 1945 (uboat.net; the Eastern Fleet's war diary for January 1945), and sailed for Fremantle on the 22nd. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

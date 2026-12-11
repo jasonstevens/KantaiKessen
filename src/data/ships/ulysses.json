@@ -4,7 +4,7 @@
   "navy": "britain",
   "commissioned": "1943-12-23",
   "joins": {
-    "date": "1944-03-15",
+    "date": "1945-04-10",
     "base": "trincomalee",
     "fix": "estimated"
   },
@@ -19,7 +19,9 @@
     "how": "Scrapped"
   },
   "sources": [
-    "Wikipedia, \"HMS Ulysses (R69)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HMS Ulysses (R69)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Ulysses (uboat.net/allies/warships), the dated events of her passage out and her service in the theatre.",
+    "naval-history.net, Lt Cdr G. B. Mason, \"HMS Ulysses\", Service Histories of Royal Navy Warships in World War 2."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She was at Malta on 20 March 1945 and sailed from Trincomalee with Implacable for Fremantle at 1230 on 23 April (uboat.net); the day she reached Ceylon is not traced, between about 5 and 16 April. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

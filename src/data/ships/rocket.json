@@ -4,7 +4,7 @@
   "navy": "britain",
   "commissioned": "1943-08-04",
   "joins": {
-    "date": "1944-02-12",
+    "date": "1944-01-28",
     "base": "trincomalee",
     "fix": "recorded"
   },
@@ -19,7 +19,9 @@
     "how": "Sold for scrapping"
   },
   "sources": [
-    "Wikipedia, \"HMS Rocket (H92)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+    "Wikipedia, \"HMS Rocket (H92)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "uboat.net, Allied Warships: HMS Rocket (uboat.net/allies/warships), the dated events of her passage out and her service in the theatre.",
+    "naval-history.net, Lt Cdr G. B. Mason, \"HMS Rocket\", Service Histories of Royal Navy Warships in World War 2."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She came out with Queen Elizabeth, Valiant and Illustrious from Aden, arriving at Trincomalee around 1230 on 28 January 1944 (uboat.net). UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

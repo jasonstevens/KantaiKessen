@@ -4,9 +4,9 @@
   "navy": "britain",
   "commissioned": "1943-10-25",
   "joins": {
-    "date": "1943-11-22",
+    "date": "1944-11-22",
     "base": "trincomalee",
-    "fix": "recorded"
+    "fix": "estimated"
   },
   "sensors": [
     {
@@ -18,7 +18,9 @@
     "kind": "survived"
   },
   "sources": [
-    "Wikipedia, \"HMS Kempenfelt (R03)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+    "Wikipedia, \"HMS Kempenfelt (R03)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "uboat.net, Allied Warships: HMS Kempenfelt (uboat.net/allies/warships), the dated events of her passage out and her service in the theatre.",
+    "naval-history.net, Lt Cdr G. B. Mason, \"HMS Kempenfelt\", Service Histories of Royal Navy Warships in World War 2."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She went with King George V from Gibraltar to Malta on 2 to 4 November 1944 (uboat.net) and arrived at Trincomalee in November, joining the British Pacific Fleet on its formation there on the 22nd (Mason; Wikipedia, \"joined the fleet at Trincomalee on 22 November\"). The day she arrived is not given: the 22nd stands for it. UNSURE. The day the data had before, 22 November 1943, was a year early: she was then working up at Scapa Flow. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

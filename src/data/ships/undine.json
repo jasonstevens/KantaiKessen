@@ -4,8 +4,8 @@
   "navy": "britain",
   "commissioned": "1943-12-23",
   "joins": {
-    "date": "1944-11-18",
-    "base": "trincomalee",
+    "date": "1944-12-10",
+    "base": "colombo",
     "fix": "recorded"
   },
   "sensors": [
@@ -19,7 +19,9 @@
     "how": "Sold for scrap, November"
   },
   "sources": [
-    "Wikipedia, \"HMS Undine (R42)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+    "Wikipedia, \"HMS Undine (R42)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "uboat.net, Allied Warships: HMS Undine (uboat.net/allies/warships), the dated events of her passage out and her service in the theatre.",
+    "naval-history.net, Lt Cdr G. B. Mason, \"HMS Undine\", Service Histories of Royal Navy Warships in World War 2."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She came out with Indefatigable and Grenville from Suez, by Aden, arriving at Colombo around 1130 on 10 December 1944, and at Trincomalee on the 13th (uboat.net). The day the data had before, 18 November, was the day she left Spithead. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

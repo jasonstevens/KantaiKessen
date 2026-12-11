@@ -4,7 +4,7 @@
   "navy": "britain",
   "commissioned": "1942-10-22",
   "joins": {
-    "date": "1945-05-20",
+    "date": "1944-03-09",
     "base": "trincomalee",
     "fix": "recorded"
   },
@@ -19,7 +19,9 @@
     "how": "Transferred to the Royal Netherlands Navy"
   },
   "sources": [
-    "Wikipedia, \"HMS Quilliam (G09)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+    "Wikipedia, \"HMS Quilliam (G09)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "uboat.net, Allied Warships: HMS Quilliam (uboat.net/allies/warships), the dated events of her passage out and her service in the theatre.",
+    "naval-history.net, Lt Cdr G. B. Mason, \"HMS Quilliam\", Service Histories of Royal Navy Warships in World War 2."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She escorted the depot ship Maidstone from Aden, arriving at Trincomalee around 1500 on 9 March 1944 (uboat.net; Mason, joined the Eastern Fleet in March). In February 1943 she had come as far as Addu Atoll from Kilindini with the Pamphlet convoy and gone back; that visit is left out. The day the data had before, 20 May 1945, was the day of her collision with Indomitable. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

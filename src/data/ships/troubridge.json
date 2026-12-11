@@ -19,7 +19,10 @@
     "how": "Broken up May"
   },
   "sources": [
-    "Wikipedia, \"HMS Troubridge (R00)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HMS Troubridge (R00)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Troubridge (uboat.net/allies/warships), the dated events of her passage out and her service in the theatre.",
+    "naval-history.net, Lt Cdr G. B. Mason, \"HMS Troubridge\", Service Histories of Royal Navy Warships in World War 2.",
+    "naval-history.net, Admiralty War Diaries of World War 2: Eastern Fleet, January to October 1945, March: \"reinforcements joined the East Indies Fleet during the month\"."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "The Eastern Fleet's war diary names her among the reinforcements that joined in March 1945 (Wikipedia: \"briefly served with the East Indies Fleet in March 1945\", citing English 2008, p. 73); the day she arrived is not given, so the middle of the month stands for it. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

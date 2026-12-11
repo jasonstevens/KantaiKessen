@@ -4,9 +4,9 @@
   "navy": "britain",
   "commissioned": "1944-04-25",
   "joins": {
-    "date": "1945-01-08",
-    "base": "trincomalee",
-    "fix": "recorded"
+    "date": "1944-09-08",
+    "base": "addu-atoll",
+    "fix": "estimated"
   },
   "sensors": [
     {
@@ -19,7 +19,9 @@
     "how": "Sold to the South African Navy"
   },
   "sources": [
-    "Wikipedia, \"HMS Whelp (R37)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+    "Wikipedia, \"HMS Whelp (R37)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "uboat.net, Allied Warships: HMS Whelp (uboat.net/allies/warships), the dated events of her passage out and her service in the theatre.",
+    "naval-history.net, Lt Cdr G. B. Mason, \"HMS Whelp\", Service Histories of Royal Navy Warships in World War 2."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She sailed from Addu Atoll with Wager at 0730 on 8 September 1944 escorting Battler, and reached Trincomalee on the 12th (uboat.net); the day she reached Addu Atoll is not traced, so the day she is first on record there stands for it. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

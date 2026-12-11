@@ -4,7 +4,7 @@
   "navy": "britain",
   "commissioned": "1943-11-05",
   "joins": {
-    "date": "1945-01-15",
+    "date": "1945-02-10",
     "base": "trincomalee",
     "fix": "estimated"
   },
@@ -19,7 +19,9 @@
     "how": "Scrapped"
   },
   "sources": [
-    "Wikipedia, \"HMS Virago (R75)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HMS Virago (R75)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Virago (uboat.net/allies/warships), the dated events of her passage out and her service in the theatre.",
+    "naval-history.net, Lt Cdr G. B. Mason, \"HMS Virago\", Service Histories of Royal Navy Warships in World War 2."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She was at Scapa Flow and Rosyth on 1 and 2 January 1945 (uboat.net) and came out by the Mediterranean in January (Mason); she sailed from Trincomalee with Force 62 on 22 February (uboat.net). The day she arrived is not traced: the estimate follows the rest of her flotilla, which reached Colombo between 4 and 8 February. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }
