@@ -5,16 +5,17 @@
   "commissioned": "1942-08-18",
   "joins": {
     "date": "1942-08-18",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "maizuru",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
     "date": "1943-11-25",
-    "how": "Sunk in Battle of Cape St"
+    "how": "Sunk by US destroyers in the Battle of Cape St. George"
   },
   "sources": [
-    "Wikipedia, \"Japanese destroyer Makinami (1941)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese destroyer Makinami (1941)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Makinami: Tabular Record of Movement\", http://www.combinedfleet.com/makina_t.htm: her completion, where, and her fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "She joins on the day she was completed, at Maizuru, where her record of movement has her completed."
 }

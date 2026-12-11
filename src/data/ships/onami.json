@@ -2,18 +2,20 @@
   "name": "Ōnami",
   "class": "yugumo",
   "navy": "japan",
-  "commissioned": "1943-01-20",
+  "commissioned": "1942-12-29",
   "joins": {
-    "date": "1943-01-20",
-    "base": "kure",
-    "fix": "estimated"
+    "date": "1942-12-29",
+    "base": "osaka",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
-    "date": "1943-11-25"
+    "date": "1943-11-25",
+    "how": "Sunk by US destroyers in the Battle of Cape St. George"
   },
   "sources": [
-    "Wikipedia, \"Japanese destroyer Ōnami (1942)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese destroyer Ōnami (1942)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Onami: Tabular Record of Movement\", http://www.combinedfleet.com/onami_t.htm: her completion, where, and her fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "She joins on the day she was completed, at Osaka, where her record of movement has her completed. Her record of movement has her completed on 29 December 1942, not 20 January 1943 as the data had it."
 }

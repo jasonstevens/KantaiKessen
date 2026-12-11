@@ -5,8 +5,8 @@
   "commissioned": "1943-11-27",
   "joins": {
     "date": "1943-11-27",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "osaka",
+    "fix": "recorded"
   },
   "sensors": [
     {
@@ -16,11 +16,13 @@
   ],
   "fate": {
     "kind": "sunk",
-    "date": "1945-04-07"
+    "date": "1945-04-07",
+    "how": "Sunk by carrier aircraft in the Yamato sortie towards Okinawa"
   },
   "sources": [
     "Wikipedia, \"Japanese destroyer Asashimo\", and the works it cites: commissioning and fate from the article's summary box.",
-    "Navypedia, \"YUGUMO destroyers (1941-1944)\": her light guns and radar as completed."
+    "Navypedia, \"YUGUMO destroyers (1941-1944)\": her light guns and radar as completed.",
+    "combinedfleet.com, \"IJN Asashimo: Tabular Record of Movement\", http://www.combinedfleet.com/asashm_t.htm: her completion, where, and her fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE. Completed with the Type 22 radar (Navypedia; the Japanese article has Hayanami, July 1943, with it from completion, and the later ships a radar room in the bridge)."
+  "notes": "She joins on the day she was completed, at Osaka, where her record of movement has her completed. Completed with the Type 22 radar (Navypedia; the Japanese article has Hayanami, July 1943, with it from completion, and the later ships a radar room in the bridge)."
 }

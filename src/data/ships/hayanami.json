@@ -5,8 +5,8 @@
   "commissioned": "1943-07-31",
   "joins": {
     "date": "1943-07-31",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "maizuru",
+    "fix": "recorded"
   },
   "sensors": [
     {
@@ -17,11 +17,12 @@
   "fate": {
     "kind": "sunk",
     "date": "1944-06-07",
-    "how": "Torpedoed and sunk"
+    "how": "Torpedoed by USS Harder near Tawi-Tawi"
   },
   "sources": [
     "Wikipedia, \"Japanese destroyer Hayanami\", and the works it cites: commissioning and fate from the article's summary box.",
-    "Navypedia, \"YUGUMO destroyers (1941-1944)\": her light guns and radar as completed."
+    "Navypedia, \"YUGUMO destroyers (1941-1944)\": her light guns and radar as completed.",
+    "combinedfleet.com, \"IJN Hayanami: Tabular Record of Movement\", http://www.combinedfleet.com/hayana_t.htm: her completion, where, and her fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE. Completed with the Type 22 radar (Navypedia; the Japanese article has Hayanami, July 1943, with it from completion, and the later ships a radar room in the bridge)."
+  "notes": "She joins on the day she was completed, at Maizuru, where her record of movement has her completed. Completed with the Type 22 radar (Navypedia; the Japanese article has Hayanami, July 1943, with it from completion, and the later ships a radar room in the bridge)."
 }

@@ -5,15 +5,17 @@
   "commissioned": "1942-08-31",
   "joins": {
     "date": "1942-08-31",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "nagasaki",
+    "fix": "recorded"
   },
   "fate": {
-    "kind": "sunk",
-    "date": "1942-12-12"
+    "kind": "scuttled",
+    "date": "1942-12-12",
+    "how": "Torpedoed by US PT boats off Guadalcanal and scuttled"
   },
   "sources": [
-    "Wikipedia, \"Japanese destroyer Teruzuki (1941)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese destroyer Teruzuki (1941)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Teruzuki: Tabular Record of Movement\", http://www.combinedfleet.com/teruzu_t.htm: her completion, where, and her fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "She joins on the day she was completed, at Nagasaki, where her record of movement has her completed. Crippled by PT-boat torpedoes and scuttled by opening her sea valves (her record of movement); the data had her sunk."
 }

@@ -5,8 +5,8 @@
   "commissioned": "1944-12-28",
   "joins": {
     "date": "1944-12-28",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "sasebo",
+    "fix": "recorded"
   },
   "sensors": [
     {
@@ -16,10 +16,12 @@
   ],
   "fate": {
     "kind": "survived",
-    "how": "Transferred to the Soviet Union"
+    "date": "1945-10-05",
+    "how": "Surrendered in the Inland Sea; repatriation ship; turned over to the Soviet Union in 1947"
   },
   "sources": [
-    "Wikipedia, \"Japanese destroyer Harutsuki\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese destroyer Harutsuki\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Haruzuki: Tabular Record of Movement\", http://www.combinedfleet.com/haruzu_t.htm: her completion, where, and her fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She joins on the day she was completed, at Sasebo, where her record of movement has her completed. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

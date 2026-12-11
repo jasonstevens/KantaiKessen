@@ -5,8 +5,8 @@
   "commissioned": "1943-07-27",
   "joins": {
     "date": "1943-07-27",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "yokosuka",
+    "fix": "recorded"
   },
   "sensors": [
     {
@@ -16,11 +16,13 @@
   ],
   "fate": {
     "kind": "sunk",
-    "date": "1943-11-11"
+    "date": "1943-11-11",
+    "how": "Sunk by carrier aircraft at Rabaul"
   },
   "sources": [
     "Wikipedia, \"Japanese destroyer Suzunami (1943)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "Navypedia, \"YUGUMO destroyers (1941-1944)\": her light guns and radar as completed."
+    "Navypedia, \"YUGUMO destroyers (1941-1944)\": her light guns and radar as completed.",
+    "combinedfleet.com, \"IJN Suzunami: Tabular Record of Movement\", http://www.combinedfleet.com/suzuna_t.htm: her completion, where, and her fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE. Completed with the Type 22 radar (Navypedia; the Japanese article has Hayanami, July 1943, with it from completion, and the later ships a radar room in the bridge)."
+  "notes": "She joins on the day she was completed, at Tokyo (her record of movement), taken as Yokosuka, the nearest base. Completed with the Type 22 radar (Navypedia; the Japanese article has Hayanami, July 1943, with it from completion, and the later ships a radar room in the bridge)."
 }

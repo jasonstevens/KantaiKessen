@@ -5,15 +5,17 @@
   "commissioned": "1942-08-31",
   "joins": {
     "date": "1942-08-31",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "yokosuka",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
-    "date": "1942-11-30"
+    "date": "1942-11-30",
+    "how": "Sunk by US gunfire in the Battle of Tassafaronga"
   },
   "sources": [
-    "Wikipedia, \"Japanese destroyer Takanami (1942)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese destroyer Takanami (1942)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Takanami: Tabular Record of Movement\", http://www.combinedfleet.com/takana_t.htm: her completion, where, and her fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "She joins on the day she was completed, at Tokyo (her record of movement), taken as Yokosuka, the nearest base."
 }

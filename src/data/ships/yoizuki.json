@@ -5,8 +5,8 @@
   "commissioned": "1945-01-31",
   "joins": {
     "date": "1945-01-31",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "yokosuka",
+    "fix": "recorded"
   },
   "sensors": [
     {
@@ -16,10 +16,12 @@
   ],
   "fate": {
     "kind": "survived",
-    "how": "Transferred to Republic of China Navy"
+    "date": "1945-10-05",
+    "how": "Surrendered in the Inland Sea; repatriation ship; turned over to China in 1947"
   },
   "sources": [
-    "Wikipedia, \"Japanese destroyer Yoizuki\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese destroyer Yoizuki\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Yoizuki: Tabular Record of Movement\", http://www.combinedfleet.com/yoizuk_t.htm: her completion, where, and her fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She joins on the day she was completed, at Tokyo (her record of movement), taken as Yokosuka, the nearest base. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

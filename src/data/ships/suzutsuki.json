@@ -2,11 +2,11 @@
   "name": "Suzutsuki",
   "class": "akizuki",
   "navy": "japan",
-  "commissioned": "1942-12-29",
+  "commissioned": "1942-12-20",
   "joins": {
-    "date": "1942-12-29",
-    "base": "kure",
-    "fix": "estimated"
+    "date": "1942-12-20",
+    "base": "nagasaki",
+    "fix": "recorded"
   },
   "sensors": [
     {
@@ -15,10 +15,13 @@
     }
   ],
   "fate": {
-    "kind": "survived"
+    "kind": "survived",
+    "date": "1945-11-20",
+    "how": "Damaged in the Yamato sortie of April 1945; surrendered unrepaired at Sasebo, a breakwater at Wakamatsu, later broken up"
   },
   "sources": [
-    "Wikipedia, \"Japanese destroyer Suzutsuki (1942)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese destroyer Suzutsuki (1942)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Suzutsuki: Tabular Record of Movement\", http://www.combinedfleet.com/suzuts_t.htm: her completion, where, and her fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She joins on the day she was completed, at Nagasaki, where her record of movement has her completed. Her record of movement has her completed on 20 December 1942, not 29 December 1942 as the data had it. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

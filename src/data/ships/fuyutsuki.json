@@ -5,8 +5,8 @@
   "commissioned": "1944-05-25",
   "joins": {
     "date": "1944-05-25",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "maizuru",
+    "fix": "recorded"
   },
   "sensors": [
     {
@@ -15,10 +15,13 @@
     }
   ],
   "fate": {
-    "kind": "survived"
+    "kind": "survived",
+    "date": "1945-11-20",
+    "how": "Mined at Moji on 20 August 1945, surrendered unrepaired; a breakwater at Wakamatsu, later broken up"
   },
   "sources": [
-    "Wikipedia, \"Japanese destroyer Fuyutsuki\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese destroyer Fuyutsuki\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Fuyuzuki: Tabular Record of Movement\", http://www.combinedfleet.com/fuyuzu_t.htm: her completion, where, and her fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She joins on the day she was completed, at Maizuru, where her record of movement has her completed. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }
