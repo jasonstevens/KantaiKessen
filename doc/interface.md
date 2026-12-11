@@ -376,7 +376,7 @@ palette of its own. No sound in this plan.
   formulae sightings use). It darkens smoothly, not in bands (the user's call), from sunset (the sun 0.83 degrees
   down) to full dark at the end of astronomical twilight (18 degrees down). Close in (300 pixels to a degree and
   more) the whole chart is one place's night and darkens as before instead.
-- **Chart:** "Small craft", an icon button at the chart's top left (a landing craft), shows or hides each of the side's flotillas as a small triangle by the base or task
+- **Chart:** "Small craft", an icon button at the chart's top left (a motor torpedo boat from her side, drawn for the game with room round her in the button; the user's call, 11 December 2026: "something better, maybe a little bit more compact"), shows or hides each of the side's flotillas as a small triangle by the base or task
   force it is with, or on its own on passage, and the enemy's in sight as "About 12 barges". At battle zoom a
   flotilla is as many small marks as it has craft. A flotilla can't be picked on the chart: its orders are in
   the panel of the base it lies at.

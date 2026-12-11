@@ -26,7 +26,7 @@ const DECK_AIRCRAFT = [14, 25, 36].map(x => `M${x} 8.2h7M${x} 8.2l-0.8-2.6M${x +
  * The interface's solid icons, for a function or a chart control. The ships are silhouettes traced from wartime
  * recognition manuals (`shipSilhouettes.ts`); the aircraft is a Douglas SBD Dauntless from above, her outline traced
  * from the Bureau of Aeronautics' drawing and mirrored about her centre line, with her canopy, insignia and propeller
- * drawn in (`art/silhouettes/README.md`). The rest are drawn for the game, the top bar's among them: binoculars, scales, a ship's bell, a pennant and a log. One per line, in name order.
+ * drawn in (`art/silhouettes/README.md`). The rest are drawn for the game, the top bar's among them: binoculars, scales, a ship's bell, a pennant and a log; and the chart's "Small craft", a motor torpedo boat from her side. One per line, in name order.
  */
 export const FUNCTION_ICONS = {
   airOperations: { viewBox: '0 8 100 80', width: 100, height: 80, shapes: [{ d: 'M50 14.8L55.7 24.6L65.5 26.1L70.3 26.5L71.7 26.2L72.1 26.7L74.4 27L91.7 28.6L95.9 30.6L97.8 33.5L98 38.7L97.7 39L97.2 38.6L95.6 40.7L93 42.2L63.5 48.5L57.4 48.7L55.4 49.9L54.2 53.9L53.2 69.1L57.7 70.2L58.4 69.6L58.6 70.3L64.3 71.5L64.6 71.2L68.8 72.6L70.8 74.8L50 81.2L50 81.2L29.2 74.8L31.2 72.6L35.4 71.2L35.7 71.5L41.4 70.3L41.6 69.6L42.3 70.2L46.8 69.1L45.8 53.9L44.6 49.9L42.6 48.7L36.5 48.5L7 42.2L4.4 40.7L2.8 38.6L2.3 39L2 38.7L2.2 33.5L4.1 30.6L8.3 28.6L25.6 27L27.9 26.7L28.3 26.2L29.7 26.5L34.5 26.1L44.3 24.6L50 14.8ZM47.6 29.6h4.8v5.8h-4.8ZM47.6 36.4h4.8v5.8h-4.8ZM47.6 43.2h4.8v5.8h-4.8ZM81.4 38.4a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0ZM12.2 38.4a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0Z', evenOdd: true }, { d: 'M83.3 38.4a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0ZM14.1 38.4a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0ZM39.3 12.2a10.7 1.1 0 1 0 21.4 0a10.7 1.1 0 1 0 -21.4 0ZM48.4 14.9V11.6Q50 9.4 51.6 11.6V14.9Z' }] },
@@ -42,7 +42,7 @@ export const FUNCTION_ICONS = {
   pennant: { viewBox: '0 0 24 24', width: 24, height: 24, shapes: [{ d: 'M4 2.5h1.7v19.5H4ZM6.7 3.3l12.8 4.2-12.8 4.2ZM16.5 13.5h2.2v3h3v2.2h-3v3h-2.2v-3h-3v-2.2h3Z' }] },
   scales: { viewBox: '0 0 24 24', width: 24, height: 24, shapes: [{ d: 'M11.2 2.5h1.6v16.3h3.4v2H7.8v-2h3.4ZM3.5 5.8h17v1.5h-17ZM1.8 13.5h7a3.5 3.5 0 0 1-7 0ZM15.2 13.5h7a3.5 3.5 0 0 1-7 0Z' }, { d: 'M5.3 7.3L2.6 13.5M5.3 7.3L8 13.5M18.7 7.3L16 13.5M18.7 7.3l2.7 6.2', stroke: 0.9 }] },
   ships: ship(ICON_SILHOUETTES.nagato),
-  smallCraft: ship(ICON_SILHOUETTES.landingCraft),
+  smallCraft: { viewBox: '0 0 46 15', width: 46, height: 15, shapes: [{ d: 'M0.8 9.2L33 8.4L41 7.6L45.4 6.2L45 7.4L41.5 11.6Q40.8 12.6 39 12.6H3.5Q1.6 12.6 1.3 11ZM15 8.8V5.6H17.2V4.2H24.5L26 5.6H29.5L31 8.5ZM20.3 4.2V0.4H21.1V4.2ZM18.8 1.4H22.6V2H18.8ZM4.5 9V7.4H12.5L13.2 8.9ZM2.2 9.1V7.9H3.6V9.1ZM32 8.3V7L38 6.6L38.4 7.8ZM26.5 5.6V4.6H28.6V5.6Z' }] },
   supply: { viewBox: '0 0 24 24', width: 24, height: 24, shapes: [{ d: 'M2.2 22V9q0-3.8 2.1-6q2.1 2.2 2.1 6V22ZM2.2 19.4h4.2v.8h-4.2ZM7.6 22V12.5q0-3.8 2.1-6q2.1 2.2 2.1 6V22ZM7.6 19.4h4.2v.8h-4.2ZM13.5 12.4a4.2 1.4 0 0 0 8.4 0v8a4.2 1.4 0 0 1-8.4 0ZM13.5 15.2a4.2 1.4 0 0 0 8.4 0v.8a4.2 1.4 0 0 1-8.4 0Z', evenOdd: true }, { d: 'M13.5 11.2a4.2 1.4 0 1 0 8.4 0a4.2 1.4 0 1 0 -8.4 0Z' }] },
 } satisfies Record<string, Icon>
 
