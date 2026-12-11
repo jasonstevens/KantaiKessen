@@ -529,7 +529,7 @@ way to put the little aircraft icons in there?"
 - **"Ship gallery"** in the top bar opens the gallery as a window over the war, which stays as it was beneath;
   "Close", Escape or a click outside closes it. The setup screen still opens it full screen, from one large button
   (the user's call, 11 December 2026: "Something nice, like a big button"): a carrier, a battleship, two cruisers and
-  a destroyer in line ahead, to one scale, over its name. The top bar's icon is a recognition plate: Nagato over
+  a destroyer in line ahead, to one scale, over its name and nothing more (the user's call: it "doesn't need the description"). The top bar's icon is a recognition plate: Nagato over
   Enterprise, from their traced silhouettes.
 - **A sheet's header** is a band like a panel's: the function, the task force's name after it, and "Close" as a
   cross. A sheet is up to 440 pixels tall (360 before).

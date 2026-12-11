@@ -54,7 +54,6 @@ export function SetupScreen({ scenarios, onStart, onLoad, onGallery }: SetupScre
         </svg>
         <span className="setup-gallery-words">
           <strong>Ship gallery</strong>
-          <span>Every class in the war: her figures, her ships and what became of them, and the plan she was drawn from.</span>
         </span>
         <svg className="setup-gallery-go" viewBox="0 0 12 20" aria-hidden><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
       </button>
