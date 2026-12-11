@@ -36,6 +36,9 @@ test('a task force is handed to the staff and taken back, and alerts are set apa
   await expect(mission.getByLabel('Port')).toHaveValue('pearl-harbor')
   await mission.getByRole('button', { name: 'Return to base' }).click()
   await expect(mission).toContainText(/Returning to Pearl Harbor.*\. The staff is running this task force\./)
+  // Its panel wears the staff mark beside its name, which stays its own.
+  await expect(panel.getByRole('img', { name: 'Run by the staff' })).toBeVisible()
+  await expect(panel.getByRole('heading', { level: 2 })).toHaveText('Argonaut alone')
   await expect(forces.getByText('Staff operations')).toBeVisible()
 
   // Taking command gives it back.

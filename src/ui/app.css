@@ -2272,3 +2272,16 @@ button:focus-visible {
 .gallery-index h2 .ship-symbol {
   color: var(--accent);
 }
+
+/* A heading with the staff mark in its corner (`symbols/StaffMark.tsx`). */
+.marked {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.staff-mark {
+  display: inline-flex;
+  flex: none;
+}

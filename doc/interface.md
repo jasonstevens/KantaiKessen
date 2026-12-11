@@ -133,6 +133,19 @@
     dividers, a Dauntless from above, Enterprise with aircraft on deck, Nagato, two shells and a drum, sun and
     cloud over waves. Their sources are in `art/silhouettes/README.md`.
   - The ship, base and contact panels are still single panels.
+- **The staff mark** (the user's call, 11 December 2026: "a consistent icon used to represent that the staff are
+  running things", "in the corner of any panel where the staff are"; "If we're in control of the Japanese, we have
+  the Japanese one"): an officer's rank as the player's own navy wore it, a commander's in both, on a square of
+  dark cloth edged in brass, named "Run by the staff" on hover (`src/ui/symbols/StaffMark.tsx`).
+  - Allies: the US Navy line officer's cuff, three gold rings under a star (the user: "Sleeve rings and star is
+    perfect"). British, Australian and Dutch forces wear it too; a mark of their own is not drawn.
+  - Japan: the collar tab of the blue uniform, two gold stripes with two silver cherry blossoms on them, worn all
+    through the war. Read from the rank charts on Wikipedia's "Ranks of the Imperial Japanese Navy", which credits
+    Rosignoli (1983) and Mollo (2001); not checked against those books. The cuff was not used for Japan: its rings
+    were black on the blue uniform until 1944, with a loop and no star.
+  - As built it sits at the right of a task force's name in its panel while the staff runs it, and of a carrier's
+    or base's name in "Air operations" while "Staff runs air operations" is ticked. Not yet: the forces tree, the
+    message log, chart labels and alerts.
 - **Theme: deck grey** (the user's call, 5 December 2026): the interface is the charcoal of painted steel, not
   dark blue, with brass for what is pressed or chosen. Every bar and panel carries a fine grain, buttons and
   panels are raised by a light and a dark edge, and the panels over the chart (a card, a sheet) have a rivet at

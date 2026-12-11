@@ -8,6 +8,7 @@ import { type Position, bearingDegrees, distanceNmi } from '../../sim/world/geom
 import { formatBearing, formatNmi } from '../format.ts'
 import { describeContact } from '../intel/describe.ts'
 import { EXPERIENCE_LABELS, MISSION_LABELS, PHASE_LABELS, ROLE_LABELS, shortAircraft } from './airLabels.ts'
+import { StaffMark } from '../symbols/StaffMark.tsx'
 
 interface AirOperationsProps {
   /** The squadrons of the task force's ships, or of the base. */
@@ -89,7 +90,7 @@ export function AirOperations({ squadrons, flights, orders, contacts, bases, sid
         const fighters = here.some(squadron => squadron.role === 'fighter')
         return (
           <div key={key} className="air-home">
-            <h4>{first.homeName}</h4>
+            <h4 className="marked">{first.homeName}{order?.staff && <StaffMark side={side} />}</h4>
             {cannot && <p className="hint">{cannot}</p>}
             <table className="air-squadrons">
               <thead>

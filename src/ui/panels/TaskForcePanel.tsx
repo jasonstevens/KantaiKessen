@@ -10,6 +10,7 @@ import { FunctionIcon, type FunctionIconName } from '../symbols/FunctionIcon.tsx
 import { SHIP_TYPE_LABELS, SHIP_TYPE_ORDER } from '../labels.ts'
 import { FlightDeck } from './FlightDeck.tsx'
 import { ShipList, damageNote, fuelPercent, shipTitle } from './ShipList.tsx'
+import { StaffMark } from '../symbols/StaffMark.tsx'
 
 /** What a task force's card opens as a sheet. In the order of its buttons. */
 export const TASK_FORCE_FUNCTIONS = ['orders', 'airOperations', 'flightDeck', 'ships', 'supply', 'conditions'] as const
@@ -96,7 +97,7 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
   return (
     <aside className="function-panel" aria-label="Task force">
       <div className="panel card">
-        <h2>{taskForce.name}</h2>
+        <h2 className="marked">{taskForce.name}{taskForce.staff && <StaffMark side={taskForce.side} />}</h2>
         <p className="card-facts">
           <span>{under ? <><b>{taskForce.speedKnots} knots</b> on {formatBearing(taskForce.heading)}</> : <b>Stopped</b>}</span>
           {lowest !== undefined && <> · <span>fuel <b>{lowest}%</b></span></>}
