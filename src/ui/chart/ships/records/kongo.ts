@@ -7,7 +7,9 @@ import type { Part, Point, ShipRecord } from '../record.ts'
  * mounts a side, and her light guns in triple and single mounts. Every outline and station here is measured off its
  * pixels, which `scripts/tracePlan.ts` fits to the record's hundred units (her length as drawn, 3,340 pixels); the
  * decks' edges station by station from where the planking ends, the gun houses from their outlines and where the
- * blast bags leave them. Heights are from its side view, at 4.63 pixels to the foot above its waterline. Things the
+ * blast bags leave them. Its decks are laid in the drawing's three finishes: planking (pale tan, ruled with planks),
+ * linoleum (brown, ruled along her with its brass strips: the catapult deck and the compass bridge's roof) and steel
+ * (grey). Heights are from its side view, at 4.63 pixels to the foot above its waterline. Things the
  * drawing shows that the record leaves out are listed (`leftOut`).
  */
 
@@ -99,11 +101,25 @@ export const kongo: ShipRecord = {
     { kind: 'block', rect: [10.0, 10.7, -0.25, 0.24], z0: 13, z: 14.5, colour: 'steel' },
     { kind: 'block', rect: [11.75, 12.87, 2.75, 3.5], z0: 13, z: 14, colour: 'steel', mirror: true },
     { kind: 'dots', on: 'upper', at: [[12.05, 3.12], [12.55, 3.12], [12.05, -3.12], [12.55, -3.12]], r: 0.17 },
-    // The forecastle deck, 22 feet up, from the after end of the catapult deck to the stem. Its edge is the
-    // drawing's, from the starboard side: the catapult deck's planking (the drawing's darker timber) narrowing aft
-    // between the after turrets; out round the aftermost casemate; along the side inboard of the bulge, cut in round
-    // each casemate, the four that keep their guns and the one that has lost its gun; then in diagonally to the
-    // forward turrets and in again where the bulge ends abreast the first.
+    // The catapult deck, 22 feet up between the after turrets: linoleum, the drawing's brown deck ruled fore and aft,
+    // on a platform over the quarterdeck. Its edge is where the brown and its steel rim end: narrowing aft to the
+    // second turret's barrels, out to starboard as the forecastle deck's edge, to port in from the crane's rail,
+    // and its forward end the diagonal line where the planking begins either side of the third turret.
+    {
+      kind: 'deck',
+      id: 'catapultDeck',
+      surface: 'linoleum',
+      z0: 13,
+      z: 22,
+      poly: [
+        [24.85, -1.1], [27.75, -2.65], [32.6, -2.65], [32.75, -3.85], [33.4, -4.3], [36.0, -4.3], [36.3, -4.6], [36.75, -3.95], [37.0, -3.45], [37.3, -2.1], [37.6, -1.9],
+        [37.6, 1.9], [37.3, 2.1], [37.0, 3.5], [36.75, 3.95], [36.3, 4.6], [35.6, 4.35], [34.6, 3.45], [28.9, 3.45], [24.85, 1.1],
+      ],
+    },
+    // The forecastle deck, 22 feet up, planked, from the catapult deck's forward end to the stem. Its edge is the
+    // drawing's, from the starboard side: out round the aftermost casemate; along the side inboard of the bulge, cut
+    // in round each casemate, the four that keep their guns and the one that has lost its gun; then in diagonally to
+    // the forward turrets and in again where the bulge ends abreast the first.
     {
       kind: 'deck',
       id: 'forecastle',
@@ -111,7 +127,7 @@ export const kongo: ShipRecord = {
       z0: 13,
       z: 22,
       half: [
-        [24.9, 0], [24.9, 1.3], [26, 2.05], [27.3, 3.35], [28.5, 3.7], [34.4, 3.7], [36.1, 4.3], [36.9, 5.2], [39.3, 5.2], [39.9, 5.6], [40.6, 6.15],
+        [37.6, 0], [37.6, 1.9], [37.3, 2.1], [37.0, 3.5], [36.75, 3.95], [36.3, 4.6], [36.9, 5.2], [39.3, 5.2], [39.9, 5.6], [40.6, 6.15],
         [45.6, 6.15], [46.4, 5.52], [48.0, 5.52], [48.75, 6.15], [51.6, 6.15], [52.4, 5.52], [53.4, 5.52], [54.2, 6.15], [57.0, 6.12],
         [57.8, 5.52], [58.9, 5.52], [59.9, 6.08], [63.5, 5.95], [65.0, 5.82], [65.8, 5.05], [66.9, 5.05], [67.6, 5.52], [68.6, 5.52],
         [70.5, 5.3], [71.75, 4.33], [75.9, 4.33], [76.0, 3.5], [83.0, 3.47], [84, 3.53], [87, 3.55], [88, 3.5], [89, 3.37], [90, 3.25],
@@ -134,16 +150,16 @@ export const kongo: ShipRecord = {
     // rails along the deck and the turntables they run to; and the rail along the deck's port side.
     { kind: 'block', circle: [28.0, 0, 0.65], z0: 22, z: 23.5, colour: 'steel' },
     { kind: 'catapult', x0: 24.2, x1: 32.9, y: 0, width: 0.55, z: 27 },
-    { kind: 'track', on: 'forecastle', from: 26.7, to: 32.0, y: -1.65 },
-    { kind: 'track', on: 'forecastle', from: 26.7, to: 32.0, y: -2.2 },
-    { kind: 'track', on: 'forecastle', from: 29.0, to: 32.0, y: 1.45 },
-    { kind: 'track', on: 'forecastle', from: 29.0, to: 32.0, y: 1.95 },
-    { kind: 'ring', on: 'forecastle', circle: [32.63, -1.75, 0.55] },
-    { kind: 'ring', on: 'forecastle', circle: [32.63, 1.7, 0.55] },
-    { kind: 'line', on: 'forecastle', points: [[33.1, -2.05], [36.0, -3.85]] },
-    { kind: 'line', on: 'forecastle', points: [[33.2, -1.55], [36.3, -3.5]] },
-    { kind: 'line', on: 'forecastle', points: [[33.1, 1.95], [36.6, 4.0]] },
-    { kind: 'line', on: 'forecastle', points: [[33.2, 1.45], [36.8, 3.6]] },
+    { kind: 'track', on: 'catapultDeck', from: 26.7, to: 32.0, y: -1.65 },
+    { kind: 'track', on: 'catapultDeck', from: 26.7, to: 32.0, y: -2.2 },
+    { kind: 'track', on: 'catapultDeck', from: 29.0, to: 32.0, y: 1.45 },
+    { kind: 'track', on: 'catapultDeck', from: 29.0, to: 32.0, y: 1.95 },
+    { kind: 'ring', on: 'catapultDeck', circle: [32.63, -1.75, 0.55] },
+    { kind: 'ring', on: 'catapultDeck', circle: [32.63, 1.7, 0.55] },
+    { kind: 'line', on: 'catapultDeck', points: [[33.1, -2.05], [36.0, -3.85]] },
+    { kind: 'line', on: 'catapultDeck', points: [[33.2, -1.55], [36.3, -3.5]] },
+    { kind: 'line', on: 'catapultDeck', points: [[33.1, 1.95], [36.6, 4.0]] },
+    { kind: 'line', on: 'catapultDeck', points: [[33.2, 1.45], [36.8, 3.6]] },
     { kind: 'track', on: 'upper', from: 22.6, to: 33.7, y: -3.9 },
     // The crane's post to port at the catapult deck's forward end, its jib raised aft as the side view draws it.
     { kind: 'block', circle: [33.6, -3.9, 0.2], z0: 22, z: 47, colour: 'upper' },
@@ -263,7 +279,8 @@ export const kongo: ShipRecord = {
     { kind: 'block', id: 'bridge86', half: [[61.8, 0], [61.8, 1.3], [66.3, 1.3], [66.3, 0]], z0: 79.5, z: 86.5, colour: 'upper', receives: true },
     { kind: 'block', id: 'bridge94', half: [[61.2, 0], [61.2, 1.4], [67.0, 1.4], [67.0, 0]], z0: 86.5, z: 94, colour: 'upper', receives: true },
     { kind: 'block', id: 'platform98', half: [[62.07, 0], [62.07, 1.3], [62.4, 1.6], [66.0, 1.6], [66.33, 1.3], [66.33, 0]], z0: 94, z: 98, colour: 'steel', receives: true },
-    { kind: 'block', id: 'compassRoof', half: [[62.3, 0], [62.3, 1.2], [62.6, 1.5], [66.0, 1.5], [66.35, 1.2], [66.35, 0]], z0: 98, z: 105.5, colour: 'deck', receives: true },
+    // The compass bridge's roof, linoleum as the drawing colours it.
+    { kind: 'deck', id: 'compassRoof', surface: 'linoleum', half: [[62.3, 0], [62.3, 1.2], [62.6, 1.5], [66.0, 1.5], [66.35, 1.2], [66.35, 0]], z0: 98, z: 105.5 },
     { kind: 'block', rect: [63.0, 63.9, -0.5, 0.5], z0: 105.5, z: 115.5, colour: 'upper', receives: true },
     { kind: 'block', circle: [65.0, 0, 0.6], z0: 105.5, z: 112, colour: 'upperLight' },
     { kind: 'mast', x: 63.45, y: 0, legs: [], z: 128, platform: 0.2, platformZ: 115.5 },

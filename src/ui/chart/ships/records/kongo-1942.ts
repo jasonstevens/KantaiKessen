@@ -59,9 +59,23 @@ export const kongo1942: ShipRecord = {
     { kind: 'chain', on: 'forecastle', points: [[83.2, 1.3], [95, 1.55]] },
     { kind: 'dots', on: 'forecastle', at: [[82.75, -1.55], [82.85, 1.55]], r: 0.25 },
     { kind: 'dots', on: 'forecastle', at: [[84.5, -0.1], [86.9, 0], [90.5, 0]], r: 0.22 },
-    // The house the catapult stands on, planked, rounded at its after end: the deck above's after end, carried aft
-    // between the after turrets.
-    { kind: 'deck', id: 'catapultHouse', surface: 'planking', z0: 15, z: 20, half: [[22.3, 0], [22.5, 0.98], [23, 1.24], [23.5, 1.48], [24, 1.62], [31.1, 1.62], [31.1, 0]] },
+    // The house the catapult stands on, rounded at its after end: the deck above's after end, carried aft between
+    // the after turrets. Its deck is linoleum, as the class's colour drawing lays the same catapult deck; the sheet's
+    // one wash doesn't tell linoleum from planking.
+    {
+      kind: 'deck',
+      id: 'catapultHouse',
+      surface: 'linoleum',
+      z0: 15,
+      z: 20,
+      half: [[22.3, 0], [22.5, 0.98], [23, 1.24], [23.5, 1.48], [24, 1.62], [31.1, 1.62], [31.1, 0]],
+      offPlan: {
+        plan: 'differs',
+        drawn: "in the sheet's one wash for every deck, which doesn't tell linoleum from planking",
+        what: 'linoleum on the catapult deck',
+        source: 'Alexpl\'s colour drawing of Kongo as in 1944 on Wikimedia Commons ("Kongo1944.png", CC BY 3.0; `kongo.ts`), which lays the catapult deck between the after turrets in linoleum, brown and ruled along her, among planked decks',
+      },
+    },
     // The catapult on the house, trained fore and aft on its turntable, and the crane on its post to starboard,
     // its jib lying aft along the house.
     { kind: 'block', circle: [25.3, 0, 0.6], z0: 20, z: 24, colour: 'steel' },
