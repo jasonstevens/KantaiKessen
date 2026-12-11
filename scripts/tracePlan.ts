@@ -168,6 +168,23 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  // John Brown's "as fitted" bridges and superstructure plan of Australia, 1928 (National Archives of Australia,
+  // MP551/1, 114A/11; the Internet Archive's copy): a line drawing in ink and colour on cream paper, its paper made
+  // white, each column moved up or down (at most 5 pixels) to take out the scan's bow so her printed centre line is
+  // straight and level (row 255), everything outside her hull's line painted out, and enlarged 1.5 times. Her side view (114A/193) is a blueprint with no rule under her: heights are read by hand.
+  australia: {
+    file: 'australia-naa-1928.png',
+    centre: 255,
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    faces: { blur: 1, tolerance: 8, merge: 4, sharp: 10, minArea: 60 },
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 110, side: 'below', minArea: 60 },
+    ],
+  },
   baltimore: {
     // The plan view of Boston's and Canberra's rigging plan of 1947 (Internet Archive, public domain): a line
     // drawing on white, its red channel reduced to a fifth, each column shifted to bring the printed centre line
