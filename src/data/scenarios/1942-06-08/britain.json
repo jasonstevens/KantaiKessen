@@ -131,7 +131,7 @@
     },
     {
       "ship": "panther",
-      "where": "Eastern Fleet, at Kilindini"
+      "where": "Home for a refit after the landings on Madagascar, which she left the theatre for on 24 April; she did not come back (Mason; Wikipedia)."
     },
     {
       "ship": "express",
@@ -151,7 +151,11 @@
     },
     {
       "ship": "paladin",
-      "where": "Mediterranean, lent for the Malta convoy from Alexandria"
+      "where": "Mediterranean, lent for the Malta convoy from Alexandria; she came back to the Eastern Fleet at Trincomalee on 28 January 1944 (Wikipedia, citing English 2008, p. 29; uboat.net).",
+      "arrives": {
+        "date": "1944-01-28",
+        "base": "trincomalee"
+      }
     },
     {
       "ship": "queen-elizabeth",

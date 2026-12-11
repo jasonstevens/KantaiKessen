@@ -3,6 +3,7 @@
   "class": "h-class",
   "navy": "britain",
   "commissioned": "1936-12-29",
+  "leaves": "1942-04-09",
   "sensors": [
     {
       "sensor": "rn-type-273",
@@ -14,7 +15,9 @@
     "how": "Sold to the Dominican Republic"
   },
   "sources": [
-    "Wikipedia, \"HMS Hotspur (H01)\", and the works it cites: commissioning and fate, read from the article's summary box."
+    "Wikipedia, \"HMS Hotspur (H01)\", and the works it cites: commissioning and fate, read from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Hotspur (uboat.net/allies/warships), the dated events of her service, among them \"Operations by the Eastern Fleet from 29 March to 13 April 1942\".",
+    "naval-history.net, Lt Cdr G. B. Mason, \"HMS Hotspur\", Service Histories of Royal Navy Warships in World War 2."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "With Force B of the Eastern Fleet, she sailed from Addu Atoll for Kilindini, out of the theatre, at 0200 on 9 April 1942 (uboat.net); she is not traced back into it before she left the Indian Ocean: at Kilindini by 16 April (uboat.net); to the Mediterranean in June 1942 (Mason). UNSURE: convoy calls at Bombay or Colombo in mid-1942 are not traced. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

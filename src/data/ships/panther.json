@@ -3,6 +3,12 @@
   "class": "p-class",
   "navy": "britain",
   "commissioned": "1941-12-12",
+  "joins": {
+    "date": "1942-03-24",
+    "base": "colombo",
+    "fix": "recorded"
+  },
+  "leaves": "1942-04-24",
   "sensors": [
     {
       "sensor": "rn-type-273",
@@ -15,7 +21,9 @@
     "how": "Sunk by Aerial attack"
   },
   "sources": [
-    "Wikipedia, \"HMS Panther (G41)\", and the works it cites: commissioning and fate, read from the article's summary box."
+    "Wikipedia, \"HMS Panther (G41)\", and the works it cites: commissioning and fate, read from the article's summary box.",
+    "uboat.net, Allied Warships: HMS Panther (uboat.net/allies/warships), the dated events of her service, among them \"Operations by the Eastern Fleet from 29 March to 13 April 1942\".",
+    "naval-history.net, Lt Cdr G. B. Mason, \"HMS Panther\", Service Histories of Royal Navy Warships in World War 2."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She came out with Formidable and Paladin by the Cape and Mauritius, arriving at Colombo at 1800 on 24 March 1942 (uboat.net; Mason, 24th \"Joined Eastern Fleet at Colombo\"). She left Colombo with Force A on 24 April 1942 for the landings on Madagascar (uboat.net), after which she went home to refit and did not come back (Mason; Wikipedia). UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

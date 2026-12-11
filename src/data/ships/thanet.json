@@ -5,9 +5,11 @@
   "commissioned": "1919-08-03",
   "fate": {
     "kind": "sunk",
-    "date": "1942-01-27"
+    "date": "1942-01-27",
+    "how": "Sunk by Japanese cruiser and destroyers off Endau"
   },
   "sources": [
-    "Wikipedia, \"HMS Thanet (H29)\", and the works it cites: commissioning and fate, read from the article's summary box."
+    "Wikipedia, \"HMS Thanet (H29)\", and the works it cites: commissioning and fate, read from the article's summary box.",
+    "naval-history.net, Lt Cdr G. B. Mason, \"HMS Thanet\", Service Histories of Royal Navy Warships in World War 2."
   ]
 }

@@ -256,15 +256,15 @@
     },
     {
       "ship": "fortune",
-      "where": "Mediterranean Fleet",
+      "where": "Mediterranean Fleet, at Alexandria. With Griffin and Decoy she left Alexandria for the Indian Ocean on 20 February 1942, by Aden, reaching Bombay on 1 March (uboat.net).",
       "arrives": {
-        "date": "1942-03-20",
-        "base": "colombo"
+        "date": "1942-03-01",
+        "base": "bombay"
       }
     },
     {
       "ship": "foxhound",
-      "where": "Mediterranean Fleet",
+      "where": "Mediterranean Fleet, at Alexandria. Transferred to the Eastern Fleet in early 1942; she was at Colombo by 23 March (uboat.net), the day of her arrival not traced. UNSURE.",
       "arrives": {
         "date": "1942-03-20",
         "base": "colombo"
@@ -272,31 +272,31 @@
     },
     {
       "ship": "griffin",
-      "where": "Mediterranean Fleet",
+      "where": "Mediterranean Fleet, at Alexandria. With Fortune and Decoy she left Alexandria for the Indian Ocean on 20 February 1942, by Aden, reaching Bombay on 1 March (uboat.net).",
       "arrives": {
-        "date": "1942-03-20",
-        "base": "colombo"
+        "date": "1942-03-01",
+        "base": "bombay"
       }
     },
     {
       "ship": "hotspur",
-      "where": "Mediterranean Fleet",
+      "where": "Mediterranean Fleet, at Alexandria. Detached for the Eastern Fleet on 23 February 1942 (Mason); the day she reached Ceylon is not traced, and is estimated at the pace of Fortune's group (Alexandria to Bombay in nine days). UNSURE.",
       "arrives": {
-        "date": "1942-03-20",
+        "date": "1942-03-05",
         "base": "colombo"
       }
     },
     {
       "ship": "decoy",
-      "where": "Mediterranean Fleet",
+      "where": "Mediterranean Fleet, at Alexandria. With Fortune and Griffin she left Alexandria for the Indian Ocean on 20 February 1942, by Aden, reaching Bombay on 1 March (uboat.net).",
       "arrives": {
-        "date": "1942-03-20",
-        "base": "colombo"
+        "date": "1942-03-01",
+        "base": "bombay"
       }
     },
     {
       "ship": "arrow",
-      "where": "Mediterranean Fleet",
+      "where": "Mediterranean Fleet, at Alexandria. Transferred to the Eastern Fleet in March 1942 (Mason); she was at Colombo by 23 March (uboat.net), the day of her arrival not traced. UNSURE.",
       "arrives": {
         "date": "1942-03-20",
         "base": "colombo"
