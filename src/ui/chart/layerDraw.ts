@@ -1,11 +1,11 @@
 import type { GeoPermissibleObjects } from 'd3-geo'
 import type { WeatherChart } from '../../sim/chartView.ts'
 import type { SearchView } from '../../sim/view.ts'
-import { chartLon, fromChartLon } from '../../sim/world/extent.ts'
+import { CHART_EAST, CHART_NORTH, CHART_SOUTH, CHART_WEST, chartLon, fromChartLon } from '../../sim/world/extent.ts'
 import { type Position, destination, distanceNmi } from '../../sim/world/geometry.ts'
-import { FAN_DEGREES, type LonLat, type Ring, type RulerReading, lostContactReach, lowVisibility, lowVisibilityText, polygon, ringPoints, wedgePoints, windAt } from './layers.ts'
+import { FAN_DEGREES, type LonLat, type LowVisibility, type Ring, type RulerReading, lostContactReach, lowVisibility, lowVisibilityText, polygon, ringPoints, wedgePoints, windAt } from './layers.ts'
 import type { ContactView } from '../../sim/view.ts'
-import { type ChartView, placement, projector } from './projection.ts'
+import { type ChartView, MERCATOR_MERIDIAN, chartY, latFromChartY, placement, projector } from './projection.ts'
 
 /**
  * Drawing the chart's layers: air searches, range rings, a lost contact's reach, the weather and the ruler. Each
@@ -285,28 +285,104 @@ export function drawRuler(context: CanvasRenderingContext2D, view: ChartView, pa
 
 /* The weather. */
 
-/** The weather's picture: each point of its grid a pixel, made larger and softened, kept while the weather is the same. */
-interface WeatherPicture {
-  key: string
-  picture: HTMLCanvasElement
-  /** Its pixels to a degree. */
-  scale: number
-  areas: ReturnType<typeof lowVisibility>
+/** The weather's picture is the whole chart in the chart's own Mercator, at this many pixels to a degree. */
+const PICTURE_SCALE = 4
+const PICTURE_TOP = chartY(CHART_NORTH)
+const PICTURE_WIDTH = (CHART_EAST - CHART_WEST) * PICTURE_SCALE
+const PICTURE_HEIGHT = Math.ceil((chartY(CHART_SOUTH) - PICTURE_TOP) * PICTURE_SCALE)
+/** Then softened by this blur, in its pixels. */
+const PICTURE_BLUR = 4
+
+/** Cloud thinner than this is not drawn, so a clear sky leaves the chart as it is; the haze is at its fullest from the second. */
+const CLOUD_FROM = 0.58
+const CLOUD_FULL = 0.9
+/** Cloud: pale and see-through. */
+const HAZE = { r: 236, g: 240, b: 244, a: 0.55 }
+/** Rain, dark inside the cloud, and fog, grey; the less one can see, the deeper. */
+const RAIN = { r: 39, g: 48, b: 60, a: 0.62 }
+const FOG = { r: 150, g: 160, b: 170, a: 0.5 }
+/** Rain or fog is at its deepest where one can see this far or less, and at its lightest from the second. */
+const MURK_WORST_NMI = 1
+const MURK_LIGHT_NMI = 6
+
+/**
+ * The shapes' edges are made irregular by moving where each pixel reads the weather's grid by up to this many
+ * degrees, along a smooth noise this many degrees across; and the haze is mottled by a finer one. Both are the
+ * picture's own, fixed, and play no part in the war.
+ */
+const WARP_DEGREES = 1.8
+const WARP_SPAN = 5
+const MOTTLE_SPAN = 1.6
+
+const RADIANS = Math.PI / 180
+
+function hash(x: number, y: number, seed: number): number {
+  let h = (Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ Math.imul(seed, 1274126177)) >>> 0
+  h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967296
 }
 
-/** The weather's picture is made this many pixels to a degree, then softened by this blur. */
-const PICTURE_SCALE = 4
-const PICTURE_BLUR = 6
-/** It is laid on the chart in pieces this many degrees a side, each flat, set where its corners fall. */
-const PIECE_DEGREES = 5
+const ease = (t: number): number => t * t * (3 - 2 * t)
 
-/** Cloud thinner than this is not drawn; the haze is at its fullest from the second. */
-const CLOUD_FROM = 0.5
-const CLOUD_FULL = 0.88
-const HAZE = { r: 233, g: 238, b: 242, a: 0.45 }
-/** Rain and fog, darker inside the haze, the darker the less one can see; at its darkest at a mile. */
-const MURK = { r: 39, g: 48, b: 60, a: 0.62 }
-const MURK_FROM_NMI = 6
+/** A smooth noise from 0 to 1 over the plane, a unit across. */
+function noise(x: number, y: number, seed: number): number {
+  const x0 = Math.floor(x)
+  const y0 = Math.floor(y)
+  const fx = ease(x - x0)
+  const fy = ease(y - y0)
+  const top = hash(x0, y0, seed) * (1 - fx) + hash(x0 + 1, y0, seed) * fx
+  const bottom = hash(x0, y0 + 1, seed) * (1 - fx) + hash(x0 + 1, y0 + 1, seed) * fx
+  return top * (1 - fy) + bottom * fy
+}
+
+/** Noise in three octaves, from 0 to 1. */
+function fractal(x: number, y: number, seed: number): number {
+  return (noise(x, y, seed) * 4 + noise(x * 2.1, y * 2.1, seed + 1) * 2 + noise(x * 4.3, y * 4.3, seed + 2)) / 7
+}
+
+const smooth = (from: number, to: number, value: number): number => {
+  const t = Math.min(1, Math.max(0, (value - from) / (to - from)))
+  return t * t * (3 - 2 * t)
+}
+
+/**
+ * For each pixel of the picture, where it reads the weather's grid (in degrees of chart longitude and latitude,
+ * moved by the warp) and how much its haze is mottled. Made once: it doesn't change with the weather.
+ */
+let warp: { lon: Float32Array; lat: Float32Array; mottle: Float32Array } | undefined
+
+function warpOf(): NonNullable<typeof warp> {
+  if (warp) return warp
+  const size = PICTURE_WIDTH * PICTURE_HEIGHT
+  const made = { lon: new Float32Array(size), lat: new Float32Array(size), mottle: new Float32Array(size) }
+  for (let row = 0; row < PICTURE_HEIGHT; row++) {
+    const lat = latFromChartY(PICTURE_TOP + (row + 0.5) / PICTURE_SCALE)
+    // East and west are squeezed towards the poles, so the noise is too, and its shapes stay round on the sphere.
+    const squeeze = Math.cos(lat * RADIANS)
+    for (let col = 0; col < PICTURE_WIDTH; col++) {
+      const lon = CHART_WEST + (col + 0.5) / PICTURE_SCALE
+      const at = row * PICTURE_WIDTH + col
+      const u = (lon * squeeze) / WARP_SPAN
+      const v = lat / WARP_SPAN
+      made.lon[at] = lon + ((fractal(u, v, 11) - 0.5) * 2 * WARP_DEGREES) / Math.max(0.3, squeeze)
+      made.lat[at] = lat + (fractal(u + 31.7, v + 17.3, 23) - 0.5) * 2 * WARP_DEGREES
+      made.mottle[at] = 0.78 + 0.22 * fractal((lon * squeeze) / MOTTLE_SPAN, lat / MOTTLE_SPAN, 37)
+    }
+  }
+  warp = made
+  return made
+}
+
+/** The weather's picture: kept while the weather is the same. Its pixels are kept too, for laying it on the globe. */
+interface WeatherPicture {
+  key: string
+  /** The picture before it is softened. */
+  sharp: HTMLCanvasElement
+  picture: HTMLCanvasElement
+  /** Each pixel's colour and opacity, not premultiplied. */
+  pixels: Uint8ClampedArray
+  areas: ReturnType<typeof lowVisibility>
+}
 
 let weatherPicture: WeatherPicture | undefined
 
@@ -317,122 +393,259 @@ function fingerprint(weather: WeatherChart): string {
   return `${weather.time}|${weather.cols}|${weather.rows}|${sum}`
 }
 
+/** How deep rain or fog is at a point of the grid, 0 to 1, from how far one can see there; 0 where there is none. */
+function murkAt(weather: WeatherChart, at: number, wet: number): number {
+  if (weather.wet[at] !== wet) return 0
+  const seeing = (weather.visibility[at] as number) / 10
+  return 0.5 + 0.5 * smooth(MURK_LIGHT_NMI, MURK_WORST_NMI, seeing)
+}
+
+/** Spreads a field over the grid by twice a 1-2-1 weighting each way, about a point's spacing either side. */
+function spread(field: Float32Array, cols: number, rows: number): void {
+  const copy = new Float32Array(field.length)
+  for (let pass = 0; pass < 2; pass++) {
+    for (let row = 0; row < rows; row++) {
+      for (let col = 0; col < cols; col++) {
+        const at = row * cols + col
+        copy[at] = ((field[at - (col > 0 ? 1 : 0)] as number) + 2 * (field[at] as number) + (field[at + (col < cols - 1 ? 1 : 0)] as number)) / 4
+      }
+    }
+    for (let row = 0; row < rows; row++) {
+      for (let col = 0; col < cols; col++) {
+        const at = row * cols + col
+        field[at] = ((copy[at - (row > 0 ? cols : 0)] as number) + 2 * (copy[at] as number) + (copy[at + (row < rows - 1 ? cols : 0)] as number)) / 4
+      }
+    }
+  }
+}
+
+/**
+ * The weather as a picture of the whole chart: each pixel reads the grid where the warp sends it, smoothly between
+ * the grid's points, so no point or row of them shows; then cloud is haze from where it thickens, and rain and fog
+ * are laid over it.
+ */
 function pictureOf(weather: WeatherChart): WeatherPicture {
   const key = fingerprint(weather)
   if (weatherPicture?.key === key) return weatherPicture
-  const { cols, rows } = weather
-  const grid = document.createElement('canvas')
-  grid.width = cols
-  grid.height = rows
-  const pixels = new ImageData(cols, rows)
+  const { cols, rows, step, west, north } = weather
+  const cloud = new Float32Array(cols * rows)
+  const rain = new Float32Array(cols * rows)
+  const fog = new Float32Array(cols * rows)
   for (let at = 0; at < cols * rows; at++) {
-    const cloud = (weather.cloud[at] as number) / 255
-    const haze = Math.min(1, Math.max(0, (cloud - CLOUD_FROM) / (CLOUD_FULL - CLOUD_FROM))) * HAZE.a
-    const seeing = (weather.visibility[at] as number) / 10
-    const murk = weather.wet[at] ? Math.min(1, Math.max(0.35, (MURK_FROM_NMI - seeing) / (MURK_FROM_NMI - 1))) * MURK.a : 0
-    // The murk laid over the haze.
-    const alpha = murk + haze * (1 - murk)
-    if (alpha <= 0) continue
-    const mix = (dark: number, pale: number): number => (dark * murk + pale * haze * (1 - murk)) / alpha
-    pixels.data[at * 4] = mix(MURK.r, HAZE.r)
-    pixels.data[at * 4 + 1] = mix(MURK.g, HAZE.g)
-    pixels.data[at * 4 + 2] = mix(MURK.b, HAZE.b)
-    pixels.data[at * 4 + 3] = Math.round(alpha * 255)
+    cloud[at] = (weather.cloud[at] as number) / 255
+    rain[at] = murkAt(weather, at, 1)
+    fog[at] = murkAt(weather, at, 2)
   }
-  ;(grid.getContext('2d') as CanvasRenderingContext2D).putImageData(pixels, 0, 0)
+  // Rain and fog are spread over their neighbours, so a run of wet points is one area and a lone one a faint spot,
+  // never a row of dots along the grid.
+  spread(rain, cols, rows)
+  spread(fog, cols, rows)
+  const { lon, lat, mottle } = warpOf()
+  const pixels = new ImageData(PICTURE_WIDTH, PICTURE_HEIGHT)
+  const data = pixels.data
+  for (let at = 0; at < PICTURE_WIDTH * PICTURE_HEIGHT; at++) {
+    const x = ((lon[at] as number) - west) / step
+    const y = (north - (lat[at] as number)) / step
+    const out = at * 4
+    data[out] = HAZE.r
+    data[out + 1] = HAZE.g
+    data[out + 2] = HAZE.b
+    if (x < 0 || y < 0 || x > cols - 1 || y > rows - 1) continue
+    const col = Math.min(cols - 2, Math.floor(x))
+    const row = Math.min(rows - 2, Math.floor(y))
+    // Eased between the four points round it, so the field has no corners along the grid's lines.
+    const fx = ease(x - col)
+    const fy = ease(y - row)
+    const a = row * cols + col
+    const b = a + 1
+    const c = a + cols
+    const d = c + 1
+    const read = (field: Float32Array): number => ((field[a] as number) * (1 - fx) + (field[b] as number) * fx) * (1 - fy) + ((field[c] as number) * (1 - fx) + (field[d] as number) * fx) * fy
+    const haze = smooth(CLOUD_FROM, CLOUD_FULL, read(cloud)) * HAZE.a * (mottle[at] as number)
+    const wet = smooth(0.2, 0.7, read(rain)) * RAIN.a
+    const misty = smooth(0.2, 0.7, read(fog)) * FOG.a
+    // The rain over the fog, and both over the haze.
+    const murk = wet + misty * (1 - wet)
+    const alpha = murk + haze * (1 - murk)
+    if (alpha <= 0.004) continue
+    const murkR = murk > 0 ? (RAIN.r * wet + FOG.r * misty * (1 - wet)) / murk : 0
+    const murkG = murk > 0 ? (RAIN.g * wet + FOG.g * misty * (1 - wet)) / murk : 0
+    const murkB = murk > 0 ? (RAIN.b * wet + FOG.b * misty * (1 - wet)) / murk : 0
+    const pale = haze * (1 - murk)
+    data[out] = (murkR * murk + HAZE.r * pale) / alpha
+    data[out + 1] = (murkG * murk + HAZE.g * pale) / alpha
+    data[out + 2] = (murkB * murk + HAZE.b * pale) / alpha
+    data[out + 3] = alpha * 255
+  }
+  // Laid down sharp, then softened, so every edge fades out over about a degree.
+  const sharp = weatherPicture?.sharp ?? document.createElement('canvas')
   const picture = weatherPicture?.picture ?? document.createElement('canvas')
-  picture.width = cols * PICTURE_SCALE
-  picture.height = rows * PICTURE_SCALE
-  const own = picture.getContext('2d') as CanvasRenderingContext2D
-  own.clearRect(0, 0, picture.width, picture.height)
-  own.imageSmoothingEnabled = true
-  own.imageSmoothingQuality = 'high'
-  own.filter = `blur(${PICTURE_BLUR}px)`
-  own.drawImage(grid, 0, 0, picture.width, picture.height)
-  own.filter = 'none'
-  weatherPicture = { key, picture, scale: PICTURE_SCALE / weather.step, areas: lowVisibility(weather) }
+  for (const canvas of [sharp, picture]) {
+    if (canvas.width !== PICTURE_WIDTH || canvas.height !== PICTURE_HEIGHT) {
+      canvas.width = PICTURE_WIDTH
+      canvas.height = PICTURE_HEIGHT
+    }
+  }
+  ;(sharp.getContext('2d') as CanvasRenderingContext2D).putImageData(pixels, 0, 0)
+  const soft = picture.getContext('2d', { willReadFrequently: true }) as CanvasRenderingContext2D
+  soft.clearRect(0, 0, PICTURE_WIDTH, PICTURE_HEIGHT)
+  soft.filter = `blur(${PICTURE_BLUR}px)`
+  soft.drawImage(sharp, 0, 0)
+  soft.filter = 'none'
+  const softened = soft.getImageData(0, 0, PICTURE_WIDTH, PICTURE_HEIGHT).data
+  weatherPicture = { key, sharp, picture, pixels: softened, areas: lowVisibility(weather) }
+  globeWeather.key = ''
   return weatherPicture
 }
 
-/** The weather as last drawn over a view, kept until the weather or the view changes. */
-/** The weather's picture laid on the chart, held between frames. */
-const weatherHeld: { held?: Held } = {}
+/**
+ * The weather's haze: cloud pale and see-through, rain darker and fog greyer inside it, with soft, irregular edges;
+ * a clear sky leaves the chart untouched. It is drawn before the night, which darkens it with the sea. Flat, it is
+ * one picture laid over the view; on the globe it is worked out a block of pixels at a time from the picture's
+ * pixels and held while the globe is still. Not drawn through the morph, as the relief isn't.
+ */
+export function drawWeatherHaze(context: CanvasRenderingContext2D, view: ChartView, weather: WeatherChart, pixelRatio: number): void {
+  const picture = pictureOf(weather)
+  if (view.blend <= 0) layFlat(context, view, picture, pixelRatio)
+  else if (view.blend >= 1) layGlobe(context, view, picture, pixelRatio)
+  context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
+}
 
-/** Only an area of low visibility of at least this many points of the grid is labelled. */
+/** The picture on the flat chart: only the part in view, so a view close in doesn't stretch all of it. */
+function layFlat(context: CanvasRenderingContext2D, view: ChartView, { picture }: WeatherPicture, pixelRatio: number): void {
+  const { k, x, y } = placement(view)
+  // The view's unit projection is in radians east of its meridian and Mercator radians down from the equator; a
+  // pixel of the picture is a quarter of a degree of each.
+  const west = (CHART_WEST - MERCATOR_MERIDIAN) * RADIANS
+  const north = PICTURE_TOP * RADIANS
+  const unit = RADIANS / PICTURE_SCALE
+  const left = Math.max(0, Math.floor((-x / k - west) / unit) - 1)
+  const right = Math.min(PICTURE_WIDTH, Math.ceil(((view.size.width - x) / k - west) / unit) + 1)
+  const top = Math.max(0, Math.floor((-y / k - north) / unit) - 1)
+  const bottom = Math.min(PICTURE_HEIGHT, Math.ceil(((view.size.height - y) / k - north) / unit) + 1)
+  if (right <= left || bottom <= top) return
+  context.setTransform(pixelRatio * k, 0, 0, pixelRatio * k, pixelRatio * x, pixelRatio * y)
+  context.imageSmoothingEnabled = true
+  context.imageSmoothingQuality = 'low'
+  context.drawImage(picture, left, top, right - left, bottom - top, west + left * unit, north + top * unit, (right - left) * unit, (bottom - top) * unit)
+}
+
+/** The haze on the globe is worked out for each block of this many of the canvas's points: it is soft, so finer shows nothing more. */
+const GLOBE_BLOCK = 8
+
+/** The haze as last worked out for the globe, kept while neither the globe nor the weather moves. */
+const globeWeather: { key: string; canvas: HTMLCanvasElement | undefined } = { key: '', canvas: undefined }
+
+function layGlobe(context: CanvasRenderingContext2D, view: ChartView, { pixels }: WeatherPicture, pixelRatio: number): void {
+  const key = `${view.camera.lon}|${view.camera.lat}|${view.camera.scale}|${view.size.width}|${view.size.height}`
+  const canvas = globeWeather.canvas ??= document.createElement('canvas')
+  const width = Math.ceil(view.size.width / GLOBE_BLOCK)
+  const height = Math.ceil(view.size.height / GLOBE_BLOCK)
+  if (globeWeather.key !== key) {
+    globeWeather.key = key
+    const radius = placement(view).k
+    const lat0 = view.camera.lat * RADIANS
+    const lon0 = chartLon(view.camera.lon)
+    const sin0 = Math.sin(lat0)
+    const cos0 = Math.cos(lat0)
+    const sinSouth = Math.sin(CHART_SOUTH * RADIANS)
+    const sinNorth = Math.sin(CHART_NORTH * RADIANS)
+    const shown = new ImageData(width, height)
+    const out = shown.data
+    for (let row = 0; row < height; row++) {
+      const v = -((row + 0.5) * GLOBE_BLOCK - view.size.height / 2) / radius
+      for (let col = 0; col < width; col++) {
+        const u = ((col + 0.5) * GLOBE_BLOCK - view.size.width / 2) / radius
+        const flat = u * u + v * v
+        if (flat >= 1) continue
+        const w = Math.sqrt(1 - flat)
+        const sinLat = v * cos0 + w * sin0
+        if (sinLat <= sinSouth || sinLat >= sinNorth) continue
+        let lon = lon0 + Math.atan2(u, w * cos0 - v * sin0) / RADIANS
+        if (lon < CHART_WEST) lon += 360
+        else if (lon >= CHART_WEST + 360) lon -= 360
+        if (lon >= CHART_EAST) continue
+        // The picture's pixel, from the Mercator ordinate of the sine of the latitude, read between its four nearest.
+        const px = (lon - CHART_WEST) * PICTURE_SCALE - 0.5
+        const py = (-(0.5 * Math.log((1 + sinLat) / (1 - sinLat))) / RADIANS - PICTURE_TOP) * PICTURE_SCALE - 0.5
+        const x0 = Math.max(0, Math.min(PICTURE_WIDTH - 2, Math.floor(px)))
+        const y0 = Math.max(0, Math.min(PICTURE_HEIGHT - 2, Math.floor(py)))
+        const fx = Math.min(1, Math.max(0, px - x0))
+        const fy = Math.min(1, Math.max(0, py - y0))
+        const a = (y0 * PICTURE_WIDTH + x0) * 4
+        const b = a + 4
+        const c = a + PICTURE_WIDTH * 4
+        const d = c + 4
+        // Weighted by each one's opacity, so a clear pixel's colour counts for nothing.
+        const wa = (1 - fx) * (1 - fy) * (pixels[a + 3] as number)
+        const wb = fx * (1 - fy) * (pixels[b + 3] as number)
+        const wc = (1 - fx) * fy * (pixels[c + 3] as number)
+        const wd = fx * fy * (pixels[d + 3] as number)
+        const alpha = wa + wb + wc + wd
+        if (alpha < 1) continue
+        const at = (row * width + col) * 4
+        for (let channel = 0; channel < 3; channel++) {
+          out[at + channel] = ((pixels[a + channel] as number) * wa + (pixels[b + channel] as number) * wb + (pixels[c + channel] as number) * wc + (pixels[d + channel] as number) * wd) / alpha
+        }
+        out[at + 3] = alpha
+      }
+    }
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width
+      canvas.height = height
+    }
+    ;(canvas.getContext('2d') as CanvasRenderingContext2D).putImageData(shown, 0, 0)
+  }
+  context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
+  context.imageSmoothingEnabled = true
+  context.imageSmoothingQuality = 'low'
+  context.drawImage(canvas, 0, 0, width * GLOBE_BLOCK, height * GLOBE_BLOCK)
+}
+
+/** Only an area of rain or fog of at least this many points of the grid is named, and no more than this many in view, this far apart. */
 const LABELLED_CELLS = 20
+const LABELS_IN_VIEW = 3
+const LABELS_APART = 280
+/** Named after every other name on the chart, so none lies over a force's, a base's or a contact's. */
+const WEATHER_NAME_RANK = 8
 
 /** The spacing of the wind arrows, in degrees: a regular grid about this many pixels apart, never closer than the weather's own points, which all between them would repeat. */
 const WIND_PIXELS = 115
 const WIND_STEPS = [1, 2, 3, 4, 5, 6, 8, 10, 15, 20]
 
+/** How much an area of rain or fog matters: the larger and the less one can see in it, the more. */
+const weight = (area: LowVisibility): number => area.cells / Math.max(0.5, area.visibilityNmi)
+
 /**
- * The weather: cloud as a soft pale haze, rain and fog darker inside it, a label on each area of low visibility, and
- * wind arrows on a regular grid with the speed in knots beside each. The haze is held on a canvas of its own until
- * the weather or the view changes; the words and arrows are drawn on every frame.
+ * The weather's words and arrows, drawn sharp over the night: a name on the few areas of rain or fog in view that
+ * matter most (the worst to see in, the largest), well apart, written with the chart's other names after all of
+ * them; and wind arrows on a regular grid with the speed in knots beside each, clear of those names.
  */
-export function drawWeather(context: CanvasRenderingContext2D, view: ChartView, weather: WeatherChart, boundsOf: (view: ChartView) => { west: number; east: number; south: number; north: number }, pixelRatio: number): void {
+export function drawWeatherMarks(context: CanvasRenderingContext2D, view: ChartView, weather: WeatherChart, bounds: { west: number; east: number; south: number; north: number }, names: LayerName[]): void {
   const picture = pictureOf(weather)
-  // The haze is soft, so it is held at a pixel to the chart's point at most; its words and arrows are drawn sharp on every frame.
-  layHeld(context, weatherHeld, view, pixelRatio, picture.key, (own, wide, resolution) => layHaze(own, wide, weather, picture, resolution), Math.min(pixelRatio, 1))
-  writeWeather(context, view, weather, picture, boundsOf(view))
-}
-
-/** The haze laid on the chart in flat pieces, each set where three of its corners fall, a hair larger than itself so no seam shows. */
-function layHaze(context: CanvasRenderingContext2D, view: ChartView, weather: WeatherChart, picture: WeatherPicture, pixelRatio: number): void {
-  const project = projector(view)
-  const across = Math.ceil(((weather.cols - 1) * weather.step) / PIECE_DEGREES)
-  const down = Math.ceil(((weather.rows - 1) * weather.step) / PIECE_DEGREES)
-  const corners: ({ x: number; y: number } | undefined)[] = []
-  for (let row = 0; row <= down; row++) {
-    for (let col = 0; col <= across; col++) corners.push(project(weather.west + col * PIECE_DEGREES, weather.north - row * PIECE_DEGREES))
-  }
-  context.imageSmoothingEnabled = true
-  context.imageSmoothingQuality = 'low'
-  const side = PIECE_DEGREES * picture.scale
-  const half = picture.scale * weather.step * 0.5
-  const { width, height } = view.size
-  for (let row = 0; row < down; row++) {
-    for (let col = 0; col < across; col++) {
-      const corner = corners[row * (across + 1) + col]
-      const right = corners[row * (across + 1) + col + 1]
-      const below = corners[(row + 1) * (across + 1) + col]
-      const far = corners[(row + 1) * (across + 1) + col + 1]
-      if (!corner || !right || !below || !far) continue
-      const xs = [corner.x, right.x, below.x, far.x]
-      const ys = [corner.y, right.y, below.y, far.y]
-      if (Math.max(...xs) < 0 || Math.min(...xs) > width || Math.max(...ys) < 0 || Math.min(...ys) > height) continue
-      context.setTransform(
-        pixelRatio * (right.x - corner.x), pixelRatio * (right.y - corner.y),
-        pixelRatio * (below.x - corner.x), pixelRatio * (below.y - corner.y),
-        pixelRatio * corner.x, pixelRatio * corner.y,
-      )
-      // Half a pixel of the canvas more all round, so pieces meet without a seam and overlap too little to show.
-      const edge = 0.5 / Math.max(1, Math.hypot(right.x - corner.x, right.y - corner.y), Math.hypot(below.x - corner.x, below.y - corner.y))
-      context.drawImage(picture.picture, half + (col - edge) * side, half + (row - edge) * side, side * (1 + edge * 2), side * (1 + edge * 2), -edge, -edge, 1 + edge * 2, 1 + edge * 2)
-    }
-  }
-}
-
-/** The labels of low visibility, the largest areas first, then the wind arrows where they leave room. */
-function writeWeather(context: CanvasRenderingContext2D, view: ChartView, weather: WeatherChart, picture: WeatherPicture, bounds: { west: number; east: number; south: number; north: number }): void {
   const project = projector(view)
   const { width, height } = view.size
   const taken: { left: number; right: number; top: number; bottom: number }[] = []
   const clear = (box: (typeof taken)[number]): boolean => !taken.some(other => box.left < other.right && box.right > other.left && box.top < other.bottom && box.bottom > other.top)
-  context.font = '600 10px system-ui, sans-serif'
-  context.textAlign = 'center'
-  for (const area of picture.areas) {
-    if (area.cells < LABELLED_CELLS) break
-    const at = project(chartLon(area.centre.lon), area.centre.lat)
-    if (!at || at.x < 0 || at.y < 0 || at.x > width || at.y > height) continue
-    const text = lowVisibilityText(area)
-    const wide = context.measureText(text).width
-    const box = { left: at.x - wide / 2 - 3, right: at.x + wide / 2 + 3, top: at.y - 9, bottom: at.y + 6 }
-    if (!clear(box)) continue
-    taken.push(box)
-    drawHaloText(context, text, at.x, at.y + 4, '#f3f1ea')
+  const font = '600 10px system-ui, sans-serif'
+  context.font = font
+  const named: { x: number; y: number }[] = []
+  // Those whose whole name fits on the canvas.
+  const inView = picture.areas
+    .filter(area => area.cells >= LABELLED_CELLS)
+    .map(area => {
+      const text = lowVisibilityText(area)
+      return { area, text, wide: context.measureText(text).width, at: project(chartLon(area.centre.lon), area.centre.lat) }
+    })
+    .filter((each): each is typeof each & { at: { x: number; y: number } } => !!each.at && each.at.x - each.wide / 2 > 6 && each.at.x + each.wide / 2 < width - 6 && each.at.y > 20 && each.at.y < height - 20)
+    .sort((a, b) => weight(b.area) - weight(a.area))
+  for (const { at, text, wide } of inView) {
+    if (named.length >= LABELS_IN_VIEW) break
+    if (named.some(other => Math.hypot(other.x - at.x, other.y - at.y) < LABELS_APART)) continue
+    named.push(at)
+    taken.push({ left: at.x - wide / 2 - 3, right: at.x + wide / 2 + 3, top: at.y - 9, bottom: at.y + 6 })
+    names.push({ text, x: at.x, y: at.y + 4, font, rank: WEATHER_NAME_RANK, centre: true })
   }
-  context.textAlign = 'start'
   const step = WIND_STEPS.find(each => each * view.camera.scale >= WIND_PIXELS) ?? 20
   context.font = '9px system-ui, sans-serif'
   context.lineWidth = 1.2

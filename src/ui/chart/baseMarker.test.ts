@@ -4,7 +4,7 @@ import { sideOf } from '../../sim/data/check.ts'
 import { createWar } from '../../sim/war/scenario.ts'
 import { loadWorld } from '../../sim/world/testWorld.ts'
 import { BADGE_ART, FLAG_ART } from '../symbols/flagArt.ts'
-import { baseMarker, markerDistance, markerGrowth } from './baseMarker.ts'
+import { baseMarker, baseNameOffset, markerDistance, markerGrowth, markerOutlines, OUTLINE_WIDTH } from './baseMarker.ts'
 import { type ChartView, initialCamera } from './projection.ts'
 
 const size = { width: 1200, height: 800 }
@@ -43,6 +43,24 @@ describe('a base\'s marker', () => {
     expect(markerDistance(flag, 100, 100, 100 + 10, 100 + 6)).toBeDefined()
     expect(markerDistance(flag, 100, 100, 100 + 10, 100 + 12)).toBeUndefined()
     expect(markerDistance(flag, 100, 100, 100 + 16, 100)).toBeUndefined()
+  })
+
+  it('has its name in the same place selected or not, with ships in port or not, clear of every line round it', () => {
+    const ports = ['anchorage', 'harbour', 'fleetBase'] as const
+    const states = [false, true].flatMap(selected => [[], ['ship']].map(ships => ({ selected, ships })))
+    for (const port of ports) {
+      for (const zoom of [0.5, 1, 1.8, 4, 40]) {
+        for (const blend of [0, 1]) {
+          const offsets = states.map(({ selected, ships }) => {
+            const marker = baseMarker(closer(zoom, blend), { port, side: 'allies', navy: 'britain' })
+            const offset = baseNameOffset(marker)
+            for (const outline of markerOutlines({ ships: ships as never[] }, selected)) expect(offset).toBeGreaterThan(marker.width / 2 + outline.gap + OUTLINE_WIDTH / 2)
+            return offset
+          })
+          expect(new Set(offsets).size).toBe(1)
+        }
+      }
+    }
   })
 
   it('flies the flag of the navy holding each fleet base, on its holder\'s side', () => {
