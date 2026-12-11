@@ -31,7 +31,7 @@ import type { Part, Point, ShipRecord } from '../record.ts'
 const asBuilt =
   'the yard\'s 1:50 outboard profile of her as completed (Wilton-Fijenoord, "Hr.Ms. Kruiser De Ruyter, Buitenaanzicht", Nationaal Archief 4.MST inv. 3237, public domain), which places it, and her class data'
 const bofors =
-  'the as-built profile (Nationaal Archief 4.MST inv. 3237): a raised platform from 36 to 45 hundredths of her length, 37 feet up, with twin 40 mm mounts at three stations (37.2, 39.1, 42.3) and the Hazemeyer director at 40.4; her class data: five twin Bofors grouped on the after superstructure. Which of them stood on the centre line and which in pairs abreast is not on the profile: one on the centre line aft and two pairs is assumed'
+  'the as-built profile (Nationaal Archief 4.MST inv. 3237): a raised platform from 36 to 45 hundredths of her length, 37 feet up, with twin 40 mm mounts at three stations (37.2, 39.1, 42.3) and the Hazemeyer director at 40.4; her class data: five twin Bofors grouped on the after superstructure (Navypedia; netherlandsnavy.nl). Which of them stood on the centre line and which in pairs abreast is not on the profile; the US Navy\'s photograph of the platform of 1939, looking aft from the catapult (NH 80901, public domain), shows the director on its pedestal in the middle with twin mounts either side of it, four of them in view, the fifth hidden behind it: so two pairs abreast and one on the centre line aft, their exact seats estimated'
 const bGun =
   'the top view leaves it out, but its own profile (S.0201, inv. 3238) draws a turret here on the deckhouse, 30 feet up; the as-built profile (inv. 3237) and her class data give it one gun, the single 15 cm No. 10 firing over A'
 
