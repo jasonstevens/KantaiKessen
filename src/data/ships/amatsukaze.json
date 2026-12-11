@@ -3,10 +3,17 @@
   "class": "kagero",
   "navy": "japan",
   "commissioned": "1940-10-26",
+  "refits": [
+    {
+      "class": "kagero-1943",
+      "from": "1942-12-01",
+      "days": 66
+    }
+  ],
   "sensors": [
     {
       "sensor": "ijn-type-22",
-      "from": "1944-04-01"
+      "from": "1943-08-16"
     }
   ],
   "fate": {
@@ -15,7 +22,8 @@
     "how": "Scuttled after air attack"
   },
   "sources": [
-    "Wikipedia, \"Japanese destroyer Amatsukaze (1939)\", and the works it cites: commissioning and fate, read from the article's summary box."
+    "Wikipedia, \"Japanese destroyer Amatsukaze (1939)\", and the works it cites: commissioning and fate, read from the article's summary box.",
+    "combinedfleet.com, Allyn D. Nevitt, \"IJN Amatsukaze: Tabular Record of Movement\" (amatsu_texp.htm, revised with Anthony Tully, 2012; read 12 December 2026): her refits and repairs. Not amatsu_t.htm, which is the tanker Amatsu Maru's."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Her repair at Kure after her damage in the First Naval Battle of Guadalcanal, docked there from 1 December 1942 to her sailing with Suzuya on 5 February 1943 (her record of movement), in which a twin 25 mm was \"probably\" added on a bandstand before the bridge and the after funnel's twins made triples: the kagero-1943 class (UNSURE, as the record says \"probably\"), its 66 days the whole of the repair. Her record has \"Possibly received Type 22 radar mounted on foremast\" in her docking at Kure for maintenance from 1 August 1943, which ended with her sailing with Yamato on 16 August: dated to that day (UNSURE). It has no refit landing No. 2 mount: torpedoed on 16 January 1944 and repaired only in the south, she still had \"the aft two turrets\" when bombed in April 1945, so she stays in the kagero-1943 fit to the end. Her rule-given Type 22 of April 1944 is replaced by that date."
 }
