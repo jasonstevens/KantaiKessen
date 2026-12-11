@@ -6,6 +6,14 @@ interface IconShape {
   /** Paths inside the outline are cut out of it. */
   evenOdd?: boolean
   stroke?: number
+  /** Where a path drawn in units of its own sits in the icon. */
+  transform?: string
+}
+
+/** A traced silhouette set in an icon `width` wide, her keel on the line `keel`. */
+function placed(silhouette: Silhouette, x: number, keel: number, width: number): IconShape {
+  const scale = width / silhouette.width
+  return { d: silhouette.path, transform: `translate(${x} ${keel - silhouette.height * scale}) scale(${scale})` }
 }
 
 interface Icon {
@@ -34,7 +42,7 @@ export const FUNCTION_ICONS = {
   binoculars: { viewBox: '0 0 24 24', width: 24, height: 24, shapes: [{ d: 'M4.2 4.5h4.2l1.2 6.2h4.8l1.2-6.2h4.2l2.6 11.3a4.3 4.3 0 1 1-8.5 1V14h-3.8v2.8a4.3 4.3 0 1 1-8.5-1ZM3.7 16.6a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0ZM15.9 16.6a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0Z', evenOdd: true }] },
   conditions: { viewBox: '0 0 24 24', width: 24, height: 24, shapes: [{ d: 'M5 9.3a3.2 3.2 0 1 1 5.3-3.4ZM8 15h9.5a3 3 0 0 0 .3-6a4.5 4.5 0 0 0-8.6-.9A3.5 3.5 0 0 0 8 15Z' }, { d: 'M7 0.8v1.3M1.8 6.7h1.3M3.2 2.9l.9.9M11.1 2.700l-.8.9', stroke: 1.1 }, { d: 'M3 18.8q2.25-2 4.5 0t4.5 0t4.5 0t4.5 0M3 22q2.25-2 4.5 0t4.5 0t4.5 0t4.5 0', stroke: 1.5 }] },
   flightDeck: { ...ship(ICON_SILHOUETTES.enterprise), shapes: [{ d: ICON_SILHOUETTES.enterprise.path }, { d: DECK_AIRCRAFT, stroke: 0.9 }] },
-  gallery: { viewBox: '0 0 24 24', width: 24, height: 24, shapes: [{ d: 'M2 4h20v16H2ZM3.6 5.6v12.8h16.8V5.6Z', evenOdd: true }, { d: 'M5 13.6h3.2v-1.5h1.5V10h1.3v-2h1.2v2h1.6v2.1h2.2v1.5H19l-1.3 2.6H6.2Z' }] },
+  gallery: { viewBox: '0 0 34 24', width: 34, height: 24, shapes: [{ d: 'M1 2h32v20H1ZM2.5 3.5v17h29v-17Z', evenOdd: true }, placed(ICON_SILHOUETTES.nagato, 4, 11, 26), placed(ICON_SILHOUETTES.enterprise, 4, 18.6, 26), { d: 'M4 12.4h26', stroke: 0.5 }] },
   globe: { viewBox: '0 0 24 24', width: 24, height: 24, shapes: [{ d: 'M2.5 12a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0 -19 0ZM7 12a5 9.5 0 1 0 10 0a5 9.5 0 1 0 -10 0ZM7.9 12a4.1 9.5 0 1 0 8.2 0a4.1 9.5 0 1 0 -8.2 0ZM2.5 11.5h19v1h-19ZM3.8 7h16.4v.9H3.8ZM3.8 16.1h16.4v.9H3.8Z', evenOdd: true }] },
   logLoad: { viewBox: '0 0 24 24', width: 24, height: 24, shapes: [{ d: 'M11.3 6.4C9.3 5.2 6.6 4.8 3 4.9v12.6c3.4-0.1 6.1 0.3 8.3 1.5ZM12.7 6.4c2-1.2 4.7-1.6 8.3-1.5v12.6c-3.4-0.1-6.1 0.3-8.3 1.5ZM5 8h4.5v1.2H5ZM5 10.8h4.5V12H5ZM14.5 8H19v1.2h-4.5ZM14.5 10.8H19V12h-4.5Z', evenOdd: true }] },
   logSave: { viewBox: '0 0 24 24', width: 24, height: 24, shapes: [{ d: 'M5 2.5h12.5a1.5 1.5 0 0 1 1.5 1.5v17.5H6.5A1.5 1.5 0 0 1 5 20ZM8 5.5h8v2.8H8ZM11.1 10.5h1.8v4.7l1.7-1.7 1.2 1.2L12 18.5l-3.8-3.8 1.2-1.2 1.7 1.7Z', evenOdd: true }] },
@@ -62,7 +70,7 @@ export function FunctionIcon({ name, height = 24 }: FunctionIconProps) {
     <svg className="function-icon" viewBox={icon.viewBox} width={(height * icon.width) / icon.height} height={height} aria-hidden>
       {icon.shapes.map(shape =>
         shape.stroke === undefined ? (
-          <path key={shape.d} d={shape.d} fill="currentColor" fillRule={shape.evenOdd ? 'evenodd' : undefined} />
+          <path key={shape.d} d={shape.d} transform={shape.transform} fill="currentColor" fillRule={shape.evenOdd ? 'evenodd' : undefined} />
         ) : (
           <path key={shape.d} d={shape.d} fill="none" stroke="currentColor" strokeWidth={shape.stroke} strokeLinecap="round" strokeLinejoin="round" />
         ),

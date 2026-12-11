@@ -527,7 +527,10 @@ way to put the little aircraft icons in there?"
   force has reached the end of its route carries "Enter port at {port}" when it lies off one it can enter, which
   takes it in and clears the alert. It is still the player's choice: a force is not taken in unasked.
 - **"Ship gallery"** in the top bar opens the gallery as a window over the war, which stays as it was beneath;
-  "Close", Escape or a click outside closes it. The setup screen still opens it full screen.
+  "Close", Escape or a click outside closes it. The setup screen still opens it full screen, from one large button
+  (the user's call, 11 December 2026: "Something nice, like a big button"): a carrier, a battleship, two cruisers and
+  a destroyer in line ahead, to one scale, over its name. The top bar's icon is a recognition plate: Nagato over
+  Enterprise, from their traced silhouettes.
 - **A sheet's header** is a band like a panel's: the function, the task force's name after it, and "Close" as a
   cross. A sheet is up to 440 pixels tall (360 before).
 - **"Air operations"** (`src/ui/panels/AirOperations.tsx`), on a sheet and in a base's tab:

@@ -5,6 +5,14 @@ import { SavesList } from '../save/SavesList.tsx'
 import type { SaveSummary } from '../save/saves.ts'
 import { Logo } from '../shell/Logo.tsx'
 import { WarChoice, type WarChosen, orderedScenarios } from './WarChoice.tsx'
+import { SILHOUETTES } from '../symbols/shipSilhouettes.ts'
+
+/** The ships on the gallery's button: a carrier, a battleship, a cruiser, a destroyer and a submarine in line ahead, to one scale, their keels level. */
+const LINE_GAP = 12
+const LINE_TYPES = ['fleetCarrier', 'battleship', 'heavyCruiser', 'lightCruiser', 'destroyer'] as const
+const LINE_HEIGHT = Math.max(...LINE_TYPES.map(type => SILHOUETTES[type].height))
+const LINE = LINE_TYPES.map((type, index) => ({ type, ...SILHOUETTES[type], x: LINE_TYPES.slice(0, index).reduce((sum, before) => sum + SILHOUETTES[before].width + LINE_GAP, 0) }))
+const LINE_WIDTH = LINE.reduce((most, each) => Math.max(most, each.x + each.width), 0)
 
 interface SetupScreenProps {
   scenarios: readonly ScenarioChoice[]
@@ -39,11 +47,17 @@ export function SetupScreen({ scenarios, onStart, onLoad, onGallery }: SetupScre
         <h2>Saved games</h2>
         <SavesList onLoad={onLoad} />
       </section>
-      <section className="setup-card wide setup-gallery" aria-label="Ship gallery">
-        <h2>Ship gallery</h2>
-        <p>Every class in the war: her figures, her ships and what became of them, and the plan she was drawn from.</p>
-        <button type="button" onClick={onGallery}>Open the ship gallery</button>
-      </section>
+      <button type="button" className="setup-gallery" aria-label="Ship gallery" onClick={onGallery}>
+        <svg className="setup-gallery-line" viewBox={`0 0 ${LINE_WIDTH} ${LINE_HEIGHT + 3}`} aria-hidden>
+          {LINE.map(each => <path key={each.type} d={each.path} transform={`translate(${each.x} ${LINE_HEIGHT - each.height})`} fill="currentColor" />)}
+          <path d={`M0 ${LINE_HEIGHT + 1.2}H${LINE_WIDTH}`} stroke="currentColor" strokeWidth="0.5" opacity="0.5" />
+        </svg>
+        <span className="setup-gallery-words">
+          <strong>Ship gallery</strong>
+          <span>Every class in the war: her figures, her ships and what became of them, and the plan she was drawn from.</span>
+        </span>
+        <svg className="setup-gallery-go" viewBox="0 0 12 20" aria-hidden><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      </button>
     </main>
   )
 }

@@ -3114,3 +3114,52 @@ button:focus-visible {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* The front page's way into the ship gallery: one large button, a line of ships over its name. */
+button.setup-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px 20px;
+  width: 760px;
+  max-width: 100%;
+  padding: 22px 26px 20px;
+  text-align: left;
+  border-radius: 6px;
+  box-shadow: var(--raise), 0 3px 10px rgba(0, 0, 0, 0.5);
+}
+.setup-gallery-line {
+  grid-column: 1 / -1;
+  width: 100%;
+  color: var(--ink);
+  opacity: 0.85;
+}
+.setup-gallery-words {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.setup-gallery-words strong {
+  color: var(--pressed-ink);
+  font-family: 'Saira Extra Condensed', system-ui, sans-serif;
+  font-size: 34px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+.setup-gallery-words span {
+  color: var(--ink-dim);
+  font-size: 13px;
+  font-weight: 400;
+  white-space: normal;
+}
+.setup-gallery-go {
+  width: 12px;
+  height: 20px;
+  color: var(--pressed-ink);
+}
+button.setup-gallery:hover .setup-gallery-line {
+  opacity: 1;
+}
+button.setup-gallery:hover {
+  border-color: var(--accent);
+}
