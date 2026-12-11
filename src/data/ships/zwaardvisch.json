@@ -1,0 +1,21 @@
+{
+  "name": "Zwaardvisch",
+  "class": "t-class-submarine",
+  "navy": "netherlands",
+  "commissioned": "1943-11-23",
+  "joins": {
+    "date": "1944-07-12",
+    "base": "colombo",
+    "fix": "recorded"
+  },
+  "leaves": "1945-06-18",
+  "fate": {
+    "kind": "survived",
+    "how": "Renamed Zwaardvis in 1950, paid off in 1962 and broken up"
+  },
+  "sources": [
+    "uboat.net, Allied Warships, \"HrMs Zwaardvisch (P 322)\" (uboat.net/allies/warships/ship/2906.html): built at Barrow as HMS Talent and transferred to the Royal Netherlands Navy before completion on 23 March 1943; commissioned 23 November 1943; left Holy Loch for the Far East 16 May 1944; Aden 1 July and \"arrived at Colombo\" 12 July 1944; sank U-168 off Java on 6 October 1944; left Fremantle for the United Kingdom 14 June 1945, recalled, \"arrived back early on the 17th. After a short stay in port she again set sail\", at Aden 7 July; at Rotterdam on 15 August 1945; renamed Zwaardvis 1950, paid off 11 December 1962, sold for scrap 1963.",
+    "Wikipedia, \"HNLMS Zwaardvisch\", and the works it cites: her sinking of U-168."
+  ],
+  "notes": "UNSURE: the day she sailed from Fremantle for good is not given beyond \"after a short stay in port\" from 17 June 1945: the 18th is taken, she being at Aden on 7 July. Her radar is not given."
+}
