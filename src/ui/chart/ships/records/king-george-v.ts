@@ -11,7 +11,19 @@ import type { Part, Point, ShipRecord } from '../record.ts'
  * every breadth here is taken from the starboard side and the centre line so found, and fittings drawn in pairs are
  * set at the mean of the two. A line drawing has no tones to tell one level from the next: which level an outline
  * belongs to is read from the side view.
+ *
+ * Checked against photographs (11 December 2026; how, in `art/plans/README.md`'s row): the side views of Howe
+ * arriving at Sydney on 18 December 1944 and of Anson firing in 1942, each mapped to her stations by a projective
+ * correction along her length pinned at stem and stern, put her funnels, masts, B turret's muzzles, the bridge
+ * tower's front and Y turret within half a unit (four feet) of the plan's stations, so none is moved; the
+ * 5.25-inch turrets, the pom-poms and the cranes stand out from her centre line, and both photographs are taken
+ * from well forward of the beam, so they can't place those better than the plan. What the photographs add is the
+ * masts' heights, which the plan's side view cuts off at 93 feet: those are marked `offPlan`. The record shows her
+ * 1941-43 fit, with the catapult and hangars, as the plan does and as the class's data (December 1941) has her.
  */
+
+const ANSON_1942 = 'Lt C J Ware, RN, "HMS Anson (79) firing guns in North Sea c1942", Wikimedia Commons, public domain: her port side from forward of the beam, 6,069 pixels'
+const DUKE_OF_YORK_1942 = 'Lt C H Parnall, RN, "HMS Duke of York during an Arctic convoy" (IWM A 7894, March 1942), Wikimedia Commons, public domain: her port side, distant'
 
 /** One of her 5.25-inch twin turrets, drawn round from above: its barbette, and its house with two barrels trained `dir`. */
 function fivePointTwoFive(x: number, y: number, dir: 0 | 180, muzzle: number): Part[] {
@@ -85,9 +97,11 @@ export const kingGeorgeV: ShipRecord = {
     { kind: 'block', rect: [28.15, 31.1, -0.6, 0.6], z0: 37, z: 53, colour: 'upper', receives: true },
     { kind: 'block', rect: [30.0, 31.1, 1.6, 2.4], z0: 44, z: 50, colour: 'upper', mirror: true },
     { kind: 'block', circle: [30.56, 2.0, 0.6], z0: 44, z: 51, colour: 'upperLight', mirror: true },
-    // The mainmast, a tripod, its legs running forward and out to the superstructure's sides, its starfish 67 feet up
-    // and its pole drawn to the top of the side view.
-    { kind: 'mast', x: 30.6, y: 0, legs: [[32.6, -2.06], [32.6, 2.06]], z: 93, platform: 0.5, platformZ: 67 },
+    // The mainmast, a tripod, its legs running forward and out to the superstructure's sides. The side view cuts it
+    // off at 93 feet: its starfish, where the legs meet the pole, and its pole's top are measured off two photographs
+    // of 1942 (`ANSON_1942`, `DUKE_OF_YORK_1942`), at the after funnel's scale: the starfish 99 and 103 feet up, the
+    // top 132 and 128.
+    { kind: 'mast', x: 30.6, y: 0, legs: [[32.6, -2.06], [32.6, 2.06]], z: 130, platform: 0.5, platformZ: 100, offPlan: { plan: 'differs', source: `${ANSON_1942} and ${DUKE_OF_YORK_1942}: the starfish 100 feet up (99 and 103 measured), the pole's top 130 (132 and 128)`, drawn: 'the mast cut off at 93 feet by the side view\'s frame, its starfish read as 67 feet up', what: 'the mainmast\'s heights' } },
     // The after 5.25-inch turrets, two a side by the after superstructure, trained aft.
     ...fivePointTwoFive(34.5, 5.24, 180, 31.65),
     ...fivePointTwoFive(39.1, 5.44, 180, 36.2),
@@ -120,9 +134,10 @@ export const kingGeorgeV: ShipRecord = {
     // The forward 5.25-inch turrets, two a side abreast the forward superstructure, trained ahead.
     ...fivePointTwoFive(49.9, 5.62, 0, 52.85),
     ...fivePointTwoFive(54.9, 5.35, 0, 57.8),
-    // The foremast, a tripod abaft the bridge, its legs to the forward superstructure, drawn to the top of the side
-    // view.
-    { kind: 'mast', x: 53.45, y: 0, legs: [[51.6, -1.3], [51.6, 1.3]], z: 93, platform: 0.4, platformZ: 88 },
+    // The foremast, a tripod abaft the bridge, its legs to the forward superstructure; its heights, cut off by the side
+    // view, measured off the same two photographs at the forward funnel's scale: its top (starfish) 123 and 112 feet
+    // up, its pole 148 and 144.
+    { kind: 'mast', x: 53.45, y: 0, legs: [[51.6, -1.3], [51.6, 1.3]], z: 146, platform: 0.4, platformZ: 115, offPlan: { plan: 'differs', source: `${ANSON_1942} and ${DUKE_OF_YORK_1942}: its top 115 feet up (123 and 112 measured), the pole's top 146 (148 and 144)`, drawn: 'the mast cut off at 93 feet by the side view\'s frame, its top read as 88 feet up', what: 'the foremast\'s heights' } },
     // The bridge, level by level: its broad foot to 37 feet, stepping out at its middle and pointed forward; the
     // level over it to 52; the tower to 75 with the round directors at its after corners, 64 to 71 feet; the round
     // houses on its sides; the tower's front to 72 with the compass platform over it; and the main director on top,
@@ -155,6 +170,6 @@ export const kingGeorgeV: ShipRecord = {
   leftOut: [
     { what: 'the small fittings about the after turrets and the corners of the catapult deck, too small in the plan to say what they are', at: [39, 41.2, -4.3, 4.3], source: 'too small to draw at any scale the chart shows her' },
     { what: "the pom-poms' and the tower's small details inside the forward superstructure", at: [51, 54.6, -1.5, 1.5], source: 'too small in the plan to read' },
-    { what: 'her rigging and the tops of her masts, cut off by the side view\'s frame', at: [30, 54, -0.5, 0.5], source: 'too fine to draw at any scale the chart shows her; the side view stops at 93 feet' },
+    { what: 'her rigging', at: [30, 54, -0.5, 0.5], source: 'too fine to draw at any scale the chart shows her' },
   ],
 }
