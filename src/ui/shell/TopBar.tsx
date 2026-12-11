@@ -14,6 +14,7 @@ interface TopBarProps {
   onIntelligence: () => void
   onWar: () => void
   onAlertSettings: () => void
+  onGallery: () => void
   onNewWar: () => void
   onSave: () => void
   onLoad: () => void
@@ -88,6 +89,9 @@ export function TopBar(props: TopBarProps) {
         <BarButton icon="pennant" name="New war" onClick={props.onNewWar} />
         <BarButton icon="logSave" name="Save game" onClick={props.onSave} />
         <BarButton icon="logLoad" name="Load game" onClick={props.onLoad} />
+      </div>
+      <div className="bar-buttons" role="group" aria-label="Reference">
+        <BarButton icon="ships" name="Ship gallery" onClick={props.onGallery} />
       </div>
     </header>
   )

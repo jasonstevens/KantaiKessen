@@ -520,6 +520,10 @@ way to put the little aircraft icons in there?"
   forward, taking off at the bow; the landing circle astern of her and those in the air ahead, over the sea; her
   hangar opened out beneath her. Where on her deck each stands is a share of her length, not her own lifts and
   arrester wires, which the view doesn't carry.
+- An empty deck is dimmed (the user's call: "fade it out when it's blank ... as if it's like night"): her picture
+  darkens when nothing is spotted, on a lift, just down or taking off.
+- **"Ship gallery"** in the top bar opens the gallery as a window over the war, which stays as it was beneath;
+  "Close", Escape or a click outside closes it. The setup screen still opens it full screen.
 - **A sheet's header** is a band like a panel's: the function, the task force's name after it, and "Close" as a
   cross. A sheet is up to 440 pixels tall (360 before).
 - **"Air operations"** (`src/ui/panels/AirOperations.tsx`), on a sheet and in a base's tab:
@@ -528,7 +532,14 @@ way to put the little aircraft icons in there?"
     otherwise across the top; in a base's tab everything is one column.
   - The chosen ship's squadrons, each type with the aircraft icon of its role, then every aircraft ready drawn as
     its icon (120 at most, the rest counted), "Staff runs air operations" and "Fighters aloft", and "Flights".
-  - "Orders": "Search", "Strike" and "Transfer", one at a time. They are for the whole force's squadrons, whichever
+  - "Staff runs air operations" is a switch wearing the staff mark beside the ship's name (`StaffToggle`, the user's
+    call, 11 December 2026: "Instead of just a checkbox we do do that as a toggle"), as are the three under "Left to
+    the staff" in the forces list. It is the same size on or off; each ship's button keeps room for the mark; and
+    "Fighters aloft" stays in its place, disabled while the staff has it. Nothing moves when it is switched
+    (`CLAUDE.md`, "A switch never moves what is round it").
+  - "Search", "Strike" and "Transfer", one at a time, with no heading over them (the user's call: "It's kind of
+    obvious what they are"). All three are laid out one over another, so the box is the largest's size whichever
+    is shown. They are for the whole force's squadrons, whichever
     ship is chosen (my call: a strike is sent from several carriers at once).
 - **The other sheets** ("Orders", "Flight deck", "Ships", "Supply", "Conditions") keep their contents under the new
   header (my call, without a mockup round).

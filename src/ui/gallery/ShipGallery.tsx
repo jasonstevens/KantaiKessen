@@ -46,6 +46,14 @@ export function ShipGallery({ onClose }: ShipGalleryProps) {
       live = false
     }
   }, [])
+  // Escape closes it, as it does a dialog.
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent): void => {
+      if (event.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [onClose])
   const register = useMemo(() => (data ? registerOf(data, PLANS) : []), [data])
   const navies = useMemo(() => [...new Set(register.map(entry => (entry.kind === 'class' ? entry.shipClass.navy : entry.craft.navy)))].sort(), [register])
 

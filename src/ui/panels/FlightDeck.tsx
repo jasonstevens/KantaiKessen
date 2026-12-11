@@ -75,12 +75,14 @@ export function FlightDeck({ deck, ship, time }: FlightDeckProps) {
   const stern = WIDTH / 2 - 50 * unit
   const middle = SKY + tall / 2
   const below = SKY + tall + GAP
+  /** Nothing on her deck: her picture is dimmed, so an empty deck reads as empty. */
+  const clear = ON_DECK.every(zone => zone.states.every(state => total(state) === 0))
   return (
     <section className="flight-deck" aria-label="Flight deck">
       <h3>Flight deck</h3>
       {deck.cannot && <p className="warning">{deck.cannot}</p>}
       <div className="deck-drawing" style={{ width: WIDTH, height: below + HANGAR }}>
-        <div className="deck-ship" style={{ top: SKY }}><ShipPicture ship={ship} time={time} width={WIDTH} bare /></div>
+        <div className={clear ? 'deck-ship clear' : 'deck-ship'} style={{ top: SKY }} title={clear ? 'Her deck is clear' : undefined}><ShipPicture ship={ship} time={time} width={WIDTH} bare /></div>
         <svg viewBox={`0 0 ${WIDTH} ${below + HANGAR}`} width={WIDTH} height={below + HANGAR} role="img" aria-label="The flight deck and hangar from above, bow to the right">
           <text x="6" y="11" className="deck-note">Landing circle</text>
           <text x={WIDTH - 6} y="11" textAnchor="end" className="deck-note">In the air</text>
