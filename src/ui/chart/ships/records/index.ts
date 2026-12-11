@@ -17,6 +17,7 @@ import { brooklyn } from './brooklyn.ts'
 import { chitose } from './chitose.ts'
 import { cleveland } from './cleveland.ts'
 import { colorado } from './colorado.ts'
+import { deRuyter } from './de-ruyter.ts'
 import { essex } from './essex.ts'
 import { farragut } from './farragut.ts'
 import { fletcher } from './fletcher.ts'
@@ -124,6 +125,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   chitose,
   cleveland,
   colorado,
+  'de-ruyter': deRuyter,
   essex,
   farragut,
   fletcher,

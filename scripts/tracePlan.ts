@@ -278,6 +278,21 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  'de-ruyter': {
+    // The Ingenieurskantoor voor Scheepsbouw's top view of the "Kruiser voor Nederland", 1:100 (drawing S.0203,
+    // updated 15 September 1932; Nationaal Archief 4.MST inv. 3240, public domain): its two photographs joined in
+    // register, levelled on her centre line, at 0.75 of the 5,000-pixel scans, outside her outline painted out.
+    file: 'de-ruyter-nlna-1932.png',
+    centre: 315,
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   essex: {
     // The flight deck plan of Bunker Hill's booklet of general plans (a blueprint, its red channel, levelled and
     // reduced to a quarter), a line drawing on white with its centre line printed.
