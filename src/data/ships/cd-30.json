@@ -5,16 +5,17 @@
   "commissioned": "1944-06-26",
   "joins": {
     "date": "1944-06-26",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "nagasaki",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
     "date": "1945-07-28",
-    "how": "Sunk by British P-51s from the 15th Fighter Squadron at Yura, 28 July 1945"
+    "how": "Damaged by USAAF P-51s and sunk by US carrier aircraft in Yura Bay"
   },
   "sources": [
-    "Wikipedia, \"Type D escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Type D escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort CD-30: Tabular Record of Movement\", http://www.combinedfleet.com/CD-30_t.htm: her yard, completion and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "She joins on the day she was completed, at Nagasaki, where her record of movement has her completed (built by Mitsubishi at Nagasaki). The Wikipedia source had her sunk by \"British P-51s\"; her record of movement has the P-51s of the USAAF's 15th Fighter Group damage her and Task Force 38's aircraft sink her, and is followed."
 }

@@ -5,8 +5,8 @@
   "commissioned": "1944-08-21",
   "joins": {
     "date": "1944-08-21",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "yokosuka",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
@@ -14,7 +14,8 @@
     "how": "Sunk by USS Tirante in Yellow Sea, 14 April 1945"
   },
   "sources": [
-    "Wikipedia, \"Type C escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Type C escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort CD-31: Tabular Record of Movement\", http://www.combinedfleet.com/CD-31_t.htm: her yard, completion and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "She joins on the day she was completed, at Yokosuka, where her record of movement has her completed (built by Nippon Kokan at Tsurumi; Yokosuka is the nearest base)."
 }

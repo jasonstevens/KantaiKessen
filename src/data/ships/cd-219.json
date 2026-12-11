@@ -5,16 +5,17 @@
   "commissioned": "1945-01-25",
   "joins": {
     "date": "1945-01-25",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "osaka",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
-    "date": "1945-07-12",
-    "how": "Sunk by USAAF aircraft at Hakodate, 12 July 1945"
+    "date": "1945-07-13",
+    "how": "Torpedoed by USS Carp off Kamaishi"
   },
   "sources": [
-    "Wikipedia, \"Type C escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Type C escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort CD-219: Tabular Record of Movement\", http://www.combinedfleet.com/CD-219_t.htm: her yard, completion and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "She joins on the day she was completed, at Osaka, where her record of movement has her completed (built by Naniwa Dock at Osaka). The Wikipedia source had her sunk by USAAF aircraft at Hakodate on 12 July 1945; her record of movement has her sunk by USS Carp's homing torpedo off Kamaishi early on 13 July, and is followed."
 }
