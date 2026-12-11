@@ -1,6 +1,6 @@
 {
   "name": "King George V",
-  "class": "king-george-v",
+  "class": "king-george-v-1944",
   "navy": "britain",
   "commissioned": "1940-10-01",
   "joins": {
@@ -11,11 +11,21 @@
   "sensors": [
     {
       "sensor": "rn-type-273",
-      "from": "1942-03-01"
+      "from": "1942-03-01",
+      "until": "1944-07-31"
     },
     {
       "sensor": "rn-type-284",
-      "from": "1942-03-01"
+      "from": "1942-03-01",
+      "until": "1944-07-31"
+    },
+    {
+      "sensor": "rn-type-274",
+      "from": "1944-07-31"
+    },
+    {
+      "sensor": "rn-type-277",
+      "from": "1944-07-31"
     }
   ],
   "fate": {
@@ -23,7 +33,8 @@
     "how": "Sold for scrap"
   },
   "sources": [
-    "Wikipedia, \"HMS King George V (41)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HMS King George V (41)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Wikipedia, \"HMS King George V (41)\", its refit table after Chesneau p. 50, and Navypedia, \"King George V battleships (1940-1942)\", Modernizations: her refit at Liverpool, February to July 1944 (Navypedia dates it 7/1944), which took out her Type 273 and Type 284 and fitted Types 274 and 277 (Type 279B, two more Type 282, a Type 285 and a Type 293 also fitted, not in the data)."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She joins the theatre in the king-george-v-1944 class, her fit after her refit at Liverpool, February to July 1944. Her Type 273 and Type 284 and the sets that replaced them are from her own record, the day the refit ended standing for the day; the earlier day they were fitted is still the rule's."
 }

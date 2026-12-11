@@ -68,6 +68,13 @@ Naval Battles II's files.
   torpedoes and the data has no per-ship differences: `maya` (Maya, Chokai) from `takao`; `kitakami` (Kitakami,
   Oi) from `kuma`; `abukuma` from `nagara`; `jintsu` (Jintsu, Naka) from `sendai`; `tuscaloosa` (San Francisco,
   Vincennes) from `new-orleans`; `omaha-ten-gun` from `omaha`.
+- **Classes divided by date** (the user's call, 11 December 2026): `king-george-v-1944` (King George V, Howe,
+  Anson) from `king-george-v` (Prince of Wales). The three came into the theatre in 1944-45 in their British
+  Pacific Fleet fit, after refits of 1944-45 that took off the catapult and aircraft and added light guns and
+  radar, and never served there in the 1941 fit; so the later fit is their class from the start, not a minor
+  refit. The fit given is King George V's as she arrived, from her refit table (Wikipedia, after Chesneau) and
+  Navypedia; Howe's and Anson's differences are in the class's notes. The refits' radar is in each ship's
+  `sensors` (Types 274 and 277 for 273 and 284, the refit's last month standing for the day).
 - **Positions at sea** are "recorded" where the record gives a fix that day and "estimated" where they were worked
   out along a track from a port left, a morning fix or a later arrival; each estimate's working is in its notes.
   Most are estimates. The least sure: the Aleutian Guard Force and Task Force 16 on 8 June 1942, and Louisville's
@@ -151,7 +158,8 @@ types' silhouettes (`art/silhouettes/README.md`).
   large ship; a ship's `sensors` say which she carried and from when.
 - Read for this: Wikipedia's "CXAM radar" (the range against ships, from "U.S. Radar: Operational Characteristics
   of Radar Classified by Tactical Application", and the ships the twenty sets went to) and NavWeaps' radar pages
-  for the United States and Britain (SG, Type 273, Type 284).
+  for the United States and Britain (SG, Type 273, Type 284; Type 274 and Type 277, added 11 December 2026 for the
+  King George V class of 1944-45).
 - **From memory, to be checked against a source:** the Japanese Type 21 and Type 22 (NavWeaps' Japanese radar page
   could not be fetched), and the fits of Prince of Wales, Repulse, Ise and Hyuga. Each says so in its file.
 - Where a source gives a set's year but not the day it was fitted, a stated day stands for it, noted in the file.

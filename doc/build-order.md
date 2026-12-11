@@ -251,6 +251,12 @@ None recorded.
     player can put it off until she next sails (`doc/simulation/logistics.md`, "Minor refits"). In for Canberra
     (her Sydney refit of February to May 1942) and Australia (October 1942), each with a class and a drawing
     record for her December 1941 fit.
+  - **King George V class in two fits (11 December 2026).** Approved by the user: a second class,
+    `king-george-v-1944`, for King George V, Howe and Anson, who join the theatre in 1944-45 already in their
+    British Pacific Fleet fit (no catapult or aircraft; eight eight-barrelled pom-poms, two quadruple Bofors and
+    more Oerlikons; Types 274 and 277 for 273 and 284); Prince of Wales stays on `king-george-v`, her 1941 fit.
+    A class, not a minor refit, as none of the three served in the theatre in the old fit. Its drawing record is
+    the 1941-43 record with the refit's changes marked as departures, placed from photographs of 1944-45.
   Left for later steps:
   - Yard queues, refits by date for the ships whose fits are not yet in the data, coastal guns, air support ashore,
     anti-submarine air patrols, and the conn of a submarine.

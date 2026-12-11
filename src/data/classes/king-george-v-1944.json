@@ -1,0 +1,124 @@
+{
+  "name": "King George V class (1944)",
+  "navy": "britain",
+  "type": "battleship",
+  "asOf": "1944-12-15",
+  "displacement": {
+    "standardTons": 39100,
+    "fullLoadTons": 44460
+  },
+  "dimensions": {
+    "lengthM": 227.1,
+    "beamM": 31.4,
+    "draughtM": 9.9
+  },
+  "machinery": {
+    "shaftHorsepower": 110000,
+    "shafts": 4,
+    "boilers": 8,
+    "maxSpeedKnots": 28
+  },
+  "fuel": {
+    "tons": 3700,
+    "enduranceNmi": 15600,
+    "atKnots": 10
+  },
+  "armour": {
+    "belt": 374,
+    "deck": 152,
+    "turretFace": 324,
+    "barbette": 324,
+    "conningTower": 102
+  },
+  "layout": {
+    "boilerRooms": 4,
+    "engineRooms": 4,
+    "unitMachinery": true,
+    "torpedoDefenceDepthM": 4,
+    "centrelineBulkhead": true
+  },
+  "main": [
+    {
+      "name": "A",
+      "gun": "rn-14in-45-mark-vii",
+      "barrels": 4,
+      "station": 0.24,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 40,
+      "roundsPerGun": 100
+    },
+    {
+      "name": "B",
+      "gun": "rn-14in-45-mark-vii",
+      "barrels": 2,
+      "station": 0.3,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 40,
+      "roundsPerGun": 100
+    },
+    {
+      "name": "Y",
+      "gun": "rn-14in-45-mark-vii",
+      "barrels": 4,
+      "station": 0.74,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 40,
+      "roundsPerGun": 100
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "rn-5-25in-50-mark-i",
+      "mounts": 8,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-2pdr-39-mark-viii",
+      "mounts": 8,
+      "barrels": 8,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-40mm-56-bofors",
+      "mounts": 2,
+      "barrels": 4,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-20mm-70-oerlikon",
+      "mounts": 6,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-20mm-70-oerlikon",
+      "mounts": 26,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 1521,
+  "sources": [
+    "Conway's All the World's Fighting Ships 1922-1946 (1980)",
+    "A. Raven and J. Roberts, British Battleships of World War Two (1976), King George V class, as cited by the Wikipedia articles below.",
+    "Wikipedia, \"King George V-class battleship (1939)\", and the works it cites: King George V in September 1945 with eight eight-barrelled pom-poms, two quadruple and two single 40 mm Bofors and 24 single Oerlikons.",
+    "Wikipedia, \"HMS King George V (41)\", its refit table after R. Chesneau, ShipCraft 2: King George V Class Battleships (2004), p. 50: February to July 1944 at Liverpool, one four-barrelled pom-pom and twelve Oerlikons landed, three eight-barrelled pom-poms, six twin Oerlikons and two quadruple Bofors added, the aircraft and catapult removed and new superstructure built for the boats in their place; and her displacement after that refit, 39,100 tons standard and 44,460 full.",
+    "Wikipedia, \"HMS Howe (32)\" and \"HMS Anson (79)\", their refit tables after Chesneau (2004) pp. 61-63 and A. Konstam, British Battleships 1939-45 (2) (2009) p. 37: the other two ships' fits, in the notes.",
+    "Navypedia, \"King George V battleships (1940-1942)\" (navypedia.org/ships/uk/brit_bb1_king_george_v.htm, read through the Internet Archive's copy, the site answering with a server error on 11 December 2026), Modernizations: the same refits, dated 7/1944 for King George V, 5/1944 for Howe and 3/1945 for Anson."
+  ],
+  "notes": "The class as King George V, Howe and Anson came into the theatre in 1944-45, in their British Pacific Fleet fit; Prince of Wales, who never had it, stays on the king-george-v class (her fit of 1941). None of the three served in the theatre in the 1941 fit, so this is a class of its own, not a minor refit (doc/data/sources.md, \"Ships, classes and where they were\"). The fit given is King George V's as she arrived at Trincomalee on 15 December 1944, after her refit at Liverpool of February to July 1944: she and Howe were the two that fought with Task Force 57. Her light guns: the four eight-barrelled pom-poms she was completed with, the one added in December 1941 and the three of 1944, eight in all (the class article gives eight for September 1945); two quadruple 40 mm Bofors, American Mark 2 mountings (Navypedia's \"Mk 1.2\"); six twin Oerlikons and 26 singles (38 singles by late 1943, less twelve in 1944). Her 5.25-inch battery and main guns are as built. Howe from May 1944 (refit at Devonport, December 1943 to May 1944, which joined the theatre in August 1944): the same eight pom-poms and two quadruple Bofors, but four twin Oerlikons and 34 singles; her refit at Durban from 29 June 1945 landed the 34 singles for six quadruple pom-poms and 18 single Bofors, and she did not fight again. Anson from March 1945 (refit at Devonport, July 1944 to March 1945): eight eight-barrelled pom-poms, and UNSURE: two quadruple Bofors by Navypedia, four by Chesneau as Wikipedia gives him; Navypedia adds two four-barrelled pom-poms, ten twin and 13 single Oerlikons; in mid-1945 two twin Oerlikons gave way to two more quadruple pom-poms. King George V herself landed two single Oerlikons for two single Bofors during 1945 (Chesneau; Navypedia dates its own version of this December 1945): not in the fit given. UNSURE: the displacement is King George V's after the 1944 refit by her article; Navypedia gives the same 39,100 and 44,460 tons for Prince of Wales in December 1941, and 45,226 t full load for Howe in May 1944 (her article: 44,510 long tons); Anson 45,360 tons full load in 1945. The radar sets of the refits (Types 274, 277, 279B or 281B, 282, 285, 293) are given in each ship's record, where the data has the set. Crew, fuel and endurance are left as the 1941 class has them: the sources read give no figures for the 1944-45 fit (Navypedia's fuel \"later 4030\" t is undated). UNSURE. Everything else, and its sources and caveats, as the king-george-v class."
+}

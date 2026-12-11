@@ -40,6 +40,7 @@ import { java } from './java.ts'
 import { kaga } from './kaga.ts'
 import { kent } from './kent.ts'
 import { kingGeorgeV } from './king-george-v.ts'
+import { kingGeorgeV1944 } from './king-george-v-1944.ts'
 import { kongo } from './kongo.ts'
 import { kongo1942 } from './kongo-1942.ts'
 import { leander } from './leander.ts'
@@ -154,6 +155,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   kagero: asashio,
   kent,
   'king-george-v': kingGeorgeV,
+  'king-george-v-1944': kingGeorgeV1944,
   kongo,
   leander,
   lexington,

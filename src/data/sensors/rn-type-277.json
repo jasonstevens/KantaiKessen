@@ -1,0 +1,12 @@
+{
+  "name": "Type 277",
+  "navy": "britain",
+  "kind": "radar",
+  "role": "surfaceSearch",
+  "from": "1943-12-01",
+  "surfaceRangeNmi": 35,
+  "sources": [
+    "NavWeaps, \"British Radar Equipment of World War II\" (navweaps.com/Weapons/WNBR_Radar.php): Type 277, combined air and surface warning, 10 cm, range 25 to 35, operational late 1943, \"the first shipboard set with PPI height-finder. Not a very good performer\"."
+  ],
+  "notes": "NavWeaps gives one range for it without saying against what; the upper figure is taken as a large ship's, as for Type 273, whose successor it was. It also found aircraft, but no range against them is given there, so none is set: UNSURE. December 1943 stands for \"late 1943\"."
+}

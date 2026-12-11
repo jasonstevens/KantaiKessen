@@ -1,0 +1,12 @@
+{
+  "name": "Type 274",
+  "navy": "britain",
+  "kind": "radar",
+  "role": "fireControl",
+  "from": "1944-05-01",
+  "surfaceRangeNmi": 16,
+  "sources": [
+    "NavWeaps, \"British Radar Equipment of World War II\" (navweaps.com/Weapons/WNBR_Radar.php): Type 274, main gunnery director, 10 cm, range 16, operational 1944, replaced Type 284."
+  ],
+  "notes": "NavWeaps gives only the year; May 1944, when Howe's refit that fitted one ended (Navypedia), stands for it."
+}
