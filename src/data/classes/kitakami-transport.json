@@ -2,15 +2,15 @@
   "name": "Kuma class fast transports (Kitakami and Oi)",
   "navy": "japan",
   "type": "lightCruiser",
-  "asOf": "1942-11-20",
+  "asOf": "1942-09-12",
   "displacement": {
-    "standardTons": 5100,
-    "fullLoadTons": 7094
+    "standardTons": 5780,
+    "fullLoadTons": 7800
   },
   "dimensions": {
     "lengthM": 162.15,
     "beamM": 14.17,
-    "draughtM": 4.8
+    "draughtM": 5.6
   },
   "machinery": {
     "shaftHorsepower": 90000,
@@ -106,11 +106,16 @@
   },
   "crew": 446,
   "sources": [
-    "Made from classes/kitakami.json with the changes of the rebuild, from memory of the ships' standard histories; not held against a source in this session."
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Kitakami: Tabular Record of Movement\" (kitakami_t.htm): at Kure and Yokosuka in August-September 1942, the quadruple mounts reduced to six (24 tubes), four Daihatsu and two triple 25 mm added, depth charge rails.",
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Oi: Tabular Record of Movement\" (oi_t.htm): the same, with two Daihatsu.",
+    "Wikipedia, \"Japanese cruiser Kitakami\" and \"Japanese cruiser Ōi\", and the works they cite: the same conversion.",
+    "Wikipedia (Japanese), \"北上 (軽巡洋艦)\", and the works it cites: at Yokosuka on 10 September 1942 both ships landed their after four quadruple mounts to carry four Daihatsu and three AA guns each (the 9th Sentai's war diary: \"at least four launchers must be removed\" for that load), and were given two triple 25 mm and depth charge rails (日本の軍艦 p. 110; 田村, \"「北上」型の雷装の変遷\", p. 125); her load on 3 October 1942, 582 men of the 4th Maizuru Special Naval Landing Force and 47 of Chitose's base party with two field AA guns, six tractors, six twin 25 mm and four Daihatsu (the diary); \"reportedly\" four more mounts off by the end of 1942, leaving four (日本の軍艦 p. 110); as a kaiten carrier two twin 12.7 cm, twelve triple and 31 single 25 mm, eight kaiten, the after turbines removed, 23 knots, 35,110 shp, crew 650.",
+    "Navypedia (navypedia.org), \"KUMA light cruisers (1920-1921)\" (read from the Internet Archive copy of 7 October 2026): Kitakami and Oi converted to torpedo cruisers in 1941, 5,780 tons standard and 7,800 full load, 162.2 x 17.5 (over the sponsons) x 5.60 m, four single 14 cm, two twin 25 mm, ten quadruple 61 cm; in August-September 1942 four quadruple mounts off, two triple 25 mm, depth charge rails and two Daihatsu landing craft on; Kitakami as a kaiten carrier from January 1945, 163.0 m overall with the stern ramp, 5,640 tons standard and 7,009 full load, two twin 12.7 cm, twelve triple and 31 single 25 mm, eight kaiten, two shafts, 35,000 shp, 23.8 knots, Type 22 and two Type 13 radars; 27 singles more in July 1945.",
+    "Second Demobilization Bureau, \"Japanese Naval Vessels at the End of War\" (25 April 1947), page 12, Kitakami (National Diet Library, CPD-1 reel R01, frame 44, public domain): length 158.50 m at the waterline (152.4 between perpendiculars), beam 14.40 (17.45 over the sponsons), draught 5.60 m, 7,041 tons, 23 knots, two turbines, twelve boilers, 35,110 shp; two 12.7 cm HA, twelve triple and 31 single 25 mm, eight kaiten, 18 depth charges; originally four turbines, 90,000 shp and 36 knots. Its notes: ten quadruple tubes and four 25 mm in 1941 on long sponsons; \"during 1942-43 8 T.T. removed\" and several 25 mm and 14 m Daihatsu added; rebuilt at Sasebo as a kaiten carrier, completed December 1944, only two engines repaired, the inner shafts removed."
   ],
-  "notes": "UNSURE: her state after the rebuild is from memory, with no source open: the guns and their numbers, the displacement and the speed are as remembered.",
+  "notes": "Kitakami and Oi as fast transports from 12 September 1942: four single 14 cm, two triple and two twin 25 mm, six quadruple 61 cm mounts on the sponsons. The tubes: the records of movement, both English articles, Navypedia and the Japanese article (the 9th Sentai's war diary) agree that four mounts came off at Yokosuka in September 1942, leaving six. The 1947 sheet's \"during 1942-43 8 T.T. removed\" fits none of them as it stands (as mounts it leaves two, as tubes 32); the Japanese article has four more mounts \"reportedly\" off by the end of 1942, leaving four (16 tubes), which would make eight mounts removed in all, as the sheet's figure read as mounts would, though it says four were left. The six of September 1942 are kept; a later cut to four is UNSURE, undated, and not modelled. The troops are Kitakami's recorded load of 3 October 1942 (629 men; the Japanese article, from the 9th Sentai's war diary). The cargo tons are not in any source used: 300 is an estimate for four Daihatsu and the guns and vehicles carried (UNSURE). Displacement and draught as torpedo cruisers (Navypedia); speed and endurance as the kitakami class (UNSURE).",
   "carries": {
-    "troops": 480,
+    "troops": 629,
     "cargoTons": 300
   }
 }

@@ -6,11 +6,10 @@
   "rebuilds": [
     {
       "class": "kitakami-transport",
-      "from": "1942-09-01",
-      "days": 80,
+      "from": "1942-08-01",
+      "days": 42,
       "yards": [
         "kure",
-        "sasebo",
         "yokosuka"
       ]
     },
@@ -19,16 +18,14 @@
       "from": "1944-08-14",
       "days": 159,
       "yards": [
-        "kure",
-        "sasebo",
-        "yokosuka"
+        "sasebo"
       ]
     }
   ],
   "sensors": [
     {
       "sensor": "ijn-type-22",
-      "from": "1943-10-01"
+      "from": "1945-01-20"
     }
   ],
   "fate": {
@@ -38,8 +35,7 @@
   },
   "sources": [
     "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Kitakami: Tabular Record of Movement\" (kitakami_t.htm).",
-    "Wikipedia, \"Japanese cruiser Kitakami\", and the works it cites.",
-    "The days her rebuild was open, how long it took and the yards are from memory, with no source open: UNSURE."
+    "Wikipedia, \"Japanese cruiser Kitakami\", and the works it cites."
   ],
-  "notes": "The fate date is her removal from the Navy List. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "The fate date is her removal from the Navy List. Her rebuilds (her record of movement): as a fast transport at Kure and Yokosuka in August and September 1942 (open from 1 August, done when she sailed from Yokosuka on 12 September: 42 days; the after mounts were landed at Yokosuka on 10 September, the Japanese article); as a kaiten carrier at Sasebo from 14 August 1944 to 20 January 1945 (159 days). Her one radar in the sources used is the Type 22 of her rebuild as a kaiten carrier (her record of movement); Navypedia adds two Type 13, not in the data. A request of 31 December 1942 to fit radar to her and Oi (her record of movement) is not known to have been carried out."
 }

@@ -15,8 +15,8 @@ import { AFTER_HOUSE, BRIDGE, BRIDGE_GUNS, DECKS, FORWARD_GUNS, HULL, kuma, MIDS
  * - `kitakami`: the torpedo cruisers, from their conversion of August to September 1941 to August 1942: the three
  *   after guns, the catapult and the old tubes off, ten quadruple 24-inch mounts on sponsons along her upper deck,
  *   five a side.
- * - `kitakamiTransport`: as fast transports, from the refit of August to November 1942: four of the mounts off
- *   (the data's six left), a 14-metre landing craft a side abaft them.
+ * - `kitakamiTransport`: as fast transports, from their rebuild at Kure and Yokosuka of August to September 1942:
+ *   the after four mounts off (six left), a 14-metre landing craft a side abaft them.
  * - `kitakamiKaiten`: Kitakami as a kaiten carrier, completed at Sasebo in January 1945: every 5.5-inch gun off,
  *   a twin 12.7 cm mount forward and aft, and eight kaiten on rails along her upper deck, four a side.
  *
@@ -85,13 +85,13 @@ export const kitakami: ShipRecord = {
 }
 
 const TRANSPORT =
-  `the refit of August to November 1942 as the data has it (classes/kitakami-transport.json: six mounts left), with ${SHEET_1947}: "during 1942-'43 8 T.T. removed ... also several 14 m daihatsu (landing crafts) mounted on deck". Which mounts went is not recorded in the sources used: the after two a side are taken off, where the landing craft are drawn`
+  `their rebuild of August to September 1942: the after four quadruple mounts landed at Yokosuka on 10 September to make room for four Daihatsu and three AA guns, six left (Wikipedia (Japanese), "北上 (軽巡洋艦)", after the 9th Sentai's war diary and 田村, "「北上」型の雷装の変遷", p. 125; combinedfleet.com's tabular records of movement of Kitakami and Oi; classes/kitakami-transport.json says how the 1947 sheet's "8 T.T. removed" is read), with ${SHEET_1947}: "also several 14 m daihatsu (landing crafts) mounted on deck"`
 
-const DAIHATSU = `${TRANSPORT}. One 14-metre daihatsu a side, on the sponson abaft the mounts left; how many she carried and where are not recorded`
+const DAIHATSU = `${TRANSPORT}. One 14-metre daihatsu a side, on the sponson abaft the mounts left, in the after mounts' place; Kitakami carried four and Oi two (their records of movement), and where the others stood is not recorded`
 
 export const kitakamiTransport: ShipRecord = {
   name: 'Kuma class fast transports (Kitakami and Oi)',
-  asOf: 'as refitted in 1942',
+  asOf: 'as rebuilt in September 1942',
   planLengthFt: kuma.planLengthFt,
   hull: HULL,
   hullZ: kuma.hullZ,

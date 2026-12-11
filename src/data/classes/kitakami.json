@@ -4,13 +4,13 @@
   "type": "lightCruiser",
   "asOf": "1941-12-08",
   "displacement": {
-    "standardTons": 5100,
-    "fullLoadTons": 7094
+    "standardTons": 5780,
+    "fullLoadTons": 7800
   },
   "dimensions": {
     "lengthM": 162.15,
     "beamM": 14.17,
-    "draughtM": 4.8
+    "draughtM": 5.6
   },
   "machinery": {
     "shaftHorsepower": 90000,
@@ -100,11 +100,13 @@
   "crew": 446,
   "sources": [
     "Wikipedia (Japanese), \"球磨型軽巡洋艦\", and the works it cites: 5,100 tons standard, 532 ft (162.15 m), beam 46 ft 6 in (14.17 m), draught 15 ft 9 in (4.80 m), 90,000 shp on four shafts, 36 knots, 1,260 tons of oil and 370 of coal, 5,300 miles at 14 knots, belt 63.5 mm, deck up to 28.6 mm, twelve boilers in four boiler rooms, fore and aft engine rooms, four twin 53 cm mounts with 16 6th Year Type torpedoes, crew 450.",
+    "Navypedia (navypedia.org), \"KUMA light cruisers (1920-1921)\" (read from the Internet Archive copy of 7 October 2026): Kitakami and Oi converted to torpedo cruisers in 1941, 5,780 tons standard and 7,800 full load, 162.2 x 17.5 (over the sponsons) x 5.60 m, four single 14 cm, two twin 25 mm, ten quadruple 61 cm; in August-September 1942 four quadruple mounts off, two triple 25 mm, depth charge rails and two Daihatsu landing craft on; Kitakami as a kaiten carrier from January 1945, 163.0 m overall with the stern ramp, 5,640 tons standard and 7,009 full load, two twin 12.7 cm, twelve triple and 31 single 25 mm, eight kaiten, two shafts, 35,000 shp, 23.8 knots, Type 22 and two Type 13 radars; 27 singles more in July 1945.",
     "combinedfleet.com, B. Hackett and S. Kingsepp, Tabular Records of Movement of Kitakami and Oi (the refits and the armament fitted at each). Converted August-September 1941 with ten shielded quadruple Type 92 Model 3 mounts, five a side, 40 tubes; reduced to six mounts and given two triple 25 mm in August-September 1942.",
     "Wikipedia, \"Japanese cruiser Kitakami\" and \"Japanese cruiser Ōi\", and Wikipedia (Japanese), \"北上 (軽巡洋艦)\" (crew 446 as a torpedo cruiser), and the works they cite.",
     "M. J. Whitley, Cruisers of World War Two: An International Encyclopedia (1995).",
     "NavWeaps, \"Japan 14 cm/50 (5.5\") 3rd Year Type\": the mounts by class and their elevation.",
-    "E. Lacroix and L. Wells, Japanese Cruisers of the Pacific War (1997), as cited by those articles and by NavWeaps."
+    "E. Lacroix and L. Wells, Japanese Cruisers of the Pacific War (1997), as cited by those articles and by NavWeaps.",
+    "Second Demobilization Bureau, \"Japanese Naval Vessels at the End of War\" (25 April 1947), page 12, Kitakami (National Diet Library, CPD-1 reel R01, frame 44, public domain): length 158.50 m at the waterline (152.4 between perpendiculars), beam 14.40 (17.45 over the sponsons), draught 5.60 m, 7,041 tons, 23 knots, two turbines, twelve boilers, 35,110 shp; two 12.7 cm HA, twelve triple and 31 single 25 mm, eight kaiten, 18 depth charges; originally four turbines, 90,000 shp and 36 knots. Its notes: ten quadruple tubes and four 25 mm in 1941 on long sponsons; \"during 1942-43 8 T.T. removed\" and several 25 mm and 14 m Daihatsu added; rebuilt at Sasebo as a kaiten carrier, completed December 1944, only two engines repaired, the inner shafts removed."
   ],
-  "notes": "Kitakami and Oi as they stood from 30 September 1941 to August 1942: the three after 14 cm guns, the aircraft and the old tubes removed, and ten quadruple 61 cm mounts for the Type 93 on sponsoned upper decks, five a side, with no reloads. The id is not a class name the navy used. Displacement, speed and endurance are the unconverted Kuma class's: the converted ships were heavier and slower, but their figures are not in the sources used. The light anti-aircraft fit is taken as two twin 25 mm mounts, the fit before the triples of 1942; it was not confirmed. Guns 1 and 2 are on the forecastle, 3 and 4 abreast the bridge (3 taken as starboard, 4 as port). Turret stations are judged from profile drawings, not measured from plans. The guns have open-backed shields, so turret face and barbette are 0; the conning tower figure is 0 because none is in the sources used. Engine rooms are the fore and aft rooms of the class; no centreline bulkhead is recorded. The torpedo defence depth is 0: the class had no bulge or torpedo bulkhead."
+  "notes": "Kitakami and Oi as they stood from 30 September 1941 to August 1942: the three after 14 cm guns, the aircraft and the old tubes removed, and ten quadruple 61 cm mounts for the Type 93 on sponsoned upper decks, five a side, with no reloads. The id is not a class name the navy used. Displacement and draught are the converted ships' (Navypedia; the 1947 sheet's draught agrees). Speed and endurance are the unconverted class's, as the 1947 sheet gives her original 36 knots; Navypedia says the class's ballasting of 1935-38 cut it to 32, which is not followed for want of a figure for these two (UNSURE). The beam is the hull's; over the sponsons 17.5 m (Navypedia; 17.45 m, the 1947 sheet). The light anti-aircraft fit is two twin 25 mm mounts (Navypedia; the Japanese article; the 1947 sheet's \"four 25 mm\" of 1941). Guns 1 and 2 are on the forecastle, 3 and 4 abreast the bridge (3 taken as starboard, 4 as port). Turret stations are judged from profile drawings, not measured from plans. The guns have open-backed shields, so turret face and barbette are 0; the conning tower figure is 0 because none is in the sources used. Engine rooms are the fore and aft rooms of the class; no centreline bulkhead is recorded. The torpedo defence depth is 0: the class had no bulge or torpedo bulkhead."
 }
