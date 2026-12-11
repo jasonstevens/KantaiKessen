@@ -103,26 +103,39 @@
   "elsewhere": [
     {
       "ship": "napier",
-      "where": "Mediterranean, lent for the Malta convoy from Alexandria"
+      "where": "The eastern Mediterranean, lent from the Eastern Fleet for the Malta convoy (Operation Vigorous); back by Suez, Aden and Kilindini with Force A.",
+      "arrives": {
+        "date": "1942-07-28",
+        "base": "colombo"
+      }
     },
     {
       "ship": "nizam",
-      "where": "Mediterranean, lent for the Malta convoy from Alexandria"
-    },
-    {
-      "ship": "nestor",
-      "where": "Mediterranean, lent for the Malta convoy from Alexandria"
+      "where": "The eastern Mediterranean, lent from the Eastern Fleet for the Malta convoy (Operation Vigorous); back by Suez, Aden and Kilindini with Force A.",
+      "arrives": {
+        "date": "1942-07-28",
+        "base": "colombo"
+      }
     },
     {
       "ship": "norman",
-      "where": "Mediterranean, lent for the Malta convoy from Alexandria"
+      "where": "The eastern Mediterranean, lent from the Eastern Fleet for the Malta convoy (Operation Vigorous); back by Suez, Aden and Kilindini with Force A.",
+      "arrives": {
+        "date": "1942-07-28",
+        "base": "colombo"
+      }
+    },
+    {
+      "ship": "nestor",
+      "where": "The eastern Mediterranean, lent from the Eastern Fleet for the Malta convoy (Operation Vigorous), in which she was lost on 16 June."
     }
   ],
   "sources": [
     "G. Hermon Gill, Royal Australian Navy 1939-1942 and 1942-1945 (Australia in the War of 1939-1945).",
     "uboat.net, Allied Warships: the dated event entries and daily position maps of each ship named.",
     "Destroyers: the orders of battle for 8 December 1941 and for the Midway and Aleutians operations as given in S. E. Morison, History of United States Naval Operations in World War II, vols 3 and 4, and in the Wikipedia order-of-battle articles, as remembered.",
-    "Sea Power Centre – Australia, ship histories (seapower.navy.gov.au/history/units/hmas-<name>) of each ship named."
+    "Sea Power Centre – Australia, ship histories (seapower.navy.gov.au/history/units/hmas-<name>) of each ship named.",
+    "uboat.net, Allied Warships: the dated event entries of the N-class destroyers Napier, Nizam, Nestor and Norman."
   ],
   "notes": "Perth had been lost. Destroyers: From the orders of battle as remembered, not from each ship's record for the day; those in port are at their flotilla's base or last known port (`doc/data/sources.md`)."
 }

@@ -13,7 +13,8 @@
     "kind": "survived"
   },
   "sources": [
-    "Wikipedia, \"HMAS Napier (G97)\", and the works it cites: commissioning and fate, read from the article's summary box."
+    "Wikipedia, \"HMAS Napier (G97)\", and the works it cites: commissioning and fate, read from the article's summary box.",
+    "uboat.net, Allied Warships, \"HMAS Napier\" (uboat.net/allies/warships/ship/4478.html): at Alexandria with the Mediterranean Fleet on 8 December 1941; with Force L (Operation Opponent) from Alexandria 3 January 1942, at Addu Atoll on 21 January and Trincomalee 2 February; Aden and Port Sudan 16 February to 7 March 1942; docked at Bombay 23 April-6 May, then by Kilindini and Suez to Alexandria on 8 June 1942 for Operation Vigorous; back by Kilindini, overtaking Force A, at Colombo 28 July 1942; East and South Africa and Madagascar from 10 August 1942 to 8 October 1943 (Colombo); Kilindini and Aden 16 November 1943 to 10 January 1944 (Trincomalee); the British Pacific Fleet from February 1945, off Japan on 15 August."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). Out of the chart from 10 August 1942 to 8 October 1943 and 16 November 1943 to 10 January 1944, besides short runs to Aden. The data has no way to show a ship away for a time, so she is kept in it throughout."
 }

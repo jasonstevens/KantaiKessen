@@ -3,12 +3,14 @@
   "class": "n-class",
   "navy": "australia",
   "commissioned": "1941-02-03",
+  "leaves": "1942-04-24",
   "fate": {
     "kind": "scuttled",
     "date": "1942-06-16",
     "how": "Scuttled following damage from bombing"
   },
   "sources": [
-    "Wikipedia, \"HMAS Nestor (G02)\", and the works it cites: commissioning and fate, read from the article's summary box."
+    "Wikipedia, \"HMAS Nestor (G02)\", and the works it cites: commissioning and fate, read from the article's summary box.",
+    "uboat.net, Allied Warships, \"HMAS Nestor\" (uboat.net/allies/warships/ship/4480.html): at Greenock on 8 December 1941 after refit; sank U-127 west of Gibraltar 15 December, then by Malta to Alexandria; at Addu Atoll with Force L 21 January 1942 and Trincomalee 2 February; Aden and Port Sudan 16 February to 7 March; \"Around 0800F/24, Force A departed Colombo\" on 24 April 1942 for the Seychelles and Kilindini (10 May), then Alexandria (8 June) for Operation Vigorous, where she was bombed on 15 June and scuttled on the 16th (Mason has her docking at Bombay with Napier instead; uboat.net is followed)."
   ]
 }

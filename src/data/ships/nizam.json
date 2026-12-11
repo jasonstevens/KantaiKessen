@@ -13,7 +13,8 @@
     "kind": "survived"
   },
   "sources": [
-    "Wikipedia, \"HMAS Nizam (G38)\", and the works it cites: commissioning and fate, read from the article's summary box."
+    "Wikipedia, \"HMAS Nizam (G38)\", and the works it cites: commissioning and fate, read from the article's summary box.",
+    "uboat.net, Allied Warships, \"HMAS Nizam\" (uboat.net/allies/warships/ship/4476.html): docked at Alexandria on 8 December 1941; Addu Atoll 21 January 1942 with Force L, Trincomalee 2 February; left Bombay 14 May 1942 for Kilindini and Alexandria (7 June) for Operation Vigorous; back at Colombo 28 July 1942, out again for Kilindini 4 August; Melbourne for refit 18 August 1943 by Diego Garcia (4 August); Colombo 17 November, out again for Kilindini 20 November, back at Trincomalee 10 January 1944; the British Pacific Fleet in 1945, off Japan on 15 August."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). Out of the chart from 4 August 1942 to about 4 August 1943 (Madagascar, South Africa; at Addu Atoll 11-13 February 1943) and 20 November 1943 to 10 January 1944, besides short runs to Aden. The data has no way to show a ship away for a time, so she is kept in it throughout."
 }

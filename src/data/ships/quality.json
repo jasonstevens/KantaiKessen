@@ -4,9 +4,9 @@
   "navy": "australia",
   "commissioned": "1942-09-07",
   "joins": {
-    "date": "1942-09-07",
-    "base": "sydney",
-    "fix": "estimated"
+    "date": "1943-10-26",
+    "base": "bombay",
+    "fix": "recorded"
   },
   "sensors": [
     {
@@ -18,7 +18,8 @@
     "kind": "survived"
   },
   "sources": [
-    "Wikipedia, \"HMAS Quality (G62)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HMAS Quality (G62)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships, \"HMS Quality\" (uboat.net/allies/warships/ship/4500.html): commissioned 7 September 1942; Operation Torch; convoy WS 26 to the Cape in February 1943, in the Atlantic again by August; arrived at Bombay with HMS Battler from Aden on 26 October 1943; left Bombay 16 November for Kilindini and Aden, back at Trincomalee 22 December 1943; with the British Pacific Fleet from December 1944; transferred to the Royal Australian Navy 8 October 1945."
   ],
-  "notes": "The day she joined the theatre is an estimate: four months after she commissioned, her article giving no day. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Out of the chart from 16 November to 22 December 1943. The data has no way to show a ship away for a time, so she is kept in it throughout. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

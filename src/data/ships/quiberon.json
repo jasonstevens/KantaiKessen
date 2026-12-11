@@ -4,9 +4,9 @@
   "navy": "australia",
   "commissioned": "1942-07-06",
   "joins": {
-    "date": "1943-03-15",
-    "base": "fremantle",
-    "fix": "estimated"
+    "date": "1943-03-21",
+    "base": "diego-garcia",
+    "fix": "recorded"
   },
   "sensors": [
     {
@@ -18,7 +18,8 @@
     "kind": "survived"
   },
   "sources": [
-    "Wikipedia, \"HMAS Quiberon (G81)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HMAS Quiberon (G81)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships, \"HMAS Quiberon\" (uboat.net/allies/warships/ship/4503.html): with Force Q at Bône and in the Mediterranean from October 1942; convoy WS 26 to Durban in February 1943; sailed from Kilindini 17 March 1943 and fuelled at Diego Garcia on the 21st, her first port east of 60 E, then Fremantle 29 March and a refit at Melbourne; left Diego Garcia 9 June 1943 for Kilindini; at Bombay with HMS Battler 26 October 1943; Kilindini and Aden again from 16 November, back at Trincomalee 22 December 1943; with the British Pacific Fleet from December 1944."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Out of the chart from 9 June to 26 October 1943 (East Africa) and from 16 November to 22 December 1943, with short convoy runs to Aden in 1944. The data has no way to show a ship away for a time, so she is kept in it throughout. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

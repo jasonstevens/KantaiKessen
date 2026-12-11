@@ -3,10 +3,12 @@
   "class": "monowai",
   "navy": "newZealand",
   "commissioned": "1925-02-26",
+  "leaves": "1943-04-24",
   "fate": {
     "kind": "survived"
   },
   "sources": [
-    "Wikipedia, \"HMNZS Monowai (F59)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HMNZS Monowai (F59)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "S. D. Waters, The Royal New Zealand Navy (1956), ch. 21 (nzetc.victoria.ac.nz, tei-WH2Navy-c21): Monowai \"sailed from Auckland for the United Kingdom on 24 April 1943 ... by way of Bora Bora, the Panama Canal, and Bermuda\", to be paid off there (June 1943) and converted to a landing ship for the Royal Navy; she came east again only after the war (Navy Museum, navymuseum.co.nz)."
   ]
 }

@@ -20,7 +20,8 @@
   "sources": [
     "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMNZS Achilles\".",
     "uboat.net, Allied Warships: HMNZS Achilles.",
-    "S. D. Waters, The Royal New Zealand Navy (Official History of New Zealand in the Second World War, 1956)."
+    "S. D. Waters, The Royal New Zealand Navy (Official History of New Zealand in the Second World War, 1956).",
+    "S. D. Waters, The Royal New Zealand Navy (1956), ch. 21 (nzetc.victoria.ac.nz, tei-WH2Navy-c21): Achilles \"sailed from Auckland on 19 February for England by way of Bora Bora and the Panama Canal\" (1943), refitted at Portsmouth; ch. 23: back east by Malta and Aden to Bombay on 8 September 1944 and Trincomalee on the 13th."
   ],
-  "notes": "First commissioned in the Royal Navy on 10 October 1933 and recommissioned for the New Zealand Division on 31 March 1936 (uboat.net gives 24 March 1936). The Royal New Zealand Navy was formed on 1 October 1941. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "First commissioned in the Royal Navy on 10 October 1933 and recommissioned for the New Zealand Division on 31 March 1936 (uboat.net gives 24 March 1936). The Royal New Zealand Navy was formed on 1 October 1941. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). Out of the chart from 19 February 1943 to 8 September 1944 (refit in Britain). The data has no way to show a ship away for a time, so she is kept in it throughout."
 }

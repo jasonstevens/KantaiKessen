@@ -2,11 +2,11 @@
   "name": "Queenborough",
   "class": "war-emergency-destroyer",
   "navy": "australia",
-  "commissioned": "1942-09-15",
+  "commissioned": "1942-12-10",
   "joins": {
-    "date": "1942-09-15",
-    "base": "sydney",
-    "fix": "estimated"
+    "date": "1944-03-09",
+    "base": "trincomalee",
+    "fix": "recorded"
   },
   "sensors": [
     {
@@ -18,7 +18,8 @@
     "kind": "survived"
   },
   "sources": [
-    "Wikipedia, \"HMAS Queenborough (G30)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HMAS Queenborough (G30)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "uboat.net, Allied Warships, \"HMS Queenborough\" (uboat.net/allies/warships/ship/4501.html): commissioned 10 December 1942; in the Atlantic and Mediterranean in 1943; sailed from Aden 1 March 1944 escorting HMS Maidstone and arrived at Trincomalee on the 9th; to Aden with HMS Howe 24-28 July 1944, back at Colombo 3 August; with the British Pacific Fleet from December 1944; transferred to the Royal Australian Navy 29 October 1945. Her commissioning day was 15 September 1942 in this file; 10 December 1942 is uboat.net's and Wikipedia's."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }
