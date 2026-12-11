@@ -47,6 +47,9 @@ function boat(from: Point, to: Point, half: number, z0: number, z: number): Part
   return { kind: 'block', poly: [[r(x0 + nx), r(y0 + ny)], [r(x1 + nx), r(y1 + ny)], [r(x1 - nx), r(y1 - ny)], [r(x0 - nx), r(y0 - ny)]], z0, z, colour: 'boat' }
 }
 
+const LINOLEUM =
+  "the Imperial Navy's practice for her cruisers' weather decks, as Alexpl's colour drawing of the heavy cruiser Suzuya in 1944 shows it (Wikimedia Commons, CC BY-SA 3.0; `mogami-aircraft-cruiser.ts`): brown linoleum from end to end, bare steel round the anchor gear and over her last few feet aft. The manual's plan doesn't show her decks' finish, and no colour drawing of her class was found"
+
 export const maya: ShipRecord = {
   name: 'Takao class, unmodernised',
   asOf: 'as in the manual of October 1942',
@@ -56,8 +59,10 @@ export const maya: ShipRecord = {
   parts: [
     // The upper deck from end to end, and the shelter deck over the middle of her, plated flush with her side from
     // the aircraft deck to the bridge, its front cut back either side of the bridge.
-    { kind: 'deck', id: 'upper', surface: 'planking', z0: 14, z: 16, hull: { from: 0, to: 100, inset: 0.1 } },
-    { kind: 'deck', id: 'shelter', surface: 'steel', z0: 16, z: 25, half: [[37.9, 0], [37.9, 4.8], [63.8, 4.8], [66.6, 1.7], [67.1, 0]] },
+    { kind: 'deck', id: 'upper', surface: 'linoleum', z0: 14, z: 16, hull: { from: 0, to: 100, inset: 0.1 }, offPlan: { plan: 'added', what: 'its linoleum', source: LINOLEUM } },
+    { kind: 'deck', id: 'stern', surface: 'steel', z0: 14, z: 16.05, hull: { from: 0, to: 4.2, inset: 0.1 }, offPlan: { plan: 'added', what: 'its bare steel', source: LINOLEUM } },
+    { kind: 'deck', id: 'bow', surface: 'steel', z0: 14, z: 16.05, hull: { from: 89.1, to: 100, inset: 0.1 }, offPlan: { plan: 'added', what: 'its bare steel', source: LINOLEUM } },
+    { kind: 'deck', id: 'shelter', surface: 'linoleum', z0: 16, z: 25, half: [[37.9, 0], [37.9, 4.8], [63.8, 4.8], [66.6, 1.7], [67.1, 0]], offPlan: { plan: 'added', what: 'its linoleum', source: LINOLEUM } },
     // The aircraft deck over the catapults' forward ends, its arm reaching forward to port past the after funnel;
     // the house on it, and the boat stowed askew beside the after funnel.
     { kind: 'block', id: 'aircraftDeck', poly: [[38.4, -3], [41.6, -3], [48, 0.6], [47.9, 2], [46.9, 2.9], [44.4, 3], [41, 3.1], [38.4, 3.1]], z0: 25, z: 33, colour: 'upper', receives: true },
@@ -71,9 +76,10 @@ export const maya: ShipRecord = {
     { kind: 'line', on: 'upper', points: [[89.1, 0], [88.2, 2.9]] },
     { kind: 'block', rect: [89.4, 91, -1.47, 1.55], z0: 16, z: 17.5, colour: 'steel', receives: true },
     { kind: 'block', circle: [90.4, 0.95, 0.32], z0: 17.5, z: 18.5, colour: 'upperLight', mirror: true },
-    { kind: 'chain', on: 'upper', points: [[91, -0.85], [95, -1.1]] },
-    { kind: 'chain', on: 'upper', points: [[91, 0.85], [95, 1.15]] },
-    { kind: 'dots', on: 'upper', at: [[83.3, -2.9], [83.8, -2.9], [83.3, 2.85], [83.8, 2.85], [92, -2.2], [92.5, -2.2], [92, 2.2], [92.5, 2.2], [95.6, 0], [96, 0]], r: 0.13 },
+    { kind: 'chain', on: 'bow', points: [[91, -0.85], [95, -1.1]] },
+    { kind: 'chain', on: 'bow', points: [[91, 0.85], [95, 1.15]] },
+    { kind: 'dots', on: 'upper', at: [[83.3, -2.9], [83.8, -2.9], [83.3, 2.85], [83.8, 2.85]], r: 0.13 },
+    { kind: 'dots', on: 'bow', at: [[92, -2.2], [92.5, -2.2], [92, 2.2], [92.5, 2.2], [95.6, 0], [96, 0]], r: 0.13 },
     // The main battery: two turrets aft and three forward, the second from each end firing over its neighbour, the
     // third from the bow trained aft; each house from its outline, its rangefinder's arms across its back, and the
     // pyramids of rods on the second and fourth.

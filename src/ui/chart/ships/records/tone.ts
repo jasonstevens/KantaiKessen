@@ -1,5 +1,8 @@
 import type { ShipRecord } from '../record.ts'
 
+const LINOLEUM =
+  "the Imperial Navy's practice for her cruisers' weather decks, as Alexpl's colour drawing of the heavy cruiser Suzuya in 1944 shows it (Wikimedia Commons, CC BY-SA 3.0; `mogami-aircraft-cruiser.ts`): brown linoleum from end to end but for bare steel round the anchor gear and at her stern. The manual's plan doesn't show her decks' finish, and no colour drawing of her class was found"
+
 /**
  * Tone and Chikuma, traced from the shaded plan in ONI 41-42 of April 1943 (`art/plans/README.md`) by the method in
  * its "Writing a full tracing": all four turrets forward, the after third of her given to aircraft. No free drawing
@@ -8,8 +11,9 @@ import type { ShipRecord } from '../record.ts'
  * --edge` from the starboard side, which the sheet's printed shadows leave clean); her turrets, mounts, funnel,
  * bridge levels, catapults, aircraft and the smaller fittings are read edge by edge off the plan at its full size
  * (`planPatches.ts`), each turret as the plan draws it, and her heights from the sheet's side view against its
- * ruled lines. The main decks are planked, as a full tracing's rule has them; the aircraft deck and quarterdeck,
- * where her floatplanes were handled, are steel. A full tracing; her funnel's gratings are printed as spokes, which
+ * ruled lines. The manual doesn't show her decks' finish: the forecastle and the shelter deck are brown linoleum, as
+ * Alexpl's drawing of the heavy cruiser Suzuya draws hers (marked `offPlan`); the quarterdeck, where her floatplanes
+ * were handled on their trolleys, is left steel. A full tracing; her funnel's gratings are printed as spokes, which
  * the tracer doesn't take as a grating, so they are drawn ruled.
  */
 export const tone: ShipRecord = {
@@ -32,7 +36,8 @@ export const tone: ShipRecord = {
     {
       kind: 'deck',
       id: 'forecastle',
-      surface: 'planking',
+      surface: 'linoleum',
+      offPlan: { plan: 'added', what: 'its linoleum', source: LINOLEUM },
       z0: 11,
       z: 13.8,
       half: [[59.6, 0], [59.6, 4.76], [62, 4.67], [67, 4.46], [70, 4.29], [73, 4.05], [76, 3.8], [81, 3.31], [85, 2.9], [88.4, 2.55], [88.95, 0.6], [88.95, 0]],
@@ -55,7 +60,8 @@ export const tone: ShipRecord = {
     {
       kind: 'deck',
       id: 'shelter',
-      surface: 'steel',
+      surface: 'linoleum',
+      offPlan: { plan: 'added', what: 'its linoleum', source: LINOLEUM },
       z0: 13,
       z: 22,
       half: [[25, 0], [25, 2.75], [21.3, 2.75], [21.3, 4.5], [26, 4.65], [31, 4.55], [36, 4.63], [43, 4.61], [54, 4.57], [59, 4.55], [59.6, 4.5], [59.6, 0]],

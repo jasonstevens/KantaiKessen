@@ -1,5 +1,8 @@
 import type { ShipRecord } from '../record.ts'
 
+const LINOLEUM =
+  "the Imperial Navy's practice for her cruisers' weather decks, as Alexpl's colour drawing of the heavy cruiser Suzuya in 1944 shows it (Wikimedia Commons, CC BY-SA 3.0; `mogami-aircraft-cruiser.ts`): brown linoleum from end to end, bare steel round the anchor gear and over her last few feet aft. The manual's plan doesn't show her decks' finish, and no colour drawing of her class was found"
+
 /**
  * Furutaka and Kako, from the shaded plan in ONI 41-42 of April 1943 (`art/plans/README.md`), as rebuilt with
  * three twin turrets: the aircraft platform and mainmast abaft the catapult, the quadruple torpedo tubes on
@@ -16,17 +19,20 @@ export const furutaka: ShipRecord = {
   hullZ: 12,
   parts: [
     // The upper deck from end to end, and the deck over the middle of her from the catapult to the bridge.
-    { kind: 'deck', id: 'upper', surface: 'steel', z0: 12, z: 15, hull: { from: 0, to: 100, inset: 0.1 } },
+    { kind: 'deck', id: 'upper', surface: 'linoleum', z0: 12, z: 15, hull: { from: 0, to: 100, inset: 0.1 }, offPlan: { plan: 'added', what: 'its linoleum', source: LINOLEUM } },
+    { kind: 'deck', id: 'stern', surface: 'steel', z0: 12, z: 15.05, hull: { from: 0, to: 4.2, inset: 0.1 }, offPlan: { plan: 'added', what: 'its bare steel', source: LINOLEUM } },
+    { kind: 'deck', id: 'bow', surface: 'steel', z0: 12, z: 15.05, hull: { from: 91.3, to: 100, inset: 0.1 }, offPlan: { plan: 'added', what: 'its bare steel', source: LINOLEUM } },
     {
       kind: 'deck',
       id: 'shelter',
-      surface: 'steel',
+      surface: 'linoleum',
+      offPlan: { plan: 'added', what: 'its linoleum', source: LINOLEUM },
       z0: 15,
       z: 22,
       half: [[30.5, 0], [30.5, 4.3], [38, 4.6], [58, 4.75], [65, 4.4], [69.5, 2], [69.5, 0]],
     },
-    { kind: 'chain', on: 'upper', points: [[92.3, -0.45], [96.3, -0.45]] },
-    { kind: 'chain', on: 'upper', points: [[92.3, 0.45], [96.3, 0.45]] },
+    { kind: 'chain', on: 'bow', points: [[92.3, -0.45], [96.3, -0.45]] },
+    { kind: 'chain', on: 'bow', points: [[92.3, 0.45], [96.3, 0.45]] },
     // The main battery: one turret aft and two forward, the second firing over the first.
     { kind: 'turret', dir: 180, half: [[18.8, 0.75], [19.2, 1.4], [22.2, 1.4], [22.7, 0.9], [22.8, 0]], barbette: [21, 1.2], barrels: [-0.4, 0.4], muzzle: 14.4, z0: 15, barbetteZ: 17, z: 26, barrelZ: 23, barrelWidth: 0.2 },
     { kind: 'turret', dir: 0, half: [[73.4, 0], [73.5, 0.9], [74, 1.4], [76.9, 1.4], [77.3, 0.75]], barbette: [75.2, 1.2], barrels: [-0.4, 0.4], muzzle: 81, z0: 15, barbetteZ: 30, z: 40, barrelZ: 36, barrelWidth: 0.2 },

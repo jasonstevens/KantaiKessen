@@ -40,6 +40,9 @@ function turret(front: number, back: number, half: number, dir: 0 | 180, muzzle:
   }
 }
 
+const LINOLEUM =
+  "the Imperial Navy's practice for her cruisers' weather decks, as Alexpl's colour drawing of the heavy cruiser Suzuya in 1944 shows it (Wikimedia Commons, CC BY-SA 3.0; `mogami-aircraft-cruiser.ts`): brown linoleum from end to end, bare steel round the anchor gear and over her last few feet aft. The manual's plan doesn't show her decks' finish, and no colour drawing of her class was found"
+
 export const myoko: ShipRecord = {
   name: 'Myoko class',
   asOf: 'as in the manual of October 1942',
@@ -50,11 +53,14 @@ export const myoko: ShipRecord = {
     // The upper deck from end to end (the side view's deck line, 12 feet at the stern, 16 amidships, rising to 26
     // at the stem), and the shelter deck over the middle of her at 24.6 feet, plated flush with her side from
     // abaft the fourth turret, where its after end is cut back in a vee to the turret's barbette, to the bridge.
-    { kind: 'deck', id: 'upper', surface: 'planking', z0: 15, z: 16.5, hull: { from: 0, to: 100, inset: 0.1 } },
+    { kind: 'deck', id: 'upper', surface: 'linoleum', z0: 15, z: 16.5, hull: { from: 0, to: 100, inset: 0.1 }, offPlan: { plan: 'added', what: 'its linoleum', source: LINOLEUM } },
+    { kind: 'deck', id: 'stern', surface: 'steel', z0: 15, z: 16.55, hull: { from: 0, to: 4.2, inset: 0.1 }, offPlan: { plan: 'added', what: 'its bare steel', source: LINOLEUM } },
+    { kind: 'deck', id: 'bow', surface: 'steel', z0: 15, z: 16.55, hull: { from: 88.25, to: 100, inset: 0.1 }, offPlan: { plan: 'added', what: 'its bare steel', source: LINOLEUM } },
     {
       kind: 'deck',
       id: 'shelter',
-      surface: 'steel',
+      surface: 'linoleum',
+      offPlan: { plan: 'added', what: 'its linoleum', source: LINOLEUM },
       z0: 16.5,
       z: 24.6,
       half: [[25, 0], [25, 1.6], [26.5, 1.85], [29.25, 4.15], [32.25, 4.55], [36, 4.85], [43.5, 5.1], [49.75, 5.1], [55.5, 4.95], [59, 4.8], [62.25, 4.62], [63.8, 4.4], [64.65, 3.3], [65.23, 2.45], [65.8, 1.75], [66.3, 1.45], [66.68, 0.95], [66.7, 0]],
@@ -62,7 +68,8 @@ export const myoko: ShipRecord = {
     // The aircraft trolley's rail along the centre line forward of the after control station.
     { kind: 'track', on: 'shelter', from: 32.9, to: 38, y: 0.1 },
     // The quarterdeck's fittings: bollards, the two hatches and the ventilator heads forward of the fifth turret.
-    { kind: 'dots', on: 'upper', at: [[2.7, -1.3], [3.1, -1.3], [2.85, 1.33], [3.15, 1.33], [8.9, -2.33], [9.3, -2.33], [8.9, 2.24], [9.3, 2.24]], r: 0.13 },
+    { kind: 'dots', on: 'upper', at: [[8.9, -2.33], [9.3, -2.33], [8.9, 2.24], [9.3, 2.24]], r: 0.13 },
+    { kind: 'dots', on: 'stern', at: [[2.7, -1.3], [3.1, -1.3], [2.85, 1.33], [3.15, 1.33]], r: 0.13 },
     { kind: 'hatch', on: 'upper', rect: [10.3, 11.2, -0.45, 0.5] },
     { kind: 'hatch', on: 'upper', rect: [13.1, 14, -0.45, 0.55] },
     { kind: 'dots', on: 'upper', at: [[14.4, 0.1], [16.1, -2.53], [16.1, 2.64], [69.4, -3.4], [69.5, 3.3]], r: 0.25, light: true },
@@ -74,10 +81,11 @@ export const myoko: ShipRecord = {
     { kind: 'hatch', on: 'upper', rect: [87, 87.8, 0.9, 1.4] },
     { kind: 'block', rect: [88.6, 90.4, -1.4, 1.4], z0: 16.5, z: 17.8, colour: 'steel', receives: true },
     { kind: 'block', circle: [89.2, 0.72, 0.33], z0: 17.8, z: 18.8, colour: 'upperLight', mirror: true },
-    { kind: 'chain', on: 'upper', points: [[89.5, -0.75], [94.9, -1.05]] },
-    { kind: 'chain', on: 'upper', points: [[89.5, 0.75], [94.95, 1.05]] },
-    { kind: 'dots', on: 'upper', at: [[91.45, 0.1]], r: 0.25, light: true },
-    { kind: 'dots', on: 'upper', at: [[84.6, -2.95], [84.95, -2.95], [84.55, 2.95], [84.9, 2.95], [91.35, -2.1], [91.75, -2.1], [91.25, 2.2], [91.65, 2.2]], r: 0.13 },
+    { kind: 'chain', on: 'bow', points: [[89.5, -0.75], [94.9, -1.05]] },
+    { kind: 'chain', on: 'bow', points: [[89.5, 0.75], [94.95, 1.05]] },
+    { kind: 'dots', on: 'bow', at: [[91.45, 0.1]], r: 0.25, light: true },
+    { kind: 'dots', on: 'upper', at: [[84.6, -2.95], [84.95, -2.95], [84.55, 2.95], [84.9, 2.95]], r: 0.13 },
+    { kind: 'dots', on: 'bow', at: [[91.35, -2.1], [91.75, -2.1], [91.25, 2.2], [91.65, 2.2]], r: 0.13 },
     // The main battery: two turrets aft and three forward, the second from each end firing over its neighbour,
     // the third from the bow trained aft. Each house from its outline on the plan, the rangefinder's arms across
     // the backs of the first, second and fourth; heights from the side view.

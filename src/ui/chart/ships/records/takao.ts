@@ -49,6 +49,9 @@ function boat(from: Point, to: Point, half: number, z0: number, z: number): Part
   return { kind: 'block', poly: [[r(x0 + nx), r(y0 + ny)], [r(x1 + nx), r(y1 + ny)], [r(x1 - nx), r(y1 - ny)], [r(x0 - nx), r(y0 - ny)]], z0, z, colour: 'boat' }
 }
 
+const LINOLEUM =
+  "the Imperial Navy's practice for her cruisers' weather decks, as Alexpl's colour drawing of the heavy cruiser Suzuya in 1944 shows it (Wikimedia Commons, CC BY-SA 3.0; `mogami-aircraft-cruiser.ts`): brown linoleum from end to end, bare steel round the anchor gear and over her last few feet aft. The manual's plan doesn't show her decks' finish, and no colour drawing of her class was found"
+
 export const takao: ShipRecord = {
   name: 'Takao class',
   asOf: 'as in the manual of October 1942',
@@ -59,11 +62,14 @@ export const takao: ShipRecord = {
     // The upper deck from end to end (the side view's deck line, 16 feet at the stern and 18 amidships and
     // forward), and the shelter deck over the middle of her, plated flush with her side from abaft the funnels to
     // the bridge, its front cut back either side of the bridge.
-    { kind: 'deck', id: 'upper', surface: 'planking', z0: 16, z: 18, hull: { from: 0, to: 100, inset: 0.1 } },
+    { kind: 'deck', id: 'upper', surface: 'linoleum', z0: 16, z: 18, hull: { from: 0, to: 100, inset: 0.1 }, offPlan: { plan: 'added', what: 'its linoleum', source: LINOLEUM } },
+    { kind: 'deck', id: 'stern', surface: 'steel', z0: 16, z: 18.05, hull: { from: 0, to: 4.2, inset: 0.1 }, offPlan: { plan: 'added', what: 'its bare steel', source: LINOLEUM } },
+    { kind: 'deck', id: 'bow', surface: 'steel', z0: 16, z: 18.05, hull: { from: 89, to: 100, inset: 0.1 }, offPlan: { plan: 'added', what: 'its bare steel', source: LINOLEUM } },
     {
       kind: 'deck',
       id: 'shelter',
-      surface: 'steel',
+      surface: 'linoleum',
+      offPlan: { plan: 'added', what: 'its linoleum', source: LINOLEUM },
       z0: 18,
       z: 24.6,
       half: [[41.2, 0], [41.2, 5], [63.3, 5], [66.9, 1.5], [67, 0]],
@@ -88,11 +94,12 @@ export const takao: ShipRecord = {
     { kind: 'line', on: 'upper', points: [[89, 0], [88.3, 2.9]] },
     { kind: 'block', rect: [89.6, 90.9, -1.5, 1.5], z0: 18, z: 19.5, colour: 'steel', receives: true },
     { kind: 'block', circle: [90.1, 0.85, 0.3], z0: 19.5, z: 20.5, colour: 'upperLight', mirror: true },
-    { kind: 'chain', on: 'upper', points: [[91, -0.75], [95.5, -1]] },
-    { kind: 'chain', on: 'upper', points: [[91, 0.8], [95.5, 1.15]] },
-    { kind: 'hatch', on: 'upper', rect: [95.5, 96.6, -0.15, 0.3] },
-    { kind: 'dots', on: 'upper', at: [[92.4, -2.2], [92.8, -2.2], [92.3, 2.2], [92.9, 2.2], [3.1, -1.3], [3.5, -1.3], [3.2, 1.4], [3.7, 1.45]], r: 0.13 },
-    { kind: 'dots', on: 'upper', at: [[4.1, 0]], r: 0.3, light: true },
+    { kind: 'chain', on: 'bow', points: [[91, -0.75], [95.5, -1]] },
+    { kind: 'chain', on: 'bow', points: [[91, 0.8], [95.5, 1.15]] },
+    { kind: 'hatch', on: 'bow', rect: [95.5, 96.6, -0.15, 0.3] },
+    { kind: 'dots', on: 'bow', at: [[92.4, -2.2], [92.8, -2.2], [92.3, 2.2], [92.9, 2.2]], r: 0.13 },
+    { kind: 'dots', on: 'stern', at: [[3.1, -1.3], [3.5, -1.3], [3.2, 1.4], [3.7, 1.45]], r: 0.13 },
+    { kind: 'dots', on: 'stern', at: [[4.1, 0]], r: 0.3, light: true },
     // The main battery: two turrets aft and three forward, the second from each end firing over its neighbour,
     // the third from the bow trained aft. Each house from its outline on the plan, its rangefinder's arms across
     // its back; heights from the side view.
