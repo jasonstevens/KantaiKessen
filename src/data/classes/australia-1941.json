@@ -105,7 +105,15 @@
       "antiAircraft": true
     }
   ],
-  "torpedoes": [],
+  "torpedoes": [
+    {
+      "torpedo": "rn-21in-mark-vii",
+      "mounts": 2,
+      "tubes": 4,
+      "placing": "sides",
+      "reloads": 0
+    }
+  ],
   "aircraft": {
     "carried": 1,
     "catapults": 1,
@@ -119,5 +127,5 @@
     "John Brown & Co., HMAS Australia, general arrangement as fitted (1928), and her later profile (114A/193): National Archives of Australia, series MP551/1.",
     "ONI 201 (August 1942), as printed in FM 30-50 (1943): \"AUSTRALIA - the only unit with pole masts and her heavy A.A. battery mounted on the main deck\"."
   ],
-  "notes": "Australia as she went to war with Japan, to her refit of October 1942, after which she is the australia class: her hull, belt, machinery, main battery, twin 4-inch Mark XVI mounts and Walrus as there. Her light guns by Navypedia: the one quadruple pom-pom of her 1939 modernisation (replaced by two eight-barrelled pom-poms in October 1942), four single 2-pounders and two quadruple 0.5-inch machine guns (both kept until late 1943). Its place on her isn't given in any source found; it is taken as on the centre line, which is UNSURE. The sources differ on her torpedo tubes: Navypedia has them off in December 1940, in her refit at Liverpool of November and December 1940 (Wikipedia), and Cassells and Wikipedia in 1942. Navypedia is followed, as for the rest of her fit, so she carries none here; if Cassells is right she had eight 21-inch tubes until 1942. Her radar is her ship record's, fitted from March 1942. Everything else, and its sources and caveats, as the australia class."
+  "notes": "Australia as she went to war with Japan, to her refit of October 1942, after which she is the australia class: her hull, belt, machinery, main battery, twin 4-inch Mark XVI mounts and Walrus as there. Her light guns by Navypedia: the one quadruple pom-pom of her 1939 modernisation (replaced by two eight-barrelled pom-poms in October 1942), four single 2-pounders and two quadruple 0.5-inch machine guns (both kept until late 1943). Its place on her isn't given in any source found; it is taken as on the centre line, which is UNSURE. The sources differ on her torpedo tubes. Cassells (The Capital Ships, p. 21) and Gillett (Australian and New Zealand Warships 1914-1945, p. 86), both via Wikipedia, \"HMAS Australia (D84)\", have them removed in 1942; Navypedia has them off in December 1940, in her refit at Liverpool of November and December 1940, but its same line also gives her twin 4-inch mounts then, which Bastock, Jeremey (Cockatoo Island, pp. 117-118) and Gillett put in her Cockatoo modernisation of 1938-39, so that line looks to gather earlier changes under a later date. The two printed works are followed: she carries her two quadruple 21-inch sets (Mark VII torpedoes, as Canberra's) until 1942. No source found gives the month or yard; they are taken off in her refit of October 1942 with the pom-poms (UNSURE: any time in 1942). Her radar is her ship record's, fitted from March 1942. Everything else, and its sources and caveats, as the australia class."
 }
