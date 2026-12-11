@@ -5,16 +5,17 @@
   "commissioned": "1944-09-30",
   "joins": {
     "date": "1944-09-30",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "nagasaki",
+    "fix": "recorded"
   },
   "fate": {
-    "kind": "scuttled",
+    "kind": "sunk",
     "date": "1944-12-15",
-    "how": "Heavy damaged by USN aircraft at Calayan, 15 December 1944"
+    "how": "Sunk by US carrier aircraft north of Calayan Island"
   },
   "sources": [
-    "Wikipedia, \"Type D escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Type D escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort CD-54: Tabular Record of Movement\", http://www.combinedfleet.com/CD-54_t.htm: her yard, completion and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "She joins on the day she was completed, at Nagasaki, where her record of movement has her completed (built by Mitsubishi at Nagasaki). The Wikipedia source had her heavily damaged and scuttled; her record of movement has Task Force 38's aircraft sink her, and is followed."
 }

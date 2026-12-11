@@ -5,16 +5,17 @@
   "commissioned": "1944-07-31",
   "joins": {
     "date": "1944-07-31",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "kobe",
+    "fix": "recorded"
   },
   "fate": {
-    "kind": "sunk",
+    "kind": "scuttled",
     "date": "1945-01-12",
-    "how": "Sunk by USN aircraft off Cape Padaran, 12 January 1945"
+    "how": "Damaged by US carrier aircraft off Cape Padaran, beached and blown up by her crew"
   },
   "sources": [
-    "Wikipedia, \"Type C escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Type C escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort CD-43: Tabular Record of Movement\", http://www.combinedfleet.com/CD-43_t.htm: her yard, completion and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "She joins on the day she was completed, at Kobe, where her record of movement has her completed (built by Mitsubishi at Kobe). The Wikipedia source had her sunk; her record of movement has her beached and blown up by her crew, so scuttled."
 }

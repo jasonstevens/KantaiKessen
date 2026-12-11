@@ -5,16 +5,17 @@
   "commissioned": "1944-03-07",
   "joins": {
     "date": "1944-03-07",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "yokosuka",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
     "date": "1945-07-28",
-    "how": "Sunk by Royal Navy aircraft at Toba, 28 July 1945"
+    "how": "Wrecked by US carrier aircraft at Toba on 25 July 1945 and sunk by British carrier aircraft in Ise Bay"
   },
   "sources": [
-    "Wikipedia, \"Type D escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Type D escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort CD-4: Tabular Record of Movement\", http://www.combinedfleet.com/CD-4_t.htm: her yard, completion and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "She joins on the day she was completed, at Yokosuka, where her record of movement has her completed (built by Yokosuka Navy Yard)."
 }

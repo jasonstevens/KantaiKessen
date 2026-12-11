@@ -5,16 +5,17 @@
   "commissioned": "1944-08-10",
   "joins": {
     "date": "1944-08-10",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "kobe",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
     "date": "1944-11-25",
-    "how": "Sunk by USS Hardhead at west of Corregidor, 25 November 1944"
+    "how": "Torpedoed by USS Hardhead west of Luzon"
   },
   "sources": [
-    "Wikipedia, \"Type D escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Type D escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort CD-38: Tabular Record of Movement\", http://www.combinedfleet.com/CD-38_t.htm: her yard, completion and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "She joins on the day she was completed, at Kobe, where her record of movement has her completed (built by Kawasaki at Kobe)."
 }

@@ -5,16 +5,17 @@
   "commissioned": "1944-03-15",
   "joins": {
     "date": "1944-03-15",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "yokosuka",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
     "date": "1945-08-13",
-    "how": "Sunk by USS Atule at south of Hidaka, 13 August 1945"
+    "how": "Torpedoed by USS Atule off Hokkaido"
   },
   "sources": [
-    "Wikipedia, \"Type D escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Type D escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort CD-6: Tabular Record of Movement\", http://www.combinedfleet.com/CD-6_t.htm: her yard, completion and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "She joins on the day she was completed, at Yokosuka, where her record of movement has her completed (built by Yokosuka Navy Yard). Her record of movement also has her \"completed\" on 20 January 1944, before her equipping officer was appointed; the day she was completed and registered, 15 March 1944, is taken."
 }

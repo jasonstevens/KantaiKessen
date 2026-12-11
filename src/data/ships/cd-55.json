@@ -2,17 +2,20 @@
   "name": "CD-55",
   "class": "type-c-escort",
   "navy": "japan",
-  "commissioned": "1944-12-20",
+  "commissioned": "1944-12-22",
   "joins": {
-    "date": "1944-12-20",
-    "base": "kure",
-    "fix": "estimated"
+    "date": "1944-12-22",
+    "base": "yokosuka",
+    "fix": "recorded"
   },
   "fate": {
-    "kind": "survived"
+    "kind": "survived",
+    "date": "1945-10-05",
+    "how": "Ceded to the United Kingdom, 1947, and scrapped"
   },
   "sources": [
-    "Wikipedia, \"Type C escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Type C escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort CD-55: Tabular Record of Movement\", http://www.combinedfleet.com/CD-55_t.htm: her yard, completion and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "She joins on the day she was completed, at Yokosuka, where her record of movement has her completed (built by Nippon Kokan at Tsurumi; Yokosuka is the nearest base). Her record of movement has her completed on 22 December 1944; the Wikipedia source has 20 December 1944. The record of movement is followed. The fate date is her removal from the Navy List."
 }

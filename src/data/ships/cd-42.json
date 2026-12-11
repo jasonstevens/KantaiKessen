@@ -5,8 +5,8 @@
   "commissioned": "1944-08-25",
   "joins": {
     "date": "1944-08-25",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "nagasaki",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
@@ -14,7 +14,8 @@
     "how": "Sunk by USS Puffer to northwest of Agunijima Island, 10 January 1945"
   },
   "sources": [
-    "Wikipedia, \"Type D escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Type D escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort CD-42: Tabular Record of Movement\", http://www.combinedfleet.com/CD-42_t.htm: her yard, completion and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "She joins on the day she was completed, at Nagasaki, where her record of movement has her completed (built by Mitsubishi at Nagasaki)."
 }

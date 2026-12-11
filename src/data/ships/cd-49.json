@@ -5,14 +5,17 @@
   "commissioned": "1944-11-16",
   "joins": {
     "date": "1944-11-16",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "yokosuka",
+    "fix": "recorded"
   },
   "fate": {
-    "kind": "survived"
+    "kind": "survived",
+    "date": "1945-11-30",
+    "how": "Ceded to the United States, 1947, and scrapped at Shimizu"
   },
   "sources": [
-    "Wikipedia, \"Type C escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Type C escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort CD-49: Tabular Record of Movement\", http://www.combinedfleet.com/CD-49_t.htm: her yard, completion and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "She joins on the day she was completed, at Yokosuka, where her record of movement has her completed (built by Nippon Kokan at Tsurumi; Yokosuka is the nearest base). The fate date is her removal from the Navy List."
 }

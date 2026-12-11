@@ -5,14 +5,17 @@
   "commissioned": "1945-02-09",
   "joins": {
     "date": "1945-02-09",
-    "base": "kure",
+    "base": "osaka",
     "fix": "estimated"
   },
   "fate": {
-    "kind": "survived"
+    "kind": "survived",
+    "date": "1945-11-30",
+    "how": "Mined off Futaoi-jima, 10 April 1945; scrapped at Nagasaki, 1948"
   },
   "sources": [
-    "Wikipedia, \"Type D escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Type D escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort CD-124: Tabular Record of Movement\", http://www.combinedfleet.com/CD-124_t.htm: her yard and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "She joins on the day she commissioned (the Wikipedia source), at Osaka, the nearest base to her yard (Kawasaki at Senshu, her record of movement). UNSURE: her record of movement has her laid down on 10 May 1944 and completed on 24 October 1944, the same days at the same yard as CD-112's, and nothing between October 1944 and April 1945; the days look copied, so the Wikipedia source's 9 February 1945 is kept, estimated. The fate date is her removal from the Navy List."
 }

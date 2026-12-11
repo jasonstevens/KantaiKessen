@@ -5,14 +5,17 @@
   "commissioned": "1944-12-23",
   "joins": {
     "date": "1944-12-23",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "maizuru",
+    "fix": "recorded"
   },
   "fate": {
-    "kind": "survived"
+    "kind": "constructiveLoss",
+    "date": "1945-07-28",
+    "how": "Burnt out by British and US carrier aircraft, run aground and abandoned off Owase; scrapped, 1948"
   },
   "sources": [
-    "Wikipedia, \"Type C escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Type C escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort CD-45: Tabular Record of Movement\", http://www.combinedfleet.com/CD-45_t.htm: her yard, completion and fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "She joins on the day she was completed, at Maizuru, where her record of movement has her completed (built by Nihonkai Dock at Toyama; Maizuru is the nearest base). Toyama is mapped to Maizuru, the nearest base by sea. The Wikipedia source had her survive; her record of movement has her run aground burning and abandoned on 28 July 1945, never repaired and scrapped at Owase, so a constructive loss."
 }
