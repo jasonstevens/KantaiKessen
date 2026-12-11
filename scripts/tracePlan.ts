@@ -1111,11 +1111,11 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
-  oyodo: {
+  'oyodo-1944': {
     // NH 86298 (Naval History and Heritage Command, on Wikimedia Commons; public domain): a line drawing of her plan
-    // and profile as completed. The photograph turned 0.33 degrees level, the plan and the profile cut to the same
+    // and profile in her fit of 1944 (the short catapult, twelve triple 25 mm). The photograph turned 0.33 degrees level, the plan and the profile cut to the same
     // columns, the bow-on view drawn over her stern in the profile painted out. Full size.
-    file: 'oyodo-commons-1943.png',
+    file: 'oyodo-1944-commons-1944.png',
     // Her centre line, midway between her sides along her length.
     centre: 263,
     blur: 1,

@@ -3,8 +3,17 @@ import type { Part, Point, ShipRecord } from '../record.ts'
 /**
  * Oyodo, from NH 86298, "OYODO (Japanese light cruiser, 1942-1945)": a plan and elevation of her (and an exploded
  * view of her superstructure, not used) photographed by the Naval History and Heritage Command, its maker unknown;
- * public domain as the NHHC holds it (Wikimedia Commons; `art/plans/README.md`). Oyodo as completed, February 1943:
- * the long catapult on her quarterdeck and the hangar forward of it.
+ * public domain as the NHHC holds it (Wikimedia Commons; `art/plans/README.md`).
+ *
+ * The drawing is of her after her refit at Yokosuka of March 1944 as the Combined Fleet's flagship, not as completed,
+ * though NHHC's title gives her service dates only: its catapult is about 19 m long (9.5 to 19.2 hundredths of her
+ * length), the standard catapult that replaced her 44.5 m one in that refit (Wikipedia (Japanese), "大淀 (軽巡洋艦)",
+ * after 鈴木範樹, "軽巡『大淀』に装備された航空兵装", and 世界の艦船's 近代巡洋艦史), and it draws twelve triple 25 mm
+ * mounts, her count after that refit (combinedfleet.com, "IJN Oyodo: Tabular Record of Movement": six triples and
+ * eleven singles added, 47 barrels), where she was completed with six. The hangar is drawn as it stood, its outside
+ * unchanged when it became the staff's quarters. The Imperial Navy's own outboard profile of her as completed (National
+ * Diet Library, CPD-1 reel R05, frames 101-102) draws the long catapult reaching from near her stern to the hangar.
+ * So `oyodo1944` below is the drawing as traced, and her record as completed (`oyodo`) is put together from it.
  *
  * A clean line drawing with a 50 m scale bar (27.7 pixels to the metre; she is 5,385 pixels long, 192 m). Her hull is
  * the tracer's outline of the plan (`scripts/tracePlan.ts`), the side fittings that stand out over it taken off;
@@ -12,15 +21,8 @@ import type { Part, Point, ShipRecord } from '../record.ts'
  * the turrets from their houses' outlines and where their barrels end, the hangar's outline, the funnel's mouth and
  * casing, the twin 10 cm mounts' sponsons, the triple 25 mm mounts, the bridge level by level from the outlines the
  * plan draws one inside another. Heights are from the drawing's elevation, cut to the plan's columns, above her
- * waterline (the foot of her boot-topping) at the same scale, 8.55 pixels to the foot. The drawing's side view was
- * checked against the Imperial Navy's own 1/100 outboard profile of her as completed (National Diet Library, CPD-1
- * reel R05, frames 101-102, white lines on a dark film): it shows the same layout, the big catapult and the hangar,
- * and its stations (the foremast, the funnel, the searchlight tower, the mainmast, each against her ends) agree with
- * the drawing's to within about 3 per cent of her length, as far as they can be read at the film's preview size.
- *
- * She was refitted at Yokosuka in 1944 (from about March) as the Combined Fleet's flagship: the hangar became the
- * staff's quarters and offices, the long catapult gave way to a standard 19.4 m one, and light guns and radar were
- * added. This record is the 1943 fit only.
+ * waterline (the foot of her boot-topping) at the same scale, 8.55 pixels to the foot. The eleven single 25 mm of
+ * 1944 are not drawn: the drawing doesn't show them. Her radar is her own (`sensors`), not drawn.
  *
  * The drawing gives her decks no finish, so they follow the practice of the other Imperial Navy cruisers (`LINOLEUM`).
  */
@@ -53,9 +55,9 @@ function twin(x: number, y: number, muzzle: number): Part[] {
 const LINOLEUM =
   "the Imperial Navy's practice for her cruisers' weather decks and superstructure decks, as Alexpl's colour drawing of the heavy cruiser Suzuya in 1944 shows it (Wikimedia Commons, CC BY-SA 3.0; `mogami-aircraft-cruiser.ts`), and as the other light cruisers' records lay it (`nagara.ts`): brown linoleum, with bare steel round the anchor gear and at her stern. NH 86298 gives her decks no finish"
 
-export const oyodo: ShipRecord = {
-  name: 'Oyodo',
-  asOf: 'as completed in February 1943, from NH 86298',
+export const oyodo1944: ShipRecord = {
+  name: 'Oyodo (1944)',
+  asOf: 'after her refit at Yokosuka, March 1944, from NH 86298',
   planLengthFt: 630,
   hull: [
     [0, 0], [0.5, 1.0], [2, 1.89], [4, 2.4], [6, 2.75], [8, 3.0], [10, 3.21], [14, 3.53], [18, 3.76], [30, 4.14], [38, 4.23], [46, 4.25], [56, 4.19], [60, 4.14], [66, 4.04],
@@ -142,5 +144,45 @@ export const oyodo: ShipRecord = {
     { kind: 'chain', on: 'bow', points: [[89.6, -0.46], [96.7, -1.16]] },
     { kind: 'chain', on: 'bow', points: [[89.6, 0.46], [96.7, 1.16]] },
     { kind: 'dots', on: 'bow', at: [[93.6, -2.33], [94.0, -2.33], [93.6, 2.33], [94.0, 2.33], [97.4, -0.1], [97.85, -0.1]], r: 0.18 },
+  ],
+}
+
+const CATAPULT_1943 = 'her catapult as completed, 44.5 m long on the centre line of her quarterdeck (Wikipedia (Japanese), "大淀 (軽巡洋艦)", after 世界の艦船\'s 近代巡洋艦史 and 鈴木範樹, "軽巡『大淀』に装備された航空兵装"), reaching from near her stern to the hangar as the Imperial Navy\'s outboard profile of her as completed draws it (National Diet Library, CPD-1 reel R05, frame 102); its after end placed so it stops short of the hangar'
+const REFIT_1944 = 'her refit at Yokosuka of March 1944, which replaced the long catapult with a standard one and added six triple and eleven single 25 mm (combinedfleet.com, "IJN Oyodo: Tabular Record of Movement"; Wikipedia (Japanese), "大淀 (軽巡洋艦)")'
+
+/** What the 1944 refit put on her quarterdeck: the short catapult, its turntable, the deckhouses fore and aft of it with their 25 mm. */
+function isQuarterdeck1944(p: Part): boolean {
+  if (p.kind === 'catapult') return true
+  if (p.kind === 'block' && (p.id === 'afterHouse' || p.circle?.[0] === 13.09 || p.rect?.[0] === 19.42)) return true
+  return (p.kind === 'tub' || p.kind === 'mount') && ((p.kind === 'tub' ? p.x : p.rect[0] + 0.45) === 8.17)
+}
+
+/** The six triple 25 mm on the hangar's roof. */
+function isHangarRoofMount(p: Part): boolean {
+  const x = p.kind === 'tub' ? p.x : p.kind === 'mount' ? p.rect[0] + 0.45 : undefined
+  return x !== undefined && [31.97, 37.27, 42.02].some((each) => Math.abs(each - x) < 0.01)
+}
+
+const roofOff = { what: 'the six triple 25 mm mounts on the hangar\'s roof, three a side', at: [31.2, 42.8, -2.5, 2.5] as [number, number, number, number] }
+
+/**
+ * Oyodo as completed, February 1943, put together from the 1944 drawing: the long catapult in place of the short one
+ * and its deckhouses, and six triple 25 mm, her number as completed (her record of movement; Lacroix and Wells p. 627;
+ * Navypedia). Which six of the drawing's twelve she had then no source found says: the six on the hangar's roof are
+ * left out, judging the roof the likeliest place for mounts added later, and the after deckhouse's pair goes with
+ * the 1944 catapult; that leaves four of her six drawn, the pairs abaft the hangar and on the bridge (UNSURE).
+ */
+export const oyodo: ShipRecord = {
+  ...oyodo1944,
+  name: 'Oyodo',
+  asOf: 'as completed in February 1943: put together from NH 86298 (her 1944 fit) with the long catapult and six triple 25 mm',
+  parts: [
+    ...oyodo1944.parts.filter((p) => !isQuarterdeck1944(p) && !isHangarRoofMount(p)),
+    { kind: 'catapult', x0: 7.2, x1: 30.4, y: 0, width: 0.74, z: 22, offPlan: { plan: 'differs', drawn: 'the standard catapult of 1944, 9.47 to 19.23, on its turntable, with deckhouses fore and aft', source: CATAPULT_1943 } },
+  ],
+  leftOut: [
+    ...(oyodo1944.leftOut ?? []),
+    { what: 'the short catapult, its turntable and the deckhouses fore and aft of it, with the triple 25 mm a side on the after one', at: [5.4, 25.4, -3.1, 3.1], source: REFIT_1944 },
+    { ...roofOff, source: `${REFIT_1944}: six of the drawing's twelve triples were added then; the roof's six are taken as those (UNSURE: no source found places them)` },
   ],
 }

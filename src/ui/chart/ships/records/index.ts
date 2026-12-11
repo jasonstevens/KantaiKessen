@@ -85,7 +85,7 @@ import { northCarolina } from './north-carolina.ts'
 import { northampton } from './northampton.ts'
 import { omaha } from './omaha.ts'
 import { omahaTenGun } from './omaha-ten-gun.ts'
-import { oyodo } from './oyodo.ts'
+import { oyodo, oyodo1944 } from './oyodo.ts'
 import { pennsylvania } from './pennsylvania.ts'
 import { pennsylvania1943 } from './pennsylvania-1943.ts'
 import { pensacola } from './pensacola.ts'
@@ -226,6 +226,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   omaha,
   'omaha-ten-gun': omahaTenGun,
   oyodo,
+  'oyodo-1944': oyodo1944,
   pennsylvania,
   pensacola,
   perth,

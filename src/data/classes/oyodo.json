@@ -10,7 +10,7 @@
   "dimensions": {
     "lengthM": 192,
     "beamM": 16.6,
-    "draughtM": 5.9
+    "draughtM": 5.95
   },
   "machinery": {
     "shaftHorsepower": 110000,
@@ -19,15 +19,15 @@
     "maxSpeedKnots": 35
   },
   "fuel": {
-    "tons": 2360,
+    "tons": 2445,
     "enduranceNmi": 10600,
     "atKnots": 18
   },
   "armour": {
     "belt": 60,
-    "deck": 30,
-    "turretFace": 25,
-    "barbette": 25,
+    "deck": 50,
+    "turretFace": 30,
+    "barbette": 30,
     "conningTower": 40
   },
   "layout": {
@@ -81,8 +81,10 @@
   },
   "crew": 782,
   "sources": [
-    "Wikipedia, \"Japanese cruiser Ōyodo\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia, \"Japanese cruiser Ōyodo\", and the works it cites: 8,164 tons standard and 11,433 full load, 192 m, 5.95 m draught, 110,000 shp on four shafts with six boilers, 35 knots, 10,600 nmi at 18 knots; belt 60 mm, deck 30-50 mm, turrets and barbettes 25-30 mm, conning tower 40 mm; two triple 15.5 cm, four twin 10 cm and six triple 25 mm as completed.",
+    "Navypedia (navypedia.org), \"OYODO light cruiser (1943)\" (read from the Internet Archive copy of 19 December 2024): 192.1 m overall, 16.6 m beam, 5.95 m draught; 2,445 tons of oil; belt 60 mm over the machinery and 75-40 mm over the magazines, deck 30-28 mm and 50 mm; six triple 25 mm as completed; in March 1944 the catapult replaced, six triple and eleven single 25 mm and two Type 22 radars added; ten more singles in October 1944. (Its 8,534 tons standard is the Agano class's full load and is not followed.)",
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Oyodo: Tabular Record of Movement\" (oyodo_t.htm): her refit at Yokosuka, 6 to 31 March 1944, as the Combined Fleet's flagship: the hangar made the crew's quarters, a shorter catapult and two E13A1 in place of the six E15K1 she was designed for, six triple and eleven single 25 mm added, 47 barrels in all, a Type 22 radar.",
+    "Wikipedia (Japanese), \"大淀 (軽巡洋艦)\", and the works it cites: 25 mm as completed six triples (Lacroix and Wells p. 627; the official plan book draws twins); twelve triple and eleven single after the A-Go operation (世界巡洋艦物語 pp. 354, 356); her catapult 44.5 m as completed and a standard Kure Type 2 Model 5 after the refit (鈴木範樹); two E13A1 actually carried."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "Oyodo as completed, 28 February 1943: six triple 25 mm (her record of movement's total after the refit less what it added; Lacroix and Wells p. 627; Navypedia; the English article), as the entry from memory had them. NH 86298, the drawing her record was traced from, is of her 1944 fit (its twelve triples and short catapult), so it is not against this. The official plan book shows her 25 mm as twins (the Japanese article): the three sources giving triples are followed. Designed for six E15K1 reconnaissance floatplanes on the long catapult, she carried two E13A1 (the Japanese article; her record of movement: the E15K1 were never delivered), as here. Armour is the greatest thicknesses of the English article (deck 50 mm and turrets and barbettes 30 mm over the magazines and at their faces; the entry from memory had 30 and 25); fuel and draught Navypedia's. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind (UNSURE). Radar is her own (`sensors`)."
 }
