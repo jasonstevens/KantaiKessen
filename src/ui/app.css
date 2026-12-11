@@ -3229,3 +3229,15 @@ button.setup-gallery:hover {
   align-items: center;
   gap: 7px;
 }
+/* With the flags in, the bar's controls sit a little closer so it stays one row at 1440 wide. */
+.gallery-segments button {
+  gap: 6px;
+  padding-left: 9px;
+  padding-right: 9px;
+}
+.gallery-select {
+  min-width: 11em;
+}
+.gallery-bar {
+  gap: 8px 10px;
+}
