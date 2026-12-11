@@ -6,15 +6,16 @@
   "joins": {
     "date": "1945-02-13",
     "base": "kure",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
     "date": "1945-07-14",
-    "how": "Sunk by USN aircraft at Muroran, 14 July 1945"
+    "how": "Sunk by Task Force 38 carrier aircraft off Muroran"
   },
   "sources": [
-    "Wikipedia, \"Type C escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Type C escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort CD-65: Tabular Record of Movement\", https://www.combinedfleet.com/CD-65_t.htm: completion, first assignment, fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement (combinedfleet.com): completed at the Nipponkai Dock on 13 February 1945, attached to the Sasebo Naval District and assigned to the Kure Guard Unit: she joins at Kure."
 }

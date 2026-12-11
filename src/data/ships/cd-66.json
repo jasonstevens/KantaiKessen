@@ -6,15 +6,16 @@
   "joins": {
     "date": "1944-10-21",
     "base": "kure",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
     "date": "1945-03-13",
-    "how": "Sunk by USN aircraft off Shantou, 13 March 1945"
+    "how": "Bombed by USAAF B-25s of the 14th Air Force off Swatow"
   },
   "sources": [
-    "Wikipedia, \"Type D escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Type D escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort CD-66: Tabular Record of Movement\", https://www.combinedfleet.com/CD-66_t.htm: completion, first assignment, fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement (combinedfleet.com): completed at Mitsubishi, Nagasaki, on 21 October 1944, attached to the Sasebo Naval District and assigned to the Kure Guard Force (training at Saeki): she joins at Kure. Sunk by B-25s of the 341st Bomb Group, not by US Navy aircraft as the data had it."
 }

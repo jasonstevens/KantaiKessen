@@ -2,19 +2,20 @@
   "name": "CD-64",
   "class": "type-d-escort",
   "navy": "japan",
-  "commissioned": "1944-10-15",
+  "commissioned": "1944-10-19",
   "joins": {
-    "date": "1944-10-15",
+    "date": "1944-10-19",
     "base": "kure",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
     "date": "1944-12-03",
-    "how": "Sunk by USS Pipefish at east of Hainan Island, 3 December 1944"
+    "how": "Torpedoed by USS Pipefish east of Hainan"
   },
   "sources": [
-    "Wikipedia, \"Type D escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Type D escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort CD-64: Tabular Record of Movement\", https://www.combinedfleet.com/CD-64_t.htm: completion, first assignment, fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement (combinedfleet.com): completed at Mitsubishi, Nagasaki, on 19 October 1944 (not 15 October), attached to the Sasebo Naval District and assigned to the Kure Guard Force: she joins at Kure."
 }

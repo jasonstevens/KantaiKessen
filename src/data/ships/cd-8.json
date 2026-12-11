@@ -6,13 +6,16 @@
   "joins": {
     "date": "1944-02-29",
     "base": "kure",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "fate": {
-    "kind": "survived"
+    "kind": "survived",
+    "date": "1945-10-05",
+    "how": "Struck in October 1945; a repatriation ship, ceded to the United Kingdom in 1947 and scrapped"
   },
   "sources": [
-    "Wikipedia, \"Type D escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Type D escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort CD-8: Tabular Record of Movement\", https://www.combinedfleet.com/CD-8_t.htm: completion, first assignment, fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement (combinedfleet.com): completed at Mitsubishi, Nagasaki, on 29 February 1944, attached to the Sasebo Naval District and assigned to the Kure Guard Force, working up at Saeki: she joins at Kure."
 }

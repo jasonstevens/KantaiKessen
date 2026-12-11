@@ -5,14 +5,17 @@
   "commissioned": "1944-09-15",
   "joins": {
     "date": "1944-09-15",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "maizuru",
+    "fix": "recorded"
   },
   "fate": {
-    "kind": "survived"
+    "kind": "survived",
+    "date": "1947-03-05",
+    "how": "Mined off Cape St Jacques on 9 February 1945; at Saigon at the surrender, struck in 1947 and scrapped there"
   },
   "sources": [
-    "Wikipedia, \"Type C escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Type C escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort CD-61: Tabular Record of Movement\", https://www.combinedfleet.com/CD-61_t.htm: completion, first assignment, fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement (combinedfleet.com): completed at the Maizuru Navy Yard on 15 September 1944; it names no district or guard force, so she joins at Maizuru, her yard. Her first sailing it records is from Moji on 15 November 1944."
 }

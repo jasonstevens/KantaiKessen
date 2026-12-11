@@ -6,15 +6,16 @@
   "joins": {
     "date": "1945-04-05",
     "base": "kure",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
     "date": "1945-04-16",
-    "how": "Sunk by USS Sunfish at southeast of Iwate, 16 April 1945"
+    "how": "Torpedoed by USS Sunfish off Kamaishi"
   },
   "sources": [
-    "Wikipedia, \"Type C escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Type C escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort CD-73: Tabular Record of Movement\", https://www.combinedfleet.com/CD-73_t.htm: completion, first assignment, fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement (combinedfleet.com): completed at Nippon Kokan, Tsurumi, on 5 April 1945 and attached to the Kure Naval District: she joins at Kure."
 }

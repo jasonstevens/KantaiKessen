@@ -5,14 +5,17 @@
   "commissioned": "1944-12-20",
   "joins": {
     "date": "1944-12-20",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "maizuru",
+    "fix": "recorded"
   },
   "fate": {
-    "kind": "survived"
+    "kind": "sunk",
+    "date": "1945-03-16",
+    "how": "Bombed by USAAF B-24s off Hainan on 8 March 1945; broke in two and sank under tow off Hong Kong"
   },
   "sources": [
-    "Wikipedia, \"Type C escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Type C escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort CD-69: Tabular Record of Movement\", https://www.combinedfleet.com/CD-69_t.htm: completion, first assignment, fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement (combinedfleet.com): completed at Mitsubishi, Kobe, on 20 December 1944 and registered in the Maizuru Naval District: she joins at Maizuru. She was lost in March 1945 (the data had her surviving)."
 }

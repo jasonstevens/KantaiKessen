@@ -5,15 +5,17 @@
   "commissioned": "1944-12-23",
   "joins": {
     "date": "1944-12-23",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "nagasaki",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "survived",
-    "how": "Ceded to the Soviet Union"
+    "date": "1945-11-03",
+    "how": "Struck in November 1945; a minesweeper under the occupation, ceded to the Soviet Union in 1947"
   },
   "sources": [
-    "Wikipedia, \"Japanese escort ship CD-76 (1944)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese escort ship CD-76 (1944)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Escort CD-76: Tabular Record of Movement\", https://www.combinedfleet.com/CD-76_t.htm: completion, first assignment, fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement (combinedfleet.com): completed at Mitsubishi, Nagasaki, on 23 December 1944; it names no district or guard force, so she joins at Nagasaki, her yard (she was training at Saeki by February 1945)."
 }

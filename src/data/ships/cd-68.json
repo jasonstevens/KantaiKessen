@@ -5,16 +5,17 @@
   "commissioned": "1944-11-20",
   "joins": {
     "date": "1944-11-20",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "kobe",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
     "date": "1945-03-24",
-    "how": "Sunk by USN aircraft to west of Amami Ōshima, 24 March 1945"
+    "how": "Sunk by Task Group 58.1 carrier aircraft near Amami-Oshima"
   },
   "sources": [
-    "Wikipedia, \"Type D escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Type D escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort CD-68: Tabular Record of Movement\", https://www.combinedfleet.com/CD-68_t.htm: completion, first assignment, fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement (combinedfleet.com): completed at Kawasaki, Kobe, on 20 November 1944; it names no district or guard force, so she joins at Kobe, her yard."
 }

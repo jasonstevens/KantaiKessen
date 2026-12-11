@@ -5,16 +5,17 @@
   "commissioned": "1945-04-21",
   "joins": {
     "date": "1945-04-21",
-    "base": "kure",
-    "fix": "estimated"
+    "base": "maizuru",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "scuttled",
     "date": "1945-08-10",
-    "how": "Scuttled after running aground"
+    "how": "Ran aground leaving Wakkanai, perhaps mined, and scuttled"
   },
   "sources": [
-    "Wikipedia, \"Japanese escort ship CD-75\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese escort ship CD-75\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Escort CD-75: Tabular Record of Movement\", https://www.combinedfleet.com/CD-75_t.htm: completion, first assignment, fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement (combinedfleet.com): completed at the Nipponkai yard, Toyama, on 21 April 1945; it names no district or guard force, so she joins at Maizuru, the nearest base by sea to her yard (she served from Maizuru and Nanao)."
 }

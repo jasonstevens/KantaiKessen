@@ -6,15 +6,16 @@
   "joins": {
     "date": "1944-03-10",
     "base": "kure",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "fate": {
     "kind": "sunk",
     "date": "1944-11-14",
-    "how": "Sunk by USS Ray  west of Vigan City, 14 November 1944"
+    "how": "Torpedoed by USS Ray off Cape Bolinao, Luzon"
   },
   "sources": [
-    "Wikipedia, \"Type C escort ship\", and the works it cites: completion and fate from the article's table of ships."
+    "Wikipedia, \"Type C escort ship\", and the works it cites: completion and fate from the article's table of ships.",
+    "combinedfleet.com, \"IJN Escort CD-7: Tabular Record of Movement\", https://www.combinedfleet.com/CD-7_t.htm: completion, first assignment, fate."
   ],
-  "notes": "She joins on the day she commissioned, at Kure for want of her own yard: UNSURE."
+  "notes": "Her record of movement (combinedfleet.com): completed at Nippon Kokan, Tsurumi, on 10 March 1944, attached to the Kure Naval District and assigned to the 11th Surface Escort Division: she joins at Kure."
 }
