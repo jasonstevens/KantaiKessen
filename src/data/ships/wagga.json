@@ -6,13 +6,14 @@
   "joins": {
     "date": "1942-12-18",
     "base": "sydney",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "fate": {
-    "kind": "survived"
+    "kind": "survived",
+    "date": "1945-11-28"
   },
   "sources": [
-    "Wikipedia, \"HMAS Wagga\", and the works it cites: commissioning and fate from the article's summary box."
-  ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+    "Wikipedia, \"HMAS Wagga\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Sea Power Centre – Australia, ship history \"HMAS Wagga\" (seapower.navy.gov.au/history/units/hmas-wagga): commissioned at Sydney on 18 December 1942, the day and place she joined; paid off 1945-11-28."
+  ]
 }

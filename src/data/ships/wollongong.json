@@ -4,9 +4,12 @@
   "navy": "australia",
   "commissioned": "1941-10-23",
   "fate": {
-    "kind": "survived"
+    "kind": "survived",
+    "date": "1946-02-11"
   },
   "sources": [
-    "Wikipedia, \"HMAS Wollongong (J172)\", and the works it cites: commissioning and fate from the article's summary box."
-  ]
+    "Wikipedia, \"HMAS Wollongong (J172)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Sea Power Centre – Australia, ship history \"HMAS Wollongong (I)\" (seapower.navy.gov.au/history/units/hmas-wollongong-i): left Darwin 11 January 1942 for Singapore and Singapore 6 February, then to Fremantle after the fall of Java; left Fremantle 14 September 1942 for Diego Garcia and the Eastern Fleet; at Kilindini by November 1942; the Mediterranean to September 1943; refit at Fremantle from 16 May 1944; paid off 11 February 1946. Admiralty Eastern Fleet War Diaries (naval-history.net, xDKWD-EF1942a/b, EF1943a/b, EF1945): left Suez 26 September 1943; Bombay with convoy AB 16 on 17 October 1943; sailed from Trincomalee 26 January 1945."
+  ],
+  "notes": "Out of the chart from about October 1942 (to Kilindini; the day she left Diego Garcia is UNSURE) to 17 October 1943 (East Africa, the Gulf, the Mediterranean for Sicily). The data has no way to show a ship away for a time, so she is kept in it throughout."
 }

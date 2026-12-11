@@ -5,14 +5,15 @@
   "commissioned": "1943-03-24",
   "joins": {
     "date": "1943-03-24",
-    "base": "sydney",
-    "fix": "estimated"
+    "base": "brisbane",
+    "fix": "recorded"
   },
   "fate": {
-    "kind": "survived"
+    "kind": "survived",
+    "date": "1946-01-25"
   },
   "sources": [
-    "Wikipedia, \"HMAS Fremantle (J246)\", and the works it cites: commissioning and fate from the article's summary box."
-  ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+    "Wikipedia, \"HMAS Fremantle (J246)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Sea Power Centre – Australia, ship history \"HMAS Fremantle (I)\" (seapower.navy.gov.au/history/units/hmas-fremantle-i): commissioned at Brisbane on 24 March 1943, the day and place she joined; paid off 1946-01-25."
+  ]
 }

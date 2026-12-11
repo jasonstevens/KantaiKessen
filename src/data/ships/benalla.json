@@ -5,14 +5,15 @@
   "commissioned": "1943-04-27",
   "joins": {
     "date": "1943-04-27",
-    "base": "sydney",
-    "fix": "estimated"
+    "base": "melbourne",
+    "fix": "recorded"
   },
   "fate": {
-    "kind": "survived"
+    "kind": "survived",
+    "date": "1946-01-28"
   },
   "sources": [
-    "Wikipedia, \"HMAS Benalla (J323)\", and the works it cites: commissioning and fate from the article's summary box."
-  ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+    "Wikipedia, \"HMAS Benalla (J323)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Sea Power Centre – Australia, ship history \"HMAS Benalla (I)\" (seapower.navy.gov.au/history/units/hmas-benalla-i): commissioned at Melbourne on 27 April 1943, the day and place she joined; paid off 1946-01-28."
+  ]
 }

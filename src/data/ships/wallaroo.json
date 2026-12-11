@@ -6,13 +6,15 @@
   "joins": {
     "date": "1942-07-15",
     "base": "sydney",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "fate": {
-    "kind": "survived"
+    "kind": "sunk",
+    "date": "1943-06-11",
+    "how": "Sunk in collision with the Liberty ship Henry Gilbert Costin west of Fremantle"
   },
   "sources": [
-    "Wikipedia, \"HMAS Wallaroo\", and the works it cites: commissioning and fate from the article's summary box."
-  ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+    "Wikipedia, \"HMAS Wallaroo\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Sea Power Centre – Australia, ship history \"HMAS Wallaroo\" (seapower.navy.gov.au/history/units/hmas-wallaroo): commissioned at Sydney on 15 July 1942, the day and place she joined; her loss."
+  ]
 }

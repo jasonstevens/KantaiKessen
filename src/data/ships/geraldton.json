@@ -4,9 +4,12 @@
   "navy": "australia",
   "commissioned": "1942-04-06",
   "fate": {
-    "kind": "survived"
+    "kind": "survived",
+    "date": "1946-06-14"
   },
   "sources": [
-    "Wikipedia, \"HMAS Geraldton (J178)\", and the works it cites: commissioning and fate from the article's summary box."
-  ]
+    "Wikipedia, \"HMAS Geraldton (J178)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Sea Power Centre – Australia, ship history \"HMAS Geraldton (I)\" (seapower.navy.gov.au/history/units/hmas-geraldton-i): left Fremantle 26 July 1942 and reached Addu Atoll 8 August, then Colombo; Bombay-Persian Gulf convoys from 6 September 1942; the Mediterranean May-September 1943 (Sicily); paid off at Colombo 14 June 1946. Admiralty Eastern Fleet War Diaries (naval-history.net, xDKWD-EF1942a/b, EF1943a/b, EF1945): left Suez 26 September 1943; Bombay with convoy AB 16 on 17 October 1943; sailed from Trincomalee for Australia 26 January 1945."
+  ],
+  "notes": "Out of the chart from about May to 17 October 1943 (the Mediterranean for Sicily) and on runs to the Persian Gulf and Aden in 1942-44. The data has no way to show a ship away for a time, so she is kept in it throughout."
 }

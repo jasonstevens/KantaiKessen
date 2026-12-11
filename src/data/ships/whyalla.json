@@ -3,10 +3,17 @@
   "class": "bathurst",
   "navy": "australia",
   "commissioned": "1942-01-08",
+  "joins": {
+    "date": "1942-01-08",
+    "base": "adelaide",
+    "fix": "recorded"
+  },
   "fate": {
-    "kind": "survived"
+    "kind": "survived",
+    "date": "1946-05-16"
   },
   "sources": [
-    "Wikipedia, \"HMAS Whyalla (J153)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HMAS Whyalla (J153)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Sea Power Centre – Australia, ship history \"HMAS Whyalla (I)\" (seapower.navy.gov.au/history/units/hmas-whyalla-i): commissioned at Whyalla on 8 January 1942 (Adelaide the nearest base in the data), the day and place she joined; in Sydney Harbour for the midget submarine attack of 31 May 1942 and an escort of the first coastal convoys from 8 June; paid off 16 May 1946."
   ]
 }

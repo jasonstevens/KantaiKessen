@@ -5,14 +5,17 @@
   "commissioned": "1942-06-13",
   "joins": {
     "date": "1942-06-13",
-    "base": "sydney",
-    "fix": "estimated"
+    "base": "brisbane",
+    "fix": "recorded"
   },
   "fate": {
-    "kind": "survived"
+    "kind": "survived",
+    "date": "1946-07-05"
   },
   "sources": [
-    "Wikipedia, \"HMAS Ipswich (J186)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HMAS Ipswich (J186)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Sea Power Centre – Australia, ship history \"HMAS Ipswich (I)\" (seapower.navy.gov.au/history/units/hmas-ipswich-i): commissioned at Brisbane on 13 June 1942, the day and place she joined; paid off 1946-07-05.",
+    "Sea Power Centre – Australia, ship history \"HMAS Ipswich (I)\" (seapower.navy.gov.au/history/units/hmas-ipswich-i): left Fremantle for Kilindini 3 November 1942 (the Royal Navy Research Archive's page on Cairns gives 16 October; the history and Wikipedia are followed); left Bandar Abbas 25 March 1943 for Bombay; the Mediterranean May-October 1943; began her passage home 21 January 1945 (the war diary has her in the group sailing from Trincomalee on the 26th; UNSURE which). Admiralty Eastern Fleet War Diaries (naval-history.net, xDKWD-EF1942a/b, EF1943a/b, EF1945): Bombay with convoy AB 20S on 19 November 1943."
   ],
-  "notes": "The day she joined the theatre is an estimate: four months after she commissioned, her article giving no day. UNSURE."
+  "notes": "Out of the theatre from 3 November 1942 (sailed from Fremantle for Kilindini) to early April 1943, and again from about 22 April 1943 (the Persian Gulf, Aden, and the Mediterranean for Sicily) until she reached Bombay on 19 November 1943; the data has no way to show a ship away for a time, so she is kept in it throughout."
 }

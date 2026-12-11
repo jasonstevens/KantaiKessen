@@ -4,9 +4,12 @@
   "navy": "australia",
   "commissioned": "1940-12-06",
   "fate": {
-    "kind": "survived"
+    "kind": "survived",
+    "date": "1946-09-27"
   },
   "sources": [
-    "Wikipedia, \"HMAS Bathurst (J158)\", and the works it cites: commissioning and fate from the article's summary box."
-  ]
+    "Wikipedia, \"HMAS Bathurst (J158)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Sea Power Centre – Australia, ship history \"HMAS Bathurst (I)\" (seapower.navy.gov.au/history/units/hmas-bathurst-i): on Red Sea and Gulf of Tadjoura blockade patrol until 16 December 1941, and at Colombo on 29 December; at Colombo or Bombay in 1942-43; sailed from Colombo for Australia on 29 August 1944 and reached Fremantle on 20 September (Wikipedia gives 7 August; the history is followed); placed in reserve 27 September 1946."
+  ],
+  "notes": "Outside the chart when the war opened (the Red Sea). With the Eastern Fleet she made many convoy runs from Bombay to the Persian Gulf and Aden, outside it (Aden 5 February to Bombay 15 March 1943, Admiralty Eastern Fleet War Diaries (naval-history.net, xDKWD-EF1942a/b, EF1943a/b, EF1945)). The data has no way to show a ship away for a time, so she is kept in it throughout."
 }

@@ -3,12 +3,18 @@
   "class": "bathurst",
   "navy": "australia",
   "commissioned": "1942-01-16",
+  "joins": {
+    "date": "1942-01-16",
+    "base": "melbourne",
+    "fix": "recorded"
+  },
   "fate": {
     "kind": "sunk",
     "date": "1944-10-18",
     "how": "Lost following a collision"
   },
   "sources": [
-    "Wikipedia, \"HMAS Geelong (J201)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HMAS Geelong (J201)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Sea Power Centre – Australia, ship history \"HMAS Geelong (I)\" (seapower.navy.gov.au/history/units/hmas-geelong-i): commissioned at Melbourne on 16 January 1942, the day and place she joined; lost on 18 October 1944 in collision with the US tanker York north of Langemak, New Guinea (the history of Ararat gives the night of the 19th; Geelong's own is followed)."
   ]
 }

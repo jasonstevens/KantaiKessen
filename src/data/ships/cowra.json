@@ -6,13 +6,14 @@
   "joins": {
     "date": "1943-10-08",
     "base": "sydney",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "fate": {
-    "kind": "survived"
+    "kind": "survived",
+    "date": "1946-12-04"
   },
   "sources": [
-    "Wikipedia, \"HMAS Cowra\", and the works it cites: commissioning and fate from the article's summary box."
-  ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+    "Wikipedia, \"HMAS Cowra\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Sea Power Centre – Australia, ship history \"HMAS Cowra\" (seapower.navy.gov.au/history/units/hmas-cowra): commissioned on 8 October 1943, the place not stated (built by Poole & Steel, Balmain: Sydney taken), the day and place she joined; paid off 1946-12-04."
+  ]
 }

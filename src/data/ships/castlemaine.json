@@ -5,14 +5,15 @@
   "commissioned": "1942-06-17",
   "joins": {
     "date": "1942-06-17",
-    "base": "sydney",
-    "fix": "estimated"
+    "base": "melbourne",
+    "fix": "recorded"
   },
   "fate": {
-    "kind": "survived"
+    "kind": "survived",
+    "date": "1945-12-14"
   },
   "sources": [
-    "Wikipedia, \"HMAS Castlemaine\", and the works it cites: commissioning and fate from the article's summary box."
-  ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+    "Wikipedia, \"HMAS Castlemaine\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Sea Power Centre – Australia, ship history \"HMAS Castlemaine\" (seapower.navy.gov.au/history/units/hmas-castlemaine): commissioned at Melbourne on 17 June 1942, the day and place she joined; paid off 1945-12-14."
+  ]
 }

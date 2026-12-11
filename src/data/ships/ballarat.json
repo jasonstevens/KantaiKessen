@@ -4,9 +4,11 @@
   "navy": "australia",
   "commissioned": "1941-08-30",
   "fate": {
-    "kind": "survived"
+    "kind": "survived",
+    "date": "1946-09-27"
   },
   "sources": [
-    "Wikipedia, \"HMAS Ballarat (J184)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HMAS Ballarat (J184)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Sea Power Centre – Australia, ship history \"HMAS Ballarat (I)\" (seapower.navy.gov.au/history/units/hmas-ballarat-i): arrived at Darwin on 8 December 1941 towing an oil lighter; Batavia, Singapore, Sumatra and Java in early 1942; paid off 27 September 1946."
   ]
 }

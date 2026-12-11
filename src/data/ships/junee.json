@@ -6,13 +6,14 @@
   "joins": {
     "date": "1944-04-11",
     "base": "sydney",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "fate": {
-    "kind": "survived"
+    "kind": "survived",
+    "date": "1946-01-21"
   },
   "sources": [
-    "Wikipedia, \"HMAS Junee\", and the works it cites: commissioning and fate from the article's summary box."
-  ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+    "Wikipedia, \"HMAS Junee\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Sea Power Centre – Australia, ship history \"HMAS Junee\" (seapower.navy.gov.au/history/units/hmas-junee): commissioned at Sydney on 11 April 1944, the day and place she joined; paid off 1946-01-21."
+  ]
 }

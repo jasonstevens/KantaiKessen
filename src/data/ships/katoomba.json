@@ -4,9 +4,11 @@
   "navy": "australia",
   "commissioned": "1941-12-17",
   "fate": {
-    "kind": "survived"
+    "kind": "survived",
+    "date": "1948-08-02"
   },
   "sources": [
-    "Wikipedia, \"HMAS Katoomba\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HMAS Katoomba\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Sea Power Centre – Australia, ship history \"HMAS Katoomba\" (seapower.navy.gov.au/history/units/hmas-katoomba): commissioned 17 December 1941; reached Darwin 19 January 1942; at Darwin in its floating dock after a collision on 22 January; New Guinea convoys from 28 June 1942; paid off 2 August 1948."
   ]
 }

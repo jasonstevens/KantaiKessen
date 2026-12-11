@@ -4,9 +4,12 @@
   "navy": "australia",
   "commissioned": "1942-01-26",
   "fate": {
-    "kind": "survived"
+    "kind": "survived",
+    "date": "1946-07-12"
   },
   "sources": [
-    "Wikipedia, \"HMAS Cessnock (J175)\", and the works it cites: commissioning and fate from the article's summary box."
-  ]
+    "Wikipedia, \"HMAS Cessnock (J175)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Sea Power Centre – Australia, ship history \"HMAS Cessnock (I)\" (seapower.navy.gov.au/history/units/hmas-cessnock-i): sailed from Fremantle 23 November 1942 for the Eastern Fleet; at Bombay about 8 April 1943; the Mediterranean from May to September 1943 (Sicily); at Bombay again 9 November 1943; sailed from Trincomalee 26 January 1945 and reached Fremantle 6 February; paid off 12 July 1946. Admiralty Eastern Fleet War Diaries (naval-history.net, xDKWD-EF1942a/b, EF1943a/b, EF1945): Diego Garcia 7-8 December 1942, then the Seychelles and Kilindini; left Suez 26 September 1943; Bombay with convoy PB 62 on 9 November 1943."
+  ],
+  "notes": "Out of the chart from 8 December 1942 (from Diego Garcia for the Seychelles and Kilindini) to about 8 April 1943, and from late April to 9 November 1943 (Aden, the Mediterranean), and on runs to the Persian Gulf and Aden in 1944. The data has no way to show a ship away for a time, so she is kept in it throughout."
 }

@@ -6,13 +6,13 @@
   "joins": {
     "date": "1942-11-06",
     "base": "sydney",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "fate": {
     "kind": "survived"
   },
   "sources": [
-    "Wikipedia, \"HMAS Latrobe\", and the works it cites: commissioning and fate from the article's summary box."
-  ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+    "Wikipedia, \"HMAS Latrobe\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Sea Power Centre – Australia, ship history \"HMAS Latrobe\" (seapower.navy.gov.au/history/units/hmas-latrobe): commissioned at Sydney on 6 November 1942, the day and place she joined; paid off 1953-03-13."
+  ]
 }

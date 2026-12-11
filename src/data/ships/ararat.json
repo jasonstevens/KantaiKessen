@@ -5,14 +5,15 @@
   "commissioned": "1943-06-16",
   "joins": {
     "date": "1943-06-16",
-    "base": "sydney",
-    "fix": "estimated"
+    "base": "brisbane",
+    "fix": "recorded"
   },
   "fate": {
-    "kind": "survived"
+    "kind": "survived",
+    "date": "1947-04-11"
   },
   "sources": [
-    "Wikipedia, \"HMAS Ararat (K34)\", and the works it cites: commissioning and fate from the article's summary box."
-  ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+    "Wikipedia, \"HMAS Ararat (K34)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Sea Power Centre – Australia, ship history \"HMAS Ararat (I)\" (seapower.navy.gov.au/history/units/hmas-ararat-i): commissioned at Brisbane on 16 June 1943, the day and place she joined; paid off 1947-04-11."
+  ]
 }

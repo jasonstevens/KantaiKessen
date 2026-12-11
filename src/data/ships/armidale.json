@@ -6,13 +6,15 @@
   "joins": {
     "date": "1942-06-11",
     "base": "sydney",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "fate": {
-    "kind": "survived"
+    "kind": "sunk",
+    "date": "1942-12-01",
+    "how": "Torpedoed by Japanese aircraft south-south-east of Betano, Timor"
   },
   "sources": [
-    "Wikipedia, \"HMAS Armidale (J240)\", and the works it cites: commissioning and fate from the article's summary box."
-  ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+    "Wikipedia, \"HMAS Armidale (J240)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Sea Power Centre – Australia, ship history \"HMAS Armidale (I)\" (seapower.navy.gov.au/history/units/hmas-armidale-i): commissioned at Sydney on 11 June 1942, the day and place she joined; her loss."
+  ]
 }

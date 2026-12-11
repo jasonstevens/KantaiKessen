@@ -5,14 +5,15 @@
   "commissioned": "1943-02-01",
   "joins": {
     "date": "1943-02-01",
-    "base": "sydney",
-    "fix": "estimated"
+    "base": "melbourne",
+    "fix": "recorded"
   },
   "fate": {
-    "kind": "survived"
+    "kind": "survived",
+    "date": "1946-05-10"
   },
   "sources": [
-    "Wikipedia, \"HMAS Shepparton (J248)\", and the works it cites: commissioning and fate from the article's summary box."
-  ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+    "Wikipedia, \"HMAS Shepparton (J248)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Sea Power Centre – Australia, ship history \"HMAS Shepparton (I)\" (seapower.navy.gov.au/history/units/hmas-shepparton-i): commissioned at Melbourne on 1 February 1943, the day and place she joined; paid off 1946-05-10."
+  ]
 }

@@ -4,9 +4,11 @@
   "navy": "australia",
   "commissioned": "1942-01-06",
   "fate": {
-    "kind": "survived"
+    "kind": "survived",
+    "date": "1945-11-27"
   },
   "sources": [
-    "Wikipedia, \"HMAS Colac\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HMAS Colac\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Sea Power Centre – Australia, ship history \"HMAS Colac\" (seapower.navy.gov.au/history/units/hmas-colac): commissioned at Sydney 6 January 1942; Townsville-New Guinea escort in mid-1942; paid off 27 November 1945."
   ]
 }

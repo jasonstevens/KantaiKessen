@@ -4,9 +4,11 @@
   "navy": "australia",
   "commissioned": "1941-11-22",
   "fate": {
-    "kind": "survived"
+    "kind": "survived",
+    "date": "1948-06-30"
   },
   "sources": [
-    "Wikipedia, \"HMAS Deloraine\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HMAS Deloraine\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Sea Power Centre – Australia, ship history \"HMAS Deloraine\" (seapower.navy.gov.au/history/units/hmas-deloraine): commissioned at Sydney 22 November 1941; sailed for Darwin 26 December and arrived 7 January 1942; Darwin-Thursday Island escort \"until June\", back to Sydney in July 1942; paid off 30 June 1948."
   ]
 }

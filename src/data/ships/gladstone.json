@@ -5,14 +5,14 @@
   "commissioned": "1943-03-22",
   "joins": {
     "date": "1943-03-22",
-    "base": "sydney",
-    "fix": "estimated"
+    "base": "brisbane",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "survived"
   },
   "sources": [
-    "Wikipedia, \"HMAS Gladstone (J324)\", and the works it cites: commissioning and fate from the article's summary box."
-  ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+    "Wikipedia, \"HMAS Gladstone (J324)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Sea Power Centre – Australia, ship history \"HMAS Gladstone (I)\" (seapower.navy.gov.au/history/units/hmas-gladstone-i): commissioned at Maryborough, Queensland, on 22 March 1943 (Brisbane the nearest base in the data), the day and place she joined; paid off 1956-07-16."
+  ]
 }

@@ -5,14 +5,15 @@
   "commissioned": "1942-10-10",
   "joins": {
     "date": "1942-10-10",
-    "base": "sydney",
-    "fix": "estimated"
+    "base": "adelaide",
+    "fix": "recorded"
   },
   "fate": {
-    "kind": "survived"
+    "kind": "survived",
+    "date": "1946-04-05"
   },
   "sources": [
-    "Wikipedia, \"HMAS Pirie (J189)\", and the works it cites: commissioning and fate from the article's summary box."
-  ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+    "Wikipedia, \"HMAS Pirie (J189)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Sea Power Centre – Australia, ship history \"HMAS Pirie (I)\" (seapower.navy.gov.au/history/units/hmas-pirie-i): commissioned at Whyalla on 10 October 1942 (Adelaide the nearest base in the data), the day and place she joined; paid off 1946-04-05."
+  ]
 }

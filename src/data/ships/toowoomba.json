@@ -4,9 +4,12 @@
   "navy": "australia",
   "commissioned": "1941-10-09",
   "fate": {
-    "kind": "survived"
+    "kind": "survived",
+    "date": "1946-07-05"
   },
   "sources": [
-    "Wikipedia, \"HMAS Toowoomba (J157)\", and the works it cites: commissioning and fate from the article's summary box."
-  ]
+    "Wikipedia, \"HMAS Toowoomba (J157)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Sea Power Centre – Australia, ship history \"HMAS Toowoomba (I)\" (seapower.navy.gov.au/history/units/hmas-toowoomba-i): east coast escort when the war opened; Batavia and Singapore January-February 1942, Fremantle 10 March 1942; sailed from Fremantle 23 November 1942 for the Eastern Fleet; back at Fremantle 3 December 1944; transferred to the Netherlands at Colombo 5 July 1946. Admiralty Eastern Fleet War Diaries (naval-history.net, xDKWD-EF1942a/b, EF1943a/b, EF1945): Diego Garcia 7 December 1942, Diego Suarez 14 December; at Bombay with convoy PB 53 on 30 August 1943."
+  ],
+  "notes": "Out of the chart from about 8 December 1942 to 30 August 1943 (East Africa, Aden, the Persian Gulf), and on runs to the Gulf from Bombay after. The data has no way to show a ship away for a time, so she is kept in it throughout."
 }

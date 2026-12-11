@@ -3,10 +3,17 @@
   "class": "bathurst",
   "navy": "australia",
   "commissioned": "1942-04-09",
+  "joins": {
+    "date": "1942-04-09",
+    "base": "brisbane",
+    "fix": "recorded"
+  },
   "fate": {
     "kind": "survived"
   },
   "sources": [
-    "Wikipedia, \"HMAS Launceston (J179)\", and the works it cites: commissioning and fate from the article's summary box."
-  ]
+    "Wikipedia, \"HMAS Launceston (J179)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Sea Power Centre – Australia, ship history \"HMAS Launceston (I)\" (seapower.navy.gov.au/history/units/hmas-launceston-i): commissioned at Brisbane on 9 April 1942, the day and place she joined; paid off about March 1946, the day not given."
+  ],
+  "notes": "With the Eastern Fleet from September 1942 to September 1944, working from Bombay, Karachi and Colombo with many short convoy runs to the Persian Gulf and Aden, outside the chart; the data has no way to show a ship away for a time."
 }
