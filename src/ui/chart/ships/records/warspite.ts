@@ -90,7 +90,8 @@ export const warspite: ShipRecord = {
     { kind: 'block', rect: [34.1, 35, -0.6, 0.6], z0: 52, z: 57, colour: 'upperLight' },
     { kind: 'mast', x: 34.9, y: 0, legs: [], z: 133, platform: 0.3, platformZ: 76 },
     { kind: 'jib', from: [34.9, -1.4], to: [34.9, 1.4], z: 92, width: 0.1, light: true, casts: false },
-    // The air-warning aerial at her masthead, fitted at Puget Sound in 1941, after the plan's date.
+    // One of the two aerials of her Type 281 air-warning set, at her mainmast head, fitted at Puget Sound in 1941,
+    // after the plan's date.
     {
       kind: 'jib',
       from: [34.9, -1.4],
@@ -99,7 +100,7 @@ export const warspite: ShipRecord = {
       width: 0.15,
       light: true,
       casts: false,
-      offPlan: { plan: 'added', what: 'radar aerial (probably Type 281)', source: 'IWM A 9701 (Lt D C Oulds, 1942, Wikimedia Commons, public domain), her starboard broadside: a frame at the mainmast head, which the 1937 drawing has bare; placed at the mast, its breadth a guess' },
+      offPlan: { plan: 'added', what: 'Type 281 radar aerial', source: 'IWM A 9701 (Lt D C Oulds, 1942, Wikimedia Commons, public domain), her starboard broadside: a frame at the mainmast head, which the 1937 drawing has bare; placed at the mast, its breadth a guess; Type 281 by her refit at Puget Sound (Navypedia, "Queen Elizabeth battleships", Internet Archive copy of 8 September 2019: 12/1941, "+ ... type 271, 281, 4x 282, 284, 2x 285 radars"), whose separate transmitting and receiving aerials (Wikipedia, "Type 281 radar"), one at each masthead as the photographs show them' },
     },
     // The catapult, right across her on the deck abaft the hangars.
     { kind: 'block', rect: [38.95, 39.6, -7.1, 7.1], z0: 24, z: 26.5, colour: 'upperLight' },
@@ -165,7 +166,7 @@ export const warspite: ShipRecord = {
       width: 0.15,
       light: true,
       casts: false,
-      offPlan: { plan: 'added', what: 'radar aerial (probably Type 281)', source: '"HMS Warspite, Indian Ocean 1942" (Lt D C Oulds, IWM, 16 July 1942, Wikimedia Commons, public domain): two bars across the foremast head, fitted at Puget Sound in 1941, after the plan\'s date; placed at the mast, its breadth a guess' },
+      offPlan: { plan: 'added', what: 'Type 281 radar aerial', source: '"HMS Warspite, Indian Ocean 1942" (Lt D C Oulds, IWM, 16 July 1942, Wikimedia Commons, public domain): two bars across the foremast head, fitted at Puget Sound in 1941, after the plan\'s date; placed at the mast, its breadth a guess; Type 281 by her refit at Puget Sound (Navypedia, "Queen Elizabeth battleships", Internet Archive copy of 8 September 2019: 12/1941, "+ ... type 271, 281, 4x 282, 284, 2x 285 radars"), whose separate transmitting and receiving aerials (Wikipedia, "Type 281 radar"), one at each masthead as the photographs show them' },
     },
     { kind: 'block', circle: [58.3, 0, 0.5], z0: 108, z: 121, colour: 'upperLight' },
   ],
