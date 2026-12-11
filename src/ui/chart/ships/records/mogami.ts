@@ -9,9 +9,12 @@ import type { ShipRecord } from '../record.ts'
  * side, which the sheet's printed shadows leave clean; the port side is crossed by them); her turrets, mounts,
  * funnel, bridge levels and the smaller fittings are read edge by edge off the plan at its full size
  * (`planPatches.ts`), each turret as the plan draws it, and her heights from the sheet's side view against its
- * ruled lines. Which decks are planked and which steel the manual doesn't show: they follow Alexpl's drawing of
- * her sister Suzuya (`mogami-aircraft-cruiser.ts`), whose forward part the rebuild left as it was. A full tracing.
+ * ruled lines. Which decks are linoleum and which steel the manual doesn't show: they follow Alexpl's drawing of
+ * her sister Suzuya (`mogami-aircraft-cruiser.ts`), brown linoleum from end to end but for bare steel round the
+ * anchor gear and over her last few feet aft, and are marked `offPlan`. A full tracing.
  */
+const SUZUYA = "Alexpl's drawing of her sister Suzuya in 1944 (Wikimedia Commons, CC BY-SA 3.0; `mogami-aircraft-cruiser.ts`), which rules her decks brown linoleum from 4.2 to 88.4 hundredths of her length and draws them bare steel aft of that and forward of it"
+
 export const mogami: ShipRecord = {
   name: 'Mogami class',
   asOf: 'as in the manual of October 1942, with ten 8-inch guns',
@@ -26,13 +29,16 @@ export const mogami: ShipRecord = {
   ],
   hullZ: 15,
   parts: [
-    // The upper deck, 15 feet up: the quarterdeck, and the forecastle forward of the shelter deck, planked from the
-    // bridge to the capstans as in Suzuya's drawing; the forecastle's sheer carries it up to 24 feet at the stem.
-    { kind: 'deck', id: 'upper', surface: 'steel', z0: 13, z: 15, hull: { from: 0, to: 100, inset: 0.1 } },
+    // The upper deck, 15 feet up: the quarterdeck, and the forecastle forward of the shelter deck, linoleum from her
+    // stern's steel end to the capstans as in Suzuya's drawing; the forecastle's sheer carries it up to 24 feet at the
+    // stem, where the anchor gear stands on bare steel.
+    { kind: 'deck', id: 'upper', surface: 'linoleum', z0: 13, z: 15, hull: { from: 0, to: 100, inset: 0.1 }, offPlan: { plan: 'added', what: 'its linoleum', source: SUZUYA } },
+    { kind: 'deck', id: 'stern', surface: 'steel', z0: 13, z: 15.05, hull: { from: 0, to: 4.2, inset: 0.1 }, offPlan: { plan: 'added', what: 'its bare steel', source: SUZUYA } },
     {
       kind: 'deck',
       id: 'forecastle',
-      surface: 'planking',
+      surface: 'linoleum',
+      offPlan: { plan: 'added', what: 'its linoleum', source: SUZUYA },
       z0: 13,
       z: 15.2,
       half: [[66, 0], [66, 4.55], [69, 4.38], [72, 4.12], [75, 3.72], [79, 3.4], [83, 3.09], [86, 2.8], [88.4, 2.5], [88.4, 0]],
@@ -40,7 +46,8 @@ export const mogami: ShipRecord = {
     { kind: 'deck', id: 'bow', surface: 'steel', z0: 13, z: 18, hull: { from: 88.4, to: 100, inset: 0.05 } },
     // The bollards in pairs along her sides, and on the steel forecastle the capstans on their plate, the cables
     // running forward to the hawse pipes, and the fittings on the centre line.
-    { kind: 'dots', on: 'upper', at: [[8.25, -2.15], [8.6, -2.15], [8.25, 2.15], [8.6, 2.15], [15.95, -3.1], [16.3, -3.1], [15.95, 3.1], [16.3, 3.1], [2.05, 0]], r: 0.16 },
+    { kind: 'dots', on: 'upper', at: [[8.25, -2.15], [8.6, -2.15], [8.25, 2.15], [8.6, 2.15], [15.95, -3.1], [16.3, -3.1], [15.95, 3.1], [16.3, 3.1]], r: 0.16 },
+    { kind: 'dots', on: 'stern', at: [[2.05, 0]], r: 0.16 },
     { kind: 'dots', on: 'forecastle', at: [[78.45, -3.25], [78.8, -3.25], [78.45, 3.25], [78.8, 3.25]], r: 0.16 },
     { kind: 'hatch', on: 'bow', rect: [89.15, 90.8, -1.35, 1.35] },
     { kind: 'block', circle: [89.75, -0.45, 0.3], z0: 18, z: 19.5, colour: 'steel' },
@@ -54,7 +61,8 @@ export const mogami: ShipRecord = {
     {
       kind: 'deck',
       id: 'shelter',
-      surface: 'planking',
+      surface: 'linoleum',
+      offPlan: { plan: 'added', what: 'its linoleum', source: SUZUYA },
       z0: 15,
       z: 24,
       half: [

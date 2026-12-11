@@ -38,12 +38,13 @@ export const mogamiAircraftCruiser: ShipRecord = {
   hull: [[0, 0], [0.25, 0.42], [0.75, 0.8], [2, 1.42], [3, 1.76], [4, 2.12], [6, 2.62], [8, 2.89], [10, 3.24], [12, 3.39], [14, 3.61], [16, 3.72], [18, 3.8], [20, 4.05], [22, 4.22], [24, 4.4], [26, 4.58], [28, 4.75], [30, 4.88], [32, 5.0], [34, 5.15], [59.5, 5.15], [62.5, 5.03], [65, 4.89], [67.5, 4.68], [70, 4.5], [72, 4.35], [74, 4.15], [76, 3.92], [78, 3.66], [80, 3.4], [82, 3.18], [84, 2.98], [86, 2.8], [88, 2.7], [90, 2.5], [92, 2.28], [94, 2.03], [96, 1.7], [97.5, 1.4], [98.5, 1.08], [99.75, 0.45], [100, 0]],
   hullZ: 15,
   parts: [
-    // The upper deck: planked from the shelter deck's forward end to the steel forecastle, whose edge is the hull's.
+    // The upper deck: brown linoleum, as the drawing rules it, from the shelter deck's forward end to the steel
+    // forecastle round the anchor gear, whose edge is the hull's.
     { kind: 'deck', id: 'upper', surface: 'steel', z0: 13, z: 15, hull: { from: 0, to: 100, inset: 0.1 } },
     {
       kind: 'deck',
       id: 'forecastle',
-      surface: 'planking',
+      surface: 'linoleum',
       z0: 13,
       z: 15.2,
       half: [[66, 0], [66, 3.9], [68, 3.76], [70, 3.6], [72, 3.52], [75, 3.43], [78, 3.3], [80, 3.16], [82, 2.97], [84, 2.85], [86, 2.69], [88.4, 2.56], [88.4, 0]],
@@ -52,12 +53,12 @@ export const mogamiAircraftCruiser: ShipRecord = {
     // Her anchor cables from the capstans to the hawse pipes, on the steel forecastle.
     { kind: 'chain', on: 'bow', points: [[89.6, -0.36], [96.7, -0.62]] },
     { kind: 'chain', on: 'bow', points: [[89.6, 0.36], [96.7, 0.62]] },
-    // The shelter deck amidships, planked, 23 feet up, from the aircraft deck to the third turret, round whose
-    // barbette its forward end narrows.
+    // The shelter deck amidships, linoleum as the drawing rules it, 23 feet up, from the aircraft deck to the third
+    // turret, round whose barbette its forward end narrows.
     {
       kind: 'deck',
       id: 'shelter',
-      surface: 'planking',
+      surface: 'linoleum',
       z0: 15,
       z: 23,
       half: [[29.9, 0], [29.9, 4.2], [32, 4.35], [34, 4.5], [46, 4.5], [48, 4.3], [60, 4.15], [62, 4.07], [64, 4.0], [66.3, 3.95], [70.8, 1.6], [71.3, 0]],
