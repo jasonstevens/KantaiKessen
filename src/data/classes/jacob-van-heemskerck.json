@@ -42,7 +42,7 @@
       "name": "1",
       "gun": "rn-4in-45-mark-xvi",
       "barrels": 2,
-      "station": 0.19,
+      "station": 0.16,
       "side": "centre",
       "superfiring": false,
       "maxElevationDegrees": 80
@@ -51,7 +51,7 @@
       "name": "2",
       "gun": "rn-4in-45-mark-xvi",
       "barrels": 2,
-      "station": 0.27,
+      "station": 0.22,
       "side": "centre",
       "superfiring": true,
       "maxElevationDegrees": 80
@@ -60,8 +60,8 @@
       "name": "3",
       "gun": "rn-4in-45-mark-xvi",
       "barrels": 2,
-      "station": 0.6,
-      "side": "centre",
+      "station": 0.62,
+      "side": "port",
       "superfiring": false,
       "maxElevationDegrees": 80
     },
@@ -69,16 +69,16 @@
       "name": "4",
       "gun": "rn-4in-45-mark-xvi",
       "barrels": 2,
-      "station": 0.74,
-      "side": "centre",
-      "superfiring": true,
+      "station": 0.62,
+      "side": "starboard",
+      "superfiring": false,
       "maxElevationDegrees": 80
     },
     {
       "name": "5",
       "gun": "rn-4in-45-mark-xvi",
       "barrels": 2,
-      "station": 0.82,
+      "station": 0.87,
       "side": "centre",
       "superfiring": false,
       "maxElevationDegrees": 80
@@ -109,7 +109,10 @@
   "sources": [
     "Conway's All the World's Fighting Ships 1922-1946 (1980)",
     "netherlandsnavy.nl (Jan Visser), class pages for the Dutch cruisers. \"Tromp-class cruisers\": ten 10.2 cm Mark XVI in five twin Mark XIX mountings, one four-barrelled pom-pom, six 20 mm.",
-    "Wikipedia, \"HNLMS Jacob van Heemskerck (1939)\", and the works it cites."
+    "Wikipedia, \"HNLMS Jacob van Heemskerck (1939)\", and the works it cites.",
+    "C. W. Schedel, \"Ask Infoser\", Warship International 38:2 (2001), pp. 136-137, via Wikipedia, \"Tromp-class cruiser\": five twin 4-inch, \"three in the same location as Tromp, and a turret on each side where the torpedo tubes and aircraft were planned\".",
+    "Navypedia, Tromp light cruisers (Wayback Machine copy of 15 November 2025): her armament as completed, five twin 102 mm, one quadruple pom-pom, six Oerlikons.",
+    "Nationaal Archief, Den Haag, Ministerie van Marine: Bouwtekeningen (4.MST), inv. nr. 3492: her outboard profile, \"toestand 1940 tot 1943\"."
   ],
-  "notes": "Towed unfinished to Britain in May 1940 and completed at Portsmouth in February 1941 as an anti-aircraft cruiser with British guns and fire control, so she differs from Tromp in her whole battery. Displacement is as Wikipedia gives it (4,150 and 4,860 metric tons). Her six 20 mm were Hispano-Suiza guns at first, later Oerlikons; the Oerlikon file is used. The order of the five mountings along the hull is judged from her drawing. Fuel, endurance and armour as for Tromp. Stations along the hull are judged from profile drawings. The depth of torpedo protection and the count of machinery rooms are as near as the published plans and descriptions allow and should be read as approximate."
+  "notes": "Towed unfinished to Britain in May 1940 and completed at Portsmouth in February 1941 as an anti-aircraft cruiser with British guns and fire control, so she differs from Tromp in her whole battery. Displacement is as Wikipedia gives it (4,150 and 4,860 metric tons). Her six 20 mm were Hispano-Suiza guns at first, later Oerlikons; the Oerlikon file is used. Five twin mountings in every written source (Conway's, Navypedia, netherlandsnavy.nl, Wikipedia); her profile of 1940-43 draws four, and a quadruple pom-pom on the after house where a superfiring mount might be looked for. The two agree once the profile is read as an outboard view: Schedel (Warship International, 2001) puts three where Tromp had her turrets (two forward, one aft) and one each side amidships, where Tromp's torpedo tubes and aircraft were, so the profile's raised waist mounting is the near one of an abreast pair. Stations are measured off the profile. Fuel, endurance and armour as for Tromp. Stations along the hull are judged from profile drawings. The depth of torpedo protection and the count of machinery rooms are as near as the published plans and descriptions allow and should be read as approximate."
 }

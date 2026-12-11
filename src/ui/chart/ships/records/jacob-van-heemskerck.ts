@@ -21,8 +21,12 @@ import { TROMP_DECKS, TROMP_HULL } from './tromp.ts'
  * The profile draws four twin 4-inch mounts (on the quarterdeck, on a raised platform over the waist house, and A and
  * B forward), one four-barrelled pom-pom on the after house, the high-angle director's lattice tower abaft the boats,
  * Oerlikons in tubs at 30.9 and 43.8 hundredths of her length, two tripod masts, the black-topped funnel and the HACS
- * director over the bridge; no torpedo tubes, no aircraft. Her class data has five twin mounts; the profile has room
- * for no fifth on the centre line, and draws none abreast, which is for the coordinator to settle.
+ * director over the bridge; no torpedo tubes, no aircraft. Every written source gives her five twin mounts, and
+ * Schedel ("Ask Infoser", Warship International, 2001, pp. 136-137, via Wikipedia, "Tromp-class cruiser") says where:
+ * three where Tromp had her turrets, "and a turret on each side where the torpedo tubes and aircraft were planned".
+ * The profile, an outboard view, draws the near one of that pair; the record draws both, abreast on the raised
+ * platform at Tromp's tubes' station, their breadth judged from Tromp's tubes (`tromp.ts`), the platform widened to
+ * carry them.
  *
  * Tier: from a side view on a sister's traced hull ("Tracing tiers", tier 4 for what stands on her decks).
  */
@@ -37,6 +41,14 @@ const guess = (what: string): OffPlan => judged(what, 'its breadth judged, no pl
 function twin4in(from: number, to: number, dir: 0 | 180, length: number, z: number): Part {
   const face = dir === 0 ? to : from
   return { kind: 'mount', rect: [from, to, -1.0, 1.0], dir, barrels: [[face, -0.3], [face, 0.3]], length, z, offPlan: guess('twin 4-inch mounting') }
+}
+
+const WAIST =
+  `${PROFILE}, which draws the near one; Schedel, "Ask Infoser", Warship International 38:2 (2001), pp. 136-137, via Wikipedia, "Tromp-class cruiser": "a turret on each side where the torpedo tubes and aircraft were planned"; their breadth judged from Tromp's tubes (\`tromp.ts\`)`
+
+/** The waist's pair of twin 4-inch mountings abreast, trained forward, the starboard one mirrored to port. */
+function waistPair(from: number, to: number, y: number, length: number, z: number): Part {
+  return { kind: 'mount', rect: [from, to, y - 1.0, y + 1.0], dir: 0, barrels: [[to, y - 0.3], [to, y + 0.3]], length, z, mirror: true, offPlan: { plan: 'added', source: WAIST, what: 'twin 4-inch mounting' } }
 }
 
 /** A single Oerlikon in its tub, mirrored. */
@@ -69,9 +81,10 @@ export const jacobVanHeemskerck: ShipRecord = {
     { kind: 'block', rect: [27.6, 29.6, -0.8, 0.8], z0: 20, z: 32.5, colour: 'upper', offPlan: guess('director tower') },
     { kind: 'block', circle: [28.6, 0, 0.9], z0: 32.5, z: 36, colour: 'upperLight', offPlan: guess('high-angle director') },
     ...oerlikon(30.85, -3.3, 20, 25.8),
-    // The raised platform over the waist house, 23.2 feet up, with the twin 4-inch on it trained forward.
-    { kind: 'block', rect: [35.1, 40.7, -1.8, 1.8], z0: 20, z: 23.2, colour: 'steel', receives: true, offPlan: guess('gun platform') },
-    twin4in(37.0, 39.1, 0, 1.5, 27.6),
+    // The raised platform over the waist house, 23.2 feet up, with the pair of twin 4-inch abreast on it, trained
+    // forward, where Tromp has her torpedo tubes.
+    { kind: 'block', rect: [35.1, 40.7, -3.9, 3.9], z0: 20, z: 23.2, colour: 'steel', receives: true, offPlan: { plan: 'added', source: WAIST, what: 'gun platform' } },
+    waistPair(37.0, 39.1, 2.6, 1.5, 27.6),
     ...oerlikon(43.8, -3.6, 20, 24.7),
     // The mainmast, a tripod with its legs forward, 102 feet, and the boat crane's jib.
     { kind: 'mast', x: 46.8, y: 0, legs: [[49.9, -1.5], [49.9, 1.5]], z: 102, platform: 0.4, platformZ: 82, offPlan: guess('mainmast') },
