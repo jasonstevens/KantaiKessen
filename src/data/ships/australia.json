@@ -3,6 +3,7 @@
   "class": "australia-1941",
   "navy": "australia",
   "commissioned": "1928-04-24",
+  "leaves": "1945-05-24",
   "refits": [
     {
       "class": "australia",
@@ -30,7 +31,8 @@
     "Wikipedia, \"HMAS Australia\", and the Royal Australian Navy ship history it follows.",
     "Navypedia, Kent class heavy cruisers (Wayback Machine copy of 13 June 2026): her modernisations, 1935-1945.",
     "Sea Power Centre - Australia, HMAS Australia (II), seapower.navy.gov.au (read 12 December 2026).",
-    "R. Gillett, Australian and New Zealand Warships 1914-1945 (1983), p. 86, and V. Cassells, The Capital Ships (2000), p. 21, via Wikipedia, \"HMAS Australia (D84)\": her torpedo tubes removed in 1942."
+    "R. Gillett, Australian and New Zealand Warships 1914-1945 (1983), p. 86, and V. Cassells, The Capital Ships (2000), p. 21, via Wikipedia, \"HMAS Australia (D84)\": her torpedo tubes removed in 1942.",
+    "uboat.net, Allied Warships, \"HMAS Australia\" (uboat.net/allies/warships/ship/1173.html): ordered on 3 December 1941 to hand her convoy between St Helena and the Cape to Dorsetshire and make for Fremantle; at Sydney by 24 December, when Crace shifted his flag to her; detached from Task Force 44 for Sydney on 4 June 1942. Wikipedia, \"HMAS Australia (D84)\": sailed from Sydney on 24 May 1945 for Britain by the Panama Canal, reaching Plymouth on 2 July, and refitted there to December 1945 (naval-history.net has her under repair from April to August without the voyage; Wikipedia is followed)."
   ],
   "notes": "Her refit of October 1942 (Navypedia: two eight-barrelled pom-poms for her quadruple one; and her two quadruple torpedo tube sets off, which Cassells and Gillett date only to 1942) takes her from her 1941 fit to the australia class. No source found gives its yard or days: the Sea Power Centre's history of her (seapower.navy.gov.au, HMAS Australia (II)) names no refit between her Liverpool refit of 1940 and her repairs of 1945, and Wikipedia (after Gill, Royal Australian Navy 1942-1945, pp. 165, 171-174, 286) has her at Brisbane on 3 September 1942, at Milne Bay from the 7th, then on patrol in the Coral Sea with Task Force 44 to 10 January 1943, with a week at Sydney in late April 1942 for her port outer shaft (Jeremey, Cockatoo Island, p. 126) and a new radar at Sydney in early February 1943 (Gill, p. 287). It opens on 1 October, Navypedia's month, and its 14 days are judged for a change of light guns and tubes that a fleet base could make between patrols (UNSURE). UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

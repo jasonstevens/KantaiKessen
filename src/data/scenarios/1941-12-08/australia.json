@@ -12,9 +12,7 @@
       "base": "sydney",
       "ships": [
         "canberra",
-        "perth",
-        "stuart",
-        "voyager"
+        "perth"
       ],
       "notes": "Both lay at Sydney; they sailed together on 12 December to cover a convoy to New Caledonia and on to Brisbane."
     },
@@ -28,19 +26,7 @@
     {
       "base": "sydney",
       "ships": [
-        "kanimbla",
-        "manoora",
-        "westralia"
-      ],
-      "notes": "Placed by rule (b4): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
-    },
-    {
-      "base": "sydney",
-      "ships": [
-        "shropshire",
-        "yarra",
         "swan-grimsby",
-        "parramatta",
         "warrego",
         "deloraine",
         "lithgow",
@@ -70,6 +56,21 @@
         "warrnambool"
       ],
       "notes": "Her first three months in commission were spent on Bass Strait patrols (Sea Power Centre history); her place on the day is not recorded. UNSURE."
+    },
+    {
+      "base": "singapore",
+      "ships": [
+        "kanimbla",
+        "manoora"
+      ],
+      "notes": "Kanimbla was on passage from Penang to Singapore and Manoora sailed from Singapore for Colombo at 0615 on the 8th (Naval Historical Society of Australia)."
+    },
+    {
+      "base": "darwin",
+      "ships": [
+        "westralia"
+      ],
+      "notes": "Left Darwin for Koepang on 10 December (Wikipedia); her place on the day is not recorded. UNSURE."
     }
   ],
   "laidUp": [
@@ -78,6 +79,18 @@
       "base": "singapore",
       "until": "1942-09-29",
       "why": "In refit at Singapore, her machinery opened up; towed away in February 1942 and completed in Australia"
+    },
+    {
+      "ship": "stuart",
+      "base": "melbourne",
+      "until": "1942-04-01",
+      "why": "Refitting at Melbourne from 27 September 1941 until April 1942 (Wikipedia; Layton's dispositions of 15 December); the day she finished is not recorded, UNSURE"
+    },
+    {
+      "ship": "voyager",
+      "base": "sydney",
+      "until": "1942-03-01",
+      "why": "Refitting at Sydney from September 1941 to March 1942 (Wikipedia); the day she finished is not recorded, UNSURE"
     }
   ],
   "elsewhere": [
@@ -136,6 +149,22 @@
         "date": "1942-02-26",
         "base": "addu-atoll"
       }
+    },
+    {
+      "ship": "yarra",
+      "where": "In the Mediterranean, leaving Alexandria for the east on 9 December (Wikipedia); at Aden by the 15th (Layton's dispositions).",
+      "arrives": {
+        "date": "1941-12-30",
+        "base": "colombo"
+      }
+    },
+    {
+      "ship": "shropshire",
+      "where": "Refitting at Chatham, a Royal Navy ship until 1943.",
+      "arrives": {
+        "date": "1943-09-24",
+        "base": "fremantle"
+      }
     }
   ],
   "sources": [
@@ -144,7 +173,9 @@
     "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2 (the chronology of each ship named).",
     "Destroyers: the orders of battle for 8 December 1941 and for the Midway and Aleutians operations as given in S. E. Morison, History of United States Naval Operations in World War II, vols 3 and 4, and in the Wikipedia order-of-battle articles, as remembered.",
     "Sea Power Centre – Australia, ship histories (seapower.navy.gov.au/history/units/hmas-<name>) of each ship named.",
-    "uboat.net, Allied Warships: the dated event entries of the N-class destroyers Napier, Nizam, Nestor and Norman."
+    "uboat.net, Allied Warships: the dated event entries of the N-class destroyers Napier, Nizam, Nestor and Norman.",
+    "Admiral Layton's China Station war diary, December 1941, with the dispositions of 15 December (naval-history.net, xDKWD-EF1941ChinaStation).",
+    "Naval Historical Society of Australia, day pages (navyhistory.au)."
   ],
   "notes": "Destroyers: From the orders of battle as remembered, not from each ship's record for the day; those in port are at their flotilla's base or last known port (`doc/data/sources.md`)."
 }

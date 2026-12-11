@@ -5,14 +5,14 @@
   "commissioned": "1945-04-27",
   "joins": {
     "date": "1945-04-27",
-    "base": "sydney",
-    "fix": "estimated"
+    "base": "brisbane",
+    "fix": "recorded"
   },
   "fate": {
     "kind": "survived"
   },
   "sources": [
-    "Wikipedia, \"HMAS Diamantina (K377)\", and the works it cites: commissioning and fate from the article's summary box."
-  ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+    "Wikipedia, \"HMAS Diamantina (K377)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Wikipedia, \"HMAS Diamantina (K377)\": built at Maryborough and commissioned \"at Hervey Bay on 27 April 1945\" (Brisbane the nearest base in the data)."
+  ]
 }

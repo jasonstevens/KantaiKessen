@@ -4,9 +4,12 @@
   "navy": "australia",
   "commissioned": "1935-12-19",
   "fate": {
-    "kind": "survived"
+    "kind": "sunk",
+    "date": "1942-03-04",
+    "how": "Sunk by gunfire of Japanese cruisers and destroyers south of Java"
   },
   "sources": [
-    "Wikipedia, \"HMAS Yarra (U77)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HMAS Yarra (U77)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Admiral Layton's China Station war diary (naval-history.net, xDKWD-EF1941ChinaStation): \"YARRA: Aden\" in the dispositions of 15 December 1941, and \"H.M.A.S. YARRA arrived Colombo from Mediterranean\" on 30 December 1941. Wikipedia, \"HMAS Yarra (U77)\": left Alexandria on 9 December; sunk by Atago, Takao, Maya and destroyers south of Java on 4 March 1942."
   ]
 }

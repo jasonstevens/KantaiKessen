@@ -10,6 +10,7 @@
       "days": 72
     }
   ],
+  "leaves": "1945-02-26",
   "sensors": [
     {
       "sensor": "rn-type-271",
@@ -30,7 +31,8 @@
     "Wikipedia, \"HMAS Adelaide\", and the Royal Australian Navy ship history it follows.",
     "Sea Power Centre - Australia, HMAS Adelaide (I) (navy.gov.au's copy, Wayback Machine, 2023): her refits of 1942 and 1943.",
     "Navypedia, Adelaide light cruiser (1922) (Wayback Machine copy of 23 August 2025), Modernizations: \"7/1942: + 6 x 1 - 20/70 Oerlikon Mk II/IV, type 271 radar\"; \"9/1943: - 1 x 1 - 152/45, 1 x 1 - 102/45; + 4 DCT, type 285, SC radars\".",
-    "naval-history.net, Lt Cdr G. B. Mason, \"HMAS Adelaide\": her convoys of 1942 (its addendum of convoys, \"not cross-checked\"; the first after the refit, SCHOONER, on 13 July 1942)."
+    "naval-history.net, Lt Cdr G. B. Mason, \"HMAS Adelaide\": her convoys of 1942 (its addendum of convoys, \"not cross-checked\"; the first after the refit, SCHOONER, on 13 July 1942).",
+    "uboat.net, Allied Warships, \"HMAS Adelaide\" (uboat.net/allies/warships/ship/2827.html): sailed from Sydney 29 November 1941 for Port Moresby by Brisbane, and from Darwin for Ambon on 14 December; refitting at Garden Island, Sydney, from 5 May 1942. Wikipedia, \"HMAS Adelaide (1918)\": paid off on 26 February 1945, recommissioned on 19 May only as a tender at Sydney, and paid off for good in 1946."
   ],
   "notes": "Her refit at Garden Island, Sydney, takes her to the adelaide-1942 class (six Oerlikons). The Sea Power Centre has her \"under refit at Garden Island from May to July 1942\"; Cassells (via Wikipedia, \"HMAS Adelaide (1918)\", p. 8) \"May to July 1942\", the Oerlikons fitted \"During May and June\" (p. 6); the Naval Historical Society has her in hand there on 31 May; Navypedia dates the fit 7/1942. No source found gives the days: it opens on 1 May (she was back at Sydney from her convoy from Noumea of 19 April) and its 72 days end it on 11 July, the eve of her first convoy after it in naval-history.net's list, SCHOONER of 13 July (both days UNSURE). Her radar is Navypedia's: Type 271 from that refit (its last day standing for it), and Type 285 and an American SC from her refit at Williamstown of June to September 1943 (the first of September standing for it, UNSURE). Type 285, a set laying the 4-inch anti-aircraft guns, is not in the data. This replaces the Types 273 and 284 from March 1942 she had by rule, which no source gives her."
 }

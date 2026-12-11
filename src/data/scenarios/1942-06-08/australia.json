@@ -12,10 +12,7 @@
     {
       "base": "sydney",
       "ships": [
-        "australia",
-        "stuart",
-        "voyager",
-        "arunta"
+        "australia"
       ],
       "notes": "Detached from Task Force 44 on 4 June for Sydney and a short docking; no day on which she was unable to sail is recorded, so she is shown in port."
     },
@@ -38,11 +35,6 @@
     {
       "base": "sydney",
       "ships": [
-        "shropshire",
-        "yarra",
-        "swan-grimsby",
-        "parramatta",
-        "warrego",
         "geraldton",
         "launceston",
         "bendigo",
@@ -84,6 +76,29 @@
         "colac"
       ],
       "notes": "Townsville-New Guinea escorts (Sea Power Centre histories); places on the day not recorded. UNSURE."
+    },
+    {
+      "base": "melbourne",
+      "ships": [
+        "stuart",
+        "arunta"
+      ],
+      "notes": "Escorted convoy OC 2 out of Melbourne on 13 June (uboat.net); their places on the day are not recorded. UNSURE."
+    },
+    {
+      "base": "fremantle",
+      "ships": [
+        "voyager"
+      ],
+      "notes": "Escorting out of Fremantle in May and July 1942 (uboat.net); her place on the day is not recorded. UNSURE."
+    },
+    {
+      "base": "port-moresby",
+      "ships": [
+        "swan-grimsby",
+        "warrego"
+      ],
+      "notes": "Escorting the ZK convoys from Sydney to Port Moresby at the end of May 1942 (uboat.net); their places on the day are not recorded. UNSURE."
     }
   ],
   "laidUp": [
@@ -95,9 +110,9 @@
     },
     {
       "ship": "vendetta",
-      "base": "sydney",
+      "base": "melbourne",
       "until": "1942-09-29",
-      "why": "Completing the refit begun at Singapore"
+      "why": "Completing at Williamstown, Melbourne, the refit begun at Singapore (Wikipedia)"
     }
   ],
   "elsewhere": [
@@ -128,6 +143,14 @@
     {
       "ship": "nestor",
       "where": "The eastern Mediterranean, lent from the Eastern Fleet for the Malta convoy (Operation Vigorous), in which she was lost on 16 June."
+    },
+    {
+      "ship": "shropshire",
+      "where": "The South Atlantic, a Royal Navy ship until 1943.",
+      "arrives": {
+        "date": "1943-09-24",
+        "base": "fremantle"
+      }
     }
   ],
   "sources": [

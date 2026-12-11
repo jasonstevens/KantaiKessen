@@ -6,7 +6,7 @@
   "joins": {
     "date": "1942-11-23",
     "base": "sydney",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "sensors": [
     {
@@ -19,7 +19,8 @@
     "how": "Sold for scrap"
   },
   "sources": [
-    "Wikipedia, \"HMAS Warramunga (I44)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HMAS Warramunga (I44)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Wikipedia, \"HMAS Warramunga (I44)\", infobox, and the Naval Historical Society of Australia: commissioned at Sydney on 23 November 1942 (the article's text gives 23 December, a slip)."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

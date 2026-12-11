@@ -6,7 +6,7 @@
   "joins": {
     "date": "1945-05-25",
     "base": "sydney",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "sensors": [
     {
@@ -18,7 +18,8 @@
     "kind": "survived"
   },
   "sources": [
-    "Wikipedia, \"HMAS Bataan (I91)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"HMAS Bataan (I91)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Wikipedia, \"HMAS Bataan\": commissioned at Sydney on 25 May 1945, completed 26 June."
   ],
-  "notes": "The day she joined the theatre is an estimate: four months after she commissioned, her article giving no day. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

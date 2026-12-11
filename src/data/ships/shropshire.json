@@ -4,8 +4,8 @@
   "navy": "australia",
   "commissioned": "1929-09-24",
   "joins": {
-    "date": "1943-10-02",
-    "base": "sydney",
+    "date": "1943-09-24",
+    "base": "fremantle",
     "fix": "recorded"
   },
   "sensors": [
@@ -23,7 +23,8 @@
     "how": "Transferred to RAN"
   },
   "sources": [
-    "Wikipedia, \"HMAS Shropshire\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+    "Wikipedia, \"HMAS Shropshire\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "uboat.net, Allied Warships, \"HMAS Shropshire\" (uboat.net/allies/warships/ship/1180.html): in refit at Chatham from October 1941 to March 1942, then in the South Atlantic; commissioned in the Royal Australian Navy 20 April 1943 at Chatham; left Greenock 17 August 1943 and Durban 14 September, reaching Fremantle on 24 September and Sydney on 2 October 1943. Her joining day was Sydney, 2 October."
   ],
   "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }
