@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { type ReactNode, useState } from 'react'
 import { type EnemyMark, type ShipDetail, type ShipView, type TaskForceView } from '../../sim/view.ts'
 import { formatBearing } from '../format.ts'
 import { SHIP_TYPE_LABELS } from '../labels.ts'
@@ -26,10 +26,25 @@ interface ShipPanelProps {
   onTarget: (mark: number | null) => void
   onFireTorpedoes: () => void
   onDecide: (decisionId: number, accept: boolean) => void
+  /** She is a task force by herself: her panel is the force's too, with its orders as her first tab. */
+  lone?: LoneParts | undefined
+}
+
+/** What a task force of one ship gives her panel. */
+export interface LoneParts {
+  /** Warnings, battle orders, and the port she can enter or the force she can join. */
+  actions: ReactNode
+  /** The force's functions that open as sheets. */
+  functions: ReactNode
+  /** Her orders: mission, speed and destination. */
+  orders: ReactNode
+  /** The staff mark, where the staff runs her. */
+  mark?: ReactNode
 }
 
 /** The ship panel's tabs. One per line, in the order they are shown. */
 type ShipTab =
+  | 'orders'
   | 'conn'
   | 'armament'
   | 'damage'
@@ -41,14 +56,16 @@ function markLabel(mark: EnemyMark): string {
 
 /** One ship: her state, her conn while her task force is in action, her guns and torpedoes, and her damage. */
 export function ShipPanel(props: ShipPanelProps) {
-  const { ship, taskForce, detail, marks, time } = props
+  const { ship, taskForce, detail, marks, time, lone } = props
   const battle = ship.battle
   const [course, setCourse] = useState<string>()
   const [speed, setSpeed] = useState<string>()
-  // She opens on what there is to do: her conn in action, a carrier's deck out of it, her damage otherwise.
-  const [tab, setTab] = useState<ShipTab>(battle ? 'conn' : ship.deck ? 'flightDeck' : 'damage')
+  // She opens on what there is to do: her conn in action; out of it her orders if she is a force by herself, a carrier's deck, or her damage.
+  const [tab, setTab] = useState<ShipTab>(battle ? 'conn' : lone ? 'orders' : ship.deck ? 'flightDeck' : 'damage')
   const [large, setLarge] = useState(false)
+  const named = taskForce.name !== ship.name && taskForce.name !== shipTitle(ship)
   const tabs: PanelTab<ShipTab>[] = [
+    ...(lone ? [{ id: 'orders' as const, label: 'Orders' }] : []),
     { id: 'conn', label: 'Conn' },
     { id: 'armament', label: 'Armament' },
     { id: 'damage', label: 'Damage control' },
@@ -69,18 +86,18 @@ export function ShipPanel(props: ShipPanelProps) {
   return (
     <>
     <PanelFrame
-      label="Ship"
-      back={{ label: taskForce.name, onBack: props.onBack }}
+      {...(lone ? { mark: lone.mark } : { label: 'Ship', back: { label: taskForce.name, onBack: props.onBack } })}
       title={<><ShipTypeSymbol type={ship.type} /> {shipTitle(ship)}</>}
-      sub={`${ship.className} class ${SHIP_TYPE_LABELS[ship.type].one.toLowerCase()}`}
+      sub={`${ship.className} class ${SHIP_TYPE_LABELS[ship.type].one.toLowerCase()}${lone && named ? ` · ${taskForce.name}` : ''}`}
       picture={<div className="panel-picture"><ShipPicture ship={ship} time={time} width={356} /></div>}
       tiles={[
         { label: 'Course', value: formatBearing(battle ? battle.heading : taskForce.heading) },
-        { label: 'Speed', value: `${battle ? Math.round(battle.speedKnots) : taskForce.speedKnots} knots`, ...(!battle && { note: 'with her force' }) },
+        { label: 'Speed', value: `${battle ? Math.round(battle.speedKnots) : taskForce.speedKnots} knots`, ...(!battle && !lone && { note: 'with her force' }) },
         { label: 'Fuel', value: `${fuelPercent(ship)}%` },
       ]}
       pinned={
         <>
+          {lone && <div className="panel-lone">{lone.actions}{lone.functions}</div>}
           {ship.rebuilds && ship.rebuilds.length > 0 && <div className="panel-pinned">{ship.rebuilds.map(rebuild => <p key={rebuild.class} className="hint">{rebuildNote(rebuild)}</p>)}</div>}
           {detail && detail.decisions.length > 0 && !large && <div className="panel-pinned"><Decisions detail={detail} time={time} conned={ship.conned ?? false} onDecide={props.onDecide} /></div>}
         </>
@@ -90,6 +107,7 @@ export function ShipPanel(props: ShipPanelProps) {
       onTab={setTab}
       onClose={props.onClose}
     >
+      {tab === 'orders' && lone && <div className="panel-orders">{lone.orders}</div>}
       {tab === 'conn' && (
         <>
           {!battle && <p className="hint">Her captain's orders can be given once her task force is in action: within 50 nautical miles of an enemy it knows of.</p>}

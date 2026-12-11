@@ -73,7 +73,9 @@ test('a task force is formed, divided, joined, docked, sailed, saved and loaded'
   await panel.locator('.ship-name').getByRole('checkbox').first().check()
   await panel.getByLabel('Name').fill('Detachment')
   await panel.getByRole('button', { name: 'Detach (1)' }).click()
-  await expect(panel.getByRole('heading', { level: 2 })).toHaveText('Detachment')
+  // Alone, she is shown as herself, her force's name under hers.
+  await expect(panel).toContainText('Detachment')
+  await expect(panel.getByRole('tab', { name: 'Orders' })).toBeVisible()
   await expect(forces.getByRole('button', { name: /^Anzac Squadron/ }).getByLabel(new RegExp(`^${count - 1} ships?$`))).toBeVisible()
   await panel.getByRole('button', { name: 'Join Anzac Squadron' }).click()
   await expect(panel.getByRole('heading', { level: 2 })).toHaveText('Anzac Squadron')
@@ -362,7 +364,8 @@ test('a task force that arrives off a port is offered the way in from its alert'
   await basePanel.locator('.ship-name', { hasText: 'Argonaut' }).getByRole('checkbox').check()
   await basePanel.getByLabel('Name').fill('Out and back')
   await basePanel.getByRole('button', { name: 'Form task force' }).click()
-  await expect(panel.getByRole('heading', { level: 2 })).toHaveText('Out and back')
+  await expect(panel.getByRole('heading', { level: 2 })).toContainText('USS Argonaut')
+  await expect(panel).toContainText('Out and back')
 
   // Out to open sea south-west of Oahu, where there is no port to offer.
   const speed = page.getByRole('group', { name: 'Time compression' })
