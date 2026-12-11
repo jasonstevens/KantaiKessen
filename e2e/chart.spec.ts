@@ -241,6 +241,14 @@ test('a war opens from either start date on either side, with the fleets where t
   await expect(panel).toContainText('fit for sea')
 })
 
+test('a click anywhere on a fleet base\'s flag opens the base', async ({ page }) => {
+  await startWar(page, '1941-12-08', 'japan')
+  // Truk flies the ensign, 21 pixels across at the opening zoom: a click near its fly end, well off its centre, still picks it.
+  const truk = await pagePoint(page, { lat: 7.4, lon: 151.8 })
+  await page.mouse.click(truk.x + 9, truk.y + 5)
+  await expect(page.getByRole('complementary', { name: 'Base' }).getByRole('heading', { level: 2 })).toHaveText('Truk')
+})
+
 test('the enemy is shown only as contacts, which the message log and intelligence panel lead to', async ({ page }) => {
   await startWar(page)
   const log = page.getByRole('region', { name: 'Messages' })

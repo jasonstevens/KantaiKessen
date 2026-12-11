@@ -1,6 +1,6 @@
 import { runOn } from '../air/staff.ts'
-import { timeOfDate } from '../data/check.ts'
-import type { Base, Navy, ShipType } from '../data/schema.ts'
+import { navyAt } from '../data/check.ts'
+import type { Navy, ShipType } from '../data/schema.ts'
 import type { Contact } from '../detect/contacts.ts'
 import { formTaskForce, sailTo } from '../logistics/convoy.ts'
 import { classOf } from '../logistics/fuel.ts'
@@ -104,13 +104,6 @@ const PORTS_OF: Record<Navy, readonly Navy[]> = {
 }
 /** Carriers move forward no further than this in one passage. */
 const PASSAGE_NMI = 4500
-
-/** The navy of a side that holds a base, or last held it: the latest of its owners on that side. */
-function navyAt(record: Base, side: Side, time: number): Navy | undefined {
-  let navy: Navy | undefined
-  for (const owner of record.owners) if (owner.side === side && (navy === undefined || timeOfDate(owner.from) <= time)) navy = owner.navy
-  return navy
-}
 
 /**
  * The enemy's airfields that have aircraft on them. The staff knows where his air groups are based, as it knows

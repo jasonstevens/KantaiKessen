@@ -8,6 +8,7 @@ import { inChart } from '../../sim/world/extent.ts'
 import type { Position } from '../../sim/world/geometry.ts'
 import { formatPosition } from '../format.ts'
 import { drawChart } from './draw.ts'
+import { baseMarker, markerDistance } from './baseMarker.ts'
 import { type LandPiece, type LandTile, loadCoarseLand, loadFineLand } from './land.ts'
 import { type Relief, loadRelief } from './relief.ts'
 import { formatZoom, scaleBar } from './scaleBar.ts'
@@ -44,7 +45,7 @@ interface ChartProps {
   onDestination: (position: Position, baseId: string | undefined) => void
 }
 
-/** How near the pointer must be to a task force to pick it, in pixels. */
+/** How near the pointer must be to a task force or contact to pick it, in pixels. */
 const PICK_RADIUS = 14
 /** A press that moves further than this is a drag, not a click. */
 const DRAG_THRESHOLD = 4
@@ -233,12 +234,13 @@ export function Chart(props: ChartProps) {
     const x = event.clientX - bounds.left
     const y = event.clientY - bounds.top
     let best: string | undefined
-    let bestDistance = PICK_RADIUS
+    let bestDistance = Infinity
+    // A click picks the base whose marker it is on, the one whose centre is nearest where markers overlap.
     for (const base of bases) {
       const at = project(view, base.position)
       if (!at) continue
-      const distance = Math.hypot(at.x - x, at.y - y)
-      if (distance <= bestDistance) {
+      const distance = markerDistance(baseMarker(view, base), at.x, at.y, x, y)
+      if (distance !== undefined && distance < bestDistance) {
         best = base.id
         bestDistance = distance
       }
