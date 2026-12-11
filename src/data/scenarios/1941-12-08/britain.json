@@ -391,14 +391,6 @@
       }
     },
     {
-      "ship": "sheffield",
-      "where": "home waters or the Mediterranean",
-      "arrives": {
-        "date": "1945-05-29",
-        "base": "trincomalee"
-      }
-    },
-    {
       "ship": "belfast-fiji",
       "where": "home waters or the Mediterranean",
       "arrives": {
