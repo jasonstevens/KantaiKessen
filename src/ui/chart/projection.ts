@@ -188,6 +188,15 @@ export function initialCamera(size: Size): Camera {
   return clampCamera({ ...OPENING_CENTRE, scale: (fitScale(size) * OPENING_ZOOM) / Math.cos(OPENING_CENTRE.lat * RADIANS) }, size, false)
 }
 
+/**
+ * How many times closer than its opening zoom a view is, measured along the equator in Mercator and at the centre on
+ * the globe, so it doesn't change as the chart is dragged.
+ */
+export function zoomOverOpening(view: ChartView): number {
+  const across = view.camera.scale * mix(Math.cos(view.camera.lat * RADIANS), 1, clamp(view.blend, 0, 1))
+  return across / (fitScale(view.size) * OPENING_ZOOM)
+}
+
 /** A camera after the chart is dragged by a number of pixels. */
 export function panBy(camera: Camera, size: Size, globe: boolean, dx: number, dy: number): Camera {
   const cosLat = Math.cos(camera.lat * RADIANS)

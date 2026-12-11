@@ -2,6 +2,7 @@ import { cannotRebuild, rebuildsOpen, syncRebuilds } from './logistics/rebuild.t
 import { refitDue } from './logistics/refit.ts'
 import { type Standing, standing } from './war/score.ts'
 import { shipRecord } from './data/ships.ts'
+import { navyAt } from './data/check.ts'
 import { ALONGSIDE_NMI } from './command.ts'
 import { type Condition, condition, modelOf } from './combat/damage.ts'
 import type { CompartmentKind, SystemKind } from './combat/shipModel.ts'
@@ -427,6 +428,8 @@ export interface BaseView {
   side: Side
   /** What kind of port it is, which sets how far out the chart names it. */
   port: Base['port']
+  /** The navy that holds it, by the record's owners on the side holding it; none where the record never has that side holding it. */
+  navy: Navy | undefined
   /** What can fly from it, and for the side that holds it how badly its field is cratered, 0 to 1. */
   airfield?: { land: boolean; seaplanes: boolean; damage?: number }
   /** The viewing side's ships lying there, those laid up among them. Empty at the enemy's bases. */
@@ -840,6 +843,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         position: { ...record.position },
         side: base.side,
         port: record.port,
+        navy: navyAt(record, base.side, state.time),
         ...(record.airfield && { airfield: { ...record.airfield, ...(base.side === side && { damage: base.airfieldDamage ?? 0 }) } }),
         ships: base.side === side ? own.filter(ship => ship.base === base.id).flatMap(ship => views.get(ship.id) ?? []) : [],
         ...(base.side === side && { stocks: { oilTons: Math.round(base.oilTons), suppliesTons: Math.round(base.suppliesTons), roomOilTons: roomOf(record).oilTons, roomSuppliesTons: roomOf(record).suppliesTons } }),

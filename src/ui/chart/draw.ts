@@ -7,6 +7,8 @@ import { CHART_EAST, CHART_NORTH, CHART_SOUTH, CHART_WEST, chartLon, fromChartLo
 import { type Position, destination } from '../../sim/world/geometry.ts'
 import { sunOverhead } from '../../sim/world/sky.ts'
 import { drawStaffMark } from './staffMark.ts'
+import { type BaseMarker, baseMarker } from './baseMarker.ts'
+import { drawArt } from '../symbols/flagArt.ts'
 import { forceTitle } from '../panels/ShipList.tsx'
 import type { Land, LandPiece } from './land.ts'
 import { type Relief, drawRelief, reliefShows } from './relief.ts'
@@ -53,7 +55,7 @@ const COLOURS = {
   ownFill: '#1f5a80',
   enemy: '#ff8f7a',
   enemyFill: '#7a2a1f',
-  baseEmpty: 'rgba(12, 36, 54, 0.6)',
+  inPort: '#ffffff',
   route: 'rgba(255, 255, 255, 0.9)',
   selected: '#ffdc5e',
   label: '#ffffff',
@@ -406,25 +408,86 @@ const BASE_NAME_RANK: Record<BaseView['port'], number> = {
 /** The grid's labels are written last, so any other name lying there takes the place. */
 const GRID_NAME_RANK = 9
 
-/** A base: a square in its holder's colour, filled where the viewing side has ships in it, and its name. */
-function drawBase(context: CanvasRenderingContext2D, { view, side, selectedBaseId }: ChartScene, base: BaseView): void {
+/** How far outside a base's marker the line round it is drawn when the side has ships there, and the selection's ring. */
+const IN_PORT_GAP = 1.5
+const SELECTED_GAP = 4
+
+/** A rectangle round a marker's centre, `out` pixels beyond its edge, its corners rounded as the marker's are. */
+function aroundMarker(context: CanvasRenderingContext2D, x: number, y: number, marker: BaseMarker, out: number): void {
+  context.beginPath()
+  context.roundRect(x - marker.width / 2 - out, y - marker.height / 2 - out, marker.width + out * 2, marker.height + out * 2, marker.corner > 0 ? marker.corner + out : 0)
+}
+
+/** A marker's drawing, from the context's origin, in pixels. */
+function drawMarker(context: CanvasRenderingContext2D, marker: BaseMarker): void {
+  context.scale(1 / marker.units, 1 / marker.units)
+  if (marker.flag) {
+    context.beginPath()
+    context.rect(0, 0, marker.width * marker.units, marker.height * marker.units)
+    context.clip()
+  }
+  drawArt(context, marker.art)
+}
+
+/** Faded markers drawn once as pictures, by their drawing and size in the canvas's own pixels. */
+const markerPictures = new Map<string, HTMLCanvasElement>()
+/** Kept no more than this many, as each size the chart zooms through is another. */
+const MARKER_PICTURES = 48
+
+function markerPicture(marker: BaseMarker, pixelRatio: number): HTMLCanvasElement {
+  const width = Math.max(1, Math.round(marker.width * pixelRatio))
+  const height = Math.max(1, Math.round(marker.height * pixelRatio))
+  const key = `${marker.name}|${width}|${height}`
+  let picture = markerPictures.get(key)
+  if (!picture) {
+    picture = document.createElement('canvas')
+    picture.width = width
+    picture.height = height
+    const own = picture.getContext('2d') as CanvasRenderingContext2D
+    own.scale(width / marker.width, height / marker.height)
+    drawMarker(own, marker)
+    if (markerPictures.size >= MARKER_PICTURES) markerPictures.clear()
+    markerPictures.set(key, picture)
+  }
+  return picture
+}
+
+/**
+ * A base: its navy's flag at a fleet base, its side's badge at any other, outlined in white where the viewing side
+ * has ships in it, and its name.
+ */
+function drawBase(context: CanvasRenderingContext2D, { view, selectedBaseId }: ChartScene, base: BaseView): void {
   const at = project(view, base.position)
   if (!at) return
   const { x, y } = at
-  const half = 4
-  const colour = base.side === side ? COLOURS.own : COLOURS.enemy
-  context.lineWidth = 1.5
-  context.strokeStyle = base.id === selectedBaseId ? COLOURS.selected : colour
-  context.fillStyle = base.ships.length > 0 ? colour : COLOURS.baseEmpty
-  context.fillRect(x - half, y - half, half * 2, half * 2)
-  context.strokeRect(x - half, y - half, half * 2, half * 2)
+  const marker = baseMarker(view, base)
+  if (marker.opacity < 1) {
+    // Faded as a whole, as a picture, so its field doesn't show through what is drawn on it.
+    context.globalAlpha = marker.opacity
+    context.drawImage(markerPicture(marker, context.getTransform().a), x - marker.width / 2, y - marker.height / 2, marker.width, marker.height)
+    context.globalAlpha = 1
+  } else {
+    context.save()
+    context.translate(x - marker.width / 2, y - marker.height / 2)
+    drawMarker(context, marker)
+    context.restore()
+  }
+  if (base.ships.length > 0) {
+    context.lineWidth = 1.5
+    context.strokeStyle = COLOURS.inPort
+    aroundMarker(context, x, y, marker, IN_PORT_GAP)
+    context.stroke()
+  }
   if (base.id === selectedBaseId) {
-    context.lineWidth = 1
-    context.strokeRect(x - half - 4, y - half - 4, half * 2 + 8, half * 2 + 8)
+    context.lineWidth = 1.5
+    context.strokeStyle = COLOURS.selected
+    aroundMarker(context, x, y, marker, SELECTED_GAP)
+    context.stroke()
   }
   if (view.camera.scale >= BASE_NAMES_SCALE[base.port] || base.ships.length > 0 || base.id === selectedBaseId) {
     const major = base.port === 'fleetBase'
-    names.push({ text: base.name, x: x + half + 5, y: y + 4, font: `${major ? '600 12px' : '11px'} system-ui, sans-serif`, rank: base.id === selectedBaseId ? 0 : BASE_NAME_RANK[base.port] })
+    const clear = marker.width / 2 + (base.id === selectedBaseId ? SELECTED_GAP : base.ships.length > 0 ? IN_PORT_GAP : 0)
+    names.push({ text: base.name, x: x + clear + 5, y: y + 4, font: `${major ? '600 12px' : '11px'} system-ui, sans-serif`, rank: base.id === selectedBaseId ? 0 : BASE_NAME_RANK[base.port] })
   }
 }
 
@@ -635,7 +698,9 @@ export function drawChart(context: CanvasRenderingContext2D, scene: ChartScene, 
   drawNamedParallels(context, scene, path)
   const selected = scene.taskForces.find(taskForce => taskForce.id === scene.selectedId)
   if (selected) drawRoute(context, scene, selected, path)
-  for (const base of scene.bases) drawBase(context, scene, base)
+  // The fleet bases' flags over the badges of the lesser places round them.
+  for (const base of scene.bases) if (base.port !== 'fleetBase') drawBase(context, scene, base)
+  for (const base of scene.bases) if (base.port === 'fleetBase') drawBase(context, scene, base)
   const together = new Map<string, number>()
   for (const flotilla of scene.flotillas) {
     const key = flotilla.base ?? (flotilla.taskForceId === undefined ? `f${flotilla.id}` : `t${flotilla.taskForceId}`)

@@ -28,6 +28,16 @@ export function ownerAt(base: Base, time: number): Base['owners'][number] | unde
   return owner
 }
 
+/**
+ * The navy of a side that holds a base, or last held it: the latest of its owners on that side by the time, or the
+ * first of them if none is yet. Undefined where the record has no owner on that side.
+ */
+export function navyAt(base: Base, side: Side, time: number): Navy | undefined {
+  let navy: Navy | undefined
+  for (const owner of base.owners) if (owner.side === side && (navy === undefined || timeOfDate(owner.from) <= time)) navy = owner.navy
+  return navy
+}
+
 /** The first day of the war on the chart; every base has an owner by then. */
 const WAR_OPENS = '1941-12-08'
 

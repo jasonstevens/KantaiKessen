@@ -2,12 +2,27 @@
 
 - **Setup:** choose a side and a start date, or load a saved game. Until step 4's setup screen, "New war" in the
   top bar asks for both ("Start date", "Side") and replaces the war in progress.
-- **Bases:** every base is a square on the chart in its holder's colour, filled where the player has ships in it,
-  and named by its level (the user, 5 December 2026: "we probably need to have major/minor levels for labels -
+- **Bases:** every base has a marker on the chart for its holder (as approved from the mockups, option "l"),
+  drawn by `baseMarker` in `src/ui/chart/baseMarker.ts`:
+  - A fleet base flies its navy's flag (`NAVY_FLAGS`): the Rising Sun ensign at Japan's, the White Ensign at the
+    British and Australian ones (Singapore, Trincomalee, Sydney), the Dutch flag at Surabaya, the Stars and Stripes
+    at the American ones. The navy is the latest of the base's recorded owners on the side holding it; a base taken
+    against the record, with no owner of that side, flies its side's flag (`SIDE_FLAGS`).
+  - Any other base has its side's badge, a square with rounded corners: a white sakura of five notched petals on
+    red for Japan, a white five-pointed star on dark blue for the Allies.
+  - At the opening zoom a fleet base's flag is 21 pixels across (14 high), a harbour's badge 12 pixels and an
+    anchorage's 10, drawn at 0.75 opacity. They grow as the chart closes in, easing towards twice that (1.6 times
+    at 1.8 times the opening zoom; `markerGrowth`), and never shrink below it, on the globe as in Mercator. Fleet
+    bases' flags are drawn over the badges round them.
+  - Where the player has ships in port the marker has a bright white outline; the selected base has a yellow ring
+    round it, outside that. A click anywhere on a marker (or within 2 pixels of it) picks its base.
+  - The flags and badges are drawn once, as shapes, in `src/ui/symbols/flagArt.ts`: the interface's flags
+    (`Flag.tsx`) and the chart's canvas both draw from them.
+- Bases are named by their level (the user, 5 December 2026: "we probably need to have major/minor levels for labels -
   particularly of fixed locations / etc - so our map isn't flooded when heavily zoomed out"): a fleet base at
   any zoom, in heavier type; a harbour from 24 pixels to a degree; an anchorage or airfield alone from 60 (the
   zooms are the builder's, `BASE_NAMES_SCALE` in `src/ui/chart/draw.ts`). One that holds the player's ships, or
-  is selected, is named at any zoom. Where names would overlap the greater place is written, and the grid's own
+  is selected, is named at any zoom, beside its marker and clear of it. Where names would overlap the greater place is written, and the grid's own
   labels give way to any name. Clicking one opens its panel: who holds it, its
   position, and the player's ships there by type, with those laid up and the day each is fit for sea, and for a
   ship with a rebuild open what she could become, where and how long, or "Rebuild as ..." where she lies at one
@@ -590,6 +605,8 @@ everything. For the Allies, to be fair, it probably should be a US flag but I'm 
 - The side the player commands flies its flag in the top bar, before the clock, and in the "War" panel's header;
   the "Intelligence" panel's header flies the enemy's (the user's call, 11 December 2026). In a panel it sits in the
   header's `mark` slot, beside "Close". At a 1440-pixel window the bar still has about 80 pixels to spare with it.
+- The chart's fleet bases fly their navy's flag, and its other bases have their side's badge ("Bases" at the top of
+  this file).
 - A navy's flag (`NAVY_FLAGS`) is the ensign its ships flew: Australia's and New Zealand's ships flew the White
   Ensign through the war (my call, from the record).
 - **The gallery's navy filter:** each navy's button has its flag before its name (the user's call). The name stays,
