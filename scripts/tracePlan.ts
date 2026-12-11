@@ -1356,6 +1356,23 @@ const SOURCES: Record<string, Source> = {
       { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
     ],
   },
+  tromp: {
+    // The Nederlandsche Vereenigde Scheepsbouw-Bureaux's "Bak- en tentdek en hooger gelegen dekken", 1:50 (drawing
+    // Z116, August 1939; Nationaal Archief 4.MST inv. 3577, public domain), its two photographs joined in register,
+    // with the quarterdeck and the waist laid in from the upper deck plan (inv. 3575) in register by her frames; each
+    // photograph's centre line straightened, the paper flattened, at 0.44 of the 1:50 sheet, outside her hull
+    // painted out. A line drawing.
+    file: 'tromp-nlna-1939.png',
+    centre: 330,
+    blur: 1,
+    paper: 240,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   unryu: {
     // Katsuragi's plate in the US Naval Technical Mission to Japan's report S-06-1 (December 1945; public domain): a
     // line drawing in black on white, scanned at 300 dpi in two halves joined on the drawing's own lines, with the

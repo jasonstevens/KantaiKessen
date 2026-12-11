@@ -91,6 +91,7 @@ import { tennessee } from './tennessee.ts'
 import { tennesseeRebuilt } from './tennessee-rebuilt.ts'
 import { tenryu } from './tenryu.ts'
 import { tone } from './tone.ts'
+import { tromp } from './tromp.ts'
 import { unryu } from './unryu.ts'
 import { warspite } from './warspite.ts'
 import { wasp } from './wasp.ts'
@@ -204,6 +205,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'tennessee-rebuilt': tennesseeRebuilt,
   tenryu,
   tone,
+  tromp,
   tuscaloosa: newOrleans,
   unryu,
   warspite,
