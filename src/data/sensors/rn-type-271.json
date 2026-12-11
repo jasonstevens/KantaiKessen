@@ -1,0 +1,12 @@
+{
+  "name": "Type 271",
+  "navy": "britain",
+  "kind": "radar",
+  "role": "surfaceSearch",
+  "from": "1941-05-01",
+  "surfaceRangeNmi": 25,
+  "sources": [
+    "NavWeaps, \"British Radar Equipment of World War II\" (navweaps.com/Weapons/WNBR_Radar.php, read 12 December 2026): Type 271, surface warning, 10 cm, range 10 to 25 nm, \"First fitted to corvette HMS Orchis in May 1941\", \"Used operationally in war on small ships\", \"First microwave radar set. Very successful and fitted to hundreds of ships\"."
+  ],
+  "notes": "The upper figure of the range is taken as a large ship's, as for Type 273, whose range NavWeaps gives as the same; the set's smaller aerial and the low mast of a small ship would give less (UNSURE). May 1941 is NavWeaps' month; its first day stands for it."
+}

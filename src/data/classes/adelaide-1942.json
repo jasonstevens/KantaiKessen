@@ -1,0 +1,148 @@
+{
+  "name": "Town class of 1910 (Adelaide, 1942)",
+  "navy": "australia",
+  "type": "lightCruiser",
+  "asOf": "1942-07-11",
+  "displacement": {
+    "standardTons": 5100,
+    "fullLoadTons": 6160
+  },
+  "dimensions": {
+    "lengthM": 141.0,
+    "beamM": 14.9,
+    "draughtM": 5.7
+  },
+  "machinery": {
+    "shaftHorsepower": 25000,
+    "shafts": 2,
+    "boilers": 10,
+    "maxSpeedKnots": 24.3
+  },
+  "fuel": {
+    "tons": 1412,
+    "enduranceNmi": 4500,
+    "atKnots": 11
+  },
+  "armour": {
+    "belt": 76,
+    "deck": 38,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 102
+  },
+  "layout": {
+    "boilerRooms": 3,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "rn-6in-45-mark-xii",
+      "barrels": 1,
+      "station": 0.13,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30
+    },
+    {
+      "name": "2",
+      "gun": "rn-6in-45-mark-xii",
+      "barrels": 1,
+      "station": 0.27,
+      "side": "port",
+      "superfiring": false,
+      "maxElevationDegrees": 30
+    },
+    {
+      "name": "3",
+      "gun": "rn-6in-45-mark-xii",
+      "barrels": 1,
+      "station": 0.27,
+      "side": "starboard",
+      "superfiring": false,
+      "maxElevationDegrees": 30
+    },
+    {
+      "name": "4",
+      "gun": "rn-6in-45-mark-xii",
+      "barrels": 1,
+      "station": 0.5,
+      "side": "port",
+      "superfiring": false,
+      "maxElevationDegrees": 30
+    },
+    {
+      "name": "5",
+      "gun": "rn-6in-45-mark-xii",
+      "barrels": 1,
+      "station": 0.5,
+      "side": "starboard",
+      "superfiring": false,
+      "maxElevationDegrees": 30
+    },
+    {
+      "name": "6",
+      "gun": "rn-6in-45-mark-xii",
+      "barrels": 1,
+      "station": 0.68,
+      "side": "port",
+      "superfiring": false,
+      "maxElevationDegrees": 30
+    },
+    {
+      "name": "7",
+      "gun": "rn-6in-45-mark-xii",
+      "barrels": 1,
+      "station": 0.68,
+      "side": "starboard",
+      "superfiring": false,
+      "maxElevationDegrees": 30
+    },
+    {
+      "name": "8",
+      "gun": "rn-6in-45-mark-xii",
+      "barrels": 1,
+      "station": 0.87,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "rn-4in-45-mark-v",
+      "mounts": 3,
+      "barrels": 1,
+      "placing": "centreline",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-20mm-70-oerlikon",
+      "mounts": 6,
+      "barrels": 1,
+      "placing": "centreline",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 462,
+  "sources": [
+    "Conway's All the World's Fighting Ships 1922-1946 (1980)",
+    "Wikipedia, \"HMAS Adelaide (1918)\", and the works it cites.",
+    "Royal Australian Navy, Sea Power Centre, ship history of HMAS Adelaide (I).",
+    "Navypedia, Adelaide light cruiser (1922) (Wayback Machine copy of 23 August 2025): her particulars and her refit of 1938-39.",
+    "Australian War Memorial, photograph of her entering Portsmouth, 29 September 1924 (C351834): \"the two 6 inch guns alongside each other on the foredeck, part of her original configuration\".",
+    "Sea Power Centre - Australia, HMAS Adelaide (I) (navy.gov.au's copy, Wayback Machine, 2023): \"The ship was under refit at Garden Island from May to July 1942. Work carried out during the refit included the fitting of six 20mm Oerlikon guns\"; its particulars, \"6 x 20mm Oerlikon guns (1942)\".",
+    "Navypedia, Adelaide light cruiser (1922) (Wayback Machine copy of 23 August 2025), Modernizations: \"7/1942: + 6 x 1 - 20/70 Oerlikon Mk II/IV, type 271 radar\".",
+    "Wikipedia, \"HMAS Adelaide (1918)\": \"During May and June 1942, the anti-aircraft armament was supplemented by six 20 mm Oerlikon guns\" (Cassells, The Capital Ships, p. 6); \"During May to July 1942, Adelaide was docked at Garden Island for a refit\" (Cassells, p. 8; Perryman, Ships Named Adelaide, p. 2).",
+    "Naval Historical Society of Australia, \"HMAS Adelaide 1918-1949\", part 4 (navyhistory.au): in refit at Garden Island on 31 May 1942; \"her main guns were fitted with larger shields\"."
+  ],
+  "notes": "Adelaide after her refit at Garden Island, Sydney, of May to July 1942 (the Sea Power Centre; Cassells via Wikipedia; Navypedia, 7/1942): the adelaide class with six single 20 mm Oerlikons added (all three sources agree on six; Navypedia has them single). Their places aboard are not known (UNSURE), so they are given on the centre line, as the class's other light guns are. The larger shields her 6-inch guns were given (the Naval Historical Society) change no figure here. Her asOf is the last day of her refit as her ship record dates it. Her refit at Williamstown of June to September 1943 (a second 6-inch gun and a 4-inch gun landed, four depth charge throwers shipped: the Sea Power Centre; Cassells, p. 6; Navypedia, 9/1943) is not modelled. Otherwise as the adelaide class, and its caveats. Her radar is her ship record's."
+}
