@@ -1,0 +1,23 @@
+{
+  "name": "15 cm SK L/45",
+  "navy": "germany",
+  "calibreMm": 149.1,
+  "barrelLengthCalibres": 45,
+  "shells": [
+    {
+      "kind": "highExplosive",
+      "weightKg": 45.3,
+      "burstingChargeKg": 3.92,
+      "muzzleVelocityMps": 835
+    }
+  ],
+  "roundsPerMinute": 5,
+  "maxRange": {
+    "yards": 21220,
+    "elevationDegrees": 30
+  },
+  "sources": [
+    "NavWeaps (navweaps.com), \"Germany 15 cm/45 (5.9\\\") SK L/45\" (read 12 December 2026): bore 14.91 cm; the gun of the Second World War's merchant raiders, on mounts to +30 degrees; the WWII HE L/4,1 base-fused shell of 45.3 kg with 3.92 kg of Fp 1 (3.584 kg TNT); 835 m/s; 5 to 7 rounds a minute, 3 to 5 in a light cruiser once ready-use ammunition ran out; 19,400 m (21,220 yards) at 30 degrees with the raiders' shells, which were reportedly the streamlined ones of the 15 cm SK C/28."
+  ],
+  "notes": "The rate is the lower end of 5 to 7: hand-worked single mounts fed from a merchant ship's holds. The First World War range table (17,600 m at 30 degrees) is for the older shell and is not kept as a published line. Thor and Michel carried six each (and Kormoran, Atlantis and the rest)."
+}
