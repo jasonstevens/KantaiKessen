@@ -47,6 +47,7 @@ import { hiyo } from './hiyo.ts'
 import { hobart } from './hobart.ts'
 import { hobart1941 } from './hobart-1941.ts'
 import { hobart1945 } from './hobart-1945.ts'
+import { hood } from './hood.ts'
 import { hosho } from './hosho.ts'
 import { illustrious } from './illustrious.ts'
 import { independence } from './independence.ts'
@@ -193,6 +194,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   hobart,
   'hobart-1941': hobart1941,
   'hobart-1945': hobart1945,
+  hood,
   hosho,
   illustrious,
   independence,

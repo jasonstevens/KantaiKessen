@@ -571,6 +571,26 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  hood: {
+    // The plan of her shelter, forecastle and upper decks in M. W. Burgess, Warships To-day (1936), fig. 28 (Wikimedia
+    // Commons, public domain in the UK): a line drawing, every column moved so her centre line (midway between her
+    // traced sides) is straight on row 270, and everything outside her side painted out. Full size, 4.96 pixels to
+    // the foot.
+    file: 'hood-commons-1936.png',
+    centre: 270,
+    // Emoscopes' profile of her in 1921 (Wikimedia Commons, CC BY 2.5), cut at the foot of her boot-topping and
+    // enlarged twofold: her waterline there is 2,140 of the 2,160 pixels of her 860 feet 7 inches overall.
+    profile: { file: 'hood-commons-1936-profile.png', waterlineLengthFt: 852.6, deck: 30 },
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    faces: { blur: 1, tolerance: 8, merge: 4, sharp: 10, minArea: 60 },
+    levels: [
+      { name: 'paper', tone: 190, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   hosho: {
     // SnowCloudInSummer's drawing of her in 1939 (Wikimedia Commons, CC BY-SA 3.0), in flat colours outlined in
     // black: the planked flight deck's tan and its seams, and the steel's grey, each read as a tone of its own.
