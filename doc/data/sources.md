@@ -54,6 +54,51 @@ Naval Battles II's files.
 - **The name:** Saira Extra Condensed, weight 700 (Omnibus-Type, SIL Open Font Licence 1.1), its Latin part from
   Google Fonts, kept at `src/ui/fonts/` so the game asks no other site for it.
 
+## The front page's photographs
+
+Six period photographs behind the setup screen (`public/front/`, `src/ui/setup/frontPhotos.ts`; `doc/interface.md`,
+"The front page"), chosen by the user on 12 December 2026. Each caption is set on the screen as written here. All are
+public domain by the law of the United Kingdom and of the country each was taken in: a photograph by the United
+States Navy is a work of the United States government; a Japanese photograph from before 1957 is public domain in
+Japan (as Wikimedia Commons marks them, PD-Japan-oldphoto); a British official photograph of 1941 is Crown copyright
+expired (50 years from its making).
+
+Each file was downloaded on 12 December 2026, cut down with macOS's `sips` to a JPEG at most 2,400 pixels on its long
+side at quality 80 (none enlarged), and kept in grey; the screen tones them. About 3.4 MB in all.
+
+- **`yamato.jpg`:** "Battleship Yamato running trials off Bungo Strait, 20 October 1941. Photograph by Hasuya
+  Hirohata. Yamato Museum PG061427." From Wikimedia Commons,
+  `commons.wikimedia.org/wiki/File:Japanese_battleship_Yamato_running_trials_off_Bungo_Strait,_20_October_1941.jpg`,
+  the original of 3,430 by 1,756, cut to 2,400 by 1,228. Japanese photograph before 1957.
+- **`repulse.jpg`:** "HMS Repulse sails from Singapore, 8 December 1941, two days before she and Prince of Wales
+  were sunk. Photograph by Capt W. L. G. Adams RN. IWM A 29069." From Wikimedia Commons,
+  `commons.wikimedia.org/wiki/File:The_battlecruiser_HMS_REPULSE_sailing_from_Singapore,_8_December_1941._A29069.jpg`
+  (the Imperial War Museum's A 29069), the original of 2,480 by 1,802, cut to 2,400 by 1,744. Crown copyright
+  expired.
+- **`truk.jpg`:** "Battleships Musashi and Yamato at anchor, Truk Lagoon, 1943. Photograph by Takeo Kanda, Imperial
+  Japanese Navy. Yamato Museum PG061437." From Wikimedia Commons,
+  `commons.wikimedia.org/wiki/File:Japanese_battleships_Yamato_and_Musashi_moored_in_Truk_Lagoon,_in_1943_(L42-08.06.02).jpg`
+  (the Naval History and Heritage Command's L42-08.06.02), the original of 2,048 by 1,164, kept at that size.
+  Japanese photograph before 1957.
+- **`majuro-beach.jpg`:** "Sailors ashore at Majuro Atoll, Marshall Islands, May 1944. Carriers of the fast carrier
+  force, among them USS Enterprise, at anchor in the lagoon. U.S. Navy photograph 80-G-373578." From Wikimedia
+  Commons, `commons.wikimedia.org/wiki/File:Majuro_with_warships_circa_in_May_1944.jpg` (the original is 5,706 by
+  4,537; its 3,840-pixel copy was taken), cut to 2,400 by 1,908. United States government work.
+- **`majuro-palms.jpg`:** "Sailors on the beach at Majuro Atoll, May 1944. USS Enterprise and other ships of the
+  fleet beyond; landing craft bring men ashore. U.S. Navy photograph 80-G-373579." Only on the Naval History and
+  Heritage Command's site,
+  `www.history.navy.mil/our-collections/photography/numerical-list-of-images/nhhc-series/nh-series/80-G-373000/80-G-373579.html`.
+  The site's 1,280-pixel JPEG of the archive's scan (1,280 by 1,036) was taken, and the print's border and its
+  "from NARS File Print" label cut off (the photograph is x 32 to 1,228, y 50 to 998 of it), leaving 1,196 by 948.
+  United States government work. To follow: the full scan, a TIFF of about 6,140 by 4,974 (30.5 MB,
+  `www.history.navy.mil/bin/imageDownload?image=/content/dam/nhhc/our-collections/photography/images/80-G-373000/80-G-373579&rendition=original`),
+  from which this file should be remade at 2,400 pixels; the site served it at about 15 KB a second, broke off
+  partway on both tries on 12 December 2026 (at 15 and 19 MB), and does not resume a download.
+- **`lingayen.jpg`:** "USS Pennsylvania leads Colorado, Louisville, Portland and Columbia into Lingayen Gulf, January
+  1945. U.S. Navy photograph 80-G-59522." From Wikimedia Commons,
+  `commons.wikimedia.org/wiki/File:US_Navy_warships_entering_Lingayen_Gulf_in_January_1945.jpg` (the original is
+  5,658 by 4,244; its 3,840-pixel copy was taken), cut to 2,400 by 1,800. United States government work.
+
 ## Ships, classes and where they were
 
 - **Sources:** each file names its own. In the main: NavWeaps for guns and torpedoes; combinedfleet.com's tabular

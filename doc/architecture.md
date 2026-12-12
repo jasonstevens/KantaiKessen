@@ -28,7 +28,7 @@ src/ui/
   panels/                task force, ship, damage control, flight deck, air operations, base, intelligence, war
   orders/                route drawing, order menus, mission forms
   shell/                 top bar, forces tree, message log, alerts, shortcuts
-  setup/                 side and start date, saved games
+  setup/                 the front page: its photographs, side and start date, saved games
 scripts/                 ballistics table generator, coastline and land mask builder, data checks, headless runner
 doc/                     design notes per area (this plan, split up), data sources
 ```

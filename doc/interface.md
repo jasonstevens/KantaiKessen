@@ -103,7 +103,8 @@
     found nothing (show only).
 - **As built (step 4):**
   - The game opens on the setup screen: "New war" with "Start date" and "Side", and "Saved games" with each
-    save's "Load" and "Delete". "New war" in the top bar replaces the war in progress.
+    save's "Load" and "Delete" (since 12 December 2026 laid out as the front page: "The front page" below).
+    "New war" in the top bar replaces the war in progress.
   - The forces tree, down the left: "Task forces" (each with its number of ships, or "Out of fuel"; since 12
     December 2026 in groups by kind, "The forces list sorted by kind"), "Ships in
     port" (each base with ships, and how many are laid up) and "Outside the theatre" (ships due, with the base and
@@ -380,6 +381,47 @@ a picture drawn by `scripts/buildLogo.ts`; its typefaces and their licences are 
 script is at the typeface's own line weight (the builder's call, to stay inside its no-derivatives licence), so at
 the top bar's size the characters are texture more than text.
 
+## The front page (12 December 2026)
+
+The setup screen, which the game opens on, as the user asked for it (12 December 2026): "a period photo that's in
+the public domain ... really freaking cool ... with a focus on the naval element", after an opening scene "looking
+out through some of the foliage of the island, out over the ocean". Built from the mockup the user approved, in
+`src/ui/setup/SetupScreen.tsx` and `FrontPhotos.tsx`; it replaced the stack of cards ("New war", "Saved games" and
+the gallery's button, one under the other) the screen had been.
+
+- **The photographs** fill the whole screen behind everything, printed like a silver-gelatin print: grey with a
+  little sepia and more contrast, film grain over them, a dark edge, and a dark scrim from the left so the menu
+  reads. There are six, all public domain, in the war's order (`src/ui/setup/frontPhotos.ts`; their sources and how
+  each file was made are in `doc/data/sources.md`, "The front page's photographs"): Yamato on trials, October 1941;
+  Repulse leaving Singapore, December 1941; Musashi and Yamato at Truk, 1943; two of Majuro under the palms, May
+  1944; the battle line entering Lingayen Gulf, January 1945. The user's call on seeing the shortlist (12 December
+  2026): "I fucking love all of these. These are some of my favorite pieces of art... Let's maybe find a way to make
+  all five work, rotating through or something like that." (There were six; all six are kept.)
+- **The rotation:** the screen opens on Majuro beach (the sailors ashore, carriers on the horizon) and turns to the
+  next photo every 14 seconds, a 1.6-second crossfade, in the war's order, then round again. While the pointer is
+  on the screen the photo stays. Each photo pushes in slowly (from 1.02 to 1.07 times over 30 seconds, and back).
+  For anyone whose system asks for reduced motion there is no push-in and no crossfade: the photo changes at once.
+  Only the opening photo is fetched with the page; each other is fetched as the one before it is shown.
+- **Each photo's framing** is its own (a position, and for Yamato an enlargement from the left edge), so its ship
+  stands clear of the menu at 1440 by 900 and 1920 by 1080.
+- **The logo** (seal and name, in capitals) is at the top left in the photo's sky, "The war in the Pacific, 1941 to
+  1945" under it.
+- **The menu,** at the lower left in the logo's face: "Continue", "New war", "Saved games", "Ship gallery".
+  - "Continue" loads the newest save at once, and shows its name and the war's date beside it. With no save it is
+    dimmed in its place ("No saved game yet"), never taken away.
+  - The other three are tabs: each shows what it holds in one slot under the menu, which is the same size whichever
+    is chosen, so nothing round it moves. "New war" is chosen when the screen opens.
+  - "New war": "Start date", "Side" with its flag, the what-ifs (the slot scrolls through them) and "Start".
+  - "Saved games": the saves, newest first, each with "Load" and "Delete", here without the start date and the time
+    saved so the list fits the slot (the top bar's "Load game" lists them all); a long list scrolls in the slot.
+  - "Ship gallery": the gallery's large button, "Open the ship gallery".
+- **The caption,** at the lower right in a box that never changes size: the archive's own words and number, set
+  like a typed caption on the back of a print (a typewriter face the computer has, Courier New, as the game asks no
+  other site for fonts). Under it a date for each photo; the current one fills as its photo plays, and a click on
+  any goes to its photo.
+- A narrow window stacks the logo, the menu and the caption down the photo and scrolls; the game is for the desktop
+  and this is only so nothing spills off.
+
 ## Chart art
 
 All original: symbols for forces and contacts drawn for this game, ship outlines generated from class data, a
@@ -450,7 +492,7 @@ game with all of the stats in the game and any little history details that we've
 ONI reference image and, alongside it, the in-game render ... the overhead just for now". Built from the mockup the
 user approved ("Build it") in `src/ui/gallery/`.
 
-- **Where:** "Open the ship gallery" on the setup screen. It is a reference outside any war, so it reads the game's
+- **Where:** "Open the ship gallery", under "Ship gallery" in the setup screen's menu ("The front page"). It is a reference outside any war, so it reads the game's
   data as it stands (the data module, fetched only when the gallery opens) and not a side's view: it shows every
   class whatever either side has seen (the builder's call, given in the mockup and not answered; an in-war gallery
   that keeps to what the side knows would read the side's view instead). "Close" goes back to the setup screen.
@@ -570,7 +612,8 @@ way to put the little aircraft icons in there?"
 - **"Ship gallery"** in the top bar opens the gallery as a window over the war, which stays as it was beneath;
   "Close", Escape or a click outside closes it. The setup screen still opens it full screen, from one large button
   (the user's call, 11 December 2026: "Something nice, like a big button"): a carrier, a battleship, two cruisers and
-  a destroyer in line ahead, to one scale, over its name and nothing more (the user's call: it "doesn't need the description"). The top bar's icon is a recognition plate: Nagato over
+  a destroyer in line ahead, to one scale, over "Open the ship gallery" and nothing more (the user's call: it
+  "doesn't need the description"). Since 12 December 2026 it fills the front page's slot under "Ship gallery". The top bar's icon is a recognition plate: Nagato over
   Enterprise, from their traced silhouettes.
 - **A sheet's header** is a band like a panel's: the function, the task force's name after it, and "Close" as a
   cross. A sheet is up to 440 pixels tall (360 before).

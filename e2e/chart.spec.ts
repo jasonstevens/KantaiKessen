@@ -142,7 +142,10 @@ test('a task force is formed, divided, joined, docked, sailed, saved and loaded'
 
   // The game opens on its setup screen, which lists the save; loading it has the task force still at sea.
   await page.reload()
-  const saved = page.getByRole('region', { name: 'Saved games' })
+  // "Continue" names the newest save and the war's date in it.
+  await expect(page.getByRole('button', { name: /^Continue/ })).toContainText('Off Sydney')
+  await page.getByRole('tab', { name: 'Saved games' }).click()
+  const saved = page.getByRole('tabpanel', { name: 'Saved games' })
   await saved.getByRole('button', { name: 'Load', exact: true }).click()
   await expect(clock).toHaveText(savedClock!)
   await expect(forces.getByRole('button', { name: /^Anzac Squadron/ })).toBeVisible()

@@ -5,12 +5,27 @@ import { type SaveSummary, deleteSave, listSaves } from './saves.ts'
 
 const savedAtFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeStyle: 'short' })
 
+interface SavesListProps {
+  onLoad: (save: SaveSummary) => Promise<void>
+  /** Told the saves each time the list is read, as the front page's "Continue" needs the newest. */
+  onList?: (saves: SaveSummary[]) => void
+  /** The front page's narrower list: name, side and the war's date, without when it started or was saved. */
+  compact?: boolean
+}
+
 /** The saved games, newest first, each with "Load" and "Delete". */
-export function SavesList({ onLoad }: { onLoad: (save: SaveSummary) => Promise<void> }) {
+export function SavesList({ onLoad, onList, compact = false }: SavesListProps) {
   const [saves, setSaves] = useState<SaveSummary[]>()
   const [error, setError] = useState<string>()
 
-  const refresh = useCallback(() => listSaves().then(setSaves), [])
+  const refresh = useCallback(
+    () =>
+      listSaves().then(listed => {
+        setSaves(listed)
+        onList?.(listed)
+      }),
+    [onList],
+  )
 
   useEffect(() => {
     void refresh()
@@ -29,9 +44,9 @@ export function SavesList({ onLoad }: { onLoad: (save: SaveSummary) => Promise<v
             <tr>
               <th>Name</th>
               <th>Side</th>
-              <th>Started</th>
+              {!compact && <th>Started</th>}
               <th>War date</th>
-              <th>Saved</th>
+              {!compact && <th>Saved</th>}
               <th />
             </tr>
           </thead>
@@ -40,9 +55,9 @@ export function SavesList({ onLoad }: { onLoad: (save: SaveSummary) => Promise<v
               <tr key={save.name}>
                 <td>{save.name}</td>
                 <td>{SIDE_LABELS[save.side]}</td>
-                <td>{formatTime(save.startTime).split(',')[0]}</td>
+                {!compact && <td>{formatTime(save.startTime).split(',')[0]}</td>}
                 <td>{formatTime(save.warTime)}</td>
-                <td>{savedAtFormat.format(save.savedAt)}</td>
+                {!compact && <td>{savedAtFormat.format(save.savedAt)}</td>}
                 <td className="row-buttons">
                   <button type="button" className="primary" onClick={() => void onLoad(save).catch(fail)}>Load</button>
                   <button type="button" onClick={() => void deleteSave(save.name).then(refresh).catch(fail)}>Delete</button>
