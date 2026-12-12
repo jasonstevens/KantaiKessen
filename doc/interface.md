@@ -293,11 +293,13 @@ From 1,500 pixels to a degree every ship of the side's is drawn from above, to s
   above once she is large enough to see (hull from her length and beam, main turrets, a carrier's flight deck),
   with her wake, gun flashes, shell splashes and hits, torpedo tracks (the side's own, and the enemy's once
   sighted), fires, and enemy ships in sight in the enemy's colour. The chart zooms to 200,000 pixels to a degree
-  and is darkened at night from 300. Not drawn yet: smoke, star shell and searchlights.
+  and is darkened at night from 300. Smoke, star shell and searchlights since 12 December 2026 ("The night
+  action").
 - **Picking.** In the battle view a click on one of the side's ships opens her panel; a click on an enemy ship
   opens its contact, or with the conn of a ship gives her that target.
 - **Task force panel, "In action":** "Battle view", "Fight on its own", "Course (degrees)", "Battle speed
-  (knots)", "Formation", "Target", "Hold fire" and "Launch torpedoes".
+  (knots)", "Formation", "Target", "Hold fire", "Launch torpedoes", and since 12 December 2026 "Lights at night"
+  and "Make smoke".
 - **Ship panel** (a ship's name in any ship list): class, "Rebuild" (what she could be rebuilt as, where and how
   long, once it is open), type, course, speed, fuel, target and fire control
   solution; "Take the conn" while her task force is in action, then "Course (degrees)", "Speed (knots)", "Target",
@@ -852,3 +854,32 @@ The user's call, 12 December 2026: "I just want to go to the poles on the sectio
   (`src/ui/chart/poles.ts`), read by the globe's shader for every pixel past the limits, after the sea and before the
   land, so no seam runs along a meridian or the date line. It comes in with the globe through the morph, and the
   night falls on it as on the chart.
+
+## The night action (12 December 2026)
+
+The user's call, 12 December 2026, on the roadmap's concept C1: "I think we've already got roadmap for C1… we do
+wanna do that… really important." And: "C1? And C3. Are the most simulation-y things that will change the game and
+make it really schmick." The concept: a dark sea where star shell, searchlights, gun flashes, fires and burning
+ships are the only light, each showing up the ships near it; tracers, splashes, torpedo tracks and drifting smoke
+following the battle tick; what is on screen is what the side sees in the model. The model is in
+`doc/simulation/engagements.md`, "The night action".
+
+- **Where:** the battle view, on the globe and the flat chart alike (`src/ui/chart/battle.ts`, with the light in
+  `src/ui/chart/nightLight.ts`), from what the side's view holds and nothing else (`battleLight` in
+  `src/sim/view.ts`).
+- **The dark.** The night's darkening is as before. Under the ships, each light throws a pool on the sea that lifts
+  the darkness, by how dark it is: star shell a white-gold mile across, falling off over the last fifth of its
+  minute; a searchlight a narrow pale-blue beam from its lamp to its target with a pool where it falls; a fire an
+  orange glow; a gun flash a brief yellow one.
+- **The ships.** A ship lit (her own or the enemy's) is drawn in her full colours; one in the dark is dimmed with
+  the night as before. An enemy ship the side holds by radar alone is drawn as a dashed ellipse in the enemy's
+  colour, with no outline, as a blip would show her. An enemy ship firing shows her flash.
+- **Over the ships:** smoke as grey puffs, thicker in their middles, drifting with the wind; tracers, a short bright
+  streak running along each shell's flight from where it was fired to where it falls, the side's own and the
+  enemy's that fall on its ships from a ship in sight; star shell as a bright point under its parachute; a
+  searchlight's lamp. Splashes, hits and torpedo tracks as before.
+- **Orders,** in the task force panel's "In action": "Lights at night" ("As its navy's doctrine", "Illuminate:
+  searchlights and star shell", "Darken ship: show no light") and "Make smoke", each with its tip.
+- **Saves:** STATE_FORMAT is 16; a save from before is not loaded.
+- **Not yet:** the light drawn at the smaller scales before ships are drawn (the glow of a distant action on the
+  chart), sound, and star shell and searchlights in the ship panel.
