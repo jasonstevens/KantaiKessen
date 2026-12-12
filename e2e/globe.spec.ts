@@ -170,9 +170,11 @@ test('the night darkens the side of the globe the sun has set on', async ({ page
   const west = () => band(page, 0.1, 0.3)
   const east = () => band(page, 0.7, 0.9)
   const midnight = { west: await west(), east: await east() }
-  // Run on to about noon GMT, when the sun has set over the Pacific and not yet over India and the Indies to the west.
+  // Run on to the late morning GMT, when the sun has set over the Pacific and not yet over India and the Indies to the
+  // west. Asked for at 08:00 or 09:00, as the war runs on some hours before "Stop" takes: by 12:30 GMT the sun is
+  // setting over India, and a stop that late darkened the west and failed the test.
   await page.getByRole('group', { name: 'Time compression' }).getByRole('button', { name: '1 hr a second', exact: true }).click()
-  await expect(page.locator('.clock')).toContainText(/ 1[0-3]:\d\d GMT/, { timeout: 30_000 })
+  await expect(page.locator('.clock')).toContainText(/ 0[89]:\d\d GMT/, { timeout: 30_000 })
   await page.getByRole('button', { name: 'Stop', exact: true }).click()
   const noon = { west: await west(), east: await east() }
   expect(noon.east.brightness).toBeLessThan(midnight.east.brightness * 0.8)
