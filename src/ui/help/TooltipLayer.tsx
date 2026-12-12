@@ -38,6 +38,18 @@ function read(element: HTMLElement): Shown | undefined {
 const tipped = (target: EventTarget | null): HTMLElement | undefined => (target instanceof Element ? (target.closest<HTMLElement>('[data-tip]') ?? undefined) : undefined)
 
 /**
+ * A browser sends no pointer events to a disabled control, so one that says why it is disabled lets them through to
+ * what is behind it (`pointer-events: none` in `app.css`) and is found here by where the pointer is.
+ */
+function disabledAt(x: number, y: number): HTMLElement | undefined {
+  for (const element of document.querySelectorAll<HTMLElement>('[data-tip-why]')) {
+    const box = element.getBoundingClientRect()
+    if (x >= box.left && x <= box.right && y >= box.top && y <= box.bottom) return element
+  }
+  return undefined
+}
+
+/**
  * The game's one tooltip, in place of the browser's: a control's name and key, and while hints are on a line on
  * what it does and a word that "?" opens its page. It shows after a rest on a control, or at once on reaching one
  * by the keyboard, and goes on a press, Escape, a scroll or leaving it. Controls carry it as data attributes
@@ -69,9 +81,9 @@ export function TooltipLayer() {
         timer = window.setTimeout(open, DELAY_MS)
       }
     }
-    const onOver = (event: PointerEvent) => {
+    const onMove = (event: PointerEvent) => {
       if (event.pointerType === 'touch') return
-      const element = tipped(event.target)
+      const element = disabledAt(event.clientX, event.clientY) ?? tipped(event.target)
       underPointer = element
       if (element === current) return
       if (element) show(element, false)
@@ -89,7 +101,7 @@ export function TooltipLayer() {
       const target = event.target === document ? document.documentElement : event.target
       if (current && target instanceof Node && target.contains(current)) hide()
     }
-    document.addEventListener('pointerover', onOver)
+    document.addEventListener('pointermove', onMove)
     document.addEventListener('pointerdown', hide, true)
     document.addEventListener('focusin', onFocus)
     document.addEventListener('focusout', hide)
@@ -99,7 +111,7 @@ export function TooltipLayer() {
     window.addEventListener('blur', hide)
     return () => {
       window.clearTimeout(timer)
-      document.removeEventListener('pointerover', onOver)
+      document.removeEventListener('pointermove', onMove)
       document.removeEventListener('pointerdown', hide, true)
       document.removeEventListener('focusin', onFocus)
       document.removeEventListener('focusout', hide)

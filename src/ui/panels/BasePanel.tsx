@@ -8,6 +8,7 @@ import { BaseLoading } from './BaseLoading.tsx'
 import { BaseStocks } from './BaseStocks.tsx'
 import { PanelFrame, type PanelTab, type PanelTile } from './PanelFrame.tsx'
 import { ShipList } from './ShipList.tsx'
+import { whyTip } from '../help/tip.ts'
 
 interface BasePanelProps {
   base: BaseView
@@ -99,7 +100,7 @@ export function BasePanel(props: BasePanelProps) {
             <span>Name</span>
             <input type="text" required value={name} onChange={event => setTyped(event.target.value)} />
           </label>
-          <button type="submit" className="primary" disabled={sailing === 0 || name.trim() === ''}>
+          <button type="submit" className="primary" disabled={sailing === 0 || name.trim() === ''} {...whyTip('Form task force', sailing === 0 && 'Tick the ships to sail first.', name.trim() === '' && 'Give the task force a name.')}>
             Form task force{sailing > 0 ? ` (${sailing})` : ''}
           </button>
         </form>
@@ -113,7 +114,7 @@ export function BasePanel(props: BasePanelProps) {
             <div className="panel-buttons">
               <span className="hint">{picked.length === 0 ? 'Tick the ships to sail.' : `${picked.length} ${picked.length === 1 ? 'ship' : 'ships'} ticked to sail.`}</span>
               <button type="button" onClick={() => setChosen(new Set(able.map(ship => ship.id)))}>Select all</button>
-              <button type="button" disabled={picked.length === 0} onClick={() => setChosen(new Set())}>Select none</button>
+              <button type="button" disabled={picked.length === 0} {...whyTip('Select none', picked.length === 0 && 'None are ticked.')} onClick={() => setChosen(new Set())}>Select none</button>
             </div>
           )}
           {base.ships.length > 0 && (

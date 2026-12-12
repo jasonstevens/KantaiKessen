@@ -15,7 +15,7 @@ import { ShipList, damageNote, fuelPercent, shipTitle } from './ShipList.tsx'
 import { StaffMark } from '../symbols/StaffMark.tsx'
 import { HelpButton } from '../help/HelpButton.tsx'
 import type { ManualPageId } from '../help/manual/pages.ts'
-import { tip } from '../help/tip.ts'
+import { tip, whyTip } from '../help/tip.ts'
 
 /** What a task force's card opens as a sheet. In the order of its buttons. */
 export const TASK_FORCE_FUNCTIONS = ['orders', 'airOperations', 'flightDeck', 'ships', 'supply', 'conditions'] as const
@@ -38,6 +38,12 @@ export const FUNCTION_HELP: Record<TaskForceFunction, { line: string; page: Manu
   orders: { line: 'Speed, destination and mission.', page: 'taskForces' },
   ships: { line: 'Each ship: her fuel and her damage.', page: 'taskForces' },
   supply: { line: 'Cargo, troops, landings and patrols.', page: 'supply' },
+}
+
+/** Why a function's button is dimmed, where it can be. */
+const FUNCTION_UNAVAILABLE: Partial<Record<TaskForceFunction, string>> = {
+  airOperations: 'No aircraft in this task force.',
+  flightDeck: 'No carrier in this task force.',
 }
 
 /** A type's ships fold into one line on the card once there are more than this many. */
@@ -132,7 +138,7 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
   const functions = (names: readonly TaskForceFunction[]) => (
         <div className="card-functions" role="group" aria-label="Functions">
           {names.map(name => (
-            <button key={name} type="button" disabled={!has[name]} {...tip(FUNCTION_LABELS[name], FUNCTION_HELP[name])} data-guide={`function-${name}`} aria-label={FUNCTION_LABELS[name]} aria-pressed={sheet === name} onClick={() => props.onSheet(sheet === name ? undefined : name)}>
+            <button key={name} type="button" disabled={!has[name]} {...tip(FUNCTION_LABELS[name], { ...FUNCTION_HELP[name], why: has[name] ? undefined : FUNCTION_UNAVAILABLE[name] })} data-guide={`function-${name}`} aria-label={FUNCTION_LABELS[name]} aria-pressed={sheet === name} onClick={() => props.onSheet(sheet === name ? undefined : name)}>
               <FunctionIcon name={name satisfies FunctionIconName} height={name === 'flightDeck' || name === 'ships' ? 15 : 34} />
             </button>
           ))}
@@ -284,7 +290,7 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
                       <span>Name</span>
                       <input type="text" required value={name} onChange={event => setTypedName(event.target.value)} />
                     </label>
-                    <button type="submit" disabled={picked.length === 0 || picked.length === taskForce.ships.length || name.trim() === ''}>
+                    <button type="submit" disabled={picked.length === 0 || picked.length === taskForce.ships.length || name.trim() === ''} {...whyTip('Detach', picked.length === 0 && 'Tick the ships to detach first.', picked.length === taskForce.ships.length && 'Leave at least one ship: the rest stay together as this task force.', name.trim() === '' && 'Give the new task force a name.')}>
                       Detach{picked.length > 0 ? ` (${picked.length})` : ''}
                     </button>
                     <p className="hint">Tick ships to detach them as a task force of their own.</p>

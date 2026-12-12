@@ -59,3 +59,23 @@ describe('the keys', () => {
     }
   })
 })
+
+describe('a disabled control', () => {
+  it('says why in its tooltip', () => {
+    const walk = (directory: string): string[] =>
+      readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
+        const path = join(directory, entry.name)
+        if (entry.isDirectory()) return walk(path)
+        return entry.name.endsWith('.tsx') ? [path] : []
+      })
+    for (const path of walk('src/ui')) {
+      const lines = readFileSync(path, 'utf8').split('\n')
+      lines.forEach((line, index) => {
+        if (!/\sdisabled=\{/.test(line)) return
+        // The fighter patrol's field gives its reason on its label, the line above.
+        const near = `${lines[index - 6] ?? ''}${lines[index - 5] ?? ''}${lines[index - 4] ?? ''}${line}`
+        expect(/whyTip\(|why:/.test(line) || (/air-cap/.test(near) && /whyTip\(/.test(near)), `${path}:${index + 1}`).toBe(true)
+      })
+    }
+  })
+})

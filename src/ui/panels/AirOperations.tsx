@@ -11,7 +11,7 @@ import { EXPERIENCE_LABELS, MISSION_LABELS, PHASE_LABELS, ROLE_LABELS, shortAirc
 import { RoleSymbol } from '../symbols/RoleSymbol.tsx'
 import { StaffMark } from '../symbols/StaffMark.tsx'
 import { StaffToggle } from '../symbols/StaffToggle.tsx'
-import { tip, tipIf } from '../help/tip.ts'
+import { tip, whyTip } from '../help/tip.ts'
 
 interface AirOperationsProps {
   /** The squadrons of the task force's ships, or of the base. */
@@ -169,7 +169,7 @@ export function AirOperations({ squadrons, flights, orders, contacts, bases, sid
             )
           })}
         </div>
-        <label className="field air-cap" {...tipIf(staffed ? 'The staff sets the fighter patrol while it runs air operations.' : undefined)}>
+        <label className="field air-cap" {...whyTip('Fighters aloft', !fighters && 'No fighters here.', staffed && 'The staff sets the fighter patrol while it runs air operations.')}>
           <span>Fighters aloft</span>
           <input
             type="number"
@@ -273,7 +273,7 @@ export function AirOperations({ squadrons, flights, orders, contacts, bases, sid
               </table>
               <div className="panel-buttons">
                 <button type="button" onClick={() => setSend(Object.fromEntries(able.map(squadron => [squadron.id, String(squadron.role === 'fighter' ? Math.floor(squadron.ready / 2) : squadron.ready)])))}>Fill with all ready</button>
-                <button type="submit" className="primary" disabled={chosen.length === 0 || target === ''}>Order strike</button>
+                <button type="submit" className="primary" disabled={chosen.length === 0 || target === ''} {...whyTip('Order strike', target === '' && 'Choose a target first.', chosen.length === 0 && 'Put a number in "Send" for at least one squadron.')}>Order strike</button>
               </div>
               <p className="hint">Fighters sent go as escort. A strike flies to where the contact should be when it arrives, and hunts round it if the sea is empty.</p>
             </form>

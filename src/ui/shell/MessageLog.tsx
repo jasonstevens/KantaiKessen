@@ -4,7 +4,7 @@ import type { Side } from '../../sim/unit/taskForce.ts'
 import type { MessageView } from '../../sim/view.ts'
 import { StaffMark } from '../symbols/StaffMark.tsx'
 import { GROUP_LABELS, GROUP_OF, MESSAGE_GROUPS, type MessageGroup, WEIGHT_OF, describeMessage } from '../intel/describe.ts'
-import { tip } from '../help/tip.ts'
+import { tip, whyTip } from '../help/tip.ts'
 
 interface MessageLogProps {
   messages: readonly MessageView[]
@@ -26,7 +26,7 @@ function dayAndTime(message: MessageView): [string, string] {
 function Line({ message, side, withDay, onMessage }: { message: MessageView; side: Side; withDay?: boolean; onMessage: (message: MessageView) => void }) {
   const [day, time] = dayAndTime(message)
   return (
-    <button type="button" className={`log-line ${WEIGHT_OF[message.kind]}${message.staff ? ' staff' : ''}`} disabled={!message.position} onClick={() => onMessage(message)}>
+    <button type="button" className={`log-line ${WEIGHT_OF[message.kind]}${message.staff ? ' staff' : ''}`} disabled={!message.position} {...whyTip('No place on the chart', !message.position && 'This message has no place to go to.')} onClick={() => onMessage(message)}>
       <i className="log-mark" />
       <time>{withDay ? `${day}, ${time}` : time}</time>
       <span>{describeMessage(message)}</span>

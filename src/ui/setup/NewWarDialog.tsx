@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { Side } from '../../sim/unit/taskForce.ts'
 import type { ScenarioChoice } from '../../worker/protocol.ts'
 import { WarChoice, type WarChosen, orderedScenarios } from './WarChoice.tsx'
+import { whyTip } from '../help/tip.ts'
 
 interface NewWarDialogProps {
   scenarios: readonly ScenarioChoice[]
@@ -29,7 +30,7 @@ export function NewWarDialog({ scenarios, onClose, onStart }: NewWarDialogProps)
         <p className="hint">The war in progress is replaced. Save it first to keep it.</p>
         <div className="dialog-buttons">
           <button type="button" onClick={onClose}>Cancel</button>
-          <button type="submit" className="primary" disabled={!chosen.scenario}>Start</button>
+          <button type="submit" className="primary" disabled={!chosen.scenario} {...whyTip('Start', !chosen.scenario && 'Choose where the war opens first.')}>Start</button>
         </div>
       </form>
     </div>

@@ -24,6 +24,22 @@ test('tooltips explain, "?" opens the Field Manual at the page, and "Show me" po
   await expect(tooltip).toContainText('?')
   if (shots) await page.screenshot({ path: `${shots}/help-tooltip.png`, clip: { x: 900, y: 0, width: 540, height: 500 } })
 
+  // A dimmed control says why, hints or not.
+  await panel.getByRole('group', { name: 'Functions' }).getByRole('button', { name: 'Ships' }).click()
+  const detach = panel.getByRole('button', { name: /^Detach/ })
+  await expect(detach).toBeDisabled()
+  // A disabled control takes no pointer events, so the pointer is moved over it rather than asked to hover it.
+  await detach.scrollIntoViewIfNeeded()
+  // The sheet's scroll event comes a frame later, and a scroll hides the tooltip of what it moves.
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+  const box = (await detach.boundingBox())!
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+  await expect(tooltip).toContainText('Tick the ships to detach first.')
+  if (shots) await page.screenshot({ path: `${shots}/help-why.png`, clip: { x: 0, y: 450, width: 1440, height: 450 } })
+  await panel.getByRole('group', { name: 'Functions' }).getByRole('button', { name: 'Ships' }).click()
+  await air.hover()
+  await expect(tooltip).toContainText('Searches, strikes')
+
   // "?" over it opens the manual at that page, without stopping the clock.
   await page.keyboard.press('?')
   const manual = page.getByRole('dialog', { name: 'Field Manual' })

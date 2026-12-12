@@ -4,6 +4,7 @@ import type { Side } from '../../sim/unit/taskForce.ts'
 import type { TaskForceView } from '../../sim/view.ts'
 import type { Position } from '../../sim/world/geometry.ts'
 import { formatNmi, formatPosition } from '../format.ts'
+import { whyTip } from '../help/tip.ts'
 
 export interface PatrolOrder {
   centre: Position
@@ -70,7 +71,7 @@ export function SubmarinePatrol({ taskForce, side, onPatrol }: SubmarinePatrolPr
           </select>
         </label>
         <div className="panel-buttons">
-          <button type="submit" disabled={!(radiusNmi >= 10 && radiusNmi <= 300)}>Order patrol</button>
+          <button type="submit" disabled={!(radiusNmi >= 10 && radiusNmi <= 300)} {...whyTip('Order patrol', !(radiusNmi >= 10 && radiusNmi <= 300) && 'The radius must be 10 to 300 nautical miles.')}>Order patrol</button>
           {patrol && <button type="button" onClick={() => onPatrol(null)}>End patrol</button>}
         </div>
         <p className="hint">Submarines dive by day near the enemy and attack on their own what comes within reach of their station.</p>

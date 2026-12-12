@@ -25,6 +25,15 @@ export function tip(name: string, more: TipMore = {}): Record<string, string> {
   return attributes
 }
 
+/**
+ * A disabled control's tooltip: its name and the first reason that holds, or nothing while none does. Give the
+ * reasons in the order the player meets them: `whyTip('Detach', picked.length === 0 && 'Tick the ships to detach.')`.
+ */
+export function whyTip(name: string, ...reasons: readonly (string | false | undefined)[]): Record<string, string> {
+  const why = reasons.find(reason => typeof reason === 'string')
+  return why ? tip(name, { why }) : {}
+}
+
 /** A tooltip only where there is something to say. */
 export function tipIf(name: string | undefined, more?: TipMore): Record<string, string> {
   return name ? tip(name, more) : {}

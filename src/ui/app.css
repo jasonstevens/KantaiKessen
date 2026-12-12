@@ -3453,6 +3453,12 @@ kbd {
   font-size: 11.5px;
 }
 
+/* A disabled control that says why lets the pointer through, so the tooltip can find it (`TooltipLayer.tsx`). */
+[data-tip-why]:disabled,
+[data-tip-why] input:disabled {
+  pointer-events: none;
+}
+
 .term {
   text-decoration: underline dotted var(--ink-dim);
   text-underline-offset: 3px;

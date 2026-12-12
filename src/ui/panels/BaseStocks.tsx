@@ -4,6 +4,7 @@ import type { BaseView, FlotillaView } from '../../sim/view.ts'
 import { distanceNmi } from '../../sim/world/geometry.ts'
 import { formatNmi } from '../format.ts'
 import { CRAFT_KIND_LABELS, SHIP_TYPE_LABELS } from '../labels.ts'
+import { whyTip } from '../help/tip.ts'
 
 interface BaseStocksProps {
   /** Which half to show: its oil, supplies, merchant ships and small craft, or its troops and any fight ashore. */
@@ -57,7 +58,7 @@ function FlotillaRow({ flotilla, base, bases, onMove }: { flotilla: FlotillaView
               <input type="number" min={0} max={carries} step="any" value={supplies} onChange={event => setSupplies(event.target.value)} />
             </label>
           )}
-          <button type="submit" disabled={to === ''}>Send flotilla</button>
+          <button type="submit" disabled={to === ''} {...whyTip('Send flotilla', to === '' && 'Choose a base to send it to.')}>Send flotilla</button>
           {carries > 0 && <p className="hint">These craft carry {tons(carries)} between them.</p>}
         </form>
       )}
