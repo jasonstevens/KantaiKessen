@@ -43,7 +43,16 @@ Each step ends in something that runs. Steps 3b and 5 to 8 can go to parallel se
     that'll burn a ton of credits and needs to be tackled later"). Its steps, the study and the settled way of
     tracing are under "Step 12: ships drawn from their real overheads" below.
 
+Beside the numbered steps, the admiralty model (the user's call, 12 December 2026; `doc/admirals.md`): task forces
+commanded by named admirals who rotate in and out, each given a directive and standing orders by the player as
+Nimitz, with traits, strain and a service record.
+
 ## Roadmapped for later
+
+- **The admiralty model's next steps** (`doc/admirals.md`, "Next"): a fleet level over task forces, commanded in
+  turn (Halsey's Third Fleet, Spruance's Fifth); travel time for an admiral to a new flagship; objectives for air
+  strikes; more admirals, the later war's above all; the aviator mark weighing in carrier decisions; night action as
+  a choice for the theatre staff.
 
 - **Step 12: ships drawn from their real overheads** (the user's call, 5 December 2026: "we need a roadmap of how to
   get accurate / better ship graphics based on their real overheads"). Today a ship is drawn from her class's
@@ -444,6 +453,12 @@ this list when it is fixed.
   landings, and staff officer's notes (`doc/help.md`, "As built"). What is left is listed there.
 - **Front page:** in (12 December 2026; `doc/interface.md`, "The front page"): the setup screen over six period
   photographs turning in the war's order, a menu with "Continue", and the archive's caption.
+- **Admirals:** the first slice in (12 December 2026; `doc/admirals.md`): 23 admirals as data with sources; who
+  commands each task force by where his flag flies; the commands to give an admiral a command, relieve, rest and
+  promote him and set his directive and standing orders; his traits and directive steering the battle AI, the
+  carrier staff and the theatre staff through their existing numbers; strain and a service record; the staff giving
+  its forces flag officers and resting its own; the Admirals panel and the commander's line on a task force's card.
+  Next is under "Roadmapped for later".
 - **Ship gallery:** in, from the setup screen (`doc/interface.md`, "Ship gallery"): every class and kind of small
   craft with its figures, ships and fates, and each class's plan beside the game's overhead of her. Step 12's
   gallery for checking tracings is in part its "Wipe"; a page of every class at one scale is still to come.
