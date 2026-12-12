@@ -8,11 +8,15 @@
     "base": "pearl-harbor",
     "fix": "recorded"
   },
+  "canal": {
+    "date": "1943-12-27"
+  },
   "fate": {
     "kind": "survived",
     "how": "Leased to Brazil *Transferred to Brazil"
   },
   "sources": [
-    "Wikipedia, \"USS Herzog (DE-178)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+    "Wikipedia, \"USS Herzog (DE-178)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Herzog (DE-178)\")."
   ]
 }

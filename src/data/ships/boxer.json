@@ -8,6 +8,7 @@
     "base": "pearl-harbor",
     "fix": "estimated"
   },
+  "canal": {},
   "sensors": [
     {
       "sensor": "usn-sk",
@@ -24,7 +25,8 @@
   },
   "sources": [
     "Wikipedia, \"USS Boxer (CV-21)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "Her radar is her class's as completed, from the day she commissioned (or the day the set first went to sea, if later): by rule, not from her own record."
+    "Her radar is her class's as completed, from the day she commissioned (or the day the set first went to sea, if later): by rule, not from her own record.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Boxer (CV-21)\"); the day she passed it is worked back from her arrival."
   ],
   "notes": "The day she joined the theatre is an estimate: four months after she commissioned, her article giving no day. UNSURE."
 }

@@ -8,11 +8,15 @@
     "base": "pearl-harbor",
     "fix": "recorded"
   },
+  "canal": {
+    "date": "1944-07-24"
+  },
   "fate": {
     "kind": "survived",
     "how": "Transferred to Turkey *Sold to Turkey"
   },
   "sources": [
-    "Wikipedia, \"USS Bergall (SS-320)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+    "Wikipedia, \"USS Bergall (SS-320)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Bergall (SS-320)\")."
   ]
 }

@@ -10,7 +10,7 @@ import type { Position } from './world/geometry.ts'
 import type { LandMask } from './world/landMask.ts'
 
 /** Raised whenever the shape of the state changes; a save from another format is refused, not converted. */
-export const STATE_FORMAT = 14
+export const STATE_FORMAT = 15
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {
@@ -31,8 +31,11 @@ export interface ShipState {
   base?: string
   /** Unable to sail until this time, and why. */
   laidUp?: { until: SimTime; why: string }
-  /** Outside the theatre: where, and when and where it joins, if it does. */
-  elsewhere?: { where: string; arrives?: { time: SimTime; base: string } }
+  /**
+   * Outside the theatre: where, and when and where it joins, if it does. One coming out from the Atlantic reaches
+   * the chart `through` the Panama Canal or round Cape Horn at that time, and steams on to the base (`logistics/canal.ts`).
+   */
+  elsewhere?: { where: string; arrives?: { time: SimTime; base: string; through?: 'canal' | 'horn' } }
   /** Her own motion and gunnery, while her task force is in an engagement. */
   battle?: ShipBattle
   /** Unset while she is undamaged. */
@@ -255,6 +258,8 @@ export interface BaseState {
   taken?: SimTime
   /** When the enemy last put men ashore on it under its present holder; unset until he does. */
   landedOn?: SimTime
+  /** The Panama Canal's locks, where it holds them, shut: the hits on them, when they shut, and until when (`logistics/canal.ts`). */
+  canalShut?: { hits: number; since: SimTime; until: SimTime }
 }
 
 /** The whole truth of a war. Plain data only, so it can be saved and restored as it is. */

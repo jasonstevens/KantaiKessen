@@ -8,6 +8,9 @@
     "base": "pearl-harbor",
     "fix": "recorded"
   },
+  "canal": {
+    "date": "1944-11-11"
+  },
   "sensors": [
     {
       "sensor": "usn-sc",
@@ -23,7 +26,8 @@
     "how": "Scrapped in November"
   },
   "sources": [
-    "Wikipedia, \"USS Shamrock Bay (CVE-84)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+    "Wikipedia, \"USS Shamrock Bay (CVE-84)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Shamrock Bay (CVE-84)\")."
   ],
   "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

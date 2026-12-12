@@ -8,10 +8,14 @@
     "base": "pearl-harbor",
     "fix": "recorded"
   },
+  "canal": {
+    "date": "1943-09-25"
+  },
   "fate": {
     "kind": "survived"
   },
   "sources": [
-    "Wikipedia, \"USS Apogon (SS-308)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+    "Wikipedia, \"USS Apogon (SS-308)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Apogon (SS-308)\")."
   ]
 }

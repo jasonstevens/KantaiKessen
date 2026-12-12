@@ -8,13 +8,15 @@
     "base": "pearl-harbor",
     "fix": "estimated"
   },
+  "canal": {},
   "fate": {
     "kind": "sunk",
     "date": "1944-06-01",
     "how": "Sunk by Japanese shore defense batteries on Matua Island{{cite book |last1= Bauer |first1= K"
   },
   "sources": [
-    "Wikipedia, \"USS Herring (SS-233)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"USS Herring (SS-233)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Herring (SS-233)\"); the day she passed it is worked back from her arrival."
   ],
   "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
 }

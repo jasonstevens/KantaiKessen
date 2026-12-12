@@ -770,10 +770,28 @@
           "experience": "trained"
         }
       ]
+    },
+    {
+      "base": "balboa",
+      "squadrons": [
+        {
+          "name": "16th Pursuit Group",
+          "aircraft": "p-40b",
+          "count": 20,
+          "experience": "trained"
+        },
+        {
+          "name": "16th Pursuit Group, P-40Es",
+          "aircraft": "p-40e",
+          "count": 10,
+          "experience": "trained"
+        }
+      ]
     }
   ],
   "sources": [
-    "Air groups and their strengths as remembered from the orders of battle in S. E. Morison, History of United States Naval Operations in World War II, vols. 3 and 4; J. B. Lundstrom, The First Team (1984); C. Shores, B. Cull and Y. Izawa, Bloody Shambles (1992-93); and J. Parshall and A. Tully, Shattered Sword (2005). Not held against the books in this session."
+    "Air groups and their strengths as remembered from the orders of battle in S. E. Morison, History of United States Naval Operations in World War II, vols. 3 and 4; J. B. Lundstrom, The First Team (1984); C. Shores, B. Cull and Y. Izawa, Bloody Shambles (1992-93); and J. Parshall and A. Tully, Shattered Sword (2005). Not held against the books in this session.",
+    "Balboa's fighters: the 16th Pursuit Group at Albrook Field in December 1941, 20 serviceable P-40Cs (entered as P-40Bs, the nearest type in the data) and 10 new P-40Es, as given by Wikipedia, \"1st Special Operations Wing\" (https://en.wikipedia.org/wiki/1st_Special_Operations_Wing) and History of War, \"16th Fighter Group\" (https://www.historyofwar.org/air/units/USAAF/16th_Fighter_Group.html). The 53rd Pursuit Group sent that month, and the bombers, are left out: their strengths are not on record in what was read."
   ],
   "notes": "The carriers' groups as they stood after the Pearl Harbor raid's losses; Hawaii's as they stood after it; Wake's after the raid at noon on the 8th, two minutes before the instant; the Philippines' before the raid on Clark Field, twelve and a half hours later. Squadrons of carriers outside the theatre are as they were when each arrived. UNSURE: every strength is from memory, and experience is judged. A group is at the base in the data nearest where it was: Formosa's at Takao, southern Indochina's at Saigon, Malaya's at Singapore, Luzon's (and the B-17s at Del Monte) at Manila, the Marshalls' at Kwajalein. Army air forces of Japan are not in; nor are types the data has no file for (P-36, Wirraway, CW-21, A-20, B-18). Each cruiser and battleship flies the floatplanes her class carried, which aren't listed here. The army's 3rd Air Division (for Malaya, in southern Indochina) and 5th Air Division (for the Philippines, on Formosa) are in as groups of regiments with round numbers, at Saigon and Takao: UNSURE, from memory of the official histories' orders of battle; their light bombers of other types (Ki-30, Ki-51) and reconnaissance aircraft are left out."
 }

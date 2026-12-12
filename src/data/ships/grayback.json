@@ -3,12 +3,14 @@
   "class": "tambor",
   "navy": "unitedStates",
   "commissioned": "1941-06-30",
+  "canal": {},
   "fate": {
     "kind": "sunk",
     "date": "1944-02-27",
     "how": "Sunk by aircraft operating from the Japanese aircraft carrier Zuikaku south of Okinawa{{Cite book"
   },
   "sources": [
-    "Wikipedia, \"USS Grayback (SS-208)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+    "Wikipedia, \"USS Grayback (SS-208)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Grayback (SS-208)\"); the day she passed it is worked back from her arrival."
   ]
 }

@@ -3,6 +3,7 @@
   "class": "new-mexico",
   "navy": "unitedStates",
   "commissioned": "1918-05-20",
+  "canal": {},
   "sensors": [
     {
       "sensor": "usn-sc",
@@ -23,7 +24,8 @@
     "how": "Decommissioned at Boston; sold for scrap in 1947"
   },
   "sources": [
-    "Wikipedia, \"USS New Mexico (BB-40)\", and the Dictionary of American Naval Fighting Ships entry it follows."
+    "Wikipedia, \"USS New Mexico (BB-40)\", and the Dictionary of American Naval Fighting Ships entry it follows.",
+    "Through the Panama Canal from the Atlantic, where the scenario has her when it opens; the day she passed it is worked back from her arrival."
   ],
   "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

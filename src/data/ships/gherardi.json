@@ -8,6 +8,7 @@
     "base": "pearl-harbor",
     "fix": "estimated"
   },
+  "canal": {},
   "sensors": [
     {
       "sensor": "usn-sc",
@@ -26,7 +27,8 @@
     "kind": "survived"
   },
   "sources": [
-    "Wikipedia, \"USS Gherardi (DD-637)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"USS Gherardi (DD-637)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Gherardi (DD-637)\"); the day she passed it is worked back from her arrival."
   ],
   "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

@@ -3,6 +3,7 @@
   "class": "sims",
   "navy": "unitedStates",
   "commissioned": "1939-09-21",
+  "canal": {},
   "sensors": [
     {
       "sensor": "usn-sc",
@@ -23,7 +24,8 @@
     "how": "Sunk as target"
   },
   "sources": [
-    "Wikipedia, \"USS Hughes (DD-410)\", and the works it cites: commissioning and fate, read from the article's summary box."
+    "Wikipedia, \"USS Hughes (DD-410)\", and the works it cites: commissioning and fate, read from the article's summary box.",
+    "Through the Panama Canal from the Atlantic, where the scenario has her when it opens; the day she passed it is worked back from her arrival."
   ],
   "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

@@ -8,12 +8,14 @@
     "base": "pearl-harbor",
     "fix": "recorded"
   },
+  "canal": {},
   "fate": {
     "kind": "sunk",
     "date": "1944-11-07",
     "how": "Presumably mined off of southern Hokkaidō"
   },
   "sources": [
-    "Wikipedia, \"USS Albacore (SS-218)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+    "Wikipedia, \"USS Albacore (SS-218)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Albacore (SS-218)\"); the day she passed it is worked back from her arrival."
   ]
 }

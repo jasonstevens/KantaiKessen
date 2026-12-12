@@ -183,7 +183,7 @@ export interface FlightView {
   /** In the air. */
   aloft: boolean
   waypoints: Position[]
-  target?: { contactId?: number; baseId?: string; baseName?: string; what?: 'airfield' | 'ships'; position: Position }
+  target?: { contactId?: number; baseId?: string; baseName?: string; what?: 'airfield' | 'locks' | 'ships'; position: Position }
   staff: boolean
 }
 
@@ -455,6 +455,8 @@ export interface BaseView {
   ashore?: { side: Side; men?: number }
   /** Its air warning radar's range in nautical miles, where it has one working: only for the side that holds it. */
   radarNmi?: number
+  /** It holds the Panama Canal's locks; for the side that holds it, until when the canal is shut, if it is. */
+  canal?: { shutUntil?: number }
 }
 
 /** A ship of the viewing side still outside the theatre. */
@@ -879,6 +881,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         ...(base.side === side && base.building !== undefined && { building: base.building }),
         ...(base.ashore && { ashore: { side: base.ashore.side, ...(base.ashore.side === side && { men: menOf(base.ashore.troops) }) } }),
         ...(base.side === side && baseRadarNmi(world.data, base.id, state.time) > 0 && { radarNmi: baseRadarNmi(world.data, base.id, state.time) }),
+        ...(record.canal && { canal: base.side === side && base.canalShut ? { shutUntil: base.canalShut.until } : {} }),
       }]
     }),
     expected,

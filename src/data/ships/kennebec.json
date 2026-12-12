@@ -3,11 +3,13 @@
   "class": "kennebec",
   "navy": "unitedStates",
   "commissioned": "1942-02-04",
+  "canal": {},
   "fate": {
     "kind": "survived",
     "how": "Scrapped"
   },
   "sources": [
-    "Wikipedia, \"USS Kennebec (AO-36)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"USS Kennebec (AO-36)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Kennebec (AO-36)\"); the day she passed it is worked back from her arrival."
   ]
 }

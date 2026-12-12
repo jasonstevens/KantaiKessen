@@ -8,6 +8,7 @@
     "base": "pearl-harbor",
     "fix": "estimated"
   },
+  "canal": {},
   "sensors": [
     {
       "sensor": "usn-sc",
@@ -27,7 +28,8 @@
     "how": "Sold and broken up for scrap"
   },
   "sources": [
-    "Wikipedia, \"USS Mervine (DD-489)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"USS Mervine (DD-489)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Mervine (DD-489)\"); the day she passed it is worked back from her arrival."
   ],
   "notes": "The day she joined the theatre is an estimate: four months after she commissioned, her article giving no day. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

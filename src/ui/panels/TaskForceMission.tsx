@@ -27,6 +27,7 @@ function describeMission(mission: Mission, baseName: (id: string) => string, tas
       : `Standing off ${baseName(mission.base ?? mission.home)} to strike the enemy's landing there, then back to ${baseName(mission.home)}.`
     case 'intercept': return `Intercepting contact ${mission.contactId}, then back to ${baseName(mission.home)}.`
     case 'invade': return `Landing troops at ${baseName(mission.base)}.`
+    case 'leave': return `Leaving the theatre ${mission.by}.`
     case 'raid': return `Raiding ${baseName(mission.base)} with its aircraft, then back to ${baseName(mission.home)}.`
     case 'reinforce': return `Taking troops to ${baseName(mission.base)}.`
     case 'retire': return `Returning to ${baseName(mission.base)}.`

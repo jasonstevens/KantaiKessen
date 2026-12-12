@@ -283,7 +283,7 @@ export function dayOfSupply(state: SimState, world: World): void {
     }
   }
   arrivals(state, data)
-  dayOfRecalls(state, data)
+  dayOfRecalls(state, world)
 }
 
 /** Bases whose oil comes out of the ground there, and so goes to whoever holds them. */

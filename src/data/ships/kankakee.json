@@ -3,11 +3,13 @@
   "class": "kennebec",
   "navy": "unitedStates",
   "commissioned": "1942-05-04",
+  "canal": {},
   "fate": {
     "kind": "survived",
     "how": "Scrapped May"
   },
   "sources": [
-    "Wikipedia, \"USS Kankakee (AO-39)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+    "Wikipedia, \"USS Kankakee (AO-39)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Kankakee (AO-39)\"); the day she passed it is worked back from her arrival."
   ]
 }

@@ -4,6 +4,7 @@ import { SIDES } from '../unit/taskForce.ts'
 import { buildView } from '../view.ts'
 import { isLand } from '../world/landMask.ts'
 import { loadWorld } from '../world/testWorld.ts'
+import { hourOfCanal } from '../logistics/canal.ts'
 import { createWar, updateShips } from './scenario.ts'
 
 const world = loadWorld()
@@ -73,6 +74,7 @@ describe.each(scenarios)('the war opened from %s', id => {
     for (let hour = 0; hour < 180 * 24; hour++) {
       later.time += 3600
       updateShips(later, world.data)
+      hourOfCanal(later, world)
     }
     for (const { id: shipId, until } of laidUp) {
       const ship = later.ships.find(candidate => candidate.id === shipId)!

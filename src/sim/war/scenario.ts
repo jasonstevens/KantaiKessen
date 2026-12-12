@@ -3,6 +3,7 @@ import { ownerAt, scenarioStart, sideOf, timeOfDate } from '../data/check.ts'
 import type { GameData, Navy } from '../data/schema.ts'
 import { tell } from '../detect/messages.ts'
 import { classOf, maxSpeedKnots } from '../logistics/fuel.ts'
+import { openCanalArrivals } from '../logistics/canal.ts'
 import { openRebuilds, syncRebuilds } from '../logistics/rebuild.ts'
 import { openRefits } from '../logistics/refit.ts'
 import { arrivalBase, newBase, openStocks } from '../logistics/supply.ts'
@@ -106,6 +107,7 @@ export function createWar(world: World, scenarioId: string, seed: number, whatIf
     }
     ship(id, { elsewhere: { where: 'not yet in the theatre', arrives: { time: timeOfDate(joins.date), base: joins.base } } })
   }
+  openCanalArrivals(state, world)
   openRebuilds(state, world, scenario.laidUp)
   openRefits(state, world)
   for (const each of state.ships) if (state.rebuilt?.[each.id] !== undefined && !each.taskForceId) each.fuelTons = classOf(data, each.id)?.fuel.tons ?? each.fuelTons
@@ -192,7 +194,8 @@ export function updateShips(state: SimState, data: GameData): void {
       tell(state, { side: ship.side, kind: 'shipFit', shipId: ship.id, ...(ship.base !== undefined && { baseId: ship.base }), ...(position && { position: { ...position } }) })
     }
     const arrives = ship.elsewhere?.arrives
-    const record = arrives && arrives.time <= state.time ? data.ships[ship.id] : undefined
+    // One coming through the Panama Canal or round Cape Horn comes onto the chart there (`logistics/canal.ts`).
+    const record = arrives && !arrives.through && arrives.time <= state.time ? data.ships[ship.id] : undefined
     const at = record && arrives ? arrivalBase(state, record.navy, arrives.base) : undefined
     if (arrives && at) {
       arrives.base = at.id

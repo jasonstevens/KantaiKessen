@@ -8,6 +8,7 @@
     "base": "pearl-harbor",
     "fix": "estimated"
   },
+  "canal": {},
   "sensors": [
     {
       "sensor": "usn-sc",
@@ -28,7 +29,8 @@
   },
   "sources": [
     "Wikipedia, \"USS Mullany (DD-528)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "Her radar is her class's as completed, from the day she commissioned (or the day the set first went to sea, if later): by rule, not from her own record."
+    "Her radar is her class's as completed, from the day she commissioned (or the day the set first went to sea, if later): by rule, not from her own record.",
+    "Through the Panama Canal from the Atlantic: her article has her pass it (Wikipedia, \"USS Mullany (DD-528)\"), with no day read from it; the day is worked back from her arrival."
   ],
   "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

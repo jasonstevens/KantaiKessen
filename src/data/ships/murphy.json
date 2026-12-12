@@ -8,6 +8,7 @@
     "base": "pearl-harbor",
     "fix": "recorded"
   },
+  "canal": {},
   "sensors": [
     {
       "sensor": "usn-sc",
@@ -27,7 +28,8 @@
     "how": "Sold for scrap, October"
   },
   "sources": [
-    "Wikipedia, \"USS Murphy (DD-603)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+    "Wikipedia, \"USS Murphy (DD-603)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Murphy (DD-603)\"); the day she passed it is worked back from her arrival."
   ],
   "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

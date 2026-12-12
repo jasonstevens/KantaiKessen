@@ -12,7 +12,7 @@ on 3 December 2026, split by area. `build-order.md` says how far the build has g
 | `data/sources.md` | Where each kind of data comes from and how it was made |
 | `help.md` | How the game teaches itself: tooltips, the Field Manual, hints |
 | `interface.md` | Every screen, panel, alert and order, and the chart's art |
-| `simulation/` | One file per model: weather, detection, engagements, gunnery, torpedoes, damage, air, submarines, logistics, land, the war |
+| `simulation/` | One file per model: weather, detection, engagements, gunnery, torpedoes, damage, air, submarines, logistics, the Panama Canal, land, the war |
 | `verification.md` | How the game is tested |
 
 ## Context

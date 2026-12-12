@@ -3,6 +3,7 @@
   "class": "tuscaloosa",
   "navy": "unitedStates",
   "commissioned": "1936-06-09",
+  "canal": {},
   "sensors": [
     {
       "sensor": "usn-sc",
@@ -20,7 +21,8 @@
   },
   "sources": [
     "Wikipedia, \"USS Quincy (CA-39)\": commissioning and fate.",
-    "Dictionary of American Naval Fighting Ships, \"Quincy\" (CA-39). Entered from memory of both, not held against them: UNSURE."
+    "Dictionary of American Naval Fighting Ships, \"Quincy\" (CA-39). Entered from memory of both, not held against them: UNSURE.",
+    "Through the Panama Canal from the Atlantic, where the scenario has her when it opens; the day she passed it is worked back from her arrival."
   ],
   "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

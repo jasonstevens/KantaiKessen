@@ -8,6 +8,7 @@ import { dayOfPatrols, hourOfPatrols, hourOfSubmarines, submergedKnots } from '.
 import { DETECT_EVERY_SECONDS, detect } from './detect/contacts.ts'
 import { tell } from './detect/messages.ts'
 import { dayOfLand, hourOfLandings } from './land/invasion.ts'
+import { hourOfCanal } from './logistics/canal.ts'
 import { dayOfConvoys, hourOfConvoys, hourOfOilers } from './logistics/convoy.ts'
 import { hourOfFlotillas, moveFlotillas } from './logistics/flotilla.ts'
 import { hourOfFuel } from './logistics/fuel.ts'
@@ -16,7 +17,7 @@ import type { SimState, World } from './state.ts'
 import { moveTaskForce } from './unit/taskForce.ts'
 import { dayOfRebuilds, syncRebuilds, updateRebuilds } from './logistics/rebuild.ts'
 import { hourOfRefits } from './logistics/refit.ts'
-import { updateShips } from './war/scenario.ts'
+import { addAirGroup, updateShips } from './war/scenario.ts'
 
 /** The theatre tick: task force movement and everything else that needn't be finer. */
 export const THEATRE_TICK_SECONDS = 60
@@ -45,6 +46,7 @@ function theatre(state: SimState, world: World): void {
   if (state.time % DETECT_EVERY_SECONDS === 0) detect(state, world)
   if (state.time % 3600 === 0) {
     updateShips(state, world.data)
+    for (const ship of hourOfCanal(state, world)) addAirGroup(state, world.data, ship)
     updateRebuilds(state, world)
     hourOfRefits(state, world)
     hourOfFuel(state, world.data)

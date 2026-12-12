@@ -59,6 +59,8 @@ export type Mission =
   | { kind: 'hunt'; contactId?: number; base?: string; home: string; until?: number }
   | { kind: 'intercept'; contactId: number; home: string }
   | { kind: 'invade'; base: string; home: string }
+  /** Ships leaving the theatre by the chart's edge: steaming there, and gone when they reach it. */
+  | { kind: 'leave'; at: Position; by: string }
   | { kind: 'raid'; base: string; home: string; until?: number; struck?: number; stay?: number }
   | { kind: 'reinforce'; base: string; home: string }
   | { kind: 'retire'; base: string }

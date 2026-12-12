@@ -3,6 +3,9 @@
   "class": "tuscaloosa",
   "navy": "unitedStates",
   "commissioned": "1937-02-24",
+  "canal": {
+    "date": "1942-03-11"
+  },
   "sensors": [
     {
       "sensor": "usn-sc",
@@ -20,7 +23,8 @@
   },
   "sources": [
     "Wikipedia, \"USS Vincennes (CA-44)\": commissioning and fate.",
-    "Dictionary of American Naval Fighting Ships, \"Vincennes\" (CA-44), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs."
+    "Dictionary of American Naval Fighting Ships, \"Vincennes\" (CA-44), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs.",
+    "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Vincennes (CA-44)\")."
   ],
   "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

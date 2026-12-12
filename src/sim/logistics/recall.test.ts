@@ -49,12 +49,12 @@ describe('recalls', () => {
     state.time = time - (RECALL_NOTICE_DAYS + 1) * DAY
     expect(viewOf(state, ship)?.recall).toBeUndefined()
     state.time = time - RECALL_NOTICE_DAYS * DAY
-    dayOfRecalls(state, data)
+    dayOfRecalls(state, world)
     expect(state.messages.some(message => message.kind === 'shipRecalled' && message.shipId === ship.id)).toBe(true)
     expect(viewOf(state, ship)?.recall).toEqual({ time })
     expect(ship.base).toBeDefined()
     state.time = time
-    dayOfRecalls(state, data)
+    dayOfRecalls(state, world)
     expect(ship.base).toBeUndefined()
     expect(ship.elsewhere?.where).toBe('withdrawn from the theatre')
   })
@@ -65,7 +65,7 @@ describe('recalls', () => {
     inPort(state, ship)
     delete ship.base
     state.time = time + DAY
-    dayOfRecalls(state, data)
+    dayOfRecalls(state, world)
     expect(ship.elsewhere).toBeUndefined()
   })
 
@@ -77,10 +77,10 @@ describe('recalls', () => {
     expect(applyCommand(state, world, 'allies', { type: 'KeepShip', shipId: ship.id, keep: true })).toEqual({ ok: true })
     expect(viewOf(state, ship)?.recall).toEqual({ time, kept: true })
     state.time = time + 400 * DAY
-    dayOfRecalls(state, data)
+    dayOfRecalls(state, world)
     expect(ship.base).toBeDefined()
     expect(applyCommand(state, world, 'allies', { type: 'KeepShip', shipId: ship.id, keep: false })).toEqual({ ok: true })
-    dayOfRecalls(state, data)
+    dayOfRecalls(state, world)
     expect(ship.base).toBeUndefined()
   })
 

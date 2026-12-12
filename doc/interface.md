@@ -774,3 +774,20 @@ all of the water east of the western coast of North America as non-sailable", th
   (`OPENING_WIDTH` in `src/ui/chart/projection.ts`), so the wider chart doesn't open further out. The base markers'
   growth with zoom is measured from the same opening, so they are drawn as they were. Zoomed right out, the flat chart
   shows the whole width, which at the window's width is further out than before.
+
+## The Panama Canal (12 December 2026)
+
+The rules are `doc/simulation/canal.md`'s; what shows of them:
+
+- **Arrivals:** a ship from the Atlantic comes onto the chart at Balboa, or at the chart's east edge south of Cape
+  Horn while the canal is shut, as a force under the staff named for her ("Reinforcements for <base>" where several
+  come for one base in the same hour), its mission "Returning to <base>". Her message: "<ship> has come out through
+  the Panama Canal, bound for Pearl Harbor." (or "round Cape Horn").
+- **Recalls:** an American ship recalled goes "<ship>, recalled" to Balboa under the staff, and "has left the
+  theatre from Balboa through the Panama Canal"; round the Horn its mission reads "Leaving the theatre round Cape
+  Horn."
+- **Target:** a strike from a carrier or an airfield within reach of Balboa lists "Panama Canal locks" after its
+  airfield and harbour, and a flight sent at them reads "on the Panama Canal locks".
+- **Closed:** two message kinds in "Bases and landings": "Canal shut" (urgent) and "Canal open" (notable). Balboa's
+  panel, to its holder, carries a "Panama Canal" tile after "Airfield": "Open", or "Shut" with "until about
+  3 March 1943".

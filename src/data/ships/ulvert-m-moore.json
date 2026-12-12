@@ -8,10 +8,12 @@
     "base": "pearl-harbor",
     "fix": "recorded"
   },
+  "canal": {},
   "fate": {
     "kind": "survived"
   },
   "sources": [
-    "Wikipedia, \"USS Ulvert M. Moore (DE-442)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+    "Wikipedia, \"USS Ulvert M. Moore (DE-442)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Ulvert M. Moore (DE-442)\"); the day she passed it is worked back from her arrival."
   ]
 }

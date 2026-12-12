@@ -3,11 +3,13 @@
   "class": "gato",
   "navy": "unitedStates",
   "commissioned": "1941-11-01",
+  "canal": {},
   "fate": {
     "kind": "survived",
     "how": "Museum ship"
   },
   "sources": [
-    "Wikipedia, \"USS Drum (SS-228)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"USS Drum (SS-228)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Drum (SS-228)\"); the day she passed it is worked back from her arrival."
   ]
 }

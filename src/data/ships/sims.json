@@ -3,12 +3,14 @@
   "class": "sims",
   "navy": "unitedStates",
   "commissioned": "1939-08-01",
+  "canal": {},
   "fate": {
     "kind": "sunk",
     "date": "1942-05-07",
     "how": "Sunk by Japanese aircraft in Battle of Coral Sea"
   },
   "sources": [
-    "Wikipedia, \"USS Sims (DD-409)\", and the works it cites: commissioning and fate, read from the article's summary box."
+    "Wikipedia, \"USS Sims (DD-409)\", and the works it cites: commissioning and fate, read from the article's summary box.",
+    "Through the Panama Canal from the Atlantic, where the scenario has her when it opens; the day she passed it is worked back from her arrival."
   ]
 }

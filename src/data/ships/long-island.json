@@ -3,6 +3,7 @@
   "class": "long-island",
   "navy": "unitedStates",
   "commissioned": "1941-06-02",
+  "canal": {},
   "sensors": [
     {
       "sensor": "usn-sc",
@@ -19,7 +20,8 @@
     "how": "Decommissioned; sold into merchant service"
   },
   "sources": [
-    "Wikipedia, \"USS Long Island (CVE-1)\", and the Dictionary of American Naval Fighting Ships entry it follows."
+    "Wikipedia, \"USS Long Island (CVE-1)\", and the Dictionary of American Naval Fighting Ships entry it follows.",
+    "Through the Panama Canal from the Atlantic, where the scenario has her when it opens; the day she passed it is worked back from her arrival."
   ],
   "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

@@ -118,6 +118,9 @@ export function checkData(data: GameData, mask: LandMask): string[] {
     if (!data.classes[ship.class]) problems.push(`${at}: its class "${ship.class}" is not in classes/.`)
     if (LOSSES.includes(ship.fate.kind) && !ship.fate.date) problems.push(`${at}: a lost ship needs the date it was lost.`)
     if (ship.fate.date && ship.fate.date < ship.commissioned) problems.push(`${at}: its fate is dated before it commissioned.`)
+    if (ship.canal && ship.navy !== 'unitedStates') problems.push(`${at}: only the United States' ships come through the Panama Canal.`)
+    const passed = ship.canal?.date
+    if (passed !== undefined && (passed < ship.commissioned || (ship.joins !== undefined && passed > ship.joins.date))) problems.push(`${at}: she passes the canal before she commissioned or after she joins.`)
     let last = ship.commissioned
     const became = new Set([ship.class])
     for (const rebuild of ship.rebuilds ?? []) {
@@ -172,6 +175,7 @@ export function checkData(data: GameData, mask: LandMask): string[] {
     if (!Object.values(data.ships).some(ship => ship.whatIf === id)) problems.push(`whatIfs/${id}: no ship in ships/ names it.`)
   }
 
+  if (Object.values(data.bases).filter(base => base.canal).length > 1) problems.push('bases: more than one holds the Panama Canal\'s locks.')
   for (const [id, base] of Object.entries(data.bases)) {
     const at = `bases/${id}`
     const wrong = afloat(base.position)

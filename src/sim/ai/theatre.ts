@@ -10,6 +10,7 @@ import { isUnnamed } from '../data/ships.ts'
 import type { Contact } from '../detect/contacts.ts'
 import { tell } from '../detect/messages.ts'
 import { orderLanding } from '../land/invasion.ts'
+import { leaveIfThere } from '../logistics/canal.ts'
 import { ALONGSIDE_NMI, type Loading, enterPort, formTaskForce, fuelShips, joinTaskForces, sailTo, staffRunsConvoys } from '../logistics/convoy.ts'
 import { classOf, maxSpeedKnots, rangeNmi, shipsById } from '../logistics/fuel.ts'
 import { BUILDERS, OFF_BASE_NMI, SECONDS_PER_DAY, addTroops, carries, hasStrip, menOf, settleCargo } from '../logistics/supply.ts'
@@ -66,6 +67,12 @@ const RAID_STANDOFF_NMI = 170
 const RAID_SECONDS = 2 * SECONDS_PER_DAY
 const RAID_EVERY_SECONDS = 14 * SECONDS_PER_DAY
 const RAID_REACH_NMI = 2500
+/**
+ * The Panama Canal's locks are a raid's target too, weighed as an airfield this many times nearer, and raided from
+ * this far: they lie far beyond any other target (`doc/ai.md`).
+ */
+const CANAL_RAID_WORTH = 4
+const CANAL_RAID_REACH_NMI = 7500
 /** A force goes out after a contact seen within this long, from within this far, with this much more than it is thought to be. */
 const INTERCEPT_FRESH_SECONDS = 6 * 3600
 const INTERCEPT_FROM_NMI = 600
@@ -431,13 +438,13 @@ export function standOff(world: World, baseId: string, homeId: string, nmi: numb
 }
 
 /** Sends the carriers of the nearest port that has some, with an air group aboard, to raid a base. Returns whether they sailed. */
-function carrierForce(state: SimState, world: World, side: Side, target: BaseState, name: string, why: string, stay?: number): boolean {
+function carrierForce(state: SimState, world: World, side: Side, target: BaseState, name: string, why: string, stay?: number, reach = CARRIERS_FROM_NMI): boolean {
   const data = world.data
   const record = data.bases[target.id]
   if (!record) return false
   const flying = new Set(state.squadrons.filter(squadron => squadron.side === side && 'shipId' in squadron.home && squadron.strength > 0).map(squadron => ('shipId' in squadron.home ? squadron.home.shipId : '')))
   for (const { base, nmi } of basesNear(state, world, side, record.position)) {
-    if (nmi > CARRIERS_FROM_NMI) break
+    if (nmi > reach) break
     if (nmi < RAID_STANDOFF_NMI * 1.5) continue
     const fit = fitShips(state, data, base.id, side)
     const carriers = fit.filter(each => CARRIERS.has(each.type) && flying.has(each.ship.id)).slice(0, side === 'japan' ? 4 : 2).map(each => each.ship)
@@ -668,16 +675,18 @@ export function dayOfTheatre(state: SimState, world: World): void {
     // The carriers: after the enemy's, against his landings, and forward to the front.
     dayOfCarriers(state, world, side)
 
-    // A carrier raid now and then, on the nearest of the enemy's airfields.
+    // A carrier raid now and then, on the nearest of the enemy's airfields, or the Panama Canal's locks.
     if (state.time - state.lastRaid[side] >= RAID_EVERY_SECONDS && !missions.some(mission => mission.kind === 'raid')) {
-      let best: { base: BaseState; nmi: number } | undefined
+      let best: { base: BaseState; weighed: number; reach: number } | undefined
       for (const base of state.bases) {
         const record = data.bases[base.id]
         if (base.side === side || !record?.airfield) continue
+        const reach = record.canal ? CANAL_RAID_REACH_NMI : RAID_REACH_NMI
         const port = basesNear(state, world, side, record.position)[0]
-        if (port && port.nmi <= RAID_REACH_NMI && port.nmi >= RAID_STANDOFF_NMI * 1.5 && (!best || port.nmi < best.nmi)) best = { base, nmi: port.nmi }
+        const weighed = port && port.nmi / (record.canal ? CANAL_RAID_WORTH : 1)
+        if (port && weighed !== undefined && port.nmi <= reach && port.nmi >= RAID_STANDOFF_NMI * 1.5 && (!best || weighed < best.weighed)) best = { base, weighed, reach }
       }
-      if (best && carrierForce(state, world, side, best.base, `${nameOf(world, best.base.id)} raiding force`, `to raid ${nameOf(world, best.base.id)}`)) state.lastRaid[side] = state.time
+      if (best && carrierForce(state, world, side, best.base, `${nameOf(world, best.base.id)} raiding force`, `to raid ${nameOf(world, best.base.id)}`, undefined, best.reach)) state.lastRaid[side] = state.time
     }
   }
 }
@@ -698,7 +707,7 @@ function strike(state: SimState, world: World, taskForce: TaskForce, baseId: str
         strikers += ready
       } else if (aircraft.role === 'fighter') parts.push({ squadronId: squadron.id, count: Math.floor(ready / 2) })
     }
-    if (strikers >= 6) applyCommand(state, world, taskForce.side, { type: 'OrderBaseAttack', squadrons: parts.filter(part => part.count > 0), baseId, what: 'airfield' })
+    if (strikers >= 6) applyCommand(state, world, taskForce.side, { type: 'OrderBaseAttack', squadrons: parts.filter(part => part.count > 0), baseId, what: world.data.bases[baseId]?.canal ? 'locks' : 'airfield' })
   }
 }
 
@@ -726,6 +735,11 @@ export function hourOfMissions(state: SimState, world: World): void {
         taskForce.mission = { kind: 'retire', base: port }
         taskForce.route = []
       }
+    }
+    if (mission.kind === 'leave') {
+      // Out of the theatre by the chart's edge (`logistics/canal.ts`).
+      if (!leaveIfThere(state, taskForce, mission.at, mission.by) && (taskForce.route.length === 0 || taskForce.speedKnots === 0) && !sailTo(world, taskForce, mission.at)) delete taskForce.mission
+      continue
     }
     const homeAt = data.bases[mission.kind === 'retire' ? mission.base : mission.home]?.position
     const toHome = homeAt ? distanceNmi(taskForce.position, homeAt) : 0

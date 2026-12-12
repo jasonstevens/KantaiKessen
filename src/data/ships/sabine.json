@@ -8,12 +8,14 @@
     "base": "dutch-harbor",
     "fix": "estimated"
   },
+  "canal": {},
   "fate": {
     "kind": "survived",
     "how": "Sold"
   },
   "sources": [
-    "Wikipedia, \"USS Sabine (AO-25)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"USS Sabine (AO-25)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Sabine (AO-25)\"); the day she passed it is worked back from her arrival."
   ],
   "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
 }

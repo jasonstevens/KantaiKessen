@@ -14,7 +14,7 @@ src/sim/                 pure TypeScript, no DOM, deterministic
                          shipSystems, damageControl, antiAircraft,
                          airCombat, airAttack, antiSubmarine, bombardment
   air/                   flightDeck, mission, airfield, pilots
-  logistics/             fuel, ammunition, replenishment, convoy, repair, refit, reinforcement
+  logistics/             fuel, ammunition, replenishment, convoy, repair, refit, reinforcement, the Panama Canal
   land/                  invasion, garrison, construction
   ai/                    ship/, taskForce/, theatre/ (operations, estimates, one planner per side)
   war/                   scenario loader, score, ending

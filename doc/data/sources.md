@@ -328,3 +328,33 @@ The headless war's table of losses showed HMS Exeter twice. 25 records were take
 
 The data check now refuses two ships of one navy with one name commissioned within two months of each other.
 
+
+## Ships through the Panama Canal (12 December 2026)
+
+`canal` on 801 ships, 84 of them with the day they passed it (`canal.date`); the rest have it worked back by the war
+(`doc/simulation/canal.md`). Decided for each of the 1,132 American ships that arrive after one of the wars opens
+(by `joins`, by a scenario's `elsewhere`, or on commissioning), from her Wikipedia article (fetched for the purpose;
+the article each source line names), in this order:
+
+1. Her article dates a passage of the canal (a sentence putting her through the Panama Canal, the Canal Zone,
+   Balboa, Cristóbal, Colón or Coco Solo, with a day) up to 120 days before her arrival: through the canal, on that
+   day. In 76 of the 84 the day is the data's own `joins` day, which was entered as the day she reached the
+   theatre: she now reaches Balboa on it, and her base some days later.
+2. The scenario says where she was when the war opened (`elsewhere.where`): through the canal where that is the
+   Atlantic, a port on it or the canal itself (21 ships); not where it is somewhere else; and where it says only
+   "the Atlantic or the United States", the rules below decide.
+3. Her builder (the article's summary box, or "laid down ... by" in its text) on the Atlantic, the Gulf of Mexico or
+   the Great Lakes: through the canal (687 ships); on the west coast: not.
+4. Her builder not found, but her article has her pass the canal: through it, undated (9 ships).
+5. Otherwise (19 ships) she arrives as before.
+
+A ship in commission before 1940 is put through the canal only by rule 1 or 2: where she was built says nothing of
+where she had served (7 ships left out by it, among them Vestal and Black Hawk, in the Pacific when the war opened).
+UNSURE: rules 3 and 4 are by rule, not from each ship's own passage; a ship built on the Atlantic may have come out
+another way. A ship's source line says which rule put her through.
+
+- **Balboa's defences:** its coast guns (`coastGuns`) from the Coast Defense Study Group's list of the harbour
+  defences of Balboa; its fighters (the 16th Pursuit Group's P-40s at Albrook Field) in both scenarios' air groups,
+  December 1941's count and February 1942's for June. No count of the canal's anti-aircraft guns was found (the US
+  Army's history has them short of men and ammunition in December 1941, with no number), so its fire is the war's
+  for any base: UNSURE. The 53rd Pursuit Group at Howard Field is left out, its strength not found.

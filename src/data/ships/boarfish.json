@@ -8,11 +8,15 @@
     "base": "pearl-harbor",
     "fix": "recorded"
   },
+  "canal": {
+    "date": "1944-11-21"
+  },
   "fate": {
     "kind": "survived",
     "how": "Transferred to Turkey"
   },
   "sources": [
-    "Wikipedia, \"USS Boarfish (SS-327)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+    "Wikipedia, \"USS Boarfish (SS-327)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Boarfish (SS-327)\")."
   ]
 }

@@ -635,10 +635,28 @@
           "experience": "trained"
         }
       ]
+    },
+    {
+      "base": "balboa",
+      "squadrons": [
+        {
+          "name": "16th Pursuit Group",
+          "aircraft": "p-40b",
+          "count": 15,
+          "experience": "trained"
+        },
+        {
+          "name": "16th Pursuit Group, P-40Es",
+          "aircraft": "p-40e",
+          "count": 6,
+          "experience": "trained"
+        }
+      ]
     }
   ],
   "sources": [
-    "Air groups and their strengths as remembered from the orders of battle in S. E. Morison, History of United States Naval Operations in World War II, vols. 3 and 4; J. B. Lundstrom, The First Team (1984); C. Shores, B. Cull and Y. Izawa, Bloody Shambles (1992-93); and J. Parshall and A. Tully, Shattered Sword (2005). Not held against the books in this session."
+    "Air groups and their strengths as remembered from the orders of battle in S. E. Morison, History of United States Naval Operations in World War II, vols. 3 and 4; J. B. Lundstrom, The First Team (1984); C. Shores, B. Cull and Y. Izawa, Bloody Shambles (1992-93); and J. Parshall and A. Tully, Shattered Sword (2005). Not held against the books in this session.",
+    "Balboa's fighters: the 16th Pursuit Group's Albrook elements in service in February 1942, 15 P-40Cs (entered as P-40Bs) and 6 P-40Es, the nearest count to June on record, as given by the same sources as for 8 December 1941; its 7 P-36As are left out, there being no such type in the data, and so is the 53rd Pursuit Group at Howard Field, whose strength is not on record in what was read: UNSURE."
   ],
   "notes": "The carriers' groups as they stood after Midway and the Aleutians raids; Midway's own after the battle. Saratoga carried replacement aircraft for the other carriers. UNSURE: every strength is from memory, and experience is judged. A group is at the base in the data nearest where it was: Formosa's at Takao, southern Indochina's at Saigon, Malaya's at Singapore, Luzon's (and the B-17s at Del Monte) at Manila, the Marshalls' at Kwajalein. Army air forces of Japan are not in; nor are types the data has no file for (P-36, Wirraway, CW-21, A-20, B-18). Each cruiser and battleship flies the floatplanes her class carried, which aren't listed here. Added 5 December 2026, from memory and UNSURE: a patrol detachment at Johnston Island, and the Japanese army's 5th Air Division in Burma and 3rd in Malaya and Sumatra, as groups of regiments in round numbers."
 }
