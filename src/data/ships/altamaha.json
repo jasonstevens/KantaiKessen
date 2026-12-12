@@ -8,6 +8,7 @@
     "base": "sydney",
     "fix": "recorded"
   },
+  "canal": {},
   "sensors": [
     {
       "sensor": "usn-sc",
@@ -23,7 +24,8 @@
     "how": "Allocated to the Royal Navy * Transferred to the Royal Navy"
   },
   "sources": [
-    "Wikipedia, \"USS Altamaha (CVE-6)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+    "Wikipedia, \"USS Altamaha (CVE-6)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Altamaha (CVE-6)\"); the day she passed it is worked back from her arrival."
   ],
   "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

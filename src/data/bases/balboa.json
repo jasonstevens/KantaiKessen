@@ -1,0 +1,126 @@
+{
+  "name": "Balboa",
+  "position": {
+    "lat": 8.955,
+    "lon": -79.565
+  },
+  "owners": [
+    {
+      "from": "1941-01-01",
+      "side": "allies",
+      "navy": "unitedStates"
+    }
+  ],
+  "port": "fleetBase",
+  "channel": [
+    {
+      "lat": 8.9,
+      "lon": -79.52
+    },
+    {
+      "lat": 8.93,
+      "lon": -79.545
+    },
+    {
+      "lat": 8.955,
+      "lon": -79.565
+    }
+  ],
+  "airfield": {
+    "land": true,
+    "seaplanes": false
+  },
+  "canal": true,
+  "coastGuns": [
+    {
+      "battery": "Fort Kobbe, Battery Murray",
+      "guns": 2,
+      "calibreMm": 406
+    },
+    {
+      "battery": "Fort Kobbe, Battery Haan",
+      "guns": 2,
+      "calibreMm": 406
+    },
+    {
+      "battery": "Fort Amador, Battery Birney",
+      "guns": 2,
+      "calibreMm": 152,
+      "until": "1943-12-31"
+    },
+    {
+      "battery": "Fort Amador, Battery Smith",
+      "guns": 2,
+      "calibreMm": 152,
+      "until": "1943-12-31"
+    },
+    {
+      "battery": "Fort Grant, Battery Newton",
+      "guns": 1,
+      "calibreMm": 406,
+      "until": "1943-12-31"
+    },
+    {
+      "battery": "Fort Grant, Battery Buell",
+      "guns": 2,
+      "calibreMm": 356
+    },
+    {
+      "battery": "Fort Grant, Battery Burnside",
+      "guns": 2,
+      "calibreMm": 356
+    },
+    {
+      "battery": "Fort Grant, Battery Warren",
+      "guns": 2,
+      "calibreMm": 356
+    },
+    {
+      "battery": "Fort Grant, Battery Prince",
+      "guns": 4,
+      "calibreMm": 305,
+      "until": "1943-12-31"
+    },
+    {
+      "battery": "Fort Grant, Battery Merritt",
+      "guns": 4,
+      "calibreMm": 305,
+      "until": "1943-12-31"
+    },
+    {
+      "battery": "Fort Grant, Battery Carr",
+      "guns": 4,
+      "calibreMm": 305,
+      "until": "1943-12-31"
+    },
+    {
+      "battery": "Fort Grant, Battery Parke",
+      "guns": 2,
+      "calibreMm": 152
+    },
+    {
+      "battery": "Fort Grant, Battery 8 (railway guns)",
+      "guns": 2,
+      "calibreMm": 356
+    },
+    {
+      "battery": "Fort Kobbe, AMTB 6",
+      "guns": 4,
+      "calibreMm": 90,
+      "from": "1943-01-01"
+    },
+    {
+      "battery": "155 mm batteries on Panama mounts (Flamenco, Culebra, Taboquilla, Paitilla, Urara and Taboga)",
+      "guns": 22,
+      "calibreMm": 155
+    }
+  ],
+  "sources": [
+    "Wikipedia, \"Naval Base Panama Canal Zone\" (https://en.wikipedia.org/wiki/Naval_Base_Panama_Canal_Zone): the 15th Naval District's headquarters, yard, depots and tank farm at Balboa, Dry Dock No. 1 (318 m by 39 m, completed 1916) able to take battleships, and the yard grown by the end of 1943 to about the size of Pearl Harbor's at the end of 1941.",
+    "Wikipedia, \"Port of Balboa\" (https://en.wikipedia.org/wiki/Port_of_Balboa): the port's position. The entrance channel follows the canal's dredged Pacific approach as charted, from the sea buoy off Flamenco Island to the piers: my reading of the chart, to about a hundredth of a degree.",
+    "Wikipedia, \"Albrook Air Force Station\" (https://en.wikipedia.org/wiki/Albrook_Air_Force_Station) and S. Conn, R. C. Engelman and B. Fairchild, Guarding the United States and Its Outposts (US Army in World War II), chapter 12 (https://ibiblio.org/hyperwar/USA/USA-WH-Guard/USA-WH-Guard-12.html): Albrook Field beside Balboa, its runway in use from April 1939. The Pacific side's seaplane station is not on record in what was read (Coco Solo, the flying boats' base, is at the Atlantic end), so it has none: UNSURE.",
+    "The Coast Defense Study Group, \"The harbor defenses of Balboa\" (https://cdsg.org/the-harbor-defenses-of-balboa-panama-panama-canal-zone-pacific-side/): the coast guns, battery by battery, their guns, calibres and years. Batteries given there as in service until 1943 are entered as manned to the end of that year, and AMTB 6's 1943 as from its first day: the days are not given. The 155 mm batteries are entered as one, 22 guns in all.",
+    "S. Conn, R. C. Engelman and B. Fairchild, Guarding the United States and Its Outposts (US Army in World War II), chapters 12 and 13 (https://ibiblio.org/hyperwar/USA/USA-WH-Guard/USA-WH-Guard-13.html): the locks the canal's chief danger, and its anti-aircraft guns short of men and ammunition in December 1941, with no count of them given. Its anti-aircraft fire is the war's for any base, as no count was found: UNSURE.",
+    "The locks, and how long their damage shuts the canal, are the war's rule (doc/simulation/canal.md): Japan's planners expected the I-400 class's aircraft to leave the canal \"unusable for at least six months\" (Wikipedia, \"I-400-class submarine\", https://en.wikipedia.org/wiki/I-400-class_submarine)."
+  ]
+}

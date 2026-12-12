@@ -3,6 +3,7 @@
   "class": "yorktown",
   "navy": "unitedStates",
   "commissioned": "1941-10-20",
+  "canal": {},
   "sensors": [
     {
       "sensor": "usn-cxam",
@@ -16,7 +17,8 @@
   },
   "sources": [
     "Wikipedia, \"USS Hornet (CV-8)\", and the Dictionary of American Naval Fighting Ships entry it follows.",
-    "Wikipedia, \"CXAM radar\": the ships the first six CXAM and fourteen CXAM-1 sets went to."
+    "Wikipedia, \"CXAM radar\": the ships the first six CXAM and fourteen CXAM-1 sets went to.",
+    "Through the Panama Canal from the Atlantic, where the scenario has her when it opens; the day she passed it is worked back from her arrival."
   ],
   "notes": "She received California's CXAM \"in the summer of 1942\"; 1 July stands for it."
 }

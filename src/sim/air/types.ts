@@ -71,7 +71,7 @@ export interface FlightTarget {
   taskForceId?: number
   baseId?: string
   /** A base's airfield or the ships lying there. */
-  what?: 'airfield' | 'ships'
+  what?: 'airfield' | 'locks' | 'ships'
   /** Where the flight is told it is: for a task force, the contact's reported position run on to the hour it arrives. */
   position: Position
 }

@@ -1,4 +1,5 @@
 import { type ReactNode, useState } from 'react'
+import { formatTime } from '../../sim/core/clock.ts'
 import type { Loading } from '../../sim/logistics/convoy.ts'
 import type { BaseView, FlotillaView } from '../../sim/view.ts'
 import type { Side } from '../../sim/unit/taskForce.ts'
@@ -72,6 +73,7 @@ export function BasePanel(props: BasePanelProps) {
       value: !base.airfield ? 'None' : damage >= 0.5 ? 'Out of action' : damage > 0.05 ? 'Cratered' : 'Open',
       ...(base.airfield && { note: base.airfield.land ? (base.airfield.seaplanes ? 'land and sea' : 'land aircraft') : 'seaplanes only' }),
     },
+    ...(base.canal && own ? [{ label: 'Panama Canal', value: base.canal.shutUntil === undefined ? 'Open' : 'Shut', ...(base.canal.shutUntil !== undefined && { note: `until about ${formatTime(base.canal.shutUntil).split(',')[0]}` }) }] : []),
   ]
   const canForm = own && (able.length > 0 || base.shipping.length > 0)
 

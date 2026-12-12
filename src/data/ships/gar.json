@@ -3,11 +3,15 @@
   "class": "tambor",
   "navy": "unitedStates",
   "commissioned": "1941-04-14",
+  "canal": {
+    "date": "1941-12-03"
+  },
   "fate": {
     "kind": "survived",
     "how": "Sold for scrap"
   },
   "sources": [
-    "Wikipedia, \"USS Gar (SS-206)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+    "Wikipedia, \"USS Gar (SS-206)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Gar (SS-206)\")."
   ]
 }

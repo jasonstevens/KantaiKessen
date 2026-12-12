@@ -43,7 +43,7 @@ const keyOf = (home: Home): string => ('shipId' in home ? `ship:${home.shipId}` 
 function flightLines(flights: readonly FlightView[]): { key: string; text: string; ids: number[]; verb: 'Cancel' | 'Recall' | undefined }[] {
   const lines = new Map<string, { key: string; text: string; ids: number[]; aircraft: number; verb: 'Cancel' | 'Recall' | undefined; flight: FlightView }>()
   for (const flight of flights) {
-    const target = flight.target?.contactId !== undefined ? ` on contact ${flight.target.contactId}` : flight.target?.baseName ? ` on ${flight.target.baseName}${flight.target.what === 'ships' ? ' harbour' : ''}` : flight.mission === 'strike' ? ' on a reported position' : ''
+    const target = flight.target?.contactId !== undefined ? ` on contact ${flight.target.contactId}` : flight.target?.baseName ? ` on ${flight.target.what === 'locks' ? 'the Panama Canal locks' : `${flight.target.baseName}${flight.target.what === 'ships' ? ' harbour' : ''}`}` : flight.mission === 'strike' ? ' on a reported position' : ''
     const key = `${keyOf(flight.home)}|${flight.mission}|${flight.phase}|${target}`
     const verb = flight.phase === 'arming' || flight.phase === 'spotting' || flight.phase === 'ready' ? 'Cancel' as const : flight.phase === 'formingUp' || flight.phase === 'outbound' || flight.phase === 'onStation' ? 'Recall' as const : undefined
     const line = lines.get(key) ?? { key, text: '', ids: [], aircraft: 0, verb, flight }
@@ -89,7 +89,7 @@ export function AirOperations({ squadrons, flights, orders, contacts, bases, sid
     const [kind, id, what] = target.split(':') as [string, string, string | undefined]
     for (const parts of byHome.values()) {
       if (kind === 'contact') onCommand({ type: 'OrderStrike', squadrons: parts, contactId: Number(id) })
-      else onCommand({ type: 'OrderBaseAttack', squadrons: parts, baseId: id, what: what === 'ships' ? 'ships' : 'airfield' })
+      else onCommand({ type: 'OrderBaseAttack', squadrons: parts, baseId: id, what: what === 'ships' || what === 'locks' ? what : 'airfield' })
     }
     setSend({})
   }
@@ -253,6 +253,7 @@ export function AirOperations({ squadrons, flights, orders, contacts, bases, sid
                   {enemyBases.flatMap(({ base }) => [
                     <option key={`${base.id}a`} value={`base:${base.id}:airfield`}>{base.name} airfield ({where(base.position)})</option>,
                     <option key={`${base.id}s`} value={`base:${base.id}:ships`}>{base.name} harbour ({where(base.position)})</option>,
+                    ...(base.canal ? [<option key={`${base.id}l`} value={`base:${base.id}:locks`}>Panama Canal locks ({where(base.position)})</option>] : []),
                   ])}
                 </select>
               </label>

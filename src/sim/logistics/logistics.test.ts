@@ -4,8 +4,9 @@ import { timeOfDate } from '../data/check.ts'
 import { isUnnamed } from '../data/ships.ts'
 import type { SimState } from '../state.ts'
 import { advanceSeconds } from '../step.ts'
-import { createWar, updateShips } from '../war/scenario.ts'
+import { addAirGroup, createWar, updateShips } from '../war/scenario.ts'
 import { loadWorld } from '../world/testWorld.ts'
+import { hourOfCanal } from './canal.ts'
 import { dayOfConvoys, hourOfOilers } from './convoy.ts'
 import { classOf } from './fuel.ts'
 import { SECONDS_PER_DAY, dayOfSupply, hasStrip, hourOfPort, menOf, repairDays, settleCargo } from './supply.ts'
@@ -36,11 +37,17 @@ describe('what a war opens with', () => {
 
   it('brings out each ship still to commission on her day, at her base, and a carrier with an air group', () => {
     const state = war('1942-06-08', 'allies')
-    const essex = state.ships.find(ship => ship.id === 'essex')!
-    expect(essex.elsewhere?.arrives?.base).toBe('pearl-harbor')
-    state.time = essex.elsewhere!.arrives!.time
+    const direct = state.ships.find(ship => ship.elsewhere?.arrives && !ship.elsewhere.arrives.through && ship.side === 'allies')!
+    const base = direct.elsewhere!.arrives!.base
+    state.time = direct.elsewhere!.arrives!.time
     updateShips(state, world.data)
-    expect(essex.base).toBe('pearl-harbor')
+    expect(direct.base).toBe(base)
+    // Essex came out through the Panama Canal (`canal.ts`): she comes onto the chart at Balboa, bound for Pearl Harbor.
+    const essex = state.ships.find(ship => ship.id === 'essex')!
+    expect(essex.elsewhere?.arrives).toMatchObject({ base: 'pearl-harbor', through: 'canal' })
+    state.time = essex.elsewhere!.arrives!.time
+    for (const ship of hourOfCanal(state, world)) addAirGroup(state, world.data, ship)
+    expect(state.taskForces.find(taskForce => taskForce.shipIds.includes('essex'))?.mission).toEqual({ kind: 'retire', base: 'pearl-harbor' })
     const group = state.squadrons.filter(squadron => 'shipId' in squadron.home && squadron.home.shipId === 'essex')
     expect(group.reduce((sum, squadron) => sum + squadron.strength, 0)).toBeGreaterThan(80)
   })

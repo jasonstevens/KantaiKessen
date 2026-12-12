@@ -3,6 +3,7 @@
   "class": "brooklyn",
   "navy": "unitedStates",
   "commissioned": "1938-06-06",
+  "canal": {},
   "sensors": [
     {
       "sensor": "usn-sc",
@@ -24,7 +25,8 @@
   },
   "sources": [
     "Wikipedia, \"USS Nashville (CL-43)\": commissioning and fate.",
-    "Dictionary of American Naval Fighting Ships, \"Nashville\" (CL-43), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs."
+    "Dictionary of American Naval Fighting Ships, \"Nashville\" (CL-43), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs.",
+    "Through the Panama Canal from the Atlantic, where the scenario has her when it opens; the day she passed it is worked back from her arrival."
   ],
   "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

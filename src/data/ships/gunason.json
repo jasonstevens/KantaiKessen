@@ -8,10 +8,12 @@
     "base": "pearl-harbor",
     "fix": "recorded"
   },
+  "canal": {},
   "fate": {
     "kind": "survived"
   },
   "sources": [
-    "Wikipedia, \"USS Gunason (DE-795)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+    "Wikipedia, \"USS Gunason (DE-795)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Through the Panama Canal from the Atlantic: her article has her pass it (Wikipedia, \"USS Gunason (DE-795)\"), with no day read from it; the day is worked back from her arrival."
   ]
 }

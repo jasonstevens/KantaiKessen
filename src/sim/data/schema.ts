@@ -280,6 +280,12 @@ export const shipSchema = z.strictObject({
   joins: z.strictObject({ date, base: id, fix: z.enum(['recorded', 'estimated']) }).optional(),
   leaves: date.optional(),
   /**
+   * She came out from the Atlantic through the Panama Canal: she reaches the chart at Balboa and steams on to her
+   * `joins` base, on the day she passed the canal where it is on record, or else on a day worked back from her
+   * joining (`doc/simulation/canal.md`).
+   */
+  canal: z.strictObject({ date: date.optional() }).optional(),
+  /**
    * The what-if that brings her, for a ship that never came: she is in a war only where it is chosen at the start,
    * and her `joins` is the day and base the what-if has her arrive (`doc/simulation/what-ifs.md`).
    */
@@ -362,6 +368,13 @@ export const baseSchema = z.strictObject({
   suppliesPerDay: z.number().positive().optional(),
   /** Its air warning radar: when it began to work and how far it found aircraft. */
   airWarning: z.strictObject({ from: date, rangeNmi: z.number().positive() }).optional(),
+  /** It holds the Panama Canal's locks, a target that shuts the canal (`doc/simulation/canal.md`). One base at most. */
+  canal: z.literal(true).optional(),
+  /**
+   * Its coast defence guns, battery by battery, each from and until the day it was manned where that was during the
+   * war. On record only: no ship bombards a base yet.
+   */
+  coastGuns: z.array(z.strictObject({ battery: z.string().min(1), guns: z.number().int().positive(), calibreMm: z.number().positive(), from: date.optional(), until: date.optional() })).min(1).optional(),
   ...sourced,
 })
 

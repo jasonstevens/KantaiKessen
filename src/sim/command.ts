@@ -36,7 +36,7 @@ export type Command =
   | { type: 'Land'; taskForceId: number; base: string }
   | { type: 'LaunchTorpedoes'; taskForceId: number }
   | { type: 'MoveFlotilla'; flotillaId: number; base: string; suppliesTons?: number }
-  | { type: 'OrderBaseAttack'; squadrons: FlightPart[]; baseId: string; what: 'airfield' | 'ships' }
+  | { type: 'OrderBaseAttack'; squadrons: FlightPart[]; baseId: string; what: 'airfield' | 'locks' | 'ships' }
   | { type: 'OrderSearch'; squadronId: number; aircraft: number; fromBearing: number; toBearing: number; rangeNmi: number }
   | { type: 'OrderStrike'; squadrons: FlightPart[]; contactId: number }
   | { type: 'OrderTransfer'; squadrons: FlightPart[]; home: Home }
@@ -215,6 +215,7 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       const base = state.bases.find(candidate => candidate.id === command.baseId)
       const record = world.data.bases[command.baseId]
       if (!base || !record || base.side === side) return refuse('That is not an enemy base.')
+      if (command.what === 'locks' && !record.canal) return refuse('There are no locks there.')
       const flight = planFlight(state, world, side, { mission: 'baseAttack', parts: command.squadrons, target: { baseId: command.baseId, what: command.what, position: { ...record.position } } })
       return typeof flight === 'string' ? refuse(flight) : { ok: true }
     }

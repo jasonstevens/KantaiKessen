@@ -4,6 +4,7 @@ import { reliability } from '../combat/torpedo.ts'
 import { timeOfDate } from '../data/check.ts'
 import type { Aircraft, ShipClass, ShipType } from '../data/schema.ts'
 import { tell } from '../detect/messages.ts'
+import { hitLocks } from '../logistics/canal.ts'
 import { classOf, isUnderWay } from '../logistics/fuel.ts'
 import type { ShipState, SimState, World } from '../state.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
@@ -21,6 +22,8 @@ export const SURPRISED_SHARE = 0.4
 const PROXIMITY_FUZE_FROM = timeOfDate('1943-01-05')
 /** A base's own anti-aircraft fire, until bases have their guns in the data. */
 const BASE_FLAK = 12
+/** A gate or a lock's wall is a small target: the share of the bombers bombing well that hit one. */
+const LOCK_HITS_PER_BOMBER = 0.15
 
 /** How easily a type is shot down: less with armour and self-sealing tanks. */
 function fragility(aircraft: Aircraft): number {
@@ -325,7 +328,7 @@ export function attackTaskForce(state: SimState, world: World, raid: Flight, tas
 }
 
 /** A raid falls on a base: its airfield and the aircraft on it, or the ships lying there. */
-export function attackBase(state: SimState, world: World, raid: Flight, baseId: string, what: 'airfield' | 'ships'): void {
+export function attackBase(state: SimState, world: World, raid: Flight, baseId: string, what: 'airfield' | 'locks' | 'ships'): void {
   const base = state.bases.find(candidate => candidate.id === baseId)
   const record = world.data.bases[baseId]
   if (!base || !record || base.side === raid.side) return
@@ -339,6 +342,18 @@ export function attackBase(state: SimState, world: World, raid: Flight, baseId: 
     const result = attackShips(state, world, raid, targets, met.harried, true)
     raid.report = claim(state, result, before - flightCount(raid))
     detail = `ships in harbour attacked by ${before} aircraft: ${suffered(world, result)}`
+  } else if (what === 'locks') {
+    // Anti-aircraft fire, then each bomber that bombs well has a chance of a hit on a gate or a lock wall.
+    let effective = 0
+    for (const part of partsOf(state, world, raid).filter(each => each.aircraft.role !== 'fighter' && each.aircraft.bombs)) {
+      sawAction(state, part.squadron)
+      lose(state, raid, [part.index], chance(state, part.count * (1 - Math.exp(-BASE_FLAK / 400)) * fragility(part.aircraft)))
+      effective += (raid.parts[part.index]?.count ?? 0) * 0.5 * EXPERIENCE_FACTOR[part.squadron.experience] * (met.harried ? 0.8 : 1) * Math.min(1.5, ((part.aircraft.bombs?.kg ?? 0) * (part.aircraft.bombs?.count ?? 0)) / 500)
+    }
+    const hits = chance(state, effective * LOCK_HITS_PER_BOMBER)
+    hitLocks(state, world, base, hits)
+    raid.report = `Claims ${hits === 0 ? 'no hits' : `${hits} ${hits === 1 ? 'hit' : 'hits'}`} on the Panama Canal's locks; ${before - flightCount(raid)} aircraft lost over the target.`
+    detail = `locks bombed by ${before} aircraft: ${hits === 0 ? 'no hits' : `${hits} ${hits === 1 ? 'hit' : 'hits'}, and the canal is shut`}`
   } else {
     // Anti-aircraft fire, then each bomber that bombs well wrecks aircraft on the ground and craters the field.
     const bombers = partsOf(state, world, raid).filter(part => part.aircraft.role !== 'fighter' && part.aircraft.bombs)

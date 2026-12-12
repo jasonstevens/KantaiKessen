@@ -754,3 +754,58 @@ Layers panel). Each is drawn true on the sphere, on the flat chart and the globe
   force's present speed, or 15 knots with none selected or it stopped. Under a day the time reads "7 hr" or "40 min".
   The last line stays until another is drawn or the ruler is turned off.
 - The switches are one `Switch` (`src/ui/symbols/Switch.tsx`), which the staff's toggle now uses too.
+
+## The chart widened to the Capes (12 December 2026)
+
+The user's calls: east to Cape Horn ("Canal as a target and let's get Cape Horn included"), west into the Indian Ocean
+to the Cape of Good Hope ("18°E, adding the Cape of Good Hope"), the north and south limits as they were, and "Treat
+all of the water east of the western coast of North America as non-sailable", the approach to Cape Horn excepted.
+
+- **Extent:** 15°E to 66°W, 70°N to 60°S (`src/sim/world/extent.ts`): chart longitude runs 15 to 294. The east edge is
+  the user's 66°W, which takes in Cape Horn and the canal and leaves out the Falklands. The west edge is at 15°E, not
+  18°E (the builder's call): the Cape is at 18.5°E, and an edge at 18°E would leave it almost no sea to the west.
+- **Water no ship may sail** is drawn as sea, its relief and coast as anywhere else, but is land to the simulation:
+  a route into it is refused ("There is no way there by sea."), as is placing a force there; nothing of the AI's goes
+  there (`doc/data/sources.md`, "Water no ship may sail", has what is shut and why). Open: the Pacific, the Indian
+  Ocean, the Red Sea and the Persian Gulf, the Atlantic west of the Cape of Good Hope and the approach to Cape Horn
+  south of Tierra del Fuego out to the chart's edge.
+- **The opening view** is where it was, the western Pacific from Japan to northern Australia at the zoom it had: it
+  shows at most 95 degrees of longitude across, what twice closer than the whole of the narrower chart did
+  (`OPENING_WIDTH` in `src/ui/chart/projection.ts`), so the wider chart doesn't open further out. The base markers'
+  growth with zoom is measured from the same opening, so they are drawn as they were. Zoomed right out, the flat chart
+  shows the whole width, which at the window's width is further out than before.
+
+## The Panama Canal (12 December 2026)
+
+The rules are `doc/simulation/canal.md`'s; what shows of them:
+
+- **Arrivals:** a ship from the Atlantic comes onto the chart at Balboa, or at the chart's east edge south of Cape
+  Horn while the canal is shut, as a force under the staff named for her ("Reinforcements for <base>" where several
+  come for one base in the same hour), its mission "Returning to <base>". Her message: "<ship> has come out through
+  the Panama Canal, bound for Pearl Harbor." (or "round Cape Horn").
+- **Recalls:** an American ship recalled goes "<ship>, recalled" to Balboa under the staff, and "has left the
+  theatre from Balboa through the Panama Canal"; round the Horn its mission reads "Leaving the theatre round Cape
+  Horn."
+- **Target:** a strike from a carrier or an airfield within reach of Balboa lists "Panama Canal locks" after its
+  airfield and harbour, and a flight sent at them reads "on the Panama Canal locks".
+- **Closed:** two message kinds in "Bases and landings": "Canal shut" (urgent) and "Canal open" (notable). Balboa's
+  panel, to its holder, carries a "Panama Canal" tile after "Airfield": "Open", or "Shut" with "until about
+  3 March 1943".
+
+## The polar caps on the globe (12 December 2026)
+
+The user's call, 12 December 2026: "I just want to go to the poles on the section of the globe that we're covering."
+
+- **What:** on the globe only, the terrain goes on past the chart's limits to the poles, as full caps all the way
+  round: north of 70°N the Arctic's land with its relief (Siberia, Alaska, the Canadian islands, Greenland) and the
+  Arctic Ocean as pack ice; south of 60°S Antarctica and its ice shelves as ice, and the sea round it as pack ice.
+  Scenery only: nothing sails there, no weather or base is there, the chart's limits don't move, and the flat chart
+  is as it was.
+- **Meeting the chart:** each cap is painted as the chart's relief is (`scripts/reliefLook.ts`), from the same
+  elevations at a quarter of a degree, and the pack ice comes in over the first three degrees past the limit, so the
+  cap meets the chart at 70°N and 60°S with no line. Its coast is Natural Earth's 1:50m, the chart's own at that
+  scale, drawn into the picture.
+- **Drawn:** each cap is one picture in a polar azimuthal equidistant projection centred on its pole
+  (`src/ui/chart/poles.ts`), read by the globe's shader for every pixel past the limits, after the sea and before the
+  land, so no seam runs along a meridian or the date line. It comes in with the globe through the morph, and the
+  night falls on it as on the chart.

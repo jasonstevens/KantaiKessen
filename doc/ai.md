@@ -96,7 +96,9 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
   - A fresh contact (seen within six hours, classified) within 600 nautical miles of a base is gone after by the
     gunships there, if they are worth half as much again as it is reported to be; two such in a day.
   - Every 14 days, carriers in port raid the enemy base nearest them that has ships or an airfield, standing
-    170 nautical miles off for two days.
+    170 nautical miles off for two days. The Panama Canal's locks are weighed among them as an airfield four times
+    nearer than they are, and raided from as far as 7,500 nautical miles rather than 2,500; the raid bombs the locks
+    (`doc/simulation/canal.md`).
 - **Each hour** (`hourOfMissions`): a force makes for its place, does its work (lands, lies off, launches a strike
   once a day by daylight, chases), and comes home when it is done, when the base it was bound for has changed
   hands, or when a ship of it has only the fuel to get back. A force in action is fought by the battle AI and

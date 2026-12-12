@@ -11,9 +11,10 @@
  *   are drawn.
  * - `land-mask.bin`: the land mask the simulation routes and grounds by (`src/sim/world/landMask.ts`), from the
  *   1:10m data. A cell is land if its centre is inside a polygon or a coastline passes through it, so no track can
- *   cross land between two cells.
+ *   cross land between two cells; water not joined by sea to the Pacific is written in as land too, so no ship can
+ *   go there though the chart draws it as sea.
  *
- * Polygons and coastlines are in chart longitude (60 to 250), as flat lists of longitude then latitude. Rings are
+ * Polygons and coastlines are in chart longitude (15 to 294), as flat lists of longitude then latitude. Rings are
  * wound as d3-geo reads them (the land on the inside of an outer ring, a hole the other way), which the chart's
  * globe needs to cut land at the horizon, and no edge is longer than a quarter of a degree, so the straight edges
  * clipping leaves along a tile's side follow its parallel or meridian on the globe too.
@@ -321,8 +322,102 @@ for (const base of Object.values(readData().bases)) {
     }
   }
 }
+
+// Water no ship may sail, though the chart draws it as sea (the user's call: "Treat all of the water
+// east of the western coast of North America as non-sailable"): every water not joined by sea to the Pacific is
+// written into the mask as land, so routing, orders, the data's checks and the AI all keep out of it. That is the
+// Caribbean, the Gulf of Mexico, Hudson Bay and the Atlantic off both Americas, which the chart's east edge and the
+// isthmus shut off, and the Mediterranean, Black Sea, Baltic and Caspian, which its west edge does. The Indian Ocean,
+// the Red Sea, the Persian Gulf and the Atlantic west of the Cape of Good Hope stay open, joined round the Cape, as
+// does the approach to Cape Horn south of Tierra del Fuego. Doors close what would otherwise join the two.
+const DOORS: { why: string; line: [Point, Point] }[] = [
+  // The Strait of Magellan's Atlantic mouth, Cabo Vírgenes to Punta Catalina: the strait is open from the Pacific, the Atlantic beyond it is not.
+  { why: 'the Strait of Magellan', line: [[-68.45, -52.25], [-68.75, -52.75]] },
+  // The Panama Canal, across the isthmus at the Gatún locks: the canal is not a passage a ship can be ordered through.
+  { why: 'the Panama Canal', line: [[-80.05, 9.15], [-79.75, 9.40]] },
+  // The Suez Canal, across it at Port Tewfik: the Red Sea is open, the Mediterranean is not.
+  { why: 'the Suez Canal', line: [[32.45, 29.98], [32.65, 29.98]] },
+]
+function cellIsSet(col: number, row: number): boolean {
+  const index = row * CELL_COLS + col
+  return ((allCells[index >> 3] as number) & (1 << (index & 7))) !== 0
+}
+for (const door of DOORS) {
+  const [[lon1, lat1], [lon2, lat2]] = door.line
+  const x1 = lon1 < 0 ? lon1 + 360 : lon1
+  const x2 = lon2 < 0 ? lon2 + 360 : lon2
+  const steps = Math.ceil(Math.max(Math.abs(x2 - x1), Math.abs(lat2 - lat1)) / SUBSTEP)
+  for (let step = 0; step <= steps; step++) {
+    const col = Math.floor((x1 + ((x2 - x1) * step) / steps - CHART_WEST) * CELLS_PER_DEGREE)
+    const row = Math.floor((CHART_NORTH - (lat1 + ((lat2 - lat1) * step) / steps)) * CELLS_PER_DEGREE)
+    if (col >= 0 && col < CELL_COLS && row >= 0 && row < CELL_ROWS) setCell(col, row)
+  }
+}
+// The Pacific's water, filled from mid-ocean a row's run at a time, side to side only (a wall of cells touching at
+// their corners holds, as it does for a route).
+const PACIFIC: Point = [-160, 0]
+const reached = new Uint8Array(Math.ceil((CELL_COLS * CELL_ROWS) / 8))
+const isReached = (col: number, row: number): boolean => {
+  const index = row * CELL_COLS + col
+  return ((reached[index >> 3] as number) & (1 << (index & 7))) !== 0
+}
+const open = (col: number, row: number): boolean => !cellIsSet(col, row) && !isReached(col, row)
+const runs: number[] = [Math.floor((PACIFIC[0] + 360 - CHART_WEST) * CELLS_PER_DEGREE), Math.floor((CHART_NORTH - PACIFIC[1]) * CELLS_PER_DEGREE)]
+let pacificCells = 0
+while (runs.length > 0) {
+  const row = runs.pop() as number
+  const col = runs.pop() as number
+  if (!open(col, row)) continue
+  let west = col
+  while (west > 0 && open(west - 1, row)) west--
+  let east = col
+  while (east < CELL_COLS - 1 && open(east + 1, row)) east++
+  for (let at = west; at <= east; at++) {
+    const index = row * CELL_COLS + at
+    reached[index >> 3] = (reached[index >> 3] as number) | (1 << (index & 7))
+  }
+  pacificCells += east - west + 1
+  for (const next of [row - 1, row + 1]) {
+    if (next < 0 || next >= CELL_ROWS) continue
+    for (let at = west; at <= east; at++) {
+      if (open(at, next) && (at === west || !open(at - 1, next))) runs.push(at, next)
+    }
+  }
+}
+let closedCells = 0
+for (let row = 0; row < CELL_ROWS; row++) {
+  for (let col = 0; col < CELL_COLS; col++) {
+    if (cellIsSet(col, row) || isReached(col, row)) continue
+    setCell(col, row)
+    closedCells++
+  }
+}
+// What must have come out each way, so a leak through a gap in the coast is caught here.
+const sailable = (lon: number, lat: number): boolean => isReached(Math.floor(((lon < 0 ? lon + 360 : lon) - CHART_WEST) * CELLS_PER_DEGREE), Math.floor((CHART_NORTH - lat) * CELLS_PER_DEGREE))
+const EXPECTED: [string, number, number, boolean][] = [
+  ['the Caribbean', -75, 15, false],
+  ['the Gulf of Mexico', -90, 25, false],
+  ['Hudson Bay', -85, 60, false],
+  ['the Atlantic off the United States', -72, 35, false],
+  ['the Atlantic off Argentina', -67, -46, false],
+  ['the Mediterranean', 20, 35, false],
+  ['the Black Sea', 34, 43, false],
+  ['the Baltic', 20, 58, false],
+  ['the Caspian', 51, 42, false],
+  ['the Pacific off Panama', -79.5, 8.5, true],
+  ['the approach to Cape Horn', -66.2, -57, true],
+  ['the Atlantic off the Cape of Good Hope', 17, -36, true],
+  ['the Indian Ocean', 70, -10, true],
+  ['the Red Sea', 38.5, 20, true],
+  ['the Persian Gulf', 51, 27, true],
+]
+const wrong = EXPECTED.filter(([, lon, lat, want]) => sailable(lon, lat) !== want).map(([name, , , want]) => `${name} came out ${want ? 'shut' : 'open'}`)
+console.log(`Sailable water: ${pacificCells} cells; ${closedCells} cells of water shut off, through ${DOORS.map(door => door.why).join(', ')}`)
+
 const packed = packLandMask(allCells)
 writeFileSync('public/world/land-mask.bin', packed)
+
+if (wrong.length > 0) throw new Error(wrong.join('; '))
 
 const mask = createLandMask(packed)
 console.log(`1:50m: ${coarse.polygons.length} polygons. 1:10m: ${Object.keys(tiles).length} tiles, ${finePoints} points. `

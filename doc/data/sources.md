@@ -9,14 +9,27 @@ Naval Battles II's files.
 - **Source:** Natural Earth (public domain, naturalearthdata.com), as GeoJSON from the
   `nvkelso/natural-earth-vector` repository: 1:50m land and coastline, and 1:10m land, coastline, minor islands and
   minor islands' coastline.
-- **Made by:** `node scripts/buildLand.ts <directory of the six GeoJSON files>`, which clips them to the chart (60°E
-  to 110°W, 70°N to 60°S) and writes, under `public/world/`:
+- **Made by:** `node scripts/buildLand.ts <directory of the six GeoJSON files>`, which clips them to the chart (15°E
+  to 66°W, 70°N to 60°S) and writes, under `public/world/`:
   - `land.json`: the whole chart at 1:50m, drawn while most of the Pacific is on screen.
   - `land-10m.json`: the chart at 1:10m with the minor islands (the atolls), in ten-degree tiles, drawn from about
     a third of the chart across the screen and closer. Only the tiles on screen are drawn.
   - `land-mask.bin`: the land mask, from the 1:10m data with the minor islands: two bits for each 1/12° block
     (sea, land or coast), then a bit for each 1/120° cell of every coast block, land where the cell's centre is
     inside a polygon or a coastline passes through it.
+- **Water no ship may sail** (the user's call: "Treat all of the water east of the western coast of North America
+  as non-sailable"). Every water the mask builder can't reach by sea from mid-Pacific is written into the mask as land,
+  so routing, orders, the data's checks and the AI all keep out of it, while the chart, drawn from the relief and the
+  polygons, still shows it as sea. The chart's east edge and the isthmus shut off the Caribbean, the Gulf of Mexico,
+  Hudson Bay and the Atlantic off both Americas; its west edge shuts off the Mediterranean, the Black Sea, the Baltic
+  and the Caspian. Three doors, lines of land drawn into the mask, close what would otherwise join them: the Strait of
+  Magellan's Atlantic mouth, the Panama Canal at Gatún and the Suez Canal at Port Tewfik. Open: the Pacific, the
+  Indian Ocean with the Red Sea and the Persian Gulf, the Atlantic west of the Cape of Good Hope (the Cape's sea room)
+  and the approach to Cape Horn south of Tierra del Fuego (the user's exception). The builder checks fifteen named
+  waters come out the right way. The builder's calls, not the user's: the Mediterranean, Black Sea, Baltic and Caspian are shut;
+  the Red Sea, the Persian Gulf and the Atlantic off the Cape are open; the Strait of Magellan is open from the
+  Pacific as far as its Atlantic mouth; and the Canadian Arctic south of 70°N, which the chart's north edge cuts off
+  from the Bering Strait, is shut as it always was in effect.
 - The downloaded GeoJSON is not kept in the repo.
 - **Harbour entrances** (my call, not the user's; the other way is to place such a base offshore). The mask's cells
   are half a nautical mile and a cell is land wherever a coastline passes through it, so an entrance narrower than
@@ -30,16 +43,21 @@ Naval Battles II's files.
   server at `upwell.pfeg.noaa.gov` (dataset `etopo360`).
 - **Finer source:** NOAA's ETOPO 2022 (public domain), a cell to 15 seconds of arc, from the ERDDAP server at
   `oceanwatch.pifsc.noaa.gov` (dataset `ETOPO_2022_v1_15s`). The user asked for finer detail (5 December 2026). It is
-  fetched and used only where ETOPO1 shows land or water shallower than 200 metres (575 of the chart's 988
+  fetched and used only where ETOPO1 shows land or water shallower than 200 metres (933 of the chart's 1,456
   five-degree blocks): the deep sea has no such detail to show.
 - **Made by:** `node scripts/buildRelief.ts <folder>`, which fetches the chart's part of both into the folder (about
-  360 MB and 3.3 GB, kept there so a second run fetches nothing) and writes the chart's relief under
+  800 MB and 5 GB, kept there so a second run fetches nothing) and writes the chart's relief under
   `public/world/relief/`: a picture of the sea and one of the land, each once whole at 15 pixels to a degree and as
   tiles at 30 and 60 from ETOPO1, and by land and shallows at 120 and 240 from ETOPO 2022, with `index.json` saying
-  what there is: 9,558 pictures, 72 MB. How they are painted and drawn: "The chart's land and sea" in
+  what there is: 15,559 pictures, 103 MB. How they are painted and drawn: "The chart's land and sea" in
   `doc/interface.md`.
 - The downloaded elevations are not kept in the repo.
 - The depths and heights are drawn only: the simulation does not read them.
+- **The globe's polar caps** (12 December 2026): from the same ETOPO1 and server, every fifteenth point (a quarter of
+  a degree apart) from a degree inside each of the chart's limits to the pole, all the way round, about 1.2 MB
+  fetched; the land from Natural Earth's 1:50m land, the chart's own coast at that scale, and in the south the ice
+  shelves from the elevations, which are of the ice's surface. Made by `node scripts/buildPoles.ts <folder>
+  <Natural Earth folder>` into `public/world/poles/`: two pictures, 504 and 744 pixels square, about 45 kB in all.
 
 ## The logo's typefaces
 
@@ -318,3 +336,33 @@ The headless war's table of losses showed HMS Exeter twice. 25 records were take
 
 The data check now refuses two ships of one navy with one name commissioned within two months of each other.
 
+
+## Ships through the Panama Canal (12 December 2026)
+
+`canal` on 801 ships, 84 of them with the day they passed it (`canal.date`); the rest have it worked back by the war
+(`doc/simulation/canal.md`). Decided for each of the 1,132 American ships that arrive after one of the wars opens
+(by `joins`, by a scenario's `elsewhere`, or on commissioning), from her Wikipedia article (fetched for the purpose;
+the article each source line names), in this order:
+
+1. Her article dates a passage of the canal (a sentence putting her through the Panama Canal, the Canal Zone,
+   Balboa, Cristóbal, Colón or Coco Solo, with a day) up to 120 days before her arrival: through the canal, on that
+   day. In 76 of the 84 the day is the data's own `joins` day, which was entered as the day she reached the
+   theatre: she now reaches Balboa on it, and her base some days later.
+2. The scenario says where she was when the war opened (`elsewhere.where`): through the canal where that is the
+   Atlantic, a port on it or the canal itself (21 ships); not where it is somewhere else; and where it says only
+   "the Atlantic or the United States", the rules below decide.
+3. Her builder (the article's summary box, or "laid down ... by" in its text) on the Atlantic, the Gulf of Mexico or
+   the Great Lakes: through the canal (687 ships); on the west coast: not.
+4. Her builder not found, but her article has her pass the canal: through it, undated (9 ships).
+5. Otherwise (19 ships) she arrives as before.
+
+A ship in commission before 1940 is put through the canal only by rule 1 or 2: where she was built says nothing of
+where she had served (7 ships left out by it, among them Vestal and Black Hawk, in the Pacific when the war opened).
+UNSURE: rules 3 and 4 are by rule, not from each ship's own passage; a ship built on the Atlantic may have come out
+another way. A ship's source line says which rule put her through.
+
+- **Balboa's defences:** its coast guns (`coastGuns`) from the Coast Defense Study Group's list of the harbour
+  defences of Balboa; its fighters (the 16th Pursuit Group's P-40s at Albrook Field) in both scenarios' air groups,
+  December 1941's count and February 1942's for June. No count of the canal's anti-aircraft guns was found (the US
+  Army's history has them short of men and ammunition in December 1941, with no number), so its fire is the war's
+  for any base: UNSURE. The 53rd Pursuit Group at Howard Field is left out, its strength not found.

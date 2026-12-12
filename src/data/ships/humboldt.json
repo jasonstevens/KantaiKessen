@@ -8,11 +8,13 @@
     "base": "noumea",
     "fix": "recorded"
   },
+  "canal": {},
   "fate": {
     "kind": "survived",
     "how": "Loaned to U.S"
   },
   "sources": [
-    "Wikipedia, \"USS Humboldt (AVP-21)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+    "Wikipedia, \"USS Humboldt (AVP-21)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Humboldt (AVP-21)\"); the day she passed it is worked back from her arrival."
   ]
 }

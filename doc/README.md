@@ -12,7 +12,7 @@ on 3 December 2026, split by area. `build-order.md` says how far the build has g
 | `data/sources.md` | Where each kind of data comes from and how it was made |
 | `help.md` | How the game teaches itself: tooltips, the Field Manual, hints |
 | `interface.md` | Every screen, panel, alert and order, and the chart's art |
-| `simulation/` | One file per model: weather, detection, engagements, gunnery, torpedoes, damage, air, submarines, logistics, land, the war |
+| `simulation/` | One file per model: weather, detection, engagements, gunnery, torpedoes, damage, air, submarines, logistics, the Panama Canal, land, the war |
 | `verification.md` | How the game is tested |
 
 ## Context
@@ -78,7 +78,7 @@ that zooms from the whole ocean down to a single formation.
 - No server; saves stay in the browser, so a save made in one browser is not on another machine; an older save
   format is refused. Saves are named by the player, with no limit on their number.
 - Desktop browsers, English only, no sound.
-- The chart's extent (60°E to 110°W, 70°N to 60°S; widened by ten degrees north and south at the user's call, 5 December 2026) and the navies included.
+- The chart's extent (15°E to 66°W, 70°N to 60°S; widened by ten degrees north and south at the user's call, 5 December 2026, and east and west at the user's call to Cape Horn and the Cape of Good Hope, with the water east of the Americas' Pacific coast not sailable) and the navies included.
 - Named ships from destroyer escorts up; which craft count as small (patrol craft, minesweepers, submarine
   chasers, motor torpedo boats, landing craft, barges), and that a flotilla fights as a count.
 - The exact start instants (8 December 1941 and 8 June 1942, 00:00 GMT).

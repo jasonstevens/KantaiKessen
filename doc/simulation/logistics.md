@@ -185,6 +185,8 @@ important to us'", and "for the not-return I don't think we need to do anything 
   a notable message), and from then her panel and her base's ship list say "Recalled <day>", with "Keep her".
 - Kept, she stays in the theatre for the rest of the war ("Kept in the theatre", with "Let her go" to take it
   back). Nothing is given up for it: what keeping her would have cost elsewhere is outside the chart.
-- Not kept, she goes as before: on her day if she is in port, or when she next enters one ("Ship withdrawn").
+- Not kept, she goes as before: on her day if she is in port, or when she next enters one ("Ship withdrawn"). An
+  American ship goes by the Panama Canal instead: from that port she sails to Balboa under the staff and leaves the
+  chart there, or round Cape Horn while the canal is shut long (`doc/simulation/canal.md`).
 - Either side's player may keep its own ships; the staff of a side the computer plays never does, so its ships
   leave as they did.

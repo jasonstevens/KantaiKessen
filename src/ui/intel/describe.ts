@@ -48,6 +48,8 @@ export function describeMessage(message: MessageView): string {
     case 'baseLost': return `${message.baseName ?? 'A base'} has fallen to the enemy${message.detail ? `: ${message.detail}` : ''}.`
     case 'battleBegins': return `${message.taskForceName} is in action${message.contactId === undefined ? '' : ` with contact ${message.contactId}`}.`
     case 'battleEnds': return `${message.taskForceName}'s action is over.`
+    case 'canalOpen': return 'The Panama Canal is open again.'
+    case 'canalShut': return `The Panama Canal's locks are damaged: the canal is shut until about ${message.detail ?? 'their repair'}.`
     case 'contactIdentified': return `Contact ${message.contactId} identified: ${estimate}.`
     case 'contactLost': return `Contact ${message.contactId} lost (${estimate}).`
     case 'contactSighted': return `Contact ${message.contactId} sighted${means}: ${estimate}.`
@@ -60,7 +62,7 @@ export function describeMessage(message: MessageView): string {
     case 'landingFought': return `${message.baseName ?? 'A base'}: ${message.detail}`
     case 'outOfFuel': return `${message.taskForceName} is out of fuel and has stopped.`
     case 'reinforcementArrived': return `${message.detail ?? 'Troops'} has arrived at ${message.baseName ?? 'its base'}.`
-    case 'shipArrived': return `${shipName(message)} has arrived at ${message.baseName ?? 'her base'}.`
+    case 'shipArrived': return message.detail ? `${shipName(message)} has come out ${message.detail}.` : `${shipName(message)} has arrived at ${message.baseName ?? 'her base'}.`
     case 'shipCrippled': return `${shipName(message)} is crippled${message.detail ? `: ${message.detail.charAt(0).toLowerCase()}${message.detail.slice(1)}` : ''}.`
     case 'shipFit': return `${shipName(message)} is fit to sail${message.baseName ? ` at ${message.baseName}` : ''}.`
     case 'shipHit': return `${shipName(message)} has been hit${message.detail ? ` ${message.detail}` : ''}.`
@@ -68,7 +70,7 @@ export function describeMessage(message: MessageView): string {
     case 'shipRecalled': return `${shipName(message)} is recalled from the theatre on ${message.detail ?? 'her day'}; she leaves from the first port she lies at after it, unless kept.`
     case 'shipRefitted': return `${shipName(message)} has come out of the yard${message.baseName ? ` at ${message.baseName}` : ''}, refitted${message.detail ? ` as ${message.detail}` : ''}.`
     case 'shipSunk': return `${shipName(message)} has sunk${message.detail ? `: ${message.detail}` : ''}.`
-    case 'shipWithdrawn': return `${shipName(message)} has left the theatre${message.baseName ? ` from ${message.baseName}` : ''}.`
+    case 'shipWithdrawn': return `${shipName(message)} has left the theatre${message.baseName ? ` from ${message.baseName}` : ''}${message.detail ? ` ${message.detail}` : ''}.`
     case 'signalsIntelligence': return message.detail ?? 'Signals intelligence has come in.'
     case 'squadronReequipped': return `${home}: ${message.detail}`
     case 'staffOrder': return message.detail ?? 'The staff has given an order.'
@@ -102,6 +104,8 @@ export const GROUP_OF: Record<MessageView['kind'], MessageGroup> = {
   baseLost: 'bases',
   battleBegins: 'engagement',
   battleEnds: 'engagement',
+  canalOpen: 'bases',
+  canalShut: 'bases',
   contactIdentified: 'contacts',
   contactLost: 'contacts',
   contactSighted: 'contacts',
@@ -149,6 +153,8 @@ export const KIND_LABELS: Record<MessageView['kind'], string> = {
   baseLost: 'Base lost',
   battleBegins: 'Battle begins',
   battleEnds: 'Battle ends',
+  canalOpen: 'Canal open',
+  canalShut: 'Canal shut',
   contactIdentified: 'Contact identified',
   contactLost: 'Contact lost',
   contactSighted: 'Enemy force sighted',
@@ -199,6 +205,8 @@ export const WEIGHT_OF: Record<MessageView['kind'], MessageWeight> = {
   baseLost: 'urgent',
   battleBegins: 'urgent',
   battleEnds: 'notable',
+  canalOpen: 'notable',
+  canalShut: 'urgent',
   contactIdentified: 'notable',
   contactLost: 'routine',
   contactSighted: 'notable',

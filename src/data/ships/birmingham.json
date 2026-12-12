@@ -3,6 +3,7 @@
   "class": "cleveland-1942",
   "navy": "unitedStates",
   "commissioned": "1943-01-29",
+  "canal": {},
   "refits": [
     {
       "class": "cleveland",
@@ -37,7 +38,8 @@
     "Wikipedia, \"USS Birmingham (CL-62)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Her radar is her class's as completed, from the day she commissioned (or the day the set first went to sea, if later): by rule, not from her own record.",
     "Wikipedia, \"USS Birmingham (CL-62)\", and the Dictionary of American Naval Fighting Ships entry it follows: her repairs at Mare Island, early November 1944 to 17 January 1945, with more 20 mm and 40 mm mounts.",
-    "R. E. Davis, \"Calling all USS Cleveland class (CL) fans\", The Ship Model Forum (shipmodels.info, 21 November 2012), compiled from DANFS and photographs: the light-gun fit of 1944-45 authorized on 29 April 1944."
+    "R. E. Davis, \"Calling all USS Cleveland class (CL) fans\", The Ship Model Forum (shipmodels.info, 21 November 2012), compiled from DANFS and photographs: the light-gun fit of 1944-45 authorized on 29 April 1944.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Birmingham (CL-62)\"); the day she passed it is worked back from her arrival."
   ],
   "notes": "Her refit to the cleveland class is her repair and overhaul at the Mare Island Navy Yard from early November 1944 to 17 January 1945, which gave her \"additional 20 mm and 40 mm gun mounts\" with new 5-inch and 6-inch barrels (Wikipedia). It opens on 5 November, early November being all the source gives (UNSURE). UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

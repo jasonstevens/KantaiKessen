@@ -1,0 +1,19 @@
+{
+  "name": "Simonstown",
+  "position": {
+    "lat": -34.19,
+    "lon": 18.47
+  },
+  "owners": [
+    {
+      "from": "1941-01-01",
+      "side": "allies",
+      "navy": "britain"
+    }
+  ],
+  "port": "fleetBase",
+  "sources": [
+    "Wikipedia, \"Naval Base Simon's Town\" (https://en.wikipedia.org/wiki/Naval_Base_Simon%27s_Town) and \"Simon's Town\" (https://en.wikipedia.org/wiki/Simon%27s_Town): a Royal Navy base until it was handed to South Africa in 1957.",
+    "Wikipedia, \"Selborne Graving Dock\" (https://en.wikipedia.org/wiki/Selborne_Graving_Dock): the dock, opened in 1910, 750 feet on the blocks, able to take a battleship. Ships lie in Simon's Bay off the base, my reading to a hundredth of a degree. No airfield at Simonstown itself is on record; Wingfield, by Cape Town, is the nearest."
+  ]
+}

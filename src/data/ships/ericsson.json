@@ -3,6 +3,7 @@
   "class": "gleaves",
   "navy": "unitedStates",
   "commissioned": "1941-03-13",
+  "canal": {},
   "sensors": [
     {
       "sensor": "usn-sc",
@@ -21,7 +22,8 @@
     "kind": "survived"
   },
   "sources": [
-    "Wikipedia, \"USS Ericsson (DD-440)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"USS Ericsson (DD-440)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Ericsson (DD-440)\"); the day she passed it is worked back from her arrival."
   ],
   "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

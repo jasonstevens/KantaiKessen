@@ -8,12 +8,14 @@
     "base": "pearl-harbor",
     "fix": "estimated"
   },
+  "canal": {},
   "fate": {
     "kind": "survived",
     "how": "Sold for scrap"
   },
   "sources": [
-    "Wikipedia, \"USS Thomas F. Nickel (DE-587)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"USS Thomas F. Nickel (DE-587)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Thomas F. Nickel (DE-587)\"); the day she passed it is worked back from her arrival."
   ],
   "notes": "The day she joined the theatre is an estimate: four months after she commissioned, her article giving no day. UNSURE."
 }

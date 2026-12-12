@@ -5,7 +5,7 @@
  *
  * The elevations are NOAA's ETOPO1 (public domain), one point to a minute of arc, fetched in bands from an ERDDAP
  * server into the folder given and kept there, so a second run fetches nothing. They are too large for the repo
- * (about 360 MB), and only this script reads them.
+ * (about 800 MB), and only this script reads them.
  *
  * Two pictures are made of the whole chart, both in the chart's own Mercator so a tile is drawn with no bending:
  *
@@ -18,13 +18,14 @@
  * Each picture is written once whole, at 15 pixels to a degree (`base`), which also serves the globe, and as tiles at
  * 30 and 60 pixels to a degree. Where there is land or water shallower than 200 metres there are tiles at 120 and
  * 240 too, from NOAA's ETOPO 2022 (public domain), a cell to 15 seconds of arc, fetched in five-degree blocks into
- * `fine/` in the same folder (about 3.3 GB). `--fetch` only fetches. A tile carries a pixel of its neighbours round its edge, so tiles drawn side by side
+ * `fine/` in the same folder (about 5 GB). `--fetch` only fetches. A tile carries a pixel of its neighbours round its edge, so tiles drawn side by side
  * show no seam. The pictures are encoded as WebP by a browser (Playwright's).
  */
 import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { chromium } from '@playwright/test'
 import { CHART_EAST, CHART_NORTH, CHART_SOUTH, CHART_WEST } from '../src/sim/world/extent.ts'
+import { LAND, SEA, exaggeration, lit } from './reliefLook.ts'
 
 const SOURCE = 'https://upwell.pfeg.noaa.gov/erddap/griddap/etopo360.dods'
 const USER_AGENT = 'ShipDataResearch/1.0 (generic research client)'
@@ -39,37 +40,11 @@ const TILE_LEVELS = [30, 60]
 const FINE_LEVELS = [120, 240]
 const QUALITY = 0.82
 const RADIANS = Math.PI / 180
-/** The light comes from the north-west, 45 degrees up, as on a printed map. */
-const LIGHT_BEARING = 315 * RADIANS
 
 const mercator = (lat: number): number => Math.log(Math.tan(Math.PI / 4 + (lat * RADIANS) / 2))
 const latitudeOf = (y: number): number => (2 * Math.atan(Math.exp(y)) - Math.PI / 2) / RADIANS
 const MERCATOR_NORTH = mercator(CHART_NORTH)
 const MERCATOR_SOUTH = mercator(CHART_SOUTH)
-
-type Colour = [number, number, number]
-
-/** A colour from stops of [metres, '#rrggbb'] in rising order. */
-function ramp(stops: [number, string][]): (value: number) => Colour {
-  const colours = stops.map(([at, text]): [number, Colour] => [at, [parseInt(text.slice(1, 3), 16), parseInt(text.slice(3, 5), 16), parseInt(text.slice(5, 7), 16)]])
-  return value => {
-    const first = colours[0] as [number, Colour]
-    if (value <= first[0]) return first[1]
-    for (let index = 1; index < colours.length; index++) {
-      const [at, colour] = colours[index] as [number, Colour]
-      if (value <= at) {
-        const [from, below] = colours[index - 1] as [number, Colour]
-        const share = (value - from) / (at - from)
-        return [below[0] + (colour[0] - below[0]) * share, below[1] + (colour[1] - below[1]) * share, below[2] + (colour[2] - below[2]) * share]
-      }
-    }
-    return (colours[colours.length - 1] as [number, Colour])[1]
-  }
-}
-
-/** The looks chosen from `mockups/chart-study` (5 December 2026): its option 2's land over its option 3's sea. */
-const SEA = { colour: ramp([[-9000, '#27496b'], [-5000, '#31597e'], [-3000, '#3b688f'], [-1000, '#47789f'], [-200, '#5d8fb3'], [0, '#7ba9c6']]), relief: 0.12 }
-const LAND = { colour: ramp([[0, '#9fb07a'], [150, '#b3bb84'], [600, '#cdbf8c'], [1500, '#bfa079'], [2500, '#a48a70'], [4000, '#d9d5cf']]), relief: 0.55 }
 
 interface Grid {
   south: number
@@ -81,32 +56,85 @@ interface Grid {
   data: Int16Array
 }
 
+/** The coarse elevations are fetched in pieces this many degrees of longitude wide, several at once. */
+const PIECE_DEGREES = 10
+const PIECES_AT_ONCE = 6
+
+/** The values of an OPeNDAP answer: a text header, "Data:", the count of values twice, then each value in four bytes. */
+function dodsValues(bytes: Buffer, file: string, expected: number, read: (bytes: Buffer, at: number) => number): Int32Array {
+  const start = bytes.indexOf('Data:\n') + 6
+  const count = bytes.readUInt32BE(start)
+  if (count !== expected) throw new Error(`${file}: ${count} values, not ${expected}`)
+  const values = new Int32Array(count)
+  for (let index = 0; index < count; index++) values[index] = read(bytes, start + 8 + index * 4)
+  return values
+}
+
+/** Fetches a file once, trying again a few times if the server fails. */
+async function fetchOnce(url: string, file: string, expected: number): Promise<void> {
+  for (let attempt = 1; ; attempt++) {
+    if (existsSync(file) && statSync(file).size >= expected) return
+    try {
+      const response = await fetch(url, { headers: { 'User-Agent': USER_AGENT } })
+      if (!response.ok) throw new Error(`the server answered ${response.status}`)
+      const bytes = Buffer.from(await response.arrayBuffer())
+      if (bytes.length < expected) throw new Error(`${bytes.length} bytes`)
+      writeFileSync(file, bytes)
+      return
+    } catch (error) {
+      if (attempt === 5) throw new Error(`${file}: ${String(error)}`, { cause: error })
+      await new Promise(resolve => setTimeout(resolve, 20_000 * attempt))
+    }
+  }
+}
+
+/** Runs jobs a few at a time. */
+async function inParallel<T>(jobs: T[], atOnce: number, run: (job: T) => Promise<void>): Promise<void> {
+  const queue = [...jobs]
+  await Promise.all(Array.from({ length: atOnce }, async () => {
+    for (let job = queue.shift(); job; job = queue.shift()) await run(job)
+  }))
+}
+
+/**
+ * The coarse elevations of the whole chart, fetched in bands five degrees high, each in pieces ten degrees wide, and
+ * kept as `band<band>-<west>.dods`: a piece holds its points from its west edge to just short of its east edge, the
+ * last to the chart's east edge itself.
+ */
 async function fetchBands(folder: string): Promise<Grid> {
   mkdirSync(folder, { recursive: true })
   const cols = (CHART_EAST - CHART_WEST) * NATIVE + 1
   const rows = (CHART_NORTH - CHART_SOUTH) * NATIVE + 1
   const data = new Int16Array(rows * cols)
   const bands = (CHART_NORTH - CHART_SOUTH) / BAND_DEGREES
+  const pieces: { band: number; south: number; north: number; bandRows: number; west: number; pieceCols: number; file: string }[] = []
   for (let band = 0; band < bands; band++) {
     const south = CHART_SOUTH + band * BAND_DEGREES
     const last = band === bands - 1
     const north = last ? CHART_NORTH : south + BAND_DEGREES - 1 / NATIVE
     const bandRows = BAND_DEGREES * NATIVE + (last ? 1 : 0)
-    const file = join(folder, `band${String(band).padStart(2, '0')}.dods`)
-    const expected = bandRows * cols * 4
-    if (!existsSync(file) || statSync(file).size < expected) {
-      console.log(`fetching ${south} to ${north.toFixed(3)}`)
-      const response = await fetch(`${SOURCE}?altitude%5B(${south}):1:(${north.toFixed(5)})%5D%5B(${CHART_WEST}):1:(${CHART_EAST})%5D`, { headers: { 'User-Agent': USER_AGENT } })
-      if (!response.ok) throw new Error(`${file}: the server answered ${response.status}`)
-      writeFileSync(file, Buffer.from(await response.arrayBuffer()))
+    for (let west = CHART_WEST; west < CHART_EAST; west += PIECE_DEGREES) {
+      const pieceCols = west + PIECE_DEGREES >= CHART_EAST ? (CHART_EAST - west) * NATIVE + 1 : PIECE_DEGREES * NATIVE
+      pieces.push({ band, south, north, bandRows, west, pieceCols, file: join(folder, `band${String(band).padStart(2, '0')}-${west}.dods`) })
     }
-    // An OPeNDAP answer: a text header, "Data:", the count of values twice, then each 16-bit value in four bytes.
-    const bytes = readFileSync(file)
-    const start = bytes.indexOf('Data:\n') + 6
-    const count = bytes.readUInt32BE(start)
-    if (count !== bandRows * cols) throw new Error(`${file}: ${count} values, not the ${bandRows * cols} of ${bandRows} rows by ${cols}`)
-    const into = band * BAND_DEGREES * NATIVE * cols
-    for (let index = 0; index < count; index++) data[into + index] = bytes.readInt32BE(start + 8 + index * 4)
+  }
+  const missing = pieces.filter(piece => !existsSync(piece.file) || statSync(piece.file).size < piece.bandRows * piece.pieceCols * 4)
+  console.log(`${pieces.length} pieces of coarse elevations, ${missing.length} to fetch`)
+  let done = 0
+  await inParallel(missing, PIECES_AT_ONCE, async piece => {
+    const east = piece.west + (piece.pieceCols - 1) / NATIVE
+    await fetchOnce(`${SOURCE}?altitude%5B(${piece.south}):1:(${piece.north.toFixed(5)})%5D%5B(${piece.west}):1:(${east.toFixed(5)})%5D`, piece.file, piece.bandRows * piece.pieceCols * 4)
+    done++
+    if (done % 20 === 0) console.log(`fetched ${done} of ${missing.length}`)
+  })
+  for (const piece of pieces) {
+    // Each 16-bit value in four bytes.
+    const values = dodsValues(readFileSync(piece.file), piece.file, piece.bandRows * piece.pieceCols, (bytes, at) => bytes.readInt32BE(at))
+    const firstCol = (piece.west - CHART_WEST) * NATIVE
+    for (let row = 0; row < piece.bandRows; row++) {
+      const into = (piece.band * BAND_DEGREES * NATIVE + row) * cols + firstCol
+      for (let col = 0; col < piece.pieceCols; col++) data[into + col] = values[row * piece.pieceCols + col] as number
+    }
   }
   return { south: CHART_SOUTH, west: CHART_WEST, step: 1 / NATIVE, rows, cols, data }
 }
@@ -116,11 +144,12 @@ const FINE_SOURCE = 'https://oceanwatch.pifsc.noaa.gov/erddap/griddap/ETOPO_2022
 const FINE = 240
 const BLOCK_DEGREES = 5
 const BLOCK = BLOCK_DEGREES * FINE
-const BLOCK_COLS = (CHART_EAST - CHART_WEST) / BLOCK_DEGREES
-const BLOCK_ROWS = (CHART_NORTH - CHART_SOUTH) / BLOCK_DEGREES
+/** The blocks reach a little past the chart's east edge where its width is not a whole count of them. */
+const BLOCK_COLS = Math.ceil((CHART_EAST - CHART_WEST) / BLOCK_DEGREES)
+const BLOCK_ROWS = Math.ceil((CHART_NORTH - CHART_SOUTH) / BLOCK_DEGREES)
 /** The finer pictures are made only where there is land or water shallower than this, in metres: the deep sea has no such detail to show. */
 const FINE_ABOVE = -200
-const FETCHES_AT_ONCE = 3
+const FETCHES_AT_ONCE = 6
 
 /** Whether any of the coarse grid within these bounds, and a tenth of a degree round them, is land or shallows. */
 function shallowIn(grid: Grid, south: number, north: number, west: number, east: number): boolean {
@@ -146,7 +175,7 @@ async function fetchFine(folder: string, coarse: Grid): Promise<Fine> {
     for (let col = 0; col < BLOCK_COLS; col++) {
       const south = CHART_SOUTH + row * BLOCK_DEGREES
       const west = CHART_WEST + col * BLOCK_DEGREES
-      if (shallowIn(coarse, south, south + BLOCK_DEGREES, west, west + BLOCK_DEGREES)) wanted.push({ at: row * BLOCK_COLS + col, file: join(folder, `block${row}-${col}.dods`), south, west })
+      if (shallowIn(coarse, south, south + BLOCK_DEGREES, west, west + BLOCK_DEGREES)) wanted.push({ at: row * BLOCK_COLS + col, file: join(folder, `block${south}_${west}.dods`), south, west })
     }
   }
   const expected = BLOCK * BLOCK * 4
@@ -235,9 +264,6 @@ function fineHeightAt(fine: Fine, lat: number, lon: number): number | undefined 
   return (a * (1 - across) + b * across) * (1 - down) + (c * (1 - across) + d * across) * down
 }
 
-/** How far the relief is stood up: more the further out the picture is, as the chart study's two views were. */
-const exaggeration = (pixelsPerDegree: number): number => Math.max(1, 1.2 * (81 / pixelsPerDegree) ** 0.75)
-
 interface Painted {
   sea: Uint8ClampedArray
   land: Uint8ClampedArray
@@ -259,8 +285,6 @@ function paint(sample: (lat: number, lon: number) => number, pixelsPerDegree: nu
   const sea = new Uint8ClampedArray(width * height * 4)
   const land = new Uint8ClampedArray(width * height * 4)
   const stood = exaggeration(pixelsPerDegree)
-  const lightX = Math.sin(LIGHT_BEARING)
-  const lightY = -Math.cos(LIGHT_BEARING)
   let anyLand = false
   for (let y = 0; y < height; y++) {
     const metres = ((111_320 / pixelsPerDegree) * Math.cos((latitudes[y + 1] as number) * RADIANS)) / stood
@@ -272,13 +296,11 @@ function paint(sample: (lat: number, lon: number) => number, pixelsPerDegree: nu
         const level = (value: number): number => Math.max(floor, Math.min(ceiling, value))
         const dx = (level(heights[at + 1] as number) - level(heights[at - 1] as number)) / (2 * metres)
         const dy = (level(heights[at + wide] as number) - level(heights[at - wide] as number)) / (2 * metres)
-        const light = Math.max(0, Math.min(1, 0.5 + (-(dx * lightX + dy * lightY) * 0.7) / Math.sqrt(1 + dx * dx + dy * dy)))
-        const shade = 1 + (light - 0.5) * 2 * look.relief
-        const colour = look.colour(level(here))
+        const colour = lit(look, level(here), dx, dy)
         const pixel = (y * width + x) * 4
-        into[pixel] = colour[0] * shade
-        into[pixel + 1] = colour[1] * shade
-        into[pixel + 2] = colour[2] * shade
+        into[pixel] = colour[0]
+        into[pixel + 1] = colour[1]
+        into[pixel + 2] = colour[2]
         into[pixel + 3] = 255
       }
     }

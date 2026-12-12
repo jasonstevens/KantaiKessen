@@ -3,6 +3,7 @@
   "class": "gleaves",
   "navy": "unitedStates",
   "commissioned": "1941-01-31",
+  "canal": {},
   "sensors": [
     {
       "sensor": "usn-sc",
@@ -22,7 +23,8 @@
     "how": "Sold and broken up for scrap"
   },
   "sources": [
-    "Wikipedia, \"USS Edison (DD-439)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+    "Wikipedia, \"USS Edison (DD-439)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Edison (DD-439)\"); the day she passed it is worked back from her arrival."
   ],
   "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }

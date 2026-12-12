@@ -220,13 +220,22 @@ export function morphCamera(camera: Camera, size: Size, blend: number): Camera {
   return { ...camera, scale: mix(clampCamera(camera, size, false).scale, clampCamera(camera, size, true).scale, blend) }
 }
 
-/** The chart opens this many times closer than the whole theatre, on the waters the war opens in. */
-const OPENING_ZOOM = 2
+/**
+ * The chart opens on the waters the war opens in, showing at most this many degrees of longitude across and half the
+ * chart's height down: what twice closer than the whole theatre showed before the chart was widened to the Cape of
+ * Good Hope and Cape Horn, so it opens as it did.
+ */
+const OPENING_WIDTH = 95
 const OPENING_CENTRE = { lat: 12, lon: 140 }
+
+/** The opening's scale, in pixels to a degree of longitude along the equator. */
+function openingScale(size: Size): number {
+  return Math.min(size.width / OPENING_WIDTH, (2 * size.height) / CHART_HEIGHT)
+}
 
 /** The camera the chart opens with: the western Pacific in Mercator, from Japan to northern Australia. */
 export function initialCamera(size: Size): Camera {
-  return clampCamera({ ...OPENING_CENTRE, scale: (fitScale(size) * OPENING_ZOOM) / Math.cos(OPENING_CENTRE.lat * RADIANS) }, size, false)
+  return clampCamera({ ...OPENING_CENTRE, scale: openingScale(size) / Math.cos(OPENING_CENTRE.lat * RADIANS) }, size, false)
 }
 
 /**
@@ -235,7 +244,7 @@ export function initialCamera(size: Size): Camera {
  */
 export function zoomOverOpening(view: ChartView): number {
   const across = view.camera.scale * mix(Math.cos(view.camera.lat * RADIANS), 1, clamp(view.blend, 0, 1))
-  return across / (fitScale(view.size) * OPENING_ZOOM)
+  return across / openingScale(view.size)
 }
 
 /** A camera after the chart is dragged by a number of pixels. */

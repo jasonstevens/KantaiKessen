@@ -224,6 +224,7 @@ function drawTerrainOnSphere(context: CanvasRenderingContext2D, scene: ChartScen
       coastColour: rgb(COLOURS.coast),
     } : undefined,
     haze: weather ? [hazeOnSphere(weather)] : [],
+    poles: relief?.poles ?? [],
     sun: scene.nightSide ? sunOverhead(scene.time) : undefined,
   })
 }
@@ -716,7 +717,7 @@ export function drawChart(context: CanvasRenderingContext2D, scene: ChartScene, 
     drawLandFlat(context, scene, pixelRatio)
     if (weather) drawWeatherHaze(context, view, weather, pixelRatio)
     // Close in the whole chart is one place's night, darkened below; further out the night side is shaded across it.
-    if (scene.nightSide) paintSphere(context, view, { sea: [], land: undefined, haze: [], sun: sunOverhead(scene.time) })
+    if (scene.nightSide) paintSphere(context, view, { sea: [], land: undefined, haze: [], poles: [], sun: sunOverhead(scene.time) })
   }
   if (scene.night > 0) {
     // The dark palette of a night action.

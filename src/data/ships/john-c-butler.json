@@ -8,10 +8,12 @@
     "base": "pearl-harbor",
     "fix": "recorded"
   },
+  "canal": {},
   "fate": {
     "kind": "survived"
   },
   "sources": [
-    "Wikipedia, \"USS John C. Butler (DE-339)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+    "Wikipedia, \"USS John C. Butler (DE-339)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Through the Panama Canal from the Atlantic: her article has her pass it (Wikipedia, \"USS John C. Butler (DE-339)\"), with no day read from it; the day is worked back from her arrival."
   ]
 }

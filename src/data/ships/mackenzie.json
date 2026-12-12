@@ -8,6 +8,9 @@
     "base": "pearl-harbor",
     "fix": "recorded"
   },
+  "canal": {
+    "date": "1943-03-01"
+  },
   "sensors": [
     {
       "sensor": "usn-sc",
@@ -26,7 +29,8 @@
     "kind": "survived"
   },
   "sources": [
-    "Wikipedia, \"USS MacKenzie (DD-614)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+    "Wikipedia, \"USS MacKenzie (DD-614)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS MacKenzie (DD-614)\")."
   ],
   "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
 }
