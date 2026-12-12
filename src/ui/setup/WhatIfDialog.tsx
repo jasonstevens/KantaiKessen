@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { formatTime } from '../../sim/core/clock.ts'
 import type { WhatIfChoice } from '../../worker/protocol.ts'
+import { isKey } from '../help/keys.ts'
+import { whyTip } from '../help/tip.ts'
 import { SIDE_LABELS } from '../labels.ts'
 import { Flag, NAVY_FLAGS } from '../symbols/Flag.tsx'
 
@@ -25,7 +27,7 @@ export function WhatIfDialog({ whatIfs, chosen, onChange, onClose }: WhatIfDialo
   const [opened, setOpened] = useState<string[]>([])
   useEffect(() => {
     const onKey = (event: KeyboardEvent): void => {
-      if (event.key !== 'Escape') return
+      if (!isKey('close', event)) return
       event.stopPropagation()
       onClose()
     }
@@ -81,7 +83,7 @@ export function WhatIfDialog({ whatIfs, chosen, onChange, onClose }: WhatIfDialo
           )
         })}
         <div className="dialog-buttons">
-          <button type="button" onClick={() => onChange([])} disabled={chosen.length === 0}>Clear</button>
+          <button type="button" onClick={() => onChange([])} disabled={chosen.length === 0} {...whyTip('Clear', chosen.length === 0 && 'None is ticked.')}>Clear</button>
           <button type="button" className="primary" onClick={onClose}>Done</button>
         </div>
       </div>
