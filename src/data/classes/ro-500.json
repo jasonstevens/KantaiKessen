@@ -1,0 +1,99 @@
+{
+  "name": "Ro-500 (ex-U-511)",
+  "navy": "japan",
+  "type": "submarine",
+  "asOf": "1943-09-16",
+  "displacement": {
+    "standardTons": 1120,
+    "fullLoadTons": 1232
+  },
+  "dimensions": {
+    "lengthM": 76.76,
+    "beamM": 6.76,
+    "draughtM": 4.7
+  },
+  "machinery": {
+    "shaftHorsepower": 4400,
+    "shafts": 2,
+    "boilers": 2,
+    "maxSpeedKnots": 18.3,
+    "diesel": true
+  },
+  "fuel": {
+    "tons": 208,
+    "enduranceNmi": 13450,
+    "atKnots": 10
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 1,
+    "engineRooms": 1,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "km-10-5cm-45-sk-c32",
+      "mounts": 1,
+      "barrels": 1,
+      "placing": "centreline",
+      "antiAircraft": false
+    },
+    {
+      "gun": "km-3-7cm-83-sk-c30",
+      "mounts": 1,
+      "barrels": 1,
+      "placing": "centreline",
+      "antiAircraft": true
+    },
+    {
+      "gun": "km-2cm-65-c30",
+      "mounts": 1,
+      "barrels": 1,
+      "placing": "centreline",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "km-53cm-g7e",
+      "mounts": 1,
+      "tubes": 4,
+      "placing": "submerged",
+      "reloads": 12
+    },
+    {
+      "torpedo": "km-53cm-g7a",
+      "mounts": 1,
+      "tubes": 2,
+      "placing": "submerged",
+      "reloads": 4
+    }
+  ],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 48,
+  "submerged": {
+    "maxSpeedKnots": 7.3,
+    "enduranceNmi": 63,
+    "atKnots": 4,
+    "testDepthM": 150
+  },
+  "sources": [
+    "Wikipedia, \"Type IX submarine\" (read 12 December 2026), and the works it cites (Gröner, Jung and Maass, German Warships 1815-1945, vol. 2; Rössler, The U-boat; Möller and Brack, The Encyclopedia of U-Boats; Paterson, Hitler's Grey Wolves): IXC 1,120 t surfaced and 1,232 t submerged, 76.76 m by 6.76 m by 4.70 m, 4,400 hp of diesels and 1,000 hp of motors, 18.3 and 7.3 knots, 208 t of fuel, 13,450 nm at 10 knots and 63 nm at 4 knots submerged, complement 48, four bow and two stern tubes and 22 torpedoes; test depth 150 m (construction depth 100 m, crush depth 250 m); the 10.5 cm C/32 deck gun, standard until 1943 and from then removed from most boats \"except those operating in the Indian Ocean\"; the 3.7 cm C/30 and 2 cm C/30; from 1943 the single 2 cm replaced by two twin 2 cm on a higher platform abaft the conning tower, the 3.7 cm on a lower one.",
+    "uboat.net, \"Type IXC\" (uboat.net/types/ixc.htm, read 12 December 2026): the same figures; complement 48-56; the 105 mm/45 deck gun with 110 rounds.",
+    "Wikipedia, \"German submarine U-511\" (read 12 December 2026): six tubes and 22 torpedoes, one 10.5 cm SK C/32 with 180 rounds, one 3.7 cm SK C/30 and one 2 cm Flak 30.",
+    "Wikipedia, \"German submarine U-511\" (read 12 December 2026): handed over at Kure on 16 September 1943 and commissioned as Ro-500; a training boat."
+  ],
+  "notes": "U-511 in Japanese hands, as she was handed over: the class \"type-ixc\" under Japan's flag. What the Japanese changed in her is not on record and nothing is changed (UNSURE). U-511 as she sailed for Japan in May 1943, with the single 2 cm of her own article, and U-510 as she sailed for Penang in November 1943: U-510 may by then have had the two twin 2 cm of the boats refitted that year (UNSURE). Displacement is surfaced and submerged, as for the other navies' submarines; the deck gun and the anti-aircraft guns are listed with her batteries. The diesels are counted as her boilers and her diesel room as a boiler room (`classes/` schema); her motor room is her engine room. How her torpedoes were shared between the electric G7e and the steam G7a is not on record for the boats in the East: the bow tubes and their reloads are given the G7e and the stern tubes the G7a, the reloads split roughly as the torpedo rooms held them (UNSURE). Her mines (Type IX boats could carry TMA mines in place of torpedoes) are not modelled. The 3.7 cm on a U-boat was the SK C/30U, the same gun on a single hand-worked mounting, so the ships' gun record is used. Wikipedia's infobox gives 230 m as the test depth and its table 150 m; 150 m is taken (UNSURE)."
+}

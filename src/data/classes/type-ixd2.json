@@ -1,0 +1,96 @@
+{
+  "name": "Type IXD2 (1943)",
+  "navy": "germany",
+  "type": "submarine",
+  "asOf": "1943-03-01",
+  "displacement": {
+    "standardTons": 1616,
+    "fullLoadTons": 1808
+  },
+  "dimensions": {
+    "lengthM": 87.5,
+    "beamM": 7.5,
+    "draughtM": 5.35
+  },
+  "machinery": {
+    "shaftHorsepower": 5400,
+    "shafts": 2,
+    "boilers": 4,
+    "maxSpeedKnots": 19.2,
+    "diesel": true
+  },
+  "fuel": {
+    "tons": 442,
+    "enduranceNmi": 31500,
+    "atKnots": 10
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 1,
+    "engineRooms": 1,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "km-10-5cm-45-sk-c32",
+      "mounts": 1,
+      "barrels": 1,
+      "placing": "centreline",
+      "antiAircraft": false
+    },
+    {
+      "gun": "km-3-7cm-83-sk-c30",
+      "mounts": 1,
+      "barrels": 1,
+      "placing": "centreline",
+      "antiAircraft": true
+    },
+    {
+      "gun": "km-2cm-65-c38",
+      "mounts": 2,
+      "barrels": 2,
+      "placing": "centreline",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "km-53cm-g7e",
+      "mounts": 1,
+      "tubes": 4,
+      "placing": "submerged",
+      "reloads": 14
+    },
+    {
+      "torpedo": "km-53cm-g7a",
+      "mounts": 1,
+      "tubes": 2,
+      "placing": "submerged",
+      "reloads": 4
+    }
+  ],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 57,
+  "submerged": {
+    "maxSpeedKnots": 6.9,
+    "enduranceNmi": 57,
+    "atKnots": 4,
+    "testDepthM": 150
+  },
+  "sources": [
+    "Wikipedia, \"Type IX submarine\" (read 12 December 2026), and the works it cites (Gröner, Jung and Maass, German Warships 1815-1945, vol. 2; Rössler, The U-boat; Möller and Brack, The Encyclopedia of U-Boats; Paterson, Hitler's Grey Wolves): IXD2 1,616 t surfaced and 1,808 t submerged, 87.5 m by 7.50 m by 5.35 m, 4,400 hp of main diesels and about 1,000 hp of cruising diesel generators, 1,000 hp of motors, 19.2 and 6.9 knots, 442 t of fuel, 31,500 nm at 10 knots (23,700 at 12) and 57 nm at 4 knots submerged, complement 55-64, four bow and two stern tubes and 24 torpedoes; test depth 150 m; the 10.5 cm C/32 deck gun, standard until 1943 and from then removed from most boats \"except those operating in the Indian Ocean\"; the 3.7 cm C/30 and 2 cm C/30; from 1943 the single 2 cm replaced by two twin 2 cm on a higher platform abaft the conning tower, the 3.7 cm on a lower one."
+  ],
+  "notes": "The long-range boats that came east: U-178, U-181, U-196, U-198, U-852, U-859, U-861 and U-862. Their power is the main diesels and the two cruising diesels together, four engines in all. The guns are the 1943 fit of the Indian Ocean boats (deck gun kept, one 3.7 cm, two twin 2 cm); boat by boat it is not on record, and the 1944 boats (U-852, U-859, U-861, U-862) may have had the 3.7 cm Flak M42 (UNSURE). Some IXD2s carried an Fa 330 rotor kite for spotting, which is not entered. uboat.net's page for the type could not be read. The complement is taken as 57, within Wikipedia's 55-64 (UNSURE). Displacement is surfaced and submerged, as for the other navies' submarines; the deck gun and the anti-aircraft guns are listed with her batteries. The diesels are counted as her boilers and her diesel room as a boiler room (`classes/` schema); her motor room is her engine room. How her torpedoes were shared between the electric G7e and the steam G7a is not on record for the boats in the East: the bow tubes and their reloads are given the G7e and the stern tubes the G7a, the reloads split roughly as the torpedo rooms held them (UNSURE). Her mines (Type IX boats could carry TMA mines in place of torpedoes) are not modelled."
+}

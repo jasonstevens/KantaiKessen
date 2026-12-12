@@ -1,0 +1,78 @@
+{
+  "name": "Comandante Cappellini, as UIT-24 (December 1943)",
+  "navy": "germany",
+  "type": "submarine",
+  "asOf": "1943-12-01",
+  "displacement": {
+    "standardTons": 1043,
+    "fullLoadTons": 1290
+  },
+  "dimensions": {
+    "lengthM": 73,
+    "beamM": 7.19,
+    "draughtM": 5.12
+  },
+  "machinery": {
+    "shaftHorsepower": 3600,
+    "shafts": 2,
+    "boilers": 2,
+    "maxSpeedKnots": 17.4,
+    "diesel": true
+  },
+  "fuel": {
+    "tons": 108,
+    "enduranceNmi": 9500,
+    "atKnots": 8
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 1,
+    "engineRooms": 1,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "km-10-5cm-45-sk-c32",
+      "mounts": 1,
+      "barrels": 1,
+      "placing": "centreline",
+      "antiAircraft": false
+    },
+    {
+      "gun": "km-2cm-65-c30",
+      "mounts": 1,
+      "barrels": 1,
+      "placing": "centreline",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 57,
+  "submerged": {
+    "maxSpeedKnots": 8,
+    "enduranceNmi": 80,
+    "atKnots": 4,
+    "testDepthM": 100
+  },
+  "carries": {
+    "cargoTons": 150
+  },
+  "sources": [
+    "combinedfleet.com, \"Submarine I-503: Tabular Record of Movement\" (combinedfleet.com/I-503.htm, read 12 December 2026): rebuilt April-May 1943 to carry about 150 tons, deck guns, attack periscope and some batteries removed, torpedo tubes and magazines converted to fuel tanks; December 1943 at Singapore the Germans fitted a 105 mm deck gun and a 20 mm anti-aircraft gun on a platform abaft the conning tower.",
+    "Navypedia, \"UIT24\" (navypedia.org/ships/germany/ger_ss_uit24.htm, read through a mirror, read 12 December 2026): Marcello class, 1,043 t surfaced and 1,290 t submerged, 73.0 m by 7.19 m by 5.12 m, 3,600 hp and 1,100 hp, 17.4 and 8 knots, 108 t of oil, 9,500 nm at 8 knots and 80 nm at 4 knots, operational depth 100 m, complement 57; 1944: one twin 2 cm C/38, FuMO 30 radar."
+  ],
+  "notes": "Her own class, as no sister came east. The guns are combinedfleet's German refit at Singapore, a 105 mm (taken as the U-boats' 10.5 cm SK C/32) and a 20 mm; Navypedia gives only a twin 2 cm for 1944 (UNSURE). Cargo about 150 tons. An Italian boat in German hands: her Italian service before is not in the data. The Breda 13.2 mm machine guns are entered as the Japanese 13 mm Type 93, both being licence-built Hotchkiss 13.2 mm guns (the data has no Italian navy). Her torpedo tubes had been made into fuel tanks for the cargo voyage and are not on record as put back, so she has none; the fuel those tanks held is not on record and her endurance is the class's as built (UNSURE). The FuMO 30 radar Navypedia gives her is not in sensors/ and is not entered. Displacement is surfaced and submerged, as for the other navies' submarines; the deck gun and the anti-aircraft guns are listed with her batteries. The diesels are counted as her boilers and her diesel room as a boiler room (`classes/` schema); her motor room is her engine room."
+}

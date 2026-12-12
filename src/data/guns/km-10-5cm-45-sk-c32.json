@@ -1,0 +1,32 @@
+{
+  "name": "10.5 cm SK C/32",
+  "navy": "germany",
+  "calibreMm": 105,
+  "barrelLengthCalibres": 45,
+  "shells": [
+    {
+      "kind": "highExplosive",
+      "weightKg": 15.1,
+      "burstingChargeKg": 1.395,
+      "muzzleVelocityMps": 785
+    },
+    {
+      "kind": "highExplosive",
+      "weightKg": 18.0,
+      "burstingChargeKg": 5.8,
+      "muzzleVelocityMps": 785
+    }
+  ],
+  "roundsPerMinute": 15,
+  "maxRange": {
+    "yards": 16600,
+    "elevationDegrees": 44.4
+  },
+  "published": [],
+  "sources": [
+    "NavWeaps (navweaps.com), \"German 10.5 cm/45 (4.1\") SK C/32\" (navweaps.com/Weapons/WNGER_41-45_skc32.php, read 12 December 2026): 15 rounds a minute; HE L/4,4 15.1 kg with 1.395 kg burster; the U-boat HE L/10 18.0 kg with 5.8 kg of TNT at 785 m/s; 16,600 yards (15,175 m) at 44.4 degrees with the 15.1 kg shell; the U-boat mountings Ubts LC/32 (-10 to +35 degrees) and LC/36 (-10 to +30 degrees); 110 rounds a gun in a Type IX.",
+    "J. Campbell, Naval Weapons of World War Two (1985); E. Gröner, German Warships 1815-1945; S. Breyer and G. Koop, The German Navy at War 1935-1945: The U-Boat; as NavWeaps cites them.",
+    "Wikipedia, \"10.5 cm SK C/32 naval gun\" (read 12 December 2026): the standard deck gun forward of the conning tower of the Type I, IX and X U-boats."
+  ],
+  "notes": "The U-boats' deck gun. The range table is generated for the 15.1 kg high-explosive shell, the one whose greatest range is published; NavWeaps pairs 785 m/s with the U-boat shell, and the same velocity is taken for the lighter one (UNSURE). NavWeaps prints the U-boat shell's burster as \"12.79 lb ... (5,800 kg)\"; 5.8 kg is taken. On a U-boat's mounting she could not elevate past 30 or 35 degrees, so she fired well short of the greatest range given here."
+}

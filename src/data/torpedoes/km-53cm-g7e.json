@@ -1,0 +1,18 @@
+{
+  "name": "53.3 cm G7e (T2, T3)",
+  "navy": "germany",
+  "diameterMm": 533,
+  "warheadKg": 280,
+  "settings": [
+    {
+      "knots": 30,
+      "rangeYards": 5470
+    }
+  ],
+  "wake": "faint",
+  "faults": [],
+  "sources": [
+    "NavWeaps (navweaps.com), \"World War II Torpedoes of Germany\" (navweaps.com/Weapons/WTGER_WWII.php, read 12 December 2026): G7e T2 and T3 (the T3 the T2 with an influence pistol), in service 1936, 1,603 kg, 280 kg (617 lb) of Hexanite (other references up to 430 kg; NavWeaps believes 280 kg right), 30 knots for 5,000 m (5,470 yards) early in the war and 7,500 m (8,200 yards) late, an electric motor on lead-acid batteries, \"trackless\" and \"relatively quiet\"; the figures reached only with the batteries preheated to 30 degrees Celsius; serviced every three to five days to stay reliable."
+  ],
+  "notes": "The electric torpedo of the U-boats, with no track to show where she fired from. The early 5,000 m is taken: the 7,500 m of the T3a with its larger batteries came late in the war and which boats in the East carried it is not on record (UNSURE). The pistol and depth-keeping failures of 1939-40 had been put right long before any U-boat came into the theatre, so no fault is recorded. The acoustic T5 some boats carried in 1944 is not entered."
+}
