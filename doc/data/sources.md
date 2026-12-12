@@ -257,6 +257,19 @@ types' silhouettes (`art/silhouettes/README.md`).
 - Not in yet: the Japanese Type 13 (it found aircraft only, and a set's file must give a range against ships),
   each older ship's own refit dates in place of the rule, and radar on destroyer escorts and frigates.
 
+## Night fighting (12 December 2026)
+
+- `src/data/nightFighting/` has one file per navy and the day its practice changed (`<navy>-<year>`): whether its
+  ships used searchlights and star shell always, never, or only without a radar to lay their guns. Every navy with
+  ships has one from the war's opening; two of one navy may not start the same day (`checkData`).
+- **All from memory, not re-read, each saying so in its file:** Japan from Evans and Peattie's "Kaigun" and the
+  actions at Savo Island, the first night off Guadalcanal and Kolombangara; the United States from Cape Esperance
+  (Helena and Boise) and the second night off Guadalcanal (Washington), and its 1943 entry from Morison, volume VI,
+  its date judgement; Britain from Matapan, Cunningham and Roskill; Australia and New Zealand from Gill and Waters,
+  taking the Royal Navy's practice. The Netherlands and Germany are judgement.
+- The figures the model puts on them (reach, burning time, star shell carried, smoke) are judgement, listed in
+  `doc/simulation/engagements.md`, "The night action".
+
 ## Paint
 
 `src/ui/chart/paint.ts`, for drawing ships from above. **All from memory, to be checked against a second source**

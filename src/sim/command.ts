@@ -65,6 +65,10 @@ export interface BattleOrdersChange {
   formation?: Formation | null
   heading?: number | null
   holdFire?: boolean
+  /** At night: light every target, show no light, or (`null`) as the navy's doctrine has it. */
+  lights?: 'dark' | 'illuminate' | null
+  /** Its destroyers and escorts lay smoke. */
+  smoke?: boolean
   speedKnots?: number | null
   /** The contact its ships are to fire on. */
   targetContactId?: number | null
@@ -307,6 +311,12 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
         else return refuse(`That speed is out of range: its slowest ship makes ${fastest} knots.`)
       }
       if (change.holdFire !== undefined) orders.holdFire = change.holdFire
+      if (change.lights !== undefined) {
+        if (change.lights === null) delete orders.lights
+        else if (change.lights === 'dark' || change.lights === 'illuminate') orders.lights = change.lights
+        else return refuse('Lights are "dark" or "illuminate".')
+      }
+      if (change.smoke !== undefined) orders.smoke = change.smoke
       if (change.auto !== undefined) orders.auto = change.auto
       if (change.targetContactId !== undefined) {
         const contact = state.contacts.find(candidate => candidate.id === change.targetContactId && candidate.side === side)

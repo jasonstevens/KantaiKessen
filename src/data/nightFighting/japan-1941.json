@@ -1,0 +1,13 @@
+{
+  "navy": "japan",
+  "from": "1941-12-07",
+  "searchlights": "always",
+  "starShell": "always",
+  "sources": [
+    "D. C. Evans and M. R. Peattie, \"Kaigun: Strategy, Tactics, and Technology in the Imperial Japanese Navy, 1887-1941\" (1997), on the night battle the Imperial Navy trained for between the wars: an approach unseen, torpedoes first, then the target lit by searchlights, star shell and aircraft flares for the guns.",
+    "Savo Island, 9 August 1942: the Japanese cruisers' searchlights, with their floatplanes' flares, on the Allied cruisers (S. E. Morison, \"History of United States Naval Operations in World War II\", vol. V, \"The Struggle for Guadalcanal\", 1949).",
+    "Guadalcanal, 13 November 1942: Hiei's and Akatsuki's searchlights on Atlanta, and Akatsuki sunk under the fire her light drew (R. B. Frank, \"Guadalcanal\", 1990).",
+    "Kolombangara, 13 July 1943: Jintsu's searchlight on Ainsworth's cruisers, and Jintsu sunk under the fire it drew (Morison, vol. VI, \"Breaking the Bismarcks Barrier\", 1950)."
+  ],
+  "notes": "From memory of the standard accounts; not re-read for this entry. The doctrine held all war: the Imperial Navy went on lighting its targets after the Allies had radar to lay their guns (Jintsu, July 1943), so there is one entry. Who in a force switches on, and how many at once, is not record: the simulation's rule is the builder's judgement (doc/simulation/engagements.md, \"The night action\")."
+}
