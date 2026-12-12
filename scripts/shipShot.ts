@@ -34,7 +34,9 @@ const browser = await chromium.launch()
 for (const [scale, suffix] of [[1, 'render'], [3, 'close']] as const) {
   const page = await browser.newPage({ viewport: { width: 1800, height: 1300 }, deviceScaleFactor: scale })
   await page.goto(`http://localhost:${port}/`)
-  await page.getByRole('button', { name: 'Ship gallery' }).click()
+  // The front page's Ship gallery tab, then the gallery's own button in its panel.
+  await page.getByRole('tab', { name: 'Ship gallery' }).click()
+  await page.locator('#front-panel-gallery').getByRole('button').click()
   await page.getByRole('searchbox', { name: 'Search classes and ships' }).fill(search)
   await page.getByRole('navigation', { name: 'Classes' }).getByRole('button').first().click()
   const render = page.getByRole('img', { name: /as the game draws her/ })
