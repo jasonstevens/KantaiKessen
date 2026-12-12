@@ -90,7 +90,8 @@ export function footprintOf(part: Part, record: ShipRecord): Box | undefined {
       return [part.from, part.to, part.y - 0.2, part.y + 0.2]
     case 'turret': {
       const [x0, x1, , y1] = span(part.half)
-      return [x0, x1, -y1, y1]
+      const y = part.y ?? 0
+      return [x0, x1, y - y1, y + y1]
     }
     case 'wires':
       return [part.from, part.to, -part.halfWidth, part.halfWidth]

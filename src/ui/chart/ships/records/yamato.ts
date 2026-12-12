@@ -14,6 +14,18 @@ import type { Part, Point, ShipRecord } from '../record.ts'
 const sides = <T>(make: (side: 1 | -1) => T[]): T[] => [...make(1), ...make(-1)]
 
 /**
+ * A 6.1-inch gun house as the drawing draws each (the wing turrets' whole, the others' rear behind their
+ * rangefinders): half its breadth at each distance back from its front, its sides straight and its rear rounded.
+ */
+const SECONDARY: [number, number][] = [[0, 1.02], [2.45, 1.02], [2.53, 0.95], [2.6, 0.8], [2.68, 0.6], [2.78, 0.3], [2.8, 0]]
+
+/** The 6.1-inch gun house's half outline with its front at `front`, trained ahead (0) or astern (180), x rising. */
+export function secondaryHouse(front: number, dir: 0 | 180): Point[] {
+  const half = SECONDARY.map(([d, y]): Point => [Math.round((front + (dir === 0 ? -d : d)) * 100) / 100, y])
+  return dir === 0 ? half.reverse() : half
+}
+
+/**
  * A triple 25 mm mount as the drawing draws one: its body, and its three barrels side by side, trained `dir` (90 to
  * starboard, -90 to port, 0 ahead, 180 astern), its middle at x, y.
  */
@@ -136,25 +148,33 @@ export const yamato: ShipRecord = {
     { kind: 'ring', on: 'aircraft', circle: [16.92, 0, 0.45] },
 
     // The three 18.1-inch turrets: the third trained aft over the aircraft deck, the second superfiring over the
-    // first; each gun house with its rangefinder's ears at its rear, on its barbette, its barrels as long as drawn.
-    { kind: 'turret', dir: 180, half: [[22.7, 1.9], [27.69, 2.28], [27.69, 2.05], [29.1, 2.05], [29.35, 1.9], [29.4, 1.4]], barbette: [25.1, 2.95], barrels: [-1.17, 0, 1.17], muzzle: 18.1, z0: 23, barbetteZ: 26, barrelZ: 31, z: 38 },
+    // first. Each gun house is the plan's outer edge of the second's, read edge by edge off the drawing (12
+    // December 2026), its sloped side plates included and not only its flat roof: its rear rounded at the corners,
+    // its sides spreading forward to their widest two thirds of the way along, and its angled front faces closing
+    // to the gun ports; the others set by their rangefinder hoods and fronts. The rangefinder's hoods stand out
+    // either side at the rear, and a sighting hood on each side plate forward.
+    { kind: 'turret', dir: 180, half: [[22.88, 1.85], [23.3, 2.09], [23.7, 2.31], [24.1, 2.53], [24.55, 2.67], [25.05, 2.67], [27.84, 2.3], [27.85, 2.21], [29.05, 2.21], [29.2, 2.16], [29.3, 2.02], [29.4, 1.62], [29.5, 1.1], [29.55, 0]], hoods: [[24.34, 24.57, 2.34, 2.57]], barbette: [25.25, 2.95], barrels: [-1.17, 0, 1.17], muzzle: 18.1, z0: 23, barbetteZ: 26, barrelZ: 31, z: 38 },
     { kind: 'block', rect: [27.85, 29.0, 2.09, 3.12], z0: 30, z: 36, colour: 'upperLight', mirror: true },
-    { kind: 'turret', dir: 0, half: [[57.15, 1.4], [57.2, 1.9], [57.45, 2.05], [58.86, 2.05], [58.86, 2.28], [63.85, 1.9]], barbette: [61.45, 2.95], barrels: [-1.17, 0, 1.17], muzzle: 68.4, z0: 23, barbetteZ: 33, barrelZ: 37, z: 44 },
-    { kind: 'block', rect: [57.76, 58.88, 2.09, 3.1], z0: 36, z: 42, colour: 'upperLight', mirror: true },
-    { kind: 'turret', dir: 0, half: [[65.45, 1.4], [65.5, 1.9], [65.75, 2.05], [67.16, 2.05], [67.16, 2.28], [72.15, 1.9]], barbette: [69.75, 2.95], barrels: [-1.17, 0, 1.17], muzzle: 76.9, z0: 23, barbetteZ: 25, barrelZ: 27, z: 33.6 },
-    { kind: 'block', rect: [66.06, 67.18, 2.09, 3.1], z0: 26, z: 32, colour: 'upperLight', mirror: true },
+    { kind: 'turret', dir: 0, half: [[56.95, 0], [57, 1.1], [57.1, 1.62], [57.2, 2.02], [57.3, 2.16], [57.45, 2.21], [58.65, 2.21], [58.66, 2.3], [61.45, 2.67], [61.95, 2.67], [62.4, 2.53], [62.8, 2.31], [63.2, 2.09], [63.62, 1.85]], hoods: [[61.93, 62.16, 2.34, 2.57]], barbette: [61.25, 2.95], barrels: [-1.17, 0, 1.17], muzzle: 68.4, z0: 23, barbetteZ: 33, barrelZ: 37, z: 44 },
+    { kind: 'block', rect: [57.52, 58.65, 2.09, 3.1], z0: 36, z: 42, colour: 'upperLight', mirror: true },
+    { kind: 'turret', dir: 0, half: [[65.47, 0], [65.52, 1.1], [65.62, 1.62], [65.72, 2.02], [65.82, 2.16], [65.97, 2.21], [67.17, 2.21], [67.18, 2.3], [69.97, 2.67], [70.47, 2.67], [70.92, 2.53], [71.32, 2.31], [71.72, 2.09], [72.14, 1.85]], hoods: [[70.45, 70.68, 2.34, 2.57]], barbette: [69.75, 2.95], barrels: [-1.17, 0, 1.17], muzzle: 76.9, z0: 23, barbetteZ: 25, barrelZ: 27, z: 33.6 },
+    { kind: 'block', rect: [66.04, 67.17, 2.09, 3.1], z0: 26, z: 32, colour: 'upperLight', mirror: true },
     // Open triple 25 mm mounts on the roofs of the second and third turrets.
     ...sides((side): Part[] => [triple(26.95, 1.66 * side, 180, 40.5), triple(59.65, 1.66 * side, 0, 46.5)]),
 
-    // The 6.1-inch triple turrets fore and aft of the superstructure, each with its rangefinder across its rear, on a
-    // deckhouse standing on the main deck.
+    // The 6.1-inch triple turrets fore and aft of the superstructure, each on a deckhouse standing on the main deck:
+    // its gun house running on under the rangefinder across its rear to its rounded end, the rangefinder's hoods at
+    // its ends on the house's side.
     { kind: 'block', poly: [[31.18, -1.05], [31.9, -2.3], [33.3, -2.3], [33.3, 2.3], [31.9, 2.3], [31.18, 1.05]], z0: 23, z: 43, colour: 'upper', receives: true },
-    { kind: 'turret', dir: 180, half: [[30.4, 1.02], [32.03, 1.02]], barbette: [31.95, 1.15], barrels: [-0.56, 0, 0.57], muzzle: 28.36, z0: 43, barbetteZ: 44, barrelZ: 48, z: 53 },
-    { kind: 'block', rect: [32.03, 32.85, -1.68, 1.68], z0: 43, z: 52, colour: 'upperLight', receives: true },
+    { kind: 'turret', dir: 180, half: secondaryHouse(30.4, 180), hoods: [], barbette: [31.95, 1.15], barrels: [-0.56, 0, 0.57], muzzle: 28.36, z0: 43, barbetteZ: 44, barrelZ: 48, z: 53 },
+    { kind: 'block', rect: [32.03, 32.85, -1.68, 1.68], z0: 43, z: 55, colour: 'upperLight', receives: true },
+    // The rangefinder's hoods, at its ends on the gun house's side of it, standing out beyond the house.
+    { kind: 'block', rect: [31.75, 32.07, 1.22, 1.59], z0: 43, z: 51, colour: 'upperLight', mirror: true },
     { kind: 'block', rect: [52.97, 54.44, -1.6, 1.6], z0: 23, z: 40, colour: 'upper', receives: true },
     { kind: 'block', rect: [52.56, 54.44, 1.55, 2.45], z0: 23, z: 40, colour: 'upper', receives: true, mirror: true },
-    { kind: 'turret', dir: 0, half: [[54.22, 1.03], [55.98, 1.03]], barbette: [54.2, 1.15], barrels: [-0.57, 0, 0.57], muzzle: 58.0, z0: 40, barbetteZ: 44, barrelZ: 50, z: 55.6 },
-    { kind: 'block', rect: [53.53, 54.22, -1.68, 1.68], z0: 44, z: 54, colour: 'upperLight', receives: true },
+    { kind: 'turret', dir: 0, half: secondaryHouse(55.98, 0), hoods: [], barbette: [54.2, 1.15], barrels: [-0.57, 0, 0.57], muzzle: 58.0, z0: 40, barbetteZ: 44, barrelZ: 50, z: 55.6 },
+    { kind: 'block', rect: [53.53, 54.22, -1.68, 1.68], z0: 44, z: 57.5, colour: 'upperLight', receives: true },
+    { kind: 'block', rect: [54.22, 54.55, 1.22, 1.59], z0: 44, z: 53, colour: 'upperLight', mirror: true },
 
     // The superstructure: its first level spreading to the light guns at the deck's edge, and above it the level
     // carrying the inner 5-inch mounts and the funnel.

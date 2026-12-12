@@ -82,15 +82,20 @@ export const kongo1942: ShipRecord = {
     { kind: 'catapult', x0: 22.3, x1: 31.2, y: -0.38, width: 0.45, z: 29 },
     { kind: 'block', circle: [30.75, 2.88, 0.25], z0: 20, z: 57, colour: 'upper' },
     { kind: 'jib', from: [30.75, 2.88], to: [24.7, 2.9], z: 60, width: 0.3 },
-    // The main battery. Each gun house is the plan's outline of the fourth turret's, the one the plan shows
-    // whole, set by where each turret's barrels leave it: the third's rear lies under the after superstructure's
-    // shadow and the second's under the bridge. The after pair train aft; the higher of each pair fires over the
-    // lower.
+    // The main battery. The manual prints each turret as one rounded outline, its gun house and the barbette's lit
+    // rim round the house's front together, and the outline was once taken whole for the house (12 December 2026):
+    // the round head is the barbette, standing out beyond the house's front as the 1944 drawing shows it, and the
+    // house is the narrower body, its sides as straight as the manual draws them behind the head, carried forward to
+    // the head's front. Each is the fourth turret's, the one the plan shows whole, set by where each turret's barrels
+    // leave it: the third's rear lies under the after superstructure's shadow and the second's under the bridge. The
+    // manual's halftone shows no hoods on their roofs that can be read, so none are drawn. The after pair train aft;
+    // the higher of each pair fires over the lower.
     {
       kind: 'turret',
       dir: 180,
-      half: [[16.7, 0.35], [17, 0.92], [17.25, 1.5], [17.75, 1.8], [18.25, 1.96], [18.75, 1.95], [19.25, 1.8], [19.75, 1.72], [20.25, 1.6], [21, 1.6], [21.3, 1.5], [21.6, 1.05], [21.8, 0.45]],
-      barbette: [19.3, 1.8],
+      half: [[16.7, 0.35], [17, 0.92], [17.25, 1.5], [17.4, 1.6], [21, 1.6], [21.3, 1.5], [21.6, 1.05], [21.8, 0.45]],
+      hoods: [],
+      barbette: [18.65, 1.95],
       barrels: [-0.62, 0.62],
       muzzle: 12,
       z0: 15,
@@ -101,8 +106,9 @@ export const kongo1942: ShipRecord = {
     {
       kind: 'turret',
       dir: 180,
-      half: [[35.88, 0.35], [36.18, 0.92], [36.43, 1.5], [36.93, 1.8], [37.43, 1.96], [37.93, 1.95], [38.43, 1.8], [38.93, 1.72], [39.43, 1.6], [40.18, 1.6], [40.48, 1.5], [40.78, 1.05], [40.98, 0.45]],
-      barbette: [38.5, 1.8],
+      half: [[35.88, 0.35], [36.18, 0.92], [36.43, 1.5], [36.58, 1.6], [40.18, 1.6], [40.48, 1.5], [40.78, 1.05], [40.98, 0.45]],
+      hoods: [],
+      barbette: [37.83, 1.95],
       barrels: [-0.62, 0.62],
       muzzle: 31.17,
       z0: 20,
@@ -113,8 +119,9 @@ export const kongo1942: ShipRecord = {
     {
       kind: 'turret',
       dir: 0,
-      half: [[67.05, 0.45], [67.25, 1.05], [67.55, 1.5], [67.85, 1.6], [68.6, 1.6], [69.1, 1.72], [69.6, 1.8], [70.1, 1.95], [70.6, 1.96], [71.1, 1.8], [71.6, 1.5], [71.85, 0.92], [72.15, 0.35]],
-      barbette: [69.55, 1.8],
+      half: [[67.05, 0.45], [67.25, 1.05], [67.55, 1.5], [67.85, 1.6], [71.45, 1.6], [71.6, 1.5], [71.85, 0.92], [72.15, 0.35]],
+      hoods: [],
+      barbette: [70.2, 1.95],
       barrels: [-0.62, 0.62],
       muzzle: 77.2,
       z0: 20,
@@ -125,8 +132,9 @@ export const kongo1942: ShipRecord = {
     {
       kind: 'turret',
       dir: 0,
-      half: [[73.45, 0.45], [73.65, 1.05], [73.95, 1.5], [74.25, 1.6], [75, 1.6], [75.5, 1.72], [76, 1.8], [76.5, 1.95], [77, 1.96], [77.5, 1.8], [78, 1.5], [78.25, 0.92], [78.55, 0.35]],
-      barbette: [75.95, 1.8],
+      half: [[73.45, 0.45], [73.65, 1.05], [73.95, 1.5], [74.25, 1.6], [77.85, 1.6], [78, 1.5], [78.25, 0.92], [78.55, 0.35]],
+      hoods: [],
+      barbette: [76.6, 1.95],
       barrels: [-0.62, 0.62],
       muzzle: 83.3,
       z0: 20,

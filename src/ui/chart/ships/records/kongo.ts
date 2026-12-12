@@ -43,22 +43,31 @@ function single(x: number, y: number, z0: number): Part[] {
 }
 
 /**
- * A 14-inch gun house as the drawing draws all four, its front where the blast bags leave it: half its breadth at
- * each distance back from the front, read off the after turret, whose outline is clear of everything.
+ * A 14-inch gun house as the drawing draws all four, read edge by edge off the after turret, whose outline is clear
+ * of everything (12 December 2026): half its breadth at each distance back from where the blast bags leave it. Its
+ * sloped front plate reaches forward of them with its angled cheeks, its sides spread to their widest about two
+ * fifths of the way back and close in again to its rounded rear. The outline is the house's outer edge, its sloped
+ * side plates included, not the flat roof inside them.
  */
-const HOUSE: [number, number][] = [[0, 0.5], [0.05, 1.2], [0.25, 1.6], [0.6, 1.85], [1.2, 1.95], [3.5, 1.93], [4.1, 1.75], [4.5, 1.45], [4.75, 1.0], [4.8, 0.4]]
+const HOUSE: [number, number][] = [[-0.65, 0.76], [0.17, 1.58], [1.01, 1.8], [1.9, 2.0], [2.9, 1.88], [4.03, 1.65], [4.3, 1.56], [4.51, 1.39], [4.66, 1.09], [4.75, 0.73], [4.79, 0.19], [4.8, 0]]
+
+/** Its roof's hoods, as distances back and out: a square rangefinder hood each side aft, a sighting hood forward. */
+const HOODS: [number, number, number, number][] = [[2.91, 3.12, 1.18, 1.39], [-0.08, 0.32, 0.84, 1.03]]
 
 function turret(front: number, dir: 0 | 180, z0: number, barbetteZ: number, z: number, barrelZ: number): Part {
   const back = dir === 180 ? 1 : -1
-  const half = HOUSE.map(([d, y]): Point => [Math.round((front + back * d) * 100) / 100, y])
+  const at = (d: number): number => Math.round((front + back * d) * 100) / 100
+  const half = HOUSE.map(([d, y]): Point => [at(d), y])
   if (dir === 0) half.reverse()
   return {
     kind: 'turret',
     dir,
     half,
-    barbette: [Math.round((front + back * 1.7) * 100) / 100, 2.25],
+    ports: front,
+    hoods: HOODS.map(([d0, d1, y0, y1]): [number, number, number, number] => [Math.min(at(d0), at(d1)), Math.max(at(d0), at(d1)), y0, y1]),
+    barbette: [at(1.7), 2.25],
     barrels: [-0.45, 0.45],
-    muzzle: Math.round((front - back * 4.64) * 100) / 100,
+    muzzle: at(-4.64),
     z0,
     barbetteZ,
     z,

@@ -158,7 +158,7 @@ const fittings: Fitting[] = parts.flatMap((part): Fitting[] => {
     case 'tub':
       return [{ at: [part.x, part.y], r: part.r }]
     case 'turret':
-      return [{ at: [part.barbette[0], 0], r: part.barbette[1] }]
+      return [{ at: [part.barbette[0], part.y ?? 0], r: part.barbette[1] }]
     case 'mount':
       return [{ at: [(part.rect[0] + part.rect[1]) / 2, (part.rect[2] + part.rect[3]) / 2], r: 0, box: part.rect }]
     case 'block':
