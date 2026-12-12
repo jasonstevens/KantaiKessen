@@ -64,8 +64,8 @@ come. Code in `src/ui/help/`.
   - A landing thrown back tells each side what weighed on the fight, in its own words: the garrison dug in, either
     side short of supplies, either side's warships within reach of the beach, each with its factor
     (`factorsOf` in `src/sim/land/invasion.ts`).
-- **Staff officer's notes** (`staffNotes.ts`): nine notes, each brought by kinds of message (a contact lost, a battle
-  begun, a decision for damage control, a raid, a strike that found nothing...). The first time one of its kinds
+- **Staff officer's notes** (`staffNotes.ts`): twelve notes, each brought by kinds of message (a contact lost, a battle
+  begun, a decision for damage control, a raid, a strike that found nothing, a force short of fuel, a ship running dry, a rendezvous for oil...). The first time one of its kinds
   comes in, in any war, the note takes the message strip's place with "Read more" (its page) and a way to dismiss
   it, and follows its message in "All messages". Once ever per note, kept in the browser; none while hints are off;
   messages already there when a war is loaded bring none. Settings has "Show staff notes again".
