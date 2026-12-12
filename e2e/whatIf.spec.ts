@@ -11,6 +11,10 @@ test('a what-if ticked on the setup screen brings its ship into the war', async 
   const whatIfs = setup.getByRole('group', { name: 'What if' })
   await expect(whatIfs).toContainText('Ark Royal survives')
   await whatIfs.getByRole('checkbox', { name: /Bismarck survives/ }).check()
+  // Each folds to one line; its words open beneath it.
+  await expect(whatIfs).not.toContainText('Saint-Nazaire')
+  await whatIfs.getByRole('button', { name: 'About Bismarck survives' }).click()
+  await expect(whatIfs).toContainText('Saint-Nazaire')
   if (shots) await whatIfs.screenshot({ path: `${shots}/what-ifs.png` })
   await setup.getByRole('button', { name: 'Start' }).click()
 

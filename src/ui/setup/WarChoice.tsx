@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { formatTime } from '../../sim/core/clock.ts'
 import type { Side } from '../../sim/unit/taskForce.ts'
 import type { ScenarioChoice, WhatIfChoice } from '../../worker/protocol.ts'
@@ -30,6 +31,8 @@ function arrivesNote(time: number): string {
 
 /** The two choices a war opens from: its start date and the player's side. */
 export function WarChoice({ scenarios, whatIfs, value, onChange }: WarChoiceProps) {
+  // The what-ifs whose words are shown; each folds to one line.
+  const [opened, setOpened] = useState<string[]>([])
   return (
     <>
       <label className="field">
@@ -51,22 +54,40 @@ export function WarChoice({ scenarios, whatIfs, value, onChange }: WarChoiceProp
       {whatIfs.length > 0 && (
         <fieldset className="what-ifs">
           <legend>What if</legend>
-          <p className="hint">Ships of other theatres that never came, brought into this one.</p>
-          {whatIfs.map(whatIf => (
-            <label key={whatIf.id} className="what-if">
-              <input
-                type="checkbox"
-                checked={value.whatIfs.includes(whatIf.id)}
-                onChange={event => onChange({ ...value, whatIfs: event.target.checked ? [...value.whatIfs, whatIf.id] : value.whatIfs.filter(id => id !== whatIf.id) })}
-              />
-              <Flag name={NAVY_FLAGS[whatIf.navy]} height={14} decorative />
-              <span className="what-if-words">
-                <strong>{whatIf.name}</strong>
-                <span>{whatIf.summary}</span>
-                <span className="hint">{whatIf.ships.map(ship => `${ship.name}, ${arrivesNote(ship.arrives)}`).join('; ')}</span>
-              </span>
-            </label>
-          ))}
+          {whatIfs.map(whatIf => {
+            const open = opened.includes(whatIf.id)
+            const first = whatIf.ships[0]
+            return (
+              <div key={whatIf.id} className="what-if">
+                <label className="what-if-line">
+                  <input
+                    type="checkbox"
+                    checked={value.whatIfs.includes(whatIf.id)}
+                    onChange={event => onChange({ ...value, whatIfs: event.target.checked ? [...value.whatIfs, whatIf.id] : value.whatIfs.filter(id => id !== whatIf.id) })}
+                  />
+                  <Flag name={NAVY_FLAGS[whatIf.navy]} height={12} decorative />
+                  <strong>{whatIf.name}</strong>
+                  {first && <span className="hint">{formatTime(first.arrives).split(',')[0]}</span>}
+                </label>
+                <button
+                  type="button"
+                  className="what-if-more"
+                  aria-expanded={open}
+                  aria-label={`About ${whatIf.name}`}
+                  title={open ? 'Hide what went otherwise' : 'What went otherwise'}
+                  onClick={() => setOpened(open ? opened.filter(id => id !== whatIf.id) : [...opened, whatIf.id])}
+                >
+                  <svg viewBox="0 0 10 10" aria-hidden><path d={open ? 'M1 3l4 4 4-4' : 'M3 1l4 4-4 4'} fill="none" stroke="currentColor" strokeWidth="1.6" /></svg>
+                </button>
+                {open && (
+                  <p className="what-if-about">
+                    {whatIf.summary}
+                    {whatIf.ships.length > 1 && <span className="hint">{whatIf.ships.map(ship => `${ship.name}, ${arrivesNote(ship.arrives)}`).join('; ')}.</span>}
+                  </p>
+                )}
+              </div>
+            )
+          })}
         </fieldset>
       )}
     </>

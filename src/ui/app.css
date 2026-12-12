@@ -3931,10 +3931,11 @@ button.manual-entry.to-come {
   justify-self: start;
 }
 
-/* The what-ifs a war can be started with: each a box to tick, its side's flag, its name, what went otherwise and its ships. */
+/* The what-ifs a war can be started with: one line each (a box to tick, its ships' ensign, its name, the day its first ship
+   arrives), with a toggle that opens what went otherwise beneath it. */
 .what-ifs {
   margin: 4px 0 10px;
-  padding: 8px 10px 4px;
+  padding: 4px 10px 6px;
   border: 1px solid var(--line);
   border-radius: 4px;
 }
@@ -3942,22 +3943,41 @@ button.manual-entry.to-come {
   padding: 0 4px;
   color: var(--ink-dim);
 }
-.what-ifs > .hint {
-  margin: 0 0 8px;
-}
 .what-if {
   display: grid;
-  grid-template-columns: auto auto 1fr;
-  align-items: start;
-  gap: 8px;
-  margin: 0 0 8px;
+  grid-template-columns: 1fr auto;
+  align-items: center;
 }
-.what-if > input,
-.what-if > svg {
-  margin-top: 2px;
+.what-if-line {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  padding: 3px 0;
 }
-.what-if-words {
+.what-if-line .hint {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.what-if-more {
+  width: 22px;
+  height: 22px;
+  margin-left: 6px;
+  padding: 5px;
+  border: none;
+  background: none;
+  color: var(--ink-dim);
+}
+.what-if-more svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.what-if-about {
+  grid-column: 1 / -1;
   display: flex;
   flex-direction: column;
   gap: 2px;
+  margin: 0 0 6px 20px;
+  font-size: 12px;
 }
