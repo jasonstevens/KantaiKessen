@@ -37,6 +37,12 @@ credits", and "I need you to tell me what's going to be Opus V Fable so I can ap
 - A sub-session knows only its brief and the repo, so a call the user makes goes into `doc/` or this file in the
   same change, in their words.
 
+## Links to the user
+
+A link given to the user always carries its scheme so it can be clicked (the user's rule, 12 December 2026: "if
+you're going to give us a link, you always give it with an appropriate file prefix so I can click on it"): a local
+file as `file:///Users/...` with its absolute path, a page as `https://...`, never a bare or repo-relative path.
+
 ## Rules of the code
 
 - A switch never moves what is round it (the user's rule, 11 December 2026: "toggling something like that should
