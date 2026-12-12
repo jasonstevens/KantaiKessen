@@ -1,0 +1,1499 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Strike targets and the order button: mockups</title>
+    <style>
+      /* The game's own colours, edges and grain, as `src/ui/app.css` has them in `:root`. */
+      :root {
+        --ink: #e9ecee;
+        --ink-dim: #a3acb3;
+        --surface: #2d3236;
+        --surface-raised: #444c52;
+        --panel: #343a3f;
+        --well: #262b2f;
+        --line: #5b646d;
+        --accent: #d9a441;
+        --pressed: #4a4230;
+        --pressed-ink: #f3d089;
+        --edge-light: rgba(255, 255, 255, 0.13);
+        --edge-dark: rgba(0, 0, 0, 0.55);
+        --raise: inset 1px 1px 0 var(--edge-light), inset -1px -1px 0 var(--edge-dark);
+        --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%' height='100%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.272 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%' height='100%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.374 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480'%3E%3Cfilter id='n' x='0' y='0' width='100%' height='100%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.374 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E");
+        --rivets: radial-gradient(circle at 8px 8px, rgba(0, 0, 0, 0.55) 1.7px, rgba(255, 255, 255, 0.12) 2.4px, transparent 3px), radial-gradient(circle at calc(100% - 8px) 8px, rgba(0, 0, 0, 0.55) 1.7px, rgba(255, 255, 255, 0.12) 2.4px, transparent 3px), radial-gradient(circle at 8px calc(100% - 8px), rgba(0, 0, 0, 0.55) 1.7px, rgba(255, 255, 255, 0.12) 2.4px, transparent 3px), radial-gradient(circle at calc(100% - 8px) calc(100% - 8px), rgba(0, 0, 0, 0.55) 1.7px, rgba(255, 255, 255, 0.12) 2.4px, transparent 3px);
+        --sheen: linear-gradient(rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.1));
+        --warn: #ffd27a;
+        /* The chart's colours (`src/ui/chart/draw.ts`, `layerDraw.ts`). */
+        --enemy: #ff8f7a;
+        --amber: #e3b64a;
+        --selected: #ffdc5e;
+        color-scheme: dark;
+      }
+      @font-face {
+        font-family: 'Saira Extra Condensed';
+        font-weight: 700;
+        font-display: swap;
+        src: url('../../src/ui/fonts/saira-extra-condensed-700.woff2') format('woff2');
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body { margin: 0; background: #14181b; color: #d5dde3; font: 15px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+      main { max-width: 1440px; margin: 0 auto; padding: 24px 20px 90px; }
+      h1 { font-size: 25px; margin: 0 0 6px; }
+      h2 { font-size: 20px; margin: 64px 0 4px; padding-top: 14px; border-top: 1px solid #2c343a; scroll-margin-top: 52px; }
+      h3 { font-size: 15.5px; margin: 26px 0 2px; color: #e6ebee; }
+      main > p, main > ul, main > ol, .prose p, .prose ul, .prose ol { max-width: 900px; color: #a9b6c0; }
+      main > p, .prose p { margin: 4px 0 12px; }
+      main > ul, main > ol, .prose ul, .prose ol { margin: 4px 0 14px; padding-left: 22px; }
+      li { margin: 3px 0; }
+      main b, main strong { color: #d5dde3; font-weight: 600; }
+      code { font: 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; color: #c3ccd3; }
+      a { color: var(--pressed-ink); }
+      .lede { font-size: 16px; color: #bcc7cf; }
+      .assume { max-width: 900px; margin: 14px 0; padding: 10px 14px 10px 16px; background: #1d2327; border-left: 3px solid var(--accent); border-radius: 0 5px 5px 0; color: #b6c1c9; }
+      .assume b:first-child { color: var(--pressed-ink); }
+      .assume p { margin: 0 0 8px; max-width: none; }
+      .assume ol, .assume ul { margin: 0; padding-left: 20px; max-width: none; }
+
+      /* The page's own controls, which are not the game's: plain and blue so they are never taken for part of a mockup. */
+      .page-bar { position: sticky; top: 0; z-index: 30; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; margin: 10px -20px 0; padding: 9px 20px; background: rgba(20, 24, 27, 0.94); border-bottom: 1px solid #2c343a; font-size: 13px; color: #8d9aa4; }
+      .page-bar nav { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+      .page-bar nav a { color: #9fc4e2; text-decoration: none; }
+      .page-bar nav a:hover { text-decoration: underline; }
+      .pick { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+      .pick > span { color: #8d9aa4; }
+      .pick button, .steps button { font: 13px system-ui, sans-serif; padding: 3px 10px; color: #c7d6e2; background: #1c2a36; border: 1px solid #35506a; border-radius: 13px; cursor: pointer; }
+      .pick button:hover, .steps button:hover { border-color: #6fa5d0; }
+      .pick button[aria-pressed='true'], .steps button[aria-pressed='true'] { background: #2b5378; border-color: #7fb6e2; color: #fff; }
+      .steps { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 14px 0 0; font-size: 13px; color: #8d9aa4; }
+      .steps > span { margin-right: 2px; }
+      .caption { margin: 8px 0 0; max-width: 900px; font-size: 13px; color: #8d9aa4; }
+
+      /* A mock of the game's window: drawn 1,400 by 800 and scaled to the page's width. */
+      .win-wrap { position: relative; margin: 10px 0 6px; }
+      .win { position: absolute; top: 0; left: 0; width: 1400px; height: 800px; transform-origin: 0 0; display: grid; grid-template-rows: 45px 1fr 37px; grid-template-columns: 46px 1fr; overflow: hidden; background: #1f2326; border-radius: 6px; box-shadow: 0 0 0 1px #000, 0 12px 44px rgba(0, 0, 0, 0.55); }
+
+      /* ---- The game's look, for everything inside `.g`. ---- */
+      .g { color: var(--ink); font: 14px/1.3 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+      .g button, .g input { font: inherit; color: inherit; }
+      .g button { background: var(--surface-raised); background-image: linear-gradient(rgba(255, 255, 255, 0.1), rgba(0, 0, 0, 0.14)), var(--grain); box-shadow: var(--raise); text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5); border: 1px solid var(--line); border-radius: 4px; padding: 4px 10px; cursor: pointer; }
+      .g button:hover { border-color: var(--accent); }
+      .g button:disabled { opacity: 0.45; cursor: default; border-color: var(--line); }
+      .g button[aria-pressed='true'], .g button.primary { background: var(--pressed); background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0.04)), var(--grain); color: var(--pressed-ink); border-color: var(--accent); }
+      .g input { background: var(--well); box-shadow: inset 1px 1px 0 var(--edge-dark); border: 1px solid var(--line); border-radius: 4px; padding: 4px 8px; }
+      .g input:disabled { opacity: 0.4; }
+      .g .hint { margin: 0; color: var(--ink-dim); }
+      .g h1, .g h2, .g h3, .g h4 { margin: 0; padding: 0; border: 0; color: inherit; }
+      .g b { color: inherit; }
+      .g p { max-width: none; }
+
+      /* An order button: the three looks. `act` is the class a button that gives an order would wear in place of `primary`. */
+      .look-0 .g button.act { background: var(--pressed); background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0.04)), var(--grain); color: var(--pressed-ink); border-color: var(--accent); }
+      .look-1 .g button.act, .looks .as-1 button.act { background: #68747d; background-image: linear-gradient(rgba(255, 255, 255, 0.17), rgba(0, 0, 0, 0.14)), var(--grain); border-color: #96a1a9; color: #fff; font-weight: 600; box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.3), inset -1px -1px 0 rgba(0, 0, 0, 0.55), 0 1px 3px rgba(0, 0, 0, 0.45); }
+      .look-2 .g button.act, .looks .as-2 button.act { background: #dcab4a; background-image: linear-gradient(rgba(255, 255, 255, 0.3), rgba(0, 0, 0, 0.1)), var(--grain); border-color: #f0cb7c; color: #1d2023; font-weight: 600; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.28); box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.4), inset -1px -1px 0 rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.45); }
+      .look-3 .g button.act, .looks .as-3 button.act { background: #25638c; background-image: linear-gradient(rgba(255, 255, 255, 0.16), rgba(0, 0, 0, 0.16)), var(--grain); border-color: #6aa9d1; color: #fff; font-weight: 600; box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.26), inset -1px -1px 0 rgba(0, 0, 0, 0.55), 0 1px 3px rgba(0, 0, 0, 0.45); }
+      .looks .as-0 button.act { background: var(--pressed); background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0.04)), var(--grain); color: var(--pressed-ink); border-color: var(--accent); font-weight: 400; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5); box-shadow: var(--raise); }
+      .g button.act:hover:not(:disabled) { filter: brightness(1.08); }
+      .g button.act:active:not(:disabled) { transform: translateY(1px); }
+      .g button.act:disabled { opacity: 0.4; }
+
+      /* The top bar, the rail and the messages strip. */
+      .top-bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; padding: 0 12px; background: var(--surface); background-image: var(--grain); border-bottom: 1px solid var(--line); }
+      .logo { display: flex; align-items: center; gap: 9px; margin: 0 8px 0 0; font: 700 27px/1 'Saira Extra Condensed', 'Arial Narrow', system-ui, sans-serif; letter-spacing: 0.18em; text-transform: uppercase; white-space: nowrap; }
+      .logo img { width: 36px; height: 36px; }
+      .clock { display: flex; align-items: center; gap: 9px; min-width: 15.5em; font-variant-numeric: tabular-nums; }
+      .telegraph { display: flex; padding: 2px; background: var(--well); border: 1px solid var(--line); border-radius: 4px; box-shadow: inset 1px 1px 0 var(--edge-dark), inset -1px -1px 0 var(--edge-light); }
+      .g .telegraph button { padding: 2px 8px; background: none; border: 0; border-radius: 3px; box-shadow: none; color: var(--ink-dim); font-size: 13px; line-height: 1.1; text-align: center; white-space: nowrap; }
+      .g .telegraph button small { display: block; font-size: 10px; opacity: 0.75; }
+      .g .telegraph button[aria-current='true'] { box-shadow: 0 0 0 1px var(--line); color: var(--ink); }
+      .g .telegraph button[aria-pressed='true'] { background: var(--pressed); background-image: linear-gradient(rgba(255, 255, 255, 0.12), rgba(0, 0, 0, 0.2)), var(--grain); box-shadow: var(--raise), 0 0 0 1px var(--accent); color: var(--pressed-ink); }
+      .g .telegraph .telegraph-stop[aria-pressed='true'] { background-color: #5a2f2a; box-shadow: var(--raise), 0 0 0 1px #ff8a7a; color: #ffc9c0; }
+      .spacer { flex: 1; }
+      .bar-buttons { display: flex; gap: 6px; }
+      .bar-buttons + .bar-buttons { margin-left: 4px; padding-left: 12px; border-left: 1px solid var(--line); }
+      .g .bar-button { position: relative; display: grid; place-items: center; width: 40px; height: 34px; padding: 0; }
+      .bar-badge { position: absolute; top: -5px; right: -5px; min-width: 15px; height: 15px; padding: 0 3px; border-radius: 8px; background: var(--accent); color: #1f2326; font-size: 10px; font-weight: 600; line-height: 15px; text-align: center; text-shadow: none; }
+      .rail { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 8px 0; background: var(--surface); background-image: var(--grain); border-right: 1px solid var(--line); }
+      .g .rail button { display: grid; place-items: center; width: 26px; height: 26px; padding: 0; }
+      .rail-count { display: flex; flex-direction: column; align-items: center; color: var(--ink-dim); font-size: 10.5px; line-height: 1.2; text-align: center; }
+      .rail-count b { color: var(--ink); font-size: 14px; }
+      .log-strip { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding: 0 10px; background: var(--surface); background-image: var(--grain); border-top: 1px solid var(--line); font-size: 13px; }
+      .log-strip .mark { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); flex: none; }
+      .log-strip span.msg { flex: 1; }
+
+      /* The chart and what lies over it. */
+      .main { position: relative; min-width: 0; min-height: 0; overflow: hidden; background: #3b688f; }
+      .main > svg.chart { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+      .main.picking { cursor: crosshair; }
+      .main.picking::after { content: ''; position: absolute; inset: 0; border: 2px solid var(--accent); box-shadow: inset 0 0 22px rgba(217, 164, 65, 0.28); pointer-events: none; z-index: 3; }
+      svg text { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+      svg .halo { paint-order: stroke; stroke: rgba(12, 36, 54, 0.88); stroke-width: 3px; stroke-linejoin: round; }
+      svg .hit { fill: transparent; cursor: pointer; }
+      svg .hit.no { cursor: not-allowed; }
+      .chart-tools { position: absolute; top: 12px; left: 12px; display: flex; gap: 6px; z-index: 2; }
+      .g .chart-tools button { display: grid; place-items: center; min-width: 38px; height: 34px; padding: 0 5px; background: rgba(52, 58, 63, 0.92); color: var(--ink-dim); }
+      .g .chart-tools button[aria-pressed='true'] { background: rgba(52, 58, 63, 0.92); border-color: var(--accent); color: var(--accent); }
+      .g .chart-tools .pair { display: flex; margin-right: 8px; }
+      .g .chart-tools .pair button:first-child { border-radius: 4px 0 0 4px; }
+      .g .chart-tools .pair button:last-child { margin-left: -1px; border-radius: 0 4px 4px 0; }
+      .chart-scale { position: absolute; right: 12px; bottom: 12px; display: flex; flex-direction: column; align-items: flex-end; gap: 3px; font-size: 12px; text-shadow: 0 1px 2px rgba(12, 36, 54, 0.9); z-index: 1; }
+      .chart-scale i { display: block; width: 150px; height: 6px; border: 2px solid #fff; border-top: 0; }
+
+      /* The task force's card (`PanelFrame`). */
+      .card { position: absolute; top: 12px; right: 12px; z-index: 4; width: 380px; background: rgba(52, 58, 63, 0.94); background-image: var(--rivets), var(--sheen), var(--grain); border: 1px solid var(--line); border-radius: 3px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); }
+      .card-head { display: flex; align-items: flex-start; gap: 10px; padding: 13px 18px 11px; background: rgba(255, 255, 255, 0.04); border-bottom: 1px solid var(--well); }
+      .card-head h2 { margin: 0; font-size: 16px; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6); }
+      .card-head p { margin: 2px 0 0; font-size: 12px; color: var(--ink-dim); }
+      .card-head > div { flex: 1; min-width: 0; }
+      .g .x { display: grid; place-items: center; flex: none; width: 26px; height: 26px; padding: 0; font-size: 13px; line-height: 1; }
+      .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--well); border-bottom: 1px solid var(--well); }
+      .tile { padding: 9px 14px 10px; background: var(--panel); background-image: var(--grain); }
+      .tile small { display: block; font-size: 12px; color: var(--ink-dim); }
+      .tile b { display: block; font-size: 15px; font-weight: 600; }
+      .card-functions { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; padding: 12px 14px; }
+      .g .card-functions button { display: grid; place-items: center; height: 48px; padding: 0; }
+      .g .card-functions button[aria-pressed='true'] { color: var(--accent); }
+      .g .card-functions svg { max-width: calc(100% - 8px); }
+      .card-ships { padding: 6px 14px 10px; border-top: 1px solid var(--line); font-size: 13px; }
+      .card-ship { display: grid; grid-template-columns: 1fr auto 3em 10px; align-items: center; gap: 8px; padding: 2px 0; }
+      .card-ship > :first-child { font-weight: 500; text-decoration: underline; }
+      .card-ship > :nth-child(2) { color: var(--ink-dim); }
+      .card-ship > :nth-child(3) { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-dim); }
+      .card-ship i { width: 8px; height: 8px; border-radius: 50%; background: #7fd4a0; }
+
+      /* A sheet across the foot of the chart, and "Air operations" on it. */
+      .sheet { position: absolute; left: 12px; right: 404px; bottom: 12px; z-index: 4; display: flex; flex-direction: column; height: 440px; background: rgba(52, 58, 63, 0.97); background-image: var(--rivets), var(--sheen), var(--grain); border: 1px solid var(--line); border-radius: 3px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); }
+      .sheet > header { display: flex; align-items: center; gap: 10px; padding: 9px 14px 8px 18px; background: rgba(255, 255, 255, 0.04); border-bottom: 1px solid var(--well); }
+      .sheet > header h3 { flex: 1; margin: 0; font-size: 15px; color: var(--ink); text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6); }
+      .sheet-of { color: var(--ink-dim); font-weight: 400; }
+      .sheet-body { display: grid; grid-template-columns: 172px minmax(0, 1fr) 362px; gap: 0 20px; align-items: start; flex: 1; min-height: 0; padding: 12px 14px 12px; }
+      .sheet.folded { height: auto; }
+      .sheet.folded .sheet-body { display: none; }
+      .sheet.folded > header { border-bottom: 0; }
+      .fold-note { display: none; align-items: center; gap: 10px; font-size: 13px; color: var(--pressed-ink); }
+      .sheet.folded .fold-note { display: flex; }
+      .air-homes { display: grid; gap: 5px; }
+      .g .air-homes button { display: flex; align-items: center; gap: 8px; padding: 4px 9px; text-align: left; font-size: 13.5px; }
+      .g .air-homes button > span:first-child { flex: 1; }
+      .air-home-count { color: var(--ink-dim); font-size: 12px; font-variant-numeric: tabular-nums; }
+      .mark-room { width: 18px; height: 18px; flex: none; }
+      .g .staff-toggle { display: inline-flex; align-items: center; flex: none; gap: 7px; height: 28px; padding: 0 9px 0 5px; font-size: 12.5px; font-weight: 400; white-space: nowrap; }
+      .g .staff-toggle svg { filter: grayscale(1); opacity: 0.4; flex: none; }
+      .g .staff-toggle[aria-checked='true'] { background-color: var(--pressed); border-color: var(--accent); color: var(--pressed-ink); }
+      .g .staff-toggle[aria-checked='true'] svg { filter: none; opacity: 1; }
+      .g .air-homes .staff-toggle { height: auto; padding: 4px 9px 4px 5px; }
+      .air-home h4 { display: flex; align-items: center; justify-content: space-between; min-height: 28px; margin: 0 0 4px; font-size: 13px; }
+      .air-home h4.plain { min-height: 0; margin-top: 10px; }
+      table.sq { width: 100%; border-collapse: collapse; font-size: 12px; }
+      table.sq th, table.sq td { padding: 2px 6px 2px 0; text-align: left; font-weight: 400; vertical-align: middle; white-space: nowrap; }
+      table.sq th:last-child, table.sq td:last-child { padding-right: 0; }
+      table.sq thead th { color: rgba(233, 236, 238, 0.72); }
+      table.sq .n { text-align: right; font-variant-numeric: tabular-nums; }
+      .air-type { display: inline-flex; align-items: center; gap: 5px; }
+      .air-ready { display: flex; flex-wrap: wrap; gap: 2px 3px; margin: 8px 0; }
+      .field { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 8px 0; }
+      .field span { color: var(--ink-dim); white-space: nowrap; }
+      .g .field input { width: 6em; }
+      .air-flights { margin: 0; padding: 0; list-style: none; font-size: 12px; }
+      .air-flights li { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0; padding: 2px 0; }
+      .g .air-flights button { padding: 1px 8px; font-size: 12px; }
+      .order-tabs { display: inline-flex; margin: 0 0 9px; padding: 2px; background: var(--well); border: 1px solid var(--line); border-radius: 4px; }
+      .g .order-tabs button { padding: 3px 12px; background: none; border: 0; border-radius: 3px; box-shadow: none; color: var(--ink-dim); }
+      .g .order-tabs button[aria-selected='true'] { background: var(--pressed); box-shadow: 0 0 0 1px var(--accent); color: var(--pressed-ink); }
+
+      /* The Strike tab remade round its target. */
+      .strike { display: flex; flex-direction: column; min-height: 0; }
+      .sheet .strike { height: 340px; }
+      .target { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; align-items: center; gap: 2px 8px; min-height: 56px; margin: 0 0 8px; padding: 5px 7px 6px 9px; background: var(--well); border: 1px solid var(--line); border-radius: 4px; box-shadow: inset 1px 1px 0 var(--edge-dark); }
+      .target > svg { grid-area: 1 / 1; display: block; }
+      .target .t-what { grid-area: 1 / 2 / 2 / 4; font-size: 13px; line-height: 1.3; }
+      .target .t-what b { font-weight: 600; }
+      .target .t-where { grid-area: 2 / 2; font-size: 12px; color: var(--ink-dim); font-variant-numeric: tabular-nums; }
+      .g .target button { grid-area: 2 / 3; padding: 1px 9px; font-size: 12.5px; }
+      .target.none { border-style: dashed; }
+      .target.none .t-what { grid-area: 1 / 2; color: var(--ink-dim); }
+      .g .target.none button { grid-area: 1 / 3 / 3 / 4; padding: 4px 10px; font-size: 14px; }
+      .sq-well { flex: 1; min-height: 0; overflow-y: auto; margin: 0 -4px 0 0; padding-right: 4px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+      .sq-well thead th { position: sticky; top: 0; z-index: 1; background: #353b40; }
+      table.sq.send td { height: 22px; padding-top: 1px; padding-bottom: 1px; }
+      table.sq.send tr.short td { color: rgba(233, 236, 238, 0.4); }
+      table.sq.send tr.short .air-type svg { opacity: 0.4; }
+      table.sq.send td.spare.shortfall { color: var(--warn); }
+      table.sq.send .ty { color: var(--ink-dim); margin-left: 2px; }
+      table.sq.send tr.short .ty { color: inherit; }
+      .g table.sq.send input { width: 44px; height: 20px; padding: 0 5px; text-align: right; font-size: 12px; font-variant-numeric: tabular-nums; }
+      .escort { display: flex; align-items: center; gap: 6px; height: 24px; margin: 6px 0 0; font-size: 12.5px; color: var(--ink-dim); white-space: nowrap; }
+      .escort.warn { color: var(--warn); }
+      .escort.good { color: var(--ink); }
+      .escort i { flex: none; width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: 0.85; }
+      .form-foot { display: flex; justify-content: flex-end; gap: 6px; margin: 6px 0 0; }
+      .form-foot .why { display: inline-flex; }
+      .over { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+      .over .choice { pointer-events: auto; }
+
+      /* Option A's plot beside the order. */
+      .plot { position: absolute; left: 12px; top: 58px; bottom: 12px; z-index: 6; display: flex; flex-direction: column; width: 552px; background: rgba(52, 58, 63, 0.985); background-image: var(--rivets), var(--sheen), var(--grain); border: 1px solid #77828b; border-radius: 3px; box-shadow: 0 14px 44px rgba(0, 0, 0, 0.6); }
+      .plot::after { content: ''; position: absolute; right: -8px; bottom: 317px; width: 14px; height: 14px; background: #3a4146; border-top: 1px solid #77828b; border-right: 1px solid #77828b; transform: rotate(45deg); }
+      .plot > header { display: flex; align-items: center; gap: 10px; padding: 8px 12px 7px 18px; background: rgba(255, 255, 255, 0.04); border-bottom: 1px solid var(--well); }
+      .plot > header h3 { flex: 1; margin: 0; font-size: 15px; color: var(--ink); }
+      .board { position: relative; margin: 10px 12px 0; height: 430px; flex: none; background: #1c2226; border: 1px solid var(--well); border-radius: 3px; box-shadow: inset 1px 1px 0 var(--edge-dark); overflow: hidden; }
+      .board > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .board .key { position: absolute; left: 9px; bottom: 6px; display: grid; gap: 2px; font-size: 11px; color: var(--ink-dim); pointer-events: none; }
+      .board .key span { display: flex; align-items: center; gap: 6px; }
+      .board .ring-note { position: absolute; right: 9px; top: 7px; max-width: 150px; font-size: 11px; line-height: 1.3; color: var(--ink-dim); text-align: right; pointer-events: none; }
+      .board .ring-note b { display: block; color: var(--amber); font-size: 12px; font-weight: 600; }
+      .t-list { flex: 1; min-height: 0; overflow-y: auto; margin: 6px 12px 10px; padding: 0; list-style: none; font-size: 12.5px; }
+      .t-list li { display: grid; grid-template-columns: 18px auto minmax(0, 1fr); align-items: center; gap: 0 7px; min-height: 23px; margin: 0; padding: 1px 6px; border-radius: 3px; }
+      .t-list li.ok { cursor: pointer; }
+      .t-list li.ok:hover, .t-list li.ok.hov { background: rgba(217, 164, 65, 0.14); }
+      .t-list li.no { color: rgba(233, 236, 238, 0.5); }
+      .t-list li.no svg { opacity: 0.5; }
+      .t-list li.hov.no { background: rgba(255, 255, 255, 0.05); }
+      .t-list .nm b { font-weight: 600; }
+      .t-list .nm span { color: var(--ink-dim); }
+      .t-list li.no .nm span { color: inherit; }
+      .t-list .rt { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-dim); white-space: nowrap; }
+      .t-list li.no .rt { color: #cdb27a; white-space: normal; }
+      .g .t-list button { padding: 0 8px; height: 20px; font-size: 12px; margin-left: 4px; }
+      .t-list .is { margin-left: 6px; padding: 0 5px; border: 1px solid var(--selected); border-radius: 3px; color: var(--selected); font-size: 10.5px; }
+
+      /* What a target says when the pointer is on it, and a base's choice of what to attack. */
+      .tipcard { position: absolute; z-index: 8; width: 262px; padding: 7px 10px 8px; background: rgba(38, 43, 47, 0.97); border: 1px solid var(--line); border-radius: 5px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5); font-size: 12.5px; line-height: 1.4; pointer-events: none; }
+      .tipcard .th { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+      .tipcard .th b { font-weight: 600; }
+      .tipcard .th span { color: var(--ink-dim); font-size: 11.5px; white-space: nowrap; }
+      .tipcard p { margin: 3px 0 0; color: var(--ink-dim); max-width: none; }
+      .tipcard p.why { color: var(--warn); }
+      .tipcard p.go { color: var(--pressed-ink); }
+      .choice { position: absolute; z-index: 9; width: 236px; padding: 6px 0 5px; background: var(--panel); background-image: var(--grain); border: 1px solid #77828b; border-radius: 4px; box-shadow: var(--raise), 0 6px 18px rgba(0, 0, 0, 0.5); }
+      .choice h4 { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 2px 12px 5px; font-size: 13px; color: var(--ink); }
+      .choice h4 span { font-weight: 400; font-size: 11.5px; color: var(--ink-dim); }
+      .g .choice button { display: block; width: 100%; padding: 4px 12px 5px; background: none; border: 0; border-radius: 0; box-shadow: none; text-align: left; }
+      .g .choice button:hover { background: rgba(217, 164, 65, 0.16); }
+      .choice button b { display: block; font-weight: 600; font-size: 13px; }
+      .choice button small { display: block; font-size: 11.5px; color: var(--ink-dim); }
+      .tooltip { position: absolute; z-index: 20; max-width: 280px; padding: 6px 9px 7px; background: rgba(38, 43, 47, 0.97); border: 1px solid var(--line); border-radius: 5px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45); font-size: 12.5px; line-height: 1.4; pointer-events: none; color: var(--warn); }
+
+      /* Option B: the band across the chart while a target is picked. */
+      .pick-band { position: absolute; top: 12px; left: 318px; z-index: 5; display: flex; align-items: center; gap: 14px; padding: 7px 8px 7px 14px; background: #3d3829; background-image: var(--grain); border: 1px solid var(--accent); border-radius: 4px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45); }
+      .pick-band[hidden] { display: none; }
+      .pick-band b { display: block; font-size: 14px; font-weight: 600; color: var(--pressed-ink); }
+      .pick-band span { display: block; font-size: 12px; color: var(--ink-dim); }
+      .pick-band kbd { padding: 0 4px; border: 1px solid var(--line); border-radius: 3px; font: 11px system-ui, sans-serif; color: var(--ink); }
+
+      /* Figures outside a window: a slab of the game's panel to stand controls on. */
+      .slab { background: var(--panel); background-image: var(--sheen), var(--grain); border: 1px solid var(--line); border-radius: 3px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35); }
+      .states { display: flex; flex-wrap: wrap; gap: 22px 24px; margin: 14px 0 6px; align-items: flex-start; }
+      .state { width: 390px; max-width: 100%; }
+      .state .slab { padding: 12px 14px; }
+      .state figcaption, .looks figcaption { margin: 0 0 7px; font-size: 13px; color: #a9b6c0; }
+      #states .state figcaption { min-height: 59px; }
+      .state figcaption b, .looks figcaption b { color: #e6ebee; }
+      figure { margin: 0; }
+      .state.wide { width: 560px; }
+      .now-list { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); gap: 0 18px; align-items: stretch; margin: 14px 0 6px; max-width: 1120px; font-size: 13px; }
+      .now-list .dd { grid-column: 1; padding: 3px 12px; background: #2a2f33; border-left: 1px solid #555d65; border-right: 1px solid #555d65; color: var(--ink); white-space: nowrap; }
+      .now-list .dd.first { padding-top: 6px; border-top: 1px solid #555d65; border-radius: 6px 6px 0 0; color: var(--ink-dim); }
+      .now-list .dd.last { padding-bottom: 7px; border-bottom: 1px solid #555d65; border-radius: 0 0 6px 6px; }
+      .now-list .say { grid-column: 2; align-self: center; color: #8d9aa4; }
+      .now-list .say.bad { color: var(--warn); }
+      .looks { display: grid; gap: 14px; margin: 14px 0 6px; max-width: 1180px; }
+      .looks .slab { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 26px; padding: 0; }
+      .looks .on { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; padding: 13px 16px; }
+      .looks .order { align-self: stretch; display: flex; flex-direction: column; justify-content: center; gap: 7px; padding: 11px 18px 13px; border-left: 1px solid var(--well); background: rgba(0, 0, 0, 0.12); }
+      .looks .grp { display: flex; align-items: center; gap: 6px; }
+      .looks small.cap { margin-right: 4px; font-size: 11px; color: var(--ink-dim); text-transform: uppercase; letter-spacing: 0.07em; }
+      @media (max-width: 1000px) { .looks .slab { grid-template-columns: 1fr; } .looks .order { border-left: 0; border-top: 1px solid var(--well); } }
+      .decide { max-width: 940px; padding-left: 22px; color: #a9b6c0; }
+      .decide > li { margin: 0 0 14px; }
+      .decide .rec { display: block; margin-top: 3px; color: #d5dde3; }
+      .decide .rec::before { content: 'Recommended: '; color: var(--pressed-ink); font-weight: 600; }
+      @media (max-width: 700px) { .now-list { grid-template-columns: 1fr; } .now-list .say { grid-column: 1; margin: 0 0 6px 12px; } }
+    </style>
+  </head>
+  <body class="look-1">
+    <main>
+      <h1>Strike targets and the order button</h1>
+      <p class="lede">
+        Two complaints from play on 12 December 2026. Of "Order strike": "the strike button is in gold, it kind of feels
+        like it's toggled or something". Of "Target": "the target selection dropdown is … terrible … I just don't want
+        to use it. Maybe it needs a little pop-up map or something because it also just includes everything that's in
+        whatever range, not only things you can hit."
+      </p>
+      <p>
+        This page draws two ways of choosing a strike's target on a map (a plot that opens in the Strike tab, and
+        picking on the main chart), the Strike tab laid out round the target once it is chosen, and three looks for a
+        button that gives an order. The two large pictures work: numbers can be typed into "Send", targets clicked and
+        hovered. They are drawn 1,400 wide and shrink to fit a narrower page. Nothing here is in the game.
+      </p>
+      <p>
+        The setting is the morning of Midway from the Japanese side. The First Carrier Striking Force (Akagi, Kaga,
+        Soryu and Hiryu) is 238 nautical miles north-west of the island with its three types, at the radii the game's
+        data gives them: the A6M2 fighter (the Zero) 500 nmi, the D3A1 dive bomber (the Val) 300 and the B5N2 torpedo
+        bomber (the Kate) 250. The squadrons are the game's own for that morning. The contacts, and where everything
+        lies, are made up for the page, and the sea is a sketch in the chart's colours, not its relief.
+      </p>
+
+      <div class="page-bar">
+        <nav>
+          <a href="#now">As it is now</a>
+          <a href="#a">1. Plot in the tab</a>
+          <a href="#b">2. On the main chart</a>
+          <a href="#tab">3. The Strike tab</a>
+          <a href="#buttons">4. Order buttons</a>
+          <a href="#rule">The rule assumed</a>
+          <a href="#decisions">Decisions for you</a>
+        </nav>
+        <span class="pick" id="lookPick"><span>"Order strike" in the pictures wears:</span></span>
+      </div>
+
+      <h2 id="now">As it is now</h2>
+      <p>
+        "Target" is one list: every contact ever seen (the first twelve), then every enemy base with an airfield within
+        a flat 1,000 nmi, each twice, as "airfield" and as "harbour". Nothing in it is checked against what the
+        squadrons can reach. This is what it would offer the striking force this morning, and beside each line what it
+        doesn't say:
+      </p>
+      <div class="now-list g" id="nowList"></div>
+      <p>
+        Five of the eight can't be hit by a full strike. The order is only refused once it is given ("The target is
+        beyond their radius."), and for Contact 1 not even then would the reason be plain, since the distance shown is
+        where she is now and the strike is flown to where she will be.
+      </p>
+
+      <h2 id="a">1. Option A: a plot that opens in the Strike tab</h2>
+      <p>
+        "Choose target" opens a plot beside the order, over the ship's squadron list and part of the chart, so "Send"
+        stays in reach and the ring follows the numbers as they are typed. It is drawn as a plotting board, centred on
+        the force with north up: a bearing from the centre is a true bearing and a mile is the same length in every
+        direction, so a radius is a circle and "289 nmi, 084°" can be read straight off it.
+      </p>
+      <ul>
+        <li><b>The ring.</b> The bold amber ring is how far this strike reaches: the shortest radius among the bombers
+          in "Send"; the fighters' when only fighters go; and with nothing in "Send" yet, the force's strike radius, as
+          the chart's own ring has it. Beyond it the board is darkened. A thin ring marks each type's radius, so it is
+          plain which type is holding the strike in. The chart's own strike ring, behind the plot, takes the same
+          radius; now it is always the longest bomber's, whatever is sent.</li>
+        <li><b>Contacts</b> are the chart's diamonds, each with a dotted track to a cross where it should be when the
+          strike arrives. A contact is judged at its cross, not at its diamond.</li>
+        <li><b>In reach:</b> bright, ringed in brass, and one click chooses it and closes the plot. <b>Out of
+          reach:</b> dimmed where it lies, can't be clicked, and says why on hover. The list under the board says the
+          same for those who would rather read than hover, and choosing from it works too.</li>
+        <li><b>A base is one mark.</b> A click asks which part of it: "Airfield" or "Harbour", and at Balboa "Canal
+          locks" as well. In the list the parts are buttons on the base's line.</li>
+        <li><b>Beyond the board:</b> a target too far off to be drawn is pinned to the rim on its bearing with its
+          distance, so nothing drops out of sight for being out of reach.</li>
+        <li><b>Closing:</b> its cross or Escape. A click outside does not close it, since "Send" is outside it.</li>
+      </ul>
+      <p>
+        To try: the picture opens with everything ready in "Send", so the B5N2s hold the ring at 250 nmi and the
+        American carriers (Contact 1) are dimmed. Clear the four B5N2 numbers and the ring goes out to the D3A1s'
+        300 nmi and takes the carriers in. Clear the D3A1s too, leaving fighters, and the board takes a smaller
+        scale to hold their 500 nmi, where Contact 3 can be had. Click Midway for its choice. Hover Contact 4 and French Frigate Shoals for
+        their reasons.
+      </p>
+      <div class="steps" data-for="A"><span>Show:</span></div>
+      <div class="win-wrap" id="winA"></div>
+      <p class="caption">Option A. The plot is 552 by 648 pixels on a window 1,400 by 800; on the game's 1,440 it has the same room.</p>
+      <div class="states">
+        <figure class="state" style="width: 300px">
+          <figcaption><b>At Balboa</b> the choice has a third line.</figcaption>
+          <div class="g" id="balboa" style="position: relative; height: 176px"></div>
+        </figure>
+        <div class="prose" style="flex: 1 1 420px; min-width: 300px">
+          <h3>What it costs and what it buys</h3>
+          <ul>
+            <li>It stays inside the order: nothing on the chart changes meaning, moves or is hidden, and it would
+              open the same way from a base's "Air operations" tab, to the left of its panel.</li>
+            <li>It is a second, smaller picture of a sea the chart already shows. Drawn as a board (coast outlines and
+              a polar grid, no relief) it is cheap, and does something the chart can't: on the globe and on Mercator
+              alike a ring of 300 nmi is not a circle and a bearing is not a straight edge.</li>
+            <li>With many contacts close together it is crowded sooner than the chart would be. The list under it is
+              the way through that.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 id="b">2. Option B: pick on the main chart</h2>
+      <p>
+        "Choose on chart" turns the main chart itself to picking, and gets everything else out of its way.
+      </p>
+      <ul>
+        <li><b>How it is signalled.</b> A brass band across the top of the chart, "Choosing a target for the strike",
+          with "Cancel"; a brass edge round the whole chart; the pointer a cross-hair; and the sheet's own header, kept
+          at the foot, saying the same. It is a mode, like "Ruler", and has to look like one.</li>
+        <li><b>The sheet</b> folds down to its header, where it was, and opens again as it was when a target is chosen
+          or picking is cancelled. <b>The forces list</b>, if it is open or pinned, folds to its rail for as long as
+          picking lasts and comes back after. <b>The task force's card</b> stays.</li>
+        <li><b>The chart moves</b> to hold the strike's ring clear of the card and the folded sheet, and goes back to
+          where it was afterwards. It can still be dragged and zoomed while picking.</li>
+        <li><b>Clicks.</b> A click on a target in reach chooses it. A click on anything else does nothing: no contact's
+          or base's panel opens and the selection doesn't change until picking is over.</li>
+        <li><b>Cancelling:</b> "Cancel", Escape, or the folded sheet's "Back to the order".</li>
+        <li><b>Reach</b> is treated as on the plot: the amber ring and the darkened sea beyond it, a thin ring for each
+          type, tracks to where contacts will be, the dimmed with their reasons on hover, a base's choice on its
+          mark.</li>
+      </ul>
+      <p>
+        To try: the picture opens mid-pick. "Send" is folded away with the sheet, which is the catch: to see whether
+        the carriers come into reach without the B5N2s, cancel, clear them, and choose again.
+      </p>
+      <div class="steps" data-for="B"><span>Show:</span></div>
+      <div class="win-wrap" id="winB"></div>
+      <p class="caption">Option B, picking. The chart here is flat; in the game it would be the globe first, where the ring and the darkened sea beyond it are drawn on the sphere as the present strike ring is.</p>
+      <div class="prose">
+        <h3>What it costs and what it buys</h3>
+        <ul>
+          <li>One chart, at its full size, with its own zoom, and the targets where the player has been looking at
+            them all along.</li>
+          <li>It is a mode: for a while a click on a contact means something else, the sheet is gone, and the chart has
+            moved. Each of those needs its own care to build and to check on the globe and on Mercator.</li>
+          <li>"Send" can't be changed while picking, so the ring can't be tried out. A target beyond the chart's edge
+            (French Frigate Shoals here) is simply off the chart until it is dragged.</li>
+        </ul>
+      </div>
+
+      <h2 id="tab">3. The Strike tab round its target</h2>
+      <p>
+        Both options hand back to the same tab. Its width is the orders column's, 362 pixels here against 340 now, for
+        the one new column.
+      </p>
+      <ul>
+        <li><b>"Target"</b> heads it, in a box that is the same size chosen or not, so nothing under it moves: what it
+          is, how far and on what bearing when the strike arrives, and how fresh the report is; "Change" opens the plot
+          or the chart again. It is two short lines: at this width one line would have to cut a contact's
+          description short.</li>
+        <li><b>The squadron table</b> gains "To spare": how far inside each squadron's radius the target is. A
+          squadron that falls short stays in its row, dimmed, with how far short, and its "Send" is disabled. "Fill
+          with all ready" passes over it.</li>
+        <li><b>The escort line</b> under the table counts fighters against bombers, and warns in amber when a strike
+          would go alone: no fighters sent, or none that reach.</li>
+        <li><b>"Order strike"</b> is at the foot, disabled until there is a target and a number, and says which is
+          wanting on hover. The target and the foot stay put; with more squadrons than the sheet has room for (twelve
+          here), the table scrolls between them, where now the whole sheet scrolls and takes "Target" off the top.</li>
+      </ul>
+      <div class="states" id="states"></div>
+
+      <h2 id="buttons">4. Buttons that act, and switches that are on</h2>
+      <p>
+        In <code>src/ui/app.css</code> a pressed switch and a primary button are one rule
+        (<code>button[aria-pressed='true'], button.primary</code>): dark brass, gold lettering, a brass edge. So
+        "Order strike" looks exactly like "Staff runs air operations" switched on, and so do the game's thirteen other
+        primary buttons ("Order search", "Transfer" and the rest). Each row below stands the same things side by side:
+        switches on and off, the order tabs, the clock's telegraph, and the foot of the Strike tab with "Order strike"
+        able and disabled.
+      </p>
+      <div class="looks" id="looks"></div>
+      <p>
+        In all three the switches keep the look they have: brass is left meaning "on" or "chosen", and an order button
+        is told apart by being the most raised thing on the form. Look 1 uses no colour at all. Look 2 keeps brass but
+        as a solid plate with dark lettering, which no switch has. Look 3 borrows the blue the chart gives the
+        player's own forces. The row of buttons at the top of this page changes which one the large pictures wear.
+      </p>
+
+      <h2 id="rule">The rule assumed for "in reach"</h2>
+      <div class="assume">
+        <p><b>An assumption, for you to confirm.</b> The pictures follow this rule, which is not the game's today:</p>
+        <ol>
+          <li>A contact is judged where it should be when the strike arrives: run on from its last report along its
+            reported course and speed, for the time since it was seen and the time to fly there (as the simulation
+            already aims a strike). A base is judged where it is.</li>
+          <li>A squadron can be sent only at a target inside its own radius. Once a target is chosen, a squadron that
+            falls short is disabled in its row.</li>
+          <li>A target can be chosen when it is inside the ring: the shortest radius among the bombers in "Send";
+            among the fighters when only fighters are sent; or, with nothing in "Send", the longest radius among the
+            ready squadrons that carry bombs or torpedoes.</li>
+          <li>Fighters that fall short are a warning, not a bar: the strike can still be ordered and goes without
+            escort. They are not sent part of the way.</li>
+          <li>A lost contact last seen more than six hours ago can't be chosen. Six is a guess; the air staff's own
+            limit is three.</li>
+        </ol>
+        <p style="margin-top: 8px">As built, the simulation refuses the whole order if any squadron in it, escort
+          included, has a radius shorter than the distance ("The target is beyond their radius."), and puts no limit on
+          a report's age. Rules 2 and 4 need no change to it, only an interface that never offers what would be
+          refused; rule 5 is new; and the view would have to carry each contact's place at arrival so the interface and
+          the simulation can't disagree.</p>
+      </div>
+
+      <h2 id="decisions">Decisions for you</h2>
+      <ol class="decide">
+        <li><b>A or B.</b> The plot in the Strike tab, or picking on the main chart.
+          <span class="rec">A. It answers the complaint where it was made, keeps "Send" beside the map so the reach can
+            be tried out, changes nothing about the chart, and is the smaller build. B's one clear gain is size, and it
+            pays for it with a mode. If A is built, the chart should still mark the chosen target (a bracket and a line
+            from the force) while the Strike tab is open.</span></li>
+        <li><b>The order button's look:</b> 1 bright steel, 2 brass plate, 3 blue.
+          <span class="rec">1. It can't be read as lit, because it has no colour to be lit with, and it leaves brass
+            meaning one thing. 2 is the handsomest but is still gold, which is what read as "toggled". It would go on
+            all fourteen primary buttons at once, as one rule.</span></li>
+        <li><b>Fighters that can't reach the target.</b> Not sent, with the strike warned that it goes alone (as drawn);
+          sent part of the way and turned back; or, as now, the whole order refused.
+          <span class="rec">Not sent, with the warning. The simulation meets a raid only at its target, so an escort
+            that turns back short does nothing but leave the patrol thin.</span></li>
+        <li><b>How old a report may be.</b> Dimmed past six hours (as drawn), some other limit, or no limit and only a
+          warning.
+          <span class="rec">A limit, and six hours unless you have a better figure: by then a ship at 20 knots is
+            anywhere in a circle 240 miles across, and a strike hunts on 30-mile legs.</span></li>
+        <li><b>The list under the plot</b> (A only): keep it, or the board alone.
+          <span class="rec">Keep it. It is how the reasons are read without hovering, and the way through a crowded
+            board.</span></li>
+        <li><b>A base's parts:</b> one mark that asks "Airfield", "Harbour" (and "Canal locks"), as drawn, or a mark
+          for each.
+          <span class="rec">One mark that asks. Two or three marks on one spot can't be told apart until the chart is
+            close in.</span></li>
+        <li><b>Twelve squadrons in the sheet.</b> The table scrolls between a fixed target and foot, as drawn. A table
+          by aircraft type (three lines for this force, each opening to its ships) would fit without scrolling but is a
+          larger change, and is not drawn here.
+          <span class="rec">Scroll for now, and say if you want the other drawn.</span></li>
+        <li><b>For B only: the chart moving.</b> It frames the ring on the way in and goes back after, as drawn; or it
+          stays where it is and the player finds the ring.
+          <span class="rec">Frame it and go back, if B is chosen.</span></li>
+      </ol>
+    </main>
+    <script>
+      'use strict'
+      /* The interface's own icons, copied from `src/ui/symbols/FunctionIcon.tsx` and `shipSilhouettes.ts`. */
+      const ICONS = {"airOperations":{"viewBox":"0 8 100 80","width":100,"height":80,"shapes":[{"d":"M50 14.8L55.7 24.6L65.5 26.1L70.3 26.5L71.7 26.2L72.1 26.7L74.4 27L91.7 28.6L95.9 30.6L97.8 33.5L98 38.7L97.7 39L97.2 38.6L95.6 40.7L93 42.2L63.5 48.5L57.4 48.7L55.4 49.9L54.2 53.9L53.2 69.1L57.7 70.2L58.4 69.6L58.6 70.3L64.3 71.5L64.6 71.2L68.8 72.6L70.8 74.8L50 81.2L50 81.2L29.2 74.8L31.2 72.6L35.4 71.2L35.7 71.5L41.4 70.3L41.6 69.6L42.3 70.2L46.8 69.1L45.8 53.9L44.6 49.9L42.6 48.7L36.5 48.5L7 42.2L4.4 40.7L2.8 38.6L2.3 39L2 38.7L2.2 33.5L4.1 30.6L8.3 28.6L25.6 27L27.9 26.7L28.3 26.2L29.7 26.5L34.5 26.1L44.3 24.6L50 14.8ZM47.6 29.6h4.8v5.8h-4.8ZM47.6 36.4h4.8v5.8h-4.8ZM47.6 43.2h4.8v5.8h-4.8ZM81.4 38.4a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0ZM12.2 38.4a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0Z","evenOdd":true},{"d":"M83.3 38.4a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0ZM14.1 38.4a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0ZM39.3 12.2a10.7 1.1 0 1 0 21.4 0a10.7 1.1 0 1 0 -21.4 0ZM48.4 14.9V11.6Q50 9.4 51.6 11.6V14.9Z"}]},"bell":{"viewBox":"0 0 24 24","width":24,"height":24,"shapes":[{"d":"M12 2.3a1.6 1.6 0 0 1 1.6 1.8A6.2 6.2 0 0 1 18.2 10v5.2l2.3 3.3H3.5l2.3-3.3V10A6.2 6.2 0 0 1 10.4 4.1 1.6 1.6 0 0 1 12 2.3ZM9.7 19.7h4.6a2.3 2.3 0 0 1-4.6 0Z"}]},"binoculars":{"viewBox":"0 0 24 24","width":24,"height":24,"shapes":[{"d":"M4.2 4.5h4.2l1.2 6.2h4.8l1.2-6.2h4.2l2.6 11.3a4.3 4.3 0 1 1-8.5 1V14h-3.8v2.8a4.3 4.3 0 1 1-8.5-1ZM3.7 16.6a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0ZM15.9 16.6a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0Z","evenOdd":true}]},"conditions":{"viewBox":"0 0 24 24","width":24,"height":24,"shapes":[{"d":"M5 9.3a3.2 3.2 0 1 1 5.3-3.4ZM8 15h9.5a3 3 0 0 0 .3-6a4.5 4.5 0 0 0-8.6-.9A3.5 3.5 0 0 0 8 15Z"},{"d":"M7 0.8v1.3M1.8 6.7h1.3M3.2 2.9l.9.9M11.1 2.700l-.8.9","stroke":1.1},{"d":"M3 18.8q2.25-2 4.5 0t4.5 0t4.5 0t4.5 0M3 22q2.25-2 4.5 0t4.5 0t4.5 0t4.5 0","stroke":1.5}]},"globe":{"viewBox":"0 0 24 24","width":24,"height":24,"shapes":[{"d":"M2.5 12a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0 -19 0ZM7 12a5 9.5 0 1 0 10 0a5 9.5 0 1 0 -10 0ZM7.9 12a4.1 9.5 0 1 0 8.2 0a4.1 9.5 0 1 0 -8.2 0ZM2.5 11.5h19v1h-19ZM3.8 7h16.4v.9H3.8ZM3.8 16.1h16.4v.9H3.8Z","evenOdd":true}]},"help":{"viewBox":"0 0 24 24","width":24,"height":24,"shapes":[{"d":"M2.8 12a9.2 9.2 0 1 0 18.4 0a9.2 9.2 0 1 0 -18.4 0","stroke":1.7},{"d":"M9.1 9.3a2.9 2.9 0 1 1 4.1 2.6c-.8.4-1.2 1-1.2 1.9v.7","stroke":2},{"d":"M10.7 16.4h2.6v2.6h-2.6Z"}]},"layers":{"viewBox":"0 0 24 24","width":24,"height":24,"shapes":[{"d":"M12 4l9 4.5-9 4.5-9-4.5ZM3 12.5l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5","stroke":1.7}]},"logLoad":{"viewBox":"0 0 24 24","width":24,"height":24,"shapes":[{"d":"M11.3 6.4C9.3 5.2 6.6 4.8 3 4.9v12.6c3.4-0.1 6.1 0.3 8.3 1.5ZM12.7 6.4c2-1.2 4.7-1.6 8.3-1.5v12.6c-3.4-0.1-6.1 0.3-8.3 1.5ZM5 8h4.5v1.2H5ZM5 10.8h4.5V12H5ZM14.5 8H19v1.2h-4.5ZM14.5 10.8H19V12h-4.5Z","evenOdd":true}]},"logSave":{"viewBox":"0 0 24 24","width":24,"height":24,"shapes":[{"d":"M5 2.5h12.5a1.5 1.5 0 0 1 1.5 1.5v17.5H6.5A1.5 1.5 0 0 1 5 20ZM8 5.5h8v2.8H8ZM11.1 10.5h1.8v4.7l1.7-1.7 1.2 1.2L12 18.5l-3.8-3.8 1.2-1.2 1.7 1.7Z","evenOdd":true}]},"mercator":{"viewBox":"0 0 24 24","width":24,"height":24,"shapes":[{"d":"M3.5 4.5h17q1 0 1 1v13q0 1-1 1h-17q-1 0-1-1v-13q0-1 1-1ZM8.3 4.5h.9v15h-.9ZM14.8 4.5h.9v15h-.9ZM2.5 9h19v.9h-19ZM2.5 14.1h19v.9h-19Z","evenOdd":true}]},"orders":{"viewBox":"0 0 24 24","width":24,"height":24,"shapes":[{"d":"M10 4.2a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM10.6 5.2l1.7 0.5L7.3 22.5h-1.2ZM13.4 5.2l-1.7 0.5L16.7 22.5h1.2Z"},{"d":"M12 0.8v1.5M8.3 16.3q3.7 2 7.4 0","stroke":1.4}]},"pennant":{"viewBox":"0 0 24 24","width":24,"height":24,"shapes":[{"d":"M4 2.5h1.7v19.5H4ZM6.7 3.3l12.8 4.2-12.8 4.2ZM16.5 13.5h2.2v3h3v2.2h-3v3h-2.2v-3h-3v-2.2h3Z"}]},"ruler":{"viewBox":"0 0 24 24","width":24,"height":24,"shapes":[{"d":"M3 15L15 3L21 9L9 21ZM5.4 12.6l1.3 1.3M7.2 10.8l2.1 2.1M9 9l1.3 1.3M10.8 7.2l2.1 2.1M12.6 5.4l1.3 1.3","stroke":1.5}]},"scales":{"viewBox":"0 0 24 24","width":24,"height":24,"shapes":[{"d":"M11.2 2.5h1.6v16.3h3.4v2H7.8v-2h3.4ZM3.5 5.8h17v1.5h-17ZM1.8 13.5h7a3.5 3.5 0 0 1-7 0ZM15.2 13.5h7a3.5 3.5 0 0 1-7 0Z"},{"d":"M5.3 7.3L2.6 13.5M5.3 7.3L8 13.5M18.7 7.3L16 13.5M18.7 7.3l2.7 6.2","stroke":0.9}]},"settings":{"viewBox":"0 0 24 24","width":24,"height":24,"shapes":[{"d":"M9.47 4.84L9.77 2.05L14.23 2.05L14.53 4.84L15.27 5.14L17.46 3.39L20.61 6.54L18.86 8.73L19.16 9.47L21.95 9.77L21.95 14.23L19.16 14.53L18.86 15.27L20.61 17.46L17.46 20.61L15.27 18.86L14.53 19.16L14.23 21.95L9.77 21.95L9.47 19.16L8.73 18.86L6.54 20.61L3.39 17.46L5.14 15.27L4.84 14.53L2.05 14.23L2.05 9.77L4.84 9.47L5.14 8.73L3.39 6.54L6.54 3.39L8.73 5.14ZM8.6 12a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0Z","evenOdd":true}]},"smallCraft":{"viewBox":"0 0 46 15","width":46,"height":15,"shapes":[{"d":"M0.8 9.2L33 8.4L41 7.6L45.4 6.2L45 7.4L41.5 11.6Q40.8 12.6 39 12.6H3.5Q1.6 12.6 1.3 11ZM15 8.8V5.6H17.2V4.2H24.5L26 5.6H29.5L31 8.5ZM20.3 4.2V0.4H21.1V4.2ZM18.8 1.4H22.6V2H18.8ZM4.5 9V7.4H12.5L13.2 8.9ZM2.2 9.1V7.9H3.6V9.1ZM32 8.3V7L38 6.6L38.4 7.8ZM26.5 5.6V4.6H28.6V5.6Z"}]},"supply":{"viewBox":"0 0 24 24","width":24,"height":24,"shapes":[{"d":"M2.2 22V9q0-3.8 2.1-6q2.1 2.2 2.1 6V22ZM2.2 19.4h4.2v.8h-4.2ZM7.6 22V12.5q0-3.8 2.1-6q2.1 2.2 2.1 6V22ZM7.6 19.4h4.2v.8h-4.2ZM13.5 12.4a4.2 1.4 0 0 0 8.4 0v8a4.2 1.4 0 0 1-8.4 0ZM13.5 15.2a4.2 1.4 0 0 0 8.4 0v.8a4.2 1.4 0 0 1-8.4 0Z","evenOdd":true},{"d":"M13.5 11.2a4.2 1.4 0 1 0 8.4 0a4.2 1.4 0 1 0 -8.4 0Z"}]},"weather":{"viewBox":"0 0 24 24","width":24,"height":24,"shapes":[{"d":"M7 14.5h10.5a3.6 3.6 0 0 0 .4-7.2a5.2 5.2 0 0 0-9.9-1A4.1 4.1 0 0 0 7 14.5Z"},{"d":"M8.3 17.3l-1.4 3.4M12.3 17.3l-1.4 3.4M16.3 17.3l-1.4 3.4","stroke":1.6}]},"flightDeck":{"viewBox":"0 0 123.4 20","width":123.4,"height":20,"shapes":[{"d":"M55.7,0L56.1,0L56.5,0.5L56.8,0.5L56.8,0L57.1,0L57.1,1.1L58.1,1.1L58,1.5L57.2,1.5L57.2,3.1L58.9,2.7L60.5,3.1L61.1,2.7L61.9,2.6L63.3,3.2L64.2,2.8L64.9,2.8L66,3.3L66,4.3L66.5,4.8L67.1,5L67.1,4.7L67.5,4.6L67.5,4.2L67.8,4.1L68,4.6L68.4,4.7L68.4,5.1L68.6,5.1L68.9,5.1L69.5,2.8L69.5,2.4L68.2,2L68.2,1.5L68.5,1.5L68.6,1L68.7,1L68.6,0.2L68.7,0L71.6,0L71.5,1L71.7,1L71.6,1.6L71.8,1.6L71.9,1.8L71.6,2.2L70.5,2.4L70.4,6L71.6,6.2L72.2,5.8L72.3,5L71.8,4.6L71.9,3.7L73.3,4.2L73.3,5.1L73,5.2L73.1,5.9L74.3,5.9L74.5,5L75.9,5.2L76,5.7L76.5,6L76.5,7.5L76.2,7.6L76.2,7.9L76.8,8.1L76.8,8.6L76.2,9.1L76.2,9.6L78.2,9.6L78.2,10.4L108.2,10.4L108.2,6.6L108,4.6L108.1,3.7L108.2,3.6L108.5,3.9L108.5,10.4L116.3,10.4L119.4,11.1L119.5,11.4L119.3,11.4L116.8,11.8L116.8,13.8L122.9,13.9L123,14.1L120.2,17.6L120.1,19.8L121.7,19.7L123.4,20L0,20L0.6,19.8L0.7,19.6L2.2,19.6L2.2,19.3L1.1,17.7L0.4,16.1L0.4,15.2L8.2,15.1L8.3,11.8L2.3,11.9L2.2,11.6L2.5,11.4L4.9,10.6L7.3,10.4L18.9,10.5L19,2.5L19.4,2.7L19.2,4.9L19.4,10.5L42.7,10.5L44.7,10.4L44.8,10.2L50.7,10.2L50.7,10.4L51.9,10.4L51.9,9.6L52.3,9.6L52.3,9.3L49.5,7.7L48.7,7L48.1,7.1L47.8,6.3L55.3,6.3L55.1,4.6L55.4,4.5L55.4,5.4L56.2,5.5L56.2,4.2L56.4,4.3L56.5,5.5L56.8,5.5L56.8,1.5L55.8,1.3L55.9,1L56.5,1L56.5,0.7Z"}]},"ships":{"viewBox":"0 0 110.5 21.5","width":110.5,"height":21.5,"shapes":[{"d":"M69.1,0L69.9,0L70.2,0.9L70.6,0.9L70.6,0.6L71,0.6L71,1L71.6,1.1L71.4,1.2L71.4,1.7L71.8,1.7L71.6,2.9L72.1,3L72.1,3.8L72.7,3.8L72.8,8.6L71.3,8.6L71.3,9.1L73.4,9.1L73.5,9.8L74.5,10.1L74.2,10.3L74.2,10.6L74.6,10.6L74.7,12.7L73.7,12.8L73.7,16.5L74.2,16.5L74.2,16.1L75.5,16.1L75.5,15.6L74.2,15.5L74.2,14.1L74.7,14.1L74.7,13.6L75.1,13.5L75.8,13.6L75.8,14.1L76.9,14.3L77.1,14L77.4,14L77.5,14.2L78.1,14.3L79.2,14.3L79.7,14.7L86.2,14.9L86.1,15.2L80.4,15.3L80.5,15.7L80.8,15.7L80.9,18L82.9,18L82.9,17.3L81.6,17.3L81.6,15.8L84.5,15.9L84.7,15.7L85,15.9L86.5,15.9L87,16.5L93.6,16.6L93.5,16.9L87.8,17L87.8,17.3L88.1,17.4L88.2,17.8L90.5,17.8L90.5,17.4L90.8,17.4L90.9,17.8L91.2,17.8L91.3,17.4L91.5,17.4L91.6,17.8L91.9,17.8L92.5,17.8L92.5,17.4L93,17.4L93,17.7L95,17.7L95.3,17.6L95.3,17.3L95.9,17.3L96,17.7L97.1,17.7L97.1,17.5L99,17.6L108.6,17.4L109.6,17.1L110.3,16.1L110.3,13.2L110.5,12.9L110.5,17.5L110.2,17.7L109,21.5L0,21.5L0.1,19.8L0.3,19.1L0.5,19L0.4,16.9L0.5,17L0.6,18.5L1.1,18.9L3.1,18.9L3.2,18.7L3.4,18.6L3.6,18.7L3.6,18.9L4.4,18.9L4.5,18.7L5.1,18.7L5.2,19L6.3,19L6.4,18.7L6.8,18.7L6.9,19L7.4,19L7.7,19L7.8,18.7L8,18.6L8.1,19L9.1,19L9.1,18.8L9.3,18.8L9.3,19.1L10.3,19.1L10.3,18.8L10.8,18.7L10.9,19.1L17.9,19.2L18.1,18.8L18.6,18.6L18.6,18.3L12.7,18.1L12.7,17.9L19.2,17.9L20.2,17.1L20.6,17.5L23.5,17.4L23.5,17.5L24,17.5L24,17.4L24.5,17.3L24.7,18.7L23.3,18.7L23.3,19.3L25.1,19.4L25.3,19.3L25.3,17L25.8,16.8L25.8,16.4L20.2,16.2L19.9,16L26.5,15.9L27.3,15.3L28.3,15.3L28.3,15.5L28.6,15.5L28.6,15.3L30.3,15.3L30.3,14.7L31.2,14.7L31.5,14.7L31.5,15.2L32,15.5L31.9,16.9L41.2,16.9L40.6,17.5L35.2,17.6L35,17.7L35.1,18.1L41.5,18.1L41.5,13.5L41.1,13.5L41.1,13L41.9,13L41.9,12.6L41.5,12.3L41,12.2L40.8,10.4L40.4,10.5L40.3,10.3L41.1,10.2L41.1,8.8L42,8.9L42.1,10.2L42.3,10.3L41.9,10.5L41.9,10.9L42.8,11L43.3,10.8L43.9,7.5L44,5.8L42.7,5.6L43.8,5.6L44,5.1L44,3.9L44.3,4L44.3,4.3L45.1,4.4L45.4,4.8L44.9,5.4L44.9,5.7L44.9,6.1L45.4,6.6L45.3,7.1L44.9,7.1L44.9,7.7L45,14.7L45.2,14.8L52.1,14.7L52,8L52.4,8.2L52.4,7.7L52.8,7.4L54.1,7.4L54.4,7.4L54.4,7.7L55.1,7.7L55.2,7.6L55.8,7.8L55.8,10.3L56.3,10.4L56.4,11L56.8,11L56.8,11.5L56.1,11.5L56.1,12.2L57.3,12.3L57.4,11.8L57.7,11.5L58,11.7L58.1,12.3L58.6,12.3L58.7,12.7L57.9,12.8L57.8,13.2L59.6,13.3L59.1,13.5L59.1,14.1L60,14.1L60,15.7L63.2,15.7L63.2,13.9L64.2,13.9L64.2,15.1L64.6,15.1L64.8,13.4L65.8,13.3L65.8,12.7L66.1,12.7L66.1,12.6L66.2,13.3L66.8,13.3L66.8,11.6L67.2,11.5L67.2,10.8L67.7,10.7L67.8,9.6L67.4,9.5L67.5,9.1L68,8.8L68,8.1L67.8,8.1L67.8,7.9L68.1,7.8L68.3,7.2L68.3,6.8L67,6.4L67,5.9L67.3,5.6L67.3,4.8L68,4.8L68,4.4L67.7,4.2L67.8,3.8L68.7,3.7L68.6,2.7L67.8,2.5L67.8,0.7L68,1.7L68.6,1.7L68.7,1.1L68.3,1.1L68.3,1L68.7,0.9L68.7,0Z"}]}}
+
+      // ---------- small helpers ----------
+      const D2R = Math.PI / 180
+      const esc = (value) => String(value).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
+      const el = (html) => {
+        const template = document.createElement('template')
+        template.innerHTML = html.trim()
+        return template.content.firstElementChild
+      }
+      const fmtNmi = (nmi) => `${Math.round(nmi).toLocaleString('en-GB')} nmi`
+      const fmtBrg = (degrees) => `${String(Math.round(degrees) % 360).padStart(3, '0')}°`
+      /** East and north of the force, in nautical miles, from a bearing and a distance. */
+      const polar = (bearing, nmi) => ({ x: nmi * Math.sin(bearing * D2R), y: nmi * Math.cos(bearing * D2R) })
+      const bearingOf = (p) => (Math.atan2(p.x, p.y) / D2R + 360) % 360
+      const distOf = (p) => Math.hypot(p.x, p.y)
+      const where = (p) => `${fmtNmi(distOf(p))}, ${fmtBrg(bearingOf(p))}`
+      const ago = (minutes) => (minutes < 90 ? `${minutes} minutes` : `${Math.round(minutes / 60)} hours`)
+      const chartAge = (minutes) => (minutes < 60 ? `${minutes} min` : `${Math.round(minutes / 60)} h`)
+      const listOf = (words) => (words.length < 2 ? words.join('') : `${words.slice(0, -1).join(', ')} and ${words[words.length - 1]}`)
+
+      // ---------- the game's symbols ----------
+      const ROLES = {
+        fighter: { colour: '#8fd3ff', d: 'M3.6 0 L3 -1 L1.6 -1 L1.4 -3.8 L-0.6 -3.8 L-0.6 -0.8 L-3.2 -0.5 L-3.4 -1.8 L-4.3 -1.8 L-4.1 0 L-4.3 1.8 L-3.4 1.8 L-3.2 0.5 L-0.6 0.8 L-0.6 3.8 L1.4 3.8 L1.6 1 L3 1 Z' },
+        diveBomber: { colour: '#f2b84b', d: 'M4.6 0 L3.8 -0.8 L2.2 -0.9 L1 -4.6 L-0.4 -4.6 L-1.4 -0.8 L-3.8 -0.6 L-4.2 -2.2 L-5 -2.2 L-4.8 0 L-5 2.2 L-4.2 2.2 L-3.8 0.6 L-1.4 0.8 L-0.4 4.6 L1 4.6 L2.2 0.9 L3.8 0.8 Z' },
+        torpedoBomber: { colour: '#d7a4e8', d: 'M5 0 L4.2 -0.9 L1.8 -0.9 L1.8 -5 L0.2 -5 L-0.2 -0.9 L-4 -0.6 L-4.2 -2.6 L-5 -2.6 L-4.8 0 L-5 2.6 L-4.2 2.6 L-4 0.6 L-0.2 0.9 L0.2 5 L1.8 5 L1.8 0.9 L4.2 0.9 Z' },
+      }
+      const roleSvg = (role, size = 14) => `<svg class="role" viewBox="-5.5 -5.5 11 11" width="${size}" height="${size}" aria-hidden="true"><path d="${ROLES[role].d}" fill="${ROLES[role].colour}"/></svg>`
+      function icon(name, height = 24) {
+        const it = ICONS[name]
+        const shapes = it.shapes.map((shape) => (shape.stroke === undefined
+          ? `<path d="${shape.d}" fill="currentColor"${shape.evenOdd ? ' fill-rule="evenodd"' : ''}${shape.transform ? ` transform="${shape.transform}"` : ''}/>`
+          : `<path d="${shape.d}" fill="none" stroke="currentColor" stroke-width="${shape.stroke}" stroke-linecap="round" stroke-linejoin="round"/>`)).join('')
+        return `<svg viewBox="${it.viewBox}" width="${((height * it.width) / it.height).toFixed(1)}" height="${height}" aria-hidden="true">${shapes}</svg>`
+      }
+      /** The staff mark: Japan's collar tab, the Allies' cuff (`StaffMark.tsx`). */
+      function staffMark(side, size = 18) {
+        const blossom = (x, y) => `${[0, 1, 2, 3, 4].map((i) => `<circle cx="${(x + Math.cos((i * 72 - 90) * D2R) * 2.4).toFixed(2)}" cy="${(y + Math.sin((i * 72 - 90) * D2R) * 2.4).toFixed(2)}" r="2" fill="#e3e7ea" stroke="#232a35" stroke-width="0.4"/>`).join('')}<circle cx="${x}" cy="${y}" r="0.9" fill="#232a35"/>`
+        const worn = side === 'japan'
+          ? `<path d="M1 6.5H23V11.3H1ZM1 12.7H23V17.5H1Z" fill="#d9a441"/>${blossom(7.5, 12)}${blossom(16.5, 12)}`
+          : '<path d="M12 0.8L13.3 4.2L17 4.3L14.1 6.6L15.1 10.2L12 8.1L8.9 10.2L9.9 6.6L7 4.3L10.7 4.2Z" fill="#f3d089"/><path d="M1 12.8H23V15.4H1ZM1 16.6H23V19.2H1ZM1 20.4H23V22.5H1Z" fill="#d9a441"/>'
+        return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true"><rect x="0.5" y="0.5" width="23" height="23" rx="3" fill="#232a35" stroke="#d9a441"/>${worn}</svg>`
+      }
+      const RISING_SUN = (() => {
+        const rays = Array.from({ length: 16 }, (_, ray) => {
+          const at = (degrees) => `${(12.5 + 60 * Math.cos(degrees * D2R)).toFixed(1)} ${(10 + 60 * Math.sin(degrees * D2R)).toFixed(1)}`
+          return `M12.5 10L${at(ray * 22.5 - 5.6)}L${at(ray * 22.5 + 5.6)}Z`
+        }).join('')
+        return `<svg viewBox="0 0 30 20" width="27" height="18" aria-hidden="true"><clipPath id="flagclip"><rect width="30" height="20"/></clipPath><g clip-path="url(#flagclip)"><rect width="30" height="20" fill="#f3f1ea"/><path d="${rays}" fill="#b5202f"/><circle cx="12.5" cy="10" r="5" fill="#b5202f"/></g><rect x="0.5" y="0.5" width="29" height="19" fill="none" stroke="rgba(0,0,0,0.5)"/></svg>`
+      })()
+      const starPath = (cx, cy, r) => Array.from({ length: 10 }, (_, i) => {
+        const radius = i % 2 === 0 ? r : r * 0.4
+        const angle = (i * 36 - 90) * D2R
+        return `${i === 0 ? 'M' : 'L'}${(cx + radius * Math.cos(angle)).toFixed(2)} ${(cy + radius * Math.sin(angle)).toFixed(2)}`
+      }).join('') + 'Z'
+      /** The chart's badge for an Allied base: a white star on dark blue (`flagArt.ts`). */
+      const badge = (x, y, size) => `<g transform="translate(${(x - size / 2).toFixed(1)} ${(y - size / 2).toFixed(1)}) scale(${size / 40})"><rect width="40" height="40" rx="9" fill="#2a3560"/><path d="${starPath(20, 21, 15)}" fill="#f3f1ea"/><rect x="1.5" y="1.5" width="37" height="37" rx="8" fill="none" stroke="rgba(0,0,0,0.6)" stroke-width="3"/></g>`
+      const diamond = (x, y, r) => `M${x.toFixed(1)} ${(y - r).toFixed(1)}L${(x + r).toFixed(1)} ${y.toFixed(1)}L${x.toFixed(1)} ${(y + r).toFixed(1)}L${(x - r).toFixed(1)} ${y.toFixed(1)}Z`
+      const ENEMY = '#ff8f7a'
+      const AMBER = '#e3b64a'
+      const SELECTED = '#ffdc5e'
+      /** A target's mark for a line of text: a contact's diamond or a base's badge. */
+      function inlineMark(target, size = 18) {
+        if (target.kind === 'base') return `<svg viewBox="0 0 18 18" width="${size}" height="${size}" aria-hidden="true">${badge(9, 9, 13)}</svg>`
+        return `<svg viewBox="0 0 18 18" width="${size}" height="${size}" aria-hidden="true"><path d="${diamond(9, 9, 6)}" fill="${target.held ? '#7a2a1f' : 'none'}" stroke="${ENEMY}" stroke-width="2"${target.held ? '' : ' stroke-dasharray="3 2.4"'}/></svg>`
+      }
+
+      // ---------- the data: aircraft, the two forces, what there is to strike ----------
+      /** Radii as in `src/data/aircraft/`. */
+      const TYPES = {
+        a6m2: { short: 'A6M2', role: 'fighter', radius: 500 },
+        d3a1: { short: 'D3A1', role: 'diveBomber', radius: 300 },
+        b5n2: { short: 'B5N2', role: 'torpedoBomber', radius: 250 },
+        f4f4: { short: 'F4F-4 Wildcat', role: 'fighter', radius: 200 },
+        sbd3: { short: 'SBD-3 Dauntless', role: 'diveBomber', radius: 250 },
+        tbd1: { short: 'TBD-1 Devastator', role: 'torpedoBomber', radius: 150 },
+      }
+      const plural = (type) => `${TYPES[type].short}s`
+      const PARTS = {
+        airfield: { label: 'Airfield', line: 'Aircraft on the ground, and the strip' },
+        ships: { label: 'Harbour', line: 'The ships lying there' },
+        locks: { label: 'Canal locks', line: 'Shuts the canal while they are mended' },
+      }
+      /** The force is the middle of everything: places are east and north of it in nautical miles. */
+      const ORIGIN = { lat: 31.25, lon: 179.65 }
+      const COS = Math.cos(ORIGIN.lat * D2R)
+      const geo = (lat, lon) => ({ x: (lon - ORIGIN.lon) * 60 * COS, y: (lat - ORIGIN.lat) * 60 })
+      /** The atolls of the north-western Hawaiian chain, for the sketch of the sea. */
+      const ATOLLS = [['Kure', 28.42, 181.67], ['Midway', 28.2, 182.63], ['Pearl and Hermes', 27.85, 184.1], ['Lisianski', 26.07, 186.02], ['Laysan', 25.77, 188.27], ['Maro Reef', 25.4, 189.4], ['Gardner Pinnacles', 25.0, 192.0], ['French Frigate Shoals', 23.85, 193.75]].map(([name, lat, lon]) => ({ name, ...geo(lat, lon) }))
+
+      function squadron(id, ship, name, type, ready, aloft, strength, crews) {
+        return { id, ship, name, type, ready, aloft, strength, crews }
+      }
+      /** Where a contact should be when a strike sent now gets there, as `command.ts` runs it on: 150 knots and forty minutes to get away. */
+      function withArrival(target) {
+        const at = target.at
+        if (target.kind === 'base' || target.course === undefined) return { ...target, arr: at }
+        const flightMinutes = (distOf(at) / 150) * 60 + 40
+        const run = polar(target.course, (target.knots * (target.seenMin + flightMinutes)) / 60)
+        return { ...target, arr: { x: at.x + run.x, y: at.y + run.y } }
+      }
+      const JAPAN = {
+        side: 'japan',
+        force: 'First Carrier Striking Force',
+        heading: 135,
+        squadrons: [
+          squadron(1, 'Akagi', 'Akagi fighter unit', 'a6m2', 18, 6, 24, 'Veteran'), squadron(2, 'Akagi', 'Akagi bomber unit', 'd3a1', 18, 0, 18, 'Veteran'), squadron(3, 'Akagi', 'Akagi attack unit', 'b5n2', 18, 0, 18, 'Veteran'),
+          squadron(4, 'Kaga', 'Kaga fighter unit', 'a6m2', 21, 6, 27, 'Veteran'), squadron(5, 'Kaga', 'Kaga bomber unit', 'd3a1', 18, 0, 18, 'Veteran'), squadron(6, 'Kaga', 'Kaga attack unit', 'b5n2', 27, 0, 27, 'Veteran'),
+          squadron(7, 'Soryu', 'Soryu fighter unit', 'a6m2', 15, 6, 21, 'Veteran'), squadron(8, 'Soryu', 'Soryu bomber unit', 'd3a1', 16, 0, 16, 'Veteran'), squadron(9, 'Soryu', 'Soryu attack unit', 'b5n2', 18, 0, 18, 'Veteran'),
+          squadron(10, 'Hiryu', 'Hiryu fighter unit', 'a6m2', 15, 6, 21, 'Veteran'), squadron(11, 'Hiryu', 'Hiryu bomber unit', 'd3a1', 18, 0, 18, 'Veteran'), squadron(12, 'Hiryu', 'Hiryu attack unit', 'b5n2', 18, 0, 18, 'Veteran'),
+        ],
+        /** The ships with floatplanes only: buttons in the sheet, no part in a strike. */
+        others: [['Haruna', 3], ['Kirishima', 3], ['Tone', 5], ['Chikuma', 5], ['Nagara', 1]],
+        targets: [
+          { id: 'c1', kind: 'contact', n: 1, held: true, known: 'Types made out', what: '2 fleet carriers, 5 heavy cruisers', seenMin: 0, at: polar(80, 236), course: 100, knots: 25, side: 'l' },
+          { id: 'c2', kind: 'contact', n: 2, held: false, known: 'Sighted only', what: 'about 10 ships', seenMin: 40, at: polar(98, 190), course: 230, knots: 15, side: 'r' },
+          { id: 'c3', kind: 'contact', n: 3, held: true, known: 'Types made out', what: '1 oiler, 2 destroyers', seenMin: 0, at: polar(48, 318), course: 140, knots: 14, side: 'l' },
+          { id: 'c4', kind: 'contact', n: 4, held: false, known: 'Types made out', what: '1 submarine', seenMin: 540, at: polar(205, 128), side: 'l' },
+          { id: 'midway', kind: 'base', name: 'Midway', at: geo(28.2, 182.63), parts: ['airfield', 'ships'], side: 'r' },
+          { id: 'ffs', kind: 'base', name: 'French Frigate Shoals', at: geo(23.85, 193.75), parts: ['airfield', 'ships'], side: 'r' },
+        ].map(withArrival),
+      }
+      /** Task Force 16 the same morning, for the escort that falls short. */
+      const AMERICA = {
+        side: 'allies',
+        force: 'Task Force 16',
+        heading: 240,
+        squadrons: [
+          squadron(1, 'Enterprise', 'VF-6', 'f4f4', 21, 6, 27, 'Trained'), squadron(2, 'Enterprise', 'VB-6', 'sbd3', 19, 0, 19, 'Trained'), squadron(3, 'Enterprise', 'VS-6', 'sbd3', 19, 0, 19, 'Trained'), squadron(4, 'Enterprise', 'VT-6', 'tbd1', 14, 0, 14, 'Trained'),
+          squadron(5, 'Hornet', 'VF-8', 'f4f4', 21, 6, 27, 'Green'), squadron(6, 'Hornet', 'VB-8', 'sbd3', 19, 0, 19, 'Green'), squadron(7, 'Hornet', 'VS-8', 'sbd3', 18, 0, 18, 'Green'), squadron(8, 'Hornet', 'VT-8', 'tbd1', 15, 0, 15, 'Green'),
+        ],
+        others: [],
+        targets: [
+          { id: 'k1', kind: 'contact', n: 2, held: true, known: 'Types made out', what: '4 fleet carriers, 2 battleships', seenMin: 0, at: polar(250, 225), course: 350, knots: 12, side: 'l' },
+        ].map(withArrival),
+      }
+
+      // ---------- the rule assumed for "in reach" ----------
+      const sent = (st, squadron) => st.send[squadron.id] ?? 0
+      /** The types of the ready squadrons that reach so far, fighters last, each once. */
+      function typesReaching(scen, nmi) {
+        const order = ['diveBomber', 'torpedoBomber', 'fighter']
+        const types = [...new Set(scen.squadrons.filter((q) => q.ready > 0 && TYPES[q.type].radius >= nmi).map((q) => q.type))]
+        return types.sort((a, b) => order.indexOf(TYPES[a].role) - order.indexOf(TYPES[b].role))
+      }
+      /** How far the strike as it stands in "Send" reaches, and which type sets that. */
+      function ringOf(scen, st) {
+        const shortest = (squadrons) => squadrons.reduce((least, q) => (!least || TYPES[q.type].radius < TYPES[least.type].radius ? q : least), undefined)
+        const going = scen.squadrons.filter((q) => sent(st, q) > 0)
+        const bombers = going.filter((q) => TYPES[q.type].role !== 'fighter')
+        if (bombers.length > 0) {
+          const q = shortest(bombers)
+          return { kind: 'bombers', type: q.type, r: TYPES[q.type].radius, label: `This strike ${fmtNmi(TYPES[q.type].radius)}` }
+        }
+        if (going.length > 0) {
+          const q = shortest(going)
+          return { kind: 'fighters', type: q.type, r: TYPES[q.type].radius, label: `Fighters alone ${fmtNmi(TYPES[q.type].radius)}` }
+        }
+        const strikers = scen.squadrons.filter((q) => q.ready > 0 && TYPES[q.type].role !== 'fighter')
+        const q = strikers.reduce((most, each) => (!most || TYPES[each.type].radius > TYPES[most.type].radius ? each : most), undefined)
+        return { kind: 'none', type: q.type, r: TYPES[q.type].radius, label: `Strike radius ${fmtNmi(TYPES[q.type].radius)}` }
+      }
+      const TOO_OLD_MINUTES = 6 * 60
+      /** Whether a target can be chosen as "Send" stands, and if not, why. */
+      function judge(scen, st, target) {
+        const nmi = Math.round(distOf(target.arr))
+        const moves = target.kind === 'contact' && target.course !== undefined
+        const atArrival = moves ? ' at arrival' : ''
+        if (target.kind === 'contact' && !target.held && target.seenMin > TOO_OLD_MINUTES) {
+          const hours = Math.round(target.seenMin / 60)
+          return { ok: false, tag: `${hours} h old`, brief: `Last seen ${ago(target.seenMin)} ago`, why: `Last seen ${ago(target.seenMin)} ago: too old a report to send a strike on. She could be anywhere within ${fmtNmi(hours * 20)} of it.` }
+        }
+        const reach = typesReaching(scen, nmi)
+        if (reach.length === 0) return { ok: false, tag: 'out of reach', brief: `Beyond every squadron's radius (${fmtNmi(nmi)})`, why: `Beyond every squadron's radius: ${fmtNmi(nmi)}${atArrival}.` }
+        const ring = ringOf(scen, st)
+        if (nmi <= ring.r) return { ok: true, nmi, reach }
+        const who = reach.every((type) => TYPES[type].role === 'fighter') ? `Only the ${listOf(reach.map(plural))} reach it.` : `The ${listOf(reach.map(plural))} reach it.`
+        return { ok: false, tag: 'out of reach', brief: `Beyond the ${plural(ring.type)}' ${fmtNmi(ring.r)}${atArrival} (${fmtNmi(nmi)})`, why: `Beyond the ${plural(ring.type)}' ${fmtNmi(ring.r)}${atArrival}: ${fmtNmi(nmi)}. ${who}` }
+      }
+      const targetOf = (scen, st) => (st.target ? scen.targets.find((t) => t.id === st.target.id) : undefined)
+      const targetName = (target, part) => (target.kind === 'contact' ? `Contact ${target.n}` : part ? `${target.name} ${part === 'ships' ? 'harbour' : part === 'locks' ? 'canal locks' : 'airfield'}` : target.name)
+      const seenText = (target) => (target.held ? 'in contact now' : `last seen ${ago(target.seenMin)} ago`)
+      /** How far short of the chosen target a squadron falls; nothing or less when it reaches. */
+      function shortfall(scen, st, squadron) {
+        const target = targetOf(scen, st)
+        return target ? Math.round(distOf(target.arr)) - TYPES[squadron.type].radius : -Infinity
+      }
+      function choose(scen, st, id, part) {
+        st.target = { id, part }
+        // What can't reach it is not sent.
+        for (const q of scen.squadrons) if (shortfall(scen, st, q) > 0) delete st.send[q.id]
+      }
+      function fill(scen, st) {
+        st.send = {}
+        for (const q of scen.squadrons) {
+          if (q.ready <= 0 || shortfall(scen, st, q) > 0) continue
+          const count = TYPES[q.type].role === 'fighter' ? Math.floor(q.ready / 2) : q.ready
+          if (count > 0) st.send[q.id] = count
+        }
+      }
+      function escortLine(scen, st) {
+        const going = scen.squadrons.filter((q) => sent(st, q) > 0)
+        const fighters = going.filter((q) => TYPES[q.type].role === 'fighter').reduce((sum, q) => sum + sent(st, q), 0)
+        const bombers = going.reduce((sum, q) => sum + sent(st, q), 0) - fighters
+        const ships = new Set(going.map((q) => q.ship)).size
+        const from = `from ${ships} ${ships === 1 ? 'ship' : 'ships'}`
+        if (fighters + bombers === 0) return { tone: '', text: 'Nothing is in "Send" yet.' }
+        if (bombers === 0) return { tone: 'good', text: `A fighter sweep: ${fighters} fighters ${from}, no bombers.` }
+        if (fighters > 0) return { tone: 'good', text: `${bombers} bombers and ${fighters} fighters as escort, ${from}.` }
+        const ready = scen.squadrons.filter((q) => TYPES[q.type].role === 'fighter' && q.ready > 0)
+        const short = ready.filter((q) => shortfall(scen, st, q) > 0)
+        if (ready.length > 0 && short.length === ready.length) {
+          const least = Math.min(...short.map((q) => shortfall(scen, st, q)))
+          return { tone: 'warn', text: `No escort: the ${listOf([...new Set(short.map((q) => plural(q.type)))])} fall ${fmtNmi(least)} short.` }
+        }
+        return { tone: 'warn', text: `No escort: ${bombers} bombers ${from}, no fighters.` }
+      }
+
+      // ---------- the Strike tab ----------
+      /**
+       * The Strike tab round its target: the target's box, the squadron table with "To spare", the escort line and the
+       * foot. `hooks.pick` opens whichever picker the option has; `hooks.changed` is told when "Send" changes.
+       */
+      function strikeForm(scen, st, hooks) {
+        const rows = scen.squadrons.map((q) => `
+          <tr data-q="${q.id}">
+            <td><span class="air-type">${roleSvg(TYPES[q.type].role)}${esc(q.name)} <span class="ty">${esc(TYPES[q.type].short)}</span></span></td>
+            <td class="n">${fmtNmi(TYPES[q.type].radius)}</td>
+            <td class="n spare"></td>
+            <td class="n ready"></td>
+            <td class="n"><input type="number" inputmode="numeric" min="0" step="1" aria-label="Send from ${esc(q.name)}"></td>
+          </tr>`).join('')
+        const form = el(`
+          <form class="strike" aria-label="Order strike">
+            <div class="target"></div>
+            <div class="sq-well">
+              <table class="sq send">
+                <colgroup><col><col style="width: 54px"><col style="width: 60px"><col style="width: 42px"><col style="width: 46px"></colgroup>
+                <thead><tr><th scope="col">Squadron</th><th scope="col" class="n">Radius</th><th scope="col" class="n">To spare</th><th scope="col" class="n">Ready</th><th scope="col" class="n">Send</th></tr></thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </div>
+            <p class="escort"></p>
+            <div class="form-foot"><button type="button" class="fill">Fill with all ready</button><span class="why"><button type="button" class="act order">Order strike</button></span></div>
+          </form>`)
+        form.addEventListener('submit', (event) => event.preventDefault())
+        form.addEventListener('input', (event) => {
+          const row = event.target.closest('tr[data-q]')
+          if (!row) return
+          const q = scen.squadrons.find((each) => each.id === Number(row.dataset.q))
+          const count = Math.max(0, Math.min(q.ready, Math.floor(Number(event.target.value) || 0)))
+          if (count > 0) st.send[q.id] = count
+          else delete st.send[q.id]
+          hooks.changed?.()
+        })
+        form.addEventListener('focusout', () => refresh())
+        form.addEventListener('click', (event) => {
+          if (event.target.closest('.fill')) {
+            fill(scen, st)
+            hooks.changed?.()
+          } else if (event.target.closest('.pick-target')) hooks.pick?.()
+          else if (event.target.closest('.order')) hooks.order?.()
+        })
+
+        let shown
+        function refresh() {
+          const target = targetOf(scen, st)
+          const box = form.querySelector('.target')
+          box.className = target ? 'target set' : 'target none'
+          const inBox = target
+            ? `${inlineMark(target)}<span class="t-what"><b>${esc(targetName(target, st.target.part))}</b>${target.kind === 'contact' ? ` · ${esc(target.what)}` : ''}</span>
+               <span class="t-where">${where(target.arr)}${target.kind === 'contact' ? ` at arrival · ${seenText(target)}` : ''}</span><button type="button" class="pick-target">Change</button>`
+            : `<svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r="6.5" fill="none" stroke="#7c868e" stroke-width="1.5" stroke-dasharray="2.5 2.5"/></svg><span class="t-what">No target chosen</span>
+               <span class="t-where">A strike needs one.</span><button type="button" class="pick-target">${esc(hooks.pickLabel ?? 'Choose target')}</button>`
+          // Only when it has changed: a button swapped under the pointer between press and release loses its click.
+          if (inBox !== shown) box.innerHTML = shown = inBox
+          for (const row of form.querySelectorAll('tr[data-q]')) {
+            const q = scen.squadrons.find((each) => each.id === Number(row.dataset.q))
+            const short = shortfall(scen, st, q)
+            const cannot = short > 0 || q.ready <= 0
+            row.classList.toggle('short', cannot)
+            const spare = row.querySelector('.spare')
+            spare.classList.toggle('shortfall', short > 0)
+            spare.textContent = !target ? '–' : short > 0 ? `${short} short` : fmtNmi(-short)
+            row.querySelector('.ready').textContent = q.ready
+            const input = row.querySelector('input')
+            input.max = q.ready
+            input.disabled = cannot
+            if (document.activeElement !== input) input.value = sent(st, q) > 0 ? sent(st, q) : ''
+          }
+          const escort = escortLine(scen, st)
+          const line = form.querySelector('.escort')
+          line.className = `escort ${escort.tone}`
+          line.innerHTML = `<i></i>${esc(escort.text)}`
+          const any = scen.squadrons.some((q) => sent(st, q) > 0)
+          const order = form.querySelector('.order')
+          order.disabled = !target || !any
+          order.style.pointerEvents = order.disabled ? 'none' : ''
+          order.parentElement.dataset.tip = !target ? 'Choose a target first.' : !any ? 'Put a number in "Send" for at least one squadron.' : ''
+        }
+        refresh()
+        return { form, refresh }
+      }
+
+      // ---------- drawing the sea ----------
+      const label = (x, y, text, { size = 12, weight = 600, fill = '#fff', anchor = 'start', opacity = 1 } = {}) => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}" opacity="${opacity}" class="halo">${esc(text)}</text>`
+      /** Where a mark's name goes: to its right or left, above or below. */
+      function beside(x, y, side, gap = 14) {
+        if (side === 'l') return { x: x - gap, y: y + 4, anchor: 'end' }
+        if (side === 't') return { x, y: y - gap - 14, anchor: 'middle' }
+        if (side === 'b') return { x, y: y + gap + 10, anchor: 'middle' }
+        return { x: x + gap, y: y + 4, anchor: 'start' }
+      }
+      const circlePath = (cx, cy, r) => `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`
+
+      /**
+       * What a picker draws over the sea, on the plot and on the chart alike: the rings, each target bright or dimmed, a
+       * contact's track to where it will be, and what lies beyond the plot pinned to its rim. Returns the picture and the
+       * place of each target's mark, for what is laid over it.
+       */
+      function pickerMarks(scen, st, view) {
+        const { P, s, cx, cy, W, H } = view
+        const ring = ringOf(scen, st)
+        const places = {}
+        let rings = ''
+        let marks = ''
+        let hits = ''
+        // A thin ring for each type's radius, named where the sea is empty.
+        const radii = [...new Set(scen.squadrons.filter((q) => q.ready > 0).map((q) => q.type))].sort((a, b) => TYPES[a].radius - TYPES[b].radius)
+        radii.forEach((type, index) => {
+          const r = TYPES[type].radius * s
+          if (view.rim && r > view.rim + 1) return
+          const at = polar(318 - index * 22, TYPES[type].radius)
+          const [x, y] = P(at)
+          rings += `<circle cx="${cx}" cy="${cy}" r="${r.toFixed(1)}" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="1" stroke-dasharray="1.5 4"/>`
+          const name = `${TYPES[type].short} ${fmtNmi(TYPES[type].radius)}`
+          rings += `<g transform="translate(${(x - 4).toFixed(1)} ${(y - 7).toFixed(1)})"><rect width="${(name.length * 5.7 + 24).toFixed(0)}" height="15" rx="3" fill="rgba(12,36,54,0.72)"/><path transform="translate(9 7.5) scale(1.05)" d="${ROLES[TYPES[type].role].d}" fill="${ROLES[TYPES[type].role].colour}"/><text x="18" y="11" font-size="10.5" fill="#dfe6ea">${esc(name)}</text></g>`
+        })
+        // The sea beyond the strike's reach is darkened, and the reach ringed in amber.
+        const reach = ring.r * s
+        const outer = view.rim ? circlePath(cx, cy, view.rim) : `M0 0H${W}V${H}H0Z`
+        const veil = !view.rim || reach < view.rim ? `<path d="${outer}${circlePath(cx, cy, reach)}" fill="rgba(9,16,24,0.5)" fill-rule="evenodd"/>` : ''
+        const amber = `<circle cx="${cx}" cy="${cy}" r="${reach.toFixed(1)}" fill="rgba(227,182,74,0.07)" stroke="${AMBER}" stroke-width="2" stroke-dasharray="7 4"/>`
+        const amberName = label(cx, cy - reach - 7, ring.label, { fill: AMBER, anchor: 'middle', size: 12 })
+
+        for (const target of scen.targets) {
+          const verdict = judge(scen, st, target)
+          const chosen = st.target?.id === target.id
+          const far = view.rim !== undefined && distOf(target.at) * s > view.rim - 6
+          const dim = verdict.ok ? 1 : 0.5
+          let [x, y] = P(target.at)
+          const name = target.kind === 'contact' ? `Contact ${target.n}${target.held ? '' : ` (${chartAge(target.seenMin)})`}` : target.name
+          const note = verdict.ok ? fmtNmi(verdict.nmi) : verdict.tag
+          if (far) {
+            // Pinned to the rim on its bearing, with its distance.
+            const bearing = bearingOf(target.at) * D2R
+            x = cx + Math.sin(bearing) * view.rim
+            y = cy - Math.cos(bearing) * view.rim
+            const tip = `M${(x + Math.sin(bearing) * 9).toFixed(1)} ${(y - Math.cos(bearing) * 9).toFixed(1)}L${(x + Math.cos(bearing) * 5).toFixed(1)} ${(y + Math.sin(bearing) * 5).toFixed(1)}L${(x - Math.cos(bearing) * 5).toFixed(1)} ${(y - Math.sin(bearing) * 5).toFixed(1)}Z`
+            const right = x > cx
+            const lx = right ? Math.min(W - 8, x + 96) : Math.max(8, x - 96)
+            const ly = Math.max(14, Math.min(H - 18, y > cy ? y + 34 : y - 36))
+            marks += `<g opacity="${dim}"><path d="${tip}" fill="${target.kind === 'base' ? '#cfd6ea' : ENEMY}" stroke="rgba(12,36,54,0.9)" stroke-width="1"/>${label(lx, ly, name, { size: 11, anchor: right ? 'end' : 'start', fill: '#e9ecee' })}${label(lx, ly + 12, `${fmtNmi(distOf(target.arr))}, off the plot`, { size: 10.5, weight: 400, anchor: right ? 'end' : 'start', fill: '#c9d2d8' })}</g>`
+          } else {
+            const at = beside(x, y, target.side, verdict.ok ? 18 : 13)
+            let mark = ''
+            if (target.kind === 'contact') {
+              if (target.arr !== target.at) {
+                const [ax, ay] = P(target.arr)
+                mark += `<path d="M${x.toFixed(1)} ${y.toFixed(1)}L${ax.toFixed(1)} ${ay.toFixed(1)}" stroke="${ENEMY}" stroke-width="1.5" stroke-dasharray="1.5 3.5" stroke-linecap="round"/><path d="M${(ax - 4).toFixed(1)} ${(ay - 4).toFixed(1)}l8 8m0 -8l-8 8" stroke="${ENEMY}" stroke-width="1.6"/>`
+              }
+              mark += `<path d="${diamond(x, y, 7)}" fill="${target.held ? '#7a2a1f' : 'rgba(12,36,54,0.35)'}" stroke="${ENEMY}" stroke-width="2"${target.held ? '' : ' stroke-dasharray="3 3"'}/>`
+            } else mark += badge(x, y, 14)
+            const halo = verdict.ok ? `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="13.5" fill="rgba(243,208,137,0.16)" stroke="#f3d089" stroke-width="1.5"/>` : ''
+            const bracket = chosen ? `<path d="M${x - 17} ${y - 10}v-7h7M${x + 10} ${y - 17}h7v7M${x + 17} ${y + 10}v7h-7M${x - 10} ${y + 17}h-7v-7" fill="none" stroke="${SELECTED}" stroke-width="2"/>` : ''
+            marks += `<g opacity="${dim}">${halo}${mark}${label(at.x, at.y, name, { anchor: at.anchor, fill: target.kind === 'contact' ? (verdict.ok ? ENEMY : '#e3c5bd') : '#fff', size: 12 })}${label(at.x, at.y + 13, note, { anchor: at.anchor, size: 10.5, weight: 400, fill: '#c9d2d8' })}</g>${bracket}`
+          }
+          places[target.id] = { x, y, far }
+          hits += `<circle class="hit${verdict.ok ? '' : ' no'}" data-t="${target.id}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="17"/>`
+        }
+        return { rings, veil, amber, amberName, marks, hits, places }
+      }
+
+      /** The plotting board: north up, the force at its middle, bearings true and a mile the same length every way. */
+      function boardSvg(scen, st, uid) {
+        const W = 528
+        const H = 430
+        const cx = W / 2
+        const cy = H / 2
+        const rim = 188
+        const ring = ringOf(scen, st)
+        const longest = Math.max(...scen.squadrons.filter((q) => q.ready > 0 && TYPES[q.type].role !== 'fighter').map((q) => TYPES[q.type].radius))
+        const frame = Math.max(ring.r, longest) * 1.15
+        const s = rim / frame
+        const P = (p) => [cx + p.x * s, cy - p.y * s]
+        let grid = ''
+        const step = frame > 450 ? 200 : 100
+        for (let nmi = step; nmi < frame; nmi += step) {
+          grid += `<circle cx="${cx}" cy="${cy}" r="${(nmi * s).toFixed(1)}" fill="none" stroke="rgba(255,255,255,0.13)"/><text x="${cx + 4}" y="${(cy + nmi * s - 3).toFixed(1)}" font-size="9.5" fill="rgba(255,255,255,0.5)">${nmi}${nmi === step ? ' nmi' : ''}</text>`
+        }
+        let rose = ''
+        for (let bearing = 0; bearing < 360; bearing += 10) {
+          const sin = Math.sin(bearing * D2R)
+          const cos = Math.cos(bearing * D2R)
+          const major = bearing % 30 === 0
+          rose += `<path d="M${(cx + sin * rim).toFixed(1)} ${(cy - cos * rim).toFixed(1)}L${(cx + sin * (rim + (major ? 7 : 4))).toFixed(1)} ${(cy - cos * (rim + (major ? 7 : 4))).toFixed(1)}" stroke="rgba(233,236,238,${major ? 0.7 : 0.35})"/>`
+          if (major) {
+            grid += `<path d="M${cx} ${cy}L${(cx + sin * rim).toFixed(1)} ${(cy - cos * rim).toFixed(1)}" stroke="rgba(255,255,255,0.09)"/>`
+            rose += `<text x="${(cx + sin * (rim + 17)).toFixed(1)}" y="${(cy - cos * (rim + 17) + 3.5).toFixed(1)}" font-size="10" fill="#a3acb3" text-anchor="middle">${String(bearing).padStart(3, '0')}</text>`
+          }
+        }
+        const sea = ATOLLS.filter((atoll) => distOf(atoll) * s < rim - 4).map((atoll) => {
+          const [x, y] = P(atoll)
+          return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="rgba(143,195,224,0.55)"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.6" fill="#d8cf9a"/>`
+        }).join('')
+        const drawn = pickerMarks(scen, st, { P, s, cx, cy, W, H, rim })
+        const heading = polar(scen.heading, 1)
+        const force = `<path d="M${cx + heading.x * 7} ${cy - heading.y * 7}L${cx + heading.x * 19} ${cy - heading.y * 19}" stroke="#fff" stroke-width="2"/><path d="${diamond(cx, cy, 7)}" fill="#1f5a80" stroke="#fff" stroke-width="2"/>${label(cx - 12, cy + 19, scen.force, { anchor: 'end', size: 11 })}`
+        return {
+          places: drawn.places,
+          s,
+          html: `
+          <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Plot of targets round ${esc(scen.force)}">
+            <defs>
+              <radialGradient id="bsea${uid}"><stop offset="0" stop-color="#3f7099"/><stop offset="1" stop-color="#2f5d83"/></radialGradient>
+              <clipPath id="brim${uid}"><circle cx="${cx}" cy="${cy}" r="${rim}"/></clipPath>
+            </defs>
+            <circle cx="${cx}" cy="${cy}" r="${rim}" fill="url(#bsea${uid})"/>
+            <g clip-path="url(#brim${uid})">${sea}${grid}${drawn.veil}${drawn.rings}${drawn.amber}</g>
+            <circle cx="${cx}" cy="${cy}" r="${rim}" fill="none" stroke="#11161a" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="${rim + 1.5}" fill="none" stroke="rgba(255,255,255,0.22)"/>
+            ${rose}${drawn.amberName}${force}${drawn.marks}
+            <g class="hov" pointer-events="none"></g>
+            ${drawn.hits}
+          </svg>`,
+        }
+      }
+
+      /** The main chart, as a sketch: flat, in the chart's colours, drawn round the force. */
+      function chartWorld(scen, st, cam, W, H, picking) {
+        const { cx, cy, s } = cam
+        const P = (p) => [cx + p.x * s, cy - p.y * s]
+        let out = ''
+        // The ridge the atolls stand on, the atolls, and the grid.
+        out += `<path d="M${ATOLLS.map((atoll) => P(atoll).map((v) => v.toFixed(1)).join(' ')).join('L')}" fill="none" stroke="rgba(126,178,212,0.32)" stroke-width="${(46 * s).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round" filter="url(#soft)"/>`
+        for (let lon = 160; lon <= 215; lon += 5) {
+          const x = P(geo(0, lon))[0]
+          if (x < 0 || x > W) continue
+          out += `<path d="M${x.toFixed(1)} 0V${H}" stroke="rgba(255,255,255,0.2)"/>${label(x + 4, H - 6, lon === 180 ? '180°' : lon < 180 ? `${lon}°E` : `${360 - lon}°W`, { size: 11, weight: 400, opacity: 0.85 })}`
+        }
+        for (let lat = 10; lat <= 50; lat += 5) {
+          const y = P(geo(lat, 0))[1]
+          if (y < 0 || y > H) continue
+          out += `<path d="M0 ${y.toFixed(1)}H${W}" stroke="rgba(255,255,255,0.2)"/>${label(5, y - 4, `${lat}°N`, { size: 11, weight: 400, opacity: 0.85 })}`
+        }
+        for (const atoll of ATOLLS) {
+          const [x, y] = P(atoll)
+          out += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${Math.max(4, 9 * s).toFixed(1)}" fill="rgba(160,208,232,0.6)"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.8" fill="#d8cf9a" stroke="#6f6a45" stroke-width="0.6"/>`
+        }
+        // The force, as the chart draws the one selected.
+        const heading = polar(scen.heading, 1)
+        const end = P(polar(scen.heading, 150))
+        const force = `<path d="M${cx} ${cy}L${end[0].toFixed(1)} ${end[1].toFixed(1)}" stroke="rgba(255,255,255,0.9)" stroke-width="1.5" stroke-dasharray="6 4"/><rect x="${(end[0] - 3).toFixed(1)}" y="${(end[1] - 3).toFixed(1)}" width="6" height="6" fill="#fff"/>
+          <circle cx="${cx}" cy="${cy}" r="13" fill="none" stroke="${SELECTED}"/><path d="M${cx + heading.x * 7} ${cy - heading.y * 7}L${cx + heading.x * 19} ${cy - heading.y * 19}" stroke="${SELECTED}" stroke-width="2"/><path d="${diamond(cx, cy, 7)}" fill="#1f5a80" stroke="${SELECTED}" stroke-width="2"/>${label(cx - 15, cy - 9, scen.force, { anchor: 'end' })}`
+        if (picking) {
+          const drawn = pickerMarks(scen, st, { P, s, cx, cy, W, H })
+          return { html: `${out}${drawn.veil}${drawn.rings}${drawn.amber}${drawn.amberName}${force}${drawn.marks}`, hits: drawn.hits, places: drawn.places }
+        }
+        // Out of picking, the chart as it is today, nothing dimmed; but its strike ring follows "Send", as the plot's does.
+        const ring = ringOf(scen, st)
+        const reach = ring.r * s
+        const ringName = cy - reach - 6 > 14
+          ? label(cx, cy - reach - 6, ring.label, { fill: AMBER, anchor: 'middle', size: 11 })
+          : label(cx + reach + 8, cy + 4, ring.label, { fill: AMBER, size: 11 })
+        out += `<circle cx="${cx}" cy="${cy}" r="${reach.toFixed(1)}" fill="none" stroke="${AMBER}" stroke-width="1.5" stroke-dasharray="6 4"/>${ringName}`
+        const chosen = targetOf(scen, st)
+        if (chosen) {
+          const [ax, ay] = P(chosen.arr)
+          const [tx, ty] = P(chosen.at)
+          out += `<path d="M${cx} ${cy}L${ax.toFixed(1)} ${ay.toFixed(1)}" stroke="${SELECTED}" stroke-width="1.5" stroke-dasharray="2 4"/><path d="M${tx - 17} ${ty - 10}v-7h7M${tx + 10} ${ty - 17}h7v7M${tx + 17} ${ty + 10}v7h-7M${tx - 10} ${ty + 17}h-7v-7" fill="none" stroke="${SELECTED}" stroke-width="2"/>`
+        }
+        let marks = ''
+        for (const target of scen.targets) {
+          const [x, y] = P(target.at)
+          if (x < -40 || x > W + 40 || y < -40 || y > H + 40) continue
+          const at = beside(x, y, target.side, 15)
+          if (target.kind === 'base') {
+            marks += `${badge(x, y, 12)}${label(at.x, at.y, target.name, { anchor: at.anchor, size: 11.5 })}`
+            continue
+          }
+          if (target.held && target.course !== undefined) {
+            const ahead = polar(target.course, 1)
+            marks += `<path d="M${x + ahead.x * 7} ${y - ahead.y * 7}L${x + ahead.x * 19} ${y - ahead.y * 19}" stroke="${ENEMY}" stroke-width="2"/>`
+          }
+          if (!target.held && target.course === undefined) marks += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${((target.seenMin / 60) * 20 * s).toFixed(1)}" fill="rgba(255,143,122,0.05)" stroke="rgba(255,143,122,0.55)" stroke-dasharray="4 3"/>`
+          marks += `<path d="${diamond(x, y, 7)}" fill="${target.held ? '#7a2a1f' : 'none'}" stroke="${ENEMY}" stroke-width="2"${target.held ? '' : ' stroke-dasharray="3 3"'}/>${label(at.x, at.y, `Contact ${target.n}${target.held ? '' : ` (${chartAge(target.seenMin)})`}`, { anchor: at.anchor, fill: ENEMY })}`
+          if (!target.held) marks += label(at.x, at.y + 13, target.course === undefined ? `within ${fmtNmi((target.seenMin / 60) * 20)}` : `course ${fmtBrg(target.course)}, ${target.knots} knots`, { anchor: at.anchor, size: 10.5, weight: 400, fill: '#c9d2d8' })
+        }
+        return { html: `${out}${force}${marks}`, hits: '', places: {} }
+      }
+
+      /** What a target says under the pointer. */
+      function tipHtml(scen, st, target) {
+        const verdict = judge(scen, st, target)
+        const head = target.kind === 'contact' ? `<b>Contact ${target.n}</b><span>${esc(seenText(target))}</span>` : `<b>${esc(target.name)}</b><span>enemy base</span>`
+        const moves = target.kind === 'contact' && target.course !== undefined
+        const lines = []
+        if (target.kind === 'contact') lines.push(`${esc(target.what)}${moves ? ` · course ${fmtBrg(target.course)}, ${target.knots} knots` : ''}`)
+        lines.push(moves ? `${where(target.at)} ${target.held ? 'now' : 'when seen'}; ${where(target.arr)} when the strike arrives.` : `${where(target.at)}${target.kind === 'contact' ? ' when last seen' : ''}.`)
+        const last = verdict.ok
+          ? `<p class="go">In reach of the ${esc(listOf(verdict.reach.map(plural)))}. ${target.kind === 'base' ? `Click to choose its ${listOf(target.parts.map((part) => PARTS[part].label.toLowerCase())).replace(' and ', ' or ')}.` : 'Click to choose it.'}</p>`
+          : `<p class="why">${esc(verdict.why)}</p>`
+        return `<div class="th">${head}</div>${lines.map((line) => `<p>${line}</p>`).join('')}${last}`
+      }
+
+      // ---------- a window of the game, for option A or B ----------
+      const WIN = { W: 1354, H: 718 }
+      const NORMAL_CAM = { cx: 500, cy: 150, s: 0.42 }
+
+      function gameWindow(mount, option) {
+        const uid = option
+        const scen = { ...JAPAN, squadrons: JAPAN.squadrons.map((q) => ({ ...q, ready0: q.ready })) }
+        const st = { send: {}, target: undefined, open: false, hover: undefined, choice: undefined, home: 'Akagi', flights: [], cam: { ...NORMAL_CAM } }
+        const telegraph = [['1 s', false], ['10 s', false], ['1 min', true], ['10 min', false], ['1 hr', false], ['4 hr', false], ['8 hr', false]]
+        const win = el(`
+          <div class="win g">
+            <div class="top-bar">
+              <h1 class="logo"><img src="../../public/logo/seal.png" alt="" onerror="this.remove()">Kantai Kessen</h1>
+              <span class="clock">${RISING_SUN}4 June 1942, 19:40 GMT</span>
+              <div class="telegraph"><button type="button" class="telegraph-stop" aria-pressed="true">Stop<small>paused</small></button>${telegraph.map(([speed, current]) => `<button type="button"${current ? ' aria-current="true"' : ''}>${speed}<small>a second</small></button>`).join('')}</div>
+              <span class="spacer"></span>
+              <div class="bar-buttons"><button type="button" class="bar-button">${icon('binoculars', 22)}<span class="bar-badge">2</span></button><button type="button" class="bar-button">${icon('scales', 22)}</button><button type="button" class="bar-button">${icon('bell', 22)}</button></div>
+              <div class="bar-buttons"><button type="button" class="bar-button">${icon('pennant', 22)}</button><button type="button" class="bar-button">${icon('logSave', 22)}</button><button type="button" class="bar-button">${icon('logLoad', 22)}</button></div>
+              <div class="bar-buttons"><button type="button" class="bar-button">${icon('help', 22)}</button><button type="button" class="bar-button">${icon('settings', 22)}</button></div>
+            </div>
+            <div class="rail"><button type="button" aria-label="Show forces">›</button><span class="rail-count"><b>5</b>at sea</span><span class="rail-count"><b>4</b>ports</span></div>
+            <div class="main">
+              <svg class="chart" viewBox="0 0 ${WIN.W} ${WIN.H}" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="sea${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a7ca5"/><stop offset="1" stop-color="#386890"/></linearGradient>
+                  <filter id="deep${uid}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.0032 0.0045" numOctaves="4" seed="23"/><feColorMatrix values="0 0 0 0 0.11  0 0 0 0 0.25  0 0 0 0 0.42  0 0 0 1.7 -0.62"/></filter>
+                  <filter id="shoal${uid}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.008" numOctaves="3" seed="5"/><feColorMatrix values="0 0 0 0 0.55  0 0 0 0 0.74  0 0 0 0 0.86  0 0 0 1.3 -0.62"/></filter>
+                  <filter id="soft"><feGaussianBlur stdDeviation="7"/></filter>
+                </defs>
+                <rect width="${WIN.W}" height="${WIN.H}" fill="url(#sea${uid})"/>
+                <rect width="${WIN.W}" height="${WIN.H}" filter="url(#deep${uid})"/>
+                <rect width="${WIN.W}" height="${WIN.H}" filter="url(#shoal${uid})" opacity="0.55"/>
+                <g class="world"></g><g class="hov" pointer-events="none"></g><g class="hits"></g>
+              </svg>
+              <div class="chart-tools">
+                <span class="pair"><button type="button" aria-pressed="true">${icon('globe', 20)}</button><button type="button">${icon('mercator', 20)}</button></span>
+                <button type="button" aria-pressed="true">${icon('smallCraft', 13)}</button><button type="button" aria-pressed="true">${icon('weather', 20)}</button><button type="button">${icon('layers', 20)}</button><button type="button">${icon('ruler', 20)}</button>
+              </div>
+              <div class="pick-band" hidden><div><b>Choosing a target for the strike</b><span class="band-line"></span></div><button type="button" class="cancel">Cancel</button></div>
+              <div class="chart-scale"><span class="zoom"></span><span class="bar-name"></span><i></i></div>
+              <aside class="card">
+                <div class="card-head"><div><h2>${esc(scen.force)}</h2><p>To 29°29′N 178°21′W, 150 nmi, arrives 5 June 1942, 01:55 GMT</p></div><button type="button" class="x">?</button><button type="button" class="x">✕</button></div>
+                <div class="tiles"><div class="tile"><small>Speed</small><b>24 knots</b><small>on 135°</small></div><div class="tile"><small>Fuel</small><b>58%</b><small>lowest ship</small></div><div class="tile"><small>Aircraft</small><b>237</b><small>ready</small></div></div>
+                <div class="card-functions"><button type="button">${icon('orders', 30)}</button><button type="button" aria-pressed="true">${icon('airOperations', 30)}</button><button type="button">${icon('flightDeck', 7.5)}</button><button type="button">${icon('ships', 9)}</button><button type="button">${icon('supply', 28)}</button><button type="button">${icon('conditions', 30)}</button></div>
+                <div class="card-ships">${[['Akagi', 'Fleet carrier', 61], ['Kaga', 'Fleet carrier', 58], ['Soryu', 'Fleet carrier', 64], ['Hiryu', 'Fleet carrier', 63], ['Haruna', 'Battleship', 71], ['Kirishima', 'Battleship', 70], ['Tone', 'Heavy cruiser', 66], ['Chikuma', 'Heavy cruiser', 67], ['Nagara', 'Light cruiser', 62]].map(([name, type, fuel]) => `<div class="card-ship"><span>${name}</span><span>${type}</span><span>${fuel}%</span><i></i></div>`).join('')}<div class="card-ship"><span style="text-decoration: none">▸ 12 destroyers</span><span></span><span>59%</span><i></i></div></div>
+              </aside>
+              <section class="sheet">
+                <header><h3>Air operations <span class="sheet-of">· ${esc(scen.force)}</span></h3><span class="fold-note">Folded while a target is picked on the chart <button type="button" class="cancel">Back to the order</button></span><button type="button" class="x">?</button><button type="button" class="x">✕</button></header>
+                <div class="sheet-body">
+                  <div class="air-homes"></div>
+                  <div class="air-home"></div>
+                  <div class="air-orders"><div class="order-tabs" role="tablist"><button type="button" role="tab" aria-selected="false">Search</button><button type="button" role="tab" aria-selected="true">Strike</button><button type="button" role="tab" aria-selected="false">Transfer</button></div></div>
+                </div>
+              </section>
+              <div class="over"></div>
+            </div>
+            <div class="log-strip"><i class="mark"></i><span class="msg">Tone's No. 4 aircraft: contact 1 sighted by aircraft: 2 fleet carriers, 5 heavy cruisers.</span><button type="button">All messages</button></div>
+          </div>`)
+        mount.append(win)
+        const main = win.querySelector('.main')
+        const world = main.querySelector('svg.chart .world')
+        const chartHov = main.querySelector('svg.chart .hov')
+        const chartHits = main.querySelector('svg.chart .hits')
+        const over = main.querySelector('.over')
+        const sheet = main.querySelector('.sheet')
+        const band = main.querySelector('.pick-band')
+        let chartPlaces = {}
+        let plot
+        let boardPlaces = {}
+        let boardScale = 1
+
+        const picking = () => option === 'B' && st.open
+        const strike = strikeForm(scen, st, {
+          pickLabel: option === 'A' ? 'Choose target' : 'Choose on chart',
+          pick: () => setOpen(true),
+          changed: () => render(),
+          order: () => {
+            const target = targetOf(scen, st)
+            const ships = [...new Set(scen.squadrons.filter((q) => sent(st, q) > 0).map((q) => q.ship))]
+            for (const ship of ships) {
+              const its = scen.squadrons.filter((q) => q.ship === ship && sent(st, q) > 0)
+              const aircraft = its.reduce((sum, q) => sum + sent(st, q), 0)
+              st.flights.push({ ship, text: `${target.kind === 'contact' ? 'strike' : 'raid'} on ${target.kind === 'contact' ? `contact ${target.n}` : targetName(target, st.target.part)}, ${aircraft} aircraft, fuelling and arming` })
+              for (const q of its) q.ready -= sent(st, q)
+            }
+            st.send = {}
+            render()
+          },
+        })
+        main.querySelector('.air-orders').append(strike.form)
+
+        /** The pick frame: the ring held clear of the card and the folded sheet. */
+        function pickCam() {
+          const ring = ringOf(scen, st)
+          const longest = Math.max(...scen.squadrons.filter((q) => q.ready > 0 && TYPES[q.type].role !== 'fighter').map((q) => TYPES[q.type].radius))
+          const frame = Math.max(ring.r, longest) * 1.15
+          return { cx: 475, cy: 362, s: 292 / frame }
+        }
+        function tween(to) {
+          const from = { ...st.cam }
+          const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          const began = performance.now()
+          const step = (now) => {
+            const k = still ? 1 : Math.min(1, (now - began) / 380)
+            const e = k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2
+            st.cam = { cx: from.cx + (to.cx - from.cx) * e, cy: from.cy + (to.cy - from.cy) * e, s: from.s + (to.s - from.s) * e }
+            renderChart()
+            if (k < 1) requestAnimationFrame(step)
+          }
+          requestAnimationFrame(step)
+        }
+        function setOpen(open) {
+          st.open = open
+          st.hover = undefined
+          st.choice = undefined
+          if (option === 'B') tween(open ? pickCam() : NORMAL_CAM)
+          render()
+        }
+
+        function renderChart() {
+          const drawn = chartWorld(scen, st, st.cam, WIN.W, WIN.H, picking())
+          world.innerHTML = drawn.html
+          chartHits.innerHTML = drawn.hits
+          chartPlaces = drawn.places
+          const nmi = st.cam.s > 0.6 ? 100 : 200
+          main.querySelector('.chart-scale .zoom').textContent = `Zoom ${Math.round(st.cam.s * 60)}`
+          main.querySelector('.chart-scale .bar-name').textContent = `${fmtNmi(nmi)} · ${Math.round(nmi * 1.852)} km`
+          main.querySelector('.chart-scale i').style.width = `${(nmi * st.cam.s).toFixed(0)}px`
+          renderHover()
+        }
+
+        function renderSheetLeft() {
+          const homes = [...new Set(scen.squadrons.map((q) => q.ship))]
+          const count = (ship) => scen.squadrons.filter((q) => q.ship === ship).reduce((sum, q) => sum + q.ready, 0)
+          main.querySelector('.air-homes').innerHTML = `<button type="button" role="switch" class="staff-toggle" aria-checked="false">${staffMark(scen.side)}<span>All ships</span></button>`
+            + homes.map((ship) => `<button type="button" data-home="${ship}" aria-pressed="${ship === st.home}"><span>${ship}</span><span class="air-home-count">${count(ship)}</span><span class="mark-room"></span></button>`).join('')
+            + scen.others.map(([ship, ready]) => `<button type="button"><span>${ship}</span><span class="air-home-count">${ready}</span><span class="mark-room"></span></button>`).join('')
+          const its = scen.squadrons.filter((q) => q.ship === st.home)
+          const icons = its.flatMap((q) => Array.from({ length: q.ready }, () => roleSvg(TYPES[q.type].role, 13))).join('')
+          const flights = [{ ship: st.home, text: 'combat air patrol, 6 aircraft, on station', verb: 'Recall' }, ...st.flights.map((flight) => ({ ...flight, verb: 'Cancel' }))]
+          main.querySelector('.air-home').innerHTML = `
+            <h4>${st.home}<button type="button" role="switch" class="staff-toggle" aria-checked="false">${staffMark(scen.side)}<span>Staff runs air operations</span></button></h4>
+            <table class="sq"><thead><tr><th>Squadron</th><th>Aircraft</th><th>Crews</th><th class="n">Ready</th><th class="n">Aloft</th><th class="n">Strength</th></tr></thead>
+            <tbody>${its.map((q) => `<tr><td>${esc(q.name)}</td><td><span class="air-type">${roleSvg(TYPES[q.type].role)}${TYPES[q.type].short}</span></td><td>${q.crews}</td><td class="n">${q.ready}</td><td class="n">${q.aloft}</td><td class="n">${q.strength}</td></tr>`).join('')}</tbody></table>
+            <p class="air-ready">${icons}</p>
+            <label class="field"><span>Fighters aloft</span><input type="number" value="6" min="0"></label>
+            <h4 class="plain">Flights</h4>
+            <ul class="air-flights">${flights.map((flight) => `<li><span>${esc(flight.ship)}: ${esc(flight.text)}</span><button type="button">${flight.verb}</button></li>`).join('')}</ul>`
+        }
+
+        function renderPlot() {
+          plot?.remove()
+          plot = undefined
+          if (option !== 'A' || !st.open) return
+          const board = boardSvg(scen, st, uid)
+          boardPlaces = board.places
+          boardScale = board.s
+          const ring = ringOf(scen, st)
+          const note = ring.kind === 'bombers' ? `Held in by the ${plural(ring.type)}` : ring.kind === 'fighters' ? `No bombers in "Send"` : `Nothing in "Send" yet`
+          const rows = scen.targets.map((target) => ({ target, verdict: judge(scen, st, target) })).sort((a, b) => Number(b.verdict.ok) - Number(a.verdict.ok) || distOf(a.target.arr) - distOf(b.target.arr)).map(({ target, verdict }) => {
+            const chosen = st.target?.id === target.id
+            const name = `<span class="nm"><b>${esc(targetName(target))}</b>${target.kind === 'contact' && verdict.ok ? ` <span>· ${esc(target.what)}</span>` : ''}${chosen ? '<span class="is">target</span>' : ''}</span>`
+            const right = !verdict.ok ? esc(verdict.brief)
+              : target.kind === 'base' ? `${where(target.arr)} ${target.parts.map((part) => `<button type="button" data-part="${part}">${PARTS[part].label}</button>`).join('')}`
+                : `${where(target.arr)} at arrival · ${target.held ? 'now' : `${chartAge(target.seenMin)} ago`}`
+            return `<li class="${verdict.ok ? 'ok' : 'no'}" data-t="${target.id}">${inlineMark(target, 16)}${name}<span class="rt">${right}</span></li>`
+          }).join('')
+          plot = el(`
+            <div class="plot" role="dialog" aria-label="Choose target">
+              <header><h3>Choose target <span class="sheet-of">· ${esc(scen.force)}'s strike</span></h3><button type="button" class="x close" aria-label="Close">✕</button></header>
+              <div class="board">${board.html}
+                <div class="ring-note"><b>${esc(ring.label.replace(/ (\d)/, ': $1'))}</b>${esc(note)}</div>
+                <div class="key"><span><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="rgba(243,208,137,0.16)" stroke="#f3d089" stroke-width="1.5"/></svg>in reach</span><span><svg width="16" height="16" viewBox="0 0 16 16" opacity="0.5"><path d="${diamond(8, 8, 5.5)}" fill="#7a2a1f" stroke="${ENEMY}" stroke-width="1.7"/></svg>out of reach</span><span><svg width="16" height="16" viewBox="0 0 16 16"><path d="M1.500 8H8" stroke="${ENEMY}" stroke-width="1.5" stroke-dasharray="1.5 3" stroke-linecap="round"/><path d="M9 5l6 6m0 -6l-6 6" stroke="${ENEMY}" stroke-width="1.5"/></svg>where it will be at arrival</span></div>
+              </div>
+              <ul class="t-list">${rows}</ul>
+            </div>`)
+          main.append(plot)
+        }
+
+        /** What follows the pointer: the line a strike would fly, the target's card, and a base's choice. */
+        function renderHover() {
+          const onBoard = option === 'A'
+          const layer = onBoard ? plot?.querySelector('svg .hov') : chartHov
+          const host = onBoard ? plot?.querySelector('.board') : over
+          host?.querySelectorAll('.tipcard, .choice').forEach((node) => node.remove())
+          if (onBoard) chartHov.innerHTML = ''
+          if (!layer || !host) return
+          layer.innerHTML = ''
+          plot?.querySelectorAll('.t-list li').forEach((row) => row.classList.toggle('hov', row.dataset.t === st.hover))
+          if (!st.open) return
+          const places = onBoard ? boardPlaces : chartPlaces
+          const size = onBoard ? { W: 528, H: 430, cx: 264, cy: 215 } : { W: WIN.W, H: WIN.H, cx: st.cam.cx, cy: st.cam.cy }
+          const id = st.choice ?? st.hover
+          const target = scen.targets.find((t) => t.id === id)
+          const place = places[id]
+          if (!target || !place) return
+          const verdict = judge(scen, st, target)
+          if (verdict.ok && !place.far) {
+            // The way the strike would fly: from the force to where the target will be.
+            const scale = onBoard ? boardScale : st.cam.s
+            const ax = size.cx + target.arr.x * scale
+            const ay = size.cy - target.arr.y * scale
+            layer.innerHTML = `<path d="M${size.cx} ${size.cy}L${ax.toFixed(1)} ${ay.toFixed(1)}" stroke="#f3d089" stroke-width="1.5"/><circle cx="${place.x.toFixed(1)}" cy="${place.y.toFixed(1)}" r="15.5" fill="none" stroke="#f3d089" stroke-width="2.5"/>`
+          }
+          const left = place.x > size.W * 0.56
+          const below = place.y < 150
+          const style = `${left ? `right: ${(size.W - place.x + 22).toFixed(0)}px` : `left: ${(place.x + 22).toFixed(0)}px`}; ${below ? `top: ${(place.y + 8).toFixed(0)}px` : `bottom: ${(size.H - place.y + 8).toFixed(0)}px`}`
+          if (st.choice) {
+            host.append(el(`<div class="choice" style="${style}"><h4>${esc(target.name)}<span>${where(target.at)}</span></h4>${target.parts.map((part) => `<button type="button" data-part="${part}" data-t="${target.id}"><b>${PARTS[part].label}</b><small>${PARTS[part].line}</small></button>`).join('')}</div>`))
+          } else host.append(el(`<div class="tipcard" style="${style}">${tipHtml(scen, st, target)}</div>`))
+        }
+
+        function render() {
+          main.classList.toggle('picking', picking())
+          sheet.classList.toggle('folded', picking())
+          band.hidden = !picking()
+          if (picking()) {
+            const ring = ringOf(scen, st)
+            const aircraft = scen.squadrons.reduce((sum, q) => sum + sent(st, q), 0)
+            band.querySelector('.band-line').innerHTML = `${aircraft > 0 ? `${aircraft} aircraft in "Send"` : 'Nothing in "Send" yet'} · reach ${fmtNmi(ring.r)}, the ${esc(plural(ring.type))}' radius · <kbd>Esc</kbd> cancels`
+          }
+          renderSheetLeft()
+          strike.refresh()
+          renderPlot()
+          renderChart()
+        }
+
+        // Pointer and keys.
+        function pickFrom(event) {
+          const part = event.target.closest('[data-part]')
+          const hit = event.target.closest('[data-t]')
+          if (!st.open || !hit) {
+            if (st.choice && !event.target.closest('.choice')) {
+              st.choice = undefined
+              renderHover()
+            }
+            return
+          }
+          const target = scen.targets.find((t) => t.id === hit.dataset.t)
+          if (!judge(scen, st, target).ok) return
+          if (target.kind === 'base' && !part) {
+            st.choice = st.choice === target.id ? undefined : target.id
+            renderHover()
+            return
+          }
+          choose(scen, st, target.id, part?.dataset.part)
+          setOpen(false)
+        }
+        main.addEventListener('click', (event) => {
+          if (event.target.closest('.cancel, .close')) return setOpen(false)
+          const home = event.target.closest('[data-home]')
+          if (home) {
+            st.home = home.dataset.home
+            return renderSheetLeft()
+          }
+          pickFrom(event)
+        })
+        main.addEventListener('mouseover', (event) => {
+          const hit = event.target.closest('[data-t]')
+          const id = hit && !hit.closest('.choice') ? hit.dataset.t : undefined
+          if (id === st.hover || st.choice) return
+          st.hover = id
+          renderHover()
+        })
+        main.addEventListener('mouseleave', () => {
+          if (st.hover === undefined) return
+          st.hover = undefined
+          renderHover()
+        })
+        // A disabled control says why.
+        let tooltip
+        win.addEventListener('mouseover', (event) => {
+          const host = event.target.closest('[data-tip]')
+          tooltip?.remove()
+          tooltip = undefined
+          if (!host || !host.dataset.tip) return
+          const scale = win.getBoundingClientRect().width / 1400
+          const box = host.getBoundingClientRect()
+          const frame = win.getBoundingClientRect()
+          tooltip = el(`<div class="tooltip" style="right: ${((frame.right - box.right) / scale).toFixed(0)}px; bottom: ${((frame.bottom - box.top) / scale + 6).toFixed(0)}px">${esc(host.dataset.tip)}</div>`)
+          win.append(tooltip)
+        })
+
+        win.addEventListener('mouseleave', () => {
+          tooltip?.remove()
+          tooltip = undefined
+        })
+
+        const steps = {
+          before() {
+            st.send = {}
+            st.target = undefined
+            setOpen(false)
+          },
+          open() {
+            st.target = undefined
+            fill(scen, st)
+            setOpen(true)
+          },
+          chosen() {
+            st.target = undefined
+            fill(scen, st)
+            for (const q of scen.squadrons) if (q.type === 'b5n2') delete st.send[q.id]
+            choose(scen, st, 'c1')
+            setOpen(false)
+          },
+        }
+        for (const [name, step] of Object.entries(steps)) {
+          steps[name] = () => {
+            // Each step starts from the morning as it was: nothing ordered yet.
+            st.flights = []
+            for (const q of scen.squadrons) q.ready = q.ready0
+            step()
+            strike.form.querySelector('.sq-well').scrollTop = 0
+          }
+        }
+        render()
+        return { st, steps, close: () => (st.choice ? ((st.choice = undefined), renderHover()) : st.open && setOpen(false)) }
+      }
+
+      // ---------- the page ----------
+      /** The windows are drawn 1,400 wide and scaled down to the page where it is narrower. */
+      function fitWindows() {
+        for (const wrap of document.querySelectorAll('.win-wrap')) {
+          const scale = Math.min(1, wrap.clientWidth / 1400)
+          const win = wrap.querySelector('.win')
+          win.style.transform = `scale(${scale})`
+          wrap.style.height = `${800 * scale}px`
+        }
+      }
+
+      const windows = { A: gameWindow(document.getElementById('winA'), 'A'), B: gameWindow(document.getElementById('winB'), 'B') }
+      for (const bar of document.querySelectorAll('.steps')) {
+        const option = bar.dataset.for
+        const names = { before: 'Before a target is chosen', open: option === 'A' ? 'The plot open' : 'Picking on the chart', chosen: 'A target chosen' }
+        for (const [step, name] of Object.entries(names)) {
+          const button = el(`<button type="button" data-step="${step}">${name}</button>`)
+          button.addEventListener('click', () => windows[option].steps[step]())
+          bar.append(button)
+        }
+      }
+      windows.A.steps.open()
+      windows.B.steps.open()
+      // Escape goes to the picture last pointed at or typed in, as it would to the one game.
+      let lastUsed
+      for (const [option, id] of [['A', 'winA'], ['B', 'winB']]) {
+        for (const kind of ['pointerenter', 'pointerdown', 'focusin']) document.getElementById(id).addEventListener(kind, () => (lastUsed = option))
+      }
+      document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape') return
+        for (const each of lastUsed ? [windows[lastUsed]] : Object.values(windows)) each.close()
+      })
+      window.addEventListener('resize', fitWindows)
+      fitWindows()
+
+      // As it is now: the list, and what it doesn't say.
+      {
+        const st = { send: {} }
+        fill(JAPAN, st)
+        const lines = []
+        for (const target of JAPAN.targets.filter((t) => t.kind === 'contact')) lines.push([`Contact ${target.n}: ${target.what} (${where(target.at)})`, target])
+        for (const target of JAPAN.targets.filter((t) => t.kind === 'base')) for (const part of target.parts) lines.push([`${target.name} ${part === 'ships' ? 'harbour' : 'airfield'} (${where(target.at)})`, target])
+        const says = (target) => {
+          const verdict = judge(JAPAN, st, target)
+          if (verdict.ok) return ['', target.kind === 'contact' && target.course !== undefined ? `Can be hit. She will be ${where(target.arr)} off when a strike gets there.` : 'Can be hit.']
+          if (target.id === 'c1') return ['bad', `${fmtNmi(distOf(target.arr))} off when a strike gets there, past the B5N2s' 250: an order with them in it is refused.`]
+          if (target.id === 'c3') return ['bad', `Past the bombers altogether (${fmtNmi(distOf(target.arr))} at arrival); only the fighters reach her.`]
+          if (target.id === 'c4') return ['bad', 'Last seen 9 hours ago. A strike would fly to empty sea.']
+          return ['bad', `${fmtNmi(distOf(target.arr))} off, past every squadron, fighters included. Listed because it is within 1,000.`]
+        }
+        document.getElementById('nowList').innerHTML = `<span class="dd first">Choose a target</span><span class="say"></span>` + lines.map(([text, target], index) => {
+          const [tone, say] = says(target)
+          return `<span class="dd${index === lines.length - 1 ? ' last' : ''}">${esc(text)}</span><span class="say ${tone}">${esc(say)}</span>`
+        }).join('')
+      }
+
+      // At Balboa: the choice with its third line.
+      document.getElementById('balboa').append(el(`<div class="choice" style="left: 0; top: 0"><h4>Balboa<span>212 nmi, 064°</span></h4>${['airfield', 'ships', 'locks'].map((part) => `<button type="button"><b>${PARTS[part].label}</b><small>${PARTS[part].line}</small></button>`).join('')}</div>`))
+
+      // The Strike tab in its states.
+      {
+        const states = [
+          { title: 'Before a target is chosen.', note: 'Every squadron can be given a number; "Order strike" waits for a target.', scen: JAPAN, set: () => {} },
+          { title: 'Midway airfield: everything reaches.', note: 'The B5N2s have 12 nmi to spare. "Fill with all ready" has sent every bomber and half the fighters, as it does now.', scen: JAPAN, set: (scen, st) => { choose(scen, st, 'midway', 'airfield'); fill(scen, st) } },
+          { title: 'Contact 1: the B5N2s fall short.', note: 'Their four rows are dimmed in place with how far short, and their "Send" is disabled.', scen: JAPAN, set: (scen, st) => { choose(scen, st, 'c1'); fill(scen, st) } },
+          { title: 'Task Force 16: the escort falls short.', note: 'The American carriers: the F4F-4s reach 200 nmi and the TBD-1s 150, so only the dive bombers go, and the line under the table says they go alone.', scen: AMERICA, set: (scen, st) => { choose(scen, st, 'k1'); fill(scen, st) } },
+        ]
+        for (const state of states) {
+          const scen = { ...state.scen, squadrons: state.scen.squadrons.map((q) => ({ ...q })) }
+          const st = { send: {}, target: undefined }
+          state.set(scen, st)
+          const figure = el(`<figure class="state"><figcaption><b>${esc(state.title)}</b> ${esc(state.note)}</figcaption><div class="slab g" inert></div></figure>`)
+          figure.querySelector('.slab').append(strikeForm(scen, st, {}).form)
+          document.getElementById('states').append(figure)
+        }
+      }
+
+      // The order button's looks, each beside real switches.
+      {
+        const looks = [
+          ['Now.', 'as now', 'Gold lettering on dark brass with a brass edge: the same rule as a switch that is on.'],
+          ['1. Bright steel.', '1 Bright steel', 'Lighter, bolder and more raised than any other button on the form, and no colour at all. Brass keeps one meaning.'],
+          ['2. Brass plate.', '2 Brass plate', 'Solid brass with dark lettering. No switch is ever solid; but it is still gold.'],
+          ['3. Blue.', '3 Blue', 'The blue the chart gives the player\'s own forces: "yours to order". A second accent colour for the interface to carry.'],
+        ]
+        const pick = document.getElementById('lookPick')
+        looks.forEach(([name, short, line], look) => {
+          const figure = el(`
+            <figure><figcaption><b>${esc(name)}</b> ${esc(line)}</figcaption>
+              <div class="slab g as-${look}">
+                <div class="on"><div class="grp"><small class="cap">Switches</small><button type="button" role="switch" class="staff-toggle" aria-checked="true">${staffMark('japan')}<span>Staff runs air operations</span></button><button type="button" role="switch" class="staff-toggle" aria-checked="false">${staffMark('japan')}<span>Staff runs air operations</span></button></div>
+                <div class="grp"><small class="cap">Chosen</small><div class="order-tabs" style="margin: 0"><button type="button" aria-selected="false">Search</button><button type="button" aria-selected="true">Strike</button><button type="button" aria-selected="false">Transfer</button></div><button type="button" aria-pressed="true">Akagi</button><button type="button">Kaga</button></div>
+                <div class="grp"><small class="cap">Clock</small><div class="telegraph"><button type="button" class="telegraph-stop">Stop</button><button type="button" aria-pressed="true">1 min<small>a second</small></button><button type="button">10 min<small>a second</small></button></div></div></div>
+                <div class="order"><small class="cap">An order, able and disabled</small><div class="grp"><button type="button">Fill with all ready</button><button type="button" class="act">Order strike</button><button type="button" class="act" disabled>Order strike</button></div></div>
+              </div>
+            </figure>`)
+          document.getElementById('looks').append(figure)
+          const button = el(`<button type="button" aria-pressed="${look === 1}">${esc(short)}</button>`)
+          button.addEventListener('click', () => {
+            document.body.className = `look-${look}`
+            pick.querySelectorAll('button').forEach((each) => each.setAttribute('aria-pressed', String(each === button)))
+          })
+          pick.append(button)
+        })
+      }
+
+    </script>
+  </body>
+</html>
