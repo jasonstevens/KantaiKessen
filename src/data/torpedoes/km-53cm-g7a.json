@@ -1,0 +1,23 @@
+{
+  "name": "53.3 cm G7a (T1)",
+  "navy": "germany",
+  "diameterMm": 533,
+  "warheadKg": 280,
+  "settings": [
+    {
+      "knots": 40,
+      "rangeYards": 8750
+    },
+    {
+      "knots": 30,
+      "rangeYards": 15300
+    }
+  ],
+  "wake": "visible",
+  "faults": [],
+  "sources": [
+    "NavWeaps (navweaps.com), \"Torpedoes of Germany\" (read 12 December 2026): G7a (T1), 280 kg (617 lb) of Hexanite (other sources give up to 430 kg; NavWeaps believes 280 kg right), 8,000 m (8,750 yards) at 40 knots and 14,000 m (15,300 yards) at 30 knots, a wet-heater engine burning Decalin, used by surface ships and U-boats; a photograph of Tirpitz firing one.",
+    "kbismarck.com, \"Tirpitz\" (read 12 December 2026): eight 53.3 cm tubes in two quadruple mounts."
+  ],
+  "notes": "The 44-knot setting (6,000 m) overloaded the engine and wasn't used early in the war, so it is left out. A steam (wet-heater) torpedo, so her track showed. The pistol failures of 1939-40 were the U-boats' and the electric G7e's chiefly; NavWeaps calls the G7a \"very reliable\" and none is recorded here (UNSURE)."
+}

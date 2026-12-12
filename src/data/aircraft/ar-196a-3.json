@@ -1,0 +1,35 @@
+{
+  "name": "Arado Ar 196 A-3",
+  "navy": "germany",
+  "role": "floatplane",
+  "carrier": false,
+  "from": "1940-12-01",
+  "crew": 2,
+  "cruiseKnots": 135,
+  "maxKnots": 167,
+  "rangeNmi": 580,
+  "radiusNmi": 240,
+  "bombs": {
+    "kg": 50,
+    "count": 2
+  },
+  "fixedGuns": [
+    {
+      "calibreMm": 20,
+      "count": 2
+    },
+    {
+      "calibreMm": 7.92,
+      "count": 1
+    }
+  ],
+  "flexibleGuns": 1,
+  "armour": false,
+  "selfSealingTanks": false,
+  "airCombat": 3,
+  "sources": [
+    "Wikipedia, \"Arado Ar 196\" (read 12 December 2026): the A-3 \"produced from the end of 1940 to autumn 1941\"; the specifications (of the A-5): crew of two, 332 km/h (179 knots), range 1,080 km (580 nm), two 20 mm MG FF/M and one 7.92 mm MG 17 fixed, one flexible rear gun, two 50 kg bombs; \"no match for a fighter\" but \"generally considered the best of its class\" (uncited).",
+    "Wikipedia, \"Bismarck-class battleship\": four Ar 196 and a double-ended catapult in each ship (Gröner, p. 35)."
+  ],
+  "notes": "UNSURE: the A-3's own figures aren't in the article, which gives the A-5's. The A-5's range, guns and bombs are taken; its 179 knots is not, the A-3 being the slower by its heavier fit: 167 knots (310 km/h) is the A-3's top speed from memory. The cruising speed and the radius are judged. \"airCombat\" is a judged rating, as the other float types': two cannon made it a match for patrol bombers, not fighters."
+}

@@ -1,0 +1,25 @@
+{
+  "name": "10.5 cm SK C/33",
+  "navy": "germany",
+  "calibreMm": 105,
+  "barrelLengthCalibres": 65,
+  "shells": [
+    {
+      "kind": "highExplosive",
+      "weightKg": 15.1,
+      "burstingChargeKg": 1.27,
+      "muzzleVelocityMps": 900
+    }
+  ],
+  "roundsPerMinute": 15,
+  "maxRange": {
+    "yards": 19357,
+    "elevationDegrees": 45
+  },
+  "published": [],
+  "sources": [
+    "NavWeaps (navweaps.com), \"German 10.5 cm/65 (4.1\\\") SK C/31, SK C/32, SK C/33\" (read 12 December 2026): 15.1 kg HE L/4,4 with 1.270 kg TNT, 900 m/s, 15 to 18 rounds a minute, 17,700 m (19,357 yards) at 45 degrees, ceiling 12,500 m at 80 degrees; Bismarck's forward four mountings Dop. L. C/31d and the after four C/37, Tirpitz's two C/31d replaced late in 1941 for eight C/37.",
+    "kbismarck.com, \"Bismarck's armament\" (read 12 December 2026)."
+  ],
+  "notes": "In twin mountings of two types, told apart here by neither ship: both elevated to 80 degrees. The rate is the lower end of 15 to 18."
+}

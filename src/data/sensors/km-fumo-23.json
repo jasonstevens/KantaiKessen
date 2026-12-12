@@ -1,0 +1,15 @@
+{
+  "name": "FuMO 23",
+  "navy": "germany",
+  "kind": "radar",
+  "role": "surfaceSearch",
+  "from": "1940-08-24",
+  "surfaceRangeNmi": 12,
+  "airRangeNmi": 15,
+  "sources": [
+    "NavWeaps, \"German Radar Equipment of World War II\" (navweaps.com/Weapons/WNGER_Radar.php, read 12 December 2026): FuMO 23, 368 MHz (81.5 cm), its range not given; Bismarck and Tirpitz had enlarged rangefinder towers \"housing both a FuMO 23 and the optical equipment\", fitted from 1940; Tirpitz's forward and after towers carried it until 12 November 1944.",
+    "Wikipedia, \"Bismarck-class battleship\" and \"German battleship Bismarck\" (read 12 December 2026): FuMO 23 on the front of all three fire-control cupolas by March 1941 (Müllenheim-Rechberg, 1980, pp. 25-26; Garzke, Dulin and Jurens, 2019, pp. 34-37).",
+    "Wikipedia, \"Seetakt radar\" (read 12 December 2026): the Seetakt family's 81.5 cm, 7 kW; a ship-sized target found at up to 22 km, \"more typically half that\"; an aircraft at 500 m found at 28 km."
+  ],
+  "notes": "Its first day is Bismarck's commissioning, 24 August 1940 (UNSURE: NavWeaps says only \"from 1940\"). No range is published for this set: 12 nm for a large ship is the Seetakt's 22 km, and 15 nm for an aircraft its 28 km (UNSURE, both from the family, not the set). Its role is search and ranging; it laid no guns blind."
+}
