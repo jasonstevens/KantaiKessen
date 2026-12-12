@@ -62,6 +62,8 @@ function oilerAt(state: SimState, world: World, side: TaskForce['side'], baseId:
  * failing that, an oiler sent from the base that could meet it nearest. Undefined if there is neither.
  */
 export function proposeOil(state: SimState, world: World, taskForce: TaskForce): OilProposal | undefined {
+  // A force with its tanks as full as a meeting would leave them has nothing to gain from one.
+  if (fuelled(state, world, taskForce)) return undefined
   let best: (OilProposal & { nmi: number }) | undefined
   for (const other of state.taskForces) {
     if (other === taskForce || other.side !== taskForce.side || !isOilerForce(state, world.data, other)) continue

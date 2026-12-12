@@ -12,6 +12,7 @@ import { hourOfConvoys } from './convoy.ts'
 import { decideDryShip, hourOfDryShips } from './dryShip.ts'
 import { TOW_KNOTS, burnTonsPerHour, classOf, hourOfFuel, shipsById } from './fuel.ts'
 import { canMake, fastestToMake, fuelWarning, hourOfFuelWatch, toGo } from './reach.ts'
+import { proposeOil } from './rendezvous.ts'
 
 const world = loadWorld()
 const HOUR = 3600
@@ -139,6 +140,14 @@ describe('a rendezvous for oil', () => {
     // A route from the player calls it off.
     applyCommand(state, world, 'japan', { type: 'SetRoute', taskForceId: second.id, destination: { lat: 30, lon: 165 } })
     expect(second.rendezvous).toBeUndefined()
+  })
+
+  it('is not proposed to a force already as full as a meeting would leave it', () => {
+    const state = december()
+    const striking = force(state, 'Carrier Striking Force')
+    expect(proposeOil(state, world, striking)?.name).toMatch(/Supply Group/)
+    for (const id of striking.shipIds) ship(state, id).fuelTons = classOf(world.data, id)!.fuel.tons
+    expect(proposeOil(state, world, striking)).toBeUndefined()
   })
 
   it('can send an oiler from a base to meet a force', () => {
