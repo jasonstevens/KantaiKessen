@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useRef, useState } from 'react'
+import { type ReactNode, type RefObject, useEffect, useRef, useState } from 'react'
 import { FunctionIcon } from '../symbols/FunctionIcon.tsx'
 import type { Side } from '../../sim/unit/taskForce.ts'
 import type { BaseView, BattleView, ContactView, FlightView, FlotillaView, RaidView, SearchView, SideView, SquadronView, TaskForceView, WeatherChart } from '../../sim/view.ts'
@@ -108,7 +108,8 @@ export function Chart(props: ChartProps) {
   const [, setReliefArrived] = useState(0)
   /** WebGL draws the globe's terrain; without it the chart says so in its place. */
   const [noWebgl] = useState(webglMissing)
-  const [pointer, setPointer] = useState<Position>()
+  /** Tells the readout where the pointer is; the readout keeps it, so a move doesn't draw the chart again. */
+  const showPointerRef = useRef<(at: Position | undefined) => void>(() => undefined)
   const drag = useRef<{ x: number; y: number; moved: boolean; from?: Position | undefined } | undefined>(undefined)
   /** The line last measured: it stays until another is drawn or the ruler is put away. */
   const [ruler, setRuler] = useState<{ from: Position; to: Position }>()
@@ -317,7 +318,7 @@ export function Chart(props: ChartProps) {
         }}
         onPointerMove={event => {
           const at = positionAt(event)
-          setPointer(at)
+          showPointerRef.current(at)
           const dragging = drag.current
           if (!dragging || !view || !settled) return
           const deltaX = event.clientX - dragging.x
@@ -361,7 +362,7 @@ export function Chart(props: ChartProps) {
           const contactId = taskForceId === undefined && layers.has('contacts') ? markAt(event, contacts) : undefined
           onSelect(taskForceId, taskForceId === undefined && contactId === undefined ? baseAt(event) : undefined, contactId)
         }}
-        onPointerLeave={() => setPointer(undefined)}
+        onPointerLeave={() => showPointerRef.current(undefined)}
         onContextMenu={event => {
           event.preventDefault()
           const position = positionAt(event)
@@ -383,8 +384,23 @@ export function Chart(props: ChartProps) {
           </span>
         </div>
       )}
-      {pointer && <div className="chart-readout">{formatPosition(pointer)}</div>}
+      <PointerReadout showRef={showPointerRef} />
       {reading && readingAt && <div className="chart-ruler" role="status" aria-label="Ruler" style={{ left: readingAt.x, top: readingAt.y + 14 }}>{reading.text}</div>}
     </div>
   )
+}
+
+/**
+ * Where the pointer is on the chart, in the corner. It keeps the position itself: held by the chart, each move of the
+ * pointer would draw the whole chart again for a line of text.
+ */
+function PointerReadout({ showRef }: { showRef: RefObject<(at: Position | undefined) => void> }) {
+  const [at, setAt] = useState<Position>()
+  useEffect(() => {
+    showRef.current = setAt
+    return () => {
+      showRef.current = () => undefined
+    }
+  }, [showRef])
+  return at && <div className="chart-readout">{formatPosition(at)}</div>
 }
