@@ -4,7 +4,7 @@ import type { ScenarioChoice, WhatIfChoice } from '../../worker/protocol.ts'
 import { SavesList } from '../save/SavesList.tsx'
 import type { SaveSummary } from '../save/saves.ts'
 import { Logo } from '../shell/Logo.tsx'
-import { WarChoice, type WarChosen, orderedScenarios } from './WarChoice.tsx'
+import { WarChoice, type WarChosen, WhatIfToggle, orderedScenarios } from './WarChoice.tsx'
 import { FrontPhotos } from './FrontPhotos.tsx'
 import { SILHOUETTES } from '../symbols/shipSilhouettes.ts'
 import { whyTip } from '../help/tip.ts'
@@ -95,9 +95,10 @@ export function SetupScreen({ scenarios, whatIfs, onStart, onLoad, onGallery }: 
                 }}
               >
                 <div className="front-new-choice">
-                  <WarChoice scenarios={scenarios} whatIfs={whatIfs} value={value} onChange={setChosen} />
+                  <WarChoice scenarios={scenarios} value={value} onChange={setChosen} />
                 </div>
-                <div className="dialog-buttons">
+                <div className="front-new-buttons">
+                  <WhatIfToggle whatIfs={whatIfs} value={value} onChange={setChosen} />
                   <button type="submit" className="front-go" disabled={!value.scenario} {...whyTip('Start', !value.scenario && 'Choose where the war opens first.')}>Start</button>
                 </div>
               </form>
