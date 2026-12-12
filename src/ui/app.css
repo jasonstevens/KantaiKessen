@@ -810,54 +810,340 @@ dd {
   font-size: 12px;
 }
 
-/* The setup screen. */
-.setup {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
+/* The front page (`src/ui/setup/SetupScreen.tsx`, `doc/interface.md`, "The front page"): period photographs behind
+   the whole screen, printed like a silver-gelatin print (grey with a little sepia, grain, a dark edge and a dark
+   scrim from the left), the logo in their sky, a menu at the lower left over one slot of fixed size, and the
+   photo's archive caption at the lower right in a box that never changes size. */
+.front {
+  --front-ink: #ece6da;
+  --front-dim: #b8b0a2;
+  --front-line: rgba(236, 230, 218, 0.28);
+  position: relative;
   height: 100%;
-  overflow-y: auto;
-  padding: 48px 24px;
+  overflow: auto;
+  background: #111;
+}
+.front-stage {
+  position: relative;
+  min-height: max(100%, 700px);
+  overflow: hidden;
+}
+.front-photos {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.front-print {
+  position: absolute;
+  inset: -3%;
+  transition: opacity 1.6s ease;
+  animation: front-push 30s ease-in-out infinite alternate;
+}
+.front-print.out {
+  opacity: 0;
+}
+.front-print i {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-repeat: no-repeat;
+  filter: grayscale(1) sepia(0.28) contrast(1.1) brightness(0.92);
+}
+@keyframes front-push {
+  from {
+    transform: scale(1.02) translate(0, 0);
+  }
+  to {
+    transform: scale(1.07) translate(-1%, -0.6%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .front-print {
+    animation: none;
+    transition: none;
+  }
+}
+.front-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.22;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.front-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 90% at 60% 45%, transparent 45%, rgba(0, 0, 0, 0.55) 100%),
+    linear-gradient(90deg, rgba(10, 12, 14, 0.78) 0, rgba(10, 12, 14, 0.45) 30%, transparent 55%);
 }
 
-.setup .logo {
-  gap: 22px;
-  font-size: 62px;
+.front-head {
+  position: absolute;
+  left: clamp(16px, 4vw, 56px);
+  top: clamp(20px, 5vh, 52px);
+}
+.front .logo {
+  gap: 18px;
+  font-size: clamp(36px, 5vw, 58px);
   line-height: 1;
   letter-spacing: 0.2em;
+  color: var(--front-ink);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.6);
+}
+.front .logo img {
+  width: clamp(64px, 8vw, 96px);
+  height: auto;
+  filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.5));
+}
+.front-lead {
+  margin: 10px 0 0;
+  color: var(--front-dim);
+  font: 700 19px/1.2 'Saira Extra Condensed', system-ui, sans-serif;
+  letter-spacing: 0.14em;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
 }
 
-.setup .logo img {
-  width: 120px;
-  height: 120px;
+.front-menu {
+  position: absolute;
+  left: clamp(16px, 4vw, 56px);
+  bottom: clamp(24px, 7vh, 72px);
+  display: grid;
+  gap: 2px;
+  width: min(520px, calc(100% - 32px));
 }
-
-.setup-lead {
-  margin: 0 0 8px;
-  color: var(--ink-dim);
+.front-menu [role='tablist'] {
+  display: grid;
+  gap: 2px;
 }
-
-.setup-card {
-  width: 420px;
-  max-width: 100%;
-  padding: 16px 18px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-}
-
-.setup-card.wide {
-  width: 760px;
-}
-
-.setup-card h2 {
-  margin: 0 0 12px;
-  font-size: 15px;
-}
-
-.setup-card .field select {
+button.front-item {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
   width: 100%;
+  min-height: 44px;
+  padding: 4px 0;
+  cursor: pointer;
+  font: 700 34px/1 'Saira Extra Condensed', system-ui, sans-serif;
+  letter-spacing: 0.05em;
+  color: var(--front-ink);
+  opacity: 0.72;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+}
+button.front-item small {
+  overflow: hidden;
+  font: 400 14px/1.2 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  letter-spacing: 0;
+  color: var(--front-dim);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+/* A brass rule before the item that is chosen or under the pointer; its room is always kept. */
+button.front-item::before {
+  content: '';
+  flex: none;
+  align-self: center;
+  width: 18px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s;
+}
+button.front-item:enabled:hover,
+button.front-item:focus-visible,
+button.front-item[aria-selected='true'] {
+  opacity: 1;
+}
+button.front-item:enabled:hover::before,
+button.front-item[aria-selected='true']::before {
+  transform: none;
+}
+button.front-item[aria-selected='true'] {
+  color: var(--accent);
+}
+button.front-item:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+button.front-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* One slot, the same size whatever the menu shows in it. */
+.front-slot {
+  height: 272px;
+  margin-top: 14px;
+  padding: 16px 18px;
+  background: rgba(16, 18, 20, 0.66);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--front-line);
+  border-radius: 4px;
+  overflow: hidden;
+  color: var(--front-ink);
+}
+.front-slot > [role='tabpanel']:not([hidden]) {
+  height: 100%;
+}
+.front-new {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+}
+.front-new-choice {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+.front-slot .field span {
+  color: var(--front-dim);
+}
+.front-slot .field select {
+  flex: 0 1 350px;
+  min-width: 0;
+  min-height: 32px;
+  padding: 4px 6px;
+  color: var(--front-ink);
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--front-line);
+  border-radius: 3px;
+}
+button.front-go {
+  min-height: 40px;
+  padding: 8px 24px;
+  font: 700 20px/1 'Saira Extra Condensed', system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  color: #1a1408;
+  background: var(--accent);
+  box-shadow: none;
+  text-shadow: none;
+  border: 0;
+  border-radius: 3px;
+}
+button.front-go:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.front-saves:not([hidden]) {
+  overflow: auto;
+}
+.front-saves .saves {
+  font-size: 13px;
+}
+.front-slot button.setup-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: center;
+  align-items: center;
+  gap: 18px 20px;
+  width: 100%;
+  height: 100%;
+  padding: 18px 22px;
+  text-align: left;
+  background: rgba(0, 0, 0, 0.28);
+  box-shadow: none;
+  text-shadow: none;
+  border: 1px solid var(--front-line);
+  border-radius: 4px;
+}
+.front-slot button.setup-gallery:hover {
+  border-color: var(--accent);
+}
+
+/* The photo's caption, typed like the back of an archive print, and a date for each photo: the current one fills as
+   it plays (and stops while the pointer holds it), and a click goes to it. */
+.front-reel {
+  position: absolute;
+  right: clamp(16px, 3vw, 40px);
+  bottom: clamp(16px, 3vh, 28px);
+  display: grid;
+  gap: 4px;
+  width: min(460px, calc(100% - 32px));
+  padding: 8px 12px 6px;
+  background: rgba(14, 14, 12, 0.62);
+  border-left: 2px solid var(--accent);
+}
+.front-caption {
+  height: calc(4 * 1.45em);
+  margin: 0;
+  overflow: hidden;
+  font: 13px/1.45 'Courier New', Courier, ui-monospace, monospace;
+  color: #e9e2d2;
+}
+.front-caption b {
+  font-weight: 400;
+  color: #fff;
+}
+.front-ticks {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+.front-ticks button {
+  all: unset;
+  box-sizing: border-box;
+  display: grid;
+  gap: 5px;
+  min-height: 30px;
+  padding: 6px 0 2px;
+  cursor: pointer;
+  font: 12px/1 'Courier New', Courier, ui-monospace, monospace;
+  color: var(--front-dim);
+  text-align: center;
+}
+.front-ticks button::before {
+  content: '';
+  height: 2px;
+  background-color: rgba(236, 230, 218, 0.3);
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-repeat: no-repeat;
+  background-size: 0 100%;
+}
+.front-ticks button.seen::before {
+  background-size: 100% 100%;
+}
+.front-ticks button[aria-current='true'] {
+  color: var(--front-ink);
+}
+.front-ticks button[aria-current='true']::before {
+  animation: front-tick var(--front-dwell) linear forwards;
+}
+.front-ticks.held button[aria-current='true']::before {
+  animation-play-state: paused;
+}
+.front-ticks button:hover {
+  color: var(--front-ink);
+}
+.front-ticks button:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+}
+@keyframes front-tick {
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+/* A narrow window stacks the logo, the menu and the caption down the photo, and scrolls. */
+@media (max-width: 1100px) {
+  .front-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: 24px 16px;
+  }
+  .front-head,
+  .front-menu,
+  .front-reel {
+    position: relative;
+    inset: auto;
+  }
 }
 
 /* Ship type silhouettes. */
@@ -2053,7 +2339,6 @@ button.link {
 .forces,
 .log,
 .log-drawer,
-.setup-card,
 .dialog,
 .alert,
 .banner {
@@ -2072,7 +2357,6 @@ button.link {
 .panel,
 .sheet,
 .dialog,
-.setup-card,
 .alert {
   box-shadow: var(--raise), 0 3px 10px rgba(0, 0, 0, 0.5);
 }
@@ -2109,11 +2393,6 @@ button:focus-visible {
 
 /* The ship gallery (`src/ui/gallery/`): an index of classes down the left, the open entry on the right, each
    scrolling on its own. The plan lies on its paper, the game's drawing on the sea. */
-.setup-gallery p {
-  margin: 0 0 10px;
-  color: var(--ink-dim);
-}
-
 .gallery {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
@@ -3256,19 +3535,7 @@ button:focus-visible {
   }
 }
 
-/* The front page's way into the ship gallery: one large button, a line of ships over its name. */
-button.setup-gallery {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 14px 20px;
-  width: 760px;
-  max-width: 100%;
-  padding: 22px 26px 20px;
-  text-align: left;
-  border-radius: 6px;
-  box-shadow: var(--raise), 0 3px 10px rgba(0, 0, 0, 0.5);
-}
+/* The front page's way into the ship gallery: one large button in its slot, a line of ships over its name. */
 .setup-gallery-line {
   grid-column: 1 / -1;
   width: 100%;
@@ -3283,7 +3550,7 @@ button.setup-gallery {
 .setup-gallery-words strong {
   color: var(--pressed-ink);
   font-family: 'Saira Extra Condensed', system-ui, sans-serif;
-  font-size: 34px;
+  font-size: 28px;
   line-height: 1;
   letter-spacing: 0.02em;
 }
@@ -3300,9 +3567,6 @@ button.setup-gallery {
 }
 button.setup-gallery:hover .setup-gallery-line {
   opacity: 1;
-}
-button.setup-gallery:hover {
-  border-color: var(--accent);
 }
 
 /* Flags, and where they fly. */

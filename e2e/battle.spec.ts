@@ -45,7 +45,8 @@ async function loadWar(page: Page, state: SimState, side: Side, name: string): P
     { saved: state, savedSide: side, savedName: name },
   )
   await page.reload()
-  await page.getByRole('region', { name: 'Saved games' }).getByRole('row').filter({ hasText: name }).getByRole('button', { name: 'Load' }).click()
+  await page.getByRole('tab', { name: 'Saved games' }).click()
+  await page.getByRole('tabpanel', { name: 'Saved games' }).getByRole('row').filter({ hasText: name }).getByRole('button', { name: 'Load' }).click()
   await expect(page.locator('.clock')).toBeVisible()
 }
 

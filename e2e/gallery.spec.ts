@@ -2,7 +2,8 @@ import { expect, test } from '@playwright/test'
 
 test('the ship gallery shows a class beside her plan, finds her by a ship, and closes to the setup screen', async ({ page }) => {
   await page.goto('/')
-  await page.getByRole('button', { name: 'Ship gallery' }).click()
+  await page.getByRole('tab', { name: 'Ship gallery' }).click()
+  await page.getByRole('button', { name: 'Open the ship gallery' }).click()
   const index = page.getByRole('navigation', { name: 'Classes' })
 
   // A ship's name finds her class.
