@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { CHART_EAST, CHART_NORTH, CHART_SOUTH } from '../../sim/world/extent.ts'
 import { distanceNmi } from '../../sim/world/geometry.ts'
-import { type ChartView, clampCamera, initialCamera, panBy, project, unproject, zoomAbout } from './projection.ts'
+import { type ChartView, clampCamera, globeRadius, initialCamera, morphCamera, panBy, project, unproject, zoomAbout } from './projection.ts'
 
 const size = { width: 1440, height: 856 }
 const tokyo = { lat: 35.45, lon: 139.8 }
@@ -72,6 +72,23 @@ describe('the chart\'s projections', () => {
     expect(project(globe, { lat: 20, lon: 70 })).toBeUndefined()
     expect(project(globe, guadalcanal)).toEqual({ x: size.width / 2, y: size.height / 2 })
     expect(unproject(globe, 5, 5)).toBeUndefined()
+  })
+
+  it('lets the globe shrink no further than the canvas\'s shorter side', () => {
+    const furthest: ChartView = { camera: clampCamera({ ...guadalcanal, scale: 0 }, size, true), size, blend: 1 }
+    expect(globeRadius(furthest) * 2).toBeCloseTo(Math.min(size.width, size.height), 6)
+  })
+
+  it('eases the zoom through the morph from the flat chart zoomed right out, so the globe doesn\'t jump as it settles', () => {
+    const from = mercator.camera
+    expect(morphCamera(from, size, 0).scale).toBeCloseTo(from.scale, 9)
+    expect(morphCamera(from, size, 1).scale).toBeCloseTo(clampCamera(from, size, true).scale, 9)
+    let previous = from.scale
+    for (let step = 1; step <= 50; step++) {
+      const scale = morphCamera(from, size, step / 50).scale
+      expect(Math.abs(scale - previous)).toBeLessThan(previous * 0.05)
+      previous = scale
+    }
   })
 
   it('carries every position smoothly through the morph', () => {

@@ -76,6 +76,11 @@
   - The globe (orthographic, centred on the middle of the view and turning as it is dragged) shows sizes as they
     are wherever it is looked at, and great circles near its centre as nearly straight, but only the half of the
     Earth that faces the viewer.
+  - Zoomed out as far as it goes, the globe just fills the canvas's shorter side, touching its top and bottom on a
+    wide window (the user, 12 December 2026, of the old limit, a globe 84% of that side: "Can we reduce the distance
+    that we can zoom away from the globe please? It's probably a little bit far"; `SMALLEST_GLOBE`). The flat chart
+    can zoom out further than that, so through a morph from it the zoom eases to the globe's furthest rather than
+    jumping as the morph ends.
   - A camera's scale is pixels to a degree of arc at the centre of the view, true in both, so the centre of the
     view is the same size before and after a morph. Close in, the two look the same.
   - Everything drawn or picked goes through `src/ui/chart/projection.ts` (`project`, `unproject`), never Mercator

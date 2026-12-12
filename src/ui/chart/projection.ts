@@ -50,8 +50,11 @@ const CHART_HEIGHT = CHART_BOTTOM - CHART_TOP
 /** The closest zoom, in pixels to a degree: about half a metre to a pixel, so a 200-metre ship is some 350 pixels long. */
 export const MAX_SCALE = 200000
 
-/** The globe is never smaller than this share of the canvas's shorter side, as its radius. */
-const SMALLEST_GLOBE = 0.42
+/**
+ * The globe is never smaller than this share of the canvas's shorter side, as its radius: zoomed out as far as it
+ * goes, it just fills that side (the user, 12 December 2026, of the old 0.42: "probably a little bit far").
+ */
+const SMALLEST_GLOBE = 0.5
 
 function mix(from: number, to: number, amount: number): number {
   return from + (to - from) * amount
@@ -206,6 +209,15 @@ export function clampCamera(camera: Camera, size: Size, globe: boolean): Camera 
     lon: fromChartLon(clamp(chartLon(camera.lon), CHART_WEST + halfWidth, CHART_EAST - halfWidth)),
     scale: perLon / Math.cos(lat * RADIANS),
   }
+}
+
+/**
+ * The camera shown mid-morph: its zoom eases from what the projection morphed from allows to what the one morphed to
+ * does, so it doesn't jump as the morph ends where the two disagree (the flat chart zoomed out further than the globe
+ * may be). The blend is the eased one, 0 in Mercator and 1 on the globe.
+ */
+export function morphCamera(camera: Camera, size: Size, blend: number): Camera {
+  return { ...camera, scale: mix(clampCamera(camera, size, false).scale, clampCamera(camera, size, true).scale, blend) }
 }
 
 /** The chart opens this many times closer than the whole theatre, on the waters the war opens in. */

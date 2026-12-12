@@ -15,7 +15,7 @@ import { type LandPiece, type LandTile, loadCoarseLand, loadFineLand } from './l
 import { onWebglRestored, webglMissing } from './globeGl.ts'
 import { type Relief, loadRelief } from './relief.ts'
 import { formatZoom, scaleBar } from './scaleBar.ts'
-import { type Camera, type ChartView, type Size, clampCamera, initialCamera, panBy, project, unproject, zoomAbout } from './projection.ts'
+import { type Camera, type ChartView, type Size, clampCamera, initialCamera, morphCamera, panBy, project, unproject, zoomAbout } from './projection.ts'
 import { tip } from '../help/tip.ts'
 
 interface ChartProps {
@@ -160,11 +160,12 @@ export function Chart(props: ChartProps) {
 
   // The camera opens on the whole theatre, and is kept within the chart as the window or the projection changes.
   const settled = blend <= 0 || blend >= 1
+  // Eased, so the morph starts and ends gently.
+  const eased = blend * blend * (3 - 2 * blend)
   const view: ChartView | undefined = size.width === 0 ? undefined : {
-    camera: settled ? clampCamera(camera ?? initialCamera(size), size, globe) : camera ?? initialCamera(size),
+    camera: settled ? clampCamera(camera ?? initialCamera(size), size, globe) : morphCamera(camera ?? initialCamera(size), size, eased),
     size,
-    // Eased, so the morph starts and ends gently.
-    blend: blend * blend * (3 - 2 * blend),
+    blend: eased,
   }
 
   // The rings of what is selected, the guns' close in, and the enemy's airfields'.
