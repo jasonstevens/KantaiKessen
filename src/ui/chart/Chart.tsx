@@ -10,6 +10,7 @@ import { inChart } from '../../sim/world/extent.ts'
 import type { Position } from '../../sim/world/geometry.ts'
 import { formatPosition } from '../format.ts'
 import { drawChart } from './draw.ts'
+import { strikesMoving } from './strikes.ts'
 import { baseMarker, markerDistance } from './baseMarker.ts'
 import { type LandPiece, type LandTile, loadCoarseLand, loadFineLand } from './land.ts'
 import { onWebglRestored, webglMissing } from './globeGl.ts'
@@ -40,6 +41,11 @@ interface ChartProps {
   children?: ReactNode
   /** The war's time. */
   time: number
+  /**
+   * The clock as the view left it: when the view arrived by the page's clock, and how many seconds of the war pass in
+   * one of the page's (0 while paused). Strikes are carried on with it between views.
+   */
+  clock?: { at: number; rate: number }
   /** The side looking at the chart. */
   side: Side
   selectedId: number | undefined
@@ -69,6 +75,11 @@ const FOCUS_SCALE = 30
 const NIGHT_SCALE = 300
 /** How long the chart takes to morph between its projections. */
 const MORPH_MS = 900
+/** Strikes are drawn between views at this many seconds of the war a second or fewer, this often. */
+const ANIMATE_RATE = 60
+const ANIMATE_MS = 50
+/** The war's theatre tick: strikes are carried on no further than the next view. */
+const TICK_SECONDS = 60
 /** Where the browser keeps which projection the chart was last in. */
 const PROJECTION_KEY = 'kantai-kessen.projection'
 
@@ -105,6 +116,19 @@ export function Chart(props: ChartProps) {
   const [noWebgl] = useState(webglMissing)
   const [pointer, setPointer] = useState<Position>()
   const drag = useRef<{ x: number; y: number; moved: boolean; from?: Position | undefined } | undefined>(undefined)
+  /** The war's time carried on since the view, while strikes are moving at a slow enough clock to need it. */
+  const [now, setNow] = useState<number>()
+  const clockAt = props.clock?.at ?? 0
+  const clockRate = props.clock?.rate ?? 0
+  // At a minute a second or slower the war steps less often than the eye wants: strikes are drawn twenty times a
+  // second between views. Faster, the views themselves come ten times a second.
+  const animating = layers.has('flights') && clockRate > 0 && clockRate <= ANIMATE_RATE && strikesMoving(flights, raids)
+  useEffect(() => {
+    if (!animating) return
+    const timer = window.setInterval(() => setNow(time + Math.min(TICK_SECONDS, ((performance.now() - clockAt) / 1000) * clockRate)), ANIMATE_MS)
+    return () => window.clearInterval(timer)
+  }, [animating, time, clockAt, clockRate])
+  const drawnNow = animating && now !== undefined && now >= time ? now : time
   /** The line last measured: it stays until another is drawn or the ruler is put away. */
   const [ruler, setRuler] = useState<{ from: Position; to: Position }>()
   if (!measuring && ruler) setRuler(undefined)
@@ -194,7 +218,7 @@ export function Chart(props: ChartProps) {
     // The chart goes dark for a night action only close in, where it is one place's night.
     const close = view.camera.scale >= NIGHT_SCALE
     const night = close ? 1 - lightAt(time - (time % 300), { lat: view.camera.lat, lon: view.camera.lon }).daylight : 0
-    drawChart(context, { view, land: { coarse, fine }, relief, taskForces, battle, selectedShipId, night, bases, contacts, flights, raids, flotillas, nightSide: !close, time, side, selectedId, selectedContactId, selectedBaseId, layers, searches: props.searches, rings, weather: props.weather, ruler: ruler && reading && { ...ruler, reading } }, pixelRatio)
+    drawChart(context, { view, land: { coarse, fine }, relief, taskForces, battle, selectedShipId, night, bases, contacts, flights, raids, flotillas, nightSide: !close, time, now: drawnNow, side, selectedId, selectedContactId, selectedBaseId, layers, searches: props.searches, rings, weather: props.weather, ruler: ruler && reading && { ...ruler, reading } }, pixelRatio)
   })
 
 

@@ -160,7 +160,7 @@ export interface AttackSection {
   /** Aircraft in it when the attack began. */
   count: number
   kind: AttackKind
-  /** When it releases its bombs or torpedoes. */
+  /** The moment its run is worked out: its bombs fall on her, or its torpedoes reach her. */
   at: SimTime
   /** The bearing, from the target, it comes in on. */
   from: number

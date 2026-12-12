@@ -11,6 +11,7 @@ import { CHART_EAST, CHART_NORTH, CHART_SOUTH, CHART_WEST, chartLon, fromChartLo
 import { type Position, destination } from '../../sim/world/geometry.ts'
 import { sunOverhead } from '../../sim/world/sky.ts'
 import { drawStaffMark } from './staffMark.ts'
+import { drawStrikeFigures, isStrike, strikeFigures } from './strikes.ts'
 import { type BaseMarker, baseMarker, baseNameOffset, markerOutlines, OUTLINE_WIDTH } from './baseMarker.ts'
 import { drawArt } from '../symbols/flagArt.ts'
 import { forceTitle } from '../panels/ShipList.tsx'
@@ -39,6 +40,8 @@ export interface ChartScene {
   flotillas: readonly FlotillaView[]
   /** The war's time, for a contact's age. */
   time: number
+  /** The war's time carried on by the clock since the view, for strikes drawn between views; the view's time when paused. */
+  now?: number
   selectedContactId: number | undefined
   /** The side looking at the chart. */
   side: Side
@@ -747,11 +750,10 @@ export function drawChart(context: CanvasRenderingContext2D, scene: ChartScene, 
   }
   if (layers.has('contacts')) for (const contact of scene.contacts) drawContact(context, scene, contact)
   if (layers.has('forces')) for (const taskForce of scene.taskForces) drawTaskForce(context, scene, taskForce)
-  if (layers.has('flights')) {
-    for (const flight of scene.flights) if (flight.aloft && flight.mission !== 'cap' && flight.phase !== 'formingUp' && flight.phase !== 'circling') drawAircraft(context, scene, flight.position, flight.heading, true, flight.aircraft > 1 ? String(flight.aircraft) : undefined)
-    for (const raid of scene.raids) drawAircraft(context, scene, raid.position, raid.heading, false, `About ${raid.aircraft}`)
-  }
+  // Strikes and raids are drawn as they go, over the ships close in (`strikes.ts`); other flights as one aircraft each.
+  if (layers.has('flights')) for (const flight of scene.flights) if (!isStrike(flight) && flight.aloft && flight.mission !== 'cap' && flight.phase !== 'formingUp' && flight.phase !== 'circling') drawAircraft(context, scene, flight.position, flight.heading, true, flight.aircraft > 1 ? String(flight.aircraft) : undefined)
   if (view.camera.scale >= BATTLE_SCALE) drawBattle(context, view, scene, names)
+  if (layers.has('flights')) drawStrikeFigures(context, view, strikeFigures({ now: scene.now ?? scene.time, viewTime: scene.time, flights: scene.flights, raids: scene.raids, taskForces: scene.taskForces }), names)
   drawNames(context)
   if (scene.ruler) drawRuler(context, view, path, scene.ruler.from, scene.ruler.to, scene.ruler.reading)
 }
