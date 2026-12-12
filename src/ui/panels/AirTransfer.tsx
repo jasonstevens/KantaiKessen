@@ -65,14 +65,14 @@ export function AirTransfer({ squadrons, bases, side, at, onCommand }: AirTransf
           {near.map(({ base, nmi }) => <option key={base.id} value={`base:${base.id}`}>{base.name} ({formatNmi(nmi)})</option>)}
         </select>
       </label>
-      <table className="air-squadrons">
+      <table className="air-squadrons air-send">
         <thead>
           <tr><th scope="col">Squadron</th><th scope="col" className="number">Ready</th><th scope="col" className="number">Send</th></tr>
         </thead>
         <tbody>
           {able.map(squadron => (
             <tr key={squadron.id}>
-              <td>{squadron.name} <span className="hint">{shortAircraft(squadron.aircraftName)}</span></td>
+              <td><span className="air-roster-name">{squadron.name}</span><span className="air-roster-sub">{shortAircraft(squadron.aircraftName)}</span></td>
               <td className="number">{squadron.ready}</td>
               <td className="number"><input type="number" aria-label={`Transfer from ${squadron.name}`} min={0} max={squadron.ready} step={1} value={send[squadron.id] ?? ''} onChange={event => setSend({ ...send, [squadron.id]: event.target.value })} /></td>
             </tr>
