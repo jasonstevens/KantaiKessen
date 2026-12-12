@@ -162,6 +162,24 @@ const SOURCES: Record<string, Source> = {
       { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
     ],
   },
+  // Ark Royal in FM 30-51 (1941), drawn as Exeter's page is: a solid black plan with its decks and fittings in white
+  // lines, enlarged threefold, and a hatched side view with no ruled heights, printed about 12 per cent larger than
+  // the plan and brought to its scale end to end: its waterline the foot of her hatched side, its scale her 800 feet
+  // over all from the point of her after round-down to her bow, 730 feet of it along the waterline. Her ends are found
+  // up to her flight deck (`deck`), which overhangs her hull at both ends.
+  'ark-royal': {
+    file: 'ark-royal-fm-30-51-1941.png',
+    profile: { file: 'ark-royal-fm-30-51-1941-profile.png', waterlineLengthFt: 730, deck: 55, waterline: 765 },
+    blur: 1,
+    paper: 120,
+    tolerance: 0.6,
+    spars: 6,
+    faces: { blur: 1, tolerance: 8, merge: 4, sharp: 10, minArea: 20 },
+    levels: [
+      { name: 'paper', tone: 120, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   asashio: {
     file: 'asashio-oni-41-42.jpg',
     profile: { file: 'asashio-oni-41-42-profile.jpg', heights: [75, 60, 45, 30], clear: [150, 900], deck: 26 },

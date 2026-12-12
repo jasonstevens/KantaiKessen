@@ -7,6 +7,7 @@ import { akatsuki } from './akatsuki.ts'
 import { akizuki } from './akizuki.ts'
 import { alaska } from './alaska.ts'
 import { aoba } from './aoba.ts'
+import { arkRoyal } from './ark-royal.ts'
 import { asashio } from './asashio.ts'
 import { atlanta } from './atlanta.ts'
 import { australia } from './australia.ts'
@@ -152,6 +153,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   akizuki,
   alaska,
   aoba,
+  'ark-royal': arkRoyal,
   asashio,
   atlanta,
   australia,
