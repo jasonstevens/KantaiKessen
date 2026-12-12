@@ -221,13 +221,14 @@ for (let row = 0; row < (CHART_NORTH - CHART_SOUTH) / TILE_DEGREES; row++) {
   for (let col = 0; col < (CHART_EAST - CHART_WEST) / TILE_DEGREES; col++) {
     const west = CHART_WEST + col * TILE_DEGREES
     const north = CHART_NORTH - row * TILE_DEGREES
-    const box: Box = { west, east: west + TILE_DEGREES, south: north - TILE_DEGREES, north }
-    // The overlap never reaches across the date line, where a tile's native longitude would wrap.
+    // The last column and row stop at the chart's east and south edges, which are not on a tile's.
+    const box: Box = { west, east: Math.min(CHART_EAST, west + TILE_DEGREES), south: Math.max(CHART_SOUTH, north - TILE_DEGREES), north }
+    // The overlap never reaches across the date line, where a tile's native longitude would wrap, or off the chart.
     const grown: Box = {
-      west: box.west === 180 ? 180 : box.west - TILE_OVERLAP,
-      east: box.east === 180 ? 180 : box.east + TILE_OVERLAP,
-      south: box.south - TILE_OVERLAP,
-      north: box.north + TILE_OVERLAP,
+      west: box.west === 180 || box.west === CHART_WEST ? box.west : box.west - TILE_OVERLAP,
+      east: box.east === 180 || box.east === CHART_EAST ? box.east : box.east + TILE_OVERLAP,
+      south: box.south === CHART_SOUTH ? box.south : box.south - TILE_OVERLAP,
+      north: box.north === CHART_NORTH ? box.north : box.north + TILE_OVERLAP,
     }
     const polygons = clipPolygons(finePolygons, grown).map(rings => flattenPolygon(rings, 4)).filter(rings => rings.length > 0)
     const coastlines = clipLines(fineLines, box).map(line => flatten(line, 4))
