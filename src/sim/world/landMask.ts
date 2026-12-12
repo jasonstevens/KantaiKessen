@@ -141,9 +141,13 @@ export function isLand(mask: LandMask, lat: number, lon: number): boolean {
   return cellIsLand(mask, cellCol(lon), cellRow(lat))
 }
 
+/** A line crossing within this much of a grid corner (in squares) is taken to pass through the corner itself. */
+const CORNER = 1e-9
+
 /**
  * Whether a straight line between two points touches land, on a grid of the mask's blocks or of its cells: every
- * square of the grid the line enters is checked.
+ * square of the grid the line enters is checked. A line through a corner counts both squares beside it, so it can't
+ * slip between two squares of land that meet only at their corners.
  */
 function lineTouches(x0: number, y0: number, x1: number, y1: number, landAt: (col: number, row: number) => boolean): boolean {
   let col = Math.floor(x0)
@@ -163,7 +167,14 @@ function lineTouches(x0: number, y0: number, x1: number, y1: number, landAt: (co
     if (landAt(col, row)) return true
     if (col === endCol && row === endRow) return false
     if (Math.min(nextCol, nextRow) > 1) return false
-    if (nextCol < nextRow) {
+    if (Math.abs(nextCol - nextRow) < CORNER) {
+      // Through a corner: both squares beside it, then the one across it.
+      if (landAt(col + stepCol, row) || landAt(col, row + stepRow)) return true
+      col += stepCol
+      row += stepRow
+      nextCol += perCol
+      nextRow += perRow
+    } else if (nextCol < nextRow) {
       col += stepCol
       nextCol += perCol
     } else {
@@ -174,22 +185,43 @@ function lineTouches(x0: number, y0: number, x1: number, y1: number, landAt: (co
   return true
 }
 
-/** A great circle is walked as chords this long, each near enough straight on the mask's grid. */
+/**
+ * A great circle is walked as chords this long, each near enough straight on the mask's grid; near a coast, as
+ * chords of the second length, which stray from the great circle by under a metre, so a ship sailing it never
+ * clips the corner of a cell of land the chord went by.
+ */
 const CHORD_NMI = 10
+const COAST_CHORD_NMI = 0.5
+
+function gridX(position: Position): number {
+  return (chartLon(position.lon) - CHART_WEST) * CELLS_PER_DEGREE
+}
+
+function gridY(position: Position): number {
+  return (CHART_NORTH - position.lat) * CELLS_PER_DEGREE
+}
+
+const cellLand = (mask: LandMask) => (col: number, row: number): boolean => cellIsLand(mask, col, row)
 
 /** Whether the great circle between two positions stays on water. */
 export function segmentIsClear(mask: LandMask, from: Position, to: Position): boolean {
-  const steps = Math.max(1, Math.ceil(distanceNmi(from, to) / CHORD_NMI))
+  const nmi = distanceNmi(from, to)
+  const steps = Math.max(1, Math.ceil(nmi / CHORD_NMI))
+  const landAt = cellLand(mask)
   let previous = from
   for (let step = 1; step <= steps; step++) {
     const point = step === steps ? to : interpolate(from, to, step / steps)
-    const x0 = (chartLon(previous.lon) - CHART_WEST) * CELLS_PER_DEGREE
-    const y0 = (CHART_NORTH - previous.lat) * CELLS_PER_DEGREE
-    const x1 = (chartLon(point.lon) - CHART_WEST) * CELLS_PER_DEGREE
-    const y1 = (CHART_NORTH - point.lat) * CELLS_PER_DEGREE
     // Blocks first: a chord over nothing but open sea needs no look at cells, and most chords are that.
-    const nearLand = lineTouches(x0 / CELLS_PER_BLOCK, y0 / CELLS_PER_BLOCK, x1 / CELLS_PER_BLOCK, y1 / CELLS_PER_BLOCK, (col, row) => blockAt(mask, col, row) !== SEA_BLOCK)
-    if (nearLand && lineTouches(x0, y0, x1, y1, (col, row) => cellIsLand(mask, col, row))) return false
+    const nearLand = lineTouches(gridX(previous) / CELLS_PER_BLOCK, gridY(previous) / CELLS_PER_BLOCK, gridX(point) / CELLS_PER_BLOCK, gridY(point) / CELLS_PER_BLOCK, (col, row) => blockAt(mask, col, row) !== SEA_BLOCK)
+    if (nearLand) {
+      const fine = Math.max(1, Math.ceil(nmi / steps / COAST_CHORD_NMI))
+      let near = previous
+      for (let part = 1; part <= fine; part++) {
+        const next = part === fine ? point : interpolate(from, to, (step - 1 + part / fine) / steps)
+        if (lineTouches(gridX(near), gridY(near), gridX(next), gridY(next), landAt)) return false
+        near = next
+      }
+    }
     previous = point
   }
   return true

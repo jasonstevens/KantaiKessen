@@ -7,12 +7,16 @@
  * same month (from the dates in `bases/` and the fates in `ships/`). `--log` prints the staff's landings and the
  * bases taken as they happen. It ends with each side's losses by type of ship beside history's for the same days,
  * so runs of several seeds can be set side by side; `--causes` adds how each side's ships went down. How long the run took is printed for interest; it is held to no target.
+ *
+ * At every tick it checks that no ship is on land (`shipsOnLand`: task forces, ships in action and flotillas, and
+ * every ten minutes each ship on her station), prints the count at the end, and exits with an error if there were any.
  */
 import { SECONDS_PER_DAY, formatTime } from '../src/sim/core/clock.ts'
 import { sideOf, timeOfDate } from '../src/sim/data/check.ts'
 import { classOf } from '../src/sim/logistics/fuel.ts'
 import { tick } from '../src/sim/step.ts'
 import { createWar } from '../src/sim/war/scenario.ts'
+import { shipsOnLand } from '../src/sim/war/onLand.ts'
 import { LOST, standing } from '../src/sim/war/score.ts'
 import { loadWorld } from '../src/sim/world/testWorld.ts'
 
@@ -67,6 +71,9 @@ let taken: string[] = []
 let lost: Record<'allies' | 'japan', string[]> = { allies: [], japan: [] }
 let seenMessage = 0
 let hotSeconds = 0
+/** Ships found on land, tick by tick, and the first few of them. */
+let onLand = 0
+const firstOnLand: string[] = []
 
 function month(): void {
   const was = history(monthFrom, state.time)
@@ -92,6 +99,9 @@ for (let day = 0; day < days; day++) {
   while (state.time < until && !state.ended) {
     if (state.hot) hot++
     tick(state, world)
+    const aground = shipsOnLand(state, world, state.time % 600 === 0)
+    onLand += aground.length
+    for (const each of aground.slice(0, 5 - firstOnLand.length)) firstOnLand.push(`${formatTime(state.time)}: ${each}`)
   }
   hotSeconds += hot
   if (hot > SECONDS_PER_DAY / 2) printEngaged()
@@ -123,6 +133,8 @@ const seconds = (performance.now() - began) / 1000
 const held = { allies: 0, japan: 0 }
 for (const base of state.bases) held[base.side]++
 console.log(`\n${days} days to ${formatTime(state.time)} in ${seconds.toFixed(1)} s (${hotSeconds} s of it in action): Allies hold ${held.allies} bases and Japan ${held.japan}; ${state.taskForces.length} task forces at sea.`)
+console.log(`Ships found on land: ${onLand}${firstOnLand.length > 0 ? `, the first ${firstOnLand.join('; ')}` : ''}.`)
+if (onLand > 0) process.exitCode = 1
 
 /** Each side's losses over the whole run by type of ship, beside history's for the same days. */
 const whole = history(startedAt, state.time)

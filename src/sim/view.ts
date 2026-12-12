@@ -14,7 +14,7 @@ import type { CompartmentKind, SystemKind } from './combat/shipModel.ts'
 import type { SimTime } from './core/clock.ts'
 import { aloft, available, cannotOperate, flightCount, homeInfo, homeKey, isAirborne, isReequipping, staffRuns } from './air/squadrons.ts'
 import type { AirMission, FlightPhase, Home } from './air/types.ts'
-import { stations } from './combat/formation.ts'
+import { fittedStations } from './combat/formation.ts'
 import type { AircraftRole, Base, CraftKind, Experience, GameData, Navy, ShipClass, ShipType } from './data/schema.ts'
 import type { Contact } from './detect/contacts.ts'
 import type { Message } from './detect/messages.ts'
@@ -108,8 +108,11 @@ export interface ShipView {
   /** How far her main guns reach, in nautical miles; 0 with none. */
   gunRangeNmi: number
   outline: ShipOutline
-  /** Her station in her task force out of action: nautical miles ahead and to starboard of its guide. */
-  station?: { ahead: number; right: number }
+  /**
+   * Her station in her task force out of action: nautical miles ahead and to starboard of its guide, fitted to the
+   * water it is in, and her own heading where the formation bends from its guide's.
+   */
+  station?: { ahead: number; right: number; heading?: number }
   /** Her own place and motion, while her task force is in action. */
   battle?: ShipBattleView
   /** The player has her conn. */
@@ -815,11 +818,11 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
     startTime: state.startTime,
     time: state.time,
     taskForces: ownForces.map(taskForce => {
-      const places = new Map(stations(world.data, taskForce).map(station => [station.shipId, station]))
+      const places = new Map(fittedStations(world.data, world.mask, taskForce, taskForce.position, taskForce.heading).map(station => [station.shipId, station]))
       const ships = taskForce.shipIds.flatMap(id => {
         const view = views.get(id)
         const place = places.get(id)
-        return view ? [place ? { ...view, station: { ahead: place.ahead, right: place.right } } : view] : []
+        return view ? [place ? { ...view, station: { ahead: place.ahead, right: place.right, ...(place.heading !== undefined && { heading: place.heading }) } } : view] : []
       })
       let range: number | undefined
       if (taskForce.speedKnots > 0) {

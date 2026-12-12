@@ -228,7 +228,9 @@
 From 1,500 pixels to a degree every ship of the side's is drawn from above, to scale, not only those in action
 (`src/ui/chart/battle.ts`):
 
-- **At sea** a task force is its ships on their stations in its formation, on its heading, each with her wake
+- **At sea** a task force is its ships on their stations in its formation, on its heading (in confined water as the
+  formation is fitted to it, narrowed or in a column bending with the channel, each ship on her own course there:
+  `doc/simulation/engagements.md`, "Formations"), each with her wake
   while it is under way. A selected task force's ships are in the selection colour; a click on one opens her
   panel.
 - **In port** a base's ships lie in rows, bows north, in the nearest water the chart draws that has room for
