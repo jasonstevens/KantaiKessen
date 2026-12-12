@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { weatherChart } from '../../sim/chartView.ts'
 import { timeFromGmt } from '../../sim/core/clock.ts'
 import { CHART_EAST, CHART_NORTH, CHART_SOUTH, CHART_WEST } from '../../sim/world/extent.ts'
-import { CLOUD_OPACITY, DRIFT_SECONDS, type StormPlace, cloudDrift, cloudFields, cloudThinning, coverAt, readAt } from './cloudMaths.ts'
+import { CLOUD_OPACITY, DRIFT_FADE, DRIFT_SECONDS, type StormPlace, cloudDrift, cloudFields, cloudThinning, coverAt, readAt } from './cloudMaths.ts'
 import { chartY } from './projection.ts'
 
 /** A spread of places over an area, the same each run. */
@@ -54,7 +54,7 @@ describe('the cloud as drawn', () => {
           const spread = places(west, north, size, 400)
           for (const { lon, lat } of spread) {
             const y = chartY(lat)
-            const read = readAt(packed, weather, lon, lat, y)
+            const read = readAt(packed, weather, lon, lat)
             const cover = coverAt(read, { x: lon, y, lat, footprint: 0.05 }, drift)
             drawn += cover.cloud
             data += read.cloud
@@ -83,7 +83,7 @@ describe('the cloud as drawn', () => {
     for (let lat = 40; lat <= 60; lat += 0.37) {
       for (let lon = 140; lon <= 240; lon += 0.41) {
         const y = chartY(lat)
-        const cover = coverAt(readAt(packed, weather, lon, lat, y), { x: lon, y, lat, footprint: 0.02 }, drift)
+        const cover = coverAt(readAt(packed, weather, lon, lat), { x: lon, y, lat, footprint: 0.02 }, drift)
         if (cover.fog <= 0) continue
         foggy++
         // A point of the weather's grid with fog within the bend's reach (1.3 times 0.7°) and a point's spacing.
@@ -123,8 +123,8 @@ describe('the cloud as drawn', () => {
     expect(Math.abs(sum / count - 0.6)).toBeLessThan(0.05)
   })
 
-  it('is at most 70% opaque zoomed out and thins as the chart zooms in', () => {
-    expect(CLOUD_OPACITY).toBe(0.7)
+  it('is at most 94% opaque zoomed out and thins as the chart zooms in', () => {
+    expect(CLOUD_OPACITY).toBeLessThanOrEqual(0.94)
     expect(cloudThinning(3)).toBe(1)
     let last = 1
     for (const scale of [10, 30, 100, 400, 1500, 10000, 200000]) {
@@ -134,12 +134,21 @@ describe('the cloud as drawn', () => {
     expect(cloudThinning(1500)).toBeLessThan(0.3)
   })
 
-  it('drifts in two layers that fade one into the other, never both gone', () => {
+  it('drifts in layers that fade one into the next, never both gone, and never jumps', () => {
     const start = timeFromGmt(1943, 1, 1)
-    for (let seconds = 0; seconds < DRIFT_SECONDS * 3; seconds += 600) {
-      const { weights, seconds: drifted } = cloudDrift(start + seconds)
-      expect(weights[0] + weights[1]).toBeCloseTo(1, 9)
-      for (const each of drifted) expect(each).toBeLessThan(DRIFT_SECONDS)
+    let last: ReturnType<typeof cloudDrift> | undefined
+    for (let seconds = 0; seconds < DRIFT_SECONDS * 3; seconds += 60) {
+      const drift = cloudDrift(start + seconds)
+      expect(drift.weights[0] + drift.weights[1]).toBeCloseTo(1, 9)
+      for (const each of drift.seconds) expect(each).toBeLessThanOrEqual(DRIFT_SECONDS + DRIFT_FADE)
+      if (last) {
+        // The layer shown carries on where it was, or the next takes its place where it had got to.
+        const same = drift.offsets[0][0] === last.offsets[0][0]
+        const shown = same ? last.seconds[0] : last.seconds[1]
+        expect(Math.abs(drift.seconds[0] - shown - 60)).toBeLessThan(1e-6)
+        if (!same) expect(last.weights[1]).toBeGreaterThan(0.99)
+      }
+      last = drift
     }
   })
 })
