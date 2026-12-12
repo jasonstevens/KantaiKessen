@@ -86,14 +86,16 @@ export const nagato1942: ShipRecord = {
     },
     // The capstans the plan draws as two rings at the bow.
     { kind: 'dots', on: 'forecastle', light: true, at: [[96.2, -0.8], [96.2, 0.8]], r: 0.3 },
-    // The four twin 41 cm turrets, each house from the plan's outline of it, the superfiring pair with their
-    // rangefinders across their rears. The after pair train aft.
-    { kind: 'turret', dir: 180, half: [[17.4, 0], [17.5, 0.9], [17.9, 1.7], [18.6, 2.2], [19.5, 2.36], [23.3, 2.36], [23.4, 2.0], [23.4, 0]], barbette: [20.6, 2.3], barrels: [-0.75, 0.75], muzzle: 12.5, z0: 14, barbetteZ: 18, z: 28, barrelZ: 23 },
-    { kind: 'turret', dir: 180, half: [[25.0, 0], [25.1, 1.0], [25.6, 1.85], [26.4, 2.3], [27.4, 2.42], [29.2, 2.42], [29.2, 0]], barbette: [27.3, 2.3], barrels: [-0.75, 0.75], muzzle: 19.8, z0: 24, barbetteZ: 33, z: 42, barrelZ: 37 },
+    // The four twin 41 cm turrets, each house from the plan's outline of it read edge by edge (12 December 2026),
+    // the mean of its two sides: its front rounded, its sides at their widest a third of the way back and narrowing
+    // to its flat rear; the superfiring pair with their rangefinders across their rears. The plan draws no hoods on
+    // their roofs. The after pair train aft.
+    { kind: 'turret', dir: 180, half: [[17.25, 0], [17.4, 1.0], [17.52, 1.3], [17.62, 1.6], [17.8, 1.77], [18.2, 1.98], [18.6, 2.21], [19.0, 2.27], [19.6, 2.3], [20.0, 2.2], [20.4, 2.12], [21.0, 2.04], [22.0, 1.95], [23.0, 1.85], [23.22, 1.83], [23.33, 1.7], [23.33, 0]], hoods: [], barbette: [20.6, 2.3], barrels: [-0.75, 0.75], muzzle: 12.5, z0: 14, barbetteZ: 18, z: 28, barrelZ: 23 },
+    { kind: 'turret', dir: 180, half: [[24.8, 0], [24.9, 0.9], [25.0, 1.3], [25.2, 1.6], [25.4, 1.85], [25.6, 2.0], [25.8, 2.11], [26.0, 2.26], [26.2, 2.35], [26.5, 2.4], [27.0, 2.4], [27.6, 2.27], [28.2, 2.19], [28.6, 2.18], [29.2, 2.15], [29.2, 0]], hoods: [], barbette: [27.3, 2.3], barrels: [-0.75, 0.75], muzzle: 19.8, z0: 24, barbetteZ: 33, z: 42, barrelZ: 37 },
     { kind: 'block', rect: [29.2, 30.45, -3.0, 3.0], z0: 33, z: 41, colour: 'upper' },
-    { kind: 'turret', dir: 0, half: [[66.8, 0], [66.8, 2.37], [69.0, 2.37], [70.0, 2.25], [70.7, 1.8], [71.1, 1.0], [71.2, 0]], barbette: [69.0, 2.3], barrels: [-0.68, 0.68], muzzle: 76.1, z0: 24, barbetteZ: 38, z: 50, barrelZ: 46 },
+    { kind: 'turret', dir: 0, half: [[66.8, 0], [66.8, 2.12], [68.0, 2.17], [68.6, 2.23], [69.2, 2.27], [69.6, 2.3], [69.8, 2.27], [70.0, 2.19], [70.2, 2.08], [70.4, 1.98], [70.6, 1.84], [70.85, 1.6], [71.0, 1.3], [71.2, 0.8], [71.3, 0]], hoods: [], barbette: [69.0, 2.3], barrels: [-0.68, 0.68], muzzle: 76.1, z0: 24, barbetteZ: 38, z: 50, barrelZ: 46 },
     { kind: 'block', rect: [65.5, 66.8, -3.0, 3.0], z0: 38, z: 49, colour: 'upper' },
-    { kind: 'turret', dir: 0, half: [[72.4, 0], [72.4, 1.95], [72.6, 2.2], [75.5, 2.25], [76.6, 2.1], [77.4, 1.6], [77.9, 0.9], [78.0, 0]], barbette: [75.0, 2.2], barrels: [-0.68, 0.68], muzzle: 82.5, z0: 24, barbetteZ: 30, z: 40, barrelZ: 36 },
+    { kind: 'turret', dir: 0, half: [[72.42, 0], [72.42, 1.75], [72.55, 1.86], [73.2, 1.92], [74.2, 2.03], [75.2, 2.14], [76.0, 2.21], [76.4, 2.17], [76.8, 2.06], [77.2, 1.86], [77.5, 1.6], [77.73, 1.3], [77.9, 1.0], [78.0, 0]], hoods: [], barbette: [75.0, 2.2], barrels: [-0.68, 0.68], muzzle: 82.5, z0: 24, barbetteZ: 30, z: 40, barrelZ: 36 },
     // The 14 cm guns, eight a side: two in casemates under the forecastle deck's after end, firing aft; four in the
     // hull's side forward, under the forecastle deck; two in the shelter deck's side above them. Each where its
     // barrel leaves the plan's edge, as long as the plan draws it.

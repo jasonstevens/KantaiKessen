@@ -318,6 +318,11 @@ The rules a full tracing keeps, each one a correction made to Kongo's record:
   stands on; never as a box. Each barrel is as long as the plan draws it, read off the plan, not from a type's
   length.
 - **Funnels are their own size,** each with its grating as traced: its bars across the whole oval mouth.
+- **Gun houses are their whole outline** (12 December 2026, Yamato's, Kongo's and Nagato's corrected for it): the
+  house's outer edge, its sloped side and front plates included, not the flat roof drawn inside them; and not the
+  barbette, whose rim a plan may print round the house's front as if one outline with it. Read the edge station by
+  station off the plan; give a turret's `hoods` as the plan draws them (none where it draws none), and its `ports`
+  where a sloped front plate reaches forward of the guns.
 - **Read from the clean side,** and mirror; a printed shadow hides fittings on the other, which `planCheck.ts`
   asks to confirm rather than calling them missing.
 

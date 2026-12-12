@@ -113,8 +113,13 @@ function capsule([x0, x1, y0, y1]: [number, number, number, number], id: string)
 /** The outlines of a record's parts in ship units, each as a closed or open line. */
 let outlines: [number, number][][] = []
 if (withRecord) {
-  const { TRACED } = (await import('../src/ui/chart/ships/records/index.ts')) as { TRACED: Record<string, unknown> }
-  const record = TRACED[name] as { hull: [number, number][]; parts: Record<string, unknown>[] } | undefined
+  const { TRACED, FITS } = (await import('../src/ui/chart/ships/records/index.ts')) as {
+    TRACED: Record<string, unknown>
+    FITS: Record<string, readonly { name: string; record: unknown }[]>
+  }
+  // A fit's record is found by its tracing's name, as planCheck.ts finds it.
+  const fitRecord = Object.values(FITS).flat().find(each => each.name === name)?.record
+  const record = (TRACED[name] ?? fitRecord) as { hull: [number, number][]; parts: Record<string, unknown>[] } | undefined
   if (!record) throw new Error(`no record ${name} in src/ui/chart/ships/records/index.ts`)
   outlines = outlinesOf(record)
 }
@@ -148,7 +153,7 @@ function outlinesOf(record: { hull: [number, number][]; parts: Record<string, un
         return [(x0 + x1) / 2 + ((x1 - x0) / 2) * Math.sign(c) * Math.abs(c) ** 0.7, (y0 + y1) / 2 + ((y1 - y0) / 2) * Math.sign(s) * Math.abs(s) ** 0.7]
       }))
     }
-    if (part.kind === 'turret') add(whole(part.half as [number, number][]))
+    if (part.kind === 'turret') add(whole(part.half as [number, number][]).map(([x, y]): [number, number] => [x, y + Number(part.y ?? 0)]))
     // A casemate's barrel: dir is degrees from the bow towards starboard, as the renderer takes it.
     if (part.kind === 'casemate') add([[Number(part.x), Number(part.y)], [Number(part.x) + Number(part.length) * Math.cos((Number(part.dir) * Math.PI) / 180), Number(part.y) + Number(part.length) * Math.sin((Number(part.dir) * Math.PI) / 180)]])
   }

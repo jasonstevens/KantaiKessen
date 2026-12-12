@@ -125,7 +125,15 @@ export type Part =
   | (Mirrored & { kind: 'mount'; rect: [number, number, number, number]; dir: number; barrels: Point[]; length: number; z: number })
   | (Mirrored & { kind: 'searchlight'; x: number; y: number; r: number; z: number })
   | (Mirrored & { kind: 'tub'; x: number; y: number; r: number; z0: number; z: number })
-  | (Common & { kind: 'turret'; dir: 0 | 180; half: Point[]; barbette: [number, number]; barrels: number[]; muzzle: number; z0?: number; barbetteZ: number; z: number; barrelZ: number; barrelWidth?: number })
+  /**
+   * A gun house from its starboard half outline, x rising, the end it faces first or last by `dir`: the whole of the
+   * house as the plan draws it, its sloped side and front plates included, not only its flat roof. `ports` is where
+   * the barrels leave it, where that is not its end (a sloped front plate reaching forward of the guns). `hoods` are
+   * the hoods on its roof (rangefinder or sighting hoods), each from x to x and y to y on the starboard side and
+   * drawn again to port; without them a likeness is drawn with a pair at its sides near the rear. `y` is its centre
+   * line where that is not hers, a wing turret's, its half outline, barrels and hoods then measured from it.
+   */
+  | (Common & { kind: 'turret'; dir: 0 | 180; y?: number; half: Point[]; barbette: [number, number]; barrels: number[]; muzzle: number; z0?: number; barbetteZ: number; z: number; barrelZ: number; barrelWidth?: number; ports?: number; hoods?: [number, number, number, number][] })
 
 export interface ShipRecord {
   name: string

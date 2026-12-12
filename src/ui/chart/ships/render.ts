@@ -96,6 +96,19 @@ const mirrored = (poly: readonly Point[]): Point[] => poly.map(([x, y]): Point =
 /** A shape that is the same on both sides, from its starboard half: points from one end to the other, y at or over 0. */
 const bothSides = (half: readonly Point[]): Point[] => [...half, ...half.filter(([, y]) => y > 0).map(([x, y]): Point => [x, -y]).reverse()]
 
+/** The stretch of a half outline (x rising) from `from` to `to`, cut straight across at each. */
+function cutHalf(half: readonly Point[], from: number, to: number): Point[] {
+  const at = (x: number): Point => {
+    for (let i = 1; i < half.length; i++) {
+      const [x0, y0] = half[i - 1]!
+      const [x1, y1] = half[i]!
+      if (x >= x0 && x <= x1) return [x, x1 === x0 ? Math.max(y0, y1) : y0 + ((y1 - y0) * (x - x0)) / (x1 - x0)]
+    }
+    return [x, 0]
+  }
+  return [at(from), ...half.filter(([x]) => x > from && x < to), at(to)]
+}
+
 function centre(poly: readonly Point[]): Point {
   let x = 0
   let y = 0
@@ -742,18 +755,30 @@ export function build(ship: ShipRecord, paint: ShipColours, options: DrawOptions
         case 'turret': {
           // The gun house from its traced half outline (x rising, half its width at each), on its barbette, with
           // its guns out of the end it faces.
-          const house = bothSides(part.half)
+          // A wing turret's centre line is off hers, by `y`.
+          const cy = part.y ?? 0
+          const shift = (poly: Point[]): Point[] => poly.map(([x, y]): Point => [x, y + cy])
+          // A sloped front plate reaching forward of the gun ports stands lower than the roof, under the bags.
+          const ports = part.ports
+          const cut = ports !== undefined && ports > part.half[0]![0] && ports < part.half[part.half.length - 1]![0]
+          const house = shift(bothSides(cut ? (part.dir === 0 ? cutHalf(part.half, part.half[0]![0], ports) : cutHalf(part.half, ports, part.half[part.half.length - 1]![0])) : part.half))
+          if (cut) {
+            const plate = shift(bothSides(part.dir === 0 ? cutHalf(part.half, ports, part.half[part.half.length - 1]![0]) : cutHalf(part.half, part.half[0]![0], ports)))
+            add(plate, part.barbetteZ, part.barrelZ - 2, (context, env) => flat(context, env, plate, shade(colours.upperLight, -0.06), { bevel: 1.2 }), { receives: true })
+          }
           const forward = part.dir === 0
           const first = part.half[0]![0]
           const last = part.half[part.half.length - 1]![0]
-          const face = forward ? last : first
+          const end = forward ? last : first
+          // Where the barrels leave the house: its end, unless a sloped front plate reaches forward of them.
+          const face = part.ports ?? end
           const back = forward ? first : last
           const toFace = forward ? 1 : -1
-          const length = Math.abs(face - back)
+          const length = Math.abs(end - back)
           const widest = Math.max(...part.half.map(point => point[1]))
-          const barbette = circleOf([part.barbette[0], 0, part.barbette[1]], 30)
+          const barbette = circleOf([part.barbette[0], cy, part.barbette[1]], 30)
           add(barbette, part.z0 ?? 0, part.barbetteZ, (context, env) => flat(context, env, barbette, shade(colours.upper, -0.12)), { receives: true })
-          for (const y of part.barrels) {
+          for (const y of part.barrels.map(each => each + cy)) {
             const barrel = barrelOf(face - toFace * 0.3, y, part.dir, Math.abs(part.muzzle - face) + 0.3, part.barrelWidth ?? 0.36)
             add(barrel, part.barrelZ - 1.5, part.barrelZ + 1, (context, env) => drawBarrel(context, env, barrel, colours.upper))
             // Only heavy guns wear a bag at the root.
@@ -768,17 +793,25 @@ export function build(ship: ShipRecord, paint: ShipColours, options: DrawOptions
           }
           add(house, part.barbetteZ, part.z, (context, env) => {
             flat(context, env, house, colours.upperLight, { bevel: 1.2 })
-            // The roof's plates, and the rangefinder's hoods at its sides.
+            // The roof's plates, kept within the house where it narrows.
+            context.save()
+            trace(context, house)
+            context.clip()
             context.strokeStyle = 'rgba(20, 22, 24, 0.26)'
             context.lineWidth = Math.max(0.05, 0.7 / env.scale)
             context.beginPath()
             for (const t of [0.34, 0.66]) {
-              context.moveTo(back + toFace * length * t, -widest * 0.9)
-              context.lineTo(back + toFace * length * t, widest * 0.9)
+              context.moveTo(back + toFace * length * t, cy - widest)
+              context.lineTo(back + toFace * length * t, cy + widest)
             }
             context.stroke()
-            for (const y of [-widest * 0.82, widest * 0.82]) {
-              const hood = rectOf([back + toFace * length * 0.2 - 0.22, back + toFace * length * 0.2 + 0.22, y - 0.2, y + 0.2])
+            context.restore()
+            // The hoods on the roof as the plan draws them, or a likeness's pair at its sides near the rear.
+            const hoods: [number, number, number, number][] = part.hoods
+              ? part.hoods.flatMap(([x0, x1, y0, y1]): [number, number, number, number][] => [[x0, x1, cy + y0, cy + y1], [x0, x1, cy - y1, cy - y0]])
+              : [cy - widest * 0.82, cy + widest * 0.82].map(y => [back + toFace * length * 0.2 - 0.22, back + toFace * length * 0.2 + 0.22, y - 0.2, y + 0.2])
+            for (const box of hoods) {
+              const hood = rectOf(box)
               trace(context, hood)
               context.fillStyle = shade(colours.upperLight, 0.1)
               context.fill()
