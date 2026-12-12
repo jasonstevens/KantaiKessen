@@ -194,7 +194,12 @@ Each step ends in something that runs. Steps 3b and 5 to 8 can go to parallel se
 Things the game gets wrong, to be put right; not tuning, and not features left for later. A defect is taken off
 this list when it is fixed.
 
-None recorded.
+- **Where ships can be: a deeper check.** Next after the chart's widening to the Capes (the user's call,
+  13 December 2026: "I need both of those fixed but let's add this to the list after we handle the map
+  expansion"). Two faults seen:
+  1. An American task force got onto the land near Yokosuka.
+  2. A formation of about 40 ships was drawn with some of its ships over land ("It looks like our formations don't
+     take the land into account").
 
 ## Where the build has got to
 
