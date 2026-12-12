@@ -333,6 +333,22 @@ export const whatIfSchema = z.strictObject({
   ...sourced,
 })
 
+/** When a navy's ships at night light up what they fire on: always, only a ship with no radar to lay her guns, or never. */
+export const NIGHT_LIGHTS = ['always', 'never', 'withoutRadar'] as const
+
+/**
+ * How a navy's ships used light in a night action from a date, until the navy's next entry: searchlights trained on
+ * the target, and star shell burst beyond it (`doc/simulation/engagements.md`, "The night action").
+ */
+export const nightFightingSchema = z.strictObject({
+  navy,
+  /** The day it held from. */
+  from: date,
+  searchlights: z.enum(NIGHT_LIGHTS),
+  starShell: z.enum(NIGHT_LIGHTS),
+  ...sourced,
+})
+
 export const baseSchema = z.strictObject({
   name: z.string().min(1),
   /** Where ships lie: a point on water open to the sea in the land mask. */
@@ -583,6 +599,8 @@ export type Craft = z.infer<typeof craftSchema>
 export type Flotilla = z.infer<typeof flotillaSchema>
 export type GroundUnit = z.infer<typeof groundUnitSchema>
 export type Merchant = z.infer<typeof merchantSchema>
+export type NightFighting = z.infer<typeof nightFightingSchema>
+export type NightLights = (typeof NIGHT_LIGHTS)[number]
 export type ScenarioNavy = z.infer<typeof scenarioNavySchema>
 /** A scenario with every navy's ships together. */
 export type Scenario = z.infer<typeof scenarioSchema> & Pick<ScenarioNavy, 'forces' | 'ports' | 'laidUp' | 'elsewhere'> & { airGroups: ScenarioAirGroup[] }
@@ -601,6 +619,7 @@ export interface GameData {
   groundUnits: Record<string, GroundUnit>
   guns: Record<string, Gun>
   merchants: Record<string, Merchant>
+  nightFighting: Record<string, NightFighting>
   rangeTables: Record<string, RangeTable>
   scenarios: Record<string, Scenario>
   sensors: Record<string, Sensor>
@@ -623,6 +642,7 @@ export const DATA_KINDS = {
   groundUnits: groundUnitSchema,
   guns: gunSchema,
   merchants: merchantSchema,
+  nightFighting: nightFightingSchema,
   rangeTables: rangeTableSchema,
   sensors: sensorSchema,
   ships: shipSchema,
