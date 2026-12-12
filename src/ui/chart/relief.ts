@@ -1,5 +1,6 @@
 import { CHART_NORTH, CHART_WEST } from '../../sim/world/extent.ts'
 import type { SpherePicture } from './globeGl.ts'
+import { POLE_CAPS } from './poles.ts'
 import { type ChartView, MERCATOR_MERIDIAN, chartY, placement, projector, visibleArc } from './projection.ts'
 import { boxOnCanvas, globeBox, sphereBounds } from './sphereBoxes.ts'
 
@@ -37,6 +38,8 @@ export interface Relief {
   changed: () => void
   /** A canvas the size of the chart's, for laying the land picture through the shape of the land. */
   scratch: HTMLCanvasElement
+  /** The globe's polar caps' pictures, in `POLE_CAPS`' order (`poles.ts`). */
+  poles: HTMLImageElement[]
 }
 
 const RADIANS = Math.PI / 180
@@ -47,19 +50,19 @@ const TILES_KEPT = 480
 
 const url = (path: string): string => `${import.meta.env.BASE_URL}world/relief/${path}`
 
-function picture(path: string): Promise<HTMLImageElement> {
+function picture(path: string, at = url(path)): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const image = new Image()
     image.onload = () => resolve(image)
     image.onerror = () => reject(new Error(`No picture at ${path}`))
-    image.src = url(path)
+    image.src = at
   })
 }
 
 export async function loadRelief(changed: () => void): Promise<Relief> {
   const index = await (await fetch(url('index.json'))).json() as Index
-  const [sea, land] = await Promise.all([picture('sea.webp'), picture('land.webp')])
-  return { index, base: { land, sea }, tiles: new Map(), held: index.levels.map(level => ({ land: new Set(level.land), sea: level.sea && new Set(level.sea) })), changed, scratch: document.createElement('canvas') }
+  const [sea, land, ...poles] = await Promise.all([picture('sea.webp'), picture('land.webp'), ...POLE_CAPS.map(cap => picture(cap.file, `${import.meta.env.BASE_URL}world/poles/${cap.file}`))])
+  return { index, base: { land, sea }, tiles: new Map(), held: index.levels.map(level => ({ land: new Set(level.land), sea: level.sea && new Set(level.sea) })), changed, scratch: document.createElement('canvas'), poles }
 }
 
 /** A tile's picture if it has come, asking for it if `fetch` and it has not been asked for. */

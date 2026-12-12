@@ -791,3 +791,21 @@ The rules are `doc/simulation/canal.md`'s; what shows of them:
 - **Closed:** two message kinds in "Bases and landings": "Canal shut" (urgent) and "Canal open" (notable). Balboa's
   panel, to its holder, carries a "Panama Canal" tile after "Airfield": "Open", or "Shut" with "until about
   3 March 1943".
+
+## The polar caps on the globe (12 December 2026)
+
+The user's call, 12 December 2026: "I just want to go to the poles on the section of the globe that we're covering."
+
+- **What:** on the globe only, the terrain goes on past the chart's limits to the poles, as full caps all the way
+  round: north of 70°N the Arctic's land with its relief (Siberia, Alaska, the Canadian islands, Greenland) and the
+  Arctic Ocean as pack ice; south of 60°S Antarctica and its ice shelves as ice, and the sea round it as pack ice.
+  Scenery only: nothing sails there, no weather or base is there, the chart's limits don't move, and the flat chart
+  is as it was.
+- **Meeting the chart:** each cap is painted as the chart's relief is (`scripts/reliefLook.ts`), from the same
+  elevations at a quarter of a degree, and the pack ice comes in over the first three degrees past the limit, so the
+  cap meets the chart at 70°N and 60°S with no line. Its coast is Natural Earth's 1:50m, the chart's own at that
+  scale, drawn into the picture.
+- **Drawn:** each cap is one picture in a polar azimuthal equidistant projection centred on its pole
+  (`src/ui/chart/poles.ts`), read by the globe's shader for every pixel past the limits, after the sea and before the
+  land, so no seam runs along a meridian or the date line. It comes in with the globe through the morph, and the
+  night falls on it as on the chart.

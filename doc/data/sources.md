@@ -53,6 +53,11 @@ Naval Battles II's files.
   `doc/interface.md`.
 - The downloaded elevations are not kept in the repo.
 - The depths and heights are drawn only: the simulation does not read them.
+- **The globe's polar caps** (12 December 2026): from the same ETOPO1 and server, every fifteenth point (a quarter of
+  a degree apart) from a degree inside each of the chart's limits to the pole, all the way round, about 1.2 MB
+  fetched; the land from Natural Earth's 1:50m land, the chart's own coast at that scale, and in the south the ice
+  shelves from the elevations, which are of the ice's surface. Made by `node scripts/buildPoles.ts <folder>
+  <Natural Earth folder>` into `public/world/poles/`: two pictures, 504 and 744 pixels square, about 45 kB in all.
 
 ## The logo's typefaces
 

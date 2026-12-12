@@ -4,6 +4,7 @@ import { DUSK_FROM, DUSK_TO, MASK_GUTTER, MASK_TILE, MORPH_STEPS, NIGHT_COLOUR, 
 import type { LandPiece } from './land.ts'
 import { type LandMesh, landMesh } from './landMesh.ts'
 import { type ChartView, chartY, placement, projector, viewFrame } from './projection.ts'
+import { POLE_CAPS } from './poles.ts'
 import { type CanvasBox, boxOnCanvas, globeBox, sphereBounds } from './sphereBoxes.ts'
 
 /**
@@ -50,11 +51,13 @@ export interface SphereLand {
   coastColour: readonly [number, number, number]
 }
 
-/** What the sphere's shader draws, each over the last: sea, land and coast, haze, night. */
+/** What the sphere's shader draws, each over the last: sea and the polar caps, land and coast, haze, night. */
 export interface SphereScene {
   sea: readonly SpherePicture[]
   land: SphereLand | undefined
   haze: readonly SpherePicture[]
+  /** The polar caps' pictures, in `POLE_CAPS`' order (`poles.ts`); none until they have come. */
+  poles: readonly HTMLImageElement[]
   /** Where the sun is overhead, for the night side to be shaded; undefined for no night. */
   sun: Position | undefined
 }
@@ -96,6 +99,11 @@ uniform bool uChartOnly;
 uniform int uMode;
 uniform vec2 uSun;
 uniform sampler2D uPicture;
+uniform sampler2D uNorthCap;
+uniform sampler2D uSouthCap;
+uniform vec2 uCapRadii;
+uniform float uLonOrigin;
+uniform float uCapAlpha;
 out vec4 colour;
 
 float height(float phi) { return (1.0 - uBlend) * mercator(clamp(phi, -MERCATOR_LIMIT, MERCATOR_LIMIT)) + uBlend * sin(phi); }
@@ -167,10 +175,22 @@ void main() {
   if (!placeOf(dLon, lat, dMercator)) discard;
   // East of the frame's centre, within the chart's run of longitude, so the date line is no seam.
   float offset = dLon < uChart.x ? dLon + 360.0 : dLon;
-  bool outside = offset > uChart.y || lat < uLatitudes.x || lat > uLatitudes.y;
+  bool beyond = lat < uLatitudes.x || lat > uLatitudes.y;
+  bool outside = offset > uChart.y || beyond;
+  if (uMode == 3) {
+    // The polar caps (poles.ts): beyond the chart's limits, all the way round, each read from its pole's picture.
+    float lon = (dLon + uLonOrigin) * RADIANS;
+    float north = (90.0 - lat) / uCapRadii.x;
+    float south = (90.0 + lat) / uCapRadii.y;
+    vec4 northRead = texture(uNorthCap, vec2(0.5 + 0.5 * north * sin(lon), 0.5 + 0.5 * north * cos(lon)));
+    vec4 southRead = texture(uSouthCap, vec2(0.5 + 0.5 * south * sin(lon), 0.5 - 0.5 * south * cos(lon)));
+    if (!beyond) discard;
+    colour = (lat > 0.0 ? northRead : southRead) * uCapAlpha;
+    return;
+  }
   if (uMode == 2) {
-    // The night: as globeMaths.ts's nightDepth, from the sun's height here.
-    if (outside) discard;
+    // The night: as globeMaths.ts's nightDepth, from the sun's height here, over the chart and the polar caps.
+    if (beyond ? uCapAlpha <= 0.0 : offset > uChart.y) discard;
     float sinHeight = sin(lat * RADIANS) * sin(uSun.y * RADIANS) + cos(lat * RADIANS) * cos(uSun.y * RADIANS) * cos((dLon - uSun.x) * RADIANS);
     float below = -asin(clamp(sinHeight, -1.0, 1.0)) / RADIANS;
     float depth = 1.0 - pow(${(1 - NIGHT_DARKNESS).toFixed(6)}, clamp((below - ${DUSK_FROM.toFixed(6)}) / ${(DUSK_TO - DUSK_FROM).toFixed(6)}, 0.0, 1.0));
@@ -431,6 +451,11 @@ function textureOf(made: Renderer, picture: SpherePicture): WebGLTexture {
   return texture
 }
 
+/** A polar cap's picture on the GPU, bound to the active texture unit. */
+function capTexture(made: Renderer, source: HTMLImageElement): void {
+  textureOf(made, { source, version: 'cap', rect: { west: 0, top: 0, width: 0, height: 0 }, chartOnly: false, mipmap: true })
+}
+
 /** Pictures kept on the GPU; the least lately drawn go first. */
 const TEXTURES_KEPT = 320
 
@@ -657,6 +682,24 @@ export function paintSphere(context: CanvasRenderingContext2D, view: ChartView, 
   gl.uniform2f(uniform(gl, sphere, 'uLatitudes'), CHART_SOUTH, CHART_NORTH)
   gl.uniform1i(uniform(gl, sphere, 'uPicture'), 0)
   lay(scene.sea)
+  const caps = scene.poles.length === POLE_CAPS.length && frame.blend > 0
+  // The night falls on the caps where they are drawn.
+  gl.uniform1f(uniform(gl, sphere, 'uCapAlpha'), caps ? Math.min(1, frame.blend) : 0)
+  if (caps) {
+    // On the globe only, and coming in with it through the morph.
+    const [north, south] = POLE_CAPS
+    gl.activeTexture(gl.TEXTURE1)
+    capTexture(made, scene.poles[0] as HTMLImageElement)
+    gl.activeTexture(gl.TEXTURE2)
+    capTexture(made, scene.poles[1] as HTMLImageElement)
+    gl.activeTexture(gl.TEXTURE0)
+    gl.uniform1i(uniform(gl, sphere, 'uNorthCap'), 1)
+    gl.uniform1i(uniform(gl, sphere, 'uSouthCap'), 2)
+    gl.uniform2f(uniform(gl, sphere, 'uCapRadii'), north?.radius ?? 1, south?.radius ?? 1)
+    gl.uniform1f(uniform(gl, sphere, 'uLonOrigin'), frame.rotateLon)
+    gl.uniform1i(uniform(gl, sphere, 'uMode'), 3)
+    quad(sphere, sphereBox)
+  }
 
   const { land } = scene
   if (land) {
@@ -715,7 +758,7 @@ export function paintSphere(context: CanvasRenderingContext2D, view: ChartView, 
     quad(sphere, sphereBox)
   }
 
-  letGo(made, scene.sea.length + (land?.pictures.length ?? 0) + scene.haze.length)
+  letGo(made, scene.sea.length + (land?.pictures.length ?? 0) + scene.haze.length + scene.poles.length)
   context.save()
   context.setTransform(1, 0, 0, 1, 0, 0)
   context.drawImage(canvas, 0, 0)
