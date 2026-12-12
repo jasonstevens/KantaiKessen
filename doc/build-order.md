@@ -275,6 +275,11 @@ None recorded.
     worked out from the plans of the time (`doc/simulation/what-ifs.md`). First three: Ark Royal survives (Colombo,
     4 July 1942), Bismarck survives (Singapore, 15 March 1942) and Tirpitz comes east (Singapore, 25 February 1942),
     with a German navy on Japan's side.
+    Then (12 December 2026, "Yes to all of the what-ifs and we're going to need a pop-up for this now instead of a
+    giant box"): Hood survives (Colombo, 15 June 1942, on the Admiralty's plan of April 1942 to send a battle-cruiser east),
+    Ranger comes to the Pacific (Pearl Harbor, 9 March 1943) and the Brest squadron comes east (Scharnhorst,
+    Gneisenau and Prinz Eugen, Singapore, 17 March 1942); every what-if carrier brings her own squadrons; and the
+    what-ifs are chosen in a dialog over the setup.
   Left for later steps:
   - Yard queues, refits by date for the ships whose fits are not yet in the data, coastal guns, air support ashore,
     anti-submarine air patrols, and the conn of a submarine.
