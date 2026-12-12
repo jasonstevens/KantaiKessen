@@ -99,7 +99,8 @@
     what is ready, aloft and their strength; "Staff runs air operations"; "Fighters aloft" (the standing patrol);
     "Flights", each with "Cancel" or "Recall"; "Order search" ("Squadron", "Aircraft", "Range (nautical miles)",
     "From bearing (degrees)", "To bearing (degrees)"); and "Order strike" ("Target", a contact or an enemy base's
-    airfield or harbour, how many to send from each squadron, and "Fill with all ready").
+    airfield or harbour, how many to send from each squadron, and "Fill with all ready"). The target is chosen on a
+    plot since 12 December 2026: "Choosing a strike's target" below.
   - "Flight deck" opens in a carrier's ship panel: the deck and hangar drawn from above with each aircraft
     coloured by role, and a count by state from "In the hangar" to "Recovered". It is read-only.
   - The chart draws the side's own flights and the raids it has detected.
@@ -874,3 +875,50 @@ The user's call, 12 December 2026: "I just want to go to the poles on the sectio
   (`src/ui/chart/poles.ts`), read by the globe's shader for every pixel past the limits, after the sea and before the
   land, so no seam runs along a meridian or the date line. It comes in with the globe through the morph, and the
   night falls on it as on the chart.
+
+## Choosing a strike's target (12 December 2026)
+
+The user, 12 December 2026, of the "Target" list in the Strike tab: "the target selection dropdown is fucking
+terrible ... have a better control for target selection here because, as it stands, I just don't want to use it.
+Maybe it needs a little pop-up map or something because it also just includes everything that's in whatever range,
+not only things you can hit", and of "Order strike": "the strike button is in gold, it kind of feels like it's
+toggled". Both map options were mocked up (`mockups/strike-target`); the user's choice: "I want option A. For the
+buttons go with brass plate."
+
+- **The plot (option A):** "Choose target" in the Strike tab opens a plotting board beside the order
+  (`src/ui/panels/TargetPlot.tsx`), to its left, or its right where there is no room, its foot level with the
+  order's. North is up and the force is at its middle, so a radius is a true circle and a bearing a straight line.
+  The order stays usable beside it, so "Send" can be changed and the ring follows. It closes by its cross, Escape,
+  or choosing a target.
+- **On the board:** a bold amber ring for the strike's reach, with the sea beyond it darkened; a thin ring for each
+  type's radius, named; each contact as the chart's diamond (solid while held, dashed once lost), with a dotted
+  track to a cross where it will be when the strike arrives; each enemy base as a star. What the strike reaches is
+  bright and ringed in brass, and a click chooses it; what it doesn't is dimmed in its place, can't be chosen, and
+  gives its reason on hover ("Beyond the B5N2s' 250 nmi at arrival: 289 nmi. The A6M2s and D3A1s reach it.", "Last
+  seen 9 hours ago: too old a report to send a strike on."). A target too far to draw is pinned to the rim on its
+  bearing with its distance.
+- **Under the board:** every target listed again, nearest first, contacts before bases, with its distance and bearing
+  at arrival or its reason. A base is one mark that asks "Airfield" or "Harbour" (and "Canal locks" at Balboa), on
+  the board and in the list.
+- **What is listed:** contacts held or reported, and enemy bases with an airfield, within 1,000 nmi of the force
+  (`src/ui/panels/strikeTargets.ts`).
+- **The reach rule** (the mockup's assumption, built as recommended; the user chose A and the plate and left the rule
+  as offered):
+  - A contact is judged where it will be when the strike arrives (`strikeAim` in `src/sim/air/aim.ts`, the same run
+    on the order itself uses); a base where it is.
+  - The ring is the shortest radius among the bombers in "Send"; the fighters' if only fighters are sent; with
+    nothing in "Send", the longest radius of any bomber ready.
+  - A squadron that falls short of the chosen target can't be sent: its row stays, dimmed, its "Send" disabled.
+    Fighters falling short is a warning under the table, not a bar: the bombers go without them.
+  - A report more than six hours old can't be struck (`STRIKE_ORDER_REPORT_SECONDS`), and the order itself refuses one
+    ("The last report of them is too old to send a strike on."). The staff keeps its own, shorter limit.
+- **The Strike tab round its target:** a box at its head, the same size chosen or not: the target's mark, what it is,
+  its distance and bearing at arrival and how fresh the report is, and "Change" (or "Choose target"). The squadron
+  table gains "To spare" (the miles left over, or "39 short"); its columns are set widths and the name takes the
+  rest, the orders' column widened for a Japanese squadron's name and type (`CLAUDE.md`'s fields-to-content rule).
+  Under it one line, two lines' room kept: "105 bombers and 30 fighters as escort, from 3 ships.", "No escort: the
+  F4F-4s fall 25 nmi short." "Fill with all ready" fills only what reaches.
+- **Order buttons:** every `button.primary` is a solid brass plate with dark lettering, raised; a switch that is on
+  stays dark brass with gold lettering, and no switch is ever solid. One rule for all of them (`src/ui/app.css`).
+- **Not built from the mockup:** option B (picking on the main chart); the chart's own strike ring still shows the
+  longest bomber radius whatever "Send" holds, and the chart doesn't bracket the chosen target.

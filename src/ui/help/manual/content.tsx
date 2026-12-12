@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { STRIKE_ORDER_REPORT_SECONDS } from '../../../sim/air/aim.ts'
 import { CAP_COVER_NMI, SURPRISED_SHARE } from '../../../sim/air/attack.ts'
 import { FORM_UP_SECONDS, HUNT_LEG_NMI, SERVICE_SECONDS, SHADOW_SECONDS, WARM_UP_SECONDS } from '../../../sim/air/flights.ts'
 import { DETECT_EVERY_SECONDS, FORGOTTEN_AFTER_SECONDS, FURTHEST_DEGREES, LOST_AFTER_SECONDS } from '../../../sim/detect/contacts.ts'
@@ -45,6 +46,7 @@ export const MANUAL_CONTENT: Partial<Record<ManualPageId, ManualContent>> = {
         <ul>
           <li><b>Search:</b> each aircraft flies its own leg, out, across and back, clockwise from the first bearing to the second. A gap between legs is a real gap. Scouts misreport types and positions, as they did, and shadow what they find for up to {formatDuration(SHADOW_SECONDS)}.</li>
           <li><b>Strike:</b> flies to where the contact should be when it arrives, not where it was. If the sea is empty there it will <Term id="hunt" />, then bring its bombs home. Fighters sent with it go as escort.</li>
+          <li><b>Choosing the target:</b> "Choose target" opens a plot round the force with the strike's reach ringed. What it reaches, judged where a contact will be when the strike arrives, can be chosen; what it doesn't is dimmed with the reason. A report more than {formatDuration(STRIKE_ORDER_REPORT_SECONDS)} old can't be struck. Squadrons that fall short of the target can't be sent, so bombers whose fighters can't reach go without them.</li>
           <li><b>Fighter patrol:</b> kept up over its home. A raid seen in time meets all of it; a raid that arrives unseen meets {percent(SURPRISED_SHARE)}. Radar is what gives warning.</li>
         </ul>
         <p>Everything on a flight deck takes time: arming (longest for torpedo and level bombers), warming up, launching one aircraft at a time, forming up. A strike ordered now leaves the deck well over half an hour later. Nothing launches from a deck at night.</p>

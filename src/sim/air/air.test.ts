@@ -239,6 +239,23 @@ describe('strikes', () => {
     expect(planFlight(state, world, 'allies', { mission: 'strike', parts: [{ squadronId: bombers, count: 19 }], target: { position: destination(SEA, 90, 100) } })).toBe('VB-6 has not that many aircraft ready.')
     expect(planFlight(state, world, 'japan', { mission: 'cap', parts: [{ squadronId: squadronId(state, 'VF-6'), count: 4 }] })).toBe('There is no such squadron.')
   })
+
+  it('are ordered at a contact where it should be when they arrive, and refused on a report more than six hours old', () => {
+    const state = carriers(600, [['VB-6', 'sbd-3', 18, 'trained']], [])
+    const japanese = state.taskForces.find(taskForce => taskForce.side === 'japan')!
+    const seen = destination(SEA, 0, 120)
+    const contact = { id: state.nextId++, side: 'allies' as const, taskForceId: japanese.id, level: 'classified' as const, by: 'aircraft' as const, firstSeen: state.time, lastSeen: state.time, held: true, position: seen, heading: 90, speedKnots: 20, estimate: { count: 4 } }
+    state.contacts.push(contact)
+    const parts = [{ squadronId: squadronId(state, 'VB-6'), count: 6 }]
+    expect(applyCommand(state, world, 'allies', { type: 'OrderStrike', squadrons: parts, contactId: contact.id })).toEqual({ ok: true })
+    // Run on east at 20 knots for the 48 minutes out at 150 knots and the 40 to launch: about 29 miles.
+    const aim = flightsOf(state, 'allies')[0]!.target!.position
+    expect(distanceNmi(seen, aim)).toBeCloseTo(20 * (48 + 40) / 60, 0)
+    // Lost, and last seen just over six hours ago: too old to send a strike on.
+    contact.held = false
+    contact.lastSeen = state.time - 6 * 3600 - 60
+    expect(applyCommand(state, world, 'allies', { type: 'OrderStrike', squadrons: parts, contactId: contact.id })).toEqual({ ok: false, reason: 'The last report of them is too old to send a strike on.' })
+  })
 })
 
 describe('transfers and seaplanes', () => {

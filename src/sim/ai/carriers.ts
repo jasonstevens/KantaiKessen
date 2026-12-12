@@ -1,4 +1,4 @@
-import { runOn } from '../air/staff.ts'
+import { runOn } from '../air/aim.ts'
 import { navyAt } from '../data/check.ts'
 import type { Navy, ShipType } from '../data/schema.ts'
 import type { Contact } from '../detect/contacts.ts'

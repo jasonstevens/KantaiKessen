@@ -3,7 +3,7 @@ import { keepShip, recallHeard } from './logistics/recall.ts'
 import { deferRefit, refitDue } from './logistics/refit.ts'
 import { cancelFlight, planFlight, roomAboard } from './air/flights.ts'
 import { homeInfo, homeKey } from './air/squadrons.ts'
-import { runOn } from './air/staff.ts'
+import { strikeAim, tooOldToStrike } from './air/aim.ts'
 import type { FlightPart, Home } from './air/types.ts'
 import { orderLanding } from './land/invasion.ts'
 import { ALONGSIDE_NMI, type Loading, enterPort, formTaskForce, joinTaskForces, newTaskForce } from './logistics/convoy.ts'
@@ -231,8 +231,9 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       const first = state.squadrons.find(squadron => squadron.id === command.squadrons[0]?.squadronId && squadron.side === side)
       const from = first && homeInfo(state, world, first.home)
       if (!from) return refuse('There is no such squadron.')
+      if (tooOldToStrike(contact, state.time)) return refuse('The last report of them is too old to send a strike on.')
       // It is sent to where the contact should be when it gets there, run on from the last report.
-      const position = runOn(contact, state.time, (distanceNmi(from.position, contact.position) / 150) * 3600 + 2400)
+      const position = strikeAim(contact, state.time, from.position)
       const flight = planFlight(state, world, side, { mission: 'strike', parts: command.squadrons, target: { taskForceId: contact.taskForceId, position } })
       return typeof flight === 'string' ? refuse(flight) : { ok: true }
     }

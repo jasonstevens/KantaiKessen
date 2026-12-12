@@ -4,8 +4,9 @@ import type { Contact } from '../detect/contacts.ts'
 import { tell } from '../detect/messages.ts'
 import type { SimState, World } from '../state.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
-import { type Position, bearingDegrees, destination, distanceNmi } from '../world/geometry.ts'
+import { type Position, bearingDegrees, distanceNmi } from '../world/geometry.ts'
 import { type Light, lightAt, sunAltitude } from '../world/sky.ts'
+import { strikeAim } from './aim.ts'
 import { planFlight } from './flights.ts'
 import { type HomeInfo, airOrderOf, available, cannotOperate, chance, flightCount, homeFields, homeInfo, homeKey, isAirborne, lose, partsOf, roll, staffRuns } from './squadrons.ts'
 import type { Flight, FlightPart, Home, Squadron } from './types.ts'
@@ -189,11 +190,6 @@ function worth(contact: Contact): number {
   return value
 }
 
-/** Where a contact will be after a time, run on from where it was last reported. */
-export function runOn(contact: Contact, time: number, seconds: number): Position {
-  if (contact.heading === undefined || !contact.speedKnots) return { ...contact.position }
-  return destination(contact.position, contact.heading, (contact.speedKnots * (time - contact.lastSeen + seconds)) / 3600)
-}
 
 /** The strike a home can send at a place: everything that carries a weapon and reaches it, and fighters to go with it. */
 function strikeParts(ready: Ready[], nmi: number, escortShare: number): FlightPart[] {
@@ -267,7 +263,7 @@ function runHome(state: SimState, world: World, home: Home, info: HomeInfo, squa
       if (state.time - contact.lastSeen > STRIKE_REPORT_SECONDS || (contact.level === 'detected' && contact.estimate.count < 2)) continue
       const nmi = distanceNmi(info.position, contact.position)
       if (nmi > 900) continue
-      const at = runOn(contact, state.time, (nmi / 150) * 3600 + 2400)
+      const at = strikeAim(contact, state.time, info.position)
       // Nothing is flown at a force worth nothing to a strike: submarines, which dive before it arrives.
       if (worth(contact) <= 0) continue
       const score = worth(contact) / (100 + nmi)

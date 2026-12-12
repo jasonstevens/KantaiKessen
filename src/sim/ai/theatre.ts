@@ -1,4 +1,4 @@
-import { runOn } from '../air/staff.ts'
+import { runOn } from '../air/aim.ts'
 import { available } from '../air/squadrons.ts'
 import type { FlightPart } from '../air/types.ts'
 import { WARSHIP_VALUE } from '../combat/submarine.ts'
