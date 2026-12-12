@@ -61,7 +61,6 @@ Naval Battles II's files.
   the Red Sea, the Persian Gulf and the Atlantic off the Cape are open; the Strait of Magellan is open from the
   Pacific as far as its Atlantic mouth; and the Canadian Arctic south of 70°N, which the chart's north edge cuts off
   from the Bering Strait, is shut as it always was in effect.
-- The downloaded GeoJSON is not kept in the repo.
 - **Harbour entrances** (my call, not the user's; the other way is to place such a base offshore). The mask's cells
   are a quarter of a nautical mile and a cell is land wherever the coast passes through it, so an entrance narrower
   than about three-quarters of a mile can be closed. A base in such a harbour carries its entrance channel in its file
