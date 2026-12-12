@@ -8,7 +8,9 @@ test('a what-if ticked on the setup screen brings its ship into the war', async 
   const setup = page.getByRole('form', { name: 'New war' })
   await setup.getByLabel('Start date').selectOption('1942-06-08')
   await setup.getByLabel('Side').selectOption('japan')
-  const whatIfs = setup.getByRole('group', { name: 'What if' })
+  // The setup has one line for the what-ifs; they are chosen in a dialog over it.
+  await setup.getByRole('button', { name: 'None' }).click()
+  const whatIfs = page.getByRole('dialog', { name: 'What if' })
   await expect(whatIfs).toContainText('Ark Royal survives')
   await whatIfs.getByRole('checkbox', { name: /Bismarck survives/ }).check()
   // Each folds to one line; its words open beneath it.
@@ -16,6 +18,9 @@ test('a what-if ticked on the setup screen brings its ship into the war', async 
   await whatIfs.getByRole('button', { name: 'About Bismarck survives' }).click()
   await expect(whatIfs).toContainText('Saint-Nazaire')
   if (shots) await whatIfs.screenshot({ path: `${shots}/what-ifs.png` })
+  await whatIfs.getByRole('button', { name: 'Done' }).click()
+  await expect(whatIfs).toBeHidden()
+  await expect(setup.getByRole('button', { name: 'Bismarck survives' })).toBeVisible()
   await setup.getByRole('button', { name: 'Start' }).click()
 
   await page.getByRole('navigation', { name: 'Forces' }).getByRole('group', { name: 'Ships in port' }).getByRole('button', { name: /^Singapore/ }).click()

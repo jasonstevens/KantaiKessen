@@ -3,7 +3,8 @@ import { formatTime } from '../../sim/core/clock.ts'
 import type { Side } from '../../sim/unit/taskForce.ts'
 import type { ScenarioChoice, WhatIfChoice } from '../../worker/protocol.ts'
 import { SIDE_LABELS } from '../labels.ts'
-import { Flag, NAVY_FLAGS, SIDE_FLAGS } from '../symbols/Flag.tsx'
+import { Flag, SIDE_FLAGS } from '../symbols/Flag.tsx'
+import { WhatIfDialog } from './WhatIfDialog.tsx'
 
 export interface WarChosen {
   scenario: string
@@ -24,15 +25,16 @@ export function orderedScenarios(scenarios: readonly ScenarioChoice[]): Scenario
   return [...scenarios].sort((a, b) => a.startTime - b.startTime)
 }
 
-/** When a what-if's ship arrives, in words. */
-function arrivesNote(time: number): string {
-  return `arrives ${formatTime(time).split(',')[0]}`
+/** The what-ifs chosen, in words: "None", the one's name, or how many. */
+function chosenNote(whatIfs: readonly WhatIfChoice[], chosen: readonly string[]): string {
+  const named = whatIfs.filter(whatIf => chosen.includes(whatIf.id))
+  if (named.length === 0) return 'None'
+  return named.length === 1 ? (named[0] as WhatIfChoice).name : `${named.length} chosen`
 }
 
 /** The two choices a war opens from: its start date and the player's side. */
 export function WarChoice({ scenarios, whatIfs, value, onChange }: WarChoiceProps) {
-  // The what-ifs whose words are shown; each folds to one line.
-  const [opened, setOpened] = useState<string[]>([])
+  const [choosing, setChoosing] = useState(false)
   return (
     <>
       <label className="field">
@@ -52,44 +54,14 @@ export function WarChoice({ scenarios, whatIfs, value, onChange }: WarChoiceProp
         </select>
       </label>
       {whatIfs.length > 0 && (
-        <fieldset className="what-ifs">
-          <legend>What if</legend>
-          {whatIfs.map(whatIf => {
-            const open = opened.includes(whatIf.id)
-            const first = whatIf.ships[0]
-            return (
-              <div key={whatIf.id} className="what-if">
-                <label className="what-if-line">
-                  <input
-                    type="checkbox"
-                    checked={value.whatIfs.includes(whatIf.id)}
-                    onChange={event => onChange({ ...value, whatIfs: event.target.checked ? [...value.whatIfs, whatIf.id] : value.whatIfs.filter(id => id !== whatIf.id) })}
-                  />
-                  <Flag name={NAVY_FLAGS[whatIf.navy]} height={12} decorative />
-                  <strong>{whatIf.name}</strong>
-                  {first && <span className="hint">{formatTime(first.arrives).split(',')[0]}</span>}
-                </label>
-                <button
-                  type="button"
-                  className="what-if-more"
-                  aria-expanded={open}
-                  aria-label={`About ${whatIf.name}`}
-                  title={open ? 'Hide what went otherwise' : 'What went otherwise'}
-                  onClick={() => setOpened(open ? opened.filter(id => id !== whatIf.id) : [...opened, whatIf.id])}
-                >
-                  <svg viewBox="0 0 10 10" aria-hidden><path d={open ? 'M1 3l4 4 4-4' : 'M3 1l4 4-4 4'} fill="none" stroke="currentColor" strokeWidth="1.6" /></svg>
-                </button>
-                {open && (
-                  <p className="what-if-about">
-                    {whatIf.summary}
-                    {whatIf.ships.length > 1 && <span className="hint">{whatIf.ships.map(ship => `${ship.name}, ${arrivesNote(ship.arrives)}`).join('; ')}.</span>}
-                  </p>
-                )}
-              </div>
-            )
-          })}
-        </fieldset>
+        <div className="field">
+          <span>What if</span>
+          <button type="button" className="what-if-open" aria-haspopup="dialog" onClick={() => setChoosing(true)}>
+            {chosenNote(whatIfs, value.whatIfs)}
+          </button>
+        </div>
       )}
+      {choosing && <WhatIfDialog whatIfs={whatIfs} chosen={value.whatIfs} onChange={ids => onChange({ ...value, whatIfs: ids })} onClose={() => setChoosing(false)} />}
     </>
   )
 }

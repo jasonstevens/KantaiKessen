@@ -12,9 +12,14 @@ same ask, and are kept or let go in the war itself (`logistics.md`, "Recalls").
   class, radar by date and her real `fate`. Her `joins` is the day and base the what-if has her arrive, `estimated`.
   The rule that "a ship that never came is not in the data" holds for the war as it was: a what-if's ships are in a
   war only where it is chosen at the start, and are left out of the score against history.
-- The choice is made on the setup screen and in "New war", beside the start date and the side: a box for each
-  what-if, with its ships' ensign, what went otherwise, and its ships with the day each arrives. Any number may be
-  chosen, for either side, whichever side the player takes.
+- The choice is made on the setup screen and in "New war", beside the start date and the side: a "What if" line whose
+  button says what is chosen ("None", the one's name, or how many) and opens a dialog over the setup. The dialog lists
+  the Allies' what-ifs and then Japan's, one line each (a box to tick, its ships' ensign, its name and the day its first
+  ship arrives), with a toggle that opens what went otherwise beneath it; "Clear" unticks them all, and "Done" or
+  Escape closes it. Any number may be chosen, for either side, whichever side the player takes. (The user, 12 December
+  2026: "we're going to need a pop-up for this now instead of a giant box.")
+- A carrier's ship record may name the squadrons she brought (`airGroup`); she flies those on arrival, in place of a
+  group made up from her navy's newest carrier types. Every what-if carrier has her own.
 - A chosen what-if's ship due after the war opens arrives as a reinforcement does ("Reinforcement and withdrawal" in
   `logistics.md`): on her day at her base, or a rear base of her navy's if the enemy holds it, a carrier with an air
   group made up for her. One due on or before the opening is in port at that base when it opens.
