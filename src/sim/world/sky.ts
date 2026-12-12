@@ -64,6 +64,15 @@ export function sunOverhead(time: SimTime): Position {
   return { lat: sun.declination, lon: ((((lon + 180) % 360) + 360) % 360) - 180 }
 }
 
+/** Where the moon is overhead at a time, seen from the Earth's centre. */
+export function moonOverhead(time: SimTime): Position {
+  const days = daysFromEpoch(time)
+  const { longitude, latitude } = moonEcliptic(days)
+  const body = fromEcliptic(longitude, latitude, 23.439 - 0.0000004 * days)
+  const lon = body.rightAscension - (280.46061837 + 360.98564736629 * days)
+  return { lat: body.declination, lon: ((((lon + 180) % 360) + 360) % 360) - 180 }
+}
+
 /** The moon's height above the horizon in degrees, as seen from the surface, and how much of its face is lit, 0 to 1. */
 export function moon(time: SimTime, at: Position): { altitude: number; fraction: number } {
   const days = daysFromEpoch(time)

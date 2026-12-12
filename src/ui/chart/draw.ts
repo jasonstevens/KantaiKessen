@@ -3,7 +3,7 @@ import type { Side } from '../../sim/unit/taskForce.ts'
 import type { BaseView, BattleView, ContactView, FlightView, FlotillaView, RaidView, SearchView, TaskForceView } from '../../sim/view.ts'
 import type { WeatherChart } from '../../sim/chartView.ts'
 import type { ChartLayer } from '../shell/ChartLayers.tsx'
-import { contactReachText, drawContactReach, drawRings, drawRuler, drawSearches, drawWeatherHaze, drawWeatherMarks, hazeOnSphere } from './layerDraw.ts'
+import { contactReachText, drawContactReach, drawRings, drawRuler, drawSearches, drawWeatherMarks, weatherOnSphere } from './layerDraw.ts'
 import type { Ring, RulerReading } from './layers.ts'
 import { CRAFT_KIND_LABELS } from '../labels.ts'
 import { BATTLE_SCALE, anchorageOf, drawBattle, drawCraft } from './battle.ts'
@@ -16,7 +16,7 @@ import { drawArt } from '../symbols/flagArt.ts'
 import { forceTitle } from '../panels/ShipList.tsx'
 import type { Land, LandPiece } from './land.ts'
 import { type Relief, drawReliefFlat, reliefOnSphere } from './relief.ts'
-import { paintSphere } from './globeGl.ts'
+import { type SphereWeather, paintSphere } from './globeGl.ts'
 import { type ChartView, globeRadius, placement, project, screenProjection, unitProjection, unproject, visibleArc } from './projection.ts'
 
 export interface ChartScene {
@@ -50,6 +50,8 @@ export interface ChartScene {
   /** The rings of the selection and of the enemy's airfields, drawn while "Range rings" is on. */
   rings: readonly Ring[]
   weather: WeatherChart | undefined
+  /** The weather an hour on, for the cloud to change smoothly to it; undefined to hold this hour's. */
+  weatherNext?: WeatherChart | undefined
   /** The line last measured with the ruler, and its reading. */
   ruler: { from: Position; to: Position; reading: RulerReading } | undefined
 }
@@ -208,9 +210,9 @@ function rgb(colour: string): [number, number, number] {
 
 /**
  * The terrain on the globe and through the morph, all drawn by WebGL (`globeGl.ts`): the sea's relief, the land (its
- * relief through its shape) and its coast, the weather's haze, and the night side of the Earth over them.
+ * relief through its shape) and its coast, the weather's cloud, and the night side of the Earth over them.
  */
-function drawTerrainOnSphere(context: CanvasRenderingContext2D, scene: ChartScene, weather: WeatherChart | undefined, pixelRatio: number): void {
+function drawTerrainOnSphere(context: CanvasRenderingContext2D, scene: ChartScene, weather: SphereWeather | undefined, pixelRatio: number): void {
   const { view, relief, land } = scene
   const scale = fineInUse(scene) ? 'fine' : 'coarse'
   paintSphere(context, view, {
@@ -223,7 +225,7 @@ function drawTerrainOnSphere(context: CanvasRenderingContext2D, scene: ChartScen
       coastPieces: landInView(scene),
       coastColour: rgb(COLOURS.coast),
     } : undefined,
-    haze: weather ? [hazeOnSphere(weather)] : [],
+    weather,
     poles: relief?.poles ?? [],
     sun: scene.nightSide ? sunOverhead(scene.time) : undefined,
   })
@@ -705,19 +707,19 @@ export function drawChart(context: CanvasRenderingContext2D, scene: ChartScene, 
   context.fillStyle = COLOURS.sea
   context.fill()
   const { layers } = scene
-  // The weather's haze lies on the sea and land, under the night, which darkens it with them.
+  // The weather's cloud lies over the sea and land, under the night, which darkens it with them.
   const weather = layers.has('weather') ? scene.weather : undefined
+  const cloud = weather && weatherOnSphere(weather, scene.weatherNext, scene.time, scene.land.coarse)
   if (view.blend > 0) {
-    drawTerrainOnSphere(context, scene, weather, pixelRatio)
+    drawTerrainOnSphere(context, scene, cloud, pixelRatio)
   } else {
     if (scene.relief) {
       drawReliefFlat(context, scene.relief, 'sea', view, pixelRatio)
       context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
     }
     drawLandFlat(context, scene, pixelRatio)
-    if (weather) drawWeatherHaze(context, view, weather, pixelRatio)
     // Close in the whole chart is one place's night, darkened below; further out the night side is shaded across it.
-    if (scene.nightSide) paintSphere(context, view, { sea: [], land: undefined, haze: [], poles: [], sun: sunOverhead(scene.time) })
+    if (cloud || scene.nightSide) paintSphere(context, view, { sea: [], land: undefined, weather: cloud, poles: [], sun: scene.nightSide ? sunOverhead(scene.time) : undefined })
   }
   if (scene.night > 0) {
     // The dark palette of a night action.

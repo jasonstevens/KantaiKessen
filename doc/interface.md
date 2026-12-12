@@ -378,13 +378,13 @@ tinted by depth and only lightly modelled, so forces and names stay the loudest 
     are first wanted and kept, so it is as crisp close in as far out. The land's relief (or its flat colour) is laid
     through that shape, and the coast drawn over it as a line a CSS pixel wide, each segment of Natural Earth's
     coastline projected at its ends as `d3-geo` would and cut at the horizon pixel by pixel. As before, 1:50m far out
-    and through the morph, 1:10m closer than 24 pixels to a degree once settled. The sea, land, coast, haze and night
+    and through the morph, 1:10m closer than 24 pixels to a degree once settled. The sea, land, coast, cloud and night
     are one picture, laid on the chart's 2D canvas where the terrain always lay. Every place is worked out relative
     to the centre of the view, so the coast and the land meet to the pixel at the closest zoom.
   - **Close in** the finest pictures are four pixels to a nautical mile, by land and in water shallower than 200
     metres (the user asked for finer detail than the first build's one to a mile). In the open sea they stay one
     to a mile. Closer than that the relief is soft, and does not fade out.
-  - **Night** darkens the relief, land, coast and haze alike (see "Day and night" below).
+  - **Night** darkens the relief, land, coast and cloud alike (see "Day and night" below).
   - The relief is stood up more the further out the picture (four times at the whole-chart level, one and a half at
     60 pixels to a degree, true height at the two finest), as the study's two views were.
 - Until the pictures have loaded, or if they cannot be had, land and sea are flat colours near the relief's own
@@ -490,9 +490,9 @@ palette of its own. No sound in this plan.
   - Since 12 December 2026 the graphics card works it out for each pixel from the sun's height there
     (`nightDepth` in `src/ui/chart/globeMaths.ts`, which its shader follows), in place of the 48 thin circles laid
     over the chart before: full night takes 0.415 of the colour away towards a dark navy, the depth those circles
-    came to. It falls on the sea, land, relief and haze, within the chart, and under everything drawn over them. On
-    the globe and through the morph it is part of the terrain's picture; on the flat chart, whose terrain the 2D
-    canvas draws, it is laid over that terrain on its own.
+    came to. It falls on the sea, land, relief and cloud, within the chart, and under everything drawn over them. On
+    the globe and through the morph it is part of the terrain's picture; on the flat chart, whose sea and land the
+    2D canvas draws, it is laid over them with the cloud.
 - **Chart:** "Small craft", an icon button at the chart's top left (a motor torpedo boat from her side, drawn for the game with room round her in the button; the user's call, 11 December 2026: "something better, maybe a little bit more compact"), shows or hides each of the side's flotillas as a small triangle by the base or task
   force it is with, or on its own on passage, and the enemy's in sight as "About 12 barges". At battle zoom a
   flotilla is as many small marks as it has craft. A flotilla can't be picked on the chart: its orders are in
@@ -788,7 +788,7 @@ Layers panel). Each is drawn true on the sphere, on the flat chart and the globe
   - "Weather labels" and "Wind" are parts of the weather: they are drawn only while the "Weather" button is on, and
     their switches say so on hover ("Shown while the Weather button is on."). While the weather is off they can
     still be switched, with no effect until it is on again. "Weather labels" are the names on the areas of rain and
-    fog ("Rain · visibility 1 nmi"); "Wind" is the wind arrows and the knots beside each. The haze itself goes only
+    fog ("Rain · visibility 1 nmi"); "Wind" is the wind arrows and the knots beside each. The cloud itself goes only
     with the "Weather" button.
   - "Tropics and Equator" is the dashed Tropic of Cancer, Equator and Tropic of Capricorn and their names. It is
     apart from "Grid": either can be shown without the other.
@@ -815,20 +815,38 @@ Layers panel). Each is drawn true on the sphere, on the flat chart and the globe
   there and a dashed, lightly filled red fan 45 degrees either side of that course, out to a third more than her
   speed for the time since she was seen; with none, a dashed circle at 20 knots. Both grow with time. Her label keeps
   its age and gains a second line: "course 110°, 22 knots" or "within 540 nmi".
-- **Weather:** the soft version, as its mockup (the user's call, 12 December 2026, after the first build read as dark
-  smudges with the grid showing): cloud as a pale, see-through haze with soft, irregular edges; rain darker and fog
-  greyer inside it, the deeper the less one can see; a clear sky leaves the chart as it is. No point or line of the
-  weather's grid shows at any zoom: the picture reads the grid smoothly between its points, rain and fog are spread
-  over their neighbours so a run of wet points is one area, and where each pixel reads is moved a little by a noise
-  of the picture's own, which plays no part in the war. Only the few areas of rain or fog in view that matter most
-  (the larger and the worse to see in) are named, at most three and well apart, "Rain · visibility 3 nmi", written
-  after every other name on the chart so none lies over a force's, a base's or a contact's ("Weather labels"). Wind
-  arrows lie on a grid of whole degrees, about 115 px apart, with the knots beside each ("Wind", off to start). The haze lies under the night, which darkens
-  it with the sea, so cloud still reads at night without glowing; its names and arrows lie over the night, and all of
-  it under everything else drawn on the sea. The view carries the weather on a one-degree grid, made once an hour of
-  the war. The haze is one picture of the whole chart in its own Mercator, made once an hour: flat, the part in view
-  is laid in one piece; on the globe and through the morph WebGL reads it for every pixel, as it does the relief, so
-  it is as soft and as sharp while the globe turns as when it is still.
+- **Weather:** cloud as it is seen from orbit (the user's call, 13 December 2026: the haze "doesn't look like real
+  weather"; they want clouds "more realistic, as if we're seeing them from orbit"), drawn by the graphics card on the
+  globe, through the morph and on the flat chart alike (`src/ui/chart/cloudGl.ts`, `cloudMaths.ts`), in place of the
+  pale haze before it.
+  - **It doesn't lie.** The weather decides where cloud is and how much of the sky it covers; the shader decides only
+    what it looks like. Each place's cloud figure is a threshold on a noise spread evenly from 0 to 1, so an area of
+    half cover is half filled with cloud, clear sky is never drawn and overcast always is. Where the noise's finer
+    detail is smaller than a pixel the place is drawn at its expected cover instead, so the share holds at every
+    zoom. Bright lumpy cores only where it rains; fog only where there is fog, a flat grey sheet on the sea and never
+    on land. `cloudMaths.ts` holds the same maths in TypeScript, and its tests hold the picture to the war's weather:
+    every 10° box within 0.12 of its mean cloud, 6° boxes within 0.06 on the whole, no lean either way, an even sky of
+    any kind within 0.04 of its figure, clear clear and overcast covered, at every zoom.
+  - **Its look:** white, textured cloud with detail at every zoom, from octaves of noise bent by a smooth warp, the
+    kinds told apart as far as the weather tells them: small cumulus where it is broken, a smooth deck where the sky
+    is thick, heaped convective cloud with bright tops where it rains, and thin cirrus drawn out along the wind. Its
+    edges are firm beside clear air. It is lit from the sun's side and shaded on the far side, throws a soft shadow on
+    the sea and land towards the night, is warm at the day's edge, and by night is dim and grey under the moon (by its
+    phase and height) and hardly to be seen without it, before the night darkens it with the sea. Its detail drifts
+    with the wind, in two layers faded one into the other every four hours of the war so it never jumps; the cover
+    stays the weather's. The view carries this hour's weather and the next's, and the cloud changes smoothly from
+    one to the other through the hour.
+  - **Readable:** at most 70% opaque zoomed out, thinning as the chart zooms in (to about a quarter of that at the
+    battle view), so close in ships and coast read clearly under a hint of cloud and shadow. Everything drawn over
+    the weather before still lies over it.
+  - It is drawn at a CSS pixel's resolution (half the canvas's on a screen of two device pixels to one) and laid
+    over the terrain smoothly enlarged; the pass costs about 1.2 to 2 ms of the graphics card's time on an M4 Pro.
+  - Only the few areas of rain or fog in view that matter most (the larger and the worse to see in) are named, at
+    most three and well apart, "Rain · visibility 3 nmi", written after every other name on the chart so none lies
+    over a force's, a base's or a contact's ("Weather labels"). Wind arrows lie on a grid of whole degrees, about 115
+    px apart, with the knots beside each ("Wind", off to start). The cloud lies under the night; its names and
+    arrows lie over the night, and all of it under everything else drawn on the sea. The view carries the weather on
+    a one-degree grid, made once an hour of the war.
 - **Ruler:** pressed while on; Escape or the button turns it off. A drag draws a dashed great circle with marks at a
   round distance apart and a box at its middle: "1,992 nmi · 273° · 5 d 13 hr at 15 knots", at the selected task
   force's present speed, or 15 knots with none selected or it stopped. Under a day the time reads "7 hr" or "40 min".

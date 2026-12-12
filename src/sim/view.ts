@@ -1,5 +1,5 @@
 import { cannotRebuild, rebuildsOpen, syncRebuilds } from './logistics/rebuild.ts'
-import { type SearchView, type WeatherChart, baseRadarNmi, enemyAir, gunRangeNmi, searchViews, weatherChart } from './chartView.ts'
+import { type SearchView, WEATHER_SECONDS, type WeatherChart, baseRadarNmi, enemyAir, gunRangeNmi, searchViews, weatherChart } from './chartView.ts'
 import { radarFit } from './detect/contacts.ts'
 
 export type { SearchView, WeatherChart } from './chartView.ts'
@@ -502,6 +502,8 @@ export interface SideView {
   enemyAir: { radiusNmi: number; baseIds: string[] } | undefined
   /** The weather across the chart, this hour. */
   weather: WeatherChart
+  /** And the next hour, for the chart's cloud to change smoothly from one to the other. */
+  weatherNext: WeatherChart
 }
 
 /** An enemy flotilla on passage is seen from a task force or base this near. */
@@ -962,5 +964,6 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
     searches: searchViews(state, world, side),
     enemyAir: enemyAir(state, world.data, side),
     weather: weatherChart(state.seed, state.time),
+    weatherNext: weatherChart(state.seed, state.time + WEATHER_SECONDS),
   }
 }

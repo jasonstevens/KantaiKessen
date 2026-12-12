@@ -5,8 +5,11 @@ import { CHART_EAST, CHART_NORTH, CHART_SOUTH, CHART_WEST, chartLon, fromChartLo
 import { type Position, destination, distanceNmi } from '../../sim/world/geometry.ts'
 import { FAN_DEGREES, type LonLat, type LowVisibility, type Ring, type RulerReading, lostContactReach, lowVisibility, lowVisibilityText, polygon, ringPoints, ringStep, wedgePoints, windAt } from './layers.ts'
 import type { ContactView } from '../../sim/view.ts'
-import type { SpherePicture } from './globeGl.ts'
-import { type ChartView, MERCATOR_MERIDIAN, chartY, latFromChartY, placement, projector, visibleArc } from './projection.ts'
+import type { SphereWeather } from './globeGl.ts'
+import { type CloudFields, cloudDrift, cloudFields } from './cloudMaths.ts'
+import type { LandPiece } from './land.ts'
+import { moon, moonOverhead, sunOverhead } from '../../sim/world/sky.ts'
+import { type ChartView, placement, projector, visibleArc } from './projection.ts'
 
 /**
  * Drawing the chart's layers: air searches, range rings, a lost contact's reach, the weather and the ruler. Each
@@ -316,103 +319,8 @@ export function drawRuler(context: CanvasRenderingContext2D, view: ChartView, pa
 
 /* The weather. */
 
-/** The weather's picture is the whole chart in the chart's own Mercator, at this many pixels to a degree. */
-const PICTURE_SCALE = 4
-const PICTURE_TOP = chartY(CHART_NORTH)
-const PICTURE_WIDTH = (CHART_EAST - CHART_WEST) * PICTURE_SCALE
-const PICTURE_HEIGHT = Math.ceil((chartY(CHART_SOUTH) - PICTURE_TOP) * PICTURE_SCALE)
-/** Then softened by this blur, in its pixels. */
-const PICTURE_BLUR = 4
-
-/** Cloud thinner than this is not drawn, so a clear sky leaves the chart as it is; the haze is at its fullest from the second. */
-const CLOUD_FROM = 0.58
-const CLOUD_FULL = 0.9
-/** Cloud: pale and see-through. */
-const HAZE = { r: 236, g: 240, b: 244, a: 0.55 }
-/** Rain, dark inside the cloud, and fog, grey; the less one can see, the deeper. */
-const RAIN = { r: 39, g: 48, b: 60, a: 0.62 }
-const FOG = { r: 150, g: 160, b: 170, a: 0.5 }
-/** Rain or fog is at its deepest where one can see this far or less, and at its lightest from the second. */
-const MURK_WORST_NMI = 1
-const MURK_LIGHT_NMI = 6
-
-/**
- * The shapes' edges are made irregular by moving where each pixel reads the weather's grid by up to this many
- * degrees, along a smooth noise this many degrees across; and the haze is mottled by a finer one. Both are the
- * picture's own, fixed, and play no part in the war.
- */
-const WARP_DEGREES = 1.8
-const WARP_SPAN = 5
-const MOTTLE_SPAN = 1.6
-
-const RADIANS = Math.PI / 180
-
-function hash(x: number, y: number, seed: number): number {
-  let h = (Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ Math.imul(seed, 1274126177)) >>> 0
-  h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0
-  return ((h ^ (h >>> 16)) >>> 0) / 4294967296
-}
-
-const ease = (t: number): number => t * t * (3 - 2 * t)
-
-/** A smooth noise from 0 to 1 over the plane, a unit across. */
-function noise(x: number, y: number, seed: number): number {
-  const x0 = Math.floor(x)
-  const y0 = Math.floor(y)
-  const fx = ease(x - x0)
-  const fy = ease(y - y0)
-  const top = hash(x0, y0, seed) * (1 - fx) + hash(x0 + 1, y0, seed) * fx
-  const bottom = hash(x0, y0 + 1, seed) * (1 - fx) + hash(x0 + 1, y0 + 1, seed) * fx
-  return top * (1 - fy) + bottom * fy
-}
-
-/** Noise in three octaves, from 0 to 1. */
-function fractal(x: number, y: number, seed: number): number {
-  return (noise(x, y, seed) * 4 + noise(x * 2.1, y * 2.1, seed + 1) * 2 + noise(x * 4.3, y * 4.3, seed + 2)) / 7
-}
-
-const smooth = (from: number, to: number, value: number): number => {
-  const t = Math.min(1, Math.max(0, (value - from) / (to - from)))
-  return t * t * (3 - 2 * t)
-}
-
-/**
- * For each pixel of the picture, where it reads the weather's grid (in degrees of chart longitude and latitude,
- * moved by the warp) and how much its haze is mottled. Made once: it doesn't change with the weather.
- */
-let warp: { lon: Float32Array; lat: Float32Array; mottle: Float32Array } | undefined
-
-function warpOf(): NonNullable<typeof warp> {
-  if (warp) return warp
-  const size = PICTURE_WIDTH * PICTURE_HEIGHT
-  const made = { lon: new Float32Array(size), lat: new Float32Array(size), mottle: new Float32Array(size) }
-  for (let row = 0; row < PICTURE_HEIGHT; row++) {
-    const lat = latFromChartY(PICTURE_TOP + (row + 0.5) / PICTURE_SCALE)
-    // East and west are squeezed towards the poles, so the noise is too, and its shapes stay round on the sphere.
-    const squeeze = Math.cos(lat * RADIANS)
-    for (let col = 0; col < PICTURE_WIDTH; col++) {
-      const lon = CHART_WEST + (col + 0.5) / PICTURE_SCALE
-      const at = row * PICTURE_WIDTH + col
-      const u = (lon * squeeze) / WARP_SPAN
-      const v = lat / WARP_SPAN
-      made.lon[at] = lon + ((fractal(u, v, 11) - 0.5) * 2 * WARP_DEGREES) / Math.max(0.3, squeeze)
-      made.lat[at] = lat + (fractal(u + 31.7, v + 17.3, 23) - 0.5) * 2 * WARP_DEGREES
-      made.mottle[at] = 0.78 + 0.22 * fractal((lon * squeeze) / MOTTLE_SPAN, lat / MOTTLE_SPAN, 37)
-    }
-  }
-  warp = made
-  return made
-}
-
-/** The weather's picture: kept while the weather is the same. */
-interface WeatherPicture {
-  key: string
-  /** The picture before it is softened. */
-  sharp: HTMLCanvasElement
-  picture: HTMLCanvasElement
-}
-
-let weatherPicture: WeatherPicture | undefined
+/** The weather's grids packed for the cloud's shader: kept while the weather is the same. */
+const packedKept = new Map<string, CloudFields>()
 
 /** The weather's areas of rain and fog: kept while the weather is the same. */
 let weatherAreas: { key: string; areas: LowVisibility[] } | undefined
@@ -430,144 +338,59 @@ function fingerprint(weather: WeatherChart): string {
   return `${weather.time}|${weather.cols}|${weather.rows}|${sum}`
 }
 
-/** How deep rain or fog is at a point of the grid, 0 to 1, from how far one can see there; 0 where there is none. */
-function murkAt(weather: WeatherChart, at: number, wet: number): number {
-  if (weather.wet[at] !== wet) return 0
-  const seeing = (weather.visibility[at] as number) / 10
-  return 0.5 + 0.5 * smooth(MURK_LIGHT_NMI, MURK_WORST_NMI, seeing)
-}
-
-/** Spreads a field over the grid by twice a 1-2-1 weighting each way, about a point's spacing either side. */
-function spread(field: Float32Array, cols: number, rows: number): void {
-  const copy = new Float32Array(field.length)
-  for (let pass = 0; pass < 2; pass++) {
-    for (let row = 0; row < rows; row++) {
-      for (let col = 0; col < cols; col++) {
-        const at = row * cols + col
-        copy[at] = ((field[at - (col > 0 ? 1 : 0)] as number) + 2 * (field[at] as number) + (field[at + (col < cols - 1 ? 1 : 0)] as number)) / 4
-      }
-    }
-    for (let row = 0; row < rows; row++) {
-      for (let col = 0; col < cols; col++) {
-        const at = row * cols + col
-        field[at] = ((copy[at - (row > 0 ? cols : 0)] as number) + 2 * (copy[at] as number) + (copy[at + (row < rows - 1 ? cols : 0)] as number)) / 4
-      }
-    }
-  }
-}
-
-/**
- * The weather as a picture of the whole chart: each pixel reads the grid where the warp sends it, smoothly between
- * the grid's points, so no point or row of them shows; then cloud is haze from where it thickens, and rain and fog
- * are laid over it.
- */
-function pictureOf(weather: WeatherChart): WeatherPicture {
+function packed(weather: WeatherChart): { key: string; packed: CloudFields } {
   const key = fingerprint(weather)
-  if (weatherPicture?.key === key) return weatherPicture
-  const { cols, rows, step, west, north } = weather
-  const cloud = new Float32Array(cols * rows)
-  const rain = new Float32Array(cols * rows)
-  const fog = new Float32Array(cols * rows)
-  for (let at = 0; at < cols * rows; at++) {
-    cloud[at] = (weather.cloud[at] as number) / 255
-    rain[at] = murkAt(weather, at, 1)
-    fog[at] = murkAt(weather, at, 2)
+  let kept = packedKept.get(key)
+  if (!kept) {
+    kept = cloudFields(weather)
+    packedKept.set(key, kept)
+    // This hour's, the next's and the last's.
+    for (const oldest of packedKept.keys()) if (packedKept.size > 3) packedKept.delete(oldest)
   }
-  // Rain and fog are spread over their neighbours, so a run of wet points is one area and a lone one a faint spot,
-  // never a row of dots along the grid.
-  spread(rain, cols, rows)
-  spread(fog, cols, rows)
-  const { lon, lat, mottle } = warpOf()
-  const pixels = new ImageData(PICTURE_WIDTH, PICTURE_HEIGHT)
-  const data = pixels.data
-  for (let at = 0; at < PICTURE_WIDTH * PICTURE_HEIGHT; at++) {
-    const x = ((lon[at] as number) - west) / step
-    const y = (north - (lat[at] as number)) / step
-    const out = at * 4
-    data[out] = HAZE.r
-    data[out + 1] = HAZE.g
-    data[out + 2] = HAZE.b
-    if (x < 0 || y < 0 || x > cols - 1 || y > rows - 1) continue
-    const col = Math.min(cols - 2, Math.floor(x))
-    const row = Math.min(rows - 2, Math.floor(y))
-    // Eased between the four points round it, so the field has no corners along the grid's lines.
-    const fx = ease(x - col)
-    const fy = ease(y - row)
-    const a = row * cols + col
-    const b = a + 1
-    const c = a + cols
-    const d = c + 1
-    const read = (field: Float32Array): number => ((field[a] as number) * (1 - fx) + (field[b] as number) * fx) * (1 - fy) + ((field[c] as number) * (1 - fx) + (field[d] as number) * fx) * fy
-    const haze = smooth(CLOUD_FROM, CLOUD_FULL, read(cloud)) * HAZE.a * (mottle[at] as number)
-    const wet = smooth(0.2, 0.7, read(rain)) * RAIN.a
-    const misty = smooth(0.2, 0.7, read(fog)) * FOG.a
-    // The rain over the fog, and both over the haze.
-    const murk = wet + misty * (1 - wet)
-    const alpha = murk + haze * (1 - murk)
-    if (alpha <= 0.004) continue
-    const murkR = murk > 0 ? (RAIN.r * wet + FOG.r * misty * (1 - wet)) / murk : 0
-    const murkG = murk > 0 ? (RAIN.g * wet + FOG.g * misty * (1 - wet)) / murk : 0
-    const murkB = murk > 0 ? (RAIN.b * wet + FOG.b * misty * (1 - wet)) / murk : 0
-    const pale = haze * (1 - murk)
-    data[out] = (murkR * murk + HAZE.r * pale) / alpha
-    data[out + 1] = (murkG * murk + HAZE.g * pale) / alpha
-    data[out + 2] = (murkB * murk + HAZE.b * pale) / alpha
-    data[out + 3] = alpha * 255
-  }
-  // Laid down sharp, then softened, so every edge fades out over about a degree.
-  const sharp = weatherPicture?.sharp ?? document.createElement('canvas')
-  const picture = weatherPicture?.picture ?? document.createElement('canvas')
-  for (const canvas of [sharp, picture]) {
-    if (canvas.width !== PICTURE_WIDTH || canvas.height !== PICTURE_HEIGHT) {
-      canvas.width = PICTURE_WIDTH
-      canvas.height = PICTURE_HEIGHT
+  return { key, packed: kept }
+}
+
+/** The land's cover in plain latitude and longitude, at this many pixels to a degree, for fog to lie on the sea alone. */
+const LAND_COVER_SCALE = 6
+let landCover: { piece: LandPiece; canvas: HTMLCanvasElement } | undefined
+
+function landCoverOf(piece: LandPiece): HTMLCanvasElement {
+  if (landCover?.piece === piece) return landCover.canvas
+  const canvas = document.createElement('canvas')
+  canvas.width = (CHART_EAST - CHART_WEST) * LAND_COVER_SCALE
+  canvas.height = (CHART_NORTH - CHART_SOUTH) * LAND_COVER_SCALE
+  const context = canvas.getContext('2d') as CanvasRenderingContext2D
+  context.setTransform(LAND_COVER_SCALE, 0, 0, -LAND_COVER_SCALE, -CHART_WEST * LAND_COVER_SCALE, CHART_NORTH * LAND_COVER_SCALE)
+  context.fillStyle = '#fff'
+  context.beginPath()
+  for (const polygon of piece.fill.coordinates) {
+    for (const ring of polygon) {
+      ring.forEach(([lon, lat], index) => (index === 0 ? context.moveTo(lon as number, lat as number) : context.lineTo(lon as number, lat as number)))
+      context.closePath()
     }
   }
-  ;(sharp.getContext('2d') as CanvasRenderingContext2D).putImageData(pixels, 0, 0)
-  const soft = picture.getContext('2d') as CanvasRenderingContext2D
-  soft.clearRect(0, 0, PICTURE_WIDTH, PICTURE_HEIGHT)
-  soft.filter = `blur(${PICTURE_BLUR}px)`
-  soft.drawImage(sharp, 0, 0)
-  soft.filter = 'none'
-  weatherPicture = { key, sharp, picture }
-  return weatherPicture
+  context.fill('evenodd')
+  landCover = { piece, canvas }
+  return canvas
 }
 
 /**
- * The weather's haze: cloud pale and see-through, rain darker and fog greyer inside it, with soft, irregular edges;
- * a clear sky leaves the chart untouched. It is drawn before the night, which darkens it with the sea. On the flat
- * chart it is one picture laid over the view, the part in view, so a view close in doesn't stretch all of it.
+ * The weather as the cloud's shader draws it (`cloudGl.ts`), on the globe, through the morph and on the flat chart:
+ * this hour's grid and the next's, eased from one to the other through the hour, with the sun and moon to light it.
  */
-export function drawWeatherHaze(context: CanvasRenderingContext2D, view: ChartView, weather: WeatherChart, pixelRatio: number): void {
-  const { picture } = pictureOf(weather)
-  const { k, x, y } = placement(view)
-  // The view's unit projection is in radians east of its meridian and Mercator radians down from the equator; a
-  // pixel of the picture is a quarter of a degree of each.
-  const west = (CHART_WEST - MERCATOR_MERIDIAN) * RADIANS
-  const north = PICTURE_TOP * RADIANS
-  const unit = RADIANS / PICTURE_SCALE
-  const left = Math.max(0, Math.floor((-x / k - west) / unit) - 1)
-  const right = Math.min(PICTURE_WIDTH, Math.ceil(((view.size.width - x) / k - west) / unit) + 1)
-  const top = Math.max(0, Math.floor((-y / k - north) / unit) - 1)
-  const bottom = Math.min(PICTURE_HEIGHT, Math.ceil(((view.size.height - y) / k - north) / unit) + 1)
-  if (right > left && bottom > top) {
-    context.setTransform(pixelRatio * k, 0, 0, pixelRatio * k, pixelRatio * x, pixelRatio * y)
-    context.imageSmoothingEnabled = true
-    context.imageSmoothingQuality = 'low'
-    context.drawImage(picture, left, top, right - left, bottom - top, west + left * unit, north + top * unit, (right - left) * unit, (bottom - top) * unit)
-  }
-  context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
-}
-
-/** The haze on the globe and through the morph, for WebGL to read for every pixel of the canvas (`globeGl.ts`). */
-export function hazeOnSphere(weather: WeatherChart): SpherePicture {
-  const { key, picture } = pictureOf(weather)
+export function weatherOnSphere(now: WeatherChart, next: WeatherChart | undefined, time: number, land: LandPiece | undefined): SphereWeather {
+  const following = next && next.time > now.time ? next : now
+  const fullMoon = moon(time, { lat: 0, lon: 0 }).fraction
   return {
-    source: picture,
-    version: key,
-    rect: { west: CHART_WEST, top: PICTURE_TOP, width: PICTURE_WIDTH / PICTURE_SCALE, height: PICTURE_HEIGHT / PICTURE_SCALE },
-    chartOnly: true,
-    mipmap: false,
+    grid: { west: now.west, north: now.north, step: now.step, cols: now.cols, rows: now.rows },
+    now: packed(now),
+    next: packed(following),
+    hourMix: following === now ? 0 : Math.min(1, Math.max(0, (time - now.time) / (following.time - now.time))),
+    drift: cloudDrift(time),
+    sun: sunOverhead(time),
+    moon: moonOverhead(time),
+    moonLight: fullMoon ** 1.5,
+    land: land && { source: landCoverOf(land), west: CHART_WEST, north: CHART_NORTH, width: CHART_EAST - CHART_WEST, height: CHART_NORTH - CHART_SOUTH },
   }
 }
 

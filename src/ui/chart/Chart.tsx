@@ -34,6 +34,8 @@ interface ChartProps {
   searches: readonly SearchView[]
   enemyAir: SideView['enemyAir']
   weather: WeatherChart
+  /** The weather an hour on, for the cloud to change smoothly to it. */
+  weatherNext: WeatherChart
   /** A drag measures with the ruler instead of moving the chart. */
   measuring: boolean
   /** Controls set over the chart's corner. */
@@ -194,7 +196,7 @@ export function Chart(props: ChartProps) {
     // The chart goes dark for a night action only close in, where it is one place's night.
     const close = view.camera.scale >= NIGHT_SCALE
     const night = close ? 1 - lightAt(time - (time % 300), { lat: view.camera.lat, lon: view.camera.lon }).daylight : 0
-    drawChart(context, { view, land: { coarse, fine }, relief, taskForces, battle, selectedShipId, night, bases, contacts, flights, raids, flotillas, nightSide: !close, time, side, selectedId, selectedContactId, selectedBaseId, layers, searches: props.searches, rings, weather: props.weather, ruler: ruler && reading && { ...ruler, reading } }, pixelRatio)
+    drawChart(context, { view, land: { coarse, fine }, relief, taskForces, battle, selectedShipId, night, bases, contacts, flights, raids, flotillas, nightSide: !close, time, side, selectedId, selectedContactId, selectedBaseId, layers, searches: props.searches, rings, weather: props.weather, weatherNext: props.weatherNext, ruler: ruler && reading && { ...ruler, reading } }, pixelRatio)
   })
 
 

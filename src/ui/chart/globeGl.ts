@@ -1,5 +1,7 @@
 import { CHART_EAST, CHART_NORTH, CHART_SOUTH, CHART_WEST } from '../../sim/world/extent.ts'
 import type { Position } from '../../sim/world/geometry.ts'
+import { CLOUD_MAIN_GLSL } from './cloudGl.ts'
+import { CLOUD_MATHS_GLSL, type CloudDrift, type CloudFields, NOISE_SIZE, cloudThinning, noiseLattice } from './cloudMaths.ts'
 import { DUSK_FROM, DUSK_TO, MASK_GUTTER, MASK_TILE, MORPH_STEPS, NIGHT_COLOUR, NIGHT_DARKNESS, maskGrid, maskLevel, maskRect } from './globeMaths.ts'
 import type { LandPiece } from './land.ts'
 import { type LandMesh, landMesh } from './landMesh.ts'
@@ -12,8 +14,8 @@ import { type CanvasBox, boxOnCanvas, globeBox, sphereBounds } from './sphereBox
  * the game: there is no other way to draw what is drawn here.
  *
  * On the globe and through the morph it is the whole of the terrain: the relief of the sea, the land (its relief laid
- * through the land's shape) and its coast, the weather's haze and the night over them, in that order. On the flat
- * chart, whose terrain the 2D canvas draws, it is the night alone. The result is laid on the chart's 2D canvas in one
+ * through the land's shape) and its coast, the weather's cloud and the night over them, in that order. On the flat
+ * chart, whose sea and land the 2D canvas draws, it is the cloud and the night. The result is laid on the chart's 2D canvas in one
  * piece, where the terrain belongs in its order.
  *
  * Each picture is in the chart's own Mercator. A fragment shader works out, for every pixel, the place under it
@@ -51,11 +53,29 @@ export interface SphereLand {
   coastColour: readonly [number, number, number]
 }
 
-/** What the sphere's shader draws, each over the last: sea and the polar caps, land and coast, haze, night. */
+/** The weather for the cloud's shader (`cloudGl.ts`): the hour's grid and the next's, and the light on it. */
+export interface SphereWeather {
+  /** The grid's north-west point in chart longitude and latitude, its spacing in degrees, and its size. */
+  grid: { west: number; north: number; step: number; cols: number; rows: number }
+  /** This hour's weather and the next's, each with a key that changes when it does. */
+  now: { key: string; packed: CloudFields }
+  next: { key: string; packed: CloudFields }
+  /** How far the war is from this hour to the next, 0 to 1. */
+  hourMix: number
+  drift: CloudDrift
+  /** Where the sun and the moon are overhead, and how bright the moon is, 0 to 1. */
+  sun: Position
+  moon: Position
+  moonLight: number
+  /** The land's cover, for fog to lie on the sea alone: a picture with the land opaque, its north-west corner in chart longitude and latitude, and its size in degrees. */
+  land: { source: HTMLCanvasElement; west: number; north: number; width: number; height: number } | undefined
+}
+
+/** What the sphere's shader draws, each over the last: sea and the polar caps, land and coast, cloud, night. */
 export interface SphereScene {
   sea: readonly SpherePicture[]
   land: SphereLand | undefined
-  haze: readonly SpherePicture[]
+  weather: SphereWeather | undefined
   /** The polar caps' pictures, in `POLE_CAPS`' order (`poles.ts`); none until they have come. */
   poles: readonly HTMLImageElement[]
   /** Where the sun is overhead, for the night side to be shaded; undefined for no night. */
@@ -88,24 +108,8 @@ const float MERCATOR_LIMIT = 85.0 * RADIANS;
 float mercator(float phi) { return log(tan(PI / 4.0 + phi / 2.0)); }
 `
 
-const SPHERE_FRAGMENT = `#version 300 es
-precision highp float;
-${SPHERE_COMMON}
-uniform vec2 uChart;
-uniform vec2 uLatitudes;
-uniform vec4 uRect;
-uniform vec4 uInner;
-uniform bool uChartOnly;
-uniform int uMode;
-uniform vec2 uSun;
-uniform sampler2D uPicture;
-uniform sampler2D uNorthCap;
-uniform sampler2D uSouthCap;
-uniform vec2 uCapRadii;
-uniform float uLonOrigin;
-uniform float uCapAlpha;
-out vec4 colour;
-
+/** The place under the pixel, as `globeMaths.ts`'s `sphereAt` finds it. */
+const PLACE_OF = `
 float height(float phi) { return (1.0 - uBlend) * mercator(clamp(phi, -MERCATOR_LIMIT, MERCATOR_LIMIT)) + uBlend * sin(phi); }
 
 // The place under the pixel: degrees east of the frame's centre, latitude, and Mercator degrees south of the centre.
@@ -168,6 +172,27 @@ bool placeOf(out float dLon, out float lat, out float dMercator) {
   return true;
 }
 
+`
+
+const SPHERE_FRAGMENT = `#version 300 es
+precision highp float;
+${SPHERE_COMMON}
+uniform vec2 uChart;
+uniform vec2 uLatitudes;
+uniform vec4 uRect;
+uniform vec4 uInner;
+uniform bool uChartOnly;
+uniform int uMode;
+uniform vec2 uSun;
+uniform sampler2D uPicture;
+uniform sampler2D uNorthCap;
+uniform sampler2D uSouthCap;
+uniform vec2 uCapRadii;
+uniform float uLonOrigin;
+uniform float uCapAlpha;
+out vec4 colour;
+
+${PLACE_OF}
 void main() {
   float dLon;
   float lat;
@@ -204,6 +229,28 @@ void main() {
   // The land's shape is written as coverage into what is drawn's alpha alone.
   colour = uMode == 1 ? vec4(0.0, 0.0, 0.0, read.r) : read;
 }`
+
+/** The weather's cloud (`cloudGl.ts`). */
+const CLOUD_FRAGMENT = `#version 300 es
+precision highp float;
+precision highp int;
+${SPHERE_COMMON}
+${PLACE_OF}
+${CLOUD_MATHS_GLSL}
+${CLOUD_MAIN_GLSL}`
+
+/**
+ * The cloud is drawn at a share of the canvas's resolution (a CSS pixel on a screen of two device pixels to one),
+ * then laid over the terrain smoothly enlarged: its edges are soft at that scale, and it costs a quarter as much.
+ */
+const CLOUD_SHRINK = 2
+
+const CLOUD_LAY_FRAGMENT = `#version 300 es
+precision highp float;
+uniform sampler2D uCloud;
+uniform vec2 uSmall;
+out vec4 colour;
+void main() { colour = texture(uCloud, gl_FragCoord.xy / (${CLOUD_SHRINK.toFixed(1)} * uSmall)); }`
 
 /** The land, drawn with its relief on a canvas of its own, laid down through its shape. */
 const COMPOSITE_FRAGMENT = `#version 300 es
@@ -328,12 +375,18 @@ interface Renderer {
   canvas: HTMLCanvasElement
   gl: WebGL2RenderingContext
   /** Undefined while the context is lost. */
-  programs: { sphere: Program; composite: Program; fill: Program; coast: Program } | undefined
+  programs: { sphere: Program; composite: Program; fill: Program; coast: Program; cloud: Program; cloudLay: Program } | undefined
   textures: Map<HTMLImageElement | HTMLCanvasElement, { texture: WebGLTexture; version: string }>
+  /** The weather's grids on the GPU, by their key and what each holds. */
+  grids: Map<string, WebGLTexture>
   meshes: WeakMap<LandMesh, MeshBuffers>
   masks: Map<string, WebGLTexture>
   /** The canvas-sized target the land is drawn on before it is laid through its shape. */
   land: { texture: WebGLTexture; framebuffer: WebGLFramebuffer; width: number; height: number } | undefined
+  /** The cloud's noise lattice (`cloudMaths.ts`). */
+  noise: WebGLTexture | undefined
+  /** The smaller target the cloud is drawn on. */
+  cloud: { texture: WebGLTexture; framebuffer: WebGLFramebuffer; width: number; height: number } | undefined
   /** Where a tile of the land's shape is drawn, and the framebuffer it is resolved through into its texture. */
   maskTarget: { framebuffer: WebGLFramebuffer; resolve: WebGLFramebuffer } | undefined
 }
@@ -374,6 +427,8 @@ function link(made: Renderer): void {
     composite: linkProgram(gl, QUAD_VERTEX, COMPOSITE_FRAGMENT),
     fill: linkProgram(gl, FILL_VERTEX, FILL_FRAGMENT),
     coast: linkProgram(gl, COAST_VERTEX, COAST_FRAGMENT),
+    cloud: linkProgram(gl, QUAD_VERTEX, CLOUD_FRAGMENT),
+    cloudLay: linkProgram(gl, QUAD_VERTEX, CLOUD_LAY_FRAGMENT),
   }
   gl.enable(gl.BLEND)
   // The pictures are premultiplied, so each is laid over the last as a 2D canvas would.
@@ -389,7 +444,7 @@ function rendererOf(): Renderer | undefined {
     missing = true
     return undefined
   }
-  const made: Renderer = { canvas, gl, programs: undefined, textures: new Map(), meshes: new WeakMap(), masks: new Map(), land: undefined, maskTarget: undefined }
+  const made: Renderer = { canvas, gl, programs: undefined, textures: new Map(), grids: new Map(), meshes: new WeakMap(), masks: new Map(), land: undefined, cloud: undefined, noise: undefined, maskTarget: undefined }
   try {
     link(made)
   } catch (error) {
@@ -402,9 +457,12 @@ function rendererOf(): Renderer | undefined {
     event.preventDefault()
     made.programs = undefined
     made.textures.clear()
+    made.grids.clear()
     made.meshes = new WeakMap()
     made.masks.clear()
     made.land = undefined
+    made.cloud = undefined
+    made.noise = undefined
     made.maskTarget = undefined
   })
   canvas.addEventListener('webglcontextrestored', () => {
@@ -454,6 +512,36 @@ function textureOf(made: Renderer, picture: SpherePicture): WebGLTexture {
 /** A polar cap's picture on the GPU, bound to the active texture unit. */
 function capTexture(made: Renderer, source: HTMLImageElement): void {
   textureOf(made, { source, version: 'cap', rect: { west: 0, top: 0, width: 0, height: 0 }, chartOnly: false, mipmap: true })
+}
+
+/** The weather's grids kept on the GPU: this hour's and the next's, each three textures, and the last hour's. */
+const GRIDS_KEPT = 9
+
+/** A grid of the weather on the GPU, a texel to a point, bound to the active texture unit; sent the first time it is drawn. */
+function gridTexture(made: Renderer, key: string, data: Uint8Array, cols: number, rows: number): void {
+  const { gl, grids } = made
+  const kept = grids.get(key)
+  if (kept) {
+    grids.delete(key)
+    grids.set(key, kept)
+    gl.bindTexture(gl.TEXTURE_2D, kept)
+    return
+  }
+  const texture = gl.createTexture()
+  gl.bindTexture(gl.TEXTURE_2D, texture)
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false)
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, cols, rows, 0, gl.RGBA, gl.UNSIGNED_BYTE, data)
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
+  grids.set(key, texture)
+  for (const [oldest, old] of grids) {
+    if (grids.size <= GRIDS_KEPT) break
+    gl.deleteTexture(old)
+    grids.delete(oldest)
+  }
 }
 
 /** Pictures kept on the GPU; the least lately drawn go first. */
@@ -601,10 +689,28 @@ function maskTilesInView(made: Renderer, view: ChartView, land: SphereLand, rati
 
 function landTarget(made: Renderer, width: number, height: number): NonNullable<Renderer['land']> {
   if (made.land && made.land.width === width && made.land.height === height) return made.land
+  made.land = target(made, made.land, width, height)
+  return made.land
+}
+
+function cloudTarget(made: Renderer, width: number, height: number): NonNullable<Renderer['cloud']> {
+  if (made.cloud && made.cloud.width === width && made.cloud.height === height) return made.cloud
+  made.cloud = target(made, made.cloud, width, height)
   const { gl } = made
-  if (made.land) {
-    gl.deleteTexture(made.land.texture)
-    gl.deleteFramebuffer(made.land.framebuffer)
+  gl.bindTexture(gl.TEXTURE_2D, made.cloud.texture)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
+  return made.cloud
+}
+
+/** A texture to draw on, in place of an old one. */
+function target(made: Renderer, old: Renderer['land'], width: number, height: number): NonNullable<Renderer['land']> {
+  const { gl } = made
+  if (old) {
+    gl.deleteTexture(old.texture)
+    gl.deleteFramebuffer(old.framebuffer)
   }
   const texture = gl.createTexture()
   gl.bindTexture(gl.TEXTURE_2D, texture)
@@ -613,8 +719,7 @@ function landTarget(made: Renderer, width: number, height: number): NonNullable<
   gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer)
   gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture, 0)
   gl.bindFramebuffer(gl.FRAMEBUFFER, null)
-  made.land = { texture, framebuffer, width, height }
-  return made.land
+  return { texture, framebuffer, width, height }
 }
 
 /**
@@ -624,7 +729,7 @@ function landTarget(made: Renderer, width: number, height: number): NonNullable<
 export function paintSphere(context: CanvasRenderingContext2D, view: ChartView, scene: SphereScene): void {
   const made = rendererOf()
   if (!made?.programs || made.gl.isContextLost()) return
-  if (scene.sea.length === 0 && !scene.land && scene.haze.length === 0 && !scene.sun) return
+  if (scene.sea.length === 0 && !scene.land && !scene.weather && !scene.sun) return
   const { gl, canvas, programs } = made
   const width = context.canvas.width
   const height = context.canvas.height
@@ -750,7 +855,32 @@ export function paintSphere(context: CanvasRenderingContext2D, view: ChartView, 
     startProgram(sphere)
   }
 
-  lay(scene.haze)
+  if (scene.weather) {
+    // Drawn small on a target of its own, then laid over the terrain.
+    const small = cloudTarget(made, Math.ceil(width / CLOUD_SHRINK), Math.ceil(height / CLOUD_SHRINK))
+    gl.bindFramebuffer(gl.FRAMEBUFFER, small.framebuffer)
+    gl.viewport(0, 0, small.width, small.height)
+    gl.clearColor(0, 0, 0, 0)
+    gl.clear(gl.COLOR_BUFFER_BIT)
+    startProgram(programs.cloud)
+    gl.uniform2f(uniform(gl, programs.cloud, 'uSize'), small.width, small.height)
+    gl.uniform1f(uniform(gl, programs.cloud, 'uRatio'), ratio / CLOUD_SHRINK)
+    drawCloud(made, scene.weather, view, frame, centreY)
+    const shrunk = ratio / CLOUD_SHRINK
+    gl.uniform4f(uniform(gl, programs.cloud, 'uQuad'), Math.max(0, Math.floor(sphereBox.left * shrunk)), Math.max(0, Math.floor(sphereBox.top * shrunk)), Math.min(small.width, Math.ceil(sphereBox.right * shrunk)), Math.min(small.height, Math.ceil(sphereBox.bottom * shrunk)))
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null)
+    gl.viewport(0, 0, width, height)
+    const lay = programs.cloudLay
+    gl.useProgram(lay.program)
+    gl.uniform2f(uniform(gl, lay, 'uSize'), width, height)
+    gl.uniform2f(uniform(gl, lay, 'uSmall'), small.width, small.height)
+    gl.uniform1i(uniform(gl, lay, 'uCloud'), 0)
+    gl.activeTexture(gl.TEXTURE0)
+    gl.bindTexture(gl.TEXTURE_2D, small.texture)
+    quad(lay, sphereBox)
+    startProgram(sphere)
+  }
 
   if (scene.sun) {
     gl.uniform1i(uniform(gl, sphere, 'uMode'), 2)
@@ -758,9 +888,71 @@ export function paintSphere(context: CanvasRenderingContext2D, view: ChartView, 
     quad(sphere, sphereBox)
   }
 
-  letGo(made, scene.sea.length + (land?.pictures.length ?? 0) + scene.haze.length + scene.poles.length)
+  letGo(made, scene.sea.length + (land?.pictures.length ?? 0) + (scene.weather?.land ? 1 : 0) + scene.poles.length)
   context.save()
   context.setTransform(1, 0, 0, 1, 0, 0)
   context.drawImage(canvas, 0, 0)
   context.restore()
+}
+
+/** The weather's cloud over the terrain drawn so far (`cloudGl.ts`). */
+function drawCloud(made: Renderer, weather: SphereWeather, view: ChartView, frame: ReturnType<typeof viewFrame>, centreY: number): void {
+  const { gl } = made
+  const cloud = made.programs!.cloud
+  const set1 = (name: string, value: number): void => gl.uniform1f(uniform(gl, cloud, name), value)
+  const set2 = (name: string, x: number, y: number): void => gl.uniform2f(uniform(gl, cloud, name), x, y)
+  const set4 = (name: string, x: number, y: number, z: number, w: number): void => gl.uniform4f(uniform(gl, cloud, name), x, y, z, w)
+  const { grid } = weather
+  set2('uChart', CHART_WEST - frame.rotateLon, CHART_EAST - frame.rotateLon)
+  set2('uLatitudes', CHART_SOUTH, CHART_NORTH)
+  gl.uniform3f(uniform(gl, cloud, 'uGrid'), grid.west - frame.rotateLon, grid.north, grid.step)
+  set2('uGridSize', grid.cols, grid.rows)
+  set2('uOrigin', frame.rotateLon, centreY)
+  set1('uHourMix', weather.hourMix)
+  const { drift } = weather
+  set4('uDrift', drift.seconds[0], drift.seconds[1], drift.weights[0], drift.weights[1])
+  set4('uOffsets', drift.offsets[0][0], drift.offsets[0][1], drift.offsets[1][0], drift.offsets[1][1])
+  const relative = (place: Position): [number, number] => [((place.lon - frame.rotateLon + 540) % 360) - 180, place.lat]
+  set2('uSun', ...relative(weather.sun))
+  set2('uMoon', ...relative(weather.moon))
+  set1('uMoonLight', weather.moonLight)
+  set1('uThin', cloudThinning(view.camera.scale))
+  // Each grid on a texture unit of its own, after the terrain's.
+  const units: [string, string, Uint8Array][] = [
+    ['uFields0', `${weather.now.key}/fields`, weather.now.packed.fields],
+    ['uFields1', `${weather.next.key}/fields`, weather.next.packed.fields],
+    ['uKinds0', `${weather.now.key}/kinds`, weather.now.packed.kinds],
+    ['uKinds1', `${weather.next.key}/kinds`, weather.next.packed.kinds],
+    ['uFlow0', `${weather.now.key}/flow`, weather.now.packed.flow],
+    ['uFlow1', `${weather.next.key}/flow`, weather.next.packed.flow],
+  ]
+  units.forEach(([name, key, data], index) => {
+    gl.activeTexture(gl.TEXTURE3 + index)
+    gridTexture(made, key, data, grid.cols, grid.rows)
+    gl.uniform1i(uniform(gl, cloud, name), 3 + index)
+  })
+  const { land } = weather
+  gl.uniform1i(uniform(gl, cloud, 'uHasLand'), land ? 1 : 0)
+  gl.activeTexture(gl.TEXTURE3 + units.length)
+  if (land) {
+    textureOf(made, { source: land.source, version: 'land-cover', rect: { west: 0, top: 0, width: 0, height: 0 }, chartOnly: false, mipmap: false })
+    set4('uLandRect', land.west - frame.rotateLon, land.north, land.width, land.height)
+  }
+  gl.uniform1i(uniform(gl, cloud, 'uLand'), 3 + units.length)
+  gl.activeTexture(gl.TEXTURE4 + units.length)
+  if (made.noise) {
+    gl.bindTexture(gl.TEXTURE_2D, made.noise)
+  } else {
+    made.noise = gl.createTexture()
+    gl.bindTexture(gl.TEXTURE_2D, made.noise)
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false)
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, NOISE_SIZE, NOISE_SIZE, 0, gl.RGBA, gl.UNSIGNED_BYTE, noiseLattice())
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true)
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT)
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT)
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR)
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
+  }
+  gl.uniform1i(uniform(gl, cloud, 'uNoise'), 4 + units.length)
+  gl.activeTexture(gl.TEXTURE0)
 }

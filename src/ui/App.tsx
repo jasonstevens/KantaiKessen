@@ -364,6 +364,7 @@ export function App() {
             searches={view.searches}
             enemyAir={view.enemyAir}
             weather={view.weather}
+            weatherNext={view.weatherNext}
             measuring={measuring}
             battle={view.battle}
             selectedShipId={selectedShip?.id}

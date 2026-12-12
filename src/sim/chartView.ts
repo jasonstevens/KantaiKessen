@@ -114,12 +114,15 @@ export interface WeatherChart {
 export const WEATHER_STEP_DEGREES = 1
 export const WEATHER_SECONDS = 3600
 
-let weatherKept: { seed: number; time: SimTime; chart: WeatherChart } | undefined
+/** The hours' grids last made, the latest last: this hour's and the next's are asked for together. */
+const weatherKept: { seed: number; time: SimTime; chart: WeatherChart }[] = []
+const WEATHER_KEPT = 3
 
 /** The weather across the whole chart at a time, from the same weather the war is fought in; the hour's grid is kept for whoever asks again. */
 export function weatherChart(seed: number, time: SimTime): WeatherChart {
   const hour = Math.floor(time / WEATHER_SECONDS) * WEATHER_SECONDS
-  if (weatherKept?.seed === seed && weatherKept.time === hour) return weatherKept.chart
+  const kept = weatherKept.find(each => each.seed === seed && each.time === hour)
+  if (kept) return kept.chart
   const step = WEATHER_STEP_DEGREES
   const cols = Math.round((CHART_EAST - CHART_WEST) / step) + 1
   const rows = Math.round((CHART_NORTH - CHART_SOUTH) / step) + 1
@@ -147,7 +150,8 @@ export function weatherChart(seed: number, time: SimTime): WeatherChart {
       chart.windFrom[at] = Math.round(weather.windFrom / 2) % 180
     }
   }
-  weatherKept = { seed, time: hour, chart }
+  weatherKept.push({ seed, time: hour, chart })
+  if (weatherKept.length > WEATHER_KEPT) weatherKept.shift()
   return chart
 }
 

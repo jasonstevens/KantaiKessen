@@ -1,0 +1,120 @@
+import { describe, expect, it } from 'vitest'
+import { weatherChart } from '../../sim/chartView.ts'
+import { timeFromGmt } from '../../sim/core/clock.ts'
+import { CHART_EAST, CHART_NORTH, CHART_SOUTH, CHART_WEST } from '../../sim/world/extent.ts'
+import { CLOUD_OPACITY, DRIFT_SECONDS, cloudDrift, cloudFields, cloudThinning, coverAt, readAt } from './cloudMaths.ts'
+import { chartY } from './projection.ts'
+
+/** A spread of places over an area, the same each run. */
+function places(west: number, north: number, size: number, count: number): { lon: number; lat: number }[] {
+  const out = []
+  for (let index = 0; index < count; index++) out.push({ lon: west + ((index * 0.618034) % 1) * size, lat: north - ((index * 0.7548777) % 1) * size })
+  return out
+}
+
+const KIND_NAMES = ['cumulus', 'deck', 'convective', 'cirrus'] as const
+const drift = cloudDrift(timeFromGmt(1942, 6, 4, 7, 30))
+
+describe('the cloud as drawn', () => {
+  it.each(KIND_NAMES.flatMap((kind, index) => [0.08, 0.5, 0.85].flatMap(footprint => [[kind, index, footprint] as const])))(
+    'covers as much of an area of even cloud as the weather says, %s (kind %i) at %s degrees a pixel',
+    (_kind, index, footprint) => {
+      for (const c of [0.1, 0.3, 0.5, 0.7, 0.9]) {
+        const kinds = [0, 0, 0, 0]
+        kinds[index] = 1
+        let sum = 0
+        const spread = places(120, 50, 70, 6000)
+        for (const { lon, lat } of spread) sum += coverAt({ cloud: c, fog: 0, kinds, wind: [12, -5] }, { x: lon, y: chartY(lat), lat, footprint }, drift).cloud
+        // Within 0.04 of the weather's figure.
+        expect(Math.abs(sum / spread.length - c)).toBeLessThan(0.04)
+      }
+    },
+  )
+
+  it('leaves clear sky clear and covers an overcast one, at every zoom', () => {
+    for (const footprint of [0.002, 0.05, 1]) {
+      for (const { lon, lat } of places(150, 10, 10, 400)) {
+        const place = { x: lon, y: chartY(lat), lat, footprint }
+        expect(coverAt({ cloud: 0, fog: 0, kinds: [0.25, 0.25, 0.25, 0.25], wind: [20, 3] }, place, drift).cloud).toBe(0)
+        expect(coverAt({ cloud: 1, fog: 0, kinds: [0.25, 0.25, 0.25, 0.25], wind: [20, 3] }, place, drift).cloud).toBeCloseTo(1, 6)
+      }
+    }
+  })
+
+  it('keeps faith with the war\'s weather area by area', () => {
+    const weather = weatherChart(7, timeFromGmt(1942, 8, 7, 3))
+    const packed = cloudFields(weather)
+    // Over boxes of each size across the chart, the cloud drawn less the weather's, at a zoom of about 20 pixels to a degree.
+    const errors = (size: number): number[] => {
+      const out: number[] = []
+      for (let north = CHART_NORTH - 1; north - size >= CHART_SOUTH; north -= size + 2) {
+        for (let west = CHART_WEST + 1; west + size <= CHART_EAST; west += size + 4) {
+          let drawn = 0
+          let data = 0
+          const spread = places(west, north, size, 400)
+          for (const { lon, lat } of spread) {
+            const y = chartY(lat)
+            const read = readAt(packed, weather, lon, lat, y)
+            const cover = coverAt(read, { x: lon, y, lat, footprint: 0.05 }, drift)
+            drawn += cover.cloud
+            data += read.cloud
+            if (read.cloud === 0) expect(cover.cloud).toBe(0)
+            if (read.fog === 0) expect(cover.fog).toBe(0)
+          }
+          out.push((drawn - data) / spread.length)
+        }
+      }
+      return out
+    }
+    const rms = (list: number[]): number => Math.sqrt(list.reduce((sum, each) => sum + each * each, 0) / list.length)
+    const tens = errors(10)
+    const sixes = errors(6)
+    // Every 10° box within 0.12 of the weather's mean cloud, 6° boxes within 0.06 on the whole, and no lean either way.
+    for (const error of tens) expect(Math.abs(error)).toBeLessThan(0.12)
+    expect(rms(sixes)).toBeLessThan(0.06)
+    expect(Math.abs(sixes.reduce((sum, each) => sum + each, 0) / sixes.length)).toBeLessThan(0.02)
+  })
+
+  it('draws fog only near where the weather has it', () => {
+    const weather = weatherChart(7, timeFromGmt(1942, 8, 7, 3))
+    const packed = cloudFields(weather)
+    let foggy = 0
+    for (let lat = 40; lat <= 60; lat += 0.37) {
+      for (let lon = 140; lon <= 240; lon += 0.41) {
+        const y = chartY(lat)
+        const cover = coverAt(readAt(packed, weather, lon, lat, y), { x: lon, y, lat, footprint: 0.02 }, drift)
+        if (cover.fog <= 0) continue
+        foggy++
+        // A point of the weather's grid with fog within the bend's reach (1.3 times 0.7°) and a point's spacing.
+        let near = false
+        for (let row = Math.floor(weather.north - lat - 3); row <= Math.ceil(weather.north - lat + 3); row++) {
+          for (let col = Math.floor(lon - weather.west - 3); col <= Math.ceil(lon - weather.west + 3); col++) {
+            if (row >= 0 && col >= 0 && row < weather.rows && col < weather.cols && weather.wet[row * weather.cols + col] === 2) near = true
+          }
+        }
+        expect(near).toBe(true)
+      }
+    }
+    expect(foggy).toBeGreaterThan(0)
+  })
+
+  it('is at most 70% opaque zoomed out and thins as the chart zooms in', () => {
+    expect(CLOUD_OPACITY).toBe(0.7)
+    expect(cloudThinning(3)).toBe(1)
+    let last = 1
+    for (const scale of [10, 30, 100, 400, 1500, 10000, 200000]) {
+      expect(cloudThinning(scale)).toBeLessThanOrEqual(last)
+      last = cloudThinning(scale)
+    }
+    expect(cloudThinning(1500)).toBeLessThan(0.3)
+  })
+
+  it('drifts in two layers that fade one into the other, never both gone', () => {
+    const start = timeFromGmt(1943, 1, 1)
+    for (let seconds = 0; seconds < DRIFT_SECONDS * 3; seconds += 600) {
+      const { weights, seconds: drifted } = cloudDrift(start + seconds)
+      expect(weights[0] + weights[1]).toBeCloseTo(1, 9)
+      for (const each of drifted) expect(each).toBeLessThan(DRIFT_SECONDS)
+    }
+  })
+})
