@@ -754,3 +754,23 @@ Layers panel). Each is drawn true on the sphere, on the flat chart and the globe
   force's present speed, or 15 knots with none selected or it stopped. Under a day the time reads "7 hr" or "40 min".
   The last line stays until another is drawn or the ruler is turned off.
 - The switches are one `Switch` (`src/ui/symbols/Switch.tsx`), which the staff's toggle now uses too.
+
+## The chart widened to the Capes (12 December 2026)
+
+The user's calls: east to Cape Horn ("Canal as a target and let's get Cape Horn included"), west into the Indian Ocean
+to the Cape of Good Hope ("18°E, adding the Cape of Good Hope"), the north and south limits as they were, and "Treat
+all of the water east of the western coast of North America as non-sailable", the approach to Cape Horn excepted.
+
+- **Extent:** 15°E to 66°W, 70°N to 60°S (`src/sim/world/extent.ts`): chart longitude runs 15 to 294. The east edge is
+  the user's 66°W, which takes in Cape Horn and the canal and leaves out the Falklands. The west edge is at 15°E, not
+  18°E (the builder's call): the Cape is at 18.5°E, and an edge at 18°E would leave it almost no sea to the west.
+- **Water no ship may sail** is drawn as sea, its relief and coast as anywhere else, but is land to the simulation:
+  a route into it is refused ("There is no way there by sea."), as is placing a force there; nothing of the AI's goes
+  there (`doc/data/sources.md`, "Water no ship may sail", has what is shut and why). Open: the Pacific, the Indian
+  Ocean, the Red Sea and the Persian Gulf, the Atlantic west of the Cape of Good Hope and the approach to Cape Horn
+  south of Tierra del Fuego out to the chart's edge.
+- **The opening view** is where it was, the western Pacific from Japan to northern Australia at the zoom it had: it
+  shows at most 95 degrees of longitude across, what twice closer than the whole of the narrower chart did
+  (`OPENING_WIDTH` in `src/ui/chart/projection.ts`), so the wider chart doesn't open further out. The base markers'
+  growth with zoom is measured from the same opening, so they are drawn as they were. Zoomed right out, the flat chart
+  shows the whole width, which at the window's width is further out than before.

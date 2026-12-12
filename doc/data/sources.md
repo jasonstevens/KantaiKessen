@@ -9,14 +9,27 @@ Naval Battles II's files.
 - **Source:** Natural Earth (public domain, naturalearthdata.com), as GeoJSON from the
   `nvkelso/natural-earth-vector` repository: 1:50m land and coastline, and 1:10m land, coastline, minor islands and
   minor islands' coastline.
-- **Made by:** `node scripts/buildLand.ts <directory of the six GeoJSON files>`, which clips them to the chart (60°E
-  to 110°W, 70°N to 60°S) and writes, under `public/world/`:
+- **Made by:** `node scripts/buildLand.ts <directory of the six GeoJSON files>`, which clips them to the chart (15°E
+  to 66°W, 70°N to 60°S) and writes, under `public/world/`:
   - `land.json`: the whole chart at 1:50m, drawn while most of the Pacific is on screen.
   - `land-10m.json`: the chart at 1:10m with the minor islands (the atolls), in ten-degree tiles, drawn from about
     a third of the chart across the screen and closer. Only the tiles on screen are drawn.
   - `land-mask.bin`: the land mask, from the 1:10m data with the minor islands: two bits for each 1/12° block
     (sea, land or coast), then a bit for each 1/120° cell of every coast block, land where the cell's centre is
     inside a polygon or a coastline passes through it.
+- **Water no ship may sail** (the user's call: "Treat all of the water east of the western coast of North America
+  as non-sailable"). Every water the mask builder can't reach by sea from mid-Pacific is written into the mask as land,
+  so routing, orders, the data's checks and the AI all keep out of it, while the chart, drawn from the relief and the
+  polygons, still shows it as sea. The chart's east edge and the isthmus shut off the Caribbean, the Gulf of Mexico,
+  Hudson Bay and the Atlantic off both Americas; its west edge shuts off the Mediterranean, the Black Sea, the Baltic
+  and the Caspian. Three doors, lines of land drawn into the mask, close what would otherwise join them: the Strait of
+  Magellan's Atlantic mouth, the Panama Canal at Gatún and the Suez Canal at Port Tewfik. Open: the Pacific, the
+  Indian Ocean with the Red Sea and the Persian Gulf, the Atlantic west of the Cape of Good Hope (the Cape's sea room)
+  and the approach to Cape Horn south of Tierra del Fuego (the user's exception). The builder checks fifteen named
+  waters come out the right way. The builder's calls, not the user's: the Mediterranean, Black Sea, Baltic and Caspian are shut;
+  the Red Sea, the Persian Gulf and the Atlantic off the Cape are open; the Strait of Magellan is open from the
+  Pacific as far as its Atlantic mouth; and the Canadian Arctic south of 70°N, which the chart's north edge cuts off
+  from the Bering Strait, is shut as it always was in effect.
 - The downloaded GeoJSON is not kept in the repo.
 - **Harbour entrances** (my call, not the user's; the other way is to place such a base offshore). The mask's cells
   are half a nautical mile and a cell is land wherever a coastline passes through it, so an entrance narrower than
@@ -30,13 +43,13 @@ Naval Battles II's files.
   server at `upwell.pfeg.noaa.gov` (dataset `etopo360`).
 - **Finer source:** NOAA's ETOPO 2022 (public domain), a cell to 15 seconds of arc, from the ERDDAP server at
   `oceanwatch.pifsc.noaa.gov` (dataset `ETOPO_2022_v1_15s`). The user asked for finer detail (5 December 2026). It is
-  fetched and used only where ETOPO1 shows land or water shallower than 200 metres (575 of the chart's 988
+  fetched and used only where ETOPO1 shows land or water shallower than 200 metres (933 of the chart's 1,456
   five-degree blocks): the deep sea has no such detail to show.
 - **Made by:** `node scripts/buildRelief.ts <folder>`, which fetches the chart's part of both into the folder (about
-  360 MB and 3.3 GB, kept there so a second run fetches nothing) and writes the chart's relief under
+  800 MB and 5 GB, kept there so a second run fetches nothing) and writes the chart's relief under
   `public/world/relief/`: a picture of the sea and one of the land, each once whole at 15 pixels to a degree and as
   tiles at 30 and 60 from ETOPO1, and by land and shallows at 120 and 240 from ETOPO 2022, with `index.json` saying
-  what there is: 9,558 pictures, 72 MB. How they are painted and drawn: "The chart's land and sea" in
+  what there is: 15,559 pictures, 103 MB. How they are painted and drawn: "The chart's land and sea" in
   `doc/interface.md`.
 - The downloaded elevations are not kept in the repo.
 - The depths and heights are drawn only: the simulation does not read them.

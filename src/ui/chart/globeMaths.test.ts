@@ -75,7 +75,7 @@ describe('the terrain\'s working back from the canvas to the sphere', () => {
   })
 
   it('leaves out what lies east of the chart', () => {
-    const view: ChartView = { camera: clampCamera({ lat: 0, lon: -112, scale: 10 }, size, true), size, blend: 1 }
+    const view: ChartView = { camera: clampCamera({ lat: 0, lon: -68, scale: 10 }, size, true), size, blend: 1 }
     const frame = viewFrame(view)
     const east = sphereAt(frame, 200, 0)!
     expect(chartOffset(frame, east.dLon)).toBeUndefined()

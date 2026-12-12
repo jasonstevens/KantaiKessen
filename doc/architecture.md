@@ -51,8 +51,9 @@ doc/                     design notes per area (this plan, split up), data sourc
 ## Time, space and scale
 
 - **Clock:** GMT inside the simulation; the interface shows the local zone time of whatever is selected.
-- **Chart:** 60°E to 110°W (across the date line) and 70°N to 60°S: the Indian Ocean to the US west coast, the
-  Aleutians to New Zealand. Drawn in Mercator or on a globe, as the player chooses (`interface.md`); the simulation
+- **Chart:** 15°E to 66°W (across the date line) and 70°N to 60°S: the Cape of Good Hope across the Indian Ocean
+  and the Pacific to Cape Horn and Panama, the Aleutians to New Zealand. Water east of the Americas' Pacific coast,
+  and the seas of Europe the chart catches, are drawn but not sailable (`data/sources.md`, "Water no ship may sail"). Drawn in Mercator or on a globe, as the player chooses (`interface.md`); the simulation
   knows only latitude and longitude.
 - **Land:** Natural Earth coastlines (public domain). 1:50m for drawing the theatre; 1:10m for battle zoom. The
   land mask ships route and ground by is built from the 1:10m data in two levels (`src/sim/world/landMask.ts`):

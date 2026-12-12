@@ -1,0 +1,38 @@
+{
+  "name": "Balboa",
+  "position": {
+    "lat": 8.955,
+    "lon": -79.565
+  },
+  "owners": [
+    {
+      "from": "1941-01-01",
+      "side": "allies",
+      "navy": "unitedStates"
+    }
+  ],
+  "port": "fleetBase",
+  "channel": [
+    {
+      "lat": 8.9,
+      "lon": -79.52
+    },
+    {
+      "lat": 8.93,
+      "lon": -79.545
+    },
+    {
+      "lat": 8.955,
+      "lon": -79.565
+    }
+  ],
+  "airfield": {
+    "land": true,
+    "seaplanes": false
+  },
+  "sources": [
+    "Wikipedia, \"Naval Base Panama Canal Zone\" (https://en.wikipedia.org/wiki/Naval_Base_Panama_Canal_Zone): the 15th Naval District's headquarters, yard, depots and tank farm at Balboa, Dry Dock No. 1 (318 m by 39 m, completed 1916) able to take battleships, and the yard grown by the end of 1943 to about the size of Pearl Harbor's at the end of 1941.",
+    "Wikipedia, \"Port of Balboa\" (https://en.wikipedia.org/wiki/Port_of_Balboa): the port's position. The entrance channel follows the canal's dredged Pacific approach as charted, from the sea buoy off Flamenco Island to the piers: my reading of the chart, to about a hundredth of a degree.",
+    "Wikipedia, \"Albrook Air Force Station\" (https://en.wikipedia.org/wiki/Albrook_Air_Force_Station) and S. Conn, R. C. Engelman and B. Fairchild, Guarding the United States and Its Outposts (US Army in World War II), chapter 12 (https://ibiblio.org/hyperwar/USA/USA-WH-Guard/USA-WH-Guard-12.html): Albrook Field beside Balboa, its runway in use from April 1939. The Pacific side's seaplane station is not on record in what was read (Coco Solo, the flying boats' base, is at the Atlantic end), so it has none: UNSURE."
+  ]
+}

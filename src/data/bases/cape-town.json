@@ -1,0 +1,24 @@
+{
+  "name": "Cape Town",
+  "position": {
+    "lat": -33.89,
+    "lon": 18.44
+  },
+  "owners": [
+    {
+      "from": "1941-01-01",
+      "side": "allies",
+      "navy": "britain"
+    }
+  ],
+  "port": "harbour",
+  "airfield": {
+    "land": true,
+    "seaplanes": false
+  },
+  "sources": [
+    "Wikipedia, \"Table Bay Harbour\" (https://en.wikipedia.org/wiki/Table_Bay_Harbour): the harbour and Table Bay roads (33.85°S, 18.45°E); ships lie off the docks, my reading to a hundredth of a degree. Its Robinson Dry Dock (1882) was small, and the Sturrock Dock opened only in September 1945.",
+    "Royal Navy Research Archive, \"Wingfield\" (https://www.royalnavyresearcharchive.org.uk/FAA-Bases/Wingfield.htm): Wingfield aerodrome, a South African Air Force station and from July 1942 the Royal Navy's too. No flying-boat station at Cape Town is on record in what was read: UNSURE."
+  ],
+  "notes": "The Union of South Africa's port; the schema has no South African navy, so it is entered as Britain's, whose ships used it."
+}

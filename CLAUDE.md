@@ -69,4 +69,4 @@ credits", and "I need you to tell me what's going to be Opus V Fable so I can ap
 - Lists that grow: a union, registry or switch that gains a member per feature (the `Command` union, the worker's
   messages) keeps one member per line in name order, so branches adding to it don't collide.
 - Units: positions in degrees (longitude -180 to 180), distances in nautical miles, speeds in knots, time in seconds
-  since the Unix epoch, GMT. Chart longitude (`world/extent.ts`) runs 60 to 250 so the date line is no seam.
+  since the Unix epoch, GMT. Chart longitude (`world/extent.ts`) runs 15 to 294 so the date line is no seam.

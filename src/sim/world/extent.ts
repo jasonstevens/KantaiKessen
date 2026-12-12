@@ -1,9 +1,10 @@
 /**
- * The chart's extent: 60°E to 110°W across the date line, 70°N to 60°S. "Chart longitude" runs 60 to 250 without a
- * break, so the date line is not a seam: a longitude west of Greenwich has 360 added.
+ * The chart's extent: 15°E, west of the Cape of Good Hope, to 66°W, east of Cape Horn, across the date line, 70°N to
+ * 60°S. "Chart longitude" runs 15 to 294 without a break, so the date line is not a seam: a longitude west of
+ * Greenwich has 360 added.
  */
-export const CHART_WEST = 60
-export const CHART_EAST = 250
+export const CHART_WEST = 15
+export const CHART_EAST = 294
 export const CHART_NORTH = 70
 export const CHART_SOUTH = -60
 

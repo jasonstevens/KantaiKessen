@@ -2,7 +2,7 @@
   "name": "Johnston Island",
   "position": {
     "lat": 16.73,
-    "lon": -169.55
+    "lon": -169.551
   },
   "owners": [
     {
@@ -18,5 +18,6 @@
   },
   "sources": [
     "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
-  ]
+  ],
+  "notes": "Its longitude is a thousandth of a degree west of the minute it is entered to, which was the edge between two cells of the land mask: on the water side of it, as before the chart was widened."
 }
