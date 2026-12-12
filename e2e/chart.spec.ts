@@ -169,19 +169,29 @@ test('the chart morphs to the globe and back, and the globe is remembered', asyn
   await expect(readout).toBeVisible()
   await globe.click()
   await expect(globe).toHaveAttribute('aria-pressed', 'true')
-  await page.waitForTimeout(1300)
-  await page.mouse.move(box.x + box.width / 2 + 5, box.y + box.height / 2)
-  await expect(readout).toBeVisible()
+  await pointOnceMorphed(page, box.x + box.width / 2, box.y + box.height / 2)
   await page.mouse.move(box.x + 30, box.y + 30)
   await expect(readout).toBeHidden()
 
   await startWar(page)
   await expect(globe).toHaveAttribute('aria-pressed', 'true')
   await mercator.click()
-  await page.waitForTimeout(1300)
-  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
-  await expect(readout).toBeVisible()
+  await pointOnceMorphed(page, box.x + box.width / 2, box.y + box.height / 2)
 })
+
+/**
+ * Points at a place on the chart until its readout shows. There is none mid-morph, and the morph runs past its 900 ms
+ * when the frames are slow (the globe drawn without a graphics card), so a fixed wait is not enough; each try moves a
+ * pixel, as a pointer that stays put sends no move.
+ */
+async function pointOnceMorphed(page: Page, x: number, y: number): Promise<void> {
+  let nudge = 0
+  await expect(async () => {
+    nudge = 1 - nudge
+    await page.mouse.move(x + nudge, y)
+    await expect(page.locator('.chart-readout')).toBeVisible({ timeout: 250 })
+  }).toPass({ timeout: 10_000 })
+}
 
 /** The degrees of longitude in a readout such as "02°30′N 119°04′E", east positive. */
 function readoutLon(text: string): number {
