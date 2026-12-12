@@ -78,9 +78,12 @@ Where they depart from the nights:
 
 - **A close night action goes on too long and hits too often.** The first night off Guadalcanal has about four
   times the hits of the night. The forces fight to a finish, where on the night both broke off in confusion
-  inside forty minutes.
+  inside forty minutes. The night's light (12 December 2026) made it worse: over 24 seeds the Allies took 445
+  shell hits on the first night where they took 356, and 403 on the second where they took 286, as star shell,
+  searchlights and fires keep ships lit for most of the action (`doc/simulation/engagements.md`, "The night
+  action"). Every bench stays in its brackets.
 - **The second night goes against the battleships.** Washington is lost in one seed of five where she was not
-  touched, and Kirishima survives, with radar fitted or without: Japan's 165 torpedoes make ten hits, where on
+  touched (29% of seeds with the night's light, 8% without it, over 24 seeds), and Kirishima survives, with radar fitted or without: Japan's 165 torpedoes make ten hits, where on
   the night every one fired at the battleships missed, and the three Japanese groups now stand together.
 - **Radar tells at Cape Esperance**: with it the surprised column takes 146 hits, where it took 51 without.
 - **Destroyers are sunk in place of cruisers**: off Tassafaronga the torpedoes find the van destroyers, and at

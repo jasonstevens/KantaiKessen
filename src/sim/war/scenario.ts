@@ -39,6 +39,8 @@ export function createWar(world: World, scenarioId: string, seed: number, whatIf
     salvos: [],
     torpedoes: [],
     effects: [],
+    starShells: [],
+    smoke: [],
     flotillas: [],
     staff: { convoys: true, operations: false, submarines: true },
     airPool: { allies: 0, japan: 0 },
