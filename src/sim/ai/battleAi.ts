@@ -6,6 +6,7 @@ import { hasTorpedoes, torpedoReachYards } from '../combat/torpedo.ts'
 import type { ShipClass } from '../data/schema.ts'
 import { classOf } from '../logistics/fuel.ts'
 import type { ShipState, SimState, World } from '../state.ts'
+import { NIGHT_AVOID_ODDS, NIGHT_SEEK_SHARE, type Objective, doctrineOf, objectiveWeight } from '../unit/admiral.ts'
 import type { TaskForce } from '../unit/taskForce.ts'
 import type { Position } from '../world/geometry.ts'
 import { isLand } from '../world/landMask.ts'
@@ -16,8 +17,6 @@ import type { Light } from '../world/sky.ts'
  * always, and the player's own where they are left to it. It decides from what its side can see, not the truth.
  */
 
-/** A force retires when what it can fight with is less than this share of what it sees against it. */
-const RETIRE_RATIO = 0.5
 /** How near a force of its own side must be to count in the fight. */
 const SUPPORT_YARDS = 40000
 /** The range a force tries to fight at by night, in yards, by side: Japanese torpedo doctrine closed further. */
@@ -115,7 +114,7 @@ export function forceAi(state: SimState, world: World, force: ForceShips, enemie
     // Nothing known of the enemy: carry on.
     const next = taskForce.route[0]
     const heading = previous?.mode === 'retire' ? previous.heading : next ? bearingTo(guide.battle.position, next) : guide.battle.heading
-    taskForce.battle = { heading: clearOfLand(world, guide.battle.position, heading), speedKnots: previous?.mode === 'retire' ? topSpeed : moving ? Math.min(taskForce.speedKnots, topSpeed) : 0, mode: previous?.mode === 'retire' ? 'retire' : 'close', gunsFree: previous?.gunsFree ?? !(taskForce.side === 'japan' && light.daylight < 0.5), ...(previous?.torpedoesAt !== undefined && { torpedoesAt: previous.torpedoesAt }) }
+    taskForce.battle = { heading: clearOfLand(world, guide.battle.position, heading), speedKnots: previous?.mode === 'retire' ? topSpeed : moving ? Math.min(taskForce.speedKnots, topSpeed) : 0, mode: previous?.mode === 'retire' ? 'retire' : 'close', gunsFree: previous?.gunsFree ?? !(taskForce.side === 'japan' && light.daylight < 0.5), ...(previous?.torpedoesAt !== undefined && { torpedoesAt: previous.torpedoesAt }), ...(previous?.opening !== undefined && { opening: previous.opening }) }
     return
   }
 
@@ -133,9 +132,16 @@ export function forceAi(state: SimState, world: World, force: ForceShips, enemie
   const yards = rangeYards(guide.battle.position, aim)
   const bearing = bearingTo(guide.battle.position, aim)
   const night = light.daylight < 0.5
+  // The admiral's character and standing orders (`doc/admirals.md`): the odds he will fight at, by day and by
+  // night, and the damage he will take before he breaks off.
+  const doctrine = doctrineOf(state, world, taskForce)
+  const opening = previous?.opening ?? mine
+  const ratio = doctrine.retireRatio * (night && doctrine.night === 'seek' ? NIGHT_SEEK_SHARE : 1)
+  const shunsNight = night && doctrine.night === 'avoid' && own < against * NIGHT_AVOID_ODDS
+  const hurt = doctrine.damageLimit !== undefined && opening > 0 && mine < opening * (1 - doctrine.damageLimit)
 
-  if (previous?.mode === 'retire' || own < against * RETIRE_RATIO || own === 0) {
-    taskForce.battle = { heading: clearOfLand(world, guide.battle.position, (bearing + 180) % 360), speedKnots: topSpeed, mode: 'retire', gunsFree: true }
+  if (previous?.mode === 'retire' || own < against * ratio || own === 0 || shunsNight || hurt) {
+    taskForce.battle = { heading: clearOfLand(world, guide.battle.position, (bearing + 180) % 360), speedKnots: topSpeed, mode: 'retire', gunsFree: true, opening }
     return
   }
 
@@ -175,7 +181,7 @@ export function forceAi(state: SimState, world: World, force: ForceShips, enemie
     const firedOn = state.salvos.some(salvo => own.has(salvo.targetId)) || ships.some(ship => ship.damage !== undefined)
     gunsFree = firedOn || yards < POINT_BLANK_YARDS || (torpedoesAt !== undefined && state.time - torpedoesAt >= TORPEDO_RUN_SECONDS) || !torpedoes
   }
-  taskForce.battle = { heading: clearOfLand(world, guide.battle.position, heading), speedKnots: topSpeed, mode, gunsFree, ...(torpedoesAt !== undefined && { torpedoesAt }) }
+  taskForce.battle = { heading: clearOfLand(world, guide.battle.position, heading), speedKnots: topSpeed, mode, gunsFree, opening, ...(torpedoesAt !== undefined && { torpedoesAt }) }
 }
 
 /** The helm of each ship of a task force: the guide steers the force's course, the rest keep station on her. */
@@ -226,8 +232,11 @@ export function steer(state: SimState, world: World, force: ForceShips): void {
   }
 }
 
-/** The enemy ship a ship fires on: one her side can see and her guns reach, the nearest that others aren't already on. */
-export function chooseTarget(world: World, taskForce: TaskForce, ship: ShipState, shipClass: ShipClass, enemies: ShipState[], firingOn: Map<string, number>): string | undefined {
+/**
+ * The enemy ship a ship fires on: one her side can see and her guns reach, the nearest that others aren't already
+ * on, a ship of her admiral's objectives counting as nearer.
+ */
+export function chooseTarget(world: World, taskForce: TaskForce, ship: ShipState, shipClass: ShipClass, enemies: ShipState[], firingOn: Map<string, number>, objectives: readonly Objective[] = []): string | undefined {
   const battle = ship.battle
   if (!battle) return undefined
   // Only what she could fire on now: inside the range her guns open at with shells left for them, or her torpedoes' run.
@@ -250,7 +259,8 @@ export function chooseTarget(world: World, taskForce: TaskForce, ship: ShipState
     const others = (firingOn.get(enemy.id) ?? 0) - (mine ? 1 : 0)
     // The heavier ship is the greater danger and the better target: a cruiser is fired on before a destroyer several times nearer.
     const tons = modelOf(world.data, enemy.id)?.model.displacementTons ?? 10000
-    const score = yards * (1 + 0.15 * others) * (mine ? 0.6 : 1) * (finished(enemy) ? 4 : 1) * (10000 / tons)
+    const weight = objectives.length === 0 ? 1 : objectiveWeight(objectives, classOf(world.data, enemy.id)?.type)
+    const score = yards * (1 + 0.15 * others) * (mine ? 0.6 : 1) * (finished(enemy) ? 4 : 1) * (10000 / tons) * weight
     if (score < bestScore) {
       best = enemy.id
       bestScore = score

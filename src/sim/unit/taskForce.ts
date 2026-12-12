@@ -44,6 +44,8 @@ export interface ForceBattle {
   gunsFree: boolean
   /** When its torpedoes were launched, for a force that holds its gunfire until they are on their way. */
   torpedoesAt?: number
+  /** What it could fight with when it first saw the enemy in this action: an admiral who will accept only so much damage retires once it has lost his share of it. */
+  opening?: number
 }
 
 /**

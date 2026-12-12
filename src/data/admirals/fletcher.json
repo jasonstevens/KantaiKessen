@@ -39,12 +39,12 @@
     },
     {
       "from": "1942-06-04",
-      "until": "1942-06-08",
+      "until": "1942-06-09",
       "command": "Task Force 17 after Yorktown was abandoned (Astoria)",
       "flagship": "astoria"
     },
     {
-      "from": "1942-06-08",
+      "from": "1942-06-09",
       "until": "1942-08-31",
       "command": "Task Force 17, then Task Force 61 (Saratoga)",
       "flagship": "saratoga"
@@ -61,5 +61,5 @@
     "The game's own scenario of 8 June 1942 (src/data/scenarios/1942-06-08/), whose force notes name the admiral and his flagship, from the sources listed there",
     "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
   ],
-  "notes": "Asked to withdraw his carriers from Guadalcanal on 8 August 1942 for their fuel and fighter losses, leaving the transports uncovered. Read as prudence 5, aggression 2, nerve 3. The vice admiral's day is not on the page (\"after Midway\"): taken as 1 July 1942 (UNSURE). His flagship as Cruiser Division 6 is not named; a war opening on 8 December 1941 has him ashore at Pearl Harbor. His return after the wound is taken as 1 November 1942, his North Pacific post (UNSURE)."
+  "notes": "Asked to withdraw his carriers from Guadalcanal on 8 August 1942 for their fuel and fighter losses, leaving the transports uncovered. Read as prudence 5, aggression 2, nerve 3. The vice admiral's day is not on the page (\"after Midway\"): taken as 1 July 1942 (UNSURE). His flagship as Cruiser Division 6 is not named; a war opening on 8 December 1941 has him ashore at Pearl Harbor. His return after the wound is taken as 1 November 1942, his North Pacific post (UNSURE). He shifted his flag from Astoria to Saratoga shortly after midday on 8 June 1942 (the scenario's note, from the Dictionary of American Naval Fighting Ships): the record has the change on the 9th, so a war opening on the 8th finds him in Astoria."
 }

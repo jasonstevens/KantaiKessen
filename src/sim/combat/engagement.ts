@@ -5,6 +5,7 @@ import { lookoutHeightM, radarRangeNmi, sightingRanges } from '../detect/sightin
 import type { ShipClass } from '../data/schema.ts'
 import { classOf, shipsById } from '../logistics/fuel.ts'
 import type { Engagement, ShipState, SimState, World } from '../state.ts'
+import { actionEnds, actionGoesOn, doctrineOf } from '../unit/admiral.ts'
 import type { TaskForce } from '../unit/taskForce.ts'
 import { distanceNmi } from '../world/geometry.ts'
 import { isLand } from '../world/landMask.ts'
@@ -186,6 +187,7 @@ export function updateEngagements(state: SimState, world: World): void {
 }
 
 function endBattle(state: SimState, engagement: Engagement): void {
+  actionEnds(state, engagement)
   for (const taskForce of state.taskForces) {
     if (engagement.taskForceIds.includes(taskForce.id)) tell(state, { side: taskForce.side, kind: 'battleEnds', taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...taskForce.position } })
   }
@@ -319,6 +321,8 @@ export function battleStep(state: SimState, world: World, seconds: number): void
     if (seconds > 1 || state.time % 5 === 0) lookOut(state, world, forces, sky)
     if (seconds > 1 || state.time % 15 === 0 || forces.some(force => !force.taskForce.battle)) {
       for (const force of forces) forceAi(state, world, force, forces.filter(other => other.taskForce.side !== force.taskForce.side), sky.light, forces.filter(other => other !== force && other.taskForce.side === force.taskForce.side))
+      // The admirals in it once it has had fire, for their records (`unit/admiral.ts`).
+      if (engagement.lastFire !== undefined) actionGoesOn(state, world, engagement, forces.map(force => force.taskForce))
     }
     const night = sky.light.daylight < 0.5
     const choose = seconds > 1 || state.time % 10 === 0
@@ -327,6 +331,7 @@ export function battleStep(state: SimState, world: World, seconds: number): void
     for (const force of forces) {
       steer(state, world, force)
       const enemies = forces.filter(other => other.taskForce.side !== force.taskForce.side).flatMap(other => other.ships)
+      const objectives = choose ? doctrineOf(state, world, force.taskForce).objectives : []
       for (const ship of force.ships) {
         const battle = ship.battle
         const found = modelOf(world.data, ship.id)
@@ -341,7 +346,7 @@ export function battleStep(state: SimState, world: World, seconds: number): void
         }
         reloadTubes(state, ship, found.shipClass)
         if (choose) {
-          const targetId = chooseTarget(world, force.taskForce, ship, found.shipClass, enemies, firingOn)
+          const targetId = chooseTarget(world, force.taskForce, ship, found.shipClass, enemies, firingOn, objectives)
           if (targetId !== battle.targetId) {
             if (battle.targetId !== undefined) firingOn.set(battle.targetId, (firingOn.get(battle.targetId) ?? 1) - 1)
             if (targetId === undefined) delete battle.targetId

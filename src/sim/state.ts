@@ -5,12 +5,13 @@ import type { Command } from './command.ts'
 import type { GameData } from './data/schema.ts'
 import type { Contact } from './detect/contacts.ts'
 import type { Message } from './detect/messages.ts'
+import type { AdmiralState } from './unit/admiral.ts'
 import type { Side, TaskForce } from './unit/taskForce.ts'
 import type { Position } from './world/geometry.ts'
 import type { LandMask } from './world/landMask.ts'
 
 /** Raised whenever the shape of the state changes; a save from another format is refused, not converted. */
-export const STATE_FORMAT = 15
+export const STATE_FORMAT = 16
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {
@@ -281,6 +282,8 @@ export interface SimState {
   taskForces: TaskForce[]
   ships: ShipState[]
   bases: BaseState[]
+  /** The flag officers of both sides in the war so far, and what has become of them (`unit/admiral.ts`). */
+  admirals: AdmiralState[]
   /** What each side knows of the other's task forces. */
   contacts: Contact[]
   /** What each side has been told, the oldest first. */
@@ -328,5 +331,5 @@ export interface World {
 
 /** A new war with nothing in it yet. */
 export function createState(seed: number, startTime: SimTime): SimState {
-  return { format: STATE_FORMAT, seed, startTime, time: startTime, nextId: 1, random: {}, taskForces: [], ships: [], bases: [], contacts: [], messages: [], engagements: [], brokenOff: {}, salvos: [], torpedoes: [], effects: [], flotillas: [], staff: { convoys: true, operations: false, submarines: true }, airPool: { allies: 0, japan: 0 }, lastRaid: { allies: 0, japan: 0 }, squadrons: [], flights: [], airOrders: [], airDays: {}, log: [] }
+  return { format: STATE_FORMAT, seed, startTime, time: startTime, nextId: 1, random: {}, taskForces: [], ships: [], bases: [], admirals: [], contacts: [], messages: [], engagements: [], brokenOff: {}, salvos: [], torpedoes: [], effects: [], flotillas: [], staff: { convoys: true, operations: false, submarines: true }, airPool: { allies: 0, japan: 0 }, lastRaid: { allies: 0, japan: 0 }, squadrons: [], flights: [], airOrders: [], airDays: {}, log: [] }
 }
