@@ -1,0 +1,71 @@
+{
+  "name": "Luigi Torelli, as UIT-25",
+  "navy": "germany",
+  "type": "submarine",
+  "asOf": "1944-01-01",
+  "displacement": {
+    "standardTons": 1175,
+    "fullLoadTons": 1465
+  },
+  "dimensions": {
+    "lengthM": 76.5,
+    "beamM": 6.81,
+    "draughtM": 4.72
+  },
+  "machinery": {
+    "shaftHorsepower": 3600,
+    "shafts": 2,
+    "boilers": 2,
+    "maxSpeedKnots": 17.8,
+    "diesel": true
+  },
+  "fuel": {
+    "tons": 118,
+    "enduranceNmi": 10500,
+    "atKnots": 8
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 1,
+    "engineRooms": 1,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "km-2cm-65-c38",
+      "mounts": 1,
+      "barrels": 2,
+      "placing": "centreline",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 57,
+  "submerged": {
+    "maxSpeedKnots": 8.2,
+    "enduranceNmi": 110,
+    "atKnots": 3,
+    "testDepthM": 90
+  },
+  "carries": {
+    "cargoTons": 150
+  },
+  "sources": [
+    "Navypedia, \"UIT25\" (navypedia.org/ships/germany/ger_ss_uit25.htm, read through a mirror, read 12 December 2026): Marconi class, 1,175 t standard and 1,465 t normal, 76.5 m by 6.81 m by 4.72 m, 3,600 hp and 1,500 hp, 17.8 and 8.2 knots, 118 t of oil, 10,500 nm at 8 knots and 110 nm at 3 knots, operational depth 90 m, complement 57; 1944: one twin 2 cm C/38 for her original armament, FuMO 30 radar.",
+    "combinedfleet.com, \"Submarine I-504: Tabular Record of Movement\" (combinedfleet.com/I-504.htm, read 12 December 2026): reconfigured for the 1943 voyage to carry about 150 tons, the 100 mm deck gun removed, tubes and magazines made fuel tanks, some batteries removed, only Breda 13.2 mm machine guns."
+  ],
+  "notes": "Her own class, as no sister came east. Navypedia gives standard and normal displacement, not surfaced and submerged; they are taken as the two (UNSURE). Cargo about 150 tons. An Italian boat in German hands: her Italian service before is not in the data. The Breda 13.2 mm machine guns are entered as the Japanese 13 mm Type 93, both being licence-built Hotchkiss 13.2 mm guns (the data has no Italian navy). Her torpedo tubes had been made into fuel tanks for the cargo voyage and are not on record as put back, so she has none; the fuel those tanks held is not on record and her endurance is the class's as built (UNSURE). The FuMO 30 radar Navypedia gives her is not in sensors/ and is not entered. Displacement is surfaced and submerged, as for the other navies' submarines; the deck gun and the anti-aircraft guns are listed with her batteries. The diesels are counted as her boilers and her diesel room as a boiler room (`classes/` schema); her motor room is her engine room."
+}

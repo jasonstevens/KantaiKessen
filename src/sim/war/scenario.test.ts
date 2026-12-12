@@ -5,6 +5,7 @@ import { buildView } from '../view.ts'
 import { isLand } from '../world/landMask.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { hourOfCanal } from '../logistics/canal.ts'
+import { arrivalBase } from '../logistics/supply.ts'
 import { createWar, updateShips } from './scenario.ts'
 
 const world = loadWorld()
@@ -86,7 +87,9 @@ describe.each(scenarios)('the war opened from %s', id => {
       expect(ship.elsewhere?.arrives).toBeUndefined()
       // She is where she was due, unless her day to leave the theatre has come since.
       // She is where she was due, unless she has sailed since on a patrol, been lost on one, or her day to leave the theatre has come.
-      if (world.data.ships[shipId]?.leaves === undefined && ship.taskForceId === undefined && !ship.sunk) expect(ship.base).toBe(base)
+      // A base her side doesn't hold (here, never taken: Batavia for a German ship) sends her to a rear base of her navy's.
+      const record = world.data.ships[shipId]
+      if (record && record.leaves === undefined && ship.taskForceId === undefined && !ship.sunk) expect(ship.base).toBe(arrivalBase(later, record.navy, base)?.id)
     }
   })
 })

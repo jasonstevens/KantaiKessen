@@ -1,0 +1,20 @@
+{
+  "name": "Ro-500",
+  "class": "ro-500",
+  "navy": "japan",
+  "commissioned": "1943-09-16",
+  "joins": {
+    "date": "1943-09-16",
+    "base": "kure",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Surrendered at Maizuru in August 1945; scuttled by the US Navy in Wakasa Bay, 30 April 1946"
+  },
+  "sources": [
+    "uboat.net, \"U-511\" (uboat.net/boats/u511.htm) and her patrols (uboat.net/boats/patrols/u511.html), read 12 December 2026: handed over to Japan on 16 September 1943 at Kure and became Ro-500; surrendered at Maizuru in August 1945, scuttled in the Gulf of Maizuru by the US Navy on 30 April 1946.",
+    "Wikipedia, \"German submarine U-511\" (read 12 December 2026): Ro-500 trained crews at the Otake submarine school from November 1943, tested anti-submarine equipment with Submarine Division 33 from May 1944, trained in the Kure Naval District from July 1944 and moved to Maizuru in May 1945; found in Wakasa Bay in 2018."
+  ],
+  "notes": "U-511 under the Japanese flag, from the day she was handed over at Kure. She served as a training boat and never went on patrol."
+}

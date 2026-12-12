@@ -1,0 +1,32 @@
+{
+  "name": "Messerschmitt Bf 109 T-1",
+  "navy": "germany",
+  "role": "fighter",
+  "carrier": true,
+  "from": "1941-06-01",
+  "crew": 1,
+  "cruiseKnots": 190,
+  "maxKnots": 310,
+  "rangeNmi": 490,
+  "radiusNmi": 170,
+  "fixedGuns": [
+    {
+      "calibreMm": 20,
+      "count": 2
+    },
+    {
+      "calibreMm": 7.92,
+      "count": 2
+    }
+  ],
+  "flexibleGuns": 0,
+  "armour": true,
+  "selfSealingTanks": true,
+  "airCombat": 7,
+  "sources": [
+    "Wikipedia, \"Messerschmitt Bf 109 variants\", \"Bf 109 Träger\" (read 12 December 2026), and the works it cites: the planned air group of Graf Zeppelin Bf 109T fighters and Ju 87C dive bombers, T for Trägerflugzeug (W. Green, Messerschmitt Bf 109: The Augsburg Eagle (1980), p. 82); a tail hook, catapult fittings and a span of 11.08 m, wings not folding; 70 T-1s with the DB 601N ordered from Fieseler, seven built as T-1 and 63 as T-2 without carrier gear, I./JG 77 flying them in Norway until ordered at the end of 1941 to return them (Green, pp. 82-83); two MG 17 over the engine and an MG FF/M in each wing (Green, p. 82); Jagdstaffel Helgoland formed with them in April 1943 (BA-MA RL2 III 723).",
+    "Wikipedia, \"Graf Zeppelin-class aircraft carrier\" (read 12 December 2026): when work on the carrier resumed in 1942, 48 T-2s had by December been converted back to T-1s, 46 of them at Pillau (S. Breyer, The German Aircraft Carrier Graf Zeppelin (1989), p. 69).",
+    "ww2aircraft.net forum, \"Demonstrated performance of Bf109T\" (seen in search results on 12 December 2026, not read): a DB 601-engined 109's speed rising to 357 mph at 19,685 ft."
+  ],
+  "notes": "The T-1 as the carrier fighter of 1942-43, the T-2s converted back to it for Graf Zeppelin. Its first day, June 1941, is a guess at when the T-2s reached I./JG 77 in Norway (UNSURE). UNSURE: speeds and range are from memory of Green, not read: about 357 mph (310 knots) at 6,000 m, the E-4/N's performance, and about 490 nm on internal fuel, more than the E's for the T's larger wing tanks; the cruising speed and radius are judged. The guns are Green's; armour and self-sealing tanks as the Bf 109E's by 1940. \"airCombat\" is a judged rating, a little below the Spitfire V and the Zero, level with the Wildcat."
+}

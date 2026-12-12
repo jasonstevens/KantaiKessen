@@ -26,8 +26,9 @@ async function startWar(page: Page, scenario = '1941-12-08', side = 'allies', qu
   }, quiet)
   await page.goto('/')
   const setup = page.getByRole('form', { name: 'New war' })
-  await setup.getByLabel('Start date').selectOption(scenario)
-  await setup.getByLabel('Side').selectOption(side)
+  // Each choice is a key; the scenario's and side's ids are their radio buttons' values.
+  await setup.locator(`input[type="radio"][value="${scenario}"]`).check()
+  await setup.locator(`input[type="radio"][value="${side}"]`).check()
   await setup.getByRole('button', { name: 'Start' }).click()
   await expect(page.locator('.clock')).toBeVisible()
 }
@@ -241,8 +242,8 @@ test('a war opens from either start date on either side, with the fleets where t
   // "New war" in the top bar replaces the war in progress.
   await page.getByRole('button', { name: 'New war' }).click()
   const dialog = page.getByRole('dialog', { name: 'New war' })
-  await dialog.getByLabel('Start date').selectOption('1942-06-08')
-  await dialog.getByLabel('Side').selectOption('japan')
+  await dialog.getByRole('radio', { name: /^After Midway/ }).check()
+  await dialog.getByRole('radio', { name: 'Japan' }).check()
   await dialog.getByRole('button', { name: 'Start' }).click()
   await expect(page.locator('.clock')).toContainText('8 June 1942')
   // Japan after Midway: Kure holds carriers, one of them in dock with the day she is fit for sea.

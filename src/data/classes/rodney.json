@@ -1,0 +1,127 @@
+{
+  "name": "Rodney",
+  "navy": "britain",
+  "type": "battleship",
+  "asOf": "1942-05-05",
+  "displacement": {
+    "standardTons": 33730,
+    "fullLoadTons": 37780
+  },
+  "dimensions": {
+    "lengthM": 216.5,
+    "beamM": 32.3,
+    "draughtM": 9.2
+  },
+  "machinery": {
+    "shaftHorsepower": 45000,
+    "shafts": 2,
+    "boilers": 8,
+    "maxSpeedKnots": 23
+  },
+  "fuel": {
+    "tons": 3805,
+    "enduranceNmi": 7000,
+    "atKnots": 16
+  },
+  "armour": {
+    "belt": 356,
+    "deck": 159,
+    "turretFace": 406,
+    "barbette": 381,
+    "conningTower": 356
+  },
+  "layout": {
+    "boilerRooms": 4,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 3.7,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "A",
+      "gun": "rn-16in-45-mark-i",
+      "barrels": 3,
+      "station": 0.2,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 40
+    },
+    {
+      "name": "B",
+      "gun": "rn-16in-45-mark-i",
+      "barrels": 3,
+      "station": 0.3,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 40
+    },
+    {
+      "name": "X",
+      "gun": "rn-16in-45-mark-i",
+      "barrels": 3,
+      "station": 0.4,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 40
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "rn-6in-50-mark-xxiii",
+      "mounts": 6,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": false
+    },
+    {
+      "gun": "rn-4-7in-45-mark-ix",
+      "mounts": 6,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": false
+    },
+    {
+      "gun": "rn-2pdr-39-mark-viii",
+      "mounts": 5,
+      "barrels": 8,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-2pdr-39-mark-viii",
+      "mounts": 1,
+      "barrels": 4,
+      "placing": "centreline",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-20mm-70-oerlikon",
+      "mounts": 17,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "rn-24-5in-mark-i",
+      "mounts": 2,
+      "tubes": 1,
+      "placing": "submerged",
+      "reloads": 10
+    }
+  ],
+  "aircraft": {
+    "carried": 1,
+    "catapults": 1,
+    "floatplane": "walrus"
+  },
+  "crew": 1361,
+  "sources": [
+    "Wikipedia, \"HMS Rodney (29)\" (read 12 December 2026), and the works it cites: two octuple 2-pounders beside the funnel by the late 1930s and a third on the quarterdeck in October 1938 (A. Raven and J. Roberts, British Battleships of World War Two (1976), p. 264; R. A. Burt, British Battleships 1919-1939, pp. 362-364); at Boston, June to August 1941, the two Oerlikons on 'B' turret replaced by a quadruple 2-pounder and two octuple mounts fitted in lieu of the after 6-inch directors; in the refit of February to May 1942 seventeen single Oerlikons added and the quadruple 0.5-inch machine-guns replaced by pom-pom directors (\"Brown & Brown\" as the article cites them, p. 100); a catapult on the roof of 'X' turret, its Swordfish floatplane \"soon replaced by a Supermarine Walrus\", the catapult removed in May 1943 or, after Ballantyne, Rodney (2008), p. 214, in early 1944; standard displacement 33,730 long tons and 1,361 men as a flagship (Burt, p. 348); her leaks and worn machinery after the Boston refit (Raven and Roberts, pp. 124, 264-268, 334).",
+    "Wikipedia, \"Nelson-class battleship\" (read 12 December 2026), and the works it cites: deep load 37,430-37,780 long tons; Rodney 710 ft 3 in overall, beam 106 ft, mean draught 30 ft 4 in; 45,000 shp on two shafts, 23 knots designed; 3,770-3,805 tons of oil for 7,000 nm at 16 knots (Raven and Roberts, pp. 114, 124-125); 14-inch belt, 6.25-inch deck, 16-inch turret faces, 15-inch barbettes; two 24.5-inch tubes, \"retained in both ships into 1945\" according to Burt, p. 377 (Conway's, p. 14, has Nelson's possibly removed).",
+    "naval-history.net, Lt Cdr G. B. Mason, \"HMS Rodney\" (read 12 December 2026): her refit at Birkenhead and Gladstone Dock, Liverpool, 16 February to 4 May 1942: hull, boilers and steering, new 16-inch barrels, more Oerlikons, radar."
+  ],
+  "notes": "Rodney as she left her Liverpool refit on 5 May 1942, the fit she would have taken east in the what-if nelson-and-rodney-go-east; the class nelson (as remembered, with forty Oerlikons and no tubes) is not hers, so she has her own. Close-range guns: five octuple 2-pounders (two beside the funnel, one on the quarterdeck, two aft in place of the 6-inch directors), the quadruple 2-pounder on 'B' turret and seventeen Oerlikons; the article gives the 1942 additions, not a total, and the count is built up from its dates (UNSURE: whether any earlier Oerlikon survived the 1941 changes). Displacement, draught and crew are the figures as built or pre-war: by 1944 she was 43,100 tons deep with 1,631-1,650 men (Brown and Brown, pp. 100-101), and in 1942 lay between (UNSURE). Fuel: the higher of the class's two figures, the article not saying which ship had which (UNSURE). Speed is the designed 23 knots; in August 1942 her boilers held her to 18 knots for a time and her steering failed more than once (Greene and Massignani, p. 251), wear the data does not model. Torpedoes: her two submerged tubes, after Burt; the ten reloads are from memory (UNSURE). The 6-inch and 4.7-inch guns are older marks than those named, the nearest in the data, as in the class nelson. Armour, layout and gun stations are the class nelson's."
+}

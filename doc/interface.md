@@ -64,10 +64,10 @@
   under it. Escape clears it.
 - **Chart (centre).** Layers, each switched in "Layers" ("Show on the chart"): bases, your forces and routes, small
   craft, contacts (a lost one with how far she could have got), flights and raids, search sectors, range rings
-  (strike radius, radar, a base's fighters, the enemy's airfields, and main guns in the battle view) and the grid;
-  weather has a "Weather" button of its own beside them. Coastlines and day and night are always drawn. "Ruler"
-  beside them measures a great circle. The equator and the tropics of Cancer and Capricorn are
-  drawn across the chart as dashed lines, each named. By day the chart is bright: a mid-blue sea and sand-coloured
+  (strike radius, radar, a base's fighters, the enemy's airfields, and main guns in the battle view), the weather's
+  labels, the wind, the grid, and the tropics and equator; weather has a "Weather" button of its own beside them.
+  Coastlines and day and night are always drawn. "Ruler" beside them measures a great circle. The equator and the
+  tropics of Cancer and Capricorn are drawn across the chart as dashed lines, each named. By day the chart is bright: a mid-blue sea and sand-coloured
   land (the user's call: the first, dark chart was "very dark / dim").
 - **Projections** (the user's call, 3 December 2026): the chart has two, chosen with "Globe" and "Mercator", a joined pair of
   icon buttons at its top left, and morphs from one to the other in under a second. The choice is remembered in the browser.
@@ -416,7 +416,20 @@ the gallery's button, one under the other) the screen had been.
     dimmed in its place ("No saved game yet"), never taken away.
   - The other three are tabs: each shows what it holds in one slot under the menu, which is the same size whichever
     is chosen, so nothing round it moves. "New war" is chosen when the screen opens.
-  - "New war": "Start date", "Side" with its flag, the what-ifs (the slot scrolls through them) and "Start".
+  - The slot is a plate of brushed gunmetal held by four slotted screws, lightly worn, with a brass nameplate for
+    "Start". The user's choice, 12 December 2026, from a study of plates after Great Naval Battles' front-screen boxes
+    ("GNB originally had plate metal boxes for this kind of thing on the front screen and I kind of feel like that
+    fits"): "I like Gunmetal", "grubby up the Gunmetal a little bit", then of the first worn look, "grubbier than I
+    wanted. The text is really hard to read now", so the wear is light and the engraved labels are filled pale. It
+    replaced a typed-form card (the user of the build before it: "too modern-looking. Make it smaller").
+  - "New war": "Start date" and "Side" are each a row of keys, one to a choice, the chosen one pressed into the plate
+    with its words in brass (the user: "instead of the start date being a dropdown, what if it was a selection box ...
+    after Pearl Harbor, after Midway, and likewise for side"). They are radio buttons, so the arrow keys move along a
+    row. Under them "What if …" and "Start" side by side. "What if …" is a key with a box in it (the user: "Don't make
+    'What if' a dropdown ... it doesn't need to show what's being selected, just that something has been selected";
+    and of a box alone, "It's maybe not super clear that it's a button"): it opens the what-ifs' dialog, and its box
+    is ticked in brass while any is chosen. The top bar's "New war" has the same keys and "What if …" in the game's
+    own look. A start date that opens at midnight GMT, as all do now, is given as its day alone.
   - "Saved games": the saves, newest first, each with "Load" and "Delete", here without the start date and the time
     saved so the list fits the slot (the top bar's "Load game" lists them all); a long list scrolls in the slot.
   - "Ship gallery": the gallery's large button, "Open the ship gallery".
@@ -749,12 +762,21 @@ Built from the layer mockups (search sectors, range rings, lost contacts, the so
 Layers panel). Each is drawn true on the sphere, on the flat chart and the globe and through the morph between them.
 
 - **Layers:** an icon button beside "Weather" opens "Show on the chart", a panel of switches in this order:
-  "Bases", "Your forces and routes", "Small craft", "Contacts", "Flights and raids", "Search sectors", "Range rings"
-  and "Grid". All start on and are kept with the small craft setting, which the "Small craft" button and switch
-  share. It opens over the chart without moving anything, and closes on Escape or a click outside it. What a switch
-  hides can't be picked on the chart. Day and night isn't in the list. With "Grid" off the named parallels (equator
-  and tropics) stay. "Your forces and routes" off hides the forces' markers, names and route, not the battle view's
-  ships.
+  "Bases", "Your forces and routes", "Small craft", "Contacts", "Flights and raids", "Search sectors", "Range rings",
+  "Weather labels", "Wind", "Grid" and "Tropics and Equator". All start on but "Wind" (the user's call, 12 December
+  2026: "can I also please get a change made so that we can toggle off and on the wind display markers? Honestly
+  probably turn them off by default in the layer dialog. We should also add a toggle for the tropics and the labels on
+  the rain"), and are kept with the small craft setting, which the "Small craft" button and switch share. It opens
+  over the chart without moving anything, and closes on Escape or a click outside it. What a switch hides can't be
+  picked on the chart. Day and night isn't in the list. "Your forces and routes" off hides the forces' markers, names
+  and route, not the battle view's ships.
+  - "Weather labels" and "Wind" are parts of the weather: they are drawn only while the "Weather" button is on, and
+    their switches say so on hover ("Shown while the Weather button is on."). While the weather is off they can
+    still be switched, with no effect until it is on again. "Weather labels" are the names on the areas of rain and
+    fog ("Rain · visibility 1 nmi"); "Wind" is the wind arrows and the knots beside each. The haze itself goes only
+    with the "Weather" button.
+  - "Tropics and Equator" is the dashed Tropic of Cancer, Equator and Tropic of Capricorn and their names. It is
+    apart from "Grid": either can be shown without the other.
 - **Weather button:** weather isn't in the panel (the user's call, 12 December 2026): it has its own toggle button,
   "Weather", between "Small craft" and "Layers", a cloud with rain falling from it (`FunctionIcon`'s `weather`, a
   cousin of a task force's "Conditions" sun and cloud). Like "Small craft" it looks pressed while the weather is
@@ -785,8 +807,8 @@ Layers panel). Each is drawn true on the sphere, on the flat chart and the globe
   over their neighbours so a run of wet points is one area, and where each pixel reads is moved a little by a noise
   of the picture's own, which plays no part in the war. Only the few areas of rain or fog in view that matter most
   (the larger and the worse to see in) are named, at most three and well apart, "Rain · visibility 3 nmi", written
-  after every other name on the chart so none lies over a force's, a base's or a contact's. Wind arrows lie on a
-  grid of whole degrees, about 115 px apart, with the knots beside each. The haze lies under the night, which darkens
+  after every other name on the chart so none lies over a force's, a base's or a contact's ("Weather labels"). Wind
+  arrows lie on a grid of whole degrees, about 115 px apart, with the knots beside each ("Wind", off to start). The haze lies under the night, which darkens
   it with the sea, so cloud still reads at night without glowing; its names and arrows lie over the night, and all of
   it under everything else drawn on the sea. The view carries the weather on a one-degree grid, made once an hour of
   the war. The haze is one picture of the whole chart in its own Mercator, made once an hour: flat, the part in view

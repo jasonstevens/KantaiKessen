@@ -1,0 +1,23 @@
+{
+  "name": "Brake",
+  "class": "brake",
+  "navy": "germany",
+  "commissioned": "1937-01-01",
+  "joins": {
+    "date": "1942-11-05",
+    "base": "batavia",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "scuttled",
+    "date": "1944-03-12",
+    "how": "Scuttled as HMS Roebuck closed, found by HMS Battler's aircraft south of Mauritius while fuelling U-boats"
+  },
+  "sources": [
+    "J. Rohwer and G. Hümmelchen, Chronik des Seekrieges 1939-1945, online edition (Württembergische Landesbibliothek, wlb-stuttgart.de/seekrieg, read 12 December 2026), 1-26 October 1942: the Begleittanker Brake sailed from Bordeaux on 7 October 1942 and reached the open Atlantic; September 1943: she fuelled the Monsun boats 9-14 September; March 1944: met U 188, U 532 and U 168 on 12 March, coming from Penang, and scuttled herself when Roebuck closed.",
+    "S. W. Roskill, The War at Sea 1939-1945, vol. II (HMSO, 1956), Appendix N, the blockade runners' sailings and arrivals (HyperWar, ibiblio.org, read 12 December 2026): outward 27 September to 23 December 1942.",
+    "Pacific Eagles, \"The German Raiders Thor and Michel\" (read 12 December 2026): Michel fuelled from Brake on 14 November 1942.",
+    "U-Boot-Archiv Wiki, \"Brake\" (read 12 December 2026): her fuelling of U 188, U 532, U 533, U 183 and U 168 on 8-12 September 1943; scuttled 12 March 1944 at 32°S 72°E (UNSURE: other accounts put it south of Mauritius)."
+  ],
+  "notes": "She came inside the chart rounding the Cape on her way out; the day is not on record and is estimated as 5 November 1942, between her sailing (Roskill 27 September, Rohwer 7 October) and fuelling Michel in the Indian Ocean on 14 November (UNSURE). Roskill has her arrive on 23 December 1942 without naming the port; she joins at Batavia, the usual first port of the ships that came by the Sunda Strait (UNSURE). She stayed in the theatre until she was lost. Commissioned is the year she was built (the day not on record)."
+}

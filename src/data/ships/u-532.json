@@ -1,0 +1,22 @@
+{
+  "name": "U-532",
+  "class": "type-ixc-40",
+  "navy": "germany",
+  "commissioned": "1942-11-11",
+  "joins": {
+    "date": "1943-10-30",
+    "base": "penang",
+    "fix": "recorded"
+  },
+  "leaves": "1945-01-13",
+  "fate": {
+    "kind": "survived",
+    "date": "1945-05-13",
+    "how": "Surrendered at sea on her way home from the East, brought into Loch Eriboll; sunk in Operation Deadlight"
+  },
+  "sources": [
+    "uboat.net, \"U-532\" (uboat.net/boats/u532.htm) and her patrols (uboat.net/boats/patrols/u532.html), read 12 December 2026: Type IXC/40, commissioned 11 November 1942; from Lorient 3 July 1943 to Penang 30 October 1943; patrols from Penang, Singapore and Batavia; from Batavia 13 January 1945 to Loch Eriboll 13 May 1945 on surrender; sunk in Operation Deadlight 9 December 1945.",
+    "uboat.net, \"The Monsun boats\" (uboat.net/ops/monsun3.htm, read 12 December 2026): reached Penang 31 October 1943. uboat.net, \"Evacuation\" (uboat.net/ops/monsun4.htm, read 12 December 2026): left Jakarta 13 January 1945, surrendered at sea and taken to Liverpool."
+  ],
+  "notes": "She joins on the day she reached her first base in the East, which the record gives; she had come into the chart some weeks before, rounding the Cape of Good Hope, on a day not recorded. She leaves on the day she sailed from Batavia for home."
+}

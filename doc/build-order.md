@@ -299,6 +299,13 @@ this list when it is fixed.
     Ranger comes to the Pacific (Pearl Harbor, 9 March 1943) and the Brest squadron comes east (Scharnhorst,
     Gneisenau and Prinz Eugen, Singapore, 17 March 1942); every what-if carrier brings her own squadrons; and the
     what-ifs are chosen in a dialog over the setup.
+    Then ("add the real German ships first. Then of the What ifs - Nelson, Rodney. I would like a what-if on Graf
+    Zeppelin being finished just from a balance perspective, to give the Japanese an extra carrier"): the German
+    ships that did come into the theatre, as history (the raiders Thor and Michel, the minelayer Doggerbank, four
+    supply ships, and 25 U-boats with Japan's Ro-500); Nelson and Rodney go east (not recalled from WS 19P for
+    Pedestal: Kilindini, July 1942), with `sooner` for a what-if to bring a ship that did come earlier than she
+    came; and Graf Zeppelin finished (Singapore, February 1944). Left: the U-boats that only patrolled off South
+    Africa, which want a way to enter the chart at sea at its edge, as ships do at Balboa and the Horn.
   Left for later steps:
   - Yard queues, refits by date for the ships whose fits are not yet in the data, coastal guns, air support ashore,
     anti-submarine air patrols, and the conn of a submarine.

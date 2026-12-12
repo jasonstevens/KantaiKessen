@@ -1,0 +1,71 @@
+{
+  "name": "Liuzzi class, as German transports (UIT-22, UIT-23)",
+  "navy": "germany",
+  "type": "submarine",
+  "asOf": "1943-10-14",
+  "displacement": {
+    "standardTons": 1148,
+    "fullLoadTons": 1460
+  },
+  "dimensions": {
+    "lengthM": 76.1,
+    "beamM": 6.98,
+    "draughtM": 4.55
+  },
+  "machinery": {
+    "shaftHorsepower": 3500,
+    "shafts": 2,
+    "boilers": 2,
+    "maxSpeedKnots": 17.7,
+    "diesel": true
+  },
+  "fuel": {
+    "tons": 135,
+    "enduranceNmi": 13000,
+    "atKnots": 8
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 1,
+    "engineRooms": 1,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "km-2cm-65-c38",
+      "mounts": 1,
+      "barrels": 2,
+      "placing": "centreline",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 58,
+  "submerged": {
+    "maxSpeedKnots": 8.5,
+    "enduranceNmi": 108,
+    "atKnots": 4,
+    "testDepthM": 90
+  },
+  "carries": {
+    "cargoTons": 160
+  },
+  "sources": [
+    "Navypedia, \"UIT22\" (navypedia.org/ships/germany/ger_ss_uit22.htm, read through a mirror, read 12 December 2026): ex-Italian Liuzzi class, 1,148 t surfaced and 1,460 t submerged, 76.1 m by 6.98 m by 4.55 m, two Tosi diesels of 3,500 hp and Ansaldo motors of 1,400 hp, 17.7 and 8.5 knots, 135 t of oil, 13,000 nm at 8 knots and 108 nm at 4 knots, operational depth 90 m, complement 58; in German service (1943) one twin 2 cm C/38, FuMO 30 radar; UIT-22 in German service 14 October 1943, UIT-23 transferred 22 October 1943.",
+    "Wikipedia, \"Italian submarine Alpino Bagnolini\" and \"Italian submarine Reginaldo Giuliani\" (read 12 December 2026): converted to transports, armament reduced to defensive machine guns, about 160 long tons of cargo; 1,030 and 1,484 long tons, two 1,750 hp diesels, 18 and 8 knots."
+  ],
+  "notes": "Alpino Bagnolini (UIT-22) and Reginaldo Giuliani (UIT-23) as cargo carriers under the German flag. The twin 2 cm is Navypedia's German fit; Wikipedia gives only machine guns, so the Breda twin mounts are not added (UNSURE). Cargo 160 tons (Wikipedia, Bagnolini). An Italian boat in German hands: her Italian service before is not in the data. The Breda 13.2 mm machine guns are entered as the Japanese 13 mm Type 93, both being licence-built Hotchkiss 13.2 mm guns (the data has no Italian navy). Her torpedo tubes had been made into fuel tanks for the cargo voyage and are not on record as put back, so she has none; the fuel those tanks held is not on record and her endurance is the class's as built (UNSURE). The FuMO 30 radar Navypedia gives her is not in sensors/ and is not entered. Displacement is surfaced and submerged, as for the other navies' submarines; the deck gun and the anti-aircraft guns are listed with her batteries. The diesels are counted as her boilers and her diesel room as a boiler room (`classes/` schema); her motor room is her engine room."
+}

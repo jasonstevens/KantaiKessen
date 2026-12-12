@@ -1,0 +1,23 @@
+{
+  "name": "24.5-inch Mark I",
+  "navy": "britain",
+  "diameterMm": 622,
+  "warheadKg": 337,
+  "settings": [
+    {
+      "knots": 35,
+      "rangeYards": 15000
+    },
+    {
+      "knots": 30,
+      "rangeYards": 20000
+    }
+  ],
+  "wake": "visible",
+  "faults": [],
+  "sources": [
+    "NavWeaps (navweaps.com), \"Torpedoes of the United Kingdom, pre-World War II\" (read 12 December 2026): 24.5\" (62.2 cm) Mark I, designed about 1923, in service about 1925; 5,700 lb (2,585 kg); 743 lb (337 kg) TNT; oxygen-enriched air; 15,000 yards at 35 knots or 20,000 yards at 30 knots; carried only by the Nelson class, \"the last battleships designed with internal torpedo tubes\"; Rodney fired it at Bismarck.",
+    "Wikipedia, \"British 24.5-inch torpedo\" (read 12 December 2026): the same figures, after NavWeaps."
+  ],
+  "notes": "Ran on oxygen-enriched air, which left less of a wake than air alone; its track is still given as visible, the enriched-air torpedoes not being the near-wakeless pure-oxygen Japanese Type 93 (UNSURE). Used here only by the Rodney class, Nelson having landed her tubes in 1941-42."
+}

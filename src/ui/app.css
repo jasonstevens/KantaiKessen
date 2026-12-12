@@ -911,7 +911,7 @@ dd {
   bottom: clamp(24px, 7vh, 72px);
   display: grid;
   gap: 2px;
-  width: min(520px, calc(100% - 32px));
+  width: min(440px, calc(100% - 32px));
 }
 .front-menu [role='tablist'] {
   display: grid;
@@ -974,17 +974,82 @@ button.front-item:focus-visible {
   outline-offset: 4px;
 }
 
-/* One slot, the same size whatever the menu shows in it. */
+/* One slot, the same size whatever the menu shows in it: a plate of brushed gunmetal, lightly worn, held by four
+   slotted screws (the user's choice, 12 December 2026, from a study of plates after Great Naval Battles' front-screen
+   boxes: "I like Gunmetal", with the wear kept light: "grubbier than I wanted. The text is really hard to read"). */
 .front-slot {
-  height: 272px;
-  margin-top: 14px;
-  padding: 16px 18px;
-  background: rgba(16, 18, 20, 0.66);
-  backdrop-filter: blur(6px);
-  border: 1px solid var(--front-line);
-  border-radius: 4px;
+  --front-type: 'Courier New', Courier, ui-monospace, monospace;
+  --brass-hi: #f0d488;
+  --brass: #c99a45;
+  position: relative;
+  isolation: isolate;
+  height: 214px;
+  margin-top: 12px;
+  padding: 22px 26px 16px;
   overflow: hidden;
-  color: var(--front-ink);
+  color: #e2dccb;
+  font-family: var(--front-type);
+  border-radius: 2px;
+  background:
+    radial-gradient(18% 22% at 86% 86%, rgba(10, 8, 6, 0.16), transparent 70%),
+    radial-gradient(12% 16% at 12% 84%, rgba(10, 8, 6, 0.14), transparent 70%),
+    radial-gradient(22% 14% at 50% 4%, rgba(255, 255, 255, 0.06), transparent 70%),
+    radial-gradient(130% 60% at 50% 120%, rgba(20, 16, 10, 0.28), transparent 60%),
+    radial-gradient(30% 40% at 0 0, rgba(20, 16, 10, 0.16), transparent 70%),
+    radial-gradient(30% 40% at 100% 0, rgba(20, 16, 10, 0.14), transparent 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.1), transparent 30%, transparent 70%, rgba(0, 0, 0, 0.25)),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 3px, rgba(0, 0, 0, 0.05) 3px 4px),
+    linear-gradient(100deg, #383c3f, #4b5054 40%, #363a3d 60%, #44494c);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.26), inset 0 -1px 0 rgba(0, 0, 0, 0.6),
+    0 0 0 1px #121416, 0 0 0 4px #272a2c, 0 0 0 5px #0d0f10, 0 12px 30px rgba(0, 0, 0, 0.65);
+}
+/* Mottled dirt, then a few fine scratches, over the metal and under what is on it. */
+.front-slot::before,
+.front-slot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-size: 100% 100%;
+  opacity: 0.3;
+}
+.front-slot::before {
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='214'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.018 .03' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .28 0 0 0 0 .22 0 0 0 -2.2 1.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+.front-slot::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='214' fill='none' stroke-linecap='round'%3E%3Cg stroke='%23d8dde0' stroke-opacity='.28' stroke-width='.6'%3E%3Cpath d='M38 150l64-9'/%3E%3Cpath d='M60 160l38-6'/%3E%3Cpath d='M300 30l70 14'/%3E%3Cpath d='M318 24l40 9'/%3E%3Cpath d='M200 190l46-3'/%3E%3Cpath d='M412 120l-14 40'/%3E%3Cpath d='M150 12q30 4 52 1'/%3E%3Cpath d='M20 60l6 34'/%3E%3C/g%3E%3Cg stroke='%23000' stroke-opacity='.35' stroke-width='.6'%3E%3Cpath d='M38.5 150.8l64-9'/%3E%3Cpath d='M300 30.8l70 14'/%3E%3Cpath d='M200 190.8l46-3'/%3E%3C/g%3E%3C/svg%3E");
+}
+.front-screw {
+  position: absolute;
+  z-index: 2;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #cfd2d0 0, #8d9291 35%, #4a4e50 80%);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.7), inset 0 0 0 0.5px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(92, 54, 24, 0.2), 0 0 4px 2px rgba(70, 40, 15, 0.15);
+}
+.front-screw::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 1.5px;
+  left: 1.5px;
+  height: 1.6px;
+  margin-top: -0.8px;
+  background: #2a2620;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.3);
+  transform: rotate(var(--turn));
+}
+.front-screw.at-0 { top: 8px; left: 8px; }
+.front-screw.at-1 { top: 8px; right: 8px; }
+.front-screw.at-2 { bottom: 8px; left: 8px; }
+.front-screw.at-3 { right: 8px; bottom: 8px; }
+.front-slot > [role='tabpanel'] {
+  position: relative;
+  z-index: 1;
 }
 .front-slot > [role='tabpanel']:not([hidden]) {
   height: 100%;
@@ -992,49 +1057,160 @@ button.front-item:focus-visible {
 .front-new {
   display: flex;
   flex-direction: column;
-  gap: 10px;
   height: 100%;
 }
 .front-new-choice {
   flex: 1;
   min-height: 0;
-  overflow-y: auto;
-  padding-right: 6px;
 }
-.front-slot .field span {
-  color: var(--front-dim);
+/* Labels engraved and filled with pale paint. */
+.front-slot .war-keys legend,
+.front-slot button.what-if-toggle {
+  font: 700 12px/1.25 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #d9d3c4;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.75), 0 1px 0 rgba(255, 255, 255, 0.08);
 }
-.front-slot .field select {
-  flex: 0 1 350px;
-  min-width: 0;
-  min-height: 32px;
-  padding: 4px 6px;
-  color: var(--front-ink);
-  background: rgba(0, 0, 0, 0.35);
-  border: 1px solid var(--front-line);
-  border-radius: 3px;
+.front-slot .war-keys {
+  grid-template-columns: 62px minmax(0, 1fr);
+  margin-bottom: 10px;
 }
-button.front-go {
-  min-height: 40px;
-  padding: 8px 24px;
-  font: 700 20px/1 'Saira Extra Condensed', system-ui, sans-serif;
-  letter-spacing: 0.08em;
-  color: #1a1408;
-  background: var(--accent);
-  box-shadow: none;
-  text-shadow: none;
+/* A key to each choice; the chosen one is pressed into the plate, its words in brass over a lit brass line. */
+.front-slot .war-key {
+  min-height: 44px;
+  padding: 5px 10px;
+  font: 12px/1.2 var(--front-type);
+  color: #e2dccb;
+  background: linear-gradient(180deg, #4b5053, #34383a);
   border: 0;
-  border-radius: 3px;
+  border-radius: 2px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(0, 0, 0, 0.5), 0 0 0 1px #141617, 0 2px 0 #141617, 0 3px 4px rgba(0, 0, 0, 0.5);
+}
+.front-slot .war-key small {
+  color: #b3ab9b;
+}
+.front-slot .war-key:hover {
+  color: #fff6e0;
+}
+.front-slot .war-key:has(input:checked) {
+  color: var(--brass-hi);
+  background: linear-gradient(180deg, #25282a, #2e3234);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.85), inset 0 0 0 1px rgba(0, 0, 0, 0.7), 0 1px 0 rgba(255, 255, 255, 0.12);
+  transform: translateY(2px);
+}
+.front-slot .war-key:has(input:checked) small {
+  color: #d4ae63;
+}
+.front-slot .war-key:has(input:checked)::after {
+  content: '';
+  position: absolute;
+  right: 10px;
+  bottom: 4px;
+  left: 10px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--brass);
+  box-shadow: 0 0 6px rgba(240, 190, 90, 0.6);
+}
+.front-new-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.front-slot button.what-if-toggle {
+  min-height: 42px;
+  padding: 0 14px 0 10px;
+  background: linear-gradient(180deg, #4b5053, #34383a);
+  border: 0;
+  border-radius: 2px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(0, 0, 0, 0.5), 0 0 0 1px #141617, 0 2px 0 #141617, 0 3px 4px rgba(0, 0, 0, 0.5);
+  text-shadow: none;
+  color: #e2dccb;
+}
+.front-slot button.what-if-toggle:enabled:hover {
+  color: #fff6e0;
+  background: linear-gradient(180deg, #53595c, #3a3e41);
+}
+.front-slot button.what-if-toggle:enabled:active {
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.85), inset 0 0 0 1px rgba(0, 0, 0, 0.7);
+  transform: translateY(2px);
+}
+.front-slot button.what-if-toggle .what-if-box {
+  width: 18px;
+  height: 18px;
+  background: #151719;
+  border: 0;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.front-slot button.what-if-toggle.chosen {
+  color: var(--brass-hi);
+}
+.front-slot button.what-if-toggle.chosen .what-if-box {
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.9), 0 0 0 1px var(--brass), 0 0 8px rgba(240, 190, 90, 0.45);
+}
+/* The brass nameplate for Start, screwed on at both ends and tarnished at them. */
+button.front-go {
+  position: relative;
+  min-height: 42px;
+  padding: 0 34px;
+  font: 700 20px/1 'Saira Extra Condensed', system-ui, sans-serif;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #3a2808;
+  text-shadow: 0 1px 0 rgba(255, 240, 200, 0.5), 0 -1px 0 rgba(0, 0, 0, 0.25);
+  background:
+    radial-gradient(40% 120% at 0 50%, rgba(60, 50, 20, 0.45), transparent 70%),
+    radial-gradient(40% 120% at 100% 50%, rgba(60, 50, 20, 0.4), transparent 70%),
+    linear-gradient(180deg, #e6c979 0, #c0913f 38%, #9f722a 62%, #bc8e3f 100%);
+  border: 0;
+  border-radius: 2px;
+  box-shadow: inset 0 1px 0 rgba(255, 250, 220, 0.65), inset 0 -1px 0 rgba(70, 45, 10, 0.6), inset 0 0 0 1px rgba(90, 60, 15, 0.6), 0 2px 0 rgba(0, 0, 0, 0.45), 0 4px 10px rgba(0, 0, 0, 0.45);
+}
+button.front-go::before,
+button.front-go::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #efdca4 0, #b88d45 40%, #5a3e12 100%);
+  box-shadow: 0 1px 0 rgba(255, 240, 200, 0.3), inset 0 0 0 0.5px rgba(0, 0, 0, 0.4);
+}
+button.front-go::before {
+  left: 11px;
+}
+button.front-go::after {
+  right: 11px;
+}
+button.front-go:enabled:hover {
+  filter: brightness(1.08);
+}
+button.front-go:enabled:active {
+  transform: translateY(1px);
 }
 button.front-go:disabled {
   opacity: 0.5;
   cursor: default;
 }
+.front-slot button:focus-visible,
+.front-slot .war-key:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+/* The saved games, each in a well cut into the plate. */
 .front-saves:not([hidden]) {
   overflow: auto;
 }
 .front-saves .saves {
-  font-size: 13px;
+  font: 13px var(--front-type);
+  color: #e2dccb;
+}
+.front-saves .saves th {
+  color: #d9d3c4;
 }
 .front-slot button.setup-gallery {
   display: grid;
@@ -1046,14 +1222,15 @@ button.front-go:disabled {
   height: 100%;
   padding: 18px 22px;
   text-align: left;
-  background: rgba(0, 0, 0, 0.28);
-  box-shadow: none;
+  color: #e2dccb;
+  background: linear-gradient(180deg, #25282a, #2e3234);
+  border: 0;
+  border-radius: 2px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.85), inset 0 0 0 1px rgba(0, 0, 0, 0.7), 0 1px 0 rgba(255, 255, 255, 0.12);
   text-shadow: none;
-  border: 1px solid var(--front-line);
-  border-radius: 4px;
 }
 .front-slot button.setup-gallery:hover {
-  border-color: var(--accent);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.85), inset 0 0 0 1px var(--brass), 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 /* The photo's caption, typed like the back of an archive print, and a date for each photo: the current one fills as
@@ -4196,9 +4373,104 @@ button.manual-entry.to-come {
 }
 
 /* The what-ifs, chosen in a dialog over the setup: the setup's own line says what is chosen. */
-.what-if-open {
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.dialog-buttons-gap {
+  flex: 1;
+}
+/* A choice of war (start date, side) as a row of keys, one to a choice, the chosen one pressed in; and "What if …",
+   a key with a box in it, ticked in brass when any what-if is chosen. The front page's plate dresses them in gunmetal. */
+.war-keys {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  margin: 0 0 10px;
+  padding: 0;
+  border: 0;
+}
+.war-keys legend {
+  float: left;
+  padding: 0;
+  color: var(--ink-dim);
+}
+.war-keys-row {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 8px;
+}
+.war-key {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 4px 10px;
+  cursor: pointer;
+  background: var(--surface-raised);
+  background-image: linear-gradient(rgba(255, 255, 255, 0.1), rgba(0, 0, 0, 0.14)), var(--grain);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow: var(--raise);
+}
+/* The radio button itself lies unseen over its whole key, so a click anywhere on the key is a click on it. */
+.war-key-input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
   width: 100%;
-  text-align: left;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.war-key small {
+  display: block;
+  font-size: 11px;
+  color: var(--ink-dim);
+}
+.war-key:has(input:checked) {
+  color: var(--accent);
+  border-color: var(--accent);
+  background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.05)), var(--grain);
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.5);
+}
+.war-key:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.new-war-dialog {
+  width: 460px;
+}
+.new-war-dialog > .hint {
+  margin: 4px 0 12px;
+}
+button.what-if-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+button.what-if-toggle .what-if-box {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+}
+.what-if-dots {
+  letter-spacing: 0;
+}
+button.what-if-toggle.chosen {
+  color: var(--accent);
+  border-color: var(--accent);
 }
 .what-if-backdrop {
   z-index: 6;

@@ -724,10 +724,11 @@ export function drawChart(context: CanvasRenderingContext2D, scene: ChartScene, 
     context.fillStyle = `rgba(4, 10, 24, ${0.62 * scene.night})`
     context.fillRect(0, 0, size.width, size.height)
   }
-  // Its words and arrows lie over the night, under everything else drawn on the sea.
-  if (weather) drawWeatherMarks(context, view, weather, boundsInView(view), names)
+  // Its words and arrows lie over the night, under everything else drawn on the sea: each with its own switch, and
+  // only with the weather.
+  if (weather) drawWeatherMarks(context, view, weather, boundsInView(view), names, { labels: layers.has('weatherLabels'), wind: layers.has('wind') })
   if (layers.has('grid')) drawGrid(context, scene, path)
-  drawNamedParallels(context, scene, path)
+  if (layers.has('parallels')) drawNamedParallels(context, scene, path)
   if (layers.has('rings')) drawRings(context, view, path, (other, wide) => geoPath(screenProjection(wide).clipExtent([[-CLIP_MARGIN, -CLIP_MARGIN], [wide.size.width + CLIP_MARGIN, wide.size.height + CLIP_MARGIN]]), other), scene.rings, names, pixelRatio)
   if (layers.has('searches')) drawSearches(context, view, path, scene.searches, search => searchTitle(scene, search), names)
   if (layers.has('contacts')) for (const contact of scene.contacts) drawContactReach(context, view, path, contact, scene.time)

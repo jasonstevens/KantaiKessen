@@ -1,0 +1,99 @@
+{
+  "name": "Michel (Schiff 28)",
+  "navy": "germany",
+  "type": "armedMerchantCruiser",
+  "asOf": "1942-03-20",
+  "displacement": {
+    "standardTons": 7300,
+    "fullLoadTons": 10900
+  },
+  "dimensions": {
+    "lengthM": 132,
+    "beamM": 16.8,
+    "draughtM": 7.4
+  },
+  "machinery": {
+    "shaftHorsepower": 6650,
+    "shafts": 1,
+    "boilers": 2,
+    "maxSpeedKnots": 16,
+    "diesel": true
+  },
+  "fuel": {
+    "tons": 1700,
+    "enduranceNmi": 34000,
+    "atKnots": 10
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 1,
+    "engineRooms": 1,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "km-15cm-45-sk-l45",
+      "mounts": 6,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": false
+    },
+    {
+      "gun": "km-10-5cm-45-sk-l45",
+      "mounts": 1,
+      "barrels": 1,
+      "placing": "centreline",
+      "antiAircraft": false
+    },
+    {
+      "gun": "km-3-7cm-83-sk-c30",
+      "mounts": 2,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "km-2cm-65-c30",
+      "mounts": 4,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "km-53cm-g7a",
+      "mounts": 2,
+      "tubes": 2,
+      "placing": "sides",
+      "reloads": 0
+    },
+    {
+      "torpedo": "km-53cm-g7a",
+      "mounts": 2,
+      "tubes": 1,
+      "placing": "submerged",
+      "reloads": 0
+    }
+  ],
+  "aircraft": {
+    "carried": 2,
+    "catapults": 0,
+    "floatplane": "ar-196a-3"
+  },
+  "crew": 400,
+  "sources": [
+    "Wikipedia, \"German auxiliary cruiser Michel\" (read 12 December 2026), and the works it cites (Gröner vol. 3; Freivogel 2003; Muggenthaler 1980, pp. 282, 287; Blair 1975, pp. 482-484): built at Danzig as the Polish Bielsko, completed as the hospital ship Bonn, converted with Widder's weapons and commissioned 7 September 1941; 4,740 GRT, 10,900 t; 132 m by 16.8 m, 7.4 m draught; two MAN eight-cylinder diesels, one shaft, 6,650 shp, 16 knots; 34,000 nm at 10 knots; complement 395 (18 officers) and 5 prize officers; six 15 cm SK L/45, one 10.5 cm SK L/45, two twin 3.7 cm SK C/30, four twin 2 cm FlaK 30, six 53.3 cm tubes (two twin above water, two single submerged); two Ar 196 A-2; the motor torpedo boat LS 4 Esau.",
+    "german-navy.de, \"Michel (HSK 9)\" (read 12 December 2026): the same fit, taken over from Widder."
+  ],
+  "notes": "Given as she sailed on her first cruise, 20 March 1942. Her 1,700 t of diesel is worked from 34,000 nm at 10 knots at about 12 t a day (UNSURE, judged); the standard displacement is two thirds of the 10,900 t (judged). No reloads are entered (UNSURE). The 2 cm guns are four twins as the article gives them (UNSURE). The Ar 196 A-2 flies as the data's A-3. Her motor torpedo boat LS 4, which sank Connecticut and finished George Clymer and Ferncastle, has no place in the data: a class carries no boats (UNSURE whether a small-craft flotilla should stand for her)."
+}

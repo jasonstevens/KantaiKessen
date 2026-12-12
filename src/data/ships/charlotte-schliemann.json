@@ -1,0 +1,23 @@
+{
+  "name": "Charlotte Schliemann",
+  "class": "charlotte-schliemann",
+  "navy": "germany",
+  "commissioned": "1928-01-01",
+  "joins": {
+    "date": "1942-09-08",
+    "base": "singapore",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "scuttled",
+    "date": "1944-02-12",
+    "how": "Scuttled at 23°23'S 74°37'E when HMS Relentless found her east of Mauritius"
+  },
+  "sources": [
+    "U-Boot-Archiv Wiki, \"Charlotte Schliemann\" (read 12 December 2026): at Las Palmas as a supply ship from the start of the war; to the South Atlantic from 20 February 1942 to supply raiders; ordered on 1 September 1942 by the Cape, the Indian Ocean and the Sunda Strait; fuelled at Singapore; at Yokohama 20 October 1942; armed there; in 1943 from Singapore and Jakarta fuelled U-boats east of Durban (22 June) and south of Mauritius (21-26 July); at Kobe from August to December 1943; Singapore 24 December 1943; fuelled U 178 and U 510 on 27 January 1944; found by a Catalina on 11 February and scuttled after midnight as Relentless closed, at 23°23'S 74°37' (given as West, plainly East).",
+    "Wikipedia, \"List of shipwrecks in February 1944\" (read 12 December 2026): scuttled at 23°23'S 74°37'E to avoid capture by HMS Relentless.",
+    "J. Rohwer and G. Hümmelchen, Chronik des Seekrieges 1939-1945, online edition (Württembergische Landesbibliothek, wlb-stuttgart.de/seekrieg, read 12 December 2026), May, June and August 1942: she fuelled Michel (6-8 May) and Michel and Stier (June, late August) in the South Atlantic; June 1943 and January-February 1944, her fuelling of the Monsun boats and her loss.",
+    "The Swan Circle, \"Dark terrorism part 2: a tale from Changi Jail\" (read 12 December 2026): at Singapore 30 September 1942."
+  ],
+  "notes": "She came inside the chart rounding the Cape after her orders of 1 September 1942; the day is not on record and is estimated as 8 September from her reaching Singapore on 30 September (UNSURE). She joins at Singapore, her first port in the theatre, and stayed in it until she was lost. Commissioned is the year she was built (the day not on record)."
+}

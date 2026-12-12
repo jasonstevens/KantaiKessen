@@ -1,0 +1,78 @@
+{
+  "name": "Type IXD1 transport (1944)",
+  "navy": "germany",
+  "type": "submarine",
+  "asOf": "1944-08-01",
+  "displacement": {
+    "standardTons": 1610,
+    "fullLoadTons": 1799
+  },
+  "dimensions": {
+    "lengthM": 87.58,
+    "beamM": 7.5,
+    "draughtM": 5.35
+  },
+  "machinery": {
+    "shaftHorsepower": 3200,
+    "shafts": 2,
+    "boilers": 2,
+    "maxSpeedKnots": 15.8,
+    "diesel": true
+  },
+  "fuel": {
+    "tons": 203,
+    "enduranceNmi": 12750,
+    "atKnots": 10
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 1,
+    "engineRooms": 1,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "km-3-7cm-83-sk-c30",
+      "mounts": 1,
+      "barrels": 1,
+      "placing": "centreline",
+      "antiAircraft": true
+    },
+    {
+      "gun": "km-2cm-65-c38",
+      "mounts": 2,
+      "barrels": 2,
+      "placing": "centreline",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 55,
+  "submerged": {
+    "maxSpeedKnots": 6.9,
+    "enduranceNmi": 115,
+    "atKnots": 4,
+    "testDepthM": 150
+  },
+  "carries": {
+    "cargoTons": 252
+  },
+  "sources": [
+    "Wikipedia, \"Type IX submarine\" (read 12 December 2026), and the works it cites (Gröner, Jung and Maass, German Warships 1815-1945, vol. 2; Rössler, The U-boat; Möller and Brack, The Encyclopedia of U-Boats; Paterson, Hitler's Grey Wolves): IXD1 1,610 t surfaced and 1,799 t submerged, 87.58 m by 7.50 m by 5.35 m, 20.8 and 6.9 knots as built with six Daimler-Benz diesels of 9,000 hp, 203 t of fuel, 12,750 nm at 10 knots and 115 nm at 4 knots submerged, complement 55; \"not fit for war patrols\", the two boats were converted in autumn 1943 to transport U-boats, their torpedo tubes removed and the diesels replaced by two Germaniawerft F46 engines of the Type VIIC (3,200 bhp), top speed 15.8 knots, 252 tonnes of cargo; the 10.5 cm C/32 deck gun, standard until 1943 and from then removed from most boats \"except those operating in the Indian Ocean\"; the 3.7 cm C/30 and 2 cm C/30; from 1943 the single 2 cm replaced by two twin 2 cm on a higher platform abaft the conning tower, the 3.7 cm on a lower one.",
+    "uboat.net, \"U-195\" (uboat.net/boats/u195.htm, read 12 December 2026): Type IXD1."
+  ],
+  "notes": "U-195 as she sailed from Bordeaux for Batavia in August 1944, a transport with no tubes. Her guns as a transport are not on record: the 1943 anti-aircraft fit of the other boats, one 3.7 cm and two twin 2 cm, is given and no deck gun (UNSURE). Her range with the smaller engines is not on record: the endurance as built is kept (UNSURE). uboat.net's page for the type could not be read. Displacement is surfaced and submerged, as for the other navies' submarines; the deck gun and the anti-aircraft guns are listed with her batteries. The diesels are counted as her boilers and her diesel room as a boiler room (`classes/` schema); her motor room is her engine room."
+}

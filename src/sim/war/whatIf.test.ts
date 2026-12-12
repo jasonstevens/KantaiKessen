@@ -40,4 +40,16 @@ describe.each(scenarios)('a war opened from %s', scenarioId => {
       }
     }
   })
+
+  it.each(whatIfs.filter(whatIf => data.whatIfs[whatIf]!.sooner))('with %s chosen brings its ships sooner, and without it they come on their own day', whatIf => {
+    const chosen = createWar(world, scenarioId, 1, [whatIf])
+    const not = createWar(world, scenarioId, 1)
+    for (const line of data.whatIfs[whatIf]!.sooner!) {
+      const ship = chosen.ships.find(each => each.id === line.ship)!
+      if (timeOfDate(line.joins.date) > start) expect(ship.elsewhere?.arrives).toEqual({ time: timeOfDate(line.joins.date), base: line.joins.base })
+      else expect(chosen.bases.find(each => each.id === ship.base)?.side).toBe(ship.side)
+      const own = data.ships[line.ship]!.joins!
+      if (timeOfDate(own.date) > start) expect(not.ships.find(each => each.id === line.ship)?.elsewhere?.arrives).toEqual({ time: timeOfDate(own.date), base: own.base })
+    }
+  })
 })

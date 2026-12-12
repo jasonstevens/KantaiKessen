@@ -1,0 +1,22 @@
+{
+  "name": "Uckermark",
+  "class": "uckermark",
+  "navy": "germany",
+  "commissioned": "1939-08-14",
+  "joins": {
+    "date": "1942-10-25",
+    "base": "yokosuka",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1942-11-30",
+    "how": "Blew up at Yokohama while her tanks were being cleaned, destroying Thor and Leuthen alongside"
+  },
+  "sources": [
+    "Wikipedia, \"German tanker Altmark\" (read 12 December 2026), and the works it cites (Frischauer and Jackson 1955): commissioned as Altmark 14 August 1939, renamed Uckermark 6 August 1940; left France for Japan 9 September 1942, supplying Michel on the way; at Yokohama 24 November 1942; the explosion of 30 November 1942, likely a spark igniting petrol vapour; 53 of her crew killed.",
+    "S. W. Roskill, The War at Sea 1939-1945, vol. II (HMSO, 1956), Appendix N, the blockade runners' sailings and arrivals (HyperWar, ibiblio.org, read 12 December 2026): outward 9 September to 24 November 1942.",
+    "J. Rohwer and G. Hümmelchen, Chronik des Seekrieges 1939-1945, online edition (Württembergische Landesbibliothek, wlb-stuttgart.de/seekrieg, read 12 December 2026), 17-20 August 1942: her first attempt to break out turned back after air attack in the Bay of Biscay; 30 November 1942: Trossschiff Uckermark (KKpt. von Zatorski) exploded alongside Thor at Yokohama."
+  ],
+  "notes": "She came inside the chart rounding the Cape on her way to Japan; the day is not on record, and is estimated as 25 October 1942 from her sailing on 9 September and arrival at Yokohama on 24 November (UNSURE). She joins at Yokosuka, the data's base in Tokyo Bay standing for Yokohama, the only port of the theatre she reached."
+}

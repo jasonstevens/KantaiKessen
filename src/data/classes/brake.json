@@ -1,0 +1,64 @@
+{
+  "name": "Brake",
+  "navy": "germany",
+  "type": "oiler",
+  "asOf": "1942-09-27",
+  "displacement": {
+    "standardTons": 13000,
+    "fullLoadTons": 19500
+  },
+  "dimensions": {
+    "lengthM": 149.14,
+    "beamM": 20.12,
+    "draughtM": 11.09
+  },
+  "machinery": {
+    "shaftHorsepower": 6000,
+    "shafts": 2,
+    "boilers": 2,
+    "maxSpeedKnots": 12,
+    "diesel": true
+  },
+  "fuel": {
+    "tons": 1000,
+    "enduranceNmi": 20000,
+    "atKnots": 10
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 1,
+    "engineRooms": 1,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "km-2cm-65-c30",
+      "mounts": 2,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 80,
+  "carries": {
+    "oilTons": 12500
+  },
+  "sources": [
+    "U-Boot-Archiv Wiki, \"Brake\" (uboot-archiv.de, read 12 December 2026), after R. W. Jordan, The World's Merchant Fleets 1939 (1998/1999), p. 69: built by Bremer Vulkan in 1937 for Jurgens van den Bergh; taken up by the Kriegsmarine; 9,925 GRT (14,550 t); 149.14 m by 20.12 m, 11.09 m draught; two Škoda diesels; 12 knots."
+  ],
+  "notes": "A whale-oil tanker taken up as a Begleittanker. Her guns are not on record: two 2 cm are judged from what such tankers carried (UNSURE). Her engines' power, two shafts, bunkers, endurance, crew, the oil she could give (12,500 t, taken from her 14,550 t as deadweight) and the displacements are judged (UNSURE)."
+}

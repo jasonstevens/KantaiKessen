@@ -1,0 +1,21 @@
+{
+  "name": "U-537",
+  "class": "type-ixc-40",
+  "navy": "germany",
+  "commissioned": "1943-01-27",
+  "joins": {
+    "date": "1944-08-02",
+    "base": "batavia",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-11-10",
+    "how": "Torpedoed by USS Flounder in the Java Sea east of Surabaya"
+  },
+  "sources": [
+    "uboat.net, \"U-537\" (uboat.net/boats/u537.htm) and her patrols (uboat.net/boats/patrols/u537.html), read 12 December 2026: Type IXC/40, commissioned 27 January 1943; from Lorient 25 March 1944 to Batavia 2 August 1944; to Surabaya 1 October 1944; from Surabaya 9 November 1944, sunk 10 November 1944 at 07.13S, 115.17E by USS Flounder, all hands.",
+    "uboat.net, \"The Monsun boats\" (uboat.net/ops/monsun3.htm, read 12 December 2026): reached Jakarta 2 August 1944. uboat.net, \"Evacuation\" (uboat.net/ops/monsun4.htm, read 12 December 2026): left Jakarta 8 November 1944, sunk 9 November 1944."
+  ],
+  "notes": "She joins on the day she reached her first base in the East, which the record gives; she had come into the chart some weeks before, rounding the Cape of Good Hope, on a day not recorded. The Monsun summary dates her sailing and loss a day earlier than her own page, whose are taken."
+}

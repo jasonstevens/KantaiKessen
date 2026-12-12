@@ -1,4 +1,4 @@
-import { CHART_NORTH, CHART_WEST } from '../../sim/world/extent.ts'
+import { CHART_EAST, CHART_NORTH, CHART_SOUTH, CHART_WEST } from '../../sim/world/extent.ts'
 import type { SpherePicture } from './globeGl.ts'
 import { POLE_CAPS } from './poles.ts'
 import { type ChartView, MERCATOR_MERIDIAN, chartY, placement, projector, visibleArc } from './projection.ts'
@@ -172,6 +172,7 @@ export function reliefOnSphere(relief: Relief, layer: ReliefLayer, view: ChartVi
   if (!levels || visibleArc(view) > GLOBE_TILES_WITHIN) return pictures
   const { west, east, south, north } = sphereBounds(view)
   const top = chartY(CHART_NORTH)
+  const bottom = chartY(CHART_SOUTH)
   const project = projector(view)
   // The sea's and the land's tiles lie in the same places: found once for a view.
   let boxes = tileBoxes.get(view)
@@ -201,12 +202,16 @@ export function reliefOnSphere(relief: Relief, layer: ReliefLayer, view: ChartVi
         if (box === 'none') continue
         const image = tile(relief, layer, at, key, at >= levels.whole)
         if (!image) continue
+        // The last column and row of tiles run past the chart's east and south edges, painted there with the edge's
+        // heights smeared out (where the east edge crosses South America it shows), so they are cut at the edges.
+        const width = Math.min(side, CHART_EAST - (CHART_WEST + col * side))
+        const height = Math.min(side, bottom - (top + row * side))
         pictures.push({
           source: image,
           version: 'tile',
-          rect: { west: CHART_WEST + col * side, top: top + row * side, width: side, height: side },
+          rect: { west: CHART_WEST + col * side, top: top + row * side, width, height },
           // Without its edge of neighbours' pixels, which are there only for the smoothing to draw on.
-          inner: { x: index.gutter, y: index.gutter, width: index.tile, height: index.tile },
+          inner: { x: index.gutter, y: index.gutter, width: width * pixelsPerDegree, height: height * pixelsPerDegree },
           chartOnly: false,
           mipmap: false,
           ...(box && { box }),

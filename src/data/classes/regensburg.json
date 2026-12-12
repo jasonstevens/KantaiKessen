@@ -1,0 +1,66 @@
+{
+  "name": "Regensburg",
+  "navy": "germany",
+  "type": "cargoShip",
+  "asOf": "1942-02-12",
+  "displacement": {
+    "standardTons": 9700,
+    "fullLoadTons": 14500
+  },
+  "dimensions": {
+    "lengthM": 150,
+    "beamM": 19,
+    "draughtM": 8.5
+  },
+  "machinery": {
+    "shaftHorsepower": 6000,
+    "shafts": 1,
+    "boilers": 2,
+    "maxSpeedKnots": 14,
+    "diesel": true
+  },
+  "fuel": {
+    "tons": 1200,
+    "enduranceNmi": 20000,
+    "atKnots": 12
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 1,
+    "engineRooms": 1,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "km-2cm-65-c30",
+      "mounts": 2,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 118,
+  "carries": {
+    "cargoTons": 9000
+  },
+  "sources": [
+    "Wikipedia, \"List of shipwrecks in March 1943\" (read 12 December 2026): MV Regensburg, scuttled when HMS Glasgow intercepted her between Greenland and Iceland; six of her 118 crew rescued (The Times, 18 May 1943, p. 4).",
+    "J. Rohwer and G. Hümmelchen, Chronik des Seekrieges 1939-1945, online edition (Württembergische Landesbibliothek, wlb-stuttgart.de/seekrieg, read 12 December 2026): Regensburg of 8,068 GRT (8,086 in the 1943 entries).",
+    "S. W. Roskill, The War at Sea 1939-1945, vol. II (HMSO, 1956), Appendix N, the blockade runners' sailings and arrivals (HyperWar, ibiblio.org, read 12 December 2026): homeward from the Far East April to 27 June 1941; outward 12 February to 7 July 1942; homeward from 6 February 1943, lost 30 March 1943."
+  ],
+  "notes": "A Hamburg-Amerika Linie motor ship used by the Kriegsmarine as a supply ship (Versorger) for the raider Thor and to carry her prisoners. Only her tonnage and crew are on record here: her dimensions, engines, speed, fuel and cargo are judged from a cargo liner of 8,068 GRT of her day, and her two 2 cm guns from what blockade runners usually carried (UNSURE throughout)."
+}

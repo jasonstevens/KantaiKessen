@@ -1,0 +1,83 @@
+{
+  "name": "Thor (Schiff 10)",
+  "navy": "germany",
+  "type": "armedMerchantCruiser",
+  "asOf": "1941-11-30",
+  "displacement": {
+    "standardTons": 6100,
+    "fullLoadTons": 9200
+  },
+  "dimensions": {
+    "lengthM": 122,
+    "beamM": 16.7,
+    "draughtM": 7.1
+  },
+  "machinery": {
+    "shaftHorsepower": 6500,
+    "shafts": 1,
+    "boilers": 2,
+    "maxSpeedKnots": 17
+  },
+  "fuel": {
+    "tons": 3300,
+    "enduranceNmi": 40000,
+    "atKnots": 10
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 1,
+    "engineRooms": 1,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "km-15cm-45-sk-l45",
+      "mounts": 6,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": false
+    },
+    {
+      "gun": "km-3-7cm-83-sk-c30",
+      "mounts": 2,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "km-2cm-65-c30",
+      "mounts": 4,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "km-53cm-g7a",
+      "mounts": 2,
+      "tubes": 2,
+      "placing": "sides",
+      "reloads": 0
+    }
+  ],
+  "aircraft": {
+    "carried": 1,
+    "catapults": 0,
+    "floatplane": "ar-196a-3"
+  },
+  "crew": 349,
+  "sources": [
+    "Wikipedia, \"German auxiliary cruiser Thor\" (read 12 December 2026), and the works it cites (Duffy 2001, pp. 94-103; Jackson 2000, pp. 71, 77; Rohwer and Hümmelchen 2005, pp. 154, 174, 181; Jordan 2006): converted from the Oldenburg-Portugiesische fruit ship Santa Cruz by Deutsche Werft; 3,862 GRT, 9,200 t; 122 m by 16.7 m, 7.1 m draught; an oil-fired steam turbine, 17 knots; 40,000 nm; complement 349; six 15 cm SK L/45, two twin 3.7 cm SK C/30, four twin 2 cm FlaK 30, four 53.3 cm tubes; one Arado Ar 196 A-1."
+  ],
+  "notes": "Given as she sailed on her second cruise, 30 November 1941. Not on record and judged (UNSURE): the turbine's 6,500 shp and two boilers (from memory), the 3,300 t of oil (worked from 40,000 nm, taken at 10 knots, at about 20 t a day), the standard displacement (two thirds of the 9,200 t, as other merchant conversions in the data are given), the tubes' arrangement as two twin mounts and no reloads (the raiders carried spare torpedoes; how many Thor had is not read). The 2 cm guns are four twins as the article gives them (UNSURE: FlaK 30 was a single mount). Her Ar 196 A-1 flies as the data's A-3, there being no file for the A-1. Raiders carried mines; the data has no mines."
+}

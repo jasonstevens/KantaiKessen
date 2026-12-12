@@ -14,30 +14,47 @@ export const CHART_LAYERS = [
   'flights',
   'forces',
   'grid',
+  'parallels',
   'rings',
   'searches',
   'smallCraft',
   'weather',
+  'weatherLabels',
+  'wind',
 ] as const
 export type ChartLayer = (typeof CHART_LAYERS)[number]
 
+/** The layers shown on a chart as it first opens: all but the wind (the user's call, 12 December 2026). */
+export const DEFAULT_LAYERS: readonly ChartLayer[] = CHART_LAYERS.filter(layer => layer !== 'wind')
+
 /**
  * Each layer's name, and its switch's place in "Show on the chart", in tens. Weather has a button of its own beside
- * the chart's other buttons instead, and no switch.
+ * the chart's other buttons instead, and no switch. A layer that is part of another (`within`) is drawn only while
+ * that one is shown too; its switch stays where it is and says so on hover.
  */
-export const LAYER_SWITCHES: Record<ChartLayer, { label: string; place?: number }> = {
+export const LAYER_SWITCHES: Record<ChartLayer, { label: string; place?: number; within?: ChartLayer }> = {
   bases: { label: 'Bases', place: 10 },
   contacts: { label: 'Contacts', place: 40 },
   flights: { label: 'Flights and raids', place: 50 },
   forces: { label: 'Your forces and routes', place: 20 },
-  grid: { label: 'Grid', place: 90 },
+  grid: { label: 'Grid', place: 100 },
+  parallels: { label: 'Tropics and Equator', place: 110 },
   rings: { label: 'Range rings', place: 70 },
   searches: { label: 'Search sectors', place: 60 },
   smallCraft: { label: 'Small craft', place: 30 },
   weather: { label: 'Weather' },
+  weatherLabels: { label: 'Weather labels', place: 80, within: 'weather' },
+  wind: { label: 'Wind', place: 90, within: 'weather' },
 }
 
-const IN_PANEL = CHART_LAYERS.filter(layer => LAYER_SWITCHES[layer].place !== undefined).toSorted((a, b) => (LAYER_SWITCHES[a].place as number) - (LAYER_SWITCHES[b].place as number))
+/** The switches in "Show on the chart", in their order. */
+export const IN_PANEL: readonly ChartLayer[] = CHART_LAYERS.filter(layer => LAYER_SWITCHES[layer].place !== undefined).toSorted((a, b) => (LAYER_SWITCHES[a].place as number) - (LAYER_SWITCHES[b].place as number))
+
+/** What a switch for a layer within another says on hover: "Shown while the Weather button is on." */
+export function withinTitle(layer: ChartLayer): string | undefined {
+  const { within } = LAYER_SWITCHES[layer]
+  return within === undefined ? undefined : `Shown while the ${LAYER_SWITCHES[within].label} button is on.`
+}
 
 interface ChartLayersProps {
   shown: ReadonlySet<ChartLayer>
@@ -94,6 +111,8 @@ export function ChartLayers({ shown, onShow, measuring, onMeasuring }: ChartLaye
                 key={layer}
                 className="layer-switch"
                 label={LAYER_SWITCHES[layer].label}
+                title={withinTitle(layer)}
+                page="chart"
                 mark={<span className="switch-track" aria-hidden><span className="switch-knob" /></span>}
                 on={shown.has(layer)}
                 onChange={on => onShow(layer, on)}

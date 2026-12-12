@@ -9,8 +9,8 @@ async function startWar(page: Page): Promise<void> {
   }, MESSAGE_KINDS)
   await page.goto('/')
   const setup = page.getByRole('form', { name: 'New war' })
-  await setup.getByLabel('Start date').selectOption('1941-12-08')
-  await setup.getByLabel('Side').selectOption('allies')
+  await setup.getByRole('radio', { name: /^After Pearl Harbor/ }).check()
+  await setup.getByRole('radio', { name: 'Allies' }).check()
   await setup.getByRole('button', { name: 'Start' }).click()
   await expect(page.locator('.clock')).toBeVisible()
   // The clock held, so the chart changes only with what a test switches.
@@ -33,8 +33,8 @@ test('the Layers panel switches what the chart shows, without moving anything', 
   await expect(open).toHaveAttribute('aria-expanded', 'true')
   const panel = page.getByRole('dialog', { name: 'Show on the chart' })
   const switches = panel.getByRole('switch')
-  // Every switch starts on.
-  for (const each of await switches.all()) await expect(each).toHaveAttribute('aria-checked', 'true')
+  // Every switch starts on but the wind's.
+  for (const each of await switches.all()) await expect(each).toHaveAttribute('aria-checked', (await each.getAttribute('aria-label')) === 'Wind' ? 'false' : 'true')
   expect(await Promise.all([page.getByRole('button', { name: 'Globe' }).boundingBox(), smallCraft.boundingBox(), open.boundingBox()])).toEqual(before)
 
   // The Small craft button and switch are the one setting.
@@ -68,7 +68,7 @@ test('the Weather button shows and hides the weather, and moves nothing', async 
   // Shown to start, and not among the panel's switches.
   await expect(weather).toHaveAttribute('aria-pressed', 'true')
   await layers.getByRole('button', { name: 'Layers' }).click()
-  await expect(page.getByRole('dialog', { name: 'Show on the chart' }).getByRole('switch', { name: 'Weather' })).toHaveCount(0)
+  await expect(page.getByRole('dialog', { name: 'Show on the chart' }).getByRole('switch', { name: 'Weather', exact: true })).toHaveCount(0)
   await page.keyboard.press('Escape')
 
   const placed = await buttons()
@@ -80,6 +80,59 @@ test('the Weather button shows and hides the weather, and moves nothing', async 
   await weather.click()
   await expect(weather).toHaveAttribute('aria-pressed', 'true')
   await expect.poll(() => picture(page)).toBe(shown)
+})
+
+test('the wind, the weather\'s labels and the tropics and equator each have a switch, the wind off to start', async ({ page }) => {
+  await startWar(page)
+  const layers = page.getByRole('group', { name: 'Layers' })
+  const weather = layers.getByRole('button', { name: 'Weather' })
+  const open = layers.getByRole('button', { name: 'Layers' })
+  await open.click()
+  const panel = page.getByRole('dialog', { name: 'Show on the chart' })
+  await expect(panel.getByRole('switch')).toHaveText(['Bases', 'Your forces and routes', 'Small craft', 'Contacts', 'Flights and raids', 'Search sectors', 'Range rings', 'Weather labels', 'Wind', 'Grid', 'Tropics and Equator'])
+  const wind = panel.getByRole('switch', { name: 'Wind' })
+  const labels = panel.getByRole('switch', { name: 'Weather labels' })
+  const parallels = panel.getByRole('switch', { name: 'Tropics and Equator' })
+  await expect(wind).toHaveAttribute('aria-checked', 'false')
+  await expect(labels).toHaveAttribute('aria-checked', 'true')
+  await expect(parallels).toHaveAttribute('aria-checked', 'true')
+  const placed = await panel.getByRole('switch').evaluateAll(all => all.map(each => each.getBoundingClientRect().toJSON() as unknown))
+
+  // No wind arrows to start; switched on, they are drawn, and off again the chart is as it was.
+  const start = await picture(page)
+  await wind.click()
+  await expect(wind).toHaveAttribute('aria-checked', 'true')
+  await expect.poll(() => picture(page)).not.toBe(start)
+  await wind.click()
+  await expect.poll(() => picture(page)).toBe(start)
+
+  // The weather's labels go with their switch.
+  await labels.click()
+  await expect(labels).toHaveAttribute('aria-checked', 'false')
+  await expect.poll(() => picture(page)).not.toBe(start)
+  await labels.click()
+  await expect.poll(() => picture(page)).toBe(start)
+
+  // The tropics and the equator go with theirs.
+  await parallels.click()
+  await expect(parallels).toHaveAttribute('aria-checked', 'false')
+  await expect.poll(() => picture(page)).not.toBe(start)
+  await parallels.click()
+  await expect.poll(() => picture(page)).toBe(start)
+  expect(await panel.getByRole('switch').evaluateAll(all => all.map(each => each.getBoundingClientRect().toJSON() as unknown))).toEqual(placed)
+
+  // With the weather off, the wind's switch draws nothing.
+  await page.keyboard.press('Escape')
+  await weather.click()
+  await expect(weather).toHaveAttribute('aria-pressed', 'false')
+  await expect.poll(() => picture(page)).not.toBe(start)
+  const clear = await picture(page)
+  await open.click()
+  await wind.click()
+  await expect(wind).toHaveAttribute('aria-checked', 'true')
+  // Given time to have drawn them, had it.
+  await page.waitForTimeout(500)
+  expect(await picture(page)).toBe(clear)
 })
 
 test('the ruler measures a great circle and its passage', async ({ page }) => {

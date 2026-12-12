@@ -190,8 +190,23 @@ export function checkData(data: GameData, mask: LandMask): string[] {
     }
     if (shipClass && count > shipClass.aircraft.carried * 1.4) problems.push(`${at}: brings ${count} aircraft, and her class carries ${shipClass.aircraft.carried}.`)
   }
-  for (const id of Object.keys(data.whatIfs)) {
-    if (!Object.values(data.ships).some(ship => ship.whatIf === id)) problems.push(`whatIfs/${id}: no ship in ships/ names it.`)
+  for (const [id, whatIf] of Object.entries(data.whatIfs)) {
+    const at = `whatIfs/${id}`
+    if (!Object.values(data.ships).some(ship => ship.whatIf === id) && !whatIf.sooner) problems.push(`${at}: no ship in ships/ names it, and it brings none sooner.`)
+    for (const line of whatIf.sooner ?? []) {
+      const ship = data.ships[line.ship]
+      if (!ship) {
+        problems.push(`${at}: brings sooner "${line.ship}", which is not in ships/.`)
+        continue
+      }
+      if (ship.whatIf !== undefined) problems.push(`${at}: brings sooner ${line.ship}, who comes only by a what-if.`)
+      if (sideOf(ship.navy) !== whatIf.side) problems.push(`${at}: brings sooner ${line.ship}, of the other side.`)
+      if (!ship.joins || line.joins.date >= ship.joins.date) problems.push(`${at}: brings ${line.ship} no sooner than she came.`)
+      if (line.joins.date < ship.commissioned) problems.push(`${at}: brings ${line.ship} before she commissioned.`)
+      const base = data.bases[line.joins.base]
+      if (!base) problems.push(`${at}: brings ${line.ship} to "${line.joins.base}", which is not in bases/.`)
+      else if (ownerAt(base, timeOfDate(line.joins.date))?.side !== whatIf.side) problems.push(`${at}: its side does not hold "${line.joins.base}" on ${line.joins.date}.`)
+    }
   }
 
   if (Object.values(data.bases).filter(base => base.canal).length > 1) problems.push('bases: more than one holds the Panama Canal\'s locks.')
