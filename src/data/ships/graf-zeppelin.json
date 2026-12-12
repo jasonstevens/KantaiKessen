@@ -1,0 +1,51 @@
+{
+  "name": "Graf Zeppelin",
+  "class": "graf-zeppelin",
+  "navy": "germany",
+  "commissioned": "1943-10-01",
+  "joins": {
+    "date": "1944-02-26",
+    "base": "singapore",
+    "fix": "estimated"
+  },
+  "whatIf": "graf-zeppelin-finished",
+  "sensors": [
+    {
+      "sensor": "km-fumo-27",
+      "from": "1943-10-01"
+    }
+  ],
+  "airGroup": [
+    {
+      "name": "4./Trägergruppe 186",
+      "aircraft": "ju-87c",
+      "count": 14,
+      "experience": "trained"
+    },
+    {
+      "name": "5./Trägergruppe 186",
+      "aircraft": "bf-109t",
+      "count": 12,
+      "experience": "trained"
+    },
+    {
+      "name": "6./Trägergruppe 186",
+      "aircraft": "ju-87c",
+      "count": 14,
+      "experience": "trained"
+    }
+  ],
+  "fate": {
+    "kind": "scuttled",
+    "date": "1945-04-25",
+    "how": "Scuttled unfinished at Stettin as the Red Army came in; raised by the Soviets and sunk as a target off Władysławowo in August 1947"
+  },
+  "sources": [
+    "Wikipedia, \"German aircraft carrier Graf Zeppelin\" (read 12 December 2026), and the works it cites: launched 8 December 1938; work resumed 13 May 1942, ceased 30 January 1943 (Mann and Jörgensen, pp. 139-141; Whitley 1985, p. 32; Gröner, p. 71); air search radar to be fitted in the 1942 changes, no type named (Whitley 1985, p. 31); Trägergruppe 186 formed at Kiel-Holtenau by September 1939, \"composed of three squadrons equipped with Bf 109s and Ju 87s\" (Whitley 1984, p. 164); scuttled at 6 pm on 25 April 1945 as the Soviets entered Stettin (Kuzin and Litinskii, p. 161); refloated in March 1946 (Rohwer and Monakov, p. 199); towed out of Swinemünde on 14 August 1947 and sunk by a torpedo from the destroyer Slavny after explosive tests (Shirokorad, pp. 108-112), 16 August 1947 in the infobox; the wreck found 55 km north of Władysławowo in July 2006.",
+    "Wikipedia, \"Graf Zeppelin-class aircraft carrier\" (read 12 December 2026): Trägergruppe II/186's squadrons in August 1939, 4./186 with dive bombers and 5./186 and 6./186 with fighters (Breyer, p. 55).",
+    "warhistory.org, \"CV Graf Zeppelin Redux\" (read 12 December 2026; no sources named, it reads as a translation of Breyer's account): by the order of 13 May 1942, \"28 'Ju 87' dive-bombers and twelve 'BF 109' fighter planes were now planned for\"; the Luftwaffe's first offer was \"ten fighter planes and twenty-two dive bombers\"; torpedo bombers given up; a heavy mast \"with a fighter command post and radar\".",
+    "Wikipedia (German), \"Graf Zeppelin (Schiff, 1938)\" (read 12 December 2026): sunk 18 June 1947 in the Soviets' trials (Breyer), a date the English article's sources do not bear out.",
+    "NavWeaps, \"German Radar Equipment of World War II\" (read 12 December 2026): the FuMO 27 on the towers of Hipper, Prinz Eugen and Scharnhorst from 1940-41 and Tirpitz's foretop from about January 1942; Graf Zeppelin not named."
+  ],
+  "notes": "She never sailed: her arrival is the what-if's (whatIfs/graf-zeppelin-finished), and her commissioning date is the what-if's guess at her completion, from the plan's own estimates (its notes). Her fate is her real one: lost before 2 September 1945, so dated by the scuttling at Stettin (doc/data/sources.md); her raising and sinking in 1947 are after the war. The target sinking is dated 16 August 1947 by the English article (Shirokorad) and 18 June 1947 by the German (Breyer); the brief's 16/18 August is not in either (UNSURE). Radar: the 1942 plan named none; one FuMO 27, the Seetakt set the big ships carried in 1942-43, on her new mast is a guess (UNSURE, generated). Her air group is the order of 13 May 1942: 28 Ju 87 and 12 Bf 109, the Ju 87C standing for the planned Ju 87E (aircraft/ju-87c). The German article gives the 1942 plan as 28 Ju 87E and 15 Me 155A, the fighter that was never built; the Bf 109T is followed, as Breyer's order and the 48 T-1s readied at Pillau by December 1942 give it. The Staffeln take the numbers of Trägergruppe II/186 of 1939 (4. with dive bombers, 5. and 6. with fighters, disbanded since): with 28 dive bombers to 12 fighters, two Staffeln of Stukas and one of fighters, so 6. flies Ju 87s here; which Staffeln a 1943 group would have had is not on record (UNSURE). Trained: new to carrier flying but drawn from the Luftwaffe's front-line pilots."
+}
