@@ -82,6 +82,8 @@ export function App() {
   /** The forces list: kept open by the player, or open until the next thing is chosen on the chart. */
   const [forcesPinned, setForcesPinned] = useState(() => localStorage.getItem(FORCES_KEY) === 'pinned')
   const [forcesOpen, setForcesOpen] = useState(true)
+  /** Folded by "Hide forces": it stays a rail, pinned or not and whatever is selected, until "Show forces". */
+  const [forcesHidden, setForcesHidden] = useState(false)
 
   // A task force of one ship is that ship: the simulation sends everything about her while her force is selected.
   const selectedForce = view?.taskForces.find(taskForce => taskForce.id === selectedId)
@@ -275,7 +277,7 @@ export function App() {
   /** A task force of one ship is commanded as that ship: her panel is the force's. */
   const loneShip = selected?.ships.length === 1 ? selected.ships[0] : undefined
   const selectedShip = loneShip ?? selected?.ships.find(ship => ship.id === selectedShipId)
-  const foldForces = !forcesPinned && !forcesOpen && (selected !== undefined || selectedBase !== undefined || selectedContact !== undefined)
+  const foldForces = forcesHidden || (!forcesPinned && !forcesOpen && (selected !== undefined || selectedBase !== undefined || selectedContact !== undefined))
   const refusal = sim.refusal && sim.refusal.count > dismissed ? sim.refusal : undefined
   // The next number not yet used by a "Task force N" of the side's.
   const numbers = view.taskForces.map(taskForce => /^Task force (\d+)$/.exec(taskForce.name)?.[1]).filter(number => number !== undefined).map(Number)
@@ -318,7 +320,10 @@ export function App() {
           selectedBaseId={selectedBase?.id}
           folded={foldForces}
           pinned={forcesPinned}
-          onFold={folded => setForcesOpen(!folded)}
+          onFold={folded => {
+            setForcesHidden(folded)
+            setForcesOpen(!folded)
+          }}
           onPin={pinned => {
             setForcesPinned(pinned)
             if (pinned) localStorage.setItem(FORCES_KEY, 'pinned')

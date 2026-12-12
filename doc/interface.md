@@ -614,7 +614,10 @@ ideas there." How it folds is my call, offered as the recommendation and built o
 - It comes back when the selection is closed, or from "Show forces", after which it stays until the next thing is
   chosen on the chart. Choosing from the list itself never folds it.
 - "Keep the list open" (a pin beside the search) keeps it open whatever is selected; the browser remembers it
-  (`kantai-kessen.forces`). "Hide forces" beside it folds the list by hand while something is selected.
+  (`kantai-kessen.forces`). "Hide forces" beside it folds the list by hand, whether or not anything is selected and
+  pinned or not, and it stays a rail through selections until "Show forces" (the user's report, 12 December 2026:
+  "The hide forces box doesn't work", when it did nothing with nothing selected or the list pinned). Hiding leaves
+  the pin as it was, so "Show forces" brings the list back kept open if it was.
 - The browser tests run with it kept open (`playwright.config.ts`), and one test unpins it.
 
 ## The forces list sorted by kind (12 December 2026)

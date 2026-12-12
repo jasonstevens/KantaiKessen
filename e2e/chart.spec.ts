@@ -388,6 +388,35 @@ test('the forces list folds to a rail for something chosen on the chart, unless 
   await expect(forces.getByRole('button', { name: 'Show forces' })).toBeVisible()
 })
 
+test('"Hide forces" folds the list to the rail until "Show forces", pinned or not', async ({ page }) => {
+  await startWar(page, '1942-06-08', 'japan', MESSAGE_KINDS)
+  const forces = page.getByRole('navigation', { name: 'Forces' })
+  const panel = page.getByRole('complementary', { name: 'Base' })
+  const search = forces.getByRole('searchbox', { name: 'Search forces' })
+  const chart = await page.locator('canvas').first().boundingBox()
+
+  for (const pinned of [true, false]) {
+    // Kept open, as the tests have it, and then let go.
+    await expect(forces.getByRole('button', { name: 'Keep the list open' })).toHaveAttribute('aria-pressed', String(pinned))
+    // With nothing selected it folds, and the chart neither moves nor changes size.
+    await forces.getByRole('button', { name: 'Hide forces' }).click()
+    await expect(forces.getByRole('button', { name: 'Show forces' })).toBeVisible()
+    await expect(search).toBeHidden()
+    expect(await page.locator('canvas').first().boundingBox()).toEqual(chart)
+    // Something chosen and closed again leaves it folded.
+    await clickChart(page, { lat: 34.22, lon: 132.53 })
+    await expect(panel.getByRole('heading', { level: 2 })).toHaveText('Kure')
+    await panel.getByRole('button', { name: 'Close' }).click()
+    await expect(panel).toBeHidden()
+    await expect(search).toBeHidden()
+    // "Show forces" brings it back, still pinned as it was.
+    await forces.getByRole('button', { name: 'Show forces' }).click()
+    await expect(search).toBeVisible()
+    expect(await page.locator('canvas').first().boundingBox()).toEqual(chart)
+    if (pinned) await forces.getByRole('button', { name: 'Keep the list open' }).click()
+  }
+})
+
 test('a task force that arrives off a port is offered the way in from its alert', async ({ page }) => {
   // Only arrivals are shown: the rest would stop the clock under the voyage.
   await startWar(page, '1941-12-08', 'allies', MESSAGE_KINDS.filter(kind => kind !== 'taskForceArrived'))
