@@ -91,6 +91,14 @@
     outline never changes there. On the globe and through the morph the graphics card draws it (see "The chart's
     land and sea"), so nothing about the land is worked out on the processor as the globe turns.
   - Mid-morph the chart can't be dragged, zoomed or clicked, and the grid goes unnamed.
+  - The globe's centre goes no further east than 79°W (`GLOBE_CENTRE_EAST`), the user's limit, 13 December 2026:
+    "with the globe: whilst we're rendering further around, I would like to limit how far we can scroll to a bit
+    tighter. In theory we need to allow for the Japanese to be able to go and bomb the shit out of [Balboa]. I think
+    let's introduce a limit: you can't pan past 79 West." Balboa (79°34′W) can still be centred; what lies east of
+    the limit, Cape Horn's approach and the chart's edge at 66°W, is still drawn, only never centred, whether the
+    globe is dragged, zoomed or asked to centre on a place there. Through the morph from a flat chart centred further
+    east the centre eases to the limit rather than jumping at the end. The west limit is still the chart's own edge
+    (`GLOBE_CENTRE_WEST`, the user is deciding it). The flat chart, the chart's extent and routing are unchanged.
 - **Ship type symbols** (the user's call, 4 December 2026: "symbology for ship type", "I'd like to use real ship
   silhouettes"): each type's symbol is the side profile of a real ship of that type, bow to the right, all to one
   scale. They are traced from the US Navy's public-domain wartime recognition drawings (`art/silhouettes/`, with

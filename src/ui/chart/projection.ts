@@ -190,12 +190,22 @@ function fitScale(size: Size): number {
   return Math.min(size.width / CHART_WIDTH, size.height / CHART_HEIGHT)
 }
 
+/**
+ * How far west and east the globe's centre may go, in chart longitude. East it stops at 79°W, which keeps Balboa
+ * (79°34′W) within reach as the centre (the user, 13 December 2026: "I would like to limit how far we can scroll to a
+ * bit tighter. In theory we need to allow for the Japanese to be able to go and bomb the shit out of [Balboa]. I think
+ * let's introduce a limit: you can't pan past 79 West"); what lies east of it, as far as the chart's edge, is still
+ * shown, only never centred. The west limit is the chart's own edge until the user decides it.
+ */
+export const GLOBE_CENTRE_WEST = CHART_WEST
+export const GLOBE_CENTRE_EAST = 360 - 79
+
 /** Keeps a camera within its zoom limits and over the chart, by the rules of the projection it is in. */
 export function clampCamera(camera: Camera, size: Size, globe: boolean): Camera {
   if (globe) {
     return {
       lat: clamp(camera.lat, CHART_SOUTH, CHART_NORTH),
-      lon: fromChartLon(clamp(chartLon(camera.lon), CHART_WEST, CHART_EAST)),
+      lon: fromChartLon(clamp(chartLon(camera.lon), GLOBE_CENTRE_WEST, GLOBE_CENTRE_EAST)),
       scale: clamp(camera.scale, SMALLEST_GLOBE * Math.min(size.width, size.height) * RADIANS, MAX_SCALE),
     }
   }
@@ -212,12 +222,19 @@ export function clampCamera(camera: Camera, size: Size, globe: boolean): Camera 
 }
 
 /**
- * The camera shown mid-morph: its zoom eases from what the projection morphed from allows to what the one morphed to
- * does, so it doesn't jump as the morph ends where the two disagree (the flat chart zoomed out further than the globe
- * may be). The blend is the eased one, 0 in Mercator and 1 on the globe.
+ * The camera shown mid-morph: its zoom and centre ease from what the projection morphed from allows to what the one
+ * morphed to does, so it doesn't jump as the morph ends where the two disagree (the flat chart zoomed out further than
+ * the globe may be, or centred further east than the globe's centre may go). The blend is the eased one, 0 in
+ * Mercator and 1 on the globe.
  */
 export function morphCamera(camera: Camera, size: Size, blend: number): Camera {
-  return { ...camera, scale: mix(clampCamera(camera, size, false).scale, clampCamera(camera, size, true).scale, blend) }
+  const flat = clampCamera(camera, size, false)
+  const round = clampCamera(camera, size, true)
+  return {
+    lat: mix(flat.lat, round.lat, blend),
+    lon: fromChartLon(mix(chartLon(flat.lon), chartLon(round.lon), blend)),
+    scale: mix(flat.scale, round.scale, blend),
+  }
 }
 
 /**

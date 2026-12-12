@@ -155,6 +155,32 @@ describe('the chart\'s projections', () => {
     expect(now.y).toBeCloseTo(centre.y - 80, -1)
   })
 
+  it('stops the globe\'s centre at 79°W, with Balboa still within reach and what lies east of it still shown', () => {
+    const balboa = { lat: 8.95, lon: -79.57 }
+    expect(clampCamera({ ...balboa, scale: 40 }, size, true).lon).toBeCloseTo(balboa.lon, 9)
+    const capeHorn = { lat: -56, lon: -67 }
+    const clamped = clampCamera({ ...capeHorn, scale: 12 }, size, true)
+    expect(clamped.lon).toBeCloseTo(-79, 9)
+    expect(project({ camera: clamped, size, blend: 1 }, capeHorn)).toBeDefined()
+    // Dragged and zoomed east, it gets no further.
+    expect(panBy(clampCamera({ ...balboa, scale: 40 }, size, true), size, true, -1e5, 0).lon).toBeCloseTo(-79, 9)
+    expect(zoomAbout(clamped, size, true, size.width - 5, size.height / 2, 1.5).lon).toBeCloseTo(-79, 9)
+    // The flat chart is as it was: close in, its centre goes on east of 79°W towards the chart's edge.
+    expect(clampCamera({ ...capeHorn, scale: 400 }, size, false).lon).toBeGreaterThan(-72)
+  })
+
+  it('eases the centre through the morph from a flat chart centred east of the globe\'s limit, so it doesn\'t jump at the end', () => {
+    const from = clampCamera({ lat: -40, lon: -70, scale: 400 }, size, false)
+    expect(morphCamera(from, size, 0).lon).toBeCloseTo(from.lon, 9)
+    expect(morphCamera(from, size, 1).lon).toBeCloseTo(-79, 9)
+    let previous = from.lon
+    for (let step = 1; step <= 50; step++) {
+      const lon = morphCamera(from, size, step / 50).lon
+      expect(Math.abs(lon - previous)).toBeLessThan(0.5)
+      previous = lon
+    }
+  })
+
   it('never lets the camera leave the chart', () => {
     for (const isGlobe of [false, true]) {
       const camera = panBy(clampCamera({ ...offOahu, scale: 40 }, size, isGlobe), size, isGlobe, -1e6, 1e6)
