@@ -1,0 +1,58 @@
+{
+  "name": "Raymond A. Spruance",
+  "navy": "unitedStates",
+  "born": "1886-07-03",
+  "ranks": [
+    {
+      "rank": "rearAdmiral",
+      "from": "1939-06-01"
+    },
+    {
+      "rank": "viceAdmiral",
+      "from": "1943-05-15"
+    },
+    {
+      "rank": "admiral",
+      "from": "1944-02-04"
+    }
+  ],
+  "away": [
+    {
+      "from": "1942-06-18",
+      "until": "1943-08-05",
+      "why": "Chief of staff to Admiral Nimitz, ashore at Pearl Harbor"
+    }
+  ],
+  "commands": [
+    {
+      "from": "1941-12-01",
+      "until": "1942-05-28",
+      "command": "Cruiser Division 5 (Northampton)",
+      "flagship": "northampton"
+    },
+    {
+      "from": "1942-05-28",
+      "until": "1942-06-18",
+      "command": "Task Force 16 (Enterprise and Hornet)",
+      "flagship": "enterprise"
+    },
+    {
+      "from": "1943-08-05",
+      "command": "Central Pacific Force, the Fifth Fleet from 29 April 1944",
+      "flagship": "indianapolis"
+    }
+  ],
+  "aviator": false,
+  "traits": {
+    "aggression": 3,
+    "prudence": 4,
+    "nerve": 5
+  },
+  "sources": [
+    "Wikipedia, \"Raymond A. Spruance\" (read 12 December 2026): born 3 July 1886; rear admiral 1 June 1939 (temporary), vice admiral 15 May 1943, admiral 4 February 1944; Cruiser Division Five with his flag in Northampton early in the war; Task Force 16 at Midway; chief of staff to Nimitz after it; Central Pacific Force from 5 August 1943.",
+    "The game's own scenario of 8 December 1941 (src/data/scenarios/1941-12-08/), whose force notes name the admiral and his flagship, from the sources listed there",
+    "The game's own scenario of 8 June 1942 (src/data/scenarios/1942-06-08/), whose force notes name the admiral and his flagship, from the sources listed there",
+    "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
+  ],
+  "notes": "The page has him calm, calculating and cautious beside Halsey: aggression 3, prudence 4, nerve 5. Days not on the page and taken from the general record, as is Indianapolis as his flagship from 1943: Cruiser Division 5 held before December 1941 (taken from 1 December, UNSURE); Task Force 16 from 28 May 1942, the day it sailed for Midway; chief of staff from 18 June 1942 (UNSURE). Not an aviator: the page does not say he was, and he was a surface officer."
+}

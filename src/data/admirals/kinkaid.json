@@ -1,0 +1,54 @@
+{
+  "name": "Thomas C. Kinkaid",
+  "navy": "unitedStates",
+  "born": "1888-04-03",
+  "ranks": [
+    {
+      "rank": "rearAdmiral",
+      "from": "1941-08-01"
+    },
+    {
+      "rank": "viceAdmiral",
+      "from": "1943-06-01"
+    },
+    {
+      "rank": "admiral",
+      "from": "1945-04-03"
+    }
+  ],
+  "commands": [
+    {
+      "from": "1941-12-29",
+      "until": "1942-05-11",
+      "command": "Cruiser Division 6, and Task Group 17.2 at the Coral Sea"
+    },
+    {
+      "from": "1942-05-28",
+      "until": "1942-07-01",
+      "command": "Task Group 16.2, the screen of Task Force 16 at Midway (Minneapolis)",
+      "flagship": "minneapolis"
+    },
+    {
+      "from": "1942-07-01",
+      "until": "1942-11-24",
+      "command": "Task Force 16 (Enterprise)",
+      "flagship": "enterprise"
+    },
+    {
+      "from": "1943-01-04",
+      "command": "North Pacific Force; the Seventh Fleet from November 1943"
+    }
+  ],
+  "aviator": false,
+  "traits": {
+    "aggression": 3,
+    "prudence": 3,
+    "nerve": 3
+  },
+  "sources": [
+    "Wikipedia, \"Thomas C. Kinkaid\" (read 12 December 2026): born 3 April 1888; rear admiral August 1941, vice admiral June 1943, admiral 3 April 1945; Cruiser Division 6 from 29 December 1941; Task Group 17.2 at the Coral Sea from 1 May 1942; the screen (Task Group 16.2) at Midway; Task Force 16 in Enterprise after Midway; North Pacific Force from 4 January 1943; Seventh Fleet from November 1943; he was not an aviator.",
+    "The game's own scenario of 8 June 1942 (src/data/scenarios/1942-06-08/), whose force notes name the admiral and his flagship, from the sources listed there",
+    "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
+  ],
+  "notes": "The page gives no assessment of his handling that the game reads as a leaning: the standard 3 in each. Days not on the page: rear admiral taken as 1 August 1941, vice admiral 1 June 1943; Task Force 16 taken from 1 July 1942 and to 24 November 1942 (UNSURE). His flagship at Midway, Minneapolis, is from the general record, not the page (UNSURE)."
+}

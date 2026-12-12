@@ -1,0 +1,65 @@
+{
+  "name": "Frank Jack Fletcher",
+  "navy": "unitedStates",
+  "born": "1885-04-29",
+  "ranks": [
+    {
+      "rank": "rearAdmiral",
+      "from": "1939-11-01"
+    },
+    {
+      "rank": "viceAdmiral",
+      "from": "1942-07-01"
+    }
+  ],
+  "away": [
+    {
+      "from": "1942-08-31",
+      "until": "1942-11-01",
+      "why": "Wounded when Saratoga was torpedoed, and relieved"
+    }
+  ],
+  "commands": [
+    {
+      "from": "1940-06-01",
+      "until": "1941-12-15",
+      "command": "Cruiser Division 6"
+    },
+    {
+      "from": "1941-12-15",
+      "until": "1941-12-29",
+      "command": "Task Force 14, the Wake relief force (Astoria)",
+      "flagship": "astoria"
+    },
+    {
+      "from": "1942-01-01",
+      "until": "1942-06-04",
+      "command": "Task Force 17 (Yorktown)",
+      "flagship": "yorktown"
+    },
+    {
+      "from": "1942-06-04",
+      "until": "1942-06-08",
+      "command": "Task Force 17 after Yorktown was abandoned (Astoria)",
+      "flagship": "astoria"
+    },
+    {
+      "from": "1942-06-08",
+      "until": "1942-08-31",
+      "command": "Task Force 17, then Task Force 61 (Saratoga)",
+      "flagship": "saratoga"
+    }
+  ],
+  "aviator": false,
+  "traits": {
+    "aggression": 2,
+    "prudence": 5,
+    "nerve": 3
+  },
+  "sources": [
+    "Wikipedia, \"Frank Jack Fletcher\" (read 12 December 2026): born 29 April 1885; rear admiral November 1939; vice admiral after Midway; Cruiser Division Six from June 1940; Task Force 14 from 15 December 1941 with his flag in Astoria; Task Force 17 from 1 January 1942 in Yorktown; shifted his flag to Saratoga after Midway; Task Force 61 at Guadalcanal; wounded when Saratoga was torpedoed on 31 August 1942 and relieved; the North Pacific from November 1942.",
+    "The game's own scenario of 8 June 1942 (src/data/scenarios/1942-06-08/), whose force notes name the admiral and his flagship, from the sources listed there",
+    "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
+  ],
+  "notes": "Asked to withdraw his carriers from Guadalcanal on 8 August 1942 for their fuel and fighter losses, leaving the transports uncovered. Read as prudence 5, aggression 2, nerve 3. The vice admiral's day is not on the page (\"after Midway\"): taken as 1 July 1942 (UNSURE). His flagship as Cruiser Division 6 is not named; a war opening on 8 December 1941 has him ashore at Pearl Harbor. His return after the wound is taken as 1 November 1942, his North Pacific post (UNSURE)."
+}
