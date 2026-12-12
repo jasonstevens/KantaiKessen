@@ -263,6 +263,12 @@ None recorded.
     gameplay as an option". A ship is recalled on her `leaves` day; her side hears 30 days before and can keep her
     for the rest of the war with "Keep her" in her panel or her base's ship list, at no cost
     (`doc/simulation/logistics.md`, "Recalls").
+  - **What-ifs (12 December 2026).** Asked for: "what if Ark Royal, for instance, was able to join the war in the
+    Pacific? ... That should be a start option on the game ... maybe the Germans could get the Bismarck over if it
+    somehow survived, or Tirpitz". Ticked on the setup screen and in "New war"; each what-if's ships arrive on a day
+    worked out from the plans of the time (`doc/simulation/what-ifs.md`). First three: Ark Royal survives (Colombo,
+    4 July 1942), Bismarck survives (Singapore, 15 March 1942) and Tirpitz comes east (Singapore, 25 February 1942),
+    with a German navy on Japan's side.
   Left for later steps:
   - Yard queues, refits by date for the ships whose fits are not yet in the data, coastal guns, air support ashore,
     anti-submarine air patrols, and the conn of a submarine.

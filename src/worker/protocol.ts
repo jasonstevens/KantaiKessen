@@ -1,6 +1,7 @@
 import type { Command } from '../sim/command.ts'
 import type { SimTime } from '../sim/core/clock.ts'
 import type { SimState } from '../sim/state.ts'
+import type { Navy } from '../sim/data/schema.ts'
 import type { Side } from '../sim/unit/taskForce.ts'
 import type { MessageView, SideView } from '../sim/view.ts'
 import type { AlertAction, AlertSettings } from './alerts.ts'
@@ -20,6 +21,8 @@ export interface WhatIfChoice {
   id: string
   name: string
   side: Side
+  /** The navy of its ships, whose flag it shows. */
+  navy: Navy
   summary: string
   /** The ships it brings, by name, and the day each arrives. */
   ships: { name: string; arrives: SimTime }[]

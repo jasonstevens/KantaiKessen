@@ -13,7 +13,7 @@ same ask, and are kept or let go in the war itself (`logistics.md`, "Recalls").
   The rule that "a ship that never came is not in the data" holds for the war as it was: a what-if's ships are in a
   war only where it is chosen at the start, and are left out of the score against history.
 - The choice is made on the setup screen and in "New war", beside the start date and the side: a box for each
-  what-if, with its side's flag, what went otherwise, and its ships with the day each arrives. Any number may be
+  what-if, with its ships' ensign, what went otherwise, and its ships with the day each arrives. Any number may be
   chosen, for either side, whichever side the player takes.
 - A chosen what-if's ship due after the war opens arrives as a reinforcement does ("Reinforcement and withdrawal" in
   `logistics.md`): on her day at her base, or a rear base of her navy's if the enemy holds it, a carrier with an air

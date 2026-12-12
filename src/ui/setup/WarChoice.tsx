@@ -2,7 +2,7 @@ import { formatTime } from '../../sim/core/clock.ts'
 import type { Side } from '../../sim/unit/taskForce.ts'
 import type { ScenarioChoice, WhatIfChoice } from '../../worker/protocol.ts'
 import { SIDE_LABELS } from '../labels.ts'
-import { Flag, SIDE_FLAGS } from '../symbols/Flag.tsx'
+import { Flag, NAVY_FLAGS, SIDE_FLAGS } from '../symbols/Flag.tsx'
 
 export interface WarChosen {
   scenario: string
@@ -59,7 +59,7 @@ export function WarChoice({ scenarios, whatIfs, value, onChange }: WarChoiceProp
                 checked={value.whatIfs.includes(whatIf.id)}
                 onChange={event => onChange({ ...value, whatIfs: event.target.checked ? [...value.whatIfs, whatIf.id] : value.whatIfs.filter(id => id !== whatIf.id) })}
               />
-              <Flag name={SIDE_FLAGS[whatIf.side]} height={14} decorative />
+              <Flag name={NAVY_FLAGS[whatIf.navy]} height={14} decorative />
               <span className="what-if-words">
                 <strong>{whatIf.name}</strong>
                 <span>{whatIf.summary}</span>
