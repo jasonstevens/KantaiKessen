@@ -435,3 +435,46 @@ boats), Wikipedia and the works it cites, combinedfleet.com (I-503, I-504), Navy
 - **Classes:** the 1943-44 fits, with the deck gun the Indian Ocean boats kept and the anti-aircraft fit of 1943;
   boat-by-boat fits are not on record (UNSURE in each class). Bow tubes carry the G7e, stern tubes the G7a. The ex-
   Italian boats had their tubes made fuel tanks for the cargo voyages and have none.
+
+## Weather (13 December 2026)
+
+The weather is generated, each war's own, not the record of 1941 to 1945 (the user's call, 13 December 2026: "We're
+in an alternate Earth anyway"; `doc/simulation/weather.md`). So there is no weather data, only the climatology the
+generator is set to, in its code (`src/sim/world/climate.ts`, `systems.ts`, `typhoons.ts`).
+
+- **Typhoon rates by basin and month** (`BASINS` in `typhoons.ts`), storms of 34 knots or more:
+  - North-western Pacific: the Joint Typhoon Warning Center's counts for 1959 to 2020 by month, as tabled in
+    Wikipedia's "Pacific typhoon climatology" (about 26.7 a year, the South China Sea's included, most from July to
+    October). The generator gives about 26 a year over five seeds.
+  - North-eastern Pacific: about 15 to 16 a year, May to November, peaking in August (NOAA's Climate Prediction
+    Center, its 2006 outlook's long-term mean). The generator gives about 16.6.
+  - North Indian Ocean: about 4 to 6 a year, in two seasons either side of the south-west monsoon, most in the Bay of
+    Bengal (the Joint Typhoon Warning Center's annual reports, 2003). The generator gives about 3 in the Bay of Bengal
+    and 1 to 2 in the Arabian Sea.
+  - South-west Indian Ocean: about 9 a year, November to April (Météo-France La Réunion). The generator gives about
+    9.4.
+  - Australian region (90°E to 160°E): about 7 a year, November to April, set from the Bureau of Meteorology's
+    figures. UNSURE: the Bureau's own average for its region is nearer 10 to 11, counting storms that also pass into
+    the neighbouring basins; 7 was taken so the three southern basins together aren't counted twice. The generator
+    gives about 7.2.
+  - South Pacific: about 9 a year, November to April (the WMO's Regional Association V tropical cyclone committee's
+    operational plan). The generator gives about 9.8.
+  - Gulf of Mexico and the western Caribbean: about 3 a year inside the chart, June to November. UNSURE: the
+    builder's estimate of the Atlantic basin's storms that reach the chart's corner, not from a table.
+  - Each basin's share of its months and its genesis box were set by measuring the generator against those figures
+    over five seeds; the tests hold them within a quarter (north-western Pacific) or a third (the others).
+- **Typhoon tracks and strength:** west-north-west on the trades, recurving near 20° to 30°, about two in three
+  north-western Pacific storms reaching typhoon strength, weakening within hours over land: rounded from the
+  general climatology of the basins (JTWC best tracks as summarised in the same Wikipedia article). UNSURE: from the
+  builder's reading, not fitted to tracks.
+- **The rest of the climatology** (the highs and lows and their seasons, the trough's latitude by month, the storm
+  tracks and how often lows form, the monsoons, the stratus decks, the fog belts and their seasons, the trades'
+  and westerlies' strength): rounded figures from standard climatology (the mean sea-level pressure charts of any
+  atlas of the Pacific), set in the code and judged by the tests in `src/sim/world/weather.test.ts`. UNSURE: from
+  the builder's memory of those charts, not read from a dataset.
+- **Land cover** (`src/sim/world/landCover.ts`): the share of land in each degree, counted from the land mask
+  (`public/world/land-mask.bin`) by `scripts/buildLandCover.ts`.
+- **Storm damage** (`applyStormDamage` in `src/sim/combat/damage.ts`): set by judgement against the US Third Fleet's
+  two typhoons (Cobra, 18 December 1944: three destroyers capsized, all three low on fuel, 146 aircraft lost from
+  the carriers; Connie, 5 June 1945: Pittsburgh's bow torn off, Hornet's and Bennington's flight decks folded), from
+  memory of the Navy's histories of them. UNSURE.

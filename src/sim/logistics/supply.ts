@@ -323,7 +323,7 @@ export function repairDays(state: SimState, world: World, ship: ShipState, baseI
   if (!damage || !record || !shipClass) return 0
   const wrecked = damage.systems.filter(system => system < 0.5).length
   const flooded = damage.flood.filter(water => water > 1).length
-  const work = damage.shellHits * 0.5 + damage.bombHits * 3 + damage.torpedoHits * 12 + wrecked * 2 + flooded
+  const work = damage.shellHits * 0.5 + damage.bombHits * 3 + damage.torpedoHits * 12 + wrecked * 2 + flooded + (damage.stormDays ?? 0)
   if (work < 1) return 0
   // A fleet base's yard does the work at its pace; a harbour takes twice as long, and an anchorage has only a ship's own men.
   let pace = record.port === 'fleetBase' ? 1 : record.port === 'harbour' ? 2 : 4

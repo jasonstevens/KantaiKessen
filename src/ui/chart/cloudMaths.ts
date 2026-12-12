@@ -1,4 +1,5 @@
 import type { WeatherChart } from '../../sim/chartView.ts'
+import { CLOUD_KINDS as WEATHER_KINDS, type CloudKind as WeatherKind } from '../../sim/world/weather.ts'
 
 /**
  * The weather's cloud as it is drawn: how much of each place the picture covers with cloud and fog, worked out as the
@@ -51,11 +52,14 @@ export const WARP_SPAN = 4.8
 export const WARP_DEGREES = 0.7
 
 /** An octave is drawn fully while its wavelength is at least this many pixels, and left out below half of it. */
-export const OCTAVE_PIXELS = 3
+export const OCTAVE_PIXELS = 8
+
+/** How far each octave is pushed by the coarser ones, in its own cells for each unit of theirs. */
+export const LATTICE_BEND = 2.2
 
 /** The edge between cloud and clear: this much of the noise's range at least, wider where the noise changes fast across a pixel. */
-export const EDGE = 0.05
-const EDGE_PER_PIXEL = 0.6
+export const EDGE = 0.1
+const EDGE_PER_PIXEL = 1.6
 
 /** How deep inside its edge cloud is at its thickest, in the noise's range. */
 export const THICK_DEPTH = 0.3
@@ -139,11 +143,32 @@ export function octaves(x: number, y: number, footprint: number, seed: number, s
     }
     const turn = TURNS[octave] as number
     const shift = SHIFTS[octave] as readonly [number, number]
-    const qx = (Math.cos(turn) * sx - Math.sin(turn) * sy) / length + shift[0]
-    const qy = (Math.sin(turn) * sx + Math.cos(turn) * sy) / length + shift[1]
+    // Each octave is pushed about by the two coarser ones, by up to about a cell of its own, so the lattice's
+    // straight edges come out curved, never as squares.
+    const qx = (Math.cos(turn) * sx - Math.sin(turn) * sy) / length + shift[0] + LATTICE_BEND * (values[octave - 1] ?? 0)
+    const qy = (Math.sin(turn) * sx + Math.cos(turn) * sy) / length + shift[1] + LATTICE_BEND * (values[octave - 2] ?? 0)
     values.push(valueNoise(qx, qy, seed + octave) - 0.5)
   }
   return { values, shown }
+}
+
+/**
+ * Cirrus's octaves, drawn out along the wind. Turning the noise to each place's own wind would turn it about the
+ * chart's origin, far away, so where the wind veers the noise would sweep round fast and draw rings; instead it is
+ * read along the two of four fixed ways (east, north-east, north, north-west) either side of the wind, and the two
+ * blended by how near the wind is to each, so their spread stays the noise's own.
+ */
+export function streaks(x: number, y: number, footprint: number, seed: number, along: readonly [number, number]): { values: number[]; shown: number[] } {
+  let angle = Math.atan2(along[1], along[0])
+  if (angle < 0) angle += Math.PI
+  const k = Math.min(3.999999, (angle / Math.PI) * 4)
+  const first = Math.floor(k)
+  const t = k - first
+  const way = (index: number): [number, number] => [Math.cos((index * Math.PI) / 4), Math.sin((index * Math.PI) / 4)]
+  const a = octaves(x, y, footprint, seed + 10 * first, CIRRUS_STRETCH, way(first))
+  const b = octaves(x, y, footprint, seed + 10 * ((first + 1) % 4), CIRRUS_STRETCH, way(first + 1))
+  const norm = Math.hypot(1 - t, t)
+  return { values: a.values.map((value, octave) => ((1 - t) * value + t * (b.values[octave] as number)) / norm), shown: a.shown }
 }
 
 /** The bend of the shapes at a place: degrees to move where its noise is read. */
@@ -222,14 +247,20 @@ export interface CloudFields {
 const smooth = (from: number, to: number, value: number): number => ease(Math.min(1, Math.max(0, (value - from) / (to - from))))
 
 /**
- * Which kind of cloud a point of the weather is, by shares: where it rains, convective cloud; a thick sky without
- * rain, a deck of low cloud; in the middle latitudes some of the rest high cirrus; the rest cumulus.
+ * How each kind of cloud the weather names is drawn, as shares of the four the shader draws: cumulus, a deck of low
+ * cloud, heaped convective cloud and thin cirrus. A front's cloud is a deck with towers in it, showers broken cumulus
+ * with some towers, a typhoon's convective cloud (drawn round its eye besides). One per line, in name order.
  */
-export function kindsAt(cloud: number, rain: boolean, lat: number): [number, number, number, number] {
-  const convective = rain ? 1 : 0
-  const deck = (1 - convective) * smooth(0.55, 0.85, cloud)
-  const cirrus = (1 - convective - deck) * 0.25 * smooth(20, 35, Math.abs(lat))
-  return [1 - convective - deck - cirrus, deck, convective, cirrus]
+export const KIND_SHARES: Record<WeatherKind, [number, number, number, number]> = {
+  cirrus: [0, 0, 0, 1],
+  clear: [1, 0, 0, 0],
+  convective: [0.25, 0, 0.75, 0],
+  cumulus: [1, 0, 0, 0],
+  deck: [0, 1, 0, 0],
+  fog: [0, 1, 0, 0],
+  frontal: [0, 0.7, 0.3, 0],
+  showers: [0.6, 0, 0.4, 0],
+  typhoon: [0, 0.25, 0.75, 0],
 }
 
 /** Packs the weather's grid for the cloud's shader. */
@@ -239,15 +270,13 @@ export function cloudFields(weather: WeatherChart): CloudFields {
   const kinds = new Uint8Array(count * 4)
   const flow = new Uint8Array(count * 4)
   for (let at = 0; at < count; at++) {
-    const cloud = (weather.cloud[at] as number) / 255
     const wet = weather.wet[at] as number
     const seeing = (weather.visibility[at] as number) / 10
     fields[at * 4] = weather.cloud[at] as number
     fields[at * 4 + 1] = wet === 1 ? 255 : 0
     fields[at * 4 + 2] = wet === 2 ? 255 : 0
     fields[at * 4 + 3] = wet ? Math.round(255 * (0.5 + 0.5 * smooth(6, 1, seeing))) : 0
-    const lat = weather.north - Math.floor(at / weather.cols) * weather.step
-    const shares = kindsAt(cloud, wet === 1, lat)
+    const shares = KIND_SHARES[WEATHER_KINDS[weather.kind[at] as number] ?? 'cumulus']
     let given = 0
     for (let kind = 0; kind < 3; kind++) {
       const share = Math.round((shares[kind] as number) * 255)
@@ -263,18 +292,29 @@ export function cloudFields(weather: WeatherChart): CloudFields {
   return { fields, kinds, flow }
 }
 
-/** Reads a packed grid at a place in grid units (column, row), eased between its four points as the GPU reads it. */
+/** A cubic B-spline's weights for the four points about a place a fraction t past the second. */
+function splineWeights(t: number): [number, number, number, number] {
+  const t2 = t * t
+  const t3 = t2 * t
+  return [(1 - t) ** 3 / 6, (3 * t3 - 6 * t2 + 4) / 6, (-3 * t3 + 3 * t2 + 3 * t + 1) / 6, t3 / 6]
+}
+
+/**
+ * Reads a packed grid at a place in grid units (column, row) on a cubic B-spline through its sixteen nearest points,
+ * as the GPU reads it: smooth in value and slope everywhere, so nothing drawn from it shows the grid's squares.
+ */
 export function readGrid(data: Uint8Array, cols: number, rows: number, col: number, row: number, channel: number): number {
   const x = Math.min(cols - 1, Math.max(0, col))
   const y = Math.min(rows - 1, Math.max(0, row))
-  const x0 = Math.min(cols - 2, Math.floor(x))
-  const y0 = Math.min(rows - 2, Math.floor(y))
-  const fx = ease(x - x0)
-  const fy = ease(y - y0)
-  const at = (c: number, r: number): number => (data[(r * cols + c) * 4 + channel] as number) / 255
-  const top = at(x0, y0) * (1 - fx) + at(x0 + 1, y0) * fx
-  const bottom = at(x0, y0 + 1) * (1 - fx) + at(x0 + 1, y0 + 1) * fx
-  return top * (1 - fy) + bottom * fy
+  const x0 = Math.floor(x)
+  const y0 = Math.floor(y)
+  const wx = splineWeights(x - x0)
+  const wy = splineWeights(y - y0)
+  const at = (c: number, r: number): number => (data[(Math.min(rows - 1, Math.max(0, r)) * cols + Math.min(cols - 1, Math.max(0, c))) * 4 + channel] as number) / 255
+  let sum = 0
+  for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) sum += (wx[i] as number) * (wy[j] as number) * at(x0 - 1 + i, y0 - 1 + j)
+  // The weights sum to one, less rounding.
+  return Math.min(1, Math.max(0, sum))
 }
 
 /** The two layers the detail drifts in: how far each has drifted, in seconds, how much each is shown, and their offsets. */
@@ -340,7 +380,10 @@ export const FOG_SEED = 59
  * What the picture draws at a place for a weather grid read there: the cloud's cover by kind and the fog's. The
  * shader's `coverAt` (`CLOUD_COVER_GLSL`) is this.
  */
-export function coverAt(read: { cloud: number; fog: number; kinds: readonly number[]; wind: readonly [number, number] }, place: CloudPlace, drift: CloudDrift): CloudCover {
+export function coverAt(given: { cloud: number; fog: number; kinds: readonly number[]; wind: readonly [number, number] }, at: CloudPlace, drift: CloudDrift, storms: readonly StormPlace[] = []): CloudCover {
+  const bend = stormBend(at.x, at.y, at.lat, storms)
+  const read = { ...given, cloud: given.cloud * bend.clear }
+  const place = { ...at, x: bend.x, y: bend.y }
   const edge = edgeWidth(place.footprint)
   const perKnot = driftPerKnot(place.lat)
   const along: [number, number] = Math.hypot(read.wind[0], read.wind[1]) > 0.5 ? [read.wind[0] / Math.hypot(read.wind[0], read.wind[1]), -read.wind[1] / Math.hypot(read.wind[0], read.wind[1])] : [1, 0]
@@ -351,7 +394,7 @@ export function coverAt(read: { cloud: number; fog: number; kinds: readonly numb
     const y = place.y + read.wind[1] * perKnot * seconds + offset[1]
     const [wx, wy] = warpAt(x, y, CLOUD_SEED)
     const main = octaves(x + wx, y + wy, place.footprint, CLOUD_SEED)
-    const cirrus = (read.kinds[3] as number) > 0 ? octaves(x + wx, y + wy, place.footprint, CLOUD_SEED + 20, CIRRUS_STRETCH, along) : undefined
+    const cirrus = (read.kinds[3] as number) > 0 ? streaks(x + wx, y + wy, place.footprint, CLOUD_SEED + 20, along) : undefined
     return { main, cirrus, fog: read.fog > 0 ? octaves(x, y, place.footprint, FOG_SEED) : undefined }
   })
   const [wa, wb] = drift.weights
@@ -392,6 +435,58 @@ export function readAt(packed: CloudFields, weather: Pick<WeatherChart, 'west' |
   }
 }
 
+/** A tropical storm as the cloud's shader takes it. */
+export interface StormPlace {
+  /** Its eye in chart longitude and Mercator ordinate, and its latitude. */
+  x: number
+  y: number
+  lat: number
+  /** In nautical miles: its eye (0 for none), its strongest wind and its cloud. */
+  eyeNmi: number
+  maxWindNmi: number
+  cloudNmi: number
+  /** 1 in the north, -1 in the south. */
+  hemisphere: number
+}
+
+/** The cloud's shader draws this many storms at most. */
+export const STORMS_DRAWN = 8
+/** How far a storm's bands wind: the turn, in radians, for each e-fold out from its strongest wind. */
+export const SPIRAL_TURN = 1.5
+/** The bands wind out to this many times its strongest wind's radius, and unwind by this many times that. */
+export const BANDS_OUT = 5
+export const UNWIND = 2.6
+
+/**
+ * Where a place's detail is read about the storms: turned about each eye by an angle that grows with the log of the
+ * distance, so whatever the noise draws is wound into spiral bands, trailing clockwise outwards in the north and
+ * anticlockwise in the south; and how much of the cloud its eye leaves, 0 in the eye. The bands only move the detail
+ * about; how much of the sky is cloud is still the weather's.
+ */
+export function stormBend(x: number, y: number, lat: number, storms: readonly StormPlace[]): { x: number; y: number; clear: number } {
+  let bentX = x
+  let bentY = y
+  let clear = 1
+  const cos = Math.cos((lat * Math.PI) / 180)
+  for (const storm of storms.slice(0, STORMS_DRAWN)) {
+    const east = (x - storm.x) * cos * 60
+    const north = -(y - storm.y) * cos * 60
+    const nmi = Math.hypot(east, north)
+    if (nmi >= storm.cloudNmi) continue
+    // Wound out to a few times its strongest wind's radius, then unwound gently, so nothing is sheared into rings.
+    const bands = BANDS_OUT * storm.maxWindNmi
+    const angle = storm.hemisphere * SPIRAL_TURN * Math.log(Math.min(Math.max(nmi, storm.maxWindNmi), bands) / storm.maxWindNmi) * (1 - smoothstep(bands, UNWIND * bands, nmi))
+    const turnedEast = east * Math.cos(angle) - north * Math.sin(angle)
+    const turnedNorth = east * Math.sin(angle) + north * Math.cos(angle)
+    bentX = storm.x + turnedEast / (cos * 60)
+    bentY = storm.y - turnedNorth / (cos * 60)
+    if (storm.eyeNmi > 0) clear = Math.min(clear, smoothstep(0.85 * storm.eyeNmi, 1.25 * storm.eyeNmi, nmi))
+  }
+  return { x: bentX, y: bentY, clear }
+}
+
+const smoothstep = (from: number, to: number, value: number): number => ease(Math.min(1, Math.max(0, (value - from) / (to - from))))
+
 /* How the cloud is shown. */
 
 /** Cloud is at most this opaque, zoomed out. */
@@ -424,6 +519,7 @@ const float OCTAVE_VARIANCE = ${float(OCTAVE_VARIANCE)};
 const float NORMAL_SCALE = ${float(NORMAL_SCALE)};
 const float OCTAVE_PIXELS = ${float(OCTAVE_PIXELS)};
 const float EDGE = ${float(EDGE)};
+const float LATTICE_BEND = ${float(LATTICE_BEND)};
 const float EDGE_PER_PIXEL = ${float(EDGE_PER_PIXEL)};
 const float THICK_DEPTH = ${float(THICK_DEPTH)};
 const float WARP_SPAN = ${float(WARP_SPAN)};
@@ -433,6 +529,10 @@ const int CLOUD_SEED = ${CLOUD_SEED};
 const int FOG_SEED = ${FOG_SEED};
 const int READ_SEED = ${READ_SEED};
 const float READ_WARP = ${float(READ_WARP)};
+const int STORMS_DRAWN = ${STORMS_DRAWN};
+const float SPIRAL_TURN = ${float(SPIRAL_TURN)};
+const float BANDS_OUT = ${float(BANDS_OUT)};
+const float UNWIND = ${float(UNWIND)};
 const float TURN_COS[OCTAVES] = ${vecOf(TURNS.map(Math.cos))};
 const float TURN_SIN[OCTAVES] = ${vecOf(TURNS.map(Math.sin))};
 const float SHIFT_X[OCTAVES] = ${vecOf(SHIFTS.map(shift => shift[0]))};
@@ -475,9 +575,26 @@ void octaves(vec2 p, float footprint, int seed, float stretch, vec2 along, out f
     shown[octave] = show;
     values[octave] = 0.0;
     if (show <= 0.0) continue;
-    vec2 q = vec2(TURN_COS[octave] * sx - TURN_SIN[octave] * sy, TURN_SIN[octave] * sx + TURN_COS[octave] * sy) / length1 + vec2(SHIFT_X[octave], SHIFT_Y[octave]);
+    vec2 bend = vec2(octave > 0 ? values[octave - 1] : 0.0, octave > 1 ? values[octave - 2] : 0.0) * LATTICE_BEND;
+    vec2 q = vec2(TURN_COS[octave] * sx - TURN_SIN[octave] * sy, TURN_SIN[octave] * sx + TURN_COS[octave] * sy) / length1 + vec2(SHIFT_X[octave], SHIFT_Y[octave]) + bend;
     values[octave] = valueNoise(q, seed + octave) - 0.5;
   }
+}
+
+// Cirrus's octaves along the two of four fixed ways either side of the wind, blended: cloudMaths.ts's streaks.
+void streaks(vec2 p, float footprint, int seed, vec2 along, out float values[OCTAVES], out float shown[OCTAVES]) {
+  float angle = atan(along.y, along.x);
+  if (angle < 0.0) angle += 3.14159265;
+  float k = min(3.999999, angle / 3.14159265 * 4.0);
+  int first = int(floor(k));
+  float t = k - float(first);
+  float a = float(first) * 0.78539816;
+  float b = float(first + 1) * 0.78539816;
+  float other[OCTAVES];
+  octaves(p, footprint, seed + 10 * first, CIRRUS_STRETCH, vec2(cos(a), sin(a)), values, shown);
+  octaves(p, footprint, seed + 10 * ((first + 1) % 4), CIRRUS_STRETCH, vec2(cos(b), sin(b)), other, shown);
+  float norm = length(vec2(1.0 - t, t));
+  for (int octave = 0; octave < OCTAVES; octave++) values[octave] = ((1.0 - t) * values[octave] + t * other[octave]) / norm;
 }
 
 vec2 warpAt(vec2 p, int seed) {
@@ -504,8 +621,8 @@ vec2 kindNoise(float values[OCTAVES], float shown[OCTAVES], float weights[OCTAVE
 float blendLayers(float a, float b, vec2 weights) { return (weights.x * a + weights.y * b) / max(1e-6, length(weights)); }
 
 float edgeCentre(float c, float edge) {
-  if (c < edge / 2.0) return sqrt(2.0 * edge * c) - edge / 2.0;
-  if (c > 1.0 - edge / 2.0) return 1.0 - sqrt(2.0 * edge * (1.0 - c)) + edge / 2.0;
+  if (c < edge / 2.0) return sqrt(2.0 * edge * max(c, 0.0)) - edge / 2.0;
+  if (c > 1.0 - edge / 2.0) return 1.0 - sqrt(2.0 * edge * max(1.0 - c, 0.0)) + edge / 2.0;
   return c;
 }
 

@@ -39,7 +39,7 @@ function weather(): WeatherChart {
   const cols = 280
   const rows = 131
   const grid = () => new Uint8Array(cols * rows)
-  const chart: WeatherChart = { time: 0, west: 15, north: 70, step: 1, cols, rows, cloud: grid(), visibility: grid().fill(255), wet: grid(), windKnots: grid().fill(12), windFrom: grid().fill(45) }
+  const chart: WeatherChart = { time: 0, west: 15, north: 70, step: 1, cols, rows, cloud: grid(), visibility: grid().fill(255), wet: grid(), windKnots: grid().fill(12), windFrom: grid().fill(45), kind: grid(), storms: [] }
   // Rain round the opening view's middle, far wider than the fewest points an area is named at.
   const centre = { col: Math.round(chartLon(view.camera.lon) - 15), row: Math.round(70 - view.camera.lat) }
   for (let row = centre.row - 4; row <= centre.row + 4; row++) {

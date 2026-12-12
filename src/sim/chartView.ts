@@ -9,7 +9,8 @@ import type { SimState, World } from './state.ts'
 import type { Side } from './unit/taskForce.ts'
 import { CHART_EAST, CHART_NORTH, CHART_SOUTH, CHART_WEST, fromChartLon } from './world/extent.ts'
 import { type Position, distanceNmi } from './world/geometry.ts'
-import { weatherAt } from './world/weather.ts'
+import { CLOUD_KINDS, weatherAt } from './world/weather.ts'
+import { TROPICAL_STORM_KNOTS, typhoonsAt } from './world/typhoons.ts'
 
 /**
  * What a side's view carries for the chart's layers that the rest of the view doesn't: its air searches with their
@@ -108,6 +109,26 @@ export interface WeatherChart {
   windKnots: Uint8Array
   /** Where the wind blows from, in units of two degrees true. */
   windFrom: Uint8Array
+  /** What kind of cloud is most of it, by its place in `CLOUD_KINDS`. */
+  kind: Uint8Array
+  /** The tropical storms and typhoons there are (34 knots and more), which the chart draws round their eyes. */
+  storms: StormMark[]
+}
+
+/** A tropical storm or typhoon as the chart draws it. */
+export interface StormMark {
+  id: string
+  lat: number
+  /** Chart longitude. */
+  lon: number
+  windKnots: number
+  /** In nautical miles: its eye (0 for none yet), its strongest wind, its gales and its cloud. */
+  eyeNmi: number
+  maxWindNmi: number
+  galeNmi: number
+  cloudNmi: number
+  /** 1 in the north, where it turns anticlockwise; -1 in the south. */
+  hemisphere: 1 | -1
 }
 
 /** The weather on the chart is sampled this many degrees apart and once an hour of the war. */
@@ -138,6 +159,8 @@ export function weatherChart(seed: number, time: SimTime): WeatherChart {
     wet: new Uint8Array(cols * rows),
     windKnots: new Uint8Array(cols * rows),
     windFrom: new Uint8Array(cols * rows),
+    kind: new Uint8Array(cols * rows),
+    storms: typhoonsAt(seed, hour).filter(typhoon => typhoon.windKnots >= TROPICAL_STORM_KNOTS).map(typhoon => ({ id: typhoon.id, lat: typhoon.lat, lon: typhoon.lon, windKnots: Math.round(typhoon.windKnots), eyeNmi: typhoon.eyeNmi, maxWindNmi: typhoon.maxWindNmi, galeNmi: typhoon.galeNmi, cloudNmi: typhoon.cloudNmi, hemisphere: typhoon.hemisphere })),
   }
   for (let row = 0; row < rows; row++) {
     for (let col = 0; col < cols; col++) {
@@ -148,6 +171,7 @@ export function weatherChart(seed: number, time: SimTime): WeatherChart {
       chart.wet[at] = weather.fog ? 2 : weather.rain ? 1 : 0
       chart.windKnots[at] = Math.min(255, weather.windKnots)
       chart.windFrom[at] = Math.round(weather.windFrom / 2) % 180
+      chart.kind[at] = CLOUD_KINDS.indexOf(weather.kind)
     }
   }
   weatherKept.push({ seed, time: hour, chart })

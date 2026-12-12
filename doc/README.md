@@ -85,15 +85,13 @@ that zooms from the whole ocean down to a single formation.
 - Reinforcements and withdrawals follow history; the player builds nothing.
 - Land fighting is strengths resolved daily, not manoeuvre.
 - Coastwatchers and signals intelligence are modelled.
-- Generated weather (the stand-in the user asked for): what it is made of (`doc/simulation/weather.md`, "As
-  built"). Detection: the ranges, levels and timings listed as judgement in `doc/simulation/detection.md`.
+- Generated weather, each war's own (the user's call): what it is made of, the typhoon rates and the storm damage
+  (`doc/simulation/weather.md`, "As built"). Detection: the ranges, levels and timings listed as judgement in `doc/simulation/detection.md`.
 - The message log keeps each side's last 400 messages and shows 200.
 - Surface battle as built: when the war steps by the second, the figures listed as judgement in
   `doc/simulation/gunnery.md`, `torpedoes.md` and `damage.md`, the battle AI's ranges and when it breaks off
   (`doc/ai.md`), that only one ship is conned at a time and only in action, and that a ship not conned decides
   her own damage control at once.
-- Weather: ERA5 as the reanalysis (it needs a free Copernicus account to download, and its licence terms checked
-  before the files are committed), and cutting it to a 1° grid every six hours.
 - Damage control: the list of captain's decisions, and that an unanswered one is decided by the ship at its
   deadline.
 - Harbours whose entrance the land mask closes are opened by an entrance channel in the base's data, not by placing

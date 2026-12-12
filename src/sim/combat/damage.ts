@@ -437,6 +437,65 @@ export function applyNearMiss(context: Context, ship: ShipState, bombKg: number,
   refresh(context, ship, model, damage)
 }
 
+/**
+ * What heavy weather does to a ship over a spell of it (`doc/simulation/weather.md`, "Typhoons"): the sea stoves in
+ * her forward plating and floods the bow, carries away what stands on deck (radar, directors, torpedo mounts),
+ * strains her hull (days of yard work on her repair bill) and on a carrier can fold the forward flight deck; and a
+ * small ship light for want of fuel can roll over. `severity` is 0 in a whole gale and grows with the wind: 1 at 100
+ * knots, 2.8 at 140. Returns what happened worth telling, if anything.
+ */
+export function applyStormDamage(context: Context, ship: ShipState, severity: number, seconds: number, typhoon: boolean): string | undefined {
+  const { state, world } = context
+  const found = modelOf(world.data, ship.id)
+  if (!found || ship.sunk || severity <= 0) return undefined
+  const { shipClass, model } = found
+  // A submarine dives and rides it out below.
+  if (shipClass.type === 'submarine') return undefined
+  const spell = seconds / 600
+  // Small ships take it worst; a destroyer of 1,600 tons about one and a half times a 3,000-ton ship, a battleship a fifth.
+  const small = Math.min(3, Math.max(0.15, (3000 / shipClass.displacement.standardTons) ** 0.7))
+  // A ship low on fuel rides high and rolls: her tanks are her ballast below a third full unless she floods them.
+  const fuelShare = shipClass.fuel.tons > 0 ? ship.fuelTons / shipClass.fuel.tons : 1
+  const light = 1 + (3 * Math.max(0, 0.3 - fuelShare)) / 0.3
+  // Rolling over takes a typhoon's worst at sea, steep in the wind; a winter gale's long seas only strain her (war
+  // runs with gales able to roll ships over lost the Allies over a hundred escorts and submarines to them).
+  const capsize = typhoon ? 0.0002 * severity ** 2.5 * small ** 3 * light * light * spell : 0
+  if (roll(context) < capsize) {
+    sinkShip(context, ship, 'Capsized in a typhoon')
+    return 'capsized'
+  }
+  const damage = ensureDamage(ship, model)
+  let told: string | undefined
+  // A typhoon's seas breaking over the bow open her forward plating. Not a gale's: nothing at sea mends it, so a
+  // gale's share would build up voyage after voyage.
+  const bow = model.compartments.find(c => c.section === 0 && c.level === 'hold' && c.side === 'centre') ?? model.compartments.find(c => c.section === 0 && c.level === 'hold')
+  if (bow && typhoon) damage.breach[bow.index] = (damage.breach[bow.index] as number) + 0.0015 * severity * small * spell
+  // What stands on deck is carried away.
+  for (const system of model.systems) {
+    if (system.kind !== 'radar' && system.kind !== 'director' && system.kind !== 'torpedoMount') continue
+    if ((damage.systems[system.index] as number) > 0 && roll(context) < 0.012 * severity * small * spell) {
+      damage.systems[system.index] = 0
+      note(state, damage, `${system.name} carried away by the sea.`)
+      told ??= `${system.name} carried away`
+    }
+  }
+  // The hull strained: plates sprung, frames buckled. A long ship can lose her bow.
+  damage.stormDays = (damage.stormDays ?? 0) + 0.12 * severity * small * spell
+  if (roll(context) < 0.003 * severity * spell) {
+    damage.stormDays += 20
+    note(state, damage, 'Her bow has buckled under the seas.')
+    told = 'her bow buckled'
+  }
+  if (shipClass.aircraft.flightDeck && roll(context) < 0.015 * severity * spell) {
+    damage.deckOutUntil = Math.max(damage.deckOutUntil ?? state.time, state.time) + 2 * 86400
+    damage.stormDays += 10
+    note(state, damage, 'The forward flight deck has folded under the seas.')
+    told = 'the forward flight deck folded'
+  }
+  refresh(context, ship, model, damage)
+  return ship.sunk ? 'capsized' : told
+}
+
 export interface TorpedoHit {
   along: number
   from: 'port' | 'starboard'

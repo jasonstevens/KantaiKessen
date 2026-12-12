@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, onTestFinished } from 'vitest'
 import { applyCommand } from '../command.ts'
 import { benchState } from '../combat/bench.ts'
 import { timeFromGmt } from '../core/clock.ts'
@@ -11,6 +11,7 @@ import { type Position, samplePath } from '../world/geometry.ts'
 import { isLand, segmentIsClear } from '../world/landMask.ts'
 import { findRoute, isOpenSea } from '../world/pathfinding.ts'
 import { loadWorld } from '../world/testWorld.ts'
+import { fixWeather } from '../world/weather.ts'
 import { shipsOnLand } from './onLand.ts'
 import { createWar } from './scenario.ts'
 
@@ -84,6 +85,9 @@ describe('no ship is ever on land', () => {
   })
 
   it('an American task force ordered into Tokyo Bay to Yokosuka: no ship of it on land on the way, there, or in action there', () => {
+    // In fair weather, so the two forces see each other and fight there.
+    fixWeather({ cloud: 0.2, kind: 'cumulus', visibilityNmi: 20, rain: false, fog: false, windKnots: 10, seaState: 3 })
+    onTestFinished(() => fixWeather())
     const state = createWar(world, '1941-12-08', 1)
     state.human = 'allies'
     // Task Force 8, the largest at sea, its tanks kept full so it can make the passage at speed.
@@ -102,8 +106,13 @@ describe('no ship is ever on land', () => {
     expect(there.length).toBeGreaterThan(0)
     const defenders = formTaskForce(state, world, 'japan', 'yokosuka', there, 'Yokosuka defence force')
     expect(typeof defenders).not.toBe('string')
-    expect(playAfloat(state, 2 * 3600)).toEqual([])
-    expect(state.engagements.length + state.taskForces.filter(each => each.battle).length).toBeGreaterThan(0)
+    // They fight there at some time in the two hours, however soon it is over.
+    let fought = false
+    expect(playAfloat(state, 2 * 3600, () => {
+      fought ||= state.engagements.length + state.taskForces.filter(each => each.battle).length > 0
+      return false
+    })).toEqual([])
+    expect(fought).toBe(true)
   }, 300000)
 
   it('a ship conned at the shore is stopped short of it, at a second\'s steps and at a minute\'s', () => {

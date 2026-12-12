@@ -1,15 +1,15 @@
 import type { GeoPermissibleObjects } from 'd3-geo'
-import type { WeatherChart } from '../../sim/chartView.ts'
+import type { StormMark, WeatherChart } from '../../sim/chartView.ts'
 import type { SearchView } from '../../sim/view.ts'
 import { CHART_EAST, CHART_NORTH, CHART_SOUTH, CHART_WEST, chartLon, fromChartLon } from '../../sim/world/extent.ts'
 import { type Position, destination, distanceNmi } from '../../sim/world/geometry.ts'
 import { FAN_DEGREES, type LonLat, type LowVisibility, type Ring, type RulerReading, lostContactReach, lowVisibility, lowVisibilityText, polygon, ringPoints, ringStep, wedgePoints, windAt } from './layers.ts'
 import type { ContactView } from '../../sim/view.ts'
 import type { SphereWeather } from './globeGl.ts'
-import { type CloudFields, cloudDrift, cloudFields } from './cloudMaths.ts'
+import { type CloudFields, type StormPlace, cloudDrift, cloudFields } from './cloudMaths.ts'
 import type { LandPiece } from './land.ts'
 import { moon, moonOverhead, sunOverhead } from '../../sim/world/sky.ts'
-import { type ChartView, placement, projector, visibleArc } from './projection.ts'
+import { type ChartView, chartY, placement, projector, visibleArc } from './projection.ts'
 
 /**
  * Drawing the chart's layers: air searches, range rings, a lost contact's reach, the weather and the ruler. Each
@@ -391,7 +391,20 @@ export function weatherOnSphere(now: WeatherChart, next: WeatherChart | undefine
     moon: moonOverhead(time),
     moonLight: fullMoon ** 1.5,
     land: land && { source: landCoverOf(land), west: CHART_WEST, north: CHART_NORTH, width: CHART_EAST - CHART_WEST, height: CHART_NORTH - CHART_SOUTH },
+    storms: stormsBetween(now, following, following === now ? 0 : Math.min(1, Math.max(0, (time - now.time) / (following.time - now.time)))),
   }
+}
+
+/** The storms as they are between this hour and the next: each moved along between where the two hours have it, and one only in either faded in or out by its cloud's reach. */
+function stormsBetween(now: WeatherChart, next: WeatherChart, mix: number): StormPlace[] {
+  const places: StormPlace[] = []
+  const place = (storm: StormMark, lat: number, lon: number, scale: number): StormPlace => ({ x: lon, y: chartY(lat), lat, eyeNmi: storm.eyeNmi, maxWindNmi: storm.maxWindNmi, cloudNmi: Math.max(1, storm.cloudNmi * scale), hemisphere: storm.hemisphere })
+  for (const storm of now.storms) {
+    const later = next.storms.find(other => other.id === storm.id)
+    places.push(later ? place(storm, storm.lat + (later.lat - storm.lat) * mix, storm.lon + (later.lon - storm.lon) * mix, 1) : place(storm, storm.lat, storm.lon, 1 - mix))
+  }
+  for (const storm of next.storms) if (!now.storms.some(other => other.id === storm.id)) places.push(place(storm, storm.lat, storm.lon, mix))
+  return places
 }
 
 /** Only an area of rain or fog of at least this many points of the grid is named, and no more than this many in view, this far apart. */
@@ -422,6 +435,17 @@ export function drawWeatherMarks(context: CanvasRenderingContext2D, view: ChartV
   const font = '600 10px system-ui, sans-serif'
   context.font = font
   const named: { x: number; y: number }[] = []
+  // Each tropical storm in view is named first, under its eye: what it is and its strongest wind.
+  for (const storm of show.labels ? weather.storms : []) {
+    const at = project(storm.lon, storm.lat)
+    if (!at || at.x < 6 || at.x > width - 6 || at.y < 20 || at.y > height - 30) continue
+    const text = `${storm.windKnots >= 64 ? 'Typhoon' : 'Tropical storm'} · ${Math.round(storm.windKnots / 5) * 5} knots`
+    const wide = context.measureText(text).width
+    const y = at.y + 22
+    named.push({ x: at.x, y })
+    taken.push({ left: at.x - wide / 2 - 3, right: at.x + wide / 2 + 3, top: y - 9, bottom: y + 6 })
+    names.push({ text, x: at.x, y: y + 4, font, rank: WEATHER_NAME_RANK, centre: true })
+  }
   // Those whose whole name fits on the canvas.
   const inView = (show.labels ? areasOf(weather) : [])
     .filter(area => area.cells >= LABELLED_CELLS)
@@ -432,7 +456,7 @@ export function drawWeatherMarks(context: CanvasRenderingContext2D, view: ChartV
     .filter((each): each is typeof each & { at: { x: number; y: number } } => !!each.at && each.at.x - each.wide / 2 > 6 && each.at.x + each.wide / 2 < width - 6 && each.at.y > 20 && each.at.y < height - 20)
     .sort((a, b) => weight(b.area) - weight(a.area))
   for (const { at, text, wide } of inView) {
-    if (named.length >= LABELS_IN_VIEW) break
+    if (named.length >= LABELS_IN_VIEW + weather.storms.length) break
     if (named.some(other => Math.hypot(other.x - at.x, other.y - at.y) < LABELS_APART)) continue
     named.push(at)
     taken.push({ left: at.x - wide / 2 - 3, right: at.x + wide / 2 + 3, top: at.y - 9, bottom: at.y + 6 })

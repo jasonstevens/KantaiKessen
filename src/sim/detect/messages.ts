@@ -43,6 +43,7 @@ export const MESSAGE_KINDS = [
   'squadronReequipped',
   'staffOrder',
   'storesLow',
+  'stormDamage',
   'strikeAttacked',
   'strikeMissed',
   'strikeReturned',
@@ -51,6 +52,7 @@ export const MESSAGE_KINDS = [
   'submarineLost',
   'submarineOnStation',
   'taskForceArrived',
+  'typhoon',
 ] as const
 
 export type MessageKind = (typeof MESSAGE_KINDS)[number]

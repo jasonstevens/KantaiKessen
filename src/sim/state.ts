@@ -10,7 +10,7 @@ import type { Position } from './world/geometry.ts'
 import type { LandMask } from './world/landMask.ts'
 
 /** Raised whenever the shape of the state changes; a save from another format is refused, not converted. */
-export const STATE_FORMAT = 15
+export const STATE_FORMAT = 16
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {
@@ -128,6 +128,10 @@ export interface ShipDamage {
   bombHits: number
   /** A carrier's flight deck is holed and can't work aircraft until this time. */
   deckOutUntil?: SimTime
+  /** Days of yard work heavy weather has made of her hull: sprung plates, buckled frames, a folded flight deck. */
+  stormDays?: number
+  /** When her side was last told of what the weather did to her. */
+  toldStorm?: SimTime
   /** Degrees, positive to starboard. */
   list: number
   /** Metres by the bow, negative by the stern. */
@@ -318,6 +322,8 @@ export interface SimState {
   /** The local day on which each home last flew its morning search or its raid, by its key. */
   airDays: Record<string, number>
   log: LoggedCommand[]
+  /** The tropical storms each side has been told of, by id (`combat/heavyWeather.ts`), while they last. */
+  typhoonsTold?: Record<Side, string[]>
 }
 
 /** What the simulation reads but never changes, and so is not part of a save. */

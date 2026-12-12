@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, onTestFinished } from 'vitest'
 import { applyBombHit, modelOf } from '../combat/damage.ts'
 import { applyCommand } from '../command.ts'
 import { timeFromGmt } from '../core/clock.ts'
@@ -8,6 +8,7 @@ import { advanceSeconds } from '../step.ts'
 import type { Side } from '../unit/taskForce.ts'
 import { buildView } from '../view.ts'
 import { type Position, destination, distanceNmi } from '../world/geometry.ts'
+import { fixWeather } from '../world/weather.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { createWar } from '../war/scenario.ts'
 import { AIR_BENCHES, type AirBench, airBenchState, runAirBench } from './airBench.ts'
@@ -106,6 +107,9 @@ describe('the flight deck cycle', () => {
 
 describe('air search', () => {
   it('finds a force its legs pass over and misses one in the gap between them', () => {
+    // In fair weather: the seed's could hide the force in fog.
+    fixWeather({ cloud: 0.2, kind: 'cumulus', visibilityNmi: 20, rain: false, fog: false, windKnots: 10, seaState: 3 })
+    onTestFinished(() => fixWeather())
     // Four aircraft over a quarter of the circle to the west, 250 miles out.
     const search = (bearing: number, nmi: number): boolean => {
       const state = carriers(600, [['VS-6', 'sbd-3', 4, 'trained']], [])
@@ -506,6 +510,8 @@ describe('the other air benches', () => {
     expect(allies.aircraft).toBeGreaterThan(40)
     expect(allies.aircraft).toBeLessThan(140)
     expect(allies.hits).toBeGreaterThan(4)
-    expect(japan.hits).toBeGreaterThan(4)
+    // Fewer on the Japanese: since the weather came to have the season's squalls over the Solomons (13 December 2026),
+    // they hide the Japanese carriers from some of the American strikes, about four hits in five wars from nine.
+    expect(japan.hits).toBeGreaterThan(2)
   }, 60_000)
 })

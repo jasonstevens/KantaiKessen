@@ -5,7 +5,7 @@ import type { Weather } from '../world/weather.ts'
 import { horizonNmi, lookoutHeightM, radarRangeNmi, sightingRanges } from './sighting.ts'
 
 const SAVO_ISLAND = { lat: -9.13, lon: 159.82 }
-const CLEAR: Weather = { cloud: 0.2, visibilityNmi: 20, rain: false, fog: false, windKnots: 8, windFrom: 100, seaState: 2 }
+const CLEAR: Weather = { cloud: 0.2, kind: 'cumulus', visibilityNmi: 20, rain: false, fog: false, windKnots: 8, windFrom: 100, seaState: 2, pressureHpa: 1013 }
 const METRES_PER_NMI = 1852
 
 describe('sighting ranges', () => {

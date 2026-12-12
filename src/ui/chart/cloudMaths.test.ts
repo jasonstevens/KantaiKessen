@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { weatherChart } from '../../sim/chartView.ts'
 import { timeFromGmt } from '../../sim/core/clock.ts'
 import { CHART_EAST, CHART_NORTH, CHART_SOUTH, CHART_WEST } from '../../sim/world/extent.ts'
-import { CLOUD_OPACITY, DRIFT_SECONDS, cloudDrift, cloudFields, cloudThinning, coverAt, readAt } from './cloudMaths.ts'
+import { CLOUD_OPACITY, DRIFT_SECONDS, type StormPlace, cloudDrift, cloudFields, cloudThinning, coverAt, readAt } from './cloudMaths.ts'
 import { chartY } from './projection.ts'
 
 /** A spread of places over an area, the same each run. */
@@ -69,8 +69,9 @@ describe('the cloud as drawn', () => {
     const rms = (list: number[]): number => Math.sqrt(list.reduce((sum, each) => sum + each * each, 0) / list.length)
     const tens = errors(10)
     const sixes = errors(6)
-    // Every 10° box within 0.12 of the weather's mean cloud, 6° boxes within 0.06 on the whole, and no lean either way.
-    for (const error of tens) expect(Math.abs(error)).toBeLessThan(0.12)
+    // Every 10° box within 0.15 of the weather's mean cloud (the weather's own patches of cloud and clear are as large as
+    // the drawn ones, so a box can fall on more of one), 6° boxes within 0.06 on the whole, and no lean either way.
+    for (const error of tens) expect(Math.abs(error)).toBeLessThan(0.15)
     expect(rms(sixes)).toBeLessThan(0.06)
     expect(Math.abs(sixes.reduce((sum, each) => sum + each, 0) / sixes.length)).toBeLessThan(0.02)
   })
@@ -96,6 +97,30 @@ describe('the cloud as drawn', () => {
       }
     }
     expect(foggy).toBeGreaterThan(0)
+  })
+
+  it('winds a typhoon\'s cloud into bands about a clear eye, and covers as much of the sky about it as the weather says', () => {
+    const storm: StormPlace = { x: 140, y: chartY(18), lat: 18, eyeNmi: 15, maxWindNmi: 25, cloudNmi: 400, hemisphere: 1 }
+    const at = (east: number, north: number) => {
+      const lat = 18 + north / 60
+      return { x: 140 + east / 60 / Math.cos((18 * Math.PI) / 180), y: chartY(lat), lat, footprint: 0.01 }
+    }
+    const kinds = [0, 0.25, 0.75, 0]
+    for (let angle = 0; angle < 360; angle += 30) {
+      const radians = (angle * Math.PI) / 180
+      expect(coverAt({ cloud: 1, fog: 0, kinds, wind: [0, 0] }, at(8 * Math.sin(radians), 8 * Math.cos(radians)), drift, [storm]).cloud).toBe(0)
+      expect(coverAt({ cloud: 1, fog: 0, kinds, wind: [0, 0] }, at(30 * Math.sin(radians), 30 * Math.cos(radians)), drift, [storm]).cloud).toBeCloseTo(1, 6)
+    }
+    // In its bands, out to its cloud's edge, as much of the sky covered as the weather has.
+    let sum = 0
+    let count = 0
+    for (let index = 0; index < 4000; index++) {
+      const nmi = 60 + ((index * 0.618034) % 1) * 300
+      const radians = ((index * 0.7548777) % 1) * 2 * Math.PI
+      sum += coverAt({ cloud: 0.6, fog: 0, kinds, wind: [0, 0] }, at(nmi * Math.sin(radians), nmi * Math.cos(radians)), drift, [storm]).cloud
+      count++
+    }
+    expect(Math.abs(sum / count - 0.6)).toBeLessThan(0.05)
   })
 
   it('is at most 70% opaque zoomed out and thins as the chart zooms in', () => {

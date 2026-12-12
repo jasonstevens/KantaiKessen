@@ -18,8 +18,8 @@ Each step ends in something that runs. Steps 3b and 5 to 8 can go to parallel se
    splitting task forces, fuel and refuelling. Runs: sail the fleet about the Pacific on either side.
 5. **Detection.** Weather, sun and moon, visual and radar spotting, contacts, the fog-of-war view, the message log
    and intelligence panel. Tests: sighting ranges by day, night and moon against recorded cases. Its weather is
-   generated for now (the user's call, 4 December 2026: "Use simple generated weather in its place for now, and
-   roadmap real weather for later"); the recorded weather is "Real weather" under "Roadmapped for later".
+   generated, each war's own from its seed, with fronts, seasons and typhoons; the recorded weather of 1941 to 1945
+   is not wanted (the user's call, 13 December 2026: "We're in an alternate Earth anyway"; `doc/simulation/weather.md`).
 6. **Surface battle.** Engagement bubbles, ship kinematics, formations, fire control, gunnery, penetration,
    torpedoes, compartments, stability, flooding, fire, ship systems, damage control and its panel, battle zoom
    drawing, battle orders, the captain's conn, ship and task force AI. Tests: each model alone, and the benches of `doc/verification.md`.
@@ -160,14 +160,12 @@ Each step ends in something that runs. Steps 3b and 5 to 8 can go to parallel se
     user.
     The user owns a book of her detailed plans (5 December 2026: "we can come back to this later"): she is to be
     redone from those when they take it up, so nothing more is spent on the line drawing meanwhile.
-- **Real weather.** Replace the generated weather with the war's own, in the layers `doc/simulation/weather.md`
-  sets out: the ERA5 reanalysis for 1941 to 1945 cut to the chart, the typhoon tracks of IBTrACS over it, and
-  conditions recorded in action reports over those. The user has a Copernicus licence for ERA5; the download needs
-  their key in `~/.cdsapirc` (which they put there themselves) and the licence terms checked before the files are
-  committed. Other sources weighed, should ERA5 not serve: NOAA's 20th Century Reanalysis (20CRv3, no account,
-  public domain), ERA-20C and CERA-20C, the ARCO copy of ERA5 on Google's cloud, and the ship observations of
-  ICOADS. The simulation asks for weather only through `weatherAt(seed, time, position)` in
-  `src/sim/world/weather.ts`, so the record goes in behind that with nothing else changed.
+- **The staff's weather forecast** (the user's call, 13 December 2026: "Put the forecast on backlog. That's a whole
+  new mechanic. I don't know if we want that yet."). Not decided that it is wanted. As proposed: each side's staff
+  would issue a forecast of the weather ahead, from what its ships, bases and aircraft report, wrong by more the
+  further ahead and the fewer the reports, so a commander plans a strike or a passage on the forecast rather than
+  on the weather itself, and a typhoon could be met unwarned. Today the player and the staff see the weather as it
+  is.
 - **Smooth ship movement on the chart** (the user's call, 12 December 2026: "let's get ship smoothing added to the
   list to do later"). The chart draws each ship where the last view put her and nothing between views, so with the
   theatre tick at 60 seconds a ship jumps once a second at "1 min a second" and once a minute at "1 s a second";
@@ -231,7 +229,6 @@ this list when it is fixed.
     2026 ("The forces list sorted by kind" in `doc/interface.md`).
 - **Step 5, detection:** done for ships and bases, with generated weather. Each side sees of the other only its
   contacts. Still to come in it, with the steps that bring what they need:
-  - Real weather ("Roadmapped for later").
   - Sighting from the air and by submarines, and their contact reports' errors and delays (steps 7 and 8).
   - Gun flashes, fires, searchlights and star shell lighting ships up; radar blinded by land behind the target and
     its reliability (step 6).

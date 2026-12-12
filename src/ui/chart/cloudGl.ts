@@ -31,17 +31,32 @@ uniform vec2 uSun;
 uniform vec2 uMoon;
 uniform float uMoonLight;
 uniform float uThin;
+// The storms: their eyes in chart longitude and Mercator ordinate, their latitude and hemisphere; and their eyes',
+// strongest winds' and cloud's radii in nautical miles.
+uniform vec4 uStorm[STORMS_DRAWN];
+uniform vec4 uStormSize[STORMS_DRAWN];
+uniform int uStorms;
 out vec4 colour;
 
 const float CLOUD_OPACITY = 0.7;
 
-// The weather's grid at a place in grid units, eased between its four points: cloudMaths.ts's readGrid.
+// The weather's grid at a place in grid units, on a cubic B-spline through its sixteen nearest points, read as four
+// of the GPU's own blends of four: cloudMaths.ts's readGrid.
 vec4 readGrid(sampler2D grid, vec2 at) {
   vec2 g = clamp(at, vec2(0.0), uGridSize - 1.0);
-  vec2 base = min(floor(g), uGridSize - 2.0);
-  vec2 f = g - base;
-  f = f * f * (3.0 - 2.0 * f);
-  return texture(grid, (base + 0.5 + f) / uGridSize);
+  vec2 base = floor(g);
+  vec2 t = g - base;
+  vec2 t2 = t * t;
+  vec2 t3 = t2 * t;
+  vec2 w0 = (1.0 - t) * (1.0 - t) * (1.0 - t) / 6.0;
+  vec2 w1 = (3.0 * t3 - 6.0 * t2 + 4.0) / 6.0;
+  vec2 w2 = (-3.0 * t3 + 3.0 * t2 + 3.0 * t + 1.0) / 6.0;
+  vec2 w3 = t3 / 6.0;
+  vec2 g0 = w0 + w1;
+  vec2 g1 = w2 + w3;
+  vec2 low = (base - 1.0 + w1 / g0 + 0.5) / uGridSize;
+  vec2 high = (base + 1.0 + w3 / g1 + 0.5) / uGridSize;
+  return clamp(g0.y * (g0.x * texture(grid, low) + g1.x * texture(grid, vec2(high.x, low.y))) + g1.y * (g0.x * texture(grid, vec2(low.x, high.y)) + g1.x * texture(grid, high)), 0.0, 1.0);
 }
 
 // A body overhead at (degrees east of the frame's centre, latitude), seen from here: its direction east, north and up.
@@ -62,6 +77,28 @@ float billow(float values[OCTAVES], float shown[OCTAVES]) {
     weight += w;
   }
   return weight > 0.0 ? sum / weight : 0.5;
+}
+
+// Where a place's detail is read about the storms, wound into spiral bands, and how much cloud their eyes leave:
+// cloudMaths.ts's stormBend.
+vec3 stormBend(vec2 p, float lat) {
+  vec2 bent = p;
+  float clear = 1.0;
+  float c = cos(lat * RADIANS);
+  for (int index = 0; index < STORMS_DRAWN; index++) {
+    if (index >= uStorms) break;
+    vec4 storm = uStorm[index];
+    vec4 size = uStormSize[index];
+    vec2 local = vec2(p.x - storm.x, -(p.y - storm.y)) * c * 60.0;
+    float nmi = length(local);
+    if (nmi >= size.z) continue;
+    float bands = BANDS_OUT * size.y;
+    float angle = storm.w * SPIRAL_TURN * log(min(max(nmi, size.y), bands) / size.y) * (1.0 - smoothstep(bands, UNWIND * bands, nmi));
+    vec2 turned = vec2(local.x * cos(angle) - local.y * sin(angle), local.x * sin(angle) + local.y * cos(angle));
+    bent = vec2(storm.x + turned.x / (c * 60.0), storm.y - turned.y / (c * 60.0));
+    if (size.x > 0.0) clear = min(clear, smoothstep(0.85 * size.x, 1.25 * size.x, nmi));
+  }
+  return vec3(bent, clear);
 }
 
 struct Layer {
@@ -86,7 +123,7 @@ Layer layerAt(vec2 p, vec2 wind, float perKnot, float seconds, vec2 offset, floa
     layer.fog[octave] = 0.0;
     layer.fogShown[octave] = 0.0;
   }
-  if (cirrus) octaves(warped, footprint, CLOUD_SEED + 20, CIRRUS_STRETCH, along, layer.cirrus, layer.cirrusShown);
+  if (cirrus) streaks(warped, footprint, CLOUD_SEED + 20, along, layer.cirrus, layer.cirrusShown);
   if (fog) octaves(at, footprint, FOG_SEED, 1.0, vec2(1.0, 0.0), layer.fog, layer.fogShown);
   return layer;
 }
@@ -118,7 +155,8 @@ void main() {
   vec4 fields = mix(readGrid(uFields0, gb), readGrid(uFields1, gb), uHourMix);
   vec4 kinds = mix(readGrid(uKinds0, gb), readGrid(uKinds1, gb), uHourMix);
   vec2 wind = mix(readGrid(uFlow0, g), readGrid(uFlow1, g), uHourMix).xy * 255.0 - 128.0;
-  float c = mix(readGrid(uFields0, g).r, readGrid(uFields1, g).r, uHourMix);
+  vec3 storm = stormBend(p, lat);
+  float c = mix(readGrid(uFields0, g).r, readGrid(uFields1, g).r, uHourMix) * storm.z;
   float rain = fields.g;
   float fogShare = fields.b;
   float perKnot = 1.0 / 3600.0 / 60.0 / cos(lat * RADIANS);
@@ -148,8 +186,8 @@ void main() {
   vec2 weights = uDrift.zw;
   bool cirrus = kinds.a > 0.0;
   bool fog = fogShare > 0.0;
-  Layer a = layerAt(p, wind, perKnot, uDrift.x, uOffsets.xy, footprint, cirrus, fog, along);
-  Layer b = layerAt(p, wind, perKnot, uDrift.y, uOffsets.zw, footprint, cirrus, fog, along);
+  Layer a = layerAt(storm.xy, wind, perKnot, uDrift.x, uOffsets.xy, footprint, cirrus, fog, along);
+  Layer b = layerAt(storm.xy, wind, perKnot, uDrift.y, uOffsets.zw, footprint, cirrus, fog, along);
 
   // Each kind's cover and depth, by its share.
   float cloud = 0.0;
@@ -190,16 +228,17 @@ void main() {
   float heap = (weights.x * billow(a.main, a.mainShown) + weights.y * billow(b.main, b.mainShown)) / max(1e-6, weights.x + weights.y);
   float rainCore = rain * smoothstep(0.45, 0.95, depth) * (0.6 + 0.4 * heap);
 
-  // The cloud's height, for its shading: deeper inside is higher, and so are its lumps.
-  float rise = depth * 0.6 + heap * 0.35 * (kinds.r + kinds.b) * depth + rainCore * 0.4;
-  vec2 slopeScreen = vec2(dFdx(rise), dFdy(rise));
-  // From the canvas's x and y to east and north, through how the place moves across the canvas.
-  mat2 jacobian = mat2(dFdx(p), dFdy(p));
-  vec2 slopeMercator = abs(determinant(jacobian)) > 1e-14 ? inverse(transpose(jacobian)) * slopeScreen : vec2(0.0);
-  vec2 slope = vec2(slopeMercator.x, -slopeMercator.y) * footprint * 1.6;
-  vec3 normal = normalize(vec3(-slope, 1.0));
-  float lit = clamp(0.97 + 0.8 * dot(normal.xy, sun.xy) + 0.2 * (normal.z - 1.0), 0.6, 1.12);
-  float moonShade = clamp(0.95 + 0.8 * dot(normal.xy, moon.xy), 0.6, 1.1);
+  // Its shading, never from the screen's own derivatives, which the GPU takes over blocks of two pixels by two and
+  // so drew the light in squares. The systems are lit on the side towards the sun and shaded on the far side, from
+  // how the weather's cloud rises that way, a smooth read of the grid; the lumps are bright on their tops, deeper
+  // inside brighter still.
+  vec2 sunWay = length(sun.xy) > 1e-4 ? normalize(sun.xy) : vec2(0.0);
+  vec2 moonWay = length(moon.xy) > 1e-4 ? normalize(moon.xy) : vec2(0.0);
+  float towardsSun = day <= 0.0 ? c : mix(readGrid(uFields0, g + vec2(sunWay.x, -sunWay.y) * 0.6).r, readGrid(uFields1, g + vec2(sunWay.x, -sunWay.y) * 0.6).r, uHourMix);
+  float towardsMoon = moonLit <= 0.0 ? c : mix(readGrid(uFields0, g + vec2(moonWay.x, -moonWay.y) * 0.6).r, readGrid(uFields1, g + vec2(moonWay.x, -moonWay.y) * 0.6).r, uHourMix);
+  float lumps = (heap - 0.5) * 0.22 * (kinds.r + kinds.b + 0.4 * kinds.g) + (depth - 0.5) * 0.1;
+  float lit = clamp(0.97 + 0.9 * (c - towardsSun) * length(sun.xy) + lumps, 0.6, 1.12);
+  float moonShade = clamp(0.95 + 0.9 * (c - towardsMoon) * length(moon.xy) + lumps, 0.6, 1.1);
 
   // Its light: the sun's, warm near the day's edge; the moon's, cold and dim; and a little from the sky.
   float warm = (1.0 - smoothstep(1.0, 14.0, sunHeight)) * day;

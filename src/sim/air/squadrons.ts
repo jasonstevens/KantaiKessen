@@ -6,6 +6,7 @@ import { hasStrip } from '../logistics/supply.ts'
 import type { BaseState, ShipState, SimState, World } from '../state.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
 import type { Position } from '../world/geometry.ts'
+import { flyingWeather, weatherAt } from '../world/weather.ts'
 import type { Flight, FlightPhase, Home, Squadron } from './types.ts'
 
 /** How much better or worse than a trained crew one of each experience flies, fights and bombs. */
@@ -171,6 +172,10 @@ const DECK_LIST_DEGREES = 8
  * coming down: a cratered field still can, between the holes.
  */
 export function cannotOperate(state: SimState, world: World, info: HomeInfo, aircraft: Aircraft, landing = false): string | undefined {
+  if (!landing) {
+    const weather = weatherAt(state.seed, state.time, info.position)
+    if (!flyingWeather(weather)) return weather.typhoon === undefined ? 'The wind there is at storm force: nothing can fly.' : 'A typhoon\'s gales are blowing there: nothing can fly.'
+  }
   if (info.kind === 'base') {
     if (fromWater(aircraft)) return info.record.airfield?.seaplanes || tended(state, world, info.base.id, info.side) ? undefined : 'Seaplanes can\'t work from there without a tender.'
     if (!info.record.airfield) return 'There is no airfield there.'

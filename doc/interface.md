@@ -154,7 +154,7 @@
   - The sheets: "Orders" has "Mission", "Speed (knots)", the route and "Clear route", landing troops and a
     submarine's patrol; "Air operations" a column for each carrier; "Flight deck" each carrier under her name, her deck drawn at the left, "In the hangar" in a column of its own with a line for each type, and the rest of the cycle in a third, the sheet one height whichever carrier it is; each aircraft is drawn in the shape of its role as well as its colour (`src/ui/symbols/RoleSymbol.tsx`); "Ships"
     the full list, with ticking ships to detach; "Supply" cargo, troops, small craft in company, "Top speed",
-    "Fuel" and "Range"; "Conditions" position, local time, light, weather, visibility and wind.
+    "Fuel" and "Range"; "Conditions" position, local time, light, weather ("Typhoon, 110 knots" inside a tropical storm), visibility and wind.
   - The icons are solid silhouettes (`src/ui/symbols/FunctionIcon.tsx`), of the period (the user's call):
     dividers, a Dauntless from above, Enterprise with aircraft on deck, Nagato, two shells and a drum, sun and
     cloud over waves. Their sources are in `art/silhouettes/README.md`.
@@ -825,12 +825,19 @@ Layers panel). Each is drawn true on the sphere, on the flat chart and the globe
     detail is smaller than a pixel the place is drawn at its expected cover instead, so the share holds at every
     zoom. Bright lumpy cores only where it rains; fog only where there is fog, a flat grey sheet on the sea and never
     on land. `cloudMaths.ts` holds the same maths in TypeScript, and its tests hold the picture to the war's weather:
-    every 10° box within 0.12 of its mean cloud, 6° boxes within 0.06 on the whole, no lean either way, an even sky of
+    every 10° box within 0.15 of its mean cloud, 6° boxes within 0.06 on the whole, no lean either way, an even sky of
     any kind within 0.04 of its figure, clear clear and overcast covered, at every zoom.
-  - **Its look:** white, textured cloud with detail at every zoom, from octaves of noise bent by a smooth warp, the
-    kinds told apart as far as the weather tells them: small cumulus where it is broken, a smooth deck where the sky
-    is thick, heaped convective cloud with bright tops where it rains, and thin cirrus drawn out along the wind. Its
-    edges are firm beside clear air. It is lit from the sun's side and shaded on the far side, throws a soft shadow on
+  - **Its look:** white, textured cloud with detail at every zoom, from octaves of noise bent by a smooth warp, each
+    kind as the weather names it (`doc/simulation/weather.md`): small cumulus in the trades and behind fronts, a
+    smooth deck in a front's shield and off the Americas' west coasts, heaped convective cloud with bright tops in
+    the ITCZ, the monsoon and squalls, and thin cirrus drawn out along the wind ahead of a front. A tropical storm's
+    cloud is wound into spiral bands about its centre (anticlockwise in the north, clockwise in the south), out to
+    about five times its strongest wind's radius and easing off beyond, with a clear eye at typhoon strength; the
+    view carries each storm's place and size, so the spiral is drawn sharp, not from the one-degree grid. A test
+    holds the eye clear, the wall covered and the bands' cover to the weather's within 0.05. Its edges are soft and
+    wispy, wider zoomed out, and its finest detail is never under about eight pixels across, so nothing is drawn at
+    the scale of a pixel. Each system is lit on its side towards the sun and shaded on the far side, its lumps bright
+    on their tops; it throws a soft shadow on
     the sea and land towards the night, is warm at the day's edge, and by night is dim and grey under the moon (by its
     phase and height) and hardly to be seen without it, before the night darkens it with the sea. Its detail drifts
     with the wind, in two layers faded one into the other every four hours of the war so it never jumps; the cover
@@ -839,10 +846,18 @@ Layers panel). Each is drawn true on the sphere, on the flat chart and the globe
   - **Readable:** at most 70% opaque zoomed out, thinning as the chart zooms in (to about a quarter of that at the
     battle view), so close in ships and coast read clearly under a hint of cloud and shadow. Everything drawn over
     the weather before still lies over it.
+  - **No squares** (13 December 2026, after the first version showed blocky mottling zoomed out): the weather's grid
+    is read on a cubic B-spline, smooth in value and slope, not eased between four points (which left a plateau on
+    each degree that the cloud's threshold drew as a square); the noise's lattice is bent by its coarser octaves, so
+    its cells never show as squares; cirrus is drawn out along four fixed ways blended by the wind, not turned to
+    each place's wind about the chart's origin (which swept the noise round into rings where the wind veered); and
+    the shading never uses the screen's derivatives, which the GPU takes over blocks of two pixels by two.
   - It is drawn at a CSS pixel's resolution (half the canvas's on a screen of two device pixels to one) and laid
-    over the terrain smoothly enlarged; the pass costs about 1.2 to 2 ms of the graphics card's time on an M4 Pro.
+    over the terrain smoothly enlarged; the pass costs about 1.7 to 4.5 ms of the graphics card's time on an M4 Pro,
+    the most close in.
   - Only the few areas of rain or fog in view that matter most (the larger and the worse to see in) are named, at
-    most three and well apart, "Rain · visibility 3 nmi", written after every other name on the chart so none lies
+    most three and well apart, "Rain · visibility 3 nmi", and every tropical storm in view under its eye, "Typhoon ·
+    135 knots" or "Tropical storm · 45 knots", written after every other name on the chart so none lies
     over a force's, a base's or a contact's ("Weather labels"). Wind arrows lie on a grid of whole degrees, about 115
     px apart, with the knots beside each ("Wind", off to start). The cloud lies under the night; its names and
     arrows lie over the night, and all of it under everything else drawn on the sea. The view carries the weather on

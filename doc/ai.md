@@ -121,6 +121,17 @@ Japan's first counter-landing already made, to take Tulagi, and Japan walked bac
 "Headless wars as run"). Holding every newly taken base, in whole or by half, was tried first and stalled Japan's
 opening, which goes down the Indies with the same detachments.
 
+### Typhoons
+
+Added 13 December 2026 (`src/sim/ai/weatherAvoid.ts`). Each hour the staff looks a day ahead, every two hours along
+the way, at each force it runs and each tropical storm, both held at their present course and speed. Where a force
+would come within 120 nmi of a storm's gales (and never nearer than 270 nmi of its eye), the staff turns it away: it
+tries courses away from the storm, 40° and 80° either side, to a point about 200 nmi beyond that, by sea, scores
+each by how close it would still pass and favours the storm's navigable semicircle (its left in the north, right in
+the south), and sends the force there and then on to where it was going. On the player's side, a force the staff
+runs that is turned away is told ("turned away from a typhoon in its path."). Forces the player commands are the
+player's to keep clear: the messages warn of each storm.
+
 ### Carrier battles
 
 Both navies sought the other's carriers: Japan to destroy them, the Americans to meet each advance with theirs.

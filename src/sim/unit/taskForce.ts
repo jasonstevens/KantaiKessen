@@ -108,6 +108,9 @@ export interface TaskForce {
   staff?: boolean
   /** What the staff has it doing. */
   mission?: Mission
+  /** The tropical storm whose gales it is in, by id, and the one the staff has it steering clear of. */
+  inTyphoon?: string
+  avoiding?: string
 }
 
 /** What a task force's ships carry between them. */

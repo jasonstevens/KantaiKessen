@@ -13,5 +13,6 @@ export function describeLight(conditions: Conditions): string {
 /** "Overcast, rain" */
 export function describeWeather(weather: Weather): string {
   const sky = weather.cloud < 0.2 ? 'Clear' : weather.cloud < 0.5 ? 'Scattered cloud' : weather.cloud < 0.85 ? 'Broken cloud' : 'Overcast'
+  if (weather.typhoon !== undefined) return `Typhoon, ${weather.windKnots} knots`
   return weather.fog ? `${sky}, fog` : weather.rain ? `${sky}, rain` : sky
 }

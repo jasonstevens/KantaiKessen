@@ -1,9 +1,11 @@
 import { dayOfWar } from './war/score.ts'
 import { dayOfTheatre, hourOfMissions } from './ai/theatre.ts'
+import { hourOfTyphoonAvoidance } from './ai/weatherAvoid.ts'
 import { airStep } from './air/air.ts'
 import { dayOfAirArrivals } from './air/arrivals.ts'
 import { dayOfReplacements } from './air/replacements.ts'
 import { battleStep, damageTick, updateEngagements } from './combat/engagement.ts'
+import { HEAVY_WEATHER_SECONDS, heavyWeatherStep, hourOfTyphoons } from './combat/heavyWeather.ts'
 import { dayOfPatrols, hourOfPatrols, hourOfSubmarines, submergedKnots } from './combat/submarine.ts'
 import { DETECT_EVERY_SECONDS, detect } from './detect/contacts.ts'
 import { tell } from './detect/messages.ts'
@@ -44,6 +46,7 @@ function theatre(state: SimState, world: World): void {
   moveFlotillas(state, world, THEATRE_TICK_SECONDS)
   airStep(state, world, THEATRE_TICK_SECONDS)
   if (state.time % DETECT_EVERY_SECONDS === 0) detect(state, world)
+  if (state.time % HEAVY_WEATHER_SECONDS === 0) heavyWeatherStep(state, world)
   if (state.time % 3600 === 0) {
     updateShips(state, world.data)
     for (const ship of hourOfCanal(state, world)) addAirGroup(state, world.data, ship)
@@ -58,6 +61,8 @@ function theatre(state: SimState, world: World): void {
     hourOfLandings(state, world)
     hourOfFlotillas(state, world)
     hourOfMissions(state, world)
+    hourOfTyphoonAvoidance(state, world)
+    hourOfTyphoons(state, world)
     if (state.time % SECONDS_PER_DAY === 0) {
       dayOfSupply(state, world)
       dayOfLand(state, world)

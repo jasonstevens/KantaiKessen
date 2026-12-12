@@ -74,6 +74,7 @@ export function describeMessage(message: MessageView): string {
     case 'signalsIntelligence': return message.detail ?? 'Signals intelligence has come in.'
     case 'squadronReequipped': return `${home}: ${message.detail}`
     case 'staffOrder': return message.detail ?? 'The staff has given an order.'
+    case 'stormDamage': return `Storm damage: ${message.detail ?? 'a ship has been damaged by the weather.'}`
     case 'storesLow': return `${message.baseName ?? 'A base'} is out of supplies: its garrison is going hungry.`
     case 'strikeAttacked': return `${home}'s strike has attacked${message.contactId === undefined ? '' : ` contact ${message.contactId}`}. ${message.detail}`
     case 'strikeMissed': return `${home}'s strike found nothing where it was sent and is coming back.${message.detail ? ` ${message.detail}` : ''}`
@@ -83,6 +84,7 @@ export function describeMessage(message: MessageView): string {
     case 'submarineLost': return `${shipName(message)} is overdue and must be presumed lost${message.detail ? ` (${message.detail})` : ''}.`
     case 'submarineOnStation': return `${shipName(message)} is on station.`
     case 'taskForceArrived': return `${message.taskForceName} has reached the end of its route.`
+    case 'typhoon': return message.detail ?? 'A typhoon is near.'
   }
 }
 
@@ -131,6 +133,7 @@ export const GROUP_OF: Record<MessageView['kind'], MessageGroup> = {
   squadronReequipped: 'air',
   staffOrder: 'movement',
   storesLow: 'bases',
+  stormDamage: 'damage',
   strikeAttacked: 'air',
   strikeMissed: 'air',
   strikeReturned: 'air',
@@ -139,6 +142,7 @@ export const GROUP_OF: Record<MessageView['kind'], MessageGroup> = {
   submarineLost: 'submarines',
   submarineOnStation: 'submarines',
   taskForceArrived: 'movement',
+  typhoon: 'movement',
 }
 
 /** What each kind is called in "Alert settings". One per line, in name order. */
@@ -180,6 +184,7 @@ export const KIND_LABELS: Record<MessageView['kind'], string> = {
   squadronReequipped: 'Squadron re-equipped',
   staffOrder: 'Order from the staff',
   storesLow: 'Stores low',
+  stormDamage: 'Storm damage',
   strikeAttacked: 'Strike attacks its target',
   strikeMissed: 'Strike finds nothing',
   strikeReturned: 'Strike returned',
@@ -188,6 +193,7 @@ export const KIND_LABELS: Record<MessageView['kind'], string> = {
   submarineLost: 'Submarine lost',
   submarineOnStation: 'Submarine on station',
   taskForceArrived: 'Task force arrived',
+  typhoon: 'Typhoon',
 }
 
 /** How much a message matters: the log marks each by it. */
@@ -232,6 +238,7 @@ export const WEIGHT_OF: Record<MessageView['kind'], MessageWeight> = {
   squadronReequipped: 'routine',
   staffOrder: 'routine',
   storesLow: 'notable',
+  stormDamage: 'urgent',
   strikeAttacked: 'notable',
   strikeMissed: 'notable',
   strikeReturned: 'routine',
@@ -240,4 +247,5 @@ export const WEIGHT_OF: Record<MessageView['kind'], MessageWeight> = {
   submarineLost: 'urgent',
   submarineOnStation: 'routine',
   taskForceArrived: 'routine',
+  typhoon: 'notable',
 }

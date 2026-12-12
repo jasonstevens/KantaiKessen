@@ -1,7 +1,7 @@
 import { CHART_EAST, CHART_NORTH, CHART_SOUTH, CHART_WEST } from '../../sim/world/extent.ts'
 import type { Position } from '../../sim/world/geometry.ts'
 import { CLOUD_MAIN_GLSL } from './cloudGl.ts'
-import { CLOUD_MATHS_GLSL, type CloudDrift, type CloudFields, NOISE_SIZE, cloudThinning, noiseLattice } from './cloudMaths.ts'
+import { CLOUD_MATHS_GLSL, type CloudDrift, type CloudFields, NOISE_SIZE, STORMS_DRAWN, type StormPlace, cloudThinning, noiseLattice } from './cloudMaths.ts'
 import { DUSK_FROM, DUSK_TO, MASK_GUTTER, MASK_TILE, MORPH_STEPS, NIGHT_COLOUR, NIGHT_DARKNESS, maskGrid, maskLevel, maskRect } from './globeMaths.ts'
 import type { LandPiece } from './land.ts'
 import { type LandMesh, landMesh } from './landMesh.ts'
@@ -69,6 +69,8 @@ export interface SphereWeather {
   moonLight: number
   /** The land's cover, for fog to lie on the sea alone: a picture with the land opaque, its north-west corner in chart longitude and latitude, and its size in degrees. */
   land: { source: HTMLCanvasElement; west: number; north: number; width: number; height: number } | undefined
+  /** The tropical storms, where they are at this moment, for their bands and eyes. */
+  storms: readonly StormPlace[]
 }
 
 /** What the sphere's shader draws, each over the last: sea and the polar caps, land and coast, cloud, night. */
@@ -917,6 +919,12 @@ function drawCloud(made: Renderer, weather: SphereWeather, view: ChartView, fram
   set2('uMoon', ...relative(weather.moon))
   set1('uMoonLight', weather.moonLight)
   set1('uThin', cloudThinning(view.camera.scale))
+  const storms = weather.storms.slice(0, STORMS_DRAWN)
+  gl.uniform1i(uniform(gl, cloud, 'uStorms'), storms.length)
+  if (storms.length > 0) {
+    gl.uniform4fv(uniform(gl, cloud, 'uStorm'), storms.flatMap(storm => [storm.x, storm.y, storm.lat, storm.hemisphere]))
+    gl.uniform4fv(uniform(gl, cloud, 'uStormSize'), storms.flatMap(storm => [storm.eyeNmi, storm.maxWindNmi, storm.cloudNmi, 0]))
+  }
   // Each grid on a texture unit of its own, after the terrain's.
   const units: [string, string, Uint8Array][] = [
     ['uFields0', `${weather.now.key}/fields`, weather.now.packed.fields],

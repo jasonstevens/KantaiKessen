@@ -19,11 +19,11 @@ from GNB II's files. Rough counts:
 | `flotillas/` | flotilla | 170 | craft, count, base, the start date it is there for or the day it arrives |
 | `merchants/` | stock of merchant ships | 250 | class, count, base, the start date it is there for or the day it arrives |
 | `crews/` | navy and date | 20 | gunnery, night fighting, radar, pilots, damage control training and equipment |
-| `weather/` | month, and recorded fix | 45 months | reanalysis grids, typhoon tracks, recorded conditions with sources |
 | `scenarios/` | start date | 2 | every ship's position, task force and condition; air groups; stocks; reinforcements and withdrawals |
 
 As compiled so far: 267 classes, 2,228 ships, 236 bases, 218 ground units, 17 craft, 167 flotillas and 251 stocks of
-merchant ships; `crews/` and `weather/` are not begun.
+merchant ships; `crews/` is not begun. There is no `weather/`: the weather is each war's own, generated
+(`doc/simulation/weather.md`).
 
 - **Navies:** Japan, the United States, Britain, Australia, New Zealand and the Netherlands. Named ships from
   destroyers and destroyer escorts up, plus submarines; merchant ships are unnamed ships of a class, and smaller

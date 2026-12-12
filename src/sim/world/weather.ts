@@ -1,16 +1,25 @@
 import type { SimTime } from '../core/clock.ts'
+import { basePressure, baseCloud, clamp, fogClimate, landShare, monsoon, northernSummer, smooth, stratusDeck, troughLat } from './climate.ts'
+import { chartLon } from './extent.ts'
 import type { Position } from './geometry.ts'
+import { field } from './noise.ts'
+import { type System, systemsAt } from './systems.ts'
+import { type Typhoon, typhoonsAt, vortexWind } from './typhoons.ts'
 
 /**
- * The weather at a time and place. For now it is generated: smooth fields made from the war's seed, shaped by a
- * rough climate (trade winds and showers in the tropics, westerlies, cloud and fog in high latitudes). It stands in
- * for the war's recorded weather, which replaces it (`doc/simulation/weather.md`, `doc/build-order.md`). It is a
+ * The weather at a time and place (`doc/simulation/weather.md`). Each war's weather is its own, made from its seed:
+ * lows with their fronts and the highs between them moving over the season's climate, the equatorial trough and the
+ * monsoons, stratus and fog where the cold currents run, and typhoons in their waters and months. The wind follows
+ * the pressure, the sea follows the wind, and cloud, rain, fog and visibility are placed by the systems. It is a
  * function of the seed, time and place alone, so nothing of it is kept in the state, and it doesn't depend on what
- * the fleets do.
+ * the fleets do. No war's weather is history's (the user's call, 13 December 2026: "We're in an alternate Earth
+ * anyway").
  */
 export interface Weather {
   /** How much of the sky is covered, 0 to 1. */
   cloud: number
+  /** What kind of cloud is most of it. */
+  kind: CloudKind
   /** How far a ship can be seen through the air by day, in nautical miles. */
   visibilityNmi: number
   rain: boolean
@@ -20,78 +29,372 @@ export interface Weather {
   windFrom: number
   /** The Douglas sea state, 0 (calm) to 9. */
   seaState: number
+  /** Sea-level pressure, in hectopascals. */
+  pressureHpa: number
+  /** The tropical cyclone whose gales blow here, by its id (`typhoons.ts`). */
+  typhoon?: string
 }
 
-/** A weather system is about this far across, and lasts about this long. */
-const SYSTEM_DEGREES = 12
-const SYSTEM_HOURS = 36
-/** Squalls and fog banks are smaller and shorter-lived. */
-const PATCH_DEGREES = 2.5
-const PATCH_HOURS = 6
+/** The kinds of cloud the weather tells apart, for the chart to draw. One per line, in name order. */
+export const CLOUD_KINDS = [
+  'cirrus',
+  'clear',
+  'convective',
+  'cumulus',
+  'deck',
+  'fog',
+  'frontal',
+  'showers',
+  'typhoon',
+] as const
 
-function hash(seed: number, x: number, y: number, z: number, field: number): number {
-  let h = (seed ^ Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ Math.imul(z, 2147483647) ^ Math.imul(field, 1274126177)) >>> 0
-  h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0
-  h = (h ^ (h >>> 16)) >>> 0
-  return h / 4294967296
+export type CloudKind = (typeof CLOUD_KINDS)[number]
+
+/** Aircraft don't fly in storm-force wind, nor anywhere in a typhoon's gales. */
+export const STORM_KNOTS = 48
+
+/** Whether aircraft can take off and land in a place's weather. */
+export function flyingWeather(weather: Weather): boolean {
+  return weather.windKnots < STORM_KNOTS && weather.typhoon === undefined
 }
-
-const ease = (t: number): number => t * t * (3 - 2 * t)
-
-/** A smooth field from 0 to 1 over place and time: the same seed, field, place and time always give the same value. */
-function field(seed: number, id: number, at: Position, time: SimTime, degrees: number, hours: number): number {
-  // Longitude from 0 to 360, so the field has no seam at the date line, which the chart is centred on.
-  const x = (((at.lon % 360) + 360) % 360) / degrees
-  const y = (at.lat + 90) / degrees
-  const z = time / 3600 / hours
-  const x0 = Math.floor(x)
-  const y0 = Math.floor(y)
-  const z0 = Math.floor(z)
-  const fx = ease(x - x0)
-  const fy = ease(y - y0)
-  const fz = ease(z - z0)
-  let value = 0
-  for (let dz = 0; dz <= 1; dz++) {
-    for (let dy = 0; dy <= 1; dy++) {
-      for (let dx = 0; dx <= 1; dx++) {
-        const weight = (dx ? fx : 1 - fx) * (dy ? fy : 1 - fy) * (dz ? fz : 1 - fz)
-        value += weight * hash(seed, x0 + dx, y0 + dy, z0 + dz, id)
-      }
-    }
-  }
-  return value
-}
-
-const clamp = (value: number, low: number, high: number): number => Math.min(high, Math.max(low, value))
 
 /** The Douglas sea state a steady wind raises on the open ocean. */
-function seaStateFor(windKnots: number): number {
+export function seaStateFor(windKnots: number): number {
   const upTo = [1, 4, 7, 11, 17, 22, 28, 34, 48]
   const state = upTo.findIndex(knots => windKnots < knots)
   return state === -1 ? 9 : state
 }
 
+/** The value noise's spread is not even: this table turns it into an even chance, so a threshold is a share of the time. */
+const EVEN: number[] = (() => {
+  const values: number[] = []
+  for (let index = 0; index < 20000; index++) values.push(field(1, 99, (index % 97) * 0.731, (index * 0.377) % 279, index * 5011, 3, 7))
+  values.sort((a, b) => a - b)
+  const table: number[] = []
+  for (let step = 0; step <= 100; step++) table.push(values[Math.min(values.length - 1, Math.floor((step / 100) * values.length))] as number)
+  return table
+})()
+
+/** A noise value as an even chance, 0 to 1. */
+function even(value: number): number {
+  let low = 0
+  let high = 100
+  while (high - low > 1) {
+    const middle = (low + high) >> 1
+    if ((EVEN[middle] as number) <= value) low = middle
+    else high = middle
+  }
+  const a = EVEN[low] as number
+  const b = EVEN[high] as number
+  return clamp((low + (b > a ? clamp((value - a) / (b - a), 0, 1) : 0)) / 100, 0, 1)
+}
+
+const PA_PER_HPA = 100
+const M_PER_DEGREE = 111320
+const AIR_DENSITY = 1.2
+const OMEGA = 7.292e-5
+/**
+ * The surface's drag on the wind, per second: it turns the wind about 20° across the isobars towards the low in the
+ * middle latitudes, and lets it blow straight down the pressure gradient at the equator.
+ */
+const DRAG = 3.4e-5
+/** The surface wind's share of the wind the pressure gradient would drive above the friction layer. */
+const SURFACE = 0.75
+const MS_TO_KNOTS = 1.944
+
+function seasonPressure(lat: number, lon: number, time: SimTime): number {
+  return basePressure(lat, lon, northernSummer(time))
+}
+
+/** The pressure the lows and highs add at a place. */
+function systemsPressure(systems: readonly System[], lat: number, lon: number): number {
+  let pressure = 0
+  const cos = Math.cos((lat * Math.PI) / 180)
+  for (const system of systems) {
+    const dy = lat - system.lat
+    const dx = (lon - system.lon) * cos
+    const reach = 3.5 * system.size
+    if (Math.abs(dy) > reach || Math.abs(dx) > reach) continue
+    const bump = system.strength * system.envelope * Math.exp(-(dx * dx + dy * dy) / (2 * system.size * system.size))
+    pressure += system.kind === 'low' ? -bump : bump
+  }
+  return pressure
+}
+
+function pressureAt(systems: readonly System[], lat: number, lon: number, time: SimTime): number {
+  return seasonPressure(lat, lon, time) + systemsPressure(systems, lat, lon)
+}
+
+/**
+ * The surface wind the pressure drives, in knots east and north: balanced against the earth's turning and the
+ * surface's drag, so it circles a low anticlockwise in the north and clockwise in the south, crosses the isobars
+ * towards the low, and near the equator blows down the gradient.
+ */
+export function pressureWind(seed: number, time: SimTime, lat: number, lon: number): { east: number; north: number } {
+  const systems = systemsAt(seed, time)
+  const step = 0.5
+  const cos = Math.max(0.2, Math.cos((lat * Math.PI) / 180))
+  const gx = ((pressureAt(systems, lat, lon + step, time) - pressureAt(systems, lat, lon - step, time)) * PA_PER_HPA) / (2 * step * M_PER_DEGREE * cos) / AIR_DENSITY
+  const gy = ((pressureAt(systems, lat + step, lon, time) - pressureAt(systems, lat - step, lon, time)) * PA_PER_HPA) / (2 * step * M_PER_DEGREE) / AIR_DENSITY
+  const f = 2 * OMEGA * Math.sin((lat * Math.PI) / 180)
+  const denominator = DRAG * DRAG + f * f
+  const east = (-(DRAG * gx + f * gy) / denominator) * SURFACE * MS_TO_KNOTS
+  const north = ((f * gx - DRAG * gy) / denominator) * SURFACE * MS_TO_KNOTS
+  return { east, north }
+}
+
+interface Cover {
+  cloud: number
+  kind: CloudKind
+  /** The strongest single contribution so far, which names the kind. */
+  most: number
+  rain: boolean
+  rainKind?: CloudKind
+  /** How much the warm sector's moist air lies over the place, for drizzle and fog. */
+  moist: number
+}
+
+function add(cover: Cover, amount: number, kind: CloudKind): void {
+  if (amount <= 0) return
+  cover.cloud = 1 - (1 - cover.cloud) * (1 - Math.min(1, amount))
+  if (amount > cover.most) {
+    cover.most = amount
+    cover.kind = kind
+  }
+}
+
+/**
+ * A low's fronts and cloud: the shield about its centre, the cold front trailing equatorward with showers behind it,
+ * the warm sector's low cloud, the warm front's rain and the cirrus ahead of it. In the low's own frame, x east and y
+ * poleward in its spreads, so the south's lows are the north's in a mirror.
+ */
+function lowCover(cover: Cover, low: System, lat: number, lon: number, cos: number, rainChance: number, showerChance: number): void {
+  const x = ((lon - low.lon) * cos) / low.size
+  const y = (low.hemisphere * (lat - low.lat)) / low.size
+  if (Math.abs(x) > 4.5 || Math.abs(y) > 4) return
+  const strength = low.envelope
+  const fronts = strength * smooth(0.08, 0.3, low.age)
+  // The shield about the centre and poleward of it: the comma's head.
+  const shield = Math.exp(-((x - 0.25) ** 2 + (y - 0.3) ** 2) / (2 * 0.75 * 0.75)) * strength
+  add(cover, 0.98 * shield, 'frontal')
+  if (shield > 0.5 && rainChance < 0.55 * shield) {
+    cover.rain = true
+    cover.rainKind = 'frontal'
+  }
+  // The cold front, from the triple point east of the centre round to the south-west, a band about a degree wide.
+  const frontX = 0.8 + 0.45 * y + 0.05 * y * y
+  const warmY = -0.1 + 0.3 * Math.max(0, x - 0.8)
+  if (y < 0.1 && y > -3.2) {
+    const off = (x - frontX) * low.size
+    const band = Math.exp(-(off * off) / (2 * 0.9 * 0.9)) * (1 - smooth(2.3, 3.1, -y)) * fronts
+    add(cover, 0.96 * band, 'frontal')
+    if (band > 0.45 && Math.abs(off) < 0.7 && rainChance < 0.75) {
+      cover.rain = true
+      cover.rainKind = 'frontal'
+    }
+  }
+  // Its fronts' air masses reach about a spread and a half from the centre, and fade to nothing within its box.
+  const near = Math.exp(-(x * x + y * y) / (2 * 1.6 * 1.6)) * (1 - smooth(3.2, 4.4, Math.abs(x))) * (1 - smooth(2.8, 3.9, Math.abs(y)))
+  // Behind the cold front, the cold air's showery cumulus.
+  const cold = smooth(0, 1.2, frontX - x) * near * fronts
+  add(cover, 0.55 * cold, 'showers')
+  if (cold > 0.35 && showerChance < 0.16 * cold) {
+    cover.rain = true
+    cover.rainKind = 'showers'
+  }
+  // The warm sector between the fronts: moist air, low stratus and stratocumulus, drizzle and fog over cold water.
+  const warm = smooth(0, 0.8, x - frontX) * (1 - smooth(-0.3, 0.3, y - warmY)) * near * fronts
+  add(cover, 0.72 * warm, 'deck')
+  cover.moist = Math.max(cover.moist, warm)
+  // The warm front's broad shield poleward of it, its rain nearest the front, and cirrus far ahead.
+  if (x > 0.5) {
+    const ahead = y - warmY
+    const shieldWarm = Math.exp(-((ahead - 0.5) ** 2) / (2 * 0.6 * 0.6)) * (1 - smooth(2.2, 3, x)) * fronts
+    add(cover, 0.92 * shieldWarm, 'frontal')
+    if (shieldWarm > 0.5 && ahead > -0.1 && ahead < 0.7 && rainChance < 0.6) {
+      cover.rain = true
+      cover.rainKind = 'frontal'
+    }
+    const cirrus = Math.exp(-((ahead - 0.4) ** 2) / (2 * 1.1 * 1.1)) * smooth(1.6, 2.4, x) * (1 - smooth(3.4, 4.3, x)) * fronts
+    add(cover, 0.5 * cirrus, 'cirrus')
+  }
+}
+
+/** The South Pacific Convergence Zone, from the Solomons south-east past Samoa, strongest in the southern summer. */
+function spcz(lat: number, lon: number, summer: number): number {
+  const ax = 155
+  const ay = -5
+  const bx = 215
+  const by = -28
+  const t = clamp(((lon - ax) * (bx - ax) + (lat - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2), 0, 1)
+  const dx = lon - (ax + (bx - ax) * t)
+  const dy = lat - (ay + (by - ay) * t)
+  return Math.exp(-(dx * dx + dy * dy) / (2 * 3 * 3)) * (0.4 + 0.6 * (1 - summer))
+}
+
+/** How far a place is from a storm's centre, east and north, in nautical miles: near enough over a few hundred miles. */
+function fromCentre(lat: number, lon: number, typhoon: Typhoon): { nmi: number; east: number; north: number } {
+  const north = (lat - typhoon.lat) * 60
+  const east = (lon - typhoon.lon) * 60 * Math.cos((((lat + typhoon.lat) / 2) * Math.PI) / 180)
+  return { nmi: Math.sqrt(east * east + north * north), east, north }
+}
+
+let fixed: Partial<Weather> | undefined
+
+/**
+ * For a test that needs the weather it sets, not the seed's: these figures everywhere, over whatever the seed would
+ * give, until it is called again with none.
+ */
+export function fixWeather(weather?: Partial<Weather>): void {
+  fixed = weather
+}
+
 export function weatherAt(seed: number, time: SimTime, at: Position): Weather {
-  const latitude = Math.abs(at.lat)
-  // Cloudier towards the poles, and in the doldrums near the equator.
-  const cloudiness = 0.35 + 0.3 * clamp((latitude - 30) / 25, 0, 1) + 0.15 * clamp(1 - latitude / 8, 0, 1)
-  const system = field(seed, 1, at, time, SYSTEM_DEGREES, SYSTEM_HOURS)
-  const cloud = clamp(cloudiness + (system - 0.5) * 1.3, 0, 1)
+  return fixed ? { ...seedWeather(seed, time, at), ...fixed } : seedWeather(seed, time, at)
+}
 
-  const patch = field(seed, 2, at, time, PATCH_DEGREES, PATCH_HOURS)
-  const rain = cloud > 0.62 && patch > 0.55
-  // Fog where warm air meets cold water: the Aleutians, the Kuriles and the northern approaches to Japan.
-  const fog = at.lat > 40 && field(seed, 3, at, time, PATCH_DEGREES * 2, PATCH_HOURS * 2) > 0.72 - 0.15 * clamp((at.lat - 40) / 15, 0, 1)
+function seedWeather(seed: number, time: SimTime, at: Position): Weather {
+  const lat = at.lat
+  const lon = chartLon(at.lon)
+  const summer = northernSummer(time)
+  const cos = Math.cos((lat * Math.PI) / 180)
+  const systems = systemsAt(seed, time)
+  const typhoons = typhoonsAt(seed, time)
 
-  // The trades blow from the east between about 5° and 25°, the westerlies beyond 35°; between and at the equator the wind is light.
-  const trades = clamp(1 - Math.abs(latitude - 15) / 12, 0, 1)
-  const westerlies = clamp((latitude - 32) / 10, 0, 1)
-  const gust = field(seed, 4, at, time, SYSTEM_DEGREES, SYSTEM_HOURS)
-  const windKnots = Math.round(4 + 11 * trades + 14 * westerlies + (gust - 0.4) * 22 * (0.5 + westerlies) + (rain ? 6 : 0))
-  const prevailing = westerlies > trades ? 270 : at.lat >= 0 ? 60 : 120
-  const windFrom = (prevailing + (field(seed, 5, at, time, SYSTEM_DEGREES, SYSTEM_HOURS) - 0.5) * 140 + 360) % 360
+  // Chances for rain, showers, fog and the rest, each even from 0 to 1 over time and place.
+  const rainChance = even(field(seed, 21, lat, lon, time, 1.6, 5))
+  const showerChance = even(field(seed, 22, lat, lon, time, 0.9, 3))
+  const clusters = even(field(seed, 23, lat, lon, time, 5, 14))
+  const fair = even(field(seed, 24, lat, lon, time, 7, 20))
+  const fogChance = even(field(seed, 25, lat, lon, time, 2.5, 9))
+  const clarity = even(field(seed, 26, lat, lon, time, 6, 12))
+  const gust = even(field(seed, 27, lat, lon, time, 4, 6))
+  const veer = even(field(seed, 28, lat, lon, time, 6, 10))
+  const jet = even(field(seed, 29, lat, lon, time, 9, 30))
 
-  const clear = 14 + 10 * field(seed, 6, at, time, SYSTEM_DEGREES, SYSTEM_HOURS)
-  const visibilityNmi = fog ? 0.3 + 2.5 * patch : rain ? 1 + 5 * (1 - patch) / 0.4 * 0.6 : clear * (1 - 0.25 * clamp((cloud - 0.8) / 0.2, 0, 1))
-  return { cloud, visibilityNmi: Math.round(visibilityNmi * 10) / 10, rain, fog, windKnots: Math.max(0, windKnots), windFrom: Math.round(windFrom), seaState: seaStateFor(Math.max(0, windKnots)) }
+  const cover: Cover = { cloud: 0, kind: 'clear', most: 0, rain: false, moist: 0 }
+
+  // The highs clear the sky about them.
+  let clearing = 0
+  for (const system of systems) {
+    if (system.kind !== 'high') continue
+    const dy = lat - system.lat
+    const dx = (lon - system.lon) * cos
+    clearing = Math.max(clearing, system.envelope * Math.exp(-(dx * dx + dy * dy) / (2 * system.size * system.size)))
+  }
+  // Fair-weather cumulus and the cloudy high latitudes, and the decks over the cold currents.
+  add(cover, baseCloud(lat) * (0.35 + 1.3 * fair * fair) * (1 - 0.8 * clearing), 'cumulus')
+  const deck = stratusDeck(lat, lon, summer)
+  add(cover, deck * (0.7 + 0.35 * fair) * (1 - 0.4 * clearing), 'deck')
+  // The equatorial trough's clusters of thunderstorms, the South Pacific Convergence Zone and the monsoons.
+  const trough = Math.exp(-0.5 * ((lat - troughLat(lon, summer)) / 3.5) ** 2)
+  const tropical = Math.max(trough, spcz(lat, lon, summer))
+  add(cover, tropical * (0.12 + 0.85 * smooth(0.45, 0.8, clusters)), 'convective')
+  if (tropical > 0.45 && showerChance < 0.3 * tropical * smooth(0.3, 0.7, clusters)) {
+    cover.rain = true
+    cover.rainKind = 'convective'
+  }
+  const wet = monsoon(lat, lon, summer)
+  add(cover, wet * (0.25 + 0.7 * smooth(0.3, 0.75, clusters)), 'convective')
+  if (wet > 0.35 && showerChance < 0.4 * wet * smooth(0.2, 0.6, clusters)) {
+    cover.rain = true
+    cover.rainKind = 'convective'
+  }
+  // Cirrus on the subtropical jet, most in each hemisphere's winter.
+  const winter = lat >= 0 ? 1 - summer : summer
+  add(cover, 0.42 * Math.exp(-0.5 * ((Math.abs(lat) - (27 + 6 * (1 - winter))) / 5) ** 2) * smooth(0.6, 0.85, jet) * (0.5 + 0.5 * winter), 'cirrus')
+  // The lows' fronts and shields.
+  for (const system of systems) if (system.kind === 'low') lowCover(cover, system, lat, lon, cos, rainChance, showerChance)
+
+  // The wind the pressure drives, with its gusts and shifts.
+  const pressure = pressureAt(systems, lat, lon, time)
+  const driven = pressureWind(seed, time, lat, lon)
+  const gusting = 0.82 + 0.36 * gust
+  const shift = ((veer - 0.5) * 40 * Math.PI) / 180
+  let east = gusting * (driven.east * Math.cos(shift) + driven.north * Math.sin(shift))
+  let north = gusting * (-driven.east * Math.sin(shift) + driven.north * Math.cos(shift))
+
+  // Tropical cyclones: their own winds about the eye, their cloud and rain.
+  let typhoonId: string | undefined
+  let stormVisibility = Infinity
+  // The storms' own winds, which take the place of the rest where they blow strongly.
+  let stormEast = 0
+  let stormNorth = 0
+  let stormShare = 0
+  for (const typhoon of typhoons) {
+    const near = fromCentre(lat, lon, typhoon)
+    if (near.nmi > Math.max(typhoon.cloudNmi, typhoon.galeNmi * 1.5)) continue
+    const own = vortexWind(typhoon, near.nmi)
+    if (near.nmi > 0.5) {
+      // Round the eye anticlockwise in the north and clockwise in the south, turned 20° in towards it, and
+      // stronger on the side where it is carried along.
+      const radialEast = near.east / near.nmi
+      const radialNorth = near.north / near.nmi
+      const tangentEast = -radialNorth * typhoon.hemisphere
+      const tangentNorth = radialEast * typhoon.hemisphere
+      const inflow = (20 * Math.PI) / 180
+      const share = clamp(own / 50, 0, 1)
+      const heading = (typhoon.heading * Math.PI) / 180
+      const carried = 0.5 * typhoon.speedKnots * clamp(own / typhoon.windKnots, 0, 1)
+      stormEast += own * (Math.cos(inflow) * tangentEast - Math.sin(inflow) * radialEast) + carried * Math.sin(heading)
+      stormNorth += own * (Math.cos(inflow) * tangentNorth - Math.sin(inflow) * radialNorth) + carried * Math.cos(heading)
+      stormShare = Math.max(stormShare, share)
+    }
+    const growth = smooth(25, 45, typhoon.windKnots)
+    const dense = 90 + 2 * typhoon.maxWindNmi
+    let amount = growth * (near.nmi < dense ? 1 : 0.95 - 0.5 * smooth(dense, typhoon.cloudNmi, near.nmi)) * (1 - smooth(0.8 * typhoon.cloudNmi, typhoon.cloudNmi, near.nmi))
+    const inEye = typhoon.eyeNmi > 0 && near.nmi < typhoon.eyeNmi
+    if (inEye) amount *= 0.08
+    if (amount > 0.3 || inEye) {
+      cover.cloud = inEye ? amount : 1 - (1 - cover.cloud) * (1 - amount)
+      cover.most = Math.max(cover.most, amount)
+      cover.kind = 'typhoon'
+    }
+    const rainy = Math.max(120, 0.55 * typhoon.cloudNmi)
+    if (!inEye && growth > 0.3 && near.nmi < rainy && rainChance < 0.95 - 0.5 * (near.nmi / rainy)) {
+      cover.rain = true
+      cover.rainKind = 'typhoon'
+    }
+    if (typhoon.windKnots >= 34 && near.nmi < typhoon.galeNmi) {
+      typhoonId = typhoon.id
+      stormVisibility = Math.min(stormVisibility, inEye ? 5 : 0.1 + 2.5 * (near.nmi / Math.max(80, typhoon.galeNmi)) ** 2)
+    }
+  }
+
+  east = east * (1 - stormShare) + stormEast
+  north = north * (1 - stormShare) + stormNorth
+  let windKnots = Math.sqrt(east * east + north * north)
+  if (cover.rain && cover.rainKind !== 'typhoon') windKnots += cover.rainKind === 'showers' || cover.rainKind === 'convective' ? 6 : 3
+  windKnots = Math.round(Math.max(0, windKnots))
+  const windFrom = Math.round(((((Math.atan2(-east, -north) * 180) / Math.PI) % 360) + 360) % 360) % 360
+
+  // Sea fog: over cold water where its climate has it, in a light or moderate wind off warmer water (from the
+  // equator's side) and most of all in a warm sector's moist air; never with rain falling or over land.
+  const fromEquator = lat >= 0 ? north > 0 : north < 0
+  const fogWanted = Math.max(0, fogClimate(lat, lon, summer) - 0.03) * (fromEquator ? 1.5 : 0.45) * (1 + 1.2 * cover.moist) * (1 - smooth(16, 26, windKnots))
+  const fog = !cover.rain && typhoonId === undefined && landShare(lat, lon) < 0.5 && fogChance < fogWanted
+  if (fog) cover.cloud = Math.max(cover.cloud, 0.85)
+  const cloud = clamp(cover.cloud, 0, 1)
+  const kind: CloudKind = fog ? 'fog' : cloud < 0.08 ? 'clear' : cover.kind
+
+  let visibilityNmi = (12 + 14 * clarity) * (1 - 0.2 * smooth(0.8, 1, cloud))
+  if (cover.moist > 0.4) visibilityNmi = Math.min(visibilityNmi, 4 + 6 * clarity)
+  if (cover.rain) {
+    const heavy = cover.rainKind === 'typhoon' ? 0.6 : cover.rainKind === 'convective' ? 0.8 : cover.rainKind === 'showers' ? 1 : 2
+    visibilityNmi = Math.min(visibilityNmi, heavy + 3 * rainChance)
+  }
+  if (fog) visibilityNmi = 0.1 + 1.3 * (fogChance / Math.max(0.01, fogWanted))
+  visibilityNmi = Math.min(visibilityNmi, stormVisibility)
+  return {
+    cloud,
+    kind,
+    visibilityNmi: Math.max(0.1, Math.round(visibilityNmi * 10) / 10),
+    rain: cover.rain,
+    fog,
+    windKnots,
+    windFrom,
+    seaState: seaStateFor(windKnots),
+    pressureHpa: Math.round(pressure * 10) / 10,
+    ...(typhoonId !== undefined && { typhoon: typhoonId }),
+  }
 }
