@@ -46,6 +46,8 @@ export interface Sim {
   compression: number
   /** The last refusal from the simulation, with a count so the same reason shows again. */
   refusal: { reason: string; count: number } | undefined
+  /** The last warning on an order the simulation took (a force without the fuel for it), counted the same way. */
+  warning: { reason: string; count: number } | undefined
   /** Alerts not yet dismissed, the oldest first. */
   alerts: Alert[]
   dismissAlerts: (messageIds: number[]) => void
@@ -75,6 +77,7 @@ export function useSim(): Sim {
   const [paused, setPausedState] = useState(true)
   const [compression, setCompressionState] = useState(60)
   const [refusal, setRefusal] = useState<{ reason: string; count: number }>()
+  const [warning, setWarning] = useState<{ reason: string; count: number }>()
   const [alerts, setAlerts] = useState<Alert[]>([])
   const [alertSettings, setAlertSettingsState] = useState(storedAlertSettings)
 
@@ -93,6 +96,9 @@ export function useSim(): Sim {
           break
         case 'refused':
           setRefusal(previous => ({ reason: message.reason, count: (previous?.count ?? 0) + 1 }))
+          break
+        case 'warned':
+          setWarning(previous => ({ reason: message.reason, count: (previous?.count ?? 0) + 1 }))
           break
         case 'saved':
           pendingSaves.current.get(message.requestId)?.({ state: message.state, side: message.side })
@@ -152,5 +158,5 @@ export function useSim(): Sim {
     post({ type: 'save', requestId })
   }), [post])
 
-  return { ready: mask !== undefined && scenarios.length > 0, view, mask, scenarios, whatIfs, paused, compression, refusal, alerts, dismissAlerts, alertSettings, setAlertSettings, send, setPaused, setCompression, watch, newWar, snapshot, load }
+  return { ready: mask !== undefined && scenarios.length > 0, view, mask, scenarios, whatIfs, paused, compression, refusal, warning, alerts, dismissAlerts, alertSettings, setAlertSettings, send, setPaused, setCompression, watch, newWar, snapshot, load }
 }

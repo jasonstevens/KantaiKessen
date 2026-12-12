@@ -20,7 +20,7 @@ import type { Contact } from './detect/contacts.ts'
 import type { Message } from './detect/messages.ts'
 import { flotillaPosition } from './logistics/flotilla.ts'
 import { forceRangeNmi, maxSpeedKnots } from './logistics/fuel.ts'
-import { type FuelOutlook, fuelOutlook, isOilerForce } from './logistics/reach.ts'
+import { type FuelOutlook, describeShortfall, fuelOutlook, isOilerForce } from './logistics/reach.ts'
 import { type OilProposal, proposeOil } from './logistics/rendezvous.ts'
 import { OFF_BASE_NMI, carries, menOf, roomOf } from './logistics/supply.ts'
 import type { BattleEffect, Decision, RepairParty, ShipState, SimState, Troops, World } from './state.ts'
@@ -372,7 +372,7 @@ const MESSAGES_SHOWN = 200
 
 export interface TaskForceView extends Omit<TaskForce, 'orders'> {
   /** What its fuel will do for it at its present speed, and the staff's proposal for oil where it hasn't enough (`logistics/reach.ts`). */
-  fuel: FuelOutlook & { proposal?: OilProposal }
+  fuel: FuelOutlook & { proposal?: OilProposal; warning?: string }
   /** It has an oiler with oil aboard: other forces can meet it for oil. */
   oilerForce: boolean
   /** Its battle orders, the enemy it is to fire on named by the side's contact. */
@@ -850,7 +850,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         ships,
         maxSpeedKnots: maxSpeedKnots(world.data, taskForce) ?? MAX_SPEED_KNOTS,
         rangeNmi: range,
-        fuel: { ...outlook, ...(outlook.nearestOil && { nearestOil: { ...outlook.nearestOil, position: { ...outlook.nearestOil.position } } }), ...(proposal && { proposal: { ...proposal, at: { ...proposal.at } } }) },
+        fuel: { ...outlook, ...(outlook.reaches === false && taskForce.speedKnots > 0 && { warning: describeShortfall(world.data, taskForce, outlook) }), ...(outlook.nearestOil && { nearestOil: { ...outlook.nearestOil, position: { ...outlook.nearestOil.position } } }), ...(proposal && { proposal: { ...proposal, at: { ...proposal.at } } }) },
         oilerForce: isOilerForce(state, world.data, taskForce),
         atBase: state.bases.find(base => {
           const record = world.data.bases[base.id]

@@ -35,6 +35,7 @@ export const LAYER_COLOURS = {
   radar: '#8fd3e8',
   guns: '#f3e7c4',
   enemy: '#ff8f7a',
+  fuel: '#a8d89a',
   ruler: '#f3f1ea',
 }
 
@@ -90,6 +91,7 @@ const toLonLat = (position: Position): LonLat => [chartLon(position.lon), positi
 const RING_LOOK: Record<Ring['kind'], { colour: string; dash: number[]; width: number; labelBelow: boolean }> = {
   enemyAir: { colour: LAYER_COLOURS.enemy, dash: [7, 4], width: 1.3, labelBelow: true },
   fighters: { colour: LAYER_COLOURS.amber, dash: [7, 4], width: 1.3, labelBelow: false },
+  fuel: { colour: LAYER_COLOURS.fuel, dash: [3, 4], width: 1.3, labelBelow: true },
   guns: { colour: LAYER_COLOURS.guns, dash: [9, 4], width: 1.3, labelBelow: false },
   radar: { colour: LAYER_COLOURS.radar, dash: [2, 3], width: 1.1, labelBelow: true },
   strike: { colour: LAYER_COLOURS.amber, dash: [7, 4], width: 1.3, labelBelow: false },

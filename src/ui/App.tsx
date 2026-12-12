@@ -12,6 +12,7 @@ import { WarEndDialog } from './war/WarEndDialog.tsx'
 import { WarPanel } from './war/WarPanel.tsx'
 import { type LoneParts, ShipPanel } from './panels/ShipPanel.tsx'
 import { TaskForceLogistics } from './panels/TaskForceLogistics.tsx'
+import { TaskForceFuel, dryShipChoices } from './panels/TaskForceFuel.tsx'
 import { TaskForceMission } from './panels/TaskForceMission.tsx'
 import { FUNCTION_HELP, type TaskForceFunction, TaskForcePanel } from './panels/TaskForcePanel.tsx'
 import { LoadDialog } from './save/LoadDialog.tsx'
@@ -78,6 +79,8 @@ export function App() {
   const [focus, setFocus] = useState<{ position: Position; key: number; scale?: number }>()
   /** The refusal the player has dismissed, by its count. */
   const [dismissed, setDismissed] = useState(0)
+  /** The warning on an order the player has dismissed, by its count. */
+  const [dismissedWarning, setDismissedWarning] = useState(0)
   const [gallery, setGallery] = useState(false)
   /** The forces list: kept open by the player, or open until the next thing is chosen on the chart. */
   const [forcesPinned, setForcesPinned] = useState(() => localStorage.getItem(FORCES_KEY) === 'pinned')
@@ -279,6 +282,7 @@ export function App() {
   const selectedShip = loneShip ?? selected?.ships.find(ship => ship.id === selectedShipId)
   const foldForces = forcesHidden || (!forcesPinned && !forcesOpen && (selected !== undefined || selectedBase !== undefined || selectedContact !== undefined))
   const refusal = sim.refusal && sim.refusal.count > dismissed ? sim.refusal : undefined
+  const warning = sim.warning && sim.warning.count > dismissedWarning ? sim.warning : undefined
   // The next number not yet used by a "Task force N" of the side's.
   const numbers = view.taskForces.map(taskForce => /^Task force (\d+)$/.exec(taskForce.name)?.[1]).filter(number => number !== undefined).map(Number)
   const suggestedName = `Task force ${Math.max(0, ...numbers) + 1}`
@@ -418,6 +422,8 @@ export function App() {
               onClose={() => select(undefined, undefined)}
               aircraftReady={ownSquadrons.length > 0 ? ownSquadrons.reduce((sum, squadron) => sum + squadron.ready, 0) : undefined}
               air={<AirOperations squadrons={ownSquadrons} flights={view.flights} orders={view.airOrders} contacts={view.contacts} bases={view.bases} side={view.side} at={selected.position} name={selected.name} time={view.time} onCommand={sim.send} />}
+              fuel={<TaskForceFuel part="card" taskForce={selected} taskForces={view.taskForces} onCommand={sim.send} />}
+              fuelOrders={<TaskForceFuel part="orders" taskForce={selected} taskForces={view.taskForces} onCommand={sim.send} />}
               mission={<TaskForceMission taskForce={selected} bases={view.bases} contacts={view.contacts} taskForces={view.taskForces} onMission={mission => sim.send({ type: 'SetMission', taskForceId: selected.id, mission })} />}
               logistics={
                 <TaskForceLogistics
@@ -524,6 +530,21 @@ export function App() {
               if (selected?.id === message.taskForceId) select(undefined, baseId)
             }}
             refusal={refusal && { reason: refusal.reason, onDismiss: () => setDismissed(refusal.count) }}
+            warning={warning && { reason: warning.reason, onDismiss: () => setDismissedWarning(warning.count) }}
+            choicesFor={message => {
+              const taskForce = view.taskForces.find(each => each.id === message.taskForceId)
+              if (!taskForce) return []
+              const decision = taskForce.dryShip
+              if (message.kind === 'shipRunningDry' && decision && decision.shipId === message.shipId) {
+                const decisionId = decision.id
+                return dryShipChoices(taskForce).map(({ choice, label }) => ({ label, onChoose: () => sim.send({ type: 'DecideDryShip', taskForceId: taskForce.id, decisionId, choice }) }))
+              }
+              const proposal = message.proposal
+              if (message.kind === 'shortOfFuel' && proposal && !taskForce.rendezvous && !taskForce.staff) {
+                return [{ label: proposal.withId !== undefined ? `Meet ${proposal.name}` : `Send an oiler from ${proposal.name}`, onChoose: () => sim.send({ type: 'Rendezvous', taskForceId: taskForce.id, ...(proposal.withId !== undefined && { withId: proposal.withId }), ...(proposal.fromBase !== undefined && { fromBase: proposal.fromBase }) }) }]
+              }
+              return []
+            }}
           />
         </main>
         <MessageLog

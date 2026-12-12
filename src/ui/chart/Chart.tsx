@@ -3,7 +3,7 @@ import { FunctionIcon } from '../symbols/FunctionIcon.tsx'
 import type { Side } from '../../sim/unit/taskForce.ts'
 import type { BaseView, BattleView, ContactView, FlightView, FlotillaView, RaidView, SearchView, SideView, SquadronView, TaskForceView, WeatherChart } from '../../sim/view.ts'
 import type { ChartLayer } from '../shell/ChartLayers.tsx'
-import { RULER_KNOTS, enemyAirRings, gunRing, rulerReading, selectionRings } from './layers.ts'
+import { RULER_KNOTS, enemyAirRings, fuelRing, gunRing, rulerReading, selectionRings } from './layers.ts'
 import { lightAt } from '../../sim/world/sky.ts'
 import { BATTLE_SCALE, shipsShown } from './battle.ts'
 import { inChart } from '../../sim/world/extent.ts'
@@ -181,10 +181,12 @@ export function Chart(props: ChartProps) {
   const selectedForce = taskForces.find(taskForce => taskForce.id === selectedId)
   const selectedBase = selectedForce ? undefined : bases.find(base => base.id === selectedBaseId)
   const guns = view && view.camera.scale >= BATTLE_SCALE ? gunRing(selectedForce, selectedShipId) : undefined
+  const fuel = fuelRing(selectedForce)
   const rings = [
     ...enemyAirRings(bases, props.enemyAir),
     ...selectionRings({ ...(selectedForce && { taskForce: selectedForce }), ...(selectedBase && { base: selectedBase }) }, props.squadrons),
     ...(guns ? [guns] : []),
+    ...(fuel ? [fuel] : []),
   ]
   /** The ruler times a passage at the selected task force's speed. */
   const rulerKnots = selectedForce && selectedForce.speedKnots > 0 ? selectedForce.speedKnots : RULER_KNOTS

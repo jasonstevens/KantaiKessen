@@ -46,3 +46,4 @@ export type FromWorker =
   | { type: 'saved'; requestId: number; state: SimState; side: Side }
   | { type: 'scenarios'; scenarios: ScenarioChoice[]; whatIfs: WhatIfChoice[] }
   | { type: 'view'; view: SideView; paused: boolean; compression: number }
+  | { type: 'warned'; reason: string }
