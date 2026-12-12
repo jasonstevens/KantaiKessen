@@ -6,8 +6,8 @@ const shots = process.env.SHOTS
 test('a what-if ticked on the setup screen brings its ship into the war', async ({ page }) => {
   await page.goto('/')
   const setup = page.getByRole('form', { name: 'New war' })
-  await setup.getByLabel('Start date').selectOption('1942-06-08')
-  await setup.getByLabel('Side').selectOption('japan')
+  await setup.getByRole('radio', { name: /^After Midway/ }).check()
+  await setup.getByRole('radio', { name: 'Japan' }).check()
   // "What if" beside "Start" opens them in a dialog over the setup.
   const toggle = setup.getByRole('button', { name: /^What if/ })
   await expect(toggle).toHaveAccessibleName('What if')

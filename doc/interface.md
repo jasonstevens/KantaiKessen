@@ -416,14 +416,20 @@ the gallery's button, one under the other) the screen had been.
     dimmed in its place ("No saved game yet"), never taken away.
   - The other three are tabs: each shows what it holds in one slot under the menu, which is the same size whichever
     is chosen, so nothing round it moves. "New war" is chosen when the screen opens.
-  - "New war": "Start date" and "Side" with its flag, typed on ruled lines, then "What if" and "Start" side by side.
-    The slot is set like a typed form (the user's call, 12 December 2026, of the first build: "too big and it's a bit
-    dull. It doesn't really fit with the theme ... It's just too modern-looking. Make it smaller"): a square card with
-    a double rule, its choices in a typewriter face on a line each, 440 by 176 pixels. "What if" is a box, not a
-    dropdown (the user: "Don't make 'What if' a dropdown. Just make it a box and it doesn't need to show what's being
-    selected, just that something has been selected. Maybe put it beside the start button"): it opens the what-ifs'
-    dialog, and is ticked in brass while any is chosen. The top bar's "New war" has the same box beside its buttons.
-    A start date that opens at midnight GMT, as all do now, is given as its day alone, so it fits its line.
+  - The slot is a plate of brushed gunmetal held by four slotted screws, lightly worn, with a brass nameplate for
+    "Start". The user's choice, 12 December 2026, from a study of plates after Great Naval Battles' front-screen boxes
+    ("GNB originally had plate metal boxes for this kind of thing on the front screen and I kind of feel like that
+    fits"): "I like Gunmetal", "grubby up the Gunmetal a little bit", then of the first worn look, "grubbier than I
+    wanted. The text is really hard to read now", so the wear is light and the engraved labels are filled pale. It
+    replaced a typed-form card (the user of the build before it: "too modern-looking. Make it smaller").
+  - "New war": "Start date" and "Side" are each a row of keys, one to a choice, the chosen one pressed into the plate
+    with its words in brass (the user: "instead of the start date being a dropdown, what if it was a selection box ...
+    after Pearl Harbor, after Midway, and likewise for side"). They are radio buttons, so the arrow keys move along a
+    row. Under them "What if …" and "Start" side by side. "What if …" is a key with a box in it (the user: "Don't make
+    'What if' a dropdown ... it doesn't need to show what's being selected, just that something has been selected";
+    and of a box alone, "It's maybe not super clear that it's a button"): it opens the what-ifs' dialog, and its box
+    is ticked in brass while any is chosen. The top bar's "New war" has the same keys and "What if …" in the game's
+    own look. A start date that opens at midnight GMT, as all do now, is given as its day alone.
   - "Saved games": the saves, newest first, each with "Load" and "Delete", here without the start date and the time
     saved so the list fits the slot (the top bar's "Load game" lists them all); a long list scrolls in the slot.
   - "Ship gallery": the gallery's large button, "Open the ship gallery".

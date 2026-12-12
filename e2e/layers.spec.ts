@@ -9,8 +9,8 @@ async function startWar(page: Page): Promise<void> {
   }, MESSAGE_KINDS)
   await page.goto('/')
   const setup = page.getByRole('form', { name: 'New war' })
-  await setup.getByLabel('Start date').selectOption('1941-12-08')
-  await setup.getByLabel('Side').selectOption('allies')
+  await setup.getByRole('radio', { name: /^After Pearl Harbor/ }).check()
+  await setup.getByRole('radio', { name: 'Allies' }).check()
   await setup.getByRole('button', { name: 'Start' }).click()
   await expect(page.locator('.clock')).toBeVisible()
   // The clock held, so the chart changes only with what a test switches.

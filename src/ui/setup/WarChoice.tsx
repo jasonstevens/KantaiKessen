@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { formatTime } from '../../sim/core/clock.ts'
 import type { Side } from '../../sim/unit/taskForce.ts'
 import type { ScenarioChoice, WhatIfChoice } from '../../worker/protocol.ts'
@@ -31,26 +31,42 @@ function startWords(time: number): string {
   return words.endsWith(', 00:00') ? words.slice(0, -', 00:00'.length) : `${words} GMT`
 }
 
-/** The two choices a war opens from: its start date and the player's side. */
+/**
+ * The two choices a war opens from: its start date and the player's side, each a row of keys, one to a choice, the
+ * chosen one pressed in (the user's call, 12 December 2026: "instead of the start date being a dropdown, what if it
+ * was a selection box ... after Pearl Harbor, after Midway, and likewise for side"). They are radio buttons, so the
+ * arrow keys move along a row as they do in any.
+ */
 export function WarChoice({ scenarios, value, onChange }: WarChoiceProps) {
+  const id = useId()
   return (
     <>
-      <label className="field">
-        <span>Start date</span>
-        <select value={value.scenario} onChange={event => onChange({ ...value, scenario: event.target.value })}>
+      <fieldset className="war-keys">
+        <legend>Start date</legend>
+        <div className="war-keys-row">
           {orderedScenarios(scenarios).map(choice => (
-            <option key={choice.id} value={choice.id}>{choice.name}: {startWords(choice.startTime)}</option>
+            <label key={choice.id} className="war-key">
+              <input type="radio" className="war-key-input" name={`${id}-scenario`} value={choice.id} checked={value.scenario === choice.id} onChange={() => onChange({ ...value, scenario: choice.id })} />
+              <span>
+                <b>{choice.name}</b>
+                <small>{startWords(choice.startTime)}</small>
+              </span>
+            </label>
           ))}
-        </select>
-      </label>
-      <label className="field">
-        <span>Side</span>
-        <Flag name={SIDE_FLAGS[value.side]} height={20} decorative />
-        <select value={value.side} onChange={event => onChange({ ...value, side: event.target.value as Side })}>
-          <option value="allies">{SIDE_LABELS.allies}</option>
-          <option value="japan">{SIDE_LABELS.japan}</option>
-        </select>
-      </label>
+        </div>
+      </fieldset>
+      <fieldset className="war-keys">
+        <legend>Side</legend>
+        <div className="war-keys-row">
+          {(['allies', 'japan'] as const).map(side => (
+            <label key={side} className="war-key">
+              <input type="radio" className="war-key-input" name={`${id}-side`} value={side} checked={value.side === side} onChange={() => onChange({ ...value, side })} />
+              <Flag name={SIDE_FLAGS[side]} height={14} decorative />
+              <b>{SIDE_LABELS[side]}</b>
+            </label>
+          ))}
+        </div>
+      </fieldset>
     </>
   )
 }
@@ -62,7 +78,8 @@ interface WhatIfToggleProps {
 }
 
 /**
- * "What if" beside "Start": a box that opens the what-ifs in a dialog, and is ticked, in brass, when any is chosen. It
+ * "What if …" beside "Start": a key with a box in it, that opens the what-ifs in a dialog, and is ticked, in brass,
+ * when any is chosen (the user, of the plate's first look: "It's maybe not super clear that it's a button"). It
  * doesn't say which (the user's call, 12 December 2026: "it doesn't need to show what's being selected, just that
  * something has been selected").
  */
@@ -73,10 +90,12 @@ export function WhatIfToggle({ whatIfs, value, onChange }: WhatIfToggleProps) {
     <>
       <button type="button" className={chosen ? 'what-if-toggle chosen' : 'what-if-toggle'} aria-haspopup="dialog" disabled={whatIfs.length === 0} {...whyTip('What if', whatIfs.length === 0 && 'No what-ifs are written yet.')} onClick={() => setChoosing(true)}>
         <svg className="what-if-box" viewBox="0 0 16 16" aria-hidden>
-          <rect x="1" y="1" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.5" />
-          {chosen && <path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="square" />}
+          {chosen && <path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="square" />}
         </svg>
-        What if
+        <span>
+          What if
+          <span className="what-if-dots" aria-hidden>…</span>
+        </span>
         {chosen && <span className="visually-hidden"> (some chosen)</span>}
       </button>
       {choosing && <WhatIfDialog whatIfs={whatIfs} chosen={value.whatIfs} onChange={ids => onChange({ ...value, whatIfs: ids })} onClose={() => setChoosing(false)} />}

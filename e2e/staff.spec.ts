@@ -8,8 +8,8 @@ test('a task force is handed to the staff and taken back, and alerts are set apa
   }, MESSAGE_KINDS)
   await page.goto('/')
   const setup = page.getByRole('form', { name: 'New war' })
-  await setup.getByLabel('Start date').selectOption('1941-12-08')
-  await setup.getByLabel('Side').selectOption('allies')
+  await setup.getByRole('radio', { name: /^After Pearl Harbor/ }).check()
+  await setup.getByRole('radio', { name: 'Allies' }).check()
   await setup.getByRole('button', { name: 'Start' }).click()
   await expect(page.locator('.clock')).toBeVisible()
   // The side's flag flies by the clock.

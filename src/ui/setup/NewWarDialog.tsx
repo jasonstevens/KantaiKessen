@@ -16,7 +16,7 @@ export function NewWarDialog({ scenarios, whatIfs, onClose, onStart }: NewWarDia
   return (
     <div className="dialog-backdrop">
       <form
-        className="dialog"
+        className="dialog new-war-dialog"
         role="dialog"
         aria-label="New war"
         onSubmit={event => {

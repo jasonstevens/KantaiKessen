@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { type CSSProperties, useState } from 'react'
 import { formatTime } from '../../sim/core/clock.ts'
 import type { ScenarioChoice, WhatIfChoice } from '../../worker/protocol.ts'
 import { SavesList } from '../save/SavesList.tsx'
@@ -85,6 +85,8 @@ export function SetupScreen({ scenarios, whatIfs, onStart, onLoad, onGallery }: 
             ))}
           </div>
           <div className="front-slot">
+            {/* The plate's four screws, each turned its own way. */}
+            {[30, -60, 80, 10].map((turn, index) => <i key={turn} className={`front-screw at-${index}`} style={{ '--turn': `${turn}deg` } as CSSProperties} aria-hidden />)}
             <div id="front-panel-new" role="tabpanel" aria-labelledby="front-tab-new" hidden={choice !== 'new'}>
               <form
                 className="front-new"
