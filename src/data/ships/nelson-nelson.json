@@ -10,12 +10,16 @@
   },
   "sensors": [
     {
-      "sensor": "rn-type-273",
-      "from": "1942-03-01"
+      "sensor": "rn-type-279",
+      "from": "1940-08-31"
     },
     {
       "sensor": "rn-type-284",
-      "from": "1942-03-01"
+      "from": "1942-04-20"
+    },
+    {
+      "sensor": "rn-type-273",
+      "from": "1942-04-20"
     }
   ],
   "fate": {
@@ -25,7 +29,7 @@
   "sources": [
     "Wikipedia, \"HMS Nelson (28)\", and the works it cites: commissioning and fate from the article's summary box.",
     "uboat.net, Allied Warships: HMS Nelson, her dated events (uboat.net/allies/warships/ship/4068.html), read 12 December 2026.",
-    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Nelson\", read 12 December 2026."
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Nelson\" (read 12 December 2026): her arrival at Colombo; Type 279 fitted in her repair of 1940; in her repair at Rosyth after the torpedo of 27 September 1941, Types 284, 285 and 283 in December 1941 and the Type 273 in January 1942, the refit completed on 20 April 1942; at Philadelphia from 5 July 1944, Types 273, 284, 285 and 286 and more light guns, \"nominated for service in the India[n] Ocean\"; left Philadelphia on 14 January 1945. Wikipedia, \"HMS Nelson (28)\" (read 12 December 2026), after Burt, pp. 362-365, and Raven and Roberts, p. 264: the Type 279 fitted in her repairs of January to August 1940; after Brown and Brown, pp. 97-98: the 1941-42 sets."
   ],
-  "notes": "She joins at Colombo on 7 July 1945, the day she arrived from Suez with Sussex and Cleopatra (uboat.net; Mason). UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She joins at Colombo on 7 July 1945, the day she arrived from Suez with Sussex and Cleopatra (uboat.net; Mason); the what-if nelson-and-rodney-go-east brings her to Kilindini on 9 July 1942 instead. Her radar by her own record: the Type 279 air warning set from the end of her repairs of 1940, taken as 31 August (Wikipedia has them run from January to August, Mason has her refit at Portsmouth end earlier; UNSURE), and the Type 284 and Type 273 from the end of her Rosyth repair, 20 April 1942. UNSURE: whether the 279 was replaced by a later air warning set before 1945; the Types 283, 285 and 286 are not in the data."
 }

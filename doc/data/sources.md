@@ -175,6 +175,9 @@ side at quality 80 (none enlarged), and kept in grey; the screen tones them. Abo
 - **What-ifs, Hood (12 December 2026):** her radar of 1941 from the H.M.S. Hood Association's site (hmshood.org.uk,
   which transcribes ADM 220/76), and her planned "Large Repair" from an unsourced article on warhistory.org; new
   kinds of source, a ship's association and an enthusiasts' article, each named in the files that use it.
+- **What-ifs, Nelson and Rodney (12 December 2026):** Rodney's last years in service from Hansard (a written answer
+  of 3 March 1948, read at api.parliament.uk/historic-hansard), a new kind of source, the Admiralty's own answer
+  to Parliament.
 
 ## The rest of step 3b: later ships, auxiliaries, submarines, escorts, bases, shipping and troops
 

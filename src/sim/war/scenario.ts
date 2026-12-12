@@ -85,17 +85,25 @@ export function createWar(world: World, scenarioId: string, seed: number, whatIf
   }
   for (const port of scenario.ports) for (const id of port.ships) ship(id, { base: port.base })
   for (const laidUp of scenario.laidUp) ship(laidUp.ship, { base: laidUp.base, laidUp: { until: timeOfDate(laidUp.until), why: laidUp.why } })
+  const sooner = soonerArrivals(data, chosen)
   for (const elsewhere of scenario.elsewhere) {
+    // A ship a chosen what-if brings sooner comes on its day, not the one the opening has for her.
+    const arrives = sooner.get(elsewhere.ship) ?? elsewhere.arrives
+    if (sooner.has(elsewhere.ship) && arrives && timeOfDate(arrives.date) <= start) {
+      const record = data.ships[elsewhere.ship]
+      const at = record && arrivalBase(state, record.navy, arrives.base)
+      if (at) ship(elsewhere.ship, { base: at.id })
+      continue
+    }
     ship(elsewhere.ship, {
       elsewhere: {
         where: elsewhere.where,
-        ...(elsewhere.arrives && { arrives: { time: timeOfDate(elsewhere.arrives.date), base: elsewhere.arrives.base } }),
+        ...(arrives && { arrives: { time: timeOfDate(arrives.date), base: arrives.base } }),
       },
     })
   }
   // Every ship still to commission or come out, with the day and the base she joins at.
   const placed = new Set(state.ships.map(each => each.id))
-  const sooner = soonerArrivals(data, chosen)
   for (const [id, record] of Object.entries(data.ships)) {
     if (placed.has(id)) continue
     if (record.whatIf !== undefined && !chosen.has(record.whatIf)) continue
