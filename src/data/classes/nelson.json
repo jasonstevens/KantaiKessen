@@ -2,15 +2,15 @@
   "name": "Nelson",
   "navy": "britain",
   "type": "battleship",
-  "asOf": "1941-12-08",
+  "asOf": "1942-04-20",
   "displacement": {
-    "standardTons": 33950,
-    "fullLoadTons": 41250
+    "standardTons": 33300,
+    "fullLoadTons": 37780
   },
   "dimensions": {
     "lengthM": 216.4,
     "beamM": 32.3,
-    "draughtM": 9.6
+    "draughtM": 9.2
   },
   "machinery": {
     "shaftHorsepower": 45000,
@@ -19,7 +19,7 @@
     "maxSpeedKnots": 23
   },
   "fuel": {
-    "tons": 4000,
+    "tons": 3770,
     "enduranceNmi": 7000,
     "atKnots": 16
   },
@@ -79,18 +79,32 @@
       "mounts": 6,
       "barrels": 1,
       "placing": "sides",
-      "antiAircraft": false
+      "antiAircraft": true
     },
     {
       "gun": "rn-2pdr-39-mark-viii",
-      "mounts": 6,
+      "mounts": 4,
       "barrels": 8,
       "placing": "sides",
       "antiAircraft": true
     },
     {
+      "gun": "rn-2pdr-39-mark-viii",
+      "mounts": 2,
+      "barrels": 8,
+      "placing": "centreline",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-0-5in-62-mark-iii",
+      "mounts": 2,
+      "barrels": 4,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
       "gun": "rn-20mm-70-oerlikon",
-      "mounts": 40,
+      "mounts": 13,
       "barrels": 1,
       "placing": "sides",
       "antiAircraft": true
@@ -101,10 +115,12 @@
     "carried": 0,
     "catapults": 0
   },
-  "crew": 1361,
+  "crew": 1452,
   "sources": [
-    "Wikipedia, \"Nelson-class battleship\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia, \"HMS Nelson (28)\" (read 13 December 2026), and the works it cites: as built (Burt, pp. 345, 348) six QF 4.7-inch Mk VIII anti-aircraft guns and two submerged 24.5-inch tubes; standard 33,300 long tons and deep 37,780 (its summary box, Nelson as built); in her repairs of January to August 1940 the after 6-inch directors replaced by \"a pair of octuple 2-pounder 'pom-pom' mounts and another was added on the quarterdeck\", crew 1,452 (Burt, pp. 362-365; Raven and Roberts, p. 264); the pom-poms beside the funnel, starboard by March 1934 and port in 1936-37, and \"a pair of quadruple mounts for Vickers 0.5 in\" on the forward superstructure in 1934-35 (Burt, pp. 348, 359-364); \"During her repairs after being torpedoed in September 1941, Nelson had her torpedo tubes and UP rocket launchers removed and an octuple 2-pounder 'pom-pom' mount was installed on the roof of 'B' turret. A pair of 20 mm Oerlikon AA guns were installed on the roof of 'C' turret and eleven more were mounted in various places on the superstructure; all of which were in single mounts\"; \"Another Oerlikon gun was added to the roof of 'C' turret during a refit in September-October 1942. The 0.5-inch Vickers machine guns were removed and 26 single Oerlikon guns were added in May-June 1943; five of which were on the roof of 'C' turret\" (Brown and Brown, Rodney and Nelson (2015), pp. 97-98); in the United States in late 1944 \"21 more Oerlikon guns for a total of 61 weapons\", a platform for \"a pair of quadruple mounts for 40 mm Bofors\" in place of the back-up director, \"another pair of quadruple mounts were added abaft the funnel\", deep displacement 44,054 long tons and crew 1,631-1,650 (Brown and Brown, p. 98; Burt, pp. 366, 377).",
+    "Wikipedia, \"Nelson-class battleship\" (read 13 December 2026), and the works it cites: Nelson 709 ft 10 in overall, beam 106 ft, mean standard draught 30 ft 4 in; 33,300-33,730 long tons standard and 37,430-37,780 deep (Burt, pp. 348-349); eight Admiralty 3-drum boilers, 45,000 shp on two shafts, 23 knots; 3,770-3,805 tons of oil for 7,000 nm at 16 knots (Raven and Roberts, pp. 114, 124-125); belt 13-14 in, deck 6.25 in over the magazines, barbettes to 15 in, turret faces 16 in, conning tower to 14 in; torpedo defence 12 ft deep.",
+    "naval-history.net, Lt Cdr G. B. Mason, \"HMS Nelson\" (read 13 December 2026): at Rosyth from 24 November 1941, \"NELSON's under water torpedo tubes were removed\" in December, \"additional 20mm Oerlikon AA guns\" in February 1942, \"Refit completed\" on 20 April 1942; docked at Rosyth \"for a short refit\" on 21 September 1942, leaving on 16 October; \"Entered dry dock in Devonport for a short refit\" on 31 May 1943, sailing from Plymouth on 7 June; taken in hand at Philadelphia on 5 July 1944, \"improved AA capacity by fitting increased numbers of small calibre weapons, mainly 20mm Oerlikons\", sailing on 14 January 1945; at Portsmouth from 28 January to 14 April 1945 \"for completion of alterations not possible at the US Navy Yard\".",
+    "Photographs: \"HMS Nelson during trials after repair\", 7 May 1942 (Lt L. C. Priest, IWM, Wikimedia Commons), the pom-pom on B turret; IWM A 29859 and A 29860 (1945, Wikimedia Commons), B turret's pom-pom kept and a mount at the funnel's after foot; ONI 201's sheet of the class in FM 30-50 (1943), leaf 158, the quarterdeck pom-pom on the centre line (art/plans/README.md)."
   ],
-  "notes": "Entered from memory, with no source open: UNSURE. Her 6-inch and 4.7-inch guns are older marks than the guns named here, which are the nearest in the data. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "Nelson as she left her repair at Rosyth on 20 April 1942 (Mason), the fit she sailed with for the Eastern Fleet in June 1942 and takes east in the what-if nelson-and-rodney-go-east; her later fits are minor refits (her ship file). Thirteen single Oerlikons (two on C turret, eleven about the superstructure) and the two quadruple 0.5-inch machine guns of 1934-35 (Brown and Brown, via Wikipedia). Six eight-barrelled pom-poms: four in pairs abreast (beside the funnel, 1934 and 1936-37; in place of the after 6-inch directors, 1940) and two on the centre line (the quarterdeck, 1940; B turret's roof, 1941-42). The 4.7-inch guns were high-angle Mk VIII guns, so anti-aircraft; the gun named is the nearest in the data (a low-angle mark), as is the 6-inch (Mk XXII). No torpedo tubes (removed at Rosyth in December 1941, Mason; Brown and Brown) and no aircraft. Standard and deep displacement are Nelson's as built (she was deeper by 1942; UNSURE how much); fuel the lower of the class's two figures, the sources not saying which ship had which (UNSURE). Armour, layout and gun stations as before, judged from the class's profile. Crew: 1,452 after her 1940 changes (Burt), the last figure before 1944-45. Radar is in her ship file, by date. This replaces the class as remembered (forty Oerlikons, no 0.5-inch, all pom-poms abreast, as of 8 December 1941, when she was in dock)."
 }

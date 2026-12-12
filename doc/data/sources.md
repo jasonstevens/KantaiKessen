@@ -395,6 +395,11 @@ day they entered service, and a type follows only an older one.
   sourced; the opening days and the days taken are judged and marked UNSURE in the ships' notes. The two classes
   for December 1941 (`canberra-1941`, `australia-1941`) are the 1942 classes with that refit's guns taken off, as
   their notes say, with the sources' conflict over Australia's torpedo tubes there too.
+- **Nelson and Rodney's war fits** (13 December 2026): Nelson's class, entered from memory, replaced by her fit from
+  her Rosyth repair of April 1942 and three minor refits (October 1942, June 1943, January 1945), Rodney's by three
+  (September 1942, June 1943, March 1944): the guns each added from Brown and Brown's Rodney and Nelson (2015) as
+  Wikipedia's articles on the ships cite it, the days in hand from Mason's histories on naval-history.net. Where
+  Mason's gun changes differ (Nelson's pom-poms and Bofors in 1943, Rodney's catapult), the choice is in the files.
 - **Generated**, where there is no record in the data: a new carrier's air group, the staff's patrol stations, and
   every rate in `doc/simulation/logistics.md`, `submarines.md` and `land.md`.
 

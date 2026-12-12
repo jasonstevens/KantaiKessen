@@ -1,0 +1,143 @@
+{
+  "name": "Rodney (1943)",
+  "navy": "britain",
+  "type": "battleship",
+  "asOf": "1943-06-01",
+  "displacement": {
+    "standardTons": 33730,
+    "fullLoadTons": 37780
+  },
+  "dimensions": {
+    "lengthM": 216.5,
+    "beamM": 32.3,
+    "draughtM": 9.2
+  },
+  "machinery": {
+    "shaftHorsepower": 45000,
+    "shafts": 2,
+    "boilers": 8,
+    "maxSpeedKnots": 23
+  },
+  "fuel": {
+    "tons": 3805,
+    "enduranceNmi": 7000,
+    "atKnots": 16
+  },
+  "armour": {
+    "belt": 356,
+    "deck": 159,
+    "turretFace": 406,
+    "barbette": 381,
+    "conningTower": 356
+  },
+  "layout": {
+    "boilerRooms": 4,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 3.7,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "A",
+      "gun": "rn-16in-45-mark-i",
+      "barrels": 3,
+      "station": 0.2,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 40
+    },
+    {
+      "name": "B",
+      "gun": "rn-16in-45-mark-i",
+      "barrels": 3,
+      "station": 0.3,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 40
+    },
+    {
+      "name": "X",
+      "gun": "rn-16in-45-mark-i",
+      "barrels": 3,
+      "station": 0.4,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 40
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "rn-6in-50-mark-xxiii",
+      "mounts": 6,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": false
+    },
+    {
+      "gun": "rn-4-7in-45-mark-ix",
+      "mounts": 6,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-2pdr-39-mark-viii",
+      "mounts": 4,
+      "barrels": 8,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-2pdr-39-mark-viii",
+      "mounts": 1,
+      "barrels": 8,
+      "placing": "centreline",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-2pdr-39-mark-viii",
+      "mounts": 1,
+      "barrels": 4,
+      "placing": "centreline",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-20mm-70-oerlikon",
+      "mounts": 57,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-20mm-70-oerlikon",
+      "mounts": 5,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "rn-24-5in-mark-i",
+      "mounts": 2,
+      "tubes": 1,
+      "placing": "submerged",
+      "reloads": 10
+    }
+  ],
+  "aircraft": {
+    "carried": 1,
+    "catapults": 1,
+    "floatplane": "walrus"
+  },
+  "crew": 1361,
+  "sources": [
+    "Wikipedia, \"HMS Rodney (29)\" (read 12 December 2026), and the works it cites: two octuple 2-pounders beside the funnel by the late 1930s and a third on the quarterdeck in October 1938 (A. Raven and J. Roberts, British Battleships of World War Two (1976), p. 264; R. A. Burt, British Battleships 1919-1939, pp. 362-364); at Boston, June to August 1941, the two Oerlikons on 'B' turret replaced by a quadruple 2-pounder and two octuple mounts fitted in lieu of the after 6-inch directors; in the refit of February to May 1942 seventeen single Oerlikons added and the quadruple 0.5-inch machine-guns replaced by pom-pom directors (\"Brown & Brown\" as the article cites them, p. 100); a catapult on the roof of 'X' turret, its Swordfish floatplane \"soon replaced by a Supermarine Walrus\", the catapult removed in May 1943 or, after Ballantyne, Rodney (2008), p. 214, in early 1944; standard displacement 33,730 long tons and 1,361 men as a flagship (Burt, p. 348); her leaks and worn machinery after the Boston refit (Raven and Roberts, pp. 124, 264-268, 334).",
+    "Wikipedia, \"Nelson-class battleship\" (read 12 December 2026), and the works it cites: deep load 37,430-37,780 long tons; Rodney 710 ft 3 in overall, beam 106 ft, mean draught 30 ft 4 in; 45,000 shp on two shafts, 23 knots designed; 3,770-3,805 tons of oil for 7,000 nm at 16 knots (Raven and Roberts, pp. 114, 124-125); 14-inch belt, 6.25-inch deck, 16-inch turret faces, 15-inch barbettes; two 24.5-inch tubes, \"retained in both ships into 1945\" according to Burt, p. 377 (Conway's, p. 14, has Nelson's possibly removed).",
+    "naval-history.net, Lt Cdr G. B. Mason, \"HMS Rodney\" (read 12 December 2026): her refit at Birkenhead and Gladstone Dock, Liverpool, 16 February to 4 May 1942: hull, boilers and steering, new 16-inch barrels, more Oerlikons, radar.",
+    "Wikipedia, \"HMS Rodney (29)\" (read 13 December 2026), \"Modifications\", after Brown and Brown, Rodney and Nelson (2015), pp. 100-101, and Burt, p. 377: \"While under repair at Rosyth in August-September, four additional Oerlikons were added on the quarterdeck. In May 1943 gun shields were added to the 4.7-inch guns and the catapult on the roof of 'X' turret was removed\" (Ballantyne, HMS Rodney (2008), p. 214, has the catapult kept to her early 1944 refit); in that refit \"36 more single mounts and 5 twin mounts, which gave Rodney a total of 67 weapons in 57 single and 5 twin mounts\"; in January-March 1944 \"two more Oerlikons were added as was a Type 650 radio jammer\", deep displacement 43,100 long tons and crew 1,631-1,650.",
+    "naval-history.net, Lt Cdr G. B. Mason, \"HMS Rodney\" (read 13 December 2026): at Rosyth from 22 August 1942 \"for essential repairs to her steering and boilers. During her stay at Rosyth she also received further 20mm Oerlikons\", sailing on 20 September; at Devonport from 13 May 1943 for \"a short refit. During the refit she was fitted with addition 20mm Oerlikons\", sailing from Plymouth on 1 June; at Rosyth from 17 January 1944, the refit cut to \"the minimum of work necessary to keep her in service\", in dry dock from 28 February, where \"her torpedo tubes, aircraft and aircraft catapult etc\" were removed, sailing on 31 March; her Walrus spotting off Oran on 8 November 1942."
+  ],
+  "notes": "Rodney after her short refit at Devonport of 13 May to 1 June 1943 (Mason): 36 more single Oerlikons and five twin, 57 single and five twin in all, and shields on her 4.7-inch guns (Brown and Brown, via Wikipedia). Brown and Brown have her catapult landed in this refit; Mason and Ballantyne have it, with her Walrus, landed at Rosyth in 1944, which is followed (UNSURE). Close-range guns as the class rodney, its pom-poms and Oerlikons as there, with what this refit changed. Her 4.7-inch guns were high-angle Mk VIII guns, anti-aircraft, the gun named being the nearest in the data. Displacement, draught, crew, fuel, armour, layout and gun stations as the class rodney, with its UNSURE notes."
+}

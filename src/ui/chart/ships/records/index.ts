@@ -243,6 +243,9 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   nagara,
   nagato,
   nelson,
+  'nelson-1943': nelson1942,
+  'nelson-1945': nelson1945,
+  'nelson-late-1942': nelson1942,
   nevada,
   'nevada-rebuilt': nevadaRebuilt,
   'new-mexico': newMexico,
@@ -266,6 +269,9 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   repulse: renown,
   revenge,
   rodney,
+  'rodney-1943': rodney,
+  'rodney-1944': rodney,
+  'rodney-late-1942': rodney,
   'ro-500': typeIxc,
   ryuho,
   ryujo,
@@ -333,12 +339,8 @@ export const FITS: Readonly<Record<string, readonly DatedRecord[]>> = {
   kongo: [{ name: 'kongo-1942', until: Date.UTC(1944, 0, 1) / 1000, record: kongo1942 }],
   // Mutsu was lost in June 1943; Nagato's light guns were added in 1944.
   nagato: [{ name: 'nagato-1942', until: Date.UTC(1944, 5, 1) / 1000, record: nagato1942 }],
-  // Her war fit from her repair at Rosyth (to 20 April 1942) to her refit at Philadelphia (July 1944 to January 1945).
-  nelson: [
-    { name: 'nelson-1942', from: Date.UTC(1942, 3, 20) / 1000, until: Date.UTC(1945, 0, 14) / 1000, record: nelson1942 },
-    // Bofors and more Oerlikons in her refit at Philadelphia, which she left on 14 January 1945.
-    { name: 'nelson-1945', from: Date.UTC(1945, 0, 14) / 1000, record: nelson1945 },
-  ],
+  // Her war fit from her repair at Rosyth (to 20 April 1942); her refits of 1942-45 are classes of their own.
+  nelson: [{ name: 'nelson-1942', from: Date.UTC(1942, 3, 20) / 1000, record: nelson1942 }],
   // Rebuilt at Mare Island, October 1942 to February 1943.
   pennsylvania: [{ name: 'pennsylvania-1943', from: Date.UTC(1943, 1, 1) / 1000, record: pennsylvania1943 }],
   // Radar and more 25 mm guns at Kure in mid-1942 (Shokaku from 16 June; Zuikaku's date is not recorded).

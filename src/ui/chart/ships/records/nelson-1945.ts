@@ -3,7 +3,7 @@ import { nelson1942, oerlikon, ONI_1942, WRITTEN } from './nelson-1942.ts'
 
 /**
  * Nelson as she came into the theatre in 1945, after her refit at Philadelphia (July 1944 to January 1945) for
- * service in the Indian Ocean (`FITS` in `index.ts`). No drawing of her in this fit under a free licence was found, so
+ * service in the Indian Ocean (class nelson-1945). No drawing of her in this fit under a free licence was found, so
  * she is her record of 1942 (`nelson-1942.ts`, on Emoscopes' drawing of her in 1931, copied under this fit's name in
  * `art/plans/`) with the refit made, each part marked as a departure from that drawing, by her written record
  * (Wikipedia, "HMS Nelson (28)", after "Brown & Brown" as it cites them, p. 98, and Burt, pp. 366, 377) and two
