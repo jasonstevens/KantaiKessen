@@ -17,6 +17,7 @@ import { forceTitle } from '../panels/ShipList.tsx'
 import type { Land, LandPiece } from './land.ts'
 import { type Relief, drawReliefFlat, reliefOnSphere } from './relief.ts'
 import { type SphereWeather, paintSphere } from './globeGl.ts'
+import { drawSpace } from './space.ts'
 import { type ChartView, globeRadius, placement, project, screenProjection, unitProjection, unproject, visibleArc } from './projection.ts'
 
 export interface ChartScene {
@@ -687,6 +688,8 @@ export function drawChart(context: CanvasRenderingContext2D, scene: ChartScene, 
   context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
   context.fillStyle = COLOURS.beyond
   context.fillRect(0, 0, size.width, size.height)
+  // Behind the globe, the dark of space, its stars and the line of air round the Earth.
+  drawSpace(context, view, pixelRatio)
 
   // The rest of the globe, beyond the chart: it comes in with the morph.
   if (view.blend > 0) {

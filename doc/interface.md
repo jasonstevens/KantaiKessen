@@ -993,3 +993,26 @@ keep the Mercator view but start with globe ... and weather on by default."
 - The browser tests start on the flat chart as if it had last been chosen (`playwright.config.ts`), since most click
   places on it; the globe's tests turn to the globe from there, and a test of a fresh visit, with nothing remembered,
   checks the globe and this framing at 1440 by 900 and 1920 by 1080.
+
+## What lies behind the globe (13 December 2026)
+
+The user picked option C of the backgrounds mockup (faint stars and an atmosphere line): "Let's go with C."
+(`src/ui/chart/space.ts`.)
+
+- **The sky:** behind the globe, a very dark blue-black (`#05080d`) in place of the flat chart's surround, with a
+  sparse, dim scatter of stars: about 520 across a 1394 by 815 chart, most small and faint (0.35 to 1.3 pixels
+  across in radius, 10% to 72% opaque, most under 30%), a few slightly warm or cool. They are fixed on the screen,
+  not on the Earth: they don't turn with the globe or move as it is dragged or zoomed. They are the same every time,
+  seeded per 256-pixel square from the canvas's top left, so a larger window only adds stars round those already
+  there. No Milky Way, no moving stars, no setting for it.
+- **The line of air:** a thin blue glow round the Earth's edge, brightest just past the limb and gone within about
+  22 pixels of it zoomed right out, reaching further as the globe grows but more slowly (with the square root of its
+  radius); none once the limb is off the canvas. It is drawn on the 2D canvas as a radial gradient on a ring centred on
+  the globe, before the globe's own picture, whose disc covers it inside the limb, so it never tints the terrain or
+  the cloud.
+- **The morph:** the sky, the stars and the line fade in and out with the morph's blend, so there is no jump at
+  either end. The flat chart is unchanged: its surround stays as it was and it has neither. Night shading and the
+  terminator are unaffected, and names, markers and rings past the Earth's edge are drawn over the sky as before.
+- **Cost:** the stars are drawn once for a canvas's size and pixel density, at the device's own pixels so they are
+  crisp at any density, and the layer is laid on each frame. Redraw times measured with and without it were within
+  the noise of each other (about 6 to 8 ms a frame on the globe, on an M4 Pro).
