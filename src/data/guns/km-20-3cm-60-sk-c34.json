@@ -1,0 +1,82 @@
+{
+  "name": "20.3 cm SK C/34",
+  "navy": "germany",
+  "calibreMm": 203,
+  "barrelLengthCalibres": 60,
+  "shells": [
+    {
+      "kind": "armourPiercing",
+      "weightKg": 122,
+      "burstingChargeKg": 2.65,
+      "muzzleVelocityMps": 925
+    },
+    {
+      "kind": "highExplosive",
+      "weightKg": 122,
+      "burstingChargeKg": 5.35,
+      "muzzleVelocityMps": 925
+    }
+  ],
+  "roundsPerMinute": 4,
+  "maxRange": {
+    "yards": 36636,
+    "elevationDegrees": 37
+  },
+  "published": [
+    {
+      "rangeYards": 5470,
+      "elevationDegrees": 1.9,
+      "timeOfFlightSeconds": 6.0,
+      "angleOfFallDegrees": 2.1,
+      "strikingVelocityMps": 744
+    },
+    {
+      "rangeYards": 10389,
+      "sidePenetrationMm": 240
+    },
+    {
+      "rangeYards": 10940,
+      "elevationDegrees": 4.4,
+      "timeOfFlightSeconds": 13.6,
+      "angleOfFallDegrees": 6.1,
+      "strikingVelocityMps": 587
+    },
+    {
+      "rangeYards": 16400,
+      "elevationDegrees": 8.1,
+      "timeOfFlightSeconds": 23.4,
+      "angleOfFallDegrees": 12.8,
+      "strikingVelocityMps": 463
+    },
+    {
+      "rangeYards": 20013,
+      "sidePenetrationMm": 100
+    },
+    {
+      "rangeYards": 21870,
+      "elevationDegrees": 13.3,
+      "timeOfFlightSeconds": 35.9,
+      "angleOfFallDegrees": 23.6,
+      "strikingVelocityMps": 382
+    },
+    {
+      "rangeYards": 27340,
+      "elevationDegrees": 20.3,
+      "timeOfFlightSeconds": 51.1,
+      "angleOfFallDegrees": 36.8,
+      "strikingVelocityMps": 353
+    },
+    {
+      "rangeYards": 32810,
+      "elevationDegrees": 29.1,
+      "timeOfFlightSeconds": 69.0,
+      "angleOfFallDegrees": 48.8,
+      "strikingVelocityMps": 363
+    }
+  ],
+  "sources": [
+    "NavWeaps (navweaps.com), \"German 20.3 cm/60 (8\\\") SK C/34\" (read 12 December 2026): 122 kg APC L/4,4 and HE L/4,7 base- and nose-fused shells; 925 m/s; 4 to 5 rounds a minute; the Drh LC/34 turrets of Admiral Hipper and Prinz Eugen to +37 degrees, 33,500 m (36,636 yards); the range table; the APC's penetration of face-hardened armour, 24 cm at 9,500 m and 10 cm at 18,300 m; 120 rounds a gun designed, 120 to 160 carried.",
+    "Wikipedia, \"Admiral Hipper-class cruiser\" (read 12 December 2026): eight 20.3 cm SK C/34 in four twin turrets, 120 to 160 rounds a gun (Gröner, p. 66)."
+  ],
+  "notes": "The bursting charges are the TNT weights (2.648 kg in the APC, 5.349 kg in the base-fused HE). The rate is the lower end of 4 to 5, taken as sustained. The two penetration figures are NavWeaps' only ones, against vertical face-hardened plate, their ranges turned into yards; it gives none for decks. Its barrel length is the nominal 60 calibres (12.15 m overall; 56.7 by the bore)."
+}

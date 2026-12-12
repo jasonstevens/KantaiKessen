@@ -1,0 +1,126 @@
+{
+  "name": "Prinz Eugen (February 1942)",
+  "navy": "germany",
+  "type": "heavyCruiser",
+  "asOf": "1942-02-11",
+  "displacement": {
+    "standardTons": 16970,
+    "fullLoadTons": 19050
+  },
+  "dimensions": {
+    "lengthM": 212.5,
+    "beamM": 21.7,
+    "draughtM": 7.2
+  },
+  "machinery": {
+    "shaftHorsepower": 132000,
+    "shafts": 3,
+    "boilers": 12,
+    "maxSpeedKnots": 32
+  },
+  "fuel": {
+    "tons": 3250,
+    "enduranceNmi": 6800,
+    "atKnots": 20
+  },
+  "armour": {
+    "belt": 80,
+    "deck": 50,
+    "turretFace": 105,
+    "barbette": 80,
+    "conningTower": 150
+  },
+  "layout": {
+    "boilerRooms": 3,
+    "engineRooms": 3,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": true
+  },
+  "main": [
+    {
+      "name": "Anton",
+      "gun": "km-20-3cm-60-sk-c34",
+      "barrels": 2,
+      "station": 0.2,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 37,
+      "roundsPerGun": 120
+    },
+    {
+      "name": "Bruno",
+      "gun": "km-20-3cm-60-sk-c34",
+      "barrels": 2,
+      "station": 0.27,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 37,
+      "roundsPerGun": 120
+    },
+    {
+      "name": "Caesar",
+      "gun": "km-20-3cm-60-sk-c34",
+      "barrels": 2,
+      "station": 0.7,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 37,
+      "roundsPerGun": 120
+    },
+    {
+      "name": "Dora",
+      "gun": "km-20-3cm-60-sk-c34",
+      "barrels": 2,
+      "station": 0.77,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 37,
+      "roundsPerGun": 120
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "km-10-5cm-65-sk-c33",
+      "mounts": 6,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "km-3-7cm-83-sk-c30",
+      "mounts": 6,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "km-2cm-65-c30",
+      "mounts": 8,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "km-53cm-g7a",
+      "mounts": 4,
+      "tubes": 3,
+      "placing": "sides",
+      "reloads": 12
+    }
+  ],
+  "aircraft": {
+    "carried": 3,
+    "catapults": 1,
+    "floatplane": "ar-196a-3"
+  },
+  "crew": 1382,
+  "sources": [
+    "Wikipedia, \"Admiral Hipper-class cruiser\" (read 12 December 2026), and the works it cites: about 16,970 t designed and 19,050 t at full load; 212.5 m overall with the clipper bow, 21.7 m beam, 7.2 m at full load; three sets of geared turbines, twelve Wagner boilers, three shafts, 132,000 shp, 32 knots; oil up to 3,050 to 3,250 t, 6,800 nm at 20 knots, for the class; belt 80 mm, upper deck 12 to 30 mm, armour deck 20 to 50 mm, turret faces 105 mm, conning tower 150 mm (all Gröner, p. 65); eight 20.3 cm SK C/34 in four twin turrets, 120 to 160 rounds a gun; twelve 10.5 cm in six twin mounts; twelve 3.7 cm and eight 2 cm at first, the 2 cm later 28 (Gröner, p. 66); twelve tubes in four triple mounts with 24 G7a, twelve of them reloads (Williamson, p. 7; Campbell, p. 263); three aircraft and one catapult; complement 42 officers and 1,340 men, in wartime 51 and 1,548 (Gröner, p. 66).",
+    "Wikipedia, \"German cruiser Prinz Eugen\" (read 12 December 2026): commissioned 1 August 1940; the clipper bow (Busch, p. 10); three Ar 196; her FuMO sets switched on entering the Denmark Strait in May 1941 (Bercuson and Herwig, p. 126); the bomb of 1 July 1941 at Brest, repairs \"until the end of the year\" (Busch, p. 117); she sailed with the battleships at 23:00 on 11 February 1942.",
+    "NavWeaps (navweaps.com), \"German 20.3 cm/60 SK C/34\" (read 12 December 2026): turrets to +37 degrees; 120 rounds a gun designed."
+  ],
+  "notes": "Her own class, as she differed from Hipper and Blücher in length and fit; she is given as she lay at Brest ready to sail on 11 February 1942. No list of her guns then is on record: she keeps her fit as built, the 2 cm guns eight singles (UNSURE; they rose to 28 later, no date read). Fuel and range are the class's (the larger of 3,050 to 3,250 t taken; UNSURE: on Rheinübung she ran short far sooner than this suggests). The standard displacement is the designed 16,970 t, the article giving no other. The barbettes' 80 mm and the deck's 50 mm (the armour deck's thickest, under a 30 mm upper deck) are from memory and the article respectively; the barbettes UNSURE. Three boiler rooms, three turbine rooms one to a shaft and a centreline bulkhead are from memory of the plans (UNSURE). Turret stations are judged from profile drawings. 120 rounds a gun is the designed outfit. The crew is the peacetime complement."
+}

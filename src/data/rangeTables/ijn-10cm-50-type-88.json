@@ -7,7 +7,7 @@
       "timeOfFlightSeconds": 1.1,
       "angleOfFallDegrees": 0.38,
       "strikingVelocityMps": 786.8,
-      "sidePenetrationMm": 106,
+      "sidePenetrationMm": 109,
       "deckPenetrationMm": 0
     },
     {
@@ -16,7 +16,7 @@
       "timeOfFlightSeconds": 2.33,
       "angleOfFallDegrees": 0.91,
       "strikingVelocityMps": 694.8,
-      "sidePenetrationMm": 93,
+      "sidePenetrationMm": 95,
       "deckPenetrationMm": 1
     },
     {
@@ -25,7 +25,7 @@
       "timeOfFlightSeconds": 3.74,
       "angleOfFallDegrees": 1.63,
       "strikingVelocityMps": 609.1,
-      "sidePenetrationMm": 80,
+      "sidePenetrationMm": 81,
       "deckPenetrationMm": 2
     },
     {
@@ -34,8 +34,8 @@
       "timeOfFlightSeconds": 5.35,
       "angleOfFallDegrees": 2.63,
       "strikingVelocityMps": 529.2,
-      "sidePenetrationMm": 68,
-      "deckPenetrationMm": 2
+      "sidePenetrationMm": 69,
+      "deckPenetrationMm": 3
     },
     {
       "rangeYards": 5000,
@@ -70,7 +70,7 @@
       "timeOfFlightSeconds": 14.89,
       "angleOfFallDegrees": 12.56,
       "strikingVelocityMps": 308.9,
-      "sidePenetrationMm": 37,
+      "sidePenetrationMm": 36,
       "deckPenetrationMm": 8
     },
     {
@@ -97,7 +97,7 @@
       "timeOfFlightSeconds": 24.81,
       "angleOfFallDegrees": 24.87,
       "strikingVelocityMps": 282.2,
-      "sidePenetrationMm": 31,
+      "sidePenetrationMm": 30,
       "deckPenetrationMm": 14
     },
     {
@@ -106,7 +106,7 @@
       "timeOfFlightSeconds": 28.54,
       "angleOfFallDegrees": 29.3,
       "strikingVelocityMps": 278.9,
-      "sidePenetrationMm": 29,
+      "sidePenetrationMm": 28,
       "deckPenetrationMm": 17
     },
     {
@@ -124,7 +124,7 @@
       "timeOfFlightSeconds": 36.89,
       "angleOfFallDegrees": 38.51,
       "strikingVelocityMps": 279.3,
-      "sidePenetrationMm": 26,
+      "sidePenetrationMm": 25,
       "deckPenetrationMm": 22
     },
     {
@@ -133,7 +133,7 @@
       "timeOfFlightSeconds": 41.71,
       "angleOfFallDegrees": 43.29,
       "strikingVelocityMps": 283.2,
-      "sidePenetrationMm": 24,
+      "sidePenetrationMm": 23,
       "deckPenetrationMm": 25
     },
     {

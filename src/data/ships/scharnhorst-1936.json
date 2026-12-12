@@ -1,0 +1,32 @@
+{
+  "name": "Scharnhorst",
+  "class": "scharnhorst-battleship",
+  "navy": "germany",
+  "commissioned": "1939-01-07",
+  "joins": {
+    "date": "1942-03-17",
+    "base": "singapore",
+    "fix": "estimated"
+  },
+  "whatIf": "brest-squadron-comes-east",
+  "sensors": [
+    {
+      "sensor": "km-fumo-22",
+      "from": "1939-11-01"
+    },
+    {
+      "sensor": "km-fumo-27",
+      "from": "1941-11-25"
+    }
+  ],
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-12-26",
+    "how": "Gunfire and torpedoes of the Home Fleet off the North Cape (Battle of the North Cape)"
+  },
+  "sources": [
+    "Wikipedia, \"German battleship Scharnhorst\" (read 12 December 2026), and the works it cites: commissioned 7 January 1939 by the summary box (\"commissioned into the fleet on 9 January for sea trials\" in the text; Gröner, p. 32); in dock at Brest for four months from 25 July 1941, when \"a new radar system was installed aft, the power output for the forward radar was increased to 100 kW\" (Garzke and Dulin, p. 160); sunk at the Battle of the North Cape on 26 December 1943, at about 19:45 (Garzke and Dulin, pp. 174-175).",
+    "NavWeaps, \"German Radar Equipment of World War II\" (read 12 December 2026): a FuMO 22 above the foretop rangefinder from November 1939; \"During their stay at Brest in the summer 1941 they were fitted with a FuMO 27 on the after rangefinder tower\"."
+  ],
+  "notes": "Her arrival is the what-if's (whatIfs/brest-squadron-comes-east). The id is scharnhorst-1936 (the year she was launched), as ships/scharnhorst is the liner that became Shinyo. The commissioning day follows the summary box (UNSURE: the text gives the 9th). Her FuMO 27 is dated the end of her four months in dock from 25 July 1941 (UNSURE: NavWeaps says the summer of 1941; Wikipedia's class article puts the second set in 1942). NavWeaps shows her foretop rebuilt in February 1942 with a square tower \"probably for FuMO 26 or 27\", no day given and perhaps after the Channel dash: left out (UNSURE)."
+}

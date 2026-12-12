@@ -1,0 +1,32 @@
+{
+  "name": "Gneisenau",
+  "class": "scharnhorst-battleship",
+  "navy": "germany",
+  "commissioned": "1938-05-21",
+  "joins": {
+    "date": "1942-03-17",
+    "base": "singapore",
+    "fix": "estimated"
+  },
+  "whatIf": "brest-squadron-comes-east",
+  "sensors": [
+    {
+      "sensor": "km-fumo-22",
+      "from": "1939-11-01"
+    },
+    {
+      "sensor": "km-fumo-27",
+      "from": "1941-08-01"
+    }
+  ],
+  "fate": {
+    "kind": "scuttled",
+    "date": "1945-03-27",
+    "how": "Wrecked by a bomb at Kiel on 26-27 February 1942 and laid up; sunk as a blockship at Gotenhafen"
+  },
+  "sources": [
+    "Wikipedia, \"German battleship Gneisenau\" (read 12 December 2026), and the works it cites: commissioned 21 May 1938 (Gröner, p. 32); torpedoed at Brest on 6 April 1941 and bombed on 10 April (Breyer, p. 30; Garzke and Dulin, pp. 143-145); two triple torpedo tube mounts from Leipzig \"installed in March 1941\" (Breyer, 1994, p. 29); the bomb at Kiel on 26-27 February 1942, which threw her forward turret off its mount (Williamson, p. 18; Breyer, p. 34; Garzke and Dulin, p. 150); decommissioned 1 July 1942 (Williamson, p. 18); her crew took her \"out to the entrance of the harbor and sank the vessel as a blockship\" at Gotenhafen (Garzke and Dulin, p. 153), on 27 March 1945 by the text.",
+    "NavWeaps, \"German Radar Equipment of World War II\" (read 12 December 2026): a FuMO 22 above the foretop rangefinder from November 1939; a FuMO 27 on the after rangefinder tower at Brest in the summer of 1941."
+  ],
+  "notes": "Her arrival is the what-if's (whatIfs/brest-squadron-comes-east). Her fate is dated 27 March 1945, the article's text; its summary box and list of shipwrecks give 23 March (UNSURE). Her FuMO 27 is dated 1 August 1941 from NavWeaps' \"summer 1941\" (UNSURE; Wikipedia's class article puts the second set in 1942, ship unnamed). Her range was the class's least, 6,200 nm at 19 knots against Scharnhorst's 7,100 (classes/scharnhorst-battleship gives Scharnhorst's); it sets the squadron's oilings in the what-if."
+}

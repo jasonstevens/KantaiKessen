@@ -1,0 +1,15 @@
+{
+  "name": "FuMO 22",
+  "navy": "germany",
+  "kind": "radar",
+  "role": "surfaceSearch",
+  "from": "1939-11-01",
+  "surfaceRangeNmi": 12,
+  "airRangeNmi": 15,
+  "sources": [
+    "NavWeaps, \"German Radar Equipment of World War II\" (navweaps.com/Weapons/WNGER_Radar.php, read 12 December 2026): \"In November 1939 both these vessels [Scharnhorst and Gneisenau] were equipped with an 81.5cm (368MHz) FuMO 22\", on a new tower above the foretop rangefinder; its range is not given (\"?\" in its table).",
+    "Wikipedia, \"Scharnhorst-class battleship\" (read 12 December 2026): the Seetakt on the foretop rangefinder from October 1939, 368 MHz at 14 kW, later 100 kW (Garzke and Dulin, pp. 188-189); \"German battleship Scharnhorst\": the forward set's power raised to 100 kW in her Brest docking of 1941 (Garzke and Dulin, p. 160).",
+    "Wikipedia, \"Seetakt radar\" (read 12 December 2026): a ship-sized target at up to 22 km, \"more typically half that\"; an aircraft at 500 m at 28 km."
+  ],
+  "notes": "Its first day is NavWeaps' November 1939, taken as the 1st (Wikipedia says October). No range is published: it is given the FuMO 23's, from the Seetakt family (UNSURE). Gneisenau found Renown with it on 9 April 1940 and used it to help lay her guns against Glorious (Wikipedia, \"German battleship Gneisenau\"), but the game counts it a search set, as the FuMO 23."
+}

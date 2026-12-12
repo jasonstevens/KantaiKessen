@@ -7,7 +7,7 @@
       "timeOfFlightSeconds": 1.12,
       "angleOfFallDegrees": 0.39,
       "strikingVelocityMps": 786.5,
-      "sidePenetrationMm": 177,
+      "sidePenetrationMm": 181,
       "deckPenetrationMm": 1
     },
     {
@@ -16,7 +16,7 @@
       "timeOfFlightSeconds": 2.33,
       "angleOfFallDegrees": 0.88,
       "strikingVelocityMps": 722.9,
-      "sidePenetrationMm": 161,
+      "sidePenetrationMm": 164,
       "deckPenetrationMm": 2
     },
     {
@@ -25,7 +25,7 @@
       "timeOfFlightSeconds": 3.65,
       "angleOfFallDegrees": 1.49,
       "strikingVelocityMps": 662.4,
-      "sidePenetrationMm": 146,
+      "sidePenetrationMm": 149,
       "deckPenetrationMm": 3
     },
     {
@@ -34,7 +34,7 @@
       "timeOfFlightSeconds": 5.1,
       "angleOfFallDegrees": 2.24,
       "strikingVelocityMps": 604.7,
-      "sidePenetrationMm": 132,
+      "sidePenetrationMm": 134,
       "deckPenetrationMm": 4
     },
     {
@@ -43,7 +43,7 @@
       "timeOfFlightSeconds": 6.69,
       "angleOfFallDegrees": 3.19,
       "strikingVelocityMps": 550,
-      "sidePenetrationMm": 119,
+      "sidePenetrationMm": 120,
       "deckPenetrationMm": 5
     },
     {
@@ -52,7 +52,7 @@
       "timeOfFlightSeconds": 8.44,
       "angleOfFallDegrees": 4.39,
       "strikingVelocityMps": 498.3,
-      "sidePenetrationMm": 106,
+      "sidePenetrationMm": 107,
       "deckPenetrationMm": 6
     },
     {
@@ -70,7 +70,7 @@
       "timeOfFlightSeconds": 12.54,
       "angleOfFallDegrees": 7.82,
       "strikingVelocityMps": 404,
-      "sidePenetrationMm": 84,
+      "sidePenetrationMm": 83,
       "deckPenetrationMm": 9
     },
     {
@@ -79,7 +79,7 @@
       "timeOfFlightSeconds": 14.95,
       "angleOfFallDegrees": 10.26,
       "strikingVelocityMps": 362.8,
-      "sidePenetrationMm": 74,
+      "sidePenetrationMm": 73,
       "deckPenetrationMm": 11
     },
     {
@@ -88,7 +88,7 @@
       "timeOfFlightSeconds": 17.65,
       "angleOfFallDegrees": 13.32,
       "strikingVelocityMps": 330.4,
-      "sidePenetrationMm": 66,
+      "sidePenetrationMm": 65,
       "deckPenetrationMm": 13
     },
     {
@@ -115,7 +115,7 @@
       "timeOfFlightSeconds": 26.86,
       "angleOfFallDegrees": 24.14,
       "strikingVelocityMps": 305.2,
-      "sidePenetrationMm": 56,
+      "sidePenetrationMm": 55,
       "deckPenetrationMm": 23
     },
     {
@@ -124,8 +124,8 @@
       "timeOfFlightSeconds": 30.23,
       "angleOfFallDegrees": 27.87,
       "strikingVelocityMps": 303.3,
-      "sidePenetrationMm": 54,
-      "deckPenetrationMm": 26
+      "sidePenetrationMm": 53,
+      "deckPenetrationMm": 27
     },
     {
       "rangeYards": 15000,
@@ -142,7 +142,7 @@
       "timeOfFlightSeconds": 37.47,
       "angleOfFallDegrees": 35.32,
       "strikingVelocityMps": 304.9,
-      "sidePenetrationMm": 49,
+      "sidePenetrationMm": 48,
       "deckPenetrationMm": 34
     },
     {
@@ -151,7 +151,7 @@
       "timeOfFlightSeconds": 41.42,
       "angleOfFallDegrees": 39.02,
       "strikingVelocityMps": 307.7,
-      "sidePenetrationMm": 47,
+      "sidePenetrationMm": 46,
       "deckPenetrationMm": 37
     },
     {
@@ -160,7 +160,7 @@
       "timeOfFlightSeconds": 45.66,
       "angleOfFallDegrees": 42.71,
       "strikingVelocityMps": 311.6,
-      "sidePenetrationMm": 45,
+      "sidePenetrationMm": 44,
       "deckPenetrationMm": 41
     },
     {
@@ -169,7 +169,7 @@
       "timeOfFlightSeconds": 50.3,
       "angleOfFallDegrees": 46.45,
       "strikingVelocityMps": 316.3,
-      "sidePenetrationMm": 43,
+      "sidePenetrationMm": 42,
       "deckPenetrationMm": 45
     },
     {
@@ -178,7 +178,7 @@
       "timeOfFlightSeconds": 55.6,
       "angleOfFallDegrees": 50.38,
       "strikingVelocityMps": 319.4,
-      "sidePenetrationMm": 40,
+      "sidePenetrationMm": 38,
       "deckPenetrationMm": 49
     },
     {
@@ -187,7 +187,7 @@
       "timeOfFlightSeconds": 62.29,
       "angleOfFallDegrees": 55.01,
       "strikingVelocityMps": 322,
-      "sidePenetrationMm": 35,
+      "sidePenetrationMm": 34,
       "deckPenetrationMm": 53
     }
   ]

@@ -1,0 +1,28 @@
+{
+  "name": "Prinz Eugen",
+  "class": "prinz-eugen",
+  "navy": "germany",
+  "commissioned": "1940-08-01",
+  "joins": {
+    "date": "1942-03-17",
+    "base": "singapore",
+    "fix": "estimated"
+  },
+  "whatIf": "brest-squadron-comes-east",
+  "sensors": [
+    {
+      "sensor": "km-fumo-27",
+      "from": "1940-08-01"
+    }
+  ],
+  "fate": {
+    "kind": "survived",
+    "date": "1945-05-07",
+    "how": "Decommissioned at Copenhagen and surrendered; as USS Prinz Eugen a target at Bikini, capsized at Kwajalein, December 1946"
+  },
+  "sources": [
+    "Wikipedia, \"German cruiser Prinz Eugen\" (read 12 December 2026), and the works it cites: commissioned 1 August 1940 (Gröner, p. 67); at Copenhagen from 20 April 1945, decommissioned on 7 May and turned over to the Royal Navy the next day (Williamson, p. 42); awarded to the United States on 13 December 1945 (Schmalenbach, p. 143); a target in both Bikini tests of July 1946 (Sieche, p. 229); capsized and sank at Kwajalein on 22 December 1946.",
+    "NavWeaps, \"German Radar Equipment of World War II\" (read 12 December 2026): FuMO 27 on her after and foretop 7 m rangefinders, \"August 1940 - May 1945\"; the FuMO 26 on the foretop from September 1942."
+  ],
+  "notes": "Her arrival is the what-if's (whatIfs/brest-squadron-comes-east). Lost after 2 September 1945, she counts as having survived (doc/data/sources.md), dated the day she left German service. Her two FuMO 27 sets are one entry. The FuMO 26 of September 1942 is not added: it was fitted in Germany after the Channel dash, and in the what-if she has no such refit (UNSURE whether Singapore would have fitted anything)."
+}

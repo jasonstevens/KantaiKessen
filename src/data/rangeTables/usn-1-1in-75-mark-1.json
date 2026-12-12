@@ -61,7 +61,7 @@
       "timeOfFlightSeconds": 8.9,
       "angleOfFallDegrees": 10.45,
       "strikingVelocityMps": 236.7,
-      "sidePenetrationMm": 10,
+      "sidePenetrationMm": 9,
       "deckPenetrationMm": 2
     },
     {
@@ -80,7 +80,7 @@
       "angleOfFallDegrees": 17.9,
       "strikingVelocityMps": 203.8,
       "sidePenetrationMm": 8,
-      "deckPenetrationMm": 2
+      "deckPenetrationMm": 3
     },
     {
       "rangeYards": 5000,
@@ -106,7 +106,7 @@
       "timeOfFlightSeconds": 21.9,
       "angleOfFallDegrees": 34.52,
       "strikingVelocityMps": 174.7,
-      "sidePenetrationMm": 6,
+      "sidePenetrationMm": 5,
       "deckPenetrationMm": 4
     },
     {
