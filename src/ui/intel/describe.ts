@@ -65,6 +65,7 @@ export function describeMessage(message: MessageView): string {
     case 'shipFit': return `${shipName(message)} is fit to sail${message.baseName ? ` at ${message.baseName}` : ''}.`
     case 'shipHit': return `${shipName(message)} has been hit${message.detail ? ` ${message.detail}` : ''}.`
     case 'shipRebuilt': return `${shipName(message)} has come out of the yard${message.baseName ? ` at ${message.baseName}` : ''}, rebuilt${message.detail ? ` as ${message.detail}` : ''}.`
+    case 'shipRecalled': return `${shipName(message)} is recalled from the theatre on ${message.detail ?? 'her day'}; she leaves from the first port she lies at after it, unless kept.`
     case 'shipRefitted': return `${shipName(message)} has come out of the yard${message.baseName ? ` at ${message.baseName}` : ''}, refitted${message.detail ? ` as ${message.detail}` : ''}.`
     case 'shipSunk': return `${shipName(message)} has sunk${message.detail ? `: ${message.detail}` : ''}.`
     case 'shipWithdrawn': return `${shipName(message)} has left the theatre${message.baseName ? ` from ${message.baseName}` : ''}.`
@@ -118,6 +119,7 @@ export const GROUP_OF: Record<MessageView['kind'], MessageGroup> = {
   shipFit: 'ships',
   shipHit: 'damage',
   shipRebuilt: 'ships',
+  shipRecalled: 'ships',
   shipRefitted: 'ships',
   shipSunk: 'damage',
   shipWithdrawn: 'ships',
@@ -164,6 +166,7 @@ export const KIND_LABELS: Record<MessageView['kind'], string> = {
   shipFit: 'Repair finished',
   shipHit: 'Ship hit',
   shipRebuilt: 'Rebuild finished',
+  shipRecalled: 'Ship recalled',
   shipRefitted: 'Refit finished',
   shipSunk: 'Ship sunk',
   shipWithdrawn: 'Ship withdrawn',
@@ -213,6 +216,7 @@ export const WEIGHT_OF: Record<MessageView['kind'], MessageWeight> = {
   shipFit: 'routine',
   shipHit: 'urgent',
   shipRebuilt: 'routine',
+  shipRecalled: 'notable',
   shipRefitted: 'routine',
   shipSunk: 'urgent',
   shipWithdrawn: 'routine',

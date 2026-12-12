@@ -1,0 +1,97 @@
+{
+  "name": "38 cm SK C/34",
+  "navy": "germany",
+  "calibreMm": 380,
+  "barrelLengthCalibres": 51.66,
+  "shells": [
+    {
+      "kind": "armourPiercing",
+      "weightKg": 800,
+      "burstingChargeKg": 20.3,
+      "muzzleVelocityMps": 820
+    },
+    {
+      "kind": "highExplosive",
+      "weightKg": 800,
+      "burstingChargeKg": 35.0,
+      "muzzleVelocityMps": 820
+    }
+  ],
+  "roundsPerMinute": 2.3,
+  "maxRange": {
+    "yards": 38880,
+    "elevationDegrees": 30
+  },
+  "published": [
+    {
+      "rangeYards": 5470,
+      "elevationDegrees": 2.2,
+      "timeOfFlightSeconds": 6.5,
+      "angleOfFallDegrees": 2.4,
+      "strikingVelocityMps": 727
+    },
+    {
+      "rangeYards": 10940,
+      "elevationDegrees": 4.9,
+      "timeOfFlightSeconds": 13.9,
+      "angleOfFallDegrees": 5.8,
+      "strikingVelocityMps": 641
+    },
+    {
+      "rangeYards": 16400,
+      "elevationDegrees": 8.1,
+      "timeOfFlightSeconds": 22.3,
+      "angleOfFallDegrees": 10.4,
+      "strikingVelocityMps": 568
+    },
+    {
+      "rangeYards": 19685,
+      "sidePenetrationMm": 419,
+      "deckPenetrationMm": 75
+    },
+    {
+      "rangeYards": 21870,
+      "elevationDegrees": 12.1,
+      "timeOfFlightSeconds": 32.0,
+      "angleOfFallDegrees": 16.4,
+      "strikingVelocityMps": 511
+    },
+    {
+      "rangeYards": 24060,
+      "sidePenetrationMm": 393,
+      "deckPenetrationMm": 104
+    },
+    {
+      "rangeYards": 27340,
+      "elevationDegrees": 16.8,
+      "timeOfFlightSeconds": 43.0,
+      "angleOfFallDegrees": 23.8,
+      "strikingVelocityMps": 473
+    },
+    {
+      "rangeYards": 29528,
+      "sidePenetrationMm": 304,
+      "deckPenetrationMm": 126
+    },
+    {
+      "rangeYards": 32810,
+      "elevationDegrees": 22.4,
+      "timeOfFlightSeconds": 55.5,
+      "angleOfFallDegrees": 31.9,
+      "strikingVelocityMps": 457
+    },
+    {
+      "rangeYards": 38280,
+      "elevationDegrees": 29.1,
+      "timeOfFlightSeconds": 69.9,
+      "angleOfFallDegrees": 40.3,
+      "strikingVelocityMps": 462
+    }
+  ],
+  "sources": [
+    "NavWeaps (navweaps.com), \"German 38 cm/52 (14.96\\\") SK C/34\" (read 12 December 2026): 800 kg APC L/4,4 and HE L/4,5 base-fused shells, 820 m/s, 2.3 to 3 rounds a minute, 35,550 m (38,880 yards) at the Drh LC/34 turrets' 30 degrees, the range table for the naval shell and the penetration table by the US Navy's empirical formula.",
+    "kbismarck.com, \"Bismarck's armament\" (read 12 December 2026): greatest elevation 30 degrees, 35,550 m at 30 degrees.",
+    "Wikipedia, \"Bismarck-class battleship\", armament (Gröner, pp. 34-35; Garzke and Dulin, p. 275)."
+  ],
+  "notes": "The bursting charges are the TNT weights NavWeaps gives (S: 20.295 kg in the APC, 35.036 kg in the base-fused HE). The rate is the lower end of NavWeaps' 2.3 to 3 a minute, taken as sustained. NavWeaps' barrel length is the German overall measure (51.66 calibres; 48.43 by the bore). The penetration lines are NavWeaps' US empirical figures; it also gives a German table from Garzke and Dulin, not used."
+}

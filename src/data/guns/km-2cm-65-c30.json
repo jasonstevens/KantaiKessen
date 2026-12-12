@@ -1,0 +1,24 @@
+{
+  "name": "2 cm C/30",
+  "navy": "germany",
+  "calibreMm": 20,
+  "barrelLengthCalibres": 65,
+  "shells": [
+    {
+      "kind": "highExplosive",
+      "weightKg": 0.12,
+      "burstingChargeKg": 0.006,
+      "muzzleVelocityMps": 875
+    }
+  ],
+  "roundsPerMinute": 120,
+  "maxRange": {
+    "yards": 5360,
+    "elevationDegrees": 45
+  },
+  "published": [],
+  "sources": [
+    "NavWeaps (navweaps.com), \"German 2 cm/65 (0.79\\\") C/30 and C/38\" (read 12 December 2026): 0.120 kg HE-I with 6 g PETN, 875 m/s, the C/30's 280 rounds a minute cyclic and 120 practical, 4,900 m (5,360 yards) at 45 degrees, ceiling 3,700 m at 85 degrees."
+  ],
+  "notes": "Fed from 20-round magazines; the practical rate is the one taken. Bismarck and Tirpitz carried it in single mountings."
+}

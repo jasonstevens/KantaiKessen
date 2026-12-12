@@ -1,0 +1,25 @@
+{
+  "name": "3.7 cm SK C/30",
+  "navy": "germany",
+  "calibreMm": 37,
+  "barrelLengthCalibres": 83,
+  "shells": [
+    {
+      "kind": "highExplosive",
+      "weightKg": 0.742,
+      "burstingChargeKg": 0.027,
+      "muzzleVelocityMps": 1000
+    }
+  ],
+  "roundsPerMinute": 30,
+  "maxRange": {
+    "yards": 9300,
+    "elevationDegrees": 45
+  },
+  "published": [],
+  "sources": [
+    "NavWeaps (navweaps.com), \"German 3.7 cm/83 (1.5\\\") SK C/30\" (read 12 December 2026): 0.742 kg HE-T, 1,000 m/s, about 30 rounds a minute practical (Campbell), 80 cyclic, 8,500 m (9,300 yards) at 45 degrees, ceiling 6,800 m at 85 degrees, the hand-worked twin Dopp. LC/30.",
+    "J. Campbell, Naval Weapons of World War Two (1985), as NavWeaps cites it."
+  ],
+  "notes": "A semi-automatic gun, each round loaded by hand: the practical rate is the one taken. NavWeaps gives the burster as \"0.60 lb (0.0274 kg)\", the two figures not agreeing; the kilograms are taken (UNSURE)."
+}

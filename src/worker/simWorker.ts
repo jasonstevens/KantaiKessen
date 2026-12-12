@@ -1,7 +1,8 @@
 /// <reference lib="webworker" />
 import { applyCommand } from '../sim/command.ts'
 import { bundledData } from '../data/bundle.ts'
-import { scenarioStart } from '../sim/data/check.ts'
+import { scenarioStart, timeOfDate } from '../sim/data/check.ts'
+import type { GameData } from '../sim/data/schema.ts'
 import { STATE_FORMAT, type SimState, type World } from '../sim/state.ts'
 import { advance, tickSeconds } from '../sim/step.ts'
 import type { Side } from '../sim/unit/taskForce.ts'
@@ -10,7 +11,19 @@ import { createWar } from '../sim/war/scenario.ts'
 import { createLandMask } from '../sim/world/landMask.ts'
 import { isOpenSea } from '../sim/world/pathfinding.ts'
 import { type AlertSettings, alertAction, defaultAlertSettings } from './alerts.ts'
-import { COMPRESSIONS, type FromWorker, type ToWorker } from './protocol.ts'
+import { COMPRESSIONS, type FromWorker, type ToWorker, type WhatIfChoice } from './protocol.ts'
+
+/** The what-ifs a war can be started with, in name order, each with its ships in the order they arrive. */
+export function whatIfChoices(data: GameData): WhatIfChoice[] {
+  return Object.entries(data.whatIfs).map(([id, whatIf]) => ({
+    id,
+    name: whatIf.name,
+    side: whatIf.side,
+    navy: Object.values(data.ships).find(ship => ship.whatIf === id)?.navy ?? (whatIf.side === 'japan' ? 'japan' : 'britain'),
+    summary: whatIf.summary,
+    ships: Object.values(data.ships).filter(ship => ship.whatIf === id && ship.joins).map(ship => ({ name: ship.name, arrives: timeOfDate(ship.joins!.date) })).sort((a, b) => a.arrives - b.arrives),
+  })).sort((a, b) => a.name.localeCompare(b.name))
+}
 
 /** How often the war is advanced and a view posted. */
 const FRAME_MS = 100
@@ -82,6 +95,7 @@ self.onmessage = (event: MessageEvent<ToWorker>) => {
       post({
         type: 'scenarios',
         scenarios: Object.entries(world.data.scenarios).map(([id, scenario]) => ({ id, name: scenario.name, startTime: scenarioStart(scenario) })),
+        whatIfs: whatIfChoices(world.data),
       })
       // Worked out now, not in the middle of the first order to sail somewhere.
       isOpenSea(world.mask, { lat: 0, lon: -160 })
@@ -98,7 +112,7 @@ self.onmessage = (event: MessageEvent<ToWorker>) => {
       break
     case 'new':
       if (!world) return
-      state = createWar(world, message.scenario, message.seed)
+      state = createWar(world, message.scenario, message.seed, message.whatIfs)
       side = message.side
       state.human = side
       paused = true

@@ -1,0 +1,33 @@
+{
+  "name": "Tirpitz",
+  "class": "tirpitz",
+  "navy": "germany",
+  "commissioned": "1941-02-25",
+  "joins": {
+    "date": "1942-02-25",
+    "base": "singapore",
+    "fix": "estimated"
+  },
+  "whatIf": "tirpitz-comes-east",
+  "sensors": [
+    {
+      "sensor": "km-fumo-23",
+      "from": "1941-02-25"
+    },
+    {
+      "sensor": "km-fumo-27",
+      "from": "1942-01-01"
+    }
+  ],
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-11-12",
+    "how": "Capsized at Tromsø under Tallboy bombs of RAF Lancasters (Operation Catechism)"
+  },
+  "sources": [
+    "kbismarck.com (José M. Rico), \"Tirpitz\" (read 12 December 2026): commissioned 25 February 1941; the October 1941 flak and torpedo tubes; technical data, radar \"In 1941: 3 x FuMO23\", \"In 1942: 3 x FuMO23, 1 x FuMO27, FuMO 4 Samos\".",
+    "NavWeaps, \"German Radar Equipment of World War II\" (read 12 December 2026): FuMO 23 in her forward and after towers until 12 November 1944; her foretop tower \"probably\" topped by a FuMO 27 about January 1942.",
+    "Wikipedia, \"German battleship Tirpitz\" (read 12 December 2026), and the works it cites: sunk 12 November 1944 by Lancasters carrying Tallboys in Operation Catechism, capsizing after two direct hits and a near miss."
+  ],
+  "notes": "Her arrival is the what-if's (whatIfs/tirpitz-comes-east). The FuMO 27 is dated 1 January 1942 from NavWeaps' \"around January 1942\" (UNSURE: \"probably\"). The FuMO 4 Samos was a radar warning receiver, which the game does not model, and is left out."
+}

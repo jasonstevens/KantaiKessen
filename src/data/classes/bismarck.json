@@ -1,0 +1,132 @@
+{
+  "name": "Bismarck class (May 1941)",
+  "navy": "germany",
+  "type": "battleship",
+  "asOf": "1941-05-24",
+  "displacement": {
+    "standardTons": 41700,
+    "fullLoadTons": 50300
+  },
+  "dimensions": {
+    "lengthM": 251,
+    "beamM": 36,
+    "draughtM": 9.9
+  },
+  "machinery": {
+    "shaftHorsepower": 148120,
+    "shafts": 3,
+    "boilers": 12,
+    "maxSpeedKnots": 30
+  },
+  "fuel": {
+    "tons": 7400,
+    "enduranceNmi": 8525,
+    "atKnots": 19
+  },
+  "armour": {
+    "belt": 320,
+    "deck": 120,
+    "turretFace": 360,
+    "barbette": 340,
+    "conningTower": 350
+  },
+  "layout": {
+    "boilerRooms": 6,
+    "engineRooms": 3,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 5.5,
+    "centrelineBulkhead": true
+  },
+  "main": [
+    {
+      "name": "Anton",
+      "gun": "km-38cm-52-sk-c34",
+      "barrels": 2,
+      "station": 0.22,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 125
+    },
+    {
+      "name": "Bruno",
+      "gun": "km-38cm-52-sk-c34",
+      "barrels": 2,
+      "station": 0.29,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 125
+    },
+    {
+      "name": "Caesar",
+      "gun": "km-38cm-52-sk-c34",
+      "barrels": 2,
+      "station": 0.7,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 125
+    },
+    {
+      "name": "Dora",
+      "gun": "km-38cm-52-sk-c34",
+      "barrels": 2,
+      "station": 0.78,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 125
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "km-15cm-55-sk-c28",
+      "mounts": 6,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": false
+    },
+    {
+      "gun": "km-10-5cm-65-sk-c33",
+      "mounts": 8,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "km-3-7cm-83-sk-c30",
+      "mounts": 8,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "km-2cm-65-c30",
+      "mounts": 12,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "km-2cm-65-c38",
+      "mounts": 2,
+      "barrels": 4,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 4,
+    "catapults": 1,
+    "floatplane": "ar-196a-3"
+  },
+  "crew": 2065,
+  "sources": [
+    "Wikipedia, \"Bismarck-class battleship\" (read 12 December 2026), and the works it cites: displacement, dimensions, power, fuel and range (E. Gröner, German Warships 1815-1945, vol. 1, p. 33); armour (Gröner, p. 33); underwater protection 5.5 m deep (Koop and Schmolke, p. 23); armament (Gröner, pp. 34-35; Sturton, p. 44; Garzke and Dulin, Battleships: Axis and Neutral Battleships in World War II (1985), pp. 275-282); four Ar 196 and one double-ended catapult; complement 103 officers and 1,962 men.",
+    "kbismarck.com, \"Bismarck's armament\" (read 12 December 2026): 1,004 rounds for the 38 cm guns; twelve single 2 cm C/30 and two quadruple 2 cm Flak C/38, the quadruple mounts added at Gotenhafen late in April 1941.",
+    "NavWeaps, \"German 10.5 cm/65 SK C/31, C/32, C/33\": Bismarck's forward four twin mountings C/31d, the after four C/37."
+  ],
+  "notes": "Bismarck as she sailed for Rheinübung, and as the what-if has her come out of her repair at Saint-Nazaire: what her yard would have added there is not on record and nothing is added (UNSURE; Tirpitz's refit of late 1941, a model for it, is the class \"tirpitz\"). Fuel is the 7,400 tons with her extra bunkers, which Gröner's 8,525 nm at 19 knots is taken to go with (UNSURE: Wikipedia gives 3,200 tons designed and 6,400 normally). The draught is at full load (9.3 m designed). 125 rounds a gun is kbismarck's 1,004 shared among eight. The crew is the complement; she sailed with over 2,200, staff and prize crews among them. The belt is the 320 mm of its thickest part; the deck the 120 mm of the armour deck over the magazines (100 mm over the machinery; a 50 mm upper deck above it). The barbettes' 340 mm is from memory of Garzke and Dulin, not re-read (UNSURE). Six boiler rooms of two boilers each, paired either side of a centreline bulkhead, and three turbine rooms, one to a shaft, are from memory of the published plans (UNSURE). Turret stations are judged from profile drawings. The speed is the design's 30 knots."
+}

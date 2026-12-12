@@ -1,16 +1,19 @@
 import { formatTime } from '../../sim/core/clock.ts'
 import type { Side } from '../../sim/unit/taskForce.ts'
-import type { ScenarioChoice } from '../../worker/protocol.ts'
+import type { ScenarioChoice, WhatIfChoice } from '../../worker/protocol.ts'
 import { SIDE_LABELS } from '../labels.ts'
-import { Flag, SIDE_FLAGS } from '../symbols/Flag.tsx'
+import { Flag, NAVY_FLAGS, SIDE_FLAGS } from '../symbols/Flag.tsx'
 
 export interface WarChosen {
   scenario: string
   side: Side
+  /** The what-ifs whose ships come into the war, by id. */
+  whatIfs: string[]
 }
 
 interface WarChoiceProps {
   scenarios: readonly ScenarioChoice[]
+  whatIfs: readonly WhatIfChoice[]
   value: WarChosen
   onChange: (value: WarChosen) => void
 }
@@ -20,8 +23,13 @@ export function orderedScenarios(scenarios: readonly ScenarioChoice[]): Scenario
   return [...scenarios].sort((a, b) => a.startTime - b.startTime)
 }
 
+/** When a what-if's ship arrives, in words. */
+function arrivesNote(time: number): string {
+  return `arrives ${formatTime(time).split(',')[0]}`
+}
+
 /** The two choices a war opens from: its start date and the player's side. */
-export function WarChoice({ scenarios, value, onChange }: WarChoiceProps) {
+export function WarChoice({ scenarios, whatIfs, value, onChange }: WarChoiceProps) {
   return (
     <>
       <label className="field">
@@ -40,6 +48,27 @@ export function WarChoice({ scenarios, value, onChange }: WarChoiceProps) {
           <option value="japan">{SIDE_LABELS.japan}</option>
         </select>
       </label>
+      {whatIfs.length > 0 && (
+        <fieldset className="what-ifs">
+          <legend>What if</legend>
+          <p className="hint">Ships of other theatres that never came, brought into this one.</p>
+          {whatIfs.map(whatIf => (
+            <label key={whatIf.id} className="what-if">
+              <input
+                type="checkbox"
+                checked={value.whatIfs.includes(whatIf.id)}
+                onChange={event => onChange({ ...value, whatIfs: event.target.checked ? [...value.whatIfs, whatIf.id] : value.whatIfs.filter(id => id !== whatIf.id) })}
+              />
+              <Flag name={NAVY_FLAGS[whatIf.navy]} height={14} decorative />
+              <span className="what-if-words">
+                <strong>{whatIf.name}</strong>
+                <span>{whatIf.summary}</span>
+                <span className="hint">{whatIf.ships.map(ship => `${ship.name}, ${arrivesNote(ship.arrives)}`).join('; ')}</span>
+              </span>
+            </label>
+          ))}
+        </fieldset>
+      )}
     </>
   )
 }

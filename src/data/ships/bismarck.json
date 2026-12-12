@@ -1,0 +1,28 @@
+{
+  "name": "Bismarck",
+  "class": "bismarck",
+  "navy": "germany",
+  "commissioned": "1940-08-24",
+  "joins": {
+    "date": "1942-03-15",
+    "base": "singapore",
+    "fix": "estimated"
+  },
+  "whatIf": "bismarck-survives",
+  "sensors": [
+    {
+      "sensor": "km-fumo-23",
+      "from": "1941-03-01"
+    }
+  ],
+  "fate": {
+    "kind": "sunk",
+    "date": "1941-05-27",
+    "how": "Gunfire and torpedoes of the Home Fleet, and scuttled, west of Brest"
+  },
+  "sources": [
+    "Wikipedia, \"German battleship Bismarck\" (read 12 December 2026), and the works it cites: commissioned 24 August 1940; FuMO 23 on all three fire-control cupolas by March 1941 (Müllenheim-Rechberg, 1980, pp. 25-26; Garzke, Dulin and Jurens, 2019, pp. 34-37); sunk 27 May 1941 at about 48°10'N 16°12'W, scuttling ordered about 09:30 (Cameron et al., 2002, p. 28).",
+    "kbismarck.com (José M. Rico), the ship's chronology and armament."
+  ],
+  "notes": "Her arrival is the what-if's (whatIfs/bismarck-survives). Her radar is the three FuMO 23 sets she carried in May 1941; what her repair at Saint-Nazaire would have added is not on record."
+}

@@ -10,6 +10,7 @@ import { type ArtShape, FLAG_ART, FLAG_HEIGHT, FLAG_WIDTH, type FlagName } from 
 export const NAVY_FLAGS: Record<Navy, FlagName> = {
   australia: 'whiteEnsign',
   britain: 'whiteEnsign',
+  germany: 'balkenkreuz',
   japan: 'risingSun',
   netherlands: 'netherlands',
   newZealand: 'whiteEnsign',
@@ -23,6 +24,7 @@ export const SIDE_FLAGS: Record<Side, FlagName> = {
 }
 
 const FLAG_LABELS: Record<FlagName, string> = {
+  balkenkreuz: 'The Balkenkreuz of the German armed forces',
   netherlands: 'The flag of the Netherlands',
   risingSun: 'The Rising Sun ensign of the Imperial Japanese Navy',
   unitedStates: 'The flag of the United States, with 48 stars',

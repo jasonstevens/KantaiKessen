@@ -52,6 +52,7 @@ export const SHIP_TYPE_ORDER: readonly ShipType[] = [
 export const NAVY_LABELS: Record<Navy, string> = {
   australia: 'Australia',
   britain: 'Britain',
+  germany: 'Germany',
   japan: 'Japan',
   netherlands: 'Netherlands',
   newZealand: 'New Zealand',
@@ -71,6 +72,7 @@ export const FATE_LABELS: Record<Fate, string> = {
 export const SHIP_PREFIXES: Record<Navy, string> = {
   australia: 'HMAS',
   britain: 'HMS',
+  germany: '',
   japan: '',
   netherlands: 'HNLMS',
   newZealand: 'HMNZS',

@@ -18,6 +18,7 @@ const ANCHORAGE_OPACITY = 0.75
 
 /** The flags as flown on the chart, with a heavier edge than in a list so they hold against the sea. */
 const CHART_FLAGS: Record<FlagName, readonly ArtShape[]> = {
+  balkenkreuz: [...FLAG_ART.balkenkreuz, CHART_FLAG_EDGE],
   netherlands: [...FLAG_ART.netherlands, CHART_FLAG_EDGE],
   risingSun: [...FLAG_ART.risingSun, CHART_FLAG_EDGE],
   unitedStates: [...FLAG_ART.unitedStates, CHART_FLAG_EDGE],

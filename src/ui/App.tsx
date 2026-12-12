@@ -19,6 +19,7 @@ import { SaveDialog } from './save/SaveDialog.tsx'
 import { type SaveSummary, readSave, writeSave } from './save/saves.ts'
 import { NewWarDialog } from './setup/NewWarDialog.tsx'
 import { SetupScreen } from './setup/SetupScreen.tsx'
+import type { WarChosen } from './setup/WarChoice.tsx'
 import { AlertSettingsDialog } from './shell/AlertSettingsDialog.tsx'
 import { Alerts } from './shell/Alerts.tsx'
 import { CHART_LAYERS, type ChartLayer, ChartLayers } from './shell/ChartLayers.tsx'
@@ -203,6 +204,7 @@ export function App() {
               onFireTorpedoes={() => sim.send({ type: 'FireTorpedoes', shipId: ship.id })}
               onDecide={(decisionId, accept) => sim.send({ type: 'Decide', shipId: ship.id, decisionId, accept })}
               onDeferRefit={defer => sim.send({ type: 'DeferRefit', shipId: ship.id, defer })}
+              onKeepShip={keep => sim.send({ type: 'KeepShip', shipId: ship.id, keep })}
               lone={lone}
             />
     )
@@ -236,9 +238,9 @@ export function App() {
     sim.load({ state, side: save.side })
   }
 
-  function startWar(scenario: string, side: 'allies' | 'japan'): void {
+  function startWar(chosen: WarChosen): void {
     select(undefined, undefined)
-    sim.newWar(scenario, side)
+    sim.newWar(chosen.scenario, chosen.side, chosen.whatIfs)
   }
 
   if (!sim.ready) return <p className="loading">Loading the chart…</p>
@@ -249,7 +251,7 @@ export function App() {
       </Suspense>
     )
   }
-  if (!view) return <SetupScreen scenarios={sim.scenarios} onStart={startWar} onLoad={loadSave} onGallery={() => setGallery(true)} />
+  if (!view) return <SetupScreen scenarios={sim.scenarios} whatIfs={sim.whatIfs} onStart={startWar} onLoad={loadSave} onGallery={() => setGallery(true)} />
 
   const current = view
   /** The chart goes to a message's place, and what it speaks of is selected. */
@@ -468,6 +470,7 @@ export function App() {
               onMoveFlotilla={(flotillaId, baseId, suppliesTons) => sim.send({ type: 'MoveFlotilla', flotillaId, base: baseId, suppliesTons })}
               onRebuild={(shipId, classId) => sim.send({ type: 'Rebuild', shipId, class: classId })}
               onDeferRefit={(shipId, defer) => sim.send({ type: 'DeferRefit', shipId, defer })}
+              onKeepShip={(shipId, keep) => sim.send({ type: 'KeepShip', shipId, keep })}
               onForm={(shipIds, name, loading) => {
                 sim.send({ type: 'FormTaskForce', base: selectedBase.id, shipIds, name, loading })
                 setFormedAmong(others)
@@ -575,7 +578,7 @@ export function App() {
       {keysCard && <KeysCard />}
       {dialog === 'settings' && <SettingsDialog onClose={() => setDialog(undefined)} />}
       {dialog === 'alerts' && <AlertSettingsDialog settings={sim.alertSettings} onChange={sim.setAlertSettings} onClose={() => setDialog(undefined)} />}
-      {dialog === 'newWar' && <NewWarDialog scenarios={sim.scenarios} onClose={() => setDialog(undefined)} onStart={startWar} />}
+      {dialog === 'newWar' && <NewWarDialog scenarios={sim.scenarios} whatIfs={sim.whatIfs} onClose={() => setDialog(undefined)} onStart={startWar} />}
       {dialog === 'load' && <LoadDialog onClose={() => setDialog(undefined)} onLoad={loadSave} />}
     </div>
     </HelpProvider>

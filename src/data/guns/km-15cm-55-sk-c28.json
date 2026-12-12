@@ -1,0 +1,37 @@
+{
+  "name": "15 cm SK C/28",
+  "navy": "germany",
+  "calibreMm": 149.1,
+  "barrelLengthCalibres": 55,
+  "shells": [
+    {
+      "kind": "highExplosive",
+      "weightKg": 45.3,
+      "burstingChargeKg": 3.06,
+      "muzzleVelocityMps": 875
+    },
+    {
+      "kind": "armourPiercing",
+      "weightKg": 45.3,
+      "burstingChargeKg": 0.89,
+      "muzzleVelocityMps": 875
+    }
+  ],
+  "roundsPerMinute": 6,
+  "maxRange": {
+    "yards": 25153,
+    "elevationDegrees": 40
+  },
+  "published": [
+    {
+      "rangeYards": 24060,
+      "elevationDegrees": 35
+    }
+  ],
+  "sources": [
+    "NavWeaps (navweaps.com), \"German 15 cm/55 (5.9\\\") SK C/28\" (read 12 December 2026): 45.3 kg APC L/3,8 and HE L/4,5 shells, 875 m/s, 6 to 8 rounds a minute, 22,000 m at 35 degrees and 23,000 m (25,153 yards) at 40 degrees, the Drh LC/34 twin turrets' greatest elevation.",
+    "kbismarck.com, \"Bismarck's armament\" (read 12 December 2026): Bismarck's secondary turrets carried HE (base- and nose-fused) and starshell, no armour-piercing shell.",
+    "Wikipedia, \"Bismarck-class battleship\", armament (Sturton, p. 44; Garzke and Dulin, pp. 275, 279)."
+  ],
+  "notes": "The first shell is the base-fused HE, as Bismarck's magazines held no AP for this battery; its TNT burster (3.058 kg) is NavWeaps' first figure. The calibre is the gun's true bore, 149.1 mm (UNSURE: NavWeaps names it 15 cm; 149.1 mm is the figure usually given for the German 15 cm naval guns, from memory). The rate is the lower end of 6 to 8."
+}

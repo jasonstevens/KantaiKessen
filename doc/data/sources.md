@@ -105,6 +105,10 @@ Naval Battles II's files.
     old destroyers already converted to minelayers, minesweepers, seaplane tenders and fast transports.
 - **USS Quincy (CA-39)** was added for the Savo Island bench: her class, and her arrival at San Diego from the
   Atlantic on 19 June 1942, are from memory and flagged in her file.
+- **What-ifs' plans, Ark Royal (12 December 2026):** where her refit and posting were planned, A. J. C. Boyd's DPhil
+  thesis "Worthy of Better Memory" (University of Buckingham, open at bear.buckingham.ac.uk), which quotes and
+  cites the Admiralty's papers at The National Archives (ADM 1/11043, ADM 116/4877, PREM 3/171/4); a new kind of
+  source, a thesis read for the files it cites.
 
 ## The rest of step 3b: later ships, auxiliaries, submarines, escorts, bases, shipping and troops
 

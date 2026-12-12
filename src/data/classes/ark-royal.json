@@ -1,0 +1,91 @@
+{
+  "name": "Ark Royal",
+  "navy": "britain",
+  "type": "fleetCarrier",
+  "asOf": "1942-04-30",
+  "displacement": {
+    "standardTons": 22000,
+    "fullLoadTons": 27720
+  },
+  "dimensions": {
+    "lengthM": 243.8,
+    "beamM": 28.9,
+    "draughtM": 8.46
+  },
+  "machinery": {
+    "shaftHorsepower": 102000,
+    "shafts": 3,
+    "boilers": 6,
+    "maxSpeedKnots": 31
+  },
+  "fuel": {
+    "tons": 4620,
+    "enduranceNmi": 10300,
+    "atKnots": 16
+  },
+  "armour": {
+    "belt": 114,
+    "deck": 89,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0,
+    "flightDeck": 0
+  },
+  "layout": {
+    "boilerRooms": 3,
+    "engineRooms": 3,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 3.0,
+    "centrelineBulkhead": true
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "rn-4-5in-45-mark-iii",
+      "mounts": 8,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-2pdr-39-mark-viii",
+      "mounts": 6,
+      "barrels": 8,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-0-5in-62-mark-iii",
+      "mounts": 8,
+      "barrels": 4,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-20mm-70-oerlikon",
+      "mounts": 10,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 54,
+    "catapults": 2,
+    "flightDeck": {
+      "lengthM": 219.5,
+      "widthM": 29.0,
+      "lifts": 3,
+      "hangarDecks": 2
+    }
+  },
+  "crew": 1580,
+  "sources": [
+    "Navypedia, \"Ark Royal aircraft carrier (1938)\" (navypedia.org/ships/uk/brit_cv1_ark_royal.htm, read through a mirror 12 December 2026): 22,000 t standard, 27,720 t full; 243.8 m overall, 8.46 m deep draught; 3 shafts, 6 Admiralty three-drum boilers, 102,000 hp, 31 knots; 4,620 t oil, 10,300 nm at 16 knots; belt 114 mm, 89 mm lower hangar deck over machinery, magazines and petrol; 8 x 2 114 mm/45 QF Mk I; 60 aircraft; flight deck 219.5 x 29.0 m useful; two hangars; three lifts; two catapults; complement 1,580; \"the last large Royal Navy ship without radar\".",
+    "Wikipedia, \"HMS Ark Royal (91)\" (read 12 December 2026), and the works it cites: beam 94 ft 9.6 in, 102,000 shp, 31.2 knots on trials (N. Friedman, British Carrier Aviation (1988), p. 123); six eight-barrelled pom-poms by October 1941 (Friedman, App. A); eight four-barrelled 0.5-inch Vickers mountings (M. Rossiter, Ark Royal (2006), pp. 47-48); designed for 72 aircraft, 50 to 60 carried (Rossiter, pp. 48-51); two hangar decks and three lifts (Bishop and Chant, Aircraft Carriers (2004), p. 45); a void-liquid-void side protection system against warheads of up to 750 lb; the starboard and centreline boiler rooms flooding in turn in November 1941.",
+    "NavWeaps (navweaps.com), \"4.5\\\"/45 (11.4 cm) QF Marks I, III and IV\" (read 12 December 2026): Ark Royal's guns were Mark I in Mark III UD twin mountings, -5 to +80 degrees; the Mark I and Mark III \"were interchangeable with each other, the only difference being in details of the firing mechanism\".",
+    "A. J. C. Boyd, \"Worthy of Better Memory: The Royal Navy and the defence of the Eastern Empire 1935-1942\", DPhil thesis, University of Buckingham, vol. 2, p. 287 n. 181 (read 12 December 2026): \"Ark Royal was an exception here in never receiving radar\"; p. 339 n. 149, \"Ark Royal with, according to H T Lenton, possibly up to 24 Fulmar II fighters\"."
+  ],
+  "notes": "Ark Royal as she would have come out of the refit in the United States she was due from about December 1941 to about April 1942 (whatIfs/ark-royal-survives); her figures are her recorded ones of November 1941, the refit's additions judged. The 4.5-inch guns are Mark I, ballistically the Mark III's (NavWeaps), so the Mark III's data stands for them. The pom-poms are the six octuple mountings she had by October 1941 (Friedman); Navypedia's modernization line lists fewer, and Friedman is followed. Beam is Wikipedia's at the waterline; Navypedia gives the deck's 29.0 m. Deck armour is the 3.5-inch (89 mm) over the machinery and magazines; the flight deck was unarmoured (0.75-inch Ducol, Friedman). Boiler rooms: three, side by side across the ship (a starboard and a centreline boiler room are named in her loss), so flooding is one-sided and the centreline bulkhead is set. UNSURE: 54 aircraft carried, from her November 1941 squadrons (807 and 808 with Fulmars, up to 24 (Lenton, by Boyd), and 812, 816 and 825 with Swordfish, about 30), within Rossiter's 50 to 60; the air group the war makes up for her is the game's own (doc/simulation/what-ifs.md). UNSURE: the depth of the side protection, 3.0 m, is judged, as the Illustrious class's; no figure is in the sources read. UNSURE, generated: the refit's additions are judged from what her sisters in service had by spring 1942, for no work list for her refit is in the sources read: ten single 20 mm Oerlikons, as the Illustrious class carried in early 1942, kept beside the 0.5-inch guns; her radar is on her ship record."
+}

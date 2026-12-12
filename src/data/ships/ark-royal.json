@@ -1,0 +1,29 @@
+{
+  "name": "Ark Royal",
+  "class": "ark-royal",
+  "navy": "britain",
+  "commissioned": "1938-11-16",
+  "joins": {
+    "date": "1942-07-04",
+    "base": "colombo",
+    "fix": "estimated"
+  },
+  "whatIf": "ark-royal-survives",
+  "sensors": [
+    {
+      "sensor": "rn-type-281",
+      "from": "1942-04-30"
+    }
+  ],
+  "fate": {
+    "kind": "sunk",
+    "date": "1941-11-14",
+    "how": "Torpedoed by U-81 east of Gibraltar on 13 November; sank under tow the next morning"
+  },
+  "sources": [
+    "Navypedia, \"Ark Royal aircraft carrier (1938)\": completed 16 November 1938; torpedoed by U-81 on 13 November 1941 and sank the next day about 25 miles east of Gibraltar.",
+    "Wikipedia, \"HMS Ark Royal (91)\" (read 12 December 2026), and the works it cites (M. Rossiter, Ark Royal (2006); W. Jameson, Ark Royal (1957)): hit at about 15:40 on 13 November 1941, sank at 06:19 on 14 November; one man killed.",
+    "A. J. C. Boyd, \"Worthy of Better Memory\", DPhil thesis, University of Buckingham, vol. 2, p. 287 n. 181: \"Ark Royal was an exception here in never receiving radar\"."
+  ],
+  "notes": "She comes only by the what-if ark-royal-survives, which has her arrive at Colombo on 4 July 1942 after a refit in the United States (its notes give the reasoning). Her commissioning date is Navypedia's completion date. She never carried radar in her real service (Boyd; Navypedia). UNSURE, generated: the Type 281 air warning set from the end of her refit, 30 April 1942, is what a fleet carrier refitted then was given (Formidable had \"radar fitting\" in the UK in January 1942, naval-history.net); no record of her own refit's work exists."
+}

@@ -15,7 +15,7 @@ import { findRoute } from '../world/pathfinding.ts'
  * A new war opened from a scenario: every base with its holder on the day, every force at sea where it was and
  * bound where it was bound, every other ship at its base, laid up or still to arrive.
  */
-export function createWar(world: World, scenarioId: string, seed: number): SimState {
+export function createWar(world: World, scenarioId: string, seed: number, whatIfs: readonly string[] = []): SimState {
   const { data } = world
   const scenario = data.scenarios[scenarioId]
   if (!scenario) throw new Error(`There is no scenario "${scenarioId}".`)
@@ -48,6 +48,8 @@ export function createWar(world: World, scenarioId: string, seed: number): SimSt
     airDays: {},
     log: [],
   }
+  const chosen = new Set(whatIfs.filter(id => data.whatIfs[id] !== undefined))
+  if (chosen.size > 0) state.whatIfs = [...chosen].sort()
   // The data's records are as written until this war's own rebuilds are known.
   syncRebuilds(state, world)
   for (const [id, base] of Object.entries(data.bases)) {
@@ -94,8 +96,14 @@ export function createWar(world: World, scenarioId: string, seed: number): SimSt
   const placed = new Set(state.ships.map(each => each.id))
   for (const [id, record] of Object.entries(data.ships)) {
     if (placed.has(id)) continue
+    if (record.whatIf !== undefined && !chosen.has(record.whatIf)) continue
     const joins = record.joins ?? { date: record.commissioned, base: (REAR_BASE[record.navy]) }
-    if (timeOfDate(joins.date) <= start) continue
+    if (timeOfDate(joins.date) <= start) {
+      // A ship of a what-if due before the war opens is in port when it does.
+      const at = record.whatIf !== undefined && arrivalBase(state, record.navy, joins.base)
+      if (at) ship(id, { base: at.id })
+      continue
+    }
     ship(id, { elsewhere: { where: 'not yet in the theatre', arrives: { time: timeOfDate(joins.date), base: joins.base } } })
   }
   openRebuilds(state, world, scenario.laidUp)
@@ -109,6 +117,8 @@ export function createWar(world: World, scenarioId: string, seed: number): SimSt
     if (!side) continue
     for (const squadron of group.squadrons) state.squadrons.push({ id: state.nextId++, side, name: squadron.name, aircraft: squadron.aircraft, home: { ...home }, strength: squadron.count, experience: squadron.experience, servicing: [] })
   }
+  // A what-if's carrier in port at the opening has an air group made up for her, as one arriving later does.
+  for (const each of state.ships) if (data.ships[each.id]?.whatIf !== undefined && each.base !== undefined) addAirGroup(state, data, each)
   addFloatplanes(state, data)
   for (const squadron of state.squadrons) squadron.establishment = squadron.strength
   return state
@@ -118,6 +128,7 @@ export function createWar(world: World, scenarioId: string, seed: number): SimSt
 const REAR_BASE: Record<Navy, string> = {
   australia: 'sydney',
   britain: 'colombo',
+  germany: 'penang',
   japan: 'kure',
   netherlands: 'fremantle',
   newZealand: 'auckland',

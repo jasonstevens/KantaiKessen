@@ -1,0 +1,15 @@
+{
+  "name": "FuMO 27",
+  "navy": "germany",
+  "kind": "radar",
+  "role": "surfaceSearch",
+  "from": "1939-11-01",
+  "surfaceRangeNmi": 12,
+  "airRangeNmi": 15,
+  "sources": [
+    "NavWeaps, \"German Radar Equipment of World War II\" (navweaps.com/Weapons/WNGER_Radar.php, read 12 December 2026): FuMO 27, a 2 m x 4 m mattress; on Blücher's and Hipper's foretop towers from November 1939, Prinz Eugen's towers from August 1940; Tirpitz's foretop tower \"probably\" topped by a FuMO 27 about January 1942. Its power and range are not given.",
+    "kbismarck.com, \"Tirpitz\" (read 12 December 2026), technical data: \"In 1942: 3 x FuMO23, 1 x FuMO27\".",
+    "Wikipedia, \"Seetakt radar\" (read 12 December 2026): a ship-sized target at up to 22 km; an aircraft at 500 m at 28 km."
+  ],
+  "notes": "A Seetakt of the same 81.5 cm band as the FuMO 23 with a larger aerial. No range is published: it is given the FuMO 23's, from the Seetakt family (UNSURE); a larger mattress would have reached somewhat further."
+}

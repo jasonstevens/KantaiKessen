@@ -6,7 +6,7 @@ import type { Side } from '../../sim/unit/taskForce.ts'
  */
 
 /** The flags there are: each navy flies one, and each side stands under one. */
-export type FlagName = 'netherlands' | 'risingSun' | 'unitedStates' | 'whiteEnsign'
+export type FlagName = 'balkenkreuz' | 'netherlands' | 'risingSun' | 'unitedStates' | 'whiteEnsign'
 
 interface Paint {
   fill?: string
@@ -31,6 +31,7 @@ export const BADGE_SIZE = 40
 const RED = '#b5202f'
 const WHITE = '#f3f1ea'
 const BLUE = '#2a3560'
+const BLACK = '#161616'
 
 /** The ensign's sun, a half of the hoist across and set towards it, and its sixteen rays, each as wide as the gap beside it. */
 const SUN = { x: 25, y: 20, radius: 10 }
@@ -65,6 +66,14 @@ const FIELD = { kind: 'rect', width: FLAG_WIDTH, height: FLAG_HEIGHT, fill: WHIT
 
 /** The flags, each to be cut to its 60 by 40. */
 export const FLAG_ART: Record<FlagName, ArtShape[]> = {
+  // The Wehrmacht's straight-armed cross, black edged in white on a grey field, standing in for the Kriegsmarine's war
+  // ensign of 1938-45, which bore the swastika (`doc/simulation/what-ifs.md`).
+  balkenkreuz: [
+    { kind: 'rect', width: FLAG_WIDTH, height: FLAG_HEIGHT, fill: '#8a8d8f' },
+    { kind: 'rect', x: 18, y: 8, width: 24, height: 24, fill: WHITE },
+    { kind: 'rect', x: 26, y: 8, width: 8, height: 24, fill: BLACK },
+    { kind: 'rect', x: 18, y: 16, width: 24, height: 8, fill: BLACK },
+  ],
   netherlands: [
     FIELD,
     { kind: 'rect', width: FLAG_WIDTH, height: FLAG_HEIGHT / 3, fill: '#ae1c28' },

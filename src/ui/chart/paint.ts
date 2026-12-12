@@ -41,6 +41,8 @@ const COLOUR = {
   dutchGrey: '#8a9195',
   /** US Navy Flight Deck Stain 21. */
   flightDeckStain21: '#4a5762',
+  /** Kriegsmarine Hellgrau 50, the light grey of the German ships' upperworks. */
+  hellgrau50: '#a3a7a8',
   /** Japanese carriers' late-war deck camouflage green. */
   ijnDeckGreen: '#4c5a40',
   /** The grey of the Japanese naval arsenals (Kure, Sasebo, Yokosuka, Maizuru: near enough alike at this size). */
@@ -85,7 +87,7 @@ export function paintOf(navy: Navy, type: ShipType, time: number): Paint {
     return { deck, upper: COLOUR.ijnGrey, flight: time >= IJN_DECK_GREEN_FROM ? COLOUR.ijnDeckGreen : COLOUR.ijnPlanking, linoleum: COLOUR.ijnLinoleum, trim: DARK_TRIM, aircraft: '#d6d6c8' }
   }
   if (type === 'submarine') return { deck: '#33373a', upper: COLOUR.boatBlack, flight: '#33373a', linoleum: '#33373a', trim: LIGHT_TRIM, aircraft: '#c9cdd0' }
-  const upper = navy === 'netherlands' ? COLOUR.dutchGrey : COLOUR.admiralty507B
+  const upper = navy === 'netherlands' ? COLOUR.dutchGrey : navy === 'germany' ? COLOUR.hellgrau50 : COLOUR.admiralty507B
   const planked = CAPITAL.has(type) || CRUISER.has(type)
   return { deck: planked ? COLOUR.bleachedWood : COLOUR.steelDeck, upper, flight: COLOUR.steelDeck, linoleum: COLOUR.steelDeck, trim: planked ? DARK_TRIM : LIGHT_TRIM, aircraft: '#8d9488' }
 }

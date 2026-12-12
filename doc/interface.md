@@ -53,7 +53,7 @@
   - Intelligence: coastwatcher report; signals intelligence.
   - Invasion: landing begun; landing opposed; fight ashore decided.
   - Movement: task force arrived; task force short of fuel; convoy arrived; submarine on station.
-  - Ships: reinforcement arrived; ship withdrawn; repair or refit finished.
+  - Ships: reinforcement arrived; ship recalled; ship withdrawn; repair or refit finished.
   As first installed: for the player's own forces, sighting an enemy force, a detected raid and a battle beginning
   pause; damage and sinkings slow to 1×; the rest show only. For staff forces, sinkings and bases lost show only
   and everything else is log only.

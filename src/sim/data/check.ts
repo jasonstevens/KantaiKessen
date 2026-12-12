@@ -7,7 +7,7 @@ import type { Base, GameData, Navy, Scenario } from './schema.ts'
 
 /** The side a navy fought on. */
 export function sideOf(navy: Navy): Side {
-  return navy === 'japan' ? 'japan' : 'allies'
+  return navy === 'japan' || navy === 'germany' ? 'japan' : 'allies'
 }
 
 /** A "YYYY-MM-DD" date as the simulation's time, at midnight GMT. */
@@ -156,6 +156,20 @@ export function checkData(data: GameData, mask: LandMask): string[] {
       else if (fit.from < sensor.from) problems.push(`${at}: carries "${fit.sensor}" before the set first went to sea.`)
       if (fit.until && fit.until <= fit.from) problems.push(`${at}: a sensor is taken out before it is fitted.`)
     }
+  }
+
+  for (const [id, ship] of Object.entries(data.ships)) {
+    if (ship.whatIf === undefined) continue
+    const at = `ships/${id}`
+    const whatIf = data.whatIfs[ship.whatIf]
+    if (!whatIf) problems.push(`${at}: its what-if "${ship.whatIf}" is not in whatIfs/.`)
+    else if (whatIf.side !== sideOf(ship.navy)) problems.push(`${at}: her navy is not on the side of her what-if.`)
+    if (!ship.joins) problems.push(`${at}: a ship of a what-if needs the day and base she arrives.`)
+    else if (!data.bases[ship.joins.base]) problems.push(`${at}: she arrives at "${ship.joins.base}", which is not in bases/.`)
+    else if (ownerAt(data.bases[ship.joins.base] as Base, timeOfDate(ship.joins.date))?.side !== sideOf(ship.navy)) problems.push(`${at}: her side does not hold "${ship.joins.base}" on ${ship.joins.date}.`)
+  }
+  for (const id of Object.keys(data.whatIfs)) {
+    if (!Object.values(data.ships).some(ship => ship.whatIf === id)) problems.push(`whatIfs/${id}: no ship in ships/ names it.`)
   }
 
   for (const [id, base] of Object.entries(data.bases)) {
@@ -311,6 +325,10 @@ export function checkData(data: GameData, mask: LandMask): string[] {
       else if (count > 1) problems.push(`${at}: places ${ship} ${count} times.`)
     }
     for (const [ship, record] of Object.entries(data.ships)) {
+      if (record.whatIf !== undefined) {
+        if (placed.has(ship)) problems.push(`${at}: places ${ship}, who comes only by a what-if.`)
+        continue
+      }
       const inCommission = timeOfDate(record.commissioned) <= start
         && !(LOSSES.includes(record.fate.kind) && record.fate.date !== undefined && timeOfDate(record.fate.date) <= start)
       if (inCommission && !placed.has(ship)) problems.push(`${at}: does not place ${ship}, in commission on its date.`)

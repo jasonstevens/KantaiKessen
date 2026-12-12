@@ -63,7 +63,8 @@ a judgement (my call), not a figure from a source, and is a named constant in th
 - **Reinforcement and withdrawal.** A ship that commissioned or came out after the war's opening arrives on her
   day at her base (`joins` in `ships/`), or at a rear base of her navy's if the enemy holds it. A carrier brings an
   air group made up for her (the newest carrier types her navy has by then; fighters two fifths of what she
-  carries). A ship with `leaves` goes on that day if she is in port, or when she next enters one. Ground units
+  carries). A ship with `leaves` goes on that day if she is in port, or when she next enters one, unless her side keeps her
+  ("Recalls" below). Ground units
   arrive at their stations by date, and merchant ships and flotillas on theirs.
 - **Rebuilds** are an order: "Rebuilds as an order" below.
 - **Small craft.** A flotilla lies at a base, is in company with a task force (ticked when the task force forms,
@@ -171,3 +172,19 @@ panel), when she takes it the next time she is in port. `src/sim/logistics/refit
   the months the source gives); Australia, from `australia-1941` (her quadruple pom-pom of 1939, four single
   2-pounders, two quadruple 0.5-inch) to `australia` in October 1942 (14 days, judged: no source found gives its
   days). Each new class has a drawing record, her 1942 record with that refit's pom-poms taken off.
+
+## Recalls (12 December 2026)
+
+Asked for by the user, 12 December 2026, of the ships that left the theatre in history, Warspite above all: "could we
+have some kind of system option where we'd be able to skip returns out of the theater to enable us to build a bigger
+fleet than historically occurred? ... I would implement that directly into the gameplay as an option. Maybe ... you
+as the commander get to say, 'Hey we're going to let the Italians run wild in the Mediterranean. It's less
+important to us'", and "for the not-return I don't think we need to do anything extra". `src/sim/logistics/recall.ts`.
+
+- A ship whose record has `leaves` is recalled on that day. Her side hears of it 30 days before ("Ship recalled",
+  a notable message), and from then her panel and her base's ship list say "Recalled <day>", with "Keep her".
+- Kept, she stays in the theatre for the rest of the war ("Kept in the theatre", with "Let her go" to take it
+  back). Nothing is given up for it: what keeping her would have cost elsewhere is outside the chart.
+- Not kept, she goes as before: on her day if she is in port, or when she next enters one ("Ship withdrawn").
+- Either side's player may keep its own ships; the staff of a side the computer plays never does, so its ships
+  leave as they did.
