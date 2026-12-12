@@ -1,0 +1,84 @@
+{
+  "name": "Ranger",
+  "navy": "unitedStates",
+  "type": "fleetCarrier",
+  "asOf": "1943-02-07",
+  "displacement": {
+    "standardTons": 14575,
+    "fullLoadTons": 17577
+  },
+  "dimensions": {
+    "lengthM": 234.4,
+    "beamM": 24.4,
+    "draughtM": 6.83
+  },
+  "machinery": {
+    "shaftHorsepower": 53500,
+    "shafts": 2,
+    "boilers": 6,
+    "maxSpeedKnots": 29.25
+  },
+  "fuel": {
+    "tons": 2350,
+    "enduranceNmi": 7000,
+    "atKnots": 15
+  },
+  "armour": {
+    "belt": 51,
+    "deck": 25,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 3,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "usn-5in-25-mark-10",
+      "mounts": 8,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-40mm-56-bofors",
+      "mounts": 6,
+      "barrels": 4,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-20mm-70-oerlikon",
+      "mounts": 46,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 76,
+    "catapults": 0,
+    "flightDeck": {
+      "lengthM": 228.6,
+      "widthM": 26.2,
+      "lifts": 3,
+      "hangarDecks": 1
+    }
+  },
+  "crew": 2148,
+  "sources": [
+    "Navypedia, \"Ranger aircraft carrier (1934)\" (read 12 December 2026 from a mirror, myownonpmirror.com/ships/usa/us_cv_ranger.html; navypedia.org returned an error): 14,575 t standard, 17,577 t full; 222.5 m wl, 234.4 m oa; 24.4 m wl, 33.4 m oa; 6.83 m full load; two shafts, 6 Babcock & Wilcox boilers, 53,500 hp, 29.2 kts; oil 1,567-2,350 t; 7,000 nm at 15 kts; belt 51 mm (aircraft ammunition holds only), bulkheads 51, deck 25; 8 x 1 127/25 and 40 x 1 12.7 mm, 76 aircraft; flight deck 216.1 x 26.2 m; complement 1,788. Changes: \"9.1941: - 16 x 1 - 12.7/90; + 6 x 4 - 28/75 Mk 1\"; \"8/1942: + 30 x 1 - 20/70 Mk 4\"; \"1/1943: flight deck was lengthened to 228.6 m ... - 6 x 4 - 28/75, 24 x 1 - 12.7/90; + 6 x 4 - 40/56 Mk 1.2, 16 x 1 - 20/70 Mk 4, SC-2, SP, 2x Mk 4 radars\"; \"7/1944: ... + 1 catapult H-II-1\".",
+    "Dictionary of American Naval Fighting Ships, \"Ranger\" (CV-4) (ibiblio.org/hyperwar/USN/ships/dafs/CV/cv4.html, read 12 December 2026): \"dp. 14,500; l. 769', b. 81' 8\"; ew. 86'; dr. 19' 8\"; s. 29.25 k.; cpl. 1,788; a. 8 5\"\"; \"the carrier underwent overhaul in the Norfolk Navy Yard from 16 December 1942 to 7 February 1943\".",
+    "Wikipedia, \"USS Ranger (CV-4)\" (read 12 December 2026), and the works it cites: 53,500 shp, 29.3 kn, 10,000 nmi at 15 kn, complement 2,148 in 1941, 2 in belt and bulkheads and 1 in deck over the steering gear, 76 aircraft normal and 86 most; \"In March 1942, the .50 cal machine guns were exchanged for much more capable Oerlikon 20 mm cannons\" (R. J. Cressman, USS Ranger: The Navy's First Flattop from Keel to Mast, 1934-1946 (2003), p. 182); six quadruple 1.1 in mounts replacing 3 in/50 placeholders (Cressman, p. 157); in December 1942 the 1.1 in battery replaced by quadruple 40 mm Bofors (Cressman, p. 296); forty-six 20 mm mounts in all (uncited).",
+    "War Service Fuel Consumption of US Naval Surface Vessels, \"CV 4 Class\", Table V and Table IA, as of 1 December 1944 (ibiblio.org/hyperwar/USN/ref/Fuel/Fuel-CV.html, read 12 December 2026): \"full load\" fuel oil 2,350 tons; maximum capacity (95%) 3,675 tons, which lasts 32.0 days at 15 knots.",
+    "Hazegray, as quoted on the Matrix Games forum, \"USS Ranger (CV-4) Armament\" (seen in search results on 12 December 2026, not read in full): her refit at Norfolk of January 1943, \"8 5/25 AA, 6 quad 40 mm AA, 46 single 20 mm AA\"."
+  ],
+  "notes": "Her fit as she left the Norfolk Navy Yard on 7 February 1943 (DANFS), the day the what-if ranger-to-the-pacific has her sail; she is the class's only ship. Guns: Navypedia's changes summed give 46 single 20 mm (30 added in August 1942, 16 more in January 1943) and no 0.50 in left (40, less 16 in September 1941 and the last 24 in January 1943); Wikipedia (Cressman) dates the 20 mm to March 1942 and the 40 mm to December 1942, Navypedia to August 1942 and January 1943; both agree on the fit by February 1943, which Hazegray gives too. Fuel: the Navy's 1944 tables give 2,350 tons as her \"full load\" oil and 3,675 tons filling every tank, and Navypedia's 7,000 nm at 15 knots goes with the 2,350 (3,675 tons lasted 32 days at 15 knots, about 11,500 nm, so 2,350 about 7,400); Wikipedia's 10,000 nm is not followed. That short reach, with her speed and thin protection, is what kept her in the Atlantic. Dimensions: waterline beam, full-load draught (DANFS's 19 ft 8 in is the standard draught); displacement as built (the Navy's 1944 table reckons a mean of 19,900 tons in service). Flight deck as lengthened in January 1943 (Navypedia) by DANFS's 86 ft width. Catapults: none until the H-2-1 fitted in July 1944 (Navypedia); Wikipedia's three is not dated and is not followed (UNSURE). Crew: Wikipedia's 1941 figure. Armour: the 51 mm belt covered only the aircraft ammunition holds, and the 25 mm deck only the steering gear, so the figures overstate what protected her machinery. She had no torpedo protection system; an Admiralty appreciation of 5 November 1942 noted the Americans' reluctance to expose her because of her \"poor underwater protection\" (PREM 3/163/1, as armouredcarriers.com quotes it). ESTIMATED layout: six boilers in three rooms ahead of two engine rooms, all aft beneath the hinged funnels, is assumed, not sourced."
+}

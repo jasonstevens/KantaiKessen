@@ -1,0 +1,61 @@
+{
+  "name": "Ranger",
+  "class": "ranger",
+  "navy": "unitedStates",
+  "commissioned": "1934-06-04",
+  "joins": {
+    "date": "1943-03-09",
+    "base": "pearl-harbor",
+    "fix": "estimated"
+  },
+  "whatIf": "ranger-to-the-pacific",
+  "airGroup": [
+    {
+      "name": "VF-41",
+      "aircraft": "f4f-4",
+      "count": 28,
+      "experience": "trained"
+    },
+    {
+      "name": "VS-41",
+      "aircraft": "sbd-3",
+      "count": 18,
+      "experience": "trained"
+    },
+    {
+      "name": "VT-4",
+      "aircraft": "tbf-1",
+      "count": 9,
+      "experience": "trained"
+    }
+  ],
+  "sensors": [
+    {
+      "sensor": "usn-cxam-1",
+      "from": "1941-10-01",
+      "until": "1943-02-07"
+    },
+    {
+      "sensor": "usn-sc",
+      "from": "1943-02-07"
+    },
+    {
+      "sensor": "usn-fd",
+      "from": "1943-02-07"
+    }
+  ],
+  "fate": {
+    "kind": "survived",
+    "date": "1946-10-18",
+    "how": "Decommissioned at Norfolk; sold for scrap on 31 January 1947"
+  },
+  "sources": [
+    "Dictionary of American Naval Fighting Ships, \"Ranger\" (CV-4) (ibiblio.org/hyperwar/USN/ships/dafs/CV/cv4.html, read 12 December 2026): commissioned at Norfolk Navy Yard on 4 June 1934; Torch, and \"the carrier underwent overhaul in the Norfolk Navy Yard from 16 December 1942 to 7 February 1943\".",
+    "Wikipedia, \"USS Ranger (CV-4)\" (read 12 December 2026), and the works it cites: \"one of 14 ships to receive the early RCA CXAM-1 radar\" (D. Macintyre, USNI Proceedings, 1967); torpedo squadron VT-4 activated on her on 10 January 1942 (R. J. Cressman, USS Ranger (2003), pp. 158, 178, 411); decommissioned at Norfolk on 18 October 1946 (Cressman, p. 392), struck on 29 October 1946 and sold for scrap on 31 January 1947 (Cressman, p. 397).",
+    "Navypedia, \"Ranger aircraft carrier (1934)\" (read from a mirror, 12 December 2026): in January 1943 \"SC-2, SP, 2x Mk 4 radars\".",
+    "AirGroup4.com, \"The Ranger Air Group Over Casablanca\" (read 12 December 2026), quoting R. J. Cressman, \"A Very Valuable Ship: An Operational History of USS Ranger (CV-4)\", The Hook (1993): for Torch \"the Ranger Air Group numbered 72 operable planes (1 CRAG, 17 VS-41, 26 VF-9, and 28 FV-41)\"; a TBF-1 lost on take-off from her on a ferry trip early in 1943.",
+    "G. W. Thomas, Torpedo Squadron Four: A Cockpit View of World War II (airgroup4.com, chapter 2, read 12 December 2026): VT-4's first TBF after March 1942, the squadron aboard Ranger qualifying in the TBF on 8 September 1942, and \"a nine-plane squadron\".",
+    "Naval History and Heritage Command, \"Location of U.S. Naval Aircraft\", report of about 3 April 1943 (as a search summary gave it on 12 December 2026, not read): at Norfolk, VF-41 with 29 F4F-4, VS-41 and VB-41 with SBDs, VS-42 with 15 SBD-4, VT-4 with 9 TBF-1."
+  ],
+  "notes": "She comes only by the what-if ranger-to-the-pacific, which has her arrive at Pearl Harbor on 9 March 1943 (its notes give the reasoning). Her air group is the Ranger Air Group as it stood between Torch and the spring of 1943: VF-41's 28 Wildcats and VS-41's 17 Dauntlesses of Torch, with the group commander's aircraft counted in VS-41 (18), and VT-4's nine TBF-1s, aboard from September 1942 though not listed for Torch. VF-9 flew from her at Torch only on its way to Essex, and is left out. UNSURE: VS-41's SBD model (SBD-3 is taken; the April 1943 report shows SBD-4s in the group, and no SBD-4 is in aircraft/) and the counts on the day she sails, which the monthly reports of February 1943, not read, would settle. Their experience is trained: three days of fighting the Vichy French off Casablanca, no carrier battle. Radar: the CXAM-1, its day of fitting not in the sources (October 1941, the one dated installation of the batch, stands for it, as for Saratoga), taken out when the SC-2 and two Mark 4 sets came in her January 1943 refit (Navypedia); the end of her overhaul, 7 February 1943, stands for that refit (UNSURE). The SC-2 is entered as the SC, the one set of the family in sensors/. Her SP height-finder has no set in sensors/ and is left out."
+}
