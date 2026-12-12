@@ -10,12 +10,12 @@ import type { Position } from './world/geometry.ts'
 import type { LandMask } from './world/landMask.ts'
 
 /**
- * Raised whenever the shape of the state changes, or the world it is played on does (17: the land mask rebuilt from
- * GSHHG, which moves routes, bases and positions; 18: the weather's lows sharpened, their cold fronts narrow with a
- * dry slot behind, and typhoons' cloud thinner outside their centres, so a war's weather is not what it was); a save
- * from another format is refused, not converted.
+ * Raised whenever the shape of the state changes, or the world it is played on does (18: the weather's lows
+ * sharpened, their cold fronts narrow with a dry slot behind, and typhoons' cloud thinner outside their centres, so a
+ * war's weather is not what it was; 19: the land mask rebuilt from GSHHG, which moves routes, bases and positions); a
+ * save from another format is refused, not converted.
  */
-export const STATE_FORMAT = 18
+export const STATE_FORMAT = 19
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {
