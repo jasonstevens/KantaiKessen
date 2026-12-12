@@ -101,6 +101,7 @@ import { perth } from './perth.ts'
 import { porter } from './porter.ts'
 import { portland } from './portland.ts'
 import { prinzEugen } from './prinz-eugen.ts'
+import { ranger } from './ranger.ts'
 import { renown } from './renown.ts'
 import { revenge } from './revenge.ts'
 import { rodney } from './rodney.ts'
@@ -260,6 +261,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   porter,
   portland,
   'prinz-eugen': prinzEugen,
+  ranger,
   renown,
   repulse: renown,
   revenge,

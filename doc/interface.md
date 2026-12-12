@@ -255,7 +255,8 @@ From 1,500 pixels to a degree every ship of the side's is drawn from above, to s
     record). American: the Colorado, Nevada,
     New Mexico, Pennsylvania and Tennessee
     classes as they stood in 1941, the North Carolina, South Dakota and Iowa classes, the Essex class, the
-    Independence class, the Lexington class, Wasp and the Yorktown class (Enterprise's plan); the Atlanta,
+    Independence class, the Lexington class, Ranger (as refitted in early 1943, from her general plans of 1944),
+    Wasp and the Yorktown class (Enterprise's plan); the Atlanta,
     Brooklyn (and St. Louis), Cleveland, New Orleans (and Tuscaloosa), Northampton, Pensacola and Portland
     class cruisers; and the Benson (and Gleaves), Farragut, Fletcher, Gridley (and Bagley, Benham and Sims),
     Mahan and Porter class destroyers. British:

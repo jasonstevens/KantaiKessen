@@ -1355,6 +1355,23 @@ const SOURCES: Record<string, Source> = {
       { name: 'shadow', tone: 80, side: 'below', minArea: 30 },
     ],
   },
+  ranger: {
+    // Ranger's booklet of general plans (Norfolk Navy Yard, 24 July 1944; the Internet Archive, public domain): the
+    // flight deck plate, with the gallery deck's plate outboard of it, the forecastle's at the bow and the main deck's
+    // at the stern, laid in register by their frame ticks and reduced to a quarter. A line drawing in black on white.
+    file: 'ranger-archive-1944.png',
+    // The centre line the plates print.
+    centre: 288,
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    faces: { blur: 1, tolerance: 8, merge: 4, sharp: 10, minArea: 60 },
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   renown: {
     file: 'renown-fm-30-50-1943.jpg',
     // No ruled heights: the waterline is the foot of her dark side, the scale her 787 feet 9 inches along it.
