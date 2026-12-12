@@ -3403,3 +3403,447 @@ button.setup-gallery:hover {
   flex: 1;
   min-width: 0;
 }
+
+/* Help (`doc/help.md`): the tooltip, game words, the Field Manual, and the pulse on a control it shows. */
+kbd {
+  display: inline-block;
+  min-width: 1.5em;
+  padding: 0 4px;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 3px;
+  background: var(--well);
+  color: var(--ink);
+  font: 11px/16px ui-monospace, SFMono-Regular, Menlo, monospace;
+  text-align: center;
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 50;
+  max-width: 280px;
+  padding: 6px 9px 7px;
+  background: rgba(38, 43, 47, 0.97);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  font-size: 12.5px;
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+.tooltip-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tooltip p {
+  margin: 3px 0 0;
+  color: var(--ink-dim);
+}
+
+.tooltip p.tooltip-why {
+  color: var(--warn);
+}
+
+.tooltip p.tooltip-more {
+  margin-top: 5px;
+  font-size: 11.5px;
+}
+
+.term {
+  text-decoration: underline dotted var(--ink-dim);
+  text-underline-offset: 3px;
+  cursor: help;
+}
+
+.term:hover,
+.term:focus-visible {
+  text-decoration-color: var(--accent);
+  outline: none;
+}
+
+@keyframes guide-pulse {
+  0%, 100% { box-shadow: 0 0 0 2px var(--accent), 0 0 0 4px rgba(217, 164, 65, 0); }
+  50% { box-shadow: 0 0 0 2px var(--accent), 0 0 0 8px rgba(217, 164, 65, 0.35); }
+}
+
+[data-guide-highlight] {
+  animation: guide-pulse 1.2s ease-in-out 3;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-guide-highlight] {
+    animation: none;
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+}
+
+.sheet > header .panel-help {
+  margin: 0 6px 0 auto;
+}
+
+.panel-help {
+  color: var(--ink-dim);
+}
+
+.panel-help:hover {
+  color: var(--ink);
+}
+
+.manual {
+  position: fixed;
+  z-index: 4;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  width: min(860px, calc(100vw - 32px));
+  height: min(640px, calc(100vh - 96px));
+  background: var(--surface);
+  background-image: var(--sheen), var(--grain);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.55);
+}
+
+.manual:focus {
+  outline: none;
+}
+
+.manual-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px 10px 18px;
+  border-bottom: 1px solid var(--well);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.manual-head h2 {
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: 0.02em;
+}
+
+.manual-search {
+  flex: 1;
+  max-width: 260px;
+  margin-left: auto;
+}
+
+.manual-columns {
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  min-height: 0;
+  flex: 1;
+}
+
+.manual-index {
+  overflow-y: auto;
+  padding: 8px 0 12px;
+  border-right: 1px solid var(--well);
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.manual-index h3 {
+  margin: 10px 16px 4px;
+  color: var(--ink-dim);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.manual-index .hint {
+  padding: 8px 16px;
+}
+
+button.manual-entry {
+  display: block;
+  width: 100%;
+  padding: 4px 16px;
+  border: 0;
+  border-left: 3px solid transparent;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  text-align: left;
+  font-size: 13px;
+}
+
+button.manual-entry:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+button.manual-entry[aria-current='page'] {
+  border-left-color: var(--accent);
+  background: var(--pressed);
+  color: var(--pressed-ink);
+}
+
+button.manual-entry.to-come {
+  color: var(--ink-dim);
+  font-style: italic;
+}
+
+.manual-page {
+  overflow-y: auto;
+  padding: 16px 24px 24px;
+  line-height: 1.5;
+}
+
+.manual-page article {
+  max-width: 600px;
+}
+
+.manual-group {
+  margin: 0;
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.manual-page h2 {
+  margin: 2px 0 6px;
+  font-size: 19px;
+}
+
+.manual-summary {
+  margin: 0 0 14px;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.manual-points p,
+.manual-points ul {
+  margin: 0 0 10px;
+}
+
+.manual-points ul {
+  padding-left: 18px;
+}
+
+.manual-points li {
+  margin-bottom: 5px;
+}
+
+.manual-page section h3 {
+  margin: 18px 0 8px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-dim);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.manual-diagrams {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin: 14px 0 4px;
+}
+
+.diagram {
+  margin: 0;
+  padding: 8px 8px 6px;
+  background: var(--well);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.diagram figcaption {
+  margin-top: 4px;
+  color: var(--ink-dim);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.diagram .label {
+  fill: var(--ink);
+  font-size: 11px;
+}
+
+.diagram .label.dim {
+  fill: var(--ink-dim);
+  font-size: 10px;
+}
+
+.diagram .ring {
+  fill: rgba(217, 164, 65, 0.06);
+  stroke: var(--accent);
+  stroke-width: 1;
+}
+
+.diagram .ring.outer {
+  stroke-dasharray: 3 3;
+}
+
+.diagram .leader {
+  stroke: var(--line);
+  fill: none;
+}
+
+.diagram .flow {
+  stroke: var(--ink-dim);
+  stroke-width: 1.4;
+  fill: none;
+}
+
+.diagram .leg {
+  fill: rgba(233, 236, 238, 0.04);
+  stroke: var(--ink);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+.diagram .leg.hunt {
+  fill: none;
+  stroke-dasharray: 4 3;
+}
+
+.diagram .contact {
+  stroke: #e06c5a;
+  stroke-width: 1.6;
+}
+
+.diagram .contact.held {
+  fill: #e06c5a;
+}
+
+.diagram .contact.lost {
+  fill: none;
+  stroke-dasharray: 3 2;
+}
+
+.diagram .fill-ink {
+  fill: var(--ink-dim);
+}
+
+.diagram .fill-accent {
+  fill: var(--accent);
+}
+
+.diagram .stroke-accent {
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  fill: none;
+}
+
+.diagram .stroke-dim {
+  stroke: var(--ink-dim);
+  stroke-width: 1.6;
+}
+
+.manual-numbers,
+.manual-glossary {
+  display: block;
+  margin: 0;
+}
+
+.manual-numbers > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  padding: 4px 0;
+  border-bottom: 1px solid rgba(91, 100, 109, 0.35);
+}
+
+.manual-numbers dd {
+  text-align: right;
+}
+
+.manual-glossary > div {
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(91, 100, 109, 0.35);
+}
+
+.manual-glossary dt {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.manual-glossary dd {
+  color: var(--ink-dim);
+}
+
+.manual-show {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.manual-missing {
+  min-height: 1.5em;
+  margin-top: 6px;
+}
+
+.manual-related {
+  margin: 18px 0 0;
+  color: var(--ink-dim);
+}
+
+.manual-tab {
+  position: fixed;
+  z-index: 4;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 6px 4px 14px;
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: 0 0 6px 6px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+
+.manual-tab .panel-close {
+  width: 20px;
+  height: 20px;
+}
+
+.dialog.settings-dialog {
+  width: 440px;
+}
+
+.settings-row {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 14px;
+}
+
+.settings-row .layer-switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-self: start;
+  padding: 4px 10px;
+}
+
+@media (max-width: 640px) {
+  .manual-columns {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .manual-index {
+    max-height: 150px;
+    border-right: 0;
+    border-bottom: 1px solid var(--well);
+  }
+}

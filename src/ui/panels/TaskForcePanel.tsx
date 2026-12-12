@@ -13,6 +13,9 @@ import { PanelFrame } from './PanelFrame.tsx'
 import type { LoneParts } from './ShipPanel.tsx'
 import { ShipList, damageNote, fuelPercent, shipTitle } from './ShipList.tsx'
 import { StaffMark } from '../symbols/StaffMark.tsx'
+import { HelpButton } from '../help/HelpButton.tsx'
+import type { ManualPageId } from '../help/manual/pages.ts'
+import { tip } from '../help/tip.ts'
 
 /** What a task force's card opens as a sheet. In the order of its buttons. */
 export const TASK_FORCE_FUNCTIONS = ['orders', 'airOperations', 'flightDeck', 'ships', 'supply', 'conditions'] as const
@@ -25,6 +28,16 @@ const FUNCTION_LABELS: Record<TaskForceFunction, string> = {
   orders: 'Orders',
   ships: 'Ships',
   supply: 'Supply',
+}
+
+/** What each function does, for its tooltip, and the Field Manual page its sheet's "?" opens. */
+export const FUNCTION_HELP: Record<TaskForceFunction, { line: string; page: ManualPageId }> = {
+  airOperations: { line: 'Searches, strikes and fighter patrols from her carriers.', page: 'air' },
+  conditions: { line: 'The light, weather and sea where she is.', page: 'chart' },
+  flightDeck: { line: "What is on each carrier's deck and in her hangar.", page: 'air' },
+  orders: { line: 'Speed, destination and mission.', page: 'taskForces' },
+  ships: { line: 'Each ship: her fuel and her damage.', page: 'taskForces' },
+  supply: { line: 'Cargo, troops, landings and patrols.', page: 'supply' },
 }
 
 /** A type's ships fold into one line on the card once there are more than this many. */
@@ -119,7 +132,7 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
   const functions = (names: readonly TaskForceFunction[]) => (
         <div className="card-functions" role="group" aria-label="Functions">
           {names.map(name => (
-            <button key={name} type="button" disabled={!has[name]} title={FUNCTION_LABELS[name]} aria-label={FUNCTION_LABELS[name]} aria-pressed={sheet === name} onClick={() => props.onSheet(sheet === name ? undefined : name)}>
+            <button key={name} type="button" disabled={!has[name]} {...tip(FUNCTION_LABELS[name], FUNCTION_HELP[name])} data-guide={`function-${name}`} aria-label={FUNCTION_LABELS[name]} aria-pressed={sheet === name} onClick={() => props.onSheet(sheet === name ? undefined : name)}>
               <FunctionIcon name={name satisfies FunctionIconName} height={name === 'flightDeck' || name === 'ships' ? 15 : 34} />
             </button>
           ))}
@@ -175,6 +188,7 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
     <aside className="function-panel" aria-label="Task force">
       {props.lone ? props.lone({ actions, functions: functions(LONE_FUNCTIONS), orders, mark: taskForce.staff && <StaffMark side={taskForce.side} /> }) : (
       <PanelFrame
+        help="taskForces"
         title={taskForce.name}
         sub={destination
           ? <>To {formatPosition(destination)}, {formatNmi(remaining)}{under ? `, arrives ${formatTime(time + (remaining / taskForce.speedKnots) * 3600)} GMT` : ''}</>
@@ -201,7 +215,7 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
                   <button type="button" className="link" onClick={() => props.onShip(ship.id)}>{shipTitle(ship)}</button>
                   <span>{SHIP_TYPE_LABELS[type].one}</span>
                   <span className={percent <= 25 ? 'ship-fuel low' : 'ship-fuel'}>{percent}%</span>
-                  <i className={damage ? 'state hurt' : 'state'} title={damage ?? 'Sound'} />
+                  <i className={damage ? 'state hurt' : 'state'} {...tip(damage ?? 'Sound')} />
                 </div>
               )
             })
@@ -214,7 +228,7 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
                   <b>{ofType.length} {SHIP_TYPE_LABELS[type].many.toLowerCase()}</b>
                   <span />
                   <span className={least <= 25 ? 'ship-fuel low' : 'ship-fuel'}>{least}%</span>
-                  <i className={hurt > 0 ? 'state hurt' : 'state'} title={hurt > 0 ? `${hurt} damaged` : 'Sound'} />
+                  <i className={hurt > 0 ? 'state hurt' : 'state'} {...tip(hurt > 0 ? `${hurt} damaged` : 'Sound')} />
                 </summary>
                 {lines}
               </details>
@@ -227,7 +241,8 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
         <section className="sheet" aria-label={FUNCTION_LABELS[sheet]}>
           <header>
             <h3>{FUNCTION_LABELS[sheet]} <span className="sheet-of">· {taskForce.name}</span></h3>
-            <button type="button" className="panel-close" aria-label="Close" title="Close" onClick={() => props.onSheet(undefined)}>
+            <HelpButton page={FUNCTION_HELP[sheet].page} />
+            <button type="button" className="panel-close" aria-label="Close" {...tip('Close')} onClick={() => props.onSheet(undefined)}>
               <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden>
                 <path d="M6 6L18 18M18 6L6 18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
               </svg>

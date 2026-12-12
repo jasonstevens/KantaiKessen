@@ -13,7 +13,7 @@ import type { AirMission, Flight, FlightPart, FlightTarget, Home } from './types
 /** A lift brings one aircraft up, or strikes one below, in this long. */
 const LIFT_SECONDS = 45
 /** Engines are warmed on deck for this long before a launch; fighters held at readiness need less. */
-const WARM_UP_SECONDS = 600
+export const WARM_UP_SECONDS = 600
 const WARM_UP_CAP_SECONDS = 180
 /** One aircraft leaves a carrier's deck in this long, and a runway in this long. */
 const DECK_LAUNCH_SECONDS: Record<Side, number> = { allies: 30, japan: 20 }
@@ -25,15 +25,15 @@ const HOIST_SECONDS = 300
 const DECK_LAND_SECONDS = 40
 const FIELD_LAND_SECONDS = 30
 /** A flight takes this long to join up once the last of it is off. */
-const FORM_UP_SECONDS = 300
+export const FORM_UP_SECONDS = 300
 /** An aircraft back from a flight is ready for another after this long. */
-const SERVICE_SECONDS = 1800
+export const SERVICE_SECONDS = 1800
 /** A flight turns for home with this much flying left beyond the way back. */
 const RESERVE_SECONDS = 1800
 /** A fighter patrol comes down with this much fuel left. */
 const CAP_RELIEF_SECONDS = 3600
 /** A strike that finds nothing where it was sent hunts round it on legs this long. */
-const HUNT_LEG_NMI = 30
+export const HUNT_LEG_NMI = 30
 /**
  * A search aircraft holds a force in sight for this long, or until her fuel sends her home: long enough for a
  * strike armed on her report to reach it, as the scouts of 1942 held theirs.

@@ -87,6 +87,7 @@ export function ShipPanel(props: ShipPanelProps) {
   return (
     <>
     <PanelFrame
+      help="conn"
       {...(lone ? { mark: lone.mark } : { label: 'Ship', back: { label: taskForce.name, onBack: props.onBack } })}
       title={<><ShipTypeSymbol type={ship.type} /> {shipTitle(ship)}</>}
       sub={`${ship.className} class ${SHIP_TYPE_LABELS[ship.type].one.toLowerCase()}${lone && named ? ` · ${taskForce.name}` : ''}`}

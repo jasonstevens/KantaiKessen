@@ -13,10 +13,10 @@ import { EXPERIENCE_FACTOR, chance, flightCount, homeFields, homeKey, isAirborne
 import type { Flight } from './types.ts'
 
 /** A fighter patrol meets a raid on what it covers within this far of it. */
-const CAP_COVER_NMI = 25
+export const CAP_COVER_NMI = 25
 /** The share of a patrol that reaches a raid found by radar or sighted in time, and one that arrives unseen. */
 const WARNED_SHARE = 1
-const SURPRISED_SHARE = 0.4
+export const SURPRISED_SHARE = 0.4
 /** Proximity fuzes reached the US fleet's heavy anti-aircraft guns from this day. */
 const PROXIMITY_FUZE_FROM = timeOfDate('1943-01-05')
 /** A base's own anti-aircraft fire, until bases have their guns in the data. */

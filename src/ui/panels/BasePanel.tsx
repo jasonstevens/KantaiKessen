@@ -75,6 +75,7 @@ export function BasePanel(props: BasePanelProps) {
 
   return (
     <PanelFrame
+      help="supply"
       label="Base"
       title={base.name}
       sub={`${SIDE_LABELS[base.side]} · ${formatPosition(base.position)}`}

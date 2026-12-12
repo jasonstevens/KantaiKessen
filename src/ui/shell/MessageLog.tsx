@@ -4,6 +4,7 @@ import type { Side } from '../../sim/unit/taskForce.ts'
 import type { MessageView } from '../../sim/view.ts'
 import { StaffMark } from '../symbols/StaffMark.tsx'
 import { GROUP_LABELS, GROUP_OF, MESSAGE_GROUPS, type MessageGroup, WEIGHT_OF, describeMessage } from '../intel/describe.ts'
+import { tip } from '../help/tip.ts'
 
 interface MessageLogProps {
   messages: readonly MessageView[]
@@ -77,7 +78,7 @@ export function MessageLog({ messages, side, onMessage }: MessageLogProps) {
               </button>
             ))}
           </div>
-            <button type="button" className="panel-close" aria-label="Close messages" title="Close" onClick={() => show(false, 'all')}>
+            <button type="button" className="panel-close" aria-label="Close messages" {...tip("Close")} onClick={() => show(false, 'all')}>
               <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden>
                 <path d="M6 6L18 18M18 6L6 18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
               </svg>

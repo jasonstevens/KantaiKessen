@@ -13,7 +13,7 @@ import { WarPanel } from './war/WarPanel.tsx'
 import { type LoneParts, ShipPanel } from './panels/ShipPanel.tsx'
 import { TaskForceLogistics } from './panels/TaskForceLogistics.tsx'
 import { TaskForceMission } from './panels/TaskForceMission.tsx'
-import { type TaskForceFunction, TaskForcePanel } from './panels/TaskForcePanel.tsx'
+import { FUNCTION_HELP, type TaskForceFunction, TaskForcePanel } from './panels/TaskForcePanel.tsx'
 import { LoadDialog } from './save/LoadDialog.tsx'
 import { SaveDialog } from './save/SaveDialog.tsx'
 import { type SaveSummary, readSave, writeSave } from './save/saves.ts'
@@ -27,6 +27,11 @@ import { MessageLog } from './shell/MessageLog.tsx'
 import { StaffSettings } from './shell/StaffSettings.tsx'
 import { TopBar } from './shell/TopBar.tsx'
 import { useSim } from './sim/useSim.ts'
+import { HelpProvider } from './help/HelpContext.tsx'
+import { FieldManual, type ManualPlace } from './help/manual/FieldManual.tsx'
+import type { ManualPageId } from './help/manual/pages.ts'
+import { pageUnderPointer } from './help/TooltipLayer.tsx'
+import { SettingsDialog } from './shell/SettingsDialog.tsx'
 
 const NO_FLOTILLAS: readonly FlotillaView[] = []
 /** Where the browser keeps "Keep the list open". */
@@ -52,7 +57,11 @@ export function App() {
   const [layers, setLayers] = useState<ReadonlySet<ChartLayer>>(new Set(CHART_LAYERS))
   /** "Ruler": a drag on the chart measures instead of moving it. */
   const [measuring, setMeasuring] = useState(false)
-  const [dialog, setDialog] = useState<'alerts' | 'gallery' | 'save' | 'load' | 'newWar'>()
+  const [dialog, setDialog] = useState<'alerts' | 'gallery' | 'save' | 'load' | 'newWar' | 'settings'>()
+  /** The Field Manual, while it is open: the page it is at, and whether it is folded to a tab. */
+  const [manual, setManual] = useState<{ place: ManualPlace; folded: boolean }>()
+  /** The page it was last at, where it opens again when nothing on screen names one. */
+  const [lastPlace, setLastPlace] = useState<ManualPlace>('clock')
   /** The task forces there were when one was formed or detached, so the new one can be selected when it appears. */
   const [formedAmong, setFormedAmong] = useState<number[]>()
   /** Where the chart was last asked to centre, with a count so the same place can be asked for again. */
@@ -90,6 +99,20 @@ export function App() {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [paused, compression, dialog, view, setPaused, setCompression])
+
+  // "?" or F1 opens the Field Manual at the page of what is under the pointer, or of the panel open, or where it was
+  // left; pressed with the manual open, it closes it. Not while typing in a field.
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement || event.target instanceof HTMLTextAreaElement) return
+      if (event.key !== '?' && event.key !== 'F1') return
+      event.preventDefault()
+      if (manual && !manual.folded && event.key === '?') setManual(undefined)
+      else openManual(pageUnderPointer() ?? contextPage())
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  })
 
   // A task force just formed is selected as soon as the simulation shows it.
   const formed = formedAmong && view?.taskForces.find(taskForce => !formedAmong.includes(taskForce.id))
@@ -143,6 +166,23 @@ export function App() {
               lone={lone}
             />
     )
+  }
+
+  /** The Field Manual page about the panel open now. */
+  function contextPage(): ManualPageId | undefined {
+    if (!view) return undefined
+    if (view.contacts.some(contact => contact.id === selectedContactId)) return 'detection'
+    if (view.taskForces.some(taskForce => taskForce.id === selectedId)) return sheet ? FUNCTION_HELP[sheet].page : 'taskForces'
+    if (selectedBaseId !== undefined) return 'supply'
+    if (intelligence) return 'intelligence'
+    if (war) return 'score'
+    return undefined
+  }
+
+  function openManual(page?: ManualPageId): void {
+    const place = page ?? lastPlace
+    setLastPlace(place)
+    setManual({ place, folded: false })
   }
 
   function goTo(position: Position, scale?: number): void {
@@ -201,6 +241,7 @@ export function App() {
   const others = view.taskForces.map(taskForce => taskForce.id)
 
   return (
+    <HelpProvider value={{ openManual }}>
     <div className={foldForces ? 'app forces-folded' : 'app'}>
       <TopBar
         side={view.side}
@@ -225,6 +266,8 @@ export function App() {
         onNewWar={() => setDialog('newWar')}
         onSave={() => setDialog('save')}
         onLoad={() => setDialog('load')}
+        onManual={() => (manual && !manual.folded ? setManual(undefined) : openManual(contextPage()))}
+        onSettings={() => setDialog('settings')}
       />
       <div className="body">
         <ForcesTree
@@ -475,9 +518,23 @@ export function App() {
           </div>
         </div>
       )}
+      {manual && (
+        <FieldManual
+          place={manual.place}
+          onPlace={place => {
+            setLastPlace(place)
+            setManual({ place, folded: false })
+          }}
+          folded={manual.folded}
+          onFold={folded => setManual({ ...manual, folded })}
+          onClose={() => setManual(undefined)}
+        />
+      )}
+      {dialog === 'settings' && <SettingsDialog onClose={() => setDialog(undefined)} />}
       {dialog === 'alerts' && <AlertSettingsDialog settings={sim.alertSettings} onChange={sim.setAlertSettings} onClose={() => setDialog(undefined)} />}
       {dialog === 'newWar' && <NewWarDialog scenarios={sim.scenarios} onClose={() => setDialog(undefined)} onStart={startWar} />}
       {dialog === 'load' && <LoadDialog onClose={() => setDialog(undefined)} onLoad={loadSave} />}
     </div>
+    </HelpProvider>
   )
 }

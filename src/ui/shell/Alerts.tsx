@@ -7,6 +7,7 @@ import { KIND_LABELS, WEIGHT_OF, describeMessage } from '../intel/describe.ts'
 import type { Alert } from '../sim/useSim.ts'
 import { StaffMark } from '../symbols/StaffMark.tsx'
 import { ACTION_LABELS, ACTION_ORDER } from './alertActions.ts'
+import { tip } from '../help/tip.ts'
 
 interface AlertsProps {
   alerts: readonly Alert[]
@@ -85,10 +86,10 @@ export function Alerts({ alerts, side, onGoTo, onDismiss, onResume, settings, on
               <strong>{KIND_LABELS[message.kind]}</strong>
               <time>{formatTime(message.time).split(', ')[1]}</time>
               {message.staff && <StaffMark side={side} size={18} />}
-              <button type="button" className="alert-icon" aria-label="What these do" title="What these do" aria-expanded={picking === message.id} onClick={() => setPicking(picking === message.id ? undefined : message.id)}>
+              <button type="button" className="alert-icon" aria-label="What these do" {...tip("What these do")} aria-expanded={picking === message.id} onClick={() => setPicking(picking === message.id ? undefined : message.id)}>
                 <Icon><path d="M12 2.3a1.6 1.6 0 0 1 1.6 1.8A6.2 6.2 0 0 1 18.2 10v5.2l2.3 3.3H3.5l2.3-3.3V10A6.2 6.2 0 0 1 10.4 4.1 1.6 1.6 0 0 1 12 2.3ZM9.7 19.7h4.6a2.3 2.3 0 0 1-4.6 0Z" /></Icon>
               </button>
-              <button type="button" className="alert-icon" aria-label="Dismiss" title="Dismiss" onClick={() => onDismiss([message.id])}>
+              <button type="button" className="alert-icon" aria-label="Dismiss" {...tip("Dismiss")} onClick={() => onDismiss([message.id])}>
                 <Icon><path d="M6 6L18 18M18 6L6 18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></Icon>
               </button>
             </div>
@@ -119,7 +120,7 @@ export function Alerts({ alerts, side, onGoTo, onDismiss, onResume, settings, on
           <div className="alert-head">
             <i className="log-mark urgent" />
             <strong>Order refused</strong>
-            <button type="button" className="alert-icon" aria-label="Dismiss" title="Dismiss" onClick={refusal.onDismiss}>
+            <button type="button" className="alert-icon" aria-label="Dismiss" {...tip("Dismiss")} onClick={refusal.onDismiss}>
               <Icon><path d="M6 6L18 18M18 6L6 18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></Icon>
             </button>
           </div>

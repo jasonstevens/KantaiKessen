@@ -1,0 +1,68 @@
+import { expect, test } from '@playwright/test'
+import { AIR_BENCHES, airBenchState } from '../src/sim/air/airBench.ts'
+import { loadWorld } from '../src/sim/world/testWorld.ts'
+import { loadWar } from './support/loadWar.ts'
+
+/** With SHOTS set to a folder, the test leaves pictures of the tooltip and the Field Manual there. */
+const shots = process.env.SHOTS
+
+test('tooltips explain, "?" opens the Field Manual at the page, and "Show me" points at the control', async ({ page }) => {
+  const world = loadWorld()
+  const state = airBenchState(world, 1, AIR_BENCHES.midway!)
+  state.human = 'allies'
+  await loadWar(page, state, 'allies', 'Midway')
+
+  await page.getByRole('navigation', { name: 'Forces' }).getByRole('button', { name: /^Task Force 16/ }).click()
+  const panel = page.getByRole('complementary', { name: 'Task force' })
+  const air = panel.getByRole('group', { name: 'Functions' }).getByRole('button', { name: 'Air operations' })
+
+  // A rest on a control shows its name, what it does, and that "?" has its page.
+  await air.hover()
+  const tooltip = page.getByRole('tooltip')
+  await expect(tooltip).toContainText('Air operations')
+  await expect(tooltip).toContainText('Searches, strikes and fighter patrols')
+  await expect(tooltip).toContainText('?')
+  if (shots) await page.screenshot({ path: `${shots}/help-tooltip.png`, clip: { x: 900, y: 0, width: 540, height: 500 } })
+
+  // "?" over it opens the manual at that page, without stopping the clock.
+  await page.keyboard.press('?')
+  const manual = page.getByRole('dialog', { name: 'Field Manual' })
+  await expect(manual.getByRole('heading', { name: 'Air operations', level: 2 })).toBeVisible()
+  await expect(manual).toContainText('Fighter patrol covers')
+  if (shots) await manual.screenshot({ path: `${shots}/help-manual-air.png` })
+  if (shots) await manual.locator('.manual-diagrams').screenshot({ path: `${shots}/help-diagrams-air.png` })
+
+  // A control not on screen: the page says where to find it, and nothing moves.
+  await manual.getByRole('button', { name: 'Show me: Staff runs air operations' }).click()
+  await expect(manual).toContainText("isn't on screen now")
+
+  // One that is: the manual folds to a tab and the control pulses.
+  await manual.getByRole('button', { name: 'Show me: Air operations' }).click()
+  await expect(manual).toBeHidden()
+  await expect(air).toHaveAttribute('data-guide-highlight', '')
+  await expect(page.getByRole('region', { name: 'Field Manual, folded' })).toBeVisible()
+  await page.getByRole('button', { name: /^Field Manual · Air operations/ }).click()
+  await expect(manual).toBeVisible()
+
+  // Search finds pages and words.
+  await manual.getByLabel('Search the Field Manual').fill('lost')
+  await manual.getByRole('navigation', { name: 'Pages' }).getByRole('button', { name: 'Detection and contacts' }).click()
+  await expect(manual.getByRole('heading', { name: 'Detection and contacts', level: 2 })).toBeVisible()
+  if (shots) await manual.screenshot({ path: `${shots}/help-manual-detection.png` })
+  if (shots) await manual.locator('.manual-page').evaluate(element => element.scrollTo({ top: element.scrollHeight }))
+  if (shots) await manual.screenshot({ path: `${shots}/help-manual-detection-foot.png` })
+  await manual.getByRole('button', { name: 'Close the Field Manual' }).first().click()
+  await expect(manual).toBeHidden()
+
+  // Hints off: the tooltip gives the name alone; the panel's "?" still opens the manual.
+  await page.getByRole('button', { name: 'Settings', exact: true }).click()
+  await page.getByRole('switch', { name: 'Hints' }).click()
+  await page.getByRole('dialog', { name: 'Settings' }).getByRole('button', { name: 'Close' }).click()
+  await page.mouse.move(0, 0)
+  await air.hover()
+  await expect(tooltip).toContainText('Air operations')
+  await expect(tooltip).not.toContainText('Searches, strikes')
+  await panel.getByRole('button', { name: 'Field Manual: Task forces' }).click()
+  await expect(manual.getByRole('heading', { name: 'Task forces', level: 2 })).toBeVisible()
+  await expect(manual).toContainText('still to be written')
+})

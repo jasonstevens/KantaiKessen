@@ -3,6 +3,8 @@ import { FunctionIcon, type FunctionIconName } from '../symbols/FunctionIcon.tsx
 import { COMPRESSIONS } from '../../worker/protocol.ts'
 import { Logo } from './Logo.tsx'
 import { Flag, SIDE_FLAGS } from '../symbols/Flag.tsx'
+import type { ManualPageId } from '../help/manual/pages.ts'
+import { tip } from '../help/tip.ts'
 import type { Side } from '../../sim/unit/taskForce.ts'
 
 interface TopBarProps {
@@ -22,6 +24,8 @@ interface TopBarProps {
   onNewWar: () => void
   onSave: () => void
   onLoad: () => void
+  onManual: () => void
+  onSettings: () => void
 }
 
 interface BarButtonProps {
@@ -30,13 +34,19 @@ interface BarButtonProps {
   name: string
   /** A count shown on its corner, where there is one. */
   badge?: number
+  /** What it does, for its tooltip while hints are on. */
+  line?: string
+  page?: ManualPageId
+  keys?: string
+  /** Its name for the Field Manual's "Show me". */
+  guide?: string
   onClick: () => void
 }
 
 /** One of the bar's icon buttons. */
-function BarButton({ icon, name, badge, onClick }: BarButtonProps) {
+function BarButton({ icon, name, badge, line, page, keys, guide, onClick }: BarButtonProps) {
   return (
-    <button type="button" className="bar-button" title={name} aria-label={name} onClick={onClick}>
+    <button type="button" className="bar-button" aria-label={name} {...tip(name, { line, page, keys })} data-guide={guide} onClick={onClick}>
       <FunctionIcon name={icon} height={22} />
       {badge !== undefined && badge > 0 && <span className="bar-badge" aria-hidden>{badge}</span>}
     </button>
@@ -65,14 +75,14 @@ export function TopBar(props: TopBarProps) {
       <Flag name={SIDE_FLAGS[props.side]} height={18} />
       <time className="clock">{formatTime(props.time)} GMT</time>
       <div className="telegraph" role="group" aria-label="Time compression">
-        <button type="button" className="telegraph-stop" aria-label="Stop" aria-pressed={props.paused} onClick={() => props.onPaused(true)}>
+        <button type="button" className="telegraph-stop" aria-label="Stop" {...tip('Stop the clock', { line: 'The war waits while you think. Choose a speed to start it again.', page: 'clock', keys: 'Space' })} aria-pressed={props.paused} onClick={() => props.onPaused(true)}>
           Stop<small>paused</small>
         </button>
         {COMPRESSIONS.map(value => (
           <button
             key={value}
             type="button"
-            title={`${SPEED_LABELS[value]?.long ?? value} a second (${value.toLocaleString('en-GB')}×)`}
+            {...tip(`${SPEED_LABELS[value]?.long ?? value} a second (${value.toLocaleString('en-GB')}×)`, { line: 'Alerts can stop or slow the clock when something happens: set which with the bell.', page: 'clock', keys: '+ −' })}
             aria-pressed={!props.paused && value === props.compression}
             aria-current={value === props.compression ? 'true' : undefined}
             onClick={() => {
@@ -86,9 +96,9 @@ export function TopBar(props: TopBarProps) {
       </div>
       <span className="spacer" />
       <div className="bar-buttons" role="group" aria-label="This war">
-        <BarButton icon="binoculars" name={`Intelligence${props.contactsHeld > 0 ? ` (${props.contactsHeld})` : ''}`} badge={props.contactsHeld} onClick={props.onIntelligence} />
-        <BarButton icon="scales" name="War" onClick={props.onWar} />
-        <BarButton icon="bell" name="Alert settings" onClick={props.onAlertSettings} />
+        <BarButton icon="binoculars" name={`Intelligence${props.contactsHeld > 0 ? ` (${props.contactsHeld})` : ''}`} line="Every enemy contact you hold, and those you have lost." page="intelligence" guide="intelligence" badge={props.contactsHeld} onClick={props.onIntelligence} />
+        <BarButton icon="scales" name="War" line="The score against the historical record, and how the war ends." page="score" onClick={props.onWar} />
+        <BarButton icon="bell" name="Alert settings" line="What each kind of event does to the clock: pause it, slow it, or just tell you." page="clock" onClick={props.onAlertSettings} />
       </div>
       <div className="bar-buttons" role="group" aria-label="Wars">
         <BarButton icon="pennant" name="New war" onClick={props.onNewWar} />
@@ -96,7 +106,9 @@ export function TopBar(props: TopBarProps) {
         <BarButton icon="logLoad" name="Load game" onClick={props.onLoad} />
       </div>
       <div className="bar-buttons" role="group" aria-label="Reference">
-        <BarButton icon="gallery" name="Ship gallery" onClick={props.onGallery} />
+        <BarButton icon="gallery" name="Ship gallery" line="Every class in the war, drawn and described." onClick={props.onGallery} />
+        <BarButton icon="help" name="Field Manual" line="How each part of the war works. Press ? over any control for its page." keys="? F1" guide="manual" onClick={props.onManual} />
+        <BarButton icon="settings" name="Settings" line="Hints and the game's other settings." onClick={props.onSettings} />
       </div>
     </header>
   )

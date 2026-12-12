@@ -11,6 +11,7 @@ import { EXPERIENCE_LABELS, MISSION_LABELS, PHASE_LABELS, ROLE_LABELS, shortAirc
 import { RoleSymbol } from '../symbols/RoleSymbol.tsx'
 import { StaffMark } from '../symbols/StaffMark.tsx'
 import { StaffToggle } from '../symbols/StaffToggle.tsx'
+import { tip, tipIf } from '../help/tip.ts'
 
 interface AirOperationsProps {
   /** The squadrons of the task force's ships, or of the base. */
@@ -131,7 +132,7 @@ export function AirOperations({ squadrons, flights, orders, contacts, bases, sid
         </div>
       )}
       <div className="air-home">
-        <h4 className="marked">{first.homeName}<StaffToggle side={side} label="Staff runs air operations" on={staffed} onChange={on => onCommand({ type: 'SetAirOrders', home: first.home, staff: on })} /></h4>
+        <h4 className="marked">{first.homeName}<StaffToggle side={side} label="Staff runs air operations" guide="air-staff" on={staffed} onChange={on => onCommand({ type: 'SetAirOrders', home: first.home, staff: on })} /></h4>
         {cannot && <p className="hint">{cannot}</p>}
         {/* Every ship's squadrons are laid out at once, one over another, so what is below stays where it is from ship to ship. */}
         <div className="air-order-stack">
@@ -149,7 +150,7 @@ export function AirOperations({ squadrons, flights, orders, contacts, bases, sid
             {its.map(squadron => (
               <tr key={squadron.id}>
                 <td>{squadron.name}</td>
-                <td title={`${squadron.aircraftName} (${ROLE_LABELS[squadron.role]}), radius ${formatNmi(squadron.radiusNmi)}`}><span className="air-type"><RoleSymbol role={squadron.role} />{shortAircraft(squadron.aircraftName)}</span></td>
+                <td {...tip(`${squadron.aircraftName} (${ROLE_LABELS[squadron.role]}), radius ${formatNmi(squadron.radiusNmi)}`)}><span className="air-type"><RoleSymbol role={squadron.role} />{shortAircraft(squadron.aircraftName)}</span></td>
                 <td>{EXPERIENCE_LABELS[squadron.experience]}</td>
                 <td className="number">{squadron.reequipping ? 'Working up' : squadron.ready}</td>
                 <td className="number">{squadron.aloft}</td>
@@ -168,7 +169,7 @@ export function AirOperations({ squadrons, flights, orders, contacts, bases, sid
             )
           })}
         </div>
-        <label className="field air-cap" title={staffed ? 'The staff sets the fighter patrol while it runs air operations.' : undefined}>
+        <label className="field air-cap" {...tipIf(staffed ? 'The staff sets the fighter patrol while it runs air operations.' : undefined)}>
           <span>Fighters aloft</span>
           <input
             type="number"

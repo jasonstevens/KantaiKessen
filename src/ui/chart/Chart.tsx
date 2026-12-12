@@ -16,6 +16,7 @@ import { onWebglRestored, webglMissing } from './globeGl.ts'
 import { type Relief, loadRelief } from './relief.ts'
 import { formatZoom, scaleBar } from './scaleBar.ts'
 import { type Camera, type ChartView, type Size, clampCamera, initialCamera, panBy, project, unproject, zoomAbout } from './projection.ts'
+import { tip } from '../help/tip.ts'
 
 interface ChartProps {
   taskForces: readonly TaskForceView[]
@@ -360,12 +361,12 @@ export function Chart(props: ChartProps) {
       {props.children}
       {noWebgl && <p className="chart-no-webgl" role="alert">The chart's land and sea can't be drawn: this browser has no WebGL 2, which Kantai Kessen needs. Turn on hardware acceleration in its settings, or use another browser.</p>}
       <div className="chart-projection" role="group" aria-label="Projection">
-        <button type="button" title="Globe" aria-label="Globe" aria-pressed={globe} onClick={() => choose(true)}><FunctionIcon name="globe" height={20} /></button>
-        <button type="button" title="Mercator" aria-label="Mercator" aria-pressed={!globe} onClick={() => choose(false)}><FunctionIcon name="mercator" height={20} /></button>
+        <button type="button" {...tip("Globe")} aria-label="Globe" aria-pressed={globe} onClick={() => choose(true)}><FunctionIcon name="globe" height={20} /></button>
+        <button type="button" {...tip("Mercator")} aria-label="Mercator" aria-pressed={!globe} onClick={() => choose(false)}><FunctionIcon name="mercator" height={20} /></button>
       </div>
       {bar && (
         <div className="chart-scale" aria-label={`Scale: ${bar.arc} is ${bar.nauticalMiles}, or ${bar.distance}`}>
-          <span className="chart-zoom" title="Pixels to a degree of latitude at the centre of the chart">Zoom {formatZoom(view.camera.scale)}</span>
+          <span className="chart-zoom" {...tip("Pixels to a degree of latitude at the centre of the chart")}>Zoom {formatZoom(view.camera.scale)}</span>
           <span>{bar.arc} · {bar.nauticalMiles} · {bar.distance}</span>
           <span className="chart-scale-bar" style={{ width: bar.pixels }}>
             {bar.kilometrePixels !== undefined && <span className="chart-scale-mark" style={{ left: bar.kilometrePixels }}>1 km</span>}

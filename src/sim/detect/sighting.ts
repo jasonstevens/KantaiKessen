@@ -72,20 +72,20 @@ export function horizonNmi(heightM: number): number {
  * The range at which Japanese lookouts made out a cruiser on a clear, dark night in 1942, in nautical miles: at Savo
  * Island Chokai's sighted the Allied cruisers at about 12,500 metres.
  */
-const NIGHT_CRUISER_NMI = 6.7
+export const NIGHT_CRUISER_NMI = 6.7
 
 /**
  * How a navy's lookouts and night glasses compare at night. Japan's were trained and equipped for night action;
  * the Allies' in 1942 sighted at well under half the range. It becomes each navy's rating by date in `crews/`.
  */
-const NIGHT_LOOKOUT: Record<Side, number> = { allies: 0.45, japan: 1 }
+export const NIGHT_LOOKOUT: Record<Side, number> = { allies: 0.45, japan: 1 }
 
 /** A full moon high in a clear sky about doubles the range at which a ship is seen. */
-const MOONLIGHT_GAIN = 1
+export const MOONLIGHT_GAIN = 1
 
 /** A ship's types are told at this share of the range she is first seen at night, and her identity at this. */
-const NIGHT_CLASSIFIED = 0.6
-const NIGHT_IDENTIFIED = 0.35
+export const NIGHT_CLASSIFIED = 0.6
+export const NIGHT_IDENTIFIED = 0.35
 /** By day a ship is known for what she is at this share of the range her types are told. */
 const DAY_IDENTIFIED = 0.6
 /** Her upperworks, which tell her type, stand at about this share of her masthead height. */

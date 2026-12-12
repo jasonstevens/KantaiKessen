@@ -7,6 +7,7 @@ import { ShipTypeSymbol } from '../symbols/ShipTypeSymbol.tsx'
 import { StaffMark } from '../symbols/StaffMark.tsx'
 import { forceTitle, shipTitle } from '../panels/ShipList.tsx'
 import { FORCE_GROUP_LABELS, FORCE_GROUP_ORDER, forceGroup } from './forceGroups.ts'
+import { tip } from '../help/tip.ts'
 
 interface ForcesTreeProps {
   view: SideView
@@ -38,7 +39,7 @@ function TypeCounts({ ships }: { ships: readonly ShipView[] }) {
         const count = ships.filter(ship => ship.type === type).length
         if (count === 0) return null
         return (
-          <span key={type} className="forces-type" title={`${count} ${(count === 1 ? SHIP_TYPE_LABELS[type].one : SHIP_TYPE_LABELS[type].many).toLowerCase()}`}>
+          <span key={type} className="forces-type" {...tip(`${count} ${(count === 1 ? SHIP_TYPE_LABELS[type].one : SHIP_TYPE_LABELS[type].many).toLowerCase()}`)}>
             <ShipTypeSymbol type={type} scale={0.55} />
             {count > 1 && <span className="forces-type-count">×{count}</span>}
           </span>
@@ -100,9 +101,9 @@ export function ForcesTree({ view, selectedId, selectedBaseId, onTaskForce, onBa
   if (folded) {
     return (
       <nav className="forces rail" aria-label="Forces">
-        <button type="button" className="forces-fold" aria-label="Show forces" title="Show forces" aria-expanded={false} onClick={() => onFold(false)}><Glyph d="M9 5L16 12L9 19" /></button>
-        <span className="rail-count" title={`${all.length} task forces at sea`}><b>{all.length}</b>at sea</span>
-        <span className="rail-count" title={`${bases.length} bases with ships in port`}><b>{bases.length}</b>ports</span>
+        <button type="button" className="forces-fold" aria-label="Show forces" {...tip("Show forces")} aria-expanded={false} onClick={() => onFold(false)}><Glyph d="M9 5L16 12L9 19" /></button>
+        <span className="rail-count" {...tip(`${all.length} task forces at sea`)}><b>{all.length}</b>at sea</span>
+        <span className="rail-count" {...tip(`${bases.length} bases with ships in port`)}><b>{bases.length}</b>ports</span>
       </nav>
     )
   }
@@ -120,8 +121,8 @@ export function ForcesTree({ view, selectedId, selectedBaseId, onTaskForce, onBa
           if (event.key === 'Escape') setTyped('')
         }}
       />
-        <button type="button" className="forces-fold" aria-label="Keep the list open" title={pinned ? 'Kept open: click to let it fold away while something is selected' : 'Keep the list open while something is selected'} aria-pressed={pinned} onClick={() => onPin(!pinned)}><Glyph d="M9 4h6l-1 6l3 3H7l3-3ZM12 13v7" /></button>
-        <button type="button" className="forces-fold" aria-label="Hide forces" title="Hide forces" aria-expanded onClick={() => onFold(true)}><Glyph d="M15 5L8 12L15 19" /></button>
+        <button type="button" className="forces-fold" aria-label="Keep the list open" {...tip(pinned ? 'Kept open: click to let it fold away while something is selected' : 'Keep the list open while something is selected')} aria-pressed={pinned} onClick={() => onPin(!pinned)}><Glyph d="M9 4h6l-1 6l3 3H7l3-3ZM12 13v7" /></button>
+        <button type="button" className="forces-fold" aria-label="Hide forces" {...tip("Hide forces")} aria-expanded onClick={() => onFold(true)}><Glyph d="M15 5L8 12L15 19" /></button>
       </div>
       {query !== '' && all.length === 0 && airGroups.length === 0 && bases.length === 0 && expected.length === 0 && <p className="hint">Nothing matches.</p>}
       {groups.map(({ group, forces }) => (

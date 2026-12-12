@@ -56,10 +56,10 @@ export interface Contact {
 /** Sightings are worked out this often. */
 export const DETECT_EVERY_SECONDS = 300
 /** A contact not seen for this long is no longer held, and one not seen for this long is forgotten. */
-const LOST_AFTER_SECONDS = 900
-const FORGOTTEN_AFTER_SECONDS = 72 * 3600
+export const LOST_AFTER_SECONDS = 900
+export const FORGOTTEN_AFTER_SECONDS = 72 * 3600
 /** Nothing is sighted or found by radar further off than this, in degrees of latitude, so pairs further apart are skipped. */
-const FURTHEST_DEGREES = 0.6
+export const FURTHEST_DEGREES = 0.6
 
 /** A reported position is off by up to this share of the range it was reported from. */
 const POSITION_ERROR: Record<ContactLevel, number> = { detected: 0.08, classified: 0.03, identified: 0.01 }

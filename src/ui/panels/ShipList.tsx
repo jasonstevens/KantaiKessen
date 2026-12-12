@@ -3,6 +3,7 @@ import { formatTime } from '../../sim/core/clock.ts'
 import type { ShipView, TaskForceView } from '../../sim/view.ts'
 import { ShipTypeSymbol } from '../symbols/ShipTypeSymbol.tsx'
 import { SHIP_PREFIXES, SHIP_TYPE_LABELS, SHIP_TYPE_ORDER } from '../labels.ts'
+import { tip } from '../help/tip.ts'
 
 interface ShipListProps {
   ships: readonly ShipView[]
@@ -44,7 +45,7 @@ export function RefitLine({ refit, onDefer }: { refit: NonNullable<ShipView['ref
           type="button"
           className="refit-defer"
           aria-pressed={refit.deferred ?? false}
-          title={refit.deferred ? 'Put off until she next sails from port; take it back to have her refitted at the next yard she lies at' : 'Put off until she next sails from port'}
+          {...tip(refit.deferred ? 'Put off until she next sails from port; take it back to have her refitted at the next yard she lies at' : 'Put off until she next sails from port')}
           onClick={() => onDefer(!refit.deferred)}
         >
           <span>{label}</span>
@@ -117,7 +118,7 @@ export function ShipList({ ships, chosen, onChoose, onShip, onRebuild, onDeferRe
                       <span className="ship-name">{name}</span>
                     )}
                     <span className="ship-class">{ship.className} class</span>
-                    <span className={percent <= 25 ? 'ship-fuel low' : 'ship-fuel'} title={`${Math.round(ship.fuelTons).toLocaleString('en-GB')} of ${ship.fuelCapacityTons.toLocaleString('en-GB')} tons of fuel`}>
+                    <span className={percent <= 25 ? 'ship-fuel low' : 'ship-fuel'} {...tip(`${Math.round(ship.fuelTons).toLocaleString('en-GB')} of ${ship.fuelCapacityTons.toLocaleString('en-GB')} tons of fuel`)}>
                       {percent}%
                     </span>
                     {damage && <span className="ship-damage">{ship.damage && ship.damage.decisions > 0 ? `${damage}. Decision waiting` : damage}</span>}

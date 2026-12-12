@@ -17,6 +17,7 @@ export function ContactPanel({ contact, time, onClose }: ContactPanelProps) {
   const zone = zoneOffsetHours(contact.position.lon)
   return (
     <PanelFrame
+      help="detection"
       label="Contact"
       title={`Contact ${contact.id}`}
       sub={`${LEVEL_LABELS[contact.level]} · ${contact.held ? 'in contact now' : `last seen ${formatDuration(time - contact.lastSeen)} ago`}`}

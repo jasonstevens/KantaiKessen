@@ -1,5 +1,6 @@
 import type { Loading } from '../../sim/logistics/convoy.ts'
 import type { BaseView, FlotillaView } from '../../sim/view.ts'
+import { tip } from '../help/tip.ts'
 
 interface BaseLoadingProps {
   base: BaseView
@@ -26,7 +27,7 @@ export function BaseLoading({ base, flotillas, loading, onChange }: BaseLoadingP
     <fieldset className="loading">
       <legend>Merchant ships and cargo</legend>
       {base.shipping.map(shipping => (
-        <label className="field" key={shipping.classId} title={carrying(shipping)}>
+        <label className="field" key={shipping.classId} {...tip(carrying(shipping))}>
           <span>{shipping.name} (of {shipping.count})</span>
           <input
             type="number"
