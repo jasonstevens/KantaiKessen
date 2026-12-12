@@ -174,6 +174,20 @@ Each step ends in something that runs. Steps 3b and 5 to 8 can go to parallel se
   the plan's "the chart interpolates between views to draw at 60 frames a second" was never built. To do: glide
   ships, task force markers and aircraft between views along their course and speed, in the battle view too, with
   the simulation left alone.
+- **The rest of help** (the user's call, 12 December 2026: "add that to whatever our backlog or to-do list is").
+  Tooltips, "Hints", the Field Manual's template, the keys card, "Why?" lines and staff notes are in
+  (`doc/help.md`, "As built"). To do, in this order:
+  1. **The Field Manual's other 14 pages**, once the user has seen the template (Detection and Air operations): the
+     clock and alerts, staff, task forces, fuel, intelligence, surface battle, the conn, damage control,
+     submarines, bases and supply, refit, invasions, score and the end, the chart. Each in the template's shape,
+     its figures read from the simulation's constants, with "Show me" for its controls (`src/ui/help/manual/`).
+  2. **More "Why?" lines on outcomes**, as the user meets ones that puzzle (a gunnery duel lost, a convoy late),
+     riding in the message's `detail` so saves keep their shape.
+  3. **Guided orders:** short task guides in a side panel after PuzzleRecord's "Guide me" (`Your first sortie`,
+     `Fly a search`, `Strike a carrier`, `Fight at the conn`, `Land troops`), with "Take me there" and the
+     manual's `data-guide` pulse; opt-in only, from the manual or the New War dialog.
+  4. `doc/simulation/air.md` says a scout shadows for 40 minutes; the code (`SHADOW_SECONDS`) says 4 hours, and
+     the manual shows the code's figure. Put the doc right.
 
 ## Defects
 
