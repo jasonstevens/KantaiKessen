@@ -1628,6 +1628,23 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  'type-ixc': {
+    // Deschimag's plates 7 and 8 of the Type IXC/40-41 sketchbook ("Bootsplan für Leckwehrdienst", about 1942; the
+    // U-boat Archive's photographs, public domain): their horizontal sections, the outer hull at its widest, joined at
+    // the bulkhead between the diesel room and the control room, each plate's centre line straightened, the paper's
+    // tone stretched to white, outside her hull painted out (the hydroplanes, under water, with it), and her outline
+    // drawn over in dark grey where the photograph's line was faint. A line drawing.
+    file: 'type-ixc-uba-1942.png',
+    centre: 160,
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 2,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   unryu: {
     // Katsuragi's plate in the US Naval Technical Mission to Japan's report S-06-1 (December 1945; public domain): a
     // line drawing in black on white, scanned at 300 dpi in two halves joined on the drawing's own lines, with the

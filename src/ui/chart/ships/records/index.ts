@@ -121,6 +121,9 @@ import { tenryu } from './tenryu.ts'
 import { tirpitz } from './tirpitz.ts'
 import { tone } from './tone.ts'
 import { tromp } from './tromp.ts'
+import { typeIxc, typeIxc40 } from './type-ixc.ts'
+import { typeIxd1Transport, typeIxd2 } from './type-ixd2.ts'
+import { typeXb } from './type-xb.ts'
 import { unryu } from './unryu.ts'
 import { warspite } from './warspite.ts'
 import { wasp } from './wasp.ts'
@@ -253,6 +256,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   renown,
   repulse: renown,
   revenge,
+  'ro-500': typeIxc,
   ryuho,
   ryujo,
   'saratoga-rebuilt': saratogaRebuilt,
@@ -277,6 +281,11 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   tone,
   tromp,
   tuscaloosa: newOrleans,
+  'type-ixc': typeIxc,
+  'type-ixc-40': typeIxc40,
+  'type-ixd1-transport': typeIxd1Transport,
+  'type-ixd2': typeIxd2,
+  'type-xb': typeXb,
   unryu,
   warspite,
   wasp,
