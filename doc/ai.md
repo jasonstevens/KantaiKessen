@@ -30,7 +30,9 @@ can see; it runs a task force that is the enemy's, or one of the player's set to
 - **Breaking off:** it retires, directly away at its best speed, when what it can still fight with (its ships'
   displacement, by the share of their turrets in action and with shells) is under half of what it sees against
   it, or nothing.
-- **Land:** it turns away from land found up to three miles ahead.
+- **Land:** it turns away from land found up to three miles ahead; a ship closing her station looks only as far as
+  it, and one combing tracks a minute ahead. A force on its route steers for its next waypoint while the way there
+  is clear (`doc/simulation/engagements.md`, "Land").
 - **Not built:** missions, divisions, zigzagging, collision avoidance, falling out when crippled, US radar-laid
   gunnery in column as a doctrine of its own, and doctrine by date.
 

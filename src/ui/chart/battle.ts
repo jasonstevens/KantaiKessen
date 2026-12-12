@@ -3,6 +3,7 @@ import type { DeckState } from '../../sim/view.ts'
 import { type BaseView, type BattleView, type EnemyMark, type FlotillaView, NO_OUTLINE, type ShipOutline, type ShipView, type TaskForceView } from '../../sim/view.ts'
 import { type Position, bearingDegrees, destination } from '../../sim/world/geometry.ts'
 import { sunAltitude, sunOverhead } from '../../sim/world/sky.ts'
+import { relativePosition } from '../../sim/combat/kinematics.ts'
 import { type Land, isDrawnLand } from './land.ts'
 import { chartLon } from '../../sim/world/extent.ts'
 import { paintOf } from './paint.ts'
@@ -272,8 +273,9 @@ export function shipsShown(taskForces: readonly TaskForceView[], bases: readonly
   for (const taskForce of taskForces) {
     const under = taskForce.route.length > 0 ? taskForce.speedKnots : 0
     for (const ship of taskForce.ships) {
+      // Out of action, on her station as the simulation fitted it to the water, reckoned the same way.
       if (ship.battle) shown.push({ ship, taskForce, position: ship.battle.position, heading: ship.battle.heading, speedKnots: ship.battle.speedKnots })
-      else shown.push({ ship, taskForce, position: offset(taskForce.position, taskForce.heading, ship.station?.ahead ?? 0, ship.station?.right ?? 0), heading: taskForce.heading, speedKnots: under })
+      else shown.push({ ship, taskForce, position: relativePosition(taskForce.position, taskForce.heading, ship.station?.ahead ?? 0, ship.station?.right ?? 0), heading: ship.station?.heading ?? taskForce.heading, speedKnots: under })
     }
   }
   for (const base of bases) {

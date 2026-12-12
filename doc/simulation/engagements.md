@@ -25,6 +25,22 @@ Where opposing ships are near each other the war is fought ship by ship (`src/si
 - **Formations** (`formation.ts`): "Column", "Line abreast" and "Column with destroyer screen", set on the task
   force or left to suit its ships. The guide is the first ship of the battle order still under way and not
   conned by the player.
+  - **Near land** (13 December 2026) the stations are fitted to the water about the guide, wherever she is, in
+    action or out of it (`fittedStations`). A station is good where the land mask has water for the ship's hull
+    and a little round it (0.1 of a mile ahead and astern, 0.03 to each side) and none between her and the guide.
+    In open water that is the formation as ordered. Where any station fails, the formation narrows, its distances
+    abeam halved and then halved again. Where that still fails the force forms one column in its battle order,
+    each ship in the wake of the one ahead of her, bending up to 150 degrees from the ship ahead's course to keep
+    to the water and closing up to 60% and then 30% of her 600 yards where it is tight; where the water astern
+    gives out the rest go ahead of the guide the same way, and then beside ships of the column, 200 yards off. A
+    ship whose station bends from the guide's course steers her own. The same stations are drawn out of action
+    and taken on entering one, so no ship is drawn, placed or kept on land.
+- **Land.** A ship whose next step would cross land (checked along the whole step, a second or a minute of it)
+  is stopped short, where she was, and turns from it: the guide steering a course turns away from land up to
+  three miles ahead, a ship closing her station looks only as far as the station, and one combing torpedo
+  tracks looks a minute ahead. A force following its route steers straight for its next waypoint while the way
+  is clear water, and turns from the land between otherwise; once it is out of action it is routed afresh by sea
+  to that waypoint, or, where there is no way to it, to its destination.
 - **Seeing.** A ship is seen, and so can be fired on, inside the range at which her type is classified, or three
   quarters of the range at which she is detected; lit by her own fires or gunfire within 10 miles at night; or by
   a gunnery radar within 15 miles.

@@ -17,6 +17,7 @@ import { canberra1941 } from './canberra-1941.ts'
 import { baltimore } from './baltimore.ts'
 import { bellona } from './bellona.ts'
 import { benson } from './benson.ts'
+import { bismarck } from './bismarck.ts'
 import { brooklyn } from './brooklyn.ts'
 import { chitose } from './chitose.ts'
 import { cleveland } from './cleveland.ts'
@@ -38,6 +39,7 @@ import { fubuki } from './fubuki.ts'
 import { furutaka } from './furutaka.ts'
 import { fuso } from './fuso.ts'
 import { fuso1942 } from './fuso-1942.ts'
+import { grafZeppelin } from './graf-zeppelin.ts'
 import { gridley } from './gridley.ts'
 import { hatsuharu } from './hatsuharu.ts'
 import { hiryu } from './hiryu.ts'
@@ -94,11 +96,13 @@ import { pensacola } from './pensacola.ts'
 import { perth } from './perth.ts'
 import { porter } from './porter.ts'
 import { portland } from './portland.ts'
+import { prinzEugen } from './prinz-eugen.ts'
 import { renown } from './renown.ts'
 import { revenge } from './revenge.ts'
 import { ryuho } from './ryuho.ts'
 import { ryujo } from './ryujo.ts'
 import { saratogaRebuilt } from './saratoga-rebuilt.ts'
+import { scharnhorst } from './scharnhorst.ts'
 import { sendai } from './sendai.ts'
 import { shinano } from './shinano.ts'
 import { shiratsuyu } from './shiratsuyu.ts'
@@ -114,8 +118,12 @@ import { takao } from './takao.ts'
 import { tennessee } from './tennessee.ts'
 import { tennesseeRebuilt } from './tennessee-rebuilt.ts'
 import { tenryu } from './tenryu.ts'
+import { tirpitz } from './tirpitz.ts'
 import { tone } from './tone.ts'
 import { tromp } from './tromp.ts'
+import { typeIxc, typeIxc40 } from './type-ixc.ts'
+import { typeIxd1Transport, typeIxd2 } from './type-ixd2.ts'
+import { typeXb } from './type-xb.ts'
 import { unryu } from './unryu.ts'
 import { warspite } from './warspite.ts'
 import { wasp } from './wasp.ts'
@@ -152,6 +160,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   bellona,
   benham: gridley,
   benson,
+  bismarck,
   brooklyn,
   caledon,
   canberra,
@@ -176,6 +185,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   furutaka,
   fuso,
   gleaves: benson,
+  'graf-zeppelin': grafZeppelin,
   gridley,
   hatsuharu,
   hiryu,
@@ -242,12 +252,15 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   perth,
   porter,
   portland,
+  'prinz-eugen': prinzEugen,
   renown,
   repulse: renown,
   revenge,
+  'ro-500': typeIxc,
   ryuho,
   ryujo,
   'saratoga-rebuilt': saratogaRebuilt,
+  'scharnhorst-battleship': scharnhorst,
   sendai,
   shinano,
   shiratsuyu,
@@ -264,9 +277,15 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   tennessee,
   'tennessee-rebuilt': tennesseeRebuilt,
   tenryu,
+  tirpitz,
   tone,
   tromp,
   tuscaloosa: newOrleans,
+  'type-ixc': typeIxc,
+  'type-ixc-40': typeIxc40,
+  'type-ixd1-transport': typeIxd1Transport,
+  'type-ixd2': typeIxd2,
+  'type-xb': typeXb,
   unryu,
   warspite,
   wasp,

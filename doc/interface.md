@@ -229,7 +229,9 @@
 From 1,500 pixels to a degree every ship of the side's is drawn from above, to scale, not only those in action
 (`src/ui/chart/battle.ts`):
 
-- **At sea** a task force is its ships on their stations in its formation, on its heading, each with her wake
+- **At sea** a task force is its ships on their stations in its formation, on its heading (in confined water as the
+  formation is fitted to it, narrowed or in a column bending with the channel, each ship on her own course there:
+  `doc/simulation/engagements.md`, "Formations"), each with her wake
   while it is under way. A selected task force's ships are in the selection colour; a click on one opens her
   panel.
 - **In port** a base's ships lie in rows, bows north, in the nearest water the chart draws that has room for
@@ -249,7 +251,8 @@ From 1,500 pixels to a degree every ship of the side's is drawn from above, to s
     rebuilding in 1943), the Mutsuki class, the Myoko class, the Nagara class (and Abukuma), the
     Nagato class, Ryuho, Ryujo, the Sendai class (and Jintsu), the Shiratsuyu class, the Shokaku class (as a
     wartime manual drew it, not as built), the Takao class (and Maya and Chokai, drawn as their sisters), the
-    Tenryu class, the Tone class, the Unryu class, Yubari and the Zuiho class. American: the Colorado, Nevada,
+    Tenryu class, the Tone class, the Unryu class, Yubari and the Zuiho class, and Ro-500 (the German Type IXC's
+    record). American: the Colorado, Nevada,
     New Mexico, Pennsylvania and Tennessee
     classes as they stood in 1941, the North Carolina, South Dakota and Iowa classes, the Essex class, the
     Independence class, the Lexington class, Wasp and the Yorktown class (Enterprise's plan); the Atlanta,
@@ -258,7 +261,14 @@ From 1,500 pixels to a degree every ship of the side's is drawn from above, to s
     Mahan and Porter class destroyers. British:
     Warspite, the King George V class, Renown (and Repulse, who was never rebuilt as she was), the Leander
     class and the Kent class of County class cruisers (as reconstructed; Australia and Canberra are drawn
-    from it too). The plans differ in what they show: the American manuals' are line diagrams, small in the 1943
+    from it too). German: the Bismarck class (Bismarck as she sailed in May 1941, from a Commons drawing brought
+    to her recorded beam; Tirpitz drawn from her record with her torpedo tubes of late 1941), the Scharnhorst
+    class (Gneisenau drawn as her sister) and Prinz Eugen, as they stood at Brest in February 1942, Graf
+    Zeppelin, as the 1942 design would have completed her (a wartime estimate corrected by a photograph of her,
+    the 1942 additions from her written record), and the U-boats of the Far East, 1943-44: the Type IXC and
+    IXC/40 (from Deschimag's sketchbook; Japan's Ro-500 drawn as a IXC), the Type IXD2 and the IXD1 as a
+    transport (from the US Navy's plan of U-177's tower) and the Type XB (from Krupp's drawings). The plans
+    differ in what they show: the American manuals' are line diagrams, small in the 1943
     one, and the 1945 Japanese ones are outlines with little inside them, so those ships carry less detail
     than the ones from the shaded 1942 sheets. Each record's comment says what its plan gave and what was
     left out.

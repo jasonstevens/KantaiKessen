@@ -242,6 +242,24 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  bismarck: {
+    // Anynobody's drawing of Bismarck as she left Norway in May 1941 (Wikimedia Commons, CC BY-SA 4.0), a rendering
+    // of a model in shaded flat tones: her planking tan, the steel light grey, the turrets and mounts dark grey.
+    // Cut, turned bow to the right (starboard at the foot) and enlarged twofold, pixel for pixel.
+    file: 'bismarck-commons-1941.png',
+    // Its waterline (the boot-topping's foot) along her 241.6 metres on the waterline.
+    profile: { file: 'bismarck-commons-1941-profile.png', waterlineLengthFt: 792.6, deck: 30 },
+    blur: 1,
+    booms: 6,
+    faces: { blur: 1, tolerance: 8, merge: 4, sharp: 10, minArea: 200 },
+    paper: 240,
+    tolerance: 0.8,
+    levels: [
+      { name: 'planking', tone: 115, side: 'above', minArea: 100 },
+      { name: 'steel', tone: 150, side: 'above', minArea: 200 },
+      { name: 'dark', tone: 80, side: 'below', minArea: 60 },
+    ],
+  },
   brooklyn: {
     file: 'brooklyn-fm-30-50.jpg',
     blur: 1,
@@ -497,6 +515,20 @@ const SOURCES: Record<string, Source> = {
     ],
   },
 
+  // ONI 204's card "Graf Zeppelin - CV1" of September 1942, as condensed and printed for FM 30-50 (Office of Naval
+  // Intelligence, on Wikimedia Commons, public domain): a shaded plan and side view, each enlarged fourfold, the side
+  // view cut at the foot of her boot-topping, her waterline, and its scale her 820 feet on the waterline (the card's).
+  'graf-zeppelin': {
+    file: 'graf-zeppelin-commons-1942.png',
+    profile: { file: 'graf-zeppelin-commons-1942-profile.png', waterlineLengthFt: 820, deck: 30 },
+    blur: 2,
+    paper: 215,
+    tolerance: 0.8,
+    levels: [
+      { name: 'light', tone: 175, side: 'above', minArea: 200 },
+      { name: 'dark', tone: 110, side: 'below', minArea: 120 },
+    ],
+  },
   gridley: {
     file: 'gridley-fm-30-50.jpg',
     blur: 1,
@@ -1212,6 +1244,23 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  'prinz-eugen': {
+    // ONI 204, "German Naval Vessels" (Division of Naval Intelligence, August 1942), her sheet as Wikimedia Commons
+    // scans it (public domain): a shaded plan, lit from above, and a shaded side view at the plan's scale with its
+    // heights ruled every 15 feet, cut from the page as printed and doubled pixel for pixel (about 4.8 pixels to the
+    // foot), so the ruled lines lie far enough apart for the tracer to find.
+    file: 'prinz-eugen-oni-204-1942.png',
+    profile: { file: 'prinz-eugen-oni-204-1942-profile.png', heights: [150, 135, 120, 105, 90, 75, 60, 45, 30], clear: [2800, 3280], deck: 26 },
+    blur: 1,
+    faces: { blur: 1, tolerance: 8, merge: 4, sharp: 10, minArea: 40 },
+    paper: 245,
+    tolerance: 0.6,
+    levels: [
+      { name: 'bright', tone: 200, side: 'above', minArea: 30 },
+      { name: 'lit', tone: 150, side: 'above', minArea: 60 },
+      { name: 'shadow', tone: 80, side: 'below', minArea: 30 },
+    ],
+  },
   renown: {
     file: 'renown-fm-30-50-1943.jpg',
     // No ruled heights: the waterline is the foot of her dark side, the scale her 787 feet 9 inches along it.
@@ -1287,6 +1336,24 @@ const SOURCES: Record<string, Source> = {
       { name: 'light', tone: 174, side: 'above', minArea: 120 },
       { name: 'lit', tone: 137, side: 'above', minArea: 400 },
       { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
+    ],
+  },
+  'scharnhorst-battleship': {
+    // Alexpl's drawing of Scharnhorst as of 1943 (Wikimedia Commons, CC BY 2.5): shaded colour, every edge drawn in
+    // black, her planking olive and her steel grey, at 15.05 pixels to the metre; read by brightness, as Fuso's is.
+    file: 'scharnhorst-battleship-commons-1943.png',
+    // Level, and symmetrical about row 257 of the cut plan (from 192 to 322 at 100 pixels from her stern).
+    centre: 257,
+    // Her side view cut at the foot of her black boot-topping (row 828), in the plan's columns.
+    profile: { file: 'scharnhorst-battleship-commons-1943-profile.png', waterlineLengthFt: 738, deck: 20, waterline: 828 },
+    faces: { blur: 1, tolerance: 8, merge: 4, sharp: 10, minArea: 120 },
+    blur: 1,
+    paper: 240,
+    tolerance: 0.8,
+    levels: [
+      { name: 'deck', tone: 150, side: 'above', minArea: 200 },
+      { name: 'steel', tone: 60, side: 'above', minArea: 200 },
+      { name: 'dark', tone: 40, side: 'below', minArea: 60 },
     ],
   },
   sendai: {
@@ -1529,6 +1596,21 @@ const SOURCES: Record<string, Source> = {
       { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
     ],
   },
+  tirpitz: {
+    // ONI's drawing of Tirpitz of August 1942 (Wikimedia Commons, public domain), a shaded plan and side view,
+    // enlarged fourfold. Her record is Bismarck's with her own differences; this tracing is for checking it.
+    file: 'tirpitz-oni-1942.png',
+    profile: { file: 'tirpitz-oni-1942-profile.png', waterlineLengthFt: 792.6, deck: 30 },
+    blur: 2,
+    booms: 9,
+    paper: 200,
+    tolerance: 0.8,
+    levels: [
+      { name: 'light', tone: 174, side: 'above', minArea: 120 },
+      { name: 'lit', tone: 137, side: 'above', minArea: 400 },
+      { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
+    ],
+  },
   tromp: {
     // The Nederlandsche Vereenigde Scheepsbouw-Bureaux's "Bak- en tentdek en hooger gelegen dekken", 1:50 (drawing
     // Z116, August 1939; Nationaal Archief 4.MST inv. 3577, public domain), its two photographs joined in register,
@@ -1541,6 +1623,23 @@ const SOURCES: Record<string, Source> = {
     paper: 240,
     tolerance: 0.6,
     spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  'type-ixc': {
+    // Deschimag's plates 7 and 8 of the Type IXC/40-41 sketchbook ("Bootsplan für Leckwehrdienst", about 1942; the
+    // U-boat Archive's photographs, public domain): their horizontal sections, the outer hull at its widest, joined at
+    // the bulkhead between the diesel room and the control room, each plate's centre line straightened, the paper's
+    // tone stretched to white, outside her hull painted out (the hydroplanes, under water, with it), and her outline
+    // drawn over in dark grey where the photograph's line was faint. A line drawing.
+    file: 'type-ixc-uba-1942.png',
+    centre: 160,
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 2,
     levels: [
       { name: 'paper', tone: 200, side: 'above', minArea: 30 },
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
