@@ -15,6 +15,38 @@
       "from": "1942-04-30"
     }
   ],
+  "airGroup": [
+    {
+      "name": "807 Squadron",
+      "aircraft": "fulmar-ii",
+      "count": 12,
+      "experience": "trained"
+    },
+    {
+      "name": "808 Squadron",
+      "aircraft": "martlet-ii",
+      "count": 12,
+      "experience": "trained"
+    },
+    {
+      "name": "812 Squadron",
+      "aircraft": "swordfish",
+      "count": 9,
+      "experience": "trained"
+    },
+    {
+      "name": "816 Squadron",
+      "aircraft": "swordfish",
+      "count": 9,
+      "experience": "trained"
+    },
+    {
+      "name": "825 Squadron",
+      "aircraft": "swordfish",
+      "count": 9,
+      "experience": "trained"
+    }
+  ],
   "fate": {
     "kind": "sunk",
     "date": "1941-11-14",
@@ -23,7 +55,8 @@
   "sources": [
     "Navypedia, \"Ark Royal aircraft carrier (1938)\": completed 16 November 1938; torpedoed by U-81 on 13 November 1941 and sank the next day about 25 miles east of Gibraltar.",
     "Wikipedia, \"HMS Ark Royal (91)\" (read 12 December 2026), and the works it cites (M. Rossiter, Ark Royal (2006); W. Jameson, Ark Royal (1957)): hit at about 15:40 on 13 November 1941, sank at 06:19 on 14 November; one man killed.",
-    "A. J. C. Boyd, \"Worthy of Better Memory\", DPhil thesis, University of Buckingham, vol. 2, p. 287 n. 181: \"Ark Royal was an exception here in never receiving radar\"."
+    "A. J. C. Boyd, \"Worthy of Better Memory\", DPhil thesis, University of Buckingham, vol. 2, p. 287 n. 181: \"Ark Royal was an exception here in never receiving radar\".",
+    "A. J. C. Boyd, \"Worthy of Better Memory\", vol. 2, p. 283 n. 159: \"without folding wings, none of the lifts in Ark Royal or the first three Illustrious class were large enough to accommodate\" the Martlet, so a folding-wing variant was asked of Grumman; p. 339 n. 149, her Fulmar IIs in September 1941 (Lenton); p. 435 n. 177, \"the official records of their aircraft complements\" for Indomitable, Formidable and Illustrious in 1942 (H. T. Lenton, pp. 126-127)."
   ],
-  "notes": "She comes only by the what-if ark-royal-survives, which has her arrive at Colombo on 4 July 1942 after a refit in the United States (its notes give the reasoning). Her commissioning date is Navypedia's completion date. She never carried radar in her real service (Boyd; Navypedia). UNSURE, generated: the Type 281 air warning set from the end of her refit, 30 April 1942, is what a fleet carrier refitted then was given (Formidable had \"radar fitting\" in the UK in January 1942, naval-history.net); no record of her own refit's work exists."
+  "notes": "She comes only by the what-if ark-royal-survives, which has her arrive at Colombo on 4 July 1942 after a refit in the United States (its notes give the reasoning). Her commissioning date is Navypedia's completion date. She never carried radar in her real service (Boyd; Navypedia). UNSURE, generated: the Type 281 air warning set from the end of her refit, 30 April 1942, is what a fleet carrier refitted then was given (Formidable had \"radar fitting\" in the UK in January 1942, naval-history.net); no record of her own refit's work exists. Her air group (airGroup) is a guess, UNSURE throughout, grounded in her November 1941 squadrons and in what the Eastern Fleet's carriers flew in mid-1942: Indomitable two Fulmar squadrons, one of Sea Hurricanes and two of Albacores; Formidable Martlets and Albacores; Illustrious, whose lifts were as small as Ark Royal's (Boyd), Martlets and Swordfish (the data's 1942-06-08 air groups). She keeps her own squadron numbers: 807 with Fulmar IIs as in 1941; 808 re-equipped with the folding-wing Martlet II, as every Eastern Fleet carrier had a single-seat squadron by then and the Sea Hurricane, which did not fold, could not be struck down her lifts; 812, 816 and 825 with Swordfish, as Illustrious's strike squadrons still flew them (Albacores in their place would be as fair). Strengths: twelve fighters a squadron and nine Swordfish, as the Illustrious squadrons of 1942, 51 in all within the 54 she carried; experience trained, her veteran crews of 1941 diluted by the refit and new aircraft. In fact 807 went on in Fulmars from Eagle and Argus, 812 to Gibraltar, and 825 was lost against the Brest ships in February 1942."
 }

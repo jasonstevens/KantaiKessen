@@ -109,6 +109,9 @@ Naval Battles II's files.
   thesis "Worthy of Better Memory" (University of Buckingham, open at bear.buckingham.ac.uk), which quotes and
   cites the Admiralty's papers at The National Archives (ADM 1/11043, ADM 116/4877, PREM 3/171/4); a new kind of
   source, a thesis read for the files it cites.
+- **What-ifs, Hood (12 December 2026):** her radar of 1941 from the H.M.S. Hood Association's site (hmshood.org.uk,
+  which transcribes ADM 220/76), and her planned "Large Repair" from an unsourced article on warhistory.org; new
+  kinds of source, a ship's association and an enthusiasts' article, each named in the files that use it.
 
 ## The rest of step 3b: later ships, auxiliaries, submarines, escorts, bases, shipping and troops
 

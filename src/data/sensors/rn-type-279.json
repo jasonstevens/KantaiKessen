@@ -1,0 +1,15 @@
+{
+  "name": "Type 279",
+  "navy": "britain",
+  "kind": "radar",
+  "role": "airSearch",
+  "from": "1940-01-01",
+  "surfaceRangeNmi": 12,
+  "airRangeNmi": 50,
+  "sources": [
+    "NavWeaps, \"British Radar Equipment of World War II\" (navweaps.com/Weapons/WNBR_Radar.php, read 12 December 2026): Type 279, \"Type 79 with gunnery ranging\", 7.5 m, range 100 nm, operational 1940, \"Used on large ships\".",
+    "Wikipedia, \"Type 279 radar\" (read 12 December 2026), and the works it cites (N. Friedman, Naval Radar (1981); D. Howse, Radar at Sea (1993)): introduced 1940, range 50 nautical miles; separate transmitting and receiving aerials, combined in the Type 279M (1941) for single-aerial working.",
+    "H.M.S. Hood Association, \"Type 284 Gunnery Radar\" / \"Gunnery & Aerial Warning Radars\" (hmshood.org.uk/ship/radar.htm, read 12 December 2026): the Type 279M, 39-42 MHz, \"100 nm\" against a high-altitude target; Hood \"reported accuracy to within 3°\"; its installation and testing confirmed by ADM 220/76, TNA."
+  ],
+  "notes": "The air warning set of the big ships before the Type 281; the 279M is not told apart. NavWeaps gives only the year, so 1 January 1940 stands for it (UNSURE). Air range: Wikipedia's 50 nm is taken for a single aircraft; the 100 nm of NavWeaps and the Hood Association is against a high-flying target. UNSURE, judged: surface range 12 nm, as the Type 281's surface mode on a longer wave; no source read gives one."
+}

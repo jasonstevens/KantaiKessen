@@ -1,0 +1,37 @@
+{
+  "name": "Hood",
+  "class": "hood",
+  "navy": "britain",
+  "commissioned": "1920-05-15",
+  "joins": {
+    "date": "1942-06-15",
+    "base": "colombo",
+    "fix": "estimated"
+  },
+  "whatIf": "hood-survives",
+  "sensors": [
+    {
+      "sensor": "rn-type-279",
+      "from": "1941-03-15"
+    },
+    {
+      "sensor": "rn-type-284",
+      "from": "1941-03-15"
+    },
+    {
+      "sensor": "rn-type-273",
+      "from": "1941-08-31"
+    }
+  ],
+  "fate": {
+    "kind": "sunk",
+    "date": "1941-05-24",
+    "how": "Blown up by a shell from Bismarck in the Denmark Strait, all but three of her 1,418 men lost"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Hood\" (read 12 December 2026), and the works it cites: commissioned 15 May 1920; Type 279 and Type 284 fitted at Rosyth in early 1941; hit by Prinz Eugen and by Bismarck's fifth salvo just before 06:00 on 24 May 1941, her after magazines exploding, and sank in about three minutes, 63°24'N 32°04'W (B. Taylor, The Battlecruiser HMS Hood (2008), pp. 218-221; W. Jurens et al., \"A Marine Forensic Analysis of HMS Hood and DKM Bismarck\" (2002), p. 4).",
+    "H.M.S. Hood Association, \"Type 284 Gunnery Radar\" (hmshood.org.uk/ship/radar.htm, read 12 December 2026): the Type 284 and the Type 279M fitted in her refit at Rosyth, 16 January to 15 March 1941.",
+    "naval-history.net, Lt Cdr G. B. Mason, \"HMS Prince of Wales\" (read 12 December 2026): under repair of her Denmark Strait damage at Rosyth from 30 May to 18 July 1941, \"Whilst in dockyard hands she was fitted with the first radar Type 273\"."
+  ],
+  "notes": "She comes only by the what-if hood-survives, which has her reach Colombo on 15 June 1942 (its notes give the reasoning). Her radar: the Type 279M air warning set and the Type 284 for the 15-inch guns, both from the end of her Rosyth refit, 15 March 1941. UNSURE, generated: a Type 273 surface set from the end of the repair of her Denmark Strait damage, taken as 31 August 1941, as Prince of Wales was given one while under repair for hers; the Type 282 and 285 sets allotted her in March 1941 are not in the data."
+}

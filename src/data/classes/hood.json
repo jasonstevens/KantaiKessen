@@ -1,0 +1,132 @@
+{
+  "name": "Hood",
+  "navy": "britain",
+  "type": "battlecruiser",
+  "asOf": "1941-08-31",
+  "displacement": {
+    "standardTons": 42670,
+    "fullLoadTons": 46680
+  },
+  "dimensions": {
+    "lengthM": 262.3,
+    "beamM": 31.8,
+    "draughtM": 9.8
+  },
+  "machinery": {
+    "shaftHorsepower": 144000,
+    "shafts": 4,
+    "boilers": 24,
+    "maxSpeedKnots": 28
+  },
+  "fuel": {
+    "tons": 3895,
+    "enduranceNmi": 7500,
+    "atKnots": 14
+  },
+  "armour": {
+    "belt": 305,
+    "deck": 76,
+    "turretFace": 381,
+    "barbette": 305,
+    "conningTower": 279
+  },
+  "layout": {
+    "boilerRooms": 4,
+    "engineRooms": 3,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 4.3,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "A",
+      "gun": "rn-15in-42-mark-i",
+      "barrels": 2,
+      "station": 0.2,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 120
+    },
+    {
+      "name": "B",
+      "gun": "rn-15in-42-mark-i",
+      "barrels": 2,
+      "station": 0.27,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 120
+    },
+    {
+      "name": "X",
+      "gun": "rn-15in-42-mark-i",
+      "barrels": 2,
+      "station": 0.73,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 120
+    },
+    {
+      "name": "Y",
+      "gun": "rn-15in-42-mark-i",
+      "barrels": 2,
+      "station": 0.8,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 120
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "rn-4in-45-mark-xvi",
+      "mounts": 7,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-2pdr-39-mark-viii",
+      "mounts": 3,
+      "barrels": 8,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-0-5in-62-mark-iii",
+      "mounts": 4,
+      "barrels": 4,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-20mm-70-oerlikon",
+      "mounts": 8,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "rn-21in-mark-iv",
+      "mounts": 4,
+      "tubes": 1,
+      "placing": "sides",
+      "reloads": 0
+    }
+  ],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 1418,
+  "sources": [
+    "Wikipedia, \"HMS Hood\" (read 12 December 2026), and the works it cites: 860 ft 7 in by 104 ft 2 in by 32 ft at deep load; 42,670 long tons at load, 46,680 at deep load; 24 Yarrow boilers, four Brown-Curtis geared turbines, four shafts, 144,000 shp designed (J. Roberts, Battlecruisers (1997), pp. 76-80); about 7,500 nmi at 14 knots (A. Raven and J. Roberts, British Battleships of World War Two (1976), p. 67); belt 12 in between A and Y barbettes; barbettes to 12 in, turrets 11-15 in, conning tower 9-11 in; decks to 3 in over the magazines; torpedo bulge 7.5 ft deep; machinery worn, \"limited her best speed to 26.5 knots\" in early 1940, 28 knots at Mers-el-Kebir with a damaged turbine (B. Taylor, The Battlecruiser HMS Hood (2008), pp. 39, 192, 240-241); as sunk: four twin 15-inch, seven twin 4-inch, three octuple 2-pounder, four quadruple 0.5-inch, five 20-barrel UP mountings, four 21-inch torpedo tubes (Raven and Roberts, pp. 193, 195); the 4-inch Mark XVI twins fitted from 1939, the 5.5-inch guns landed in 1940; all but three of her 1,418 men lost.",
+    "Wikipedia, \"HMS Hood\", on her planned reconstruction (Raven and Roberts, pp. 195-197): new machinery, eight twin 5.25-inch and six octuple pom-poms, the 5-inch upper strake removed and deck armour increased, the conning tower removed and the bridge rebuilt, scheduled for 1941 and never done.",
+    "H.M.S. Hood Association, \"Type 284 Gunnery Radar\" (hmshood.org.uk/ship/radar.htm, read 12 December 2026): Type 284 and Type 279M fitted in the refit at Rosyth of 16 January to 15 March 1941; three Type 282 and three Type 285 allotted her by C.A.F.O. 509 of March 1941, none fitted."
+  ],
+  "notes": "Hood as the what-if hood-survives has her after the repair of her Denmark Strait damage, done by the end of August 1941 (its notes). Her figures are her recorded ones of May 1941; the long-planned reconstruction was not done (see the what-if). The 4-inch are Mark XVI guns in twin mountings (Mark XIX), the 0.5-inch the quadruple Mark III. The five UP (rocket) mountings are left out: the fire among their ready-use rockets on her boat deck is the first damage she took at the Denmark Strait, and the projector was landed from every ship that had it in 1941 (Prince of Wales's went that summer); there is no gun entry for it. Displacement: Wikipedia's load figure stands for standard and the 1920 deep load for full load; she was heavier by 1941 (UNSURE). Speed: 28 knots, the best her worn machinery gave in 1940 (Taylor); she made about that in May 1941 (UNSURE). Deck: the 3-inch main deck over the magazines. UNSURE, from memory and not re-read: 3,895 tons of oil fuel; four boiler rooms and three engine rooms (two wing and one centre, so no single centreline bulkhead); a torpedo defence 4.3 m deep, the 7.5-foot bulge with the wing spaces inboard of it. Turret stations are judged from her profile. UNSURE, generated: eight single 20 mm Oerlikons in place of the UP mountings, as Repulse carried by December 1941; Hood had none in May 1941. The four 21-inch tubes are single fixed above-water tubes, two a side, taken as Mark IV torpedoes as Repulse's (UNSURE)."
+}
