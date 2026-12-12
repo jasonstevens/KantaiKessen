@@ -38,6 +38,7 @@ import { fubuki } from './fubuki.ts'
 import { furutaka } from './furutaka.ts'
 import { fuso } from './fuso.ts'
 import { fuso1942 } from './fuso-1942.ts'
+import { grafZeppelin } from './graf-zeppelin.ts'
 import { gridley } from './gridley.ts'
 import { hatsuharu } from './hatsuharu.ts'
 import { hiryu } from './hiryu.ts'
@@ -176,6 +177,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   furutaka,
   fuso,
   gleaves: benson,
+  'graf-zeppelin': grafZeppelin,
   gridley,
   hatsuharu,
   hiryu,

@@ -497,6 +497,20 @@ const SOURCES: Record<string, Source> = {
     ],
   },
 
+  // ONI 204's card "Graf Zeppelin - CV1" of September 1942, as condensed and printed for FM 30-50 (Office of Naval
+  // Intelligence, on Wikimedia Commons, public domain): a shaded plan and side view, each enlarged fourfold, the side
+  // view cut at the foot of her boot-topping, her waterline, and its scale her 820 feet on the waterline (the card's).
+  'graf-zeppelin': {
+    file: 'graf-zeppelin-commons-1942.png',
+    profile: { file: 'graf-zeppelin-commons-1942-profile.png', waterlineLengthFt: 820, deck: 30 },
+    blur: 2,
+    paper: 215,
+    tolerance: 0.8,
+    levels: [
+      { name: 'light', tone: 175, side: 'above', minArea: 200 },
+      { name: 'dark', tone: 110, side: 'below', minArea: 120 },
+    ],
+  },
   gridley: {
     file: 'gridley-fm-30-50.jpg',
     blur: 1,
