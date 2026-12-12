@@ -15,6 +15,7 @@ import { ALONGSIDE_NMI, type Loading, enterPort, formTaskForce, fuelShips, joinT
 import { classOf, maxSpeedKnots, rangeNmi, shipsById } from '../logistics/fuel.ts'
 import { BUILDERS, OFF_BASE_NMI, SECONDS_PER_DAY, addTroops, carries, hasStrip, menOf, settleCargo } from '../logistics/supply.ts'
 import type { BaseState, ShipState, SimState, Troops, World } from '../state.ts'
+import { doctrineOf, staffAppoints } from '../unit/admiral.ts'
 import type { Mission, Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, bearingDegrees, destination, distanceNmi } from '../world/geometry.ts'
 import { lightAt } from '../world/sky.ts'
@@ -80,8 +81,6 @@ const INTERCEPT_ODDS = 1.5
 const INTERCEPTS_A_DAY = 2
 /** It gives a contact up when it has not been seen for this long. */
 const CONTACT_STALE_SECONDS = 36 * 3600
-/** A force turns for home when a ship of it could not steam this many times the way there at 12 knots. */
-const HOME_MARGIN = 1.3
 /** A ship goes on an operation if at 14 knots she could steam this many times the straight distance out. */
 const OUT_AND_BACK = 2.6
 /** With an oiler's cargo in company a force keeps to a speed she can fuel it at. */
@@ -201,6 +200,8 @@ export function aims(state: SimState, world: World, side: Side): { base: BaseSta
 export function order(state: SimState, world: World, taskForce: TaskForce, mission: Mission, detail: string): void {
   taskForce.mission = mission
   taskForce.staff = true
+  // A force sent out on an operation goes under a flag officer, where the staff runs the side's operations.
+  staffAppoints(state, world, taskForce)
   if (taskForce.side === state.human) tell(state, { side: taskForce.side, kind: 'staffOrder', taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...taskForce.position }, detail, staff: true })
   // Carriers under the staff fly under the staff.
   if (taskForce.side !== state.human) return
@@ -743,11 +744,12 @@ export function hourOfMissions(state: SimState, world: World): void {
     }
     const homeAt = data.bases[mission.kind === 'retire' ? mission.base : mission.home]?.position
     const toHome = homeAt ? distanceNmi(taskForce.position, homeAt) : 0
-    // Time to turn back: a ship of it has only just the fuel to get home.
+    // Time to turn back: a ship of it has only just the fuel to get home, with the margin its admiral keeps (`doc/admirals.md`).
+    const margin = doctrineOf(state, world, taskForce).homeMargin
     const low = !taskForce.cargo?.oilTons && taskForce.shipIds.some(id => {
       const ship = index.get(id)
       const shipClass = classOf(data, id)
-      return ship !== undefined && shipClass !== undefined && rangeNmi(shipClass, ship.fuelTons, 12) < toHome * HOME_MARGIN
+      return ship !== undefined && shipClass !== undefined && rangeNmi(shipClass, ship.fuelTons, 12) < toHome * margin
     })
     const make = (to: Position, within: number, ceiling = 18): boolean => {
       const nmi = distanceNmi(taskForce.position, to)

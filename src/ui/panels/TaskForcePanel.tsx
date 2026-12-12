@@ -64,6 +64,8 @@ interface TaskForcePanelProps {
   onEnterPort: (baseId: string) => void
   onJoin: (intoId: number) => void
   onShip: (shipId: string) => void
+  /** Opens an admiral in the Admirals panel. */
+  onAdmiral: (admiralId: string) => void
   onOrders: (orders: BattleOrdersChange) => void
   onLaunchTorpedoes: () => void
   onBattleView: () => void
@@ -207,6 +209,11 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
         ]}
         onClose={props.onClose}
       >
+        <p className="flag-line">
+          {taskForce.commander
+            ? <>Commanded by <button type="button" className="link" onClick={() => taskForce.commander && props.onAdmiral(taskForce.commander.id)}>{taskForce.commander.title}</button></>
+            : <span className="hint">No flag officer: it fights by the staff's standard doctrine.</span>}
+        </p>
         {actions}
         {functions(TASK_FORCE_FUNCTIONS)}
         <div className="card-ships">

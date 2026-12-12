@@ -1,0 +1,53 @@
+{
+  "name": "Aubrey W. Fitch",
+  "navy": "unitedStates",
+  "born": "1883-06-11",
+  "ranks": [
+    {
+      "rank": "rearAdmiral",
+      "from": "1940-01-01"
+    }
+  ],
+  "commands": [
+    {
+      "from": "1940-11-01",
+      "until": "1942-04-03",
+      "command": "Carrier Division 1 (Saratoga)",
+      "flagship": "saratoga"
+    },
+    {
+      "from": "1942-04-03",
+      "until": "1942-05-08",
+      "command": "Task Force 11 (Lexington)",
+      "flagship": "lexington"
+    },
+    {
+      "from": "1942-05-08",
+      "until": "1942-06-01",
+      "command": "With Task Force 17 after Lexington's loss (Minneapolis)",
+      "flagship": "minneapolis"
+    },
+    {
+      "from": "1942-06-01",
+      "until": "1942-09-20",
+      "command": "Task Force 11 (Saratoga)",
+      "flagship": "saratoga"
+    },
+    {
+      "from": "1942-09-20",
+      "command": "Aircraft, South Pacific Force (ashore)"
+    }
+  ],
+  "aviator": true,
+  "traits": {
+    "aggression": 3,
+    "prudence": 3,
+    "nerve": 4
+  },
+  "sources": [
+    "Wikipedia, \"Aubrey Fitch\" (read 12 December 2026): born 11 June 1883; Carrier Division 1 with his flag in Saratoga when the war began; relieved Wilson Brown on 3 April 1942, breaking his flag in Lexington; Coral Sea; then in Minneapolis; broke his flag in Saratoga, too late for Midway; Aircraft, South Pacific Force from 20 September 1942; naval aviator 4 February 1930.",
+    "The game's own scenario of 8 June 1942 (src/data/scenarios/1942-06-08/), whose force notes name the admiral and his flagship, from the sources listed there",
+    "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
+  ],
+  "notes": "No assessment of his handling on the page: the standard 3, but nerve 4 for a long war at sea. Days not on the page, UNSURE: rear admiral taken as 1 January 1940; Carrier Division 1 from 1 November 1940; Saratoga again from 1 June 1942."
+}

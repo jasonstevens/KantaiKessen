@@ -1,0 +1,50 @@
+{
+  "name": "William F. Halsey Jr.",
+  "navy": "unitedStates",
+  "born": "1882-10-30",
+  "ranks": [
+    {
+      "rank": "rearAdmiral",
+      "from": "1938-03-01"
+    },
+    {
+      "rank": "viceAdmiral",
+      "from": "1940-06-13"
+    },
+    {
+      "rank": "admiral",
+      "from": "1942-11-18"
+    }
+  ],
+  "away": [
+    {
+      "from": "1942-05-26",
+      "until": "1942-09-15",
+      "why": "In hospital, then ordered to rest, with dermatitis"
+    }
+  ],
+  "commands": [
+    {
+      "from": "1941-11-28",
+      "until": "1942-05-26",
+      "command": "Task Force 8 and Carrier Division 2 (Enterprise)",
+      "flagship": "enterprise"
+    },
+    {
+      "from": "1942-10-18",
+      "command": "South Pacific Area and South Pacific Force (ashore at Nouméa)"
+    }
+  ],
+  "aviator": true,
+  "traits": {
+    "aggression": 5,
+    "prudence": 2,
+    "nerve": 3
+  },
+  "sources": [
+    "Wikipedia, \"William Halsey Jr.\" (read 12 December 2026): born 30 October 1882; rear admiral 1 March 1938, vice admiral 13 June 1940, admiral 18 November 1942 (the rank table; the text says October); Carrier Division 2 in Enterprise in December 1941; in hospital from 26 May 1942; COMSOPAC from 18 October 1942; naval aviator's wings on 15 May 1935.",
+    "The game's own scenario of 8 December 1941 (src/data/scenarios/1941-12-08/), whose force notes name the admiral and his flagship, from the sources listed there",
+    "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
+  ],
+  "notes": "The page has him aggressive and a risk-taker: aggression 5, prudence 2. Nerve 3: the strain of the first raids put him in hospital. The day he was fit again is not given (\"September 1942\"): taken as 15 September (UNSURE). The day Task Force 8 sailed for Wake (28 November 1941) is from the general record, not the page."
+}

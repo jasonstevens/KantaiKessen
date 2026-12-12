@@ -1,0 +1,41 @@
+{
+  "name": "Jisaburō Ozawa",
+  "navy": "japan",
+  "born": "1886-10-02",
+  "ranks": [
+    {
+      "rank": "rearAdmiral",
+      "from": "1936-12-01"
+    },
+    {
+      "rank": "viceAdmiral",
+      "from": "1940-11-15"
+    }
+  ],
+  "commands": [
+    {
+      "from": "1941-10-18",
+      "until": "1942-11-11",
+      "command": "Southern Expeditionary Fleet, the Malaya Force (Chokai)",
+      "flagship": "chokai"
+    },
+    {
+      "from": "1942-11-11",
+      "until": "1944-04-15",
+      "command": "Third Fleet (Shokaku)",
+      "flagship": "shokaku"
+    }
+  ],
+  "aviator": false,
+  "traits": {
+    "aggression": 4,
+    "prudence": 3,
+    "nerve": 4
+  },
+  "sources": [
+    "Wikipedia, \"Jisaburō Ozawa\" (read 12 December 2026): born 2 October 1886; rear admiral 1 December 1936, vice admiral 15 November 1940; Southern Expeditionary Fleet from 18 October 1941; Chokai his flagship in April 1942; Third Fleet from 11 November 1942.",
+    "The game's own scenario of 8 December 1941 (src/data/scenarios/1941-12-08/), whose force notes name the admiral and his flagship, from the sources listed there",
+    "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
+  ],
+  "notes": "The game's reading of the general record: aggression 4, nerve 4. Shokaku as his Third Fleet flagship is from the general record (UNSURE). Not an aviator by training."
+}

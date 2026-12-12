@@ -40,6 +40,13 @@ Added 5 December 2026, from the benches (`doc/verification.md`):
   are standing too, so a destroyer squadron attacks battleships its own battle line is there to meet.
 - A force breaking off fires its torpedoes as it turns away, where the enemy is inside half their run.
 
+Added 12 December 2026, with the admirals (`doc/admirals.md`): the numbers above are the staff's standard doctrine.
+A force under a flag officer takes his instead, made from his traits and the directive and standing orders the
+player gave him: the share it retires below, by day and by night, the damage it retires after, and which enemy
+ships its ships fire on first. The carriers' odds for seeking battle, the strike aircraft they go home under, and
+the fuel margin a staff force turns for home with are his too. With no admiral, or one of the middle in every trait
+under the default directive, nothing changes.
+
 ## As built (step 7): the air staff
 
 `src/sim/air/staff.ts` flies a side's air operations: standing and scrambled fighter patrols, morning searches,

@@ -1,0 +1,42 @@
+{
+  "name": "Sir Tom Phillips",
+  "navy": "britain",
+  "born": "1888-02-19",
+  "ranks": [
+    {
+      "rank": "rearAdmiral",
+      "from": "1939-01-10"
+    },
+    {
+      "rank": "viceAdmiral",
+      "from": "1940-02-01"
+    },
+    {
+      "rank": "admiral",
+      "from": "1941-12-01"
+    }
+  ],
+  "commands": [
+    {
+      "from": "1941-12-02",
+      "until": "1941-12-10",
+      "command": "Eastern Fleet, Force Z (Prince of Wales)",
+      "flagship": "prince-of-wales"
+    }
+  ],
+  "aviator": false,
+  "died": {
+    "date": "1941-12-10",
+    "how": "Went down with Prince of Wales off Kuantan"
+  },
+  "traits": {
+    "aggression": 4,
+    "prudence": 1,
+    "nerve": 3
+  },
+  "sources": [
+    "Wikipedia, \"Tom Phillips (Royal Navy officer)\" (read 12 December 2026): born 19 February 1888; rear admiral 10 January 1939; acting vice admiral February 1940; acting admiral late 1941; Commander-in-Chief, Eastern Fleet; Force Z on reaching Singapore on 2 December 1941, his flagship Prince of Wales; sailed on 8 December; went down with her on 10 December 1941. He doubted the threat aircraft posed to ships and sailed without air cover.",
+    "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
+  ],
+  "notes": "Prudence 1 for sailing without fighter cover; aggression 4. His acting grades are given as held; the days of acting vice admiral and acting admiral are taken as 1 February 1940 and 1 December 1941 (UNSURE)."
+}

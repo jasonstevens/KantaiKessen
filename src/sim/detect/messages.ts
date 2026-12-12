@@ -6,6 +6,7 @@ import type { Position } from '../world/geometry.ts'
 
 /** The kinds of thing a side is told of. One per line, in name order; each feature adds its own. */
 export const MESSAGE_KINDS = [
+  'admiral',
   'airAttack',
   'airRaidDetected',
   'airUnitArrived',

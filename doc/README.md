@@ -5,6 +5,7 @@ on 3 December 2026, split by area. `build-order.md` says how far the build has g
 
 | Notes | What they cover |
 | --- | --- |
+| `admirals.md` | The flag officers who command task forces, their directives and standing orders, character, strain and record |
 | `ai.md` | The ship, task force and theatre AI, and the player's staff |
 | `architecture.md` | The code's layout, commands and views, time, space and scale |
 | `build-order.md` | The steps of the build and which are done |

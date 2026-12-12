@@ -7,6 +7,7 @@ import { Chart } from './chart/Chart.tsx'
 import { AirOperations } from './panels/AirOperations.tsx'
 import { BasePanel } from './panels/BasePanel.tsx'
 import { ContactPanel } from './panels/ContactPanel.tsx'
+import { AdmiralsPanel } from './panels/AdmiralsPanel.tsx'
 import { IntelligencePanel } from './panels/IntelligencePanel.tsx'
 import { WarEndDialog } from './war/WarEndDialog.tsx'
 import { WarPanel } from './war/WarPanel.tsx'
@@ -58,6 +59,9 @@ export function App() {
   const [baseOnAir, setBaseOnAir] = useState<{ id: string; times: number }>()
   const [selectedContactId, setSelectedContactId] = useState<number>()
   const [selectedShipId, setSelectedShipId] = useState<string>()
+  const [admirals, setAdmirals] = useState(false)
+  /** The admiral open in the Admirals panel, if one is. */
+  const [admiralId, setAdmiralId] = useState<string>()
   const [intelligence, setIntelligence] = useState(false)
   const [war, setWar] = useState(false)
   /** The sheet open on a task force's card. It outlasts the selection, so it is still open on the next task force. */
@@ -201,6 +205,7 @@ export function App() {
     setBaseOnAir(undefined)
     selectShip(undefined)
     if (taskForceId !== undefined || baseId !== undefined || contactId !== undefined) {
+      setAdmirals(false)
       setIntelligence(false)
       setWar(false)
       // Something chosen gives the chart the list's room; choosing from the list itself keeps it open.
@@ -247,6 +252,7 @@ export function App() {
     if (view.contacts.some(contact => contact.id === selectedContactId)) return 'detection'
     if (view.taskForces.some(taskForce => taskForce.id === selectedId)) return sheet ? FUNCTION_HELP[sheet].page : 'taskForces'
     if (selectedBaseId !== undefined) return 'supply'
+    if (admirals) return 'admirals'
     if (intelligence) return 'intelligence'
     if (war) return 'score'
     return undefined
@@ -351,13 +357,21 @@ export function App() {
         onPaused={setPaused}
         onCompression={setCompression}
         contactsHeld={view.contacts.filter(contact => contact.held).length}
+        onAdmirals={() => {
+          select(undefined, undefined)
+          setAdmirals(!admirals)
+          setIntelligence(false)
+          setWar(false)
+        }}
         onIntelligence={() => {
           select(undefined, undefined)
+          setAdmirals(false)
           setIntelligence(!intelligence)
           setWar(false)
         }}
         onWar={() => {
           select(undefined, undefined)
+          setAdmirals(false)
           setWar(!war)
           setIntelligence(false)
         }}
@@ -499,6 +513,11 @@ export function App() {
                 />
               }
               onShip={selectShip}
+              onAdmiral={id => {
+                select(undefined, undefined)
+                setAdmiralId(id)
+                setAdmirals(true)
+              }}
               onOrders={orders => sim.send({ type: 'SetBattleOrders', taskForceId: selected.id, orders })}
               onLaunchTorpedoes={() => sim.send({ type: 'LaunchTorpedoes', taskForceId: selected.id })}
               onBattleView={() => goTo(selected.position, BATTLE_SCALE * 4)}
@@ -541,6 +560,22 @@ export function App() {
             />
           )}
           {selectedContact && <ContactPanel contact={selectedContact} time={view.time} onClose={() => select(undefined, undefined)} />}
+          {admirals && !selected && !selectedBase && !selectedContact && (
+            <AdmiralsPanel
+              side={view.side}
+              admirals={view.admirals}
+              taskForces={view.taskForces}
+              openId={admiralId}
+              onOpen={setAdmiralId}
+              onTaskForce={id => {
+                select(id, undefined)
+                const taskForce = view.taskForces.find(candidate => candidate.id === id)
+                if (taskForce) goTo(taskForce.position)
+              }}
+              onCommand={sim.send}
+              onClose={() => setAdmirals(false)}
+            />
+          )}
           {intelligence && !selected && !selectedBase && !selectedContact && (
             <IntelligencePanel
               enemy={view.side === 'japan' ? 'allies' : 'japan'}

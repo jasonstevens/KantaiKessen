@@ -4302,3 +4302,25 @@ button.manual-entry.to-come {
 .strike-watch button {
   flex: none;
 }
+
+/* The Admirals panel (`panels/AdmiralsPanel.tsx`), and the flag line on a task force's card. */
+.admiral-name {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.admiral-worn {
+  color: var(--warn);
+}
+
+.admiral-sources {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--ink-dim);
+  font-size: 12px;
+}
+
+.flag-line {
+  margin: 0 0 8px;
+  min-height: 1.4em;
+}
