@@ -19,11 +19,12 @@ export const ATTACK_NMI = 3
 
 /**
  * When each kind of attack strikes, from the moment the strike reaches the force, and how far apart its sections go
- * in, in seconds: the moment a section's bombs fall on her or its torpedoes reach her, when its run is worked out. Judgement from the recorded attacks of 1942 (from memory, UNSURE): at Midway the three dive bomber
- * squadrons came down on Kaga, Akagi and Soryu in about five minutes, a squadron of seventeen in three or four; Hiryu's
- * torpedo bombers split to come at Yorktown from both bows and went in over about three minutes. Dive bombers need a
- * minute or two to reach the point where they tip over from height; torpedo bombers longer, letting down and
- * splitting to the bows; level bombers make one run in formation.
+ * in, in seconds: the moment a section's bombs fall on her or its torpedoes reach her, when its run is worked out.
+ * Judgement from the recorded attacks of 1942 (from memory, UNSURE): at Midway the three dive bomber squadrons came
+ * down on Kaga, Akagi and Soryu in about five minutes, a squadron of seventeen in three or four; Hiryu's torpedo
+ * bombers split to come at Yorktown from both bows and went in over about three minutes. Dive bombers need a minute
+ * or two to reach the point where they tip over from height; torpedo bombers longer, letting down and splitting to
+ * the bows; level bombers make one run in formation.
  */
 export const RELEASE: Record<AttackKind, { first: number; apart: number }> = {
   dive: { first: 120, apart: 30 },

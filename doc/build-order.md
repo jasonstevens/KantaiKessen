@@ -173,7 +173,12 @@ Each step ends in something that runs. Steps 3b and 5 to 8 can go to parallel se
   theatre tick at 60 seconds a ship jumps once a second at "1 min a second" and once a minute at "1 s a second";
   the plan's "the chart interpolates between views to draw at 60 frames a second" was never built. To do: glide
   ships, task force markers and aircraft between views along their course and speed, in the battle view too, with
-  the simulation left alone.
+  the simulation left alone. Strikes and raids are carried on so since 12 December 2026 (`doc/interface.md`,
+  "Strikes drawn"); ships, markers and the other aircraft are not.
+- **Strikes drawn, the rest** (after "Strikes drawn", 12 December 2026; the builder's list, for the user to order):
+  raids on bases and harbours going in section by section and drawn as they go, as strikes on ships at sea now are;
+  height as a part of the model (a patrol drawn down to the torpedo bombers, dive bombers unseen above it), and the
+  patrol drawn low or high with it; a ship's helm combing a torpedo inside a run; carriers turning into the wind.
 - **The rest of help** (the user's call, 12 December 2026: "add that to whatever our backlog or to-do list is").
   Tooltips, "Hints", the Field Manual's template, the keys card, "Why?" lines and staff notes are in
   (`doc/help.md`, "As built"). To do, in this order:
@@ -263,6 +268,13 @@ this list when it is fixed.
   the chart (`doc/simulation/air.md`, which lists what is not built; `doc/interface.md`). Four air benches
   (`doc/verification.md`). All the aircraft and air group data is from memory and flagged
   (`doc/data/sources.md`, "Aircraft and air groups").
+  - **Strikes drawn (12 December 2026).** The user's call, of the concept "Strikes take off, form up, fly out and
+    attack, with flak bursts and fighters, as a scene you can watch or skip": "C3 is a big yes, it's high
+    priority." and "C1? And C3. Are the most simulation-y things that will change the game and make it really
+    schmick." A strike on ships at sea is met by the patrol on its way in and goes in section by section over
+    minutes (`doc/simulation/air.md`, "Strikes as they went in"; `STATE_FORMAT` 16), and the chart draws it taking
+    off, forming up, out, the fight, each run through the flak and home, with "Watch" to follow it with the clock
+    slowed (`doc/interface.md`, "Strikes drawn"). Next: "Strikes drawn, the rest" under "Roadmapped for later".
 - **Step 8, submarines, logistics and land:** done, as far as each area's "As built (step 8)" says, with
   rebuilds as an order (7 December 2026; `doc/simulation/logistics.md`)
   (`doc/simulation/logistics.md`, `submarines.md`, `land.md`). Bases hold oil, supplies, merchant ships and

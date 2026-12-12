@@ -122,6 +122,29 @@ Where it departs from the day:
 - The staff strikes at the best report it holds, so a seed where the flying boats find the carriers late is a
   seed where the American strike goes late.
 
+### Strikes as they went in (12 December 2026)
+
+The four benches, 200 seeds each, before and after strikes on ships at sea went in section by section with the patrol
+met on the way in (`doc/simulation/air.md`, "Strikes as they went in"). Carriers lost are sunk and abandoned, a seed
+on average.
+
+| Bench | Side | Carriers lost, before | Carriers lost, after | Aircraft lost, before and after | Bomb hits taken, before and after |
+| --- | --- | --- | --- | --- | --- |
+| Midway | Japan | 0.81 and 1.40 | 0.67 and 1.49 | 158, 154 | 19.8, 19.9 |
+| Midway | Allies | 0.34 and 0.04 | 0.30 and 0.07 | 88, 87 | 3.7, 3.9 |
+| Santa Cruz | Japan | 0.35 and 0.17 | 0.34 and 0.14 | 106, 110 | 8.7, 10.0 |
+| Santa Cruz | Allies | 0.21 and 0.11 | 0.21 and 0.05 | 71, 67 | 7.9, 7.7 |
+| Eastern Solomons | Allies | 0.39 and 0.03 | 0.32 and 0.09 | 40, 38 | 5.8, 5.8 |
+| Eastern Solomons | Japan | 0.08 and 0.16 | 0.06 and 0.17 | 38, 38 | 1.8, 2.0 |
+| Coral Sea | Allies | 0.01 and 0.01 | 0.01 and 0.01 | 16, 16 | 12.5, 12.1 |
+| Coral Sea | Japan | 0.17 and 0.01 | 0.14 and 0.00 | 19, 18 | 3.8, 3.5 |
+
+- No side's carriers lost, sunk and abandoned together, moved by as much as 0.1 a seed (Midway's Japanese, 2.21 to
+  2.16). What moved is how a carrier is lost: hit over minutes rather than at once, more
+  are left burning than sunk (Midway's Japanese carriers, 0.81 sunk to 0.67, 1.40 abandoned to 1.49), as damage
+  control has the time between hits.
+- The 30-seed runs above were run again on the code before the change and matched to the last figure.
+
 ### Coral Sea, Eastern Solomons and Santa Cruz (set up 5 December 2026)
 
 Each from dawn with the air groups of the day, each side's staff flying it. Thirty seeds.
