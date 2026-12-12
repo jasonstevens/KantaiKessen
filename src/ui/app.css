@@ -3929,6 +3929,7 @@ button.manual-entry.to-come {
 
 .settings-action {
   justify-self: start;
+}
 
 /* The what-ifs a war can be started with: each a box to tick, its side's flag, its name, what went otherwise and its ships. */
 .what-ifs {
