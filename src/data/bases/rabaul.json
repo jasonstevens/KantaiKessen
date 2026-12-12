@@ -1,8 +1,8 @@
 {
   "name": "Rabaul (Simpson Harbour)",
   "position": {
-    "lat": -4.23,
-    "lon": 152.18
+    "lat": -4.2313,
+    "lon": 152.1729
   },
   "owners": [
     {
@@ -24,5 +24,6 @@
   "sources": [
     "Positions from the harbours' charted anchorages (latitude and longitude as given in the US Hydrographic Office and Admiralty sailing directions, to the nearest minute).",
     "Dates of capture from the standard campaign histories (S. E. Morison, History of United States Naval Operations in World War II; S. W. Roskill, The War at Sea)."
-  ]
+  ],
+  "notes": "Its charted position falls on land in the land mask, so ships lie 800 metres off, at the nearest open water."
 }

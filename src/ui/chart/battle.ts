@@ -4,7 +4,7 @@ import { type BaseView, type BattleView, type EnemyMark, type FlotillaView, NO_O
 import { type Position, bearingDegrees, destination } from '../../sim/world/geometry.ts'
 import { sunAltitude, sunOverhead } from '../../sim/world/sky.ts'
 import { relativePosition } from '../../sim/combat/kinematics.ts'
-import { type Land, isDrawnLand } from './land.ts'
+import { type Land, drawnLandAt, isDrawnLand } from './land.ts'
 import { chartLon } from '../../sim/world/extent.ts'
 import { paintOf } from './paint.ts'
 import { type ChartView, project } from './projection.ts'
@@ -232,8 +232,8 @@ const anchorages = new Map<string, Position>()
  * has room for them. The record has no berths, so this is for the eye only.
  */
 export function anchorageOf(base: BaseView, land: Land): Position {
-  // Worked out again when the fleet there has grown or shrunk by a row's worth.
-  const key = `${base.id}:${land.fine ? 'fine' : land.coarse ? 'coarse' : 'none'}:${Math.ceil(base.ships.length / BERTHS_ACROSS)}`
+  // Worked out again when the fleet there has grown or shrunk by a row's worth, or finer land has loaded there.
+  const key = `${base.id}:${drawnLandAt(land, chartLon(base.position.lon), base.position.lat).key}:${Math.ceil(base.ships.length / BERTHS_ACROSS)}`
   const known = anchorages.get(key)
   if (known) return known
   const across = berthsAcross(base.ships.length)

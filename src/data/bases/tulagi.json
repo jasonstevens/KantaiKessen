@@ -1,8 +1,8 @@
 {
   "name": "Tulagi",
   "position": {
-    "lat": -9.1,
-    "lon": 160.15
+    "lat": -9.1021,
+    "lon": 160.1563
   },
   "owners": [
     {
@@ -29,5 +29,6 @@
   "sources": [
     "Positions from the harbours' charted anchorages (latitude and longitude as given in the US Hydrographic Office and Admiralty sailing directions, to the nearest minute).",
     "Dates of capture from the standard campaign histories (S. E. Morison, History of United States Naval Operations in World War II; S. W. Roskill, The War at Sea)."
-  ]
+  ],
+  "notes": "Its charted position falls on land in the land mask, so ships lie 720 metres off, at the nearest open water."
 }

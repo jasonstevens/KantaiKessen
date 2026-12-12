@@ -31,21 +31,21 @@
   isobars, so it blows anticlockwise round a northern low and clockwise round a northern high, the reverse in the
   south, strongest where the isobars are close. That gives the trades and the westerlies, winter's gales in the
   North Pacific and the Roaring Forties, the north-east and south-west monsoons, and light airs under the highs.
-- **Fronts and cloud.** Each low is the comma seen from orbit (13 December 2026, on the study against photographs from
-  orbit): a firm shield about its centre and poleward of it, curling round to the west and south of the centre (the
-  comma's head); a cold front trailing south-west from it (north-west in the south) as a narrow band, solid over a
-  little more than a degree and gone a degree either side of its line, finer than the chart's one-degree grid; behind
-  it a dry slot, a tongue of clear air drawn down behind the front and curled into the centre, where no rain falls; a
-  warm front ahead, the warm sector's low deck between, cirrus running out ahead, and showers in the cold air behind,
-  which the chart draws as open cells. The shields and the front's band are firmed up (thin only at their fringe), so
-  their edges are clear lines. The front's band is laid over the rest once that is all worked out (`coldFront`), so
-  the chart, whose grid leaves it out, draws it from the lows themselves (`frontLows`) as a line at each pixel and
-  adds it the same way: what is drawn across a front is the war's weather there. The ITCZ (and the South Pacific's
-  convergence zone) is a band of convective clusters along the equatorial trough; the monsoon brings rain to South and
-  East Asia in summer and to the Indies and northern Australia in their summer; stratus decks lie off the west coasts
-  of the Americas (Peru, California); trade cumulus fills the rest of the tropics, broken cloud the middle latitudes;
-  the highs clear the sky. Each place's cloud has a kind (`CLOUD_KINDS`: cirrus, clear, convective, cumulus, deck,
-  fog, frontal, showers, typhoon), which the chart draws.
+- **Fronts and cloud.** Each low is the comma seen from orbit (13 December 2026, on the study against photographs
+  from orbit): a firm shield about its centre and poleward of it, curling round to the west and south of the centre
+  (the comma's head); a cold front trailing south-west from it (north-west in the south) as a narrow band, solid
+  over a little more than a degree and gone a degree either side of its line, finer than the chart's one-degree grid; behind it a
+  dry slot, a tongue of clear air drawn down behind the front and curled into the centre, where no rain falls; a warm
+  front ahead, the warm sector's low deck between, cirrus running out ahead, and showers in the cold air behind,
+  which the chart draws as open cells. The shields and the front's band are firmed up (thin only at their fringe),
+  so their edges are clear lines. The front's band is laid over the rest once that is all worked out
+  (`coldFront`), so the chart, whose grid leaves it out, draws it from the lows themselves (`frontLows`) as a line
+  at each pixel and adds it the same way: what is drawn across a front is the war's weather there. The ITCZ (and the South Pacific's convergence zone) is a band of convective clusters along the
+  equatorial trough; the monsoon brings rain to South and East Asia in summer and to the Indies and northern
+  Australia in their summer; stratus decks lie off the west coasts of the Americas (Peru, California); trade cumulus
+  fills the rest of the tropics, broken cloud the middle latitudes; the highs clear the sky. Each place's cloud has a
+  kind (`CLOUD_KINDS`: cirrus, clear, convective, cumulus, deck, fog, frontal, showers, typhoon), which the chart
+  draws.
 - **Fog** where warm air crosses cold water: summer's fog over the Kurils, the Aleutians and the Bering Sea (about a
   day in five or more in July there, almost none in winter), off California and Peru in their seasons, and in the
   southern ocean's cold sectors. Never on land.

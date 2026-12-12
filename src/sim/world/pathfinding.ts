@@ -3,12 +3,13 @@ import { type Position, distanceNmi } from './geometry.ts'
 import { BLOCK_COLS, BLOCK_COUNT, BLOCK_ROWS, CELLS_PER_BLOCK, CELLS_PER_DEGREE, LAND_BLOCK, type LandMask, SEA_BLOCK, cellCol, cellIsLand, cellRow, coastCellIsLand, isLand, segmentIsClear } from './landMask.ts'
 
 /**
- * Routes are found over squares of sea in three sizes, so the open ocean is crossed in few steps and a channel a
- * mile or two wide can still be threaded:
+ * Routes are found over squares of sea in four sizes, so the open ocean is crossed in few steps and a channel under
+ * a mile wide can still be threaded:
  *
  * - an open square: 1/4° (three blocks by three, about 15 nautical miles), every block of it open sea;
  * - a sea block (1/12°, about five nautical miles) of a square that isn't open;
- * - a sea cell (1/120°, half a nautical mile) of a block with a coast in it.
+ * - a quad (1/48°, five cells by five, about a mile and a quarter) of a block with a coast in it, every cell of it sea;
+ * - a sea cell (1/240°, a quarter of a nautical mile) of a block with a coast in it, in a quad that isn't all sea.
  *
  * Each is a node at its own centre, joined to every node that touches it, side or corner, where the great circle
  * between the two centres is clear.
@@ -19,9 +20,44 @@ const SQUARE_COLS = BLOCK_COLS / SQUARE_BLOCKS
 const SQUARE_ROWS = BLOCK_ROWS / SQUARE_BLOCKS
 const CELLS_IN_BLOCK = CELLS_PER_BLOCK * CELLS_PER_BLOCK
 
-/** Node numbers: the open squares first, then the blocks, then each coast block's cells. */
+/** Node numbers: the open squares first, then the blocks, then each coast block's cells, then each coast block's quads. */
 const BLOCK_BASE = SQUARE_COLS * SQUARE_ROWS
 const CELL_BASE = BLOCK_BASE + BLOCK_COUNT
+
+const QUAD_CELLS = 5
+const QUADS_ACROSS = CELLS_PER_BLOCK / QUAD_CELLS
+const QUADS_IN_BLOCK = QUADS_ACROSS * QUADS_ACROSS
+
+/** For each coast block, a bit a quad, set where the quad is all sea: worked out once for a mask. */
+const allQuads = new WeakMap<LandMask, Uint16Array>()
+/** The mask the quads below are for, so a node's lookup costs one comparison, not a map's. */
+let quadsMask: LandMask | undefined
+let quads: Uint16Array = new Uint16Array(0)
+/** The first quad's node number: after every coast block's cells. */
+let quadBase = 0
+
+function quadsFor(mask: LandMask): void {
+  if (quadsMask === mask) return
+  let known = allQuads.get(mask)
+  if (!known) {
+    known = new Uint16Array(mask.coastBlocks.length)
+    for (let coast = 0; coast < mask.coastBlocks.length; coast++) {
+      let bits = 0
+      for (let quad = 0; quad < QUADS_IN_BLOCK; quad++) {
+        const x0 = (quad % QUADS_ACROSS) * QUAD_CELLS
+        const y0 = Math.floor(quad / QUADS_ACROSS) * QUAD_CELLS
+        let sea = true
+        for (let y = y0; y < y0 + QUAD_CELLS && sea; y++) for (let x = x0; x < x0 + QUAD_CELLS; x++) if (coastCellIsLand(mask, coast, x, y)) sea = false
+        if (sea) bits |= 1 << quad
+      }
+      known[coast] = bits
+    }
+    allQuads.set(mask, known)
+  }
+  quads = known
+  quadBase = CELL_BASE + mask.coastBlocks.length * CELLS_IN_BLOCK
+  quadsMask = mask
+}
 
 /** Which squares are open, worked out once for a mask. */
 const openSquares = new WeakMap<LandMask, Uint8Array>()
@@ -59,7 +95,11 @@ function nodeAt(mask: LandMask, open: Uint8Array, col: number, row: number): num
   }
   const x = col - blockCol * CELLS_PER_BLOCK
   const y = row - blockRow * CELLS_PER_BLOCK
-  return coastCellIsLand(mask, state, x, y) ? -1 : CELL_BASE + state * CELLS_IN_BLOCK + y * CELLS_PER_BLOCK + x
+  if (coastCellIsLand(mask, state, x, y)) return -1
+  quadsFor(mask)
+  const quad = Math.floor(y / QUAD_CELLS) * QUADS_ACROSS + Math.floor(x / QUAD_CELLS)
+  if ((((quads[state] as number) >> quad) & 1) === 1) return quadBase + state * QUADS_IN_BLOCK + quad
+  return CELL_BASE + state * CELLS_IN_BLOCK + y * CELLS_PER_BLOCK + x
 }
 
 /** A node's square on the grid of cells: its north-west cell and how many cells it is across. */
@@ -80,11 +120,20 @@ function squareOf(mask: LandMask, node: number, into: NodeSquare): NodeSquare {
     into.row = Math.floor(block / BLOCK_COLS) * CELLS_PER_BLOCK
     into.size = CELLS_PER_BLOCK
   } else {
-    const cell = (node - CELL_BASE) % CELLS_IN_BLOCK
-    const block = mask.coastBlocks[(node - CELL_BASE - cell) / CELLS_IN_BLOCK] as number
-    into.col = (block % BLOCK_COLS) * CELLS_PER_BLOCK + (cell % CELLS_PER_BLOCK)
-    into.row = Math.floor(block / BLOCK_COLS) * CELLS_PER_BLOCK + Math.floor(cell / CELLS_PER_BLOCK)
-    into.size = 1
+    quadsFor(mask)
+    if (node >= quadBase) {
+      const quad = (node - quadBase) % QUADS_IN_BLOCK
+      const block = mask.coastBlocks[(node - quadBase - quad) / QUADS_IN_BLOCK] as number
+      into.col = (block % BLOCK_COLS) * CELLS_PER_BLOCK + (quad % QUADS_ACROSS) * QUAD_CELLS
+      into.row = Math.floor(block / BLOCK_COLS) * CELLS_PER_BLOCK + Math.floor(quad / QUADS_ACROSS) * QUAD_CELLS
+      into.size = QUAD_CELLS
+    } else {
+      const cell = (node - CELL_BASE) % CELLS_IN_BLOCK
+      const block = mask.coastBlocks[(node - CELL_BASE - cell) / CELLS_IN_BLOCK] as number
+      into.col = (block % BLOCK_COLS) * CELLS_PER_BLOCK + (cell % CELLS_PER_BLOCK)
+      into.row = Math.floor(block / BLOCK_COLS) * CELLS_PER_BLOCK + Math.floor(cell / CELLS_PER_BLOCK)
+      into.size = 1
+    }
   }
   return into
 }
@@ -128,9 +177,10 @@ function neighboursOf(mask: LandMask, open: Uint8Array, square: NodeSquare, into
 
 /** Whether a ship can go from one node's centre to a touching node's. */
 function canStep(mask: LandMask, from: NodeSquare, fromAt: Position, to: NodeSquare, toAt: Position): boolean {
+  // Two squares of a size side by side are always clear: each is all sea, and the line between them stays in them.
+  if (from.size === to.size && (from.col === to.col || from.row === to.row)) return true
   if (from.size === 1 && to.size === 1) {
-    // Side by side is always clear. Corner to corner must not squeeze between two cells of land.
-    if (from.col === to.col || from.row === to.row) return true
+    // Corner to corner must not squeeze between two cells of land.
     return !cellIsLand(mask, from.col, to.row) && !cellIsLand(mask, to.col, from.row)
   }
   return segmentIsClear(mask, fromAt, toAt)
@@ -198,7 +248,8 @@ const openSeas = new WeakMap<LandMask, Uint8Array>()
 function openSeaOf(mask: LandMask, open: Uint8Array): Uint8Array {
   let joined = openSeas.get(mask)
   if (joined) return joined
-  joined = new Uint8Array(CELL_BASE + mask.coastBlocks.length * CELLS_IN_BLOCK)
+  quadsFor(mask)
+  joined = new Uint8Array(quadBase + mask.coastBlocks.length * QUADS_IN_BLOCK)
   openSeas.set(mask, joined)
   const seed = nodeAt(mask, open, cellCol(OPEN_SEA.lon), cellRow(OPEN_SEA.lat))
   if (seed === -1) return joined
@@ -250,6 +301,8 @@ interface Waters {
   search: number
   /** For each block, the mark of the last corridor it was part of. */
   corridor: Uint32Array
+  /** For each water, the sketch's nodes touching it, once worked out: they never change for a mask. */
+  touching: (Int32Array | undefined)[]
 }
 
 /** The blocks a cell-by-cell search may enter: those carrying this mark. */
@@ -323,6 +376,7 @@ function watersOf(mask: LandMask): Waters {
     mark: new Uint32Array(nodeCount),
     search: 0,
     corridor: new Uint32Array(BLOCK_COUNT),
+    touching: new Array<Int32Array | undefined>(coasts.length),
   }
   allWaters.set(mask, waters)
   return waters
@@ -332,8 +386,12 @@ function watersOf(mask: LandMask): Waters {
 function sketchNodeAt(mask: LandMask, open: Uint8Array, waters: Waters, col: number, row: number): number {
   const node = nodeAt(mask, open, col, row)
   if (node < CELL_BASE) return node
-  const coast = Math.floor((node - CELL_BASE) / CELLS_IN_BLOCK)
-  return CELL_BASE + (waters.first[coast] as number) + (waters.ofCell[node - CELL_BASE] as number) - 1
+  // A quad or a cell of a coast block: the water its cell is in.
+  const blockCol = Math.floor(col / CELLS_PER_BLOCK)
+  const blockRow = Math.floor(row / CELLS_PER_BLOCK)
+  const coast = mask.blocks[blockRow * BLOCK_COLS + blockCol] as number
+  const cell = (row - blockRow * CELLS_PER_BLOCK) * CELLS_PER_BLOCK + col - blockCol * CELLS_PER_BLOCK
+  return CELL_BASE + (waters.first[coast] as number) + (waters.ofCell[coast * CELLS_IN_BLOCK + cell] as number) - 1
 }
 
 function sketchPosition(mask: LandMask, waters: Waters, node: number): Position {
@@ -373,29 +431,50 @@ function sketchNeighbours(mask: LandMask, open: Uint8Array, waters: Waters, node
     along(col + size, row, row + size - 1, false)
     return
   }
-  // A water: out from each of its cells on the block's edge.
+  // A water: out from each of its cells on the block's edge, worked out the first time.
   const water = node - CELL_BASE
+  const known = waters.touching[water]
+  if (known) {
+    for (const neighbour of known) into.push(neighbour)
+    return
+  }
   const coast = waters.coast[water] as number
   const number = water - (waters.first[coast] as number) + 1
   const block = mask.coastBlocks[coast] as number
   const col0 = (block % BLOCK_COLS) * CELLS_PER_BLOCK
   const row0 = Math.floor(block / BLOCK_COLS) * CELLS_PER_BLOCK
   const edge = CELLS_PER_BLOCK - 1
-  for (let y = 0; y < CELLS_PER_BLOCK; y++) {
-    for (let x = 0; x < CELLS_PER_BLOCK; x++) {
-      if (x !== 0 && x !== edge && y !== 0 && y !== edge) continue
-      if (waters.ofCell[coast * CELLS_IN_BLOCK + y * CELLS_PER_BLOCK + x] !== number) continue
-      for (let dy = -1; dy <= 1; dy++) {
-        for (let dx = -1; dx <= 1; dx++) {
-          const nx = x + dx
-          const ny = y + dy
-          if (nx >= 0 && nx <= edge && ny >= 0 && ny <= edge) continue
-          if (dx !== 0 && dy !== 0 && (cellIsLand(mask, col0 + nx, row0 + y) || cellIsLand(mask, col0 + x, row0 + ny))) continue
-          add(col0 + nx, row0 + ny)
+  /** The blocks round it that are all sea or all land, once one of their cells has been looked at: the rest give the same. */
+  const whole: number[] = []
+  function outFrom(x: number, y: number): void {
+    if (waters.ofCell[coast * CELLS_IN_BLOCK + y * CELLS_PER_BLOCK + x] !== number) return
+    for (let dy = -1; dy <= 1; dy++) {
+      for (let dx = -1; dx <= 1; dx++) {
+        const nx = x + dx
+        const ny = y + dy
+        if (nx >= 0 && nx <= edge && ny >= 0 && ny <= edge) continue
+        if (dx !== 0 && dy !== 0 && (cellIsLand(mask, col0 + nx, row0 + y) || cellIsLand(mask, col0 + x, row0 + ny))) continue
+        const blockCol = Math.floor((col0 + nx) / CELLS_PER_BLOCK)
+        const blockRow = Math.floor((row0 + ny) / CELLS_PER_BLOCK)
+        const other = blockRow * BLOCK_COLS + blockCol
+        if (blockCol >= 0 && blockCol < BLOCK_COLS && blockRow >= 0 && blockRow < BLOCK_ROWS && (mask.blocks[other] as number) < 0) {
+          if (whole.includes(other)) continue
+          whole.push(other)
         }
+        add(col0 + nx, row0 + ny)
       }
     }
   }
+  // Round the block's edge only.
+  for (let at = 0; at < CELLS_PER_BLOCK; at++) {
+    outFrom(at, 0)
+    outFrom(at, edge)
+    if (at > 0 && at < edge) {
+      outFrom(0, at)
+      outFrom(edge, at)
+    }
+  }
+  waters.touching[water] = Int32Array.from(into)
 }
 
 /** The block in the middle of a node's square. */
@@ -476,26 +555,83 @@ function sketch(mask: LandMask, open: Uint8Array, from: Position, to: Position):
 /** How many blocks to each side of the sketch the cell-by-cell search may stray. */
 const CORRIDOR_MARGIN = 3
 
-/** The arrays a search works in, kept for a mask from one search to the next: clearing them for each costs more than the search. */
-interface Working {
-  cost: Float32Array
-  cameFrom: Int32Array
-  /** For each node, the mark of the last search to touch it. */
-  mark: Uint32Array
-  /** The last search's mark. */
-  search: number
+/**
+ * What a search knows of the nodes it has touched: each one's cost so far, the node it was reached from, and whether
+ * it is settled. A table by node, open addressing, kept for a mask from one search to the next and cleared by
+ * counting searches, not by wiping it: a search touches some thousands of the chart's tens of millions of nodes, so
+ * an array a node would cost hundreds of megabytes, and clearing even this table for each search costs more than the
+ * search.
+ */
+class NodeTable {
+  private keys = new Int32Array(1 << 16)
+  private stamps = new Uint32Array(1 << 16)
+  cost = new Float32Array(1 << 16)
+  cameFrom = new Int32Array(1 << 16)
+  settled = new Uint8Array(1 << 16)
+  private count = 0
+  private search = 0
+
+  /** Forgets every node, for a new search. */
+  clear(): void {
+    this.search++
+    this.count = 0
+  }
+
+  private home(node: number): number {
+    return Math.imul(node, 0x9e3779b1) >>> (32 - Math.log2(this.keys.length))
+  }
+
+  /** The node's slot, or -1 if this search hasn't touched it. */
+  find(node: number): number {
+    const last = this.keys.length - 1
+    for (let slot = this.home(node); ; slot = (slot + 1) & last) {
+      if (this.stamps[slot] !== this.search) return -1
+      if (this.keys[slot] === node) return slot
+    }
+  }
+
+  /** A slot for a node this search hasn't touched, its cost, cameFrom and settled to be set. */
+  add(node: number): number {
+    if (this.count * 2 >= this.keys.length) this.grow()
+    const last = this.keys.length - 1
+    let slot = this.home(node)
+    while (this.stamps[slot] === this.search) slot = (slot + 1) & last
+    this.stamps[slot] = this.search
+    this.keys[slot] = node
+    this.settled[slot] = 0
+    this.count++
+    return slot
+  }
+
+  /** Doubles the table, keeping this search's nodes. */
+  private grow(): void {
+    const { keys, stamps, cost, cameFrom, settled, search } = this
+    const size = keys.length * 2
+    this.keys = new Int32Array(size)
+    this.stamps = new Uint32Array(size)
+    this.cost = new Float32Array(size)
+    this.cameFrom = new Int32Array(size)
+    this.settled = new Uint8Array(size)
+    this.count = 0
+    for (let slot = 0; slot < keys.length; slot++) {
+      if (stamps[slot] !== search) continue
+      const moved = this.add(keys[slot] as number)
+      this.cost[moved] = cost[slot] as number
+      this.cameFrom[moved] = cameFrom[slot] as number
+      this.settled[moved] = settled[slot] as number
+    }
+  }
 }
 
-const workings = new WeakMap<LandMask, Working>()
+const tables = new WeakMap<LandMask, NodeTable>()
 
-function workingOf(mask: LandMask): Working {
-  let working = workings.get(mask)
-  if (!working) {
-    const nodeCount = CELL_BASE + mask.coastBlocks.length * CELLS_IN_BLOCK
-    working = { cost: new Float32Array(nodeCount), cameFrom: new Int32Array(nodeCount), mark: new Uint32Array(nodeCount), search: 0 }
-    workings.set(mask, working)
+function tableOf(mask: LandMask): NodeTable {
+  let table = tables.get(mask)
+  if (!table) {
+    table = new NodeTable()
+    tables.set(mask, table)
   }
-  return working
+  return table
 }
 
 const RADIANS = Math.PI / 180
@@ -564,17 +700,13 @@ function straighten(mask: LandMask, points: Position[]): Position[] {
  * nodes whose middle block carries the corridor's mark are entered.
  */
 function search(mask: LandMask, open: Uint8Array, start: number, goal: number, corridor?: Corridor): number[] | undefined {
-  // This search's marks: a node is reached at `reached`, settled at `settled`, and untouched below both.
-  const work = workingOf(mask)
-  const { cost, cameFrom, mark } = work
-  work.search += 2
-  const reached = work.search
-  const settled = reached + 1
+  const table = tableOf(mask)
+  table.clear()
   const goalPosition = nodePosition(mask, goal)
   const frontier = new NodeHeap()
-  mark[start] = reached
-  cost[start] = 0
-  cameFrom[start] = -1
+  const first = table.add(start)
+  table.cost[first] = 0
+  table.cameFrom[first] = -1
   frontier.push(start, distanceNmi(nodePosition(mask, start), goalPosition))
 
   const square: NodeSquare = { col: 0, row: 0, size: 0 }
@@ -587,28 +719,32 @@ function search(mask: LandMask, open: Uint8Array, start: number, goal: number, c
       found = true
       break
     }
-    if (mark[node] === settled) continue
-    mark[node] = settled
+    const slot = table.find(node)
+    if (table.settled[slot] === 1) continue
+    table.settled[slot] = 1
+    // Read now: adding a neighbour may move the table's slots.
+    const nodeCost = table.cost[slot] as number
     squareOf(mask, node, square)
     const at = centreOf(square)
     neighboursOf(mask, open, square, neighbours)
     for (const neighbour of neighbours) {
-      if (mark[neighbour] === settled) continue
+      let known = table.find(neighbour)
+      if (known !== -1 && table.settled[known] === 1) continue
       squareOf(mask, neighbour, next)
       if (corridor && corridor.blocks[middleBlock(next)] !== corridor.mark) continue
       const neighbourAt = centreOf(next)
-      const stepCost = (cost[node] as number) + stepNmi(at, neighbourAt)
-      if (mark[neighbour] === reached && stepCost >= (cost[neighbour] as number)) continue
+      const stepCost = nodeCost + stepNmi(at, neighbourAt)
+      if (known !== -1 && stepCost >= (table.cost[known] as number)) continue
       if (!canStep(mask, square, at, next, neighbourAt)) continue
-      mark[neighbour] = reached
-      cost[neighbour] = stepCost
-      cameFrom[neighbour] = node
+      if (known === -1) known = table.add(neighbour)
+      table.cost[known] = stepCost
+      table.cameFrom[known] = node
       frontier.push(neighbour, stepCost + distanceNmi(neighbourAt, goalPosition))
     }
   }
   if (!found) return undefined
   const nodes: number[] = []
-  for (let node = goal; node !== -1; node = cameFrom[node] as number) nodes.push(node)
+  for (let node = goal; node !== -1; node = table.cameFrom[table.find(node)] as number) nodes.push(node)
   return nodes.reverse()
 }
 
@@ -616,7 +752,7 @@ function search(mask: LandMask, open: Uint8Array, start: number, goal: number, c
  * The waypoints of a route by sea from one position to another, the destination last and the start left out.
  * Undefined when there is no way by sea, or either end is on land.
  *
- * Found in two passes. Searching cell by cell would wade through every half-mile of coast anywhere near the route,
+ * Found in two passes. Searching cell by cell would wade through every quarter-mile of coast anywhere near the route,
  * so a sketch is found first, with each water of a coast block as one step; the cell-by-cell search then keeps to
  * the blocks along the sketch. Should that corridor fail, it searches everywhere.
  */

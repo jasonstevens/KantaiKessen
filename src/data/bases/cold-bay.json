@@ -1,8 +1,8 @@
 {
   "name": "Cold Bay",
   "position": {
-    "lat": 55.2,
-    "lon": -162.7
+    "lat": 55.2021,
+    "lon": -162.6896
   },
   "owners": [
     {
@@ -18,5 +18,6 @@
   },
   "sources": [
     "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
-  ]
+  ],
+  "notes": "Its charted position falls on land in the land mask, so ships lie 700 metres off, at the nearest open water."
 }

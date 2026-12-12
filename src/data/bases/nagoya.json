@@ -1,8 +1,8 @@
 {
   "name": "Nagoya",
   "position": {
-    "lat": 35.008,
-    "lon": 136.842
+    "lat": 35.0063,
+    "lon": 136.8396
   },
   "owners": [
     {
@@ -21,5 +21,5 @@
     "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all.",
     "Its oil and supplies are round figures from memory of the oil histories (the United States Strategic Bombing Survey's oil report among them), with no source open: UNSURE."
   ],
-  "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water."
+  "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water. Moved 290 metres to the nearest open water when the land mask was rebuilt from GSHHG's full-resolution coast (13 December 2026)."
 }

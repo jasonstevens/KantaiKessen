@@ -16,7 +16,8 @@ The design is in `doc/` (start at `doc/README.md`); `doc/build-order.md` says wh
 - `npm run lint`: OxLint, type-aware.
 - `npm run build`: typecheck and production build.
 - `npm run build:silhouettes`: retraces the ship type symbols from the drawings in `art/silhouettes/`.
-- `npm run build:land -- <directory of Natural Earth GeoJSON>`: rebuilds the chart's land (`doc/data/sources.md`).
+- `npm run build:land -- <directory of GSHHG's binaries>`: rebuilds the chart's land and coast and the land mask
+  (`doc/data/sources.md`).
 - `npm run build:logo -- <path to chongxi_seal.otf>`: redraws the seal in the game's logo and the tab's icon
   (`doc/data/sources.md`).
 - `npm run build:relief -- <folder for the downloaded elevations>`: rebuilds the chart's pictures of the sea floor

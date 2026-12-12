@@ -11,7 +11,7 @@ import type { Position } from '../../sim/world/geometry.ts'
 import { formatPosition } from '../format.ts'
 import { drawChart } from './draw.ts'
 import { baseMarker, markerDistance } from './baseMarker.ts'
-import { type LandPiece, type LandTile, loadCoarseLand, loadFineLand } from './land.ts'
+import { type FineLand, type LandPiece, loadCoarseLand, loadFineLand } from './land.ts'
 import { onWebglRestored, webglMissing } from './globeGl.ts'
 import { type Relief, loadRelief } from './relief.ts'
 import { formatZoom, scaleBar } from './scaleBar.ts'
@@ -102,7 +102,7 @@ export function Chart(props: ChartProps) {
   /** The blend as the morph last left it, which the next frame steps on from. */
   const blendNow = useRef(blend)
   const [coarse, setCoarse] = useState<LandPiece>()
-  const [fine, setFine] = useState<LandTile[]>()
+  const [fine, setFine] = useState<FineLand>()
   const [relief, setRelief] = useState<Relief>()
   /** Counts the relief's pictures as they arrive, each a reason to draw again. */
   const [, setReliefArrived] = useState(0)
@@ -116,11 +116,12 @@ export function Chart(props: ChartProps) {
 
   useEffect(() => {
     let cancelled = false
-    // The whole chart at 1:50m first, so there is land to see while the 1:10m tiles load.
+    // The whole chart at low resolution first, so there is land to see while the finer tiles load.
     void loadCoarseLand().then(piece => {
       if (!cancelled) setCoarse(piece)
     })
-    void loadFineLand().then(tiles => {
+    // The finer levels' tiles load as they are looked at, each a reason to draw again, as the relief's pictures are.
+    void loadFineLand(() => setReliefArrived(count => count + 1)).then(tiles => {
       if (!cancelled) setFine(tiles)
     })
     // A chart with no relief to be had is drawn in flat colour.

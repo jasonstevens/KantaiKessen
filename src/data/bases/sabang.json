@@ -1,8 +1,8 @@
 {
   "name": "Sabang",
   "position": {
-    "lat": 5.88,
-    "lon": 95.303
+    "lat": 5.8812,
+    "lon": 95.2979
   },
   "owners": [
     {
@@ -24,5 +24,5 @@
   "sources": [
     "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
   ],
-  "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water."
+  "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water. Moved 580 metres to the nearest open water when the land mask was rebuilt from GSHHG's full-resolution coast (13 December 2026)."
 }

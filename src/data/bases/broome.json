@@ -1,8 +1,8 @@
 {
   "name": "Broome",
   "position": {
-    "lat": -17.98,
-    "lon": 122.22
+    "lat": -17.9854,
+    "lon": 122.2229
   },
   "owners": [
     {
@@ -18,5 +18,6 @@
   },
   "sources": [
     "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
-  ]
+  ],
+  "notes": "Its charted position falls on land in the land mask, so ships lie 680 metres off, at the nearest open water."
 }

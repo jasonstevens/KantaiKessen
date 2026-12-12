@@ -85,12 +85,12 @@ interface Placed {
  * Where the next ship of a column goes: astern of the last (in her wake), or, with `ahead`, ahead of the first;
  * bent as the water bends, closed up where it is tight, never doubled back onto the column.
  */
-function nextInColumn(mask: LandMask, end: Placed, all: readonly Placed[], spacing: number, ahead: boolean): Placed | undefined {
+function nextInColumn(mask: LandMask, end: Placed, all: readonly Placed[], spacing: number, ahead: boolean, reckoned: (at: Position) => Position): Placed | undefined {
   for (const share of CLOSING) {
     const gap = spacing * share
     for (const bend of BENDS) {
       const heading = (end.heading + bend + 360) % 360
-      const at = destination(end.at, ahead ? heading : (heading + 180) % 360, gap)
+      const at = reckoned(destination(end.at, ahead ? heading : (heading + 180) % 360, gap))
       if (!roomAt(mask, at, heading) || !segmentIsClear(mask, end.at, at)) continue
       if (all.some(other => other !== end && distanceNmi(other.at, at) < gap * 0.8)) continue
       return { at, heading }
@@ -103,10 +103,10 @@ function nextInColumn(mask: LandMask, end: Placed, all: readonly Placed[], spaci
 const ABREAST_NMI = 0.1
 
 /** Where a ship goes when neither end of the column has water left: beside a ship of it, on her course. */
-function besideColumn(mask: LandMask, all: readonly Placed[]): Placed | undefined {
+function besideColumn(mask: LandMask, all: readonly Placed[], reckoned: (at: Position) => Position): Placed | undefined {
   for (const by of all) {
     for (const side of [90, -90]) {
-      const at = destination(by.at, (by.heading + side + 360) % 360, ABREAST_NMI)
+      const at = reckoned(destination(by.at, (by.heading + side + 360) % 360, ABREAST_NMI))
       if (!roomAt(mask, at, by.heading) || !segmentIsClear(mask, by.at, at)) continue
       if (all.some(other => distanceNmi(other.at, at) < ABREAST_NMI * 0.8)) continue
       return { at, heading: by.heading }
@@ -154,14 +154,19 @@ export function fittedStations(data: GameData, mask: LandMask, taskForce: TaskFo
   let astern: Placed | undefined = first
   let front: Placed = first
   const column: Station[] = [{ shipId: lead.shipId, ahead: 0, right: 0 }]
+  // A place as her station will give it back, reckoned from the guide: it is that place that must be water.
+  const reckoned = (at: Position): Position => {
+    const station = stationFrom('', guide, heading, { at, heading })
+    return relativePosition(guide, heading, station.ahead, station.right)
+  }
   for (const shipId of order) {
-    let next: Placed | undefined = astern && nextInColumn(mask, astern, all, COLUMN_SPACING_NMI, false)
+    let next: Placed | undefined = astern && nextInColumn(mask, astern, all, COLUMN_SPACING_NMI, false, reckoned)
     if (next) astern = next
     else {
       astern = undefined
-      next = nextInColumn(mask, front, all, COLUMN_SPACING_NMI, true)
+      next = nextInColumn(mask, front, all, COLUMN_SPACING_NMI, true, reckoned)
       if (next) front = next
-      else next = besideColumn(mask, all)
+      else next = besideColumn(mask, all, reckoned)
     }
     if (!next) {
       column.push({ shipId, ahead: 0, right: 0 })

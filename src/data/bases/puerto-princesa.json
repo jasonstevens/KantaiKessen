@@ -1,8 +1,8 @@
 {
   "name": "Puerto Princesa",
   "position": {
-    "lat": 9.722,
-    "lon": 118.75
+    "lat": 9.7229,
+    "lon": 118.7479
   },
   "owners": [
     {
@@ -29,5 +29,5 @@
   "sources": [
     "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
   ],
-  "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water."
+  "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water. Moved 250 metres to the nearest open water when the land mask was rebuilt from GSHHG's full-resolution coast (13 December 2026)."
 }

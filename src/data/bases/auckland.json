@@ -1,8 +1,8 @@
 {
   "name": "Auckland",
   "position": {
-    "lat": -36.83,
-    "lon": 174.8
+    "lat": -36.8354,
+    "lon": 174.8063
   },
   "owners": [
     {
@@ -25,5 +25,6 @@
     "Positions from the harbours' charted anchorages (latitude and longitude as given in the US Hydrographic Office and Admiralty sailing directions, to the nearest minute).",
     "Dates of capture from the standard campaign histories (S. E. Morison, History of United States Naval Operations in World War II; S. W. Roskill, The War at Sea).",
     "Its oil and supplies are round figures from memory of the oil histories (the United States Strategic Bombing Survey's oil report among them), with no source open: UNSURE."
-  ]
+  ],
+  "notes": "Its charted position falls on land in the land mask, so ships lie 820 metres off, at the nearest open water."
 }

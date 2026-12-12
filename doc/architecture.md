@@ -55,17 +55,21 @@ doc/                     design notes per area (this plan, split up), data sourc
   and the Pacific to Cape Horn and Panama, the Aleutians to New Zealand. Water east of the Americas' Pacific coast,
   and the seas of Europe the chart catches, are drawn but not sailable (`data/sources.md`, "Water no ship may sail"). Drawn in Mercator or on a globe, as the player chooses (`interface.md`); the simulation
   knows only latitude and longitude.
-- **Land:** Natural Earth coastlines (public domain). 1:50m for drawing the theatre; 1:10m for battle zoom. The
-  land mask ships route and ground by is built from the 1:10m data in two levels (`src/sim/world/landMask.ts`):
-  blocks of 1/12° (about five nautical miles) that are all sea or all land, and those with a coast in them cut
-  into cells of 1/120° (half a nautical mile). The whole chart is at the finer level wherever there is a coast,
-  so every strait a mile and a half wide or more is open, and the mask agrees with the coast drawn close in.
+- **Land:** GSHHG's coastlines (LGPL; `data/sources.md`): its low resolution (5 km) for drawing the theatre, and
+  its intermediate (1 km), high (200 m) and full resolution (about 100 to 200 m) closer in, in tiles loaded as they
+  are looked at. The land mask ships route and ground by is built from the full resolution in two levels
+  (`src/sim/world/landMask.ts`): blocks of 1/12° (about five nautical miles) that are all sea or all land, and
+  those with a coast in them cut into cells of 1/240° (a quarter of a nautical mile). The whole chart is at the
+  finer level wherever there is a coast, so every strait a mile wide or more is open, a harbour behind a narrower
+  entrance has its channel opened, and the mask agrees with the coast drawn close in to a cell.
 - **Routes** (`src/sim/world/pathfinding.ts`): A* over squares of sea in three sizes (1/4° of open ocean, a sea
   block, a sea cell), each joined to those touching it, with the path straightened afterwards. A sketch is found
   first, with each water of a coast block as one step, and the cell-by-cell search keeps to the blocks along it;
   if that corridor fails it searches everywhere. On 120 random voyages through the island belt the corridor's
   routes were within about 1% of the exhaustive search's, in a quarter of the time. Which water is joined to the
   open ocean is worked out once, so a destination on shut-in water is refused at once. Not yet cached between bases.
+  What a search knows of the nodes it touches is kept in a table by node, not an array a node, which at the
+  quarter-mile cells would take hundreds of megabytes.
   A leg is clear water when every cell of the mask it enters is sea, walked near a coast as half-mile chords of the
   great circle a force sails, so it can't clip a cell's corner between them; a line through the corner of a cell
   counts both cells beside it. A task force sails only along such legs, so its position is never on land.

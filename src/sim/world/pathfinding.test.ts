@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { CHART_NORTH, CHART_SOUTH } from './extent.ts'
 import { type Position, distanceNmi, samplePath } from './geometry.ts'
-import { CELL_COLS, CELL_ROWS, cellCol, cellIsLand, cellRow, createLandMask, isLand, packLandMask, segmentIsClear } from './landMask.ts'
+import { CELLS_PER_BLOCK, CELL_COLS, CELL_ROWS, cellCentre, cellCol, cellIsLand, cellRow, createLandMask, isLand, packLandMask, segmentIsClear } from './landMask.ts'
 import { findRoute, isOpenSea, routeLengthNmi } from './pathfinding.ts'
 import { loadWorld } from './testWorld.ts'
 
@@ -44,12 +44,12 @@ describe('the land mask', () => {
     // One cell of land alone in a block, a block all land, and the rest sea.
     const cells = new Uint8Array(Math.ceil((CELL_COLS * CELL_ROWS) / 8))
     const land: [number, number][] = [[1234, 567]]
-    for (let y = 0; y < 10; y++) for (let x = 0; x < 10; x++) land.push([5000 + x, 3000 + y])
+    for (let y = 0; y < CELLS_PER_BLOCK; y++) for (let x = 0; x < CELLS_PER_BLOCK; x++) land.push([5000 + x, 3000 + y])
     for (const [col, row] of land) cells[(row * CELL_COLS + col) >> 3]! |= 1 << ((row * CELL_COLS + col) & 7)
     const small = createLandMask(packLandMask(cells))
     expect(small.coastBlocks).toHaveLength(1)
     for (const [col, row] of land) expect(cellIsLand(small, col, row)).toBe(true)
-    for (const [col, row] of [[1233, 567], [1235, 567], [1234, 566], [1234, 568], [4999, 3000], [5010, 3009], [0, 0]] as const) {
+    for (const [col, row] of [[1233, 567], [1235, 567], [1234, 566], [1234, 568], [4999, 3000], [5000 + CELLS_PER_BLOCK, 3000 + CELLS_PER_BLOCK - 1], [0, 0]] as const) {
       expect(cellIsLand(small, col, row)).toBe(false)
     }
   })
@@ -133,7 +133,7 @@ describe('routes by sea', () => {
     expect(findRoute(ringed, outside, lagoon)).toBeUndefined()
     expect(performance.now() - before).toBeLessThan(50)
     // Inside the lagoon a ship can still move about.
-    expect(findRoute(ringed, lagoon, { lat: 10.02, lon: -150.02 })).toBeDefined()
+    expect(findRoute(ringed, lagoon, cellCentre(col0 - 3, row0 - 3))).toBeDefined()
   })
 
   it('refuses a destination on land', () => {

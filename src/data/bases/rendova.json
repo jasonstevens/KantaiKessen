@@ -1,8 +1,8 @@
 {
   "name": "Rendova",
   "position": {
-    "lat": -8.42,
-    "lon": 157.32
+    "lat": -8.4146,
+    "lon": 157.3146
   },
   "owners": [
     {
@@ -19,5 +19,6 @@
   "port": "anchorage",
   "sources": [
     "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
-  ]
+  ],
+  "notes": "Its charted position falls on land in the land mask, so ships lie 850 metres off, at the nearest open water."
 }

@@ -1,8 +1,8 @@
 {
   "name": "San Diego",
   "position": {
-    "lat": 32.7,
-    "lon": -117.19
+    "lat": 32.7079,
+    "lon": -117.1865
   },
   "owners": [
     {
@@ -18,16 +18,20 @@
       "lon": -117.225
     },
     {
-      "lat": 32.7,
-      "lon": -117.233
+      "lat": 32.7032,
+      "lon": -117.2318
     },
     {
-      "lat": 32.72,
-      "lon": -117.21
+      "lat": 32.7185,
+      "lon": -117.2149
     },
     {
-      "lat": 32.7,
-      "lon": -117.19
+      "lat": 32.7182,
+      "lon": -117.1846
+    },
+    {
+      "lat": 32.7079,
+      "lon": -117.1865
     }
   ],
   "airfield": {
@@ -41,6 +45,7 @@
   "sources": [
     "Positions from the harbours' charted anchorages (latitude and longitude as given in the US Hydrographic Office and Admiralty sailing directions, to the nearest minute).",
     "Dates of capture from the standard campaign histories (S. E. Morison, History of United States Naval Operations in World War II; S. W. Roskill, The War at Sea).",
-    "Its oil and supplies are round figures from memory of the oil histories (the United States Strategic Bombing Survey's oil report among them), with no source open: UNSURE."
+    "Its oil and supplies are round figures from memory of the oil histories (the United States Strategic Bombing Survey's oil report among them), with no source open: UNSURE.",
+    "Its entrance channel was traced on 13 December 2026 through the water GSHHG's full-resolution coast draws: the path from the seaward end that keeps furthest from the shore, simplified to a few legs, ending at its position."
   ]
 }

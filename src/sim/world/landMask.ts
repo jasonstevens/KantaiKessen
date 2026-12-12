@@ -4,15 +4,15 @@ import { type Position, distanceNmi, interpolate } from './geometry.ts'
 /**
  * The land mask the simulation routes and grounds by, in two levels. The chart is cut into blocks of 1/12° (about
  * five nautical miles). A block that is all sea or all land is just that; a block with a coast in it is cut again
- * into ten by ten cells of 1/120° (half a nautical mile), each land or sea. So open ocean costs nothing to hold or
- * to cross, and a strait a couple of miles wide is still open.
+ * into twenty by twenty cells of 1/240° (a quarter of a nautical mile, about 460 metres), each land or sea. So open
+ * ocean costs nothing to hold or to cross, and a strait a mile wide is still open.
  *
- * Built by `scripts/buildLand.ts` from Natural Earth's 1:10m land: a cell is land if its centre is inside a polygon
- * or a coastline passes through it.
+ * Built by `scripts/buildLand.ts` from GSHHG's full resolution, the coast the chart draws close in: a cell is land if
+ * its centre is inside a polygon or the coast passes through it.
  */
 export const BLOCKS_PER_DEGREE = 12
 /** Cells along each side of a block. */
-export const CELLS_PER_BLOCK = 10
+export const CELLS_PER_BLOCK = 20
 export const CELLS_PER_DEGREE = BLOCKS_PER_DEGREE * CELLS_PER_BLOCK
 export const BLOCK_COLS = (CHART_EAST - CHART_WEST) * BLOCKS_PER_DEGREE
 export const BLOCK_ROWS = (CHART_NORTH - CHART_SOUTH) * BLOCKS_PER_DEGREE
@@ -26,8 +26,8 @@ export const LAND_BLOCK = -2
 
 const CELLS_IN_BLOCK = CELLS_PER_BLOCK * CELLS_PER_BLOCK
 const BYTES_PER_BLOCK = Math.ceil(CELLS_IN_BLOCK / 8)
-/** "KKM2": the file's first four bytes. */
-const MAGIC = 0x4b4b4d32
+/** "KKM3": the file's first four bytes. */
+const MAGIC = 0x4b4b4d33
 const HEADER_BYTES = 16
 
 export interface LandMask {

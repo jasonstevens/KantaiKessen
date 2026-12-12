@@ -1,8 +1,8 @@
 {
   "name": "Yap",
   "position": {
-    "lat": 9.512,
-    "lon": 138.15
+    "lat": 9.5104,
+    "lon": 138.1479
   },
   "owners": [
     {
@@ -20,5 +20,5 @@
   "sources": [
     "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
   ],
-  "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water."
+  "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water. Moved 290 metres to the nearest open water when the land mask was rebuilt from GSHHG's full-resolution coast (13 December 2026)."
 }

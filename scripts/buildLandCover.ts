@@ -1,6 +1,6 @@
 /**
  * Writes `src/sim/world/landCover.ts`: the share of each degree of the chart that is land, from the built land mask
- * (`public/world/land-mask.bin`, itself from Natural Earth's 1:10m land; `doc/data/sources.md`). The weather reads
+ * (`public/world/land-mask.bin`, itself from GSHHG's full-resolution coast; `doc/data/sources.md`). The weather reads
  * it, so storms weaken over land and fog lies on the sea:
  *
  *   node scripts/buildLandCover.ts
@@ -33,7 +33,7 @@ for (let row = 0; row < rows; row++) {
 const text = `/**
  * The share of each degree of the chart that is land, 0 to 255, row by row from the north-west corner (70°N, 15°E),
  * ${cols} degrees across and ${rows} down. Made by \`scripts/buildLandCover.ts\` from the built land mask, itself from
- * Natural Earth's 1:10m land (\`doc/data/sources.md\`); not to be edited by hand.
+ * GSHHG's full-resolution coast (\`doc/data/sources.md\`); not to be edited by hand.
  */
 export const LAND_COVER_BASE64 =
   '${Buffer.from(cover).toString('base64')}'

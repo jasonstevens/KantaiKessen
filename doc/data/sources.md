@@ -6,17 +6,48 @@ Naval Battles II's files.
 
 ## Coastlines and the land mask
 
-- **Source:** Natural Earth (public domain, naturalearthdata.com), as GeoJSON from the
-  `nvkelso/natural-earth-vector` repository: 1:50m land and coastline, and 1:10m land, coastline, minor islands and
-  minor islands' coastline.
-- **Made by:** `node scripts/buildLand.ts <directory of the six GeoJSON files>`, which clips them to the chart (15°E
-  to 66°W, 70°N to 60°S) and writes, under `public/world/`:
-  - `land.json`: the whole chart at 1:50m, drawn while most of the Pacific is on screen.
-  - `land-10m.json`: the chart at 1:10m with the minor islands (the atolls), in ten-degree tiles, drawn from about
-    a third of the chart across the screen and closer. Only the tiles on screen are drawn.
-  - `land-mask.bin`: the land mask, from the 1:10m data with the minor islands: two bits for each 1/12° block
-    (sea, land or coast), then a bit for each 1/120° cell of every coast block, land where the cell's centre is
-    inside a polygon or a coastline passes through it.
+- **Source** (13 December 2026; the user approved "a finer coastline close in, from GSHHG at full resolution, with
+  the simulation's land mask rebuilt from the same coast"): GSHHG 2.3.7 (15 June 2017), the Global Self-consistent,
+  Hierarchical, High-resolution Geography database, by Paul Wessel (University of Hawaii) and Walter H. F. Smith
+  (NOAA); Wessel and Smith, "A global, self-consistent, hierarchical, high-resolution shoreline database", J.
+  Geophys. Res. 101 (B4), 1996, 8741-8743. Its native binaries, `gshhg-bin-2.3.7.zip`, from the University of
+  Hawaii's SOEST (`www.soest.hawaii.edu/pwessel/gshhg/`; NOAA NCEI serves the same at
+  `www.ngdc.noaa.gov/mgg/shorelines/`). Its ocean shorelines are the World Vector Shoreline (charts of 1:250,000,
+  mostly of the 1970s and 80s); its lakes the CIA World Data Bank II.
+- **Licence:** the GNU Lesser General Public License, version 3 or later, with a permission notice (its
+  `LICENSE.TXT`) to use, copy, modify and distribute it for any purpose, the notice kept with every copy and GSHHG's
+  name not used to advertise without permission. So the built files are a modified copy under the same licence:
+  `public/world/coast/` carries `LICENSE.TXT`, `COPYING.LESSERv3`, `COPYINGv3` (the GNU General Public License 3 it
+  extends, from gnu.org, which the zip leaves out) and a `README.TXT` saying what was changed and where the original
+  is. This entry and that README are the credit; `land.json` and `coast/index.json` name the source too.
+- **Made by:** `node scripts/buildLand.ts <directory of GSHHG's binaries>` (the directory with `gshhs_l.b`,
+  `gshhs_i.b`, `gshhs_h.b`, `gshhs_f.b`, `LICENSE.TXT`, `COPYING.LESSERv3` and `COPYINGv3`), which takes GSHHG's level
+  1 shorelines (land on the ocean) and of its lakes only the Caspian, the one lake the chart drew as water before,
+  clips them to the chart (15°E to 66°W, 70°N to 60°S) and writes, under `public/world/`:
+  - `land.json`: the whole chart at GSHHG's low resolution (5 km), drawn while most of the Pacific is on screen and
+    through the morph. About 43,000 points, 1.3 MB.
+  - `coast/`: three finer levels in tiles, a file a tile, each loaded the first time it is looked at
+    (`src/ui/chart/land.ts`): intermediate (1 km) in 10° tiles from 24 pixels to a degree, high (200 m) in 5° tiles
+    from 96, and full (about 100 to 200 m) in 2° tiles from 480. Each takes over where a pixel is no smaller than the
+    level's own smoothing, so the coast doesn't step visibly as the zoom passes through them. Points are on one grid
+    of a hundred-thousandth of a degree in every tile, so two tiles' coasts meet exactly at their common side. 255,
+    835 and 4,096 tiles; about 240,000, 1.1 million and 6.9 million points; 1.3, 5.7 and 29 MB.
+  - `land-mask.bin`: the land mask, from the full resolution: two bits for each 1/12° block (sea, land or coast), then
+    a bit for each 1/240° cell (a quarter of a nautical mile) of every coast block, land where the cell's centre is
+    inside a polygon or the coast passes through it. 52,622 coast blocks, 3.9 MB.
+- The polar caps keep their own coast, Natural Earth's 1:50m ("The globe's polar caps" below).
+- **Coasts of the 1970s and 80s, not of 1941** (a caution, not solved): the World Vector Shoreline shows land made
+  since the war, so near some bases the coast drawn and sailed is not the wartime one. Those where it differs
+  obviously, as far as can be told from the data and general knowledge (none of it checked against a 1941 chart):
+  Tokyo Bay (Yokosuka's side less than the reclaimed industrial shores of Yokohama, Kawasaki, Tokyo and Chiba, and
+  Haneda), Osaka Bay (Kobe's Port Island and Rokko Island, Osaka's harbour islands), Ise Bay at Nagoya, the
+  Inland Sea's industrial shores (Tokuyama, Kure), Singapore (Changi's airfield on reclaimed land east of the strait
+  the naval base's channel runs up), Hong Kong (Kai Tak's runway and the harbour's reclaimed shores), Manila Bay
+  (Manila's reclaimed waterfront and the Cavite shore), Takao (its harbour and second entrance of the 1970s),
+  Kwajalein and Midway (islands enlarged for their airfields during and after the war), Guam's Apra Harbor (the
+  breakwater and fill built from 1944), and Sydney's Botany Bay (the airport's runway). The user is to decide later
+  whether any wartime coast is to be put back.
+- The downloaded data is not kept in the repo.
 - **Water no ship may sail** (the user's call: "Treat all of the water east of the western coast of North America
   as non-sailable"). Every water the mask builder can't reach by sea from mid-Pacific is written into the mask as land,
   so routing, orders, the data's checks and the AI all keep out of it, while the chart, drawn from the relief and the
@@ -32,10 +63,18 @@ Naval Battles II's files.
   from the Bering Strait, is shut as it always was in effect.
 - The downloaded GeoJSON is not kept in the repo.
 - **Harbour entrances** (my call, not the user's; the other way is to place such a base offshore). The mask's cells
-  are half a nautical mile and a cell is land wherever a coastline passes through it, so an entrance narrower than
-  about a mile and a half is closed. A base in such a harbour carries its entrance channel in its file (`channel`,
-  seaward end first), and the mask builder opens it as sea a cell and a half wide. So `build:land` is run again
-  whenever a channel is added or changed.
+  are a quarter of a nautical mile and a cell is land wherever the coast passes through it, so an entrance narrower
+  than about three-quarters of a mile can be closed. A base in such a harbour carries its entrance channel in its file
+  (`channel`, seaward end first), and the mask builder opens it as sea a cell and a half wide. So `build:land` is run
+  again whenever a channel is added or changed. Ten bases have one: Balboa, Maizuru, Pago Pago, Pearl Harbor, Puget
+  Sound, San Diego, San Francisco, Sasebo, Singapore and Trincomalee. On 13 December 2026 each was traced through the
+  water GSHHG's full resolution draws (the path from the seaward end that keeps furthest from the shore, simplified to
+  a few legs), so the channel opened in the mask is the one the chart draws open; GSHHG shuts none of them. Singapore's,
+  up the Johor Strait to Sembawang, was added then: the strait is narrower in GSHHG than in Natural Earth.
+- **Bases moved with the mask** (13 December 2026): 53 bases whose position fell on land in the rebuilt mask were
+  moved to the nearest open water, most of them a few hundred metres, the furthest Russell Islands (2.7 nautical
+  miles), Kilindini (1.9), Noemfoor (1.3), Wallis Island (1.2), Lingga Roads (1.1) and Bora Bora (1.0); each file's
+  `notes` says how far.
 
 ## The sea floor and the heights of the land
 

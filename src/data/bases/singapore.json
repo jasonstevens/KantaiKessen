@@ -1,8 +1,8 @@
 {
   "name": "Singapore (Sembawang naval base)",
   "position": {
-    "lat": 1.46,
-    "lon": 103.83
+    "lat": 1.4704,
+    "lon": 103.8357
   },
   "owners": [
     {
@@ -17,6 +17,36 @@
     }
   ],
   "port": "fleetBase",
+  "channel": [
+    {
+      "lat": 1.36,
+      "lon": 104.05
+    },
+    {
+      "lat": 1.4051,
+      "lon": 103.9893
+    },
+    {
+      "lat": 1.4004,
+      "lon": 103.9457
+    },
+    {
+      "lat": 1.4318,
+      "lon": 103.9126
+    },
+    {
+      "lat": 1.4471,
+      "lon": 103.876
+    },
+    {
+      "lat": 1.4729,
+      "lon": 103.8404
+    },
+    {
+      "lat": 1.4704,
+      "lon": 103.8357
+    }
+  ],
   "airfield": {
     "land": true,
     "seaplanes": true
@@ -27,6 +57,7 @@
   "sources": [
     "Positions from the harbours' charted anchorages (latitude and longitude as given in the US Hydrographic Office and Admiralty sailing directions, to the nearest minute).",
     "Dates of capture from the standard campaign histories (S. E. Morison, History of United States Naval Operations in World War II; S. W. Roskill, The War at Sea).",
-    "Its oil and supplies are round figures from memory of the oil histories (the United States Strategic Bombing Survey's oil report among them), with no source open: UNSURE."
+    "Its oil and supplies are round figures from memory of the oil histories (the United States Strategic Bombing Survey's oil report among them), with no source open: UNSURE.",
+    "Its entrance channel, up the Johor Strait to the naval base at Sembawang, was traced on 13 December 2026 through the water GSHHG's full-resolution coast draws: the path from the seaward end that keeps furthest from the shore, simplified to a few legs, ending at its position."
   ]
 }

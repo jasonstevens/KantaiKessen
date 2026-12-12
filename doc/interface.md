@@ -311,7 +311,8 @@ From 1,500 pixels to a degree every ship of the side's is drawn from above, to s
   200-metre ship can be some 350 pixels long. The builder's call, to be undone by `MAX_SCALE` if not wanted.
   The grid goes down to two seconds of arc and its labels show seconds below a minute.
 - Not drawn: the enemy's ships out of action (a contact stays a mark), smoke, star shell and searchlights
-  (none of which the simulation has yet), and the coast any finer than 1:10m, which is blocky this close.
+  (none of which the simulation has yet), and, until 13 December 2026, the coast any finer than 1:10m ("The finer
+  coast" below).
 
 ## Step 6 as built
 
@@ -370,7 +371,8 @@ tinted by depth and only lightly modelled, so forces and names stay the loudest 
   chart's own Mercator, with the light from the north-west. Nothing is shaded while the game runs: the chart lays
   stored pictures down, the whole-chart one first and over it the tiles of the level the zoom wants as they arrive
   (`src/ui/chart/relief.ts`).
-- The coast is still Natural Earth's. The land's picture is laid through the shape of that land, so the coastline
+- The coast was Natural Earth's, and since 13 December 2026 is GSHHG's ("The finer coast" below). The land's picture
+  is laid through the shape of that land, so the coastline
   is as sharp as before at any zoom, and where the two sources disagree about the coast neither shows a gap: sea
   the elevations call land is drawn as the shallowest water, land they call sea as the lowest land.
 - The builder's calls, none of them the user's:
@@ -384,12 +386,12 @@ tinted by depth and only lightly modelled, so forces and names stay the loudest 
     its terrain, and on the globe the sea is flat colour and the land isn't drawn.
   - **The land's shape and its coast on the globe** are the graphics card's too (12 December 2026, to keep the globe
     smooth as it turns: projecting the coast point by point on the processor took most of each frame). The land's
-    shape is drawn on the card from Natural Earth's polygons into pictures in the chart's own Mercator, in tiles of
+    shape is drawn on the card from the coast's polygons into pictures in the chart's own Mercator, in tiles of
     1,024 texels square at a level for each doubling of zoom, about a texel to a pixel of the screen, made as they
     are first wanted and kept, so it is as crisp close in as far out. The land's relief (or its flat colour) is laid
-    through that shape, and the coast drawn over it as a line a CSS pixel wide, each segment of Natural Earth's
-    coastline projected at its ends as `d3-geo` would and cut at the horizon pixel by pixel. As before, 1:50m far out
-    and through the morph, 1:10m closer than 24 pixels to a degree once settled. The sea, land, coast, cloud and night
+    through that shape, and the coast drawn over it as a line a CSS pixel wide, each segment of the coastline
+    projected at its ends as `d3-geo` would and cut at the horizon pixel by pixel. Which level of the coast is drawn
+    at which zoom: "The finer coast" below. The sea, land, coast, cloud and night
     are one picture, laid on the chart's 2D canvas where the terrain always lay. Every place is worked out relative
     to the centre of the view, so the coast and the land meet to the pixel at the closest zoom.
   - **Close in** the finest pictures are four pixels to a nautical mile, by land and in water shallower than 200
@@ -402,6 +404,33 @@ tinted by depth and only lightly modelled, so forces and names stay the loudest 
   middle tones.
 - Not built: the study's period chart (its option 4) as a second look, which the user thought "could be cool as an
   option". The study stays in `mockups/chart-study` for it.
+
+## The finer coast (13 December 2026)
+
+The user asked whether drawing on the GPU was "an opportunity for us to improve the resolution of the coastlines",
+and approved "a finer coastline close in, from GSHHG at full resolution, with the simulation's land mask rebuilt
+from the same coast" ("Yeah let's do the coastline as you've requested to start with").
+
+- **Levels** (`COAST_LEVELS` in `src/ui/chart/land.ts`; source and files in `doc/data/sources.md`): GSHHG's low
+  resolution (5 km) for the whole chart, drawn below 24 pixels to a degree and through the morph; then its
+  intermediate (1 km) from 24, high (200 m) from 96 and full (about 100 to 200 m) from 480, each in tiles. A level
+  takes over where a pixel is no smaller than its own smoothing, so the coast doesn't jump as the zoom passes from
+  one to the next. Islands Natural Earth left out, the atolls' islets and the small islands of the Solomons and the
+  Marshalls, are drawn.
+- **Loaded as looked at:** a tile is asked for the first time the view wants it, and until all of a level's tiles in
+  view have come the chart draws the finest level that has them all, so the coast changes once, whole, not tile by
+  tile. The 240 tiles of a level drawn last are kept. The globe's pictures of the land's shape are named by the
+  tiles they were drawn from, so one is drawn again when a tile over it arrives.
+- **Seams:** every tile's points are on one grid (a hundred-thousandth of a degree), its polygons reach a little
+  past its side, and its coast is cut exactly at its side, so neither land nor coast shows a seam between tiles,
+  across the date line or at the chart's edges, on the globe or the flat chart.
+- **What is water is water:** the land mask is built from the full resolution at a quarter of a nautical mile, and
+  the ten harbours with an entrance narrower than that (`doc/data/sources.md`, "Harbour entrances") have their
+  channel traced through the water the full resolution draws, so a ship in Pearl Harbor's channel is drawn in it, not
+  ashore.
+- The builder's calls, not the user's: GSHHG's own low resolution far out in place of Natural Earth's 1:50m (one
+  source at every zoom, so no jump between two sources' coasts); the levels' zooms and tile sizes; the mask's quarter
+  mile, finer than the half mile before without slowing the war much (`doc/architecture.md`, "Routes").
 
 ## The logo (5 December 2026)
 
@@ -845,26 +874,26 @@ Layers panel). Each is drawn true on the sphere, on the flat chart and the globe
     points, made even by its own distribution) and streaks along the wind. Trade cumulus and the cumulus behind fronts
     are puffs at the cells' centres, varying in size over a few cells, and the showers in a low's cold air behind its
     front open cells (rings of cloud round clear centres, from the cells' walls, where the weather says the cold
-    sector's air lies); a deck (a front's shield, the stratus off the Americas' west coasts) is a sheet cracked along
-    the cells' walls and streaked along the wind, so its edges fray the right way; convective cloud in the ITCZ, the
-    monsoon and squalls is heaped lumps with bright cores where it rains; cirrus is drawn out along the wind ahead of
-    a front. A tropical storm's cloud is two spiral arms that widen outwards (anticlockwise in the north, clockwise in
-    the south), streaked along the spiral, round a solid core wherever the weather says overcast, and a small clear
-    eye at typhoon strength with its wall a little shaded; the view carries each storm's place and size, so it is
-    drawn sharp, not from the one-degree grid. A low's cold front is drawn the same way: the grid leaves its band out,
-    and the shader works it out at each pixel from the lows (their places moved along between the hours), adding it
-    over the rest as the war does, so the band is a narrow line, finer than the grid, where the war has it; its dry
-    slot behind and the comma's head are in the grid. A test holds the eye clear, the wall covered and the arms' cover
-    to the weather's within 0.05. The edge between cloud and clear is narrow (about 0.03 of the noise's range close
-    in, wider zoomed out as the cells near a pixel), and detail goes down to about three pixels: puffs show from about
-    six pixels apart, so zoomed out the cloud is a mass, not salt. Each puff is lit on its side towards the sun (or
-    the moon by night) and thick cloud shaded where more of it stands that way; it throws a shadow on the sea and
-    land, its puffs' own a little off from them; it is warm at the day's edge, and by night dim and grey under the
-    moon (by its phase and height) and hardly to be seen without it, before the night darkens it with the sea. Thick
-    cloud is white, thin edges and cirrus see-through. Its detail drifts with the wind in one layer at a time, each
-    shown for four hours of the war and faded into the next over its last hour, so it never jumps or smears; the cover
-    stays the weather's. The view carries this hour's weather and the next's, and the cloud changes smoothly from one
-    to the other through the hour.
+    sector's air lies); a deck (a front's shield, the stratus off the
+    Americas' west coasts) is a sheet cracked along the cells' walls and streaked along the wind, so its edges fray
+    the right way; convective cloud in the ITCZ, the monsoon and squalls is heaped lumps with bright cores where it
+    rains; cirrus is drawn out along the wind ahead of a front. A tropical storm's cloud is two spiral arms that widen
+    outwards (anticlockwise in the north, clockwise in the south), streaked along the spiral, round a solid core
+    wherever the weather says overcast, and a small clear eye at typhoon strength with its wall a little shaded; the
+    view carries each storm's place and size, so it is drawn sharp, not from the one-degree grid. A low's cold front
+    is drawn the same way: the grid leaves its band out, and the shader works it out at each pixel from the lows
+    (their places moved along between the hours), adding it over the rest as the war does, so the band is a narrow
+    line, finer than the grid, where the war has it; its dry slot behind and the comma's head are in the grid. A test holds the eye
+    clear, the wall covered and the arms' cover to the weather's within 0.05. The edge between cloud and clear is
+    narrow (about 0.03 of the noise's range close in, wider zoomed out as the cells near a pixel), and detail goes
+    down to about three pixels: puffs show from about six pixels apart, so zoomed out the cloud is a mass, not salt.
+    Each puff is lit on its side towards the sun (or the moon by night) and thick cloud shaded where more of it
+    stands that way; it throws a shadow on the sea and land, its puffs' own a little off from them; it is warm at the
+    day's edge, and by night dim and grey under the moon (by its phase and height) and hardly to be seen without it,
+    before the night darkens it with the sea. Thick cloud is white, thin edges and cirrus see-through. Its detail
+    drifts with the wind in one layer at a time, each shown for four hours of the war and faded into the next over
+    its last hour, so it never jumps or smears; the cover stays the weather's. The view carries this hour's weather
+    and the next's, and the cloud changes smoothly from one to the other through the hour.
   - **Readable:** thick cloud at most 94% opaque zoomed out (`CLOUD_OPACITY`, the brief's call to put to the user,
     easy to change; it was 70%), thinning as the chart zooms in (to about a quarter of that at the battle view), so
     close in ships and coast read clearly under a hint of cloud and shadow. Where the sky is mostly clear its few

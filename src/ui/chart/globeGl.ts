@@ -20,7 +20,7 @@ import { type CanvasBox, boxOnCanvas, globeBox, sphereBounds } from './sphereBox
  *
  * Each picture is in the chart's own Mercator. A fragment shader works out, for every pixel, the place under it
  * (`globeMaths.ts`, which it follows line for line) and reads the picture there. The land's shape is pictures too,
- * drawn on the card from Natural Earth's polygons in tiles as fine as the zoom needs; the coast is drawn over it as
+ * drawn on the card from the coast's polygons (GSHHG's) in tiles as fine as the zoom needs; the coast is drawn over it as
  * lines, projected point by point as the 2D canvas would.
  */
 export interface SpherePicture {
@@ -45,11 +45,9 @@ export interface SphereLand {
   colour: readonly [number, number, number]
   /** Its relief, laid through its shape. */
   pictures: readonly SpherePicture[]
-  /** Which of Natural Earth's scales its shape is drawn from, and all of that scale's pieces. */
-  scale: 'coarse' | 'fine'
+  /** Which level of the coast its shape is drawn from (`land.ts`), and that level's pieces in view, whose coast is drawn too. */
+  scale: string
   pieces: readonly LandPiece[]
-  /** The pieces whose coast is drawn: those in view. */
-  coastPieces: readonly LandPiece[]
   coastColour: readonly [number, number, number]
 }
 
@@ -600,7 +598,15 @@ function maskTargetOf(made: Renderer): NonNullable<Renderer['maskTarget']> {
 
 /** A tile of the land's shape, drawn the first time it is wanted: coverage from 0 to 1 in a one-channel texture. */
 function maskTile(made: Renderer, land: SphereLand, level: number, col: number, row: number): WebGLTexture {
-  const key = `${land.scale}/${level}/${col}/${row}`
+  const rect = maskRect(level, col, row)
+  const perDegree = 2 ** level
+  // The texture's own corner, a gutter outside the tile's.
+  const west = rect.west - MASK_GUTTER / perDegree
+  const top = rect.top - MASK_GUTTER / perDegree
+  const side = MASK_TILE / perDegree
+  // The pieces over it name it too: the coast's tiles arrive as they load, and it is drawn again as each comes.
+  const meshes = land.pieces.map(landMesh).filter(mesh => mesh.fill.length > 0 && mesh.box.east >= west && mesh.box.west <= west + side && mesh.box.bottom >= top && mesh.box.top <= top + side)
+  const key = `${land.scale}/${level}/${col}/${row}/${meshes.map(mesh => mesh.serial).join(',')}`
   const { gl, masks } = made
   const kept = masks.get(key)
   if (kept) {
@@ -610,12 +616,6 @@ function maskTile(made: Renderer, land: SphereLand, level: number, col: number, 
   }
   const programs = made.programs!
   const target = maskTargetOf(made)
-  const rect = maskRect(level, col, row)
-  const perDegree = 2 ** level
-  // The texture's own corner, a gutter outside the tile's.
-  const west = rect.west - MASK_GUTTER / perDegree
-  const top = rect.top - MASK_GUTTER / perDegree
-  const side = MASK_TILE / perDegree
   gl.bindFramebuffer(gl.FRAMEBUFFER, target.framebuffer)
   gl.viewport(0, 0, MASK_TILE, MASK_TILE)
   gl.disable(gl.BLEND)
@@ -631,9 +631,7 @@ function maskTile(made: Renderer, land: SphereLand, level: number, col: number, 
   gl.stencilFunc(gl.ALWAYS, 0, 0xff)
   gl.stencilOpSeparate(gl.FRONT, gl.KEEP, gl.KEEP, gl.INCR_WRAP)
   gl.stencilOpSeparate(gl.BACK, gl.KEEP, gl.KEEP, gl.DECR_WRAP)
-  for (const piece of land.pieces) {
-    const mesh = landMesh(piece)
-    if (mesh.box.east < west || mesh.box.west > west + side || mesh.box.bottom < top || mesh.box.top > top + side || mesh.fill.length === 0) continue
+  for (const mesh of meshes) {
     const buffers = meshBuffers(made, mesh)
     gl.uniform2f(uniform(gl, programs.fill, 'uOffset'), mesh.origin.lon - west, mesh.origin.mercatorY - top)
     gl.bindVertexArray(buffers.fill)
@@ -845,7 +843,7 @@ export function paintSphere(context: CanvasRenderingContext2D, view: ChartView, 
     startProgram(coast)
     gl.uniform1f(uniform(gl, coast, 'uHalf'), ratio / 2)
     gl.uniform3f(uniform(gl, coast, 'uColour'), land.coastColour[0], land.coastColour[1], land.coastColour[2])
-    for (const piece of land.coastPieces) {
+    for (const piece of land.pieces) {
       const mesh = landMesh(piece)
       if (mesh.coast.length === 0) continue
       const buffers = meshBuffers(made, mesh)

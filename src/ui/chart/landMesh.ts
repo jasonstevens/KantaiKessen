@@ -7,6 +7,8 @@ import { chartY } from './projection.ts'
  * point is kept relative to the piece's middle, so it stays precise in 32-bit floats close in.
  */
 export interface LandMesh {
+  /** A number of its own, to name what a picture of the land was drawn from. */
+  serial: number
   /** The piece's middle: chart longitude, latitude and Mercator ordinate (`chartY`), in degrees. */
   origin: { lon: number; lat: number; mercatorY: number }
   /** The box its polygons fill, in chart longitude and Mercator degrees. */
@@ -21,6 +23,7 @@ export interface LandMesh {
 }
 
 const meshes = new WeakMap<LandPiece, LandMesh>()
+let serials = 0
 
 export function landMesh(piece: LandPiece): LandMesh {
   const kept = meshes.get(piece)
@@ -75,7 +78,7 @@ export function landMesh(piece: LandPiece): LandMesh {
       coast[at++] = lat2 - origin.lat
     }
   }
-  const made = { origin, box, fill, coast }
+  const made = { serial: ++serials, origin, box, fill, coast }
   meshes.set(piece, made)
   return made
 }

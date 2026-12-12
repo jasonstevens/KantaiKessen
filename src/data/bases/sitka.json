@@ -1,8 +1,8 @@
 {
   "name": "Sitka",
   "position": {
-    "lat": 57.05,
-    "lon": -135.35
+    "lat": 57.0396,
+    "lon": -135.3604
   },
   "owners": [
     {
@@ -18,5 +18,6 @@
   },
   "sources": [
     "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
-  ]
+  ],
+  "notes": "Its charted position falls on land in the land mask, so ships lie 1320 metres off, at the nearest open water."
 }

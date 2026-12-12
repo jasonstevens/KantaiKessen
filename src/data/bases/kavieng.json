@@ -1,8 +1,8 @@
 {
   "name": "Kavieng",
   "position": {
-    "lat": -2.57,
-    "lon": 150.78
+    "lat": -2.5646,
+    "lon": 150.7813
   },
   "owners": [
     {
@@ -23,5 +23,6 @@
   },
   "sources": [
     "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
-  ]
+  ],
+  "notes": "Its charted position falls on land in the land mask, so ships lie 620 metres off, at the nearest open water."
 }

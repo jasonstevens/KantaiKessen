@@ -1,8 +1,8 @@
 {
   "name": "Puget Sound (Bremerton)",
   "position": {
-    "lat": 47.56,
-    "lon": -122.63
+    "lat": 47.5593,
+    "lon": -122.6304
   },
   "owners": [
     {
@@ -14,20 +14,32 @@
   "port": "fleetBase",
   "channel": [
     {
-      "lat": 47.59,
-      "lon": -122.5
-    },
-    {
       "lat": 47.585,
-      "lon": -122.55
+      "lon": -122.46
     },
     {
-      "lat": 47.57,
-      "lon": -122.575
+      "lat": 47.5682,
+      "lon": -122.526
     },
     {
-      "lat": 47.56,
-      "lon": -122.63
+      "lat": 47.5874,
+      "lon": -122.5399
+    },
+    {
+      "lat": 47.594,
+      "lon": -122.5565
+    },
+    {
+      "lat": 47.5554,
+      "lon": -122.6204
+    },
+    {
+      "lat": 47.559,
+      "lon": -122.6304
+    },
+    {
+      "lat": 47.5593,
+      "lon": -122.6304
     }
   ],
   "airfield": {
@@ -42,6 +54,7 @@
   "sources": [
     "Positions from the harbours' charted anchorages (latitude and longitude as given in the US Hydrographic Office and Admiralty sailing directions, to the nearest minute).",
     "Dates of capture from the standard campaign histories (S. E. Morison, History of United States Naval Operations in World War II; S. W. Roskill, The War at Sea).",
-    "Its oil and supplies are round figures from memory of the oil histories (the United States Strategic Bombing Survey's oil report among them), with no source open: UNSURE."
+    "Its oil and supplies are round figures from memory of the oil histories (the United States Strategic Bombing Survey's oil report among them), with no source open: UNSURE.",
+    "Its entrance channel was traced on 13 December 2026 through the water GSHHG's full-resolution coast draws: the path from the seaward end that keeps furthest from the shore, simplified to a few legs, ending at its position."
   ]
 }

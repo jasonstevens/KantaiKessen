@@ -12,7 +12,7 @@
  * - the sea, tinted by depth and lightly modelled by light; land is painted as the shallowest water;
  * - the land, tinted by height and fully modelled; sea is painted as the lowest land.
  *
- * The chart lays the land picture over the sea picture through the shape of its own coastline (Natural Earth's), so
+ * The chart lays the land picture over the sea picture through the shape of its own coastline (GSHHG's), so
  * the coast stays sharp at any zoom and where the two sources disagree about it neither shows a gap.
  *
  * Each picture is written once whole, at 15 pixels to a degree (`base`), which also serves the globe, and as tiles at

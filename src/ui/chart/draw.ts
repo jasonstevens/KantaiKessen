@@ -79,12 +79,6 @@ const COLOURS = {
   contactNote: '#c9d2d8',
 }
 
-/**
- * The 1:10m land takes over from the 1:50m at this many pixels to a degree: closer than about a third of the chart
- * across the screen, where the coarser coast starts to look drawn with a ruler.
- */
-const FINE_LAND_SCALE = 24
-
 /** The obliquity of the ecliptic in the 1940s, which is the latitude of the tropics: 23°26′48″. */
 const TROPIC_LATITUDE = 23.4467
 
@@ -141,19 +135,17 @@ function landPaths(piece: LandPiece, key: string, projection: GeoProjection): { 
   return made
 }
 
-/** Whether the 1:10m land is drawn: once it has loaded, when zoomed in and settled. */
-function fineInUse({ view, land }: ChartScene): boolean {
-  return !!land.fine && (view.blend <= 0 || view.blend >= 1) && view.camera.scale >= FINE_LAND_SCALE
-}
-
-/** The land to draw: the 1:10m tiles in view when zoomed in and settled, otherwise the whole chart at 1:50m. */
-function landInView(scene: ChartScene): readonly LandPiece[] {
+/**
+ * The land to draw and the level it is from: when zoomed in and settled, the tiles in view of the finest level the
+ * zoom wants that has loaded there (`FineLand.inView`); otherwise the whole chart at low resolution.
+ */
+function landInView(scene: ChartScene): { scale: string; pieces: readonly LandPiece[] } {
   const { view, land } = scene
-  if (!land.fine || !fineInUse(scene)) return land.coarse ? [land.coarse] : []
+  const coarse = { scale: 'coarse', pieces: land.coarse ? [land.coarse] : [] }
+  if (!land.fine || (view.blend > 0 && view.blend < 1)) return coarse
   const centre: [number, number] = [chartLon(view.camera.lon), view.camera.lat]
-  // A ten-degree tile reaches about eight degrees from its middle.
-  const reach = ((view.blend >= 1 ? visibleArc(view) : mercatorReach(view)) + 8) * (Math.PI / 180)
-  return land.fine.filter(tile => geoDistance(tile.centre, centre) <= reach)
+  const fine = land.fine.inView(view.camera.scale, centre, view.blend >= 1 ? visibleArc(view) : mercatorReach(view))
+  return fine ? { scale: fine.level, pieces: fine.tiles } : coarse
 }
 
 /** How far from the centre of a Mercator view its furthest corner is, in degrees of arc. */
@@ -171,7 +163,7 @@ function mercatorReach(view: ChartView): number {
 function drawLandFlat(context: CanvasRenderingContext2D, scene: ChartScene, pixelRatio: number): void {
   const { key, projection } = unitProjection(scene.view)
   const { k, x, y } = placement(scene.view)
-  const paths = landInView(scene).map(piece => landPaths(piece, key, projection))
+  const paths = landInView(scene).pieces.map(piece => landPaths(piece, key, projection))
   context.setTransform(pixelRatio * k, 0, 0, pixelRatio * k, pixelRatio * x, pixelRatio * y)
   const { relief } = scene
   if (relief) {
@@ -215,15 +207,14 @@ function rgb(colour: string): [number, number, number] {
  */
 function drawTerrainOnSphere(context: CanvasRenderingContext2D, scene: ChartScene, weather: SphereWeather | undefined, pixelRatio: number): void {
   const { view, relief, land } = scene
-  const scale = fineInUse(scene) ? 'fine' : 'coarse'
+  const { scale, pieces } = landInView(scene)
   paintSphere(context, view, {
     sea: relief ? reliefOnSphere(relief, 'sea', view, pixelRatio) : [],
     land: land.coarse ? {
       colour: rgb(COLOURS.land),
       pictures: relief ? reliefOnSphere(relief, 'land', view, pixelRatio) : [],
       scale,
-      pieces: scale === 'fine' ? land.fine ?? [] : [land.coarse],
-      coastPieces: landInView(scene),
+      pieces,
       coastColour: rgb(COLOURS.coast),
     } : undefined,
     weather,

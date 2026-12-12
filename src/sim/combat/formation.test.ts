@@ -11,17 +11,17 @@ const world = loadWorld()
 /** Confined water a large force might be in: harbours, their entrances, straits and sounds. */
 const PLACES: Record<string, Position> = {
   'Ironbottom Sound': { lat: -9.2, lon: 159.9 },
-  'Manila Bay off Manila': { lat: 14.5, lon: 120.9 },
+  'Manila Bay off Manila': { lat: 14.55, lon: 120.9 },
   'Manila Bay within its mouth': { lat: 14.45, lon: 120.75 },
   'Pearl Harbor, the entrance channel': { lat: 21.32, lon: -157.967 },
   'Pearl Harbor, the channel within': { lat: 21.345, lon: -157.968 },
   'Pearl Harbor, the anchorage': { lat: 21.355, lon: -157.955 },
   'Singapore Strait': { lat: 1.22, lon: 103.9 },
-  'Singapore, the naval base': { lat: 1.46, lon: 103.83 },
+  'Singapore, the naval base': { lat: 1.4704, lon: 103.8357 },
   'Surigao Strait': { lat: 10.15, lon: 125.38 },
   'Tokyo Bay off Yokosuka': { lat: 35.29, lon: 139.687 },
   'Tokyo Bay, the Uraga channel': { lat: 35.2, lon: 139.75 },
-  'Tulagi': { lat: -9.1, lon: 160.15 },
+  'Tulagi': { lat: -9.1021, lon: 160.1563 },
 }
 
 /** American warships enough for the largest force: the heavier ships first, then destroyers, as a big force had them. */
