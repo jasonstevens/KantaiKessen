@@ -366,11 +366,14 @@ export function frontsInView(fronts: readonly FrontPlace[], camera: { lat: numbe
   return near.slice(0, FRONTS_DRAWN)
 }
 
+/** How a cold front's band is drawn: a deck with more heaped convection in it than a shield, so its edges are lumpy. */
+export const FRONT_BAND_SHARES: [number, number, number, number] = [0, 0.45, 0.55, 0]
+
 /** A grid's cloud and kinds with the fronts' bands added over them: the band's share of the cloud is a front's. */
 export function withFront(cloud: number, kinds: readonly number[], front: number): { cloud: number; kinds: number[] } {
   const total = 1 - (1 - cloud) * (1 - front)
   const share = front > 0 ? (total - cloud) / Math.max(total, 1e-3) : 0
-  return { cloud: total, kinds: kinds.map((each, kind) => each + ((KIND_SHARES.frontal[kind] as number) - each) * share) }
+  return { cloud: total, kinds: kinds.map((each, kind) => each + ((FRONT_BAND_SHARES[kind] as number) - each) * share) }
 }
 
 /** Packs the weather's grid for the cloud's shader. */
@@ -735,7 +738,7 @@ const int FOG_SEED = ${FOG_SEED};
 const int STORMS_DRAWN = ${STORMS_DRAWN};
 const int FRONTS_DRAWN = ${FRONTS_DRAWN};
 const float FRONT_WIDTH = ${float(FRONT_WIDTH)};
-const vec4 FRONTAL_SHARES = vec4(${KIND_SHARES.frontal.map(float).join(', ')});
+const vec4 FRONTAL_SHARES = vec4(${FRONT_BAND_SHARES.map(float).join(', ')});
 const float SPIRAL_TURN = ${float(SPIRAL_TURN)};
 const float CLOUD_OPACITY = ${float(CLOUD_OPACITY)};
 const float TURN_COS[OCTAVES] = ${vecOf(TURN_COS)};

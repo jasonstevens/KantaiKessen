@@ -399,11 +399,11 @@ export function weatherOnSphere(now: WeatherChart, next: WeatherChart | undefine
 /** The lows' cold fronts as they are between this hour and the next: each moved along, and one only in either faded in or out. */
 function frontsBetween(now: WeatherChart, next: WeatherChart, mix: number): FrontPlace[] {
   const between = (a: number, b: number): number => a + (b - a) * mix
-  const place = (low: FrontMark, grown: number): FrontPlace => ({ lat: low.lat, lon: low.lon, size: low.size, hemisphere: low.hemisphere, fronts: grown })
+  const place = (low: FrontMark, grown: number): FrontPlace => ({ lat: low.lat, lon: low.lon, size: low.size, hemisphere: low.hemisphere, fronts: grown, phase: low.phase })
   const places: FrontPlace[] = []
   for (const low of now.fronts) {
     const later = next.fronts.find(other => other.id === low.id)
-    places.push(later ? { lat: between(low.lat, later.lat), lon: between(low.lon, later.lon), size: between(low.size, later.size), hemisphere: low.hemisphere, fronts: between(low.fronts, later.fronts) } : place(low, low.fronts * (1 - mix)))
+    places.push(later ? { lat: between(low.lat, later.lat), lon: between(low.lon, later.lon), size: between(low.size, later.size), hemisphere: low.hemisphere, fronts: between(low.fronts, later.fronts), phase: low.phase } : place(low, low.fronts * (1 - mix)))
   }
   for (const low of next.fronts) if (!now.fronts.some(other => other.id === low.id)) places.push(place(low, low.fronts * mix))
   return places

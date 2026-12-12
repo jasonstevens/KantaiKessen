@@ -40,9 +40,9 @@ uniform vec4 uStorm[STORMS_DRAWN];
 uniform vec4 uStormSize[STORMS_DRAWN];
 uniform int uStorms;
 // The lows with cold fronts: their centres in chart longitude and latitude, their spreads and hemispheres; and how
-// grown their fronts are.
+// grown their fronts are and where their tails break up.
 uniform vec4 uFront[FRONTS_DRAWN];
-uniform float uFrontGrown[FRONTS_DRAWN];
+uniform vec2 uFrontGrown[FRONTS_DRAWN];
 uniform int uFronts;
 out vec4 colour;
 
@@ -132,10 +132,17 @@ float frontCloud(float lon, float lat) {
     vec4 f = uFront[i];
     float x = (lon - f.x) * cosLat / f.z;
     float y = f.w * (lat - f.y) / f.z;
-    if (y >= 0.1 || y <= -3.2 || abs(x) > 4.5) continue;
-    float off = (x - (0.8 + 0.45 * y + 0.05 * y * y)) * f.z;
-    float band = exp(-(off * off) / (2.0 * FRONT_WIDTH * FRONT_WIDTH)) * (1.0 - smoothstep(2.3, 3.1, -y)) * uFrontGrown[i];
-    clear *= 1.0 - 0.96 * smoothstep(0.22, 0.62, band);
+    if (y >= 0.45 || y <= -3.3 || abs(x) > 4.5) continue;
+    float slope = -0.78 - 0.62 * y;
+    float off = (x - (0.58 - 0.78 * y - 0.31 * y * y)) * f.z / sqrt(1.0 + slope * slope);
+    vec2 grown = uFrontGrown[i];
+    float along = clamp(-y / 3.1, 0.0, 1.0);
+    float reach = y * f.z;
+    float clump = clamp(0.5 + 0.32 * (sin(reach * 1.7 + grown.y) + 0.6 * sin(reach * 3.9 + 2.3 * grown.y)), 0.0, 1.0);
+    float strength = (1.0 - 0.75 * pow(along, 1.2) * (1.0 - clump)) * (1.0 - smoothstep(2.2, 3.1, -y)) * (1.0 - smoothstep(-0.15, 0.4, y)) * grown.x;
+    float width = FRONT_WIDTH * (1.4 - 0.8 * along) * (off > 0.0 ? 0.8 : 1.3);
+    float band = exp(-(off * off) / (2.0 * width * width)) * strength;
+    clear *= 1.0 - 0.95 * smoothstep(0.0, 0.8, band);
   }
   return 1.0 - clear;
 }

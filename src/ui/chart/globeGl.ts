@@ -929,7 +929,7 @@ function drawCloud(made: Renderer, weather: SphereWeather, view: ChartView, fram
   gl.uniform1i(uniform(gl, cloud, 'uFronts'), fronts.length)
   if (fronts.length > 0) {
     gl.uniform4fv(uniform(gl, cloud, 'uFront'), fronts.flatMap(front => [front.lon, front.lat, front.size, front.hemisphere]))
-    gl.uniform1fv(uniform(gl, cloud, 'uFrontGrown'), fronts.map(front => front.fronts))
+    gl.uniform2fv(uniform(gl, cloud, 'uFrontGrown'), fronts.flatMap(front => [front.fronts, front.phase]))
   }
   // Each grid on a texture unit of its own, after the terrain's.
   const units: [string, string, Uint8Array][] = [

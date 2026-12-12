@@ -4,7 +4,7 @@ import { troughLat, northernSummer } from './climate.ts'
 import { chartLon, fromChartLon } from './extent.ts'
 import { systemsAt } from './systems.ts'
 import { typhoonsAt } from './typhoons.ts'
-import { type Weather, flyingWeather, weatherAt } from './weather.ts'
+import { type Weather, flyingWeather, frontAt, weatherAt } from './weather.ts'
 
 const START = timeFromGmt(1942, 1, 1)
 const HOUR = 3600
@@ -104,7 +104,7 @@ describe('the weather', () => {
         }
         if (system.kind === 'low' && system.age > 0.3) {
           // On the cold front, a spread and more south-east of the centre; and well behind it, to the west.
-          const front = weatherAt(4, time, at(0.8 - 0.45 * 1.2 + 0.05 * 1.44, -1.2))
+          const front = weatherAt(4, time, at(frontAt(-1.2), -1.2))
           fronts++
           if (front.kind === 'frontal' && front.cloud > 0.7) frontal++
           behind++

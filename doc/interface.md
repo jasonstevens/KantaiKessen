@@ -882,18 +882,19 @@ Layers panel). Each is drawn true on the sphere, on the flat chart and the globe
     eye at typhoon strength with its wall a little shaded; the view carries each storm's place and size, so it is
     drawn sharp, not from the one-degree grid. A low's cold front is drawn the same way: the grid leaves its band out,
     and the shader works it out at each pixel from the lows (their places moved along between the hours), adding it
-    over the rest as the war does, so the band is a narrow line, finer than the grid, where the war has it; its dry
-    slot behind and the comma's head are in the grid. A test holds the eye clear, the wall covered and the arms' cover
-    to the weather's within 0.05. The edge between cloud and clear is narrow (about 0.03 of the noise's range close
-    in, wider zoomed out as the cells near a pixel), and detail goes down to about three pixels: puffs show from about
-    six pixels apart, so zoomed out the cloud is a mass, not salt. Each puff is lit on its side towards the sun (or
-    the moon by night) and thick cloud shaded where more of it stands that way; it throws a shadow on the sea and
-    land, its puffs' own a little off from them; it is warm at the day's edge, and by night dim and grey under the
-    moon (by its phase and height) and hardly to be seen without it, before the night darkens it with the sea. Thick
-    cloud is white, thin edges and cirrus see-through. Its detail drifts with the wind in one layer at a time, each
-    shown for four hours of the war and faded into the next over its last hour, so it never jumps or smears; the cover
-    stays the weather's. The view carries this hour's weather and the next's, and the cloud changes smoothly from one
-    to the other through the hour.
+    over the rest as the war does, so the band is drawn finer than the grid where the war has it: an arc growing out
+    of the comma's head, tapering and breaking into clumps towards its tail, drawn with more heaped convection than a
+    shield so its edges are lumpy; its dry slot behind and the comma's head are in the grid. A test holds the eye
+    clear, the wall covered and the arms' cover to the weather's within 0.05. The edge between cloud and clear is
+    narrow (about 0.03 of the noise's range close in, wider zoomed out as the cells near a pixel), and detail goes
+    down to about three pixels: puffs show from about six pixels apart, so zoomed out the cloud is a mass, not salt.
+    Each puff is lit on its side towards the sun (or the moon by night) and thick cloud shaded where more of it stands
+    that way; it throws a shadow on the sea and land, its puffs' own a little off from them; it is warm at the day's
+    edge, and by night dim and grey under the moon (by its phase and height) and hardly to be seen without it, before
+    the night darkens it with the sea. Thick cloud is white, thin edges and cirrus see-through. Its detail drifts with
+    the wind in one layer at a time, each shown for four hours of the war and faded into the next over its last hour,
+    so it never jumps or smears; the cover stays the weather's. The view carries this hour's weather and the next's,
+    and the cloud changes smoothly from one to the other through the hour.
   - **Readable:** thick cloud at most 94% opaque zoomed out (`CLOUD_OPACITY`, the brief's call to put to the user,
     easy to change; it was 70%), thinning as the chart zooms in (to about a quarter of that at the battle view), so
     close in ships and coast read clearly under a hint of cloud and shadow. Where the sky is mostly clear its few

@@ -170,9 +170,14 @@ export interface FrontLow {
   hemisphere: 1 | -1
   /** How grown its fronts are, 0 to 1. */
   fronts: number
+  /** Where along its length its tail breaks into clumps, in radians: each low's own (`frontPhase`). */
+  phase: number
 }
 
-/** The cold front's cloud band's half-width, in degrees: its standard deviation across the front, finer than the chart's grid. */
+/**
+ * The cold front's cloud band's half-width where it leaves the shield, in degrees: its standard deviation across the
+ * front on the leading side. It narrows towards the tail and is softer behind.
+ */
 export const FRONT_WIDTH = 0.6
 
 /** A front's cloud and shield firmed up: thin at the fringe, solid over most of it, so its edge is a clear line. */
@@ -180,24 +185,56 @@ function firm(value: number): number {
   return smooth(0.22, 0.62, value)
 }
 
-/** Where a low's cold front runs, east of its centre in spreads, at `y` spreads poleward of it. */
-function frontAt(y: number): number {
-  return 0.8 + 0.45 * y + 0.05 * y * y
+/**
+ * Where a low's cold front runs, east of its centre in spreads, at `y` spreads poleward of it: an arc from the shield
+ * just east of the centre, bowed out towards the warm side about a spread equatorward, and trailing back west.
+ */
+export function frontAt(y: number): number {
+  return 0.58 - 0.78 * y - 0.31 * y * y
 }
 
+/** The arc's slope, spreads east for each spread poleward. */
+function frontSlope(y: number): number {
+  return -0.78 - 0.62 * y
+}
+
+/** A low's own phase for where its front's tail breaks up: from its id, the same every time. */
+export function frontPhase(id: string): number {
+  let phase = phases.get(id)
+  if (phase === undefined) {
+    let hash = 0
+    for (let at = 0; at < id.length; at++) hash = (hash * 31 + id.charCodeAt(at)) % 1000003
+    phase = (hash / 1000003) * 2 * Math.PI
+    if (phases.size > 4000) phases.clear()
+    phases.set(id, phase)
+  }
+  return phase
+}
+
+const phases = new Map<string, number>()
+
 /**
- * A low's cold front at a place: how far across it the place is, in degrees east of its line, and the cloud of its
- * band there, 0 to 0.96. The chart's shader works out the same (`cloudMaths.ts`, `frontCloud`), so its line is drawn
- * where the war has it, finer than the weather's grid.
+ * A low's cold front at a place: how far across it the place is, in degrees east of its line (square to it), and the
+ * cloud of its band there, 0 to 0.95. The band grows out of the shield broad and solid, narrows along the arc and
+ * breaks into clumps towards its tail, then fades; across it, cloud falls away more quickly ahead (the leading edge's
+ * convection) than behind, over a fringe wide enough for the cloud's texture to fray it. The chart's shader works out
+ * the same (`cloudMaths.ts`, `frontCloud`), so it is drawn where the war has it, finer than the weather's grid.
  */
 export function coldFront(low: FrontLow, lat: number, lon: number): { off: number; cloud: number } {
   const cos = Math.cos((lat * Math.PI) / 180)
   const x = ((lon - low.lon) * cos) / low.size
   const y = (low.hemisphere * (lat - low.lat)) / low.size
-  if (y >= 0.1 || y <= -3.2 || Math.abs(x) > 4.5) return { off: Infinity, cloud: 0 }
-  const off = (x - frontAt(y)) * low.size
-  const band = Math.exp(-(off * off) / (2 * FRONT_WIDTH * FRONT_WIDTH)) * (1 - smooth(2.3, 3.1, -y)) * low.fronts
-  return { off, cloud: 0.96 * firm(band) }
+  if (y >= 0.45 || y <= -3.3 || Math.abs(x) > 4.5) return { off: Infinity, cloud: 0 }
+  const slope = frontSlope(y)
+  const off = ((x - frontAt(y)) * low.size) / Math.sqrt(1 + slope * slope)
+  // How far along the arc, 0 at the shield to 1 at the tail; and how clumped it is there.
+  const along = Math.min(1, Math.max(0, -y / 3.1))
+  const reach = y * low.size
+  const clump = Math.min(1, Math.max(0, 0.5 + 0.32 * (Math.sin(reach * 1.7 + low.phase) + 0.6 * Math.sin(reach * 3.9 + 2.3 * low.phase))))
+  const strength = (1 - 0.75 * along ** 1.2 * (1 - clump)) * (1 - smooth(2.2, 3.1, -y)) * (1 - smooth(-0.15, 0.4, y)) * low.fronts
+  const width = FRONT_WIDTH * (1.4 - 0.8 * along) * (off > 0 ? 0.8 : 1.3)
+  const band = Math.exp(-(off * off) / (2 * width * width)) * strength
+  return { off, cloud: 0.95 * smooth(0, 0.8, band) }
 }
 
 /** How grown a low's fronts are: they form as it deepens, after the first part of its life. */
@@ -209,7 +246,7 @@ function frontsOf(low: System): number {
 export function frontLows(seed: number, time: SimTime): (FrontLow & { id: string })[] {
   return systemsAt(seed, time)
     .filter(system => system.kind === 'low' && frontsOf(system) > 0)
-    .map(low => ({ id: low.id, lat: low.lat, lon: low.lon, size: low.size, hemisphere: low.hemisphere, fronts: frontsOf(low) }))
+    .map(low => ({ id: low.id, lat: low.lat, lon: low.lon, size: low.size, hemisphere: low.hemisphere, fronts: frontsOf(low), phase: frontPhase(low.id) }))
 }
 
 function add(cover: Cover, amount: number, kind: CloudKind): void {
@@ -244,13 +281,13 @@ function lowCover(cover: Cover, low: System, lat: number, lon: number, cos: numb
     cover.rain = true
     cover.rainKind = 'frontal'
   }
-  // The cold front, from the triple point east of the centre round to the south-west, a narrow band: its cloud is
-  // added once the rest is laid, so the chart can draw it as a line.
+  // The cold front, an arc from the shield east of the centre bowed out and trailing round to the south-west, a
+  // narrow band: its cloud is added once the rest is laid, so the chart can draw it finer than its grid.
   const frontX = frontAt(y)
   const warmY = -0.1 + 0.3 * Math.max(0, x - 0.8)
-  const front = coldFront({ lat: low.lat, lon: low.lon, size: low.size, hemisphere: low.hemisphere, fronts }, lat, lon)
+  const front = coldFront({ lat: low.lat, lon: low.lon, size: low.size, hemisphere: low.hemisphere, fronts, phase: frontPhase(low.id) }, lat, lon)
   cover.front = 1 - (1 - cover.front) * (1 - front.cloud)
-  if (front.cloud > 0.3 && Math.abs(front.off) < 0.5 && rainChance < 0.75) {
+  if (front.cloud > 0.45 && Math.abs(front.off) < 0.5 && rainChance < 0.75) {
     cover.rain = true
     cover.rainKind = 'frontal'
   }

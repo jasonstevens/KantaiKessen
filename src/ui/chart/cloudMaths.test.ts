@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { weatherChart } from '../../sim/chartView.ts'
 import { timeFromGmt } from '../../sim/core/clock.ts'
 import { CHART_EAST, CHART_NORTH, CHART_SOUTH, CHART_WEST } from '../../sim/world/extent.ts'
-import { weatherAt } from '../../sim/world/weather.ts'
+import { frontAt, weatherAt } from '../../sim/world/weather.ts'
 import { systemsAt } from '../../sim/world/systems.ts'
 import { CLOUD_OPACITY, DRIFT_FADE, DRIFT_SECONDS, type StormPlace, cloudDrift, cloudFields, cloudThinning, coverAt, frontCloud, readAt, withFront } from './cloudMaths.ts'
 import { chartY } from './projection.ts'
@@ -93,14 +93,14 @@ describe('the cloud as drawn', () => {
         // Across the front a spread and a quarter equatorward of the centre, in tenths of a degree, at the place's own latitude.
         const lat = low.lat - low.hemisphere * 1.25 * low.size
         const y = -1.25
-        const lineLon = low.lon + ((0.8 + 0.45 * y + 0.05 * y * y) * low.size) / Math.cos((lat * Math.PI) / 180)
+        const lineLon = low.lon + (frontAt(y) * low.size) / Math.cos((lat * Math.PI) / 180)
         if (lat < CHART_SOUTH + 3 || lat > CHART_NORTH - 3 || lineLon < CHART_WEST + 3 || lineLon > CHART_EAST - 3) continue
         checked++
         const band = (off: number): number => frontCloud([front], lineLon + off / Math.cos((lat * Math.PI) / 180), lat)
-        // Solid on its line, and nothing of it a degree either side: finer than the grid's degree.
-        expect(band(0)).toBeGreaterThan(0.9)
-        expect(band(-1)).toBeLessThan(0.05)
-        expect(band(1)).toBeLessThan(0.05)
+        // Nearly solid on its line, frayed over its fringe, and nothing of it two degrees east or west.
+        expect(band(0)).toBeGreaterThan(0.8)
+        expect(band(-2)).toBeLessThan(0.05)
+        expect(band(2)).toBeLessThan(0.05)
         for (let off = -2; off <= 2.001; off += 0.1) {
           const lon = lineLon + off / Math.cos((lat * Math.PI) / 180)
           const read = readAt(packed, weather, lon, lat)
