@@ -165,6 +165,10 @@ export function addAirGroup(state: SimState, data: GameData, ship: ShipState): v
     }
     return best?.[0]
   }
+  if (record.airGroup) {
+    for (const squadron of record.airGroup) state.squadrons.push({ id: state.nextId++, side: ship.side, name: squadron.name, aircraft: squadron.aircraft, home: { shipId: ship.id }, strength: squadron.count, experience: squadron.experience, servicing: [] })
+    return
+  }
   const carried = shipClass.aircraft.carried
   const small = shipClass.type === 'escortCarrier'
   const shares: [string, string, number][] = small

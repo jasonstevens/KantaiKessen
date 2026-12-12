@@ -168,6 +168,25 @@ export function checkData(data: GameData, mask: LandMask): string[] {
     else if (!data.bases[ship.joins.base]) problems.push(`${at}: she arrives at "${ship.joins.base}", which is not in bases/.`)
     else if (ownerAt(data.bases[ship.joins.base] as Base, timeOfDate(ship.joins.date))?.side !== sideOf(ship.navy)) problems.push(`${at}: her side does not hold "${ship.joins.base}" on ${ship.joins.date}.`)
   }
+  for (const [id, ship] of Object.entries(data.ships)) {
+    if (!ship.airGroup) continue
+    const at = `ships/${id}`
+    const shipClass = data.classes[ship.class]
+    if (shipClass && !shipClass.aircraft.flightDeck) problems.push(`${at}: brings an air group, and her class has no flight deck.`)
+    const day = ship.joins?.date ?? ship.commissioned
+    let count = 0
+    for (const squadron of ship.airGroup) {
+      count += squadron.count
+      const aircraft = data.aircraft[squadron.aircraft]
+      if (!aircraft) problems.push(`${at}: ${squadron.name} flies "${squadron.aircraft}", which is not in aircraft/.`)
+      else {
+        if (!aircraft.carrier) problems.push(`${at}: ${squadron.name} flies ${squadron.aircraft}, which can't fly from a carrier.`)
+        if (sideOf(aircraft.navy) !== sideOf(ship.navy)) problems.push(`${at}: ${squadron.name} flies ${squadron.aircraft}, which the other side flew.`)
+        if (aircraft.from > day) problems.push(`${at}: ${squadron.name} flies ${squadron.aircraft} before it entered service.`)
+      }
+    }
+    if (shipClass && count > shipClass.aircraft.carried * 1.4) problems.push(`${at}: brings ${count} aircraft, and her class carries ${shipClass.aircraft.carried}.`)
+  }
   for (const id of Object.keys(data.whatIfs)) {
     if (!Object.values(data.ships).some(ship => ship.whatIf === id)) problems.push(`whatIfs/${id}: no ship in ships/ names it.`)
   }

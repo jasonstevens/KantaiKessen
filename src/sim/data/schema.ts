@@ -19,6 +19,8 @@ const sourced = {
   notes: z.string().optional(),
 }
 
+export const EXPERIENCE = ['green', 'trained', 'veteran'] as const
+
 export const NAVIES = ['australia', 'britain', 'germany', 'japan', 'netherlands', 'newZealand', 'unitedStates'] as const
 const navy = z.enum(NAVIES)
 
@@ -283,6 +285,11 @@ export const shipSchema = z.strictObject({
    */
   whatIf: id.optional(),
   /**
+   * For a carrier, the squadrons she brought into the theatre when she joined it: what she flies on arrival, in
+   * place of a group made up from her navy's newest carrier types.
+   */
+  airGroup: z.array(z.strictObject({ name: z.string().min(1), aircraft: id, count: z.number().int().positive(), experience: z.enum(EXPERIENCE) })).min(1).optional(),
+  /**
    * The classes she could be rebuilt as, in date order: each open from a day, taking so many days, at the yards
    * named, and under a new name where she took one (`doc/simulation/logistics.md`, "Rebuilds as an order").
    */
@@ -397,8 +404,6 @@ const scenarioElsewhere = z.strictObject({
   /** When and where it joined the theatre, where it did. */
   arrives: z.strictObject({ date, base: id }).optional(),
 })
-
-export const EXPERIENCE = ['green', 'trained', 'veteran'] as const
 
 /** The squadrons at a carrier or a base when a scenario opens. */
 const scenarioAirGroup = z.strictObject({
