@@ -13,6 +13,7 @@ import { splitCargo } from './logistics/supply.ts'
 import type { ShipState, SimState, World } from './state.ts'
 import { condition, decide, modelOf } from './combat/damage.ts'
 import { launchTorpedoes, tubesOf } from './combat/torpedo.ts'
+import { type Directive, assignAdmiral, promoteAdmiral, relieveAdmiral, restAdmiral, setDirective } from './unit/admiral.ts'
 import { FORMATIONS, type Formation, MAX_SPEED_KNOTS, type Side, type TaskForce } from './unit/taskForce.ts'
 import { lightAt } from './world/sky.ts'
 import { type Position, distanceNmi } from './world/geometry.ts'
@@ -23,6 +24,7 @@ import { findRoute } from './world/pathfinding.ts'
  * (see CLAUDE.md, "Lists that grow").
  */
 export type Command =
+  | { type: 'AssignAdmiral'; admiralId: string; taskForceId: number }
   | { type: 'CancelFlight'; flightId: number }
   | { type: 'ClearRoute'; taskForceId: number }
   | { type: 'Decide'; shipId: string; decisionId: number; accept: boolean }
@@ -40,10 +42,14 @@ export type Command =
   | { type: 'OrderSearch'; squadronId: number; aircraft: number; fromBearing: number; toBearing: number; rangeNmi: number }
   | { type: 'OrderStrike'; squadrons: FlightPart[]; contactId: number }
   | { type: 'OrderTransfer'; squadrons: FlightPart[]; home: Home }
+  | { type: 'PromoteAdmiral'; admiralId: string }
   | { type: 'Rebuild'; shipId: string; class: string }
   | { type: 'ReleaseConn'; shipId: string }
+  | { type: 'RelieveAdmiral'; admiralId: string }
+  | { type: 'RestAdmiral'; admiralId: string }
   | { type: 'SetAirOrders'; home: Home; cap?: number; staff?: boolean }
   | { type: 'SetBattleOrders'; taskForceId: number; orders: BattleOrdersChange }
+  | { type: 'SetDirective'; admiralId: string; directive: Partial<Directive> }
   | { type: 'SetHelm'; shipId: string; heading: number; speedKnots: number }
   | { type: 'SetMission'; taskForceId: number; mission: { kind: 'intercept'; contactId: number } | { kind: 'retire'; base: string } | null }
   | { type: 'SetPatrol'; taskForceId: number; patrol: { centre: Position; radiusNmi: number; targets: 'merchants' | 'warships' } | null }
@@ -109,8 +115,15 @@ function findShip(state: SimState, side: Side, id: string): ShipState | undefine
   return state.ships.find(ship => ship.id === id && ship.side === side && ship.taskForceId !== undefined && !ship.sunk)
 }
 
+/** A command's result from the reason it was refused, if it was. */
+function done(reason: string | undefined): CommandResult {
+  return reason === undefined ? { ok: true } : refuse(reason)
+}
+
 function apply(state: SimState, world: World, side: Side, command: Command): CommandResult {
   switch (command.type) {
+    case 'AssignAdmiral':
+      return done(assignAdmiral(state, world, side, command.admiralId, command.taskForceId))
     case 'CancelFlight': {
       const flight = state.flights.find(candidate => candidate.id === command.flightId && candidate.side === side)
       if (!flight) return refuse('No such flight.')
@@ -245,6 +258,8 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       const flight = planFlight(state, world, side, { mission: 'transfer', parts: command.squadrons, transferTo: command.home })
       return typeof flight === 'string' ? refuse(flight) : { ok: true }
     }
+    case 'PromoteAdmiral':
+      return done(promoteAdmiral(state, side, command.admiralId))
     case 'Rebuild': {
       const ship = state.ships.find(each => each.id === command.shipId && each.side === side && !each.sunk)
       if (!ship) return refuse('No such ship.')
@@ -261,6 +276,10 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       delete ship.orderedTargetId
       return { ok: true }
     }
+    case 'RelieveAdmiral':
+      return done(relieveAdmiral(state, side, command.admiralId))
+    case 'RestAdmiral':
+      return done(restAdmiral(state, side, command.admiralId))
     case 'SetAirOrders': {
       const info = homeInfo(state, world, command.home)
       if (!info || info.side !== side) return refuse('No such ship or base.')
@@ -313,6 +332,8 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       taskForce.orders = orders
       return { ok: true }
     }
+    case 'SetDirective':
+      return done(setDirective(state, side, command.admiralId, command.directive))
     case 'SetHelm': {
       const ship = findShip(state, side, command.shipId)
       if (!ship?.conned) return refuse('You do not have the conn of that ship.')

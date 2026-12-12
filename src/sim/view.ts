@@ -3,6 +3,9 @@ import { type SearchView, type WeatherChart, baseRadarNmi, enemyAir, gunRangeNmi
 import { radarFit } from './detect/contacts.ts'
 
 export type { SearchView, WeatherChart } from './chartView.ts'
+import { type AdmiralView, admiralViews } from './admiralView.ts'
+export type { AdmiralStatus, AdmiralView } from './admiralView.ts'
+import { RANK_NAMES, commanderOf } from './unit/admiral.ts'
 import { recallHeard } from './logistics/recall.ts'
 import { refitDue } from './logistics/refit.ts'
 import { type Standing, standing } from './war/score.ts'
@@ -432,6 +435,8 @@ export interface TaskForceView extends Omit<TaskForce, 'orders'> {
   troops: TroopsView[]
   /** How far its best radar set finds a large ship, in nautical miles; 0 with none. */
   radarNmi: number
+  /** The flag officer commanding it, if it has one (`doc/admirals.md`). */
+  commander?: { id: string; name: string; title: string }
 }
 
 /** So many men of a formation. */
@@ -518,6 +523,8 @@ export interface SideView {
   startTime: SimTime
   time: SimTime
   taskForces: TaskForceView[]
+  /** The side's own flag officers, the senior first; never the enemy's. */
+  admirals: AdmiralView[]
   bases: BaseView[]
   expected: ExpectedShip[]
   /** What the side knows of the enemy's task forces, the latest seen first. */
@@ -593,6 +600,12 @@ function flotillaViews(state: SimState, world: World, side: Side): FlotillaView[
     if (seen) views.push({ id: flotilla.id, own: false, kind: craft.kind, navy: craft.navy, lengthM: Math.round(6.5 * Math.cbrt(craft.tons)), count: about, position: { ...position } })
   }
   return views
+}
+
+function commanderView(state: SimState, world: World, taskForce: TaskForce): { commander?: { id: string; name: string; title: string } } {
+  const commander = commanderOf(state, taskForce)
+  const name = commander && world.data.admirals[commander.id]?.name
+  return commander && name ? { commander: { id: commander.id, name, title: `${RANK_NAMES[commander.rank]} ${name}` } } : {}
 }
 
 /** Guns that fired within this many seconds are drawn firing. */
@@ -937,12 +950,14 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         })?.id,
         troops: troopsView(world, taskForce.cargo?.troops ?? []),
         radarNmi: taskForce.shipIds.reduce((best, id) => Math.max(best, radarFit(world.data, id, state.time).rangeNmi), 0),
+        ...commanderView(state, world, taskForce),
         ...(taskForce.cargo && { cargo: { ...taskForce.cargo, troops: taskForce.cargo.troops.map(each => ({ ...each })), capacity: { ...taskForce.cargo.capacity } } }),
         ...(taskForce.patrol && { patrol: { ...taskForce.patrol, centre: { ...taskForce.patrol.centre } } }),
         ...(taskForce.convoy && { convoy: { ...taskForce.convoy } }),
         ...(taskForce.landing && { landing: { ...taskForce.landing } }),
       }
     }),
+    admirals: admiralViews(state, world, side),
     bases: state.bases.flatMap(base => {
       const record = world.data.bases[base.id]
       if (!record) return []

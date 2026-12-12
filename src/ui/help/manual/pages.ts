@@ -29,6 +29,7 @@ export interface ManualPageEntry {
 export const MANUAL_PAGES = {
   clock: { title: 'The clock and alerts', group: 'command', summary: 'The war runs in real time at the speed you set, and alerts can stop or slow it when something happens.', keywords: ['time', 'speed', 'pause', 'compression', 'telegraph'] },
   staff: { title: 'Your staff', group: 'command', summary: 'Your officers run what you leave to them, and an order of yours takes it back.', keywords: ['delegate', 'ai', 'convoys', 'staff mark'] },
+  admirals: { title: 'Admirals', group: 'command', summary: 'Named flag officers command your task forces: give each a directive, and relieve, rest or promote him.', keywords: ['admiral', 'flag officer', 'directive', 'standing orders', 'strain', 'halsey', 'fletcher', 'spruance'] },
   taskForces: { title: 'Task forces', group: 'command', summary: 'Ships go to sea as task forces, formed in port, sent by right-click, and split or joined at sea.', keywords: ['form', 'detach', 'join', 'route', 'destination', 'move'] },
   fuel: { title: 'Fuel and range', group: 'command', summary: 'A force has the fuel of its thirstiest ship, and goes further at a slower speed.', keywords: ['oil', 'range', 'speed', 'tanks'] },
   detection: { title: 'Detection and contacts', group: 'finding', summary: 'What your forces see becomes a contact: made out a little at a time, and stale once out of sight.', keywords: ['sighting', 'radar', 'lookout', 'night', 'moon', 'lost', 'held', 'fog of war'] },

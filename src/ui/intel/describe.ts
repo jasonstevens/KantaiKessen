@@ -38,6 +38,7 @@ export function describeMessage(message: MessageView): string {
   const watcher = message.taskForceName ?? message.baseName ?? 'A lookout'
   const aircraft = message.aircraft === undefined ? 'aircraft' : `about ${message.aircraft} aircraft`
   switch (message.kind) {
+    case 'admiral': return message.detail ?? 'News of an admiral.'
     case 'airAttack': return `${message.taskForceName} attacked from the air by ${message.detail}`
     case 'airRaidDetected': return `${watcher}: air raid coming in${means}, ${aircraft}, ${message.detail}.`
     case 'airUnitArrived': return `${home}: ${message.detail}`
@@ -94,6 +95,7 @@ export const GROUP_LABELS: Record<MessageGroup, string> = { air: 'Air', bases: '
 
 /** One per line, in name order. */
 export const GROUP_OF: Record<MessageView['kind'], MessageGroup> = {
+  admiral: 'ships',
   airAttack: 'air',
   airRaidDetected: 'air',
   airUnitArrived: 'air',
@@ -143,6 +145,7 @@ export const GROUP_OF: Record<MessageView['kind'], MessageGroup> = {
 
 /** What each kind is called in "Alert settings". One per line, in name order. */
 export const KIND_LABELS: Record<MessageView['kind'], string> = {
+  admiral: 'News of an admiral',
   airAttack: 'Ships attacked from the air',
   airRaidDetected: 'Air raid detected',
   airUnitArrived: 'Air unit arrived',
@@ -195,6 +198,7 @@ export type MessageWeight = 'notable' | 'routine' | 'urgent'
 
 /** One per line, in name order. */
 export const WEIGHT_OF: Record<MessageView['kind'], MessageWeight> = {
+  admiral: 'notable',
   airAttack: 'urgent',
   airRaidDetected: 'notable',
   airUnitArrived: 'routine',

@@ -3,6 +3,7 @@ import { CAP_COVER_NMI, SURPRISED_SHARE } from '../../../sim/air/attack.ts'
 import { FORM_UP_SECONDS, HUNT_LEG_NMI, SERVICE_SECONDS, SHADOW_SECONDS, WARM_UP_SECONDS } from '../../../sim/air/flights.ts'
 import { DETECT_EVERY_SECONDS, FORGOTTEN_AFTER_SECONDS, FURTHEST_DEGREES, LOST_AFTER_SECONDS } from '../../../sim/detect/contacts.ts'
 import { MOONLIGHT_GAIN, NIGHT_CLASSIFIED, NIGHT_CRUISER_NMI, NIGHT_IDENTIFIED, NIGHT_LOOKOUT } from '../../../sim/detect/sighting.ts'
+import { RELIEVED_SECONDS, REST_SECONDS } from '../../../sim/unit/admiral.ts'
 import { formatDuration, formatNmi } from '../../format.ts'
 import { Term } from '../Term.tsx'
 import { ContactLife, SearchFan, SightingRings, StrikeHunt } from './diagrams.tsx'
@@ -38,6 +39,27 @@ export interface ManualContent {
 const percent = (share: number) => `${Math.round(share * 100)}%`
 
 export const MANUAL_CONTENT: Partial<Record<ManualPageId, ManualContent>> = {
+  admirals: {
+    points: () => (
+      <>
+        <p>You are Nimitz. Your task forces are commanded by the admirals who commanded them, and you choose who commands what. Open <b>Admirals</b> on the top bar.</p>
+        <ul>
+          <li><b>Command:</b> an admiral commands the task force his flag flies in. Where two fly in one force the senior commands and the other is second. Give him a force and its commander comes ashore.</li>
+          <li><b>Directive:</b> how he goes about his task (seek battle, hold, or avoid it), how much fuel and aircraft he keeps in hand, and what his ships go for first.</li>
+          <li><b>Standing orders:</b> whether he fights at night, when he breaks off, and how much of his force he will see damaged before he takes it home.</li>
+          <li><b>Character:</b> his aggression, prudence and nerve bend the directive his way. A bold man fights at longer odds; a prudent one turns for home sooner.</li>
+          <li><b>Strain:</b> it grows at sea, in action and with every ship lost, and a strained admiral is more cautious. Rest him and it eases. Lose his flagship and he may go down with her.</li>
+        </ul>
+        <p>To command a force yourself, select it and give it orders: in action it is yours unless you tick <b>Fight on its own</b>, when its admiral fights it. Left to the <Term id="staff" />, he carries out its mission his way, and the staff gives a force it sends out an admiral of its own choosing.</p>
+      </>
+    ),
+    numbers: () => [
+      { label: 'Rest', value: formatDuration(REST_SECONDS) },
+      { label: 'No new command after relief for', value: formatDuration(RELIEVED_SECONDS) },
+    ],
+    showMe: [{ label: 'Admirals', guide: 'admirals', where: 'On the top bar.' }],
+    related: ['staff', 'taskForces', 'battle'],
+  },
   air: {
     points: () => (
       <>
