@@ -18,9 +18,26 @@ const lonLat = (position: Position): LonLat => [chartLon(position.lon), position
 /** Nautical miles in a degree of arc. */
 const NMI_PER_DEGREE = 60
 
-/** The points of a ring at a distance round a centre, closed, wound as d3-geo takes a polygon's outside: clockwise. */
-export function ringPoints(centre: Position, nmi: number): LonLat[] {
-  const circle = geoCircle().center(lonLat(centre)).radius(nmi / NMI_PER_DEGREE).precision(2)()
+/** A ring's points are this many degrees of bearing apart, unless the zoom shows it small enough for fewer. */
+export const RING_STEP = 2
+/** Fewer, no further apart than this. */
+const RING_STEP_MOST = 10
+
+/**
+ * How far apart a ring's points need be for one of this radius on the canvas, in pixels, to look round: no chord further
+ * than half a pixel from the circle, the precision its projection draws to, and never closer than `RING_STEP`.
+ */
+export function ringStep(radiusPixels: number): number {
+  const step = Math.sqrt(4 / Math.max(1e-9, radiusPixels)) / (Math.PI / 180)
+  return Math.min(RING_STEP_MOST, Math.max(RING_STEP, step))
+}
+
+/**
+ * The points of a ring at a distance round a centre, closed, wound as d3-geo takes a polygon's outside: clockwise.
+ * They are `step` degrees of bearing apart.
+ */
+export function ringPoints(centre: Position, nmi: number, step = RING_STEP): LonLat[] {
+  const circle = geoCircle().center(lonLat(centre)).radius(nmi / NMI_PER_DEGREE).precision(step)()
   return circle.coordinates[0] as LonLat[]
 }
 

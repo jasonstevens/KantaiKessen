@@ -79,8 +79,9 @@
   - A camera's scale is pixels to a degree of arc at the centre of the view, true in both, so the centre of the
     view is the same size before and after a morph. Close in, the two look the same.
   - Everything drawn or picked goes through `src/ui/chart/projection.ts` (`project`, `unproject`), never Mercator
-    arithmetic of its own. Land is projected with `d3-geo`, which cuts it at the globe's horizon, and is kept
-    between frames until the projection's outline changes: always in Mercator, and on the globe until it turns.
+    arithmetic of its own. On the flat chart land is projected with `d3-geo` and kept between frames, since its
+    outline never changes there. On the globe and through the morph the graphics card draws it (see "The chart's
+    land and sea"), so nothing about the land is worked out on the processor as the globe turns.
   - Mid-morph the chart can't be dragged, zoomed or clicked, and the grid goes unnamed.
 - **Ship type symbols** (the user's call, 4 December 2026: "symbology for ship type", "I'd like to use real ship
   silhouettes"): each type's symbol is the side profile of a real ship of that type, bow to the right, all to one
@@ -345,15 +346,24 @@ tinted by depth and only lightly modelled, so forces and names stay the loudest 
     (`src/ui/chart/globeGl.ts`), at the canvas's full resolution on every frame, so it is as sharp while the globe
     turns as when it is still: a shader works out the place under each pixel (`globeMaths.ts`, checked against
     `projection.ts`) and reads the whole-chart picture there and, closer in (within 50 degrees of the centre), each
-    level's tiles over it as in Mercator. The result is laid on the chart's 2D canvas where the relief always lay, the
-    land's through the shape of the land. Through the morph between Mercator and the globe (under a second) the same
+    level's tiles over it as in Mercator. Through the morph between Mercator and the globe (under a second) the same
     shader draws it, so land and sea keep their relief. The flat chart still lays its pictures down on the 2D canvas.
     WebGL is required (the user's call, 12 December 2026, in `CLAUDE.md`): without it the chart says so in place of
-    its terrain, and land and sea are flat colour on the globe.
+    its terrain, and on the globe the sea is flat colour and the land isn't drawn.
+  - **The land's shape and its coast on the globe** are the graphics card's too (12 December 2026, to keep the globe
+    smooth as it turns: projecting the coast point by point on the processor took most of each frame). The land's
+    shape is drawn on the card from Natural Earth's polygons into pictures in the chart's own Mercator, in tiles of
+    1,024 texels square at a level for each doubling of zoom, about a texel to a pixel of the screen, made as they
+    are first wanted and kept, so it is as crisp close in as far out. The land's relief (or its flat colour) is laid
+    through that shape, and the coast drawn over it as a line a CSS pixel wide, each segment of Natural Earth's
+    coastline projected at its ends as `d3-geo` would and cut at the horizon pixel by pixel. As before, 1:50m far out
+    and through the morph, 1:10m closer than 24 pixels to a degree once settled. The sea, land, coast, haze and night
+    are one picture, laid on the chart's 2D canvas where the terrain always lay. Every place is worked out relative
+    to the centre of the view, so the coast and the land meet to the pixel at the closest zoom.
   - **Close in** the finest pictures are four pixels to a nautical mile, by land and in water shallower than 200
     metres (the user asked for finer detail than the first build's one to a mile). In the open sea they stay one
     to a mile. Closer than that the relief is soft, and does not fade out.
-  - **Night** is as it was: the same darkening laid over the relief.
+  - **Night** darkens the relief, land, coast and haze alike (see "Day and night" below).
   - The relief is stood up more the further out the picture (four times at the whole-chart level, one and a half at
     60 pixels to a degree, true height at the two finest), as the study's two views were.
 - Until the pictures have loaded, or if they cannot be had, land and sea are flat colours near the relief's own
@@ -402,6 +412,12 @@ palette of its own. No sound in this plan.
   formulae sightings use). It darkens smoothly, not in bands (the user's call), from sunset (the sun 0.83 degrees
   down) to full dark at the end of astronomical twilight (18 degrees down). Close in (300 pixels to a degree and
   more) the whole chart is one place's night and darkens as before instead.
+  - Since 12 December 2026 the graphics card works it out for each pixel from the sun's height there
+    (`nightDepth` in `src/ui/chart/globeMaths.ts`, which its shader follows), in place of the 48 thin circles laid
+    over the chart before: full night takes 0.415 of the colour away towards a dark navy, the depth those circles
+    came to. It falls on the sea, land, relief and haze, within the chart, and under everything drawn over them. On
+    the globe and through the morph it is part of the terrain's picture; on the flat chart, whose terrain the 2D
+    canvas draws, it is laid over that terrain on its own.
 - **Chart:** "Small craft", an icon button at the chart's top left (a motor torpedo boat from her side, drawn for the game with room round her in the button; the user's call, 11 December 2026: "something better, maybe a little bit more compact"), shows or hides each of the side's flotillas as a small triangle by the base or task
   force it is with, or on its own on passage, and the enemy's in sight as "About 12 barges". At battle zoom a
   flotilla is as many small marks as it has craft. A flotilla can't be picked on the chart: its orders are in

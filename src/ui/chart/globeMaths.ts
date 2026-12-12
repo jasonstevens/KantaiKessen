@@ -1,5 +1,5 @@
-import { CHART_EAST, CHART_WEST } from '../../sim/world/extent.ts'
-import type { ViewFrame } from './projection.ts'
+import { CHART_EAST, CHART_NORTH, CHART_SOUTH, CHART_WEST } from '../../sim/world/extent.ts'
+import { type ViewFrame, chartY } from './projection.ts'
 
 /**
  * The chart's projection worked backwards, from a point on the canvas to the place on the sphere under it, as the
@@ -57,10 +57,11 @@ function morphInverse(x: number, y: number, blend: number): [number, number] | u
 
 /**
  * The place under a point of the canvas, given as its offset from the canvas's centre in CSS pixels (down positive):
- * its longitude east of the frame's `rotateLon`, from -180 to 180, and its latitude, both in degrees. Undefined off
- * the globe or over the horizon.
+ * its longitude east of the frame's `rotateLon`, from -180 to 180, its latitude, both in degrees, and its Mercator
+ * ordinate (`chartY`, falling as latitude rises) less the frame's centre's, in degrees. Undefined off the globe or over
+ * the horizon.
  */
-export function sphereAt(frame: ViewFrame, dx: number, dy: number): { dLon: number; lat: number } | undefined {
+export function sphereAt(frame: ViewFrame, dx: number, dy: number): { dLon: number; lat: number; dMercator: number } | undefined {
   // The point in the projection's raw plane, whose y rises northwards.
   const x = frame.centre[0] + dx / frame.k
   const y = -(frame.centre[1] + dy / frame.k)
@@ -86,10 +87,16 @@ export function sphereAt(frame: ViewFrame, dx: number, dy: number): { dLon: numb
   const px = Math.cos(lambda) * cosPhi
   const py = Math.sin(lambda) * cosPhi
   const pz = Math.sin(phi)
-  const delta = -frame.rotateLat * RADIANS
-  const dLon = Math.atan2(py, px * Math.cos(delta) + pz * Math.sin(delta))
-  const lat = Math.asin(Math.max(-1, Math.min(1, pz * Math.cos(delta) - px * Math.sin(delta))))
-  return { dLon: dLon / RADIANS, lat: lat / RADIANS }
+  const turn = frame.rotateLat * RADIANS
+  const dLon = Math.atan2(py, px * Math.cos(turn) - pz * Math.sin(turn))
+  const sinLat = Math.max(-1, Math.min(1, pz * Math.cos(turn) + px * Math.sin(turn)))
+  // How far the place is south of the frame's centre in Mercator, worked out from small quantities so it is as precise
+  // close in as the offsets it is made from: 1 - px without taking one from nearly one.
+  const sinCentre = Math.sin(turn)
+  const fromOne = 2 * Math.sin(phi / 2) ** 2 + 2 * cosPhi * Math.sin(lambda / 2) ** 2
+  const rise = pz * Math.cos(turn) - fromOne * sinCentre
+  const dMercator = -Math.atanh(rise / (1 - sinLat * sinCentre)) / RADIANS
+  return { dLon: dLon / RADIANS, lat: Math.asin(sinLat) / RADIANS, dMercator }
 }
 
 /**
@@ -103,9 +110,73 @@ export function chartOffset(frame: ViewFrame, dLon: number): number | undefined 
 
 /**
  * Where a place falls in a picture laid on the chart: 0 to 1 across and down it. The picture's rect is in chart
- * longitude and Mercator degrees (`chartY`); its western edge is taken relative to the frame's centre in double
- * precision before the shader sees it.
+ * longitude and Mercator degrees (`chartY`); its corner is taken relative to the frame's centre in double precision
+ * before the shader sees it, so a place close in is read as precisely as its offsets from the centre.
  */
-export function pictureAt(frame: ViewFrame, rect: { west: number; top: number; width: number; height: number }, offset: number, mercatorY: number): [number, number] {
-  return [(offset - (rect.west - frame.rotateLon)) / rect.width, (mercatorY - rect.top) / rect.height]
+export function pictureAt(frame: ViewFrame, rect: { west: number; top: number; width: number; height: number }, offset: number, dMercator: number): [number, number] {
+  return [(offset - (rect.west - frame.rotateLon)) / rect.width, (dMercator - (rect.top - chartY(frame.rotateLat))) / rect.height]
+}
+
+/* The night. */
+
+/** The night side starts to darken where the sun sets, its upper edge on the horizon with refraction, in degrees below. */
+export const DUSK_FROM = 0.83
+/** And is fully dark where astronomical twilight ends. */
+export const DUSK_TO = 18
+/**
+ * How much of the chart's colour full night takes away, towards `NIGHT_COLOUR`. The 48 thin circles that drew the
+ * night before were each to take a 48th of 0.4, but each was rounded to whole levels of colour as it was laid, and
+ * together they came to about 0.415 over the chart's colours, measured on it.
+ */
+export const NIGHT_DARKNESS = 0.415
+/** The colour the night darkens towards, 0 to 255. */
+export const NIGHT_COLOUR = [4, 10, 24] as const
+
+/** The sun's height in degrees at a place, from the place's latitude, its longitude east of the sun's, and the sun's latitude. */
+export function sunHeight(lat: number, eastOfSun: number, sunLat: number): number {
+  const sin = Math.sin(lat * RADIANS) * Math.sin(sunLat * RADIANS) + Math.cos(lat * RADIANS) * Math.cos(sunLat * RADIANS) * Math.cos(eastOfSun * RADIANS)
+  return Math.asin(Math.max(-1, Math.min(1, sin))) / RADIANS
+}
+
+/**
+ * How dark the night lies over the chart where the sun is at a height, as the opacity of `NIGHT_COLOUR` laid over it:
+ * none by day, deepening smoothly from sunset, as many thin layers each too slight to be seen would, to
+ * `NIGHT_DARKNESS` at the end of astronomical twilight. The night's shader (`globeGl.ts`) does the same.
+ */
+export function nightDepth(sunHeightDegrees: number): number {
+  const into = Math.min(1, Math.max(0, (-sunHeightDegrees - DUSK_FROM) / (DUSK_TO - DUSK_FROM)))
+  return 1 - (1 - NIGHT_DARKNESS) ** into
+}
+
+/* The land's shape, as pictures of the chart in its own Mercator made on the GPU (`globeGl.ts`). */
+
+/** A tile of the land's shape is this many texels square, with a texel's edge of its neighbours' all round. */
+export const MASK_TILE = 1024
+export const MASK_GUTTER = 1
+const MASK_INNER = MASK_TILE - 2 * MASK_GUTTER
+const MASK_TOP = chartY(CHART_NORTH)
+/** The coarsest and finest levels, as powers of two texels to a degree. */
+const MASK_LEVELS = { coarsest: 3, finest: 20 }
+
+/** The level of tiles for a view showing this many of the canvas's own pixels to a degree: a texel to about a pixel. */
+export function maskLevel(pixelsPerDegree: number): number {
+  return Math.min(MASK_LEVELS.finest, Math.max(MASK_LEVELS.coarsest, Math.round(Math.log2(pixelsPerDegree))))
+}
+
+/** A level's tiles: the degrees (of chart longitude, and of Mercator) each covers, and how many cover the chart. */
+export function maskGrid(level: number): { span: number; cols: number; rows: number } {
+  const span = MASK_INNER / 2 ** level
+  return { span, cols: Math.ceil((CHART_EAST - CHART_WEST) / span), rows: Math.ceil((chartY(CHART_SOUTH) - MASK_TOP) / span) }
+}
+
+/** The tile of a level a place lies in, by its chart longitude and its Mercator ordinate (`chartY`). */
+export function maskTileAt(level: number, lon: number, mercatorY: number): { col: number; row: number } {
+  const { span } = maskGrid(level)
+  return { col: Math.floor((lon - CHART_WEST) / span), row: Math.floor((mercatorY - MASK_TOP) / span) }
+}
+
+/** Where a tile lies, in chart longitude and Mercator degrees, without its edge. */
+export function maskRect(level: number, col: number, row: number): { west: number; top: number; width: number; height: number } {
+  const { span } = maskGrid(level)
+  return { west: CHART_WEST + col * span, top: MASK_TOP + row * span, width: span, height: span }
 }

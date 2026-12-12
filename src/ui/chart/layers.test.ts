@@ -4,7 +4,9 @@ import type { BaseView, ContactView, SquadronView, TaskForceView } from '../../s
 import type { WeatherChart } from '../../sim/chartView.ts'
 import { chartLon } from '../../sim/world/extent.ts'
 import { destination, distanceNmi } from '../../sim/world/geometry.ts'
-import { FAN_DEGREES, REACH_SHARE, UNREPORTED_KNOTS, enemyAirRings, gunRing, lostContactReach, lowVisibility, lowVisibilityText, passageText, polygon, ringPoints, rulerReading, rulerStep, selectionRings, wedgePoints, windAt } from './layers.ts'
+import { FAN_DEGREES, REACH_SHARE, UNREPORTED_KNOTS, enemyAirRings, gunRing, lostContactReach, lowVisibility, lowVisibilityText, passageText, polygon, ringPoints, rulerReading, ringStep, rulerStep, selectionRings, wedgePoints, windAt } from './layers.ts'
+import { reachInView } from './layerDraw.ts'
+import type { Ring } from './layers.ts'
 
 const pearl = { lat: 21.35, lon: -157.95 }
 const wake = { lat: 19.28, lon: 166.65 }
@@ -107,5 +109,28 @@ describe('the chart\'s layers\' geometry', () => {
     expect(areas.map(lowVisibilityText)).toEqual(['Rain · visibility 2 nmi', 'Fog · visibility 0.4 nmi'])
     expect(windAt(weather, { lat: 29, lon: 152 })).toEqual({ knots: 12, from: 90 })
     expect(windAt(weather, { lat: 0, lon: 152 })).toBeUndefined()
+  })
+})
+
+describe('the enemy\'s airfields\' reach', () => {
+  const size = { width: 1440, height: 856 }
+  const ring = (lat: number, lon: number): Ring => ({ centre: { lat, lon }, nmi: 850, kind: 'enemyAir', label: '' })
+
+  it('is drawn with fewer points the smaller it is on the canvas, and never fewer than it was', () => {
+    expect(ringStep(100)).toBeGreaterThan(ringStep(1000))
+    expect(ringStep(1e7)).toBe(2)
+    expect(ringStep(1)).toBeLessThanOrEqual(10)
+  })
+
+  it('leaves out close in on the globe the rings wholly beyond the view, and fills the view inside one', () => {
+    const view = { camera: { lat: 10, lon: 140, scale: 1200 }, size, blend: 1 }
+    const near = ring(12, 141)
+    const edge = ring(10, 140 + 850 / 60)
+    const far = ring(40, 170)
+    expect(reachInView(view, [edge, far], 0.15)).toEqual({ shown: [edge], covered: false })
+    expect(reachInView(view, [edge, near, far], 0.15).covered).toBe(true)
+    // Far out, and flat, every ring is drawn.
+    expect(reachInView({ ...view, camera: { ...view.camera, scale: 9 } }, [far], 20).shown).toEqual([far])
+    expect(reachInView({ ...view, blend: 0 }, [far], 0.15).shown).toEqual([far])
   })
 })
