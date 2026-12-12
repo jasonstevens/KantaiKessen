@@ -3847,3 +3847,45 @@ button.manual-entry.to-come {
     border-bottom: 1px solid var(--well);
   }
 }
+
+.keys-table {
+  display: block;
+  margin: 0;
+}
+
+.keys-table > div {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 12px;
+  align-items: baseline;
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(91, 100, 109, 0.35);
+}
+
+.keys-table dd {
+  color: var(--ink-dim);
+}
+
+.keys-card {
+  position: fixed;
+  z-index: 30;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(460px, calc(100vw - 32px));
+  padding: 14px 18px 12px;
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+
+.keys-card h2 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+
+.keys-card .hint {
+  margin-top: 10px;
+}

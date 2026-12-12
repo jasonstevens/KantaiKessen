@@ -1,11 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import { GLOSSARY, type GlossaryId } from '../glossary.ts'
 import { showMe } from '../showMe.ts'
+import { isKey } from '../keys.ts'
+import { KeysTable } from '../KeysTable.tsx'
 import { MANUAL_CONTENT, type ManualShowMe } from './content.tsx'
 import { GROUP_LABELS, MANUAL_GROUPS, MANUAL_PAGES, MANUAL_PAGE_IDS, type ManualPageEntry, type ManualPageId } from './pages.ts'
 
-/** The manual's own page of every game word, after the others in its index. */
-export type ManualPlace = ManualPageId | 'glossary'
+/** The manual's own pages of every game word and every key, after the others in its index. */
+export type ManualPlace = ManualPageId | 'glossary' | 'keys'
+
+const REFERENCE_TITLES = { glossary: 'Glossary', keys: 'Keys' } as const
 
 interface FieldManualProps {
   place: ManualPlace
@@ -45,7 +49,7 @@ export function FieldManual({ place, onPlace, folded, onFold, onClose }: FieldMa
   }, [folded])
 
   if (folded) {
-    const title = place === 'glossary' ? 'Glossary' : MANUAL_PAGES[place].title
+    const title = place === 'glossary' || place === 'keys' ? REFERENCE_TITLES[place] : MANUAL_PAGES[place].title
     return (
       <div className="manual-tab" role="region" aria-label="Field Manual, folded">
         <button type="button" className="link" onClick={() => onFold(false)}>Field Manual · {title}</button>
@@ -77,7 +81,7 @@ export function FieldManual({ place, onPlace, folded, onFold, onClose }: FieldMa
       aria-label="Field Manual"
       tabIndex={-1}
       onKeyDown={event => {
-        if (event.key !== 'Escape') return
+        if (!isKey('close', event.nativeEvent)) return
         event.stopPropagation()
         if (query) setQuery('')
         else onClose()
@@ -117,13 +121,15 @@ export function FieldManual({ place, onPlace, folded, onFold, onClose }: FieldMa
           {!query && (
             <div>
               <h3>Reference</h3>
-              <button type="button" className="manual-entry" aria-current={place === 'glossary' ? 'page' : undefined} onClick={() => onPlace('glossary')}>Glossary</button>
+              {(['glossary', 'keys'] as const).map(each => (
+                <button key={each} type="button" className="manual-entry" aria-current={place === each ? 'page' : undefined} onClick={() => onPlace(each)}>{REFERENCE_TITLES[each]}</button>
+              ))}
             </div>
           )}
           {query && pages.length === 0 && terms.length === 0 && <p className="hint">Nothing in the manual for “{query}”.</p>}
         </nav>
         <div ref={body} className="manual-page">
-          {place === 'glossary' ? <Glossary /> : <Page id={place} missing={missing?.place === place ? missing.item : undefined} onShow={show} onPlace={onPlace} />}
+          {place === 'glossary' ? <Glossary /> : place === 'keys' ? <Keys /> : <Page id={place} missing={missing?.place === place ? missing.item : undefined} onShow={show} onPlace={onPlace} />}
         </div>
       </div>
     </section>
@@ -181,6 +187,16 @@ function Page({ id, missing, onShow, onPlace }: { id: ManualPageId; missing: Man
           )}
         </>
       )}
+    </article>
+  )
+}
+
+function Keys() {
+  return (
+    <article>
+      <p className="manual-group">Reference</p>
+      <h2>Keys</h2>
+      <KeysTable />
     </article>
   )
 }

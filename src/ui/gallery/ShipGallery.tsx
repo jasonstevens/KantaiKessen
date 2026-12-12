@@ -12,6 +12,7 @@ import { ShipTypeSymbol } from '../symbols/ShipTypeSymbol.tsx'
 import { departuresOf } from '../chart/ships/departures.ts'
 import { Overhead, recordFor, type Underlay } from './Overhead.tsx'
 import { type ClassEntry, type CraftEntry, type Entry, type Plan, formatDay, plansOf, registerOf, searchFor, shipsOf, titleOf } from './register.ts'
+import { isKey } from '../help/keys.ts'
 import { tip } from '../help/tip.ts'
 
 const PLANS = plansOf(readme)
@@ -54,7 +55,7 @@ export function ShipGallery({ onClose }: ShipGalleryProps) {
   // Escape closes it, as it does a dialog.
   useEffect(() => {
     const onKey = (event: KeyboardEvent): void => {
-      if (event.key === 'Escape') onClose()
+      if (isKey('close', event)) onClose()
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)

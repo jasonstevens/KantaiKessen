@@ -7,6 +7,7 @@ import { ShipTypeSymbol } from '../symbols/ShipTypeSymbol.tsx'
 import { StaffMark } from '../symbols/StaffMark.tsx'
 import { forceTitle, shipTitle } from '../panels/ShipList.tsx'
 import { FORCE_GROUP_LABELS, FORCE_GROUP_ORDER, forceGroup } from './forceGroups.ts'
+import { isKey } from '../help/keys.ts'
 import { tip } from '../help/tip.ts'
 
 interface ForcesTreeProps {
@@ -118,7 +119,7 @@ export function ForcesTree({ view, selectedId, selectedBaseId, onTaskForce, onBa
         value={typed}
         onChange={event => setTyped(event.target.value)}
         onKeyDown={event => {
-          if (event.key === 'Escape') setTyped('')
+          if (isKey('close', event.nativeEvent)) setTyped('')
         }}
       />
         <button type="button" className="forces-fold" aria-label="Keep the list open" {...tip(pinned ? 'Kept open: click to let it fold away while something is selected' : 'Keep the list open while something is selected')} aria-pressed={pinned} onClick={() => onPin(!pinned)}><Glyph d="M9 4h6l-1 6l3 3H7l3-3ZM12 13v7" /></button>

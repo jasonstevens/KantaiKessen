@@ -1,4 +1,4 @@
-import { type ReactNode, Suspense, lazy, useEffect, useState } from 'react'
+import { type ReactNode, Suspense, lazy, useEffect, useRef, useState } from 'react'
 import type { FlotillaView, MessageView, ShipView, TaskForceView } from '../sim/view.ts'
 import type { Position } from '../sim/world/geometry.ts'
 import { COMPRESSIONS } from '../worker/protocol.ts'
@@ -31,11 +31,15 @@ import { HelpProvider } from './help/HelpContext.tsx'
 import { FieldManual, type ManualPlace } from './help/manual/FieldManual.tsx'
 import type { ManualPageId } from './help/manual/pages.ts'
 import { pageUnderPointer } from './help/TooltipLayer.tsx'
+import { isKey, typing } from './help/keys.ts'
+import { KeysCard } from './help/KeysTable.tsx'
 import { SettingsDialog } from './shell/SettingsDialog.tsx'
 
 const NO_FLOTILLAS: readonly FlotillaView[] = []
 /** Where the browser keeps "Keep the list open". */
 const FORCES_KEY = 'kantai-kessen.forces'
+/** "?" held this long shows the keys card; let go sooner, it opens the Field Manual. */
+const HOLD_MS = 350
 /** The gallery and the data it reads come only when it is opened. */
 const ShipGallery = lazy(() => import('./gallery/ShipGallery.tsx').then(module => ({ default: module.ShipGallery })))
 
@@ -62,6 +66,8 @@ export function App() {
   const [manual, setManual] = useState<{ place: ManualPlace; folded: boolean }>()
   /** The page it was last at, where it opens again when nothing on screen names one. */
   const [lastPlace, setLastPlace] = useState<ManualPlace>('clock')
+  /** The keys card, up while "?" is held. */
+  const [keysCard, setKeysCard] = useState(false)
   /** The task forces there were when one was formed or detached, so the new one can be selected when it appears. */
   const [formedAmong, setFormedAmong] = useState<number[]>()
   /** Where the chart was last asked to centre, with a count so the same place can be asked for again. */
@@ -85,14 +91,14 @@ export function App() {
   // Space pauses; plus and minus change compression. Not while typing in a field or a dialog.
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement || dialog || !view) return
+      if (typing(event) || dialog || !view) return
       const index = COMPRESSIONS.indexOf(compression)
-      if (event.key === ' ') {
+      if (isKey('pause', event)) {
         event.preventDefault()
         setPaused(!paused)
-      } else if ((event.key === '+' || event.key === '=') && index < COMPRESSIONS.length - 1) {
+      } else if (isKey('faster', event) && index < COMPRESSIONS.length - 1) {
         setCompression(COMPRESSIONS[index + 1]!)
-      } else if (event.key === '-' && index > 0) {
+      } else if (isKey('slower', event) && index > 0) {
         setCompression(COMPRESSIONS[index - 1]!)
       }
     }
@@ -100,18 +106,49 @@ export function App() {
     return () => window.removeEventListener('keydown', onKey)
   }, [paused, compression, dialog, view, setPaused, setCompression])
 
-  // "?" or F1 opens the Field Manual at the page of what is under the pointer, or of the panel open, or where it was
-  // left; pressed with the manual open, it closes it. Not while typing in a field.
+  // F1, or "?" tapped, opens the Field Manual at the page of what is under the pointer, or of the panel open, or where
+  // it was left; "?" tapped with the manual open closes it. "?" held shows the keys card until it is let go. Not
+  // while typing in a field.
+  const held = useRef<{ timer: number; shown: boolean }>(undefined)
   useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if (event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement || event.target instanceof HTMLTextAreaElement) return
-      if (event.key !== '?' && event.key !== 'F1') return
-      event.preventDefault()
-      if (manual && !manual.folded && event.key === '?') setManual(undefined)
+    const onDown = (event: KeyboardEvent) => {
+      if (typing(event) || dialog) return
+      if (isKey('manual', event) && !isKey('keysCard', event)) {
+        event.preventDefault()
+        openManual(pageUnderPointer() ?? contextPage())
+      } else if (isKey('keysCard', event)) {
+        event.preventDefault()
+        if (event.repeat || held.current) return
+        const press = { timer: window.setTimeout(() => {
+          press.shown = true
+          setKeysCard(true)
+        }, HOLD_MS), shown: false }
+        held.current = press
+      }
+    }
+    // Shift may be let go before the "?" key, which then comes up as "/".
+    const onUp = (event: KeyboardEvent) => {
+      const press = held.current
+      if (!press || !['?', '/', 'Shift'].includes(event.key)) return
+      held.current = undefined
+      window.clearTimeout(press.timer)
+      if (press.shown) setKeysCard(false)
+      else if (manual && !manual.folded) setManual(undefined)
       else openManual(pageUnderPointer() ?? contextPage())
     }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    const onBlur = () => {
+      if (held.current) window.clearTimeout(held.current.timer)
+      held.current = undefined
+      setKeysCard(false)
+    }
+    window.addEventListener('keydown', onDown)
+    window.addEventListener('keyup', onUp)
+    window.addEventListener('blur', onBlur)
+    return () => {
+      window.removeEventListener('keydown', onDown)
+      window.removeEventListener('keyup', onUp)
+      window.removeEventListener('blur', onBlur)
+    }
   })
 
   // A task force just formed is selected as soon as the simulation shows it.
@@ -530,6 +567,7 @@ export function App() {
           onClose={() => setManual(undefined)}
         />
       )}
+      {keysCard && <KeysCard />}
       {dialog === 'settings' && <SettingsDialog onClose={() => setDialog(undefined)} />}
       {dialog === 'alerts' && <AlertSettingsDialog settings={sim.alertSettings} onChange={sim.setAlertSettings} onClose={() => setDialog(undefined)} />}
       {dialog === 'newWar' && <NewWarDialog scenarios={sim.scenarios} onClose={() => setDialog(undefined)} onStart={startWar} />}

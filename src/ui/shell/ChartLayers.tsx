@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { FunctionIcon } from '../symbols/FunctionIcon.tsx'
 import { Switch } from '../symbols/Switch.tsx'
+import { GAME_KEYS, isKey } from '../help/keys.ts'
 import { tip } from '../help/tip.ts'
 
 /**
@@ -57,7 +58,7 @@ export function ChartLayers({ shown, onShow, measuring, onMeasuring }: ChartLaye
   useEffect(() => {
     if (!open && !measuring) return
     const onKey = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return
+      if (!isKey('close', event)) return
       // The panel first, then the ruler.
       if (open) setOpen(false)
       else onMeasuring(false)
@@ -101,7 +102,7 @@ export function ChartLayers({ shown, onShow, measuring, onMeasuring }: ChartLaye
           </div>
         )}
       </div>
-      <button type="button" {...tip('Ruler', { line: 'Drag on the chart to measure a distance and bearing.', page: 'chart', keys: 'Esc to stop' })} aria-label="Ruler" aria-pressed={measuring} onClick={() => onMeasuring(!measuring)}>
+      <button type="button" {...tip('Ruler', { line: 'Drag on the chart to measure a distance and bearing.', page: 'chart', keys: `${GAME_KEYS.close.shown} to stop` })} aria-label="Ruler" aria-pressed={measuring} onClick={() => onMeasuring(!measuring)}>
         <FunctionIcon name="ruler" height={20} />
       </button>
     </div>

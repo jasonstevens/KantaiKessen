@@ -45,3 +45,17 @@ describe('the Field Manual', () => {
     }
   })
 })
+
+describe('the keys', () => {
+  it('are tested only through the one list, except Enter in a field', () => {
+    const walk = (directory: string): string[] =>
+      readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
+        const path = join(directory, entry.name)
+        if (entry.isDirectory()) return walk(path)
+        return /\.tsx?$/.test(entry.name) && !entry.name.endsWith('.test.ts') ? [path] : []
+      })
+    for (const path of walk('src/ui')) {
+      for (const match of readFileSync(path, 'utf8').matchAll(/event\.key\s*[!=]==\s*'([^']+)'/g)) expect(match[1], path).toBe('Enter')
+    }
+  })
+})

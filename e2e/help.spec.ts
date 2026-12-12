@@ -66,3 +66,24 @@ test('tooltips explain, "?" opens the Field Manual at the page, and "Show me" po
   await expect(manual.getByRole('heading', { name: 'Task forces', level: 2 })).toBeVisible()
   await expect(manual).toContainText('still to be written')
 })
+
+test('"?" held shows the keys card until let go; tapped, it opens the Field Manual', async ({ page }) => {
+  const world = loadWorld()
+  const state = airBenchState(world, 1, AIR_BENCHES.midway!)
+  state.human = 'allies'
+  await loadWar(page, state, 'allies', 'Midway')
+
+  const card = page.getByRole('region', { name: 'Keys' })
+  await page.keyboard.down('?')
+  await expect(card).toBeVisible()
+  await expect(card).toContainText('Stop or start the clock')
+  if (shots) await card.screenshot({ path: `${shots}/help-keys.png` })
+  await page.keyboard.up('?')
+  await expect(card).toBeHidden()
+  await expect(page.getByRole('dialog', { name: 'Field Manual' })).toBeHidden()
+
+  await page.keyboard.press('?')
+  await expect(page.getByRole('dialog', { name: 'Field Manual' })).toBeVisible()
+  await page.keyboard.press('?')
+  await expect(page.getByRole('dialog', { name: 'Field Manual' })).toBeHidden()
+})

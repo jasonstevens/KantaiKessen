@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useHints } from './hints.ts'
+import { isKey } from './keys.ts'
 import { MANUAL_PAGES, type ManualPageId } from './manual/pages.ts'
 
 /** The pointer rests this long on a control before its tooltip shows; moving on to the next within the second, at once. */
@@ -81,7 +82,7 @@ export function TooltipLayer() {
       if (element && element.matches(':focus-visible')) show(element, true)
     }
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') hide()
+      if (isKey('close', event)) hide()
     }
     // Only a scroll that carries the control away: the message log scrolls by itself as messages come in.
     const onScroll = (event: Event) => {
