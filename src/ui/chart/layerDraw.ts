@@ -410,10 +410,18 @@ interface WeatherPicture {
   /** The picture before it is softened. */
   sharp: HTMLCanvasElement
   picture: HTMLCanvasElement
-  areas: ReturnType<typeof lowVisibility>
 }
 
 let weatherPicture: WeatherPicture | undefined
+
+/** The weather's areas of rain and fog: kept while the weather is the same. */
+let weatherAreas: { key: string; areas: LowVisibility[] } | undefined
+
+function areasOf(weather: WeatherChart): LowVisibility[] {
+  const key = fingerprint(weather)
+  if (weatherAreas?.key !== key) weatherAreas = { key, areas: lowVisibility(weather) }
+  return weatherAreas.areas
+}
 
 /** A quick fingerprint of a weather grid, so a new war's weather for the same hour is told from the last one's. */
 function fingerprint(weather: WeatherChart): string {
@@ -521,7 +529,7 @@ function pictureOf(weather: WeatherChart): WeatherPicture {
   soft.filter = `blur(${PICTURE_BLUR}px)`
   soft.drawImage(sharp, 0, 0)
   soft.filter = 'none'
-  weatherPicture = { key, sharp, picture, areas: lowVisibility(weather) }
+  weatherPicture = { key, sharp, picture }
   return weatherPicture
 }
 
@@ -580,10 +588,10 @@ const weight = (area: LowVisibility): number => area.cells / Math.max(0.5, area.
 /**
  * The weather's words and arrows, drawn sharp over the night: a name on the few areas of rain or fog in view that
  * matter most (the worst to see in, the largest), well apart, written with the chart's other names after all of
- * them; and wind arrows on a regular grid with the speed in knots beside each, clear of those names.
+ * them; and wind arrows on a regular grid with the speed in knots beside each, clear of those names. Each has a
+ * switch of its own ("Weather labels", "Wind").
  */
-export function drawWeatherMarks(context: CanvasRenderingContext2D, view: ChartView, weather: WeatherChart, bounds: { west: number; east: number; south: number; north: number }, names: LayerName[]): void {
-  const picture = pictureOf(weather)
+export function drawWeatherMarks(context: CanvasRenderingContext2D, view: ChartView, weather: WeatherChart, bounds: { west: number; east: number; south: number; north: number }, names: LayerName[], show: { labels: boolean; wind: boolean }): void {
   const project = projector(view)
   const { width, height } = view.size
   const taken: { left: number; right: number; top: number; bottom: number }[] = []
@@ -592,7 +600,7 @@ export function drawWeatherMarks(context: CanvasRenderingContext2D, view: ChartV
   context.font = font
   const named: { x: number; y: number }[] = []
   // Those whose whole name fits on the canvas.
-  const inView = picture.areas
+  const inView = (show.labels ? areasOf(weather) : [])
     .filter(area => area.cells >= LABELLED_CELLS)
     .map(area => {
       const text = lowVisibilityText(area)
@@ -607,6 +615,7 @@ export function drawWeatherMarks(context: CanvasRenderingContext2D, view: ChartV
     taken.push({ left: at.x - wide / 2 - 3, right: at.x + wide / 2 + 3, top: at.y - 9, bottom: at.y + 6 })
     names.push({ text, x: at.x, y: at.y + 4, font, rank: WEATHER_NAME_RANK, centre: true })
   }
+  if (!show.wind) return
   const step = WIND_STEPS.find(each => each * view.camera.scale >= WIND_PIXELS) ?? 20
   context.font = '9px system-ui, sans-serif'
   context.lineWidth = 1.2

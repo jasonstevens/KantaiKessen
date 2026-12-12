@@ -22,7 +22,7 @@ import { SetupScreen } from './setup/SetupScreen.tsx'
 import type { WarChosen } from './setup/WarChoice.tsx'
 import { AlertSettingsDialog } from './shell/AlertSettingsDialog.tsx'
 import { Alerts } from './shell/Alerts.tsx'
-import { CHART_LAYERS, type ChartLayer, ChartLayers } from './shell/ChartLayers.tsx'
+import { type ChartLayer, ChartLayers, DEFAULT_LAYERS } from './shell/ChartLayers.tsx'
 import { ForcesTree } from './shell/ForcesTree.tsx'
 import { MessageLog } from './shell/MessageLog.tsx'
 import { StaffSettings } from './shell/StaffSettings.tsx'
@@ -62,7 +62,7 @@ export function App() {
   const [sheet, setSheet] = useState<TaskForceFunction>()
   /** The ending the player has closed the dialog on, by its time. */
   const [endSeen, setEndSeen] = useState<number>()
-  const [layers, setLayers] = useState<ReadonlySet<ChartLayer>>(new Set(CHART_LAYERS))
+  const [layers, setLayers] = useState<ReadonlySet<ChartLayer>>(new Set(DEFAULT_LAYERS))
   /** "Ruler": a drag on the chart measures instead of moving it. */
   const [measuring, setMeasuring] = useState(false)
   const [dialog, setDialog] = useState<'alerts' | 'gallery' | 'save' | 'load' | 'newWar' | 'settings'>()
