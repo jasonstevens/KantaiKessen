@@ -9,7 +9,7 @@ import type { SimState, World } from './state.ts'
 import type { Side } from './unit/taskForce.ts'
 import { CHART_EAST, CHART_NORTH, CHART_SOUTH, CHART_WEST, fromChartLon } from './world/extent.ts'
 import { type Position, distanceNmi } from './world/geometry.ts'
-import { CLOUD_KINDS, weatherAt } from './world/weather.ts'
+import { CLOUD_KINDS, type FrontLow, chartWeatherAt, frontLows } from './world/weather.ts'
 import { TROPICAL_STORM_KNOTS, typhoonsAt } from './world/typhoons.ts'
 
 /**
@@ -113,7 +113,17 @@ export interface WeatherChart {
   kind: Uint8Array
   /** The tropical storms and typhoons there are (34 knots and more), which the chart draws round their eyes. */
   storms: StormMark[]
+  /** How much of each point's cumulus is a cold sector's open cells, 0 to 255. */
+  open: Uint8Array
+  /**
+   * The lows whose cold fronts the chart draws as lines, finer than its grid: `cloud` and `kind` leave their bands
+   * out, and the chart adds them as the war does (`coldFront`).
+   */
+  fronts: FrontMark[]
 }
+
+/** A low with a cold front, as the chart draws its band. */
+export type FrontMark = FrontLow & { id: string }
 
 /** A tropical storm or typhoon as the chart draws it. */
 export interface StormMark {
@@ -160,18 +170,21 @@ export function weatherChart(seed: number, time: SimTime): WeatherChart {
     windKnots: new Uint8Array(cols * rows),
     windFrom: new Uint8Array(cols * rows),
     kind: new Uint8Array(cols * rows),
+    open: new Uint8Array(cols * rows),
+    fronts: frontLows(seed, hour),
     storms: typhoonsAt(seed, hour).filter(typhoon => typhoon.windKnots >= TROPICAL_STORM_KNOTS).map(typhoon => ({ id: typhoon.id, lat: typhoon.lat, lon: typhoon.lon, windKnots: Math.round(typhoon.windKnots), eyeNmi: typhoon.eyeNmi, maxWindNmi: typhoon.maxWindNmi, galeNmi: typhoon.galeNmi, cloudNmi: typhoon.cloudNmi, hemisphere: typhoon.hemisphere })),
   }
   for (let row = 0; row < rows; row++) {
     for (let col = 0; col < cols; col++) {
-      const weather = weatherAt(seed, hour, { lat: CHART_NORTH - row * step, lon: fromChartLon(CHART_WEST + col * step) })
+      const { weather, under, kindUnder, open } = chartWeatherAt(seed, hour, { lat: CHART_NORTH - row * step, lon: fromChartLon(CHART_WEST + col * step) })
       const at = row * cols + col
-      chart.cloud[at] = Math.round(weather.cloud * 255)
+      chart.cloud[at] = Math.round(under * 255)
+      chart.open[at] = Math.round(open * 255)
       chart.visibility[at] = Math.min(255, Math.round(weather.visibilityNmi * 10))
       chart.wet[at] = weather.fog ? 2 : weather.rain ? 1 : 0
       chart.windKnots[at] = Math.min(255, weather.windKnots)
       chart.windFrom[at] = Math.round(weather.windFrom / 2) % 180
-      chart.kind[at] = CLOUD_KINDS.indexOf(weather.kind)
+      chart.kind[at] = CLOUD_KINDS.indexOf(kindUnder)
     }
   }
   weatherKept.push({ seed, time: hour, chart })

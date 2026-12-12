@@ -97,8 +97,11 @@ describe('the weather', () => {
       const time = START + day * 86400
       for (const system of systemsAt(4, time)) {
         if (system.envelope < 0.8) continue
-        const cos = Math.cos((system.lat * Math.PI) / 180)
-        const at = (east: number, poleward: number) => ({ lat: system.lat + system.hemisphere * poleward * system.size, lon: fromChartLon(system.lon + (east * system.size) / cos) })
+        // East in spreads at the place's own latitude, as the low lays its fronts.
+        const at = (east: number, poleward: number) => {
+          const lat = system.lat + system.hemisphere * poleward * system.size
+          return { lat, lon: fromChartLon(system.lon + (east * system.size) / Math.cos((lat * Math.PI) / 180)) }
+        }
         if (system.kind === 'low' && system.age > 0.3) {
           // On the cold front, a spread and more south-east of the centre; and well behind it, to the west.
           const front = weatherAt(4, time, at(0.8 - 0.45 * 1.2 + 0.05 * 1.44, -1.2))

@@ -152,6 +152,64 @@ interface Cover {
   rainKind?: CloudKind
   /** How much the warm sector's moist air lies over the place, for drizzle and fog. */
   moist: number
+  /** The cold fronts' cloud, added over the rest once it is all laid (`frontCloud`), so the chart can draw it as a line. */
+  front: number
+  /** How much dry air is drawn in behind a low's cold front and round its centre, clearing the sky. */
+  dry: number
+  /** How much a cold sector's air is over the place, whose showery cumulus stands in open cells. */
+  open: number
+}
+
+/** A low's cold front as the chart draws it: the low's centre, spread and hemisphere, and how grown its fronts are. */
+export interface FrontLow {
+  lat: number
+  /** Chart longitude. */
+  lon: number
+  /** Its spread, in degrees of latitude. */
+  size: number
+  hemisphere: 1 | -1
+  /** How grown its fronts are, 0 to 1. */
+  fronts: number
+}
+
+/** The cold front's cloud band's half-width, in degrees: its standard deviation across the front, finer than the chart's grid. */
+export const FRONT_WIDTH = 0.6
+
+/** A front's cloud and shield firmed up: thin at the fringe, solid over most of it, so its edge is a clear line. */
+function firm(value: number): number {
+  return smooth(0.22, 0.62, value)
+}
+
+/** Where a low's cold front runs, east of its centre in spreads, at `y` spreads poleward of it. */
+function frontAt(y: number): number {
+  return 0.8 + 0.45 * y + 0.05 * y * y
+}
+
+/**
+ * A low's cold front at a place: how far across it the place is, in degrees east of its line, and the cloud of its
+ * band there, 0 to 0.96. The chart's shader works out the same (`cloudMaths.ts`, `frontCloud`), so its line is drawn
+ * where the war has it, finer than the weather's grid.
+ */
+export function coldFront(low: FrontLow, lat: number, lon: number): { off: number; cloud: number } {
+  const cos = Math.cos((lat * Math.PI) / 180)
+  const x = ((lon - low.lon) * cos) / low.size
+  const y = (low.hemisphere * (lat - low.lat)) / low.size
+  if (y >= 0.1 || y <= -3.2 || Math.abs(x) > 4.5) return { off: Infinity, cloud: 0 }
+  const off = (x - frontAt(y)) * low.size
+  const band = Math.exp(-(off * off) / (2 * FRONT_WIDTH * FRONT_WIDTH)) * (1 - smooth(2.3, 3.1, -y)) * low.fronts
+  return { off, cloud: 0.96 * firm(band) }
+}
+
+/** How grown a low's fronts are: they form as it deepens, after the first part of its life. */
+function frontsOf(low: System): number {
+  return low.envelope * smooth(0.08, 0.3, low.age)
+}
+
+/** The lows' cold fronts at a time, for the chart. */
+export function frontLows(seed: number, time: SimTime): (FrontLow & { id: string })[] {
+  return systemsAt(seed, time)
+    .filter(system => system.kind === 'low' && frontsOf(system) > 0)
+    .map(low => ({ id: low.id, lat: low.lat, lon: low.lon, size: low.size, hemisphere: low.hemisphere, fronts: frontsOf(low) }))
 }
 
 function add(cover: Cover, amount: number, kind: CloudKind): void {
@@ -164,40 +222,44 @@ function add(cover: Cover, amount: number, kind: CloudKind): void {
 }
 
 /**
- * A low's fronts and cloud: the shield about its centre, the cold front trailing equatorward with showers behind it,
- * the warm sector's low cloud, the warm front's rain and the cirrus ahead of it. In the low's own frame, x east and y
- * poleward in its spreads, so the south's lows are the north's in a mirror.
+ * A low's fronts and cloud, the comma seen from orbit: the shield about its centre and poleward of it curling round
+ * to the west (the comma's head), the cold front trailing equatorward as a narrow band with a dry slot of clear air
+ * behind it curling into the centre, the cold air's showers in open cells beyond, the warm sector's low cloud, the
+ * warm front's rain and the cirrus ahead of it. In the low's own frame, x east and y poleward in its spreads, so the
+ * south's lows are the north's in a mirror.
  */
 function lowCover(cover: Cover, low: System, lat: number, lon: number, cos: number, rainChance: number, showerChance: number): void {
   const x = ((lon - low.lon) * cos) / low.size
   const y = (low.hemisphere * (lat - low.lat)) / low.size
   if (Math.abs(x) > 4.5 || Math.abs(y) > 4) return
   const strength = low.envelope
-  const fronts = strength * smooth(0.08, 0.3, low.age)
-  // The shield about the centre and poleward of it: the comma's head.
-  const shield = Math.exp(-((x - 0.25) ** 2 + (y - 0.3) ** 2) / (2 * 0.75 * 0.75)) * strength
-  add(cover, 0.98 * shield, 'frontal')
+  const fronts = frontsOf(low)
+  // The shield about the centre and poleward of it, curling round to the west and south of the centre: the comma's head.
+  const head = Math.exp(-((x - 0.15) ** 2 + (y - 0.55) ** 2) / (2 * 0.7 * 0.7))
+  const curl = 0.97 * Math.exp(-((x + 0.75) ** 2 + (y - 0.1) ** 2) / (2 * 0.4 * 0.4))
+  const hookEnd = 0.9 * Math.exp(-((x + 0.55) ** 2 + (y + 0.45) ** 2) / (2 * 0.3 * 0.3))
+  const shield = Math.max(head, curl, hookEnd) * strength
+  add(cover, 0.98 * firm(shield), 'frontal')
   if (shield > 0.5 && rainChance < 0.55 * shield) {
     cover.rain = true
     cover.rainKind = 'frontal'
   }
-  // The cold front, from the triple point east of the centre round to the south-west, a band about a degree wide.
-  const frontX = 0.8 + 0.45 * y + 0.05 * y * y
+  // The cold front, from the triple point east of the centre round to the south-west, a narrow band: its cloud is
+  // added once the rest is laid, so the chart can draw it as a line.
+  const frontX = frontAt(y)
   const warmY = -0.1 + 0.3 * Math.max(0, x - 0.8)
-  if (y < 0.1 && y > -3.2) {
-    const off = (x - frontX) * low.size
-    const band = Math.exp(-(off * off) / (2 * 0.9 * 0.9)) * (1 - smooth(2.3, 3.1, -y)) * fronts
-    add(cover, 0.96 * band, 'frontal')
-    if (band > 0.45 && Math.abs(off) < 0.7 && rainChance < 0.75) {
-      cover.rain = true
-      cover.rainKind = 'frontal'
-    }
+  const front = coldFront({ lat: low.lat, lon: low.lon, size: low.size, hemisphere: low.hemisphere, fronts }, lat, lon)
+  cover.front = 1 - (1 - cover.front) * (1 - front.cloud)
+  if (front.cloud > 0.3 && Math.abs(front.off) < 0.5 && rainChance < 0.75) {
+    cover.rain = true
+    cover.rainKind = 'frontal'
   }
   // Its fronts' air masses reach about a spread and a half from the centre, and fade to nothing within its box.
   const near = Math.exp(-(x * x + y * y) / (2 * 1.6 * 1.6)) * (1 - smooth(3.2, 4.4, Math.abs(x))) * (1 - smooth(2.8, 3.9, Math.abs(y)))
   // Behind the cold front, the cold air's showery cumulus.
   const cold = smooth(0, 1.2, frontX - x) * near * fronts
   add(cover, 0.55 * cold, 'showers')
+  cover.open = Math.max(cover.open, cold)
   if (cold > 0.35 && showerChance < 0.16 * cold) {
     cover.rain = true
     cover.rainKind = 'showers'
@@ -218,6 +280,10 @@ function lowCover(cover: Cover, low: System, lat: number, lon: number, cos: numb
     const cirrus = Math.exp(-((ahead - 0.4) ** 2) / (2 * 1.1 * 1.1)) * smooth(1.6, 2.4, x) * (1 - smooth(3.4, 4.3, x)) * fronts
     add(cover, 0.5 * cirrus, 'cirrus')
   }
+  // Dry air drawn down behind the cold front and curled into the centre: the comma's notch, the dry slot.
+  const tongue = Math.exp(-((frontX - x - 0.42) ** 2) / (2 * 0.2 * 0.2)) * smooth(-2.6, -1.2, y) * (1 - smooth(0, 0.35, y))
+  const hook = Math.exp(-((x - 0.05) ** 2 + (y + 0.05) ** 2) / (2 * 0.27 * 0.27))
+  cover.dry = Math.max(cover.dry, Math.max(tongue, hook) * fronts)
 }
 
 /** The South Pacific Convergence Zone, from the Solomons south-east past Samoa, strongest in the southern summer. */
@@ -250,10 +316,22 @@ export function fixWeather(weather?: Partial<Weather>): void {
 }
 
 export function weatherAt(seed: number, time: SimTime, at: Position): Weather {
-  return fixed ? { ...seedWeather(seed, time, at), ...fixed } : seedWeather(seed, time, at)
+  const { weather } = seedWeather(seed, time, at)
+  return fixed ? { ...weather, ...fixed } : weather
 }
 
-function seedWeather(seed: number, time: SimTime, at: Position): Weather {
+/**
+ * The weather at a place as the chart's grid carries it: the weather, and besides it the cloud and its kind without
+ * the cold fronts' bands (which the chart draws as lines from `frontLows`, finer than its grid, and adds as the war
+ * does), and how much of a cold sector's open cells is there, 0 to 1.
+ */
+export function chartWeatherAt(seed: number, time: SimTime, at: Position): { weather: Weather; under: number; kindUnder: CloudKind; open: number } {
+  const parts = seedWeather(seed, time, at)
+  if (!fixed) return parts
+  return { ...parts, weather: { ...parts.weather, ...fixed }, under: fixed.cloud ?? parts.under, kindUnder: fixed.kind ?? parts.kindUnder }
+}
+
+function seedWeather(seed: number, time: SimTime, at: Position): { weather: Weather; under: number; kindUnder: CloudKind; open: number } {
   const lat = at.lat
   const lon = chartLon(at.lon)
   const summer = northernSummer(time)
@@ -272,7 +350,7 @@ function seedWeather(seed: number, time: SimTime, at: Position): Weather {
   const veer = even(field(seed, 28, lat, lon, time, 6, 10))
   const jet = even(field(seed, 29, lat, lon, time, 9, 30))
 
-  const cover: Cover = { cloud: 0, kind: 'clear', most: 0, rain: false, moist: 0 }
+  const cover: Cover = { cloud: 0, kind: 'clear', most: 0, rain: false, moist: 0, front: 0, dry: 0, open: 0 }
 
   // The highs clear the sky about them.
   let clearing = 0
@@ -305,6 +383,11 @@ function seedWeather(seed: number, time: SimTime, at: Position): Weather {
   add(cover, 0.42 * Math.exp(-0.5 * ((Math.abs(lat) - (27 + 6 * (1 - winter))) / 5) ** 2) * smooth(0.6, 0.85, jet) * (0.5 + 0.5 * winter), 'cirrus')
   // The lows' fronts and shields.
   for (const system of systems) if (system.kind === 'low') lowCover(cover, system, lat, lon, cos, rainChance, showerChance)
+  // The dry slots clear what lies under them, and no rain falls there.
+  if (cover.dry > 0) {
+    cover.cloud *= 1 - 0.92 * cover.dry
+    if (cover.dry > 0.5 && cover.rain) cover.rain = false
+  }
 
   // The wind the pressure drives, with its gusts and shifts.
   const pressure = pressureAt(systems, lat, lon, time)
@@ -341,14 +424,15 @@ function seedWeather(seed: number, time: SimTime, at: Position): Weather {
       stormShare = Math.max(stormShare, share)
     }
     const growth = smooth(25, 45, typhoon.windKnots)
+    // Overcast out to its dense disc, then falling away quickly: its outer bands are broken, not a sheet.
     const dense = 90 + 2 * typhoon.maxWindNmi
-    let amount = growth * (near.nmi < dense ? 1 : 0.95 - 0.5 * smooth(dense, typhoon.cloudNmi, near.nmi)) * (1 - smooth(0.8 * typhoon.cloudNmi, typhoon.cloudNmi, near.nmi))
+    let amount = growth * (near.nmi < dense ? 1 : 0.9 - 0.62 * smooth(dense, 0.6 * typhoon.cloudNmi, near.nmi)) * (1 - smooth(0.8 * typhoon.cloudNmi, typhoon.cloudNmi, near.nmi))
     const inEye = typhoon.eyeNmi > 0 && near.nmi < typhoon.eyeNmi
     if (inEye) amount *= 0.08
-    if (amount > 0.3 || inEye) {
+    if (amount > 0.05 || inEye) {
       cover.cloud = inEye ? amount : 1 - (1 - cover.cloud) * (1 - amount)
+      if (inEye || amount > 0.3 || amount >= cover.most) cover.kind = 'typhoon'
       cover.most = Math.max(cover.most, amount)
-      cover.kind = 'typhoon'
     }
     const rainy = Math.max(120, 0.55 * typhoon.cloudNmi)
     if (!inEye && growth > 0.3 && near.nmi < rainy && rainChance < 0.95 - 0.5 * (near.nmi / rainy)) {
@@ -374,8 +458,11 @@ function seedWeather(seed: number, time: SimTime, at: Position): Weather {
   const fogWanted = Math.max(0, fogClimate(lat, lon, summer) - 0.03) * (fromEquator ? 1.5 : 0.45) * (1 + 1.2 * cover.moist) * (1 - smooth(16, 26, windKnots))
   const fog = !cover.rain && typhoonId === undefined && landShare(lat, lon) < 0.5 && fogChance < fogWanted
   if (fog) cover.cloud = Math.max(cover.cloud, 0.85)
-  const cloud = clamp(cover.cloud, 0, 1)
-  const kind: CloudKind = fog ? 'fog' : cloud < 0.08 ? 'clear' : cover.kind
+  const under = clamp(cover.cloud, 0, 1)
+  const kindUnder: CloudKind = fog ? 'fog' : under < 0.08 ? 'clear' : cover.kind
+  // The cold fronts' bands, over everything else.
+  const cloud = clamp(1 - (1 - under) * (1 - cover.front), 0, 1)
+  const kind: CloudKind = fog ? 'fog' : cloud < 0.08 ? 'clear' : cover.front > cover.most ? 'frontal' : cover.kind
 
   let visibilityNmi = (12 + 14 * clarity) * (1 - 0.2 * smooth(0.8, 1, cloud))
   if (cover.moist > 0.4) visibilityNmi = Math.min(visibilityNmi, 4 + 6 * clarity)
@@ -385,7 +472,7 @@ function seedWeather(seed: number, time: SimTime, at: Position): Weather {
   }
   if (fog) visibilityNmi = 0.1 + 1.3 * (fogChance / Math.max(0.01, fogWanted))
   visibilityNmi = Math.min(visibilityNmi, stormVisibility)
-  return {
+  const weather: Weather = {
     cloud,
     kind,
     visibilityNmi: Math.max(0.1, Math.round(visibilityNmi * 10) / 10),
@@ -397,4 +484,5 @@ function seedWeather(seed: number, time: SimTime, at: Position): Weather {
     pressureHpa: Math.round(pressure * 10) / 10,
     ...(typhoonId !== undefined && { typhoon: typhoonId }),
   }
+  return { weather, under, kindUnder, open: cover.open }
 }

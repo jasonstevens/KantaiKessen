@@ -100,7 +100,7 @@ describe('the chart\'s layers\' geometry', () => {
     const cols = 6
     const rows = 4
     const grid = () => new Uint8Array(cols * rows)
-    const weather: WeatherChart = { time: 0, west: 150, north: 30, step: 1, cols, rows, cloud: grid(), visibility: grid().fill(255), wet: grid(), windKnots: grid().fill(12), windFrom: grid().fill(45), kind: grid(), storms: [] }
+    const weather: WeatherChart = { time: 0, west: 150, north: 30, step: 1, cols, rows, cloud: grid(), visibility: grid().fill(255), wet: grid(), windKnots: grid().fill(12), windFrom: grid().fill(45), kind: grid(), storms: [], open: grid(), fronts: [] }
     for (const index of [0, 1, 6, 7, 12]) { weather.wet[index] = 1; weather.visibility[index] = 30 }
     weather.visibility[7] = 22
     for (const index of [10, 11]) { weather.wet[index] = 2; weather.visibility[index] = 4 }

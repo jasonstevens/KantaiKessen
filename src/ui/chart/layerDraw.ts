@@ -1,12 +1,12 @@
 import type { GeoPermissibleObjects } from 'd3-geo'
-import type { StormMark, WeatherChart } from '../../sim/chartView.ts'
+import type { FrontMark, StormMark, WeatherChart } from '../../sim/chartView.ts'
 import type { SearchView } from '../../sim/view.ts'
 import { CHART_EAST, CHART_NORTH, CHART_SOUTH, CHART_WEST, chartLon, fromChartLon } from '../../sim/world/extent.ts'
 import { type Position, destination, distanceNmi } from '../../sim/world/geometry.ts'
 import { FAN_DEGREES, type LonLat, type LowVisibility, type Ring, type RulerReading, lostContactReach, lowVisibility, lowVisibilityText, polygon, ringPoints, ringStep, wedgePoints, windAt } from './layers.ts'
 import type { ContactView } from '../../sim/view.ts'
 import type { SphereWeather } from './globeGl.ts'
-import { type CloudFields, type StormPlace, cloudDrift, cloudFields } from './cloudMaths.ts'
+import { type CloudFields, type FrontPlace, type StormPlace, cloudDrift, cloudFields } from './cloudMaths.ts'
 import type { LandPiece } from './land.ts'
 import { moon, moonOverhead, sunOverhead } from '../../sim/world/sky.ts'
 import { type ChartView, chartY, placement, projector, visibleArc } from './projection.ts'
@@ -392,7 +392,21 @@ export function weatherOnSphere(now: WeatherChart, next: WeatherChart | undefine
     moonLight: fullMoon ** 1.5,
     land: land && { source: landCoverOf(land), west: CHART_WEST, north: CHART_NORTH, width: CHART_EAST - CHART_WEST, height: CHART_NORTH - CHART_SOUTH },
     storms: stormsBetween(now, following, following === now ? 0 : Math.min(1, Math.max(0, (time - now.time) / (following.time - now.time)))),
+    fronts: frontsBetween(now, following, following === now ? 0 : Math.min(1, Math.max(0, (time - now.time) / (following.time - now.time)))),
   }
+}
+
+/** The lows' cold fronts as they are between this hour and the next: each moved along, and one only in either faded in or out. */
+function frontsBetween(now: WeatherChart, next: WeatherChart, mix: number): FrontPlace[] {
+  const between = (a: number, b: number): number => a + (b - a) * mix
+  const place = (low: FrontMark, grown: number): FrontPlace => ({ lat: low.lat, lon: low.lon, size: low.size, hemisphere: low.hemisphere, fronts: grown })
+  const places: FrontPlace[] = []
+  for (const low of now.fronts) {
+    const later = next.fronts.find(other => other.id === low.id)
+    places.push(later ? { lat: between(low.lat, later.lat), lon: between(low.lon, later.lon), size: between(low.size, later.size), hemisphere: low.hemisphere, fronts: between(low.fronts, later.fronts) } : place(low, low.fronts * (1 - mix)))
+  }
+  for (const low of next.fronts) if (!now.fronts.some(other => other.id === low.id)) places.push(place(low, low.fronts * mix))
+  return places
 }
 
 /** The storms as they are between this hour and the next: each moved along between where the two hours have it, and one only in either faded in or out by its cloud's reach. */

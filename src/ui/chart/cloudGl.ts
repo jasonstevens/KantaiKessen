@@ -39,6 +39,11 @@ uniform float uThin;
 uniform vec4 uStorm[STORMS_DRAWN];
 uniform vec4 uStormSize[STORMS_DRAWN];
 uniform int uStorms;
+// The lows with cold fronts: their centres in chart longitude and latitude, their spreads and hemispheres; and how
+// grown their fronts are.
+uniform vec4 uFront[FRONTS_DRAWN];
+uniform float uFrontGrown[FRONTS_DRAWN];
+uniform int uFronts;
 out vec4 colour;
 
 // The weather's grid at a place in grid units, on a cubic B-spline through its sixteen nearest points, read as four
@@ -117,6 +122,24 @@ Storm stormTexture(vec2 p, float lat, float footprint) {
   return s;
 }
 
+// The cold fronts' bands at a place, as the war lays them, finer than the grid: weather.ts's coldFront, and
+// cloudMaths.ts's frontCloud.
+float frontCloud(float lon, float lat) {
+  float cosLat = cos(lat * RADIANS);
+  float clear = 1.0;
+  for (int i = 0; i < FRONTS_DRAWN; i++) {
+    if (i >= uFronts) break;
+    vec4 f = uFront[i];
+    float x = (lon - f.x) * cosLat / f.z;
+    float y = f.w * (lat - f.y) / f.z;
+    if (y >= 0.1 || y <= -3.2 || abs(x) > 4.5) continue;
+    float off = (x - (0.8 + 0.45 * y + 0.05 * y * y)) * f.z;
+    float band = exp(-(off * off) / (2.0 * FRONT_WIDTH * FRONT_WIDTH)) * (1.0 - smoothstep(2.3, 3.1, -y)) * uFrontGrown[i];
+    clear *= 1.0 - 0.96 * smoothstep(0.22, 0.62, band);
+  }
+  return 1.0 - clear;
+}
+
 // One drifting layer's textures: lumps and how much of them is shown, puffs, rings, streaks; the lumps a little
 // towards the light, for shading; the puffs' way to their centres and distance, for lighting; and the shadow's puffs.
 struct Layer { float zf; float seenF; float zp; float zr; float zs; float zfLight; vec2 puffWay; float puffD; float zpShadow; };
@@ -165,6 +188,11 @@ void main() {
   vec2 g = vec2((offset - uGrid.x) / uGrid.z, (uGrid.y - lat) / uGrid.z);
   vec4 fields = mix(readGrid(uFields0, g), readGrid(uFields1, g), uHourMix);
   vec4 kinds = mix(readGrid(uKinds0, g), readGrid(uKinds1, g), uHourMix);
+  // The cold fronts' bands over the rest, as the war adds them: a front's cloud, a deck with towers in it.
+  float front = uFronts > 0 ? frontCloud(p.x, lat) : 0.0;
+  float gridCloud = fields.r;
+  fields.r = 1.0 - (1.0 - gridCloud) * (1.0 - front);
+  if (front > 0.0) kinds = mix(kinds, FRONTAL_SHARES, (fields.r - gridCloud) / max(fields.r, 1e-3));
   vec4 flow = mix(readGrid(uFlow0, g), readGrid(uFlow1, g), uHourMix);
   vec2 wind = flow.xy * 255.0 - 128.0;
   float open = flow.z;

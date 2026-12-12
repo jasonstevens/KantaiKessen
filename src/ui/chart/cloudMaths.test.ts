@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest'
 import { weatherChart } from '../../sim/chartView.ts'
 import { timeFromGmt } from '../../sim/core/clock.ts'
 import { CHART_EAST, CHART_NORTH, CHART_SOUTH, CHART_WEST } from '../../sim/world/extent.ts'
-import { CLOUD_OPACITY, DRIFT_FADE, DRIFT_SECONDS, type StormPlace, cloudDrift, cloudFields, cloudThinning, coverAt, readAt } from './cloudMaths.ts'
+import { weatherAt } from '../../sim/world/weather.ts'
+import { systemsAt } from '../../sim/world/systems.ts'
+import { CLOUD_OPACITY, DRIFT_FADE, DRIFT_SECONDS, type StormPlace, cloudDrift, cloudFields, cloudThinning, coverAt, frontCloud, readAt, withFront } from './cloudMaths.ts'
 import { chartY } from './projection.ts'
 
 /** A spread of places over an area, the same each run. */
@@ -54,11 +56,12 @@ describe('the cloud as drawn', () => {
           const spread = places(west, north, size, 400)
           for (const { lon, lat } of spread) {
             const y = chartY(lat)
-            const read = readAt(packed, weather, lon, lat)
+            const read = { ...readAt(packed, weather, lon, lat), front: frontCloud(weather.fronts, lon, lat) }
             const cover = coverAt(read, { x: lon, y, lat, footprint: 0.05 }, drift)
+            const cloud = withFront(read.cloud, read.kinds, read.front).cloud
             drawn += cover.cloud
-            data += read.cloud
-            if (read.cloud === 0) expect(cover.cloud).toBe(0)
+            data += cloud
+            if (cloud === 0) expect(cover.cloud).toBe(0)
             if (read.fog === 0) expect(cover.fog).toBe(0)
           }
           out.push((drawn - data) / spread.length)
@@ -74,6 +77,42 @@ describe('the cloud as drawn', () => {
     for (const error of tens) expect(Math.abs(error)).toBeLessThan(0.15)
     expect(rms(sixes)).toBeLessThan(0.06)
     expect(Math.abs(sixes.reduce((sum, each) => sum + each, 0) / sixes.length)).toBeLessThan(0.02)
+  })
+
+  it('draws each cold front as a line where the war has it, finer than the weather\'s grid', () => {
+    let checked = 0
+    let differ = 0
+    let samples = 0
+    for (let day = 0; day < 365; day += 23) {
+      const time = timeFromGmt(1942, 1, 1, 0) + day * 86400
+      const weather = weatherChart(4, time)
+      const packed = cloudFields(weather)
+      for (const low of systemsAt(4, time)) {
+        const front = weather.fronts.find(each => each.id === low.id)
+        if (!front || front.fronts < 0.8) continue
+        // Across the front a spread and a quarter equatorward of the centre, in tenths of a degree, at the place's own latitude.
+        const lat = low.lat - low.hemisphere * 1.25 * low.size
+        const y = -1.25
+        const lineLon = low.lon + ((0.8 + 0.45 * y + 0.05 * y * y) * low.size) / Math.cos((lat * Math.PI) / 180)
+        if (lat < CHART_SOUTH + 3 || lat > CHART_NORTH - 3 || lineLon < CHART_WEST + 3 || lineLon > CHART_EAST - 3) continue
+        checked++
+        const band = (off: number): number => frontCloud([front], lineLon + off / Math.cos((lat * Math.PI) / 180), lat)
+        // Solid on its line, and nothing of it a degree either side: finer than the grid's degree.
+        expect(band(0)).toBeGreaterThan(0.9)
+        expect(band(-1)).toBeLessThan(0.05)
+        expect(band(1)).toBeLessThan(0.05)
+        for (let off = -2; off <= 2.001; off += 0.1) {
+          const lon = lineLon + off / Math.cos((lat * Math.PI) / 180)
+          const read = readAt(packed, weather, lon, lat)
+          const drawn = withFront(read.cloud, read.kinds, frontCloud(weather.fronts, lon, lat)).cloud
+          differ += Math.abs(drawn - weatherAt(4, time, { lat, lon: lon > 180 ? lon - 360 : lon }).cloud)
+          samples++
+        }
+      }
+    }
+    expect(checked).toBeGreaterThan(10)
+    // The drawn cloud across the front within 0.08 of the war's on the whole (the rest is read off the hourly grid).
+    expect(differ / samples).toBeLessThan(0.08)
   })
 
   it('draws fog only near where the weather has it', () => {

@@ -1,5 +1,5 @@
 import type { WeatherChart } from '../../sim/chartView.ts'
-import { CLOUD_KINDS as WEATHER_KINDS, type CloudKind as WeatherKind } from '../../sim/world/weather.ts'
+import { CLOUD_KINDS as WEATHER_KINDS, type CloudKind as WeatherKind, FRONT_WIDTH, type FrontLow, coldFront } from '../../sim/world/weather.ts'
 
 /**
  * The weather's cloud as it is drawn: how much of each place the picture covers with cloud and fog, worked out as the
@@ -336,6 +336,43 @@ export const KIND_SHARES: Record<WeatherKind, [number, number, number, number]> 
   typhoon: [0, 0.25, 0.75, 0],
 }
 
+/** The cloud's shader draws this many lows' cold fronts at most. */
+export const FRONTS_DRAWN = 24
+
+/** A low with a cold front, where it is at this moment. */
+export type FrontPlace = FrontLow
+
+/**
+ * The cold fronts' bands at a place (chart longitude and latitude), as the war adds them over the rest (`coldFront`):
+ * the weather's grid leaves them out, and the shader works them out at each pixel, so the line is as fine as the war's.
+ */
+export function frontCloud(fronts: readonly FrontPlace[], lon: number, lat: number): number {
+  let clear = 1
+  for (const front of fronts.slice(0, FRONTS_DRAWN)) clear *= 1 - coldFront(front, lat, lon).cloud
+  return 1 - clear
+}
+
+/**
+ * The fronts that may show in a view: those whose band (within four and a half spreads of the low's centre) comes
+ * within the view's half-diagonal of its centre, so the shader loops over only those (its cost grows with them).
+ */
+export function frontsInView(fronts: readonly FrontPlace[], camera: { lat: number; lon: number; scale: number }, size: { width: number; height: number }): FrontPlace[] {
+  const reach = Math.min(180, Math.hypot(size.width, size.height) / 2 / camera.scale)
+  const radians = Math.PI / 180
+  const near = fronts.filter(front => {
+    const cos = Math.sin(front.lat * radians) * Math.sin(camera.lat * radians) + Math.cos(front.lat * radians) * Math.cos(camera.lat * radians) * Math.cos((front.lon - camera.lon) * radians)
+    return Math.acos(Math.max(-1, Math.min(1, cos))) / radians < reach + 4.6 * front.size
+  })
+  return near.slice(0, FRONTS_DRAWN)
+}
+
+/** A grid's cloud and kinds with the fronts' bands added over them: the band's share of the cloud is a front's. */
+export function withFront(cloud: number, kinds: readonly number[], front: number): { cloud: number; kinds: number[] } {
+  const total = 1 - (1 - cloud) * (1 - front)
+  const share = front > 0 ? (total - cloud) / Math.max(total, 1e-3) : 0
+  return { cloud: total, kinds: kinds.map((each, kind) => each + ((KIND_SHARES.frontal[kind] as number) - each) * share) }
+}
+
 /** Packs the weather's grid for the cloud's shader. */
 export function cloudFields(weather: WeatherChart): CloudFields {
   const count = weather.cols * weather.rows
@@ -361,7 +398,7 @@ export function cloudFields(weather: WeatherChart): CloudFields {
     const toward = (((weather.windFrom[at] as number) * 2 + 180) * Math.PI) / 180
     flow[at * 4] = Math.max(0, Math.min(255, Math.round(128 + knots * Math.sin(toward))))
     flow[at * 4 + 1] = Math.max(0, Math.min(255, Math.round(128 + knots * Math.cos(toward))))
-    flow[at * 4 + 2] = 0
+    flow[at * 4 + 2] = weather.open[at] as number
     flow[at * 4 + 3] = 255
   }
   return { fields, kinds, flow }
@@ -587,11 +624,12 @@ export function kindCover(c: number, z: number, storm: StormTexture, seen: numbe
  * What the picture draws at a place for a weather grid read there: the cloud's cover by kind and the fog's. The
  * shader's main (`cloudGl.ts`) is this.
  */
-export function coverAt(given: { cloud: number; fog: number; kinds: readonly number[]; wind: readonly [number, number]; open?: number }, at: CloudPlace, drift: CloudDrift, storms: readonly StormPlace[] = []): CloudCover {
+export function coverAt(given: { cloud: number; fog: number; kinds: readonly number[]; wind: readonly [number, number]; open?: number; front?: number }, at: CloudPlace, drift: CloudDrift, storms: readonly StormPlace[] = []): CloudCover {
   const storm = stormTexture(at.x, at.y, at.lat, at.footprint, storms)
-  const c = given.cloud * storm.clear
+  const fronted = withFront(given.cloud, given.kinds, given.front ?? 0)
+  const c = fronted.cloud * storm.clear
   const open = given.open ?? 0
-  const [kc, kd, kt, ka] = given.kinds as [number, number, number, number]
+  const [kc, kd, kt, ka] = fronted.kinds as [number, number, number, number]
   const share = { cumulus: kc * (1 - open), rings: kc * open, deck: kd, towers: kt, cirrus: ka }
   const edge = edgeWidth(at.footprint)
   const perKnot = driftPerKnot(at.lat)
@@ -695,6 +733,9 @@ const int JITTER_SEED = ${JITTER_SEED};
 const int STORM_SEED = ${STORM_SEED};
 const int FOG_SEED = ${FOG_SEED};
 const int STORMS_DRAWN = ${STORMS_DRAWN};
+const int FRONTS_DRAWN = ${FRONTS_DRAWN};
+const float FRONT_WIDTH = ${float(FRONT_WIDTH)};
+const vec4 FRONTAL_SHARES = vec4(${KIND_SHARES.frontal.map(float).join(', ')});
 const float SPIRAL_TURN = ${float(SPIRAL_TURN)};
 const float CLOUD_OPACITY = ${float(CLOUD_OPACITY)};
 const float TURN_COS[OCTAVES] = ${vecOf(TURN_COS)};

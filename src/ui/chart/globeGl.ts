@@ -1,7 +1,7 @@
 import { CHART_EAST, CHART_NORTH, CHART_SOUTH, CHART_WEST } from '../../sim/world/extent.ts'
 import type { Position } from '../../sim/world/geometry.ts'
 import { CLOUD_MAIN_GLSL } from './cloudGl.ts'
-import { CLOUD_MATHS_GLSL, type CloudDrift, type CloudFields, NOISE_SIZE, STORMS_DRAWN, type StormPlace, cloudThinning, noiseLattice } from './cloudMaths.ts'
+import { CLOUD_MATHS_GLSL, type CloudDrift, type CloudFields, type FrontPlace, NOISE_SIZE, STORMS_DRAWN, type StormPlace, cloudThinning, frontsInView, noiseLattice } from './cloudMaths.ts'
 import { DUSK_FROM, DUSK_TO, MASK_GUTTER, MASK_TILE, MORPH_STEPS, NIGHT_COLOUR, NIGHT_DARKNESS, maskGrid, maskLevel, maskRect } from './globeMaths.ts'
 import type { LandPiece } from './land.ts'
 import { type LandMesh, landMesh } from './landMesh.ts'
@@ -71,6 +71,8 @@ export interface SphereWeather {
   land: { source: HTMLCanvasElement; west: number; north: number; width: number; height: number } | undefined
   /** The tropical storms, where they are at this moment, for their bands and eyes. */
   storms: readonly StormPlace[]
+  /** The lows' cold fronts, where they are at this moment, for their bands. */
+  fronts: readonly FrontPlace[]
 }
 
 /** What the sphere's shader draws, each over the last: sea and the polar caps, land and coast, cloud, night. */
@@ -924,6 +926,12 @@ function drawCloud(made: Renderer, weather: SphereWeather, view: ChartView, fram
   if (storms.length > 0) {
     gl.uniform4fv(uniform(gl, cloud, 'uStorm'), storms.flatMap(storm => [storm.x, storm.y, storm.lat, storm.hemisphere]))
     gl.uniform4fv(uniform(gl, cloud, 'uStormSize'), storms.flatMap(storm => [storm.eyeNmi, storm.maxWindNmi, storm.cloudNmi, 0]))
+  }
+  const fronts = frontsInView(weather.fronts, view.camera, view.size)
+  gl.uniform1i(uniform(gl, cloud, 'uFronts'), fronts.length)
+  if (fronts.length > 0) {
+    gl.uniform4fv(uniform(gl, cloud, 'uFront'), fronts.flatMap(front => [front.lon, front.lat, front.size, front.hemisphere]))
+    gl.uniform1fv(uniform(gl, cloud, 'uFrontGrown'), fronts.map(front => front.fronts))
   }
   // Each grid on a texture unit of its own, after the terrain's.
   const units: [string, string, Uint8Array][] = [

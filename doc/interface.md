@@ -843,23 +843,28 @@ Layers panel). Each is drawn true on the sphere, on the flat chart and the globe
     (`doc/simulation/weather.md`), so the mix is a normal score again and its threshold still the weather's cover:
     smooth lumps (octaves of value noise bent by a smooth warp), cells (the distance to the nearest of a scatter of
     points, made even by its own distribution) and streaks along the wind. Trade cumulus and the cumulus behind fronts
-    are puffs at the cells' centres, varying in size over a few cells; a deck (a front's shield, the stratus off the
-    Americas' west coasts) is a sheet cracked along the cells' walls and streaked along the wind, so its edges fray
-    the right way; convective cloud in the ITCZ, the monsoon and squalls is heaped lumps with bright cores where it
-    rains; cirrus is drawn out along the wind ahead of a front. A tropical storm's cloud is two spiral arms that widen
-    outwards (anticlockwise in the north, clockwise in the south), streaked along the spiral, round a solid core
-    wherever the weather says overcast, and a small clear eye at typhoon strength with its wall a little shaded; the
-    view carries each storm's place and size, so it is drawn sharp, not from the one-degree grid. A test holds the eye
-    clear, the wall covered and the arms' cover to the weather's within 0.05. The edge between cloud and clear is
-    narrow (about 0.03 of the noise's range close in, wider zoomed out as the cells near a pixel), and detail goes
-    down to about three pixels: puffs show from about six pixels apart, so zoomed out the cloud is a mass, not salt.
-    Each puff is lit on its side towards the sun (or the moon by night) and thick cloud shaded where more of it
-    stands that way; it throws a shadow on the sea and land, its puffs' own a little off from them; it is warm at the
-    day's edge, and by night dim and grey under the moon (by its phase and height) and hardly to be seen without it,
-    before the night darkens it with the sea. Thick cloud is white, thin edges and cirrus see-through. Its detail
-    drifts with the wind in one layer at a time, each shown for four hours of the war and faded into the next over
-    its last hour, so it never jumps or smears; the cover stays the weather's. The view carries this hour's weather
-    and the next's, and the cloud changes smoothly from one to the other through the hour.
+    are puffs at the cells' centres, varying in size over a few cells, and the showers in a low's cold air behind its
+    front open cells (rings of cloud round clear centres, from the cells' walls, where the weather says the cold
+    sector's air lies); a deck (a front's shield, the stratus off the Americas' west coasts) is a sheet cracked along
+    the cells' walls and streaked along the wind, so its edges fray the right way; convective cloud in the ITCZ, the
+    monsoon and squalls is heaped lumps with bright cores where it rains; cirrus is drawn out along the wind ahead of
+    a front. A tropical storm's cloud is two spiral arms that widen outwards (anticlockwise in the north, clockwise in
+    the south), streaked along the spiral, round a solid core wherever the weather says overcast, and a small clear
+    eye at typhoon strength with its wall a little shaded; the view carries each storm's place and size, so it is
+    drawn sharp, not from the one-degree grid. A low's cold front is drawn the same way: the grid leaves its band out,
+    and the shader works it out at each pixel from the lows (their places moved along between the hours), adding it
+    over the rest as the war does, so the band is a narrow line, finer than the grid, where the war has it; its dry
+    slot behind and the comma's head are in the grid. A test holds the eye clear, the wall covered and the arms' cover
+    to the weather's within 0.05. The edge between cloud and clear is narrow (about 0.03 of the noise's range close
+    in, wider zoomed out as the cells near a pixel), and detail goes down to about three pixels: puffs show from about
+    six pixels apart, so zoomed out the cloud is a mass, not salt. Each puff is lit on its side towards the sun (or
+    the moon by night) and thick cloud shaded where more of it stands that way; it throws a shadow on the sea and
+    land, its puffs' own a little off from them; it is warm at the day's edge, and by night dim and grey under the
+    moon (by its phase and height) and hardly to be seen without it, before the night darkens it with the sea. Thick
+    cloud is white, thin edges and cirrus see-through. Its detail drifts with the wind in one layer at a time, each
+    shown for four hours of the war and faded into the next over its last hour, so it never jumps or smears; the cover
+    stays the weather's. The view carries this hour's weather and the next's, and the cloud changes smoothly from one
+    to the other through the hour.
   - **Readable:** thick cloud at most 94% opaque zoomed out (`CLOUD_OPACITY`, the brief's call to put to the user,
     easy to change; it was 70%), thinning as the chart zooms in (to about a quarter of that at the battle view), so
     close in ships and coast read clearly under a hint of cloud and shadow. Where the sky is mostly clear its few
@@ -875,9 +880,10 @@ Layers panel). Each is drawn true on the sphere, on the flat chart and the globe
     them; and the shading never uses the screen's derivatives, which the GPU takes over blocks of two pixels by two.
   - It is drawn at a CSS pixel's resolution (half the canvas's on a screen of two device pixels to one) and laid
     over the terrain smoothly enlarged; every field is read once an hour at the place and the two hours mixed, the
-    second drift layer is drawn only while it fades in, and the lighting's lumps take five octaves. The pass costs
-    about 0.3 to 1.1 ms of the graphics card's time on an M4 Pro, up to about 1.6 ms while one layer fades into the
-    next (it was 0.7 to 3 ms, up to 2.7 ms in a fade).
+    second drift layer is drawn only while it fades in, the lighting's lumps take five octaves, and only the fronts
+    that may show in the view are passed to it (`frontsInView`). The pass costs about 0.3 to 1.2 ms of the graphics
+    card's time on an M4 Pro, up to about 2 ms while one layer fades into the next (it was 0.7 to 3 ms, up to 2.7 ms
+    in a fade, before the cells and fronts).
   - Only the few areas of rain or fog in view that matter most (the larger and the worse to see in) are named, at
     most three and well apart, "Rain · visibility 3 nmi", and every tropical storm in view under its eye, "Typhoon ·
     135 knots" or "Tropical storm · 45 knots", written after every other name on the chart so none lies
