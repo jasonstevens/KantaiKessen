@@ -12,7 +12,7 @@ import type { Flight, FlightPhase, Home, Squadron } from './types.ts'
 export const EXPERIENCE_FACTOR: Record<Experience, number> = { green: 0.7, trained: 1, veteran: 1.3 }
 
 /** The phases in which a flight is in the air. */
-const AIRBORNE: readonly FlightPhase[] = ['formingUp', 'outbound', 'onStation', 'returning', 'circling']
+const AIRBORNE: readonly FlightPhase[] = ['formingUp', 'outbound', 'onStation', 'attacking', 'returning', 'circling']
 
 export function isAirborne(flight: Flight): boolean {
   return AIRBORNE.includes(flight.phase)

@@ -1,0 +1,111 @@
+import type { AttackView } from '../../sim/air/strikeView.ts'
+import type { FlightView, RaidView, SideView } from '../../sim/view.ts'
+import { type Position, distanceNmi } from '../../sim/world/geometry.ts'
+import { PHASE_LABELS } from '../panels/airLabels.ts'
+
+/**
+ * Watching a strike (`doc/interface.md`, "Watching a strike"): the chart follows it and the clock is slowed to see
+ * it, then put back. A strike not watched plays out as it would, at whatever speed the clock is set to.
+ */
+
+/** A strike being watched: one of the side's own flights, or a raid on the plot. */
+export interface Watched {
+  kind: 'flight' | 'raid'
+  id: number
+}
+
+/** The clock while a watched strike is on its way, and while it is in close: a minute a second, then ten seconds a second. */
+export const WATCH_RATE = 60
+export const CLOSE_RATE = 10
+/** How close the chart comes, in pixels to a degree, to follow a strike out, and to see it go in. */
+export const WATCH_SCALE = 150
+export const CLOSE_SCALE = 1200
+/** A strike is in close, and the clock slowed further, this near the force it is going for. */
+export const CLOSE_NMI = 30
+
+export interface WatchedStrike {
+  position: Position
+  /** What it is: "Enterprise strike, 33 aircraft", "Raid, about 30 aircraft". */
+  title: string
+  /** Where it has got to. */
+  status: string
+  /** Near the force it is going for, meeting its fighters or over it. */
+  close: boolean
+  /** Its attack is over and it is on its way home, or gone from the plot. */
+  done: boolean
+}
+
+const plural = (count: number, one: string, many = `${one}s`): string => `${count} ${count === 1 ? one : many}`
+
+/** How far an attack has got, as the viewing side sees it. */
+function attackStatus(attack: AttackView, own: boolean, time: number): string {
+  const sections = attack.sections.length
+  const gone = attack.sections.filter(section => section.position !== undefined)
+  const hits = gone.reduce((sum, section) => sum + (section.hits ?? 0), 0)
+  const downed = gone.reduce((sum, section) => sum + (section.downed ?? 0), 0)
+  if (sections === 0) return 'over the target'
+  if (gone.length === 0) return `${plural(sections, 'section')} going in`
+  const run = `${gone.length} of ${plural(sections, 'section')} in`
+  const struck = own ? `${plural(hits, 'hit')} claimed` : plural(hits, 'hit')
+  const lost = own ? `${downed} lost to flak` : `${downed} shot down`
+  return `${attack.ended !== undefined && attack.ended <= time ? 'attack over' : run}: ${struck}, ${lost}`
+}
+
+function ownStatus(flight: FlightView, time: number): string {
+  if (flight.attack && flight.phase !== 'returning') return attackStatus(flight.attack, true, time)
+  if (flight.attack) return `returning: ${attackStatus(flight.attack, true, time)}`
+  if (flight.met && time - flight.met.time < 600) return `met by ${plural(flight.met.engaged, 'fighter')}, ${flight.met.lost} lost`
+  if (flight.phase === 'outbound' && flight.target) return `outbound, ${Math.round(distanceNmi(flight.position, flight.target.position))} nmi to go`
+  if (flight.phase === 'launching') return `taking off, ${flight.launched ?? 0} of ${flight.aircraft} off`
+  return PHASE_LABELS[flight.phase]
+}
+
+/** The nearest of the side's task forces to a place, and how far. */
+function nearestForce(view: SideView, position: Position): { name: string; nmi: number } | undefined {
+  let best: { name: string; nmi: number } | undefined
+  for (const taskForce of view.taskForces) {
+    const nmi = distanceNmi(taskForce.position, position)
+    if (!best || nmi < best.nmi) best = { name: taskForce.name, nmi }
+  }
+  return best
+}
+
+/** The strike being watched as it now stands; undefined once it has landed or gone from the plot. */
+export function watchedStrike(view: SideView, watched: Watched): WatchedStrike | undefined {
+  if (watched.kind === 'flight') {
+    const flight: FlightView | undefined = view.flights.find(each => each.id === watched.id)
+    if (!flight) return undefined
+    const close = flight.phase === 'attacking' || (flight.met !== undefined && flight.attack === undefined) || (flight.phase === 'outbound' && flight.target !== undefined && distanceNmi(flight.position, flight.target.position) <= CLOSE_NMI)
+    return { position: flight.position, title: `${flight.homeName} strike, ${plural(flight.aircraft, 'aircraft', 'aircraft')}`, status: ownStatus(flight, view.time), close, done: flight.attack?.ended !== undefined || flight.phase === 'circling' || flight.phase === 'landing' }
+  }
+  const raid: RaidView | undefined = view.raids.find(each => each.id === watched.id)
+  if (!raid) return undefined
+  const force = raid.attack?.taskForceId === undefined ? undefined : view.taskForces.find(taskForce => taskForce.id === raid.attack?.taskForceId)
+  const nearest = nearestForce(view, raid.position)
+  const status = raid.attack ? `attacking ${force?.name ?? 'our ships'}, ${attackStatus(raid.attack, false, view.time)}` : raid.met ? `met by ${plural(raid.met.engaged, 'of our fighters', 'of our fighters')}, ${raid.met.downed ?? 0} shot down` : nearest ? `${Math.round(nearest.nmi)} nmi from ${nearest.name}` : 'on the plot'
+  return { position: force?.position ?? raid.position, title: `Raid, about ${plural(raid.aircraft, 'aircraft', 'aircraft')}`, status, close: raid.attack !== undefined || raid.met !== undefined || (nearest !== undefined && nearest.nmi <= CLOSE_NMI), done: raid.attack?.ended !== undefined }
+}
+
+/** Where a watched strike has got to, as far as the watch goes: on its way, in close, or its attack over. */
+export type WatchStage =
+  | 'close'
+  | 'done'
+  | 'out'
+
+/** A watch: the strike, and the clock the player had before it. */
+export interface Watching extends Watched {
+  was: number
+}
+
+export const stageOf = (strike: WatchedStrike): WatchStage => (strike.done ? 'done' : strike.close ? 'close' : 'out')
+
+/**
+ * What a watch does as it reaches a stage: the clock it sets, and how close the chart comes. It only ever slows the
+ * clock while the strike is on its way or in close, never speeds it, and once the attack is over it puts it back to
+ * what the player had, no faster than a minute a second while the strike is still followed home.
+ */
+export function atStage(stage: WatchStage, was: number, compression: number): { compression: number; scale?: number } {
+  if (stage === 'out') return { compression: Math.min(compression, WATCH_RATE), scale: WATCH_SCALE }
+  if (stage === 'close') return { compression: Math.min(compression, CLOSE_RATE), scale: CLOSE_SCALE }
+  return { compression: Math.min(was, WATCH_RATE) }
+}

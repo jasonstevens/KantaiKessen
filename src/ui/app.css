@@ -4264,6 +4264,45 @@ button.manual-entry.to-come {
   margin-top: 12px;
 }
 
+/* The strike being watched, across the top of the chart. It lies over the chart, so it moves nothing as it comes and goes. */
+.strike-watch {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 380px;
+  max-width: calc(100% - 24px);
+  padding: 6px 8px 6px 12px;
+  transform: translateX(-50%);
+  background: rgba(52, 58, 63, 0.94);
+  background-image: var(--grain);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  box-shadow: var(--raise), 0 3px 10px rgba(0, 0, 0, 0.5);
+}
+
+.strike-watch-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 12px;
+}
+
+.strike-watch-text span {
+  overflow: hidden;
+  color: var(--ink-dim);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.strike-watch button {
+  flex: none;
+}
+
 /* The Admirals panel (`panels/AdmiralsPanel.tsx`), and the flag line on a task force's card. */
 .admiral-name {
   font-weight: 600;

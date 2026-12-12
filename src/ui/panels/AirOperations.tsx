@@ -25,6 +25,10 @@ interface AirOperationsProps {
   /** Where the task force or base is, to give each target's bearing and distance. */
   at: Position
   onCommand: (command: Command) => void
+  /** The flight being watched, if one of the side's own is (`doc/interface.md`, "Watching a strike"). */
+  watching?: number | undefined
+  /** "Watch": follow a strike out and see it go in. */
+  onWatch?: ((flightId: number) => void) | undefined
 }
 
 /** The orders that can be given, one shown at a time. One per line, in the order they are shown. */
@@ -40,7 +44,7 @@ const DRAWN = 120
 const keyOf = (home: Home): string => ('shipId' in home ? `ship:${home.shipId}` : `base:${home.baseId}`)
 
 /** Flights that read the same in the list: one line for a search's aircraft, not one each. */
-function flightLines(flights: readonly FlightView[]): { key: string; text: string; ids: number[]; verb: 'Cancel' | 'Recall' | undefined }[] {
+function flightLines(flights: readonly FlightView[]): { key: string; text: string; ids: number[]; verb: 'Cancel' | 'Recall' | undefined; watchable: boolean }[] {
   const lines = new Map<string, { key: string; text: string; ids: number[]; aircraft: number; verb: 'Cancel' | 'Recall' | undefined; flight: FlightView }>()
   for (const flight of flights) {
     const target = flight.target?.contactId !== undefined ? ` on contact ${flight.target.contactId}` : flight.target?.baseName ? ` on ${flight.target.what === 'locks' ? 'the Panama Canal locks' : `${flight.target.baseName}${flight.target.what === 'ships' ? ' harbour' : ''}`}` : flight.mission === 'strike' ? ' on a reported position' : ''
@@ -52,11 +56,14 @@ function flightLines(flights: readonly FlightView[]): { key: string; text: strin
     line.text = `${flight.homeName}: ${MISSION_LABELS[flight.mission].toLowerCase()}${target}, ${line.aircraft} aircraft, ${PHASE_LABELS[flight.phase]}${flight.staff ? ' (staff)' : ''}`
     lines.set(key, line)
   }
-  return [...lines.values()]
+  return [...lines.values()].map(({ key, text, ids, verb, flight }) => ({ key, text, ids, verb, watchable: watchable(flight) }))
 }
 
+/** A strike once it is taking off, until it is home. */
+const watchable = (flight: FlightView): boolean => (flight.mission === 'strike' || flight.mission === 'baseAttack') && flight.aloft
+
 /** A task force's or a base's air operations: its squadrons, what is flying, and orders for searches, fighter patrols and strikes. */
-export function AirOperations({ squadrons, flights, orders, contacts, bases, side, at, onCommand }: AirOperationsProps) {
+export function AirOperations({ squadrons, flights, orders, contacts, bases, side, at, onCommand, watching, onWatch }: AirOperationsProps) {
   const [searchSquadron, setSearchSquadron] = useState<number>()
   const [search, setSearch] = useState({ aircraft: '4', from: '0', to: '360', range: '250' })
   const [target, setTarget] = useState('')
@@ -195,6 +202,7 @@ export function AirOperations({ squadrons, flights, orders, contacts, bases, sid
           {flightLines(ours).map(line => (
             <li key={line.key}>
               <span>{line.text}</span>
+              {line.watchable && onWatch && <button type="button" aria-pressed={line.ids.includes(watching ?? -1)} onClick={() => onWatch(line.ids[0]!)}>Watch</button>}
               {line.verb && <button type="button" onClick={() => line.ids.forEach(flightId => onCommand({ type: 'CancelFlight', flightId }))}>{line.verb}</button>}
             </li>
           ))}

@@ -37,6 +37,8 @@ import { isKey, typing } from './help/keys.ts'
 import { KeysCard } from './help/KeysTable.tsx'
 import { useStaffNotes } from './help/staffNotes.ts'
 import { SettingsDialog } from './shell/SettingsDialog.tsx'
+import { StrikeWatch } from './shell/StrikeWatch.tsx'
+import { type WatchStage, type Watched, type Watching, atStage, stageOf, watchedStrike } from './shell/strikeWatch.ts'
 
 const NO_FLOTILLAS: readonly FlotillaView[] = []
 const NO_MESSAGES: readonly MessageView[] = []
@@ -88,6 +90,10 @@ export function App() {
   const [forcesOpen, setForcesOpen] = useState(true)
   /** Folded by "Hide forces": it stays a rail, pinned or not and whatever is selected, until "Show forces". */
   const [forcesHidden, setForcesHidden] = useState(false)
+  /** The strike being watched (`doc/interface.md`, "Watching a strike"). */
+  const [watching, setWatching] = useState<Watching>()
+  /** How far the watched strike had got at the last view, to set the clock again only as it reaches the next stage. */
+  const watchStage = useRef<WatchStage>(undefined)
 
   // A task force of one ship is that ship: the simulation sends everything about her while her force is selected.
   const selectedForce = view?.taskForces.find(taskForce => taskForce.id === selectedId)
@@ -115,6 +121,29 @@ export function App() {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [paused, compression, dialog, view, setPaused, setCompression])
+
+  // A watched strike is followed view by view, and the clock set again as it reaches each stage; once it has landed or
+  // gone from the plot the clock goes back to what the player had.
+  const viewTime = view?.time
+  useEffect(() => {
+    if (!view || !watching) return
+    const strike = watchedStrike(view, watching)
+    if (!strike) {
+      stopWatching()
+      return
+    }
+    const stage = stageOf(strike)
+    if (stage === watchStage.current) {
+      goTo(strike.position)
+      return
+    }
+    watchStage.current = stage
+    const next = atStage(stage, watching.was, compression)
+    if (next.compression !== compression) setCompression(next.compression)
+    goTo(strike.position, next.scale)
+    // Only as the war moves on, not as the player changes the clock.
+    // oxlint-disable-next-line react-hooks/exhaustive-deps
+  }, [viewTime])
 
   // F1, or "?" tapped, opens the Field Manual at the page of what is under the pointer, or of the panel open, or where
   // it was left; "?" tapped with the manual open closes it. "?" held shows the keys card until it is let go. Not
@@ -239,6 +268,31 @@ export function App() {
     setFocus({ position, key: (focus?.key ?? 0) + 1, ...(scale !== undefined && { scale }) })
   }
 
+  /** "Watch": the chart goes to the strike and follows it, and the clock is slowed to see it. Pressed again, it stops. */
+  function watch(watched: Watched): void {
+    if (!view) return
+    if (watching?.kind === watched.kind && watching.id === watched.id) {
+      stopWatching()
+      return
+    }
+    const strike = watchedStrike(view, watched)
+    if (!strike) return
+    const stage = stageOf(strike)
+    const was = watching?.was ?? compression
+    const next = atStage(stage, was, compression)
+    if (next.compression !== compression) setCompression(next.compression)
+    goTo(strike.position, next.scale)
+    watchStage.current = stage
+    setWatching({ ...watched, was })
+  }
+
+  /** "Stop watching", or the strike home or gone: the chart stays where it is, and the clock goes back to what it was. */
+  function stopWatching(): void {
+    if (!watching) return
+    if (watching.was !== compression) setCompression(watching.was)
+    setWatching(undefined)
+  }
+
   async function loadSave(save: SaveSummary): Promise<void> {
     const state = await readSave(save.name)
     if (!state) throw new Error('That saved game is no longer there.')
@@ -289,6 +343,8 @@ export function App() {
   const numbers = view.taskForces.map(taskForce => /^Task force (\d+)$/.exec(taskForce.name)?.[1]).filter(number => number !== undefined).map(Number)
   const suggestedName = `Task force ${Math.max(0, ...numbers) + 1}`
   const others = view.taskForces.map(taskForce => taskForce.id)
+  const watched = watching && watchedStrike(view, watching)
+  const watchingFlight = watching?.kind === 'flight' ? watching.id : undefined
 
   return (
     <HelpProvider value={{ openManual }}>
@@ -391,6 +447,7 @@ export function App() {
               else if (contactId !== undefined) select(undefined, undefined, contactId)
             }}
             time={view.time}
+            clock={{ at: sim.viewAt, rate: paused ? 0 : compression }}
             side={view.side}
             selectedId={selectedId}
             selectedContactId={selectedContact?.id}
@@ -414,6 +471,7 @@ export function App() {
               measuring={measuring}
               onMeasuring={setMeasuring}
             />
+            {watched && <StrikeWatch strike={watched} onStop={stopWatching} />}
           </Chart>
           {selected && selectedShip && !loneShip && shipPanel(selected, selectedShip)}
           {selected && (!selectedShip || loneShip) && (
@@ -430,7 +488,7 @@ export function App() {
               onSheet={setSheet}
               onClose={() => select(undefined, undefined)}
               aircraftReady={ownSquadrons.length > 0 ? ownSquadrons.reduce((sum, squadron) => sum + squadron.ready, 0) : undefined}
-              air={<AirOperations squadrons={ownSquadrons} flights={view.flights} orders={view.airOrders} contacts={view.contacts} bases={view.bases} side={view.side} at={selected.position} onCommand={sim.send} />}
+              air={<AirOperations squadrons={ownSquadrons} flights={view.flights} orders={view.airOrders} contacts={view.contacts} bases={view.bases} side={view.side} at={selected.position} onCommand={sim.send} watching={watchingFlight} onWatch={id => watch({ kind: 'flight', id })} />}
               mission={<TaskForceMission taskForce={selected} bases={view.bases} contacts={view.contacts} taskForces={view.taskForces} onMission={mission => sim.send({ type: 'SetMission', taskForceId: selected.id, mission })} />}
               logistics={
                 <TaskForceLogistics
@@ -488,7 +546,7 @@ export function App() {
               suggestedName={suggestedName}
               aircraftReady={baseSquadrons.length > 0 ? baseSquadrons.reduce((sum, squadron) => sum + squadron.ready, 0) : undefined}
               onClose={() => select(undefined, undefined)}
-              air={<AirOperations squadrons={baseSquadrons} flights={view.flights} orders={view.airOrders} contacts={view.contacts} bases={view.bases} side={view.side} at={selectedBase.position} onCommand={sim.send} />}
+              air={<AirOperations squadrons={baseSquadrons} flights={view.flights} orders={view.airOrders} contacts={view.contacts} bases={view.bases} side={view.side} at={selectedBase.position} onCommand={sim.send} watching={watchingFlight} onWatch={id => watch({ kind: 'flight', id })} />}
               flotillas={view.flotillas.filter(flotilla => flotilla.own && flotilla.base === selectedBase.id)}
               bases={view.bases}
               onMoveFlotilla={(flotillaId, baseId, suppliesTons) => sim.send({ type: 'MoveFlotilla', flotillaId, base: baseId, suppliesTons })}
@@ -538,6 +596,9 @@ export function App() {
             side={view.side}
             onGoTo={goToMessage}
             onDismiss={sim.dismissAlerts}
+            watchable={message => message.kind === 'airRaidDetected' && message.flightId !== undefined && view.raids.some(raid => raid.id === message.flightId)}
+            watching={watching?.kind === 'raid' ? watching.id : undefined}
+            onWatch={message => message.flightId !== undefined && watch({ kind: 'raid', id: message.flightId })}
             onResume={messageId => {
               sim.dismissAlerts([messageId])
               setPaused(false)

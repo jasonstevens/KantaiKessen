@@ -104,7 +104,7 @@ export function detectFlights(state: SimState, world: World): void {
       if (first) {
         const about = Math.max(1, Math.round(count * (0.7 + 0.6 * roll(state))))
         const where = { position: { ...flight.position }, aircraft: about, by: nmi <= radar && nmi > SIGHT_AIRCRAFT_NMI ? 'radar' as const : 'visual' as const, detail: `${Math.round(nmi)} miles off, bearing ${String(Math.round(bearingDegrees(watcher.position, flight.position))).padStart(3, '0')}°`, ...(watcher.taskForceId !== undefined && { taskForceId: watcher.taskForceId, taskForceName: watcher.taskForceName as string }), ...(watcher.baseId !== undefined && { baseId: watcher.baseId }) }
-        tell(state, { side: watcher.side, kind: flight.armed && flight.phase !== 'returning' ? 'airRaidDetected' : 'aircraftSighted', ...where })
+        tell(state, { side: watcher.side, kind: flight.armed && flight.phase !== 'returning' ? 'airRaidDetected' : 'aircraftSighted', flightId: flight.id, ...where })
       }
       // A fighter patrol overhead goes after a snooper it can reach.
       if (flight.mission === 'search' && nmi < 30) {
