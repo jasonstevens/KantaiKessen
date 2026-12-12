@@ -130,9 +130,10 @@ describe('rebuilds', () => {
     comeOut(state, nevada)
     expect(classOf(data, 'nevada')?.name).toBe('Nevada (as rebuilt)')
     expect(nevada.laidUp).toBeUndefined()
-    // The earlier war has none done, and Saratoga's is offered her from its day.
+    // The earlier war has none done (a ship joining later may have a refit done outside), and Saratoga's is offered her
+    // from its day.
     const early = war('1941-12-08', 'allies')
-    expect(early.rebuilt).toBeUndefined()
+    expect(Object.keys(early.rebuilt ?? {}).filter(id => data.ships[id]?.rebuilds)).toEqual([])
     expect(classOf(data, 'saratoga')?.main.length).toBeGreaterThan(0)
   })
 
