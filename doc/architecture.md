@@ -66,6 +66,13 @@ doc/                     design notes per area (this plan, split up), data sourc
   if that corridor fails it searches everywhere. On 120 random voyages through the island belt the corridor's
   routes were within about 1% of the exhaustive search's, in a quarter of the time. Which water is joined to the
   open ocean is worked out once, so a destination on shut-in water is refused at once. Not yet cached between bases.
+  A leg is clear water when every cell of the mask it enters is sea, walked near a coast as half-mile chords of the
+  great circle a force sails, so it can't clip a cell's corner between them; a line through the corner of a cell
+  counts both cells beside it. A task force sails only along such legs, so its position is never on land.
+- **No ship on land** (added 13 December 2026). A force's ships out of action are drawn on their stations, fitted to
+  the water about the guide (`doc/simulation/engagements.md`, "Formations"); in action each ship is stopped short of
+  any land she would run onto; a force put off its route by a fight is routed afresh from where it is. The headless
+  war counts every ship found on land at every tick (`src/sim/war/onLand.ts`), and fails if there is one.
 - **Two tick rates.** Theatre tick, 60 seconds: task force movement, air missions in transit, searches, fuel,
   repairs, weather. Engagement tick, one second: runs inside an engagement bubble, which opens wherever opposing
   units come within 50 nautical miles with either side aware, an air attack is in progress or a torpedo is running.

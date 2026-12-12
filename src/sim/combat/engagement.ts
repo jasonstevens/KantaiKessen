@@ -5,13 +5,13 @@ import { lookoutHeightM, radarRangeNmi, sightingRanges } from '../detect/sightin
 import type { ShipClass } from '../data/schema.ts'
 import { classOf, shipsById } from '../logistics/fuel.ts'
 import type { Engagement, ShipState, SimState, World } from '../state.ts'
-import type { TaskForce } from '../unit/taskForce.ts'
+import { type TaskForce, rejoinRoute } from '../unit/taskForce.ts'
 import { distanceNmi } from '../world/geometry.ts'
-import { isLand } from '../world/landMask.ts'
+import { segmentIsClear } from '../world/landMask.ts'
 import { type Light, lightAt } from '../world/sky.ts'
 import { type Weather, weatherAt } from '../world/weather.ts'
 import { condition, damageActive, damageStep, modelOf } from './damage.ts'
-import { stations } from './formation.ts'
+import { fittedStations } from './formation.ts'
 import { type FireControl, OPEN_FIRE_SHARE, bears, landSalvo, reachYards, splashPosition, tableAt, trackTarget } from './gunnery.ts'
 import { YARDS_PER_NMI, bearingTo, moveShip, rangeYards, relativePosition, turnTo } from './kinematics.ts'
 import { launchTorpedoes, reloadTubes, stepTorpedoes, tubesOf } from './torpedo.ts'
@@ -81,16 +81,18 @@ function forcesOf(state: SimState, engagement: Engagement): ForceShips[] {
 /** Gives each ship of a task force a place and motion of her own, on her station. */
 function enterBattle(state: SimState, world: World, taskForce: TaskForce, ships: ShipState[]): void {
   taskForce.readyAt ??= state.time + ACTION_STATIONS_SECONDS
-  const places = new Map(stations(world.data, taskForce).map(station => [station.shipId, station]))
+  // On stations fitted to the water about the guide, so no ship starts on land.
+  const places = new Map(fittedStations(world.data, world.mask, taskForce, taskForce.position, taskForce.heading).map(station => [station.shipId, station]))
   const moving = taskForce.route.length > 0 && !taskForce.outOfFuel
   for (const ship of ships) {
     if (ship.battle) continue
-    const place = places.get(ship.id) ?? { ahead: 0, right: 0 }
+    const place: { ahead: number; right: number; heading?: number } = places.get(ship.id) ?? { ahead: 0, right: 0 }
+    const heading = place.heading ?? taskForce.heading
     ship.battle = {
       position: relativePosition(taskForce.position, taskForce.heading, place.ahead, place.right),
-      heading: taskForce.heading,
+      heading,
       speedKnots: moving ? taskForce.speedKnots : 0,
-      orderedHeading: taskForce.heading,
+      orderedHeading: heading,
       orderedSpeed: moving ? taskForce.speedKnots : 0,
       turnRate: 0,
       solution: 0,
@@ -99,10 +101,12 @@ function enterBattle(state: SimState, world: World, taskForce: TaskForce, ships:
   }
 }
 
-function leaveBattle(taskForce: TaskForce, ships: ShipState[]): void {
+function leaveBattle(world: World, taskForce: TaskForce, ships: ShipState[]): void {
   for (const ship of ships) delete ship.battle
   delete taskForce.battle
   delete taskForce.readyAt
+  // The fight has taken it off its route: it finds its way on from where its guide is, or stops where it can't.
+  if (!rejoinRoute(world.mask, taskForce)) taskForce.route = []
 }
 
 /** Opens, joins and closes engagements as task forces come within range of an enemy that one of them knows of. */
@@ -171,7 +175,7 @@ export function updateEngagements(state: SimState, world: World): void {
   for (const engagement of state.engagements) {
     if (!kept.includes(engagement) && engagement.lastFire !== undefined) endBattle(state, engagement)
   }
-  for (const taskForce of forces) if (!engaged.has(taskForce.id) && (taskForce.battle || shipsIn(taskForce).some(ship => ship.battle))) leaveBattle(taskForce, shipsIn(taskForce))
+  for (const taskForce of forces) if (!engaged.has(taskForce.id) && (taskForce.battle || shipsIn(taskForce).some(ship => ship.battle))) leaveBattle(world, taskForce, shipsIn(taskForce))
   state.engagements = kept
   // The war steps by the second while anything is fired or in flight, or any ship has an enemy she could fire on.
   for (const engagement of kept) {
@@ -335,7 +339,8 @@ export function battleStep(state: SimState, world: World, seconds: number): void
         const now = condition(found.shipClass, found.model, ship.damage)
         const before = battle.position
         moveShip(battle, found.shipClass, ship.fuelTons > 0 ? now.maxSpeedKnots : 0, now.steering, seconds)
-        if (isLand(world.mask, battle.position.lat, battle.position.lon)) {
+        // She would run aground: she is stopped short of the land, where she was.
+        if (battle.position !== before && !segmentIsClear(world.mask, before, battle.position)) {
           battle.position = before
           battle.speedKnots = 0
         }

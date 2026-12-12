@@ -1,5 +1,7 @@
 import type { SimTime } from '../core/clock.ts'
 import { type Position, bearingDegrees, destination, distanceNmi } from '../world/geometry.ts'
+import { type LandMask, segmentIsClear } from '../world/landMask.ts'
+import { findRoute } from '../world/pathfinding.ts'
 
 export type Side = 'allies' | 'japan'
 
@@ -134,4 +136,24 @@ export function moveTaskForce(taskForce: Pick<TaskForce, 'heading' | 'position' 
       remaining = 0
     }
   }
+}
+
+/**
+ * A task force put off its route (by a fight, its ships having steered their own courses) finds its way on: where
+ * the way to its next waypoint is no longer clear water, it is routed by sea to that waypoint and on along the rest,
+ * or, where that waypoint can't be reached, to its destination. Returns false where neither can, the route left as
+ * it was. So it never sails straight over land to a waypoint it was taken away from.
+ */
+export function rejoinRoute(mask: LandMask, taskForce: Pick<TaskForce, 'position' | 'route'>): boolean {
+  const next = taskForce.route[0]
+  if (!next || segmentIsClear(mask, taskForce.position, next)) return true
+  const toNext = findRoute(mask, taskForce.position, next)
+  if (toNext) {
+    taskForce.route = [...toNext, ...taskForce.route.slice(1)]
+    return true
+  }
+  const toEnd = taskForce.route.length > 1 ? findRoute(mask, taskForce.position, taskForce.route[taskForce.route.length - 1] as Position) : undefined
+  if (!toEnd) return false
+  taskForce.route = toEnd
+  return true
 }

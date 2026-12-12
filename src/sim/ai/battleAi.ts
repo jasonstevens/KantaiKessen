@@ -1,5 +1,5 @@
 import { type Condition, condition, modelOf } from '../combat/damage.ts'
-import { battleOrder, stations } from '../combat/formation.ts'
+import { battleOrder, fittedStations } from '../combat/formation.ts'
 import { OPEN_FIRE_SHARE, mainReachYards } from '../combat/gunnery.ts'
 import { YARDS_PER_NMI, bearingTo, offsetNmi, rangeYards, relativePosition, turnTo } from '../combat/kinematics.ts'
 import { hasTorpedoes, torpedoReachYards } from '../combat/torpedo.ts'
@@ -8,7 +8,7 @@ import { classOf } from '../logistics/fuel.ts'
 import type { ShipState, SimState, World } from '../state.ts'
 import type { TaskForce } from '../unit/taskForce.ts'
 import type { Position } from '../world/geometry.ts'
-import { isLand } from '../world/landMask.ts'
+import { isLand, segmentIsClear } from '../world/landMask.ts'
 import type { Light } from '../world/sky.ts'
 
 /**
@@ -63,14 +63,19 @@ export function forceSpeed(world: World, ships: ShipState[]): number {
   return Number.isFinite(speed) ? speed : 0
 }
 
-/** A course is clear if there is no land these distances along it. */
+/** A course is clear if there is no land these distances along it, as far as the ship looks. */
 const LOOK_AHEAD_NMI = [0.02, 0.1, 0.3, 0.7, 1.2, 2, 3]
 
-/** Turns a course away from land close ahead. */
-function clearOfLand(world: World, from: Position, heading: number): number {
+/**
+ * Turns a course away from land close ahead, looking as far as `reachNmi` (three miles; a ship closing her station
+ * looks only as far as it, so a shore beyond doesn't turn her off it). Where every course has land close ahead she
+ * keeps hers, and is stopped short of the shore if she would run onto it (`engagement.ts`).
+ */
+export function clearOfLand(world: World, from: Position, heading: number, reachNmi = 3): number {
+  const looks = LOOK_AHEAD_NMI.filter((nmi, index) => index === 0 || nmi <= reachNmi)
   for (const turn of [0, 30, -30, 60, -60, 90, -90, 135, -135, 180]) {
     const course = (heading + turn + 360) % 360
-    if (LOOK_AHEAD_NMI.every(nmi => {
+    if (looks.every(nmi => {
       const ahead = relativePosition(from, course, nmi, 0)
       return !isLand(world.mask, ahead.lat, ahead.lon)
     })) return course
@@ -78,9 +83,29 @@ function clearOfLand(world: World, from: Position, heading: number): number {
   return heading
 }
 
+/**
+ * The course for a force's guide to steer along its route, from where she is: waypoints she has reached are passed.
+ * Where the way to the next is clear water she steers straight for it; where land lies across it (she has been
+ * fighting off her route) she heads for it all the same, turning from the land she meets, and the route is found
+ * afresh by sea once the force is out of action (`rejoinRoute`). Undefined when it has no route left.
+ */
+function routeCourse(world: World, taskForce: TaskForce, from: Position): number | undefined {
+  while (taskForce.route[0] && rangeYards(from, taskForce.route[0]) < 1000) taskForce.route.shift()
+  const next = taskForce.route[0]
+  if (!next) return undefined
+  const bearing = bearingTo(from, next)
+  return segmentIsClear(world.mask, from, next) ? bearing : clearOfLand(world, from, bearing)
+}
+
 /** A ship plainly finished: abandoned, or stopped and burning. Ships and forces leave her for those still fighting. */
 export function finished(ship: ShipState): boolean {
   return ship.damage?.abandoned !== undefined || ((ship.battle?.speedKnots ?? 0) < 2 && (ship.damage?.fire.some(fire => fire > 0.5) ?? false))
+}
+
+/** A force's guide in action: the first ship of its battle order with it and not conned by the player, else any ship with it. */
+export function guideOf(world: World, force: ForceShips): ShipState | undefined {
+  const byId = new Map(force.ships.map(ship => [ship.id, ship]))
+  return battleOrder(world.data, force.taskForce).map(id => byId.get(id)).find(ship => ship?.battle && !ship.conned) ?? force.ships.find(ship => ship.battle)
 }
 
 /** Decides what a task force does in an engagement: the course and speed its guide steers, and whether its guns are free. */
@@ -88,18 +113,19 @@ export function forceAi(state: SimState, world: World, force: ForceShips, enemie
   const { taskForce, ships } = force
   const guide = ships.find(ship => ship.battle)
   if (!guide?.battle) return
+  // The ship that steers the force's course (`steer`), from whose place a route is followed.
+  const leader = (guideOf(world, force) ?? guide).battle ?? guide.battle
   const previous = taskForce.battle
   const orders = taskForce.orders
   const moving = taskForce.route.length > 0 && !taskForce.outOfFuel
   const topSpeed = forceSpeed(world, ships)
 
   if (!isAuto(state, taskForce)) {
-    const waypoint = taskForce.route[0]
-    if (waypoint && rangeYards(guide.battle.position, waypoint) < 1000) taskForce.route.shift()
-    const next = taskForce.route[0]
-    const heading = orders?.heading ?? (next ? bearingTo(guide.battle.position, next) : guide.battle.heading)
-    const speedKnots = taskForce.outOfFuel ? 0 : (orders?.speedKnots ?? (next || orders?.heading !== undefined ? taskForce.speedKnots : 0))
-    taskForce.battle = { heading: clearOfLand(world, guide.battle.position, heading), speedKnots: Math.min(speedKnots, topSpeed), mode: 'orders', gunsFree: true }
+    // A course ordered is steered clear of land; the route's way is clear water already.
+    const along = orders?.heading === undefined ? routeCourse(world, taskForce, leader.position) : undefined
+    const heading = along ?? clearOfLand(world, guide.battle.position, orders?.heading ?? guide.battle.heading)
+    const speedKnots = taskForce.outOfFuel ? 0 : (orders?.speedKnots ?? (along !== undefined || orders?.heading !== undefined ? taskForce.speedKnots : 0))
+    taskForce.battle = { heading, speedKnots: Math.min(speedKnots, topSpeed), mode: 'orders', gunsFree: true }
     return
   }
 
@@ -113,9 +139,9 @@ export function forceAi(state: SimState, world: World, force: ForceShips, enemie
     .sort((a, b) => rangeYards(from, a.position) - rangeYards(from, b.position) || a.id - b.id)[0]
   if (seen.length === 0 && !contact) {
     // Nothing known of the enemy: carry on.
-    const next = taskForce.route[0]
-    const heading = previous?.mode === 'retire' ? previous.heading : next ? bearingTo(guide.battle.position, next) : guide.battle.heading
-    taskForce.battle = { heading: clearOfLand(world, guide.battle.position, heading), speedKnots: previous?.mode === 'retire' ? topSpeed : moving ? Math.min(taskForce.speedKnots, topSpeed) : 0, mode: previous?.mode === 'retire' ? 'retire' : 'close', gunsFree: previous?.gunsFree ?? !(taskForce.side === 'japan' && light.daylight < 0.5), ...(previous?.torpedoesAt !== undefined && { torpedoesAt: previous.torpedoesAt }) }
+    const along = previous?.mode === 'retire' ? undefined : routeCourse(world, taskForce, leader.position)
+    const heading = along ?? clearOfLand(world, guide.battle.position, previous?.mode === 'retire' ? previous.heading : guide.battle.heading)
+    taskForce.battle = { heading, speedKnots: previous?.mode === 'retire' ? topSpeed : moving ? Math.min(taskForce.speedKnots, topSpeed) : 0, mode: previous?.mode === 'retire' ? 'retire' : 'close', gunsFree: previous?.gunsFree ?? !(taskForce.side === 'japan' && light.daylight < 0.5), ...(previous?.torpedoesAt !== undefined && { torpedoesAt: previous.torpedoesAt }) }
     return
   }
 
@@ -183,13 +209,10 @@ export function steer(state: SimState, world: World, force: ForceShips): void {
   const { taskForce, ships } = force
   const intent = taskForce.battle
   if (!intent) return
-  const order = battleOrder(world.data, taskForce)
-  const byId = new Map(ships.map(ship => [ship.id, ship]))
-  // The guide is the first ship in the order still in company and fit to lead.
-  const guide = order.map(id => byId.get(id)).find(ship => ship?.battle && !ship.conned) ?? ships.find(ship => ship.battle)
+  const guide = guideOf(world, force)
   if (!guide?.battle) return
-  const places = new Map(stations(world.data, taskForce).map(station => [station.shipId, station]))
-  const lead = places.get(guide.id) ?? { ahead: 0, right: 0 }
+  // Stations fitted to the water about the guide where she is now: the formation narrows or forms column in confined water.
+  const places = new Map(fittedStations(world.data, world.mask, taskForce, guide.battle.position, guide.battle.heading, guide.id).map(station => [station.shipId, station]))
   for (const ship of ships) {
     const battle = ship.battle
     if (!battle) continue
@@ -199,7 +222,11 @@ export function steer(state: SimState, world: World, force: ForceShips): void {
       continue
     }
     if (battle.combingUntil !== undefined) {
-      if (battle.combingUntil > state.time) continue
+      // Combing the tracks, she still keeps off the shore close ahead.
+      if (battle.combingUntil > state.time) {
+        battle.orderedHeading = clearOfLand(world, battle.position, battle.orderedHeading, COMBING_LOOK_NMI)
+        continue
+      }
       delete battle.combingUntil
     }
     if (ship === guide) {
@@ -209,22 +236,26 @@ export function steer(state: SimState, world: World, force: ForceShips): void {
     }
     const place = places.get(ship.id)
     if (!place) continue
-    const station = relativePosition(guide.battle.position, guide.battle.heading, place.ahead - lead.ahead, place.right - lead.right)
+    const course = place.heading ?? guide.battle.heading
+    const station = relativePosition(guide.battle.position, guide.battle.heading, place.ahead, place.right)
     const error = offsetNmi(battle.position, station)
-    const h = (guide.battle.heading * Math.PI) / 180
+    const h = (course * Math.PI) / 180
     const alongNmi = error.east * Math.sin(h) + error.north * Math.cos(h)
     const offNmi = Math.hypot(error.east, error.north)
     if (offNmi < 0.03) {
-      battle.orderedHeading = guide.battle.heading
+      battle.orderedHeading = course
       battle.orderedSpeed = guide.battle.speedKnots
       continue
     }
-    // Steer for a point ahead of the station, so she slides into it on the guide's course.
-    const aim = relativePosition(station, guide.battle.heading, Math.max(0.3, offNmi), 0)
-    battle.orderedHeading = bearingTo(battle.position, aim)
+    // Steer for a point ahead of the station, so she slides into it on her course there, looking no further for land than it.
+    const aim = relativePosition(station, course, Math.max(0.3, offNmi), 0)
+    battle.orderedHeading = clearOfLand(world, battle.position, bearingTo(battle.position, aim), offNmi)
     battle.orderedSpeed = Math.max(0, guide.battle.speedKnots + Math.max(-8, Math.min(8, alongNmi * 40)))
   }
 }
+
+/** A ship combing torpedo tracks looks this far ahead for land: a minute's steaming. */
+const COMBING_LOOK_NMI = 0.7
 
 /** The enemy ship a ship fires on: one her side can see and her guns reach, the nearest that others aren't already on. */
 export function chooseTarget(world: World, taskForce: TaskForce, ship: ShipState, shipClass: ShipClass, enemies: ShipState[], firingOn: Map<string, number>): string | undefined {
