@@ -15,7 +15,15 @@
       "notes": "Raiding the Indian Ocean between taking Nankin on 10 May (26°43'S 89°56'E) and sinking Olivia on 14 June; Herborg, taken on 19 June, was at 26°S 77°E. Her place on the day is worked between those (UNSURE)."
     }
   ],
-  "ports": [],
+  "ports": [
+    {
+      "base": "batavia",
+      "ships": [
+        "regensburg"
+      ],
+      "notes": "She parted from Thor and Nankin on 28 May with the prisoners and reached Yokohama by way of Batavia on 7 July; the day she was at Batavia is not on record, and she is put there on 8 June (UNSURE: she may still have been at sea)."
+    }
+  ],
   "laidUp": [],
   "elsewhere": [
     {
@@ -72,6 +80,30 @@
       "arrives": {
         "date": "1943-08-07",
         "base": "kure"
+      }
+    },
+    {
+      "ship": "charlotte-schliemann",
+      "where": "The South Atlantic, supplying Michel and Stier.",
+      "arrives": {
+        "date": "1942-09-08",
+        "base": "singapore"
+      }
+    },
+    {
+      "ship": "uckermark",
+      "where": "Western France, before her first attempt to break out (17-20 August 1942); she sailed for Japan on 9 September.",
+      "arrives": {
+        "date": "1942-10-25",
+        "base": "yokosuka"
+      }
+    },
+    {
+      "ship": "brake",
+      "where": "Europe; she sailed from Bordeaux for the Far East in late September or early October 1942.",
+      "arrives": {
+        "date": "1942-11-05",
+        "base": "batavia"
       }
     }
   ],

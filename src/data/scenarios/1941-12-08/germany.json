@@ -34,6 +34,38 @@
         "date": "1943-08-07",
         "base": "kure"
       }
+    },
+    {
+      "ship": "regensburg",
+      "where": "Europe, home from Japan since 27 June 1941; she sailed outward on 12 February 1942 to supply Thor.",
+      "arrives": {
+        "date": "1942-04-22",
+        "base": "batavia"
+      }
+    },
+    {
+      "ship": "uckermark",
+      "where": "European waters, home since supplying Scharnhorst and Gneisenau on Operation Berlin in early 1941 (where she lay on the day is not on record); she sailed for Japan on 9 September 1942.",
+      "arrives": {
+        "date": "1942-10-25",
+        "base": "yokosuka"
+      }
+    },
+    {
+      "ship": "charlotte-schliemann",
+      "where": "Las Palmas, Canary Islands, where she had lain as a supply ship since the war began; she sailed for the South Atlantic on 20 February 1942 to supply the raiders.",
+      "arrives": {
+        "date": "1942-09-08",
+        "base": "singapore"
+      }
+    },
+    {
+      "ship": "brake",
+      "where": "Europe (where she lay is not on record); she sailed from Bordeaux for the Far East in late September or early October 1942.",
+      "arrives": {
+        "date": "1942-11-05",
+        "base": "batavia"
+      }
     }
   ],
   "sources": [

@@ -1,0 +1,26 @@
+{
+  "name": "Regensburg",
+  "class": "regensburg",
+  "navy": "germany",
+  "commissioned": "1927-01-01",
+  "joins": {
+    "date": "1942-04-22",
+    "base": "batavia",
+    "fix": "estimated"
+  },
+  "leaves": "1943-02-06",
+  "fate": {
+    "kind": "scuttled",
+    "date": "1943-03-30",
+    "how": "Scuttled in the Denmark Strait when HMS Glasgow intercepted her"
+  },
+  "sources": [
+    "S. W. Roskill, The War at Sea 1939-1945, vol. II (HMSO, 1956), Appendix N, the blockade runners' sailings and arrivals (HyperWar, ibiblio.org, read 12 December 2026): outward 12 February to 7 July 1942; homeward from 6 February 1943; lost 30 March 1943 to Glasgow.",
+    "Wikipedia, \"German auxiliary cruiser Thor\" (read 12 December 2026), and the works it cites (Duffy 2001, pp. 94-103; Jackson 2000, pp. 71, 77; Rohwer and Hümmelchen 2005, pp. 154, 174, 181; Jordan 2006): Regensburg met Thor on 24 March 1942 (South Atlantic) and again about 4 May 1942, taking 162 prisoners.",
+    "Pacific Eagles, \"The German Raiders Thor and Michel\" (read 12 December 2026): Thor met Regensburg after rounding the Cape on 22 April 1942.",
+    "far-eastern-heroes.org.uk, \"SS Nankin 1942\" (read 12 December 2026): Nankin's people moved to Regensburg on 14 May; Regensburg parted from Thor and Nankin on 28 May 1942.",
+    "warsailors.com, \"Norwegian victims of Thor\" (read 12 December 2026): Regensburg reached Yokohama by way of Batavia on 7 July 1942; torpedoed by USS Searaven in the Sunda Strait on 11 October 1942.",
+    "J. Rohwer and G. Hümmelchen, Chronik des Seekrieges 1939-1945, online edition (Württembergische Landesbibliothek, wlb-stuttgart.de/seekrieg, read 12 December 2026), October 1942 and March-April 1943: sailed from Kobe 14 September 1942; torpedoed by Searaven off the Sunda Strait 11 October, beached and towed to Singapore for repair; awaited by Glasgow in the Denmark Strait, scuttled."
+  ],
+  "notes": "She came inside the chart with Thor, on or about 22 April 1942 (estimated: she met Thor after the raider rounded the Cape, and was with her in the Indian Ocean on 4 May). She joins at Batavia, her first port in the theatre, and leaves on 6 February 1943, the day Roskill gives for her homeward sailing (by Batavia from Singapore, where she had been repaired). Commissioned is the year she was built (UNSURE: some lists give 1928; the day is not on record, nor when the Kriegsmarine took her up as a supply ship)."
+}
