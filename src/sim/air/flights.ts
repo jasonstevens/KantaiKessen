@@ -13,7 +13,7 @@ import type { AirMission, Flight, FlightPart, FlightTarget, Home } from './types
 /** A lift brings one aircraft up, or strikes one below, in this long. */
 const LIFT_SECONDS = 45
 /** Engines are warmed on deck for this long before a launch; fighters held at readiness need less. */
-const WARM_UP_SECONDS = 600
+export const WARM_UP_SECONDS = 600
 const WARM_UP_CAP_SECONDS = 180
 /** One aircraft leaves a carrier's deck in this long, and a runway in this long. */
 const DECK_LAUNCH_SECONDS: Record<Side, number> = { allies: 30, japan: 20 }
@@ -25,15 +25,15 @@ const HOIST_SECONDS = 300
 const DECK_LAND_SECONDS = 40
 const FIELD_LAND_SECONDS = 30
 /** A flight takes this long to join up once the last of it is off. */
-const FORM_UP_SECONDS = 300
+export const FORM_UP_SECONDS = 300
 /** An aircraft back from a flight is ready for another after this long. */
-const SERVICE_SECONDS = 1800
+export const SERVICE_SECONDS = 1800
 /** A flight turns for home with this much flying left beyond the way back. */
 const RESERVE_SECONDS = 1800
 /** A fighter patrol comes down with this much fuel left. */
 const CAP_RELIEF_SECONDS = 3600
 /** A strike that finds nothing where it was sent hunts round it on legs this long. */
-const HUNT_LEG_NMI = 30
+export const HUNT_LEG_NMI = 30
 /**
  * A search aircraft holds a force in sight for this long, or until her fuel sends her home: long enough for a
  * strike armed on her report to reach it, as the scouts of 1942 held theirs.
@@ -41,6 +41,25 @@ const HUNT_LEG_NMI = 30
 export const SHADOW_SECONDS = 4 * 3600
 /** Aircraft out of fuel in the landing circle are lost after this long. */
 const DITCH_AFTER_SECONDS = 1200
+
+/** How long ago, in words: "40 minutes", "3 hours". */
+function ago(seconds: number): string {
+  const minutes = Math.round(seconds / 60)
+  if (minutes < 90) return `${minutes} ${minutes === 1 ? 'minute' : 'minutes'}`
+  const hours = Math.round(seconds / 3600)
+  return `${hours} hours`
+}
+
+/**
+ * Why a strike found nothing, for its message (`doc/help.md`, "Why? lines"): whether it flew its whole hunt or its
+ * fuel cut it short, and how old the report it was sent on has grown.
+ */
+function whyMissed(state: SimState, flight: Flight, huntDone: boolean): string {
+  const reasons = [huntDone ? `It hunted round where they should have been on ${HUNT_LEG_NMI}-mile legs and saw no one.` : 'Its fuel turned it home before its hunt was done.']
+  const report = flight.target?.taskForceId === undefined ? undefined : state.contacts.find(contact => contact.side === flight.side && contact.taskForceId === flight.target?.taskForceId)
+  if (report && !report.held) reasons.push(`The last sighting of them is ${ago(state.time - report.lastSeen)} old.`)
+  return reasons.join(' ')
+}
 
 /** How long a type takes to fuel and arm for a mission. */
 function armSeconds(aircraft: Aircraft, mission: AirMission): number {
@@ -407,7 +426,7 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
       const next = flight.waypoints[0]
       const home = info?.position ?? flight.position
       if (!next || fuelLeft < RESERVE_SECONDS + (distanceNmi(flight.position, home) / flight.knots) * 3600) {
-        tell(state, { side: flight.side, kind: 'strikeMissed', position: { ...flight.position }, ...homeFields(flight.home) })
+        tell(state, { side: flight.side, kind: 'strikeMissed', position: { ...flight.position }, ...homeFields(flight.home), detail: whyMissed(state, flight, next === undefined) })
         flight.report = 'Found nothing and brought its bombs home.'
         turnHome(flight)
       } else if (fly(flight, next, seconds)) flight.waypoints.shift()

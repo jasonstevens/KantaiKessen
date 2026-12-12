@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { FunctionIcon } from '../symbols/FunctionIcon.tsx'
 import { Switch } from '../symbols/Switch.tsx'
+import { GAME_KEYS, isKey } from '../help/keys.ts'
+import { tip } from '../help/tip.ts'
 
 /**
  * The chart's layers that can be switched off. One per line, in name order. Day and night is not among them: it is
@@ -56,7 +58,7 @@ export function ChartLayers({ shown, onShow, measuring, onMeasuring }: ChartLaye
   useEffect(() => {
     if (!open && !measuring) return
     const onKey = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return
+      if (!isKey('close', event)) return
       // The panel first, then the ruler.
       if (open) setOpen(false)
       else onMeasuring(false)
@@ -74,14 +76,14 @@ export function ChartLayers({ shown, onShow, measuring, onMeasuring }: ChartLaye
 
   return (
     <div className="chart-layers" role="group" aria-label="Layers">
-      <button type="button" title="Small craft" aria-label="Small craft" aria-pressed={shown.has('smallCraft')} onClick={() => onShow('smallCraft', !shown.has('smallCraft'))}>
+      <button type="button" {...tip('Small craft', { line: "Your flotillas of small craft, and the enemy's you have sighted.", page: 'chart' })} aria-label="Small craft" aria-pressed={shown.has('smallCraft')} onClick={() => onShow('smallCraft', !shown.has('smallCraft'))}>
         <FunctionIcon name="smallCraft" height={14} />
       </button>
-      <button type="button" title="Weather" aria-label="Weather" aria-pressed={shown.has('weather')} onClick={() => onShow('weather', !shown.has('weather'))}>
+      <button type="button" {...tip('Weather', { line: 'Cloud and rain, which cut how far your ships and aircraft see.', page: 'chart' })} data-guide="layer-weather" aria-label="Weather" aria-pressed={shown.has('weather')} onClick={() => onShow('weather', !shown.has('weather'))}>
         <FunctionIcon name="weather" height={20} />
       </button>
       <div className="layers-menu" ref={menu}>
-        <button type="button" title="Layers" aria-label="Layers" aria-expanded={open} aria-haspopup="dialog" onClick={() => setOpen(!open)}>
+        <button type="button" {...tip('Layers', { line: 'Choose what the chart shows.', page: 'chart' })} aria-label="Layers" aria-expanded={open} aria-haspopup="dialog" onClick={() => setOpen(!open)}>
           <FunctionIcon name="layers" height={20} />
         </button>
         {open && (
@@ -100,7 +102,7 @@ export function ChartLayers({ shown, onShow, measuring, onMeasuring }: ChartLaye
           </div>
         )}
       </div>
-      <button type="button" title="Ruler: drag on the chart to measure" aria-label="Ruler" aria-pressed={measuring} onClick={() => onMeasuring(!measuring)}>
+      <button type="button" {...tip('Ruler', { line: 'Drag on the chart to measure a distance and bearing.', page: 'chart', keys: `${GAME_KEYS.close.shown} to stop` })} aria-label="Ruler" aria-pressed={measuring} onClick={() => onMeasuring(!measuring)}>
         <FunctionIcon name="ruler" height={20} />
       </button>
     </div>

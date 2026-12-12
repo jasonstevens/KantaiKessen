@@ -9,6 +9,7 @@ import { FlightDeck } from './FlightDeck.tsx'
 import { PanelFrame, type PanelTab } from './PanelFrame.tsx'
 import { RecallLine, RefitLine, rebuildNote } from './ShipList.tsx'
 import { fuelPercent, shipTitle } from './ShipList.tsx'
+import { whyTip } from '../help/tip.ts'
 
 interface ShipPanelProps {
   ship: ShipView
@@ -88,6 +89,7 @@ export function ShipPanel(props: ShipPanelProps) {
   return (
     <>
     <PanelFrame
+      help="conn"
       {...(lone ? { mark: lone.mark } : { label: 'Ship', back: { label: taskForce.name, onBack: props.onBack } })}
       title={<><ShipTypeSymbol type={ship.type} /> {shipTitle(ship)}</>}
       sub={`${ship.className} class ${SHIP_TYPE_LABELS[ship.type].one.toLowerCase()}${lone && named ? ` · ${taskForce.name}` : ''}`}
@@ -151,7 +153,7 @@ export function ShipPanel(props: ShipPanelProps) {
               </label>
               <p className="hint">Or click an enemy ship on the chart. Her guns fire on the target themselves.</p>
               <div className="panel-buttons">
-                <button type="button" disabled={battle.targetMark === undefined || !detail?.torpedoes.some(group => group.loaded > 0)} onClick={props.onFireTorpedoes}>Fire torpedoes</button>
+                <button type="button" disabled={battle.targetMark === undefined || !detail?.torpedoes.some(group => group.loaded > 0)} {...whyTip('Fire torpedoes', battle.targetMark === undefined && 'Choose her target first, in "Target" or by clicking an enemy ship.', !detail?.torpedoes.some(group => group.loaded > 0) && 'No torpedoes loaded.')} onClick={props.onFireTorpedoes}>Fire torpedoes</button>
                 <button type="button" onClick={props.onReleaseConn}>Release the conn</button>
               </div>
             </section>

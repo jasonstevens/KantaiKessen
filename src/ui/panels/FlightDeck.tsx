@@ -3,6 +3,7 @@ import { DECK_STATES, type DeckState, type DeckView, type ShipView } from '../..
 import { ShipPicture, pictureHeight, pictureUnit } from '../symbols/ShipPicture.tsx'
 import { ROLE_SHAPES, RoleSymbol } from '../symbols/RoleSymbol.tsx'
 import { DECK_STATE_LABELS, ROLE_COLOURS, ROLE_LABELS, shortAircraft } from './airLabels.ts'
+import { tip, tipIf } from '../help/tip.ts'
 
 interface FlightDeckProps {
   deck: DeckView
@@ -82,7 +83,7 @@ export function FlightDeck({ deck, ship, time }: FlightDeckProps) {
       <h3>Flight deck</h3>
       {deck.cannot && <p className="warning">{deck.cannot}</p>}
       <div className="deck-drawing" style={{ width: WIDTH, height: below + HANGAR }}>
-        <div className={clear ? 'deck-ship clear' : 'deck-ship'} style={{ top: SKY }} title={clear ? 'Her deck is clear' : undefined}><ShipPicture ship={ship} time={time} width={WIDTH} bare /></div>
+        <div className={clear ? 'deck-ship clear' : 'deck-ship'} style={{ top: SKY }} {...tipIf(clear ? 'Her deck is clear' : undefined)}><ShipPicture ship={ship} time={time} width={WIDTH} bare /></div>
         <svg viewBox={`0 0 ${WIDTH} ${below + HANGAR}`} width={WIDTH} height={below + HANGAR} role="img" aria-label="The flight deck and hangar from above, bow to the right">
           <text x="6" y="11" className="deck-note">Landing circle</text>
           <text x={WIDTH - 6} y="11" textAnchor="end" className="deck-note">In the air</text>
@@ -106,7 +107,7 @@ export function FlightDeck({ deck, ship, time }: FlightDeckProps) {
         </thead>
         <tbody>
           {deck.states.hangar.map(each => (
-            <tr key={each.aircraft} title={`${each.name} (${ROLE_LABELS[each.role]})`}>
+            <tr key={each.aircraft} {...tip(`${each.name} (${ROLE_LABELS[each.role]})`)}>
               <th scope="row"><span className="deck-type"><RoleSymbol role={each.role} size={16} />{shortAircraft(each.name)}</span></th>
               <td className="number">{each.count}</td>
             </tr>
@@ -119,7 +120,7 @@ export function FlightDeck({ deck, ship, time }: FlightDeckProps) {
             <tr key={state} className={total(state) === 0 ? 'none' : undefined}>
               <th scope="row">{DECK_STATE_LABELS[state]}</th>
               <td className="number">{total(state)}</td>
-              <td>{deck.states[state].map(each => <span key={each.aircraft} className="deck-type" title={`${each.name} (${ROLE_LABELS[each.role]})`}><RoleSymbol role={each.role} size={16} />{each.count} {shortAircraft(each.name)}</span>)}</td>
+              <td>{deck.states[state].map(each => <span key={each.aircraft} className="deck-type" {...tip(`${each.name} (${ROLE_LABELS[each.role]})`)}><RoleSymbol role={each.role} size={16} />{each.count} {shortAircraft(each.name)}</span>)}</td>
             </tr>
           ))}
         </tbody>

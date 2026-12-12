@@ -5,6 +5,7 @@ import type { SaveSummary } from '../save/saves.ts'
 import { Logo } from '../shell/Logo.tsx'
 import { WarChoice, type WarChosen, orderedScenarios } from './WarChoice.tsx'
 import { SILHOUETTES } from '../symbols/shipSilhouettes.ts'
+import { whyTip } from '../help/tip.ts'
 
 /** The ships on the gallery's button: a carrier, a battleship, a cruiser, a destroyer and a submarine in line ahead, to one scale, their keels level. */
 const LINE_GAP = 12
@@ -40,7 +41,7 @@ export function SetupScreen({ scenarios, whatIfs, onStart, onLoad, onGallery }: 
         <h2>New war</h2>
         <WarChoice scenarios={scenarios} whatIfs={whatIfs} value={value} onChange={setChosen} />
         <div className="dialog-buttons">
-          <button type="submit" className="primary" disabled={!value.scenario}>Start</button>
+          <button type="submit" className="primary" disabled={!value.scenario} {...whyTip('Start', !value.scenario && 'Choose where the war opens first.')}>Start</button>
         </div>
       </form>
       <section className="setup-card wide" aria-label="Saved games">

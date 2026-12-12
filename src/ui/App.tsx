@@ -1,4 +1,4 @@
-import { type ReactNode, Suspense, lazy, useEffect, useState } from 'react'
+import { type ReactNode, Suspense, lazy, useEffect, useRef, useState } from 'react'
 import type { FlotillaView, MessageView, ShipView, TaskForceView } from '../sim/view.ts'
 import type { Position } from '../sim/world/geometry.ts'
 import { COMPRESSIONS } from '../worker/protocol.ts'
@@ -13,7 +13,7 @@ import { WarPanel } from './war/WarPanel.tsx'
 import { type LoneParts, ShipPanel } from './panels/ShipPanel.tsx'
 import { TaskForceLogistics } from './panels/TaskForceLogistics.tsx'
 import { TaskForceMission } from './panels/TaskForceMission.tsx'
-import { type TaskForceFunction, TaskForcePanel } from './panels/TaskForcePanel.tsx'
+import { FUNCTION_HELP, type TaskForceFunction, TaskForcePanel } from './panels/TaskForcePanel.tsx'
 import { LoadDialog } from './save/LoadDialog.tsx'
 import { SaveDialog } from './save/SaveDialog.tsx'
 import { type SaveSummary, readSave, writeSave } from './save/saves.ts'
@@ -28,16 +28,28 @@ import { MessageLog } from './shell/MessageLog.tsx'
 import { StaffSettings } from './shell/StaffSettings.tsx'
 import { TopBar } from './shell/TopBar.tsx'
 import { useSim } from './sim/useSim.ts'
+import { HelpProvider } from './help/HelpContext.tsx'
+import { FieldManual, type ManualPlace } from './help/manual/FieldManual.tsx'
+import type { ManualPageId } from './help/manual/pages.ts'
+import { pageUnderPointer } from './help/TooltipLayer.tsx'
+import { isKey, typing } from './help/keys.ts'
+import { KeysCard } from './help/KeysTable.tsx'
+import { useStaffNotes } from './help/staffNotes.ts'
+import { SettingsDialog } from './shell/SettingsDialog.tsx'
 
 const NO_FLOTILLAS: readonly FlotillaView[] = []
+const NO_MESSAGES: readonly MessageView[] = []
 /** Where the browser keeps "Keep the list open". */
 const FORCES_KEY = 'kantai-kessen.forces'
+/** "?" held this long shows the keys card; let go sooner, it opens the Field Manual. */
+const HOLD_MS = 350
 /** The gallery and the data it reads come only when it is opened. */
 const ShipGallery = lazy(() => import('./gallery/ShipGallery.tsx').then(module => ({ default: module.ShipGallery })))
 
 export function App() {
   const sim = useSim()
   const { view, paused, compression, setPaused, setCompression } = sim
+  const staffNotes = useStaffNotes(view?.messages ?? NO_MESSAGES)
   const [selectedId, setSelectedId] = useState<number>()
   const [selectedBaseId, setSelectedBaseId] = useState<string>()
   /** A base chosen from "Air groups" opens on its air operations; counted, so choosing it again opens them again. */
@@ -53,7 +65,13 @@ export function App() {
   const [layers, setLayers] = useState<ReadonlySet<ChartLayer>>(new Set(CHART_LAYERS))
   /** "Ruler": a drag on the chart measures instead of moving it. */
   const [measuring, setMeasuring] = useState(false)
-  const [dialog, setDialog] = useState<'alerts' | 'gallery' | 'save' | 'load' | 'newWar'>()
+  const [dialog, setDialog] = useState<'alerts' | 'gallery' | 'save' | 'load' | 'newWar' | 'settings'>()
+  /** The Field Manual, while it is open: the page it is at, and whether it is folded to a tab. */
+  const [manual, setManual] = useState<{ place: ManualPlace; folded: boolean }>()
+  /** The page it was last at, where it opens again when nothing on screen names one. */
+  const [lastPlace, setLastPlace] = useState<ManualPlace>('clock')
+  /** The keys card, up while "?" is held. */
+  const [keysCard, setKeysCard] = useState(false)
   /** The task forces there were when one was formed or detached, so the new one can be selected when it appears. */
   const [formedAmong, setFormedAmong] = useState<number[]>()
   /** Where the chart was last asked to centre, with a count so the same place can be asked for again. */
@@ -77,20 +95,65 @@ export function App() {
   // Space pauses; plus and minus change compression. Not while typing in a field or a dialog.
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement || dialog || !view) return
+      if (typing(event) || dialog || !view) return
       const index = COMPRESSIONS.indexOf(compression)
-      if (event.key === ' ') {
+      if (isKey('pause', event)) {
         event.preventDefault()
         setPaused(!paused)
-      } else if ((event.key === '+' || event.key === '=') && index < COMPRESSIONS.length - 1) {
+      } else if (isKey('faster', event) && index < COMPRESSIONS.length - 1) {
         setCompression(COMPRESSIONS[index + 1]!)
-      } else if (event.key === '-' && index > 0) {
+      } else if (isKey('slower', event) && index > 0) {
         setCompression(COMPRESSIONS[index - 1]!)
       }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [paused, compression, dialog, view, setPaused, setCompression])
+
+  // F1, or "?" tapped, opens the Field Manual at the page of what is under the pointer, or of the panel open, or where
+  // it was left; "?" tapped with the manual open closes it. "?" held shows the keys card until it is let go. Not
+  // while typing in a field.
+  const held = useRef<{ timer: number; shown: boolean }>(undefined)
+  useEffect(() => {
+    const onDown = (event: KeyboardEvent) => {
+      if (typing(event) || dialog) return
+      if (isKey('manual', event) && !isKey('keysCard', event)) {
+        event.preventDefault()
+        openManual(pageUnderPointer() ?? contextPage())
+      } else if (isKey('keysCard', event)) {
+        event.preventDefault()
+        if (event.repeat || held.current) return
+        const press = { timer: window.setTimeout(() => {
+          press.shown = true
+          setKeysCard(true)
+        }, HOLD_MS), shown: false }
+        held.current = press
+      }
+    }
+    // Shift may be let go before the "?" key, which then comes up as "/".
+    const onUp = (event: KeyboardEvent) => {
+      const press = held.current
+      if (!press || !['?', '/', 'Shift'].includes(event.key)) return
+      held.current = undefined
+      window.clearTimeout(press.timer)
+      if (press.shown) setKeysCard(false)
+      else if (manual && !manual.folded) setManual(undefined)
+      else openManual(pageUnderPointer() ?? contextPage())
+    }
+    const onBlur = () => {
+      if (held.current) window.clearTimeout(held.current.timer)
+      held.current = undefined
+      setKeysCard(false)
+    }
+    window.addEventListener('keydown', onDown)
+    window.addEventListener('keyup', onUp)
+    window.addEventListener('blur', onBlur)
+    return () => {
+      window.removeEventListener('keydown', onDown)
+      window.removeEventListener('keyup', onUp)
+      window.removeEventListener('blur', onBlur)
+    }
+  })
 
   // A task force just formed is selected as soon as the simulation shows it.
   const formed = formedAmong && view?.taskForces.find(taskForce => !formedAmong.includes(taskForce.id))
@@ -145,6 +208,23 @@ export function App() {
               lone={lone}
             />
     )
+  }
+
+  /** The Field Manual page about the panel open now. */
+  function contextPage(): ManualPageId | undefined {
+    if (!view) return undefined
+    if (view.contacts.some(contact => contact.id === selectedContactId)) return 'detection'
+    if (view.taskForces.some(taskForce => taskForce.id === selectedId)) return sheet ? FUNCTION_HELP[sheet].page : 'taskForces'
+    if (selectedBaseId !== undefined) return 'supply'
+    if (intelligence) return 'intelligence'
+    if (war) return 'score'
+    return undefined
+  }
+
+  function openManual(page?: ManualPageId): void {
+    const place = page ?? lastPlace
+    setLastPlace(place)
+    setManual({ place, folded: false })
   }
 
   function goTo(position: Position, scale?: number): void {
@@ -203,6 +283,7 @@ export function App() {
   const others = view.taskForces.map(taskForce => taskForce.id)
 
   return (
+    <HelpProvider value={{ openManual }}>
     <div className={foldForces ? 'app forces-folded' : 'app'}>
       <TopBar
         side={view.side}
@@ -227,6 +308,8 @@ export function App() {
         onNewWar={() => setDialog('newWar')}
         onSave={() => setDialog('save')}
         onLoad={() => setDialog('load')}
+        onManual={() => (manual && !manual.folded ? setManual(undefined) : openManual(contextPage()))}
+        onSettings={() => setDialog('settings')}
       />
       <div className="body">
         <ForcesTree
@@ -441,6 +524,8 @@ export function App() {
           messages={view.messages}
           side={view.side}
           onMessage={goToMessage}
+          notes={staffNotes.notes}
+          onDismissNote={staffNotes.dismiss}
         />
         </div>
       </div>
@@ -478,9 +563,24 @@ export function App() {
           </div>
         </div>
       )}
+      {manual && (
+        <FieldManual
+          place={manual.place}
+          onPlace={place => {
+            setLastPlace(place)
+            setManual({ place, folded: false })
+          }}
+          folded={manual.folded}
+          onFold={folded => setManual({ ...manual, folded })}
+          onClose={() => setManual(undefined)}
+        />
+      )}
+      {keysCard && <KeysCard />}
+      {dialog === 'settings' && <SettingsDialog onClose={() => setDialog(undefined)} />}
       {dialog === 'alerts' && <AlertSettingsDialog settings={sim.alertSettings} onChange={sim.setAlertSettings} onClose={() => setDialog(undefined)} />}
       {dialog === 'newWar' && <NewWarDialog scenarios={sim.scenarios} whatIfs={sim.whatIfs} onClose={() => setDialog(undefined)} onStart={startWar} />}
       {dialog === 'load' && <LoadDialog onClose={() => setDialog(undefined)} onLoad={loadSave} />}
     </div>
+    </HelpProvider>
   )
 }

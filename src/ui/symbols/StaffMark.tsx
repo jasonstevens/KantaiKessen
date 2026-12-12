@@ -1,4 +1,5 @@
 import type { Side } from '../../sim/unit/taskForce.ts'
+import { tipIf } from '../help/tip.ts'
 
 interface StaffMarkProps {
   /** The side the player commands: the mark is that navy's own. */
@@ -43,7 +44,7 @@ function Blossom({ x, y }: { x: number; y: number }) {
  */
 export function StaffMark({ side, size = 22, decorative }: StaffMarkProps) {
   return (
-    <span className="staff-mark" title={decorative ? undefined : STAFF_MARK_LABEL}>
+    <span className="staff-mark" {...tipIf(decorative ? undefined : STAFF_MARK_LABEL, { line: 'Your staff runs this. Give it an order and it is yours again.', page: 'staff' })}>
       <svg viewBox="0 0 24 24" width={size} height={size} {...(decorative ? { 'aria-hidden': true } : { role: 'img', 'aria-label': STAFF_MARK_LABEL })}>
       <rect x={0.5} y={0.5} width={23} height={23} rx={3} fill={CLOTH} stroke={GOLD} />
       {side === 'japan' ? (

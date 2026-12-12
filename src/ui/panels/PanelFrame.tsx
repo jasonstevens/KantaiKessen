@@ -1,4 +1,7 @@
 import type { ReactNode } from 'react'
+import { HelpButton } from '../help/HelpButton.tsx'
+import type { ManualPageId } from '../help/manual/pages.ts'
+import { tip } from '../help/tip.ts'
 
 /** One of a panel's readouts: a figure under its name, with a few words below it where they help. */
 export interface PanelTile {
@@ -32,6 +35,8 @@ interface PanelFrameProps<Id extends string> {
   onTab?: (tab: Id) => void
   /** The panel's own action, held at its foot while the body scrolls. */
   footer?: ReactNode
+  /** The Field Manual page about what the panel shows, opened by its "?". */
+  help?: ManualPageId
   onClose: () => void
   children?: ReactNode
 }
@@ -51,7 +56,8 @@ export function PanelFrame<Id extends string>(props: PanelFrameProps<Id>) {
           {props.sub !== undefined && <p className="panel-sub">{props.sub}</p>}
         </div>
         {props.mark}
-        <button type="button" className="panel-close" aria-label="Close" title="Close" onClick={props.onClose}>
+        {props.help && <HelpButton page={props.help} />}
+        <button type="button" className="panel-close" aria-label="Close" {...tip('Close')} onClick={props.onClose}>
           <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden>
             <path d="M6 6L18 18M18 6L6 18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
           </svg>

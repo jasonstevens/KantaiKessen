@@ -110,6 +110,9 @@ describe('a landing', () => {
     expect(rabaul.ashore).toBeUndefined()
     expect(rabaul.side).toBe('allies')
     expect(state.messages.some(message => message.kind === 'landingFought' && message.side === 'allies' && message.baseId === 'rabaul')).toBe(true)
+    // Each side is told what weighed on the fight, in its own words.
+    expect(state.messages.find(message => message.kind === 'landingFought' && message.side === 'allies')?.detail).toContain('Our garrison was dug in (×1.5).')
+    expect(state.messages.find(message => message.kind === 'landingFought' && message.side === 'japan')?.detail).toContain("The enemy's garrison was dug in (×1.5).")
   })
 })
 

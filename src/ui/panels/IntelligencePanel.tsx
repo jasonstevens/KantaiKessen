@@ -22,6 +22,7 @@ interface IntelligencePanelProps {
 export function IntelligencePanel({ enemy, contacts, lost, time, onContact, onClose }: IntelligencePanelProps) {
   return (
     <PanelFrame
+      help="intelligence"
       label="Intelligence"
       title="Intelligence"
       mark={<Flag name={SIDE_FLAGS[enemy]} height={18} />}

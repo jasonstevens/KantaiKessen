@@ -6,6 +6,7 @@ import { recordOf } from '../chart/ships/sprite.ts'
 import { formatDuration } from '../format.ts'
 import type { PanelTile } from './PanelFrame.tsx'
 import { shipTitle } from './ShipList.tsx'
+import { tip } from '../help/tip.ts'
 
 interface DamageControlProps {
   ship: ShipView
@@ -214,7 +215,7 @@ function Systems({ detail }: { detail: ShipDetail }) {
               <ul>
                 {systems.map((system, index) => {
                   const text = `${system.name}: ${STATE_LABELS[system.state]} (section ${system.section + 1})`
-                  return <li key={system.name} className={`dc-system dc-${system.state}`} title={text} aria-label={text}>{index + 1}</li>
+                  return <li key={system.name} className={`dc-system dc-${system.state}`} {...tip(text)} aria-label={text}>{index + 1}</li>
                 })}
               </ul>
             </div>

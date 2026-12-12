@@ -6,6 +6,7 @@ import type { BaseView, SquadronView } from '../../sim/view.ts'
 import { type Position, distanceNmi } from '../../sim/world/geometry.ts'
 import { formatNmi } from '../format.ts'
 import { shortAircraft } from './airLabels.ts'
+import { whyTip } from '../help/tip.ts'
 
 interface AirTransferProps {
   squadrons: readonly SquadronView[]
@@ -79,7 +80,7 @@ export function AirTransfer({ squadrons, bases, side, at, onCommand }: AirTransf
         </tbody>
       </table>
       <div className="panel-buttons">
-        <button type="submit" disabled={chosen.length === 0 || to === ''}>Order transfer</button>
+        <button type="submit" disabled={chosen.length === 0 || to === ''} {...whyTip('Order transfer', to === '' && 'Choose where they go.', chosen.length === 0 && 'Put a number in "Send" for at least one squadron.')}>Order transfer</button>
       </div>
       <p className="hint">Aircraft fly one way to their new home and stay. Seaplanes need a seaplane base, or an anchorage with a tender lying in it.</p>
     </form>

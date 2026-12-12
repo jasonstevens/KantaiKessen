@@ -4,6 +4,7 @@ import type { BaseView, ContactView, TaskForceView } from '../../sim/view.ts'
 import { distanceNmi } from '../../sim/world/geometry.ts'
 import { formatNmi } from '../format.ts'
 import { describeEstimate } from '../intel/describe.ts'
+import { whyTip } from '../help/tip.ts'
 
 export type MissionOrder = { kind: 'intercept'; contactId: number } | { kind: 'retire'; base: string } | null
 
@@ -62,7 +63,7 @@ export function TaskForceMission({ taskForce, bases, contacts, taskForces, onMis
             </select>
           </label>
           <div className="panel-buttons">
-            <button type="button" disabled={port === ''} onClick={() => onMission({ kind: 'retire', base: port })}>Return to base</button>
+            <button type="button" disabled={port === ''} {...whyTip('Return to base', port === '' && 'Your side holds no port.')} onClick={() => onMission({ kind: 'retire', base: port })}>Return to base</button>
           </div>
           {contact && (
             <>

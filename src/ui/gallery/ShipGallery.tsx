@@ -12,6 +12,8 @@ import { ShipTypeSymbol } from '../symbols/ShipTypeSymbol.tsx'
 import { departuresOf } from '../chart/ships/departures.ts'
 import { Overhead, recordFor, type Underlay } from './Overhead.tsx'
 import { type ClassEntry, type CraftEntry, type Entry, type Plan, formatDay, plansOf, registerOf, searchFor, shipsOf, titleOf } from './register.ts'
+import { isKey } from '../help/keys.ts'
+import { tip } from '../help/tip.ts'
 
 const PLANS = plansOf(readme)
 /** The plans' pictures and the tracer's fits of them, each fetched when it is first shown. */
@@ -53,7 +55,7 @@ export function ShipGallery({ onClose }: ShipGalleryProps) {
   // Escape closes it, as it does a dialog.
   useEffect(() => {
     const onKey = (event: KeyboardEvent): void => {
-      if (event.key === 'Escape') onClose()
+      if (isKey('close', event)) onClose()
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -123,7 +125,7 @@ export function ShipGallery({ onClose }: ShipGalleryProps) {
                 <button key={key(entry)} type="button" className="gallery-row" aria-current={entry === current} onClick={() => setSelected(key(entry))}>
                   {entry.kind === 'class' ? <Overhead data={data} classId={entry.id} lazy label="" /> : <span className="overhead" />}
                   <Flag name={NAVY_FLAGS[navyOf(entry)]} height={12} decorative />
-                  <b title={titleOf(entry)}>{titleOf(entry)}</b>
+                  <b {...tip(titleOf(entry))}>{titleOf(entry)}</b>
                   {entry.kind === 'class' && entry.ships.length > 1 && <span className="gallery-ships" aria-label={shipsOf(entry)}>×{entry.ships.length}</span>}
                   {ship && <small className="gallery-hit">includes {ship}</small>}
                 </button>
@@ -205,13 +207,13 @@ function ClassView({ data, entry }: { data: GameData; entry: ClassEntry }) {
       <div className="gallery-views">
         <div role="group" aria-label="View">
           <button type="button" aria-pressed="true">Overhead</button>
-          <button type="button" disabled title="Not yet">Profile</button>
+          <button type="button" disabled {...tip("Not yet")}>Profile</button>
         </div>
         {entry.fits.length > 0 && (
           <div role="group" aria-label="Fit">
             <button type="button" aria-pressed={dated === undefined} onClick={() => setChosen(undefined)}>As of {formatDay(c.asOf)}</button>
             {entry.fits.map(each => (
-              <button key={each.name} type="button" aria-pressed={dated === each} title={each.asOf} onClick={() => setChosen(each.name)}>
+              <button key={each.name} type="button" aria-pressed={dated === each} {...tip(each.asOf)} onClick={() => setChosen(each.name)}>
                 {sentenceOf(each.asOf.split(',')[0]!)}
               </button>
             ))}
@@ -219,10 +221,10 @@ function ClassView({ data, entry }: { data: GameData; entry: ClassEntry }) {
         )}
         <div role="group" aria-label="Pictures">
           <button type="button" aria-pressed={mode === 'both'} onClick={() => setMode('both')}>Plan and render</button>
-          <button type="button" aria-pressed={mode === 'wipe'} disabled={!fitted} title={fitted ? undefined : 'No tracing of a plan to lay her on'} onClick={() => setMode('wipe')}>Wipe</button>
+          <button type="button" aria-pressed={mode === 'wipe'} disabled={!fitted} {...tip('Wipe', { why: fitted ? undefined : 'No tracing of a plan to lay her on' })} onClick={() => setMode('wipe')}>Wipe</button>
         </div>
         <div role="group" aria-label="Sources">
-          <button type="button" aria-pressed={marked} disabled={departures.length === 0} title={departures.length ? undefined : 'Drawn as her plan draws her throughout'} onClick={() => setMarked(!marked)}>
+          <button type="button" aria-pressed={marked} disabled={departures.length === 0} {...tip('Departures', { why: departures.length ? undefined : 'Drawn as her plan draws her throughout' })} onClick={() => setMarked(!marked)}>
             Departures from the plan{departures.length > 0 && ` (${departures.length})`}
           </button>
         </div>

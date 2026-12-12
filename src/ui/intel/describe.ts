@@ -74,7 +74,7 @@ export function describeMessage(message: MessageView): string {
     case 'staffOrder': return message.detail ?? 'The staff has given an order.'
     case 'storesLow': return `${message.baseName ?? 'A base'} is out of supplies: its garrison is going hungry.`
     case 'strikeAttacked': return `${home}'s strike has attacked${message.contactId === undefined ? '' : ` contact ${message.contactId}`}. ${message.detail}`
-    case 'strikeMissed': return `${home}'s strike found nothing where it was sent and is coming back.`
+    case 'strikeMissed': return `${home}'s strike found nothing where it was sent and is coming back.${message.detail ? ` ${message.detail}` : ''}`
     case 'strikeReturned': return `${home}'s strike has landed: ${message.detail}`
     case 'submarineAttack': return `${shipName(message)} ${message.detail}`
     case 'submarineAttacked': return `${message.taskForceName} attacked by a submarine: ${message.detail}`

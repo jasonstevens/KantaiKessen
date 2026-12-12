@@ -415,6 +415,9 @@ None recorded.
   user's call.
 - **Alerts:** done for the kinds of event there are so far, each set once for the player's forces and once for the
   staff's (`doc/interface.md`, "Alerts as built").
+- **Help:** tooltips for every control, game words that define themselves, the "Hints" switch, the Field Manual's
+  template with two pages written, the keys card, "Why?" lines on dimmed controls and on missed strikes and failed
+  landings, and staff officer's notes (`doc/help.md`, "As built"). What is left is listed there.
 - **Ship gallery:** in, from the setup screen (`doc/interface.md`, "Ship gallery"): every class and kind of small
   craft with its figures, ships and fates, and each class's plan beside the game's overhead of her. Step 12's
   gallery for checking tracings is in part its "Wipe"; a page of every class at one scale is still to come.

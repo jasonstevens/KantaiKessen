@@ -1,0 +1,112 @@
+import type { ReactNode } from 'react'
+import { CAP_COVER_NMI, SURPRISED_SHARE } from '../../../sim/air/attack.ts'
+import { FORM_UP_SECONDS, HUNT_LEG_NMI, SERVICE_SECONDS, SHADOW_SECONDS, WARM_UP_SECONDS } from '../../../sim/air/flights.ts'
+import { DETECT_EVERY_SECONDS, FORGOTTEN_AFTER_SECONDS, FURTHEST_DEGREES, LOST_AFTER_SECONDS } from '../../../sim/detect/contacts.ts'
+import { MOONLIGHT_GAIN, NIGHT_CLASSIFIED, NIGHT_CRUISER_NMI, NIGHT_IDENTIFIED, NIGHT_LOOKOUT } from '../../../sim/detect/sighting.ts'
+import { formatDuration, formatNmi } from '../../format.ts'
+import { Term } from '../Term.tsx'
+import { ContactLife, SearchFan, SightingRings, StrikeHunt } from './diagrams.tsx'
+import type { ManualPageId } from './pages.ts'
+
+/** One of a page's key figures. */
+export interface ManualNumber {
+  label: string
+  value: string
+  note?: string
+}
+
+/** A control the page can point to on screen, by its `data-guide` name, and where to find it when it isn't there. */
+export interface ManualShowMe {
+  label: string
+  guide: string
+  where: string
+}
+
+/**
+ * A written page. Every page has the same shape, so the manual reads the same throughout (`doc/help.md`): what it
+ * is in short points, a picture where one says it better, the figures that matter, the controls it is about, and the
+ * pages that go with it. Figures are read from the simulation's own constants, so they can't drift from the game.
+ */
+export interface ManualContent {
+  points: () => ReactNode
+  diagrams?: () => ReactNode
+  numbers?: () => readonly ManualNumber[]
+  showMe?: readonly ManualShowMe[]
+  related?: readonly ManualPageId[]
+}
+
+const percent = (share: number) => `${Math.round(share * 100)}%`
+
+export const MANUAL_CONTENT: Partial<Record<ManualPageId, ManualContent>> = {
+  air: {
+    points: () => (
+      <>
+        <p>Aircraft live at a home, a carrier or an airfield. Select a carrier's task force or a base, then open <b>Air operations</b>.</p>
+        <ul>
+          <li><b>Search:</b> each aircraft flies its own leg, out, across and back, clockwise from the first bearing to the second. A gap between legs is a real gap. Scouts misreport types and positions, as they did, and shadow what they find for up to {formatDuration(SHADOW_SECONDS)}.</li>
+          <li><b>Strike:</b> flies to where the contact should be when it arrives, not where it was. If the sea is empty there it will <Term id="hunt" />, then bring its bombs home. Fighters sent with it go as escort.</li>
+          <li><b>Fighter patrol:</b> kept up over its home. A raid seen in time meets all of it; a raid that arrives unseen meets {percent(SURPRISED_SHARE)}. Radar is what gives warning.</li>
+        </ul>
+        <p>Everything on a flight deck takes time: arming (longest for torpedo and level bombers), warming up, launching one aircraft at a time, forming up. A strike ordered now leaves the deck well over half an hour later. Nothing launches from a deck at night.</p>
+        <p>Your <Term id="staff" /> flies your bases' searches, patrols and strikes unless you take them back, and your carriers' only when you leave them to it.</p>
+      </>
+    ),
+    diagrams: () => (
+      <>
+        <SearchFan />
+        <StrikeHunt />
+      </>
+    ),
+    numbers: () => [
+      { label: 'Engines warmed', value: formatDuration(WARM_UP_SECONDS), note: 'before a launch; less for a patrol' },
+      { label: 'Forming up', value: formatDuration(FORM_UP_SECONDS), note: 'once the last aircraft is off' },
+      { label: 'Serviced after landing', value: formatDuration(SERVICE_SECONDS) },
+      { label: 'Fighter patrol covers', value: formatNmi(CAP_COVER_NMI), note: 'round its home' },
+      { label: 'Patrol meeting a raid unseen', value: percent(SURPRISED_SHARE), note: 'all of it with warning' },
+      { label: 'Strike hunt legs', value: formatNmi(HUNT_LEG_NMI) },
+      { label: 'Scout shadows', value: `up to ${formatDuration(SHADOW_SECONDS)}` },
+    ],
+    showMe: [
+      { label: 'Air operations', guide: 'function-airOperations', where: 'On the card of a task force with a carrier: select one on the chart or in the forces list.' },
+      { label: 'Staff runs air operations', guide: 'air-staff', where: 'At the head of Air operations, for each carrier or base.' },
+    ],
+    related: ['detection', 'staff'],
+  },
+  detection: {
+    points: () => (
+      <>
+        <p>You never see the enemy's fleet, only what your forces have seen of it. Each sighting becomes a <b>contact</b>.</p>
+        <ul>
+          <li><b>When:</b> every {formatDuration(DETECT_EVERY_SECONDS)}, each of your forces and bases looks for enemy forces within {formatNmi(FURTHEST_DEGREES * 60)}. Ships in port aren't seen.</li>
+          <li><b>By day</b> a ship is seen when her masts clear your lookouts' horizon, so a tall ship sees further, and never beyond the visibility.</li>
+          <li><b>At night</b> it is the eye's range, and far shorter. Japanese lookouts were trained and equipped for it; Allied lookouts in 1942 see {percent(NIGHT_LOOKOUT.allies)} as far. Moonlight in a clear sky helps.</li>
+          <li><b>Radar</b> sees in any light or weather, but only that something is there.</li>
+        </ul>
+        <p>A contact is made out by steps as you close: <Term id="detected" />, then <Term id="classified" />, then <Term id="identified" />. Each gets its position more nearly right.</p>
+        <p>Out of sight, a contact is <Term id="lost" /> after {formatDuration(LOST_AFTER_SECONDS)}: it stays on the chart where it was last seen while the enemy steams on. After {formatDuration(FORGOTTEN_AFTER_SECONDS)} it is <Term id="forgotten" />.</p>
+      </>
+    ),
+    diagrams: () => (
+      <>
+        <SightingRings />
+        <ContactLife />
+      </>
+    ),
+    numbers: () => [
+      { label: 'Sightings checked', value: `every ${formatDuration(DETECT_EVERY_SECONDS)}` },
+      { label: 'Furthest sighting', value: formatNmi(FURTHEST_DEGREES * 60) },
+      { label: 'At night, cruiser seen', value: `${NIGHT_CRUISER_NMI} nmi`, note: 'by Japanese lookouts, clear and dark' },
+      { label: 'Allied lookouts at night, 1942', value: percent(NIGHT_LOOKOUT.allies), note: 'of that range' },
+      { label: 'Full moon, clear sky', value: `up to ×${1 + MOONLIGHT_GAIN}` },
+      { label: 'Classified at night', value: percent(NIGHT_CLASSIFIED), note: 'of the range she was seen at' },
+      { label: 'Identified at night', value: percent(NIGHT_IDENTIFIED), note: 'of the range she was seen at' },
+      { label: 'Lost after', value: formatDuration(LOST_AFTER_SECONDS), note: 'out of sight' },
+      { label: 'Forgotten after', value: formatDuration(FORGOTTEN_AFTER_SECONDS) },
+    ],
+    showMe: [
+      { label: 'Intelligence', guide: 'intelligence', where: 'On the top bar.' },
+      { label: 'Weather layer', guide: 'layer-weather', where: 'On the chart, at its top left.' },
+    ],
+    related: ['intelligence', 'air', 'battle'],
+  },
+}

@@ -55,6 +55,7 @@ export function WarPanel({ side, war, startTime, time, over, onClose }: WarPanel
   const day = Math.floor((time - startTime) / SECONDS_PER_DAY) + 1
   return (
     <PanelFrame
+      help="score"
       label="War"
       title="War"
       mark={<Flag name={SIDE_FLAGS[side]} height={18} />}

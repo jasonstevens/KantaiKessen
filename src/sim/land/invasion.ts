@@ -163,6 +163,21 @@ function shipsOffshore(state: SimState, world: World, base: BaseState, side: Sid
   return state.taskForces.some(taskForce => taskForce.side === side && distanceNmi(taskForce.position, record.position) <= SUPPORT_NMI && taskForce.shipIds.some(id => !index.get(id)?.sunk && GUNFIRE.has(classOf(world.data, id)?.type as ShipType)))
 }
 
+/**
+ * What weighed on the fight ashore, told to one side (`doc/help.md`, "Why? lines"): the defenders dug in, either side
+ * short of supplies, and either side's warships within reach of the beach.
+ */
+function factorsOf(state: SimState, world: World, base: BaseState, attacker: Side, attackerFed: boolean, to: Side): string {
+  const whose = (side: Side, thing: string): string => (side === to ? `Our ${thing}` : `The enemy's ${thing}`)
+  const factors = [`${whose(base.side, 'garrison')} was dug in (×${DUG_IN}).`]
+  if (!attackerFed) factors.push(`${whose(attacker, 'troops ashore')} were short of supplies (×${UNSUPPLIED}).`)
+  if (base.suppliesTons <= 0) factors.push(`${whose(base.side, 'garrison')} was short of supplies (×${UNSUPPLIED}).`)
+  for (const side of [attacker, base.side]) {
+    if (shipsOffshore(state, world, base, side)) factors.push(`${whose(side, 'warships')} lay within ${SUPPORT_NMI} miles of the beach (×${SHIPS_OFFSHORE}).`)
+  }
+  return factors.join(' ')
+}
+
 /** Once a day: the fight ashore at each base with the enemy on it. */
 export function dayOfLand(state: SimState, world: World): void {
   for (const base of state.bases) {
@@ -194,8 +209,9 @@ export function dayOfLand(state: SimState, world: World): void {
     }
     if (menOf(ashore.troops) <= 0) {
       delete base.ashore
-      tell(state, { side: base.side, kind: 'landingFought', baseId: base.id, position, detail: 'the landing has been thrown back into the sea.' })
-      tell(state, { side: ashore.side, kind: 'landingFought', baseId: base.id, position, detail: 'the landing has failed, and no one is left ashore.' })
+      const why = (side: Side): string => factorsOf(state, world, base, ashore.side, fed, side)
+      tell(state, { side: base.side, kind: 'landingFought', baseId: base.id, position, detail: `the landing has been thrown back into the sea. ${why(base.side)}` })
+      tell(state, { side: ashore.side, kind: 'landingFought', baseId: base.id, position, detail: `the landing has failed, and no one is left ashore. ${why(ashore.side)}` })
     }
   }
 }
