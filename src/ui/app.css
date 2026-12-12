@@ -911,7 +911,7 @@ dd {
   bottom: clamp(24px, 7vh, 72px);
   display: grid;
   gap: 2px;
-  width: min(520px, calc(100% - 32px));
+  width: min(440px, calc(100% - 32px));
 }
 .front-menu [role='tablist'] {
   display: grid;
@@ -974,17 +974,21 @@ button.front-item:focus-visible {
   outline-offset: 4px;
 }
 
-/* One slot, the same size whatever the menu shows in it. */
+/* One slot, the same size whatever the menu shows in it, set like a typed form: a ruled card, square, with the
+   choices typed on its lines. */
 .front-slot {
-  height: 272px;
-  margin-top: 14px;
-  padding: 16px 18px;
-  background: rgba(16, 18, 20, 0.66);
-  backdrop-filter: blur(6px);
-  border: 1px solid var(--front-line);
-  border-radius: 4px;
+  --front-type: 'Courier New', Courier, ui-monospace, monospace;
+  height: 176px;
+  margin-top: 12px;
+  padding: 14px 16px 12px;
+  background: rgba(12, 12, 10, 0.74);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(236, 230, 218, 0.4);
+  outline: 1px solid rgba(236, 230, 218, 0.14);
+  outline-offset: 3px;
   overflow: hidden;
   color: var(--front-ink);
+  font-family: var(--front-type);
 }
 .front-slot > [role='tabpanel']:not([hidden]) {
   height: 100%;
@@ -992,39 +996,80 @@ button.front-item:focus-visible {
 .front-new {
   display: flex;
   flex-direction: column;
-  gap: 10px;
   height: 100%;
 }
 .front-new-choice {
   flex: 1;
   min-height: 0;
-  overflow-y: auto;
-  padding-right: 6px;
+}
+.front-slot .field {
+  margin-bottom: 8px;
 }
 .front-slot .field span {
+  width: 80px;
+  font-size: 13px;
   color: var(--front-dim);
 }
 .front-slot .field select {
-  flex: 0 1 350px;
+  flex: 1 1 0;
   min-width: 0;
-  min-height: 32px;
-  padding: 4px 6px;
+  min-height: 30px;
+  padding: 2px 18px 2px 2px;
+  font: 13px var(--front-type);
   color: var(--front-ink);
-  background: rgba(0, 0, 0, 0.35);
-  border: 1px solid var(--front-line);
-  border-radius: 3px;
+  appearance: none;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23b8b0a2' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right 4px center / 10px 6px;
+  border: 0;
+  border-bottom: 1px solid rgba(236, 230, 218, 0.45);
+  border-radius: 0;
+  box-shadow: none;
+}
+.front-slot .field select:hover,
+.front-slot .field select:focus-visible {
+  border-bottom-color: var(--accent);
+  outline: none;
+}
+.front-slot .field select option {
+  color: var(--ink);
+  background: var(--surface);
+}
+.front-new-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.front-slot button.what-if-toggle {
+  min-height: 40px;
+  padding: 0 4px;
+  font: 14px var(--front-type);
+  color: var(--front-dim);
+  background: none;
+  border: 0;
+  box-shadow: none;
+  text-shadow: none;
+}
+.front-slot button.what-if-toggle:enabled:hover {
+  color: var(--front-ink);
+}
+.front-slot button.what-if-toggle.chosen {
+  color: var(--accent);
+}
+.front-slot button.what-if-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 button.front-go {
   min-height: 40px;
-  padding: 8px 24px;
+  padding: 8px 26px;
   font: 700 20px/1 'Saira Extra Condensed', system-ui, sans-serif;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
   color: #1a1408;
   background: var(--accent);
-  box-shadow: none;
+  box-shadow: inset 0 0 0 1px rgba(26, 20, 8, 0.35);
   text-shadow: none;
   border: 0;
-  border-radius: 3px;
+  border-radius: 0;
 }
 button.front-go:disabled {
   opacity: 0.5;
@@ -1050,7 +1095,7 @@ button.front-go:disabled {
   box-shadow: none;
   text-shadow: none;
   border: 1px solid var(--front-line);
-  border-radius: 4px;
+  border-radius: 0;
 }
 .front-slot button.setup-gallery:hover {
   border-color: var(--accent);
@@ -4196,9 +4241,31 @@ button.manual-entry.to-come {
 }
 
 /* The what-ifs, chosen in a dialog over the setup: the setup's own line says what is chosen. */
-.what-if-open {
-  width: 100%;
-  text-align: left;
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.dialog-buttons-gap {
+  flex: 1;
+}
+/* "What if" beside "Start": a box, ticked in brass when any what-if is chosen. */
+button.what-if-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-dim);
+}
+button.what-if-toggle .what-if-box {
+  width: 16px;
+  height: 16px;
+}
+button.what-if-toggle.chosen {
+  color: var(--accent);
+  border-color: var(--accent);
 }
 .what-if-backdrop {
   z-index: 6;

@@ -416,7 +416,14 @@ the gallery's button, one under the other) the screen had been.
     dimmed in its place ("No saved game yet"), never taken away.
   - The other three are tabs: each shows what it holds in one slot under the menu, which is the same size whichever
     is chosen, so nothing round it moves. "New war" is chosen when the screen opens.
-  - "New war": "Start date", "Side" with its flag, the what-ifs (the slot scrolls through them) and "Start".
+  - "New war": "Start date" and "Side" with its flag, typed on ruled lines, then "What if" and "Start" side by side.
+    The slot is set like a typed form (the user's call, 12 December 2026, of the first build: "too big and it's a bit
+    dull. It doesn't really fit with the theme ... It's just too modern-looking. Make it smaller"): a square card with
+    a double rule, its choices in a typewriter face on a line each, 440 by 176 pixels. "What if" is a box, not a
+    dropdown (the user: "Don't make 'What if' a dropdown. Just make it a box and it doesn't need to show what's being
+    selected, just that something has been selected. Maybe put it beside the start button"): it opens the what-ifs'
+    dialog, and is ticked in brass while any is chosen. The top bar's "New war" has the same box beside its buttons.
+    A start date that opens at midnight GMT, as all do now, is given as its day alone, so it fits its line.
   - "Saved games": the saves, newest first, each with "Load" and "Delete", here without the start date and the time
     saved so the list fits the slot (the top bar's "Load game" lists them all); a long list scrolls in the slot.
   - "Ship gallery": the gallery's large button, "Open the ship gallery".

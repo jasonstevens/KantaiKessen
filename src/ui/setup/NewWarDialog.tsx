@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { ScenarioChoice, WhatIfChoice } from '../../worker/protocol.ts'
-import { WarChoice, type WarChosen, orderedScenarios } from './WarChoice.tsx'
+import { WarChoice, type WarChosen, WhatIfToggle, orderedScenarios } from './WarChoice.tsx'
 import { whyTip } from '../help/tip.ts'
 
 interface NewWarDialogProps {
@@ -26,9 +26,11 @@ export function NewWarDialog({ scenarios, whatIfs, onClose, onStart }: NewWarDia
         }}
       >
         <h2>New war</h2>
-        <WarChoice scenarios={scenarios} whatIfs={whatIfs} value={chosen} onChange={setChosen} />
+        <WarChoice scenarios={scenarios} value={chosen} onChange={setChosen} />
         <p className="hint">The war in progress is replaced. Save it first to keep it.</p>
         <div className="dialog-buttons">
+          <WhatIfToggle whatIfs={whatIfs} value={chosen} onChange={setChosen} />
+          <span className="dialog-buttons-gap" />
           <button type="button" onClick={onClose}>Cancel</button>
           <button type="submit" className="primary" disabled={!chosen.scenario} {...whyTip('Start', !chosen.scenario && 'Choose where the war opens first.')}>Start</button>
         </div>
