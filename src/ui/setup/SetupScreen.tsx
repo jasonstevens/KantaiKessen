@@ -1,10 +1,10 @@
-import { useState } from 'react'
+import { type CSSProperties, useState } from 'react'
 import { formatTime } from '../../sim/core/clock.ts'
 import type { ScenarioChoice, WhatIfChoice } from '../../worker/protocol.ts'
 import { SavesList } from '../save/SavesList.tsx'
 import type { SaveSummary } from '../save/saves.ts'
 import { Logo } from '../shell/Logo.tsx'
-import { WarChoice, type WarChosen, orderedScenarios } from './WarChoice.tsx'
+import { WarChoice, type WarChosen, WhatIfToggle, orderedScenarios } from './WarChoice.tsx'
 import { FrontPhotos } from './FrontPhotos.tsx'
 import { SILHOUETTES } from '../symbols/shipSilhouettes.ts'
 import { whyTip } from '../help/tip.ts'
@@ -85,6 +85,8 @@ export function SetupScreen({ scenarios, whatIfs, onStart, onLoad, onGallery }: 
             ))}
           </div>
           <div className="front-slot">
+            {/* The plate's four screws, each turned its own way. */}
+            {[30, -60, 80, 10].map((turn, index) => <i key={turn} className={`front-screw at-${index}`} style={{ '--turn': `${turn}deg` } as CSSProperties} aria-hidden />)}
             <div id="front-panel-new" role="tabpanel" aria-labelledby="front-tab-new" hidden={choice !== 'new'}>
               <form
                 className="front-new"
@@ -95,9 +97,10 @@ export function SetupScreen({ scenarios, whatIfs, onStart, onLoad, onGallery }: 
                 }}
               >
                 <div className="front-new-choice">
-                  <WarChoice scenarios={scenarios} whatIfs={whatIfs} value={value} onChange={setChosen} />
+                  <WarChoice scenarios={scenarios} value={value} onChange={setChosen} />
                 </div>
-                <div className="dialog-buttons">
+                <div className="front-new-buttons">
+                  <WhatIfToggle whatIfs={whatIfs} value={value} onChange={setChosen} />
                   <button type="submit" className="front-go" disabled={!value.scenario} {...whyTip('Start', !value.scenario && 'Choose where the war opens first.')}>Start</button>
                 </div>
               </form>

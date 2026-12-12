@@ -6,10 +6,12 @@ const shots = process.env.SHOTS
 test('a what-if ticked on the setup screen brings its ship into the war', async ({ page }) => {
   await page.goto('/')
   const setup = page.getByRole('form', { name: 'New war' })
-  await setup.getByLabel('Start date').selectOption('1942-06-08')
-  await setup.getByLabel('Side').selectOption('japan')
-  // The setup has one line for the what-ifs; they are chosen in a dialog over it.
-  await setup.getByRole('button', { name: 'None' }).click()
+  await setup.getByRole('radio', { name: /^After Midway/ }).check()
+  await setup.getByRole('radio', { name: 'Japan' }).check()
+  // "What if" beside "Start" opens them in a dialog over the setup.
+  const toggle = setup.getByRole('button', { name: /^What if/ })
+  await expect(toggle).toHaveAccessibleName('What if')
+  await toggle.click()
   const whatIfs = page.getByRole('dialog', { name: 'What if' })
   await expect(whatIfs).toContainText('Ark Royal survives')
   await whatIfs.getByRole('checkbox', { name: /Bismarck survives/ }).check()
@@ -20,7 +22,8 @@ test('a what-if ticked on the setup screen brings its ship into the war', async 
   if (shots) await whatIfs.screenshot({ path: `${shots}/what-ifs.png` })
   await whatIfs.getByRole('button', { name: 'Done' }).click()
   await expect(whatIfs).toBeHidden()
-  await expect(setup.getByRole('button', { name: 'Bismarck survives' })).toBeVisible()
+  // Its box is ticked: something is chosen, without saying what.
+  await expect(toggle).toHaveAccessibleName('What if (some chosen)')
   await setup.getByRole('button', { name: 'Start' }).click()
 
   await page.getByRole('navigation', { name: 'Forces' }).getByRole('group', { name: 'Ships in port' }).getByRole('button', { name: /^Singapore/ }).click()

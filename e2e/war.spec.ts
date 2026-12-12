@@ -3,8 +3,8 @@ import { expect, test } from '@playwright/test'
 test('"War" shows the war beside history, level with it as the war opens', async ({ page }) => {
   await page.goto('/')
   const setup = page.getByRole('form', { name: 'New war' })
-  await setup.getByLabel('Start date').selectOption('1941-12-08')
-  await setup.getByLabel('Side').selectOption('japan')
+  await setup.getByRole('radio', { name: /^After Pearl Harbor/ }).check()
+  await setup.getByRole('radio', { name: 'Japan' }).check()
   await setup.getByRole('button', { name: 'Start' }).click()
   await expect(page.locator('.clock')).toBeVisible()
 
