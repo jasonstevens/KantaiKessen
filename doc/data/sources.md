@@ -32,6 +32,8 @@ Naval Battles II's files.
     level's own smoothing, so the coast doesn't step visibly as the zoom passes through them. Points are on one grid
     of a hundred-thousandth of a degree in every tile, so two tiles' coasts meet exactly at their common side. 255,
     835 and 4,096 tiles; about 240,000, 1.1 million and 6.9 million points; 1.3, 5.7 and 29 MB.
+    The chart draws the full level curved through its corners close in (`src/ui/chart/coastCurve.ts`; `doc/interface.md`,
+    "The coast curved close in"), worked out in the browser from these tiles, which are as GSHHG has them.
   - `land-mask.bin`: the land mask, from the full resolution: two bits for each 1/12° block (sea, land or coast), then
     a bit for each 1/240° cell (a quarter of a nautical mile) of every coast block, land where the cell's centre is
     inside a polygon or the coast passes through it. 52,622 coast blocks, 3.9 MB.

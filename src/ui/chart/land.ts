@@ -1,6 +1,8 @@
 import type { MultiLineString, MultiPolygon } from 'geojson'
 import { geoDistance } from 'd3-geo'
 import { CHART_EAST, CHART_NORTH, CHART_SOUTH, CHART_WEST } from '../../sim/world/extent.ts'
+import { type Box, CURVE_INFLUENCE_DEGREES, CURVE_INFLUENCE_EAST_DEGREES, clipRingToBox, curveRing } from './coastCurve.ts'
+import { MAX_SCALE } from './projection.ts'
 
 /**
  * The chart's land, from GSHHG (`doc/data/sources.md`, built by `scripts/buildLand.ts`): the whole chart at low
@@ -44,21 +46,60 @@ const TILES_KEPT = 240
 /** A tile's points are on a grid of this many to a degree, the same in every tile. */
 const GRID = 1e5
 
+/**
+ * The full level is drawn curved through its corners (`coastCurve.ts`), in steps as fine as the zoom wants: a step
+ * for each fourfold zoom from the level's first, the curves drawn in straight steps no further than a quarter of a
+ * pixel off them at the closest zoom of the step. Each step cuts a tile into pieces half the size of the step
+ * before's, so close in only the pieces in view are curved and drawn, not the whole of a tile two degrees across.
+ */
+const CURVE_FROM = 480
+const CURVE_STEPS = 5
+const CURVE_TOLERANCE_PIXELS = 0.25
+/**
+ * How far a curved piece's land reaches past its side, in degrees, at the first step and halved at each after: a few
+ * pixels, so no hairline of sea shows between two pieces. Its coast is cut at its side.
+ */
+const CURVE_OVERLAP = 0.01
+/** The most curved pieces kept once made; the least recently drawn go first. */
+const PIECES_KEPT = 600
+
+/** The step of the curving a zoom wants (`CURVE_STEPS`). */
+export function curveStep(scale: number): number {
+  return Math.max(0, Math.min(CURVE_STEPS - 1, Math.floor(Math.log(scale / CURVE_FROM) / Math.log(4))))
+}
+
+/** The furthest, in degrees, the straight steps a curve is drawn in stray from it at a step: a fraction of a pixel at its closest zoom. */
+export function curveTolerance(step: number): number {
+  return CURVE_TOLERANCE_PIXELS / Math.min(MAX_SCALE, CURVE_FROM * 4 ** (step + 1))
+}
+
 interface CoastIndex {
+  /** How far, in degrees, each tile's polygons reach past its side. */
+  overlap: number
   levels: { name: CoastLevelName; tileDegrees: number; tiles: string[] }[]
 }
 
-type TileSlot = { tile: LandTile; used: number } | 'loading' | 'missing'
+/** A tile's polygons as its file has them: each ring a flat list of longitude then latitude, with the outer ring's bounds. */
+interface TileRings {
+  polygons: number[][][]
+  bounds: Box[]
+}
+
+type TileSlot = { tile: LandTile; rings: TileRings; used: number } | 'loading' | 'missing'
 
 /** The finer levels' tiles: which there are, those loaded, and the loading of those wanted. */
 export class FineLand {
   private readonly levels = new Map<CoastLevelName, { tileDegrees: number; tiles: Set<string> }>()
   private readonly slots = new Map<string, TileSlot>()
+  /** The full level's tiles curved, in pieces by step: undefined where a piece has no land. */
+  private readonly pieces = new Map<string, { piece: LandTile | undefined; used: number }>()
   private readonly base: string
   private readonly onArrival: () => void
+  private readonly overlap: number
   private uses = 0
 
   constructor(index: CoastIndex, base: string, onArrival: () => void) {
+    this.overlap = index.overlap
     for (const level of index.levels) this.levels.set(level.name, { tileDegrees: level.tileDegrees, tiles: new Set(level.tiles) })
     this.base = base
     this.onArrival = onArrival
@@ -103,6 +144,7 @@ export class FineLand {
    * The tiles to draw for a view at a zoom, within an arc (degrees) of its centre in chart longitude: the level the
    * zoom wants once all its tiles there have loaded (those not yet loaded are asked for), until then the finest level
    * whose tiles there all have. Undefined where none has, or below the first level: the whole chart's land is drawn.
+   * The full level's are its tiles curved, in the pieces of them in view.
    */
   inView(scale: number, centre: [number, number], reach: number): { level: CoastLevelName; tiles: LandTile[] } | undefined {
     const wanted = FineLand.levelAt(scale)
@@ -111,7 +153,7 @@ export class FineLand {
     const wantedAt = order.indexOf(wanted)
     for (let at = wantedAt; at >= 0; at--) {
       const name = order[at] as CoastLevelName
-      const tiles: LandTile[] = []
+      const loaded: { key: string; slot: Exclude<TileSlot, string> }[] = []
       let complete = true
       for (const key of this.tilesNear(name, centre, reach)) {
         const slot = this.slot(name, key, at === wantedAt)
@@ -121,11 +163,49 @@ export class FineLand {
           continue
         }
         slot.used = ++this.uses
-        tiles.push(slot.tile)
+        loaded.push({ key, slot })
       }
-      if (complete) return { level: name, tiles }
+      if (!complete) continue
+      if (name === 'f') return { level: name, tiles: this.curved(loaded, scale, centre, reach) }
+      return { level: name, tiles: loaded.map(each => each.slot.tile) }
     }
     return undefined
+  }
+
+  /** The pieces of the full level's tiles in view, curved at the step the zoom wants, made the first time they are wanted. */
+  private curved(tiles: { key: string; slot: Exclude<TileSlot, string> }[], scale: number, centre: [number, number], reach: number): LandTile[] {
+    const step = curveStep(scale)
+    const across = 2 ** step
+    const shown: LandTile[] = []
+    for (const { key, slot } of tiles) {
+      const { box } = slot.tile
+      const size = (this.levels.get('f')?.tileDegrees ?? 2) / across
+      const radians = (reach + size * 0.75) * (Math.PI / 180)
+      for (let row = 0; row < across; row++) {
+        const north = box.north - row * size
+        const south = Math.max(box.south, north - size)
+        if (south >= north) break
+        for (let col = 0; col < across; col++) {
+          const west = box.west + col * size
+          const east = Math.min(box.east, west + size)
+          if (west >= east) break
+          if (step > 0 && geoDistance([(west + east) / 2, (north + south) / 2], centre) > radians) continue
+          const id = `${key}/${step}/${col}-${row}`
+          let made = this.pieces.get(id)
+          if (!made) {
+            made = { piece: curvedPiece(slot.rings, { west, east, south, north }, step, this.overlap), used: 0 }
+            this.pieces.set(id, made)
+          }
+          made.used = ++this.uses
+          if (made.piece) shown.push(made.piece)
+        }
+      }
+    }
+    if (this.pieces.size > PIECES_KEPT) {
+      const byUse = [...this.pieces].sort((a, b) => a[1].used - b[1].used)
+      for (const [id] of byUse.slice(0, this.pieces.size - PIECES_KEPT)) this.pieces.delete(id)
+    }
+    return shown
   }
 
   /** A tile's slot, asking for it if it is wanted and not yet asked for. */
@@ -142,7 +222,8 @@ export class FineLand {
         return response.arrayBuffer()
       })
       .then(bytes => {
-        this.slots.set(id, { tile: readTile(bytes, level, degrees, col, row), used: ++this.uses })
+        const rings = readTileRings(bytes)
+        this.slots.set(id, { tile: landTile(rings.polygons, tileBox(degrees, col, row), level), rings, used: ++this.uses })
         this.forget(level)
         this.onArrival()
       }, () => {
@@ -162,7 +243,7 @@ export class FineLand {
     for (const [id] of loaded.slice(0, loaded.length - TILES_KEPT)) this.slots.delete(id)
   }
 
-  /** The finest loaded tile with a place, in chart longitude, inside its own box. */
+  /** The finest loaded tile with a place, in chart longitude, inside its own box: GSHHG's own polygons, not curved. */
   tileAt(lon: number, lat: number): LandTile | undefined {
     for (const name of ['f', 'h', 'i'] as const) {
       const level = this.levels.get(name)
@@ -176,8 +257,15 @@ export class FineLand {
   }
 }
 
-/** Reads a tile's file (`tileFile` in `scripts/buildLand.ts`): its polygons, and its coast worked out from their rings. */
-export function readTile(bytes: ArrayBuffer, level: CoastLevelName, degrees: number, col: number, row: number): LandTile {
+/** A tile's own box on the grid of tiles a number of degrees across. */
+function tileBox(degrees: number, col: number, row: number): Box {
+  const west = CHART_WEST + col * degrees
+  const north = CHART_NORTH - row * degrees
+  return { west, east: Math.min(CHART_EAST, west + degrees), south: Math.max(CHART_SOUTH, north - degrees), north }
+}
+
+/** Reads a tile's file (`tileFile` in `scripts/buildLand.ts`): its polygons, each ring a flat list in degrees. */
+export function readTileRings(bytes: ArrayBuffer): TileRings {
   const view = new DataView(bytes)
   if (view.getUint32(0, true) !== 0x31434b4b) throw new Error('This is not a coast tile.')
   const polygonCount = view.getUint32(4, true)
@@ -187,32 +275,109 @@ export function readTile(bytes: ArrayBuffer, level: CoastLevelName, degrees: num
   const rings = ringCounts.reduce((sum, count) => sum + count, 0)
   const pointCounts: number[] = []
   for (let ring = 0; ring < rings; ring++, at += 4) pointCounts.push(view.getUint32(at, true))
-  const west = CHART_WEST + col * degrees
-  const north = CHART_NORTH - row * degrees
-  const box = { west, east: Math.min(CHART_EAST, west + degrees), south: Math.max(CHART_SOUTH, north - degrees), north }
-  const fill: [number, number][][][] = []
-  const coast: [number, number][][] = []
+  const polygons: number[][][] = []
+  const bounds: Box[] = []
   let ring = 0
   for (const count of ringCounts) {
-    const polygon: [number, number][][] = []
+    const polygon: number[][] = []
     for (let index = 0; index < count; index++, ring++) {
       const points = pointCounts[ring] as number
-      const xs = new Int32Array(points)
-      const ys = new Int32Array(points)
-      xs[0] = view.getInt32(at, true)
-      ys[0] = view.getInt32(at + 4, true)
+      const flat = new Array<number>(points * 2)
+      // Added up on the grid in whole numbers, so every tile has a point at exactly the same place.
+      let x = view.getInt32(at, true)
+      let y = view.getInt32(at + 4, true)
       at += 8
+      flat[0] = x / GRID
+      flat[1] = y / GRID
       for (let point = 1; point < points; point++, at += 4) {
-        xs[point] = (xs[point - 1] as number) + view.getInt16(at, true)
-        ys[point] = (ys[point - 1] as number) + view.getInt16(at + 2, true)
+        x += view.getInt16(at, true)
+        y += view.getInt16(at + 2, true)
+        flat[point * 2] = x / GRID
+        flat[point * 2 + 1] = y / GRID
       }
-      const closed: [number, number][] = []
-      for (let point = 0; point < points; point++) closed.push([(xs[point] as number) / GRID, (ys[point] as number) / GRID])
-      closed.push(closed[0] as [number, number])
-      polygon.push(closed)
-      coastOfRing(xs, ys, box, coast)
+      polygon.push(flat)
     }
-    fill.push(polygon)
+    polygons.push(polygon)
+    bounds.push(boundsOf(polygon[0] ?? []))
+  }
+  return { polygons, bounds }
+}
+
+/** Reads a tile's file: its polygons, and its coast worked out from their rings. */
+export function readTile(bytes: ArrayBuffer, level: CoastLevelName, degrees: number, col: number, row: number): LandTile {
+  return landTile(readTileRings(bytes).polygons, tileBox(degrees, col, row), level)
+}
+
+function boundsOf(ring: readonly number[]): Box {
+  const box = { west: Infinity, east: -Infinity, south: Infinity, north: -Infinity }
+  for (let index = 0; index < ring.length; index += 2) {
+    const x = ring[index] as number
+    const y = ring[index + 1] as number
+    if (x < box.west) box.west = x
+    if (x > box.east) box.east = x
+    if (y < box.south) box.south = y
+    if (y > box.north) box.north = y
+  }
+  return box
+}
+
+/** A box grown by a number of degrees of longitude east and west and of latitude north and south, never past the chart. */
+function grown(box: Box, byLon: number, byLat: number): Box {
+  return {
+    west: Math.max(CHART_WEST, box.west - byLon),
+    east: Math.min(CHART_EAST, box.east + byLon),
+    south: Math.max(CHART_SOUTH, box.south - byLat),
+    north: Math.min(CHART_NORTH, box.north + byLat),
+  }
+}
+
+/**
+ * A piece of a full-level tile curved at a step: its land within a box, reaching a little past it, and its coast
+ * within it. Its rings are first cut to the box grown by as far as a curve can be changed by points round it
+ * (`CURVE_INFLUENCE_DEGREES`) past the overlap, then curved, then cut to the overlap, so what is drawn is the same as
+ * curving GSHHG's whole polygon would give, and two pieces meet exactly. At the first step the piece is the whole
+ * tile, whose file reaches `tileOverlap` degrees past its side (`scripts/buildLand.ts`); its own overlap east and west
+ * is kept short enough that a curve within it is still that far from where the file was cut, however short a degree
+ * of longitude is there. Undefined if the piece has no land.
+ */
+export function curvedPiece(rings: TileRings, box: Box, step: number, tileOverlap: number): LandTile | undefined {
+  const influenceLon = CURVE_INFLUENCE_EAST_DEGREES
+  const overlap = CURVE_OVERLAP / 2 ** step
+  const overlapLon = Math.min(overlap, tileOverlap - influenceLon - 0.0005)
+  const context = grown(box, overlapLon + influenceLon + 0.0005, overlap + CURVE_INFLUENCE_DEGREES + 0.0005)
+  const kept = grown(box, overlapLon, overlap)
+  const tolerance = curveTolerance(step)
+  const polygons: number[][][] = []
+  for (const [at, polygon] of rings.polygons.entries()) {
+    const bounds = rings.bounds[at] as Box
+    if (bounds.east < kept.west || bounds.west > kept.east || bounds.north < kept.south || bounds.south > kept.north) continue
+    const curved: number[][] = []
+    for (const [index, ring] of polygon.entries()) {
+      const near = step === 0 ? ring : clipRingToBox(ring, context)
+      const cut = near.length >= 6 ? clipRingToBox(curveRing(near, tolerance), kept) : []
+      if (cut.length >= 6) curved.push(cut)
+      // A polygon whose outer ring is cut away is gone, holes and all.
+      else if (index === 0) break
+    }
+    if (curved.length > 0) polygons.push(curved)
+  }
+  return polygons.length > 0 ? landTile(polygons, box, 'f') : undefined
+}
+
+/** A tile, or a piece of one, from its polygons: their rings to fill, and its coast within its box. */
+function landTile(polygons: readonly (readonly number[])[][], box: Box, level: CoastLevelName): LandTile {
+  const fill: [number, number][][][] = []
+  const coast: [number, number][][] = []
+  for (const polygon of polygons) {
+    const rings: [number, number][][] = []
+    for (const flat of polygon) {
+      const closed: [number, number][] = []
+      for (let index = 0; index + 1 < flat.length; index += 2) closed.push([flat[index] as number, flat[index + 1] as number])
+      if (closed[0]) closed.push(closed[0])
+      rings.push(closed)
+      coastOfRing(flat, box, coast)
+    }
+    fill.push(rings)
   }
   return {
     fill: { type: 'MultiPolygon', coordinates: fill },
@@ -224,28 +389,21 @@ export function readTile(bytes: ArrayBuffer, level: CoastLevelName, degrees: num
 }
 
 /**
- * A ring's coast within a tile's own box: each edge cut to the box, so the coast of two tiles meets at their common
+ * A ring's coast within a box: each edge cut to the box, so the coast of two tiles or pieces meets at their common
  * side without a gap or a stroke drawn twice (both cut the same edge at the same place), leaving out the edges
- * clipping left along the chart's edges, which aren't coast. The ring is on the tiles' grid.
+ * clipping left along the chart's edges, which aren't coast.
  */
-function coastOfRing(xs: Int32Array, ys: Int32Array, box: LandTile['box'], into: [number, number][][]): void {
-  const west = box.west * GRID
-  const east = box.east * GRID
-  const south = box.south * GRID
-  const north = box.north * GRID
-  const chartWest = CHART_WEST * GRID
-  const chartEast = CHART_EAST * GRID
-  const chartNorth = CHART_NORTH * GRID
-  const chartSouth = CHART_SOUTH * GRID
+function coastOfRing(ring: readonly number[], box: Box, into: [number, number][][]): void {
+  const { west, east, south, north } = box
   let run: [number, number][] | undefined
-  const count = xs.length
+  const count = ring.length / 2
   for (let index = 0; index < count; index++) {
     const next = (index + 1) % count
-    const x1 = xs[index] as number
-    const y1 = ys[index] as number
-    const x2 = xs[next] as number
-    const y2 = ys[next] as number
-    if ((x1 === x2 && (x1 === chartWest || x1 === chartEast)) || (y1 === y2 && (y1 === chartNorth || y1 === chartSouth))) {
+    const x1 = ring[index * 2] as number
+    const y1 = ring[index * 2 + 1] as number
+    const x2 = ring[next * 2] as number
+    const y2 = ring[next * 2 + 1] as number
+    if ((x1 === x2 && (x1 === CHART_WEST || x1 === CHART_EAST)) || (y1 === y2 && (y1 === CHART_NORTH || y1 === CHART_SOUTH))) {
       run = undefined
       continue
     }
@@ -271,8 +429,8 @@ function coastOfRing(xs: Int32Array, ys: Int32Array, box: LandTile['box'], into:
       run = undefined
       continue
     }
-    const from: [number, number] = t0 === 0 ? [x1 / GRID, y1 / GRID] : [(x1 + dx * t0) / GRID, (y1 + dy * t0) / GRID]
-    const to: [number, number] = t1 === 1 ? [x2 / GRID, y2 / GRID] : [(x1 + dx * t1) / GRID, (y1 + dy * t1) / GRID]
+    const from: [number, number] = t0 === 0 ? [x1, y1] : [x1 + dx * t0, y1 + dy * t0]
+    const to: [number, number] = t1 === 1 ? [x2, y2] : [x1 + dx * t1, y1 + dy * t1]
     if (!run || t0 !== 0) {
       run = [from]
       into.push(run)

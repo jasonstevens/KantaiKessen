@@ -13,4 +13,5 @@ Modified by Kantai Kessen's scripts/buildLand.ts: the level 1 shorelines (and th
 lake) of the low, intermediate, high and full resolutions, clipped to 15E to 66W and 70N to 60S, cut into
 tiles, edges longer than a quarter of a degree divided, points rounded to 0.00001 of a degree (0.001 in
 land.json), and written in the format that script describes; land-mask.bin is a grid of land and sea
-worked out from the full resolution.
+worked out from the full resolution. The game draws the full resolution with its corners rounded into
+curves (src/ui/chart/coastCurve.ts), no more than about 40 m from the corner each rounds.
