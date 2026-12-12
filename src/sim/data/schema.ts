@@ -330,6 +330,11 @@ export const whatIfSchema = z.strictObject({
   side,
   /** What went otherwise, in a sentence or two, as the choice at the start gives it. */
   summary: z.string().min(1),
+  /**
+   * Ships that did come into the theatre, brought in sooner by the what-if: each a ship of `ships/` and the day and
+   * base she arrives instead of her own `joins`.
+   */
+  sooner: z.array(z.strictObject({ ship: id, joins: z.strictObject({ date, base: id }) })).min(1).optional(),
   ...sourced,
 })
 

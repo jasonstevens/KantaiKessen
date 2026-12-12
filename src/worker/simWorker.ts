@@ -19,9 +19,12 @@ export function whatIfChoices(data: GameData): WhatIfChoice[] {
     id,
     name: whatIf.name,
     side: whatIf.side,
-    navy: Object.values(data.ships).find(ship => ship.whatIf === id)?.navy ?? (whatIf.side === 'japan' ? 'japan' : 'britain'),
+    navy: Object.values(data.ships).find(ship => ship.whatIf === id)?.navy ?? data.ships[whatIf.sooner?.[0]?.ship ?? '']?.navy ?? (whatIf.side === 'japan' ? 'japan' : 'britain'),
     summary: whatIf.summary,
-    ships: Object.values(data.ships).filter(ship => ship.whatIf === id && ship.joins).map(ship => ({ name: ship.name, arrives: timeOfDate(ship.joins!.date) })).sort((a, b) => a.arrives - b.arrives),
+    ships: [
+      ...Object.values(data.ships).filter(ship => ship.whatIf === id && ship.joins).map(ship => ({ name: ship.name, arrives: timeOfDate(ship.joins!.date) })),
+      ...(whatIf.sooner ?? []).map(line => ({ name: data.ships[line.ship]?.name ?? line.ship, arrives: timeOfDate(line.joins.date) })),
+    ].sort((a, b) => a.arrives - b.arrives),
   })).sort((a, b) => a.name.localeCompare(b.name))
 }
 

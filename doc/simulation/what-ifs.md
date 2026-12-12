@@ -12,6 +12,9 @@ same ask, and are kept or let go in the war itself (`logistics.md`, "Recalls").
   class, radar by date and her real `fate`. Her `joins` is the day and base the what-if has her arrive, `estimated`.
   The rule that "a ship that never came is not in the data" holds for the war as it was: a what-if's ships are in a
   war only where it is chosen at the start, and are left out of the score against history.
+- A what-if can also bring ships that did come into the theatre sooner than they came (`sooner` in its file: the ship
+  and her new day and base), as Nelson and Rodney's brings Nelson, who came only in July 1945. Chosen, she arrives on
+  the what-if's day in place of her own; not chosen, on her own.
 - The choice is made on the setup screen and in "New war", beside the start date and the side: a "What if" line whose
   button says what is chosen ("None", the one's name, or how many) and opens a dialog over the setup. The dialog lists
   the Allies' what-ifs and then Japan's, one line each (a box to tick, its ships' ensign, its name and the day its first

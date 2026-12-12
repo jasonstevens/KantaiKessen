@@ -95,13 +95,14 @@ export function createWar(world: World, scenarioId: string, seed: number, whatIf
   }
   // Every ship still to commission or come out, with the day and the base she joins at.
   const placed = new Set(state.ships.map(each => each.id))
+  const sooner = soonerArrivals(data, chosen)
   for (const [id, record] of Object.entries(data.ships)) {
     if (placed.has(id)) continue
     if (record.whatIf !== undefined && !chosen.has(record.whatIf)) continue
-    const joins = record.joins ?? { date: record.commissioned, base: (REAR_BASE[record.navy]) }
+    const joins = sooner.get(id) ?? record.joins ?? { date: record.commissioned, base: (REAR_BASE[record.navy]) }
     if (timeOfDate(joins.date) <= start) {
-      // A ship of a what-if due before the war opens is in port when it does.
-      const at = record.whatIf !== undefined && arrivalBase(state, record.navy, joins.base)
+      // A ship of a what-if, or one it brings sooner, due before the war opens is in port when it does.
+      const at = (record.whatIf !== undefined || sooner.has(id)) && arrivalBase(state, record.navy, joins.base)
       if (at) ship(id, { base: at.id })
       continue
     }
@@ -120,10 +121,17 @@ export function createWar(world: World, scenarioId: string, seed: number, whatIf
     for (const squadron of group.squadrons) state.squadrons.push({ id: state.nextId++, side, name: squadron.name, aircraft: squadron.aircraft, home: { ...home }, strength: squadron.count, experience: squadron.experience, servicing: [] })
   }
   // A what-if's carrier in port at the opening has an air group made up for her, as one arriving later does.
-  for (const each of state.ships) if (data.ships[each.id]?.whatIf !== undefined && each.base !== undefined) addAirGroup(state, data, each)
+  for (const each of state.ships) if ((data.ships[each.id]?.whatIf !== undefined || sooner.has(each.id)) && each.base !== undefined) addAirGroup(state, data, each)
   addFloatplanes(state, data)
   for (const squadron of state.squadrons) squadron.establishment = squadron.strength
   return state
+}
+
+/** The ships the chosen what-ifs bring into the theatre sooner than they came, with the day and base each now arrives. */
+function soonerArrivals(data: GameData, chosen: ReadonlySet<string>): Map<string, { date: string; base: string }> {
+  const sooner = new Map<string, { date: string; base: string }>()
+  for (const id of chosen) for (const line of data.whatIfs[id]?.sooner ?? []) sooner.set(line.ship, line.joins)
+  return sooner
 }
 
 /** Where a ship with no joining base on record comes out to. One per line, in name order. */
