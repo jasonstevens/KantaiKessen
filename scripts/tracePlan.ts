@@ -1244,6 +1244,23 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  'prinz-eugen': {
+    // ONI 204, "German Naval Vessels" (Division of Naval Intelligence, August 1942), her sheet as Wikimedia Commons
+    // scans it (public domain): a shaded plan, lit from above, and a shaded side view at the plan's scale with its
+    // heights ruled every 15 feet, cut from the page as printed and doubled pixel for pixel (about 4.8 pixels to the
+    // foot), so the ruled lines lie far enough apart for the tracer to find.
+    file: 'prinz-eugen-oni-204-1942.png',
+    profile: { file: 'prinz-eugen-oni-204-1942-profile.png', heights: [150, 135, 120, 105, 90, 75, 60, 45, 30], clear: [2800, 3280], deck: 26 },
+    blur: 1,
+    faces: { blur: 1, tolerance: 8, merge: 4, sharp: 10, minArea: 40 },
+    paper: 245,
+    tolerance: 0.6,
+    levels: [
+      { name: 'bright', tone: 200, side: 'above', minArea: 30 },
+      { name: 'lit', tone: 150, side: 'above', minArea: 60 },
+      { name: 'shadow', tone: 80, side: 'below', minArea: 30 },
+    ],
+  },
   renown: {
     file: 'renown-fm-30-50-1943.jpg',
     // No ruled heights: the waterline is the foot of her dark side, the scale her 787 feet 9 inches along it.
@@ -1319,6 +1336,24 @@ const SOURCES: Record<string, Source> = {
       { name: 'light', tone: 174, side: 'above', minArea: 120 },
       { name: 'lit', tone: 137, side: 'above', minArea: 400 },
       { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
+    ],
+  },
+  'scharnhorst-battleship': {
+    // Alexpl's drawing of Scharnhorst as of 1943 (Wikimedia Commons, CC BY 2.5): shaded colour, every edge drawn in
+    // black, her planking olive and her steel grey, at 15.05 pixels to the metre; read by brightness, as Fuso's is.
+    file: 'scharnhorst-battleship-commons-1943.png',
+    // Level, and symmetrical about row 257 of the cut plan (from 192 to 322 at 100 pixels from her stern).
+    centre: 257,
+    // Her side view cut at the foot of her black boot-topping (row 828), in the plan's columns.
+    profile: { file: 'scharnhorst-battleship-commons-1943-profile.png', waterlineLengthFt: 738, deck: 20, waterline: 828 },
+    faces: { blur: 1, tolerance: 8, merge: 4, sharp: 10, minArea: 120 },
+    blur: 1,
+    paper: 240,
+    tolerance: 0.8,
+    levels: [
+      { name: 'deck', tone: 150, side: 'above', minArea: 200 },
+      { name: 'steel', tone: 60, side: 'above', minArea: 200 },
+      { name: 'dark', tone: 40, side: 'below', minArea: 60 },
     ],
   },
   sendai: {

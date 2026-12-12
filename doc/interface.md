@@ -254,12 +254,15 @@ From 1,500 pixels to a degree every ship of the side's is drawn from above, to s
     Independence class, the Lexington class, Wasp and the Yorktown class (Enterprise's plan); the Atlanta,
     Brooklyn (and St. Louis), Cleveland, New Orleans (and Tuscaloosa), Northampton, Pensacola and Portland
     class cruisers; and the Benson (and Gleaves), Farragut, Fletcher, Gridley (and Bagley, Benham and Sims),
-    Mahan and Porter class destroyers. German: Graf Zeppelin, as the 1942 design would have completed her
-    (a wartime estimate corrected by a photograph of her, the 1942 additions from her written record). British:
+    Mahan and Porter class destroyers. British:
     Warspite, the King George V class, Renown (and Repulse, who was never rebuilt as she was), the Leander
     class and the Kent class of County class cruisers (as reconstructed; Australia and Canberra are drawn
     from it too). German: the Bismarck class (Bismarck as she sailed in May 1941, from a Commons drawing brought
-    to her recorded beam; Tirpitz drawn from her record with her torpedo tubes of late 1941). The plans differ in what they show: the American manuals' are line diagrams, small in the 1943
+    to her recorded beam; Tirpitz drawn from her record with her torpedo tubes of late 1941), the Scharnhorst
+    class (Gneisenau drawn as her sister) and Prinz Eugen, as they stood at Brest in February 1942, and Graf
+    Zeppelin, as the 1942 design would have completed her (a wartime estimate corrected by a photograph of her,
+    the 1942 additions from her written record). The plans differ in what they show: the American manuals' are
+    line diagrams, small in the 1943
     one, and the 1945 Japanese ones are outlines with little inside them, so those ships carry less detail
     than the ones from the shaded 1942 sheets. Each record's comment says what its plan gave and what was
     left out.

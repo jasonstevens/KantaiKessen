@@ -96,11 +96,13 @@ import { pensacola } from './pensacola.ts'
 import { perth } from './perth.ts'
 import { porter } from './porter.ts'
 import { portland } from './portland.ts'
+import { prinzEugen } from './prinz-eugen.ts'
 import { renown } from './renown.ts'
 import { revenge } from './revenge.ts'
 import { ryuho } from './ryuho.ts'
 import { ryujo } from './ryujo.ts'
 import { saratogaRebuilt } from './saratoga-rebuilt.ts'
+import { scharnhorst } from './scharnhorst.ts'
 import { sendai } from './sendai.ts'
 import { shinano } from './shinano.ts'
 import { shiratsuyu } from './shiratsuyu.ts'
@@ -247,12 +249,14 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   perth,
   porter,
   portland,
+  'prinz-eugen': prinzEugen,
   renown,
   repulse: renown,
   revenge,
   ryuho,
   ryujo,
   'saratoga-rebuilt': saratogaRebuilt,
+  'scharnhorst-battleship': scharnhorst,
   sendai,
   shinano,
   shiratsuyu,
