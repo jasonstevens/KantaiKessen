@@ -1,9 +1,9 @@
-import { type GeoPermissibleObjects, type GeoProjection, geoArea, geoCircle, geoDistance, geoPath } from 'd3-geo'
+import { type GeoPermissibleObjects, type GeoProjection, geoArea, geoDistance, geoPath } from 'd3-geo'
 import type { Side } from '../../sim/unit/taskForce.ts'
 import type { BaseView, BattleView, ContactView, FlightView, FlotillaView, RaidView, SearchView, TaskForceView } from '../../sim/view.ts'
 import type { WeatherChart } from '../../sim/chartView.ts'
 import type { ChartLayer } from '../shell/ChartLayers.tsx'
-import { contactReachText, drawContactReach, drawRings, drawRuler, drawSearches, drawWeatherHaze, drawWeatherMarks } from './layerDraw.ts'
+import { contactReachText, drawContactReach, drawRings, drawRuler, drawSearches, drawWeatherHaze, drawWeatherMarks, hazeOnSphere } from './layerDraw.ts'
 import type { Ring, RulerReading } from './layers.ts'
 import { CRAFT_KIND_LABELS } from '../labels.ts'
 import { BATTLE_SCALE, anchorageOf, drawBattle, drawCraft } from './battle.ts'
@@ -15,7 +15,8 @@ import { type BaseMarker, baseMarker, baseNameOffset, markerOutlines, OUTLINE_WI
 import { drawArt } from '../symbols/flagArt.ts'
 import { forceTitle } from '../panels/ShipList.tsx'
 import type { Land, LandPiece } from './land.ts'
-import { type Relief, drawRelief } from './relief.ts'
+import { type Relief, drawReliefFlat, reliefOnSphere } from './relief.ts'
+import { paintSphere } from './globeGl.ts'
 import { type ChartView, globeRadius, placement, project, screenProjection, unitProjection, unproject, visibleArc } from './projection.ts'
 
 export interface ChartScene {
@@ -137,11 +138,15 @@ function landPaths(piece: LandPiece, key: string, projection: GeoProjection): { 
   return made
 }
 
+/** Whether the 1:10m land is drawn: once it has loaded, when zoomed in and settled. */
+function fineInUse({ view, land }: ChartScene): boolean {
+  return !!land.fine && (view.blend <= 0 || view.blend >= 1) && view.camera.scale >= FINE_LAND_SCALE
+}
+
 /** The land to draw: the 1:10m tiles in view when zoomed in and settled, otherwise the whole chart at 1:50m. */
-function landInView({ view, land }: ChartScene): readonly LandPiece[] {
-  const coarse = land.coarse ? [land.coarse] : []
-  const settled = view.blend <= 0 || view.blend >= 1
-  if (!land.fine || !settled || view.camera.scale < FINE_LAND_SCALE) return coarse
+function landInView(scene: ChartScene): readonly LandPiece[] {
+  const { view, land } = scene
+  if (!land.fine || !fineInUse(scene)) return land.coarse ? [land.coarse] : []
   const centre: [number, number] = [chartLon(view.camera.lon), view.camera.lat]
   // A ten-degree tile reaches about eight degrees from its middle.
   const reach = ((view.blend >= 1 ? visibleArc(view) : mercatorReach(view)) + 8) * (Math.PI / 180)
@@ -159,7 +164,8 @@ function mercatorReach(view: ChartView): number {
   return furthest / (Math.PI / 180)
 }
 
-function drawLand(context: CanvasRenderingContext2D, scene: ChartScene, pixelRatio: number): void {
+/** The land on the flat chart: its relief through its shape, and its coast. On the sphere WebGL draws it (`globeGl.ts`). */
+function drawLandFlat(context: CanvasRenderingContext2D, scene: ChartScene, pixelRatio: number): void {
   const { key, projection } = unitProjection(scene.view)
   const { k, x, y } = placement(scene.view)
   const paths = landInView(scene).map(piece => landPaths(piece, key, projection))
@@ -181,7 +187,7 @@ function drawLand(context: CanvasRenderingContext2D, scene: ChartScene, pixelRat
     own.fillStyle = COLOURS.land
     for (const path of paths) own.fill(path.fill)
     own.globalCompositeOperation = 'source-atop'
-    drawRelief(own, relief, 'land', scene.view, pixelRatio)
+    drawReliefFlat(own, relief, 'land', scene.view, pixelRatio)
     context.setTransform(1, 0, 0, 1, 0, 0)
     context.drawImage(scratch, 0, 0)
     context.setTransform(pixelRatio * k, 0, 0, pixelRatio * k, pixelRatio * x, pixelRatio * y)
@@ -195,34 +201,31 @@ function drawLand(context: CanvasRenderingContext2D, scene: ChartScene, pixelRat
   context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
 }
 
-/** Text with a dark edge, so it reads over sea and land alike. */
-/** The night side starts to darken where the sun sets, its upper edge on the horizon with refraction, in degrees below. */
-const DUSK_FROM = 0.83
-/** And is fully dark where astronomical twilight ends. */
-const DUSK_TO = 18
-/** How dark full night is on the chart. */
-const NIGHT_DARKNESS = 0.4
-/** The fade from dusk to night is laid down in this many steps, each too slight to be seen as an edge. */
-const DUSK_STEPS = 48
-const DUSK_STEP = `rgba(4, 10, 24, ${1 - (1 - NIGHT_DARKNESS) ** (1 / DUSK_STEPS)})`
+/** A colour written "#rrggbb" as red, green and blue from 0 to 1, for the GPU. */
+function rgb(colour: string): [number, number, number] {
+  return [1, 3, 5].map(at => Number.parseInt(colour.slice(at, at + 2), 16) / 255) as [number, number, number]
+}
 
-/** The night side of the Earth as it is at the scene's time, from where the sun really is. */
-function drawNight(context: CanvasRenderingContext2D, { time }: ChartScene, path: (object: GeoPermissibleObjects) => void): void {
-  const sun = sunOverhead(time)
-  const midnight: [number, number] = [sun.lon > 0 ? sun.lon - 180 : sun.lon + 180, -sun.lat]
-  context.save()
-  // Inside the chart only: beyond it there is nothing to shade.
-  context.beginPath()
-  path(CHART_SEA)
-  context.clip()
-  context.fillStyle = DUSK_STEP
-  for (let step = 0; step < DUSK_STEPS; step++) {
-    const below = DUSK_FROM + ((DUSK_TO - DUSK_FROM) * step) / (DUSK_STEPS - 1)
-    context.beginPath()
-    path(geoCircle().center(midnight).radius(90 - below).precision(2)())
-    context.fill()
-  }
-  context.restore()
+/**
+ * The terrain on the globe and through the morph, all drawn by WebGL (`globeGl.ts`): the sea's relief, the land (its
+ * relief through its shape) and its coast, the weather's haze, and the night side of the Earth over them.
+ */
+function drawTerrainOnSphere(context: CanvasRenderingContext2D, scene: ChartScene, weather: WeatherChart | undefined, pixelRatio: number): void {
+  const { view, relief, land } = scene
+  const scale = fineInUse(scene) ? 'fine' : 'coarse'
+  paintSphere(context, view, {
+    sea: relief ? reliefOnSphere(relief, 'sea', view, pixelRatio) : [],
+    land: land.coarse ? {
+      colour: rgb(COLOURS.land),
+      pictures: relief ? reliefOnSphere(relief, 'land', view, pixelRatio) : [],
+      scale,
+      pieces: scale === 'fine' ? land.fine ?? [] : [land.coarse],
+      coastPieces: landInView(scene),
+      coastColour: rgb(COLOURS.coast),
+    } : undefined,
+    haze: weather ? [hazeOnSphere(weather)] : [],
+    sun: scene.nightSide ? sunOverhead(scene.time) : undefined,
+  })
 }
 
 function drawText(context: CanvasRenderingContext2D, text: string, x: number, y: number, colour: string): void {
@@ -700,18 +703,21 @@ export function drawChart(context: CanvasRenderingContext2D, scene: ChartScene, 
   path(CHART_SEA)
   context.fillStyle = COLOURS.sea
   context.fill()
-  if (scene.relief) {
-    drawRelief(context, scene.relief, 'sea', view, pixelRatio)
-    context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
-  }
-
-  drawLand(context, scene, pixelRatio)
   const { layers } = scene
   // The weather's haze lies on the sea and land, under the night, which darkens it with them.
   const weather = layers.has('weather') ? scene.weather : undefined
-  if (weather) drawWeatherHaze(context, view, weather, pixelRatio)
-  // Close in the whole chart is one place's night, darkened below; further out the night is seen crossing it.
-  if (scene.nightSide) drawNight(context, scene, path)
+  if (view.blend > 0) {
+    drawTerrainOnSphere(context, scene, weather, pixelRatio)
+  } else {
+    if (scene.relief) {
+      drawReliefFlat(context, scene.relief, 'sea', view, pixelRatio)
+      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
+    }
+    drawLandFlat(context, scene, pixelRatio)
+    if (weather) drawWeatherHaze(context, view, weather, pixelRatio)
+    // Close in the whole chart is one place's night, darkened below; further out the night side is shaded across it.
+    if (scene.nightSide) paintSphere(context, view, { sea: [], land: undefined, haze: [], sun: sunOverhead(scene.time) })
+  }
   if (scene.night > 0) {
     // The dark palette of a night action.
     context.fillStyle = `rgba(4, 10, 24, ${0.62 * scene.night})`

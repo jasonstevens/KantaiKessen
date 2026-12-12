@@ -47,8 +47,9 @@ credits", and "I need you to tell me what's going to be Opus V Fable so I can ap
 - The globe is the chart's main view (the user, 5 December 2026: "Globe is the main view"). Build and check
   anything the chart draws on the globe first, zoomed in as well as out, and in Mercator second.
 - WebGL is a requirement of the game (the user's call, 12 December 2026: "I'm totally cool with moving to WebGL and
-  making that a requirement here"). What it draws (the globe's relief and the weather's haze on it, `globeGl.ts`) has
-  no processor fallback kept: without WebGL the chart says so in place of its terrain.
+  making that a requirement here"). What it draws (on the globe the relief, the land's shape and coast, the
+  weather's haze and the night; on the flat chart the night; `globeGl.ts`) has no processor fallback kept: without
+  WebGL the chart says so in place of its terrain.
 - `src/sim/` is pure TypeScript and deterministic: no DOM, no `Date.now()`, no `Math.random()` (use
   `core/random.ts`, a stream per subsystem), and it never imports from `src/ui/` or `src/worker/`.
 - The interface and the AI change the war only through `src/sim/command.ts`, and see it only through a side's view

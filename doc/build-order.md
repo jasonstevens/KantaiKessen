@@ -168,6 +168,12 @@ Each step ends in something that runs. Steps 3b and 5 to 8 can go to parallel se
   public domain), ERA-20C and CERA-20C, the ARCO copy of ERA5 on Google's cloud, and the ship observations of
   ICOADS. The simulation asks for weather only through `weatherAt(seed, time, position)` in
   `src/sim/world/weather.ts`, so the record goes in behind that with nothing else changed.
+- **Smooth ship movement on the chart** (the user's call, 12 December 2026: "let's get ship smoothing added to the
+  list to do later"). The chart draws each ship where the last view put her and nothing between views, so with the
+  theatre tick at 60 seconds a ship jumps once a second at "1 min a second" and once a minute at "1 s a second";
+  the plan's "the chart interpolates between views to draw at 60 frames a second" was never built. To do: glide
+  ships, task force markers and aircraft between views along their course and speed, in the battle view too, with
+  the simulation left alone.
 
 ## Defects
 

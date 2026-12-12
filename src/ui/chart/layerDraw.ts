@@ -3,10 +3,10 @@ import type { WeatherChart } from '../../sim/chartView.ts'
 import type { SearchView } from '../../sim/view.ts'
 import { CHART_EAST, CHART_NORTH, CHART_SOUTH, CHART_WEST, chartLon, fromChartLon } from '../../sim/world/extent.ts'
 import { type Position, destination, distanceNmi } from '../../sim/world/geometry.ts'
-import { FAN_DEGREES, type LonLat, type LowVisibility, type Ring, type RulerReading, lostContactReach, lowVisibility, lowVisibilityText, polygon, ringPoints, wedgePoints, windAt } from './layers.ts'
+import { FAN_DEGREES, type LonLat, type LowVisibility, type Ring, type RulerReading, lostContactReach, lowVisibility, lowVisibilityText, polygon, ringPoints, ringStep, wedgePoints, windAt } from './layers.ts'
 import type { ContactView } from '../../sim/view.ts'
-import { layOnSphere } from './globeGl.ts'
-import { type ChartView, MERCATOR_MERIDIAN, chartY, latFromChartY, placement, projector } from './projection.ts'
+import type { SpherePicture } from './globeGl.ts'
+import { type ChartView, MERCATOR_MERIDIAN, chartY, latFromChartY, placement, projector, visibleArc } from './projection.ts'
 
 /**
  * Drawing the chart's layers: air searches, range rings, a lost contact's reach, the weather and the ruler. Each
@@ -144,6 +144,26 @@ function layHeld(context: CanvasRenderingContext2D, store: { held?: Held }, view
   context.restore()
 }
 
+/**
+ * The enemy's airfields' rings that touch the view on the globe, and whether one holds all of it: close in, most lie
+ * wholly beyond it or round it, and need not be drawn. Elsewhere, and on the globe far out, all of them.
+ */
+export function reachInView(view: ChartView, enemy: readonly Ring[], hair: number): { shown: readonly Ring[]; covered: boolean } {
+  if (view.blend < 1) return { shown: enemy, covered: false }
+  const arc = visibleArc(view)
+  if (arc >= 90) return { shown: enemy, covered: false }
+  const reach = arc * 60
+  // A few pixels more, for the dashes' width.
+  const margin = (4 * 60) / view.camera.scale
+  const shown: Ring[] = []
+  for (const ring of enemy) {
+    const apart = distanceNmi(view.camera, ring.centre)
+    if (apart + reach < ring.nmi - hair - margin) return { shown: [], covered: true }
+    if (apart - reach <= ring.nmi + margin) shown.push(ring)
+  }
+  return { shown, covered: false }
+}
+
 /** The enemy's airfields' reach, held between frames. */
 const enemyReach: { held?: Held } = {}
 
@@ -159,25 +179,35 @@ export function drawRings(context: CanvasRenderingContext2D, view: ChartView, pa
   if (enemy.length > 0) {
     const fingerprint = enemy.map(ring => `${ring.centre.lat},${ring.centre.lon},${ring.nmi}`).join(';')
     layHeld(context, enemyReach, view, pixelRatio, fingerprint, (own, wide) => {
+      // As many points round each as the zoom can show: on the globe the reach is drawn afresh as it turns.
+      const points = (ring: Ring, nmi: number): LonLat[] => ringPoints(ring.centre, nmi, ringStep(wide.camera.scale * (180 / Math.PI) * Math.sin(Math.min(Math.PI / 2, (nmi / 60) * (Math.PI / 180)))))
       own.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
+      const hair = (3 * 60) / wide.camera.scale
+      const { shown, covered } = reachInView(wide, enemy, hair)
+      own.fillStyle = 'rgba(255, 143, 122, 0.06)'
+      // A ring round all the view leaves nothing of any edge to see, only the area.
+      if (covered) {
+        own.fillRect(0, 0, wide.size.width, wide.size.height)
+        return
+      }
+      if (shown.length === 0) return
       const ownPath = pathOn(own, wide)
       // Every ring dashed, then what lies inside any of them (a hair in from its edge) taken out, then the area filled beneath.
       own.lineWidth = look.width
       own.setLineDash(look.dash)
       own.strokeStyle = look.colour
       own.beginPath()
-      ownPath({ type: 'MultiLineString', coordinates: enemy.map(ring => ringPoints(ring.centre, ring.nmi)) })
+      ownPath({ type: 'MultiLineString', coordinates: shown.map(ring => points(ring, ring.nmi)) })
       own.stroke()
       own.setLineDash([])
       own.globalCompositeOperation = 'destination-out'
-      const hair = (3 * 60) / wide.camera.scale
       own.beginPath()
-      ownPath({ type: 'MultiPolygon', coordinates: enemy.map(ring => [ringPoints(ring.centre, Math.max(0, ring.nmi - hair))]) })
+      ownPath({ type: 'MultiPolygon', coordinates: shown.map(ring => [points(ring, Math.max(0, ring.nmi - hair))]) })
       own.fillStyle = '#000'
       own.fill()
       own.globalCompositeOperation = 'destination-over'
       own.beginPath()
-      ownPath({ type: 'MultiPolygon', coordinates: enemy.map(ring => [ringPoints(ring.centre, ring.nmi)]) })
+      ownPath({ type: 'MultiPolygon', coordinates: shown.map(ring => [points(ring, ring.nmi)]) })
       own.fillStyle = 'rgba(255, 143, 122, 0.06)'
       own.fill()
     })
@@ -497,18 +527,11 @@ function pictureOf(weather: WeatherChart): WeatherPicture {
 
 /**
  * The weather's haze: cloud pale and see-through, rain darker and fog greyer inside it, with soft, irregular edges;
- * a clear sky leaves the chart untouched. It is drawn before the night, which darkens it with the sea. Flat, it is
- * one picture laid over the view; on the globe and through the morph WebGL lays it on the sphere (`globeGl.ts`).
+ * a clear sky leaves the chart untouched. It is drawn before the night, which darkens it with the sea. On the flat
+ * chart it is one picture laid over the view, the part in view, so a view close in doesn't stretch all of it.
  */
 export function drawWeatherHaze(context: CanvasRenderingContext2D, view: ChartView, weather: WeatherChart, pixelRatio: number): void {
-  const picture = pictureOf(weather)
-  if (view.blend <= 0) layFlat(context, view, picture, pixelRatio)
-  else laySphere(context, view, picture)
-  context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
-}
-
-/** The picture on the flat chart: only the part in view, so a view close in doesn't stretch all of it. */
-function layFlat(context: CanvasRenderingContext2D, view: ChartView, { picture }: WeatherPicture, pixelRatio: number): void {
+  const { picture } = pictureOf(weather)
   const { k, x, y } = placement(view)
   // The view's unit projection is in radians east of its meridian and Mercator radians down from the equator; a
   // pixel of the picture is a quarter of a degree of each.
@@ -519,22 +542,25 @@ function layFlat(context: CanvasRenderingContext2D, view: ChartView, { picture }
   const right = Math.min(PICTURE_WIDTH, Math.ceil(((view.size.width - x) / k - west) / unit) + 1)
   const top = Math.max(0, Math.floor((-y / k - north) / unit) - 1)
   const bottom = Math.min(PICTURE_HEIGHT, Math.ceil(((view.size.height - y) / k - north) / unit) + 1)
-  if (right <= left || bottom <= top) return
-  context.setTransform(pixelRatio * k, 0, 0, pixelRatio * k, pixelRatio * x, pixelRatio * y)
-  context.imageSmoothingEnabled = true
-  context.imageSmoothingQuality = 'low'
-  context.drawImage(picture, left, top, right - left, bottom - top, west + left * unit, north + top * unit, (right - left) * unit, (bottom - top) * unit)
+  if (right > left && bottom > top) {
+    context.setTransform(pixelRatio * k, 0, 0, pixelRatio * k, pixelRatio * x, pixelRatio * y)
+    context.imageSmoothingEnabled = true
+    context.imageSmoothingQuality = 'low'
+    context.drawImage(picture, left, top, right - left, bottom - top, west + left * unit, north + top * unit, (right - left) * unit, (bottom - top) * unit)
+  }
+  context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
 }
 
-/** The haze on the globe and through the morph, read by WebGL from the picture for every pixel of the canvas. */
-function laySphere(context: CanvasRenderingContext2D, view: ChartView, { key, picture }: WeatherPicture): void {
-  layOnSphere(context, view, [{
+/** The haze on the globe and through the morph, for WebGL to read for every pixel of the canvas (`globeGl.ts`). */
+export function hazeOnSphere(weather: WeatherChart): SpherePicture {
+  const { key, picture } = pictureOf(weather)
+  return {
     source: picture,
     version: key,
     rect: { west: CHART_WEST, top: PICTURE_TOP, width: PICTURE_WIDTH / PICTURE_SCALE, height: PICTURE_HEIGHT / PICTURE_SCALE },
     chartOnly: true,
     mipmap: false,
-  }])
+  }
 }
 
 /** Only an area of rain or fog of at least this many points of the grid is named, and no more than this many in view, this far apart. */

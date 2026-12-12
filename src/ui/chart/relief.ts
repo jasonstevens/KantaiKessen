@@ -1,6 +1,7 @@
-import { CHART_EAST, CHART_NORTH, CHART_SOUTH, CHART_WEST, chartLon } from '../../sim/world/extent.ts'
-import { type SpherePicture, layOnSphere } from './globeGl.ts'
-import { type ChartView, MERCATOR_MERIDIAN, chartY, latFromChartY, placement, projector, unproject, visibleArc } from './projection.ts'
+import { CHART_NORTH, CHART_WEST } from '../../sim/world/extent.ts'
+import type { SpherePicture } from './globeGl.ts'
+import { type ChartView, MERCATOR_MERIDIAN, chartY, placement, projector, visibleArc } from './projection.ts'
+import { boxOnCanvas, globeBox, sphereBounds } from './sphereBoxes.ts'
 
 /**
  * The chart's relief: pictures of the sea floor and of the land, made by `scripts/buildRelief.ts` in the chart's own
@@ -99,10 +100,10 @@ function levelsFor(index: Index, shown: number): { wanted: number; whole: number
 }
 
 /**
- * A layer of the relief over a Mercator view: the whole-chart picture, then each level's tiles up to the level the
- * zoom wants, as they come, the finer over the coarser.
+ * A layer of the relief over the flat chart: the whole-chart picture, then each level's tiles up to the level the
+ * zoom wants, as they come, the finer over the coarser. The transform is left for the caller to set again.
  */
-function drawMercator(context: CanvasRenderingContext2D, relief: Relief, layer: ReliefLayer, view: ChartView, pixelRatio: number): void {
+export function drawReliefFlat(context: CanvasRenderingContext2D, relief: Relief, layer: ReliefLayer, view: ChartView, pixelRatio: number): void {
   const { k, x, y } = placement(view)
   // The view's unit projection is in radians east of its meridian and Mercator radians down from the equator.
   const west = (CHART_WEST - MERCATOR_MERIDIAN) * RADIANS
@@ -137,11 +138,11 @@ function drawMercator(context: CanvasRenderingContext2D, relief: Relief, layer: 
   }
 }
 
+/** Where each tile falls on the canvas, by level and tile, for the view being drawn. */
+const tileBoxes = new WeakMap<ChartView, Map<string, ReturnType<typeof boxOnCanvas>>>()
+
 /** Beyond this much of the globe in view, in degrees from its centre, the whole-chart picture is all that is drawn. */
 const GLOBE_TILES_WITHIN = 50
-/** A tile's box on the canvas is found from this many points along each of its edges, and widened by a little more. */
-const EDGE_POINTS = 9
-const BOX_MARGIN = 2
 
 /** The whole-chart picture of a layer, as the sphere's shader reads it. */
 function basePicture(relief: Relief, layer: ReliefLayer, view: ChartView): SpherePicture {
@@ -156,74 +157,12 @@ function basePicture(relief: Relief, layer: ReliefLayer, view: ChartView): Spher
   }
 }
 
-/** The square round the globe on the canvas, which nothing on it falls outside. */
-function globeBox(view: ChartView): NonNullable<SpherePicture['box']> {
-  const radius = placement(view).k
-  const x = view.size.width / 2
-  const y = view.size.height / 2
-  return { left: x - radius - BOX_MARGIN, top: y - radius - BOX_MARGIN, right: x + radius + BOX_MARGIN, bottom: y + radius + BOX_MARGIN }
-}
-
-/** The box of chart longitude and latitude the sphere shows: on the globe, and mid-morph also as much as Mercator would. */
-function sphereBounds(view: ChartView): { west: number; east: number; south: number; north: number } {
-  const arc = visibleArc(view)
-  const lon0 = chartLon(view.camera.lon)
-  // Its reach in latitude, and in longitude widened by how far from the equator it gets.
-  const lonReach = arc / Math.max(0.1, Math.cos(Math.min(85, Math.abs(view.camera.lat) + arc) * RADIANS))
-  const bounds = { west: lon0 - lonReach, east: lon0 + lonReach, south: view.camera.lat - arc, north: view.camera.lat + arc }
-  if (view.blend < 1) {
-    const flat = { ...view, blend: 0 }
-    for (const [x, y] of [[0, 0], [view.size.width, view.size.height]] as const) {
-      const corner = unproject(flat, x, y)
-      if (!corner) continue
-      bounds.west = Math.min(bounds.west, chartLon(corner.lon))
-      bounds.east = Math.max(bounds.east, chartLon(corner.lon))
-      bounds.south = Math.min(bounds.south, corner.lat)
-      bounds.north = Math.max(bounds.north, corner.lat)
-    }
-  }
-  return { west: Math.max(CHART_WEST, bounds.west), east: Math.min(CHART_EAST, bounds.east), south: Math.max(CHART_SOUTH, bounds.south), north: Math.min(CHART_NORTH, bounds.north) }
-}
-
 /**
- * Where a box of chart longitude and Mercator degrees falls on the canvas, from points along its edges: undefined if
- * none of it is in front, the whole canvas if it reaches over the horizon.
+ * A layer of the relief as the sphere shows it, as pictures for its shader to lay on the globe or through the morph
+ * (`globeGl.ts`): the whole-chart picture, and closer in each level's tiles up to the level the zoom wants, as they
+ * come, the finer over the coarser.
  */
-function boxOnCanvas(view: ChartView, project: ReturnType<typeof projector>, west: number, top: number, side: number): SpherePicture['box'] | 'none' {
-  let left = Infinity
-  let right = -Infinity
-  let up = Infinity
-  let down = -Infinity
-  let seen = 0
-  let hidden = 0
-  for (let at = 0; at < EDGE_POINTS; at++) {
-    const along = (at / (EDGE_POINTS - 1)) * side
-    for (const [lon, y] of [[west + along, top], [west + along, top + side], [west, top + along], [west + side, top + along]] as const) {
-      const point = project(lon, latFromChartY(y))
-      if (!point) {
-        hidden++
-        continue
-      }
-      seen++
-      left = Math.min(left, point.x)
-      right = Math.max(right, point.x)
-      up = Math.min(up, point.y)
-      down = Math.max(down, point.y)
-    }
-  }
-  if (seen === 0) return 'none'
-  if (hidden > 0) return undefined
-  // Widened for the curve of its edges between the points.
-  const margin = BOX_MARGIN + 0.02 * Math.max(right - left, down - up)
-  if (right + margin < 0 || down + margin < 0 || left - margin > view.size.width || up - margin > view.size.height) return 'none'
-  return { left: left - margin, top: up - margin, right: right + margin, bottom: down + margin }
-}
-
-/**
- * A layer of the relief as the sphere shows it: the whole-chart picture, and closer in each level's tiles up to the
- * level the zoom wants, as they come, the finer over the coarser.
- */
-function spherePictures(relief: Relief, layer: ReliefLayer, view: ChartView, pixelRatio: number): SpherePicture[] {
+export function reliefOnSphere(relief: Relief, layer: ReliefLayer, view: ChartView, pixelRatio: number): SpherePicture[] {
   const pictures = [basePicture(relief, layer, view)]
   const { index } = relief
   const levels = levelsFor(index, placement(view).k * RADIANS * pixelRatio)
@@ -231,6 +170,12 @@ function spherePictures(relief: Relief, layer: ReliefLayer, view: ChartView, pix
   const { west, east, south, north } = sphereBounds(view)
   const top = chartY(CHART_NORTH)
   const project = projector(view)
+  // The sea's and the land's tiles lie in the same places: found once for a view.
+  let boxes = tileBoxes.get(view)
+  if (!boxes) {
+    boxes = new Map()
+    tileBoxes.set(view, boxes)
+  }
   for (let at = 0; at <= levels.wanted; at++) {
     const level = index.levels[at] as Level
     const { pixelsPerDegree } = level
@@ -244,7 +189,12 @@ function spherePictures(relief: Relief, layer: ReliefLayer, view: ChartView, pix
         const key = `${col}-${row}`
         const held = relief.held[at]?.[layer]
         if (held && !held.has(key)) continue
-        const box = boxOnCanvas(view, project, CHART_WEST + col * side, top + row * side, side)
+        const boxKey = `${at}/${key}`
+        let box = boxes.get(boxKey)
+        if (!boxes.has(boxKey)) {
+          box = boxOnCanvas(view, project, CHART_WEST + col * side, top + row * side, side) ?? (view.blend >= 1 ? globeBox(view) : undefined)
+          boxes.set(boxKey, box)
+        }
         if (box === 'none') continue
         const image = tile(relief, layer, at, key, at >= levels.whole)
         if (!image) continue
@@ -262,10 +212,4 @@ function spherePictures(relief: Relief, layer: ReliefLayer, view: ChartView, pix
     }
   }
   return pictures
-}
-
-/** A layer of the relief over the view; the transform is left for the caller to set again. */
-export function drawRelief(context: CanvasRenderingContext2D, relief: Relief, layer: ReliefLayer, view: ChartView, pixelRatio: number): void {
-  if (view.blend <= 0) drawMercator(context, relief, layer, view, pixelRatio)
-  else layOnSphere(context, view, spherePictures(relief, layer, view, pixelRatio))
 }

@@ -113,3 +113,68 @@ test('the terrain stays through the morph between the globe and Mercator', async
   const morphing = await middleOfChart(page)
   expect(morphing.colours).toBeGreaterThan(20000)
 })
+
+/** A band of the chart's canvas, from `left` to `right` of its width and the middle of its height: how bright it is, and how much of it is land's colour. */
+function band(page: Page, left: number, right: number): Promise<{ brightness: number; land: number }> {
+  return page.locator('canvas.chart-canvas').evaluate(async (element, [from, to]) => {
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+    const chart = element as HTMLCanvasElement
+    const x = Math.round(chart.width * from!)
+    const y = Math.round(chart.height * 0.3)
+    const width = Math.round(chart.width * (to! - from!))
+    const height = Math.round(chart.height * 0.4)
+    const copy = document.createElement('canvas')
+    copy.width = width
+    copy.height = height
+    const context = copy.getContext('2d')!
+    context.drawImage(chart, x, y, width, height, 0, 0, width, height)
+    const { data } = context.getImageData(0, 0, width, height)
+    let brightness = 0
+    let land = 0
+    for (let at = 0; at < data.length; at += 4) {
+      brightness += data[at]! + data[at + 1]! + data[at + 2]!
+      // The land's relief is green and tan, the sea blue.
+      if (data[at]! > data[at + 2]! + 15) land++
+    }
+    return { brightness: brightness / (data.length / 4) / 3, land: land / (data.length / 4) }
+  }, [left, right])
+}
+
+async function weatherOff(page: Page): Promise<void> {
+  const weather = page.getByRole('group', { name: 'Layers' }).getByRole('button', { name: 'Weather' })
+  if ((await weather.getAttribute('aria-pressed')) === 'true') await weather.click()
+  await expect(weather).toHaveAttribute('aria-pressed', 'false')
+}
+
+test('the globe\'s land is there while it is dragged', async ({ page }) => {
+  await startOnGlobe(page)
+  await weatherOff(page)
+  const still = await band(page, 0.1, 0.9)
+  // Asia, the Indies and Australia lie across the globe as it opens.
+  expect(still.land).toBeGreaterThan(0.05)
+  const box = (await page.locator('canvas.chart-canvas').boundingBox())!
+  const x = box.x + box.width / 2
+  const y = box.y + box.height / 2
+  await page.mouse.move(x, y)
+  await page.mouse.down()
+  for (let step = 1; step <= 5; step++) await page.mouse.move(x + step * 6, y + step * 2)
+  const dragging = await band(page, 0.1, 0.9)
+  await page.mouse.up()
+  expect(dragging.land).toBeGreaterThan(still.land * 0.8)
+})
+
+test('the night darkens the side of the globe the sun has set on', async ({ page }) => {
+  await startOnGlobe(page)
+  await weatherOff(page)
+  // At midnight GMT the sun is over the date line, and the Pacific, east on the globe as it opens, is in the day.
+  const west = () => band(page, 0.1, 0.3)
+  const east = () => band(page, 0.7, 0.9)
+  const midnight = { west: await west(), east: await east() }
+  // Run on to about noon GMT, when the sun has set over the Pacific and not yet over India and the Indies to the west.
+  await page.getByRole('group', { name: 'Time compression' }).getByRole('button', { name: '1 hr a second', exact: true }).click()
+  await expect(page.locator('.clock')).toContainText(/ 1[0-3]:\d\d GMT/, { timeout: 30_000 })
+  await page.getByRole('button', { name: 'Stop', exact: true }).click()
+  const noon = { west: await west(), east: await east() }
+  expect(noon.east.brightness).toBeLessThan(midnight.east.brightness * 0.8)
+  expect(Math.abs(noon.west.brightness - midnight.west.brightness)).toBeLessThan(midnight.west.brightness * 0.1)
+})

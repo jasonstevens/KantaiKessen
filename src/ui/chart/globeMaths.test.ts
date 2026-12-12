@@ -1,7 +1,9 @@
 import { geoDistance } from 'd3-geo'
+import { timeOfDate } from '../../sim/data/check.ts'
+import { sunAltitude, sunOverhead } from '../../sim/world/sky.ts'
 import { describe, expect, it } from 'vitest'
 import { CHART_NORTH, CHART_WEST, chartLon } from '../../sim/world/extent.ts'
-import { chartOffset, pictureAt, sphereAt } from './globeMaths.ts'
+import { DUSK_FROM, DUSK_TO, NIGHT_DARKNESS, chartOffset, maskGrid, maskLevel, maskRect, maskTileAt, nightDepth, pictureAt, sphereAt, sunHeight } from './globeMaths.ts'
 import { type ChartView, chartY, clampCamera, project, viewFrame } from './projection.ts'
 
 const size = { width: 1440, height: 856 }
@@ -42,6 +44,8 @@ describe('the terrain\'s working back from the canvas to the sphere', () => {
         const tolerance = 0.01 / view.camera.scale
         expect(Math.abs(frame.rotateLon + offset! - lon)).toBeLessThan(tolerance / Math.cos(lat * Math.PI / 180))
         expect(Math.abs(found!.lat - lat)).toBeLessThan(tolerance)
+        // Its Mercator ordinate from the centre's, to the same hundredth of a pixel.
+        expect(Math.abs(found!.dMercator - (chartY(lat) - chartY(frame.rotateLat)))).toBeLessThan(tolerance / Math.cos(lat * Math.PI / 180))
         checked++
       }
     }
@@ -62,7 +66,7 @@ describe('the terrain\'s working back from the canvas to the sphere', () => {
     const rect = { west: CHART_WEST, top: chartY(CHART_NORTH), width: 190, height: 160 }
     const reads = [-3, -1, 1, 3].map(dx => {
       const found = sphereAt(frame, dx, 0)!
-      return pictureAt(frame, rect, chartOffset(frame, found.dLon)!, chartY(found.lat))[0]
+      return pictureAt(frame, rect, chartOffset(frame, found.dLon)!, found.dMercator)[0]
     })
     // Evenly spaced either side of it, two pixels apart, and in the right place in the picture.
     const step = 2 / view.camera.scale / rect.width
@@ -77,5 +81,85 @@ describe('the terrain\'s working back from the canvas to the sphere', () => {
     expect(chartOffset(frame, east.dLon)).toBeUndefined()
     const west = sphereAt(frame, -200, 0)!
     expect(chartOffset(frame, west.dLon)).toBeDefined()
+  })
+})
+
+describe('the night', () => {
+  it('is no darker by day or until the sun has set', () => {
+    expect(nightDepth(30)).toBe(0)
+    expect(nightDepth(0)).toBe(0)
+    expect(nightDepth(-DUSK_FROM)).toBe(0)
+  })
+
+  it('deepens smoothly from sunset to the end of astronomical twilight, and no further', () => {
+    let last = 0
+    for (let below = DUSK_FROM + 0.25; below <= DUSK_TO; below += 0.25) {
+      const depth = nightDepth(-below)
+      expect(depth).toBeGreaterThan(last)
+      // No step anyone could see between neighbours a quarter of a degree apart.
+      expect(depth - last).toBeLessThan(0.01)
+      last = depth
+    }
+    expect(nightDepth(-DUSK_TO)).toBeCloseTo(NIGHT_DARKNESS, 12)
+    expect(nightDepth(-60)).toBeCloseTo(NIGHT_DARKNESS, 12)
+  })
+
+  it('finds the sun overhead under it, on the horizon a quarter of the way round, and below it opposite', () => {
+    expect(sunHeight(-22, 0, -22)).toBeCloseTo(90, 5)
+    expect(sunHeight(0, 90, 0)).toBeCloseTo(0, 9)
+    expect(sunHeight(10, 180, -10)).toBeCloseTo(-90, 5)
+  })
+
+  it('finds the sun as high as the almanac does, from where it is overhead', () => {
+    for (const time of [timeOfDate('1941-12-08'), timeOfDate('1942-06-04') + 7 * 3600, timeOfDate('1943-03-21') + 19 * 3600]) {
+      const sun = sunOverhead(time)
+      for (const place of [{ lat: 21.3, lon: -157.9 }, { lat: -9.4, lon: 160 }, { lat: 35, lon: 139.7 }, { lat: 60, lon: -170 }]) {
+        expect(sunHeight(place.lat, place.lon - sun.lon, sun.lat)).toBeCloseTo(sunAltitude(time, place), 1)
+      }
+    }
+  })
+})
+
+describe('the tiles of the land\'s shape', () => {
+  it('are about a texel to a pixel of the canvas', () => {
+    for (const pixels of [10, 48, 600, 40000]) {
+      const texels = 2 ** maskLevel(pixels)
+      expect(texels / pixels).toBeGreaterThan(0.7)
+      expect(texels / pixels).toBeLessThan(1.42)
+    }
+  })
+
+  it('cover the chart, each lying where it is found', () => {
+    for (const level of [3, 6, 12, 20]) {
+      const { cols, rows } = maskGrid(level)
+      const last = maskRect(level, cols - 1, rows - 1)
+      expect(last.west + last.width).toBeGreaterThanOrEqual(250)
+      expect(last.top + last.height).toBeGreaterThanOrEqual(chartY(-60))
+      const middle = maskRect(level, Math.floor(cols / 2), Math.floor(rows / 2))
+      expect(maskTileAt(level, middle.west + middle.width / 2, middle.top + middle.height / 2)).toEqual({ col: Math.floor(cols / 2), row: Math.floor(rows / 2) })
+    }
+  })
+
+  it('are read without a seam across the date line', () => {
+    const view: ChartView = { camera: clampCamera({ lat: -8, lon: 180, scale: 5000 }, size, true), size, blend: 1 }
+    const frame = viewFrame(view)
+    const level = maskLevel(view.camera.scale * 2)
+    for (const dx of [-30, -1, 1, 30]) {
+      const found = sphereAt(frame, dx, 0)!
+      const offset = chartOffset(frame, found.dLon)!
+      const lon = frame.rotateLon + offset
+      // East of the date line is west longitude, which the chart runs on past 180.
+      expect(lon > 180).toBe(dx > 0)
+      const mercatorY = chartY(frame.rotateLat) + found.dMercator
+      const tile = maskTileAt(level, lon, mercatorY)
+      const rect = maskRect(level, tile.col, tile.row)
+      // Where the shader reads it, inside the tile, matching where the place is.
+      const [across, down] = pictureAt(frame, rect, offset, found.dMercator)
+      expect(across).toBeGreaterThanOrEqual(0)
+      expect(across).toBeLessThan(1)
+      expect(down).toBeGreaterThanOrEqual(0)
+      expect(down).toBeLessThan(1)
+      expect(rect.west + across * rect.width).toBeCloseTo(lon, 9)
+    }
   })
 })
