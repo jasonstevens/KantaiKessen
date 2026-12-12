@@ -1,0 +1,51 @@
+{
+  "forces": [],
+  "ports": [],
+  "laidUp": [],
+  "elsewhere": [
+    {
+      "ship": "u-178",
+      "where": "Working up in the Baltic with the 4th U-boat Flotilla (training), outside the chart; her first patrol from Kiel on 8 September 1942.",
+      "arrives": {
+        "date": "1943-08-27",
+        "base": "penang"
+      }
+    },
+    {
+      "ship": "u-181",
+      "where": "Working up in the Baltic with the 4th U-boat Flotilla (training), outside the chart; her first patrol from Kiel on 12 September 1942.",
+      "arrives": {
+        "date": "1944-08-08",
+        "base": "penang"
+      }
+    },
+    {
+      "ship": "u-183",
+      "where": "Working up in the Baltic with the 4th U-boat Flotilla (training), outside the chart; her first patrol from Kiel on 19 September 1942.",
+      "arrives": {
+        "date": "1943-10-30",
+        "base": "penang"
+      }
+    },
+    {
+      "ship": "u-510",
+      "where": "Working up in the Baltic with the 4th U-boat Flotilla (training), outside the chart; her first patrol from Kiel on 7 July 1942.",
+      "arrives": {
+        "date": "1944-04-05",
+        "base": "penang"
+      }
+    },
+    {
+      "ship": "u-511",
+      "where": "Working up in the Baltic with the 4th U-boat Flotilla (training), outside the chart; her first patrol from Kiel on 16 July 1942.",
+      "arrives": {
+        "date": "1943-08-07",
+        "base": "kure"
+      }
+    }
+  ],
+  "sources": [
+    "uboat.net, each boat's page and patrol list (uboat.net/boats/), read 12 December 2026: the day she commissioned, her flotillas and the day her first patrol began."
+  ],
+  "notes": "The German U-boats in commission on the day, all of them in European waters; each arrives in the theatre on the day her record gives."
+}

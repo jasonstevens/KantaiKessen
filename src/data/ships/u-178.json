@@ -1,0 +1,22 @@
+{
+  "name": "U-178",
+  "class": "type-ixd2",
+  "navy": "germany",
+  "commissioned": "1942-02-14",
+  "joins": {
+    "date": "1943-08-27",
+    "base": "penang",
+    "fix": "recorded"
+  },
+  "leaves": "1943-11-27",
+  "fate": {
+    "kind": "scuttled",
+    "date": "1944-08-25",
+    "how": "Scuttled at Bordeaux, back from the East and not fit to escape the Allied advance"
+  },
+  "sources": [
+    "uboat.net, \"U-178\" (uboat.net/boats/u178.htm) and her patrols (uboat.net/boats/patrols/u178.html), read 12 December 2026: Type IXD2, commissioned 14 February 1942; first patrol from Kiel 8 September 1942 to Bordeaux 10 January 1943, off South Africa; from Bordeaux 28 March 1943 to Penang 27 August 1943; from Penang 27 November 1943 to Bordeaux 25 May 1944; scuttled at Bordeaux 25 August 1944.",
+    "uboat.net, \"Pre-Monsun U-boats\" (uboat.net/ops/monsun2.htm, read 12 December 2026): sent to Penang to set up the base there, a decision of 5 April 1943; arrived 26 August 1943. uboat.net, \"The Monsun boats\" (uboat.net/ops/monsun3.htm, read 12 December 2026): left Penang 27 November 1943, reached France 24 May 1944."
+  ],
+  "notes": "She joins on the day she reached Penang, the first U-boat to base there, which is recorded. She had been inside the chart twice before, off South Africa and Mozambique from October 1942 and from about May 1943, and went home between: the data has one arrival a ship, and her earlier patrols, where there was no base of her side to bring her in at, are left out. She leaves on the day she sailed from Penang for home. uboat.net's patrol list and summary differ by a day on her arrival (27 and 26 August) and her return (25 and 24 May); the patrol list is taken."
+}

@@ -414,3 +414,24 @@ another way. A ship's source line says which rule put her through.
   December 1941's count and February 1942's for June. No count of the canal's anti-aircraft guns was found (the US
   Army's history has them short of men and ammunition in December 1941, with no number), so its fire is the war's
   for any base: UNSURE. The 53rd Pursuit Group at Howard Field is left out, its strength not found.
+
+## The German U-boats in the East (12 December 2026)
+
+The user, 12 December 2026: "add the real German ships first". History, not a what-if: only boats that came inside
+the chart after 8 December 1941. Read from uboat.net (each boat's page and patrol list, and its pages on the Monsun
+boats), Wikipedia and the works it cites, combinedfleet.com (I-503, I-504), Navypedia (the UIT boats) and NavWeaps
+(the 10.5 cm SK C/32, the G7e).
+
+- **Which boats:** those that reached a base of their side in the East (Penang, Batavia, Singapore, Kure), and those
+  lost inside the chart on the way there (U-533, U-198, U-852, U-859, UIT-22); and the Italian boats Germany took
+  over in the East in September 1943 (UIT-23, UIT-24, UIT-25), from the day they became German.
+- **`joins`:** the day she reached her first base in the East, which the record gives (`recorded`). A boat lost before
+  she reached one joins on the day she is judged to have rounded the Cape (15°E), at Penang (`estimated`): the game
+  brings a ship in only at a base. Boats that patrolled off South Africa and Madagascar and went home, and the earlier
+  such patrols of boats that later came east (U-178, U-181, U-195, U-196, U-198), are left out for now: there is no
+  base of their side there to bring them in at.
+- **`leaves`:** the day she sailed for home from her last base; or, for the boats Japan took over in May 1945, that
+  day. U-511 leaves on the day she was handed over at Kure (16 September 1943) and Ro-500 joins Japan's navy that day.
+- **Classes:** the 1943-44 fits, with the deck gun the Indian Ocean boats kept and the anti-aircraft fit of 1943;
+  boat-by-boat fits are not on record (UNSURE in each class). Bow tubes carry the G7e, stern tubes the G7a. The ex-
+  Italian boats had their tubes made fuel tanks for the cargo voyages and have none.

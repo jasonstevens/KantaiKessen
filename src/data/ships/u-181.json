@@ -1,0 +1,22 @@
+{
+  "name": "U-181",
+  "class": "type-ixd2",
+  "navy": "germany",
+  "commissioned": "1942-05-09",
+  "joins": {
+    "date": "1944-08-08",
+    "base": "penang",
+    "fix": "recorded"
+  },
+  "leaves": "1945-05-05",
+  "fate": {
+    "kind": "survived",
+    "date": "1945-05-05",
+    "how": "Taken over by Japan at Singapore, and I-501 from 15 July 1945; scuttled in the Strait of Malacca, 15 February 1946"
+  },
+  "sources": [
+    "uboat.net, \"U-181\" (uboat.net/boats/u181.htm) and her patrols (uboat.net/boats/patrols/u181.html), read 12 December 2026: Type IXD2, commissioned 9 May 1942; patrols off South Africa from Kiel 12 September 1942 to Bordeaux 18 January 1943 and from Bordeaux 23 March to 14 October 1943; from Bordeaux 16 March 1944 to Penang 8 August 1944; Singapore and Batavia after; taken over by Japan at Singapore on 5 May 1945, I 501 on 15 July 1945; scuttled off Singapore 15 February 1946.",
+    "uboat.net, \"The Monsun boats\" (uboat.net/ops/monsun3.htm, read 12 December 2026): reached Penang 8 August 1944. uboat.net, \"Evacuation\" (uboat.net/ops/monsun4.htm, read 12 December 2026): left Jakarta 19 October 1944 for home, turned back with propeller shaft trouble and returned 5 January 1945."
+  ],
+  "notes": "She joins on the day she reached Penang, which is recorded. Her two patrols off South Africa and Mauritius in 1942-43 were inside the chart, but she went home after each, and with no base of her side there to bring her in at they are left out. In May 1945, Germany having surrendered, Japan took her over; she leaves the German navy that day. Japan commissioned her on paper in July 1945 but she never sailed again, and she is not entered as a Japanese ship."
+}

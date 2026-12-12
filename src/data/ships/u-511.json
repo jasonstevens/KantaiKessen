@@ -1,0 +1,23 @@
+{
+  "name": "U-511",
+  "class": "type-ixc",
+  "navy": "germany",
+  "commissioned": "1941-12-08",
+  "joins": {
+    "date": "1943-08-07",
+    "base": "kure",
+    "fix": "recorded"
+  },
+  "leaves": "1943-09-16",
+  "fate": {
+    "kind": "survived",
+    "date": "1943-09-16",
+    "how": "Handed over to Japan at Kure as Ro-500, a gift to the Emperor"
+  },
+  "sources": [
+    "uboat.net, \"U-511\" (uboat.net/boats/u511.htm) and her patrols (uboat.net/boats/patrols/u511.html), read 12 December 2026: Type IXC, commissioned 8 December 1941; first patrol from Kiel 16 July 1942; from Lorient 10 May 1943 to Kure 7 August 1943; handed over to Japan on 16 September 1943 at Kure as a donation from Germany to the Emperor, and became Ro-500.",
+    "uboat.net, \"The Monsun boats\" (uboat.net/ops/monsun3.htm, read 12 December 2026): left France 10 May 1943, reached Kure 7 August 1943, reportedly by way of Penang about 17 July.",
+    "Wikipedia, \"German submarine U-511\" (read 12 December 2026): Vice Admiral Nomura and the diplomat Woermann aboard; sank the Liberty ships Sebastian Cermeno on 27 June and Samuel Heintzelman on 9 July 1943 in the Indian Ocean; transferred 16 September 1943."
+  ],
+  "notes": "She joins on the day she reached Kure, which is recorded; she had come into the chart rounding the Cape some weeks before, and may have called at Penang about 17 July 1943 (uboat.net, \"reportedly\"). She leaves the German navy on 16 September 1943, the day she was handed over, and goes on as the Japanese Ro-500 (ships/ro-500). If a war sinks her before that day, Ro-500 still comes: the data cannot tie one to the other."
+}

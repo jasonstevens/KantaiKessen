@@ -1,0 +1,22 @@
+{
+  "name": "U-219",
+  "class": "type-xb",
+  "navy": "germany",
+  "commissioned": "1942-12-12",
+  "joins": {
+    "date": "1944-12-11",
+    "base": "batavia",
+    "fix": "recorded"
+  },
+  "leaves": "1945-05-05",
+  "fate": {
+    "kind": "survived",
+    "date": "1945-05-05",
+    "how": "Taken over by Japan at Batavia, and I-505 from 15 July 1945; sunk by gunfire of HNLMS Kortenaer south of the Sunda Strait, 3 February 1946"
+  },
+  "sources": [
+    "uboat.net, \"U-219\" (uboat.net/boats/u219.htm) and her patrols (uboat.net/boats/patrols/u219.html), read 12 December 2026: Type XB, commissioned 12 December 1942; from Bordeaux 23 August 1944 to Batavia 11 December 1944; taken over by Japan at Jakarta on 5 May 1945, I 505 on 15 July 1945; surrendered at Jakarta in August 1945 and sunk by gunfire of HNLMS Kortenaer south of the Sunda Strait on 3 February 1946.",
+    "Wikipedia, \"Type X submarine\" (read 12 December 2026): converted to a transport; reached Batavia in December 1944 with a cargo for Japan; seized by the Japanese at Batavia on 8 May 1945."
+  ],
+  "notes": "She joins on the day she reached her first base in the East, which the record gives; she had come into the chart some weeks before, rounding the Cape of Good Hope, on a day not recorded. Wikipedia has the Japanese take her on 8 May 1945; uboat.net's 5 May is taken (UNSURE). In May 1945, Germany having surrendered, Japan took her over; she leaves the German navy that day. Japan commissioned her on paper in July 1945 but she never sailed again, and she is not entered as a Japanese ship."
+}

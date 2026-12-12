@@ -1,0 +1,21 @@
+{
+  "name": "U-168",
+  "class": "type-ixc-40",
+  "navy": "germany",
+  "commissioned": "1942-09-10",
+  "joins": {
+    "date": "1943-11-11",
+    "base": "penang",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-10-06",
+    "how": "Torpedoed by the Dutch submarine Zwaardvisch in the Java Sea north-west of Surabaya"
+  },
+  "sources": [
+    "uboat.net, \"U-168\" (uboat.net/boats/u168.htm) and her patrols (uboat.net/boats/patrols/u168.html), read 12 December 2026: Type IXC/40, commissioned 10 September 1942; from Lorient 3 July 1943 to Penang 11 November 1943; Penang 7 February 1944 to Batavia 24 March 1944; from Batavia 5 October 1944, sunk 6 October 1944 at 06.20S, 111.28E by HrMs Zwaardvisch; attacked by a Catalina of 413 Squadron RCAF off Cochin on 3 November 1943.",
+    "uboat.net, \"The Monsun boats\" (uboat.net/ops/monsun3.htm, read 12 December 2026): sailed from France 3 July 1943, reached Penang 11 November 1943. uboat.net, \"Evacuation\" (uboat.net/ops/monsun4.htm, read 12 December 2026): left Jakarta 4 October 1944."
+  ],
+  "notes": "She joins on the day she reached her first base in the East, which the record gives; she had come into the chart some weeks before, rounding the Cape of Good Hope, on a day not recorded. One of the first wave of the Monsun group. uboat.net's summary page has her leave Batavia on 4 October 1944, her patrol list on the 5th."
+}

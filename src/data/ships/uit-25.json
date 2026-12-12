@@ -1,0 +1,23 @@
+{
+  "name": "UIT-25",
+  "class": "torelli-transport",
+  "navy": "germany",
+  "commissioned": "1943-09-10",
+  "joins": {
+    "date": "1943-09-10",
+    "base": "singapore",
+    "fix": "recorded"
+  },
+  "leaves": "1945-05-10",
+  "fate": {
+    "kind": "survived",
+    "date": "1945-05-10",
+    "how": "Taken over by Japan at Kobe as I-504; scuttled by the US Navy in the Kii Suido, 16 April 1946"
+  },
+  "sources": [
+    "combinedfleet.com, \"Submarine I-504: Tabular Record of Movement\" (combinedfleet.com/I-504.htm, read 12 December 2026): at Singapore from 1 September 1943; her crew interned 8 September; commissioned in the Kriegsmarine as UIT-25 on 10 September 1943; to Penang February 1944, Surabaya March, Japan from June 1944; taken over by the Japanese Navy at Kobe on 10 May 1945 as I-504.",
+    "uboat.net, \"UIT-25\" (uboat.net/boats/foreign_uit25.htm, read 12 December 2026): ex-Luigi Torelli; commissioned into German service 10 September 1943; taken over at Kobe on 10 May 1945 as I-504; sunk in the Kii Suido 16 April 1946.",
+    "Wikipedia, \"Italian submarine Luigi Torelli\" (read 12 December 2026): seized by the Japanese 8 September and handed to Germany 10 September 1943; commissioned as UIT-25 on 6 December 1943."
+  ],
+  "notes": "An Italian submarine taken over by Germany after the Italian armistice; she is in the data from the day she became German, her Italian service before it not entered. uboat.net gives 10 September 1943 as the day she was commissioned into German service; Navypedia gives a later transfer, and Wikipedia 6 December 1943. She joins at Singapore, where she lay, on the day she became German. In May 1945, Germany having surrendered, Japan took her over; she leaves the German navy that day. Japan commissioned her on paper in July 1945 but she never sailed again, and she is not entered as a Japanese ship."
+}

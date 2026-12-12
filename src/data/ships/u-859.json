@@ -1,0 +1,21 @@
+{
+  "name": "U-859",
+  "class": "type-ixd2",
+  "navy": "germany",
+  "commissioned": "1943-07-08",
+  "joins": {
+    "date": "1944-06-25",
+    "base": "penang",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-09-23",
+    "how": "Torpedoed by HMS Trenchant off Penang"
+  },
+  "sources": [
+    "uboat.net, \"U-859\" (uboat.net/boats/u859.htm) and her patrols (uboat.net/boats/patrols/u859.html), read 12 December 2026: Type IXD2, commissioned 8 July 1943; from Marviken 8 April 1944, sunk 23 September 1944 near Penang at 05.46N, 100.04E by HMS Trenchant, 47 dead and 20 survivors; attacked by a Catalina of 262 Squadron RAF in the Indian Ocean on 5 July 1944.",
+    "Wikipedia, \"German submarine U-859\" (read 12 December 2026): rounded the Cape of Good Hope in the two months after sinking the Colin on 26 April 1944; attacked by aircraft on 5 July; sank the John Barry on 28 August and the Troilus on 1 September 1944."
+  ],
+  "notes": "She was lost inside the chart before she reached a base in the East. She joins on the day she is judged to have come inside it, rounding the Cape of Good Hope (15°E), at Penang, the base the boats made for: the game can only bring a ship in at a base (UNSURE: the day is estimated, and she arrives at Penang where she was in fact far to the west). The first event of hers recorded inside the chart is the air attack of 5 July 1944 off South Africa, so she is judged to have come inside it about 25 June. She was sunk within sight of Penang."
+}
