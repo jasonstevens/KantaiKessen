@@ -1088,6 +1088,62 @@ const SOURCES: Record<string, Source> = {
       { name: 'dark', tone: 115, side: 'below', minArea: 60 },
     ],
   },
+  // Nelson in 1942: the same drawing and settings as hers (above), copied under the fit's name; her wartime
+  // additions are placed in her record from ONI 201's sheet and photographs, each marked as a departure.
+  'nelson-1942': {
+    // Emoscopes' (Andrew Arthur's) drawing of her as in 1931 (Wikimedia Commons, CC BY 2.5), in flat colours with
+    // black outlines: the planked decks' yellow and the steel's grey each read as a tone of their own, the grey
+    // set near the yellow so that the round grey ventilators in rows on her decks are not read as a funnel's grating.
+    file: 'nelson-1942-commons-1931.png',
+    // Halfway between her sides at their widest, rows 12 and 601 of the cut plan.
+    centre: 306,
+    // Its waterline (the boot-topping's foot) is 1,948 of the plan's 1,960 pixels for her 710 feet 3 inches overall.
+    profile: { file: 'nelson-1942-commons-1931-profile.png', waterlineLengthFt: 706, deck: 30 },
+    blur: 1,
+    booms: 6,
+    faces: { blur: 1, tolerance: 8, merge: 4, sharp: 10, minArea: 120 },
+    colours: [
+      [[255, 204, 102], 200],
+      [[150, 160, 165], 184],
+      [[147, 147, 147], 184],
+      [[0, 0, 0], 40],
+    ],
+    paper: 240,
+    tolerance: 0.8,
+    levels: [
+      { name: 'deck', tone: 192, side: 'above', minArea: 200 },
+      { name: 'steel', tone: 130, side: 'above', minArea: 120 },
+      { name: 'dark', tone: 115, side: 'below', minArea: 60 },
+    ],
+  },
+  // Nelson in 1945: the same drawing and settings as hers (above), copied under the fit's name; her refit of
+  // 1944-45 is placed in her record from her written record and photographs, each marked as a departure.
+  'nelson-1945': {
+    // Emoscopes' (Andrew Arthur's) drawing of her as in 1931 (Wikimedia Commons, CC BY 2.5), in flat colours with
+    // black outlines: the planked decks' yellow and the steel's grey each read as a tone of their own, the grey
+    // set near the yellow so that the round grey ventilators in rows on her decks are not read as a funnel's grating.
+    file: 'nelson-1945-commons-1931.png',
+    // Halfway between her sides at their widest, rows 12 and 601 of the cut plan.
+    centre: 306,
+    // Its waterline (the boot-topping's foot) is 1,948 of the plan's 1,960 pixels for her 710 feet 3 inches overall.
+    profile: { file: 'nelson-1945-commons-1931-profile.png', waterlineLengthFt: 706, deck: 30 },
+    blur: 1,
+    booms: 6,
+    faces: { blur: 1, tolerance: 8, merge: 4, sharp: 10, minArea: 120 },
+    colours: [
+      [[255, 204, 102], 200],
+      [[150, 160, 165], 184],
+      [[147, 147, 147], 184],
+      [[0, 0, 0], 40],
+    ],
+    paper: 240,
+    tolerance: 0.8,
+    levels: [
+      { name: 'deck', tone: 192, side: 'above', minArea: 200 },
+      { name: 'steel', tone: 130, side: 'above', minArea: 120 },
+      { name: 'dark', tone: 115, side: 'below', minArea: 60 },
+    ],
+  },
   nevada: {
     file: 'nevada-commons-1941.png',
     // The centre line the plans print, level across the sheet.
