@@ -10,24 +10,45 @@ import type { OffPlan, Part, Point, ShipRecord } from '../record.ts'
  * the foot). The plan draws her as completed: her twelve 5.5-inch guns, her single 4-inch high-angle guns, and none
  * of the light guns and directors of her refits of 1929 to 1941.
  *
- * Her fit of May 1941 is drawn on it from her written record (the H.M.S. Hood Association's pages on her secondary
- * and anti-aircraft armament and her radar; Wikipedia, "HMS Hood"), each part marked `offPlan`, and the 5.5-inch and
- * single 4-inch guns landed by then are listed in `leftOut`. No source found gives the stations of the twin 4-inch
- * mounts, the pom-poms, the 0.5-inch guns or the directors, only the deck and the part of the ship each stood on, so
- * their stations are estimated and marked so. Her bridge and spotting top are drawn as the profile of 1921 has them,
- * not as rebuilt in the 1930s; her boats as the plan has them. The five UP projectors fitted in 1940 are left out, as
- * her class's data leaves them (landed after the Denmark Strait in the what-if that keeps her), and so are the
- * Oerlikons the data gives her, no source placing any.
+ * Her fit of May 1941 is drawn on it, each part marked `offPlan`, and the 5.5-inch and single 4-inch guns landed by
+ * then are listed in `leftOut`. Amidships it is placed from the Admiralty's own plan of her shelter deck as altered to
+ * June 1940 (`PLAN_1940`), read off photographs of parts of it: the shelter deck out to her sides from the mainmast to
+ * the bridge, the forward twin 4-inch mountings P1, S1, P2 and S2, the pom-poms of 1931 between the funnels, the four
+ * UP projectors on the shelter deck and the boats between the mainmast and the after funnel; each to about half a
+ * hundredth of her length, its stations counted off the plan's frame numbers. The UP projector on B turret is placed
+ * from photographs of her in 1941. The after twin 4-inch mountings (P3, S3 and "Number 4"), the third pom-pom and the
+ * four quadruple 0.5-inch guns are placed only by the deck and the part of the ship her written record gives (the
+ * H.M.S. Hood Association's pages), no plan or photograph found showing them, so their stations are estimated and
+ * marked so. Her bridge and spotting top are drawn as the profile of 1921 has them, not as rebuilt in the 1930s, no
+ * plan or overhead photograph of the rebuilt bridge being found. The Oerlikons her class's data gives her (in the
+ * what-if that keeps her, after the Denmark Strait) are left out, as she had none in May 1941.
  */
 
 const BURGESS = 'M. W. Burgess, Warships To-day (1936), fig. 28'
 const HOOD_SECONDARY = 'H.M.S. Hood Association, "Secondary/Dual Purpose Guns" (hmshood.org.uk/ship/secondary.htm, read 12 December 2026)'
 const HOOD_AA = 'H.M.S. Hood Association, "Anti-Aircraft Armament" (hmshood.org.uk/ship/aaa.htm, read 12 December 2026)'
 const HOOD_RADAR = 'H.M.S. Hood Association, "Type 284 Gunnery Radar" (hmshood.org.uk/ship/radar.htm, read 12 December 2026)'
+/**
+ * The Admiralty's plan of her shelter deck (John Brown and Company for the Admiralty, 1:96, its shelter deck altered
+ * to June 1940; probably the National Maritime Museum's NPB3896, the sheet it lists with the conning tower platform), as
+ * photographed by E. Foeth in "Boats & Launches of HMS Hood, 1941", On the Slipway (ontheslipway.com, 2022, figures
+ * ShipsBoats_02 to _04; read 13 December 2026). A Crown artistic work of 1924-40: under the Copyright, Designs and
+ * Patents Act 1988, schedule 1, paragraph 41(2)(b), its Crown copyright ran 50 years from its making (Copyright Act
+ * 1956, section 39), published or not, so it ended in 1990 and the plan is in the public domain in the UK. The
+ * photographs are not traced; stations are read off them against the plan's frame numbers (2 feet apart, frame 204 at
+ * x 49.8) and checked against the funnels and the round platforms between them, which fall where this record's do.
+ */
+const PLAN_1940 = 'the Admiralty plan of her shelter deck as altered to June 1940 (probably National Maritime Museum NPB3896), read off E. Foeth\'s photographs of it in "Boats & Launches of HMS Hood, 1941", On the Slipway (2022)'
+const ENQUIRY = 'evidence of A.B. R. E. Tilburn to the Board of Enquiry, 1941 (TNA ADM 116/4351, pp. 356-380, transcribed at hmshood.org.uk/reference/official/adm116/adm116-4351_Hood.htm, read 13 December 2026): "just before the port forward U.P. mounting", "the midship U.P."'
 
 /** A part added to the plan from her written record, at a station estimated within what the record says. */
 function estimated(what: string, source: string): OffPlan {
   return { plan: 'added', what, source: `${source}; its station estimated, no source found giving it` }
+}
+
+/** A part added to the plan of 1920 where the plan of 1940 places it. */
+function placed(what: string, more?: string): OffPlan {
+  return { plan: 'added', what, source: more ? `${PLAN_1940}; ${more}` : PLAN_1940 }
 }
 
 /**
@@ -47,26 +68,34 @@ function rangefinder(x0: number, x1: number, z: number): Part {
 }
 
 /** One of her twin 4-inch Mark XIX mountings in its splinter shield, trained `dir`. */
-function fourInch(x: number, y: number, dir: 0 | 180, z0: number, mirror: boolean, offPlan: OffPlan): Part[] {
+function fourInch(x: number, y: number, dir: 0 | 180, z0: number, mirror: boolean, offPlan: OffPlan, r = 0.95): Part[] {
   const face = dir === 0 ? x + 0.5 : x - 0.5
   return [
-    { kind: 'tub', x, y, r: 0.95, z0, z: z0 + 3, mirror, offPlan },
+    { kind: 'tub', x, y, r, z0, z: z0 + 3, mirror, offPlan },
     { kind: 'mount', rect: [x - 0.5, x + 0.5, y - 0.45, y + 0.45], dir, barrels: [[face, y - 0.18], [face, y + 0.18]], length: 2.0, z: z0 + 6, mirror, offPlan },
   ]
 }
 
 /** An eight-barrelled pom-pom in its tub, trained `dir`. */
-function pomPom(x: number, y: number, dir: 0 | 180, z0: number, mirror: boolean, offPlan: OffPlan): Part[] {
+function pomPom(x: number, y: number, dir: 0 | 180, z0: number, mirror: boolean, offPlan: OffPlan, r = 1.0): Part[] {
   const face = dir === 0 ? x + 0.45 : x - 0.45
   return [
-    { kind: 'tub', x, y, r: 1.0, z0, z: z0 + 3, mirror, offPlan },
+    { kind: 'tub', x, y, r, z0, z: z0 + 3, mirror, offPlan },
     { kind: 'mount', rect: [x - 0.45, x + 0.45, y - 0.6, y + 0.6], dir, barrels: [-0.45, -0.15, 0.15, 0.45].map((d): Point => [face, y + d]), length: 0.55, z: z0 + 5, mirror, offPlan },
   ]
 }
 
 /** A boat in her crutches, as the plan draws them: from x to x, from y to y. */
-function boat(x0: number, x1: number, y0: number, y1: number): Part {
-  return { kind: 'block', oval: [x0, x1, y0, y1], z0: 33, z: 38, colour: 'boat' }
+function boat(x0: number, x1: number, y0: number, y1: number, offPlan?: OffPlan): Part {
+  return { kind: 'block', oval: [x0, x1, y0, y1], z0: 33, z: 38, colour: 'boat', offPlan }
+}
+
+/** A UP (unrotated projectile) projector of 1940 in its round splinter shield, its box of twenty tubes inside. */
+function upProjector(x: number, y: number, z0: number, mirror: boolean, offPlan: OffPlan): Part[] {
+  return [
+    { kind: 'tub', x, y, r: 0.62, z0, z: z0 + 3.5, mirror, offPlan },
+    { kind: 'block', rect: [x - 0.3, x + 0.3, y - 0.25, y + 0.25], z0, z: z0 + 5, colour: 'upperLight', mirror, offPlan },
+  ]
 }
 
 export const hood: ShipRecord = {
@@ -97,21 +126,23 @@ export const hood: ShipRecord = {
     rangefinder(17.5, 18.0, 30),
     { kind: 'turret', dir: 180, half: turretHalf(20.74, 24.97), barbette: [21.93, 1.81], barrels: [-0.5, 0.5], muzzle: 16.35, z0: 16.5, barbetteZ: 29.1, z: 38.6, barrelZ: 33.4, barrelWidth: 0.3 },
     rangefinder(23.5, 24.1, 40),
-    // The shelter deck: pointed aft at 25.3, out to her sides at 34, full breadth to 39.3, cut back to 3.75 either
-    // side of the centre line abreast the boats (the 5.5-inch guns stood on the forecastle deck outboard of it), out to
-    // her sides again from 54.3 to 59.3 and narrowing into the bridge; 35 feet up aft and 33 amidships.
+    // The shelter deck: pointed aft at 25.3, out to her sides at 34, and full breadth from there to the bridge,
+    // narrowing into it; 35 feet up aft and 33 amidships. The plan of 1920 cuts it back to 3.75 either side of the
+    // centre line abreast the boats, where the 5.5-inch guns stood on the forecastle deck outboard of it; it was
+    // widened over them in 1938, and the plan of 1940 draws it out to her sides there, the UP projectors at its edge.
     {
       kind: 'block',
       id: 'shelter',
-      half: [[25.3, 0], [25.3, 0.6], [33.8, 5.3], [34.0, 5.5], [39.3, 5.55], [40.0, 3.75], [53.3, 3.75], [54.3, 5.5], [59.3, 5.4], [61.2, 3.2], [61.2, 0]],
+      half: [[25.3, 0], [25.3, 0.6], [33.8, 5.3], [34.0, 5.5], [39.3, 5.55], [46.25, 5.6], [54.3, 5.5], [59.3, 5.4], [61.2, 3.2], [61.2, 0]],
       z0: 24,
       z: 34,
       colour: 'steel',
       receives: true,
+      offPlan: { plan: 'differs', what: 'the shelter deck abreast the boats', drawn: 'cut back to 3.75 either side of the centre line from 40 to 53.3', source: `${PLAN_1940}, which draws it out to her sides there; E. Foeth, "Shelterdeck, part III", On the Slipway (2022): "widened in 1938"` },
     },
     // The twin 4-inch mounting at the very end of the shelter deck on the centre line ("Number 4"), where the plan
     // draws her two single 4-inch high-angle guns, trained aft.
-    ...fourInch(26.9, 0, 180, 34, false, estimated('the twin 4-inch mounting "Number 4", at the very end of the shelter deck on the centre line', HOOD_SECONDARY)),
+    ...fourInch(26.9, 0, 180, 34, false, { plan: 'added', what: 'the twin 4-inch mounting "Number 4"', source: `${HOOD_SECONDARY}: "one at the very end of the Shelter Deck on the centreline"; drawn where the plan of 1920 draws the single guns there` }),
     // The third pom-pom on its bandstand on the rear shelter deck, forward of it.
     { kind: 'block', circle: [28.9, 0, 1.1], z0: 34, z: 37, colour: 'steel', offPlan: estimated("the third pom-pom's bandstand on the rear shelter deck", HOOD_AA) },
     ...pomPom(28.9, 0, 180, 37, false, estimated('the third pom-pom, on the rear shelter deck', HOOD_AA)),
@@ -123,13 +154,14 @@ export const hood: ShipRecord = {
     { kind: 'block', id: 'afterHouse', half: [[32.9, 0], [32.9, 0.5], [33.5, 0.9], [36.1, 1.45], [36.6, 1.1], [36.6, 0]], z0: 34, z: 42.6, colour: 'upper', receives: true },
     { kind: 'block', rect: [34.4, 36.5, -1.0, 1.0], z0: 42.6, z: 63, colour: 'upper', receives: true },
     { kind: 'searchlight', x: 35.0, y: 0.55, r: 0.35, z: 66, mirror: true },
-    // Her after high-angle director (HACS Mark III*) atop the after superstructure.
-    { kind: 'block', circle: [35.9, 0, 0.55], z0: 63, z: 67, colour: 'upperLight', offPlan: estimated('the high-angle director atop the after superstructure', HOOD_SECONDARY) },
+    // Her after high-angle director (HACS Mark III*) atop the after superstructure, on the searchlight platform where
+    // a Mark I stood from 1931.
+    { kind: 'block', circle: [35.9, 0, 0.55], z0: 63, z: 67, colour: 'upperLight', offPlan: { plan: 'added', what: 'the high-angle director atop the after superstructure', source: `${HOOD_SECONDARY}: "one atop After Superstructure"; Wikipedia, "HMS Hood", after A. Raven and J. Roberts, British Battleships of World War Two (1976), pp. 189-195: a Mark I on the rear searchlight platform in 1929-31, replaced by a Mark III in 1939` } },
     // Two of her four quadruple 0.5-inch guns, abreast the after superstructure.
     { kind: 'gun', x: 34.6, y: 2.3, r: 0.3, dir: 180, length: 0.45, z: 36, mirror: true, offPlan: estimated('quadruple 0.5-inch guns M3 and M4, abreast the rear superstructure', HOOD_AA) },
     // The twin 4-inch mountings P3 and S3, where the plan draws her single 4-inch high-angle guns either side of the
     // shelter deck aft.
-    ...fourInch(36.8, 4.15, 0, 34, true, estimated('the twin 4-inch mountings P3 and S3 on the shelter deck', HOOD_SECONDARY)),
+    ...fourInch(36.8, 4.15, 0, 34, true, estimated('the twin 4-inch mountings P3 and S3 on the shelter deck', HOOD_SECONDARY), 1.0),
     // The mainmast, a tripod, its legs aft; its starfish 96 feet up. Her topmast was struck by May 1941, the Type 279M
     // air warning aerial standing on the mast's head.
     {
@@ -145,20 +177,25 @@ export const hood: ShipRecord = {
     { kind: 'block', rect: [38.6, 39.6, -1.2, 1.2], z0: 108, z: 110, colour: 'upperLight', offPlan: estimated('the Type 279M air warning aerial on the mainmast head', HOOD_RADAR) },
     // The main derrick, lowered forward over the boats from the mainmast's foot.
     { kind: 'jib', from: [39.4, 0], to: [46.3, 0], z: 42, width: 0.2 },
-    // The twin 4-inch mountings P1, P2, S1 and S2 further forward on the shelter deck's sides, on platforms over the
-    // places of the 5.5-inch guns the plan draws there.
-    { kind: 'block', rect: [40.4, 42.8, 3.75, 5.5], z0: 24, z: 34, colour: 'steel', mirror: true, receives: true, offPlan: estimated('the platform of mountings P2 and S2', HOOD_SECONDARY) },
-    ...fourInch(41.6, 4.6, 0, 34, true, estimated('the twin 4-inch mountings P2 and S2 on the shelter deck', HOOD_SECONDARY)),
-    { kind: 'block', rect: [45.4, 47.8, 3.75, 5.55], z0: 24, z: 34, colour: 'steel', mirror: true, receives: true, offPlan: estimated('the platform of mountings P1 and S1', HOOD_SECONDARY) },
-    ...fourInch(46.6, 4.6, 0, 34, true, estimated('the twin 4-inch mountings P1 and S1 on the shelter deck', HOOD_SECONDARY)),
-    // Her boats on the shelter deck between the mainmast and the funnels: the 50-foot steam pinnaces outboard, the
-    // motor launch and the admiral's barge either side of the centre line, the cutters abaft the after funnel.
-    boat(41.55, 47.45, -3.28, -2.28),
-    boat(41.6, 47.5, 2.75, 3.72),
-    boat(42.0, 47.9, -1.36, -0.35),
-    boat(42.2, 48.2, 0.68, 1.8),
-    boat(48.35, 52.25, -3.25, -2.35),
-    boat(48.4, 52.3, 2.78, 3.59),
+    // The twin 4-inch mountings P2 and S2 just forward of the mainmast, in their round screens, frame 245.
+    ...fourInch(40.4, 3.85, 0, 34, true, placed('the twin 4-inch mountings P2 and S2'), 1.0),
+    // The UP projectors amidships ("the midship U.P."), in round shields at the shelter deck's edge, frame 237.
+    ...upProjector(44.3, 5.05, 34, true, placed('the UP projectors amidships', ENQUIRY)),
+    // The twin 4-inch mountings P1 and S1 abreast the after end of the after funnel, frame 204.
+    ...fourInch(49.8, 4.5, 0, 34, true, placed('the twin 4-inch mountings P1 and S1'), 1.0),
+    // Her boats on the shelter deck as the plan of 1940 stows them: four abreast between the mainmast and the after
+    // funnel (to port the 50-foot steam pinnace outboard and the 45-foot motor launch, to starboard the 42-foot motor
+    // launch and outboard the 35-foot motor boat that replaced the second steam pinnace in her refit of early 1941),
+    // the admiral's barge and the 32-foot cutter (the gig on it) either side of the mainmast, a dinghy outboard of the
+    // starboard boats and a 25-foot fast motor boat outboard abreast the after funnel to port.
+    boat(41.9, 47.5, -3.75, -2.55, placed("the 50-foot steam pinnace's stowage, to port")),
+    boat(41.6, 47.3, -1.8, -0.6, placed("the 45-foot motor launch's stowage")),
+    boat(42.6, 47.5, 0.4, 1.6, placed("the 42-foot motor launch's stowage")),
+    boat(43.4, 47.5, 2.0, 3.05, placed('the 35-foot motor boat, in the place the plan gives the starboard steam pinnace', 'P. Bucket, report of 6 March 1941, in B. Taylor, The Battlecruiser HMS Hood (2008), p. 210: "The second picket boat has been replaced by a 35-foot motor-boat"')),
+    boat(37.0, 41.1, -2.9, -1.95, placed("the admiral's barge's stowage, abreast the mainmast")),
+    boat(37.4, 41.1, 1.7, 2.7, placed("the 32-foot cutter's stowage, abreast the mainmast")),
+    boat(44.7, 46.6, 3.95, 4.6, placed("a 16-foot dinghy's stowage")),
+    boat(51.1, 53.6, -4.6, -3.85, placed('the 25-foot fast motor boat abreast the after funnel')),
     // The battery room house on the centre line and the disinfector house at the after funnel's foot.
     { kind: 'block', rect: [41.95, 43.6, -0.5, 0.5], z0: 34, z: 41, colour: 'upper', receives: true },
     { kind: 'block', rect: [48.8, 49.85, -0.8, 0.85], z0: 34, z: 41, colour: 'upper', receives: true },
@@ -173,9 +210,13 @@ export const hood: ShipRecord = {
     ...([[54.3, 0.65], [55.6, 0.65]] as const).map(([x, y]): Part => ({ kind: 'searchlight', x, y, r: 0.3, z: 62, mirror: true })),
     // The 27-foot whaler and the galley, abreast the searchlight tower.
     boat(54.0, 56.8, -3.3, -2.6),
-    boat(53.5, 57.2, 2.95, 3.65),
-    // The two pom-poms of 1931, abreast the forward funnel on the shelter deck.
-    ...pomPom(58.4, 3.4, 0, 34, true, estimated('the pom-poms fitted in 1931, on the forward shelter deck abreast the funnels', HOOD_AA)),
+    boat(53.5, 57.2, 2.8, 3.45),
+    // The two pom-poms of 1931 (Pom-pom 1 to starboard, 2 to port) in their round screens on the shelter deck between
+    // the funnels, frame 179, the 32-foot life cutters swung out on their davits below them.
+    ...pomPom(55.6, 4.55, 0, 34, true, placed('the pom-poms fitted in 1931, between the funnels'), 1.05),
+    // The forward UP projectors in round shields abreast the forward funnel ("the port forward U.P. mounting"),
+    // frame 165.
+    ...upProjector(58.8, 3.95, 34, true, placed('the forward UP projectors, abreast the forward funnel', ENQUIRY)),
     // The forward funnel on its casing, as large as the after one.
     { kind: 'block', rect: [57.3, 61.0, -1.32, 1.32], z0: 34, z: 42, colour: 'upper', receives: true },
     { kind: 'funnel', oval: [57.6, 60.7, -1.05, 1.05], z: 81.2, grating: true },
@@ -187,8 +228,8 @@ export const hood: ShipRecord = {
     { kind: 'block', half: [[61.4, 0], [61.4, 1.8], [64.5, 1.5], [64.5, 0]], z0: 50.5, z: 57, colour: 'upper', receives: true },
     { kind: 'block', half: [[61.2, 0], [61.2, 1.95], [65.0, 1.6], [65.0, 0]], z0: 57, z: 63, colour: 'upper', receives: true },
     { kind: 'block', half: [[61.0, 0], [61.0, 1.6], [64.8, 1.3], [64.8, 0]], z0: 63, z: 71, colour: 'upperLight', receives: true },
-    // Her two forward high-angle directors at the after end of the admiral's signal deck.
-    { kind: 'block', circle: [61.7, 1.6, 0.5], z0: 63, z: 67, colour: 'upperLight', mirror: true, offPlan: estimated('the two high-angle directors on the admiral\'s signal deck', HOOD_SECONDARY) },
+    // Her two forward high-angle directors on pedestals at the after corners of the admiral's signal deck.
+    { kind: 'block', circle: [61.7, 1.6, 0.5], z0: 63, z: 67, colour: 'upperLight', mirror: true, offPlan: { plan: 'added', what: "the two high-angle directors on the admiral's signal deck", source: `Wikipedia, "HMS Hood", after A. Raven and J. Roberts, British Battleships of World War Two (1976), pp. 189-195: two Mark III directors added "to the aft end of the signal platform" in 1939; ${HOOD_SECONDARY}: "two on the Admirals Signal Deck"; drawn at its after corners` } },
     // The foremast, a tripod with its legs aft: the platform 97 feet up, the spotting top 106 to 116, the director on
     // it to 124 with the aerials of her Type 284 gunnery set, and her pole to 135.
     { kind: 'mast', x: 63.2, y: 0, legs: [[62.0, -1.2], [62.0, 1.2]], z: 135, platform: 2.3, platformZ: 97 },
@@ -206,6 +247,8 @@ export const hood: ShipRecord = {
     // barrels 34.
     { kind: 'turret', dir: 0, half: turretHalf(74.95, 70.95), barbette: [73.37, 1.79], barrels: [-0.5, 0.5], muzzle: 78.9, z0: 24, barbetteZ: 39.8, z: 49.4, barrelZ: 44, barrelWidth: 0.3 },
     rangefinder(71.35, 71.9, 51),
+    // The UP projector of 1940 on B turret's roof, to port of its guns, under its canvas cover in 1941.
+    { kind: 'block', rect: [72.2, 73.2, -1.45, -0.85], z0: 49.4, z: 53.5, colour: 'upperLight', offPlan: { plan: 'added', what: "the UP projector on B turret's roof", source: `${HOOD_AA}: "One was atop "B" turret"; its place on the roof read off photographs of her in 1941 looking forward from her bridge and aft from her forecastle (E. Foeth, "Assorted pics of HMS Hood", On the Slipway, 2022, figures 17 and 18)` } },
     { kind: 'turret', dir: 0, half: turretHalf(80.27, 76.25), barbette: [78.86, 1.81], barrels: [-0.5, 0.5], muzzle: 84.28, z0: 24, barbetteZ: 29.9, z: 39, barrelZ: 34, barrelWidth: 0.3 },
     rangefinder(76.47, 77.2, 41),
     // The breakwater across the forecastle ahead of A turret.
@@ -213,8 +256,9 @@ export const hood: ShipRecord = {
   ],
   leftOut: [
     { what: 'her twelve 5.5-inch guns, six a side on the forecastle deck outboard of the shelter deck and abreast the bridge', at: [40.5, 65, -5.6, 5.6], source: `${HOOD_SECONDARY}: "All 5.5" guns and mounts were completely removed in May 1940"` },
-    { what: 'her single 4-inch high-angle guns, two on the centre line at the shelter deck\'s after end and one either side of it abreast the after superstructure', at: [26, 37.5, -4.7, 4.7], source: `${HOOD_SECONDARY}, and Wikipedia, "HMS Hood": the single guns removed in 1939, the twin mountings in their places` },
+    { what: 'her single 4-inch high-angle guns, two on the centre line at the shelter deck\'s after end and one either side of it abreast the after superstructure', at: [26, 37.5, -4.7, 4.7], source: `${HOOD_SECONDARY}, and Wikipedia, "HMS Hood": the single guns removed in 1939, the twin mountings fitted in 1939-40` },
     { what: "the 5.5-inch guns' directors abreast the bridge's foot and the 3-pounder saluting guns about the bridge", at: [61, 66, -3.4, 3.4], source: `Wikipedia, "HMS Hood": the 5.5-inch control positions removed in 1932; the saluting guns too small to draw at any scale the chart shows her` },
+    { what: 'her boats between the mainmast and the after funnel as stowed in 1920, the steam pinnaces outboard and the cutters abaft the boats', at: [41.5, 52.3, -3.8, 3.8], source: `${PLAN_1940}, which stows them otherwise (drawn as it does)` },
     { what: 'the life cutters swung out on their davits abreast the funnels', at: [52, 56, -6.6, 6.6], source: `painted out of the plan with everything outside her side (${BURGESS} draws them swung out); turned in, they are too small to place` },
     { what: 'the round ventilators, the officer of the quarters\' hoods, the wireless screen and the small fittings about her decks; the hawse pipes and cable gear on the forecastle', at: [30, 97, -5, 5], source: 'too small to draw at any scale the chart shows her' },
     { what: "the turrets' training arcs, the dimension marks and the labels printed over the plan", at: [8, 86, -5.7, 5.7], source: "the plan's own marks, not the ship's" },
