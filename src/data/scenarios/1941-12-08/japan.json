@@ -7,7 +7,7 @@
         "lat": 24.9,
         "lon": -158
       },
-      "speedKnots": 26,
+      "speedKnots": 13,
       "boundFor": "hashirajima",
       "ships": [
         "akagi",
@@ -27,12 +27,141 @@
         "hamakaze",
         "kagero",
         "shiranui",
-        "arare",
-        "kasumi",
         "akigumo"
       ],
       "fix": "estimated",
-      "notes": "Nagumo's six carriers with the 1st section of Battleship Division 3 (and, from other files, Cruiser Division 8, Abukuma and the destroyers). 00:00 GMT is 13:30 on 7 December in Hawaii. The first wave was flown off from 06:00 with the force 230 miles due north of Pearl Harbor (Japanese Monograph No. 97); the standard accounts have it close Oahu during the strike, to about 190 miles, and turn away to the north-west once the last aircraft were aboard, soon after 13:00. That closing and hour were not checked against a text for this file, and no fix for the instant is in the sources used: the position is 190 nautical miles due north of Oahu's northern point, on the 158th meridian. Speed is the high speed of the withdrawal's first hours, an estimate. The main body reached Hashirajima on 23 December; Soryu and Hiryu were detached on 16 December for Wake. Cruiser Division 8 (Tone, Chikuma) and Abukuma, flagship of Destroyer Squadron 1, screening Nagumo's carriers (in the battleship and carrier file, whose position and speed for this force are used here so the two agree). Their tabular records give no position after the launch 230 miles north of Oahu; the position is that file's estimate, 190 nautical miles north of Oahu as the force turned away after recovering its aircraft. Tone and Chikuma were detached with Soryu and Hiryu on 16 December for Wake. Its destroyers are from the order of battle as remembered."
+      "notes": "Nagumo's six carriers with the 1st section of Battleship Division 3 (and, from other files, Cruiser Division 8, Abukuma and the destroyers). 00:00 GMT is 13:30 on 7 December in Hawaii. The first wave was flown off from 06:00 with the force 230 miles due north of Pearl Harbor (Japanese Monograph No. 97); the standard accounts have it close Oahu during the strike, to about 190 miles, and turn away to the north-west once the last aircraft were aboard, soon after 13:00. That closing and hour were not checked against a text for this file, and no fix for the instant is in the sources used: the position is 190 nautical miles due north of Oahu's northern point, on the 158th meridian. Speed: see fuelNotes. The main body reached Hashirajima on 23 December; Soryu and Hiryu were detached on 16 December for Wake. Cruiser Division 8 (Tone, Chikuma) and Abukuma, flagship of Destroyer Squadron 1, screening Nagumo's carriers (in the battleship and carrier file, whose position and speed for this force are used here so the two agree). Their tabular records give no position after the launch 230 miles north of Oahu; the position is that file's estimate, 190 nautical miles north of Oahu as the force turned away after recovering its aircraft. Tone and Chikuma were detached with Soryu and Hiryu on 16 December for Wake. Its destroyers are from the order of battle as remembered.",
+      "fuel": {
+        "akagi": {
+          "share": 0.88
+        },
+        "kaga": {
+          "share": 0.88
+        },
+        "soryu": {
+          "share": 0.88
+        },
+        "hiryu": {
+          "share": 0.91
+        },
+        "shokaku": {
+          "share": 0.9
+        },
+        "zuikaku": {
+          "share": 0.9
+        },
+        "hiei": {
+          "share": 0.91
+        },
+        "kirishima": {
+          "share": 0.91
+        },
+        "tone": {
+          "share": 0.88
+        },
+        "chikuma": {
+          "share": 0.88
+        },
+        "abukuma": {
+          "share": 0.7
+        },
+        "urakaze": {
+          "share": 0.81
+        },
+        "isokaze": {
+          "share": 0.81
+        },
+        "tanikaze": {
+          "share": 0.81
+        },
+        "hamakaze": {
+          "share": 0.81
+        },
+        "kagero": {
+          "share": 0.81
+        },
+        "shiranui": {
+          "share": 0.81
+        },
+        "akigumo": {
+          "share": 0.81
+        }
+      },
+      "fuelNotes": "Worked out, not recorded: no ship's fuel on 8 December is on record. Method: every ship taken as full after the final fuelling from the 1st Supply Group, 06:30 to 08:10 on 6 December, Hawaii time (combinedfleet.com, the oilers' and Akagi's tabular records of movement: \"the entire Striking Force engages in its final refueling\"); then each ship's burn on the game's own curve (logistics/fuel.ts) for 3.3 hours at 13 knots (the 12 to 14 knots of Operations Order No. 1, Japanese Monograph No. 97) until 11:30 on 6 December, 18.5 hours at 24 knots on the run south (Order No. 3; the tabular records' \"at 1130 increases speed to 24 knots\") to the launch at 06:00 on 7 December, and 7.5 hours at 20 knots (a judgement) launching, closing Oahu and recovering until the scenario's instant. Oil in drums: recorded but not by ship or amount. Wallin, Pearl Harbor: Why, How (ch. VI, p. 85) has every ship of limited range deck-loaded with drums at Hitokappu Bay and oil stowed in all available spaces; Japanese Wikipedia's 霰 (from her captain's 1980 interview) has the Asashio class stacking 18-litre cans inside. No source read names Akagi, Soryu or Hiryu or gives a quantity, and by the attack most of it would have been burned, so none is given here. Speed: the plan's withdrawal was northward at about 24 knots (Order No. 3), a plan rather than a log; at 24 knots the force has not the fuel for Japan on the game's numbers, so it opens at 13 knots, the fastest speed at which every ship (Abukuma the shortest-legged) could reach Hashirajima on her own (worked out), with the 1st and 2nd Supply Groups (their own forces) to meet for oil. Its main withdrawal fuelling was from both groups at the assembly point 30N 165E, 14 to 16 December (combinedfleet.com, Kyokuto Maru, Kenyo Maru, Nippon Maru). Arare and Kasumi, in this force before, were with the supply groups at the attack (combinedfleet.com arare_t, kasumi_t: detached to guard the 2nd and 1st Supply Force tankers before the attack, rejoined after), and are in those forces now. Akigumo is kept with the carriers: Kyokuto Maru's record has her giving Akigumo 250 tons at 02:30 on 8 December in a time zone it doesn't name, so she may have been with the oilers (UNSURE). Tanikaze is kept here too, though one entry in the oilers' records has Abukuma and Tanikaze sent to the 1st Supply Group after the final fuelling (UNSURE, its day and zone unclear)."
+    },
+    {
+      "name": "1st Supply Group (Kido Butai)",
+      "side": "japan",
+      "position": {
+        "lat": 33,
+        "lon": -157.4
+      },
+      "speedKnots": 0,
+      "ships": [
+        "kyokuto-maru",
+        "kenyo-maru",
+        "kokuyo-maru",
+        "shinkoku-maru",
+        "kasumi"
+      ],
+      "fix": "estimated",
+      "oilTons": 26000,
+      "fuel": {
+        "kasumi": {
+          "share": 0.96
+        },
+        "kyokuto-maru": {
+          "share": 0.99
+        },
+        "kenyo-maru": {
+          "share": 0.99
+        },
+        "kokuyo-maru": {
+          "share": 0.99
+        },
+        "shinkoku-maru": {
+          "share": 0.99
+        }
+      },
+      "fuelNotes": "Worked out. Each ship's tanks full at the detachment (she had just fuelled the whole force), less 29 hours at 9 knots on the game's curve. Cargo oil is a judgement: half of the four oilers' 13,000 tons each in the class's data, what they had given the force on ten fuellings on passage and the final one not being on record, and the group still having enough to fuel it at 30N 165E on 14 to 16 December (combinedfleet.com).",
+      "notes": "Capt. Ota Masanao's 1st Supply Group: Kyokuto Maru (flag), Kenyo Maru, Kokuyo Maru and Shinkoku Maru, escorted by Kasumi (combinedfleet.com tabular records of movement of the four oilers and of Kasumi, and Akagi's). Akebono Maru, planned for it in Operations Order No. 1 (Japanese Monograph No. 97), did not sail: her flanges did not match the hoses (combinedfleet.com Akebono_t). Detached at 08:10 on 6 December, Hawaii time, after the final fuelling, \"400 miles north of Oahu\" by the records, then to turn north to a designated rendezvous; no latitude and longitude is on record for it or for the instant. The position is worked out from the plan: on the track from the standby point (42N 165W) to the approaching point (32N 157W, Order No. 1) about 2.3 hours short of the point 700 nautical miles north of Lanai (Order No. 3) at 12 to 14 knots, about 33N 157.4W; the records' \"400 miles\" can't be squared with the plan. It is placed there waiting (speed nil), which agrees with Kyokuto Maru's giving Akigumo 250 tons early on 8 December if that hour is Hawaii time. Its orders were to skirt 800 miles north of Midway to the assembly point 30N 165E by 14 December, where it fuelled the force on 14 to 16 December; Kyokuto Maru, Kenyo Maru and Shinkoku Maru reached Hashirajima on 23 December, Kokuyo Maru Kure on 26 December."
+    },
+    {
+      "name": "2nd Supply Group (Kido Butai)",
+      "side": "japan",
+      "position": {
+        "lat": 37.5,
+        "lon": -172
+      },
+      "speedKnots": 10,
+      "boundFor": {
+        "lat": 30,
+        "lon": 165
+      },
+      "ships": [
+        "toho-maru",
+        "nippon-maru",
+        "toei-maru",
+        "arare"
+      ],
+      "fix": "estimated",
+      "oilTons": 19500,
+      "fuel": {
+        "arare": {
+          "share": 0.91
+        },
+        "toho-maru": {
+          "share": 0.98
+        },
+        "nippon-maru": {
+          "share": 0.98
+        },
+        "toei-maru": {
+          "share": 0.98
+        }
+      },
+      "fuelNotes": "Worked out. Each ship's tanks full at the detachment after fuelling the force on 5 December, less 50 hours at 10 knots on the game's curve. Cargo oil is a judgement: half of the three oilers' 13,000 tons each, as for the 1st Supply Group.",
+      "notes": "Capt. Niimi Kazutaka's 2nd Supply Group: Toho Maru (flag), Nippon Maru and Toei Maru, escorted by Arare (combinedfleet.com Toho Maru, Nippon Maru, Akagi, arare_t; Operations Order No. 1, Japanese Monograph No. 97). Detached about 11:30 on 5 December, Hawaii time, after the fleet's fuelling, \"600 miles north of Oahu\" by the records; no latitude and longitude is on record. The position is worked out, low in confidence: detached about 47 hours earlier on the force's track, near the standby point (about 40N 162W), then 50 hours towards the assembly point 30N 165E at about 10 knots (Nippon Maru reached it on 14 December, about 1,700 miles in 6.5 to 7.5 days). It fuelled the force again on 21 December; Toho Maru and Nippon Maru reached Hashirajima on 23 December."
     },
     {
       "name": "Main Body, Combined Fleet",
@@ -431,6 +560,13 @@
       "notes": "Destroyers, at their flotilla's base or last known port."
     },
     {
+      "base": "osaka",
+      "ships": [
+        "akebono-maru"
+      ],
+      "notes": "Akebono Maru in Naniwa Dock, Osaka, from 30 November 1941: her flanges did not match the fleet's fuelling hoses and the work was not done in time for her to sail with the 1st Supply Group (combinedfleet.com Akebono_t)."
+    },
+    {
       "base": "palau",
       "ships": [
         "chitose",
@@ -501,15 +637,7 @@
         "iro",
         "ondo",
         "hayatomo",
-        "naruto",
-        "kyokuto-maru",
-        "kenyo-maru",
-        "kokuyo-maru",
-        "shinkoku-maru",
-        "toho-maru",
-        "toei-maru",
-        "nippon-maru",
-        "akebono-maru"
+        "naruto"
       ],
       "notes": "Placed by rule (b4): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
     },
