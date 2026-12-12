@@ -1,8 +1,39 @@
 {
-  "forces": [],
+  "forces": [
+    {
+      "name": "Thor",
+      "side": "japan",
+      "position": {
+        "lat": -26,
+        "lon": 82
+      },
+      "speedKnots": 10,
+      "ships": [
+        "thor"
+      ],
+      "fix": "estimated",
+      "notes": "Raiding the Indian Ocean between taking Nankin on 10 May (26°43'S 89°56'E) and sinking Olivia on 14 June; Herborg, taken on 19 June, was at 26°S 77°E. Her place on the day is worked between those (UNSURE)."
+    }
+  ],
   "ports": [],
   "laidUp": [],
   "elsewhere": [
+    {
+      "ship": "doggerbank",
+      "where": "The South Atlantic, after laying her minefields off Cape Town and Cape Agulhas in March and April; she met Michel and Charlotte Schliemann there on 21 June and went on by the Indian Ocean and Jakarta to Yokohama (UNSURE whether she was east of 15°E on the day).",
+      "arrives": {
+        "date": "1942-08-19",
+        "base": "yokosuka"
+      }
+    },
+    {
+      "ship": "michel",
+      "where": "The South Atlantic, raiding west of the Cape route (she sank George Clymer on 7 June and Lylepark on 11 June).",
+      "arrives": {
+        "date": "1942-10-15",
+        "base": "batavia"
+      }
+    },
     {
       "ship": "u-178",
       "where": "Working up in the Baltic with the 4th U-boat Flotilla (training), outside the chart; her first patrol from Kiel on 8 September 1942.",
@@ -45,7 +76,13 @@
     }
   ],
   "sources": [
-    "uboat.net, each boat's page and patrol list (uboat.net/boats/), read 12 December 2026: the day she commissioned, her flotillas and the day her first patrol began."
+    "uboat.net, each boat's page and patrol list (uboat.net/boats/), read 12 December 2026: the day she commissioned, her flotillas and the day her first patrol began.",
+    "Wikipedia, \"German auxiliary cruiser Thor\" (read 12 December 2026): Nankin taken at 26°43'S 89°56'E on 10 May 1942, Olivia sunk 14 June.",
+    "warsailors.com, \"Norwegian victims of Thor\" (read 12 December 2026): Herborg taken at 26°S 77°E on 19 June 1942; Regensburg at Yokohama by way of Batavia on 7 July 1942.",
+    "far-eastern-heroes.org.uk, \"SS Nankin 1942\" (read 12 December 2026): Regensburg parted from Thor and Nankin on 28 May 1942.",
+    "German Wikipedia, \"Doggerbank (Schiff)\" (read 12 December 2026), after Freivogel (2003), pp. 144-148.",
+    "J. Rohwer and G. Hümmelchen, Chronik des Seekrieges 1939-1945, online edition (wlb-stuttgart.de/seekrieg, read 12 December 2026).",
+    "S. W. Roskill, The War at Sea 1939-1945, vol. II (HMSO, 1956), Appendix N, the blockade runners' sailings and arrivals (HyperWar, ibiblio.org, read 12 December 2026)."
   ],
-  "notes": "The German U-boats in commission on the day, all of them in European waters; each arrives in the theatre on the day her record gives."
+  "notes": "The German U-boats in commission on the day, all of them in European waters; each arrives in the theatre on the day her record gives. Thor was the only German warship inside the chart on the day; Regensburg, her supply ship, was on her way to Japan. The rest arrive as their records give it: Doggerbank at Yokohama on 19 August, the day she arrived there, her earlier days inside the chart off the Cape being past."
 }

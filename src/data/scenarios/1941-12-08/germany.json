@@ -4,6 +4,22 @@
   "laidUp": [],
   "elsewhere": [
     {
+      "ship": "michel",
+      "where": "The Baltic, working up after commissioning on 7 September 1941; she sailed from Kiel on 9 March 1942 and through the Channel for the Atlantic.",
+      "arrives": {
+        "date": "1942-10-15",
+        "base": "batavia"
+      }
+    },
+    {
+      "ship": "thor",
+      "where": "On passage to western France: she sailed from Kiel on 30 November 1941 after repairs to her collision with Bothnia, by the Channel to La Rochelle, and left France for the South Atlantic on 17 January 1942. She rounded the Cape into the Indian Ocean on 21-22 April 1942.",
+      "arrives": {
+        "date": "1942-04-22",
+        "base": "batavia"
+      }
+    },
+    {
       "ship": "u-510",
       "where": "Working up in the Baltic with the 4th U-boat Flotilla (training), outside the chart; commissioned 25 November 1941, her first patrol from Kiel on 7 July 1942.",
       "arrives": {
@@ -21,7 +37,12 @@
     }
   ],
   "sources": [
-    "uboat.net, each boat's page and patrol list (uboat.net/boats/), read 12 December 2026: the day she commissioned, her flotillas and the day her first patrol began."
+    "uboat.net, each boat's page and patrol list (uboat.net/boats/), read 12 December 2026: the day she commissioned, her flotillas and the day her first patrol began.",
+    "Wikipedia, \"German auxiliary cruiser Thor\" and \"German auxiliary cruiser Michel\" (read 12 December 2026).",
+    "Pacific Eagles, \"The German Raiders Thor and Michel\" (read 12 December 2026): Thor reached La Rochelle after sailing on 30 November 1941, and left France for good on 17 January 1942; Michel left Kiel on 9 March 1942.",
+    "S. W. Roskill, The War at Sea 1939-1945, vol. II (HMSO, 1956), Appendix N, the blockade runners' sailings and arrivals (HyperWar, ibiblio.org, read 12 December 2026).",
+    "U-Boot-Archiv Wiki, \"Charlotte Schliemann\" (read 12 December 2026): at Las Palmas from the start of the war; to the South Atlantic from 20 February 1942.",
+    "J. Rohwer and G. Hümmelchen, Chronik des Seekrieges 1939-1945, online edition (wlb-stuttgart.de/seekrieg, read 12 December 2026)."
   ],
-  "notes": "The German U-boats in commission on the day, all of them in European waters; each arrives in the theatre on the day her record gives."
+  "notes": "The German U-boats in commission on the day, all of them in European waters; each arrives in the theatre on the day her record gives. No German ship was inside the chart on 8 December 1941. Each arrives on the day she came inside it, at her first port in the theatre (ships/ says which, and why for each). Doggerbank was not yet commissioned (2 March 1942) and comes by her own record."
 }

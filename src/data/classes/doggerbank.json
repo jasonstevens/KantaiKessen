@@ -1,0 +1,72 @@
+{
+  "name": "Doggerbank (Schiff 53)",
+  "navy": "germany",
+  "type": "minelayer",
+  "asOf": "1942-03-02",
+  "displacement": {
+    "standardTons": 7300,
+    "fullLoadTons": 10900
+  },
+  "dimensions": {
+    "lengthM": 133.7,
+    "beamM": 16.4,
+    "draughtM": 7.8
+  },
+  "machinery": {
+    "shaftHorsepower": 3000,
+    "shafts": 1,
+    "boilers": 2,
+    "maxSpeedKnots": 11,
+    "diesel": true
+  },
+  "fuel": {
+    "tons": 1030,
+    "enduranceNmi": 24000,
+    "atKnots": 10
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 1,
+    "engineRooms": 1,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "km-10-5cm-45-sk-l45",
+      "mounts": 1,
+      "barrels": 1,
+      "placing": "centreline",
+      "antiAircraft": false
+    },
+    {
+      "gun": "km-2cm-65-c30",
+      "mounts": 2,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 108,
+  "carries": {
+    "cargoTons": 7000
+  },
+  "sources": [
+    "German Wikipedia, \"Doggerbank (Schiff)\" (read 12 December 2026), and the works it cites (Freivogel 2003, pp. 144-148; Wise 2008, pp. 19-26): the British Speybank of 1926, taken by Atlantis; commissioned as Hilfskriegsschiff Schiff 53 on 2 March 1942 at sea; one 10.5 cm L/45 and two 2 cm; 280 mines (155 EMC, 55 EMF, 70 TMB for U-boats) and 50 torpedoes, no mine rails; 1,030 t of diesel; 11 knots; crew 108; 133.7 m by 16.4 m, 7.8 m greatest draught; 5,154 GRT, 7,850 tdw; homeward with about 7,000 t of rubber.",
+    "uboat.net, \"Doggerbank\" (read 12 December 2026): built by Harland & Wolff, Govan, completed April 1926 for Andrew Weir & Co."
+  ],
+  "notes": "Not on record and judged (UNSURE): her engines' 3,000 shp and two engines on one shaft (a Bank Line motor ship of her day, from memory), endurance (her 1,030 t at about 10 t a day), and the displacements (10,900 t full, her 7,850 tdw and a light ship of about 3,000 t; standard two thirds of it). Her mines are not in the data, which has none; her cargo hold is entered for the rubber she carried home."
+}

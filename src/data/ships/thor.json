@@ -1,0 +1,22 @@
+{
+  "name": "Thor",
+  "class": "thor",
+  "navy": "germany",
+  "commissioned": "1940-03-15",
+  "joins": {
+    "date": "1942-04-22",
+    "base": "batavia",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "constructiveLoss",
+    "date": "1942-11-30",
+    "how": "Burnt out at Yokohama when the supply ship Uckermark blew up alongside"
+  },
+  "sources": [
+    "Wikipedia, \"German auxiliary cruiser Thor\" (read 12 December 2026), and the works it cites (Duffy 2001, pp. 94-103; Jackson 2000, pp. 71, 77; Rohwer and Hümmelchen 2005, pp. 154, 174, 181; Jordan 2006): commissioned 15 March 1940; second cruise from 30 November 1941; Pagasitikos, Wellpark, Willesden, Aust and Kirkpool in the South Atlantic (all at 7 to 16 degrees west), 23 March to 10 April 1942; Nankin taken 10 May 1942 at 26°43'S 89°56'E; Olivia sunk 14 June, Herborg taken 19 June, Madrono 4 July, Indus sunk 20 July 1942; at Yokohama 9 October 1942 by way of Batavia; destroyed 30 November 1942 when Uckermark exploded alongside, 13 of her crew killed.",
+    "J. Rohwer and G. Hümmelchen, Chronik des Seekrieges 1939-1945, online edition (Württembergische Landesbibliothek, wlb-stuttgart.de/seekrieg, read 12 December 2026), 10 March to 20 April and 22 April 1942: Thor rounded the Cape of Good Hope between 21 and 22 April 1942 into her new area in the Indian Ocean; 4 and 20 July 1942; 30 November 1942.",
+    "warsailors.com, \"Norwegian victims of Thor\" (read 12 December 2026): Herborg taken at 26°S 77°E; Madrono at 29°50'S 70°E; Thor put into Yokohama on 10 October 1942."
+  ],
+  "notes": "She came inside the chart on 22 April 1942, rounding the Cape of Good Hope (recorded: Rohwer and Hümmelchen give 21 to 22 April), and raided the Indian Ocean until she made for the Sunda Strait after sinking Indus. She put into no port of the theatre before Batavia, on her way to Yokohama in late September or early October 1942 (the day there is not on record), so she joins at Batavia on the day she rounded the Cape: the place is where she first made port, the day when she came in. A war opening on 8 June 1942 has her at sea where she was."
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Michel",
+  "class": "michel",
+  "navy": "germany",
+  "commissioned": "1941-09-07",
+  "joins": {
+    "date": "1942-10-15",
+    "base": "batavia",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1943-10-17",
+    "how": "Torpedoed by USS Tarpon off Yokohama"
+  },
+  "sources": [
+    "Wikipedia, \"German auxiliary cruiser Michel\" (read 12 December 2026), and the works it cites (Gröner vol. 3; Freivogel 2003; Muggenthaler 1980, pp. 282, 287; Blair 1975, pp. 482-484): commissioned 7 September 1941; first cruise 20 March 1942 to March 1943, Patella to Empire March; landed prisoners at Singapore; second cruise from Yokohama 21 May 1943, Høegh Silverdawn and Ferncastle in the Indian Ocean, India in the South Pacific; sunk by Tarpon 17 October 1943, 290 dead, 116 survivors reached Japan.",
+    "J. Rohwer and G. Hümmelchen, Chronik des Seekrieges 1939-1945, online edition (Württembergische Landesbibliothek, wlb-stuttgart.de/seekrieg, read 12 December 2026): 11 September 1942, Michel cruising south of the Cape of Good Hope, American Leader sunk 10 September and Empire Dawn 11 September; 21 September, prisoners to Tannenfels; 3 January 1943, Empire March in the South Atlantic; 17 June 1943, sailed from Batavia on 4 June for her last cruise; 17 October 1943, sunk by Tarpon 90 nm east of Yokohama.",
+    "S. W. Roskill, The War at Sea, vol. II (1956), ch. XVII: back to the Atlantic south of St Helena in late December 1942; then round the Cape and across the Indian Ocean to Java; a few days at Batavia and Singapore; at Kobe 2 March 1943.",
+    "Wikipedia, \"List of shipwrecks in November 1942\" and \"... December 1942\" (read 12 December 2026): Sawokla sunk 29 November 1942 at 28°S 54°E, Eugenie Livanos 8 December 300 nm south-east of Madagascar.",
+    "Pacific Eagles, \"The German Raiders Thor and Michel\" (read 12 December 2026): fuelled from Brake 14 November 1942; Bali sighted 7 February 1943, a brief stay at Batavia, then Singapore."
+  ],
+  "notes": "She came inside the chart twice: first south of the Cape some time between handing her prisoners to Tannenfels (21 September 1942) and fuelling from Brake (14 November), raiding south-east of Madagascar into December; then, after going back to the South Atlantic for Empire March, round the Cape again in January 1943 for Batavia. Her joining day is the first coming, estimated at 15 October 1942 (UNSURE; American Leader's recorded position, 45°44'S 9°46'E, and Empire Dawn's 'south-west of Cape Town' put her just west of 15°E in September); her place is Batavia, where she first made port in the theatre, about 8 February 1943. Her weeks back in the Atlantic are not modelled."
+}
