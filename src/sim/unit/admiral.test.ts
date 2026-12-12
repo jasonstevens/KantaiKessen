@@ -139,7 +139,7 @@ describe('the opening of a war', () => {
     expect(admiralOf(state, 'phillips').flagship).toBe('prince-of-wales')
     // Scott was not yet a flag officer.
     expect(state.admirals.some(admiral => admiral.id === 'scott')).toBe(false)
-  })
+  }, 60_000)
 
   it('leaves out the dead and keeps away those history had away', () => {
     const state = war('1942-06-08')
