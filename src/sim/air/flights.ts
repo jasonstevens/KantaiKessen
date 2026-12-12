@@ -42,6 +42,25 @@ export const SHADOW_SECONDS = 4 * 3600
 /** Aircraft out of fuel in the landing circle are lost after this long. */
 const DITCH_AFTER_SECONDS = 1200
 
+/** How long ago, in words: "40 minutes", "3 hours". */
+function ago(seconds: number): string {
+  const minutes = Math.round(seconds / 60)
+  if (minutes < 90) return `${minutes} ${minutes === 1 ? 'minute' : 'minutes'}`
+  const hours = Math.round(seconds / 3600)
+  return `${hours} hours`
+}
+
+/**
+ * Why a strike found nothing, for its message (`doc/help.md`, "Why? lines"): whether it flew its whole hunt or its
+ * fuel cut it short, and how old the report it was sent on has grown.
+ */
+function whyMissed(state: SimState, flight: Flight, huntDone: boolean): string {
+  const reasons = [huntDone ? `It hunted round where they should have been on ${HUNT_LEG_NMI}-mile legs and saw no one.` : 'Its fuel turned it home before its hunt was done.']
+  const report = flight.target?.taskForceId === undefined ? undefined : state.contacts.find(contact => contact.side === flight.side && contact.taskForceId === flight.target?.taskForceId)
+  if (report && !report.held) reasons.push(`The last sighting of them is ${ago(state.time - report.lastSeen)} old.`)
+  return reasons.join(' ')
+}
+
 /** How long a type takes to fuel and arm for a mission. */
 function armSeconds(aircraft: Aircraft, mission: AirMission): number {
   if (mission === 'cap') return 300
@@ -407,7 +426,7 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
       const next = flight.waypoints[0]
       const home = info?.position ?? flight.position
       if (!next || fuelLeft < RESERVE_SECONDS + (distanceNmi(flight.position, home) / flight.knots) * 3600) {
-        tell(state, { side: flight.side, kind: 'strikeMissed', position: { ...flight.position }, ...homeFields(flight.home) })
+        tell(state, { side: flight.side, kind: 'strikeMissed', position: { ...flight.position }, ...homeFields(flight.home), detail: whyMissed(state, flight, next === undefined) })
         flight.report = 'Found nothing and brought its bombs home.'
         turnHome(flight)
       } else if (fly(flight, next, seconds)) flight.waypoints.shift()

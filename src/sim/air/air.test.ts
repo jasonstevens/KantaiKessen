@@ -225,6 +225,8 @@ describe('strikes', () => {
     order(state, 'allies', { mission: 'strike', parts: [{ squadronId: state.squadrons[0]!.id, count: 18 }], target: { taskForceId: target.id, position: destination(SEA, 180, 160) } })
     advanceSeconds(state, world, 6 * 3600)
     expect(state.messages.some(message => message.kind === 'strikeMissed')).toBe(true)
+    // It says why: its hunt flown, or its fuel cutting it short.
+    expect(state.messages.find(message => message.kind === 'strikeMissed')?.detail).toMatch(/hunted round where they should have been|fuel turned it home/)
     expect(state.ships.some(ship => ship.damage)).toBe(false)
     expect(state.squadrons[0]!.strength).toBe(18)
   })

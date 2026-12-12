@@ -51,14 +51,28 @@ come. Code in `src/ui/help/`.
 - `help.test.ts` checks every "Show me" names a control the interface has, every link is to a page, and every figure
   has a value; `e2e/help.spec.ts` plays it through in the browser.
 
-## Still to come, in this order
+- **Keys** (`keys.ts`, `KeysTable.tsx`): every key the game answers to is in one list, which the handlers test events
+  against; a test fails on any other key compared by hand (Enter in a field excepted). Holding **?** shows the keys
+  card until it is let go; tapping it opens the manual. The list is also the manual's "Keys" page.
+- **"Why?" lines, on controls:** every disabled control gives its reason through `whyTip` (the first reason that
+  holds), shown in amber in its tooltip with hints on or off; a test fails on a `disabled` control without one. A
+  browser sends no pointer events to a disabled control, so one with a reason lets them through (`pointer-events:
+  none`) and the tooltip finds it by the pointer's place.
+- **"Why?" lines, on outcomes:** the reason rides in the message's `detail`, so the save's shape is unchanged.
+  - A strike that finds nothing says whether it flew its whole hunt or its fuel cut it short, and how old the
+    sighting it was sent on had grown if the contact is no longer held (`whyMissed` in `src/sim/air/flights.ts`).
+  - A landing thrown back tells each side what weighed on the fight, in its own words: the garrison dug in, either
+    side short of supplies, either side's warships within reach of the beach, each with its factor
+    (`factorsOf` in `src/sim/land/invasion.ts`).
+- **Staff officer's notes** (`staffNotes.ts`): nine notes, each brought by kinds of message (a contact lost, a battle
+  begun, a decision for damage control, a raid, a strike that found nothing...). The first time one of its kinds
+  comes in, in any war, the note takes the message strip's place with "Read more" (its page) and a way to dismiss
+  it, and follows its message in "All messages". Once ever per note, kept in the browser; none while hints are off;
+  messages already there when a war is loaded bring none. Settings has "Show staff notes again".
 
-1. **Keys card:** one list of the game's keys in place of each component's own listener; hold **?** to see them.
-2. **"Why?" lines, part 1:** every disabled control says why in its tooltip's `why`.
-3. **Staff officer's notes:** the first time a kind of thing happens in any war, one line in the message log in the
-   game's voice with "Read more"; once ever per kind; off with Hints.
-4. **"Why?" lines, part 2:** outcomes say their reason (a strike that hunted and found nothing, an invasion's
-   modifiers). These pass through the simulation and the side's view, so they get their design here first.
-5. The rest of the manual's pages.
-6. **Guided orders** (later): short task guides in a side panel, after the PuzzleRecord "Guide me" pattern, with
+## Still to come
+
+1. The rest of the manual's pages, once the user has seen the template.
+2. More outcome reasons as the user meets outcomes that puzzle (a gunnery duel lost, a convoy late).
+3. **Guided orders** (later): short task guides in a side panel, after the PuzzleRecord "Guide me" pattern, with
    "Take me there" and the same `data-guide` pulse.
