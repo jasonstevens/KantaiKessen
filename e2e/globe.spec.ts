@@ -1,11 +1,16 @@
 import { type Page, expect, test } from '@playwright/test'
 import { MESSAGE_KINDS } from '../src/sim/detect/messages.ts'
+import { initialCamera, project } from '../src/ui/chart/projection.ts'
+import { formatZoom } from '../src/ui/chart/scaleBar.ts'
 
-/** Starts a war on the globe, the clock held, nothing the war reports stopping it; WebGL's contexts are kept for a test to lose. */
+/**
+ * Starts a war on the globe, the clock held, nothing the war reports stopping it; WebGL's contexts are kept for a test
+ * to lose. It starts on the flat chart, as `playwright.config.ts` has the tests do, and turns to the globe, so the
+ * globe shows the western Pacific as the flat chart opens on it, Asia, the Indies and Australia across it.
+ */
 async function startOnGlobe(page: Page): Promise<void> {
   await page.addInitScript(kinds => {
     if (localStorage.getItem('kantai-kessen.alerts') === null) localStorage.setItem('kantai-kessen.alerts', JSON.stringify({ own: Object.fromEntries(kinds.map(kind => [kind, 'log'])) }))
-    localStorage.setItem('kantai-kessen.projection', 'globe')
     const contexts: unknown[] = []
     ;(window as unknown as { webglContexts: unknown[] }).webglContexts = contexts
     const prototype = HTMLCanvasElement.prototype
@@ -29,7 +34,11 @@ async function startOnGlobe(page: Page): Promise<void> {
   const stop = page.getByRole('button', { name: 'Stop', exact: true })
   await stop.click()
   await expect(stop).toHaveAttribute('aria-pressed', 'true')
-  await expect(page.getByRole('button', { name: 'Globe' })).toHaveAttribute('aria-pressed', 'true')
+  const globe = page.getByRole('button', { name: 'Globe' })
+  await globe.click()
+  await expect(globe).toHaveAttribute('aria-pressed', 'true')
+  // The morph takes under a second.
+  await page.waitForTimeout(1500)
 }
 
 /**
@@ -179,4 +188,54 @@ test('the night darkens the side of the globe the sun has set on', async ({ page
   const noon = { west: await west(), east: await east() }
   expect(noon.east.brightness).toBeLessThan(midnight.east.brightness * 0.8)
   expect(Math.abs(noon.west.brightness - midnight.west.brightness)).toBeLessThan(midnight.west.brightness * 0.1)
+})
+
+/** The latitude and longitude in a readout such as "07°27′N 151°51′E", east positive and west past 180. */
+function readoutPlace(text: string): { lat: number; lon: number } {
+  const match = /(\d+)°(\d+)′(?:\d+″)?([NS])\s+(\d+)°(\d+)′(?:\d+″)?([EW])/.exec(text)!
+  const lat = (Number(match[1]) + Number(match[2]) / 60) * (match[3] === 'N' ? 1 : -1)
+  const lon = Number(match[4]) + Number(match[5]) / 60
+  return { lat, lon: match[6] === 'E' ? lon : 360 - lon }
+}
+
+test.describe('a fresh visit', () => {
+  // Nothing remembered: the forces list is kept open, as the user's own view had it, and the war's reports left in the log.
+  test.use({ storageState: { cookies: [], origins: [] } })
+
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 1920, height: 1080 }]) {
+    test(`opens on the globe, framed on the western and central Pacific, with the weather on, at ${viewport.width} by ${viewport.height}`, async ({ page }) => {
+      await page.setViewportSize(viewport)
+      await page.addInitScript(kinds => {
+        if (localStorage.getItem('kantai-kessen.forces') === null) localStorage.setItem('kantai-kessen.forces', 'pinned')
+        if (localStorage.getItem('kantai-kessen.alerts') === null) localStorage.setItem('kantai-kessen.alerts', JSON.stringify({ own: Object.fromEntries(kinds.map(kind => [kind, 'log'])) }))
+      }, MESSAGE_KINDS)
+      await page.goto('/')
+      await page.getByRole('form', { name: 'New war' }).getByRole('button', { name: 'Start' }).click()
+      await expect(page.locator('.clock')).toBeVisible()
+      await page.getByRole('button', { name: 'Stop', exact: true }).click()
+      await expect(page.getByRole('button', { name: 'Globe' })).toHaveAttribute('aria-pressed', 'true')
+      await expect(page.getByRole('group', { name: 'Layers' }).getByRole('button', { name: 'Weather' })).toHaveAttribute('aria-pressed', 'true')
+
+      const box = (await page.locator('canvas.chart-canvas').boundingBox())!
+      const size = { width: box.width, height: box.height }
+      const camera = initialCamera(size, true, 204)
+      await expect(page.locator('.chart-zoom')).toHaveText(`Zoom ${formatZoom(camera.scale)}`)
+      // Manila Bay just right of the open list, Truk near the middle of what it leaves clear, Pearl Harbor near the right
+      // edge, Kure near the top and Darwin near the bottom: each read back from the chart where it is drawn.
+      const places = { manila: { lat: 14.5, lon: 120.9 }, truk: { lat: 7.45, lon: 151.85 }, pearl: { lat: 21.35, lon: -157.95 }, kure: { lat: 34.24, lon: 132.55 }, darwin: { lat: -12.46, lon: 130.84 } }
+      const at = Object.fromEntries(Object.entries(places).map(([name, place]) => [name, project({ camera, size, blend: 1 }, place)!]))
+      expect(at.manila!.x).toBeGreaterThan(204)
+      expect(at.manila!.x).toBeLessThan(204 + (size.width - 204) * 0.15)
+      expect(at.pearl!.x).toBeGreaterThan(size.width * 0.85)
+      expect(at.kure!.y).toBeLessThan(size.height * 0.15)
+      expect(at.darwin!.y).toBeGreaterThan(size.height * 0.8)
+      for (const [name, point] of Object.entries(at)) {
+        await page.mouse.move(box.x + point.x, box.y + point.y)
+        const read = readoutPlace((await page.locator('.chart-readout').textContent())!)
+        const place = places[name as keyof typeof places]
+        expect(Math.abs(read.lat - place.lat), name).toBeLessThan(0.3)
+        expect(Math.abs(read.lon - (place.lon < 0 ? place.lon + 360 : place.lon)), name).toBeLessThan(0.3)
+      }
+    })
+  }
 })

@@ -71,6 +71,9 @@
   land (the user's call: the first, dark chart was "very dark / dim").
 - **Projections** (the user's call, 3 December 2026): the chart has two, chosen with "Globe" and "Mercator", a joined pair of
   icon buttons at its top left, and morphs from one to the other in under a second. The choice is remembered in the browser.
+  The globe is the default (the user, 13 December 2026: "let's do the globe by default. Frankly I'm not sure if we're
+  even going to keep the Mercator view but start with globe"): a first visit, and anyone who hasn't chosen the flat
+  chart since, opens on it; whoever last chose "Mercator" keeps the flat chart. See "The globe by default".
   - Mercator shows the whole theatre flat with north up and compass courses straight, but swells with latitude
     (twice as long at 60° as at the equator).
   - The globe (orthographic, centred on the middle of the view and turning as it is dragged) shows sizes as they
@@ -882,7 +885,7 @@ all of the water east of the western coast of North America as non-sailable", th
   there (`doc/data/sources.md`, "Water no ship may sail", has what is shut and why). Open: the Pacific, the Indian
   Ocean, the Red Sea and the Persian Gulf, the Atlantic west of the Cape of Good Hope and the approach to Cape Horn
   south of Tierra del Fuego out to the chart's edge.
-- **The opening view** is where it was, the western Pacific from Japan to northern Australia at the zoom it had: it
+- **The opening view** of the flat chart is where it was, the western Pacific from Japan to northern Australia at the zoom it had: it
   shows at most 95 degrees of longitude across, what twice closer than the whole of the narrower chart did
   (`OPENING_WIDTH` in `src/ui/chart/projection.ts`), so the wider chart doesn't open further out. The base markers'
   growth with zoom is measured from the same opening, so they are drawn as they were. Zoomed right out, the flat chart
@@ -969,3 +972,24 @@ buttons go with brass plate."
   stays dark brass with gold lettering, and no switch is ever solid. One rule for all of them (`src/ui/app.css`).
 - **Not built from the mockup:** option B (picking on the main chart); the chart's own strike ring still shows the
   longest bomber radius whatever "Send" holds, and the chart doesn't bracket the chosen target.
+
+## The globe by default (13 December 2026)
+
+The user's words: "Yep do the framing ... let's do the globe by default. Frankly I'm not sure if we're even going to
+keep the Mercator view but start with globe ... and weather on by default."
+
+- **Projection:** a new war, and the app's first chart, opens on the globe. The choice is still remembered
+  (`kantai-kessen.projection`): whoever last chose "Mercator" opens on the flat chart, which works as before.
+- **The opening view** on the globe is the user's own framing, from their screenshot at zoom 20.9: centred about 10°N
+  154°E, with the forces list open Manila Bay just right of the list, Truk near the middle, Pearl Harbor and Task
+  Force 8 near the right edge, Kure and Sasebo at the top edge and Darwin near the bottom. Like the flat chart's
+  opening it fits a box to the canvas whatever the window (`initialCamera` in `src/ui/chart/projection.ts`): at most
+  81 degrees of arc across the part of the canvas the open list leaves clear (the canvas less `--forces-over`, read
+  once as the chart first measures itself) and at most 48.5 down it, centred at 10°N 159°E in the middle of that
+  part. On a window of 1920 by 1080, about the user's, that is zoom 20.5 and the user's picture; on 1440 by 900 the
+  width decides, zoom 14.7, with the same breadth from Manila Bay to Pearl Harbor and a little more north and south.
+  It is the same for both start dates and both sides. The flat chart's opening is unchanged.
+- **Weather** stays on to start, and "Wind" off.
+- The browser tests start on the flat chart as if it had last been chosen (`playwright.config.ts`), since most click
+  places on it; the globe's tests turn to the globe from there, and a test of a fresh visit, with nothing remembered,
+  checks the globe and this framing at 1440 by 900 and 1920 by 1080.

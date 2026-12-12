@@ -74,11 +74,12 @@ const MORPH_MS = 900
 /** Where the browser keeps which projection the chart was last in. */
 const PROJECTION_KEY = 'kantai-kessen.projection'
 
+/** The chart opens on the globe (the user, 13 December 2026: "let's do the globe by default") unless the flat chart was last chosen. */
 function storedGlobe(): boolean {
   try {
-    return localStorage.getItem(PROJECTION_KEY) === 'globe'
+    return localStorage.getItem(PROJECTION_KEY) !== 'mercator'
   } catch {
-    return false
+    return true
   }
 }
 
@@ -86,6 +87,8 @@ export function Chart(props: ChartProps) {
   const { taskForces, battle, selectedShipId, bases, contacts, flights, raids, flotillas, time, side, selectedId, selectedContactId, selectedBaseId, focus, onSelect, onDestination, onShip, onMark, layers, measuring } = props
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [size, setSize] = useState<Size>({ width: 0, height: 0 })
+  /** How much of the canvas's left edge the open forces list lies over, read once: the globe's opening is framed beside it. */
+  const [covered, setCovered] = useState<number>()
   const [camera, setCamera] = useState<Camera>()
   /**
    * The camera as the last wheel or drag event left it. Several events can arrive between two paints, and each must
@@ -137,7 +140,10 @@ export function Chart(props: ChartProps) {
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas) return
-    const observer = new ResizeObserver(() => setSize({ width: canvas.clientWidth, height: canvas.clientHeight }))
+    const observer = new ResizeObserver(() => {
+      setSize({ width: canvas.clientWidth, height: canvas.clientHeight })
+      setCovered(was => was ?? (Number.parseFloat(getComputedStyle(canvas).getPropertyValue('--forces-over')) || 0))
+    })
     observer.observe(canvas)
     return () => observer.disconnect()
   }, [])
@@ -160,12 +166,12 @@ export function Chart(props: ChartProps) {
     return () => cancelAnimationFrame(frame)
   }, [globe])
 
-  // The camera opens on the whole theatre, and is kept within the chart as the window or the projection changes.
+  // The camera opens on the waters the war opens in, and is kept within the chart as the window or the projection changes.
   const settled = blend <= 0 || blend >= 1
   // Eased, so the morph starts and ends gently.
   const eased = blend * blend * (3 - 2 * blend)
   const view: ChartView | undefined = size.width === 0 ? undefined : {
-    camera: settled ? clampCamera(camera ?? initialCamera(size), size, globe) : morphCamera(camera ?? initialCamera(size), size, eased),
+    camera: settled ? clampCamera(camera ?? initialCamera(size, globe, covered), size, globe) : morphCamera(camera ?? initialCamera(size, globe, covered), size, eased),
     size,
     blend: eased,
   }
@@ -213,7 +219,7 @@ export function Chart(props: ChartProps) {
   useEffect(() => {
     if (!focus) return
     if (size.width === 0) return
-    const from = latestCamera.current ?? camera ?? initialCamera(size)
+    const from = latestCamera.current ?? camera ?? initialCamera(size, globe, covered)
     // Close enough to see what was asked for, if the chart was further out than that.
     moveCamera({ lat: focus.position.lat, lon: focus.position.lon, scale: Math.max(from.scale, focus.scale ?? FOCUS_SCALE) })
     // Only when another place is asked for, not as the thing there moves.
@@ -293,7 +299,7 @@ export function Chart(props: ChartProps) {
     try {
       localStorage.setItem(PROJECTION_KEY, nextGlobe ? 'globe' : 'mercator')
     } catch {
-      // Without storage the chart just opens in Mercator next time.
+      // Without storage the chart just opens on the globe next time.
     }
   }
 

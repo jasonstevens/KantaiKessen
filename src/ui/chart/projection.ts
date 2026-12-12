@@ -233,9 +233,28 @@ function openingScale(size: Size): number {
   return Math.min(size.width / OPENING_WIDTH, (2 * size.height) / CHART_HEIGHT)
 }
 
-/** The camera the chart opens with: the western Pacific in Mercator, from Japan to northern Australia. */
-export function initialCamera(size: Size): Camera {
-  return clampCamera({ ...OPENING_CENTRE, scale: openingScale(size) / Math.cos(OPENING_CENTRE.lat * RADIANS) }, size, false)
+/**
+ * The globe opens on the western and central Pacific (the user, 13 December 2026: "let's do the globe by default"),
+ * framed as the user's own view: Manila Bay at the left of what the open forces list leaves clear, Truk near the
+ * middle, Pearl Harbor near the right edge, Kure and Sasebo at the top and Darwin at the bottom. Like the flat
+ * chart's opening it fits a box to the canvas: at most this many degrees of arc across the part of the canvas the
+ * list leaves clear, and at most this many down it, centred on the middle of that part.
+ */
+const GLOBE_OPENING_ACROSS = 81
+const GLOBE_OPENING_DOWN = 48.5
+const GLOBE_OPENING_CENTRE = { lat: 10, lon: 159 }
+
+/**
+ * The camera the chart opens with: on the globe, the western and central Pacific from Japan to northern Australia
+ * and from the Philippines to Hawaii; in Mercator, the western Pacific from Japan to northern Australia. `covered`
+ * is how much of the canvas's left edge the open forces list lies over, in pixels; the globe is framed in the rest.
+ */
+export function initialCamera(size: Size, globe = false, covered = 0): Camera {
+  if (!globe) return clampCamera({ ...OPENING_CENTRE, scale: openingScale(size) / Math.cos(OPENING_CENTRE.lat * RADIANS) }, size, false)
+  const clear = Math.max(size.width - covered, size.width / 2)
+  const camera = clampCamera({ ...GLOBE_OPENING_CENTRE, scale: Math.min(clear / GLOBE_OPENING_ACROSS, size.height / GLOBE_OPENING_DOWN) }, size, true)
+  // The box's middle is moved from the canvas's to the clear part's, half the covered width to the right.
+  return panBy(camera, size, true, (size.width - clear) / 2, 0)
 }
 
 /**

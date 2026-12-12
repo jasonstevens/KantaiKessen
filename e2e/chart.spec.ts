@@ -157,7 +157,7 @@ test('a task force is formed, divided, joined, docked, sailed, saved and loaded'
   await expect(loadDialog).toContainText('No saved games yet.')
 })
 
-test('the chart morphs to the globe and back, and the globe is remembered', async ({ page }) => {
+test('the chart morphs to the globe and back, and the projection chosen is remembered', async ({ page }) => {
   await startWar(page)
   const globe = page.getByRole('button', { name: 'Globe' })
   const mercator = page.getByRole('button', { name: 'Mercator' })
@@ -178,6 +178,10 @@ test('the chart morphs to the globe and back, and the globe is remembered', asyn
   await expect(globe).toHaveAttribute('aria-pressed', 'true')
   await mercator.click()
   await pointOnceMorphed(page, box.x + box.width / 2, box.y + box.height / 2)
+
+  // The flat chart, once chosen, is kept over the globe that a fresh visit opens on.
+  await startWar(page)
+  await expect(mercator).toHaveAttribute('aria-pressed', 'true')
 })
 
 /**

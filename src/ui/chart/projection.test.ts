@@ -36,6 +36,34 @@ describe('the chart\'s projections', () => {
     }
   })
 
+  // The canvas at 1440 by 900 and at 1920 by 1080, and a smaller window, with the open forces list over 204 pixels of it.
+  it.each([[{ width: 1394, height: 815 }], [{ width: 1874, height: 995 }], [{ width: 1100, height: 700 }]])('opens the globe framed as the user\'s view on a canvas of %o', canvas => {
+    const covered = 204
+    const opening: ChartView = { camera: initialCamera(canvas, true, covered), size: canvas, blend: 1 }
+    const clear = canvas.width - covered
+    const across = (place: { lat: number; lon: number }) => (project(opening, place)!.x - covered) / clear
+    const down = (place: { lat: number; lon: number }) => project(opening, place)!.y / canvas.height
+    // Manila Bay just right of the list, Truk near the middle, Pearl Harbor near the right edge.
+    expect(across({ lat: 14.5, lon: 120.9 })).toBeGreaterThan(0)
+    expect(across({ lat: 14.5, lon: 120.9 })).toBeLessThan(0.15)
+    expect(across({ lat: 7.45, lon: 151.85 })).toBeGreaterThan(0.35)
+    expect(across({ lat: 7.45, lon: 151.85 })).toBeLessThan(0.6)
+    expect(across({ lat: 21.35, lon: -157.95 })).toBeGreaterThan(0.85)
+    expect(across({ lat: 21.35, lon: -157.95 })).toBeLessThan(1)
+    // Kure near the top edge and Darwin near the bottom, both on the canvas.
+    expect(down({ lat: 34.24, lon: 132.55 })).toBeGreaterThan(0)
+    expect(down({ lat: 34.24, lon: 132.55 })).toBeLessThan(0.15)
+    expect(down({ lat: -12.46, lon: 130.84 })).toBeGreaterThan(0.8)
+    expect(down({ lat: -12.46, lon: 130.84 })).toBeLessThan(1)
+  })
+
+  it('opens the globe at about the user\'s zoom of 20.9 on a window like theirs, and further out on a smaller one', () => {
+    const large = initialCamera({ width: 1874, height: 995 }, true, 204).scale
+    expect(large).toBeGreaterThan(20)
+    expect(large).toBeLessThan(21.5)
+    expect(initialCamera({ width: 1394, height: 815 }, true, 204).scale).toBeLessThan(large)
+  })
+
   it('shows the whole theatre on the canvas in Mercator when zoomed right out', () => {
     for (const corner of [{ lat: 60, lon: 60 }, { lat: -50, lon: -110 }]) {
       const at = project(mercator, corner)!
