@@ -56,6 +56,7 @@ export type FlightPhase =
   | 'formingUp'
   | 'outbound'
   | 'onStation'
+  | 'attacking'
   | 'returning'
   | 'circling'
   | 'landing'
@@ -117,6 +118,84 @@ export interface Flight {
   staff?: boolean
   /** What it claims and what it lost over the target, for its side's report when it is back. */
   report?: string
+  /** Where and when it set out from over its home, formed up: the start of its track out. */
+  departed?: { position: Position; time: SimTime }
+  /** A strike met by the enemy's fighters on its way in (`strike.ts`). */
+  met?: StrikeMeeting
+  /** A strike's attack on a task force, run section by section over the minutes it took (`strike.ts`). */
+  attack?: StrikeAttack
+}
+
+/** Where a strike's escort and the target's fighter patrol met, and what came of it. */
+export interface StrikeMeeting {
+  time: SimTime
+  /** Where the strike was when the patrol reached it. */
+  position: Position
+  /** Where the patrol came from: over the force it covers. */
+  from: Position
+  /** Whether the raid had been seen coming, so the whole patrol was there to meet it. */
+  warned: boolean
+  /** Fighters of the patrol that got into the raid, and the losses on each side. */
+  engaged: number
+  raidLost: number
+  patrolLost: number
+  /** Whether the bombers themselves were set upon, which spoils their aim. */
+  harried: boolean
+}
+
+/** One per line, in name order. */
+export const ATTACK_KINDS = [
+  'dive',
+  'level',
+  'torpedo',
+] as const
+
+/** How a section of aircraft attacks: dive bombing, level bombing from height, or with torpedoes at wave height. */
+export type AttackKind = (typeof ATTACK_KINDS)[number]
+
+/** Three aircraft (or what is left of a squadron) making one attack run together. */
+export interface AttackSection {
+  /** The flight's part the section is from. */
+  part: number
+  /** Aircraft in it when the attack began. */
+  count: number
+  kind: AttackKind
+  /** When it releases its bombs or torpedoes. */
+  at: SimTime
+  /** The bearing, from the target, it comes in on. */
+  from: number
+  /** Once it has gone in: what it went for, where she was, and what came of it. */
+  run?: SectionRun
+}
+
+export interface SectionRun {
+  shipId: string
+  /** Where the ship it went for was when it released. */
+  position: Position
+  /** The anti-aircraft fire it flew through, as the model weighs it. */
+  fire: number
+  /** Shot down by that fire, and how many were left to drop. */
+  downed: number
+  dropped: number
+  /** Bombs and torpedoes that hit, and bombs that fell close alongside. */
+  bombHits: number
+  torpedoHits: number
+  nearMisses: number
+  /** The hits its crews believed they had made: more than they did. */
+  claimed: number
+}
+
+/** A strike's attack on a task force, from reaching it to turning for home. */
+export interface StrikeAttack {
+  taskForceId: number
+  began: SimTime
+  /** When the last section had gone in and the strike turned for home. */
+  ended?: SimTime
+  /** The bearing from the force the strike came in on. */
+  approach: number
+  /** Aircraft in the strike when it reached the force, for the reports. */
+  before: number
+  sections: AttackSection[]
 }
 
 /** A home's standing air orders. */

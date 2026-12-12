@@ -14,6 +14,7 @@ import type { CompartmentKind, SystemKind } from './combat/shipModel.ts'
 import type { SimTime } from './core/clock.ts'
 import { aloft, available, cannotOperate, flightCount, homeInfo, homeKey, isAirborne, isReequipping, staffRuns } from './air/squadrons.ts'
 import type { AirMission, FlightPhase, Home } from './air/types.ts'
+import { type AttackView, type MeetingView, ownAttack, ownMeeting, seenAttacking, theirAttack, theirMeeting } from './air/strikeView.ts'
 import { stations } from './combat/formation.ts'
 import type { AircraftRole, Base, CraftKind, Experience, GameData, Navy, ShipClass, ShipType } from './data/schema.ts'
 import type { Contact } from './detect/contacts.ts'
@@ -177,14 +178,25 @@ export interface FlightView {
   home: Home
   homeName: string
   aircraft: number
-  parts: { squadronId: number; name: string; aircraftName: string; count: number }[]
+  parts: { squadronId: number; name: string; aircraftName: string; role: AircraftRole; count: number }[]
   position: Position
   heading: number
+  /** Its speed in the air, so the chart can carry it on between views. */
+  knots: number
   /** In the air. */
   aloft: boolean
   waypoints: Position[]
   target?: { contactId?: number; baseId?: string; baseName?: string; what?: 'airfield' | 'locks' | 'ships'; position: Position }
   staff: boolean
+  /** Taking off: how many are off so far. */
+  launched?: number
+  /** When the step it is at ends, for those that run by the clock: arming, warming up, forming up. */
+  phaseEnds?: SimTime
+  /** Where and when it set out from over its home. */
+  departed?: { position: Position; time: SimTime }
+  /** A strike's fight with the enemy's fighters on the way in, and its attack (`air/strikeView.ts`). */
+  met?: MeetingView
+  attack?: AttackView
 }
 
 /** Enemy aircraft the side has on its radar or in sight. */
@@ -194,6 +206,11 @@ export interface RaidView {
   heading: number
   /** As near as can be told. */
   aircraft: number
+  /** Its speed as plotted, so the chart can carry it on between views. */
+  knots: number
+  /** Its fight with the side's own fighters on its way in, and its attack on the side's ships (`air/strikeView.ts`). */
+  met?: MeetingView
+  attack?: AttackView
 }
 
 /** A home's standing air orders, as they stand: the staff's part worked out. */
@@ -933,18 +950,34 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         aircraft: flightCount(flight),
         parts: flight.parts.flatMap(part => {
           const squadron = state.squadrons.find(candidate => candidate.id === part.squadronId)
-          return squadron && part.count > 0 ? [{ squadronId: part.squadronId, name: squadron.name, aircraftName: world.data.aircraft[squadron.aircraft]?.name ?? '', count: part.count }] : []
+          const aircraft = squadron && world.data.aircraft[squadron.aircraft]
+          return squadron && aircraft && part.count > 0 ? [{ squadronId: part.squadronId, name: squadron.name, aircraftName: aircraft.name, role: aircraft.role, count: part.count }] : []
         }),
         position: { ...flight.position },
         heading: flight.heading,
+        knots: flight.knots,
         aloft: isAirborne(flight),
         waypoints: flight.waypoints.map(waypoint => ({ ...waypoint })),
         ...(target && { target: { position: { ...target.position }, ...(contact && { contactId: contact.id }), ...(target.baseId !== undefined && { baseId: target.baseId, baseName: world.data.bases[target.baseId]?.name ?? '' }), ...(target.what && { what: target.what }) } }),
         staff: flight.staff === true,
+        ...(flight.phase === 'launching' && { launched: Math.min(flightCount(flight), Math.floor(flight.moved)) }),
+        ...(flight.phaseEnds !== undefined && (flight.phase === 'arming' || flight.phase === 'ready' || flight.phase === 'formingUp') && { phaseEnds: flight.phaseEnds }),
+        ...(flight.departed && { departed: { position: { ...flight.departed.position }, time: flight.departed.time } }),
+        ...(flight.met && { met: ownMeeting(flight) }),
+        ...(flight.attack && { attack: ownAttack(state, flight) }),
       }]
     }),
     // The enemy's aircraft only while they are on the plot, and only as many as could be told.
-    raids: state.flights.filter(flight => flight.side !== side && isAirborne(flight) && flight.detected !== undefined && state.time - flight.detected <= RAID_SHOWN_SECONDS).map(flight => ({ id: flight.id, position: { ...flight.position }, heading: flight.heading, aircraft: Math.max(1, Math.round(flightCount(flight) * (0.8 + 0.4 * ((flight.id % 7) / 6)))) })),
+    // A raid over the side's own ships, or just gone from them, is in plain sight whatever was reported.
+    raids: state.flights.filter(flight => flight.side !== side && isAirborne(flight) && ((flight.detected !== undefined && state.time - flight.detected <= RAID_SHOWN_SECONDS) || seenAttacking(state, flight, side))).map(flight => ({
+      id: flight.id,
+      position: { ...flight.position },
+      heading: flight.heading,
+      aircraft: Math.max(1, Math.round(flightCount(flight) * (0.8 + 0.4 * ((flight.id % 7) / 6)))),
+      knots: flight.knots,
+      ...(flight.met && { met: theirMeeting(flight) }),
+      ...(flight.attack && { attack: theirAttack(flight, side) }),
+    })),
     airOrders: [...new Map(state.squadrons.filter(squadron => squadron.side === side).map(squadron => [homeKey(squadron.home), squadron.home])).values()].map(home => ({ home: { ...home }, cap: state.airOrders.find(order => homeKey(order.home) === homeKey(home))?.cap ?? 0, staff: staffRuns(state, home, side) })),
     war: standing(state, world, side),
     ...(state.ended && { ended: { ...state.ended } }),
