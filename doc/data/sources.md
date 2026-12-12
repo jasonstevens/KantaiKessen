@@ -32,6 +32,8 @@ Naval Battles II's files.
     level's own smoothing, so the coast doesn't step visibly as the zoom passes through them. Points are on one grid
     of a hundred-thousandth of a degree in every tile, so two tiles' coasts meet exactly at their common side. 255,
     835 and 4,096 tiles; about 240,000, 1.1 million and 6.9 million points; 1.3, 5.7 and 29 MB.
+    The chart draws the full level curved through its corners close in (`src/ui/chart/coastCurve.ts`; `doc/interface.md`,
+    "The coast curved close in"), worked out in the browser from these tiles, which are as GSHHG has them.
   - `land-mask.bin`: the land mask, from the full resolution: two bits for each 1/12° block (sea, land or coast), then
     a bit for each 1/240° cell (a quarter of a nautical mile) of every coast block, land where the cell's centre is
     inside a polygon or the coast passes through it. 52,622 coast blocks, 3.9 MB.
@@ -393,6 +395,11 @@ day they entered service, and a type follows only an older one.
   sourced; the opening days and the days taken are judged and marked UNSURE in the ships' notes. The two classes
   for December 1941 (`canberra-1941`, `australia-1941`) are the 1942 classes with that refit's guns taken off, as
   their notes say, with the sources' conflict over Australia's torpedo tubes there too.
+- **Nelson and Rodney's war fits** (13 December 2026): Nelson's class, entered from memory, replaced by her fit from
+  her Rosyth repair of April 1942 and three minor refits (October 1942, June 1943, January 1945), Rodney's by three
+  (September 1942, June 1943, March 1944): the guns each added from Brown and Brown's Rodney and Nelson (2015) as
+  Wikipedia's articles on the ships cite it, the days in hand from Mason's histories on naval-history.net. Where
+  Mason's gun changes differ (Nelson's pom-poms and Bofors in 1943, Rodney's catapult), the choice is in the files.
 - **Generated**, where there is no record in the data: a new carrier's air group, the staff's patrol stations, and
   every rate in `doc/simulation/logistics.md`, `submarines.md` and `land.md`.
 

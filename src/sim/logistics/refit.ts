@@ -124,11 +124,15 @@ export function hourOfRefits(state: SimState, world: World): void {
   }
 }
 
-/** How a war opens: a ship whose refit was finished in history before the day is already her new class. */
+/**
+ * How a war opens: a ship whose refit was finished in history before the day is already her new class, and so is
+ * one still to come into the theatre whose refit history finished before she arrives (she had it outside).
+ */
 export function openRefits(state: SimState, world: World): void {
   const { data } = world
   for (const ship of state.ships) {
-    const done = (data.ships[ship.id]?.refits ?? []).filter(line => refittedBy(line) <= state.startTime).at(-1)
+    const by = Math.max(state.startTime, ship.elsewhere?.arrives?.time ?? -Infinity)
+    const done = (data.ships[ship.id]?.refits ?? []).filter(line => refittedBy(line) <= by).at(-1)
     if (done) state.rebuilt = { ...state.rebuilt, [ship.id]: done.class }
   }
   syncRebuilds(state, world)

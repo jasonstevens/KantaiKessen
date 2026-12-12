@@ -152,6 +152,21 @@ describe('minor refits', () => {
     expect(late ?? early).toBeDefined()
   })
 
+  it('are done already in a ship that comes into the theatre after history finished them outside it', () => {
+    let found = 0
+    for (const id of Object.keys(data.scenarios)) {
+      const state = createWar(world, id, 1)
+      for (const ship of state.ships) {
+        const arrives = ship.elsewhere?.arrives?.time
+        const lines = data.ships[ship.id]?.refits ?? []
+        if (arrives === undefined || !lines.some(each => refittedBy(each) > state.startTime && refittedBy(each) <= arrives)) continue
+        found++
+        expect(data.ships[ship.id]?.class, ship.id).toBe(lines.filter(each => refittedBy(each) <= arrives).at(-1)!.class)
+      }
+    }
+    expect(found).toBeGreaterThan(0)
+  })
+
   it('every one in the data passes the checks, and a refit out of order or to another hull is caught', () => {
     for (const ship of Object.values(data.ships)) for (const each of ship.refits ?? []) expect(data.classes[each.class]).toBeDefined()
     const record = data.ships[shipId]!

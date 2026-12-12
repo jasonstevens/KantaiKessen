@@ -9,6 +9,23 @@
     "fix": "estimated"
   },
   "whatIf": "nelson-and-rodney-go-east",
+  "refits": [
+    {
+      "class": "rodney-late-1942",
+      "from": "1942-08-22",
+      "days": 29
+    },
+    {
+      "class": "rodney-1943",
+      "from": "1943-05-13",
+      "days": 19
+    },
+    {
+      "class": "rodney-1944",
+      "from": "1944-02-28",
+      "days": 32
+    }
+  ],
   "sensors": [
     {
       "sensor": "rn-type-279",
@@ -41,7 +58,8 @@
   "sources": [
     "Wikipedia, \"HMS Rodney (29)\" (read 12 December 2026), and the works it cites: \"commissioned on 7 December\" 1927 (I. Ballantyne, HMS Rodney (2008), p. 48); Type 79Y in October 1938, the first battleship so fitted; Type 279 in its place in the Rosyth refit of 24 August to 10 September 1940; at Boston, June to August 1941, Type 281 in place of the 279 and a Type 271 surface set added, and a Type 284 on the main director in 1941; in the refit of February to May 1942 Types 282, 283, 285 and 291 added and a Type 273 in place of the 271 (\"Brown & Brown\" as the article cites them, p. 100); reached Rosyth on 2 December 1945 and reduced to reserve; handed to BISCO early in 1948 and allocated to Thos. W. Ward for breaking up on 26 March 1948, broken up at Inverkeithing (Burt, p. 383; Buxton, p. 114; Ballantyne, pp. 255, 258-267).",
     "naval-history.net, Lt Cdr G. B. Mason, \"HMS Rodney\" (read 12 December 2026): her Boston refit from 12 June 1941, completed on 12 August; her Liverpool refit from 16 February to 4 May 1942, reaching Scapa on 5 May; with convoy WS 19P from 5 June 1942, \"part of the Admiralty's plan to reinforce the Eastern Fleet\" (as the page puts it), detached with Nelson on 26 June when the convoy met Shropshire, the Admiralty needing them for Operation Pedestal; steering trouble on 27 and 28 June, worked on at Freetown from 1 July and tried on 16 July.",
-    "Hansard, House of Commons written answers, \"Battleships (Scrapping)\", 3 March 1948 (api.parliament.uk/historic-hansard, read 12 December 2026): Rodney \"was not altered\"; Home Fleet flagship until November 1945, then a unit of the Home Fleet \"until she was ordered into reserve in April 1946\"."
+    "Hansard, House of Commons written answers, \"Battleships (Scrapping)\", 3 March 1948 (api.parliament.uk/historic-hansard, read 12 December 2026): Rodney \"was not altered\"; Home Fleet flagship until November 1945, then a unit of the Home Fleet \"until she was ordered into reserve in April 1946\".",
+    "naval-history.net, Lt Cdr G. B. Mason, \"HMS Rodney\" (read 13 December 2026), her later refits: Rosyth, 22 August to 20 September 1942; Devonport, 13 May to 1 June 1943; Rosyth, arriving 17 January 1944, in dock from 28 February, sailing 31 March 1944. Wikipedia, \"HMS Rodney (29)\", after Brown and Brown, pp. 100-101: the guns each added."
   ],
-  "notes": "She comes only by the what-if nelson-and-rodney-go-east, which has her reach Kilindini on 24 July 1942 (its notes give the reasoning). Her fate is the real one: she never served in the theatre, was reduced to reserve in 1946 and is dated by the day she was allocated for scrap, 26 March 1948, the day she left the Navy's hands (UNSURE: the day she paid off into reserve in April 1946 is not on record here). Her radar by her own record: the air warning Type 279 from the end of her Rosyth refit (10 September 1940) and the Type 281 that replaced it, with the Type 271 surface set and Type 284 for the 16-inch guns, from the end of her Boston refit (12 August 1941; UNSURE for the 284, which the article dates only to 1941); the Type 273 in place of the 271 from the end of her Liverpool refit, 5 May 1942. The Types 282, 283, 285 and 291 are not in the data."
+  "notes": "She comes only by the what-if nelson-and-rodney-go-east, which has her reach Kilindini on 24 July 1942 (its notes give the reasoning). Her fate is the real one: she never served in the theatre, was reduced to reserve in 1946 and is dated by the day she was allocated for scrap, 26 March 1948, the day she left the Navy's hands (UNSURE: the day she paid off into reserve in April 1946 is not on record here). Her radar by her own record: the air warning Type 279 from the end of her Rosyth refit (10 September 1940) and the Type 281 that replaced it, with the Type 271 surface set and Type 284 for the 16-inch guns, from the end of her Boston refit (12 August 1941; UNSURE for the 284, which the article dates only to 1941); the Type 273 in place of the 271 from the end of her Liverpool refit, 5 May 1942. The Types 282, 283, 285 and 291 are not in the data. Her fits: the class rodney from her Liverpool refit, with three minor refits as Mason dates them, each from the day she was taken in hand to the day she sailed: Rosyth, 22 August to 20 September 1942 (four more Oerlikons, rodney-late-1942); Devonport, 13 May to 1 June 1943 (57 single and five twin Oerlikons, rodney-1943); and Rosyth, 28 February to 31 March 1944, the days she was in dock (two more Oerlikons; tubes, catapult and Walrus landed, rodney-1944; she lay at Rosyth from 17 January waiting on it, not counted, UNSURE). In the what-if she takes them at a yard in the theatre."
 }

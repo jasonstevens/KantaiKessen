@@ -432,6 +432,40 @@ from the same coast" ("Yeah let's do the coastline as you've requested to start 
   source at every zoom, so no jump between two sources' coasts); the levels' zooms and tile sizes; the mask's quarter
   mile, finer than the half mile before without slowing the war much (`doc/architecture.md`, "Routes").
 
+## The coast curved close in (13 December 2026)
+
+Zoomed right in on a small island in the Solomons, the user found the full resolution "looks crazily artificial when
+zoomed in": GSHHG has many small islands as a few points on a grid of about 3 seconds (90 m), so close in they were
+polygons of long straight edges, flat, upright and at 45°. They approved curving the drawing ("Yeah do 1"): the
+coastline curved through its points once zoomed past what the data holds, everywhere on the chart, globe and flat
+chart alike, adding no detail; the land mask and where ships can go don't change.
+
+- **How** (`src/ui/chart/coastCurve.ts`): each corner of the full level's coast is rounded by a quadratic curve
+  from a point on the edge before it to one on the edge after, the corner its control point, so the line keeps its
+  direction where one curve meets the next. Each curve reaches as far along its edges as it can, half of each so two
+  corners' curves meet in its middle, short of passing more than 40 m from its corner or reaching more than 230 m
+  along an edge (less near the chart's north). So a gentle bend is curved over its whole length, a square corner, a
+  quay's or a pier's, only near the corner, and a straight shore stays straight between its corners. A corner on the
+  chart's edge, where clipping cut the land, stays sharp.
+- **Always, on the full level** (`land.ts`): the full level is drawn curved from its first zoom (480), where the most
+  a curve moves the line is under a fifth of a pixel, so it doesn't pop in, and the levels change as before. The curves
+  are drawn in straight steps no further than a quarter of a pixel off them, in five steps of zoom, each fourfold;
+  at each step a tile is cut into pieces half the size of the step before's (2° down to 1/8°), and only the pieces in
+  view are curved and drawn, so close in the chart draws about as many points as before and redraws as fast.
+- **No seams:** a piece is cut from its tile with enough round it that every curve inside it is the same as curving
+  GSHHG's whole polygon would give, then curved, then cut to its box and a little overlap, so pieces and tiles meet
+  exactly (`coastCurve.test.ts` checks it on the Riau islands, the Solomons and Chukotka).
+- **Measured** over all 4,096 tiles: no point of the curved coast is more than 38 m from GSHHG's line (99.3% within
+  20 m), and no GSHHG point more than 42 m from the curve; the land is 0.0008% less in all. Every island stays one; the
+  smallest lose most (a three-point islet of 1,300 m², the least, keeps 65% of its area). The ten traced harbour
+  channels are as clear of the curved land as of GSHHG's, within 8 m either way.
+- **Drawing only:** the land mask, routes and where ships lie at a base (`anchorageOf`, which still judges by GSHHG's
+  own polygons) are unchanged, and so are the tiles' files.
+- The builder's calls, not the user's: corner curves rather than a spline through every point (which bulges a
+  quay's long sides); curving in the browser as tiles are drawn rather than in the build (the same downloads, where
+  curving every tile for the closest zoom in the build would have made them several times larger); the 40 m and
+  230 m; the zoom steps and pieces.
+
 ## The logo (5 December 2026)
 
 The user's choice from `mockups/logo-study` (since removed): a seal, 艦隊決戰 in seal script cut pale into a

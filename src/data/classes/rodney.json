@@ -79,13 +79,20 @@
       "mounts": 6,
       "barrels": 1,
       "placing": "sides",
-      "antiAircraft": false
+      "antiAircraft": true
     },
     {
       "gun": "rn-2pdr-39-mark-viii",
-      "mounts": 5,
+      "mounts": 4,
       "barrels": 8,
       "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-2pdr-39-mark-viii",
+      "mounts": 1,
+      "barrels": 8,
+      "placing": "centreline",
       "antiAircraft": true
     },
     {
@@ -123,5 +130,5 @@
     "Wikipedia, \"Nelson-class battleship\" (read 12 December 2026), and the works it cites: deep load 37,430-37,780 long tons; Rodney 710 ft 3 in overall, beam 106 ft, mean draught 30 ft 4 in; 45,000 shp on two shafts, 23 knots designed; 3,770-3,805 tons of oil for 7,000 nm at 16 knots (Raven and Roberts, pp. 114, 124-125); 14-inch belt, 6.25-inch deck, 16-inch turret faces, 15-inch barbettes; two 24.5-inch tubes, \"retained in both ships into 1945\" according to Burt, p. 377 (Conway's, p. 14, has Nelson's possibly removed).",
     "naval-history.net, Lt Cdr G. B. Mason, \"HMS Rodney\" (read 12 December 2026): her refit at Birkenhead and Gladstone Dock, Liverpool, 16 February to 4 May 1942: hull, boilers and steering, new 16-inch barrels, more Oerlikons, radar."
   ],
-  "notes": "Rodney as she left her Liverpool refit on 5 May 1942, the fit she would have taken east in the what-if nelson-and-rodney-go-east; the class nelson (as remembered, with forty Oerlikons and no tubes) is not hers, so she has her own. Close-range guns: five octuple 2-pounders (two beside the funnel, one on the quarterdeck, two aft in place of the 6-inch directors), the quadruple 2-pounder on 'B' turret and seventeen Oerlikons; the article gives the 1942 additions, not a total, and the count is built up from its dates (UNSURE: whether any earlier Oerlikon survived the 1941 changes). Displacement, draught and crew are the figures as built or pre-war: by 1944 she was 43,100 tons deep with 1,631-1,650 men (Brown and Brown, pp. 100-101), and in 1942 lay between (UNSURE). Fuel: the higher of the class's two figures, the article not saying which ship had which (UNSURE). Speed is the designed 23 knots; in August 1942 her boilers held her to 18 knots for a time and her steering failed more than once (Greene and Massignani, p. 251), wear the data does not model. Torpedoes: her two submerged tubes, after Burt; the ten reloads are from memory (UNSURE). The 6-inch and 4.7-inch guns are older marks than those named, the nearest in the data, as in the class nelson. Armour, layout and gun stations are the class nelson's."
+  "notes": "Rodney as she left her Liverpool refit on 5 May 1942, the fit she would have taken east in the what-if nelson-and-rodney-go-east; the class nelson is Nelson's own fit of the same weeks (no tubes, quadruple 0.5-inch guns, an eight-barrelled pom-pom on B turret, thirteen Oerlikons), not hers, so she has her own. Close-range guns: five octuple 2-pounders, four in pairs abreast (beside the funnel; aft in place of the 6-inch directors) and one on the centre line on the quarterdeck (October 1938; the photograph of 4 May 1942 shows it), the quadruple 2-pounder on 'B' turret and seventeen Oerlikons; the article gives the 1942 additions, not a total, and the count is built up from its dates (UNSURE: whether any earlier Oerlikon survived the 1941 changes). Displacement, draught and crew are the figures as built or pre-war: by 1944 she was 43,100 tons deep with 1,631-1,650 men (Brown and Brown, pp. 100-101), and in 1942 lay between (UNSURE). Fuel: the higher of the class's two figures, the article not saying which ship had which (UNSURE). Speed is the designed 23 knots; in August 1942 her boilers held her to 18 knots for a time and her steering failed more than once (Greene and Massignani, p. 251), wear the data does not model. Torpedoes: her two submerged tubes, after Burt, kept until her Rosyth repairs of 1944 (Mason; the class rodney-1944); the ten reloads are from memory (UNSURE). The 6-inch and 4.7-inch guns are older marks than those named, the nearest in the data, as in the class nelson; the 4.7-inch were high-angle Mk VIII guns, and are anti-aircraft. Her later fits are minor refits (her ship file). Armour, layout and gun stations are the class nelson's."
 }

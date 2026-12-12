@@ -202,7 +202,9 @@ panel), when she takes it the next time she is in port. `src/sim/logistics/refit
   days keep deferring from saving yard time).
 - A war that opens after history finished a refit has it done. One that opens before its day, or during it, has
   it to come: she takes it when she next lies at a yard. A ship laid up at a yard on the opening day with a refit
-  open goes in hand on the first hour, her repair alongside.
+  open goes in hand on the first hour, her repair alongside. A ship still to come into the theatre has, from the
+  opening, every refit history finished before the day she arrives (she had it outside, as Nelson her three of
+  1942-45 before joining in July 1945); one that arrives sooner, by a what-if, has those after it to come.
 - A ship has refits or rebuilds, not both, for now (the data checks it): both move her along her own list of
   classes, and one list can't yet tell where she is on the other.
 - How it works inside: a refitted ship is kept in the war's `rebuilt` beside the rebuilt ones, so `syncRebuilds`
