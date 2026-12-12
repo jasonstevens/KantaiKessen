@@ -10,6 +10,7 @@ import { shipRecord } from './data/ships.ts'
 import { navyAt } from './data/check.ts'
 import { ALONGSIDE_NMI } from './command.ts'
 import { type Condition, condition, modelOf } from './combat/damage.ts'
+import { STAR_SHELL_LIGHT_NMI, burning, burningShip, puffAt } from './combat/light.ts'
 import type { CompartmentKind, SystemKind } from './combat/shipModel.ts'
 import type { SimTime } from './core/clock.ts'
 import { aloft, available, cannotOperate, flightCount, homeInfo, homeKey, isAirborne, isReequipping, staffRuns } from './air/squadrons.ts'
@@ -232,6 +233,10 @@ export interface ShipBattleView {
   solution: number
   /** Whether her guns have fired in the last few seconds. */
   firing: boolean
+  /** Lit up at night by star shell, a searchlight or her own fires, so the enemy can see her by it. */
+  lit: boolean
+  /** Where her searchlight is trained, while it is on. */
+  searchlight?: Position
 }
 
 /** A damaged ship in a line or two; the damage control panel gets the whole of it (`ShipDetail`). */
@@ -317,9 +322,46 @@ export interface EnemyMark {
   beamM: number
   outline: ShipOutline
   burning: boolean
+  /** Her guns flashing: fired in the last few seconds. */
+  firing: boolean
+  /** Lit up at night by star shell, a searchlight or her fires; at night a ship not lit is seen only as a shape. */
+  lit: boolean
+  /** On a radar screen alone, not in sight: where she is and how she moves, not what she looks like. */
+  byRadar?: true
+  /** Where her searchlight is trained: on one of the side's own ships. */
+  searchlight?: Position
   name?: string
   /** Her class, once she is identified. */
   classId?: string
+}
+
+/** A star shell burning over the sea, which lights up every ship near it, either side's. */
+export interface StarShellView {
+  position: Position
+  /** Fired by the side's own ships. */
+  own: boolean
+  /** How much of its burning it has left, 1 when it has just burst. */
+  left: number
+  /** The radius it lights, in nautical miles. */
+  lightNmi: number
+}
+
+/** Smoke lying on the sea, which hides from the eye what is behind it. */
+export interface SmokeView {
+  position: Position
+  radiusNmi: number
+  /** How thick it still is, 1 newly laid, falling to 0 as it thins away. */
+  density: number
+}
+
+/** A salvo in flight, from where it was fired to where it falls: the side's own, and the enemy's at its ships from a firer in sight. */
+export interface ShellView {
+  from: Position
+  to: Position
+  firedAt: SimTime
+  landsAt: SimTime
+  own: boolean
+  calibreMm: number
 }
 
 export interface TorpedoView {
@@ -347,6 +389,10 @@ export interface BattleView {
   /** The side's own torpedoes, and the enemy's that have been sighted. */
   torpedoes: TorpedoView[]
   effects: BattleEffect[]
+  /** The star shell burning near the side's ships, the smoke on the sea there, and the shells in flight it can see. */
+  starShells: StarShellView[]
+  smoke: SmokeView[]
+  shells: ShellView[]
 }
 
 /** The light and weather where a task force is. */
@@ -718,6 +764,7 @@ function shipView(state: SimState, world: World, ship: ShipState): ShipView | un
   if (!record || !shipClass) return undefined
   const battle = ship.battle
   const target = battle?.targetId === undefined ? -1 : state.ships.findIndex(candidate => candidate.id === battle.targetId)
+  const searchlightOn = battle?.searchlight === undefined ? undefined : state.ships.find(candidate => candidate.id === battle.searchlight)?.battle?.position
   const damage = damageSummary(world, ship)
   const rebuilds = rebuildsOpen(state, world.data, ship).map(line => {
     const cannot = cannotRebuild(state, world.data, ship, line.class)
@@ -749,6 +796,8 @@ function shipView(state: SimState, world: World, ship: ShipState): ShipView | un
         ...(target >= 0 && { targetMark: target }),
         solution: battle.solution,
         firing: battle.firedAt !== undefined && state.time - battle.firedAt <= FIRING_SECONDS,
+        lit: battle.lit ?? false,
+        ...(searchlightOn && { searchlight: { ...searchlightOn } }),
       },
     }),
     ...(ship.conned && { conned: true }),
@@ -786,6 +835,34 @@ export function messageView(world: World, message: Message): MessageView {
   return { ...message, ...(ship && { shipName: ship.name, shipNavy: ship.navy }), ...(base && { baseName: base.name }) }
 }
 
+/** Star shell and smoke are shown this far from the side's own ships in action, in nautical miles. */
+const LIGHT_SHOWN_NMI = 20
+
+/**
+ * What a side sees of the light and smoke of a battle near its ships in action, and the shells in flight: its own,
+ * and the enemy's falling round its ships from a ship it can see.
+ */
+function battleLight(state: SimState, world: World, side: Side, own: readonly ShipState[]): Pick<BattleView, 'shells' | 'smoke' | 'starShells'> {
+  const inAction = own.flatMap(ship => (ship.battle && !ship.sunk ? [ship.battle.position] : []))
+  if (inAction.length === 0) return { starShells: [], smoke: [], shells: [] }
+  const near = (position: Position): boolean => inAction.some(at => Math.abs(at.lat - position.lat) < LIGHT_SHOWN_NMI / 60 && distanceNmi(at, position) <= LIGHT_SHOWN_NMI)
+  const ships = new Map(state.ships.map(ship => [ship.id, ship]))
+  const starShells = state.starShells.filter(shell => burning(shell, state.time) && near(shell.position)).map(shell => ({ position: { ...shell.position }, own: shell.side === side, left: (shell.burnsOutAt - state.time) / (shell.burnsOutAt - shell.burstAt), lightNmi: STAR_SHELL_LIGHT_NMI }))
+  const smoke = state.smoke.flatMap(puff => {
+    const { position, radiusNmi } = puffAt(puff, state.time)
+    return near(position) ? [{ position, radiusNmi, density: Math.min(1, (puff.until - state.time) / ((puff.until - puff.laidAt) / 3)) }] : []
+  })
+  const shells = state.salvos.flatMap(salvo => {
+    const firer = ships.get(salvo.firerId)
+    const target = ships.get(salvo.targetId)
+    const mine = firer?.side === side
+    // The side's own, at an enemy still in sight; the enemy's, at one of its ships from a firer in sight.
+    if (!target?.battle || !(mine ? target.battle.seen : target.side === side && firer?.battle?.seen)) return []
+    return [{ from: { ...salvo.from }, to: { ...target.battle.position }, firedAt: salvo.firedAt, landsAt: salvo.landsAt, own: mine, calibreMm: world.data.guns[salvo.gun]?.calibreMm ?? 127 }]
+  })
+  return { starShells, smoke, shells }
+}
+
 /** Builds a side's view: its own forces, every base, and of the enemy only its contacts. */
 export function buildView(state: SimState, world: World, side: Side, watch?: string): SideView {
   syncRebuilds(state, world)
@@ -798,6 +875,8 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
     const shipClass = record && world.data.classes[record.class]
     if (!record || !shipClass) return
     const contact = ship.taskForceId === undefined ? undefined : contactOf.get(ship.taskForceId)
+    // Her searchlight is drawn only where it falls on one of the side's own ships.
+    const lit = ship.battle.searchlight === undefined ? undefined : own.find(candidate => candidate.id === ship.battle?.searchlight)?.battle?.position
     marks.push({
       mark,
       ...(contact && { contactId: contact.id }),
@@ -809,7 +888,11 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
       lengthM: shipClass.dimensions.lengthM,
       beamM: shipClass.dimensions.beamM,
       outline: outlineOf(world.data, shipClass),
-      burning: ship.damage?.fire.some(fire => fire > 0.3) ?? false,
+      burning: burningShip(ship),
+      firing: ship.battle.firedAt !== undefined && state.time - ship.battle.firedAt <= FIRING_SECONDS,
+      lit: ship.battle.lit ?? false,
+      ...(ship.battle.seenByRadar && { byRadar: true as const }),
+      ...(lit && { searchlight: { ...lit } }),
       ...(contact?.level === 'identified' && { name: record.name, classId: record.class }),
     })
   })
@@ -909,6 +992,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
       torpedoes: state.torpedoes.filter(torpedo => torpedo.side === side || torpedo.sighted).map(torpedo => ({ id: torpedo.id, position: { ...torpedo.position }, course: torpedo.course, knots: torpedo.knots, own: torpedo.side === side })),
       // A side sees what its own fire does, and what falls round its own ships.
       effects: state.effects.filter(effect => effect.side === side || own.some(ship => ship.battle && Math.abs(ship.battle.position.lat - effect.position.lat) < 0.02 && Math.abs(ship.battle.position.lon - effect.position.lon) < 0.02)).map(effect => ({ ...effect, position: { ...effect.position } })),
+      ...battleLight(state, world, side, own),
     },
     squadrons: state.squadrons.flatMap((squadron): SquadronView[] => {
       const aircraft = world.data.aircraft[squadron.aircraft]

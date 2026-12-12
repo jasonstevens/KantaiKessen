@@ -245,8 +245,8 @@ this list when it is fixed.
   contacts. Still to come in it, with the steps that bring what they need:
   - Real weather ("Roadmapped for later").
   - Sighting from the air and by submarines, and their contact reports' errors and delays (steps 7 and 8).
-  - Gun flashes, fires, searchlights and star shell lighting ships up; radar blinded by land behind the target and
-    its reliability (step 6).
+  - Radar blinded by land behind the target and its reliability (step 6). Gun flashes, fires, searchlights and star
+    shell lighting ships up came on 12 December 2026 ("The night action" in `doc/simulation/engagements.md`).
   - Coastwatchers and signals intelligence; the enemy's known order of battle and sinkings in the intelligence
     panel (steps 8 to 10).
   - A class's own masthead and lookout heights, and each navy's lookouts by date in `crews/`: both are per type
@@ -258,8 +258,19 @@ this list when it is fixed.
   battle view, battle orders, the conn, the ship and damage control panels, and a battle AI
   (`doc/simulation/engagements.md`, `gunnery.md`, `torpedoes.md`, `damage.md`, `doc/ai.md`, `doc/interface.md`).
   Seven benches, with where each departs from its night (`doc/verification.md`). Each of those docs
-  lists what of its part is not built; the largest are smoke, star shell and searchlights, secondary batteries,
-  divisions, the admiral's stand-by, tow and scuttle, the repair bill, and the benches that need destroyers.
+  lists what of its part is not built; the largest are secondary batteries, divisions, the admiral's stand-by, tow
+  and scuttle, the repair bill, and the benches that need destroyers.
+  - **The night action lit by the sim (12 December 2026), concept C1.** The user's call: "I think we've already got
+    roadmap for C1… we do wanna do that… really important." And: "C1? And C3. Are the most simulation-y things that
+    will change the game and make it really schmick." Built: each navy's searchlight and star shell practice by
+    date (`src/data/nightFighting/`), searchlights, star shell, fires and gun flashes as light that shows ships up
+    to both sides' lookouts and lets a lit target be ranged on better, smoke that hides from the eye, the glow of a
+    night action seen from 20 miles, "Lights at night" and "Make smoke" orders, and the battle view drawn as the
+    side sees it: pools of light on a dark sea, tracers, smoke, star shell, searchlight beams, and enemy ships held
+    by radar alone as blips (`doc/simulation/engagements.md` and `doc/interface.md`, "The night action";
+    STATE_FORMAT 16). Next: concept C3, air strikes drawn; then, from what this left, the night melees' hit counts
+    brought back towards the record (`doc/verification.md`), aircraft flares, secondary batteries' star shell, and
+    the glow of a distant action drawn on the chart at smaller scales.
 - **Step 7, air:** done, with crews that gain experience and squadrons that take newer types as they come into
   service, and 79 air units that come into the theatre during the war (6 December 2026; `doc/simulation/air.md`,
   "Newer aircraft" and "Air units that arrive"). Squadrons from both start dates' air groups, searches,
