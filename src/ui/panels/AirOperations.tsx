@@ -142,16 +142,17 @@ export function AirOperations({ squadrons, flights, orders, contacts, bases, sid
             const icons = its.flatMap(squadron => Array.from({ length: squadron.ready }, (_, index) => ({ key: `${squadron.id}:${index}`, role: squadron.role }))).slice(0, DRAWN)
             return (
               <div key={keyOf(each.home)} className="air-order" inert={keyOf(each.home) !== key}>
-        <table className="air-squadrons">
+        <table className="air-squadrons air-roster">
           <thead>
-            <tr><th scope="col">Squadron</th><th scope="col">Aircraft</th><th scope="col">Crews</th><th scope="col" className="number">Ready</th><th scope="col" className="number">Aloft</th><th scope="col" className="number">Strength</th></tr>
+            <tr><th scope="col">Squadron</th><th scope="col" className="number">Ready</th><th scope="col" className="number">Aloft</th><th scope="col" className="number">Strength</th></tr>
           </thead>
           <tbody>
             {its.map(squadron => (
               <tr key={squadron.id}>
-                <td>{squadron.name}</td>
-                <td {...tip(`${squadron.aircraftName} (${ROLE_LABELS[squadron.role]}), radius ${formatNmi(squadron.radiusNmi)}`)}><span className="air-type"><RoleSymbol role={squadron.role} />{shortAircraft(squadron.aircraftName)}</span></td>
-                <td>{EXPERIENCE_LABELS[squadron.experience]}</td>
+                <td>
+                  <span className="air-roster-name">{squadron.name}</span>
+                  <span className="air-roster-sub" {...tip(`${squadron.aircraftName} (${ROLE_LABELS[squadron.role]}), radius ${formatNmi(squadron.radiusNmi)}`)}><span className="air-type"><RoleSymbol role={squadron.role} />{shortAircraft(squadron.aircraftName)}</span><span>{EXPERIENCE_LABELS[squadron.experience]} crews</span></span>
+                </td>
                 <td className="number">{squadron.reequipping ? 'Working up' : squadron.ready}</td>
                 <td className="number">{squadron.aloft}</td>
                 <td className="number">{squadron.strength < squadron.establishment ? `${squadron.strength} of ${squadron.establishment}` : squadron.strength}</td>
@@ -169,6 +170,7 @@ export function AirOperations({ squadrons, flights, orders, contacts, bases, sid
             )
           })}
         </div>
+        <h4>Flights</h4>
         <label className="field air-cap" {...whyTip('Fighters aloft', !fighters && 'No fighters here.', staffed && 'The staff sets the fighter patrol while it runs air operations.')}>
           <span>Fighters aloft</span>
           <input
@@ -189,8 +191,7 @@ export function AirOperations({ squadrons, flights, orders, contacts, bases, sid
             }}
           />
         </label>
-        <h4>Flights</h4>
-        {ours.length === 0 && <p className="hint">Nothing is flying or being readied.</p>}
+        {ours.length === 0 && <p className="hint air-flights-none">Nothing is flying or being readied.</p>}
         <ul className="air-flights">
           {flightLines(ours).map(line => (
             <li key={line.key}>
@@ -203,6 +204,7 @@ export function AirOperations({ squadrons, flights, orders, contacts, bases, sid
 
       {tab && (
         <div className="air-orders">
+          <h4>Orders</h4>
           <div className="air-order-tabs" role="tablist" aria-label="Orders">
             {orderTabs.map(each => <button key={each} type="button" role="tab" aria-selected={each === tab} onClick={() => setOrderTab(each)}>{ORDER_LABELS[each]}</button>)}
           </div>
@@ -257,14 +259,14 @@ export function AirOperations({ squadrons, flights, orders, contacts, bases, sid
                   ])}
                 </select>
               </label>
-              <table className="air-squadrons">
+              <table className="air-squadrons air-send">
                 <thead>
                   <tr><th scope="col">Squadron</th><th scope="col" className="number">Radius</th><th scope="col" className="number">Ready</th><th scope="col" className="number">Send</th></tr>
                 </thead>
                 <tbody>
                   {able.map(squadron => (
                     <tr key={squadron.id}>
-                      <td><span className="air-type"><RoleSymbol role={squadron.role} />{squadron.name} <span className="hint">{shortAircraft(squadron.aircraftName)}</span></span></td>
+                      <td><span className="air-roster-name">{squadron.name}</span><span className="air-roster-sub"><span className="air-type"><RoleSymbol role={squadron.role} />{shortAircraft(squadron.aircraftName)}</span></span></td>
                       <td className="number">{formatNmi(squadron.radiusNmi)}</td>
                       <td className="number">{squadron.ready}</td>
                       <td className="number"><input type="number" aria-label={`Send from ${squadron.name}`} min={0} max={squadron.ready} step={1} value={send[squadron.id] ?? ''} onChange={event => setSend({ ...send, [squadron.id]: event.target.value })} /></td>
