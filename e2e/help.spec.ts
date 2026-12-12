@@ -103,3 +103,24 @@ test('"?" held shows the keys card until let go; tapped, it opens the Field Manu
   await page.keyboard.press('?')
   await expect(page.getByRole('dialog', { name: 'Field Manual' })).toBeHidden()
 })
+
+test('a staff officer\'s note comes the first time a kind of thing happens, and opens its page', async ({ page }) => {
+  const world = loadWorld()
+  const state = airBenchState(world, 1, AIR_BENCHES.midway!)
+  state.human = 'allies'
+  await loadWar(page, state, 'allies', 'Midway')
+
+  // Nothing from the messages the war was loaded with; then the clock runs until one of the staff's kinds comes in.
+  await expect(page.getByRole('note', { name: 'Staff note' })).toHaveCount(0)
+  await page.getByRole('group', { name: 'Time compression' }).getByRole('button', { name: /^1 hr/ }).click()
+  const note = page.getByRole('note', { name: 'Staff note' }).first()
+  await expect(note).toBeVisible({ timeout: 60_000 })
+  await page.getByRole('button', { name: 'Stop' }).click()
+  if (shots) await page.locator('.log-strip').screenshot({ path: `${shots}/help-note.png` })
+
+  await note.getByRole('button', { name: 'Read more' }).click()
+  await expect(page.getByRole('dialog', { name: 'Field Manual' })).toBeVisible()
+  await page.getByRole('dialog', { name: 'Field Manual' }).getByRole('button', { name: 'Close the Field Manual' }).first().click()
+  await note.getByRole('button', { name: 'Dismiss note' }).click()
+  await expect(page.locator('.log-strip').getByRole('note')).toHaveCount(0)
+})

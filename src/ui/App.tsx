@@ -33,9 +33,11 @@ import type { ManualPageId } from './help/manual/pages.ts'
 import { pageUnderPointer } from './help/TooltipLayer.tsx'
 import { isKey, typing } from './help/keys.ts'
 import { KeysCard } from './help/KeysTable.tsx'
+import { useStaffNotes } from './help/staffNotes.ts'
 import { SettingsDialog } from './shell/SettingsDialog.tsx'
 
 const NO_FLOTILLAS: readonly FlotillaView[] = []
+const NO_MESSAGES: readonly MessageView[] = []
 /** Where the browser keeps "Keep the list open". */
 const FORCES_KEY = 'kantai-kessen.forces'
 /** "?" held this long shows the keys card; let go sooner, it opens the Field Manual. */
@@ -46,6 +48,7 @@ const ShipGallery = lazy(() => import('./gallery/ShipGallery.tsx').then(module =
 export function App() {
   const sim = useSim()
   const { view, paused, compression, setPaused, setCompression } = sim
+  const staffNotes = useStaffNotes(view?.messages ?? NO_MESSAGES)
   const [selectedId, setSelectedId] = useState<number>()
   const [selectedBaseId, setSelectedBaseId] = useState<string>()
   /** A base chosen from "Air groups" opens on its air operations; counted, so choosing it again opens them again. */
@@ -518,6 +521,8 @@ export function App() {
           messages={view.messages}
           side={view.side}
           onMessage={goToMessage}
+          notes={staffNotes.notes}
+          onDismissNote={staffNotes.dismiss}
         />
         </div>
       </div>

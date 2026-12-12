@@ -5,6 +5,8 @@ import type { MessageView } from '../../sim/view.ts'
 import { StaffMark } from '../symbols/StaffMark.tsx'
 import { GROUP_LABELS, GROUP_OF, MESSAGE_GROUPS, type MessageGroup, WEIGHT_OF, describeMessage } from '../intel/describe.ts'
 import { tip, whyTip } from '../help/tip.ts'
+import { useHelp } from '../help/HelpContext.tsx'
+import { STAFF_NOTES, type ShownNote, type StaffNoteId } from '../help/staffNotes.ts'
 
 interface MessageLogProps {
   messages: readonly MessageView[]
@@ -12,6 +14,27 @@ interface MessageLogProps {
   side: Side
   /** A message was chosen: the chart goes to its place, and to what it speaks of. */
   onMessage: (message: MessageView) => void
+  /** Staff officer's notes brought by messages, until dismissed. */
+  notes?: readonly ShownNote[]
+  onDismissNote?: (id: StaffNoteId) => void
+}
+
+/** A staff officer's note: its line, "Read more" for its page, and a way to put it away. */
+function NoteLine({ note, side, onDismiss }: { note: ShownNote; side: Side; onDismiss: ((id: StaffNoteId) => void) | undefined }) {
+  const { openManual } = useHelp()
+  const entry = STAFF_NOTES[note.id]
+  return (
+    <div className="log-note" role="note" aria-label="Staff note">
+      <StaffMark side={side} size={16} decorative />
+      <span {...tip('Staff note', { line: entry.text, page: entry.page })}>{entry.text}</span>
+      <button type="button" className="link" onClick={() => openManual(entry.page)}>Read more</button>
+      <button type="button" className="alert-icon" aria-label="Dismiss note" {...tip('Dismiss')} onClick={() => onDismiss?.(note.id)}>
+        <svg viewBox="0 0 24 24" width="10" height="10" aria-hidden>
+          <path d="M6 6L18 18M18 6L6 18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+        </svg>
+      </button>
+    </div>
+  )
 }
 
 /** The groups the strip counts on their own; the rest are counted together. */
@@ -39,7 +62,7 @@ function Line({ message, side, withDay, onMessage }: { message: MessageView; sid
  * What the side has been told. A strip under the chart has the latest message and how many are unread, by group;
  * "All messages" lifts the whole log over the chart, by day, the latest at the foot.
  */
-export function MessageLog({ messages, side, onMessage }: MessageLogProps) {
+export function MessageLog({ messages, side, onMessage, notes = [], onDismissNote }: MessageLogProps) {
   const [group, setGroup] = useState<MessageGroup | 'all'>('all')
   const [open, setOpen] = useState(false)
   const latest = messages.at(-1)
@@ -95,6 +118,7 @@ export function MessageLog({ messages, side, onMessage }: MessageLogProps) {
                 <li key={message.id}>
                   {heading && <h3 className="log-day">{heading}</h3>}
                   <Line message={message} side={side} onMessage={onMessage} />
+                  {notes.filter(note => note.messageId === message.id).map(note => <NoteLine key={note.id} note={note} side={side} onDismiss={onDismissNote} />)}
                 </li>
               )
             })}
@@ -103,7 +127,13 @@ export function MessageLog({ messages, side, onMessage }: MessageLogProps) {
         </div>
       )}
       <div className="log-strip">
-        {latest ? <Line message={latest} side={side} withDay onMessage={onMessage} /> : <span className="hint">Nothing yet.</span>}
+        {notes.length > 0 ? (
+          <NoteLine note={notes.at(-1)!} side={side} onDismiss={onDismissNote} />
+        ) : latest ? (
+          <Line message={latest} side={side} withDay onMessage={onMessage} />
+        ) : (
+          <span className="hint">Nothing yet.</span>
+        )}
         {STRIP_GROUPS.filter(value => counted([value]) > 0).map(value => (
           <button key={value} type="button" className={value === 'damage' ? 'log-count hot' : 'log-count'} onClick={() => show(true, value)}>
             {GROUP_LABELS[value]} <b>{counted([value])}</b> unread

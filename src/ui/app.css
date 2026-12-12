@@ -3895,3 +3895,35 @@ button.manual-entry.to-come {
 .keys-card .hint {
   margin-top: 10px;
 }
+
+.log-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+  padding: 2px 8px;
+  border-left: 2px solid var(--accent);
+  background: rgba(217, 164, 65, 0.08);
+  color: var(--pressed-ink);
+  font-size: 13px;
+}
+
+.log-note > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.log-list .log-note > span {
+  white-space: normal;
+}
+
+.log-note .link {
+  flex: none;
+}
+
+.settings-action {
+  justify-self: start;
+}
