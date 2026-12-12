@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { formatTime } from '../../sim/core/clock.ts'
 import type { WhatIfChoice } from '../../worker/protocol.ts'
 import { isKey } from '../help/keys.ts'
@@ -34,7 +35,9 @@ export function WhatIfDialog({ whatIfs, chosen, onChange, onClose }: WhatIfDialo
     window.addEventListener('keydown', onKey, true)
     return () => window.removeEventListener('keydown', onKey, true)
   }, [onClose])
-  return (
+  // Drawn on the page itself, not where it is opened: the setup's slot clips what overflows it and its blur makes it
+  // the box a fixed backdrop is placed in, so a dialog left inside it is squeezed into the slot.
+  return createPortal(
     <div className="dialog-backdrop what-if-backdrop" onClick={event => event.target === event.currentTarget && onClose()}>
       <div className="dialog what-if-dialog" role="dialog" aria-modal="true" aria-label="What if">
         <h2>What if</h2>
@@ -87,6 +90,7 @@ export function WhatIfDialog({ whatIfs, chosen, onChange, onClose }: WhatIfDialo
           <button type="button" className="primary" onClick={onClose}>Done</button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }
