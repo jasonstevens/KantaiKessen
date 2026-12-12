@@ -258,7 +258,8 @@ From 1,500 pixels to a degree every ship of the side's is drawn from above, to s
     (a wartime estimate corrected by a photograph of her, the 1942 additions from her written record). British:
     Warspite, the King George V class, Renown (and Repulse, who was never rebuilt as she was), the Leander
     class and the Kent class of County class cruisers (as reconstructed; Australia and Canberra are drawn
-    from it too). The plans differ in what they show: the American manuals' are line diagrams, small in the 1943
+    from it too). German: the Bismarck class (Bismarck as she sailed in May 1941, from a Commons drawing brought
+    to her recorded beam; Tirpitz drawn from her record with her torpedo tubes of late 1941). The plans differ in what they show: the American manuals' are line diagrams, small in the 1943
     one, and the 1945 Japanese ones are outlines with little inside them, so those ships carry less detail
     than the ones from the shaded 1942 sheets. Each record's comment says what its plan gave and what was
     left out.

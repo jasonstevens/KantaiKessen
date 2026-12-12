@@ -17,6 +17,7 @@ import { canberra1941 } from './canberra-1941.ts'
 import { baltimore } from './baltimore.ts'
 import { bellona } from './bellona.ts'
 import { benson } from './benson.ts'
+import { bismarck } from './bismarck.ts'
 import { brooklyn } from './brooklyn.ts'
 import { chitose } from './chitose.ts'
 import { cleveland } from './cleveland.ts'
@@ -115,6 +116,7 @@ import { takao } from './takao.ts'
 import { tennessee } from './tennessee.ts'
 import { tennesseeRebuilt } from './tennessee-rebuilt.ts'
 import { tenryu } from './tenryu.ts'
+import { tirpitz } from './tirpitz.ts'
 import { tone } from './tone.ts'
 import { tromp } from './tromp.ts'
 import { unryu } from './unryu.ts'
@@ -153,6 +155,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   bellona,
   benham: gridley,
   benson,
+  bismarck,
   brooklyn,
   caledon,
   canberra,
@@ -266,6 +269,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   tennessee,
   'tennessee-rebuilt': tennesseeRebuilt,
   tenryu,
+  tirpitz,
   tone,
   tromp,
   tuscaloosa: newOrleans,

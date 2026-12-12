@@ -242,6 +242,24 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  bismarck: {
+    // Anynobody's drawing of Bismarck as she left Norway in May 1941 (Wikimedia Commons, CC BY-SA 4.0), a rendering
+    // of a model in shaded flat tones: her planking tan, the steel light grey, the turrets and mounts dark grey.
+    // Cut, turned bow to the right (starboard at the foot) and enlarged twofold, pixel for pixel.
+    file: 'bismarck-commons-1941.png',
+    // Its waterline (the boot-topping's foot) along her 241.6 metres on the waterline.
+    profile: { file: 'bismarck-commons-1941-profile.png', waterlineLengthFt: 792.6, deck: 30 },
+    blur: 1,
+    booms: 6,
+    faces: { blur: 1, tolerance: 8, merge: 4, sharp: 10, minArea: 200 },
+    paper: 240,
+    tolerance: 0.8,
+    levels: [
+      { name: 'planking', tone: 115, side: 'above', minArea: 100 },
+      { name: 'steel', tone: 150, side: 'above', minArea: 200 },
+      { name: 'dark', tone: 80, side: 'below', minArea: 60 },
+    ],
+  },
   brooklyn: {
     file: 'brooklyn-fm-30-50.jpg',
     blur: 1,
@@ -1538,6 +1556,21 @@ const SOURCES: Record<string, Source> = {
     tolerance: 0.8,
     levels: [
       { name: 'bright', tone: 208, side: 'above', minArea: 60 },
+      { name: 'light', tone: 174, side: 'above', minArea: 120 },
+      { name: 'lit', tone: 137, side: 'above', minArea: 400 },
+      { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
+    ],
+  },
+  tirpitz: {
+    // ONI's drawing of Tirpitz of August 1942 (Wikimedia Commons, public domain), a shaded plan and side view,
+    // enlarged fourfold. Her record is Bismarck's with her own differences; this tracing is for checking it.
+    file: 'tirpitz-oni-1942.png',
+    profile: { file: 'tirpitz-oni-1942-profile.png', waterlineLengthFt: 792.6, deck: 30 },
+    blur: 2,
+    booms: 9,
+    paper: 200,
+    tolerance: 0.8,
+    levels: [
       { name: 'light', tone: 174, side: 'above', minArea: 120 },
       { name: 'lit', tone: 137, side: 'above', minArea: 400 },
       { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
