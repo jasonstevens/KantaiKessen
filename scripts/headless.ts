@@ -102,6 +102,9 @@ const adriftWhenLost = new Set<string>()
 const rescues = new Map<number, number>()
 let rescuesSent = 0
 let rescuesDone = 0
+/** Rendezvous for oil ordered, and kept (the two forces met), by the force taking the oil and when it was ordered. */
+const meetings = new Set<string>()
+const met = new Set<string>()
 /** Once an hour: the dry ships at sea, the ships in forces lying adrift, and the oilers sent out to forces out of fuel. */
 function fuelHour(): void {
   const year = new Date(state.time * 1000).getUTCFullYear()
@@ -115,6 +118,11 @@ function fuelHour(): void {
       if (!ship || ship.sunk) continue
       if (ship.fuelTons <= 0) dryHours[`${taskForce.side} ${year}`] = (dryHours[`${taskForce.side} ${year}`] ?? 0) + 1
       if (taskForce.outOfFuel || ship.fuelTons <= 0) adrift.add(id)
+    }
+    const meeting = (taskForce as { rendezvous?: { role: string; phase: string; since: number } }).rendezvous
+    if (meeting?.role === 'take') {
+      meetings.add(`${taskForce.id}:${meeting.since}`)
+      if (meeting.phase === 'together') met.add(`${taskForce.id}:${meeting.since}`)
     }
     if (taskForce.mission?.kind === 'fuel' && !rescues.has(taskForce.id)) {
       rescues.set(taskForce.id, taskForce.mission.taskForceId)
@@ -140,7 +148,7 @@ function causeOf(ship: (typeof state.ships)[number]): string {
 
 function fuelReport(): void {
   console.log('\nFuel:')
-  const years = [...new Set(Object.keys(dryHours).map(key => key.split(' ')[1]))].sort()
+  const years = [...new Set(Object.keys(dryHours).map(key => key.split(' ')[1]))].sort((a, b) => (a ?? '').localeCompare(b ?? ''))
   for (const side of ['allies', 'japan'] as const) console.log(`  ${side} ship-hours dry at sea: ${years.map(year => `${year} ${dryHours[`${side} ${year}`] ?? 0}`).join(', ') || 'none'}`)
   for (const side of ['allies', 'japan'] as const) {
     const causes = new Map<string, number>()
@@ -159,6 +167,7 @@ function fuelReport(): void {
     console.log(`  ${side} ships lost to storms while adrift: ${lost.length} (${describe(lost.map(ship => ship.id))})`)
   }
   console.log(`  Oilers sent to forces out of fuel: ${rescuesSent}, reached and fuelled them: ${rescuesDone}`)
+  console.log(`  Rendezvous for oil ordered: ${meetings.size}, kept: ${met.size}`)
   const stranded = state.taskForces.filter(taskForce => taskForce.outOfFuel)
   console.log(`  Forces adrift at the end: ${stranded.length}${stranded.length > 0 ? ` (${stranded.slice(0, 6).map(each => `${each.side} ${each.name}, ${each.shipIds.length} ships at ${each.position.lat.toFixed(0)}, ${each.position.lon.toFixed(0)}`).join('; ')})` : ''}`)
 }

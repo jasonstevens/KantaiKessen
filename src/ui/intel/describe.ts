@@ -62,6 +62,7 @@ export function describeMessage(message: MessageView): string {
     case 'landingFought': return `${message.baseName ?? 'A base'}: ${message.detail}`
     case 'outOfFuel': return `${message.taskForceName} is out of fuel and has stopped.`
     case 'reinforcementArrived': return `${message.detail ?? 'Troops'} has arrived at ${message.baseName ?? 'its base'}.`
+    case 'rendezvous': return `${message.detail ?? `${message.taskForceName}: rendezvous for oil.`}`
     case 'shipArrived': return message.detail ? `${shipName(message)} has come out ${message.detail}.` : `${shipName(message)} has arrived at ${message.baseName ?? 'her base'}.`
     case 'shipCrippled': return `${shipName(message)} is crippled${message.detail ? `: ${message.detail.charAt(0).toLowerCase()}${message.detail.slice(1)}` : ''}.`
     case 'shipFit': return `${shipName(message)} is fit to sail${message.baseName ? ` at ${message.baseName}` : ''}.`
@@ -69,8 +70,10 @@ export function describeMessage(message: MessageView): string {
     case 'shipRebuilt': return `${shipName(message)} has come out of the yard${message.baseName ? ` at ${message.baseName}` : ''}, rebuilt${message.detail ? ` as ${message.detail}` : ''}.`
     case 'shipRecalled': return `${shipName(message)} is recalled from the theatre on ${message.detail ?? 'her day'}; she leaves from the first port she lies at after it, unless kept.`
     case 'shipRefitted': return `${shipName(message)} has come out of the yard${message.baseName ? ` at ${message.baseName}` : ''}, refitted${message.detail ? ` as ${message.detail}` : ''}.`
+    case 'shipRunningDry': return `${message.taskForceName}: ${message.detail ?? 'a ship is running dry.'} Leave her with an escort to wait for oil, take her in tow, or slow so she can be fuelled.`
     case 'shipSunk': return `${shipName(message)} has sunk${message.detail ? `: ${message.detail}` : ''}.`
     case 'shipWithdrawn': return `${shipName(message)} has left the theatre${message.baseName ? ` from ${message.baseName}` : ''}${message.detail ? ` ${message.detail}` : ''}.`
+    case 'shortOfFuel': return `${message.taskForceName}: ${message.detail ?? 'not enough fuel to get there.'}`
     case 'signalsIntelligence': return message.detail ?? 'Signals intelligence has come in.'
     case 'squadronReequipped': return `${home}: ${message.detail}`
     case 'staffOrder': return message.detail ?? 'The staff has given an order.'
@@ -120,6 +123,7 @@ export const GROUP_OF: Record<MessageView['kind'], MessageGroup> = {
   landingFought: 'bases',
   outOfFuel: 'movement',
   reinforcementArrived: 'ships',
+  rendezvous: 'movement',
   shipArrived: 'ships',
   shipCrippled: 'damage',
   shipFit: 'ships',
@@ -127,8 +131,10 @@ export const GROUP_OF: Record<MessageView['kind'], MessageGroup> = {
   shipRebuilt: 'ships',
   shipRecalled: 'ships',
   shipRefitted: 'ships',
+  shipRunningDry: 'movement',
   shipSunk: 'damage',
   shipWithdrawn: 'ships',
+  shortOfFuel: 'movement',
   signalsIntelligence: 'contacts',
   squadronReequipped: 'air',
   staffOrder: 'movement',
@@ -171,6 +177,7 @@ export const KIND_LABELS: Record<MessageView['kind'], string> = {
   landingFought: 'Fight ashore',
   outOfFuel: 'Task force out of fuel',
   reinforcementArrived: 'Troops arrived',
+  rendezvous: 'Rendezvous for oil',
   shipArrived: 'Reinforcement arrived',
   shipCrippled: 'Ship crippled',
   shipFit: 'Repair finished',
@@ -178,8 +185,10 @@ export const KIND_LABELS: Record<MessageView['kind'], string> = {
   shipRebuilt: 'Rebuild finished',
   shipRecalled: 'Ship recalled',
   shipRefitted: 'Refit finished',
+  shipRunningDry: 'Ship running dry',
   shipSunk: 'Ship sunk',
   shipWithdrawn: 'Ship withdrawn',
+  shortOfFuel: 'Task force short of fuel',
   signalsIntelligence: 'Signals intelligence',
   squadronReequipped: 'Squadron re-equipped',
   staffOrder: 'Order from the staff',
@@ -225,6 +234,7 @@ export const WEIGHT_OF: Record<MessageView['kind'], MessageWeight> = {
   landingFought: 'notable',
   outOfFuel: 'urgent',
   reinforcementArrived: 'routine',
+  rendezvous: 'routine',
   shipArrived: 'routine',
   shipCrippled: 'urgent',
   shipFit: 'routine',
@@ -232,8 +242,10 @@ export const WEIGHT_OF: Record<MessageView['kind'], MessageWeight> = {
   shipRebuilt: 'routine',
   shipRecalled: 'notable',
   shipRefitted: 'routine',
+  shipRunningDry: 'urgent',
   shipSunk: 'urgent',
   shipWithdrawn: 'routine',
+  shortOfFuel: 'notable',
   signalsIntelligence: 'notable',
   squadronReequipped: 'routine',
   staffOrder: 'routine',

@@ -7,7 +7,8 @@ import { advanceSeconds } from '../step.ts'
 import { addAirGroup, createWar, updateShips } from '../war/scenario.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { hourOfCanal } from './canal.ts'
-import { dayOfConvoys, hourOfOilers } from './convoy.ts'
+import { hourOfAtSea } from './atSea.ts'
+import { dayOfConvoys } from './convoy.ts'
 import { classOf } from './fuel.ts'
 import { SECONDS_PER_DAY, dayOfSupply, hasStrip, hourOfPort, menOf, repairDays, settleCargo } from './supply.ts'
 
@@ -210,7 +211,7 @@ describe('repairs and fuelling at sea', () => {
     group.speedKnots = 10
     const carrier = ships[1]!
     carrier.fuelTons = 1000
-    hourOfOilers(state, world)
+    hourOfAtSea(state, world)
     expect(carrier.fuelTons).toBe(1150)
     expect(group.cargo!.oilTons).toBe(9850)
     expect(timeOfDate('1942-01-01')).toBeGreaterThan(state.time)
