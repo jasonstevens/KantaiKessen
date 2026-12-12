@@ -385,6 +385,32 @@ markings are not Akagi's, but her deck measures 232 m against Hiryu's 217); 2637
 Shinano is drawn from the Imperial Navy's own general arrangement in the National Diet Library, which draws no
 guns. The Chitose class as carriers has no plan, and is still a likeness of its type.
 
+The German raiders and supply ships taken up from merchant service have no plan found in the public domain or
+under a free licence (12 December 2026), nor any of the merchant ships they were converted from, and stay
+likenesses of their type: Thor (the Oldenburg-Portugiesische fruit ship Santa Cruz, Deutsche Werft, 1938), Michel
+(the Polish Bielsko, completed at Danzig as the hospital ship Bonn, 1939), Doggerbank (the Bank Line's Speybank,
+Harland & Wolff, Govan, 1926), Regensburg (Hamburg-Amerika Linie, 1927), Charlotte Schliemann (the Norwegian tanker
+Sir Karl Knudsen, Nakskov, 1928) and Brake (Bremer Vulkan, 1937); and Uckermark (Altmark, the Dithmarschen class's
+Trossschiff built for the Kriegsmarine by Howaldtswerke, Kiel, 1937-39). Of Uckermark's class, Wikimedia Commons
+holds two sheets of the Bureau of Ships' plans of her sister Dithmarschen as the US Navy's Conecuh (BuShips
+1364037, the National Archives 84786124 and 84786128, public domain): sheets 6 and 8 of 10, the 1st and 3rd
+platforms, inside her hull, with nothing above the main deck, so of no use from overhead. The set's other sheets
+(its decks above, and its profile) are not on Commons; the National Archives' catalogue, which may hold them,
+was shut for maintenance on 12 December 2026, and they would draw her as converted in 1952-53, to be marked
+where she differs from Uckermark. Searched: Wikimedia Commons, by each ship's
+names and categories and the categories of the Kriegsmarine's auxiliary cruisers and supply ships (photographs
+only: Santa Cruz in the Scheldt in 1938, Michel at sea photographed from Stier on 9 June 1942, Altmark in
+Jøssingfjord in 1940 from the air and the water, none square from overhead); the Internet Archive, its `ship-design-drawings` collection (the German
+general arrangements it holds, from the Bundesarchiv, include Pinguin's and Kormoran's but none of these), ONI
+208-J (Revised), whose German ships in the Far East are others, ONI 204 (August 1942) and FM 30-55 (June 1941),
+which draw warships only, and the 1943 FM 30-50; and the Deutsche Digitale Bibliothek, which lists the Bundesarchiv's
+files on these ships but no plans. Not reached from here, and worth a search by hand: the Bundesarchiv's ship plans
+(RM 25, in invenio, where Kormoran's and Pinguin's came from), whose site refuses scripts; and the Lloyd's Register
+Foundation's archive of plans and survey reports (Heritage & Education Centre), which holds Sir Karl Knudsen's
+survey reports and may hold plans of her and of Speybank, and whose catalogue searches only in a browser. A record
+from the written record alone was judged not worth making for them: their recorded dimensions give a hull, but
+nothing on record places their deckhouses, masts, derricks or guns (not even Uckermark's three 15 cm guns).
+
 A sheet's side view is cut to the same width as its plan, with the ruled height lines and the frame's top edge in
 it: the script finds the waterline and the scale from those lines.
 
