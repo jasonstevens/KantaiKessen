@@ -60,21 +60,73 @@ export function isUnderWay(taskForce: TaskForce): boolean {
 }
 
 /**
- * An hour of fuel: every ship at sea burns for her task force's speed (or lying stopped), a task force with a dry
- * ship stops, and every ship in port fills her tanks.
+ * Towing. A destroyer was towed at 8 to 10 knots by a cruiser or battleship in the record's cases (`doc/simulation/logistics.md`,
+ * "Fuel at sea"); a force with a ship in tow makes no more than this.
+ */
+export const TOW_KNOTS = 8
+/**
+ * What a tow costs the ship towing: she burns as if driving her own hull and the tow's, the extra in proportion to
+ * the tow's wetted hull, taken as her full-load displacement to the two-thirds power against the tower's. Worked
+ * out (the builder's call), not from a source.
+ */
+export function towLoad(tower: ShipClass, towed: ShipClass): number {
+  return (towed.displacement.fullLoadTons / tower.displacement.fullLoadTons) ** (2 / 3)
+}
+
+/** Whether a ship of a force is in tow. */
+export function inTow(taskForce: TaskForce, shipId: string): boolean {
+  return taskForce.tows?.some(tow => tow.shipId === shipId) ?? false
+}
+
+/** The tons a ship of a force burns in an hour at a speed: none for a ship in tow, and more for one towing. */
+export function shipBurn(data: GameData, taskForce: TaskForce, shipId: string, knots: number): number {
+  const shipClass = classOf(data, shipId)
+  if (!shipClass || inTow(taskForce, shipId)) return 0
+  let burn = burnTonsPerHour(shipClass, knots)
+  for (const tow of taskForce.tows ?? []) {
+    const towed = tow.byId === shipId ? classOf(data, tow.shipId) : undefined
+    if (towed) burn *= 1 + towLoad(shipClass, towed)
+  }
+  return burn
+}
+
+/**
+ * How far a force can steam at a speed on what its ships have in their tanks: its shortest-legged ship's range, not
+ * counting a ship in tow. Undefined at no speed or with no ship of known class.
+ */
+export function forceRangeNmi(state: SimState, data: GameData, taskForce: TaskForce, knots: number): number | undefined {
+  if (knots <= 0) return undefined
+  const ships = shipsById(state)
+  let range: number | undefined
+  for (const id of taskForce.shipIds) {
+    const ship = ships.get(id)
+    const burn = shipBurn(data, taskForce, id, knots)
+    if (!ship || ship.sunk || burn <= 0) continue
+    range = Math.min(range ?? Infinity, (ship.fuelTons / burn) * knots)
+  }
+  return range
+}
+
+/** Whether a force can't make way: a ship of it is dry and not in tow. */
+export function isDry(state: SimState, taskForce: TaskForce): boolean {
+  const ships = shipsById(state)
+  return taskForce.shipIds.some(id => !inTow(taskForce, id) && (ships.get(id)?.fuelTons ?? 1) <= 0)
+}
+
+/**
+ * An hour of fuel: every ship at sea burns for her task force's speed (or lying stopped), a ship towing burns for
+ * her tow too, and a task force with a dry ship not in tow stops.
  */
 export function hourOfFuel(state: SimState, data: GameData): void {
   const ships = shipsById(state)
   for (const taskForce of state.taskForces) {
+    if (taskForce.tows) taskForce.speedKnots = Math.min(taskForce.speedKnots, TOW_KNOTS)
     const knots = isUnderWay(taskForce) ? taskForce.speedKnots : 0
-    let dry = false
     for (const id of taskForce.shipIds) {
       const ship = ships.get(id)
-      const shipClass = classOf(data, id)
-      if (!ship || !shipClass) continue
-      ship.fuelTons = Math.max(0, ship.fuelTons - burnTonsPerHour(shipClass, knots))
-      if (ship.fuelTons <= 0) dry = true
+      if (ship) ship.fuelTons = Math.max(0, ship.fuelTons - shipBurn(data, taskForce, id, knots))
     }
+    const dry = isDry(state, taskForce)
     if (dry && !taskForce.outOfFuel) tell(state, { side: taskForce.side, kind: 'outOfFuel', taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...taskForce.position } })
     taskForce.outOfFuel = dry
   }

@@ -48,7 +48,7 @@ export interface ChartScene {
   /** The layers switched on. */
   layers: ReadonlySet<ChartLayer>
   searches: readonly SearchView[]
-  /** The rings of the selection and of the enemy's airfields, drawn while "Range rings" is on. */
+  /** The rings of the selection and of the enemy's airfields, drawn while "Range rings" is on; the fuel ring while "Fuel range" is. */
   rings: readonly Ring[]
   weather: WeatherChart | undefined
   /** The weather an hour on, for the cloud to change smoothly to it; undefined to hold this hour's. */
@@ -838,7 +838,9 @@ export function drawChart(context: CanvasRenderingContext2D, scene: ChartScene, 
   if (weather) drawWeatherMarks(context, view, weather, boundsInView(view), names, { labels: layers.has('weatherLabels'), wind: layers.has('wind') })
   if (layers.has('grid')) drawGrid(context, scene, path)
   if (layers.has('parallels')) drawNamedParallels(context, scene, path)
-  if (layers.has('rings')) drawRings(context, view, path, (other, wide) => geoPath(screenProjection(wide).clipExtent([[-CLIP_MARGIN, -CLIP_MARGIN], [wide.size.width + CLIP_MARGIN, wide.size.height + CLIP_MARGIN]]), other), scene.rings, names, pixelRatio)
+  // The fuel ring has a switch of its own ("Fuel range"); the rest are the "Range rings".
+  const rings = scene.rings.filter(ring => (ring.kind === 'fuel' ? layers.has('fuelRange') : layers.has('rings')))
+  if (rings.length > 0) drawRings(context, view, path, (other, wide) => geoPath(screenProjection(wide).clipExtent([[-CLIP_MARGIN, -CLIP_MARGIN], [wide.size.width + CLIP_MARGIN, wide.size.height + CLIP_MARGIN]]), other), rings, names, pixelRatio)
   if (layers.has('searches')) drawSearches(context, view, path, scene.searches, search => searchTitle(scene, search), names)
   if (layers.has('contacts')) for (const contact of scene.contacts) drawContactReach(context, view, path, contact, scene.time)
   const selected = scene.taskForces.find(taskForce => taskForce.id === scene.selectedId)

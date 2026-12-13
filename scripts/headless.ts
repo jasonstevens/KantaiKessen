@@ -8,6 +8,10 @@
  * bases taken as they happen. It ends with each side's losses by type of ship beside history's for the same days,
  * so runs of several seeds can be set side by side; `--causes` adds how each side's ships went down. How long the run took is printed for interest; it is held to no target.
  *
+ * It ends with a fuel report: ship-hours spent dry at sea by side and year, the oilers and tankers lost by cause,
+ * the ships lost to storms while their force lay adrift, and the oilers sent to forces out of fuel and how many
+ * reached them.
+ *
  * At every tick it checks that no ship is on land (`shipsOnLand`: task forces, ships in action and flotillas, and
  * every ten minutes each ship on her station), prints the count at the end, and exits with an error if there were any.
  */
@@ -91,6 +95,83 @@ function month(): void {
   lost = { allies: [], japan: [] }
 }
 
+/** The fuel report's tallies (`fuelHour`, `fuelReport`). */
+const dryHours: Record<string, number> = {}
+const adrift = new Set<string>()
+const adriftWhenLost = new Set<string>()
+const rescues = new Map<number, number>()
+let rescuesSent = 0
+let rescuesDone = 0
+/** Rendezvous for oil ordered, and kept (the two forces met), by the force taking the oil and when it was ordered. */
+const meetings = new Set<string>()
+const met = new Set<string>()
+/** Once an hour: the dry ships at sea, the ships in forces lying adrift, and the oilers sent out to forces out of fuel. */
+function fuelHour(): void {
+  const year = new Date(state.time * 1000).getUTCFullYear()
+  const byId = new Map(state.ships.map(ship => [ship.id, ship]))
+  // Lost within the hour while her force lay adrift.
+  for (const id of adrift) if (byId.get(id)?.sunk) adriftWhenLost.add(id)
+  adrift.clear()
+  for (const taskForce of state.taskForces) {
+    for (const id of taskForce.shipIds) {
+      const ship = byId.get(id)
+      if (!ship || ship.sunk) continue
+      if (ship.fuelTons <= 0) dryHours[`${taskForce.side} ${year}`] = (dryHours[`${taskForce.side} ${year}`] ?? 0) + 1
+      if (taskForce.outOfFuel || ship.fuelTons <= 0) adrift.add(id)
+    }
+    const meeting = (taskForce as { rendezvous?: { role: string; phase: string; since: number } }).rendezvous
+    if (meeting?.role === 'take') {
+      meetings.add(`${taskForce.id}:${meeting.since}`)
+      if (meeting.phase === 'together') met.add(`${taskForce.id}:${meeting.since}`)
+    }
+    if (taskForce.mission?.kind === 'fuel' && !rescues.has(taskForce.id)) {
+      rescues.set(taskForce.id, taskForce.mission.taskForceId)
+      rescuesSent++
+    }
+  }
+  for (const [oilerId, targetId] of [...rescues]) {
+    const oiler = state.taskForces.find(each => each.id === oilerId)
+    if (oiler?.mission?.kind === 'fuel') continue
+    rescues.delete(oilerId)
+    const target = state.taskForces.find(each => each.id === targetId)
+    if (target && !target.outOfFuel && target.shipIds.every(id => (byId.get(id)?.fuelTons ?? 0) > 0)) rescuesDone++
+  }
+}
+
+/** How a ship went down, in a few words: the cause as recorded, shorn of names and places, and what mostly hit her. */
+function causeOf(ship: (typeof state.ships)[number]): string {
+  const hits = { shells: ship.damage?.shellHits ?? 0, bombs: 4 * (ship.damage?.bombHits ?? 0), torpedoes: 10 * (ship.damage?.torpedoHits ?? 0) }
+  const most = Object.entries(hits).sort((a, b) => b[1] - a[1])[0]
+  if (!most || most[1] === 0) return (ship.damage?.stormDays ?? 0) > 0 || /typhoon/i.test(ship.sunk?.how ?? '') ? 'storm' : (ship.sunk?.how ?? '').replace(/ (at|off|by|in|of) .*/, '').toLowerCase()
+  return `mostly ${most[0]}`
+}
+
+function fuelReport(): void {
+  console.log('\nFuel:')
+  const years = [...new Set(Object.keys(dryHours).map(key => key.split(' ')[1]))].sort((a, b) => (a ?? '').localeCompare(b ?? ''))
+  for (const side of ['allies', 'japan'] as const) console.log(`  ${side} ship-hours dry at sea: ${years.map(year => `${year} ${dryHours[`${side} ${year}`] ?? 0}`).join(', ') || 'none'}`)
+  for (const side of ['allies', 'japan'] as const) {
+    const causes = new Map<string, number>()
+    let lost = 0
+    for (const ship of state.ships) {
+      if (!ship.sunk || ship.side !== side || classOf(world.data, ship.id)?.type !== 'oiler') continue
+      lost++
+      const cause = causeOf(ship)
+      causes.set(cause, (causes.get(cause) ?? 0) + 1)
+    }
+    const history = whole.lost[side].filter(id => classOf(world.data, id)?.type === 'oiler').length
+    console.log(`  ${side} oilers and tankers lost: ${lost} (history, named oilers: ${history}); ${[...causes].sort((a, b) => b[1] - a[1]).map(([cause, count]) => `${cause} ${count}`).join(', ') || 'none'}`)
+  }
+  for (const side of ['allies', 'japan'] as const) {
+    const lost = state.ships.filter(ship => ship.sunk && ship.side === side && adriftWhenLost.has(ship.id) && causeOf(ship) === 'storm')
+    console.log(`  ${side} ships lost to storms while adrift: ${lost.length} (${describe(lost.map(ship => ship.id))})`)
+  }
+  console.log(`  Oilers sent to forces out of fuel: ${rescuesSent}, reached and fuelled them: ${rescuesDone}`)
+  console.log(`  Rendezvous for oil ordered: ${meetings.size}, kept: ${met.size}`)
+  const stranded = state.taskForces.filter(taskForce => taskForce.outOfFuel)
+  console.log(`  Forces adrift at the end: ${stranded.length}${stranded.length > 0 ? ` (${stranded.slice(0, 6).map(each => `${each.side} ${each.name}, ${each.shipIds.length} ships at ${each.position.lat.toFixed(0)}, ${each.position.lon.toFixed(0)}`).join('; ')})` : ''}`)
+}
+
 const began = performance.now()
 const startedAt = state.time
 for (let day = 0; day < days; day++) {
@@ -99,6 +180,7 @@ for (let day = 0; day < days; day++) {
   while (state.time < until && !state.ended) {
     if (state.hot) hot++
     tick(state, world)
+    if (state.time % 3600 === 0) fuelHour()
     const aground = shipsOnLand(state, world, state.time % 600 === 0)
     onLand += aground.length
     for (const each of aground.slice(0, 5 - firstOnLand.length)) firstOnLand.push(`${formatTime(state.time)}: ${each}`)
@@ -144,6 +226,8 @@ for (const side of ['allies', 'japan'] as const) {
   const types = [...new Set([...mine, ...whole.lost[side]].map(typeOf))].sort()
   console.log(`${side} lost by type (history): ${types.map(type => `${type} ${mine.filter(id => typeOf(id) === type).length} (${whole.lost[side].filter(id => typeOf(id) === type).length})`).join(', ')}`)
 }
+
+fuelReport()
 
 /** How each side's ships went down, with --causes: the cause as the sinking recorded it, shorn of names and places. */
 if (process.argv.includes('--causes')) {

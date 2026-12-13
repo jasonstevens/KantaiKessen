@@ -8,12 +8,15 @@ import type { FlightPart, Home } from './air/types.ts'
 import { orderLanding } from './land/invasion.ts'
 import { ALONGSIDE_NMI, type Loading, enterPort, formTaskForce, joinTaskForces, newTaskForce } from './logistics/convoy.ts'
 import { moveFlotilla } from './logistics/flotilla.ts'
-import { maxSpeedKnots, shipsById } from './logistics/fuel.ts'
+import { TOW_KNOTS, maxSpeedKnots, shipsById } from './logistics/fuel.ts'
+import { decideDryShip } from './logistics/dryShip.ts'
+import { fuelWarning } from './logistics/reach.ts'
+import { cancelRendezvous, makesMeeting, orderRendezvous } from './logistics/rendezvous.ts'
 import { splitCargo } from './logistics/supply.ts'
 import type { ShipState, SimState, World } from './state.ts'
 import { condition, decide, modelOf } from './combat/damage.ts'
 import { launchTorpedoes, tubesOf } from './combat/torpedo.ts'
-import { FORMATIONS, type Formation, MAX_SPEED_KNOTS, type Side, type TaskForce } from './unit/taskForce.ts'
+import { DRY_SHIP_CHOICES, type DryShipChoice, FORMATIONS, type Formation, MAX_SPEED_KNOTS, type Side, type TaskForce } from './unit/taskForce.ts'
 import { lightAt } from './world/sky.ts'
 import { type Position, distanceNmi } from './world/geometry.ts'
 import { findRoute } from './world/pathfinding.ts'
@@ -26,6 +29,7 @@ export type Command =
   | { type: 'CancelFlight'; flightId: number }
   | { type: 'ClearRoute'; taskForceId: number }
   | { type: 'Decide'; shipId: string; decisionId: number; accept: boolean }
+  | { type: 'DecideDryShip'; taskForceId: number; decisionId: number; choice: DryShipChoice; staff?: boolean }
   | { type: 'DeferRefit'; shipId: string; defer: boolean }
   | { type: 'DetachShips'; taskForceId: number; shipIds: string[]; name: string }
   | { type: 'EnterPort'; taskForceId: number; base: string }
@@ -41,6 +45,7 @@ export type Command =
   | { type: 'OrderStrike'; squadrons: FlightPart[]; contactId: number }
   | { type: 'OrderTransfer'; squadrons: FlightPart[]; home: Home }
   | { type: 'Rebuild'; shipId: string; class: string }
+  | { type: 'Rendezvous'; taskForceId: number; withId?: number; fromBase?: string; at?: Position; cancel?: boolean; staff?: boolean }
   | { type: 'ReleaseConn'; shipId: string }
   | { type: 'SetAirOrders'; home: Home; cap?: number; staff?: boolean }
   | { type: 'SetBattleOrders'; taskForceId: number; orders: BattleOrdersChange }
@@ -66,7 +71,8 @@ export interface BattleOrdersChange {
 
 export { ALONGSIDE_NMI }
 
-export type CommandResult = { ok: true } | { ok: false; reason: string }
+/** An order is applied or refused; an applied one may carry a warning (one that leaves a force short of fuel). */
+export type CommandResult = { ok: true; warning?: string } | { ok: false; reason: string }
 
 function refuse(reason: string): CommandResult {
   return { ok: false, reason }
@@ -83,8 +89,21 @@ function findTaskForce(state: SimState, side: Side, id: number): TaskForce | und
 export function applyCommand(state: SimState, world: World, side: Side, command: Command): CommandResult {
   syncRebuilds(state, world)
   const result = apply(state, world, side, command)
-  if (result.ok) state.log.push({ time: state.time, command })
+  if (result.ok) {
+    state.log.push({ time: state.time, command })
+    // A force the player has given an order to is no longer one the war opened with and left alone (`doc/ai.md`).
+    if ('taskForceId' in command && side === state.human && !('staff' in command && command.staff)) {
+      const taskForce = findTaskForce(state, side, command.taskForceId)
+      if (taskForce) delete taskForce.opening
+    }
+  }
   return result
+}
+
+/** An order that set a force's course or speed is warned of where it leaves the force without the fuel to get there. */
+function warned(state: SimState, world: World, taskForce: TaskForce): CommandResult {
+  const warning = fuelWarning(state, world, taskForce)
+  return warning ? { ok: true, warning } : { ok: true }
 }
 
 /** The ships named, if each is one of the side's and there is at least one, none twice. */
@@ -125,6 +144,13 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       const ship = state.ships.find(candidate => candidate.id === command.shipId && candidate.side === side)
       if (!ship || !decide({ state, world }, ship, command.decisionId, command.accept)) return refuse('That decision is no longer waiting.')
       return { ok: true }
+    }
+    case 'DecideDryShip': {
+      const taskForce = findTaskForce(state, side, command.taskForceId)
+      if (!taskForce || taskForce.dryShip?.id !== command.decisionId) return refuse('That decision is no longer waiting.')
+      if (!DRY_SHIP_CHOICES.includes(command.choice)) return refuse('No such choice.')
+      const why = decideDryShip(state, world, taskForce, command.choice)
+      return why === undefined ? warned(state, world, taskForce) : refuse(why)
     }
     case 'DeferRefit': {
       const ship = state.ships.find(each => each.id === command.shipId && each.side === side && !each.sunk)
@@ -250,6 +276,19 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       startRebuild(state, world.data, ship, command.class)
       return { ok: true }
     }
+    case 'Rendezvous': {
+      const taskForce = findTaskForce(state, side, command.taskForceId)
+      if (!taskForce) return refuse('No such task force.')
+      if (command.cancel) {
+        if (!taskForce.rendezvous) return refuse('It has no rendezvous.')
+        cancelRendezvous(state, world, taskForce)
+        return { ok: true }
+      }
+      const order = { ...(command.withId !== undefined && { withId: command.withId }), ...(command.fromBase !== undefined && { fromBase: command.fromBase }), ...(command.at && { at: command.at }), ...(command.staff && { staff: true }) }
+      const taker = orderRendezvous(state, world, taskForce, order)
+      if (typeof taker === 'string') return refuse(taker)
+      return makesMeeting(state, world, taker) ? { ok: true } : { ok: true, warning: `${taker.name} hasn't the fuel to reach the meeting point at ${taker.speedKnots} knots: slow down, or meet nearer.` }
+    }
     case 'ReleaseConn': {
       const ship = findShip(state, side, command.shipId)
       if (!ship?.conned) return refuse('You do not have the conn of that ship.')
@@ -316,6 +355,7 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       const taskForce = findTaskForce(state, side, command.taskForceId)
       if (!taskForce) return refuse('No such task force.')
       const mission = command.mission
+      if (taskForce.rendezvous) cancelRendezvous(state, world, taskForce)
       if (mission === null) {
         delete taskForce.mission
         delete taskForce.staff
@@ -363,22 +403,26 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       if (!taskForce) return refuse('No such task force.')
       const route = findRoute(world.mask, taskForce.position, command.destination)
       if (!route) return refuse('There is no way there by sea.')
-      taskForce.route = route
       // A route from the admiral takes the force out of the staff's hands, and off whatever it was about.
+      if (taskForce.rendezvous) cancelRendezvous(state, world, taskForce)
+      taskForce.route = route
       delete taskForce.convoy
       delete taskForce.landing
       delete taskForce.mission
       delete taskForce.patrol
       delete taskForce.staff
-      return { ok: true }
+      delete taskForce.awaitingOil
+      return warned(state, world, taskForce)
     }
     case 'SetSpeed': {
       const taskForce = findTaskForce(state, side, command.taskForceId)
       if (!taskForce) return refuse('No such task force.')
       const fastest = maxSpeedKnots(world.data, taskForce) ?? MAX_SPEED_KNOTS
       if (!(command.knots >= 0 && command.knots <= fastest)) return refuse(`That speed is out of range: its slowest ship makes ${fastest} knots.`)
+      if (taskForce.tows && command.knots > TOW_KNOTS) return refuse(`It has a ship in tow: no more than ${TOW_KNOTS} knots.`)
       taskForce.speedKnots = command.knots
-      return { ok: true }
+      delete taskForce.slowedToFuel
+      return warned(state, world, taskForce)
     }
     case 'SetStaff': {
       if (state.human !== side) return refuse('The staff runs everything for that side.')

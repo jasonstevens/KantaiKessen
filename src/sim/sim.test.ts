@@ -165,6 +165,8 @@ describe('the simulation', () => {
 
   it('logs each applied command with its time', () => {
     const state = play(7, 600)
+    // The staffs' own orders (a rendezvous for oil) are logged too; the test's are the six without the staff's mark.
+    state.log = state.log.filter(entry => !('staff' in entry.command && entry.command.staff))
     expect(state.log).toHaveLength(6)
     expect(state.log.map(entry => (entry.time - state.startTime) / THEATRE_TICK_SECONDS)).toEqual([0, 0, 10, 10, 500, 500])
   })
@@ -201,6 +203,8 @@ describe('fuel', () => {
 
   it('is burned by every ship at sea for its task force\'s speed, hour by hour', () => {
     const state = createWar(world, SCENARIO, 1)
+    // The player's own force: the staff would mind the speed of one it ran (`hourOfStaffFuel`).
+    state.human = 'allies'
     const taskForce = form(state, 'allies')
     applyCommand(state, world, 'allies', { type: 'SetRoute', taskForceId: taskForce.id, destination: VOYAGES.allies.to })
     const ships = shipsById(state)
@@ -214,21 +218,28 @@ describe('fuel', () => {
     expect(view.rangeNmi).toBeCloseTo(Math.min(...taskForce.shipIds.map(id => rangeNmi(classOf(world.data, id)!, ships.get(id)!.fuelTons, taskForce.speedKnots))), 6)
   })
 
-  it('stops a task force when one of its ships runs dry, and fills a ship\'s tanks in port', () => {
+  it('stops a task force when one of its ships runs dry until she is left behind, and fills a ship\'s tanks in port', () => {
     const state = createWar(world, SCENARIO, 1)
+    state.human = 'allies'
     const { base } = VOYAGES.allies
     const taskForce = form(state, 'allies')
     applyCommand(state, world, 'allies', { type: 'SetRoute', taskForceId: taskForce.id, destination: VOYAGES.allies.to })
     const thirsty = shipsById(state).get(taskForce.shipIds[0]!)!
-    // Enough for a few hours.
+    // Enough for a few hours: she runs dry before the question put about her is answered, and the force stops.
     thirsty.fuelTons = burnTonsPerHour(classOf(world.data, thirsty.id)!, taskForce.speedKnots) * 2.5
-    advance(state, world, 6 * TICKS_PER_HOUR)
+    advance(state, world, 3 * TICKS_PER_HOUR + 1)
     expect(thirsty.fuelTons).toBe(0)
     expect(taskForce.outOfFuel).toBe(true)
+    expect(taskForce.dryShip?.shipId).toBe(thirsty.id)
     const stoppedAt = { ...taskForce.position }
     expect(distanceNmi(world.data.bases[base]!.position, stoppedAt)).toBeLessThan(taskForce.speedKnots * 3 + 0.01)
-    advance(state, world, 6 * TICKS_PER_HOUR)
-    expect(taskForce.position).toEqual(stoppedAt)
+    // Unanswered, the staff leaves her with an escort at the deadline, and the rest sail on.
+    advance(state, world, 3 * TICKS_PER_HOUR)
+    expect(taskForce.shipIds).not.toContain(thirsty.id)
+    expect(taskForce.outOfFuel).toBe(false)
+    const behind = state.taskForces.find(each => each.shipIds.includes(thirsty.id))!
+    expect(behind.awaitingOil).toBe(true)
+    expect(behind.position).toEqual(stoppedAt)
 
     // In port a ship fills her tanks and no further.
     const docked = createWar(world, SCENARIO, 1)

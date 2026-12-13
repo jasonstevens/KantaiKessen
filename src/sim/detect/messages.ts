@@ -30,6 +30,7 @@ export const MESSAGE_KINDS = [
   'landingFought',
   'outOfFuel',
   'reinforcementArrived',
+  'rendezvous',
   'shipArrived',
   'shipCrippled',
   'shipFit',
@@ -37,8 +38,10 @@ export const MESSAGE_KINDS = [
   'shipRebuilt',
   'shipRecalled',
   'shipRefitted',
+  'shipRunningDry',
   'shipSunk',
   'shipWithdrawn',
+  'shortOfFuel',
   'signalsIntelligence',
   'squadronReequipped',
   'staffOrder',
@@ -86,6 +89,11 @@ export interface Message {
   detail?: string
   /** About a force the staff runs: it takes the alert setting for those. */
   staff?: boolean
+  /**
+   * The staff's proposal for oil, on a report that a force is short of fuel: to meet an oiler force at sea, or one
+   * sent from a base, at a point (`logistics/rendezvous.ts`). The player can take it from the alert.
+   */
+  proposal?: { withId?: number; fromBase?: string; name: string; at: Position }
 }
 
 /** A side's log keeps this many messages; older ones go. */
