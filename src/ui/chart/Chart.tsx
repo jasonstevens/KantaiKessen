@@ -118,15 +118,27 @@ export function Chart(props: ChartProps) {
   // The clearing follows the pointer over the panels and buttons on the chart too, where it is as if the pointer were
   // on the chart (the user, 13 December 2026: "The effect shouldn't go away when we're over UI as well, just because it
   // looks weird jittering off and on"), so it is watched on the whole window, and only while there is a clearing.
+  // The chart is drawn for it at most once a frame, however many moves the pointer sends between two.
   useEffect(() => {
     const canvas = canvasRef.current
     if (!clearing || !canvas) return
+    let latest: { x: number; y: number } | undefined
+    let frame = 0
     const onMove = (event: PointerEvent) => {
       const bounds = canvas.getBoundingClientRect()
-      setClearAt({ x: event.clientX - bounds.left, y: event.clientY - bounds.top })
+      latest = { x: event.clientX - bounds.left, y: event.clientY - bounds.top }
+      if (frame === 0) {
+        frame = requestAnimationFrame(() => {
+          frame = 0
+          setClearAt(latest)
+        })
+      }
     }
     window.addEventListener('pointermove', onMove)
-    return () => window.removeEventListener('pointermove', onMove)
+    return () => {
+      window.removeEventListener('pointermove', onMove)
+      cancelAnimationFrame(frame)
+    }
   }, [clearing])
   const drag = useRef<{ x: number; y: number; moved: boolean; from?: Position | undefined } | undefined>(undefined)
   /** The line last measured: it stays until another is drawn or the ruler is put away. */
