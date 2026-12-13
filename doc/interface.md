@@ -502,6 +502,30 @@ main harbours, with the land mask rebuilt there from it and the credit in the Fi
   (`public/world/osm/README.TXT`, `LICENCE.TXT`).
 - The builder's calls, not the user's: the areas' boxes; 700 and 1,400; the 0.02° band; not curving it; the tiles' size.
 
+## The wartime coast (13 December 2026)
+
+The user, shown a trial tracing of Yokosuka's 1945 coast from US Army Map Service city plans: "Yeah go ahead on the
+wartime coast for Yokosuka and Kure." Where it has been traced, the coast drawn close in, and the water ships sail,
+are the coast as it was in the war, in place of OpenStreetMap's coast of today (sources, method, fit and cleaning in
+`doc/data/sources.md`, "The wartime coast").
+
+- **Where:** Yokosuka, from Oppama's point round the naval base, Nagaura, Taura, Yokosuka-ko and Uraga to Kannonzaki
+  and Kurihama (the AMS 1:12,500 sheets 20 and 21); Kure-ko, the naval base and arsenal, Nabe and the Ondo strait (the
+  AMS 1:50,000 sheet, coarser: there only where the shore has been filled out since, and without the arsenal's docks,
+  which the sheet doesn't draw).
+- **How it is drawn:** as OpenStreetMap's coast is, at the same zooms (`OSM_FROM`, `OSM_FULL`), square-cornered:
+  OpenStreetMap's tiles are cut away inside the wartime coverage and the wartime tiles (`public/world/wartime/`, on the
+  same grid) are loaded with them and drawn as one (`FineLand` in `src/ui/chart/land.ts`).
+- **No seam or step at the join:** the coverage's edge crosses the shore only where the two coasts meet, and tapers
+  from one to the other along the shore over a few hundred metres where they don't quite (the builder's calls,
+  `scripts/wartime/yokosuka.json`, `kure.json`).
+- **Where ships go** follows it: the land mask's finer level is worked out from it inside the coverage; ships in port
+  are laid out in the harbour it draws (`berths.ts`).
+- **The credit** is the Field Manual's Credits page: the Army Map Service as the maps' maker and the University of
+  Texas Libraries as the scans' source; nothing on the chart.
+- The builder's calls, not the user's: the coverage (the sheets less the shore north of Oppama, filled since), the
+  tapers' lengths, Sarushima's outline moved to where the island is, and the specks left out.
+
 ## The logo (5 December 2026)
 
 The user's choice from `mockups/logo-study` (since removed): a seal, 艦隊決戰 in seal script cut pale into a

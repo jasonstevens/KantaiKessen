@@ -55,7 +55,8 @@ globe are a seeded random scatter (`src/ui/chart/space.ts`), so none is credited
   (Manila's reclaimed waterfront and the Cavite shore), Takao (its harbour and second entrance of the 1970s),
   Kwajalein and Midway (islands enlarged for their airfields during and after the war), Guam's Apra Harbor (the
   breakwater and fill built from 1944), and Sydney's Botany Bay (the airport's runway). The user is to decide later
-  whether any wartime coast is to be put back.
+  whether any wartime coast is to be put back. Yokosuka's shore and Kure's harbour are now drawn from wartime maps
+  ("The wartime coast" below).
 - The downloaded data is not kept in the repo.
 - **Water no ship may sail** (the user's call: "Treat all of the water east of the western coast of North America
   as non-sailable"). Every water the mask builder can't reach by sea from mid-Pacific is written into the mask as land,
@@ -140,6 +141,98 @@ globe are a seeded random scatter (`src/ui/chart/space.ts`), so none is credited
   Honolulu Airport's reef runway beside Pearl Harbor's entrance; San Diego's Harbor Island. None blocks a base, a
   channel or a berth: every base is on open water, every channel is open (`pathfinding.test.ts`), and the reef
   runway lies east of the entrance channel, which stays where it was.
+
+## The wartime coast
+
+- **Why** (13 December 2026; the user, shown a trial tracing of the 1945 coast round Yokosuka: "Yeah go ahead on the
+  wartime coast for Yokosuka and Kure"): OpenStreetMap's coast is today's, with the land made since the war. Where a
+  wartime map good enough to beat it has been traced, the chart draws and ships sail the coast as it was instead.
+- **Yokosuka:** the US Army Map Service's Japan City Plans 1:12,500 (AMS 1902), "Tokyo and Environs", sheet 20,
+  Yokosuka, and sheet 21, Uraga; edition of 1946, compiled in 1945 from aerial photographs of 1945 and Japanese charts
+  of 1936-41; the Tokyo datum, graticule at every minute; water tinted blue, depths in fathoms. The scans:
+  `http://maps.lib.utexas.edu/maps/ams/japan_city_plans/txu-oclc-6549645-20.jpg` and `...-21.jpg` (the University of
+  Texas Libraries' Perry-Castañeda Library Map Collection, `https://maps.lib.utexas.edu/maps/ams/japan_city_plans/`).
+- **Rights,** as the host states them (`https://maps.lib.utexas.edu/maps/faq.html`): "Most of the maps scanned by the
+  University of Texas Libraries and served from this web site are in the public domain. No permissions are needed to
+  copy them. You may download them and use them as you wish. We appreciate credit to "University of Texas Libraries"
+  as the source of the scanned images." The maps are a US Government agency's work and carry no copyright notice. So
+  the Credits page names the Army Map Service as the maps' maker and the University of Texas Libraries as the scans'
+  source, and nothing is on the chart.
+- **Made by** (the scans are not kept in the repo; Python with numpy, opencv-python-headless, pillow, pyproj, scipy
+  and shapely):
+  - `python -I scripts/wartime/sheet.py scripts/wartime/sheets/<sheet>.json <scan> <directory>` fits each sheet to
+    its printed graticule (the neat line's corners and the minute crosses found on the scan, a second-order fit,
+    2.6 m RMS on sheet 20's 13 points, 3.7 m on sheet 21's 7), shifts it from the Tokyo datum to WGS 84 (pyproj's
+    "Tokyo to WGS 84 (108)"), then by a correction measured on shore that hasn't changed since (26 m east, 39 m north
+    on sheet 20; 48 m east, 58 m north on sheet 21), and traces the land: water is the blue tint, with the ink in it
+    (soundings, labels, the grid, the shore's stroke) taken in, kept only where it joins the sea. About 2.3 m a pixel.
+  - `python -I scripts/wartime/assemble.py scripts/wartime/yokosuka.json <directory>` puts the sheets together
+    (sheet 21 south of 35.269°N where they overlap, away from both sheets' edges; they agree there to 4 m), takes out
+    what was cleaned by hand, moves Sarushima, and makes the join, writing `scripts/wartime/yokosuka-1945.geojson`.
+  - `node scripts/buildOsmCoast.ts ...` (above) then cuts OpenStreetMap's land away inside the coverage and writes
+    the wartime coast's tiles to `public/world/wartime/` (4 tiles, 0.09 MB, Kure and Yokosuka) and the land mask's
+    finer level from both. Kure's sheet and `kure.json` go through the same two scripts.
+- **Cleaned by hand** (each in the configs with why): the two legend boxes, printed over open water, are water (sheet
+  21's with its corner cut round Senda-saki, which the trial's box had cut off); dry dock no. 3, whose entrance its
+  label hides, opened (docks 1, 2, 4, 5 and 6 and the building slips traced as printed); 29 specks the trace took for
+  land left out: soundings whose fractions are printed with a white halo, rock and reef symbols (Mata-iwa, off the
+  Nobi training station), the end of a trestle pier off the torpedo experimental station at Natsushima, and the
+  sheets' corners.
+- **Sarushima** is drawn 43 m south-west of where it is (the sheet's shore round it fits to 5 m), so its 1945 outline is
+  moved 35 m east and 25 m north, to where it lies; afterwards it fits today's to 4 m.
+- **The fit,** measured as the trial did (the traced coast against OpenStreetMap's on shore not built on since, the
+  shift that best lays one on the other): the Azuma peninsula's north tip 2 m, Nagaura's west shore 3 m, Kannonzaki
+  6 m, its north shore 7 m, Hashirimizu to Kannonzaki 6 m, Sarushima (moved) 4 m. Stretches with works since (the
+  naval base's quays at Hakozaki, Uraga, Kurihama, Kamoi's shore road) read 16 to 45 m apart, which is the change,
+  not the fit.
+- **The coverage** is both sheets, less Kanazawa, Nojima and the shore north of Oppama, filled and walled since: there
+  the wartime coast meets today's nowhere, so the coverage's edge reaches the shore at the point of Oppama instead.
+- **The join:** OpenStreetMap's coast outside the coverage, the wartime coast inside. The coverage's edge crosses the
+  shore in two places, and at each it tapers from one coast to the other along the shore, so there is no step: at
+  Oppama's point, from today's quay to the 1945 shore 10 m behind it over 230 m; south-west of Kurihama, where the
+  sheet's beach lies 20 m out from today's, over 400 m. Where the edge parts land from sea (the tapers), the builder
+  draws it as coast; where both sides are land, OpenStreetMap's land reaches 3 m inside so no hairline of sea shows.
+  Elsewhere the edge runs over land or open water that both agree on.
+- **What it shows that today's coast doesn't** at Kure: the harbour without the fills at the shipyard west of the
+  arsenal, along the waterfront north of it and at Nabe, and the Ondo strait wider by the strips filled along both
+  shores. At Yokosuka: the naval yard's basins and dry docks open to the harbour
+  as built, the yard's filled point at Kitsunebana and Kirigasaki as the map draws it, without the fills made round it
+  since; Hemi and Yokosuka-ko without the later quays; the Yasuura and Otsu shore before its later fills; the
+  Oppama naval air station on its own fill, without the car plant's beyond; Nagaura and Taura's coves; Uraga's
+  harbour and dockyard, and Kurihama's bay before its later port and power station. The trestle piers of the torpedo
+  station and other piers narrower than about 5 m are not held by the trace.
+- **Kure:** the Army Map Service's Japan 1:50,000 (AMS L775, "Southern Honshu"), sheet 4649 IV, Kure; Type C
+  (AMS 1), 1946, compiled in 1945 from aerial photographs of 1945 (its notes cite a "Japan City Plan, 1:12,500, Kure,
+  1945" among its sources), the Tokyo datum, corners printed at 132°30'10.4" to 132°45'10.4" E, 34°10' to 34°20' N;
+  water tinted blue. The scan: `http://maps.lib.utexas.edu/maps/ams/southern_honshu/txu-pclmaps-oclc-6614797-kure-4649-4.jpg`
+  (`https://maps.lib.utexas.edu/maps/ams/southern_honshu/`), rights as above. Nothing finer is online: the city plan
+  it cites is on neither the University of Texas's nor Princeton's lists, and the city plan of Hiromachi (1:12,500)
+  covers Hiro only. Sites that could not be searched without a login or a bot check (Stanford's SearchWorks and
+  EarthWorks, the Library of Congress, UC San Diego's search) were skipped; the Australian War Memorial's copy of a
+  Kure chart is CC BY-NC, so not used.
+  - **Fit:** the sheet prints its graticule only on the neat line, so it is fitted to its four corners; the Tokyo datum
+    then puts it within 3 m east and 2 m north of OpenStreetMap's shore over Kure (that shift is applied). On shore
+    not built on since (Kurahashi's north shore, the headlands at Yoshiura and Ondo), the nearest half of the traced
+    coast lies within 9 to 12 m of today's, and the median 25 to 30 m: about 7 m a pixel, and the 1:50,000 sheet's own
+    drawing. East of Hiro the sheet drifts to 40 to 57 m east of today's coast, but none of that is used.
+  - **Coverage** (`include`): Kure-ko from the headland south of Yoshiura round the naval base, the arsenal, Nabe and
+    the Ondo strait (both its shores), where the shore has been filled out since: up to a kilometre at the shipyard
+    west of the arsenal, and in strips along the strait. Elsewhere, at Etajima's shore facing Kure, Kurahashi's other
+    shores, the Hayase strait and Hashirajima's islands, the sheet and today's coast agree to within its error (fills
+    no bigger than a quay), so OpenStreetMap's, the same shore drawn closer, is kept.
+  - **Cleaned by hand:** open water west of Kure-ko whose tint has faded on the scan to near white (the trace took
+    the patches for land) is filled as water; two piers off the shipbuilding yard, drawn in outline on pilings, are
+    written in as land. The arsenal's dry docks and building slips are not drawn on a 1:50,000 sheet (its buildings
+    fill the yard), so the chart has none at Kure; the basins and slips the sheet does show between its quays are
+    traced. Narrow piers elsewhere in the harbour are lost at this scale.
+  - **Joins:** the coverage's edge reaches the shore at four places where the two coasts meet within a few metres: the
+    headland south of Yoshiura, Kurahashi's north-west tip, Kurahashi's east shore south of the strait, and the Kure
+    shore east of the strait.
+- **Licence of the files:** the wartime tiles are kept apart, in `public/world/wartime/` with their own
+  `README.TXT`, and hold nothing from OpenStreetMap; OpenStreetMap's tiles hold nothing from the wartime maps
+  (the join's strokes along the coverage's edge, worked out from both, are with OpenStreetMap's). The land mask's
+  finer level is one file under the ODbL whose cells inside a coverage come from the wartime coast (public domain,
+  which the ODbL allows in a Derivative Database), as its README says.
 
 ## The sea floor and the heights of the land
 

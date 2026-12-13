@@ -75,6 +75,7 @@ const AREAS: (Box & { name: string })[] = [
  * area inside which it replaces OpenStreetMap's) and its cut (where OpenStreetMap's land is cut away).
  */
 const WARTIME = [
+  'scripts/wartime/kure-1945.geojson',
   'scripts/wartime/yokosuka-1945.geojson',
 ]
 /** How far inside an area's edge the chart blends GSHHG's coast into this one, in degrees. */
