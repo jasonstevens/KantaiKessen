@@ -293,6 +293,17 @@ const SOURCES: Record<string, Source> = {
       { name: 'dark', tone: 80, side: 'below', minArea: 60 },
     ],
   },
+  bogue: {
+    file: 'bogue-fm-30-50-1943.jpg',
+    blur: 1,
+    paper: 180,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 180, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   brooklyn: {
     file: 'brooklyn-fm-30-50.jpg',
     blur: 1,

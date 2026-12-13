@@ -20,6 +20,7 @@ import { baltimore } from './baltimore.ts'
 import { bellona } from './bellona.ts'
 import { benson } from './benson.ts'
 import { bismarck } from './bismarck.ts'
+import { bogue } from './bogue.ts'
 import { brooklyn } from './brooklyn.ts'
 import { buckley } from './buckley.ts'
 import { casablanca } from './casablanca.ts'
@@ -175,6 +176,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   benham: gridley,
   benson,
   bismarck,
+  bogue,
   brooklyn,
   buckley,
   caledon,
@@ -290,6 +292,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'rodney-late-1942': rodney,
   'ro-500': typeIxc,
   rudderow,
+  ruler: bogue,
   ryuho,
   ryujo,
   'saratoga-rebuilt': saratogaRebuilt,
