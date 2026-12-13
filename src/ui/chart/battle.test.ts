@@ -49,16 +49,19 @@ describe('the ships drawn close in', () => {
     }
   })
 
-  it('lie in rows at a base, in water where the chart draws the base on land', () => {
+  it('lie at a base in the water the chart draws, none on land, no two in one place, where the chart draws the base on land', () => {
     const land = island(pearl.position.lon < 0 ? pearl.position.lon + 360 : pearl.position.lon, pearl.position.lat, 0.02)
     const lonOf = (lon: number): number => (lon < 0 ? lon + 360 : lon)
     expect(isDrawnLand(land, lonOf(pearl.position.lon), pearl.position.lat)).toBe(true)
     const head = anchorageOf(pearl, land)
-    expect(distanceNmi(head, pearl.position)).toBeLessThan(10)
+    expect(distanceNmi(head, pearl.position)).toBeLessThan(2)
+    expect(isDrawnLand(land, lonOf(head.lon), head.lat)).toBe(false)
     const shown = shipsShown([], [pearl], land)
     expect(shown).toHaveLength(pearl.ships.length)
-    const dry = shown.filter(each => isDrawnLand(land, lonOf(each.position.lon), each.position.lat))
-    expect(dry.length).toBeLessThan(shown.length / 4)
+    expect(shown.filter(each => isDrawnLand(land, lonOf(each.position.lon), each.position.lat))).toEqual([])
     for (const each of shown) expect(each.baseId).toBe('pearl-harbor')
+    for (const [index, each] of shown.entries()) {
+      for (const other of shown.slice(index + 1)) expect(distanceNmi(each.position, other.position) * 1852).toBeGreaterThan(Math.min(each.ship.beamM, other.ship.beamM))
+    }
   })
 })

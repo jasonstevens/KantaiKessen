@@ -1,8 +1,8 @@
 {
   "name": "Rekata Bay",
   "position": {
-    "lat": -7.55,
-    "lon": 158.72
+    "lat": -7.5508,
+    "lon": 158.7159
   },
   "owners": [
     {
@@ -28,5 +28,6 @@
   },
   "sources": [
     "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
-  ]
+  ],
+  "notes": "Its charted position falls on land in the land mask, so ships lie 460 metres off, at the nearest open water."
 }

@@ -62,15 +62,23 @@ doc/                     design notes per area (this plan, split up), data sourc
   those with a coast in them cut into cells of 1/240° (a quarter of a nautical mile). The whole chart is at the
   finer level wherever there is a coast, so every strait a mile wide or more is open, a harbour behind a narrower
   entrance has its channel opened, and the mask agrees with the coast drawn close in to a cell.
-- **Routes** (`src/sim/world/pathfinding.ts`): A* over squares of sea in three sizes (1/4° of open ocean, a sea
-  block, a sea cell), each joined to those touching it, with the path straightened afterwards. A sketch is found
+  In the harbours and straits fought over (`data/sources.md`, "The OpenStreetMap coast") a third level from
+  OpenStreetMap's coast (ODbL) replaces GSHHG's: its own file (`public/world/osm/land-mask.bin`), laid over the
+  first at load (`createLandMask(mask, fine)`), re-deciding those areas' blocks and cells from OSM's coast and
+  cutting each cell the coast passes through into 8 by 8 fine cells of 1/1920° (about 58 m). The two files stay
+  apart, each under its own licence, inside an area everything from OSM and outside nothing. Water in an area not
+  joined to the sea outside it is written in as land, so the waters the first level shut stay shut.
+- **Routes** (`src/sim/world/pathfinding.ts`): A* over squares of sea in four sizes (1/4° of open ocean, a sea
+  block, a sea cell, and in the areas of the finer level a fine cell of a cut cell), each joined to those touching
+  it, with the path straightened afterwards. Squares are counted in fine cells, so the four sizes share one grid. A sketch is found
   first, with each water of a coast block as one step, and the cell-by-cell search keeps to the blocks along it;
   if that corridor fails it searches everywhere. On 120 random voyages through the island belt the corridor's
   routes were within about 1% of the exhaustive search's, in a quarter of the time. Which water is joined to the
   open ocean is worked out once, so a destination on shut-in water is refused at once. Not yet cached between bases.
   What a search knows of the nodes it touches is kept in a table by node, not an array a node, which at the
   quarter-mile cells would take hundreds of megabytes.
-  A leg is clear water when every cell of the mask it enters is sea, walked near a coast as half-mile chords of the
+  A leg is clear water when every cell of the mask it enters is sea (and, through a cut cell, every fine cell),
+  walked near a coast as half-mile chords of the
   great circle a force sails, so it can't clip a cell's corner between them; a line through the corner of a cell
   counts both cells beside it. A task force sails only along such legs, so its position is never on land.
 - **No ship on land** (added 13 December 2026). A force's ships out of action are drawn on their stations, fitted to

@@ -15,6 +15,7 @@
     "build:ballistics": "node scripts/ballistics.ts",
     "build:land": "node scripts/buildLand.ts",
     "build:logo": "node scripts/buildLogo.ts",
+    "build:osm": "node scripts/buildOsmCoast.ts",
     "build:plans": "node scripts/tracePlan.ts",
     "build:relief": "node scripts/buildRelief.ts",
     "build:silhouettes": "node scripts/traceSilhouettes.ts",

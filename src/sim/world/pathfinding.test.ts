@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import { CHART_NORTH, CHART_SOUTH } from './extent.ts'
 import { type Position, distanceNmi, samplePath } from './geometry.ts'
-import { CELLS_PER_BLOCK, CELL_COLS, CELL_ROWS, cellCentre, cellCol, cellIsLand, cellRow, createLandMask, isLand, packLandMask, segmentIsClear } from './landMask.ts'
+import { BLOCKS_PER_DEGREE, CELLS_PER_BLOCK, CELL_COLS, CELL_ROWS, FINE_PER_CELL, FINE_PER_DEGREE, type LandMask, cellCentre, cellCol, cellIsCut, cellIsLand, cellRow, createLandMask, isLand, packFineLevel, packLandMask, segmentIsClear } from './landMask.ts'
 import { findRoute, isOpenSea, routeLengthNmi } from './pathfinding.ts'
 import { loadWorld } from './testWorld.ts'
 
-const { mask } = loadWorld()
+const { mask, data } = loadWorld()
 
 const offOahu = { lat: 21.0, lon: -158.0 }
 const offTokyoBay = { lat: 34.5, lon: 140.2 }
@@ -134,6 +134,86 @@ describe('routes by sea', () => {
     expect(performance.now() - before).toBeLessThan(50)
     // Inside the lagoon a ship can still move about.
     expect(findRoute(ringed, lagoon, cellCentre(col0 - 3, row0 - 3))).toBeDefined()
+  })
+
+  /** A lagoon 280 fine cells across ringed by land 20 thick, in an area of the finer level three blocks square, with a gap in its ring as wide as asked. */
+  function finerLagoon(gap: number): { small: LandMask; lagoon: Position; outside: Position; wall: Position } {
+    const blockCol = Math.floor((210 - 15) * BLOCKS_PER_DEGREE)
+    const blockRow = Math.floor((70 - 10) * BLOCKS_PER_DEGREE)
+    const side = 3 * CELLS_PER_BLOCK * FINE_PER_CELL
+    const fine = new Uint8Array(Math.ceil((side * side) / 8))
+    for (let row = 100; row < 380; row++) {
+      for (let col = 100; col < 380; col++) {
+        const inWall = row < 120 || row >= 360 || col < 120 || col >= 360
+        if (!inWall || (row < 120 && col >= 240 && col < 240 + gap)) continue
+        fine[(row * side + col) >> 3]! |= 1 << ((row * side + col) & 7)
+      }
+    }
+    const small = createLandMask(packLandMask(new Uint8Array(Math.ceil((CELL_COLS * CELL_ROWS) / 8))), packFineLevel([{ blockCol, blockRow, blockCols: 3, blockRows: 3, fine }]))
+    const at = (col: number, row: number): Position => ({ lat: 70 - (blockRow * CELLS_PER_BLOCK * FINE_PER_CELL + row + 0.5) / FINE_PER_DEGREE, lon: 15 + (blockCol * CELLS_PER_BLOCK * FINE_PER_CELL + col + 0.5) / FINE_PER_DEGREE - 360 })
+    return { small, lagoon: at(240, 240), outside: at(240, 40), wall: at(200, 110) }
+  }
+
+  it('threads a channel narrower than a cell where the finer level cuts the coast', () => {
+    const { small, lagoon, outside, wall } = finerLagoon(2)
+    expect(isLand(small, wall.lat, wall.lon)).toBe(true)
+    expect(isLand(small, lagoon.lat, lagoon.lon)).toBe(false)
+    expect(cellIsCut(small, cellCol(wall.lon), cellRow(wall.lat))).toBe(false)
+    expect(isOpenSea(small, lagoon)).toBe(true)
+    const route = findRoute(small, outside, lagoon)
+    expect(route).toBeDefined()
+    let previous = outside
+    for (const waypoint of route!) {
+      expect(segmentIsClear(small, previous, waypoint)).toBe(true)
+      for (const point of samplePath(previous, waypoint, 0.01)) expect(isLand(small, point.lat, point.lon)).toBe(false)
+      previous = waypoint
+    }
+    // Through the gap, 2 fine cells (about 116 metres) wide.
+    expect(routeLengthNmi(outside, route!)).toBeLessThan(distanceNmi(outside, lagoon) * 1.2)
+  })
+
+  it('keeps a water shut in by the finer level shut', () => {
+    const { small, lagoon, outside } = finerLagoon(0)
+    expect(isOpenSea(small, lagoon)).toBe(false)
+    expect(findRoute(small, outside, lagoon)).toBeUndefined()
+    expect(segmentIsClear(small, outside, lagoon)).toBe(false)
+  })
+
+  // As `scripts/buildLand.ts` shut and opened them, with the finer level over it (`scripts/buildOsmCoast.ts`).
+  const waters: [string, number, number, boolean][] = [
+    ['the Caribbean', -75, 15, false],
+    ['the Gulf of Mexico', -90, 25, false],
+    ['Hudson Bay', -85, 60, false],
+    ['the Atlantic off the United States', -72, 35, false],
+    ['the Atlantic off Argentina', -67, -46, false],
+    ['the Mediterranean', 20, 35, false],
+    ['the Black Sea', 34, 43, false],
+    ['the Baltic', 20, 58, false],
+    ['the Caspian', 51, 42, false],
+    ['the Pacific off Panama', -79.5, 8.5, true],
+    ['the approach to Cape Horn', -66.2, -57, true],
+    ['the Atlantic off the Cape of Good Hope', 17, -36, true],
+    ['the Indian Ocean', 70, -10, true],
+    ['the Red Sea', 38.5, 20, true],
+    ['the Persian Gulf', 51, 27, true],
+  ]
+
+  it.each(waters)('keeps %s as the land mask was built, open or shut', (_name, lon, lat, open) => {
+    expect(isLand(mask, lat, lon) ? false : isOpenSea(mask, { lat, lon })).toBe(open)
+  })
+
+  // Each harbour whose entrance is traced (`doc/data/sources.md`, "Harbour entrances").
+  const channels = Object.values(data.bases).filter(base => base.channel).map(base => [base.name, base.channel!] as const)
+
+  it.each(channels)('keeps the entrance to %s open', (_name, channel) => {
+    const from = channel[0]!
+    const to = channel.at(-1)!
+    let length = 0
+    for (let at = 1; at < channel.length; at++) length += distanceNmi(channel[at - 1]!, channel[at]!)
+    const route = findRoute(mask, from, to)
+    expect(route).toBeDefined()
+    expectAtSea(from, route!)
+    expect(routeLengthNmi(from, route!)).toBeLessThan(length * 1.3 + 0.2)
   })
 
   it('refuses a destination on land', () => {

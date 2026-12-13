@@ -9,6 +9,12 @@ import { type Position, distanceNmi, interpolate } from './geometry.ts'
  *
  * Built by `scripts/buildLand.ts` from GSHHG's full resolution, the coast the chart draws close in: a cell is land if
  * its centre is inside a polygon or the coast passes through it.
+ *
+ * In the confined waters and harbours OpenStreetMap's coast is drawn (`scripts/buildOsmCoast.ts`), the mask is that
+ * coast's, read from a file of its own laid over GSHHG's: there each block and cell is worked out again, and a cell
+ * the coast passes through is cut again into eight by eight fine cells of 1/1920° (about 58 metres), so a loch or a
+ * channel a few hundred metres wide is open. Such a cell counts as land wherever only whole cells are looked at, and
+ * `isLand` and `segmentIsClear` look into its fine cells.
  */
 export const BLOCKS_PER_DEGREE = 12
 /** Cells along each side of a block. */
@@ -19,6 +25,11 @@ export const BLOCK_ROWS = (CHART_NORTH - CHART_SOUTH) * BLOCKS_PER_DEGREE
 export const BLOCK_COUNT = BLOCK_COLS * BLOCK_ROWS
 export const CELL_COLS = BLOCK_COLS * CELLS_PER_BLOCK
 export const CELL_ROWS = BLOCK_ROWS * CELLS_PER_BLOCK
+/** Fine cells along each side of a cell cut again (OpenStreetMap's areas). */
+export const FINE_PER_CELL = 8
+export const FINE_PER_DEGREE = CELLS_PER_DEGREE * FINE_PER_CELL
+/** Fine cells in a cell cut again: one bit each, eight bytes. */
+export const FINE_IN_CELL = FINE_PER_CELL * FINE_PER_CELL
 
 /** What `LandMask.blocks` holds for a block that is all sea, and for one that is all land. */
 export const SEA_BLOCK = -1
@@ -37,6 +48,17 @@ export interface LandMask {
   cells: Uint8Array
   /** For each coast block in turn, which block it is. */
   coastBlocks: Int32Array
+  /**
+   * For each coast block, where its cells' numbers among the cut cells start in `cutOf`, or -1 if none of its cells
+   * is cut. A cut cell is set in `cells` as land.
+   */
+  cutStart: Int32Array
+  /** For each cell of a coast block with cut cells, 400 to a block, its number among the cut cells or -1. */
+  cutOf: Int32Array
+  /** For each cut cell, its coast block's number times 400 plus its place in the block. */
+  cutCells: Int32Array
+  /** For each cut cell, eight bytes, one a row of its fine cells from the north, a set bit land. */
+  fine: Uint8Array
 }
 
 /**
@@ -76,27 +98,235 @@ export function packLandMask(allCells: Uint8Array): Uint8Array {
   return file
 }
 
-/** Reads a mask from its file's bytes. */
-export function createLandMask(file: Uint8Array): LandMask {
+/** "KKF1": the first four bytes of the finer level's file (`scripts/buildOsmCoast.ts`). */
+
+const FINE_MAGIC = 0x31464b4b
+const CELL_STATE_BYTES = Math.ceil(CELLS_IN_BLOCK / 4)
+
+/**
+ * An area of the finer level as its builder works it out: its first block's column and row and its size in blocks,
+ * and a bit for each of its fine cells, row by row from its north-west, a set bit land.
+ */
+export interface FineArea {
+  blockCol: number
+  blockRow: number
+  blockCols: number
+  blockRows: number
+  fine: Uint8Array
+}
+
+/**
+ * Packs the finer level's file, little-endian: "KKF1", the number of areas; for each, its first block's column and row
+ * and its size in blocks; then for each area two bits a block (0 sea, 1 land, 2 coast), then for each coast block two
+ * bits a cell (0 sea, 1 land, 2 cut into fine cells), then for each cut cell a byte a row of its fine cells from the
+ * north, a bit a fine cell from the west.
+ */
+export function packFineLevel(areas: readonly FineArea[]): Uint8Array {
+  const header = new DataView(new ArrayBuffer(8 + areas.length * 16))
+  header.setUint32(0, FINE_MAGIC, true)
+  header.setUint32(4, areas.length, true)
+  areas.forEach((area, index) => {
+    header.setUint32(8 + index * 16, area.blockCol, true)
+    header.setUint32(12 + index * 16, area.blockRow, true)
+    header.setUint32(16 + index * 16, area.blockCols, true)
+    header.setUint32(20 + index * 16, area.blockRows, true)
+  })
+  const parts: Uint8Array[] = [new Uint8Array(header.buffer)]
+  const finePerBlock = CELLS_PER_BLOCK * FINE_PER_CELL
+  for (const area of areas) {
+    const cols = area.blockCols * finePerBlock
+    const isSet = (col: number, row: number): boolean => {
+      const at = row * cols + col
+      return ((area.fine[at >> 3] as number) & (1 << (at & 7))) !== 0
+    }
+    const blockStates = new Uint8Array(Math.ceil((area.blockCols * area.blockRows) / 4))
+    const cellStates: number[] = []
+    const fineBytes: number[] = []
+    for (let blockRow = 0; blockRow < area.blockRows; blockRow++) {
+      for (let blockCol = 0; blockCol < area.blockCols; blockCol++) {
+        const states = new Uint8Array(CELLS_IN_BLOCK)
+        const cut: number[] = []
+        let sea = 0
+        let land = 0
+        for (let y = 0; y < CELLS_PER_BLOCK; y++) {
+          for (let x = 0; x < CELLS_PER_BLOCK; x++) {
+            const bytes = [0, 0, 0, 0, 0, 0, 0, 0]
+            let count = 0
+            for (let fy = 0; fy < FINE_PER_CELL; fy++) {
+              for (let fx = 0; fx < FINE_PER_CELL; fx++) {
+                if (!isSet(blockCol * finePerBlock + x * FINE_PER_CELL + fx, blockRow * finePerBlock + y * FINE_PER_CELL + fy)) continue
+                count++
+                bytes[fy] = (bytes[fy] as number) | (1 << fx)
+              }
+            }
+            const state = count === 0 ? 0 : count === FINE_IN_CELL ? 1 : 2
+            states[y * CELLS_PER_BLOCK + x] = state
+            if (state === 0) sea++
+            else if (state === 1) land++
+            else cut.push(...bytes)
+          }
+        }
+        const block = blockRow * area.blockCols + blockCol
+        const blockState = sea === CELLS_IN_BLOCK ? 0 : land === CELLS_IN_BLOCK ? 1 : 2
+        blockStates[block >> 2] = (blockStates[block >> 2] as number) | (blockState << ((block & 3) * 2))
+        if (blockState !== 2) continue
+        const packed = new Array<number>(CELL_STATE_BYTES).fill(0)
+        states.forEach((state, at) => {
+          packed[at >> 2] = (packed[at >> 2] as number) | (state << ((at & 3) * 2))
+        })
+        cellStates.push(...packed)
+        fineBytes.push(...cut)
+      }
+    }
+    // Blocks' states, then every coast block's cells, then every cut cell's fine cells, as `readFineLevel` reads them.
+    parts.push(blockStates, Uint8Array.from(cellStates), Uint8Array.from(fineBytes))
+  }
+  const file = new Uint8Array(parts.reduce((sum, part) => sum + part.length, 0))
+  let at = 0
+  for (const part of parts) {
+    file.set(part, at)
+    at += part.length
+  }
+  return file
+}
+
+/** What the finer level's file says of a block of its areas. */
+interface FineBlock {
+  state: number
+  /** For a coast block, two bits a cell (0 sea, 1 land, 2 cut), and its cut cells' fine bits in order. */
+  cells?: Uint8Array
+  fine?: Uint8Array
+}
+
+/** Reads the finer level's file: the blocks of its areas by number. */
+function readFineLevel(file: Uint8Array): Map<number, FineBlock> {
+  const view = new DataView(file.buffer, file.byteOffset, file.byteLength)
+  if (file.length < 8 || view.getUint32(0, true) !== FINE_MAGIC) throw new Error('This is not the finer level of a land mask.')
+  const areas = view.getUint32(4, true)
+  const boxes: { col: number; row: number; cols: number; rows: number }[] = []
+  for (let area = 0; area < areas; area++) boxes.push({ col: view.getUint32(8 + area * 16, true), row: view.getUint32(12 + area * 16, true), cols: view.getUint32(16 + area * 16, true), rows: view.getUint32(20 + area * 16, true) })
+  const blocks = new Map<number, FineBlock>()
+  let at = 8 + areas * 16
+  for (const box of boxes) {
+    const count = box.cols * box.rows
+    const states = file.subarray(at, at + Math.ceil(count / 4))
+    at += states.length
+    const coast: { block: number; cells: Uint8Array; cut: number }[] = []
+    for (let index = 0; index < count; index++) {
+      const state = ((states[index >> 2] as number) >> ((index & 3) * 2)) & 3
+      const block = (box.row + Math.floor(index / box.cols)) * BLOCK_COLS + box.col + (index % box.cols)
+      blocks.set(block, { state })
+      if (state === 2) coast.push({ block, cells: new Uint8Array(0), cut: 0 })
+    }
+    for (const each of coast) {
+      each.cells = file.subarray(at, at + CELL_STATE_BYTES)
+      at += CELL_STATE_BYTES
+      for (let cell = 0; cell < CELLS_IN_BLOCK; cell++) if ((((each.cells[cell >> 2] as number) >> ((cell & 3) * 2)) & 3) === 2) each.cut++
+    }
+    for (const each of coast) {
+      const fine = file.subarray(at, at + each.cut * FINE_IN_CELL / 8)
+      at += fine.length
+      blocks.set(each.block, { state: 2, cells: each.cells, fine })
+    }
+  }
+  if (at !== file.length) throw new Error('The finer level of the land mask is the wrong length.')
+  return blocks
+}
+
+/**
+ * Reads a mask from its file's bytes, and the finer level's in OpenStreetMap's areas if given: there it takes the
+ * place of GSHHG's blocks and cells.
+ */
+export function createLandMask(file: Uint8Array, fineFile?: Uint8Array): LandMask {
   const header = new DataView(file.buffer, file.byteOffset, file.byteLength)
   if (file.length < HEADER_BYTES || header.getUint32(0) !== MAGIC) throw new Error('This is not a land mask file.')
   if (header.getUint32(4) !== BLOCK_COLS || header.getUint32(8) !== BLOCK_ROWS) throw new Error('The land mask is for another chart.')
   const coastCount = header.getUint32(12)
   const statesLength = Math.ceil(BLOCK_COUNT / 4)
   if (file.length !== HEADER_BYTES + statesLength + coastCount * BYTES_PER_BLOCK) throw new Error('The land mask file is cut short.')
+  const baseCells = file.subarray(HEADER_BYTES + statesLength)
+  const finer = fineFile ? readFineLevel(fineFile) : new Map<number, FineBlock>()
   const blocks = new Int32Array(BLOCK_COUNT)
-  const coastBlocks = new Int32Array(coastCount)
-  let coast = 0
+  const coastBlocks: number[] = []
+  const cellChunks: Uint8Array[] = []
+  const cutStart: number[] = []
+  const cutOf: number[] = []
+  const cutCells: number[] = []
+  const fineChunks: Uint8Array[] = []
+  let baseCoast = 0
   for (let block = 0; block < BLOCK_COUNT; block++) {
-    const state = ((file[HEADER_BYTES + (block >> 2)] as number) >> ((block & 3) * 2)) & 3
-    if (state === 2) {
-      coastBlocks[coast] = block
-      blocks[block] = coast++
-    } else {
+    const baseState = ((file[HEADER_BYTES + (block >> 2)] as number) >> ((block & 3) * 2)) & 3
+    const own = baseState === 2 ? baseCoast++ : -1
+    const fine = finer.size > 0 ? finer.get(block) : undefined
+    const state = fine ? fine.state : baseState
+    if (state !== 2) {
       blocks[block] = state === 0 ? SEA_BLOCK : LAND_BLOCK
+      continue
     }
+    const coast = coastBlocks.length
+    blocks[block] = coast
+    coastBlocks.push(block)
+    if (!fine) {
+      cellChunks.push(baseCells.subarray(own * BYTES_PER_BLOCK, (own + 1) * BYTES_PER_BLOCK))
+      cutStart.push(-1)
+      continue
+    }
+    const bits = new Uint8Array(BYTES_PER_BLOCK)
+    const states = fine.cells as Uint8Array
+    let start = -1
+    for (let cell = 0; cell < CELLS_IN_BLOCK; cell++) {
+      const cellState = ((states[cell >> 2] as number) >> ((cell & 3) * 2)) & 3
+      if (cellState !== 0) bits[cell >> 3] = (bits[cell >> 3] as number) | (1 << (cell & 7))
+      if (cellState !== 2) continue
+      if (start === -1) {
+        start = cutOf.length
+        for (let each = 0; each < CELLS_IN_BLOCK; each++) cutOf.push(-1)
+      }
+      cutOf[start + cell] = cutCells.length
+      cutCells.push(coast * CELLS_IN_BLOCK + cell)
+    }
+    cutStart.push(start)
+    cellChunks.push(bits)
+    if (fine.fine && fine.fine.length > 0) fineChunks.push(fine.fine)
   }
-  return { blocks, cells: file.slice(HEADER_BYTES + statesLength), coastBlocks }
+  const cells = new Uint8Array(coastBlocks.length * BYTES_PER_BLOCK)
+  cellChunks.forEach((chunk, index) => cells.set(chunk, index * BYTES_PER_BLOCK))
+  const fine = new Uint8Array(cutCells.length * (FINE_IN_CELL / 8))
+  let at = 0
+  for (const chunk of fineChunks) {
+    fine.set(chunk, at)
+    at += chunk.length
+  }
+  if (at !== fine.length) throw new Error('The finer level of the land mask does not match its cells.')
+  return { blocks, cells, coastBlocks: Int32Array.from(coastBlocks), cutStart: Int32Array.from(cutStart), cutOf: Int32Array.from(cutOf), cutCells: Int32Array.from(cutCells), fine }
+}
+
+/** A coast cell's number among the cut cells, or -1 if it isn't cut. */
+export function cutCellOf(mask: LandMask, coast: number, x: number, y: number): number {
+  const start = mask.cutStart[coast] as number
+  return start === -1 ? -1 : (mask.cutOf[start + y * CELLS_PER_BLOCK + x] as number)
+}
+
+/** Whether a fine cell of a cut cell is land, by the cut cell's number and the fine cell's place within it. */
+export function fineIsLand(mask: LandMask, cut: number, x: number, y: number): boolean {
+  return ((mask.fine[cut * 8 + y] as number) & (1 << x)) !== 0
+}
+
+/** Whether a fine cell, by its column and row on the chart's grid of fine cells, is land. Off the chart is land. */
+export function fineCellIsLand(mask: LandMask, col: number, row: number): boolean {
+  if (col < 0 || row < 0) return true
+  const cellCol0 = Math.floor(col / FINE_PER_CELL)
+  const cellRow0 = Math.floor(row / FINE_PER_CELL)
+  if (cellCol0 >= CELL_COLS || cellRow0 >= CELL_ROWS) return true
+  const blockCol = Math.floor(cellCol0 / CELLS_PER_BLOCK)
+  const blockRow = Math.floor(cellRow0 / CELLS_PER_BLOCK)
+  const block = mask.blocks[blockRow * BLOCK_COLS + blockCol] as number
+  if (block < 0) return block === LAND_BLOCK
+  const x = cellCol0 - blockCol * CELLS_PER_BLOCK
+  const y = cellRow0 - blockRow * CELLS_PER_BLOCK
+  if (!coastCellIsLand(mask, block, x, y)) return false
+  const cut = cutCellOf(mask, block, x, y)
+  return cut === -1 || fineIsLand(mask, cut, col - cellCol0 * FINE_PER_CELL, row - cellRow0 * FINE_PER_CELL)
 }
 
 /** The cell column and row of a position; either may be off the chart. */
@@ -136,9 +366,31 @@ export function cellIsLand(mask: LandMask, col: number, row: number): boolean {
   return coastCellIsLand(mask, block, col - blockCol * CELLS_PER_BLOCK, row - blockRow * CELLS_PER_BLOCK)
 }
 
-/** Whether a position is land. */
+/** Whether a cell is cut into fine cells (OpenStreetMap's areas), part land and part sea. */
+export function cellIsCut(mask: LandMask, col: number, row: number): boolean {
+  if (col < 0 || col >= CELL_COLS || row < 0 || row >= CELL_ROWS) return false
+  const blockCol = Math.floor(col / CELLS_PER_BLOCK)
+  const blockRow = Math.floor(row / CELLS_PER_BLOCK)
+  const block = mask.blocks[blockRow * BLOCK_COLS + blockCol] as number
+  return block >= 0 && cutCellOf(mask, block, col - blockCol * CELLS_PER_BLOCK, row - blockRow * CELLS_PER_BLOCK) !== -1
+}
+
+/** The fine cell column and row of a position. */
+export function fineCol(lon: number): number {
+  return Math.floor((chartLon(lon) - CHART_WEST) * FINE_PER_DEGREE)
+}
+
+export function fineRow(lat: number): number {
+  return Math.floor((CHART_NORTH - lat) * FINE_PER_DEGREE)
+}
+
+/** Whether a position is land: by its fine cell where its cell is cut. */
 export function isLand(mask: LandMask, lat: number, lon: number): boolean {
-  return cellIsLand(mask, cellCol(lon), cellRow(lat))
+  const col = cellCol(lon)
+  const row = cellRow(lat)
+  if (!cellIsLand(mask, col, row)) return false
+  if (!cellIsCut(mask, col, row)) return true
+  return fineCellIsLand(mask, fineCol(lon), fineRow(lat))
 }
 
 /** A line crossing within this much of a grid corner (in squares) is taken to pass through the corner itself. */
@@ -201,13 +453,29 @@ function gridY(position: Position): number {
   return (CHART_NORTH - position.lat) * CELLS_PER_DEGREE
 }
 
-const cellLand = (mask: LandMask) => (col: number, row: number): boolean => cellIsLand(mask, col, row)
+/**
+ * Whether a straight piece of a chord touches land on the grid of cells, looking into cut cells' fine cells: whole
+ * cells first, and only if the piece enters a cut cell, the whole piece again on the grid of fine cells.
+ */
+function pieceTouches(mask: LandMask, x0: number, y0: number, x1: number, y1: number): boolean {
+  let cut = false
+  const land = lineTouches(x0, y0, x1, y1, (col, row) => {
+    if (!cellIsLand(mask, col, row)) return false
+    if (cellIsCut(mask, col, row)) {
+      cut = true
+      return false
+    }
+    return true
+  })
+  if (land) return true
+  if (!cut) return false
+  return lineTouches(x0 * FINE_PER_CELL, y0 * FINE_PER_CELL, x1 * FINE_PER_CELL, y1 * FINE_PER_CELL, (col, row) => fineCellIsLand(mask, col, row))
+}
 
 /** Whether the great circle between two positions stays on water. */
 export function segmentIsClear(mask: LandMask, from: Position, to: Position): boolean {
   const nmi = distanceNmi(from, to)
   const steps = Math.max(1, Math.ceil(nmi / CHORD_NMI))
-  const landAt = cellLand(mask)
   let previous = from
   for (let step = 1; step <= steps; step++) {
     const point = step === steps ? to : interpolate(from, to, step / steps)
@@ -218,7 +486,7 @@ export function segmentIsClear(mask: LandMask, from: Position, to: Position): bo
       let near = previous
       for (let part = 1; part <= fine; part++) {
         const next = part === fine ? point : interpolate(from, to, (step - 1 + part / fine) / steps)
-        if (lineTouches(gridX(near), gridY(near), gridX(next), gridY(next), landAt)) return false
+        if (pieceTouches(mask, gridX(near), gridY(near), gridX(next), gridY(next))) return false
         near = next
       }
     }

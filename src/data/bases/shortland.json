@@ -1,8 +1,8 @@
 {
   "name": "Shortland Islands (Faisi)",
   "position": {
-    "lat": -7.0729,
-    "lon": 155.8688
+    "lat": -7.0727,
+    "lon": 155.8664
   },
   "owners": [
     {
@@ -24,5 +24,5 @@
   "sources": [
     "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
   ],
-  "notes": "Its charted position falls on land in the land mask, so ships lie 350 metres off, at the nearest open water."
+  "notes": "Its charted position falls on land in the land mask, so ships lie 500 metres off, at the nearest open water."
 }

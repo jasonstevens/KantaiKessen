@@ -245,9 +245,13 @@ From 1,500 pixels to a degree every ship of the side's is drawn from above, to s
   `doc/simulation/engagements.md`, "Formations"), each with her wake
   while it is under way. A selected task force's ships are in the selection colour; a click on one opens her
   panel.
-- **In port** a base's ships lie in rows, bows north, in the nearest water the chart draws that has room for
-  them: eight to a row, or more for a large fleet. The record has no berths, so the rows are for the eye only.
-  A click on one opens the base.
+- **In port** a base's ships lie in the harbour the chart draws (`src/ui/chart/berths.ts`): the biggest first, each
+  at the free water nearest the base by water, alongside the shore where it runs, heading along it, none over
+  another or over the land. At Pearl Harbor that is the navy yard, round Ford Island and up the lochs. The land
+  judged is the chart's own, OpenStreetMap's coast where the chart draws it (below, "The OpenStreetMap coast")
+  and GSHHG's elsewhere, on a grid of 12 m out to 6 km from the base, worked out again when the ships or the
+  coast loaded there change. The record has no berths, so they are for the eye only. A click on one opens the
+  base.
 - **Her picture** (`src/ui/chart/ships/`), from 24 pixels of length: she is drawn from a record of her parts,
   each with its height, so each throws its shadow on the decks below it and on the sea, its edges catch or lose
   the sun, and her decks show their planking or steel. The sun is the real one for the time and place, never
@@ -459,12 +463,44 @@ chart alike, adding no detail; the land mask and where ships can go don't change
   20 m), and no GSHHG point more than 42 m from the curve; the land is 0.0008% less in all. Every island stays one; the
   smallest lose most (a three-point islet of 1,300 m², the least, keeps 65% of its area). The ten traced harbour
   channels are as clear of the curved land as of GSHHG's, within 8 m either way.
-- **Drawing only:** the land mask, routes and where ships lie at a base (`anchorageOf`, which still judges by GSHHG's
-  own polygons) are unchanged, and so are the tiles' files.
+- **Drawing only:** the land mask, routes and where ships lie at a base (`berths.ts`, which judges by the
+  polygons, not the curves) are unchanged, and so are the tiles' files.
 - The builder's calls, not the user's: corner curves rather than a spline through every point (which bulges a
   quay's long sides); curving in the browser as tiles are drawn rather than in the build (the same downloads, where
   curving every tile for the closest zoom in the build would have made them several times larger); the 40 m and
   230 m; the zoom steps and pieces.
+
+## The OpenStreetMap coast (13 December 2026)
+
+The user asked for "targeted improvements" to the coast at "Pearl Harbour, Yokosuka, Tokyo Bay, etc", with a source
+credit but not on screen ("I'm okay with a source credit. I just don't want to put it on screen. I don't want to have
+to have a fucking OpenStreetMap credit in the bottom right corner"), and approved the plan ("Yeah sounds good"):
+OpenStreetMap's coast, to about 10 m, as a finer level above GSHHG's full level close in, in the confined waters and
+main harbours, with the land mask rebuilt there from it and the credit in the Field Manual.
+
+- **Where** (`AREAS` in `scripts/buildOsmCoast.ts`; source, date and sizes in `doc/data/sources.md`, "The
+  OpenStreetMap coast"): 22 areas, boxes on the mask's grid of 1/12°, covering Pearl Harbor and Oahu, Tokyo Bay and
+  Yokosuka, Kure, Hashirajima and the Inland Sea (to Osaka and Kobe), Sasebo, Maizuru, Truk, Rabaul, the Solomons
+  (Bougainville and the Shortlands to Guadalcanal, Tulagi and the Russells), Singapore and the Johor Strait, Manila Bay
+  with Cavite, Corregidor and Subic, Leyte Gulf and Surigao Strait, the Sunda, Bali and Lombok Straits, the Makassar
+  Strait with Balikpapan, Surabaya's approaches, Tarakan, and the harbours with a traced channel: Balboa, Pago Pago,
+  Puget Sound, San Diego, San Francisco and Trincomalee.
+- **When it is drawn** (`OSM_FROM`, `OSM_FULL` in `src/ui/chart/land.ts`): from 700 pixels to a degree, fading in over
+  GSHHG's full level until 1,400, where it alone is drawn; on the globe and the flat chart alike. 700 is about where
+  GSHHG's 100 to 200 m smoothing becomes visible.
+- **No seam or jump:** at an area's edge the two coasts are blended over a band 0.02° wide inside it, both drawn and
+  each faded across the band (on the globe in the mask's picture, a channel for each; on the flat chart by two
+  layers masked by the band), and the zoom fade is the same blend over the zoom. Inside the band only OSM is drawn
+  once past 1,400. The tiles are 1/4°, loaded as GSHHG's are, the whole level in view arriving before it is drawn.
+- **Not curved:** OSM's coast is drawn as it is, the corners of piers, quays and breakwaters square (the curving of
+  GSHHG's full level stays for GSHHG, which has no such detail).
+- **Where ships go** follows it there: the land mask's finer level (`doc/architecture.md`, "Land"), from this coast,
+  to about 58 m in cells the coast passes through. The ten traced harbour channels were traced again through it and
+  six bases on its land moved to the water beside (`doc/data/sources.md`).
+- **The credit** is the Field Manual's Credits page (Reference), with every outside source the game uses; nothing on
+  the chart. The OSMF's attribution guideline allows a game's credits page; the data files carry their ODbL notice
+  (`public/world/osm/README.TXT`, `LICENCE.TXT`).
+- The builder's calls, not the user's: the areas' boxes; 700 and 1,400; the 0.02° band; not curving it; the tiles' size.
 
 ## The logo (5 December 2026)
 

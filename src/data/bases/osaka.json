@@ -1,8 +1,8 @@
 {
   "name": "Osaka",
   "position": {
-    "lat": 34.62,
-    "lon": 135.4
+    "lat": 34.6195,
+    "lon": 135.3987
   },
   "owners": [
     {
@@ -20,5 +20,6 @@
   "sources": [
     "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all.",
     "Its oil and supplies are round figures from memory of the oil histories (the United States Strategic Bombing Survey's oil report among them), with no source open: UNSURE."
-  ]
+  ],
+  "notes": "Its charted position falls on land in the land mask, so ships lie 130 metres off, at the nearest open water."
 }

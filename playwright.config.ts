@@ -7,6 +7,9 @@ const baseURL = running ?? `http://localhost:${port}`
 
 export default defineConfig({
   testDir: 'e2e',
+  // A new war takes about four and a half seconds to set up in the dev server (the routes out of every base, through
+  // the harbours' finer land mask), close to the default five a test waits for it.
+  expect: { timeout: 10_000 },
   // The forces list is kept open, as "Keep the list open" has it, so a test can always reach it; the test of its folding unpins it.
   // The chart opens on the globe, but most tests click places on the flat chart, so they start there as if it had last
   // been chosen; the globe's tests choose the globe, and the test of a fresh visit starts with nothing remembered.

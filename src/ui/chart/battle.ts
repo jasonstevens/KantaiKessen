@@ -4,8 +4,8 @@ import { type BaseView, type BattleView, type EnemyMark, type FlotillaView, NO_O
 import { type Position, bearingDegrees, destination } from '../../sim/world/geometry.ts'
 import { sunAltitude, sunOverhead } from '../../sim/world/sky.ts'
 import { relativePosition } from '../../sim/combat/kinematics.ts'
-import { type Land, drawnLandAt, isDrawnLand } from './land.ts'
-import { chartLon } from '../../sim/world/extent.ts'
+import type { Land } from './land.ts'
+import { HARBOUR_DEGREES, harbourOf } from './berths.ts'
 import { paintOf } from './paint.ts'
 import { type ChartView, project } from './projection.ts'
 import { recordOf, spriteOf } from './ships/sprite.ts'
@@ -73,11 +73,6 @@ const AIRCRAFT_PIXELS = 120
 const NIGHT_DIMS = 0.3
 /** A ship out of action is named from this many pixels long. */
 const NAME_PIXELS = 24
-/** Ships in port lie in rows off the base: this many to a row, this far apart, in nautical miles. */
-const BERTHS_ACROSS = 8
-const BERTH_ACROSS_NMI = 0.08
-const BERTH_ALONG_NMI = 0.22
-const BERTHS_FROM_NMI = 0.3
 /** Nothing is drawn this many pixels beyond the edge of the chart. */
 const MARGIN_PIXELS = 150
 
@@ -219,56 +214,17 @@ export interface ShipShown {
 }
 
 /**
- * Every ship of the side's, where she is drawn close in: in action where she has steered to; out of action on
- * her station in her task force; in port in rows off the base.
- */
-/** How many ships lie in a row: eight, or enough that a large fleet's rows are about as wide as they are deep. */
-const berthsAcross = (ships: number): number => Math.max(BERTHS_ACROSS, Math.ceil(Math.sqrt(ships * (BERTH_ALONG_NMI / BERTH_ACROSS_NMI))))
-
-const anchorages = new Map<string, Position>()
-
-/**
- * Where the ships lying at a base are drawn: the head of their rows, in the nearest water the chart draws that
- * has room for them. The record has no berths, so this is for the eye only.
+ * Where the ships lying at a base are drawn from: the water nearest the base (`berths.ts`). Small craft lie beside it.
  */
 export function anchorageOf(base: BaseView, land: Land): Position {
-  // Worked out again when the fleet there has grown or shrunk by a row's worth, or finer land has loaded there.
-  const key = `${base.id}:${drawnLandAt(land, chartLon(base.position.lon), base.position.lat).key}:${Math.ceil(base.ships.length / BERTHS_ACROSS)}`
-  const known = anchorages.get(key)
-  if (known) return known
-  const across = berthsAcross(base.ships.length)
-  const deep = Math.max(1, Math.ceil(base.ships.length / across)) * BERTH_ALONG_NMI
-  const wide = across * BERTH_ACROSS_NMI
-  /** How much of the rows' ground is water, sampled four by four. */
-  const water = (head: Position): number => {
-    let clear = 0
-    for (let row = 0; row < 4; row++) {
-      for (let column = 0; column < 4; column++) {
-        const at = offset(head, 0, 0.08 - ((deep + 0.08) * row) / 3, -0.05 + ((wide + 0.05) * column) / 3)
-        if (!isDrawnLand(land, chartLon(at.lon), at.lat)) clear++
-      }
-    }
-    return clear
-  }
-  let found = offset(base.position, 0, 0, BERTHS_FROM_NMI)
-  let best = -1
-  search: for (const nmi of [0.3, 0.6, 1, 1.5, 2.5, 4, 6, 9]) {
-    for (let bearing = 0; bearing < 360; bearing += 30) {
-      // The rows are set out round the place tried, not from it.
-      const head = offset(destination(base.position, bearing, nmi), 0, deep / 2, -wide / 2)
-      const clear = water(head)
-      if (clear <= best) continue
-      best = clear
-      found = head
-      // Near the base with a corner on the shore is better than clear of it miles out.
-      if (clear >= 13) break search
-    }
-  }
-  anchorages.set(key, found)
-  return found
+  return harbourOf(base, land).head
 }
 
-export function shipsShown(taskForces: readonly TaskForceView[], bases: readonly BaseView[], land: Land): ShipShown[] {
+/**
+ * Every ship of the side's, where she is drawn close in: in action where she has steered to; out of action on
+ * her station in her task force; in port at her berth in the harbour (`berths.ts`).
+ */
+export function shipsShown(taskForces: readonly TaskForceView[], bases: readonly BaseView[], land: Land, view?: ChartView): ShipShown[] {
   const shown: ShipShown[] = []
   for (const taskForce of taskForces) {
     const under = taskForce.route.length > 0 ? taskForce.speedKnots : 0
@@ -280,10 +236,16 @@ export function shipsShown(taskForces: readonly TaskForceView[], bases: readonly
   }
   for (const base of bases) {
     if (base.ships.length === 0) continue
-    const head = anchorageOf(base, land)
-    const across = berthsAcross(base.ships.length)
+    // A harbour is laid out only once in view, or near it.
+    if (view) {
+      const at = project(view, base.position)
+      const margin = view.camera.scale * HARBOUR_DEGREES + 50
+      if (!at || at.x < -margin || at.y < -margin || at.x > view.size.width + margin || at.y > view.size.height + margin) continue
+    }
+    const { berths } = harbourOf(base, land)
     base.ships.forEach((ship, index) => {
-      shown.push({ ship, baseId: base.id, position: offset(head, 0, -Math.floor(index / across) * BERTH_ALONG_NMI, (index % across) * BERTH_ACROSS_NMI), heading: 0, speedKnots: 0 })
+      const berth = berths[index] as { position: Position; heading: number }
+      shown.push({ ship, baseId: base.id, position: berth.position, heading: berth.heading, speedKnots: 0 })
     })
   }
   return shown
@@ -324,7 +286,7 @@ export function drawBattle(context: CanvasRenderingContext2D, view: ChartView, s
     if (mark.burning) drawFire(context, at)
     if (mark.name) names.push({ text: mark.name, x: at.x + at.length / 2 + 6, y: at.y + 4, font: '11px system-ui, sans-serif', rank: 2, colour: COLOURS.enemy })
   }
-  for (const shown of shipsShown(scene.taskForces, scene.bases, scene.land)) {
+  for (const shown of shipsShown(scene.taskForces, scene.bases, scene.land, view)) {
     const { ship } = shown
     const own = ship.battle
     const selected = ship.id === scene.selectedShipId
