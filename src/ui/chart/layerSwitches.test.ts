@@ -62,20 +62,21 @@ describe('the switches in "Show on the chart"', () => {
   it('start on, all but the wind', () => {
     expect(DEFAULT_LAYERS).not.toContain('wind')
     expect(DEFAULT_LAYERS).toEqual(CHART_LAYERS.filter(layer => layer !== 'wind'))
-    for (const layer of ['parallels', 'weather', 'weatherLabels'] as const) expect(DEFAULT_LAYERS).toContain(layer)
+    for (const layer of ['parallels', 'weather', 'weatherClear', 'weatherLabels'] as const) expect(DEFAULT_LAYERS).toContain(layer)
   })
 
   it('list the weather\'s parts after the range rings and the named parallels after the grid', () => {
     const labels = IN_PANEL.map(layer => LAYER_SWITCHES[layer].label)
     expect(labels.indexOf('Weather labels')).toBe(labels.indexOf('Range rings') + 1)
     expect(labels.indexOf('Wind')).toBe(labels.indexOf('Weather labels') + 1)
+    expect(labels.indexOf('Clear cloud round the pointer')).toBe(labels.indexOf('Wind') + 1)
     expect(labels.indexOf('Tropics and Equator')).toBe(labels.indexOf('Grid') + 1)
     expect(labels).not.toContain('Weather')
   })
 
-  it('say on hover that the wind and the weather\'s labels show only with the weather', () => {
-    for (const layer of ['weatherLabels', 'wind'] as const) expect(withinTitle(layer)).toBe('Shown while the Weather button is on.')
-    for (const layer of CHART_LAYERS.filter(each => each !== 'weatherLabels' && each !== 'wind')) expect(withinTitle(layer)).toBeUndefined()
+  it('say on hover that the wind, the weather\'s labels and the clearing round the pointer work only with the weather', () => {
+    for (const layer of ['weatherClear', 'weatherLabels', 'wind'] as const) expect(withinTitle(layer)).toBe('Shown while the Weather button is on.')
+    for (const layer of CHART_LAYERS.filter(each => each !== 'weatherClear' && each !== 'weatherLabels' && each !== 'wind')) expect(withinTitle(layer)).toBeUndefined()
   })
 })
 

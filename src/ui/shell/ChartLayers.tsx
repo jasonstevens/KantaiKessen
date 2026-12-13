@@ -19,6 +19,7 @@ export const CHART_LAYERS = [
   'searches',
   'smallCraft',
   'weather',
+  'weatherClear',
   'weatherLabels',
   'wind',
 ] as const
@@ -43,6 +44,7 @@ export const LAYER_SWITCHES: Record<ChartLayer, { label: string; place?: number;
   searches: { label: 'Search sectors', place: 60 },
   smallCraft: { label: 'Small craft', place: 30 },
   weather: { label: 'Weather' },
+  weatherClear: { label: 'Clear cloud round the pointer', place: 95, within: 'weather' },
   weatherLabels: { label: 'Weather labels', place: 80, within: 'weather' },
   wind: { label: 'Wind', place: 90, within: 'weather' },
 }
