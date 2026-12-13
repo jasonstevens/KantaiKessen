@@ -19,6 +19,18 @@ async function startWar(page: Page): Promise<void> {
   await expect(stop).toHaveAttribute('aria-pressed', 'true')
 }
 
+/**
+ * Switches off the cloud cleared round the pointer, which otherwise follows the pointer over the Layers panel and
+ * the buttons: for a test that compares pictures of the chart with the pointer in different places.
+ */
+async function withoutClearing(page: Page): Promise<void> {
+  await page.getByRole('group', { name: 'Layers' }).getByRole('button', { name: 'Layers' }).click()
+  const clearing = page.getByRole('dialog', { name: 'Show on the chart' }).getByRole('switch', { name: 'Clear cloud round the pointer' })
+  await clearing.click()
+  await expect(clearing).toHaveAttribute('aria-checked', 'false')
+  await page.keyboard.press('Escape')
+}
+
 /** What the chart's canvas shows, to tell whether something was drawn. */
 const picture = (page: Page): Promise<string> => page.locator('canvas').first().evaluate(canvas => (canvas as HTMLCanvasElement).toDataURL())
 
@@ -36,6 +48,8 @@ test('the Layers panel switches what the chart shows, without moving anything', 
   // Every switch starts on but the wind's.
   for (const each of await switches.all()) await expect(each).toHaveAttribute('aria-checked', (await each.getAttribute('aria-label')) === 'Wind' ? 'false' : 'true')
   expect(await Promise.all([page.getByRole('button', { name: 'Globe' }).boundingBox(), smallCraft.boundingBox(), open.boundingBox()])).toEqual(before)
+  // The chart is compared below with the pointer in different places on the panel.
+  await panel.getByRole('switch', { name: 'Clear cloud round the pointer' }).click()
 
   // The Small craft button and switch are the one setting.
   await panel.getByRole('switch', { name: 'Small craft' }).click()
@@ -62,6 +76,7 @@ test('the Layers panel switches what the chart shows, without moving anything', 
 
 test('the Weather button shows and hides the weather, and moves nothing', async ({ page }) => {
   await startWar(page)
+  await withoutClearing(page)
   const layers = page.getByRole('group', { name: 'Layers' })
   const weather = layers.getByRole('button', { name: 'Weather' })
   const buttons = () => layers.getByRole('button').evaluateAll(all => all.map(each => each.getBoundingClientRect().toJSON() as unknown))
@@ -84,6 +99,7 @@ test('the Weather button shows and hides the weather, and moves nothing', async 
 
 test('the wind, the weather\'s labels and the tropics and equator each have a switch, the wind off to start', async ({ page }) => {
   await startWar(page)
+  await withoutClearing(page)
   const layers = page.getByRole('group', { name: 'Layers' })
   const weather = layers.getByRole('button', { name: 'Weather' })
   const open = layers.getByRole('button', { name: 'Layers' })
@@ -173,31 +189,49 @@ test('a selected carrier force shows its strike radius', async ({ page }) => {
   await expect.poll(() => picture(page)).not.toBe(without)
 })
 
-test('the cloud is cleared round the pointer while its switch is on, which it is to start', async ({ page }) => {
+test('the cloud is cleared round the pointer while its switch is on, which it is to start, over the chart\'s buttons too', async ({ page }) => {
   await startWar(page)
   const box = (await page.locator('canvas').first().boundingBox())!
   const layers = page.getByRole('group', { name: 'Layers' })
-  await layers.getByRole('button', { name: 'Layers' }).click()
+  const open = layers.getByRole('button', { name: 'Layers' })
   const clearing = page.getByRole('dialog', { name: 'Show on the chart' }).getByRole('switch', { name: 'Clear cloud round the pointer' })
+  const size = page.getByRole('slider', { name: 'Size of the clearing' })
+  const middle = { x: box.x + box.width / 2, y: box.y + box.height / 2 }
+
+  // Switched off, nothing is cleared, and the pointer moves over the chart without drawing it again.
+  await open.click()
   await expect(clearing).toHaveAttribute('aria-checked', 'true')
-  await page.keyboard.press('Escape')
-
-  // Off the chart, nothing is cleared; over it, the cloud there is faded, and it comes back as the pointer leaves.
-  await page.mouse.move(box.x + box.width / 2, box.y - 20)
-  const whole = await picture(page)
-  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
-  await expect.poll(() => picture(page)).not.toBe(whole)
-  await page.mouse.move(box.x + box.width / 2, box.y - 20)
-  await expect.poll(() => picture(page)).toBe(whole)
-
-  // Switched off, the pointer moves over the chart without drawing it again.
-  await layers.getByRole('button', { name: 'Layers' }).click()
+  await expect(size).toBeEnabled()
   await clearing.click()
   await expect(clearing).toHaveAttribute('aria-checked', 'false')
+  await expect(size).toBeDisabled()
   await page.keyboard.press('Escape')
-  await page.mouse.move(box.x + box.width / 2, box.y - 20)
-  await expect.poll(() => picture(page)).toBe(whole)
-  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
-  await page.mouse.move(box.x + box.width / 2 + 40, box.y + box.height / 2 + 30)
+  await page.mouse.move(middle.x, middle.y)
+  const whole = await picture(page)
+  await page.mouse.move(middle.x + 40, middle.y + 30)
   expect(await picture(page)).toBe(whole)
+
+  // On, the cloud round the pointer is faded.
+  await open.click()
+  await clearing.click()
+  await expect(clearing).toHaveAttribute('aria-checked', 'true')
+  await page.keyboard.press('Escape')
+  await page.mouse.move(middle.x, middle.y)
+  await expect.poll(() => picture(page)).not.toBe(whole)
+  const there = await picture(page)
+
+  // Over a button on the chart it goes on clearing where the pointer is, as if it were on the chart.
+  const button = (await layers.getByRole('button', { name: 'Ruler' }).boundingBox())!
+  await page.mouse.move(button.x + button.width / 2, button.y + button.height / 2)
+  await expect.poll(() => picture(page)).not.toBe(there)
+  expect(await picture(page)).not.toBe(whole)
+
+  // A larger clearing clears more round the same place.
+  await page.mouse.move(middle.x, middle.y)
+  await expect.poll(() => picture(page)).toBe(there)
+  await open.click()
+  await size.fill('4')
+  await page.keyboard.press('Escape')
+  await page.mouse.move(middle.x, middle.y)
+  await expect.poll(() => picture(page)).not.toBe(there)
 })
