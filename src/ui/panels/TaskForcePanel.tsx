@@ -80,6 +80,10 @@ interface TaskForcePanelProps {
   /** What its cargo and boats can be ordered to do: land troops, patrol. */
   logisticsOrders?: ReactNode
   mission?: ReactNode
+  /** Its fuel on the card: a ship running dry, ships in tow, a rendezvous for oil, fuelling at sea. */
+  fuel?: ReactNode
+  /** Its fuel on the orders sheet: whether it can get where it is going, and meeting an oiler. */
+  fuelOrders?: ReactNode
   /** Where it is one ship: her own panel, given the force's parts, stands in place of its card. */
   lone?: ((parts: LoneParts) => ReactNode) | undefined
 }
@@ -124,6 +128,7 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
   const actions = (
     <>
         {taskForce.outOfFuel && <p className="warning">Out of fuel: a ship's tanks are dry, and the task force can't make way.</p>}
+        {props.fuel}
         {taskForce.engaged && <BattleOrders taskForce={taskForce} contacts={props.contacts} time={time} onOrders={props.onOrders} onLaunchTorpedoes={props.onLaunchTorpedoes} onBattleView={props.onBattleView} />}
         {(base || alongside.length > 0) && (
           <div className="panel-buttons">
@@ -177,15 +182,13 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
                             : 'Never, while stopped'}
                         </dd>
                       </dl>
-                      {taskForce.rangeNmi !== undefined && taskForce.rangeNmi < remaining && !taskForce.outOfFuel && (
-                        <p className="warning">Not enough fuel to get there at this speed.</p>
-                      )}
                       <button type="button" onClick={props.onClearRoute}>Clear route</button>
                     </>
                   ) : (
                     <p className="hint">Right-click the chart, or a base on it, to set a destination.</p>
                   )}
                 </section>
+                {props.fuelOrders}
                 {props.logisticsOrders}
               </>
   )

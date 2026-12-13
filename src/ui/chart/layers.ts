@@ -84,7 +84,7 @@ export const FAN_DEGREES = 45
 export interface Ring {
   centre: Position
   nmi: number
-  kind: 'enemyAir' | 'fighters' | 'guns' | 'radar' | 'strike'
+  kind: 'enemyAir' | 'fighters' | 'fuel' | 'guns' | 'radar' | 'strike'
   label: string
 }
 
@@ -109,6 +109,13 @@ export function selectionRings(selected: { taskForce?: TaskForceView; base?: Bas
   const radar = taskForce ? taskForce.radarNmi : base?.radarNmi ?? 0
   if (radar > 0) rings.push({ centre, nmi: radar, kind: 'radar', label: `Radar ${nmiText(radar)}` })
   return rings
+}
+
+/** How far the selected task force's fuel takes it at its present speed, its shortest-legged ship's way; none while stopped or in port. */
+export function fuelRing(taskForce: TaskForceView | undefined): Ring | undefined {
+  const nmi = taskForce?.fuel.rangeNmi
+  if (!taskForce || nmi === undefined || taskForce.speedKnots <= 0 || taskForce.atBase !== undefined) return undefined
+  return { centre: taskForce.position, nmi, kind: 'fuel', label: `Fuel range ${nmiText(nmi)} at ${taskForce.speedKnots} knots` }
 }
 
 /** In the battle view, the main guns' reach of the selected ship, or of the selected force's longest-reaching ship. */

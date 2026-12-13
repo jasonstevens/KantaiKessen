@@ -55,6 +55,8 @@ export function dayOfRecalls(state: SimState, world: World): void {
     const position = data.bases[ship.base]?.position
     tell(state, { side: ship.side, kind: 'shipWithdrawn', shipId: ship.id, baseId: ship.base, ...(position && { position: { ...position } }), ...(ship.base === canalBaseId(data) && { detail: 'through the Panama Canal' }) })
     delete ship.base
+    delete ship.berth
+    delete ship.settled
     delete ship.laidUp
     ship.elsewhere = { where: 'withdrawn from the theatre' }
   }

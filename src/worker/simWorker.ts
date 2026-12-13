@@ -91,6 +91,7 @@ self.onmessage = (event: MessageEvent<ToWorker>) => {
       if (!state || !world) return
       const result = applyCommand(state, world, side, message.command)
       if (!result.ok) post({ type: 'refused', reason: result.reason })
+      else if (result.warning !== undefined) post({ type: 'warned', reason: result.warning })
       break
     }
     case 'init':

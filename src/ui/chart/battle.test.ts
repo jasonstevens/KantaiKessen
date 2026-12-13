@@ -58,7 +58,9 @@ describe('the ships drawn close in', () => {
     expect(isDrawnLand(land, lonOf(head.lon), head.lat)).toBe(false)
     const shown = shipsShown([], [pearl], land)
     expect(shown).toHaveLength(pearl.ships.length)
-    expect(shown.filter(each => isDrawnLand(land, lonOf(each.position.lon), each.position.lat))).toEqual([])
+    // A ship in a dock lies where the coast has land: the chart draws the dock as a basin.
+    const docked = (each: (typeof shown)[number]): boolean => ['dryDock', 'floatingDock'].includes(pearl.harbour?.berths.find(berth => berth.name === each.ship.berth?.name)?.kind ?? '')
+    expect(shown.filter(each => !docked(each) && isDrawnLand(land, lonOf(each.position.lon), each.position.lat))).toEqual([])
     for (const each of shown) expect(each.baseId).toBe('pearl-harbor')
     for (const [index, each] of shown.entries()) {
       for (const other of shown.slice(index + 1)) expect(distanceNmi(each.position, other.position) * 1852).toBeGreaterThan(Math.min(each.ship.beamM, other.ship.beamM))

@@ -338,6 +338,61 @@ export const whatIfSchema = z.strictObject({
   ...sourced,
 })
 
+/** What a berth is. One per line, in name order. */
+export const BERTH_KINDS = [
+  /** Where a ship went aground or was beached: only a ship assigned to it lies there. */
+  'aground',
+  /** A basin or quay where small craft lie in rows. */
+  'boats',
+  /** Mooring buoys in open water, bow and stern. */
+  'buoy',
+  /** A graving dock. */
+  'dryDock',
+  /** A floating dock. */
+  'floatingDock',
+  /** A tender at a buoy with small ships nested alongside her. */
+  'nest',
+  /** Alongside a pier or wharf. */
+  'pier',
+  /** Alongside mooring quays standing in the water (Ford Island's F berths). */
+  'quay',
+  /** A seaplane tender's anchorage, off a ramp. */
+  'seaplane',
+  /** A submarine pier. */
+  'submarinePier',
+] as const
+
+export type BerthKind = (typeof BERTH_KINDS)[number]
+
+/**
+ * A named berth at a base (`doc/interface.md`, "Ships in port"). A scenario can put a ship in it by name; others
+ * take a free one that fits them.
+ */
+const berth = z.strictObject({
+  name: z.string().min(1),
+  kind: z.enum(BERTH_KINDS),
+  /**
+   * The middle of the berth. Alongside a quay, pier or dock wall (`pier`, `quay`, `submarinePier`, `boats`) the
+   * inboard ship's side lies on it; at a buoy, in a dock or at anchor her middle does.
+   */
+  position,
+  /** Her heading lying there: where her bow points, degrees from north. */
+  heading: z.number().min(0).lt(360),
+  /** The longest ship it takes, in metres. */
+  lengthM: z.number().positive(),
+  /**
+   * A dock's width inside, in metres, to draw it by: the chart's coast has the docks as land. For a pier the chart's
+   * coast leaves out, the breadth of pier inboard of the berth, drawn as a quay.
+   */
+  widthM: z.number().positive().optional(),
+  /** How many ships it takes side by side, the first inboard; 1 if left out. */
+  abreast: z.number().int().positive().optional(),
+  /** Which of her sides the ships outboard of the first lie on; starboard if left out. */
+  outboard: z.enum(['port', 'starboard']).optional(),
+  /** "recorded" where a chart or plan of the day gives the berth's place; "estimated" where it was worked out. */
+  fix: z.enum(['estimated', 'recorded']),
+})
+
 export const baseSchema = z.strictObject({
   name: z.string().min(1),
   /** Where ships lie: a point on water open to the sea in the land mask. */
@@ -352,6 +407,11 @@ export const baseSchema = z.strictObject({
   ]),
   /** The largest ship its dry or floating docks could lift, in tons; left out where it had none. */
   dockTons: z.number().positive().optional(),
+  /**
+   * Where the chart draws its flag and name, where its position, on the water ships arrive at, would put them out
+   * in the harbour: ashore at the yard. Within 3 nautical miles of its position.
+   */
+  marker: position.optional(),
   /**
    * The entrance channel, seaward end first, where the entrance is narrower than the land mask can show
    * (`scripts/buildLand.ts` opens it as sea).
@@ -380,6 +440,32 @@ export const baseSchema = z.strictObject({
    * war. On record only: no ship bombards a base yet.
    */
   coastGuns: z.array(z.strictObject({ battery: z.string().min(1), guns: z.number().int().positive(), calibreMm: z.number().positive(), from: date.optional(), until: date.optional() })).min(1).optional(),
+  /** Its named berths and moorings, where the record has them. Ships it has no berth for lie at moorings in its open water. */
+  berths: z.array(berth).min(1).optional(),
+  /**
+   * The fairways kept clear of moorings, each a line of positions: the channels ships pass through to and from the
+   * sea, beyond the one from the harbour's middle to the sea that every base has worked out for it.
+   */
+  fairways: z.array(z.array(position).min(2)).min(1).optional(),
+  /** The way ships at moorings in its open water lie, degrees from north; worked out from its latitude if left out. */
+  mooringHeading: z.number().min(0).lt(360).optional(),
+  /**
+   * Wrecks lying in its berths that are no ships of the war's (`doc/interface.md`, "Ships in port"): each where she
+   * lay, how, and from and until when. A ship of `ships/` is drawn as her class; one with no file needs her size.
+   */
+  wrecks: z.array(z.strictObject({
+    name: z.string().min(1),
+    ship: id.optional(),
+    lengthM: z.number().positive().optional(),
+    beamM: z.number().positive().optional(),
+    berth: z.string().min(1),
+    /** Her place in the berth, counted from 0 inboard. */
+    slot: z.number().int().min(0).optional(),
+    how: z.enum(['capsized', 'sunk']),
+    from: date,
+    /** The day she was raised, righted or towed out, where she was. */
+    until: date.optional(),
+  })).min(1).optional(),
   ...sourced,
 })
 
@@ -394,13 +480,35 @@ const scenarioForce = z.strictObject({
   ships: z.array(id).min(1),
   /** How its place is known; "estimated" where the record gives a day's run rather than a fix. */
   fix: z.enum(['estimated', 'recorded']),
+  /** Oil in its oilers' cargo tanks, for the ships they fuel; how it is known is in `fuelNotes`. */
+  oilTons: z.number().min(0).optional(),
+  /**
+   * Ships whose tanks were not full on the day: each one's fuel as a share of her tanks, and oil she carried over and
+   * above them in drums or spare spaces, in tons. Every ship not named has her tanks full. How each figure is known
+   * (recorded, or worked out and how) is in `fuelNotes`.
+   */
+  fuel: z.record(id, z.strictObject({ share: z.number().min(0).max(1), extraTons: z.number().positive().optional() })).optional(),
+  fuelNotes: z.string().optional(),
   notes: z.string().optional(),
 })
 
 /** Ships lying at a base when the war opens. */
+/**
+ * A ship's berth at her base when the war opens: one of the base's `berths` by name, her place in it counted from 0
+ * inboard where it takes several abreast, and how her berth is known ("recorded" from a berthing plan or chart of
+ * the day, "estimated" where it was worked out).
+ */
+const scenarioBerth = z.strictObject({
+  berth: z.string().min(1),
+  slot: z.number().int().min(0).optional(),
+  fix: z.enum(['estimated', 'recorded']),
+})
+
 const scenarioPort = z.strictObject({
   base: id,
   ships: z.array(id).min(1),
+  /** The berths of those of its ships whose berth is known, by ship. */
+  berths: z.record(id, scenarioBerth).optional(),
   notes: z.string().optional(),
 })
 
@@ -413,6 +521,9 @@ const scenarioLaidUp = z.strictObject({
   why: z.string().min(1),
   /** The class she is being rebuilt as, where that is why she is laid up: she comes out as it. */
   rebuilding: id.optional(),
+  berth: scenarioBerth.optional(),
+  /** Sunk or beached where she lies, until the day she was refloated: she is drawn so (`doc/interface.md`, "Ships in port"). */
+  settled: z.strictObject({ how: z.enum(['beached', 'sunk']), until: date }).optional(),
 })
 
 /** A ship in commission that is outside the chart or not yet assigned to the theatre. */

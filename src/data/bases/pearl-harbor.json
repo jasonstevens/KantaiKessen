@@ -49,11 +49,1051 @@
   "oil": {
     "depotTons": 600000
   },
+  "berths": [
+    {
+      "name": "F-1",
+      "kind": "pier",
+      "position": {
+        "lat": 21.35673,
+        "lon": -157.960886
+      },
+      "heading": 214,
+      "lengthM": 180,
+      "abreast": 2,
+      "outboard": "port",
+      "fix": "estimated"
+    },
+    {
+      "name": "F-2",
+      "kind": "quay",
+      "position": {
+        "lat": 21.357781,
+        "lon": -157.959335
+      },
+      "heading": 213,
+      "lengthM": 275,
+      "abreast": 2,
+      "outboard": "port",
+      "fix": "recorded"
+    },
+    {
+      "name": "F-3",
+      "kind": "quay",
+      "position": {
+        "lat": 21.359668,
+        "lon": -157.958113
+      },
+      "heading": 210,
+      "lengthM": 200,
+      "abreast": 2,
+      "outboard": "port",
+      "fix": "recorded"
+    },
+    {
+      "name": "F-4",
+      "kind": "pier",
+      "position": {
+        "lat": 21.361111,
+        "lon": -157.957939
+      },
+      "heading": 208,
+      "lengthM": 180,
+      "outboard": "port",
+      "fix": "estimated"
+    },
+    {
+      "name": "F-5",
+      "kind": "quay",
+      "position": {
+        "lat": 21.362555,
+        "lon": -157.95359
+      },
+      "heading": 231,
+      "lengthM": 200,
+      "abreast": 2,
+      "outboard": "port",
+      "fix": "estimated"
+    },
+    {
+      "name": "F-6",
+      "kind": "quay",
+      "position": {
+        "lat": 21.36376,
+        "lon": -157.95197
+      },
+      "heading": 231,
+      "lengthM": 200,
+      "abreast": 2,
+      "outboard": "port",
+      "fix": "recorded"
+    },
+    {
+      "name": "F-7",
+      "kind": "quay",
+      "position": {
+        "lat": 21.365042,
+        "lon": -157.950173
+      },
+      "heading": 234,
+      "lengthM": 200,
+      "abreast": 2,
+      "outboard": "port",
+      "fix": "recorded"
+    },
+    {
+      "name": "F-8",
+      "kind": "quay",
+      "position": {
+        "lat": 21.36618,
+        "lon": -157.94876
+      },
+      "heading": 231,
+      "lengthM": 200,
+      "abreast": 2,
+      "outboard": "port",
+      "fix": "recorded"
+    },
+    {
+      "name": "F-9",
+      "kind": "pier",
+      "position": {
+        "lat": 21.365969,
+        "lon": -157.966295
+      },
+      "heading": 232,
+      "lengthM": 275,
+      "abreast": 2,
+      "outboard": "starboard",
+      "fix": "estimated"
+    },
+    {
+      "name": "F-10",
+      "kind": "pier",
+      "position": {
+        "lat": 21.367559,
+        "lon": -157.96444
+      },
+      "heading": 230,
+      "lengthM": 200,
+      "abreast": 2,
+      "outboard": "starboard",
+      "fix": "estimated"
+    },
+    {
+      "name": "F-11",
+      "kind": "quay",
+      "position": {
+        "lat": 21.368847,
+        "lon": -157.96253
+      },
+      "heading": 242,
+      "lengthM": 200,
+      "abreast": 2,
+      "outboard": "starboard",
+      "fix": "recorded"
+    },
+    {
+      "name": "F-12",
+      "kind": "pier",
+      "position": {
+        "lat": 21.370171,
+        "lon": -157.961203
+      },
+      "heading": 228,
+      "lengthM": 200,
+      "abreast": 2,
+      "outboard": "starboard",
+      "fix": "estimated"
+    },
+    {
+      "name": "F-13",
+      "kind": "pier",
+      "position": {
+        "lat": 21.371431,
+        "lon": -157.959443
+      },
+      "heading": 228,
+      "lengthM": 200,
+      "abreast": 2,
+      "outboard": "starboard",
+      "fix": "estimated"
+    },
+    {
+      "name": "B-1",
+      "kind": "pier",
+      "position": {
+        "lat": 21.353914,
+        "lon": -157.956322
+      },
+      "heading": 212,
+      "lengthM": 120,
+      "abreast": 2,
+      "outboard": "starboard",
+      "fix": "estimated"
+    },
+    {
+      "name": "B-2",
+      "kind": "pier",
+      "position": {
+        "lat": 21.35502,
+        "lon": -157.95558
+      },
+      "heading": 212,
+      "lengthM": 190,
+      "abreast": 2,
+      "outboard": "starboard",
+      "fix": "estimated"
+    },
+    {
+      "name": "B-3",
+      "kind": "pier",
+      "position": {
+        "lat": 21.356252,
+        "lon": -157.954754
+      },
+      "heading": 212,
+      "lengthM": 160,
+      "abreast": 2,
+      "outboard": "starboard",
+      "fix": "estimated"
+    },
+    {
+      "name": "B-6",
+      "kind": "pier",
+      "position": {
+        "lat": 21.355739,
+        "lon": -157.953711
+      },
+      "heading": 211,
+      "lengthM": 150,
+      "abreast": 3,
+      "outboard": "port",
+      "fix": "estimated"
+    },
+    {
+      "name": "B-12",
+      "kind": "pier",
+      "position": {
+        "lat": 21.355153,
+        "lon": -157.952268
+      },
+      "heading": 211,
+      "lengthM": 160,
+      "abreast": 2,
+      "outboard": "port",
+      "fix": "estimated"
+    },
+    {
+      "name": "B-13",
+      "kind": "pier",
+      "position": {
+        "lat": 21.35339,
+        "lon": -157.95337
+      },
+      "heading": 209,
+      "lengthM": 160,
+      "abreast": 2,
+      "outboard": "port",
+      "fix": "estimated"
+    },
+    {
+      "name": "B-15",
+      "kind": "pier",
+      "position": {
+        "lat": 21.353202,
+        "lon": -157.952549
+      },
+      "heading": 211,
+      "lengthM": 160,
+      "abreast": 3,
+      "outboard": "starboard",
+      "fix": "estimated"
+    },
+    {
+      "name": "B-16",
+      "kind": "pier",
+      "position": {
+        "lat": 21.354435,
+        "lon": -157.951753
+      },
+      "heading": 211,
+      "lengthM": 190,
+      "abreast": 2,
+      "outboard": "starboard",
+      "fix": "estimated"
+    },
+    {
+      "name": "B-17",
+      "kind": "pier",
+      "position": {
+        "lat": 21.354278,
+        "lon": -157.951471
+      },
+      "heading": 211,
+      "lengthM": 190,
+      "abreast": 2,
+      "outboard": "port",
+      "fix": "estimated"
+    },
+    {
+      "name": "B-18",
+      "kind": "pier",
+      "position": {
+        "lat": 21.353045,
+        "lon": -157.952267
+      },
+      "heading": 211,
+      "lengthM": 160,
+      "abreast": 3,
+      "outboard": "port",
+      "fix": "estimated"
+    },
+    {
+      "name": "B-20",
+      "kind": "pier",
+      "position": {
+        "lat": 21.35235,
+        "lon": -157.95166
+      },
+      "heading": 214,
+      "lengthM": 150,
+      "abreast": 2,
+      "outboard": "starboard",
+      "fix": "estimated"
+    },
+    {
+      "name": "B-21",
+      "kind": "pier",
+      "position": {
+        "lat": 21.35383,
+        "lon": -157.95065
+      },
+      "heading": 212,
+      "lengthM": 190,
+      "abreast": 2,
+      "outboard": "starboard",
+      "fix": "estimated"
+    },
+    {
+      "name": "B-22",
+      "kind": "pier",
+      "position": {
+        "lat": 21.35385,
+        "lon": -157.94987
+      },
+      "heading": 122,
+      "lengthM": 140,
+      "abreast": 2,
+      "outboard": "port",
+      "fix": "estimated"
+    },
+    {
+      "name": "B-23",
+      "kind": "pier",
+      "position": {
+        "lat": 21.35309,
+        "lon": -157.94855
+      },
+      "heading": 122,
+      "lengthM": 180,
+      "abreast": 2,
+      "outboard": "port",
+      "fix": "estimated"
+    },
+    {
+      "name": "B-24",
+      "kind": "pier",
+      "position": {
+        "lat": 21.35219,
+        "lon": -157.94698
+      },
+      "heading": 122,
+      "lengthM": 180,
+      "abreast": 2,
+      "outboard": "port",
+      "fix": "estimated"
+    },
+    {
+      "name": "Dry Dock No. 1",
+      "kind": "dryDock",
+      "position": {
+        "lat": 21.351306,
+        "lon": -157.958583
+      },
+      "heading": 213,
+      "lengthM": 192,
+      "widthM": 46,
+      "fix": "recorded"
+    },
+    {
+      "name": "Dry Dock No. 1, head",
+      "kind": "dryDock",
+      "position": {
+        "lat": 21.350114,
+        "lon": -157.959342
+      },
+      "heading": 213,
+      "lengthM": 110,
+      "widthM": 46,
+      "abreast": 2,
+      "outboard": "starboard",
+      "fix": "recorded"
+    },
+    {
+      "name": "Floating dry dock YFD-2",
+      "kind": "floatingDock",
+      "position": {
+        "lat": 21.3522,
+        "lon": -157.9655
+      },
+      "heading": 30,
+      "lengthM": 120,
+      "widthM": 26,
+      "fix": "estimated"
+    },
+    {
+      "name": "Marine railway",
+      "kind": "dryDock",
+      "position": {
+        "lat": 21.351708,
+        "lon": -157.960624
+      },
+      "heading": 214,
+      "lengthM": 70,
+      "widthM": 16,
+      "fix": "estimated"
+    },
+    {
+      "name": "M-3",
+      "kind": "pier",
+      "position": {
+        "lat": 21.35258,
+        "lon": -157.9421
+      },
+      "heading": 263,
+      "lengthM": 175,
+      "abreast": 2,
+      "outboard": "starboard",
+      "fix": "estimated"
+    },
+    {
+      "name": "M-4",
+      "kind": "pier",
+      "position": {
+        "lat": 21.35275,
+        "lon": -157.9404
+      },
+      "heading": 263,
+      "lengthM": 140,
+      "abreast": 2,
+      "outboard": "starboard",
+      "fix": "estimated"
+    },
+    {
+      "name": "S-10",
+      "kind": "pier",
+      "position": {
+        "lat": 21.356158,
+        "lon": -157.943074
+      },
+      "heading": 220,
+      "lengthM": 150,
+      "abreast": 3,
+      "outboard": "starboard",
+      "fix": "estimated"
+    },
+    {
+      "name": "S-11",
+      "kind": "submarinePier",
+      "position": {
+        "lat": 21.357258,
+        "lon": -157.942074
+      },
+      "heading": 220,
+      "lengthM": 110,
+      "abreast": 3,
+      "outboard": "starboard",
+      "fix": "estimated"
+    },
+    {
+      "name": "S-9",
+      "kind": "submarinePier",
+      "position": {
+        "lat": 21.359005,
+        "lon": -157.942504
+      },
+      "heading": 220,
+      "lengthM": 110,
+      "abreast": 2,
+      "outboard": "port",
+      "fix": "estimated"
+    },
+    {
+      "name": "S-8",
+      "kind": "submarinePier",
+      "position": {
+        "lat": 21.359073,
+        "lon": -157.9419
+      },
+      "heading": 220,
+      "lengthM": 110,
+      "abreast": 2,
+      "outboard": "starboard",
+      "fix": "estimated"
+    },
+    {
+      "name": "S-6",
+      "kind": "submarinePier",
+      "position": {
+        "lat": 21.359027,
+        "lon": -157.94184
+      },
+      "heading": 220,
+      "lengthM": 110,
+      "abreast": 2,
+      "outboard": "port",
+      "fix": "estimated"
+    },
+    {
+      "name": "S-5",
+      "kind": "submarinePier",
+      "position": {
+        "lat": 21.358633,
+        "lon": -157.94156
+      },
+      "heading": 220,
+      "lengthM": 110,
+      "abreast": 2,
+      "outboard": "starboard",
+      "fix": "estimated"
+    },
+    {
+      "name": "S-1",
+      "kind": "submarinePier",
+      "position": {
+        "lat": 21.353495,
+        "lon": -157.941707
+      },
+      "heading": 98,
+      "lengthM": 130,
+      "abreast": 3,
+      "outboard": "starboard",
+      "fix": "estimated"
+    },
+    {
+      "name": "S-20",
+      "kind": "submarinePier",
+      "position": {
+        "lat": 21.357488,
+        "lon": -157.944166
+      },
+      "heading": 225,
+      "lengthM": 130,
+      "abreast": 3,
+      "outboard": "port",
+      "fix": "estimated"
+    },
+    {
+      "name": "S-21",
+      "kind": "submarinePier",
+      "position": {
+        "lat": 21.355908,
+        "lon": -157.945866
+      },
+      "heading": 225,
+      "lengthM": 130,
+      "abreast": 3,
+      "outboard": "port",
+      "fix": "estimated"
+    },
+    {
+      "name": "PT boat landing",
+      "kind": "boats",
+      "position": {
+        "lat": 21.3513,
+        "lon": -157.9434
+      },
+      "heading": 335,
+      "lengthM": 30,
+      "abreast": 12,
+      "outboard": "port",
+      "fix": "estimated"
+    },
+    {
+      "name": "Boat landing, Southeast Loch",
+      "kind": "boats",
+      "position": {
+        "lat": 21.3508,
+        "lon": -157.9445
+      },
+      "heading": 302,
+      "lengthM": 30,
+      "abreast": 20,
+      "outboard": "starboard",
+      "fix": "estimated"
+    },
+    {
+      "name": "X-2",
+      "kind": "nest",
+      "position": {
+        "lat": 21.3778,
+        "lon": -157.956
+      },
+      "heading": 50,
+      "lengthM": 150,
+      "abreast": 6,
+      "outboard": "port",
+      "fix": "estimated"
+    },
+    {
+      "name": "X-8",
+      "kind": "nest",
+      "position": {
+        "lat": 21.377,
+        "lon": -157.948
+      },
+      "heading": 25,
+      "lengthM": 150,
+      "abreast": 6,
+      "outboard": "port",
+      "fix": "estimated"
+    },
+    {
+      "name": "X-5",
+      "kind": "nest",
+      "position": {
+        "lat": 21.3742,
+        "lon": -157.96
+      },
+      "heading": 50,
+      "lengthM": 130,
+      "abreast": 3,
+      "outboard": "port",
+      "fix": "estimated"
+    },
+    {
+      "name": "X-11",
+      "kind": "nest",
+      "position": {
+        "lat": 21.3805,
+        "lon": -157.9505
+      },
+      "heading": 180,
+      "lengthM": 110,
+      "abreast": 3,
+      "outboard": "port",
+      "fix": "estimated"
+    },
+    {
+      "name": "X-14",
+      "kind": "nest",
+      "position": {
+        "lat": 21.3788,
+        "lon": -157.9462
+      },
+      "heading": 20,
+      "lengthM": 110,
+      "abreast": 4,
+      "outboard": "starboard",
+      "fix": "estimated"
+    },
+    {
+      "name": "X-4",
+      "kind": "buoy",
+      "position": {
+        "lat": 21.3728,
+        "lon": -157.954
+      },
+      "heading": 50,
+      "lengthM": 160,
+      "fix": "estimated"
+    },
+    {
+      "name": "X-7",
+      "kind": "buoy",
+      "position": {
+        "lat": 21.3812,
+        "lon": -157.9575
+      },
+      "heading": 50,
+      "lengthM": 160,
+      "fix": "estimated"
+    },
+    {
+      "name": "X-13",
+      "kind": "buoy",
+      "position": {
+        "lat": 21.3745,
+        "lon": -157.9515
+      },
+      "heading": 50,
+      "lengthM": 180,
+      "fix": "estimated"
+    },
+    {
+      "name": "X-17",
+      "kind": "buoy",
+      "position": {
+        "lat": 21.3822,
+        "lon": -157.954
+      },
+      "heading": 50,
+      "lengthM": 180,
+      "fix": "estimated"
+    },
+    {
+      "name": "X-19",
+      "kind": "buoy",
+      "position": {
+        "lat": 21.3755,
+        "lon": -157.943
+      },
+      "heading": 50,
+      "lengthM": 200,
+      "fix": "estimated"
+    },
+    {
+      "name": "X-22",
+      "kind": "seaplane",
+      "position": {
+        "lat": 21.3745,
+        "lon": -157.9635
+      },
+      "heading": 0,
+      "lengthM": 180,
+      "fix": "estimated"
+    },
+    {
+      "name": "X-23",
+      "kind": "buoy",
+      "position": {
+        "lat": 21.3778,
+        "lon": -157.9638
+      },
+      "heading": 0,
+      "lengthM": 160,
+      "fix": "estimated"
+    },
+    {
+      "name": "Aiea shoal",
+      "kind": "aground",
+      "position": {
+        "lat": 21.3738,
+        "lon": -157.9378
+      },
+      "heading": 92,
+      "lengthM": 145,
+      "fix": "estimated"
+    },
+    {
+      "name": "Waipio Point",
+      "kind": "aground",
+      "position": {
+        "lat": 21.353,
+        "lon": -157.9693
+      },
+      "heading": 150,
+      "lengthM": 180,
+      "fix": "estimated"
+    },
+    {
+      "name": "D-1",
+      "kind": "buoy",
+      "position": {
+        "lat": 21.372,
+        "lon": -157.983
+      },
+      "heading": 340,
+      "lengthM": 200,
+      "fix": "estimated"
+    },
+    {
+      "name": "D-2",
+      "kind": "buoy",
+      "position": {
+        "lat": 21.375,
+        "lon": -157.984
+      },
+      "heading": 340,
+      "lengthM": 200,
+      "fix": "estimated"
+    },
+    {
+      "name": "D-3",
+      "kind": "buoy",
+      "position": {
+        "lat": 21.378,
+        "lon": -157.9855
+      },
+      "heading": 340,
+      "lengthM": 200,
+      "fix": "estimated"
+    },
+    {
+      "name": "D-4",
+      "kind": "buoy",
+      "position": {
+        "lat": 21.381,
+        "lon": -157.987
+      },
+      "heading": 340,
+      "lengthM": 200,
+      "fix": "estimated"
+    },
+    {
+      "name": "D-5",
+      "kind": "buoy",
+      "position": {
+        "lat": 21.374,
+        "lon": -157.9875
+      },
+      "heading": 340,
+      "lengthM": 200,
+      "fix": "estimated"
+    },
+    {
+      "name": "D-6",
+      "kind": "buoy",
+      "position": {
+        "lat": 21.377,
+        "lon": -157.9888
+      },
+      "heading": 340,
+      "lengthM": 200,
+      "fix": "estimated"
+    },
+    {
+      "name": "D-7",
+      "kind": "buoy",
+      "position": {
+        "lat": 21.38,
+        "lon": -157.9893
+      },
+      "heading": 340,
+      "lengthM": 200,
+      "fix": "estimated"
+    },
+    {
+      "name": "D-8",
+      "kind": "buoy",
+      "position": {
+        "lat": 21.383,
+        "lon": -157.9885
+      },
+      "heading": 340,
+      "lengthM": 200,
+      "fix": "estimated"
+    }
+  ],
+  "fairways": [
+    [
+      {
+        "lat": 21.3503,
+        "lon": -157.9701
+      },
+      {
+        "lat": 21.353,
+        "lon": -157.965
+      },
+      {
+        "lat": 21.356,
+        "lon": -157.959
+      },
+      {
+        "lat": 21.359,
+        "lon": -157.9545
+      },
+      {
+        "lat": 21.3625,
+        "lon": -157.951
+      },
+      {
+        "lat": 21.366,
+        "lon": -157.9478
+      },
+      {
+        "lat": 21.37,
+        "lon": -157.9455
+      },
+      {
+        "lat": 21.3745,
+        "lon": -157.947
+      }
+    ],
+    [
+      {
+        "lat": 21.3535,
+        "lon": -157.968
+      },
+      {
+        "lat": 21.357,
+        "lon": -157.962
+      },
+      {
+        "lat": 21.36,
+        "lon": -157.9575
+      },
+      {
+        "lat": 21.3615,
+        "lon": -157.9545
+      }
+    ],
+    [
+      {
+        "lat": 21.352,
+        "lon": -157.9625
+      },
+      {
+        "lat": 21.3545,
+        "lon": -157.958
+      },
+      {
+        "lat": 21.357,
+        "lon": -157.9545
+      },
+      {
+        "lat": 21.36,
+        "lon": -157.952
+      }
+    ],
+    [
+      {
+        "lat": 21.3585,
+        "lon": -157.952
+      },
+      {
+        "lat": 21.3625,
+        "lon": -157.949
+      },
+      {
+        "lat": 21.3665,
+        "lon": -157.9465
+      },
+      {
+        "lat": 21.3705,
+        "lon": -157.945
+      }
+    ],
+    [
+      {
+        "lat": 21.358,
+        "lon": -157.949
+      },
+      {
+        "lat": 21.362,
+        "lon": -157.946
+      },
+      {
+        "lat": 21.366,
+        "lon": -157.9442
+      },
+      {
+        "lat": 21.37,
+        "lon": -157.9425
+      }
+    ],
+    [
+      {
+        "lat": 21.355,
+        "lon": -157.952
+      },
+      {
+        "lat": 21.354,
+        "lon": -157.947
+      }
+    ],
+    [
+      {
+        "lat": 21.3575,
+        "lon": -157.9525
+      },
+      {
+        "lat": 21.357,
+        "lon": -157.949
+      },
+      {
+        "lat": 21.3555,
+        "lon": -157.945
+      },
+      {
+        "lat": 21.3545,
+        "lon": -157.942
+      }
+    ],
+    [
+      {
+        "lat": 21.354,
+        "lon": -157.9655
+      },
+      {
+        "lat": 21.361,
+        "lon": -157.9705
+      },
+      {
+        "lat": 21.368,
+        "lon": -157.9705
+      },
+      {
+        "lat": 21.3725,
+        "lon": -157.973
+      },
+      {
+        "lat": 21.376,
+        "lon": -157.975
+      }
+    ]
+  ],
+  "wrecks": [
+    {
+      "name": "Arizona",
+      "ship": "arizona",
+      "berth": "F-7",
+      "how": "sunk",
+      "from": "1941-12-07"
+    },
+    {
+      "name": "Oglala",
+      "lengthM": 118,
+      "beamM": 16,
+      "berth": "B-3",
+      "how": "capsized",
+      "from": "1941-12-07",
+      "until": "1942-04-23"
+    },
+    {
+      "name": "Oklahoma",
+      "ship": "oklahoma",
+      "berth": "F-5",
+      "slot": 1,
+      "how": "capsized",
+      "from": "1941-12-07",
+      "until": "1943-06-16"
+    },
+    {
+      "name": "Oklahoma",
+      "ship": "oklahoma",
+      "berth": "F-5",
+      "slot": 1,
+      "how": "sunk",
+      "from": "1943-06-16",
+      "until": "1943-11-03"
+    },
+    {
+      "name": "Utah",
+      "lengthM": 159,
+      "beamM": 27,
+      "berth": "F-11",
+      "how": "capsized",
+      "from": "1941-12-07"
+    }
+  ],
   "sources": [
     "Positions from the harbours' charted anchorages (latitude and longitude as given in the US Hydrographic Office and Admiralty sailing directions, to the nearest minute).",
     "Dates of capture from the standard campaign histories (S. E. Morison, History of United States Naval Operations in World War II; S. W. Roskill, The War at Sea).",
     "Its oil and supplies are round figures from memory of the oil histories (the United States Strategic Bombing Survey's oil report among them), with no source open: UNSURE.",
-    "Its entrance channel was traced on 13 December 2026 through the water GSHHG's full-resolution coast draws: the path from the seaward end that keeps furthest from the shore, simplified to a few legs, ending at its position."
+    "Its entrance channel was traced on 13 December 2026 through the water GSHHG's full-resolution coast draws: the path from the seaward end that keeps furthest from the shore, simplified to a few legs, ending at its position.",
+    "Its berths, fairways and wrecks: placed from OpenStreetMap's quays, piers, docks, mooring dolphins and wrecks (Overpass, 13 December 2026) on the chart's own coast. Their names and which were in use from the Navy's list of ships present and their berths, 7 December 1941, in H. P. Wallin, Pearl Harbor: Why, How, Fleet Salvage and Final Appraisal (Naval History Division, 1968), Appendix G, and Wikipedia's \"List of ships present at Pearl Harbor on 7 December 1941\"; the wrecks and when each was raised from Wallin, chapters 12 and 13. Recorded: F-2, F-3, F-6, F-7, F-8, F-11 and Dry Dock No. 1, placed on their quays or wrecks. Estimated: the rest, whose places are worked out from the modern features or, in the lochs and for the general berths, set by the builder in open water (doc/data/sources.md, \"Berths\").",
+    "Where Nevada beached and Vestal grounded: their commanding officers' action reports (Naval History and Heritage Command, through web.archive.org): Nevada at Waipio Point opposite Hospital Point, Vestal off Aiea with the Old Aiea railroad station bearing 073 degrees, heading 092."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 170 metres off, at the nearest open water."
 }

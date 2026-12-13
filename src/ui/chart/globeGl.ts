@@ -110,8 +110,8 @@ export interface SphereScene {
   poles: readonly HTMLImageElement[]
   /** Where the sun is overhead, for the night side to be shaded; undefined for no night. */
   sun: Position | undefined
-  /** Where the pointer is on the canvas, in CSS pixels, for the cloud to be cleared round it; undefined to clear none. */
-  clearAround?: { x: number; y: number } | undefined
+  /** Where the pointer is on the canvas and how far round it the cloud is cleared, in CSS pixels; undefined to clear none. */
+  clearAround?: { x: number; y: number; radius: number } | undefined
 }
 
 const QUAD_VERTEX = `#version 300 es
@@ -280,12 +280,12 @@ ${CLOUD_MAIN_GLSL}`
 const CLOUD_SHRINK = 2
 
 /**
- * The cloud cleared round the pointer, for what is under it to be seen without the weather put away: within the
- * inner radius, in CSS pixels, the cloud, its fog and its shadows are faded to this share, and they come back by the
- * outer. Measured on the screen, so it is the same size at every zoom.
+ * The cloud cleared round the pointer, for what is under it to be seen without the weather put away: within this
+ * share of the radius the cloud, its fog and its shadows are faded to `CLEAR_LEFT`, and across the rest they come
+ * back, gently (the user, 13 December 2026: "the edge needs to be a bit wider so it's less sharp"). The radius is the
+ * player's, on the screen, so it is the same size at every zoom.
  */
-const CLEAR_INNER = 90
-const CLEAR_OUTER = 130
+const CLEAR_CORE = 0.25
 const CLEAR_LEFT = 0.15
 
 const CLOUD_LAY_FRAGMENT = `#version 300 es
@@ -987,7 +987,7 @@ export function paintSphere(context: CanvasRenderingContext2D, view: ChartView, 
     gl.uniform2f(uniform(gl, lay, 'uSmall'), small.width, small.height)
     gl.uniform1i(uniform(gl, lay, 'uCloud'), 0)
     const clear = scene.clearAround
-    if (clear) gl.uniform4f(uniform(gl, lay, 'uClear'), clear.x * ratio, height - clear.y * ratio, CLEAR_INNER * ratio, CLEAR_OUTER * ratio)
+    if (clear) gl.uniform4f(uniform(gl, lay, 'uClear'), clear.x * ratio, height - clear.y * ratio, clear.radius * CLEAR_CORE * ratio, clear.radius * ratio)
     else gl.uniform4f(uniform(gl, lay, 'uClear'), 0, 0, 0, 0)
     gl.activeTexture(gl.TEXTURE0)
     gl.bindTexture(gl.TEXTURE_2D, small.texture)

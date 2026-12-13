@@ -680,3 +680,77 @@ generator is set to, in its code (`src/sim/world/climate.ts`, `systems.ts`, `typ
   two typhoons (Cobra, 18 December 1944: three destroyers capsized, all three low on fuel, 146 aircraft lost from
   the carriers; Connie, 5 June 1945: Pittsburgh's bow torn off, Hornet's and Bennington's flight decks folded), from
   memory of the Navy's histories of them. UNSURE.
+
+## Berths (13 December 2026)
+
+Pearl Harbor and Puget Sound have berths (`doc/data/README.md`, "Berths"). The rest lay their ships out by the
+general rule.
+
+- **Places:** OpenStreetMap through the Overpass API, 13 December 2026: Ford Island's mooring quays (F-2 to F-8)
+  and piers, the wrecks of Arizona and Utah, the Navy Yard's 1010 Dock, repair piers and dry docks, the Submarine
+  Base's piers, Merry Point's quays, and the mooring dolphins in Middle and East Loch; at Bremerton the dry docks and
+  piers. Each was placed against the chart's own coast, which differs by up to about 20 m (F-12 and F-13 lie on
+  fill made since the war, so they were moved to its face), and judged by a render of the berths over it.
+- **Pearl Harbor, 7 December 1941:** where each ship lay at about 1330 Hawaiian time, the scenario's instant:
+  - Berths at 0800 from the Navy's list of ships present and their berths, as given in H. P. Wallin, "Pearl Harbor:
+    Why, How, Fleet Salvage and Final Appraisal" (Naval History Division, 1968), Appendix G, and in Wikipedia's
+    "List of ships present at Pearl Harbor on 7 December 1941"; the Naval History and Heritage Command's Battleship
+    Row caption for the order along F-quays.
+  - Movements during the attack from the commanding officers' action reports (the Naval History and Heritage
+    Command's collection, read through web.archive.org) and the Commander in Chief, Pacific Fleet's report of
+    15 February 1942 (ibiblio.org/hyperwar/USN/rep/Pearl/CinCPac.html): Nevada beached at Waipio Point, Vestal
+    aground off Aiea, Neosho from F-4 to M-3, and the destroyers that had sortied by 1330.
+  - Wrecks and the days they were raised, from Wallin, chapters 12 and 13: Arizona for good; Oklahoma capsized
+    until righted (16 June 1943) and refloated (3 November 1943); Utah for good; Oglala capsized at the 1010 Dock
+    until 23 April 1942. California sunk until 24 March 1942, West Virginia until 17 May 1942, Nevada beached until
+    12 February 1942.
+  - Recorded: the berth named for that ship in those sources. Estimated: her place in a nest where the list gives
+    only the nest, and the general berths round Ford Island, in the lochs and at the yard, which the record of the
+    day doesn't name.
+- **Ships the data had at Pearl Harbor by rule and that were elsewhere:** each moved where her Wikipedia article
+  (following the Dictionary of American Naval Fighting Ships) puts her on the day, with the source in her entry.
+  S-50 and S-51 were taken out of the data: S-50 was struck in 1931 and S-51 sank in 1925 (Wikipedia, "USS S-50
+  (SS-161)" and "USS S-51 (SS-162)").
+- **8 June 1942:** no berthing plan of the day was found, so the ships there take berths by the general rule, with
+  the wrecks still lying there that day.
+- **Puget Sound, 7 December 1941:**
+  - The yard in 1941 had Dry Docks 1 to 4 and Piers 4, 5 and 6. Pier 3 was building, Dry Dock 5 was ready in
+    February 1942 and Pier 7 was built in 1943, so none of them has a berth. Sources: "Building the Navy's Bases in
+    World War II", chapter 8 (ibiblio.org/hyperwar/NHC/bases/bases-8.htm), and the National Historic Landmark
+    nomination of Puget Sound Naval Shipyard (npgallery.nps.gov/NRHP/GetAsset/NHLS/92001883_text).
+  - Warspite was out of dry dock and at a pier by 5 December (the Japanese consul at Seattle to Tokyo,
+    6 December 1941: ibiblio.org/pha/timeline/411206dx2.html). A photograph dated December 1941 shows her bows
+    out, starboard side to a pier with a hammerhead crane (arkwrightnaval.blogspot.com, January 2024), read as
+    Pier 6's east side. Estimated.
+  - Colorado lay at the outer end of Pier 5's east side, bows out, on 25 July 1941 (Naval History and Heritage
+    Command photographs NH 84924 to 84927). Her berth on 7 December is not on record, and she is kept there.
+    Estimated. UNSURE.
+
+## The Kido Butai's fuel and supply groups, 8 December 1941 (13 December 2026)
+
+- **Recorded.** The 1st Supply Group (Kyokuto Maru, flag, Capt. Ota; Kenyo Maru, Kokuyo Maru, Shinkoku Maru;
+  escort Kasumi) fuelled the whole striking force for the last time 06:30 to 08:10 on 6 December, Hawaii time, and
+  was detached; the 2nd (Toho Maru, flag, Capt. Niimi; Nippon Maru, Toei Maru; escort Arare) had been detached
+  about 11:30 on 5 December. Both made for the assembly point 30N 165E and fuelled the force there on 14 to 16
+  December; the 2nd fuelled it again on 21 December. Akebono Maru did not sail (Naniwa Dock, Osaka, from 30
+  November: her flanges did not fit the hoses). The run in was at 24 knots from 11:30 on 6 December, the planned
+  withdrawal at about 24 knots, the passage at 12 to 14. Sources: combinedfleet.com's tabular records of movement
+  of Kyokuto, Kenyo, Kokuyo, Shinkoku, Toho, Nippon, Akebono and Shiriya Maru, Kasumi, Arare and Akagi; Japanese
+  Monograph No. 97 (Operations Orders No. 1 and 3, https://www.ibiblio.org/pha/monos/097/); Wallin, *Pearl
+  Harbor: Why, How* ch. VI (drums on deck, https://ibiblio.org/hyperwar/USN/Wallin/Wallin-6.html); Japanese
+  Wikipedia's 霰 (18-litre cans stowed inside).
+- **Worked out** (each says so in `fuelNotes` in `scenarios/1941-12-08/japan.json`): the groups' positions (no
+  latitude and longitude is on record: the 1st on the plan's track about 33N 157.4W, waiting; the 2nd about
+  37.5N 172W, low in confidence, bound for 30N 165E at 10 knots); the oil in their cargo tanks (half the
+  oilers' capacity in the data); every ship's starting fuel (full at the last fuelling, less the game's own
+  burn for 3.3 hours at 13 knots, 18.5 at 24 and 7.5 at 20: carriers 88 to 91%, Abukuma 70%, destroyers 81%,
+  the oilers 98 to 99%, Kasumi 96%, Arare 91%); and the striking force's opening speed, 13 knots, the fastest
+  at which every ship could reach Hashirajima unaided. No quantity of drummed oil is on record for any ship, so
+  none is given.
+- **Not changed, listed** (each against its ship's record): the Midway Neutralisation Unit's oiler Shiriya
+  (lay at a rendezvous point, no position on record); the US oilers the scenario had in the wrong place
+  (Cimarron in the Atlantic, Platte at San Diego, Kaskaskia and Tippecanoe at San Francisco, Guadalupe in the
+  Atlantic; since moved there, "Berths" above); and the June 1942 supply groups at sea (Kido Butai's with Kyokuto, Shinkoku, Toho, Nippon and Kokuyo
+  Maru; the Main Body's Naruto and Toei Maru; the Invasion Force's Sata, Tsurumi, Genyo and Kenyo Maru; TF16's
+  Cimarron and Platte; Guadalupe east of Midway), several of whose ships have no file yet (Genyo, Nichiei,
+  Fujisan, Nissan, Teiyo, San Clemente and Toa Maru, Kaloli).

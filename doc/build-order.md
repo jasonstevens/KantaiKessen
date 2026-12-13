@@ -434,6 +434,11 @@ this list when it is fixed.
   Chitose class as carriers have no plan yet (`art/plans/README.md`, "No plan"). Every other class is drawn
   through the same renderer as a likeness of her type until she is traced. Tracing the rest goes on at the
   user's call.
+- **Fuel at sea:** in (13 December 2026; `doc/simulation/logistics.md`, "Fuelling at sea"): the Kido Butai's two
+  supply groups at sea on 8 December 1941 with the striking force's fuel worked out, rendezvous for oil, big
+  ships fuelling small, heavy weather stopping it, tows and the question of a ship running dry, the "Task force
+  short of fuel" alert and order warnings, the "Fuel range" ring, and convoys and rescues minding fuel. The June
+  1942 supply groups and the misplaced US oilers of December are listed, not placed (`doc/data/sources.md`).
 - **Alerts:** done for the kinds of event there are so far, each set once for the player's forces and once for the
   staff's (`doc/interface.md`, "Alerts as built").
 - **Help:** tooltips for every control, game words that define themselves, the "Hints" switch, the Field Manual's

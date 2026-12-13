@@ -7,6 +7,7 @@ import { contactReachText, drawContactReach, drawRings, drawRuler, drawSearches,
 import type { Ring, RulerReading } from './layers.ts'
 import { CRAFT_KIND_LABELS } from '../labels.ts'
 import { BATTLE_SCALE, anchorageOf, drawBattle, drawCraft } from './battle.ts'
+import { harbourOf } from './berths.ts'
 import { CHART_EAST, CHART_NORTH, CHART_SOUTH, CHART_WEST, chartLon, fromChartLon } from '../../sim/world/extent.ts'
 import { type Position, destination } from '../../sim/world/geometry.ts'
 import { sunOverhead } from '../../sim/world/sky.ts'
@@ -48,15 +49,15 @@ export interface ChartScene {
   /** The layers switched on. */
   layers: ReadonlySet<ChartLayer>
   searches: readonly SearchView[]
-  /** The rings of the selection and of the enemy's airfields, drawn while "Range rings" is on. */
+  /** The rings of the selection and of the enemy's airfields, drawn while "Range rings" is on; the fuel ring while "Fuel range" is. */
   rings: readonly Ring[]
   weather: WeatherChart | undefined
   /** The weather an hour on, for the cloud to change smoothly to it; undefined to hold this hour's. */
   weatherNext?: WeatherChart | undefined
   /** The line last measured with the ruler, and its reading. */
   ruler: { from: Position; to: Position; reading: RulerReading } | undefined
-  /** Where the pointer is, in CSS pixels, for the cloud to be cleared round it; undefined to clear none. */
-  clearAround?: { x: number; y: number } | undefined
+  /** Where the pointer is and how far round it the cloud is cleared, in CSS pixels; undefined to clear none. */
+  clearAround?: { x: number; y: number; radius: number } | undefined
 }
 
 const COLOURS = {
@@ -593,7 +594,7 @@ function markerPicture(marker: BaseMarker, pixelRatio: number): HTMLCanvasElemen
  * has ships in it, and its name.
  */
 function drawBase(context: CanvasRenderingContext2D, { view, selectedBaseId }: ChartScene, base: BaseView): void {
-  const at = project(view, base.position)
+  const at = project(view, base.marker)
   if (!at) return
   const { x, y } = at
   const marker = baseMarker(view, base)
@@ -672,7 +673,7 @@ const FLOTILLA_NAMES_SCALE = 40
  * A flotilla of small craft: a small triangle, beside the base or task force it is with, in its side's colour. Close
  * in it is as many small marks as it has craft, in rows, thinning as it takes losses.
  */
-function drawFlotilla(context: CanvasRenderingContext2D, { view, taskForces, bases, land, time }: ChartScene, flotilla: FlotillaView, nth: number): void {
+function drawFlotilla(context: CanvasRenderingContext2D, { view, taskForces, bases, land, time, flotillas }: ChartScene, flotilla: FlotillaView, nth: number): void {
   const at = project(view, flotilla.position)
   if (!at) return
   const colour = flotilla.own ? COLOURS.own : COLOURS.enemy
@@ -689,7 +690,8 @@ function drawFlotilla(context: CanvasRenderingContext2D, { view, taskForces, bas
   const beside = lyingAt ? destination(anchorageOf(lyingAt, land), 270, 0.15) : moving ? flotilla.position : destination(flotilla.position, (withForce?.heading ?? 0) - 120, 0.5)
   const craftAt = nth === 0 ? beside : destination(beside, (withForce?.heading ?? 0) + 180, nth * 0.25)
   // Close in its craft are hulls, a little apart from the next flotilla lying with them; until they are large enough to see, dots.
-  if (view.camera.scale >= BATTLE_SCALE && drawCraft(context, view, flotilla, craftAt, withForce?.heading ?? 0, time)) {
+  const lying = lyingAt && view.camera.scale >= BATTLE_SCALE ? harbourOf(lyingAt, land, flotillas).craft.get(flotilla.id) : undefined
+  if (view.camera.scale >= BATTLE_SCALE && drawCraft(context, view, flotilla, craftAt, withForce?.heading ?? 0, time, lying)) {
     // Drawn.
   } else if (view.camera.scale >= BATTLE_SCALE) {
     const shown = Math.min(flotilla.count, 48)
@@ -838,7 +840,9 @@ export function drawChart(context: CanvasRenderingContext2D, scene: ChartScene, 
   if (weather) drawWeatherMarks(context, view, weather, boundsInView(view), names, { labels: layers.has('weatherLabels'), wind: layers.has('wind') })
   if (layers.has('grid')) drawGrid(context, scene, path)
   if (layers.has('parallels')) drawNamedParallels(context, scene, path)
-  if (layers.has('rings')) drawRings(context, view, path, (other, wide) => geoPath(screenProjection(wide).clipExtent([[-CLIP_MARGIN, -CLIP_MARGIN], [wide.size.width + CLIP_MARGIN, wide.size.height + CLIP_MARGIN]]), other), scene.rings, names, pixelRatio)
+  // The fuel ring has a switch of its own ("Fuel range"); the rest are the "Range rings".
+  const rings = scene.rings.filter(ring => (ring.kind === 'fuel' ? layers.has('fuelRange') : layers.has('rings')))
+  if (rings.length > 0) drawRings(context, view, path, (other, wide) => geoPath(screenProjection(wide).clipExtent([[-CLIP_MARGIN, -CLIP_MARGIN], [wide.size.width + CLIP_MARGIN, wide.size.height + CLIP_MARGIN]]), other), rings, names, pixelRatio)
   if (layers.has('searches')) drawSearches(context, view, path, scene.searches, search => searchTitle(scene, search), names)
   if (layers.has('contacts')) for (const contact of scene.contacts) drawContactReach(context, view, path, contact, scene.time)
   const selected = scene.taskForces.find(taskForce => taskForce.id === scene.selectedId)

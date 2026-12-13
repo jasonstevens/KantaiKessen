@@ -11,7 +11,10 @@ import type { Contact } from '../detect/contacts.ts'
 import { tell } from '../detect/messages.ts'
 import { orderLanding } from '../land/invasion.ts'
 import { leaveIfThere } from '../logistics/canal.ts'
-import { ALONGSIDE_NMI, type Loading, enterPort, formTaskForce, fuelShips, joinTaskForces, sailTo, staffRunsConvoys } from '../logistics/convoy.ts'
+import { ALONGSIDE_NMI, type Loading, enterPort, formTaskForce, joinTaskForces, sailTo, staffRunsConvoys } from '../logistics/convoy.ts'
+import { fuelShips, nearestOilBase, oilerOf, seaLetsFuel } from '../logistics/atSea.ts'
+import { canMake, fastestToMake, toGo } from '../logistics/reach.ts'
+import { proposeOil } from '../logistics/rendezvous.ts'
 import { classOf, maxSpeedKnots, rangeNmi, shipsById } from '../logistics/fuel.ts'
 import { BUILDERS, OFF_BASE_NMI, SECONDS_PER_DAY, addTroops, carries, hasStrip, menOf, settleCargo } from '../logistics/supply.ts'
 import type { BaseState, ShipState, SimState, Troops, World } from '../state.ts'
@@ -91,6 +94,8 @@ const FERRIES_A_DAY = 2
 const FERRY_FOR_MEN = 800
 /** An oiler goes out to a force that has stopped for want of fuel, and fuels its ships up to this share of their tanks. */
 const RESCUE_FILL = 0.9
+/** She gives it up and comes home after this long out. */
+const RESCUE_SECONDS = 21 * SECONDS_PER_DAY
 /** A ship sails on an operation with at least this share of her fuel. */
 const SAIL_ABOVE_FUEL = 0.8
 /**
@@ -523,12 +528,15 @@ function threat(contact: Contact): number {
   return worth
 }
 
-/** An oiler or a tanker, loaded, for each of a side's forces that has stopped for want of fuel and has none coming. */
+/**
+ * An oiler or a tanker, loaded, for each of a side's forces that has stopped for want of fuel, or been left to wait
+ * for oil, and has none coming. A force with an oiler of its own fuels itself from her (`logistics/atSea.ts`).
+ */
 function rescue(state: SimState, world: World, side: Side): void {
   const data = world.data
   const coming = new Set(state.taskForces.flatMap(taskForce => (taskForce.mission?.kind === 'fuel' ? [taskForce.mission.taskForceId] : [])))
   for (const stranded of state.taskForces) {
-    if (stranded.side !== side || !stranded.outOfFuel || coming.has(stranded.id) || stranded.cargo?.oilTons) continue
+    if (stranded.side !== side || !(stranded.outOfFuel || stranded.awaitingOil) || coming.has(stranded.id) || stranded.rendezvous || oilerOf(state, data, stranded)) continue
     for (const { base } of basesNear(state, world, side, stranded.position)) {
       if (base.oilTons < 3000) continue
       const oiler = take(fitShips(state, data, base.id, side), 'oiler', 1)
@@ -536,7 +544,7 @@ function rescue(state: SimState, world: World, side: Side): void {
       if (oiler.length === 0 && !tanker) continue
       const force = formTaskForce(state, world, side, base.id, oiler, `Oiler for ${stranded.name}`.slice(0, 80), { oilTons: 1e9, ...(oiler.length === 0 && tanker && { merchants: { [tanker[0]]: 1 } }) })
       if (typeof force === 'string') continue
-      order(state, world, force, { kind: 'fuel', taskForceId: stranded.id, home: base.id }, `The staff has sent an oiler from ${nameOf(world, base.id)} to ${stranded.name}, which is out of fuel.`)
+      order(state, world, force, { kind: 'fuel', taskForceId: stranded.id, home: base.id, since: state.time }, `The staff has sent an oiler from ${nameOf(world, base.id)} to ${stranded.name}, which is out of fuel.`)
       sail(state, world, force, stranded.position, base.id, WITH_OILER_KNOTS)
       break
     }
@@ -604,7 +612,7 @@ export function dayOfTheatre(state: SimState, world: World): void {
 
     // Forces lying stopped at sea with nothing to do come in: the other side's as the war opens, the player's that were handed over.
     for (const taskForce of state.taskForces) {
-      if (taskForce.side !== side || taskForce.mission || taskForce.convoy || taskForce.patrol || taskForce.landing || taskForce.submerged !== undefined || taskForce.route.length > 0) continue
+      if (taskForce.side !== side || taskForce.mission || taskForce.convoy || taskForce.patrol || taskForce.landing || taskForce.submerged !== undefined || taskForce.route.length > 0 || taskForce.rendezvous || taskForce.awaitingOil) continue
       if (side === state.human && !taskForce.staff) continue
       const port = portsNear(state, world, side, taskForce.position)[0]
       if (!port) continue
@@ -711,6 +719,72 @@ function strike(state: SimState, world: World, taskForce: TaskForce, baseId: str
   }
 }
 
+/** The staff keeps this much in hand on a passage: a force goes at a speed it can make the way at with this much more. */
+const STAFF_FUEL_MARGIN = 1.15
+/** Slower than this a force makes so little way it is better met with oil. */
+const SLOWEST_USEFUL_KNOTS = 10
+
+/**
+ * Once an hour, the staff minds the fuel of the forces it runs that are under way (`doc/ai.md`, "Fuel"): the other
+ * side's always, the player's that are left to it, and, where the player leaves "Fleet operations" to it, those the
+ * war opened with at sea that the player has given no order. A force that can't make its way at its speed with a
+ * margin is slowed to the fastest speed that does; one that can't make it at any useful speed is sent to meet an
+ * oiler force or an oiler from a base, or failing both to the nearest base with oil.
+ */
+export function hourOfStaffFuel(state: SimState, world: World): void {
+  const data = world.data
+  const engaged = new Set(state.engagements.flatMap(engagement => engagement.taskForceIds))
+  for (const taskForce of [...state.taskForces]) {
+    if (taskForce.side === state.human && state.staff.operations && taskForce.opening && taskForce.submerged === undefined) {
+      taskForce.staff = true
+      delete taskForce.opening
+    }
+    if (taskForce.side === state.human && !taskForce.staff) continue
+    if (engaged.has(taskForce.id) || taskForce.outOfFuel || taskForce.awaitingOil || taskForce.convoy || taskForce.patrol || taskForce.submerged !== undefined || taskForce.tows || taskForce.dryShip || taskForce.slowedToFuel) continue
+    const going = toGo(taskForce)
+    if (!going || taskForce.speedKnots <= 0) continue
+    const nmi = going.nmi * STAFF_FUEL_MARGIN
+    if (canMake(state, data, taskForce, nmi, taskForce.speedKnots)) continue
+    const fastest = fastestToMake(state, data, taskForce, nmi)
+    if (taskForce.rendezvous) {
+      if (fastest !== undefined) taskForce.speedKnots = Math.min(taskForce.speedKnots, fastest)
+      continue
+    }
+    // An oiler force at sea within reach is met rather than the way crawled; one from a base only where it must be.
+    const proposal = proposeOil(state, world, taskForce)
+    const meet = proposal && (proposal.withId !== undefined || fastest === undefined || fastest < SLOWEST_USEFUL_KNOTS)
+    if (proposal && meet) {
+      const result = applyCommand(state, world, taskForce.side, { type: 'Rendezvous', taskForceId: taskForce.id, ...(proposal.withId !== undefined && { withId: proposal.withId }), ...(proposal.fromBase !== undefined && { fromBase: proposal.fromBase }), staff: true })
+      if (result.ok) {
+        // It goes to the meeting as fast as it can be sure of getting there.
+        const meeting = (taskForce as TaskForce).rendezvous?.at
+        const at = meeting ? fastestToMake(state, data, taskForce, distanceNmi(taskForce.position, meeting) * STAFF_FUEL_MARGIN) : undefined
+        if (at !== undefined) taskForce.speedKnots = Math.min(taskForce.speedKnots, at)
+        continue
+      }
+    }
+    if (fastest !== undefined && fastest >= SLOWEST_USEFUL_KNOTS) {
+      taskForce.speedKnots = Math.min(taskForce.speedKnots, fastest)
+      continue
+    }
+    // No oiler to meet: the nearest base with oil it can reach, as slowly as it must.
+    const port = nearestOilBase(state, world, taskForce.side, taskForce.position)
+    if (!port || (taskForce.mission?.kind === 'retire' && taskForce.mission.base === port.baseId)) {
+      if (fastest !== undefined) taskForce.speedKnots = Math.min(taskForce.speedKnots, fastest)
+      continue
+    }
+    const knots = fastestToMake(state, data, taskForce, port.nmi * STAFF_FUEL_MARGIN)
+    if (knots === undefined) {
+      if (fastest !== undefined) taskForce.speedKnots = Math.min(taskForce.speedKnots, fastest)
+      continue
+    }
+    taskForce.mission = { kind: 'retire', base: port.baseId }
+    taskForce.staff = true
+    taskForce.route = []
+    if (sailTo(world, taskForce, world.data.bases[port.baseId]?.position ?? taskForce.position)) taskForce.speedKnots = knots
+  }
+}
+
 /** Once an hour: every task force with a mission gets on with it. */
 export function hourOfMissions(state: SimState, world: World): void {
   const data = world.data
@@ -777,15 +851,21 @@ export function hourOfMissions(state: SimState, world: World): void {
     }
     if (mission.kind === 'fuel') {
       const other = state.taskForces.find(candidate => candidate.id === mission.taskForceId && candidate.side === side)
+      // Done when its ships (its tankers too) are fuelled, or it is under way again with the fuel to make port; given
+      // up when she has no oil left to give, or has been out too long.
       const full = other?.shipIds.every(id => {
         const ship = index.get(id)
         const shipClass = classOf(data, id)
-        return !ship || !shipClass || ship.fuelTons >= shipClass.fuel.tons * RESCUE_FILL * 0.95
+        return !ship || ship.sunk || !shipClass || ship.fuelTons >= shipClass.fuel.tons * RESCUE_FILL * 0.95
       })
-      if (!other || full || !taskForce.cargo?.oilTons) goHome(mission.home)
-      else if (distanceNmi(taskForce.position, other.position) <= ALONGSIDE_NMI) {
+      const port = other && nearestOilBase(state, world, side, other.position)
+      const going = other && !other.outOfFuel && !other.awaitingOil && other.route.length > 0 && port !== undefined && canMake(state, data, other, port.nmi, Math.min(other.speedKnots, 14))
+      if (!other || full || going || !taskForce.cargo?.oilTons || (mission.since !== undefined && state.time - mission.since > RESCUE_SECONDS)) {
+        if (other && full) delete other.awaitingOil
+        goHome(mission.home)
+      } else if (distanceNmi(taskForce.position, other.position) <= ALONGSIDE_NMI) {
         taskForce.route = []
-        fuelShips(state, world, taskForce.cargo, other.shipIds, RESCUE_FILL)
+        if (seaLetsFuel(state, taskForce.position).ok) fuelShips(state, world, taskForce.cargo, other.shipIds, RESCUE_FILL)
       } else if (taskForce.route.length === 0 || state.time % 21_600 === 0) {
         if (!sailTo(world, taskForce, other.position)) goHome(mission.home)
       }

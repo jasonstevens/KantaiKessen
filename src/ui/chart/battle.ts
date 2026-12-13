@@ -24,6 +24,8 @@ export interface BattleScene {
   bases: readonly BaseView[]
   selectedId?: number | undefined
   battle: BattleView
+  /** The flotillas, whose craft lie in the harbours with the ships. */
+  flotillas?: readonly FlotillaView[]
   time: number
   selectedShipId: string | undefined
   /** How dark it is, 0 by day to 1 at night. */
@@ -54,6 +56,14 @@ const COLOURS = {
   torpedo: 'rgba(255, 255, 255, 0.9)',
   enemyTorpedo: 'rgba(255, 120, 100, 0.95)',
   target: 'rgba(255, 220, 94, 0.7)',
+  /** A capsized ship's bottom, a sunk one's water over her, and the line round a wreck. */
+  bottom: '#6b3b2c',
+  awash: 'rgba(38, 74, 92, 0.45)',
+  wreckLine: 'rgba(30, 20, 15, 0.8)',
+  wreckName: '#c9c3b8',
+  /** A dock's walls and the water in it. */
+  dockWall: '#9a9a92',
+  dockWater: '#2f5466',
 }
 
 /** The hull from above: how far along from the stern, and how much of the half beam there. One shape per line, in name order. */
@@ -71,6 +81,10 @@ const PICTURE_PIXELS = 24
 const AIRCRAFT_PIXELS = 120
 /** How much of her light a picture loses at full night. */
 const NIGHT_DIMS = 0.3
+/** What a ship sunk or aground where she lies is called after her name. */
+const SETTLED_NAMES = { beached: ' (aground)', sunk: ' (sunk)' } as const
+/** How bright a ship sunk where she lies is drawn. */
+const SUNK_DIMS = 0.6
 /** A ship out of action is named from this many pixels long. */
 const NAME_PIXELS = 24
 /** Nothing is drawn this many pixels beyond the edge of the chart. */
@@ -91,6 +105,8 @@ interface Hull {
   time?: number | undefined
   /** Aircraft on a carrier's deck: those spotted aft to go, and those just down forward. */
   aircraft?: { aft: number; forward: number }
+  /** Sunk where she lies with her upper works above the water, capsized with her bottom up, or aground. */
+  lying?: 'beached' | 'capsized' | 'sunk' | undefined
 }
 
 interface Placed {
@@ -151,6 +167,25 @@ function drawHull(context: CanvasRenderingContext2D, view: ChartView, hull: Hull
     context.fillStyle = fade
     context.fill()
   }
+  if (hull.lying === 'capsized') {
+    // Her bottom, keel up: the hull's shape in red lead, with her keel down the middle.
+    const shape = HULLS.warship
+    context.beginPath()
+    for (const [along, wide] of shape) context.lineTo(...point(1 - along, wide * 0.9))
+    for (const [along, wide] of [...shape].reverse()) context.lineTo(...point(1 - along, -wide * 0.9))
+    context.closePath()
+    context.fillStyle = COLOURS.bottom
+    context.fill()
+    context.lineWidth = 1
+    context.strokeStyle = line ?? COLOURS.wreckLine
+    context.stroke()
+    context.beginPath()
+    context.moveTo(...point(0.04, 0))
+    context.lineTo(...point(0.96, 0))
+    context.strokeStyle = COLOURS.wreckLine
+    context.stroke()
+    return { ...at, length }
+  }
   if (at.length >= PICTURE_PIXELS) {
     // Her picture, drawn for the sun where she is: it lies bow to the right, and is turned to her heading.
     const ratio = context.getTransform().a
@@ -161,9 +196,20 @@ function drawHull(context: CanvasRenderingContext2D, view: ChartView, hull: Hull
     context.rotate(Math.atan2(uy, ux))
     context.save()
     context.scale(unit / sprite.scale, unit / sprite.scale)
-    if (night > 0.05) context.filter = `brightness(${(1 - NIGHT_DIMS * night).toFixed(2)})`
+    const dim = (1 - NIGHT_DIMS * night) * (hull.lying === 'sunk' ? SUNK_DIMS : 1)
+    if (dim < 0.98 || hull.lying === 'sunk') context.filter = `brightness(${dim.toFixed(2)})${hull.lying === 'sunk' ? ' saturate(0.5)' : ''}`
     context.drawImage(sprite.canvas, -sprite.canvas.width / 2, -sprite.canvas.height / 2)
     context.restore()
+    if (hull.lying === 'sunk') {
+      // Settled on the bottom: the harbour's water over her hull, her upper works standing out of it.
+      const side = recordOf({ ...hull, aircraft: undefined }).hull
+      context.beginPath()
+      for (const [along, wide] of side) context.lineTo((along - 50) * unit, wide * unit)
+      for (const [along, wide] of [...side].reverse()) context.lineTo((along - 50) * unit, -wide * unit)
+      context.closePath()
+      context.fillStyle = COLOURS.awash
+      context.fill()
+    }
     if (line) {
       // Round her waterline: an enemy, or the ship or force chosen.
       const side = recordOf({ ...hull, aircraft: undefined }).hull
@@ -220,11 +266,19 @@ export function anchorageOf(base: BaseView, land: Land): Position {
   return harbourOf(base, land).head
 }
 
+/** Whether a base's harbour is in view, or near it, so is worth laying out. */
+function harbourInView(base: BaseView, view: ChartView | undefined): boolean {
+  if (!view) return true
+  const at = project(view, base.position)
+  const margin = view.camera.scale * HARBOUR_DEGREES + 50
+  return !!at && at.x >= -margin && at.y >= -margin && at.x <= view.size.width + margin && at.y <= view.size.height + margin
+}
+
 /**
  * Every ship of the side's, where she is drawn close in: in action where she has steered to; out of action on
  * her station in her task force; in port at her berth in the harbour (`berths.ts`).
  */
-export function shipsShown(taskForces: readonly TaskForceView[], bases: readonly BaseView[], land: Land, view?: ChartView): ShipShown[] {
+export function shipsShown(taskForces: readonly TaskForceView[], bases: readonly BaseView[], land: Land, view?: ChartView, flotillas: readonly FlotillaView[] = []): ShipShown[] {
   const shown: ShipShown[] = []
   for (const taskForce of taskForces) {
     const under = taskForce.route.length > 0 ? taskForce.speedKnots : 0
@@ -237,12 +291,8 @@ export function shipsShown(taskForces: readonly TaskForceView[], bases: readonly
   for (const base of bases) {
     if (base.ships.length === 0) continue
     // A harbour is laid out only once in view, or near it.
-    if (view) {
-      const at = project(view, base.position)
-      const margin = view.camera.scale * HARBOUR_DEGREES + 50
-      if (!at || at.x < -margin || at.y < -margin || at.x > view.size.width + margin || at.y > view.size.height + margin) continue
-    }
-    const { berths } = harbourOf(base, land)
+    if (!harbourInView(base, view)) continue
+    const { berths } = harbourOf(base, land, flotillas)
     base.ships.forEach((ship, index) => {
       const berth = berths[index] as { position: Position; heading: number }
       shown.push({ ship, baseId: base.id, position: berth.position, heading: berth.heading, speedKnots: 0 })
@@ -251,18 +301,81 @@ export function shipsShown(taskForces: readonly TaskForceView[], bases: readonly
   return shown
 }
 
-/** A flotilla's craft close in: each a small hull, four abreast, beside what they are with. */
-export function drawCraft(context: CanvasRenderingContext2D, view: ChartView, flotilla: FlotillaView, first: Position, heading: number, time: number): boolean {
+/**
+ * A flotilla's craft close in: each a small hull. Lying in a harbour, where the harbour has them (`berths.ts`); with
+ * a force or on passage, four abreast beside what they are with.
+ */
+export function drawCraft(context: CanvasRenderingContext2D, view: ChartView, flotilla: FlotillaView, first: Position, heading: number, time: number, lying?: readonly { position: Position; heading: number }[]): boolean {
   const lengthNmi = flotilla.lengthM / METRES_PER_NMI
   const line = flotilla.own ? COLOURS.own : COLOURS.enemy
   const probe = place(view, { position: first, heading, speedKnots: 0, lengthM: flotilla.lengthM, beamM: flotilla.lengthM / 5, type: 'escort', navy: flotilla.navy, outline: NO_OUTLINE })
   // Too small to see as hulls: the caller draws them as dots.
   if (!probe || probe.length < 4) return false
-  for (let each = 0; each < Math.min(flotilla.count, 60); each++) {
-    const position = offset(first, heading, -Math.floor(each / 4) * lengthNmi * 2.5, -(each % 4) * lengthNmi * 1.2)
-    drawHull(context, view, { position, heading, speedKnots: 0, lengthM: flotilla.lengthM, beamM: flotilla.lengthM / 5, type: 'escort', navy: flotilla.navy, outline: NO_OUTLINE }, line, time)
-  }
+  const places = lying && lying.length > 0 ? lying : Array.from({ length: Math.min(flotilla.count, 60) }, (_, each) => ({ position: offset(first, heading, -Math.floor(each / 4) * lengthNmi * 2.5, -(each % 4) * lengthNmi * 1.2), heading }))
+  for (const each of places) drawHull(context, view, { position: each.position, heading: each.heading, speedKnots: 0, lengthM: flotilla.lengthM, beamM: flotilla.lengthM / 5, type: 'escort', navy: flotilla.navy, outline: NO_OUTLINE }, line, time)
   return true
+}
+
+/** The docks of the harbours in view, as basins: the chart's coast has them as land. */
+function drawDocks(context: CanvasRenderingContext2D, view: ChartView, scene: BattleScene): void {
+  for (const base of scene.bases) {
+    if (!base.harbour?.berths.some(berth => berth.kind === 'dryDock' || berth.kind === 'floatingDock') || !harbourInView(base, view)) continue
+    for (const dock of harbourOf(base, scene.land, scene.flotillas).docks) {
+      const corners = (lengthM: number, widthM: number): { x: number; y: number }[] => {
+        const ahead = lengthM / 2 / METRES_PER_NMI
+        const right = widthM / 2 / METRES_PER_NMI
+        return [[ahead, right], [ahead, -right], [-ahead, -right], [-ahead, right]].flatMap(([a, r]) => project(view, offset(dock.position, dock.heading, a as number, r as number)) ?? [])
+      }
+      const outer = corners(dock.lengthM + 16, dock.widthM + (dock.kind === 'floatingDock' ? 20 : 12))
+      const inner = corners(dock.lengthM, dock.widthM)
+      if (outer.length < 4 || inner.length < 4) continue
+      context.beginPath()
+      for (const point of outer) context.lineTo(point.x, point.y)
+      context.closePath()
+      context.fillStyle = COLOURS.dockWall
+      context.fill()
+      context.beginPath()
+      // A floating dock is open at both ends; a dry dock only at its gate, astern.
+      for (const point of inner) context.lineTo(point.x, point.y)
+      context.closePath()
+      context.fillStyle = COLOURS.dockWater
+      context.fill()
+    }
+  }
+}
+
+/** The piers the chart's coast leaves out, each berth's breadth of pier inboard of her drawn as a quay. */
+function drawPiers(context: CanvasRenderingContext2D, view: ChartView, scene: BattleScene): void {
+  for (const base of scene.bases) {
+    const piers = (base.harbour?.berths ?? []).filter(berth => berth.kind === 'pier' && berth.widthM !== undefined)
+    if (piers.length === 0 || !harbourInView(base, view)) continue
+    for (const pier of piers) {
+      const ahead = pier.lengthM / 2 / METRES_PER_NMI
+      const inboard = ((pier.outboard ?? 'starboard') === 'starboard' ? -1 : 1) * ((pier.widthM as number) / METRES_PER_NMI)
+      const corners = [[ahead, 0], [ahead, inboard], [-ahead, inboard], [-ahead, 0]].flatMap(([a, r]) => project(view, offset(pier.position, pier.heading, a as number, r as number)) ?? [])
+      if (corners.length < 4) continue
+      context.beginPath()
+      for (const point of corners) context.lineTo(point.x, point.y)
+      context.closePath()
+      context.fillStyle = COLOURS.dockWall
+      context.fill()
+    }
+  }
+}
+
+/** The wrecks lying in the harbours in view, each named once she is large enough to tell from her neighbours. */
+function drawWrecks(context: CanvasRenderingContext2D, view: ChartView, scene: BattleScene, names: ChartName[]): void {
+  for (const base of scene.bases) {
+    const wrecks = base.harbour?.wrecks ?? []
+    if (wrecks.length === 0 || !harbourInView(base, view)) continue
+    const placed = harbourOf(base, scene.land, scene.flotillas).wrecks
+    wrecks.forEach((wreck, index) => {
+      const lying = placed[index]
+      if (!lying) return
+      const at = drawHull(context, view, { position: lying.position, heading: lying.heading, speedKnots: 0, lengthM: wreck.lengthM, beamM: wreck.beamM, type: wreck.type, navy: wreck.navy, outline: wreck.outline, classId: wreck.classId, time: scene.time, lying: wreck.how }, undefined, scene.time, scene.night)
+      if (at && at.length >= NAME_PIXELS) names.push({ text: `${wreck.name} (wreck)`, x: at.x + at.length / 2 + 6, y: at.y + 4, font: '11px system-ui, sans-serif', rank: 3, colour: COLOURS.wreckName })
+    })
+  }
 }
 
 /** Draws the chart close in: every ship of the side's, the enemy's in sight, torpedo tracks, splashes and hits. */
@@ -286,20 +399,23 @@ export function drawBattle(context: CanvasRenderingContext2D, view: ChartView, s
     if (mark.burning) drawFire(context, at)
     if (mark.name) names.push({ text: mark.name, x: at.x + at.length / 2 + 6, y: at.y + 4, font: '11px system-ui, sans-serif', rank: 2, colour: COLOURS.enemy })
   }
-  for (const shown of shipsShown(scene.taskForces, scene.bases, scene.land, view)) {
+  drawDocks(context, view, scene)
+  drawPiers(context, view, scene)
+  drawWrecks(context, view, scene, names)
+  for (const shown of shipsShown(scene.taskForces, scene.bases, scene.land, view, scene.flotillas)) {
     const { ship } = shown
     const own = ship.battle
     const selected = ship.id === scene.selectedShipId
     const marked = selected || (scene.selectedShipId === undefined && shown.taskForce !== undefined && shown.taskForce.id === scene.selectedId)
     const deck = ship.deck?.states
     const count = (states: readonly DeckState[]): number => states.reduce((sum, state) => sum + (deck?.[state] ?? []).reduce((all, each) => all + each.count, 0), 0)
-    const hull = { time, position: shown.position, heading: shown.heading, speedKnots: shown.speedKnots, lengthM: ship.lengthM, beamM: ship.beamM, type: ship.type, navy: ship.navy, outline: ship.outline, classId: ship.classId, ...(deck && { aircraft: { aft: count(['spotted', 'ready', 'launching']), forward: count(['recovered']) } }) }
+    const hull = { time, position: shown.position, heading: shown.heading, speedKnots: shown.speedKnots, lengthM: ship.lengthM, beamM: ship.beamM, type: ship.type, navy: ship.navy, outline: ship.outline, classId: ship.classId, lying: shown.baseId === undefined ? undefined : ship.settled, ...(deck && { aircraft: { aft: count(['spotted', 'ready', 'launching']), forward: count(['recovered']) } }) }
     const at = drawHull(context, view, hull, marked ? COLOURS.selected : undefined, time, scene.night)
     if (!at) continue
     if ((ship.damage?.fires ?? 0) > 2) drawFire(context, at)
     if (!own) {
       // Out of action a ship is named once she is large enough to tell from her neighbours.
-      if (at.length >= NAME_PIXELS) names.push({ text: ship.name, x: at.x + at.length / 2 + 6, y: at.y + 4, font: selected ? '600 11px system-ui, sans-serif' : '11px system-ui, sans-serif', rank: selected ? 0 : 3 })
+      if (at.length >= NAME_PIXELS) names.push({ text: `${ship.name}${shown.baseId !== undefined && ship.settled ? SETTLED_NAMES[ship.settled] : ''}`, x: at.x + at.length / 2 + 6, y: at.y + 4, font: selected ? '600 11px system-ui, sans-serif' : '11px system-ui, sans-serif', rank: selected ? 0 : 3 })
       continue
     }
     if (own.firing) {

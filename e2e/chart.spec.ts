@@ -445,10 +445,10 @@ test('a task force that arrives off a port is offered the way in from its alert'
   const box = (await page.locator('canvas').boundingBox())!
   const centre = { x: box.x + box.width / 2, y: box.y + box.height / 2 }
   await expect(basePanel.getByRole('heading', { level: 2 })).toHaveText('Pearl Harbor')
-  await basePanel.locator('.ship-name', { hasText: 'Argonaut' }).getByRole('checkbox').check()
+  await basePanel.locator('.ship-name', { hasText: 'Tautog' }).getByRole('checkbox').check()
   await basePanel.getByLabel('Name').fill('Out and back')
   await basePanel.getByRole('button', { name: 'Form task force' }).click()
-  await expect(panel.getByRole('heading', { level: 2 })).toContainText('USS Argonaut')
+  await expect(panel.getByRole('heading', { level: 2 })).toContainText('USS Tautog')
   await expect(panel).toContainText('Out and back')
 
   // Out to open sea south-west of Oahu, where there is no port to offer.
@@ -465,5 +465,5 @@ test('a task force that arrives off a port is offered the way in from its alert'
   await arrived.getByRole('button', { name: 'Enter port at Pearl Harbor' }).click({ timeout: 30000 })
   await expect(arrived).toHaveCount(0)
   await expect(basePanel.getByRole('heading', { level: 2 })).toHaveText('Pearl Harbor')
-  await expect(basePanel.locator('.ship-name', { hasText: 'Argonaut' })).toBeVisible()
+  await expect(basePanel.locator('.ship-name', { hasText: 'Tautog' })).toBeVisible()
 })
