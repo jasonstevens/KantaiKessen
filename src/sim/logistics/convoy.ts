@@ -51,6 +51,8 @@ export function newTaskForce(state: SimState, world: World, side: Side, name: st
     // A refit put off is put off until she sails from port (`refit.ts`).
     if (ship.base !== undefined) delete ship.refitDeferred
     delete ship.base
+    delete ship.berth
+    delete ship.settled
     delete ship.battle
     ship.taskForceId = taskForce.id
   }

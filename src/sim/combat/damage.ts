@@ -228,6 +228,8 @@ export function sinkShip(context: Context, ship: ShipState, how: string): void {
   }
   delete ship.taskForceId
   delete ship.base
+  delete ship.berth
+  delete ship.settled
   delete ship.battle
   delete ship.conned
 }

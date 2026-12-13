@@ -17,7 +17,7 @@ import type { LandMask } from './world/landMask.ts'
  * OpenStreetMap's coast in the harbours and straits, which moves routes and positions there); a save from another
  * format is refused, not converted.
  */
-export const STATE_FORMAT = 21
+export const STATE_FORMAT = 22
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {
@@ -36,6 +36,10 @@ export interface ShipState {
   fuelTons: number
   taskForceId?: number
   base?: string
+  /** Her berth at her base, where the scenario gives it: its name and her place in it, 0 inboard. Gone when she sails. */
+  berth?: { name: string; slot?: number }
+  /** Sunk or beached where she lies at her base until this time (`doc/interface.md`, "Ships in port"). */
+  settled?: { how: 'beached' | 'sunk'; until: SimTime }
   /** Unable to sail until this time, and why. */
   laidUp?: { until: SimTime; why: string }
   /**

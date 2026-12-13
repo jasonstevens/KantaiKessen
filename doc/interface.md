@@ -245,13 +245,33 @@ From 1,500 pixels to a degree every ship of the side's is drawn from above, to s
   `doc/simulation/engagements.md`, "Formations"), each with her wake
   while it is under way. A selected task force's ships are in the selection colour; a click on one opens her
   panel.
-- **In port** a base's ships lie in the harbour the chart draws (`src/ui/chart/berths.ts`): the biggest first, each
-  at the free water nearest the base by water, alongside the shore where it runs, heading along it, none over
-  another or over the land. At Pearl Harbor that is the navy yard, round Ford Island and up the lochs. The land
-  judged is the chart's own, OpenStreetMap's coast where the chart draws it (below, "The OpenStreetMap coast")
-  and GSHHG's elsewhere, on a grid of 12 m out to 6 km from the base, worked out again when the ships or the
-  coast loaded there change. The record has no berths, so they are for the eye only. A click on one opens the
-  base.
+- **In port** a base's ships lie in the harbour the chart draws (`src/ui/chart/berths.ts`; the user's call,
+  13 December 2026: "where you've placed all the ships seems kind of random ... It's impractical for any of the ships
+  to even leave the harbor with how tightly they're placed ... Battleship Row should look like Battleship Row").
+  - **Berths** are data where the record has them: a base's named berths (`berths` in `src/data/bases/`), each with
+    its place, heading, kind and the longest ship it takes, several abreast where ships lay so; its fairways; and
+    the wrecks lying there, each from the day she went down to the day she was raised (`doc/data/README.md`,
+    "Berths"). A scenario may put a ship at a berth by name, and her place in it counted from inboard. Pearl
+    Harbor has berths.
+  - **Laid out** on a grid of 12 m out to 6 km from the base, from the chart's own land (OpenStreetMap's coast where
+    the chart draws it, GSHHG's elsewhere), worked out again when the ships or the coast loaded there change:
+    first the wrecks, then each ship the scenario berths at hers, then the rest, those laid up and the biggest
+    first, each at the free berth that suits her kind and fits her best (a submarine at a submarine pier, a seaplane
+    tender at a seaplane berth, only a ship laid up in a dock, nobody at a place where a ship went aground). Ships
+    alongside lie with their side on the berth, the others abreast outboard of her, 2 m apart.
+  - **Moorings:** a ship with no berth left, or whose berth the chart's coast has as land, takes a mooring in the
+    open water, the nearest the base by water first, bows the base's prevailing way (north-east in the northern
+    trades, from `prevailingHeading`, or the record's `mooringHeading`) or as near it as the water allows, with 50 m
+    on each side, never on a fairway: the record's, its entrance channel, and the way by water from the base to the
+    sea, each kept clear 110 m either side. At Pearl Harbor the fairways keep the whole main channel clear, from
+    Hospital Point past the Navy Yard and Battleship Row into East Loch, up the west side of Ford Island and into
+    Southeast Loch, so moorings go to the lochs.
+  - **The ships drawn:** a ship sunk where she lies is dimmed under the water washing over her, a capsized one or a
+    wreck is her bottom, red lead with her keel down the middle; each is named with " (sunk)", " (aground)" or
+    " (wreck)" after her name. Dry and floating docks, which the coast has as land, are drawn as basins under the
+    ships in them. A ship's panel row says which berth she is at.
+  - A click on one opens the base. They are for the eye only: the simulation keeps a ship at her base, not at a
+    berth, and a force formed from them leaves from the base's position as before.
 - **Her picture** (`src/ui/chart/ships/`), from 24 pixels of length: she is drawn from a record of her parts,
   each with its height, so each throws its shadow on the decks below it and on the sea, its edges catch or lose
   the sun, and her decks show their planking or steel. The sun is the real one for the time and place, never
@@ -309,8 +329,10 @@ From 1,500 pixels to a degree every ship of the side's is drawn from above, to s
   her picture is dimmed.
 - **Aircraft on deck:** a carrier 120 pixels long or more shows those spotted, ready or launching aft and
   those just recovered forward, two abreast, up to 16 each.
-- **Flotillas** are that many small hulls (60 at most), four abreast, beside their base's anchorage or their
-  task force; a craft's length is worked out from her tonnage. Until they are four pixels long they stay dots.
+- **Flotillas** are that many small hulls (60 at most): at sea four abreast beside their task force; in port in
+  tidy rows at a boat landing where the base has one, else along the shore nearest the base, bows to it, up to ten
+  to a row, never on the land or a fairway. A craft's length is worked out from her tonnage. Until they are four
+  pixels long they stay dots.
 - **Closest zoom** is 200,000 pixels to a degree (about half a metre to a pixel), up from 40,000, so a
   200-metre ship can be some 350 pixels long. The builder's call, to be undone by `MAX_SCALE` if not wanted.
   The grid goes down to two seconds of arc and its labels show seconds below a minute.
