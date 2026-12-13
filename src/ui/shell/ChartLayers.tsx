@@ -52,10 +52,13 @@ export const LAYER_SWITCHES: Record<ChartLayer, { label: string; place?: number;
 }
 
 /**
- * How far round the pointer the cloud is cleared, in CSS pixels: the slider under its switch, from `min` to `max`,
- * starting at `start` (the user, 13 December 2026: "We need a slider for size").
+ * How far round the pointer the cloud may be cleared, in CSS pixels: the steps of the slider under its switch (the
+ * user, 13 December 2026: "We need a slider for size"; then "Maybe make it a stepped slider as well rather than free.
+ * Give it four or five steps", the largest brought down from 320, where the chart was slow).
  */
-export const CLEAR_RADIUS = { min: 60, max: 320, start: 140 }
+export const CLEAR_SIZES: readonly number[] = [80, 120, 160, 200, 240]
+/** The step the slider starts on. */
+export const CLEAR_SIZE_START = 160
 
 /** The switches in "Show on the chart", in their order. */
 export const IN_PANEL: readonly ChartLayer[] = CHART_LAYERS.filter(layer => LAYER_SWITCHES[layer].place !== undefined).toSorted((a, b) => (LAYER_SWITCHES[a].place as number) - (LAYER_SWITCHES[b].place as number))
@@ -136,7 +139,7 @@ export function ChartLayers({ shown, onShow, measuring, onMeasuring, clearRadius
                 {layer === 'weatherClear' && (
                   <label className="layer-slider">
                     <span>Size</span>
-                    <input type="range" min={CLEAR_RADIUS.min} max={CLEAR_RADIUS.max} step={10} value={clearRadius} disabled={sizeWhy !== undefined} {...tip('Size of the clearing', { line: 'How far round the pointer the cloud is cleared.', page: 'chart', ...(sizeWhy && { why: sizeWhy }) })} aria-label="Size of the clearing" onChange={event => onClearRadius(Number(event.target.value))} />
+                    <input type="range" min={0} max={CLEAR_SIZES.length - 1} step={1} value={Math.max(0, CLEAR_SIZES.indexOf(clearRadius))} aria-valuetext={`${clearRadius} pixels`} disabled={sizeWhy !== undefined} {...tip('Size of the clearing', { line: 'How far round the pointer the cloud is cleared.', page: 'chart', ...(sizeWhy && { why: sizeWhy }) })} aria-label="Size of the clearing" onChange={event => onClearRadius(CLEAR_SIZES[Number(event.target.value)] ?? CLEAR_SIZE_START)} />
                   </label>
                 )}
               </Fragment>

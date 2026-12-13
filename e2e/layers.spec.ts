@@ -230,7 +230,7 @@ test('the cloud is cleared round the pointer while its switch is on, which it is
   await page.mouse.move(middle.x, middle.y)
   await expect.poll(() => picture(page)).toBe(there)
   await open.click()
-  await size.fill('320')
+  await size.fill('4')
   await page.keyboard.press('Escape')
   await page.mouse.move(middle.x, middle.y)
   await expect.poll(() => picture(page)).not.toBe(there)

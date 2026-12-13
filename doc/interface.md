@@ -906,7 +906,9 @@ Layers panel). Each is drawn true on the sphere, on the flat chart and the globe
     the mouse cursor to see what's under it easily without wanting to constantly flip weather off and on?", "This
     should have a toggle", "But kind of be the default"; then "the edge needs to be a bit wider so it's less sharp",
     "We need a slider for size and it needs a toggle for this behavior because some people aren't going to want
-    it"). Under the switch, "Size" is a slider for its radius, 60 to 320 pixels, 140 to start; it is dimmed while the
+    it"; then "Maybe make it a stepped slider as well rather than free. Give it four or five steps", with the largest
+    brought down). Under the switch, "Size" is a slider for its radius in five steps, 80, 120, 160, 200 and 240
+    pixels, 160 to start; it is dimmed while the
     switch or the weather is off, and keeps its place. The radius is on the screen, the same at every zoom, on the
     globe, the flat chart and through the morph. It is a part of the weather like the two above, and starts on. The
     weather's words and arrows, the ships and the night are not faded. It follows the pointer over the panels and
