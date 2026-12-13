@@ -336,6 +336,20 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  casablanca: {
+    // The hangar deck plan of Thetis Bay's booklet of general plans (a blueprint scan, levelled in tone and halved), a
+    // line drawing on white with its centre line printed: her hull at the hangar deck, fantail to stem.
+    file: 'casablanca-commons-1945.png',
+    centre: 235,
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   chitose: {
     file: 'chitose-oni-41-42.jpg',
     blur: 2,

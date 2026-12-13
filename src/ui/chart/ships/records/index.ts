@@ -22,6 +22,7 @@ import { benson } from './benson.ts'
 import { bismarck } from './bismarck.ts'
 import { brooklyn } from './brooklyn.ts'
 import { buckley } from './buckley.ts'
+import { casablanca } from './casablanca.ts'
 import { chitose } from './chitose.ts'
 import { cleveland } from './cleveland.ts'
 import { cleveland1942 } from './cleveland-1942.ts'
@@ -181,6 +182,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'canberra-1941': canberra1941,
   // Cannon and Edsall: the Buckleys' long hull and armament, diesel-electric and diesel; drawn as the Buckleys.
   cannon: buckley,
+  casablanca,
   chitose,
   cleveland,
   'cleveland-1942': cleveland1942,
