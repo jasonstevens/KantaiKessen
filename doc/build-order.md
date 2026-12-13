@@ -182,6 +182,19 @@ Nimitz, with traits, strain and a service record.
   ships, task force markers and aircraft between views along their course and speed, in the battle view too, with
   the simulation left alone. Strikes and raids are carried on so since 12 December 2026 (`doc/interface.md`,
   "Strikes drawn"); ships, markers and the other aircraft are not.
+- **The chart south to Antarctica's coast, with no white cap** (the user's call, 13 December 2026, very low
+  priority: "I'd like to extend the map extent to the normal area of the South Pole. I don't think there's any
+  reason to have the big white thing around it ... Don't go to a defined single point but to whatever the largest
+  circle that doesn't have land is, if that sits at a nice even number"; then "add that to the list. Don't do that
+  now though. That's very low priority"). The chart ends at 60°S today, with a plain white cap south of it that is
+  much bigger than Antarctica. To do, when the user asks: carry the chart south with the real sea and the real
+  Antarctic coast to the first round latitude with no open water south of it in the chart's longitudes, which the
+  session put at 80°S from memory (the Ross Sea reaches about 78.5°S at the ice shelf's front; check it against the
+  coast data), ice shelves counted as land; south of that is the continent itself, drawn as land, so no cap is
+  needed. Terrain, coast, land mask and weather rebuilt to there, older saves refused. Two things the user has not
+  answered: whether the flat chart goes to 80°S too or stays at 60°S (Mercator stretches badly that far south; the
+  session's suggestion is the globe only), and sea ice, which the session suggested leaving out. The north (70°N
+  and its cap) was not asked about.
 - **Strikes drawn, the rest** (after "Strikes drawn", 12 December 2026; the builder's list, for the user to order):
   raids on bases and harbours going in section by section and drawn as they go, as strikes on ships at sea now are;
   height as a part of the model (a patrol drawn down to the torpedo bombers, dive bombers unseen above it), and the
