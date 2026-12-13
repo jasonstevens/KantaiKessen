@@ -42,6 +42,17 @@ export const CREDITS: readonly { heading: string; credits: readonly Credit[] }[]
         ),
       },
       {
+        what: 'The coast at Yokosuka as it was in the war',
+        body: () => (
+          <p>
+            Traced from the US Army Map Service&apos;s Japan City Plans 1:12,500 (AMS 1902), Tokyo and Environs sheets 20,
+            Yokosuka, and 21, Uraga (1946, compiled in 1945 from aerial photographs); public domain. Scanned images:
+            {' '}<Link href="https://maps.lib.utexas.edu/maps/ams/japan_city_plans/">University of Texas Libraries</Link>.
+            Notes in the game&apos;s files (<Link href={`${BASE}world/wartime/README.TXT`}>README.TXT</Link>).
+          </p>
+        ),
+      },
+      {
         what: 'The coast and the land elsewhere, and where ships can sail',
         body: () => (
           <p>

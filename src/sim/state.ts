@@ -17,7 +17,7 @@ import type { LandMask } from './world/landMask.ts'
  * OpenStreetMap's coast in the harbours and straits, which moves routes and positions there); a save from another
  * format is refused, not converted.
  */
-export const STATE_FORMAT = 21
+export const STATE_FORMAT = 22
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {

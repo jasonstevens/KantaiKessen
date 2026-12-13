@@ -1,0 +1,69 @@
+{
+ "name": "yokosuka-sheet-21",
+ "source": "Army Map Service, Japan City Plans 1:12,500, AMS 1902, Tokyo and Environs sheet 21, Uraga; edition of 1946, compiled 1945 from aerial photographs and Japanese charts",
+ "scan": "http://maps.lib.utexas.edu/maps/ams/japan_city_plans/txu-oclc-6549645-21.jpg",
+ "corners": [
+  [
+   129.5,
+   245.5
+  ],
+  [
+   3508,
+   247
+  ],
+  [
+   3475,
+   4739.5
+  ],
+  [
+   98.3,
+   4740.8
+  ]
+ ],
+ "lon": [
+  139.666667,
+  139.7555
+ ],
+ "lat": [
+  35.183333,
+  35.2806
+ ],
+ "step": 1,
+ "arm": 33,
+ "corners_gcp": false,
+ "search": 30,
+ "max_shift": 10,
+ "shift_m": [
+  48,
+  58
+ ],
+ "force_water": [
+  [
+   [
+    2030,
+    3668
+   ],
+   [
+    2218,
+    3508
+   ],
+   [
+    3495,
+    3508
+   ],
+   [
+    3495,
+    4750
+   ],
+   [
+    2030,
+    4750
+   ]
+  ]
+ ],
+ "why": {
+  "force_water": [
+   "the legend box, printed over open water, with its corner cut round Senda-saki"
+  ]
+ }
+}

@@ -15,5 +15,13 @@ that data (ODbL 4.6 b): the polygons clipped to the areas index.json lists, cut 
 0.25 degree with longitudes west of 15E given 360 more, edges longer than a quarter of a degree
 divided, points rounded to 0.00001 of a degree, and the coast written as lines of its own without
 the edges where the data was split into chunks; land-mask.bin is a grid of land and sea worked
-out from them, in the format src/sim/world/landMask.ts describes. Inside those areas nothing in
-these files is from any other source, and outside them nothing is from OpenStreetMap.
+out from them, in the format src/sim/world/landMask.ts describes. Outside those areas nothing is
+from OpenStreetMap.
+
+Where a wartime coast has been traced (../wartime/index.json lists the places and their coverage),
+OpenStreetMap's land is cut away inside the coverage and the wartime coast is drawn there from its
+own files in ../wartime/, which hold nothing from OpenStreetMap and are not under the ODbL. The coast
+these files draw along a coverage's edge, where OpenStreetMap's land meets the wartime coast's sea or
+the other way about, is worked out from both. In land-mask.bin the cells inside a coverage are
+worked out from the wartime coast, which is in the public domain; the file as a whole is under the
+ODbL. Elsewhere in those areas nothing in these files is from any other source.
