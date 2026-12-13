@@ -18,12 +18,17 @@
  * Inside an area everything is from OpenStreetMap and outside it nothing is (the OSMF's Collective Database
  * guideline), so GSHHG's files stay under their own licence. The chart blends the two only as it draws them.
  *
+ * Where a wartime coast has been traced (`WARTIME`, made by `scripts/wartime/`), OpenStreetMap's land is cut away
+ * inside its coverage and the wartime coast's tiles, in files of their own under `public/world/wartime/` (public
+ * domain), draw it there; the land mask's finer level is worked out from both.
+ *
  * With `--whole`, works out the tiles the whole chart would need at this level and reports their count and size, so
  * the cost of having it everywhere can be measured; nothing is written.
  */
 import { closeSync, existsSync, mkdirSync, openSync, readFileSync, readSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { geoArea } from 'd3-geo'
+import polygonClipping, { type MultiPolygon as ClipMultiPolygon, type Ring as ClipRing } from 'polygon-clipping'
 import { CHART_EAST, CHART_NORTH, CHART_SOUTH, CHART_WEST } from '../src/sim/world/extent.ts'
 import { BLOCKS_PER_DEGREE, CELLS_PER_BLOCK, FINE_PER_CELL, type FineArea, createLandMask, isLand, packFineLevel } from '../src/sim/world/landMask.ts'
 
@@ -64,6 +69,14 @@ const AREAS: (Box & { name: string })[] = [
   { name: 'Tokyo Bay and Yokosuka', west: 139.5, east: 140.166667, south: 34.916667, north: 35.75 },
   { name: 'Trincomalee', west: 81.083333, east: 81.333333, south: 8.416667, north: 8.666667 },
   { name: 'Truk', west: 151.25, east: 152.25, south: 7.0, north: 7.833333 },
+]
+/**
+ * The wartime coast's places, each a file `scripts/wartime/assemble.py` wrote: its land, its coast, its coverage (the
+ * area inside which it replaces OpenStreetMap's) and its cut (where OpenStreetMap's land is cut away).
+ */
+const WARTIME = [
+  'scripts/wartime/kure-1945.geojson',
+  'scripts/wartime/yokosuka-1945.geojson',
 ]
 /** How far inside an area's edge the chart blends GSHHG's coast into this one, in degrees. */
 const BLEND_DEGREES = 0.02
@@ -465,26 +478,212 @@ const chunks: Chunk[] = []
 readChunks(chunk => chunks.push(chunk))
 console.log(`Read in ${((Date.now() - started) / 1000).toFixed(0)} s`)
 
-/** Each area's land, clipped to it, and its coast; or for `--whole`, the chart's. */
+// ---------------------------------------------------------------------------------------------------------------
+// The wartime coast.
+
+interface WartimePlace {
+  name: string
+  sources: string[]
+  land: { rings: Polygon; bounds: Box }[]
+  coast: Ring[]
+  /** The coverage's outer ring (it has no holes). */
+  coverage: Ring
+  coverageBounds: Box
+  cut: ClipMultiPolygon
+  cutBounds: Box
+}
+
+type GeoPolygon = number[][][]
+
+function flatRing(ring: number[][]): Ring {
+  const flat: Ring = []
+  for (const point of ring) flat.push(chartX(point[0] as number), point[1] as number)
+  // GeoJSON closes each ring by repeating its first point.
+  if (flat.length >= 4 && flat[0] === flat[flat.length - 2] && flat[1] === flat[flat.length - 1]) flat.length -= 2
+  return flat
+}
+
+function pairs(ring: Ring): ClipRing {
+  const out: ClipRing = []
+  for (let index = 0; index < ring.length; index += 2) out.push([ring[index] as number, ring[index + 1] as number])
+  return out
+}
+
+function readWartime(path: string): WartimePlace {
+  const file = JSON.parse(readFileSync(path, 'utf8')) as { name: string; sources: string[]; features: { properties: { kind: string }; geometry: { type: string; coordinates: unknown } }[] }
+  const geometry = (kind: string): { type: string; coordinates: unknown } => {
+    const found = file.features.find(feature => feature.properties.kind === kind)
+    if (!found) throw new Error(`${path} has no ${kind}`)
+    return found.geometry
+  }
+  const polygonsOfGeometry = (found: { type: string; coordinates: unknown }): GeoPolygon[] =>
+    found.type === 'Polygon' ? [found.coordinates as GeoPolygon] : (found.coordinates as GeoPolygon[])
+  const land = polygonsOfGeometry(geometry('land')).map(polygon => {
+    const rings = windPolygon(polygon.map(flatRing).filter(ring => ring.length >= 6))
+    return { rings, bounds: boundsOf(rings[0] as Ring) }
+  })
+  const coast = (geometry('coast').coordinates as number[][][]).map(line => {
+    const flat: Ring = []
+    for (const point of line) flat.push(chartX(point[0] as number), point[1] as number)
+    return flat
+  })
+  const coverages = polygonsOfGeometry(geometry('coverage'))
+  if (coverages.length !== 1 || (coverages[0] as GeoPolygon).length !== 1) throw new Error(`${path}: the coverage must be one polygon without holes`)
+  const coverage = flatRing((coverages[0] as GeoPolygon)[0] as number[][])
+  const cut = polygonsOfGeometry(geometry('cut')).map(polygon => polygon.map(ring => pairs(flatRing(ring))))
+  return { name: file.name, sources: file.sources, land, coast, coverage, coverageBounds: boundsOf(coverage), cut, cutBounds: boundsOf(flatRing((polygonsOfGeometry(geometry('cut'))[0] as GeoPolygon)[0] as number[][])) }
+}
+
+const wartime = whole ? [] : WARTIME.map(readWartime)
+for (const place of wartime) console.log(`${place.name}: ${place.land.length} polygons, ${place.coast.length} coast lines`)
+
+/** OpenStreetMap's polygon less the wartime coast's cuts it reaches. */
+function cutAway(polygon: Polygon): Polygon[] {
+  const bounds = boundsOf(polygon[0] as Ring)
+  const reached = wartime.filter(place => overlaps(place.cutBounds, bounds))
+  if (reached.length === 0) return [polygon]
+  const left = polygonClipping.difference(polygon.map(pairs), ...reached.map(place => place.cut))
+  return left.map(rings => windPolygon(rings.map(ring => {
+    const flat: Ring = []
+    for (const [x, y] of ring) flat.push(x, y)
+    if (flat.length >= 4 && flat[0] === flat[flat.length - 2] && flat[1] === flat[flat.length - 1]) flat.length -= 2
+    return flat
+  }).filter(ring => ring.length >= 6)))
+}
+
+/** Whether a place, in chart longitude, is inside a wartime coverage. */
+function inCoverage(x: number, y: number): boolean {
+  return wartime.some(place => x >= place.coverageBounds.west && x <= place.coverageBounds.east && y >= place.coverageBounds.south && y <= place.coverageBounds.north && inRing(place.coverage, x, y))
+}
+
+/** Where two segments cross, as a fraction along the first, or undefined. */
+function crossing(x1: number, y1: number, x2: number, y2: number, x3: number, y3: number, x4: number, y4: number): number | undefined {
+  const denominator = (x2 - x1) * (y4 - y3) - (y2 - y1) * (x4 - x3)
+  if (denominator === 0) return undefined
+  const t = ((x3 - x1) * (y4 - y3) - (y3 - y1) * (x4 - x3)) / denominator
+  const u = ((x3 - x1) * (y2 - y1) - (y3 - y1) * (x2 - x1)) / denominator
+  return t > 0 && t < 1 && u >= 0 && u <= 1 ? t : undefined
+}
+
+/** A line's parts outside every wartime coverage, as runs. */
+function outsideCoverage(line: Ring, into: Ring[]): void {
+  const bounds = boundsOf(line)
+  const reached = wartime.filter(place => overlaps(place.coverageBounds, bounds))
+  if (reached.length === 0) {
+    into.push(line)
+    return
+  }
+  let run: Ring | undefined
+  for (let index = 0; index + 3 < line.length; index += 2) {
+    const x1 = line[index] as number
+    const y1 = line[index + 1] as number
+    const x2 = line[index + 2] as number
+    const y2 = line[index + 3] as number
+    const cuts = [0, 1]
+    for (const place of reached) {
+      const ring = place.coverage
+      for (let at = 0, last = ring.length - 2; at < ring.length; last = at, at += 2) {
+        const t = crossing(x1, y1, x2, y2, ring[last] as number, ring[last + 1] as number, ring[at] as number, ring[at + 1] as number)
+        if (t !== undefined) cuts.push(t)
+      }
+    }
+    cuts.sort((a, b) => a - b)
+    for (let piece = 0; piece + 1 < cuts.length; piece++) {
+      const from = cuts[piece] as number
+      const to = cuts[piece + 1] as number
+      if (to - from < 1e-12) continue
+      const middle = (from + to) / 2
+      if (inCoverage(x1 + (x2 - x1) * middle, y1 + (y2 - y1) * middle)) {
+        run = undefined
+        continue
+      }
+      if (!run || from !== 0) {
+        run = [x1 + (x2 - x1) * from, y1 + (y2 - y1) * from]
+        into.push(run)
+      }
+      run.push(x1 + (x2 - x1) * to, y1 + (y2 - y1) * to)
+      if (to !== 1) run = undefined
+    }
+  }
+}
+
+function inPolygonList(list: readonly { rings: Polygon; bounds: Box }[], x: number, y: number): boolean {
+  return list.some(({ rings, bounds }) => x >= bounds.west && x <= bounds.east && y >= bounds.south && y <= bounds.north && inRing(rings[0] as Ring, x, y) && !rings.slice(1).some(hole => inRing(hole, x, y)))
+}
+
+/**
+ * The coast along a coverage's edge where it parts land from sea: where OpenStreetMap's land, just outside, meets the
+ * wartime coast's sea just inside, or the other way about (the join's tapers). Sampled every metre or so.
+ */
+function joinStrokes(place: WartimePlace, osm: readonly { rings: Polygon; bounds: Box }[]): Ring[] {
+  const ring = place.coverage
+  const anticlockwise = signedArea(ring) > 0
+  const nudge = 2e-6
+  const step = 1e-5
+  const strokes: Ring[] = []
+  let run: Ring | undefined
+  for (let at = 0; at < ring.length; at += 2) {
+    const x1 = ring[at] as number
+    const y1 = ring[at + 1] as number
+    const x2 = ring[(at + 2) % ring.length] as number
+    const y2 = ring[(at + 3) % ring.length] as number
+    const length = Math.hypot(x2 - x1, y2 - y1)
+    if (length === 0) continue
+    // The inside is on the left of an anticlockwise ring.
+    const inX = ((anticlockwise ? -1 : 1) * (y2 - y1)) / length
+    const inY = ((anticlockwise ? 1 : -1) * (x2 - x1)) / length
+    const pieces = Math.max(1, Math.ceil(length / step))
+    // A run is its first point, the ring's corners it passes and its last point: the edge between is straight.
+    for (let piece = 0; piece < pieces; piece++) {
+      const x = x1 + ((x2 - x1) * piece) / pieces
+      const y = y1 + ((y2 - y1) * piece) / pieces
+      const outside = inPolygonList(osm, x - inX * nudge, y - inY * nudge)
+      const inside = inPolygonList(place.land, x + inX * nudge, y + inY * nudge)
+      if (outside !== inside) {
+        if (!run) {
+          run = [x, y]
+          strokes.push(run)
+        } else if (piece === 0) run.push(x, y)
+      } else if (run) {
+        run.push(x, y)
+        run = undefined
+      }
+    }
+  }
+  run?.push(ring[0] as number, ring[1] as number)
+  return strokes.filter(stroke => stroke.length >= 4)
+}
+
+/**
+ * Each area's land, clipped to it, and its coast; or for `--whole`, the chart's. OpenStreetMap's is cut away inside
+ * the wartime coast's coverages, whose own land and coast are kept apart, `wartime`.
+ */
 interface AreaLand {
   box: Box
   polygons: { rings: Polygon; bounds: Box }[]
   coast: Ring[]
+  wartime: { polygons: { rings: Polygon; bounds: Box }[]; coast: Ring[] }
 }
 
 function landIn(box: Box): AreaLand {
   const polygons: { rings: Polygon; bounds: Box }[] = []
+  /** OpenStreetMap's land before the cut, for the join's strokes. */
+  const whole: { rings: Polygon; bounds: Box }[] = []
   const coast: Ring[] = []
   const seen = new Set<string>()
   for (const chunk of chunks) {
     if (!overlaps(box, chunk.bounds)) continue
     for (const polygon of polygonsOf(chunk)) {
       const clipped = clipPolygon(polygon, box)
-      if (clipped) polygons.push({ rings: windPolygon(clipped), bounds: boundsOf(clipped[0] as Ring) })
+      if (!clipped) continue
+      whole.push({ rings: windPolygon(clipped), bounds: boundsOf(clipped[0] as Ring) })
+      for (const left of cutAway(clipped)) if (left.length > 0) polygons.push({ rings: windPolygon(left), bounds: boundsOf(left[0] as Ring) })
     }
     for (const line of coastOfChunk(chunk)) {
+      const clippedRuns: Ring[] = []
+      clipLine(line, box, clippedRuns)
       const runs: Ring[] = []
-      clipLine(line, box, runs)
+      for (const run of clippedRuns) outsideCoverage(run, runs)
       for (const run of runs) {
         // Where two chunks overlap their coast is the same: each segment is kept once.
         let kept: Ring = []
@@ -503,7 +702,17 @@ function landIn(box: Box): AreaLand {
       }
     }
   }
-  return { box, polygons, coast }
+  const war: AreaLand['wartime'] = { polygons: [], coast: [] }
+  for (const place of wartime) {
+    if (!(place.coverageBounds.west >= box.west && place.coverageBounds.east <= box.east && place.coverageBounds.south >= box.south && place.coverageBounds.north <= box.north)) {
+      if (overlaps(place.coverageBounds, box)) throw new Error(`${place.name} reaches past the edge of an area`)
+      continue
+    }
+    war.polygons.push(...place.land)
+    war.coast.push(...place.coast)
+    coast.push(...joinStrokes(place, whole))
+  }
+  return { box, polygons, coast, wartime: war }
 }
 
 /**
@@ -557,16 +766,16 @@ function tileFile(polygons: Ring[][], lines: Ring[]): Uint8Array {
 }
 
 const outDirectory = 'public/world/osm'
+const wartimeDirectory = 'public/world/wartime'
 rmSync(outDirectory, { recursive: true, force: true })
 mkdirSync(join(outDirectory, 'o'), { recursive: true })
+rmSync(wartimeDirectory, { recursive: true, force: true })
+if (wartime.length > 0) mkdirSync(join(wartimeDirectory, 'o'), { recursive: true })
 
-const tiles = new Map<string, { polygons: Ring[][]; lines: Ring[] }>()
-let totalPoints = 0
-let totalBytes = 0
-const areaLands: AreaLand[] = []
-for (const box of wanted) {
-  const land = landIn(box)
-  areaLands.push(land)
+type TileSet = Map<string, { polygons: Ring[][]; lines: Ring[] }>
+
+/** Adds an area's land and coast to a set of tiles. */
+function addTiles(tiles: TileSet, box: Box, polygons: readonly { rings: Polygon; bounds: Box }[], coast: readonly Ring[]): void {
   const firstCol = Math.floor((box.west - CHART_WEST) / TILE_DEGREES + 1e-9)
   const lastCol = Math.ceil((box.east - CHART_WEST) / TILE_DEGREES - 1e-9) - 1
   const firstRow = Math.floor((CHART_NORTH - box.north) / TILE_DEGREES + 1e-9)
@@ -577,46 +786,64 @@ for (const box of wanted) {
       if (!own) continue
       // Reaching a little past the tile's side, never past the area's.
       const grown = intersect({ west: own.west - TILE_OVERLAP, east: own.east + TILE_OVERLAP, south: own.south - TILE_OVERLAP, north: own.north + TILE_OVERLAP }, box) as Box
-      const polygons: Ring[][] = []
-      for (const { rings, bounds } of land.polygons) {
+      const kept: Ring[][] = []
+      for (const { rings, bounds } of polygons) {
         if (!overlaps(bounds, grown) && !(bounds.west >= grown.west && bounds.east <= grown.east && bounds.south >= grown.south && bounds.north <= grown.north)) continue
         const clipped = clipPolygon(rings, grown)
         if (!clipped) continue
-        const kept = clipped.map(ring => rounded(densify(ring, true), true)).filter(ring => ring.length > 0)
-        if (kept.length > 0 && (kept[0] as Ring).length > 0) polygons.push(kept)
+        const rounds = clipped.map(ring => rounded(densify(ring, true), true)).filter(ring => ring.length > 0)
+        if (rounds.length > 0 && (rounds[0] as Ring).length > 0) kept.push(rounds)
       }
       // The coast only within the tile's own box, so two tiles' coasts meet without a stroke drawn twice.
       const lines: Ring[] = []
-      for (const line of land.coast) {
+      for (const line of coast) {
         const runs: Ring[] = []
         clipLine(line, own, runs)
         for (const run of runs) {
-          const kept = rounded(densify(run, false), false)
-          if (kept.length > 0) lines.push(kept)
+          const points = rounded(densify(run, false), false)
+          if (points.length > 0) lines.push(points)
         }
       }
-      if (polygons.length === 0 && lines.length === 0) continue
+      if (kept.length === 0 && lines.length === 0) continue
       const key = `${col}-${row}`
       const tile = tiles.get(key) ?? { polygons: [], lines: [] }
-      tile.polygons.push(...polygons)
+      tile.polygons.push(...kept)
       tile.lines.push(...lines)
       tiles.set(key, tile)
     }
   }
 }
-const keys = [...tiles.keys()].sort((a, b) => {
-  const [colA, rowA] = a.split('-').map(Number) as [number, number]
-  const [colB, rowB] = b.split('-').map(Number) as [number, number]
-  return rowA - rowB || colA - colB
-})
-for (const key of keys) {
-  const tile = tiles.get(key) as { polygons: Ring[][]; lines: Ring[] }
-  const file = tileFile(tile.polygons, tile.lines)
-  writeFileSync(join(outDirectory, 'o', `${key}.bin`), file)
-  totalBytes += file.length
-  for (const rings of tile.polygons) for (const ring of rings) totalPoints += ring.length / 2
-  for (const line of tile.lines) totalPoints += line.length / 2
+
+/** Writes a set of tiles; their keys in order, with their points and bytes. */
+function writeTiles(tiles: TileSet, directory: string): { keys: string[]; points: number; bytes: number } {
+  const keys = [...tiles.keys()].sort((a, b) => {
+    const [colA, rowA] = a.split('-').map(Number) as [number, number]
+    const [colB, rowB] = b.split('-').map(Number) as [number, number]
+    return rowA - rowB || colA - colB
+  })
+  let points = 0
+  let bytes = 0
+  for (const key of keys) {
+    const tile = tiles.get(key) as { polygons: Ring[][]; lines: Ring[] }
+    const file = tileFile(tile.polygons, tile.lines)
+    writeFileSync(join(directory, 'o', `${key}.bin`), file)
+    bytes += file.length
+    for (const rings of tile.polygons) for (const ring of rings) points += ring.length / 2
+    for (const line of tile.lines) points += line.length / 2
+  }
+  return { keys, points, bytes }
 }
+
+const tiles: TileSet = new Map()
+const wartimeTiles: TileSet = new Map()
+const areaLands: AreaLand[] = []
+for (const box of wanted) {
+  const land = landIn(box)
+  areaLands.push(land)
+  addTiles(tiles, box, land.polygons, land.coast)
+  addTiles(wartimeTiles, box, land.wartime.polygons, land.wartime.coast)
+}
+const { keys, points: totalPoints, bytes: totalBytes } = writeTiles(tiles, outDirectory)
 const SOURCE = `OpenStreetMap's land polygons (WGS84, split), from the processed coastline data at osmdata.openstreetmap.de, of ${date}; © OpenStreetMap contributors`
 const LICENCE = 'Open Database License 1.0 (https://opendatacommons.org/licenses/odbl/1-0/): LICENCE.TXT and README.TXT here; see https://www.openstreetmap.org/copyright'
 writeFileSync(join(outDirectory, 'index.json'), JSON.stringify({
@@ -649,9 +876,46 @@ that data (ODbL 4.6 b): the polygons clipped to the areas index.json lists, cut 
 ${TILE_DEGREES} degree with longitudes west of 15E given 360 more, edges longer than a quarter of a degree
 divided, points rounded to 0.00001 of a degree, and the coast written as lines of its own without
 the edges where the data was split into chunks; land-mask.bin is a grid of land and sea worked
-out from them, in the format src/sim/world/landMask.ts describes. Inside those areas nothing in
-these files is from any other source, and outside them nothing is from OpenStreetMap.
+out from them, in the format src/sim/world/landMask.ts describes. Outside those areas nothing is
+from OpenStreetMap.
+
+Where a wartime coast has been traced (../wartime/index.json lists the places and their coverage),
+OpenStreetMap's land is cut away inside the coverage and the wartime coast is drawn there from its
+own files in ../wartime/, which hold nothing from OpenStreetMap and are not under the ODbL. The coast
+these files draw along a coverage's edge, where OpenStreetMap's land meets the wartime coast's sea or
+the other way about, is worked out from both. In land-mask.bin the cells inside a coverage are
+worked out from the wartime coast, which is in the public domain; the file as a whole is under the
+ODbL. Elsewhere in those areas nothing in these files is from any other source.
 `)
+
+if (wartime.length > 0) {
+  const written = writeTiles(wartimeTiles, wartimeDirectory)
+  const sources = [...new Set(wartime.flatMap(place => place.sources))]
+  writeFileSync(join(wartimeDirectory, 'index.json'), JSON.stringify({
+    sources,
+    licence: 'Public domain: traced from maps of the US Army Map Service, scanned by the University of Texas Libraries (README.TXT)',
+    tileDegrees: TILE_DEGREES,
+    overlap: TILE_OVERLAP,
+    places: wartime.map(place => ({ name: place.name, ...place.coverageBounds })),
+    tiles: written.keys,
+  }))
+  writeFileSync(join(wartimeDirectory, 'README.TXT'), `These files are the chart's finest coast as it was in the war, in the places index.json lists:
+the land and coast traced from these maps (scripts/wartime/, doc/data/sources.md):
+
+${sources.map(source => `- ${source}`).join('\n')}
+
+The maps were made by the US Army Map Service, an agency of the United States Government, and are
+in the public domain. The scanned images are from the University of Texas Libraries
+(https://maps.lib.utexas.edu/maps/), whose map collection's FAQ
+(https://maps.lib.utexas.edu/maps/faq.html) says of them: "Most of the maps scanned by the
+University of Texas Libraries and served from this web site are in the public domain. No
+permissions are needed to copy them." Source of the scanned images: University of Texas Libraries.
+
+Nothing in these files is from OpenStreetMap, and they are not under the ODbL: OpenStreetMap's coast
+(../osm/) is cut away inside each place's coverage, and these files draw the coast there.
+`)
+  console.log(`Wartime tiles: ${written.keys.length}, ${written.points} points, ${(written.bytes / 1e6).toFixed(2)} MB`)
+}
 
 // ---------------------------------------------------------------------------------------------------------------
 // The mask's finer level: for each area, every block's state, every coast block's cells, and every cell the coast
@@ -790,7 +1054,8 @@ function shutWaters(mask: AreaMask): number {
 
 const masks: AreaMask[] = []
 for (const [index, land] of areaLands.entries()) {
-  const mask = areaMask(land)
+  // OpenStreetMap's land is cut away inside the wartime coverages: the two together are the area's land.
+  const mask = areaMask({ ...land, polygons: [...land.polygons, ...land.wartime.polygons], coast: [...land.coast, ...land.wartime.coast] })
   const shut = shutWaters(mask)
   masks.push(mask)
   console.log(`${AREAS[index]?.name}: ${land.polygons.length} polygons, ${land.coast.length} coast lines; ${shut} fine cells of water shut in`)

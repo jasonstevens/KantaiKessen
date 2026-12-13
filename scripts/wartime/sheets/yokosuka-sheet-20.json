@@ -1,0 +1,75 @@
+{
+ "name": "yokosuka-sheet-20",
+ "source": "Army Map Service, Japan City Plans 1:12,500, AMS 1902, Tokyo and Environs sheet 20, Yokosuka; edition of 1946, compiled 1945 from aerial photographs and Japanese charts",
+ "scan": "http://maps.lib.utexas.edu/maps/ams/japan_city_plans/txu-oclc-6549645-20.jpg",
+ "corners": [
+  [
+   224,
+   188
+  ],
+  [
+   4756,
+   185.5
+  ],
+  [
+   4788.3,
+   4286
+  ],
+  [
+   255.3,
+   4286.7
+  ]
+ ],
+ "lon": [
+  139.6125,
+  139.725
+ ],
+ "lat": [
+  35.25,
+  35.333333333
+ ],
+ "step": 1,
+ "arm": 45,
+ "shift_m": [
+  26,
+  39
+ ],
+ "fill_water": [
+  [
+   3205,
+   175,
+   4790,
+   1505
+  ]
+ ],
+ "force_water": [
+  [
+   [
+    2305,
+    2689
+   ],
+   [
+    2308,
+    2692
+   ],
+   [
+    2283,
+    2719
+   ],
+   [
+    2276,
+    2724
+   ],
+   [
+    2274,
+    2719
+   ]
+  ]
+ ],
+ "why": {
+  "fill_water": "the legend box, printed over open water",
+  "force_water": [
+   "dry dock no. 3, whose entrance the label hides"
+  ]
+ }
+}

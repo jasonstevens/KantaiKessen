@@ -1,0 +1,101 @@
+{
+ "name": "kure-4649-4",
+ "source": "Army Map Service, Japan 1:50,000 (AMS L775, Southern Honshu), sheet 4649 IV, Kure; Type C (AMS 1), 1946, compiled in 1945 from aerial photographs of 1945",
+ "scan": "http://maps.lib.utexas.edu/maps/ams/southern_honshu/txu-pclmaps-oclc-6614797-kure-4649-4.jpg",
+ "corners": [
+  [
+   215,
+   157
+  ],
+  [
+   3472,
+   160
+  ],
+  [
+   3494,
+   2783
+  ],
+  [
+   230,
+   2788
+  ]
+ ],
+ "lon": [
+  132.5028888888889,
+  132.7528888888889
+ ],
+ "lat": [
+  34.166666666666664,
+  34.33333333333333
+ ],
+ "step": 5,
+ "arm": 20,
+ "search": 45,
+ "max_shift": 45,
+ "shift_m": [
+  3,
+  2
+ ],
+ "mask_kw": {
+  "blur": 5
+ },
+ "min_score": 2,
+ "why": {
+  "min_score": "The L775 sheets print the graticule only on the neat line, so the fit is the four corners alone; the trace found no true crosses inside (one false match on a road).",
+  "mask_kw": "The sea tint is a coarse halftone: a median blur makes it read as one colour.",
+  "fill_water": "Open water west of Kure-ko where the scan's blue has faded to near white: the trace took the pale patches for land.",
+  "force_land": "Two piers off the arsenal's shipbuilding yard, drawn in outline on pilings: the trace took their pale insides for sea"
+ },
+ "fill_water": [
+  [
+   200,
+   1450,
+   440,
+   2250
+  ],
+  [
+   440,
+   1690,
+   600,
+   2050
+  ]
+ ],
+ "force_land": [
+  [
+   [
+    841.0,
+    1827.0
+   ],
+   [
+    865.0,
+    1843.0
+   ],
+   [
+    867.0,
+    1840.0
+   ],
+   [
+    843.0,
+    1824.0
+   ]
+  ],
+  [
+   [
+    829.2,
+    1846.1
+   ],
+   [
+    855.2,
+    1859.6
+   ],
+   [
+    856.8,
+    1856.4
+   ],
+   [
+    830.8,
+    1842.9
+   ]
+  ]
+ ]
+}

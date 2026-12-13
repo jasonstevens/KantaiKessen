@@ -16,10 +16,10 @@ import type { LandMask } from './world/landMask.ts'
  * the cold fronts curved, tapering and breaking up along their length; 21: the land mask's finer level from
  * OpenStreetMap's coast in the harbours and straits, which moves routes and positions there; 22: fuel at sea, tows,
  * dry ships and rendezvous, and ships starting with their tanks as history had them; 23: ships in port at their
- * berths, and sunk or beached where they lie); a save from another format is
- * refused, not converted.
+ * berths, and sunk or beached where they lie; 24: the wartime coast at Kure and Yokosuka, which moves the land mask
+ * there); a save from another format is refused, not converted.
  */
-export const STATE_FORMAT = 23
+export const STATE_FORMAT = 24
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {

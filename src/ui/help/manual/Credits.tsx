@@ -42,6 +42,18 @@ export const CREDITS: readonly { heading: string; credits: readonly Credit[] }[]
         ),
       },
       {
+        what: 'The coast at Kure and Yokosuka as it was in the war',
+        body: () => (
+          <p>
+            Traced from maps of the US Army Map Service, public domain: at Yokosuka, its Japan City Plans 1:12,500 (AMS
+            1902), Tokyo and Environs sheets 20, Yokosuka, and 21, Uraga (1946, compiled in 1945 from aerial
+            photographs); at Kure, its Japan 1:50,000 (AMS L775) sheet 4649 IV, Kure (1946, compiled in 1945 from aerial
+            photographs). Scanned images: <Link href="https://maps.lib.utexas.edu/maps/">University of Texas Libraries</Link>.
+            Notes in the game&apos;s files (<Link href={`${BASE}world/wartime/README.TXT`}>README.TXT</Link>).
+          </p>
+        ),
+      },
+      {
         what: 'The coast and the land elsewhere, and where ships can sail',
         body: () => (
           <p>

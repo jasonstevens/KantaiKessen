@@ -149,12 +149,14 @@ test('the Field Manual\'s credits name every outside source and its licence, and
     'SIL Open Font License 1.1',
     'Chongxi Small Seal',
     'Creative Commons Attribution-NoDerivatives 3.0 Taiwan',
+    'Army Map Service',
+    'University of Texas Libraries',
   ]) {
     await expect(manual).toContainText(text)
   }
   await expect(manual.getByRole('link', { name: 'OpenStreetMap' })).toHaveAttribute('href', 'https://www.openstreetmap.org/copyright')
   // The notices the credits point to are served.
-  for (const path of ['world/osm/README.TXT', 'world/osm/LICENCE.TXT', 'world/coast/README.TXT', 'world/coast/LICENSE.TXT']) {
+  for (const path of ['world/osm/README.TXT', 'world/osm/LICENCE.TXT', 'world/coast/README.TXT', 'world/coast/LICENSE.TXT', 'world/wartime/README.TXT']) {
     expect((await page.request.get(path)).ok(), path).toBe(true)
   }
   if (shots) await manual.screenshot({ path: `${shots}/help-credits.png` })

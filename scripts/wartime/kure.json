@@ -1,0 +1,93 @@
+{
+ "name": "Kure, 1945",
+ "output": "kure-1945.geojson",
+ "sheets": [
+  {
+   "trace": "kure-4649-4",
+   "source": "Army Map Service, Japan 1:50,000 (AMS L775), sheet 4649 IV, Kure, 1946"
+  }
+ ],
+ "include": [
+  {
+   "polygon": [
+    [
+     132.507,
+     34.255
+    ],
+    [
+     132.517,
+     34.255
+    ],
+    [
+     132.5188,
+     34.2558
+    ],
+    [
+     132.5215,
+     34.259
+    ],
+    [
+     132.535,
+     34.262
+    ],
+    [
+     132.578,
+     34.262
+    ],
+    [
+     132.578,
+     34.215
+    ],
+    [
+     132.57,
+     34.208
+    ],
+    [
+     132.5615,
+     34.2
+    ],
+    [
+     132.56,
+     34.1986
+    ],
+    [
+     132.561,
+     34.196
+    ],
+    [
+     132.561,
+     34.178
+    ],
+    [
+     132.5555,
+     34.1772
+    ],
+    [
+     132.545,
+     34.18
+    ],
+    [
+     132.528,
+     34.185
+    ],
+    [
+     132.5275,
+     34.199
+    ],
+    [
+     132.524,
+     34.2035
+    ],
+    [
+     132.507,
+     34.2035
+    ],
+    [
+     132.507,
+     34.255
+    ]
+   ],
+   "why": "Kure-ko, the naval base and arsenal, Nabe and the Ondo strait: the shores filled out since the war. Elsewhere (Etajima, Kurahashi's other shores, Hashirajima) the 1945 shore is today's, which OpenStreetMap draws closer than a 1:50,000 sheet can"
+  }
+ ]
+}

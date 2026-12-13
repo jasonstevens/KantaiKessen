@@ -1,0 +1,323 @@
+{
+ "name": "Yokosuka, 1945",
+ "output": "yokosuka-1945.geojson",
+ "sheets": [
+  {
+   "trace": "yokosuka-sheet-21",
+   "source": "Army Map Service, Japan City Plans 1:12,500 (AMS 1902), Tokyo and Environs sheet 21, Uraga, 1946",
+   "keep": [
+    139.6,
+    35.18,
+    139.8,
+    35.269
+   ]
+  },
+  {
+   "trace": "yokosuka-sheet-20",
+   "source": "Army Map Service, Japan City Plans 1:12,500 (AMS 1902), Tokyo and Environs sheet 20, Yokosuka, 1946"
+  }
+ ],
+ "drop": [
+  {
+   "at": [
+    139.66544,
+    35.32381
+   ],
+   "why": "a trestle pier's end off the torpedo experimental station, thinner than the trace can hold"
+  },
+  {
+   "at": [
+    139.68353,
+    35.3365
+   ],
+   "why": "the legend box's corner"
+  },
+  {
+   "at": [
+    139.70084,
+    35.19646
+   ],
+   "why": "a sounding"
+  },
+  {
+   "at": [
+    139.70171,
+    35.2065
+   ],
+   "why": "a sounding"
+  },
+  {
+   "at": [
+    139.70227,
+    35.20766
+   ],
+   "why": "a sounding"
+  },
+  {
+   "at": [
+    139.70182,
+    35.20919
+   ],
+   "why": "a reef symbol off the Nobi training station"
+  },
+  {
+   "at": [
+    139.70212,
+    35.20942
+   ],
+   "why": "a reef symbol off the Nobi training station"
+  },
+  {
+   "at": [
+    139.71434,
+    35.19478
+   ],
+   "why": "the neat line's figures"
+  },
+  {
+   "at": [
+    139.70619,
+    35.20096
+   ],
+   "why": "a sounding"
+  },
+  {
+   "at": [
+    139.70326,
+    35.20227
+   ],
+   "why": "a sounding"
+  },
+  {
+   "at": [
+    139.70325,
+    35.2027
+   ],
+   "why": "a sounding"
+  },
+  {
+   "at": [
+    139.70794,
+    35.20619
+   ],
+   "why": "a sounding"
+  },
+  {
+   "at": [
+    139.70378,
+    35.20754
+   ],
+   "why": "a sounding"
+  },
+  {
+   "at": [
+    139.70235,
+    35.20789
+   ],
+   "why": "a sounding"
+  },
+  {
+   "at": [
+    139.70937,
+    35.20859
+   ],
+   "why": "a sounding"
+  },
+  {
+   "at": [
+    139.7277,
+    35.23546
+   ],
+   "why": "a sounding"
+  },
+  {
+   "at": [
+    139.72702,
+    35.2356
+   ],
+   "why": "a sounding"
+  },
+  {
+   "at": [
+    139.71047,
+    35.26495
+   ],
+   "why": "a sounding"
+  },
+  {
+   "at": [
+    139.75083,
+    35.2338
+   ],
+   "why": "a sounding"
+  },
+  {
+   "at": [
+    139.75101,
+    35.23382
+   ],
+   "why": "a sounding"
+  },
+  {
+   "at": [
+    139.73047,
+    35.23508
+   ],
+   "why": "a sounding"
+  },
+  {
+   "at": [
+    139.7326,
+    35.23514
+   ],
+   "why": "a sounding"
+  },
+  {
+   "at": [
+    139.73048,
+    35.23525
+   ],
+   "why": "a sounding"
+  },
+  {
+   "at": [
+    139.73053,
+    35.23545
+   ],
+   "why": "a sounding"
+  },
+  {
+   "at": [
+    139.72898,
+    35.23553
+   ],
+   "why": "a sounding"
+  },
+  {
+   "at": [
+    139.75107,
+    35.2428
+   ],
+   "why": "a sounding"
+  },
+  {
+   "at": [
+    139.75049,
+    35.24733
+   ],
+   "why": "a sounding"
+  },
+  {
+   "at": [
+    139.74596,
+    35.24937
+   ],
+   "why": "a sounding"
+  },
+  {
+   "at": [
+    139.73143,
+    35.267
+   ],
+   "why": "a sounding"
+  }
+ ],
+ "move": [
+  {
+   "name": "Sarushima",
+   "at": [
+    139.6941,
+    35.2859
+   ],
+   "shift_m": [
+    35,
+    25
+   ],
+   "why": "the sheet has the island 43 m south-west of where it is, while the shore round it fits to 5 m"
+  }
+ ],
+ "exclude": [
+  {
+   "polygon": [
+    [
+     139.6,
+     35.34
+    ],
+    [
+     139.6,
+     35.316
+    ],
+    [
+     139.641,
+     35.316
+    ],
+    [
+     139.641,
+     35.327
+    ],
+    [
+     139.647,
+     35.3272
+    ],
+    [
+     139.647493,
+     35.327807
+    ],
+    [
+     139.645191,
+     35.328795
+    ],
+    [
+     139.647,
+     35.3305
+    ],
+    [
+     139.672,
+     35.3305
+    ],
+    [
+     139.672,
+     35.34
+    ],
+    [
+     139.6,
+     35.34
+    ]
+   ],
+   "why": "Kanazawa, Nojima and the shore north of Oppama, filled out and walled since. The join reaches the shore at the point of Oppama and runs into the wartime shore 230 m along it, so the quay built out 10 m since tapers away"
+  },
+  {
+   "polygon": [
+    [
+     139.663731,
+     35.191923
+    ],
+    [
+     139.666929,
+     35.194318
+    ],
+    [
+     139.6672,
+     35.1938
+    ],
+    [
+     139.6637,
+     35.1912
+    ],
+    [
+     139.663,
+     35.1912
+    ],
+    [
+     139.663,
+     35.1921
+    ],
+    [
+     139.663731,
+     35.191923
+    ]
+   ],
+   "why": "south-west of Kurihama the sheet's beach lies 20 m out from today's where the sheet ends: the join tapers from one to the other over 400 m"
+  }
+ ]
+}

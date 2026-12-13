@@ -98,6 +98,16 @@ export interface OsmIndex {
 }
 
 /**
+ * The wartime coast's index (`public/world/wartime/index.json`): where it was traced from wartime maps, its tiles
+ * draw the coast inside OpenStreetMap's, which is cut away there. Its tiles share OpenStreetMap's grid and are drawn
+ * with them, as one.
+ */
+export interface WartimeIndex {
+  tileDegrees: number
+  tiles: string[]
+}
+
+/**
  * The zooms over which OpenStreetMap's coast comes in over GSHHG's, blended from none at the first to all at the
  * second: from where GSHHG's and OpenStreetMap's coasts differ by a pixel or two, so the blend is gentle, to before
  * ships are drawn to scale (`BATTLE_SCALE`), so they lie in the harbours as they are drawn.
@@ -169,15 +179,18 @@ export class FineLand {
   /** OpenStreetMap's coast: its index, and its tiles loaded or asked for. */
   readonly osm: OsmIndex | undefined
   private readonly osmTiles: Set<string>
+  /** The wartime coast's tiles, each loaded with OpenStreetMap's tile of the same key. */
+  private readonly wartimeTiles: Set<string>
   private readonly osmSlots = new Map<string, OsmSlot>()
 
-  constructor(index: CoastIndex, base: string, onArrival: () => void, osm?: OsmIndex) {
+  constructor(index: CoastIndex, base: string, onArrival: () => void, osm?: OsmIndex, wartime?: WartimeIndex) {
     this.overlap = index.overlap
     for (const level of index.levels) this.levels.set(level.name, { tileDegrees: level.tileDegrees, tiles: new Set(level.tiles) })
     this.base = base
     this.onArrival = onArrival
     this.osm = osm
-    this.osmTiles = new Set(osm?.tiles ?? [])
+    this.wartimeTiles = new Set(wartime && osm && wartime.tileDegrees === osm.tileDegrees ? wartime.tiles : [])
+    this.osmTiles = new Set([...(osm?.tiles ?? []), ...this.wartimeTiles])
   }
 
   /** The finest level drawn at a zoom, or undefined below the first. */
@@ -279,13 +292,23 @@ export class FineLand {
     this.osmSlots.set(key, 'loading')
     const [col, row] = key.split('-').map(Number) as [number, number]
     const degrees = this.osm?.tileDegrees ?? 1
-    void fetch(`${this.base}world/osm/o/${key}.bin`)
-      .then(response => {
-        if (!response.ok) throw new Error(`${response.status}`)
-        return response.arrayBuffer()
-      })
-      .then(bytes => {
-        const { rings, lines } = readOsmTile(bytes)
+    const fetchTile = (directory: string): Promise<ArrayBuffer> => fetch(`${this.base}world/${directory}/o/${key}.bin`).then(response => {
+      if (!response.ok) throw new Error(`${response.status}`)
+      return response.arrayBuffer()
+    })
+    const files: Promise<ArrayBuffer>[] = []
+    if (this.osm?.tiles.includes(key)) files.push(fetchTile('osm'))
+    if (this.wartimeTiles.has(key)) files.push(fetchTile('wartime'))
+    void Promise.all(files)
+      .then(all => {
+        const rings: TileRings = { polygons: [], bounds: [] }
+        const lines: number[][] = []
+        for (const bytes of all) {
+          const tile = readOsmTile(bytes)
+          rings.polygons.push(...tile.rings.polygons)
+          rings.bounds.push(...tile.rings.bounds)
+          lines.push(...tile.lines)
+        }
         const box = tileBox(degrees, col, row)
         this.osmSlots.set(key, { tile: osmTile(rings.polygons, lines, box), rings, used: ++this.uses })
         this.forgetOsm()
@@ -733,7 +756,8 @@ export async function loadFineLand(onArrival: () => void): Promise<FineLand> {
   const index = await response.json() as CoastIndex
   // OpenStreetMap's coast is drawn where it has come; the chart is whole without it.
   const osm = await fetch(`${import.meta.env.BASE_URL}world/osm/index.json`).then(each => (each.ok ? each.json() as Promise<OsmIndex> : undefined), () => undefined)
-  return new FineLand(index, import.meta.env.BASE_URL, onArrival, osm)
+  const wartime = await fetch(`${import.meta.env.BASE_URL}world/wartime/index.json`).then(each => (each.ok ? each.json() as Promise<WartimeIndex> : undefined), () => undefined)
+  return new FineLand(index, import.meta.env.BASE_URL, onArrival, osm, wartime)
 }
 
 function inRing(ring: readonly (readonly number[])[], lon: number, lat: number): boolean {
