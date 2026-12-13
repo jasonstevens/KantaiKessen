@@ -88,6 +88,13 @@
     outline never changes there. On the globe and through the morph the graphics card draws it (see "The chart's
     land and sea"), so nothing about the land is worked out on the processor as the globe turns.
   - Mid-morph the chart can't be dragged, zoomed or clicked, and the grid goes unnamed.
+  - On a trackpad a two-finger swipe moves the chart and a pinch zooms it; a mouse wheel zooms (the user's call,
+    13 December 2026: "switch to pinch-to-zoom and swipe-to-pan", "you'll need to make that guess"). Browsers don't
+    say whether a trackpad or a wheel sent a wheel event, so it is guessed from the event (`src/ui/chart/wheel.ts`):
+    a pinch comes with Control held (Safari's as its own gesture events); a trackpad's old `wheelDeltaY` is three
+    times its `deltaY`, reversed, where a wheel's notch is 120; without that, small whole pixels are a trackpad. A
+    gesture keeps the kind it began as while its events come within 150 ms, so a swipe's momentum stays a swipe.
+    A three-finger gesture never reaches the page: macOS keeps it, or with "three-finger drag" makes it a drag.
 - **Ship type symbols** (the user's call, 4 December 2026: "symbology for ship type", "I'd like to use real ship
   silhouettes"): each type's symbol is the side profile of a real ship of that type, bow to the right, all to one
   scale. They are traced from the US Navy's public-domain wartime recognition drawings (`art/silhouettes/`, with

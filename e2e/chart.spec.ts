@@ -2,6 +2,7 @@ import { type Page, expect, test } from '@playwright/test'
 import { MESSAGE_KINDS } from '../src/sim/detect/messages.ts'
 import type { Position } from '../src/sim/world/geometry.ts'
 import { initialCamera, project } from '../src/ui/chart/projection.ts'
+import { PINCH_ZOOM_RATE } from '../src/ui/chart/wheel.ts'
 
 /** Where a position is on the page while the chart shows the whole Pacific, as it does when it opens. */
 async function pagePoint(page: Page, position: Position): Promise<{ x: number; y: number }> {
@@ -200,7 +201,7 @@ function readoutLon(text: string): number {
   return match[3] === 'E' ? degrees : 360 - degrees
 }
 
-test('every wheel event counts, however many arrive between two paints', async ({ page }) => {
+test('every pinch event counts, however many arrive between two paints', async ({ page }) => {
   await startWar(page)
   const box = (await page.locator('canvas').boundingBox())!
   const readout = page.locator('.chart-readout')
@@ -217,22 +218,50 @@ test('every wheel event counts, however many arrive between two paints', async (
   }
 
   const before = await scale()
-  // A trackpad's stream: uneven steps, the odd one backwards, several in a burst before the chart repaints.
-  const burst = [-40, -2, 6, -2]
+  // A trackpad's pinch, which browsers send as wheels with Control held: uneven steps, the odd one backwards,
+  // several in a burst before the chart repaints.
+  const burst = [-4, -1, 2, -1]
   const bursts = 40
   await page.evaluate(async ({ burst, bursts, x, y }) => {
     const canvas = document.querySelector('canvas')!
     for (let count = 0; count < bursts; count++) {
-      for (const deltaY of burst) canvas.dispatchEvent(new WheelEvent('wheel', { deltaY, clientX: x, clientY: y, bubbles: true, cancelable: true }))
+      for (const deltaY of burst) canvas.dispatchEvent(new WheelEvent('wheel', { deltaY, ctrlKey: true, clientX: x, clientY: y, bubbles: true, cancelable: true }))
       await new Promise(resolve => setTimeout(resolve, 3))
     }
   }, { burst, bursts, x, y })
   const after = await scale()
 
-  // The same factor per unit of wheel as the chart's own (`Chart.tsx`): each event multiplies the scale.
-  const expected = Math.exp(0.0015 * bursts * -burst.reduce((sum, deltaY) => sum + deltaY, 0))
+  // The chart's own factor for a pinch (`wheel.ts`): each event multiplies the scale.
+  const expected = Math.exp(PINCH_ZOOM_RATE * bursts * -burst.reduce((sum, deltaY) => sum + deltaY, 0))
   expect(after / before).toBeGreaterThan(expected * 0.93)
   expect(after / before).toBeLessThan(expected * 1.07)
+})
+
+test("a trackpad's two-finger swipe moves the chart and leaves its zoom", async ({ page }) => {
+  await startWar(page)
+  const box = (await page.locator('canvas').boundingBox())!
+  const readout = page.locator('.chart-readout')
+  const x = box.x + 560
+  const y = box.y + 470
+  async function lonAt(at: number): Promise<number> {
+    await page.mouse.move(at, y)
+    return readoutLon((await readout.textContent())!)
+  }
+  const westBefore = await lonAt(x - 200)
+  const eastBefore = await lonAt(x + 200)
+  // A swipe sideways, in small whole pixels as a trackpad sends them.
+  await page.evaluate(async ({ x, y }) => {
+    const canvas = document.querySelector('canvas')!
+    for (let count = 0; count < 30; count++) {
+      canvas.dispatchEvent(new WheelEvent('wheel', { deltaX: 10, deltaY: 0, clientX: x, clientY: y, bubbles: true, cancelable: true }))
+      await new Promise(resolve => setTimeout(resolve, 5))
+    }
+  }, { x, y })
+  const westAfter = await lonAt(x - 200)
+  const eastAfter = await lonAt(x + 200)
+  // Scrolled right, the chart moves left under the fingers: the same pixel now reads further east.
+  expect(westAfter).toBeGreaterThan(westBefore)
+  expect((eastAfter - westAfter) / (eastBefore - westBefore)).toBeCloseTo(1, 1)
 })
 
 test('a war opens from either start date on either side, with the fleets where they were', async ({ page }) => {

@@ -16,6 +16,7 @@ import { onWebglRestored, webglMissing } from './globeGl.ts'
 import { type Relief, loadRelief } from './relief.ts'
 import { formatZoom, scaleBar } from './scaleBar.ts'
 import { type Camera, type ChartView, type Size, clampCamera, initialCamera, morphCamera, panBy, project, unproject, zoomAbout } from './projection.ts'
+import { type WheelGesture, wheelKind, zoomFactor } from './wheel.ts'
 import { tip } from '../help/tip.ts'
 
 interface ChartProps {
@@ -78,6 +79,13 @@ function storedGlobe(): boolean {
   } catch {
     return false
   }
+}
+
+/** Safari's gesture event, which no other browser has and TypeScript's DOM doesn't know. */
+interface SafariGestureEvent extends UIEvent {
+  scale: number
+  clientX: number
+  clientY: number
 }
 
 export function Chart(props: ChartProps) {
@@ -218,14 +226,34 @@ export function Chart(props: ChartProps) {
     // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [focusKey])
 
-  // Wheel listeners that prevent the page scrolling can't be passive, which React's are.
+  // A trackpad's swipe pans and its pinch zooms; a mouse wheel zooms (`wheel.ts`). Wheel listeners that prevent the
+  // page scrolling can't be passive, which React's are.
   const wheel = useRef<(event: WheelEvent) => void>(undefined)
+  const gesture = useRef<WheelGesture | undefined>(undefined)
+  /** Safari's pinch, which comes as gesture events with a scale rather than as wheels, and the scale it was last at. */
+  const pinch = useRef<((event: SafariGestureEvent, phase: 'start' | 'change') => void) | undefined>(undefined)
+  const pinchScale = useRef(1)
   useEffect(() => {
     wheel.current = (event: WheelEvent) => {
       event.preventDefault()
       if (!view || !settled) return
+      const kind = wheelKind(event as WheelEvent & { wheelDeltaY?: number }, gesture.current)
+      gesture.current = { kind, at: event.timeStamp }
+      const from = latestCamera.current ?? view.camera
+      if (kind === 'pan') {
+        moveCamera(panBy(from, size, globe, -event.deltaX, -event.deltaY))
+        return
+      }
       const bounds = (event.currentTarget as HTMLCanvasElement).getBoundingClientRect()
-      const factor = Math.exp(-event.deltaY * 0.0015)
+      moveCamera(zoomAbout(from, size, globe, event.clientX - bounds.left, event.clientY - bounds.top, zoomFactor(kind, event.deltaY, event.deltaMode)))
+    }
+    pinch.current = (event: SafariGestureEvent, phase: 'start' | 'change') => {
+      event.preventDefault()
+      if (phase === 'start') pinchScale.current = 1
+      if (!view || !settled || phase === 'start' || !(event.scale > 0)) return
+      const bounds = (event.currentTarget as HTMLCanvasElement).getBoundingClientRect()
+      const factor = event.scale / pinchScale.current
+      pinchScale.current = event.scale
       moveCamera(zoomAbout(latestCamera.current ?? view.camera, size, globe, event.clientX - bounds.left, event.clientY - bounds.top, factor))
     }
   })
@@ -233,8 +261,16 @@ export function Chart(props: ChartProps) {
     const canvas = canvasRef.current
     if (!canvas) return
     const onWheel = (event: WheelEvent) => wheel.current?.(event)
+    const onGestureStart = (event: Event) => pinch.current?.(event as SafariGestureEvent, 'start')
+    const onGestureChange = (event: Event) => pinch.current?.(event as SafariGestureEvent, 'change')
     canvas.addEventListener('wheel', onWheel, { passive: false })
-    return () => canvas.removeEventListener('wheel', onWheel)
+    canvas.addEventListener('gesturestart', onGestureStart, { passive: false })
+    canvas.addEventListener('gesturechange', onGestureChange, { passive: false })
+    return () => {
+      canvas.removeEventListener('wheel', onWheel)
+      canvas.removeEventListener('gesturestart', onGestureStart)
+      canvas.removeEventListener('gesturechange', onGestureChange)
+    }
   }, [])
 
   function positionAt(event: React.MouseEvent): Position | undefined {
