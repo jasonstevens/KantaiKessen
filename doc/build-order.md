@@ -186,7 +186,7 @@ Nimitz, with traits, strain and a service record.
   raids on bases and harbours going in section by section and drawn as they go, as strikes on ships at sea now are;
   height as a part of the model (a patrol drawn down to the torpedo bombers, dive bombers unseen above it), and the
   patrol drawn low or high with it; a ship's helm combing a torpedo inside a run; carriers turning into the wind.
-- **Sydney Harbour on the finer coast** (the user's call, 14 December 2026: "Don't do it now but ask to add Sydney
+- **Sydney Harbour on the finer coast** (the user's call, 13 December 2026: "Don't do it now but ask to add Sydney
   Harbour in"). Sydney is a base but lies outside the 22 areas that draw OpenStreetMap's coast with the finer land
   mask (`doc/interface.md`, "The OpenStreetMap coast"), so close in it is still GSHHG's coast with curved corners.
   To do, when the user asks: add it as an area (Port Jackson from the Heads to Cockatoo Island and Garden Island,
