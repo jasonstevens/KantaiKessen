@@ -40,7 +40,7 @@ describe('the ship gallery', () => {
   })
 
   it('says which manual or collection every plan came from', () => {
-    for (const plan of plans) expect(plan.manual, plan.file).toMatch(/^(ONI|FM) |^Wikimedia Commons$|^Internet Archive$|^NavTechJap$|^National Archives$|^National Archives of Australia$|^National Diet Library$|^Nationaal Archief$|^Photograph$|^U-boat Archive$/)
+    for (const plan of plans) expect(plan.manual, plan.file).toMatch(/^(ONI|FM) |^Wikimedia Commons$|^Internet Archive$|^NavTechJap$|^National Archives$|^National Archives of Australia$|^National Diet Library$|^Nationaal Archief$|^Naval History and Heritage Command$|^Photograph$|^U-boat Archive$/)
   })
 
   it('titles every class with "class" at most once', () => {

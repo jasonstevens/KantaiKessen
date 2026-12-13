@@ -1,13 +1,14 @@
-import { timeOfDate } from '../data/check.ts'
-import type { Base, Navy } from '../data/schema.ts'
+import type { Base } from '../data/schema.ts'
 import { isUnnamed, unnamedClass, unnamedId } from '../data/ships.ts'
 import { tell } from '../detect/messages.ts'
 import type { BaseState, ShipState, SimState, World } from '../state.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, bearingDegrees, distanceNmi } from '../world/geometry.ts'
 import { findRoute } from '../world/pathfinding.ts'
-import { classOf, maxSpeedKnots, shipsById } from './fuel.ts'
+import { FUEL_AT_SEA_BELOW, FUELLING_KNOTS, OIL_ENOUGH_TONS, fuelsUnderWay } from './atSea.ts'
+import { PORT_FUELLING_TONS_PER_HOUR, classOf, maxSpeedKnots, rangeNmi, shipsById } from './fuel.ts'
 import { carries, dock, joinCargo, menOf, settleCargo, unload } from './supply.ts'
+import { shipRecord } from '../data/ships.ts'
 import { markSubmarines } from '../combat/submarine.ts'
 
 /**
@@ -183,6 +184,11 @@ const CONVOYS_A_DAY = 2
 const SHIPS_IN_CONVOY = 6
 /** No convoy is sent further than this in a straight line. */
 const CONVOY_REACH_NMI = 6500
+/** A convoy sails at this speed, unless its slowest ship can't make it (`FORMING_SPEED_KNOTS`). */
+const CONVOY_KNOTS = FORMING_SPEED_KNOTS
+/** A leg by sea is taken as a fifth longer than the straight line, and an escort goes only with a fifth more range than that. */
+const LEG_BY_SEA = 1.2
+const ESCORT_MARGIN = 1.2
 /** A man ashore is supplied this many days ahead. */
 const DAYS_AHEAD = 60
 const TONS_PER_MAN_DAY = 0.004
@@ -243,7 +249,15 @@ export function dayOfConvoys(state: SimState, world: World): void {
           best = { from, nmi, classId: pick.classId, ships, each: pick.each }
         }
         if (!best) continue
-        const escorts = state.ships.filter(ship => ship.base === best.from.id && ship.side === side && !ship.laidUp && !ship.sunk && !ship.elsewhere && classOf(world.data, ship.id)?.type === 'escort').slice(0, 2)
+        // Escorts that can make the leg at the convoy's speed, and the way back too where its port has no oil to give them.
+        const knots = Math.min(CONVOY_KNOTS, world.data.classes[best.classId]?.machinery.maxSpeedKnots ?? CONVOY_KNOTS)
+        const leg = best.nmi * LEG_BY_SEA * (to.oilTons >= OIL_ENOUGH_TONS ? ESCORT_MARGIN : 2 * ESCORT_MARGIN)
+        const escorts = state.ships
+          .filter(ship => {
+            const shipClass = classOf(world.data, ship.id)
+            return ship.base === best.from.id && ship.side === side && !ship.laidUp && !ship.sunk && !ship.elsewhere && shipClass?.type === 'escort' && rangeNmi(shipClass, ship.fuelTons, Math.min(knots, shipClass.machinery.maxSpeedKnots)) >= leg
+          })
+          .slice(0, 2)
         const amount = best.ships * best.each
         const taskForce = formTaskForce(state, world, side, best.from.id, escorts, `Convoy for ${toRecord.name.replace(/ \(.*/, '')}`, {
           merchants: { [best.classId]: best.ships },
@@ -262,12 +276,60 @@ export function dayOfConvoys(state: SimState, world: World): void {
   }
 }
 
-/** Convoys that have come to the end of a leg: unload and turn back, or enter port at home. */
+/**
+ * A convoy carrying oil whose escorts are running low slows to fuelling speed, so its tankers can top them up on
+ * passage (`atSea.ts`), and makes its speed again once they have.
+ */
+function fuelEscorts(state: SimState, world: World, taskForce: TaskForce): void {
+  const cargo = taskForce.cargo
+  if (!cargo || cargo.oilTons <= 0 || taskForce.slowedToFuel || taskForce.speedKnots <= FUELLING_KNOTS) return
+  const ships = shipsById(state)
+  const low = taskForce.shipIds.some(id => {
+    const ship = ships.get(id)
+    const shipClass = classOf(world.data, id)
+    return ship !== undefined && shipClass !== undefined && shipClass.type !== 'oiler' && ship.fuelTons < shipClass.fuel.tons * FUEL_AT_SEA_BELOW
+  })
+  const navy = taskForce.shipIds.map(id => shipRecord(world.data, id)?.navy).find(each => each !== undefined)
+  if (!low || !navy || !fuelsUnderWay(navy, state.time)) return
+  taskForce.slowedToFuel = { speedKnots: taskForce.speedKnots }
+  taskForce.speedKnots = FUELLING_KNOTS
+}
+
+/**
+ * A convoy that has unloaded at a base with oil lies there and fuels from it before it turns back, each ship taking
+ * on what a ship in port does in an hour. Returns whether it is still fuelling.
+ */
+function topUp(state: SimState, world: World, taskForce: TaskForce, base: BaseState): boolean {
+  const ships = shipsById(state)
+  let more = false
+  for (const id of taskForce.shipIds) {
+    const ship = ships.get(id)
+    const shipClass = classOf(world.data, id)
+    if (!ship || ship.sunk || !shipClass || ship.fuelTons >= shipClass.fuel.tons) continue
+    const tons = Math.min(PORT_FUELLING_TONS_PER_HOUR, shipClass.fuel.tons - ship.fuelTons, base.oilTons)
+    ship.fuelTons += tons
+    base.oilTons -= tons
+    if (ship.fuelTons < shipClass.fuel.tons && base.oilTons > 0) more = true
+  }
+  return more
+}
+
+/** Convoys that have come to the end of a leg: unload, fuel where the port has oil, and turn back; or enter port at home. */
 export function hourOfConvoys(state: SimState, world: World): void {
   for (const taskForce of [...state.taskForces]) {
     const convoy = taskForce.convoy
+    if (convoy && !convoy.back && taskForce.route.length > 0) fuelEscorts(state, world, taskForce)
     if (!convoy || taskForce.route.length > 0 || taskForce.outOfFuel) continue
     if (state.engagements.some(engagement => engagement.taskForceIds.includes(taskForce.id))) continue
+    if (convoy.topUp) {
+      const there = state.bases.find(candidate => candidate.id === convoy.to && candidate.side === taskForce.side)
+      if (there && topUp(state, world, taskForce, there)) continue
+      delete convoy.topUp
+      convoy.back = true
+      const home = world.data.bases[convoy.from]
+      if (!home || !sailTo(world, taskForce, home.position)) delete taskForce.convoy
+      continue
+    }
     const boundFor = convoy.back ? convoy.from : convoy.to
     const record = world.data.bases[boundFor]
     const base = state.bases.find(candidate => candidate.id === boundFor)
@@ -298,50 +360,14 @@ export function hourOfConvoys(state: SimState, world: World): void {
     const landed = cargo ? [cargo.oilTons > 0 ? `${Math.round(cargo.oilTons).toLocaleString('en-GB')} tons of oil` : '', cargo.suppliesTons > 0 ? `${Math.round(cargo.suppliesTons).toLocaleString('en-GB')} tons of supplies` : ''].filter(part => part !== '').join(' and ') : ''
     unload(state, world, taskForce, base)
     tell(state, { side: taskForce.side, kind: 'convoyArrived', taskForceId: taskForce.id, taskForceName: taskForce.name, baseId: base.id, position: { ...record.position }, ...(landed !== '' && { detail: landed }) })
+    // It fuels there before turning back, where the port has oil to give.
+    if (base.oilTons > 0 && topUp(state, world, taskForce, base)) {
+      convoy.topUp = true
+      continue
+    }
     convoy.back = true
     const home = world.data.bases[convoy.from]
     if (!home || !sailTo(world, taskForce, home.position)) delete taskForce.convoy
-  }
-}
-
-/** The navies that could fuel ships under way from the war's first day; the others learned to by a date. One per line, in name order. */
-const FUELS_AT_SEA_FROM: Record<Navy, string> = {
-  australia: '1945-01-01',
-  britain: '1945-01-01',
-  germany: '1941-01-01',
-  japan: '1941-01-01',
-  netherlands: '1945-01-01',
-  newZealand: '1945-01-01',
-  unitedStates: '1941-01-01',
-}
-/** An oiler passes this much to each ship alongside in an hour, to ships below this share of their tanks. */
-const AT_SEA_TONS_PER_HOUR = 150
-const FUEL_AT_SEA_BELOW = 0.7
-/** The room a base's tanks have is for the unloading; an oiler in company fuels ships no faster than the force steams above this. */
-const FUELLING_KNOTS = 14
-
-/** An hour's oil from a cargo to each of some ships that is below a share of her tanks. */
-export function fuelShips(state: SimState, world: World, cargo: { oilTons: number }, shipIds: readonly string[], below: number): void {
-  const index = shipsById(state)
-  for (const id of shipIds) {
-    const ship = index.get(id)
-    const shipClass = classOf(world.data, id)
-    if (!ship || ship.sunk || !shipClass || shipClass.type === 'oiler' || ship.fuelTons >= shipClass.fuel.tons * below) continue
-    const tons = Math.min(AT_SEA_TONS_PER_HOUR, shipClass.fuel.tons - ship.fuelTons, cargo.oilTons)
-    ship.fuelTons += tons
-    cargo.oilTons -= tons
-  }
-}
-
-/** Ships in company with an oiler that has oil in her cargo tanks fuel from her under way. */
-export function hourOfOilers(state: SimState, world: World): void {
-  for (const taskForce of state.taskForces) {
-    const cargo = taskForce.cargo
-    if (!cargo || cargo.oilTons <= 0 || taskForce.speedKnots > FUELLING_KNOTS) continue
-    if (state.engagements.some(engagement => engagement.taskForceIds.includes(taskForce.id))) continue
-    const oiler = taskForce.shipIds.map(id => classOf(world.data, id)).find(shipClass => shipClass?.type === 'oiler')
-    if (!oiler || timeOfDate(FUELS_AT_SEA_FROM[oiler.navy]) > state.time) continue
-    fuelShips(state, world, cargo, taskForce.shipIds, FUEL_AT_SEA_BELOW)
   }
 }
 

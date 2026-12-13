@@ -234,6 +234,21 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 110, side: 'below', minArea: 60 },
     ],
   },
+  balao: {
+    // The main deck plate of Sand Lance's booklet of general plans (1943), a line drawing on white reduced to 0.3, its
+    // bow planes (drawn rigged out) painted out; its centre line printed on row 183. Her outline is her outer hull,
+    // the casing drawn inside it.
+    file: 'balao-archive-1943.png',
+    centre: 183,
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 150, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   baltimore: {
     // The plan view of Boston's and Canberra's rigging plan of 1947 (Internet Archive, public domain): a line
     // drawing on white, its red channel reduced to a fifth, each column shifted to bring the printed centre line
@@ -287,6 +302,23 @@ const SOURCES: Record<string, Source> = {
     levels: [
       { name: 'paper', tone: 120, side: 'above', minArea: 30 },
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  // The Bureau of Ships' camouflage design Measure 32 Design 19D for the DE-51 (Buckley) class, port sheet (US Navy
+  // photo 80-G-150623, public domain): a line plan, cut from the sheet, enlarged fourfold and turned end for end so
+  // her bow is to the right and her starboard side at the foot; the side view flipped, the sections painted out. The
+  // side view's foot is drawn her full 306 feet, and its foot line runs past her ends, so the waterline is given half
+  // a foot above it.
+  buckley: {
+    file: 'buckley-nhhc-1944.png',
+    profile: { file: 'buckley-nhhc-1944-profile.png', waterlineLengthFt: 306, deck: 5, waterline: 1305 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
     ],
   },
   // Caledon in FM 30-51 (1941), drawn as Exeter's page is: a solid black plan with its decks and fittings in white
@@ -404,6 +436,22 @@ const SOURCES: Record<string, Source> = {
     levels: [
       { name: 'paper', tone: 120, side: 'above', minArea: 30 },
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  // The Bureau of Ships' camouflage design Measure 3- Design 22D for the DE 5-50 (Evarts) class, port sheet (US Navy
+  // photo 80-G-105508, public domain): a line plan with its centre line, cut from the sheet, enlarged fourfold and
+  // turned end for end; the side view flipped, the sections, title and lettering painted out.
+  evarts: {
+    file: 'evarts-nhhc-1943.png',
+    profile: { file: 'evarts-nhhc-1943-profile.png', waterlineLengthFt: 283.5, deck: 5, waterline: 1440 },
+    centre: 321,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
     ],
   },
   // Emerald in FM 30-51 (1941), drawn as Exeter's page is: a solid black plan with its decks and fittings in white
@@ -865,6 +913,22 @@ const SOURCES: Record<string, Source> = {
   // The "Devonshire class — Norfolk class" sheet of the 1943 FM 30-50: a line plan enlarged threefold, and a solid
   // side view at the sheet's own scale with no ruled heights, cut with the heavy rule under her left in; its scale
   // is her 624 feet on the waterline, which the sheet gives.
+  // The Maritime Commission's capacity plan of the EC2-S-C1 design (David F. Barry, Oregon Shipbuilding, 1941): its
+  // upper deck plan, a line drawing in faint pencil, cut from the sheet, its tones stretched and the paper flattened,
+  // at half the scan's size (about 7.2 pixels to the foot), outside her deck edge painted out. Bow to the right.
+  'liberty-ship': {
+    file: 'liberty-ship-archive-1941.png',
+    // Her centre line, which the plan draws, lies level.
+    centre: 214,
+    blur: 1,
+    paper: 240,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   london: {
     file: 'london-fm-30-50-1943.png',
     profile: { file: 'london-fm-30-50-1943-profile.png', waterlineLengthFt: 624, deck: 22 },

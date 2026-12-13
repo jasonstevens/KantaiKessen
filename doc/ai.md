@@ -109,6 +109,14 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
   base has an oiler or a tanker and the oil, one goes with them loaded, and the force keeps to 14 knots. A force
   picks the fastest economical speed its fuel allows for the whole trip. One that still runs dry has an oiler
   sent out to it, by whichever staff runs the side's convoys.
+- **Fuel at sea (13 December 2026, `hourOfStaffFuel` in `src/sim/ai/theatre.ts`).** Each hour, for every force the
+  side's AI or the player's staff runs (the enemy's all; the player's staff forces, and the opening's forces at sea
+  while "Fleet operations" is left to the staff), a force that can't make its way with 15% in hand meets the
+  nearest oiler force at sea through the "Rendezvous" order, going as fast as it can be sure of reaching the
+  meeting; without one it slows to the fastest speed that makes its way (10 knots or more), else has an oiler
+  sent from a base, else makes for the nearest base with oil it can reach. A ship running dry is decided at once,
+  by the same rule for both sides (`staffChoice` in `src/sim/logistics/dryShip.ts`): fuel her, else tow her
+  where the tower can reach oil, else leave her with an escort.
 - **The player's side.** With "Fleet operations" ticked the staff uses any fit ship in port, any troops and any
   merchant ships, and tells the player each order ("Order from the staff"). In a task force's panel, "Mission"
   hands that one force to the staff ("Return to base", or "Intercept" a contact) whether or not the box is

@@ -1,5 +1,5 @@
 import { dayOfWar } from './war/score.ts'
-import { dayOfTheatre, hourOfMissions } from './ai/theatre.ts'
+import { dayOfTheatre, hourOfMissions, hourOfStaffFuel } from './ai/theatre.ts'
 import { hourOfTyphoonAvoidance } from './ai/weatherAvoid.ts'
 import { airStep } from './air/air.ts'
 import { dayOfAirArrivals } from './air/arrivals.ts'
@@ -11,9 +11,13 @@ import { DETECT_EVERY_SECONDS, detect } from './detect/contacts.ts'
 import { tell } from './detect/messages.ts'
 import { dayOfLand, hourOfLandings } from './land/invasion.ts'
 import { hourOfCanal } from './logistics/canal.ts'
-import { dayOfConvoys, hourOfConvoys, hourOfOilers } from './logistics/convoy.ts'
+import { hourOfAtSea } from './logistics/atSea.ts'
+import { dayOfConvoys, hourOfConvoys } from './logistics/convoy.ts'
+import { hourOfDryShips } from './logistics/dryShip.ts'
 import { hourOfFlotillas, moveFlotillas } from './logistics/flotilla.ts'
 import { hourOfFuel } from './logistics/fuel.ts'
+import { hourOfFuelWatch } from './logistics/reach.ts'
+import { hourOfRendezvous } from './logistics/rendezvous.ts'
 import { SECONDS_PER_DAY, dayOfSupply, hourOfPort } from './logistics/supply.ts'
 import type { SimState, World } from './state.ts'
 import { moveTaskForce } from './unit/taskForce.ts'
@@ -53,7 +57,7 @@ function theatre(state: SimState, world: World): void {
     updateRebuilds(state, world)
     hourOfRefits(state, world)
     hourOfFuel(state, world.data)
-    hourOfOilers(state, world)
+    hourOfAtSea(state, world)
     hourOfPort(state, world.data)
     hourOfConvoys(state, world)
     hourOfSubmarines(state, world)
@@ -61,6 +65,10 @@ function theatre(state: SimState, world: World): void {
     hourOfLandings(state, world)
     hourOfFlotillas(state, world)
     hourOfMissions(state, world)
+    hourOfRendezvous(state, world)
+    hourOfStaffFuel(state, world)
+    hourOfDryShips(state, world)
+    hourOfFuelWatch(state, world)
     hourOfTyphoonAvoidance(state, world)
     hourOfTyphoons(state, world)
     if (state.time % SECONDS_PER_DAY === 0) {

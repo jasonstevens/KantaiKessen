@@ -15,11 +15,13 @@ import { australia1941 } from './australia-1941.ts'
 import { caledon } from './caledon.ts'
 import { canberra } from './canberra.ts'
 import { canberra1941 } from './canberra-1941.ts'
+import { balao, gato, tench } from './balao.ts'
 import { baltimore } from './baltimore.ts'
 import { bellona } from './bellona.ts'
 import { benson } from './benson.ts'
 import { bismarck } from './bismarck.ts'
 import { brooklyn } from './brooklyn.ts'
+import { buckley } from './buckley.ts'
 import { chitose } from './chitose.ts'
 import { cleveland } from './cleveland.ts'
 import { cleveland1942 } from './cleveland-1942.ts'
@@ -31,6 +33,7 @@ import { didoFourTurret } from './dido-four-turret.ts'
 import { edinburgh } from './edinburgh.ts'
 import { emerald } from './emerald.ts'
 import { essex } from './essex.ts'
+import { evarts } from './evarts.ts'
 import { farragut } from './farragut.ts'
 import { fiji } from './fiji.ts'
 import { fijiNineGun } from './fiji-nine-gun.ts'
@@ -69,6 +72,7 @@ import { kongo1942 } from './kongo-1942.ts'
 import { kuma } from './kuma.ts'
 import { leander } from './leander.ts'
 import { lexington } from './lexington.ts'
+import { libertyShip } from './liberty-ship.ts'
 import { london } from './london.ts'
 import { mahan } from './mahan.ts'
 import { matsu } from './matsu.ts'
@@ -105,6 +109,7 @@ import { ranger } from './ranger.ts'
 import { renown } from './renown.ts'
 import { revenge } from './revenge.ts'
 import { rodney } from './rodney.ts'
+import { rudderow } from './rudderow.ts'
 import { ryuho } from './ryuho.ts'
 import { ryujo } from './ryujo.ts'
 import { saratogaRebuilt } from './saratoga-rebuilt.ts'
@@ -163,15 +168,19 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   australia,
   'australia-1941': australia1941,
   bagley: gridley,
+  balao,
   baltimore,
   bellona,
   benham: gridley,
   benson,
   bismarck,
   brooklyn,
+  buckley,
   caledon,
   canberra,
   'canberra-1941': canberra1941,
+  // Cannon and Edsall: the Buckleys' long hull and armament, diesel-electric and diesel; drawn as the Buckleys.
+  cannon: buckley,
   chitose,
   cleveland,
   'cleveland-1942': cleveland1942,
@@ -181,8 +190,10 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   dido,
   'dido-four-turret': didoFourTurret,
   edinburgh,
+  edsall: buckley,
   emerald,
   essex,
+  evarts,
   farragut,
   fiji,
   'fiji-nine-gun': fijiNineGun,
@@ -191,6 +202,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   fubuki,
   furutaka,
   fuso,
+  gato,
   gleaves: benson,
   'graf-zeppelin': grafZeppelin,
   gridley,
@@ -211,6 +223,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'jacob-van-heemskerck': jacobVanHeemskerck,
   java,
   jintsu: sendai,
+  'john-c-butler': rudderow,
   kaga,
   kagero,
   'kagero-1943': kagero1943,
@@ -230,6 +243,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   kuma,
   leander,
   lexington,
+  'liberty-ship': libertyShip,
   london,
   mahan,
   matsu,
@@ -273,6 +287,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'rodney-1944': rodney,
   'rodney-late-1942': rodney,
   'ro-500': typeIxc,
+  rudderow,
   ryuho,
   ryujo,
   'saratoga-rebuilt': saratogaRebuilt,
@@ -290,6 +305,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   tachibana,
   taiho,
   takao,
+  tench,
   tennessee,
   'tennessee-rebuilt': tennesseeRebuilt,
   tenryu,

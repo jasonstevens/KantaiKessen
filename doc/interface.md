@@ -57,7 +57,7 @@
   - Engagement: battle begins (gunfire or torpedoes); battle ends.
   - Intelligence: coastwatcher report; signals intelligence.
   - Invasion: landing begun; landing opposed; fight ashore decided.
-  - Movement: task force arrived; task force short of fuel; convoy arrived; submarine on station.
+  - Movement: task force arrived; task force short of fuel; ship running dry; rendezvous for oil; convoy arrived; submarine on station.
   - Ships: reinforcement arrived; ship recalled; ship withdrawn; repair or refit finished.
   As first installed: for the player's own forces, sighting an enemy force, a detected raid and a battle beginning
   pause; damage and sinkings slow to 1×; the rest show only. For staff forces, sinkings and bases lost show only
@@ -135,7 +135,7 @@
   - The base panel ticks ships and forms them into a named task force ("Select all", "Select none", "Name", "Form
     task force"). Laid-up ships can't be ticked.
   - The task force panel shows "Top speed", "Fuel" (the lowest ship's) and "Range" at the present speed, warns when
-    the route is longer than the range, and has "Enter port at …" beside one of the side's bases, "Join …" beside
+    the force can't get where it is going (see "Fuel at sea" below), and has "Enter port at …" beside one of the side's bases, "Join …" beside
     another of its task forces, and ticks with "Detach" to divide it. Each ship shows her fuel as a percentage.
   - A right-click on a base sends the selected task force to the base itself.
 - **Scale** (the user's call, 4 December 2026): a bar at the chart's bottom right (bottom left until 11 December 2026, when the alerts took that corner), the longest round length of arc
@@ -299,7 +299,10 @@ From 1,500 pixels to a degree every ship of the side's is drawn from above, to s
     Wasp and the Yorktown class (Enterprise's plan); the Atlanta,
     Brooklyn (and St. Louis), Cleveland, New Orleans (and Tuscaloosa), Northampton, Pensacola and Portland
     class cruisers; and the Benson (and Gleaves), Farragut, Fletcher, Gridley (and Bagley, Benham and Sims),
-    Mahan and Porter class destroyers. British:
+    Mahan and Porter class destroyers; the Buckley (and Cannon and Edsall), Evarts and Rudderow (and John C.
+    Butler, drawn from the Buckleys' record) class destroyer escorts; the Balao class fleet submarines (and the Gato and Tench classes,
+    each with her own deck gun); and the Liberty ship, every merchant ship of her class at sea in a
+    convoy (her record is found by her class's id, as a warship's is). British:
     Ark Royal (as in 1941, before her funnel was heightened), Warspite, the King George V class, Hood (as in May
     1941, her last fit drawn on a plan of her as completed), the Nelson class (as in 1931, and in her fits of 1942
     and 1945; Rodney as in May 1942, from Nelson's fit of 1942 with her own differences), Renown (and Repulse, who
@@ -323,8 +326,19 @@ From 1,500 pixels to a degree every ship of the side's is drawn from above, to s
     length and beam (a merchant ship's fuller, a submarine's finer), each main turret at its recorded station
     with its barrels laid fore or aft, raised a step for each turret between it and her end, a carrier's flight
     deck to its recorded length and width with her lifts, guns of 75 mm and over outside the turrets along her
-    sides or centreline, torpedo mounts and catapults. **Her bridge, deckhouses, funnels, masts, a carrier's
-    island and every height are those of her type, not hers: the class data has none of them.**
+    sides or centreline, torpedo mounts and catapults. Round these the likeness lays out the parts of her type by
+    simple rules: a submarine's narrow casing, her conning tower's fairwater about two fifths of her length from
+    the bow with its bridge and two periscope standards, and her deck gun before it (a second abaft it); a
+    destroyer's, escort's or minelayer's forecastle back to a bridge just abaft her forward guns, a tripod
+    foremast, one funnel or two (two on a destroyer of 95 m or more or a minelayer of 110 m or more), a deckhouse
+    before her after guns, depth charge racks over the stern and throwers on the quarterdeck (a minelayer's mine
+    rails instead); a cargo ship's forecastle and poop, her house amidships with the bridge, funnel and boats, and
+    her wells with their hatches (three forward from 125 m), a mast between each two hatches and kingposts by the
+    house, each with its derricks; a tanker's bridge amidships, her engines, funnel and boats on the poop, the
+    catwalk joining them over her tank lids, and masts with hose derricks; a liner's (a transport of 150 m or more,
+    an armed merchant cruiser) long superstructure in tiers with boats along it and one funnel or two (two from
+    170 m). **Her bridge, deckhouses, funnels, masts, a carrier's island and every height are those of her type,
+    not hers: the class data has none of them** (a Clemson is drawn with two funnels, not her four).
   - An enemy ship is drawn from her plan only once she is identified; until then as her type.
   - Smaller than 24 pixels she is a plain hull in her deck's paint.
 - **Her paint** is her navy's for her kind of ship on the day (`src/ui/chart/paint.ts`; `doc/data/sources.md`,
@@ -914,8 +928,8 @@ Built from the layer mockups (search sectors, range rings, lost contacts, the so
 Layers panel). Each is drawn true on the sphere, on the flat chart and the globe and through the morph between them.
 
 - **Layers:** an icon button beside "Weather" opens "Show on the chart", a panel of switches in this order:
-  "Bases", "Your forces and routes", "Small craft", "Contacts", "Flights and raids", "Search sectors", "Range rings",
-  "Weather labels", "Wind", "Grid" and "Tropics and Equator". All start on but "Wind" (the user's call, 12 December
+  "Bases", "Your forces and routes", "Small craft", "Contacts", "Flights and raids", "Search sectors", "Fuel range",
+  "Range rings", "Weather labels", "Wind", "Clear cloud round the pointer", "Grid" and "Tropics and Equator". All start on but "Wind" (the user's call, 12 December
   2026: "can I also please get a change made so that we can toggle off and on the wind display markers? Honestly
   probably turn them off by default in the layer dialog. We should also add a toggle for the tropics and the labels on
   the rain"), and are kept with the small craft setting, which the "Small craft" button and switch share. It opens
@@ -927,6 +941,22 @@ Layers panel). Each is drawn true on the sphere, on the flat chart and the globe
     still be switched, with no effect until it is on again. "Weather labels" are the names on the areas of rain and
     fog ("Rain · visibility 1 nmi"); "Wind" is the wind arrows and the knots beside each. The cloud itself goes only
     with the "Weather" button.
+  - "Clear cloud round the pointer" fades the cloud, its fog and its shadows to 15% within a quarter of its size from
+    the pointer, coming back gently across the rest, so what is under the weather can be seen without switching it
+    off and on (the user, 13 December 2026: "What if there was an option whereby we could severely fade out the weather in a radius around
+    the mouse cursor to see what's under it easily without wanting to constantly flip weather off and on?", "This
+    should have a toggle", "But kind of be the default"; then "the edge needs to be a bit wider so it's less sharp",
+    "We need a slider for size and it needs a toggle for this behavior because some people aren't going to want
+    it"; then "Maybe make it a stepped slider as well rather than free. Give it four or five steps", with the largest
+    brought down). Under the switch, "Size" is a slider for its radius in five steps, 80, 120, 160, 200 and 240
+    pixels, 160 to start; it is dimmed while the
+    switch or the weather is off, and keeps its place. The radius is on the screen, the same at every zoom, on the
+    globe, the flat chart and through the morph. It is a part of the weather like the two above, and starts on. The
+    weather's words and arrows, the ships and the night are not faded. It follows the pointer over the panels and
+    buttons on the chart as well, as if the pointer were on the chart there ("The effect shouldn't go away when we're
+    over UI as well, just because it looks weird jittering off and on"), and stays where the pointer last was when
+    it leaves the window. While it is on, a move of the pointer draws the chart again; with it off, or the weather
+    off, a move redraws only the position's readout.
   - "Tropics and Equator" is the dashed Tropic of Cancer, Equator and Tropic of Capricorn and their names. It is
     apart from "Grid": either can be shown without the other.
 - **Weather button:** weather isn't in the panel (the user's call, 12 December 2026): it has its own toggle button,
@@ -939,6 +969,21 @@ Layers panel). Each is drawn true on the sphere, on the flat chart and the globe
   keeps its sector on each aircraft once it splits into them (`Flight.sector`); the state's shape changed, so
   `STATE_FORMAT` is 13 and saves from 12 are refused. An aircraft past the end of its leg out counts as having
   reached the whole range.
+- **Fuel range** (its own switch, "Fuel range", on to start; 13 December 2026): how far the selected task force's
+  shortest-legged ship can steam at its present speed, a pale green dotted ring, "Fuel range {n} nmi at {k}
+  knots". None in port or while stopped.
+- **Fuel at sea (13 December 2026).** On the task force's card: a ship running dry ("{ship} will run dry in about
+  {n} hours. Unanswered by {time} GMT, the staff will leave her with an escort to wait for oil.") with a button for
+  each answer open ("Slow to 12 knots and fuel her from {ship}", "Tow her with {ship} at 8 knots", "Leave her with
+  {ship} to wait for oil"); ships in tow; "Waiting for oil"; a rendezvous ("To meet {force} for oil at
+  {position}.", "Fuelling from {force} under way.") with "Cancel rendezvous"; and each hour's fuelling ("Fuelling at
+  sea: {n} tons this hour from {ship}.") or why there was none ("No fuelling at sea in this weather: wind {n}
+  knots, sea state {n}.", or at this speed, or in action). On the "Orders" sheet: the warning when the force can't
+  get there at its speed, with "Slow to {n} knots" and "Meet {force} for oil" (or "Send an oiler from {base}");
+  "Meet for oil" with a choice of the side's oiler forces at sea and "Meet"; for an oiler force, "Wait at the
+  destination to fuel a force"; and the nearest place to fuel. An order taken with a warning shows a card
+  "Order given: short of fuel" in the alerts. The alerts "Ship running dry" (stops the clock as installed, for the
+  player's own forces) and "Task force short of fuel" (Movement) carry the same buttons.
 - **Range rings:** the selected task force's or base's strike radius (amber dashed, "Strike radius {n} nmi": the
   longest radius among its striking squadrons) and radar (pale blue dotted, "Radar {n} nmi"); a base with fighters
   and no strikers shows "Fighter radius {n} nmi" instead. A ring with nothing behind it is left out. The enemy's

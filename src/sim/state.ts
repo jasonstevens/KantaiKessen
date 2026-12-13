@@ -14,8 +14,9 @@ import type { LandMask } from './world/landMask.ts'
  * sharpened, their cold fronts narrow with a dry slot behind, and typhoons' cloud thinner outside their centres, so a
  * war's weather is not what it was; 19: the land mask rebuilt from GSHHG, which moves routes, bases and positions; 20:
  * the cold fronts curved, tapering and breaking up along their length; 21: the land mask's finer level from
- * OpenStreetMap's coast in the harbours and straits, which moves routes and positions there); a save from another
- * format is refused, not converted.
+ * OpenStreetMap's coast in the harbours and straits, which moves routes and positions there; 22: fuel at sea, tows,
+ * dry ships and rendezvous, and ships starting with their tanks as history had them); a save from another format is
+ * refused, not converted.
  */
 export const STATE_FORMAT = 22
 
@@ -34,6 +35,8 @@ export interface ShipState {
   side: Side
   /** The fuel in her tanks, in tons. */
   fuelTons: number
+  /** Oil carried over and above her tanks, in drums or spare spaces, for her own tanks and her force's small ships (`logistics/atSea.ts`). */
+  extraOilTons?: number
   taskForceId?: number
   base?: string
   /** Her berth at her base, where the scenario gives it: its name and her place in it, 0 inboard. Gone when she sails. */

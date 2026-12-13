@@ -64,6 +64,7 @@ const MANUALS: [RegExp, string][] = [
   [/^[^:]*U-boat Archive/, 'U-boat Archive'],
   [/^[^:]*National Archives/, 'National Archives'],
   [/^[^:]*National Diet Library/, 'National Diet Library'],
+  [/^[^:]*Naval History and Heritage Command/, 'Naval History and Heritage Command'],
   [/ONI 222-J/, 'ONI 222-J'],
   [/ONI 41-42/, 'ONI 41-42'],
   [/Recognition Pictorial Manual/, 'FM 30-50 (1943)'],
@@ -75,10 +76,11 @@ const MANUALS: [RegExp, string][] = [
  * "ise-hybrid", "shokaku-commons-1942.png" is "shokaku", "kaga-photo-1936.png" (a corrected photograph) "kaga",
  * "soryu-nara-1942.png" (one held by the National Archives) "soryu", "australia-naa-1928.png" (one held by the National
  * Archives of Australia) "australia", "de-ruyter-nlna-1932.png" (one held by the Nationaal Archief) "de-ruyter", "type-ixc-uba-1942.png" (one
- * photographed by the U-boat Archive) "type-ixc".
+ * photographed by the U-boat Archive) "type-ixc", "buckley-nhhc-1944.png" (one held by the Naval History and
+ * Heritage Command) "buckley".
  */
 function nameOfFile(file: string): string {
-  return (file.split('/').pop() ?? file).replace(/\.[a-z]+$/, '').replace(/-(oni|fm|commons|archive|naa|nara|navtechjap|ndl|nlna|photo|uba)-.*$/, '').replace(/-plan$/, '')
+  return (file.split('/').pop() ?? file).replace(/\.[a-z]+$/, '').replace(/-(oni|fm|commons|archive|naa|nara|navtechjap|ndl|nhhc|nlna|photo|uba)-.*$/, '').replace(/-plan$/, '')
 }
 
 /** The row's name for the ship as a class's id would spell it: "Yorktown class" is "yorktown". */

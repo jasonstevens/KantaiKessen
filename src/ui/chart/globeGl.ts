@@ -110,6 +110,8 @@ export interface SphereScene {
   poles: readonly HTMLImageElement[]
   /** Where the sun is overhead, for the night side to be shaded; undefined for no night. */
   sun: Position | undefined
+  /** Where the pointer is on the canvas and how far round it the cloud is cleared, in CSS pixels; undefined to clear none. */
+  clearAround?: { x: number; y: number; radius: number } | undefined
 }
 
 const QUAD_VERTEX = `#version 300 es
@@ -277,12 +279,27 @@ ${CLOUD_MAIN_GLSL}`
  */
 const CLOUD_SHRINK = 2
 
+/**
+ * The cloud cleared round the pointer, for what is under it to be seen without the weather put away: within this
+ * share of the radius the cloud, its fog and its shadows are faded to `CLEAR_LEFT`, and across the rest they come
+ * back, gently (the user, 13 December 2026: "the edge needs to be a bit wider so it's less sharp"). The radius is the
+ * player's, on the screen, so it is the same size at every zoom.
+ */
+const CLEAR_CORE = 0.25
+const CLEAR_LEFT = 0.15
+
 const CLOUD_LAY_FRAGMENT = `#version 300 es
 precision highp float;
 uniform sampler2D uCloud;
 uniform vec2 uSmall;
+/** Where the cloud is cleared, in the canvas's device pixels from its bottom left, and the radii; an outer of 0 for none. */
+uniform vec4 uClear;
 out vec4 colour;
-void main() { colour = texture(uCloud, gl_FragCoord.xy / (${CLOUD_SHRINK.toFixed(1)} * uSmall)); }`
+void main() {
+  colour = texture(uCloud, gl_FragCoord.xy / (${CLOUD_SHRINK.toFixed(1)} * uSmall));
+  // Premultiplied, so the whole of it is faded together.
+  if (uClear.w > 0.0) colour *= mix(${CLEAR_LEFT.toFixed(2)}, 1.0, smoothstep(uClear.z, uClear.w, distance(gl_FragCoord.xy, uClear.xy)));
+}`
 
 /** The land, drawn with its relief on a canvas of its own, laid down through its shape. */
 const COMPOSITE_FRAGMENT = `#version 300 es
@@ -969,6 +986,9 @@ export function paintSphere(context: CanvasRenderingContext2D, view: ChartView, 
     gl.uniform2f(uniform(gl, lay, 'uSize'), width, height)
     gl.uniform2f(uniform(gl, lay, 'uSmall'), small.width, small.height)
     gl.uniform1i(uniform(gl, lay, 'uCloud'), 0)
+    const clear = scene.clearAround
+    if (clear) gl.uniform4f(uniform(gl, lay, 'uClear'), clear.x * ratio, height - clear.y * ratio, clear.radius * CLEAR_CORE * ratio, clear.radius * ratio)
+    else gl.uniform4f(uniform(gl, lay, 'uClear'), 0, 0, 0, 0)
     gl.activeTexture(gl.TEXTURE0)
     gl.bindTexture(gl.TEXTURE_2D, small.texture)
     quad(lay, sphereBox)

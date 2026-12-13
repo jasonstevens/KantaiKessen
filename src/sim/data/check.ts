@@ -316,6 +316,10 @@ export function checkData(data: GameData, mask: LandMask): string[] {
         const record = data.ships[ship]
         if (record && sideOf(record.navy) !== force.side) problems.push(`${at}: ${ship} is in force "${force.name}" of the other side.`)
       }
+      // Fuel given only for its own ships, and how it is known said.
+      for (const ship of Object.keys(force.fuel ?? {})) if (!force.ships.includes(ship)) problems.push(`${at}: force "${force.name}" gives fuel for ${ship}, who is not in it.`)
+      if ((force.fuel !== undefined || force.oilTons !== undefined) && !force.fuelNotes) problems.push(`${at}: force "${force.name}" gives fuel or oil without fuelNotes saying how it is known.`)
+      if (force.oilTons !== undefined && !force.ships.some(ship => { const record = data.ships[ship]; return record !== undefined && data.classes[record.class]?.type === 'oiler' })) problems.push(`${at}: force "${force.name}" carries oil with no oiler to carry it.`)
     }
     // Every ship given a berth fits it, in a place in it no other ship or wreck lying there that day has.
     const slots = new Map<string, string>()

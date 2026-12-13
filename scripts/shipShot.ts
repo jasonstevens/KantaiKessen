@@ -45,7 +45,8 @@ for (const [scale, suffix] of [[1, 'render'], [3, 'close']] as const) {
   if (marked) await page.getByRole('button', { name: /Departures from the plan/ }).click()
   await page.waitForTimeout(1500)
   await render.screenshot({ path: `${out}-${suffix}.png` })
-  if (suffix === 'render') {
+  // A likeness of her type has no plan to wipe over.
+  if (suffix === 'render' && await page.getByRole('button', { name: 'Wipe' }).isEnabled()) {
     await page.getByRole('button', { name: 'Wipe' }).click()
     const laid = page.getByRole('img', { name: /laid on the plan/ })
     await laid.waitFor()

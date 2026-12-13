@@ -9,7 +9,7 @@
     Where a class's endurance at a second speed is on record it should replace the generated curve; none is in
     the data yet.
   - Every ship at sea burns each hour for her task force's speed, or the steady share when it lies stopped. When
-    one ship's tanks are dry the task force stops, and shows as out of fuel.
+    one ship's tanks are dry and she is not in tow the task force stops, and shows as out of fuel.
   - A task force makes no more than its slowest ship's top speed.
   - A ship in port takes on 300 tons an hour until her tanks are full, from the base's own oil, while it has any
     ("As built (step 8)" below).
@@ -57,6 +57,39 @@ a judgement (my call), not a figure from a source, and is a named constant in th
 - **Fuelling at sea.** Ships in company with an oiler that has oil in her cargo tanks fuel from her at 150 tons an
   hour each, below 14 knots and out of action, once below 70% of their tanks. Japan and the United States could
   from the start; the other navies are given it from 1945 (from memory: UNSURE).
+  - **As built (13 December 2026, `src/sim/logistics/atSea.ts`, `reach.ts`, `rendezvous.ts`, `dryShip.ts`).**
+    - Oilers and tankers top themselves up from the cargo too. Oil in drums and spare spaces (a ship's
+      `extraOilTons`) is pumped into her tanks at 100 tons an hour as she burns.
+    - **Big ships fuel small ones.** A destroyer, escort or minelayer below 70% takes oil from a battleship,
+      carrier or cruiser of her own force, 60 tons an hour from each giver, lowest first, at 12 knots or less.
+      A giver keeps 1.25 times what her own way to the nearest oil needs, and never goes below 30% of her tanks.
+      No source gives a doctrinal rate for this; 60 tons an hour is the builder's call (UNSURE).
+    - **Heavy weather.** No fuelling at sea in a wind of 28 knots or more (Beaufort 7), or inside a typhoon. The
+      Third Fleet's fuelling of 17 December 1944 began in 20 to 30 knots and was given up (the Cobra record);
+      the Kido Butai's of 4 December 1941 was called off with ships rolling 45 degrees (combinedfleet.com).
+      The task force's card says when the sea, the speed or an action has held fuelling up.
+    - **Short of fuel.** Each hour a force that can't make its destination at its present speed (or, with none,
+      the nearest oil) is reported "Task force short of fuel", once, and again only after it has had the fuel and
+      lost it. The count allows for oil it could take at sea on the way: an oiler's cargo at 14 knots, its big
+      ships' spare at 12. The report carries the staff's proposal: the nearest oiler force at sea, or a base with
+      an oiler to send.
+    - **Orders.** "SetRoute" and "SetSpeed" that leave a force short are taken, with a warning naming the ship
+      that would run dry, after how far, the fastest speed that would get there (if any) and the nearest place
+      to fuel.
+    - **Rendezvous** (the "Rendezvous" order). An oiler force is sent to a point to wait, or a force is sent to
+      meet an oiler force (both sail for a meeting point; an oiler force waiting where it is is met there), or
+      an oiler is sent from a base (formed as "Oiler for {force}", run by the staff). Within 10 nautical miles
+      they are together: they sail on along the taker's way at its speed, 14 knots at most, the oiler fuelling it,
+      until every ship is at 95% or the oil runs out, then each takes up its route, speed, mission and staff
+      again. A meeting not made in 10 days is given up. A route or mission from the player calls it off.
+    - **A ship running dry** (12 hours of fuel left at the force's speed, in a force of two or more) no longer
+      stops the force: the side is asked whether to slow so a big ship or an oiler can fuel her, tow her, or
+      leave her with an escort to wait for oil. A tow is by a ship at least 1.5 times her displacement with 30%
+      of her tanks or more, at 8 knots at most (Ikazuchi towed Kasumi at 8.4 knots, combinedfleet.com), the
+      tower burning (towed / tower full load)^(2/3) more (worked out: drag as wetted area, the builder's call);
+      the towed ship burns nothing. She is cast off once she has a quarter of her tanks. Unanswered in four
+      hours, the staff leaves her. The enemy and the player's staff choose at once: fuel, else tow if the tower
+      can reach oil, else leave. No ship is scuttled for want of fuel.
 - **Repair.** A damaged ship entering port is laid up: 3 days a shell or bomb hit and 12 a torpedo hit, at least a
   week, times 1 at a fleet base, 2 at a harbour and 4 at an anchorage. She comes out with her damage made good.
   There is no yard queue and no list of what a forward base can't mend.
@@ -82,9 +115,17 @@ a judgement (my call), not a figure from a source, and is a named constant in th
 - Ships detached from a task force take the share of its cargo they have the room for, and two forces that join
   put their cargoes together (`splitCargo` and `joinCargo` in `src/sim/logistics/supply.ts`). Before, a detached
   ship left her cargo behind and a joining one lost hers.
-- A task force that has stopped for want of fuel is sent an oiler or a tanker, loaded, from the nearest base that
-  has one and 3,000 tons of oil, by whichever staff runs the side's convoys ("Convoys" under "Left to the
-  staff"). She fuels its ships to nine tenths of their tanks and goes home (`rescue` in `src/sim/ai/theatre.ts`).
+- A task force that has stopped for want of fuel, or a ship left to wait for oil, is sent an oiler or a tanker,
+  loaded, from the nearest base that has one and 3,000 tons of oil, by whichever staff runs the side's convoys
+  ("Convoys" under "Left to the staff"). She fuels its ships (oilers and tankers among them) to nine tenths of
+  their tanks and goes home (`rescue` in `src/sim/ai/theatre.ts`); she gives up when her cargo is gone, after 21
+  days, or once the force is under way with the fuel to reach a base with oil. A force with a rendezvous or an
+  oiler of its own is not sent one.
+- **Convoys and fuel (13 December 2026).** A convoy's escorts are taken only if they can steam the leg (by sea,
+  1.2 times the great circle) with a fifth over, or there and back where the destination has less than 2,000
+  tons of oil. A convoy that has unloaded at a base with oil fuels there (300 tons an hour a ship) before it turns
+  back. An oil convoy slows to 14 knots to fuel an escort below 70% from its cargo, and takes up its speed again
+  once none is.
 
 ## Rebuilds as an order (7 December 2026)
 

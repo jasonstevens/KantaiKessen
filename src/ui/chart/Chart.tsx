@@ -1,9 +1,9 @@
-import { type ReactNode, useEffect, useRef, useState } from 'react'
+import { type ReactNode, type RefObject, useEffect, useRef, useState } from 'react'
 import { FunctionIcon } from '../symbols/FunctionIcon.tsx'
 import type { Side } from '../../sim/unit/taskForce.ts'
 import type { BaseView, BattleView, ContactView, FlightView, FlotillaView, RaidView, SearchView, SideView, SquadronView, TaskForceView, WeatherChart } from '../../sim/view.ts'
 import type { ChartLayer } from '../shell/ChartLayers.tsx'
-import { RULER_KNOTS, enemyAirRings, gunRing, rulerReading, selectionRings } from './layers.ts'
+import { RULER_KNOTS, enemyAirRings, fuelRing, gunRing, rulerReading, selectionRings } from './layers.ts'
 import { lightAt } from '../../sim/world/sky.ts'
 import { BATTLE_SCALE, shipsShown } from './battle.ts'
 import { inChart } from '../../sim/world/extent.ts'
@@ -30,6 +30,8 @@ interface ChartProps {
   flotillas: readonly FlotillaView[]
   /** The layers switched on. */
   layers: ReadonlySet<ChartLayer>
+  /** How far round the pointer the cloud is cleared, in CSS pixels, while its layer is on. */
+  clearRadius: number
   squadrons: readonly SquadronView[]
   searches: readonly SearchView[]
   enemyAir: SideView['enemyAir']
@@ -108,7 +110,24 @@ export function Chart(props: ChartProps) {
   const [, setReliefArrived] = useState(0)
   /** WebGL draws the globe's terrain; without it the chart says so in its place. */
   const [noWebgl] = useState(webglMissing)
-  const [pointer, setPointer] = useState<Position>()
+  /** Tells the readout where the pointer is; the readout keeps it, so a move doesn't draw the chart again. */
+  const showPointerRef = useRef<(at: Position | undefined) => void>(() => undefined)
+  /** Where the pointer is on the canvas, in CSS pixels, kept only while the cloud is cleared round it: then a move must draw the chart again. */
+  const [clearAt, setClearAt] = useState<{ x: number; y: number }>()
+  const clearing = layers.has('weather') && layers.has('weatherClear') && props.weather !== undefined
+  // The clearing follows the pointer over the panels and buttons on the chart too, where it is as if the pointer were
+  // on the chart (the user, 13 December 2026: "The effect shouldn't go away when we're over UI as well, just because it
+  // looks weird jittering off and on"), so it is watched on the whole window, and only while there is a clearing.
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (!clearing || !canvas) return
+    const onMove = (event: PointerEvent) => {
+      const bounds = canvas.getBoundingClientRect()
+      setClearAt({ x: event.clientX - bounds.left, y: event.clientY - bounds.top })
+    }
+    window.addEventListener('pointermove', onMove)
+    return () => window.removeEventListener('pointermove', onMove)
+  }, [clearing])
   const drag = useRef<{ x: number; y: number; moved: boolean; from?: Position | undefined } | undefined>(undefined)
   /** The line last measured: it stays until another is drawn or the ruler is put away. */
   const [ruler, setRuler] = useState<{ from: Position; to: Position }>()
@@ -181,10 +200,12 @@ export function Chart(props: ChartProps) {
   const selectedForce = taskForces.find(taskForce => taskForce.id === selectedId)
   const selectedBase = selectedForce ? undefined : bases.find(base => base.id === selectedBaseId)
   const guns = view && view.camera.scale >= BATTLE_SCALE ? gunRing(selectedForce, selectedShipId) : undefined
+  const fuel = fuelRing(selectedForce)
   const rings = [
     ...enemyAirRings(bases, props.enemyAir),
     ...selectionRings({ ...(selectedForce && { taskForce: selectedForce }), ...(selectedBase && { base: selectedBase }) }, props.squadrons),
     ...(guns ? [guns] : []),
+    ...(fuel ? [fuel] : []),
   ]
   /** The ruler times a passage at the selected task force's speed. */
   const rulerKnots = selectedForce && selectedForce.speedKnots > 0 ? selectedForce.speedKnots : RULER_KNOTS
@@ -203,7 +224,7 @@ export function Chart(props: ChartProps) {
     // The chart goes dark for a night action only close in, where it is one place's night.
     const close = view.camera.scale >= NIGHT_SCALE
     const night = close ? 1 - lightAt(time - (time % 300), { lat: view.camera.lat, lon: view.camera.lon }).daylight : 0
-    drawChart(context, { view, land: { coarse, fine }, relief, taskForces, battle, selectedShipId, night, bases, contacts, flights, raids, flotillas, nightSide: !close, time, side, selectedId, selectedContactId, selectedBaseId, layers, searches: props.searches, rings, weather: props.weather, weatherNext: props.weatherNext, ruler: ruler && reading && { ...ruler, reading } }, pixelRatio)
+    drawChart(context, { view, land: { coarse, fine }, relief, taskForces, battle, selectedShipId, night, bases, contacts, flights, raids, flotillas, nightSide: !close, time, side, selectedId, selectedContactId, selectedBaseId, layers, searches: props.searches, rings, weather: props.weather, weatherNext: props.weatherNext, ruler: ruler && reading && { ...ruler, reading }, clearAround: clearing && clearAt ? { ...clearAt, radius: props.clearRadius } : undefined }, pixelRatio)
   })
 
 
@@ -317,7 +338,7 @@ export function Chart(props: ChartProps) {
         }}
         onPointerMove={event => {
           const at = positionAt(event)
-          setPointer(at)
+          showPointerRef.current(at)
           const dragging = drag.current
           if (!dragging || !view || !settled) return
           const deltaX = event.clientX - dragging.x
@@ -361,7 +382,7 @@ export function Chart(props: ChartProps) {
           const contactId = taskForceId === undefined && layers.has('contacts') ? markAt(event, contacts) : undefined
           onSelect(taskForceId, taskForceId === undefined && contactId === undefined ? baseAt(event) : undefined, contactId)
         }}
-        onPointerLeave={() => setPointer(undefined)}
+        onPointerLeave={() => showPointerRef.current(undefined)}
         onContextMenu={event => {
           event.preventDefault()
           const position = positionAt(event)
@@ -383,8 +404,23 @@ export function Chart(props: ChartProps) {
           </span>
         </div>
       )}
-      {pointer && <div className="chart-readout">{formatPosition(pointer)}</div>}
+      <PointerReadout showRef={showPointerRef} />
       {reading && readingAt && <div className="chart-ruler" role="status" aria-label="Ruler" style={{ left: readingAt.x, top: readingAt.y + 14 }}>{reading.text}</div>}
     </div>
   )
+}
+
+/**
+ * Where the pointer is on the chart, in the corner. It keeps the position itself: held by the chart, each move of the
+ * pointer would draw the whole chart again for a line of text.
+ */
+function PointerReadout({ showRef }: { showRef: RefObject<(at: Position | undefined) => void> }) {
+  const [at, setAt] = useState<Position>()
+  useEffect(() => {
+    showRef.current = setAt
+    return () => {
+      showRef.current = () => undefined
+    }
+  }, [showRef])
+  return at && <div className="chart-readout">{formatPosition(at)}</div>
 }
