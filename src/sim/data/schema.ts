@@ -394,6 +394,15 @@ const scenarioForce = z.strictObject({
   ships: z.array(id).min(1),
   /** How its place is known; "estimated" where the record gives a day's run rather than a fix. */
   fix: z.enum(['estimated', 'recorded']),
+  /** Oil in its oilers' cargo tanks, for the ships they fuel; how it is known is in `fuelNotes`. */
+  oilTons: z.number().min(0).optional(),
+  /**
+   * Ships whose tanks were not full on the day: each one's fuel as a share of her tanks, and oil she carried over and
+   * above them in drums or spare spaces, in tons. Every ship not named has her tanks full. How each figure is known
+   * (recorded, or worked out and how) is in `fuelNotes`.
+   */
+  fuel: z.record(id, z.strictObject({ share: z.number().min(0).max(1), extraTons: z.number().positive().optional() })).optional(),
+  fuelNotes: z.string().optional(),
   notes: z.string().optional(),
 })
 

@@ -23,6 +23,10 @@ interface AlertsProps {
   onSet: (message: MessageView, action: AlertAction) => void
   /** An order the simulation refused, with the way to dismiss it: the last card of the stack. */
   refusal?: { reason: string; onDismiss: () => void } | undefined
+  /** An order taken with a warning (a force without the fuel to get there), with the way to dismiss it. */
+  warning?: { reason: string; onDismiss: () => void } | undefined
+  /** The answers an alert offers, where its kind has any: what to do with a ship running dry, meeting an oiler. */
+  choicesFor: (message: MessageView) => { label: string; onChoose: () => void }[]
   /** The port a task force that has arrived lies off, if it can go in: its alert offers to. */
   portFor: (message: MessageView) => { id: string; name: string } | undefined
   onEnterPort: (message: MessageView, baseId: string) => void
@@ -41,13 +45,13 @@ function Icon({ children }: { children: ReactNode }) {
  * What the player is being told of, at the chart's bottom left, the latest lowest, until each is dismissed. The
  * stack stands on whatever is open across the foot of the chart: a task force's sheet, or the message log.
  */
-export function Alerts({ alerts, side, onGoTo, onDismiss, onResume, settings, onSet, refusal, portFor, onEnterPort }: AlertsProps) {
+export function Alerts({ alerts, side, onGoTo, onDismiss, onResume, settings, onSet, refusal, warning, choicesFor, portFor, onEnterPort }: AlertsProps) {
   const stack = useRef<HTMLElement>(null)
   /** The alert whose "For these" is open, by its message. */
   const [picking, setPicking] = useState<number>()
 
   // The sheet and the log open and shut without telling the alerts, so the foot of the chart is watched for them.
-  const shown = alerts.length > 0 || refusal !== undefined
+  const shown = alerts.length > 0 || refusal !== undefined || warning !== undefined
   useLayoutEffect(() => {
     const element = stack.current
     const main = element?.parentElement
@@ -65,7 +69,7 @@ export function Alerts({ alerts, side, onGoTo, onDismiss, onResume, settings, on
     return () => watcher.disconnect()
   }, [shown])
 
-  if (alerts.length === 0 && !refusal) return null
+  if (alerts.length === 0 && !refusal && !warning) return null
   const latest = alerts.slice(-SHOWN)
   return (
     <section className="alerts" aria-label="Alerts" ref={stack}>
@@ -79,6 +83,7 @@ export function Alerts({ alerts, side, onGoTo, onDismiss, onResume, settings, on
         const set = alertAction(settings, message)
         const stopped = action === 'pause' || action === 'slow'
         const port = message.kind === 'taskForceArrived' ? portFor(message) : undefined
+        const choices = choicesFor(message)
         return (
           <div key={message.id} className={set === 'pause' || set === 'slow' ? 'alert stopping' : 'alert'} role="alert">
             <div className="alert-head">
@@ -104,6 +109,16 @@ export function Alerts({ alerts, side, onGoTo, onDismiss, onResume, settings, on
                 </span>
               </div>
             )}
+            {choices.length > 0 && (
+              <div className="alert-buttons alert-choices">
+                {choices.map(({ label, onChoose }) => (
+                  <button key={label} type="button" onClick={() => {
+                    onChoose()
+                    onDismiss([message.id])
+                  }}>{label}</button>
+                ))}
+              </div>
+            )}
             {(stopped || message.position || port) && (
               <div className="alert-buttons">
                 {stopped && <span className="alert-clock">{action === 'pause' ? 'Clock paused' : 'Clock slowed to 1×'}</span>}
@@ -115,6 +130,18 @@ export function Alerts({ alerts, side, onGoTo, onDismiss, onResume, settings, on
           </div>
         )
       })}
+      {warning && (
+        <div className="alert warned" role="alert">
+          <div className="alert-head">
+            <i className="log-mark notable" />
+            <strong>Order given: short of fuel</strong>
+            <button type="button" className="alert-icon" aria-label="Dismiss" {...tip("Dismiss")} onClick={warning.onDismiss}>
+              <Icon><path d="M6 6L18 18M18 6L6 18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></Icon>
+            </button>
+          </div>
+          <p>{warning.reason}</p>
+        </div>
+      )}
       {refusal && (
         <div className="alert refusal" role="alert">
           <div className="alert-head">

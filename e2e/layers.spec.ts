@@ -89,7 +89,7 @@ test('the wind, the weather\'s labels and the tropics and equator each have a sw
   const open = layers.getByRole('button', { name: 'Layers' })
   await open.click()
   const panel = page.getByRole('dialog', { name: 'Show on the chart' })
-  await expect(panel.getByRole('switch')).toHaveText(['Bases', 'Your forces and routes', 'Small craft', 'Contacts', 'Flights and raids', 'Search sectors', 'Range rings', 'Weather labels', 'Wind', 'Clear cloud round the pointer', 'Grid', 'Tropics and Equator'])
+  await expect(panel.getByRole('switch')).toHaveText(['Bases', 'Your forces and routes', 'Small craft', 'Contacts', 'Flights and raids', 'Search sectors', 'Fuel range', 'Range rings', 'Weather labels', 'Wind', 'Clear cloud round the pointer', 'Grid', 'Tropics and Equator'])
   const wind = panel.getByRole('switch', { name: 'Wind' })
   const labels = panel.getByRole('switch', { name: 'Weather labels' })
   const parallels = panel.getByRole('switch', { name: 'Tropics and Equator' })

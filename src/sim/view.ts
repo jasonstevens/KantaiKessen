@@ -19,7 +19,9 @@ import type { AircraftRole, Base, CraftKind, Experience, GameData, Navy, ShipCla
 import type { Contact } from './detect/contacts.ts'
 import type { Message } from './detect/messages.ts'
 import { flotillaPosition } from './logistics/flotilla.ts'
-import { classOf, maxSpeedKnots, rangeNmi } from './logistics/fuel.ts'
+import { forceRangeNmi, maxSpeedKnots } from './logistics/fuel.ts'
+import { type FuelOutlook, describeShortfall, fuelOutlook, isOilerForce } from './logistics/reach.ts'
+import { type OilProposal, proposeOil } from './logistics/rendezvous.ts'
 import { OFF_BASE_NMI, carries, menOf, roomOf } from './logistics/supply.ts'
 import type { BattleEffect, Decision, RepairParty, ShipState, SimState, Troops, World } from './state.ts'
 import { MAX_SPEED_KNOTS, type Side, type TaskForce } from './unit/taskForce.ts'
@@ -369,6 +371,10 @@ export interface MessageView extends Message {
 const MESSAGES_SHOWN = 200
 
 export interface TaskForceView extends Omit<TaskForce, 'orders'> {
+  /** What its fuel will do for it at its present speed, and the staff's proposal for oil where it hasn't enough (`logistics/reach.ts`). */
+  fuel: FuelOutlook & { proposal?: OilProposal; warning?: string }
+  /** It has an oiler with oil aboard: other forces can meet it for oil. */
+  oilerForce: boolean
   /** Its battle orders, the enemy it is to fire on named by the side's contact. */
   orders?: Omit<NonNullable<TaskForce['orders']>, 'targetTaskForceId'> & { targetContactId?: number }
   /** In an engagement: its ships have places of their own. */
@@ -826,13 +832,9 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         const place = places.get(id)
         return view ? [place ? { ...view, station: { ahead: place.ahead, right: place.right, ...(place.heading !== undefined && { heading: place.heading }) } } : view] : []
       })
-      let range: number | undefined
-      if (taskForce.speedKnots > 0) {
-        for (const ship of ships) {
-          const shipClass = classOf(world.data, ship.id)
-          if (shipClass) range = Math.min(range ?? Infinity, rangeNmi(shipClass, ship.fuelTons, taskForce.speedKnots))
-        }
-      }
+      const range = forceRangeNmi(state, world.data, taskForce, taskForce.speedKnots)
+      const outlook = fuelOutlook(state, world, taskForce)
+      const proposal = outlook.reaches === false || (outlook.nearestOil && !outlook.nearestOil.reaches) ? proposeOil(state, world, taskForce) : undefined
       const light = lightAt(state.time, taskForce.position)
       const { orders, ...rest } = taskForce
       const { targetTaskForceId, ...standing } = orders ?? {}
@@ -848,6 +850,8 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         ships,
         maxSpeedKnots: maxSpeedKnots(world.data, taskForce) ?? MAX_SPEED_KNOTS,
         rangeNmi: range,
+        fuel: { ...outlook, ...(outlook.reaches === false && taskForce.speedKnots > 0 && { warning: describeShortfall(world.data, taskForce, outlook) }), ...(outlook.nearestOil && { nearestOil: { ...outlook.nearestOil, position: { ...outlook.nearestOil.position } } }), ...(proposal && { proposal: { ...proposal, at: { ...proposal.at } } }) },
+        oilerForce: isOilerForce(state, world.data, taskForce),
         atBase: state.bases.find(base => {
           const record = world.data.bases[base.id]
           return base.side === side && record !== undefined && distanceNmi(taskForce.position, record.position) <= ALONGSIDE_NMI

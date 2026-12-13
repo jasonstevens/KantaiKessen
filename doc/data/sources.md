@@ -587,3 +587,32 @@ generator is set to, in its code (`src/sim/world/climate.ts`, `systems.ts`, `typ
   two typhoons (Cobra, 18 December 1944: three destroyers capsized, all three low on fuel, 146 aircraft lost from
   the carriers; Connie, 5 June 1945: Pittsburgh's bow torn off, Hornet's and Bennington's flight decks folded), from
   memory of the Navy's histories of them. UNSURE.
+
+## The Kido Butai's fuel and supply groups, 8 December 1941 (13 December 2026)
+
+- **Recorded.** The 1st Supply Group (Kyokuto Maru, flag, Capt. Ota; Kenyo Maru, Kokuyo Maru, Shinkoku Maru;
+  escort Kasumi) fuelled the whole striking force for the last time 06:30 to 08:10 on 6 December, Hawaii time, and
+  was detached; the 2nd (Toho Maru, flag, Capt. Niimi; Nippon Maru, Toei Maru; escort Arare) had been detached
+  about 11:30 on 5 December. Both made for the assembly point 30N 165E and fuelled the force there on 14 to 16
+  December; the 2nd fuelled it again on 21 December. Akebono Maru did not sail (Naniwa Dock, Osaka, from 30
+  November: her flanges did not fit the hoses). The run in was at 24 knots from 11:30 on 6 December, the planned
+  withdrawal at about 24 knots, the passage at 12 to 14. Sources: combinedfleet.com's tabular records of movement
+  of Kyokuto, Kenyo, Kokuyo, Shinkoku, Toho, Nippon, Akebono and Shiriya Maru, Kasumi, Arare and Akagi; Japanese
+  Monograph No. 97 (Operations Orders No. 1 and 3, https://www.ibiblio.org/pha/monos/097/); Wallin, *Pearl
+  Harbor: Why, How* ch. VI (drums on deck, https://ibiblio.org/hyperwar/USN/Wallin/Wallin-6.html); Japanese
+  Wikipedia's 霰 (18-litre cans stowed inside).
+- **Worked out** (each says so in `fuelNotes` in `scenarios/1941-12-08/japan.json`): the groups' positions (no
+  latitude and longitude is on record: the 1st on the plan's track about 33N 157.4W, waiting; the 2nd about
+  37.5N 172W, low in confidence, bound for 30N 165E at 10 knots); the oil in their cargo tanks (half the
+  oilers' capacity in the data); every ship's starting fuel (full at the last fuelling, less the game's own
+  burn for 3.3 hours at 13 knots, 18.5 at 24 and 7.5 at 20: carriers 88 to 91%, Abukuma 70%, destroyers 81%,
+  the oilers 98 to 99%, Kasumi 96%, Arare 91%); and the striking force's opening speed, 13 knots, the fastest
+  at which every ship could reach Hashirajima unaided. No quantity of drummed oil is on record for any ship, so
+  none is given.
+- **Not changed, listed** (each against its ship's record): the Midway Neutralisation Unit's oiler Shiriya
+  (lay at a rendezvous point, no position on record); the US oilers the scenario has in the wrong place
+  (Cimarron in the Atlantic, Platte at San Diego, Kaskaskia and Tippecanoe at San Francisco, Guadalupe in the
+  Atlantic); and the June 1942 supply groups at sea (Kido Butai's with Kyokuto, Shinkoku, Toho, Nippon and Kokuyo
+  Maru; the Main Body's Naruto and Toei Maru; the Invasion Force's Sata, Tsurumi, Genyo and Kenyo Maru; TF16's
+  Cimarron and Platte; Guadalupe east of Midway), several of whose ships have no file yet (Genyo, Nichiei,
+  Fujisan, Nissan, Teiyo, San Clemente and Toa Maru, Kaloli).

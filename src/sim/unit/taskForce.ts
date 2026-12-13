@@ -56,7 +56,8 @@ export type Mission =
   | { kind: 'cover'; base: string; home: string; until: number }
   /** Warships on their way to join a landing force that sailed without any. */
   | { kind: 'escort'; taskForceId: number; home: string }
-  | { kind: 'fuel'; taskForceId: number; home: string }
+  /** An oiler sent to a force stopped for want of fuel, and when she sailed. */
+  | { kind: 'fuel'; taskForceId: number; home: string; since?: number }
   /** Carriers after the enemy's: those of a contact, or whatever comes against a base of their side's. */
   | { kind: 'hunt'; contactId?: number; base?: string; home: string; until?: number }
   | { kind: 'intercept'; contactId: number; home: string }
@@ -90,8 +91,8 @@ export interface TaskForce {
   readyAt?: number
   /** What its ships carry, and what they could when it was loaded: a ship lost since has taken her share with her. */
   cargo?: Cargo
-  /** A convoy the staff runs: where it loaded, where it is bound, and whether it has unloaded and is coming back. */
-  convoy?: { from: string; to: string; back?: boolean }
+  /** A convoy the staff runs: where it loaded, where it is bound, whether it is fuelling there after unloading, and whether it is coming back. */
+  convoy?: { from: string; to: string; back?: boolean; topUp?: true }
   /** A submarine's patrol: where, how far round it she hunts, and what she hunts first. */
   patrol?: { centre: Position; radiusNmi: number; targets: 'merchants' | 'warships'; onStation?: boolean; home?: string; until?: number; back?: boolean }
   /** When a submarine force last attacked: it is held down for a while after. */
@@ -111,6 +112,92 @@ export interface TaskForce {
   /** The tropical storm whose gales it is in, by id, and the one the staff has it steering clear of. */
   inTyphoon?: string
   avoiding?: string
+  /** It opened the war at sea and its side's player has given it no order since: the staff may take it (`doc/ai.md`). */
+  opening?: true
+  /** Its side has been told it hasn't the fuel to get where it is going, and not since that it has (`logistics/reach.ts`). */
+  shortOfFuel?: true
+  /** Ships of it in tow, each by a larger ship of it (`logistics/dryShip.ts`). */
+  tows?: Tow[]
+  /** A ship of it running dry, and what its admiral is asked to do with her (`logistics/dryShip.ts`). */
+  dryShip?: DryShipDecision
+  /** Slowed so its small ships can fuel from its larger ones or an oiler: the speed to go back to once they have. */
+  slowedToFuel?: { speedKnots: number }
+  /** Left behind with a ship out of fuel, or stopped with one: lying where it is for an oiler (`logistics/dryShip.ts`). */
+  awaitingOil?: true
+  /** A meeting with another force at sea, to give it oil or take oil from it (`logistics/rendezvous.ts`). */
+  rendezvous?: Rendezvous
+  /** What fuelling at sea did for it in the last hour, or why there was none (`logistics/atSea.ts`). */
+  fuelling?: FuellingNote
+}
+
+/** A ship in tow, and the ship towing her. */
+export interface Tow {
+  shipId: string
+  byId: string
+  /** The force's speed before she was taken in tow, to go back to once she is cast off. */
+  speedKnots: number
+}
+
+/** One per line, in name order. */
+export const DRY_SHIP_CHOICES = [
+  'fuel',
+  'leave',
+  'tow',
+] as const
+
+export type DryShipChoice = (typeof DRY_SHIP_CHOICES)[number]
+
+/**
+ * A ship running dry: leave her with an escort to wait for an oiler, take her in tow, or (where a larger ship or an
+ * oiler in company could fuel her) slow so it can. Unanswered by the deadline, the staff leaves her.
+ */
+export interface DryShipDecision {
+  id: number
+  shipId: string
+  /** Hours of fuel she had left at the force's speed when it was put. */
+  hoursLeft: number
+  raised: number
+  deadline: number
+  /** The ship that would tow her, and the speed under tow. */
+  towerId?: string
+  towKnots?: number
+  /** The ship or oiler that would fuel her, and the speed it would take. */
+  fuelFromId?: string
+  fuelKnots?: number
+  /** The ship that would stay with her. */
+  escortId?: string
+}
+
+/**
+ * A meeting at sea for oil. Each of the two forces holds one, naming the other; an oiler force sent to wait at a
+ * point names none until a force comes to meet it. Once both lie together they sail on at fuelling speed along the
+ * taker's way until it is fuelled, then each goes back to what it was doing.
+ */
+export interface Rendezvous {
+  /** The other force, where there is one yet. */
+  withId?: number
+  at: Position
+  /** Whether this force gives the oil (the oiler force) or takes it. */
+  role: 'give' | 'take'
+  phase: 'closing' | 'together'
+  since: number
+  /** What it was doing, to take up again once fuelled. */
+  previous: { destination?: Position; speedKnots: number; mission?: Mission; staff?: boolean; convoy?: TaskForce['convoy'] }
+}
+
+/** What fuelling at sea did in the last hour: tons taken on or given, from or to whom, or why none could be. */
+export interface FuellingNote {
+  time: number
+  /** Tons taken on by this force's ships, and given by them. */
+  tookTons: number
+  gaveTons: number
+  /** The ship or force the oil came from, by name. */
+  from?: string
+  /** Why ships that wanted fuel had none: the sea, the speed, or an action. */
+  held?: 'action' | 'sea' | 'speed'
+  /** The wind and sea state, where the sea held it up. */
+  windKnots?: number
+  seaState?: number
 }
 
 /** What a task force's ships carry between them. */

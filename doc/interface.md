@@ -52,7 +52,7 @@
   - Engagement: battle begins (gunfire or torpedoes); battle ends.
   - Intelligence: coastwatcher report; signals intelligence.
   - Invasion: landing begun; landing opposed; fight ashore decided.
-  - Movement: task force arrived; task force short of fuel; convoy arrived; submarine on station.
+  - Movement: task force arrived; task force short of fuel; ship running dry; rendezvous for oil; convoy arrived; submarine on station.
   - Ships: reinforcement arrived; ship recalled; ship withdrawn; repair or refit finished.
   As first installed: for the player's own forces, sighting an enemy force, a detected raid and a battle beginning
   pause; damage and sinkings slow to 1×; the rest show only. For staff forces, sinkings and bases lost show only
@@ -130,7 +130,7 @@
   - The base panel ticks ships and forms them into a named task force ("Select all", "Select none", "Name", "Form
     task force"). Laid-up ships can't be ticked.
   - The task force panel shows "Top speed", "Fuel" (the lowest ship's) and "Range" at the present speed, warns when
-    the route is longer than the range, and has "Enter port at …" beside one of the side's bases, "Join …" beside
+    the force can't get where it is going (see "Fuel at sea" below), and has "Enter port at …" beside one of the side's bases, "Join …" beside
     another of its task forces, and ticks with "Detach" to divide it. Each ship shows her fuel as a percentage.
   - A right-click on a base sends the selected task force to the base itself.
 - **Scale** (the user's call, 4 December 2026): a bar at the chart's bottom right (bottom left until 11 December 2026, when the alerts took that corner), the longest round length of arc
@@ -887,8 +887,8 @@ Built from the layer mockups (search sectors, range rings, lost contacts, the so
 Layers panel). Each is drawn true on the sphere, on the flat chart and the globe and through the morph between them.
 
 - **Layers:** an icon button beside "Weather" opens "Show on the chart", a panel of switches in this order:
-  "Bases", "Your forces and routes", "Small craft", "Contacts", "Flights and raids", "Search sectors", "Range rings",
-  "Weather labels", "Wind", "Clear cloud round the pointer", "Grid" and "Tropics and Equator". All start on but "Wind" (the user's call, 12 December
+  "Bases", "Your forces and routes", "Small craft", "Contacts", "Flights and raids", "Search sectors", "Fuel range",
+  "Range rings", "Weather labels", "Wind", "Clear cloud round the pointer", "Grid" and "Tropics and Equator". All start on but "Wind" (the user's call, 12 December
   2026: "can I also please get a change made so that we can toggle off and on the wind display markers? Honestly
   probably turn them off by default in the layer dialog. We should also add a toggle for the tropics and the labels on
   the rain"), and are kept with the small craft setting, which the "Small craft" button and switch share. It opens
@@ -920,6 +920,21 @@ Layers panel). Each is drawn true on the sphere, on the flat chart and the globe
   keeps its sector on each aircraft once it splits into them (`Flight.sector`); the state's shape changed, so
   `STATE_FORMAT` is 13 and saves from 12 are refused. An aircraft past the end of its leg out counts as having
   reached the whole range.
+- **Fuel range** (its own switch, "Fuel range", on to start; 13 December 2026): how far the selected task force's
+  shortest-legged ship can steam at its present speed, a pale green dotted ring, "Fuel range {n} nmi at {k}
+  knots". None in port or while stopped.
+- **Fuel at sea (13 December 2026).** On the task force's card: a ship running dry ("{ship} will run dry in about
+  {n} hours. Unanswered by {time} GMT, the staff will leave her with an escort to wait for oil.") with a button for
+  each answer open ("Slow to 12 knots and fuel her from {ship}", "Tow her with {ship} at 8 knots", "Leave her with
+  {ship} to wait for oil"); ships in tow; "Waiting for oil"; a rendezvous ("To meet {force} for oil at
+  {position}.", "Fuelling from {force} under way.") with "Cancel rendezvous"; and each hour's fuelling ("Fuelling at
+  sea: {n} tons this hour from {ship}.") or why there was none ("No fuelling at sea in this weather: wind {n}
+  knots, sea state {n}.", or at this speed, or in action). On the "Orders" sheet: the warning when the force can't
+  get there at its speed, with "Slow to {n} knots" and "Meet {force} for oil" (or "Send an oiler from {base}");
+  "Meet for oil" with a choice of the side's oiler forces at sea and "Meet"; for an oiler force, "Wait at the
+  destination to fuel a force"; and the nearest place to fuel. An order taken with a warning shows a card
+  "Order given: short of fuel" in the alerts. The alerts "Ship running dry" (stops the clock as installed, for the
+  player's own forces) and "Task force short of fuel" (Movement) carry the same buttons.
 - **Range rings:** the selected task force's or base's strike radius (amber dashed, "Strike radius {n} nmi": the
   longest radius among its striking squadrons) and radar (pale blue dotted, "Radar {n} nmi"); a base with fighters
   and no strikers shows "Fighter radius {n} nmi" instead. A ring with nothing behind it is left out. The enemy's
