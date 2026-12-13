@@ -304,6 +304,23 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  // The Bureau of Ships' camouflage design Measure 32 Design 19D for the DE-51 (Buckley) class, port sheet (US Navy
+  // photo 80-G-150623, public domain): a line plan, cut from the sheet, enlarged fourfold and turned end for end so
+  // her bow is to the right and her starboard side at the foot; the side view flipped, the sections painted out. The
+  // side view's foot is drawn her full 306 feet, and its foot line runs past her ends, so the waterline is given half
+  // a foot above it.
+  buckley: {
+    file: 'buckley-nhhc-1944.png',
+    profile: { file: 'buckley-nhhc-1944-profile.png', waterlineLengthFt: 306, deck: 5, waterline: 1305 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
   // Caledon in FM 30-51 (1941), drawn as Exeter's page is: a solid black plan with its decks and fittings in white
   // lines, enlarged threefold, and a hatched side view at the plan's scale with no ruled heights; its scale is her
   // 450 feet over all, its waterline the foot of her hatched side amidships.
@@ -419,6 +436,22 @@ const SOURCES: Record<string, Source> = {
     levels: [
       { name: 'paper', tone: 120, side: 'above', minArea: 30 },
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  // The Bureau of Ships' camouflage design Measure 3- Design 22D for the DE 5-50 (Evarts) class, port sheet (US Navy
+  // photo 80-G-105508, public domain): a line plan with its centre line, cut from the sheet, enlarged fourfold and
+  // turned end for end; the side view flipped, the sections, title and lettering painted out.
+  evarts: {
+    file: 'evarts-nhhc-1943.png',
+    profile: { file: 'evarts-nhhc-1943-profile.png', waterlineLengthFt: 283.5, deck: 5, waterline: 1440 },
+    centre: 321,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
     ],
   },
   // Emerald in FM 30-51 (1941), drawn as Exeter's page is: a solid black plan with its decks and fittings in white
