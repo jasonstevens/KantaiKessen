@@ -241,8 +241,9 @@ export function hourOfRendezvous(state: SimState, world: World): void {
       taker.route = under && way ? findRoute(world.mask, taker.position, way) ?? [] : []
       taker.speedKnots = Math.min(FUELLING_KNOTS, maxSpeedKnots(data, taker) ?? FUELLING_KNOTS, maxSpeedKnots(data, giver) ?? FUELLING_KNOTS)
     }
-    // Together: the oiler keeps station on the taker, along its way at its speed.
-    if (distanceNmi(giver.position, taker.position) > RENDEZVOUS_NMI / 2) giver.position = { ...taker.position }
+    // Together: the oiler keeps station on the taker, along its way at its speed. She is put where it is, so the
+    // two follow one route from one point: from a point of her own its first leg could cut a coast.
+    giver.position = { ...taker.position }
     giver.route = taker.route.map(waypoint => ({ ...waypoint }))
     giver.speedKnots = taker.speedKnots
     giver.heading = taker.heading
