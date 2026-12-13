@@ -89,7 +89,7 @@ test('the wind, the weather\'s labels and the tropics and equator each have a sw
   const open = layers.getByRole('button', { name: 'Layers' })
   await open.click()
   const panel = page.getByRole('dialog', { name: 'Show on the chart' })
-  await expect(panel.getByRole('switch')).toHaveText(['Bases', 'Your forces and routes', 'Small craft', 'Contacts', 'Flights and raids', 'Search sectors', 'Fuel range', 'Range rings', 'Weather labels', 'Wind', 'Grid', 'Tropics and Equator'])
+  await expect(panel.getByRole('switch')).toHaveText(['Bases', 'Your forces and routes', 'Small craft', 'Contacts', 'Flights and raids', 'Search sectors', 'Fuel range', 'Range rings', 'Weather labels', 'Wind', 'Clear cloud round the pointer', 'Grid', 'Tropics and Equator'])
   const wind = panel.getByRole('switch', { name: 'Wind' })
   const labels = panel.getByRole('switch', { name: 'Weather labels' })
   const parallels = panel.getByRole('switch', { name: 'Tropics and Equator' })
@@ -171,4 +171,33 @@ test('a selected carrier force shows its strike radius', async ({ page }) => {
   const without = await picture(page)
   await rings.click()
   await expect.poll(() => picture(page)).not.toBe(without)
+})
+
+test('the cloud is cleared round the pointer while its switch is on, which it is to start', async ({ page }) => {
+  await startWar(page)
+  const box = (await page.locator('canvas').first().boundingBox())!
+  const layers = page.getByRole('group', { name: 'Layers' })
+  await layers.getByRole('button', { name: 'Layers' }).click()
+  const clearing = page.getByRole('dialog', { name: 'Show on the chart' }).getByRole('switch', { name: 'Clear cloud round the pointer' })
+  await expect(clearing).toHaveAttribute('aria-checked', 'true')
+  await page.keyboard.press('Escape')
+
+  // Off the chart, nothing is cleared; over it, the cloud there is faded, and it comes back as the pointer leaves.
+  await page.mouse.move(box.x + box.width / 2, box.y - 20)
+  const whole = await picture(page)
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+  await expect.poll(() => picture(page)).not.toBe(whole)
+  await page.mouse.move(box.x + box.width / 2, box.y - 20)
+  await expect.poll(() => picture(page)).toBe(whole)
+
+  // Switched off, the pointer moves over the chart without drawing it again.
+  await layers.getByRole('button', { name: 'Layers' }).click()
+  await clearing.click()
+  await expect(clearing).toHaveAttribute('aria-checked', 'false')
+  await page.keyboard.press('Escape')
+  await page.mouse.move(box.x + box.width / 2, box.y - 20)
+  await expect.poll(() => picture(page)).toBe(whole)
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+  await page.mouse.move(box.x + box.width / 2 + 40, box.y + box.height / 2 + 30)
+  expect(await picture(page)).toBe(whole)
 })

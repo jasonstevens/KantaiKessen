@@ -55,6 +55,8 @@ export interface ChartScene {
   weatherNext?: WeatherChart | undefined
   /** The line last measured with the ruler, and its reading. */
   ruler: { from: Position; to: Position; reading: RulerReading } | undefined
+  /** Where the pointer is, in CSS pixels, for the cloud to be cleared round it; undefined to clear none. */
+  clearAround?: { x: number; y: number } | undefined
 }
 
 const COLOURS = {
@@ -330,6 +332,7 @@ function drawTerrainOnSphere(context: CanvasRenderingContext2D, scene: ChartScen
     weather,
     poles: relief?.poles ?? [],
     sun: scene.nightSide ? sunOverhead(scene.time) : undefined,
+    clearAround: scene.clearAround,
   })
 }
 
@@ -823,7 +826,7 @@ export function drawChart(context: CanvasRenderingContext2D, scene: ChartScene, 
     }
     drawLandFlat(context, scene, pixelRatio)
     // Close in the whole chart is one place's night, darkened below; further out the night side is shaded across it.
-    if (cloud || scene.nightSide) paintSphere(context, view, { sea: [], land: undefined, weather: cloud, poles: [], sun: scene.nightSide ? sunOverhead(scene.time) : undefined })
+    if (cloud || scene.nightSide) paintSphere(context, view, { sea: [], land: undefined, weather: cloud, poles: [], sun: scene.nightSide ? sunOverhead(scene.time) : undefined, clearAround: scene.clearAround })
   }
   if (scene.night > 0) {
     // The dark palette of a night action.

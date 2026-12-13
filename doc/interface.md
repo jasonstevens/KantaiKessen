@@ -887,8 +887,8 @@ Built from the layer mockups (search sectors, range rings, lost contacts, the so
 Layers panel). Each is drawn true on the sphere, on the flat chart and the globe and through the morph between them.
 
 - **Layers:** an icon button beside "Weather" opens "Show on the chart", a panel of switches in this order:
-  "Bases", "Your forces and routes", "Small craft", "Contacts", "Flights and raids", "Search sectors", "Fuel range", "Range rings",
-  "Weather labels", "Wind", "Grid" and "Tropics and Equator". All start on but "Wind" (the user's call, 12 December
+  "Bases", "Your forces and routes", "Small craft", "Contacts", "Flights and raids", "Search sectors", "Fuel range",
+  "Range rings", "Weather labels", "Wind", "Clear cloud round the pointer", "Grid" and "Tropics and Equator". All start on but "Wind" (the user's call, 12 December
   2026: "can I also please get a change made so that we can toggle off and on the wind display markers? Honestly
   probably turn them off by default in the layer dialog. We should also add a toggle for the tropics and the labels on
   the rain"), and are kept with the small craft setting, which the "Small craft" button and switch share. It opens
@@ -900,6 +900,14 @@ Layers panel). Each is drawn true on the sphere, on the flat chart and the globe
     still be switched, with no effect until it is on again. "Weather labels" are the names on the areas of rain and
     fog ("Rain · visibility 1 nmi"); "Wind" is the wind arrows and the knots beside each. The cloud itself goes only
     with the "Weather" button.
+  - "Clear cloud round the pointer" fades the cloud, its fog and its shadows to 15% within 90 pixels of the pointer,
+    coming back by 130, so what is under the weather can be seen without switching it off and on (the user, 13
+    December 2026: "What if there was an option whereby we could severely fade out the weather in a radius around
+    the mouse cursor to see what's under it easily without wanting to constantly flip weather off and on?", "This
+    should have a toggle", "But kind of be the default"). The radius is on the screen, the same at every zoom, on the
+    globe, the flat chart and through the morph. It is a part of the weather like the two above, and starts on. The
+    weather's words and arrows, the ships and the night are not faded. While it is on, a move of the pointer draws
+    the chart again; with it off, or the weather off, a move redraws only the position's readout.
   - "Tropics and Equator" is the dashed Tropic of Cancer, Equator and Tropic of Capricorn and their names. It is
     apart from "Grid": either can be shown without the other.
 - **Weather button:** weather isn't in the panel (the user's call, 12 December 2026): it has its own toggle button,
