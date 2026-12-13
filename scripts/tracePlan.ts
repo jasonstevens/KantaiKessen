@@ -234,6 +234,21 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 110, side: 'below', minArea: 60 },
     ],
   },
+  balao: {
+    // The main deck plate of Sand Lance's booklet of general plans (1943), a line drawing on white reduced to 0.3, its
+    // bow planes (drawn rigged out) painted out; its centre line printed on row 183. Her outline is her outer hull,
+    // the casing drawn inside it.
+    file: 'balao-archive-1943.png',
+    centre: 183,
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 150, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   baltimore: {
     // The plan view of Boston's and Canberra's rigging plan of 1947 (Internet Archive, public domain): a line
     // drawing on white, its red channel reduced to a fifth, each column shifted to bring the printed centre line

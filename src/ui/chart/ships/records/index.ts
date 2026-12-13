@@ -15,6 +15,7 @@ import { australia1941 } from './australia-1941.ts'
 import { caledon } from './caledon.ts'
 import { canberra } from './canberra.ts'
 import { canberra1941 } from './canberra-1941.ts'
+import { balao, gato, tench } from './balao.ts'
 import { baltimore } from './baltimore.ts'
 import { bellona } from './bellona.ts'
 import { benson } from './benson.ts'
@@ -164,6 +165,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   australia,
   'australia-1941': australia1941,
   bagley: gridley,
+  balao,
   baltimore,
   bellona,
   benham: gridley,
@@ -192,6 +194,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   fubuki,
   furutaka,
   fuso,
+  gato,
   gleaves: benson,
   'graf-zeppelin': grafZeppelin,
   gridley,
@@ -292,6 +295,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   tachibana,
   taiho,
   takao,
+  tench,
   tennessee,
   'tennessee-rebuilt': tennesseeRebuilt,
   tenryu,
