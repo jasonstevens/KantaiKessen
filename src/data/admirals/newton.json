@@ -1,0 +1,42 @@
+{
+  "name": "John H. Newton",
+  "navy": "unitedStates",
+  "born": "1881-12-13",
+  "ranks": [
+    {
+      "rank": "rearAdmiral",
+      "from": "1938-06-23"
+    },
+    {
+      "rank": "viceAdmiral",
+      "from": "1943-10-19"
+    }
+  ],
+  "away": [
+    {
+      "from": "1942-01-15",
+      "until": "1943-10-19",
+      "why": "Sub-chief of Naval Operations in Washington"
+    }
+  ],
+  "commands": [
+    {
+      "from": "1941-06-01",
+      "until": "1942-01-15",
+      "command": "Cruisers, Scouting Force, and Task Force 12 (Chicago)",
+      "flagship": "chicago"
+    }
+  ],
+  "aviator": false,
+  "traits": {
+    "aggression": 3,
+    "prudence": 3,
+    "nerve": 3
+  },
+  "sources": [
+    "Wikipedia, \"John H. Newton\" (read 12 December 2026): born 13 December 1881; rear admiral 23 June 1938; vice admiral 19 October 1943; Cruisers, Scouting Force; relieved by Fletcher in January 1942 and attached to the Office of the Chief of Naval Operations.",
+    "The game's own scenario of 8 December 1941 (src/data/scenarios/1941-12-08/), whose force notes name the admiral and his flagship, from the sources listed there",
+    "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
+  ],
+  "notes": "The page makes no assessment: the standard 3 in each. His flagship Chicago is from the general record, not the page (UNSURE). Days not on the page, UNSURE: his command taken from 1 June 1941, his relief as 15 January 1942."
+}

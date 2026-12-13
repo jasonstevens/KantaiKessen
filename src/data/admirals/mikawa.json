@@ -1,0 +1,41 @@
+{
+  "name": "Gunichi Mikawa",
+  "navy": "japan",
+  "born": "1888-08-29",
+  "ranks": [
+    {
+      "rank": "rearAdmiral",
+      "from": "1936-12-01"
+    },
+    {
+      "rank": "viceAdmiral",
+      "from": "1940-11-15"
+    }
+  ],
+  "commands": [
+    {
+      "from": "1941-11-01",
+      "until": "1942-07-14",
+      "command": "Battleship Division 3 (Hiei)",
+      "flagship": "hiei"
+    },
+    {
+      "from": "1942-07-14",
+      "until": "1943-04-01",
+      "command": "Eighth Fleet (Chokai)",
+      "flagship": "chokai"
+    }
+  ],
+  "aviator": false,
+  "traits": {
+    "aggression": 3,
+    "prudence": 4,
+    "nerve": 3
+  },
+  "sources": [
+    "Wikipedia, \"Gunichi Mikawa\" (read 12 December 2026): born 29 August 1888; rear admiral 1 December 1936, vice admiral 15 November 1940; Battleship Division 3 in the screen at Pearl Harbor; Eighth Fleet 14 July 1942 to 1 April 1943, leading the Savo Island action of 8-9 August 1942; he did not go on to attack the transports.",
+    "The game's own scenario of 8 December 1941 (src/data/scenarios/1941-12-08/), whose force notes name the admiral and his flagship, from the sources listed there",
+    "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
+  ],
+  "notes": "Read as aggression 3, prudence 4. His flagships, Hiei and Chokai, are from the general record; the page names none (UNSURE). Battleship Division 3 is taken from 1 November 1941 (UNSURE)."
+}

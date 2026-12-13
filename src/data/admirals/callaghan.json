@@ -1,0 +1,45 @@
+{
+  "name": "Daniel J. Callaghan",
+  "navy": "unitedStates",
+  "born": "1890-07-26",
+  "ranks": [
+    {
+      "rank": "rearAdmiral",
+      "from": "1942-04-01"
+    }
+  ],
+  "joins": {
+    "date": "1942-04-01",
+    "why": "Promoted to rear admiral; he had been captain of San Francisco, and became chief of staff to Ghormley"
+  },
+  "away": [
+    {
+      "from": "1942-04-01",
+      "until": "1942-10-18",
+      "why": "Chief of staff to Vice Admiral Ghormley, ashore"
+    }
+  ],
+  "commands": [
+    {
+      "from": "1942-10-18",
+      "until": "1942-11-13",
+      "command": "Task Group 67.4 (San Francisco)",
+      "flagship": "san-francisco"
+    }
+  ],
+  "aviator": false,
+  "died": {
+    "date": "1942-11-13",
+    "how": "Killed on the bridge of San Francisco in the First Naval Battle of Guadalcanal"
+  },
+  "traits": {
+    "aggression": 4,
+    "prudence": 2,
+    "nerve": 3
+  },
+  "sources": [
+    "Wikipedia, \"Daniel J. Callaghan\" (read 12 December 2026): born 26 July 1890; rear admiral April 1942; chief of staff to Ghormley from April 1942 until 18 October 1942; Task Group 67.4 with his flag in San Francisco on 13 November 1942, when he was killed on her bridge; criticised over his use of radar and his choice of flagship.",
+    "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
+  ],
+  "notes": "He took his column into point-blank range at night and fought it out: aggression 4, prudence 2. Days not on the page: rear admiral taken as 1 April 1942 (UNSURE)."
+}

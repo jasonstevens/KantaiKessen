@@ -24,17 +24,20 @@
   nearer), the one she is already on (so she doesn't swap with every salvo) and one fewer other ships are firing at.
 - **Solution.** It builds from 0.1 towards a cap over 150 seconds at short range by day, longer with range, at
   night (twice as long, 1.2 times with a gunnery radar), without a director (2.5 times) and for each other ship
-  firing on the same target. The cap is 0.85 by day, 0.6 at night and 0.75 with radar, a tenth more inside 6,000
-  yards, a quarter less in local control, and less with a short-handed crew. It falls 0.015 a second while firer
+  firing on the same target, 1.4 times on a target lit by star shell, a searchlight or her own fires. The cap is
+  0.85 by day, 0.6 at night, and 0.75 with radar or on a lit target, a tenth more inside 6,000 yards, a quarter less in local control, and less with a short-handed crew. It falls 0.015 a second while firer
   or target turns faster than 0.3° a second, and each hit a ship takes shakes her own solution by 0.08.
 - **Salvoes** are fired by each turret that bears, at 40% of the gun's nominal rate, and land after the range
   table's time of flight. Each shell is drawn against the target's danger space: an aim error for the salvo
   (1.5% of the range with a perfect solution to 7.5% with none, in range; a fifth of that across the line) and
   each shell's own dispersion (0.6% and 0.2%). Of the shells that would hit on that geometry, 30% do by day and 25%
-  at night: the figure set against the hit rates recorded in action.
+  at night, 30% on a lit target: the figure set against the hit rates recorded in action.
 - **A hit** falls on the belt, deck, a turret, the upperworks or under water by the angle of fall and where
   along the hull it lands, and is checked against that armour with the range table's penetration at the striking
   angle (`applyShellHit` in `damage.ts`).
 - **Ammunition** is counted by turret, from the class's rounds a gun.
-- **Judgement, not record:** every figure above except the range tables. Secondary batteries, star shell,
-  searchlights and shore bombardment are not built.
+- **Star shell and searchlights** (12 December 2026) are fired and trained by each navy's practice by date or the
+  force's "Lights at night" order: star shell from main guns of 100 to 155 mm only, ten a gun
+  (`doc/simulation/engagements.md`, "The night action").
+- **Judgement, not record:** every figure above except the range tables. Secondary batteries (and their star shell)
+  and shore bombardment are not built.

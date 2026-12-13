@@ -1,0 +1,48 @@
+{
+  "name": "Raizō Tanaka",
+  "navy": "japan",
+  "born": "1892-04-27",
+  "ranks": [
+    {
+      "rank": "rearAdmiral",
+      "from": "1941-10-15"
+    },
+    {
+      "rank": "viceAdmiral",
+      "from": "1944-10-15"
+    }
+  ],
+  "away": [
+    {
+      "from": "1942-12-29",
+      "why": "Sent to Singapore, then Burma, out of favour"
+    }
+  ],
+  "commands": [
+    {
+      "from": "1941-09-26",
+      "until": "1942-08-25",
+      "command": "Destroyer Squadron 2 (Jintsu)",
+      "flagship": "jintsu"
+    },
+    {
+      "from": "1942-11-01",
+      "until": "1942-12-29",
+      "command": "Destroyer Squadron 2, the reinforcement runs to Guadalcanal (Naganami)",
+      "flagship": "naganami"
+    }
+  ],
+  "aviator": false,
+  "traits": {
+    "aggression": 5,
+    "prudence": 3,
+    "nerve": 5
+  },
+  "sources": [
+    "Wikipedia, \"Raizō Tanaka\" (read 12 December 2026): born 27 April 1892; rear admiral 15 October 1941, vice admiral 15 October 1944; Destroyer Squadron 2 from 26 September 1941 with Jintsu as flagship; his flag to Kagero from 25 August 1942; Naganami at Tassafaronga, 30 November 1942; removed on 29 December 1942.",
+    "The game's own scenario of 8 December 1941 (src/data/scenarios/1941-12-08/), whose force notes name the admiral and his flagship, from the sources listed there",
+    "The game's own scenario of 8 June 1942 (src/data/scenarios/1942-06-08/), whose force notes name the admiral and his flagship, from the sources listed there",
+    "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
+  ],
+  "notes": "The game reads his night actions with destroyers (Tassafaronga above all) as aggression 5, nerve 5. Kagero, his flagship between Jintsu and Naganami, is left out; Naganami is taken from 1 November 1942 (UNSURE)."
+}

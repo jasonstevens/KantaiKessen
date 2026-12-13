@@ -3,9 +3,10 @@ import { navyAt } from '../data/check.ts'
 import type { Navy, ShipType } from '../data/schema.ts'
 import type { Contact } from '../detect/contacts.ts'
 import { formTaskForce, sailTo } from '../logistics/convoy.ts'
-import { classOf } from '../logistics/fuel.ts'
+import { classOf, shipsById } from '../logistics/fuel.ts'
 import { SECONDS_PER_DAY } from '../logistics/supply.ts'
 import type { BaseState, ShipState, SimState, World } from '../state.ts'
+import { STANDARD_DOCTRINE, doctrineOf } from '../unit/admiral.ts'
 import type { Mission, Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, bearingDegrees, destination, distanceNmi } from '../world/geometry.ts'
 import { aims, basesNear, cruise, fitShips, nameOf, order, outfit, sail, standOff, take } from './theatre.ts'
@@ -38,10 +39,10 @@ const CONTEST_FROM_NMI = 1500
 const HUNT_STALE_SECONDS = 48 * 3600
 const HUNT_SECONDS = 8 * SECONDS_PER_DAY
 /**
- * The staff seeks battle with at least this share of the carriers reported: Nimitz sent three against four at
- * Midway, and two against what he took for three in the Coral Sea.
+ * The staff seeks battle with at least this share of the carriers reported (`STANDARD_DOCTRINE`); carriers already
+ * at sea go by their admiral's doctrine.
  */
-const SEEK_ODDS = 0.5
+const SEEK_ODDS = STANDARD_DOCTRINE.seekOdds
 /** A carrier force at sea turns for home from carriers it will not fight that are this near. */
 const REFUSE_NMI = 400
 /** Carriers striking a landing on one of their side's bases stand this far off it, for this long. */
@@ -62,8 +63,6 @@ const LANDING_TRANSPORTS = 3
 const REFUGE_NMI = 300
 /** Warning of a landing from the enemy's signals is acted on for this long. */
 const WARNING_SECONDS = 20 * SECONDS_PER_DAY
-/** A carrier force with fewer strike aircraft left than this goes home. */
-const FEWEST_STRIKERS = 12
 /** Carriers stand off their quarry at this share of their shortest-legged strike aircraft's radius, within these bounds. */
 const REACH_SHARE = 0.8
 const NEAREST_NMI = 120
@@ -177,7 +176,7 @@ function seek(state: SimState, world: World, side: Side, flies: Set<string>): vo
       const nmi = distanceNmi(taskForce.position, contact.position)
       const ours = weightOf(world, taskForce.shipIds, flies)
       if (nmi > HUNT_FROM_NMI || ours <= 0) continue
-      if (ours >= theirs * SEEK_ODDS) {
+      if (ours >= theirs * doctrineOf(state, world, taskForce).seekOdds) {
         order(state, world, taskForce, { kind: 'hunt', contactId: contact.id, home: mission.home, until, ...(mission.kind === 'hunt' && mission.base !== undefined && { base: mission.base }) }, `The staff has turned ${taskForce.name} against the carriers of contact ${contact.id}.`)
         taskForce.route = []
         sent = true
@@ -362,7 +361,10 @@ export function dayOfCarriers(state: SimState, world: World, side: Side): void {
  */
 export function hourOfHunt(state: SimState, world: World, taskForce: TaskForce, mission: Extract<Mission, { kind: 'hunt' }>, toHome: number): boolean {
   const left = strikers(state, world, taskForce)
-  if ((mission.until !== undefined && state.time >= mission.until) || left.count < FEWEST_STRIKERS) return true
+  const doctrine = doctrineOf(state, world, taskForce)
+  if ((mission.until !== undefined && state.time >= mission.until) || left.count < doctrine.fewestStrikers) return true
+  // An admiral who will take only so much damage brings his carriers home once one can't work her aircraft.
+  if (doctrine.damageLimit !== undefined && taskForce.shipIds.some(id => (shipsById(state).get(id)?.damage?.deckOutUntil ?? -Infinity) > state.time)) return true
   const steer = (to: Position, within: number): boolean => {
     const nmi = distanceNmi(taskForce.position, to)
     if (nmi <= within) {

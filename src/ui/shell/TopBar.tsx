@@ -18,6 +18,7 @@ interface TopBarProps {
   onCompression: (compression: number) => void
   /** How many contacts the side holds in sight now. */
   contactsHeld: number
+  onAdmirals: () => void
   onIntelligence: () => void
   onWar: () => void
   onAlertSettings: () => void
@@ -97,6 +98,7 @@ export function TopBar(props: TopBarProps) {
       </div>
       <span className="spacer" />
       <div className="bar-buttons" role="group" aria-label="This war">
+        <BarButton icon="admirals" name="Admirals" line="Your flag officers: who commands what, and each one's directive, record and character." page="admirals" guide="admirals" onClick={props.onAdmirals} />
         <BarButton icon="binoculars" name={`Intelligence${props.contactsHeld > 0 ? ` (${props.contactsHeld})` : ''}`} line="Every enemy contact you hold, and those you have lost." page="intelligence" guide="intelligence" badge={props.contactsHeld} onClick={props.onIntelligence} />
         <BarButton icon="scales" name="War" line="The score against the historical record, and how the war ends." page="score" onClick={props.onWar} />
         <BarButton icon="bell" name="Alert settings" line="What each kind of event does to the clock: pause it, slow it, or just tell you." page="clock" onClick={props.onAlertSettings} />

@@ -1,0 +1,123 @@
+import type { SimTime } from './core/clock.ts'
+import type { AdmiralRank, Navy } from './data/schema.ts'
+import { shipRecord } from './data/ships.ts'
+import { shipsById } from './logistics/fuel.ts'
+import type { SimState, World } from './state.ts'
+import { type ActionRecord, type AdmiralState, type Directive, type Doctrine, RELIEVED_SECONDS, cannotCommand, commanderOf, doctrineFor } from './unit/admiral.ts'
+import type { Side } from './unit/taskForce.ts'
+
+/**
+ * What a side sees of its own admirals (`doc/admirals.md`): never the enemy's. Ships are given by name as well as
+ * id, and the enemy's ships on an admiral's record by name only where his side knew which she was.
+ */
+
+/** Where an admiral is. One per line, in name order. */
+export type AdmiralStatus =
+  | 'ashore'
+  | 'command'
+  | 'killed'
+  | 'leave'
+  | 'port'
+  | 'relieved'
+  | 'second'
+
+export interface AdmiralView {
+  id: string
+  name: string
+  navy: Navy
+  rank: AdmiralRank
+  rankSince: SimTime
+  status: AdmiralStatus
+  /** The task force his flag flies in, at sea. */
+  taskForceId?: number
+  taskForceName?: string
+  flagshipId?: string
+  flagshipName?: string
+  /** Where his flagship lies, when she is in port. */
+  baseId?: string
+  aviator: boolean
+  traits: { aggression: number; prudence: number; nerve: number }
+  strain: number
+  directive: Directive
+  /** What his traits and directive make of the staff's doctrine just now. */
+  doctrine: Doctrine
+  leave?: { until?: SimTime; why: string }
+  relieved?: SimTime
+  /** When he can next be given a command, if he was relieved lately. */
+  availableFrom?: SimTime
+  killed?: { time: SimTime; how: string }
+  /** Why he can't be given a command now, if he can't. */
+  cannotCommand?: string
+  record: {
+    daysAtSea: number
+    actions: (Omit<ActionRecord, 'lost' | 'sunk'> & { lost: string[]; sunk: string[] })[]
+    shipsLost: string[]
+  }
+  /** His commands as history had them, for the player to compare. */
+  history: { from: string; until?: string; command: string }[]
+  sources: string[]
+  notes?: string
+}
+
+/** The side's own admirals, the senior first. */
+export function admiralViews(state: SimState, world: World, side: Side): AdmiralView[] {
+  const ships = shipsById(state)
+  const name = (id: string): string => shipRecord(world.data, id)?.name ?? id
+  const views: AdmiralView[] = []
+  for (const admiral of state.admirals) {
+    if (admiral.side !== side) continue
+    const record = world.data.admirals[admiral.id]
+    if (!record) continue
+    const flagship = admiral.flagship === undefined ? undefined : ships.get(admiral.flagship)
+    const taskForce = flagship?.taskForceId === undefined ? undefined : state.taskForces.find(candidate => candidate.id === flagship.taskForceId)
+    const status = statusOf(state, admiral, taskForce !== undefined && commanderOf(state, taskForce) === admiral, taskForce !== undefined, flagship?.base !== undefined)
+    const cannot = cannotCommand(state, admiral)
+    views.push({
+      id: admiral.id,
+      name: record.name,
+      navy: record.navy,
+      rank: admiral.rank,
+      rankSince: admiral.rankSince,
+      status,
+      ...(taskForce && { taskForceId: taskForce.id, taskForceName: taskForce.name }),
+      ...(flagship && { flagshipId: flagship.id, flagshipName: name(flagship.id) }),
+      ...(flagship?.base !== undefined && { baseId: flagship.base }),
+      aviator: record.aviator,
+      traits: { ...record.traits },
+      strain: admiral.strain,
+      directive: { ...admiral.directive, objectives: [...admiral.directive.objectives] },
+      doctrine: doctrineFor(record, admiral),
+      ...(admiral.leave && { leave: { ...admiral.leave } }),
+      ...(admiral.relieved !== undefined && { relieved: admiral.relieved, availableFrom: admiral.relieved + RELIEVED_SECONDS }),
+      ...(admiral.killed && { killed: { ...admiral.killed } }),
+      ...(cannot !== undefined && { cannotCommand: cannot }),
+      record: {
+        daysAtSea: admiral.record.daysAtSea,
+        actions: admiral.record.actions.map(action => ({
+          engagementId: action.engagementId,
+          from: action.from,
+          ...(action.until !== undefined && { until: action.until }),
+          position: { ...action.position },
+          taskForceName: action.taskForceName,
+          lost: action.lost.map(name),
+          sunk: action.sunk.map(each => (each.named ? name(each.shipId) : 'An enemy ship')),
+        })),
+        shipsLost: admiral.record.shipsLost.map(name),
+      },
+      history: record.commands.map(command => ({ from: command.from, ...(command.until !== undefined && { until: command.until }), command: command.command })),
+      sources: [...record.sources],
+      ...(record.notes !== undefined && { notes: record.notes }),
+    })
+  }
+  const order: Record<AdmiralStatus, number> = { command: 0, second: 1, port: 2, ashore: 3, leave: 4, relieved: 5, killed: 6 }
+  const grade: Record<AdmiralRank, number> = { admiral: 0, viceAdmiral: 1, rearAdmiral: 2 }
+  return views.sort((a, b) => order[a.status] - order[b.status] || grade[a.rank] - grade[b.rank] || a.rankSince - b.rankSince || a.id.localeCompare(b.id))
+}
+
+function statusOf(state: SimState, admiral: AdmiralState, commands: boolean, atSea: boolean, inPort: boolean): AdmiralStatus {
+  if (admiral.killed) return 'killed'
+  if (admiral.leave) return 'leave'
+  if (admiral.relieved !== undefined && state.time - admiral.relieved < RELIEVED_SECONDS) return 'relieved'
+  if (atSea) return commands ? 'command' : 'second'
+  return inPort ? 'port' : 'ashore'
+}

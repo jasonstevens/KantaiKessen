@@ -1,0 +1,35 @@
+{
+  "name": "Tamon Yamaguchi",
+  "navy": "japan",
+  "born": "1892-08-17",
+  "ranks": [
+    {
+      "rank": "rearAdmiral",
+      "from": "1938-11-15"
+    }
+  ],
+  "commands": [
+    {
+      "from": "1940-11-01",
+      "until": "1942-06-05",
+      "command": "Carrier Division 2 (Hiryu)",
+      "flagship": "hiryu"
+    }
+  ],
+  "aviator": false,
+  "died": {
+    "date": "1942-06-05",
+    "how": "Went down with Hiryu at Midway"
+  },
+  "traits": {
+    "aggression": 5,
+    "prudence": 2,
+    "nerve": 4
+  },
+  "sources": [
+    "Wikipedia, \"Tamon Yamaguchi\" (read 12 December 2026): born 17 August 1892; rear admiral 15 November 1938; Carrier Division 2 from November 1940 with Hiryu as flagship; died on 5 June 1942 at Midway.",
+    "The game's own scenario of 8 December 1941 (src/data/scenarios/1941-12-08/), whose force notes name the admiral and his flagship, from the sources listed there",
+    "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
+  ],
+  "notes": "The game reads him from the general record, which has him pressing to strike at once at Midway: aggression 5, prudence 2. Not an aviator by training. Carrier Division 2 taken from 1 November 1940 (UNSURE day). His posthumous promotion is left out."
+}

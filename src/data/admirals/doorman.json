@@ -1,0 +1,34 @@
+{
+  "name": "Karel Doorman",
+  "navy": "netherlands",
+  "born": "1889-04-23",
+  "ranks": [
+    {
+      "rank": "rearAdmiral",
+      "from": "1940-05-16"
+    }
+  ],
+  "commands": [
+    {
+      "from": "1940-06-13",
+      "until": "1942-02-28",
+      "command": "The squadron at Surabaya, and from February 1942 the ABDA Combined Striking Force (De Ruyter)",
+      "flagship": "de-ruyter"
+    }
+  ],
+  "aviator": true,
+  "died": {
+    "date": "1942-02-28",
+    "how": "Went down with De Ruyter in the Battle of the Java Sea"
+  },
+  "traits": {
+    "aggression": 5,
+    "prudence": 2,
+    "nerve": 4
+  },
+  "sources": [
+    "Wikipedia, \"Karel Doorman\" (read 12 December 2026): born 23 April 1889; schout-bij-nacht (rear admiral) 16 May 1940; the squadron at Surabaya from 13 June 1940 in De Ruyter; the Combined Striking Force in early 1942; the Battle of the Java Sea, 27 February 1942, where he went down with De Ruyter; a qualified pilot from 1916.",
+    "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
+  ],
+  "notes": "He took an outnumbered force into the Japanese covering force and fought on through the night: aggression 5, prudence 2, nerve 4 (the game's reading of the general record)."
+}

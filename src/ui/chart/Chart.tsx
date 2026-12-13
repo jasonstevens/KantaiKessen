@@ -10,12 +10,14 @@ import { inChart } from '../../sim/world/extent.ts'
 import type { Position } from '../../sim/world/geometry.ts'
 import { formatPosition } from '../format.ts'
 import { drawChart } from './draw.ts'
+import { strikesMoving } from './strikes.ts'
 import { baseMarker, markerDistance } from './baseMarker.ts'
 import { type FineLand, type LandPiece, loadCoarseLand, loadFineLand } from './land.ts'
 import { onWebglRestored, webglMissing } from './globeGl.ts'
 import { type Relief, loadRelief } from './relief.ts'
 import { formatZoom, scaleBar } from './scaleBar.ts'
 import { type Camera, type ChartView, type Size, clampCamera, initialCamera, morphCamera, panBy, project, unproject, zoomAbout } from './projection.ts'
+import { type WheelGesture, wheelKind, zoomFactor } from './wheel.ts'
 import { tip } from '../help/tip.ts'
 
 interface ChartProps {
@@ -44,6 +46,11 @@ interface ChartProps {
   children?: ReactNode
   /** The war's time. */
   time: number
+  /**
+   * The clock as the view left it: when the view arrived by the page's clock, and how many seconds of the war pass in
+   * one of the page's (0 while paused). Strikes are carried on with it between views.
+   */
+  clock?: { at: number; rate: number }
   /** The side looking at the chart. */
   side: Side
   selectedId: number | undefined
@@ -73,6 +80,11 @@ const FOCUS_SCALE = 30
 const NIGHT_SCALE = 300
 /** How long the chart takes to morph between its projections. */
 const MORPH_MS = 900
+/** Strikes are drawn between views at this many seconds of the war a second or fewer, this often. */
+const ANIMATE_RATE = 60
+const ANIMATE_MS = 50
+/** The war's theatre tick: strikes are carried on no further than the next view. */
+const TICK_SECONDS = 60
 /** Where the browser keeps which projection the chart was last in. */
 const PROJECTION_KEY = 'kantai-kessen.projection'
 
@@ -83,6 +95,13 @@ function storedGlobe(): boolean {
   } catch {
     return true
   }
+}
+
+/** Safari's gesture event, which no other browser has and TypeScript's DOM doesn't know. */
+interface SafariGestureEvent extends UIEvent {
+  scale: number
+  clientX: number
+  clientY: number
 }
 
 export function Chart(props: ChartProps) {
@@ -141,6 +160,19 @@ export function Chart(props: ChartProps) {
     }
   }, [clearing])
   const drag = useRef<{ x: number; y: number; moved: boolean; from?: Position | undefined } | undefined>(undefined)
+  /** The war's time carried on since the view, while strikes are moving at a slow enough clock to need it. */
+  const [now, setNow] = useState<number>()
+  const clockAt = props.clock?.at ?? 0
+  const clockRate = props.clock?.rate ?? 0
+  // At a minute a second or slower the war steps less often than the eye wants: strikes are drawn twenty times a
+  // second between views. Faster, the views themselves come ten times a second.
+  const animating = layers.has('flights') && clockRate > 0 && clockRate <= ANIMATE_RATE && strikesMoving(flights, raids)
+  useEffect(() => {
+    if (!animating) return
+    const timer = window.setInterval(() => setNow(time + Math.min(TICK_SECONDS, ((performance.now() - clockAt) / 1000) * clockRate)), ANIMATE_MS)
+    return () => window.clearInterval(timer)
+  }, [animating, time, clockAt, clockRate])
+  const drawnNow = animating && now !== undefined && now >= time ? now : time
   /** The line last measured: it stays until another is drawn or the ruler is put away. */
   const [ruler, setRuler] = useState<{ from: Position; to: Position }>()
   if (!measuring && ruler) setRuler(undefined)
@@ -236,7 +268,7 @@ export function Chart(props: ChartProps) {
     // The chart goes dark for a night action only close in, where it is one place's night.
     const close = view.camera.scale >= NIGHT_SCALE
     const night = close ? 1 - lightAt(time - (time % 300), { lat: view.camera.lat, lon: view.camera.lon }).daylight : 0
-    drawChart(context, { view, land: { coarse, fine }, relief, taskForces, battle, selectedShipId, night, bases, contacts, flights, raids, flotillas, nightSide: !close, time, side, selectedId, selectedContactId, selectedBaseId, layers, searches: props.searches, rings, weather: props.weather, weatherNext: props.weatherNext, ruler: ruler && reading && { ...ruler, reading }, clearAround: clearing && clearAt ? { ...clearAt, radius: props.clearRadius } : undefined }, pixelRatio)
+    drawChart(context, { view, land: { coarse, fine }, relief, taskForces, battle, selectedShipId, night, bases, contacts, flights, raids, flotillas, nightSide: !close, time, now: drawnNow, side, selectedId, selectedContactId, selectedBaseId, layers, searches: props.searches, rings, weather: props.weather, weatherNext: props.weatherNext, ruler: ruler && reading && { ...ruler, reading }, clearAround: clearing && clearAt ? { ...clearAt, radius: props.clearRadius } : undefined }, pixelRatio)
   })
 
 
@@ -260,14 +292,34 @@ export function Chart(props: ChartProps) {
     // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [focusKey])
 
-  // Wheel listeners that prevent the page scrolling can't be passive, which React's are.
+  // A trackpad's swipe pans and its pinch zooms; a mouse wheel zooms (`wheel.ts`). Wheel listeners that prevent the
+  // page scrolling can't be passive, which React's are.
   const wheel = useRef<(event: WheelEvent) => void>(undefined)
+  const gesture = useRef<WheelGesture | undefined>(undefined)
+  /** Safari's pinch, which comes as gesture events with a scale rather than as wheels, and the scale it was last at. */
+  const pinch = useRef<((event: SafariGestureEvent, phase: 'start' | 'change') => void) | undefined>(undefined)
+  const pinchScale = useRef(1)
   useEffect(() => {
     wheel.current = (event: WheelEvent) => {
       event.preventDefault()
       if (!view || !settled) return
+      const kind = wheelKind(event as WheelEvent & { wheelDeltaY?: number }, gesture.current)
+      gesture.current = { kind, at: event.timeStamp }
+      const from = latestCamera.current ?? view.camera
+      if (kind === 'pan') {
+        moveCamera(panBy(from, size, globe, -event.deltaX, -event.deltaY))
+        return
+      }
       const bounds = (event.currentTarget as HTMLCanvasElement).getBoundingClientRect()
-      const factor = Math.exp(-event.deltaY * 0.0015)
+      moveCamera(zoomAbout(from, size, globe, event.clientX - bounds.left, event.clientY - bounds.top, zoomFactor(kind, event.deltaY, event.deltaMode)))
+    }
+    pinch.current = (event: SafariGestureEvent, phase: 'start' | 'change') => {
+      event.preventDefault()
+      if (phase === 'start') pinchScale.current = 1
+      if (!view || !settled || phase === 'start' || !(event.scale > 0)) return
+      const bounds = (event.currentTarget as HTMLCanvasElement).getBoundingClientRect()
+      const factor = event.scale / pinchScale.current
+      pinchScale.current = event.scale
       moveCamera(zoomAbout(latestCamera.current ?? view.camera, size, globe, event.clientX - bounds.left, event.clientY - bounds.top, factor))
     }
   })
@@ -275,8 +327,16 @@ export function Chart(props: ChartProps) {
     const canvas = canvasRef.current
     if (!canvas) return
     const onWheel = (event: WheelEvent) => wheel.current?.(event)
+    const onGestureStart = (event: Event) => pinch.current?.(event as SafariGestureEvent, 'start')
+    const onGestureChange = (event: Event) => pinch.current?.(event as SafariGestureEvent, 'change')
     canvas.addEventListener('wheel', onWheel, { passive: false })
-    return () => canvas.removeEventListener('wheel', onWheel)
+    canvas.addEventListener('gesturestart', onGestureStart, { passive: false })
+    canvas.addEventListener('gesturechange', onGestureChange, { passive: false })
+    return () => {
+      canvas.removeEventListener('wheel', onWheel)
+      canvas.removeEventListener('gesturestart', onGestureStart)
+      canvas.removeEventListener('gesturechange', onGestureChange)
+    }
   }, [])
 
   function positionAt(event: React.MouseEvent): Position | undefined {

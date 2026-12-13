@@ -6,7 +6,8 @@ import type { Side } from '../unit/taskForce.ts'
 import { type Position, bearingDegrees, destination, distanceNmi } from '../world/geometry.ts'
 import { lightAt } from '../world/sky.ts'
 import { weatherAt } from '../world/weather.ts'
-import { attackBase, attackTaskForce } from './attack.ts'
+import { attackBase } from './attack.ts'
+import { ATTACK_NMI, approach, beginAttack, stepAttack } from './strike.ts'
 import { type HomeInfo, available, cannotOperate, flightCount, fromWater, homeFields, homeInfo, homeKey, isAirborne, partsOf, squadronOf } from './squadrons.ts'
 import type { AirMission, Flight, FlightPart, FlightTarget, Home } from './types.ts'
 
@@ -324,7 +325,7 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
   }
   // Whether its home can work its aircraft matters only while they are aboard, taking off or coming down.
   const landing = isAirborne(flight) || flight.phase === 'landing'
-  const working = flight.phase !== 'outbound' && flight.phase !== 'onStation' && flight.phase !== 'formingUp'
+  const working = flight.phase !== 'outbound' && flight.phase !== 'onStation' && flight.phase !== 'formingUp' && flight.phase !== 'attacking'
   const types = working ? partsOf(state, world, flight).map(part => part.aircraft) : []
   const blocked = info ? types.map(aircraft => cannotOperate(state, world, info, aircraft, landing)).find(why => why !== undefined) : 'gone'
 
@@ -390,6 +391,7 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
     case 'formingUp': {
       if (info) flight.position = { ...info.position }
       if (state.time < (flight.phaseEnds ?? 0)) return
+      flight.departed = { position: { ...flight.position }, time: state.time }
       if (flight.search) fanOut(state, flight, flight.position)
       else if (flight.transferTo) {
         // A transfer makes its new home its own, and from there on is a flight coming back to it.
@@ -478,11 +480,9 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
       // Against ships: make for whatever of the enemy is in sight, else for where they were said to be.
       const found = sighted(state, flight)
       if (found) {
-        if (fly(flight, found.position, seconds) || distanceNmi(flight.position, found.position) < 3) {
-          attackTaskForce(state, world, flight, found)
-          flight.armed = false
-          turnHome(flight)
-        }
+        // Met by the force's fighters on the way in once it is seen coming; then in to attack (`strike.ts`).
+        approach(state, world, flight, found)
+        if (fly(flight, found.position, seconds) || distanceNmi(flight.position, found.position) < ATTACK_NMI) beginAttack(state, world, flight, found)
         return
       }
       if (fly(flight, target.position, seconds)) {
@@ -490,6 +490,10 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
         const at = target.position
         flight.waypoints = [45, 135, 225, 315, 45].map(bearing => destination(at, bearing, HUNT_LEG_NMI))
       }
+      return
+    }
+    case 'attacking': {
+      stepAttack(state, world, flight)
       return
     }
     case 'returning': {

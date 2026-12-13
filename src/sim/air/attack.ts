@@ -2,16 +2,17 @@ import { shipRecord } from '../data/ships.ts'
 import { applyBombHit, applyNearMiss, applyTorpedoHit, condition, modelOf } from '../combat/damage.ts'
 import { reliability } from '../combat/torpedo.ts'
 import { timeOfDate } from '../data/check.ts'
-import type { Aircraft, ShipClass, ShipType } from '../data/schema.ts'
+import type { Aircraft, ShipClass, ShipType, Torpedo } from '../data/schema.ts'
+import { stations } from '../combat/formation.ts'
 import { tell } from '../detect/messages.ts'
 import { hitLocks } from '../logistics/canal.ts'
 import { classOf, isUnderWay } from '../logistics/fuel.ts'
 import type { ShipState, SimState, World } from '../state.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
-import { distanceNmi } from '../world/geometry.ts'
-import { weatherAt } from '../world/weather.ts'
-import { EXPERIENCE_FACTOR, chance, flightCount, homeFields, homeKey, isAirborne, lose, partsOf, roll, sawAction } from './squadrons.ts'
-import type { Flight } from './types.ts'
+import { type Position, destination, distanceNmi } from '../world/geometry.ts'
+import { type Weather, weatherAt } from '../world/weather.ts'
+import { EXPERIENCE_FACTOR, chance, flightCount, homeFields, homeKey, isAirborne, lose, partsOf, roll, sawAction, squadronOf } from './squadrons.ts'
+import type { AttackKind, AttackSection, Flight, SectionRun, StrikeMeeting } from './types.ts'
 
 /** A fighter patrol meets a raid on what it covers within this far of it. */
 export const CAP_COVER_NMI = 25
@@ -143,9 +144,11 @@ const TARGET_VALUE: Record<ShipType, number> = {
   transport: 2,
 }
 
-interface Target {
+export interface Target {
   ship: ShipState
   shipClass: ShipClass
+  /** Where she is: on her station in her task force, or where she has steered to in action. */
+  position: Position
   knots: number
   value: number
   flak: { heavy: number; light: number }
@@ -196,98 +199,165 @@ function wreckAboard(state: SimState, shipId: string, share: number): void {
   }
 }
 
-/** A raid's aircraft attack ships, by sections of three: through their anti-aircraft fire, then each drop by its chance. */
-function attackShips(state: SimState, world: World, raid: Flight, targets: Target[], harried: boolean, stationary: boolean): AttackResult {
-  const result: AttackResult = { bombHits: 0, torpedoHits: 0, flakLost: 0, attacked: 0, hit: new Map() }
-  if (targets.length === 0) return result
-  const context = { state, world }
-  let heavyAll = 0
-  for (const target of targets) heavyAll += target.flak.heavy
-  const weather = weatherAt(state.seed, state.time, raid.position)
+/** The bomb or torpedo a section carries, and how it attacks with it. */
+function weaponOf(world: World, aircraft: Aircraft, stationary: boolean): { kind: AttackKind; torpedo: Torpedo | undefined } {
+  const torpedo = !stationary && aircraft.torpedo !== undefined && aircraft.role !== 'flyingBoat' ? world.data.torpedoes[aircraft.torpedo] : undefined
+  return { kind: torpedo ? 'torpedo' : aircraft.role === 'diveBomber' ? 'dive' : 'level', torpedo }
+}
+
+/**
+ * A raid's attack broken into its sections of three, squadron by squadron, each with the moment it releases
+ * (`releaseAt`, by its kind and its place among its squadron's sections) and the bearing it comes in on.
+ * Fighters, and aircraft with nothing to drop, make no runs.
+ */
+export function planSections(state: SimState, world: World, raid: Flight, stationary: boolean, releaseAt: (kind: AttackKind, nth: number) => { at: number; from: number }): AttackSection[] {
+  const sections: AttackSection[] = []
   for (const part of partsOf(state, world, raid)) {
+    // Each squadron goes in on its own, alongside the others: its sections follow one another.
+    let nth = 0
     const { aircraft, squadron } = part
     if (aircraft.role === 'fighter' || (!aircraft.bombs && !aircraft.torpedo)) continue
     sawAction(state, squadron)
-    const torpedo = !stationary && aircraft.torpedo !== undefined && aircraft.role !== 'flyingBoat' ? world.data.torpedoes[aircraft.torpedo] : undefined
-    const dive = aircraft.role === 'diveBomber'
-    const level = !torpedo && !dive
+    const { kind } = weaponOf(world, aircraft, stationary)
     let left = part.count
     while (left > 0) {
-      const section = Math.min(3, left)
-      left -= section
-      const live = targets.filter(target => !target.ship.sunk)
-      if (live.length === 0) break
-      let total = 0
-      for (const target of live) total += target.value
-      let pick = roll(state) * total
-      const target = live.find(candidate => (pick -= candidate.value) < 0) ?? (live[0] as Target)
-      // Her own guns, and a share of her neighbours' heavy ones; level bombers fly above the light guns.
-      const fire = (level ? 0.5 * target.flak.heavy : target.flak.heavy + target.flak.light) + 0.3 * (heavyAll - target.flak.heavy) * (level ? 0.5 : 1)
-      const exposure = torpedo ? 1.5 : 1
-      const downed = lose(state, raid, [part.index], chance(state, section * Math.min(0.5, 1 - Math.exp((-fire * exposure) / 400)) * fragility(aircraft) * (0.5 + roll(state))))
-      result.flakLost += downed
-      const dropping = section - downed
-      result.attacked += dropping
-      // By its kind of attack, its crew, her size and how she can turn away, the fire it flew through and the cloud.
-      // A bomb dropped from height on a ship lying still hits about one time in fifty; on one under way, far fewer.
-      const base = torpedo ? 0.11 : dive ? 0.25 : target.knots < 1 ? 0.02 : 0.008
-      const size = clamp(target.shipClass.dimensions.lengthM / 240, 0.35, 1.2) * (target.shipClass.type === 'destroyer' ? 0.6 : 1)
-      const evading = level && target.knots < 1 ? 1 : target.knots >= 20 ? 1 : target.knots >= 8 ? 1.4 : 2
-      // A dive bomber is committed once it tips over, and comes down through a gap in the cloud; fire and cloud spoil it least.
-      const spoiled = (1 - Math.min(dive ? 0.25 : 0.4, fire / 150)) * (harried ? 0.85 : 1) * (1 - 0.4 * weather.cloud * (torpedo ? 0.3 : dive ? 0.6 : 1))
-      const each = Math.min(0.9, base * EXPERIENCE_FACTOR[squadron.experience] * size * evading * spoiled)
-      const drops = torpedo ? 1 : (aircraft.bombs?.count ?? 1)
-      for (let plane = 0; plane < dropping; plane++) {
-        if (target.ship.sunk) break
-        const entry = result.hit.get(target.ship.id) ?? { bombs: 0, torpedoes: 0 }
-        result.hit.set(target.ship.id, entry)
-        if (torpedo) {
-          if (roll(state) < each && roll(state) < reliability(torpedo, state.time)) {
-            applyTorpedoHit(context, target.ship, { along: 0.1 + 0.8 * roll(state), from: roll(state) < 0.5 ? 'port' : 'starboard', warheadKg: torpedo.warheadKg })
-            result.torpedoHits++
-            entry.torpedoes++
-          }
-          continue
-        }
-        // A dive bomber or a pattern lands one of its bombs, or none; the rest fall wide, and one now and then close alongside.
-        const bombKg = aircraft.bombs?.kg ?? 100
-        if (roll(state) < Math.min(0.9, each * (level ? drops : 1))) {
-          const carrier = target.shipClass.aircraft.flightDeck !== undefined
-          const aboard = carrier ? aircraftAboard(state, target.ship.id, target.ship.side) : 0
-          applyBombHit(context, target.ship, { bombKg, along: 0.05 + 0.9 * roll(state), level, aircraft: aboard })
-          if (carrier) wreckAboard(state, target.ship.id, 0.25)
-          result.bombHits++
-          entry.bombs++
-        } else if (roll(state) < 0.12) {
-          applyNearMiss(context, target.ship, bombKg, 0.05 + 0.9 * roll(state), roll(state) < 0.5 ? 'port' : 'starboard')
-        }
-      }
+      const count = Math.min(3, left)
+      left -= count
+      sections.push({ part: part.index, count, kind, ...releaseAt(kind, nth++) })
     }
+  }
+  return sections
+}
+
+/**
+ * One section goes in: it picks its ship among those afloat by her worth, flies through her fire and her
+ * neighbours', and each aircraft left drops by its chance. Undefined when there is nothing left afloat to attack.
+ */
+export function runSection(state: SimState, world: World, raid: Flight, section: AttackSection, targets: Target[], harried: boolean, stationary: boolean, weather: Weather): SectionRun | undefined {
+  const context = { state, world }
+  const squadron = squadronOf(state, raid.parts[section.part]?.squadronId ?? -1)
+  const aircraft = squadron && world.data.aircraft[squadron.aircraft]
+  if (!squadron || !aircraft) return undefined
+  const live = targets.filter(target => !target.ship.sunk)
+  if (live.length === 0) return undefined
+  let heavyAll = 0
+  for (const target of targets) heavyAll += target.flak.heavy
+  const { torpedo } = weaponOf(world, aircraft, stationary)
+  const dive = aircraft.role === 'diveBomber'
+  const level = !torpedo && !dive
+  let total = 0
+  for (const target of live) total += target.value
+  let pick = roll(state) * total
+  const target = live.find(candidate => (pick -= candidate.value) < 0) ?? (live[0] as Target)
+  // Her own guns, and a share of her neighbours' heavy ones; level bombers fly above the light guns.
+  const fire = (level ? 0.5 * target.flak.heavy : target.flak.heavy + target.flak.light) + 0.3 * (heavyAll - target.flak.heavy) * (level ? 0.5 : 1)
+  const exposure = torpedo ? 1.5 : 1
+  const downed = lose(state, raid, [section.part], chance(state, section.count * Math.min(0.5, 1 - Math.exp((-fire * exposure) / 400)) * fragility(aircraft) * (0.5 + roll(state))))
+  const dropping = section.count - downed
+  const run: SectionRun = { shipId: target.ship.id, position: { ...target.position }, fire, downed, dropped: dropping, bombHits: 0, torpedoHits: 0, nearMisses: 0, claimed: 0 }
+  // By its kind of attack, its crew, her size and how she can turn away, the fire it flew through and the cloud.
+  // A bomb dropped from height on a ship lying still hits about one time in fifty; on one under way, far fewer.
+  const base = torpedo ? 0.11 : dive ? 0.25 : target.knots < 1 ? 0.02 : 0.008
+  const size = clamp(target.shipClass.dimensions.lengthM / 240, 0.35, 1.2) * (target.shipClass.type === 'destroyer' ? 0.6 : 1)
+  const evading = level && target.knots < 1 ? 1 : target.knots >= 20 ? 1 : target.knots >= 8 ? 1.4 : 2
+  // A dive bomber is committed once it tips over, and comes down through a gap in the cloud; fire and cloud spoil it least.
+  const spoiled = (1 - Math.min(dive ? 0.25 : 0.4, fire / 150)) * (harried ? 0.85 : 1) * (1 - 0.4 * weather.cloud * (torpedo ? 0.3 : dive ? 0.6 : 1))
+  const each = Math.min(0.9, base * EXPERIENCE_FACTOR[squadron.experience] * size * evading * spoiled)
+  const drops = torpedo ? 1 : (aircraft.bombs?.count ?? 1)
+  for (let plane = 0; plane < dropping; plane++) {
+    if (target.ship.sunk) break
+    if (torpedo) {
+      if (roll(state) < each && roll(state) < reliability(torpedo, state.time)) {
+        applyTorpedoHit(context, target.ship, { along: 0.1 + 0.8 * roll(state), from: roll(state) < 0.5 ? 'port' : 'starboard', warheadKg: torpedo.warheadKg })
+        run.torpedoHits++
+      }
+      continue
+    }
+    // A dive bomber or a pattern lands one of its bombs, or none; the rest fall wide, and one now and then close alongside.
+    const bombKg = aircraft.bombs?.kg ?? 100
+    if (roll(state) < Math.min(0.9, each * (level ? drops : 1))) {
+      const carrier = target.shipClass.aircraft.flightDeck !== undefined
+      const aboard = carrier ? aircraftAboard(state, target.ship.id, target.ship.side) : 0
+      applyBombHit(context, target.ship, { bombKg, along: 0.05 + 0.9 * roll(state), level, aircraft: aboard })
+      if (carrier) wreckAboard(state, target.ship.id, 0.25)
+      run.bombHits++
+    } else if (roll(state) < 0.12) {
+      applyNearMiss(context, target.ship, bombKg, 0.05 + 0.9 * roll(state), roll(state) < 0.5 ? 'port' : 'starboard')
+      run.nearMisses++
+    }
+  }
+  return run
+}
+
+/** A raid's aircraft attack ships all at once, by sections of three: through their anti-aircraft fire, then each drop by its chance. */
+function attackShips(state: SimState, world: World, raid: Flight, targets: Target[], harried: boolean, stationary: boolean): AttackResult {
+  const result: AttackResult = { bombHits: 0, torpedoHits: 0, flakLost: 0, attacked: 0, hit: new Map() }
+  if (targets.length === 0) return result
+  const weather = weatherAt(state.seed, state.time, raid.position)
+  for (const section of planSections(state, world, raid, stationary, () => ({ at: state.time, from: 0 }))) {
+    const run = runSection(state, world, raid, section, targets, harried, stationary, weather)
+    if (run) addRun(result, run)
   }
   return result
 }
 
-function targetsOf(state: SimState, world: World, ships: ShipState[], knotsOf: (ship: ShipState) => number): Target[] {
+/** A section's run counted into a raid's totals. */
+export function addRun(result: AttackResult, run: SectionRun): void {
+  result.flakLost += run.downed
+  result.attacked += run.dropped
+  result.bombHits += run.bombHits
+  result.torpedoHits += run.torpedoHits
+  // A section that went in counts against its ship, hit or not, as the loop over each aircraft did.
+  if (run.dropped > 0) {
+    const entry = result.hit.get(run.shipId) ?? { bombs: 0, torpedoes: 0 }
+    entry.bombs += run.bombHits
+    entry.torpedoes += run.torpedoHits
+    result.hit.set(run.shipId, entry)
+  }
+}
+
+function targetsOf(state: SimState, world: World, ships: ShipState[], knotsOf: (ship: ShipState) => number, positionOf: (ship: ShipState) => Position): Target[] {
   return ships.flatMap(ship => {
     const shipClass = classOf(world.data, ship.id)
     if (!shipClass || ship.sunk) return []
     const found = modelOf(world.data, ship.id)
     const limit = found && ship.damage ? condition(shipClass, found.model, ship.damage).maxSpeedKnots : Infinity
     const finished = ship.damage?.abandoned !== undefined
-    return [{ ship, shipClass, knots: Math.min(knotsOf(ship), limit), value: TARGET_VALUE[shipClass.type] * (finished ? 0.1 : 1), flak: finished ? { heavy: 0, light: 0 } : flakOf(world, shipClass, ship.side, state.time) }]
+    return [{ ship, shipClass, position: positionOf(ship), knots: Math.min(knotsOf(ship), limit), value: TARGET_VALUE[shipClass.type] * (finished ? 0.1 : 1), flak: finished ? { heavy: 0, light: 0 } : flakOf(world, shipClass, ship.side, state.time) }]
   })
+}
+
+/** Where a ship of a task force is: where she has steered to in action, else on her station on its guide. */
+export function shipPosition(world: World, taskForce: TaskForce, ship: ShipState): Position {
+  if (ship.battle) return { ...ship.battle.position }
+  const station = stations(world.data, taskForce).find(each => each.shipId === ship.id)
+  if (!station) return { ...taskForce.position }
+  const along = station.ahead === 0 ? taskForce.position : destination(taskForce.position, station.ahead < 0 ? taskForce.heading + 180 : taskForce.heading, Math.abs(station.ahead))
+  return station.right === 0 ? { ...along } : destination(along, station.right < 0 ? taskForce.heading - 90 : taskForce.heading + 90, Math.abs(station.right))
+}
+
+/** The ships of a task force a strike can go for, as they are now: ships at sea work up to speed as a raid comes in, as far as their engines let them. */
+export function shipTargets(state: SimState, world: World, taskForce: TaskForce): Target[] {
+  const ships = taskForce.shipIds.flatMap(id => state.ships.find(ship => ship.id === id) ?? [])
+  const knots = isUnderWay(taskForce) ? taskForce.speedKnots : 0
+  return targetsOf(state, world, ships, ship => Math.max(ship.battle?.speedKnots ?? knots, 0.75 * (classOf(world.data, ship.id)?.machinery.maxSpeedKnots ?? 20)), ship => shipPosition(world, taskForce, ship))
 }
 
 /** What a strike says of itself, which is more than it did: claims ran well ahead of hits. */
 function claim(state: SimState, result: AttackResult, lost: number): string {
   const bombs = result.bombHits + chance(state, result.attacked * 0.06)
   const torpedoes = result.torpedoHits + chance(state, result.attacked * 0.03)
+  return claimText(bombs, torpedoes, lost)
+}
+
+/** A strike's claims as its report gives them. */
+export function claimText(bombs: number, torpedoes: number, lost: number): string {
   const claims = [bombs > 0 ? `${bombs} bomb hit${bombs === 1 ? '' : 's'}` : '', torpedoes > 0 ? `${torpedoes} torpedo hit${torpedoes === 1 ? '' : 's'}` : ''].filter(Boolean).join(' and ')
   return `Claims ${claims || 'no hits'}; ${lost} aircraft lost over the target.`
 }
 
 /** What the ships under a raid saw of it. */
-function suffered(world: World, result: AttackResult): string {
+export function suffered(world: World, result: AttackResult): string {
   const parts: string[] = []
   for (const [id, hits] of result.hit) {
     if (hits.bombs + hits.torpedoes === 0) continue
@@ -298,33 +368,42 @@ function suffered(world: World, result: AttackResult): string {
 }
 
 /** What the defending fighters did, for their side's report. */
-function fought(met: Interception): string {
+export function fought(met: { engaged: number; patrolLost: number }): string {
   return met.engaged > 0 ? `; ${met.engaged} of our fighters met them and ${met.patrolLost === 0 ? 'none were' : met.patrolLost === 1 ? '1 was' : `${met.patrolLost} were`} lost` : ''
 }
 
-/** A strike falls on a task force at sea. */
 /** The chance aircraft catch a submarine still on the surface: she dives as soon as she sees them. */
 const CAUGHT_SURFACED = 0.1
 
-export function attackTaskForce(state: SimState, world: World, raid: Flight, taskForce: TaskForce): void {
-  const before = flightCount(raid)
-  // Submarines dive as a raid comes in, and it has nothing to attack unless it catches one on the surface.
-  if (taskForce.shipIds.length > 0 && taskForce.shipIds.every(id => classOf(world.data, id)?.type === 'submarine') && roll(state) > CAUGHT_SURFACED) {
-    taskForce.submerged = true
-    raid.report = 'The submarine dived before the attack.'
-    tell(state, { side: raid.side, kind: 'strikeAttacked', position: { ...taskForce.position }, detail: raid.report, ...homeFields(raid.home) })
-    return
-  }
+/**
+ * Submarines dive as a raid comes in, and it has nothing to attack unless it catches one on the surface. True when
+ * the boats went down and the strike's attack is over before it began.
+ */
+export function divedAway(state: SimState, world: World, raid: Flight, taskForce: TaskForce): boolean {
+  if (taskForce.shipIds.length === 0 || !taskForce.shipIds.every(id => classOf(world.data, id)?.type === 'submarine') || roll(state) <= CAUGHT_SURFACED) return false
+  taskForce.submerged = true
+  raid.report = 'The submarine dived before the attack.'
+  tell(state, { side: raid.side, kind: 'strikeAttacked', position: { ...taskForce.position }, detail: raid.report, ...homeFields(raid.home) })
+  return true
+}
+
+/**
+ * A task force's fighter patrol meets a strike coming in on it: all of the patrol if the raid was seen in time, a
+ * share of it if not. Escorts hold off what they can, and the rest get among the bombers.
+ */
+export function meetRaid(state: SimState, world: World, raid: Flight, taskForce: TaskForce): StrikeMeeting {
+  const warned = raid.detected !== undefined
   const met = intercept(state, world, raid, patrolsOver(state, raid.side, taskForce.position))
-  const ships = taskForce.shipIds.flatMap(id => state.ships.find(ship => ship.id === id) ?? [])
-  // Ships at sea work up to speed as a raid comes in, as far as their engines let them.
-  const knots = isUnderWay(taskForce) ? taskForce.speedKnots : 0
-  const result = attackShips(state, world, raid, targetsOf(state, world, ships, ship => Math.max(ship.battle?.speedKnots ?? knots, 0.75 * (classOf(world.data, ship.id)?.machinery.maxSpeedKnots ?? 20))), met.harried, false)
+  return { time: state.time, position: { ...raid.position }, from: { ...taskForce.position }, warned, ...met }
+}
+
+/** Both sides' reports of a strike on a task force, once its last section has gone in. */
+export function reportAttack(state: SimState, world: World, raid: Flight, taskForce: TaskForce, result: AttackResult, claimed: { bombs: number; torpedoes: number }, before: number, met: StrikeMeeting | undefined): void {
   const lost = before - flightCount(raid)
-  raid.report = claim(state, result, lost)
+  raid.report = claimText(claimed.bombs, claimed.torpedoes, lost)
   const contact = state.contacts.find(candidate => candidate.side === raid.side && candidate.taskForceId === taskForce.id)
   tell(state, { side: raid.side, kind: 'strikeAttacked', position: { ...taskForce.position }, detail: raid.report, ...(contact && { contactId: contact.id }), ...homeFields(raid.home) })
-  tell(state, { side: taskForce.side, kind: 'airAttack', taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...taskForce.position }, detail: `${before} aircraft: ${suffered(world, result)}; ${lost} shot down${fought(met)}.` })
+  tell(state, { side: taskForce.side, kind: 'airAttack', taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...taskForce.position }, detail: `${before} aircraft: ${suffered(world, result)}; ${lost} shot down${met ? fought(met) : ''}.` })
 }
 
 /** A raid falls on a base: its airfield and the aircraft on it, or the ships lying there. */
@@ -337,7 +416,7 @@ export function attackBase(state: SimState, world: World, raid: Flight, baseId: 
   let detail: string
   if (what === 'ships') {
     const ships = state.ships.filter(ship => ship.base === baseId && !ship.sunk && ship.side !== raid.side)
-    const targets = targetsOf(state, world, ships, () => 0)
+    const targets = targetsOf(state, world, ships, () => 0, () => ({ ...record.position }))
     for (const target of targets) target.flak.heavy += BASE_FLAK / Math.max(1, targets.length)
     const result = attackShips(state, world, raid, targets, met.harried, true)
     raid.report = claim(state, result, before - flightCount(raid))

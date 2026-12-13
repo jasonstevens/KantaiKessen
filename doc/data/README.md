@@ -6,6 +6,7 @@ from GNB II's files. Rough counts:
 
 | Folder | One file per | About | Main fields |
 | --- | --- | --- | --- |
+| `admirals/` | flag officer | 23 | navy, grades by date, joining day, times away, commands and flagships, aviator, death, traits |
 | `classes/` | ship class | 250 | type, navy, size, speed, endurance, fuel, armour, mounts and arcs, torpedoes, aircraft, sensors, crew, turning, layout (machinery arrangement, magazines, bulkheads, torpedo defence), refits by date |
 | `ships/` | named ship | 1,900 | class, navy, commissioned, own refits, historical fate |
 | `guns/` | gun | 60 | calibre, shell, muzzle velocity, rate of fire, generated range table |

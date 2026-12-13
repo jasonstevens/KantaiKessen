@@ -1,0 +1,40 @@
+{
+  "name": "Nobutake Kondō",
+  "navy": "japan",
+  "born": "1886-09-25",
+  "ranks": [
+    {
+      "rank": "rearAdmiral",
+      "from": "1933-11-15"
+    },
+    {
+      "rank": "viceAdmiral",
+      "from": "1937-11-15"
+    },
+    {
+      "rank": "admiral",
+      "from": "1943-04-29"
+    }
+  ],
+  "commands": [
+    {
+      "from": "1941-09-01",
+      "until": "1943-08-09",
+      "command": "Second Fleet (Atago)",
+      "flagship": "atago"
+    }
+  ],
+  "aviator": false,
+  "traits": {
+    "aggression": 3,
+    "prudence": 3,
+    "nerve": 3
+  },
+  "sources": [
+    "Wikipedia, \"Nobutake Kondō\" (read 12 December 2026): born 25 September 1886; rear admiral 15 November 1933, vice admiral 15 November 1937, admiral 29 April 1943; Second Fleet 1 September 1941 to 9 August 1943.",
+    "The game's own scenario of 8 December 1941 (src/data/scenarios/1941-12-08/), whose force notes name the admiral and his flagship, from the sources listed there",
+    "The game's own scenario of 8 June 1942 (src/data/scenarios/1942-06-08/), whose force notes name the admiral and his flagship, from the sources listed there",
+    "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
+  ],
+  "notes": "The page makes no assessment of his handling: the standard 3 in each. His flagship Atago is from the scenario notes and the general record; the page does not name it."
+}

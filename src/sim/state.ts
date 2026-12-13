@@ -5,6 +5,7 @@ import type { Command } from './command.ts'
 import type { GameData } from './data/schema.ts'
 import type { Contact } from './detect/contacts.ts'
 import type { Message } from './detect/messages.ts'
+import type { AdmiralState } from './unit/admiral.ts'
 import type { Side, TaskForce } from './unit/taskForce.ts'
 import type { Position } from './world/geometry.ts'
 import type { LandMask } from './world/landMask.ts'
@@ -17,9 +18,11 @@ import type { LandMask } from './world/landMask.ts'
  * OpenStreetMap's coast in the harbours and straits, which moves routes and positions there; 22: fuel at sea, tows,
  * dry ships and rendezvous, and ships starting with their tanks as history had them; 23: ships in port at their
  * berths, and sunk or beached where they lie; 24: the wartime coast at Kure and Yokosuka, which moves the land mask
- * there); a save from another format is refused, not converted.
+ * there; 25: the line merged from GitHub, which numbered its own changes 16 to 18 apart from these: the admirals
+ * commanding task forces, the night action's light, fires and smoke, and strikes flown section by section with their
+ * meetings and attacks kept); a save from another format is refused, not converted.
  */
-export const STATE_FORMAT = 24
+export const STATE_FORMAT = 25
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {
@@ -60,6 +63,8 @@ export interface ShipState {
   /** Torpedoes in the tubes of each mount group and the reloads for it; unset until she first launches. */
   tubes?: number[]
   reloads?: number[]
+  /** Star shell left for her guns; unset until she first fires one (`combat/light.ts`). */
+  starShells?: number
   /** When the tubes will have been reloaded. */
   reloadAt?: SimTime
   /** The player has her conn: her helm, target and torpedoes are theirs. */
@@ -183,6 +188,16 @@ export interface ShipBattle {
   combingUntil?: SimTime
   /** Whether each enemy side can see her now. */
   seen?: boolean
+  /** Seen by radar alone: the enemy has her on a screen, not in sight. */
+  seenByRadar?: boolean
+  /** Lit at night by star shell, a searchlight or her own fires, so she is seen and ranged on as by day. */
+  lit?: boolean
+  /** The enemy ship her searchlight is trained on, while it is on. */
+  searchlight?: string
+  /** When she last switched her searchlight on: it is held a minute, then kept dark a while (`combat/light.ts`). */
+  searchlightAt?: SimTime
+  /** When she last fired star shell. */
+  starShellAt?: SimTime
 }
 
 /** A salvo in flight: an event, not an object. */
@@ -196,6 +211,31 @@ export interface Salvo {
   solution: number
   /** The target's heading when it was fired, to tell whether she has turned under it. */
   targetHeading: number
+  /** When it was fired, and where from, for its flight to be drawn. */
+  firedAt: SimTime
+  from: Position
+}
+
+/** A star shell, from when it is fired: it bursts over where it was aimed and burns under its parachute (`combat/light.ts`). */
+export interface StarShell {
+  side: Side
+  firerId: string
+  /** Where it bursts. */
+  position: Position
+  firedAt: SimTime
+  burstAt: SimTime
+  burnsOutAt: SimTime
+}
+
+/** A puff of smoke laid by a ship: it spreads as it drifts down the wind, and hides what is behind it from the eye. */
+export interface SmokePuff {
+  /** Where it was laid, and when; it drifts from there with the wind of that time. */
+  at: Position
+  laidAt: SimTime
+  until: SimTime
+  /** The way it drifts, in degrees true, and how fast. */
+  driftTo: number
+  driftKnots: number
 }
 
 export interface Torpedo {
@@ -300,6 +340,8 @@ export interface SimState {
   taskForces: TaskForce[]
   ships: ShipState[]
   bases: BaseState[]
+  /** The flag officers of both sides in the war so far, and what has become of them (`unit/admiral.ts`). */
+  admirals: AdmiralState[]
   /** What each side knows of the other's task forces. */
   contacts: Contact[]
   /** What each side has been told, the oldest first. */
@@ -315,6 +357,8 @@ export interface SimState {
   salvos: Salvo[]
   torpedoes: Torpedo[]
   effects: BattleEffect[]
+  starShells: StarShell[]
+  smoke: SmokePuff[]
   flotillas: FlotillaState[]
   /** What the human side's staff runs for it; the other side's staff runs everything. */
   staff: { convoys: boolean; operations: boolean; submarines: boolean }
@@ -349,5 +393,5 @@ export interface World {
 
 /** A new war with nothing in it yet. */
 export function createState(seed: number, startTime: SimTime): SimState {
-  return { format: STATE_FORMAT, seed, startTime, time: startTime, nextId: 1, random: {}, taskForces: [], ships: [], bases: [], contacts: [], messages: [], engagements: [], brokenOff: {}, salvos: [], torpedoes: [], effects: [], flotillas: [], staff: { convoys: true, operations: false, submarines: true }, airPool: { allies: 0, japan: 0 }, lastRaid: { allies: 0, japan: 0 }, squadrons: [], flights: [], airOrders: [], airDays: {}, log: [] }
+  return { format: STATE_FORMAT, seed, startTime, time: startTime, nextId: 1, random: {}, taskForces: [], ships: [], bases: [], admirals: [], contacts: [], messages: [], engagements: [], brokenOff: {}, salvos: [], torpedoes: [], effects: [], starShells: [], smoke: [], flotillas: [], staff: { convoys: true, operations: false, submarines: true }, airPool: { allies: 0, japan: 0 }, lastRaid: { allies: 0, japan: 0 }, squadrons: [], flights: [], airOrders: [], airDays: {}, log: [] }
 }

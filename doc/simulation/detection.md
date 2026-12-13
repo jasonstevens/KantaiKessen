@@ -30,6 +30,10 @@ Ships and bases sight ships; aircraft, submarines and intelligence come with the
 - **Levels.** Detected: that something is there, with a count that may be a third out. Classified (60% of the
   night range, or upperworks over the horizon): the types and the true count, course and speed. Identified (35% of
   the night range, 60% of the classified range by day): the ships by name.
+- **The glow of a night action** (12 December 2026). A force fighting at night (fired in the last five minutes, a
+  searchlight on, a ship burning, or star shell burning over it) is detected from 20 miles, the visibility allowing,
+  by a side that would not otherwise see it. In action, star shell, searchlights, fires and gun flashes light ships
+  up and smoke hides them from the eye (`doc/simulation/engagements.md`, "The night action").
 - **Radar** finds a large ship at its set's recorded range and a smaller one nearer, in any light or weather, and
   gives no more than detected. A ship has a set from the day it was fitted (`sensors` in her file).
 - **Contacts.** One per enemy task force per side, holding where it was last reported (off by up to 8% of the
@@ -39,4 +43,5 @@ Ships and bases sight ships; aircraft, submarines and intelligence come with the
   task force a contact is.
 - **Messages** (`src/sim/detect/messages.ts`): each side's last 400, kept in the save.
 - The figures that are judgement, not record: the heights and night sizes per type, the Allied 45%, the moon's
-  doubling, the shares for classifying and identifying, the position errors, and the 15 minutes and three days.
+  doubling, the shares for classifying and identifying, the position errors, the 15 minutes and three days, and the
+  glow's 20 miles and five minutes.

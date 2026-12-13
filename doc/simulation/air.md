@@ -86,8 +86,10 @@ Code in `src/sim/air/`; orders in `src/sim/command.ts` (`OrderSearch`, `OrderStr
 Not built, or simpler than the plan:
 
 - Anti-submarine patrols, long-range reconnaissance as its own mission, and transfers between homes.
-- Air attacks are resolved in one step on the theatre tick, not aircraft by aircraft inside the engagement, so a
-  ship's helm can't comb an air-dropped torpedo, and the conn has no part in an air attack.
+- An attack on ships at sea goes in section by section over minutes ("Strikes as they went in" below), but each
+  section's run is still one step at its moment, not aircraft by aircraft inside the engagement, so a ship's helm
+  can't comb an air-dropped torpedo and the conn has no part in an air attack. Raids on bases and on ships in harbour
+  are still one step.
 - A base's anti-aircraft guns are one figure for every base; `bases/` has none yet. Airfields have no capacity
   or stores.
 - Radar-directed interception is only the warned and unwarned shares above; there is no fighter direction by
@@ -96,6 +98,60 @@ Not built, or simpler than the plan:
 - Most of the land-based units that moved about the theatre after the opening days: "Air units that arrive" below
   has 79 of those that came into it.
 - Carriers don't turn into the wind to launch.
+
+## Strikes as they went in (12 December 2026)
+
+The user's call, 12 December 2026, of the concept "Strikes take off, form up, fly out and attack, with flak bursts and
+fighters, as a scene you can watch or skip": "C3 is a big yes, it's high priority." and "C1? And C3. Are the most
+simulation-y things that will change the game and make it really schmick." The model comes first: what the chart
+draws (`doc/interface.md`, "Strikes drawn") is what this does, as each side sees it.
+
+Until now a strike on ships at sea was one step: the patrol, the flak and every bomb at the moment it came within
+three miles. Now (`src/sim/air/strike.ts`):
+
+- **Out.** A flight keeps where and when it set out from over its home, once formed up (`Flight.departed`).
+- **The patrol meets it on the way in.** Once the raid has been seen coming (`Flight.detected`, as "Raid warning"
+  above) and is within the patrol's 25 miles of the force it has found, the patrol meets it there, all of it
+  warned, as "Interception" above. A raid never seen is met as it begins its attack, by 0.4 of the patrol. The
+  fight's arithmetic is unchanged; where, when, from where the patrol came out, how many met it and what each side
+  lost are kept (`Flight.met`).
+- **The attack.** At three miles the strike begins its attack and stays over the force. Each squadron goes in by
+  sections of three, each section at its own moment and from its own bearing; the squadrons go in side by side, as
+  at Midway, not one after another. A section's run (the force's fire, the drop, the hits) is worked out when its
+  moment comes, at the ships there are then, with the arithmetic of "Attacks" above unchanged. Between runs the
+  ships' fires and flooding go on and their damage control works. Once every section is through, or nothing is left
+  to go for, the strike turns for home and both sides' reports go out (`Flight.attack`).
+- **The moments** (`RELEASE`, judgement from the recorded attacks of 1942, from memory, UNSURE): dive bombers first
+  at two minutes, a section every 30 seconds after; level bombers at two and a half, every 15; torpedo bombers at
+  three, every 40. At Midway the three dive bomber squadrons came down on Kaga, Akagi and Soryu in about five
+  minutes, a squadron of seventeen in three or four; Hiryu's torpedo bombers went in at Yorktown over about three.
+- **The bearings** (judgement): torpedo bombers on either bow, 40 degrees off the force's heading, one section on
+  each in turn, so she can't turn away from both; dive bombers from the way the strike came, spread 20 degrees either
+  side; level bombers from the way it came.
+- **Claims** (judgement): each section's crews claim its hits and 0.09 more for each aircraft that went in, of its
+  own kind (bombs for bombers, torpedoes for torpedo bombers). Until now a strike claimed 0.06 false bomb hits and
+  0.03 false torpedo hits for each aircraft whatever it carried; the sum is the same. Raids on bases keep that.
+- **What each side sees** (`src/sim/air/strikeView.ts`): the side that flew the strike sees its own aircraft, the
+  fighters that met them, each section's run, the fire it flew through, what it lost and what its crews claim; the
+  side it fell on sees the raid come in, its own fighters' fight with what they brought down, and each run at its
+  own ships, with the hits they took. The side it fell on sees a raid over its ships, and for ten minutes after,
+  whether or not it was reported. Neither sees the other's true losses or hits beyond that. A raid's alert carries
+  the raid, so the chart can follow it.
+- The state's shape changed (a flight's phase "attacking", and what it keeps), so `STATE_FORMAT` is 16 and saves
+  from 15 are refused.
+
+On the four air benches, 200 seeds each against 200 before (`doc/verification.md`, "Air benches as run"), the
+results are within a seed's spread of what they were, except that at Midway a Japanese carrier is now more often
+left burning than sunk (0.67 sunk and 1.49 abandoned a seed, from 0.81 and 1.40): her damage control now has the
+minutes between hits. The first build, with each kind's sections one after another across the whole strike, brought
+Japan's carrier losses there down from 2.2 to 1.9; with the squadrons going in side by side they are 2.16.
+
+Not built in it:
+
+- Raids on bases and harbours are still one step, and drawn only as the raid.
+- Height plays no part: there is no patrol drawn down to the torpedo bombers, and nothing of the dive bombers
+  arriving unseen above it.
+- A ship's helm and the conn take no part in a run.
 
 ## Seaplanes, tenders and transfers (with step 3b)
 

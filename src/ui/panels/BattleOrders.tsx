@@ -4,6 +4,7 @@ import { FORMATIONS, type Formation } from '../../sim/unit/taskForce.ts'
 import type { ContactView, TaskForceView } from '../../sim/view.ts'
 import { formatBearing } from '../format.ts'
 import { describeEstimate } from '../intel/describe.ts'
+import { tip } from '../help/tip.ts'
 
 interface BattleOrdersProps {
   taskForce: TaskForceView
@@ -92,9 +93,21 @@ export function BattleOrders({ taskForce, contacts, time, onOrders, onLaunchTorp
           {held.map(contact => <option key={contact.id} value={contact.id}>Contact {contact.id}: {describeEstimate(contact.estimate)}</option>)}
         </select>
       </label>
+      <label className="field">
+        <span>Lights at night</span>
+        <select {...tip('Lights at night', { line: 'A target lit by searchlight or star shell is ranged on far better than one in the dark, and a ship showing a searchlight is seen from far off.' })} value={orders?.lights ?? ''} onChange={event => onOrders({ lights: event.target.value === '' ? null : (event.target.value as 'dark' | 'illuminate') })}>
+          <option value="">As its navy's doctrine</option>
+          <option value="illuminate">Illuminate: searchlights and star shell</option>
+          <option value="dark">Darken ship: show no light</option>
+        </select>
+      </label>
       <label className="check">
         <input type="checkbox" checked={orders?.holdFire ?? false} onChange={event => onOrders({ holdFire: event.target.checked })} />
         Hold fire
+      </label>
+      <label className="check">
+        <input type="checkbox" {...tip('Make smoke', { line: 'Its destroyers and escorts lay smoke, which hides from the eye, not from radar, what is behind it. A force fighting on its own makes smoke when it draws off.' })} checked={orders?.smoke ?? false} onChange={event => onOrders({ smoke: event.target.checked })} />
+        Make smoke
       </label>
       <div className="panel-buttons">
         <button type="button" onClick={onLaunchTorpedoes}>Launch torpedoes</button>

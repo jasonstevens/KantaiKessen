@@ -6,7 +6,8 @@ import type { Flight } from '../air/types.ts'
 import { nextRandom } from '../core/random.ts'
 import { timeOfDate } from '../data/check.ts'
 import type { GameData, ShipType } from '../data/schema.ts'
-import { classOf } from '../logistics/fuel.ts'
+import { GLOW_NMI, glowing } from '../combat/light.ts'
+import { classOf, shipsById } from '../logistics/fuel.ts'
 import type { SimState, World } from '../state.ts'
 import { SIDES, type Side, type TaskForce } from '../unit/taskForce.ts'
 import { type Position, destination, distanceNmi } from '../world/geometry.ts'
@@ -140,8 +141,11 @@ interface Sighting {
   flight?: Flight
 }
 
-/** The best any of a side's observers makes of an enemy task force just now, if any makes it out at all. */
-function sight(state: SimState, side: Side, observers: Observer[], target: TaskForce, types: ShipType[]): Sighting | undefined {
+/**
+ * The best any of a side's observers makes of an enemy task force just now, if any makes it out at all. `glow`: it is
+ * fighting by night, so its gunfire, searchlights, fires or star shell show from further than its ships would.
+ */
+function sight(state: SimState, side: Side, observers: Observer[], target: TaskForce, types: ShipType[], glow: () => boolean): Sighting | undefined {
   let best: Sighting | undefined
   let conditions: { light: ReturnType<typeof lightAt>; weather: ReturnType<typeof weatherAt> } | undefined
   for (const observer of observers) {
@@ -170,6 +174,7 @@ function sight(state: SimState, side: Side, observers: Observer[], target: TaskF
         by = 'radar'
       }
     }
+    if (!level && conditions.light.daylight < 0.5 && rangeNmi <= Math.min(GLOW_NMI, conditions.weather.visibilityNmi) && glow()) level = 'detected'
     if (level && (!best || LEVEL_RANK[level] > LEVEL_RANK[best.level] || (level === best.level && rangeNmi < best.rangeNmi))) best = { level, by, rangeNmi }
   }
   return best
@@ -185,6 +190,7 @@ function estimateOf(state: SimState, world: World, target: TaskForce, level: Con
 
 /** Works out what each side sights of the other, and keeps its contacts. */
 export function detect(state: SimState, world: World): void {
+  const ships = shipsById(state)
   for (const side of SIDES) {
     const observers = observersOf(state, world, side)
     for (const target of state.taskForces) {
@@ -192,7 +198,9 @@ export function detect(state: SimState, world: World): void {
       const types = Object.keys(typesOf(world.data, target)) as ShipType[]
       if (types.length === 0) continue
       // A boat that is down is not seen.
-      const sighting = target.submerged ? undefined : sight(state, side, observers, target, types)
+      let glows: boolean | undefined
+      const glow = (): boolean => (glows ??= glowing(state, target.shipIds.flatMap(id => ships.get(id) ?? []), target.position))
+      const sighting = target.submerged ? undefined : sight(state, side, observers, target, types, glow)
       let contact = state.contacts.find(candidate => candidate.side === side && candidate.taskForceId === target.id)
       if (!sighting) continue
       // An aircraft's report is out by its own navigation as well: more the further it has flown.

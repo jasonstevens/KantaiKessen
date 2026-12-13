@@ -1,0 +1,34 @@
+{
+  "name": "Leigh Noyes",
+  "navy": "unitedStates",
+  "born": "1885-12-15",
+  "ranks": [
+    {
+      "rank": "rearAdmiral",
+      "from": "1941-01-01"
+    }
+  ],
+  "joins": {
+    "date": "1942-03-01",
+    "why": "Came out to Pearl Harbor from Washington, where he had been Director of Naval Communications"
+  },
+  "commands": [
+    {
+      "from": "1942-06-01",
+      "until": "1942-09-15",
+      "command": "Task Force 18, later Task Force 61 (Wasp)",
+      "flagship": "wasp"
+    }
+  ],
+  "aviator": true,
+  "traits": {
+    "aggression": 3,
+    "prudence": 3,
+    "nerve": 3
+  },
+  "sources": [
+    "Wikipedia, \"Leigh Noyes\" (read 12 December 2026): born 15 December 1885; a rear admiral when the war began; Director of Naval Communications until February 1942; to Pearl Harbor in March 1942 as Halsey's shore administrator; Task Force 18 in June 1942 with his flag in Wasp; Wasp torpedoed (the page has 14 September 1942); then Naval Air Force, Pacific Fleet until October 1942; flight training completed in 1937.",
+    "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
+  ],
+  "notes": "The page makes no assessment of his character; the standard 3 in each. Days not on the page, each UNSURE: rear admiral taken as 1 January 1941; arrival 1 March 1942; Task Force 18 from 1 June 1942. Wasp was torpedoed on 15 September 1942 by the general record (the page says the 14th)."
+}

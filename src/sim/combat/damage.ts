@@ -5,6 +5,7 @@ import { tell } from '../detect/messages.ts'
 import { classOf } from '../logistics/fuel.ts'
 import type { Decision, DecisionKind, ShipDamage, ShipState, SimState, World } from '../state.ts'
 import type { Position } from '../world/geometry.ts'
+import { shipLost } from '../unit/admiral.ts'
 import { type Compartment, type CompartmentKind, type ShipModel, type SystemKind, shipModel } from './shipModel.ts'
 
 /**
@@ -219,6 +220,7 @@ export function sinkShip(context: Context, ship: ShipState, how: string): void {
   const contact = taskForce && state.contacts.find(candidate => candidate.taskForceId === taskForce.id && candidate.side !== ship.side && candidate.held)
   if (contact) ship.sunk.seen = true
   if (contact) tell(state, { side: contact.side, kind: 'enemyShipSunk', contactId: contact.id, position, detail: contact.level === 'identified' && record ? record.name : `A ship of contact ${contact.id}` })
+  shipLost(state, world, ship, taskForce, contact?.level === 'identified')
   if (taskForce) {
     taskForce.shipIds = taskForce.shipIds.filter(id => id !== ship.id)
     if (taskForce.shipIds.length === 0) {

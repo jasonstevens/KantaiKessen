@@ -1,0 +1,57 @@
+{
+  "name": "Chūichi Nagumo",
+  "navy": "japan",
+  "born": "1887-03-25",
+  "ranks": [
+    {
+      "rank": "rearAdmiral",
+      "from": "1935-11-15"
+    },
+    {
+      "rank": "viceAdmiral",
+      "from": "1939-11-15"
+    }
+  ],
+  "away": [
+    {
+      "from": "1942-11-11",
+      "why": "Sasebo and Kure naval districts, then the First Fleet and the Central Pacific Area Fleet ashore"
+    }
+  ],
+  "commands": [
+    {
+      "from": "1941-04-10",
+      "until": "1942-06-04",
+      "command": "First Air Fleet, the carrier striking force (Akagi)",
+      "flagship": "akagi"
+    },
+    {
+      "from": "1942-06-04",
+      "until": "1942-07-14",
+      "command": "First Air Fleet after Midway (Nagara)",
+      "flagship": "nagara"
+    },
+    {
+      "from": "1942-07-14",
+      "until": "1942-11-11",
+      "command": "Third Fleet (Shokaku)",
+      "flagship": "shokaku"
+    }
+  ],
+  "aviator": false,
+  "died": {
+    "date": "1944-07-06",
+    "how": "Took his own life on Saipan"
+  },
+  "traits": {
+    "aggression": 2,
+    "prudence": 4,
+    "nerve": 2
+  },
+  "sources": [
+    "Wikipedia, \"Chūichi Nagumo\" (read 12 December 2026): born 25 March 1887; rear admiral November 1935 (the text has the 1st, the table the 15th); vice admiral 15 November 1939; First Air Fleet 10 April 1941 to 14 July 1942, on the bridge of Akagi at Midway; Third Fleet 14 July to 11 November 1942; Sasebo, Kure, First Fleet, then the Central Pacific Area Fleet until his death on Saipan on 6 July 1944. A torpedo specialist, not an aviator, given the air fleet by seniority; hesitant at Midway.",
+    "The game's own scenario of 8 December 1941 (src/data/scenarios/1941-12-08/), whose force notes name the admiral and his flagship, from the sources listed there",
+    "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
+  ],
+  "notes": "Read as aggression 2, prudence 4, nerve 2. His flagships after Akagi, Nagara and Shokaku, are from the general record, not the page (UNSURE). His posthumous promotion to admiral is left out."
+}

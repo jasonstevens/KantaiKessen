@@ -81,12 +81,21 @@ export interface FireControl {
   othersFiring: number
   /** How well the guns and directors are manned, 1 with a whole crew. */
   crew: number
+  /**
+   * The target is lit at night, by star shell, a searchlight or her own fires: seen plainly enough to range on,
+   * better than in the dark, though the light flickers and shifts and is not daylight (`combat/light.ts`).
+   */
+  lit?: boolean
 }
+
+/** The best solution at night, and how much slower it builds than by day: in the dark, on a lit target, and by a radar that lays the guns. */
+const NIGHT_CAP = { dark: 0.6, lit: 0.75, radar: 0.75 }
+const NIGHT_SLOWER = { dark: 2, lit: 1.4, radar: 1.2 }
 
 /** The best solution to be had in the conditions. */
 export function solutionCap(control: FireControl, yards: number): number {
   const night = control.light.daylight < 0.5
-  let cap = night ? (control.radar ? 0.75 : 0.6) : 0.85
+  let cap = night ? Math.max(NIGHT_CAP.dark, control.lit ? NIGHT_CAP.lit : 0, control.radar ? NIGHT_CAP.radar : 0) : 0.85
   if (yards < 6000) cap += 0.1
   if (control.directors === 0) cap -= 0.25
   return cap * (0.5 + 0.5 * control.crew)
@@ -99,7 +108,8 @@ export function trackTarget(firer: ShipBattle, target: ShipBattle, control: Fire
     return
   }
   const night = control.light.daylight < 0.5
-  const seconds = SOLUTION_SECONDS * (1 + yards / 20000) * (night ? (control.radar ? 1.2 : 2) : 1) * (control.directors > 0 ? 1 : 2.5) * (1 + 0.25 * control.othersFiring)
+  const slower = Math.min(NIGHT_SLOWER.dark, control.lit ? NIGHT_SLOWER.lit : Infinity, control.radar ? NIGHT_SLOWER.radar : Infinity)
+  const seconds = SOLUTION_SECONDS * (1 + yards / 20000) * (night ? slower : 1) * (control.directors > 0 ? 1 : 2.5) * (1 + 0.25 * control.othersFiring)
   firer.solution = Math.min(solutionCap(control, yards), firer.solution + 1 / seconds)
 }
 

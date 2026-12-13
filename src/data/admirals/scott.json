@@ -1,0 +1,43 @@
+{
+  "name": "Norman Scott",
+  "navy": "unitedStates",
+  "born": "1889-08-10",
+  "ranks": [
+    {
+      "rank": "rearAdmiral",
+      "from": "1942-05-01"
+    }
+  ],
+  "joins": {
+    "date": "1942-05-01",
+    "why": "Promoted to rear admiral; he had commanded the cruiser Pensacola"
+  },
+  "commands": [
+    {
+      "from": "1942-08-07",
+      "until": "1942-09-01",
+      "command": "Fire support group, Guadalcanal and Tulagi"
+    },
+    {
+      "from": "1942-09-01",
+      "until": "1942-11-13",
+      "command": "Task Force 64 (San Francisco at Cape Esperance)",
+      "flagship": "san-francisco"
+    }
+  ],
+  "aviator": false,
+  "died": {
+    "date": "1942-11-13",
+    "how": "Killed on the bridge of Atlanta in the First Naval Battle of Guadalcanal"
+  },
+  "traits": {
+    "aggression": 4,
+    "prudence": 3,
+    "nerve": 4
+  },
+  "sources": [
+    "Wikipedia, \"Norman Scott (admiral)\" (read 12 December 2026): born 10 August 1889; rear admiral May 1942; fire support group at the Guadalcanal and Tulagi landings; Task Force 64 from September 1942; Cape Esperance, 11-12 October 1942, crossing the T; killed on 13 November 1942 on the bridge of Atlanta; a pugilistic officer who trained his force in night fighting.",
+    "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
+  ],
+  "notes": "Read as aggression 4 and nerve 4, prudence 3. Days not on the page, UNSURE: rear admiral taken as 1 May 1942; Task Force 64 from 1 September 1942. His flagship at Cape Esperance, San Francisco, is from the general record; the page does not name it (UNSURE)."
+}
