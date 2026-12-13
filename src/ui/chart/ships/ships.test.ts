@@ -3,6 +3,7 @@ import { readData } from '../../../sim/data/readData.ts'
 import { outlineOf } from '../../../sim/view.ts'
 import { paintOf } from '../paint.ts'
 import { departuresOf } from './departures.ts'
+import { generatedRecord } from './generated.ts'
 import { FITS, TRACED, tracedAt } from './records/index.ts'
 import { build } from './render.ts'
 import { coloursOf, recordOf } from './sprite.ts'
@@ -39,6 +40,29 @@ describe('the ships as drawn', () => {
         for (const [x0, x1, y0, y1] of departure.boxes) expect(x1 >= x0 && y1 >= y0, `${classId}: ${departure.what}`).toBe(true)
       }
     }
+  })
+
+  it('draws a likeness with the parts of her type', () => {
+    const likeness = (classId: string) => {
+      const shipClass = data.classes[classId]!
+      return generatedRecord({ type: shipClass.type, lengthM: shipClass.dimensions.lengthM, beamM: shipClass.dimensions.beamM, outline: outlineOf(data, shipClass) }).parts
+    }
+    // A submarine's conning tower about two fifths of her length from the bow, with its periscopes, and her deck gun.
+    const boat = likeness('tambor')
+    expect(boat.some(part => part.kind === 'block' && part.half?.some(([x]) => x > 55 && x < 65) && part.z >= 18)).toBe(true)
+    expect(boat.filter(part => part.kind === 'mast')).toHaveLength(2)
+    expect(boat.some(part => part.kind === 'gun')).toBe(true)
+    // An escort's funnel, foremast and depth charges.
+    const escort = likeness('type-c-escort')
+    expect(escort.filter(part => part.kind === 'funnel')).toHaveLength(1)
+    expect(escort.some(part => part.kind === 'mast' && part.legs.length === 2)).toBe(true)
+    expect(escort.some(part => part.kind === 'block' && part.rect && part.rect[0] < 1)).toBe(true)
+    // A freighter's masts and derricks; a tanker's funnel aft.
+    const freighter = likeness('liberty-ship')
+    expect(freighter.filter(part => part.kind === 'mast')).toHaveLength(3)
+    expect(freighter.filter(part => part.kind === 'jib').length).toBeGreaterThan(6)
+    const tanker = likeness('t2-tanker').find(part => part.kind === 'funnel')
+    expect(tanker?.oval?.[1]).toBeLessThan(15)
   })
 
   it('keeps a traced record under a class the data has', () => {

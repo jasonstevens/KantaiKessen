@@ -298,8 +298,19 @@ From 1,500 pixels to a degree every ship of the side's is drawn from above, to s
     length and beam (a merchant ship's fuller, a submarine's finer), each main turret at its recorded station
     with its barrels laid fore or aft, raised a step for each turret between it and her end, a carrier's flight
     deck to its recorded length and width with her lifts, guns of 75 mm and over outside the turrets along her
-    sides or centreline, torpedo mounts and catapults. **Her bridge, deckhouses, funnels, masts, a carrier's
-    island and every height are those of her type, not hers: the class data has none of them.**
+    sides or centreline, torpedo mounts and catapults. Round these the likeness lays out the parts of her type by
+    simple rules: a submarine's narrow casing, her conning tower's fairwater about two fifths of her length from
+    the bow with its bridge and two periscope standards, and her deck gun before it (a second abaft it); a
+    destroyer's, escort's or minelayer's forecastle back to a bridge just abaft her forward guns, a tripod
+    foremast, one funnel or two (two on a destroyer of 95 m or more or a minelayer of 110 m or more), a deckhouse
+    before her after guns, depth charge racks over the stern and throwers on the quarterdeck (a minelayer's mine
+    rails instead); a cargo ship's forecastle and poop, her house amidships with the bridge, funnel and boats, and
+    her wells with their hatches (three forward from 125 m), a mast between each two hatches and kingposts by the
+    house, each with its derricks; a tanker's bridge amidships, her engines, funnel and boats on the poop, the
+    catwalk joining them over her tank lids, and masts with hose derricks; a liner's (a transport of 150 m or more,
+    an armed merchant cruiser) long superstructure in tiers with boats along it and one funnel or two (two from
+    170 m). **Her bridge, deckhouses, funnels, masts, a carrier's island and every height are those of her type,
+    not hers: the class data has none of them** (a Clemson is drawn with two funnels, not her four).
   - An enemy ship is drawn from her plan only once she is identified; until then as her type.
   - Smaller than 24 pixels she is a plain hull in her deck's paint.
 - **Her paint** is her navy's for her kind of ship on the day (`src/ui/chart/paint.ts`; `doc/data/sources.md`,
