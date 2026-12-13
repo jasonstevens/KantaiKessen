@@ -1,8 +1,8 @@
 {
   "name": "Pago Pago",
   "position": {
-    "lat": -14.2801,
-    "lon": -170.691
+    "lat": -14.2763,
+    "lon": -170.6888
   },
   "owners": [
     {
@@ -18,12 +18,16 @@
       "lon": -170.66
     },
     {
-      "lat": -14.2918,
-      "lon": -170.6976
+      "lat": -14.2727,
+      "lon": -170.6794
     },
     {
-      "lat": -14.2801,
-      "lon": -170.691
+      "lat": -14.2747,
+      "lon": -170.6883
+    },
+    {
+      "lat": -14.2763,
+      "lon": -170.6888
     }
   ],
   "airfield": {
@@ -38,5 +42,6 @@
     "Dates of capture from the standard campaign histories (S. E. Morison, History of United States Naval Operations in World War II; S. W. Roskill, The War at Sea).",
     "Its oil and supplies are round figures from memory of the oil histories (the United States Strategic Bombing Survey's oil report among them), with no source open: UNSURE.",
     "Its entrance channel was traced on 13 December 2026 through the water GSHHG's full-resolution coast draws: the path from the seaward end that keeps furthest from the shore, simplified to a few legs, ending at its position."
-  ]
+  ],
+  "notes": "Its charted position falls on land in the land mask, so ships lie 480 metres off, at the nearest open water."
 }

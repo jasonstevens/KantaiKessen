@@ -124,3 +124,38 @@ test('a staff officer\'s note comes the first time a kind of thing happens, and 
   await note.getByRole('button', { name: 'Dismiss note' }).click()
   await expect(page.locator('.log-strip').getByRole('note')).toHaveCount(0)
 })
+
+test('the Field Manual\'s credits name every outside source and its licence, and the chart names none', async ({ page }) => {
+  const world = loadWorld()
+  const state = airBenchState(world, 1, AIR_BENCHES.midway!)
+  state.human = 'allies'
+  await loadWar(page, state, 'allies', 'Midway')
+
+  // Nothing on the chart credits a source.
+  await expect(page.locator('main, body').first()).not.toContainText('OpenStreetMap')
+
+  await page.keyboard.press('?')
+  const manual = page.getByRole('dialog', { name: 'Field Manual' })
+  await manual.getByRole('navigation', { name: 'Pages' }).getByRole('button', { name: 'Credits' }).click()
+  await expect(manual.getByRole('heading', { name: 'Credits', level: 2 })).toBeVisible()
+  for (const text of [
+    '© OpenStreetMap contributors',
+    'Open Database License',
+    'GSHHG 2.3.7',
+    'GNU Lesser General Public License',
+    'ETOPO 2022',
+    'Natural Earth',
+    'Saira Extra Condensed',
+    'SIL Open Font License 1.1',
+    'Chongxi Small Seal',
+    'Creative Commons Attribution-NoDerivatives 3.0 Taiwan',
+  ]) {
+    await expect(manual).toContainText(text)
+  }
+  await expect(manual.getByRole('link', { name: 'OpenStreetMap' })).toHaveAttribute('href', 'https://www.openstreetmap.org/copyright')
+  // The notices the credits point to are served.
+  for (const path of ['world/osm/README.TXT', 'world/osm/LICENCE.TXT', 'world/coast/README.TXT', 'world/coast/LICENSE.TXT']) {
+    expect((await page.request.get(path)).ok(), path).toBe(true)
+  }
+  if (shots) await manual.screenshot({ path: `${shots}/help-credits.png` })
+})

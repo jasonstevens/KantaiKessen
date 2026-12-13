@@ -4,6 +4,11 @@ The user's rule: "Keep any data historical that can be, and only generate where 
 names its sources; this file describes each kind's source and how the files were made. Nothing is taken from Great
 Naval Battles II's files.
 
+The game credits every outside source it ships, with the credit and licence each asks for, in the Field Manual's
+Credits page (`src/ui/help/manual/Credits.tsx`; `doc/help.md`), and nowhere on the chart. A source added here that
+ships with the game (data, a picture, a typeface) gets a line there too. There is no star map: the stars behind the
+globe are a seeded random scatter (`src/ui/chart/space.ts`), so none is credited.
+
 ## Coastlines and the land mask
 
 - **Source** (13 December 2026; the user approved "a finer coastline close in, from GSHHG at full resolution, with
@@ -38,6 +43,8 @@ Naval Battles II's files.
     a bit for each 1/240° cell (a quarter of a nautical mile) of every coast block, land where the cell's centre is
     inside a polygon or the coast passes through it. 52,622 coast blocks, 3.9 MB.
 - The polar caps keep their own coast, Natural Earth's 1:50m ("The globe's polar caps" below).
+- In the harbours and straits fought over, OpenStreetMap's coast is drawn over GSHHG's close in, and the mask is
+  finer there ("The OpenStreetMap coast" below).
 - **Coasts of the 1970s and 80s, not of 1941** (a caution, not solved): the World Vector Shoreline shows land made
   since the war, so near some bases the coast drawn and sailed is not the wartime one. Those where it differs
   obviously, as far as can be told from the data and general knowledge (none of it checked against a 1941 chart):
@@ -76,6 +83,63 @@ Naval Battles II's files.
   moved to the nearest open water, most of them a few hundred metres, the furthest Russell Islands (2.7 nautical
   miles), Kilindini (1.9), Noemfoor (1.3), Wallis Island (1.2), Lingga Roads (1.1) and Bora Bora (1.0); each file's
   `notes` says how far.
+
+## The OpenStreetMap coast
+
+- **Source** (13 December 2026; the user asked for "targeted improvements" at "Pearl Harbour, Yokosuka, Tokyo Bay,
+  etc" and approved the plan, `doc/interface.md`, "The OpenStreetMap coast"): OpenStreetMap's land polygons as
+  processed from its coastline by osmdata.openstreetmap.de, "Land polygons", WGS84, large polygons split
+  (`osmdata.openstreetmap.de/download/land-polygons-split-4326.zip`, 932,807,602 bytes, served 12 December 2026),
+  the data as of 2026-12-11 19:00 UTC (its README). OpenStreetMap's coast is drawn from imagery and surveys of today,
+  to about 10 m.
+- **Licence:** the Open Database License 1.0 (© OpenStreetMap contributors). What was found (13 December 2026):
+  - The OSMF's attribution guideline allows a game to credit it on its credits page: "For video or computer games,
+    attribution can be provided either by a splash screen on application startup, in the game view, during gameplay,
+    on the credits page, in the menu, or in another suitable location." It asks for attribution to "OpenStreetMap",
+    made clear the data is under the ODbL ("© OpenStreetMap contributors" is acceptable), linked to
+    openstreetmap.org/copyright. So the Field Manual's Credits page is the credit, and nothing is shown on the chart
+    (the user's wish).
+  - The built tiles and finer mask are a Derivative Database, publicly conveyed, so they are under the ODbL (4.4) with
+    its notice and text beside them (4.2): `public/world/osm/README.TXT` and `LICENCE.TXT` (the licence's text, kept
+    as `scripts/odbl-1.0.txt` for the builder). The builder, `scripts/buildOsmCoast.ts`, is the method of making them
+    from the data that 4.6 b asks to be offered; the data itself is free to download.
+  - What the chart draws from them is a Produced Work (4.3, 4.5 b), and is not under the ODbL.
+  - The OSMF's Collective Database guideline: an OSM dataset and another "will be considered independent (and thus
+    form a Collective Database rather than a Derivative Database) so long as the data used for a particular data
+    type is either all OSM or all non-OSM within the same regional cut". So inside each area every coast and mask
+    cell is OSM's and outside it none is, in separate files; GSHHG's files stay under the LGPL, and the two are
+    blended only as they are drawn.
+- **Made by:** `node scripts/buildOsmCoast.ts <directory with land_polygons.shp> <date of the data>` (12 seconds),
+  which reads the polygons in the areas (`AREAS`, 22 boxes on the mask's 1/12° grid), clips them to each, and
+  writes under `public/world/osm/`:
+  - `o/`: tiles of 1/4°, 623 of them, 3.1 million points, 12.8 MB (4.7 MB gzipped as served). Like GSHHG's tiles
+    (points on the grid of a hundred-thousandth of a degree, polygons reaching 0.002° past their side), but each
+    carries its coast as lines of its own, without the edges along the cuts where osmdata split its polygons, which
+    overlap. `index.json` lists them, the areas and the blend band.
+  - `land-mask.bin`: the land mask's finer level in the areas, 0.70 MB (`src/sim/world/landMask.ts`;
+    `doc/architecture.md`, "Land"): each area's blocks and cells worked out again from OSM's coast, and each cell the
+    coast passes through cut into 8 by 8 fine cells of 1/1920° (about 58 m), land where the fine cell's centre is in
+    a polygon or the coast passes through it. Water in an area not joined to the sea outside it (lakes, ponds, docks
+    behind locks, a canal past its locks) is written in as land, so what the first level shut stays shut.
+  - `README.TXT`, `LICENCE.TXT`.
+- **The whole chart at this level** (measured, not built: `--whole`): 197,847 tiles of 1/4°, 115 million points,
+  about 480 MB (about 180 MB gzipped), from the 933 MB download, in 26 seconds; against GSHHG's full level's 4,096
+  tiles, 6.9 million points and 29 MB.
+- **Channels traced again** (13 December 2026): all ten bases with a traced entrance (`channel`) lie in an area, so
+  the finer level decides their water. Each channel was traced again through OSM's water from its seaward end, the
+  path keeping furthest from the shore and simplified to a few straight legs, each clear of the mask. `build:land`
+  still opens them in GSHHG's level, which the finer level covers there.
+- **Bases moved with the finer level** (13 December 2026), from their charted position to the nearest open water with
+  room round it (each file's `notes` says how far): Osaka (130 m), Pago Pago (480 m), Pearl Harbor (170 m, the navy
+  yard's shore), Rekata Bay (460 m), the Shortlands (500 m) and the Treasury Islands (660 m).
+- **Post-war land** (as the GSHHG caution above, but nearer today): OSM's coast is today's, so it carries land made
+  since 1945 that GSHHG's 1970s coast did not. Conspicuous in the areas, checked against the mask: Kansai Airport,
+  Kobe's Port Island and airport and Osaka's Yumeshima and harbour fills; Tokyo Bay's Yokohama (Daikoku), Chiba
+  (Makuhari) and the rest of its reclaimed shores, and Hakkeijima off Yokosuka; Singapore's Changi Airport and east
+  coast, Tuas, and Johor's Forest City islands west of the Johor Strait; Manila Bay's reclaimed waterfront at Pasay;
+  Honolulu Airport's reef runway beside Pearl Harbor's entrance; San Diego's Harbor Island. None blocks a base, a
+  channel or a berth: every base is on open water, every channel is open (`pathfinding.test.ts`), and the reef
+  runway lies east of the entrance channel, which stays where it was.
 
 ## The sea floor and the heights of the land
 

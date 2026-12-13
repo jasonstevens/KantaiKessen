@@ -340,7 +340,7 @@ export function Chart(props: ChartProps) {
           if (!dragging || dragging.moved) return
           // Close in, a click picks a ship: one of the side's own first, then an enemy in sight.
           if (view && view.camera.scale >= BATTLE_SCALE) {
-            const ships = shipsShown(taskForces, bases, { coarse, fine })
+            const ships = shipsShown(taskForces, bases, { coarse, fine }, view)
             const own = markAt(event, ships.map(({ position }, index) => ({ id: index, position })))
             const picked = own === undefined ? undefined : ships[own]
             if (picked?.taskForce) {

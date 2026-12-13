@@ -1,6 +1,6 @@
 import { CHART_NORTH, CHART_WEST, fromChartLon } from './extent.ts'
 import { type Position, distanceNmi } from './geometry.ts'
-import { BLOCK_COLS, BLOCK_COUNT, BLOCK_ROWS, CELLS_PER_BLOCK, CELLS_PER_DEGREE, LAND_BLOCK, type LandMask, SEA_BLOCK, cellCol, cellIsLand, cellRow, coastCellIsLand, isLand, segmentIsClear } from './landMask.ts'
+import { BLOCK_COLS, BLOCK_COUNT, BLOCK_ROWS, CELLS_PER_BLOCK, CELLS_PER_DEGREE, FINE_IN_CELL, FINE_PER_CELL, FINE_PER_DEGREE, LAND_BLOCK, type LandMask, SEA_BLOCK, cellCol, cellIsCut, cellIsLand, cellRow, coastCellIsLand, cutCellOf, fineCellIsLand, fineCol, fineIsLand, fineRow, isLand, segmentIsClear } from './landMask.ts'
 
 /**
  * Routes are found over squares of sea in four sizes, so the open ocean is crossed in few steps and a channel under
@@ -9,16 +9,20 @@ import { BLOCK_COLS, BLOCK_COUNT, BLOCK_ROWS, CELLS_PER_BLOCK, CELLS_PER_DEGREE,
  * - an open square: 1/4° (three blocks by three, about 15 nautical miles), every block of it open sea;
  * - a sea block (1/12°, about five nautical miles) of a square that isn't open;
  * - a quad (1/48°, five cells by five, about a mile and a quarter) of a block with a coast in it, every cell of it sea;
- * - a sea cell (1/240°, a quarter of a nautical mile) of a block with a coast in it, in a quad that isn't all sea.
+ * - a sea cell (1/240°, a quarter of a nautical mile) of a block with a coast in it, in a quad that isn't all sea;
+ * - a sea fine cell (1/1920°, about 58 metres) of a cell cut again where OpenStreetMap's coast is the mask's
+ *   (`landMask.ts`).
  *
  * Each is a node at its own centre, joined to every node that touches it, side or corner, where the great circle
- * between the two centres is clear.
+ * between the two centres is clear. Squares are placed on the grid of fine cells.
  */
 const SQUARE_BLOCKS = 3
 const SQUARE_CELLS = SQUARE_BLOCKS * CELLS_PER_BLOCK
 const SQUARE_COLS = BLOCK_COLS / SQUARE_BLOCKS
 const SQUARE_ROWS = BLOCK_ROWS / SQUARE_BLOCKS
 const CELLS_IN_BLOCK = CELLS_PER_BLOCK * CELLS_PER_BLOCK
+const F = FINE_PER_CELL
+const BLOCK_FINE = CELLS_PER_BLOCK * F
 
 /** Node numbers: the open squares first, then the blocks, then each coast block's cells, then each coast block's quads. */
 const BLOCK_BASE = SQUARE_COLS * SQUARE_ROWS
@@ -35,6 +39,8 @@ let quadsMask: LandMask | undefined
 let quads: Uint16Array = new Uint16Array(0)
 /** The first quad's node number: after every coast block's cells. */
 let quadBase = 0
+/** The first fine cell's node number: after every coast block's quads. */
+let fineBase = 0
 
 function quadsFor(mask: LandMask): void {
   if (quadsMask === mask) return
@@ -56,6 +62,7 @@ function quadsFor(mask: LandMask): void {
   }
   quads = known
   quadBase = CELL_BASE + mask.coastBlocks.length * CELLS_IN_BLOCK
+  fineBase = quadBase + mask.coastBlocks.length * QUADS_IN_BLOCK
   quadsMask = mask
 }
 
@@ -81,8 +88,10 @@ function openSquaresOf(mask: LandMask): Uint8Array {
   return open
 }
 
-/** The node holding a cell, or -1 where the cell is land or off the chart. */
-function nodeAt(mask: LandMask, open: Uint8Array, col: number, row: number): number {
+/** The node holding a fine cell, by its column and row, or -1 where it is land or off the chart. */
+function nodeAt(mask: LandMask, open: Uint8Array, fcol: number, frow: number): number {
+  const col = Math.floor(fcol / F)
+  const row = Math.floor(frow / F)
   const blockCol = Math.floor(col / CELLS_PER_BLOCK)
   const blockRow = Math.floor(row / CELLS_PER_BLOCK)
   if (blockCol < 0 || blockCol >= BLOCK_COLS || blockRow < 0 || blockRow >= BLOCK_ROWS) return -1
@@ -95,14 +104,28 @@ function nodeAt(mask: LandMask, open: Uint8Array, col: number, row: number): num
   }
   const x = col - blockCol * CELLS_PER_BLOCK
   const y = row - blockRow * CELLS_PER_BLOCK
-  if (coastCellIsLand(mask, state, x, y)) return -1
   quadsFor(mask)
+  if (coastCellIsLand(mask, state, x, y)) {
+    const cut = cutCellOf(mask, state, x, y)
+    if (cut === -1) return -1
+    const fx = fcol - col * F
+    const fy = frow - row * F
+    if (fineIsLand(mask, cut, fx, fy)) return -1
+    return fineBase + cut * FINE_IN_CELL + fy * F + fx
+  }
   const quad = Math.floor(y / QUAD_CELLS) * QUADS_ACROSS + Math.floor(x / QUAD_CELLS)
   if ((((quads[state] as number) >> quad) & 1) === 1) return quadBase + state * QUADS_IN_BLOCK + quad
   return CELL_BASE + state * CELLS_IN_BLOCK + y * CELLS_PER_BLOCK + x
 }
 
-/** A node's square on the grid of cells: its north-west cell and how many cells it is across. */
+/** Where to look next along a node's ring after a fine cell of land: past its cell, unless its cell is cut. */
+function pastLand(mask: LandMask, fcol: number, frow: number, horizontal: boolean): number {
+  const at = horizontal ? fcol : frow
+  if (cellIsCut(mask, Math.floor(fcol / F), Math.floor(frow / F))) return at + 1
+  return (Math.floor(at / F) + 1) * F
+}
+
+/** A node's square on the grid of fine cells: its north-west fine cell and how many fine cells it is across. */
 interface NodeSquare {
   col: number
   row: number
@@ -111,28 +134,36 @@ interface NodeSquare {
 
 function squareOf(mask: LandMask, node: number, into: NodeSquare): NodeSquare {
   if (node < BLOCK_BASE) {
-    into.col = (node % SQUARE_COLS) * SQUARE_CELLS
-    into.row = Math.floor(node / SQUARE_COLS) * SQUARE_CELLS
-    into.size = SQUARE_CELLS
+    into.col = (node % SQUARE_COLS) * SQUARE_CELLS * F
+    into.row = Math.floor(node / SQUARE_COLS) * SQUARE_CELLS * F
+    into.size = SQUARE_CELLS * F
   } else if (node < CELL_BASE) {
     const block = node - BLOCK_BASE
-    into.col = (block % BLOCK_COLS) * CELLS_PER_BLOCK
-    into.row = Math.floor(block / BLOCK_COLS) * CELLS_PER_BLOCK
-    into.size = CELLS_PER_BLOCK
+    into.col = (block % BLOCK_COLS) * BLOCK_FINE
+    into.row = Math.floor(block / BLOCK_COLS) * BLOCK_FINE
+    into.size = BLOCK_FINE
   } else {
     quadsFor(mask)
-    if (node >= quadBase) {
+    if (node >= fineBase) {
+      const sub = (node - fineBase) % FINE_IN_CELL
+      const place = mask.cutCells[(node - fineBase - sub) / FINE_IN_CELL] as number
+      const cell = place % CELLS_IN_BLOCK
+      const block = mask.coastBlocks[(place - cell) / CELLS_IN_BLOCK] as number
+      into.col = ((block % BLOCK_COLS) * CELLS_PER_BLOCK + (cell % CELLS_PER_BLOCK)) * F + (sub % F)
+      into.row = (Math.floor(block / BLOCK_COLS) * CELLS_PER_BLOCK + Math.floor(cell / CELLS_PER_BLOCK)) * F + Math.floor(sub / F)
+      into.size = 1
+    } else if (node >= quadBase) {
       const quad = (node - quadBase) % QUADS_IN_BLOCK
       const block = mask.coastBlocks[(node - quadBase - quad) / QUADS_IN_BLOCK] as number
-      into.col = (block % BLOCK_COLS) * CELLS_PER_BLOCK + (quad % QUADS_ACROSS) * QUAD_CELLS
-      into.row = Math.floor(block / BLOCK_COLS) * CELLS_PER_BLOCK + Math.floor(quad / QUADS_ACROSS) * QUAD_CELLS
-      into.size = QUAD_CELLS
+      into.col = ((block % BLOCK_COLS) * CELLS_PER_BLOCK + (quad % QUADS_ACROSS) * QUAD_CELLS) * F
+      into.row = (Math.floor(block / BLOCK_COLS) * CELLS_PER_BLOCK + Math.floor(quad / QUADS_ACROSS) * QUAD_CELLS) * F
+      into.size = QUAD_CELLS * F
     } else {
       const cell = (node - CELL_BASE) % CELLS_IN_BLOCK
       const block = mask.coastBlocks[(node - CELL_BASE - cell) / CELLS_IN_BLOCK] as number
-      into.col = (block % BLOCK_COLS) * CELLS_PER_BLOCK + (cell % CELLS_PER_BLOCK)
-      into.row = Math.floor(block / BLOCK_COLS) * CELLS_PER_BLOCK + Math.floor(cell / CELLS_PER_BLOCK)
-      into.size = 1
+      into.col = ((block % BLOCK_COLS) * CELLS_PER_BLOCK + (cell % CELLS_PER_BLOCK)) * F
+      into.row = (Math.floor(block / BLOCK_COLS) * CELLS_PER_BLOCK + Math.floor(cell / CELLS_PER_BLOCK)) * F
+      into.size = F
     }
   }
   return into
@@ -140,8 +171,8 @@ function squareOf(mask: LandMask, node: number, into: NodeSquare): NodeSquare {
 
 function centreOf(square: NodeSquare): Position {
   return {
-    lat: CHART_NORTH - (square.row + square.size / 2) / CELLS_PER_DEGREE,
-    lon: fromChartLon(CHART_WEST + (square.col + square.size / 2) / CELLS_PER_DEGREE),
+    lat: CHART_NORTH - (square.row + square.size / 2) / FINE_PER_DEGREE,
+    lon: fromChartLon(CHART_WEST + (square.col + square.size / 2) / FINE_PER_DEGREE),
   }
 }
 
@@ -151,7 +182,7 @@ function nodePosition(mask: LandMask, node: number): Position {
   return centreOf(squareOf(mask, node, scratch))
 }
 
-/** The nodes touching a node, side or corner, found by walking the ring of cells round its square. */
+/** The nodes touching a node, side or corner, found by walking the ring of fine cells round its square. */
 function neighboursOf(mask: LandMask, open: Uint8Array, square: NodeSquare, into: number[]): void {
   into.length = 0
   const { col, row, size } = square
@@ -160,7 +191,7 @@ function neighboursOf(mask: LandMask, open: Uint8Array, square: NodeSquare, into
     for (let at = from; at <= to;) {
       const node = horizontal ? nodeAt(mask, open, at, fixed) : nodeAt(mask, open, fixed, at)
       if (node === -1) {
-        at++
+        at = Math.max(at + 1, horizontal ? pastLand(mask, at, fixed, true) : pastLand(mask, fixed, at, false))
         continue
       }
       if (!into.includes(node)) into.push(node)
@@ -179,10 +210,16 @@ function neighboursOf(mask: LandMask, open: Uint8Array, square: NodeSquare, into
 function canStep(mask: LandMask, from: NodeSquare, fromAt: Position, to: NodeSquare, toAt: Position): boolean {
   // Two squares of a size side by side are always clear: each is all sea, and the line between them stays in them.
   if (from.size === to.size && (from.col === to.col || from.row === to.row)) return true
-  if (from.size === 1 && to.size === 1) {
-    // Corner to corner must not squeeze between two cells of land.
-    return !cellIsLand(mask, from.col, to.row) && !cellIsLand(mask, to.col, from.row)
+  if (from.size === F && to.size === F) {
+    // Corner to corner must not squeeze between two cells of land (a cut cell counting as land).
+    return !cellIsLand(mask, from.col / F, to.row / F) && !cellIsLand(mask, to.col / F, from.row / F)
   }
+  if (from.size === 1 && to.size === 1) return !fineCellIsLand(mask, from.col, to.row) && !fineCellIsLand(mask, to.col, from.row)
+  // Two squares sharing a side, of any sizes: the grids nest, so the smaller's side lies within the larger's, and the
+  // line between their centres leaves the smaller through that side into the larger, all sea.
+  const besideAcross = (from.col + from.size === to.col || to.col + to.size === from.col) && Math.max(from.row, to.row) < Math.min(from.row + from.size, to.row + to.size)
+  const besideAlong = (from.row + from.size === to.row || to.row + to.size === from.row) && Math.max(from.col, to.col) < Math.min(from.col + from.size, to.col + to.size)
+  if (besideAcross || besideAlong) return true
   return segmentIsClear(mask, fromAt, toAt)
 }
 
@@ -234,6 +271,9 @@ class NodeHeap {
   }
 }
 
+/** The eight fine cells round one, side and corner. */
+const AROUND = [[-1, -1], [0, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [0, 1], [1, 1]] as const
+
 /** A place in mid-Pacific that is the open sea whatever the coastline data. */
 const OPEN_SEA: Position = { lat: 0, lon: -160 }
 
@@ -249,9 +289,9 @@ function openSeaOf(mask: LandMask, open: Uint8Array): Uint8Array {
   let joined = openSeas.get(mask)
   if (joined) return joined
   quadsFor(mask)
-  joined = new Uint8Array(quadBase + mask.coastBlocks.length * QUADS_IN_BLOCK)
+  joined = new Uint8Array(fineBase + mask.cutCells.length * FINE_IN_CELL)
   openSeas.set(mask, joined)
-  const seed = nodeAt(mask, open, cellCol(OPEN_SEA.lon), cellRow(OPEN_SEA.lat))
+  const seed = nodeAt(mask, open, fineCol(OPEN_SEA.lon), fineRow(OPEN_SEA.lat))
   if (seed === -1) return joined
   const square: NodeSquare = { col: 0, row: 0, size: 0 }
   const next: NodeSquare = { col: 0, row: 0, size: 0 }
@@ -261,6 +301,35 @@ function openSeaOf(mask: LandMask, open: Uint8Array): Uint8Array {
   while (queue.length > 0) {
     const node = queue.pop() as number
     squareOf(mask, node, square)
+    if (square.size === 1) {
+      // A fine cell, of which there are millions: its eight neighbours looked up directly, those in its own cut cell
+      // without leaving it.
+      const cut = (node - fineBase) >> 6
+      const fx = (node - fineBase) & 7
+      const fy = ((node - fineBase) >> 3) & 7
+      for (const [dx, dy] of AROUND) {
+        const x = fx + dx
+        const y = fy + dy
+        if (x >= 0 && x < F && y >= 0 && y < F) {
+          const inCell = fineBase + cut * FINE_IN_CELL + y * F + x
+          if (joined[inCell] || fineIsLand(mask, cut, x, y)) continue
+          if (dx !== 0 && dy !== 0 && (fineIsLand(mask, cut, x, fy) || fineIsLand(mask, cut, fx, y))) continue
+          joined[inCell] = 1
+          queue.push(inCell)
+          continue
+        }
+        const neighbour = nodeAt(mask, open, square.col + dx, square.row + dy)
+        if (neighbour === -1 || joined[neighbour]) continue
+        if (dx !== 0 && dy !== 0) {
+          squareOf(mask, neighbour, next)
+          const corner = next.size === 1 ? !fineCellIsLand(mask, square.col + dx, square.row) && !fineCellIsLand(mask, square.col, square.row + dy) : canStep(mask, square, centreOf(square), next, centreOf(next))
+          if (!corner) continue
+        }
+        joined[neighbour] = 1
+        queue.push(neighbour)
+      }
+      continue
+    }
     const at = centreOf(square)
     neighboursOf(mask, open, square, neighbours)
     for (const neighbour of neighbours) {
@@ -277,7 +346,7 @@ function openSeaOf(mask: LandMask, open: Uint8Array): Uint8Array {
 /** Whether a position is on water joined by sea to the open ocean. */
 export function isOpenSea(mask: LandMask, position: Position): boolean {
   const open = openSquaresOf(mask)
-  const node = nodeAt(mask, open, cellCol(position.lon), cellRow(position.lat))
+  const node = nodeAt(mask, open, fineCol(position.lon), fineRow(position.lat))
   return node !== -1 && openSeaOf(mask, open)[node] === 1
 }
 
@@ -313,6 +382,16 @@ interface Corridor {
 
 const allWaters = new WeakMap<LandMask, Waters>()
 
+/** Whether a coast block's cell is all land: a cut cell, part sea, is water to the sketch. */
+function solid(mask: LandMask, coast: number, x: number, y: number): boolean {
+  return coastCellIsLand(mask, coast, x, y) && cutCellOf(mask, coast, x, y) === -1
+}
+
+/** Whether a cell is all land, as `solid`, by its column and row. */
+function solidCell(mask: LandMask, col: number, row: number): boolean {
+  return cellIsLand(mask, col, row) && !cellIsCut(mask, col, row)
+}
+
 function watersOf(mask: LandMask): Waters {
   const known = allWaters.get(mask)
   if (known) return known
@@ -330,7 +409,7 @@ function watersOf(mask: LandMask): Waters {
     first[coast] = coasts.length
     let water = 0
     for (let seed = 0; seed < CELLS_IN_BLOCK; seed++) {
-      if (ofCell[coast * CELLS_IN_BLOCK + seed] !== 0 || coastCellIsLand(mask, coast, seed % CELLS_PER_BLOCK, Math.floor(seed / CELLS_PER_BLOCK))) continue
+      if (ofCell[coast * CELLS_IN_BLOCK + seed] !== 0 || solid(mask, coast, seed % CELLS_PER_BLOCK, Math.floor(seed / CELLS_PER_BLOCK))) continue
       water++
       let count = 0
       let sumCol = 0
@@ -350,9 +429,9 @@ function watersOf(mask: LandMask): Waters {
             const ny = y + dy
             if ((dx === 0 && dy === 0) || nx < 0 || nx >= CELLS_PER_BLOCK || ny < 0 || ny >= CELLS_PER_BLOCK) continue
             const neighbour = ny * CELLS_PER_BLOCK + nx
-            if (ofCell[coast * CELLS_IN_BLOCK + neighbour] !== 0 || coastCellIsLand(mask, coast, nx, ny)) continue
+            if (ofCell[coast * CELLS_IN_BLOCK + neighbour] !== 0 || solid(mask, coast, nx, ny)) continue
             // Corner to corner must not squeeze between two cells of land, as in `canStep`.
-            if (dx !== 0 && dy !== 0 && (coastCellIsLand(mask, coast, nx, y) || coastCellIsLand(mask, coast, x, ny))) continue
+            if (dx !== 0 && dy !== 0 && (solid(mask, coast, nx, y) || solid(mask, coast, x, ny))) continue
             ofCell[coast * CELLS_IN_BLOCK + neighbour] = water
             stack.push(neighbour)
           }
@@ -384,14 +463,15 @@ function watersOf(mask: LandMask): Waters {
 
 /** The sketch's node holding a cell: an open square, a sea block or a water (numbered from `CELL_BASE`), or -1 for land. */
 function sketchNodeAt(mask: LandMask, open: Uint8Array, waters: Waters, col: number, row: number): number {
-  const node = nodeAt(mask, open, col, row)
-  if (node < CELL_BASE) return node
-  // A quad or a cell of a coast block: the water its cell is in.
   const blockCol = Math.floor(col / CELLS_PER_BLOCK)
   const blockRow = Math.floor(row / CELLS_PER_BLOCK)
+  if (blockCol < 0 || blockCol >= BLOCK_COLS || blockRow < 0 || blockRow >= BLOCK_ROWS) return -1
   const coast = mask.blocks[blockRow * BLOCK_COLS + blockCol] as number
+  if (coast < 0) return nodeAt(mask, open, col * F, row * F)
+  // A cell of a coast block: the water it is in.
   const cell = (row - blockRow * CELLS_PER_BLOCK) * CELLS_PER_BLOCK + col - blockCol * CELLS_PER_BLOCK
-  return CELL_BASE + (waters.first[coast] as number) + (waters.ofCell[coast * CELLS_IN_BLOCK + cell] as number) - 1
+  const water = waters.ofCell[coast * CELLS_IN_BLOCK + cell] as number
+  return water === 0 ? -1 : CELL_BASE + (waters.first[coast] as number) + water - 1
 }
 
 function sketchPosition(mask: LandMask, waters: Waters, node: number): Position {
@@ -412,7 +492,10 @@ function sketchNeighbours(mask: LandMask, open: Uint8Array, waters: Waters, node
     return neighbour
   }
   if (node < CELL_BASE) {
-    const { col, row, size } = squareOf(mask, node, scratch)
+    squareOf(mask, node, scratch)
+    const col = scratch.col / F
+    const row = scratch.row / F
+    const size = scratch.size / F
     const other: NodeSquare = { col: 0, row: 0, size: 0 }
     function along(fixed: number, from: number, to: number, horizontal: boolean): void {
       for (let at = from; at <= to;) {
@@ -422,7 +505,7 @@ function sketchNeighbours(mask: LandMask, open: Uint8Array, waters: Waters, node
           continue
         }
         squareOf(mask, neighbour, other)
-        at = (horizontal ? other.col : other.row) + other.size
+        at = (horizontal ? other.col : other.row) / F + other.size / F
       }
     }
     along(row - 1, col - 1, col + size, true)
@@ -453,7 +536,7 @@ function sketchNeighbours(mask: LandMask, open: Uint8Array, waters: Waters, node
         const nx = x + dx
         const ny = y + dy
         if (nx >= 0 && nx <= edge && ny >= 0 && ny <= edge) continue
-        if (dx !== 0 && dy !== 0 && (cellIsLand(mask, col0 + nx, row0 + y) || cellIsLand(mask, col0 + x, row0 + ny))) continue
+        if (dx !== 0 && dy !== 0 && (solidCell(mask, col0 + nx, row0 + y) || solidCell(mask, col0 + x, row0 + ny))) continue
         const blockCol = Math.floor((col0 + nx) / CELLS_PER_BLOCK)
         const blockRow = Math.floor((row0 + ny) / CELLS_PER_BLOCK)
         const other = blockRow * BLOCK_COLS + blockCol
@@ -480,7 +563,7 @@ function sketchNeighbours(mask: LandMask, open: Uint8Array, waters: Waters, node
 /** The block in the middle of a node's square. */
 function middleBlock(square: NodeSquare): number {
   const half = Math.floor(square.size / 2)
-  return Math.floor((square.row + half) / CELLS_PER_BLOCK) * BLOCK_COLS + Math.floor((square.col + half) / CELLS_PER_BLOCK)
+  return Math.floor((square.row + half) / BLOCK_FINE) * BLOCK_COLS + Math.floor((square.col + half) / BLOCK_FINE)
 }
 
 /**
@@ -535,9 +618,9 @@ function sketch(mask: LandMask, open: Uint8Array, from: Position, to: Position):
     let across = 1
     if (node < CELL_BASE) {
       squareOf(mask, node, square)
-      firstCol = square.col / CELLS_PER_BLOCK
-      firstRow = square.row / CELLS_PER_BLOCK
-      across = square.size / CELLS_PER_BLOCK
+      firstCol = square.col / BLOCK_FINE
+      firstRow = square.row / BLOCK_FINE
+      across = square.size / BLOCK_FINE
     } else {
       const block = mask.coastBlocks[waters.coast[node - CELL_BASE] as number] as number
       firstCol = block % BLOCK_COLS
@@ -761,8 +844,8 @@ export function findRoute(mask: LandMask, from: Position, to: Position): Positio
   if (segmentIsClear(mask, from, to)) return [{ ...to }]
 
   const open = openSquaresOf(mask)
-  const start = nodeAt(mask, open, cellCol(from.lon), cellRow(from.lat))
-  const goal = nodeAt(mask, open, cellCol(to.lon), cellRow(to.lat))
+  const start = nodeAt(mask, open, fineCol(from.lon), fineRow(from.lat))
+  const goal = nodeAt(mask, open, fineCol(to.lon), fineRow(to.lat))
   if (start === -1 || goal === -1) return undefined
   // One end on the ocean and the other on a water shut in from it: no way between them.
   const joined = openSeaOf(mask, open)

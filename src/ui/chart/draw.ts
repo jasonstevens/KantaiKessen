@@ -14,7 +14,7 @@ import { drawStaffMark } from './staffMark.ts'
 import { type BaseMarker, baseMarker, baseNameOffset, markerOutlines, OUTLINE_WIDTH } from './baseMarker.ts'
 import { drawArt } from '../symbols/flagArt.ts'
 import { forceTitle } from '../panels/ShipList.tsx'
-import type { Land, LandPiece } from './land.ts'
+import type { Land, LandPiece, OsmInView } from './land.ts'
 import { type Relief, drawReliefFlat, reliefOnSphere } from './relief.ts'
 import { type SphereWeather, paintSphere } from './globeGl.ts'
 import { drawSpace } from './space.ts'
@@ -139,13 +139,14 @@ function landPaths(piece: LandPiece, key: string, projection: GeoProjection): { 
  * The land to draw and the level it is from: when zoomed in and settled, the tiles in view of the finest level the
  * zoom wants that has loaded there (`FineLand.inView`); otherwise the whole chart at low resolution.
  */
-function landInView(scene: ChartScene): { scale: string; pieces: readonly LandPiece[] } {
+function landInView(scene: ChartScene): { scale: string; pieces: readonly LandPiece[]; osm?: OsmInView } {
   const { view, land } = scene
   const coarse = { scale: 'coarse', pieces: land.coarse ? [land.coarse] : [] }
   if (!land.fine || (view.blend > 0 && view.blend < 1)) return coarse
   const centre: [number, number] = [chartLon(view.camera.lon), view.camera.lat]
   const fine = land.fine.inView(view.camera.scale, centre, view.blend >= 1 ? visibleArc(view) : mercatorReach(view))
-  return fine ? { scale: fine.level, pieces: fine.tiles } : coarse
+  if (!fine) return coarse
+  return fine.osm ? { scale: fine.level, pieces: fine.tiles, osm: fine.osm } : { scale: fine.level, pieces: fine.tiles }
 }
 
 /** How far from the centre of a Mercator view its furthest corner is, in degrees of arc. */
@@ -159,13 +160,121 @@ function mercatorReach(view: ChartView): number {
   return furthest / (Math.PI / 180)
 }
 
-/** The land on the flat chart: its relief through its shape, and its coast. On the sphere WebGL draws it (`globeGl.ts`). */
+/** The canvases the flat chart blends GSHHG's land and OpenStreetMap's on (`drawLandFlat`), made when first wanted. */
+let blendCanvases: { gshhg: HTMLCanvasElement; osm: HTMLCanvasElement; weight: HTMLCanvasElement; area: HTMLCanvasElement } | undefined
+
+function sized(canvas: HTMLCanvasElement, like: HTMLCanvasElement): CanvasRenderingContext2D {
+  if (canvas.width !== like.width || canvas.height !== like.height) {
+    canvas.width = like.width
+    canvas.height = like.height
+  }
+  const own = canvas.getContext('2d') as CanvasRenderingContext2D
+  own.setTransform(1, 0, 0, 1, 0, 0)
+  own.globalCompositeOperation = 'source-over'
+  own.globalAlpha = 1
+  own.clearRect(0, 0, canvas.width, canvas.height)
+  return own
+}
+
+/** A gradient's stops along a band, smoothed as `osmPlaceWeight`'s are. */
+function rampStops(gradient: CanvasGradient, from: number, to: number, rising: boolean): void {
+  for (let step = 0; step <= 8; step++) {
+    const t = step / 8
+    const eased = t * t * (3 - 2 * t)
+    gradient.addColorStop(from + (to - from) * t, `rgba(0, 0, 0, ${rising ? eased : 1 - eased})`)
+  }
+}
+
+/**
+ * How much of OpenStreetMap's coast is drawn at each pixel of the flat chart, as its alpha: 1 inside its areas,
+ * rising across the band inside each edge (`osmPlaceWeight` in `land.ts`; in Mercator an area is a rectangle).
+ */
+function osmWeights(like: HTMLCanvasElement, view: ChartView, osm: OsmInView, pixelRatio: number): HTMLCanvasElement {
+  const canvases = blendCanvases as NonNullable<typeof blendCanvases>
+  const weight = sized(canvases.weight, like)
+  for (const area of osm.areas) {
+    const northWest = project(view, { lat: area.north, lon: fromChartLon(area.west) })
+    const southEast = project(view, { lat: area.south, lon: fromChartLon(area.east) })
+    if (!northWest || !southEast) continue
+    const left = northWest.x * pixelRatio
+    const right = southEast.x * pixelRatio
+    const top = northWest.y * pixelRatio
+    const bottom = southEast.y * pixelRatio
+    if (right < 0 || left > like.width || bottom < 0 || top > like.height) continue
+    const middle = (area.north + area.south) / 2
+    const bandX = Math.min((right - left) / 2, ((right - left) * osm.blend) / (Math.cos(middle * (Math.PI / 180)) * (area.east - area.west)))
+    const inner = project(view, { lat: area.north - osm.blend, lon: fromChartLon(area.west) })
+    const bandY = Math.min((bottom - top) / 2, inner ? inner.y * pixelRatio - top : 0)
+    const own = sized(canvases.area, like)
+    const across = own.createLinearGradient(left, 0, right, 0)
+    rampStops(across, 0, bandX / (right - left), true)
+    rampStops(across, 1 - bandX / (right - left), 1, false)
+    own.fillStyle = across
+    own.fillRect(left, top, right - left, bottom - top)
+    own.globalCompositeOperation = 'destination-in'
+    const down = own.createLinearGradient(0, top, 0, bottom)
+    rampStops(down, 0, bandY / (bottom - top), true)
+    rampStops(down, 1 - bandY / (bottom - top), 1, false)
+    own.fillStyle = down
+    own.fillRect(left, top, right - left, bottom - top)
+    weight.drawImage(canvases.area, 0, 0)
+  }
+  return canvases.weight
+}
+
+/**
+ * The land on the flat chart: its relief through its shape, and its coast. On the sphere WebGL draws it (`globeGl.ts`).
+ * Where OpenStreetMap's coast is in view, GSHHG's land and OpenStreetMap's are each drawn whole on a canvas of their
+ * own and blended, by place and by zoom, before they are laid on the chart.
+ */
 function drawLandFlat(context: CanvasRenderingContext2D, scene: ChartScene, pixelRatio: number): void {
   const { key, projection } = unitProjection(scene.view)
   const { k, x, y } = placement(scene.view)
-  const paths = landInView(scene).pieces.map(piece => landPaths(piece, key, projection))
-  context.setTransform(pixelRatio * k, 0, 0, pixelRatio * k, pixelRatio * x, pixelRatio * y)
+  const inView = landInView(scene)
+  const paths = inView.pieces.map(piece => landPaths(piece, key, projection))
   const { relief } = scene
+  const transform = (own: CanvasRenderingContext2D): void => own.setTransform(pixelRatio * k, 0, 0, pixelRatio * k, pixelRatio * x, pixelRatio * y)
+  /** One coast's land with its relief, and its coast, on a canvas of its own. */
+  const layer = (own: CanvasRenderingContext2D, list: readonly { fill: Path2D; coast: Path2D }[]): void => {
+    transform(own)
+    own.fillStyle = COLOURS.land
+    for (const path of list) own.fill(path.fill)
+    if (relief) {
+      own.globalCompositeOperation = 'source-atop'
+      drawReliefFlat(own, relief, 'land', scene.view, pixelRatio)
+      own.globalCompositeOperation = 'source-over'
+      transform(own)
+    }
+    own.strokeStyle = COLOURS.coast
+    own.lineWidth = 1 / k
+    for (const path of list) own.stroke(path.coast)
+  }
+  const { osm } = inView
+  if (osm) {
+    blendCanvases ??= { gshhg: document.createElement('canvas'), osm: document.createElement('canvas'), weight: document.createElement('canvas'), area: document.createElement('canvas') }
+    const weights = osmWeights(context.canvas, scene.view, osm, pixelRatio)
+    const gshhg = sized(blendCanvases.gshhg, context.canvas)
+    layer(gshhg, paths)
+    gshhg.setTransform(1, 0, 0, 1, 0, 0)
+    gshhg.globalAlpha = osm.zoomWeight
+    gshhg.globalCompositeOperation = 'destination-out'
+    gshhg.drawImage(weights, 0, 0)
+    const own = sized(blendCanvases.osm, context.canvas)
+    layer(own, osm.tiles.map(piece => landPaths(piece, key, projection)))
+    own.setTransform(1, 0, 0, 1, 0, 0)
+    own.globalAlpha = osm.zoomWeight
+    own.globalCompositeOperation = 'destination-in'
+    own.drawImage(weights, 0, 0)
+    // Their sum is the blend: where one gives way the other comes in by as much.
+    gshhg.globalAlpha = 1
+    gshhg.globalCompositeOperation = 'lighter'
+    gshhg.drawImage(blendCanvases.osm, 0, 0)
+    context.setTransform(1, 0, 0, 1, 0, 0)
+    context.drawImage(blendCanvases.gshhg, 0, 0)
+    context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
+    return
+  }
+  transform(context)
   if (relief) {
     // The land's picture through the shape of the land: on a canvas of its own, where it is drawn only onto the
     // land already filled, and then laid on the chart.
@@ -178,14 +287,14 @@ function drawLandFlat(context: CanvasRenderingContext2D, scene: ChartScene, pixe
     own.setTransform(1, 0, 0, 1, 0, 0)
     own.globalCompositeOperation = 'source-over'
     own.clearRect(0, 0, scratch.width, scratch.height)
-    own.setTransform(pixelRatio * k, 0, 0, pixelRatio * k, pixelRatio * x, pixelRatio * y)
+    transform(own)
     own.fillStyle = COLOURS.land
     for (const path of paths) own.fill(path.fill)
     own.globalCompositeOperation = 'source-atop'
     drawReliefFlat(own, relief, 'land', scene.view, pixelRatio)
     context.setTransform(1, 0, 0, 1, 0, 0)
     context.drawImage(scratch, 0, 0)
-    context.setTransform(pixelRatio * k, 0, 0, pixelRatio * k, pixelRatio * x, pixelRatio * y)
+    transform(context)
   } else {
     context.fillStyle = COLOURS.land
     for (const path of paths) context.fill(path.fill)
@@ -207,7 +316,7 @@ function rgb(colour: string): [number, number, number] {
  */
 function drawTerrainOnSphere(context: CanvasRenderingContext2D, scene: ChartScene, weather: SphereWeather | undefined, pixelRatio: number): void {
   const { view, relief, land } = scene
-  const { scale, pieces } = landInView(scene)
+  const { scale, pieces, osm } = landInView(scene)
   paintSphere(context, view, {
     sea: relief ? reliefOnSphere(relief, 'sea', view, pixelRatio) : [],
     land: land.coarse ? {
@@ -216,6 +325,7 @@ function drawTerrainOnSphere(context: CanvasRenderingContext2D, scene: ChartScen
       scale,
       pieces,
       coastColour: rgb(COLOURS.coast),
+      ...(osm ? { osm: { pieces: osm.tiles, zoomWeight: osm.zoomWeight, areas: osm.areas, blend: osm.blend } } : {}),
     } : undefined,
     weather,
     poles: relief?.poles ?? [],

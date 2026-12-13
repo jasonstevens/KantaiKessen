@@ -4,12 +4,18 @@ import { showMe } from '../showMe.ts'
 import { isKey } from '../keys.ts'
 import { KeysTable } from '../KeysTable.tsx'
 import { MANUAL_CONTENT, type ManualShowMe } from './content.tsx'
+import { Credits } from './Credits.tsx'
 import { GROUP_LABELS, MANUAL_GROUPS, MANUAL_PAGES, MANUAL_PAGE_IDS, type ManualPageEntry, type ManualPageId } from './pages.ts'
 
-/** The manual's own pages of every game word and every key, after the others in its index. */
-export type ManualPlace = ManualPageId | 'glossary' | 'keys'
+/** The manual's own pages of every game word, every key and the game's credits, after the others in its index. */
+export type ManualPlace = ManualPageId | 'credits' | 'glossary' | 'keys'
 
-const REFERENCE_TITLES = { glossary: 'Glossary', keys: 'Keys' } as const
+const REFERENCE_TITLES = {
+  credits: 'Credits',
+  glossary: 'Glossary',
+  keys: 'Keys',
+} as const
+const REFERENCE_PLACES = ['glossary', 'keys', 'credits'] as const
 
 interface FieldManualProps {
   place: ManualPlace
@@ -49,7 +55,7 @@ export function FieldManual({ place, onPlace, folded, onFold, onClose }: FieldMa
   }, [folded])
 
   if (folded) {
-    const title = place === 'glossary' || place === 'keys' ? REFERENCE_TITLES[place] : MANUAL_PAGES[place].title
+    const title = place === 'credits' || place === 'glossary' || place === 'keys' ? REFERENCE_TITLES[place] : MANUAL_PAGES[place].title
     return (
       <div className="manual-tab" role="region" aria-label="Field Manual, folded">
         <button type="button" className="link" onClick={() => onFold(false)}>Field Manual · {title}</button>
@@ -121,7 +127,7 @@ export function FieldManual({ place, onPlace, folded, onFold, onClose }: FieldMa
           {!query && (
             <div>
               <h3>Reference</h3>
-              {(['glossary', 'keys'] as const).map(each => (
+              {REFERENCE_PLACES.map(each => (
                 <button key={each} type="button" className="manual-entry" aria-current={place === each ? 'page' : undefined} onClick={() => onPlace(each)}>{REFERENCE_TITLES[each]}</button>
               ))}
             </div>
@@ -129,7 +135,7 @@ export function FieldManual({ place, onPlace, folded, onFold, onClose }: FieldMa
           {query && pages.length === 0 && terms.length === 0 && <p className="hint">Nothing in the manual for “{query}”.</p>}
         </nav>
         <div ref={body} className="manual-page">
-          {place === 'glossary' ? <Glossary /> : place === 'keys' ? <Keys /> : <Page id={place} missing={missing?.place === place ? missing.item : undefined} onShow={show} onPlace={onPlace} />}
+          {place === 'credits' ? <Credits /> : place === 'glossary' ? <Glossary /> : place === 'keys' ? <Keys /> : <Page id={place} missing={missing?.place === place ? missing.item : undefined} onShow={show} onPlace={onPlace} />}
         </div>
       </div>
     </section>

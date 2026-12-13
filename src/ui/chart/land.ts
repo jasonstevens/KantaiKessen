@@ -6,7 +6,9 @@ import { MAX_SCALE } from './projection.ts'
 
 /**
  * The chart's land, from GSHHG (`doc/data/sources.md`, built by `scripts/buildLand.ts`): the whole chart at low
- * resolution in one file, and three finer levels in tiles, each tile loaded the first time it is looked at.
+ * resolution in one file, and three finer levels in tiles, each tile loaded the first time it is looked at. In the
+ * confined waters and main harbours, OpenStreetMap's coast over GSHHG's full level close in (`scripts/buildOsmCoast.ts`;
+ * `doc/interface.md`, "The OpenStreetMap coast"), blended into it at the areas' edges and as the zoom comes in.
  */
 
 interface LandShapes {
@@ -20,7 +22,7 @@ export interface LandPiece {
   coast: MultiLineString
 }
 
-export type CoastLevelName = 'i' | 'h' | 'f'
+export type CoastLevelName = 'i' | 'h' | 'f' | 'o'
 
 /** A tile of one of the finer levels: its level, its own box (without the overlap its polygons reach into) and its middle. */
 export interface LandTile extends LandPiece {
@@ -34,7 +36,7 @@ export interface LandTile extends LandPiece {
  * larger than the level's own smoothing (GSHHG's 1 km, 200 m and full), so the coast never steps visibly from one
  * level to the next. Below the first, the whole chart at low resolution (5 km) is drawn.
  */
-export const COAST_LEVELS: readonly { name: CoastLevelName; fromScale: number }[] = [
+export const COAST_LEVELS: readonly { name: Exclude<CoastLevelName, 'o'>; fromScale: number }[] = [
   { name: 'i', fromScale: 24 },
   { name: 'h', fromScale: 96 },
   { name: 'f', fromScale: 480 },
@@ -79,6 +81,70 @@ interface CoastIndex {
   levels: { name: CoastLevelName; tileDegrees: number; tiles: string[] }[]
 }
 
+/** An area of OpenStreetMap's coast: a box in chart longitude. */
+export interface OsmArea extends Box {
+  name: string
+}
+
+/** OpenStreetMap's coast's index (`public/world/osm/index.json`). */
+export interface OsmIndex {
+  tileDegrees: number
+  /** How far, in degrees, its tiles' polygons reach past their side, never past their area's. */
+  overlap: number
+  /** How far inside an area's edge, in degrees of arc, the chart blends GSHHG's coast into OpenStreetMap's. */
+  blend: number
+  areas: OsmArea[]
+  tiles: string[]
+}
+
+/**
+ * The zooms over which OpenStreetMap's coast comes in over GSHHG's, blended from none at the first to all at the
+ * second: from where GSHHG's and OpenStreetMap's coasts differ by a pixel or two, so the blend is gentle, to before
+ * ships are drawn to scale (`BATTLE_SCALE`), so they lie in the harbours as they are drawn.
+ */
+export const OSM_FROM = 700
+export const OSM_FULL = 1400
+
+/** How much of OpenStreetMap's coast is drawn at a zoom, from 0 to 1. */
+export function osmZoomWeight(scale: number): number {
+  return Math.max(0, Math.min(1, Math.log(scale / OSM_FROM) / Math.log(OSM_FULL / OSM_FROM)))
+}
+
+const smooth = (t: number): number => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t))
+
+/**
+ * How much of OpenStreetMap's coast is drawn at a place, in chart longitude, from 0 to 1: 1 within its areas, rising
+ * across a band inside each edge (`blend`, degrees of arc), 0 outside. The globe's shaders work it out the same way
+ * (`globeGl.ts`).
+ */
+export function osmPlaceWeight(areas: readonly Box[], blend: number, lon: number, lat: number): number {
+  let most = 0
+  const across = Math.cos(lat * (Math.PI / 180))
+  for (const area of areas) {
+    const x = (Math.min(lon - area.west, area.east - lon) * across) / blend
+    const y = Math.min(lat - area.south, area.north - lat) / blend
+    if (x <= 0 || y <= 0) continue
+    most = Math.max(most, smooth(x) * smooth(y))
+  }
+  return most
+}
+
+/** Whether a box lies wholly inside an area's part where only OpenStreetMap's coast is drawn. */
+function insideOsm(areas: readonly Box[], blend: number, box: Box): boolean {
+  return areas.some(area => {
+    const across = Math.cos(Math.max(Math.abs(box.south), Math.abs(box.north)) * (Math.PI / 180))
+    return box.west >= area.west + blend / across && box.east <= area.east - blend / across && box.south >= area.south + blend && box.north <= area.north - blend
+  })
+}
+
+/** OpenStreetMap's coast in view, with how much of it is drawn at the zoom. */
+export interface OsmInView {
+  tiles: LandTile[]
+  zoomWeight: number
+  areas: readonly OsmArea[]
+  blend: number
+}
+
 /** A tile's polygons as its file has them: each ring a flat list of longitude then latitude, with the outer ring's bounds. */
 interface TileRings {
   polygons: number[][][]
@@ -86,6 +152,9 @@ interface TileRings {
 }
 
 type TileSlot = { tile: LandTile; rings: TileRings; used: number } | 'loading' | 'missing'
+
+/** OpenStreetMap's tiles that wholly lie in one of its areas' boxes, or touch one: by key. */
+type OsmSlot = { tile: LandTile; rings: TileRings; used: number } | 'loading' | 'missing'
 
 /** The finer levels' tiles: which there are, those loaded, and the loading of those wanted. */
 export class FineLand {
@@ -97,17 +166,23 @@ export class FineLand {
   private readonly onArrival: () => void
   private readonly overlap: number
   private uses = 0
+  /** OpenStreetMap's coast: its index, and its tiles loaded or asked for. */
+  readonly osm: OsmIndex | undefined
+  private readonly osmTiles: Set<string>
+  private readonly osmSlots = new Map<string, OsmSlot>()
 
-  constructor(index: CoastIndex, base: string, onArrival: () => void) {
+  constructor(index: CoastIndex, base: string, onArrival: () => void, osm?: OsmIndex) {
     this.overlap = index.overlap
     for (const level of index.levels) this.levels.set(level.name, { tileDegrees: level.tileDegrees, tiles: new Set(level.tiles) })
     this.base = base
     this.onArrival = onArrival
+    this.osm = osm
+    this.osmTiles = new Set(osm?.tiles ?? [])
   }
 
   /** The finest level drawn at a zoom, or undefined below the first. */
-  static levelAt(scale: number): CoastLevelName | undefined {
-    let found: CoastLevelName | undefined
+  static levelAt(scale: number): Exclude<CoastLevelName, 'o'> | undefined {
+    let found: Exclude<CoastLevelName, 'o'> | undefined
     for (const level of COAST_LEVELS) if (scale >= level.fromScale) found = level.name
     return found
   }
@@ -146,7 +221,146 @@ export class FineLand {
    * whose tiles there all have. Undefined where none has, or below the first level: the whole chart's land is drawn.
    * The full level's are its tiles curved, in the pieces of them in view.
    */
-  inView(scale: number, centre: [number, number], reach: number): { level: CoastLevelName; tiles: LandTile[] } | undefined {
+  inView(scale: number, centre: [number, number], reach: number): { level: CoastLevelName; tiles: LandTile[]; osm?: OsmInView } | undefined {
+    const found = this.gshhgInView(scale, centre, reach)
+    if (!found || found.level !== 'f') return found
+    const osm = this.osmInView(scale, centre, reach)
+    if (!osm) return found
+    // Where only OpenStreetMap's coast is drawn, GSHHG's pieces wholly inside it are left out.
+    const tiles = osm.zoomWeight >= 1 ? found.tiles.filter(tile => !insideOsm(osm.areas, osm.blend, tile.box)) : found.tiles
+    return { level: found.level, tiles, osm }
+  }
+
+  /**
+   * OpenStreetMap's tiles in view once the zoom is past `OSM_FROM` and all of them there have loaded (those not yet
+   * loaded are asked for), so the coast changes once, whole; undefined until then, or where there are none.
+   */
+  private osmInView(scale: number, centre: [number, number], reach: number): OsmInView | undefined {
+    const osm = this.osm
+    if (!osm || scale < OSM_FROM) return undefined
+    const degrees = osm.tileDegrees
+    const half = degrees * 0.75
+    const latFrom = Math.max(CHART_SOUTH, centre[1] - reach - half)
+    const latTo = Math.min(CHART_NORTH, centre[1] + reach + half)
+    const widest = Math.max(Math.abs(latFrom), Math.abs(latTo))
+    const lonReach = widest >= 89 ? 180 : Math.min(180, (reach + half) / Math.cos(widest * (Math.PI / 180)))
+    const view: Box = { west: centre[0] - lonReach, east: centre[0] + lonReach, south: latFrom, north: latTo }
+    if (!osm.areas.some(area => area.west < view.east && area.east > view.west && area.south < view.north && area.north > view.south)) return undefined
+    const radians = (reach + half) * (Math.PI / 180)
+    const tiles: LandTile[] = []
+    let complete = true
+    const firstRow = Math.max(0, Math.floor((CHART_NORTH - latTo) / degrees))
+    const lastRow = Math.floor((CHART_NORTH - latFrom) / degrees)
+    const firstCol = Math.max(0, Math.floor((view.west - CHART_WEST) / degrees))
+    const lastCol = Math.floor((view.east - CHART_WEST) / degrees)
+    for (let row = firstRow; row <= lastRow; row++) {
+      for (let col = firstCol; col <= lastCol; col++) {
+        const key = `${col}-${row}`
+        if (!this.osmTiles.has(key)) continue
+        if (geoDistance([CHART_WEST + (col + 0.5) * degrees, CHART_NORTH - (row + 0.5) * degrees], centre) > radians) continue
+        const slot = this.osmSlot(key)
+        if (slot === 'missing') continue
+        if (slot === 'loading') {
+          complete = false
+          continue
+        }
+        slot.used = ++this.uses
+        tiles.push(slot.tile)
+      }
+    }
+    if (!complete || tiles.length === 0) return undefined
+    return { tiles, zoomWeight: osmZoomWeight(scale), areas: osm.areas, blend: osm.blend }
+  }
+
+  /** An OpenStreetMap tile's slot, asking for it the first time. */
+  private osmSlot(key: string): OsmSlot {
+    const slot = this.osmSlots.get(key)
+    if (slot) return slot
+    this.osmSlots.set(key, 'loading')
+    const [col, row] = key.split('-').map(Number) as [number, number]
+    const degrees = this.osm?.tileDegrees ?? 1
+    void fetch(`${this.base}world/osm/o/${key}.bin`)
+      .then(response => {
+        if (!response.ok) throw new Error(`${response.status}`)
+        return response.arrayBuffer()
+      })
+      .then(bytes => {
+        const { rings, lines } = readOsmTile(bytes)
+        const box = tileBox(degrees, col, row)
+        this.osmSlots.set(key, { tile: osmTile(rings.polygons, lines, box), rings, used: ++this.uses })
+        this.forgetOsm()
+        this.onArrival()
+      }, () => {
+        this.osmSlots.set(key, 'missing')
+        this.onArrival()
+      })
+    return 'loading'
+  }
+
+  private forgetOsm(): void {
+    const loaded: [string, number][] = []
+    for (const [key, slot] of this.osmSlots) if (typeof slot === 'object') loaded.push([key, slot.used])
+    if (loaded.length <= TILES_KEPT) return
+    loaded.sort((a, b) => a[1] - b[1])
+    for (const [key] of loaded.slice(0, loaded.length - TILES_KEPT)) this.osmSlots.delete(key)
+  }
+
+  /** The loaded OpenStreetMap tile with a place, in chart longitude, inside its own box, where that coast is drawn more than GSHHG's. */
+  osmTileAt(lon: number, lat: number): LandTile | undefined {
+    const osm = this.osm
+    if (!osm || osmPlaceWeight(osm.areas, osm.blend, lon, lat) < 0.5) return undefined
+    const slot = this.osmSlots.get(`${Math.floor((lon - CHART_WEST) / osm.tileDegrees)}-${Math.floor((CHART_NORTH - lat) / osm.tileDegrees)}`)
+    return typeof slot === 'object' ? slot.tile : undefined
+  }
+
+  /**
+   * The land's polygons as the chart draws it about a place, for laying ships out in a harbour: OpenStreetMap's tiles
+   * loaded over the box where that coast is drawn, and GSHHG's finest loaded tiles over it for the rest, each a list
+   * of polygons whose rings are flat lists of chart longitude and latitude; with a key that changes when they do.
+   */
+  ringsNear(box: Box): { osm: number[][][]; unknown: Box[]; areas: readonly Box[]; blend: number; gshhg: number[][][]; key: string } {
+    const osm: number[][][] = []
+    // OpenStreetMap's tiles with land in them not loaded yet (asked for here), where GSHHG's land stands in.
+    const unknown: Box[] = []
+    const keys: string[] = []
+    const index = this.osm
+    if (index) {
+      const degrees = index.tileDegrees
+      for (let row = Math.floor((CHART_NORTH - box.north) / degrees); row <= Math.floor((CHART_NORTH - box.south) / degrees); row++) {
+        for (let col = Math.floor((box.west - CHART_WEST) / degrees); col <= Math.floor((box.east - CHART_WEST) / degrees); col++) {
+          const key = `${col}-${row}`
+          if (!this.osmTiles.has(key)) continue
+          const slot = this.osmSlot(key)
+          if (typeof slot !== 'object') {
+            unknown.push(tileBox(degrees, col, row))
+            continue
+          }
+          osm.push(...slot.rings.polygons)
+          keys.push(`o${key}`)
+        }
+      }
+    }
+    const gshhg: number[][][] = []
+    for (const name of ['f', 'h', 'i'] as const) {
+      const level = this.levels.get(name)
+      if (!level) continue
+      let found = false
+      for (let row = Math.floor((CHART_NORTH - box.north) / level.tileDegrees); row <= Math.floor((CHART_NORTH - box.south) / level.tileDegrees); row++) {
+        for (let col = Math.floor((box.west - CHART_WEST) / level.tileDegrees); col <= Math.floor((box.east - CHART_WEST) / level.tileDegrees); col++) {
+          const slot = this.slots.get(`${name}/${col}-${row}`)
+          if (typeof slot !== 'object') continue
+          gshhg.push(...slot.rings.polygons)
+          keys.push(`${name}${col}-${row}`)
+          found = true
+        }
+      }
+      if (found) break
+    }
+    return { osm, unknown, areas: index?.areas ?? [], blend: index?.blend ?? 1, gshhg, key: keys.join(',') }
+  }
+
+  /** GSHHG's tiles to draw (`inView`). */
+  private gshhgInView(scale: number, centre: [number, number], reach: number): { level: CoastLevelName; tiles: LandTile[] } | undefined {
     const wanted = FineLand.levelAt(scale)
     if (!wanted) return undefined
     const order = COAST_LEVELS.map(level => level.name)
@@ -268,8 +482,13 @@ function tileBox(degrees: number, col: number, row: number): Box {
 export function readTileRings(bytes: ArrayBuffer): TileRings {
   const view = new DataView(bytes)
   if (view.getUint32(0, true) !== 0x31434b4b) throw new Error('This is not a coast tile.')
-  const polygonCount = view.getUint32(4, true)
-  let at = 8
+  return readRings(view, 4).rings
+}
+
+/** A tile's polygons from the count of them at a place in its file, and where they end. */
+function readRings(view: DataView, from: number): { rings: TileRings; end: number } {
+  const polygonCount = view.getUint32(from, true)
+  let at = from + 4
   const ringCounts: number[] = []
   for (let polygon = 0; polygon < polygonCount; polygon++, at += 4) ringCounts.push(view.getUint32(at, true))
   const rings = ringCounts.reduce((sum, count) => sum + count, 0)
@@ -300,7 +519,38 @@ export function readTileRings(bytes: ArrayBuffer): TileRings {
     polygons.push(polygon)
     bounds.push(boundsOf(polygon[0] ?? []))
   }
-  return { polygons, bounds }
+  return { rings: { polygons, bounds }, end: at }
+}
+
+/**
+ * Reads an OpenStreetMap tile's file (`tileFile` in `scripts/buildOsmCoast.ts`): its polygons as a GSHHG tile's, then
+ * its coast as lines of its own.
+ */
+export function readOsmTile(bytes: ArrayBuffer): { rings: TileRings; lines: number[][] } {
+  const view = new DataView(bytes)
+  if (view.getUint32(0, true) !== 0x314f4b4b) throw new Error('This is not an OpenStreetMap coast tile.')
+  const { rings, end } = readRings(view, 4)
+  const lineCount = view.getUint32(end, true)
+  let at = end + 4
+  const counts: number[] = []
+  for (let line = 0; line < lineCount; line++, at += 4) counts.push(view.getUint32(at, true))
+  const lines: number[][] = []
+  for (const count of counts) {
+    const flat = new Array<number>(count * 2)
+    let x = view.getInt32(at, true)
+    let y = view.getInt32(at + 4, true)
+    at += 8
+    flat[0] = x / GRID
+    flat[1] = y / GRID
+    for (let point = 1; point < count; point++, at += 4) {
+      x += view.getInt16(at, true)
+      y += view.getInt16(at + 2, true)
+      flat[point * 2] = x / GRID
+      flat[point * 2 + 1] = y / GRID
+    }
+    lines.push(flat)
+  }
+  return { rings, lines }
 }
 
 /** Reads a tile's file: its polygons, and its coast worked out from their rings. */
@@ -364,8 +614,19 @@ export function curvedPiece(rings: TileRings, box: Box, step: number, tileOverla
   return polygons.length > 0 ? landTile(polygons, box, 'f') : undefined
 }
 
+/** An OpenStreetMap tile from its polygons to fill and its coast's lines, which the build cut to its box. */
+function osmTile(polygons: readonly (readonly number[])[][], lines: readonly number[][], box: Box): LandTile {
+  const tile = landTile(polygons, box, 'o', false)
+  tile.coast.coordinates = lines.map(line => {
+    const points: [number, number][] = []
+    for (let index = 0; index + 1 < line.length; index += 2) points.push([line[index] as number, line[index + 1] as number])
+    return points
+  })
+  return tile
+}
+
 /** A tile, or a piece of one, from its polygons: their rings to fill, and its coast within its box. */
-function landTile(polygons: readonly (readonly number[])[][], box: Box, level: CoastLevelName): LandTile {
+function landTile(polygons: readonly (readonly number[])[][], box: Box, level: CoastLevelName, coastFromRings = true): LandTile {
   const fill: [number, number][][][] = []
   const coast: [number, number][][] = []
   for (const polygon of polygons) {
@@ -375,7 +636,7 @@ function landTile(polygons: readonly (readonly number[])[][], box: Box, level: C
       for (let index = 0; index + 1 < flat.length; index += 2) closed.push([flat[index] as number, flat[index + 1] as number])
       if (closed[0]) closed.push(closed[0])
       rings.push(closed)
-      coastOfRing(flat, box, coast)
+      if (coastFromRings) coastOfRing(flat, box, coast)
     }
     fill.push(rings)
   }
@@ -469,7 +730,10 @@ export async function loadCoarseLand(): Promise<LandPiece> {
 /** The finer levels' index; their tiles load as they are first looked at, each arrival calling `onArrival`. */
 export async function loadFineLand(onArrival: () => void): Promise<FineLand> {
   const response = await fetch(`${import.meta.env.BASE_URL}world/coast/index.json`)
-  return new FineLand(await response.json() as CoastIndex, import.meta.env.BASE_URL, onArrival)
+  const index = await response.json() as CoastIndex
+  // OpenStreetMap's coast is drawn where it has come; the chart is whole without it.
+  const osm = await fetch(`${import.meta.env.BASE_URL}world/osm/index.json`).then(each => (each.ok ? each.json() as Promise<OsmIndex> : undefined), () => undefined)
+  return new FineLand(index, import.meta.env.BASE_URL, onArrival, osm)
 }
 
 function inRing(ring: readonly (readonly number[])[], lon: number, lat: number): boolean {
@@ -486,8 +750,14 @@ function inPiece(piece: LandPiece, lon: number, lat: number): boolean {
   return piece.fill.coordinates.some(rings => rings[0] !== undefined && inRing(rings[0], lon, lat) && !rings.slice(1).some(hole => inRing(hole, lon, lat)))
 }
 
-/** The land a place, in chart longitude, is judged by: the finest tile loaded there, else the whole chart's; and a key that changes when it does. */
+/**
+ * The land a place, in chart longitude, is judged by: OpenStreetMap's tile there where that coast is drawn more than
+ * GSHHG's and it has loaded, else the finest tile loaded there, else the whole chart's; and a key that changes when
+ * it does.
+ */
 export function drawnLandAt(land: Land, lon: number, lat: number): { piece: LandPiece | undefined; key: string } {
+  const osm = land.fine?.osmTileAt(lon, lat)
+  if (osm) return { piece: osm, key: `o/${osm.box.west},${osm.box.north}` }
   const tile = land.fine?.tileAt(lon, lat)
   if (tile) return { piece: tile, key: `${tile.level}/${tile.box.west},${tile.box.north}` }
   return { piece: land.coarse, key: land.coarse ? 'coarse' : 'none' }

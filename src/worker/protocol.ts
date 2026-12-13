@@ -32,7 +32,7 @@ export interface WhatIfChoice {
 export type ToWorker =
   | { type: 'alertSettings'; settings: AlertSettings }
   | { type: 'command'; command: Command }
-  | { type: 'init'; mask: ArrayBuffer }
+  | { type: 'init'; mask: ArrayBuffer; fineMask: ArrayBuffer }
   | { type: 'load'; state: SimState; side: Side }
   | { type: 'new'; seed: number; side: Side; scenario: string; whatIfs: string[] }
   | { type: 'save'; requestId: number }

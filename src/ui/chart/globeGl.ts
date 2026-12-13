@@ -49,7 +49,35 @@ export interface SphereLand {
   scale: string
   pieces: readonly LandPiece[]
   coastColour: readonly [number, number, number]
+  /**
+   * OpenStreetMap's coast in view, over GSHHG's: its pieces, how much of it the zoom draws (0 to 1), and its areas
+   * (chart longitude) with the band inside their edges, in degrees, over which it is blended into GSHHG's (`land.ts`).
+   */
+  osm?: { pieces: readonly LandPiece[]; zoomWeight: number; areas: readonly { west: number; east: number; south: number; north: number }[]; blend: number }
 }
+
+/** The most areas of OpenStreetMap's coast the shaders take. */
+const OSM_AREAS = 32
+
+/** How much of OpenStreetMap's coast is drawn at a place, as `osmPlaceWeight` in `land.ts` works it out. */
+const OSM_WEIGHT = `
+uniform vec4 uAreas[${OSM_AREAS}];
+uniform int uAreaCount;
+uniform float uAreaBlend;
+float osmWeight(float lon, float lat) {
+  float most = 0.0;
+  float across = cos(lat * 3.14159265358979 / 180.0);
+  for (int index = 0; index < ${OSM_AREAS}; index++) {
+    if (index >= uAreaCount) break;
+    vec4 area = uAreas[index];
+    float x = min(lon - area.x, area.z - lon) * across / uAreaBlend;
+    float y = min(lat - area.y, area.w - lat) / uAreaBlend;
+    if (x <= 0.0 || y <= 0.0) continue;
+    most = max(most, smoothstep(0.0, 1.0, x) * smoothstep(0.0, 1.0, y));
+  }
+  return most;
+}
+`
 
 /** The weather for the cloud's shader (`cloudGl.ts`): the hour's grid and the next's, and the light on it. */
 export interface SphereWeather {
@@ -185,6 +213,7 @@ uniform vec4 uRect;
 uniform vec4 uInner;
 uniform bool uChartOnly;
 uniform int uMode;
+uniform float uOsmZoom;
 uniform vec2 uSun;
 uniform sampler2D uPicture;
 uniform sampler2D uNorthCap;
@@ -228,8 +257,9 @@ void main() {
   vec2 at = vec2((offset - uRect.x) / uRect.z, (dMercator - uRect.y) / uRect.w);
   if (!uChartOnly && (at.x < 0.0 || at.y < 0.0 || at.x > 1.0 || at.y > 1.0)) discard;
   vec4 read = texture(uPicture, uInner.xy + at * uInner.zw);
-  // The land's shape is written as coverage into what is drawn's alpha alone.
-  colour = uMode == 1 ? vec4(0.0, 0.0, 0.0, read.r) : read;
+  // The land's shape is written as coverage into what is drawn's alpha alone: GSHHG's alone in its red, blended with
+  // OpenStreetMap's in its green, mixed as the zoom draws OpenStreetMap's.
+  colour = uMode == 1 ? vec4(0.0, 0.0, 0.0, mix(read.r, read.g, uOsmZoom)) : read;
 }`
 
 /** The weather's cloud (`cloudGl.ts`). */
@@ -264,7 +294,11 @@ void main() {
   colour = vec4(land.rgb * land.a, land.a);
 }`
 
-/** A tile of the land's shape: the polygons' triangles counted by their winding in the stencil, then covered. */
+/**
+ * A tile of the land's shape: the polygons' triangles counted by their winding in the stencil, then covered. GSHHG's
+ * land is covered first, writing 1 in red and in green as much as OpenStreetMap's coast doesn't take its place there;
+ * then OpenStreetMap's, adding to green as much as it does (`OSM_WEIGHT`).
+ */
 const FILL_VERTEX = `#version 300 es
 in vec2 aPoint;
 uniform vec2 uOffset;
@@ -281,8 +315,18 @@ void main() {
 
 const FILL_FRAGMENT = `#version 300 es
 precision highp float;
+uniform int uPass;
+uniform vec3 uTile;
+${OSM_WEIGHT}
 out vec4 colour;
-void main() { colour = vec4(1.0); }`
+void main() {
+  // The texel's place: its tile's north-west corner in chart longitude and Mercator degrees, and texels to a degree.
+  float lon = uTile.x + gl_FragCoord.x / uTile.z;
+  float y = uTile.y + gl_FragCoord.y / uTile.z;
+  float lat = (2.0 * atan(exp(-y * 3.14159265358979 / 180.0)) - 3.14159265358979 / 2.0) * 180.0 / 3.14159265358979;
+  float weight = uAreaCount > 0 ? osmWeight(lon, lat) : 0.0;
+  colour = uPass == 0 ? vec4(1.0, 1.0 - weight, 0.0, 1.0) : vec4(0.0, weight, 0.0, 1.0);
+}`
 
 /**
  * The coast: each segment of it a quad a line's width across, its ends projected as d3-geo's projection would (a
@@ -294,8 +338,14 @@ ${SPHERE_COMMON}
 in vec4 aSegment;
 uniform vec3 uOrigin;
 uniform float uHalf;
+/** The piece's origin's chart longitude, and which coast it is: 0 the only one, 1 GSHHG's under OpenStreetMap's, 2 OpenStreetMap's. */
+uniform float uOriginLon;
+uniform int uCoastPass;
+uniform float uOsmZoom;
+${OSM_WEIGHT}
 out float vAcross;
 out float vCos;
+out float vWeight;
 
 // A point from the piece's origin, turned to face the frame's centre; precise close in from the small offsets.
 vec3 turned(vec2 from) {
@@ -338,6 +388,9 @@ void main() {
   vec2 at = mix(from, to, along) + ahead * (along * 2.0 - 1.0) * uHalf + normal * side * reach;
   vAcross = side * reach;
   vCos = mix(a.x, b.x, along);
+  vec2 end = mix(aSegment.xy, aSegment.zw, along);
+  float osm = uCoastPass == 0 ? 0.0 : uOsmZoom * osmWeight(end.x + uOriginLon, end.y + uOrigin.y);
+  vWeight = uCoastPass == 0 ? 1.0 : uCoastPass == 1 ? 1.0 - osm : osm;
   gl_Position = vec4(at.x / uSize.x * 2.0 - 1.0, 1.0 - at.y / uSize.y * 2.0, 0.0, 1.0);
 }`
 
@@ -348,10 +401,11 @@ uniform float uHalf;
 uniform vec3 uColour;
 in float vAcross;
 in float vCos;
+in float vWeight;
 out vec4 colour;
 void main() {
-  if (vCos < uCosHorizon) discard;
-  float cover = clamp(uHalf + 0.5 - abs(vAcross), 0.0, 1.0);
+  if (vCos < uCosHorizon || vWeight <= 0.0) discard;
+  float cover = clamp(uHalf + 0.5 - abs(vAcross), 0.0, 1.0) * vWeight;
   colour = vec4(uColour * cover, cover);
 }`
 
@@ -586,7 +640,7 @@ function maskTargetOf(made: Renderer): NonNullable<Renderer['maskTarget']> {
   gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer)
   const colour = gl.createRenderbuffer()
   gl.bindRenderbuffer(gl.RENDERBUFFER, colour)
-  gl.renderbufferStorageMultisample(gl.RENDERBUFFER, MASK_SAMPLES, gl.R8, MASK_TILE, MASK_TILE)
+  gl.renderbufferStorageMultisample(gl.RENDERBUFFER, MASK_SAMPLES, gl.RG8, MASK_TILE, MASK_TILE)
   gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, colour)
   const stencil = gl.createRenderbuffer()
   gl.bindRenderbuffer(gl.RENDERBUFFER, stencil)
@@ -596,7 +650,10 @@ function maskTargetOf(made: Renderer): NonNullable<Renderer['maskTarget']> {
   return made.maskTarget
 }
 
-/** A tile of the land's shape, drawn the first time it is wanted: coverage from 0 to 1 in a one-channel texture. */
+/**
+ * A tile of the land's shape, drawn the first time it is wanted: coverage from 0 to 1, GSHHG's alone in red and
+ * blended with OpenStreetMap's in green.
+ */
 function maskTile(made: Renderer, land: SphereLand, level: number, col: number, row: number): WebGLTexture {
   const rect = maskRect(level, col, row)
   const perDegree = 2 ** level
@@ -605,8 +662,10 @@ function maskTile(made: Renderer, land: SphereLand, level: number, col: number, 
   const top = rect.top - MASK_GUTTER / perDegree
   const side = MASK_TILE / perDegree
   // The pieces over it name it too: the coast's tiles arrive as they load, and it is drawn again as each comes.
-  const meshes = land.pieces.map(landMesh).filter(mesh => mesh.fill.length > 0 && mesh.box.east >= west && mesh.box.west <= west + side && mesh.box.bottom >= top && mesh.box.top <= top + side)
-  const key = `${land.scale}/${level}/${col}/${row}/${meshes.map(mesh => mesh.serial).join(',')}`
+  const over = (mesh: LandMesh): boolean => mesh.fill.length > 0 && mesh.box.east >= west && mesh.box.west <= west + side && mesh.box.bottom >= top && mesh.box.top <= top + side
+  const meshes = land.pieces.map(landMesh).filter(over)
+  const osmMeshes = (land.osm?.pieces ?? []).map(landMesh).filter(over)
+  const key = `${land.scale}/${level}/${col}/${row}/${meshes.map(mesh => mesh.serial).join(',')}/${osmMeshes.map(mesh => mesh.serial).join(',')}`
   const { gl, masks } = made
   const kept = masks.get(key)
   if (kept) {
@@ -622,32 +681,46 @@ function maskTile(made: Renderer, land: SphereLand, level: number, col: number, 
   gl.clearColor(0, 0, 0, 0)
   gl.clearStencil(0)
   gl.clear(gl.COLOR_BUFFER_BIT | gl.STENCIL_BUFFER_BIT)
-  gl.useProgram(programs.fill.program)
-  gl.uniform1f(uniform(gl, programs.fill, 'uScale'), perDegree / MASK_TILE)
-  gl.uniform1i(uniform(gl, programs.fill, 'uCover'), 0)
-  // Counted by winding, as a canvas fills: up for a triangle one way round, down for the other.
-  gl.enable(gl.STENCIL_TEST)
-  gl.colorMask(false, false, false, false)
-  gl.stencilFunc(gl.ALWAYS, 0, 0xff)
-  gl.stencilOpSeparate(gl.FRONT, gl.KEEP, gl.KEEP, gl.INCR_WRAP)
-  gl.stencilOpSeparate(gl.BACK, gl.KEEP, gl.KEEP, gl.DECR_WRAP)
-  for (const mesh of meshes) {
-    const buffers = meshBuffers(made, mesh)
-    gl.uniform2f(uniform(gl, programs.fill, 'uOffset'), mesh.origin.lon - west, mesh.origin.mercatorY - top)
-    gl.bindVertexArray(buffers.fill)
-    gl.drawArrays(gl.TRIANGLES, 0, buffers.fillCount)
+  const fill = programs.fill
+  gl.useProgram(fill.program)
+  gl.uniform1f(uniform(gl, fill, 'uScale'), perDegree / MASK_TILE)
+  gl.uniform3f(uniform(gl, fill, 'uTile'), west, top, perDegree)
+  setAreas(gl, fill, osmMeshes.length > 0 ? land.osm : undefined)
+  gl.blendFunc(gl.ONE, gl.ONE)
+  const pass = (list: readonly LandMesh[], which: number): void => {
+    gl.clear(gl.STENCIL_BUFFER_BIT)
+    gl.uniform1i(uniform(gl, fill, 'uCover'), 0)
+    // Counted by winding, as a canvas fills: up for a triangle one way round, down for the other.
+    gl.disable(gl.BLEND)
+    gl.enable(gl.STENCIL_TEST)
+    gl.colorMask(false, false, false, false)
+    gl.stencilFunc(gl.ALWAYS, 0, 0xff)
+    gl.stencilOpSeparate(gl.FRONT, gl.KEEP, gl.KEEP, gl.INCR_WRAP)
+    gl.stencilOpSeparate(gl.BACK, gl.KEEP, gl.KEEP, gl.DECR_WRAP)
+    for (const mesh of list) {
+      const buffers = meshBuffers(made, mesh)
+      gl.uniform2f(uniform(gl, fill, 'uOffset'), mesh.origin.lon - west, mesh.origin.mercatorY - top)
+      gl.bindVertexArray(buffers.fill)
+      gl.drawArrays(gl.TRIANGLES, 0, buffers.fillCount)
+    }
+    gl.bindVertexArray(null)
+    gl.colorMask(true, true, true, true)
+    gl.enable(gl.BLEND)
+    gl.stencilFunc(gl.NOTEQUAL, 0, 0xff)
+    gl.stencilOp(gl.KEEP, gl.KEEP, gl.KEEP)
+    gl.uniform1i(uniform(gl, fill, 'uCover'), 1)
+    gl.uniform1i(uniform(gl, fill, 'uPass'), which)
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
+    gl.disable(gl.STENCIL_TEST)
   }
-  gl.bindVertexArray(null)
-  gl.colorMask(true, true, true, true)
-  gl.stencilFunc(gl.NOTEQUAL, 0, 0xff)
-  gl.stencilOp(gl.KEEP, gl.KEEP, gl.KEEP)
-  gl.uniform1i(uniform(gl, programs.fill, 'uCover'), 1)
-  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
-  gl.disable(gl.STENCIL_TEST)
+  pass(meshes, 0)
+  if (osmMeshes.length > 0) pass(osmMeshes, 1)
+  gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
+  gl.disable(gl.BLEND)
 
   const texture = gl.createTexture()
   gl.bindTexture(gl.TEXTURE_2D, texture)
-  gl.texStorage2D(gl.TEXTURE_2D, Math.log2(MASK_TILE) + 1, gl.R8, MASK_TILE, MASK_TILE)
+  gl.texStorage2D(gl.TEXTURE_2D, Math.log2(MASK_TILE) + 1, gl.RG8, MASK_TILE, MASK_TILE)
   gl.bindFramebuffer(gl.READ_FRAMEBUFFER, target.framebuffer)
   gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, target.resolve)
   gl.framebufferTexture2D(gl.DRAW_FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture, 0)
@@ -667,6 +740,14 @@ function maskTile(made: Renderer, land: SphereLand, level: number, col: number, 
     masks.delete(oldest)
   }
   return texture
+}
+
+/** Gives a program the areas of OpenStreetMap's coast, or none. */
+function setAreas(gl: WebGL2RenderingContext, program: Program, osm: SphereLand['osm']): void {
+  const areas = osm?.areas.slice(0, OSM_AREAS) ?? []
+  gl.uniform1i(uniform(gl, program, 'uAreaCount'), areas.length)
+  gl.uniform1f(uniform(gl, program, 'uAreaBlend'), osm?.blend ?? 1)
+  if (areas.length > 0) gl.uniform4fv(uniform(gl, program, 'uAreas'), areas.flatMap(area => [area.west, area.south, area.east, area.north]))
 }
 
 /** The tiles of the land's shape over the view, at the level its zoom wants, made if they aren't yet. */
@@ -820,6 +901,7 @@ export function paintSphere(context: CanvasRenderingContext2D, view: ChartView, 
     gl.disable(gl.BLEND)
     gl.colorMask(false, false, false, true)
     gl.uniform1i(uniform(gl, sphere, 'uMode'), 1)
+    gl.uniform1f(uniform(gl, sphere, 'uOsmZoom'), land.osm?.zoomWeight ?? 0)
     gl.uniform4f(uniform(gl, sphere, 'uInner'), MASK_GUTTER / MASK_TILE, MASK_GUTTER / MASK_TILE, 1 - (2 * MASK_GUTTER) / MASK_TILE, 1 - (2 * MASK_GUTTER) / MASK_TILE)
     gl.uniform1i(uniform(gl, sphere, 'uChartOnly'), 0)
     for (const mask of masks) {
@@ -843,16 +925,25 @@ export function paintSphere(context: CanvasRenderingContext2D, view: ChartView, 
     startProgram(coast)
     gl.uniform1f(uniform(gl, coast, 'uHalf'), ratio / 2)
     gl.uniform3f(uniform(gl, coast, 'uColour'), land.coastColour[0], land.coastColour[1], land.coastColour[2])
-    for (const piece of land.pieces) {
-      const mesh = landMesh(piece)
-      if (mesh.coast.length === 0) continue
-      const buffers = meshBuffers(made, mesh)
-      // The piece's origin from the frame's centre in double precision; its longitude the nearer way round.
-      const east = ((mesh.origin.lon - frame.rotateLon + 540) % 360) - 180
-      gl.uniform3f(uniform(gl, coast, 'uOrigin'), east, mesh.origin.lat, mesh.origin.lat - frame.rotateLat)
-      gl.bindVertexArray(buffers.coast)
-      gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, buffers.coastCount)
+    const { osm } = land
+    setAreas(gl, coast, osm)
+    gl.uniform1f(uniform(gl, coast, 'uOsmZoom'), osm?.zoomWeight ?? 0)
+    const strokes = (pieces: readonly LandPiece[], which: number): void => {
+      gl.uniform1i(uniform(gl, coast, 'uCoastPass'), which)
+      for (const piece of pieces) {
+        const mesh = landMesh(piece)
+        if (mesh.coast.length === 0) continue
+        const buffers = meshBuffers(made, mesh)
+        // The piece's origin from the frame's centre in double precision; its longitude the nearer way round.
+        const east = ((mesh.origin.lon - frame.rotateLon + 540) % 360) - 180
+        gl.uniform3f(uniform(gl, coast, 'uOrigin'), east, mesh.origin.lat, mesh.origin.lat - frame.rotateLat)
+        gl.uniform1f(uniform(gl, coast, 'uOriginLon'), mesh.origin.lon)
+        gl.bindVertexArray(buffers.coast)
+        gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, buffers.coastCount)
+      }
     }
+    strokes(land.pieces, osm ? 1 : 0)
+    if (osm) strokes(osm.pieces, 2)
     gl.bindVertexArray(null)
     startProgram(sphere)
   }

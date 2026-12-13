@@ -1,8 +1,8 @@
 {
   "name": "Pearl Harbor",
   "position": {
-    "lat": 21.3565,
-    "lon": -157.9543
+    "lat": 21.3576,
+    "lon": -157.9555
   },
   "owners": [
     {
@@ -18,28 +18,24 @@
       "lon": -157.96
     },
     {
-      "lat": 21.3407,
-      "lon": -157.9735
+      "lat": 21.3336,
+      "lon": -157.9706
     },
     {
-      "lat": 21.3446,
-      "lon": -157.9707
+      "lat": 21.3456,
+      "lon": -157.969
     },
     {
-      "lat": 21.3537,
+      "lat": 21.3503,
       "lon": -157.9701
     },
     {
-      "lat": 21.3571,
-      "lon": -157.9604
+      "lat": 21.3576,
+      "lon": -157.9565
     },
     {
-      "lat": 21.3593,
-      "lon": -157.9563
-    },
-    {
-      "lat": 21.3565,
-      "lon": -157.9543
+      "lat": 21.3576,
+      "lon": -157.9555
     }
   ],
   "airfield": {
@@ -58,5 +54,6 @@
     "Dates of capture from the standard campaign histories (S. E. Morison, History of United States Naval Operations in World War II; S. W. Roskill, The War at Sea).",
     "Its oil and supplies are round figures from memory of the oil histories (the United States Strategic Bombing Survey's oil report among them), with no source open: UNSURE.",
     "Its entrance channel was traced on 13 December 2026 through the water GSHHG's full-resolution coast draws: the path from the seaward end that keeps furthest from the shore, simplified to a few legs, ending at its position."
-  ]
+  ],
+  "notes": "Its charted position falls on land in the land mask, so ships lie 170 metres off, at the nearest open water."
 }

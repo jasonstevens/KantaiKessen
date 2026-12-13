@@ -95,7 +95,7 @@ self.onmessage = (event: MessageEvent<ToWorker>) => {
       break
     }
     case 'init':
-      world = { mask: createLandMask(new Uint8Array(message.mask)), data: bundledData() }
+      world = { mask: createLandMask(new Uint8Array(message.mask), new Uint8Array(message.fineMask)), data: bundledData() }
       post({
         type: 'scenarios',
         scenarios: Object.entries(world.data.scenarios).map(([id, scenario]) => ({ id, name: scenario.name, startTime: scenarioStart(scenario) })),

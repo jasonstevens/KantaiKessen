@@ -116,12 +116,16 @@ export function useSim(): Sim {
       }
     }
     let cancelled = false
-    void fetch(`${import.meta.env.BASE_URL}world/land-mask.bin`)
-      .then(response => response.arrayBuffer())
-      .then(buffer => {
+    // GSHHG's mask, and its finer level from OpenStreetMap's coast in the harbours (`landMask.ts`).
+    const bytes = (path: string): Promise<ArrayBuffer> => fetch(`${import.meta.env.BASE_URL}${path}`).then(response => {
+      if (!response.ok) throw new Error(`${path}: ${response.status}`)
+      return response.arrayBuffer()
+    })
+    void Promise.all([bytes('world/land-mask.bin'), bytes('world/osm/land-mask.bin')])
+      .then(([buffer, fine]) => {
         if (cancelled) return
-        setMask(createLandMask(new Uint8Array(buffer.slice(0))))
-        worker.postMessage({ type: 'init', mask: buffer } satisfies ToWorker, [buffer])
+        setMask(createLandMask(new Uint8Array(buffer.slice(0)), new Uint8Array(fine.slice(0))))
+        worker.postMessage({ type: 'init', mask: buffer, fineMask: fine } satisfies ToWorker, [buffer, fine])
         worker.postMessage({ type: 'alertSettings', settings: storedAlertSettings() } satisfies ToWorker)
       })
     return () => {

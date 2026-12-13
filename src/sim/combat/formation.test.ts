@@ -15,7 +15,7 @@ const PLACES: Record<string, Position> = {
   'Manila Bay within its mouth': { lat: 14.45, lon: 120.75 },
   'Pearl Harbor, the entrance channel': { lat: 21.32, lon: -157.967 },
   'Pearl Harbor, the channel within': { lat: 21.345, lon: -157.968 },
-  'Pearl Harbor, the anchorage': { lat: 21.355, lon: -157.955 },
+  'Pearl Harbor, the anchorage': { lat: 21.3576, lon: -157.9555 },
   'Singapore Strait': { lat: 1.22, lon: 103.9 },
   'Singapore, the naval base': { lat: 1.4704, lon: 103.8357 },
   'Surigao Strait': { lat: 10.15, lon: 125.38 },
