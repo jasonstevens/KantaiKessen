@@ -43,7 +43,16 @@ Each step ends in something that runs. Steps 3b and 5 to 8 can go to parallel se
     that'll burn a ton of credits and needs to be tackled later"). Its steps, the study and the settled way of
     tracing are under "Step 12: ships drawn from their real overheads" below.
 
+Beside the numbered steps, the admiralty model (the user's call, 12 December 2026; `doc/admirals.md`): task forces
+commanded by named admirals who rotate in and out, each given a directive and standing orders by the player as
+Nimitz, with traits, strain and a service record.
+
 ## Roadmapped for later
+
+- **The admiralty model's next steps** (`doc/admirals.md`, "Next"): a fleet level over task forces, commanded in
+  turn (Halsey's Third Fleet, Spruance's Fifth); travel time for an admiral to a new flagship; objectives for air
+  strikes; more admirals, the later war's above all; the aviator mark weighing in carrier decisions; night action as
+  a choice for the theatre staff.
 
 - **Step 12: ships drawn from their real overheads** (the user's call, 5 December 2026: "we need a roadmap of how to
   get accurate / better ship graphics based on their real overheads"). Today a ship is drawn from her class's
@@ -173,7 +182,12 @@ Each step ends in something that runs. Steps 3b and 5 to 8 can go to parallel se
   theatre tick at 60 seconds a ship jumps once a second at "1 min a second" and once a minute at "1 s a second";
   the plan's "the chart interpolates between views to draw at 60 frames a second" was never built. To do: glide
   ships, task force markers and aircraft between views along their course and speed, in the battle view too, with
-  the simulation left alone.
+  the simulation left alone. Strikes and raids are carried on so since 12 December 2026 (`doc/interface.md`,
+  "Strikes drawn"); ships, markers and the other aircraft are not.
+- **Strikes drawn, the rest** (after "Strikes drawn", 12 December 2026; the builder's list, for the user to order):
+  raids on bases and harbours going in section by section and drawn as they go, as strikes on ships at sea now are;
+  height as a part of the model (a patrol drawn down to the torpedo bombers, dive bombers unseen above it), and the
+  patrol drawn low or high with it; a ship's helm combing a torpedo inside a run; carriers turning into the wind.
 - **The rest of help** (the user's call, 12 December 2026: "add that to whatever our backlog or to-do list is").
   Tooltips, "Hints", the Field Manual's template, the keys card, "Why?" lines and staff notes are in
   (`doc/help.md`, "As built"). To do, in this order:
@@ -240,8 +254,8 @@ this list when it is fixed.
   contacts. Still to come in it, with the steps that bring what they need:
   - Real weather ("Roadmapped for later").
   - Sighting from the air and by submarines, and their contact reports' errors and delays (steps 7 and 8).
-  - Gun flashes, fires, searchlights and star shell lighting ships up; radar blinded by land behind the target and
-    its reliability (step 6).
+  - Radar blinded by land behind the target and its reliability (step 6). Gun flashes, fires, searchlights and star
+    shell lighting ships up came on 12 December 2026 ("The night action" in `doc/simulation/engagements.md`).
   - Coastwatchers and signals intelligence; the enemy's known order of battle and sinkings in the intelligence
     panel (steps 8 to 10).
   - A class's own masthead and lookout heights, and each navy's lookouts by date in `crews/`: both are per type
@@ -253,8 +267,19 @@ this list when it is fixed.
   battle view, battle orders, the conn, the ship and damage control panels, and a battle AI
   (`doc/simulation/engagements.md`, `gunnery.md`, `torpedoes.md`, `damage.md`, `doc/ai.md`, `doc/interface.md`).
   Seven benches, with where each departs from its night (`doc/verification.md`). Each of those docs
-  lists what of its part is not built; the largest are smoke, star shell and searchlights, secondary batteries,
-  divisions, the admiral's stand-by, tow and scuttle, the repair bill, and the benches that need destroyers.
+  lists what of its part is not built; the largest are secondary batteries, divisions, the admiral's stand-by, tow
+  and scuttle, the repair bill, and the benches that need destroyers.
+  - **The night action lit by the sim (12 December 2026), concept C1.** The user's call: "I think we've already got
+    roadmap for C1… we do wanna do that… really important." And: "C1? And C3. Are the most simulation-y things that
+    will change the game and make it really schmick." Built: each navy's searchlight and star shell practice by
+    date (`src/data/nightFighting/`), searchlights, star shell, fires and gun flashes as light that shows ships up
+    to both sides' lookouts and lets a lit target be ranged on better, smoke that hides from the eye, the glow of a
+    night action seen from 20 miles, "Lights at night" and "Make smoke" orders, and the battle view drawn as the
+    side sees it: pools of light on a dark sea, tracers, smoke, star shell, searchlight beams, and enemy ships held
+    by radar alone as blips (`doc/simulation/engagements.md` and `doc/interface.md`, "The night action";
+    STATE_FORMAT 16). Next: concept C3, air strikes drawn; then, from what this left, the night melees' hit counts
+    brought back towards the record (`doc/verification.md`), aircraft flares, secondary batteries' star shell, and
+    the glow of a distant action drawn on the chart at smaller scales.
 - **Step 7, air:** done, with crews that gain experience and squadrons that take newer types as they come into
   service, and 79 air units that come into the theatre during the war (6 December 2026; `doc/simulation/air.md`,
   "Newer aircraft" and "Air units that arrive"). Squadrons from both start dates' air groups, searches,
@@ -263,6 +288,13 @@ this list when it is fixed.
   the chart (`doc/simulation/air.md`, which lists what is not built; `doc/interface.md`). Four air benches
   (`doc/verification.md`). All the aircraft and air group data is from memory and flagged
   (`doc/data/sources.md`, "Aircraft and air groups").
+  - **Strikes drawn (12 December 2026).** The user's call, of the concept "Strikes take off, form up, fly out and
+    attack, with flak bursts and fighters, as a scene you can watch or skip": "C3 is a big yes, it's high
+    priority." and "C1? And C3. Are the most simulation-y things that will change the game and make it really
+    schmick." A strike on ships at sea is met by the patrol on its way in and goes in section by section over
+    minutes (`doc/simulation/air.md`, "Strikes as they went in"; `STATE_FORMAT` 16), and the chart draws it taking
+    off, forming up, out, the fight, each run through the flak and home, with "Watch" to follow it with the clock
+    slowed (`doc/interface.md`, "Strikes drawn"). Next: "Strikes drawn, the rest" under "Roadmapped for later".
 - **Step 8, submarines, logistics and land:** done, as far as each area's "As built (step 8)" says, with
   rebuilds as an order (7 December 2026; `doc/simulation/logistics.md`)
   (`doc/simulation/logistics.md`, `submarines.md`, `land.md`). Bases hold oil, supplies, merchant ships and
@@ -444,6 +476,12 @@ this list when it is fixed.
   landings, and staff officer's notes (`doc/help.md`, "As built"). What is left is listed there.
 - **Front page:** in (12 December 2026; `doc/interface.md`, "The front page"): the setup screen over six period
   photographs turning in the war's order, a menu with "Continue", and the archive's caption.
+- **Admirals:** the first slice in (12 December 2026; `doc/admirals.md`): 23 admirals as data with sources; who
+  commands each task force by where his flag flies; the commands to give an admiral a command, relieve, rest and
+  promote him and set his directive and standing orders; his traits and directive steering the battle AI, the
+  carrier staff and the theatre staff through their existing numbers; strain and a service record; the staff giving
+  its forces flag officers and resting its own; the Admirals panel and the commander's line on a task force's card.
+  Next is under "Roadmapped for later".
 - **Ship gallery:** in, from the setup screen (`doc/interface.md`, "Ship gallery"): every class and kind of small
   craft with its figures, ships and fates, and each class's plan beside the game's overhead of her. Step 12's
   gallery for checking tracings is in part its "Wipe"; a page of every class at one scale is still to come.

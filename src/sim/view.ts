@@ -3,6 +3,9 @@ import { type SearchView, type WeatherChart, baseRadarNmi, enemyAir, gunRangeNmi
 import { radarFit } from './detect/contacts.ts'
 
 export type { SearchView, WeatherChart } from './chartView.ts'
+import { type AdmiralView, admiralViews } from './admiralView.ts'
+export type { AdmiralStatus, AdmiralView } from './admiralView.ts'
+import { RANK_NAMES, commanderOf } from './unit/admiral.ts'
 import { recallHeard } from './logistics/recall.ts'
 import { refitDue } from './logistics/refit.ts'
 import { type Standing, standing } from './war/score.ts'
@@ -10,10 +13,12 @@ import { shipRecord } from './data/ships.ts'
 import { navyAt } from './data/check.ts'
 import { ALONGSIDE_NMI } from './command.ts'
 import { type Condition, condition, modelOf } from './combat/damage.ts'
+import { STAR_SHELL_LIGHT_NMI, burning, burningShip, puffAt } from './combat/light.ts'
 import type { CompartmentKind, SystemKind } from './combat/shipModel.ts'
 import type { SimTime } from './core/clock.ts'
 import { aloft, available, cannotOperate, flightCount, homeInfo, homeKey, isAirborne, isReequipping, staffRuns } from './air/squadrons.ts'
 import type { AirMission, FlightPhase, Home } from './air/types.ts'
+import { type AttackView, type MeetingView, ownAttack, ownMeeting, seenAttacking, theirAttack, theirMeeting } from './air/strikeView.ts'
 import { stations } from './combat/formation.ts'
 import type { AircraftRole, Base, CraftKind, Experience, GameData, Navy, ShipClass, ShipType } from './data/schema.ts'
 import type { Contact } from './detect/contacts.ts'
@@ -177,14 +182,25 @@ export interface FlightView {
   home: Home
   homeName: string
   aircraft: number
-  parts: { squadronId: number; name: string; aircraftName: string; count: number }[]
+  parts: { squadronId: number; name: string; aircraftName: string; role: AircraftRole; count: number }[]
   position: Position
   heading: number
+  /** Its speed in the air, so the chart can carry it on between views. */
+  knots: number
   /** In the air. */
   aloft: boolean
   waypoints: Position[]
   target?: { contactId?: number; baseId?: string; baseName?: string; what?: 'airfield' | 'locks' | 'ships'; position: Position }
   staff: boolean
+  /** Taking off: how many are off so far. */
+  launched?: number
+  /** When the step it is at ends, for those that run by the clock: arming, warming up, forming up. */
+  phaseEnds?: SimTime
+  /** Where and when it set out from over its home. */
+  departed?: { position: Position; time: SimTime }
+  /** A strike's fight with the enemy's fighters on the way in, and its attack (`air/strikeView.ts`). */
+  met?: MeetingView
+  attack?: AttackView
 }
 
 /** Enemy aircraft the side has on its radar or in sight. */
@@ -194,6 +210,11 @@ export interface RaidView {
   heading: number
   /** As near as can be told. */
   aircraft: number
+  /** Its speed as plotted, so the chart can carry it on between views. */
+  knots: number
+  /** Its fight with the side's own fighters on its way in, and its attack on the side's ships (`air/strikeView.ts`). */
+  met?: MeetingView
+  attack?: AttackView
 }
 
 /** A home's standing air orders, as they stand: the staff's part worked out. */
@@ -215,6 +236,10 @@ export interface ShipBattleView {
   solution: number
   /** Whether her guns have fired in the last few seconds. */
   firing: boolean
+  /** Lit up at night by star shell, a searchlight or her own fires, so the enemy can see her by it. */
+  lit: boolean
+  /** Where her searchlight is trained, while it is on. */
+  searchlight?: Position
 }
 
 /** A damaged ship in a line or two; the damage control panel gets the whole of it (`ShipDetail`). */
@@ -300,9 +325,46 @@ export interface EnemyMark {
   beamM: number
   outline: ShipOutline
   burning: boolean
+  /** Her guns flashing: fired in the last few seconds. */
+  firing: boolean
+  /** Lit up at night by star shell, a searchlight or her fires; at night a ship not lit is seen only as a shape. */
+  lit: boolean
+  /** On a radar screen alone, not in sight: where she is and how she moves, not what she looks like. */
+  byRadar?: true
+  /** Where her searchlight is trained: on one of the side's own ships. */
+  searchlight?: Position
   name?: string
   /** Her class, once she is identified. */
   classId?: string
+}
+
+/** A star shell burning over the sea, which lights up every ship near it, either side's. */
+export interface StarShellView {
+  position: Position
+  /** Fired by the side's own ships. */
+  own: boolean
+  /** How much of its burning it has left, 1 when it has just burst. */
+  left: number
+  /** The radius it lights, in nautical miles. */
+  lightNmi: number
+}
+
+/** Smoke lying on the sea, which hides from the eye what is behind it. */
+export interface SmokeView {
+  position: Position
+  radiusNmi: number
+  /** How thick it still is, 1 newly laid, falling to 0 as it thins away. */
+  density: number
+}
+
+/** A salvo in flight, from where it was fired to where it falls: the side's own, and the enemy's at its ships from a firer in sight. */
+export interface ShellView {
+  from: Position
+  to: Position
+  firedAt: SimTime
+  landsAt: SimTime
+  own: boolean
+  calibreMm: number
 }
 
 export interface TorpedoView {
@@ -330,6 +392,10 @@ export interface BattleView {
   /** The side's own torpedoes, and the enemy's that have been sighted. */
   torpedoes: TorpedoView[]
   effects: BattleEffect[]
+  /** The star shell burning near the side's ships, the smoke on the sea there, and the shells in flight it can see. */
+  starShells: StarShellView[]
+  smoke: SmokeView[]
+  shells: ShellView[]
 }
 
 /** The light and weather where a task force is. */
@@ -386,6 +452,8 @@ export interface TaskForceView extends Omit<TaskForce, 'orders'> {
   troops: TroopsView[]
   /** How far its best radar set finds a large ship, in nautical miles; 0 with none. */
   radarNmi: number
+  /** The flag officer commanding it, if it has one (`doc/admirals.md`). */
+  commander?: { id: string; name: string; title: string }
 }
 
 /** So many men of a formation. */
@@ -472,6 +540,8 @@ export interface SideView {
   startTime: SimTime
   time: SimTime
   taskForces: TaskForceView[]
+  /** The side's own flag officers, the senior first; never the enemy's. */
+  admirals: AdmiralView[]
   bases: BaseView[]
   expected: ExpectedShip[]
   /** What the side knows of the enemy's task forces, the latest seen first. */
@@ -547,6 +617,12 @@ function flotillaViews(state: SimState, world: World, side: Side): FlotillaView[
     if (seen) views.push({ id: flotilla.id, own: false, kind: craft.kind, navy: craft.navy, lengthM: Math.round(6.5 * Math.cbrt(craft.tons)), count: about, position: { ...position } })
   }
   return views
+}
+
+function commanderView(state: SimState, world: World, taskForce: TaskForce): { commander?: { id: string; name: string; title: string } } {
+  const commander = commanderOf(state, taskForce)
+  const name = commander && world.data.admirals[commander.id]?.name
+  return commander && name ? { commander: { id: commander.id, name, title: `${RANK_NAMES[commander.rank]} ${name}` } } : {}
 }
 
 /** Guns that fired within this many seconds are drawn firing. */
@@ -701,6 +777,7 @@ function shipView(state: SimState, world: World, ship: ShipState): ShipView | un
   if (!record || !shipClass) return undefined
   const battle = ship.battle
   const target = battle?.targetId === undefined ? -1 : state.ships.findIndex(candidate => candidate.id === battle.targetId)
+  const searchlightOn = battle?.searchlight === undefined ? undefined : state.ships.find(candidate => candidate.id === battle.searchlight)?.battle?.position
   const damage = damageSummary(world, ship)
   const rebuilds = rebuildsOpen(state, world.data, ship).map(line => {
     const cannot = cannotRebuild(state, world.data, ship, line.class)
@@ -732,6 +809,8 @@ function shipView(state: SimState, world: World, ship: ShipState): ShipView | un
         ...(target >= 0 && { targetMark: target }),
         solution: battle.solution,
         firing: battle.firedAt !== undefined && state.time - battle.firedAt <= FIRING_SECONDS,
+        lit: battle.lit ?? false,
+        ...(searchlightOn && { searchlight: { ...searchlightOn } }),
       },
     }),
     ...(ship.conned && { conned: true }),
@@ -769,6 +848,34 @@ export function messageView(world: World, message: Message): MessageView {
   return { ...message, ...(ship && { shipName: ship.name, shipNavy: ship.navy }), ...(base && { baseName: base.name }) }
 }
 
+/** Star shell and smoke are shown this far from the side's own ships in action, in nautical miles. */
+const LIGHT_SHOWN_NMI = 20
+
+/**
+ * What a side sees of the light and smoke of a battle near its ships in action, and the shells in flight: its own,
+ * and the enemy's falling round its ships from a ship it can see.
+ */
+function battleLight(state: SimState, world: World, side: Side, own: readonly ShipState[]): Pick<BattleView, 'shells' | 'smoke' | 'starShells'> {
+  const inAction = own.flatMap(ship => (ship.battle && !ship.sunk ? [ship.battle.position] : []))
+  if (inAction.length === 0) return { starShells: [], smoke: [], shells: [] }
+  const near = (position: Position): boolean => inAction.some(at => Math.abs(at.lat - position.lat) < LIGHT_SHOWN_NMI / 60 && distanceNmi(at, position) <= LIGHT_SHOWN_NMI)
+  const ships = new Map(state.ships.map(ship => [ship.id, ship]))
+  const starShells = state.starShells.filter(shell => burning(shell, state.time) && near(shell.position)).map(shell => ({ position: { ...shell.position }, own: shell.side === side, left: (shell.burnsOutAt - state.time) / (shell.burnsOutAt - shell.burstAt), lightNmi: STAR_SHELL_LIGHT_NMI }))
+  const smoke = state.smoke.flatMap(puff => {
+    const { position, radiusNmi } = puffAt(puff, state.time)
+    return near(position) ? [{ position, radiusNmi, density: Math.min(1, (puff.until - state.time) / ((puff.until - puff.laidAt) / 3)) }] : []
+  })
+  const shells = state.salvos.flatMap(salvo => {
+    const firer = ships.get(salvo.firerId)
+    const target = ships.get(salvo.targetId)
+    const mine = firer?.side === side
+    // The side's own, at an enemy still in sight; the enemy's, at one of its ships from a firer in sight.
+    if (!target?.battle || !(mine ? target.battle.seen : target.side === side && firer?.battle?.seen)) return []
+    return [{ from: { ...salvo.from }, to: { ...target.battle.position }, firedAt: salvo.firedAt, landsAt: salvo.landsAt, own: mine, calibreMm: world.data.guns[salvo.gun]?.calibreMm ?? 127 }]
+  })
+  return { starShells, smoke, shells }
+}
+
 /** Builds a side's view: its own forces, every base, and of the enemy only its contacts. */
 export function buildView(state: SimState, world: World, side: Side, watch?: string): SideView {
   syncRebuilds(state, world)
@@ -781,6 +888,8 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
     const shipClass = record && world.data.classes[record.class]
     if (!record || !shipClass) return
     const contact = ship.taskForceId === undefined ? undefined : contactOf.get(ship.taskForceId)
+    // Her searchlight is drawn only where it falls on one of the side's own ships.
+    const lit = ship.battle.searchlight === undefined ? undefined : own.find(candidate => candidate.id === ship.battle?.searchlight)?.battle?.position
     marks.push({
       mark,
       ...(contact && { contactId: contact.id }),
@@ -792,7 +901,11 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
       lengthM: shipClass.dimensions.lengthM,
       beamM: shipClass.dimensions.beamM,
       outline: outlineOf(world.data, shipClass),
-      burning: ship.damage?.fire.some(fire => fire > 0.3) ?? false,
+      burning: burningShip(ship),
+      firing: ship.battle.firedAt !== undefined && state.time - ship.battle.firedAt <= FIRING_SECONDS,
+      lit: ship.battle.lit ?? false,
+      ...(ship.battle.seenByRadar && { byRadar: true as const }),
+      ...(lit && { searchlight: { ...lit } }),
       ...(contact?.level === 'identified' && { name: record.name, classId: record.class }),
     })
   })
@@ -854,12 +967,14 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         })?.id,
         troops: troopsView(world, taskForce.cargo?.troops ?? []),
         radarNmi: taskForce.shipIds.reduce((best, id) => Math.max(best, radarFit(world.data, id, state.time).rangeNmi), 0),
+        ...commanderView(state, world, taskForce),
         ...(taskForce.cargo && { cargo: { ...taskForce.cargo, troops: taskForce.cargo.troops.map(each => ({ ...each })), capacity: { ...taskForce.cargo.capacity } } }),
         ...(taskForce.patrol && { patrol: { ...taskForce.patrol, centre: { ...taskForce.patrol.centre } } }),
         ...(taskForce.convoy && { convoy: { ...taskForce.convoy } }),
         ...(taskForce.landing && { landing: { ...taskForce.landing } }),
       }
     }),
+    admirals: admiralViews(state, world, side),
     bases: state.bases.flatMap(base => {
       const record = world.data.bases[base.id]
       if (!record) return []
@@ -892,6 +1007,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
       torpedoes: state.torpedoes.filter(torpedo => torpedo.side === side || torpedo.sighted).map(torpedo => ({ id: torpedo.id, position: { ...torpedo.position }, course: torpedo.course, knots: torpedo.knots, own: torpedo.side === side })),
       // A side sees what its own fire does, and what falls round its own ships.
       effects: state.effects.filter(effect => effect.side === side || own.some(ship => ship.battle && Math.abs(ship.battle.position.lat - effect.position.lat) < 0.02 && Math.abs(ship.battle.position.lon - effect.position.lon) < 0.02)).map(effect => ({ ...effect, position: { ...effect.position } })),
+      ...battleLight(state, world, side, own),
     },
     squadrons: state.squadrons.flatMap((squadron): SquadronView[] => {
       const aircraft = world.data.aircraft[squadron.aircraft]
@@ -933,18 +1049,34 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         aircraft: flightCount(flight),
         parts: flight.parts.flatMap(part => {
           const squadron = state.squadrons.find(candidate => candidate.id === part.squadronId)
-          return squadron && part.count > 0 ? [{ squadronId: part.squadronId, name: squadron.name, aircraftName: world.data.aircraft[squadron.aircraft]?.name ?? '', count: part.count }] : []
+          const aircraft = squadron && world.data.aircraft[squadron.aircraft]
+          return squadron && aircraft && part.count > 0 ? [{ squadronId: part.squadronId, name: squadron.name, aircraftName: aircraft.name, role: aircraft.role, count: part.count }] : []
         }),
         position: { ...flight.position },
         heading: flight.heading,
+        knots: flight.knots,
         aloft: isAirborne(flight),
         waypoints: flight.waypoints.map(waypoint => ({ ...waypoint })),
         ...(target && { target: { position: { ...target.position }, ...(contact && { contactId: contact.id }), ...(target.baseId !== undefined && { baseId: target.baseId, baseName: world.data.bases[target.baseId]?.name ?? '' }), ...(target.what && { what: target.what }) } }),
         staff: flight.staff === true,
+        ...(flight.phase === 'launching' && { launched: Math.min(flightCount(flight), Math.floor(flight.moved)) }),
+        ...(flight.phaseEnds !== undefined && (flight.phase === 'arming' || flight.phase === 'ready' || flight.phase === 'formingUp') && { phaseEnds: flight.phaseEnds }),
+        ...(flight.departed && { departed: { position: { ...flight.departed.position }, time: flight.departed.time } }),
+        ...(flight.met && { met: ownMeeting(flight) }),
+        ...(flight.attack && { attack: ownAttack(state, flight) }),
       }]
     }),
     // The enemy's aircraft only while they are on the plot, and only as many as could be told.
-    raids: state.flights.filter(flight => flight.side !== side && isAirborne(flight) && flight.detected !== undefined && state.time - flight.detected <= RAID_SHOWN_SECONDS).map(flight => ({ id: flight.id, position: { ...flight.position }, heading: flight.heading, aircraft: Math.max(1, Math.round(flightCount(flight) * (0.8 + 0.4 * ((flight.id % 7) / 6)))) })),
+    // A raid over the side's own ships, or just gone from them, is in plain sight whatever was reported.
+    raids: state.flights.filter(flight => flight.side !== side && isAirborne(flight) && ((flight.detected !== undefined && state.time - flight.detected <= RAID_SHOWN_SECONDS) || seenAttacking(state, flight, side))).map(flight => ({
+      id: flight.id,
+      position: { ...flight.position },
+      heading: flight.heading,
+      aircraft: Math.max(1, Math.round(flightCount(flight) * (0.8 + 0.4 * ((flight.id % 7) / 6)))),
+      knots: flight.knots,
+      ...(flight.met && { met: theirMeeting(flight) }),
+      ...(flight.attack && { attack: theirAttack(flight, side) }),
+    })),
     airOrders: [...new Map(state.squadrons.filter(squadron => squadron.side === side).map(squadron => [homeKey(squadron.home), squadron.home])).values()].map(home => ({ home: { ...home }, cap: state.airOrders.find(order => homeKey(order.home) === homeKey(home))?.cap ?? 0, staff: staffRuns(state, home, side) })),
     war: standing(state, world, side),
     ...(state.ended && { ended: { ...state.ended } }),

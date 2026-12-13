@@ -3,7 +3,7 @@ import type { Side } from '../unit/taskForce.ts'
 import type { Position } from '../world/geometry.ts'
 import { type LandMask, isLand } from '../world/landMask.ts'
 import { isOpenSea } from '../world/pathfinding.ts'
-import type { Base, GameData, Navy, Scenario } from './schema.ts'
+import { ADMIRAL_RANKS, type Base, type GameData, type Navy, type Scenario } from './schema.ts'
 
 /** The side a navy fought on. */
 export function sideOf(navy: Navy): Side {
@@ -194,6 +194,16 @@ export function checkData(data: GameData, mask: LandMask): string[] {
     if (!Object.values(data.ships).some(ship => ship.whatIf === id)) problems.push(`whatIfs/${id}: no ship in ships/ names it.`)
   }
 
+  // Every navy with ships knows how it fights at night from the war's first day, one entry to a day.
+  for (const navy of new Set(Object.values(data.ships).map(ship => ship.navy))) {
+    const entries = Object.values(data.nightFighting).filter(entry => entry.navy === navy)
+    if (!entries.some(entry => entry.from <= WAR_OPENS)) problems.push(`nightFighting: ${navy} has ships and no entry from ${WAR_OPENS}.`)
+    if (new Set(entries.map(entry => entry.from)).size < entries.length) problems.push(`nightFighting: ${navy} has two entries from one day.`)
+  }
+  for (const [id, entry] of Object.entries(data.nightFighting)) {
+    if (id !== `${entry.navy}-${entry.from.slice(0, 4)}`) problems.push(`nightFighting/${id}: is named for its navy and the year it holds from, "${entry.navy}-${entry.from.slice(0, 4)}".`)
+  }
+
   if (Object.values(data.bases).filter(base => base.canal).length > 1) problems.push('bases: more than one holds the Panama Canal\'s locks.')
   for (const [id, base] of Object.entries(data.bases)) {
     const at = `bases/${id}`
@@ -357,6 +367,27 @@ export function checkData(data: GameData, mask: LandMask): string[] {
       if (inCommission && !placed.has(ship)) problems.push(`${at}: does not place ${ship}, in commission on its date.`)
       if (!inCommission && placed.has(ship)) problems.push(`${at}: places ${ship}, not in commission on its date.`)
     }
+  }
+
+  for (const [id, admiral] of Object.entries(data.admirals)) {
+    const at = `admirals/${id}`
+    // His grades rise in seniority, one after another, each later than the last.
+    admiral.ranks.forEach((entry, index) => {
+      const before = admiral.ranks[index - 1]
+      if (before && (entry.from <= before.from || ADMIRAL_RANKS.indexOf(entry.rank) <= ADMIRAL_RANKS.indexOf(before.rank))) problems.push(`${at}: his grades are not each senior to and later than the one before.`)
+      if (entry.from <= admiral.born) problems.push(`${at}: he holds a grade before he was born.`)
+    })
+    admiral.commands.forEach((command, index) => {
+      const before = admiral.commands[index - 1]
+      if (before && command.from < before.from) problems.push(`${at}: his commands are not in date order.`)
+      if (command.until !== undefined && command.until <= command.from) problems.push(`${at}: his command "${command.command}" ends before it begins.`)
+      const flagship = command.flagship === undefined ? undefined : data.ships[command.flagship]
+      if (command.flagship !== undefined && !flagship) problems.push(`${at}: his flagship "${command.flagship}" is not in ships/.`)
+      else if (flagship && sideOf(flagship.navy) !== sideOf(admiral.navy)) problems.push(`${at}: his flagship ${command.flagship} is the other side's.`)
+      if (admiral.died && command.from > admiral.died.date) problems.push(`${at}: he holds a command after he died.`)
+    })
+    for (const away of admiral.away ?? []) if (away.until !== undefined && away.until <= away.from) problems.push(`${at}: a time away ends before it begins.`)
+    if (admiral.died && admiral.died.date <= admiral.born) problems.push(`${at}: he dies before he was born.`)
   }
   return problems
 }

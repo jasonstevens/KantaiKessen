@@ -5,6 +5,7 @@ import { lookoutHeightM, radarRangeNmi, sightingRanges } from '../detect/sightin
 import type { ShipClass } from '../data/schema.ts'
 import { classOf, shipsById } from '../logistics/fuel.ts'
 import type { Engagement, ShipState, SimState, World } from '../state.ts'
+import { actionEnds, actionGoesOn, doctrineOf } from '../unit/admiral.ts'
 import type { TaskForce } from '../unit/taskForce.ts'
 import { distanceNmi } from '../world/geometry.ts'
 import { isLand } from '../world/landMask.ts'
@@ -14,6 +15,7 @@ import { condition, damageActive, damageStep, modelOf } from './damage.ts'
 import { stations } from './formation.ts'
 import { type FireControl, OPEN_FIRE_SHARE, bears, landSalvo, reachYards, splashPosition, tableAt, trackTarget } from './gunnery.ts'
 import { YARDS_PER_NMI, bearingTo, moveShip, rangeYards, relativePosition, turnTo } from './kinematics.ts'
+import { FLASH_SECONDS, LIT_NMI, type Lighting, SEARCHLIGHT_SEEN_NMI, clearLight, illuminate, laySmoke, litShips, smokeScreen } from './light.ts'
 import { launchTorpedoes, reloadTubes, stepTorpedoes, tubesOf } from './torpedo.ts'
 
 /**
@@ -26,9 +28,6 @@ export const ENGAGE_NMI = 50
 export const RELEASE_NMI = 60
 /** The war goes on stepping a second at a time for this long after the last shot of an engagement. */
 const HOT_AFTER_FIRE_SECONDS = 600
-/** A ship that has just fired, or is burning, is seen this far off at night, weather allowing. */
-const LIT_NMI = 10
-const FLASH_SECONDS = 20
 /** Things drawn for a few seconds are kept this long. */
 const EFFECT_SECONDS = 12
 /** Ships take this long to close up at action stations from the first report of an enemy, or the first hit. */
@@ -186,6 +185,7 @@ export function updateEngagements(state: SimState, world: World): void {
 }
 
 function endBattle(state: SimState, engagement: Engagement): void {
+  actionEnds(state, engagement)
   for (const taskForce of state.taskForces) {
     if (engagement.taskForceIds.includes(taskForce.id)) tell(state, { side: taskForce.side, kind: 'battleEnds', taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...taskForce.position } })
   }
@@ -202,7 +202,7 @@ function fired(state: SimState, engagement: Engagement, forces: ForceShips[], by
   engagement.lastFire = state.time
 }
 
-interface Sky {
+export interface Sky {
   light: Light
   weather: Weather
 }
@@ -224,31 +224,46 @@ function fireRange(ranges: { detected: number; classified: number }): number {
   return Math.max(ranges.classified, ranges.detected * 0.75)
 }
 
-/** Works out which ships the other side can see well enough to fire on. */
-function lookOut(state: SimState, world: World, forces: ForceShips[], sky: Sky): void {
+/**
+ * Works out which ships the other side can see well enough to fire on, and how: by eye, or on a radar screen alone.
+ * At night a ship is seen by the light on her (star shell, a searchlight, her own fires or gun flashes) and from
+ * much further while she shows a searchlight herself. Smoke hides from the eye, not from radar, what is behind it.
+ */
+export function lookOut(state: SimState, world: World, engagement: Engagement, forces: ForceShips[], sky: Sky): void {
   const night = sky.light.daylight < 0.5
+  const screen = smokeScreen(state, engagement.at)
+  const lit = night ? litShips(state, forces.flatMap(force => force.ships), sky.weather, screen) : new Set<string>()
   for (const force of forces) {
     const watchers = forces.filter(other => other.taskForce.side !== force.taskForce.side).flatMap(other => other.ships).filter(ship => ship.battle)
     for (const ship of force.ships) {
       const battle = ship.battle
       const shipClass = classOf(world.data, ship.id)
       if (!battle || !shipClass) continue
-      const lit = (battle.firedAt !== undefined && state.time - battle.firedAt <= FLASH_SECONDS) || (ship.damage?.fire.some(fire => fire > 0.3) ?? false)
-      let seen = false
+      const flash = battle.firedAt !== undefined && state.time - battle.firedAt <= FLASH_SECONDS
+      const showing = battle.searchlight !== undefined
+      let eye = false
+      let radarOnly = false
       for (const watcher of watchers) {
         const watcherClass = classOf(world.data, watcher.id)
         if (!watcherClass || !watcher.battle) continue
         const nmi = rangeYards(battle.position, watcher.battle.position) / YARDS_PER_NMI
-        if (night && lit && nmi <= Math.min(LIT_NMI, sky.weather.visibilityNmi)) seen = true
-        else if (nmi <= fireRange(sightingRanges(lookoutHeightM(watcherClass.type), watcher.side, shipClass.type, sky.light, sky.weather))) seen = true
-        else {
-          const radar = radarFit(world.data, watcher.id, state.time)
-          if (radar.gunnery && nmi <= Math.min(15, radarRangeNmi(radar.rangeNmi, shipClass.type)) && !(watcher.damage && !condition(watcherClass, modelOf(world.data, watcher.id)!.model, watcher.damage).radar)) seen = true
+        if (!screen.blocks(watcher.battle.position, battle.position)) {
+          if (night && showing && nmi <= Math.min(SEARCHLIGHT_SEEN_NMI, sky.weather.visibilityNmi)) eye = true
+          else if (night && (lit.has(ship.id) || flash) && nmi <= Math.min(LIT_NMI, sky.weather.visibilityNmi)) eye = true
+          else if (nmi <= fireRange(sightingRanges(lookoutHeightM(watcherClass.type), watcher.side, shipClass.type, sky.light, sky.weather))) eye = true
         }
-        if (seen) break
+        if (eye) break
+        if (!radarOnly) {
+          const radar = radarFit(world.data, watcher.id, state.time)
+          if (radar.gunnery && nmi <= Math.min(15, radarRangeNmi(radar.rangeNmi, shipClass.type)) && !(watcher.damage && !condition(watcherClass, modelOf(world.data, watcher.id)!.model, watcher.damage).radar)) radarOnly = true
+        }
       }
-      if (seen) battle.seen = true
+      if (eye || radarOnly) battle.seen = true
       else delete battle.seen
+      if (radarOnly && !eye) battle.seenByRadar = true
+      else delete battle.seenByRadar
+      if (lit.has(ship.id)) battle.lit = true
+      else delete battle.lit
     }
   }
 }
@@ -262,7 +277,7 @@ function fireGuns(state: SimState, world: World, engagement: Engagement, forces:
   const now = condition(shipClass, found.model, ship.damage)
   const yards = rangeYards(battle.position, enemy.position)
   const radar = radarFit(world.data, ship.id, state.time)
-  const control: FireControl = { light: sky.light, radar: radar.gunnery && now.radar, directors: now.directors, othersFiring, crew: now.crew }
+  const control: FireControl = { light: sky.light, radar: radar.gunnery && now.radar, directors: now.directors, othersFiring, crew: now.crew, ...(enemy.lit && { lit: true }) }
   trackTarget(battle, enemy, control, yards)
   const relative = (bearingTo(battle.position, enemy.position) - battle.heading + 360) % 360
   const night = sky.light.daylight < 0.5
@@ -281,7 +296,7 @@ function fireGuns(state: SimState, world: World, engagement: Engagement, forces:
   for (const [gun, shells] of byGun) {
     const line = tableAt(world.data.rangeTables[gun] as NonNullable<(typeof world.data.rangeTables)[string]>, yards)
     if (!line) continue
-    state.salvos.push({ landsAt: state.time + Math.max(1, Math.round(line.timeOfFlightSeconds)), firerId: ship.id, targetId: target.id, gun, shells, rangeYards: yards, solution: battle.solution, targetHeading: enemy.heading })
+    state.salvos.push({ landsAt: state.time + Math.max(1, Math.round(line.timeOfFlightSeconds)), firerId: ship.id, targetId: target.id, gun, shells, rangeYards: yards, solution: battle.solution, targetHeading: enemy.heading, firedAt: state.time, from: { ...battle.position } })
     battle.firedAt = state.time
     fired(state, engagement, forces, force.taskForce)
   }
@@ -316,9 +331,28 @@ export function battleStep(state: SimState, world: World, seconds: number): void
       // Ships that joined a task force already in action take their stations.
       if (force.ships.some(ship => !ship.battle)) enterBattle(state, world, force.taskForce, force.ships)
     }
-    if (seconds > 1 || state.time % 5 === 0) lookOut(state, world, forces, sky)
+    const lighting: Lighting = {
+      light: sky.light,
+      weather: sky.weather,
+      mayFire: (force, ship) => {
+        const orders = force.taskForce.orders
+        const readyAt = Math.min(force.taskForce.readyAt ?? -Infinity, ship.readyAt ?? Infinity)
+        return readyAt <= state.time && !orders?.holdFire && (orders?.holdFireUntil ?? -Infinity) <= state.time && (force.taskForce.battle?.gunsFree ?? true)
+      },
+      gunRadar: ship => {
+        const found = modelOf(world.data, ship.id)
+        return radarFit(world.data, ship.id, state.time).gunnery && found !== undefined && condition(found.shipClass, found.model, ship.damage).radar
+      },
+    }
+    if (seconds > 1 || state.time % 5 === 0) {
+      for (const force of illuminate(state, world, forces, lighting)) fired(state, engagement, forces, force.taskForce)
+      lookOut(state, world, engagement, forces, sky)
+    }
+    laySmoke(state, world, forces, sky.weather, seconds)
     if (seconds > 1 || state.time % 15 === 0 || forces.some(force => !force.taskForce.battle)) {
       for (const force of forces) forceAi(state, world, force, forces.filter(other => other.taskForce.side !== force.taskForce.side), sky.light, forces.filter(other => other !== force && other.taskForce.side === force.taskForce.side))
+      // The admirals in it once it has had fire, for their records (`unit/admiral.ts`).
+      if (engagement.lastFire !== undefined) actionGoesOn(state, world, engagement, forces.map(force => force.taskForce))
     }
     const night = sky.light.daylight < 0.5
     const choose = seconds > 1 || state.time % 10 === 0
@@ -327,6 +361,7 @@ export function battleStep(state: SimState, world: World, seconds: number): void
     for (const force of forces) {
       steer(state, world, force)
       const enemies = forces.filter(other => other.taskForce.side !== force.taskForce.side).flatMap(other => other.ships)
+      const objectives = choose ? doctrineOf(state, world, force.taskForce).objectives : []
       for (const ship of force.ships) {
         const battle = ship.battle
         const found = modelOf(world.data, ship.id)
@@ -341,7 +376,7 @@ export function battleStep(state: SimState, world: World, seconds: number): void
         }
         reloadTubes(state, ship, found.shipClass)
         if (choose) {
-          const targetId = chooseTarget(world, force.taskForce, ship, found.shipClass, enemies, firingOn)
+          const targetId = chooseTarget(world, force.taskForce, ship, found.shipClass, enemies, firingOn, objectives)
           if (targetId !== battle.targetId) {
             if (battle.targetId !== undefined) firingOn.set(battle.targetId, (firingOn.get(battle.targetId) ?? 1) - 1)
             if (targetId === undefined) delete battle.targetId
@@ -391,13 +426,18 @@ export function battleStep(state: SimState, world: World, seconds: number): void
       const firer = ships.get(salvo.firerId)
       if (!target?.battle || target.sunk) continue
       const at = target.battle.position
-      const night = lightAt(state.time, at).daylight < 0.5
+      // A target lit up at night is hit as often as by day.
+      const night = lightAt(state.time, at).daylight < 0.5 && !target.battle.lit
       const result = landSalvo(state, world, salvo, firer, target, night)
       const calibreMm = world.data.guns[salvo.gun]?.calibreMm ?? 127
       const side = firer?.side ?? (target.side === 'japan' ? 'allies' : 'japan')
       if (result.hits > 0) {
         // Hits shake a ship's own shooting: smoke, shock and men down at the directors and guns.
-        if (target.battle) target.battle.solution = Math.max(0.1, target.battle.solution - HIT_SHAKES_SOLUTION * result.hits)
+        // A searchlight is shot out, or put out under fire.
+        if (target.battle) {
+          target.battle.solution = Math.max(0.1, target.battle.solution - HIT_SHAKES_SOLUTION * result.hits)
+          delete target.battle.searchlight
+        }
         state.effects.push({ time: state.time, kind: 'hit', position: { ...at }, side, calibreMm })
         report(state, world, target, `by ${result.hits === 1 ? 'a' : result.hits} ${Math.round(calibreMm)} mm ${result.hits === 1 ? 'shell' : 'shells'}`)
       } else if (target.battle) {
@@ -437,6 +477,7 @@ export function battleStep(state: SimState, world: World, seconds: number): void
   }
 
   state.effects = state.effects.filter(effect => state.time - effect.time < EFFECT_SECONDS)
+  clearLight(state)
 }
 
 /** Carries forward the flooding, fires and damage control of every ship that has any, in or out of battle. */

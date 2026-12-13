@@ -6,6 +6,7 @@ import type { Position } from '../world/geometry.ts'
 
 /** The kinds of thing a side is told of. One per line, in name order; each feature adds its own. */
 export const MESSAGE_KINDS = [
+  'admiral',
   'airAttack',
   'airRaidDetected',
   'airUnitArrived',
@@ -80,6 +81,8 @@ export interface Message {
   by?: 'aircraft' | 'radar' | 'visual'
   /** How many aircraft, as near as could be told. */
   aircraft?: number
+  /** The enemy's aircraft it reports, while they are on the plot: for the chart to follow them. */
+  flightId?: number
   /** A few words more, where the kind needs them: what hit a ship, what a decision is. */
   detail?: string
   /** About a force the staff runs: it takes the alert setting for those. */

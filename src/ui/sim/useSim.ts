@@ -44,6 +44,8 @@ export interface Sim {
   whatIfs: WhatIfChoice[]
   paused: boolean
   compression: number
+  /** When the latest view arrived, by the page's clock: the chart carries strikes on from it between views. */
+  viewAt: number
   /** The last refusal from the simulation, with a count so the same reason shows again. */
   refusal: { reason: string; count: number } | undefined
   /** Alerts not yet dismissed, the oldest first. */
@@ -74,6 +76,7 @@ export function useSim(): Sim {
   const [whatIfs, setWhatIfs] = useState<WhatIfChoice[]>([])
   const [paused, setPausedState] = useState(true)
   const [compression, setCompressionState] = useState(60)
+  const [viewAt, setViewAt] = useState(0)
   const [refusal, setRefusal] = useState<{ reason: string; count: number }>()
   const [alerts, setAlerts] = useState<Alert[]>([])
   const [alertSettings, setAlertSettingsState] = useState(storedAlertSettings)
@@ -104,6 +107,7 @@ export function useSim(): Sim {
           break
         case 'view':
           setView(message.view)
+          setViewAt(performance.now())
           setPausedState(message.paused)
           setCompressionState(message.compression)
           break
@@ -152,5 +156,5 @@ export function useSim(): Sim {
     post({ type: 'save', requestId })
   }), [post])
 
-  return { ready: mask !== undefined && scenarios.length > 0, view, mask, scenarios, whatIfs, paused, compression, refusal, alerts, dismissAlerts, alertSettings, setAlertSettings, send, setPaused, setCompression, watch, newWar, snapshot, load }
+  return { ready: mask !== undefined && scenarios.length > 0, view, mask, scenarios, whatIfs, paused, compression, viewAt, refusal, alerts, dismissAlerts, alertSettings, setAlertSettings, send, setPaused, setCompression, watch, newWar, snapshot, load }
 }

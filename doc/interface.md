@@ -300,11 +300,13 @@ From 1,500 pixels to a degree every ship of the side's is drawn from above, to s
   above once she is large enough to see (hull from her length and beam, main turrets, a carrier's flight deck),
   with her wake, gun flashes, shell splashes and hits, torpedo tracks (the side's own, and the enemy's once
   sighted), fires, and enemy ships in sight in the enemy's colour. The chart zooms to 200,000 pixels to a degree
-  and is darkened at night from 300. Not drawn yet: smoke, star shell and searchlights.
+  and is darkened at night from 300. Smoke, star shell and searchlights since 12 December 2026 ("The night
+  action").
 - **Picking.** In the battle view a click on one of the side's ships opens her panel; a click on an enemy ship
   opens its contact, or with the conn of a ship gives her that target.
 - **Task force panel, "In action":** "Battle view", "Fight on its own", "Course (degrees)", "Battle speed
-  (knots)", "Formation", "Target", "Hold fire" and "Launch torpedoes".
+  (knots)", "Formation", "Target", "Hold fire", "Launch torpedoes", and since 12 December 2026 "Lights at night"
+  and "Make smoke".
 - **Ship panel** (a ship's name in any ship list): class, "Rebuild" (what she could be rebuilt as, where and how
   long, once it is open), type, course, speed, fuel, target and fire control
   solution; "Take the conn" while her task force is in action, then "Course (degrees)", "Speed (knots)", "Target",
@@ -859,3 +861,94 @@ The user's call, 12 December 2026: "I just want to go to the poles on the sectio
   (`src/ui/chart/poles.ts`), read by the globe's shader for every pixel past the limits, after the sea and before the
   land, so no seam runs along a meridian or the date line. It comes in with the globe through the morph, and the
   night falls on it as on the chart.
+
+## Strikes drawn (12 December 2026)
+
+The user's call, 12 December 2026, of the concept "Strikes take off, form up, fly out and attack, with flak bursts and
+fighters, as a scene you can watch or skip": "C3 is a big yes, it's high priority." and "C1? And C3. Are the most
+simulation-y things that will change the game and make it really schmick." Carrier battles are the other half of the
+war, and until now they happened out of sight: a strike was one aircraft with its count until it was home. The model
+is in `doc/simulation/air.md`, "Strikes as they went in"; the chart draws what it does, as the side sees it.
+
+- **Drawn** (`src/ui/chart/strikes.ts`), on the globe and the flat chart alike, through `project` like everything on
+  the sea, and over the ships close in:
+  - Taking off and forming up: the aircraft off so far circling over the carrier, then the whole strike.
+  - Out: a vee of up to seven aircraft with its count, along a dashed track from where it set out (and through where
+    it was met). A raid is the same in the enemy's colour, "About 30".
+  - The fight where the patrol met it, for three minutes: the patrol's way out from over its force, the two sides
+    circling, bursts of fire between them, and every aircraft lost going down in smoke one after another, the side's
+    own in its colour.
+  - The attack: the escort circling over the force; each section running in on its own bearing (dive bombers from a
+    mile and a half, torpedo bombers low from three miles, level bombers from four) through the flak, then away past
+    her; the torpedoes running in for their last 55 seconds; and at the section's moment in the model its hits (a
+    flash and smoke drifting off) and the rest wide (splashes). Until the model has worked out a run the flak is
+    drawn light and nothing falls; from then it is drawn as thick as the fire the model weighed, and those it
+    brought down fall as the section pulls away. How each run is drawn about its moment is for the eye only.
+  - Home: the dashed track back from the target.
+  - What the side sees only: its own strike's claims, never its true hits; of a raid on it, its own ships' true
+    hits and its own fighters' fight. A raid over its ships is drawn whether or not it was reported.
+  - Further out than two pixels to the mile a strike is its formation, its track and a flash for a hit; closer in,
+    the runs, flak and fights. The aircraft are the chart's own, a size on the screen at any zoom.
+- **Between views:** at a minute a second or slower the war steps less often than the eye wants, so while a strike
+  or raid is in the air the chart carries them on by the clock twenty times a second, no further than the next view.
+  Faster than that the views come ten times a second. Nothing in the war reads what is drawn between views.
+- **Watching a strike** (`src/ui/shell/strikeWatch.ts`): "Watch" on a strike's line under "Flights" in "Air
+  operations", once it is in the air, or on a raid's alert while the raid is on the plot. The chart goes to it and
+  follows it; the clock is slowed to a minute a second on its way, and to ten seconds a second as it comes within
+  30 miles of the force it is going for, meets its fighters or goes in, closer in each time. Once its attack is over
+  the clock goes back to what it was, no faster than a minute a second while it is followed home. A bar across the
+  top of the chart names it and says where it has got to ("2 of 9 sections in: 1 hit claimed, 1 lost to flak"),
+  with "Stop watching". "Stop watching", "Watch" pressed again, or the strike landing or going from the plot, ends
+  it: the chart stays where it is and the clock goes back to what the player had.
+- **Skipping it:** a strike not watched plays out as it would, at whatever speed the clock is at; the watch is the
+  only thing that slows the clock for it, and it only ever slows it.
+- "Watch" is pressed while its strike is watched and the same size either way, and the bar lies over the chart, so
+  nothing moves when either changes (`CLAUDE.md`, "A switch never moves what is round it").
+- Not built: raids on bases and harbours drawn as they go in (they are still one step in the model); a patrol drawn
+  low or high, since height is not modelled; the other aircraft (searches, patrols) carried on between views.
+
+## Admirals (12 December 2026)
+
+`src/ui/panels/AdmiralsPanel.tsx`, opened from "Admirals" on the top bar (a rear admiral's flag of two stars), first
+of the bar's war buttons (`doc/admirals.md`).
+
+- **The list:** the side's flag officers, those in command first, then seconds, flags in port, ashore, on leave,
+  relieved and killed; each with his grade and name, where his flag is in a line, and how worn he is (fresh,
+  feeling it, tired, worn out). Its tiles count flag officers, those in command and the task forces with none.
+- **An admiral:** "← Admirals" back to the list; tiles for the day he took his grade, his strain, his days at sea and
+  his actions; three tabs. *Directive:* a task force to give him and "Give him the command", "Go to his force",
+  "Relieve him", "Rest him 30 days" and "Promote him", each always there and dimmed with its reason when it can't
+  be done; his posture, risk and three objectives in order, his standing orders, and "How he will fight", the
+  doctrine they make with his character. *Record:* each action, and every ship lost under him. *Character:* his
+  three traits, whether he was an aviator, the file's notes, his commands in history and his sources.
+- **A task force's card** has a line under its tiles, always there: "Commanded by" and his grade and name, which
+  opens him in the Admirals panel, or "No flag officer".
+
+## The night action (12 December 2026)
+
+The user's call, 12 December 2026, on the roadmap's concept C1: "I think we've already got roadmap for C1… we do
+wanna do that… really important." And: "C1? And C3. Are the most simulation-y things that will change the game and
+make it really schmick." The concept: a dark sea where star shell, searchlights, gun flashes, fires and burning
+ships are the only light, each showing up the ships near it; tracers, splashes, torpedo tracks and drifting smoke
+following the battle tick; what is on screen is what the side sees in the model. The model is in
+`doc/simulation/engagements.md`, "The night action".
+
+- **Where:** the battle view, on the globe and the flat chart alike (`src/ui/chart/battle.ts`, with the light in
+  `src/ui/chart/nightLight.ts`), from what the side's view holds and nothing else (`battleLight` in
+  `src/sim/view.ts`).
+- **The dark.** The night's darkening is as before. Under the ships, each light throws a pool on the sea that lifts
+  the darkness, by how dark it is: star shell a white-gold mile across, falling off over the last fifth of its
+  minute; a searchlight a narrow pale-blue beam from its lamp to its target with a pool where it falls; a fire an
+  orange glow; a gun flash a brief yellow one.
+- **The ships.** A ship lit (her own or the enemy's) is drawn in her full colours; one in the dark is dimmed with
+  the night as before. An enemy ship the side holds by radar alone is drawn as a dashed ellipse in the enemy's
+  colour, with no outline, as a blip would show her. An enemy ship firing shows her flash.
+- **Over the ships:** smoke as grey puffs, thicker in their middles, drifting with the wind; tracers, a short bright
+  streak running along each shell's flight from where it was fired to where it falls, the side's own and the
+  enemy's that fall on its ships from a ship in sight; star shell as a bright point under its parachute; a
+  searchlight's lamp. Splashes, hits and torpedo tracks as before.
+- **Orders,** in the task force panel's "In action": "Lights at night" ("As its navy's doctrine", "Illuminate:
+  searchlights and star shell", "Darken ship: show no light") and "Make smoke", each with its tip.
+- **Saves:** STATE_FORMAT is 16; a save from before is not loaded.
+- **Not yet:** the light drawn at the smaller scales before ships are drawn (the glow of a distant action on the
+  chart), sound, and star shell and searchlights in the ship panel.

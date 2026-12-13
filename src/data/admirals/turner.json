@@ -1,0 +1,40 @@
+{
+  "name": "Richmond K. Turner",
+  "navy": "unitedStates",
+  "born": "1885-05-27",
+  "ranks": [
+    {
+      "rank": "rearAdmiral",
+      "from": "1941-01-01"
+    },
+    {
+      "rank": "viceAdmiral",
+      "from": "1944-03-07"
+    },
+    {
+      "rank": "admiral",
+      "from": "1945-05-24"
+    }
+  ],
+  "joins": {
+    "date": "1942-07-18",
+    "why": "Came from Washington to command the Amphibious Force, South Pacific"
+  },
+  "commands": [
+    {
+      "from": "1942-07-18",
+      "command": "Amphibious Force, South Pacific (Task Force 62); the Fifth Amphibious Force from 1943"
+    }
+  ],
+  "aviator": true,
+  "traits": {
+    "aggression": 4,
+    "prudence": 3,
+    "nerve": 4
+  },
+  "sources": [
+    "Wikipedia, \"Richmond K. Turner\" (read 12 December 2026): born 27 May 1885; rear admiral January 1941, vice admiral 7 March 1944, admiral 24 May 1945; the Amphibious Force, South Pacific (Task Force 62) through Guadalcanal and the landings after; designated a naval aviator in 1927; known as Terrible Turner.",
+    "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
+  ],
+  "notes": "Read as aggression 4, nerve 4, prudence 3. His flagship McCawley, a transport, is not in the game's ships, so no flagship is given. Days not on the page, UNSURE: rear admiral taken as 1 January 1941; arrival 18 July 1942."
+}

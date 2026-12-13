@@ -26,17 +26,85 @@ Where opposing ships are near each other the war is fought ship by ship (`src/si
   force or left to suit its ships. The guide is the first ship of the battle order still under way and not
   conned by the player.
 - **Seeing.** A ship is seen, and so can be fired on, inside the range at which her type is classified, or three
-  quarters of the range at which she is detected; lit by her own fires or gunfire within 10 miles at night; or by
-  a gunnery radar within 15 miles.
+  quarters of the range at which she is detected; at night, lit (by star shell, a searchlight or her own fires) or
+  just fired within 10 miles, and showing a searchlight within 15; or by a gunnery radar within 15 miles. Smoke
+  between hides her from the eye, not from radar ("The night action" below).
 - **Action stations.** A force's guns are ready 180 seconds after it enters an engagement. In a force caught
   unready (the benches only, so far) a ship fires only once she herself has been hit, 180 seconds after.
 - **Battle orders** (the `SetBattleOrders` command): a course and battle speed, a formation, a target contact,
   "Hold fire", and "Fight on its own", which hands the force to the battle AI (`doc/ai.md`). "Launch torpedoes"
-  has each ship fire hers when they bear, for ten minutes.
+  has each ship fire hers when they bear, for ten minutes. "Lights at night" (its navy's doctrine, illuminate, or
+  darken ship) and "Make smoke" are the night action's ("The night action" below).
 - **The conn** (`TakeConn`, `SetHelm`, `SetTarget`, `FireTorpedoes`, `ReleaseConn`): one ship at a time, and
   only in action. A conned ship steers the course and speed ordered, fires on the target given or her own choice,
   fires torpedoes only when told, doesn't comb tracks by herself, and puts the damage control officer's large
   decisions to the player.
-- **Not built yet:** divisions within a task force, smoke, star shell and searchlights, secondary batteries in
-  surface fire, hits by a side's own torpedoes, the admiral's stand-by, tow and scuttle, surprise (a force caught
+- **Not built yet:** divisions within a task force, secondary batteries in surface fire (and the star shell they
+  fired), hits by a side's own torpedoes, the admiral's stand-by, tow and scuttle, surprise (a force caught
   unready is set so only in the benches), and radar blinded by land behind the target.
+
+## The night action (12 December 2026)
+
+The user's call, 12 December 2026, on the roadmap's concept C1, the night action lit by the sim: "I think we've
+already got roadmap for C1… we do wanna do that… really important." And: "C1? And C3. Are the most simulation-y
+things that will change the game and make it really schmick." The concept agreed: a dark sea where star shell,
+searchlights, gun flashes, fires and burning ships are the only light, and each one shows up the ships near it;
+tracers, splashes, torpedo tracks and drifting smoke follow the battle tick; what the player sees on screen is what
+their side sees in the model (`doc/interface.md`, "The night action").
+
+Built in `src/sim/combat/light.ts`, worked every five seconds of the battle tick before the lookouts look
+(`battleStep` in `engagement.ts`):
+
+- **Each navy's practice by date** (`src/data/nightFighting/`, one file a navy and date; `nightDoctrine`): whether
+  its ships use searchlights and star shell always, never, or only when no radar of hers can lay her guns. A
+  force's "Lights at night" order overrides it: "Illuminate" lights up whatever she has; "Darken ship" shows none.
+
+  | Navy | From | Searchlights | Star shell | Why |
+  | --- | --- | --- | --- | --- |
+  | Japan | 1941 | always | always | Trained to it before the war: searchlights and star shell at Savo, the first night off Guadalcanal, Kolombangara (Jintsu) |
+  | United States | 1941 | without radar | without radar | Ships with a fire control set fought dark (Helena and Boise at Cape Esperance, Washington); those without lit up |
+  | United States | 1943 | never | without radar | The searchlight given up after the Guadalcanal nights; star shell kept where radar couldn't lay the guns. The date is judgement |
+  | Britain, Australia, New Zealand, Netherlands | 1941 | always | always | The Royal Navy's night practice (Matapan); the Dominions and the Dutch taken to follow it, the Dutch as judgement |
+  | Germany | 1941 | always | always | Judgement |
+
+- **Searchlights.** A battleship, cruiser, destroyer or escort with her power at half or more, closed up and free to
+  fire, trains hers on her target when the doctrine has her and the target is seen within 4 miles (the visibility
+  allowing). No more than two of a force at once. She holds it a minute, long enough for the guns to find the range,
+  then shuts it off and keeps dark for two; a hit puts it out. The target is lit while the beam reaches her and no
+  smoke lies between, and the ship showing it is seen from 15 miles.
+- **Star shell.** Fired from main guns of 100 to 155 mm (destroyers, light cruisers, escorts; not 8-inch and up, and
+  not the secondary batteries, which aren't built), ten a gun, at a target out to 12,000 yards, by a ship free to
+  fire whose doctrine has her, one a ship every 20 seconds and taking that turret's reload. One star shell is kept
+  over each target a force fires on: another goes up when the last has under 15 seconds to burn. It flies the range
+  table's time of flight, bursts 0.4 miles beyond the target with up to 0.4 miles' scatter (the 'illumination'
+  random stream), burns a minute, and lights every ship of either side within a mile. Firing it counts as opening
+  fire.
+- **Fires and gun flashes.** A ship with a fire burning past 0.3 of a compartment is lit by it; a ship that has
+  fired in the last 20 seconds is seen within 10 miles, but a flash is too brief to range on.
+- **What light does.** A lit target is seen within 10 miles, and ranged on better than in the dark if not as by
+  day: the solution's cap is 0.75 (0.6 in the dark, 0.85 by day) and it builds 1.4 times as long as by day (2 in the
+  dark), and of the shells that would hit, as many do as by day (`doc/simulation/gunnery.md`).
+- **Smoke.** The destroyers and escorts of a force ordered to "Make smoke", or of one fighting on its own while it
+  draws off, lay a puff every 20 seconds while making 5 knots or more. A puff spreads from 0.1 to 0.35 miles across
+  over five minutes, drifts down the wind at 0.8 of its speed and lasts 15 minutes (9 in a wind over 20 knots). It
+  hides from the eye whatever lies behind its dense middle (0.85 of its width), by night or day, not from radar.
+- **The glow.** Out of the action, a force fighting at night (fired in the last five minutes, a searchlight on, a
+  ship burning, or star shell over it) is detected from 20 miles, the visibility allowing, by a side that could not
+  otherwise see it (`doc/simulation/detection.md`).
+- **The state** (STATE_FORMAT 16): the star shell aloft and the smoke on the water, each ship's star shell left, and
+  in action her searchlight's target, when she last switched it on, when she last fired star shell, and whether she
+  is lit or seen by radar alone.
+- **What a side is told** (`battleLight` in `src/sim/view.ts`): star shell and smoke within 20 miles of its ships in
+  action; its own shells in flight while their target is seen, and the enemy's that fall on its ships from a ship
+  it can see; an enemy ship's searchlight only where its beam falls on one of the side's ships; and which enemy
+  ships it has by radar alone.
+- **Judgement, not record:** every figure above. The doctrine files name their sources and say they are from
+  memory, not re-read.
+- **What it did to the benches** (24 seeds, before and after): the night melees are bloodier. The first night off
+  Guadalcanal went from 356 to 445 shell hits on the Allies; the second from 286 to 403, with Washington lost in 29%
+  of seeds (8% before) and South Dakota in 42% (25%). Tassafaronga's Japanese losses rose from 1.0 to 1.4 ships a
+  seed. Every bench stays inside its brackets in `combat.test.ts` (`doc/verification.md`).
+- **Not built yet:** a navy's star shell and searchlight drill varying within a year (the IJN's 1943 losses to
+  radar-laid fire), flares dropped by aircraft (Savo's floatplanes), secondary batteries' star shell, searchlights
+  that are their own system to be hit, burning ships ashore and on the water lighting a whole anchorage, and smoke
+  from fires and funnels.

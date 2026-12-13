@@ -7,6 +7,7 @@ import { openCanalArrivals } from '../logistics/canal.ts'
 import { openRebuilds, syncRebuilds } from '../logistics/rebuild.ts'
 import { openRefits } from '../logistics/refit.ts'
 import { arrivalBase, newBase, openStocks } from '../logistics/supply.ts'
+import { openAdmirals } from '../unit/admiral.ts'
 import type { TaskForce } from '../unit/taskForce.ts'
 import { STATE_FORMAT, type ShipState, type SimState, type World } from '../state.ts'
 import { bearingDegrees } from '../world/geometry.ts'
@@ -32,6 +33,7 @@ export function createWar(world: World, scenarioId: string, seed: number, whatIf
     taskForces: [],
     ships: [],
     bases: [],
+    admirals: [],
     contacts: [],
     messages: [],
     engagements: [],
@@ -39,6 +41,8 @@ export function createWar(world: World, scenarioId: string, seed: number, whatIf
     salvos: [],
     torpedoes: [],
     effects: [],
+    starShells: [],
+    smoke: [],
     flotillas: [],
     staff: { convoys: true, operations: false, submarines: true },
     airPool: { allies: 0, japan: 0 },
@@ -123,6 +127,7 @@ export function createWar(world: World, scenarioId: string, seed: number, whatIf
   for (const each of state.ships) if (data.ships[each.id]?.whatIf !== undefined && each.base !== undefined) addAirGroup(state, data, each)
   addFloatplanes(state, data)
   for (const squadron of state.squadrons) squadron.establishment = squadron.strength
+  openAdmirals(state, world)
   return state
 }
 

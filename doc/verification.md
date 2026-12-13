@@ -78,9 +78,12 @@ Where they depart from the nights:
 
 - **A close night action goes on too long and hits too often.** The first night off Guadalcanal has about four
   times the hits of the night. The forces fight to a finish, where on the night both broke off in confusion
-  inside forty minutes.
+  inside forty minutes. The night's light (12 December 2026) made it worse: over 24 seeds the Allies took 445
+  shell hits on the first night where they took 356, and 403 on the second where they took 286, as star shell,
+  searchlights and fires keep ships lit for most of the action (`doc/simulation/engagements.md`, "The night
+  action"). Every bench stays in its brackets.
 - **The second night goes against the battleships.** Washington is lost in one seed of five where she was not
-  touched, and Kirishima survives, with radar fitted or without: Japan's 165 torpedoes make ten hits, where on
+  touched (29% of seeds with the night's light, 8% without it, over 24 seeds), and Kirishima survives, with radar fitted or without: Japan's 165 torpedoes make ten hits, where on
   the night every one fired at the battleships missed, and the three Japanese groups now stand together.
 - **Radar tells at Cape Esperance**: with it the surprised column takes 146 hits, where it took 51 without.
 - **Destroyers are sunk in place of cruisers**: off Tassafaronga the torpedoes find the van destroyers, and at
@@ -121,6 +124,29 @@ Where it departs from the day:
   have a deck to come back to.
 - The staff strikes at the best report it holds, so a seed where the flying boats find the carriers late is a
   seed where the American strike goes late.
+
+### Strikes as they went in (12 December 2026)
+
+The four benches, 200 seeds each, before and after strikes on ships at sea went in section by section with the patrol
+met on the way in (`doc/simulation/air.md`, "Strikes as they went in"). Carriers lost are sunk and abandoned, a seed
+on average.
+
+| Bench | Side | Carriers lost, before | Carriers lost, after | Aircraft lost, before and after | Bomb hits taken, before and after |
+| --- | --- | --- | --- | --- | --- |
+| Midway | Japan | 0.81 and 1.40 | 0.67 and 1.49 | 158, 154 | 19.8, 19.9 |
+| Midway | Allies | 0.34 and 0.04 | 0.30 and 0.07 | 88, 87 | 3.7, 3.9 |
+| Santa Cruz | Japan | 0.35 and 0.17 | 0.34 and 0.14 | 106, 110 | 8.7, 10.0 |
+| Santa Cruz | Allies | 0.21 and 0.11 | 0.21 and 0.05 | 71, 67 | 7.9, 7.7 |
+| Eastern Solomons | Allies | 0.39 and 0.03 | 0.32 and 0.09 | 40, 38 | 5.8, 5.8 |
+| Eastern Solomons | Japan | 0.08 and 0.16 | 0.06 and 0.17 | 38, 38 | 1.8, 2.0 |
+| Coral Sea | Allies | 0.01 and 0.01 | 0.01 and 0.01 | 16, 16 | 12.5, 12.1 |
+| Coral Sea | Japan | 0.17 and 0.01 | 0.14 and 0.00 | 19, 18 | 3.8, 3.5 |
+
+- No side's carriers lost, sunk and abandoned together, moved by as much as 0.1 a seed (Midway's Japanese, 2.21 to
+  2.16). What moved is how a carrier is lost: hit over minutes rather than at once, more
+  are left burning than sunk (Midway's Japanese carriers, 0.81 sunk to 0.67, 1.40 abandoned to 1.49), as damage
+  control has the time between hits.
+- The 30-seed runs above were run again on the code before the change and matched to the last figure.
 
 ### Coral Sea, Eastern Solomons and Santa Cruz (set up 5 December 2026)
 

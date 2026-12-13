@@ -30,6 +30,13 @@ export interface BattleOrders {
   targetTaskForceId?: number
   /** Torpedoes are to be launched as soon as they bear, ordered at this time. */
   launchOrdered?: number
+  /**
+   * At night: "illuminate" lights every target with searchlights and star shell, "dark" shows no light at all.
+   * Unset, its ships light up as their navy's doctrine had it on the day (`combat/light.ts`).
+   */
+  lights?: 'dark' | 'illuminate'
+  /** Its destroyers and escorts lay smoke, or don't; unset, one left to fight on its own lays it while drawing off. */
+  smoke?: boolean
 }
 
 export interface ForceBattle {
@@ -44,6 +51,8 @@ export interface ForceBattle {
   gunsFree: boolean
   /** When its torpedoes were launched, for a force that holds its gunfire until they are on their way. */
   torpedoesAt?: number
+  /** What it could fight with when it first saw the enemy in this action: an admiral who will accept only so much damage retires once it has lost his share of it. */
+  opening?: number
 }
 
 /**

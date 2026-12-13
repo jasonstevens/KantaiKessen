@@ -257,6 +257,19 @@ types' silhouettes (`art/silhouettes/README.md`).
 - Not in yet: the Japanese Type 13 (it found aircraft only, and a set's file must give a range against ships),
   each older ship's own refit dates in place of the rule, and radar on destroyer escorts and frigates.
 
+## Night fighting (12 December 2026)
+
+- `src/data/nightFighting/` has one file per navy and the day its practice changed (`<navy>-<year>`): whether its
+  ships used searchlights and star shell always, never, or only without a radar to lay their guns. Every navy with
+  ships has one from the war's opening; two of one navy may not start the same day (`checkData`).
+- **All from memory, not re-read, each saying so in its file:** Japan from Evans and Peattie's "Kaigun" and the
+  actions at Savo Island, the first night off Guadalcanal and Kolombangara; the United States from Cape Esperance
+  (Helena and Boise) and the second night off Guadalcanal (Washington), and its 1943 entry from Morison, volume VI,
+  its date judgement; Britain from Matapan, Cunningham and Roskill; Australia and New Zealand from Gill and Waters,
+  taking the Royal Navy's practice. The Netherlands and Germany are judgement.
+- The figures the model puts on them (reach, burning time, star shell carried, smoke) are judgement, listed in
+  `doc/simulation/engagements.md`, "The night action".
+
 ## Paint
 
 `src/ui/chart/paint.ts`, for drawing ships from above. **All from memory, to be checked against a second source**
@@ -411,3 +424,28 @@ another way. A ship's source line says which rule put her through.
   December 1941's count and February 1942's for June. No count of the canal's anti-aircraft guns was found (the US
   Army's history has them short of men and ammunition in December 1941, with no number), so its fire is the war's
   for any base: UNSURE. The 53rd Pursuit Group at Howard Field is left out, its strength not found.
+
+## Admirals (12 December 2026)
+
+`admirals/`: 23 flag officers who could command a task force at sea in the first year (`doc/admirals.md`). Each
+file's grades, commands, times away and death are from the English Wikipedia article on him (fetched for the
+purpose, 12 December 2026; the article each source line names), and his flagships on the two opening days from the
+scenarios' own force notes where those name him. The game's ships decide what can be a flagship: a flagship not in
+the data (Turner's McCawley, Ghormley's Argonne) is left out, and the command has none.
+
+- **Days:** where an article gives only a month ("rear admiral in November 1939"), the first of it is taken, and
+  where it gives a season or a year the file's notes say what day was taken. Each such day is marked UNSURE in the
+  file's notes.
+- **Flagships not in the article:** taken from the scenarios' notes or the general record (Minneapolis for Kinkaid at
+  Midway, Hiei and Chokai for Mikawa, Tone for Abe, Kumano and Kongo for Kurita, Nagara and Shokaku for Nagumo after
+  Midway, Shokaku for Ozawa), each marked UNSURE.
+- **Traits** (aggression, prudence, nerve, 1 to 5) are generated: the game's reading of what the article says of the
+  man (Halsey aggressive and a risk-taker; Spruance calm, calculating and cautious; Fletcher's withdrawal of the
+  carriers from Guadalcanal for their fuel; Abe's failure to press his attack). Where the article makes no
+  assessment he is 3 in each. Each file's notes give the reading.
+- **Left out:** Crace (too little in the source read to place him), Takagi, Ghormley (a commander ashore, his
+  flagship not in the game), and Yamamoto and Nimitz, who command the sides, not task forces. Later admirals are
+  for later (`doc/admirals.md`, "Next").
+- Posthumous promotions are left out, and so are history's later absences: the war replays only those that cover
+  its opening day.
+

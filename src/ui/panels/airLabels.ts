@@ -61,6 +61,7 @@ export const MISSION_LABELS: Record<AirMission, string> = {
 /** One per line, in name order. */
 export const PHASE_LABELS: Record<FlightPhase, string> = {
   arming: 'fuelling and arming',
+  attacking: 'attacking',
   circling: 'waiting to land',
   formingUp: 'forming up',
   landing: 'landing',

@@ -26,6 +26,11 @@ interface AlertsProps {
   /** The port a task force that has arrived lies off, if it can go in: its alert offers to. */
   portFor: (message: MessageView) => { id: string; name: string } | undefined
   onEnterPort: (message: MessageView, baseId: string) => void
+  /** A raid's alert offers to watch it while it is on the plot (`doc/interface.md`, "Watching a strike"). */
+  watchable?: ((message: MessageView) => boolean) | undefined
+  /** The raid being watched, by its id. */
+  watching?: number | undefined
+  onWatch?: ((message: MessageView) => void) | undefined
 }
 
 /** The alerts on screen at once; the rest are counted. */
@@ -41,7 +46,7 @@ function Icon({ children }: { children: ReactNode }) {
  * What the player is being told of, at the chart's bottom left, the latest lowest, until each is dismissed. The
  * stack stands on whatever is open across the foot of the chart: a task force's sheet, or the message log.
  */
-export function Alerts({ alerts, side, onGoTo, onDismiss, onResume, settings, onSet, refusal, portFor, onEnterPort }: AlertsProps) {
+export function Alerts({ alerts, side, onGoTo, onDismiss, onResume, settings, onSet, refusal, portFor, onEnterPort, watchable, watching, onWatch }: AlertsProps) {
   const stack = useRef<HTMLElement>(null)
   /** The alert whose "For these" is open, by its message. */
   const [picking, setPicking] = useState<number>()
@@ -79,6 +84,7 @@ export function Alerts({ alerts, side, onGoTo, onDismiss, onResume, settings, on
         const set = alertAction(settings, message)
         const stopped = action === 'pause' || action === 'slow'
         const port = message.kind === 'taskForceArrived' ? portFor(message) : undefined
+        const watch = onWatch && watchable?.(message) === true
         return (
           <div key={message.id} className={set === 'pause' || set === 'slow' ? 'alert stopping' : 'alert'} role="alert">
             <div className="alert-head">
@@ -104,10 +110,11 @@ export function Alerts({ alerts, side, onGoTo, onDismiss, onResume, settings, on
                 </span>
               </div>
             )}
-            {(stopped || message.position || port) && (
+            {(stopped || message.position || port || watch) && (
               <div className="alert-buttons">
                 {stopped && <span className="alert-clock">{action === 'pause' ? 'Clock paused' : 'Clock slowed to 1×'}</span>}
                 {message.position && <button type="button" onClick={() => onGoTo(message)}>Go to</button>}
+                {watch && <button type="button" aria-pressed={message.flightId !== undefined && message.flightId === watching} onClick={() => onWatch(message)}>Watch</button>}
                 {port && <button type="button" className="primary" onClick={() => onEnterPort(message, port.id)}>Enter port at {port.name}</button>}
                 {action === 'pause' && message.kind === 'contactSighted' && <button type="button" className="primary" aria-label="Dismiss and resume" onClick={() => onResume(message.id)}>Resume</button>}
               </div>

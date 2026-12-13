@@ -321,6 +321,45 @@ export const shipSchema = z.strictObject({
 
 const side = z.enum(['allies', 'japan'])
 
+/** A flag officer's grades, the most junior first: an order of seniority, not a list that grows. */
+export const ADMIRAL_RANKS = ['rearAdmiral', 'viceAdmiral', 'admiral'] as const
+
+/** The character the admiral brings to a directive, each from 1 to 5; 3 is the staff's standard doctrine (`doc/admirals.md`). */
+const trait = z.number().int().min(1).max(5)
+
+/** A day of birth: the war's admirals were born in the 1880s and 1890s, before any `date`. */
+const birthday = z.string().regex(/^1[89]\d\d-[01]\d-[0-3]\d$/)
+
+/**
+ * A flag officer who could command a task force at sea (`doc/admirals.md`): his grades by date, his commands as
+ * history had them, and the character the game gives him. The side's commander-in-chief (the player, or Yamamoto)
+ * is not one.
+ */
+export const admiralSchema = z.strictObject({
+  name: z.string().min(1),
+  navy,
+  born: birthday,
+  /** Each flag grade he held in the war and the day he took it, in date order; posthumous ones left out. */
+  ranks: z.array(z.strictObject({ rank: z.enum(ADMIRAL_RANKS), from: date })).min(1),
+  /** He is not to be had before this day: he came to the theatre, or to flag rank, then. */
+  joins: z.strictObject({ date, why: z.string().min(1) }).optional(),
+  /** Times history had him away from the fleet (ill, or in a post ashore): a war opening in one starts with him away until its end, or for good without one. */
+  away: z.array(z.strictObject({ from: date, until: date.optional(), why: z.string().min(1) })).optional(),
+  /** His commands at sea as history had them, in date order; a war opens with his flag in the flagship of the one he then held. */
+  commands: z.array(z.strictObject({ from: date, until: date.optional(), command: z.string().min(1), flagship: id.optional() })).min(1),
+  /** He qualified as a naval aviator (or, in the Japanese navy, came up through aviation). */
+  aviator: z.boolean(),
+  /** Killed in action or died in the war, as history had it: a war opening after it starts without him. */
+  died: z.strictObject({ date, how: z.string().min(1) }).optional(),
+  /**
+   * The game's reading of his character, from the assessments in his sources: generated, not recorded.
+   * Aggression: how readily he closes and how long he stays in a fight. Prudence: how much fuel and how many
+   * aircraft he keeps in hand. Nerve: how well he stands strain.
+   */
+  traits: z.strictObject({ aggression: trait, prudence: trait, nerve: trait }),
+  ...sourced,
+})
+
 /**
  * A what-if chosen at the start of a war: ships of another theatre that never came, brought into this one
  * (`doc/simulation/what-ifs.md`). Its ships are the records in `ships/` that name it.
@@ -330,6 +369,22 @@ export const whatIfSchema = z.strictObject({
   side,
   /** What went otherwise, in a sentence or two, as the choice at the start gives it. */
   summary: z.string().min(1),
+  ...sourced,
+})
+
+/** When a navy's ships at night light up what they fire on: always, only a ship with no radar to lay her guns, or never. */
+export const NIGHT_LIGHTS = ['always', 'never', 'withoutRadar'] as const
+
+/**
+ * How a navy's ships used light in a night action from a date, until the navy's next entry: searchlights trained on
+ * the target, and star shell burst beyond it (`doc/simulation/engagements.md`, "The night action").
+ */
+export const nightFightingSchema = z.strictObject({
+  navy,
+  /** The day it held from. */
+  from: date,
+  searchlights: z.enum(NIGHT_LIGHTS),
+  starShell: z.enum(NIGHT_LIGHTS),
   ...sourced,
 })
 
@@ -566,6 +621,8 @@ export const rangeTableSchema = z.strictObject({
   lines: z.array(rangeLine).min(1),
 })
 
+export type Admiral = z.infer<typeof admiralSchema>
+export type AdmiralRank = (typeof ADMIRAL_RANKS)[number]
 export type AirUnit = z.infer<typeof airUnitSchema>
 export type Aircraft = z.infer<typeof aircraftSchema>
 export type AircraftRole = (typeof AIRCRAFT_ROLES)[number]
@@ -583,6 +640,8 @@ export type Craft = z.infer<typeof craftSchema>
 export type Flotilla = z.infer<typeof flotillaSchema>
 export type GroundUnit = z.infer<typeof groundUnitSchema>
 export type Merchant = z.infer<typeof merchantSchema>
+export type NightFighting = z.infer<typeof nightFightingSchema>
+export type NightLights = (typeof NIGHT_LIGHTS)[number]
 export type ScenarioNavy = z.infer<typeof scenarioNavySchema>
 /** A scenario with every navy's ships together. */
 export type Scenario = z.infer<typeof scenarioSchema> & Pick<ScenarioNavy, 'forces' | 'ports' | 'laidUp' | 'elsewhere'> & { airGroups: ScenarioAirGroup[] }
@@ -592,6 +651,7 @@ export type ShipType = (typeof SHIP_TYPES)[number]
 
 /** Every kind of data, each entry under its id (its file's name). */
 export interface GameData {
+  admirals: Record<string, Admiral>
   airUnits: Record<string, AirUnit>
   aircraft: Record<string, Aircraft>
   bases: Record<string, Base>
@@ -601,6 +661,7 @@ export interface GameData {
   groundUnits: Record<string, GroundUnit>
   guns: Record<string, Gun>
   merchants: Record<string, Merchant>
+  nightFighting: Record<string, NightFighting>
   rangeTables: Record<string, RangeTable>
   scenarios: Record<string, Scenario>
   sensors: Record<string, Sensor>
@@ -614,6 +675,7 @@ export interface GameData {
  * Scenarios are folders of their own (`scenarioSchema`).
  */
 export const DATA_KINDS = {
+  admirals: admiralSchema,
   airUnits: airUnitSchema,
   aircraft: aircraftSchema,
   bases: baseSchema,
@@ -623,6 +685,7 @@ export const DATA_KINDS = {
   groundUnits: groundUnitSchema,
   guns: gunSchema,
   merchants: merchantSchema,
+  nightFighting: nightFightingSchema,
   rangeTables: rangeTableSchema,
   sensors: sensorSchema,
   ships: shipSchema,

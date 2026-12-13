@@ -1,0 +1,37 @@
+{
+  "name": "Willis A. Lee",
+  "navy": "unitedStates",
+  "born": "1888-05-11",
+  "ranks": [
+    {
+      "rank": "rearAdmiral",
+      "from": "1942-01-01"
+    },
+    {
+      "rank": "viceAdmiral",
+      "from": "1944-03-01"
+    }
+  ],
+  "joins": {
+    "date": "1942-08-15",
+    "why": "Came to the Pacific to command Battleship Division 6"
+  },
+  "commands": [
+    {
+      "from": "1942-08-15",
+      "command": "Battleship Division 6, and Task Force 64 in November 1942 (Washington)",
+      "flagship": "washington"
+    }
+  ],
+  "aviator": false,
+  "traits": {
+    "aggression": 4,
+    "prudence": 3,
+    "nerve": 5
+  },
+  "sources": [
+    "Wikipedia, \"Willis A. Lee\" (read 12 December 2026): born 11 May 1888; rear admiral in early 1942; vice admiral in 1944; to the Pacific in August 1942 for Battleship Division Six with his flag in Washington; commanded the American ships on the night of 14-15 November 1942; an expert in gunnery and radar.",
+    "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
+  ],
+  "notes": "Read as aggression 4, nerve 5, prudence 3. Days not on the page, each UNSURE: rear admiral taken as 1 January 1942, vice admiral 1 March 1944, arrival 15 August 1942."
+}

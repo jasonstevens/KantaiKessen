@@ -7,6 +7,7 @@ import { type Land, isDrawnLand } from './land.ts'
 import { chartLon } from '../../sim/world/extent.ts'
 import { paintOf } from './paint.ts'
 import { type ChartView, project } from './projection.ts'
+import { type Beam, LIGHTS, type Pool, drawFlares, drawPools, drawSmoke, drawTracers, starShellBrightness } from './nightLight.ts'
 import { recordOf, spriteOf } from './ships/sprite.ts'
 
 /** Ships are drawn one by one from this many pixels to a degree; further out a task force is one mark. */
@@ -207,6 +208,14 @@ function drawFire(context: CanvasRenderingContext2D, at: Placed): void {
   context.fill()
 }
 
+/** A ship's guns flashing, forward of her middle. */
+function drawFlash(context: CanvasRenderingContext2D, at: Placed): void {
+  context.beginPath()
+  context.arc(at.x + at.ux * at.length * 0.2, at.y + at.uy * at.length * 0.2, Math.max(4, at.length * 0.25), 0, Math.PI * 2)
+  context.fillStyle = COLOURS.flash
+  context.fill()
+}
+
 export interface ShipShown {
   ship: ShipView
   /** The task force she is in, or the base she lies at. */
@@ -301,10 +310,60 @@ export function drawCraft(context: CanvasRenderingContext2D, view: ChartView, fl
   return true
 }
 
+/** An enemy ship on a radar screen alone: her outline dashed, with nothing of her picture, for she isn't in sight. */
+function drawRadarMark(context: CanvasRenderingContext2D, view: ChartView, mark: EnemyMark): Placed | undefined {
+  const at = place(view, mark)
+  if (!at) return undefined
+  const length = Math.max(at.length, OUTLINE_PIXELS)
+  const halfBeam = Math.max(2, (length * mark.beamM) / mark.lengthM / 2)
+  context.save()
+  context.translate(at.x, at.y)
+  context.rotate(Math.atan2(at.uy, at.ux))
+  context.beginPath()
+  context.ellipse(0, 0, length / 2, halfBeam, 0, 0, Math.PI * 2)
+  context.setLineDash([3, 3])
+  context.lineWidth = 1.2
+  context.strokeStyle = COLOURS.enemy
+  context.globalAlpha = 0.75
+  context.stroke()
+  context.restore()
+  return { ...at, length }
+}
+
+/** The light the side can see on the sea: star shell, fires, gun flashes and searchlights. */
+function lightsOf(scene: BattleScene, own: readonly ShipShown[]): { pools: Pool[]; beams: Beam[] } {
+  const pools: Pool[] = []
+  const beams: Beam[] = []
+  const pool = (position: Position, kind: keyof typeof LIGHTS, strength = 1): void => {
+    const light = LIGHTS[kind]
+    pools.push({ position, radiusNmi: light.radiusNmi, strength: light.strength * strength, colour: light.colour })
+  }
+  for (const shell of scene.battle.starShells) pools.push({ position: shell.position, radiusNmi: shell.lightNmi, strength: LIGHTS.starShell.strength * starShellBrightness(shell), colour: LIGHTS.starShell.colour })
+  for (const mark of scene.battle.marks) {
+    if (mark.byRadar) continue
+    if (mark.burning) pool(mark.position, 'fire')
+    if (mark.firing) pool(mark.position, 'flash')
+    if (mark.searchlight) beams.push({ from: mark.position, to: mark.searchlight, own: false })
+  }
+  for (const { ship, position } of own) {
+    const battle = ship.battle
+    if (!battle) continue
+    if ((ship.damage?.fires ?? 0) > 2) pool(position, 'fire')
+    if (battle.firing) pool(position, 'flash')
+    if (battle.searchlight) beams.push({ from: position, to: battle.searchlight, own: true })
+  }
+  return { pools, beams }
+}
+
 /** Draws the chart close in: every ship of the side's, the enemy's in sight, torpedo tracks, splashes and hits. */
 export function drawBattle(context: CanvasRenderingContext2D, view: ChartView, scene: BattleScene, names: ChartName[]): void {
   const { battle, time } = scene
+  const night = scene.night ?? 0
   const marks = new Map<number, EnemyMark>(battle.marks.map(mark => [mark.mark, mark]))
+  const ours = shipsShown(scene.taskForces, scene.bases, scene.land)
+  // At night the only light is the battle's own, thrown on the sea under the ships.
+  const { pools, beams } = lightsOf(scene, ours)
+  drawPools(context, view, pools, beams, night)
   for (const torpedo of battle.torpedoes) {
     const head = project(view, torpedo.position)
     const tail = project(view, destination(torpedo.position, torpedo.course + 180, 0.15))
@@ -317,12 +376,14 @@ export function drawBattle(context: CanvasRenderingContext2D, view: ChartView, s
     context.stroke()
   }
   for (const mark of battle.marks) {
-    const at = drawHull(context, view, mark, COLOURS.enemy, time, scene.night)
+    // On a screen alone she is a shape; in sight she is herself, dimmed by the dark unless something lights her.
+    const at = mark.byRadar ? drawRadarMark(context, view, mark) : drawHull(context, view, mark, COLOURS.enemy, time, mark.lit ? 0 : night)
     if (!at) continue
     if (mark.burning) drawFire(context, at)
+    if (mark.firing && !mark.byRadar) drawFlash(context, at)
     if (mark.name) names.push({ text: mark.name, x: at.x + at.length / 2 + 6, y: at.y + 4, font: '11px system-ui, sans-serif', rank: 2, colour: COLOURS.enemy })
   }
-  for (const shown of shipsShown(scene.taskForces, scene.bases, scene.land)) {
+  for (const shown of ours) {
     const { ship } = shown
     const own = ship.battle
     const selected = ship.id === scene.selectedShipId
@@ -330,7 +391,7 @@ export function drawBattle(context: CanvasRenderingContext2D, view: ChartView, s
     const deck = ship.deck?.states
     const count = (states: readonly DeckState[]): number => states.reduce((sum, state) => sum + (deck?.[state] ?? []).reduce((all, each) => all + each.count, 0), 0)
     const hull = { time, position: shown.position, heading: shown.heading, speedKnots: shown.speedKnots, lengthM: ship.lengthM, beamM: ship.beamM, type: ship.type, navy: ship.navy, outline: ship.outline, classId: ship.classId, ...(deck && { aircraft: { aft: count(['spotted', 'ready', 'launching']), forward: count(['recovered']) } }) }
-    const at = drawHull(context, view, hull, marked ? COLOURS.selected : undefined, time, scene.night)
+    const at = drawHull(context, view, hull, marked ? COLOURS.selected : undefined, time, own?.lit ? 0 : night)
     if (!at) continue
     if ((ship.damage?.fires ?? 0) > 2) drawFire(context, at)
     if (!own) {
@@ -338,12 +399,7 @@ export function drawBattle(context: CanvasRenderingContext2D, view: ChartView, s
       if (at.length >= NAME_PIXELS) names.push({ text: ship.name, x: at.x + at.length / 2 + 6, y: at.y + 4, font: selected ? '600 11px system-ui, sans-serif' : '11px system-ui, sans-serif', rank: selected ? 0 : 3 })
       continue
     }
-    if (own.firing) {
-      context.beginPath()
-      context.arc(at.x + at.ux * at.length * 0.2, at.y + at.uy * at.length * 0.2, Math.max(4, at.length * 0.25), 0, Math.PI * 2)
-      context.fillStyle = COLOURS.flash
-      context.fill()
-    }
+    if (own.firing) drawFlash(context, at)
     const target = own.targetMark === undefined ? undefined : marks.get(own.targetMark)
     const targetAt = selected && target ? project(view, target.position) : undefined
     if (targetAt) {
@@ -358,6 +414,10 @@ export function drawBattle(context: CanvasRenderingContext2D, view: ChartView, s
     }
     names.push({ text: ship.name, x: at.x + at.length / 2 + 6, y: at.y + 4, font: selected ? '600 11px system-ui, sans-serif' : '11px system-ui, sans-serif', rank: selected ? 0 : 2 })
   }
+  // Smoke over the ships it hides, shells in flight over the smoke, and the star shell burning above it all.
+  drawSmoke(context, view, battle.smoke, night)
+  drawTracers(context, view, battle.shells, time, night)
+  drawFlares(context, view, battle.starShells, beams, night)
   for (const effect of battle.effects) {
     const at = project(view, effect.position)
     const age = (time - effect.time) / EFFECT_SECONDS

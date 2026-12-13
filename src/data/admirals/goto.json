@@ -1,0 +1,35 @@
+{
+  "name": "Aritomo Gotō",
+  "navy": "japan",
+  "born": "1888-01-23",
+  "ranks": [
+    {
+      "rank": "rearAdmiral",
+      "from": "1939-11-15"
+    }
+  ],
+  "commands": [
+    {
+      "from": "1941-09-10",
+      "until": "1942-10-12",
+      "command": "Cruiser Division 6 (Aoba)",
+      "flagship": "aoba"
+    }
+  ],
+  "aviator": false,
+  "died": {
+    "date": "1942-10-12",
+    "how": "Mortally wounded aboard Aoba at Cape Esperance"
+  },
+  "traits": {
+    "aggression": 3,
+    "prudence": 3,
+    "nerve": 3
+  },
+  "sources": [
+    "Wikipedia, \"Aritomo Gotō\" (read 12 December 2026): born 23 January 1888; rear admiral 15 November 1939; Cruiser Division 6 from 10 September 1941 with Aoba as flagship; killed on 12 October 1942 at Cape Esperance.",
+    "The game's own scenario of 8 December 1941 (src/data/scenarios/1941-12-08/), whose force notes name the admiral and his flagship, from the sources listed there",
+    "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
+  ],
+  "notes": "The page makes no assessment: the standard 3 in each. His posthumous promotion is left out."
+}
