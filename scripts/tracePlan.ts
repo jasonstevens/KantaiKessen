@@ -865,6 +865,22 @@ const SOURCES: Record<string, Source> = {
   // The "Devonshire class — Norfolk class" sheet of the 1943 FM 30-50: a line plan enlarged threefold, and a solid
   // side view at the sheet's own scale with no ruled heights, cut with the heavy rule under her left in; its scale
   // is her 624 feet on the waterline, which the sheet gives.
+  // The Maritime Commission's capacity plan of the EC2-S-C1 design (David F. Barry, Oregon Shipbuilding, 1941): its
+  // upper deck plan, a line drawing in faint pencil, cut from the sheet, its tones stretched and the paper flattened,
+  // at half the scan's size (about 7.2 pixels to the foot), outside her deck edge painted out. Bow to the right.
+  'liberty-ship': {
+    file: 'liberty-ship-archive-1941.png',
+    // Her centre line, which the plan draws, lies level.
+    centre: 214,
+    blur: 1,
+    paper: 240,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   london: {
     file: 'london-fm-30-50-1943.png',
     profile: { file: 'london-fm-30-50-1943-profile.png', waterlineLengthFt: 624, deck: 22 },

@@ -69,6 +69,7 @@ import { kongo1942 } from './kongo-1942.ts'
 import { kuma } from './kuma.ts'
 import { leander } from './leander.ts'
 import { lexington } from './lexington.ts'
+import { libertyShip } from './liberty-ship.ts'
 import { london } from './london.ts'
 import { mahan } from './mahan.ts'
 import { matsu } from './matsu.ts'
@@ -230,6 +231,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   kuma,
   leander,
   lexington,
+  'liberty-ship': libertyShip,
   london,
   mahan,
   matsu,
