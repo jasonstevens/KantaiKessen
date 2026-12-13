@@ -39,7 +39,12 @@ come. Code in `src/ui/help/`.
 - **The Field Manual** (`manual/`): opened by **?** or **F1** (at the page of the control under the pointer, else the
   panel open, else where it was left), by a panel's or sheet's **?**, or by the top bar's "?" button. It stands over
   the chart without blocking it or stopping the clock; Escape or **?** closes it. It has an index by group, a search of
-  titles, summaries, keywords and glossary words, and a glossary page.
+  titles, summaries, keywords and glossary words, and under "Reference" the glossary, the keys and the credits.
+  - **Credits** (`Credits.tsx`, 13 December 2026): every outside source the game is made from, with the credit and
+    licence each asks for (`doc/data/sources.md`): OpenStreetMap ("© OpenStreetMap contributors", the Open Database
+    License, linked to openstreetmap.org/copyright), GSHHG, NOAA's ETOPO relief, Natural Earth, the two typefaces, the
+    front page's photographs and the ships' drawings, and the record's sources. It is the only credit: none is shown
+    on the chart (the user: "I'm okay with a source credit. I just don't want to put it on screen").
   - `pages.ts` lists every page the manual will have, each with a one-sentence summary, so the index shows the
     whole manual from the start; a page not yet written shows its summary and says so.
   - `content.tsx` holds the written pages. Every page has the same shape: short points, pictures (`diagrams.tsx`),
