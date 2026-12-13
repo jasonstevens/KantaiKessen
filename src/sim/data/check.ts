@@ -220,6 +220,7 @@ export function checkData(data: GameData, mask: LandMask): string[] {
       if ((base.owners[index] as Base['owners'][number]).from <= (base.owners[index - 1] as Base['owners'][number]).from) problems.push(`${at}: its owners are not in date order.`)
     }
     for (const owner of base.owners) if (sideOf(owner.navy) !== owner.side) problems.push(`${at}: an owner's navy is not on its side.`)
+    if (base.marker && distanceNmi(base.marker, base.position) > 3) problems.push(`${at}: its marker is more than 3 nautical miles from its position.`)
     const names = new Set<string>()
     for (const berth of base.berths ?? []) {
       if (names.has(berth.name)) problems.push(`${at}: two berths are named "${berth.name}".`)

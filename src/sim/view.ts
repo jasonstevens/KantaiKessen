@@ -443,6 +443,8 @@ export interface BaseView {
   id: string
   name: string
   position: Position
+  /** Where the chart draws its flag and name, picks it and centres on it: ashore where the record says, else its position. */
+  marker: Position
   side: Side
   /** What kind of port it is, which sets how far out the chart names it. */
   port: Base['port']
@@ -937,6 +939,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         id: base.id,
         name: record.name,
         position: { ...record.position },
+        marker: { ...(record.marker ?? record.position) },
         side: base.side,
         port: record.port,
         navy: navyAt(record, base.side, state.time),

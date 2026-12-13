@@ -344,6 +344,25 @@ function drawDocks(context: CanvasRenderingContext2D, view: ChartView, scene: Ba
   }
 }
 
+/** The piers the chart's coast leaves out, each berth's breadth of pier inboard of her drawn as a quay. */
+function drawPiers(context: CanvasRenderingContext2D, view: ChartView, scene: BattleScene): void {
+  for (const base of scene.bases) {
+    const piers = (base.harbour?.berths ?? []).filter(berth => berth.kind === 'pier' && berth.widthM !== undefined)
+    if (piers.length === 0 || !harbourInView(base, view)) continue
+    for (const pier of piers) {
+      const ahead = pier.lengthM / 2 / METRES_PER_NMI
+      const inboard = ((pier.outboard ?? 'starboard') === 'starboard' ? -1 : 1) * ((pier.widthM as number) / METRES_PER_NMI)
+      const corners = [[ahead, 0], [ahead, inboard], [-ahead, inboard], [-ahead, 0]].flatMap(([a, r]) => project(view, offset(pier.position, pier.heading, a as number, r as number)) ?? [])
+      if (corners.length < 4) continue
+      context.beginPath()
+      for (const point of corners) context.lineTo(point.x, point.y)
+      context.closePath()
+      context.fillStyle = COLOURS.dockWall
+      context.fill()
+    }
+  }
+}
+
 /** The wrecks lying in the harbours in view, each named once she is large enough to tell from her neighbours. */
 function drawWrecks(context: CanvasRenderingContext2D, view: ChartView, scene: BattleScene, names: ChartName[]): void {
   for (const base of scene.bases) {
@@ -381,6 +400,7 @@ export function drawBattle(context: CanvasRenderingContext2D, view: ChartView, s
     if (mark.name) names.push({ text: mark.name, x: at.x + at.length / 2 + 6, y: at.y + 4, font: '11px system-ui, sans-serif', rank: 2, colour: COLOURS.enemy })
   }
   drawDocks(context, view, scene)
+  drawPiers(context, view, scene)
   drawWrecks(context, view, scene, names)
   for (const shown of shipsShown(scene.taskForces, scene.bases, scene.land, view, scene.flotillas)) {
     const { ship } = shown

@@ -543,7 +543,11 @@
       "ship": "colorado",
       "base": "puget-sound",
       "until": "1942-03-31",
-      "why": "Under overhaul at Puget Sound Navy Yard since the summer of 1941, being fitted with bulges; DANFS has the overhaul last until 31 March 1942 (the Wikipedia article on Tennessee has her sail for San Francisco on 25 February)."
+      "why": "Under overhaul at Puget Sound Navy Yard since the summer of 1941, being fitted with bulges; DANFS has the overhaul last until 31 March 1942 (the Wikipedia article on Tennessee has her sail for San Francisco on 25 February). Her berth that day is not on record: she lay at the outer end of Pier 5's east side, bows out, on 25 July 1941 (Naval History and Heritage Command photographs NH 84924-84927, ibiblio.org/hyperwar/OnlineLibrary/photos/images/h84000), and a ship like her lies across the slip from Warspite in the December 1941 photograph, so she is kept there.",
+      "berth": {
+        "berth": "Pier 5, east side",
+        "fix": "estimated"
+      }
     },
     {
       "ship": "maryland",

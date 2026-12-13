@@ -152,3 +152,22 @@ describe('Pearl Harbor at the opening of the war', () => {
     }
   }, 600_000)
 })
+
+describe('Puget Sound at the opening of the war', () => {
+  it('has Warspite and Colorado at their berths in the yard', async () => {
+    const view = views.find(each => each.date === '1941-12-08' && each.view.side === 'allies')!.view
+    const yard = view.bases.find(base => base.id === 'puget-sound')!
+    const record = world.data.bases['puget-sound']!
+    await loadNear(land, yard.position)
+    const harbour = harbourOf(yard, land, view.flotillas)
+    for (const name of ['Warspite', 'Colorado']) {
+      const index = yard.ships.findIndex(ship => ship.name === name)
+      const ship = yard.ships[index]!
+      expect(ship.berth, name).toBeDefined()
+      const berth = berthOf(record, ship.berth!.name)!
+      const place = harbour.berths[index] as Berth
+      expect(place.heading, name).toBeCloseTo(berth.heading, 5)
+      expect(distanceNmi(place.position, berth.position) * 1852, name).toBeLessThan(berth.lengthM / 2 + 40)
+    }
+  }, 600_000)
+})

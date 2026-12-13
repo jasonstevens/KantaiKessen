@@ -16,6 +16,11 @@
     bases' flags are drawn over the badges round them.
   - Where the player has ships in port the marker has a bright white outline; the selected base has a yellow ring
     round it, outside that. A click anywhere on a marker (or within 2 pixels of it) picks its base.
+  - The marker stands on the base's position, the water its ships arrive at, unless the record gives it a `marker`
+    ashore (13 December 2026), within 3 nautical miles: the flag, its name, a click on it and choosing the base in a
+    list all go there, and routes, distances and the land mask keep the position. Puget Sound's is at the navy yard
+    at Bremerton (the user's call, 13 December 2026: "can we move the location of the base just slightly onto
+    land?"); no other base has one yet.
   - The flags and badges are drawn once, as shapes, in `src/ui/symbols/flagArt.ts`: the interface's flags
     (`Flag.tsx`) and the chart's canvas both draw from them.
 - Bases are named by their level (the user, 5 December 2026: "we probably need to have major/minor levels for labels -
@@ -252,7 +257,7 @@ From 1,500 pixels to a degree every ship of the side's is drawn from above, to s
     its place, heading, kind and the longest ship it takes, several abreast where ships lay so; its fairways; and
     the wrecks lying there, each from the day she went down to the day she was raised (`doc/data/README.md`,
     "Berths"). A scenario may put a ship at a berth by name, and her place in it counted from inboard. Pearl
-    Harbor has berths.
+    Harbor and Puget Sound have berths.
   - **Laid out** on a grid of 12 m out to 6 km from the base, from the chart's own land (OpenStreetMap's coast where
     the chart draws it, GSHHG's elsewhere), worked out again when the ships or the coast loaded there change:
     first the wrecks, then each ship the scenario berths at hers, then the rest, those laid up and the biggest
@@ -269,7 +274,7 @@ From 1,500 pixels to a degree every ship of the side's is drawn from above, to s
   - **The ships drawn:** a ship sunk where she lies is dimmed under the water washing over her, a capsized one or a
     wreck is her bottom, red lead with her keel down the middle; each is named with " (sunk)", " (aground)" or
     " (wreck)" after her name. Dry and floating docks, which the coast has as land, are drawn as basins under the
-    ships in them. A ship's panel row says which berth she is at.
+    ships in them, and piers the coast leaves out as quays. A ship's panel row says which berth she is at.
   - A click on one opens the base. They are for the eye only: the simulation keeps a ship at her base, not at a
     berth, and a force formed from them leaves from the base's position as before.
 - **Her picture** (`src/ui/chart/ships/`), from 24 pixels of length: she is drawn from a record of her parts,

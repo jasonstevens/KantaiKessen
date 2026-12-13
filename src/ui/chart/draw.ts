@@ -591,7 +591,7 @@ function markerPicture(marker: BaseMarker, pixelRatio: number): HTMLCanvasElemen
  * has ships in it, and its name.
  */
 function drawBase(context: CanvasRenderingContext2D, { view, selectedBaseId }: ChartScene, base: BaseView): void {
-  const at = project(view, base.position)
+  const at = project(view, base.marker)
   if (!at) return
   const { x, y } = at
   const marker = baseMarker(view, base)

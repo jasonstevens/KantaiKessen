@@ -76,6 +76,8 @@ files. `npx vitest run src/sim/data` holds every file to both.
     checked against it (`src/ui/chart/berths.test.ts`). A ship laid up while sunk or beached where she lies has
     `settled`, until the day she was refloated. A ship with no berth takes one by the general rule
     (`doc/interface.md`, "Ships from overhead").
+  - A base's `marker` puts its flag and name ashore, where its position, on the water, would put them out in the
+    harbour; within 3 nautical miles of the position.
   - A base a scenario needs that isn't in `bases/` gets a file. Its position must be water open to the sea in the
     land mask (the check says if not); a harbour the mask closes needs its entrance `channel`, then
     `npm run build:land`.

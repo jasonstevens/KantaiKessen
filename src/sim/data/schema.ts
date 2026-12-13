@@ -380,7 +380,10 @@ const berth = z.strictObject({
   heading: z.number().min(0).lt(360),
   /** The longest ship it takes, in metres. */
   lengthM: z.number().positive(),
-  /** A dock's width inside, in metres, to draw it by: the chart's coast has the docks as land. */
+  /**
+   * A dock's width inside, in metres, to draw it by: the chart's coast has the docks as land. For a pier the chart's
+   * coast leaves out, the breadth of pier inboard of the berth, drawn as a quay.
+   */
   widthM: z.number().positive().optional(),
   /** How many ships it takes side by side, the first inboard; 1 if left out. */
   abreast: z.number().int().positive().optional(),
@@ -404,6 +407,11 @@ export const baseSchema = z.strictObject({
   ]),
   /** The largest ship its dry or floating docks could lift, in tons; left out where it had none. */
   dockTons: z.number().positive().optional(),
+  /**
+   * Where the chart draws its flag and name, where its position, on the water ships arrive at, would put them out
+   * in the harbour: ashore at the yard. Within 3 nautical miles of its position.
+   */
+  marker: position.optional(),
   /**
    * The entrance channel, seaward end first, where the entrance is narrower than the land mask can show
    * (`scripts/buildLand.ts` opens it as sea).

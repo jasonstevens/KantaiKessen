@@ -127,7 +127,11 @@
       "ship": "warspite",
       "base": "puget-sound",
       "until": "1942-01-07",
-      "why": "Repairing the bomb damage of Crete at Puget Sound Navy Yard, Bremerton, since August 1941. Recommissioned on 28 December and sailed on 7 January 1942 for Vancouver, Sydney and the Eastern Fleet."
+      "why": "Repairing the bomb damage of Crete at Puget Sound Navy Yard, Bremerton, since August 1941. Recommissioned on 28 December and sailed on 7 January 1942 for Vancouver, Sydney and the Eastern Fleet. Out of dry dock by 5 December and lying at a pier (the Japanese consul at Seattle to Tokyo, 6 December 1941, ibiblio.org/pha/timeline/411206dx2.html); a photograph of December 1941 has her bows out, starboard side to a pier, read as Pier 6's east side by its hammerhead crane (arkwrightnaval.blogspot.com, January 2024): the pier is worked out.",
+      "berth": {
+        "berth": "Pier 6, east side",
+        "fix": "estimated"
+      }
     },
     {
       "ship": "orion",

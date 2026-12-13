@@ -282,7 +282,7 @@ export function Chart(props: ChartProps) {
     let bestDistance = Infinity
     // A click picks the base whose marker it is on, the one whose centre is nearest where markers overlap.
     for (const base of bases) {
-      const at = project(view, base.position)
+      const at = project(view, base.marker)
       if (!at) continue
       const distance = markerDistance(baseMarker(view, base), at.x, at.y, x, y)
       if (distance !== undefined && distance < bestDistance) {
