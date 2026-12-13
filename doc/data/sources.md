@@ -587,3 +587,35 @@ generator is set to, in its code (`src/sim/world/climate.ts`, `systems.ts`, `typ
   two typhoons (Cobra, 18 December 1944: three destroyers capsized, all three low on fuel, 146 aircraft lost from
   the carriers; Connie, 5 June 1945: Pittsburgh's bow torn off, Hornet's and Bennington's flight decks folded), from
   memory of the Navy's histories of them. UNSURE.
+
+## Berths (13 December 2026)
+
+Pearl Harbor has berths (`doc/data/README.md`, "Berths"). The rest lay their ships out by the
+general rule.
+
+- **Places:** OpenStreetMap through the Overpass API, 13 December 2026: Ford Island's mooring quays (F-2 to F-8)
+  and piers, the wrecks of Arizona and Utah, the Navy Yard's 1010 Dock, repair piers and dry docks, the Submarine
+  Base's piers, Merry Point's quays, and the mooring dolphins in Middle and East Loch. Each was placed against the chart's own coast, which differs by up to about 20 m (F-12 and F-13 lie on
+  fill made since the war, so they were moved to its face), and judged by a render of the berths over it.
+- **Pearl Harbor, 7 December 1941:** where each ship lay at about 1330 Hawaiian time, the scenario's instant:
+  - Berths at 0800 from the Navy's list of ships present and their berths, as given in H. P. Wallin, "Pearl Harbor:
+    Why, How, Fleet Salvage and Final Appraisal" (Naval History Division, 1968), Appendix G, and in Wikipedia's
+    "List of ships present at Pearl Harbor on 7 December 1941"; the Naval History and Heritage Command's Battleship
+    Row caption for the order along F-quays.
+  - Movements during the attack from the commanding officers' action reports (the Naval History and Heritage
+    Command's collection, read through web.archive.org) and the Commander in Chief, Pacific Fleet's report of
+    15 February 1942 (ibiblio.org/hyperwar/USN/rep/Pearl/CinCPac.html): Nevada beached at Waipio Point, Vestal
+    aground off Aiea, Neosho from F-4 to M-3, and the destroyers that had sortied by 1330.
+  - Wrecks and the days they were raised, from Wallin, chapters 12 and 13: Arizona for good; Oklahoma capsized
+    until righted (16 June 1943) and refloated (3 November 1943); Utah for good; Oglala capsized at the 1010 Dock
+    until 23 April 1942. California sunk until 24 March 1942, West Virginia until 17 May 1942, Nevada beached until
+    12 February 1942.
+  - Recorded: the berth named for that ship in those sources. Estimated: her place in a nest where the list gives
+    only the nest, and the general berths round Ford Island, in the lochs and at the yard, which the record of the
+    day doesn't name.
+- **Ships the data had at Pearl Harbor by rule and that were elsewhere:** each moved where her Wikipedia article
+  (following the Dictionary of American Naval Fighting Ships) puts her on the day, with the source in her entry.
+  S-50 and S-51 were taken out of the data: S-50 was struck in 1931 and S-51 sank in 1925 (Wikipedia, "USS S-50
+  (SS-161)" and "USS S-51 (SS-162)").
+- **8 June 1942:** no berthing plan of the day was found, so the ships there take berths by the general rule, with
+  the wrecks still lying there that day.

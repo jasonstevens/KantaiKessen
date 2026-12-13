@@ -79,10 +79,33 @@
         "detroit",
         "minneapolis",
         "phoenix",
-        "st-louis"
+        "st-louis",
+        "allen",
+        "aylwin",
+        "bagley",
+        "blue",
+        "chew",
+        "cummings",
+        "dale",
+        "farragut",
+        "helm",
+        "henley",
+        "hull",
+        "jarvis",
+        "macdonough",
+        "monaghan",
+        "mugford",
+        "patterson",
+        "phelps",
+        "ralph-talbot",
+        "reid",
+        "selfridge",
+        "tucker",
+        "worden",
+        "ward"
       ],
       "fix": "estimated",
-      "notes": "The ships that got out of Pearl Harbor during and after the attack, under Rear Admiral Draemel in Detroit, with Minneapolis, which had been at gunnery practice south of Oahu (8 miles from Pearl Harbor by one account, about 20 by the Dictionary of American Naval Fighting Ships). St. Louis cleared the channel about 1000 and Phoenix shortly after noon; with destroyers they searched for the Japanese carriers south-west of Oahu, met the Enterprise force and were back in harbour on 10 December. Placed about 20 miles south-south-west of the harbour entrance; no fix was found, and the speed is assumed."
+      "notes": "The ships that got out of Pearl Harbor during and after the attack, under Rear Admiral Draemel in Detroit, with Minneapolis, which had been at gunnery practice south of Oahu (8 miles from Pearl Harbor by one account, about 20 by the Dictionary of American Naval Fighting Ships). St. Louis cleared the channel about 1000 and Phoenix shortly after noon; with destroyers they searched for the Japanese carriers south-west of Oahu, met the Enterprise force and were back in harbour on 10 December. Placed about 20 miles south-south-west of the harbour entrance; no fix was found, and the speed is assumed. With them are the destroyers that got out during and after the attack and were outside at 1330 by their action reports and CinCPac's (Allen and MacDonough by inference: neither report gives the time she sailed, and both were gone from their nests by the afternoon), and Ward, on patrol off the entrance since before the attack."
     },
     {
       "name": "Task Group 15.5 (Pensacola convoy)",
@@ -113,6 +136,142 @@
       ],
       "fix": "estimated",
       "notes": "Louisville escorting the transports President Coolidge and Hugh L. Scott (\"A. T. Scott\" in the Dictionary of American Naval Fighting Ships) from Tarakan, Borneo, to Pearl Harbor. UNSURE: no fix or route was found. A diary kept aboard has her \"just south of the Japanese islands\" when the news came, and she went on to Hawaii and then California. Placed in the open sea south-east of the Solomons, about 3,100 miles from Pearl Harbor on a track from Torres Strait, on the assumption of nine days' steaming at about 15 knots to an arrival in mid December; the speed is assumed."
+    },
+    {
+      "name": "Argonaut and Trout, off Midway",
+      "side": "allies",
+      "position": {
+        "lat": 28.35,
+        "lon": -177.2
+      },
+      "speedKnots": 5,
+      "ships": [
+        "argonaut",
+        "trout"
+      ],
+      "fix": "estimated",
+      "notes": "On the Midway defence patrol, out of Pearl Harbor on 28 and 29 November; Trout was about ten miles off when the island was shelled that night. Placed north-east of the atoll; the speed is assumed (Wikipedia, \"USS Argonaut (SM-1)\", Wikipedia, \"USS Trout (SS-202)\")."
+    },
+    {
+      "name": "Brazos, for Alaska",
+      "side": "allies",
+      "position": {
+        "lat": 52.5,
+        "lon": -147
+      },
+      "speedKnots": 10,
+      "boundFor": "kodiak",
+      "ships": [
+        "brazos"
+      ],
+      "fix": "estimated",
+      "notes": "Carrying fuel from the West Coast to Alaska and the Aleutians, there until 27 June 1942 (Wikipedia, \"USS Brazos\"). No position for the day was found: placed in the Gulf of Alaska, bound for Kodiak. UNSURE."
+    },
+    {
+      "name": "Grayling, for San Diego",
+      "side": "allies",
+      "position": {
+        "lat": 15,
+        "lon": -98
+      },
+      "speedKnots": 12,
+      "boundFor": "san-diego",
+      "ships": [
+        "grayling"
+      ],
+      "fix": "estimated",
+      "notes": "Through the Panama Canal on 3 December and at San Diego on 10 December, then Pearl Harbor on 24 December (Wikipedia, \"USS Grayling (SS-209)\"). Placed off southern Mexico on that run."
+    },
+    {
+      "name": "Neches, for Pearl Harbor",
+      "side": "allies",
+      "position": {
+        "lat": 25.1,
+        "lon": -144.5
+      },
+      "speedKnots": 14,
+      "boundFor": "pearl-harbor",
+      "ships": [
+        "neches"
+      ],
+      "fix": "estimated",
+      "notes": "Bound from San Diego, reaching Pearl Harbor on 10 December (Wikipedia, \"USS Neches (AO-5)\"). Placed on the route two and a quarter days out at 14 knots."
+    },
+    {
+      "name": "Pollack, for Pearl Harbor",
+      "side": "allies",
+      "position": {
+        "lat": 25.3,
+        "lon": -149.4
+      },
+      "speedKnots": 12,
+      "boundFor": "pearl-harbor",
+      "ships": [
+        "pollack"
+      ],
+      "fix": "estimated",
+      "notes": "Bound from San Francisco, entering Pearl Harbor on 9 December (Wikipedia, \"USS Pollack (SS-180)\"). Placed on the route about a day and three quarters out."
+    },
+    {
+      "name": "Pompano, for Pearl Harbor",
+      "side": "allies",
+      "position": {
+        "lat": 26.7,
+        "lon": -146.2
+      },
+      "speedKnots": 12,
+      "boundFor": "pearl-harbor",
+      "ships": [
+        "pompano"
+      ],
+      "fix": "estimated",
+      "notes": "Bound from Mare Island, reaching Pearl Harbor \"shortly after\" the attack, no day given, and out on patrol on 18 December (Wikipedia, \"USS Pompano (SS-181)\"; DANFS, ibiblio.org/hyperwar/USN/ships/dafs/SS/ss181.html). Placed on the route about two and a half days out. UNSURE."
+    },
+    {
+      "name": "Sepulga, for Pearl Harbor",
+      "side": "allies",
+      "position": {
+        "lat": 32.5,
+        "lon": -122.5
+      },
+      "speedKnots": 10,
+      "boundFor": "pearl-harbor",
+      "ships": [
+        "sepulga"
+      ],
+      "fix": "estimated",
+      "notes": "Bound from San Pedro, reaching Hawaii in mid-December (Wikipedia, \"USS Sepulga\"). Placed a day out of San Pedro, as that arrival needs. UNSURE."
+    },
+    {
+      "name": "Tambor and Triton, off Wake",
+      "side": "allies",
+      "position": {
+        "lat": 19.45,
+        "lon": 166.4
+      },
+      "speedKnots": 5,
+      "ships": [
+        "tambor",
+        "triton"
+      ],
+      "fix": "estimated",
+      "notes": "On patrol off Wake since late November; Triton was ordered home on 21 December and reached Pearl Harbor on the 31st (Wikipedia, \"USS Tambor\"; DANFS, ibiblio.org/hyperwar/USN/ships/dafs/SS/ss198.html; Wikipedia, \"USS Triton (SS-201)\"). Placed off the atoll; the speed is assumed."
+    },
+    {
+      "name": "Thresher and Litchfield, off Oahu",
+      "side": "allies",
+      "position": {
+        "lat": 21.45,
+        "lon": -158.45
+      },
+      "speedKnots": 10,
+      "boundFor": "pearl-harbor",
+      "ships": [
+        "litchfield",
+        "thresher"
+      ],
+      "fix": "estimated",
+      "notes": "Thresher returning from a practice patrol north of Midway, escorted by Litchfield, out of Pearl Harbor on 6 December; Thresher entered about midday on the 8th and Litchfield on the 9th (Wikipedia, \"USS Thresher (SS-200)\", Wikipedia, \"USS Litchfield\"). Placed west of Oahu."
     }
   ],
   "ports": [
@@ -134,36 +293,110 @@
       "base": "pearl-harbor",
       "ships": [
         "new-orleans",
-        "allen",
-        "aylwin",
-        "bagley",
-        "blue",
         "case",
-        "chew",
         "conyngham",
-        "cummings",
-        "dale",
         "dewey",
-        "farragut",
-        "helm",
-        "henley",
-        "hull",
-        "jarvis",
-        "macdonough",
-        "monaghan",
-        "mugford",
-        "patterson",
-        "phelps",
-        "ralph-talbot",
-        "reid",
         "schley",
-        "selfridge",
-        "tucker",
-        "ward",
-        "worden",
-        "litchfield"
+        "curtiss",
+        "tangier",
+        "avocet",
+        "swan",
+        "medusa",
+        "vestal",
+        "dobbin",
+        "whitney",
+        "pelias",
+        "neosho",
+        "ramapo",
+        "cachalot",
+        "dolphin",
+        "tautog"
       ],
-      "notes": "Moored in the Navy Yard with her engines under repair and taking power from the dock; her engineers raised steam during the attack. She was not able to sail at the instant, but the day she was is not on record: before the engine work was done she escorted troops to Palmyra and Johnston on three of her four shafts later in December, and the repairs were finished at San Francisco (13 January to 12 February 1942). Left in port, not laid up, for want of a date."
+      "berths": {
+        "new-orleans": {
+          "berth": "B-16",
+          "fix": "recorded"
+        },
+        "case": {
+          "berth": "X-8",
+          "slot": 2,
+          "fix": "estimated"
+        },
+        "conyngham": {
+          "berth": "X-8",
+          "slot": 1,
+          "fix": "estimated"
+        },
+        "dewey": {
+          "berth": "X-2",
+          "slot": 1,
+          "fix": "estimated"
+        },
+        "schley": {
+          "berth": "B-20",
+          "fix": "recorded"
+        },
+        "curtiss": {
+          "berth": "X-22",
+          "fix": "recorded"
+        },
+        "tangier": {
+          "berth": "F-10",
+          "fix": "recorded"
+        },
+        "avocet": {
+          "berth": "F-1",
+          "fix": "estimated"
+        },
+        "swan": {
+          "berth": "Marine railway",
+          "fix": "recorded"
+        },
+        "medusa": {
+          "berth": "X-23",
+          "fix": "recorded"
+        },
+        "vestal": {
+          "berth": "Aiea shoal",
+          "fix": "recorded"
+        },
+        "dobbin": {
+          "berth": "X-2",
+          "slot": 0,
+          "fix": "recorded"
+        },
+        "whitney": {
+          "berth": "X-8",
+          "slot": 0,
+          "fix": "recorded"
+        },
+        "pelias": {
+          "berth": "S-10",
+          "slot": 0,
+          "fix": "estimated"
+        },
+        "neosho": {
+          "berth": "M-3",
+          "fix": "recorded"
+        },
+        "ramapo": {
+          "berth": "B-12",
+          "fix": "recorded"
+        },
+        "cachalot": {
+          "berth": "B-1",
+          "fix": "recorded"
+        },
+        "dolphin": {
+          "berth": "S-8",
+          "fix": "recorded"
+        },
+        "tautog": {
+          "berth": "S-6",
+          "fix": "estimated"
+        }
+      },
+      "notes": "Where each lay at about 1330 on 7 December, Hawaiian time, the scenario's instant: her berth at 0800 from the Navy's list of ships present and their berths (Wallin, Appendix G; the Wikipedia list after it) and her commanding officer's action report, moved where the reports have her moving during the attack. Neosho backed away from F-4 at 0842 and was moored at M-3, Merry Point, by 0930; Vestal got under way at 0845 and grounded herself off Aiea at 0950; Dewey, Conyngham and Case were still in their nests at 1330 and stood out later that afternoon (Dewey 1505, Conyngham 1714), so each is placed alongside her tender with the destroyers inboard of her gone. \"Estimated\" where the berth is on record but not her place in it, or the berth is the report's and its place is worked out (doc/data/sources.md, \"Berths\")."
     },
     {
       "base": "san-diego",
@@ -183,6 +416,15 @@
         "waters"
       ],
       "notes": "Entering San Diego from her refit at Puget Sound as the attack came, to embark her air group; she sailed for Pearl Harbor the next morning."
+    },
+    {
+      "base": "san-diego",
+      "ships": [
+        "pelican",
+        "platte",
+        "s-35"
+      ],
+      "notes": "Platte in port since 26 November, sailing with a convoy for Pearl Harbor on 17 December; S-35 serving the West Coast Sound School. Pelican was \"on the West Coast\", her port not given: San Diego is taken, UNSURE (Wikipedia, \"USS Platte (AO-24)\", Wikipedia, \"USS S-35\", Wikipedia, \"USS Pelican (AM-27)\")."
     },
     {
       "base": "tarakan",
@@ -216,50 +458,19 @@
       "notes": "Destroyers, at their flotilla's base or last known port."
     },
     {
+      "base": "puget-sound",
+      "ships": [
+        "teal"
+      ],
+      "notes": "With Patrol Wing 4, based at Seattle, in the Pacific Northwest or Alaska; her port on the day was not found, and Seattle is taken (Wikipedia, \"USS Teal (AM-23)\"). UNSURE."
+    },
+    {
       "base": "manila",
       "ships": [
         "john-d-ford",
         "pope"
       ],
       "notes": "Destroyers, at their flotilla's base or last known port."
-    },
-    {
-      "base": "pearl-harbor",
-      "ships": [
-        "curtiss",
-        "albemarle",
-        "lapwing",
-        "thrush",
-        "avocet",
-        "teal",
-        "pelican",
-        "swan",
-        "gannet",
-        "sandpiper",
-        "medusa",
-        "pelias",
-        "dobbin",
-        "whitney",
-        "barnegat",
-        "cimarron",
-        "neosho",
-        "platte",
-        "kaskaskia",
-        "guadalupe",
-        "suwannee",
-        "patoka",
-        "sapelo",
-        "ramapo",
-        "sepulga",
-        "tippecanoe",
-        "altair",
-        "dixie",
-        "kanawha",
-        "cuyama",
-        "brazos",
-        "neches"
-      ],
-      "notes": "Placed by rule (b4): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
     },
     {
       "base": "manila",
@@ -273,31 +484,6 @@
       "notes": "Placed by rule (b4): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
     },
     {
-      "base": "pearl-harbor",
-      "ships": [
-        "argonaut",
-        "dolphin",
-        "s-51",
-        "s-47",
-        "s-30",
-        "s-44",
-        "s-42",
-        "s-50",
-        "s-35",
-        "cachalot",
-        "cuttlefish",
-        "tautog",
-        "tuna",
-        "tambor",
-        "thresher",
-        "triton",
-        "trout",
-        "grayling",
-        "gudgeon"
-      ],
-      "notes": "Placed by rule (b2): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
-    },
-    {
       "base": "manila",
       "ships": [
         "porpoise",
@@ -306,7 +492,6 @@
         "perch",
         "pickerel",
         "permit",
-        "pollack",
         "seal",
         "skipjack",
         "snapper",
@@ -322,6 +507,20 @@
         "seawolf"
       ],
       "notes": "Placed by rule (b2): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
+    },
+    {
+      "base": "lahaina-roads",
+      "ships": [
+        "gudgeon"
+      ],
+      "notes": "On special exercises in Lahaina Roads, Maui, and \"returned to base immediately\", sailing from Pearl Harbor on 11 December on the first American war patrol (Wikipedia, \"USS Gudgeon (SS-211)\")."
+    },
+    {
+      "base": "san-francisco",
+      "ships": [
+        "tippecanoe"
+      ],
+      "notes": "In port, on West Coast runs for the next three months (Wikipedia, \"USS Tippecanoe (AO-21)\")."
     }
   ],
   "laidUp": [
@@ -330,7 +529,15 @@
       "base": "pearl-harbor",
       "until": "1944-01-31",
       "why": "Torpedoed twice and bombed on 7 December and settling on the bottom over the next three days; refloated 25 March 1942, docked 9 April to 9 June, sailed for Puget Sound under her own power on 10 October 1942 and was rebuilt there, finishing on 31 January 1944.",
-      "rebuilding": "tennessee-rebuilt"
+      "rebuilding": "tennessee-rebuilt",
+      "berth": {
+        "berth": "F-3",
+        "fix": "recorded"
+      },
+      "settled": {
+        "how": "sunk",
+        "until": "1942-03-24"
+      }
     },
     {
       "ship": "colorado",
@@ -342,57 +549,104 @@
       "ship": "maryland",
       "base": "pearl-harbor",
       "until": "1942-02-26",
-      "why": "Hit by two bombs on 7 December, inboard of the capsized Oklahoma. Pulled clear on 9 December, patched, and sailed on 20 December for Puget Sound, which she entered on 30 December; repairs and refit finished on 26 February 1942."
+      "why": "Hit by two bombs on 7 December, inboard of the capsized Oklahoma. Pulled clear on 9 December, patched, and sailed on 20 December for Puget Sound, which she entered on 30 December; repairs and refit finished on 26 February 1942.",
+      "berth": {
+        "berth": "F-5",
+        "slot": 0,
+        "fix": "recorded"
+      }
     },
     {
       "ship": "nevada",
       "base": "pearl-harbor",
       "until": "1942-10-31",
       "why": "Torpedoed and bombed while under way on 7 December and beached. Refloated 12 February 1942, patched at Pearl Harbor and steamed to Puget Sound in the spring; repaired and modernised there by October 1942 (only the month is recorded in the sources read, so the last day is given).",
-      "rebuilding": "nevada-rebuilt"
+      "rebuilding": "nevada-rebuilt",
+      "berth": {
+        "berth": "Waipio Point",
+        "fix": "recorded"
+      },
+      "settled": {
+        "how": "beached",
+        "until": "1942-02-12"
+      }
     },
     {
       "ship": "pennsylvania",
       "base": "pearl-harbor",
       "until": "1942-01-12",
-      "why": "In Dry Dock No. 1 with three of her four screws off, hit by one bomb on 7 December. Undocked 12 December, sailed 20 December for San Francisco; repairs at Hunters Point finished on 12 January 1942."
+      "why": "In Dry Dock No. 1 with three of her four screws off, hit by one bomb on 7 December. Undocked 12 December, sailed 20 December for San Francisco; repairs at Hunters Point finished on 12 January 1942.",
+      "berth": {
+        "berth": "Dry Dock No. 1",
+        "fix": "recorded"
+      }
     },
     {
       "ship": "tennessee",
       "base": "pearl-harbor",
       "until": "1942-02-25",
-      "why": "Hit by two bombs on 7 December and wedged against her quays by the sunken West Virginia. Freed when the quays were demolished on 16 December, sailed 20 December for Puget Sound, arriving 29 December; repaired by late February and sailed for San Francisco on 25 February 1942."
+      "why": "Hit by two bombs on 7 December and wedged against her quays by the sunken West Virginia. Freed when the quays were demolished on 16 December, sailed 20 December for Puget Sound, arriving 29 December; repaired by late February and sailed for San Francisco on 25 February 1942.",
+      "berth": {
+        "berth": "F-6",
+        "slot": 0,
+        "fix": "recorded"
+      }
     },
     {
       "ship": "west-virginia",
       "base": "pearl-harbor",
       "until": "1944-07-12",
       "why": "Sunk at her berth by torpedoes and bombs on 7 December. Refloated 17 May 1942, docked 9 June, later steamed to Puget Sound and was rebuilt there; her trials ended on 12 July 1944 and she left for Hawaii in September.",
-      "rebuilding": "west-virginia-rebuilt"
+      "rebuilding": "west-virginia-rebuilt",
+      "berth": {
+        "berth": "F-6",
+        "slot": 1,
+        "fix": "recorded"
+      },
+      "settled": {
+        "how": "sunk",
+        "until": "1942-05-17"
+      }
     },
     {
       "ship": "raleigh",
       "base": "pearl-harbor",
       "until": "1942-07-23",
-      "why": "Torpedoed in No. 2 boiler room on 7 December and kept afloat with difficulty. Patched at Pearl Harbor, she left for Mare Island on 21 February 1942 and cleared San Francisco again on 23 July."
+      "why": "Torpedoed in No. 2 boiler room on 7 December and kept afloat with difficulty. Patched at Pearl Harbor, she left for Mare Island on 21 February 1942 and cleared San Francisco again on 23 July.",
+      "berth": {
+        "berth": "F-12",
+        "fix": "recorded"
+      }
     },
     {
       "ship": "helena",
       "base": "pearl-harbor",
       "until": "1942-07-04",
-      "why": "Torpedoed at Ten-Ten Dock on 7 December. Docked and patched at Pearl Harbor, she left for Mare Island on 5 January 1942; repairs and trials were finished on 4 July."
+      "why": "Torpedoed at Ten-Ten Dock on 7 December. Docked and patched at Pearl Harbor, she left for Mare Island on 5 January 1942; repairs and trials were finished on 4 July.",
+      "berth": {
+        "berth": "B-2",
+        "fix": "recorded"
+      }
     },
     {
       "ship": "honolulu",
       "base": "pearl-harbor",
       "until": "1942-01-12",
-      "why": "A near miss on 7 December holed her hull and flooded magazines. Repaired in the Navy Yard, she sailed with a convoy for San Francisco on 12 January 1942 (one account has the hull patched within five days)."
+      "why": "A near miss on 7 December holed her hull and flooded magazines. Repaired in the Navy Yard, she sailed with a convoy for San Francisco on 12 January 1942 (one account has the hull patched within five days).",
+      "berth": {
+        "berth": "B-21",
+        "fix": "recorded"
+      }
     },
     {
       "ship": "san-francisco",
       "base": "pearl-harbor",
       "until": "1941-12-14",
-      "why": "In the Navy Yard awaiting docking, her machinery largely dismantled for overhaul and her ammunition ashore. She left the yard on 14 December and sailed with Task Force 14 on the 16th."
+      "why": "In the Navy Yard awaiting docking, her machinery largely dismantled for overhaul and her ammunition ashore. She left the yard on 14 December and sailed with Task Force 14 on the 16th.",
+      "berth": {
+        "berth": "B-17",
+        "fix": "recorded"
+      }
     },
     {
       "ship": "concord",
@@ -404,19 +658,33 @@
       "ship": "cassin",
       "base": "pearl-harbor",
       "until": "1944-02-05",
-      "why": "Wrecked in dry dock at Pearl Harbor; her machinery rebuilt into a new hull"
+      "why": "Wrecked in dry dock at Pearl Harbor; her machinery rebuilt into a new hull",
+      "berth": {
+        "berth": "Dry Dock No. 1, head",
+        "slot": 1,
+        "fix": "recorded"
+      }
     },
     {
       "ship": "downes",
       "base": "pearl-harbor",
       "until": "1943-11-15",
-      "why": "Wrecked in dry dock at Pearl Harbor; her machinery rebuilt into a new hull"
+      "why": "Wrecked in dry dock at Pearl Harbor; her machinery rebuilt into a new hull",
+      "berth": {
+        "berth": "Dry Dock No. 1, head",
+        "slot": 0,
+        "fix": "recorded"
+      }
     },
     {
       "ship": "shaw",
       "base": "pearl-harbor",
       "until": "1942-08-31",
-      "why": "Bow blown off in the floating dock at Pearl Harbor"
+      "why": "Bow blown off in the floating dock at Pearl Harbor",
+      "berth": {
+        "berth": "Floating dry dock YFD-2",
+        "fix": "recorded"
+      }
     },
     {
       "ship": "peary",
@@ -429,6 +697,42 @@
       "base": "manila",
       "until": "1941-12-26",
       "why": "Under repair at Cavite after a collision"
+    },
+    {
+      "ship": "cuttlefish",
+      "base": "san-francisco",
+      "until": "1942-01-15",
+      "why": "Under overhaul at Mare Island since October; the day it ended is not given, and is taken as two weeks before she sailed from Pearl Harbor on her first war patrol on 29 January 1942 (Wikipedia, \"USS Cuttlefish (SS-171)\"). UNSURE."
+    },
+    {
+      "ship": "cuyama",
+      "base": "san-diego",
+      "until": "1941-12-26",
+      "why": "Under overhaul at San Diego since 26 November, on runs between Pearl Harbor and San Pedro from 27 December (Wikipedia, \"USS Cuyama\")."
+    },
+    {
+      "ship": "dixie",
+      "base": "san-francisco",
+      "until": "1942-02-15",
+      "why": "Under overhaul at Mare Island; the day it ended is not given, and she was back at Pearl Harbor in March 1942, so mid-February is taken (Wikipedia, \"USS Dixie (AD-14)\"). UNSURE."
+    },
+    {
+      "ship": "kanawha",
+      "base": "san-francisco",
+      "until": "1942-03-15",
+      "why": "Under overhaul at Mare Island; her next sailing on record is from San Pedro for Hawaii on 21 March 1942, so the middle of March is taken (Wikipedia, \"USS Kanawha (AO-1)\"). UNSURE."
+    },
+    {
+      "ship": "kaskaskia",
+      "base": "san-francisco",
+      "until": "1942-01-01",
+      "why": "Under overhaul at Mare Island since 10 September; she left San Diego on 6 January 1942 for Pago Pago, so the overhaul is taken to end with the year (Wikipedia, \"USS Kaskaskia\")."
+    },
+    {
+      "ship": "tuna",
+      "base": "san-francisco",
+      "until": "1942-01-07",
+      "why": "In dry dock at Mare Island, sailing for Pearl Harbor on 7 January 1942 (Wikipedia, \"USS Tuna (SS-203)\")."
     }
   ],
   "elsewhere": [
@@ -765,14 +1069,6 @@
       }
     },
     {
-      "ship": "vestal",
-      "where": "the Atlantic or the United States",
-      "arrives": {
-        "date": "1942-08-12",
-        "base": "pearl-harbor"
-      }
-    },
-    {
       "ship": "griffin-griffin",
       "where": "the Atlantic or the United States",
       "arrives": {
@@ -901,26 +1197,10 @@
       }
     },
     {
-      "ship": "tangier",
-      "where": "the Atlantic or the United States",
-      "arrives": {
-        "date": "1941-12-23",
-        "base": "pearl-harbor"
-      }
-    },
-    {
       "ship": "s-36",
       "where": "the Atlantic or the United States",
       "arrives": {
         "date": "1942-01-15",
-        "base": "pearl-harbor"
-      }
-    },
-    {
-      "ship": "pompano",
-      "where": "the Atlantic or the United States",
-      "arrives": {
-        "date": "1941-12-18",
         "base": "pearl-harbor"
       }
     },
@@ -1027,6 +1307,94 @@
         "date": "1942-06-19",
         "base": "san-diego"
       }
+    },
+    {
+      "ship": "albemarle",
+      "where": "Atlantic: at Norfolk, Virginia, taking on passengers; in the Atlantic (Iceland, Bermuda) through 1942 (Wikipedia, \"USS Albemarle (AV-5)\")."
+    },
+    {
+      "ship": "altair",
+      "where": "Atlantic: at Hamilton, Bermuda, since 11 November; Bermuda, San Juan and Trinidad through 1942 (Wikipedia, \"USS Altair (AD-11)\")."
+    },
+    {
+      "ship": "barnegat",
+      "where": "Atlantic: on trials from the Boston Navy Yard since 12 November; Iceland and North Africa in 1942 (Wikipedia, \"USS Barnegat (AVP-10)\")."
+    },
+    {
+      "ship": "cimarron",
+      "where": "South Atlantic: with a troop convoy from Trinidad for Singapore, detached at Cape Town on 9 December, about a day and a half short of it; back to Trinidad on 31 December, from Norfolk on 4 March 1942 by the Panama Canal, San Francisco on 1 April (Wikipedia, \"USS Cimarron (AO-22)\").",
+      "arrives": {
+        "date": "1942-04-01",
+        "base": "san-francisco"
+      }
+    },
+    {
+      "ship": "gannet",
+      "where": "Atlantic: tending patrol planes at Bermuda; there and at Norfolk for the war (Wikipedia, \"USS Gannet (AM-41)\")."
+    },
+    {
+      "ship": "guadalupe",
+      "where": "Atlantic: at Norfolk since 13 November, then Baltimore to be armed; sailed for the Pacific in January 1942, no day or port given, and was at Pearl Harbor by 2 June, the day she is taken to arrive (Wikipedia, \"USS Guadalupe (AO-32)\").",
+      "arrives": {
+        "date": "1942-06-02",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "lapwing",
+      "where": "Atlantic: based at Trinidad; the Caribbean, then Greenland from 26 February 1942, for the war (Wikipedia, \"USS Lapwing (AM-1)\")."
+    },
+    {
+      "ship": "patoka",
+      "where": "South Atlantic: moored at Recife, Brazil, there into 1943 (Wikipedia, \"USS Patoka\")."
+    },
+    {
+      "ship": "s-30",
+      "where": "Atlantic: at New London, Connecticut; left on 31 January 1942 and reached Coco Solo on 16 February, patrolling the canal's Pacific approaches from 10 March (Wikipedia, \"USS S-30\").",
+      "arrives": {
+        "date": "1942-02-16",
+        "base": "balboa"
+      }
+    },
+    {
+      "ship": "s-42",
+      "where": "Atlantic: training and patrolling at Bermuda into December; in the Canal Zone by January 1942, no day given (the 15th taken), and at Brisbane on 15 April (Wikipedia, \"USS S-42\").",
+      "arrives": {
+        "date": "1942-01-15",
+        "base": "balboa"
+      }
+    },
+    {
+      "ship": "s-44",
+      "where": "Atlantic: under overhaul at Philadelphia; sailed on 7 January 1942, Panama on 16 January (Wikipedia, \"USS S-44\").",
+      "arrives": {
+        "date": "1942-01-16",
+        "base": "balboa"
+      }
+    },
+    {
+      "ship": "s-47",
+      "where": "Atlantic: at Argentia or on her way back to New London; in the Canal Zone by January 1942, no day given (the 15th taken), and at Brisbane in mid-April (Wikipedia, \"USS S-47\").",
+      "arrives": {
+        "date": "1942-01-15",
+        "base": "balboa"
+      }
+    },
+    {
+      "ship": "sandpiper",
+      "where": "Caribbean: working from Trinidad, no port given for the day; Greenland from the spring of 1942 (Wikipedia, \"USS Sandpiper (AM-51)\")."
+    },
+    {
+      "ship": "sapelo",
+      "where": "North Atlantic: at sea between Argentia and Reykjavik, on those runs into 1943 (Wikipedia, \"USS Sapelo\")."
+    },
+    {
+      "ship": "suwannee",
+      "where": "Atlantic: at the Norfolk Navy Yard after a run from Argentia; converted to an escort carrier in 1942 (Wikipedia, \"USS Suwannee (CVE-27)\")."
+    },
+    {
+      "ship": "thrush",
+      "where": "South Atlantic: arrived at Belem, Brazil, on 7 December; Brazil until October 1942 (Wikipedia, \"USS Thrush (AM-18)\")."
     }
   ],
   "sources": [
@@ -1039,7 +1407,9 @@
     "Robert J. Cressman, The Official Chronology of the U.S. Navy in World War II (ibiblio.org/hyperwar/USN/USN-Chron), 1941: the task forces at sea on 7 December.",
     "Josiah B. Henneberger, diary kept in USS Louisville, 7-8 December 1941 (East Carolina University, digital.lib.ecu.edu/pearlharbor).",
     "uboat.net, Allied Warships, the pages for the United States cruisers: Raleigh under repair until July 1942; Richmond and Trenton off Panama on 14 December 1941.",
-    "Destroyers: the orders of battle for 8 December 1941 and for the Midway and Aleutians operations as given in S. E. Morison, History of United States Naval Operations in World War II, vols 3 and 4, and in the Wikipedia order-of-battle articles, as remembered."
+    "Destroyers: the orders of battle for 8 December 1941 and for the Midway and Aleutians operations as given in S. E. Morison, History of United States Naval Operations in World War II, vols 3 and 4, and in the Wikipedia order-of-battle articles, as remembered.",
+    "Wikipedia ship articles, following the Dictionary of American Naval Fighting Ships, for the ships the data had placed at Pearl Harbor by rule and that were elsewhere on the day, each named in her entry; DANFS for Tambor and Pompano (ibiblio.org/hyperwar/USN/ships/dafs/SS).",
+    "Pearl Harbor's berths at 0800 on 7 December: the Navy's list of ships present and their berths in H. P. Wallin, Pearl Harbor: Why, How, Fleet Salvage and Final Appraisal (Naval History Division, 1968), Appendix G, and Wikipedia's \"List of ships present at Pearl Harbor on 7 December 1941\"; where they had moved by 1330, the commanding officers' action reports (Naval History and Heritage Command, through web.archive.org) and the CinCPac report above."
   ],
   "notes": "United States battleships and aircraft carriers at 00:00 GMT on 8 December 1941, about 1330 on 7 December in Hawaii. Arizona and Oklahoma, lost that morning, are not placed. The seaplane tender Langley is not in this data: the schema has no type for her. \"Until\" for the ships damaged at Pearl Harbor is the day each was back in service after repair, as the data README asks, not the day it could first steam: Pennsylvania, Maryland and Tennessee left Pearl Harbor under their own power on 20 December 1941 for west coast yards. Both forces at sea are estimated from the 0700 positions in the CinCPac report. United States heavy and light cruisers at 00:00 GMT on 8 December 1941: about 1330 on 7 December in Hawaii, 0800 on 8 December in the Philippines. Every force at sea is estimated; Louisville's is the weakest. Atlanta and San Diego had not commissioned. Augusta, Tuscaloosa, Quincy, Wichita, Omaha, Cincinnati, Memphis, Brooklyn, Philadelphia and Savannah were in the Atlantic and did not reach the chart by 8 June 1942, so they have no files. Destroyers: From the orders of battle as remembered, not from each ship's record for the day; those in port are at their flotilla's base or last known port (`doc/data/sources.md`)."
 }

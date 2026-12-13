@@ -65,6 +65,17 @@ files. `npx vitest run src/sim/data` holds every file to both.
     `fix` is "recorded"; where it gives only the port left and the port reached, the position is worked out along
     the track and `fix` is "estimated", with the working in `notes`.
   - A ship whose whereabouts aren't on record goes at its last known port, with a note saying so.
+  - **Berths** (13 December 2026). A base may name its berths (`berths`: quays, piers, submarine piers, nests,
+    buoys, seaplane berths, dry and floating docks, boat landings, and where ships went aground), its `fairways`,
+    a `mooringHeading`, and the `wrecks` lying there from the day each went down until she was raised. A port's
+    `berths` and a laid-up ship's `berth` put a ship at one by name, her `slot` counted from 0 inboard. Each berth,
+    and each ship's place at one, carries `fix` as a force does: "recorded" where a berthing list, an action
+    report or a dated photograph puts her (or it) there, "estimated" where it was worked out, with the working in
+    `notes` or the base's `sources`. Positions come from OpenStreetMap's docks, piers and wrecks of today, placed
+    on the chart's own coast: a berth the coast has as land is no use (the ship goes to a mooring), so each is
+    checked against it (`src/ui/chart/berths.test.ts`). A ship laid up while sunk or beached where she lies has
+    `settled`, until the day she was refloated. A ship with no berth takes one by the general rule
+    (`doc/interface.md`, "Ships from overhead").
   - A base a scenario needs that isn't in `bases/` gets a file. Its position must be water open to the sea in the
     land mask (the check says if not); a harbour the mask closes needs its entrance `channel`, then
     `npm run build:land`.
