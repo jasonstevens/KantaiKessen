@@ -282,10 +282,10 @@ const CLOUD_SHRINK = 2
 /**
  * The cloud cleared round the pointer, for what is under it to be seen without the weather put away: within this
  * share of the radius the cloud, its fog and its shadows are faded to `CLEAR_LEFT`, and across the rest they come
- * back, gently (the user, 13 December 2026: "the edge needs to be a bit wider so it's less sharp"). The radius is the
- * player's, on the screen, so it is the same size at every zoom.
+ * back, gently (the user, 13 December 2026: "the edge needs to be a bit wider so it's less sharp", then "The edges
+ * need to be a little softer"). The radius, on the screen, is the player's grown with the zoom (`clearingGrowth`).
  */
-const CLEAR_CORE = 0.25
+const CLEAR_CORE = 0.1
 const CLEAR_LEFT = 0.15
 
 /** The terrain kept from the last draw, laid down as it was: pixel for pixel, as it is the canvas's size. */

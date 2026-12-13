@@ -3,7 +3,7 @@ import { FunctionIcon } from '../symbols/FunctionIcon.tsx'
 import type { Side } from '../../sim/unit/taskForce.ts'
 import type { BaseView, BattleView, ContactView, FlightView, FlotillaView, RaidView, SearchView, SideView, SquadronView, TaskForceView, WeatherChart } from '../../sim/view.ts'
 import type { ChartLayer } from '../shell/ChartLayers.tsx'
-import { RULER_KNOTS, enemyAirRings, fuelRing, gunRing, rulerReading, selectionRings } from './layers.ts'
+import { RULER_KNOTS, clearingGrowth, enemyAirRings, fuelRing, gunRing, rulerReading, selectionRings } from './layers.ts'
 import { lightAt } from '../../sim/world/sky.ts'
 import { BATTLE_SCALE, shipsShown } from './battle.ts'
 import { inChart } from '../../sim/world/extent.ts'
@@ -268,7 +268,7 @@ export function Chart(props: ChartProps) {
     // The chart goes dark for a night action only close in, where it is one place's night.
     const close = view.camera.scale >= NIGHT_SCALE
     const night = close ? 1 - lightAt(time - (time % 300), { lat: view.camera.lat, lon: view.camera.lon }).daylight : 0
-    drawChart(context, { view, land: { coarse, fine }, relief, taskForces, battle, selectedShipId, night, bases, contacts, flights, raids, flotillas, nightSide: !close, time, now: drawnNow, side, selectedId, selectedContactId, selectedBaseId, layers, searches: props.searches, rings, weather: props.weather, weatherNext: props.weatherNext, ruler: ruler && reading && { ...ruler, reading }, clearAround: clearing && clearAt ? { ...clearAt, radius: props.clearRadius } : undefined }, pixelRatio)
+    drawChart(context, { view, land: { coarse, fine }, relief, taskForces, battle, selectedShipId, night, bases, contacts, flights, raids, flotillas, nightSide: !close, time, now: drawnNow, side, selectedId, selectedContactId, selectedBaseId, layers, searches: props.searches, rings, weather: props.weather, weatherNext: props.weatherNext, ruler: ruler && reading && { ...ruler, reading }, clearAround: clearing && clearAt ? { ...clearAt, radius: props.clearRadius * clearingGrowth(view.camera.scale) } : undefined }, pixelRatio)
   })
 
 

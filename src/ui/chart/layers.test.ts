@@ -4,7 +4,7 @@ import type { BaseView, ContactView, SquadronView, TaskForceView } from '../../s
 import type { WeatherChart } from '../../sim/chartView.ts'
 import { chartLon } from '../../sim/world/extent.ts'
 import { destination, distanceNmi } from '../../sim/world/geometry.ts'
-import { FAN_DEGREES, REACH_SHARE, UNREPORTED_KNOTS, enemyAirRings, gunRing, lostContactReach, lowVisibility, lowVisibilityText, passageText, polygon, ringPoints, rulerReading, ringStep, rulerStep, selectionRings, wedgePoints, windAt } from './layers.ts'
+import { FAN_DEGREES, REACH_SHARE, UNREPORTED_KNOTS, clearingGrowth, enemyAirRings, gunRing, lostContactReach, lowVisibility, lowVisibilityText, passageText, polygon, ringPoints, rulerReading, ringStep, rulerStep, selectionRings, wedgePoints, windAt } from './layers.ts'
 import { reachInView } from './layerDraw.ts'
 import type { Ring } from './layers.ts'
 
@@ -132,5 +132,16 @@ describe('the enemy\'s airfields\' reach', () => {
     // Far out, and flat, every ring is drawn.
     expect(reachInView({ ...view, camera: { ...view.camera, scale: 9 } }, [far], 20).shown).toEqual([far])
     expect(reachInView({ ...view, blend: 0 }, [far], 0.15).shown).toEqual([far])
+  })
+})
+
+describe('the cloud\'s clearing round the pointer', () => {
+  it('is the size set with the whole globe in view, and grows smoothly with the zoom to twice it close in', () => {
+    expect(clearingGrowth(5)).toBe(1)
+    expect(clearingGrowth(10)).toBe(1)
+    expect(clearingGrowth(100)).toBeCloseTo(1.5)
+    expect(clearingGrowth(1000)).toBe(2)
+    expect(clearingGrowth(200000)).toBe(2)
+    for (let scale = 10; scale < 1000; scale *= 1.1) expect(clearingGrowth(scale * 1.1)).toBeGreaterThan(clearingGrowth(scale))
   })
 })

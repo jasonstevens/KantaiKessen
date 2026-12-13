@@ -117,6 +117,12 @@ export function ChartLayers({ shown, onShow, measuring, onMeasuring, clearRadius
       <button type="button" {...tip('Weather', { line: 'Cloud and rain, which cut how far your ships and aircraft see.', page: 'chart' })} data-guide="layer-weather" aria-label="Weather" aria-pressed={shown.has('weather')} onClick={() => onShow('weather', !shown.has('weather'))}>
         <FunctionIcon name="weather" height={20} />
       </button>
+      {/* The clearing round the pointer, beside the weather it clears: the same setting as its switch in the panel, and
+          dimmed in its place while the weather is off (the user, 13 December 2026: "we should have a toggle for the
+          map weather-hider capability. It should be with the weather toggle"). */}
+      <button type="button" {...tip('Clear cloud round the pointer', { line: 'Fades the cloud round the pointer, to see what is under it. Its size is in Layers.', page: 'chart', ...(!shown.has('weather') && { why: 'Shown while the Weather button is on.' }) })} aria-label="Clear cloud round the pointer" aria-pressed={shown.has('weatherClear')} disabled={!shown.has('weather')} onClick={() => onShow('weatherClear', !shown.has('weatherClear'))}>
+        <FunctionIcon name="weatherClear" height={20} />
+      </button>
       <div className="layers-menu" ref={menu}>
         <button type="button" {...tip('Layers', { line: 'Choose what the chart shows.', page: 'chart' })} aria-label="Layers" aria-expanded={open} aria-haspopup="dialog" onClick={() => setOpen(!open)}>
           <FunctionIcon name="layers" height={20} />

@@ -184,6 +184,19 @@ export function rulerReading(from: Position, to: Position, knots: number): Ruler
 /** The ruler times a passage at the selected task force's speed, or at this with none selected or it stopped. */
 export const RULER_KNOTS = 15
 
+/**
+ * How much larger the cloud's clearing round the pointer is than the size the player set, at a zoom (pixels to a
+ * degree): the same with the whole globe in view, half as large again at 100 and twice at 1,000 and closer, smoothly
+ * in between (the user, 13 December 2026: "as we zoom in, we basically make the radius relative to the zoom. The
+ * further in we're zoomed, the larger the map-hiding weather radius is").
+ */
+export function clearingGrowth(scale: number): number {
+  return 1 + Math.min(1, Math.max(0, Math.log10(scale / CLEARING_GROWS_FROM) / 2))
+}
+
+/** The zoom the clearing starts to grow from: about the whole globe in view. */
+const CLEARING_GROWS_FROM = 10
+
 /** An area of rain or fog, for its label: where its middle is, how many points it covers and how far one can see in it at worst. */
 export interface LowVisibility {
   centre: Position

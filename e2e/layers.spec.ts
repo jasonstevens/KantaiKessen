@@ -198,11 +198,25 @@ test('the cloud is cleared round the pointer while its switch is on, which it is
   const size = page.getByRole('slider', { name: 'Size of the clearing' })
   const middle = { x: box.x + box.width / 2, y: box.y + box.height / 2 }
 
+  // Its button beside the weather's is the same setting as its switch, and is dimmed in its place with the weather off.
+  const button = layers.getByRole('button', { name: 'Clear cloud round the pointer' })
+  const weather = layers.getByRole('button', { name: 'Weather' })
+  await expect(button).toHaveAttribute('aria-pressed', 'true')
+  const placed = await button.boundingBox()
+  await weather.click()
+  await expect(button).toBeDisabled()
+  expect(await button.boundingBox()).toEqual(placed)
+  await weather.click()
+  await expect(button).toBeEnabled()
+
   // Switched off, nothing is cleared, and the pointer moves over the chart without drawing it again.
   await open.click()
   await expect(clearing).toHaveAttribute('aria-checked', 'true')
   await expect(size).toBeEnabled()
-  await clearing.click()
+  await page.keyboard.press('Escape')
+  await button.click()
+  await expect(button).toHaveAttribute('aria-pressed', 'false')
+  await open.click()
   await expect(clearing).toHaveAttribute('aria-checked', 'false')
   await expect(size).toBeDisabled()
   await page.keyboard.press('Escape')
@@ -221,8 +235,8 @@ test('the cloud is cleared round the pointer while its switch is on, which it is
   const there = await picture(page)
 
   // Over a button on the chart it goes on clearing where the pointer is, as if it were on the chart.
-  const button = (await layers.getByRole('button', { name: 'Ruler' }).boundingBox())!
-  await page.mouse.move(button.x + button.width / 2, button.y + button.height / 2)
+  const ruler = (await layers.getByRole('button', { name: 'Ruler' }).boundingBox())!
+  await page.mouse.move(ruler.x + ruler.width / 2, ruler.y + ruler.height / 2)
   await expect.poll(() => picture(page)).not.toBe(there)
   expect(await picture(page)).not.toBe(whole)
 

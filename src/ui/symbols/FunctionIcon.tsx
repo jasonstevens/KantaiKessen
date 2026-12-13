@@ -59,6 +59,8 @@ export const FUNCTION_ICONS = {
   smallCraft: { viewBox: '0 0 46 15', width: 46, height: 15, shapes: [{ d: 'M0.8 9.2L33 8.4L41 7.6L45.4 6.2L45 7.4L41.5 11.6Q40.8 12.6 39 12.6H3.5Q1.6 12.6 1.3 11ZM15 8.8V5.6H17.2V4.2H24.5L26 5.6H29.5L31 8.5ZM20.3 4.2V0.4H21.1V4.2ZM18.8 1.4H22.6V2H18.8ZM4.5 9V7.4H12.5L13.2 8.9ZM2.2 9.1V7.9H3.6V9.1ZM32 8.3V7L38 6.6L38.4 7.8ZM26.5 5.6V4.6H28.6V5.6Z' }] },
   supply: { viewBox: '0 0 24 24', width: 24, height: 24, shapes: [{ d: 'M2.2 22V9q0-3.8 2.1-6q2.1 2.2 2.1 6V22ZM2.2 19.4h4.2v.8h-4.2ZM7.6 22V12.5q0-3.8 2.1-6q2.1 2.2 2.1 6V22ZM7.6 19.4h4.2v.8h-4.2ZM13.5 12.4a4.2 1.4 0 0 0 8.4 0v8a4.2 1.4 0 0 1-8.4 0ZM13.5 15.2a4.2 1.4 0 0 0 8.4 0v.8a4.2 1.4 0 0 1-8.4 0Z', evenOdd: true }, { d: 'M13.5 11.2a4.2 1.4 0 1 0 8.4 0a4.2 1.4 0 1 0 -8.4 0Z' }] },
   weather: { viewBox: '0 0 24 24', width: 24, height: 24, shapes: [{ d: 'M7 14.5h10.5a3.6 3.6 0 0 0 .4-7.2a5.2 5.2 0 0 0-9.9-1A4.1 4.1 0 0 0 7 14.5Z' }, { d: 'M8.3 17.3l-1.4 3.4M12.3 17.3l-1.4 3.4M16.3 17.3l-1.4 3.4', stroke: 1.6 }] },
+  /** The weather's cloud with a clearing cut in it, and the pointer it is cleared round. */
+  weatherClear: { viewBox: '0 0 24 24', width: 24, height: 24, shapes: [{ d: 'M5.5 16h12.5a4.3 4.3 0 0 0 .5-8.6a6.2 6.2 0 0 0-11.8-1.2A4.9 4.9 0 0 0 5.5 16ZM9.4 10.4a3.1 3.1 0 1 0 6.2 0a3.1 3.1 0 1 0 -6.2 0Z', evenOdd: true }, { d: 'M12.5 10.4l0 10.2 2.5-2.4 1.8 3.8 1.6-.7-1.8-3.8 3.4-.2Z' }] },
 } satisfies Record<string, Icon>
 
 export type FunctionIconName = keyof typeof FUNCTION_ICONS
