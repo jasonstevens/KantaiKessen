@@ -7,7 +7,7 @@ import { recallHeard } from './logistics/recall.ts'
 import { refitDue } from './logistics/refit.ts'
 import { type Standing, standing } from './war/score.ts'
 import { shipRecord } from './data/ships.ts'
-import { navyAt } from './data/check.ts'
+import { navyAt, timeOfDate } from './data/check.ts'
 import { ALONGSIDE_NMI } from './command.ts'
 import { type Condition, condition, modelOf } from './combat/damage.ts'
 import type { CompartmentKind, SystemKind } from './combat/shipModel.ts'
@@ -123,6 +123,10 @@ export interface ShipView {
   damage?: DamageSummary
   /** A carrier's deck and hangar. */
   deck?: DeckView
+  /** Her berth at her base, where the scenario gave her one: its name and her place in it, 0 inboard. */
+  berth?: { name: string; slot?: number }
+  /** Sunk or beached where she lies at her base, until she is refloated. */
+  settled?: 'beached' | 'sunk'
 }
 
 /** Where a carrier's aircraft are, from the hangar round to the hangar again. One per line, in the order of the cycle. */
@@ -445,6 +449,8 @@ export interface BaseView {
   id: string
   name: string
   position: Position
+  /** Where the chart draws its flag and name, picks it and centres on it: ashore where the record says, else its position. */
+  marker: Position
   side: Side
   /** What kind of port it is, which sets how far out the chart names it. */
   port: Base['port']
@@ -466,6 +472,31 @@ export interface BaseView {
   radarNmi?: number
   /** It holds the Panama Canal's locks; for the side that holds it, until when the canal is shut, if it is. */
   canal?: { shutUntil?: number }
+  /** Its berths, fairways and wrecks, where the record has any, for laying out the ships lying there (`src/ui/chart/berths.ts`). */
+  harbour?: HarbourView
+}
+
+/** What the record has of a base's harbour: the same for both sides. */
+export interface HarbourView {
+  berths: NonNullable<Base['berths']>
+  fairways: Position[][]
+  mooringHeading?: number
+  /** The wrecks lying in its berths now. */
+  wrecks: WreckView[]
+}
+
+/** A wreck lying in a berth, drawn as a ship lying there is. */
+export interface WreckView {
+  name: string
+  berth: string
+  slot: number
+  how: 'capsized' | 'sunk'
+  lengthM: number
+  beamM: number
+  type: ShipType
+  navy: Navy
+  outline: ShipOutline
+  classId?: string
 }
 
 /** A ship of the viewing side still outside the theatre. */
@@ -758,9 +789,45 @@ function shipView(state: SimState, world: World, ship: ShipState): ShipView | un
     fuelCapacityTons: shipClass.fuel.tons,
     maxSpeedKnots: shipClass.machinery.maxSpeedKnots,
     ...(ship.laidUp && { laidUp: { ...ship.laidUp } }),
+    ...(ship.berth && { berth: { ...ship.berth } }),
+    ...(ship.settled && ship.settled.until > state.time && { settled: ship.settled.how }),
     ...(rebuilds.length > 0 && { rebuilds }),
     ...(refit && { refit }),
     ...(recall && { recall }),
+  }
+}
+
+/** A base's harbour as the record has it, with the wrecks lying in it at the time; nothing where it has none of it. */
+function harbourView(state: SimState, world: World, record: Base): { harbour?: HarbourView } {
+  if (!record.berths && !record.fairways && !record.channel && record.mooringHeading === undefined) return {}
+  const wrecks = (record.wrecks ?? []).flatMap((wreck): WreckView[] => {
+    if (timeOfDate(wreck.from) > state.time || (wreck.until !== undefined && timeOfDate(wreck.until) <= state.time)) return []
+    const ship = wreck.ship === undefined ? undefined : world.data.ships[wreck.ship]
+    const shipClass = ship && world.data.classes[ship.class]
+    const lengthM = wreck.lengthM ?? shipClass?.dimensions.lengthM
+    const beamM = wreck.beamM ?? shipClass?.dimensions.beamM
+    if (lengthM === undefined || beamM === undefined) return []
+    return [{
+      name: wreck.name,
+      berth: wreck.berth,
+      slot: wreck.slot ?? 0,
+      how: wreck.how,
+      lengthM,
+      beamM,
+      type: shipClass?.type ?? 'battleship',
+      navy: ship?.navy ?? 'unitedStates',
+      outline: shipClass ? outlineOf(world.data, shipClass) : NO_OUTLINE,
+      ...(ship && { classId: ship.class }),
+    }]
+  })
+  return {
+    harbour: {
+      berths: record.berths ?? [],
+      // The entrance channel is a fairway too.
+      fairways: [...(record.channel ? [record.channel] : []), ...(record.fairways ?? [])].map(line => line.map(point => ({ ...point }))),
+      ...(record.mooringHeading !== undefined && { mooringHeading: record.mooringHeading }),
+      wrecks,
+    },
   }
 }
 
@@ -876,6 +943,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         id: base.id,
         name: record.name,
         position: { ...record.position },
+        marker: { ...(record.marker ?? record.position) },
         side: base.side,
         port: record.port,
         navy: navyAt(record, base.side, state.time),
@@ -891,6 +959,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         ...(base.ashore && { ashore: { side: base.ashore.side, ...(base.ashore.side === side && { men: menOf(base.ashore.troops) }) } }),
         ...(base.side === side && baseRadarNmi(world.data, base.id, state.time) > 0 && { radarNmi: baseRadarNmi(world.data, base.id, state.time) }),
         ...(record.canal && { canal: base.side === side && base.canalShut ? { shutUntil: base.canalShut.until } : {} }),
+        ...harbourView(state, world, record),
       }]
     }),
     expected,

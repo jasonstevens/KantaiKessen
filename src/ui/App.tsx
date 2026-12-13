@@ -345,14 +345,14 @@ export function App() {
             select(undefined, id)
             setForcesOpen(true)
             const base = view.bases.find(candidate => candidate.id === id)
-            if (base) goTo(base.position)
+            if (base) goTo(base.marker)
           }}
           onAirGroup={id => {
             select(undefined, id)
             setBaseOnAir({ id, times: (baseOnAir?.times ?? 0) + 1 })
             setForcesOpen(true)
             const base = view.bases.find(candidate => candidate.id === id)
-            if (base) goTo(base.position)
+            if (base) goTo(base.marker)
           }}
         />
         <div className="centre">

@@ -101,8 +101,16 @@ export function createWar(world: World, scenarioId: string, seed: number, whatIf
       taskForce.cargo = { oilTons: Math.min(force.oilTons, capacity.oilTons), suppliesTons: 0, troops: [], capacity }
     }
   }
-  for (const port of scenario.ports) for (const id of port.ships) ship(id, { base: port.base })
-  for (const laidUp of scenario.laidUp) ship(laidUp.ship, { base: laidUp.base, laidUp: { until: timeOfDate(laidUp.until), why: laidUp.why } })
+  const berthIn = (given: { berth: string; slot?: number | undefined } | undefined): Pick<ShipState, 'berth'> => (given ? { berth: { name: given.berth, ...(given.slot !== undefined && { slot: given.slot }) } } : {})
+  for (const port of scenario.ports) for (const id of port.ships) ship(id, { base: port.base, ...berthIn(port.berths?.[id]) })
+  for (const laidUp of scenario.laidUp) {
+    ship(laidUp.ship, {
+      base: laidUp.base,
+      laidUp: { until: timeOfDate(laidUp.until), why: laidUp.why },
+      ...berthIn(laidUp.berth),
+      ...(laidUp.settled && { settled: { how: laidUp.settled.how, until: timeOfDate(laidUp.settled.until) } }),
+    })
+  }
   const sooner = soonerArrivals(data, chosen)
   for (const elsewhere of scenario.elsewhere) {
     // A ship a chosen what-if brings sooner comes on its day, not the one the opening has for her.

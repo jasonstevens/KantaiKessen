@@ -75,7 +75,7 @@ export function curveTolerance(step: number): number {
   return CURVE_TOLERANCE_PIXELS / Math.min(MAX_SCALE, CURVE_FROM * 4 ** (step + 1))
 }
 
-interface CoastIndex {
+export interface CoastIndex {
   /** How far, in degrees, each tile's polygons reach past its side. */
   overlap: number
   levels: { name: CoastLevelName; tileDegrees: number; tiles: string[] }[]

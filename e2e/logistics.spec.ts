@@ -53,11 +53,11 @@ test('a base shows what it holds, a convoy is formed with cargo, and a submarine
 
   // A submarine is sent to a station.
   await forces.getByRole('group', { name: 'Ships in port' }).getByRole('button', { name: /^Pearl Harbor/ }).click()
-  await basePanel.locator('.ship-name', { hasText: 'Argonaut' }).getByRole('checkbox').check()
-  await basePanel.getByLabel('Name').fill('Argonaut patrol')
+  await basePanel.locator('.ship-name', { hasText: 'Tautog' }).getByRole('checkbox').check()
+  await basePanel.getByLabel('Name').fill('Tautog patrol')
   await basePanel.getByRole('button', { name: 'Form task force (1)' }).click()
-  await expect(panel.getByRole('heading', { level: 2 })).toContainText('USS Argonaut')
-  await expect(panel).toContainText('Argonaut patrol')
+  await expect(panel.getByRole('heading', { level: 2 })).toContainText('USS Tautog')
+  await expect(panel).toContainText('Tautog patrol')
   await panel.getByRole('tab', { name: 'Orders' }).click()
   const patrol = panel.getByRole('region', { name: 'Submarine patrol' })
   await expect(patrol).toContainText('On the surface')

@@ -4,6 +4,10 @@
     "lat": 47.5593,
     "lon": -122.6304
   },
+  "marker": {
+    "lat": 47.5625,
+    "lon": -122.6322
+  },
   "owners": [
     {
       "from": "1941-01-01",
@@ -47,10 +51,169 @@
     "depotTons": 800000
   },
   "suppliesPerDay": 8000,
+  "berths": [
+    {
+      "name": "Dry Dock No. 1",
+      "kind": "dryDock",
+      "position": {
+        "lat": 47.56229,
+        "lon": -122.63122
+      },
+      "heading": 356,
+      "lengthM": 188,
+      "widthM": 30,
+      "fix": "estimated"
+    },
+    {
+      "name": "Dry Dock No. 2",
+      "kind": "dryDock",
+      "position": {
+        "lat": 47.561775,
+        "lon": -122.63282
+      },
+      "heading": 356,
+      "lengthM": 258,
+      "widthM": 35,
+      "fix": "estimated"
+    },
+    {
+      "name": "Dry Dock No. 3",
+      "kind": "dryDock",
+      "position": {
+        "lat": 47.561825,
+        "lon": -122.62931
+      },
+      "heading": 356,
+      "lengthM": 283,
+      "widthM": 35,
+      "fix": "estimated"
+    },
+    {
+      "name": "Dry Dock No. 4",
+      "kind": "dryDock",
+      "position": {
+        "lat": 47.56159,
+        "lon": -122.6355
+      },
+      "heading": 356,
+      "lengthM": 299,
+      "widthM": 40,
+      "fix": "estimated"
+    },
+    {
+      "name": "Pier 4, east side",
+      "kind": "pier",
+      "position": {
+        "lat": 47.558588,
+        "lon": -122.633601
+      },
+      "heading": 187,
+      "lengthM": 432,
+      "widthM": 12,
+      "abreast": 2,
+      "outboard": "port",
+      "fix": "estimated"
+    },
+    {
+      "name": "Pier 4, west side",
+      "kind": "pier",
+      "position": {
+        "lat": 47.558612,
+        "lon": -122.633919
+      },
+      "heading": 187,
+      "lengthM": 432,
+      "widthM": 12,
+      "abreast": 2,
+      "outboard": "starboard",
+      "fix": "estimated"
+    },
+    {
+      "name": "Pier 5, east side",
+      "kind": "pier",
+      "position": {
+        "lat": 47.558892,
+        "lon": -122.63203
+      },
+      "heading": 176,
+      "lengthM": 367,
+      "widthM": 12,
+      "abreast": 2,
+      "outboard": "port",
+      "fix": "estimated"
+    },
+    {
+      "name": "Pier 5, west side",
+      "kind": "pier",
+      "position": {
+        "lat": 47.558878,
+        "lon": -122.63235
+      },
+      "heading": 176,
+      "lengthM": 367,
+      "widthM": 12,
+      "abreast": 2,
+      "outboard": "starboard",
+      "fix": "estimated"
+    },
+    {
+      "name": "Pier 6, east side",
+      "kind": "pier",
+      "position": {
+        "lat": 47.559093,
+        "lon": -122.630303
+      },
+      "heading": 170,
+      "lengthM": 413,
+      "widthM": 15,
+      "abreast": 2,
+      "outboard": "port",
+      "fix": "estimated"
+    },
+    {
+      "name": "Pier 6, west side",
+      "kind": "pier",
+      "position": {
+        "lat": 47.559047,
+        "lon": -122.630697
+      },
+      "heading": 170,
+      "lengthM": 413,
+      "widthM": 15,
+      "abreast": 2,
+      "outboard": "starboard",
+      "fix": "estimated"
+    }
+  ],
+  "fairways": [
+    [
+      {
+        "lat": 47.5675,
+        "lon": -122.618
+      },
+      {
+        "lat": 47.56,
+        "lon": -122.623
+      },
+      {
+        "lat": 47.556,
+        "lon": -122.63
+      },
+      {
+        "lat": 47.5545,
+        "lon": -122.64
+      },
+      {
+        "lat": 47.5525,
+        "lon": -122.652
+      }
+    ]
+  ],
   "sources": [
     "Positions from the harbours' charted anchorages (latitude and longitude as given in the US Hydrographic Office and Admiralty sailing directions, to the nearest minute).",
     "Dates of capture from the standard campaign histories (S. E. Morison, History of United States Naval Operations in World War II; S. W. Roskill, The War at Sea).",
     "Its oil and supplies are round figures from memory of the oil histories (the United States Strategic Bombing Survey's oil report among them), with no source open: UNSURE.",
-    "Its entrance channel was traced on 13 December 2026 through the water GSHHG's full-resolution coast draws: the path from the seaward end that keeps furthest from the shore, simplified to a few legs, ending at its position."
+    "Its entrance channel was traced on 13 December 2026 through the water GSHHG's full-resolution coast draws: the path from the seaward end that keeps furthest from the shore, simplified to a few legs, ending at its position.",
+    "Its berths, marker and fairway: the docks and piers placed from OpenStreetMap (Overpass, 13 December 2026), as they stood in 1941 by \"Building the Navy's Bases in World War II\", chapter 8 (ibiblio.org/hyperwar/NHC/bases/bases-8.htm), and the National Historic Landmark nomination of Puget Sound Naval Shipyard (npgallery.nps.gov/NRHP/GetAsset/NHLS/92001883_text): Dry Docks 1 to 4 and Piers 4, 5 and 6, Pier 3 then building, Dry Dock 5 ready in February 1942 and Pier 7 built in 1943, so neither has a berth. Every berth is estimated: the yard's berthing on the day is not on record."
   ]
 }

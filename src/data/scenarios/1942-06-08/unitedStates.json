@@ -330,12 +330,10 @@
     {
       "base": "fremantle",
       "ships": [
-        "s-51",
         "s-47",
         "s-30",
         "s-44",
         "s-42",
-        "s-50",
         "s-35",
         "porpoise",
         "pike",

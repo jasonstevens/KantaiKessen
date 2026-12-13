@@ -303,7 +303,7 @@ export function Chart(props: ChartProps) {
     let bestDistance = Infinity
     // A click picks the base whose marker it is on, the one whose centre is nearest where markers overlap.
     for (const base of bases) {
-      const at = project(view, base.position)
+      const at = project(view, base.marker)
       if (!at) continue
       const distance = markerDistance(baseMarker(view, base), at.x, at.y, x, y)
       if (distance !== undefined && distance < bestDistance) {
@@ -359,7 +359,7 @@ export function Chart(props: ChartProps) {
           if (!dragging || dragging.moved) return
           // Close in, a click picks a ship: one of the side's own first, then an enemy in sight.
           if (view && view.camera.scale >= BATTLE_SCALE) {
-            const ships = shipsShown(taskForces, bases, { coarse, fine }, view)
+            const ships = shipsShown(taskForces, bases, { coarse, fine }, view, flotillas)
             const own = markAt(event, ships.map(({ position }, index) => ({ id: index, position })))
             const picked = own === undefined ? undefined : ships[own]
             if (picked?.taskForce) {

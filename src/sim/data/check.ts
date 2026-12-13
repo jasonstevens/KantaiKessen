@@ -1,8 +1,9 @@
 import { timeFromGmt } from '../core/clock.ts'
 import type { Side } from '../unit/taskForce.ts'
-import type { Position } from '../world/geometry.ts'
+import { type Position, distanceNmi } from '../world/geometry.ts'
 import { type LandMask, isLand } from '../world/landMask.ts'
 import { isOpenSea } from '../world/pathfinding.ts'
+import { HARBOUR_REACH_M, abreastOf, berthOf } from './berths.ts'
 import type { Base, GameData, Navy, Scenario } from './schema.ts'
 
 /** The side a navy fought on. */
@@ -219,6 +220,21 @@ export function checkData(data: GameData, mask: LandMask): string[] {
       if ((base.owners[index] as Base['owners'][number]).from <= (base.owners[index - 1] as Base['owners'][number]).from) problems.push(`${at}: its owners are not in date order.`)
     }
     for (const owner of base.owners) if (sideOf(owner.navy) !== owner.side) problems.push(`${at}: an owner's navy is not on its side.`)
+    if (base.marker && distanceNmi(base.marker, base.position) > 3) problems.push(`${at}: its marker is more than 3 nautical miles from its position.`)
+    const names = new Set<string>()
+    for (const berth of base.berths ?? []) {
+      if (names.has(berth.name)) problems.push(`${at}: two berths are named "${berth.name}".`)
+      names.add(berth.name)
+      if (distanceNmi(berth.position, base.position) * 1852 > HARBOUR_REACH_M) problems.push(`${at}: berth ${berth.name} is outside its harbour.`)
+    }
+    for (const wreck of base.wrecks ?? []) {
+      const berth = berthOf(base, wreck.berth)
+      if (!berth) problems.push(`${at}: the wreck of ${wreck.name} lies in berth "${wreck.berth}", which it does not have.`)
+      else if ((wreck.slot ?? 0) >= abreastOf(berth)) problems.push(`${at}: the wreck of ${wreck.name} is outboard of all berth ${wreck.berth} takes.`)
+      if (wreck.ship !== undefined && !data.ships[wreck.ship]) problems.push(`${at}: the wreck of ${wreck.name} is "${wreck.ship}", which is not in ships/.`)
+      if (wreck.ship === undefined && (wreck.lengthM === undefined || wreck.beamM === undefined)) problems.push(`${at}: the wreck of ${wreck.name} is no ship of ships/ and has no size.`)
+      if (wreck.until !== undefined && wreck.until <= wreck.from) problems.push(`${at}: the wreck of ${wreck.name} is gone before she lies there.`)
+    }
   }
 
   for (const [id, craft] of Object.entries(data.craft)) {
@@ -305,16 +321,42 @@ export function checkData(data: GameData, mask: LandMask): string[] {
       if ((force.fuel !== undefined || force.oilTons !== undefined) && !force.fuelNotes) problems.push(`${at}: force "${force.name}" gives fuel or oil without fuelNotes saying how it is known.`)
       if (force.oilTons !== undefined && !force.ships.some(ship => { const record = data.ships[ship]; return record !== undefined && data.classes[record.class]?.type === 'oiler' })) problems.push(`${at}: force "${force.name}" carries oil with no oiler to carry it.`)
     }
+    // Every ship given a berth fits it, in a place in it no other ship or wreck lying there that day has.
+    const slots = new Map<string, string>()
+    for (const base of [...new Set([...scenario.ports.map(port => port.base), ...scenario.laidUp.map(laidUp => laidUp.base)])]) {
+      for (const wreck of data.bases[base]?.wrecks ?? []) {
+        if (timeOfDate(wreck.from) <= start && (wreck.until === undefined || timeOfDate(wreck.until) > start)) slots.set(`${base}:${wreck.berth}:${wreck.slot ?? 0}`, `the wreck of ${wreck.name}`)
+      }
+    }
+    const berthed = (baseId: string, ship: string, given: NonNullable<Scenario['laidUp'][number]['berth']>): void => {
+      const base = data.bases[baseId]
+      const berth = base && berthOf(base, given.berth)
+      if (!berth) return void problems.push(`${at}: ${ship} is in berth "${given.berth}", which ${baseId} does not have.`)
+      const record = data.ships[ship]
+      const length = record && data.classes[record.class]?.dimensions.lengthM
+      if (length !== undefined && length > berth.lengthM) problems.push(`${at}: ${ship} is too long for berth ${given.berth}.`)
+      if ((given.slot ?? 0) >= abreastOf(berth)) problems.push(`${at}: ${ship} is outboard of all berth ${given.berth} takes.`)
+      const key = `${baseId}:${given.berth}:${given.slot ?? 0}`
+      const other = slots.get(key)
+      if (other !== undefined) problems.push(`${at}: ${ship} and ${other} are in the same place in berth ${given.berth}.`)
+      slots.set(key, ship)
+    }
     for (const port of scenario.ports) {
       for (const ship of port.ships) {
         place(ship)
         baseHeldBy(port.base, ship, ship)
+      }
+      for (const [ship, given] of Object.entries(port.berths ?? {})) {
+        if (!port.ships.includes(ship)) problems.push(`${at}: ${ship} has a berth at ${port.base} and is not among its ships there.`)
+        berthed(port.base, ship, given)
       }
     }
     for (const laidUp of scenario.laidUp) {
       place(laidUp.ship)
       baseHeldBy(laidUp.base, laidUp.ship, laidUp.ship)
       if (timeOfDate(laidUp.until) <= start) problems.push(`${at}: ${laidUp.ship} is laid up until a day already past.`)
+      if (laidUp.berth) berthed(laidUp.base, laidUp.ship, laidUp.berth)
+      if (laidUp.settled && timeOfDate(laidUp.settled.until) <= start) problems.push(`${at}: ${laidUp.ship} was refloated before the day.`)
     }
     for (const elsewhere of scenario.elsewhere) {
       place(elsewhere.ship)
