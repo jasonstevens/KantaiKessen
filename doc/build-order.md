@@ -169,6 +169,69 @@ Nimitz, with traits, strain and a service record.
     user.
     The user owns a book of her detailed plans (5 December 2026: "we can come back to this later"): she is to be
     redone from those when they take it up, so nothing more is spent on the line drawing meanwhile.
+- **Ship drawings, the next round** (the user's call, 13 December 2026: "I'm gonna put further ship improvements on
+  ice", with the status written here to be taken up later). Step 12's tracing stopped at this point:
+  - **Where it stands (13 December 2026, `2773d0c5`).** 184 of the 340 classes in `src/data/classes/` have a record
+    of their own in `src/ui/chart/ships/records/index.ts` (`TRACED`, with dated fits in `FITS`), covering 1,305 of
+    the ships in `src/data/ships/`. The other 156 classes, 932 ships, are drawn as a likeness of their type
+    (`src/ui/chart/ships/generated.ts`). Of the merchant ships in convoy (`src/data/merchants/`) only the Liberty
+    ship has a record; the rest are likenesses.
+  - **Done in the last rounds (12 and 13 December 2026),** each in `art/plans/README.md` with its source:
+    - The German ships: Bismarck, Tirpitz, Scharnhorst, Prinz Eugen, Graf Zeppelin, and the type IXC, IXC/40,
+      IXD2, IXD1 (transport) and XB U-boats; RO-500 takes the IXC's record. The raiders, their supply ships, the
+      type VIIF and the Italian transports have no plan ("No plan").
+    - Yamato's, Kongo's and Nagato's turrets redrawn to their true shape, with per-turret hoods, ports and heights
+      (`render.ts`, `record.ts`).
+    - The what-if ships: Hood (redone from the Admiralty's 1940 shelter deck plan, her class data corrected), Ark
+      Royal, Nelson (late 1942, 1943 and 1945 fits) and Rodney (with her refits), and Ranger.
+    - The budget round, aimed at tier 2 ("Tracing tiers"), for the most ships for the fewest credits: the likeness
+      of every untraced type upgraded (a submarine's conning tower and deck gun; an escort's or destroyer's
+      bridge, mast, funnels and depth-charge gear; a cargo ship's, tanker's or liner's own layout); the Balao
+      class (Gato and Tench on it with their own deck guns); the Buckley (Cannon, Edsall), Evarts and Rudderow
+      (John C. Butler) destroyer escorts; the Liberty ship; the Casablanca class; the Bogue class (Ruler on it).
+  - **Next by the ships each would draw** (untraced classes, ships in `src/data/ships/` on 13 December 2026):
+    type D escort 62 and type C escort 53 (one record could serve both); Allen M. Sumner 49 and Gearing 14 (one
+    record, the Gearing's longer hull a variant); Tacoma 43; Kaichu 41, Kaidai 33 and the B type 27 submarines;
+    Barnegat 32; Bathurst 30; the British war emergency destroyers 30; Cimarron 25 (and Suamico 12, Kennebec 6);
+    Clemson 23 and Wickes 10 (one flush-decker record); Ukuru 20; RO-100 18; the British S class 16; Etorofu 14,
+    Hiburi 9 and Mikura 8; type D submarine 13; Minekaze 12 and Kamikaze 9; Tambor 12 and Sargo 11; the type L and
+    type C submarines; Robert H. Smith 10; Lapwing 9; Shiretoko 9; Commencement Bay 8. Merchant ships in convoy,
+    by entries in `src/data/merchants/`: the Japanese cargo ships (and the 2A and 2TL standard ships), Empire
+    cargo ships, C2, T2 tanker, Hog Islander, attack transport. The counts are recomputed when this is taken up.
+  - **Known shortfalls to put right:**
+    - The likeness works from type and size only: a Clemson or Wickes gets two funnels, not four; every oiler gets
+      the tanker's layout; a boat's single deck gun is always drawn forward (Tambor's stood aft).
+    - Gato is drawn in her cut-down 1943 fit all war; Cannon and Edsall with the Buckleys' stack and bridge,
+      not their own lower ones; Rudderow's 5-inch guns at estimated stations; the Liberty ship's guns placed
+      from the battery table, not a plan.
+    - Casablanca has her 1945 light guns all war (the 1943 ships had fewer), her plan 483 feet against 512 overall
+      (`planLengthFt` set to the plan), and her hull under the flight deck approximate. Bogue's 40 mm and 20 mm
+      tubs are told apart by reading (the sheet has no key), her hull under the flight deck is her waterline beam;
+      Ruler is drawn as Bogue, without her longer flight deck or British light guns.
+    - Fits between two records reuse the nearer: Nelson in 1943 still shows her 0.5-inch guns, Rodney in 1944 her
+      catapult.
+    - The budget round's records are tier 2; bringing them to tier 1 is "Writing a full tracing".
+    - Warspite waits on the user's book of her plans (Step 12 above).
+  - **Sources not reached:** a search of the Lloyd's Register catalogue (for the raiders' and supply ships' plans)
+    was refused by the session's permission check, and the National Maritime Museum's print-shop listing for
+    Hood's plans could not be fetched. Neither was tried another way; both want the user.
+  - **How it was run, to take up again.** One sub-session per class or family, each in its own git worktree, with
+    a short brief: aim for a sound tier 2 (hull from `scripts/tracePlan.ts`, the rest as simple shapes off the
+    plan, heights from the side view); stop at one good public-domain plan; the sources the user accepts (US Navy
+    and War Department works such as Booklets of General Plans, BuShips camouflage sheets, ONI 222 and FM 30-50;
+    Commons CC BY and BY-SA drawings with credit, rated above ONI; the National Archives of Australia's and the
+    Nationaal Archief's plans; public domain judged by UK law and the country of origin only); sister classes on
+    one record or a record derived from it. Then checks: `tsc -b`, lint, tests, `scripts/planCheck.ts <name>`,
+    and `scripts/shipShot.ts` against the gallery. Lessons from these rounds:
+    - `shipShot.ts` searches the gallery by name: search by a ship's name where the class's matches another
+      ("Bismarck" finds Bismarck Sea), and by her own name for a one-ship class ("Ranger", not "Ranger class").
+    - A plan's file name must carry a source tag `nameOfFile` knows (`src/ui/gallery/register.ts`: `oni`, `fm`,
+      `commons`, `archive`, `naa`, `nara`, `navtechjap`, `ndl`, `nhhc`, `nlna`, `photo`, `uba`), or the gallery
+      won't find the plan; a new tag also goes into `register.test.ts`'s list of collections.
+    - Branches started together collide in `art/plans/README.md` (its rows and tier lists), `doc/interface.md`'s
+      traced list, `records/index.ts` and `tracePlan.ts`'s `SOURCES`: each entry goes in in name order, keeping
+      both sides.
+
 - **The staff's weather forecast** (the user's call, 13 December 2026: "Put the forecast on backlog. That's a whole
   new mechanic. I don't know if we want that yet."). Not decided that it is wanted. As proposed: each side's staff
   would issue a forecast of the weather ahead, from what its ships, bases and aircraft report, wrong by more the
@@ -478,12 +541,11 @@ this list when it is fixed.
 - **Step 10:** the score against history, the ending and "War" are in (`doc/simulation/war.md`, "As built").
   Tuning from headless wars goes on (`doc/verification.md`, "Wanted from here").
 - **Step 11:** under way, part by part as the user names them (the list is under step 11 above).
-- **Step 12:** in the chart for 30 traced classes, two more that share a tracing (Abukuma, Kagero) and four
-  carriers put together from the written record (Akagi, Hiryu, Kaga, Soryu); the list is in `doc/interface.md`,
-  "Her picture". Of the two navies' battleships and fleet and light carriers, Yamato, Taiho, Shinano and the
-  Chitose class as carriers have no plan yet (`art/plans/README.md`, "No plan"). Every other class is drawn
-  through the same renderer as a likeness of her type until she is traced. Tracing the rest goes on at the
-  user's call.
+- **Step 12:** in the chart for 184 of the 340 classes, 1,305 ships, with dated fits where a refit changed a ship's
+  look; the list is in `doc/interface.md`, "Her picture", and each source in `art/plans/README.md`. Every other
+  class is drawn through the same renderer as a likeness of her type. Further tracing is on ice at the user's call
+  (13 December 2026); where it stopped and what comes next is "Ship drawings, the next round" under "Roadmapped for
+  later".
 - **Fuel at sea:** in (13 December 2026; `doc/simulation/logistics.md`, "Fuelling at sea"): the Kido Butai's two
   supply groups at sea on 8 December 1941 with the striking force's fuel worked out, rendezvous for oil, big
   ships fuelling small, heavy weather stopping it, tows and the question of a ship running dry, the "Task force
