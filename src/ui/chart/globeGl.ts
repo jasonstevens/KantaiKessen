@@ -288,6 +288,13 @@ const CLOUD_SHRINK = 2
 const CLEAR_CORE = 0.25
 const CLEAR_LEFT = 0.15
 
+/** The terrain kept from the last draw, laid down as it was: pixel for pixel, as it is the canvas's size. */
+const TERRAIN_LAY_FRAGMENT = `#version 300 es
+precision highp float;
+uniform sampler2D uTerrain;
+out vec4 colour;
+void main() { colour = texelFetch(uTerrain, ivec2(gl_FragCoord.xy), 0); }`
+
 const CLOUD_LAY_FRAGMENT = `#version 300 es
 precision highp float;
 uniform sampler2D uCloud;
@@ -448,7 +455,7 @@ interface Renderer {
   canvas: HTMLCanvasElement
   gl: WebGL2RenderingContext
   /** Undefined while the context is lost. */
-  programs: { sphere: Program; composite: Program; fill: Program; coast: Program; cloud: Program; cloudLay: Program } | undefined
+  programs: { sphere: Program; composite: Program; fill: Program; coast: Program; cloud: Program; cloudLay: Program; terrainLay: Program } | undefined
   textures: Map<HTMLImageElement | HTMLCanvasElement, { texture: WebGLTexture; version: string }>
   /** The weather's grids on the GPU, by their key and what each holds. */
   grids: Map<string, WebGLTexture>
@@ -460,6 +467,11 @@ interface Renderer {
   noise: WebGLTexture | undefined
   /** The smaller target the cloud is drawn on. */
   cloud: { texture: WebGLTexture; framebuffer: WebGLFramebuffer; width: number; height: number } | undefined
+  /** What the picture on the cloud's target was drawn for (`cloudKey`): while that is the same, it is used again. */
+  cloudDrawn: string | undefined
+  /** The sea, the caps, the land and the coast as last drawn, the canvas's size, and what they were drawn for (`terrainKey`). */
+  terrain: { texture: WebGLTexture; framebuffer: WebGLFramebuffer; width: number; height: number } | undefined
+  terrainDrawn: string | undefined
   /** Where a tile of the land's shape is drawn, and the framebuffer it is resolved through into its texture. */
   maskTarget: { framebuffer: WebGLFramebuffer; resolve: WebGLFramebuffer } | undefined
 }
@@ -502,6 +514,7 @@ function link(made: Renderer): void {
     coast: linkProgram(gl, COAST_VERTEX, COAST_FRAGMENT),
     cloud: linkProgram(gl, QUAD_VERTEX, CLOUD_FRAGMENT),
     cloudLay: linkProgram(gl, QUAD_VERTEX, CLOUD_LAY_FRAGMENT),
+    terrainLay: linkProgram(gl, QUAD_VERTEX, TERRAIN_LAY_FRAGMENT),
   }
   gl.enable(gl.BLEND)
   // The pictures are premultiplied, so each is laid over the last as a 2D canvas would.
@@ -517,7 +530,7 @@ function rendererOf(): Renderer | undefined {
     missing = true
     return undefined
   }
-  const made: Renderer = { canvas, gl, programs: undefined, textures: new Map(), grids: new Map(), meshes: new WeakMap(), masks: new Map(), land: undefined, cloud: undefined, noise: undefined, maskTarget: undefined }
+  const made: Renderer = { canvas, gl, programs: undefined, textures: new Map(), grids: new Map(), meshes: new WeakMap(), masks: new Map(), land: undefined, cloud: undefined, cloudDrawn: undefined, terrain: undefined, terrainDrawn: undefined, noise: undefined, maskTarget: undefined }
   try {
     link(made)
   } catch (error) {
@@ -535,6 +548,9 @@ function rendererOf(): Renderer | undefined {
     made.masks.clear()
     made.land = undefined
     made.cloud = undefined
+    made.cloudDrawn = undefined
+    made.terrain = undefined
+    made.terrainDrawn = undefined
     made.noise = undefined
     made.maskTarget = undefined
   })
@@ -793,9 +809,17 @@ function landTarget(made: Renderer, width: number, height: number): NonNullable<
   return made.land
 }
 
+function terrainTarget(made: Renderer, width: number, height: number): NonNullable<Renderer['terrain']> {
+  if (made.terrain && made.terrain.width === width && made.terrain.height === height) return made.terrain
+  made.terrain = target(made, made.terrain, width, height)
+  made.terrainDrawn = undefined
+  return made.terrain
+}
+
 function cloudTarget(made: Renderer, width: number, height: number): NonNullable<Renderer['cloud']> {
   if (made.cloud && made.cloud.width === width && made.cloud.height === height) return made.cloud
   made.cloud = target(made, made.cloud, width, height)
+  made.cloudDrawn = undefined
   const { gl } = made
   gl.bindTexture(gl.TEXTURE_2D, made.cloud.texture)
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
@@ -877,110 +901,139 @@ export function paintSphere(context: CanvasRenderingContext2D, view: ChartView, 
     }
   }
 
+  // The terrain is drawn on a target of its own and kept: drawn again only when what it shows has changed, so a chart
+  // drawn again for something else, such as the pointer's clearing, lays down the terrain it already has.
+  const terrain = terrainTarget(made, width, height)
+  const terrainNow = terrainKey(scene, view, ratio, width, height, masks)
+  if (made.terrainDrawn !== terrainNow) {
+    gl.bindFramebuffer(gl.FRAMEBUFFER, terrain.framebuffer)
+    gl.viewport(0, 0, width, height)
+    gl.clearColor(0, 0, 0, 0)
+    gl.clear(gl.COLOR_BUFFER_BIT)
+    gl.activeTexture(gl.TEXTURE0)
+    startProgram(sphere)
+    gl.uniform2f(uniform(gl, sphere, 'uChart'), CHART_WEST - frame.rotateLon, CHART_EAST - frame.rotateLon)
+    gl.uniform2f(uniform(gl, sphere, 'uLatitudes'), CHART_SOUTH, CHART_NORTH)
+    gl.uniform1i(uniform(gl, sphere, 'uPicture'), 0)
+    lay(scene.sea)
+    const caps = scene.poles.length === POLE_CAPS.length && frame.blend > 0
+    // The night falls on the caps where they are drawn.
+    gl.uniform1f(uniform(gl, sphere, 'uCapAlpha'), caps ? Math.min(1, frame.blend) : 0)
+    if (caps) {
+      // On the globe only, and coming in with it through the morph.
+      const [north, south] = POLE_CAPS
+      gl.activeTexture(gl.TEXTURE1)
+      capTexture(made, scene.poles[0] as HTMLImageElement)
+      gl.activeTexture(gl.TEXTURE2)
+      capTexture(made, scene.poles[1] as HTMLImageElement)
+      gl.activeTexture(gl.TEXTURE0)
+      gl.uniform1i(uniform(gl, sphere, 'uNorthCap'), 1)
+      gl.uniform1i(uniform(gl, sphere, 'uSouthCap'), 2)
+      gl.uniform2f(uniform(gl, sphere, 'uCapRadii'), north?.radius ?? 1, south?.radius ?? 1)
+      gl.uniform1f(uniform(gl, sphere, 'uLonOrigin'), frame.rotateLon)
+      gl.uniform1i(uniform(gl, sphere, 'uMode'), 3)
+      quad(sphere, sphereBox)
+    }
+
+    const { land } = scene
+    if (land) {
+      // The land and its relief on a canvas of their own, opaque, with the land's shape then written as its alpha.
+      const target = landTarget(made, width, height)
+      gl.bindFramebuffer(gl.FRAMEBUFFER, target.framebuffer)
+      gl.clearColor(land.colour[0], land.colour[1], land.colour[2], 0)
+      gl.clear(gl.COLOR_BUFFER_BIT)
+      gl.blendFuncSeparate(gl.ONE, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE)
+      lay(land.pictures)
+      gl.disable(gl.BLEND)
+      gl.colorMask(false, false, false, true)
+      gl.uniform1i(uniform(gl, sphere, 'uMode'), 1)
+      gl.uniform1f(uniform(gl, sphere, 'uOsmZoom'), land.osm?.zoomWeight ?? 0)
+      gl.uniform4f(uniform(gl, sphere, 'uInner'), MASK_GUTTER / MASK_TILE, MASK_GUTTER / MASK_TILE, 1 - (2 * MASK_GUTTER) / MASK_TILE, 1 - (2 * MASK_GUTTER) / MASK_TILE)
+      gl.uniform1i(uniform(gl, sphere, 'uChartOnly'), 0)
+      for (const mask of masks) {
+        gl.bindTexture(gl.TEXTURE_2D, mask.texture)
+        gl.uniform4f(uniform(gl, sphere, 'uRect'), mask.rect.west - frame.rotateLon, mask.rect.top - centreY, mask.rect.width, mask.rect.height)
+        quad(sphere, mask.box ?? whole)
+      }
+      gl.colorMask(true, true, true, true)
+      gl.enable(gl.BLEND)
+      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
+      gl.bindFramebuffer(gl.FRAMEBUFFER, terrain.framebuffer)
+      const { composite } = programs
+      gl.useProgram(composite.program)
+      gl.uniform2f(uniform(gl, composite, 'uSize'), width, height)
+      gl.uniform1i(uniform(gl, composite, 'uLand'), 0)
+      gl.bindTexture(gl.TEXTURE_2D, target.texture)
+      quad(composite, sphereBox)
+
+      // The coast over it, a CSS pixel wide.
+      const { coast } = programs
+      startProgram(coast)
+      gl.uniform1f(uniform(gl, coast, 'uHalf'), ratio / 2)
+      gl.uniform3f(uniform(gl, coast, 'uColour'), land.coastColour[0], land.coastColour[1], land.coastColour[2])
+      const { osm } = land
+      setAreas(gl, coast, osm)
+      gl.uniform1f(uniform(gl, coast, 'uOsmZoom'), osm?.zoomWeight ?? 0)
+      const strokes = (pieces: readonly LandPiece[], which: number): void => {
+        gl.uniform1i(uniform(gl, coast, 'uCoastPass'), which)
+        for (const piece of pieces) {
+          const mesh = landMesh(piece)
+          if (mesh.coast.length === 0) continue
+          const buffers = meshBuffers(made, mesh)
+          // The piece's origin from the frame's centre in double precision; its longitude the nearer way round.
+          const east = ((mesh.origin.lon - frame.rotateLon + 540) % 360) - 180
+          gl.uniform3f(uniform(gl, coast, 'uOrigin'), east, mesh.origin.lat, mesh.origin.lat - frame.rotateLat)
+          gl.uniform1f(uniform(gl, coast, 'uOriginLon'), mesh.origin.lon)
+          gl.bindVertexArray(buffers.coast)
+          gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, buffers.coastCount)
+        }
+      }
+      strokes(land.pieces, osm ? 1 : 0)
+      if (osm) strokes(osm.pieces, 2)
+      gl.bindVertexArray(null)
+      startProgram(sphere)
+    }
+    made.terrainDrawn = terrainNow
+  }
   gl.bindFramebuffer(gl.FRAMEBUFFER, null)
   gl.viewport(0, 0, width, height)
   gl.clearColor(0, 0, 0, 0)
   gl.clear(gl.COLOR_BUFFER_BIT)
   gl.activeTexture(gl.TEXTURE0)
+  const { terrainLay } = programs
+  gl.useProgram(terrainLay.program)
+  gl.uniform2f(uniform(gl, terrainLay, 'uSize'), width, height)
+  gl.uniform1i(uniform(gl, terrainLay, 'uTerrain'), 0)
+  gl.bindTexture(gl.TEXTURE_2D, terrain.texture)
+  quad(terrainLay, whole)
+  // What the night reads of the sphere's settings, set every draw whether the terrain was drawn or kept.
   startProgram(sphere)
   gl.uniform2f(uniform(gl, sphere, 'uChart'), CHART_WEST - frame.rotateLon, CHART_EAST - frame.rotateLon)
   gl.uniform2f(uniform(gl, sphere, 'uLatitudes'), CHART_SOUTH, CHART_NORTH)
   gl.uniform1i(uniform(gl, sphere, 'uPicture'), 0)
-  lay(scene.sea)
-  const caps = scene.poles.length === POLE_CAPS.length && frame.blend > 0
-  // The night falls on the caps where they are drawn.
-  gl.uniform1f(uniform(gl, sphere, 'uCapAlpha'), caps ? Math.min(1, frame.blend) : 0)
-  if (caps) {
-    // On the globe only, and coming in with it through the morph.
-    const [north, south] = POLE_CAPS
-    gl.activeTexture(gl.TEXTURE1)
-    capTexture(made, scene.poles[0] as HTMLImageElement)
-    gl.activeTexture(gl.TEXTURE2)
-    capTexture(made, scene.poles[1] as HTMLImageElement)
-    gl.activeTexture(gl.TEXTURE0)
-    gl.uniform1i(uniform(gl, sphere, 'uNorthCap'), 1)
-    gl.uniform1i(uniform(gl, sphere, 'uSouthCap'), 2)
-    gl.uniform2f(uniform(gl, sphere, 'uCapRadii'), north?.radius ?? 1, south?.radius ?? 1)
-    gl.uniform1f(uniform(gl, sphere, 'uLonOrigin'), frame.rotateLon)
-    gl.uniform1i(uniform(gl, sphere, 'uMode'), 3)
-    quad(sphere, sphereBox)
-  }
-
-  const { land } = scene
-  if (land) {
-    // The land and its relief on a canvas of their own, opaque, with the land's shape then written as its alpha.
-    const target = landTarget(made, width, height)
-    gl.bindFramebuffer(gl.FRAMEBUFFER, target.framebuffer)
-    gl.clearColor(land.colour[0], land.colour[1], land.colour[2], 0)
-    gl.clear(gl.COLOR_BUFFER_BIT)
-    gl.blendFuncSeparate(gl.ONE, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE)
-    lay(land.pictures)
-    gl.disable(gl.BLEND)
-    gl.colorMask(false, false, false, true)
-    gl.uniform1i(uniform(gl, sphere, 'uMode'), 1)
-    gl.uniform1f(uniform(gl, sphere, 'uOsmZoom'), land.osm?.zoomWeight ?? 0)
-    gl.uniform4f(uniform(gl, sphere, 'uInner'), MASK_GUTTER / MASK_TILE, MASK_GUTTER / MASK_TILE, 1 - (2 * MASK_GUTTER) / MASK_TILE, 1 - (2 * MASK_GUTTER) / MASK_TILE)
-    gl.uniform1i(uniform(gl, sphere, 'uChartOnly'), 0)
-    for (const mask of masks) {
-      gl.bindTexture(gl.TEXTURE_2D, mask.texture)
-      gl.uniform4f(uniform(gl, sphere, 'uRect'), mask.rect.west - frame.rotateLon, mask.rect.top - centreY, mask.rect.width, mask.rect.height)
-      quad(sphere, mask.box ?? whole)
-    }
-    gl.colorMask(true, true, true, true)
-    gl.enable(gl.BLEND)
-    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null)
-    const { composite } = programs
-    gl.useProgram(composite.program)
-    gl.uniform2f(uniform(gl, composite, 'uSize'), width, height)
-    gl.uniform1i(uniform(gl, composite, 'uLand'), 0)
-    gl.bindTexture(gl.TEXTURE_2D, target.texture)
-    quad(composite, sphereBox)
-
-    // The coast over it, a CSS pixel wide.
-    const { coast } = programs
-    startProgram(coast)
-    gl.uniform1f(uniform(gl, coast, 'uHalf'), ratio / 2)
-    gl.uniform3f(uniform(gl, coast, 'uColour'), land.coastColour[0], land.coastColour[1], land.coastColour[2])
-    const { osm } = land
-    setAreas(gl, coast, osm)
-    gl.uniform1f(uniform(gl, coast, 'uOsmZoom'), osm?.zoomWeight ?? 0)
-    const strokes = (pieces: readonly LandPiece[], which: number): void => {
-      gl.uniform1i(uniform(gl, coast, 'uCoastPass'), which)
-      for (const piece of pieces) {
-        const mesh = landMesh(piece)
-        if (mesh.coast.length === 0) continue
-        const buffers = meshBuffers(made, mesh)
-        // The piece's origin from the frame's centre in double precision; its longitude the nearer way round.
-        const east = ((mesh.origin.lon - frame.rotateLon + 540) % 360) - 180
-        gl.uniform3f(uniform(gl, coast, 'uOrigin'), east, mesh.origin.lat, mesh.origin.lat - frame.rotateLat)
-        gl.uniform1f(uniform(gl, coast, 'uOriginLon'), mesh.origin.lon)
-        gl.bindVertexArray(buffers.coast)
-        gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, buffers.coastCount)
-      }
-    }
-    strokes(land.pieces, osm ? 1 : 0)
-    if (osm) strokes(osm.pieces, 2)
-    gl.bindVertexArray(null)
-    startProgram(sphere)
-  }
+  gl.uniform1f(uniform(gl, sphere, 'uCapAlpha'), scene.poles.length === POLE_CAPS.length && frame.blend > 0 ? Math.min(1, frame.blend) : 0)
 
   if (scene.weather) {
-    // Drawn small on a target of its own, then laid over the terrain.
+    // Drawn small on a target of its own, then laid over the terrain. The picture is kept, and drawn again only when
+    // what it shows has changed: a chart drawn again for something else, such as the pointer's clearing, uses it.
     const small = cloudTarget(made, Math.ceil(width / CLOUD_SHRINK), Math.ceil(height / CLOUD_SHRINK))
-    gl.bindFramebuffer(gl.FRAMEBUFFER, small.framebuffer)
-    gl.viewport(0, 0, small.width, small.height)
-    gl.clearColor(0, 0, 0, 0)
-    gl.clear(gl.COLOR_BUFFER_BIT)
-    startProgram(programs.cloud)
-    gl.uniform2f(uniform(gl, programs.cloud, 'uSize'), small.width, small.height)
-    gl.uniform1f(uniform(gl, programs.cloud, 'uRatio'), ratio / CLOUD_SHRINK)
-    drawCloud(made, scene.weather, view, frame, centreY)
-    const shrunk = ratio / CLOUD_SHRINK
-    gl.uniform4f(uniform(gl, programs.cloud, 'uQuad'), Math.max(0, Math.floor(sphereBox.left * shrunk)), Math.max(0, Math.floor(sphereBox.top * shrunk)), Math.min(small.width, Math.ceil(sphereBox.right * shrunk)), Math.min(small.height, Math.ceil(sphereBox.bottom * shrunk)))
-    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null)
-    gl.viewport(0, 0, width, height)
+    const key = cloudKey(scene.weather, view, ratio, small)
+    if (made.cloudDrawn !== key) {
+      gl.bindFramebuffer(gl.FRAMEBUFFER, small.framebuffer)
+      gl.viewport(0, 0, small.width, small.height)
+      gl.clearColor(0, 0, 0, 0)
+      gl.clear(gl.COLOR_BUFFER_BIT)
+      startProgram(programs.cloud)
+      gl.uniform2f(uniform(gl, programs.cloud, 'uSize'), small.width, small.height)
+      gl.uniform1f(uniform(gl, programs.cloud, 'uRatio'), ratio / CLOUD_SHRINK)
+      drawCloud(made, scene.weather, view, frame, centreY)
+      const shrunk = ratio / CLOUD_SHRINK
+      gl.uniform4f(uniform(gl, programs.cloud, 'uQuad'), Math.max(0, Math.floor(sphereBox.left * shrunk)), Math.max(0, Math.floor(sphereBox.top * shrunk)), Math.min(small.width, Math.ceil(sphereBox.right * shrunk)), Math.min(small.height, Math.ceil(sphereBox.bottom * shrunk)))
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null)
+      gl.viewport(0, 0, width, height)
+      made.cloudDrawn = key
+    }
     const lay = programs.cloudLay
     gl.useProgram(lay.program)
     gl.uniform2f(uniform(gl, lay, 'uSize'), width, height)
@@ -1001,11 +1054,53 @@ export function paintSphere(context: CanvasRenderingContext2D, view: ChartView, 
     quad(sphere, sphereBox)
   }
 
-  letGo(made, scene.sea.length + (land?.pictures.length ?? 0) + (scene.weather?.land ? 1 : 0) + scene.poles.length)
+  letGo(made, scene.sea.length + (scene.land?.pictures.length ?? 0) + (scene.weather?.land ? 1 : 0) + scene.poles.length)
   context.save()
   context.setTransform(1, 0, 0, 1, 0, 0)
   context.drawImage(canvas, 0, 0)
   context.restore()
+}
+
+/** A number for each object, the same while it lives, for a key to tell one picture, piece or texture from another. */
+const objectIds = new WeakMap<object, number>()
+let nextObjectId = 1
+function idOf(object: object): number {
+  let id = objectIds.get(object)
+  if (id === undefined) {
+    id = nextObjectId++
+    objectIds.set(object, id)
+  }
+  return id
+}
+
+/**
+ * Everything the terrain is drawn from: the view and the canvas, the sea's and the land's pictures (each source and
+ * its version, which changes with its pixels), the polar caps, the land's colours, shape tiles and coast pieces. Two
+ * draws with the same key draw the same terrain.
+ */
+function terrainKey(scene: SphereScene, view: ChartView, ratio: number, width: number, height: number, masks: readonly { texture: WebGLTexture; rect: SpherePicture['rect']; box: CanvasBox | undefined }[]): string {
+  const pictures = (list: readonly SpherePicture[]) => list.map(picture => [idOf(picture.source), picture.version, picture.rect, picture.inner, picture.chartOnly, picture.mipmap, picture.box])
+  const { land } = scene
+  return JSON.stringify([
+    width, height, ratio, view.camera, view.size, view.blend,
+    pictures(scene.sea), scene.poles.map(idOf),
+    land && [land.colour, pictures(land.pictures), land.scale, land.pieces.map(idOf), land.coastColour, land.osm && [land.osm.pieces.map(idOf), land.osm.zoomWeight, land.osm.areas, land.osm.blend]],
+    masks.map(mask => [idOf(mask.texture), mask.rect, mask.box]),
+  ])
+}
+
+/**
+ * Everything the cloud's picture is drawn from (`drawCloud`): the view, the target's size and the weather at this
+ * moment. Two draws with the same key draw the same picture.
+ */
+function cloudKey(weather: SphereWeather, view: ChartView, ratio: number, small: { width: number; height: number }): string {
+  const { land } = weather
+  return JSON.stringify([
+    small.width, small.height, ratio, view.camera, view.size, view.blend,
+    weather.grid, weather.now.key, weather.next.key, weather.hourMix, weather.drift,
+    weather.sun, weather.moon, weather.moonLight, weather.storms, weather.fronts,
+    land && [land.west, land.north, land.width, land.height],
+  ])
 }
 
 /** The weather's cloud over the terrain drawn so far (`cloudGl.ts`). */
