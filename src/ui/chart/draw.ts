@@ -55,8 +55,8 @@ export interface ChartScene {
   weatherNext?: WeatherChart | undefined
   /** The line last measured with the ruler, and its reading. */
   ruler: { from: Position; to: Position; reading: RulerReading } | undefined
-  /** Where the pointer is, in CSS pixels, for the cloud to be cleared round it; undefined to clear none. */
-  clearAround?: { x: number; y: number } | undefined
+  /** Where the pointer is and how far round it the cloud is cleared, in CSS pixels; undefined to clear none. */
+  clearAround?: { x: number; y: number; radius: number } | undefined
 }
 
 const COLOURS = {

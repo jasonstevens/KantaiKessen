@@ -30,6 +30,8 @@ interface ChartProps {
   flotillas: readonly FlotillaView[]
   /** The layers switched on. */
   layers: ReadonlySet<ChartLayer>
+  /** How far round the pointer the cloud is cleared, in CSS pixels, while its layer is on. */
+  clearRadius: number
   squadrons: readonly SquadronView[]
   searches: readonly SearchView[]
   enemyAir: SideView['enemyAir']
@@ -113,6 +115,19 @@ export function Chart(props: ChartProps) {
   /** Where the pointer is on the canvas, in CSS pixels, kept only while the cloud is cleared round it: then a move must draw the chart again. */
   const [clearAt, setClearAt] = useState<{ x: number; y: number }>()
   const clearing = layers.has('weather') && layers.has('weatherClear') && props.weather !== undefined
+  // The clearing follows the pointer over the panels and buttons on the chart too, where it is as if the pointer were
+  // on the chart (the user, 13 December 2026: "The effect shouldn't go away when we're over UI as well, just because it
+  // looks weird jittering off and on"), so it is watched on the whole window, and only while there is a clearing.
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (!clearing || !canvas) return
+    const onMove = (event: PointerEvent) => {
+      const bounds = canvas.getBoundingClientRect()
+      setClearAt({ x: event.clientX - bounds.left, y: event.clientY - bounds.top })
+    }
+    window.addEventListener('pointermove', onMove)
+    return () => window.removeEventListener('pointermove', onMove)
+  }, [clearing])
   const drag = useRef<{ x: number; y: number; moved: boolean; from?: Position | undefined } | undefined>(undefined)
   /** The line last measured: it stays until another is drawn or the ruler is put away. */
   const [ruler, setRuler] = useState<{ from: Position; to: Position }>()
@@ -209,7 +224,7 @@ export function Chart(props: ChartProps) {
     // The chart goes dark for a night action only close in, where it is one place's night.
     const close = view.camera.scale >= NIGHT_SCALE
     const night = close ? 1 - lightAt(time - (time % 300), { lat: view.camera.lat, lon: view.camera.lon }).daylight : 0
-    drawChart(context, { view, land: { coarse, fine }, relief, taskForces, battle, selectedShipId, night, bases, contacts, flights, raids, flotillas, nightSide: !close, time, side, selectedId, selectedContactId, selectedBaseId, layers, searches: props.searches, rings, weather: props.weather, weatherNext: props.weatherNext, ruler: ruler && reading && { ...ruler, reading }, clearAround: clearing ? clearAt : undefined }, pixelRatio)
+    drawChart(context, { view, land: { coarse, fine }, relief, taskForces, battle, selectedShipId, night, bases, contacts, flights, raids, flotillas, nightSide: !close, time, side, selectedId, selectedContactId, selectedBaseId, layers, searches: props.searches, rings, weather: props.weather, weatherNext: props.weatherNext, ruler: ruler && reading && { ...ruler, reading }, clearAround: clearing && clearAt ? { ...clearAt, radius: props.clearRadius } : undefined }, pixelRatio)
   })
 
 
@@ -324,10 +339,6 @@ export function Chart(props: ChartProps) {
         onPointerMove={event => {
           const at = positionAt(event)
           showPointerRef.current(at)
-          if (clearing) {
-            const bounds = event.currentTarget.getBoundingClientRect()
-            setClearAt({ x: event.clientX - bounds.left, y: event.clientY - bounds.top })
-          }
           const dragging = drag.current
           if (!dragging || !view || !settled) return
           const deltaX = event.clientX - dragging.x
@@ -371,10 +382,7 @@ export function Chart(props: ChartProps) {
           const contactId = taskForceId === undefined && layers.has('contacts') ? markAt(event, contacts) : undefined
           onSelect(taskForceId, taskForceId === undefined && contactId === undefined ? baseAt(event) : undefined, contactId)
         }}
-        onPointerLeave={() => {
-          showPointerRef.current(undefined)
-          setClearAt(undefined)
-        }}
+        onPointerLeave={() => showPointerRef.current(undefined)}
         onContextMenu={event => {
           event.preventDefault()
           const position = positionAt(event)

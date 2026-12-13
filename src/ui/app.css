@@ -550,6 +550,26 @@ dd {
   text-align: left;
 }
 
+.chart-layers .layer-slider {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 26px;
+  padding: 0 12px 0 45px;
+  color: var(--ink-dim);
+  font-size: 12px;
+}
+
+.chart-layers .layer-slider input {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--accent);
+}
+
+.chart-layers .layer-slider:has(input:disabled) {
+  opacity: 0.4;
+}
+
 .chart-layers .layer-switch:hover {
   background: rgba(255, 255, 255, 0.05);
 }

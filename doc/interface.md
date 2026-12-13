@@ -900,14 +900,20 @@ Layers panel). Each is drawn true on the sphere, on the flat chart and the globe
     still be switched, with no effect until it is on again. "Weather labels" are the names on the areas of rain and
     fog ("Rain · visibility 1 nmi"); "Wind" is the wind arrows and the knots beside each. The cloud itself goes only
     with the "Weather" button.
-  - "Clear cloud round the pointer" fades the cloud, its fog and its shadows to 15% within 90 pixels of the pointer,
-    coming back by 130, so what is under the weather can be seen without switching it off and on (the user, 13
-    December 2026: "What if there was an option whereby we could severely fade out the weather in a radius around
+  - "Clear cloud round the pointer" fades the cloud, its fog and its shadows to 15% within a quarter of its size from
+    the pointer, coming back gently across the rest, so what is under the weather can be seen without switching it
+    off and on (the user, 13 December 2026: "What if there was an option whereby we could severely fade out the weather in a radius around
     the mouse cursor to see what's under it easily without wanting to constantly flip weather off and on?", "This
-    should have a toggle", "But kind of be the default"). The radius is on the screen, the same at every zoom, on the
+    should have a toggle", "But kind of be the default"; then "the edge needs to be a bit wider so it's less sharp",
+    "We need a slider for size and it needs a toggle for this behavior because some people aren't going to want
+    it"). Under the switch, "Size" is a slider for its radius, 60 to 320 pixels, 140 to start; it is dimmed while the
+    switch or the weather is off, and keeps its place. The radius is on the screen, the same at every zoom, on the
     globe, the flat chart and through the morph. It is a part of the weather like the two above, and starts on. The
-    weather's words and arrows, the ships and the night are not faded. While it is on, a move of the pointer draws
-    the chart again; with it off, or the weather off, a move redraws only the position's readout.
+    weather's words and arrows, the ships and the night are not faded. It follows the pointer over the panels and
+    buttons on the chart as well, as if the pointer were on the chart there ("The effect shouldn't go away when we're
+    over UI as well, just because it looks weird jittering off and on"), and stays where the pointer last was when
+    it leaves the window. While it is on, a move of the pointer draws the chart again; with it off, or the weather
+    off, a move redraws only the position's readout.
   - "Tropics and Equator" is the dashed Tropic of Cancer, Equator and Tropic of Capricorn and their names. It is
     apart from "Grid": either can be shown without the other.
 - **Weather button:** weather isn't in the panel (the user's call, 12 December 2026): it has its own toggle button,
