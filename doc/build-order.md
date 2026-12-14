@@ -267,8 +267,6 @@ Nimitz, with traits, strain and a service record.
   3. **Guided orders:** short task guides in a side panel after PuzzleRecord's "Guide me" (`Your first sortie`,
      `Fly a search`, `Strike a carrier`, `Fight at the conn`, `Land troops`), with "Take me there" and the
      manual's `data-guide` pulse; opt-in only, from the manual or the New War dialog.
-  4. `doc/simulation/air.md` says a scout shadows for 40 minutes; the code (`SHADOW_SECONDS`) says 4 hours, and
-     the manual shows the code's figure. Put the doc right.
 
 ## Defects
 

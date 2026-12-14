@@ -41,7 +41,7 @@ Code in `src/sim/air/`; orders in `src/sim/command.ts` (`OrderSearch`, `OrderStr
   every 5. Landed aircraft are serviced for 30 minutes before they can go again.
 - **Searches** fan out, one aircraft a leg: out, across and back, between two bearings. An aircraft sights what
   its visibility lets it (`src/sim/detect/contacts.ts`), reports types wrongly and positions tens of miles out,
-  and shadows what it finds for 40 minutes.
+  and shadows what it finds for up to 4 hours (`SHADOW_SECONDS`), or until her fuel sends her home.
 - **Strikes** fly to where the contact should be when they arrive. They attack any enemy force they sight there;
   otherwise they hunt on 30-mile legs while fuel allows, then report they found nothing and bring their bombs
   home. Fighters sent go as escort.
