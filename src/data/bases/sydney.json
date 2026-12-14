@@ -1,8 +1,8 @@
 {
   "name": "Sydney",
   "position": {
-    "lat": -33.8521,
-    "lon": 151.2479
+    "lat": -33.85,
+    "lon": 151.25
   },
   "owners": [
     {
@@ -12,6 +12,20 @@
     }
   ],
   "port": "fleetBase",
+  "channel": [
+    {
+      "lat": -33.838,
+      "lon": 151.32
+    },
+    {
+      "lat": -33.8268,
+      "lon": 151.2781
+    },
+    {
+      "lat": -33.85,
+      "lon": 151.25
+    }
+  ],
   "airfield": {
     "land": true,
     "seaplanes": true
@@ -24,7 +38,8 @@
   "sources": [
     "Positions from the harbours' charted anchorages (latitude and longitude as given in the US Hydrographic Office and Admiralty sailing directions, to the nearest minute).",
     "Dates of capture from the standard campaign histories (S. E. Morison, History of United States Naval Operations in World War II; S. W. Roskill, The War at Sea).",
-    "Its oil and supplies are round figures from memory of the oil histories (the United States Strategic Bombing Survey's oil report among them), with no source open: UNSURE."
+    "Its oil and supplies are round figures from memory of the oil histories (the United States Strategic Bombing Survey's oil report among them), with no source open: UNSURE.",
+    "Its entrance channel, through the Heads, was traced on 15 December 2026 through the water OpenStreetMap's coast draws (Port Jackson cut out of its land polygons): the path from the seaward end that keeps furthest from the shore, simplified to a few legs, each clear of the land mask's finer level, ending at its position."
   ],
-  "notes": "Its charted position falls on land in the land mask, so ships lie 300 metres off, at the nearest open water."
+  "notes": "Its charted position fell on land in GSHHG's land mask and was moved 300 metres; on OpenStreetMap's finer coast (15 December 2026) it is open water with 200 metres clear round it, so it is back at its charted position."
 }
