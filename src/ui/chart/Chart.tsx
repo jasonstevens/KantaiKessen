@@ -11,6 +11,9 @@ import type { Position } from '../../sim/world/geometry.ts'
 import { formatPosition } from '../format.ts'
 import { drawChart } from './draw.ts'
 import { strikesMoving } from './strikes.ts'
+import { THEATRE_TICK_SECONDS, gameTime } from './glide.ts'
+import { type GlideStore, glideStatus, glided, retrackView } from './glideView.ts'
+import { type LandMask, segmentIsClear } from '../../sim/world/landMask.ts'
 import { baseMarker, markerDistance } from './baseMarker.ts'
 import { type FineLand, type LandPiece, loadCoarseLand, loadFineLand } from './land.ts'
 import { onWebglRestored, webglMissing } from './globeGl.ts'
@@ -48,9 +51,11 @@ interface ChartProps {
   time: number
   /**
    * The clock as the view left it: when the view arrived by the page's clock, and how many seconds of the war pass in
-   * one of the page's (0 while paused). Strikes are carried on with it between views.
+   * one of the page's (0 while paused). What moves is glided with it between views (`glide.ts`).
    */
   clock?: { at: number; rate: number }
+  /** The land mask: what is glided between views is never carried over land (`glide.ts`). */
+  mask?: LandMask | undefined
   /** The side looking at the chart. */
   side: Side
   selectedId: number | undefined
@@ -80,11 +85,14 @@ const FOCUS_SCALE = 30
 const NIGHT_SCALE = 300
 /** How long the chart takes to morph between its projections. */
 const MORPH_MS = 900
-/** Strikes are drawn between views at this many seconds of the war a second or fewer, this often. */
-const ANIMATE_RATE = 60
+/** Strikes in the air are drawn this often at least, for their aircraft circling and the flak about them. */
 const ANIMATE_MS = 50
-/** The war's theatre tick: strikes are carried on no further than the next view. */
-const TICK_SECONDS = 60
+/** Things glided between views are drawn again once they have moved this many pixels. */
+const GLIDE_PIXELS = 0.5
+/** Waiting longer than this between frames, the chart waits by a timer rather than the browser's frames. */
+const TIMER_MS = 100
+/** And never longer than this, so it sees when a thing stops being carried on. */
+const LONGEST_WAIT_MS = 1000
 /** Where the browser keeps which projection the chart was last in. */
 const PROJECTION_KEY = 'kantai-kessen.projection'
 
@@ -105,7 +113,7 @@ interface SafariGestureEvent extends UIEvent {
 }
 
 export function Chart(props: ChartProps) {
-  const { taskForces, battle, selectedShipId, bases, contacts, flights, raids, flotillas, time, side, selectedId, selectedContactId, selectedBaseId, focus, onSelect, onDestination, onShip, onMark, layers, measuring } = props
+  const { taskForces: viewTaskForces, battle: viewBattle, selectedShipId, bases, contacts, flights: viewFlights, raids: viewRaids, flotillas: viewFlotillas, time, side, selectedId, selectedContactId, selectedBaseId, focus, onSelect, onDestination, onShip, onMark, layers, measuring } = props
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [size, setSize] = useState<Size>({ width: 0, height: 0 })
   /** How much of the canvas's left edge the open forces list lies over, read once: the globe's opening is framed beside it. */
@@ -160,19 +168,25 @@ export function Chart(props: ChartProps) {
     }
   }, [clearing])
   const drag = useRef<{ x: number; y: number; moved: boolean; from?: Position | undefined } | undefined>(undefined)
-  /** The war's time carried on since the view, while strikes are moving at a slow enough clock to need it. */
-  const [now, setNow] = useState<number>()
   const clockAt = props.clock?.at ?? 0
   const clockRate = props.clock?.rate ?? 0
-  // At a minute a second or slower the war steps less often than the eye wants: strikes are drawn twenty times a
-  // second between views. Faster, the views themselves come ten times a second.
-  const animating = layers.has('flights') && clockRate > 0 && clockRate <= ANIMATE_RATE && strikesMoving(flights, raids)
-  useEffect(() => {
-    if (!animating) return
-    const timer = window.setInterval(() => setNow(time + Math.min(TICK_SECONDS, ((performance.now() - clockAt) / 1000) * clockRate)), ANIMATE_MS)
-    return () => window.clearInterval(timer)
-  }, [animating, time, clockAt, clockRate])
-  const drawnNow = animating && now !== undefined && now >= time ? now : time
+  // Ships, task forces, aircraft and torpedoes are glided between views by the clock (`glide.ts`): each view's
+  // tracks are made from the last's as it arrives, and what is drawn is worked out from them at each frame.
+  const { mask } = props
+  const glideInputs: readonly unknown[] = [viewTaskForces, viewBattle, viewFlights, viewRaids, viewFlotillas, time, clockAt, clockRate, mask]
+  const [glideKept, setGlideKept] = useState<{ inputs: readonly unknown[]; store: GlideStore }>()
+  let glide = glideKept?.store
+  if (!glide || glideInputs.some((input, index) => input !== glideKept?.inputs[index])) {
+    glide = retrackView(glide, { taskForces: viewTaskForces, battle: viewBattle, flights: viewFlights, raids: viewRaids, flotillas: viewFlotillas }, { time, at: clockAt, rate: clockRate }, mask && ((from, to) => segmentIsClear(mask, from, to)))
+    setGlideKept({ inputs: glideInputs, store: glide })
+  }
+  /** The page's time of the frame last drawn, while things are glided. */
+  const [frame, setFrame] = useState(0)
+  const page = Math.max(frame, clockAt)
+  const { taskForces, battle, flights, raids, flotillas } = glided({ taskForces: viewTaskForces, battle: viewBattle, flights: viewFlights, raids: viewRaids, flotillas: viewFlotillas }, glide, page)
+  /** The war's time drawn: the view's carried on by the clock, no further than a step. */
+  const drawnNow = Math.min(gameTime(glide.clock, page), time + THEATRE_TICK_SECONDS)
+  const strikesFlying = layers.has('flights') && clockRate > 0 && strikesMoving(viewFlights, viewRaids)
   /** The line last measured: it stays until another is drawn or the ruler is put away. */
   const [ruler, setRuler] = useState<{ from: Position; to: Position }>()
   if (!measuring && ruler) setRuler(undefined)
@@ -239,6 +253,50 @@ export function Chart(props: ChartProps) {
     size,
     blend: eased,
   }
+
+  // Drawn again by the browser's frames while what is glided moves half a pixel or more between them, or strikes are
+  // in the air; less often by a timer while it moves slower on the screen (far out, at a slow clock); and not at all
+  // once everything is where its view puts it, or as far as a step carries it on, or the clock is stopped.
+  const pixelsPerNmi = view ? view.camera.scale / 60 : 0
+  useEffect(() => {
+    let handle = 0
+    let timer = 0
+    // The view was drawn as it arrived.
+    let last = glide.clock.at
+    let skipped = false
+    const step = (): void => {
+      handle = 0
+      timer = 0
+      const now = performance.now()
+      const status = glideStatus(glide, now)
+      const strikes = strikesFlying && gameTime(glide.clock, now) < glide.clock.time + THEATRE_TICK_SECONDS
+      if (!status.changing && !strikes) {
+        // Where they stop, if a frame was let go by on the way.
+        if (skipped) setFrame(now)
+        return
+      }
+      let wait = LONGEST_WAIT_MS
+      if (strikes) wait = Math.min(wait, ANIMATE_MS)
+      const pixelsPerSecond = (status.carryingKnots / 3600) * glide.clock.rate * pixelsPerNmi
+      if (pixelsPerSecond > 0) wait = Math.min(wait, (1000 * GLIDE_PIXELS) / pixelsPerSecond)
+      if (status.easingNmi * pixelsPerNmi > GLIDE_PIXELS) wait = 0
+      if (now - last >= wait) {
+        last = now
+        skipped = false
+        setFrame(now)
+      } else {
+        skipped = true
+      }
+      const next = Math.max(0, wait - (now - last))
+      if (next < TIMER_MS) handle = requestAnimationFrame(step)
+      else timer = window.setTimeout(step, next)
+    }
+    handle = requestAnimationFrame(step)
+    return () => {
+      cancelAnimationFrame(handle)
+      window.clearTimeout(timer)
+    }
+  }, [glide, strikesFlying, pixelsPerNmi])
 
   // The rings of what is selected, the guns' close in, and the enemy's airfields'.
   const selectedForce = taskForces.find(taskForce => taskForce.id === selectedId)

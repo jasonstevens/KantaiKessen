@@ -32,16 +32,14 @@ function section(overrides: Partial<SectionView>): SectionView {
 }
 
 const attackOf = (sections: SectionView[]): AttackView => ({ began: 800, approach: 90, sections })
-const figuresAt = (now: number, flights: FlightView[], raids: RaidView[] = [], viewTime = now): StrikeFigure[] => strikeFigures({ now, viewTime, flights, raids, taskForces: [] })
+const figuresAt = (now: number, flights: FlightView[], raids: RaidView[] = []): StrikeFigure[] => strikeFigures({ now, flights, raids, taskForces: [] })
 const ofKind = <K extends StrikeFigure['kind']>(figures: StrikeFigure[], kind: K): Extract<StrikeFigure, { kind: K }>[] => figures.filter((figure): figure is Extract<StrikeFigure, { kind: K }> => figure.kind === kind)
 
 describe('a strike drawn on its way', () => {
-  it('is carried on between views at its speed, no further than the next view', () => {
+  it('is drawn where the chart has carried it to', () => {
     const outbound = flight({})
-    for (const since of [0, 20, 60, 300]) {
-      const group = ofKind(figuresAt(since, [outbound], [], 0), 'group')[0]!
-      expect(distanceNmi(outbound.position, group.position)).toBeCloseTo((150 * Math.min(since, 60)) / 3600, 3)
-    }
+    const group = ofKind(figuresAt(20, [outbound]), 'group')[0]!
+    expect(distanceNmi(outbound.position, group.position)).toBe(0)
   })
 
   it('draws its own aircraft in the side\'s colour and a raid in the enemy\'s', () => {

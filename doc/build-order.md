@@ -238,13 +238,6 @@ Nimitz, with traits, strain and a service record.
   further ahead and the fewer the reports, so a commander plans a strike or a passage on the forecast rather than
   on the weather itself, and a typhoon could be met unwarned. Today the player and the staff see the weather as it
   is.
-- **Smooth ship movement on the chart** (the user's call, 12 December 2026: "let's get ship smoothing added to the
-  list to do later"). The chart draws each ship where the last view put her and nothing between views, so with the
-  theatre tick at 60 seconds a ship jumps once a second at "1 min a second" and once a minute at "1 s a second";
-  the plan's "the chart interpolates between views to draw at 60 frames a second" was never built. To do: glide
-  ships, task force markers and aircraft between views along their course and speed, in the battle view too, with
-  the simulation left alone. Strikes and raids are carried on so since 12 December 2026 (`doc/interface.md`,
-  "Strikes drawn"); ships, markers and the other aircraft are not.
 - **The chart south to Antarctica's coast, with no white cap** (the user's call, 13 December 2026, very low
   priority: "I'd like to extend the map extent to the normal area of the South Pole. I don't think there's any
   reason to have the big white thing around it ... Don't go to a defined single point but to whatever the largest

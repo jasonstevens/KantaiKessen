@@ -36,8 +36,9 @@ doc/                     design notes per area (this plan, split up), data sourc
 - **Commands in, views out.** The interface and the AI both act only through `command.ts` (`SetRoute`,
   `AssignMission`, `FormTaskForce`, `OrderStrike`, `TakeConn`, `SetHelm`, ...). The worker validates each, applies
   it at the next tick and logs it, so a war can be replayed from its seed and command log.
-- **Views.** The worker posts the player's side's view up to ten times a second; the chart interpolates between
-  views to draw at 60 frames a second. The interface never sees the enemy's true state.
+- **Views.** The worker posts the player's side's view up to ten times a second; the chart glides what moves
+  between views, at up to the browser's frame rate (`doc/interface.md`, "Ships glided between views"). The
+  interface never sees the enemy's true state.
 - **Data.** The files of `src/data/` reach the simulation as one object, `World.data` (`src/sim/data/schema.ts`
   has every shape): the worker builds it from the bundle (`src/data/bundle.ts`), tests and scripts read it from
   disk and hold every file to its schema (`src/sim/data/readData.ts`). A war opens from a scenario
