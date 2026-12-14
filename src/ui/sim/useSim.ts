@@ -44,7 +44,7 @@ export interface Sim {
   whatIfs: WhatIfChoice[]
   paused: boolean
   compression: number
-  /** When the latest view arrived, by the page's clock: the chart carries strikes on from it between views. */
+  /** When the latest view arrived, by the page's clock: the chart glides what moves on from it between views. */
   viewAt: number
   /** The last refusal from the simulation, with a count so the same reason shows again. */
   refusal: { reason: string; count: number } | undefined

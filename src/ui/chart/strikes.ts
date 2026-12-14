@@ -52,8 +52,7 @@ export type StrikeFigure =
 export interface StrikeInput {
   /** The war's time to draw for: the view's, carried on by the clock between views. */
   now: number
-  /** The time of the view the positions are from. */
-  viewTime: number
+  /** The flights, raids and task forces where they are drawn: carried on between views by the chart (`glide.ts`). */
   flights: readonly FlightView[]
   raids: readonly RaidView[]
   taskForces: readonly TaskForceView[]
@@ -68,11 +67,6 @@ export function scatter(seed: number): number {
 /** Whether a flight of the side's own is a strike, drawn here rather than as a lone aircraft. */
 export function isStrike(flight: FlightView): boolean {
   return flight.mission === 'strike' || flight.mission === 'baseAttack'
-}
-
-/** Where an aircraft flying straight on is, so many seconds after it was at a place. */
-function carried(position: Position, heading: number, knots: number, seconds: number): Position {
-  return seconds <= 0 || knots <= 0 ? position : destination(position, heading, (knots * Math.min(seconds, 60)) / 3600)
 }
 
 /** The fighters' fight where they met a strike, while it is drawn. */
@@ -177,7 +171,6 @@ function attackFigures(figures: StrikeFigure[], attack: AttackView, centre: Posi
 /** Everything of the side's strikes and the raids on it to draw at a moment. */
 export function strikeFigures(input: StrikeInput): StrikeFigure[] {
   const figures: StrikeFigure[] = []
-  const since = input.now - input.viewTime
   for (const flight of input.flights) {
     if (!isStrike(flight)) continue
     const seed = flight.id * 1009
@@ -198,8 +191,7 @@ export function strikeFigures(input: StrikeInput): StrikeFigure[] {
       figures.push({ kind: 'group', position: flight.position, heading: flight.heading, count: flight.aircraft, own: true, label, far: true })
       continue
     }
-    const moving = flight.phase === 'outbound' || flight.phase === 'returning'
-    const at = moving ? carried(flight.position, flight.heading, flight.knots, since) : flight.position
+    const at = flight.position
     // Its track: out from over its home, and back from the target once it has attacked.
     const turned = flight.attack?.sections.find(section => section.position)?.position
     if (flight.phase === 'returning' && turned) figures.push({ kind: 'track', points: [turned, at], own: true, dashed: true })
@@ -214,7 +206,7 @@ export function strikeFigures(input: StrikeInput): StrikeFigure[] {
     const centre = force?.position ?? raid.position
     if (raid.attack) attackFigures(figures, raid.attack, centre, input.now, false, 0, seed)
     const over = raid.attack !== undefined && raid.attack.ended === undefined
-    figures.push({ kind: 'group', position: over ? centre : carried(raid.position, raid.heading, raid.knots, since), heading: raid.heading, count: raid.aircraft, own: false, label: `About ${raid.aircraft}`, ...(over && { far: true }) })
+    figures.push({ kind: 'group', position: over ? centre : raid.position, heading: raid.heading, count: raid.aircraft, own: false, label: `About ${raid.aircraft}`, ...(over && { far: true }) })
   }
   return figures
 }

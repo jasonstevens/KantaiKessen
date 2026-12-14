@@ -10,6 +10,7 @@ import { paintOf } from './paint.ts'
 import { type ChartView, project } from './projection.ts'
 import { type Beam, LIGHTS, type Pool, drawFlares, drawPools, drawSmoke, drawTracers, starShellBrightness } from './nightLight.ts'
 import { recordOf, spriteOf } from './ships/sprite.ts'
+import { ENGAGEMENT_TICK_SECONDS } from './glide.ts'
 
 /** Ships are drawn one by one from this many pixels to a degree; further out a task force is one mark. */
 export const BATTLE_SCALE = 1500
@@ -28,6 +29,8 @@ export interface BattleScene {
   /** The flotillas, whose craft lie in the harbours with the ships. */
   flotillas?: readonly FlotillaView[]
   time: number
+  /** The war's time carried on since the view, for shells in flight and splashes between views; `time` if unset. */
+  now?: number | undefined
   selectedShipId: string | undefined
   /** How dark it is, 0 by day to 1 at night. */
   night?: number
@@ -497,11 +500,13 @@ export function drawBattle(context: CanvasRenderingContext2D, view: ChartView, s
   }
   // Smoke over the ships it hides, shells in flight over the smoke, and the star shell burning above it all.
   drawSmoke(context, view, battle.smoke, night)
-  drawTracers(context, view, battle.shells, time, night)
+  // Shells and splashes go on with the clock between views, no further than the war's step in action.
+  const now = Math.min(scene.now ?? time, time + ENGAGEMENT_TICK_SECONDS)
+  drawTracers(context, view, battle.shells, now, night)
   drawFlares(context, view, battle.starShells, beams, night)
   for (const effect of battle.effects) {
     const at = project(view, effect.position)
-    const age = (time - effect.time) / EFFECT_SECONDS
+    const age = (now - effect.time) / EFFECT_SECONDS
     if (!at || age < 0 || age >= 1) continue
     const size = Math.max(3, ((effect.calibreMm ?? 300) / 100) * 2)
     context.beginPath()

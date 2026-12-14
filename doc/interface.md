@@ -1284,9 +1284,10 @@ is in `doc/simulation/air.md`, "Strikes as they went in"; the chart draws what i
     hits and its own fighters' fight. A raid over its ships is drawn whether or not it was reported.
   - Further out than two pixels to the mile a strike is its formation, its track and a flash for a hit; closer in,
     the runs, flak and fights. The aircraft are the chart's own, a size on the screen at any zoom.
-- **Between views:** at a minute a second or slower the war steps less often than the eye wants, so while a strike
-  or raid is in the air the chart carries them on by the clock twenty times a second, no further than the next view.
-  Faster than that the views come ten times a second. Nothing in the war reads what is drawn between views.
+- **Between views:** strikes and raids are glided between views with everything else on the sea and in the air
+  ("Ships glided between views", 15 December 2026); while one is in the air the chart is drawn at least twenty
+  times a second for its aircraft circling and the flak about them, until it has been carried a step on. Nothing in
+  the war reads what is drawn between views.
 - **Watching a strike** (`src/ui/shell/strikeWatch.ts`): "Watch" on a strike's line under "Flights" in "Air
   operations", once it is in the air, or on a raid's alert while the raid is on the plot. The chart goes to it and
   follows it; the clock is slowed to a minute a second on its way, and to ten seconds a second as it comes within
@@ -1347,3 +1348,43 @@ following the battle tick; what is on screen is what the side sees in the model.
 - **Saves:** STATE_FORMAT is 16; a save from before is not loaded.
 - **Not yet:** the light drawn at the smaller scales before ships are drawn (the glow of a distant action on the
   chart), sound, and star shell and searchlights in the ship panel.
+
+## Ships glided between views (15 December 2026)
+
+The user's call, 12 December 2026: "let's get ship smoothing added to the list to do later"; and the rules approved
+with the build, 15 December 2026. The war steps a minute at a time out of action and a second at a time in it, and
+the worker posts a view at most ten times a second, so a ship drawn only where the last view put her jumped once a
+second at "1 min a second" and once a minute at "1 s a second". The chart now glides what moves between views, with
+the simulation, the worker's messages and the view's shape left as they were.
+
+- **What** (`src/ui/chart/glideView.ts`): task force markers under way, and the ships drawn close in with them; ships
+  in action, the enemy's in sight and the torpedoes running (the battle view); aircraft in the air (searches,
+  strikes and raids alike) on their way out, back or hunting over a target; flotillas on passage, and those with a
+  task force with it. Shells in flight and splashes run on with the same clock, no further than a second.
+- **How** (`src/ui/chart/glide.ts`): each is carried on from where its view put it along its own course and speed,
+  by the war's time since then, so at the clock's rate and not at all while it is stopped. A task force follows its
+  route as the war does (turning at each waypoint, stopping at its last); a search follows its legs; an engaged
+  force is where its guide is. Nothing is carried further than one step of the war from when its position was new
+  (a minute out of action, a second in it), so nothing is drawn where a view could not yet have it. A position the
+  war moves only once a minute (a force out of action while another fights by the second) is carried on from the
+  view it was new in, not from each view.
+- **Not carried:** a thing stopped, in port, out of fuel, on deck, circling to land or over its target; a patrol
+  over its own force; a contact, which is where it was last reported. A ship or flotilla whose way on would cross
+  land or leave the chart is held where its view put it; aircraft may cross land.
+- **Where the view gives no course:** a submerged boat (which makes what her battery gives, not her ordered speed)
+  and a flotilla on passage or the enemy's in sight are carried on at the course and speed between the last two
+  views, if they were no more than two steps apart.
+- **At a new view:** what was drawn is eased onto where the new view puts it over 0.3 seconds by the page's clock
+  where the difference is no more than carrying on could explain (a step's worth at its speed: a turn, a change of
+  speed); it is put there at once where it is new, the war's time went back (a save loaded), the difference is more
+  than that (a force joined or divided, a jump at a faster clock), or easing would cross land. Stopping the clock
+  eases each back to where the view has it.
+- **The date line:** positions are on the sphere, so a thing crossing 180° is carried and eased across it like any
+  other.
+- **Speeds:** at a minute a second and slower a step is carried on before the next view comes, so what moves never
+  stops between views; up to ten minutes a second it is carried smoothly from view to view; faster, a view is
+  several steps on, and the chart jumps by those steps as before.
+- **Cost:** the chart is drawn again only while something is carried on or easing, at each of the browser's frames
+  while what moves goes half a pixel or more between them, by a timer less often (no longer than a second) when it
+  moves slower on the screen; not at all once everything is a step on, or the clock is stopped and nothing is
+  easing.

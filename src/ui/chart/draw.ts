@@ -42,7 +42,10 @@ export interface ChartScene {
   flotillas: readonly FlotillaView[]
   /** The war's time, for a contact's age. */
   time: number
-  /** The war's time carried on by the clock since the view, for strikes drawn between views; the view's time when paused. */
+  /**
+   * The war's time carried on by the clock since the view (`glide.ts`), for strikes, shells in flight and splashes drawn
+   * between views; the view's time when paused. What is on the sea and in the air comes already carried on to it.
+   */
   now?: number
   selectedContactId: number | undefined
   /** The side looking at the chart. */
@@ -867,7 +870,7 @@ export function drawChart(context: CanvasRenderingContext2D, scene: ChartScene, 
   // Strikes and raids are drawn as they go, over the ships close in (`strikes.ts`); other flights as one aircraft each.
   if (layers.has('flights')) for (const flight of scene.flights) if (!isStrike(flight) && flight.aloft && flight.mission !== 'cap' && flight.phase !== 'formingUp' && flight.phase !== 'circling') drawAircraft(context, scene, flight.position, flight.heading, true, flight.aircraft > 1 ? String(flight.aircraft) : undefined)
   if (view.camera.scale >= BATTLE_SCALE) drawBattle(context, view, scene, names)
-  if (layers.has('flights')) drawStrikeFigures(context, view, strikeFigures({ now: scene.now ?? scene.time, viewTime: scene.time, flights: scene.flights, raids: scene.raids, taskForces: scene.taskForces }), names)
+  if (layers.has('flights')) drawStrikeFigures(context, view, strikeFigures({ now: scene.now ?? scene.time, flights: scene.flights, raids: scene.raids, taskForces: scene.taskForces }), names)
   drawNames(context)
   if (scene.ruler) drawRuler(context, view, path, scene.ruler.from, scene.ruler.to, scene.ruler.reading)
 }

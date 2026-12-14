@@ -455,6 +455,7 @@ export function App() {
             }}
             time={view.time}
             clock={{ at: sim.viewAt, rate: paused ? 0 : compression }}
+            mask={sim.mask}
             side={view.side}
             selectedId={selectedId}
             selectedContactId={selectedContact?.id}
