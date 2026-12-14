@@ -530,12 +530,15 @@ OpenStreetMap's coast, to about 10 m, as a finer level above GSHHG's full level 
 main harbours, with the land mask rebuilt there from it and the credit in the Field Manual.
 
 - **Where** (`AREAS` in `scripts/buildOsmCoast.ts`; source, date and sizes in `doc/data/sources.md`, "The
-  OpenStreetMap coast"): 22 areas, boxes on the mask's grid of 1/12°, covering Pearl Harbor and Oahu, Tokyo Bay and
+  OpenStreetMap coast"): 23 areas, boxes on the mask's grid of 1/12°, covering Pearl Harbor and Oahu, Tokyo Bay and
   Yokosuka, Kure, Hashirajima and the Inland Sea (to Osaka and Kobe), Sasebo, Maizuru, Truk, Rabaul, the Solomons
   (Bougainville and the Shortlands to Guadalcanal, Tulagi and the Russells), Singapore and the Johor Strait, Manila Bay
   with Cavite, Corregidor and Subic, Leyte Gulf and Surigao Strait, the Sunda, Bali and Lombok Straits, the Makassar
   Strait with Balikpapan, Surabaya's approaches, Tarakan, and the harbours with a traced channel: Balboa, Pago Pago,
-  Puget Sound, San Diego, San Francisco and Trincomalee.
+  Puget Sound, San Diego, San Francisco and Trincomalee; and Sydney Harbour (Port Jackson from the Heads to Cockatoo
+  Island and Garden Island, with the approaches; the user's call, 13 December 2026: "ask to add Sydney Harbour in",
+  added 15 December), where OpenStreetMap's coastline runs across the Heads and the harbour is a water area of its
+  own, cut out of the land (`doc/data/sources.md`).
 - **When it is drawn** (`OSM_FROM`, `OSM_FULL` in `src/ui/chart/land.ts`): from 700 pixels to a degree, fading in over
   GSHHG's full level until 1,400, where it alone is drawn; on the globe and the flat chart alike. 700 is about where
   GSHHG's 100 to 200 m smoothing becomes visible.
@@ -547,7 +550,8 @@ main harbours, with the land mask rebuilt there from it and the credit in the Fi
   GSHHG's full level stays for GSHHG, which has no such detail).
 - **Where ships go** follows it there: the land mask's finer level (`doc/architecture.md`, "Land"), from this coast,
   to about 58 m in cells the coast passes through. The ten traced harbour channels were traced again through it and
-  six bases on its land moved to the water beside (`doc/data/sources.md`).
+  six bases on its land moved to the water beside (`doc/data/sources.md`); Sydney's channel, through the Heads, was
+  traced through it when its area was added.
 - **The credit** is the Field Manual's Credits page (Reference), with every outside source the game uses; nothing on
   the chart. The OSMF's attribution guideline allows a game's credits page; the data files carry their ODbL notice
   (`public/world/osm/README.TXT`, `LICENCE.TXT`).

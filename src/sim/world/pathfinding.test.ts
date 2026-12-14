@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { CHART_NORTH, CHART_SOUTH } from './extent.ts'
+import { readFileSync } from 'node:fs'
+import { CHART_NORTH, CHART_SOUTH, chartLon } from './extent.ts'
 import { type Position, distanceNmi, samplePath } from './geometry.ts'
 import { BLOCKS_PER_DEGREE, CELLS_PER_BLOCK, CELL_COLS, CELL_ROWS, FINE_PER_CELL, FINE_PER_DEGREE, type LandMask, cellCentre, cellCol, cellIsCut, cellIsLand, cellRow, createLandMask, isLand, packFineLevel, packLandMask, segmentIsClear } from './landMask.ts'
 import { findRoute, isOpenSea, routeLengthNmi } from './pathfinding.ts'
@@ -214,6 +215,28 @@ describe('routes by sea', () => {
     expect(route).toBeDefined()
     expectAtSea(from, route!)
     expect(routeLengthNmi(from, route!)).toBeLessThan(length * 1.3 + 0.2)
+  })
+
+  // Each base in an area of OpenStreetMap's coast (`scripts/buildOsmCoast.ts`, `AREAS`), from open sea beyond the area.
+  const osm = JSON.parse(readFileSync(new URL('../../../public/world/osm/index.json', import.meta.url), 'utf8')) as { areas: { name: string; west: number; east: number; south: number; north: number }[] }
+  const inAreas = Object.values(data.bases).flatMap(base => {
+    const lon = chartLon(base.position.lon)
+    const area = osm.areas.find(each => lon > each.west && lon < each.east && base.position.lat > each.south && base.position.lat < each.north)
+    return area ? [[base.name, area.name, base.position, area] as const] : []
+  })
+
+  it.each(inAreas)('reaches %s (%s) from the sea beyond its area', (_name, _area, position, area) => {
+    // The nearest open sea a tenth of a degree past the area's edge, round the compass.
+    const reach = Math.max(area.east - area.west, area.north - area.south) / 2 + 0.1
+    const middle = { lat: (area.north + area.south) / 2, lon: (area.west + area.east) / 2 }
+    const outside = Array.from({ length: 16 }, (_, index) => (index * Math.PI) / 8)
+      .map(angle => ({ lat: middle.lat + reach * Math.cos(angle), lon: ((middle.lon + reach * Math.sin(angle) + 180) % 360) - 180 }))
+      .filter(at => !isLand(mask, at.lat, at.lon) && isOpenSea(mask, at))
+      .sort((a, b) => distanceNmi(a, position) - distanceNmi(b, position))[0]
+    expect(outside).toBeDefined()
+    const route = findRoute(mask, outside!, position)
+    expect(route).toBeDefined()
+    expectAtSea(outside!, route!)
   })
 
   it('refuses a destination on land', () => {

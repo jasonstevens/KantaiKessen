@@ -75,11 +75,13 @@ globe are a seeded random scatter (`src/ui/chart/space.ts`), so none is credited
   are a quarter of a nautical mile and a cell is land wherever the coast passes through it, so an entrance narrower
   than about three-quarters of a mile can be closed. A base in such a harbour carries its entrance channel in its file
   (`channel`, seaward end first), and the mask builder opens it as sea a cell and a half wide. So `build:land` is run
-  again whenever a channel is added or changed. Ten bases have one: Balboa, Maizuru, Pago Pago, Pearl Harbor, Puget
-  Sound, San Diego, San Francisco, Sasebo, Singapore and Trincomalee. On 13 December 2026 each was traced through the
-  water GSHHG's full resolution draws (the path from the seaward end that keeps furthest from the shore, simplified to
-  a few legs), so the channel opened in the mask is the one the chart draws open; GSHHG shuts none of them. Singapore's,
-  up the Johor Strait to Sembawang, was added then: the strait is narrower in GSHHG than in Natural Earth.
+  again whenever a channel is added or changed. Eleven bases have one: Balboa, Maizuru, Pago Pago, Pearl Harbor, Puget
+  Sound, San Diego, San Francisco, Sasebo, Singapore, Sydney and Trincomalee (Sydney's Heads are wider than that, but
+  its channel was traced with its area of the OpenStreetMap coast, below). On 13 December 2026 the first ten were
+  traced through the water GSHHG's full resolution draws (the path from the seaward end that keeps furthest from the
+  shore, simplified to a few legs), so the channel opened in the mask is the one the chart draws open; GSHHG shuts
+  none of them. Singapore's, up the Johor Strait to Sembawang, was added then: the strait is narrower in GSHHG than in
+  Natural Earth.
 - **Bases moved with the mask** (13 December 2026): 53 bases whose position fell on land in the rebuilt mask were
   moved to the nearest open water, most of them a few hundred metres, the furthest Russell Islands (2.7 nautical
   miles), Kilindini (1.9), Noemfoor (1.3), Wallis Island (1.2), Lingga Roads (1.1) and Bora Bora (1.0); each file's
@@ -90,9 +92,20 @@ globe are a seeded random scatter (`src/ui/chart/space.ts`), so none is credited
 - **Source** (13 December 2026; the user asked for "targeted improvements" at "Pearl Harbour, Yokosuka, Tokyo Bay,
   etc" and approved the plan, `doc/interface.md`, "The OpenStreetMap coast"): OpenStreetMap's land polygons as
   processed from its coastline by osmdata.openstreetmap.de, "Land polygons", WGS84, large polygons split
-  (`osmdata.openstreetmap.de/download/land-polygons-split-4326.zip`, 932,807,602 bytes, served 12 December 2026),
-  the data as of 2026-12-11 19:00 UTC (its README). OpenStreetMap's coast is drawn from imagery and surveys of today,
-  to about 10 m.
+  (`osmdata.openstreetmap.de/download/land-polygons-split-4326.zip`), first 932,807,602 bytes served 12 December
+  2026 with the data as of 2026-12-11 19:00 UTC (its README); rebuilt when Sydney was added from 933,190,697 bytes
+  served 15 December 2026, the data as of 2026-12-13 15:00 UTC, which moved a little coast in 72 of the other
+  areas' tiles. OpenStreetMap's coast is drawn from imagery and surveys of today, to about 10 m.
+- **Waters closed off as land** (15 December 2026): OpenStreetMap's coastline at Sydney runs across the Heads, and
+  Port Jackson inside, with the Parramatta and Lane Cove Rivers and Middle Harbour, is mapped as a water area
+  (relation 15522136, "Port Jackson", natural=water, water=harbour, version 31 of 15 October 2026), so the land
+  polygons fill the harbour. `node scripts/fetchOsmWater.ts 15522136 scripts/osm/port-jackson.geojson` read it from
+  the OpenStreetMap API (`api.openstreetmap.org/api/0.6/relation/15522136/full`, 15 December 2026) and joined its
+  ways into one outer ring and 25 islands (Cockatoo Island among them); the builder (`WATERS`) cuts it out of the
+  land, leaves the coastline across the Heads out of the coast, and draws the water's shores and islands as coast. Garden Island is joined to the shore, as it has been since the
+  Captain Cook Graving Dock was built (1940 to 1945). It is OpenStreetMap's data, under the ODbL as the rest
+  (`scripts/osm/README.TXT`). Other harbours may be mapped the same way; none was looked for, every other base
+  in an area lying on water joined to the sea (the data's checks).
 - **Licence:** the Open Database License 1.0 (© OpenStreetMap contributors). What was found (13 December 2026):
   - The OSMF's attribution guideline allows a game to credit it on its credits page: "For video or computer games,
     attribution can be provided either by a splash screen on application startup, in the game view, during gameplay,
@@ -111,13 +124,13 @@ globe are a seeded random scatter (`src/ui/chart/space.ts`), so none is credited
     cell is OSM's and outside it none is, in separate files; GSHHG's files stay under the LGPL, and the two are
     blended only as they are drawn.
 - **Made by:** `node scripts/buildOsmCoast.ts <directory with land_polygons.shp> <date of the data>` (12 seconds),
-  which reads the polygons in the areas (`AREAS`, 22 boxes on the mask's 1/12° grid), clips them to each, and
+  which reads the polygons in the areas (`AREAS`, 23 boxes on the mask's 1/12° grid), clips them to each, and
   writes under `public/world/osm/`:
-  - `o/`: tiles of 1/4°, 623 of them, 3.1 million points, 12.8 MB (4.7 MB gzipped as served). Like GSHHG's tiles
+  - `o/`: tiles of 1/4°, 625 of them, 3.1 million points, 12.9 MB (4.9 MB gzipped as served). Like GSHHG's tiles
     (points on the grid of a hundred-thousandth of a degree, polygons reaching 0.002° past their side), but each
     carries its coast as lines of its own, without the edges along the cuts where osmdata split its polygons, which
     overlap. `index.json` lists them, the areas and the blend band.
-  - `land-mask.bin`: the land mask's finer level in the areas, 0.70 MB (`src/sim/world/landMask.ts`;
+  - `land-mask.bin`: the land mask's finer level in the areas, 0.71 MB (`src/sim/world/landMask.ts`;
     `doc/architecture.md`, "Land"): each area's blocks and cells worked out again from OSM's coast, and each cell the
     coast passes through cut into 8 by 8 fine cells of 1/1920° (about 58 m), land where the fine cell's centre is in
     a polygon or the coast passes through it. Water in an area not joined to the sea outside it (lakes, ponds, docks
@@ -129,10 +142,16 @@ globe are a seeded random scatter (`src/ui/chart/space.ts`), so none is credited
 - **Channels traced again** (13 December 2026): all ten bases with a traced entrance (`channel`) lie in an area, so
   the finer level decides their water. Each channel was traced again through OSM's water from its seaward end, the
   path keeping furthest from the shore and simplified to a few straight legs, each clear of the mask. `build:land`
-  still opens them in GSHHG's level, which the finer level covers there.
+  still opens them in GSHHG's level, which the finer level covers there. Sydney's, from outside the Heads to its
+  position, was traced the same way on 15 December 2026, when its area was added: two legs, at least 230 m from the
+  shore. `build:land` was run again then (GSHHG 2.3.7's binaries from the GMT project's release,
+  `github.com/GenericMappingTools/gshhg-gmt/releases/tag/2.3.7`, its SHA-256 as published; NOAA's address no longer
+  serves them), opening the eleven channels as they now are in GSHHG's level; its tiles came out unchanged.
 - **Bases moved with the finer level** (13 December 2026), from their charted position to the nearest open water with
   room round it (each file's `notes` says how far): Osaka (130 m), Pago Pago (480 m), Pearl Harbor (170 m, the navy
-  yard's shore), Rekata Bay (460 m), the Shortlands (500 m) and the Treasury Islands (660 m).
+  yard's shore), Rekata Bay (460 m), the Shortlands (500 m) and the Treasury Islands (660 m). Sydney, moved 300 m
+  by GSHHG's mask (onto what OpenStreetMap draws as Bradleys Head), is back at its charted position (33°51'S 151°15'E), open water with 200 m clear
+  round it on the finer level (15 December 2026).
 - **Post-war land** (as the GSHHG caution above, but nearer today): OSM's coast is today's, so it carries land made
   since 1945 that GSHHG's 1970s coast did not. Conspicuous in the areas, checked against the mask: Kansai Airport,
   Kobe's Port Island and airport and Osaka's Yumeshima and harbour fills; Tokyo Bay's Yokohama (Daikoku), Chiba

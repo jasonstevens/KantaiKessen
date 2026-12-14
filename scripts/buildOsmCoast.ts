@@ -22,6 +22,10 @@
  * inside its coverage and the wartime coast's tiles, in files of their own under `public/world/wartime/` (public
  * domain), draw it there; the land mask's finer level is worked out from both.
  *
+ * Where OpenStreetMap's coastline closes a harbour's mouth and maps the harbour inside as a water area, so its land
+ * polygons fill the harbour (`WATERS`, fetched by `scripts/fetchOsmWater.ts`), the water is cut out of the land, the
+ * line across the mouth is left out of the coast, and the water's shores and islands are coast instead.
+ *
  * With `--whole`, works out the tiles the whole chart would need at this level and reports their count and size, so
  * the cost of having it everywhere can be measured; nothing is written.
  */
@@ -64,6 +68,7 @@ const AREAS: (Box & { name: string })[] = [
   { name: 'Singapore and the Johor Strait', west: 103.5, east: 104.166667, south: 1.083333, north: 1.583333 },
   { name: 'Sunda Strait', west: 104.916667, east: 106.25, south: -6.916667, north: -5.416667 },
   { name: 'Surabaya and its approaches', west: 112.5, east: 113.25, south: -7.416667, north: -6.75 },
+  { name: 'Sydney Harbour', west: 151.083333, east: 151.416667, south: -33.916667, north: -33.75 },
   { name: 'Tarakan', west: 117.416667, east: 117.916667, south: 3.0, north: 3.583333 },
   { name: 'The Solomons', west: 155.416667, east: 160.916667, south: -10.0, north: -5.833333 },
   { name: 'Tokyo Bay and Yokosuka', west: 139.5, east: 140.166667, south: 34.916667, north: 35.75 },
@@ -77,6 +82,13 @@ const AREAS: (Box & { name: string })[] = [
 const WARTIME = [
   'scripts/wartime/kure-1945.geojson',
   'scripts/wartime/yokosuka-1945.geojson',
+]
+/**
+ * OpenStreetMap's waters its coastline closes off as land, each a file `scripts/fetchOsmWater.ts` wrote: Port Jackson,
+ * whose coastline runs across the Heads.
+ */
+const WATERS = [
+  'scripts/osm/port-jackson.geojson',
 ]
 /** How far inside an area's edge the chart blends GSHHG's coast into this one, in degrees. */
 const BLEND_DEGREES = 0.02
@@ -537,12 +549,92 @@ function readWartime(path: string): WartimePlace {
 const wartime = whole ? [] : WARTIME.map(readWartime)
 for (const place of wartime) console.log(`${place.name}: ${place.land.length} polygons, ${place.coast.length} coast lines`)
 
-/** OpenStreetMap's polygon less the wartime coast's cuts it reaches. */
+interface Water {
+  name: string
+  polygons: { rings: Polygon; bounds: Box }[]
+  clip: ClipMultiPolygon
+  bounds: Box
+}
+
+function readWater(path: string): Water {
+  const file = JSON.parse(readFileSync(path, 'utf8')) as { features: { properties: { name: string }; geometry: { type: string; coordinates: GeoPolygon[] } }[] }
+  const feature = file.features[0]
+  if (!feature || feature.geometry.type !== 'MultiPolygon') throw new Error(`${path}: not one MultiPolygon`)
+  const polygons = feature.geometry.coordinates.map(polygon => polygon.map(flatRing).filter(ring => ring.length >= 6)).map(rings => ({ rings, bounds: boundsOf(rings[0] as Ring) }))
+  const bounds = polygons.map(polygon => polygon.bounds).reduce((all, box) => ({ west: Math.min(all.west, box.west), east: Math.max(all.east, box.east), south: Math.min(all.south, box.south), north: Math.max(all.north, box.north) }))
+  return { name: feature.properties.name, polygons, clip: polygons.map(polygon => polygon.rings.map(pairs)), bounds }
+}
+
+const waters = whole ? [] : WATERS.map(readWater)
+for (const water of waters) console.log(`${water.name}: ${water.polygons.length} polygons, ${water.polygons.reduce((sum, polygon) => sum + polygon.rings.length - 1, 0)} islands`)
+
+/** Whether a place, in chart longitude, is in one of the waters (not on an island in it). */
+function inWater(x: number, y: number): boolean {
+  return waters.some(water => inPolygonList(water.polygons, x, y))
+}
+
+/** Whether an edge of OpenStreetMap's coast runs along a water's edge, as the line across a harbour's mouth does. */
+function closesWater(x1: number, y1: number, x2: number, y2: number): boolean {
+  const length = Math.hypot(x2 - x1, y2 - y1)
+  if (length === 0) return false
+  const nudge = 2e-6
+  const x = (x1 + x2) / 2
+  const y = (y1 + y2) / 2
+  const nx = (-(y2 - y1) / length) * nudge
+  const ny = ((x2 - x1) / length) * nudge
+  return inWater(x + nx, y + ny) || inWater(x - nx, y - ny)
+}
+
+/**
+ * The coast along the waters' shores and round their islands: each edge of a water whose other side is in
+ * OpenStreetMap's land, as runs. The line across a harbour's mouth, with sea beyond it, is left out.
+ */
+function waterShores(box: Box, land: readonly { rings: Polygon; bounds: Box }[]): Ring[] {
+  const runs: Ring[] = []
+  const nudge = 2e-6
+  for (const water of waters) {
+    if (!overlaps(water.bounds, box)) continue
+    for (const { rings } of water.polygons) {
+      for (const ring of rings) {
+        let run: Ring | undefined
+        for (let at = 0; at < ring.length; at += 2) {
+          const x1 = ring[at] as number
+          const y1 = ring[at + 1] as number
+          const x2 = ring[(at + 2) % ring.length] as number
+          const y2 = ring[(at + 3) % ring.length] as number
+          const length = Math.hypot(x2 - x1, y2 - y1)
+          const x = (x1 + x2) / 2
+          const y = (y1 + y2) / 2
+          const nx = length === 0 ? 0 : (-(y2 - y1) / length) * nudge
+          const ny = length === 0 ? 0 : ((x2 - x1) / length) * nudge
+          // The side away from the water.
+          const [ox, oy] = inWater(x + nx, y + ny) ? [x - nx, y - ny] : [x + nx, y + ny]
+          if (length > 0 && inPolygonList(land, ox, oy)) {
+            if (!run) {
+              run = [x1, y1]
+              runs.push(run)
+            }
+            run.push(x2, y2)
+          } else run = undefined
+        }
+      }
+    }
+  }
+  const clipped: Ring[] = []
+  for (const run of runs) {
+    const inBox: Ring[] = []
+    clipLine(run, box, inBox)
+    for (const piece of inBox) outsideCoverage(piece, clipped)
+  }
+  return clipped.filter(run => run.length >= 4)
+}
+
+/** OpenStreetMap's polygon less the waters and the wartime coast's cuts it reaches. */
 function cutAway(polygon: Polygon): Polygon[] {
   const bounds = boundsOf(polygon[0] as Ring)
-  const reached = wartime.filter(place => overlaps(place.cutBounds, bounds))
+  const reached = [...wartime.filter(place => overlaps(place.cutBounds, bounds)).map(place => place.cut), ...waters.filter(water => overlaps(water.bounds, bounds)).map(water => water.clip)]
   if (reached.length === 0) return [polygon]
-  const left = polygonClipping.difference(polygon.map(pairs), ...reached.map(place => place.cut))
+  const left = polygonClipping.difference(polygon.map(pairs), ...reached)
   return left.map(rings => windPolygon(rings.map(ring => {
     const flat: Ring = []
     for (const [x, y] of ring) flat.push(x, y)
@@ -689,7 +781,7 @@ function landIn(box: Box): AreaLand {
         let kept: Ring = []
         for (let index = 0; index + 3 < run.length; index += 2) {
           const key = `${Math.round((run[index] as number) * GRID)},${Math.round((run[index + 1] as number) * GRID)},${Math.round((run[index + 2] as number) * GRID)},${Math.round((run[index + 3] as number) * GRID)}`
-          if (seen.has(key)) {
+          if (seen.has(key) || closesWater(run[index] as number, run[index + 1] as number, run[index + 2] as number, run[index + 3] as number)) {
             if (kept.length >= 4) coast.push(kept)
             kept = []
             continue
@@ -702,6 +794,7 @@ function landIn(box: Box): AreaLand {
       }
     }
   }
+  coast.push(...waterShores(box, whole))
   const war: AreaLand['wartime'] = { polygons: [], coast: [] }
   for (const place of wartime) {
     if (!(place.coverageBounds.west >= box.west && place.coverageBounds.east <= box.east && place.coverageBounds.south >= box.south && place.coverageBounds.north <= box.north)) {
@@ -854,6 +947,7 @@ writeFileSync(join(outDirectory, 'index.json'), JSON.stringify({
   overlap: TILE_OVERLAP,
   blend: BLEND_DEGREES,
   areas: AREAS,
+  waters: waters.map(water => water.name),
   tiles: keys,
 }))
 console.log(`Tiles: ${keys.length} of ${TILE_DEGREES}°, ${totalPoints} points, ${(totalBytes / 1e6).toFixed(1)} MB, in ${((Date.now() - started) / 1000).toFixed(0)} s`)
@@ -875,7 +969,11 @@ Changed by Kantai Kessen's scripts/buildOsmCoast.ts, which is the method of maki
 that data (ODbL 4.6 b): the polygons clipped to the areas index.json lists, cut into tiles of
 ${TILE_DEGREES} degree with longitudes west of 15E given 360 more, edges longer than a quarter of a degree
 divided, points rounded to 0.00001 of a degree, and the coast written as lines of its own without
-the edges where the data was split into chunks; land-mask.bin is a grid of land and sea worked
+the edges where the data was split into chunks. Where OpenStreetMap's coastline runs across a
+harbour's mouth and the harbour inside is mapped as a water area (the "waters" index.json lists,
+each OpenStreetMap's multipolygon relation for it, of the date its file in scripts/osm/ gives), the
+water is cut out of the land polygons, the coastline across the mouth is left out, and the water's
+shores and islands are the coast there. land-mask.bin is a grid of land and sea worked
 out from them, in the format src/sim/world/landMask.ts describes. Outside those areas nothing is
 from OpenStreetMap.
 
