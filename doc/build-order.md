@@ -255,6 +255,13 @@ Nimitz, with traits, strain and a service record.
   raids on bases and harbours going in section by section and drawn as they go, as strikes on ships at sea now are;
   height as a part of the model (a patrol drawn down to the torpedo bombers, dive bombers unseen above it), and the
   patrol drawn low or high with it; a ship's helm combing a torpedo inside a run; carriers turning into the wind.
+  Taken up 15 December 2026, by the user's order: carriers turning into the wind, and raids on bases and harbours
+  section by section; height and the helm combing a torpedo stay here.
+- **Bases' own anti-aircraft guns** (the user's call, 15 December 2026, on raids on bases going in section by section:
+  "Keep the constant figure and add it to the backlog to get the real data."). A base's anti-aircraft fire is one
+  figure for every base (`doc/simulation/air.md`, "Not built, or simpler than the plan"); raids on bases and harbours
+  keep it. To do: each base's real guns, by date, from the record, in `src/data/bases/`, sourced like the rest of
+  the data.
 - **The rest of help** (the user's call, 12 December 2026: "add that to whatever our backlog or to-do list is").
   Tooltips, "Hints", the Field Manual's template, the keys card, "Why?" lines and staff notes are in
   (`doc/help.md`, "As built"). To do, in this order:
