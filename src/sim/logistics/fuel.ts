@@ -59,6 +59,12 @@ export function isUnderWay(taskForce: TaskForce): boolean {
   return taskForce.route.length > 0 && taskForce.speedKnots > 0 && !taskForce.outOfFuel
 }
 
+/** The speed a task force is making through the water: into the wind for its carriers, along its route, or none while it lies stopped. */
+export function knotsMade(taskForce: TaskForce): number {
+  if (taskForce.intoWind && !taskForce.outOfFuel) return taskForce.intoWind.speedKnots
+  return isUnderWay(taskForce) ? taskForce.speedKnots : 0
+}
+
 /**
  * Towing. A destroyer was towed at 8 to 10 knots by a cruiser or battleship in the record's cases (`doc/simulation/logistics.md`,
  * "Fuel at sea"); a force with a ship in tow makes no more than this.
@@ -121,7 +127,7 @@ export function hourOfFuel(state: SimState, data: GameData): void {
   const ships = shipsById(state)
   for (const taskForce of state.taskForces) {
     if (taskForce.tows) taskForce.speedKnots = Math.min(taskForce.speedKnots, TOW_KNOTS)
-    const knots = isUnderWay(taskForce) ? taskForce.speedKnots : 0
+    const knots = knotsMade(taskForce)
     for (const id of taskForce.shipIds) {
       const ship = ships.get(id)
       if (ship) ship.fuelTons = Math.max(0, ship.fuelTons - shipBurn(data, taskForce, id, knots))

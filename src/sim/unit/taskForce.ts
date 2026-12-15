@@ -137,6 +137,18 @@ export interface TaskForce {
   rendezvous?: Rendezvous
   /** What fuelling at sea did for it in the last hour, or why there was none (`logistics/atSea.ts`). */
   fuelling?: FuellingNote
+  /** Holds its course for flight operations, its carriers working on the wind they have; unset, it turns into the wind for them (`air/wind.ts`). */
+  holdCourse?: true
+  /** Turned into the wind for its carriers to launch or land (`air/wind.ts`): its course and speed in place of its route's, since when, and since when its decks have been clear. */
+  intoWind?: IntoWind
+}
+
+/** A force's run into the wind: its route waits for it, unchanged. */
+export interface IntoWind {
+  heading: number
+  speedKnots: number
+  since: number
+  clearSince?: number
 }
 
 /** A ship in tow, and the ship towing her. */

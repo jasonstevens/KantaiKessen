@@ -5,7 +5,7 @@ import type { ShipState, SimState, World } from '../state.ts'
 import type { FuellingNote, TaskForce } from '../unit/taskForce.ts'
 import { type Position, distanceNmi } from '../world/geometry.ts'
 import { weatherAt } from '../world/weather.ts'
-import { burnTonsPerHour, classOf, inTow, isUnderWay, maxSpeedKnots, shipsById } from './fuel.ts'
+import { burnTonsPerHour, classOf, inTow, knotsMade, maxSpeedKnots, shipsById } from './fuel.ts'
 
 /**
  * Fuelling at sea (`doc/simulation/logistics.md`, "Fuel at sea"): from an oiler in company, from a larger ship of the
@@ -62,7 +62,7 @@ export function seaLetsFuel(state: SimState, at: Position): { ok: boolean; windK
 
 /** The speed a force makes this hour: none while it lies stopped. */
 export function speedNow(taskForce: TaskForce): number {
-  return isUnderWay(taskForce) ? taskForce.speedKnots : 0
+  return knotsMade(taskForce)
 }
 
 /**

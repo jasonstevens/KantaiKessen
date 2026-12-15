@@ -7,6 +7,7 @@ import { type Position, bearingDegrees, destination, distanceNmi } from '../worl
 import { lightAt } from '../world/sky.ts'
 import { weatherAt } from '../world/weather.ts'
 import { attackBase } from './attack.ts'
+import { deckPace } from './wind.ts'
 import { ATTACK_NMI, approach, beginAttack, stepAttack } from './strike.ts'
 import { type HomeInfo, available, cannotOperate, flightCount, fromWater, homeFields, homeInfo, homeKey, isAirborne, partsOf, squadronOf } from './squadrons.ts'
 import type { AirMission, Flight, FlightPart, FlightTarget, Home } from './types.ts'
@@ -369,15 +370,18 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
       return
     }
     if (flight.phase === 'ready') {
-      if (state.time >= (flight.phaseEnds ?? 0)) {
+      // Warmed up, a deck's flight waits for the wind over it (`wind.ts`).
+      if (state.time >= (flight.phaseEnds ?? 0) && (info.kind !== 'carrier' || deckPace(state, info, 'launch').pace > 0)) {
         flight.phase = 'launching'
         flight.moved = 0
       }
       return
     }
-    // Launching.
+    // Launching: from a deck, at the pace the wind over it allows.
+    const pace = info.kind === 'carrier' ? deckPace(state, info, 'launch').pace : 1
+    if (pace === 0) return
     const each = info.kind === 'carrier' ? DECK_LAUNCH_SECONDS[flight.side] : info.kind === 'base' ? FIELD_LAUNCH_SECONDS : info.shipClass.aircraft.catapults > 0 ? CATAPULT_SECONDS / info.shipClass.aircraft.catapults : HOIST_SECONDS
-    flight.moved += seconds / each
+    flight.moved += seconds / (each * pace)
     if (flight.moved >= count) {
       flight.phase = 'formingUp'
       flight.phaseEnds = state.time + FORM_UP_SECONDS
@@ -510,7 +514,8 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
     }
     case 'circling': {
       if (info) flight.position = { ...info.position }
-      if (!info || blocked) {
+      // Too little wind over her deck to land on is as a deck that can't take them: they wait, or go elsewhere as their fuel runs low.
+      if (!info || blocked || (info.kind === 'carrier' && deckPace(state, info, 'recover').pace === 0)) {
         const other = !info || fuelLeft < RESERVE_SECONDS ? divert(state, world, flight) : undefined
         if (other) {
           crowd(state, world, flight, other)
@@ -528,12 +533,13 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
       return
     }
     case 'landing': {
-      if (!info || blocked) {
+      const pace = info?.kind === 'carrier' ? deckPace(state, info, 'recover').pace : 1
+      if (!info || blocked || pace === 0) {
         flight.phase = 'circling'
         return
       }
       flight.position = { ...info.position }
-      flight.moved += seconds / (info.kind === 'carrier' ? DECK_LAND_SECONDS : info.kind === 'base' ? FIELD_LAND_SECONDS : HOIST_SECONDS)
+      flight.moved += seconds / ((info.kind === 'carrier' ? DECK_LAND_SECONDS : info.kind === 'base' ? FIELD_LAND_SECONDS : HOIST_SECONDS) * pace)
       if (flight.moved < count) return
       if (flight.mission === 'strike' || flight.mission === 'baseAttack') tell(state, { side: flight.side, kind: 'strikeReturned', position: { ...info.position }, detail: `${count} aircraft back${flight.report ? `. ${flight.report}` : '.'}`, ...homeFields(flight.home) })
       stand(state, flight, SERVICE_SECONDS)

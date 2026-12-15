@@ -5,13 +5,14 @@ import { AirTransfer, canTransfer } from './AirTransfer.tsx'
 import type { Command } from '../../sim/command.ts'
 import type { Home } from '../../sim/air/types.ts'
 import type { Side } from '../../sim/unit/taskForce.ts'
-import type { AirOrderView, BaseView, ContactView, FlightView, SquadronView } from '../../sim/view.ts'
+import type { AirOrderView, BaseView, ContactView, FlightView, SquadronView, TaskForceView } from '../../sim/view.ts'
 import type { Position } from '../../sim/world/geometry.ts'
 import { formatBearing, formatNmi } from '../format.ts'
 import { EXPERIENCE_LABELS, MISSION_LABELS, PHASE_LABELS, ROLE_LABELS, shortAircraft } from './airLabels.ts'
 import { RoleSymbol } from '../symbols/RoleSymbol.tsx'
 import { StaffMark } from '../symbols/StaffMark.tsx'
 import { StaffToggle } from '../symbols/StaffToggle.tsx'
+import { Switch } from '../symbols/Switch.tsx'
 import { tip, whyTip } from '../help/tip.ts'
 
 interface AirOperationsProps {
@@ -34,6 +35,23 @@ interface AirOperationsProps {
   watching?: number | undefined
   /** "Watch": follow a strike out and see it go in. */
   onWatch?: ((flightId: number) => void) | undefined
+  /** The task force, where these are its ships' squadrons: its order to turn into the wind for its carriers. */
+  taskForce?: TaskForceView | undefined
+}
+
+/** A force's flight operations and the wind, in a line: the wind over the deck, and where it holds a deck up, how and why. */
+export function windLine(taskForce: TaskForceView): { text: string; held: boolean } | undefined {
+  const ops = taskForce.flightOps
+  if (!ops) return undefined
+  const wind = `Wind over the deck ${ops.windOverDeckKnots} knots`
+  if (taskForce.intoWind) return { text: `Into the wind for flight operations, ${formatBearing(taskForce.intoWind.heading)} at ${taskForce.intoWind.speedKnots} knots. ${wind}.`, held: false }
+  if (ops.held && ops.need) {
+    const wanted = ops.need === 'launch' ? ops.launchKnots : ops.recoverKnots
+    const doing = ops.need === 'launch' ? 'launch' : 'land'
+    const how = ops.held.pace === 0 ? `too little to ${doing} on (${wanted} wanted)` : `each aircraft takes twice as long to ${doing} (${wanted} wanted)`
+    return { text: `${wind}: ${how}.${ops.held.why ? ` Why? ${ops.held.why}` : ''}`, held: true }
+  }
+  return { text: `${wind}; ${ops.launchKnots} wanted to launch, ${ops.recoverKnots} to land.`, held: false }
 }
 
 /** The orders that can be given, one shown at a time. One per line, in the order they are shown. */
@@ -68,7 +86,7 @@ function flightLines(flights: readonly FlightView[]): { key: string; text: strin
 const watchable = (flight: FlightView): boolean => (flight.mission === 'strike' || flight.mission === 'baseAttack') && flight.aloft
 
 /** A task force's or a base's air operations: its squadrons, what is flying, and orders for searches, fighter patrols and strikes. */
-export function AirOperations({ squadrons, flights, orders, contacts, bases, side, at, name, time, onCommand, watching, onWatch }: AirOperationsProps) {
+export function AirOperations({ squadrons, flights, orders, contacts, bases, side, at, name, time, onCommand, watching, onWatch, taskForce }: AirOperationsProps) {
   const [searchSquadron, setSearchSquadron] = useState<number>()
   const [search, setSearch] = useState({ aircraft: '4', from: '0', to: '360', range: '250' })
   const [target, setTarget] = useState<{ key: string; part?: BasePart }>()
@@ -215,6 +233,25 @@ export function AirOperations({ squadrons, flights, orders, contacts, bases, sid
             }}
           />
         </label>
+        {taskForce?.flightOps && (
+          <div className="air-wind">
+            <Switch
+              className="layer-switch"
+              label="Turn into the wind for flight operations"
+              text="Turn into the wind"
+              title={`On, the task force turns into the wind while its carriers launch or land, steaming as fast as it needs to and its ships can, then takes up its route again. Off, it holds its course, and its carriers launch and land on the wind they have: slower, or not at all, with too little.`}
+              page="air"
+              guide="air-into-wind"
+              mark={<span className="switch-track" aria-hidden><span className="switch-knob" /></span>}
+              on={!taskForce.holdCourse}
+              onChange={on => onCommand({ type: 'SetFlightOpsCourse', taskForceId: taskForce.id, course: on ? 'automatic' : 'hold' })}
+            />
+            {(() => {
+              const line = windLine(taskForce)
+              return line && <p className={line.held ? 'warning air-wind-line' : 'hint air-wind-line'}>{line.text}</p>
+            })()}
+          </div>
+        )}
         {ours.length === 0 && <p className="hint air-flights-none">Nothing is flying or being readied.</p>}
         <ul className="air-flights">
           {flightLines(ours).map(line => (

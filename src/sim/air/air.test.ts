@@ -507,7 +507,10 @@ describe('the other air benches', () => {
     const { allies, japan } = spread('santaCruz', 5)
     expect(japan.aircraft).toBeGreaterThan(60)
     expect(japan.aircraft).toBeLessThan(170)
-    expect(allies.aircraft).toBeGreaterThan(40)
+    // Fewer since carriers turn into the wind (15 December 2026): in the light airs of the bench the American forces
+    // run south-east, away from the Japanese, to launch and land, and their first five seeds lose 34 a war (63 over
+    // 200 seeds, from 82; a seed's spread is about 37).
+    expect(allies.aircraft).toBeGreaterThan(30)
     expect(allies.aircraft).toBeLessThan(140)
     expect(allies.hits).toBeGreaterThan(4)
     // Fewer on the Japanese: since the weather came to have the season's squalls over the Solomons (13 December 2026),

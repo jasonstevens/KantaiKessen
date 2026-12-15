@@ -131,6 +131,7 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
     <>
         {taskForce.outOfFuel && <p className="warning">Out of fuel: a ship's tanks are dry, and the task force can't make way.</p>}
         {props.fuel}
+        {taskForce.intoWind && <p className="hint">Into the wind for flight operations, {formatBearing(taskForce.intoWind.heading)} at {taskForce.intoWind.speedKnots} knots: its route waits until its carriers are done.</p>}
         {taskForce.engaged && <BattleOrders taskForce={taskForce} contacts={props.contacts} time={time} onOrders={props.onOrders} onLaunchTorpedoes={props.onLaunchTorpedoes} onBattleView={props.onBattleView} />}
         {(base || alongside.length > 0) && (
           <div className="panel-buttons">
@@ -206,7 +207,9 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
           : 'No destination: right-click the chart, or a base on it, to set one.'}
         mark={taskForce.staff && <StaffMark side={taskForce.side} />}
         tiles={[
-          { label: 'Speed', value: under ? `${taskForce.speedKnots} knots` : 'Stopped', ...(under && { note: `on ${formatBearing(taskForce.heading)}` }) },
+          taskForce.intoWind
+            ? { label: 'Speed', value: `${taskForce.intoWind.speedKnots} knots`, note: `into the wind, ${formatBearing(taskForce.intoWind.heading)}` }
+            : { label: 'Speed', value: under ? `${taskForce.speedKnots} knots` : 'Stopped', ...(under && { note: `on ${formatBearing(taskForce.heading)}` }) },
           ...(lowest !== undefined ? [{ label: 'Fuel', value: `${lowest}%`, note: 'lowest ship' }] : []),
           ...(props.aircraftReady !== undefined ? [{ label: 'Aircraft', value: props.aircraftReady, note: 'ready' }] : []),
         ]}

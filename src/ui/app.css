@@ -5047,3 +5047,30 @@ button.what-if-toggle.chosen {
   margin: 0 0 8px;
   min-height: 1.4em;
 }
+
+/* A task force's order to turn into the wind for its carriers, and the wind over their decks: the line is always there, so nothing below moves. */
+.air-wind {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 8px;
+}
+.air-wind .layer-switch {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  justify-self: start;
+  padding: 4px 10px 4px 0;
+  background: none;
+  box-shadow: none;
+  border: none;
+  color: var(--ink-dim);
+  font-size: 13px;
+}
+.air-wind .layer-switch[aria-checked='true'] {
+  color: var(--ink);
+}
+.air-wind-line {
+  margin: 0;
+  min-height: 2.6em;
+  font-size: 12px;
+}

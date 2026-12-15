@@ -3,6 +3,7 @@ import { dayOfTheatre, hourOfMissions, hourOfStaffFuel } from './ai/theatre.ts'
 import { hourOfTyphoonAvoidance } from './ai/weatherAvoid.ts'
 import { airStep } from './air/air.ts'
 import { dayOfAirArrivals } from './air/arrivals.ts'
+import { sailIntoWind, turnIntoWind } from './air/wind.ts'
 import { dayOfReplacements } from './air/replacements.ts'
 import { battleStep, damageTick, updateEngagements } from './combat/engagement.ts'
 import { HEAVY_WEATHER_SECONDS, heavyWeatherStep, hourOfTyphoons } from './combat/heavyWeather.ts'
@@ -38,11 +39,21 @@ export function tickSeconds(state: SimState): number {
   return state.hot ? ENGAGEMENT_TICK_SECONDS : THEATRE_TICK_SECONDS
 }
 
-/** What happens once a theatre tick: task forces out of action sail on, sightings, fuel, and who is in action with whom. */
+/**
+ * What happens once a theatre tick: carriers' forces turn into the wind or back, task forces out of action sail on,
+ * sightings, fuel, and who is in action with whom.
+ */
 function theatre(state: SimState, world: World): void {
+  turnIntoWind(state, world, THEATRE_TICK_SECONDS)
   const engaged = new Set(state.engagements.flatMap(engagement => engagement.taskForceIds))
   for (const taskForce of state.taskForces) {
-    if (engaged.has(taskForce.id) || taskForce.outOfFuel || taskForce.route.length === 0) continue
+    if (engaged.has(taskForce.id) || taskForce.outOfFuel) continue
+    // Into the wind for its carriers: its route waits (`air/wind.ts`).
+    if (taskForce.intoWind) {
+      sailIntoWind(taskForce, THEATRE_TICK_SECONDS)
+      continue
+    }
+    if (taskForce.route.length === 0) continue
     // A boat that is down makes only what her battery gives.
     moveTaskForce(taskForce, taskForce.submerged ? (THEATRE_TICK_SECONDS * submergedKnots(world.data, taskForce)) / Math.max(1, taskForce.speedKnots) : THEATRE_TICK_SECONDS)
     // The staff's own convoys and patrols report when they unload or reach their station, not at each leg's end.

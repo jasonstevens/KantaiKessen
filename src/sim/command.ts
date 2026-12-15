@@ -4,6 +4,7 @@ import { deferRefit, refitDue } from './logistics/refit.ts'
 import { cancelFlight, planFlight, roomAboard } from './air/flights.ts'
 import { homeInfo, homeKey } from './air/squadrons.ts'
 import { strikeAim, tooOldToStrike } from './air/aim.ts'
+import { resume } from './air/wind.ts'
 import type { FlightPart, Home } from './air/types.ts'
 import { orderLanding } from './land/invasion.ts'
 import { ALONGSIDE_NMI, type Loading, enterPort, formTaskForce, joinTaskForces, newTaskForce } from './logistics/convoy.ts'
@@ -55,6 +56,7 @@ export type Command =
   | { type: 'SetAirOrders'; home: Home; cap?: number; staff?: boolean }
   | { type: 'SetBattleOrders'; taskForceId: number; orders: BattleOrdersChange }
   | { type: 'SetDirective'; admiralId: string; directive: Partial<Directive> }
+  | { type: 'SetFlightOpsCourse'; taskForceId: number; course: 'automatic' | 'hold' }
   | { type: 'SetHelm'; shipId: string; heading: number; speedKnots: number }
   | { type: 'SetMission'; taskForceId: number; mission: { kind: 'intercept'; contactId: number } | { kind: 'retire'; base: string } | null }
   | { type: 'SetPatrol'; taskForceId: number; patrol: { centre: Position; radiusNmi: number; targets: 'merchants' | 'warships' } | null }
@@ -374,6 +376,16 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
     }
     case 'SetDirective':
       return done(setDirective(state, side, command.admiralId, command.directive))
+    case 'SetFlightOpsCourse': {
+      const taskForce = findTaskForce(state, side, command.taskForceId)
+      if (!taskForce) return refuse('No such task force.')
+      if (command.course !== 'automatic' && command.course !== 'hold') return refuse('Flight operations are "automatic" or "hold".')
+      if (command.course === 'hold') {
+        taskForce.holdCourse = true
+        resume(state, world, taskForce)
+      } else delete taskForce.holdCourse
+      return { ok: true }
+    }
     case 'SetHelm': {
       const ship = findShip(state, side, command.shipId)
       if (!ship?.conned) return refuse('You do not have the conn of that ship.')

@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { STRIKE_ORDER_REPORT_SECONDS } from '../../../sim/air/aim.ts'
 import { CAP_COVER_NMI, SURPRISED_SHARE } from '../../../sim/air/attack.ts'
 import { FORM_UP_SECONDS, HUNT_LEG_NMI, SERVICE_SECONDS, SHADOW_SECONDS, WARM_UP_SECONDS } from '../../../sim/air/flights.ts'
+import { DECK_WIND_KNOTS, DECK_WIND_SLOW_SHARE } from '../../../sim/air/wind.ts'
 import { DETECT_EVERY_SECONDS, FORGOTTEN_AFTER_SECONDS, FURTHEST_DEGREES, LOST_AFTER_SECONDS } from '../../../sim/detect/contacts.ts'
 import { MOONLIGHT_GAIN, NIGHT_CLASSIFIED, NIGHT_CRUISER_NMI, NIGHT_IDENTIFIED, NIGHT_LOOKOUT } from '../../../sim/detect/sighting.ts'
 import { RELIEVED_SECONDS, REST_SECONDS } from '../../../sim/unit/admiral.ts'
@@ -72,6 +73,7 @@ export const MANUAL_CONTENT: Partial<Record<ManualPageId, ManualContent>> = {
           <li><b>Fighter patrol:</b> kept up over its home. A raid seen in time meets all of it; a raid that arrives unseen meets {percent(SURPRISED_SHARE)}. Radar is what gives warning.</li>
         </ul>
         <p>Everything on a flight deck takes time: arming (longest for torpedo and level bombers), warming up, launching one aircraft at a time, forming up. A strike ordered now leaves the deck well over half an hour later. Nothing launches from a deck at night.</p>
+        <p>A carrier launches and lands into the wind: her speed and the wind's together make the wind over her deck. Left on <b>Turn into the wind</b>, a task force turns into it while its carriers work, as fast as it needs and its slowest ship can, then takes up its route again. Holding its course, or in action, or fuelling, its carriers work on the wind they have: short of what they want, each aircraft takes twice as long, and well short, none goes or comes down at all.</p>
         <p>Your <Term id="staff" /> flies your bases' searches, patrols and strikes unless you take them back, and your carriers' only when you leave them to it.</p>
       </>
     ),
@@ -89,10 +91,13 @@ export const MANUAL_CONTENT: Partial<Record<ManualPageId, ManualContent>> = {
       { label: 'Patrol meeting a raid unseen', value: percent(SURPRISED_SHARE), note: 'all of it with warning' },
       { label: 'Strike hunt legs', value: formatNmi(HUNT_LEG_NMI) },
       { label: 'Scout shadows', value: `up to ${formatDuration(SHADOW_SECONDS)}` },
+      { label: 'Wind over the deck to launch', value: `${DECK_WIND_KNOTS.launch} knots`, note: `${DECK_WIND_KNOTS.recover} to land` },
+      { label: 'Deck works at half pace', value: `from ${percent(DECK_WIND_SLOW_SHARE)}`, note: 'of the wind it wants; none below' },
     ],
     showMe: [
       { label: 'Air operations', guide: 'function-airOperations', where: 'On the card of a task force with a carrier: select one on the chart or in the forces list.' },
       { label: 'Staff runs air operations', guide: 'air-staff', where: 'At the head of Air operations, for each carrier or base.' },
+      { label: 'Turn into the wind', guide: 'air-into-wind', where: 'In Air operations, under "Fighters aloft", for a task force with a carrier.' },
     ],
     related: ['detection', 'staff'],
   },

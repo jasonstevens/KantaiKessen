@@ -18,6 +18,7 @@ import type { CompartmentKind, SystemKind } from './combat/shipModel.ts'
 import type { SimTime } from './core/clock.ts'
 import { aloft, available, cannotOperate, flightCount, homeInfo, homeKey, isAirborne, isReequipping, staffRuns } from './air/squadrons.ts'
 import type { AirMission, FlightPhase, Home } from './air/types.ts'
+import { type DeckNeed, deckNeed, deckPace, whyNoWind } from './air/wind.ts'
 import { type AttackView, type MeetingView, ownAttack, ownMeeting, seenAttacking, theirAttack, theirMeeting } from './air/strikeView.ts'
 import { fittedStations } from './combat/formation.ts'
 import type { AircraftRole, Base, CraftKind, Experience, GameData, Navy, ShipClass, ShipType } from './data/schema.ts'
@@ -467,6 +468,42 @@ export interface TaskForceView extends Omit<TaskForce, 'orders'> {
   radarNmi: number
   /** The flag officer commanding it, if it has one (`doc/admirals.md`). */
   commander?: { id: string; name: string; title: string }
+  /** Its carriers and the wind, where it has a carrier afloat (`air/wind.ts`). */
+  flightOps?: FlightOpsView
+}
+
+/** How the wind serves a force's carriers: the wind over the deck now, what launching and landing want, and why a deck is held up. */
+export interface FlightOpsView {
+  windOverDeckKnots: number
+  launchKnots: number
+  recoverKnots: number
+  /** What its carriers are doing or waiting to do: launch or land. */
+  need?: DeckNeed
+  /** Each launch and landing twice as long (2), or none at all (0), for want of wind, with why it isn't turning for it. */
+  held?: { pace: 0 | 2; why?: string }
+}
+
+const withFlightOps = (flightOps: FlightOpsView | undefined): { flightOps?: FlightOpsView } => (flightOps ? { flightOps } : {})
+
+/** A force's flight operations as the wind serves them, if it has a carrier afloat. */
+function flightOpsView(state: SimState, world: World, taskForce: TaskForce): FlightOpsView | undefined {
+  for (const id of taskForce.shipIds) {
+    const info = homeInfo(state, world, { shipId: id })
+    if (info?.kind !== 'carrier') continue
+    const need = deckNeed(state, world, taskForce)
+    const launch = deckPace(state, info, 'launch')
+    const recover = deckPace(state, info, 'recover')
+    const now = need === 'recover' ? recover : launch
+    const why = need && now.pace !== 1 ? whyNoWind(state, world, taskForce, now.wanted) : undefined
+    return {
+      windOverDeckKnots: Math.round(now.knots),
+      launchKnots: launch.wanted,
+      recoverKnots: recover.wanted,
+      ...(need && { need }),
+      ...(need && now.pace !== 1 && { held: { pace: now.pace, ...(why && { why }) } }),
+    }
+  }
+  return undefined
 }
 
 /** So many men of a formation. */
@@ -1048,6 +1085,8 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         ...(taskForce.patrol && { patrol: { ...taskForce.patrol, centre: { ...taskForce.patrol.centre } } }),
         ...(taskForce.convoy && { convoy: { ...taskForce.convoy } }),
         ...(taskForce.landing && { landing: { ...taskForce.landing } }),
+        ...(taskForce.intoWind && { intoWind: { ...taskForce.intoWind } }),
+        ...withFlightOps(flightOpsView(state, world, taskForce)),
       }
     }),
     admirals: admiralViews(state, world, side),
