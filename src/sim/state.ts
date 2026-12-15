@@ -20,10 +20,11 @@ import type { LandMask } from './world/landMask.ts'
  * berths, and sunk or beached where they lie; 24: the wartime coast at Kure and Yokosuka, which moves the land mask
  * there; 25: the line merged from GitHub, which numbered its own changes 16 to 18 apart from these: the admirals
  * commanding task forces, the night action's light, fires and smoke, and strikes flown section by section with their
- * meetings and attacks kept; 26: carriers' forces turn into the wind, a task force's order to hold its course and its run
- * into the wind kept); a save from another format is refused, not converted.
+ * meetings and attacks kept; 26: carriers' forces turn into the wind, a task force's order to hold its course and its
+ * run into the wind kept; 27: raids on bases and harbours flown section by section, a raid's attack kept with its
+ * base, its runs on a field and its fighters strafing); a save from another format is refused, not converted.
  */
-export const STATE_FORMAT = 26
+export const STATE_FORMAT = 27
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {

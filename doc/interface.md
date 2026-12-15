@@ -1291,6 +1291,11 @@ is in `doc/simulation/air.md`, "Strikes as they went in"; the chart draws what i
     drawn light and nothing falls; from then it is drawn as thick as the fire the model weighed, and those it
     brought down fall as the section pulls away. How each run is drawn about its moment is for the eye only.
   - Home: the dashed track back from the target.
+  - A raid on a base (15 December 2026): the same, its sections going in over the base from the way it came, each at
+    its own part of the field or the harbour. On a field every bomb bursts ashore, strafing fighters fire across it
+    low, and each aircraft wrecked on the ground burns for ten minutes, flame at the foot of its smoke (further out, a
+    glow). In a harbour its runs on the side's own ships go in on them where they lie at their berths, with hits and
+    splashes as at sea; the raiders see only the harbour.
   - What the side sees only: its own strike's claims, never its true hits; of a raid on it, its own ships' true
     hits and its own fighters' fight. A raid over its ships is drawn whether or not it was reported.
   - Further out than two pixels to the mile a strike is its formation, its track and a flash for a hit; closer in,
@@ -1302,17 +1307,19 @@ is in `doc/simulation/air.md`, "Strikes as they went in"; the chart draws what i
 - **Watching a strike** (`src/ui/shell/strikeWatch.ts`): "Watch" on a strike's line under "Flights" in "Air
   operations", once it is in the air, or on a raid's alert while the raid is on the plot. The chart goes to it and
   follows it; the clock is slowed to a minute a second on its way, and to ten seconds a second as it comes within
-  30 miles of the force it is going for, meets its fighters or goes in, closer in each time. Once its attack is over
+  30 miles of the force or base it is going for (for a raid, of the nearest of the side's forces and bases), meets
+  its fighters or goes in, closer in each time. Once its attack is over
   the clock goes back to what it was, no faster than a minute a second while it is followed home. A bar across the
-  top of the chart names it and says where it has got to ("2 of 9 sections in: 1 hit claimed, 1 lost to flak"),
+  top of the chart names it and says where it has got to ("2 of 9 sections in: 1 hit claimed, 1 lost to flak"; over a
+  field, "3 aircraft claimed on the ground"; of a raid, "attacking the airfield at Midway, …"),
   with "Stop watching". "Stop watching", "Watch" pressed again, or the strike landing or going from the plot, ends
   it: the chart stays where it is and the clock goes back to what the player had.
 - **Skipping it:** a strike not watched plays out as it would, at whatever speed the clock is at; the watch is the
   only thing that slows the clock for it, and it only ever slows it.
 - "Watch" is pressed while its strike is watched and the same size either way, and the bar lies over the chart, so
   nothing moves when either changes (`CLAUDE.md`, "A switch never moves what is round it").
-- Not built: raids on bases and harbours drawn as they go in (they are still one step in the model); a patrol drawn
-  low or high, since height is not modelled; the other aircraft (searches, patrols) carried on between views.
+- Not built: a patrol drawn low or high, since height is not modelled; the other aircraft (searches, patrols)
+  carried on between views.
 
 ## Admirals (12 December 2026)
 

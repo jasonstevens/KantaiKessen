@@ -10,7 +10,7 @@ import { classOf, knotsMade } from '../logistics/fuel.ts'
 import type { ShipState, SimState, World } from '../state.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, destination, distanceNmi } from '../world/geometry.ts'
-import { type Weather, weatherAt } from '../world/weather.ts'
+import type { Weather } from '../world/weather.ts'
 import { EXPERIENCE_FACTOR, chance, flightCount, homeFields, homeKey, isAirborne, lose, partsOf, roll, sawAction, squadronOf } from './squadrons.ts'
 import type { AttackKind, AttackSection, Flight, SectionRun, StrikeMeeting } from './types.ts'
 
@@ -22,7 +22,7 @@ export const SURPRISED_SHARE = 0.4
 /** Proximity fuzes reached the US fleet's heavy anti-aircraft guns from this day. */
 const PROXIMITY_FUZE_FROM = timeOfDate('1943-01-05')
 /** A base's own anti-aircraft fire, until bases have their guns in the data. */
-const BASE_FLAK = 12
+export const BASE_FLAK = 12
 /** A gate or a lock's wall is a small target: the share of the bombers bombing well that hit one. */
 const LOCK_HITS_PER_BOMBER = 0.15
 
@@ -289,18 +289,6 @@ export function runSection(state: SimState, world: World, raid: Flight, section:
   return run
 }
 
-/** A raid's aircraft attack ships all at once, by sections of three: through their anti-aircraft fire, then each drop by its chance. */
-function attackShips(state: SimState, world: World, raid: Flight, targets: Target[], harried: boolean, stationary: boolean): AttackResult {
-  const result: AttackResult = { bombHits: 0, torpedoHits: 0, flakLost: 0, attacked: 0, hit: new Map() }
-  if (targets.length === 0) return result
-  const weather = weatherAt(state.seed, state.time, raid.position)
-  for (const section of planSections(state, world, raid, stationary, () => ({ at: state.time, from: 0 }))) {
-    const run = runSection(state, world, raid, section, targets, harried, stationary, weather)
-    if (run) addRun(result, run)
-  }
-  return result
-}
-
 /** A section's run counted into a raid's totals. */
 export function addRun(result: AttackResult, run: SectionRun): void {
   result.flakLost += run.downed
@@ -308,7 +296,7 @@ export function addRun(result: AttackResult, run: SectionRun): void {
   result.bombHits += run.bombHits
   result.torpedoHits += run.torpedoHits
   // A section that went in counts against its ship, hit or not, as the loop over each aircraft did.
-  if (run.dropped > 0) {
+  if (run.dropped > 0 && run.shipId !== undefined) {
     const entry = result.hit.get(run.shipId) ?? { bombs: 0, torpedoes: 0 }
     entry.bombs += run.bombHits
     entry.torpedoes += run.torpedoHits
@@ -341,13 +329,6 @@ export function shipTargets(state: SimState, world: World, taskForce: TaskForce)
   const ships = taskForce.shipIds.flatMap(id => state.ships.find(ship => ship.id === id) ?? [])
   const knots = knotsMade(taskForce)
   return targetsOf(state, world, ships, ship => Math.max(ship.battle?.speedKnots ?? knots, 0.75 * (classOf(world.data, ship.id)?.machinery.maxSpeedKnots ?? 20)), ship => shipPosition(world, taskForce, ship))
-}
-
-/** What a strike says of itself, which is more than it did: claims ran well ahead of hits. */
-function claim(state: SimState, result: AttackResult, lost: number): string {
-  const bombs = result.bombHits + chance(state, result.attacked * 0.06)
-  const torpedoes = result.torpedoHits + chance(state, result.attacked * 0.03)
-  return claimText(bombs, torpedoes, lost)
 }
 
 /** A strike's claims as its report gives them. */
@@ -388,13 +369,13 @@ export function divedAway(state: SimState, world: World, raid: Flight, taskForce
 }
 
 /**
- * A task force's fighter patrol meets a strike coming in on it: all of the patrol if the raid was seen in time, a
- * share of it if not. Escorts hold off what they can, and the rest get among the bombers.
+ * A task force's or a base's fighter patrol meets a strike coming in on it: all of the patrol if the raid was seen in
+ * time, a share of it if not. Escorts hold off what they can, and the rest get among the bombers.
  */
-export function meetRaid(state: SimState, world: World, raid: Flight, taskForce: TaskForce): StrikeMeeting {
+export function meetRaid(state: SimState, world: World, raid: Flight, over: Position): StrikeMeeting {
   const warned = raid.detected !== undefined
-  const met = intercept(state, world, raid, patrolsOver(state, raid.side, taskForce.position))
-  return { time: state.time, position: { ...raid.position }, from: { ...taskForce.position }, warned, ...met }
+  const met = intercept(state, world, raid, patrolsOver(state, raid.side, over))
+  return { time: state.time, position: { ...raid.position }, from: { ...over }, warned, ...met }
 }
 
 /** Both sides' reports of a strike on a task force, once its last section has gone in. */
@@ -406,68 +387,109 @@ export function reportAttack(state: SimState, world: World, raid: Flight, taskFo
   tell(state, { side: taskForce.side, kind: 'airAttack', taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...taskForce.position }, detail: `${before} aircraft: ${suffered(world, result)}; ${lost} shot down${met ? fought(met) : ''}.` })
 }
 
-/** A raid falls on a base: its airfield and the aircraft on it, or the ships lying there. */
-export function attackBase(state: SimState, world: World, raid: Flight, baseId: string, what: 'airfield' | 'locks' | 'ships'): void {
+/** The ships of the other side lying at a base, as a raid on its harbour finds them now: still, under the base's guns as well as their own. */
+export function harbourTargets(state: SimState, world: World, raid: Flight, baseId: string): Target[] {
+  const record = world.data.bases[baseId]
+  if (!record) return []
+  const ships = state.ships.filter(ship => ship.base === baseId && !ship.sunk && ship.side !== raid.side)
+  const targets = targetsOf(state, world, ships, () => 0, () => ({ ...record.position }))
+  for (const target of targets) target.flak.heavy += BASE_FLAK / Math.max(1, targets.length)
+  return targets
+}
+
+/** The false hits a section on ships in harbour claims for each aircraft that went in, whatever it carried: bombs, and torpedoes. */
+const HARBOUR_FALSE_BOMBS = 0.06
+const HARBOUR_FALSE_TORPEDOES = 0.03
+
+/** A section's run on ships in harbour, with what its crews claim: its hits, and false ones of both kinds. */
+export function runOnHarbour(state: SimState, world: World, raid: Flight, section: AttackSection, targets: Target[], harried: boolean, weather: Weather): SectionRun | undefined {
+  const run = runSection(state, world, raid, section, targets, harried, true, weather)
+  if (!run) return undefined
+  const torpedoes = run.torpedoHits + chance(state, run.dropped * HARBOUR_FALSE_TORPEDOES)
+  run.claimed = run.bombHits + chance(state, run.dropped * HARBOUR_FALSE_BOMBS) + torpedoes
+  run.claimedTorpedoes = torpedoes
+  return run
+}
+
+/** Of a raid's parts, those that drop bombs on a field or a canal's locks: torpedo bombers carry bombs for it, fighters nothing. */
+export function bombsOnField(state: SimState, world: World, raid: Flight, part: number): boolean {
+  const squadron = squadronOf(state, raid.parts[part]?.squadronId ?? -1)
+  const aircraft = squadron && world.data.aircraft[squadron.aircraft]
+  return aircraft !== undefined && aircraft.role !== 'fighter' && aircraft.bombs !== undefined
+}
+
+/**
+ * A section's run on a base's airfield or its canal's locks: the base's fire, then each bomber that bombs well wrecks
+ * aircraft on the ground and craters the field, or has its chance of a hit on a gate or a lock wall; or fighters
+ * strafing the field. `dispersed`: the field was bombed before this raid, and its aircraft are dispersed and in pens.
+ * The locks' hits are counted in the run, and shut the canal as the raid leaves (`hitLocks`).
+ */
+export function runOnField(state: SimState, world: World, raid: Flight, section: AttackSection, baseId: string, what: 'airfield' | 'locks', harried: boolean, dispersed: boolean): SectionRun | undefined {
   const base = state.bases.find(candidate => candidate.id === baseId)
   const record = world.data.bases[baseId]
-  if (!base || !record || base.side === raid.side) return
-  const before = flightCount(raid)
-  const met = intercept(state, world, raid, patrolsOver(state, raid.side, record.position))
+  const squadron = squadronOf(state, raid.parts[section.part]?.squadronId ?? -1)
+  const aircraft = squadron && world.data.aircraft[squadron.aircraft]
+  if (!base || !record || !squadron || !aircraft) return undefined
+  const strafing = section.kind === 'strafe'
+  // Fighters strafing fly through the fire unharmed, as they did when a raid was one step.
+  const downed = strafing ? 0 : lose(state, raid, [section.part], chance(state, section.count * (1 - Math.exp(-BASE_FLAK / 400)) * fragility(aircraft)))
+  const dropping = section.count - downed
+  const run: SectionRun = { position: { ...record.position }, fire: BASE_FLAK, downed, dropped: dropping, bombHits: 0, torpedoHits: 0, nearMisses: 0, claimed: 0 }
+  const effective = strafing ? 0 : dropping * 0.5 * EXPERIENCE_FACTOR[squadron.experience] * (harried ? 0.8 : 1) * Math.min(1.5, ((aircraft.bombs?.kg ?? 0) * (aircraft.bombs?.count ?? 0)) / 500)
+  if (what === 'locks') {
+    run.bombHits = chance(state, effective * LOCK_HITS_PER_BOMBER)
+    run.claimed = run.bombHits
+    return run
+  }
+  let wrecked = 0
+  const key = homeKey({ baseId })
+  for (const own of state.squadrons) {
+    if (homeKey(own.home) !== key) continue
+    let up = 0
+    for (const flight of state.flights) if (isAirborne(flight)) for (const part of flight.parts) if (part.squadronId === own.id) up += part.count
+    const grounded = own.strength - up
+    const gone = Math.min(grounded, chance(state, grounded * Math.min(0.6, (effective * 0.008 + (strafing ? dropping : 0) * 0.004) * (dispersed ? 0.4 : 1) * (0.5 + roll(state)))))
+    own.strength -= gone
+    wrecked += gone
+    // Those wrecked come first from flights not yet off.
+    for (const flight of state.flights) {
+      if (isAirborne(flight) || flight.phase === 'landing') continue
+      for (const part of flight.parts) if (part.squadronId === own.id) part.count = Math.min(part.count, Math.max(0, own.strength - up))
+    }
+  }
+  base.airfieldDamage = Math.min(1, (base.airfieldDamage ?? 0) + effective * 0.008)
+  base.bombed = state.time
+  run.wrecked = wrecked
+  run.claimed = wrecked + chance(state, wrecked * 0.4)
+  return run
+}
+
+/** Both sides' reports of a raid on a base, once its last section has gone in; and a canal's locks hit, shut. */
+export function reportBaseAttack(state: SimState, world: World, raid: Flight, baseId: string, what: 'airfield' | 'locks' | 'ships', sections: AttackSection[], before: number, met: StrikeMeeting | undefined): void {
+  const base = state.bases.find(candidate => candidate.id === baseId)
+  const record = world.data.bases[baseId]
+  if (!base || !record) return
+  const lost = before - flightCount(raid)
+  const runs = sections.flatMap(section => section.run ?? [])
+  const sum = (of: (run: SectionRun) => number): number => runs.reduce((total, run) => total + of(run), 0)
   let detail: string
   if (what === 'ships') {
-    const ships = state.ships.filter(ship => ship.base === baseId && !ship.sunk && ship.side !== raid.side)
-    const targets = targetsOf(state, world, ships, () => 0, () => ({ ...record.position }))
-    for (const target of targets) target.flak.heavy += BASE_FLAK / Math.max(1, targets.length)
-    const result = attackShips(state, world, raid, targets, met.harried, true)
-    raid.report = claim(state, result, before - flightCount(raid))
+    const result: AttackResult = { bombHits: 0, torpedoHits: 0, flakLost: 0, attacked: 0, hit: new Map() }
+    for (const run of runs) addRun(result, run)
+    const torpedoes = sum(run => run.claimedTorpedoes ?? 0)
+    raid.report = claimText(sum(run => run.claimed) - torpedoes, torpedoes, lost)
     detail = `ships in harbour attacked by ${before} aircraft: ${suffered(world, result)}`
   } else if (what === 'locks') {
-    // Anti-aircraft fire, then each bomber that bombs well has a chance of a hit on a gate or a lock wall.
-    let effective = 0
-    for (const part of partsOf(state, world, raid).filter(each => each.aircraft.role !== 'fighter' && each.aircraft.bombs)) {
-      sawAction(state, part.squadron)
-      lose(state, raid, [part.index], chance(state, part.count * (1 - Math.exp(-BASE_FLAK / 400)) * fragility(part.aircraft)))
-      effective += (raid.parts[part.index]?.count ?? 0) * 0.5 * EXPERIENCE_FACTOR[part.squadron.experience] * (met.harried ? 0.8 : 1) * Math.min(1.5, ((part.aircraft.bombs?.kg ?? 0) * (part.aircraft.bombs?.count ?? 0)) / 500)
-    }
-    const hits = chance(state, effective * LOCK_HITS_PER_BOMBER)
+    const hits = sum(run => run.bombHits)
     hitLocks(state, world, base, hits)
-    raid.report = `Claims ${hits === 0 ? 'no hits' : `${hits} ${hits === 1 ? 'hit' : 'hits'}`} on the Panama Canal's locks; ${before - flightCount(raid)} aircraft lost over the target.`
+    raid.report = `Claims ${hits === 0 ? 'no hits' : `${hits} ${hits === 1 ? 'hit' : 'hits'}`} on the Panama Canal's locks; ${lost} aircraft lost over the target.`
     detail = `locks bombed by ${before} aircraft: ${hits === 0 ? 'no hits' : `${hits} ${hits === 1 ? 'hit' : 'hits'}, and the canal is shut`}`
   } else {
-    // Anti-aircraft fire, then each bomber that bombs well wrecks aircraft on the ground and craters the field.
-    const bombers = partsOf(state, world, raid).filter(part => part.aircraft.role !== 'fighter' && part.aircraft.bombs)
-    let effective = 0
-    for (const part of bombers) {
-      sawAction(state, part.squadron)
-      lose(state, raid, [part.index], chance(state, part.count * (1 - Math.exp(-BASE_FLAK / 400)) * fragility(part.aircraft)))
-      effective += (raid.parts[part.index]?.count ?? 0) * 0.5 * EXPERIENCE_FACTOR[part.squadron.experience] * (met.harried ? 0.8 : 1) * Math.min(1.5, ((part.aircraft.bombs?.kg ?? 0) * (part.aircraft.bombs?.count ?? 0)) / 500)
-    }
-    // Fighters with nothing to fight go down and strafe.
-    const strafing = met.engaged > 0 ? 0 : group(state, world, raid, true).count
-    let wrecked = 0
-    const key = homeKey({ baseId })
-    for (const squadron of state.squadrons) {
-      if (homeKey(squadron.home) !== key) continue
-      let up = 0
-      for (const flight of state.flights) if (isAirborne(flight)) for (const part of flight.parts) if (part.squadronId === squadron.id) up += part.count
-      const grounded = squadron.strength - up
-      // A field bombed before has its aircraft dispersed and in pens.
-      const gone = Math.min(grounded, chance(state, grounded * Math.min(0.6, (effective * 0.008 + strafing * 0.004) * (base.bombed === undefined ? 1 : 0.4) * (0.5 + roll(state)))))
-      squadron.strength -= gone
-      wrecked += gone
-      // Those wrecked come first from flights not yet off.
-      for (const flight of state.flights) {
-        if (isAirborne(flight) || flight.phase === 'landing') continue
-        for (const part of flight.parts) if (part.squadronId === squadron.id) part.count = Math.min(part.count, Math.max(0, squadron.strength - up))
-      }
-    }
-    base.airfieldDamage = Math.min(1, (base.airfieldDamage ?? 0) + effective * 0.008)
-    base.bombed = state.time
-    raid.report = `Claims ${wrecked + chance(state, wrecked * 0.4)} aircraft destroyed on the ground; ${before - flightCount(raid)} aircraft lost over the target.`
-    detail = `airfield bombed by ${before} aircraft: ${wrecked} aircraft wrecked on the ground${(base.airfieldDamage ?? 0) >= 0.5 ? ', and the field is out of action' : ''}`
+    raid.report = `Claims ${sum(run => run.claimed)} aircraft destroyed on the ground; ${lost} aircraft lost over the target.`
+    detail = `airfield bombed by ${before} aircraft: ${sum(run => run.wrecked ?? 0)} aircraft wrecked on the ground${(base.airfieldDamage ?? 0) >= 0.5 ? ', and the field is out of action' : ''}`
   }
   tell(state, { side: raid.side, kind: 'strikeAttacked', position: { ...record.position }, baseId, detail: raid.report })
-  tell(state, { side: base.side, kind: 'baseBombed', baseId, position: { ...record.position }, detail: `${detail}; ${before - flightCount(raid)} shot down${fought(met)}.` })
+  tell(state, { side: base.side, kind: 'baseBombed', baseId, position: { ...record.position }, detail: `${detail}; ${lost} shot down${met ? fought(met) : ''}.` })
 }
 
 /** A base's ground crews fill craters: half a field a day. */

@@ -92,6 +92,15 @@ describe('a section\'s run', () => {
     expect(ofKind(figuresAt(990, [thick]), 'flak').length).toBe(ofKind(figuresAt(990, [thin]), 'flak').length)
   })
 
+  it('draws its flak bursts growing from nothing at the war\'s own times, which are before 1970', () => {
+    const at = -870_000_000
+    const war = flight({ phase: 'attacking', position: FORCE, attack: { began: at - 200, approach: 90, sections: [section({ at, fire: 100, position: FORCE })] } })
+    for (let now = at - 30; now < at + 20; now += 0.7) for (const burst of ofKind(figuresAt(now, [war]), 'flak')) {
+      expect(burst.age).toBeGreaterThanOrEqual(0)
+      expect(burst.age).toBeLessThan(1)
+    }
+  })
+
   it('brings down as many as the flak did, and only once the view has the run', () => {
     const fell = (attack: AttackView): number => {
       const seen = new Set<string>()
@@ -120,5 +129,51 @@ describe('the fight where fighters met a strike', () => {
     const raid: RaidView = { id: 4, position: destination(FORCE, 90, 12), heading: 270, aircraft: 25, knots: 160, met }
     expect(ofKind(figuresAt(met.time + FIGHT_SECONDS + 1, [], [raid]), 'tracer')).toHaveLength(0)
     expect(ofKind(figuresAt(met.time + 30, [], [raid]), 'tracer').length).toBeGreaterThan(0)
+  })
+})
+
+describe('a raid on a base drawn as it goes in', () => {
+  const BASE: Position = { lat: 28.2, lon: -177.37 }
+  const onField = (sections: SectionView[]): AttackView => ({ began: 800, approach: 320, base: { id: 'midway', position: BASE, what: 'airfield' }, sections })
+  const onHarbour = (sections: SectionView[]): AttackView => ({ began: 800, approach: 320, base: { id: 'midway', position: BASE, what: 'ships' }, sections })
+
+  it('bursts every bomb ashore on a field, with no splashes, and leaves the aircraft it wrecked burning long after', () => {
+    const raid: RaidView = { id: 9, position: BASE, heading: 140, aircraft: 30, knots: 0, attack: onField([section({ kind: 'dive', from: 320, position: BASE, downed: 0, wrecked: 2, fire: 12 })]) }
+    expect(ofKind(figuresAt(999, [], [raid]), 'burning')).toHaveLength(0)
+    expect(ofKind(figuresAt(1000, [], [raid]), 'hit')).toHaveLength(3)
+    expect(ofKind(figuresAt(1000, [], [raid]), 'splash')).toHaveLength(0)
+    const burning = ofKind(figuresAt(1300, [], [raid]), 'burning')
+    expect(burning).toHaveLength(2)
+    for (const each of burning) expect(distanceNmi(each.position, BASE)).toBeLessThan(1)
+  })
+
+  it('draws strafing fighters firing across the field before their moment, and what they wrecked burning after it', () => {
+    const raid: RaidView = { id: 9, position: BASE, heading: 140, aircraft: 30, knots: 0, attack: onField([section({ kind: 'strafe', from: 320, at: 1000, position: BASE, downed: 0, wrecked: 1, fire: 12 })]) }
+    expect(ofKind(figuresAt(990, [], [raid]), 'tracer').length).toBeGreaterThan(0)
+    expect(ofKind(figuresAt(1010, [], [raid]), 'burning')).toHaveLength(1)
+    expect(ofKind(figuresAt(1010, [], [raid]), 'hit')).toHaveLength(0)
+  })
+
+  it('spreads its sections over the harbour, each striking its ship from its moment', () => {
+    const sections = [0, 1, 2].map(nth => section({ kind: 'dive', at: 1000 + nth * 30, from: 320, position: BASE, hits: 1, downed: 0 }))
+    const raid: RaidView = { id: 9, position: BASE, heading: 140, aircraft: 30, knots: 0, attack: onHarbour(sections) }
+    const hits = ofKind(figuresAt(1060, [], [raid]), 'hit')
+    expect(hits).toHaveLength(3)
+    expect(new Set(hits.map(each => `${each.position.lat},${each.position.lon}`)).size).toBe(3)
+    for (const each of hits) expect(distanceNmi(each.position, BASE)).toBeLessThan(0.5)
+  })
+
+  it('goes in on a ship of the side\'s own where she is drawn at her berth', () => {
+    const berth = destination(BASE, 200, 1.2)
+    const raid: RaidView = { id: 9, position: BASE, heading: 140, aircraft: 30, knots: 0, attack: onHarbour([section({ kind: 'dive', from: 320, position: BASE, shipId: 'balch', hits: 1, downed: 0 })]) }
+    const hits = ofKind(strikeFigures({ now: 1000, flights: [], raids: [raid], taskForces: [], berths: new Map([['balch', berth]]) }), 'hit')
+    expect(hits).toHaveLength(1)
+    expect(distanceNmi(hits[0]!.position, berth)).toBeLessThan(0.05)
+  })
+
+    it('draws the raid over the base it attacks, wherever the view had it', () => {
+    const raid: RaidView = { id: 9, position: destination(BASE, 0, 40), heading: 140, aircraft: 30, knots: 0, attack: onField([section({ from: 320 })]) }
+    const group = ofKind(figuresAt(900, [], [raid]), 'group')[0]!
+    expect(distanceNmi(group.position, BASE)).toBeLessThan(0.01)
   })
 })
