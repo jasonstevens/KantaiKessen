@@ -205,6 +205,30 @@ spread is one seed's standard deviation, after.
   put at the raid's first moment the field loses 9.8: most of what it no longer loses is aircraft that get off it in
   the minutes the raid now takes.
 
+### Both together (15 December 2026)
+
+The four benches, 200 seeds each, on main with carriers into the wind and raids on bases section by section merged,
+and with a force turning off the wind where land lies straight to windward (`doc/simulation/air.md`, "Into the
+wind"). Carriers lost are sunk and abandoned, a seed on average; "before" is the code before either change, and the
+two "alone" columns are the "after" figures of the two tables above.
+
+| Bench | Side | Carriers lost: before, wind alone, raids alone, both | Aircraft lost, both | Bomb hits taken, both |
+| --- | --- | --- | --- | --- |
+| Midway | Japan | 2.10, 2.25, 2.18, 2.23 | 170 | 23.4 |
+| Midway | Allies | 0.45, 0.32, 0.40, 0.39 | 99 | 3.3 |
+| Santa Cruz | Japan | 0.29, 0.62, 0.29, 0.62 | 99 | 10.2 |
+| Santa Cruz | Allies | 0.47, 0.25, 0.47, 0.25 | 62 | 7.0 |
+| Eastern Solomons | Allies | 0.42, 0.44, 0.43, 0.38 | 40 | 5.0 |
+| Eastern Solomons | Japan | 0.45, 0.47, 0.42, 0.46 | 49 | 3.6 |
+| Coral Sea | Allies | 0.16, 0.25, 0.17, 0.30 | 32 | 13.9 |
+| Coral Sea | Japan | 0.29, 0.20, 0.32, 0.20 | 20 | 4.5 |
+
+- Santa Cruz has no raid on a base and is as with the wind alone, to within a figure (American aircraft lost 62
+  against 63): turning off the wind near land changes nothing in open water.
+- Elsewhere the two changes do not simply add, but every difference from either alone is well inside a seed's spread
+  (carriers lost about 0.5 a seed, Midway's Japanese 1.2). The largest: Midway's American carriers lost, 0.39 against
+  0.32 with the wind alone, and Eastern Solomons' American, 0.38 against 0.44.
+
 ### Coral Sea, Eastern Solomons and Santa Cruz (set up 5 December 2026)
 
 Each from dawn with the air groups of the day, each side's staff flying it. Thirty seeds.

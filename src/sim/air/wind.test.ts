@@ -7,6 +7,8 @@ import type { TaskForce } from '../unit/taskForce.ts'
 import { buildView } from '../view.ts'
 import { type Position, destination, distanceNmi } from '../world/geometry.ts'
 import { fixWeather } from '../world/weather.ts'
+import { shipsOnLand } from '../war/onLand.ts'
+import { tick } from '../step.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { type AirBench, airBenchState } from './airBench.ts'
 import { planFlight } from './flights.ts'
@@ -45,9 +47,19 @@ function force(seed = 1): { state: SimState; taskForce: TaskForce } {
   return { state, taskForce }
 }
 
+/** Task Force 16 lying at a place with a route away to the south, at a speed, its dive bombers and fighters aboard. */
+function off(at: Position, speedKnots: number): { state: SimState; taskForce: TaskForce } {
+  const made = force()
+  made.taskForce.position = { ...at }
+  made.taskForce.heading = 180
+  made.taskForce.speedKnots = speedKnots
+  made.taskForce.route = [destination(at, 180, 200)]
+  return made
+}
+
 function strike(state: SimState): Flight {
   const id = state.squadrons.find(squadron => squadron.name === 'VB-6')!.id
-  const flight = planFlight(state, world, 'allies', { mission: 'strike', parts: [{ squadronId: id, count: 18 }], target: { position: destination(SEA, 0, 150) } })
+  const flight = planFlight(state, world, 'allies', { mission: 'strike', parts: [{ squadronId: id, count: 18 }], target: { position: destination(state.taskForces.find(each => each.name === 'Task Force 16')!.position, 0, 150) } })
   if (typeof flight === 'string') throw new Error(flight)
   return flight
 }
@@ -235,4 +247,65 @@ describe('turning into the wind', () => {
     }
     expect(run()).toBe(run())
   })
+
+  it('turns off the wind where land lies straight to windward, onto the clear heading that gives the most wind over the deck, and launches', () => {
+    // Off Barbers Point, Oahu, with a north wind blowing off the land: the island lies within half a mile to the north.
+    fixWeather({ windKnots: 20, windFrom: 0, typhoon: undefined })
+    const { state, taskForce } = off({ lat: 21.29, lon: -158.1 }, 0)
+    const flight = strike(state)
+    until(state, () => taskForce.intoWind !== undefined, 3 * 3600)
+    // The nearest clear heading to the wind, 50 degrees west of it, at the speed that makes 25 knots over the deck there.
+    expect(taskForce.intoWind?.heading).toBe(310)
+    expect(taskForce.intoWind?.speedKnots).toBe(Math.ceil(25 - 20 * Math.cos((50 * Math.PI) / 180)))
+    until(state, () => flight.phase === 'formingUp', 3600)
+    expect(flight.phase).toBe('formingUp')
+    expect(shipsOnLand(state, world, true)).toEqual([])
+  })
+
+  it('holds a deck hemmed in by land on every heading near the wind, and says why', () => {
+    // In Pearl Harbor's entrance with the wind from the north: land within a cable on every heading within 70 degrees of it.
+    fixWeather({ windKnots: 20, windFrom: 0, typhoon: undefined })
+    const { state, taskForce } = off({ lat: 21.316, lon: -157.956 }, 0)
+    const flight = strike(state)
+    until(state, () => flight.phase === 'ready', 3 * 3600)
+    advanceSeconds(state, world, 1800)
+    expect(flight.phase).toBe('ready')
+    expect(taskForce.intoWind).toBeUndefined()
+    const view = buildView(state, world, 'allies').taskForces.find(each => each.id === taskForce.id)!
+    expect(view.flightOps?.held?.pace).toBe(0)
+    expect(view.flightOps?.held?.why).toBe('Land lies to windward, and there is no clear water within 70° of the wind.')
+  })
+
+  it('says it is too little wind, not land, where even into the wind at its best speed the deck would be short', () => {
+    fixWeather({ windKnots: 0, windFrom: 0, typhoon: undefined })
+    const { state, taskForce } = force()
+    taskForce.shipIds.push('neosho')
+    applyCommand(state, world, 'allies', { type: 'SetFlightOpsCourse', taskForceId: taskForce.id, course: 'automatic' })
+    const flight = strike(state)
+    until(state, () => flight.phase === 'launching', 3 * 3600)
+    const view = buildView(state, world, 'allies').taskForces.find(each => each.id === taskForce.id)!
+    expect(view.flightOps?.held?.pace).toBe(2)
+    expect(view.flightOps?.held?.why).toBe('Into the wind at its best speed, 18 knots, it would make only 18 knots over the deck.')
+  })
+
+  it('never puts a ship on land in two days of fighter patrols flown off a coast with the wind off the land', () => {
+    fixWeather({ windKnots: 12, windFrom: 20, typhoon: undefined })
+    const { state, taskForce } = off({ lat: 21.29, lon: -158.1 }, 12)
+    taskForce.route = []
+    for (const order of state.airOrders) {
+      order.cap = 4
+      order.staff = true
+    }
+    let turned = 0
+    const found: string[] = []
+    const end = state.time + 2 * 86400
+    while (state.time < end && found.length === 0) {
+      tick(state, world)
+      if (taskForce.intoWind) turned++
+      found.push(...shipsOnLand(state, world, state.time % 600 === 0))
+    }
+    expect(found).toEqual([])
+    expect(turned).toBeGreaterThan(0)
+  })
 })
+

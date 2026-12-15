@@ -181,9 +181,19 @@ Code in `src/sim/air/wind.ts`; the order is `SetFlightOpsCourse` in `src/sim/com
   round any land between it and its next waypoint (`rejoinRoute`), as after a fight. The fuel model burns for the
   speed it makes (`knotsMade` in `src/sim/logistics/fuel.ts`), as do a strike's chance of hitting it and the enemy's
   report of its speed.
-- **No turn** where the force already makes the wind on its course; where even into the wind at its best speed it
-  would not reach six tenths of what is wanted (it would turn for nothing); where land lies within ten minutes'
-  steaming to windward (the builder's call: a turn must not take a force aground); and where it holds its course.
+- **Land to windward** (15 December 2026, after the merge with raids on bases showed a carrier off a coast that could
+  never launch): a force wants clear water for ten minutes' steaming on the course it takes. Where land lies straight
+  to windward it tries headings off the wind, 10 degrees at a time either side by turns, out to 70 degrees
+  (`OFF_WIND_STEP_DEGREES`, `OFF_WIND_MAX_DEGREES`, judgement), each at the least whole-knot speed that makes the wind
+  wanted on it (the wind's component along it being less), never slower than it was going, and as far as its slowest
+  ship can. It takes the clear one that gives the most wind over the deck up to what is wanted, the nearest the wind
+  among equals. Hemmed in with no ten minutes clear, it takes the best with clear water for the next minute's run.
+  This is looked at again each tick, so a force already turned takes the next best course as it nears land, rather
+  than ending its run; nothing ever steams onto land.
+- **No turn** where the force already makes the wind on its course; where even on the best clear course it would not
+  reach six tenths of what is wanted (it would turn for nothing); where no heading within 70 degrees of the wind has
+  clear water; and where it holds its course. The "Why?" line says which: too little wind even into it at its best
+  speed, or land to windward with no clear water near the wind, or the best clear course and the wind it gives.
 - **Hold course**, and the same for a force in a surface engagement, being fuelled at sea (lying with an oiler force,
   slowed for its small ships to fuel, or oil passed in the last hour), out of fuel or waiting for oil, or lying in
   one of its side's ports, and for an Automatic force that can't reach the minimum: a deck works on the wind it
@@ -194,8 +204,9 @@ Code in `src/sim/air/wind.ts`; the order is `SetFlightOpsCourse` in `src/sim/com
 - Only carriers' flight decks: catapults, airfields and seaplanes are as they were.
 - **What the side sees.** "Turn into the wind" in "Air operations" for a task force with a carrier, with the wind over
   the deck under it and, where a deck is held up, a "Why?" line ("It has orders to hold its course for flight
-  operations.", "It is in action...", "It is fuelling at sea...", "Land lies to windward.", or the speed it would
-  need); "Into the wind for flight operations" on the force's card while it runs, its speed tile showing the course
+  operations.", "It is in action...", "It is fuelling at sea...", "Land lies to windward, and there is no clear
+  water within 70° of the wind.", "Land lies to windward: the best clear course, 310°, gives only 18 knots over the
+  deck.", or the best speed into the wind and the little it gives); "Into the wind for flight operations" on the force's card while it runs, its speed tile showing the course
   and speed; and a line in the message log when it turns and when it takes up its route again (kind
   `flightOperations`, logged, not shown). A carrier force turns many times a day, so only a force's last turn and
   return are kept in the log, not to push out what matters more (the builder's call).

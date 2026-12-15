@@ -22,15 +22,18 @@ const MORNING = timeFromGmt(1942, 6, 4, 17, 0)
 
 type Squadrons = [name: string, aircraft: string, count: number, experience: Experience][]
 
-/** A Japanese carrier a number of miles from an Allied base, with the squadrons given, ships lying there and no staff flying. */
-function raidOn(baseId: string, nmi: number, japan: Squadrons, base: Squadrons, inPort: string[] = [], seed = 1): SimState {
+/**
+ * A Japanese carrier a number of miles from an Allied base, on a bearing from it (north-west unless given), with the
+ * squadrons given, ships lying there and no staff flying.
+ */
+function raidOn(baseId: string, nmi: number, japan: Squadrons, base: Squadrons, inPort: string[] = [], seed = 1, bearing = 320): SimState {
   const at = world.data.bases[baseId]!.position
   const bench: AirBench = {
     name: 'test',
     recorded: '',
     time: MORNING,
     hours: 0,
-    forces: [{ side: 'japan', name: 'Striking Force', position: destination(at, 320, nmi), heading: 135, speedKnots: 0, ships: ['hiryu', 'kazagumo'] }],
+    forces: [{ side: 'japan', name: 'Striking Force', position: destination(at, bearing, nmi), heading: 135, speedKnots: 0, ships: ['hiryu', 'kazagumo'] }],
     bases: [{ id: baseId, side: 'allies' }],
     groups: [
       { home: { shipId: 'hiryu' }, side: 'japan', squadrons: japan },
@@ -266,7 +269,9 @@ describe('a raid on a canal\'s locks', () => {
   it('goes in section by section, and its hits shut the canal as it leaves', () => {
     let shut = false
     for (let seed = 1; seed <= 6 && !shut; seed++) {
-      const state = raidOn('balboa', 90, [['Hiryu bomber unit', 'd3a1', 18, 'veteran'], ['Hiryu attack unit', 'b5n2', 18, 'veteran']], [], [], seed)
+      // Out in the Gulf of Panama, due south of Balboa: north-west of it is the isthmus and the Caribbean, which the
+      // land mask counts as land, and a carrier there has no water to turn into the wind on.
+      const state = raidOn('balboa', 90, [['Hiryu bomber unit', 'd3a1', 18, 'veteran'], ['Hiryu attack unit', 'b5n2', 18, 'veteran']], [], [], seed, 180)
       const flight = order(state, 'japan', { mission: 'baseAttack', parts: [{ squadronId: squadronId(state, 'Hiryu bomber unit'), count: 18 }, { squadronId: squadronId(state, 'Hiryu attack unit'), count: 18 }], target: { baseId: 'balboa', what: 'locks', position: { ...world.data.bases.balboa!.position } } })
       until(state, () => flight.attack?.ended !== undefined)
       expect(flight.attack!.sections).toHaveLength(12)

@@ -115,11 +115,59 @@ function fastest(world: World, taskForce: TaskForce): number {
   return taskForce.tows ? Math.min(top, TOW_KNOTS) : top
 }
 
-/** Into the wind as a force would steer it: the course straight into it, and the least speed that gives what is wanted, as far as it can go. */
-export function windCourse(world: World, taskForce: TaskForce, weather: Pick<Weather, 'windFrom' | 'windKnots'>, wanted: number): { heading: number; speedKnots: number; deckKnots: number } {
+/** A course for flight operations: its heading, the speed steamed on it, and the wind over the deck that gives. */
+export interface WindCourse {
+  heading: number
+  speedKnots: number
+  deckKnots: number
+}
+
+/**
+ * A force on a heading for flight operations: the least speed in whole knots that gives the wind wanted over the deck
+ * on it, never slower than it was going nor than steerage way, and no faster than it can go.
+ */
+function courseOn(world: World, taskForce: TaskForce, weather: Pick<Weather, 'windFrom' | 'windKnots'>, wanted: number, heading: number): WindCourse {
   const own = taskForce.route.length > 0 && !taskForce.outOfFuel ? taskForce.speedKnots : 0
-  const speedKnots = Math.min(fastest(world, taskForce), Math.max(own, wanted - weather.windKnots, STEERAGE_KNOTS))
-  return { heading: weather.windFrom, speedKnots, deckKnots: windOverDeck(speedKnots, weather.windFrom, weather) }
+  const along = weather.windKnots * Math.cos(((weather.windFrom - heading) * Math.PI) / 180)
+  const speedKnots = Math.min(fastest(world, taskForce), Math.max(own, Math.ceil(wanted - along - 1e-9), STEERAGE_KNOTS))
+  return { heading, speedKnots, deckKnots: windOverDeck(speedKnots, heading, weather) }
+}
+
+/** Into the wind as a force would steer it: the course straight into it, and the least speed that gives what is wanted, as far as it can go. */
+export function windCourse(world: World, taskForce: TaskForce, weather: Pick<Weather, 'windFrom' | 'windKnots'>, wanted: number): WindCourse {
+  return courseOn(world, taskForce, weather, wanted, weather.windFrom)
+}
+
+/** Headings tried off the wind where land lies straight to windward, in degrees, either side by turns (judgement). */
+export const OFF_WIND_STEP_DEGREES = 10
+export const OFF_WIND_MAX_DEGREES = 70
+/** A force looks this far ahead, in seconds of steaming, for clear water on a course it first takes for flight operations (judgement). */
+const LOOK_AHEAD_SECONDS = 600
+
+/**
+ * The best course for flight operations with clear water ahead for so many seconds: straight into the wind, or where
+ * land lies there the heading off it, out to 70 degrees either side, that gives the most wind over the deck up to what
+ * is wanted, the nearest to the wind among equals. Undefined where none is clear.
+ */
+function clearCourse(world: World, taskForce: TaskForce, weather: Pick<Weather, 'windFrom' | 'windKnots'>, wanted: number, seconds: number): WindCourse | undefined {
+  let best: WindCourse | undefined
+  for (let off = 0; off <= OFF_WIND_MAX_DEGREES; off += OFF_WIND_STEP_DEGREES) {
+    for (const sign of off === 0 ? [1] : [1, -1]) {
+      const course = courseOn(world, taskForce, weather, wanted, (((weather.windFrom + sign * off) % 360) + 360) % 360)
+      // More wind than is wanted is worth nothing: among courses that give it, the nearest the wind is best.
+      if (best && Math.min(course.deckKnots, wanted) <= Math.min(best.deckKnots, wanted) + 1e-9) continue
+      if (windRun(world, taskForce, course.heading, course.speedKnots, seconds).clear) best = course
+    }
+  }
+  return best
+}
+
+/**
+ * The course a force takes for flight operations: the best with ten minutes of clear water ahead, or, hemmed in, the
+ * best with clear water for the next tick's run, which is looked at again each tick. Undefined where there is none.
+ */
+export function flightOpsCourse(world: World, taskForce: TaskForce, weather: Pick<Weather, 'windFrom' | 'windKnots'>, wanted: number, tickSeconds: number): WindCourse | undefined {
+  return clearCourse(world, taskForce, weather, wanted, LOOK_AHEAD_SECONDS) ?? clearCourse(world, taskForce, weather, wanted, tickSeconds)
 }
 
 /** Where a force into the wind would be at the end of a run of so many seconds, and whether the water there is clear. */
@@ -136,9 +184,11 @@ export function whyNoWind(state: SimState, world: World, taskForce: TaskForce, w
   const held = holdsCourse(state, world, taskForce)
   if (held) return held
   const weather = weatherAt(state.seed, state.time, taskForce.position)
-  const course = windCourse(world, taskForce, weather, wanted)
-  if (course.deckKnots < wanted) return `Into the wind at its best speed, ${course.speedKnots} knots, it would make only ${Math.round(course.deckKnots)} knots over the deck.`
-  if (!taskForce.intoWind && !windRun(world, taskForce, course.heading, course.speedKnots, 600).clear) return 'Land lies to windward.'
+  const straight = windCourse(world, taskForce, weather, wanted)
+  if (straight.deckKnots < wanted) return `Into the wind at its best speed, ${straight.speedKnots} knots, it would make only ${Math.round(straight.deckKnots)} knots over the deck.`
+  const best = flightOpsCourse(world, taskForce, weather, wanted, 60)
+  if (!best) return `Land lies to windward, and there is no clear water within ${OFF_WIND_MAX_DEGREES}° of the wind.`
+  if (best.deckKnots < wanted) return `Land lies to windward: the best clear course, ${String(Math.round(best.heading)).padStart(3, '0')}°, gives only ${Math.round(best.deckKnots)} knots over the deck.`
   return undefined
 }
 
@@ -191,11 +241,12 @@ export function turnIntoWind(state: SimState, world: World, seconds: number): vo
       return shipClass?.aircraft.flightDeck ? deckWindKnots(shipClass, need) : 0
     }))
     const weather = weatherAt(state.seed, state.time, taskForce.position)
-    const course = windCourse(world, taskForce, weather, wanted)
     const natural = windOverDeck(taskForce.route.length > 0 && !taskForce.outOfFuel ? taskForce.speedKnots : 0, orderedHeading(taskForce), weather)
-    // A force making the wind on its own course keeps it; one that couldn't get its decks working even into the wind doesn't turn for nothing.
-    const worth = natural < wanted && course.deckKnots > natural && course.deckKnots >= wanted * DECK_WIND_SLOW_SHARE
-    if (!worth || !windRun(world, taskForce, course.heading, course.speedKnots, turned ? seconds : 600).clear) {
+    // A force making the wind on its own course keeps it. Otherwise into the wind, or as near it as clear water allows,
+    // looked at again each tick so a force nearing land takes the next best course; but not for nothing: a course that
+    // wouldn't get its decks working at all is not taken.
+    const course = natural < wanted ? flightOpsCourse(world, taskForce, weather, wanted, seconds) : undefined
+    if (!course || course.deckKnots <= natural || course.deckKnots < wanted * DECK_WIND_SLOW_SHARE) {
       resume(state, world, taskForce)
       continue
     }
