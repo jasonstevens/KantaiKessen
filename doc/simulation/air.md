@@ -62,8 +62,10 @@ Code in `src/sim/air/`; orders in `src/sim/command.ts` (`OrderSearch`, `OrderStr
   flight deck closes it until it is plated over, and fuelled and armed aircraft aboard feed the fire (a Japanese
   hangar counted three times as loaded as an American one). A carrier whose hangars are all ablaze is abandoned.
 - **Raids on bases** wreck aircraft on the ground (0.008 for each bomber that gets through, 0.6 of them at most,
-  and 0.4 of that on a field already bombed that day) and crater the field: at half damage nothing takes off,
-  though aircraft can still land. Half of a field's full damage is repaired in a day.
+  and 0.4 of that on a field already bombed) and crater the field: at half damage nothing takes off,
+  though aircraft can still land. Half of a field's full damage is repaired in a day. A raid's fighters that nothing
+  came up to fight go down and strafe (0.004 for each). They go in section by section ("Raids on bases as they went
+  in" below).
 - **A carrier's room.** A carrier takes aboard a quarter more than the aircraft she was built to carry, parked
   on deck. A flight whose own carrier can't take it lands on another only where she has room; what is past her
   room goes over the side, and a transfer to a carrier without room is refused ("She has no room for them.").
@@ -86,10 +88,10 @@ Code in `src/sim/air/`; orders in `src/sim/command.ts` (`OrderSearch`, `OrderStr
 Not built, or simpler than the plan:
 
 - Anti-submarine patrols, long-range reconnaissance as its own mission, and transfers between homes.
-- An attack on ships at sea goes in section by section over minutes ("Strikes as they went in" below), but each
-  section's run is still one step at its moment, not aircraft by aircraft inside the engagement, so a ship's helm
-  can't comb an air-dropped torpedo and the conn has no part in an air attack. Raids on bases and on ships in harbour
-  are still one step.
+- An attack on ships at sea, or a raid on a base, goes in section by section over minutes ("Strikes as they went
+  in" and "Raids on bases as they went in" below), but each section's run is still one step at its moment, not
+  aircraft by aircraft inside the engagement, so a ship's helm can't comb an air-dropped torpedo and the conn has no
+  part in an air attack.
 - A base's anti-aircraft guns are one figure for every base; `bases/` has none yet. Airfields have no capacity
   or stores.
 - Radar-directed interception is only the warned and unwarned shares above; there is no fighter direction by
@@ -130,7 +132,8 @@ three miles. Now (`src/sim/air/strike.ts`):
   side; level bombers from the way it came.
 - **Claims** (judgement): each section's crews claim its hits and 0.09 more for each aircraft that went in, of its
   own kind (bombs for bombers, torpedoes for torpedo bombers). Until now a strike claimed 0.06 false bomb hits and
-  0.03 false torpedo hits for each aircraft whatever it carried; the sum is the same. Raids on bases keep that.
+  0.03 false torpedo hits for each aircraft whatever it carried; the sum is the same. Raids on ships in harbour keep
+  that ("Raids on bases as they went in" below).
 - **What each side sees** (`src/sim/air/strikeView.ts`): the side that flew the strike sees its own aircraft, the
   fighters that met them, each section's run, the fire it flew through, what it lost and what its crews claim; the
   side it fell on sees the raid come in, its own fighters' fight with what they brought down, and each run at its
@@ -148,10 +151,65 @@ Japan's carrier losses there down from 2.2 to 1.9; with the squadrons going in s
 
 Not built in it:
 
-- Raids on bases and harbours are still one step, and drawn only as the raid.
 - Height plays no part: there is no patrol drawn down to the torpedo bombers, and nothing of the dive bombers
   arriving unseen above it.
 - A ship's helm and the conn take no part in a run.
+
+## Raids on bases as they went in (15 December 2026)
+
+Taken up on the user's order of 15 December 2026 from "Strikes drawn, the rest" (`doc/build-order.md`). Until now a
+raid on a base was one step: the patrol, the base's fire and every bomb at the moment it arrived over it. Now a raid on
+a base's airfield, its canal's locks or the ships in its harbour goes in as a strike on ships at sea does
+(`src/sim/air/strike.ts`, `beginBaseAttack`; the arithmetic in `src/sim/air/attack.ts`, `runOnField`,
+`runOnHarbour`):
+
+- **The base's fighters meet it on the way in.** Once seen coming (`Flight.detected`, as "Raid warning" above) and
+  within 25 miles of the base, the fighters over the base meet it there, all of them warned; a raid never seen is met
+  as it begins its attack by 0.4 of them. The fight's arithmetic is unchanged; where, when and what each side lost are
+  kept (`Flight.met`), the patrol coming out from over the base.
+- **The attack.** Within three miles of the base the raid begins its attack and stays over it. Each squadron goes in
+  by sections of three, each at its own moment (`RELEASE`, as at sea) and from its own bearing, the squadrons side by
+  side. Over a field or a harbour every section comes from the way the raid came: dive bombers spread 20 degrees either
+  side of it, level bombers along it. A torpedo bomber carries bombs and bombs from height: ships lying in harbour
+  are bombed, not torpedoed, as they were when a raid was one step. A section's run is worked out when its moment
+  comes, at what is there then, with the arithmetic of "Attacks" and "Raids on bases" above unchanged, split by
+  section:
+  - *On the field:* each section flies through the base's fire (the one constant figure, until bases have their guns
+    in the data: `doc/build-order.md`, "Bases' own anti-aircraft guns"), then wrecks aircraft on the ground, from those
+    still on it, and craters the field by the bombers left to it. The cap of 0.6 of a squadron is on each section.
+    Whether the field's aircraft are dispersed (0.4) is settled as the raid's first bombs fall: by bombs before them,
+    not by its own.
+  - *Strafing:* the raid's fighters go down on the field in sections of three when none of the base's came up to meet
+    them, from 200 seconds after the raid arrives, 20 seconds apart (judgement, UNSURE), and take no losses to the
+    base's fire, as when a raid was one step.
+  - *The locks:* each section of bombers through the base's fire has its chance of hits on a gate or a lock wall; the
+    hits shut the canal as the raid leaves.
+  - *Ships in harbour:* each section goes for a ship lying there by her worth, through her guns, a share of her
+    neighbours' and a share of the base's, through the damage model; between runs their fires burn and their damage
+    control works, as at sea.
+- **Claims** (judgement): a section on ships in harbour claims its hits, and 0.06 false bomb hits and 0.03 false
+  torpedo hits for each of its aircraft that went in, whatever it carried, each rounded by chance for that section;
+  what a raid claims is what its sections claim, so its total is the same as when the raid claimed 0.06 and 0.03 for
+  each aircraft at once. A section on a field claims the aircraft it wrecked and four in ten more, as the raid did.
+  Hits on the locks are claimed as they are.
+- Once every section is through, or no ship is left afloat in the harbour, the raid turns for home and both sides'
+  reports go out, worded as before.
+- **What each side sees** (`src/sim/air/strikeView.ts`): the side that flew it sees each section's run, the fire it
+  flew through, what it lost and what its crews claim (on a field, the aircraft they claim to have wrecked); the side
+  raided sees the raid come in, its own fighters' fight with what they brought down, and each run at its base and
+  ships with what they truly took. A raid over its base is in sight whether or not it was reported.
+- The state's shape changed (a raid's attack kept with its base and what it went for, and its runs on a field), so
+  `STATE_FORMAT` is 27 (26 is left to carriers turning into the wind, built alongside) and older saves are refused.
+
+On the four air benches, 200 seeds each against 200 before (`doc/verification.md`, "Raids on bases as they went
+in"), every figure is within a seed's spread of what it was. On raids on Midway alone, a raid wrecks about an eighth
+fewer aircraft on the ground than it did: the island's aircraft go on taking off in the minutes the raid takes, and
+those in the air are not on the field.
+
+Not built in it:
+
+- The field is where the base is: a base has no position for its airfield apart from its harbour's, so the bombs
+  fall about it (at Midway the strip on Eastern Island was a mile and a half east).
 
 ## Seaplanes, tenders and transfers (with step 3b)
 

@@ -6,8 +6,7 @@ import type { Side } from '../unit/taskForce.ts'
 import { type Position, bearingDegrees, destination, distanceNmi } from '../world/geometry.ts'
 import { lightAt } from '../world/sky.ts'
 import { weatherAt } from '../world/weather.ts'
-import { attackBase } from './attack.ts'
-import { ATTACK_NMI, approach, beginAttack, stepAttack } from './strike.ts'
+import { ATTACK_NMI, approach, beginAttack, beginBaseAttack, stepAttack } from './strike.ts'
 import { type HomeInfo, available, cannotOperate, flightCount, fromWater, homeFields, homeInfo, homeKey, isAirborne, partsOf, squadronOf } from './squadrons.ts'
 import type { AirMission, Flight, FlightPart, FlightTarget, Home } from './types.ts'
 
@@ -470,18 +469,16 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
         return
       }
       if (target.baseId !== undefined) {
-        if (fly(flight, target.position, seconds)) {
-          attackBase(state, world, flight, target.baseId, target.what ?? 'airfield')
-          flight.armed = false
-          turnHome(flight)
-        }
+        // Met by the base's fighters on the way in once it is seen coming; then in to attack (`strike.ts`).
+        approach(state, world, flight, target.position)
+        if (fly(flight, target.position, seconds) || distanceNmi(flight.position, target.position) < ATTACK_NMI) beginBaseAttack(state, world, flight, target.baseId, target.what ?? 'airfield')
         return
       }
       // Against ships: make for whatever of the enemy is in sight, else for where they were said to be.
       const found = sighted(state, flight)
       if (found) {
         // Met by the force's fighters on the way in once it is seen coming; then in to attack (`strike.ts`).
-        approach(state, world, flight, found)
+        approach(state, world, flight, found.position)
         if (fly(flight, found.position, seconds) || distanceNmi(flight.position, found.position) < ATTACK_NMI) beginAttack(state, world, flight, found)
         return
       }

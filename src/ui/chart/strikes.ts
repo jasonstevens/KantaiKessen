@@ -6,8 +6,9 @@ import { type ChartView, project } from './projection.ts'
 
 /**
  * Strikes drawn as they go (`doc/interface.md`, "Strikes drawn"): the aircraft taking off and forming up over their
- * carrier, the strike out along its track, the fighters meeting it, each section's run through the flak to its
- * release, the bombs and torpedoes striking, and the way home. Everything here is what the view gives the side: its
+ * carrier or field, the strike out along its track, the fighters meeting it, each section's run through the flak to
+ * its release, the bombs and torpedoes striking (on ships at sea, on ships in harbour, or on an airfield, its aircraft
+ * left burning on the ground), and the way home. Everything here is what the view gives the side: its
  * own strikes, and an enemy's as its radar, fighters and ships saw it. The times and places of the runs are the
  * simulation's (`src/sim/air/strike.ts`); how each run is drawn about them (where a section starts its dive, how long
  * a fight swirls) is for the eye only, and nothing in the war reads it.
@@ -22,6 +23,8 @@ export const DETAIL_PER_NMI = 2
 /** How long a bomb's or a torpedo's burst and its smoke stay drawn. */
 const BURST_SECONDS = 45
 const SMOKE_SECONDS = 150
+/** Aircraft wrecked on the ground burn this long. */
+export const BURNING_SECONDS = 600
 /** An aircraft shot down falls for this long. */
 const FALL_SECONDS = 25
 
@@ -33,7 +36,15 @@ const RUNS = {
   torpedo: { startNmi: 3, releaseNmi: 0.6, seconds: 120, running: 55 },
   // One pass in formation over her from four miles.
   level: { startNmi: 4, releaseNmi: 0, seconds: 100 },
+  // Fighters strafing a field: down low from two and a half miles, firing across it.
+  strafe: { startNmi: 2.5, releaseNmi: 0, seconds: 40 },
 } as const
+
+/** What a raid's sections go in against: ships at sea, ships in harbour, or a field or a canal's locks ashore. */
+type Ground = 'harbour' | 'land' | 'sea'
+
+/** How far round a base's position a raid's sections are spread: over its harbour, or across its field. */
+const SPREAD_NMI: Record<Ground, number> = { harbour: 0.3, land: 0.4, sea: 0 }
 
 export type StrikeFigure =
   /** A formation, drawn as a few aircraft in a vee with its count beside it; `far`, only with the chart too far out to see its runs. */
@@ -46,6 +57,8 @@ export type StrikeFigure =
   | { kind: 'flak'; position: Position; age: number; heavy: boolean }
   | { kind: 'splash'; position: Position; age: number }
   | { kind: 'hit'; position: Position; age: number }
+  /** An aircraft wrecked on the ground, burning. */
+  | { kind: 'burning'; position: Position; age: number }
   | { kind: 'torpedo'; from: Position; to: Position; own: boolean }
   | { kind: 'tracer'; from: Position; to: Position; own: boolean }
 
@@ -56,6 +69,8 @@ export interface StrikeInput {
   flights: readonly FlightView[]
   raids: readonly RaidView[]
   taskForces: readonly TaskForceView[]
+  /** Where the side's own ships lying in a harbour under a raid are drawn, by ship (`berths.ts`), so its runs on them go in on them. */
+  berths?: ReadonlyMap<string, Position>
 }
 
 /** A number from 0 to 1 that is always the same for the same seed: for where the eye's details fall, never for the war. */
@@ -104,12 +119,17 @@ function fight(figures: StrikeFigure[], met: MeetingView, now: number, ownStrike
  * came of it only from then: until then the flak is drawn light, and none are seen to fall; from then it is drawn as
  * thick as the fire the model weighed, those it brought down fall as the section pulls away, and the hits show.
  */
-function run(figures: StrikeFigure[], section: SectionView, centre: Position, now: number, ownStrike: boolean, seed: number): void {
+function run(figures: StrikeFigure[], section: SectionView, centre: Position, now: number, ownStrike: boolean, seed: number, ground: Ground, berths: ReadonlyMap<string, Position> | undefined): void {
   const shape = RUNS[section.kind]
-  const target = section.position ?? centre
+  // Over a base each section goes for its own part of the harbour or the field: at a ship of the side's own lying
+  // there, where she is drawn at her berth.
+  const spread = SPREAD_NMI[ground]
+  const aim = section.position ?? centre
+  const berth = section.shipId === undefined ? undefined : berths?.get(section.shipId)
+  const target = berth ?? (spread > 0 ? destination(aim, scatter(seed + 5) * 360, spread * Math.sqrt(scatter(seed + 6))) : aim)
   const begins = section.at - shape.seconds
   const lets = section.kind === 'torpedo' ? section.at - RUNS.torpedo.running : section.at
-  if (now < begins || now > section.at + SMOKE_SECONDS) return
+  if (now < begins || now > section.at + (ground === 'land' ? BURNING_SECONDS : SMOKE_SECONDS)) return
   const known = section.position !== undefined && now >= section.at
   const start = destination(target, section.from, shape.startNmi)
   const release = shape.releaseNmi > 0 ? destination(target, section.from, shape.releaseNmi) : target
@@ -124,8 +144,17 @@ function run(figures: StrikeFigure[], section: SectionView, centre: Position, no
     const bursts = known ? Math.max(1, Math.min(24, Math.round((section.fire ?? 0) / 5))) : 4
     for (let burst = 0; burst < bursts; burst++) {
       const flick = Math.floor(now / 2) * 31 + burst
-      const age = (((now / 2) % 1) + scatter(seed + flick)) % 1
+      // The war's times are before 1970, below nought: the fraction is taken so it is never negative.
+      const phase = now / 2 + scatter(seed + flick)
+      const age = phase - Math.floor(phase)
       figures.push({ kind: 'flak', position: destination(at, scatter(seed + flick + 1) * 360, scatter(seed + flick + 2) * 0.6), age, heavy: section.kind === 'level' || scatter(seed + flick + 3) < 0.5 })
+    }
+    // Strafing fighters fire ahead of them across the field as they come.
+    if (section.kind === 'strafe' && now >= begins + shape.seconds / 3 && now < section.at) {
+      for (let plane = 0; plane < left; plane++) {
+        const from = destination(at, inbound + 90, (plane - (left - 1) / 2) * 0.12)
+        figures.push({ kind: 'tracer', from, to: destination(from, inbound, 0.3 + scatter(seed + Math.floor(now) + plane) * 0.2), own: ownStrike })
+      }
     }
   }
   // Those the flak brought down, one after another as the section pulls away.
@@ -145,6 +174,13 @@ function run(figures: StrikeFigure[], section: SectionView, centre: Position, no
   }
   // What they drop strikes at the section's moment, once the view has it: hits, and the rest wide.
   if (!known) return
+  if (ground === 'land' && section.wrecked !== undefined) {
+    // On a field every bomb bursts ashore, and the aircraft they or the strafing wrecked burn where they stood.
+    if (section.kind !== 'strafe' && now - section.at <= SMOKE_SECONDS) for (let each = 0; each < Math.min(Math.max(0, section.count - downed), 6); each++) figures.push({ kind: 'hit', position: destination(target, scatter(seed + 50 + each) * 360, 0.05 + scatter(seed + 60 + each) * 0.25), age: (now - section.at) / SMOKE_SECONDS })
+    for (let each = 0; each < Math.min(section.wrecked, 8); each++) figures.push({ kind: 'burning', position: destination(target, scatter(seed + 90 + each) * 360, 0.05 + scatter(seed + 100 + each) * 0.3), age: (now - section.at) / BURNING_SECONDS })
+    return
+  }
+  if (now > section.at + SMOKE_SECONDS) return
   const age = (now - section.at) / SMOKE_SECONDS
   const hits = section.hits ?? 0
   const wide = Math.max(0, Math.min(6, section.count - downed - hits))
@@ -160,12 +196,19 @@ function interpolateNmi(from: Position, to: Position, share: number): Position {
   return nmi < 1e-6 ? from : destination(from, bearingDegrees(from, to), nmi * Math.max(0, Math.min(1, share)))
 }
 
-/** A strike's attack, while it is drawn: its escort over the force and each section's run. */
-function attackFigures(figures: StrikeFigure[], attack: AttackView, centre: Position, now: number, ownStrike: boolean, escorts: number, seed: number): void {
+/** What an attack went in against, for how its runs are drawn. */
+function groundOf(attack: AttackView): Ground {
+  if (!attack.base) return 'sea'
+  return attack.base.what === 'airfield' ? 'land' : 'harbour'
+}
+
+/** A strike's attack, while it is drawn: its escort over the force or the base, and each section's run. */
+function attackFigures(figures: StrikeFigure[], attack: AttackView, centre: Position, now: number, ownStrike: boolean, escorts: number, seed: number, berths?: ReadonlyMap<string, Position>): void {
+  const ground = groundOf(attack)
   const last = Math.max(attack.began, ...attack.sections.map(section => section.at))
-  if (now < attack.began - 60 || now > last + SMOKE_SECONDS) return
+  if (now < attack.began - 60 || now > last + (ground === 'land' ? BURNING_SECONDS : SMOKE_SECONDS)) return
   if (escorts > 0 && (attack.ended === undefined || now < attack.ended)) figures.push({ kind: 'orbit', centre, radiusNmi: 2, count: Math.min(escorts, 8), angle: ((now - attack.began) / 40) * Math.PI, own: ownStrike })
-  attack.sections.forEach((section, index) => run(figures, section, centre, now, ownStrike, seed + index * 97))
+  attack.sections.forEach((section, index) => run(figures, section, centre, now, ownStrike, seed + index * 97, ground, berths))
 }
 
 /** Everything of the side's strikes and the raids on it to draw at a moment. */
@@ -203,8 +246,8 @@ export function strikeFigures(input: StrikeInput): StrikeFigure[] {
     const seed = raid.id * 1013
     if (raid.met) fight(figures, raid.met, input.now, false, seed)
     const force = raid.attack?.taskForceId === undefined ? undefined : input.taskForces.find(taskForce => taskForce.id === raid.attack?.taskForceId)
-    const centre = force?.position ?? raid.position
-    if (raid.attack) attackFigures(figures, raid.attack, centre, input.now, false, 0, seed)
+    const centre = force?.position ?? raid.attack?.base?.position ?? raid.position
+    if (raid.attack) attackFigures(figures, raid.attack, centre, input.now, false, 0, seed, input.berths)
     const over = raid.attack !== undefined && raid.attack.ended === undefined
     figures.push({ kind: 'group', position: over ? centre : raid.position, heading: raid.heading, count: raid.aircraft, own: false, label: `About ${raid.aircraft}`, ...(over && { far: true }) })
   }
@@ -277,6 +320,30 @@ export function drawStrikeFigures(context: CanvasRenderingContext2D, view: Chart
     switch (figure.kind) {
       case 'track':
         break
+      case 'burning': {
+        const at = project(view, figure.position)
+        if (!at) break
+        const grow = Math.max(1, Math.min(3, perNmi / 40))
+        if (!detail) {
+          // Further out, a field's fires are a glow among its smoke.
+          context.beginPath()
+          context.arc(at.x, at.y, 2.5, 0, Math.PI * 2)
+          context.fillStyle = `${COLOURS.hit}${0.7 * (1 - figure.age)})`
+          context.fill()
+          break
+        }
+        // Flame at the foot of a column of smoke leaning away downwind, both dying down.
+        const flicker = 0.75 + 0.25 * Math.sin(figure.age * 400)
+        context.beginPath()
+        context.arc(at.x + 5 * grow, at.y - 7 * grow, (3 + 4 * figure.age) * grow, 0, Math.PI * 2)
+        context.fillStyle = `${COLOURS.smoke}${0.5 * (1 - figure.age)})`
+        context.fill()
+        context.beginPath()
+        context.arc(at.x, at.y, 2.2 * grow * flicker, 0, Math.PI * 2)
+        context.fillStyle = `${COLOURS.hit}${(1 - figure.age) * 0.95})`
+        context.fill()
+        break
+      }
       case 'flak':
       case 'splash':
       case 'hit': {

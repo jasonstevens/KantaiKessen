@@ -148,6 +148,33 @@ on average.
   control has the time between hits.
 - The 30-seed runs above were run again on the code before the change and matched to the last figure.
 
+### Raids on bases as they went in (15 December 2026)
+
+The four benches, 200 seeds each, on the code before and after raids on bases went in section by section
+(`doc/simulation/air.md`, "Raids on bases as they went in"). Each cell is before and after, a seed on average; the
+spread is one seed's standard deviation, after.
+
+| Bench | Side | Carriers lost (sunk and abandoned) | Aircraft lost | Bomb hits taken |
+| --- | --- | --- | --- | --- |
+| Midway | Japan | 2.10, 2.18 (spread 1.2) | 174, 183 (51) | 22.9, 24.6 (12.2) |
+| Midway | Allies | 0.45, 0.40 (0.5) | 94, 95 (39) | 5.3, 4.3 (4.8) |
+| Santa Cruz | Japan | 0.29, 0.29 | 88, 88 | 5.9, 5.9 |
+| Santa Cruz | Allies | 0.47, 0.47 | 82, 82 | 9.1, 9.1 |
+| Eastern Solomons | Allies | 0.42, 0.43 (0.5) | 40, 38 (39) | 6.0, 5.9 (7.6) |
+| Eastern Solomons | Japan | 0.45, 0.42 (0.8) | 48, 49 (41) | 3.5, 3.1 (5.9) |
+| Coral Sea | Allies | 0.15, 0.17 (0.5) | 26, 23 (38) | 13.2, 13.7 (4.3) |
+| Coral Sea | Japan | 0.29, 0.32 (0.5) | 22, 22 (12) | 7.4, 7.4 (9.0) |
+
+- Every figure moved by much less than a seed's spread, and none by more than two standard errors of its mean. Santa
+  Cruz has no raid on a base in it and is the same to the last figure.
+- Raids on Midway alone (Akagi's and Kaga's dive bombers and Soryu's and Hiryu's attack units with their escorts,
+  four raids on the island, its own fighters up or not; 200 seeds): with its fighters up, 10.8 aircraft wrecked on the
+  ground before and 9.5 after (a seed's spread 1.9 and 2.8), the raids losing 6.5 and 6.5 and the fighters 7.5 and
+  7.6; with none up, the escorts strafing, 12.3 and 12.0; on eight cruisers and destroyers in its harbour, 9.7 and 9.9
+  bomb hits, 0.17 and 0.17 sunk, 13.7 and 13.8 bomb hits and 2.2 and 2.0 torpedo hits claimed. With every section
+  put at the raid's first moment the field loses 9.8: most of what it no longer loses is aircraft that get off it in
+  the minutes the raid now takes.
+
 ### Coral Sea, Eastern Solomons and Santa Cruz (set up 5 December 2026)
 
 Each from dawn with the air groups of the day, each side's staff flying it. Thirty seeds.

@@ -1,14 +1,15 @@
 import type { SimTime } from '../core/clock.ts'
 import type { SimState, World } from '../state.ts'
 import type { TaskForce } from '../unit/taskForce.ts'
-import { bearingDegrees, distanceNmi } from '../world/geometry.ts'
+import { type Position, bearingDegrees, distanceNmi } from '../world/geometry.ts'
 import { weatherAt } from '../world/weather.ts'
-import { type AttackResult, CAP_COVER_NMI, addRun, divedAway, meetRaid, planSections, reportAttack, runSection, shipTargets } from './attack.ts'
-import { chance, flightCount } from './squadrons.ts'
-import type { AttackKind, Flight } from './types.ts'
+import { type AttackResult, CAP_COVER_NMI, addRun, bombsOnField, divedAway, harbourTargets, meetRaid, planSections, reportAttack, reportBaseAttack, runOnField, runOnHarbour, runSection, shipTargets } from './attack.ts'
+import { chance, flightCount, partsOf } from './squadrons.ts'
+import type { AttackKind, AttackSection, Flight } from './types.ts'
 
 /**
- * A strike on ships at sea, followed as it went in (`doc/simulation/air.md`, "Strikes as they went in"): the target's
+ * A strike on ships at sea, or a raid on a base's airfield, its canal's locks or the ships in its harbour, followed as
+ * it went in (`doc/simulation/air.md`, "Strikes as they went in" and "Raids on bases as they went in"): the target's
  * fighter patrol meets it on the way in, then it goes in section by section over the next minutes, each section at
  * its own moment and from its own bearing, until the last is through and it turns for home. The arithmetic of each
  * part is `attack.ts`'s; this file gives it its timeline and its places.
@@ -29,6 +30,8 @@ export const ATTACK_NMI = 3
 export const RELEASE: Record<AttackKind, { first: number; apart: number }> = {
   dive: { first: 120, apart: 30 },
   level: { first: 150, apart: 15 },
+  // A raid's fighters with nothing to fight go down on the field once the bombers have begun (judgement, UNSURE).
+  strafe: { first: 200, apart: 20 },
   torpedo: { first: 180, apart: 40 },
 }
 
@@ -49,10 +52,10 @@ const FALSE_CLAIMS = 0.09
  * patrol meets it. A raid not seen in time is met only as it begins its attack, by the share of the patrol that
  * happens to be placed for it.
  */
-export function approach(state: SimState, world: World, flight: Flight, taskForce: TaskForce): void {
+export function approach(state: SimState, world: World, flight: Flight, over: Position): void {
   if (flight.met || !flight.armed || flight.detected === undefined) return
-  if (distanceNmi(flight.position, taskForce.position) > CAP_COVER_NMI) return
-  flight.met = meetRaid(state, world, flight, taskForce)
+  if (distanceNmi(flight.position, over) > CAP_COVER_NMI) return
+  flight.met = meetRaid(state, world, flight, over)
 }
 
 /** The strike has reached the force: the patrol meets it now if it hasn't yet, and its sections are told off for their runs. */
@@ -63,7 +66,7 @@ export function beginAttack(state: SimState, world: World, flight: Flight, taskF
     return
   }
   const before = flightCount(flight) + (flight.met?.raidLost ?? 0)
-  flight.met ??= meetRaid(state, world, flight, taskForce)
+  flight.met ??= meetRaid(state, world, flight, taskForce.position)
   const began = state.time
   const from = bearingDegrees(taskForce.position, flight.position)
   const way = Number.isFinite(from) ? from : 0
@@ -71,6 +74,48 @@ export function beginAttack(state: SimState, world: World, flight: Flight, taskF
   flight.attack = { taskForceId: taskForce.id, began, approach: way, before, sections }
   flight.phase = 'attacking'
   stepAttack(state, world, flight)
+}
+
+/**
+ * A raid has reached the base it was sent against: the base's patrol meets it now if it hasn't yet, and its sections
+ * are told off for their runs: on the ships lying there, or on the field or the locks, its fighters strafing the field
+ * if none came up to fight them.
+ */
+export function beginBaseAttack(state: SimState, world: World, flight: Flight, baseId: string, what: 'airfield' | 'locks' | 'ships'): void {
+  const base = state.bases.find(candidate => candidate.id === baseId)
+  const record = world.data.bases[baseId]
+  if (!base || !record || base.side === flight.side) {
+    flight.armed = false
+    turnHomeAfter(flight)
+    return
+  }
+  const before = flightCount(flight) + (flight.met?.raidLost ?? 0)
+  const met = (flight.met ??= meetRaid(state, world, flight, record.position))
+  const began = state.time
+  const from = bearingDegrees(record.position, flight.position)
+  const way = Number.isFinite(from) ? from : 0
+  const at = (kind: AttackKind, nth: number): { at: SimTime; from: number } => ({ at: releaseTime(began, kind, nth), from: comesInFrom(kind, nth, way, 0) })
+  let sections: AttackSection[]
+  if (what === 'ships') sections = harbourTargets(state, world, flight, baseId).length === 0 ? [] : planSections(state, world, flight, true, at)
+  else {
+    sections = planSections(state, world, flight, true, at).filter(section => bombsOnField(state, world, flight, section.part))
+    if (what === 'airfield' && met.engaged === 0) sections.push(...strafing(state, world, flight, at))
+  }
+  flight.position = { ...record.position }
+  flight.attack = { baseId, what, began, approach: way, before, sections }
+  flight.phase = 'attacking'
+  stepAttack(state, world, flight)
+}
+
+/** A raid's fighters with nothing to fight over a field go down and strafe it, in sections of three. */
+function strafing(state: SimState, world: World, flight: Flight, at: (kind: AttackKind, nth: number) => { at: SimTime; from: number }): AttackSection[] {
+  const sections: AttackSection[] = []
+  for (const part of partsOf(state, world, flight)) {
+    if (part.aircraft.role !== 'fighter') continue
+    let nth = 0
+    for (let left = part.count; left > 0; left -= 3) sections.push({ part: part.index, count: Math.min(3, left), kind: 'strafe', ...at('strafe', nth++) })
+  }
+  return sections
 }
 
 /** When a section of a kind strikes: the first of its kind after the time it takes to get placed, the rest after it. */
@@ -81,14 +126,18 @@ export function releaseTime(began: SimTime, kind: AttackKind, nth: number): SimT
 /** The bearing from the target a section comes in on. */
 export function comesInFrom(kind: AttackKind, nth: number, approachBearing: number, heading: number): number {
   if (kind === 'torpedo') return (heading + (nth % 2 === 0 ? TORPEDO_BOW_DEGREES : -TORPEDO_BOW_DEGREES) + 360) % 360
-  if (kind === 'dive') return (approachBearing + ((nth % 3) - 1) * DIVE_SPREAD_DEGREES + 360) % 360
+  if (kind === 'dive' || kind === 'strafe') return (approachBearing + ((nth % 3) - 1) * DIVE_SPREAD_DEGREES + 360) % 360
   return approachBearing
 }
 
-/** Over the force: each section whose moment has come goes in, and once the last is through the strike turns for home. */
+/** Over the force or the base: each section whose moment has come goes in, and once the last is through the strike turns for home. */
 export function stepAttack(state: SimState, world: World, flight: Flight): void {
   const attack = flight.attack
   if (!attack || attack.ended !== undefined) return
+  if (attack.baseId !== undefined) {
+    stepBaseAttack(state, world, flight, attack.baseId, attack.what ?? 'airfield')
+    return
+  }
   const taskForce = state.taskForces.find(candidate => candidate.id === attack.taskForceId)
   if (taskForce) flight.position = { ...taskForce.position }
   const due = attack.sections.filter(section => !section.run && section.at <= state.time).sort((a, b) => a.at - b.at)
@@ -107,6 +156,43 @@ export function stepAttack(state: SimState, world: World, flight: Flight): void 
   const waiting = attack.sections.some(section => !section.run && section.at > state.time)
   if (taskForce && waiting && shipTargets(state, world, taskForce).some(target => !target.ship.sunk)) return
   finishAttack(state, world, flight, taskForce)
+}
+
+/** Over a base: each section whose moment has come goes in, at what is there then; once the last is through, home. */
+function stepBaseAttack(state: SimState, world: World, flight: Flight, baseId: string, what: 'airfield' | 'locks' | 'ships'): void {
+  const attack = flight.attack
+  const base = state.bases.find(candidate => candidate.id === baseId)
+  const record = world.data.bases[baseId]
+  if (!attack) return
+  const held = base !== undefined && record !== undefined && base.side !== flight.side
+  if (held) flight.position = { ...record.position }
+  const due = attack.sections.filter(section => !section.run && section.at <= state.time).sort((a, b) => a.at - b.at)
+  const harried = flight.met?.harried ?? false
+  if (held && due.length > 0) {
+    if (what === 'ships') {
+      // The ships as they are now, and the cloud over the harbour.
+      const targets = harbourTargets(state, world, flight, baseId)
+      const weather = weatherAt(state.seed, state.time, record.position)
+      for (const section of due) {
+        const run = runOnHarbour(state, world, flight, section, targets, harried, weather)
+        if (run) section.run = run
+      }
+    } else {
+      // A field bombed before this raid's first bombs fell has its aircraft dispersed and in pens.
+      attack.dispersed ??= base.bombed !== undefined
+      for (const section of due) {
+        const run = runOnField(state, world, flight, section, baseId, what, harried, attack.dispersed)
+        if (run) section.run = run
+      }
+    }
+  }
+  const waiting = attack.sections.some(section => !section.run && section.at > state.time)
+  if (held && waiting && (what !== 'ships' || harbourTargets(state, world, flight, baseId).length > 0)) return
+  attack.ended = state.time
+  if (held) reportBaseAttack(state, world, flight, baseId, what, attack.sections, attack.before, flight.met)
+  else flight.report = 'The base it went for had changed hands.'
+  flight.armed = false
+  turnHomeAfter(flight)
 }
 
 /** The last section is through: the reports go out and the strike turns for home. */

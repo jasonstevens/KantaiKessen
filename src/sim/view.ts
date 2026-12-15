@@ -221,7 +221,7 @@ export interface RaidView {
   aircraft: number
   /** Its speed as plotted, so the chart can carry it on between views. */
   knots: number
-  /** Its fight with the side's own fighters on its way in, and its attack on the side's ships (`air/strikeView.ts`). */
+  /** Its fight with the side's own fighters on its way in, and its attack on the side's ships or base (`air/strikeView.ts`). */
   met?: MeetingView
   attack?: AttackView
 }
@@ -1141,7 +1141,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         ...(flight.phaseEnds !== undefined && (flight.phase === 'arming' || flight.phase === 'ready' || flight.phase === 'formingUp') && { phaseEnds: flight.phaseEnds }),
         ...(flight.departed && { departed: { position: { ...flight.departed.position }, time: flight.departed.time } }),
         ...(flight.met && { met: ownMeeting(flight) }),
-        ...(flight.attack && { attack: ownAttack(state, flight) }),
+        ...(flight.attack && { attack: ownAttack(state, world, flight) }),
       }]
     }),
     // The enemy's aircraft only while they are on the plot, and only as many as could be told.
@@ -1153,7 +1153,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
       aircraft: Math.max(1, Math.round(flightCount(flight) * (0.8 + 0.4 * ((flight.id % 7) / 6)))),
       knots: flight.knots,
       ...(flight.met && { met: theirMeeting(flight) }),
-      ...(flight.attack && { attack: theirAttack(flight, side) }),
+      ...(flight.attack && { attack: theirAttack(world, flight, side) }),
     })),
     airOrders: [...new Map(state.squadrons.filter(squadron => squadron.side === side).map(squadron => [homeKey(squadron.home), squadron.home])).values()].map(home => ({ home: { ...home }, cap: state.airOrders.find(order => homeKey(order.home) === homeKey(home))?.cap ?? 0, staff: staffRuns(state, home, side) })),
     war: standing(state, world, side),

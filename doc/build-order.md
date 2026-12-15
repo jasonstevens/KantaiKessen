@@ -252,11 +252,11 @@ Nimitz, with traits, strain and a service record.
   session's suggestion is the globe only), and sea ice, which the session suggested leaving out. The north (70°N
   and its cap) was not asked about.
 - **Strikes drawn, the rest** (after "Strikes drawn", 12 December 2026; the builder's list, for the user to order):
-  raids on bases and harbours going in section by section and drawn as they go, as strikes on ships at sea now are;
   height as a part of the model (a patrol drawn down to the torpedo bombers, dive bombers unseen above it), and the
   patrol drawn low or high with it; a ship's helm combing a torpedo inside a run; carriers turning into the wind.
   Taken up 15 December 2026, by the user's order: carriers turning into the wind, and raids on bases and harbours
-  section by section; height and the helm combing a torpedo stay here.
+  section by section (built 15 December 2026: `doc/simulation/air.md`, "Raids on bases as they went in"); height and
+  the helm combing a torpedo stay here.
 - **Bases' own anti-aircraft guns** (the user's call, 15 December 2026, on raids on bases going in section by section:
   "Keep the constant figure and add it to the backlog to get the real data."). A base's anti-aircraft fire is one
   figure for every base (`doc/simulation/air.md`, "Not built, or simpler than the plan"); raids on bases and harbours
@@ -359,6 +359,12 @@ this list when it is fixed.
     minutes (`doc/simulation/air.md`, "Strikes as they went in"; `STATE_FORMAT` 16), and the chart draws it taking
     off, forming up, out, the fight, each run through the flak and home, with "Watch" to follow it with the clock
     slowed (`doc/interface.md`, "Strikes drawn"). Next: "Strikes drawn, the rest" under "Roadmapped for later".
+  - **Raids on bases as they went in (15 December 2026).** A raid on a base's airfield, its canal's locks or the
+    ships in its harbour is met by the base's fighters on its way in and goes in section by section over minutes, as
+    strikes at sea do, its fighters strafing a field when none came up to meet them (`doc/simulation/air.md`, "Raids
+    on bases as they went in"; `STATE_FORMAT` 27), and the chart draws it, its bombs bursting on the field, aircraft
+    burning on the ground and its runs on ships at their berths, with "Watch" from its carrier or its alert
+    (`doc/interface.md`, "Strikes drawn").
 - **Step 8, submarines, logistics and land:** done, as far as each area's "As built (step 8)" says, with
   rebuilds as an order (7 December 2026; `doc/simulation/logistics.md`)
   (`doc/simulation/logistics.md`, `submarines.md`, `land.md`). Bases hold oil, supplies, merchant ships and

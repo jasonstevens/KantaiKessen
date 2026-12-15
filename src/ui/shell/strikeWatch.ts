@@ -42,11 +42,13 @@ function attackStatus(attack: AttackView, own: boolean, time: number): string {
   const sections = attack.sections.length
   const gone = attack.sections.filter(section => section.position !== undefined)
   const hits = gone.reduce((sum, section) => sum + (section.hits ?? 0), 0)
+  const wrecked = gone.reduce((sum, section) => sum + (section.wrecked ?? 0), 0)
   const downed = gone.reduce((sum, section) => sum + (section.downed ?? 0), 0)
   if (sections === 0) return 'over the target'
   if (gone.length === 0) return `${plural(sections, 'section')} going in`
   const run = `${gone.length} of ${plural(sections, 'section')} in`
-  const struck = own ? `${plural(hits, 'hit')} claimed` : plural(hits, 'hit')
+  const field = attack.base?.what === 'airfield'
+  const struck = field ? `${plural(wrecked, 'aircraft', 'aircraft')} ${own ? 'claimed' : 'wrecked'} on the ground` : own ? `${plural(hits, 'hit')} claimed` : plural(hits, 'hit')
   const lost = own ? `${downed} lost to flak` : `${downed} shot down`
   return `${attack.ended !== undefined && attack.ended <= time ? 'attack over' : run}: ${struck}, ${lost}`
 }
@@ -54,19 +56,21 @@ function attackStatus(attack: AttackView, own: boolean, time: number): string {
 function ownStatus(flight: FlightView, time: number): string {
   if (flight.attack && flight.phase !== 'returning') return attackStatus(flight.attack, true, time)
   if (flight.attack) return `returning: ${attackStatus(flight.attack, true, time)}`
-  if (flight.met && time - flight.met.time < 600) return `met by ${plural(flight.met.engaged, 'fighter')}, ${flight.met.lost} lost`
+  if (flight.met && flight.met.engaged > 0 && time - flight.met.time < 600) return `met by ${plural(flight.met.engaged, 'fighter')}, ${flight.met.lost} lost`
   if (flight.phase === 'outbound' && flight.target) return `outbound, ${Math.round(distanceNmi(flight.position, flight.target.position))} nmi to go`
   if (flight.phase === 'launching') return `taking off, ${flight.launched ?? 0} of ${flight.aircraft} off`
   return PHASE_LABELS[flight.phase]
 }
 
-/** The nearest of the side's task forces to a place, and how far. */
+/** The nearest of the side's task forces and bases to a place, and how far. */
 function nearestForce(view: SideView, position: Position): { name: string; nmi: number } | undefined {
   let best: { name: string; nmi: number } | undefined
-  for (const taskForce of view.taskForces) {
-    const nmi = distanceNmi(taskForce.position, position)
-    if (!best || nmi < best.nmi) best = { name: taskForce.name, nmi }
+  const offer = (name: string, at: Position): void => {
+    const nmi = distanceNmi(at, position)
+    if (!best || nmi < best.nmi) best = { name, nmi }
   }
+  for (const taskForce of view.taskForces) offer(taskForce.name, taskForce.position)
+  for (const base of view.bases) if (base.side === view.side) offer(base.name, base.position)
   return best
 }
 
@@ -81,9 +85,12 @@ export function watchedStrike(view: SideView, watched: Watched): WatchedStrike |
   const raid: RaidView | undefined = view.raids.find(each => each.id === watched.id)
   if (!raid) return undefined
   const force = raid.attack?.taskForceId === undefined ? undefined : view.taskForces.find(taskForce => taskForce.id === raid.attack?.taskForceId)
+  const base = raid.attack?.base
+  const baseName = base && view.bases.find(each => each.id === base.id)?.name
   const nearest = nearestForce(view, raid.position)
-  const status = raid.attack ? `attacking ${force?.name ?? 'our ships'}, ${attackStatus(raid.attack, false, view.time)}` : raid.met ? `met by ${plural(raid.met.engaged, 'of our fighters', 'of our fighters')}, ${raid.met.downed ?? 0} shot down` : nearest ? `${Math.round(nearest.nmi)} nmi from ${nearest.name}` : 'on the plot'
-  return { position: force?.position ?? raid.position, title: `Raid, about ${plural(raid.aircraft, 'aircraft', 'aircraft')}`, status, close: raid.attack !== undefined || raid.met !== undefined || (nearest !== undefined && nearest.nmi <= CLOSE_NMI), done: raid.attack?.ended !== undefined }
+  const what = force?.name ?? (base ? `${base.what === 'airfield' ? 'the airfield at ' : base.what === 'locks' ? 'the locks at ' : 'the ships at '}${baseName ?? 'the base'}` : 'our ships')
+  const status = raid.attack ? `attacking ${what}, ${attackStatus(raid.attack, false, view.time)}` : raid.met && raid.met.engaged > 0 ? `met by ${plural(raid.met.engaged, 'of our fighters', 'of our fighters')}, ${raid.met.downed ?? 0} shot down` : nearest ? `${Math.round(nearest.nmi)} nmi from ${nearest.name}` : 'on the plot'
+  return { position: force?.position ?? base?.position ?? raid.position, title: `Raid, about ${plural(raid.aircraft, 'aircraft', 'aircraft')}`, status, close: raid.attack !== undefined || raid.met !== undefined || (nearest !== undefined && nearest.nmi <= CLOSE_NMI), done: raid.attack?.ended !== undefined }
 }
 
 /** Where a watched strike has got to, as far as the watch goes: on its way, in close, or its attack over. */

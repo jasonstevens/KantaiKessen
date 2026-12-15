@@ -870,9 +870,26 @@ export function drawChart(context: CanvasRenderingContext2D, scene: ChartScene, 
   // Strikes and raids are drawn as they go, over the ships close in (`strikes.ts`); other flights as one aircraft each.
   if (layers.has('flights')) for (const flight of scene.flights) if (!isStrike(flight) && flight.aloft && flight.mission !== 'cap' && flight.phase !== 'formingUp' && flight.phase !== 'circling') drawAircraft(context, scene, flight.position, flight.heading, true, flight.aircraft > 1 ? String(flight.aircraft) : undefined)
   if (view.camera.scale >= BATTLE_SCALE) drawBattle(context, view, scene, names)
-  if (layers.has('flights')) drawStrikeFigures(context, view, strikeFigures({ now: scene.now ?? scene.time, flights: scene.flights, raids: scene.raids, taskForces: scene.taskForces }), names)
+  if (layers.has('flights')) drawStrikeFigures(context, view, strikeFigures({ now: scene.now ?? scene.time, flights: scene.flights, raids: scene.raids, taskForces: scene.taskForces, berths: berthsUnderRaid(scene) }), names)
   drawNames(context)
   if (scene.ruler) drawRuler(context, view, path, scene.ruler.from, scene.ruler.to, scene.ruler.reading)
+}
+
+/** Where the side's own ships lie in each harbour a raid is going in on, by ship, for its runs to go in on them. */
+function berthsUnderRaid(scene: ChartScene): Map<string, Position> | undefined {
+  let berths: Map<string, Position> | undefined
+  for (const raid of scene.raids) {
+    const under = raid.attack?.base
+    const base = under?.what === 'ships' ? scene.bases.find(candidate => candidate.id === under.id) : undefined
+    if (!base || base.ships.length === 0) continue
+    berths ??= new Map()
+    const laid = harbourOf(base, scene.land, scene.flotillas).berths
+    base.ships.forEach((ship, index) => {
+      const berth = laid[index]
+      if (berth) berths?.set(ship.id, berth.position)
+    })
+  }
+  return berths
 }
 
 /** What a search is named by: its task force, or its base (or a ship in port's own name). */
