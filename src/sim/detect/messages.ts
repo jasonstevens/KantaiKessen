@@ -26,6 +26,7 @@ export const MESSAGE_KINDS = [
   'decisionNeeded',
   'enemyShipSunk',
   'flightLost',
+  'flightOperations',
   'flotillaAttacked',
   'landingBegun',
   'landingFought',

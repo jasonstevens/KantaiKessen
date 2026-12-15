@@ -69,6 +69,9 @@ come. Code in `src/ui/help/`.
   - A landing thrown back tells each side what weighed on the fight, in its own words: the garrison dug in, either
     side short of supplies, either side's warships within reach of the beach, each with its factor
     (`factorsOf` in `src/sim/land/invasion.ts`).
+  - A carrier's deck held up for want of wind over it says so under "Turn into the wind" in "Air operations", with why
+    its force isn't turning: its order to hold its course, an action, fuelling at sea, land to windward, or too little
+    speed (`whyNoWind` in `src/sim/air/wind.ts`).
 - **Staff officer's notes** (`staffNotes.ts`): twelve notes, each brought by kinds of message (a contact lost, a battle
   begun, a decision for damage control, a raid, a strike that found nothing, a force short of fuel, a ship running dry, a rendezvous for oil...). The first time one of its kinds
   comes in, in any war, the note takes the message strip's place with "Read more" (its page) and a way to dismiss

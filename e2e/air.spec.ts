@@ -31,6 +31,22 @@ test('a search and a strike are flown from a carrier force, and her flight deck 
   await expect(air).toContainText('VB-6')
   await expect(air).toContainText('Nothing is flying or being readied.')
 
+  // Turning into the wind for flight operations: on by default, the same size off, and the wind over the deck under it.
+  const wind = air.getByRole('switch', { name: 'Turn into the wind for flight operations' })
+  await expect(wind).toHaveAttribute('aria-checked', 'true')
+  await expect(air.locator('.air-wind-line')).toContainText(/Wind over the deck \d+ knots/)
+  const line = air.locator('.air-wind-line')
+  const layout = async () => {
+    const [box, under] = [await wind.boundingBox(), await line.boundingBox()]
+    return { width: box?.width, height: box?.height, gap: (under?.y ?? 0) - (box?.y ?? 0) }
+  }
+  const before = await layout()
+  await wind.click()
+  await expect(wind).toHaveAttribute('aria-checked', 'false')
+  expect(await layout()).toEqual(before)
+  await wind.click()
+  await expect(wind).toHaveAttribute('aria-checked', 'true')
+
   // A search to the north-west.
   const search = air.getByRole('form', { name: 'Order search' })
   await search.getByLabel('Aircraft').fill('4')

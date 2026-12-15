@@ -6,7 +6,7 @@ import type { Aircraft, ShipClass, ShipType, Torpedo } from '../data/schema.ts'
 import { stations } from '../combat/formation.ts'
 import { tell } from '../detect/messages.ts'
 import { hitLocks } from '../logistics/canal.ts'
-import { classOf, isUnderWay } from '../logistics/fuel.ts'
+import { classOf, knotsMade } from '../logistics/fuel.ts'
 import type { ShipState, SimState, World } from '../state.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, destination, distanceNmi } from '../world/geometry.ts'
@@ -339,7 +339,7 @@ export function shipPosition(world: World, taskForce: TaskForce, ship: ShipState
 /** The ships of a task force a strike can go for, as they are now: ships at sea work up to speed as a raid comes in, as far as their engines let them. */
 export function shipTargets(state: SimState, world: World, taskForce: TaskForce): Target[] {
   const ships = taskForce.shipIds.flatMap(id => state.ships.find(ship => ship.id === id) ?? [])
-  const knots = isUnderWay(taskForce) ? taskForce.speedKnots : 0
+  const knots = knotsMade(taskForce)
   return targetsOf(state, world, ships, ship => Math.max(ship.battle?.speedKnots ?? knots, 0.75 * (classOf(world.data, ship.id)?.machinery.maxSpeedKnots ?? 20)), ship => shipPosition(world, taskForce, ship))
 }
 

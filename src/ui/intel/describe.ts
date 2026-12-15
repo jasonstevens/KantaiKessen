@@ -58,6 +58,7 @@ export function describeMessage(message: MessageView): string {
     case 'decisionNeeded': return `${shipName(message)}: the captain's decision is needed${message.detail ? ` (${message.detail})` : ''}.`
     case 'enemyShipSunk': return `${message.detail ?? 'An enemy ship'} has sunk.`
     case 'flightLost': return `${home}: ${message.detail}`
+    case 'flightOperations': return message.detail === 'resumed' ? `${message.taskForceName} has taken up its route again after flight operations.` : message.detail === 'done' ? `${message.taskForceName} has finished flight operations.` : `${message.taskForceName} has turned into the wind for flight operations: ${message.detail}.`
     case 'flotillaAttacked': return `${message.detail}`
     case 'landingBegun': return `${message.baseName ?? 'A base'}: ${message.detail}`
     case 'landingFought': return `${message.baseName ?? 'A base'}: ${message.detail}`
@@ -120,6 +121,7 @@ export const GROUP_OF: Record<MessageView['kind'], MessageGroup> = {
   decisionNeeded: 'damage',
   enemyShipSunk: 'damage',
   flightLost: 'air',
+  flightOperations: 'air',
   flotillaAttacked: 'damage',
   landingBegun: 'bases',
   landingFought: 'bases',
@@ -175,6 +177,7 @@ export const KIND_LABELS: Record<MessageView['kind'], string> = {
   decisionNeeded: "Captain's decision needed",
   enemyShipSunk: 'Enemy ship sunk',
   flightLost: 'Aircraft lost',
+  flightOperations: 'Into the wind for flight operations',
   flotillaAttacked: 'Small craft in action',
   landingBegun: 'Landing begun',
   landingFought: 'Fight ashore',
@@ -233,6 +236,7 @@ export const WEIGHT_OF: Record<MessageView['kind'], MessageWeight> = {
   decisionNeeded: 'urgent',
   enemyShipSunk: 'notable',
   flightLost: 'notable',
+  flightOperations: 'routine',
   flotillaAttacked: 'urgent',
   landingBegun: 'notable',
   landingFought: 'notable',

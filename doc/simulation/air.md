@@ -22,7 +22,7 @@
 ## As built (step 7)
 
 Code in `src/sim/air/`; orders in `src/sim/command.ts` (`OrderSearch`, `OrderStrike`, `OrderBaseAttack`,
-`CancelFlight`, `SetAirOrders`). Every rate below is a judgement fitted to the Midway bench
+`CancelFlight`, `SetAirOrders`, `SetFlightOpsCourse`). Every rate below is a judgement fitted to the Midway bench
 (`doc/verification.md`), not a figure from a source, unless it says so.
 
 - **Squadrons** (`squadrons.ts`): a type, a strength, an experience (green, trained, veteran) and a home, which is
@@ -38,7 +38,9 @@ Code in `src/sim/air/`; orders in `src/sim/command.ts` (`OrderSearch`, `OrderStr
   deck, and nothing is spotted while aircraft circle. Fighters waiting to go up are sent first, and a patrol that
   would run dry while a strike is spotted is landed before it. No deck launches at night. Airfields launch one
   every 20 seconds and land one every 30; a ship's catapults launch one every 3 minutes each and hoist one in
-  every 5. Landed aircraft are serviced for 30 minutes before they can go again.
+  every 5. Landed aircraft are serviced for 30 minutes before they can go again. A carrier launches and lands
+  only on the wind over her deck ("Into the wind" below): a task force turns into the wind for it unless ordered to
+  hold its course.
 - **Searches** fan out, one aircraft a leg: out, across and back, between two bearings. An aircraft sights what
   its visibility lets it (`src/sim/detect/contacts.ts`), reports types wrongly and positions tens of miles out,
   and shadows what it finds for up to 4 hours (`SHADOW_SECONDS`), or until her fuel sends her home.
@@ -97,7 +99,6 @@ Not built, or simpler than the plan:
 - Kamikazes.
 - Most of the land-based units that moved about the theatre after the opening days: "Air units that arrive" below
   has 79 of those that came into it.
-- Carriers don't turn into the wind to launch.
 
 ## Strikes as they went in (12 December 2026)
 
@@ -152,6 +153,51 @@ Not built in it:
 - Height plays no part: there is no patrol drawn down to the torpedo bombers, and nothing of the dive bombers
   arriving unseen above it.
 - A ship's helm and the conn take no part in a run.
+
+## Into the wind (15 December 2026)
+
+The user's call, 15 December 2026, of the options put ("option C"): a carrier launches and lands into the wind, a task
+force has a standing order for it, and a force that can't or won't turn works its decks more slowly or not at all.
+Code in `src/sim/air/wind.ts`; the order is `SetFlightOpsCourse` in `src/sim/command.ts`.
+
+- **Wind over the deck** is the ship's speed and the wind's component along her heading: a headwind adds, a tailwind
+  takes away, never below nothing. In action it is reckoned from her own course and speed; otherwise from her
+  force's.
+- **What a deck wants** (`DECK_WIND_KNOTS`, judgement, UNSURE): 25 knots to launch, 20 to land. They are asked for by
+  class (`deckWindKnots`), so a class or navy can be given its own later.
+- **The order**, per task force: "Turn into the wind for flight operations", Automatic or Hold course
+  (`TaskForce.holdCourse`, unset for Automatic). Automatic is the default, for the player's forces and the staff's.
+- **Automatic.** Each theatre tick, before task forces move (`turnIntoWind`, first in `theatre()` in
+  `src/sim/step.ts`), a force whose carriers have a flight spotted and warming up or launching, or aircraft in the
+  landing circle or landing, and haven't the wind they want on its ordered course and speed, turns onto the course
+  into the wind (`windFrom`). It steams at the least speed that gives the wind wanted, never slower than it was
+  going (and at least 5 knots, steerage way, judgement), and no faster than its slowest ship, or a tow, allows. The
+  whole force turns together, its screen on station; at the theatre's scale a course change is made within the
+  minute's tick, as every course change is. It holds that course until its decks have been clear for 2 minutes
+  (`WIND_HOLD_SECONDS`, for the next flight of the cycle), then takes up its route and speed. The route is never
+  changed while it runs (`TaskForce.intoWind` holds the course and speed in its place); coming back, it is routed
+  round any land between it and its next waypoint (`rejoinRoute`), as after a fight. The fuel model burns for the
+  speed it makes (`knotsMade` in `src/sim/logistics/fuel.ts`), as do a strike's chance of hitting it and the enemy's
+  report of its speed.
+- **No turn** where the force already makes the wind on its course; where even into the wind at its best speed it
+  would not reach six tenths of what is wanted (it would turn for nothing); where land lies within ten minutes'
+  steaming to windward (the builder's call: a turn must not take a force aground); and where it holds its course.
+- **Hold course**, and the same for a force in a surface engagement, being fuelled at sea (lying with an oiler force,
+  slowed for its small ships to fuel, or oil passed in the last hour), out of fuel or waiting for oil, or lying in
+  one of its side's ports, and for an Automatic force that can't reach the minimum: a deck works on the wind it
+  has. At or above the minimum, the normal cycle; from 60% of it (`DECK_WIND_SLOW_SHARE`, judgement, UNSURE), each
+  aircraft takes twice as long to launch and to land; below 60%, nothing launches and nothing lands. Aircraft in the
+  landing circle wait, divert when their fuel runs low as for a deck that can't take them, and ditch when it is
+  gone. Lifts, arming and warming up are not slowed: the wind bears only on the take-off and the landing.
+- Only carriers' flight decks: catapults, airfields and seaplanes are as they were.
+- **What the side sees.** "Turn into the wind" in "Air operations" for a task force with a carrier, with the wind over
+  the deck under it and, where a deck is held up, a "Why?" line ("It has orders to hold its course for flight
+  operations.", "It is in action...", "It is fuelling at sea...", "Land lies to windward.", or the speed it would
+  need); "Into the wind for flight operations" on the force's card while it runs, its speed tile showing the course
+  and speed; and a line in the message log when it turns and when it takes up its route again (kind
+  `flightOperations`, logged, not shown). A carrier force turns many times a day, so only a force's last turn and
+  return are kept in the log, not to push out what matters more (the builder's call).
+- `STATE_FORMAT` is 26.
 
 ## Seaplanes, tenders and transfers (with step 3b)
 

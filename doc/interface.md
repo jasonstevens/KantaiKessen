@@ -850,6 +850,13 @@ way to put the little aircraft icons in there?"
     the staff" in the forces list. It is the same size on or off; each ship's button keeps room for the mark; and
     "Fighters aloft" stays in its place, disabled while the staff has it. Nothing moves when it is switched
     (`CLAUDE.md`, "A switch never moves what is round it").
+  - "Turn into the wind" (15 December 2026, `doc/simulation/air.md`, "Into the wind"), under "Fighters aloft" for a
+    task force with a carrier: a track-and-knob switch, on for Automatic and off for Hold course, the same size
+    either way, with a tooltip saying what each does. Under it a line always kept: the wind over the deck and what
+    launching and landing want; while the force runs into the wind, its course and speed; where a deck is held up,
+    how ("each aircraft takes twice as long", "too little to launch on") and "Why?" with the reason, in amber.
+  - The force's card says "Into the wind for flight operations, 090° at 22 knots: its route waits until its carriers
+    are done." while it runs, and its speed tile gives that speed with "into the wind" and the course.
   - "Staff runs all air operations" heads the ships' buttons where a force has more than one (the user's call, 11
     December 2026: "a master toggle: it on or off for the entire fleet"): on when every ship's is, and switching it
     sets them all.

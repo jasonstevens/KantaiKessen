@@ -7,7 +7,7 @@ import { nextRandom } from '../core/random.ts'
 import { timeOfDate } from '../data/check.ts'
 import type { GameData, ShipType } from '../data/schema.ts'
 import { GLOW_NMI, glowing } from '../combat/light.ts'
-import { classOf, shipsById } from '../logistics/fuel.ts'
+import { classOf, knotsMade, shipsById } from '../logistics/fuel.ts'
 import type { SimState, World } from '../state.ts'
 import { SIDES, type Side, type TaskForce } from '../unit/taskForce.ts'
 import { type Position, destination, distanceNmi } from '../world/geometry.ts'
@@ -247,7 +247,7 @@ export function detect(state: SimState, world: World): void {
       }
       if (sighting.level !== 'detected') {
         contact.heading = target.heading
-        contact.speedKnots = target.route.length > 0 && !target.outOfFuel ? target.speedKnots : 0
+        contact.speedKnots = knotsMade(target)
       }
     }
   }

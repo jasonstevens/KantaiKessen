@@ -148,6 +148,36 @@ on average.
   control has the time between hits.
 - The 30-seed runs above were run again on the code before the change and matched to the last figure.
 
+### Carriers into the wind (15 December 2026)
+
+The four benches, 200 seeds each, on the code just before and just after carriers came to turn into the wind
+(`doc/simulation/air.md`, "Into the wind"). Carriers lost are sunk and abandoned, a seed on average. The "before"
+column is the code of the day, not the 12 December figures above, which other changes have moved since.
+
+| Bench | Side | Carriers lost, before | Carriers lost, after | Aircraft lost, before and after | Bomb hits taken, before and after |
+| --- | --- | --- | --- | --- | --- |
+| Midway | Japan | 0.79 and 1.31 | 0.73 and 1.52 | 174, 170 | 22.9, 23.1 |
+| Midway | Allies | 0.36 and 0.09 | 0.21 and 0.11 | 94, 100 | 5.3, 3.4 |
+| Santa Cruz | Japan | 0.17 and 0.12 | 0.34 and 0.28 | 88, 99 | 5.9, 10.2 |
+| Santa Cruz | Allies | 0.33 and 0.14 | 0.18 and 0.07 | 82, 63 | 9.1, 7.0 |
+| Eastern Solomons | Allies | 0.35 and 0.07 | 0.37 and 0.07 | 40, 45 | 6.0, 5.7 |
+| Eastern Solomons | Japan | 0.09 and 0.36 | 0.13 and 0.34 | 48, 47 | 3.5, 3.8 |
+| Coral Sea | Allies | 0.10 and 0.06 | 0.18 and 0.07 | 26, 32 | 13.2, 13.5 |
+| Coral Sea | Japan | 0.28 and 0.01 | 0.19 and 0.01 | 22, 21 | 7.4, 5.1 |
+
+- The benches' airs are light (at Santa Cruz the wind at the carrier forces is 3 knots at the median, 7 at the
+  ninetieth percentile), so a carrier force turns for nearly every launch and landing, steaming at 20 knots and more
+  into the wind: the American forces at Santa Cruz spend about four hours of the twenty into it.
+- Midway and Santa Cruz move most, both the American way: fewer American carriers lost (Midway 0.45 to 0.32, Santa
+  Cruz 0.47 to 0.25) and more Japanese (Midway 2.10 to 2.25, Santa Cruz 0.29 to 0.62). At both the trade wind takes
+  the American forces south-east, away from the Japanese, to launch and land, so Japanese strikes sent to where they
+  were reported find them less often and take longer to reach them, and a carrier steaming into the wind at speed is
+  harder to hit. At Midway the American carriers did have to turn away from the enemy into a light south-easterly to
+  fly; at Santa Cruz the same is remembered, not checked against a source (UNSURE).
+- A seed's spread is wide (American aircraft lost at Santa Cruz: about 37 either way), and every move is inside it, so
+  the new rule's constants were left as they were. The Santa Cruz bracket in `air.test.ts` (five seeds) had American
+  aircraft lost above 40; its first five seeds now lose 34, and it is above 30.
+
 ### Coral Sea, Eastern Solomons and Santa Cruz (set up 5 December 2026)
 
 Each from dawn with the air groups of the day, each side's staff flying it. Thirty seeds.
