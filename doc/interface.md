@@ -298,8 +298,8 @@ From 1,500 pixels to a degree every ship of the side's is drawn from above, to s
     rebuilding in 1943), the Mutsuki class, the Myoko class, the Nagara class (and Abukuma), the
     Nagato class, Ryuho, Ryujo, the Sendai class (and Jintsu), the Shiratsuyu class, the Shokaku class (as a
     wartime manual drew it, not as built), the Takao class (and Maya and Chokai, drawn as their sisters), the
-    Tenryu class, the Tone class, the Unryu class, Yubari and the Zuiho class, and Ro-500 (the German Type IXC's
-    record). American: the Colorado, Nevada,
+    Tenryu class, the Tone class, the type C and type D escorts (each from her own sheet in ONI 222-J of June
+    1945), the Unryu class, Yubari and the Zuiho class, and Ro-500 (the German Type IXC's record). American: the Colorado, Nevada,
     New Mexico, Pennsylvania and Tennessee
     classes as they stood in 1941, the North Carolina, South Dakota and Iowa classes, the Essex class, the
     Independence class, the Bogue (and British Ruler) and Casablanca classes of escort carriers, the Lexington class, Ranger (as refitted in early 1943, from her general plans of 1944),

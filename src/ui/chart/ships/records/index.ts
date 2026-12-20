@@ -136,6 +136,8 @@ import { tenryu } from './tenryu.ts'
 import { tirpitz } from './tirpitz.ts'
 import { tone } from './tone.ts'
 import { tromp } from './tromp.ts'
+import { typeCEscort } from './type-c-escort.ts'
+import { typeDEscort } from './type-d-escort.ts'
 import { typeIxc, typeIxc40 } from './type-ixc.ts'
 import { typeIxd1Transport, typeIxd2 } from './type-ixd2.ts'
 import { typeXb } from './type-xb.ts'
@@ -322,6 +324,8 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   tone,
   tromp,
   tuscaloosa: newOrleans,
+  'type-c-escort': typeCEscort,
+  'type-d-escort': typeDEscort,
   'type-ixc': typeIxc,
   'type-ixc-40': typeIxc40,
   'type-ixd1-transport': typeIxd1Transport,
