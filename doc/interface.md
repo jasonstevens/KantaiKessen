@@ -308,7 +308,7 @@ From 1,500 pixels to a degree every ship of the side's is drawn from above, to s
     Brooklyn (and St. Louis), Cleveland, New Orleans (and Tuscaloosa), Northampton, Pensacola and Portland
     class cruisers; and the Benson (and Gleaves), Farragut, Fletcher, Gridley (and Bagley, Benham and Sims),
     Mahan and Porter class destroyers; the Buckley (and Cannon and Edsall), Evarts and Rudderow (and John C.
-    Butler, drawn from the Buckleys' record) class destroyer escorts; the Balao class fleet submarines (and the Gato and Tench classes,
+    Butler, drawn from the Buckleys' record) class destroyer escorts; the Barnegat class seaplane tenders; the Balao class fleet submarines (and the Gato and Tench classes,
     each with her own deck gun); and the Liberty ship, every merchant ship of her class at sea in a
     convoy (her record is found by her class's id, as a warship's is). British:
     Ark Royal (as in 1941, before her funnel was heightened), Warspite, the King George V class, Hood (as in May
@@ -316,7 +316,7 @@ From 1,500 pixels to a degree every ship of the side's is drawn from above, to s
     and 1945; Rodney as in May 1942, from Nelson's fit of 1942 with her own differences), Renown (and Repulse, who
     was never rebuilt as she was), the Leander
     class and the Kent class of County class cruisers (as reconstructed; Australia and Canberra are drawn
-    from it too). German: the Bismarck class (Bismarck as she sailed in May 1941, from a Commons drawing brought
+    from it too), and the Australian Bathurst class corvettes (as Goulburn was fitted in 1944). German: the Bismarck class (Bismarck as she sailed in May 1941, from a Commons drawing brought
     to her recorded beam; Tirpitz drawn from her record with her torpedo tubes of late 1941), the Scharnhorst
     class (Gneisenau drawn as her sister) and Prinz Eugen, as they stood at Brest in February 1942, Graf
     Zeppelin, as the 1942 design would have completed her (a wartime estimate corrected by a photograph of her,

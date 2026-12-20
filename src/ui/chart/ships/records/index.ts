@@ -17,6 +17,8 @@ import { canberra } from './canberra.ts'
 import { canberra1941 } from './canberra-1941.ts'
 import { balao, gato, tench } from './balao.ts'
 import { baltimore } from './baltimore.ts'
+import { barnegat } from './barnegat.ts'
+import { bathurst } from './bathurst.ts'
 import { bellona } from './bellona.ts'
 import { benson } from './benson.ts'
 import { bismarck } from './bismarck.ts'
@@ -172,6 +174,8 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   bagley: gridley,
   balao,
   baltimore,
+  barnegat,
+  bathurst,
   bellona,
   benham: gridley,
   benson,

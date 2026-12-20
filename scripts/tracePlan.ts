@@ -264,6 +264,39 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  // Barnegat's booklet of general plans (1943): the main deck plan's hull, its centre line levelled on row 198, with
+  // the superstructure deck plan set in register over it by the frame numbers both print; a line drawing at 0.6 of the
+  // scan. The outboard profile at the plan's scale, levelled on its designed waterline, row 1006.
+  barnegat: {
+    file: 'barnegat-archive-1943.png',
+    profile: { file: 'barnegat-archive-1943-profile.png', waterlineLengthFt: 300, deck: 10, waterline: 1006 },
+    centre: 198,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
+  // Goulburn's general arrangement as fitted (NAA MP551/1, 157/D1 and D2): the upper deck plan's hull, centre line on
+  // row 221, with the forecastle deck plan (and the after house on it) set in register over it by the boiler uptake's
+  // frame and her bow; a line drawing, her deck edge drawn over. The profile at the plan's scale, its designed
+  // waterline on row 715.
+  bathurst: {
+    file: 'bathurst-naa-1944.png',
+    profile: { file: 'bathurst-naa-1944-profile.png', waterlineLengthFt: 180, deck: 9, waterline: 715 },
+    centre: 221,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
   benson: {
     file: 'benson-fm-30-50.jpg',
     blur: 1,
