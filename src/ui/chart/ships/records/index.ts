@@ -25,6 +25,7 @@ import { brooklyn } from './brooklyn.ts'
 import { buckley } from './buckley.ts'
 import { casablanca } from './casablanca.ts'
 import { chitose } from './chitose.ts'
+import { clemson } from './clemson.ts'
 import { cleveland } from './cleveland.ts'
 import { cleveland1942 } from './cleveland-1942.ts'
 import { colorado } from './colorado.ts'
@@ -186,6 +187,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   cannon: buckley,
   casablanca,
   chitose,
+  clemson,
   cleveland,
   'cleveland-1942': cleveland1942,
   colorado,
@@ -327,6 +329,8 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   warspite,
   wasp,
   'west-virginia-rebuilt': westVirginiaRebuilt,
+  // The Wickes class, the Clemsons' forerunner: the same flush-deck ship from overhead (FM 30-50 draws them as one).
+  wickes: clemson,
   yahagi,
   'yahagi-1945': aganoMid1944,
   yamato,
