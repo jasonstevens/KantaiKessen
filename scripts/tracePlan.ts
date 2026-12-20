@@ -373,6 +373,24 @@ const SOURCES: Record<string, Source> = {
       { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
     ],
   },
+  // FM 30-50's "Flush Deck Class" (1941), page 142: a line diagram, cut from the page's full scan, turned bow to the
+  // right and enlarged by half; and a solid black silhouette with no ruled heights, its waterline the foot of her
+  // black side, its scale her 310 feet on the waterline (the page's figure).
+  clemson: {
+    file: 'clemson-fm-30-50.png',
+    profile: { file: 'clemson-fm-30-50-profile.png', waterlineLengthFt: 310, deck: 8 },
+    // The print is bowed (its middle lies lower than its ends), so each column was shifted to bring the middle of her
+    // two sides onto one row, fitted as a gentle curve along her: that row is her centre line.
+    centre: 232,
+    blur: 1,
+    paper: 120,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 120, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   cleveland: {
     // Miami's booklet of general plans of 1946 (Internet Archive, public domain): the main deck plan with the
     // communication platform laid over it inside its own outline, in register by frame numbers and the centre line,
