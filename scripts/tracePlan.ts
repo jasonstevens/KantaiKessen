@@ -1743,6 +1743,25 @@ const SOURCES: Record<string, Source> = {
       { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
     ],
   },
+  // Pocatello's booklet of general plans (a blueprint scan, its red channel taken and levelled so the paper reads
+  // white, a quarter size): plate 6 (forecastle deck) forward of the 40 mm sponsons and over the after deckhouse,
+  // plate 7 (upper deck) for the quarterdeck aft, registered by their frame numbers; a line drawing with its centre
+  // line printed. The side view is plate 3 (outboard profile) at the plan's scale, cut to the plan's columns;
+  // it draws her down to the keel, so its waterline is given: her designed mean draught of 12 feet 6 inches above
+  // the keel's foot (row 996), and its scale her 297 feet along that row at the booklet's 1/8 inch to the foot.
+  tacoma: {
+    file: 'tacoma-archive-1944.png',
+    profile: { file: 'tacoma-archive-1944-profile.png', waterlineLengthFt: 297, deck: 20, waterline: 880 },
+    centre: 249,
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   tennessee: {
     file: 'tennessee-fm-30-50.jpg',
     blur: 1,
