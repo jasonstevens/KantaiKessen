@@ -403,7 +403,12 @@ memory. What was read from a source and what was not:
 - **Classes** (about 200 more, `classes/`): every figure from memory. Several stand for more than one class or type
   and say so in their notes: Junsen, Kaidai and Kaichu submarines, the War Emergency Programme destroyers (Q to Z),
   the Ruler and Attacker escort carriers, each merchant type, the merchant seaplane tenders and armed merchant
-  cruisers. Alaska is typed as a battlecruiser. Queen Elizabeth and Valiant use the "warspite" class.
+  cruisers. Alaska is typed as a battlecruiser. Queen Elizabeth and Valiant use the "warspite" class. Two
+  figures for drawing the untraced classes were added later from a source, each named in the class's file (21
+  December 2026): a centreline battery's `stations` where her type doesn't settle them (the Sargo class's deck gun
+  abaft the conning tower from Sealion's booklet of general plans, the Tambor class's from Johnston's visual guide to
+  the fleet boats), and `fleetOiler` on the oilers a navy built or took over to fuel its fleet at sea (Kanawha,
+  Patoka, Cimarron, Suamico, Kennebec, Kazahaya, Shiretoko, Uckermark), as their own records and histories have them.
 - **Ships' commissioning and fate** (about 1,900 more, `ships/`): read from Wikipedia's API, from each ship's own
   article's summary box, or, for Japanese escorts and older submarines with no article of their own, from the
   table of ships in their class's article. A ship lost after 2 September 1945 counts as having survived. A few

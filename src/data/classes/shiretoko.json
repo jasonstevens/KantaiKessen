@@ -63,6 +63,7 @@
   "carries": {
     "oilTons": 8000
   },
+  "fleetOiler": true,
   "sources": [
     "Wikipedia, \"Shiretoko-class oiler\", and the works it cites, as remembered.",
     "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."

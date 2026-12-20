@@ -47,6 +47,10 @@ export interface ShipOutline {
   /** Mounts of guns of 75 mm and over outside the main turrets: on each side, and on the centreline. */
   sideMounts: number
   centreMounts: number
+  /** Where her record places centreline mounts (`stations` of her batteries), how far aft of the bow as a share of her length; in battery order, as many as are placed. */
+  centreStations?: number[]
+  /** A navy's fleet oiler, not a merchant tanker. */
+  fleetOiler?: true
   /** Torpedo mounts above water: on each side, and on the centreline. */
   sideTubes: number
   centreTubes: number
@@ -71,11 +75,13 @@ export function outlineOf(data: GameData, shipClass: ShipClass): ShipOutline {
     sideTubes: 0,
     centreTubes: 0,
     catapults: shipClass.aircraft.catapults,
+    ...(shipClass.fleetOiler && { fleetOiler: true }),
   }
   for (const battery of shipClass.batteries) {
     if ((data.guns[battery.gun]?.calibreMm ?? 0) < 75) continue
     if (battery.placing === 'sides') outline.sideMounts += Math.ceil(battery.mounts / 2)
     else outline.centreMounts += battery.mounts
+    if (battery.stations) outline.centreStations = [...(outline.centreStations ?? []), ...battery.stations]
   }
   for (const tubes of shipClass.torpedoes) {
     if (tubes.placing === 'sides') outline.sideTubes += Math.ceil(tubes.mounts / 2)

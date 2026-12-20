@@ -199,12 +199,17 @@ Nimitz, with traits, strain and a service record.
     by entries in `src/data/merchants/`: the Japanese cargo ships (and the 2A and 2TL standard ships), Empire
     cargo ships, C2, T2 tanker, Hog Islander, attack transport. The counts are recomputed when this is taken up.
   - **Known shortfalls to put right:**
-    - The likeness works from type and size only: a Clemson or Wickes gets two funnels, not four; every oiler gets
-      the tanker's layout; a boat's single deck gun is always drawn forward (Tambor's stood aft).
-    - Gato is drawn in her cut-down 1943 fit all war; Cannon and Edsall with the Buckleys' stack and bridge,
+    - The likeness works from type and size only: a Clemson or Wickes gets two funnels, not four. (Put right on 21
+      December 2026: a fleet oiler, `fleetOiler` in her class's data, gets a fleet oiler's layout from the Cimarron
+      class's plan rather than the tanker's, and the Cimarron class is traced with Suamico and Kennebec on her record;
+      a boat's deck gun stands where her class's battery `stations` put it, Tambor's and Sargo's abaft the conning
+      tower.)
+    - Gato is drawn in her cut-down 1943 fit from 1943 only (her 1942 fit, whole fairwater and gun aft, put together
+      from the written record on 21 December 2026, no plan of it being found); Cannon and Edsall with the Buckleys' stack and bridge,
       not their own lower ones; Rudderow's 5-inch guns at estimated stations; the Liberty ship's guns placed
       from the battery table, not a plan.
-    - Casablanca has her 1945 light guns all war (the 1943 ships had fewer), her plan 483 feet against 512 overall
+    - Casablanca has her 1945 light guns all war (the 1943 ships had fewer: no plan or record placing their fit was
+      found on 21 December 2026; Shipley Bay's general arrangement on the Internet Archive draws the full fit), her plan 483 feet against 512 overall
       (`planLengthFt` set to the plan), and her hull under the flight deck approximate. Bogue's 40 mm and 20 mm
       tubs are told apart by reading (the sheet has no key), her hull under the flight deck is her waterline beam;
       Ruler is drawn as Bogue, without her longer flight deck or British light guns.

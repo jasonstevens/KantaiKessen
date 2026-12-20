@@ -311,7 +311,9 @@ From 1,500 pixels to a degree every ship of the side's is drawn from above, to s
     Mahan and Porter class destroyers; the Buckley (and Cannon and Edsall), Evarts and Rudderow (and John C.
     Butler, drawn from the Buckleys' record) class destroyer escorts; the Tacoma class patrol frigates (from
     Pocatello's general plans of 1944); Barnegat class seaplane tenders; the Balao class fleet submarines (and the Gato and Tench classes,
-    each with her own deck gun); and the Liberty ship, every merchant ship of her class at sea in a
+    each with her own deck gun, the Gato class with her whole fairwater and gun aft until 1943); the Cimarron class
+    fleet oilers (and the Suamico and Kennebec classes, drawn from Cimarron's record at their own length and beam);
+    and the Liberty ship, every merchant ship of her class at sea in a
     convoy (her record is found by her class's id, as a warship's is). British:
     Ark Royal (as in 1941, before her funnel was heightened), Warspite, the King George V class, Hood (as in May
     1941, her last fit drawn on a plan of her as completed), the Nelson class (as in 1931, and in her fits of 1942

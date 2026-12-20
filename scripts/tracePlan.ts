@@ -423,6 +423,20 @@ const SOURCES: Record<string, Source> = {
       { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
     ],
   },
+  cimarron: {
+    // The main deck plate of Cimarron's general arrangement of November 1939 (a blueprint scan, its red channel
+    // inverted and levelled, reduced to 0.2, then taken to black and white and everything outside her deck edge
+    // painted out): a line drawing of her main deck, the poop's and forecastle's outlines drawn on it.
+    file: 'cimarron-archive-1939.png',
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   // FM 30-50's "Flush Deck Class" (1941), page 142: a line diagram, cut from the page's full scan, turned bow to the
   // right and enlarged by half; and a solid black silhouette with no ruled heights, its waterline the foot of her
   // black side, its scale her 310 feet on the waterline (the page's figure).

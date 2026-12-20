@@ -4,7 +4,8 @@
  * stand, her flight deck and lifts, and how many other mounts, tubes and catapults she has. Her hull's shape, her
  * bridge, deckhouses, funnels and masts, and every height, are those of her type, laid out by simple rules for it:
  * a submarine's casing and conning tower, a destroyer's or escort's forecastle, bridge, funnels and depth charges,
- * a cargo ship's wells, hatches and derricks, a tanker's catwalk and engines aft, a liner's long superstructure.
+ * a cargo ship's wells, hatches and derricks, a tanker's catwalk and engines aft, a fleet oiler's guns at both ends
+ * and fuelling rigs, a liner's long superstructure.
  */
 import type { ShipType } from '../../../sim/data/schema.ts'
 import type { ShipOutline } from '../../../sim/view.ts'
@@ -228,8 +229,8 @@ function sideGuns(parts: Part[], m: (metres: number) => number, count: number, f
 /**
  * A submarine: her narrow casing deck along the top of her hull, her conning tower's fairwater about two fifths of
  * her length from the bow with the bridge at its fore end and the periscope standards rising from it, and her deck
- * guns on the casing, the first before the fairwater and any second abaft it (the data doesn't say which end a
- * boat's one gun stood at, so it is drawn forward).
+ * guns on the casing where her class's data places them (`stations`), and otherwise the first before the fairwater
+ * and any second abaft it.
  */
 function submarineRecord(ship: ShipKind, hull: Point[], half: number): ShipRecord {
   const { lengthM, outline } = ship
@@ -252,8 +253,14 @@ function submarineRecord(ship: ShipKind, hull: Point[], half: number): ShipRecor
     parts.push({ kind: 'mast', x, y: 0, legs: [], z, platform: m(0.3), platformZ: z - 4 })
   }
   const guns = Math.min(outline.centreMounts, 2)
-  if (guns > 0) deckGun(parts, m, fore + m(4.5), casing, 0)
-  if (guns > 1) deckGun(parts, m, aft - m(4.5), casing, 180)
+  const placed = outline.centreStations ?? []
+  for (let gun = 0; gun < guns; gun++) {
+    const station = placed[gun]
+    // Where her record places it, trained towards the nearer end; else the first before the fairwater, any second abaft it.
+    if (station !== undefined) deckGun(parts, m, 100 * (1 - station), casing, station < 0.4 ? 0 : 180)
+    else if (gun === 0) deckGun(parts, m, fore + m(4.5), casing, 0)
+    else deckGun(parts, m, aft - m(4.5), casing, 180)
+  }
   return { name: ship.type, asOf: LIKENESS, planLengthFt: lengthM / 0.3048, hull, hullZ: 4, parts }
 }
 
@@ -409,6 +416,7 @@ function merchantRecord(ship: ShipKind, build: Build, hull: Point[], half: numbe
     parts.push({ kind: 'funnel', oval: [round(x - long / 2), round(x + long / 2), round(-half * 0.36), round(half * 0.36)], z, blackTop: true })
   }
   let guns: [number, number][]
+  if (tanker && outline.fleetOiler) return fleetOilerRecord(ship, build, hull, half)
   if (tanker) {
     // Bridge amidships; engines, funnel and boats aft on the poop; the catwalk joining them and the forecastle.
     house(57, 64, 2, deckZ)
@@ -453,4 +461,64 @@ function merchantRecord(ship: ShipKind, build: Build, hull: Point[], half: numbe
   guns.slice(0, Math.min(outline.centreMounts, 4)).forEach(([x, z], index) => deckGun(parts, m, x, z, index === 1 ? 0 : 180))
   sideGuns(parts, m, outline.sideMounts, poop + 2, forecastle - 2, half * 0.8, deckZ)
   return { name: type, asOf: LIKENESS, planLengthFt: lengthM / 0.3048, hull, hullZ: deckZ - 6, parts }
+}
+
+/**
+ * A navy's fleet oiler (`fleetOiler` in her class's data), laid out as the Cimarron class's plans of 1939 draw one
+ * (`records/cimarron.ts`): a long poop over her engines with a house on it in two tiers and the funnel through them,
+ * the bridge on its own raised deck forward of amidships, a forecastle, and the catwalk joining them over her tank
+ * lids. Her guns stand at both ends on their own platforms: the first on the poop house trained aft, the next before
+ * the forecastle trained forward, any third at the poop house's fore end and a fourth on a platform before the
+ * forecastle's break; lighter mounts on the bridge's wings and the poop house's sides. Her fuelling rigs are a mast
+ * at each end of the after tank deck, its booms swung out abeam over the ships she fuels alongside.
+ */
+function fleetOilerRecord(ship: ShipKind, build: Build, hull: Point[], half: number): ShipRecord {
+  const { lengthM, outline } = ship
+  const m = metresOf(lengthM)
+  const deckZ = build.deck - 4
+  const raised = deckZ + 10
+  const parts: Part[] = [
+    { kind: 'deck', id: 'main', surface: 'steel', z0: deckZ - 6, z: deckZ, hull: { from: 0.3, to: 88.5, inset: 0.1 } },
+    { kind: 'deck', id: 'forecastle', surface: 'steel', z0: deckZ, z: raised + 2, hull: { from: 88, to: 99.8, inset: 0.1 } },
+    { kind: 'deck', id: 'poop', surface: 'steel', z0: deckZ, z: raised, hull: { from: 0.3, to: 25.5, inset: 0.1 } },
+    // The poop house in two tiers, and the funnel through them.
+    { kind: 'block', rect: [7.5, 25, round(-half * 0.82), round(half * 0.82)], z0: raised, z: raised + 7, colour: 'upper', receives: true },
+    { kind: 'block', half: [[8, 0], [8, round(half * 0.55)], [9.5, round(half * 0.76)], [23.5, round(half * 0.76)], [23.5, 0]], z0: raised + 7, z: raised + 18, colour: 'upper', receives: true },
+    { kind: 'funnel', oval: [10.8, 14.8, round(-half * 0.28), round(half * 0.28)], z: deckZ + 60, blackTop: true },
+    // The bridge deck, full breadth, and the bridge on it in three tiers with its wings.
+    { kind: 'block', rect: [59.7, 67.4, round(-half * 0.97), round(half * 0.97)], z0: deckZ, z: deckZ + 7, colour: 'upper', receives: true },
+    { kind: 'block', half: [[59.7, 0], [59.7, round(half * 0.66)], [66.6, round(half * 0.66)], [67.4, round(half * 0.4)], [67.4, 0]], z0: deckZ + 7, z: deckZ + 15, colour: 'upper', receives: true },
+    { kind: 'block', rect: [60.6, 66.4, round(-half * 0.42), round(half * 0.42)], z0: deckZ + 15, z: deckZ + 23, colour: 'upper', receives: true },
+    { kind: 'block', half: [[60.8, 0], [60.8, round(half * 0.4)], [65, round(half * 0.4)], [65.5, round(half * 0.25)], [65.5, 0]], z0: deckZ + 23, z: deckZ + 30.5, colour: 'upperLight', receives: true },
+    { kind: 'block', rect: [65.5, 66.9, round(-half * 0.98), round(half * 0.98)], z0: deckZ + 23, z: deckZ + 24, colour: 'upperLight' },
+    // The catwalk fore and aft over the tank deck.
+    { kind: 'block', rect: [25.5, 59.7, round(-m(0.7)), m(0.7)], z0: deckZ + 7, z: deckZ + 8, colour: 'upperLight' },
+    { kind: 'block', rect: [67.4, 88, round(-m(0.7)), m(0.7)], z0: deckZ + 7, z: deckZ + 8, colour: 'upperLight' },
+  ]
+  for (let x = 27 + m(3); x < 87; x += m(9)) {
+    if (x > 58.5 && x < 68.5) continue
+    parts.push({ kind: 'block', circle: [round(x), round(half * 0.45), m(0.6)], z0: deckZ, z: deckZ + 1.5, colour: 'steel', mirror: true })
+  }
+  // The masts: the fuelling rigs' at each end of the after tank deck, with their booms out abeam, and the foremast.
+  for (const [x, z] of [[41, 60], [52, 42]] as const) {
+    parts.push({ kind: 'mast', x, y: 0, legs: [], z: deckZ + z, platform: m(0.7), platformZ: deckZ + z - 12 })
+    for (const side of [-1, 1]) parts.push({ kind: 'jib', from: [x, round(side * half * 0.15)], to: [round(x - m(4)), round(side * half * 1.6)], z: deckZ + 20, width: m(0.3), light: true })
+  }
+  parts.push({ kind: 'mast', x: 79.2, y: 0, legs: [], z: deckZ + 60, platform: m(0.7), platformZ: deckZ + 50 })
+  // Her guns at the ends, each on its platform; a raised house under the one before the forecastle's break.
+  const stations: [number, number, number][] = [[8.3, raised + 18, 180], [89, raised + 2, 0], [25.5, raised + 14, 0], [84.2, deckZ + 19, 0]]
+  stations.slice(0, Math.min(outline.centreMounts, 4)).forEach(([x, z, dir]) => {
+    if (x === 84.2) parts.push({ kind: 'block', rect: [82.6, 88, round(-half * 0.28), round(half * 0.28)], z0: deckZ, z, colour: 'upper', receives: true })
+    if (x === 25.5) parts.push({ kind: 'block', circle: [x, 0, m(3)], z0: raised, z, colour: 'upper', receives: true })
+    deckGun(parts, m, x, z, dir)
+  })
+  // Lighter guns: on the bridge's wings, then along the poop house's sides.
+  const sides = Math.min(outline.sideMounts, 4)
+  const tubs: [number, number, number][] = [[66.2, half * 0.9, deckZ + 24], [17, half * 0.9, raised + 7], [22, half * 0.9, raised + 7], [62, half * 0.85, deckZ + 7]]
+  for (const [x, y, z] of tubs.slice(0, sides)) {
+    parts.push({ kind: 'tub', x, y: round(y), r: m(1.3), z0: z, z: z + 3, mirror: true })
+    parts.push({ kind: 'gun', x, y: round(y), r: m(0.55), dir: x > 50 ? 20 : 160, length: m(3), z: z + 7, mirror: true })
+  }
+  boats(parts, m, 12, 22, half * 0.66, raised + 18)
+  return { name: ship.type, asOf: LIKENESS, planLengthFt: lengthM / 0.3048, hull, hullZ: deckZ - 6, parts }
 }

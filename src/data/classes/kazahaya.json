@@ -63,6 +63,7 @@
   "carries": {
     "oilTons": 10000
   },
+  "fleetOiler": true,
   "sources": [
     "Wikipedia, \"Japanese fleet oiler Kazahaya\", and the works it cites, as remembered.",
     "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."

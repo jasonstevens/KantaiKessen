@@ -45,6 +45,7 @@
       "mounts": 1,
       "barrels": 1,
       "placing": "centreline",
+      "stations": [0.54],
       "antiAircraft": false
     }
   ],
@@ -76,8 +77,10 @@
     "testDepthM": 76
   },
   "sources": [
+    "D. L. Johnston, \"A Visual Guide to the U.S. Fleet Submarines, Part One: Gato Class (with a Tambor/Gar Class Postscript)\" (2010), NavSource: https://www.navsource.net/archives/08/pdf/0821212.pdf.",
+    "US Navy, \"U.S. Submarine Sealion No. 195, Booklet of General Plans\" (Electric Boat Company, 1940), sheet 3 (main deck), National Archives, via the Internet Archive: https://archive.org/details/ss195bogp1940.",
     "Wikipedia, \"Tambor-class submarine\", and the works it cites, as remembered.",
     "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
   ],
-  "notes": "Displacement is surfaced and submerged; the deck gun is listed with her batteries. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "Displacement is surfaced and submerged; the deck gun is listed with her batteries. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered. The deck gun stood abaft the conning tower, where Johnston gives the fleet boats' normal position of the 3-inch/50, the Tambors being outwardly nearly indistinguishable from the Gatos; its station is judged from the Sargo class's booklet (Sealion's), which places it 54 per cent of her length from the bow."
 }
