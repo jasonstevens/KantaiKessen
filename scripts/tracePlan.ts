@@ -1828,6 +1828,39 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  'type-c-escort': {
+    // ONI 222-J's "Kaibokan No. 1 Class" (June 1945), a line plan cut from the Internet Archive's 300 dpi page scan,
+    // levelled by 0.3 degrees and enlarged twofold, pixel for pixel.
+    file: 'type-c-escort-oni-222-j-1945.png',
+    // Cut at the drawing's waterline (its scale's 0, the foot of her hull, row 680), 10.6 pixels to the foot by the
+    // scale's 15-foot ticks; her waterline length is 66 metres.
+    profile: { file: 'type-c-escort-oni-222-j-1945-profile.png', waterlineLengthFt: 216.5, deck: 8, waterline: 680 },
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 190, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  'type-d-escort': {
+    // ONI 222-J's "Kaibokan No. 2 Class" (June 1945), a line plan cut from the Internet Archive's 300 dpi page scan,
+    // level as printed, and enlarged twofold, pixel for pixel.
+    file: 'type-d-escort-oni-222-j-1945.png',
+    // Cut at the drawing's waterline (its scale's 0, the foot of her hull, row 578). The manual took her for 260 feet
+    // over all and ruled its heights to that; she was 69.5 metres (228 feet), so her heights are read at the scale of
+    // her waterline length of 68 metres, as the drawing's proportions give them.
+    profile: { file: 'type-d-escort-oni-222-j-1945-profile.png', waterlineLengthFt: 223, deck: 8, waterline: 578 },
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 190, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   'type-ixc': {
     // Deschimag's plates 7 and 8 of the Type IXC/40-41 sketchbook ("Bootsplan für Leckwehrdienst", about 1942; the
     // U-boat Archive's photographs, public domain): their horizontal sections, the outer hull at its widest, joined at
