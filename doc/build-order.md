@@ -189,15 +189,21 @@ Nimitz, with traits, strain and a service record.
       bridge, mast, funnels and depth-charge gear; a cargo ship's, tanker's or liner's own layout); the Balao
       class (Gato and Tench on it with their own deck guns); the Buckley (Cannon, Edsall), Evarts and Rudderow
       (John C. Butler) destroyer escorts; the Liberty ship; the Casablanca class; the Bogue class (Ruler on it).
+  - **Taken up again (21 December 2026, the user: "I want items that actually affect the gameplay or improve the
+    ships"; ship drawings off ice).** Drawn to tier 2, each from one public-domain plan (`art/plans/README.md`):
+    the type C and type D escorts (ONI 222-J), Allen M. Sumner (the Bureau of Ships' camouflage design 27D; the
+    Gearing is the Sumner's record lengthened, having no plan of her own), Clemson and Wickes (FM 30-50, four
+    funnels), Tacoma (Pocatello's booklet), Barnegat (her booklet) and Bathurst (Goulburn's plans, National Archives
+    of Australia), Kaichu, Kaidai and the B type submarines (ONI 222-J), and Cimarron (Suamico and Kennebec on
+    her), with fleet oilers given their own likeness, Tambor's and Sargo's deck gun aft and Gato's 1942 fit. Not done:
+    Casablanca's 1943 light guns (no source placed them).
   - **Next by the ships each would draw** (untraced classes, ships in `src/data/ships/` on 13 December 2026):
-    type D escort 62 and type C escort 53 (one record could serve both); Allen M. Sumner 49 and Gearing 14 (one
-    record, the Gearing's longer hull a variant); Tacoma 43; Kaichu 41, Kaidai 33 and the B type 27 submarines;
-    Barnegat 32; Bathurst 30; the British war emergency destroyers 30; Cimarron 25 (and Suamico 12, Kennebec 6);
-    Clemson 23 and Wickes 10 (one flush-decker record); Ukuru 20; RO-100 18; the British S class 16; Etorofu 14,
-    Hiburi 9 and Mikura 8; type D submarine 13; Minekaze 12 and Kamikaze 9; Tambor 12 and Sargo 11; the type L and
-    type C submarines; Robert H. Smith 10; Lapwing 9; Shiretoko 9; Commencement Bay 8. Merchant ships in convoy,
-    by entries in `src/data/merchants/`: the Japanese cargo ships (and the 2A and 2TL standard ships), Empire
-    cargo ships, C2, T2 tanker, Hog Islander, attack transport. The counts are recomputed when this is taken up.
+    the British war emergency destroyers 30; Ukuru 20; RO-100 18; the British S class 16; Etorofu 14, Hiburi 9 and
+    Mikura 8; type D submarine 13; Minekaze 12 and Kamikaze 9; Tambor 12 and Sargo 11 (as likenesses with their gun
+    aft); the type L and type C submarines; Robert H. Smith 10 (could take the Sumner's record); Lapwing 9;
+    Shiretoko 9; Commencement Bay 8. Merchant ships in convoy, by entries in `src/data/merchants/`: the Japanese
+    cargo ships (and the 2A and 2TL standard ships), Empire cargo ships, C2, T2 tanker, Hog Islander, attack
+    transport. The counts are recomputed when this is taken up.
   - **Known shortfalls to put right:**
     - The likeness works from type and size only: a Clemson or Wickes gets two funnels, not four. (Put right on 21
       December 2026: a fleet oiler, `fleetOiler` in her class's data, gets a fleet oiler's layout from the Cimarron
