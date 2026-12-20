@@ -373,6 +373,20 @@ const SOURCES: Record<string, Source> = {
       { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
     ],
   },
+  cimarron: {
+    // The main deck plate of Cimarron's general arrangement of November 1939 (a blueprint scan, its red channel
+    // inverted and levelled, reduced to 0.2, then taken to black and white and everything outside her deck edge
+    // painted out): a line drawing of her main deck, the poop's and forecastle's outlines drawn on it.
+    file: 'cimarron-archive-1939.png',
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   cleveland: {
     // Miami's booklet of general plans of 1946 (Internet Archive, public domain): the main deck plan with the
     // communication platform laid over it inside its own outline, in register by frame numbers and the centre line,

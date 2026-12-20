@@ -170,6 +170,12 @@ const battery = z.strictObject({
   barrels: z.number().int().min(1).max(8),
   /** Whether the mounts are split between the two sides or on the centreline. */
   placing: z.enum(['centreline', 'sides']),
+  /**
+   * Centreline mounts only, where the class's record places them: how far aft of the bow each mount's centre is, as
+   * a share of her length, one to a mount. Given where it can't be told from her type (a submarine's one deck gun,
+   * forward or abaft the conning tower).
+   */
+  stations: z.array(z.number().min(0).max(1)).optional(),
   /** Whether the gun could engage aircraft. */
   antiAircraft: z.boolean(),
 })
@@ -239,6 +245,11 @@ export const classSchema = z.strictObject({
   submerged: z.strictObject({ maxSpeedKnots: z.number().positive(), enduranceNmi: z.number().positive(), atKnots: z.number().positive(), testDepthM: z.number().positive() }).optional(),
   /** What an auxiliary or merchant ship carried: cargo, oil for other ships, troops, aircraft as cargo. */
   carries: z.strictObject({ cargoTons: z.number().min(0).optional(), oilTons: z.number().min(0).optional(), troops: z.number().int().min(0).optional(), aircraft: z.number().int().min(0).optional() }).optional(),
+  /**
+   * An oiler built or taken over by a navy to fuel its fleet at sea, rather than a merchant tanker: rigged to fuel
+   * ships alongside under way, and gunned at both ends.
+   */
+  fleetOiler: z.literal(true).optional(),
   ...sourced,
 })
 

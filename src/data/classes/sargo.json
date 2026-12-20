@@ -45,6 +45,7 @@
       "mounts": 1,
       "barrels": 1,
       "placing": "centreline",
+      "stations": [0.54],
       "antiAircraft": false
     }
   ],
@@ -76,8 +77,9 @@
     "testDepthM": 76
   },
   "sources": [
+    "US Navy, \"U.S. Submarine Sealion No. 195, Booklet of General Plans\" (Electric Boat Company, 1940), sheet 3 (main deck) and sheet 4 (outboard profile), National Archives, via the Internet Archive: https://archive.org/details/ss195bogp1940.",
     "Wikipedia, \"Sargo-class submarine\", and the works it cites, as remembered.",
     "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
   ],
-  "notes": "Displacement is surfaced and submerged; the deck gun is listed with her batteries. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "Displacement is surfaced and submerged; the deck gun is listed with her batteries. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered. The deck gun's station is Sealion's booklet's: her 3-inch Mark XVIII on the casing abaft the conning tower fairwater, its pivot 54 per cent of her length from the bow."
 }

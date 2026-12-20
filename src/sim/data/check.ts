@@ -72,7 +72,11 @@ export function checkData(data: GameData, mask: LandMask): string[] {
   for (const [id, shipClass] of Object.entries(data.classes)) {
     const at = `classes/${id}`
     for (const turret of shipClass.main) if (!data.guns[turret.gun]) problems.push(`${at}: turret ${turret.name}'s gun "${turret.gun}" is not in guns/.`)
-    for (const battery of shipClass.batteries) if (!data.guns[battery.gun]) problems.push(`${at}: a battery's gun "${battery.gun}" is not in guns/.`)
+    for (const battery of shipClass.batteries) {
+      if (!data.guns[battery.gun]) problems.push(`${at}: a battery's gun "${battery.gun}" is not in guns/.`)
+      if (battery.stations && (battery.placing !== 'centreline' || battery.stations.length !== battery.mounts)) problems.push(`${at}: a battery's stations are not one to each of its mounts on the centreline.`)
+    }
+    if (shipClass.fleetOiler && shipClass.type !== 'oiler') problems.push(`${at}: a fleet oiler is not an oiler.`)
     for (const tubes of shipClass.torpedoes) if (!data.torpedoes[tubes.torpedo]) problems.push(`${at}: its torpedo "${tubes.torpedo}" is not in torpedoes/.`)
     if (shipClass.displacement.fullLoadTons <= shipClass.displacement.standardTons) problems.push(`${at}: full load is not above standard displacement.`)
     if (isCarrier(shipClass.type) !== (shipClass.aircraft.flightDeck !== undefined)) problems.push(`${at}: a carrier, and only a carrier, has a flight deck.`)

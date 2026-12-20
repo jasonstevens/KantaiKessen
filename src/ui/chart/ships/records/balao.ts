@@ -57,5 +57,32 @@ function withDeckGun(name: string, asOf: string, gun: Part, what: string): ShipR
 /** The Gato class: Balao's record with her 3-inch/50 deck gun. */
 export const gato = withDeckGun('Gato class', "Balao's record of July 1943, with the Gato class's 3-inch gun", { kind: 'gun', x: 70, y: 0, r: 0.5, dir: 0, length: 4, z: 11.5 }, '3-inch/50 deck gun')
 
+const JOHNSTON = 'D. L. Johnston, "A Visual Guide to the U.S. Fleet Submarines, Part One: Gato Class" (2010), Mods 1 and 2'
+
+/**
+ * The Gato class as she went to war, to the end of 1942: Balao's record with her conning tower fairwater whole, its
+ * plating carried up round the bridge and the cigarette deck abaft it (Johnston's Mods 1 and 2: the cigarette deck's
+ * plating came off from April 1942, the bridge's not on a wide scale until late 1942), so no 20 mm guns on open
+ * platforms; and her 3-inch gun in its normal place then, on the casing abaft the fairwater, its station as the
+ * Sargo class's booklet (Sealion's) sets it behind the fairwater's after end, so the casing has no flare forward for
+ * it. No plan of a Gato in this fit was found, so every change is marked.
+ */
+export const gato1942: ShipRecord = {
+  ...balao,
+  name: 'Gato class',
+  asOf: "Balao's record of July 1943, with the Gato class's whole fairwater and 3-inch gun aft of 1942",
+  parts: [
+    ...balao.parts.flatMap((part): Part[] => {
+      if (part === deckGun) return []
+      if (part.kind === 'gun') return []
+      if (part.kind === 'deck' && part.half) return [{ ...part, half: part.half.filter(([x]) => x !== 70) }]
+      if (part.kind === 'block' && part.id === 'fairwater') return [{ ...part, z: 18.7, offPlan: { plan: 'differs', what: 'the fairwater whole, plated up round the bridge and the cigarette deck', drawn: 'cut down to open platforms', source: JOHNSTON } }]
+      return [part]
+    }),
+    { kind: 'block', circle: [52.6, 0, 0.9], z0: DECK, z: DECK + 1, colour: 'steel', receives: true, offPlan: { plan: 'differs', what: 'the 3-inch gun abaft the fairwater', drawn: 'the deck gun before it', source: `${JOHNSTON}: "the normal position of the 3-inch/50 cal deck gun" aft; the station Sealion's booklet's (\`src/data/classes/sargo.json\`)` } },
+    { kind: 'gun', x: 52.6, y: 0, r: 0.5, dir: 180, length: 4, z: 11.5, offPlan: { plan: 'differs', what: 'the 3-inch gun abaft the fairwater', drawn: 'the deck gun before it', source: `${JOHNSTON}: "the normal position of the 3-inch/50 cal deck gun" aft` } },
+  ],
+}
+
 /** The Tench class: Balao's record with her 5-inch/25 deck gun. */
 export const tench = withDeckGun('Tench class', "Balao's record of July 1943, with the Tench class's 5-inch gun", { kind: 'gun', x: 70, y: 0, r: 0.75, dir: 0, length: 3.4, z: 12.5 }, '5-inch/25 deck gun')

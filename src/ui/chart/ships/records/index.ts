@@ -15,7 +15,7 @@ import { australia1941 } from './australia-1941.ts'
 import { caledon } from './caledon.ts'
 import { canberra } from './canberra.ts'
 import { canberra1941 } from './canberra-1941.ts'
-import { balao, gato, tench } from './balao.ts'
+import { balao, gato, gato1942, tench } from './balao.ts'
 import { baltimore } from './baltimore.ts'
 import { bellona } from './bellona.ts'
 import { benson } from './benson.ts'
@@ -25,6 +25,7 @@ import { brooklyn } from './brooklyn.ts'
 import { buckley } from './buckley.ts'
 import { casablanca } from './casablanca.ts'
 import { chitose } from './chitose.ts'
+import { cimarron, kennebec, suamico } from './cimarron.ts'
 import { cleveland } from './cleveland.ts'
 import { cleveland1942 } from './cleveland-1942.ts'
 import { colorado } from './colorado.ts'
@@ -186,6 +187,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   cannon: buckley,
   casablanca,
   chitose,
+  cimarron,
   cleveland,
   'cleveland-1942': cleveland1942,
   colorado,
@@ -237,6 +239,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'katori-escort': katoriEscort,
   'katori-escort-1944': katoriEscort,
   'katori-escort-1945': katoriEscort,
+  kennebec,
   kent,
   'king-george-v': kingGeorgeV,
   'king-george-v-1944': kingGeorgeV1944,
@@ -306,6 +309,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'south-dakota': southDakota,
   southampton,
   'st-louis': brooklyn,
+  suamico,
   sumatra,
   tachibana,
   taiho,
@@ -356,6 +360,8 @@ export interface DatedRecord {
 export const FITS: Readonly<Record<string, readonly DatedRecord[]>> = {
   // Light guns added through 1943-44; her own record is as in October 1944.
   fuso: [{ name: 'fuso-1942', until: Date.UTC(1944, 0, 1) / 1000, record: fuso1942 }],
+  // The fairwater whole and the 3-inch gun abaft it, until cut down and moved forward from late 1942.
+  gato: [{ name: 'gato-1942', until: Date.UTC(1943, 0, 1) / 1000, record: gato1942 }],
   // Hiei and Kirishima, lost in November 1942, never had Kongo's and Haruna's refits of 1943-44.
   kongo: [{ name: 'kongo-1942', until: Date.UTC(1944, 0, 1) / 1000, record: kongo1942 }],
   // Mutsu was lost in June 1943; Nagato's light guns were added in 1944.
