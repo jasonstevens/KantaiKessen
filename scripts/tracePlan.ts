@@ -206,6 +206,23 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  // The Bureau of Ships' camouflage design Measure 33a Design 27D for the DD-692 (Allen M. Sumner) class, port sheet
+  // (US Navy photo 19-N-104907, public domain): a line plan with its centre line, its paper flattened (each pixel
+  // against the brightest paper near it), cut from the sheet, enlarged fourfold and turned end for end; the side
+  // view flipped, the sections and the legend above her painted out, its waterline the sheet's foot line.
+  'allen-m-sumner': {
+    file: 'allen-m-sumner-nhhc-1944.png',
+    profile: { file: 'allen-m-sumner-nhhc-1944-profile.png', waterlineLengthFt: 369, deck: 5, waterline: 1100 },
+    centre: 275,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
   atlanta: {
     file: 'atlanta-fm-30-50-1943.jpg',
     blur: 1,

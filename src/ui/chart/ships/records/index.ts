@@ -6,6 +6,7 @@ import { akagi } from './akagi.ts'
 import { akatsuki } from './akatsuki.ts'
 import { akizuki } from './akizuki.ts'
 import { alaska } from './alaska.ts'
+import { allenMSumner } from './allen-m-sumner.ts'
 import { aoba } from './aoba.ts'
 import { arkRoyal } from './ark-royal.ts'
 import { asashio } from './asashio.ts'
@@ -44,6 +45,7 @@ import { fletcher } from './fletcher.ts'
 import { fletcher1942 } from './fletcher-1942.ts'
 import { fubuki } from './fubuki.ts'
 import { furutaka } from './furutaka.ts'
+import { gearing } from './gearing.ts'
 import { fuso } from './fuso.ts'
 import { fuso1942 } from './fuso-1942.ts'
 import { grafZeppelin } from './graf-zeppelin.ts'
@@ -167,6 +169,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   akatsuki,
   akizuki,
   alaska,
+  'allen-m-sumner': allenMSumner,
   aoba,
   'ark-royal': arkRoyal,
   asashio,
@@ -212,6 +215,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   furutaka,
   fuso,
   gato,
+  gearing,
   gleaves: benson,
   'graf-zeppelin': grafZeppelin,
   gridley,

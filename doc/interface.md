@@ -306,7 +306,7 @@ From 1,500 pixels to a degree every ship of the side's is drawn from above, to s
     Wasp and the Yorktown class
     (Enterprise's plan); the Atlanta,
     Brooklyn (and St. Louis), Cleveland, New Orleans (and Tuscaloosa), Northampton, Pensacola and Portland
-    class cruisers; and the Benson (and Gleaves), Clemson (and Wickes, the same flush-decker), Farragut, Fletcher, Gridley (and Bagley, Benham and Sims),
+    class cruisers; and the Allen M. Sumner (and Gearing, drawn from the Sumners' record lengthened), Benson (and Gleaves), Clemson (and Wickes, the same flush-decker), Farragut, Fletcher, Gridley (and Bagley, Benham and Sims),
     Mahan and Porter class destroyers; the Buckley (and Cannon and Edsall), Evarts and Rudderow (and John C.
     Butler, drawn from the Buckleys' record) class destroyer escorts; the Tacoma class patrol frigates (from
     Pocatello's general plans of 1944); the Balao class fleet submarines (and the Gato and Tench classes,
