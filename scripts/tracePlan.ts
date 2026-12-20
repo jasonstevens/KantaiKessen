@@ -793,6 +793,42 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  kaichu: {
+    // ONI 222-J's "RO-35 class" page (printed page 90) (June 1945), a line plan cut from the Internet Archive's 300 dpi page scan, its paper's tone
+    // stretched to white, enlarged twofold and turned 0.05 degrees so her centre line lies level. Bow to the right.
+    file: 'kaichu-oni-222-j-1945.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 137,
+    // Cut in the plan's columns; its waterline is the drawing's lower edge (row 237), and she is drawn to the plan's
+    // scale, her length over all her class's.
+    profile: { file: 'kaichu-oni-222-j-1945-profile.png', waterlineLengthFt: 257, deck: 5, waterline: 237 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  kaidai: {
+    // ONI 222-J's "I-161 class" page (printed page 83) (June 1945), a line plan cut from the Internet Archive's 300 dpi page scan, its paper's tone
+    // stretched to white, enlarged twofold and turned 0.11 degrees so her centre line lies level. Bow to the right.
+    file: 'kaidai-oni-222-j-1945.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 136,
+    // Cut in the plan's columns; its waterline is the drawing's lower edge (row 210), and she is drawn to the plan's
+    // scale, her length over all her class's.
+    profile: { file: 'kaidai-oni-222-j-1945-profile.png', waterlineLengthFt: 341.6, deck: 5, waterline: 210 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   kaga: {
     // A photograph, not a drawing: Commons "Kaga Reconstruction overhead.jpg" (public domain), corrected to a true
     // overhead and scaled to her flight deck's recorded 248.55 by 30.48 metres, the sea painted out to paper
@@ -1821,6 +1857,24 @@ const SOURCES: Record<string, Source> = {
     centre: 330,
     blur: 1,
     paper: 240,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  'type-b': {
+    // ONI 222-J's "I-15 class" page (printed page 79) (June 1945), a line plan cut from the Internet Archive's 300 dpi page scan, its paper's tone
+    // stretched to white, enlarged twofold and turned 0.13 degrees so her centre line lies level. Bow to the right.
+    file: 'type-b-oni-222-j-1945.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 148,
+    // Cut in the plan's columns; its waterline is the drawing's lower edge (row 225), and she is drawn to the plan's
+    // scale, her length over all her class's.
+    profile: { file: 'type-b-oni-222-j-1945-profile.png', waterlineLengthFt: 353.2, deck: 5, waterline: 225 },
+    blur: 1,
+    paper: 200,
     tolerance: 0.6,
     spars: 6,
     levels: [

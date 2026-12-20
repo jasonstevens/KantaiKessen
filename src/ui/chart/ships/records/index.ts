@@ -64,6 +64,8 @@ import { jacobVanHeemskerck } from './jacob-van-heemskerck.ts'
 import { java } from './java.ts'
 import { kaga } from './kaga.ts'
 import { kagero, kagero1943, kagero1944 } from './kagero.ts'
+import { kaichu } from './kaichu.ts'
+import { kaidai } from './kaidai.ts'
 import { katori, katori1942, katoriEscort } from './katori.ts'
 import { kent } from './kent.ts'
 import { kingGeorgeV } from './king-george-v.ts'
@@ -134,6 +136,7 @@ import { tenryu } from './tenryu.ts'
 import { tirpitz } from './tirpitz.ts'
 import { tone } from './tone.ts'
 import { tromp } from './tromp.ts'
+import { typeB } from './type-b.ts'
 import { typeIxc, typeIxc40 } from './type-ixc.ts'
 import { typeIxd1Transport, typeIxd2 } from './type-ixd2.ts'
 import { typeXb } from './type-xb.ts'
@@ -232,6 +235,8 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   kagero,
   'kagero-1943': kagero1943,
   'kagero-1944': kagero1944,
+  kaichu,
+  kaidai,
   katori,
   'katori-1942': katori1942,
   'katori-escort': katoriEscort,
@@ -318,6 +323,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   tone,
   tromp,
   tuscaloosa: newOrleans,
+  'type-b': typeB,
   'type-ixc': typeIxc,
   'type-ixc-40': typeIxc40,
   'type-ixd1-transport': typeIxd1Transport,

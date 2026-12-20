@@ -293,12 +293,13 @@ From 1,500 pixels to a degree every ship of the side's is drawn from above, to s
     Japanese: the Akatsuki class, the Akizuki class, the Aoba class, the Asashio class (and the Kagero and
     Yugumo classes, which the manual took to be like her), the Chitose class as seaplane carriers, the Fubuki
     class, the Furutaka class, the Fuso class, the Hatsuharu class,
-    the Hiyo class, Hosho, the Ise class as battleships and again with their flight deck, the Kongo class, the
+    the Hiyo class, Hosho, the Ise class as battleships and again with their flight deck, the Kaichu and Kaidai submarines (each type
+    drawn as the manual's plan of one of them), the Kongo class, the
     Mizuho class (and Nisshin, as the manual has her), the Mogami class (as heavy cruisers, before Mogami's
     rebuilding in 1943), the Mutsuki class, the Myoko class, the Nagara class (and Abukuma), the
     Nagato class, Ryuho, Ryujo, the Sendai class (and Jintsu), the Shiratsuyu class, the Shokaku class (as a
     wartime manual drew it, not as built), the Takao class (and Maya and Chokai, drawn as their sisters), the
-    Tenryu class, the Tone class, the Unryu class, Yubari and the Zuiho class, and Ro-500 (the German Type IXC's
+    Tenryu class, the Tone class, the Type B submarines (the B2 and B3 drawn as the B1), the Unryu class, Yubari and the Zuiho class, and Ro-500 (the German Type IXC's
     record). American: the Colorado, Nevada,
     New Mexico, Pennsylvania and Tennessee
     classes as they stood in 1941, the North Carolina, South Dakota and Iowa classes, the Essex class, the
