@@ -5,7 +5,7 @@ import { radarFit } from './detect/contacts.ts'
 export type { SearchView, WeatherChart } from './chartView.ts'
 import { type AdmiralView, admiralViews } from './admiralView.ts'
 export type { AdmiralStatus, AdmiralView } from './admiralView.ts'
-import { RANK_NAMES, commanderOf } from './unit/admiral.ts'
+import { RANK_NAMES, commanderOf, travellingTo } from './unit/admiral.ts'
 import { recallHeard } from './logistics/recall.ts'
 import { refitDue } from './logistics/refit.ts'
 import { type Standing, standing } from './war/score.ts'
@@ -474,6 +474,8 @@ export interface TaskForceView extends Omit<TaskForce, 'orders'> {
   radarNmi: number
   /** The flag officer commanding it, if it has one (`doc/admirals.md`). */
   commander?: { id: string; name: string; title: string }
+  /** The flag officer on his way to take it over, and when he arrives. */
+  incoming?: { id: string; title: string; arrives: number }
   /** Its carriers and the wind, where it has a carrier afloat (`air/wind.ts`). */
   flightOps?: FlightOpsView
 }
@@ -704,10 +706,12 @@ function flotillaViews(state: SimState, world: World, side: Side): FlotillaView[
   return views
 }
 
-function commanderView(state: SimState, world: World, taskForce: TaskForce): { commander?: { id: string; name: string; title: string } } {
+function commanderView(state: SimState, world: World, taskForce: TaskForce): Pick<TaskForceView, 'commander' | 'incoming'> {
   const commander = commanderOf(state, taskForce)
   const name = commander && world.data.admirals[commander.id]?.name
-  return commander && name ? { commander: { id: commander.id, name, title: `${RANK_NAMES[commander.rank]} ${name}` } } : {}
+  const coming = travellingTo(state, taskForce)[0]
+  const incoming = coming?.travel && { incoming: { id: coming.id, title: `${RANK_NAMES[coming.rank]} ${world.data.admirals[coming.id]?.name ?? coming.id}`, arrives: coming.travel.arrives } }
+  return { ...(commander && name && { commander: { id: commander.id, name, title: `${RANK_NAMES[commander.rank]} ${name}` } }), ...incoming }
 }
 
 /** Guns that fired within this many seconds are drawn firing. */

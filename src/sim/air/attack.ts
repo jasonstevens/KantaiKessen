@@ -8,6 +8,7 @@ import { tell } from '../detect/messages.ts'
 import { hitLocks } from '../logistics/canal.ts'
 import { classOf, knotsMade } from '../logistics/fuel.ts'
 import type { ShipState, SimState, World } from '../state.ts'
+import { objectiveWeight, objectivesOfShip } from '../unit/admiral.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, destination, distanceNmi } from '../world/geometry.ts'
 import type { Weather } from '../world/weather.ts'
@@ -245,10 +246,14 @@ export function runSection(state: SimState, world: World, raid: Flight, section:
   const { torpedo } = weaponOf(world, aircraft, stationary)
   const dive = aircraft.role === 'diveBomber'
   const level = !torpedo && !dive
+  // A ship of the objectives of the admiral whose carrier flew the raid is worth the more, as she counts the nearer
+  // to his guns (`doc/admirals.md`).
+  const objectives = 'shipId' in raid.home ? objectivesOfShip(state, world, raid.home.shipId) : []
+  const worth = (candidate: Target): number => (objectives.length === 0 ? candidate.value : candidate.value / objectiveWeight(objectives, candidate.shipClass.type))
   let total = 0
-  for (const target of live) total += target.value
+  for (const target of live) total += worth(target)
   let pick = roll(state) * total
-  const target = live.find(candidate => (pick -= candidate.value) < 0) ?? (live[0] as Target)
+  const target = live.find(candidate => (pick -= worth(candidate)) < 0) ?? (live[0] as Target)
   // Her own guns, and a share of her neighbours' heavy ones; level bombers fly above the light guns.
   const fire = (level ? 0.5 * target.flak.heavy : target.flak.heavy + target.flak.light) + 0.3 * (heavyAll - target.flak.heavy) * (level ? 0.5 : 1)
   const exposure = torpedo ? 1.5 : 1

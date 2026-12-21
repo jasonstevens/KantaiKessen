@@ -3,6 +3,7 @@ import type { Aircraft, ShipType } from '../data/schema.ts'
 import type { Contact } from '../detect/contacts.ts'
 import { tell } from '../detect/messages.ts'
 import type { SimState, World } from '../state.ts'
+import { objectivesOfShip, reportedObjectiveWeight } from '../unit/admiral.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, bearingDegrees, distanceNmi } from '../world/geometry.ts'
 import { type Light, lightAt, sunAltitude } from '../world/sky.ts'
@@ -259,6 +260,8 @@ function runHome(state: SimState, world: World, home: Home, info: HomeInfo, squa
   const raiding = ours.some(flight => flight.mission === 'baseAttack' && flight.armed)
   if (daylight && !striking) {
     let best: { contact: Contact; at: Position; nmi: number; score: number } | undefined
+    // A carrier's strikes go for her admiral's objectives first, weighed as his gunfire is (`doc/admirals.md`).
+    const objectives = 'shipId' in home ? objectivesOfShip(state, world, home.shipId) : []
     for (const contact of contacts) {
       if (state.time - contact.lastSeen > STRIKE_REPORT_SECONDS || (contact.level === 'detected' && contact.estimate.count < 2)) continue
       const nmi = distanceNmi(info.position, contact.position)
@@ -266,7 +269,8 @@ function runHome(state: SimState, world: World, home: Home, info: HomeInfo, squa
       const at = strikeAim(contact, state.time, info.position)
       // Nothing is flown at a force worth nothing to a strike: submarines, which dive before it arrives.
       if (worth(contact) <= 0) continue
-      const score = worth(contact) / (100 + nmi)
+      const nearer = objectives.length === 0 ? 1 : reportedObjectiveWeight(objectives, Object.entries(contact.estimate.types ?? {}).flatMap(([type, count]) => (count > 0 ? [type as ShipType] : [])))
+      const score = worth(contact) / ((100 + nmi) * nearer)
       if (!best || score > best.score) best = { contact, at, nmi: distanceNmi(info.position, at), score }
     }
     if (best) {

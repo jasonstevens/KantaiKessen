@@ -49,6 +49,10 @@ ships its ships fire on first. The carriers' odds for seeking battle, the strike
 the fuel margin a staff force turns for home with are his too. With no admiral, or one of the middle in every trait
 under the default directive, nothing changes.
 
+Added 21 December 2026 (`doc/admirals.md`): an aviator's carriers seek battle at shorter odds, stand off further and
+keep fewer aircraft back; a carrier's strikes go for its admiral's objectives as his guns do; and a run to a base or a
+covering force under an admiral who seeks night action is timed to arrive by night, under one who avoids it by day.
+
 ## As built (step 7): the air staff
 
 `src/sim/air/staff.ts` flies a side's air operations: standing and scrambled fighter patrols, morning searches,

@@ -26,6 +26,7 @@ const STATUS_LABELS: Record<AdmiralStatus, string> = {
   port: 'Flag in port',
   relieved: 'Relieved',
   second: 'Second in command',
+  travelling: 'On his way',
 }
 
 /** One per line, in name order. */
@@ -77,13 +78,23 @@ const day = (time: number): string => formatTime(time).split(',')[0] ?? ''
 /** Where he is, in a line. */
 function whereLine(admiral: AdmiralView): string {
   switch (admiral.status) {
-    case 'ashore': return admiral.availableFrom !== undefined ? `Ashore; can be given a command again from ${day(admiral.availableFrom)}` : 'Ashore, free for a command'
+    case 'ashore': {
+      const at = admiral.ashore ? ` at ${admiral.ashore.baseName}` : ''
+      if (admiral.availableFrom !== undefined) return `Ashore${at}; can be given a command again from ${day(admiral.availableFrom)}`
+      return admiral.ashore?.flag ? `Flag ashore${at}, out of command at sea` : `Ashore${at}, free for a command`
+    }
     case 'command': return `Commands ${admiral.taskForceName}, flag in ${admiral.flagshipName}`
     case 'killed': return `${admiral.killed?.how ?? 'Killed'}, ${day(admiral.killed?.time ?? 0)}`
     case 'leave': return admiral.leave?.until !== undefined ? `On leave until ${day(admiral.leave.until)}: ${admiral.leave.why}` : `Away from the fleet: ${admiral.leave?.why ?? ''}`
     case 'port': return `Flag in ${admiral.flagshipName}, in port`
     case 'relieved': return `Relieved ${day(admiral.relieved ?? 0)}; can be given a command again from ${day(admiral.availableFrom ?? 0)}`
     case 'second': return `Second in ${admiral.taskForceName}, flag in ${admiral.flagshipName}`
+    case 'travelling': {
+      const travel = admiral.travel
+      if (!travel) return 'On his way to a new post'
+      const to = travel.ashore ? `${travel.to}, to fly his flag ashore` : `${travel.to}${travel.taskForceName ? ` in ${travel.taskForceName}` : ''}`
+      return `On his way to ${to}; arrives ${formatTime(travel.arrives)} GMT`
+    }
   }
 }
 
@@ -96,6 +107,8 @@ interface AdmiralsPanelProps {
   admirals: readonly AdmiralView[]
   /** The side's own task forces, which an admiral can be given. */
   taskForces: readonly TaskForceView[]
+  /** The side's harbours and fleet bases with no enemy ashore, where an admiral can fly his flag ashore. */
+  bases: readonly { id: string; name: string }[]
   /** The admiral open, if one is. */
   openId: string | undefined
   onOpen: (id: string | undefined) => void
@@ -148,6 +161,10 @@ function AdmiralDetail(props: AdmiralsPanelProps & { admiral: AdmiralView }) {
   const { admiral } = props
   const [tab, setTab] = useState<DetailTab>('directive')
   const [forceId, setForceId] = useState<number>()
+  const [baseId, setBaseId] = useState<string>()
+  const base = props.bases.find(each => each.id === baseId)
+  const travelling = admiral.travel !== undefined
+  const flagThere = base !== undefined && admiral.ashore?.flag === true && admiral.ashore.baseId === base.id
   const killed = admiral.status === 'killed'
   const atSea = admiral.taskForceId !== undefined
   const engaged = atSea && props.taskForces.some(taskForce => taskForce.id === admiral.taskForceId && taskForce.engaged)
@@ -201,12 +218,22 @@ function AdmiralDetail(props: AdmiralsPanelProps & { admiral: AdmiralView }) {
               <button type="button" className="primary" disabled={!chosen || commandsChosen || admiral.cannotCommand !== undefined || chosen.engaged || engaged} {...whyTip('Give him the command', admiral.cannotCommand, !chosen && 'Choose a task force first.', commandsChosen && 'He already commands it.', chosen?.engaged && 'It is in action.', engaged && 'His own force is in action.')} onClick={() => chosen && props.onCommand({ type: 'AssignAdmiral', admiralId: admiral.id, taskForceId: chosen.id })}>Give him the command</button>
               <button type="button" disabled={admiral.taskForceId === undefined} {...whyTip('Go to his force', admiral.taskForceId === undefined && 'His flag is not at sea.')} onClick={() => admiral.taskForceId !== undefined && props.onTaskForce(admiral.taskForceId)}>Go to his force</button>
             </div>
+            <label className="field">
+              <span>Flag ashore at</span>
+              <select value={baseId ?? ''} disabled={killed || props.bases.length === 0} {...whyTip('Flag ashore at', killedWhy, props.bases.length === 0 && 'Your side holds no harbour.')} onChange={event => setBaseId(event.target.value === '' ? undefined : event.target.value)}>
+                <option value="">Choose a base</option>
+                {props.bases.map(each => <option key={each.id} value={each.id}>{each.name}</option>)}
+              </select>
+            </label>
+            <div className="panel-buttons">
+              <button type="button" disabled={!base || killed || admiral.leave !== undefined || travelling || flagThere || engaged} {...whyTip('Fly his flag ashore', killedWhy, admiral.leave !== undefined && 'He is on leave.', travelling && 'He is on his way to his new post.', !base && 'Choose a base first.', flagThere && 'His flag flies there already.', engaged && 'His force is in action.')} onClick={() => base && props.onCommand({ type: 'FlyFlagAshore', admiralId: admiral.id, baseId: base.id })}>Fly his flag ashore there</button>
+            </div>
             <div className="panel-buttons">
               <button type="button" disabled={killed || admiral.status === 'relieved' || admiral.relieved !== undefined || engaged} {...whyTip('Relieve him', killedWhy, admiral.relieved !== undefined && 'He has been relieved already.', engaged && 'His force is in action.')} onClick={() => props.onCommand({ type: 'RelieveAdmiral', admiralId: admiral.id })}>Relieve him</button>
               <button type="button" disabled={killed || admiral.leave !== undefined || engaged} {...whyTip('Rest him', killedWhy, admiral.leave !== undefined && 'He is on leave already.', engaged && 'His force is in action.')} onClick={() => props.onCommand({ type: 'RestAdmiral', admiralId: admiral.id })}>Rest him 30 days</button>
               <button type="button" disabled={killed || admiral.rank === 'admiral' || admiral.relieved !== undefined} {...whyTip('Promote him', killedWhy, admiral.rank === 'admiral' && 'He holds the highest grade there is.', admiral.relieved !== undefined && 'He has been relieved of his command.')} onClick={() => props.onCommand({ type: 'PromoteAdmiral', admiralId: admiral.id })}>Promote him</button>
             </div>
-            <p className="hint">To command his force yourself, select it and give it orders: in action it is yours unless you tick Fight on its own, when he fights it as below. Left to the staff, he carries out its mission his way.</p>
+            <p className="hint">An admiral given a command or sent ashore goes there by boat or by air, and takes up his post when he arrives: until then the force has no flag officer. To command his force yourself, select it and give it orders: in action it is yours unless you tick Fight on its own, when he fights it as below. Left to the staff, he carries out its mission his way.</p>
           </section>
           <section aria-label="Directive">
             <h3>Directive</h3>

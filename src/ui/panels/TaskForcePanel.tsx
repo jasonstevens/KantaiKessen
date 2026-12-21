@@ -218,7 +218,9 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
         <p className="flag-line">
           {taskForce.commander
             ? <>Commanded by <button type="button" className="link" onClick={() => taskForce.commander && props.onAdmiral(taskForce.commander.id)}>{taskForce.commander.title}</button></>
-            : <span className="hint">No flag officer: it fights by the staff's standard doctrine.</span>}
+            : taskForce.incoming
+              ? <span className="hint">No flag officer until <button type="button" className="link" onClick={() => taskForce.incoming && props.onAdmiral(taskForce.incoming.id)}>{taskForce.incoming.title}</button> arrives, {formatTime(taskForce.incoming.arrives)} GMT: until then, the staff's standard doctrine.</span>
+              : <span className="hint">No flag officer: it fights by the staff's standard doctrine.</span>}
         </p>
         {actions}
         {functions(TASK_FORCE_FUNCTIONS)}

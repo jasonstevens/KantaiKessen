@@ -62,7 +62,8 @@ export interface ForceBattle {
  * name order.
  */
 export type Mission =
-  | { kind: 'cover'; base: string; home: string; until: number }
+  /** `timed`: the staff is timing its approach to arrive by night or by day, as its admiral inclines (`doc/admirals.md`). */
+  | { kind: 'cover'; base: string; home: string; until: number; timed?: 'day' | 'night' }
   /** Warships on their way to join a landing force that sailed without any. */
   | { kind: 'escort'; taskForceId: number; home: string }
   /** An oiler sent to a force stopped for want of fuel, and when she sailed. */
@@ -74,7 +75,7 @@ export type Mission =
   /** Ships leaving the theatre by the chart's edge: steaming there, and gone when they reach it. */
   | { kind: 'leave'; at: Position; by: string }
   | { kind: 'raid'; base: string; home: string; until?: number; struck?: number; stay?: number }
-  | { kind: 'reinforce'; base: string; home: string }
+  | { kind: 'reinforce'; base: string; home: string; timed?: 'day' | 'night' }
   | { kind: 'retire'; base: string }
 
 export interface TaskForce {
