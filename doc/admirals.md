@@ -249,7 +249,11 @@ Its own admirals only, through `buildView`; never the enemy's, nor who commands 
   a flag never in a merchant ship, so an admiral whose warships are all sunk goes ashore. Escort carriers count as
   carriers for the kind but not for the size. Measured before these (the merged branches, seed 1): of 24 admirals
   killed in the 1941 start and 29 in the 1942 start, most went down commanding a transport left alone of an
-  invasion or relief force, or a pair of destroyers sent to intercept.
+  invasion or relief force, or a pair of destroyers sent to intercept. After (seed 1): 12 killed in the 1941 start
+  (4 Allied, 8 Japanese) and 4 in the 1942 start (2 and 2), against history's 4 Allied and 5 Japanese killed at
+  sea from December 1941. With the grade fitted to the force, Halsey, Spruance and Koga, full admirals in the later
+  war, rarely command: the staff seldom forms a force of five carriers and battleships, and history's later
+  flagships (Halsey's Missouri) are not hoisted after a war's opening day. A fleet level (Next) is where they belong.
 - Seconds in command have their actions on their records, and strain from them, but the losses of a force count
   against its commander alone.
 - Who is in: 53 admirals (`doc/data/sources.md`, "Admirals"). The first 23: the American task force commanders, the
