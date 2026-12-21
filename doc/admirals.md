@@ -196,8 +196,9 @@ in order:
 
 1. **Its kind:** a carrier admiral (an aviator, or one history gave a carrier as his flagship: Fletcher, Spruance,
    Kinkaid, Nagumo, Ozawa) for a force with carriers, escort carriers among them; another for a force without.
-2. **Its size:** a vice admiral for a force of five or more carriers and battleships together, a rear admiral for a
-   smaller one, a cruiser division or a squadron of destroyers; a grade off counts against him, two grades more.
+2. **Its size:** a vice admiral or an admiral for a force of five or more carriers and battleships together (a rear
+   admiral a grade short), a rear admiral for a smaller one, a cruiser division or a squadron of destroyers (a vice
+   admiral a grade over, an admiral two).
 3. **The least strained**, in steps of 0.05.
 4. **The one longest ashore:** since his flag last flew at sea, or since he came into the war.
 
@@ -242,7 +243,8 @@ Its own admirals only, through `buildView`; never the enemy's, nor who commands 
   record. At a command's end he keeps no flag ashore, even one the player had him hoist at the same base.
 - The staff's choice (22 December 2026): the order kind, size, strain, time ashore, seniority; a carrier admiral as
   an aviator or a man history gave a carrier flagship; five carriers and battleships for a vice admiral; a full
-  admiral counted a grade off for a vice admiral's force; a run under a flag only as the Tokyo Express ran (warships
+  admiral as fit as a vice admiral for a big force (else Halsey, Spruance and Koga never had one), and two grades
+  over for a small one; a run under a flag only as the Tokyo Express ran (warships
   alone, to a base with the enemy ashore); a cruiser or heavier, or four warships, for a force to have a flag at all;
   a flag never in a merchant ship, so an admiral whose warships are all sunk goes ashore. Escort carriers count as
   carriers for the kind but not for the size. Measured before these (the merged branches, seed 1): of 24 admirals

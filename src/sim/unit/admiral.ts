@@ -583,8 +583,10 @@ function fitFor(world: World, taskForce: TaskForce, admiral: AdmiralState): numb
   const types = taskForce.shipIds.map(id => classOf(world.data, id)?.type)
   const carriers = types.some(type => type !== undefined && CARRIER_TYPES.has(type))
   const capital = types.filter(type => type !== undefined && CAPITAL_SHIPS.has(type)).length
-  const wanted = ADMIRAL_RANKS.indexOf(capital >= VICE_ADMIRAL_CAPITAL_SHIPS ? 'viceAdmiral' : 'rearAdmiral')
-  return [record && carrierAdmiral(world, record) === carriers ? 0 : 1, Math.abs(ADMIRAL_RANKS.indexOf(admiral.rank) - wanted), Math.round(admiral.strain * 20), admiral.ashoreSince]
+  // A big force wants a vice admiral or an admiral, as the fleets' were; a small one a rear admiral, a grade over him counting against a man.
+  const grade = ADMIRAL_RANKS.indexOf(admiral.rank)
+  const gradeOff = capital >= VICE_ADMIRAL_CAPITAL_SHIPS ? Math.max(0, ADMIRAL_RANKS.indexOf('viceAdmiral') - grade) : grade
+  return [record && carrierAdmiral(world, record) === carriers ? 0 : 1, gradeOff, Math.round(admiral.strain * 20), admiral.ashoreSince]
 }
 
 /**
