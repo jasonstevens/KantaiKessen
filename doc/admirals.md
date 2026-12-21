@@ -29,6 +29,12 @@ On 21 December 2026:
   the theatre staff plans at night.
 - Rotation of fleet commanders is the player's choice, "but there probably should be something based on how often
   they should be rotated": a time-in-command measure and a "due" prompt, never an automatic rotation.
+- The fleet level (21 December 2026, "Yes, go with your rec." to the builder's two proposals, after asking for the
+  second to be explained better): the fleet commander's orders (posture, risk and the order of objectives) come down
+  to every task force under him, while each task force's admiral keeps his own temperament (aggression, prudence and
+  nerve) for his own battle decisions, as Spruance's holding the fleet near Saipan bound Mitscher at the Marianas;
+  and the player forms and names the fleets (Third, Fifth and Seventh as suggested names) at any date, the staff
+  doing the same for its own side. Not built yet.
 
 ## As built
 
