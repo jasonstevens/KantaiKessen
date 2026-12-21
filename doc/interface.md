@@ -1338,7 +1338,8 @@ of the bar's war buttons (`doc/admirals.md`).
   his actions; three tabs. *Directive:* a task force to give him and "Give him the command", "Go to his force",
   "Relieve him", "Rest him 30 days" and "Promote him", and (21 December 2026) a base to fly his flag ashore at, from
   the side's harbours and fleet bases by name, and "Fly his flag ashore there", each always there and dimmed with
-  its reason when it can't be done; his posture, risk and three objectives in order, his standing orders, and "How he will fight", the
+  its reason when it can't be done (among them, from 22 December 2026, "He has left the fleet." and "He holds a
+  command ashore: " and its name); his posture, risk and three objectives in order, his standing orders, and "How he will fight", the
   doctrine they make with his character. *Record:* each action, and every ship lost under him. *Character:* his
   three traits, whether he was an aviator, the file's notes, his commands in history and his sources.
 - **A task force's card** has a line under its tiles, always there: "Commanded by" and his grade and name, which

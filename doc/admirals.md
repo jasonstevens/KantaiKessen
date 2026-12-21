@@ -43,13 +43,38 @@ On 21 December 2026:
   carriers in Task Force 8. Join two forces and the senior commands both; detach his flagship and he goes with her.
 - A flag in a ship in port stays there: when she sails in a task force he commands it.
 - A war opens with each admiral's flag where history had it that day, if the ship is in the war and not elsewhere.
-  One whose command that day had no flagship in the game, or who had none, is ashore. One history had away (ill,
-  or in a post ashore) is on leave until the day he came back, or for good. The dead and those not yet flag
-  officers or not yet in the theatre are left out; each joins on his day, and takes each grade on the day history
-  gave it, unless he holds it already.
+  One whose command that day had no flagship in the game, or who had none, is ashore; one whose command that day
+  was held ashore flies his flag at its base ("Commands ashore"). One history had away that day, ill, wounded or
+  gone from the fleet for a time, is on leave until the day he came back. The dead, those gone from the fleet for
+  good, and those not yet flag officers or not yet in the theatre are left out; each joins on his day, and takes
+  each grade on the day history gave it, unless he holds it already.
 - **No fleet level yet.** A "fleet" here is a set of task forces under one senior admiral; for now each task force
   is commanded on its own, and the player is the fleet commander. Fleets (Halsey's and Spruance's turns in command
   of the Third and Fifth) are the next step.
+
+### Leaving the fleet
+
+An admiral's file gives the days history took him from command at sea (`leaves`): relieved, sent to a post
+elsewhere, or to a staff post ashore, each for good unless it gives the day he came back. In every war he leaves on
+each, once his force is out of action: he hauls down his flag, the force passes to its second or has no flag officer,
+and he is gone, on leave until he returns, or for good ("He has left the fleet"). His side is told. Who left and
+when, from the files: Abe, Brown, Crace, Crutchley, Ghormley, Hosogaya, Merrill, Nagumo, Ōmori, Tanaka, Toyoda and
+Ugaki for good; Callaghan, McCain, Newton, Spruance and Takagi for a time. Times away ill or wounded (`away`:
+Halsey's dermatitis, Fletcher's wound, Kimura's) are history's only on a war's opening day: after it, the war
+decides who is worn or hurt.
+
+### Commands ashore
+
+A command the file says history held ashore (area and fleet commands, air commands, staff posts) names the base its
+flag flew at (`ashore` on the command). While he holds it the admiral flies his flag there, going from his flagship
+once her force is out of action, and commands nothing at sea: the staff never gives him a force and the player
+can't ("He holds a command ashore"). When it ends he is ashore at that base and can be given a force. Those who
+flew a flag at sea between commands ashore take it as before: Halsey holds the South Pacific ashore at Nouméa from
+October 1942 to June 1944, and has the Third Fleet at sea after; Koga's flag is in Musashi until he goes ashore at
+Palau. The commanders ashore: Ghormley and Halsey at Nouméa, Toyoda at Yokosuka (for Oyodo's anchorage and
+Hiyoshi), Koga at Palau, Takagi's submarines at Truk, Shima at Manila, Fitch's aircraft at Espiritu Santo, and the
+air and staff posts of Ainsworth, Jōjima, McCain, Mitscher, Pownall and Shafroth. A base the enemy holds sends him to
+the nearest harbour of his side's to it.
 
 ### What the player can do
 
@@ -139,8 +164,8 @@ From 400 miles out the force steams at the fastest speed, up to what its passage
 light wanted, and no slower than 8 knots; where none does it goes on as fast as before. A run's or covering force's
 mission says how it was timed. Landings are not timed (what was asked for was surface raids, bombardments and runs),
 nor interceptions, whose hour the quarry sets; there are no bombardments or surface raids on bases yet, and the covering
-force is the nearest thing to one. A force sent on a run is now given a flag officer, as Tanaka led the Tokyo
-Express.
+force is the nearest thing to one. Only a run of the kind history led with an admiral has one ("The staff's
+admirals"), so routine runs are not timed.
 
 ### Strain and the record
 
@@ -158,10 +183,24 @@ Express.
 ### The staff's admirals
 
 On a side whose operations the staff runs (the enemy's always, the player's when left to it), a force it sends out
-to cover, hunt, intercept, invade, raid or reinforce a base with no flag officer and none on his way to it is given
-one: of the force's navy, not at sea, not on leave, lately relieved, on his way to a post or flying his flag ashore,
-under 0.6 strain, the least strained and then the senior. He travels to it as any admiral does, and the force sails
-meanwhile under the staff's doctrine. The staff sends its own admirals home to rest for 30 days at 0.6 strain when
+to cover, hunt, intercept, invade or raid with no flag officer and none on his way to it is given one. A run of men
+and supplies to a base is routine and goes without, unless it is the kind history led with an admiral, as Tanaka and
+Hashimoto led the Tokyo Express: warships alone, carrying men to a base of its side's with the enemy ashore. Nor is a
+flag hoisted in a force with no warship to fly it.
+
+The admiral is of the force's navy, not at sea, not on leave or gone, not lately relieved, not on his way to a post,
+not flying his flag ashore nor holding a command ashore, and under 0.6 strain. Of those, the one who fits the force,
+in order:
+
+1. **Its kind:** a carrier admiral (an aviator, or one history gave a carrier as his flagship: Fletcher, Spruance,
+   Kinkaid, Nagumo, Ozawa) for a force with carriers, escort carriers among them; another for a force without.
+2. **Its size:** a vice admiral for a force of five or more carriers and battleships together, a rear admiral for a
+   smaller one, a cruiser division or a squadron of destroyers; a grade off counts against him, two grades more.
+3. **The least strained**, in steps of 0.05.
+4. **The one longest ashore:** since his flag last flew at sea, or since he came into the war.
+
+Then the senior. He travels to it as any admiral does, and the force sails meanwhile under the staff's
+doctrine. The staff sends its own admirals home to rest for 30 days at 0.6 strain when
 they are not at sea and not on their way to a post. The player's own forces are left alone
 while the player runs operations.
 
@@ -188,8 +227,22 @@ Its own admirals only, through `buildView`; never the enemy's, nor who commands 
 - Objectives weighing strikes at both ends: the report chosen and the ship each section goes for.
 - Night timing applied to runs to a base and covering forces only, from 400 miles out, at 8 knots or more; runs
   given a flag officer by the staff, which they were not before.
-- History's later absences (Halsey's illness of May 1942, Spruance's year as chief of staff) are not replayed after
-  the opening day: in this war strain decides who needs rest.
+- Leaving the fleet (22 December 2026): history's departures are replayed in every war, reliefs for a failure
+  (Abe, Hosogaya, Ōmori, Tanaka, Ghormley) among them though the war may not repeat the failure, and the player has
+  no "keep him" as for a recalled ship. Staff posts in the theatre (Spruance's year as Nimitz's chief of staff,
+  Callaghan's as Ghormley's) count as leaving the fleet. Illness and wounds (Halsey's illness of May 1942, Fletcher's
+  and Kimura's wounds) are not replayed after the opening day: in this war strain decides who needs rest.
+- Commands ashore (22 December 2026): marked by the base they were held at, which the data check holds to the
+  command's words ("ashore"). The bases where the game has none: Yokosuka for Toyoda's Hiyoshi and Oyodo's anchorage
+  at Kisarazu (his Oyodo command held as ashore, since she never took him to sea), Espiritu Santo for Fitch's air
+  command, Balboa for Shafroth's Southeast Pacific. Kinkaid's North Pacific and Seventh Fleet are not marked: he took
+  his flag to sea at Leyte, in a ship not in the game. Halsey's Third Fleet commands are added from the general
+  record. At a command's end he keeps no flag ashore, even one the player had him hoist at the same base.
+- The staff's choice (22 December 2026): the order kind, size, strain, time ashore, seniority; a carrier admiral as
+  an aviator or a man history gave a carrier flagship; five carriers and battleships for a vice admiral; a full
+  admiral counted a grade off for a vice admiral's force; a run under a flag only as the Tokyo Express ran (warships
+  alone, to a base with the enemy ashore); no flag in a force without a warship. Escort carriers count as carriers
+  for the kind but not for the size.
 - Seconds in command have their actions on their records, and strain from them, but the losses of a force count
   against its commander alone.
 - Who is in: 53 admirals (`doc/data/sources.md`, "Admirals"). The first 23: the American task force commanders, the
@@ -203,9 +256,8 @@ Its own admirals only, through `buildView`; never the enemy's, nor who commands 
   give either a force (Koga took his flag to sea in Musashi; Toyoda never did).
 - Crace and Crutchley, Royal Navy officers lent to the Royal Australian Navy, are given the Australian navy, so the
   staff gives them Australian forces.
-- Where a man's flagship isn't in the game's ships (Intrepid, Franklin, the second Wasp, Argonne) his command has
-  none and he is ashore. Those who left the theatre for good after a war's opening day (Crace, Ghormley, Merrill,
-  Crutchley, Hosogaya, Ōmori, Toyoda, Ugaki) stay in the war, as history's later absences aren't replayed.
+- Where a man's flagship isn't in the game's ships (Intrepid, Franklin, the second Wasp, New Jersey) his command
+  has none and he is ashore, to be given a force.
 
 ## Next
 

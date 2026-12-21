@@ -694,8 +694,8 @@ the data (Turner's McCawley, Ghormley's Argonne) is left out, and the command ha
   carriers from Guadalcanal for their fuel; Abe's failure to press his attack). Where the article makes no
   assessment he is 3 in each. Each file's notes give the reading.
 - **Left out:** Yamamoto and Nimitz, who command the sides, not task forces.
-- Posthumous promotions are left out, and so are history's later absences: the war replays only those that cover
-  its opening day.
+- Posthumous promotions are left out, and so are history's later times away ill or wounded: the war replays only
+  those that cover its opening day. His departures from the fleet are replayed in every war (below).
 
 ### More admirals (21 December 2026)
 
@@ -716,6 +716,14 @@ way: 18 Allied and 12 Japanese, 53 in all.
   combined fleet records), and its notes say which, each UNSURE. Most UNSURE: Bogan's and Davison's dates; Deyo's
   and Pownall's grades; Jōjima's commands; Nishimura's Suzuya and Yura; Shima's Okinoshima; Toyoda's Oyodo;
   Hashimoto's death with Haguro.
+
+### Leaving the fleet and commands ashore (22 December 2026)
+
+The files' times away that were postings or reliefs, not illness or wounds, became `leaves` (the day he left, and
+the day he came back if he did), and each command the file's own words held ashore names the base its flag flew at
+(`ashore`), from the place the command's words give or, where the game has no base there, the nearest it has
+(`doc/admirals.md`, "Commands ashore"). Halsey's Third Fleet commands of 1944 and 1945 are added from the general
+record, not the article, and marked UNSURE; Toyoda's command in Oyodo is held ashore, as she never took him to sea.
 - **Traits:** read from the article as before; where it makes no assessment he is 3 in each, except Sherman and
   Nishimura, read from the general record (each file says so).
 - **Flagships not in the game:** Intrepid (Bogan), Franklin (Davison), Wasp of 1943 (McCain), Argonne

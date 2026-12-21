@@ -53,7 +53,9 @@ Nimitz, with traits, strain and a service record.
   fleet level over task forces, commanded in turn (Halsey's Third Fleet, Spruance's Fifth), with a time-in-command
   measure and a "due" prompt for rotation. Built on 21 December 2026: 30 more admirals (53 in all), the aviator mark
   weighing in carrier decisions, objectives for air strikes, travel to a new flagship and flags flown ashore, and
-  night action in the theatre staff's plans.
+  night action in the theatre staff's plans. On 22 December 2026: admirals leave the fleet on history's days and
+  hold their commands ashore out of command at sea, the staff fits the admiral to the force, and routine runs of men
+  and supplies go without one.
 
 - **Step 12: ships drawn from their real overheads** (the user's call, 5 December 2026: "we need a roadmap of how to
   get accurate / better ship graphics based on their real overheads"). Today a ship is drawn from her class's
