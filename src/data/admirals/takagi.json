@@ -12,10 +12,10 @@
       "from": "1942-05-01"
     }
   ],
-  "away": [
+  "leaves": [
     {
-      "from": "1942-11-15",
-      "until": "1943-06-21",
+      "date": "1942-11-15",
+      "returns": "1943-06-21",
       "why": "The Mako, then Takao, Guard District, ashore in Formosa"
     }
   ],
@@ -34,7 +34,8 @@
     },
     {
       "from": "1943-06-21",
-      "command": "Sixth Fleet, the submarines (ashore at Truk, then Saipan)"
+      "command": "Sixth Fleet, the submarines (ashore at Truk, then Saipan)",
+      "ashore": "truk"
     }
   ],
   "aviator": false,

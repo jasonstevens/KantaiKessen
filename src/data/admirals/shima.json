@@ -28,7 +28,8 @@
     {
       "from": "1944-11-05",
       "until": "1945-05-10",
-      "command": "Fifth Fleet (ashore at Manila, then Formosa)"
+      "command": "Fifth Fleet (ashore at Manila, then Formosa)",
+      "ashore": "manila"
     }
   ],
   "aviator": false,

@@ -35,7 +35,8 @@
     },
     {
       "from": "1942-09-20",
-      "command": "Aircraft, South Pacific Force (ashore)"
+      "command": "Aircraft, South Pacific Force (ashore)",
+      "ashore": "espiritu-santo"
     }
   ],
   "aviator": true,

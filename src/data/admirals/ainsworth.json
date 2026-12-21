@@ -12,7 +12,8 @@
     {
       "from": "1942-07-04",
       "until": "1942-12-10",
-      "command": "Destroyers, Pacific Fleet (ashore at Pearl Harbor)"
+      "command": "Destroyers, Pacific Fleet (ashore at Pearl Harbor)",
+      "ashore": "pearl-harbor"
     },
     {
       "from": "1942-12-10",

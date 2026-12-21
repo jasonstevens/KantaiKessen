@@ -29,7 +29,8 @@
     },
     {
       "from": "1944-03-29",
-      "command": "Combined Fleet (ashore at Palau)"
+      "command": "Combined Fleet (ashore at Palau)",
+      "ashore": "palau"
     }
   ],
   "aviator": false,

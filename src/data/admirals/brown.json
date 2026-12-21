@@ -12,9 +12,9 @@
       "from": "1941-02-01"
     }
   ],
-  "away": [
+  "leaves": [
     {
-      "from": "1942-04-10",
+      "date": "1942-04-10",
       "why": "Commander, Amphibious Force, Pacific Fleet, then the 1st Naval District at home, his health failing"
     }
   ],
@@ -43,5 +43,5 @@
     "The game's own scenario of 8 December 1941 (src/data/scenarios/1941-12-08/), whose force notes name the admiral and his flagship, from the sources listed there",
     "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
   ],
-  "notes": "Nerve 2 for the health that took him from the fleet; no other assessment. Days not on the page, UNSURE: rear admiral taken as 1 January 1936; Task Force 3 from 1 November 1941; Task Force 11 from 16 December 1941. His going back to rear admiral in July 1942 is left out: a war opening after April 1942 has him away for good."
+  "notes": "Nerve 2 for the health that took him from the fleet; no other assessment. Days not on the page, UNSURE: rear admiral taken as 1 January 1936; Task Force 3 from 1 November 1941; Task Force 11 from 16 December 1941. His going back to rear admiral in July 1942 is left out: he leaves the fleet for good on 10 April 1942, and a war opening after it is without him."
 }

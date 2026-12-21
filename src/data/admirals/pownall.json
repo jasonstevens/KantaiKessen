@@ -21,7 +21,8 @@
     },
     {
       "from": "1944-01-06",
-      "command": "Air Force, Pacific Fleet (ashore at Pearl Harbor)"
+      "command": "Air Force, Pacific Fleet (ashore at Pearl Harbor)",
+      "ashore": "pearl-harbor"
     }
   ],
   "aviator": true,

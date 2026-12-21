@@ -12,7 +12,8 @@
     {
       "from": "1942-09-01",
       "until": "1943-07-01",
-      "command": "Carrier Division 11 and the R-Area Air Force, the seaplanes of the Solomons (ashore at the Shortlands)"
+      "command": "Carrier Division 11 and the R-Area Air Force, the seaplanes of the Solomons (ashore at the Shortlands)",
+      "ashore": "shortland"
     },
     {
       "from": "1944-02-01",

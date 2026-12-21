@@ -16,10 +16,10 @@
     "date": "1942-05-01",
     "why": "Came to the South Pacific as Commander, Aircraft, South Pacific Area"
   },
-  "away": [
+  "leaves": [
     {
-      "from": "1942-09-21",
-      "until": "1944-08-01",
+      "date": "1942-09-21",
+      "returns": "1944-08-01",
       "why": "Chief of the Bureau of Aeronautics, then Deputy Chief of Naval Operations for Air, in Washington"
     }
   ],
@@ -27,7 +27,8 @@
     {
       "from": "1942-05-01",
       "until": "1942-05-20",
-      "command": "Aircraft, South Pacific Area (ashore)"
+      "command": "Aircraft, South Pacific Area (ashore)",
+      "ashore": "noumea"
     },
     {
       "from": "1942-05-20",

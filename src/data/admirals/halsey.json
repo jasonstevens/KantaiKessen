@@ -32,7 +32,19 @@
     },
     {
       "from": "1942-10-18",
-      "command": "South Pacific Area and South Pacific Force (ashore at Nouméa)"
+      "command": "South Pacific Area and South Pacific Force (ashore at Nouméa)",
+      "ashore": "noumea",
+      "until": "1944-06-15"
+    },
+    {
+      "from": "1944-08-26",
+      "until": "1945-01-26",
+      "command": "Third Fleet, at sea in turn with Spruance (New Jersey, not in the game)"
+    },
+    {
+      "from": "1945-05-27",
+      "command": "Third Fleet, at sea in turn with Spruance (Missouri)",
+      "flagship": "missouri"
     }
   ],
   "aviator": true,
@@ -44,7 +56,8 @@
   "sources": [
     "Wikipedia, \"William Halsey Jr.\" (read 12 December 2026): born 30 October 1882; rear admiral 1 March 1938, vice admiral 13 June 1940, admiral 18 November 1942 (the rank table; the text says October); Carrier Division 2 in Enterprise in December 1941; in hospital from 26 May 1942; COMSOPAC from 18 October 1942; naval aviator's wings on 15 May 1935.",
     "The game's own scenario of 8 December 1941 (src/data/scenarios/1941-12-08/), whose force notes name the admiral and his flagship, from the sources listed there",
+    "The general record (Morison; the builder's memory, not the article, 22 December 2026): South Pacific Area handed to Vice Admiral Newton on 15 June 1944; the Third Fleet taken over at sea from the Fifth on 26 August 1944 in New Jersey and handed back on 26 January 1945; taken over again on 27 May 1945 in Missouri.",
     "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
   ],
-  "notes": "The page has him aggressive and a risk-taker: aggression 5, prudence 2. Nerve 3: the strain of the first raids put him in hospital. The day he was fit again is not given (\"September 1942\"): taken as 15 September (UNSURE). The day Task Force 8 sailed for Wake (28 November 1941) is from the general record, not the page."
+  "notes": "The page has him aggressive and a risk-taker: aggression 5, prudence 2. Nerve 3: the strain of the first raids put him in hospital. The day he was fit again is not given (\"September 1942\"): taken as 15 September (UNSURE). The day Task Force 8 sailed for Wake (28 November 1941) is from the general record, not the page. His later commands are from the general record, each day UNSURE: South Pacific Area held ashore at Nouméa until 15 June 1944, when he left for the Third Fleet; the Third Fleet at sea from 26 August 1944 to 26 January 1945 in New Jersey (not in the game, so he has no flagship then and is ashore, to be given a force) and again from 27 May 1945 in Missouri."
 }

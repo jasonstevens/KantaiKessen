@@ -8,9 +8,9 @@
       "from": "1943-01-01"
     }
   ],
-  "away": [
+  "leaves": [
     {
-      "from": "1944-06-15",
+      "date": "1944-06-15",
       "why": "Director of Navy Public Relations in Washington, then not again at sea in the Pacific"
     }
   ],
@@ -32,5 +32,5 @@
     "Wikipedia, \"Aaron S. Merrill\" (read 21 December 2026): born 26 March 1890; captain of Indiana from April 1942; rear admiral January 1943; Task Force 68 at Blackett Strait in March 1943; the cruiser-destroyer force at Empress Augusta Bay, \"a hard-fought night battle\"; Montpelier \"the Admiral's flagship\"; Director of Public Relations 15 June 1944 to 23 April 1945; the first admiral to use radar alone for fire control.",
     "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
   ],
-  "notes": "Read as aggression 4, prudence 3, nerve 4 (Empress Augusta Bay, fought by radar at night). Each UNSURE: rear admiral taken as 1 January 1943; command from 25 January 1943. After April 1945 the page has no Pacific command: away for good from June 1944."
+  "notes": "Read as aggression 4, prudence 3, nerve 4 (Empress Augusta Bay, fought by radar at night). Each UNSURE: rear admiral taken as 1 January 1943; command from 25 January 1943. After April 1945 the page has no Pacific command: he leaves the fleet for good in June 1944."
 }

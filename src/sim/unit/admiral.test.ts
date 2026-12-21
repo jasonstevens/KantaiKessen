@@ -47,7 +47,7 @@ function war(scenario = '1941-12-08', human: 'allies' | 'japan' = 'allies'): Sim
 function flag(state: SimState, id: string, flagship: string, directive: Partial<Directive> = {}): AdmiralState {
   const record = world.data.admirals[id]
   if (!record) throw new Error(`No admiral "${id}".`)
-  const admiral: AdmiralState = { id, side: record.navy === 'japan' ? 'japan' : 'allies', rank: 'rearAdmiral', rankSince: 0, flagship, strain: 0, directive: { ...DEFAULT_DIRECTIVE, ...directive }, record: { daysAtSea: 0, actions: [], shipsLost: [] } }
+  const admiral: AdmiralState = { id, side: record.navy === 'japan' ? 'japan' : 'allies', rank: 'rearAdmiral', rankSince: 0, ashoreSince: 0, flagship, strain: 0, directive: { ...DEFAULT_DIRECTIVE, ...directive }, record: { daysAtSea: 0, actions: [], shipsLost: [] } }
   state.admirals.push(admiral)
   return admiral
 }
@@ -151,11 +151,13 @@ describe('the opening of a war', () => {
     expect(state.admirals.some(admiral => admiral.id === 'scott')).toBe(false)
   }, 60_000)
 
-  it('leaves out the dead and keeps away those history had away', () => {
+  it('leaves out the dead and those gone for good, and keeps away those history had away', () => {
     const state = war('1942-06-08')
     expect(state.admirals.some(admiral => admiral.id === 'yamaguchi' || admiral.id === 'phillips' || admiral.id === 'doorman')).toBe(false)
-    expect(admiralOf(state, 'brown').leave).toBeDefined()
-    expect(admiralOf(state, 'brown').leave?.until).toBeUndefined()
+    // Brown left the fleet for good in April 1942; Halsey was in hospital until September, McCain held his command ashore at Nouméa.
+    expect(state.admirals.some(admiral => admiral.id === 'brown')).toBe(false)
+    expect(admiralOf(state, 'halsey').leave?.until).toBe(timeOfDate('1942-09-15'))
+    expect(admiralOf(state, 'ghormley').ashore).toEqual({ base: 'noumea', flag: true })
     expect(admiralOf(state, 'fletcher').flagship).toBe('astoria')
     expect(commanderOf(state, forceWith(state, 'enterprise'))?.id).toBe('spruance')
   })
@@ -187,6 +189,61 @@ describe('the days of a war', () => {
     state.time += 31 * SECONDS_PER_DAY
     dayOfAdmirals(state, world)
     expect(halsey.leave).toBeUndefined()
+  })
+})
+
+describe('leaving the fleet and commands ashore', () => {
+  it('takes an admiral from the fleet on history\'s day, once his force is out of action, and brings him back when he returns', () => {
+    const state = war()
+    const spruance = admiralOf(state, 'spruance')
+    state.time = timeOfDate('1942-06-18')
+    dayOfAdmirals(state, world)
+    expect(spruance.flagship).toBeUndefined()
+    expect(spruance.leave).toEqual({ until: timeOfDate('1943-08-05'), why: expect.stringMatching(/chief of staff/i) })
+    expect(cannotFor(state, 'spruance')).toBe('He is on leave.')
+    state.time = timeOfDate('1943-08-05')
+    dayOfAdmirals(state, world)
+    expect(spruance.leave).toBeUndefined()
+    expect(cannotFor(state, 'spruance')).toBeUndefined()
+  })
+
+  it('takes one for good on his day, and never brings him back', () => {
+    const state = war('1942-06-08')
+    const ghormley = admiralOf(state, 'ghormley')
+    state.time = timeOfDate('1942-10-18')
+    dayOfAdmirals(state, world)
+    expect(ghormley.leave?.until).toBeUndefined()
+    expect(cannotFor(state, 'ghormley')).toBe('He has left the fleet.')
+    state.time += 400 * SECONDS_PER_DAY
+    dayOfAdmirals(state, world)
+    expect(cannotFor(state, 'ghormley')).toBe('He has left the fleet.')
+  })
+
+  it('keeps a commander ashore out of command at sea: never the staff\'s choice, and refused to the player', () => {
+    const state = war('1942-06-08', 'japan')
+    expect(cannotFor(state, 'ghormley')).toMatch(/command ashore/)
+    const taskForce = forceWith(state, 'enterprise')
+    expect(applyCommand(state, world, 'allies', { type: 'AssignAdmiral', admiralId: 'ghormley', taskForceId: taskForce.id }).ok).toBe(false)
+    for (const admiral of state.admirals) if (admiral.side === 'allies' && admiral.id !== 'ghormley') admiral.leave = { why: 'A test.' }
+    for (const admiral of flagsIn(state, taskForce)) delete admiral.flagship
+    order(state, world, taskForce, { kind: 'raid', base: 'wake', home: 'pearl-harbor' }, 'A test.')
+    expect(travellingTo(state, taskForce)).toEqual([])
+  })
+
+  it('sends an admiral from his flagship to the base of the command he takes up ashore, and frees him when it ends', () => {
+    const state = war('1942-06-08')
+    const halsey = admiralOf(state, 'halsey')
+    delete halsey.leave
+    halsey.flagship = 'enterprise'
+    state.time = timeOfDate('1942-10-18')
+    dayOfAdmirals(state, world)
+    expect(halsey.travel).toMatchObject({ base: 'noumea' })
+    arrive(state, halsey)
+    expect(halsey.ashore).toEqual({ base: 'noumea', flag: true })
+    state.time = timeOfDate('1944-06-15')
+    dayOfAdmirals(state, world)
+    expect(halsey.ashore).toEqual({ base: 'noumea' })
+    expect(cannotFor(state, 'halsey')).toBeUndefined()
   })
 })
 
@@ -317,6 +374,58 @@ describe('the staff and its admirals', () => {
     expect(state.admirals.filter(admiral => admiral.travel)).toEqual([fletcher])
     arrive(state, fletcher)
     expect(commanderOf(state, taskForce12)?.id).toBe('fletcher')
+  })
+
+  it('fits the man to the force: a carrier admiral to carriers, a rear admiral to a cruiser division, then the one longest ashore', () => {
+    const state = war('1942-06-08', 'japan')
+    const free = (ids: string[]): void => {
+      for (const admiral of state.admirals) {
+        if (admiral.side !== 'allies') continue
+        delete admiral.flagship
+        if (ids.includes(admiral.id)) delete admiral.leave
+        else admiral.leave = { why: 'A test.' }
+      }
+    }
+    // Carriers: Fitch, an aviator, before Newton, a cruiser man, though Newton is the longer ashore.
+    free(['fitch', 'newton'])
+    admiralOf(state, 'fitch').ashoreSince = state.time
+    admiralOf(state, 'newton').ashoreSince = state.time - 30 * SECONDS_PER_DAY
+    const force = forceWith(state, 'enterprise')
+    order(state, world, force, { kind: 'raid', base: 'wake', home: 'pearl-harbor' }, 'A test.')
+    expect(travellingTo(state, force).map(admiral => admiral.id)).toEqual(['fitch'])
+    // Cruisers: a rear admiral before a vice admiral, and the longer ashore of two rear admirals.
+    delete admiralOf(state, 'fitch').travel
+    free(['newton', 'scott', 'callaghan'])
+    admiralOf(state, 'scott').rank = 'viceAdmiral'
+    admiralOf(state, 'scott').ashoreSince = state.time - 90 * SECONDS_PER_DAY
+    admiralOf(state, 'newton').ashoreSince = state.time - 60 * SECONDS_PER_DAY
+    admiralOf(state, 'callaghan').ashoreSince = state.time - 30 * SECONDS_PER_DAY
+    force.shipIds = force.shipIds.filter(id => ['heavyCruiser', 'lightCruiser', 'destroyer'].includes(world.data.classes[world.data.ships[id]?.class ?? '']?.type ?? ''))
+    delete force.mission
+    order(state, world, force, { kind: 'cover', base: 'midway', home: 'pearl-harbor', until: state.time + SECONDS_PER_DAY }, 'A test.')
+    expect(travellingTo(state, force).map(admiral => admiral.id)).toEqual(['newton'])
+  })
+
+  it('gives no admiral to a routine run of men and supplies, but one to a run of warships alone to a base with the enemy ashore', () => {
+    const state = war('1942-06-08', 'allies')
+    const runOf = (ships: string[], base: string): TaskForce => {
+      const taskForce = forceWith(state, ships[0] ?? '')
+      taskForce.shipIds = ships
+      for (const admiral of flagsIn(state, taskForce)) delete admiral.flagship
+      order(state, world, taskForce, { kind: 'reinforce', base, home: 'truk' }, 'A test.')
+      return taskForce
+    }
+    const japanese = state.taskForces.filter(taskForce => taskForce.side === 'japan')
+    const destroyers = japanese.flatMap(taskForce => taskForce.shipIds).filter(id => world.data.classes[world.data.ships[id]?.class ?? '']?.type === 'destroyer').slice(0, 3)
+    expect(destroyers).toHaveLength(3)
+    const quiet = runOf(destroyers, 'rabaul')
+    expect(travellingTo(state, quiet)).toEqual([])
+    const rabaul = state.bases.find(base => base.id === 'rabaul')
+    if (!rabaul) throw new Error('No Rabaul.')
+    rabaul.ashore = { side: 'allies', troops: [], since: state.time, suppliesTons: 0 }
+    delete quiet.mission
+    order(state, world, quiet, { kind: 'reinforce', base: 'rabaul', home: 'truk' }, 'A test.')
+    expect(travellingTo(state, quiet)).toHaveLength(1)
   })
 
   it('leaves the player\'s forces alone while the player runs operations', () => {

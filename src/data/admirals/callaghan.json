@@ -12,10 +12,10 @@
     "date": "1942-04-01",
     "why": "Promoted to rear admiral; he had been captain of San Francisco, and became chief of staff to Ghormley"
   },
-  "away": [
+  "leaves": [
     {
-      "from": "1942-04-01",
-      "until": "1942-10-18",
+      "date": "1942-04-01",
+      "returns": "1942-10-18",
       "why": "Chief of staff to Vice Admiral Ghormley, ashore"
     }
   ],

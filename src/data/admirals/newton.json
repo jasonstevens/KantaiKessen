@@ -12,10 +12,10 @@
       "from": "1943-10-19"
     }
   ],
-  "away": [
+  "leaves": [
     {
-      "from": "1942-01-15",
-      "until": "1943-10-19",
+      "date": "1942-01-15",
+      "returns": "1943-10-19",
       "why": "Sub-chief of Naval Operations in Washington"
     }
   ],

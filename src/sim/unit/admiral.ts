@@ -112,8 +112,10 @@ export interface AdmiralState {
    * flies his flag ashore is out of command at sea until he is given a flagship. Unset, he is at his navy's home port.
    */
   ashore?: { base: string; flag?: true }
-  /** On leave until then, or for good with no end. */
+  /** On leave until then, or gone from the fleet for good with no end. */
   leave?: { until?: SimTime; why: string }
+  /** When he was last at sea, or came into the war if he hasn't been: the staff gives a force to the one longest ashore of those that fit it equally. */
+  ashoreSince: SimTime
   /** When he was relieved of his command, until he is given another. */
   relieved?: SimTime
   killed?: { time: SimTime; how: string }
@@ -213,10 +215,15 @@ const OBJECTIVE_TYPES: Record<Objective, ReadonlySet<ShipType>> = {
 /** A target of his first objective counts as this much nearer, of his second this, of his third this. */
 const OBJECTIVE_WEIGHTS = [0.25, 0.5, 0.75]
 /**
- * The staff gives a flag officer to a force it sends out on these: a run of men and supplies to a base among them,
- * as Tanaka led the destroyers of the Tokyo Express.
+ * The staff gives a flag officer to a force it sends out on these: the real commands. A run of men and supplies to
+ * a base is routine and has none, but for the one kind history led with an admiral ("RUN_UNDER_FLAG").
  */
-const FLAG_MISSIONS: ReadonlySet<string> = new Set(['cover', 'hunt', 'intercept', 'invade', 'raid', 'reinforce'])
+const FLAG_MISSIONS: ReadonlySet<string> = new Set(['cover', 'hunt', 'intercept', 'invade', 'raid'])
+/** The ships of a force whose number and kind decide the grade the staff wants for it: its carriers and battleships. */
+const CAPITAL_SHIPS: ReadonlySet<ShipType> = new Set(['battlecruiser', 'battleship', 'fleetCarrier', 'lightCarrier'])
+const CARRIER_TYPES: ReadonlySet<ShipType> = new Set(['escortCarrier', 'fleetCarrier', 'lightCarrier'])
+/** A force with this many carriers and battleships together wants a vice admiral; fewer, a rear admiral (judgement: Task Force 58's groups of four carriers had rear admirals, Nagumo's six carriers a vice admiral). */
+const VICE_ADMIRAL_CAPITAL_SHIPS = 5
 /**
  * How an admiral goes to a new post (judgement): by boat or ship at this speed once this long has been taken to
  * arrange it, or by air, flying by day and staging overnight, this far a day once this long has been taken; he goes
@@ -342,16 +349,32 @@ function historicalRank(record: Admiral, time: SimTime): { rank: AdmiralRank; si
   return held
 }
 
-/** Whether he is in the war at a time: a flag officer by then, come to the theatre, and not yet dead. */
+/** Whether a dated stretch, from a day and until another or for good, covers a time. */
+function covers(from: string, until: string | undefined, time: SimTime): boolean {
+  return timeOfDate(from) <= time && (until === undefined || time < timeOfDate(until))
+}
+
+/** The command history had him hold ashore at a time, if any: while he holds it he commands nothing at sea (`doc/admirals.md`, "Commands ashore"). */
+export function shoreCommand(record: Admiral | undefined, time: SimTime): (Admiral['commands'][number] & { ashore: string }) | undefined {
+  return record?.commands.find((command): command is Admiral['commands'][number] & { ashore: string } => command.ashore !== undefined && covers(command.from, command.until, time))
+}
+
+/** History's departure from the fleet that covers a time, if any (`doc/admirals.md`, "Leaving the fleet"). */
+function leavingAt(record: Admiral, time: SimTime): NonNullable<Admiral['leaves']>[number] | undefined {
+  return record.leaves?.find(leaving => covers(leaving.date, leaving.returns, time))
+}
+
+/** Whether he is in the war at a time: a flag officer by then, come to the theatre, not gone from it for good, and not yet dead. */
 function inWar(record: Admiral, time: SimTime): boolean {
   if (record.died && timeOfDate(record.died.date) <= time) return false
+  if (record.leaves?.some(leaving => leaving.returns === undefined && timeOfDate(leaving.date) <= time)) return false
   if (record.joins && timeOfDate(record.joins.date) > time) return false
   return historicalRank(record, time) !== undefined
 }
 
 function newAdmiral(id: string, record: Admiral, time: SimTime): AdmiralState {
   const held = historicalRank(record, time) as { rank: AdmiralRank; since: SimTime }
-  return { id, side: sideOf(record.navy), rank: held.rank, rankSince: held.since, strain: 0, directive: { ...DEFAULT_DIRECTIVE, objectives: [] }, record: { daysAtSea: 0, actions: [], shipsLost: [] } }
+  return { id, side: sideOf(record.navy), rank: held.rank, rankSince: held.since, ashoreSince: time, strain: 0, directive: { ...DEFAULT_DIRECTIVE, objectives: [] }, record: { daysAtSea: 0, actions: [], shipsLost: [] } }
 }
 
 /** The admirals of a war at its opening: each in the war by then, with his flag where history had it that day, or away as history had him. */
@@ -360,11 +383,15 @@ export function openAdmirals(state: SimState, world: World): void {
   for (const [id, record] of Object.entries(world.data.admirals).sort(([a], [b]) => a.localeCompare(b))) {
     if (!inWar(record, state.time)) continue
     const admiral = newAdmiral(id, record, state.time)
-    const away = record.away?.find(each => timeOfDate(each.from) <= state.time && (each.until === undefined || state.time < timeOfDate(each.until)))
-    if (away) admiral.leave = { ...(away.until !== undefined && { until: timeOfDate(away.until) }), why: away.why }
-    const command = record.commands.find(each => timeOfDate(each.from) <= state.time && (each.until === undefined || state.time < timeOfDate(each.until)))
+    const away = record.away?.find(each => covers(each.from, each.until, state.time))
+    const gone = leavingAt(record, state.time)
+    if (away) admiral.leave = { until: timeOfDate(away.until), why: away.why }
+    else if (gone) admiral.leave = { ...(gone.returns !== undefined && { until: timeOfDate(gone.returns) }), why: gone.why }
+    const command = record.commands.find(each => covers(each.from, each.until, state.time))
     const flagship = command?.flagship === undefined ? undefined : ships.get(command.flagship)
-    if (!away && flagship && !flagship.sunk && !flagship.elsewhere && !state.admirals.some(other => other.flagship === flagship.id)) admiral.flagship = flagship.id
+    const shore = !admiral.leave && command?.ashore !== undefined ? shoreBaseFor(state, world, admiral.side, command.ashore) : undefined
+    if (shore) admiral.ashore = { base: shore, flag: true }
+    if (!admiral.leave && flagship && !flagship.sunk && !flagship.elsewhere && !state.admirals.some(other => other.flagship === flagship.id)) admiral.flagship = flagship.id
     state.admirals.push(admiral)
   }
 }
@@ -410,9 +437,11 @@ function navyOf(world: World, taskForce: TaskForce): Navy | undefined {
 }
 
 /** Whether an admiral could be given a command now, and if not why. */
-export function cannotCommand(state: SimState, admiral: AdmiralState): string | undefined {
+export function cannotCommand(state: SimState, world: World, admiral: AdmiralState): string | undefined {
   if (admiral.killed) return 'He was killed in action.'
-  if (admiral.leave) return 'He is on leave.'
+  if (admiral.leave) return admiral.leave.until === undefined ? 'He has left the fleet.' : 'He is on leave.'
+  const shore = shoreCommand(world.data.admirals[admiral.id], state.time)
+  if (shore) return `He holds a command ashore: ${shore.command}.`
   if (admiral.relieved !== undefined && state.time - admiral.relieved < RELIEVED_SECONDS) return 'He was relieved of his last command less than 60 days ago.'
   if (admiral.travel) return 'He is on his way to his new post.'
   return undefined
@@ -443,9 +472,22 @@ function harbourOf(state: SimState, world: World, side: Side, baseId: string): b
   return base !== undefined && base.side === side && !base.ashore && world.data.bases[baseId] !== undefined && world.data.bases[baseId]?.port !== 'anchorage'
 }
 
+/** Whether a side holds a base with no enemy ashore. */
+function heldBy(state: SimState, side: Side, baseId: string): boolean {
+  const base = state.bases.find(candidate => candidate.id === baseId)
+  return base !== undefined && base.side === side && !base.ashore
+}
+
+/** Where a command history had held ashore flies its flag: its own base while his side holds it, of any kind, else the nearest harbour of his side's to it. */
+function shoreBaseFor(state: SimState, world: World, side: Side, baseId: string): string | undefined {
+  if (heldBy(state, side, baseId)) return baseId
+  const at = world.data.bases[baseId]?.position
+  return at && nearestHarbour(state, world, side, at)
+}
+
 /** The base an admiral ashore is at: his own, while his side holds it, else his navy's home port or the nearest of his side's to it. */
 export function ashoreBase(state: SimState, world: World, admiral: AdmiralState): string | undefined {
-  if (admiral.ashore && harbourOf(state, world, admiral.side, admiral.ashore.base)) return admiral.ashore.base
+  if (admiral.ashore && heldBy(state, admiral.side, admiral.ashore.base)) return admiral.ashore.base
   const navy = world.data.admirals[admiral.id]?.navy
   const home = navy && HOME_PORTS[navy]
   if (home && harbourOf(state, world, admiral.side, home)) return home
@@ -499,30 +541,104 @@ function journey(seconds: number): string {
   return hours < 48 ? `about ${hours} hour${hours === 1 ? '' : 's'}` : `about ${Math.round(hours / 24)} days`
 }
 
+/** Whether a man is a carrier admiral: an aviator, or one history gave a carrier for his flagship. */
+function carrierAdmiral(world: World, record: Admiral): boolean {
+  return record.aviator || record.commands.some(command => command.flagship !== undefined && CARRIER_TYPES.has(classOf(world.data, command.flagship)?.type as ShipType))
+}
+
 /**
- * The staff gives a force it sends out on an operation a flag officer of its navy where it has none: the least
- * strained of those ashore, then the senior.
+ * The staff's run that goes under a flag officer, as Tanaka led the Tokyo Express: one of warships alone, carrying
+ * men to a base of its side's with the enemy ashore. A run with transports or merchant ships in it is routine.
+ */
+function runUnderFlag(state: SimState, world: World, taskForce: TaskForce): boolean {
+  if (taskForce.mission?.kind !== 'reinforce') return false
+  const base = taskForce.mission.base
+  if (!state.bases.some(candidate => candidate.id === base && candidate.ashore)) return false
+  return taskForce.shipIds.every(id => {
+    const type = classOf(world.data, id)?.type
+    return type !== undefined && WARSHIPS.has(type) && type !== 'submarine'
+  })
+}
+
+/**
+ * How well an admiral fits a force, the better the lower, in order (`doc/admirals.md`, "The staff's admirals"): a
+ * carrier admiral for a force with carriers and another for one without; the grade its carriers and battleships
+ * want; the least strained; then the one longest ashore.
+ */
+function fitFor(world: World, taskForce: TaskForce, admiral: AdmiralState): number[] {
+  const record = world.data.admirals[admiral.id]
+  const types = taskForce.shipIds.map(id => classOf(world.data, id)?.type)
+  const carriers = types.some(type => type !== undefined && CARRIER_TYPES.has(type))
+  const capital = types.filter(type => type !== undefined && CAPITAL_SHIPS.has(type)).length
+  const wanted = ADMIRAL_RANKS.indexOf(capital >= VICE_ADMIRAL_CAPITAL_SHIPS ? 'viceAdmiral' : 'rearAdmiral')
+  return [record && carrierAdmiral(world, record) === carriers ? 0 : 1, Math.abs(ADMIRAL_RANKS.indexOf(admiral.rank) - wanted), Math.round(admiral.strain * 20), admiral.ashoreSince]
+}
+
+/**
+ * The staff gives a force it sends out on an operation a flag officer of its navy where it has none: the one who
+ * fits it best (`fitFor`), free to go, within his dates, and not holding a command ashore. A routine run of men and
+ * supplies has none, and nor does a force with no warship to fly his flag.
  */
 export function staffAppoints(state: SimState, world: World, taskForce: TaskForce): void {
-  if (!taskForce.mission || !FLAG_MISSIONS.has(taskForce.mission.kind) || !staffRuns(state, taskForce.side) || commanderOf(state, taskForce) || travellingTo(state, taskForce).length > 0) return
+  if (!taskForce.mission || !(FLAG_MISSIONS.has(taskForce.mission.kind) || runUnderFlag(state, world, taskForce)) || !staffRuns(state, taskForce.side) || commanderOf(state, taskForce) || travellingTo(state, taskForce).length > 0) return
   const navy = navyOf(world, taskForce)
   const ships = shipsById(state)
   const free = state.admirals.filter(admiral => {
-    if (admiral.side !== taskForce.side || cannotCommand(state, admiral) !== undefined || admiral.strain >= STAFF_RESTS_AT || admiral.ashore?.flag) return false
+    if (admiral.side !== taskForce.side || cannotCommand(state, world, admiral) !== undefined || admiral.strain >= STAFF_RESTS_AT || admiral.ashore?.flag) return false
     if (world.data.admirals[admiral.id]?.navy !== navy) return false
     // Not one whose flag is at sea; one whose flag flies in a ship in port can shift it.
     return admiral.flagship === undefined || ships.get(admiral.flagship)?.taskForceId === undefined
   })
-  const chosen = free.sort((a, b) => Math.round(a.strain * 20) - Math.round(b.strain * 20) || compareSeniority(a, b))[0]
+  const fits = new Map(free.map(admiral => [admiral, fitFor(world, taskForce, admiral)]))
+  const chosen = free.sort((a, b) => {
+    const [fitA, fitB] = [fits.get(a) ?? [], fits.get(b) ?? []]
+    for (let index = 0; index < fitA.length; index++) if ((fitA[index] ?? 0) !== (fitB[index] ?? 0)) return (fitA[index] ?? 0) - (fitB[index] ?? 0)
+    return compareSeniority(a, b)
+  })[0]
   const flagship = chosen && flagshipFor(state, world, taskForce)
-  if (!chosen || !flagship) return
+  const type = flagship === undefined ? undefined : classOf(world.data, flagship)?.type
+  if (!chosen || !flagship || type === undefined || !WARSHIPS.has(type)) return
   // He goes out to her as any admiral given a command does, and the force sails meanwhile under the staff's doctrine.
   const seconds = sendOff(state, world, chosen, taskForce.position, { flagship, taskForceId: taskForce.id })
   delete chosen.relieved
   if (taskForce.side === state.human) tell(state, { side: taskForce.side, kind: 'admiral', taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...taskForce.position }, detail: `The staff has given ${taskForce.name} to ${titleOf(world, chosen)}, who will hoist his flag in ${shipRecord(world.data, flagship)?.name ?? flagship} in ${journey(seconds)}.`, staff: true })
 }
 
-/** Once a day: admirals come into the war, take their grades as history gave them, come back from leave, and feel the strain or shed it. */
+/**
+ * He leaves the fleet on history's day, once his force is out of action: he hauls down his flag and is gone, until
+ * he returns or for good (`doc/admirals.md`, "Leaving the fleet"). Returns whether he has gone.
+ */
+function leaveFleet(state: SimState, world: World, admiral: AdmiralState, record: Admiral): boolean {
+  const gone = leavingAt(record, state.time)
+  if (!gone || admiral.leave?.why === gone.why || inAction(state, forceOf(state, admiral))) return false
+  const force = forceOf(state, admiral)
+  delete admiral.flagship
+  delete admiral.travel
+  delete admiral.ashore
+  admiral.leave = { ...(gone.returns !== undefined && { until: timeOfDate(gone.returns) }), why: gone.why }
+  if (admiral.side === state.human) tell(state, { side: admiral.side, kind: 'admiral', ...(force && { taskForceId: force.id, taskForceName: force.name, position: { ...force.position } }), detail: `${titleOf(world, admiral)} has left the fleet${gone.returns === undefined ? '' : ` until ${gone.returns}`}: ${gone.why}.` })
+  return true
+}
+
+/**
+ * While he holds a command ashore he flies his flag at its base, going there from his flagship once her force is
+ * out of action; when it ends he can be given a command at sea again (`doc/admirals.md`, "Commands ashore").
+ */
+function keepShoreCommand(state: SimState, world: World, admiral: AdmiralState, record: Admiral): void {
+  const shore = shoreCommand(record, state.time)
+  if (!shore) {
+    const ended = admiral.ashore?.flag && record.commands.some(command => command.ashore !== undefined && command.until !== undefined && state.time - timeOfDate(command.until) < SECONDS_PER_DAY && state.time >= timeOfDate(command.until))
+    if (ended && admiral.ashore) admiral.ashore = { base: admiral.ashore.base }
+    return
+  }
+  const base = shoreBaseFor(state, world, admiral.side, shore.ashore)
+  if (base === undefined || (admiral.ashore?.flag && admiral.ashore.base === base) || (admiral.travel && 'base' in admiral.travel && admiral.travel.base === base)) return
+  if (inAction(state, forceOf(state, admiral))) return
+  const seconds = sendOff(state, world, admiral, world.data.bases[base]?.position, { base })
+  if (admiral.side === state.human) tell(state, { side: admiral.side, kind: 'admiral', detail: `${titleOf(world, admiral)} takes up his command ashore, ${shore.command}, and will hoist his flag at ${world.data.bases[base]?.name ?? base} in ${journey(seconds)}.` })
+}
+
+/** Once a day: admirals come into the war, take their grades as history gave them, come back from leave, leave the fleet or take up commands ashore as history had them, and feel the strain or shed it. */
 export function dayOfAdmirals(state: SimState, world: World): void {
   const known = new Set(state.admirals.map(admiral => admiral.id))
   for (const [id, record] of Object.entries(world.data.admirals).sort(([a], [b]) => a.localeCompare(b))) {
@@ -541,6 +657,7 @@ export function dayOfAdmirals(state: SimState, world: World): void {
       admiral.rankSince = state.time
       if (admiral.side === state.human) tell(state, { side: admiral.side, kind: 'admiral', detail: `${world.data.admirals[admiral.id]?.name ?? admiral.id} is promoted ${RANK_NAMES[held.rank].toLowerCase()}.` })
     }
+    if (record && leaveFleet(state, world, admiral, record)) continue
     if (admiral.leave) {
       if (admiral.leave.until !== undefined && admiral.leave.until <= state.time) {
         delete admiral.leave
@@ -552,8 +669,10 @@ export function dayOfAdmirals(state: SimState, world: World): void {
         continue
       }
     }
+    if (record) keepShoreCommand(state, world, admiral, record)
     const atSea = admiral.flagship !== undefined && ships.get(admiral.flagship)?.taskForceId !== undefined
     if (atSea) {
+      admiral.ashoreSince = state.time
       admiral.record.daysAtSea++
       addStrain(state, world, admiral, STRAIN_AT_SEA * nerveFactor(world, admiral))
     } else {
@@ -671,7 +790,7 @@ function findAdmiral(state: SimState, side: Side, id: string): AdmiralState | un
 export function assignAdmiral(state: SimState, world: World, side: Side, admiralId: string, taskForceId: number): string | undefined {
   const admiral = findAdmiral(state, side, admiralId)
   if (!admiral) return 'No such admiral.'
-  const cannot = cannotCommand(state, admiral)
+  const cannot = cannotCommand(state, world, admiral)
   if (cannot) return cannot
   const taskForce = state.taskForces.find(candidate => candidate.id === taskForceId && candidate.side === side)
   if (!taskForce) return 'No such task force.'
@@ -722,7 +841,7 @@ export function hourOfAdmirals(state: SimState, world: World): void {
     const told = admiral.side === state.human
     if ('base' in travel) {
       delete admiral.travel
-      const base = harbourOf(state, world, admiral.side, travel.base) ? travel.base : nearestHarbour(state, world, admiral.side, world.data.bases[travel.base]?.position ?? { lat: 0, lon: 0 })
+      const base = heldBy(state, admiral.side, travel.base) ? travel.base : nearestHarbour(state, world, admiral.side, world.data.bases[travel.base]?.position ?? { lat: 0, lon: 0 })
       if (base) admiral.ashore = { base, flag: true }
       if (told) tell(state, { side: admiral.side, kind: 'admiral', detail: `${titleOf(world, admiral)} has hoisted his flag ashore at ${world.data.bases[base ?? travel.base]?.name ?? base}.` })
       continue

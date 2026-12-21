@@ -354,10 +354,22 @@ export const admiralSchema = z.strictObject({
   ranks: z.array(z.strictObject({ rank: z.enum(ADMIRAL_RANKS), from: date })).min(1),
   /** He is not to be had before this day: he came to the theatre, or to flag rank, then. */
   joins: z.strictObject({ date, why: z.string().min(1) }).optional(),
-  /** Times history had him away from the fleet (ill, or in a post ashore): a war opening in one starts with him away until its end, or for good without one. */
-  away: z.array(z.strictObject({ from: date, until: date.optional(), why: z.string().min(1) })).optional(),
-  /** His commands at sea as history had them, in date order; a war opens with his flag in the flagship of the one he then held. */
-  commands: z.array(z.strictObject({ from: date, until: date.optional(), command: z.string().min(1), flagship: id.optional() })).min(1),
+  /**
+   * Times history had him away from the fleet ill or wounded: a war opening in one starts with him away until its
+   * end. Later ones are not replayed, as the war decides who is worn or hurt.
+   */
+  away: z.array(z.strictObject({ from: date, until: date, why: z.string().min(1) })).optional(),
+  /**
+   * The days history took him from command at sea, to a post elsewhere or relieved, in date order: he leaves the fleet
+   * on each in every war, for good unless he `returns` (`doc/admirals.md`, "Leaving the fleet").
+   */
+  leaves: z.array(z.strictObject({ date, returns: date.optional(), why: z.string().min(1) })).optional(),
+  /**
+   * His commands as history had them, in date order; a war opens with his flag in the flagship of the one he then
+   * held. One held ashore names the base its flag flies at (`ashore`, a base of `bases/`): while he holds it he
+   * commands nothing at sea (`doc/admirals.md`, "Commands ashore").
+   */
+  commands: z.array(z.strictObject({ from: date, until: date.optional(), command: z.string().min(1), flagship: id.optional(), ashore: id.optional() })).min(1),
   /** He qualified as a naval aviator (or, in the Japanese navy, came up through aviation). */
   aviator: z.boolean(),
   /** Killed in action or died in the war, as history had it: a war opening after it starts without him. */

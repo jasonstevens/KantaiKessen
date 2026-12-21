@@ -16,10 +16,10 @@
       "from": "1944-02-04"
     }
   ],
-  "away": [
+  "leaves": [
     {
-      "from": "1942-06-18",
-      "until": "1943-08-05",
+      "date": "1942-06-18",
+      "returns": "1943-08-05",
       "why": "Chief of staff to Admiral Nimitz, ashore at Pearl Harbor"
     }
   ],

@@ -17,17 +17,20 @@
     {
       "from": "1942-01-06",
       "until": "1942-12-25",
-      "command": "Southeast Pacific Area (ashore)"
+      "command": "Southeast Pacific Area (ashore)",
+      "ashore": "balboa"
     },
     {
       "from": "1942-12-25",
       "until": "1944-03-01",
-      "command": "Deputy Commander, South Pacific Area (ashore)"
+      "command": "Deputy Commander, South Pacific Area (ashore)",
+      "ashore": "noumea"
     },
     {
       "from": "1944-03-01",
       "until": "1944-12-26",
-      "command": "Inspector General, Pacific Fleet (ashore)"
+      "command": "Inspector General, Pacific Fleet (ashore)",
+      "ashore": "pearl-harbor"
     },
     {
       "from": "1944-12-26",

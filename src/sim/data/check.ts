@@ -450,8 +450,21 @@ export function checkData(data: GameData, mask: LandMask): string[] {
       if (command.flagship !== undefined && !flagship) problems.push(`${at}: his flagship "${command.flagship}" is not in ships/.`)
       else if (flagship && sideOf(flagship.navy) !== sideOf(admiral.navy)) problems.push(`${at}: his flagship ${command.flagship} is the other side's.`)
       if (admiral.died && command.from > admiral.died.date) problems.push(`${at}: he holds a command after he died.`)
+      // A command held ashore says so, flies its flag at a base, and has no flagship at sea.
+      if ((command.ashore !== undefined) !== /\bashore\b/.test(command.command)) problems.push(`${at}: his command "${command.command}" says it was held ashore but names no base for it, or names one and doesn't say so.`)
+      if (command.ashore !== undefined && !data.bases[command.ashore]) problems.push(`${at}: the base "${command.ashore}" his command was held at is not in bases/.`)
+      if (command.ashore !== undefined && command.flagship !== undefined) problems.push(`${at}: his command "${command.command}" is held ashore and at sea in a flagship.`)
     })
-    for (const away of admiral.away ?? []) if (away.until !== undefined && away.until <= away.from) problems.push(`${at}: a time away ends before it begins.`)
+    for (const away of admiral.away ?? []) if (away.until <= away.from) problems.push(`${at}: a time away ends before it begins.`)
+    admiral.leaves?.forEach((leaving, index) => {
+      const before = admiral.leaves?.[index - 1]
+      if (before && (before.returns === undefined || leaving.date < before.returns)) problems.push(`${at}: he leaves the fleet again before he came back.`)
+      if (leaving.returns !== undefined && leaving.returns <= leaving.date) problems.push(`${at}: he comes back to the fleet before he left it.`)
+      // Gone, he holds no command at sea.
+      for (const command of admiral.commands) {
+        if (command.flagship !== undefined && command.from < (leaving.returns ?? '9999') && (command.until ?? '9999') > leaving.date) problems.push(`${at}: his command "${command.command}" falls while he is gone from the fleet.`)
+      }
+    })
     if (admiral.died && admiral.died.date <= admiral.born) problems.push(`${at}: he dies before he was born.`)
   }
   return problems

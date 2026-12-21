@@ -76,7 +76,7 @@ export function admiralViews(state: SimState, world: World, side: Side): Admiral
     const flagship = admiral.flagship === undefined ? undefined : ships.get(admiral.flagship)
     const taskForce = flagship?.taskForceId === undefined ? undefined : state.taskForces.find(candidate => candidate.id === flagship.taskForceId)
     const status = statusOf(state, admiral, taskForce !== undefined && commanderOf(state, taskForce) === admiral, taskForce !== undefined, flagship?.base !== undefined)
-    const cannot = cannotCommand(state, admiral)
+    const cannot = cannotCommand(state, world, admiral)
     views.push({
       id: admiral.id,
       name: record.name,
