@@ -22,6 +22,7 @@ import { SECONDS_PER_DAY, formatTime } from '../src/sim/core/clock.ts'
 import { sideOf, timeOfDate } from '../src/sim/data/check.ts'
 import { classOf } from '../src/sim/logistics/fuel.ts'
 import { tick } from '../src/sim/step.ts'
+import { commanderOf } from '../src/sim/unit/admiral.ts'
 import { createWar } from '../src/sim/war/scenario.ts'
 import { shipsOnLand } from '../src/sim/war/onLand.ts'
 import { LOST, standing } from '../src/sim/war/score.ts'
@@ -191,6 +192,38 @@ function admiralsHour(): void {
   }
 }
 
+/** Who commanded a force at some time, how many forces each, and what the killed were commanding when they went down (`admiralsTick`). */
+const commanded = new Map<string, Set<number>>()
+const lastForce = new Map<string, string>()
+const deaths: string[] = []
+function admiralsTick(): void {
+  if (state.time % 600 === 0) {
+    for (const taskForce of state.taskForces) {
+      const commander = commanderOf(state, taskForce)
+      if (!commander) continue
+      const forces = commanded.get(commander.id) ?? new Set<number>()
+      forces.add(taskForce.id)
+      commanded.set(commander.id, forces)
+    }
+  }
+  for (const admiral of state.admirals) {
+    if (admiral.killed) {
+      if (lastForce.has(admiral.id) && !deaths.some(each => each.startsWith(`${admiral.id} `))) deaths.push(`${admiral.id} ${formatTime(admiral.killed.time).split(',')[0]}: ${lastForce.get(admiral.id)}`)
+      continue
+    }
+    if (admiral.flagship === undefined || state.time % 60 !== 0) continue
+    const ship = state.ships.find(each => each.id === admiral.flagship)
+    const taskForce = ship?.taskForceId === undefined ? undefined : state.taskForces.find(each => each.id === ship.taskForceId)
+    if (!taskForce) continue
+    const mission = taskForce.mission?.kind ?? 'none'
+    const previous = lastForce.get(admiral.id)
+    // A force that retires keeps the mission it was on before, for the tally.
+    const kind = mission === 'retire' && previous?.startsWith(`${taskForce.name} (`) ? previous.slice(taskForce.name.length + 2).split(',')[0] : mission
+    const heavy = taskForce.shipIds.filter(id => HEAVY.has(classOf(world.data, id)?.type ?? '')).length
+    lastForce.set(admiral.id, `${taskForce.name} (${kind}, ${taskForce.shipIds.length} ships, ${heavy} heavy, flagship ${admiral.flagship}, ${commanderOf(state, taskForce) === admiral ? 'commanding' : 'second'})`)
+  }
+}
+
 function admiralsReport(): void {
   console.log('\nAdmirals:')
   for (const side of ['allies', 'japan'] as const) {
@@ -203,7 +236,14 @@ function admiralsReport(): void {
     console.log(`  ${side} operations timed by night: ${count('night', 'reinforce')} runs, ${count('night', 'cover')} covering forces; by day: ${count('day', 'reinforce')} runs, ${count('day', 'cover')} covering forces`)
     const commanders = state.admirals.filter(admiral => admiral.side === side)
     console.log(`  ${side} admirals at the end: ${commanders.filter(admiral => admiral.flagship !== undefined).length} with a flag afloat, ${commanders.filter(admiral => admiral.killed).length} killed, ${commanders.filter(admiral => admiral.leave).length} on leave or away, of ${commanders.length}`)
+    const ever = commanders.filter(admiral => commanded.has(admiral.id))
+    console.log(`  ${side} admirals who commanded a force: ${ever.length} of ${commanders.length}: ${ever.map(admiral => `${admiral.id} ${commanded.get(admiral.id)?.size}`).join(', ')}`)
+    console.log(`  ${side} never: ${commanders.filter(admiral => !commanded.has(admiral.id)).map(admiral => `${admiral.id}${admiral.killed ? ' (killed)' : admiral.leave ? ` (${admiral.leave.until === undefined ? 'gone' : 'on leave'})` : ''}`).join(', ') || 'none'}`)
   }
+  const notYet = Object.keys(world.data.admirals).filter(id => !state.admirals.some(admiral => admiral.id === id))
+  console.log(`  Not in this war: ${notYet.join(', ') || 'none'}`)
+  console.log(`  Killed, and what each was in when he went down:${deaths.length > 0 ? '' : ' none'}`)
+  for (const death of deaths) console.log(`    ${death}`)
 }
 
 const began = performance.now()
@@ -214,6 +254,7 @@ for (let day = 0; day < days; day++) {
   while (state.time < until && !state.ended) {
     if (state.hot) hot++
     tick(state, world)
+    admiralsTick()
     if (state.time % 3600 === 0) {
       fuelHour()
       admiralsHour()
