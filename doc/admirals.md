@@ -177,16 +177,18 @@ admirals"), so routine runs are not timed.
   force, the ships of his lost and the enemy's sunk in it (named where his side knew which she was); every ship lost
   under his command.
 - A flagship sunk takes her admiral with her three times in ten (judgement, from Phillips, Doorman, Yamaguchi,
-  Callaghan and Scott against those taken off); otherwise he shifts his flag to the heaviest ship left, or goes
-  ashore. His side is told either way.
+  Callaghan and Scott against those taken off); otherwise he shifts his flag to the heaviest warship left, or goes
+  ashore. A flag flies only in a warship, never a merchant ship or a submarine, for the player's admirals as for the
+  staff's. His side is told either way.
 
 ### The staff's admirals
 
 On a side whose operations the staff runs (the enemy's always, the player's when left to it), a force it sends out
 to cover, hunt, intercept, invade or raid with no flag officer and none on his way to it is given one. A run of men
 and supplies to a base is routine and goes without, unless it is the kind history led with an admiral, as Tanaka and
-Hashimoto led the Tokyo Express: warships alone, carrying men to a base of its side's with the enemy ashore. Nor is a
-flag hoisted in a force with no warship to fly it.
+Hashimoto led the Tokyo Express: warships alone, carrying men to a base of its side's with the enemy ashore. Nor
+does a force too small to be an admiral's command have one: it needs a cruiser or heavier, or four warships (a pair
+of destroyers sent after a contact had a commander, not an admiral).
 
 The admiral is of the force's navy, not at sea, not on leave or gone, not lately relieved, not on his way to a post,
 not flying his flag ashore nor holding a command ashore, and under 0.6 strain. Of those, the one who fits the force,
@@ -241,8 +243,11 @@ Its own admirals only, through `buildView`; never the enemy's, nor who commands 
 - The staff's choice (22 December 2026): the order kind, size, strain, time ashore, seniority; a carrier admiral as
   an aviator or a man history gave a carrier flagship; five carriers and battleships for a vice admiral; a full
   admiral counted a grade off for a vice admiral's force; a run under a flag only as the Tokyo Express ran (warships
-  alone, to a base with the enemy ashore); no flag in a force without a warship. Escort carriers count as carriers
-  for the kind but not for the size.
+  alone, to a base with the enemy ashore); a cruiser or heavier, or four warships, for a force to have a flag at all;
+  a flag never in a merchant ship, so an admiral whose warships are all sunk goes ashore. Escort carriers count as
+  carriers for the kind but not for the size. Measured before these (the merged branches, seed 1): of 24 admirals
+  killed in the 1941 start and 29 in the 1942 start, most went down commanding a transport left alone of an
+  invasion or relief force, or a pair of destroyers sent to intercept.
 - Seconds in command have their actions on their records, and strain from them, but the losses of a force count
   against its commander alone.
 - Who is in: 53 admirals (`doc/data/sources.md`, "Admirals"). The first 23: the American task force commanders, the

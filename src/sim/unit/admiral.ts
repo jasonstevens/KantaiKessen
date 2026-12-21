@@ -225,6 +225,12 @@ const CARRIER_TYPES: ReadonlySet<ShipType> = new Set(['escortCarrier', 'fleetCar
 /** A force with this many carriers and battleships together wants a vice admiral; fewer, a rear admiral (judgement: Task Force 58's groups of four carriers had rear admirals, Nagumo's six carriers a vice admiral). */
 const VICE_ADMIRAL_CAPITAL_SHIPS = 5
 /**
+ * A force is a flag officer's command when it has a cruiser or heavier, or this many warships (judgement): a pair of
+ * destroyers sent after a contact had a commander or a captain, not an admiral, and Tanaka's runs were of eight.
+ */
+const FEWEST_WARSHIPS_FOR_A_FLAG = 4
+const FLAG_SHIPS: ReadonlySet<ShipType> = new Set(['battlecruiser', 'battleship', 'escortCarrier', 'fleetCarrier', 'heavyCruiser', 'lightCarrier', 'lightCruiser', 'seaplaneCarrier'])
+/**
  * How an admiral goes to a new post (judgement): by boat or ship at this speed once this long has been taken to
  * arrange it, or by air, flying by day and staging overnight, this far a day once this long has been taken; he goes
  * the quicker way, so by boat within a harbour or for a short passage and by air beyond about 200 miles. Halsey flew
@@ -401,7 +407,7 @@ function tonsOf(world: World, shipId: string): number {
   return classOf(world.data, shipId)?.displacement.standardTons ?? 0
 }
 
-/** The heaviest ship of a force that flies no flag, but for the ones given; a merchant ship only where there is no warship. */
+/** The heaviest warship of a force that flies no flag, but for the ones given: never a merchant ship or a submarine, so an admiral whose force has only those left is put ashore. */
 function flagshipFor(state: SimState, world: World, taskForce: TaskForce, except: readonly string[] = []): string | undefined {
   const flown = new Set(state.admirals.flatMap(admiral => (admiral.killed ? [] : [...(admiral.flagship === undefined ? [] : [admiral.flagship]), ...(admiral.travel && 'flagship' in admiral.travel ? [admiral.travel.flagship] : [])])))
   const ships = shipsById(state)
@@ -410,8 +416,8 @@ function flagshipFor(state: SimState, world: World, taskForce: TaskForce, except
   for (const id of taskForce.shipIds) {
     if (flown.has(id) || except.includes(id) || ships.get(id)?.sunk) continue
     const type = classOf(world.data, id)?.type
-    if (type === 'submarine') continue
-    const score = tonsOf(world, id) + (type !== undefined && WARSHIPS.has(type) ? 1e6 : 0)
+    if (type === undefined || type === 'submarine' || !WARSHIPS.has(type)) continue
+    const score = tonsOf(world, id)
     if (score > bestScore) {
       best = id
       bestScore = score
@@ -560,6 +566,13 @@ function runUnderFlag(state: SimState, world: World, taskForce: TaskForce): bool
   })
 }
 
+/** Whether a force is big enough to be an admiral's command: a cruiser or heavier in it, or enough warships. */
+function flagCommand(world: World, taskForce: TaskForce): boolean {
+  const types = taskForce.shipIds.map(id => classOf(world.data, id)?.type)
+  if (types.some(type => type !== undefined && FLAG_SHIPS.has(type))) return true
+  return types.filter(type => type !== undefined && type !== 'submarine' && WARSHIPS.has(type)).length >= FEWEST_WARSHIPS_FOR_A_FLAG
+}
+
 /**
  * How well an admiral fits a force, the better the lower, in order (`doc/admirals.md`, "The staff's admirals"): a
  * carrier admiral for a force with carriers and another for one without; the grade its carriers and battleships
@@ -577,10 +590,10 @@ function fitFor(world: World, taskForce: TaskForce, admiral: AdmiralState): numb
 /**
  * The staff gives a force it sends out on an operation a flag officer of its navy where it has none: the one who
  * fits it best (`fitFor`), free to go, within his dates, and not holding a command ashore. A routine run of men and
- * supplies has none, and nor does a force with no warship to fly his flag.
+ * supplies has none, and nor does a force too small to be an admiral's command (`flagCommand`).
  */
 export function staffAppoints(state: SimState, world: World, taskForce: TaskForce): void {
-  if (!taskForce.mission || !(FLAG_MISSIONS.has(taskForce.mission.kind) || runUnderFlag(state, world, taskForce)) || !staffRuns(state, taskForce.side) || commanderOf(state, taskForce) || travellingTo(state, taskForce).length > 0) return
+  if (!taskForce.mission || !(FLAG_MISSIONS.has(taskForce.mission.kind) || runUnderFlag(state, world, taskForce)) || !flagCommand(world, taskForce) || !staffRuns(state, taskForce.side) || commanderOf(state, taskForce) || travellingTo(state, taskForce).length > 0) return
   const navy = navyOf(world, taskForce)
   const ships = shipsById(state)
   const free = state.admirals.filter(admiral => {
@@ -596,8 +609,7 @@ export function staffAppoints(state: SimState, world: World, taskForce: TaskForc
     return compareSeniority(a, b)
   })[0]
   const flagship = chosen && flagshipFor(state, world, taskForce)
-  const type = flagship === undefined ? undefined : classOf(world.data, flagship)?.type
-  if (!chosen || !flagship || type === undefined || !WARSHIPS.has(type)) return
+  if (!chosen || !flagship) return
   // He goes out to her as any admiral given a command does, and the force sails meanwhile under the staff's doctrine.
   const seconds = sendOff(state, world, chosen, taskForce.position, { flagship, taskForceId: taskForce.id })
   delete chosen.relieved
@@ -803,7 +815,7 @@ export function assignAdmiral(state: SimState, world: World, side: Side, admiral
   if (coming) return `${titleOf(world, coming)} is on his way to take it over.`
   const own = admiral.flagship !== undefined && taskForce.shipIds.includes(admiral.flagship) ? admiral.flagship : undefined
   const flagship = own ?? previous?.flagship ?? flagshipFor(state, world, taskForce)
-  if (flagship === undefined) return 'Every ship of it already flies a flag.'
+  if (flagship === undefined) return 'It has no warship that doesn\'t already fly a flag.'
   for (const other of flagsIn(state, taskForce)) {
     if (other !== admiral && (other === previous || compareSeniority(other, admiral) < 0)) comeAshore(state, world, other)
   }

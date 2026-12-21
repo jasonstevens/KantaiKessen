@@ -406,7 +406,7 @@ describe('the staff and its admirals', () => {
     expect(travellingTo(state, force).map(admiral => admiral.id)).toEqual(['newton'])
   })
 
-  it('gives no admiral to a routine run of men and supplies, but one to a run of warships alone to a base with the enemy ashore', () => {
+  it('gives no admiral to a routine run of men and supplies, nor to a pair of destroyers, but one to a run of warships alone to a base with the enemy ashore', () => {
     const state = war('1942-06-08', 'allies')
     const runOf = (ships: string[], base: string): TaskForce => {
       const taskForce = forceWith(state, ships[0] ?? '')
@@ -416,8 +416,14 @@ describe('the staff and its admirals', () => {
       return taskForce
     }
     const japanese = state.taskForces.filter(taskForce => taskForce.side === 'japan')
-    const destroyers = japanese.flatMap(taskForce => taskForce.shipIds).filter(id => world.data.classes[world.data.ships[id]?.class ?? '']?.type === 'destroyer').slice(0, 3)
-    expect(destroyers).toHaveLength(3)
+    const destroyers = japanese.flatMap(taskForce => taskForce.shipIds).filter(id => world.data.classes[world.data.ships[id]?.class ?? '']?.type === 'destroyer').slice(0, 4)
+    expect(destroyers).toHaveLength(4)
+    const pair = forceWith(state, destroyers[0] ?? '')
+    pair.shipIds = destroyers.slice(0, 2)
+    for (const admiral of flagsIn(state, pair)) delete admiral.flagship
+    order(state, world, pair, { kind: 'intercept', contactId: 1, home: 'truk' }, 'A test.')
+    expect(travellingTo(state, pair)).toEqual([])
+    delete pair.mission
     const quiet = runOf(destroyers, 'rabaul')
     expect(travellingTo(state, quiet)).toEqual([])
     const rabaul = state.bases.find(base => base.id === 'rabaul')
