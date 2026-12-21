@@ -47,6 +47,27 @@ Beside the numbered steps, the admiralty model (the user's call, 12 December 202
 commanded by named admirals who rotate in and out, each given a directive and standing orders by the player as
 Nimitz, with traits, strain and a service record.
 
+## The work order of 22 December 2026
+
+The user's call, on a list of 21 jobs put to them: "burn through as much as we can and get as much done as we can to
+really elevate the product"; on the full headless wars being put first, "Wouldn't it be more valuable to fix our other
+known deficiencies ahead of job 1?"; and on the order below, "Okay, do those, but again, I want you to keep skipping
+the field manual. I don't feel that there's any good value in creating the field manual before we've got the main
+features all finished, but otherwise, go for it."
+
+1. **First, in parallel, a worktree each** (approved; Opus builds all, Fable designs the carrier battles only):
+   surface battles; carrier battles; the fleet level for admirals; aircraft data sourced; class, gun, torpedo and
+   sensor data sourced; ship drawings; autosave and saving to a file.
+2. **Next** (the order agreed; its model split still to be approved): the theatre staff (an estimate of the enemy's
+   fleet, bombardments, fast transport runs, squadrons moving forward); the submarine war; bases and landings;
+   intelligence and radar; the data of ships, bases (with their anti-aircraft guns) and ground and air units.
+3. **Full headless wars to 1945** from both start dates, several seeds, set against `20c2e130`, and what they show put
+   right.
+4. **Last:** kamikazes, guided orders, sound, more start dates, a battle replay, then the full wars again.
+
+The Field Manual's other pages wait until the main features are finished. Each job merges into local `main` by itself,
+the benches run again after each; the surface and carrier tuning is settled once the sourced figures are in.
+
 ## Roadmapped for later
 
 - **The admiralty model's next steps** (`doc/admirals.md`, "Next"; the user's go-ahead of 21 December 2026): a
@@ -279,7 +300,8 @@ Nimitz, with traits, strain and a service record.
 - **The rest of help** (the user's call, 12 December 2026: "add that to whatever our backlog or to-do list is").
   Tooltips, "Hints", the Field Manual's template, the keys card, "Why?" lines and staff notes are in
   (`doc/help.md`, "As built"). To do, in this order:
-  1. **The Field Manual's other 14 pages**, once the user has seen the template (Detection and Air operations): the
+  1. **The Field Manual's other 14 pages**, once the main features are finished (the user's call, 22
+     December 2026) and the user has seen the template (Detection and Air operations): the
      clock and alerts, staff, task forces, fuel, intelligence, surface battle, the conn, damage control,
      submarines, bases and supply, refit, invasions, score and the end, the chart. Each in the template's shape,
      its figures read from the simulation's constants, with "Show me" for its controls (`src/ui/help/manual/`).
