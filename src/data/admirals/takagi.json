@@ -1,0 +1,56 @@
+{
+  "name": "Takeo Takagi",
+  "navy": "japan",
+  "born": "1892-01-25",
+  "ranks": [
+    {
+      "rank": "rearAdmiral",
+      "from": "1938-11-15"
+    },
+    {
+      "rank": "viceAdmiral",
+      "from": "1942-05-01"
+    }
+  ],
+  "away": [
+    {
+      "from": "1942-11-15",
+      "until": "1943-06-21",
+      "why": "The Mako, then Takao, Guard District, ashore in Formosa"
+    }
+  ],
+  "commands": [
+    {
+      "from": "1941-09-01",
+      "until": "1942-03-15",
+      "command": "Cruiser Division 5, the covering force in the Philippines and at the Java Sea (Nachi)",
+      "flagship": "nachi"
+    },
+    {
+      "from": "1942-03-15",
+      "until": "1942-11-15",
+      "command": "Cruiser Division 5, the MO Striking Force at the Coral Sea (Myoko)",
+      "flagship": "myoko"
+    },
+    {
+      "from": "1943-06-21",
+      "command": "Sixth Fleet, the submarines (ashore at Truk, then Saipan)"
+    }
+  ],
+  "aviator": false,
+  "died": {
+    "date": "1944-07-08",
+    "how": "Killed on Saipan as it fell"
+  },
+  "traits": {
+    "aggression": 3,
+    "prudence": 3,
+    "nerve": 3
+  },
+  "sources": [
+    "Wikipedia, \"Takeo Takagi\" (read 21 December 2026): born 25 January 1892; rear admiral 15 November 1938, vice admiral 1 May 1942; the forces supporting the Philippine invasion in late 1941; the covering force at the Java landings and the senior Japanese commander at the Java Sea; the carrier force of Operation MO with Shokaku and Zuikaku; Cruiser Division 5 at Midway; the Mako Guard District from November 1942, Takao from April 1943; the Sixth Fleet from 21 June 1943; killed at Saipan 8 July 1944.",
+    "The game's own scenario of 8 December 1941 (src/data/scenarios/1941-12-08/), whose force notes name Takagi's Cruiser Division 5 (Myoko, Nachi, Haguro)",
+    "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
+  ],
+  "notes": "The page makes no assessment of his handling: the standard 3 in each. Each UNSURE, from the general record: Cruiser Division 5 from 1 September 1941; Nachi his flagship to the Java Sea and Myoko at the Coral Sea, the change taken as 15 March 1942; the Guard District from 15 November 1942."
+}

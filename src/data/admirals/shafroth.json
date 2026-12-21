@@ -1,0 +1,49 @@
+{
+  "name": "John F. Shafroth Jr.",
+  "navy": "unitedStates",
+  "born": "1887-03-31",
+  "ranks": [
+    {
+      "rank": "rearAdmiral",
+      "from": "1941-12-15"
+    }
+  ],
+  "commands": [
+    {
+      "from": "1941-12-15",
+      "until": "1942-01-06",
+      "command": "Cruiser Division 3 (temporary)"
+    },
+    {
+      "from": "1942-01-06",
+      "until": "1942-12-25",
+      "command": "Southeast Pacific Area (ashore)"
+    },
+    {
+      "from": "1942-12-25",
+      "until": "1944-03-01",
+      "command": "Deputy Commander, South Pacific Area (ashore)"
+    },
+    {
+      "from": "1944-03-01",
+      "until": "1944-12-26",
+      "command": "Inspector General, Pacific Fleet (ashore)"
+    },
+    {
+      "from": "1944-12-26",
+      "command": "Battleship Division 8, and Task Unit 34.8.1 from 14 July 1945 (South Dakota)",
+      "flagship": "south-dakota"
+    }
+  ],
+  "aviator": false,
+  "traits": {
+    "aggression": 3,
+    "prudence": 3,
+    "nerve": 3
+  },
+  "sources": [
+    "Wikipedia, \"John F. Shafroth Jr.\" (read 21 December 2026): born 31 March 1887; temporary rear admiral after Pearl Harbor; Cruiser Division 3 until early January 1942; Southeast Pacific Area 6 January to 25 December 1942; Deputy Commander, South Pacific, December 1942 to March 1944; Inspector General, Pacific Fleet, March to December 1944; Battleship Division 8 from 26 December 1944, South Dakota his flagship; Task Unit 34.8.1 from 14 July 1945, the first bombardment of the home islands at Kamaishi.",
+    "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
+  ],
+  "notes": "Lee's successor at the head of the fast battleships' bombardments of 1945. The page makes no assessment of his handling: the standard 3 in each. Rear admiral taken as 15 December 1941 (UNSURE: \"after the Pearl Harbor attack\"); his posts ashore from 1942 to 1944 keep him in the theatre, without a flagship."
+}

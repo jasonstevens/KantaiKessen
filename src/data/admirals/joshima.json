@@ -1,0 +1,35 @@
+{
+  "name": "Takatsugu Jōjima",
+  "navy": "japan",
+  "born": "1890-06-20",
+  "ranks": [
+    {
+      "rank": "rearAdmiral",
+      "from": "1942-05-01"
+    }
+  ],
+  "commands": [
+    {
+      "from": "1942-09-01",
+      "until": "1943-07-01",
+      "command": "Carrier Division 11 and the R-Area Air Force, the seaplanes of the Solomons (ashore at the Shortlands)"
+    },
+    {
+      "from": "1944-02-01",
+      "until": "1944-11-15",
+      "command": "Carrier Division 2, at the Philippine Sea (Junyo)",
+      "flagship": "junyo"
+    }
+  ],
+  "aviator": true,
+  "traits": {
+    "aggression": 3,
+    "prudence": 3,
+    "nerve": 3
+  },
+  "sources": [
+    "Wikipedia, \"Takatsugu Jōjima\" (read 21 December 2026): born 20 June 1890; captain of Shokaku from 17 April 1941, through Pearl Harbor, the Indian Ocean and the Coral Sea; rear admiral 1 May 1942; the 11th and 50th Carrier Divisions, the 2nd Carrier Division, the R-Area Air Force and air flotillas.",
+    "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
+  ],
+  "notes": "The page makes no assessment of his handling: the standard 3 in each. Marked an aviator: he came up through carriers and air units (UNSURE: the page does not say he flew). The page gives no dates for his commands; each UNSURE, from the general record: the R-Area Air Force from 1 September 1942 to 1 July 1943; Carrier Division 2 from 1 February to 15 November 1944, in Junyo."
+}

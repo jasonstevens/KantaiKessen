@@ -1,0 +1,39 @@
+{
+  "name": "Thomas L. Sprague",
+  "navy": "unitedStates",
+  "born": "1894-10-02",
+  "ranks": [
+    {
+      "rank": "rearAdmiral",
+      "from": "1944-06-01"
+    }
+  ],
+  "commands": [
+    {
+      "from": "1944-06-01",
+      "until": "1944-11-15",
+      "command": "Carrier Division 22, Task Group 77.4 and Task Unit 77.4.1 at Leyte Gulf (Sangamon)",
+      "flagship": "sangamon"
+    },
+    {
+      "from": "1945-04-01",
+      "until": "1945-06-30",
+      "command": "Carrier Division 3"
+    },
+    {
+      "from": "1945-07-01",
+      "command": "Task Group 38.1"
+    }
+  ],
+  "aviator": true,
+  "traits": {
+    "aggression": 3,
+    "prudence": 3,
+    "nerve": 3
+  },
+  "sources": [
+    "Wikipedia, \"Thomas L. Sprague\" (read 21 December 2026): born 2 October 1894; Charger, February to December 1942; Intrepid from her commissioning in August 1943, at Truk and the Marshalls; rear admiral in June (1944); Carrier Division 22 from June 1944 at Guam and Morotai; Task Group 77.4 and Taffy 1 at Leyte Gulf, 24-25 October 1944; Carrier Division 11 briefly; Carrier Division 3 April to June 1945 off Okinawa; Task Group 38.1 in the last operations against Japan.",
+    "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
+  ],
+  "notes": "The page makes no assessment of his handling: the standard 3 in each. Each UNSURE: the first of the month taken for June 1944 and April 1945; Sangamon as his flagship from the general record; Carrier Division 3's and Task Group 38.1's flagships are not on the page: none."
+}

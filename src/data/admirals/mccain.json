@@ -1,0 +1,77 @@
+{
+  "name": "John S. McCain Sr.",
+  "navy": "unitedStates",
+  "born": "1884-08-09",
+  "ranks": [
+    {
+      "rank": "rearAdmiral",
+      "from": "1941-01-23"
+    },
+    {
+      "rank": "viceAdmiral",
+      "from": "1943-07-28"
+    }
+  ],
+  "joins": {
+    "date": "1942-05-01",
+    "why": "Came to the South Pacific as Commander, Aircraft, South Pacific Area"
+  },
+  "away": [
+    {
+      "from": "1942-09-21",
+      "until": "1944-08-01",
+      "why": "Chief of the Bureau of Aeronautics, then Deputy Chief of Naval Operations for Air, in Washington"
+    }
+  ],
+  "commands": [
+    {
+      "from": "1942-05-01",
+      "until": "1942-05-20",
+      "command": "Aircraft, South Pacific Area (ashore)"
+    },
+    {
+      "from": "1942-05-20",
+      "until": "1942-06-15",
+      "command": "Aircraft, South Pacific Area (Tangier)",
+      "flagship": "tangier"
+    },
+    {
+      "from": "1942-06-15",
+      "until": "1942-09-21",
+      "command": "Aircraft, South Pacific Area (Curtiss)",
+      "flagship": "curtiss"
+    },
+    {
+      "from": "1944-08-18",
+      "until": "1944-10-30",
+      "command": "Task Group 38.1 (Wasp, CV-18, not in the game)"
+    },
+    {
+      "from": "1944-10-30",
+      "until": "1945-01-26",
+      "command": "Task Force 38 (Hancock)",
+      "flagship": "hancock"
+    },
+    {
+      "from": "1945-05-28",
+      "until": "1945-09-01",
+      "command": "Task Force 38 (Shangri-La)",
+      "flagship": "shangri-la"
+    }
+  ],
+  "aviator": true,
+  "died": {
+    "date": "1945-09-06",
+    "how": "Died of a heart attack at home in Coronado, four days after the surrender"
+  },
+  "traits": {
+    "aggression": 4,
+    "prudence": 2,
+    "nerve": 3
+  },
+  "sources": [
+    "Wikipedia, \"John S. McCain Sr.\" (read 21 December 2026): born 9 August 1884; rear admiral approved 23 January 1941; vice admiral from 28 July 1943; Aircraft, South Pacific from 1 May 1942, his flag in Tangier from 20 May and Curtiss in June; relieved by Fitch in September (21 September) 1942; the Bureau of Aeronautics and Deputy CNO for Air to 1 August 1944; Task Group 38.1 in Wasp from 18 August 1944; Task Force 38 30 October 1944 to 26 January 1945; flag in Shangri-La 17 May 1945, relieving Mitscher on 28 May, through to the end; died 6 September 1945; wings 24 August 1936. \"Preferred contentious conflict to cozy compromise\"; \"an inspiring and fearless leader\".",
+    "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
+  ],
+  "notes": "Read as aggression 4 (fearless, contentious), prudence 2 (the general record has his task force caught in the typhoons of December 1944 and June 1945, not the page: UNSURE), nerve 3 (the stress the page says wore him down). Curtiss taken from 15 June 1942 (\"in June\", UNSURE). Hancock as his Task Force 38 flagship is from the general record (UNSURE). Wasp (CV-18) is not in the game's ships, so that command has no flagship."
+}

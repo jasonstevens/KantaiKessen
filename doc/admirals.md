@@ -18,10 +18,18 @@ Settled with the user on 12 December 2026, in his words:
   matches the fleet the admiral model, right?"
 - The night-action and break-off choices go into the same directive: "let's fold that in."
 
+On 21 December 2026:
+
+- The "Next" list is to be built: "Yeah, let's do the Admiralty models' next steps." And to the builder's
+  recommendations: "Yes, go with your rec."
+- Rotating fleet commanders is the player's choice, "but there probably should be something based on how often they
+  should be rotated": a measure of time in command and a prompt when one is due, never an automatic rotation.
+
 ## As built
 
 `src/sim/unit/admiral.ts`, `src/sim/admiralView.ts`, `src/ui/panels/AdmiralsPanel.tsx`; the data in
-`src/data/admirals/` (`doc/data/sources.md`, "Admirals").
+`src/data/admirals/` (`doc/data/sources.md`, "Admirals"): 53 admirals, the first year's 23 and, from 21 December
+2026, 30 of the later war, each joining on the day he came to the fleet.
 
 ### Who commands what
 
@@ -116,9 +124,20 @@ Its own admirals only, through `buildView`; never the enemy's, nor who commands 
 - Seconds in command have their actions on their records, and strain from them, but the losses of a force count
   against its commander alone.
 - The aviator mark is shown but changes nothing yet.
-- Who is in: 23 admirals, the American task force commanders, the Japanese fleet and squadron commanders of the
-  first year, Phillips and Doorman. Crace, Takagi, Ghormley, Yamamoto and Nimitz are left out (`doc/data/sources.md`,
-  "Admirals").
+- Who is in: 53 admirals (`doc/data/sources.md`, "Admirals"). The first 23: the American task force commanders, the
+  Japanese fleet and squadron commanders of the first year, Phillips and Doorman. The 30 added on 21 December 2026:
+  the Allies' later task force and group commanders (Mitscher, McCain, the carrier group commanders, the Spragues,
+  Oldendorf, Shafroth and Deyo after Lee, Ainsworth, Merrill, Crace, Crutchley) and Ghormley, ashore; the Japanese
+  who flew their flags at sea from 1943 to 1945 (Koga, Toyoda, Ugaki, Nishimura, Shima, Itō, Kimura, Hashimoto,
+  Jōjima), with Takagi, Hosogaya and Ōmori of the first year. Yamamoto and Nimitz are left out: they stand for the
+  sides.
+- Koga and Toyoda, who held the Combined Fleet after Yamamoto, are in as admirals like the rest, so the staff can
+  give either a force (Koga took his flag to sea in Musashi; Toyoda never did).
+- Crace and Crutchley, Royal Navy officers lent to the Royal Australian Navy, are given the Australian navy, so the
+  staff gives them Australian forces.
+- Where a man's flagship isn't in the game's ships (Intrepid, Franklin, the second Wasp, Argonne) his command has
+  none and he is ashore. Those who left the theatre for good after a war's opening day (Crace, Ghormley, Merrill,
+  Crutchley, Hosogaya, Ōmori, Toyoda, Ugaki) stay in the war, as history's later absences aren't replayed.
 
 ## Next
 
@@ -126,7 +145,5 @@ Its own admirals only, through `buildView`; never the enemy's, nor who commands 
   doctrine the task forces under him take.
 - Travel time for an admiral to reach a new flagship, and flying his flag ashore.
 - Objectives for air strikes as well as gunfire (the strikes of step 7 choose their own targets).
-- More admirals: the Allies' later task force and group commanders (Mitscher, Lee's successors, Oldendorf,
-  Ainsworth, Merrill, Crutchley and Crace), and the Japanese of 1943 to 1945.
 - The aviator mark weighing in carrier decisions.
 - Night action as a choice for the theatre staff, not only in battle.

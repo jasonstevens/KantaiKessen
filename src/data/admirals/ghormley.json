@@ -1,0 +1,43 @@
+{
+  "name": "Robert L. Ghormley",
+  "navy": "unitedStates",
+  "born": "1883-10-15",
+  "ranks": [
+    {
+      "rank": "rearAdmiral",
+      "from": "1938-10-01"
+    },
+    {
+      "rank": "viceAdmiral",
+      "from": "1941-09-18"
+    }
+  ],
+  "joins": {
+    "date": "1942-05-17",
+    "why": "Came to the South Pacific to command its area and force"
+  },
+  "away": [
+    {
+      "from": "1942-10-18",
+      "why": "Relieved by Halsey; later the 14th Naval District ashore in Hawaii, then Germany"
+    }
+  ],
+  "commands": [
+    {
+      "from": "1942-05-17",
+      "until": "1942-10-18",
+      "command": "South Pacific Area and South Pacific Force (ashore at Nouméa; Argonne, not in the game)"
+    }
+  ],
+  "aviator": false,
+  "traits": {
+    "aggression": 2,
+    "prudence": 5,
+    "nerve": 2
+  },
+  "sources": [
+    "Wikipedia, \"Robert L. Ghormley\" (read 21 December 2026): born 15 October 1883; rear admiral 1 October 1938, vice admiral 18 September 1941; COMSOPAC from 17 May 1942 at Nouméa; relieved by Halsey 18 October 1942; the 14th Naval District February 1943 to October 1944; long \"considered to be an ineffective leader, overly cautious, pessimistic, and even defeatist\", though recent scholarship holds he \"performed well enough under difficult circumstances\"; suffering from abscessed teeth.",
+    "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
+  ],
+  "notes": "Read as aggression 2, prudence 5 (overly cautious), nerve 2 (pessimistic, worn by illness). His flagship Argonne is not in the game: he is ashore, as the rule has it (doc/admirals.md), and can be given a force."
+}

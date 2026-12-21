@@ -1,0 +1,36 @@
+{
+  "name": "Joseph J. Clark",
+  "navy": "unitedStates",
+  "born": "1893-11-12",
+  "ranks": [
+    {
+      "rank": "rearAdmiral",
+      "from": "1944-02-01"
+    }
+  ],
+  "commands": [
+    {
+      "from": "1944-03-25",
+      "until": "1944-08-18",
+      "command": "Carrier Division 13, Task Group 58.1 (Hornet)",
+      "flagship": "hornet-essex"
+    },
+    {
+      "from": "1945-01-27",
+      "until": "1945-06-10",
+      "command": "Task Group 58.1 (Hornet)",
+      "flagship": "hornet-essex"
+    }
+  ],
+  "aviator": true,
+  "traits": {
+    "aggression": 5,
+    "prudence": 2,
+    "nerve": 4
+  },
+  "sources": [
+    "Wikipedia, \"Joseph J. Clark\" (read 21 December 2026): born 12 November 1893; captain of Yorktown (CV-10) from her commissioning; rear admiral February 1944; Task Group 58.1/38.1 through the Marianas, his flag in Hornet (CV-12) at the Philippine Sea; \"an aggressive commander, ready to take his group into battle\"; Mitscher impressed by his \"fighting spirit\"; naval aviator 16 March 1925.",
+    "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
+  ],
+  "notes": "Read as aggression 5, prudence 2, nerve 4. Each UNSURE, from the general record: rear admiral taken as 1 February 1944; his flag in Hornet from 25 March 1944; McCain took Task Group 38.1 on 18 August 1944; his second turn from 27 January to 10 June 1945, also in Hornet."
+}

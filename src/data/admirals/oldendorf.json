@@ -1,0 +1,50 @@
+{
+  "name": "Jesse B. Oldendorf",
+  "navy": "unitedStates",
+  "born": "1887-02-16",
+  "ranks": [
+    {
+      "rank": "rearAdmiral",
+      "from": "1942-03-31"
+    },
+    {
+      "rank": "viceAdmiral",
+      "from": "1944-12-15"
+    }
+  ],
+  "joins": {
+    "date": "1944-01-01",
+    "why": "Came to the Pacific from the Atlantic to command Cruiser Division 4"
+  },
+  "commands": [
+    {
+      "from": "1944-01-01",
+      "until": "1944-12-15",
+      "command": "Cruiser Division 4, the fire support group at Peleliu and Task Group 77.2 at Surigao Strait (Louisville)",
+      "flagship": "louisville"
+    },
+    {
+      "from": "1944-12-15",
+      "until": "1945-03-11",
+      "command": "Battleship Squadron 1 (New Mexico)",
+      "flagship": "new-mexico"
+    },
+    {
+      "from": "1945-07-01",
+      "until": "1945-08-12",
+      "command": "Task Force 95 (Pennsylvania)",
+      "flagship": "pennsylvania"
+    }
+  ],
+  "aviator": false,
+  "traits": {
+    "aggression": 4,
+    "prudence": 4,
+    "nerve": 4
+  },
+  "sources": [
+    "Wikipedia, \"Jesse B. Oldendorf\" (read 21 December 2026): born 16 February 1887; rear admiral 31 March 1942, vice admiral 15 December 1944; the Caribbean and Task Force 24 in the Atlantic to December 1943; Cruiser Division 4 from January 1944 in Louisville; Peleliu in Pennsylvania; Surigao Strait in Louisville; Battleship Squadron 1 from 15 December 1944; on New Mexico's bridge when a kamikaze struck, 6 January 1945; collarbone broken at Ulithi 11 March 1945; Task Force 95 from July 1945, in Pennsylvania when she was torpedoed on 12 August 1945. Rated in 1942 \"one of the 40 most competent of the 120 flag officers\"; \"Never give a sucker a chance.\"",
+    "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
+  ],
+  "notes": "Read as aggression 4, prudence 4 (\"never give a sucker a chance\": the odds made sure before he closed), nerve 4. Each UNSURE: Cruiser Division 4 from 1 January 1944; New Mexico as his flagship from 15 December 1944 is read from the kamikaze strike, not stated; Task Force 95 from 1 July 1945. Peleliu's short time in Pennsylvania is folded into Louisville. His injury of March 1945 is not replayed (doc/admirals.md)."
+}

@@ -1,0 +1,50 @@
+{
+  "name": "Mineichi Koga",
+  "navy": "japan",
+  "born": "1885-09-25",
+  "ranks": [
+    {
+      "rank": "rearAdmiral",
+      "from": "1932-12-31"
+    },
+    {
+      "rank": "viceAdmiral",
+      "from": "1936-12-31"
+    },
+    {
+      "rank": "admiral",
+      "from": "1942-05-01"
+    }
+  ],
+  "joins": {
+    "date": "1943-04-21",
+    "why": "Took the Combined Fleet after Yamamoto's death"
+  },
+  "commands": [
+    {
+      "from": "1943-04-21",
+      "until": "1944-03-29",
+      "command": "Combined Fleet (Musashi)",
+      "flagship": "musashi"
+    },
+    {
+      "from": "1944-03-29",
+      "command": "Combined Fleet (ashore at Palau)"
+    }
+  ],
+  "aviator": false,
+  "died": {
+    "date": "1944-03-31",
+    "how": "Lost when his flying boat came down in a typhoon between Palau and Davao"
+  },
+  "traits": {
+    "aggression": 3,
+    "prudence": 3,
+    "nerve": 3
+  },
+  "sources": [
+    "Wikipedia, \"Mineichi Koga\" (read 21 December 2026): born 25 September 1885; rear admiral 31 December 1932, vice admiral 31 December 1936; China Area Fleet 1 September 1941 to 10 November 1942; Yokosuka 10 November 1942 to 21 April 1943; Combined Fleet 21 April 1943 to 31 March 1944, his flagship the battleship Musashi; \"a firm battleship advocate\"; lost in a flying boat between Palau and Davao, 31 March 1944.",
+    "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
+  ],
+  "notes": "The page makes no assessment of his handling: the standard 3 in each. In as a fleet commander who flew his flag at sea (the sortie of October 1943 to Eniwetok), unlike Yamamoto, who stands for the side. Each UNSURE: admiral taken as 1 May 1942 (general record; the page gives none); his flag ashore at Palau from 29 March 1944."
+}

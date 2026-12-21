@@ -1,0 +1,49 @@
+{
+  "name": "Alfred E. Montgomery",
+  "navy": "unitedStates",
+  "born": "1891-06-12",
+  "ranks": [
+    {
+      "rank": "rearAdmiral",
+      "from": "1942-05-01"
+    },
+    {
+      "rank": "viceAdmiral",
+      "from": "1945-07-01"
+    }
+  ],
+  "joins": {
+    "date": "1943-08-01",
+    "why": "Came to the Pacific to command Carrier Division 12"
+  },
+  "commands": [
+    {
+      "from": "1943-08-01",
+      "until": "1944-03-01",
+      "command": "Carrier Division 12, Task Force 14 at Wake and Task Group 50.3 (Essex)",
+      "flagship": "essex"
+    },
+    {
+      "from": "1944-03-01",
+      "until": "1944-10-30",
+      "command": "Carrier Division 3, Task Group 58.2 (Bunker Hill)",
+      "flagship": "bunker-hill"
+    },
+    {
+      "from": "1944-10-30",
+      "until": "1944-12-29",
+      "command": "Task Group 38.1"
+    }
+  ],
+  "aviator": true,
+  "traits": {
+    "aggression": 3,
+    "prudence": 3,
+    "nerve": 3
+  },
+  "sources": [
+    "Wikipedia, \"Alfred E. Montgomery\" (read 21 December 2026): born 12 June 1891; rear admiral May 1942; Corpus Christi from June 1942; Carrier Division 12 from August 1943 in Essex; Task Force 14 at Wake 5-6 October 1943; Carrier Division 3 from March 1944 in Bunker Hill; Task Group 58.2 in the Marianas; Task Group 38.1 30 October to 29 December 1944; Fleet Air, West Coast from January 1945; vice admiral July 1945; naval aviator 8 June 1922. Navy Cross: \"outstanding leadership and excellent tactical ability\".",
+    "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
+  ],
+  "notes": "The page praises his leadership but makes no reading of his character: the standard 3 in each. Each UNSURE: the first of the month taken for May 1942, August 1943, March 1944 and July 1945. Task Group 38.1's flagship is not on the page: none."
+}

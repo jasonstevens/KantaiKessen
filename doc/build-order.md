@@ -51,8 +51,8 @@ Nimitz, with traits, strain and a service record.
 
 - **The admiralty model's next steps** (`doc/admirals.md`, "Next"): a fleet level over task forces, commanded in
   turn (Halsey's Third Fleet, Spruance's Fifth); travel time for an admiral to a new flagship; objectives for air
-  strikes; more admirals, the later war's above all; the aviator mark weighing in carrier decisions; night action as
-  a choice for the theatre staff.
+  strikes; the aviator mark weighing in carrier decisions; night action as a choice for the theatre staff. More
+  admirals, the later war's above all, are built (21 December 2026: 30 more, 53 in all).
 
 - **Step 12: ships drawn from their real overheads** (the user's call, 5 December 2026: "we need a roadmap of how to
   get accurate / better ship graphics based on their real overheads"). Today a ship is drawn from her class's

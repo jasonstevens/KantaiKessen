@@ -1,0 +1,47 @@
+{
+  "name": "Sentarō Ōmori",
+  "navy": "japan",
+  "born": "1892-10-03",
+  "ranks": [
+    {
+      "rank": "rearAdmiral",
+      "from": "1940-11-15"
+    },
+    {
+      "rank": "viceAdmiral",
+      "from": "1944-05-01"
+    }
+  ],
+  "away": [
+    {
+      "from": "1943-11-25",
+      "why": "Relieved after Empress Augusta Bay and sent back to Japan, to the Torpedo School"
+    }
+  ],
+  "commands": [
+    {
+      "from": "1941-09-01",
+      "until": "1943-06-01",
+      "command": "Destroyer Squadron 1, in the screen at Pearl Harbor and in the Aleutians (Abukuma)",
+      "flagship": "abukuma"
+    },
+    {
+      "from": "1943-10-01",
+      "until": "1943-11-25",
+      "command": "Cruiser Division 5, at Empress Augusta Bay (Myoko)",
+      "flagship": "myoko"
+    }
+  ],
+  "aviator": false,
+  "traits": {
+    "aggression": 2,
+    "prudence": 3,
+    "nerve": 2
+  },
+  "sources": [
+    "Wikipedia, \"Sentarō Ōmori\" (read 21 December 2026): born 3 October 1892; rear admiral 15 November 1940, vice admiral 1 May 1944; Destroyer Squadron 1 at the start of the war; Cruiser Division 5; \"relieved of his command for having withdrawn at Empress Augusta Bay against an inferior force\" and sent back to Japan; the Torpedo School; the Special Attack Division 13 September 1944 to 10 August 1945.",
+    "The game's own scenario of 8 June 1942 (src/data/scenarios/1942-06-08/), whose force notes name the admiral and his flagship, from the sources listed there",
+    "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
+  ],
+  "notes": "Read as aggression 2 and nerve 2 (he withdrew from an inferior force), prudence 3. Each UNSURE: Abukuma his flagship from the scenario of June 1942 and the general record; Destroyer Squadron 1 from 1 September 1941 to 1 June 1943; Cruiser Division 5 in Myoko from 1 October 1943, relieved 25 November 1943."
+}

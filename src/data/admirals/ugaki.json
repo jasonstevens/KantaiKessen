@@ -1,0 +1,54 @@
+{
+  "name": "Matome Ugaki",
+  "navy": "japan",
+  "born": "1890-02-15",
+  "ranks": [
+    {
+      "rank": "rearAdmiral",
+      "from": "1938-11-15"
+    },
+    {
+      "rank": "viceAdmiral",
+      "from": "1942-11-01"
+    }
+  ],
+  "joins": {
+    "date": "1944-02-25",
+    "why": "Back from his wounds and the Naval General Staff to command Battleship Division 1"
+  },
+  "away": [
+    {
+      "from": "1944-11-15",
+      "why": "Recalled to the Naval General Staff, then the Fifth Air Fleet ashore in Kyushu"
+    }
+  ],
+  "commands": [
+    {
+      "from": "1944-02-25",
+      "until": "1944-05-05",
+      "command": "Battleship Division 1 (Nagato)",
+      "flagship": "nagato"
+    },
+    {
+      "from": "1944-05-05",
+      "until": "1944-11-15",
+      "command": "Battleship Division 1, at the Philippine Sea and Leyte Gulf (Yamato)",
+      "flagship": "yamato"
+    }
+  ],
+  "aviator": false,
+  "died": {
+    "date": "1945-08-15",
+    "how": "Lost off Okinawa flying the last kamikaze sortie as a passenger"
+  },
+  "traits": {
+    "aggression": 3,
+    "prudence": 3,
+    "nerve": 3
+  },
+  "sources": [
+    "Wikipedia, \"Matome Ugaki\" (read 21 December 2026): born 15 February 1890; rear admiral 15 November 1938, vice admiral 1 November 1942; chief of staff of the Combined Fleet 1 August 1941 to 22 May 1943; shot down and injured 18 April 1943; Battleship Division 1 25 February to 15 November 1944, in Nagato, then Yamato from early May 1944; recalled 15 November 1944; the Fifth Air Fleet from 10 February 1945; lost on a kamikaze sortie 15 August 1945.",
+    "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
+  ],
+  "notes": "The page makes no assessment of his handling: the standard 3 in each. Before 1944 he was Yamamoto's chief of staff, not a commander of forces, so he joins in February 1944. Yamato from 5 May 1944 (\"early May\", UNSURE)."
+}

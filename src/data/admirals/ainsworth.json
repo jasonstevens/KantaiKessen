@@ -1,0 +1,35 @@
+{
+  "name": "Walden L. Ainsworth",
+  "navy": "unitedStates",
+  "born": "1886-11-10",
+  "ranks": [
+    {
+      "rank": "rearAdmiral",
+      "from": "1942-07-04"
+    }
+  ],
+  "commands": [
+    {
+      "from": "1942-07-04",
+      "until": "1942-12-10",
+      "command": "Destroyers, Pacific Fleet (ashore at Pearl Harbor)"
+    },
+    {
+      "from": "1942-12-10",
+      "until": "1944-11-01",
+      "command": "Task Force 67, then Task Force 18 and Cruiser Division 9 (Honolulu)",
+      "flagship": "honolulu"
+    }
+  ],
+  "aviator": false,
+  "traits": {
+    "aggression": 4,
+    "prudence": 3,
+    "nerve": 3
+  },
+  "sources": [
+    "Wikipedia, \"Walden L. Ainsworth\" (read 21 December 2026): born 10 November 1886; Destroyers, Pacific Fleet from 4 July 1942; Task Force 67 from 10 December 1942; Task Force 18 and Cruiser Division 9 at Kula Gulf and Kolombangara (July 1943); fire support at Guam in 1944. Navy Cross: \"outstanding leadership, brilliant tactics and courageous conduct\"; Legion of Merit: \"exceptional ability and aggressiveness\".",
+    "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
+  ],
+  "notes": "Read as aggression 4 (\"aggressiveness\"), prudence 3, nerve 3. Not on the page, each UNSURE: rear admiral taken as 4 July 1942, when he took the Pacific destroyers; Honolulu as his flagship from the general record (his first bombardments of Munda were from Nashville); the cruiser command taken to end 1 November 1944."
+}

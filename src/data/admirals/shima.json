@@ -1,0 +1,45 @@
+{
+  "name": "Kiyohide Shima",
+  "navy": "japan",
+  "born": "1890-02-25",
+  "ranks": [
+    {
+      "rank": "rearAdmiral",
+      "from": "1939-11-15"
+    },
+    {
+      "rank": "viceAdmiral",
+      "from": "1943-05-01"
+    }
+  ],
+  "commands": [
+    {
+      "from": "1941-12-01",
+      "until": "1942-05-12",
+      "command": "Minelayer Squadron 19, the Tulagi invasion force (Okinoshima)",
+      "flagship": "okinoshima"
+    },
+    {
+      "from": "1944-02-15",
+      "until": "1944-11-05",
+      "command": "Fifth Fleet, the Second Striking Force at Surigao Strait (Nachi)",
+      "flagship": "nachi"
+    },
+    {
+      "from": "1944-11-05",
+      "until": "1945-05-10",
+      "command": "Fifth Fleet (ashore at Manila, then Formosa)"
+    }
+  ],
+  "aviator": false,
+  "traits": {
+    "aggression": 2,
+    "prudence": 4,
+    "nerve": 3
+  },
+  "sources": [
+    "Wikipedia, \"Kiyohide Shima\" (read 21 December 2026): born 25 February 1890; rear admiral 15 November 1939, vice admiral 1 May 1943; occupied Tulagi 3 May 1942; Fifth Fleet from 15 February 1944; the Second Striking Force at Leyte Gulf, 23-26 October 1944, in Nachi, lost on 5 November 1944 while he was ashore; the Takao Guard District and First Air Fleet from 10 May 1945. On turning back at Surigao: \"If we continued dashing further north, it was quite clear that we should only fall into a ready trap.\"",
+    "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
+  ],
+  "notes": "Read as aggression 2, prudence 4 (he turned back at Surigao Strait rather than fall into \"a ready trap\"), nerve 3. Each UNSURE, from the general record: Minelayer Squadron 19 and Okinoshima his flagship, taken from 1 December 1941 until she was sunk on 12 May 1942. His posts from mid-1942 to February 1944 are not on the page: no command."
+}

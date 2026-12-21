@@ -1,0 +1,47 @@
+{
+  "name": "Boshirō Hosogaya",
+  "navy": "japan",
+  "born": "1888-06-24",
+  "ranks": [
+    {
+      "rank": "rearAdmiral",
+      "from": "1935-11-15"
+    },
+    {
+      "rank": "viceAdmiral",
+      "from": "1939-11-15"
+    }
+  ],
+  "away": [
+    {
+      "from": "1943-04-01",
+      "why": "Relieved after the Komandorski Islands; to the reserve, then governor of the South Seas Mandate"
+    }
+  ],
+  "commands": [
+    {
+      "from": "1941-07-25",
+      "until": "1942-03-01",
+      "command": "Fifth Fleet (Tama)",
+      "flagship": "tama"
+    },
+    {
+      "from": "1942-03-01",
+      "until": "1943-04-01",
+      "command": "Fifth Fleet, the Northern Force in the Aleutians (Nachi)",
+      "flagship": "nachi"
+    }
+  ],
+  "aviator": false,
+  "traits": {
+    "aggression": 2,
+    "prudence": 4,
+    "nerve": 2
+  },
+  "sources": [
+    "Wikipedia, \"Boshirō Hosogaya\" (read 21 December 2026): born 24 June 1888; rear admiral 15 November 1935, vice admiral 15 November 1939; the Fifth Fleet from 25 July 1941 at Ominato; relieved after the Komandorski Islands, where his retreat from an inferior force \"was viewed as evidence of cowardice\" (he took dye-shell splashes for bombs and broke off after badly damaging Salt Lake City); to the reserve; the South Seas Mandate from 5 November 1943.",
+    "The game's own scenario of 8 June 1942 (src/data/scenarios/1942-06-08/), whose force notes name the admiral and his flagship, from the sources listed there",
+    "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
+  ],
+  "notes": "Read as aggression 2, prudence 4, nerve 2 (he broke off at the Komandorski Islands with the advantage). Each UNSURE: Tama his flagship from the general record and Nachi from the scenario of June 1942, the change taken as 1 March 1942; relieved 1 April 1943."
+}

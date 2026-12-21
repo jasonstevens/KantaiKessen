@@ -1,0 +1,41 @@
+{
+  "name": "Seiichi Itō",
+  "navy": "japan",
+  "born": "1890-07-26",
+  "ranks": [
+    {
+      "rank": "rearAdmiral",
+      "from": "1937-12-01"
+    },
+    {
+      "rank": "viceAdmiral",
+      "from": "1941-10-15"
+    }
+  ],
+  "joins": {
+    "date": "1944-12-23",
+    "why": "Came from the Navy General Staff to command the Second Fleet"
+  },
+  "commands": [
+    {
+      "from": "1944-12-23",
+      "command": "Second Fleet (Yamato)",
+      "flagship": "yamato"
+    }
+  ],
+  "aviator": false,
+  "died": {
+    "date": "1945-04-07",
+    "how": "Went down with Yamato north of Okinawa"
+  },
+  "traits": {
+    "aggression": 2,
+    "prudence": 4,
+    "nerve": 3
+  },
+  "sources": [
+    "Wikipedia, \"Seiichi Itō\" (read 21 December 2026): born 26 July 1890; rear admiral 1 December 1937, vice admiral 15 October 1941; vice chief of the Navy General Staff to November 1944; Second Fleet 23 December 1944 to 7 April 1945, in Yamato; opposed Operation Ten-Go as futile and wasteful; went down with Yamato 7 April 1945.",
+    "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
+  ],
+  "notes": "Read as aggression 2 and prudence 4 from his opposition to Ten-Go as futile; nerve 3. Yamato as his flagship from the day he took the fleet, from the general record (UNSURE)."
+}

@@ -1,0 +1,73 @@
+{
+  "name": "Marc A. Mitscher",
+  "navy": "unitedStates",
+  "born": "1887-01-26",
+  "ranks": [
+    {
+      "rank": "rearAdmiral",
+      "from": "1942-05-31"
+    },
+    {
+      "rank": "viceAdmiral",
+      "from": "1944-03-21"
+    }
+  ],
+  "commands": [
+    {
+      "from": "1942-07-01",
+      "until": "1942-12-01",
+      "command": "Patrol Wing 2 (ashore in Hawaii)"
+    },
+    {
+      "from": "1942-12-01",
+      "until": "1943-04-01",
+      "command": "Fleet Air, Nouméa (ashore)"
+    },
+    {
+      "from": "1943-04-01",
+      "until": "1943-08-01",
+      "command": "Air, Solomon Islands (ashore on Guadalcanal)"
+    },
+    {
+      "from": "1944-01-06",
+      "until": "1944-03-23",
+      "command": "Carrier Division 3 and Task Force 58 (Yorktown)",
+      "flagship": "yorktown-essex"
+    },
+    {
+      "from": "1944-03-23",
+      "until": "1944-10-30",
+      "command": "Task Force 58, Task Force 38 from 26 August 1944 (Lexington)",
+      "flagship": "lexington-essex"
+    },
+    {
+      "from": "1945-01-27",
+      "until": "1945-05-11",
+      "command": "Task Force 58 (Bunker Hill)",
+      "flagship": "bunker-hill"
+    },
+    {
+      "from": "1945-05-11",
+      "until": "1945-05-14",
+      "command": "Task Force 58 (Enterprise)",
+      "flagship": "enterprise"
+    },
+    {
+      "from": "1945-05-14",
+      "until": "1945-05-27",
+      "command": "Task Force 58 (Randolph)",
+      "flagship": "randolph"
+    }
+  ],
+  "aviator": true,
+  "traits": {
+    "aggression": 4,
+    "prudence": 3,
+    "nerve": 4
+  },
+  "sources": [
+    "Wikipedia, \"Marc Mitscher\" (read 21 December 2026): born 26 January 1887; rear admiral before Midway, June 1942; Patrol Wing 2 until December 1942; Fleet Air, Nouméa, December 1942 to April 1943; Air, Solomons from April 1943; the fast carriers (Task Force 58, Task Force 38 from 26 August 1944) in Lexington (CV-16) in 1944; Task Force 58 27 January to 27 May 1945; Bunker Hill his flagship when hit on 11 May 1945, then Enterprise, then Randolph; naval aviator No. 33, 2 June 1916. Halsey: \"Pete was a fighting fool\"; Burke: \"a bulldog of a fighter\"; reserved and quiet, with an offensive mindset.",
+    "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
+  ],
+  "notes": "Read as aggression 4 (\"a fighting fool\", an offensive mindset), prudence 3, nerve 4 (reserved, quiet, a natural authority). Days not on the page, each UNSURE: rear admiral taken as 31 May 1942, vice admiral 21 March 1944 (general record); Patrol Wing 2 from 1 July 1942, Air, Solomons to 1 August 1943; Task Force 58 from 6 January 1944 in Yorktown (CV-10) and Lexington from 23 March 1944, from the general record, not the page. The page has him ill after Okinawa: not replayed (doc/admirals.md)."
+}

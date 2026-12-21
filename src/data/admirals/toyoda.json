@@ -1,0 +1,53 @@
+{
+  "name": "Soemu Toyoda",
+  "navy": "japan",
+  "born": "1885-05-22",
+  "ranks": [
+    {
+      "rank": "rearAdmiral",
+      "from": "1931-12-01"
+    },
+    {
+      "rank": "viceAdmiral",
+      "from": "1935-11-15"
+    },
+    {
+      "rank": "admiral",
+      "from": "1941-09-18"
+    }
+  ],
+  "joins": {
+    "date": "1944-05-03",
+    "why": "Took the Combined Fleet after Koga's death"
+  },
+  "away": [
+    {
+      "from": "1945-05-29",
+      "why": "Chief of the Navy General Staff, in Tokyo"
+    }
+  ],
+  "commands": [
+    {
+      "from": "1944-05-03",
+      "until": "1944-09-29",
+      "command": "Combined Fleet (Oyodo, in home waters)",
+      "flagship": "oyodo"
+    },
+    {
+      "from": "1944-09-29",
+      "until": "1945-05-29",
+      "command": "Combined Fleet (ashore at Hiyoshi)"
+    }
+  ],
+  "aviator": false,
+  "traits": {
+    "aggression": 3,
+    "prudence": 3,
+    "nerve": 3
+  },
+  "sources": [
+    "Wikipedia, \"Soemu Toyoda\" (read 21 December 2026): born 22 May 1885; rear admiral 1 December 1931, vice admiral 15 November 1935, admiral 18 September 1941; Kure 1941-1942; Yokosuka 21 May 1943 to 3 May 1944; Combined Fleet 3 May 1944 to 29 May 1945; Chief of the Navy General Staff from 29 May 1945; held the war \"unwinnable\"; \"highly intelligent and widely informed\".",
+    "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
+  ],
+  "notes": "The page makes no assessment of his handling: the standard 3 in each. Oyodo as his flagship to 29 September 1944, and Hiyoshi after, are from the general record (UNSURE). He commanded the Combined Fleet from home waters and never led a force at sea."
+}
