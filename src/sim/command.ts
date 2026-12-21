@@ -17,7 +17,7 @@ import { splitCargo } from './logistics/supply.ts'
 import type { ShipState, SimState, World } from './state.ts'
 import { condition, decide, modelOf } from './combat/damage.ts'
 import { launchTorpedoes, tubesOf } from './combat/torpedo.ts'
-import { type Directive, assignAdmiral, promoteAdmiral, relieveAdmiral, restAdmiral, setDirective } from './unit/admiral.ts'
+import { type Directive, assignAdmiral, flyFlagAshore, promoteAdmiral, relieveAdmiral, restAdmiral, setDirective } from './unit/admiral.ts'
 import { DRY_SHIP_CHOICES, type DryShipChoice, FORMATIONS, type Formation, MAX_SPEED_KNOTS, type Side, type TaskForce } from './unit/taskForce.ts'
 import { lightAt } from './world/sky.ts'
 import { type Position, distanceNmi } from './world/geometry.ts'
@@ -37,6 +37,7 @@ export type Command =
   | { type: 'DetachShips'; taskForceId: number; shipIds: string[]; name: string }
   | { type: 'EnterPort'; taskForceId: number; base: string }
   | { type: 'FireTorpedoes'; shipId: string }
+  | { type: 'FlyFlagAshore'; admiralId: string; baseId: string }
   | { type: 'FormTaskForce'; base: string; shipIds: string[]; name: string; loading?: Loading }
   | { type: 'JoinTaskForce'; taskForceId: number; intoId: number }
   | { type: 'KeepShip'; shipId: string; keep: boolean }
@@ -216,6 +217,8 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       if (engagement) engagement.lastFire = state.time
       return { ok: true }
     }
+    case 'FlyFlagAshore':
+      return done(flyFlagAshore(state, world, side, command.admiralId, command.baseId))
     case 'FormTaskForce': {
       const ships = command.shipIds.length === 0 ? [] : namedShips(state, side, command.shipIds)
       if (!ships) return refuse('Those ships are not all at that base.')
@@ -319,7 +322,7 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       return { ok: true }
     }
     case 'RelieveAdmiral':
-      return done(relieveAdmiral(state, side, command.admiralId))
+      return done(relieveAdmiral(state, world, side, command.admiralId))
     case 'RestAdmiral':
       return done(restAdmiral(state, side, command.admiralId))
     case 'SetAirOrders': {

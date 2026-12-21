@@ -22,9 +22,11 @@ import type { LandMask } from './world/landMask.ts'
  * commanding task forces, the night action's light, fires and smoke, and strikes flown section by section with their
  * meetings and attacks kept; 26: carriers' forces turn into the wind, a task force's order to hold its course and its
  * run into the wind kept; 27: raids on bases and harbours flown section by section, a raid's attack kept with its
- * base, its runs on a field and its fighters strafing); a save from another format is refused, not converted.
+ * base, its runs on a field and its fighters strafing; 28: admirals travel to a new post and fly their flags ashore,
+ * and a run or covering force has its arrival timed by night or day); a save from another format is refused, not
+ * converted.
  */
-export const STATE_FORMAT = 27
+export const STATE_FORMAT = 28
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {

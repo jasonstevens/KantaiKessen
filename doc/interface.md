@@ -1330,17 +1330,20 @@ is in `doc/simulation/air.md`, "Strikes as they went in"; the chart draws what i
 `src/ui/panels/AdmiralsPanel.tsx`, opened from "Admirals" on the top bar (a rear admiral's flag of two stars), first
 of the bar's war buttons (`doc/admirals.md`).
 
-- **The list:** the side's flag officers, those in command first, then seconds, flags in port, ashore, on leave,
-  relieved and killed; each with his grade and name, where his flag is in a line, and how worn he is (fresh,
+- **The list:** the side's flag officers, those in command first, then seconds, those on their way to a post, flags
+  in port, ashore, on leave, relieved and killed; each with his grade and name, where his flag is in a line (where he
+  is ashore and whether his flag flies there; or where he is going and when he arrives, GMT), and how worn he is (fresh,
   feeling it, tired, worn out). Its tiles count flag officers, those in command and the task forces with none.
 - **An admiral:** "← Admirals" back to the list; tiles for the day he took his grade, his strain, his days at sea and
   his actions; three tabs. *Directive:* a task force to give him and "Give him the command", "Go to his force",
-  "Relieve him", "Rest him 30 days" and "Promote him", each always there and dimmed with its reason when it can't
-  be done; his posture, risk and three objectives in order, his standing orders, and "How he will fight", the
+  "Relieve him", "Rest him 30 days" and "Promote him", and (21 December 2026) a base to fly his flag ashore at, from
+  the side's harbours and fleet bases by name, and "Fly his flag ashore there", each always there and dimmed with
+  its reason when it can't be done; his posture, risk and three objectives in order, his standing orders, and "How he will fight", the
   doctrine they make with his character. *Record:* each action, and every ship lost under him. *Character:* his
   three traits, whether he was an aviator, the file's notes, his commands in history and his sources.
 - **A task force's card** has a line under its tiles, always there: "Commanded by" and his grade and name, which
-  opens him in the Admirals panel, or "No flag officer".
+  opens him in the Admirals panel, or "No flag officer"; while an admiral is on his way to it, "No flag officer
+  until" his grade and name (which opens him) "arrives" and when, GMT.
 
 ## The night action (12 December 2026)
 

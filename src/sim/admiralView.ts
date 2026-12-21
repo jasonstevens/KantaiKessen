@@ -3,7 +3,7 @@ import type { AdmiralRank, Navy } from './data/schema.ts'
 import { shipRecord } from './data/ships.ts'
 import { shipsById } from './logistics/fuel.ts'
 import type { SimState, World } from './state.ts'
-import { type ActionRecord, type AdmiralState, type Directive, type Doctrine, RELIEVED_SECONDS, cannotCommand, commanderOf, doctrineFor } from './unit/admiral.ts'
+import { type ActionRecord, type AdmiralState, type Directive, type Doctrine, RELIEVED_SECONDS, ashoreBase, cannotCommand, commanderOf, doctrineFor } from './unit/admiral.ts'
 import type { Side } from './unit/taskForce.ts'
 
 /**
@@ -20,6 +20,7 @@ export type AdmiralStatus =
   | 'port'
   | 'relieved'
   | 'second'
+  | 'travelling'
 
 export interface AdmiralView {
   id: string
@@ -35,6 +36,10 @@ export interface AdmiralView {
   flagshipName?: string
   /** Where his flagship lies, when she is in port. */
   baseId?: string
+  /** On his way to a new post: the ship he is to hoist his flag in and her force, or the base he is to fly it ashore at, and when he gets there. */
+  travel?: { to: string; taskForceName?: string; ashore: boolean; arrives: SimTime }
+  /** With no flagship, the base he is ashore at, and whether his flag flies there. */
+  ashore?: { baseId: string; baseName: string; flag: boolean }
   aviator: boolean
   traits: { aggression: number; prudence: number; nerve: number }
   strain: number
@@ -82,6 +87,8 @@ export function admiralViews(state: SimState, world: World, side: Side): Admiral
       ...(taskForce && { taskForceId: taskForce.id, taskForceName: taskForce.name }),
       ...(flagship && { flagshipId: flagship.id, flagshipName: name(flagship.id) }),
       ...(flagship?.base !== undefined && { baseId: flagship.base }),
+      ...(admiral.travel && { travel: travelView(state, world, admiral.travel) }),
+      ...(!admiral.killed && !admiral.leave && !admiral.travel && admiral.flagship === undefined && ashoreView(state, world, admiral)),
       aviator: record.aviator,
       traits: { ...record.traits },
       strain: admiral.strain,
@@ -109,14 +116,27 @@ export function admiralViews(state: SimState, world: World, side: Side): Admiral
       ...(record.notes !== undefined && { notes: record.notes }),
     })
   }
-  const order: Record<AdmiralStatus, number> = { command: 0, second: 1, port: 2, ashore: 3, leave: 4, relieved: 5, killed: 6 }
+  const order: Record<AdmiralStatus, number> = { command: 0, second: 1, travelling: 2, port: 3, ashore: 4, leave: 5, relieved: 6, killed: 7 }
   const grade: Record<AdmiralRank, number> = { admiral: 0, viceAdmiral: 1, rearAdmiral: 2 }
   return views.sort((a, b) => order[a.status] - order[b.status] || grade[a.rank] - grade[b.rank] || a.rankSince - b.rankSince || a.id.localeCompare(b.id))
+}
+
+function travelView(state: SimState, world: World, travel: NonNullable<AdmiralState['travel']>): NonNullable<AdmiralView['travel']> {
+  if ('base' in travel) return { to: (world.data.bases[travel.base]?.name ?? travel.base).replace(/ \(.*/, ''), ashore: true, arrives: travel.arrives }
+  const ship = shipsById(state).get(travel.flagship)
+  const taskForce = ship?.taskForceId === undefined ? undefined : state.taskForces.find(candidate => candidate.id === ship.taskForceId)
+  return { to: shipRecord(world.data, travel.flagship)?.name ?? travel.flagship, ...(taskForce && { taskForceName: taskForce.name }), ashore: false, arrives: travel.arrives }
+}
+
+function ashoreView(state: SimState, world: World, admiral: AdmiralState): Pick<AdmiralView, 'ashore'> {
+  const base = ashoreBase(state, world, admiral)
+  return base === undefined ? {} : { ashore: { baseId: base, baseName: (world.data.bases[base]?.name ?? base).replace(/ \(.*/, ''), flag: admiral.ashore?.base === base && admiral.ashore.flag === true } }
 }
 
 function statusOf(state: SimState, admiral: AdmiralState, commands: boolean, atSea: boolean, inPort: boolean): AdmiralStatus {
   if (admiral.killed) return 'killed'
   if (admiral.leave) return 'leave'
+  if (admiral.travel) return 'travelling'
   if (admiral.relieved !== undefined && state.time - admiral.relieved < RELIEVED_SECONDS) return 'relieved'
   if (atSea) return commands ? 'command' : 'second'
   return inPort ? 'port' : 'ashore'

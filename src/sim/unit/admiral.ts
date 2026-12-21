@@ -6,7 +6,7 @@ import { shipRecord } from '../data/ships.ts'
 import { tell } from '../detect/messages.ts'
 import { classOf, shipsById } from '../logistics/fuel.ts'
 import type { Engagement, ShipState, SimState, World } from '../state.ts'
-import type { Position } from '../world/geometry.ts'
+import { type Position, distanceNmi } from '../world/geometry.ts'
 import type { Side, TaskForce } from './taskForce.ts'
 
 /**
@@ -87,6 +87,14 @@ export interface ActionRecord {
   sunk: { shipId: string; named: boolean }[]
 }
 
+/**
+ * Where an admiral given a new post is going, and when he gets there (`doc/admirals.md`, "Travel"): to hoist his
+ * flag in a ship, the one he was sent to command in the force given, or to fly it ashore at a base.
+ */
+export type Travel =
+  | { arrives: SimTime; flagship: string; taskForceId: number }
+  | { arrives: SimTime; base: string }
+
 /** An admiral in a war: his grade, where his flag flies, and what the war has done to him. */
 export interface AdmiralState {
   /** His file's name in `src/data/admirals/`. */
@@ -95,8 +103,15 @@ export interface AdmiralState {
   rank: AdmiralRank
   /** When he took his grade: the senior of two of a grade is the one who took it first. */
   rankSince: SimTime
-  /** The ship his flag flies in, in a task force or in port. Unset, he is ashore. */
+  /** The ship his flag flies in, in a task force or in port. Unset, he is ashore or on his way to a new post. */
   flagship?: string
+  /** On his way to a new post: until he gets there he commands nothing. */
+  travel?: Travel
+  /**
+   * With no flagship and not travelling, the base he is ashore at, and whether his flag flies there: an admiral who
+   * flies his flag ashore is out of command at sea until he is given a flagship. Unset, he is at his navy's home port.
+   */
+  ashore?: { base: string; flag?: true }
   /** On leave until then, or for good with no end. */
   leave?: { until?: SimTime; why: string }
   /** When he was relieved of his command, until he is given another. */
@@ -123,6 +138,8 @@ export interface Doctrine {
   homeMargin: number
   /** A carrier force with fewer strike aircraft left than this goes home. */
   fewestStrikers: number
+  /** Carriers hunting carriers stand off them at this share of their shortest-legged strike aircraft's radius: the larger, the sooner they launch. */
+  reachShare: number
   objectives: readonly Objective[]
   /** Unset, the force fights on while the odds allow; set, it retires once it has lost this share of its fighting value, and carriers go home once a deck is out. */
   damageLimit?: number
@@ -139,8 +156,19 @@ export const STANDARD_DOCTRINE: Doctrine = {
   seekOdds: 0.5,
   homeMargin: 1.3,
   fewestStrikers: 12,
+  reachShare: 0.8,
   objectives: [],
 }
+
+/**
+ * What an aviator in command makes of the carrier numbers (judgement): he seeks carrier battle at this share of the
+ * odds another would, keeps this many fewer strike aircraft in hand before he takes his carriers home, and stands
+ * off his quarry at this share of his aircraft's radius, so launching sooner. A man who was no aviator keeps the
+ * staff's numbers, which are the more cautious: Fletcher's and Spruance's, beside Halsey's and Mitscher's.
+ */
+const AVIATOR_SEEK = 0.8
+const AVIATOR_STRIKERS = -3
+const AVIATOR_REACH_SHARE = 0.9
 
 /** Each trait's step from the middle multiplies his readiness to fight by this. */
 const AGGRESSION_STEP = 1.25
@@ -184,8 +212,31 @@ const OBJECTIVE_TYPES: Record<Objective, ReadonlySet<ShipType>> = {
 }
 /** A target of his first objective counts as this much nearer, of his second this, of his third this. */
 const OBJECTIVE_WEIGHTS = [0.25, 0.5, 0.75]
-/** The staff gives a flag officer to a force it sends out on these. */
-const FLAG_MISSIONS: ReadonlySet<string> = new Set(['cover', 'hunt', 'intercept', 'invade', 'raid'])
+/**
+ * The staff gives a flag officer to a force it sends out on these: a run of men and supplies to a base among them,
+ * as Tanaka led the destroyers of the Tokyo Express.
+ */
+const FLAG_MISSIONS: ReadonlySet<string> = new Set(['cover', 'hunt', 'intercept', 'invade', 'raid', 'reinforce'])
+/**
+ * How an admiral goes to a new post (judgement): by boat or ship at this speed once this long has been taken to
+ * arrange it, or by air, flying by day and staging overnight, this far a day once this long has been taken; he goes
+ * the quicker way, so by boat within a harbour or for a short passage and by air beyond about 200 miles. Halsey flew
+ * from Pearl Harbor to Nouméa, 3,400 miles, in three days in October 1942.
+ */
+const BOAT_KNOTS = 15
+const BOAT_HOURS = 2
+const AIR_NMI_A_DAY = 1200
+const AIR_HOURS = 12
+/** His navy's home port, where an admiral with no post is ashore, or the nearest port of his side to it once it is lost. One per line, in name order. */
+const HOME_PORTS: Record<Navy, string> = {
+  australia: 'sydney',
+  britain: 'singapore',
+  germany: 'penang',
+  japan: 'kure',
+  netherlands: 'surabaya',
+  newZealand: 'auckland',
+  unitedStates: 'pearl-harbor',
+}
 
 /** The words for a grade. */
 export const RANK_NAMES: Record<AdmiralRank, string> = { admiral: 'Admiral', rearAdmiral: 'Rear Admiral', viceAdmiral: 'Vice Admiral' }
@@ -223,14 +274,16 @@ export function doctrineFor(admiral: Admiral, state: Pick<AdmiralState, 'directi
   const { aggression, prudence } = admiral.traits
   const { directive, strain } = state
   const boldness = AGGRESSION_STEP ** (aggression - 3)
+  const aviator = admiral.aviator
   const night = directive.nightAction !== 'accept' ? directive.nightAction : aggression >= 4 ? 'seek' : aggression <= 2 ? 'avoid' : 'accept'
   const damageLimit = DAMAGE_LIMIT[directive.damageAccepted]
   return {
     retireRatio: (BREAK_OFF_RATIO[directive.breakOff] * POSTURE_RETIRE[directive.posture] * (1 + strain)) / boldness,
     night,
-    seekOdds: (STANDARD_DOCTRINE.seekOdds * POSTURE_SEEK[directive.posture] * (1 + strain)) / boldness,
+    seekOdds: (STANDARD_DOCTRINE.seekOdds * POSTURE_SEEK[directive.posture] * (1 + strain) * (aviator ? AVIATOR_SEEK : 1)) / boldness,
     homeMargin: Math.max(1.05, STANDARD_DOCTRINE.homeMargin + 0.1 * (prudence - 3) + RISK_MARGIN[directive.risk]),
-    fewestStrikers: Math.max(3, STANDARD_DOCTRINE.fewestStrikers + 3 * (prudence - 3) + RISK_STRIKERS[directive.risk]),
+    fewestStrikers: Math.max(3, STANDARD_DOCTRINE.fewestStrikers + 3 * (prudence - 3) + RISK_STRIKERS[directive.risk] + (aviator ? AVIATOR_STRIKERS : 0)),
+    reachShare: aviator ? AVIATOR_REACH_SHARE : STANDARD_DOCTRINE.reachShare,
     objectives: directive.objectives,
     ...(damageLimit !== undefined && { damageLimit }),
   }
@@ -243,11 +296,30 @@ export function doctrineOf(state: SimState, world: World, taskForce: TaskForce):
   return commander && record ? doctrineFor(record, commander) : STANDARD_DOCTRINE
 }
 
-/** How much nearer a target of an objective counts in choosing what to fire on: 1 for a ship of none of them. */
+/**
+ * How much nearer a target of an objective counts in choosing what to fire on or strike: 1 for a ship of none of
+ * them. Gunfire (`chooseTarget`) and air strikes (`air/staff.ts`, `air/attack.ts`) weigh by this one rule.
+ */
 export function objectiveWeight(objectives: readonly Objective[], type: ShipType | undefined): number {
   if (type === undefined) return 1
   const index = objectives.findIndex(objective => OBJECTIVE_TYPES[objective].has(type))
   return index < 0 ? 1 : (OBJECTIVE_WEIGHTS[index] ?? 1)
+}
+
+/** The same for a force reported with ships of several types: it counts as near as the best of them makes it. */
+export function reportedObjectiveWeight(objectives: readonly Objective[], types: Iterable<ShipType>): number {
+  let weight = 1
+  if (objectives.length === 0) return weight
+  for (const type of types) weight = Math.min(weight, objectiveWeight(objectives, type))
+  return weight
+}
+
+/** The objectives of the admiral commanding the force a ship is in: none for one in port or in a force with no flag officer. */
+export function objectivesOfShip(state: SimState, world: World, shipId: string): readonly Objective[] {
+  if (state.admirals.length === 0) return []
+  const taskForceId = shipsById(state).get(shipId)?.taskForceId
+  const taskForce = taskForceId === undefined ? undefined : state.taskForces.find(candidate => candidate.id === taskForceId)
+  return taskForce ? doctrineOf(state, world, taskForce).objectives : []
 }
 
 /** How strongly a man of his nerve feels strain: more for the weaker. */
@@ -304,7 +376,7 @@ function tonsOf(world: World, shipId: string): number {
 
 /** The heaviest ship of a force that flies no flag, but for the ones given; a merchant ship only where there is no warship. */
 function flagshipFor(state: SimState, world: World, taskForce: TaskForce, except: readonly string[] = []): string | undefined {
-  const flown = new Set(state.admirals.flatMap(admiral => (admiral.flagship === undefined || admiral.killed ? [] : [admiral.flagship])))
+  const flown = new Set(state.admirals.flatMap(admiral => (admiral.killed ? [] : [...(admiral.flagship === undefined ? [] : [admiral.flagship]), ...(admiral.travel && 'flagship' in admiral.travel ? [admiral.travel.flagship] : [])])))
   const ships = shipsById(state)
   let best: string | undefined
   let bestScore = -1
@@ -342,7 +414,89 @@ export function cannotCommand(state: SimState, admiral: AdmiralState): string | 
   if (admiral.killed) return 'He was killed in action.'
   if (admiral.leave) return 'He is on leave.'
   if (admiral.relieved !== undefined && state.time - admiral.relieved < RELIEVED_SECONDS) return 'He was relieved of his last command less than 60 days ago.'
+  if (admiral.travel) return 'He is on his way to his new post.'
   return undefined
+}
+
+/** How long an admiral takes to go so far to a new post: by boat or by air, whichever is the quicker. */
+export function travelSeconds(nmi: number): number {
+  const byBoat = BOAT_HOURS + nmi / BOAT_KNOTS
+  const byAir = AIR_HOURS + (24 * nmi) / AIR_NMI_A_DAY
+  return Math.round(Math.min(byBoat, byAir) * 3600)
+}
+
+/** The nearest base of a side to a place where an admiral can be ashore: a harbour or fleet base, not under attack. */
+function nearestHarbour(state: SimState, world: World, side: Side, at: Position): string | undefined {
+  let best: { id: string; nmi: number } | undefined
+  for (const base of state.bases) {
+    const record = world.data.bases[base.id]
+    if (base.side !== side || base.ashore || !record || record.port === 'anchorage') continue
+    const nmi = distanceNmi(at, record.position)
+    if (!best || nmi < best.nmi) best = { id: base.id, nmi }
+  }
+  return best?.id
+}
+
+/** Whether a base is one an admiral of a side can fly his flag ashore at: its own harbour or fleet base, with no enemy ashore. */
+function harbourOf(state: SimState, world: World, side: Side, baseId: string): boolean {
+  const base = state.bases.find(candidate => candidate.id === baseId)
+  return base !== undefined && base.side === side && !base.ashore && world.data.bases[baseId] !== undefined && world.data.bases[baseId]?.port !== 'anchorage'
+}
+
+/** The base an admiral ashore is at: his own, while his side holds it, else his navy's home port or the nearest of his side's to it. */
+export function ashoreBase(state: SimState, world: World, admiral: AdmiralState): string | undefined {
+  if (admiral.ashore && harbourOf(state, world, admiral.side, admiral.ashore.base)) return admiral.ashore.base
+  const navy = world.data.admirals[admiral.id]?.navy
+  const home = navy && HOME_PORTS[navy]
+  if (home && harbourOf(state, world, admiral.side, home)) return home
+  const at = (admiral.ashore && world.data.bases[admiral.ashore.base]?.position) ?? (home ? world.data.bases[home]?.position : undefined)
+  return at && nearestHarbour(state, world, admiral.side, at)
+}
+
+/** Where a ship is: with her task force, or in port. */
+function shipAt(state: SimState, world: World, shipId: string): Position | undefined {
+  const ship = shipsById(state).get(shipId)
+  if (!ship || ship.sunk) return undefined
+  if (ship.taskForceId !== undefined) return state.taskForces.find(taskForce => taskForce.id === ship.taskForceId)?.position
+  return ship.base === undefined ? undefined : world.data.bases[ship.base]?.position
+}
+
+/** Where an admiral is now: with his flagship, or at the base he is ashore at. Undefined while he travels. */
+export function whereIs(state: SimState, world: World, admiral: AdmiralState): Position | undefined {
+  if (admiral.travel) return undefined
+  if (admiral.flagship !== undefined) return shipAt(state, world, admiral.flagship)
+  const base = ashoreBase(state, world, admiral)
+  return base === undefined ? undefined : world.data.bases[base]?.position
+}
+
+/** He hauls down his flag at sea and is put ashore at the nearest port of his side to where it flew. */
+function comeAshore(state: SimState, world: World, admiral: AdmiralState): void {
+  const at = admiral.flagship === undefined ? undefined : shipAt(state, world, admiral.flagship)
+  delete admiral.flagship
+  const base = at && nearestHarbour(state, world, admiral.side, at)
+  if (base) admiral.ashore = { base }
+  else delete admiral.ashore
+}
+
+/** The admirals on their way to hoist their flags in a force's ships. */
+export function travellingTo(state: SimState, taskForce: TaskForce): AdmiralState[] {
+  return state.admirals.filter(admiral => admiral.travel && 'flagship' in admiral.travel && !admiral.killed && taskForce.shipIds.includes(admiral.travel.flagship))
+}
+
+/** Sends an admiral from where he is to a new post: he leaves his flagship, or the base he is ashore at, now, and gets there after his journey. Returns how long it takes. */
+function sendOff(state: SimState, world: World, admiral: AdmiralState, to: Position | undefined, travel: { flagship: string; taskForceId: number } | { base: string }): number {
+  const from = whereIs(state, world, admiral)
+  const seconds = travelSeconds(from && to ? distanceNmi(from, to) : 0)
+  delete admiral.flagship
+  delete admiral.ashore
+  admiral.travel = { ...travel, arrives: state.time + seconds }
+  return seconds
+}
+
+/** A journey's length in words, for a message. */
+function journey(seconds: number): string {
+  const hours = Math.max(1, Math.round(seconds / 3600))
+  return hours < 48 ? `about ${hours} hour${hours === 1 ? '' : 's'}` : `about ${Math.round(hours / 24)} days`
 }
 
 /**
@@ -350,11 +504,11 @@ export function cannotCommand(state: SimState, admiral: AdmiralState): string | 
  * strained of those ashore, then the senior.
  */
 export function staffAppoints(state: SimState, world: World, taskForce: TaskForce): void {
-  if (!taskForce.mission || !FLAG_MISSIONS.has(taskForce.mission.kind) || !staffRuns(state, taskForce.side) || commanderOf(state, taskForce)) return
+  if (!taskForce.mission || !FLAG_MISSIONS.has(taskForce.mission.kind) || !staffRuns(state, taskForce.side) || commanderOf(state, taskForce) || travellingTo(state, taskForce).length > 0) return
   const navy = navyOf(world, taskForce)
   const ships = shipsById(state)
   const free = state.admirals.filter(admiral => {
-    if (admiral.side !== taskForce.side || cannotCommand(state, admiral) !== undefined || admiral.strain >= STAFF_RESTS_AT) return false
+    if (admiral.side !== taskForce.side || cannotCommand(state, admiral) !== undefined || admiral.strain >= STAFF_RESTS_AT || admiral.ashore?.flag) return false
     if (world.data.admirals[admiral.id]?.navy !== navy) return false
     // Not one whose flag is at sea; one whose flag flies in a ship in port can shift it.
     return admiral.flagship === undefined || ships.get(admiral.flagship)?.taskForceId === undefined
@@ -362,9 +516,10 @@ export function staffAppoints(state: SimState, world: World, taskForce: TaskForc
   const chosen = free.sort((a, b) => Math.round(a.strain * 20) - Math.round(b.strain * 20) || compareSeniority(a, b))[0]
   const flagship = chosen && flagshipFor(state, world, taskForce)
   if (!chosen || !flagship) return
-  chosen.flagship = flagship
+  // He goes out to her as any admiral given a command does, and the force sails meanwhile under the staff's doctrine.
+  const seconds = sendOff(state, world, chosen, taskForce.position, { flagship, taskForceId: taskForce.id })
   delete chosen.relieved
-  if (taskForce.side === state.human) tell(state, { side: taskForce.side, kind: 'admiral', taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...taskForce.position }, detail: `The staff has given ${taskForce.name} to ${titleOf(world, chosen)}, his flag in ${shipRecord(world.data, flagship)?.name ?? flagship}.`, staff: true })
+  if (taskForce.side === state.human) tell(state, { side: taskForce.side, kind: 'admiral', taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...taskForce.position }, detail: `The staff has given ${taskForce.name} to ${titleOf(world, chosen)}, who will hoist his flag in ${shipRecord(world.data, flagship)?.name ?? flagship} in ${journey(seconds)}.`, staff: true })
 }
 
 /** Once a day: admirals come into the war, take their grades as history gave them, come back from leave, and feel the strain or shed it. */
@@ -389,6 +544,8 @@ export function dayOfAdmirals(state: SimState, world: World): void {
     if (admiral.leave) {
       if (admiral.leave.until !== undefined && admiral.leave.until <= state.time) {
         delete admiral.leave
+        // Back at his navy's home port.
+        delete admiral.ashore
         if (admiral.side === state.human) tell(state, { side: admiral.side, kind: 'admiral', detail: `${titleOf(world, admiral)} is back from leave and can be given a command.` })
       } else {
         addStrain(state, world, admiral, -EASE_ON_LEAVE)
@@ -401,9 +558,10 @@ export function dayOfAdmirals(state: SimState, world: World): void {
       addStrain(state, world, admiral, STRAIN_AT_SEA * nerveFactor(world, admiral))
     } else {
       addStrain(state, world, admiral, -EASE_ASHORE)
-      // The staff sends its own worn admirals home to rest.
-      if (staffRuns(state, admiral.side) && admiral.strain >= STAFF_RESTS_AT) {
+      // The staff sends its own worn admirals home to rest, once they have got where they were going.
+      if (staffRuns(state, admiral.side) && admiral.strain >= STAFF_RESTS_AT && !admiral.travel) {
         delete admiral.flagship
+        delete admiral.ashore
         admiral.leave = { until: state.time + REST_SECONDS, why: 'Sent home by the staff to rest' }
         if (admiral.side === state.human) tell(state, { side: admiral.side, kind: 'admiral', detail: `The staff has sent ${titleOf(world, admiral)} home to rest for 30 days.`, staff: true })
       }
@@ -466,6 +624,19 @@ export function shipLost(state: SimState, world: World, ship: ShipState, taskFor
     }
   }
   const name = shipRecord(world.data, ship.id)?.name ?? ship.id
+  // Those on their way to her go to another ship of her force, or are put ashore.
+  for (const admiral of state.admirals) {
+    const travel = admiral.travel
+    if (!travel || !('flagship' in travel) || travel.flagship !== ship.id || admiral.killed) continue
+    const other = taskForce && flagshipFor(state, world, taskForce, [ship.id])
+    if (other) travel.flagship = other
+    else {
+      delete admiral.travel
+      const base = taskForce && nearestHarbour(state, world, admiral.side, taskForce.position)
+      if (base) admiral.ashore = { base }
+      if (admiral.side === state.human) tell(state, { side: admiral.side, kind: 'admiral', detail: `${titleOf(world, admiral)} was on his way to ${name}, which has been lost; he is ashore.` })
+    }
+  }
   for (const admiral of state.admirals) {
     if (admiral.flagship !== ship.id || admiral.killed) continue
     delete admiral.flagship
@@ -479,7 +650,11 @@ export function shipLost(state: SimState, world: World, ship: ShipState, taskFor
     if (next) {
       admiral.flagship = next
       tell(state, { side: admiral.side, kind: 'admiral', ...at, detail: `${titleOf(world, admiral)} survived the loss of ${name} and has shifted his flag to ${shipRecord(world.data, next)?.name ?? next}.` })
-    } else tell(state, { side: admiral.side, kind: 'admiral', ...at, detail: `${titleOf(world, admiral)} survived the loss of ${name} and is ashore.` })
+    } else {
+      const base = taskForce && nearestHarbour(state, world, admiral.side, taskForce.position)
+      if (base) admiral.ashore = { base }
+      tell(state, { side: admiral.side, kind: 'admiral', ...at, detail: `${titleOf(world, admiral)} survived the loss of ${name} and is ashore.` })
+    }
   }
 }
 
@@ -489,8 +664,9 @@ function findAdmiral(state: SimState, side: Side, id: string): AdmiralState | un
 
 /**
  * The player gives an admiral command of a task force. Its commander comes ashore, as does any flag in it senior to
- * the new one, and the new one's flag goes in the old commander's flagship, or the heaviest ship with none. Returns
- * why not, if it can't be done.
+ * the new one, and the new one goes out to the old commander's flagship, or the heaviest ship with none, and hoists
+ * his flag in her when he gets there; until then the force has no flag officer. One whose flag already flies in the
+ * force takes command at once. Returns why not, if it can't be done.
  */
 export function assignAdmiral(state: SimState, world: World, side: Side, admiralId: string, taskForceId: number): string | undefined {
   const admiral = findAdmiral(state, side, admiralId)
@@ -504,15 +680,68 @@ export function assignAdmiral(state: SimState, world: World, side: Side, admiral
   if (previous === admiral) return 'He already commands it.'
   if (inAction(state, taskForce)) return 'It is in action.'
   if (inAction(state, forceOf(state, admiral))) return 'His own force is in action.'
+  const coming = travellingTo(state, taskForce)[0]
+  if (coming) return `${titleOf(world, coming)} is on his way to take it over.`
   const own = admiral.flagship !== undefined && taskForce.shipIds.includes(admiral.flagship) ? admiral.flagship : undefined
   const flagship = own ?? previous?.flagship ?? flagshipFor(state, world, taskForce)
   if (flagship === undefined) return 'Every ship of it already flies a flag.'
   for (const other of flagsIn(state, taskForce)) {
-    if (other !== admiral && (other === previous || compareSeniority(other, admiral) < 0)) delete other.flagship
+    if (other !== admiral && (other === previous || compareSeniority(other, admiral) < 0)) comeAshore(state, world, other)
   }
-  admiral.flagship = flagship
   delete admiral.relieved
+  if (own) return undefined
+  sendOff(state, world, admiral, taskForce.position, { flagship, taskForceId: taskForce.id })
   return undefined
+}
+
+/**
+ * The player has an admiral fly his flag ashore at a harbour or fleet base of his side: he leaves his command, goes
+ * there, and stays out of command at sea, the staff leaving him be, until he is given a flagship.
+ */
+export function flyFlagAshore(state: SimState, world: World, side: Side, admiralId: string, baseId: string): string | undefined {
+  const admiral = findAdmiral(state, side, admiralId)
+  if (!admiral) return 'No such admiral.'
+  if (admiral.killed) return 'He was killed in action.'
+  if (admiral.leave) return 'He is on leave.'
+  if (admiral.travel) return 'He is on his way to his new post.'
+  if (!harbourOf(state, world, side, baseId)) return 'Not a harbour of his side\'s with no enemy ashore.'
+  if (admiral.flagship === undefined && admiral.ashore?.flag && admiral.ashore.base === baseId) return 'His flag flies there already.'
+  if (inAction(state, forceOf(state, admiral))) return 'His force is in action.'
+  sendOff(state, world, admiral, world.data.bases[baseId]?.position, { base: baseId })
+  return undefined
+}
+
+/**
+ * Once an hour: admirals reach their new posts. One sent to a ship hoists his flag in her wherever she is, once her
+ * force is out of action; in another ship of her force if hers now flies a flag; ashore if there is none.
+ */
+export function hourOfAdmirals(state: SimState, world: World): void {
+  for (const admiral of state.admirals) {
+    const travel = admiral.travel
+    if (!travel || travel.arrives > state.time || admiral.killed) continue
+    const told = admiral.side === state.human
+    if ('base' in travel) {
+      delete admiral.travel
+      const base = harbourOf(state, world, admiral.side, travel.base) ? travel.base : nearestHarbour(state, world, admiral.side, world.data.bases[travel.base]?.position ?? { lat: 0, lon: 0 })
+      if (base) admiral.ashore = { base, flag: true }
+      if (told) tell(state, { side: admiral.side, kind: 'admiral', detail: `${titleOf(world, admiral)} has hoisted his flag ashore at ${world.data.bases[base ?? travel.base]?.name ?? base}.` })
+      continue
+    }
+    const ship = shipsById(state).get(travel.flagship)
+    const taskForce = ship?.taskForceId === undefined ? undefined : state.taskForces.find(candidate => candidate.id === ship.taskForceId)
+    if (inAction(state, taskForce)) continue
+    delete admiral.travel
+    const flown = state.admirals.some(other => other !== admiral && !other.killed && other.flagship === travel.flagship)
+    const flagship = ship && !ship.sunk && !ship.elsewhere ? (!flown ? ship.id : taskForce && flagshipFor(state, world, taskForce)) : undefined
+    if (flagship === undefined) {
+      if (told) tell(state, { side: admiral.side, kind: 'admiral', detail: `${titleOf(world, admiral)} could not reach ${shipRecord(world.data, travel.flagship)?.name ?? travel.flagship} and is ashore.` })
+      continue
+    }
+    admiral.flagship = flagship
+    const at = taskForce ? { taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...taskForce.position } } : {}
+    const commands = taskForce && commanderOf(state, taskForce) === admiral
+    if (told) tell(state, { side: admiral.side, kind: 'admiral', ...at, detail: `${titleOf(world, admiral)} has hoisted his flag in ${shipRecord(world.data, flagship)?.name ?? flagship}${taskForce ? (commands ? `, in command of ${taskForce.name}` : `, second in ${taskForce.name}`) : ', in port'}.` })
+  }
 }
 
 /** The player promotes an admiral one grade. */
@@ -529,13 +758,20 @@ export function promoteAdmiral(state: SimState, side: Side, admiralId: string): 
 }
 
 /** The player relieves an admiral of his command: he hauls down his flag, and can't be given another for 60 days. */
-export function relieveAdmiral(state: SimState, side: Side, admiralId: string): string | undefined {
+export function relieveAdmiral(state: SimState, world: World, side: Side, admiralId: string): string | undefined {
   const admiral = findAdmiral(state, side, admiralId)
   if (!admiral) return 'No such admiral.'
   if (admiral.killed) return 'He was killed in action.'
   if (admiral.relieved !== undefined) return 'He has already been relieved.'
   if (inAction(state, forceOf(state, admiral))) return 'His force is in action.'
-  delete admiral.flagship
+  if (admiral.travel) {
+    // Stopped on his way, he is put ashore at the port nearest where he was going.
+    const to = 'base' in admiral.travel ? world.data.bases[admiral.travel.base]?.position : shipAt(state, world, admiral.travel.flagship)
+    delete admiral.travel
+    const base = to && nearestHarbour(state, world, admiral.side, to)
+    if (base) admiral.ashore = { base }
+  } else if (admiral.flagship !== undefined) comeAshore(state, world, admiral)
+  else if (admiral.ashore?.flag) admiral.ashore = { base: admiral.ashore.base }
   admiral.relieved = state.time
   return undefined
 }
@@ -548,6 +784,8 @@ export function restAdmiral(state: SimState, side: Side, admiralId: string): str
   if (admiral.leave) return 'He is already on leave.'
   if (inAction(state, forceOf(state, admiral))) return 'His force is in action.'
   delete admiral.flagship
+  delete admiral.travel
+  delete admiral.ashore
   admiral.leave = { until: state.time + REST_SECONDS, why: 'Rest' }
   return undefined
 }

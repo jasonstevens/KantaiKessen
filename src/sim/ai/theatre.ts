@@ -21,7 +21,7 @@ import type { BaseState, ShipState, SimState, Troops, World } from '../state.ts'
 import { doctrineOf, staffAppoints } from '../unit/admiral.ts'
 import type { Mission, Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, bearingDegrees, destination, distanceNmi } from '../world/geometry.ts'
-import { lightAt } from '../world/sky.ts'
+import { type Light, lightAt } from '../world/sky.ts'
 import { dayOfCarriers, hourOfHunt } from './carriers.ts'
 
 /**
@@ -116,6 +116,14 @@ const DEFENDERS: ReadonlySet<string> = new Set(['unitedStates'])
 const WARNING_FROM = timeOfDate('1942-04-01')
 const WARNING_CHANCE = 0.7
 const WARNING_CHANCE_BEFORE = 0.2
+
+/**
+ * Night action in the staff's plans (`doc/admirals.md`): an admiral who seeks it has a run to a base, and a covering
+ * force's approach, timed to arrive by night; one who avoids it, by day. The staff chooses the hour over the last of
+ * the way, from this far out, by steaming no faster than the passage allows and no slower than this.
+ */
+const TIMED_FROM_NMI = 400
+const TIMED_SLOWEST_KNOTS = 8
 
 const CARRIERS: ReadonlySet<ShipType> = new Set(['escortCarrier', 'fleetCarrier', 'lightCarrier'])
 const HEAVY: ReadonlySet<ShipType> = new Set(['battlecruiser', 'battleship'])
@@ -786,6 +794,36 @@ export function hourOfStaffFuel(state: SimState, world: World): void {
   }
 }
 
+/** The light a force's commander would have it arrive in: by night if he seeks night action, by day if he avoids it. */
+export function wantedLight(state: SimState, world: World, taskForce: TaskForce): 'day' | 'night' | undefined {
+  const night = doctrineOf(state, world, taskForce).night
+  return night === 'seek' ? 'night' : night === 'avoid' ? 'day' : undefined
+}
+
+/**
+ * The speed to steam the rest of the way at so as to arrive in the light wanted: the fastest, up to `full`, that does,
+ * once within `TIMED_FROM_NMI`; `full` where none from it down to `TIMED_SLOWEST_KNOTS` does.
+ */
+export function timedSpeed(time: number, to: Position, nmi: number, full: number, want: Light['level']): number {
+  if (nmi > TIMED_FROM_NMI || full <= TIMED_SLOWEST_KNOTS) return full
+  for (let knots = full; knots >= TIMED_SLOWEST_KNOTS; knots--) {
+    if (lightAt(time + Math.round((nmi / knots) * 3600), to).level === want) return knots
+  }
+  return full
+}
+
+/** How far a force has still to steam along its route to a place. */
+function wayLeft(taskForce: TaskForce, to: Position): number {
+  if (taskForce.route.length === 0) return distanceNmi(taskForce.position, to)
+  let nmi = 0
+  let from = taskForce.position
+  for (const point of taskForce.route) {
+    nmi += distanceNmi(from, point)
+    from = point
+  }
+  return nmi + distanceNmi(from, to)
+}
+
 /** Once an hour: every task force with a mission gets on with it. */
 export function hourOfMissions(state: SimState, world: World): void {
   const data = world.data
@@ -825,12 +863,28 @@ export function hourOfMissions(state: SimState, world: World): void {
       const shipClass = classOf(data, id)
       return ship !== undefined && shipClass !== undefined && rangeNmi(shipClass, ship.fuelTons, 12) < toHome * margin
     })
+    // Within a day or two of the place, a run or a covering force is timed to arrive by night or by day, as its admiral inclines.
+    const timeArrival = (to: Position, within: number, ceiling: number): void => {
+      if (mission.kind !== 'cover' && mission.kind !== 'reinforce') return
+      const want = wantedLight(state, world, taskForce)
+      const nmi = wayLeft(taskForce, to) - within
+      if (!want || nmi > TIMED_FROM_NMI || taskForce.route.length === 0 || taskForce.speedKnots <= 0) return
+      const full = cruise(state, world, taskForce, (nmi + (homeAt ? distanceNmi(to, homeAt) : 0)) * 1.15, ceiling)
+      taskForce.speedKnots = timedSpeed(state.time, to, nmi, full, want)
+      mission.timed = want
+    }
     const make = (to: Position, within: number, ceiling = 18): boolean => {
       const nmi = distanceNmi(taskForce.position, to)
       if (nmi <= within) return true
-      if (taskForce.route.length > 0 && taskForce.speedKnots > 0) return false
+      if (taskForce.route.length > 0 && taskForce.speedKnots > 0) {
+        timeArrival(to, within, ceiling)
+        return false
+      }
       if (!sailTo(world, taskForce, to)) delete taskForce.mission
-      else taskForce.speedKnots = cruise(state, world, taskForce, (nmi + (mission.kind === 'retire' || !homeAt ? 0 : distanceNmi(to, homeAt))) * 1.15, ceiling)
+      else {
+        taskForce.speedKnots = cruise(state, world, taskForce, (nmi + (mission.kind === 'retire' || !homeAt ? 0 : distanceNmi(to, homeAt))) * 1.15, ceiling)
+        timeArrival(to, within, ceiling)
+      }
       return false
     }
     if (mission.kind === 'retire') {

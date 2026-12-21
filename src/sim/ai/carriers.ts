@@ -63,8 +63,10 @@ const LANDING_TRANSPORTS = 3
 const REFUGE_NMI = 300
 /** Warning of a landing from the enemy's signals is acted on for this long. */
 const WARNING_SECONDS = 20 * SECONDS_PER_DAY
-/** Carriers stand off their quarry at this share of their shortest-legged strike aircraft's radius, within these bounds. */
-const REACH_SHARE = 0.8
+/**
+ * Carriers stand off their quarry at a share of their shortest-legged strike aircraft's radius (the admiral's
+ * `reachShare`, 0.8 in the staff's doctrine), within these bounds; the furthest grows with a larger share.
+ */
 const NEAREST_NMI = 120
 const FURTHEST_NMI = 220
 /** No more carriers than this in one force. */
@@ -146,8 +148,8 @@ function form(state: SimState, world: World, side: Side, base: BaseState, found:
   return typeof force === 'string' ? undefined : force
 }
 
-/** The strike aircraft a force has left, and how far off its quarry it stands to use them. */
-function strikers(state: SimState, world: World, taskForce: TaskForce): { count: number; reach: number } {
+/** The strike aircraft a force has left, and how far off its quarry it stands to use them at a share of their radius. */
+export function strikers(state: SimState, world: World, taskForce: TaskForce, share = STANDARD_DOCTRINE.reachShare): { count: number; reach: number } {
   let count = 0
   let shortest = Infinity
   for (const squadron of state.squadrons) {
@@ -157,7 +159,8 @@ function strikers(state: SimState, world: World, taskForce: TaskForce): { count:
     count += squadron.strength
     shortest = Math.min(shortest, aircraft.radiusNmi)
   }
-  return { count, reach: Math.min(FURTHEST_NMI, Math.max(NEAREST_NMI, (Number.isFinite(shortest) ? shortest : FURTHEST_NMI) * REACH_SHARE)) }
+  const furthest = (FURTHEST_NMI * share) / STANDARD_DOCTRINE.reachShare
+  return { count, reach: Math.min(furthest, Math.max(NEAREST_NMI, (Number.isFinite(shortest) ? shortest : furthest) * share)) }
 }
 
 /** Sends carriers after the enemy's that are sighted, where it has the odds to fight them. */
@@ -360,8 +363,8 @@ export function dayOfCarriers(state: SimState, world: World, side: Side): void {
  * stands off the base it is defending. Returns whether it is to go home.
  */
 export function hourOfHunt(state: SimState, world: World, taskForce: TaskForce, mission: Extract<Mission, { kind: 'hunt' }>, toHome: number): boolean {
-  const left = strikers(state, world, taskForce)
   const doctrine = doctrineOf(state, world, taskForce)
+  const left = strikers(state, world, taskForce, doctrine.reachShare)
   if ((mission.until !== undefined && state.time >= mission.until) || left.count < doctrine.fewestStrikers) return true
   // An admiral who will take only so much damage brings his carriers home once one can't work her aircraft.
   if (doctrine.damageLimit !== undefined && taskForce.shipIds.some(id => (shipsById(state).get(id)?.damage?.deckOutUntil ?? -Infinity) > state.time)) return true

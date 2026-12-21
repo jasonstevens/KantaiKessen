@@ -12,6 +12,9 @@
  * the ships lost to storms while their force lay adrift, and the oilers sent to forces out of fuel and how many
  * reached them.
  *
+ * Then an admirals report: the commands given with a journey to the new flagship, by side, and how long the journeys
+ * took; and the runs and covering forces whose arrival the staff timed by night or by day, as their admirals inclined.
+ *
  * At every tick it checks that no ship is on land (`shipsOnLand`: task forces, ships in action and flotillas, and
  * every ten minutes each ship on her station), prints the count at the end, and exits with an error if there were any.
  */
@@ -172,6 +175,37 @@ function fuelReport(): void {
   console.log(`  Forces adrift at the end: ${stranded.length}${stranded.length > 0 ? ` (${stranded.slice(0, 6).map(each => `${each.side} ${each.name}, ${each.shipIds.length} ships at ${each.position.lat.toFixed(0)}, ${each.position.lon.toFixed(0)}`).join('; ')})` : ''}`)
 }
 
+/** The admirals report's tallies (`admiralsHour`, `admiralsReport`): journeys by admiral and arrival, and timed operations by force. */
+const journeys = new Map<string, { side: string; hours: number; ashore: boolean }>()
+const timedOps = new Map<number, { side: string; timed: string; kind: string }>()
+function admiralsHour(): void {
+  for (const admiral of state.admirals) {
+    const travel = admiral.travel
+    if (!travel) continue
+    const key = `${admiral.id}:${travel.arrives}`
+    if (!journeys.has(key)) journeys.set(key, { side: admiral.side, hours: Math.max(0, (travel.arrives - state.time) / 3600), ashore: 'base' in travel })
+  }
+  for (const taskForce of state.taskForces) {
+    const mission = taskForce.mission
+    if (mission && (mission.kind === 'cover' || mission.kind === 'reinforce') && mission.timed && !timedOps.has(taskForce.id)) timedOps.set(taskForce.id, { side: taskForce.side, timed: mission.timed, kind: mission.kind })
+  }
+}
+
+function admiralsReport(): void {
+  console.log('\nAdmirals:')
+  for (const side of ['allies', 'japan'] as const) {
+    const mine = [...journeys.values()].filter(each => each.side === side && !each.ashore)
+    const hours = mine.map(each => each.hours).sort((a, b) => a - b)
+    const median = hours[Math.floor(hours.length / 2)] ?? 0
+    console.log(`  ${side} commands given with a journey: ${mine.length}${mine.length > 0 ? ` (median ${median.toFixed(0)} hours, longest ${(hours[hours.length - 1] ?? 0).toFixed(0)})` : ''}; flags flown ashore: ${[...journeys.values()].filter(each => each.side === side && each.ashore).length}`)
+    const ops = [...timedOps.values()].filter(each => each.side === side)
+    const count = (timed: string, kind: string): number => ops.filter(each => each.timed === timed && each.kind === kind).length
+    console.log(`  ${side} operations timed by night: ${count('night', 'reinforce')} runs, ${count('night', 'cover')} covering forces; by day: ${count('day', 'reinforce')} runs, ${count('day', 'cover')} covering forces`)
+    const commanders = state.admirals.filter(admiral => admiral.side === side)
+    console.log(`  ${side} admirals at the end: ${commanders.filter(admiral => admiral.flagship !== undefined).length} with a flag afloat, ${commanders.filter(admiral => admiral.killed).length} killed, ${commanders.filter(admiral => admiral.leave).length} on leave or away, of ${commanders.length}`)
+  }
+}
+
 const began = performance.now()
 const startedAt = state.time
 for (let day = 0; day < days; day++) {
@@ -180,7 +214,10 @@ for (let day = 0; day < days; day++) {
   while (state.time < until && !state.ended) {
     if (state.hot) hot++
     tick(state, world)
-    if (state.time % 3600 === 0) fuelHour()
+    if (state.time % 3600 === 0) {
+      fuelHour()
+      admiralsHour()
+    }
     const aground = shipsOnLand(state, world, state.time % 600 === 0)
     onLand += aground.length
     for (const each of aground.slice(0, 5 - firstOnLand.length)) firstOnLand.push(`${formatTime(state.time)}: ${each}`)
@@ -228,6 +265,7 @@ for (const side of ['allies', 'japan'] as const) {
 }
 
 fuelReport()
+admiralsReport()
 
 /** How each side's ships went down, with --causes: the cause as the sinking recorded it, shorn of names and places. */
 if (process.argv.includes('--causes')) {

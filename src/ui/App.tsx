@@ -577,6 +577,7 @@ export function App() {
               side={view.side}
               admirals={view.admirals}
               taskForces={view.taskForces}
+              bases={view.bases.filter(base => base.side === view.side && base.port !== 'anchorage' && !base.ashore).map(base => ({ id: base.id, name: base.name.replace(/ \(.*/, '') })).sort((a, b) => a.name.localeCompare(b.name))}
               openId={admiralId}
               onOpen={setAdmiralId}
               onTaskForce={id => {
