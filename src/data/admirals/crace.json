@@ -1,0 +1,36 @@
+{
+  "name": "John G. Crace",
+  "navy": "australia",
+  "born": "1887-02-06",
+  "ranks": [
+    {
+      "rank": "rearAdmiral",
+      "from": "1939-11-01"
+    }
+  ],
+  "away": [
+    {
+      "from": "1942-06-13",
+      "why": "Went home to Britain as a vice admiral, to Chatham Dockyard"
+    }
+  ],
+  "commands": [
+    {
+      "from": "1939-11-01",
+      "until": "1942-06-13",
+      "command": "HM Australian Squadron, and Task Force 44 at the Coral Sea (Australia)",
+      "flagship": "australia"
+    }
+  ],
+  "aviator": false,
+  "traits": {
+    "aggression": 3,
+    "prudence": 3,
+    "nerve": 3
+  },
+  "sources": [
+    "Wikipedia, \"John Gregory Crace\" (read 21 December 2026): born 6 February 1887 at Gungahlin; rear admiral commanding HM Australian Squadron 1939-1942; Task Force 44 in 1942, escaping an air raid south of New Guinea in the Coral Sea; returned to Britain in June 1942 as a vice admiral, to Chatham Dockyard.",
+    "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
+  ],
+  "notes": "The page makes no assessment of his handling: the standard 3 in each. An Australian-born Royal Navy officer lent to the Royal Australian Navy, given the Australian navy (UNSURE, a call). Each UNSURE: rear admiral and the squadron taken from 1 November 1939; Australia as his flagship from the general record; leaving the day Crutchley took over, 13 June 1942. His vice admiral's grade came as he left and is left out."
+}

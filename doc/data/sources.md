@@ -693,11 +693,39 @@ the data (Turner's McCawley, Ghormley's Argonne) is left out, and the command ha
   man (Halsey aggressive and a risk-taker; Spruance calm, calculating and cautious; Fletcher's withdrawal of the
   carriers from Guadalcanal for their fuel; Abe's failure to press his attack). Where the article makes no
   assessment he is 3 in each. Each file's notes give the reading.
-- **Left out:** Crace (too little in the source read to place him), Takagi, Ghormley (a commander ashore, his
-  flagship not in the game), and Yamamoto and Nimitz, who command the sides, not task forces. Later admirals are
-  for later (`doc/admirals.md`, "Next").
+- **Left out:** Yamamoto and Nimitz, who command the sides, not task forces.
 - Posthumous promotions are left out, and so are history's later absences: the war replays only those that cover
   its opening day.
+
+### More admirals (21 December 2026)
+
+30 more, each from the English Wikipedia article on him (read 21 December 2026, named in each file), made the same
+way: 18 Allied and 12 Japanese, 53 in all.
+
+- **Allied:** the fast carriers' commanders and group commanders (Mitscher, McCain, Frederick Sherman,
+  Montgomery, Clark, Bogan, Davison, Pownall), the escort carriers' (Clifton and Thomas Sprague), the battleship
+  and bombardment commanders after Lee (Oldendorf, Shafroth, Deyo), the Solomons cruiser commanders (Ainsworth,
+  Merrill), the Australian Squadron's two (Crace, Crutchley) and Ghormley.
+- **Japanese**, those who flew their flags at sea from 1943 to 1945 and the squadron commanders of the first year
+  not yet in: Koga and Toyoda (the Combined Fleet), Ugaki, Nishimura, Shima, Itō, Hosogaya, Ōmori, Kimura,
+  Hashimoto, Jōjima and Takagi. Ozawa's and Kurita's files gain their flagships of 1944 (Taihō and Zuikaku,
+  Yamato), from the general record.
+- **From memory, not the article:** many of these articles give months, years or nothing for commands and
+  flagships, and some no grade dates (Ainsworth, Deyo, Pownall, Crutchley, Sherman, Bogan). Where the article is
+  silent the file takes the day and the flagship from the builder's memory of the general record (Morison, the
+  combined fleet records), and its notes say which, each UNSURE. Most UNSURE: Bogan's and Davison's dates; Deyo's
+  and Pownall's grades; Jōjima's commands; Nishimura's Suzuya and Yura; Shima's Okinoshima; Toyoda's Oyodo;
+  Hashimoto's death with Haguro.
+- **Traits:** read from the article as before; where it makes no assessment he is 3 in each, except Sherman and
+  Nishimura, read from the general record (each file says so).
+- **Flagships not in the game:** Intrepid (Bogan), Franklin (Davison), Wasp of 1943 (McCain), Argonne
+  (Ghormley): those commands have none, and the man is ashore until given a force.
+- **Crace and Crutchley**, Royal Navy officers lent to command the Australian Squadron, are given the Australian
+  navy so the staff gives them Australian forces.
+- **Joining and leaving:** a man whose war began elsewhere (the Atlantic, a post ashore in Japan, a chief of
+  staff's desk) has `joins` on the day he came to the fleet; a man who left for good (Crace, Ghormley, Merrill,
+  Crutchley, Hosogaya, Ōmori, Toyoda, Ugaki) has an `away` without an end. As above, only an absence covering a
+  war's opening day is replayed, so those who leave after it stay in the war.
 
 
 ## Weather (13 December 2026)

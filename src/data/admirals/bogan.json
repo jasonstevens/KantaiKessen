@@ -1,0 +1,33 @@
+{
+  "name": "Gerald F. Bogan",
+  "navy": "unitedStates",
+  "born": "1894-07-27",
+  "ranks": [
+    {
+      "rank": "rearAdmiral",
+      "from": "1943-06-01"
+    }
+  ],
+  "joins": {
+    "date": "1944-01-01",
+    "why": "Came back to the Pacific to command carrier divisions of the fast carriers"
+  },
+  "commands": [
+    {
+      "from": "1944-08-26",
+      "until": "1945-01-26",
+      "command": "Task Group 38.2 (Intrepid, not in the game)"
+    }
+  ],
+  "aviator": true,
+  "traits": {
+    "aggression": 3,
+    "prudence": 3,
+    "nerve": 3
+  },
+  "sources": [
+    "Wikipedia, \"Gerald F. Bogan\" (read 21 December 2026): born 27 July 1894; captain of Saratoga 27 September 1942 to 7 April 1943; Task Group 38.2 (Intrepid, Cabot, Independence, two battleships, three cruisers, 18 destroyers); vice admiral 2 February 1946; a naval aviator from 1925.",
+    "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
+  ],
+  "notes": "The page makes no assessment of his handling: the standard 3 in each. The page gives few dates; each UNSURE, from the general record: rear admiral taken as 1 June 1943; in the fast carriers from 1 January 1944; Task Group 38.2 from 26 August 1944 to 26 January 1945. Intrepid, his flagship, is not in the game's ships: that command has none."
+}

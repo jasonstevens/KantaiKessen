@@ -1,0 +1,47 @@
+{
+  "name": "Clifton A. F. Sprague",
+  "navy": "unitedStates",
+  "born": "1896-01-08",
+  "ranks": [
+    {
+      "rank": "rearAdmiral",
+      "from": "1944-07-09"
+    }
+  ],
+  "commands": [
+    {
+      "from": "1944-07-23",
+      "until": "1945-02-19",
+      "command": "Carrier Division 25, Task Unit 77.4.3 off Samar (Fanshaw Bay)",
+      "flagship": "fanshaw-bay"
+    },
+    {
+      "from": "1945-02-19",
+      "until": "1945-03-15",
+      "command": "Carrier Division 26 (Natoma Bay)",
+      "flagship": "natoma-bay"
+    },
+    {
+      "from": "1945-03-15",
+      "until": "1945-04-15",
+      "command": "Carrier Division 26 (Fanshaw Bay)",
+      "flagship": "fanshaw-bay"
+    },
+    {
+      "from": "1945-06-01",
+      "command": "Carrier Division 2 (Ticonderoga)",
+      "flagship": "ticonderoga"
+    }
+  ],
+  "aviator": true,
+  "traits": {
+    "aggression": 3,
+    "prudence": 3,
+    "nerve": 5
+  },
+  "sources": [
+    "Wikipedia, \"Clifton Sprague\" (read 21 December 2026): born 8 January 1896; captain of Tangier at Pearl Harbor and of Wasp (CV-18) from her commissioning; rear admiral 9 July 1944; Carrier Division 25 from 23 July 1944, his flag in Fanshaw Bay, at Samar \"coolly maneuvered his force\"; Carrier Division 26 from 19 February 1945 in Natoma Bay, back to Fanshaw Bay the next month; Carrier Division 2 from April 1945, his flag in Ticonderoga from 1 June 1945; naval aviator 11 August 1921.",
+    "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
+  ],
+  "notes": "Read as nerve 5 (Samar), aggression 3 and prudence 3. Each UNSURE: back to Fanshaw Bay taken as 15 March 1945 (\"the following month\"); Carrier Division 2's flagship before 1 June 1945 is not on the page, so none until then."
+}

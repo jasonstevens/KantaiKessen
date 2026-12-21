@@ -1,0 +1,49 @@
+{
+  "name": "Masatomi Kimura",
+  "navy": "japan",
+  "born": "1891-12-06",
+  "ranks": [
+    {
+      "rank": "rearAdmiral",
+      "from": "1942-11-01"
+    }
+  ],
+  "away": [
+    {
+      "from": "1943-03-04",
+      "until": "1943-06-01",
+      "why": "Wounded in the shoulder and stomach in the Bismarck Sea"
+    }
+  ],
+  "commands": [
+    {
+      "from": "1942-12-01",
+      "until": "1943-03-04",
+      "command": "Destroyer Squadron 3, the convoy escort in the Bismarck Sea (Shirayuki)",
+      "flagship": "shirayuki"
+    },
+    {
+      "from": "1943-06-01",
+      "until": "1944-10-26",
+      "command": "Destroyer Squadron 1, the Kiska withdrawal and the Second Striking Force (Abukuma)",
+      "flagship": "abukuma"
+    },
+    {
+      "from": "1944-11-20",
+      "until": "1945-04-01",
+      "command": "Destroyer Squadron 2, the Mindoro raid (Kasumi)",
+      "flagship": "kasumi"
+    }
+  ],
+  "aviator": false,
+  "traits": {
+    "aggression": 3,
+    "prudence": 4,
+    "nerve": 4
+  },
+  "sources": [
+    "Wikipedia, \"Masatomi Kimura\" (read 21 December 2026): born 6 December 1891; rear admiral 1 November 1942; Destroyer Squadron 3, his flagship Shirayuki sunk in the Bismarck Sea, 3-4 March 1943, where he was wounded; Destroyer Squadron 1 at the Kiska withdrawal, where he \"disobeyed orders and remained on station until the last man was recovered\"; the Second Striking Force at Surigao, his flag shifted from Abukuma when she was torpedoed; the Mindoro raid from Cam Ranh Bay, 26 December 1944, in Kasumi; ashore from 1 April 1945.",
+    "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
+  ],
+  "notes": "Read as aggression 3, prudence 4 (the general record has him waiting off Kiska for fog, UNSURE), nerve 4 (he stayed until the last man was off). Each UNSURE: Destroyer Squadron 3 from 1 December 1942; back from his wounds 1 June 1943; Abukuma his flagship from the general record; Destroyer Squadron 2 from 20 November 1944."
+}

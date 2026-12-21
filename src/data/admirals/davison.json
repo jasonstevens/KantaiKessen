@@ -1,0 +1,38 @@
+{
+  "name": "Ralph E. Davison",
+  "navy": "unitedStates",
+  "born": "1895-09-12",
+  "ranks": [
+    {
+      "rank": "rearAdmiral",
+      "from": "1942-11-17"
+    }
+  ],
+  "joins": {
+    "date": "1944-05-01",
+    "why": "Came to the Pacific from the Bureau of Aeronautics to command carriers"
+  },
+  "commands": [
+    {
+      "from": "1944-08-26",
+      "until": "1944-11-15",
+      "command": "Task Group 38.4 (Franklin, not in the game)"
+    },
+    {
+      "from": "1945-02-10",
+      "until": "1945-03-19",
+      "command": "Task Group 58.2 (Franklin, not in the game)"
+    }
+  ],
+  "aviator": true,
+  "traits": {
+    "aggression": 3,
+    "prudence": 3,
+    "nerve": 3
+  },
+  "sources": [
+    "Wikipedia, \"Ralph E. Davison\" (read 21 December 2026): born 12 September 1895; Assistant Chief of the Bureau of Aeronautics from May 1942; rear admiral 17 November 1942; Task Group 38.4 at Leyte Gulf, aboard his flagship Franklin when a kamikaze hit her; Task Group 58.2 at Iwo Jima; aboard Franklin when she was bombed off Shikoku on 19 March 1945; naval aviator 17 March 1920.",
+    "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
+  ],
+  "notes": "The page makes no assessment of his handling: the standard 3 in each. The dates of his commands are not on the page; each UNSURE, from the general record: in the Pacific from 1 May 1944; Task Group 38.4 from 26 August to 15 November 1944; Task Group 58.2 from 10 February 1945. Franklin is not in the game's ships: his commands have no flagship."
+}

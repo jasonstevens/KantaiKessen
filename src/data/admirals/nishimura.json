@@ -1,0 +1,55 @@
+{
+  "name": "Shōji Nishimura",
+  "navy": "japan",
+  "born": "1889-11-30",
+  "ranks": [
+    {
+      "rank": "rearAdmiral",
+      "from": "1940-11-15"
+    },
+    {
+      "rank": "viceAdmiral",
+      "from": "1943-11-01"
+    }
+  ],
+  "commands": [
+    {
+      "from": "1941-09-01",
+      "until": "1942-04-01",
+      "command": "Destroyer Squadron 4, in the Philippines, at the Java Sea and Christmas Island (Naka)",
+      "flagship": "naka"
+    },
+    {
+      "from": "1942-04-01",
+      "until": "1942-07-14",
+      "command": "Destroyer Squadron 4, at Midway (Yura)",
+      "flagship": "yura"
+    },
+    {
+      "from": "1942-07-14",
+      "until": "1943-09-01",
+      "command": "Cruiser Division 7, and the bombardment of Henderson Field of 13-14 November 1942 (Suzuya)",
+      "flagship": "suzuya"
+    },
+    {
+      "from": "1944-09-10",
+      "command": "Battleship Division 2, Force C at Surigao Strait (Yamashiro)",
+      "flagship": "yamashiro"
+    }
+  ],
+  "aviator": false,
+  "died": {
+    "date": "1944-10-25",
+    "how": "Lost with Yamashiro in Surigao Strait"
+  },
+  "traits": {
+    "aggression": 5,
+    "prudence": 2,
+    "nerve": 4
+  },
+  "sources": [
+    "Wikipedia, \"Shōji Nishimura\" (read 21 December 2026): born 30 November 1889; rear admiral 15 November 1940, vice admiral 1 November 1943; Destroyer Squadron 4 at the Java Sea and Midway; Cruiser Division 7 from later in June 1942; Force C (Fuso, Yamashiro, Mogami and four destroyers) at Surigao Strait; killed 25 October 1944 when Yamashiro sank.",
+    "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
+  ],
+  "notes": "The page makes no assessment; the game reads the general record of Surigao Strait (he pressed on into the strait at night without waiting for Shima): aggression 5, prudence 2, nerve 4, UNSURE. Each UNSURE, from the general record: Destroyer Squadron 4 from 1 September 1941; Naka his flagship until she was torpedoed at Christmas Island, then Yura (from 1 April 1942); Cruiser Division 7 from 14 July 1942 with his flag in Suzuya, to 1 September 1943; Battleship Division 2 from 10 September 1944."
+}

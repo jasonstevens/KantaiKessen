@@ -1,0 +1,36 @@
+{
+  "name": "Victor Crutchley",
+  "navy": "australia",
+  "born": "1893-11-02",
+  "ranks": [
+    {
+      "rank": "rearAdmiral",
+      "from": "1942-06-13"
+    }
+  ],
+  "away": [
+    {
+      "from": "1944-06-13",
+      "why": "Gave up the Australian Squadron; Flag Officer Gibraltar from January 1945"
+    }
+  ],
+  "commands": [
+    {
+      "from": "1942-06-13",
+      "until": "1944-06-13",
+      "command": "HM Australian Squadron, Task Force 44, Task Group 62.2 at Savo Island (Australia)",
+      "flagship": "australia"
+    }
+  ],
+  "aviator": false,
+  "traits": {
+    "aggression": 3,
+    "prudence": 3,
+    "nerve": 3
+  },
+  "sources": [
+    "Wikipedia, \"Victor Crutchley\" (read 21 December 2026): born 2 November 1893; lent to the Royal Australian Navy and promoted rear admiral after the war with Japan began; the Australian Squadron (Task Force 44) 13 June 1942 to 13 June 1944, his flag in HMAS Australia at Savo Island; \"heavily criticised, both for leaving his command, and for an ineffective deployment\", but he \"retained the confidence of his superiors\"; Flag Officer Gibraltar from 14 January 1945.",
+    "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
+  ],
+  "notes": "A Royal Navy officer lent to the Royal Australian Navy, given the Australian navy so that the staff gives him Australian forces (UNSURE, a call). Savo Island is read as a failure of dispositions, not of character: the standard 3 in each. Rear admiral taken as the day he took the squadron (UNSURE). Australia as his flagship after Savo is from the general record (UNSURE)."
+}

@@ -1,0 +1,38 @@
+{
+  "name": "Charles A. Pownall",
+  "navy": "unitedStates",
+  "born": "1887-10-04",
+  "ranks": [
+    {
+      "rank": "rearAdmiral",
+      "from": "1942-06-01"
+    }
+  ],
+  "joins": {
+    "date": "1943-08-01",
+    "why": "Came to the Pacific to command the new fast carriers"
+  },
+  "commands": [
+    {
+      "from": "1943-08-22",
+      "until": "1944-01-06",
+      "command": "Task Force 15, then Task Force 50 and Task Group 50.1 (Yorktown)",
+      "flagship": "yorktown-essex"
+    },
+    {
+      "from": "1944-01-06",
+      "command": "Air Force, Pacific Fleet (ashore at Pearl Harbor)"
+    }
+  ],
+  "aviator": true,
+  "traits": {
+    "aggression": 2,
+    "prudence": 4,
+    "nerve": 3
+  },
+  "sources": [
+    "Wikipedia, \"Charles A. Pownall\" (read 21 December 2026): born 4 October 1887; captain of Enterprise 1938-1941; Task Group 50.1 in Yorktown (CV-10); replaced by Mitscher for \"a perceived lack of aggressiveness during December 1943 and January 1944 raids against the Marshall Islands\"; Naval Air Forces, Pacific Fleet; naval aviator 1927.",
+    "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
+  ],
+  "notes": "Read as aggression 2 (\"a perceived lack of aggressiveness\"), prudence 4, nerve 3. Each UNSURE, from the general record: rear admiral taken as 1 June 1942; arrival 1 August 1943; the Marcus raid's Task Force 15 from 22 August 1943; relieved at sea when Mitscher took the fast carriers, 6 January 1944 (the page says the end of February)."
+}

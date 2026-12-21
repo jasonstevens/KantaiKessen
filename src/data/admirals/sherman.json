@@ -1,0 +1,44 @@
+{
+  "name": "Frederick C. Sherman",
+  "navy": "unitedStates",
+  "born": "1888-05-27",
+  "ranks": [
+    {
+      "rank": "rearAdmiral",
+      "from": "1942-07-01"
+    },
+    {
+      "rank": "viceAdmiral",
+      "from": "1945-07-01"
+    }
+  ],
+  "joins": {
+    "date": "1943-03-01",
+    "why": "Came back to the Pacific from King's staff to command Carrier Division 2"
+  },
+  "commands": [
+    {
+      "from": "1943-03-01",
+      "until": "1944-01-15",
+      "command": "Carrier Division 2, and Task Force 38 at Rabaul in November 1943 (Saratoga)",
+      "flagship": "saratoga"
+    },
+    {
+      "from": "1944-08-26",
+      "until": "1945-07-01",
+      "command": "Task Group 38.3, Task Group 58.3 in 1945 (Essex)",
+      "flagship": "essex"
+    }
+  ],
+  "aviator": true,
+  "traits": {
+    "aggression": 4,
+    "prudence": 3,
+    "nerve": 4
+  },
+  "sources": [
+    "Wikipedia, \"Frederick C. Sherman\" (read 21 December 2026): born 27 May 1888; captain of Lexington (CV-2) until her loss at the Coral Sea, the last man to leave her; on King's staff until the end of 1942; Carrier Division 2 in 1943; Task Group 38.3 in 1944-45; vice admiral in 1945; a naval aviator.",
+    "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
+  ],
+  "notes": "The page makes no assessment of his handling; the game reads the general record (an outspoken advocate of the carrier offensive, his strikes on Rabaul of November 1943): aggression 4, nerve 4, UNSURE. Each UNSURE, from the general record: rear admiral 1 July 1942; Carrier Division 2 from 1 March 1943 in Saratoga to 15 January 1944; Task Group 38.3 from 26 August 1944 in Essex; vice admiral 1 July 1945."
+}

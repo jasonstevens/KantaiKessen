@@ -1,0 +1,43 @@
+{
+  "name": "Morton L. Deyo",
+  "navy": "unitedStates",
+  "born": "1887-07-01",
+  "ranks": [
+    {
+      "rank": "rearAdmiral",
+      "from": "1943-04-01"
+    }
+  ],
+  "joins": {
+    "date": "1944-11-01",
+    "why": "Came to the Pacific from the Normandy and southern France landings to command Cruiser Division 13"
+  },
+  "commands": [
+    {
+      "from": "1944-11-01",
+      "until": "1945-03-24",
+      "command": "Cruiser Division 13"
+    },
+    {
+      "from": "1945-03-24",
+      "until": "1945-05-04",
+      "command": "Task Force 54, the gunfire and covering force at Okinawa (Tennessee)",
+      "flagship": "tennessee"
+    },
+    {
+      "from": "1945-05-04",
+      "command": "Cruiser Division 13"
+    }
+  ],
+  "aviator": false,
+  "traits": {
+    "aggression": 3,
+    "prudence": 3,
+    "nerve": 3
+  },
+  "sources": [
+    "Wikipedia, \"Morton Deyo\" (read 21 December 2026): born 1 July 1887; destroyers in the Atlantic 1942-1943; Force U at Normandy, 6 June 1944, Tuscaloosa his flagship; the bombardments of Cherbourg and southern France; Cruiser Division 13 in the Third and Fifth Fleets in 1944; Task Force 54 at Okinawa 24 March to 4 May 1945; accepted the surrender at Sasebo.",
+    "Traits: the game's reading of the assessments quoted in the notes, generated, not recorded (doc/admirals.md, \"Traits\")."
+  ],
+  "notes": "The page makes no assessment of his handling: the standard 3 in each. Each UNSURE: rear admiral taken as 1 April 1943 (the page gives no day); arrival in the Pacific as 1 November 1944; Tennessee as his Okinawa flagship from the general record. Cruiser Division 13's flagship is not on the page: none."
+}
