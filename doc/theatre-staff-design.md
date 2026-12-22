@@ -1373,7 +1373,8 @@ has no contact on.
 **As built (step 9, 22 December 2026; the changes are Claude's calls).** `logistics/routing.ts`.
 
 - A leg's length and danger are those of its real way by sea, not of the straight line: the straight line is only the
-  first guess, and a leg the cheapest chain wants is found by sea before the chain is taken.
+  first guess, and a leg the cheapest chain wants is found by sea before the chain is taken, four chains at the most.
+- No leg is shorter than 200 miles (`LEG_LEAST_NMI`): Kobe by way of Kure is the same way as Kobe direct.
 - The practice files are named as the air practice ones are, for the navy and the year or month (`japan-1941`,
   `japan-1943-11`).
 - Runs, bombardments, barriers, carriers and forces sent to meet an enemy take the shortest way; convoys, landings,

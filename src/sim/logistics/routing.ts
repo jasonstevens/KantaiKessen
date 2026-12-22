@@ -33,6 +33,8 @@ const OWN_AIR_NMI = 300
 const OWN_COVER_AIRCRAFT = 12
 /** No leg between two turning places is longer than this in a straight line. */
 const LEG_NMI = 2500
+/** Nor shorter than this: bases in the same waters are the same way, and trying each would use up the rounds. */
+const LEG_LEAST_NMI = 200
 const DANGER_WEIGHT = 2
 /** Danger is asked for this often along a way. */
 const SAMPLE_NMI = 100
@@ -248,7 +250,7 @@ function cheapest(state: SimState, side: Side, net: Net, weight: number, known: 
     done[here] = true
     for (let next = 1; next < nodes.length; next++) {
       const off = straight[here]?.[next] as number
-      if (done[next] || (off > LEG_NMI && !(here === 0 && next === 1)) || (best[here] as number) + off >= (best[next] as number)) continue
+      if (done[next] || ((off > LEG_NMI || off < LEG_LEAST_NMI) && !(here === 0 && next === 1)) || (best[here] as number) + off >= (best[next] as number)) continue
       const [a, b] = [nodes[here] as Node, nodes[next] as Node]
       const price = known.get(priceKey(net, a, b))
       if (price === null) continue
