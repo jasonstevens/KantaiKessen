@@ -234,6 +234,31 @@ What a ship saves by manoeuvring is not recorded as a share. In HMS Glorious's t
 at a ship lying still (let go at 1,300 feet, 70 degrees) and 44 at one manoeuvring (1,800 feet, 60 degrees): Peter C. Smith,
 Dive Bomber! (1982), p. 66, as Wikipedia, "Dive bomber", quotes it; the book was not opened.
 
+### Torpedo attack, attack by attack
+
+Set against what `drop.ts` and the torpedoes' data do (23 December 2026). "Went" is those that reached the force; "dropped"
+leaves out those shot down or turned aside first. Counts of hits are both sides' later ones, not the crews' claims.
+
+| Attack | Went | Dropped | Hit | From |
+| --- | --- | --- | --- | --- |
+| Lexington, 8 May | 14 | about 10: fighters shot down four of the 18 first, and two went for Minneapolis | 2 | [CS, Wk-CS] |
+| Yorktown, 8 May | 4 | 4 | none | [Wk-CS] |
+| Shokaku, 8 May | 20 | 20 (9 and 11) | none | [Wk-CS] |
+| Shoho, 7 May: Lexington's | 12 | 12 | 5 | [Wk-CS] |
+| Shoho, 7 May: Yorktown's, on a ship "almost stationary" | 10 | 10 | "at least two" | [Wk-CS] |
+| The Japanese carriers, morning of 4 June | 41 from the carriers | about 11, judgement: five of Yorktown's twelve, and few of the rest | none | [MI, Wk-MI] |
+| Yorktown, 4 June | 10 | "only four or five": fighters shot down five to seven | 2 | [MI, N] |
+| Hornet, morning of 26 October | 20 | about 12 | 2 | [SC, Wk-SC] |
+| Enterprise, 26 October | 16 | about 9 at her; two fighters shot down three and drove one into Smith | none | [SC, Wk-SC] |
+| Hornet in tow, 26 October | 7 | 7 | 1 ("only two explosions") | [SC, Wk-SC] |
+
+Together 14 of about 100. Ryujo's on 24 August is left out: five Avengers dropped, "gliding in at 200 knots and releasing
+from 200 feet", and "perhaps one" hit [ES, Wk-ES].
+
+At ships lying still aim can hardly miss, so what misses is the torpedo: 3 of 17 hit here, and at Pearl Harbor 17 to 19 of
+forty (Wikipedia, "Attack on Pearl Harbor"). Of 105 Mark 13s dropped at over 150 knots, 31% "gave a satisfactory run"
+in a mid-1943 analysis, and it armed after 200 yards (NavWeaps, "Torpedoes of the United States of America, World War II").
+
 ### Decks and hangars
 
 - Japan's carriers kept and readied their aircraft below, "relying instead on the hangar deck to store and prepare

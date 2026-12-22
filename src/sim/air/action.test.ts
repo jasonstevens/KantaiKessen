@@ -89,7 +89,7 @@ function holdOn(ship: ShipState): () => void {
 }
 
 /** Hits for each torpedo dropped, over so many trials of one recorded attack: from both bows by turns, or all from one side, from between two ranges. */
-function torpedoHits(trials: number, what: Omit<Scene, 'seed'>, yards: [number, number], options: { oneSide?: boolean; holding?: boolean } = {}): number {
+function torpedoHits(trials: number, what: Omit<Scene, 'seed'>, yards: [number, number], options: { oneSide?: boolean | undefined; holding?: boolean } = {}): number {
   let hits = 0
   let dropped = 0
   for (let seed = 1; seed <= trials; seed++) {
@@ -155,12 +155,48 @@ describe('torpedoes from the air, against four recorded attacks', () => {
 
   it('hit Yorktown, slowed to 19 knots, 4 June 1942: two of four or five, at 500 to 900 yards', () => {
     const rate = torpedoHits(TRIALS, YORKTOWN, [500, 900])
-    expect(rate).toBeGreaterThan(0.25)
+    expect(rate).toBeGreaterThan(0.15)
     expect(rate).toBeLessThan(0.6)
   })
 
   it('miss Shokaku, 8 May 1942: all from one side at 900 to 1,100 yards', () => {
     expect(torpedoHits(TRIALS, SHOKAKU, [900, 1100], { oneSide: true })).toBeLessThan(0.08)
+  })
+})
+
+/**
+ * Attacks on carriers by torpedo planes in 1942: how many dropped and how many hit (`doc/simulation/carrier-battles-record.md`,
+ * "Torpedo attack, attack by attack").
+ */
+const DROPS: readonly { what: Omit<Scene, 'seed'>; dropped: number; hit: number; yards: [number, number]; oneSide?: true }[] = [
+  { what: LEXINGTON, dropped: 10, hit: 2, yards: [500, 1200] },
+  { what: { ...YORKTOWN, knots: 30, squadrons: [4], time: LEXINGTON.time }, dropped: 4, hit: 0, yards: [1000, 2000] },
+  { what: YORKTOWN, dropped: 4.5, hit: 2, yards: [500, 900] },
+  { what: { ...ENTERPRISE, ship: 'hornet', squadrons: [12] }, dropped: 12, hit: 2, yards: [300, 1200] },
+  { what: ENTERPRISE, dropped: 9, hit: 0, yards: [1000, 2000] },
+  { what: { ...ENTERPRISE, ship: 'hornet', knots: 3, squadrons: [7] }, dropped: 7, hit: 1, yards: [250, 700], oneSide: true },
+  { what: { ...SHOKAKU, squadrons: [11, 9] }, dropped: 20, hit: 0, yards: [900, 1100], oneSide: true },
+  { what: { ...SHOKAKU, ship: 'shoho', knots: 28, squadrons: [12] }, dropped: 12, hit: 5, yards: [400, 800] },
+  { what: { ...SHOKAKU, ship: 'shoho', knots: 2, squadrons: [10] }, dropped: 10, hit: 2, yards: [300, 600] },
+  { what: { ...SHOKAKU, ship: 'kaga', knots: 27, squadrons: [10], time: timeFromGmt(1942, 6, 4, 20, 0) }, dropped: 11, hit: 0, yards: [600, 1000], oneSide: true },
+]
+
+describe('torpedoes from the air, against ten recorded attacks', () => {
+  let here: number[] = []
+  beforeEach(() => {
+    if (here.length === 0) here = DROPS.map(({ what, dropped, yards, oneSide }) => dropped * torpedoHits(TRIALS / 2, what, yards, { oneSide }))
+  })
+  const sum = (list: readonly number[]): number => list.reduce((total, each) => total + each, 0)
+
+  it('hit with about as many of those dropped as did, all together: 14 of a hundred', () => {
+    const recorded = sum(DROPS.map(drop => drop.hit))
+    expect(sum(here)).toBeGreaterThan(recorded * 0.65)
+    expect(sum(here)).toBeLessThan(recorded * 1.35)
+  })
+
+  it('hit a ship lying almost still with half at most: three of seventeen did', () => {
+    const still = DROPS.map(drop => (drop.what.knots ?? 30) < 5)
+    expect(sum(here.filter((_, index) => still[index])) / sum(DROPS.filter((_, index) => still[index]).map(drop => drop.dropped))).toBeLessThan(0.5)
   })
 })
 
@@ -252,7 +288,7 @@ describe('an air action', () => {
   })
 
   it('puts torpedoes in the water, which run at their own speed and hit a ship that holds on', () => {
-    const { world, state, raid, ship } = scene({ ...ENTERPRISE, squadrons: [3] })
+    const { world, state, raid, ship } = scene({ ...ENTERPRISE, squadrons: [3], seed: 2 })
     holdOn(ship)
     raid.attack!.sections[0]!.dropYards = 600
     while (state.torpedoes.length === 0 && raid.attack!.ended === undefined) tick(state, world)

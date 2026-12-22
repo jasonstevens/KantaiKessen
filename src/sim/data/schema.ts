@@ -157,6 +157,8 @@ export const torpedoSchema = z.strictObject({
     fault: z.string().min(1),
     /** What it did, where the simulation works that out from the hit (`combat/torpedo.ts`); unset, it takes a share of all hits. */
     effect: z.enum(TORPEDO_FAULTS).optional(),
+    /** The share of torpedoes it spoiled, where a source or a count of recorded drops gives one. */
+    share: z.number().positive().max(1).optional(),
     until: date.optional(),
   })),
   ...sourced,
