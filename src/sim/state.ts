@@ -191,6 +191,10 @@ export interface ShipDamage {
   shellHits: number
   torpedoHits: number
   bombHits: number
+  /** Bombs that burst inside her, holds a torpedo, mine or near miss laid open, and the sections whose machinery the water has stood in: the yard's work (`combat/damage/repair.ts`). */
+  bombsInside: number
+  opened: number
+  drowned: number[]
   /** A carrier's flight deck is holed and can't work aircraft until this time. */
   deckOutUntil?: SimTime
   /** Days of yard work heavy weather has made of her hull: sprung plates, buckled frames, a folded flight deck. */

@@ -6,6 +6,7 @@ import { work } from './damage/girder.ts'
 import { officer } from './damage/officer.ts'
 import { petrolAndOrdnance } from './damage/petrol.ts'
 import { type Context, condition, modelOf, refresh } from './damage/state.ts'
+import { drown } from './damage/repair.ts'
 import { flow, pourRisers, shore } from './damage/water.ts'
 
 /**
@@ -17,6 +18,7 @@ import { flow, pourRisers, shore } from './damage/water.ts'
 export { type BombHit, type HitResult, type ShellHit, type TorpedoHit, applyBombHit, applyNearMiss, applyShellHit, applyStormDamage, applyTorpedoHit, bombPenetrationMm } from './damage/hits.ts'
 export { GIRDER_CUT, girderGone } from './damage/girder.ts'
 export { DECISION_LABELS, decide } from './damage/officer.ts'
+export { repairBill } from './damage/repair.ts'
 export { type Condition, type Context, condition, ensureDamage, gutted, modelOf, shipPosition, sinkShip, stability, working } from './damage/state.ts'
 
 /** Carries a ship's flooding, fires and damage control forward by a number of seconds. */
@@ -33,6 +35,7 @@ export function damageStep(context: Context, ship: ShipState, seconds: number): 
 
   const portable = damage.abandoned === undefined ? portablePumpsOf(control, shipClass.type, now.power > 0) : 0
   flow(context, ship, model, damage, { fixedM3: now.pumps * model.pumpM3PerSecond * seconds, portableM3: (portable * seconds) / 60 }, seconds)
+  drown(model, damage)
   pourRisers(context, model, damage, now.fireMain, seconds)
   if (!work(context, ship, model, damage, seconds)) return
   if (!burn(context, ship, shipClass, model, damage, own, control, seconds)) return

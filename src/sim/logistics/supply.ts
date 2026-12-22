@@ -1,5 +1,6 @@
 import { sideOf, timeOfDate } from '../data/check.ts'
 import type { Base, GameData, Navy, ShipClass, ShipType } from '../data/schema.ts'
+import { modelOf, repairBill } from '../combat/damage.ts'
 import { tell } from '../detect/messages.ts'
 import type { BaseState, ShipState, SimState, Troops, World } from '../state.ts'
 import type { Cargo, Side, TaskForce } from '../unit/taskForce.ts'
@@ -379,11 +380,10 @@ export function hourOfPort(state: SimState, data: GameData): void {
 export function repairDays(state: SimState, world: World, ship: ShipState, baseId: string): number {
   const damage = ship.damage
   const record = world.data.bases[baseId]
-  const shipClass = classOf(world.data, ship.id)
-  if (!damage || !record || !shipClass) return 0
-  const wrecked = damage.systems.filter(system => system < 0.5).length
-  const flooded = damage.flood.filter(water => water > 1).length
-  const work = damage.shellHits * 0.5 + damage.bombHits * 3 + damage.torpedoHits * 12 + wrecked * 2 + flooded + (damage.stormDays ?? 0)
+  const found = modelOf(world.data, ship.id)
+  if (!damage || !record || !found) return 0
+  const { shipClass, model } = found
+  const work = repairBill(model, damage)
   if (work < 1) return 0
   // A fleet base's yard does the work at its pace; a harbour takes twice as long, and an anchorage has only a ship's own men.
   let pace = record.port === 'fleetBase' ? 1 : record.port === 'harbour' ? 2 : 4

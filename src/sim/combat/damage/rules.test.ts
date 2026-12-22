@@ -3,7 +3,8 @@ import { timeFromGmt } from '../../core/clock.ts'
 import { createState, type ShipDamage, type ShipState, type SimState } from '../../state.ts'
 import { fixWeather } from '../../world/weather.ts'
 import { loadWorld } from '../../world/testWorld.ts'
-import { applyBombHit, applyTorpedoHit, condition, damageStep, ensureDamage, modelOf, stability } from '../damage.ts'
+import { applyBombHit, applyTorpedoHit, condition, damageStep, ensureDamage, modelOf, repairBill, stability } from '../damage.ts'
+import { repairDays } from '../../logistics/supply.ts'
 import { type Compartment, type ShipModel, type SystemKind, deckOf } from '../shipModel.ts'
 import { damageControlOf } from '../crews.ts'
 import { openTanks } from './petrol.ts'
@@ -280,5 +281,36 @@ describe('the officer', () => {
 
   it('gives her up when her deck edge is under and she is still going over', () => {
     expect(asked(1)).toContain('abandonShip')
+  })
+})
+
+describe('the repair bill', () => {
+  /** Her days at a fleet base's yard, an hour after what was done to her. */
+  const days = (each: Hull): number => {
+    run(each, 3600)
+    return repairDays(each.state, world, each.ship, 'pearl-harbor')
+  }
+
+  it('is over three months for one torpedo amidships, and longer for two', () => {
+    const one = hull('portland')
+    applyTorpedoHit({ state: one.state, world }, one.ship, { along: 0.6, from: 'port', warheadKg: 237 })
+    const two = hull('portland')
+    for (const along of [0.55, 0.62]) applyTorpedoHit({ state: two.state, world }, two.ship, { along, from: 'port', warheadKg: 237 })
+    const bill = days(one)
+    expect(bill).toBeGreaterThan(90)
+    expect(days(two)).toBeGreaterThan(bill)
+  })
+
+  it('comes to the days two of the ships it was drawn from took, within a quarter', () => {
+    const bill = (opened: number, drowned: number, more: Partial<ShipDamage> = {}): number => {
+      const each = hull('new-orleans')
+      return repairBill(each.model, Object.assign(each.damage, { opened, drowned: Array.from({ length: drowned }, (_, index) => index) }, more))
+    }
+    const laVallette = bill(2, 2)
+    const houston = bill(6, 4, { girder: [{ atM: 90, loss: 0.7, holeM: 10 }] })
+    expect(laVallette / 114).toBeGreaterThan(0.75)
+    expect(laVallette / 114).toBeLessThan(1.25)
+    expect(houston / 196).toBeGreaterThan(0.75)
+    expect(houston / 196).toBeLessThan(1.25)
   })
 })

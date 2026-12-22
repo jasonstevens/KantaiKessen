@@ -7,7 +7,7 @@ import { type Compartment, type ShipModel, deckOf, inboard, outboard } from '../
 import { burst, magazineExplosion, powderFire, shock, strikesTubes } from './fire.ts'
 import { cutGirder, wreckEnd } from './girder.ts'
 import { OPENED_BY_BOMB, OPENED_BY_TORPEDO, fixPetrol, openTanks } from './petrol.ts'
-import { type Context, condition, ensureDamage, modelOf, note, refresh, roll, sinkShip } from './state.ts'
+import { type Context, condition, ensureDamage, modelOf, note, openToSea, refresh, roll, sinkShip } from './state.ts'
 import { tear } from './water.ts'
 
 /** What strikes a ship, where it gets to, and what it does there (`doc/simulation/damage.md`). */
@@ -206,6 +206,7 @@ export function applyBombHit(context: Context, ship: ShipState, hit: BombHit): '
       return result
     }
   }
+  damage.bombsInside++
   // What is in her hangar feeds the fire there.
   if (hit.aircraft > 0) damage.hangarLoad = Math.max(damage.hangarLoad ?? 0, hit.aircraft)
   const ordnance = hit.readiness ? hit.readiness.armed + hit.readiness.loose : 0
@@ -256,7 +257,7 @@ export function applyNearMiss(context: Context, ship: ShipState, bombKg: number,
   const section = Math.min(model.sections - 1, Math.floor(along * model.sections))
   const open = (at: number, m2: number): void => {
     const { index } = outboard(model, at, from)
-    damage.breach[index] = (damage.breach[index] as number) + m2
+    openToSea(damage, index, m2)
   }
   const metres = metresOff ?? NEAR_LEAST_M + (NEAR_MOST_M - NEAR_LEAST_M) * roll(context)
   const reach = NEAR_REACH * Math.cbrt(FILLING * bombKg)
@@ -391,7 +392,7 @@ export function applyTorpedoHit(context: Context, ship: ShipState, hit: TorpedoH
   const inner = inboard(model, section, hit.from)
   const outer = hit.mine ? inner : outboard(model, section, hit.from)
   const open = (c: Compartment, m2: number): void => {
-    damage.breach[c.index] = (damage.breach[c.index] as number) + m2
+    openToSea(damage, c.index, m2)
   }
   note(state, damage, hit.mine ? `Mine under her, frame ${Math.round(along * 100)}.` : `Torpedo hit to ${hit.from}, frame ${Math.round(along * 100)}.`)
   open(outer, HOLE_M2 * size)

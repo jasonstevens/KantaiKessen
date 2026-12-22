@@ -60,6 +60,9 @@ export function ensureDamage(ship: ShipState, model: ShipModel): ShipDamage {
     shellHits: 0,
     torpedoHits: 0,
     bombHits: 0,
+    bombsInside: 0,
+    opened: 0,
+    drowned: [],
     list: 0,
     trimM: 0,
     floodTons: 0,
@@ -82,6 +85,16 @@ export function note(state: SimState, damage: ShipDamage, text: string): void {
 export function report(state: SimState, ship: ShipState, detail: string): void {
   const position = shipPosition(state, ship)
   tell(state, { side: ship.side, kind: 'damageReport', shipId: ship.id, detail, ...(position && { position: { ...position } }) })
+}
+
+/** A hold laid open to the sea by this much is a job for a dock. */
+const OPENED_M2 = 1
+
+/** Opens a space to the sea by so much more. */
+export function openToSea(damage: ShipDamage, index: number, m2: number): void {
+  const had = damage.breach[index] as number
+  damage.breach[index] = had + m2
+  if (had < OPENED_M2 && had + m2 >= OPENED_M2) damage.opened++
 }
 
 /** Water used on a fire, or let go by a cut main, stays in the space it is put into. */
