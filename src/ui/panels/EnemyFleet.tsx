@@ -38,7 +38,7 @@ function TypeLine({ line, time }: { line: EnemyTypeView; time: number }) {
       <span className="enemy-count">{line.listed} listed, {line.claimed} claimed sunk, {line.afloat} believed afloat</span>
       {line.places.length > 0 && (
         <span className="enemy-places">
-          {[...known.map(place => placed(place, time)), ...(rest.length > 0 ? [`the rest thought to be at his fleet bases: ${rest.map(place => placed(place, time)).join(', ')}`] : [])].join('; ')}.
+          {[...known.map(place => placed(place, time)), ...(rest.length > 0 ? [`${known.length > 0 ? 'the rest thought' : 'Thought'} to be at his fleet bases: ${rest.map(place => placed(place, time)).join(', ')}`] : [])].join('; ')}.
         </span>
       )}
     </li>
