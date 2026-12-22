@@ -1,108 +1,19 @@
 import { useState } from 'react'
-import { formatTime } from '../../sim/core/clock.ts'
 import type { Command } from '../../sim/command.ts'
-import type { AdmiralRank } from '../../sim/data/schema.ts'
-import { BREAK_OFFS, type BreakOff, DAMAGE_ACCEPTED, type DamageAccepted, type Directive, NIGHT_ACTIONS, type NightAction, OBJECTIVES, type Objective, POSTURES, type Posture, RISKS, type Risk } from '../../sim/unit/admiral.ts'
+import { BREAK_OFFS, type BreakOff, DAMAGE_ACCEPTED, type DamageAccepted, type Directive, NIGHT_ACTIONS, type NightAction } from '../../sim/unit/admiral.ts'
 import type { Side } from '../../sim/unit/taskForce.ts'
-import type { AdmiralStatus, AdmiralView, TaskForceView } from '../../sim/view.ts'
+import type { AdmiralView, FleetView, TaskForceView } from '../../sim/view.ts'
 import { formatPosition } from '../format.ts'
 import { whyTip } from '../help/tip.ts'
 import { Flag, SIDE_FLAGS } from '../symbols/Flag.tsx'
+import { BREAK_OFF_LABELS, DAMAGE_LABELS, NIGHT_LABELS, RANK_LABELS, TRAIT_WORDS, day, ordersWords, statusLabel, strainWords, whereLine } from './admiralLabels.ts'
+import { FleetDetail, FleetList } from './FleetsPanel.tsx'
+import { OrdersFields } from './OrdersFields.tsx'
 import { PanelFrame } from './PanelFrame.tsx'
 
-/** One per line, in name order. */
-const RANK_LABELS: Record<AdmiralRank, string> = {
-  admiral: 'Admiral',
-  rearAdmiral: 'Rear Admiral',
-  viceAdmiral: 'Vice Admiral',
-}
+export type AdmiralsList = 'fleets' | 'officers'
 
-/** One per line, in name order. */
-const STATUS_LABELS: Record<AdmiralStatus, string> = {
-  ashore: 'Ashore',
-  command: 'In command',
-  killed: 'Killed',
-  leave: 'On leave',
-  port: 'Flag in port',
-  relieved: 'Relieved',
-  second: 'Second in command',
-  travelling: 'On his way',
-}
-
-/** One per line, in name order. */
-const POSTURE_LABELS: Record<Posture, string> = {
-  avoid: 'Avoid battle: fight only at long odds',
-  hold: 'As the staff would',
-  seek: 'Seek battle',
-}
-
-/** One per line, in name order. */
-const RISK_LABELS: Record<Risk, string> = {
-  high: 'High: run fuel and aircraft low',
-  low: 'Low: keep plenty in hand',
-  medium: 'As the staff would',
-}
-
-/** One per line, in name order. */
-const OBJECTIVE_LABELS: Record<Objective, string> = {
-  carriers: 'Carriers',
-  transports: 'Transports and supply ships',
-  warships: 'Warships',
-}
-
-/** One per line, in name order. */
-const NIGHT_LABELS: Record<NightAction, string> = {
-  accept: 'As his character inclines him',
-  avoid: 'Avoid it unless much the stronger',
-  seek: 'Seek it',
-}
-
-/** One per line, in name order. */
-const BREAK_OFF_LABELS: Record<BreakOff, string> = {
-  beaten: 'Only when beaten',
-  evenOdds: 'Unless at even odds or better',
-  outgunned: 'When outgunned two to one',
-}
-
-/** One per line, in name order. */
-const DAMAGE_LABELS: Record<DamageAccepted, string> = {
-  heavy: 'Heavy: fight on while the odds allow',
-  light: 'Light: a fifth of his force',
-  moderate: 'Moderate: two fifths of his force',
-}
-
-const TRAIT_WORDS = ['', 'very low', 'low', 'middling', 'high', 'very high']
-
-const day = (time: number): string => formatTime(time).split(',')[0] ?? ''
-
-/** Where he is, in a line. */
-function whereLine(admiral: AdmiralView): string {
-  switch (admiral.status) {
-    case 'ashore': {
-      const at = admiral.ashore ? ` at ${admiral.ashore.baseName}` : ''
-      if (admiral.availableFrom !== undefined) return `Ashore${at}; can be given a command again from ${day(admiral.availableFrom)}`
-      return admiral.ashore?.flag ? `Flag ashore${at}, out of command at sea` : `Ashore${at}, free for a command`
-    }
-    case 'command': return `Commands ${admiral.taskForceName}, flag in ${admiral.flagshipName}`
-    case 'killed': return `${admiral.killed?.how ?? 'Killed'}, ${day(admiral.killed?.time ?? 0)}`
-    case 'leave': return admiral.leave?.until !== undefined ? `On leave until ${day(admiral.leave.until)}: ${admiral.leave.why}` : `Away from the fleet: ${admiral.leave?.why ?? ''}`
-    case 'port': return `Flag in ${admiral.flagshipName}, in port`
-    case 'relieved': return `Relieved ${day(admiral.relieved ?? 0)}; can be given a command again from ${day(admiral.availableFrom ?? 0)}`
-    case 'second': return `Second in ${admiral.taskForceName}, flag in ${admiral.flagshipName}`
-    case 'travelling': {
-      const travel = admiral.travel
-      if (!travel) return 'On his way to a new post'
-      const to = travel.ashore ? `${travel.to}, to fly his flag ashore` : `${travel.to}${travel.taskForceName ? ` in ${travel.taskForceName}` : ''}`
-      return `On his way to ${to}; arrives ${formatTime(travel.arrives)} GMT`
-    }
-  }
-}
-
-function strainWords(strain: number): string {
-  return strain >= 0.7 ? 'Worn out' : strain >= 0.4 ? 'Tired' : strain >= 0.15 ? 'Feeling it' : 'Fresh'
-}
-
-interface AdmiralsPanelProps {
+export interface AdmiralsPanelProps {
   side: Side
   admirals: readonly AdmiralView[]
   /** The side's own task forces, which an admiral can be given. */
@@ -112,6 +23,15 @@ interface AdmiralsPanelProps {
   /** The admiral open, if one is. */
   openId: string | undefined
   onOpen: (id: string | undefined) => void
+  /** The side's own fleets, by name. */
+  fleets: readonly FleetView[]
+  /** The fleet open, if one is; it stands over an admiral open. */
+  openFleetId: number | undefined
+  onOpenFleet: (id: number | undefined) => void
+  /** The list shown with neither open. */
+  list: AdmiralsList
+  onList: (list: AdmiralsList) => void
+  time: number
   onTaskForce: (id: number) => void
   onCommand: (command: Command) => void
   onClose: () => void
@@ -119,14 +39,16 @@ interface AdmiralsPanelProps {
 
 /**
  * The side's flag officers (`doc/admirals.md`): who commands what, and each admiral's directive, record and
- * character, with the orders to give him a command, relieve, rest or promote him.
+ * character, with the orders to give him a command, relieve, rest or promote him; and the side's fleets.
  */
 export function AdmiralsPanel(props: AdmiralsPanelProps) {
+  const fleet = props.fleets.find(each => each.id === props.openFleetId)
+  if (fleet) return <FleetDetail key={fleet.id} {...props} fleet={fleet} />
   const open = props.admirals.find(admiral => admiral.id === props.openId)
   if (open) return <AdmiralDetail key={open.id} {...props} admiral={open} />
   const commanding = props.admirals.filter(admiral => admiral.status === 'command').length
   return (
-    <PanelFrame
+    <PanelFrame<AdmiralsList>
       help="admirals"
       label="Admirals"
       title="Admirals"
@@ -136,21 +58,29 @@ export function AdmiralsPanel(props: AdmiralsPanelProps) {
         { label: 'In command', value: commanding },
         { label: 'Forces with none', value: props.taskForces.filter(taskForce => taskForce.commander === undefined && !taskForce.ships.every(ship => ship.type === 'submarine')).length },
       ]}
+      tabs={[
+        { id: 'officers', label: 'Flag officers' },
+        { id: 'fleets', label: 'Fleets' },
+      ]}
+      tab={props.list}
+      onTab={props.onList}
       onClose={props.onClose}
     >
+      {props.list === 'fleets' ? <FleetList {...props} /> : <>
       {props.admirals.length === 0 && <p className="hint">No flag officers yet.</p>}
       <ul className="contact-list">
         {props.admirals.map(admiral => (
           <li key={admiral.id}>
             <button type="button" className="contact-line admiral-line" onClick={() => props.onOpen(admiral.id)}>
               <span className="admiral-name">{RANK_LABELS[admiral.rank]} {admiral.name}</span>
-              <span className="contact-age">{STATUS_LABELS[admiral.status]}</span>
+              <span className="contact-age">{statusLabel(admiral)}</span>
               <span className="contact-what">{whereLine(admiral)}</span>
               <span className={admiral.strain >= 0.7 ? 'contact-level admiral-worn' : 'contact-level'}>{strainWords(admiral.strain)}</span>
             </button>
           </li>
         ))}
       </ul>
+      </>}
     </PanelFrame>
   )
 }
@@ -172,19 +102,17 @@ function AdmiralDetail(props: AdmiralsPanelProps & { admiral: AdmiralView }) {
   const chosen = choices.find(taskForce => taskForce.id === forceId)
   const commandsChosen = chosen?.commander?.id === admiral.id
   const send = (directive: Partial<Directive>): void => props.onCommand({ type: 'SetDirective', admiralId: admiral.id, directive })
-  const objectives = admiral.directive.objectives
-  const setObjective = (index: number, value: string): void => {
-    const next = objectives.slice(0, index)
-    if (value !== '') next.push(value as Objective)
-    send({ objectives: next })
-  }
+  const under = admiral.fleetOrders
   const killedWhy = killed && 'He was killed in action.'
 
   return (
     <PanelFrame<DetailTab>
       help="admirals"
       label="Admiral"
-      back={{ label: 'Admirals', onBack: () => props.onOpen(undefined) }}
+      back={{ label: 'Admirals', onBack: () => {
+        props.onList('officers')
+        props.onOpen(undefined)
+      } }}
       title={`${RANK_LABELS[admiral.rank]} ${admiral.name}`}
       sub={whereLine(admiral)}
       mark={<Flag name={SIDE_FLAGS[props.side]} height={18} />}
@@ -237,27 +165,12 @@ function AdmiralDetail(props: AdmiralsPanelProps & { admiral: AdmiralView }) {
           </section>
           <section aria-label="Directive">
             <h3>Directive</h3>
-            <label className="field">
-              <span>Posture</span>
-              <select value={admiral.directive.posture} disabled={killed} {...whyTip('Posture', killedWhy)} onChange={event => send({ posture: event.target.value as Posture })}>
-                {POSTURES.map(each => <option key={each} value={each}>{POSTURE_LABELS[each]}</option>)}
-              </select>
-            </label>
-            <label className="field">
-              <span>Risk</span>
-              <select value={admiral.directive.risk} disabled={killed} {...whyTip('Risk', killedWhy)} onChange={event => send({ risk: event.target.value as Risk })}>
-                {RISKS.map(each => <option key={each} value={each}>{RISK_LABELS[each]}</option>)}
-              </select>
-            </label>
-            {[0, 1, 2].map(index => (
-              <label key={index} className="field">
-                <span>{['First objective', 'Then', 'Then'][index]}</span>
-                <select value={objectives[index] ?? ''} disabled={killed || index > objectives.length} {...whyTip('Objective', killedWhy, index > objectives.length && 'Choose the one before first.')} onChange={event => setObjective(index, event.target.value)}>
-                  <option value="">{index === 0 ? 'As the staff would' : 'Nothing more'}</option>
-                  {OBJECTIVES.filter(each => each === objectives[index] || !objectives.slice(0, index).includes(each)).map(each => <option key={each} value={each}>{OBJECTIVE_LABELS[each]}</option>)}
-                </select>
-              </label>
-            ))}
+            <p className="hint fleet-orders-line">
+              {under
+                ? <>From <button type="button" className="link" onClick={() => props.onOpenFleet(under.fleetId)}>{under.fleetName}</button>, while his force is in it. His own are kept: {ordersWords(admiral.directive)}.</>
+                : 'His own: no fleet\'s orders stand over them.'}
+            </p>
+            <OrdersFields orders={under ?? admiral.directive} why={killedWhy || (under && `${under.fleetName}'s orders stand while his force is in it: change them there.`)} onChange={send} />
             <h3>Standing orders</h3>
             <label className="field">
               <span>Night action</span>
