@@ -96,6 +96,17 @@ function machineryGone(world: World, ship: ShipState): boolean {
   return (['boiler', 'turbine'] as const).some(kind => found.model.systems.every(system => system.kind !== kind || (damage.systems[system.index] as number) < 0.5))
 }
 
+/** Whether a line could be passed to a ship: not while she burns. Northampton's went to Hornet once her fires were out. One abandoned must be fit for a party to go back aboard. */
+function towable(world: World, ship: ShipState): boolean {
+  return ship.damage !== undefined && (ship.damage.abandoned === undefined ? ship.damage.fire.every(fire => fire < 0.4) : salvageable(world, ship))
+}
+
+/** Whether a ship is a hulk not worth a tow: burnt out, and with no machinery left. Akagi, Kaga and Soryu were sunk by their own destroyers with nobody trying one. */
+function hulk(world: World, ship: ShipState): boolean {
+  const found = modelOf(world.data, ship.id)
+  return found !== undefined && ship.damage !== undefined && gutted(found.model, ship.damage) && machineryGone(world, ship)
+}
+
 /** A salvage party goes back aboard: two parties, the pumps and hoses of the ships alongside. */
 function reboard(state: SimState, world: World, ship: ShipState, damage: ShipDamage): void {
   const found = modelOf(world.data, ship.id)
@@ -148,7 +159,7 @@ export function towerNear(state: SimState, world: World, force: TaskForce, hull:
 export function towOffered(state: SimState, world: World, force: TaskForce): { by: string; knots: number } | { refused: string } | undefined {
   const hull = force.disabled && shipsById(state).get(force.disabled.shipId)
   if (!hull?.damage || force.disabled?.scuttleAt !== undefined) return undefined
-  if (hull.damage.abandoned !== undefined && !salvageable(world, hull)) return { refused: TOO_FAR_GONE }
+  if (!towable(world, hull)) return { refused: TOO_FAR_GONE }
   const tower = towerNear(state, world, force, hull)
   return tower ? { by: nameOf(world, tower.ship.id), knots: tower.knots } : { refused: NO_TOWER }
 }
@@ -201,7 +212,8 @@ export function staffChoice(state: SimState, world: World, force: TaskForce, hul
     if (!small && reachable && tower && !settling && !ablaze && waited < STAFF_WAITS_LARGE_SECONDS) return undefined
     return 'scuttle'
   }
-  if (reachable && tower) return 'tow'
+  const burnt = hulk(world, hull) && !coveredFromAir(state, world, force)
+  if (reachable && tower && !burnt && towable(world, hull)) return 'tow'
   // Still manned: her own people may get steam up again, and she is given up only when they have not. With no machinery
   // left and no tow there is nothing to wait for, and she isn't left for the enemy: Akagi, burnt out, was sunk by her own destroyers within the day.
   if (machineryGone(world, hull) && waited >= (near ? STAFF_WAITS_NEAR_SECONDS : STAFF_WAITS_SECONDS)) return 'scuttle'
@@ -255,7 +267,7 @@ export function decideDisabled(state: SimState, world: World, force: TaskForce, 
     if (force.shipIds.length > 1) hull.damage.alongside = true
     return undefined
   }
-  if (hull.damage.abandoned !== undefined && !salvageable(world, hull)) return TOO_FAR_GONE
+  if (!towable(world, hull)) return TOO_FAR_GONE
   const tower = towerNear(state, world, force, hull)
   if (!tower) return NO_TOWER
   if (hull.damage.abandoned !== undefined) reboard(state, world, hull, hull.damage)
@@ -368,14 +380,19 @@ export function disabledShips(state: SimState, world: World): void {
       settle(state, world, force)
       continue
     }
-    if (asked.choice === 'tow' && force.tows?.some(tow => tow.shipId === hull.id && force.shipIds.includes(tow.byId))) continue
+    const players = force.side === state.human && !force.staff
+    if (asked.choice === 'tow' && force.tows?.some(tow => tow.shipId === hull.id && force.shipIds.includes(tow.byId))) {
+      // The staff lets go one that is burnt out since the line was passed, hit again as Hornet was, unless its carriers cover her.
+      if (players || !hulk(world, hull) || coveredFromAir(state, world, force)) continue
+      castOff(force, hull.id)
+      delete asked.choice
+    }
     if (asked.choice === 'tow') {
       // The tow has parted: the ship towing her is gone.
       delete asked.choice
       delete force.tows
       force.route = []
     }
-    const players = force.side === state.human && !force.staff
     if (players) {
       if (asked.choice === 'standBy' && state.time < asked.deadline) {
         // The ships by her put a party back aboard once her fires are down.
