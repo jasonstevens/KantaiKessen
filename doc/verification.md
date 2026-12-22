@@ -32,14 +32,14 @@ were in the air. The sections after this one are as the benches stood on 5 and 1
 | Guadalcanal, the first night | The Allies lost 5 and Japan 2, Hiei crippled; 38 minutes | The Allies lost 7.0, 460 and 28 hits; Japan 3.7, 465 and 9.9; firing 52 minutes | The Allies 2.7, 130 and 12; Japan 3.7, 272 and 8.3; 24 minutes |
 | Guadalcanal, the second night | The Allies lost 3, South Dakota hit 26 times, Washington untouched; Japan 2 | The Allies lost 2.3, 456 and 11 hits; Japan 2.2, 128 and 0.4; Washington lost in 33% of seeds, South Dakota in 54%, Sendai in 83%, Kirishima in 4%; firing 83 minutes | The Allies 0.8, 43 and 3.4; Japan 0.6, 56 and 0.7; no battleship of theirs lost, Kirishima in 8%; 43 minutes |
 | Java Sea | The Allies lost 5, one of them mined; Japan none | The Allies lost 3.6, 211 and 6.1 hits; Japan 1.7, 120 and 2.0; 21,100 shells fired | The Allies 1.4, 20 and 6.2; Japan 0.25, 36 and 1.0; 7,400 shells |
-| Savo Island | The Allies lost 4 cruisers, about 200 and 5 hits; Japan none, about 10 hits; 37 minutes | The Allies lost 3.8, 310 and 5.2 hits; Japan 0.1, 27 | The Allies 4.9, 348 and 6.3; Japan 0.5, 83 |
+| Savo Island | The Allies lost 4 cruisers, about 200 and 5 hits; Japan none, about 10 hits | The Allies lost 3.8, 310 and 5.2 hits; Japan 0.1, 27; firing 61 minutes | The Allies 4.9, 348 and 6.3; Japan 0.5, 83; 71 minutes |
 | Surigao Strait | Japan lost 6 of 7; the Allies none | Japan lost 5.8, 904 and 8.3 hits; the Allies 3.4, 130 and 3.8 | Japan 6.8, 731 and 7.0; the Allies 0.5, 38 and 2.3 |
 | Tassafaronga | The Allies lost 1 cruiser, 3 crippled; Japan 1 | The Allies lost 0.9, 10 and 4.5 hits; Japan 2.2, 66 and 1.2; firing 53 minutes | The Allies 0.4, 0.5 and 3.7; Japan 0.7, 27 and 0.3; 30 minutes |
 
 - **Surigao's bench changed too.** Nishimura's column now steers up the strait and back on a track, as he held on
   whatever hit him, where the battle AI turned him away; the turn is judgement. The code from before, on the same track,
   has Japan losing 6.1 for 998 shell hits, and the Allies 0.7 for 135 shell hits and 4.1 torpedoes, with 63 torpedoes
-  fired by them in place of 158 (47 by the first squadron alone on the night).
+  fired by them in place of 158 (about 130 on the night).
 - **The second night played on** four hours past its end (330 minutes, 24 seeds): before, Washington is lost in 92% of
   seeds and South Dakota in 88%; now in 4% and 8%. The fight no longer goes on until one side is gone.
 
@@ -47,8 +47,8 @@ Where they still depart from the nights:
 
 - **The night actions off Guadalcanal are now too mild for the Allies**: three ships lost on the first night for five,
   under one on the second for three. Kirishima lives through the second in most seeds; Washington, at 7,000 to 8,000
-  yards and with a radar that lays her guns, hits with about one 16-inch shell in twenty, where she made some 9 to 20 of
-  75 on the night.
+  yards and with a radar that lays her guns, hits with about one 16-inch shell in twenty, for two or three
+  hits a seed, where she made 8 to 20 on the night (Wikipedia, "Naval Battle of Guadalcanal").
 - **The first night** still has too many torpedo hits on Japan's ships (8.3), and Kirishima is lost in a third of seeds. The
   American torpedoes of 1942 failed more often than their two recorded faults make them.
 - **Savo:** Allied return fire still makes some 80 hits for 10. Most are Wilson's and Helm's, which close the Japanese column on the bench's track. Wilson and Bagley are lost, and were not.
@@ -56,7 +56,7 @@ Where they still depart from the nights:
   fire; before, ships of a caught force that were not hit never fired at all.
 - **Java Sea:** the Allies lose too few, and Japan's gunfire still hits about 1 shell in 145, where her 8-inch made
   five hits of 1,600.
-- **Cape Esperance:** Hatsuyuki is lost in every seed (she was not hit badly) and Fubuki and Furutaka seldom.
+- **Cape Esperance:** Hatsuyuki, which got away, is lost in every seed, and Fubuki and Furutaka seldom.
 - **Allied destroyers** are still torpedoed at Surigao (0.5 lost a seed; none was).
 
 ### Savo Island, 9 August 1942
