@@ -1,0 +1,20 @@
+{
+  "name": "Scorcher",
+  "class": "s-class-submarine-1931",
+  "navy": "britain",
+  "commissioned": "1945-03-16",
+  "joins": {
+    "date": "1945-08-15",
+    "base": "trincomalee",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Broken up"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Scorcher (P258)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Vice Admiral Sir Arthur Hezlet, British and Allied Submarine Operations in World War II (the Royal Navy Submarine Museum, rnsubmusfriends.org.uk), chapter 31, read 23 December 2026."
+  ],
+  "notes": "She is given Trincomalee on 15 August 1945, an estimate. She sailed from there on 23 August 1945 to report the weather (Hezlet), her first time out; about a week in harbour before it is allowed. UNSURE."
+}

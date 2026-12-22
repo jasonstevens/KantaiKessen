@@ -1,0 +1,21 @@
+{
+  "name": "S-46",
+  "class": "s-class-submarine",
+  "navy": "unitedStates",
+  "commissioned": "1925-06-05",
+  "joins": {
+    "date": "1941-12-31",
+    "base": "balboa",
+    "fix": "estimated"
+  },
+  "canal": {},
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrapping"
+  },
+  "sources": [
+    "Wikipedia, \"USS S-46 (SS-157)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS S-46 (SS-157)\"); the day she passed it is worked back from her arrival."
+  ],
+  "notes": "Back at the Canal Zone from Bermuda in December 1941 (Wikipedia, \"USS S-46 (SS-157)\"). UNSURE."
+}

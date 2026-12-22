@@ -13,7 +13,7 @@ import type { ShipState, SimState, World } from '../state.ts'
 import { NIGHT_AVOID_ODDS, NIGHT_SEEK_SHARE, type Objective, STANDARD_DOCTRINE, doctrineOf, objectiveWeight } from '../unit/admiral.ts'
 import type { TaskForce } from '../unit/taskForce.ts'
 import type { Position } from '../world/geometry.ts'
-import { isLand, segmentIsClear } from '../world/landMask.ts'
+import { isLand, seaRoundNmi, segmentIsClear } from '../world/landMask.ts'
 import type { Light } from '../world/sky.ts'
 import { dangerous, hasCarrier } from './keepClear.ts'
 
@@ -144,6 +144,7 @@ const LOOK_AHEAD_NMI = [0.02, 0.1, 0.3, 0.7, 1.2, 2, 3]
  */
 export function clearOfLand(world: World, from: Position, heading: number, reachNmi = 3): number {
   const looks = LOOK_AHEAD_NMI.filter((nmi, index) => index === 0 || nmi <= reachNmi)
+  if (Math.max(...looks) < seaRoundNmi(world.mask, from)) return (heading + 360) % 360
   for (const turn of [0, 30, -30, 60, -60, 90, -90, 135, -135, 180]) {
     const course = (heading + turn + 360) % 360
     if (looks.every(nmi => {

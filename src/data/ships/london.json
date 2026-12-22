@@ -1,0 +1,41 @@
+{
+  "name": "London",
+  "class": "london-rebuilt",
+  "navy": "britain",
+  "commissioned": "1929-01-31",
+  "joins": {
+    "date": "1944-03-18",
+    "base": "trincomalee",
+    "fix": "recorded"
+  },
+  "sensors": [
+    {
+      "sensor": "rn-type-279",
+      "from": "1941-04-30"
+    },
+    {
+      "sensor": "rn-type-284",
+      "from": "1941-04-30"
+    },
+    {
+      "sensor": "rn-type-273",
+      "from": "1943-05-31",
+      "until": "1945-06-30"
+    },
+    {
+      "sensor": "rn-type-277",
+      "from": "1945-06-30"
+    }
+  ],
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrapping"
+  },
+  "sources": [
+    "Wikipedia, \"HMS London (69)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS London\", read 23 December 2026.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_cr_london.htm (read through the Internet Archive, 22 December 2026).",
+    "naval-history.net, Admiralty War Diaries of World War 2: the Eastern Fleet, East Indies Fleet from November 1944, December 1943 to April 1944, read 23 December 2026."
+  ],
+  "notes": "She joins at Trincomalee on 18 March 1944, the day she arrived (the Eastern Fleet's war diary, which has her in with Cumberland on the Saturday; Mason has 13 March). Radar, from Navypedia: Types 279 and 284 from her rebuilding of April 1941, Type 273 in May 1943 and Type 277 in its place in June 1945; the last day of each month stands for the day."
+}

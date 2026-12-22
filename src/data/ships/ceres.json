@@ -1,0 +1,28 @@
+{
+  "name": "Ceres",
+  "class": "ceres",
+  "navy": "britain",
+  "commissioned": "1917-06-01",
+  "joins": {
+    "date": "1942-05-05",
+    "base": "bombay",
+    "fix": "recorded"
+  },
+  "leaves": "1943-07-14",
+  "sensors": [
+    {
+      "sensor": "rn-type-271",
+      "from": "1943-06-30"
+    }
+  ],
+  "fate": {
+    "kind": "survived",
+    "how": "Broken up"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Ceres (D59)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_cr_ceres.htm (read through the Internet Archive, 22 December 2026).",
+    "naval-history.net, Admiralty War Diaries of World War 2: the Eastern Fleet, East Indies Fleet from November 1944, April to June 1942 and 1943, read 23 December 2026."
+  ],
+  "notes": "She joins at Bombay on 5 May 1942, the day she arrived (the Eastern Fleet's war diary). She leaves on 14 July 1943: she left Bombay about that day for the Seychelles, Kilindini and Durban and did not come back (the war diary). UNSURE of the day. She worked for the most part from Kilindini and Aden, and in the Persian Gulf, outside the chart. The data has one stay for a ship, so she is kept in the theatre between. Radar, from Navypedia: Type 271 in the middle of 1943, for which the last day of June stands."
+}

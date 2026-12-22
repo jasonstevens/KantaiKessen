@@ -39,8 +39,19 @@ export function syncRebuilds(state: SimState, world: World): void {
   }
 }
 
+/** A ship's record as it is written, whatever the war being run has made of her. */
+export function writtenRecord(data: GameData, shipId: string): ShipRecord | undefined {
+  return swapped.get(data)?.records.get(shipId) ?? data.ships[shipId]
+}
+
+/** The class a ship was of on a day in history: the last of the rebuilds and refits done by then, or else her first. */
+export function classInHistory(data: GameData, shipId: string, time: number): string | undefined {
+  const record = writtenRecord(data, shipId)
+  return [...(record?.rebuilds ?? []), ...(record?.refits ?? [])].filter(line => rebuiltBy(line) <= time).at(-1)?.class ?? record?.class
+}
+
 /** When a rebuild was finished in history: a war that opens after it has it done. */
-export function rebuiltBy(line: Rebuild): number {
+export function rebuiltBy(line: Pick<Rebuild, 'from' | 'days'>): number {
   return timeOfDate(line.from) + line.days * DAY
 }
 

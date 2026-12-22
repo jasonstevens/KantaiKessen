@@ -1,0 +1,21 @@
+{
+  "name": "Register",
+  "class": "crosley",
+  "navy": "unitedStates",
+  "commissioned": "1945-01-11",
+  "joins": {
+    "date": "1945-03-26",
+    "base": "san-diego",
+    "fix": "recorded"
+  },
+  "canal": {},
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to the Republic of China"
+  },
+  "sources": [
+    "Wikipedia, \"USS Register (DE-233)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Register (DE-233)\"); the day she passed it is worked back from her arrival."
+  ],
+  "notes": "She was at San Diego on 26 March 1945 (Wikipedia, \"USS Register (DE-233)\")."
+}

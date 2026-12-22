@@ -2007,9 +2007,11 @@ button.front-go:disabled {
   gap: 6px;
   z-index: 3;
   width: 340px;
+  overflow-y: auto;
 }
 .alert {
   display: flex;
+  flex: none;
   flex-direction: column;
   gap: 6px;
   padding: 8px 10px;
@@ -2063,7 +2065,17 @@ button.front-go:disabled {
   gap: 8px;
 }
 .alert-all {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  flex: none;
   font-size: 12.5px;
+}
+/* The cards pass under it where they scroll. */
+.alert-all span {
+  padding: 2px 8px;
+  background: rgba(52, 58, 63, 0.96);
+  border-radius: 6px;
 }
 /* Answers to a question (a ship running dry): one to a line, as long as their words. */
 .alert-choices {

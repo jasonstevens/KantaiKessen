@@ -21,6 +21,20 @@
         "k-xv"
       ],
       "notes": "Left Colombo for Bombay on 8 June, arriving on the 13th (uboat.net)."
+    },
+    {
+      "base": "colombo",
+      "ships": [
+        "van-galen"
+      ],
+      "notes": "Left the Seychelles for Colombo on 3 June and sailed with Force A on the 12th (the Eastern Fleet's war diary). UNSURE of the day she came."
+    },
+    {
+      "base": "sydney",
+      "ships": [
+        "k-ix"
+      ],
+      "notes": "At Garden Island, crippled by the torpedo that sank the Kuttabul beside her on the night of 31 May; she was not repaired (dutchsubmarines.com). She is shown in port rather than laid up, since nothing says when she would have been fit."
     }
   ],
   "laidUp": [
@@ -47,6 +61,12 @@
       "base": "bombay",
       "until": "1942-07-15",
       "why": "Docked at Bombay from 20 May to 15 July (uboat.net)"
+    },
+    {
+      "ship": "o-23",
+      "base": "bombay",
+      "until": "1942-07-03",
+      "why": "In the dockyard at Bombay since the middle of May; trials on 3 July (dutchsubmarines.com)."
     }
   ],
   "elsewhere": [
@@ -68,6 +88,26 @@
       "arrives": {
         "date": "1942-07-29",
         "base": "colombo"
+      }
+    },
+    {
+      "ship": "k-viii",
+      "where": "Fremantle, where she had come on 17 March; it was agreed that she would be paid off on 18 May (dutchsubmarines.com)."
+    },
+    {
+      "ship": "o-21",
+      "where": "In Britain, refitting until 1 July (dutchsubmarines.com).",
+      "arrives": {
+        "date": "1943-02-21",
+        "base": "colombo"
+      }
+    },
+    {
+      "ship": "tjerk-hiddes",
+      "where": "In Britain, handed over on 27 May and completing (Wikipedia). UNSURE: her place on the day is not found.",
+      "arrives": {
+        "date": "1942-10-31",
+        "base": "fremantle"
       }
     }
   ],

@@ -1,0 +1,21 @@
+{
+  "name": "Bivin",
+  "class": "john-c-butler",
+  "navy": "unitedStates",
+  "commissioned": "1944-10-31",
+  "joins": {
+    "date": "1945-03-20",
+    "base": "manus",
+    "fix": "recorded"
+  },
+  "canal": {},
+  "fate": {
+    "kind": "survived",
+    "how": "Sunk as target off California"
+  },
+  "sources": [
+    "Wikipedia, \"USS Bivin (DE-536)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Bivin (DE-536)\"); the day she passed it is worked back from her arrival."
+  ],
+  "notes": "She was at Manus (Seeadler Harbour) on 20 March 1945 (Wikipedia, \"USS Bivin (DE-536)\")."
+}

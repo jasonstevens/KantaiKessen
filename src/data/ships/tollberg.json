@@ -1,0 +1,23 @@
+{
+  "name": "Tollberg",
+  "class": "crosley",
+  "navy": "unitedStates",
+  "commissioned": "1945-01-31",
+  "joins": {
+    "date": "1945-04-09",
+    "base": "san-diego",
+    "fix": "recorded"
+  },
+  "canal": {
+    "date": "1945-03-31"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Transferred to Colombia"
+  },
+  "sources": [
+    "Wikipedia, \"USS Tollberg (DE-593)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Tollberg (DE-593)\")."
+  ],
+  "notes": "She was at San Diego on 9 April 1945 (Wikipedia, \"USS Tollberg (DE-593)\")."
+}

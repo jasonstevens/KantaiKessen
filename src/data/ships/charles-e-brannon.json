@@ -1,0 +1,21 @@
+{
+  "name": "Charles E. Brannon",
+  "class": "john-c-butler",
+  "navy": "unitedStates",
+  "commissioned": "1944-11-01",
+  "joins": {
+    "date": "1945-03-15",
+    "base": "manus",
+    "fix": "recorded"
+  },
+  "canal": {},
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrapping"
+  },
+  "sources": [
+    "Wikipedia, \"USS Charles E. Brannon (DE-446)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Charles E. Brannon (DE-446)\"); the day she passed it is worked back from her arrival."
+  ],
+  "notes": "She was at Manus (Seeadler Harbour) on 15 March 1945 (Wikipedia, \"USS Charles E. Brannon (DE-446)\")."
+}

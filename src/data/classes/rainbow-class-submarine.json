@@ -1,0 +1,82 @@
+{
+  "name": "Rainbow (submarine)",
+  "navy": "britain",
+  "type": "submarine",
+  "asOf": "1941-12-08",
+  "displacement": {
+    "standardTons": 1763,
+    "fullLoadTons": 2030
+  },
+  "dimensions": {
+    "lengthM": 87.5,
+    "beamM": 9.1,
+    "draughtM": 4.9
+  },
+  "machinery": {
+    "shaftHorsepower": 4640,
+    "shafts": 2,
+    "boilers": 2,
+    "maxSpeedKnots": 17.5,
+    "diesel": true
+  },
+  "fuel": {
+    "tons": 156,
+    "enduranceNmi": 7050,
+    "atKnots": 9
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 1,
+    "engineRooms": 1,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [],
+  "batteries": [
+    {
+      "gun": "rn-4-7in-45-mark-ix",
+      "mounts": 1,
+      "barrels": 1,
+      "placing": "centreline",
+      "antiAircraft": false
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "rn-21in-mark-viii",
+      "mounts": 2,
+      "tubes": 3,
+      "placing": "submerged",
+      "reloads": 6
+    },
+    {
+      "torpedo": "rn-21in-mark-viii",
+      "mounts": 1,
+      "tubes": 2,
+      "placing": "submerged",
+      "reloads": 2
+    }
+  ],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 53,
+  "submerged": {
+    "maxSpeedKnots": 8.6,
+    "enduranceNmi": 62,
+    "atKnots": 4,
+    "testDepthM": 91
+  },
+  "sources": [
+    "Wikipedia, \"Rainbow-class submarine\" (read 23 December 2026): 1,763 tons surfaced and 2,030 submerged; 287 ft by 30 ft, 16 ft; 4,640 hp, 17.5 knots, 8.6 submerged; 7,050 nmi at 9.2 knots, 62 at 4 submerged; 300 ft; eight tubes, 14 torpedoes in all, one 4.7 in; 53 men."
+  ],
+  "notes": "Rover alone. UNSURE, not found and so estimated: the oil, an estimate, and the engine rooms."
+}

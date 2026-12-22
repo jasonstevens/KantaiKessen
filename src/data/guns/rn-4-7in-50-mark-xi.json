@@ -1,0 +1,33 @@
+{
+  "name": "4.7\"/50 QF Mark XI",
+  "navy": "britain",
+  "calibreMm": 120,
+  "barrelLengthCalibres": 50,
+  "shells": [
+    {
+      "kind": "semiArmourPiercing",
+      "weightKg": 28.12,
+      "muzzleVelocityMps": 774
+    },
+    {
+      "kind": "highExplosive",
+      "weightKg": 28.12,
+      "muzzleVelocityMps": 774
+    }
+  ],
+  "roundsPerMinute": 8,
+  "maxRange": {
+    "yards": 21240,
+    "elevationDegrees": 45
+  },
+  "published": [
+    {
+      "rangeYards": 11500,
+      "sidePenetrationMm": 63
+    }
+  ],
+  "sources": [
+    "NavWeaps (navweaps.com), Tony DiGiulian, \"United Kingdom 4.7\"/50 (12 cm) QF Mark XI\" (WNBR_47-50_mk11.php, read 23 December 2026): SAP and HE of 62 lb at 2,538 ft/s, 6 to 10 rounds a minute, 21,240 yards at 45 degrees, and 2.5 in of side armour at 11,500 yards with SAP; the twin Mark XX mounting to 50 degrees."
+  ],
+  "notes": "The gun of the L and M class destroyers. The rate is the middle of the page's 6 to 10. The bursting charge is not in the source."
+}

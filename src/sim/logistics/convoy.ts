@@ -12,7 +12,7 @@ import { type Position, bearingDegrees, distanceNmi, interpolate } from '../worl
 import { findRoute } from '../world/pathfinding.ts'
 import { FUEL_AT_SEA_BELOW, FUELLING_KNOTS, OIL_ENOUGH_TONS, fuelsUnderWay } from './atSea.ts'
 import { PORT_FUELLING_TONS_PER_HOUR, classOf, isDry, maxSpeedKnots, rangeNmi, shipsById, towingKnots } from './fuel.ts'
-import { type Way, safestWay, sailSafely, shippingPracticeFor, wayAbout } from './routing.ts'
+import { type Way, isShutOff, safestWay, sailSafely, shippingPracticeFor, wayAbout } from './routing.ts'
 import { type HourLeft, hasCargo, hourAt, hoursToUnload, unloadHour } from './unloading.ts'
 import { OFF_BASE_NMI, capacityOf, keptFor, dock, joinCargo, menOf, settleCargo, unload } from './supply.ts'
 import { shipRecord } from '../data/ships.ts'
@@ -363,6 +363,7 @@ export function dayOfConvoys(state: SimState, world: World): void {
         }).sort((a, b) => a.about - b.about || a.from.id.localeCompare(b.from.id))
         for (const source of ranked) {
           if (best && source.about >= best.cost) break
+          if (isShutOff(state, world, side, source.at, toRecord.position)) continue
           const way = safestWay(state, world, side, source.at, toRecord.position, source.practice.routesByLosses, undefined, CONVOY_REACH_NMI)
           if (!way || way.refused || way.nmi > CONVOY_REACH_NMI) continue
           const cost = way.nmi * (1 + 2 * way.mean)

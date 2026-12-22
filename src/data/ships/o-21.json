@@ -1,0 +1,21 @@
+{
+  "name": "O 21",
+  "class": "o-21",
+  "navy": "netherlands",
+  "commissioned": "1940-05-10",
+  "joins": {
+    "date": "1943-02-21",
+    "base": "colombo",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap in 1958"
+  },
+  "sources": [
+    "Wikipedia, \"HNLMS O 21\", and the works it cites: commissioning and fate from the article's summary box.",
+    "naval-history.net, Admiralty War Diaries of World War 2: the Eastern Fleet, East Indies Fleet from November 1944, 1943, read 23 December 2026.",
+    "dutchsubmarines.com, her page, read 23 December 2026."
+  ],
+  "notes": "She joins at Colombo on 21 February 1943, the day she arrived (the Eastern Fleet's war diary). She left for Britain in December 1943 with engine trouble and was back at Fremantle in the summer of 1945 (dutchsubmarines.com). The data has one stay for a ship, so she is kept in the theatre between."
+}

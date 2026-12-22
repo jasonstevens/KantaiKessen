@@ -1,0 +1,29 @@
+{
+  "name": "Van Galen",
+  "class": "n-class",
+  "navy": "netherlands",
+  "commissioned": "1942-02-20",
+  "joins": {
+    "date": "1942-06-07",
+    "base": "colombo",
+    "fix": "estimated"
+  },
+  "leaves": "1944-10-31",
+  "sensors": [
+    {
+      "sensor": "rn-type-271",
+      "from": "1944-06-30"
+    }
+  ],
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap in 1957"
+  },
+  "sources": [
+    "Wikipedia, \"HNLMS Van Galen (G84)\", and the works it cites: fate from the article's summary box.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_j_k_n.htm (read through the Internet Archive, 22 December 2026).",
+    "naval-history.net, Admiralty War Diaries of World War 2: the Eastern Fleet, East Indies Fleet from November 1944, April to June 1942, read 23 December 2026.",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS RAIDER\", read 23 December 2026."
+  ],
+  "notes": "She is given Colombo on 7 June 1942, an estimate. She left the Seychelles for Colombo on 3 June 1942 and sailed from Colombo with Force A on the 12th (the Eastern Fleet's war diary); four days are allowed for the 1,650 miles. UNSURE. She leaves on 31 October 1944: she was last found with the fleet off the Nicobars on 19 October 1944 (Mason, \"HMS Raider\") and her sister Tjerk Hiddes went home that month. UNSURE. Radar, from Navypedia: Type 271 or Type 293 between 1943 and 1945 on almost all the class. UNSURE: the day within that span is by rule (doc/data/sources.md, \"Radar\"). Commissioned: no day is found, and the day she was completed stands (Wikipedia)."
+}

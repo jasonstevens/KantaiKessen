@@ -1,0 +1,21 @@
+{
+  "name": "Henry R. Kenyon",
+  "class": "buckley",
+  "navy": "unitedStates",
+  "commissioned": "1943-11-30",
+  "joins": {
+    "date": "1945-07-07",
+    "base": "leyte",
+    "fix": "recorded"
+  },
+  "canal": {},
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Henry R. Kenyon (DE-683)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Henry R. Kenyon (DE-683)\"); the day she passed it is worked back from her arrival."
+  ],
+  "notes": "She was at Leyte Gulf (San Pedro Bay and Tacloban) on 7 July 1945 (Wikipedia, \"USS Henry R. Kenyon (DE-683)\")."
+}

@@ -1,0 +1,31 @@
+{
+  "name": "Stalker",
+  "class": "ruler",
+  "navy": "britain",
+  "commissioned": "1942-12-21",
+  "joins": {
+    "date": "1945-03-08",
+    "base": "trincomalee",
+    "fix": "estimated"
+  },
+  "sensors": [
+    {
+      "sensor": "usn-sc",
+      "from": "1942-12-21"
+    },
+    {
+      "sensor": "usn-sg",
+      "from": "1942-12-21"
+    }
+  ],
+  "fate": {
+    "kind": "survived",
+    "how": "Returned to the US Navy; sold into merchant service"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Stalker (D91)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Stalker\", read 23 December 2026.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_cv_attacker.htm (read through the Internet Archive, 22 December 2026)."
+  ],
+  "notes": "She is given Trincomalee on 8 March 1945, an estimate (Mason). She sailed with Hunter on 21 February. Radar, from Navypedia: SC and SG as built."
+}

@@ -1,0 +1,22 @@
+{
+  "name": "O 23",
+  "class": "o-21",
+  "navy": "netherlands",
+  "commissioned": "1940-05-13",
+  "joins": {
+    "date": "1942-05-12",
+    "base": "colombo",
+    "fix": "estimated"
+  },
+  "leaves": "1943-09-11",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap in 1949"
+  },
+  "sources": [
+    "Wikipedia, \"HNLMS O 23\", and the works it cites: commissioning and fate from the article's summary box.",
+    "naval-history.net, Admiralty War Diaries of World War 2: the Eastern Fleet, East Indies Fleet from November 1944, April to June 1942 and 1943, read 23 December 2026.",
+    "dutchsubmarines.com, her page, read 23 December 2026."
+  ],
+  "notes": "She is given Colombo on 12 May 1942, an estimate. She came out through the Mediterranean, and left Colombo for the dockyard at Bombay on 13 May (the war diary); the day before stands. UNSURE. She leaves on 11 September 1943: she sailed from Colombo for Aden and home that day (the war diary)."
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Petard",
+  "class": "p-class",
+  "navy": "britain",
+  "commissioned": "1942-06-15",
+  "joins": {
+    "date": "1944-01-28",
+    "base": "trincomalee",
+    "fix": "recorded"
+  },
+  "leaves": "1944-08-02",
+  "sensors": [
+    {
+      "sensor": "rn-type-271",
+      "from": "1942-06-15"
+    }
+  ],
+  "fate": {
+    "kind": "survived",
+    "how": "Broken up"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Petard (G56)\", and the works it cites: fate from the article's summary box.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_o_p.htm (read through the Internet Archive, 22 December 2026).",
+    "naval-history.net, Admiralty War Diaries of World War 2: the Eastern Fleet, East Indies Fleet from November 1944, December 1943 to April 1944, read 23 December 2026.",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS PETARD\": her completion among the rest, read 23 December 2026."
+  ],
+  "notes": "She joins at Trincomalee on 28 January 1944, the day she arrived (the Eastern Fleet's war diary). She leaves on 2 August 1944: she sailed for home and a long refit that day (Mason). Radar, from Navypedia: Type 271 as built on some of the class, \"presumably\". UNSURE: whether she was one of them."
+}

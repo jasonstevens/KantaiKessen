@@ -1,21 +1,33 @@
 {
   "name": "Sangamon",
-  "class": "cimarron",
+  "class": "sangamon",
   "navy": "unitedStates",
-  "commissioned": "1940-10-23",
+  "commissioned": "1942-08-25",
   "joins": {
     "date": "1943-01-15",
     "base": "efate",
     "fix": "estimated"
   },
   "canal": {},
+  "sensors": [
+    {
+      "sensor": "usn-sc",
+      "from": "1942-08-25"
+    },
+    {
+      "sensor": "usn-sg",
+      "from": "1942-08-25"
+    }
+  ],
   "fate": {
-    "kind": "survived",
-    "how": "Sold to US Navy"
+    "kind": "constructiveLoss",
+    "date": "1945-05-04",
+    "how": "Hit by a kamikaze off Kerama Retto; repairs at Norfolk not finished, sold"
   },
   "sources": [
     "Wikipedia, \"USS Sangamon (AO-28)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
-    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Sangamon (AO-28)\"); the day she passed it is worked back from her arrival."
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Sangamon (AO-28)\"); the day she passed it is worked back from her arrival.",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_cv_sangamon.htm (read through the Internet Archive, 23 December 2026): her radars."
   ],
-  "notes": "She is given Efate (Havannah Harbour) on 15 January 1943, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Sangamon (AO-28)\")."
+  "notes": "She is given Efate (Havannah Harbour) on 15 January 1943, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Sangamon (AO-28)\"). She was a fleet oiler of the Cimarron class from 1940-10-23 and never came to the Pacific as one, so the data has her only as the carrier she was made into, from the day she was commissioned again. Navypedia gives SC and SG for the class and no dates."
 }

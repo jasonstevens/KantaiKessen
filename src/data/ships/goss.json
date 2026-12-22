@@ -1,0 +1,21 @@
+{
+  "name": "Goss",
+  "class": "john-c-butler",
+  "navy": "unitedStates",
+  "commissioned": "1944-08-26",
+  "joins": {
+    "date": "1944-12-02",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "canal": {},
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrapping"
+  },
+  "sources": [
+    "Wikipedia, \"USS Goss (DE-444)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Goss (DE-444)\"); the day she passed it is worked back from her arrival."
+  ],
+  "notes": "She was at Pearl Harbor on 2 December 1944 (Wikipedia, \"USS Goss (DE-444)\")."
+}

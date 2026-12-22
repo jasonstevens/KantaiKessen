@@ -1,0 +1,21 @@
+{
+  "name": "Earl V. Johnson",
+  "class": "buckley",
+  "navy": "unitedStates",
+  "commissioned": "1944-03-18",
+  "joins": {
+    "date": "1945-01-22",
+    "base": "manus",
+    "fix": "recorded"
+  },
+  "canal": {},
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Earl V. Johnson (DE-702)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Earl V. Johnson (DE-702)\"); the day she passed it is worked back from her arrival."
+  ],
+  "notes": "She was at Manus (Seeadler Harbour) on 22 January 1945 (Wikipedia, \"USS Earl V. Johnson (DE-702)\")."
+}

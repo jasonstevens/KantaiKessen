@@ -1,0 +1,20 @@
+{
+  "name": "Totem",
+  "class": "t-class-submarine",
+  "navy": "britain",
+  "commissioned": "1945-01-09",
+  "joins": {
+    "date": "1945-07-15",
+    "base": "fremantle",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold to the Israeli Navy"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Totem (P352)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Naval Historical Society of Australia, \"Israeli Naval Submarine Dakar\" (navyhistory.au), read 23 December 2026."
+  ],
+  "notes": "She is given Fremantle on 15 July 1945, an estimate. She came by Trincomalee and reached Fremantle in July 1945 (the Naval Historical Society of Australia); the middle of the month stands. UNSURE."
+}

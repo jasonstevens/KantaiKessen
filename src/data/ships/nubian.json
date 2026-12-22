@@ -1,0 +1,27 @@
+{
+  "name": "Nubian",
+  "class": "tribal-class",
+  "navy": "britain",
+  "commissioned": "1938-12-01",
+  "joins": {
+    "date": "1945-03-23",
+    "base": "trincomalee",
+    "fix": "recorded"
+  },
+  "sensors": [
+    {
+      "sensor": "rn-type-271",
+      "from": "1941-12-31"
+    }
+  ],
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Nubian (F36)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Nubian\", read 23 December 2026.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_tribal.htm (read through the Internet Archive, 22 December 2026)."
+  ],
+  "notes": "She joins at Trincomalee on 23 March 1945, the day she arrived (Mason). She had lain at Bombay under repair from 27 September 1941 until October 1942 and then gone back to the Mediterranean (Mason); the data has one stay, and this is the one she fought in. Radar, from Navypedia: Type 271 on almost all the class in 1941-42. UNSURE: the day within that span is by rule (doc/data/sources.md, \"Radar\"). A DATA LIMIT: the tribal-class is the Australian ships', near enough her 1945 self."
+}

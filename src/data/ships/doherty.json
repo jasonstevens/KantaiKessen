@@ -1,0 +1,19 @@
+{
+  "name": "Doherty",
+  "class": "evarts",
+  "navy": "unitedStates",
+  "commissioned": "1943-02-06",
+  "joins": {
+    "date": "1943-04-23",
+    "base": "san-francisco",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Doherty (DE-14)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ],
+  "notes": "She was at San Francisco Bay on 23 April 1943 (Wikipedia, \"USS Doherty (DE-14)\")."
+}

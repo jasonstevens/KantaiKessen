@@ -1,0 +1,21 @@
+{
+  "name": "Truant",
+  "class": "t-class-submarine",
+  "navy": "britain",
+  "commissioned": "1939-10-31",
+  "joins": {
+    "date": "1942-01-25",
+    "base": "colombo",
+    "fix": "recorded"
+  },
+  "leaves": "1942-09-30",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for breaking up, wrecked under tow"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Truant (N68)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "naval-history.net, Admiralty War Diaries of World War 2: the Eastern Fleet, East Indies Fleet from November 1944, January to June 1942, read 23 December 2026."
+  ],
+  "notes": "She joins at Colombo on 25 January 1942, the day she arrived (the Eastern Fleet's war diary). She leaves on 30 September 1942: she was refitting in Britain from December 1942 (Wikipedia), and two months are allowed for the passage round the Cape. UNSURE."
+}

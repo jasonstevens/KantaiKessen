@@ -1,0 +1,21 @@
+{
+  "name": "Manta",
+  "class": "balao",
+  "navy": "unitedStates",
+  "commissioned": "1944-12-18",
+  "joins": {
+    "date": "1945-04-30",
+    "base": "pearl-harbor",
+    "fix": "estimated"
+  },
+  "canal": {},
+  "fate": {
+    "kind": "survived",
+    "how": "Sunk as a target off Hampton, Virginia"
+  },
+  "sources": [
+    "Wikipedia, \"USS Manta (SS-299)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Manta (SS-299)\"); the day she passed it is worked back from her arrival."
+  ],
+  "notes": "She is given Pearl Harbor on 30 April 1945, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Manta (SS-299)\"). She left New London on 27 March 1945 and Pearl Harbor, on patrol, on 28 May."
+}

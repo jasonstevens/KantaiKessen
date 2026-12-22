@@ -1,0 +1,107 @@
+{
+  "name": "Wichita (1942)",
+  "navy": "unitedStates",
+  "type": "heavyCruiser",
+  "asOf": "1942-04-30",
+  "displacement": {
+    "standardTons": 10589,
+    "fullLoadTons": 13015
+  },
+  "dimensions": {
+    "lengthM": 185.4,
+    "beamM": 18.8,
+    "draughtM": 7.24
+  },
+  "machinery": {
+    "shaftHorsepower": 100000,
+    "shafts": 4,
+    "boilers": 8,
+    "maxSpeedKnots": 33
+  },
+  "fuel": {
+    "tons": 1984,
+    "enduranceNmi": 10000,
+    "atKnots": 15
+  },
+  "armour": {
+    "belt": 152,
+    "deck": 57,
+    "turretFace": 203,
+    "barbette": 178,
+    "conningTower": 152
+  },
+  "layout": {
+    "boilerRooms": 4,
+    "engineRooms": 2,
+    "unitMachinery": true,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "1",
+      "gun": "usn-8in-55-mark-12",
+      "barrels": 3,
+      "station": 0.19,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 41,
+      "roundsPerGun": 150
+    },
+    {
+      "name": "2",
+      "gun": "usn-8in-55-mark-12",
+      "barrels": 3,
+      "station": 0.26,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 41,
+      "roundsPerGun": 150
+    },
+    {
+      "name": "3",
+      "gun": "usn-8in-55-mark-12",
+      "barrels": 3,
+      "station": 0.79,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 41,
+      "roundsPerGun": 150
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "usn-5in-38-mark-12",
+      "mounts": 8,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-1-1in-75-mark-1",
+      "mounts": 2,
+      "barrels": 4,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-20mm-70-oerlikon",
+      "mounts": 12,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [],
+  "aircraft": {
+    "carried": 4,
+    "catapults": 2,
+    "floatplane": "soc-3"
+  },
+  "crew": 929,
+  "sources": [
+    "Navypedia, \"WICHITA heavy cruiser (1939)\", https://www.navypedia.org/ships/usa/us_cr_wichita.htm (read through the Internet Archive, 22 December 2026): 10,589 tons standard and 13,015 full; 185.4 m overall, 18.8 m beam, 7.24 m at full load; four turbines, eight Babcock & Wilcox boilers, 100,000 shp, 33 knots; oil 1,323-1,984 tons; 10,000 nmi at 15 knots; belt 152-102 mm, deck 57 mm, barbettes 178 mm, turret faces 203 mm, conning tower 152 mm; six boilers before the forward engine room and two between the engine rooms; 929 men; eight 0.50 in landed and twelve 20 mm added in April 1942, beside two quadruple 1.1 in of July 1941; in November 1943 four quadruple and two twin 40 mm in place of the 1.1 in, and six 20 mm more.",
+    "NavWeaps (navweaps.com), \"USA 8\"/55 (20.3 cm) Marks 12 and 15\" (WNUS_8-55_mk12-15.php): the gun, 41 degrees and 150 rounds a gun, as for the tuscaloosa class."
+  ],
+  "notes": "Wichita as she came to the South Pacific in January 1943, with the light guns of April 1942; the wichita class is what her refit at Puget Sound of September to December 1943 made her. INFERRED: four boiler rooms, two boilers to each (three forward, one between the engine rooms), from Navypedia's six and two. Turret stations are judged from profile drawings, not measured from plans."
+}

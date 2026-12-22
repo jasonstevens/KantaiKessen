@@ -1,0 +1,22 @@
+{
+  "name": "Walter X. Young",
+  "class": "crosley",
+  "navy": "unitedStates",
+  "commissioned": "1945-05-01",
+  "joins": {
+    "date": "1945-08-12",
+    "base": "san-diego",
+    "fix": "recorded"
+  },
+  "canal": {
+    "date": "1945-08-03"
+  },
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Walter X. Young (APD-131)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Walter X. Young (APD-131)\")."
+  ],
+  "notes": "She was at San Diego on 12 August 1945 (Wikipedia, \"USS Walter X. Young (APD-131)\")."
+}

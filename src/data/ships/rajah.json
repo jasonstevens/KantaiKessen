@@ -1,0 +1,32 @@
+{
+  "name": "Rajah",
+  "class": "ruler",
+  "navy": "britain",
+  "commissioned": "1944-01-17",
+  "joins": {
+    "date": "1944-10-09",
+    "base": "cochin",
+    "fix": "recorded"
+  },
+  "sensors": [
+    {
+      "sensor": "usn-sk",
+      "from": "1944-01-17"
+    },
+    {
+      "sensor": "usn-sg",
+      "from": "1944-01-17"
+    }
+  ],
+  "airGroup": [],
+  "fate": {
+    "kind": "survived",
+    "how": "Returned to the US Navy; sold into merchant service"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Rajah (D10)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Rajah\", read 23 December 2026.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_cv_ameer.htm (read through the Internet Archive, 22 December 2026)."
+  ],
+  "notes": "She joins at Cochin on 9 October 1944, the day she arrived (Mason). She came as a ferry carrier with aircraft and no squadron of her own. She landed her aircraft at Cochin on 9 October 1944 and left for home on the 19th. The data has one stay for a ship, so she is kept in the theatre between. Radar, from Navypedia: SK and SG as built."
+}

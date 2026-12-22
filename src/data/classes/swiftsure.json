@@ -1,0 +1,121 @@
+{
+  "name": "Minotaur class (Swiftsure)",
+  "navy": "britain",
+  "type": "lightCruiser",
+  "asOf": "1944-11-18",
+  "displacement": {
+    "standardTons": 8800,
+    "fullLoadTons": 11130
+  },
+  "dimensions": {
+    "lengthM": 169.3,
+    "beamM": 19.2,
+    "draughtM": 6.3
+  },
+  "machinery": {
+    "shaftHorsepower": 72500,
+    "shafts": 4,
+    "boilers": 4,
+    "maxSpeedKnots": 31.5
+  },
+  "fuel": {
+    "tons": 1850,
+    "enduranceNmi": 8000,
+    "atKnots": 16
+  },
+  "armour": {
+    "belt": 89,
+    "deck": 51,
+    "turretFace": 51,
+    "barbette": 25,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 2,
+    "engineRooms": 2,
+    "unitMachinery": true,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "A",
+      "gun": "rn-6in-50-mark-xxiii",
+      "barrels": 3,
+      "station": 0.173,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 45,
+      "roundsPerGun": 200
+    },
+    {
+      "name": "B",
+      "gun": "rn-6in-50-mark-xxiii",
+      "barrels": 3,
+      "station": 0.23,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 45,
+      "roundsPerGun": 200
+    },
+    {
+      "name": "Y",
+      "gun": "rn-6in-50-mark-xxiii",
+      "barrels": 3,
+      "station": 0.84,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 45,
+      "roundsPerGun": 200
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "rn-4in-45-mark-xvi",
+      "mounts": 5,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-2pdr-39-mark-viii",
+      "mounts": 4,
+      "barrels": 4,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-20mm-70-oerlikon",
+      "mounts": 8,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-20mm-70-oerlikon",
+      "mounts": 6,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "rn-21in-mark-ix",
+      "mounts": 2,
+      "tubes": 3,
+      "placing": "sides",
+      "reloads": 0
+    }
+  ],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 960,
+  "sources": [
+    "Navypedia, \"SWIFTSURE light cruisers\", https://www.navypedia.org/ships/uk/brit_cr_swiftsure.htm (read through the Internet Archive, 23 December 2026): 8,800 tons standard and 11,130 full; 169.3 m overall by 19.2 m, 6.30 m deep; four boilers, 72,500 hp, 31.5 knots, 1,850 tons of oil; belt 89 to 83 mm, deck 51 to 32, turrets 51 to 25, barbettes up to 25; three triple 6 in, five twin 4 in, four quadruple 2-pounders, eight twin and six single 20 mm, two triple tubes; 960 men in war.",
+    "Wikipedia, \"Minotaur-class cruiser (1943)\" and \"HMS Swiftsure (08)\" (read 23 December 2026): 8,000 nmi at 16 knots."
+  ],
+  "notes": "Swiftsure alone; her sister Ontario reached the theatre after the war's last day. The hull, rooms and turret stations are the Fiji class's, from which the design was widened. The endurance is the articles'; Navypedia has none. No aircraft."
+}

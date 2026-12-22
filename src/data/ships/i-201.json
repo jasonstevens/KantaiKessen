@@ -1,0 +1,21 @@
+{
+  "name": "I-201",
+  "class": "i-201",
+  "navy": "japan",
+  "commissioned": "1945-02-02",
+  "joins": {
+    "date": "1945-02-02",
+    "base": "kure",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "date": "1945-09-02",
+    "how": "Surrendered; sunk as a target off Pearl Harbor, 23 May 1946"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine I-201\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Submarine I-201: Tabular Record of Movement\", https://www.combinedfleet.com/I-201.htm, read 23 December 2026: her movements and her fate."
+  ],
+  "notes": "She joins on the day she was completed, at Kure, where her record of movement has her completed."
+}

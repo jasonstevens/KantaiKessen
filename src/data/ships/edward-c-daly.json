@@ -1,0 +1,19 @@
+{
+  "name": "Edward C. Daly",
+  "class": "evarts",
+  "navy": "unitedStates",
+  "commissioned": "1943-04-03",
+  "joins": {
+    "date": "1943-05-22",
+    "base": "san-diego",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Edward C. Daly (DE-17)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ],
+  "notes": "She was at San Diego on 22 May 1943 (Wikipedia, \"USS Edward C. Daly (DE-17)\")."
+}

@@ -199,11 +199,15 @@ const CLEAR: SmokeScreen = { blocks: () => false }
 
 export function smokeScreen(state: SimState, origin: Position): SmokeScreen {
   if (state.smoke.length === 0) return CLEAR
-  const puffs = state.smoke.map(puff => {
+  // Each puff's middle and its reach, one after another: every pair of ships is asked about against them all.
+  const puffs = new Float64Array(state.smoke.length * 3)
+  for (const [index, puff] of state.smoke.entries()) {
     const { position, radiusNmi } = puffAt(puff, state.time)
     const { east, north } = offsetNmi(origin, position)
-    return { x: east, y: north, r: radiusNmi * SMOKE_DENSE }
-  })
+    puffs[index * 3] = east
+    puffs[index * 3 + 1] = north
+    puffs[index * 3 + 2] = radiusNmi * SMOKE_DENSE
+  }
   return {
     blocks: (from, to) => {
       const a = offsetNmi(origin, from)
@@ -211,12 +215,20 @@ export function smokeScreen(state: SimState, origin: Position): SmokeScreen {
       const dx = b.east - a.east
       const dy = b.north - a.north
       const length = dx * dx + dy * dy
-      for (const puff of puffs) {
+      // Most smoke is nowhere near the line: told by the box round each, a hair's breadth over so nothing touching is lost.
+      const [west, east] = a.east < b.east ? [a.east - 1e-6, b.east + 1e-6] : [b.east - 1e-6, a.east + 1e-6]
+      const [south, north] = a.north < b.north ? [a.north - 1e-6, b.north + 1e-6] : [b.north - 1e-6, a.north + 1e-6]
+      for (let index = 0; index < puffs.length; index += 3) {
+        const x = puffs[index] as number
+        const r = puffs[index + 2] as number
+        if (x + r < west || x - r > east) continue
+        const y = puffs[index + 1] as number
+        if (y + r < south || y - r > north) continue
         // The nearest point of the line to the puff's middle.
-        const t = length === 0 ? 0 : Math.max(0, Math.min(1, ((puff.x - a.east) * dx + (puff.y - a.north) * dy) / length))
-        const px = a.east + dx * t - puff.x
-        const py = a.north + dy * t - puff.y
-        if (px * px + py * py <= puff.r * puff.r) return true
+        const t = length === 0 ? 0 : Math.max(0, Math.min(1, ((x - a.east) * dx + (y - a.north) * dy) / length))
+        const px = a.east + dx * t - x
+        const py = a.north + dy * t - y
+        if (px * px + py * py <= r * r) return true
       }
       return false
     },

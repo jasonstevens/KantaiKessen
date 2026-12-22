@@ -1,0 +1,22 @@
+{
+  "name": "Tradewind",
+  "class": "t-class-submarine",
+  "navy": "britain",
+  "commissioned": "1943-10-18",
+  "joins": {
+    "date": "1944-05-13",
+    "base": "trincomalee",
+    "fix": "estimated"
+  },
+  "leaves": "1945-05-31",
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Tradewind (P329)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Vice Admiral Sir Arthur Hezlet, British and Allied Submarine Operations in World War II (the Royal Navy Submarine Museum, rnsubmusfriends.org.uk), chapters 25 and 29 and patrolgrams 24 and 28, read 23 December 2026.",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS TRADEWIND\", read 23 December 2026."
+  ],
+  "notes": "She is given Trincomalee on 13 May 1944, an estimate. Hezlet's chart shows her in harbour from that day. UNSURE: Hezlet's chart of patrols is drawn to the day, but where another record gives a boat's day it is as much as eight days off. She leaves on 31 May 1945: Mason has her go home in May or June 1945, and she was at Fremantle from 8 May (the chart). UNSURE."
+}

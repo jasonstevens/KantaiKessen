@@ -1,0 +1,21 @@
+{
+  "name": "Heyliger",
+  "class": "john-c-butler",
+  "navy": "unitedStates",
+  "commissioned": "1945-03-24",
+  "joins": {
+    "date": "1945-06-19",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "canal": {},
+  "fate": {
+    "kind": "survived",
+    "how": "Sunk as target"
+  },
+  "sources": [
+    "Wikipedia, \"USS Heyliger (DE-510)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Heyliger (DE-510)\"); the day she passed it is worked back from her arrival."
+  ],
+  "notes": "She was at Pearl Harbor on 19 June 1945 (Wikipedia, \"USS Heyliger (DE-510)\")."
+}

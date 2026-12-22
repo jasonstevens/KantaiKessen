@@ -1,0 +1,14 @@
+{
+  "name": "Nautilus",
+  "class": "narwhal",
+  "navy": "unitedStates",
+  "commissioned": "1930-07-01",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS Nautilus (SS-168)\", and the works it cites: commissioning and fate from the article's summary box."
+  ],
+  "notes": "Modernised at Mare Island from July 1941 to April 1942."
+}

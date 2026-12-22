@@ -73,12 +73,18 @@ export function Alerts({ alerts, side, onGoTo, onDismiss, onResume, settings, on
       const drawer = centre.querySelector<HTMLElement>('.log-drawer')
       const under = Math.max(sheet ? sheet.offsetHeight + GAP : 0, drawer ? drawer.offsetHeight : 0)
       element.style.bottom = `${under + GAP}px`
+      // Never past the top of the chart: a stack too tall for what is left scrolls, its latest in view.
+      element.style.maxHeight = `calc(100% - ${under + 2 * GAP}px)`
     }
     stand()
     const watcher = new MutationObserver(stand)
     watcher.observe(centre, { childList: true, subtree: true })
     return () => watcher.disconnect()
   }, [shown])
+  const newest = alerts.at(-1)?.message.id
+  useLayoutEffect(() => {
+    if (stack.current) stack.current.scrollTop = stack.current.scrollHeight
+  }, [newest])
 
   if (!shown) return null
   const latest = alerts.slice(-SHOWN)

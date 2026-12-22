@@ -1,0 +1,16 @@
+{
+  "name": "Hato",
+  "class": "otori",
+  "navy": "japan",
+  "commissioned": "1937-08-07",
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-10-16",
+    "how": "Aircraft of TF 38, east-south-east of Hong Kong"
+  },
+  "sources": [
+    "Wikipedia, \"Ōtori-class torpedo boat\", and the works it cites (read 23 December 2026): completion and fate from its table of the class.",
+    "combinedfleet.com, \"IJN Hato: Tabular Record of Movement\", https://www.combinedfleet.com/hato_t.htm, read 23 December 2026: her movements and her fate."
+  ],
+  "notes": "UNSURE: her radar, if she had one; none was found."
+}

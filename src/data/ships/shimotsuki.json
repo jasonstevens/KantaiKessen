@@ -1,0 +1,28 @@
+{
+  "name": "Shimotsuki",
+  "class": "akizuki",
+  "navy": "japan",
+  "commissioned": "1944-03-31",
+  "joins": {
+    "date": "1944-03-31",
+    "base": "nagasaki",
+    "fix": "recorded"
+  },
+  "sensors": [
+    {
+      "sensor": "ijn-type-21",
+      "from": "1944-03-31"
+    }
+  ],
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-11-25",
+    "how": "Torpedoed by USS Cavalla east-north-east of Singapore"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Shimotsuki\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Shimotsuki: Tabular Record of Movement\", https://www.combinedfleet.com/shimot_t.htm, read 23 December 2026: her movements and her fate.",
+    "Navypedia, https://www.navypedia.org/ships/japan/jap_dd_akitsuki.htm (read through the Internet Archive, 22 December 2026)."
+  ],
+  "notes": "She joins on the day she was completed, at Nagasaki, where her record of movement has her completed. Navypedia: Types 21 and 13 as built, and no Type 22; the data has no Type 13."
+}

@@ -1,0 +1,32 @@
+{
+  "name": "Wasp",
+  "class": "essex",
+  "navy": "unitedStates",
+  "commissioned": "1943-11-24",
+  "joins": {
+    "date": "1944-03-21",
+    "base": "san-diego",
+    "fix": "recorded"
+  },
+  "canal": {},
+  "sensors": [
+    {
+      "sensor": "usn-sk",
+      "from": "1943-11-24"
+    },
+    {
+      "sensor": "usn-sg",
+      "from": "1943-11-24"
+    }
+  ],
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped"
+  },
+  "sources": [
+    "Wikipedia, \"USS Wasp (CV-18)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Her radar is her class's as completed, from the day she commissioned (or the day the set first went to sea, if later): by rule, not from her own record.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Wasp (CV-18)\"); the day she passed it is worked back from her arrival."
+  ],
+  "notes": "She was at San Diego on 21 March 1944 (Wikipedia, \"USS Wasp (CV-18)\")."
+}
