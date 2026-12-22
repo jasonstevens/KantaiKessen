@@ -1418,12 +1418,16 @@ All Claude's.
 18. A base has room for sixty days of what its men and aircraft use, and half as much again (4.6).
 19. A field's stores are one figure: food, bombs and petrol run out together.
 20. A landing away from an islet and from prepared works is out of the coast guns' arc, and the staff knows every gun the
-    record gives an enemy base (4.3).
+    record gives an enemy base (4.3). That holds for a neighbour's guns too, and for the ships as they leave.
+21. A beaten garrison that only holds out inland, however strong, leaves the base working and its captors free to go on,
+    all but half as many again as it is believed to be worth (4.10).
+22. A base being fought for is sent supply convoys, unless its beaches are under fire or the enemy holds the day there.
 
 ## 13. Sources
 
 Wikipedia's articles in English, read on 22 December 2026 as plain-text extracts through the site's own interface;
-no figure was taken from a search result or from memory without saying so. The titles:
+no figure was taken from a search result or from memory without saying so ("Metro Manila", "Lingayen", "Penang Island",
+"Subic Bay" and "Battle of Tarakan (1945)", for the ground, on 23 December). The titles:
 
 "Battle for Henderson Field"; "Battle of Attu"; "Battle of Corregidor"; "Battle of Iwo Jima"; "Battle of Okinawa";
 "Battle of Saipan"; "Battle of Tarawa"; "Battle of Tinian"; "Battle of Wake Island"; "Guadalcanal campaign";
