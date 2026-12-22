@@ -71,6 +71,8 @@ export const NEED: Record<Risk, number> = { high: 0.67, low: 1.5, medium: 1 }
 export const HOURS_UNDER_AIR: Record<Risk, number> = { high: 8, low: 2, medium: 5 }
 /** A field with this many fighters that reach a place holds the air there as far as the staff is concerned. */
 export const OWN_COVER_FIGHTERS = 12
+/** But not against many times their number: there must be this many for each aircraft he is believed to have in reach. */
+const COVER_FOR_EACH = 0.25
 /** And fields with fewer aircraft than this between them, by what he has been seen to have, don't hold the day over a place. */
 export const HOLDS_THE_DAY = 12
 const TRANSPORTS: ReadonlySet<ShipType> = new Set(['cargoShip', 'oiler', 'transport'])
@@ -100,10 +102,10 @@ export function addTypes(...all: Types[]): Types {
 }
 
 /**
- * Whether a side's own fighters cover a place: enough of them at fields near it, or whose aircraft have the radius to
+ * Whether a side's own fighters cover a place against so many aircraft: enough of them at fields near it, or whose aircraft have the radius to
  * reach it, as those of Formosa had over Luzon.
  */
-export function coveredByFighters(state: SimState, world: World, side: Side, at: Position, within = Infinity): boolean {
+export function coveredByFighters(state: SimState, world: World, side: Side, at: Position, within = Infinity, against = 0): boolean {
   let fighters = 0
   for (const squadron of state.squadrons) {
     if (squadron.side !== side || !('baseId' in squadron.home) || squadron.strength <= 0) continue
@@ -111,7 +113,7 @@ export function coveredByFighters(state: SimState, world: World, side: Side, at:
     const field = world.data.bases[squadron.home.baseId]?.position
     if (aircraft?.role === 'fighter' && field && distanceNmi(field, at) <= Math.min(within, Math.max(DAY_DANGER_NMI, aircraft.radiusNmi))) fighters += squadron.strength
   }
-  return fighters >= OWN_COVER_FIGHTERS
+  return fighters >= Math.max(OWN_COVER_FIGHTERS, against * COVER_FOR_EACH)
 }
 
 /** Whether an aircraft can sink ships under way: a dive bomber, or one that drops torpedoes. */
@@ -205,12 +207,13 @@ export function weigh(state: SimState, world: World, proposal: Proposal): Weighi
   // His ships would be under the side's own aircraft too, by the same measure as his carriers' are counted.
   const strikers = meeting.length > 0 && daylight > 0 ? strikeAircraftNear(state, world, side, at) : 0
   const ourAir = (strikers * STRIKE_WORTH * daylight) / CARRIER_DAY_HOURS
-  const ships = worthOf(proposal.ships)
+  // Merchantmen don't fight, however many go: they count as one.
+  const ships = worthOf(Object.fromEntries(Object.entries(proposal.ships).map(([type, count]) => [type, TRANSPORTS.has(type as ShipType) ? Math.min(1, count) : count])))
   const ours = ships + ourAir
   const theirs = meeting.reduce((sum, each) => sum + each.worth, 0)
   const aircraft = fields.reduce((sum, field) => sum + (near.has(field.base.id) ? field.aircraft : 0), 0)
   const enough = ours >= theirs * NEED[risk]
-  const covered = aircraft < HOLDS_THE_DAY || (proposal.carrierAircraft ?? 0) >= aircraft || coveredByFighters(state, world, side, at)
+  const covered = aircraft < HOLDS_THE_DAY || (proposal.carrierAircraft ?? 0) >= aircraft || coveredByFighters(state, world, side, at, Infinity, aircraft)
   const lift = (Object.keys(proposal.ships) as ShipType[]).some(type => TRANSPORTS.has(type) && (proposal.ships[type] as number) > 0)
   const underAir = covered || daylightHours <= (lift ? 0 : HOURS_UNDER_AIR[risk])
   const go = enough && underAir

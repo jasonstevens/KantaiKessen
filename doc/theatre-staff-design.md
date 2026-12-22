@@ -1118,6 +1118,19 @@ idle there. Now it also serves the base a relief or builders would come from, as
 what a base has over from its own men's need. A base that may not send its men is not sent ships for them. And builders
 go as a party out of a division (`expedition`, `detach`), where the whole formation, or none, went before.
 
+The ships themselves were lost in the first weeks: in one war 97 of the Allies' 134 by day 60, 39 of them in one relief of
+Kota Bharu ordered on the opening day and 18 sent empty to Subic Bay under Japan's torpedo bombers. So, for both sides
+(Claude's calls):
+
+- Empty troopships are weighed as a troop movement without escort is, and stay where they are if it is not a go.
+- Builders for a base nobody fights for are weighed too, with their escort alone; they went unweighed before.
+- Men on their way to a base of the side's are weighed again every six hours until they are within 170 miles of it, by what
+  is then believed and with the force as it is, and turn back if it is no longer a go (`reliefStopped`). One the player has
+  ordered goes on. Landings are not weighed again: they sail with their covering forces for a place the enemy holds.
+- Merchantmen count as one in a force's worth, however many go: 39 steamers had stood for 23.
+- A dozen fighters were cover against any number of aircraft. Now there must also be one for each four the enemy is
+  believed to have in reach (`COVER_FOR_EACH`; judgement).
+
 ### 3.8 Bombardment
 
 Files: `src/sim/combat/bombard.ts` with tests; `ai/contest.ts`; `command.ts`; `unit/taskForce.ts`;

@@ -83,6 +83,12 @@ describe('weighing an operation', () => {
     }
   })
 
+  it('counts any number of merchantmen as one', () => {
+    const state = quiet()
+    const worth = (cargoShip: number): number => weigh(state, world, proposal(24, { ships: { cargoShip, destroyer: 4 } })).ours
+    expect(worth(40)).toBe(worth(1))
+  })
+
   it('counts carriers for nothing against a force there only in the dark', () => {
     const state = quiet()
     state.estimates.allies.groups = [group(destination(GUADALCANAL, 300, 60), { fleetCarrier: 2 })]
@@ -105,6 +111,12 @@ describe('weighing an operation', () => {
     state.squadrons = [{ ...fighter, home: { baseId: 'tulagi' }, strength: 12 }]
     expect(weigh(state, world, landing).go).toBe(true)
     state.squadrons[0]!.strength = 11
+    expect(weigh(state, world, landing).go).toBe(false)
+    // Nor is a dozen cover against more than four times as many.
+    state.squadrons[0]!.strength = 12
+    state.estimates.allies.fields.guadalcanal!.aircraft = 48
+    expect(weigh(state, world, landing).go).toBe(true)
+    state.estimates.allies.fields.guadalcanal!.aircraft = 49
     expect(weigh(state, world, landing).go).toBe(false)
     // Fewer than a dozen aircraft do not hold the day, and stop nobody.
     state.squadrons = []

@@ -288,6 +288,25 @@ describe('troopships', () => {
     expect(state.taskForces.filter(each => each.side === 'allies' && each.name === 'Transports for Nouméa').map(each => each.mission)).toEqual([{ kind: 'retire', base: 'noumea' }])
   })
 
+  it('stay where they are while heavy enemy ships are believed off where they would go', () => {
+    const state = building()
+    state.estimates.allies.groups = [{ at: { ...world.data.bases.noumea!.position }, types: { heavyCruiser: 4 }, asOf: state.time, from: 'contact' }]
+    dayOfTheatre(state, world)
+    expect(state.taskForces.filter(each => each.side === 'allies' && each.name.startsWith('Transports for'))).toEqual([])
+  })
+
+  it('turn back with men aboard when what is believed off the base has changed', () => {
+    const state = building()
+    baseOf(state, 'noumea').shipping = { 'attack-transport': 4 }
+    dayOfTheatre(state, world)
+    const [party] = missionsOf(state, 'allies').filter(each => each.mission!.kind === 'reinforce')
+    hourOfMissions(state, world)
+    expect(party!.mission!.kind).toBe('reinforce')
+    state.estimates.allies.groups = [{ at: { ...world.data.bases.efate!.position }, types: { heavyCruiser: 4 }, asOf: state.time, from: 'contact' }]
+    hourOfMissions(state, world)
+    expect(party!.mission).toEqual({ kind: 'retire', base: 'noumea' })
+  })
+
   it('take as many of a division as there are ships for, if they are enough', () => {
     const state = building()
     const port = baseOf(state, 'noumea')

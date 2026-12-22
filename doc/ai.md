@@ -233,9 +233,11 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
     the nearest with the oil. Kiska, five miles off, is no place for a fleet; Saigon is.
   - Troopships are sent to the bases a landing would be staged from (those within 1,500 nautical miles of an
     aim that have men to spare), and to those a relief, builders or a planned move would come from, where there are too
-    few to carry the men, from the nearest base with more than its own men want; two forces a day.
+    few to carry the men, from the nearest base with more than its own men want; two forces a day. They go only where a
+    troop movement with no escort could.
   - A base with the enemy ashore is sent men from the nearest base that can spare them ("relief force"), and one with a
-    strip to build and fewer than 500 men a party of builders, out of a division if there is nothing smaller.
+    strip to build and fewer than 500 men a party of builders, out of a division if there is nothing smaller. Both are
+    weighed before they sail, and again every six hours until they are near; they turn back if it is no longer a go.
   - Landings are launched on what is due: no more than eight on at once (one going in by night counts from its first
     run) and three begun in a day. The staging
     base is the nearest with the troops and the lift; it sends two and a half times the estimate (at those
