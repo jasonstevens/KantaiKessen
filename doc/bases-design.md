@@ -633,8 +633,8 @@ with aircraft on the field.
 number of convoys. An anchorage's dump held 2,250 tons whatever flew from it, what a convoy brought above that was
 lost, and the staff reckoned a base's wants by its men alone. So a base now has room for sixty days of what its men and
 aircraft use, and half as much again, and the staff asks for that (`keptFor`, `suppliesRoom`). An anchorage with aircraft
-and no garrison, which the staff never supplied at all, is now supplied too. The same war then has 0.7% (all at Guadalcanal,
-17% of the squadrons' days there) and none, inside the one in ten asked for, so the step stays.
+and no garrison, which the staff never supplied at all, is now supplied too. The same war then has 1.6% (Allies)
+and none (Japan), nearly all of it at Guadalcanal, where a fight goes on; that is inside the one in ten asked for, so the step stays.
 
 ### 4.7 Fields built by date
 
@@ -1262,6 +1262,10 @@ in them is one member a line in name order.
 Each step ends with `npm run typecheck`, `npm run lint` and `npm test` passing and the game playable, carries its
 own part of the interface (4.12) so the player sees what the war now models, and brings its docs up to date. A step
 that changes the state's shape raises `STATE_FORMAT`.
+
+Built 22 December 2026 on the branch `bases-build`, steps 4 and 5 together. The last column is whether the step changed the
+state's shape; one raise of `STATE_FORMAT`, to 37, covers them all. Step 10's measures are in `verification.md`, "Bases":
+one seed of the first war and of the third, and 150 days of the second.
 
 | Step | What | Sections | Needs | State |
 | --- | --- | --- | --- | --- |

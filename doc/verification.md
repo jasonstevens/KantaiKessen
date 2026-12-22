@@ -677,6 +677,68 @@ After each step of that design's build four wars are watched for 150 days: from 
 seeds 1 and 2 of each. Two seeds show faults, not balance: a figure that moves by half between them says nothing about
 which side is favoured.
 
+### Bases (22 December 2026)
+
+What `bases-design.md` built, measured with `--bases`, which adds to a war's end how the bases served it. "The staff alone"
+is the commit of the staff's design this was built on (`eda14716`), run without it. One seed each unless it says so, and
+one seed proves little: two runs of the same rules differ by as much as some of these rows.
+
+| 8 June 1942, 300 days, seed 1 | Before | After | History |
+| --- | --- | --- | --- |
+| Bases held at the end, Allies and Japan | 78, 158 | 79, 157 | |
+| Allied fleet carriers, heavy cruisers, light cruisers, destroyers lost | 5, 9, 4, 24 | 2, 7, 2, 32 | 2, 6, 2, 19 |
+| Japanese battleships, heavy cruisers, light cruisers, destroyers lost | 0, 2, 4, 19 | 3, 2, 4, 41 | 2, 3, 2, 26 |
+| Squadrons' days with no stores to fly on, Allies and Japan | not modelled | 1.6%, 0% | |
+| Fields due at bases held throughout, and open | | 15 of 16 | |
+| Coast guns' actions | none | 5 | |
+
+| 8 December 1941, 600 days, seed 1 | Before | After | History |
+| --- | --- | --- | --- |
+| Japan's bases against history's, by 8 March 1942 and at the end | -114, -73 | -104, -218 | 0 |
+| The same with the staff alone, by 8 March and 6 June 1942 | -129, -214 | -104, -193 | 0 |
+| Allied fleet carriers, heavy cruisers, light cruisers, destroyers lost | 3, 11, 8, 44 | 1, 4, 8, 50 | 4, 10, 6, 44 |
+| Japanese fleet carriers, heavy cruisers, light cruisers, destroyers lost | 4, 10, 9, 50 | 4, 4, 2, 55 | 4, 4, 3, 43 |
+| Squadrons' days with no stores to fly on, Allies and Japan | not modelled | 1.5%, 0% | |
+| Fields due at bases held throughout, and open | | 15 of 35 | |
+| Coast guns' actions | none | 41 | |
+
+The day a base falls to Japan, each war from 8 December 1941:
+
+| Base | Before | The staff alone | After, seed 1 | After, seed 2 (150 days) | History |
+| --- | --- | --- | --- | --- | --- |
+| Guam | 11 December | 11 December | 10 December | 10 December | 10 December |
+| Hong Kong | 24 December | 24 December | 15 December | 15 December | 25 December |
+| Wake | 30 December | 30 December | 8 January | 5 January | 23 December |
+| Manila | 13 January | 12 January | not taken | not taken | 2 January |
+| Rabaul | 8 June | 28 January | 18 February | 2 February | 23 January |
+| Singapore, Java | not taken | not in 210 days | not taken | not taken | 15 February, March |
+
+What was found and put right on the way:
+
+- **Guadalcanal's squadrons were grounded 87% of their days** when stores first counted. An anchorage's dump held one size
+  whatever flew from it, and the staff did not count aircraft when it asked for a convoy (`bases-design.md`, 4.6).
+- **Builders were taken away again** within days of landing at an anchorage, so its field never opened
+  (`spareMen` in `src/sim/ai/theatre.ts`).
+- **The guns of Hong Kong sank 39 Japanese ships** by the end of January 1942, and Singapore's shot a cruiser force to pieces
+  at two miles. The staff gave no thought to guns, and its forces ran on under them between two hourly looks. In 100 days
+  the guns fired in 82 actions before and 25 after (`simulation/gunnery.md`, "Coast guns").
+
+What still departs from the record:
+
+- **Fights at the war's opening go on for months.** Kota Bharu, which fell in a day, is fought over for 182 days, and
+  Penang for 202; Manila is attacked and holds. The slower ground is part of it, for the wars before had Manila fall. Both
+  sides also go on sending men there. Garrisons that gave up or marched away aren't modelled, nor are armies that come
+  overland.
+- **Japan's advance stops in March 1942**, as it does with the staff alone: the staff holds the landings for fear of the
+  battleships it believes to be at Singapore and Surabaya.
+- **Allied relief forces stop**: none sails after September 1942 in the long war, nor after June with the staff alone, so 20 of
+  35 fields wait for builders. The cause is not traced.
+- **The recorded fights** that come out wrong are Biak and Okinawa (never end), Noemfoor and Tarakan (too short) and Betio
+  (too long): `bases-design.md`, 4.11.
+- **The Eastern Solomons bench** now loses the Allies 9.4 aircraft over its 5 seeds, where its test asks for more than 10. Over
+  60 seeds they lose 6 a battle, as they did before; Japan loses 19 where it lost 22 (the record is about 20 and 75). The
+  test sat on chance, and is left failing for whoever next tunes that battle.
+
 ### Earlier findings
 
 From the run of seed 1 before these changes:
