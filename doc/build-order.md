@@ -386,7 +386,7 @@ this list when it is fixed.
   patrols, strikes and raids, the flight deck cycle, interception, anti-aircraft fire, bombs and air torpedoes
   through the damage model, airfields, an air staff, the "Air operations" and "Flight deck" panels and aircraft on
   the chart (`doc/simulation/air.md`, which lists what is not built; `doc/interface.md`). Four air benches
-  (`doc/verification.md`). All the aircraft and air group data is from memory and flagged
+  (`doc/verification.md`). The air group data is from memory and flagged; the aircraft were sourced on 22 December 2026
   (`doc/data/sources.md`, "Aircraft and air groups").
   - **Strikes drawn (12 December 2026).** The user's call, of the concept "Strikes take off, form up, fly out and
     attack, with flak bursts and fighters, as a scene you can watch or skip": "C3 is a big yes, it's high
