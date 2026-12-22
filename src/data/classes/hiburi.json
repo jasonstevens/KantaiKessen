@@ -5,7 +5,7 @@
   "asOf": "1944-06-27",
   "displacement": {
     "standardTons": 940,
-    "fullLoadTons": 1020
+    "fullLoadTons": 1052
   },
   "dimensions": {
     "lengthM": 78.8,
@@ -20,7 +20,7 @@
     "diesel": true
   },
   "fuel": {
-    "tons": 120,
+    "tons": 134,
     "enduranceNmi": 5000,
     "atKnots": 16
   },
@@ -74,8 +74,8 @@
   },
   "crew": 150,
   "sources": [
-    "Wikipedia, \"Hiburi-class escort ship\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia (Japanese), \"日振型海防艦\", and the works it cites (read 22 December 2026): 940 tons standard, 78.8 m, 9.1 m beam, two diesels, 4,200 bhp, 19.5 knots, 5,000 nmi at 16 knots, 150 men; one single and one twin 12 cm, two triple 25 mm.",
+    "US Naval Technical Mission to Japan, report S-01-3, \"Characteristics of Japanese Naval Vessels, Article 3: Surface Warship Hull Design\" (1946), pp. 49, 51-52 (fischer-tropsch.org, read 22 December 2026): Mikura: 1,052 tons full load, 78.77 m, draught 2.95 m on trial, 4,288 bhp, 19.7 knots, 133.9 tons of oil; one single and one twin 12 cm."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "The Mikura class's hull with the Ukuru class's fittings. Full load and fuel are the Mikura class's. A diesel ship, so boilers and boiler rooms here are her engines and engine rooms; two engines in one room is assumed (UNSURE). Gun stations are judged from the class's profile, not measured from plans. Unarmoured."
 }

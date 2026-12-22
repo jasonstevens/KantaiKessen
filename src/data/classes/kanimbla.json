@@ -8,8 +8,8 @@
     "fullLoadTons": 14000
   },
   "dimensions": {
-    "lengthM": 147,
-    "beamM": 20.1,
+    "lengthM": 142.9,
+    "beamM": 20.2,
     "draughtM": 7.4
   },
   "machinery": {
@@ -63,8 +63,7 @@
   },
   "crew": 345,
   "sources": [
-    "Wikipedia, \"HMAS Kanimbla (C78)\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia, \"HMAS Kanimbla (C78)\" (read 22 December 2026): 468.8 ft by 66.3 ft, 24.4 ft; 10,985 gross tons; diesels, 10,000 hp, two shafts; 19 knots; seven 6 in and two 3 in; 345 men."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "A motor liner. UNSURE, not found: the displacement, the oil, the endurance, and the seaplane, which the article gives to her sister in service Westralia and not to her. UNSURE, not found: the boiler and engine rooms."
 }

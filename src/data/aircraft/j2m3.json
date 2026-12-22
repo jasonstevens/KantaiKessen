@@ -7,8 +7,8 @@
   "crew": 1,
   "cruiseKnots": 190,
   "maxKnots": 317,
-  "rangeNmi": 570,
-  "radiusNmi": 200,
+  "rangeNmi": 582,
+  "radiusNmi": 220,
   "fixedGuns": [
     {
       "calibreMm": 20,
@@ -16,11 +16,12 @@
     }
   ],
   "flexibleGuns": 0,
-  "armour": true,
-  "selfSealingTanks": true,
-  "airCombat": 8,
+  "armour": false,
+  "selfSealingTanks": false,
+  "airCombat": 8.5,
   "sources": [
-    "Figures as remembered from R. J. Francillon, Japanese Aircraft of the Pacific War (1970); not held against the book in this session."
+    "J. P. J. Matsuura, \"J2M\", Imperial Japanese Navy aircraft pages, technical data (credited there to R. J. Francillon, Japanese Aircraft of the Pacific War, 1979): combinedfleet.com/ijna/j2m.htm",
+    "Technical Air Intelligence Center, TAIC Manual No. 1, Japanese Aircraft Performance and Characteristics (1944-45), sheets 105B (Jack 21): archive.org, item \"japanese-aircraft-performance-characteristics-taic-manual\"."
   ],
-  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't. \"from\" is when it reached units in this theatre, to the month, also from memory."
+  "notes": "UNSURE, still from memory: the day it entered service. Radius: three-eighths of its range (582 on normal fuel, TAIC). The TAIC sheet found no armour or tank protection. \"airCombat\" is worked out by the formula in doc/data/sources.md."
 }

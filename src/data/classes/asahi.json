@@ -19,13 +19,13 @@
     "maxSpeedKnots": 12
   },
   "fuel": {
-    "tons": 1500,
+    "tons": 1549,
     "enduranceNmi": 4000,
     "atKnots": 10
   },
   "armour": {
-    "belt": 229,
-    "deck": 64,
+    "belt": 0,
+    "deck": 0,
     "turretFace": 0,
     "barbette": 0,
     "conningTower": 0
@@ -46,8 +46,9 @@
   },
   "crew": 286,
   "sources": [
-    "Wikipedia, \"Japanese battleship Asahi\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia, \"Japanese battleship Asahi\", and the works it cites (read 22 December 2026): 11,441 long tons after losing her guns and armour, limited to 12 knots, her 25 boilers replaced by four Kampon boilers in 1926-27; two vertical triple-expansion engines, 15,000 ihp.",
+    "Wikipedia (Japanese), \"朝日 (戦艦)\", and the works it cites (read 22 December 2026): guns and armour removed under the Washington Treaty in 1923; 129.62 m, 22.92 m beam, draught 8.31 m, 1,549 tons of coal; a repair ship from August 1937, 12 knots, planned complement 286.",
+    "combinedfleet.com, \"IJN Asahi: Tabular Record of Movement\" (Asahi_t.htm, read 22 December 2026): 11,441 tons after disarming."
   ],
-  "notes": "The battleship of 1900, disarmed and a repair ship since 1937. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "The battleship of 1900, disarmed and a repair ship since 1937. She had no armour left: the entry gave her a 229 mm belt before. Draught, coal and horsepower are the battleship's, too high for the ship of 1941; the full load and the endurance have no source read (UNSURE). Boiler and engine rooms are not in the sources read (UNSURE)."
 }

@@ -8,9 +8,9 @@
     "fullLoadTons": 16700
   },
   "dimensions": {
-    "lengthM": 215.6,
-    "beamM": 19.6,
-    "draughtM": 6.7
+    "lengthM": 215.65,
+    "beamM": 19.58,
+    "draughtM": 6.64
   },
   "machinery": {
     "shaftHorsepower": 52000,
@@ -19,7 +19,7 @@
     "maxSpeedKnots": 26.5
   },
   "fuel": {
-    "tons": 2900,
+    "tons": 2400,
     "enduranceNmi": 8000,
     "atKnots": 18
   },
@@ -31,11 +31,11 @@
     "conningTower": 0
   },
   "layout": {
-    "boilerRooms": 2,
+    "boilerRooms": 4,
     "engineRooms": 2,
     "unitMachinery": false,
     "torpedoDefenceDepthM": 0,
-    "centrelineBulkhead": false
+    "centrelineBulkhead": true
   },
   "main": [],
   "batteries": [
@@ -67,8 +67,9 @@
   },
   "crew": 989,
   "sources": [
-    "Wikipedia, \"Japanese aircraft carrier Ryūhō\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia (Japanese), \"龍鳳 (空母)\", and the works it cites (read 22 December 2026): 215.65 m, waterline beam 19.58 m, draught 6.64 m, 52,000 shp, four boilers, 26.5 knots designed, 2,400 tons of oil (2,906 at the end of the war), 8,000 nmi at 18 knots; as converted four twin 12.7 cm and ten triple 25 mm; flight deck 185 x 23 m, two lifts.",
+    "Navypedia (navypedia.org), \"RYUHO light aircraft carrier (1935 / 1942)\" (navypedia.org/ships/japan/jap_cv_ryuho.htm, from the Internet Archive's copy, read 22 December 2026): 13,360 tons standard and 16,700 full load, complement 989, 31 aircraft, one hangar; decks over the machinery no more than 13 mm; \"absence of any protection\"; four single 25 mm and a radar added in 1943, 19 singles in August 1944.",
+    "US Naval Technical Mission to Japan, report S-01-2, \"Characteristics of Japanese Naval Vessels, Article 2: Surface Warship Machinery Design\" (1945), pp. 8-10 (fischer-tropsch.org, read 22 December 2026): all boilers forward and all engines aft, a centreline bulkhead in practically all machinery spaces of cruisers and above, one main engine to an engine room, and in carriers one boiler to a fireroom."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "As converted, November 1942. Bulges were fitted in 1936-37 for stability and no depth is given: torpedo defence is 0. The boiler and engine rooms follow the mission's general statement for carriers, not a plan of her own (UNSURE)."
 }

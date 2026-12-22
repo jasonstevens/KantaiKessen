@@ -1,8 +1,7 @@
 import { type CSSProperties, useState } from 'react'
-import { formatTime } from '../../sim/core/clock.ts'
 import type { ScenarioChoice, WhatIfChoice } from '../../worker/protocol.ts'
-import { SavesList } from '../save/SavesList.tsx'
-import type { SaveSummary } from '../save/saves.ts'
+import { type SaveSummary, nameAndDay, saveTitle } from '../../worker/saves.ts'
+import { type SavesActions, SavesList } from '../save/SavesList.tsx'
 import { Logo } from '../shell/Logo.tsx'
 import { WarChoice, type WarChosen, WhatIfToggle, orderedScenarios } from './WarChoice.tsx'
 import { FrontPhotos } from './FrontPhotos.tsx'
@@ -24,11 +23,10 @@ const CHOICES = [
 ] as const
 type Choice = (typeof CHOICES)[number]['id']
 
-interface SetupScreenProps {
+interface SetupScreenProps extends SavesActions {
   scenarios: readonly ScenarioChoice[]
   whatIfs: readonly WhatIfChoice[]
   onStart: (chosen: WarChosen) => void
-  onLoad: (save: SaveSummary) => Promise<void>
   onGallery: () => void
 }
 
@@ -37,7 +35,7 @@ interface SetupScreenProps {
  * menu at the lower left. "Continue" loads the newest save; the rest each show what they hold in one slot below the
  * menu, the same size whichever is chosen.
  */
-export function SetupScreen({ scenarios, whatIfs, onStart, onLoad, onGallery }: SetupScreenProps) {
+export function SetupScreen({ scenarios, whatIfs, onStart, onLoad, onToFile, onFromFile, onGallery }: SetupScreenProps) {
   const [chosen, setChosen] = useState<WarChosen>()
   const [choice, setChoice] = useState<Choice>('new')
   const [saves, setSaves] = useState<SaveSummary[]>()
@@ -66,7 +64,7 @@ export function SetupScreen({ scenarios, whatIfs, onStart, onLoad, onGallery }: 
             }}
           >
             Continue
-            <small>{continueError ?? (latest ? `${latest.name} · ${formatTime(latest.warTime).split(',')[0]}` : 'No saved game yet')}</small>
+            <small>{continueError ?? (latest ? nameAndDay(saveTitle(latest), latest.warTime) : 'No saved game yet')}</small>
           </button>
           <div role="tablist" aria-label="Front page" aria-orientation="vertical">
             {CHOICES.map(each => (
@@ -106,7 +104,7 @@ export function SetupScreen({ scenarios, whatIfs, onStart, onLoad, onGallery }: 
               </form>
             </div>
             <div id="front-panel-saves" role="tabpanel" aria-labelledby="front-tab-saves" className="front-saves" hidden={choice !== 'saves'}>
-              <SavesList onLoad={onLoad} onList={setSaves} compact />
+              <SavesList onLoad={onLoad} onToFile={onToFile} onFromFile={onFromFile} onList={setSaves} compact />
             </div>
             <div id="front-panel-gallery" role="tabpanel" aria-labelledby="front-tab-gallery" hidden={choice !== 'gallery'}>
               <button type="button" className="setup-gallery" onClick={onGallery}>

@@ -42,7 +42,7 @@
       "name": "A",
       "gun": "rnln-15cm-50-no-9",
       "barrels": 2,
-      "station": 0.2,
+      "station": 0.202,
       "side": "centre",
       "superfiring": false,
       "maxElevationDegrees": 60
@@ -51,7 +51,7 @@
       "name": "B",
       "gun": "rnln-15cm-50-no-9",
       "barrels": 1,
-      "station": 0.27,
+      "station": 0.252,
       "side": "centre",
       "superfiring": true,
       "maxElevationDegrees": 60
@@ -60,7 +60,7 @@
       "name": "X",
       "gun": "rnln-15cm-50-no-9",
       "barrels": 2,
-      "station": 0.7,
+      "station": 0.738,
       "side": "centre",
       "superfiring": true,
       "maxElevationDegrees": 60
@@ -69,7 +69,7 @@
       "name": "Y",
       "gun": "rnln-15cm-50-no-9",
       "barrels": 2,
-      "station": 0.78,
+      "station": 0.825,
       "side": "centre",
       "superfiring": false,
       "maxElevationDegrees": 60
@@ -106,5 +106,5 @@
     "netherlandsnavy.nl, \"De Ruyter-class\" (Wayback Machine copy of 9 December 2026): \"10 x 40 mm Bofors L/60 No.3\", \"8 x .50 MG\".",
     "US Navy photograph NH 80901 (1939), her anti-aircraft platform looking aft: the director in the middle, twin Bofors either side, four in view."
   ],
-  "notes": "Seven 15 cm guns: three twin turrets and a single shielded No. 10 gun firing over the forward turret. The five twin Bofors, with their own directors, were grouped together on the raised platform of the after superstructure (Navypedia, netherlandsnavy.nl, Wikipedia), round the Hazemeyer director: the US Navy's photograph of 1939 (NH 80901) shows two pairs abreast either side of it, and the fifth stood on the centre line abaft it, hidden in that view (UNSURE in its exact seat). Her eight 0.5-inch machine guns in four twin mounts (Navypedia; netherlandsnavy.nl gives eight); where they stood no source found says. Navypedia records no change to her fit between 1936 and her loss. Stations along the hull are judged from profile drawings. The depth of torpedo protection and the count of machinery rooms are as near as the published plans and descriptions allow and should be read as approximate."
+  "notes": "Seven 15 cm guns: three twin turrets and a single shielded No. 10 gun firing over the forward turret. The five twin Bofors, with their own directors, were grouped together on the raised platform of the after superstructure (Navypedia, netherlandsnavy.nl, Wikipedia), round the Hazemeyer director: the US Navy's photograph of 1939 (NH 80901) shows two pairs abreast either side of it, and the fifth stood on the centre line abaft it, hidden in that view (UNSURE in its exact seat). Her eight 0.5-inch machine guns in four twin mounts (Navypedia; netherlandsnavy.nl gives eight); where they stood no source found says. Navypedia records no change to her fit between 1936 and her loss. Turret stations are measured from the plan traced for the class (art/plans/README.md). The depth of torpedo protection and the count of machinery rooms are as near as the published plans and descriptions allow and should be read as approximate."
 }

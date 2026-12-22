@@ -85,7 +85,7 @@ export const gunSchema = z.strictObject({
   /** The published greatest range and the elevation it was reached at, which the generated trajectory is fitted to. */
   maxRange: z.strictObject({ yards: z.number().positive(), elevationDegrees: z.number().positive() }),
   /** Lines of the published range table, where one is on record. */
-  published: z.array(publishedRange).default([]),
+  published: z.array(publishedRange),
   ...sourced,
 })
 
@@ -143,7 +143,7 @@ export const torpedoSchema = z.strictObject({
   /** How plainly its track showed. */
   wake: z.enum(['faint', 'visible']),
   /** Recorded faults and when each was put right, e.g. the Mark 14's depth keeping. */
-  faults: z.array(z.strictObject({ fault: z.string().min(1), until: date.optional() })).default([]),
+  faults: z.array(z.strictObject({ fault: z.string().min(1), until: date.optional() })),
   ...sourced,
 })
 

@@ -4,7 +4,7 @@
   "type": "escort",
   "asOf": "1941-12-08",
   "displacement": {
-    "standardTons": 650,
+    "standardTons": 733,
     "fullLoadTons": 1025
   },
   "dimensions": {
@@ -42,7 +42,7 @@
       "name": "1",
       "gun": "rn-4in-45-mark-v",
       "barrels": 1,
-      "station": 0.2,
+      "station": 0.222,
       "side": "centre",
       "superfiring": false,
       "maxElevationDegrees": 60
@@ -64,8 +64,7 @@
   },
   "crew": 85,
   "sources": [
-    "Wikipedia, \"Bathurst-class corvette\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia, \"Bathurst-class corvette\", \"HMAS Bathurst (J158)\" (read 22 December 2026): 733 tons standard and 1,025 at full war load; 186 ft by 31 ft, 8 ft 6 in; triple-expansion engines on two shafts, 15 knots at 1,750 hp; one 4 in or 12-pounder, two or three 20 mm, a 40 mm later in place of one; 85 men."
   ],
-  "notes": "A minesweeping corvette. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "A minesweeping corvette. The gun's station is measured from the plan traced for the class (art/plans/README.md). UNSURE, not found: 140 tons of oil, 2,640 nmi at 10 knots, two boilers in one room and one engine room."
 }

@@ -8,9 +8,9 @@
     "fullLoadTons": 2020
   },
   "dimensions": {
-    "lengthM": 91.9,
+    "lengthM": 91.8,
     "beamM": 11.1,
-    "draughtM": 2.7
+    "draughtM": 4.0
   },
   "machinery": {
     "shaftHorsepower": 5500,
@@ -20,7 +20,7 @@
   },
   "fuel": {
     "tons": 500,
-    "enduranceNmi": 7200,
+    "enduranceNmi": 5180,
     "atKnots": 12
   },
   "armour": {
@@ -59,15 +59,8 @@
   ],
   "batteries": [
     {
-      "gun": "rn-40mm-56-bofors",
-      "mounts": 3,
-      "barrels": 1,
-      "placing": "centreline",
-      "antiAircraft": true
-    },
-    {
       "gun": "rn-20mm-70-oerlikon",
-      "mounts": 4,
+      "mounts": 8,
       "barrels": 1,
       "placing": "sides",
       "antiAircraft": true
@@ -80,8 +73,7 @@
   },
   "crew": 140,
   "sources": [
-    "Wikipedia, \"River-class frigate\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia, \"River-class frigate\" (read 22 December 2026): the Australian ships 1,420 tons and 2,020 deep; 301 ft 3 in by 36 ft 6 in, 13 ft deep; 5,500 ihp on two shafts, two boilers, 20 knots; 500 tons of oil, 5,180 nmi at 12 knots; two single 4 in, eight single 20 mm, later three single 40 mm and four 20 mm in twin mounts; 140 men."
   ],
-  "notes": "A frigate. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "A frigate. The light guns are the first fit; the article does not date the change. UNSURE, not found: the engine and boiler rooms, and the gun stations, judged from her profile."
 }

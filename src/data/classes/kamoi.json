@@ -8,9 +8,9 @@
     "fullLoadTons": 19550
   },
   "dimensions": {
-    "lengthM": 149,
+    "lengthM": 151.8,
     "beamM": 20.4,
-    "draughtM": 8.4
+    "draughtM": 8.5
   },
   "machinery": {
     "shaftHorsepower": 8000,
@@ -19,9 +19,9 @@
     "maxSpeedKnots": 15
   },
   "fuel": {
-    "tons": 2500,
-    "enduranceNmi": 10000,
-    "atKnots": 10
+    "tons": 2542,
+    "enduranceNmi": 8000,
+    "atKnots": 7
   },
   "armour": {
     "belt": 0,
@@ -44,11 +44,11 @@
       "mounts": 2,
       "barrels": 1,
       "placing": "centreline",
-      "antiAircraft": false
+      "antiAircraft": true
     },
     {
       "gun": "ijn-8cm-40-3rd-year-type",
-      "mounts": 2,
+      "mounts": 1,
       "barrels": 1,
       "placing": "centreline",
       "antiAircraft": true
@@ -56,14 +56,13 @@
   ],
   "torpedoes": [],
   "aircraft": {
-    "carried": 12,
-    "catapults": 0,
-    "floatplane": "e8n2"
+    "carried": 0,
+    "catapults": 0
   },
-  "crew": 680,
+  "crew": 324,
   "sources": [
-    "Wikipedia, \"Japanese seaplane tender Kamoi\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia (Japanese), \"神威 (水上機母艦)\", and the works it cites (read 22 December 2026): 19,550 tons full load, 498 ft (151.8 m), 67 ft beam, draught 28 ft, turbo-electric, 8,000 hp on two shafts, four boilers, 15 knots, 2,542 tons of coal (or 1,447 of oil), 324 men in 1938; refitted as a flying boat tender in 1939, the seaplanes' tracks and canopies removed, with two 14 cm and one 8 cm, as she began the war.",
+    "Wikipedia, \"Japanese seaplane tender Kamoi\", and the works it cites (read 22 December 2026): 17,000 tons standard, 8,000 nmi at 7 knots."
   ],
-  "notes": "A converted oiler; her aircraft are hoisted out, there being no catapult. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "A converted oiler, and by 1941 a tender to flying boats: she had no seaplanes of her own left, so none are given (the entry had twelve before). Boiler and engine rooms are not in the sources read (UNSURE)."
 }

@@ -11,7 +11,7 @@
   "cruiseKnots": 160,
   "maxKnots": 232,
   "rangeNmi": 730,
-  "radiusNmi": 300,
+  "radiusNmi": 280,
   "bombs": {
     "kg": 250,
     "count": 1
@@ -27,7 +27,9 @@
   "selfSealingTanks": false,
   "airCombat": 2,
   "sources": [
-    "Figures as remembered from R. J. Francillon, Japanese Aircraft of the Pacific War (1970); not held against the book in this session."
+    "J. P. J. Matsuura, \"D3A\", Imperial Japanese Navy aircraft pages, technical data (credited there to R. J. Francillon, Japanese Aircraft of the Pacific War, 1979): combinedfleet.com/ijna/d3a.htm",
+    "Wikipedia, \"Battle of the Coral Sea\", revision 1389460980, the dusk strike of 7 May 1942 (12 dive bombers and 15 torpedo aircraft sent out to 280 nautical miles).",
+    "Technical Air Intelligence Center, TAIC Manual No. 1, Japanese Aircraft Performance and Characteristics (1944-45), sheets 401A (Val 22): archive.org, item \"japanese-aircraft-performance-characteristics-taic-manual\"."
   ],
-  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't. \"from\" is when it reached units in this theatre, to the month, also from memory."
+  "notes": "UNSURE, still from memory: the day it entered service. Radius: the D3A1's 280 nautical miles at the Coral Sea, for the same airframe. \"airCombat\" is judged."
 }

@@ -5,12 +5,12 @@
   "asOf": "1942-02-04",
   "displacement": {
     "standardTons": 6013,
-    "fullLoadTons": 21077
+    "fullLoadTons": 21580
   },
   "dimensions": {
     "lengthM": 152.9,
     "beamM": 20.7,
-    "draughtM": 9.3
+    "draughtM": 9.4
   },
   "machinery": {
     "shaftHorsepower": 12000,
@@ -19,8 +19,8 @@
     "maxSpeedKnots": 16.5
   },
   "fuel": {
-    "tons": 1800,
-    "enduranceNmi": 12000,
+    "tons": 1452,
+    "enduranceNmi": 8000,
     "atKnots": 15
   },
   "armour": {
@@ -54,6 +54,13 @@
       "antiAircraft": true
     },
     {
+      "gun": "usn-40mm-56-bofors",
+      "mounts": 4,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
       "gun": "usn-20mm-70-oerlikon",
       "mounts": 8,
       "barrels": 1,
@@ -68,12 +75,12 @@
   },
   "crew": 214,
   "carries": {
-    "oilTons": 17000
+    "oilTons": 14750
   },
   "fleetOiler": true,
   "sources": [
-    "Wikipedia, \"Kennebec-class oiler\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 3, NAVSHIPS 250-012 (1945; shipscribe.com/pubs/SDB1945v3.pdf, read 22 December 2026), pp. 164-174: Kennebec 21,580 tons, 30 ft 9 in; 12,000 shp, one shaft, two boilers; one 5 in/38, four 3 in/50, four twin 40 mm; 14,750 tons of cargo; Monongahela and Neches 9,800 barrels of fuel oil.",
+    "Wikipedia, \"Kennebec-class oiler\" (read 22 December 2026): 501 ft 8 in by 68 ft; 16.5 knots; 8,000 nmi; 214 to 247 men."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "UNSURE: the 20 mm, the light tons entered as standard, and the 15 knots at which the endurance is given. The oil is Monongahela's and Neches's, two others of the class. The oil is her tanks' barrels at 6.75 to the ton, the 1942 book's own figure. UNSURE, not found: the boiler and engine rooms."
 }

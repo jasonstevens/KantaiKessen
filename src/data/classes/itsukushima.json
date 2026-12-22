@@ -5,12 +5,12 @@
   "asOf": "1941-12-08",
   "displacement": {
     "standardTons": 1970,
-    "fullLoadTons": 2330
+    "fullLoadTons": 2180
   },
   "dimensions": {
     "lengthM": 107.5,
     "beamM": 12.8,
-    "draughtM": 3.2
+    "draughtM": 3.26
   },
   "machinery": {
     "shaftHorsepower": 3000,
@@ -20,7 +20,7 @@
     "diesel": true
   },
   "fuel": {
-    "tons": 300,
+    "tons": 295,
     "enduranceNmi": 5000,
     "atKnots": 10
   },
@@ -32,7 +32,7 @@
     "conningTower": 0
   },
   "layout": {
-    "boilerRooms": 2,
+    "boilerRooms": 1,
     "engineRooms": 1,
     "unitMachinery": false,
     "torpedoDefenceDepthM": 0,
@@ -69,10 +69,10 @@
   ],
   "batteries": [
     {
-      "gun": "ijn-8cm-40-3rd-year-type",
+      "gun": "ijn-25mm-60-type-96",
       "mounts": 2,
-      "barrels": 1,
-      "placing": "centreline",
+      "barrels": 2,
+      "placing": "sides",
       "antiAircraft": true
     }
   ],
@@ -83,8 +83,8 @@
   },
   "crew": 235,
   "sources": [
-    "Wikipedia, \"Japanese minelayer Itsukushima\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia (Japanese), \"厳島 (敷設艦)\", and the works it cites (read 22 December 2026): 1,970 tons standard, 2,180 full load, 107.5 m, 12.8 m beam, draught 3.26 m, three diesels, 3,000 bhp, 5,000 nmi at 10 knots; three 14 cm.",
+    "Navypedia (navypedia.org), \"ITSUKUSHIMA minelayer (1929)\" (navypedia.org/ships/japan/jap_ml_itsukushima.htm, from the Internet Archive's copy, read 22 December 2026): 17 knots, 295 tons of fuel, complement 235; the two 8 cm landed in 1938; two twin 25 mm in 1941."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "The Japanese article gives 145 or 400 tons of fuel. A diesel ship, so boilers and boiler rooms here are her engines and engine rooms, their number assumed (UNSURE). Gun stations are judged from her profile."
 }

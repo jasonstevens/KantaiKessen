@@ -10,7 +10,7 @@
   "dimensions": {
     "lengthM": 77.7,
     "beamM": 9.1,
-    "draughtM": 3.05
+    "draughtM": 3.0
   },
   "machinery": {
     "shaftHorsepower": 4200,
@@ -20,7 +20,7 @@
     "diesel": true
   },
   "fuel": {
-    "tons": 150,
+    "tons": 210,
     "enduranceNmi": 8000,
     "atKnots": 16
   },
@@ -81,10 +81,10 @@
     "carried": 0,
     "catapults": 0
   },
-  "crew": 147,
+  "crew": 150,
   "sources": [
-    "Wikipedia, \"Etorofu-class escort ship\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia (Japanese), \"択捉型海防艦\", and the works it cites (read 22 December 2026): 870 tons standard, 77.7 m, 9.1 m beam, draught 3.0 m, two diesels, 4,200 bhp, 19.7 knots, 8,000 nmi at 16 knots, 150 men; three single 12 cm, two twin 25 mm.",
+    "Wikipedia, \"Etorofu-class escort ship\", and the works it cites (read 22 December 2026): 1,020 long tons deep load."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "The fuel is the Shimushu class's, the hull and engines being the same (UNSURE). A diesel ship, so boilers and boiler rooms here are her engines and engine rooms; two engines in one room is assumed (UNSURE). Gun stations are judged from the class's profile, not measured from plans. Unarmoured."
 }

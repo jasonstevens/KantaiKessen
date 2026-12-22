@@ -10,7 +10,7 @@
   "dimensions": {
     "lengthM": 108.7,
     "beamM": 9.3,
-    "draughtM": 5.1
+    "draughtM": 5.14
   },
   "machinery": {
     "shaftHorsepower": 12400,
@@ -77,8 +77,8 @@
     "testDepthM": 100
   },
   "sources": [
-    "Wikipedia, \"Type B submarine\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia (Japanese), \"伊十五型潜水艦\", and the works it cites (read 22 December 2026): 2,584 tons surfaced and 3,654 submerged, 108.7 m, 9.3 m beam, draught 5.14 m, 12,400 bhp, 23.6 and 8 knots, 774 tons of fuel, 14,000 nmi at 16 knots, 96 at 3 submerged, 100 m, 94 men; one 14 cm, one twin 25 mm, six bow tubes and seventeen Type 95 torpedoes; one floatplane.",
+    "US Naval Technical Mission to Japan, report S-01-1, \"Characteristics of Japanese Naval Vessels, Article 1: Submarines\" (1946), p. 16 (fischer-tropsch.org, read 22 December 2026): I-15 class: 12,400 bhp, 14,000 nmi at 16 knots, 32 hours at 3 knots submerged, 100 m."
   ],
-  "notes": "Displacement is surfaced and submerged; the deck gun is listed with her batteries. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "The figures are the first group's (B1); B2 and B3 differed in their engines. Displacement is surfaced and submerged; the deck gun is listed with her batteries. Boilers and boiler rooms here are her diesels and engine rooms; the number of rooms is assumed (UNSURE)."
 }

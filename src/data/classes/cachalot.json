@@ -9,20 +9,20 @@
   },
   "dimensions": {
     "lengthM": 82.9,
-    "beamM": 7.5,
+    "beamM": 7.6,
     "draughtM": 4.3
   },
   "machinery": {
-    "shaftHorsepower": 3100,
+    "shaftHorsepower": 3070,
     "shafts": 2,
     "boilers": 2,
     "maxSpeedKnots": 17,
     "diesel": true
   },
   "fuel": {
-    "tons": 330,
-    "enduranceNmi": 9000,
-    "atKnots": 12
+    "tons": 265,
+    "enduranceNmi": 11000,
+    "atKnots": 10
   },
   "armour": {
     "belt": 0,
@@ -70,14 +70,14 @@
   },
   "crew": 45,
   "submerged": {
-    "maxSpeedKnots": 8,
+    "maxSpeedKnots": 7,
     "enduranceNmi": 50,
     "atKnots": 5,
     "testDepthM": 76
   },
   "sources": [
-    "Wikipedia, \"Cachalot-class submarine\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia, \"Cachalot-class submarine\" (read 22 December 2026): 1,100 tons surfaced and 1,650 submerged; 13 ft 10 in; 2 diesels of 1,535 hp; 17 knots, 7 submerged; 11,000 nmi at 10 knots on 83,290 gallons; ten hours at 5 knots submerged; 250 ft; six tubes, 16 torpedoes, one 3 in/50; 45 men in peace.",
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 1, NAVSHIPS 250-010 (15 April 1945; shipscribe.com/pubs/SDB1945v1.pdf, read 22 December 2026), pp. 266-337: Cachalot 271 ft 11 in by 24 ft 11 in, 1,110 tons and 1,680 submerged, 16.5 knots on trial, 85,000 gallons."
   ],
-  "notes": "Displacement is surfaced and submerged; the deck gun is listed with her batteries. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "The oil is at 314 gallons to the ton as in FTP 218. UNSURE, not found: the engine rooms."
 }

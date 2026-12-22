@@ -5,12 +5,12 @@
   "asOf": "1944-08-06",
   "displacement": {
     "standardTons": 17150,
-    "fullLoadTons": 22400
+    "fullLoadTons": 21779
   },
   "dimensions": {
-    "lengthM": 227.4,
+    "lengthM": 227.35,
     "beamM": 22,
-    "draughtM": 7.8
+    "draughtM": 7.76
   },
   "machinery": {
     "shaftHorsepower": 152000,
@@ -24,8 +24,8 @@
     "atKnots": 18
   },
   "armour": {
-    "belt": 46,
-    "deck": 25,
+    "belt": 140,
+    "deck": 56,
     "turretFace": 0,
     "barbette": 0,
     "conningTower": 0
@@ -35,7 +35,7 @@
     "engineRooms": 4,
     "unitMachinery": false,
     "torpedoDefenceDepthM": 0,
-    "centrelineBulkhead": false
+    "centrelineBulkhead": true
   },
   "main": [],
   "batteries": [
@@ -48,8 +48,15 @@
     },
     {
       "gun": "ijn-25mm-60-type-96",
-      "mounts": 17,
+      "mounts": 13,
       "barrels": 3,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 24,
+      "barrels": 1,
       "placing": "sides",
       "antiAircraft": true
     }
@@ -65,10 +72,11 @@
       "hangarDecks": 2
     }
   },
-  "crew": 1595,
+  "crew": 1561,
   "sources": [
-    "Wikipedia, \"Unryū-class aircraft carrier\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "US Naval Technical Mission to Japan, report S-01-3, \"Characteristics of Japanese Naval Vessels, Article 3: Surface Warship Hull Design\" (1946), p. 45 (fischer-tropsch.org, read 22 December 2026): Katsuragi: 227.35 m overall, 22 m beam; belt 46 mm over the machinery and 140 to 150 mm abreast the magazines; deck 25 mm over the machinery and 55 mm over the magazines; torpedo protection \"partial\"; 3,671 tons of oil, 8,000 nmi at 18 knots.",
+    "US Naval Technical Mission to Japan, report S-01-2, \"Characteristics of Japanese Naval Vessels, Article 2: Surface Warship Machinery Design\" (1945), pp. 7-10, 19-22 (fischer-tropsch.org, read 22 December 2026): Unryu, 34 knots, 8,000 nmi at 18 knots, 150,000 hp, eight boilers, 3,680 tons of fuel; eight firerooms of one boiler, in pairs either side of the centreline, ahead of four engine rooms.",
+    "Wikipedia (Japanese), \"雲龍型航空母艦\", and the works it cites (read 22 December 2026): 17,150 tons standard, 21,779 full load, 227.35 m, draught 7.76 m, 152,000 shp, 34 knots; magazines 140 to 50 mm with a 56 mm deck, machinery 46 mm with a 25 mm deck; Unryu 39 barrels of 25 mm in thirteen triple mounts at completion (Amagi 21, Katsuragi 22 at the end) and 24 singles on sledges in May 1944; Unryu's establishment at completion 1,561; flight deck 216.9 x 27 m, two lifts, two hangars."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "Unryu as completed. Belt and deck are the greatest thicknesses, at the magazines. Katsuragi and Amagi carried more triple 25 mm (22 and 21), and Katsuragi, with destroyers' turbines, had 104,000 shp for 32 knots and a thinner magazine belt. Torpedo defence depth is 0, as Hiryu's: the mission calls the protection \"partial\" and no depth is given (UNSURE)."
 }

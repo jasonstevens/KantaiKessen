@@ -92,6 +92,23 @@ Where they depart from the nights:
   Japan's 1,600 8-inch shells made five. The forces close to 10,000 to 20,000 yards, where on the day they held
   off at 22,000 to 28,000.
 
+### After the Allied figures were sourced (22 December 2026)
+
+The same seven actions, 12 seeds each, before and after the Allied class, gun, torpedo and radar files were sourced
+(`doc/data/sources.md`). Ships sunk or abandoned a seed, and shell hits taken; with 12 seeds, small moves are noise.
+
+| Bench | Allies lost | Japan lost | Hits on Allies | Hits on Japan |
+| --- | --- | --- | --- | --- |
+| Cape Esperance | 0.08 to 0.00 | 0.91 to 1.09 | 6 to 7 | 160 to 155 |
+| Guadalcanal, the first night | 6.91 to 7.16 | 2.84 to 3.16 | 449 to 496 | 470 to 454 |
+| Guadalcanal, the second night | 2.50 to 2.75 | 2.25 to 2.42 | 464 to 534 | 144 to 163 |
+| Java Sea | 2.92 to 3.25 | 1.83 to 1.50 | 168 to 187 | 96 to 108 |
+| Savo Island | 4.08 to 4.50 | 0.08 to 0.08 | 316 to 317 | 29 to 26 |
+| Surigao Strait | 3.58 to 3.83 | 5.41 to 6.41 | 137 to 139 | 897 to 873 |
+| Tassafaronga | 0.83 to 0.67 | 1.84 to 1.83 | 4 to 8 | 44 to 52 |
+
+Surigao Strait moves most, towards the record (six of seven Japanese ships lost).
+
 ## Air benches as run
 
 `node scripts/airBench.ts [bench] [seeds] [--log]` puts a carrier battle's forces and air groups where they were
@@ -124,6 +141,26 @@ Where it departs from the day:
   have a deck to come back to.
 - The staff strikes at the best report it holds, so a seed where the flying boats find the carriers late is a
   seed where the American strike goes late.
+
+### Aircraft figures from sources (22 December 2026)
+
+The four benches, the same 20 seeds each, before and after the aircraft's figures were sourced
+(`doc/data/sources.md`, "Aircraft and air groups"). A seed on average; carriers are sunk, abandoned, and unable to fly.
+
+| Bench | Side | Carriers, before | Carriers, after | Aircraft lost, before and after | Bomb hits taken | Torpedo hits taken |
+| --- | --- | --- | --- | --- | --- | --- |
+| Coral Sea | Allies | 0.25, 0.05, 0.00 | 0.45, 0.20, 0.00 | 39, 42 | 14.3, 13.3 | 5.60, 5.80 |
+| Coral Sea | Japan | 0.30, 0.00, 0.00 | 0.75, 0.00, 0.00 | 23, 32 | 5.8, 17.6 | 0.90, 1.70 |
+| Eastern Solomons | Allies | 0.35, 0.15, 0.00 | 0.40, 0.10, 0.00 | 37, 42 | 4.7, 5.0 | 1.15, 1.55 |
+| Eastern Solomons | Japan | 0.25, 0.30, 0.00 | 0.15, 0.15, 0.05 | 57, 44 | 3.8, 4.0 | 0.40, 0.65 |
+| Midway | Allies | 0.30, 0.20, 0.00 | 0.25, 0.50, 0.00 | 103, 101 | 4.0, 4.5 | 1.65, 1.75 |
+| Midway | Japan | 0.70, 1.30, 0.85 | 0.70, 1.05, 0.45 | 153, 138 | 19.1, 12.8 | 1.55, 2.05 |
+| Santa Cruz | Allies | 0.05, 0.05, 0.10 | 0.25, 0.10, 0.00 | 48, 48 | 6.0, 5.0 | 1.50, 1.60 |
+| Santa Cruz | Japan | 0.50, 0.45, 0.90 | 0.30, 0.15, 1.10 | 114, 98 | 14.0, 13.7 | 1.40, 1.50 |
+
+The Coral Sea moved most, and towards the record: Shoho is sunk in 75% of seeds, from 30%. Midway moved away from it:
+Japan loses fewer carriers and takes fewer bombs. Twenty seeds are too few to tell the
+smaller changes from chance.
 
 ### Strikes as they went in (12 December 2026)
 

@@ -4,19 +4,20 @@
   "type": "escortCarrier",
   "asOf": "1941-12-07",
   "displacement": {
-    "standardTons": 11300,
-    "fullLoadTons": 13499
+    "standardTons": 9425,
+    "fullLoadTons": 12904
   },
   "dimensions": {
-    "lengthM": 150,
+    "lengthM": 150.0,
     "beamM": 21.2,
-    "draughtM": 7.8
+    "draughtM": 6.7
   },
   "machinery": {
     "shaftHorsepower": 8500,
     "shafts": 1,
     "boilers": 1,
-    "maxSpeedKnots": 16.5
+    "maxSpeedKnots": 16.5,
+    "diesel": true
   },
   "fuel": {
     "tons": 1429,
@@ -67,10 +68,11 @@
   },
   "crew": 970,
   "sources": [
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels (1 January 1942; shipscribe.com/pubs/, read 22 December 2026), pp. 318-319: 492 ft by 69 ft 6 in, 21 ft 10 in; 9,425 tons standard and 12,904 full; 16.5 knots; one shaft, diesel; one 5 in/51, two 3 in/50.",
     "Wikipedia, \"USS Long Island (CVE-1)\": 13,499 tons, 492 ft overall, beam 69 ft 6 in, draught 25 ft 8 in, one diesel of 8,500 hp on one shaft, 16.5 knots, one 5 in/51 and two 3 in/50, complement 970.",
     "Wikipedia, \"Long Island-class escort carrier\": flight deck 404 ft 2.4 in, 10,000 nmi at 14 knots, one lift, hangar room for 16 aircraft.",
     "Roger Ford, The Encyclopedia of Ships (2001), as cited by the Wikipedia class article.",
     "Conway's All the World's Fighting Ships 1922-1946 (1980), United States section."
   ],
-  "notes": "The first US escort carrier, converted from the C3 motor ship Mormacmail. A SCHEMA LIMIT: she was a diesel ship with no boilers, and the 1 under boilers and boiler rooms is there only because the schema will not take 0. Unarmoured, with no torpedo protection. UNSURE figures: the 13,499 tons the sources give is taken as full load, and the 11,300 tons standard is as remembered from Conway's, not re-read for this file; the 1,429 tons of diesel oil is likewise remembered and unverified; the width of the flight deck was not found and is set to the hull's beam. Aircraft carried is the hangar's capacity; she could park more on deck. The catapult is as remembered from Conway's. Any 0.50 in machine guns are left out for want of a count."
+  "notes": "She was a motor ship, without boilers: the machinery is one engine set. UNSURE, not found: the endurance, the oil and the light anti-aircraft guns. The width of the flight deck was not found and is set to the hull's beam. UNSURE, not found: the boiler and engine rooms."
 }

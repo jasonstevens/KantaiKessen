@@ -10,7 +10,7 @@
   "dimensions": {
     "lengthM": 266,
     "beamM": 36.3,
-    "draughtM": 10.3
+    "draughtM": 10.31
   },
   "machinery": {
     "shaftHorsepower": 150000,
@@ -19,13 +19,13 @@
     "maxSpeedKnots": 27
   },
   "fuel": {
-    "tons": 9000,
+    "tons": 8900,
     "enduranceNmi": 10000,
     "atKnots": 18
   },
   "armour": {
-    "belt": 205,
-    "deck": 100,
+    "belt": 160,
+    "deck": 190,
     "turretFace": 0,
     "barbette": 0,
     "conningTower": 0,
@@ -36,7 +36,7 @@
     "engineRooms": 4,
     "unitMachinery": false,
     "torpedoDefenceDepthM": 5.1,
-    "centrelineBulkhead": false
+    "centrelineBulkhead": true
   },
   "main": [],
   "batteries": [
@@ -51,6 +51,13 @@
       "gun": "ijn-25mm-60-type-96",
       "mounts": 35,
       "barrels": 3,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 40,
+      "barrels": 1,
       "placing": "sides",
       "antiAircraft": true
     }
@@ -68,8 +75,11 @@
   },
   "crew": 2400,
   "sources": [
-    "Wikipedia, \"Japanese aircraft carrier Shinano\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "US Naval Technical Mission to Japan, report S-01-3, \"Characteristics of Japanese Naval Vessels, Article 3: Surface Warship Hull Design\" (1946), p. 45 (fischer-tropsch.org, read 22 December 2026): 150,000 shp, 26 to 28 knots; flight deck protection \"same as Taiho\" and torpedo protection \"same as Yamato\"; belt 200 mm over the machinery and 350 mm abreast the magazines; armoured deck 200 mm NVNC; sixteen 12.7 cm.",
+    "US Naval Technical Mission to Japan, report S-01-2, \"Characteristics of Japanese Naval Vessels, Article 2: Surface Warship Machinery Design\" (1945), pp. 8-10 (fischer-tropsch.org, read 22 December 2026): all boilers forward and all engines aft, a centreline bulkhead in practically all machinery spaces of cruisers and above, one main engine to an engine room, and in carriers one boiler to a fireroom. Yamato, whose hull and plant were hers, had one boiler to a fireroom: twelve.",
+    "Wikipedia (Japanese), \"信濃 (空母)\", and the works it cites (read 22 December 2026): 62,000 tons standard and 71,890 full load, 266.0 m, waterline beam 36.3 m, draught 10.312 m, twelve boilers, 150,000 shp, 27 knots, 8,900 tons of oil, 10,000 nmi at 18 knots; eight twin 12.7 cm, 35 or 37 triple and 40 single 25 mm; flight deck 75 mm CNC on 20 mm, sides 160 to 270 mm, deck 190 mm NVNC.",
+    "Navypedia (navypedia.org), \"SHINANO aircraft carrier (1944)\" (navypedia.org/ships/japan/jap_cv_shinano.htm, from the Internet Archive's copy, read 22 December 2026): main belt 160 mm over two thirds of her length; main deck 100 mm over the machinery and 190 mm over the magazines, its sloped edge 230 mm; torpedo bulkhead 230 to 75 mm; 35 triple and 40 single 25 mm; complement 2,400; 47 aircraft; flight deck 256 x 40 m, one hangar, two lifts.",
+    "Wikipedia, \"Japanese aircraft carrier Shinano\", and the works it cites (read 22 December 2026): the belt cut from 400 to 160 mm except where it was already fitted abreast the magazines; 8,904 tons of oil for 10,000 nmi at 18 knots."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "The belt is the main belt's 160 mm; the sources differ on the magazines (350 mm in the mission's table, 270 in the Japanese design figures, 400 already fitted by the English article). The deck is its greatest, over the magazines. Torpedo defence depth is Yamato's, as the mission says it was the same (Navypedia gives 8 m, counting the whole bulge). She was lost before her fitting out was finished; the armament is as fitted, without the rocket launchers."
 }

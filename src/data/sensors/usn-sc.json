@@ -5,9 +5,10 @@
   "role": "airSearch",
   "from": "1941-12-31",
   "surfaceRangeNmi": 10,
-  "airRangeNmi": 30,
+  "airRangeNmi": 26,
   "sources": [
-    "From memory of NavWeaps, \"United States of America Radar Equipment of World War II\", and N. Friedman, Naval Radar (1981); neither open in this session."
+    "Wikipedia, \"SC radar\" (read 22 December 2026), after the Navy's table of operational characteristics: SC and SC-1 without a preamplifier, reliable to 30 miles on a medium bomber at 1,000 feet with the aerial at 100 feet; SC-1 with a preamplifier, SC-2 and SC-3, 75 miles.",
+    "NavWeaps, \"United States of America Radar Equipment of World War II\" (navweaps.com/Weapons/WNUS_Radar_WWII.php, read 22 December 2026): the SC family listed, no range given."
   ],
-  "notes": "UNSURE: from memory. The first SC sets went to sea in 1941, the last day of which stands for it; the ranges are of the early set (SC-2, from 1942, saw aircraft about twice as far)."
+  "notes": "The ranges are the early set's: 30 statute miles is 26 nm; the later ones saw aircraft two and a half times as far. UNSURE, neither found: the first day (the last of 1941 stands for the first sets at sea; the article gives 1942) and the 10 nm on a ship, judged."
 }
