@@ -1032,10 +1032,10 @@ const SOURCES: Record<string, Source> = {
     // The US Naval Technical Mission to Japan's deck plan and outboard profile of I-400 (report S-01-7, January 1946):
     // turned bow right, levelled and enlarged twofold, specks taken out and everything outside her painted out. A line
     // drawing.
-    file: 'i-400-ntj-s-01-7-1946.png',
+    file: 'i-400-navtechjap-1946.png',
     // Her centre line, midway between her sides amidships.
     centre: 350,
-    profile: { file: 'i-400-ntj-s-01-7-1946-profile.png', waterlineLengthFt: 400.3, deck: 8, waterline: 605 },
+    profile: { file: 'i-400-navtechjap-1946-profile.png', waterlineLengthFt: 400.3, deck: 8, waterline: 605 },
     blur: 1,
     paper: 200,
     tolerance: 0.6,
