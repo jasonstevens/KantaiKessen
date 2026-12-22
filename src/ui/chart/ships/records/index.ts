@@ -11,6 +11,7 @@ import { alaska } from './alaska.ts'
 import { allenMSumner } from './allen-m-sumner.ts'
 import { americanTanker } from './american-tanker.ts'
 import { aoba } from './aoba.ts'
+import { argentinaMaru } from './argentina-maru.ts'
 import { arkRoyal } from './ark-royal.ts'
 import { asashio } from './asashio.ts'
 import { atlanta } from './atlanta.ts'
@@ -71,6 +72,7 @@ import { hobart } from './hobart.ts'
 import { hobart1941 } from './hobart-1941.ts'
 import { hobart1945 } from './hobart-1945.ts'
 import { hogIslander } from './hog-islander.ts'
+import { hokokuMaru } from './hokoku-maru.ts'
 import { hood } from './hood.ts'
 import { hosho } from './hosho.ts'
 import { i400 } from './i-400.ts'
@@ -215,6 +217,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'allen-m-sumner': allenMSumner,
   'american-tanker': americanTanker,
   aoba,
+  'argentina-maru': argentinaMaru,
   'ark-royal': arkRoyal,
   asashio,
   atlanta,
@@ -282,6 +285,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'hobart-1941': hobart1941,
   'hobart-1945': hobart1945,
   'hog-islander': hogIslander,
+  'hokoku-maru': hokokuMaru,
   hood,
   hosho,
   'i-400': i400,

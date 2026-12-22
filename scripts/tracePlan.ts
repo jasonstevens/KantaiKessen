@@ -219,6 +219,22 @@ const SOURCES: Record<string, Source> = {
   // the plan and brought to its scale end to end: its waterline the foot of her hatched side, its scale her 800 feet
   // over all from the point of her after round-down to her bow, 730 feet of it along the waterline. Her ends are found
   // up to her flight deck (`deck`), which overhangs her hull at both ends.
+  'argentina-maru': {
+    // ONI 208-J's plan of the Argentina Maru class, cut from the Internet Archive's page scan (leaf 72), levelled,
+    // enlarged threefold and turned bow right, everything outside her painted out.
+    file: 'argentina-maru-oni-208-j-1945.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 240,
+    profile: { file: 'argentina-maru-oni-208-j-1945-profile.png', waterlineLengthFt: 545, deck: 8, waterline: 823 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   'ark-royal': {
     file: 'ark-royal-fm-30-51-1941.png',
     profile: { file: 'ark-royal-fm-30-51-1941-profile.png', waterlineLengthFt: 730, deck: 55, waterline: 765 },
@@ -941,6 +957,23 @@ const SOURCES: Record<string, Source> = {
     // Her centre line, midway between her sides amidships.
     centre: 248,
     profile: { file: 'hog-islander-archive-1942-profile.png', waterlineLengthFt: 391.75, deck: 8, waterline: 692 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  'hokoku-maru': {
+    // ONI 222-J's plan of the Aikoku Maru class (leaf 152 of the Internet Archive's scans), levelled and enlarged,
+    // over ONI 208-J's larger side view of the class (leaf 73), mirrored to lie bow right; everything outside her
+    // painted out. A small line plan.
+    file: 'hokoku-maru-oni-222-j-1945.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 232,
+    profile: { file: 'hokoku-maru-oni-222-j-1945-profile.png', waterlineLengthFt: 527, deck: 8, waterline: 655 },
     blur: 1,
     paper: 200,
     tolerance: 0.6,
