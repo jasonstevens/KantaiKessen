@@ -6,6 +6,7 @@ import type { SimState, World } from '../state.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, bearingDegrees, destination, distanceNmi } from '../world/geometry.ts'
 import { lightAt } from '../world/sky.ts'
+import { SQUALL_SIGHT_NMI, squallOver } from '../world/squall.ts'
 import { weatherAt } from '../world/weather.ts'
 import { FALLBACK_NMI, HUNT_LEGS_NMI, briefLeader, huntLegs, offWayNmi } from './navigation.ts'
 import { deckPace, deckload } from './wind.ts'
@@ -469,7 +470,7 @@ function withDeck(world: World, taskForce: TaskForce): boolean {
 /**
  * The enemy force in sight that a strike makes for, if any: the nearest. One sent for carriers goes for the nearest it
  * can tell has them, or closes the nearest it can't yet tell of; one it can tell has none it notes, and passes by.
- * `told` is whether it is one to attack. A boat under water is not seen.
+ * `told` is whether it is one to attack. A boat under water is not seen, nor a force under a rain squall.
  */
 function sighted(state: SimState, world: World, flight: Flight): { taskForce: TaskForce; told: boolean } | undefined {
   const sight = airSightNmi(state, flight.position)
@@ -481,7 +482,7 @@ function sighted(state: SimState, world: World, flight: Flight): { taskForce: Ta
   for (const taskForce of state.taskForces) {
     if (taskForce.side === flight.side || taskForce.submerged === true || Math.abs(taskForce.position.lat - flight.position.lat) * 60 > reach) continue
     const nmi = distanceNmi(flight.position, taskForce.position)
-    if (nmi > reach) continue
+    if (nmi > reach || (nmi > SQUALL_SIGHT_NMI && squallOver(state, state.time, taskForce.position))) continue
     const told = !choosy || nmi <= tell
     if (choosy) {
       const passed = flight.passed?.find(each => each.taskForceId === taskForce.id)
