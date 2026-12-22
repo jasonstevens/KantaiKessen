@@ -59,8 +59,9 @@ test('the war is saved on its own, beside the player’s saves, and only when it
   await expect(list.getByRole('row').filter({ hasText: 'Allies' })).toHaveCount(1)
   await list.getByRole('button', { name: 'Close' }).click()
 
-  // It is saved once five days of the war have gone by.
+  // It is saved once five days of the war have gone by, and a minute since it was last saved.
   await play(page, '8 hr', /^1[4-9] December/)
+  await page.waitForTimeout(61_000)
   await page.getByRole('button', { name: 'Load game' }).click()
   await expect(autosaves).toHaveCount(1)
   await expect(autosaves).toContainText(/1[3-9] December 1941/)

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { timeFromGmt } from '../sim/core/clock.ts'
-import { AUTOSAVE_REAL_MINUTES, AUTOSAVE_WAR_DAYS, autosaveDue } from './autosave.ts'
+import { AUTOSAVE_GAP_SECONDS, AUTOSAVE_REAL_MINUTES, AUTOSAVE_WAR_DAYS, autosaveDue } from './autosave.ts'
 import { AUTOSAVES_KEPT, type SaveSummary, autosaveKey, fileTitle, freeName, nameAndDay, rolledOff, saveTitle, storageReason, warKey } from './saves.ts'
 
 const TIME = timeFromGmt(1943, 3, 3, 14)
@@ -14,9 +14,16 @@ describe('when an autosave is taken', () => {
   const after = (days: number, minutes: number) => ({ warTime: TIME + days * 86400, at: 1000 + minutes * 60_000 })
 
   it('is every few days of the war, or every few minutes of real time', () => {
-    expect(autosaveDue({ since, now: after(AUTOSAVE_WAR_DAYS, 0.1), changed: true })).toBe(true)
+    expect(autosaveDue({ since, now: after(AUTOSAVE_WAR_DAYS, 1.5), changed: true })).toBe(true)
     expect(autosaveDue({ since, now: after(0, AUTOSAVE_REAL_MINUTES), changed: true })).toBe(true)
     expect(autosaveDue({ since, now: after(AUTOSAVE_WAR_DAYS - 0.1, AUTOSAVE_REAL_MINUTES - 0.1), changed: true })).toBe(false)
+  })
+
+  it('is not within a minute of the last, however fast the days go by', () => {
+    const gap = AUTOSAVE_GAP_SECONDS / 60
+    expect(gap).toBe(1)
+    expect(autosaveDue({ since, now: after(50, gap - 0.01), changed: true })).toBe(false)
+    expect(autosaveDue({ since, now: after(50, gap), changed: true })).toBe(true)
   })
 
   it('is never while nothing has changed', () => {

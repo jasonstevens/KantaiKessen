@@ -654,9 +654,11 @@ the gallery's button, one under the other) the screen had been.
 
 The user took up both this and saves as files from the list of suggestions. What follows is Claude's calls.
 
-- **When:** five days of the war after it was last saved, or three minutes of real time after, whichever is first,
-  and as the page is hidden, left or closed. Never while nothing has changed since the war was last saved, loaded or
-  begun; an order given while the clock is stopped is a change. At eight hours a second that is every 15 seconds.
+- **When:** five days of the war after it was last saved, though never within a minute of real time of it; or three
+  minutes of real time after, whichever is first; and as the page is hidden, left or closed. Never while nothing has
+  changed since the war was last saved, loaded or begun; an order given while the clock is stopped is a change. The
+  minute is for the fastest speeds: at eight hours a second five days go by in 15 seconds, and the three kept would
+  span under a minute.
 - **On closing the page** a browser waits for nothing, so leaving is held up 60 ms, which gives the worker time to hand
   the war over. In Chromium a war was saved so on reloading, going to another page and closing the tab; without the
   wait hardly ever. A browser that crashes loses what has happened since the last one.

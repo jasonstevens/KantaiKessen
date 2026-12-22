@@ -28,7 +28,7 @@ export function SettingsDialog({ onClose }: SettingsDialogProps) {
             on={autosave}
             onChange={setAutosave}
           />
-          <p className="hint">The war is saved on its own every {AUTOSAVE_WAR_DAYS} days of the war, at least every {AUTOSAVE_REAL_MINUTES} minutes of play, and when you leave the page. The last {AUTOSAVES_KEPT} are kept among your saved games, beside your own saves and never over one.</p>
+          <p className="hint">The war is saved on its own every {AUTOSAVE_WAR_DAYS} days of the war (never twice in a minute), at least every {AUTOSAVE_REAL_MINUTES} minutes of play, and when you leave the page. The last {AUTOSAVES_KEPT} are kept among your saved games, beside your own saves and never over one.</p>
         </div>
         <div className="settings-row">
           <Switch
