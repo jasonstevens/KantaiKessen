@@ -1,0 +1,40 @@
+{
+  "navy": "japan",
+  "from": "1942-06-05",
+  "search": {
+    "flownBy": [
+      "floatplane",
+      "carrierAttack"
+    ],
+    "dutyCarrier": false,
+    "carrierAircraft": 12,
+    "rangeNmi": 300,
+    "lineDegrees": 23,
+    "sectorWithReport": 90,
+    "sectorWithout": 150,
+    "perLine": 1,
+    "phases": 1,
+    "onContact": "hold"
+  },
+  "strike": {
+    "together": "force",
+    "diveFt": 17000,
+    "torpedoFt": 5000,
+    "levelFt": 15000,
+    "armedIn": "hangar",
+    "contactAircraft": 2,
+    "torpedoesHeldBack": true
+  },
+  "patrol": {
+    "capFt": 13000,
+    "directed": false,
+    "inner": 0
+  },
+  "fuelPurged": false,
+  "sources": [
+    "combinedfleet.com, \"Imperial Flattops\", Shokaku's record of movement: https://www.combinedfleet.com/shokaku.htm",
+    "Rebellion Research, \"Battle of the Eastern Solomons: 23-25 August 1942\": https://www.rebellionresearch.com/battle-of-the-eastern-solomons",
+    "Wikipedia, \"Nakajima B5N\": https://en.wikipedia.org/wiki/Nakajima_B5N"
+  ],
+  "notes": "Sourced: torpedo planes held back from ships until the dive bombers had been at them (\"Torpedo armed planes are to be held in reserve till follow-up strikes\", 24 August 1942; \"initially sent only the dive bombers to attack and cripple US carriers for the subsequent torpedo strike\"), for what those that reached Yorktown at Midway had lost. Judgement: that it held from the day after Midway. Every other figure is carried from the entry of 1941, whose notes say which are sourced."
+}

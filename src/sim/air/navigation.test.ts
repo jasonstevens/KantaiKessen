@@ -15,7 +15,7 @@ import { loadWorld } from '../world/testWorld.ts'
 import { type AirBench, airBenchState } from './airBench.ts'
 import { runOn } from './aim.ts'
 import { airSightNmi, planFlight } from './flights.ts'
-import { plotTrack } from './navigation.ts'
+import { FLY_ON_NMI, plotTrack } from './navigation.ts'
 import type { Flight } from './types.ts'
 
 const world = loadWorld()
@@ -155,15 +155,17 @@ describe('a strike on its way out', () => {
     expect(strike.heard).toBe(contact.lastSeen)
   })
 
-  it('hunts in a widening square round an empty sea, and says how far when its fuel sends it home', () => {
+  it('flies on past an empty sea, hunts in a widening square from there, and says how far when its fuel sends it home', () => {
     const { state } = setup([['VB-6', 'sbd-3', 18, 'trained']], { bearing: 180, nmi: 500, heading: 90, knots: 10 })
     const strike = planFlight(state, world, 'allies', { mission: 'strike', parts: [{ squadronId: id(state, 'VB-6'), count: 18 }], target: { position: destination(SEA, 0, 100) } }) as Flight
     until(state, () => strike.phase === 'onStation', 4)
     const legs = [...strike.waypoints]
-    expect(legs).toHaveLength(8)
-    expect(distanceNmi(legs[0]!, legs[1]!)).toBeCloseTo(30, 0)
-    expect(distanceNmi(legs[2]!, legs[3]!)).toBeCloseTo(60, 0)
-    expect(distanceNmi(legs[6]!, legs[7]!)).toBeCloseTo(120, 0)
+    expect(legs).toHaveLength(9)
+    // On along the line it came out on, away from home.
+    expect(distanceNmi(SEA, legs[0]!)).toBeCloseTo(100 + FLY_ON_NMI, 0)
+    expect(distanceNmi(legs[1]!, legs[2]!)).toBeCloseTo(30, 0)
+    expect(distanceNmi(legs[3]!, legs[4]!)).toBeCloseTo(60, 0)
+    expect(distanceNmi(legs[7]!, legs[8]!)).toBeCloseTo(120, 0)
     until(state, () => strike.phase === 'returning', 8)
     expect(state.messages.find(message => message.kind === 'strikeMissed')?.detail).toMatch(/^Its fuel turned it home before its hunt was done, \d+ miles into it\.|^It hunted round where they should have been, \d+ miles in all/)
     expect(strike.hunted).toBeGreaterThan(90)

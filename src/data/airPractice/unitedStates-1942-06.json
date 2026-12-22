@@ -23,7 +23,8 @@
     "torpedoFt": 1500,
     "levelFt": 20000,
     "armedIn": "deck",
-    "contactAircraft": 0
+    "contactAircraft": 0,
+    "torpedoesHeldBack": false
   },
   "patrol": {
     "capFt": 10000,

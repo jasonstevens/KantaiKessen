@@ -475,6 +475,57 @@ What is still wrong:
 - **Midway: Japan first strikes back in 56% of seeds**, and Nagumo's scouts find the Americans at 4.0 hours for 3.0. Here they are met
   on the way home, between two lines; no source opened says where on its line Tone's aircraft was at 07:28.
 
+#### Torpedoes, link by link (23 December 2026)
+
+The torpedo attack was taken apart in order: how many reach the drop, how many torpedoes run true, how many of those hit, and what the hits
+do. Ten recorded attacks, 14 hits of about 100, are the measure (`doc/simulation/carrier-battles-record.md`).
+
+| Link | Before | In the record | What was done |
+| --- | --- | --- | --- |
+| Reaching the drop | 29 to 52% of raids with torpedo planes met no fighter low | Most were met | Escorts held off their number of every patrol afresh; fighters low after one raid were away for the next. Both mended: 5 to 35% |
+| Running true | 95 in 100 of Japan's, 66 of America's | 3 of 17 hit ships lying still; 31 in 100 of Mark 13s | 50 and 31 |
+| Aim, at a ship under way | 11 expected where 11 hit | | Nothing: it was right |
+| What one, two and three do | Yorktown lost to one in 8% of runs, two in 10%, three in 48 to 60% | None sank of one or two alone; Lexington burned | Nothing: near enough, and the held-out cases stand |
+
+With the second mended the ten attacks give 12.3 hits for 14. Four more causes:
+
+- **Japan held her torpedo planes back** on 24 August until the dive bombers had been in. They no longer hit Saratoga.
+- **No patrol was up before the first contact**, and the strike took the low patrol's dive bombers.
+- **Strike leaders hunted the wrong way.** They began along the enemy's reported course; at Santa Cruz the leaders flew on, away from home.
+- **Level bombing ignored height.** Nine attacks on fast ships: 4 hits of 225 aircraft, 4.6 here. The 62 Fortresses that hit nothing were
+  expected to make 3.5 hits, and now 2.1.
+
+100 seeds each, "before" being "after" of the last table.
+
+| Bench | | Japan's carriers lost | Allies' | Aircraft | Torpedoes on Japan's carriers | On the Allies' |
+| --- | --- | --- | --- | --- | --- | --- |
+| Coral Sea, 7 May | before | 0.78 (0.22) | 0.05 (0.29) | 28, 17 | 0.05 | 0.47 |
+| | after | 0.54 (0.46) | 0.02 (0.51) | 32, 19 | 0.06 | 0.10 |
+| Coral Sea, 8 May | before | 0.16 (1.61) | 0.73 (0.02) | 89, 73 | 0.60 | 3.59 |
+| | after | 0.04 (1.67) | 0.37 (0.02) | 83, 53 | 0.37 | 1.27 |
+| Eastern Solomons | before | 1.03 (0.26) | 0.61 (0.15) | 64, 51 | 2.71 | 4.36 |
+| | after | 0.62 (0.68) | 0.01 (0.45) | 55, 35 | 0.39 | 0.00 |
+| Midway | before | 2.82 (1.10) | 0.52 (0.02) | 233, 87 | 5.73 | 2.95 |
+| | after | 2.26 (1.50) | 0.37 (0.03) | 222, 102 | 1.84 | 1.41 |
+| Santa Cruz | before | 0.03 (0.16) | 0.84 (0.00) | 41, 80 | 0.01 | 5.08 |
+| | after | 0.05 (0.60) | 0.49 (0.02) | 47, 56 | 0.01 | 1.88 |
+
+The Devastator's radius also went from 155 to 160 miles, on the Narrative's launch of 7 May.
+
+What is still wrong, in place of the list above where the two differ:
+
+- **Too few of the ships that did sink now do**: Ryujo in 37% of seeds (75% before), Shoho 51% (73%), Lexington 17% (29%), and Midway
+  costs Japan 2.26 carriers for 4 (2.82 before). Torpedoes that ran too well had been making up for something else, not found.
+- **7 May: no American torpedo plane reaches Shoho**, where 22 went. Task Force 17 turns into the wind for every launch and doesn't make up what it
+  loses, so it is 180 to 190 miles from its aim at the launch, for 160.
+- **Santa Cruz**: 27% of American strikes reach the carriers, for 3%. Japan loses 47 aircraft for 99, so the test stays marked as failing.
+  Enterprise is still the carrier lost, in 48% of seeds for 77%, and Hornet in none.
+- **Eastern Solomons: Shokaku or Zuikaku is lost in up to 25% of seeds**, to bombs that find the second wave armed in her hangar, as at Midway. On the day the
+  strike went to Ryujo and two scouts bombed Shokaku. Nothing in the model was found at fault.
+- **Langley's five hits** at 13 knots are out of the level bombing rule's reach: half a hit expected. Bombing of ships lying still was not
+  looked at again.
+- What the change does to the long wars was not run.
+
 ### Carrier battles, step by step (22 December 2026)
 
 What each step of the carrier battles (`doc/simulation/air.md`, "Carrier battles") did to the five benches. A seed on
