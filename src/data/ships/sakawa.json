@@ -19,11 +19,14 @@
     }
   ],
   "fate": {
-    "kind": "survived"
+    "kind": "survived",
+    "date": "1946-07-02",
+    "how": "Surrendered; sank after the first atomic test at Bikini"
   },
   "sources": [
     "Wikipedia, \"Japanese cruiser Sakawa\", and the works it cites: commissioning and fate from the article's summary box.",
-    "Wikipedia, \"Japanese cruiser Sakawa\", and the works it cites: completed with Type 13 and Type 21 air warning and Type 22 surface search radars (Lacroix and Wells pp. 578-581)."
+    "Wikipedia, \"Japanese cruiser Sakawa\", and the works it cites: completed with Type 13 and Type 21 air warning and Type 22 surface search radars (Lacroix and Wells pp. 578-581).",
+    "combinedfleet.com, \"IJN Sakawa: Tabular Record of Movement\" (sakawa_t.htm): her end."
   ],
   "notes": "She joins on the day she was completed, at Sasebo, where her record of movement has her completed. Completed in the fit Noshiro and Yahagi had from July 1944 (agano-mid-1944). Her Type 13 is not in the data."
 }

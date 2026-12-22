@@ -6,7 +6,7 @@
   "sensors": [
     {
       "sensor": "usn-sc",
-      "from": "1942-06-01"
+      "from": "1942-04-11"
     },
     {
       "sensor": "usn-sg",
@@ -20,7 +20,9 @@
   },
   "sources": [
     "Wikipedia, \"USS Ralph Talbot (DD-390)\", and the works it cites: commissioning and fate, read from the article's summary box.",
-    "Navypedia, https://www.navypedia.org/ships/usa/us_dd_bagley.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/usa/us_dd_bagley.htm (read through the Internet Archive, 22 December 2026).",
+    "U.S. Navy Office of Naval Intelligence, Combat Narratives, \"The Battle of Savo Island\", https://www.ibiblio.org/hyperwar/USN/USN-CN-Savo/USN-CN-Savo-3.html (read 22 December 2026).",
+    "NavSource, \"USS Ralph Talbot (DD-390)\", captions to the yard photographs, http://www.navsource.net/archives/05/390.htm (read 22-23 December 2026)."
   ],
-  "notes": "Navypedia: SC and SG in 1942-44. UNSURE: the day within that span is by rule (doc/data/sources.md, \"Radar\")."
+  "notes": "Navypedia: SC and SG in 1942-44. She was on radar guard off Savo on 8 August 1942 (ONI Combat Narrative), and her last yard before it was Mare Island, 3 to 11 April 1942 (NavSource): the SC is dated to its end. UNSURE: the day of the SG is by rule (doc/data/sources.md, \"Radar\")."
 }

@@ -6,7 +6,7 @@
   "canal": {},
   "sensors": [
     {
-      "sensor": "usn-sc",
+      "sensor": "usn-sg",
       "from": "1942-06-01"
     },
     {
@@ -22,7 +22,8 @@
   "sources": [
     "Wikipedia, \"USS Meredith (DD-434)\", and the works it cites: commissioning and fate, read from the article's summary box.",
     "Through the Panama Canal from the Atlantic, where the scenario has her when it opens; the day she passed it is worked back from her arrival.",
-    "Navypedia, https://www.navypedia.org/ships/usa/us_dd_benson.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/usa/us_dd_benson.htm (read through the Internet Archive, 22 December 2026).",
+    "Wikipedia, \"USS Meredith (DD-434)\" (read 22 December 2026)."
   ],
-  "notes": "Navypedia: SC, SG and Mark 4 added in 1942-44. UNSURE: the day within that span is by rule (doc/data/sources.md, \"Radar\")."
+  "notes": "Navypedia: SC, SG and Mark 4 added in 1942-44. When she was lost she had \"only surface-search and not air-search radar\" (Wikipedia), so the SG and no SC. UNSURE: the day is by rule (doc/data/sources.md, \"Radar\")."
 }

@@ -18,12 +18,14 @@
     }
   ],
   "fate": {
-    "kind": "survived",
-    "how": "Sold to the Imperial Japanese Navy"
+    "kind": "constructiveLoss",
+    "date": "1945-07-29",
+    "how": "As Kaiyo, mined on 24 July 1945 and grounded in Beppu Bay, hit again by carrier aircraft on the 28th and given up on the 29th"
   },
   "sources": [
     "Wikipedia, \"Japanese aircraft carrier Kaiyō\", and the works it cites: commissioning and fate from the article's summary box.",
-    "combinedfleet.com, tabular record of movement of Argentina Maru (Argentina_t.htm)."
+    "combinedfleet.com, tabular record of movement of Argentina Maru (Argentina_t.htm).",
+    "combinedfleet.com, \"IJN Kaiyo: Tabular Record of Movement\" (Kaiyo.htm): her loss."
   ],
-  "notes": "The days of her rebuilding are her record of movement's; the other yards it may be done at are a judgement."
+  "notes": "The days of her rebuilding are her record of movement's; the other yards it may be done at are a judgement. Her fate had been read from the summary box as \"sold to the Imperial Japanese Navy\". Her record of movement has her mined at 1830 on 24 July 1945, grounded near Hiji at dawn on the 25th, hit by rockets on the 28th, the salvage given up on the 29th, and her crew off on 10 August, when she listed to port: the day the salvage was given up is taken as her loss."
 }
