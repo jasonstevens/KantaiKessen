@@ -837,6 +837,8 @@ or protected tanks, as TAIC found.
   - A unit made from others already in the data, or the same unit under a later name, names them in `formedFrom`, so
     its aircraft are not counted twice ("Units made from others" in `doc/simulation/air.md`). Ground units have the
     same field.
+- **The 1st Marine Division's and the Americal's stations** from Guadalcanal on (23 December 2026) are from Wikipedia and *Naval
+  History*, named in their files.
 - **Aircraft** (`aircraft/`, 95 types; the Japanese army's entered under Japan's navy): as above.
 - **Air torpedoes** (`torpedoes/`): the Japanese Type 91, the American Mark 13 and the British Mark XII. The
   share of each that ran true (23 December 2026) is a mid-1943 analysis of 105 Mark 13s and, for the Type 91, a count of

@@ -924,7 +924,7 @@ days in brackets:
 | Japanese submarines | 25 (29) | 17 (29) | 10 (29) | 17 (36) |
 | Merchant ships lost, Allied and Japanese | 31 and 162 | 49 and 117 | 46 and 143 | 60 and 58 |
 | Bases held at the end, Allied and Japanese | 88 and 142 | 77 and 153 | 74 and 156 | 88 and 142 |
-| Japan against history at the end (bases, ships) | −130.1 (−64, −66.1) | −22.5 (−7, −15.5) | 3.1 (−1, 4.1) | −11.3 (3, −14.3) |
+| Japan against history at the end (bases, ships), on the losses it saw: understated | −130.1 (−64, −66.1) | −22.5 (−7, −15.5) | 3.1 (−1, 4.1) | −11.3 (3, −14.3) |
 | Seconds to run | 604.0 | 572.5 | 553.2 | 753.4 |
 
 What the runs of that day found, and what was done:
@@ -964,13 +964,14 @@ how a war goes; it shows how ships go down.
 | Japanese battleships, heavy cruisers, light cruisers, destroyers lost | 4, 4, 6, 42 | 1, 3, 4, 34 | 2, 3, 2, 16 |
 | Ships of cruiser size and up blown up, both sides | 10 | 2 | |
 | Task forces at sea on the last day | 165 | 145 | |
-| Japan against history on the last day | 28 | 14 | 0 |
+| Japan against history on the last day, on the losses it saw: understated | 28 | 14 | 0 |
 
 ### With the staff's fleets (22 December 2026)
 
 200 days, both sides the staff's, without the staff's fleets and with them, eight pairs: seeds 1 (December) and 1 to 3
 (June) before the sourced ship and aircraft data were merged, and 1 and 2 of each start after. The fleets were as first built,
-their commanders ashore. "Score" is Japan against history on the last day; ships are warships of destroyer size and
+their commanders ashore. "Score" is Japan against history on the last day, on the
+losses it saw, and so understated (no saves are left to correct it by); ships are warships of destroyer size and
 up, less escorts.
 
 | Start, seed | Score without | With | Allies' ships lost without | With | Japan's without | With |
@@ -1100,7 +1101,9 @@ The first build of the staff held Japan's landings for battleships far off and s
 wrong and how it was mended is in `doc/theatre-staff-design.md`, 3.2, 3.7, 3.9 and 3.10. The wars are from 8 December
 1941, 180 days, three seeds: "before" is main at `63fa7681`, without the theatre staff; "as built" is the mended
 staff. A base is given the first day it is Japan's, and – where it never was. "Score" is Japan against history, bases
-and ships.
+and ships. "As built" is corrected here to all losses, from the wars' saves (23 December 2026); "before" is on the losses
+Japan saw, which is all that was kept, and is understated, so the two can no longer be set side by side. On the losses it
+saw "as built" stood at −47, −64.3 and −36.5 on day 90 and −67, −77.5 and −58 on day 180.
 
 | Day it fell | History | before, 1 | before, 2 | before, 3 | as built, 1 | as built, 2 | as built, 3 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1113,12 +1116,12 @@ and ships.
 | Batavia | 87 | – | – | 80 | – | – | 87 |
 | Surabaya | 90 | – | 94 | 83 | – | – | 91 |
 | Rangoon | 90 | – | – | – | – | – | 126 |
-| Score on day 30 | 0 | 1.8 | −39.8 | −14 | 17.9 | 20.4 | 10.4 |
-| Score on day 60 | 0 | −29.6 | −40.1 | −16.1 | 15.9 | 3.1 | 3.8 |
-| Score on day 90 | 0 | −131 | −98 | −67.8 | −47 | −64.3 | −36.5 |
-| Score on day 120 | 0 | −170.5 | −91 | −84.7 | −60.5 | −60.3 | −43 |
-| Score on day 150 | 0 | −210.2 | −119.4 | −123.7 | −88.5 | −102.8 | −99 |
-| Score on day 180 | 0 | −192.2 | −138.8 | −111.1 | −67 | −77.5 | −58 |
+| Score on day 30 | 0 | 1.8 | −39.8 | −14 | 36 | 24.6 | 23.9 |
+| Score on day 60 | 0 | −29.6 | −40.1 | −16.1 | 38.8 | 12.3 | 21.5 |
+| Score on day 90 | 0 | −131 | −98 | −67.8 | −12.6 | −48.6 | −16.3 |
+| Score on day 120 | 0 | −170.5 | −91 | −84.7 | −21.2 | −44.1 | −21.9 |
+| Score on day 150 | 0 | −210.2 | −119.4 | −123.7 | −49 | not kept | −74.9 |
+| Score on day 180 | 0 | −192.2 | −138.8 | −111.1 | −27 | −61.3 | −33 |
 
 Forces that sailed with men for a base of the Allies' own, by the month they sailed:
 
@@ -1135,7 +1138,7 @@ Forces that sailed with men for a base of the Allies' own, by the month they sai
 What the three pairs show, and don't:
 
 - **Japan's advance keeps to history for two months and falls behind in the third**, where main was behind by the
-  second: on day 90 the score is −47, −64 and −37 against −131, −98 and −68, and on day 180 −67, −78 and −58 against
+  second: on day 90 the score on the losses it saw is −47, −64 and −37 against −131, −98 and −68, and on day 180 −67, −78 and −58 against
   −192, −139 and −111. The first build of the staff, before the mend, was no better than main in the two seeds played:
   −95 and −107 on day 90. All three pairs go the same way; how large the gain is, three can't say.
 - **Singapore never falls, in main or now, and Rangoon once in six wars.** That is older than the staff (its first
@@ -1179,11 +1182,15 @@ brackets. No ship was found on land in any.
 | Japanese submarines | 13 (32) | 5 (32) | 8 (32) | 14 (41) |
 | Merchant ships lost, Allied and Japanese | 129 and 229 | 164 and 199 | 157 and 196 | 108 and 90 |
 | Bases held at the end, Allied and Japanese | 93 and 143 | 89 and 147 | 84 and 152 | 83 and 153 |
-| Japan against history at the end (bases, ships) | −106.6 (−71, −35.6) | −64.1 (−44, −20.1) | −76.9 (−25, −51.9) | 37.1 (22, 15.1) |
+| Japan against history at the end, on all losses (bases, ships) | −19 (−71, 52) | not kept | −21.2 (−25, 3.8) | 121.9 (22, 99.9) |
+| The same on the losses it saw, as first given here: understated | −106.6 (−71, −35.6) | −64.1 (−44, −20.1) | −76.9 (−25, −51.9) | 37.1 (22, 15.1) |
 | Seconds to run, four at once | 2999.6 | 2973.1 | 2946.0 | 2526.8 |
 
 Against what the design expected (`doc/theatre-staff-design.md`, 8.2):
 
+- **On all losses no war of the three that can be corrected ends worse than −60** (−19, −21 and +122): the next two
+  points were written on the losses Japan saw, which leave out most of what the Allies lost, and are kept as they were. By
+  the true standing the war from June 1942 is the one far from history, for Japan.
 - **Three wars of four end worse than −60, the most that was to be allowed**: −107, −64 and −77, all from December
   1941. Before the mend the first two of them had ended at −33 and −47 (the third was stopped), so the better first
   six months are not kept, and four wars can't say whether the end is worse by rule or by seed. In the worst, seed 1,

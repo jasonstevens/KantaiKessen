@@ -26,4 +26,7 @@
   has no carrier, battleship or battlecruiser afloat or still to arrive, and has lost half its harbours and
   fleet bases (by the same points) of those it held when the war opened: that side has a decisive defeat and
   its enemy a decisive victory, whatever the score. Once ended the clock stays stopped; a save keeps the ending.
-- **Headless wars** print Japan's score each 30 days, and the ending if one comes.
+- **Headless wars** (`scripts/headless.ts`, `scripts/staffWatch.ts`) print Japan's standing each 30 days on all losses, and
+  beside it on those it saw, and the ending if one comes. What a side saw leaves out the ships sunk out of its sight, while
+  history's losses of the enemy's are counted whole: a standing made on it is too low for the side, and no measure of a war.
+  What the player is shown is an open choice (`doc/theatre-staff-design.md`, 9.3).

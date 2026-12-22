@@ -705,6 +705,41 @@ What was wrong, and what is so now, the same for both sides:
 
 Claims of ships sunk do come off what is believed (3.1), and did before.
 
+**Mended again (23 December 2026; Claude's calls).** In three wars of 600 days the Allies lost 93, 70 and 63 destroyers and
+Japan 75, 67 and 34, most by day to land-based bombers with torpedoes. Of those counted only 23% were sunk within 170 miles of the
+bombers' field. The staff feared every field to 170 miles, whatever flew from it. The record of such bombers at ships:
+
+| Attack | Flown from | Sea miles |
+| --- | --- | --- |
+| Lexington, 20 February 1942 | Rabaul | 390, as the article gives it |
+| Prince of Wales and Repulse, 10 December 1941 | Saigon and Thu Dau Mot | 433 |
+| Marblehead and Houston, 4 February 1942 | Kendari | 475 |
+| Chicago and her force, 29 January 1943 | Rabaul | 676 |
+
+(Wikipedia, "Action off Bougainville", "Sinking of Prince of Wales and Repulse", "Battle of Makassar Strait" and "Battle of
+Rennell Island", read 23 December 2026; the last three measured from the data's base to the article's position.)
+
+- *A field is feared as far as the ship-killers seen from it reach.* A raid tells those raided what kinds came. The staff
+  keeps with the field how many of them can sink ships under way, and their radius, for 14 days (`BelievedField.strikers`).
+  Until any have come from it the field is feared to 170 miles, by what is thought to be there, as before. Phillips "thought that
+  Japanese planes could not operate so far from land"; both staffs begin a war as wrong as that and learn by being hit.
+- *Less the further off.* The record shows strikes pressed home at any distance the aircraft could go; no source was
+  found for how many were sent by range. What falls off is how often a field can send them. A sortie of so many miles
+  out and back, with 80 minutes on the field, taken as 100 miles' flying, comes round (170 + 100) / (miles + 100) as often
+  as one at 170 miles (`strikesAt`): 0.54 at 400 miles, 0.41 at 561. An hour of daylight counts as that much of an hour. The
+  air staff weighs its targets by the same 100 miles (`strikeScore`).
+- *Hours under his aircraft with cover of the side's own don't count*, looked at hour by hour along the way for those further off
+  than 170 miles. Transports still spend no bare hour within 170 miles, and beyond it no more than warships.
+- *Every move is weighed.* Ships sent to a station, heavy ships brought up, forces sent after a contact, troops moved and
+  empty troopships are weighed for the way there. Going into a port of their own, they are weighed only until they are in it
+  (`weighPassage`): a ferry was held for a fleet 65 hours off.
+- *A barrier that would lie off by day within reach, with no cover, is out for one night, not four.*
+- *What a landing must hold.* The Allies landed 900 men on Guadalcanal and lost it in six days to 3,500. A landing now has
+  men enough to hold against what he could bring back in a week: three quarters of what is believed at the strongest of his bases
+  within 1,440 miles, or within 600 where the side's own bombers would sink a convoy, and never more than 5,000, the most that got ashore on
+  Guadalcanal in a week ("almost 5,000", 29 August to 4 September 1942, "Guadalcanal campaign"); at the odds of 1.5 his staff
+  would want. After a week's wait the men to take it will do.
+
 ### 3.3 First repairs
 
 Small changes to `ai/theatre.ts` and `ai/carriers.ts` that need no new state. They come first in the build (step 1)
@@ -1886,7 +1921,8 @@ Each has the answer this document took, so the build can start; a different answ
 12. A claim is believed in full until a sighting or the count contradicts it. The player may strike one out or
     hold it (3.1, 3.13).
 13. Every airfield believed in use is dangerous by day to 170 miles, whatever flies from it: one sourced statement,
-    about Henderson Field, stands for all (3.2).
+    about Henderson Field, stands for all (3.2). Since 23 December 2026 one that ship-killers have been seen to come from is
+    dangerous as far as those reach, and less the further off (3.2, "Mended again").
 14. The staff holds an operation whose odds, by its own estimate, are under 1.0 at medium risk, 0.67 at high and
     1.5 at low (3.2).
 15. Gunships are stationed within 700 miles of a contested base, and no more than six in ten of a navy's ships of
@@ -1906,6 +1942,17 @@ Each has the answer this document took, so the build can start; a different answ
 24. The build begins with an observer script in `scripts/` (step 0), and each step's figures go into
     `doc/verification.md`.
 25. The ranges of section 8 are what to expect, not targets to tune to.
+
+### 9.3 Open: the score the player sees
+
+While a war goes on "War" counts the enemy ships the player's side saw sink, and sets them against all that history sank. So
+each side is shown too low, by 56 to 88 points for Japan after 600 days in the three wars measured, and jumps up on the last day. Nothing was
+changed. The choices:
+
+- **a. Leave it**, and say beside it that ships sunk unseen are not in it.
+- **b. Count what the staff believes sunk**, its claims, right or wrong, and the truth at the end. (Recommended: it gives nothing away,
+  it is the picture the player already has in Intelligence, and it can be wrong as the real ones were.)
+- **c. Count every loss as it happens.** True, but it tells the player what they haven't seen.
 
 ## 10. Not done, and where it will still depart from history
 

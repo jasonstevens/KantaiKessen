@@ -141,6 +141,12 @@ whether it is open.
   in whether or not there is room, since it had them there (Claude's call: the design had them wait, and the B-29s
   would never have come to Saipan). A base with no field by name stands for all those round it, and has room for at
   least what the record had there as a war opened (Saigon, 523).
+- **A field that falls in a fight falls wrecked** (23 December 2026, Claude's call): the garrison blows it up as it fires half its
+  stores, and what is wrecked holds no aircraft (`roomNow`). So a captured field fills over the days its new men mend it: none on the
+  day, half its room after one day with 500 men and supplies, all after two. Vunakanau's "base infrastructure, including
+  runways" was demolished before Rabaul fell and the Japanese "quickly repaired the airfield" (Wikipedia, "Battle of Rabaul
+  (1942)"); at Kuching the navy's aircraft could not use the field (the same, "Battle of Borneo (1941–1942)"). A field nobody
+  held falls whole. Before, the bombers flew from Miri the day it was taken.
 - **Damage** is shared by the runways in use: a base with five takes five times the bombs to shut.
 - **Repair** is half a field a day by 500 men with supplies, less with fewer, and a quarter of it without supplies.
 - The base's panel shows them under "Air operations": each in use, being built or not yet begun, the aircraft there

@@ -140,6 +140,7 @@ const OUT_AND_BACK = 2.6
 const WITH_OILER_KNOTS = 14
 /** The staff ferries no more troopships than this in a day to troops that have none, to bases with this many men to spare. */
 const FERRIES_A_DAY = 2
+const FERRY_FOR_MEN = 800
 /** A side can bring men back to a base within a week by convoy from this far: two days to load, five at sea; and by night from as far as the runs go. */
 const BACK_REACH_NMI = 5 * 24 * LANDING_KNOTS
 const BACK_BY_NIGHT_NMI = 600
@@ -147,7 +148,6 @@ const BACK_BY_NIGHT_NMI = 600
 const BACK_MOST_MEN = 5000
 /** A landing waits this long past its day for men enough to hold what it takes. */
 const HOLD_WAIT_SECONDS = 7 * SECONDS_PER_DAY
-const FERRY_FOR_MEN = 800
 /** An oiler goes out to a force that has stopped for want of fuel, and fuels its ships up to this share of their tanks. */
 const RESCUE_FILL = 0.9
 /** She gives it up and comes home after this long out. */
