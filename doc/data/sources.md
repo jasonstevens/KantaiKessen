@@ -500,8 +500,7 @@ memory; all have since been worked through against sources (the two sections abo
   no place in the theatre, and there will be others. Duncan (DD-485) was entered as having survived and is now
   sunk at Cape Esperance, 12 October 1942. Warrington and Sampson, in the Pacific in 1943 and 1944 and then
   sent back, are still out.
-- **Ground units** (`groundUnits/`, 218): formations, their strength and where they were on dates up to June 1942,
-  and for later arrivals the base they first came to, all from memory.
+- **Ground units** (`groundUnits/`, 222): formations, their strength and where they were. See "Ground units" below.
 
 Not found: public-domain profile drawings of auxiliaries and submarines, so the eleven new ship types borrow other
 types' silhouettes (`art/silhouettes/README.md`).
@@ -586,13 +585,70 @@ paints named, not measured chips.
 - **Netherlands.** Light grey, cruisers' decks wood. Not drawn: the camouflage some East Indies ships wore.
 - **Merchant ships** of every flag: wartime grey over a worn steel deck, hatch covers canvas.
 
+## Ground units
+
+`src/data/groundUnits/` holds 222 formations. All were first written from memory; on 22 December 2026 they were worked
+through. 66 have strength, places and days on record; 147 have some of it and say in `notes`, after "Still unsourced",
+exactly what is not; nine are still from memory (the 16th Brigade in Ceylon, Kodiak, Chichi Jima, Hawaii's coast
+artillery, Paramushiro, the Royal Marines' base defence unit, and the Kure 6th, Yokosuka 2nd and Yokosuka 7th landing
+forces). What is most often missing is a division's own strength: a round figure stands there.
+
+What was opened, in the order it was preferred:
+
+- **US Army official histories**: Morton's Fall of the Philippines and Strategy and Command (tables of strength for
+  November 1941 and April 1942), and the Order of Battle of US Army Ground Forces, Pacific Theater, for the day each
+  division came.
+- **US Marine Corps**: the official history, vol. I (the defence battalions' table), the Chronology 1935-1946 and the
+  histories of the raiders and defence battalions.
+- **Japan's official history** (Senshi Sosho) in Leiden's translations: the Dutch East Indies, and the army's air
+  operations in the south.
+- **Despatches** of Percival and Brooke-Popham in the London Gazette.
+- **L. Niehorster's orders of battle**, for December 1941 and July 1942, and Wikipedia's pages for the rest. These two are
+  the weakest sources and are named wherever they were used.
+
+Not reached: the Australian official history (the War Memorial's site refused the requests), the British official
+history (Kirby), New Zealand's, the US Navy's location of aircraft reports, and the Japanese Monographs (scans without
+text).
+
+**Claude's calls.** Strength is what the source gives for the time the formation comes in, since a file holds one
+figure for the war. A formation that stood in several places was divided where the record says how: the 9th Indian
+Division (a brigade at Kota Bharu, a brigade at Kuantan; the split of its men is judged), the 1st Defense Battalion's
+posts, Canton and Christmas Islands, and the Philippine Army on Mindanao. The 51st Division moved from Legaspi to
+Manila: Morton has nobody within 150 miles when Legaspi was landed on. Java's 25,000 regulars are shared among its three
+divisions by the regiments each had. Still whole at one base though they stood in several: the 11th Indian Division
+(Penang), the 1st Burma Division (Rangoon), the 5th Australian (Townsville), the Philippine 61st and 81st, and Japan's
+109th (Chichi Jima, for Iwo Jima too).
+
+**Forces at sea with troops aboard** on 8 December 1941. The scenario's forces have no field for troops, transports or
+orders, so these men are ashore at the port they left, and the landings start late. This is what is on record, set out
+in the shape the theatre staff's design asks for (`merchants`, `troops`, `mission`, `landing`), for when the schema has it:
+
+| Force | Merchants | Troops | Mission | Where, and source |
+| --- | --- | --- | --- | --- |
+| Malaya Invasion Force, Kota Bharu | 3 transports (Awazisan, Ayatosan and Sakura Maru) | `ija-takumi-detachment-56th-regiment`, 5,300 (also given as 5,200) | invade `kota-bharu`, `landing` | anchored off the beach ("Battle of Kota Bharu") |
+| Singora and Patani | 10 and 5 transports | `ija-5th-division` | invade `singora`, landing | ashore that morning; the data has them there already ("Japanese invasion of Thailand") |
+| Kra Isthmus | 7 transports from Saigon, with Kashii | the 143rd Infantry of `ija-55th-division`; its men are not on record | none of the beaches is a base | the same |
+| First Surprise Attack Force | 6 transports | 2,000 of `ija-48th-division` (Tanaka Detachment) | invade `aparri` | left Mako on the evening of 7 December, ashore on the 10th (Morton, ch. 6) |
+| Second Surprise Attack Force | 6 transports | 2,000 of `ija-48th-division` (Kanno Detachment) | invade `vigan` | the same |
+| Batan Island | 2 transports, a destroyer and 4 torpedo boats | 490 men of a naval combat unit, for which there is no file, and air corps troops | the island is no base in the data | left Takao and Hozan on the evening of the 7th (Morton, ch. 6) |
+| Legaspi | 7 transports | 2,500 of `ija-16th-division` (Kimura Detachment), 575 of `kure-1st-special-naval-landing-force` | invade `legaspi` | left Palau at 09:00 on 8 December, ashore on the 12th (Morton, ch. 6; "Japanese invasion of Legazpi") |
+| Guam | 9 transports, a minelayer and 4 destroyers | `ija-south-seas-detachment-144th-regiment`, 4,886 | invade `guam` | gathered at Chichi Jima, ashore on the 10th; the day it left was not found ("Battle of Guam (1941)") |
+| Guam, naval landing force | with the above, from Saipan | 370 of `maizuru-2nd-special-naval-landing-force` (its 5th Company) | invade `guam` | the same |
+| Wake, first attempt | 2 transports and 2 patrol boats | 450 of `maizuru-2nd-special-naval-landing-force` | invade `wake` | from Roi, off Wake on the evening of 10 December, driven off on the 11th (Marine Corps history, vol. I, part III, ch. 2) |
+| Gilbert Islands | none: aboard the minelayer Okinoshima, with Asanagi and Yunagi | a party of `51st-guard-unit` | invade `makin` | left Jaluit on 6 December, ashore on the 10th ("Japanese occupation of the Gilbert Islands") |
+
+Still in port on the day: the rest of the 48th Division (Mako, Takao, Keelung; sailed on 17 and 18 December for
+Lingayen), the 16th (Amami Oshima, 24 transports, 17 December for Lamon Bay), and the Miura and Sakaguchi Detachments
+(Palau, 14 transports, 17 December for Davao). No British, Dutch or American troops were found at sea on the day but
+Australia's: the Sparrow Force was embarking at Darwin from 7 December and the Gull Force sailed on the 14th.
+
 ## Aircraft and air groups
 
 **The aircraft were sourced on 22 December 2026.** All 95 files were first written from memory. Each now names what
 was opened for it, with its page or address, and its notes list the fields still from memory. Ten have every
 figure sourced, 83 have some left (on half of them only the day the type entered service) and two are untouched, the
-Bf 109T and Ju 87C: no figures of those variants were found. The air groups, air units, air torpedoes, airfields
-and air warning radar below are still from memory.
+Bf 109T and Ju 87C: no figures of those variants were found. The air groups and air units were worked through the
+same day, below; the air torpedoes, airfields and air warning radar are still from memory.
 
 What was opened, in the order it was preferred:
 
@@ -640,20 +696,32 @@ Where good sources disagreed: the Ki-61 has TAIC's 1,040 miles, not the 313 of t
 knots, on which TAIC and the article agree; the B-29's sheet is from 1950 and generous for 1944; the J2M3 has no armour
 or protected tanks, as TAIC found.
 
-- **Air units that arrive** (`airUnits/`, 79 units, added 6 December 2026): each unit's day, base, type and
-  strength are from memory of its history, with no source open, the strengths in round numbers and the base the
-  one in the data nearest where it was: UNSURE, all of it, and each file says so. A unit that could not have been
-  at its base before history's date for the base (its capture, its strip) is given that date. With them came the
-  B-29, the Ki-61-I and the J2M3.
+- **Air units that arrive** (`airUnits/`, 134 units; 79 of them from memory on 6 December 2026, sourced and 55 added
+  on 22 December 2026). 21 have their day, base and strength on record, 99 lack some of it and say what, and 14 are
+  still wholly from memory: eight of the Japanese army's sentai and brigades, the R Area Air Force's two, VMSB-141,
+  VMF-214, VMF-215 and Patrol Squadrons 11 and 23. Read for them: M. Maurer's Air Force Combat Units of World War II for the
+  stations of the American groups (the base in the data nearest each), the Marine Corps' chronology and official
+  history, Japanese Wikipedia's page on each navy air group, which rests on the Senshi Sosho, Niehorster's order of
+  battle for July 1942, and Wikipedia's squadron pages for the Commonwealth's.
+  - The strength of an American group is seldom on record in them. It is a round figure on the AAF's norms (vol. VI,
+    ch. 2): 25 fighters or seven B-29s to a squadron.
+  - A unit that could not have been at its base before the data's date for the base is given that date.
+  - Units that came between the two openings (the 49th Pursuit Group, No. 75 Squadron at Port Moresby) arrive only in
+    wars begun in December 1941. The June 1942 scenario opens with them, under the names they had by then.
+  - A few Japanese groups were made from others already in the data (253rd, 381st, 851st), so a long war counts those
+    aircraft twice. Each file says so.
 - **Aircraft** (`aircraft/`, 95 types; the Japanese army's entered under Japan's navy): as above.
 - **Air torpedoes** (`torpedoes/`): the Japanese Type 91, the American Mark 13 and the British Mark XII.
-- **Air groups** (`scenarios/*/air.json`): each carrier's squadrons on both start dates are close to the record
-  in type and number; land-based units are placed at the nearest base the data has, with round numbers, and many
-  are missing. Of the Japanese army's, only the two air divisions of the opening are in (December 1941: the
-  3rd at Saigon, the 5th at Takao, as groups of regiments). For June 1942, added 5 December 2026 from memory:
-  the 5th Air Division at Rangoon and the 3rd at Singapore and Palembang, in round numbers, and a patrol
-  detachment of flying boats at Johnston Island. `bases/saigon.json` was added to hold the Japanese naval
-  bombers that sank Prince of Wales and Repulse.
+- **Air groups** (`scenarios/*/air.json`), sourced on 22 December 2026 as far as each file's `sources` and `notes`
+  say. For 8 December 1941: Niehorster's charts for Japan's 11th Air Fleet, 24th Air Flotilla and base forces
+  (aircraft on hand, spares among them) and for the army (operational aircraft only), the Dutch, the Australians and
+  the New Zealanders; Brooke-Popham's despatch, appendix J, for Malaya, Burma, Ceylon and Hong Kong (first-line
+  aircraft); Morton and the AAF's history for the Philippines. Units now stand at their forward fields: Malaya's
+  at Penang, Kota Bharu and Kuantan as well as Singapore, and the Dutch from Pontianak to Ambon. The carriers'
+  squadrons and Hawaii's are still mostly from memory.
+  For 8 June 1942 less was found: the Japanese navy's groups in the Marshalls, Celebes, Timor, Sumatra and the
+  Andamans, missing before, are in at the strength authorised on 14 July, which is more than could fly. Most other
+  counts of that day are still from memory.
 - **Floatplanes:** each cruiser and battleship class names one type (`aircraft.floatplane`), whatever mix she
   carried.
 - **Airfields** (`airfield` on 46 bases: land, seaplanes or both) and **air warning radar** (`airWarning` on
@@ -703,10 +771,21 @@ or protected tanks, as TAIC found.
 - **Crews' experience and re-equipping** (the same file): the days that make green crews trained, the days in
   action that make trained crews veterans, the ten days of output kept for losses and the 14 days a squadron
   takes to learn a new type are judgements with no table behind them: UNSURE.
-- **Troop quality** (`quality` in `src/data/groundUnits/`), each a judgement and UNSURE, each said in the file's
-  `sources`: the ten Philippine Army divisions 0.4 (mobilised weeks before the war); the Dutch East Indies army's
-  divisions and garrisons and the 1st Burma Division 0.5; the 9th and 11th Indian Divisions, the 12th Indian
-  Brigade and Singapore Fortress 0.6. Every other formation is 1. A formation has one figure for the whole war.
+- **Troop quality** (`quality` in `src/data/groundUnits/`): a judgement, put on one basis on 22 December 2026 (Claude's
+  call). It is the state of the formation when it could first meet the enemy, by the same ladder for every army, and
+  says nothing of the men's courage or nation. Each file says which rung and why:
+
+  | Quality | State on the record | Formations |
+  | --- | --- | --- |
+  | 1 (left out) | complete, and trained together for a year or more, or had fought; or nothing on record against it | all others |
+  | 0.8 | complete but called up or put together within the year, short of heavy arms, or a garrison or security formation | Australia's militia divisions and brigades and its armoured division; New Zealand's home divisions; the 12th, 26th and 34th Indian; Japan's 65th Brigade and its 100th, 102nd, 103rd, 105th and 109th Divisions |
+  | 0.6 | raised in the last 18 months or so with its trained men drawn off, or untrained as a unit | the 8th and 22nd Indian Brigades, the 11th and 17th Indian Divisions, Singapore Fortress, Port Moresby's 30th Brigade |
+  | 0.5 | regulars and militia spread in small posts, or formed just before the war | the Dutch East Indies army, the 1st Burma Division |
+  | 0.4 | mobilised within three months and part armed | the Philippine Army |
+
+  The reasons come from Percival's despatch, Morton (the Philippine Army, and the 65th Brigade, "inexperienced and
+  untrained") and the pages on each formation. A formation has one figure for the whole war, so one that learned its
+  trade later (the 17th Indian, the Australian militia) stays too low, and one worn down stays too high.
 - **The staff's aims** are not new data: they are the dates in each base's `owners`, already listed above.
 
 ## Ships entered twice (found with step 9)
