@@ -2,7 +2,7 @@ import type { GameData } from '../data/schema.ts'
 import { classOf } from '../logistics/fuel.ts'
 import type { Formation, TaskForce } from '../unit/taskForce.ts'
 import { type Position, destination, distanceNmi } from '../world/geometry.ts'
-import { type LandMask, isLand, segmentIsClear } from '../world/landMask.ts'
+import { type LandMask, isLand, seaRoundNmi, segmentIsClear } from '../world/landMask.ts'
 import { offsetNmi, relativePosition, turnTo } from './kinematics.ts'
 
 /** Ships in column keep this far apart, in nautical miles: 600 yards. */
@@ -138,9 +138,14 @@ export function fittedStations(data: GameData, mask: LandMask, taskForce: TaskFo
   const open = stations(data, taskForce)
   const lead = open.find(station => station.shipId === guideId) ?? open[0]
   if (!lead) return open
+  const clear = seaRoundNmi(mask, guide)
   const fits = (station: Station): boolean => {
     if (station.ahead === 0 && station.right === 0) return true
+    if (Math.hypot(station.ahead, station.right) + HULL_ROOM_NMI < clear) return true
     const at = relativePosition(guide, heading, station.ahead, station.right)
+    // Water round both ends that meets between them is water all the way.
+    const there = seaRoundNmi(mask, at)
+    if (there > HULL_ROOM_NMI && Math.hypot(station.ahead, station.right) * 1.01 < clear + there) return true
     return roomAt(mask, at, heading) && segmentIsClear(mask, guide, at)
   }
   for (const share of NARROWING) {

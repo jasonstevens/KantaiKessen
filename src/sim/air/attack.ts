@@ -544,7 +544,10 @@ export function shipPosition(world: World, taskForce: TaskForce, ship: ShipState
 
 /** The ships of a task force a strike can go for, as they are now: ships at sea work up to speed as a raid comes in, as far as their engines let them. */
 export function shipTargets(state: SimState, world: World, taskForce: TaskForce): Target[] {
-  const ships = taskForce.shipIds.flatMap(id => state.ships.find(ship => ship.id === id) ?? [])
+  const wanted = new Set(taskForce.shipIds)
+  const byId = new Map<string, ShipState>()
+  for (const ship of state.ships) if (wanted.has(ship.id)) byId.set(ship.id, ship)
+  const ships = taskForce.shipIds.flatMap(id => byId.get(id) ?? [])
   const knots = knotsMade(taskForce)
   return targetsOf(state, world, ships, ship => Math.max(ship.battle?.speedKnots ?? knots, 0.75 * (classOf(world.data, ship.id)?.machinery.maxSpeedKnots ?? 20)), ship => shipPosition(world, taskForce, ship))
 }
