@@ -1,17 +1,20 @@
 import { speedMade } from '../air/advance.ts'
+import { inPort } from '../air/wind.ts'
 import { nextRandom } from '../core/random.ts'
 import { timeOfDate } from '../data/check.ts'
 import type { GameData, ShipType } from '../data/schema.ts'
 import { shipRecord } from '../data/ships.ts'
 import { claim, claimOnHits } from '../detect/claims.ts'
 import { tell } from '../detect/messages.ts'
+import { lookoutHeightM, sightingRanges } from '../detect/sighting.ts'
 import { foughtFor } from '../land/targets.ts'
 import { ALONGSIDE_NMI, enterPort, formTaskForce, sailTo } from '../logistics/convoy.ts'
 import { classOf, shipsById } from '../logistics/fuel.ts'
 import type { ShipState, SimState, World } from '../state.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
-import { type Position, distanceNmi } from '../world/geometry.ts'
+import { type Position, destination, distanceNmi, interpolate } from '../world/geometry.ts'
 import { lightAt } from '../world/sky.ts'
+import { weatherAt } from '../world/weather.ts'
 import { applyTorpedoHit, sinkShip } from './damage.ts'
 import { reliability, tntKg, tubesOf } from './torpedo.ts'
 
@@ -21,9 +24,38 @@ import { reliability, tntKg, tubesOf } from './torpedo.ts'
  * out once an hour against whatever passes within its reach, and the escorts it attacks under hunt it afterwards.
  */
 
-/** A boat on passage attacks what comes this close; one on her station hunts over this much of it. */
-const REACH_NMI = 15
-const STATION_REACH_NMI = 40
+/**
+ * How a boat finds a force and gets in on it (`doc/simulation/submarines.md`, "Attacks"). Its way for the coming hours is
+ * run out in steps this long, and she sees what of it passes her: in each hour's steps she may find it, and she has
+ * this many hours from then to get to it.
+ */
+const STEP_SECONDS = 300
+const CLOSING_HOURS = 3
+/** Nothing is looked at further off than this and what it steams in an hour: no periscope or lookout sees so far. */
+const LOOKS_WITHIN_NMI = 22
+/** The top of a raised periscope above the sea, and how often she puts one up, listening between. Judgement. */
+const PERISCOPE_M = 1
+const PERISCOPE_EVERY_SECONDS = 1800
+/** How far a boat under water hears a force's screws. Judgement: I-11 and I-19 (twice) heard the carriers they went for before they saw them. */
+const HEARS_NMI = 6
+/** She fires from no further than this: 3,000 yards, where the recorded shots at carriers were from 765 to 4,700, most under 2,300. */
+const FIRES_WITHIN_NMI = 1.5
+/** Closing under water she makes this share of her best there: I-26 made 4 knots after Saratoga, half of hers, and I-168 three. */
+const CLOSES_AT = 0.5
+/** With this many destroyers and escorts round it, or carriers, a force can't be closed on the surface. */
+const RINGED_BY = 4
+/**
+ * One she finds too far off to close from where she is, she follows if she makes this many times its speed on the
+ * surface, and gets ahead of it by night: I-17 ran down tankers off California so, and the Americans came to do it as a drill.
+ */
+const FOLLOWS_AT = 1.6
+/** The smoke of a merchant ship stands this much further off than her masts. Judgement. */
+const SMOKE_NMI = 5
+const SMOKES: ReadonlySet<ShipType> = new Set(['cargoShip', 'transport'])
+/** A boat that has got to a force and not past its screen is found by it this often, and hunted. The record's I-9 and I-17 were, of some eight. */
+const FOUND_OUT = 0.3
+/** The forces within this of a boat are looked at each hour. */
+const NEAR_NMI = 58
 /** She dives by day within this of an enemy base, and at any hour within this of an enemy force. */
 const DIVE_NEAR_BASE_NMI = 300
 const DIVE_NEAR_FORCE_NMI = 20
@@ -31,13 +63,14 @@ const DIVE_NEAR_FORCE_NMI = 20
 const CHARGE_HOURS = 6
 /** After an attack she is held down and left astern for this long. */
 const AFTER_ATTACK_SECONDS = 6 * 3600
-/**
- * A boat has no chance of getting in on a force making this many knots: submerged by day, and on the surface by
- * night. Each destroyer or escort screening the force cuts her chance as one more to get past.
- */
-const SUBMERGED_CHASE_KNOTS = 24
-const SURFACED_CHASE_KNOTS = 34
+/** Each destroyer or escort screening the force cuts her chance as one more to get past. */
 const SCREEN_EACH = 0.2
+/**
+ * How often her solution is good, by the target's speed, and otherwise her spread goes wide: of 21 attacks on carriers
+ * under way 10 had a hit, where the torpedoes hit nearly one in five, so they hit or missed together.
+ */
+const WIDE_PER_KNOT = 0.03
+const LEAST_TRUE = 0.4
 /** A force making this speed that she fails to get in on has passed her, and she gets no second approach at it. */
 const PASSES_ABOVE_KNOTS = 10
 /** For six hours after a boat has fired on it a force is alert, and another boat's chance of getting in is this share of what it was. */
@@ -181,15 +214,131 @@ const TYPE_NAMES: Partial<Record<ShipType, string>> = {
 
 /** What the submarine war's log is told of (`scripts/submarineWatch.ts`). One per line, in name order. */
 export type SubmarineEvent =
-  | { kind: 'approach'; boats: TaskForce; target: TaskForce; nmi: number; knots: number; screen: number; night: boolean; chance: number; in: boolean }
+  | { kind: 'approach'; boats: TaskForce; target: TaskForce; nmi: number; knots: number; screen: number; night: boolean; reaches: boolean; chance: number; in: boolean }
   | { kind: 'attack'; boats: TaskForce; target: TaskForce; boat: ShipState; ship: ShipState; type: ShipType; knots: number; night: boolean; fired: number; hits: number; duds: number }
   | { kind: 'lost'; boats: TaskForce; target: TaskForce; boat: ShipState; hunters: number }
 
 /** Set by a script to follow the submarine war. It is only told: a war is the same with it on or off. */
 export const submarineLog: { on?: (event: SubmarineEvent) => void } = {}
 
-/** One boat's attack on a force within her reach. */
-function attack(state: SimState, world: World, boats: TaskForce, boat: ShipState, target: TaskForce, nmi: number, night: boolean): void {
+const CARRIERS: ReadonlySet<ShipType> = new Set(['escortCarrier', 'fleetCarrier', 'lightCarrier'])
+
+/** Where a force will be, each step from now, as long as it is at sea: along its route, or on the course it is steering. */
+function wayOf(state: SimState, world: World, target: TaskForce, knots: number, steps: number): Position[] {
+  const way = [target.position]
+  const stepNmi = (knots * STEP_SECONDS) / 3600
+  const off = target.intoWind ?? target.keepingClear
+  const route = off ? [] : [...target.route]
+  let at = target.position
+  while (way.length <= steps) {
+    if (stepNmi === 0) {
+      way.push(at)
+      continue
+    }
+    if (off) {
+      at = destination(at, off.heading, stepNmi)
+      way.push(at)
+      continue
+    }
+    let left = stepNmi
+    while (route[0] && left > 0) {
+      const nmi = distanceNmi(at, route[0])
+      if (nmi > left) {
+        at = interpolate(at, route[0], left / nmi)
+        left = 0
+      } else {
+        at = route.shift() as Position
+        left -= nmi
+      }
+    }
+    // Its journey ends in port, where she can't follow, or it lies where it ends.
+    if (route.length === 0 && state.bases.some(base => base.side === target.side && distanceNmi(world.data.bases[base.id]?.position ?? target.position, at) <= ALONGSIDE_NMI)) break
+    way.push(at)
+  }
+  return way
+}
+
+/** What a boat makes of a force that comes by her in the next hour: how near it was as she found it, and whether she can get to it. */
+interface Finding {
+  nmi: number
+  knots: number
+  screen: number
+  reaches: boolean
+}
+
+/**
+ * Whether a boat finds a force in the next hour, and if so whether she can get within range of it from where she is.
+ * By day on her station or near the enemy's bases she is under water and puts up a periscope now and then; with a
+ * carrier's aircraft over the force she keeps deep, and has only what she hears. On the surface her lookouts see it.
+ * She can get to it if it comes at any time within range of where she could be by then: one faster than she is only
+ * where it comes nearly over her.
+ */
+function finds(state: SimState, world: World, boats: TaskForce, boat: ShipState, target: TaskForce, night: boolean): Finding | undefined {
+  const data = world.data
+  const shipClass = classOf(data, boat.id)
+  // What it is making, not what is ordered: one lying dead or stopped for oil is a target that doesn't move.
+  const knots = speedMade(state, data, target)
+  if (!shipClass || distanceNmi(target.position, boats.position) > LOOKS_WITHIN_NMI + knots || inPort(state, world, target)) return undefined
+  const index = shipsById(state)
+  const types = target.shipIds.flatMap(id => (index.get(id)?.sunk ? [] : classOf(data, id)?.type ?? []))
+  const screen = types.filter(type => type === 'destroyer' || type === 'escort').length
+  const carriers = types.some(type => CARRIERS.has(type))
+  const overhead = !night && carriers && state.squadrons.some(squadron => 'shipId' in squadron.home && squadron.strength > 0 && target.shipIds.includes(squadron.home.shipId))
+  const down = !night && (overhead || staysDownByDay(state, data, boats))
+  const light = lightAt(state.time, boats.position)
+  const weather = weatherAt(state.seed, state.time, boats.position)
+  const seen = Math.max(0, ...types.map(type => {
+    const masts = sightingRanges(down ? PERISCOPE_M : lookoutHeightM('submarine'), boats.side, type, light, weather).detected
+    return night || !SMOKES.has(type) ? masts : Math.min(weather.visibilityNmi, masts + SMOKE_NMI)
+  }))
+  const hourSteps = 3600 / STEP_SECONDS
+  const looks = PERISCOPE_EVERY_SECONDS / STEP_SECONDS
+  const firstLook = Math.floor(nextRandom(state.random, state.seed, 'submarine') * looks)
+  const way = wayOf(state, world, target, knots, hourSteps * (1 + CLOSING_HOURS))
+  // She works her station to and fro as she looks, and that brings her on more of what is slow than of what is fast.
+  const course = nextRandom(state.random, state.seed, 'submarine') * 360
+  const patrols = boats.patrol?.onStation ? (down ? (shipClass.submerged?.atKnots ?? 3) : shipClass.fuel.atKnots) : 0
+  const from = (step: number): Position => (patrols === 0 ? boats.position : destination(boats.position, course, (patrols * step * STEP_SECONDS) / 3600))
+  let found: number | undefined
+  for (let step = 0; step < hourSteps && step < way.length && found === undefined; step++) {
+    const nmi = distanceNmi(way[step] as Position, from(step))
+    if ((down && nmi <= HEARS_NMI) || (nmi <= seen && (!down || (!overhead && step % looks === firstLook)))) found = step
+  }
+  if (found === undefined) return undefined
+  const her = from(found)
+  const open = !carriers && screen < RINGED_BY
+  const closing = open && !down ? shipClass.machinery.maxSpeedKnots : (shipClass.submerged?.maxSpeedKnots ?? 8) * CLOSES_AT
+  const reaches = (open && shipClass.machinery.maxSpeedKnots >= FOLLOWS_AT * knots) || way.slice(found).some((at, step) => distanceNmi(at, her) - (closing * step * STEP_SECONDS) / 3600 <= FIRES_WITHIN_NMI)
+  return { nmi: distanceNmi(way[found] as Position, her), knots, screen, reaches }
+}
+
+/** The hunt for a boat a force has found: each escort has its chance at her, and a flotilla of small craft in company counts as one more. */
+function hunt(state: SimState, world: World, boats: TaskForce, boat: ShipState, target: TaskForce): void {
+  const data = world.data
+  const index = shipsById(state)
+  let hunters = 0
+  for (const id of target.shipIds) {
+    const ship = index.get(id)
+    const type = classOf(data, id)?.type
+    if (ship && !ship.sunk && (type === 'destroyer' || type === 'escort')) hunters++
+  }
+  for (const flotilla of state.flotillas) if (flotilla.taskForceId === target.id && flotilla.count > 0 && data.craft[flotilla.craft]?.depthCharges !== undefined) hunters++
+  const escapes = (1 - huntKills(target.side, state.time)) ** hunters
+  if (hunters === 0 || nextRandom(state.random, state.seed, 'submarine') <= escapes) return
+  sinkShip({ state, world }, boat, 'Depth charged')
+  submarineLog.on?.({ kind: 'lost', boats, target, boat, hunters })
+  // Her own side learns only that she does not come back.
+  const told = state.messages.findLast(message => message.kind === 'shipSunk' && message.shipId === boat.id)
+  if (told) {
+    told.kind = 'submarineLost'
+    delete told.detail
+  }
+  // Told already as she sank where they held a contact on her.
+  if (!boat.sunk?.seen) claim(state, world, target.side, boat, { by: 'ships', grounds: 'seen', position: target.position }, undefined, `${target.name}'s escorts: a submarine`)
+}
+
+/** One boat's attack on a force she has found. */
+function attack(state: SimState, world: World, boats: TaskForce, boat: ShipState, target: TaskForce, { nmi, knots: targetKnots, screen, reaches }: Finding, night: boolean): void {
   const data = world.data
   const index = shipsById(state)
   const shipClass = classOf(data, boat.id)
@@ -197,25 +346,16 @@ function attack(state: SimState, world: World, boats: TaskForce, boat: ShipState
   const torpedo = tubes && data.torpedoes[tubes.torpedo]
   if (!shipClass || !torpedo || torpedoesLeft(boat, shipClass) === 0) return
   const roll = (): number => nextRandom(state.random, state.seed, 'submarine')
-  // What she is making, not what is ordered: one lying dead or stopped for oil is a target that doesn't move.
-  const targetKnots = speedMade(state, data, target)
-  // Whether she gets in: the nearer and the slower her target the better, and on the surface at night she can chase.
-  // Submerged by day she makes a few knots and gets in only on a force coming almost over her; and each destroyer
-  // or escort of its screen is one more she must get past.
-  const reach = boats.patrol?.onStation ? 10 : 6
-  let screen = 0
-  for (const id of target.shipIds) {
-    const type = classOf(data, id)?.type
-    if (!index.get(id)?.sunk && (type === 'destroyer' || type === 'escort')) screen++
-  }
   // A force a boat has lately fired on is alert: zigzagging, its screen hunting.
   const alert = target.submarineAlert !== undefined && state.time - target.submarineAlert < AFTER_ATTACK_SECONDS ? ALERT_SHARE : 1
-  const approach = (alert * Math.min(1, reach / Math.max(1, nmi)) * Math.max(0.05, 1 - targetKnots / (night ? SURFACED_CHASE_KNOTS : SUBMERGED_CHASE_KNOTS))) / (1 + SCREEN_EACH * screen)
+  // Each destroyer or escort of its screen is one more she must get past.
+  const approach = reaches ? alert / (1 + SCREEN_EACH * screen) : 0
   const gotIn = roll() <= approach
-  submarineLog.on?.({ kind: 'approach', boats, target, nmi, knots: targetKnots, screen, night, chance: approach, in: gotIn })
+  submarineLog.on?.({ kind: 'approach', boats, target, nmi, knots: targetKnots, screen, night, reaches, chance: approach, in: gotIn })
   if (!gotIn) {
     // A force under way that she could not get in on has gone by: she is left astern of it.
     if (targetKnots >= PASSES_ABOVE_KNOTS) boats.passedBy = { taskForceId: target.id, time: state.time }
+    if (reaches && screen > 0 && roll() < FOUND_OUT) hunt(state, world, boats, boat, target)
     return
   }
   const wants = boats.patrol?.targets ?? (boat.side === 'japan' ? 'warships' : 'merchants')
@@ -231,7 +371,10 @@ function attack(state: SimState, world: World, boats: TaskForce, boat: ShipState
   const fired = fire(boat, shipClass, WARSHIP_VALUE[best.type] >= 2 ? 6 : 3)
   if (fired === 0) return
   const works = reliability(torpedo, state.time)
-  const chance = 0.32 * Math.max(0.3, 1 - targetKnots / 50) * (night ? 0.8 : 1)
+  // Her torpedoes hit about one time in three against a target lying still, fewer the faster it is and at night; but a
+  // spread fired on a wrong speed or course goes wide as one, and one fired on the right ones hits the more.
+  const solved = Math.max(LEAST_TRUE, 1 - WIDE_PER_KNOT * targetKnots)
+  const chance = roll() < solved ? (0.32 * Math.max(0.3, 1 - targetKnots / 50) * (night ? 0.8 : 1)) / solved : 0
   let hits = 0
   let duds = 0
   for (let each = 0; each < fired; each++) {
@@ -263,27 +406,7 @@ function attack(state: SimState, world: World, boats: TaskForce, boat: ShipState
   boats.attackedAt = state.time
   boats.submerged = true
   target.submarineAlert = state.time
-  // The escorts hunt her: each has its chance, and a flotilla of small craft in company counts as one more.
-  let hunters = 0
-  for (const id of target.shipIds) {
-    const ship = index.get(id)
-    const type = classOf(data, id)?.type
-    if (ship && !ship.sunk && (type === 'destroyer' || type === 'escort')) hunters++
-  }
-  for (const flotilla of state.flotillas) if (flotilla.taskForceId === target.id && flotilla.count > 0 && data.craft[flotilla.craft]?.depthCharges !== undefined) hunters++
-  const escapes = (1 - huntKills(target.side, state.time)) ** hunters
-  if (hunters > 0 && roll() > escapes) {
-    sinkShip({ state, world }, boat, 'Depth charged')
-    submarineLog.on?.({ kind: 'lost', boats, target, boat, hunters })
-    // Her own side learns only that she does not come back.
-    const told = state.messages.findLast(message => message.kind === 'shipSunk' && message.shipId === boat.id)
-    if (told) {
-      told.kind = 'submarineLost'
-      delete told.detail
-    }
-    // Told already as she sank where they held a contact on her.
-    if (!boat.sunk?.seen) claim(state, world, target.side, boat, { by: 'ships', grounds: 'seen', position: target.position }, undefined, `${target.name}'s escorts: a submarine`)
-  }
+  hunt(state, world, boats, boat, target)
 }
 
 /** Whether a submarine force keeps under by day where it is: on its station, or within reach of an enemy base's aircraft. */
@@ -308,7 +431,7 @@ export function hourOfSubmarines(state: SimState, world: World): void {
   const index = shipsById(state)
   const engaged = new Set(state.engagements.flatMap(engagement => engagement.taskForceIds))
   for (const boats of boatsOf) {
-    const enemies = state.taskForces.filter(other => other.side !== boats.side && other.submerged === undefined && Math.abs(other.position.lat - boats.position.lat) < 1 && distanceNmi(other.position, boats.position) <= STATION_REACH_NMI)
+    const enemies = state.taskForces.filter(other => other.side !== boats.side && other.submerged === undefined && Math.abs(other.position.lat - boats.position.lat) < 1 && distanceNmi(other.position, boats.position) <= NEAR_NMI)
     const night = lightAt(state.time, boats.position).daylight < 0.5
     const held = boats.attackedAt !== undefined && state.time - boats.attackedAt < AFTER_ATTACK_SECONDS
     let flat = false
@@ -324,14 +447,18 @@ export function hourOfSubmarines(state: SimState, world: World): void {
     const wantsDown = held || enemies.some(other => distanceNmi(other.position, boats.position) <= DIVE_NEAR_FORCE_NMI) || (!night && staysDownByDay(state, data, boats))
     boats.submerged = wantsDown && !flat
     if (held || enemies.length === 0) continue
-    const reachNmi = boats.patrol?.onStation ? STATION_REACH_NMI : REACH_NMI
+    const near = enemies.filter(other => !engaged.has(other.id)).sort((a, b) => distanceNmi(a.position, boats.position) - distanceNmi(b.position, boats.position))
     for (const id of [...boats.shipIds]) {
       const boat = index.get(id)
       if (!boat || boat.sunk) continue
       const passed = boats.passedBy && state.time - boats.passedBy.time < AFTER_ATTACK_SECONDS ? boats.passedBy.taskForceId : undefined
-      const target = enemies.filter(other => other.id !== passed && !engaged.has(other.id) && distanceNmi(other.position, boats.position) <= reachNmi).sort((a, b) => distanceNmi(a.position, boats.position) - distanceNmi(b.position, boats.position))[0]
-      if (!target || target.shipIds.length === 0) break
-      attack(state, world, boats, boat, target, distanceNmi(target.position, boats.position), night)
+      for (const target of near) {
+        if (target.id === passed || target.shipIds.length === 0) continue
+        const found = finds(state, world, boats, boat, target, night)
+        if (!found) continue
+        attack(state, world, boats, boat, target, found, night)
+        break
+      }
     }
   }
 }
@@ -380,7 +507,7 @@ export function hourOfPatrols(state: SimState, world: World): void {
         continue
       }
       patrol.onStation = true
-      patrol.until = state.time + ON_STATION_SECONDS
+      patrol.until = patrol.leaves ?? state.time + ON_STATION_SECONDS
       boats.route = []
       const first = boats.shipIds[0]
       tell(state, { side: boats.side, kind: 'submarineOnStation', taskForceId: boats.id, taskForceName: boats.name, position: { ...boats.position }, ...(first !== undefined && { shipId: first }) })
@@ -391,7 +518,19 @@ export function hourOfPatrols(state: SimState, world: World): void {
       const shipClass = classOf(data, id)
       return !ship || !shipClass || torpedoesLeft(ship, shipClass) === 0 || ship.fuelTons < shipClass.fuel.tons * HOME_BELOW_FUEL
     })
-    if (spent || (patrol.until !== undefined && state.time >= patrol.until)) comeHome(state, world, boats)
+    if (!spent && (patrol.until === undefined || state.time < patrol.until)) continue
+    // Sent on to another station, by the record, or home.
+    const { then } = patrol
+    delete patrol.then
+    delete patrol.leaves
+    if (spent || !then || !sailTo(world, boats, then.centre)) {
+      comeHome(state, world, boats)
+      continue
+    }
+    delete patrol.onStation
+    delete patrol.until
+    patrol.centre = { ...then.centre }
+    if (then.leaves !== undefined) patrol.leaves = then.leaves
   }
 }
 

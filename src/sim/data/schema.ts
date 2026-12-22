@@ -831,6 +831,10 @@ const scenarioForce = z.strictObject({
   boundFor: z.union([id, position]).optional(),
   /** Submarines on patrol: the base they sailed from, or were to go back to, when their time on station is up. */
   patrolFrom: id.optional(),
+  /** The day they left that station, where the record has it or it can be worked out; otherwise their staff keeps them there its own time. */
+  patrolUntil: date.optional(),
+  /** Where they were sent on to then, and until when; otherwise they go back to that base. */
+  patrolThen: z.strictObject({ position, until: date.optional() }).optional(),
   ships: z.array(id).min(1),
   /** How its place is known; "estimated" where the record gives a day's run rather than a fix. */
   fix: z.enum(['estimated', 'recorded']),

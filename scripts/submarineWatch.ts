@@ -58,6 +58,7 @@ interface Tally {
   passes: number
   looks: number
   chance: number
+  reached: number
   in: number
   attacks: number
   fired: number
@@ -68,7 +69,7 @@ interface Tally {
   steamedNmi: number
   sunk: number
 }
-const none = (): Tally => ({ passes: 0, looks: 0, chance: 0, in: 0, attacks: 0, fired: 0, hits: 0, duds: 0, hitting: 0, forceHours: 0, steamedNmi: 0, sunk: 0 })
+const none = (): Tally => ({ passes: 0, looks: 0, chance: 0, reached: 0, in: 0, attacks: 0, fired: 0, hits: 0, duds: 0, hitting: 0, forceHours: 0, steamedNmi: 0, sunk: 0 })
 const tallies: Record<Side, Record<Kind, Tally>> = { allies: { carriers: none(), merchants: none(), warships: none() }, japan: { carriers: none(), merchants: none(), warships: none() } }
 const boatHours: Record<Side, { sea: number; station: number; hours: number }> = { allies: { sea: 0, station: 0, hours: 0 }, japan: { sea: 0, station: 0, hours: 0 } }
 const lostTo = new Map<string, number>()
@@ -92,9 +93,10 @@ submarineLog.on = event => {
     together.set(key, state.time)
     tally.looks++
     tally.chance += event.chance
+    if (event.reaches) tally.reached++
     if (event.in) tally.in++
     if (kind === 'carriers') speeds[boats.side].push(event.knots)
-    if (list && kind === 'carriers') console.log(`${day()}: ${boats.side} ${boats.name} ${event.in ? 'GOT IN' : 'missed'} on ${target.name}, ${event.nmi.toFixed(0)} nmi, ${event.knots.toFixed(0)} knots, ${event.screen} screening, ${event.night ? 'night' : 'day'}, chance ${(100 * event.chance).toFixed(0)}%; ${near(target.position)}; ${target.mission?.kind ?? 'no mission'}`)
+    if (list && kind === 'carriers') console.log(`${day()}: ${boats.side} ${boats.name} ${event.in ? 'GOT IN' : event.reaches ? 'kept out' : 'too far off'} on ${target.name}, ${event.nmi.toFixed(0)} nmi, ${event.knots.toFixed(0)} knots, ${event.screen} screening, ${event.night ? 'night' : 'day'}, chance ${(100 * event.chance).toFixed(0)}%; ${near(target.position)}; ${target.mission?.kind ?? 'no mission'}`)
     return
   }
   tally.attacks++
@@ -152,7 +154,7 @@ for (const side of SIDES) {
   console.log(`${side} submarines: ${(hours.sea / hours.hours).toFixed(1)} at sea on an average day, ${(hours.station / hours.hours).toFixed(1)} on station`)
   for (const kind of KINDS) {
     const t = tallies[side][kind]
-    console.log(`  against ${kind}: ${(t.forceHours / 24).toFixed(0)} force-days at sea, ${(t.steamedNmi / Math.max(1, t.forceHours)).toFixed(1)} knots on average; passes ${t.passes}, looks ${t.looks} at ${((100 * t.chance) / Math.max(1, t.looks)).toFixed(1)}%, got in ${t.in}; attacks ${t.attacks}, with a hit ${t.hitting}; fired ${t.fired}, hits ${t.hits}, duds ${t.duds}; sunk ${t.sunk}`)
+    console.log(`  against ${kind}: ${(t.forceHours / 24).toFixed(0)} force-days at sea, ${(t.steamedNmi / Math.max(1, t.forceHours)).toFixed(1)} knots on average; passes ${t.passes}, looks ${t.looks} at ${((100 * t.chance) / Math.max(1, t.looks)).toFixed(1)}%, could reach ${t.reached}, got in ${t.in}; attacks ${t.attacks}, with a hit ${t.hitting}; fired ${t.fired}, hits ${t.hits}, duds ${t.duds}; sunk ${t.sunk}`)
   }
   const knots = speeds[side]
   console.log(`  knots of carrier forces as looked at: ${[[0, 1], [1, 10], [10, 15], [15, 20], [20, 25], [25, 40]].map(([from, to]) => `${from}-${to} ${knots.filter(each => each >= from! && each < to!).length}`).join(', ')}`)
