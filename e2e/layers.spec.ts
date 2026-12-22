@@ -98,6 +98,8 @@ test('the Weather button shows and hides the weather, and moves nothing', async 
 })
 
 test('the wind, the weather\'s labels and the tropics and equator each have a switch, the wind off to start', async ({ page }) => {
+  // A new war's weather is drawn from the clock, and some have no weather to label in sight: this test always plays one that has.
+  await page.clock.setFixedTime(2)
   await startWar(page)
   await withoutClearing(page)
   const layers = page.getByRole('group', { name: 'Layers' })

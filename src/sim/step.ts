@@ -5,6 +5,7 @@ import { airStep } from './air/air.ts'
 import { dayOfAirArrivals } from './air/arrivals.ts'
 import { sailIntoWind, turnIntoWind } from './air/wind.ts'
 import { dayOfReplacements } from './air/replacements.ts'
+import { DISABLED_EVERY_SECONDS, disabledShips } from './combat/disabled.ts'
 import { battleStep, damageTick, updateEngagements } from './combat/engagement.ts'
 import { HEAVY_WEATHER_SECONDS, heavyWeatherStep, hourOfTyphoons } from './combat/heavyWeather.ts'
 import { dayOfPatrols, hourOfPatrols, hourOfSubmarines, submergedKnots } from './combat/submarine.ts'
@@ -62,6 +63,7 @@ function theatre(state: SimState, world: World): void {
   moveFlotillas(state, world, THEATRE_TICK_SECONDS)
   airStep(state, world, THEATRE_TICK_SECONDS)
   if (state.time % DETECT_EVERY_SECONDS === 0) detect(state, world)
+  if (state.time % DISABLED_EVERY_SECONDS === 0) disabledShips(state, world)
   if (state.time % HEAVY_WEATHER_SECONDS === 0) heavyWeatherStep(state, world)
   if (state.time % 3600 === 0) {
     updateShips(state, world.data)

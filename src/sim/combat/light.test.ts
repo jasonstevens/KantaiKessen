@@ -15,6 +15,7 @@ import { type Weather, weatherAt } from '../world/weather.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { benchState } from './bench.ts'
 import { BENCHES } from './benches.ts'
+import { ensureDamage, modelOf } from './damage.ts'
 import { lookOut } from './engagement.ts'
 import { solutionCap, trackTarget } from './gunnery.ts'
 import { GLOW_NMI, type Lighting, type LightingForce, SEARCHLIGHT_NMI, SEARCHLIGHT_SEEN_NMI, STAR_SHELL_LIGHT_NMI, clearLight, glowing, illuminate, laySmoke, litShips, nightDoctrine, puffAt, smokeScreen, starShellTurrets, starShellsCarried } from './light.ts'
@@ -59,12 +60,27 @@ const shipOf = (state: SimState, id: string): ShipState => state.ships.find(ship
 const lightsShown = (state: SimState, side: 'allies' | 'japan'): string[] => state.ships.filter(ship => ship.side === side && ship.battle?.searchlight !== undefined).map(ship => ship.id)
 
 describe('a navy\'s doctrine at night', () => {
+  const doctrine = ({ radarPlot, searchlights, starShell, torpedoesByMount, torpedoesFirst }: (typeof world.data.nightFighting)[string]) => ({ radarPlot, searchlights, starShell, torpedoesFirst, ...(torpedoesByMount && { torpedoesByMount }) })
+
   it('is its latest entry from on or before the day, and none before its first', () => {
-    for (const entry of Object.values(world.data.nightFighting)) {
+    const navies = Object.values(world.data.nightFighting).filter(entry => entry.ship === undefined)
+    for (const entry of navies) {
       const from = timeOfDate(entry.from)
-      expect(nightDoctrine(world.data, entry.navy, from + 3600)).toEqual({ searchlights: entry.searchlights, starShell: entry.starShell })
-      const earlier = Object.values(world.data.nightFighting).filter(other => other.navy === entry.navy && other.from < entry.from).toSorted((a, b) => b.from.localeCompare(a.from))[0]
-      expect(nightDoctrine(world.data, entry.navy, from - 3600)).toEqual(earlier ? { searchlights: earlier.searchlights, starShell: earlier.starShell } : { searchlights: 'never', starShell: 'never' })
+      expect(nightDoctrine(world.data, entry.navy, from + 3600)).toEqual(doctrine(entry))
+      const earlier = navies.filter(other => other.navy === entry.navy && other.from < entry.from).toSorted((a, b) => b.from.localeCompare(a.from))[0]
+      expect(nightDoctrine(world.data, entry.navy, from - 3600)).toEqual(earlier ? doctrine(earlier) : { radarPlot: false, searchlights: 'never', starShell: 'never', torpedoesFirst: false })
+    }
+  })
+
+  it('is a ship\'s own where she has an entry, until her navy\'s next', () => {
+    const own = Object.values(world.data.nightFighting).filter(entry => entry.ship !== undefined)
+    expect(own.length).toBeGreaterThan(0)
+    for (const entry of own) {
+      const from = timeOfDate(entry.from)
+      expect(nightDoctrine(world.data, entry.navy, from + 3600, entry.ship)).toEqual(doctrine(entry))
+      expect(nightDoctrine(world.data, entry.navy, from + 3600)).toEqual(nightDoctrine(world.data, entry.navy, from - 3600))
+      const next = Object.values(world.data.nightFighting).filter(other => other.navy === entry.navy && other.ship === undefined && other.from > entry.from).toSorted((a, b) => a.from.localeCompare(b.from))[0]
+      if (next) expect(nightDoctrine(world.data, entry.navy, timeOfDate(next.from) + 3600, entry.ship)).toEqual(doctrine(next))
     }
   })
 })
@@ -158,7 +174,7 @@ describe('searchlights', () => {
 
 describe('star shell', () => {
   it('is fired by a gun of a destroyer\'s or light cruiser\'s calibre, to burst beyond the target, one over a target at a time', () => {
-    const { state, forces } = placed(AUGUST_NIGHT, ['chokai', 'fubuki'], ['chicago'], 3)
+    const { state, forces } = placed(AUGUST_NIGHT, ['fubuki', 'chokai'], ['chicago'], 3)
     const fubuki = shipOf(state, 'fubuki')
     const carried = starShellsCarried(world.data, classOf(world.data, 'fubuki')!)
     expect(carried).toBeGreaterThan(0)
@@ -189,7 +205,18 @@ describe('star shell', () => {
     for (const shipClass of Object.values(world.data.classes)) {
       for (const index of starShellTurrets(world.data, shipClass)) expect(world.data.guns[shipClass.main[index]!.gun]!.calibreMm).toBeLessThanOrEqual(155)
     }
-    const heavy = placed(AUGUST_NIGHT, ['chokai', 'aoba'], ['chicago'], 3)
+    // A heavy cruiser fires it from her 12 cm secondary guns, and none once they are out of action.
+    const heavy = placed(AUGUST_NIGHT, ['chokai'], ['chicago'], 3)
+    illuminate(heavy.state, world, heavy.forces, lighting(heavy.state))
+    const [shell] = heavy.state.starShells
+    expect(shell?.firerId).toBe('chokai')
+    const chokai = shipOf(heavy.state, 'chokai')
+    expect(chokai.rounds).toBeUndefined()
+    heavy.state.starShells = []
+    delete chokai.battle!.starShellAt
+    const { model } = modelOf(world.data, 'chokai')!
+    const damage = ensureDamage(chokai, model)
+    damage.fire.fill(0.9)
     illuminate(heavy.state, world, heavy.forces, lighting(heavy.state))
     expect(heavy.state.starShells).toEqual([])
     const day = placed(AUGUST_NOON, ['fubuki'], ['chicago'], 3)

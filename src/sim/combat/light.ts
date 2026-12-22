@@ -13,6 +13,7 @@ import type { Weather } from '../world/weather.ts'
 import { condition, modelOf } from './damage.ts'
 import { bears, reachYards, tableAt } from './gunnery.ts'
 import { YARDS_PER_NMI, bearingTo, offsetNmi, rangeYards } from './kinematics.ts'
+import { secondaryBarrels, secondaryBatteries, secondaryReach, secondaryWorking } from './secondary.ts'
 
 /**
  * The night action (`doc/simulation/engagements.md`, "The night action"): the light ships fought by, and the smoke
@@ -29,7 +30,7 @@ export const STAR_SHELL_BURN_SECONDS = 60
 /** It is fired to burst this far beyond the target, so she shows up against the light, and lands this far off at most. */
 const STAR_SHELL_BEYOND_NMI = 0.4
 const STAR_SHELL_SCATTER_NMI = 0.4
-/** Guns of this calibre fired star shell: a destroyer's or a light cruiser's main battery. Heavier guns' star shell, and the secondary batteries that fired most of it, are not modelled. */
+/** Guns of this calibre fired star shell: a destroyer's or a light cruiser's main battery, or the secondary battery of a ship with heavier guns. */
 const STAR_SHELL_CALIBRE_MM = [100, 155] as const
 /** Each such gun carried this many star shell. */
 const STAR_SHELLS_PER_GUN = 10
@@ -96,31 +97,45 @@ const SMOKE_TYPES: ReadonlySet<ShipType> = new Set<ShipType>([
   'escort',
 ])
 
-export interface NightDoctrine {
+/** The light a ship shows at night. */
+export interface NightLighting {
   searchlights: NightLights
   starShell: NightLights
 }
 
-const NO_LIGHTS: NightDoctrine = { searchlights: 'never', starShell: 'never' }
-const ALL_LIGHTS: NightDoctrine = { searchlights: 'always', starShell: 'always' }
+export interface NightDoctrine extends NightLighting {
+  /** Its forces fight from a plot kept off surface radar: they keep the picture longer, and fight from further off. */
+  radarPlot: boolean
+  /** Guns are held until the torpedoes have run. */
+  torpedoesFirst: boolean
+  /** Close in, a ship fires a mount of tubes at a time and keeps the rest. */
+  torpedoesByMount?: true
+}
 
-/** How a navy's ships used light at night on a day: its latest entry in `nightFighting/` from on or before it. */
-export function nightDoctrine(data: GameData, navy: Navy, time: SimTime): NightDoctrine {
+const NO_DOCTRINE: NightDoctrine = { radarPlot: false, searchlights: 'never', starShell: 'never', torpedoesFirst: false }
+const NO_LIGHTS: NightLighting = { searchlights: 'never', starShell: 'never' }
+const ALL_LIGHTS: NightLighting = { searchlights: 'always', starShell: 'always' }
+
+/**
+ * How a navy's ships fought at night on a day: its latest entry in `nightFighting/` from on or before it, or a ship's
+ * own entry where she has one and her navy has none since.
+ */
+export function nightDoctrine(data: GameData, navy: Navy, time: SimTime, shipId?: string): NightDoctrine {
   let best: { from: number; doctrine: NightDoctrine } | undefined
   for (const entry of Object.values(data.nightFighting)) {
-    if (entry.navy !== navy) continue
+    if (entry.navy !== navy || (entry.ship !== undefined && entry.ship !== shipId)) continue
     const from = timeOfDate(entry.from)
-    if (from <= time && (!best || from > best.from)) best = { from, doctrine: { searchlights: entry.searchlights, starShell: entry.starShell } }
+    if (from <= time && (!best || from > best.from)) best = { from, doctrine: { radarPlot: entry.radarPlot, searchlights: entry.searchlights, starShell: entry.starShell, torpedoesFirst: entry.torpedoesFirst, ...(entry.torpedoesByMount && { torpedoesByMount: true as const }) } }
   }
-  return best?.doctrine ?? NO_LIGHTS
+  return best?.doctrine ?? NO_DOCTRINE
 }
 
 /** The light a ship shows by her force's orders, or where it has none, by her navy's doctrine. */
-export function lightsOf(state: SimState, world: World, taskForce: TaskForce, ship: ShipState): NightDoctrine {
+export function lightsOf(state: SimState, world: World, taskForce: TaskForce, ship: ShipState): NightLighting {
   if (taskForce.orders?.lights === 'dark') return NO_LIGHTS
   if (taskForce.orders?.lights === 'illuminate') return ALL_LIGHTS
   const navy = shipRecord(world.data, ship.id)?.navy
-  return navy ? nightDoctrine(world.data, navy, state.time) : NO_LIGHTS
+  return navy ? nightDoctrine(world.data, navy, state.time, ship.id) : NO_LIGHTS
 }
 
 /** Whether a doctrine has a ship light up: always, or only when no radar of hers can lay her guns. */
@@ -140,9 +155,20 @@ export function starShellTurrets(data: GameData, shipClass: ShipClass): number[]
   return turrets
 }
 
+/** The battery of a class that fires its star shell, where its main guns are too heavy to. */
+export function starShellBattery(data: GameData, shipClass: ShipClass): number | undefined {
+  if (starShellTurrets(data, shipClass).length > 0) return undefined
+  return secondaryBatteries(data, shipClass).find(index => {
+    const calibre = data.guns[shipClass.batteries[index]?.gun ?? '']?.calibreMm ?? 0
+    return calibre >= STAR_SHELL_CALIBRE_MM[0] && calibre <= STAR_SHELL_CALIBRE_MM[1]
+  })
+}
+
 /** The star shell a ship of a class carries. */
 export function starShellsCarried(data: GameData, shipClass: ShipClass): number {
-  return starShellTurrets(data, shipClass).reduce((sum, index) => sum + (shipClass.main[index]?.barrels ?? 0) * STAR_SHELLS_PER_GUN, 0)
+  const battery = starShellBattery(data, shipClass)
+  const secondary = battery === undefined ? undefined : shipClass.batteries[battery]
+  return starShellTurrets(data, shipClass).reduce((sum, index) => sum + (shipClass.main[index]?.barrels ?? 0) * STAR_SHELLS_PER_GUN, 0) + (secondary ? secondary.mounts * secondary.barrels * STAR_SHELLS_PER_GUN : 0)
 }
 
 export function hasSearchlight(shipClass: ShipClass): boolean {
@@ -276,15 +302,18 @@ export function illuminate(state: SimState, world: World, forces: readonly Light
       const lightingIt = state.starShells.some(shell => shell.side === force.taskForce.side && shell.burnsOutAt - state.time > STAR_SHELL_RELIGHT_SECONDS && rangeYards(shell.position, at) <= STAR_SHELL_LIGHT_NMI * 0.8 * YARDS_PER_NMI)
       if (lightingIt) continue
       const firer = starShellFirer(state, world, force, target, lighting)
-      if (firer && fireStarShell(state, world, force, firer.ship, firer.turret, target)) fired.add(force)
+      if (firer && fireStarShell(state, world, force, firer.ship, firer.mount, target)) fired.add(force)
     }
   }
   return fired
 }
 
+/** What fires a star shell: a main turret, or a mount of a secondary battery. */
+type StarShellMount = { battery: number } | { turret: number }
+
 /** The ship of a force to fire star shell over a target: one already firing on her if any can, else the nearest that can. */
-function starShellFirer(state: SimState, world: World, force: LightingForce, target: ShipState, lighting: Lighting): { ship: ShipState; turret: number } | undefined {
-  let best: { ship: ShipState; turret: number; score: number } | undefined
+function starShellFirer(state: SimState, world: World, force: LightingForce, target: ShipState, lighting: Lighting): { ship: ShipState; mount: StarShellMount } | undefined {
+  let best: { ship: ShipState; mount: StarShellMount; score: number } | undefined
   const at = (target.battle as NonNullable<ShipState['battle']>).position
   for (const ship of force.ships) {
     const battle = ship.battle
@@ -303,19 +332,24 @@ function starShellFirer(state: SimState, world: World, force: LightingForce, tar
       const table = mount && world.data.rangeTables[mount.gun]
       return mount && table && working[index] && (battle.nextFire[index] ?? -Infinity) <= state.time && bears(mount, relative) && yards <= reachYards(table, mount.maxElevationDegrees) * 0.8
     })
-    if (turret === undefined) continue
+    const battery = turret === undefined && found ? starShellBattery(world.data, shipClass) : undefined
+    const secondary = battery === undefined ? undefined : shipClass.batteries[battery]
+    const batteryTable = secondary && world.data.rangeTables[secondary.gun]
+    const batteryBears = found && secondary && batteryTable && secondaryBarrels(secondary, relative) > 0 && secondaryWorking(found.shipClass, found.model, ship.damage) > 0 && yards <= secondaryReach(batteryTable)
+    const mount: StarShellMount | undefined = turret !== undefined ? { turret } : battery !== undefined && batteryBears ? { battery } : undefined
+    if (!mount) continue
     const score = yards * (battle.targetId === target.id ? 0.5 : 1)
-    if (!best || score < best.score) best = { ship, turret, score }
+    if (!best || score < best.score) best = { ship, mount, score }
   }
-  return best && { ship: best.ship, turret: best.turret }
+  return best && { ship: best.ship, mount: best.mount }
 }
 
-/** A ship fires one star shell from a turret, to burst beyond a target. */
-function fireStarShell(state: SimState, world: World, force: LightingForce, ship: ShipState, turret: number, target: ShipState): boolean {
+/** A ship fires one star shell, to burst beyond a target. */
+function fireStarShell(state: SimState, world: World, force: LightingForce, ship: ShipState, from: StarShellMount, target: ShipState): boolean {
   const battle = ship.battle
   const enemy = target.battle
   const shipClass = classOf(world.data, ship.id)
-  const mount = shipClass?.main[turret]
+  const mount = 'turret' in from ? shipClass?.main[from.turret] : shipClass?.batteries[from.battery]
   const table = mount && world.data.rangeTables[mount.gun]
   const gun = mount && world.data.guns[mount.gun]
   if (!battle || !enemy || !shipClass || !mount || !table || !gun) return false
@@ -329,8 +363,8 @@ function fireStarShell(state: SimState, world: World, force: LightingForce, ship
   ship.starShells = (ship.starShells ?? starShellsCarried(world.data, shipClass)) - 1
   battle.starShellAt = state.time
   battle.firedAt = state.time
-  // The mount that fired it waits its reload before it fires again.
-  battle.nextFire[turret] = state.time + Math.ceil(60 / gun.roundsPerMinute / 0.4)
+  // The turret that fired it waits its reload before it fires again; one mount of a battery is not missed.
+  if ('turret' in from) battle.nextFire[from.turret] = state.time + Math.ceil(60 / gun.roundsPerMinute / 0.4)
   return true
 }
 

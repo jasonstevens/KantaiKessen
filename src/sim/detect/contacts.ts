@@ -71,14 +71,21 @@ export const FURTHEST_DEGREES = 0.6
 const POSITION_ERROR: Record<ContactLevel, number> = { detected: 0.08, classified: 0.03, identified: 0.01 }
 
 /** The radar a ship carries on a day: the range of her best set against a large ship, 0 with none. */
-const fits = new WeakMap<GameData, Map<string, { from: SimTime; until: SimTime; rangeNmi: number; gunnery: boolean }[]>>()
+const fits = new WeakMap<GameData, Map<string, { from: SimTime; until: SimTime; rangeNmi: number; gunnery: boolean; laying: boolean }[]>>()
 
-/** The radar a ship carries on a day: how far her best set finds a large ship, and whether any set can lay her guns. */
-export function radarFit(data: GameData, shipId: string, time: SimTime): { rangeNmi: number; gunnery: boolean } {
+/**
+ * The radar a ship carries on a day: how far her best set finds a large ship, whether any set can give her guns a
+ * range, and whether one made to lay guns can.
+ */
+export function radarFit(data: GameData, shipId: string, time: SimTime): { rangeNmi: number; gunnery: boolean; laying: boolean } {
   const rangeNmi = radarOf(data, shipId, time)
   let gunnery = false
-  for (const set of fits.get(data)?.get(shipId) ?? []) if (set.from <= time && time < set.until && set.gunnery) gunnery = true
-  return { rangeNmi, gunnery }
+  let laying = false
+  for (const set of fits.get(data)?.get(shipId) ?? []) if (set.from <= time && time < set.until && set.gunnery) {
+    gunnery = true
+    laying ||= set.laying
+  }
+  return { rangeNmi, gunnery, laying }
 }
 
 function radarOf(data: GameData, shipId: string, time: SimTime): number {
@@ -89,7 +96,7 @@ function radarOf(data: GameData, shipId: string, time: SimTime): number {
       const sets = (ship.sensors ?? []).flatMap(fit => {
         const sensor = data.sensors[fit.sensor]
         // A fire-control set lays the guns and searches for nothing.
-        return sensor ? [{ from: timeOfDate(fit.from), until: fit.until ? timeOfDate(fit.until) : Infinity, rangeNmi: sensor.role === 'fireControl' ? 0 : sensor.surfaceRangeNmi, gunnery: sensor.role !== 'airSearch' }] : []
+        return sensor ? [{ from: timeOfDate(fit.from), until: fit.until ? timeOfDate(fit.until) : Infinity, rangeNmi: sensor.role === 'fireControl' ? 0 : sensor.surfaceRangeNmi, gunnery: sensor.role !== 'airSearch', laying: sensor.role === 'fireControl' }] : []
       })
       if (sets.length > 0) byShip.set(id, sets)
     }

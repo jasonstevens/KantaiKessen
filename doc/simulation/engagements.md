@@ -41,12 +41,23 @@ Where opposing ships are near each other the war is fought ship by ship (`src/si
   tracks looks a minute ahead. A force following its route steers straight for its next waypoint while the way
   is clear water, and turns from the land between otherwise; once it is out of action it is routed afresh by sea
   to that waypoint, or, where there is no way to it, to its destination.
-- **Seeing.** A ship is seen, and so can be fired on, inside the range at which her type is classified, or three
+- **Seeing.** Each ship fires only on what she can make out herself: by eye, by the flash of an enemy's guns alone, or
+  by her own radar alone (`sees` on her battle; `lookOut`). What the force as a whole has in sight goes on the chart
+  and to its admiral's estimate, not to every gun director. A ship is seen inside the range at which her type is classified, or three
   quarters of the range at which she is detected; at night, lit (by star shell, a searchlight or her own fires) or
-  just fired within 10 miles, and showing a searchlight within 15; or by a gunnery radar within 15 miles. Smoke
+  just fired within 10 miles, and showing a searchlight within 15; or by a gunnery radar within 15 miles, or 0.4 of that where land
+  lies within a mile and a half behind her, which hides her echo among the shore's. Smoke
   between hides her from the eye, not from radar ("The night action" below).
-- **Action stations.** A force's guns are ready 180 seconds after it enters an engagement. In a force caught
-  unready (the benches only, so far) a ship fires only once she herself has been hit, 180 seconds after.
+- **Action stations and surprise.** A force goes to action stations when its side first holds a contact on an enemy
+  force near it, and its guns are ready 180 seconds after. A force that never had one is caught: it sails on as it was
+  until a ship of it is hit. That ship fires 300 seconds later, as her own crew closes up, and the rest 900 seconds
+  after the first hit. Meanwhile the force turns away from the enemy at its best speed: by day at once, by night at once when
+  its own guide is hit, and otherwise 300 seconds after the first hit, as at Savo, where the searchlights came on at
+  01:55 and Vincennes began her turn at 02:00. For forty minutes from that first hit its fire control is as good as a
+  crew of 30% would make it, and its guns are served as slowly: stations half manned and nobody sure who is friend or enemy. This holds in the war, not
+  only in the benches, for either side.
+- **Friends in the way.** A ship holds her fire, guns and torpedoes, while a ship of her own side lies along the line
+  of flat fire, or at night within 900 yards of her target.
 - **Battle orders** (the `SetBattleOrders` command): a course and battle speed, a formation, a target contact,
   "Hold fire", and "Fight on its own", which hands the force to the battle AI (`doc/ai.md`). "Launch torpedoes"
   has each ship fire hers when they bear, for ten minutes. "Lights at night" (its navy's doctrine, illuminate, or
@@ -55,9 +66,12 @@ Where opposing ships are near each other the war is fought ship by ship (`src/si
   only in action. A conned ship steers the course and speed ordered, fires on the target given or her own choice,
   fires torpedoes only when told, doesn't comb tracks by herself, and puts the damage control officer's large
   decisions to the player.
-- **Not built yet:** divisions within a task force, secondary batteries in surface fire (and the star shell they
-  fired), hits by a side's own torpedoes, the admiral's stand-by, tow and scuttle, surprise (a force caught
-  unready is set so only in the benches), and radar blinded by land behind the target.
+- **Ships disabled** in an action, and what their admiral does with them: `doc/simulation/damage.md`, "Ships disabled".
+- **Not built yet:** divisions within a task force, hits by a side's own torpedoes or shells, and a ship slowed by
+  damage holding back her force out of action (one that can't make way at all is left behind).
+
+All of it added on 22 December 2026 (surface battles): each ship seeing for herself, radar blinded by land, surprise in
+the war and friends in the way. The figures are judgement, Claude's calls, set once and not fitted to a bench.
 
 ## The night action (12 December 2026)
 
@@ -80,16 +94,22 @@ Built in `src/sim/combat/light.ts`, worked every five seconds of the battle tick
   | Japan | 1941 | always | always | Trained to it before the war: searchlights and star shell at Savo, the first night off Guadalcanal, Kolombangara (Jintsu) |
   | United States | 1941 | without radar | without radar | Ships with a fire control set fought dark (Helena and Boise at Cape Esperance, Washington); those without lit up |
   | United States | 1943 | never | without radar | The searchlight given up after the Guadalcanal nights; star shell kept where radar couldn't lay the guns. The date is judgement |
-  | Britain, Australia, New Zealand, Netherlands | 1941 | always | always | The Royal Navy's night practice (Matapan); the Dominions and the Dutch taken to follow it, the Dutch as judgement |
+  | Britain, Australia, New Zealand | 1941 | always | always | The Royal Navy's night practice (Matapan); the Dominions taken to follow it |
+  | Netherlands | 1941 | always | always | De Ruyter's and Java's searchlights in Badung Strait |
   | Germany | 1941 | always | always | Judgement |
+
+  Two more habits stand beside them since 22 December 2026: `torpedoesFirst` (no gunfire until the torpedoes are
+  running: Japan's always, and the United States' destroyers' from August 1943, as at Vella Gulf) and `radarPlot` (the
+  action fought from a plot kept by radar, the guns laid and spotted on its screen: the United States' from 1943).
+  A ship may have an entry of her own where she fought otherwise than her navy: Washington's from September 1942.
 
 - **Searchlights.** A battleship, cruiser, destroyer or escort with her power at half or more, closed up and free to
   fire, trains hers on her target when the doctrine has her and the target is seen within 4 miles (the visibility
   allowing). No more than two of a force at once. She holds it a minute, long enough for the guns to find the range,
   then shuts it off and keeps dark for two; a hit puts it out. The target is lit while the beam reaches her and no
   smoke lies between, and the ship showing it is seen from 15 miles.
-- **Star shell.** Fired from main guns of 100 to 155 mm (destroyers, light cruisers, escorts; not 8-inch and up, and
-  not the secondary batteries, which aren't built), ten a gun, at a target out to 12,000 yards, by a ship free to
+- **Star shell.** Fired from main guns of 100 to 155 mm (destroyers, light cruisers, escorts; not 8-inch and up),
+  or from a heavier ship's secondary battery of the same calibres), ten a gun, at a target out to 12,000 yards, by a ship free to
   fire whose doctrine has her, one a ship every 20 seconds and taking that turret's reload. One star shell is kept
   over each target a force fires on: another goes up when the last has under 15 seconds to burn. It flies the range
   table's time of flight, bursts 0.4 miles beyond the target with up to 0.4 miles' scatter (the 'illumination'
@@ -121,6 +141,6 @@ Built in `src/sim/combat/light.ts`, worked every five seconds of the battle tick
   of seeds (8% before) and South Dakota in 42% (25%). Tassafaronga's Japanese losses rose from 1.0 to 1.4 ships a
   seed. Every bench stays inside its brackets in `combat.test.ts` (`doc/verification.md`).
 - **Not built yet:** a navy's star shell and searchlight drill varying within a year (the IJN's 1943 losses to
-  radar-laid fire), flares dropped by aircraft (Savo's floatplanes), secondary batteries' star shell, searchlights
+  radar-laid fire), flares dropped by aircraft (Savo's floatplanes), searchlights
   that are their own system to be hit, burning ships ashore and on the water lighting a whole anchorage, and smoke
   from fires and funnels.

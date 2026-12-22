@@ -172,6 +172,8 @@ export function hourOfDryShips(state: SimState, world: World): void {
     if (taskForce.tows) {
       const before = taskForce.tows[0]?.speedKnots ?? taskForce.speedKnots
       taskForce.tows = taskForce.tows.filter(tow => {
+        // One in tow because she can't steam is looked after with the disabled (`combat/disabled.ts`).
+        if (tow.disabled) return true
         const towed = ships.get(tow.shipId)
         const shipClass = classOf(data, tow.shipId)
         return taskForce.shipIds.includes(tow.shipId) && taskForce.shipIds.includes(tow.byId) && !towed?.sunk && !ships.get(tow.byId)?.sunk && towed !== undefined && shipClass !== undefined && towed.fuelTons < shipClass.fuel.tons * CAST_OFF_SHARE
@@ -183,7 +185,7 @@ export function hourOfDryShips(state: SimState, world: World): void {
     }
     // A force left to wait has what it waited for once none of its ships is dry.
     if (taskForce.awaitingOil && !isDry(state, taskForce) && taskForce.shipIds.every(id => (ships.get(id)?.fuelTons ?? 0) > (classOf(data, id)?.fuel.tons ?? 0) * 0.5)) delete taskForce.awaitingOil
-    if (engaged.has(taskForce.id) || taskForce.awaitingOil) continue
+    if (engaged.has(taskForce.id) || taskForce.awaitingOil || taskForce.disabled) continue
     const decision = taskForce.dryShip
     if (decision) {
       const ship = ships.get(decision.shipId)

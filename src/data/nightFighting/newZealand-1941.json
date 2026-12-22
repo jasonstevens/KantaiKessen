@@ -1,8 +1,10 @@
 {
   "navy": "newZealand",
   "from": "1941-12-07",
+  "radarPlot": false,
   "searchlights": "always",
   "starShell": "always",
+  "torpedoesFirst": false,
   "sources": [
     "The New Zealand cruisers fought under the Royal Navy's doctrine (S. D. Waters, \"The Royal New Zealand Navy\", 1956), so they take the Royal Navy's entry (britain-1941)."
   ],

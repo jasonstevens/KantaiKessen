@@ -1,0 +1,15 @@
+{
+  "navy": "unitedStates",
+  "from": "1942-09-01",
+  "radarPlot": true,
+  "searchlights": "never",
+  "starShell": "withoutRadar",
+  "torpedoesFirst": false,
+  "ship": "washington",
+  "sources": [
+    "Office of Naval Intelligence, Combat Narratives, \"Naval Battle of Guadalcanal\" (1943-44; ibiblio.org/hyperwar, read 22 December 2026), the night of 14 November 1942: Washington opened at 18,500 yards on radar range and optical train and fired 42 rounds of 16-inch in three minutes, the first salvo reported a straddle; at 01:00 she opened on Kirishima at 8,400 yards and fired 75 rounds of 16-inch in seven minutes for about eight hits seen.",
+    "NavWeaps, Robert Lundgren, \"Battleship Action 14-15 November 1942\" (navweaps.com/index_lundgren/bbActionGuadalcanal.php, read 22 December 2026): radar plot told the main battery which echo to track from 00:35, and tracked Kirishima through her turn of 00:54 to 00:57 before fire was opened at 01:00; the main battery under full radar control, the fall of shot spotted by eye.",
+    "Wikipedia, \"Willis A. Lee\" (read 22 December 2026): Lee \"knew more about radar than the radar operators\" (Spector, quoting Morison), and was the first battleship commander to fight a gun action chiefly by radar (Hornfischer)."
+  ],
+  "notes": "Lee's flagship fought from her radar plot before the navy's ships did as a rule. South Dakota, beside her, lost her radar early in the action and gets no such entry. The day is the builder's judgement: about when Washington joined the South Pacific's forces. It holds until the navy's own next entry. It is of the ship, not of Lee, since the simulation's gunnery knows ships."
+}
