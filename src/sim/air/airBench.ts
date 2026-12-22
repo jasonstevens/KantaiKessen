@@ -217,23 +217,25 @@ export const AIR_BENCHES: Record<string, AirBench> = {
     // Dawn north of the Santa Cruz Islands (GMT+11).
     time: timeFromGmt(1942, 10, 25, 18, 0),
     hours: 20,
-    // The Japanese had turned north in the night, and are run back to 05:00 from the Combat Narrative's fixes: the carriers
-    // from 07°05' S, 163°38' E at 07:50 toward where a patrol plane had them at 04:10 (07°55' S, 164°15' E); the Vanguard from
-    // 08°10' S, 163°55' E at 07:17 on course north at 20 knots. The carriers went on north to open the range; the Vanguard
-    // turned west at 08:00 and in the forenoon went for where the Americans were last reported. Junyo was 280 miles from them
-    // at 09:05, and her force had turned east about 07:10 (Wikipedia, "Battle of the Santa Cruz Islands"; combinedfleet.com,
-    // Shokaku's record, two hours behind). (Until 23 December 2026 all three steered 150° from dawn, straight at the
-    // Americans.) The Americans were 125°, 210 miles from the carriers at 06:58 (Shokaku's record) and on the reciprocal of
-    // 304° at 210 as they launched (the Narrative), which has them near 09°02' S, 166°34' E at 07:50 on 330°. As in the
-    // Eastern Solomons they are run back from there at the 10 knots they make good here, turning into the wind for their
-    // searches. (Until then they opened 40 miles north of that.) Hornet lay at 08°38' S, 166°43' E after 09:20,
-    // and they retired south-east.
+    // The Combat Narrative keeps a clock an hour ahead of this one, the islands': it has Hornet's first wave leave at 08:30
+    // and the dive on Shokaku at 10:40 where Wikipedia ("Battle of the Santa Cruz Islands") and the Japanese records have
+    // about 07:30 and 09:27, and its patrol plane's reports an hour later than theirs. Its hours are given here put back.
+    // (Until 23 December 2026 they were not, and the fleets opened an hour's steaming out of place.)
+    // The Japanese had turned north in the night, and are run back to 05:00: the carriers between where a patrol plane had
+    // them at 03:10 (07°55' S, 164°15' E) and the scouts' fix at 06:50 (07°05' S, 163°38' E), 17 knots made good; the
+    // Vanguard from 08°10' S, 163°55' E at 06:17 on course north at 20 knots. The carriers went on north to open the range;
+    // the Vanguard turned west at 07:00 and in the forenoon went for where the Americans were last reported. Junyo was 280
+    // miles from them at 09:05, and her force had turned east about 07:10 (Wikipedia; combinedfleet.com, Shokaku's record,
+    // two hours behind). The Americans were 125°, 210 miles from the carriers at 06:58 (the same record), near 09°04' S,
+    // 166°34' E, on 330°. As in the Eastern Solomons they are run back from there at the 10 knots they make good here,
+    // turning into the wind for their searches. That puts the fleets 198 miles apart at 05:00; Wikipedia has "within 200".
+    // Hornet lay at 08°38' S, 166°43' E after 09:20, and they retired south-east.
     forces: [
-      { side: 'japan', name: 'Carrier Group', position: { lat: -7.85, lon: 164.2 }, heading: 324, bound: [{ lat: -7.08, lon: 163.63 }, { lat: -2, lon: 163.63 }], speedKnots: 20, ships: ['shokaku', 'zuikaku', 'zuiho', 'kumano', 'amatsukaze', 'hatsukaze', 'tokitsukaze', 'yukikaze', 'arashi', 'maikaze', 'teruzuki', 'hamakaze'] },
-      { side: 'japan', name: 'Vanguard Group', position: { lat: -8.93, lon: 163.92 }, heading: 0, bound: [{ lat: -7.93, lon: 163.92 }, { lat: -7.93, lon: 163.25 }, { lat: -8.63, lon: 166.72 }], speedKnots: 20, ships: ['hiei', 'kirishima', 'tone', 'chikuma', 'suzuya', 'nagara', 'isokaze', 'tanikaze', 'urakaze', 'akigumo', 'makigumo', 'kazagumo', 'yugumo'] },
+      { side: 'japan', name: 'Carrier Group', position: { lat: -7.5, lon: 163.94 }, heading: 324, bound: [{ lat: -7.08, lon: 163.63 }, { lat: -2, lon: 163.63 }], speedKnots: 17, ships: ['shokaku', 'zuikaku', 'zuiho', 'kumano', 'amatsukaze', 'hatsukaze', 'tokitsukaze', 'yukikaze', 'arashi', 'maikaze', 'teruzuki', 'hamakaze'] },
+      { side: 'japan', name: 'Vanguard Group', position: { lat: -8.6, lon: 163.92 }, heading: 0, bound: [{ lat: -7.93, lon: 163.92 }, { lat: -7.93, lon: 163.25 }, { lat: -8.63, lon: 166.72 }], speedKnots: 20, ships: ['hiei', 'kirishima', 'tone', 'chikuma', 'suzuya', 'nagara', 'isokaze', 'tanikaze', 'urakaze', 'akigumo', 'makigumo', 'kazagumo', 'yugumo'] },
       { side: 'japan', name: 'Advance Force', position: { lat: -7.97, lon: 161.53 }, heading: 0, bound: [{ lat: -7.25, lon: 161.53 }, { lat: -7.3, lon: 162.2 }, { lat: -8.63, lon: 166.72 }], speedKnots: 20, ships: ['junyo', 'kongo', 'haruna', 'atago', 'takao', 'myoko', 'maya', 'kuroshio', 'oyashio', 'hayashio'] },
-      { side: 'allies', name: 'Task Force 16', position: { lat: -9.45, lon: 166.79 }, heading: 330, speedKnots: 20, bound: [{ lat: -9.04, lon: 166.57 }, { lat: -8.63, lon: 166.72 }, { lat: -10, lon: 168.1 }], ships: ['enterprise', 'south-dakota', 'portland', 'san-juan', 'porter', 'mahan', 'cushing', 'preston', 'smith', 'maury', 'conyngham', 'shaw'] },
-      { side: 'allies', name: 'Task Force 17', position: { lat: -9.55, lon: 166.94 }, heading: 330, speedKnots: 20, bound: [{ lat: -9.14, lon: 166.72 }, { lat: -8.73, lon: 166.87 }, { lat: -10.1, lon: 168.25 }], ships: ['hornet', 'northampton', 'pensacola', 'san-diego', 'juneau', 'morris', 'anderson', 'hughes', 'mustin', 'russell', 'barton-benson'] },
+      { side: 'allies', name: 'Task Force 16', position: { lat: -9.33, lon: 166.72 }, heading: 330, speedKnots: 20, bound: [{ lat: -9.04, lon: 166.57 }, { lat: -8.63, lon: 166.72 }, { lat: -10, lon: 168.1 }], ships: ['enterprise', 'south-dakota', 'portland', 'san-juan', 'porter', 'mahan', 'cushing', 'preston', 'smith', 'maury', 'conyngham', 'shaw'] },
+      { side: 'allies', name: 'Task Force 17', position: { lat: -9.43, lon: 166.87 }, heading: 330, speedKnots: 20, bound: [{ lat: -9.14, lon: 166.72 }, { lat: -8.73, lon: 166.87 }, { lat: -10.1, lon: 168.25 }], ships: ['hornet', 'northampton', 'pensacola', 'san-diego', 'juneau', 'morris', 'anderson', 'hughes', 'mustin', 'russell', 'barton-benson'] },
     ],
     bases: [{ id: 'espiritu-santo', side: 'allies' }],
     groups: [
@@ -245,12 +247,12 @@ export const AIR_BENCHES: Record<string, AirBench> = {
       { home: { shipId: 'hornet' }, side: 'allies', squadrons: [['VF-72', 'f4f-4', 36, T], ['VB-8', 'sbd-3', 18, T], ['VS-8', 'sbd-3', 18, T], ['VT-6', 'tbf-1', 15, T]] },
       { home: { baseId: 'espiritu-santo' }, side: 'allies', squadrons: [['VP-11', 'pby-5', 12, T], ['11th Bombardment Group', 'b-17e', 12, T]] },
     ],
-    // At 01:11 a patrol plane reported "the enemy" by its position alone, with no course, speed or make-up, toward
+    // At 00:11 a patrol plane reported "the enemy" by its position alone, with no course, speed or make-up, toward
     // which Enterprise's dawn search went (Combat Narrative: The Battle of Santa Cruz Islands). At 21:18 the night before
     // Yamamoto had told his forces that the American carriers would come north-east of the Solomons (combinedfleet.com,
     // Shokaku's record), and Nagumo, on course north, found them to the south-east: the notice stands here as a report of
     // that age, of ships and nothing more. Without it his search would go north, along his course.
-    known: [{ side: 'allies', force: 'Carrier Group', hoursOld: 5 }, { side: 'japan', force: 'Task Force 17', hoursOld: 7.7 }],
+    known: [{ side: 'allies', force: 'Carrier Group', hoursOld: 4.8 }, { side: 'japan', force: 'Task Force 17', hoursOld: 7.7 }],
     opening: [],
   },
 }
