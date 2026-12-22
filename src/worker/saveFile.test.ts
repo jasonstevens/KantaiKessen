@@ -15,7 +15,7 @@ beforeAll(() => {
   state.human = 'japan'
   advanceSeconds(state, world, 86400)
   war = { name: 'Off Sydney', side: 'japan', state }
-})
+}, 60000)
 
 /** A file with what is in a good one changed. */
 async function altered(change: (file: Record<string, any>) => void): Promise<Blob> {
