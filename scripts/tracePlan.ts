@@ -2638,7 +2638,7 @@ const SOURCES: Record<string, Source> = {
   ukuru: {
     // The Imperial Navy's completion drawing of Uku, outboard profile and upper plan (1/50), as the National Diet
     // Library's microfilm has it (CPD-1 reel R05, frames 365 and 367; public domain): its two halves evened out,
-    // joined in register and levelled on her centre line, everything outside her painted out, at half the film's
+    // joined in register and levelled on her centre line, everything outside her painted out, at 0.225 of the film's
     // size. A line drawing.
     file: 'ukuru-ndl-1945.png',
     // Her centre line, midway between her sides amidships.

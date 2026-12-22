@@ -266,7 +266,17 @@ brackets after it. Within a tier, classes are listed in name order, not ranked.
    Sims), Hatsuharu, Hobart (Perth's record with her own differences of 1941 and 1942, having no plan of her own), Illustrious (Indomitable), Independence, Iowa, Kaga (her flight deck traced from a corrected overhead photograph of about 1936, the rest still from her written record), Kaichu and Kaidai (each type drawn as ONI 222-J's plan of one of them, its breadths narrowed to the recorded beam), Ise as a hybrid carrier, Kent, Leander, Liberty ship (the Maritime Commission's capacity plan of 1941; her guns from its battery table, her upper house tiers' breadths and boats judged), London (Devonshire, Shropshire, Sussex; and Norfolk, Dorsetshire), Mahan, Mizuho (Nisshin), Mogami as an aircraft cruiser, Maya as an anti-aircraft cruiser (her unmodernised record with the rebuild marked `offPlan`), Mutsuki, Nagara (Abukuma),
    New Orleans (Tuscaloosa; from Vincennes's builder's plans, all but the after superstructure's breadths traced), Northampton, Pennsylvania (Arizona), Pensacola, Portland (Indianapolis), Porter, Prinz Eugen (from ONI 204's halftone sheet of August 1942, too coarse to show her light guns), Revenge, Rudderow (John C. Butler; the Buckleys' record with their 5-inch guns and lower bridge, having no plan of their own),
    Saratoga as rebuilt (put together from Lexington's record and her 1944 camouflage drawing's side views, having no plan of her own), Sendai (Jintsu), Shinano (everything her Imperial Navy general arrangement draws, the island checked against her trials photograph; no source found draws her guns, so none are drawn), Shiratsuyu, Soryu (her flight deck traced from a corrected Midway B-17 photograph, shared with Hiryu; the Unryu class's hull; her island and funnels from her trials photograph), Tacoma (from Pocatello's booklet of general plans of 1944, two deck plates joined), Taiho, Tennessee as rebuilt (California), Tenryu, Type B (the B2 and B3 drawn as the B1; breadths narrowed as Kaidai's),
-   Type C escort (ONI 222-J's sheet of June 1945; her depth charge throwers, boats and radar left out), Type D escort (her own ONI 222-J sheet, its heights read at the drawing's proportions to her true length, not its ruled feet), Type IXC (Ro-500; the Type IXC/40, its own record on the same hull; their towers from U-177's plan), Type IXD2 (the Type IXD1 as a transport; her tower and platforms from her own plan, her hull the Type IXC's lengthened and widened), Wasp, West Virginia as rebuilt, York (Exeter), Nevada as rebuilt, Yorktown (Enterprise, Hornet), Yubari; and the fits Fuso before 1944, Gato as in 1942 (Balao's record with her whole fairwater and gun aft, from the written record) and Pennsylvania as rebuilt in 1943. Of these, Alaska,
+   Type C escort (ONI 222-J's sheet of June 1945; her depth charge throwers, boats and radar left out), Type D escort (her own ONI 222-J sheet, its heights read at the drawing's proportions to her true length, not its ruled feet), Type IXC (Ro-500; the Type IXC/40, its own record on the same hull; their towers from U-177's plan), Type IXD2 (the Type IXD1 as a transport; her tower and platforms from her own plan, her hull the Type IXC's lengthened and widened), Wasp, West Virginia as rebuilt, York (Exeter), Nevada as rebuilt, Yorktown (Enterprise, Hornet), Yubari; and the fits Fuso before 1944, Gato as in 1942 (Balao's record with her whole fairwater and gun aft, from the written record) and Pennsylvania as rebuilt in 1943. Drawn on 21 and 22 December 2026, for the
+   Japanese classes and the merchant types of both sides. From the Imperial Navy's own general arrangements on the National Diet
+   Library's microfilm: Akashi, Akitsushima, Chidori, Etorofu (Shimushu), Hatsutaka, Kamikaze, Minekaze, Otori, Shimakaze,
+   Ukuru (Hiburi and Mikura, her record with their own guns and shape, having no plan of their own), Wakatake (Momi). From ONI
+   222-J, small line plans, the submarines' breadths narrowed to the recorded beam: Hokoku Maru (her side view ONI 208-J's), Junsen, Kiraisen,
+   RO-100, Taiyo (her hull under the flight deck drawn to the recorded beam), Type L. From ONI 41-42: Okinoshima. From the US Naval
+   Technical Mission to Japan: I-400. From ONI 208-J, line plans without their cargo gear, which is placed from the same pages' photographs:
+   Argentina Maru, Kamikawa Maru, Kawasaki-type tanker, Kongo Maru, and the merchant types Japanese cargo liner, freighter,
+   small freighter, tanker and transport, Type 2A standard cargo ship and Type 2TL standard tanker. From builders' and navy
+   yards' plans, each merchant type drawn as one named ship of it: American freighter (Regulus), American tanker (Kaweah), attack transport
+   (Gosper), British freighter, British tanker, British troopship (Empress of Asia and Empress of Russia), C2 (Alchiba), T2 tanker. Of the others, Alaska,
    Illustrious, Iowa, Ise as a hybrid carrier, Pennsylvania, Revenge, Taiho and Tennessee as rebuilt
    were drawn on 11 December 2026 with their guns, light guns and fittings as well, short of a full tracing only
    in their superstructure (Revenge's side guns and booms are read with doubt,
@@ -462,6 +472,21 @@ markings are not Akagi's, but her deck measures 232 m against Hiryu's 217); 2637
 
 Shinano is drawn from the Imperial Navy's own general arrangement in the National Diet Library, which draws no
 guns. The Chitose class as carriers has no plan, and is still a likeness of its type.
+
+These Japanese classes have no plan found that fits them (22 December 2026), and stay likenesses of their type:
+
+- the type D transport submarines and the type C submarines: no overhead view found in ONI 222-J, ONI 41-42, the Technical
+  Mission's report on submarines or on Wikimedia Commons;
+- the type A submarines (I-9 to I-14 in one class here): the Technical Mission's report S-01-7 (figures 39 and 40) has a
+  good plan of I-14, but she and I-13 were built to a different layout from I-9 to I-12, whom ONI only calls like the
+  I-5s. Splitting the class would let I-13 and I-14 be drawn;
+- the Shiretoko oilers and the Jingei tenders: side views only (ONI 208-J, printed page 282; ONI 41-42, page 269);
+- the Kazahaya oilers: Commons has a drawing of Hayasui in 1944 only (SnowCloudInSummer, CC BY-SA 3.0), with an
+  aircraft deck Kazahaya hadn't;
+- single ships: Asahi, Itsukushima, Kamoi, Notoro, the liner Scharnhorst, Shirataka, Taigei, Tsugaru and
+  Yaeyama, for which a side view at best was found.
+
+Of the merchant types in convoy only the KPM steamer has none.
 
 The German raiders and supply ships taken up from merchant service have no plan found in the public domain or
 under a free licence (12 December 2026), nor any of the merchant ships they were converted from, and stay
