@@ -5,6 +5,8 @@ import { radarFit } from './detect/contacts.ts'
 export type { SearchView, WeatherChart } from './chartView.ts'
 import { type AdmiralView, admiralViews } from './admiralView.ts'
 export type { AdmiralStatus, AdmiralView } from './admiralView.ts'
+import { type FleetView, fleetViews, forceFleetView } from './fleetView.ts'
+export type { FleetView } from './fleetView.ts'
 import { RANK_NAMES, commanderOf, travellingTo } from './unit/admiral.ts'
 import { recallHeard } from './logistics/recall.ts'
 import { refitDue } from './logistics/refit.ts'
@@ -474,6 +476,8 @@ export interface TaskForceView extends Omit<TaskForce, 'orders'> {
   radarNmi: number
   /** The flag officer commanding it, if it has one (`doc/admirals.md`). */
   commander?: { id: string; name: string; title: string }
+  /** The fleet it is in, and whether the fleet's orders stand over its admiral's own (`doc/admirals.md`, "Fleets"). */
+  fleet?: { id: number; name: string; ordersStand: boolean }
   /** The flag officer on his way to take it over, and when he arrives. */
   incoming?: { id: string; title: string; arrives: number }
   /** Its carriers and the wind, where it has a carrier afloat (`air/wind.ts`). */
@@ -627,6 +631,8 @@ export interface SideView {
   taskForces: TaskForceView[]
   /** The side's own flag officers, the senior first; never the enemy's. */
   admirals: AdmiralView[]
+  /** The side's own fleets, by name; never the enemy's. */
+  fleets: FleetView[]
   bases: BaseView[]
   expected: ExpectedShip[]
   /** What the side knows of the enemy's task forces, the latest seen first. */
@@ -1091,6 +1097,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         troops: troopsView(world, taskForce.cargo?.troops ?? []),
         radarNmi: taskForce.shipIds.reduce((best, id) => Math.max(best, radarFit(world.data, id, state.time).rangeNmi), 0),
         ...commanderView(state, world, taskForce),
+        ...forceFleetView(state, taskForce),
         ...(taskForce.cargo && { cargo: { ...taskForce.cargo, troops: taskForce.cargo.troops.map(each => ({ ...each })), capacity: { ...taskForce.cargo.capacity } } }),
         ...(taskForce.patrol && { patrol: { ...taskForce.patrol, centre: { ...taskForce.patrol.centre } } }),
         ...(taskForce.convoy && { convoy: { ...taskForce.convoy } }),
@@ -1100,6 +1107,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
       }
     }),
     admirals: admiralViews(state, world, side),
+    fleets: fleetViews(state, world, side),
     bases: state.bases.flatMap(base => {
       const record = world.data.bases[base.id]
       if (!record) return []

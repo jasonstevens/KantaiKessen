@@ -2,6 +2,7 @@ import type { Base } from '../data/schema.ts'
 import { isUnnamed, unnamedClass, unnamedId } from '../data/ships.ts'
 import { tell } from '../detect/messages.ts'
 import type { BaseState, ShipState, SimState, World } from '../state.ts'
+import { fleetInPort, formedInFleet } from '../unit/fleet.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, bearingDegrees, distanceNmi } from '../world/geometry.ts'
 import { findRoute } from '../world/pathfinding.ts'
@@ -48,6 +49,7 @@ export function newTaskForce(state: SimState, world: World, side: Side, name: st
   taskForce.speedKnots = Math.min(taskForce.speedKnots, maxSpeedKnots(world.data, taskForce) ?? taskForce.speedKnots)
   // Nothing but submarines is a submarine force from the moment it forms (`combat/submarine.ts`).
   if (ships.length > 0 && ships.every(ship => classOf(world.data, ship.id)?.type === 'submarine')) taskForce.submerged = false
+  formedInFleet(state, taskForce, ships)
   for (const ship of ships) {
     // A refit put off is put off until she sails from port (`refit.ts`).
     if (ship.base !== undefined) delete ship.refitDeferred
@@ -152,6 +154,7 @@ export function enterPort(state: SimState, world: World, taskForce: TaskForce, b
     delete flotilla.taskForceId
     flotilla.base = base.id
   }
+  fleetInPort(state, taskForce, taskForce.shipIds.filter(id => index.get(id) !== undefined && !index.get(id)?.sunk && !gone.has(id)))
   state.taskForces = state.taskForces.filter(other => other !== taskForce)
   for (const engagement of state.engagements) engagement.taskForceIds = engagement.taskForceIds.filter(id => id !== taskForce.id)
 }

@@ -82,6 +82,8 @@ export interface TaskForce {
   id: number
   side: Side
   name: string
+  /** The fleet it is in, if any (`unit/fleet.ts`). */
+  fleetId?: number
   position: Position
   /** Degrees true; the course made good on the last tick, or the last one sailed while stopped. */
   heading: number

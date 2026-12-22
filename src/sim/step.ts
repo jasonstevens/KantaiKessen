@@ -22,6 +22,8 @@ import { hourOfRendezvous } from './logistics/rendezvous.ts'
 import { SECONDS_PER_DAY, dayOfSupply, hourOfPort } from './logistics/supply.ts'
 import type { SimState, World } from './state.ts'
 import { dayOfAdmirals, hourOfAdmirals } from './unit/admiral.ts'
+import { hourOfFleets } from './unit/fleetCommand.ts'
+import { hourOfFleetStaff } from './unit/fleetStaff.ts'
 import { moveTaskForce } from './unit/taskForce.ts'
 import { dayOfRebuilds, syncRebuilds, updateRebuilds } from './logistics/rebuild.ts'
 import { hourOfRefits } from './logistics/refit.ts'
@@ -77,6 +79,8 @@ function theatre(state: SimState, world: World): void {
     hourOfLandings(state, world)
     hourOfFlotillas(state, world)
     hourOfAdmirals(state, world)
+    hourOfFleets(state, world)
+    hourOfFleetStaff(state, world)
     hourOfMissions(state, world)
     hourOfRendezvous(state, world)
     hourOfStaffFuel(state, world)
