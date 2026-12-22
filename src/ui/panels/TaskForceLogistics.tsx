@@ -31,7 +31,7 @@ export function TaskForceLogistics({ taskForce, side, bases, flotillas, part, on
       <section aria-label="Landing and patrol">
         {taskForce.staff && <p className="hint">Run by the staff. Give it a route to take it over.</p>}
         {off && landable && <button type="button" className="primary" onClick={() => onLand(off.id)}>Land troops at {off.name}</button>}
-        {landable && !off && <p className="hint">To land troops, bring the task force within 10 nautical miles of an enemy base. At one of your own, enter port.</p>}
+        {landable && !off && <p className="hint">To land troops, bring the task force within 10 nautical miles of an enemy base, or of one of yours with the enemy ashore. At any other of your own, enter port.</p>}
         {submarines && <SubmarinePatrol taskForce={taskForce} side={side} onPatrol={onPatrol} />}
       </section>
     )

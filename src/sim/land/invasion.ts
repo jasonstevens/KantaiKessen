@@ -36,21 +36,23 @@ const SHIPS_OFFSHORE = 1.25
 const SUPPORT_NMI = 15
 const GUNFIRE: ReadonlySet<ShipType> = new Set(['battlecruiser', 'battleship', 'destroyer', 'heavyCruiser', 'lightCruiser'])
 
-/** Orders a task force's troops ashore at the enemy base it lies off. Returns why not, if it can't. */
+/** Orders a task force's troops and stores ashore at the base it lies off: an enemy's, or one of its own being fought for or with no port to enter. Returns why not, if it can't. */
 export function orderLanding(state: SimState, world: World, taskForce: TaskForce, baseId: string): string | undefined {
   const record = world.data.bases[baseId]
   const base = state.bases.find(candidate => candidate.id === baseId)
   if (!record || !base) return 'No such base.'
-  if (base.side === taskForce.side) return 'That base is yours: enter port to put troops ashore there.'
+  const own = base.side === taskForce.side
+  if (own && !base.ashore && record.port !== 'anchorage') return 'That base is yours: enter port to put troops ashore there.'
   settleCargo(state, world.data, taskForce)
-  if (!taskForce.cargo || menOf(taskForce.cargo.troops) === 0) return 'The task force carries no troops.'
+  const stores = (own || base.ashore?.side === taskForce.side) && (taskForce.cargo?.suppliesTons ?? 0) > 0
+  if (!taskForce.cargo || (menOf(taskForce.cargo.troops) === 0 && !stores)) return 'The task force carries no troops.'
   if (distanceNmi(taskForce.position, record.position) > OFF_BASE_NMI) return `The task force must be within ${OFF_BASE_NMI} nautical miles of the base to land.`
   if (taskForce.landing?.base === baseId) return undefined
   taskForce.landing = { base: baseId }
   taskForce.route = []
-  const men = menOf(taskForce.cargo.troops).toLocaleString('en-GB')
-  tell(state, { side: taskForce.side, kind: 'landingBegun', baseId, taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...record.position }, detail: `${men} men are going ashore from ${taskForce.name}.` })
-  tell(state, { side: base.side, kind: 'landingBegun', baseId, position: { ...record.position }, detail: 'the enemy is landing.' })
+  const men = menOf(taskForce.cargo.troops)
+  tell(state, { side: taskForce.side, kind: 'landingBegun', baseId, taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...record.position }, detail: `${men > 0 ? `${men.toLocaleString('en-GB')} men` : 'Stores'} are going ashore from ${taskForce.name}.` })
+  if (!own && men > 0) tell(state, { side: base.side, kind: 'landingBegun', baseId, position: { ...record.position }, detail: 'the enemy is landing.' })
   return undefined
 }
 

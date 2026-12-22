@@ -518,7 +518,7 @@ export interface TaskForceView extends Omit<TaskForce, 'orders'> {
   atBase: string | undefined
   /** The side's other task forces close enough to join. */
   alongside: number[]
-  /** The enemy base it lies off, close enough to land troops. */
+  /** The base it lies off, close enough to land troops: an enemy's, or one of its own with the enemy ashore. */
   offBase: string | undefined
   /** The troops it carries, by formation. */
   troops: TroopsView[]
@@ -1166,7 +1166,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         alongside: ownForces.filter(other => other !== taskForce && distanceNmi(taskForce.position, other.position) <= ALONGSIDE_NMI).map(other => other.id),
         offBase: state.bases.find(base => {
           const record = world.data.bases[base.id]
-          return base.side !== side && record !== undefined && distanceNmi(taskForce.position, record.position) <= OFF_BASE_NMI
+          return (base.side !== side || base.ashore !== undefined) && record !== undefined && distanceNmi(taskForce.position, record.position) <= OFF_BASE_NMI
         })?.id,
         troops: troopsView(world, taskForce.cargo?.troops ?? []),
         radarNmi: taskForce.shipIds.reduce((best, id) => Math.max(best, radarFit(world.data, id, state.time).rangeNmi), 0),

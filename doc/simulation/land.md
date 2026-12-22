@@ -24,6 +24,9 @@ Code in `src/sim/land/invasion.ts`; the order is `Land`. Every rate is a judgeme
   within 15 nautical miles counts a quarter more. Each loses 5% of the other's strength, give or take a quarter,
   where either attacks, and 0.2% where neither does. A force ashore against a garrison that holds is the fight as it
   always was; two that hold can face each other for months.
+- **At a base of its own** a force lands its men and stores over the beach only where the enemy is ashore there, or the
+  base is an anchorage with no port; elsewhere it enters port. The staff's reliefs lie off a base being fought for, land,
+  and come away with their escort. A force can land stores alone where its side has men.
 - **Out of supplies**, a garrison and men ashore alike lose 0.3% of their men a day, in proportion to what is missing
   (`bases-design.md`, 4.0 and 4.12, which has the two garrisons the figure is from). It was 1.5% for a garrison and
   nothing for men ashore.

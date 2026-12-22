@@ -172,6 +172,26 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
     ships that can't make half their speed; or when, weighed again every six hours with all the side has there, it is
     worth less than two thirds of what it would want to be sent. One rule for both sides, on what the staff believes.
     The player is told why.
+- **Runs** (`src/sim/ai/runs.ts`, mission `run`; design 3.7). Where the enemy holds the day at a base being fought for
+  (his field within 170 miles, and none of the side's with a dozen fighters that near, nor its carriers), men and stores
+  go in by night in destroyers and light cruisers, and transports don't go.
+  - They sail from the *staging base*: the side's nearest within 600 miles with 2,000 tons of oil, out of his aircraft's
+    reach (the Shortlands for Japan at Guadalcanal); else the station. Eight destroyers are sent and kept there.
+  - Eight ships at most, the fastest; one in four carries nothing and screens. A destroyer takes 150 men and 30 tons,
+    a light cruiser 300 and 60. One that takes stores leaves her torpedo reloads ashore. Both hold for the player's own
+    forces of warships.
+  - The run sails at the hour that has it there three hours after dusk, at 28 knots or two under its slowest ship's
+    best, lies off up to three hours, never enters port, and goes back. One run a night to a base, weighed as any
+    operation, and pulled out as a covering force is.
+  - Met by the enemy within 30 miles two runs in turn, the next brings drums: stores thrown over the side at 12 knots, a
+    fifth of which are found.
+  - Men given up ashore are brought away the same way. A first landing of 1,800 men or fewer goes in by runs, 800 at
+    the least in the first; if none has sailed in a fortnight it goes by transport if it can.
+- **Troop moves** (`src/sim/ai/redeploy.ts`; design 3.9). Men are brought to the staging base from the nearest base that
+  can spare them, a convoy a day, until there are as many as are wanted ashore. Then formations the side's own plan has
+  at another of its bases twelve days from now (`stations` in the data) are taken there, each whole. Two moves a day a
+  side. The formations planned for an enemy base go first in the landing on it, from wherever they lie. None leaves a
+  base with nobody in it, or one being fought for, and none goes to a base with the enemy ashore by its plan.
 - **The fight ashore** (`src/sim/ai/ashore.ts`, and `simulation/land.md`). Before each day's fighting the staff has its
   men on a base attack or hold. They attack with half as many men again as they believe they face, and on the day they
   land whatever they believe; they break off when a quarter of those the attack began with are lost. Those who have
@@ -324,8 +344,7 @@ carriers with aircraft aboard count; escort carriers ferry and escort.
   - The numbers here are the builder's: the dates, the chances, the distances and the count of carriers.
 
 Not built: an estimate of the enemy's whole fleet from contacts and sinkings (the staff weighs a carrier action
-on the one contact report), bombardment missions, fast transport
-runs, moving squadrons forward to new bases, moving troops between
-bases except to a landing or a relief, and convoy routing by threat. Every rate above is this project's call, not a recorded figure.
+on the one contact report), bombardment missions, moving squadrons forward to new bases, and convoy routing by
+threat. Every rate above is this project's call, not a recorded figure.
 
 What the two staffs do with a war against each other is in `doc/verification.md`.

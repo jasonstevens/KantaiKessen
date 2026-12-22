@@ -32,6 +32,11 @@ function describeMission(mission: Mission, baseName: (id: string) => string, tas
     case 'raid': return `Raiding ${baseName(mission.base)} with its aircraft, then back to ${baseName(mission.home)}.`
     case 'reinforce': return `Taking troops to ${baseName(mission.base)}.`
     case 'retire': return `Returning to ${baseName(mission.base)}.`
+    case 'run': return mission.back
+      ? `Back to ${baseName(mission.home)} from ${baseName(mission.base)}.`
+      : mission.off
+        ? `Bringing men away from ${baseName(mission.base)} by night, then back to ${baseName(mission.home)}.`
+        : `Running men and stores to ${baseName(mission.base)} by night, then back to ${baseName(mission.home)}.`
   }
 }
 

@@ -92,6 +92,11 @@ export type Mission =
   | { kind: 'raid'; base: string; home: string; until?: number; struck?: number; stay?: number }
   | { kind: 'reinforce'; base: string; home: string; timed?: 'day' | 'night' }
   | { kind: 'retire'; base: string }
+  /**
+   * Warships taking men and stores to a base by night and gone by day (`ai/runs.ts`): `drums` throws the stores over the
+   * side and does not stop, `off` brings men away. `there`: when it came; `met`: the enemy was near; `back`: on its way home.
+   */
+  | { kind: 'run'; base: string; home: string; drums?: true; off?: true; there?: number; met?: true; back?: true; sailed?: number }
 
 export interface TaskForce {
   id: number

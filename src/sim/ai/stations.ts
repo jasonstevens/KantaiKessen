@@ -9,6 +9,7 @@ import { type Position, distanceNmi } from '../world/geometry.ts'
 import { type Contest, STATION_FROM_NMI } from './contest.ts'
 import { fieldsInUse } from './estimate.ts'
 import { DAY_DANGER_NMI } from './risk.ts'
+import { RUN_SHIPS } from './runs.ts'
 import { fitShips, nameOf, order, outfit, sail, sparing } from './theatre.ts'
 
 /**
@@ -17,6 +18,8 @@ import { fitShips, nameOf, order, outfit, sail, sparing } from './theatre.ts'
  */
 const FAR_STATION_NMI = 1300
 export const STATION_OIL_TONS = 10_000
+const RUN_REACH_NMI = 600
+const RUN_OIL_TONS = 2000
 const STATION_ODDS = 1
 const LEAST_CRUISERS = 2
 const LEAST_DESTROYERS = 4
@@ -51,6 +54,21 @@ export function stationFor(state: SimState, world: World, side: Side, baseId: st
   return best?.base
 }
 
+/** Where a contested base's men and stores are gathered to go in by night: the side's nearest base with oil, no enemy ashore and out of his aircraft's reach; its station where there is none. */
+export function stagingFor(state: SimState, world: World, side: Side, baseId: string): BaseState | undefined {
+  const at = world.data.bases[baseId]?.position
+  if (!at) return undefined
+  let best: { base: BaseState; nmi: number } | undefined
+  for (const base of state.bases) {
+    const record = world.data.bases[base.id]
+    if (base.side !== side || !record || base.ashore || base.id === baseId || base.oilTons < RUN_OIL_TONS) continue
+    const nmi = distanceNmi(record.position, at)
+    if (nmi > RUN_REACH_NMI || (best && nmi >= best.nmi) || underAir(state, world, side, record.position)) continue
+    best = { base, nmi }
+  }
+  return best?.base ?? stationFor(state, world, side, baseId)
+}
+
 /** What a station is to have: cruisers worth the heaviest force of gunships the enemy is placed with near the base, and destroyers with them. */
 function wantedAt(state: SimState, world: World, side: Side, baseId: string): { cruisers: number; destroyers: number } {
   const at = world.data.bases[baseId]?.position as Position
@@ -71,11 +89,18 @@ export function keptFor(contests: readonly Contest[], side: Side, portId: string
   const kept = new Set<ShipState>()
   let cruisers = 0
   let destroyers = 0
+  let runners = 0
+  // Where several are fought from one port its ships serve them all: none is kept from one for another.
+  const shared = contests.some(contest => contest.side === side && contest.base === forBase && (contest.station === portId || (contest.runs === true && contest.staging === portId)))
+  if (shared) return kept
   for (const contest of contests) {
-    if (contest.side !== side || contest.station !== portId || !contest.wanted || contest.base === forBase) continue
+    if (contest.side !== side || contest.base === forBase) continue
+    if (contest.runs && contest.staging === portId) runners = RUN_SHIPS
+    if (contest.station !== portId || !contest.wanted) continue
     cruisers = Math.max(cruisers, contest.wanted.cruisers)
     destroyers = Math.max(destroyers, contest.wanted.destroyers)
   }
+  destroyers += runners
   for (const { ship, type } of fit) {
     if (CRUISERS.has(type) && cruisers > 0) {
       cruisers--
@@ -110,6 +135,9 @@ export function dayOfStations(state: SimState, world: World, side: Side): void {
     const all = wanted.get(station.id) ?? { cruisers: 0, destroyers: 0 }
     wanted.set(station.id, { cruisers: Math.max(all.cruisers, contest.wanted.cruisers), destroyers: Math.max(all.destroyers, contest.wanted.destroyers) })
   }
+  // Destroyers for the runs, over what a station there wants, however many contests they serve.
+  const staging = new Set(state.contests.flatMap(contest => (contest.side === side && contest.runs && contest.staging !== undefined ? [contest.staging] : [])))
+  for (const id of staging) wanted.set(id, { cruisers: wanted.get(id)?.cruisers ?? 0, destroyers: (wanted.get(id)?.destroyers ?? 0) + RUN_SHIPS })
   const typeOf = (ship: ShipState): ShipType | undefined => classOf(data, ship.id)?.type
   const index = new Map(state.ships.map(ship => [ship.id, ship]))
   for (const [portId, want] of wanted) {
@@ -132,7 +160,8 @@ export function dayOfStations(state: SimState, world: World, side: Side): void {
     cruisers = Math.max(0, cruisers)
     // Cruisers sent want a screen for the way, however many lie there.
     destroyers = Math.max(cruisers > 0 ? DESTROYERS_A_CRUISER : 0, destroyers)
-    let room = port.oilTons / TANKS_TWICE - tanksOf(world, there)
+    // A small base the runs sail from is let hold what its oil fills once: they burn little of it.
+    let room = port.oilTons / (staging.has(portId) ? 1 : TANKS_TWICE) - tanksOf(world, there)
     const navy = holderNavy(record, state.time)
     const sources = state.bases.flatMap(base => {
       const from = data.bases[base.id]
