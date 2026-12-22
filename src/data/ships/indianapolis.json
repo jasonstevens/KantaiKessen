@@ -6,15 +6,23 @@
   "sensors": [
     {
       "sensor": "usn-sc",
-      "from": "1942-06-01"
+      "from": "1942-03-01"
     },
     {
       "sensor": "usn-fc",
-      "from": "1942-06-01"
+      "from": "1942-03-01"
+    },
+    {
+      "sensor": "usn-fd",
+      "from": "1942-03-01"
     },
     {
       "sensor": "usn-sg",
-      "from": "1943-01-01"
+      "from": "1943-05-01"
+    },
+    {
+      "sensor": "usn-sk",
+      "from": "1943-05-01"
     }
   ],
   "fate": {
@@ -24,7 +32,8 @@
   },
   "sources": [
     "Wikipedia, \"USS Indianapolis (CA-35)\": commissioning and fate.",
-    "Dictionary of American Naval Fighting Ships, \"Indianapolis\" (CA-35), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs."
+    "Dictionary of American Naval Fighting Ships, \"Indianapolis\" (CA-35), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs.",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_cr_portland.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Navypedia: SC, Mark 3 and Mark 4 early in 1942, for which 1 March stands; SG, and SK for SC, in May 1943."
 }

@@ -20,12 +20,20 @@
       "from": "1941-10-01"
     },
     {
-      "sensor": "usn-fc",
-      "from": "1942-06-01"
+      "sensor": "usn-sc",
+      "from": "1944-09-30"
     },
     {
       "sensor": "usn-sg",
-      "from": "1943-01-01"
+      "from": "1944-09-30"
+    },
+    {
+      "sensor": "usn-fc",
+      "from": "1944-09-30"
+    },
+    {
+      "sensor": "usn-fd",
+      "from": "1944-09-30"
     }
   ],
   "fate": {
@@ -36,7 +44,8 @@
   "sources": [
     "Wikipedia, \"USS West Virginia (BB-48)\", and the Dictionary of American Naval Fighting Ships entry it follows.",
     "Wikipedia, \"CXAM radar\": the ships the first six CXAM and fourteen CXAM-1 sets went to.",
-    "The days her rebuild was open, how long it took and the yards are from memory, with no source open: UNSURE."
+    "The days her rebuild was open, how long it took and the yards are from memory, with no source open: UNSURE.",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_bb_colorado.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "The day her CXAM-1 was fitted is not in the source; October 1941, the one dated installation of the batch, stands for it. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "The day her CXAM-1 was fitted is not in the source; October 1941, the one dated installation of the batch, stands for it. Navypedia: SC-2, SG, two Mark 8 and four Mark 4 with the rebuilding of June 1942 to September 1944."
 }

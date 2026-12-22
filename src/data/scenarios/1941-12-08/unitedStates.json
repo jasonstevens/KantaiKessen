@@ -1006,7 +1006,7 @@
       "ship": "benson",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1945-05-31",
+        "date": "1945-05-29",
         "base": "pearl-harbor"
       }
     },
@@ -1102,8 +1102,8 @@
       "ship": "nicholson",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1945-02-15",
-        "base": "pearl-harbor"
+        "date": "1944-02-15",
+        "base": "milne-bay"
       }
     },
     {

@@ -13,7 +13,7 @@
   },
   "sensors": [
     {
-      "sensor": "usn-sc",
+      "sensor": "usn-sk",
       "from": "1944-03-15"
     },
     {
@@ -27,7 +27,8 @@
   },
   "sources": [
     "Wikipedia, \"USS Shamrock Bay (CVE-84)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
-    "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Shamrock Bay (CVE-84)\")."
+    "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Shamrock Bay (CVE-84)\").",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_cv_casablanca.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She was at Pearl Harbor on 9 December 1944 (Wikipedia, \"USS Shamrock Bay (CVE-84)\")."
+  "notes": "She was at Pearl Harbor on 9 December 1944 (Wikipedia, \"USS Shamrock Bay (CVE-84)\"). Navypedia: SG and SK as built."
 }

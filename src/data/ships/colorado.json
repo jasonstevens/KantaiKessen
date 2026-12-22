@@ -6,11 +6,11 @@
   "sensors": [
     {
       "sensor": "usn-sc",
-      "from": "1942-06-01"
+      "from": "1942-01-31"
     },
     {
       "sensor": "usn-fc",
-      "from": "1942-06-01"
+      "from": "1942-01-31"
     },
     {
       "sensor": "usn-sg",
@@ -23,7 +23,8 @@
     "how": "Decommissioned into reserve; sold for scrap in 1959"
   },
   "sources": [
-    "Wikipedia, \"USS Colorado (BB-45)\", and the Dictionary of American Naval Fighting Ships entry it follows."
+    "Wikipedia, \"USS Colorado (BB-45)\", and the Dictionary of American Naval Fighting Ships entry it follows.",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_bb_colorado.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Navypedia: SC and two Mark 3 with the refit of June 1941 to January 1942. UNSURE: Navypedia lists no SG for her; the one of January 1943 is by rule (doc/data/sources.md, \"Radar\")."
 }

@@ -10,7 +10,7 @@
   },
   "sensors": [
     {
-      "sensor": "usn-sc",
+      "sensor": "usn-sk",
       "from": "1944-02-25"
     },
     {
@@ -23,7 +23,8 @@
     "how": "Sold for scrap, January"
   },
   "sources": [
-    "Wikipedia, \"USS Rudyerd Bay (CVE-81)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"USS Rudyerd Bay (CVE-81)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_cv_casablanca.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She is given San Diego on 15 April 1944, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Rudyerd Bay (CVE-81)\")."
+  "notes": "She is given San Diego on 15 April 1944, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Rudyerd Bay (CVE-81)\"). Navypedia: SG and SK as built."
 }

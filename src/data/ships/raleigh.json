@@ -24,7 +24,8 @@
   },
   "sources": [
     "Wikipedia, \"USS Raleigh (CL-7)\": commissioning and fate.",
-    "Dictionary of American Naval Fighting Ships, \"Raleigh\" (CL-7), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs."
+    "Dictionary of American Naval Fighting Ships, \"Raleigh\" (CL-7), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs.",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_cr_omaha.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Navypedia: SC and Mark 3 in 1942, two SG in 1943-44. UNSURE: the day within that span is by rule (doc/data/sources.md, \"Radar\")."
 }

@@ -7,10 +7,6 @@
     {
       "sensor": "usn-sc",
       "from": "1942-06-01"
-    },
-    {
-      "sensor": "usn-sg",
-      "from": "1943-04-01"
     }
   ],
   "fate": {
@@ -20,7 +16,8 @@
   },
   "sources": [
     "Wikipedia, \"USS Tucker (DD-374)\", and the works it cites: commissioning and fate, read from the article's summary box.",
-    "Wikipedia, \"USS Tucker (DD-374)\": her loss."
+    "Wikipedia, \"USS Tucker (DD-374)\": her loss.",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_dd_mahan.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Navypedia: SC and SG in 1942-44. UNSURE: the day within that span is by rule (doc/data/sources.md, \"Radar\")."
 }

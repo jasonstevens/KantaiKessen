@@ -4,11 +4,13 @@
   "navy": "unitedStates",
   "commissioned": "1944-06-09",
   "joins": {
-    "date": "1944-10-07",
-    "base": "pearl-harbor",
-    "fix": "estimated"
+    "date": "1944-11-01",
+    "base": "espiritu-santo",
+    "fix": "recorded"
   },
-  "canal": {},
+  "canal": {
+    "date": "1944-10-15"
+  },
   "fate": {
     "kind": "survived",
     "how": "Sold for scrap"
@@ -17,5 +19,5 @@
     "Wikipedia, \"USS Thomas F. Nickel (DE-587)\", and the works it cites: commissioning and fate from the article's summary box.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Thomas F. Nickel (DE-587)\"); the day she passed it is worked back from her arrival."
   ],
-  "notes": "The day she joined the theatre is an estimate: four months after she commissioned, her article giving no day. UNSURE."
+  "notes": "She was at Espiritu Santo (Segond Channel) on 1 November 1944 (Wikipedia, \"USS Thomas F. Nickel (DE-587)\")."
 }

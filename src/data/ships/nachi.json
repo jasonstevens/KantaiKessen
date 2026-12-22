@@ -6,7 +6,7 @@
   "sensors": [
     {
       "sensor": "ijn-type-21",
-      "from": "1943-04-01"
+      "from": "1943-09-06"
     },
     {
       "sensor": "ijn-type-22",
@@ -22,5 +22,5 @@
     "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Nachi: Tabular Record of Movement\" (nachi_t.htm).",
     "Wikipedia, \"Japanese cruiser Nachi\", and the works it cites."
   ],
-  "notes": "Commissioned is 26 November 1928, when she was named and taken into the fleet for the Coronation Review with work still to finish; she was completed in April 1929. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Commissioned is 26 November 1928, when she was named and taken into the fleet for the Coronation Review with work still to finish; she was completed in April 1929. Her radar is from her record of movement: Type 21 from the refit ended 6 September 1943 (the last day of the refit, or the day she sailed or was undocked after it). UNSURE: the record does not give the day of her Type 22, which is still by rule (doc/data/sources.md, \"Radar\")."
 }

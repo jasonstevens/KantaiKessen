@@ -23,7 +23,8 @@
     "how": "Scrapped"
   },
   "sources": [
-    "Wikipedia, \"USS Copahee (CVE-12)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+    "Wikipedia, \"USS Copahee (CVE-12)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_cv_bogue.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She was at San Francisco Bay on 5 September 1942 (Wikipedia, \"USS Copahee (CVE-12)\")."
+  "notes": "She was at San Francisco Bay on 5 September 1942 (Wikipedia, \"USS Copahee (CVE-12)\"). Navypedia: SC and SG as built."
 }

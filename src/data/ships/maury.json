@@ -18,7 +18,8 @@
     "how": "Sold for scrapping"
   },
   "sources": [
-    "Wikipedia, \"USS Maury (DD-401)\", and the works it cites: commissioning and fate, read from the article's summary box."
+    "Wikipedia, \"USS Maury (DD-401)\", and the works it cites: commissioning and fate, read from the article's summary box.",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_dd_gridley.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Navypedia: SC and SG in 1942-44. UNSURE: the day within that span is by rule (doc/data/sources.md, \"Radar\")."
 }

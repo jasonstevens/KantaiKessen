@@ -4,9 +4,9 @@
   "navy": "unitedStates",
   "commissioned": "1943-12-31",
   "joins": {
-    "date": "1945-07-27",
+    "date": "1945-07-25",
     "base": "pearl-harbor",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "canal": {
     "date": "1945-07-08"
@@ -18,5 +18,5 @@
     "Wikipedia, \"USS Stockdale (DE-399)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Stockdale (DE-399)\"); the day she passed it is from the article."
   ],
-  "notes": "She is given Pearl Harbor on 27 July 1945, worked out from the days her article gives on either side of it (Wikipedia, \"USS Stockdale (DE-399)\")."
+  "notes": "She was at Pearl Harbor on 25 July 1945 (Wikipedia, \"USS Stockdale (DE-399)\")."
 }

@@ -4,8 +4,8 @@
   "navy": "unitedStates",
   "commissioned": "1944-07-27",
   "joins": {
-    "date": "1944-08-15",
-    "base": "pearl-harbor",
+    "date": "1944-10-13",
+    "base": "san-francisco",
     "fix": "estimated"
   },
   "fate": {
@@ -14,5 +14,5 @@
   "sources": [
     "Wikipedia, \"USS Vammen (DE-644)\", and the works it cites: commissioning and fate from the article's summary box."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+  "notes": "She is given San Francisco Bay on 13 October 1944, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Vammen (DE-644)\")."
 }

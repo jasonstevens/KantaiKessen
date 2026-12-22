@@ -6,7 +6,7 @@
   "sensors": [
     {
       "sensor": "ijn-type-21",
-      "from": "1943-04-01"
+      "from": "1943-03-16"
     },
     {
       "sensor": "ijn-type-22",
@@ -22,5 +22,5 @@
     "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Tone: Tabular Record of Movement\" (tone_t.htm).",
     "Wikipedia, \"Japanese cruiser Tone (1937)\", and the works it cites."
   ],
-  "notes": "The tabular record has her hit on 24 and 28 July 1945 and settled on the bottom on the 29th; Wikipedia dates the sinking 24 July. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "The tabular record has her hit on 24 and 28 July 1945 and settled on the bottom on the 29th; Wikipedia dates the sinking 24 July. Her radar is from her record of movement: Type 21 from the refit ended 16 March 1943 (the last day of the refit, or the day she sailed or was undocked after it). UNSURE: the record does not give the day of her Type 22, which is still by rule (doc/data/sources.md, \"Radar\")."
 }

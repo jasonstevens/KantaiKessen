@@ -16,17 +16,20 @@
   ],
   "sensors": [
     {
-      "sensor": "usn-cxam",
-      "from": "1940-08-31",
-      "until": "1941-12-08"
+      "sensor": "usn-sc",
+      "from": "1944-01-31"
     },
     {
       "sensor": "usn-fc",
-      "from": "1942-06-01"
+      "from": "1944-01-31"
+    },
+    {
+      "sensor": "usn-fd",
+      "from": "1944-01-31"
     },
     {
       "sensor": "usn-sg",
-      "from": "1943-01-01"
+      "from": "1944-01-31"
     }
   ],
   "fate": {
@@ -37,7 +40,8 @@
   "sources": [
     "Wikipedia, \"USS California (BB-44)\", and the Dictionary of American Naval Fighting Ships entry it follows.",
     "Wikipedia, \"CXAM radar\": the ships the first six CXAM and fourteen CXAM-1 sets went to.",
-    "The days her rebuild was open, how long it took and the yards are from memory, with no source open: UNSURE."
+    "The days her rebuild was open, how long it took and the yards are from memory, with no source open: UNSURE.",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_bb_tennessee.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "Her CXAM was taken out after she sank at Pearl Harbor, and went to Hornet in the summer of 1942. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Her CXAM was taken out after she sank at Pearl Harbor, and went to Hornet in the summer of 1942. Her CXAM was taken off and set up on Oahu (Wikipedia, \"USS California (BB-44)\"). Navypedia: SC-2, SG, two Mark 8 and four Mark 4 with the rebuilding of June 1942 to January 1944."
 }

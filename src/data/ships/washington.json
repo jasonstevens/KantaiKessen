@@ -13,16 +13,24 @@
   },
   "sensors": [
     {
-      "sensor": "usn-sc",
-      "from": "1942-06-01"
+      "sensor": "usn-cxam-1",
+      "from": "1942-04-30"
     },
     {
       "sensor": "usn-fc",
-      "from": "1942-06-01"
+      "from": "1942-04-30"
+    },
+    {
+      "sensor": "usn-fd",
+      "from": "1942-04-30"
     },
     {
       "sensor": "usn-sg",
-      "from": "1942-08-01"
+      "from": "1942-11-01"
+    },
+    {
+      "sensor": "usn-sk",
+      "from": "1944-04-30"
     }
   ],
   "fate": {
@@ -31,7 +39,8 @@
   },
   "sources": [
     "Wikipedia, \"USS Washington (BB-56)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
-    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Washington (BB-56)\"); the day she passed it is from the article."
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Washington (BB-56)\"); the day she passed it is from the article.",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_bb_ncarolina.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She was at Tongatabu (Nukualofa) on 14 September 1942 (Wikipedia, \"USS Washington (BB-56)\")."
+  "notes": "She was at Tongatabu (Nukualofa) on 14 September 1942 (Wikipedia, \"USS Washington (BB-56)\"). Navypedia: CXAM, two Mark 3 and three Mark 4 in April 1942; SG in November 1942, for which the 1st stands: she tracked Kondo with it on the 14th (Wikipedia, \"USS Washington (BB-56)\"); SK in April 1944."
 }

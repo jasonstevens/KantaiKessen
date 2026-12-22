@@ -4,14 +4,14 @@
   "navy": "unitedStates",
   "commissioned": "1944-09-09",
   "joins": {
-    "date": "1945-08-01",
+    "date": "1945-07-30",
     "base": "san-pedro",
-    "fix": "estimated"
+    "fix": "recorded"
   },
+  "leaves": "1945-09-04",
   "canal": {
     "date": "1945-07-22"
   },
-  "leaves": "1945-09-04",
   "fate": {
     "kind": "survived",
     "how": "Transferred to Soviet Navy"
@@ -21,5 +21,5 @@
     "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Bath (PF-55)\").",
     "Handed to the Soviet Navy at Cold Bay on the day she leaves (Wikipedia, \"USS Bath (PF-55)\")."
   ],
-  "notes": "She is given San Pedro (Los Angeles) on 1 August 1945, worked out from the days her article gives on either side of it (Wikipedia, \"USS Bath (PF-55)\")."
+  "notes": "She was at San Pedro (Los Angeles) on 30 July 1945 (Wikipedia, \"USS Bath (PF-55)\")."
 }

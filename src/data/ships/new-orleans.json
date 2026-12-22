@@ -14,7 +14,11 @@
     },
     {
       "sensor": "usn-sg",
-      "from": "1943-01-01"
+      "from": "1943-11-01"
+    },
+    {
+      "sensor": "usn-sk",
+      "from": "1943-11-01"
     }
   ],
   "fate": {
@@ -24,7 +28,8 @@
   },
   "sources": [
     "Wikipedia, \"USS New Orleans (CA-32)\": commissioning and fate.",
-    "Dictionary of American Naval Fighting Ships, \"New Orleans\" (CA-32), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs."
+    "Dictionary of American Naval Fighting Ships, \"New Orleans\" (CA-32), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs.",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_cr_new_orleans.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Navypedia: SC and Mark 3 in mid-1942, for which 1 June stands; two SG, and SK for SC, late in 1943, for which 1 November stands."
 }

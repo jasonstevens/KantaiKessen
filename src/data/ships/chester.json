@@ -13,8 +13,16 @@
       "from": "1942-06-01"
     },
     {
+      "sensor": "usn-fd",
+      "from": "1942-06-01"
+    },
+    {
       "sensor": "usn-sg",
-      "from": "1943-01-01"
+      "from": "1943-03-01"
+    },
+    {
+      "sensor": "usn-sk",
+      "from": "1943-03-01"
     }
   ],
   "fate": {
@@ -25,7 +33,8 @@
   "sources": [
     "Wikipedia, \"USS Chester (CA-27)\": commissioning and fate.",
     "Dictionary of American Naval Fighting Ships, \"Chester\" (CA-27), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs.",
-    "Wikipedia, \"CXAM radar\": the ships the first six CXAM and fourteen CXAM-1 sets went to."
+    "Wikipedia, \"CXAM radar\": the ships the first six CXAM and fourteen CXAM-1 sets went to.",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_cr_northampton.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Navypedia: CXAM in 1940; Mark 3 and Mark 4 in 1942, the day by rule; SG, and SK for CXAM, early in 1943, for which 1 March stands."
 }

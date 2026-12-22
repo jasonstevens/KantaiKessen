@@ -9,6 +9,10 @@
       "from": "1941-10-01"
     },
     {
+      "sensor": "usn-sc",
+      "from": "1942-08-31"
+    },
+    {
       "sensor": "usn-sg",
       "from": "1942-10-10"
     }
@@ -20,7 +24,8 @@
   },
   "sources": [
     "Wikipedia, \"USS Enterprise (CV-6)\", and the Dictionary of American Naval Fighting Ships entry it follows.",
-    "Wikipedia, \"CXAM radar\": the ships the first six CXAM and fourteen CXAM-1 sets went to."
+    "Wikipedia, \"CXAM radar\": the ships the first six CXAM and fourteen CXAM-1 sets went to.",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_cv_yorktown.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "The day her CXAM-1 was fitted is not in the source; October 1941, the one dated installation of the batch, stands for it. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "The day her CXAM-1 was fitted is not in the source; October 1941, the one dated installation of the batch, stands for it. Navypedia: CXAM-1 before the war, SC-2 in August 1942. UNSURE: the day of her SG is not given; 10 October 1942 is as the data had it."
 }

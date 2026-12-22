@@ -4,7 +4,7 @@
   "navy": "unitedStates",
   "commissioned": "1944-06-20",
   "joins": {
-    "date": "1944-07-15",
+    "date": "1945-02-15",
     "base": "pearl-harbor",
     "fix": "estimated"
   },
@@ -16,5 +16,5 @@
     "Wikipedia, \"USS Traw (DE-350)\", and the works it cites: commissioning and fate from the article's summary box.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Traw (DE-350)\"); the day she passed it is worked back from her arrival."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+  "notes": "She is given Pearl Harbor on 15 February 1945, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Traw (DE-350)\")."
 }

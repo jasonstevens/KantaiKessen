@@ -14,7 +14,7 @@
     },
     {
       "sensor": "usn-sg",
-      "from": "1943-01-01"
+      "from": "1943-02-20"
     }
   ],
   "fate": {
@@ -24,7 +24,8 @@
   },
   "sources": [
     "Wikipedia, \"USS San Francisco (CA-38)\": commissioning and fate.",
-    "Dictionary of American Naval Fighting Ships, \"San Francisco\" (CA-38), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs."
+    "Dictionary of American Naval Fighting Ships, \"San Francisco\" (CA-38), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs.",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_cr_new_orleans.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Navypedia: SC and Mark 3 in mid-1942, for which 1 June stands. SG came with the repairs of the battle damage of November 1942 (Wikipedia, \"USS San Francisco (CA-38)\"). UNSURE: 20 February 1943 stands for the end of those repairs."
 }

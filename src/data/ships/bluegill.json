@@ -4,9 +4,9 @@
   "navy": "unitedStates",
   "commissioned": "1943-11-11",
   "joins": {
-    "date": "1943-11-15",
-    "base": "pearl-harbor",
-    "fix": "estimated"
+    "date": "1944-03-22",
+    "base": "milne-bay",
+    "fix": "recorded"
   },
   "canal": {},
   "fate": {
@@ -16,5 +16,5 @@
     "Wikipedia, \"USS Bluegill (SSK-242)\", and the works it cites: commissioning and fate from the article's summary box.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Bluegill (SSK-242)\"); the day she passed it is worked back from her arrival."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+  "notes": "She was at Milne Bay on 22 March 1944 (Wikipedia, \"USS Bluegill (SSK-242)\")."
 }

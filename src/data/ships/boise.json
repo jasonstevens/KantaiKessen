@@ -5,16 +5,20 @@
   "commissioned": "1938-08-12",
   "sensors": [
     {
-      "sensor": "usn-sc",
+      "sensor": "usn-fc",
       "from": "1942-06-01"
     },
     {
-      "sensor": "usn-fc",
+      "sensor": "usn-sc",
       "from": "1942-06-01"
     },
     {
       "sensor": "usn-sg",
       "from": "1942-09-01"
+    },
+    {
+      "sensor": "usn-fd",
+      "from": "1942-11-01"
     }
   ],
   "fate": {
@@ -24,7 +28,8 @@
   },
   "sources": [
     "Wikipedia, \"USS Boise (CL-47)\": commissioning and fate.",
-    "Dictionary of American Naval Fighting Ships, \"Boise\" (CL-47), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs."
+    "Dictionary of American Naval Fighting Ships, \"Boise\" (CL-47), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs.",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_cr_brooklyn.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Navypedia: Mark 3 in June 1942; SC, SG and two Mark 4 \"late 1942\". UNSURE: her SC and SG are kept from before Cape Esperance (11 October 1942), as the data had them; no source read gives the day."
 }

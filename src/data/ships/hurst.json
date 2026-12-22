@@ -4,13 +4,11 @@
   "navy": "unitedStates",
   "commissioned": "1943-08-30",
   "joins": {
-    "date": "1945-08-18",
+    "date": "1945-07-26",
     "base": "pearl-harbor",
-    "fix": "estimated"
+    "fix": "recorded"
   },
-  "canal": {
-    "date": "1945-07-26"
-  },
+  "canal": {},
   "fate": {
     "kind": "survived",
     "how": "Transferred to Mexican Navy"
@@ -19,5 +17,5 @@
     "Wikipedia, \"USS Hurst (DE-250)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Hurst (DE-250)\"); the day she passed it is from the article."
   ],
-  "notes": "She is given Pearl Harbor on 18 August 1945, worked out from the days her article gives on either side of it (Wikipedia, \"USS Hurst (DE-250)\")."
+  "notes": "She was at Pearl Harbor on 26 July 1945 (Wikipedia, \"USS Hurst (DE-250)\")."
 }

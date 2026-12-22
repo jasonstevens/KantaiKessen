@@ -10,7 +10,7 @@
   },
   "sensors": [
     {
-      "sensor": "usn-sc",
+      "sensor": "usn-sk",
       "from": "1943-10-31"
     },
     {
@@ -23,7 +23,8 @@
     "how": "Sold for scrap, January"
   },
   "sources": [
-    "Wikipedia, \"USS Tripoli (CVE-64)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+    "Wikipedia, \"USS Tripoli (CVE-64)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_cv_casablanca.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She reached Pearl Harbor on 10 January 1945 (Wikipedia, \"USS Tripoli (CVE-64)\")."
+  "notes": "She reached Pearl Harbor on 10 January 1945 (Wikipedia, \"USS Tripoli (CVE-64)\"). Navypedia: SG and SK as built."
 }

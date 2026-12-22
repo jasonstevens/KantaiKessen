@@ -18,7 +18,8 @@
     "how": "Sold for scrap"
   },
   "sources": [
-    "Wikipedia, \"USS Kane (DD-235)\", and the works it cites: commissioning and fate, read from the article's summary box."
+    "Wikipedia, \"USS Kane (DD-235)\", and the works it cites: commissioning and fate, read from the article's summary box.",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_dd_clemson.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Navypedia: SA and SE, \"presumably\", on the high-speed transports; the data has neither, so SC and SG stand for them. UNSURE: the day is by rule (doc/data/sources.md, \"Radar\")."
 }

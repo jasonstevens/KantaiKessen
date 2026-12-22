@@ -1087,7 +1087,7 @@
       "ship": "benson",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1945-05-31",
+        "date": "1945-05-29",
         "base": "pearl-harbor"
       }
     },
@@ -1143,7 +1143,7 @@
       "ship": "farenholt",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1942-07-01",
+        "date": "1942-06-19",
         "base": "san-diego"
       }
     },
@@ -1223,8 +1223,8 @@
       "ship": "nicholson",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1945-02-15",
-        "base": "pearl-harbor"
+        "date": "1944-02-15",
+        "base": "milne-bay"
       }
     },
     {

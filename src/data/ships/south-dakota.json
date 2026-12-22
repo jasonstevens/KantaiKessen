@@ -20,7 +20,11 @@
     },
     {
       "sensor": "usn-fc",
-      "from": "1942-06-01"
+      "from": "1942-03-20"
+    },
+    {
+      "sensor": "usn-fd",
+      "from": "1942-03-20"
     }
   ],
   "fate": {
@@ -30,7 +34,8 @@
   "sources": [
     "Wikipedia, \"USS South Dakota (BB-57)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Her radar is her class's as completed, from the day she commissioned (or the day the set first went to sea, if later): by rule, not from her own record.",
-    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS South Dakota (BB-57)\"); the day she passed it is worked back from her arrival."
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS South Dakota (BB-57)\"); the day she passed it is worked back from her arrival.",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_bb_sdakota.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She was at Tongatabu (Nukualofa) on 4 September 1942 (Wikipedia, \"USS South Dakota (BB-57)\")."
+  "notes": "She was at Tongatabu (Nukualofa) on 4 September 1942 (Wikipedia, \"USS South Dakota (BB-57)\"). Navypedia: SC, SG, two Mark 3 or Mark 8 and four Mark 4 as built."
 }

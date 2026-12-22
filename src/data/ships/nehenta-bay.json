@@ -10,7 +10,7 @@
   },
   "sensors": [
     {
-      "sensor": "usn-sc",
+      "sensor": "usn-sk",
       "from": "1944-01-03"
     },
     {
@@ -23,7 +23,8 @@
     "how": "Sold for scrap"
   },
   "sources": [
-    "Wikipedia, \"USS Nehenta Bay (CVE-74)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+    "Wikipedia, \"USS Nehenta Bay (CVE-74)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_cv_casablanca.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She was at Pearl Harbor on 12 February 1945 (Wikipedia, \"USS Nehenta Bay (CVE-74)\")."
+  "notes": "She was at Pearl Harbor on 12 February 1945 (Wikipedia, \"USS Nehenta Bay (CVE-74)\"). Navypedia: SG and SK as built."
 }
