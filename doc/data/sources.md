@@ -795,7 +795,16 @@ fast carriers' fleet was commanded in, from the English Wikipedia article "Fast 
 May 1945 (122 days). Halsey's last, to the surrender on 2 September 1945, was ended by the war, and Spruance's first,
 which began before the fleet had the name, is left out. Halsey's own file has the last change on 27 May, from the general record.
 The articles on the fleets themselves (read the same day) give the names: the Third and the Seventh formed on 15 March
-1943, the Fifth on 26 April 1944. Japan's names are from the commands in the admirals' files.
+1943, the Fifth on 26 April 1944 from the Central Pacific Force. Japan's are from the articles "1st Air Fleet" (10 April
+1941 to 14 July 1942), "3rd Fleet (Imperial Japanese Navy)" (the carriers' from 14 July 1942; its last commander to 15
+November 1944, though the text disbands it on 15 December) and "2nd Fleet (Imperial Japanese Navy)" (to 20 April 1945), read
+the same day.
+
+The staff's orders to a fleet go by its task and strength from the article "Battle of the Philippine Sea" (read the same day):
+the invasion fleet's protection was the primary mission of Task Force 58, and Spruance refused to go west to find Ozawa.
+The two sides' carrier aircraft there, about 900 against 450, are why strength is counted in aircraft. That a bold commander
+seeks battle only at a match or better is judgement, and so is each trait. Flagships: Kondo in Atago ("Midway order of battle"),
+Nagumo in Shokaku ("Battle of the Santa Cruz Islands"), Spruance in Indianapolis ("Raymond A. Spruance").
 
 ### More admirals (21 December 2026)
 

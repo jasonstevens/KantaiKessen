@@ -101,14 +101,25 @@ staff. A side has at most two, of its main navy's forces (Japan's, the United St
 could command: the striking fleet, of forces with carriers, and the landing fleet, of the rest. It forms each when two such forces are at
 sea at once and there is an admiral to command it.
 
-- **Names:** the American striking fleet is the Third and the Fifth in turn, the landing fleet the Seventh. Japan's landing
-  fleet is the Second; its striking fleet the First Air Fleet, or the Third Fleet if formed after 14 July 1942.
+- **Names** are those in use on the day (`doc/data/sources.md`, "Fleets"), and a fleet in being changes its name on the day
+  history did. The American striking fleet is the Third from 15 March 1943, and the Third and the Fifth in turn from 26
+  April 1944; the landing fleet is the Seventh from 15 March 1943. Japan's striking fleet is the First Air Fleet until 14
+  July 1942, then the Third Fleet until 15 November 1944; its landing fleet is the Second until 20 April 1945. Outside
+  those days they are plainly "Carrier forces" and "Landing and covering forces". The player names his as he likes.
 - **The commander** is a vice admiral or an admiral whose flag is not at sea, the highest grade first, so the full admirals
   command here; then a carrier admiral for the striking fleet and another for the landing fleet; then the least
   strained, the longest ashore and the senior. A full admiral with a command ashore can be given one, a vice
-  admiral can't. He commands from ashore.
+  admiral can't.
+- **At sea:** he flies his flag in the fleet's main force, the heaviest of its forces of its kind on operations, in a
+  heavy cruiser or heavier, as Kondo did in Atago, Nagumo in Shokaku and Spruance in Indianapolis. He travels out to
+  it as any admiral does, waits ashore or in his flagship in port when none is out, and goes to sea again when one
+  sails. The force's own flag officer commands it where it has one; where it has none the fleet's commander does.
+  One who holds a command ashore commands from there.
 - **His orders** come from his character: seek battle at aggression 4 or 5, else as the staff would; low risk at prudence 4 or
-  5, high at 1 or 2; carriers first for an aviator. The staff never orders a fleet to avoid battle.
+  5, high at 1 or 2; carriers first for an aviator. The fleet's task and strength come before it. The landing
+  fleet never seeks battle nor runs high risks, since it has landings to cover: Spruance would not leave Saipan's
+  to look for Ozawa. The striking fleet does either only while its side has at least as many aircraft in carriers as the
+  enemy (the staff knows the enemy's order of battle, as it does elsewhere). The staff never orders a fleet to avoid battle.
 - **Rotation:** he is relieved when his turn is up, or at 0.6 strain, if another man fits; the one before him first. One
   holding a command ashore in history is not.
 
@@ -278,9 +289,10 @@ Its own admirals only, through `buildView`; never the enemy's, nor who commands 
   is relieved; the senior flag officer acting when the commander is lost, though the player hasn't chosen him; a
   force's own flag officer commanding it under a fleet flag flown in it; ships staying the fleet's through port; 137 days to a
   turn, counted ashore as at sea; one prompt a turn; submarines and the staff's convoys in no fleet; and the names offered to Japan.
-- The staff's fleets (22 December 2026): two a side, when two forces are out; the American names from 1941, though the
-  numbered fleets date from March 1943 and the Fifth from April 1944; commanders ashore, where history's flew their
-  flags at sea, because the staff's task forces last one operation; orders by character, never "avoid"; no fleets for
+- The staff's fleets (22 December 2026): two a side, when two forces are out; the plain names before and after
+  history's; which of history's fleets each stands for; the heaviest force as the main force, and a heavy cruiser as the
+  least flagship; orders by character within the fleet's task and strength, never "avoid", with a match in carrier
+  aircraft as the line at which a bold commander seeks battle; no fleets for
   the British, Australian and Dutch forces.
 - Three traits, aggression, prudence and nerve, from 1 to 5, read from what the sources say of each man. They are
   judgement and each file says so.
@@ -340,5 +352,5 @@ Its own admirals only, through `buildView`; never the enemy's, nor who commands 
 
 ## Next
 
-- Fleets are built. Not built: the staff's fleet commanders at sea, and a commander's line on the panel of a
+- Fleets are built. Not built: a commander's line on the panel of a
   task force of one ship, which shows neither its flag officer nor its fleet.
