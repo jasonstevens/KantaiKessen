@@ -145,6 +145,7 @@ import { salmon } from './salmon.ts'
 import { saratogaRebuilt } from './saratoga-rebuilt.ts'
 import { sargo } from './sargo.ts'
 import { scharnhorst } from './scharnhorst.ts'
+import { scottClass } from './scott-class.ts'
 import { sendai } from './sendai.ts'
 import { shinano } from './shinano.ts'
 import { shiratsuyu } from './shiratsuyu.ts'
@@ -366,6 +367,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'saratoga-rebuilt': saratogaRebuilt,
   sargo,
   'scharnhorst-battleship': scharnhorst,
+  'scott-class': scottClass,
   sendai,
   shinano,
   shiratsuyu,

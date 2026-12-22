@@ -1969,6 +1969,21 @@ const SOURCES: Record<string, Source> = {
       { name: 'dark', tone: 40, side: 'below', minArea: 60 },
     ],
   },
+  // HMS Stuart as fitted: her upper deck, with the forecastle deck, both bridges and the after gun platform laid
+  // over it by the guns' supports, her ends and the side view. Heights are read by hand off the profile, floated at
+  // 12 feet.
+  'scott-class': {
+    file: 'scott-class-naa-1928.png',
+    centre: 142,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
   sendai: {
     file: 'sendai-oni-41-42.jpg',
     blur: 2,
