@@ -26,6 +26,11 @@
     "kind": "broken",
     "fix": "generated"
   },
+  "unloading": {
+    "over": "beach",
+    "tonsPerDay": 2000,
+    "fix": "recorded"
+  },
   "airfield": {
     "land": true,
     "seaplanes": false
@@ -35,6 +40,7 @@
     "Wikipedia, \"Invasion of Lingayen Gulf\" (https://en.wikipedia.org/wiki/Invasion_of_Lingayen_Gulf) and L. Morton, The Fall of the Philippines (US Army in World War II, https://www.ibiblio.org/hyperwar/USA/USA-P-PI/index.html), chapter 8: the landing of 22 December 1941.",
     "R. R. Smith, Triumph in the Philippines (US Army in World War II, https://www.ibiblio.org/hyperwar/USA/USA-P-Triumph/index.html): the landing of 9 January 1945.",
     "Wikipedia, \"Lingayen Airport\" (https://en.wikipedia.org/wiki/Lingayen_Airport): its field in use in December 1941.",
-    "Still from memory, with no source found: the kind of port it was: UNSURE."
+    "Still from memory, with no source found: the kind of port it was: UNSURE.",
+    "Unloading: R. R. Smith, Triumph in the Philippines (U.S. Army in World War II, 1963), ch. 7 (https://www.ibiblio.org/hyperwar/USA/USA-P-Triumph/USA-P-Triumph-7.html), opened 22 December 2026: 20,000 tons ashore between 9 and 18 January 1945, about 2,000 a day."
   ]
 }

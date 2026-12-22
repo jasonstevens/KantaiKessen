@@ -8,12 +8,13 @@ import { tell } from '../detect/messages.ts'
 import { newTaskForce, sailTo } from '../logistics/convoy.ts'
 import { classOf, shipsById } from '../logistics/fuel.ts'
 import { OFF_BASE_NMI, STARVING, addTroops, menOf, roomOf, settleCargo, strengthOf } from '../logistics/supply.ts'
-import type { BaseState, SimState, Troops, World } from '../state.ts'
+import type { BaseState, FlotillaState, SimState, Troops, World } from '../state.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
 import { distanceNmi } from '../world/geometry.ts'
 import { effectOf, working } from '../combat/bombard.ts'
 import { reachYards } from '../combat/gunnery.ts'
 import { yardsOff } from '../combat/shore.ts'
+import { RUNS_PER_HOUR } from '../logistics/unloading.ts'
 import { inBattle } from '../logistics/convoy.ts'
 import { lightAt } from '../world/sky.ts'
 import { lose, shellTroops, supportAgainst } from './targets.ts'
@@ -27,8 +28,6 @@ import { PACE, PREPARED, SHELTERED, hasCountry, hasWorks } from './ground.ts'
 /** Men and tons a task force's own boats put ashore in an hour, before any landing craft in company. */
 const MEN_PER_HOUR = 600
 const TONS_PER_HOUR = 150
-/** A landing craft makes this many runs to the beach in an hour. */
-const RUNS_PER_HOUR = 0.5
 /** The share of a wave lost on the way in, for each defender to a man of theirs there or coming; and the most of it, for men in craft. */
 const BEACH_FIRE = 0.03
 const WORST_WAVE_LOSS = 0.15
@@ -74,6 +73,13 @@ export function orderLanding(state: SimState, world: World, taskForce: TaskForce
   if (!taskForce.cargo || (menOf(taskForce.cargo.troops) === 0 && !stores)) return 'The task force carries no troops.'
   if (distanceNmi(taskForce.position, record.position) > OFF_BASE_NMI) return `The task force must be within ${OFF_BASE_NMI} nautical miles of the base to land.`
   if (taskForce.landing?.base === baseId) return undefined
+  if (own && !base.ashore) {
+    // On a quiet beach of its own it is the port's work and no assault (`logistics/unloading.ts`).
+    if (taskForce.unloading?.base !== baseId) taskForce.unloading = { base: baseId }
+    taskForce.route = []
+    return undefined
+  }
+  delete taskForce.unloading
   taskForce.landing = { base: baseId }
   taskForce.route = []
   const men = menOf(taskForce.cargo.troops)
@@ -196,39 +202,45 @@ export function hourOfLandings(state: SimState, world: World): void {
     const landed = Math.min(tons, cargo.suppliesTons)
     cargo.suppliesTons -= landed
     beach.set(base.id, Math.max(0, boats - landed))
-    if (base.side === taskForce.side) {
-      // The base has fallen since: the rest walk ashore.
-      addTroops(base.garrison, wave)
-      base.suppliesTons = Math.min(Math.max(base.suppliesTons, roomOf(record).suppliesTons), base.suppliesTons + landed)
-      continue
-    }
-    const defenders = strengthOf(data, base.garrison)
-    if (!defended) {
-      capture(state, world, base, taskForce.side, [...(base.ashore?.side === taskForce.side ? base.ashore.troops : []), ...wave])
-      base.suppliesTons += landed
-      continue
-    }
-    if (base.ashore && base.ashore.side !== taskForce.side) continue
-    if (!base.ashore) {
-      base.ashore = { side: taskForce.side, troops: [], since: state.time, suppliesTons: 0 }
-      landingSeen(state, base, 'ashore')
-    }
-    base.landedOn = state.time
-    const already = menOf(base.ashore.troops)
-    const coming = menOf(wave)
-    const fire = (BEACH_FIRE * defenders) / Math.max(1, already + coming) / supportAgainst(base, base.side)
-    const luck = 0.5 + nextRandom(state.random, state.seed, 'land')
-    const ride = reef ? Math.min(coming, riding) : coming
-    const inCraft = Math.min(WORST_WAVE_LOSS, fire) * luck
-    const lost = ride * inCraft + (coming - ride) * Math.min(WADING_MOST, fire * WADING) * luck
-    for (const flotilla of craft) {
-      if (!RUNS_IN.has((data.craft[flotilla.craft] as Craft).kind)) continue
-      const gone = flotilla.count * Math.min(CRAFT_LOSS_MOST, RUNS_PER_HOUR * (reef ? REEF_CRAFT_LOSS : CRAFT_LOSS) * inCraft)
-      flotilla.count = Math.max(0, flotilla.count - Math.floor(gone) - (nextRandom(state.random, state.seed, 'land') < gone % 1 ? 1 : 0))
-    }
-    addTroops(base.ashore.troops, lose(wave, lost))
-    base.ashore.suppliesTons += landed
+    putAshore(state, world, base, taskForce.side, wave, landed, { reef, riding, craft })
   }
+}
+
+/** A wave of men and stores reaches a base from the sea: joins its side's men there, or goes in against what holds it. */
+export function putAshore(state: SimState, world: World, base: BaseState, side: Side, wave: Troops[], landed: number, { reef = false, riding = 0, craft = [] as readonly FlotillaState[] } = {}): void {
+  const data = world.data
+  if (base.side === side) {
+    // The base has fallen since: the rest walk ashore.
+    addTroops(base.garrison, wave)
+    base.suppliesTons = Math.min(Math.max(base.suppliesTons, roomOf(data.bases[base.id]).suppliesTons), base.suppliesTons + landed)
+    return
+  }
+  if (menOf(base.garrison) <= 0) {
+    capture(state, world, base, side, [...(base.ashore?.side === side ? base.ashore.troops : []), ...wave])
+    base.suppliesTons += landed
+    return
+  }
+  const defenders = strengthOf(data, base.garrison)
+  if (base.ashore && base.ashore.side !== side) return
+  if (!base.ashore) {
+    base.ashore = { side, troops: [], since: state.time, suppliesTons: 0 }
+    landingSeen(state, base, 'ashore')
+  }
+  base.landedOn = state.time
+  const already = menOf(base.ashore.troops)
+  const coming = menOf(wave)
+  const fire = (BEACH_FIRE * defenders) / Math.max(1, already + coming) / supportAgainst(base, base.side)
+  const luck = 0.5 + nextRandom(state.random, state.seed, 'land')
+  const ride = reef ? Math.min(coming, riding) : coming
+  const inCraft = Math.min(WORST_WAVE_LOSS, fire) * luck
+  const lost = ride * inCraft + (coming - ride) * Math.min(WADING_MOST, fire * WADING) * luck
+  for (const flotilla of craft) {
+    if (!RUNS_IN.has((data.craft[flotilla.craft] as Craft).kind)) continue
+    const gone = flotilla.count * Math.min(CRAFT_LOSS_MOST, RUNS_PER_HOUR * (reef ? REEF_CRAFT_LOSS : CRAFT_LOSS) * inCraft)
+    flotilla.count = Math.max(0, flotilla.count - Math.floor(gone) - (nextRandom(state.random, state.seed, 'land') < gone % 1 ? 1 : 0))
+  }
+  addTroops(base.ashore.troops, lose(wave, lost))
+  base.ashore.suppliesTons += landed
 }
 
 /** A ship lying off gives this share of the rounds she has left to the fight ashore in a day, an hour's share each hour of daylight. */

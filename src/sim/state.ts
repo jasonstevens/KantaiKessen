@@ -342,7 +342,7 @@ export interface FlotillaState {
   base?: string
   taskForceId?: number
   /** On passage on its own between two of its side's bases, with what supplies it carries. */
-  sea?: { position: Position; heading: number; speedKnots: number; route: Position[]; to: string; suppliesTons: number }
+  sea?: { position: Position; heading: number; speedKnots: number; route: Position[]; to: string; suppliesTons: number; /** Men it carries, and the base they left: craft that land them on an enemy's go back there. */ troops?: Troops[]; from?: string }
 }
 
 /** How one side's men on a base being fought for are fighting (`ai/ashore.ts`). */

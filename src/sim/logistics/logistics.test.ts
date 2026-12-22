@@ -8,7 +8,7 @@ import { addAirGroup, createWar, updateShips } from '../war/scenario.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { hourOfCanal } from './canal.ts'
 import { hourOfAtSea } from './atSea.ts'
-import { dayOfConvoys } from './convoy.ts'
+import { dayOfConvoys, hourOfUnloading } from './convoy.ts'
 import { classOf } from './fuel.ts'
 import { hasStrip } from '../land/fields.ts'
 import { SECONDS_PER_DAY, dayOfSupply, hourOfPort, menOf, repairDays, settleCargo } from './supply.ts'
@@ -106,7 +106,12 @@ describe('convoys and cargo', () => {
     const before = kure.oilTons
     const lying = kure.shipping['japanese-tanker'] ?? 0
     convoy.position = { ...world.data.bases.kure!.position }
-    expect(applyCommand(state, world, 'japan', { type: 'EnterPort', taskForceId: convoy.id, base: 'kure' })).toEqual({ ok: true })
+    // It lies off while the oil is pumped ashore, a thousand tons an hour, and then goes in.
+    expect(applyCommand(state, world, 'japan', { type: 'EnterPort', taskForceId: convoy.id, base: 'kure' })).toMatchObject({ ok: true, warning: expect.stringContaining('about 20 hours') })
+    for (let hour = 0; hour < 19; hour++) hourOfUnloading(state, world)
+    expect(state.taskForces).toContain(convoy)
+    hourOfUnloading(state, world)
+    expect(state.taskForces).not.toContain(convoy)
     expect(kure.oilTons).toBeCloseTo(before + 20_000)
     expect(kure.shipping['japanese-tanker']).toBe(lying + 2)
     // The convoy's are gone from the war's ships; those the war opened with at sea are still there.

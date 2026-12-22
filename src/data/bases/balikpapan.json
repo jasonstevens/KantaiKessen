@@ -32,6 +32,11 @@
     ],
     "fix": "recorded"
   },
+  "unloading": {
+    "over": "lighters",
+    "tonsPerDay": 2500,
+    "fix": "generated"
+  },
   "airfield": {
     "land": true,
     "seaplanes": true

@@ -16,6 +16,11 @@
     "kind": "broken",
     "fix": "recorded"
   },
+  "unloading": {
+    "over": "wharves",
+    "tonsPerDay": 10000,
+    "fix": "generated"
+  },
   "airfield": {
     "land": true,
     "seaplanes": true

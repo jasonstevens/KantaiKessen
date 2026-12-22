@@ -616,7 +616,7 @@ export function App() {
               flotillas={view.flotillas.filter(flotilla => flotilla.own && flotilla.base === selectedBase.id)}
               bases={view.bases}
               onLandOrders={attack => sim.send({ type: 'SetLandOrders', base: selectedBase.id, attack })}
-              onMoveFlotilla={(flotillaId, baseId, suppliesTons) => sim.send({ type: 'MoveFlotilla', flotillaId, base: baseId, suppliesTons })}
+              onMoveFlotilla={(flotillaId, baseId, suppliesTons, men) => sim.send({ type: 'MoveFlotilla', flotillaId, base: baseId, suppliesTons, men })}
               onRebuild={(shipId, classId) => sim.send({ type: 'Rebuild', shipId, class: classId })}
               onDeferRefit={(shipId, defer) => sim.send({ type: 'DeferRefit', shipId, defer })}
               onKeepShip={(shipId, keep) => sim.send({ type: 'KeepShip', shipId, keep })}

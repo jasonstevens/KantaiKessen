@@ -11,13 +11,14 @@ import { resume } from './air/wind.ts'
 import type { FlightPart, Home, Load } from './air/types.ts'
 import type { BaseTarget, ShoreTarget } from './land/targets.ts'
 import { orderLanding } from './land/invasion.ts'
-import { ALONGSIDE_NMI, type Loading, cannotJoin, divideWork, enterPort, formTaskForce, inBattle, joinTaskForces, newTaskForce } from './logistics/convoy.ts'
+import { ALONGSIDE_NMI, type Loading, cannotJoin, divideWork, enterPort, formTaskForce, inBattle, joinTaskForces, newTaskForce, spell } from './logistics/convoy.ts'
 import { moveFlotilla } from './logistics/flotilla.ts'
 import { maxSpeedKnots, shipsById, towingKnots } from './logistics/fuel.ts'
 import { decideDryShip } from './logistics/dryShip.ts'
 import { fuelWarning } from './logistics/reach.ts'
 import { cancelRendezvous, makesMeeting, orderRendezvous } from './logistics/rendezvous.ts'
-import { splitCargo } from './logistics/supply.ts'
+import { settleCargo, splitCargo } from './logistics/supply.ts'
+import { UNLOADING_LABELS, hoursToUnload } from './logistics/unloading.ts'
 import { endBombardment, orderBombardment } from './combat/bombard.ts'
 import { setLandOrders } from './ai/ashore.ts'
 import { rulePlan } from './ai/plans.ts'
@@ -59,7 +60,7 @@ export type Command =
   | { type: 'KeepShip'; shipId: string; keep: boolean }
   | { type: 'Land'; taskForceId: number; base: string }
   | { type: 'LaunchTorpedoes'; taskForceId: number }
-  | { type: 'MoveFlotilla'; flotillaId: number; base: string; suppliesTons?: number }
+  | { type: 'MoveFlotilla'; flotillaId: number; base: string; suppliesTons?: number; men?: number }
   | { type: 'OrderBaseAttack'; squadrons: FlightPart[]; baseId: string; what: BaseTarget }
   | { type: 'OrderBombardment'; taskForceId: number; baseId: string; what?: ShoreTarget; stop?: true }
   | { type: 'OrderSearch'; squadronId: number; aircraft: number; fromBearing: number; toBearing: number; rangeNmi: number }
@@ -188,6 +189,7 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       const taskForce = findTaskForce(state, side, command.taskForceId)
       if (!taskForce) return refuse('No such task force.')
       taskForce.route = []
+      delete taskForce.unloading
       return { ok: true }
     }
     case 'Decide': {
@@ -240,8 +242,12 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       if (!record || !base) return refuse('That is not one of your bases.')
       if (distanceNmi(taskForce.position, record.position) > ALONGSIDE_NMI) return refuse(`The task force must be within ${ALONGSIDE_NMI} nautical miles of the base to enter port.`)
       if (inBattle(state, taskForce.id)) return refuse('The task force is in battle: it can enter port once the firing has died away.')
+      settleCargo(state, world.data, taskForce)
+      const hours = hoursToUnload(state, world, taskForce, record)
+      delete taskForce.landing
+      const { name } = taskForce
       enterPort(state, world, taskForce, base)
-      return { ok: true }
+      return hours > 0 ? { ok: true, warning: `Unloading ${UNLOADING_LABELS[record.unloading.over]}: about ${spell(hours)}. ${name} goes in when it is empty.` } : { ok: true }
     }
     case 'FireTorpedoes': {
       const ship = findShip(state, side, command.shipId)
@@ -315,7 +321,7 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
     case 'MoveFlotilla': {
       const flotilla = state.flotillas.find(candidate => candidate.id === command.flotillaId && candidate.side === side)
       if (!flotilla) return refuse('No such flotilla.')
-      const why = moveFlotilla(state, world, flotilla, command.base, command.suppliesTons)
+      const why = moveFlotilla(state, world, flotilla, command.base, command.suppliesTons, command.men)
       return why === undefined ? { ok: true } : refuse(why)
     }
     case 'OrderBaseAttack': {
@@ -491,6 +497,7 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       const mission = command.mission
       if (mission !== null && heldByDisabled(taskForce)) return refuse(HELD_BY_DISABLED)
       if (taskForce.rendezvous) cancelRendezvous(state, world, taskForce)
+      delete taskForce.unloading
       if (mission === null) {
         delete taskForce.mission
         delete taskForce.staff
@@ -512,6 +519,7 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       taskForce.route = []
       delete taskForce.convoy
       delete taskForce.landing
+      delete taskForce.unloading
       endBombardment(state, world, taskForce)
       delete taskForce.patrol
       return { ok: true }
@@ -548,6 +556,7 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       taskForce.route = route
       delete taskForce.convoy
       delete taskForce.landing
+      delete taskForce.unloading
       endBombardment(state, world, taskForce)
       delete taskForce.mission
       delete taskForce.patrol

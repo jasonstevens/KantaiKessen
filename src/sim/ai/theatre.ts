@@ -21,7 +21,7 @@ import type { Contact } from '../detect/contacts.ts'
 import { tell } from '../detect/messages.ts'
 import { orderLanding } from '../land/invasion.ts'
 import { leaveIfThere } from '../logistics/canal.ts'
-import { ALONGSIDE_NMI, type Loading, cannotJoin, enterPort, formTaskForce, joinTaskForces, sailTo, staffRunsConvoys } from '../logistics/convoy.ts'
+import { ALONGSIDE_NMI, type Loading, berth, cannotJoin, enterPort, formTaskForce, joinTaskForces, sailTo, staffRunsConvoys } from '../logistics/convoy.ts'
 import { fuelShips, nearestOilBase, oilerOf, seaLetsFuel } from '../logistics/atSea.ts'
 import { canMake, fastestToMake, toGo } from '../logistics/reach.ts'
 import { proposeOil } from '../logistics/rendezvous.ts'
@@ -343,7 +343,7 @@ export function sail(state: SimState, world: World, taskForce: TaskForce, to: Po
   taskForce.speedKnots = cruise(state, world, taskForce, (distanceNmi(taskForce.position, to) + (back ? distanceNmi(to, back) : 0)) * 1.15, knots)
   if (sailTo(world, taskForce, to)) return true
   const base = state.bases.find(candidate => candidate.id === home)
-  if (base) enterPort(state, world, taskForce, base)
+  if (base) berth(state, world, taskForce, base)
   return false
 }
 

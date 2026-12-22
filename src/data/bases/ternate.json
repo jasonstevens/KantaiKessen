@@ -21,6 +21,11 @@
     "kind": "broken",
     "fix": "recorded"
   },
+  "unloading": {
+    "over": "beach",
+    "tonsPerDay": 1200,
+    "fix": "generated"
+  },
   "sources": [
     "Position checked against Wikipedia, \"Sultan Babullah Airport\" (https://en.wikipedia.org/wiki/Sultan_Babullah_Airport): 0.832, 127.381, 3 nautical miles away.",
     "Still from memory, with no source found: the kind of port it was and the days it changed hands: UNSURE.",

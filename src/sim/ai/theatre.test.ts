@@ -208,10 +208,10 @@ describe('the staff\'s operations', () => {
     const japanese = state.bases.filter(base => base.side === 'japan').length
     advanceSeconds(state, world, 14 * SECONDS_PER_DAY)
     expect(state.bases.filter(base => base.side === 'japan').length).toBeGreaterThan(japanese)
-    // Forces that have done come home: none lies stopped at sea with a mission and nowhere to go, once the hour's
+    // Forces that have done come home: none lies stopped at sea with a mission and nowhere to go, unless its cargo is going ashore, once the hour's
     // orders are out to those the day's planning has just taken in.
     hourOfMissions(state, world)
-    for (const taskForce of state.taskForces) if (taskForce.mission?.kind === 'retire' && !taskForce.outOfFuel) expect(taskForce.route.length + (state.engagements.some(engagement => engagement.taskForceIds.includes(taskForce.id)) ? 1 : 0)).toBeGreaterThan(0)
+    for (const taskForce of state.taskForces) if (taskForce.mission?.kind === 'retire' && !taskForce.outOfFuel) expect(taskForce.route.length + (state.engagements.some(engagement => engagement.taskForceIds.includes(taskForce.id)) || taskForce.unloading ? 1 : 0)).toBeGreaterThan(0)
   }, 120_000)
 })
 

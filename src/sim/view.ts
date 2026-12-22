@@ -31,7 +31,7 @@ import { type DeckNeed, deckNeed, deckPace, whyNoWind } from './air/wind.ts'
 import { type AttackView, type MeetingView, ownAttack, ownMeeting, type RaidLevel, countSeen, countShare, levelsSeen, seenAttacking, theirAttack, theirMeeting } from './air/strikeView.ts'
 import { fittedStations } from './combat/formation.ts'
 import { carries } from './data/lift.ts'
-import type { AircraftRole, Base, CraftKind, Experience, GameData, GroundKind, GunRole, Navy, ShipClass, ShipType } from './data/schema.ts'
+import type { AircraftRole, Base, CraftKind, Experience, GameData, GroundKind, GunRole, Navy, ShipClass, ShipType, UnloadingOver } from './data/schema.ts'
 import type { Contact } from './detect/contacts.ts'
 import type { Message } from './detect/messages.ts'
 import { type FieldView, basedThere, fieldRoom, fieldViews } from './land/fields.ts'
@@ -48,6 +48,7 @@ import { type Position, distanceNmi } from './world/geometry.ts'
 import { type LightLevel, lightAt } from './world/sky.ts'
 import { type Weather, weatherAt } from './world/weather.ts'
 import type { BaseTarget, ShoreTarget } from './land/targets.ts'
+import { hoursToUnload } from './logistics/unloading.ts'
 
 /**
  * What a ship looks like from above, from her class's record: turrets, flight deck, batteries, tubes and
@@ -503,7 +504,7 @@ export interface MessageView extends Message {
 /** The view carries this many of the side's latest messages. */
 const MESSAGES_SHOWN = 200
 
-export interface TaskForceView extends Omit<TaskForce, 'bombarding' | 'orders'> {
+export interface TaskForceView extends Omit<TaskForce, 'bombarding' | 'orders' | 'unloading'> {
   /** What its fuel will do for it at its present speed, and the staff's proposal for oil where it hasn't enough (`logistics/reach.ts`). */
   fuel: FuelOutlook & { proposal?: OilProposal; warning?: string }
   /** It has an oiler with oil aboard: other forces can meet it for oil. */
@@ -525,6 +526,8 @@ export interface TaskForceView extends Omit<TaskForce, 'bombarding' | 'orders'> 
   /** The base it lies off, close enough to land troops: an enemy's, or one of its own with the enemy ashore. */
   offBase: string | undefined
   /** The bombardment it is carrying out. */
+  /** Lying off a port while its cargo goes ashore, and about how long it has to go with the port to itself. */
+  unloading?: { base: string; over: UnloadingOver; hours: number }
   bombarding?: { base: string; what: ShoreTarget; minutes: number; rounds: number }
   /** The troops it carries, by formation. */
   troops: TroopsView[]
@@ -613,6 +616,7 @@ export interface FlotillaView {
   to?: string
   /** What the whole flotilla can carry in supplies, how far its craft go, and whether they carry torpedoes or depth charges. */
   carriesTons?: number
+  carriesMen?: number
   enduranceNmi?: number
   speedKnots?: number
   torpedoes?: boolean
@@ -629,6 +633,8 @@ export interface BaseView {
   side: Side
   /** What kind of port it is, which sets how far out the chart names it. */
   port: Base['port']
+  /** How cargo goes ashore there, and how much in a day. */
+  unloading: { over: UnloadingOver; tonsPerDay: number }
   /** What its ground is like to fight over, and, for the side that holds it, whether its men have works prepared there (`land/ground.ts`). */
   ground: { kind: GroundKind; works: boolean }
   /** The navy that holds it, by the record's owners on the side holding it; none where the record never has that side holding it. */
@@ -783,6 +789,7 @@ function flotillaViews(state: SimState, world: World, side: Side): FlotillaView[
         ...(flotilla.taskForceId !== undefined && { taskForceId: flotilla.taskForceId }),
         ...(flotilla.sea && { to: flotilla.sea.to }),
         carriesTons: (craft.carries?.cargoTons ?? 0) * flotilla.count,
+        carriesMen: (craft.carries?.troops ?? 0) * flotilla.count,
         enduranceNmi: craft.enduranceNmi,
         speedKnots: craft.speedKnots,
         torpedoes: craft.torpedoes !== undefined,
@@ -1168,7 +1175,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
       const outlook = fuelOutlook(state, world, taskForce)
       const proposal = outlook.reaches === false || (outlook.nearestOil && !outlook.nearestOil.reaches) ? proposeOil(state, world, taskForce) : undefined
       const light = lightAt(state.time, taskForce.position)
-      const { orders, ...rest } = taskForce
+      const { orders, unloading, ...rest } = taskForce
       const { targetTaskForceId, ...standing } = orders ?? {}
       const targetContact = targetTaskForceId === undefined ? undefined : contactOf.get(targetTaskForceId)
       return {
@@ -1202,6 +1209,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         ...(taskForce.patrol && { patrol: { ...taskForce.patrol, centre: { ...taskForce.patrol.centre } } }),
         ...(taskForce.convoy && { convoy: { ...taskForce.convoy } }),
         ...(taskForce.landing && { landing: { ...taskForce.landing } }),
+        ...(unloading && { unloading: { base: unloading.base, over: world.data.bases[unloading.base]!.unloading.over, hours: hoursToUnload(state, world, taskForce, world.data.bases[unloading.base]!) } }),
         ...(taskForce.intoWind && { intoWind: { ...taskForce.intoWind } }),
         ...(taskForce.disabled && { disabled: { ...taskForce.disabled }, towOffered: towOffered(state, world, taskForce) }),
         ...withFlightOps(flightOpsView(state, world, taskForce)),
@@ -1219,6 +1227,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         marker: { ...(record.marker ?? record.position) },
         side: base.side,
         port: record.port,
+        unloading: { over: record.unloading.over, tonsPerDay: record.unloading.tonsPerDay },
         ground: { kind: record.ground.kind, works: base.side === side && hasWorks(record, side, state.time) },
         navy: navyAt(record, base.side, state.time),
         ...(record.airfield && { airfield: { ...record.airfield, ...(base.side === side && { damage: base.airfieldDamage ?? 0 }) } }),

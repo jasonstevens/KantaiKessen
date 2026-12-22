@@ -44,13 +44,14 @@ a judgement (my call), not a figure from a source, and is a named constant in th
   (`doc/data/sources.md`).
 - **What stocks are used for.** Ships in port fuel from the base's oil, and fill their magazines (main and
   secondary guns, star shell, torpedoes) for 1% of their standard displacement in supplies. A garrison eats 4 kg a man a day and aircraft use supplies and petrol; a
-  garrison with nothing loses 1.5% of its men a day, and the side is told ("Stores low").
+  garrison with nothing loses 0.3% of its men a day, and the side is told ("Stores low").
 - **Merchant ships** lie at a base as a count by class (`merchants/`: a war's opening stock, or ships that arrive on
   a day). A task force formed there takes so many of a class, which become ships of their own (unnamed, hit and
   sunk one by one) until they enter a port, where they are counted in again.
 - **Cargo.** A task force loads oil (in tankers and oilers), supplies (in cargo ships and transports, and a little
   in warships) and whole formations of the garrison (in transports), up to what its ships carry and the base has.
-  A ship sunk takes her share with her. Entering one of the side's ports puts all of it ashore.
+  A ship sunk takes her share with her. Entering one of the side's ports puts it ashore, at the port's rate
+  ("Unloading" below).
 - **Staff convoys.** Once a day each side's staff sends up to two oil and two supply convoys: to the bases furthest
   below half of what a port their size should hold, from the nearest base with more than four fifths of its own,
   in up to six of the largest suitable ships lying there, with up to two escorts if any are in port. A convoy
@@ -239,3 +240,25 @@ important to us'", and "for the not-return I don't think we need to do anything 
   chart there, or round Cape Horn while the canal is shut long (`doc/simulation/canal.md`).
 - Either side's player may keep its own ships; the staff of a side the computer plays never does, so its ships
   leave as they did.
+
+## Unloading (22 December 2026)
+
+The user's call: unloading takes hours, at a rate that is each base's own. Code in `src/sim/logistics/unloading.ts` and
+`hourOfUnloading` in `convoy.ts`; the figures are Claude's calls unless a base's file names a source.
+
+- A base's `unloading` says how cargo goes ashore there (over a beach, by lighter from an anchorage, at wharves) and how
+  many tons in a day. Six are from opened pages: Nouméa 5,000, Guam 5,000, Wakde 2,500, Lingayen Gulf 2,000, Emirau 800 and
+  Port Moresby 500. The other 230 are generated from the kind of port: an anchorage 1,200 over its beach, a harbour 2,500 by
+  lighter, a fleet base 10,000 at its wharves.
+- Men and oil have no rate on record for any port, so they follow from what they go in over: 600, 1,200 or 5,000 men an hour,
+  and 100, 200 or 1,000 tons of oil. Landing craft in company add what they carry, except at wharves.
+- A force with cargo that is told to enter port, and a convoy that has arrived, lies off until it is empty; the order's
+  answer says about how long. With nothing aboard it goes in at once. All this time it is at sea: it can be found and
+  attacked. It stops if it is given a route or falls into a battle, and what is still aboard stays aboard.
+- Forces at the same port share its rate, the first formed being worked first.
+- A landing on an enemy's beach, or where the enemy is ashore, keeps the rate of an assault (150 tons an hour), by the
+  boats that carried the men in. On a quiet beach of its own side's the port's rate is used.
+- **Men in small craft.** `MoveFlotilla` takes men as well as supplies, off the garrison's largest formations first. Sent to
+  an enemy base within half its endurance, a flotilla lands them in one wave and goes back. The staff doesn't use this.
+- **What it gets wrong.** A port's rate never changes: what the Seabees or the Japanese built is not modelled, so Naha stays
+  at a generated rate though 22,200 tons a day went ashore on Okinawa in 1945 once ports had been built.

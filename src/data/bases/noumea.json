@@ -16,13 +16,19 @@
     "kind": "broken",
     "fix": "generated"
   },
+  "unloading": {
+    "over": "wharves",
+    "tonsPerDay": 5000,
+    "fix": "recorded"
+  },
   "airfield": {
     "land": true,
     "seaplanes": true
   },
   "sources": [
     "Position checked against Wikipedia, \"Nouméa\" (https://en.wikipedia.org/wiki/Nouméa): -22.276, 166.458, 4 nautical miles away.",
-    "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), p. 227 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-24.html): the base and its tank farm, some 370,000 barrels."
+    "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), p. 227 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-24.html): the base and its tank farm, some 370,000 barrels.",
+    "Unloading: Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), ch. 24 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-24.html), opened 22 December 2026: 5,000 tons a day in the first half of December 1942, over the Nickel Dock and the Grand Quai."
   ],
   "notes": "What guns the 5th Defense Battalion's detachment and the Army put up was not counted in any source opened."
 }

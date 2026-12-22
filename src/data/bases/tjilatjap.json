@@ -21,6 +21,11 @@
     "kind": "broken",
     "fix": "generated"
   },
+  "unloading": {
+    "over": "lighters",
+    "tonsPerDay": 2500,
+    "fix": "generated"
+  },
   "airfield": {
     "land": false,
     "seaplanes": true

@@ -1,6 +1,8 @@
 import { SHORE_TARGETS, type ShoreTarget } from '../../sim/land/targets.ts'
+import { UNLOADING_LABELS } from '../../sim/logistics/unloading.ts'
 import type { Side } from '../../sim/unit/taskForce.ts'
 import type { BaseView, FlotillaView, TaskForceView } from '../../sim/view.ts'
+import { formatDuration } from '../format.ts'
 import { tip } from '../help/tip.ts'
 import { type PatrolOrder, SubmarinePatrol } from './SubmarinePatrol.tsx'
 
@@ -74,7 +76,7 @@ export function TaskForceLogistics({ taskForce, side, bases, flotillas, part, on
   if (!cargo && !convoy && !taskForce.landing && men === 0 && flotillas.length === 0) return null
   return (
     <section aria-label="Cargo">
-      {(cargo || convoy || taskForce.landing) && (
+      {(cargo || convoy || taskForce.landing || taskForce.unloading) && (
         <dl>
           {convoy && (
             <>
@@ -92,6 +94,12 @@ export function TaskForceLogistics({ taskForce, side, bases, flotillas, part, on
             <>
               <dt>Supplies carried</dt>
               <dd>{tons(cargo.suppliesTons)}</dd>
+            </>
+          )}
+          {taskForce.unloading && (
+            <>
+              <dt>Unloading</dt>
+              <dd>{UNLOADING_LABELS[taskForce.unloading.over]} at {nameOf(taskForce.unloading.base)}, about {formatDuration(taskForce.unloading.hours * 3600)} to go</dd>
             </>
           )}
           {taskForce.landing && (

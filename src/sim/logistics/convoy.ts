@@ -10,7 +10,8 @@ import { type Position, bearingDegrees, distanceNmi } from '../world/geometry.ts
 import { findRoute } from '../world/pathfinding.ts'
 import { FUEL_AT_SEA_BELOW, FUELLING_KNOTS, OIL_ENOUGH_TONS, fuelsUnderWay } from './atSea.ts'
 import { PORT_FUELLING_TONS_PER_HOUR, classOf, isDry, maxSpeedKnots, rangeNmi, shipsById, towingKnots } from './fuel.ts'
-import { capacityOf, dock, joinCargo, menOf, settleCargo, unload } from './supply.ts'
+import { type HourLeft, hasCargo, hourAt, hoursToUnload, unloadHour } from './unloading.ts'
+import { OFF_BASE_NMI, capacityOf, dock, joinCargo, menOf, settleCargo, unload } from './supply.ts'
 import { shipRecord } from '../data/ships.ts'
 import { heldByDisabled } from '../combat/disabled.ts'
 import { markSubmarines } from '../combat/submarine.ts'
@@ -159,8 +160,43 @@ export function formTaskForce(state: SimState, world: World, side: Side, baseId:
   return taskForce
 }
 
-/** A task force enters a port of its side's: its cargo goes ashore, its merchant ships join those lying there, and its damaged ships are taken in hand. */
+/**
+ * A task force makes for the inside of a port of its side's. With men or cargo aboard it first lies off while they go
+ * ashore (`unloading.ts`), and goes in when it is empty; with none it goes in at once.
+ */
 export function enterPort(state: SimState, world: World, taskForce: TaskForce, base: BaseState): void {
+  settleCargo(state, world.data, taskForce)
+  if (!hasCargo(taskForce)) berth(state, world, taskForce, base)
+  else if (taskForce.unloading?.base !== base.id || !taskForce.unloading.enters) {
+    taskForce.unloading = { base: base.id, enters: true }
+    taskForce.route = []
+  }
+}
+
+/** Once an hour: the forces lying off each port share what it can put ashore in the hour, in the order they were formed; one that is empty goes in, if it was to. */
+export function hourOfUnloading(state: SimState, world: World): void {
+  const left = new Map<string, HourLeft>()
+  for (const taskForce of [...state.taskForces].sort((a, b) => a.id - b.id)) {
+    const unloading = taskForce.unloading
+    if (!unloading) continue
+    const base = state.bases.find(each => each.id === unloading.base)
+    const record = world.data.bases[unloading.base]
+    // The port has fallen, or the force has gone or been sent from it.
+    if (!base || !record || base.side !== taskForce.side || taskForce.route.length > 0 || distanceNmi(taskForce.position, record.position) > OFF_BASE_NMI) {
+      delete taskForce.unloading
+      continue
+    }
+    if (inBattle(state, taskForce.id)) continue
+    const hour = left.get(base.id) ?? hourAt(record)
+    left.set(base.id, hour)
+    if (!unloadHour(state, world, taskForce, base, hour)) continue
+    delete taskForce.unloading
+    if (unloading.enters) berth(state, world, taskForce, base)
+  }
+}
+
+/** A task force ties up in a port of its side's: anything still aboard is ashore, its merchant ships join those lying there, and its damaged ships are taken in hand. */
+export function berth(state: SimState, world: World, taskForce: TaskForce, base: BaseState): void {
   unload(state, world, taskForce, base)
   const index = shipsById(state)
   const gone = new Set<string>()
@@ -307,7 +343,7 @@ export function dayOfConvoys(state: SimState, world: World): void {
         taskForce.convoy = { from: best.from.id, to: to.id }
         taskForce.staff = true
         if (!sailTo(world, taskForce, toRecord.position)) {
-          enterPort(state, world, taskForce, best.from)
+          berth(state, world, taskForce, best.from)
           continue
         }
         sent++
@@ -359,7 +395,7 @@ export function hourOfConvoys(state: SimState, world: World): void {
   for (const taskForce of [...state.taskForces]) {
     const convoy = taskForce.convoy
     if (convoy && !convoy.back && taskForce.route.length > 0) fuelEscorts(state, world, taskForce)
-    if (!convoy || taskForce.route.length > 0 || taskForce.outOfFuel || heldByDisabled(taskForce)) continue
+    if (!convoy || taskForce.unloading || taskForce.route.length > 0 || taskForce.outOfFuel || heldByDisabled(taskForce)) continue
     if (state.engagements.some(engagement => engagement.taskForceIds.includes(taskForce.id))) continue
     if (convoy.topUp) {
       const there = state.bases.find(candidate => candidate.id === convoy.to && candidate.side === taskForce.side)
@@ -396,10 +432,13 @@ export function hourOfConvoys(state: SimState, world: World): void {
       continue
     }
     settleCargo(state, world.data, taskForce)
-    const cargo = taskForce.cargo
-    const landed = cargo ? [cargo.oilTons > 0 ? `${Math.round(cargo.oilTons).toLocaleString('en-GB')} tons of oil` : '', cargo.suppliesTons > 0 ? `${Math.round(cargo.suppliesTons).toLocaleString('en-GB')} tons of supplies` : ''].filter(part => part !== '').join(' and ') : ''
-    unload(state, world, taskForce, base)
-    tell(state, { side: taskForce.side, kind: 'convoyArrived', taskForceId: taskForce.id, taskForceName: taskForce.name, baseId: base.id, position: { ...record.position }, ...(landed !== '' && { detail: landed }) })
+    if (hasCargo(taskForce)) {
+      const cargo = taskForce.cargo
+      const landed = cargo ? [cargo.oilTons > 0 ? `${Math.round(cargo.oilTons).toLocaleString('en-GB')} tons of oil` : '', cargo.suppliesTons > 0 ? `${Math.round(cargo.suppliesTons).toLocaleString('en-GB')} tons of supplies` : ''].filter(part => part !== '').join(' and ') : ''
+      taskForce.unloading = { base: base.id }
+      tell(state, { side: taskForce.side, kind: 'convoyArrived', taskForceId: taskForce.id, taskForceName: taskForce.name, baseId: base.id, position: { ...record.position }, ...(landed !== '' && { detail: `${landed}, about ${spell(hoursToUnload(state, world, taskForce, record))} to unload` }) })
+      continue
+    }
     // It fuels there before turning back, where the port has oil to give.
     if (base.oilTons > 0 && topUp(state, world, taskForce, base)) {
       convoy.topUp = true
@@ -409,6 +448,12 @@ export function hourOfConvoys(state: SimState, world: World): void {
     const home = world.data.bases[convoy.from]
     if (!home || !sailTo(world, taskForce, home.position)) delete taskForce.convoy
   }
+}
+
+/** "30 hours", "4 days". */
+export function spell(hours: number): string {
+  if (hours >= 48) return `${Math.round(hours / 24)} days`
+  return hours === 1 ? 'an hour' : `${hours} hours`
 }
 
 /** Whether a force is in a battle: from the first shot until half an hour after the last. */

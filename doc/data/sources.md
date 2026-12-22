@@ -1176,6 +1176,14 @@ there or of the island, opened 22 December 2026 and named in the file with what 
 from the land mask by `scripts/buildGround.ts`. Works prepared there are only ever from a source; most pages don't give
 the day they were ready, so that day is an estimate and each file says so.
 
+### Unloading (22 December 2026)
+
+Every base has an `unloading` (`doc/simulation/logistics.md`, "Unloading"). Six rates are from official histories on
+HyperWar, opened that day and named in the files: Nouméa, Guam, Wakde (Maffin Bay's, across the water), Lingayen Gulf,
+Emirau and Port Moresby. The other 230 are generated from the kind of port by `scripts/buildGround.ts`. Two more figures were
+found and not used, being of ports built or worked up later: Okinawa's 22,200 measurement tons a day in the spring of
+1945, and Biak's 4,073 on its best day, from a few hundred in its first weeks.
+
 ### Landing vehicles (22 December 2026)
 
 `craft/lvt.json` and `craft/daihatsu.json` are from Wikipedia's articles on each. The six flotillas of tractors are the

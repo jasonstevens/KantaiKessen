@@ -21,6 +21,11 @@
     "kind": "islet",
     "fix": "recorded"
   },
+  "unloading": {
+    "over": "beach",
+    "tonsPerDay": 1200,
+    "fix": "generated"
+  },
   "sources": [
     "Position checked against Wikipedia, \"Banaba\" (https://en.wikipedia.org/wiki/Banaba): -0.859, 169.537, 2 nautical miles away.",
     "Wikipedia, \"Banaba\" (https://en.wikipedia.org/wiki/Banaba): occupied on 26 August 1942.",

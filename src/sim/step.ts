@@ -20,7 +20,7 @@ import { hourOfShoreWatch, minuteOfShore } from './combat/shore.ts'
 import { dayOfLand, hourOfLandings, hourOfSupport } from './land/invasion.ts'
 import { hourOfCanal } from './logistics/canal.ts'
 import { hourOfAtSea } from './logistics/atSea.ts'
-import { dayOfConvoys, hourOfConvoys } from './logistics/convoy.ts'
+import { dayOfConvoys, hourOfConvoys, hourOfUnloading } from './logistics/convoy.ts'
 import { hourOfDryShips } from './logistics/dryShip.ts'
 import { hourOfFlotillas, moveFlotillas } from './logistics/flotilla.ts'
 import { hourOfFuel } from './logistics/fuel.ts'
@@ -83,6 +83,7 @@ function theatre(state: SimState, world: World): void {
     hourOfFuel(state, world.data)
     hourOfAtSea(state, world)
     hourOfPort(state, world.data)
+    hourOfUnloading(state, world)
     hourOfConvoys(state, world)
     hourOfShoreWatch(state, world)
     hourOfSubmarines(state, world)

@@ -558,6 +558,14 @@ export const EMPLACEMENTS = [
   'turret',
 ] as const
 
+/** What a port's cargo goes ashore over. One per line, in name order. */
+export const UNLOADING_OVER = [
+  'beach',
+  'lighters',
+  'wharves',
+] as const
+export type UnloadingOver = (typeof UNLOADING_OVER)[number]
+
 export type Emplacement = (typeof EMPLACEMENTS)[number]
 
 /** What a base's gun could fire on. One per line, in name order. */
@@ -614,6 +622,16 @@ export const baseSchema = z.strictObject({
     kind: z.enum(GROUND_KINDS),
     prepared: z.array(z.strictObject({ navy, from: date.optional() })).min(1).optional(),
     /** "recorded" where an opened source describes it; "generated" where worked out from the land mask (`scripts/buildGround.ts`). */
+    fix: z.enum(['generated', 'recorded']),
+  }),
+  /**
+   * How cargo goes ashore there, and the tons of it in a day the port could work: at its wharves, by lighter from an
+   * anchorage, or over a beach. The earliest rate the record gives, as what its holders built there later is not modelled.
+   */
+  unloading: z.strictObject({
+    over: z.enum(UNLOADING_OVER),
+    tonsPerDay: z.number().positive(),
+    /** "recorded" where an opened source gives the rate; "generated" from the port's kind (`scripts/buildGround.ts`). */
     fix: z.enum(['generated', 'recorded']),
   }),
   /** The largest ship its dry or floating docks could lift, in tons; left out where it had none. */

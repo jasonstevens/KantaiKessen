@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { GroundKind, GunRole } from '../../sim/data/schema.ts'
+import { UNLOADING_LABELS } from '../../sim/logistics/unloading.ts'
 import type { Side } from '../../sim/unit/taskForce.ts'
 import type { BaseView, FlotillaView } from '../../sim/view.ts'
 import { distanceNmi } from '../../sim/world/geometry.ts'
@@ -19,7 +20,7 @@ interface BaseStocksProps {
   bases: readonly BaseView[]
   time: number
   onLandOrders: (attack: boolean | null) => void
-  onMoveFlotilla: (flotillaId: number, baseId: string, suppliesTons: number) => void
+  onMoveFlotilla: (flotillaId: number, baseId: string, suppliesTons: number, men: number) => void
 }
 
 const tons = (amount: number): string => `${Math.round(amount).toLocaleString('en-GB')} tons`
@@ -32,16 +33,21 @@ function learnt({ from, asOf }: { from: 'fought' | 'landingSeen' | 'record'; asO
 }
 
 /** One flotilla lying at a base, with the order to send it to another. */
-function FlotillaRow({ flotilla, base, bases, onMove }: { flotilla: FlotillaView; base: BaseView; bases: readonly BaseView[]; onMove: (baseId: string, suppliesTons: number) => void }) {
+function FlotillaRow({ flotilla, base, bases, onMove }: { flotilla: FlotillaView; base: BaseView; bases: readonly BaseView[]; onMove: (baseId: string, suppliesTons: number, men: number) => void }) {
   const [to, setTo] = useState('')
   const [supplies, setSupplies] = useState('')
+  const [troops, setTroops] = useState('')
   const reach = flotilla.enduranceNmi ?? 0
+  const berths = Math.min(flotilla.carriesMen ?? 0, base.garrison.reduce((sum, each) => sum + each.men, 0))
+  const aboard = Math.max(0, Math.min(berths, Number(troops) || 0))
   const near = bases
-    .filter(other => other.side === base.side && other.id !== base.id)
-    .map(other => ({ other, nmi: distanceNmi(base.position, other.position) }))
-    .filter(each => each.nmi <= reach)
+    // An enemy's base only for craft that carry men to land there, near enough to come back from.
+    .filter(other => other.id !== base.id && (other.side === base.side || berths > 0))
+    .map(other => ({ other, nmi: distanceNmi(base.position, other.position), enemy: other.side !== base.side }))
+    .filter(each => each.nmi * (each.enemy ? 2 : 1) <= reach)
     .sort((a, b) => a.nmi - b.nmi)
   const carries = flotilla.carriesTons ?? 0
+  const unmanned = near.some(each => each.other.id === to && each.enemy) && aboard === 0
   return (
     <li>
       <span>{flotilla.name}: {flotilla.count} {flotilla.craftName}</span>
@@ -50,16 +56,17 @@ function FlotillaRow({ flotilla, base, bases, onMove }: { flotilla: FlotillaView
           className="panel-form"
           onSubmit={event => {
             event.preventDefault()
-            if (to !== '') onMove(to, Math.max(0, Number(supplies) || 0))
+            if (to !== '' && !unmanned) onMove(to, Math.max(0, Number(supplies) || 0), aboard)
             setTo('')
             setSupplies('')
+            setTroops('')
           }}
         >
           <label className="field">
             <span>Send to</span>
             <select value={to} required onChange={event => setTo(event.target.value)}>
               <option value="">Choose a base</option>
-              {near.map(({ other, nmi }) => <option key={other.id} value={other.id}>{other.name} ({formatNmi(nmi)})</option>)}
+              {near.map(({ other, nmi, enemy }) => <option key={other.id} value={other.id}>{enemy ? `Land on ${other.name}` : other.name} ({formatNmi(nmi)})</option>)}
             </select>
           </label>
           {carries > 0 && (
@@ -68,8 +75,14 @@ function FlotillaRow({ flotilla, base, bases, onMove }: { flotilla: FlotillaView
               <input type="number" min={0} max={carries} step="any" value={supplies} onChange={event => setSupplies(event.target.value)} />
             </label>
           )}
-          <button type="submit" disabled={to === ''} {...whyTip('Send flotilla', to === '' && 'Choose a base to send it to.')}>Send flotilla</button>
-          {carries > 0 && <p className="hint">These craft carry {tons(carries)} between them.</p>}
+          {(flotilla.carriesMen ?? 0) > 0 && (
+            <label className="field">
+              <span>Troops (men)</span>
+              <input type="number" min={0} max={berths} step={1} value={troops} disabled={berths === 0} onChange={event => setTroops(event.target.value)} />
+            </label>
+          )}
+          <button type="submit" disabled={to === '' || unmanned} {...whyTip('Send flotilla', to === '' ? 'Choose a base to send it to.' : unmanned && 'It needs men aboard to land there.')}>Send flotilla</button>
+          {carries > 0 && <p className="hint">These craft carry {tons(carries)}{(flotilla.carriesMen ?? 0) > 0 && ` and ${men(flotilla.carriesMen ?? 0)}`} between them.</p>}
         </form>
       )}
     </li>
@@ -164,6 +177,8 @@ export function BaseStocks({ part, base, side, flotillas, bases, time, onLandOrd
             <dd>{tons(base.stocks.oilTons)} of {tons(base.stocks.roomOilTons)}</dd>
             <dt>Supplies</dt>
             <dd>{tons(base.stocks.suppliesTons)} of {tons(base.stocks.roomSuppliesTons)}</dd>
+            <dt>Unloading</dt>
+            <dd>{tons(base.unloading.tonsPerDay)} a day {UNLOADING_LABELS[base.unloading.over]}</dd>
           </dl>
           {base.shipping.length > 0 && (
             <>
@@ -181,7 +196,7 @@ export function BaseStocks({ part, base, side, flotillas, bases, time, onLandOrd
             <>
               <h3>Small craft</h3>
               <ul className="plain-list">
-                {flotillas.map(flotilla => <FlotillaRow key={flotilla.id} flotilla={flotilla} base={base} bases={bases} onMove={(baseId, suppliesTons) => onMoveFlotilla(flotilla.id, baseId, suppliesTons)} />)}
+                {flotillas.map(flotilla => <FlotillaRow key={flotilla.id} flotilla={flotilla} base={base} bases={bases} onMove={(baseId, suppliesTons, troops) => onMoveFlotilla(flotilla.id, baseId, suppliesTons, troops)} />)}
               </ul>
               <p className="hint">{[...new Set(flotillas.map(flotilla => CRAFT_KIND_LABELS[flotilla.kind].many))].join(', ')}. Tick a flotilla under "Ships" to send it with a task force.</p>
             </>

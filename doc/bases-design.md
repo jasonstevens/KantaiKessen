@@ -722,26 +722,17 @@ amphibious craft loses about four times the men of one whose whole wave rides in
 shrinks over a day against a strong garrison and the waves after it wade; two forces at one beach land 150 tons an
 hour between them; a `reef` base with no garrison is walked ashore on.
 
-### 4.9 Unloading at an anchorage (call 3)
+### 4.9 Unloading (call 3, as built)
 
-Files: `logistics/convoy.ts` (`enterPort`); `land/invasion.ts` (`orderLanding`, `hourOfLandings`); `command.ts`.
+Files: `logistics/unloading.ts`; `logistics/convoy.ts` (`enterPort`, `hourOfUnloading`); `land/invasion.ts`; `command.ts`.
+Described in `doc/simulation/logistics.md`, "Unloading"; the data is 5.8.
 
-- `orderLanding` accepts a base of the force's own side where its port is an `anchorage` or the enemy is ashore.
-  (Staff 3.7 asks for this for a force on a run; this makes it the rule.) The men go into the garrison and the cargo
-  into the dumps, at the rates of 4.8, with no fire on the way in. If the base is pressed (4.10) the fire of 4.8
-  applies, with the enemy's men ashore in the garrison's place.
-- `enterPort` at an `anchorage`, for a force with men or cargo aboard, does not unload: it orders the landing and
-  sets `taskForce.entering = base`; the force enters port in the first hour it is empty. The `EnterPort` command
-  answers "Unloading over the beach: about N hours" in its result, so the player sees why she has not gone in.
-- Loading at an anchorage is unchanged.
-
-So a convoy for Guadalcanal lies off the beach for as long as its cargo takes: a 5,000-ton ship alone, 33 hours.
-It is a task force all that time: a contact, a target for the field's aircraft, for ships and for coast guns. This
-is what the staff's "timed to arrive at dawn and leave by dusk" (staff 3.4) needs to mean anything.
-
-Tests: a force with 3,000 men and 600 tons entering an anchorage of its side's is still at sea an hour later with
-2,400 men aboard and is in port when empty; the same force at a harbour is in port at once, as now; a force with no
-cargo enters an anchorage at once.
+The user's answer made this every port's and each its own, so what stood here (an anchorage alone, at the landing's
+rate) was not built. A force with cargo lies off any port of its side's until it is empty, at the rate on the base's
+file, shared by the forces there, and then goes in; one with none goes in at once. `EnterPort` answers with the way and
+the hours. A convoy lies off in the same way and then turns back. A quiet beach of one's own is worked at the port's rate;
+a beach under fire keeps the assault's 150 tons an hour (4.8). By the generated rates a 5,000-ton ship takes four days at
+an anchorage, two at a harbour and half a day at a fleet base.
 
 ### 4.10 Help from ships and aircraft, and a base that is pressed
 
@@ -1177,6 +1168,11 @@ amphibious: z.literal(true).optional(),
 ### 5.7 Nothing else
 
 Ground units need nothing new. No base gets a figure for its fortifications (section 11).
+
+### 5.8 Unloading (as built)
+
+`unloading: { over, tonsPerDay, fix }` on every base's file: `over` is `beach`, `lighters` or `wharves`. Six are recorded and
+230 generated from `port` (`doc/data/sources.md`, "Unloading").
 
 ## 6. Seams and files
 
