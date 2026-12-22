@@ -1,0 +1,13 @@
+{
+  "name": "No. 99 Squadron",
+  "navy": "britain",
+  "aircraft": "b-24j",
+  "count": 16,
+  "experience": "trained",
+  "base": "calcutta",
+  "from": "1944-09-15",
+  "sources": [
+    "Wikipedia, \"No. 99 Squadron RAF\" (https://en.wikipedia.org/wiki/No._99_Squadron_RAF), read December 2026: Liberators from September 1944"
+  ],
+  "notes": "It had Wellingtons in India before, a type the data has no file for. Still unsourced: the strength. Experience is judged."
+}

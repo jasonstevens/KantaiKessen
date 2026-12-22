@@ -1,0 +1,13 @@
+{
+  "name": "No. 30 Squadron",
+  "navy": "britain",
+  "aircraft": "hurricane-iib",
+  "count": 21,
+  "experience": "trained",
+  "base": "colombo",
+  "from": "1942-03-06",
+  "sources": [
+    "Wikipedia, \"No. 30 Squadron RAF\" (https://en.wikipedia.org/wiki/No._30_Squadron_RAF), read December 2026: arrived in Ceylon 6 March 1942; 21 Hurricanes took off on 5 April"
+  ],
+  "notes": "For wars begun in December 1941. Experience is judged."
+}

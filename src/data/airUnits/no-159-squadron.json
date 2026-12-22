@@ -1,0 +1,13 @@
+{
+  "name": "No. 159 Squadron",
+  "navy": "britain",
+  "aircraft": "b-24d",
+  "count": 16,
+  "experience": "trained",
+  "base": "calcutta",
+  "from": "1942-11-17",
+  "sources": [
+    "Wikipedia, \"No. 159 Squadron RAF\" (https://en.wikipedia.org/wiki/No._159_Squadron_RAF), read December 2026: reached India 30 September 1942, first raid 17 November"
+  ],
+  "notes": "Its Liberators are entered as B-24Ds. Still unsourced: the strength. Experience is judged."
+}

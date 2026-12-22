@@ -2,12 +2,13 @@
   "name": "313th Bombardment Wing",
   "navy": "unitedStates",
   "aircraft": "b-29",
-  "count": 120,
+  "count": 112,
   "experience": "trained",
   "base": "tinian",
-  "from": "1944-12-27",
+  "from": "1944-12-24",
   "sources": [
-    "Entered from memory of the unit's history, with no source open: UNSURE."
+    "M. Maurer, ed., Air Force Combat Units of World War II (1961), 313th Bombardment Wing: Tinian, 24 December 1944 (https://archive.org/details/AirForceCombatUnitsOfWorldWarIi)",
+    "W. F. Craven and J. L. Cate, eds., The Army Air Forces in World War II, vol. VI, ch. 2, p. 58, squadron strengths (https://www.ibiblio.org/hyperwar/AAF/VI/AAF-VI-2.html)"
   ],
-  "notes": "UNSURE: the day, the strength and the base are from memory, the strength in round numbers and the base the one in the data nearest where the unit was; its crews' experience is judged."
+  "notes": "B-29s, seven to a squadron in 1944 (AAF, vol. VI, ch. 2, p. 58): four groups of four squadrons make 112. The number of groups and squadrons to the wing is still unsourced. Experience is judged."
 }

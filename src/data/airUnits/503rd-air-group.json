@@ -1,0 +1,13 @@
+{
+  "name": "503rd Air Group",
+  "navy": "japan",
+  "aircraft": "d4y1",
+  "count": 36,
+  "experience": "trained",
+  "base": "saipan",
+  "from": "1944-03-10",
+  "sources": [
+    "Japanese Wikipedia, \"第五〇三海軍航空隊\" (https://ja.wikipedia.org/wiki/第五〇三海軍航空隊), read December 2026, which cites the Senshi Sosho volumes: 36 to Iwo Jima on 22 February 1944, then Saipan about March"
+  ],
+  "notes": "Still unsourced: the day at Saipan. Experience is judged."
+}

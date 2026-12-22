@@ -1,13 +1,13 @@
 {
   "name": "28th Bombardment Group",
   "navy": "unitedStates",
-  "aircraft": "b-17e",
+  "aircraft": "b-24d",
   "count": 16,
   "experience": "trained",
   "base": "adak",
-  "from": "1942-09-14",
+  "from": "1943-03-14",
   "sources": [
-    "Entered from memory of the unit's history, with no source open: UNSURE."
+    "M. Maurer, ed., Air Force Combat Units of World War II (1961), 28th Bombardment Group: Elmendorf, then Adak on 14 March 1943; P-38s, P-39s, P-40s, B-26s and LB-30s in 1941-43 (https://archive.org/details/AirForceCombatUnitsOfWorldWarIi)"
   ],
-  "notes": "UNSURE: the day, the strength and the base are from memory, the strength in round numbers and the base the one in the data nearest where the unit was; its crews' experience is judged."
+  "notes": "It was entered in September 1942 with B-17s before; its LB-30s are entered as B-24Ds. Still unsourced: the strength, a round figure. Experience is judged."
 }

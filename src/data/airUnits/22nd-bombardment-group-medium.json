@@ -1,0 +1,13 @@
+{
+  "name": "22nd Bombardment Group (Medium)",
+  "navy": "unitedStates",
+  "aircraft": "b-26",
+  "count": 48,
+  "experience": "green",
+  "base": "townsville",
+  "from": "1942-04-07",
+  "sources": [
+    "M. Maurer, ed., Air Force Combat Units of World War II (1961), 22d Bombardment Group: Townsville 7 April 1942; B-26s (https://archive.org/details/AirForceCombatUnitsOfWorldWarIi)"
+  ],
+  "notes": "For wars begun in December 1941: the June 1942 scenario opens with it under its later name. Still unsourced: the strength, a round figure. Experience is judged."
+}

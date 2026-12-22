@@ -1,0 +1,13 @@
+{
+  "name": "No. 6 Squadron RAAF, Milne Bay",
+  "navy": "australia",
+  "aircraft": "hudson",
+  "count": 10,
+  "experience": "trained",
+  "base": "milne-bay",
+  "from": "1942-08-25",
+  "sources": [
+    "Wikipedia, \"No. 6 Squadron RAAF\" (https://en.wikipedia.org/wiki/No._6_Squadron_RAAF), read December 2026: at Milne Bay late in August 1942"
+  ],
+  "notes": "For wars begun in December 1941 it is at Sydney too. Still unsourced: the day, and the strength. Experience is judged."
+}

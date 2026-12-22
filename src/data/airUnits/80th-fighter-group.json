@@ -1,0 +1,14 @@
+{
+  "name": "80th Fighter Group",
+  "navy": "unitedStates",
+  "aircraft": "p-40n",
+  "count": 75,
+  "experience": "trained",
+  "base": "calcutta",
+  "from": "1943-10-01",
+  "sources": [
+    "M. Maurer, ed., Air Force Combat Units of World War II (1961), 80th Fighter Group: Karachi 28 June 1943, Nagaghuli, Assam, October 1943; P-38s and P-40s (https://archive.org/details/AirForceCombatUnitsOfWorldWarIi)",
+    "W. F. Craven and J. L. Cate, eds., The Army Air Forces in World War II, vol. VI, ch. 2, p. 58, squadron strengths (https://www.ibiblio.org/hyperwar/AAF/VI/AAF-VI-2.html)"
+  ],
+  "notes": "Calcutta is the nearest base to Assam in the data. Still unsourced: the strength. The norm in 1944 was up to 25 fighters to a squadron, three squadrons to a group (AAF, vol. VI, ch. 2, p. 58). Experience is judged."
+}

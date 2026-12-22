@@ -1,0 +1,13 @@
+{
+  "name": "551st Air Group",
+  "navy": "japan",
+  "aircraft": "b6n2",
+  "count": 26,
+  "experience": "trained",
+  "base": "truk",
+  "from": "1944-02-11",
+  "sources": [
+    "Japanese Wikipedia, \"第五五一海軍航空隊\" (https://ja.wikipedia.org/wiki/第五五一海軍航空隊), read December 2026, which cites the Senshi Sosho volumes: 26 landed at Truk by Kaiyo on 11 February 1944"
+  ],
+  "notes": " Experience is judged."
+}

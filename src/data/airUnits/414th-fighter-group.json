@@ -1,0 +1,14 @@
+{
+  "name": "414th Fighter Group",
+  "navy": "unitedStates",
+  "aircraft": "p-47d",
+  "count": 75,
+  "experience": "green",
+  "base": "iwo-jima",
+  "from": "1945-07-07",
+  "sources": [
+    "M. Maurer, ed., Air Force Combat Units of World War II (1961), 414th Fighter Group: Iwo Jima, 7 July 1945; P-47s (https://archive.org/details/AirForceCombatUnitsOfWorldWarIi)",
+    "W. F. Craven and J. L. Cate, eds., The Army Air Forces in World War II, vol. VI, ch. 2, p. 58, squadron strengths (https://www.ibiblio.org/hyperwar/AAF/VI/AAF-VI-2.html)"
+  ],
+  "notes": "The P-47D is the only model in the data. Still unsourced: the strength. The norm in 1944 was up to 25 fighters to a squadron, three squadrons to a group (AAF, vol. VI, ch. 2, p. 58). Experience is judged."
+}
