@@ -80,6 +80,10 @@ export interface ShipModel {
   compartments: Compartment[]
   systems: ShipSystem[]
   displacementTons: number
+  /** On the waterline, in metres. */
+  lengthM: number
+  beamM: number
+  draughtM: number
   /** The height of the transverse metacentre above the centre of gravity, intact, in metres. */
   gmM: number
   /** The weight of water that sinks her, in tons. */
@@ -303,6 +307,9 @@ function build(shipClass: ShipClass, calibreOf: (gun: string) => number): ShipMo
     compartments,
     systems,
     displacementTons,
+    lengthM,
+    beamM,
+    draughtM,
     gmM: shipClass.layout.gmM ?? BY_TYPE[shipClass.type].gmM,
     reserveTons: displacementTons * BY_TYPE[shipClass.type].reserve,
     freeboardM,

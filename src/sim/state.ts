@@ -147,6 +147,12 @@ export interface ShipDamage {
   breach: number[]
   /** The area by which each compartment's bulkheads leak to its neighbours. */
   leak: number[]
+  /** The area of the holes in the side of each compartment above the waterline, in square metres: they pass the sea only when it reaches them. */
+  riddled: number[]
+  /** What is torn between two compartments, in square metres, by their numbers as "3/7", the lower first. */
+  torn: Record<string, number>
+  /** The seconds a party has given to making each flooded compartment's boundaries tight. */
+  boundary: number[]
   /** How fiercely each compartment burns, 0 to 1. */
   fire: number[]
   /** How much of what could burn in each compartment has, 0 to 1. */
@@ -158,6 +164,8 @@ export interface ShipDamage {
   /** Compartments flooded on purpose: counter-flooding and magazines. */
   deliberate: number[]
   parties: RepairParty[]
+  /** When each cut riser of the fire main was cut, by its system: it pours until it is shut off. */
+  risersCut: Record<number, SimTime>
   crewLost: number
   shellHits: number
   torpedoHits: number
