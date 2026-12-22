@@ -560,6 +560,21 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  // USS Yosemite's general plans, after her refit of the 1960s: her upper deck, with the main deck and the
+  // superstructure deck laid over it, and the bridge deck and pilot house top of her sister Prairie, 1968. Heights
+  // are read by hand off Yosemite's outboard profile. Her fit of 1944 is put back from photographs.
+  dixie: {
+    file: 'dixie-archive-1970.png',
+    centre: 216,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
   // The Edinburgh class (Edinburgh, Belfast) in FM 30-51 (1941), drawn as Exeter's page is: a solid black plan with
   // its decks and fittings in white lines, enlarged threefold, and a hatched side view at the plan's scale with no
   // ruled heights; its scale is her 613½ feet over all, its waterline the foot of her hatched side.

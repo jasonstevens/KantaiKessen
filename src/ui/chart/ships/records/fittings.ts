@@ -14,6 +14,8 @@ export interface Fittings {
   boat: (x: number, y: number, z: number, lengthFt: number, beamFt: number, options?: { aft?: boolean; mirror?: boolean; square?: boolean }) => Part[]
   /** A Carley float lying flat, fore and aft (or across her): its middle, length and breadth. */
   float: (x: number, y: number, z: number, lengthFt: number, widthFt: number, options?: { across?: boolean; mirror?: boolean }) => Part[]
+  /** A 5-inch/38 in its enclosed single mount on the centre line, by the pivot its working circle is drawn round. */
+  house5: (x: number, z: number, dir: 0 | 180) => Part
   /** Several barrels on an open mount turned to `dir`, as a pom-pom or a multiple Bofors: how many barrels, their spread and length, and the mount's size. */
   multiple: (x: number, y: number, z: number, dir: 0 | 180, barrels: number, options?: { lengthFt?: number; widthFt?: number; depthFt?: number; mirror?: boolean }) => Part[]
   /** A single light gun on its pedestal. */
@@ -84,6 +86,11 @@ export function fittings(planLengthFt: number): Fittings {
         { kind: 'block', poly: rounded(a, b), z0: z, z: z + 1.4, colour: 'upperLight', mirror },
         { kind: 'block', poly: rounded(a - ring, b - ring), z0: z + 1.3, z: z + 1.5, colour: 'deck', mirror },
       ]
+    },
+    house5(x, z, dir) {
+      const at = (feet: number) => x + (dir === 0 ? feet : -feet) * u
+      const half = ([[4.8, 0], [4.8, 4.6], [3.8, 5.5], [-7.6, 5.5], [-8.6, 4.6], [-8.6, 0]] as Point[]).map(([along, across]): Point => [at(along), across * u])
+      return { kind: 'turret', dir, half, barbette: [x, 5 * u], barrels: [0], muzzle: at(16), z0: z, barbetteZ: z + 1.5, z: z + 10.5, barrelZ: z + 6, barrelWidth: 0.9 * u }
     },
     multiple(x, y, z, dir, barrels, { lengthFt = 7, widthFt = 7, depthFt = 7, mirror = false } = {}) {
       const w = (widthFt * u) / 2

@@ -39,6 +39,7 @@ import { danae } from './danae.ts'
 import { deRuyter } from './de-ruyter.ts'
 import { dido } from './dido.ts'
 import { didoFourTurret } from './dido-four-turret.ts'
+import { dixie } from './dixie.ts'
 import { edinburgh } from './edinburgh.ts'
 import { emerald } from './emerald.ts'
 import { essex } from './essex.ts'
@@ -224,6 +225,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'de-ruyter': deRuyter,
   dido,
   'dido-four-turret': didoFourTurret,
+  dixie,
   edinburgh,
   edsall: buckley,
   emerald,
