@@ -50,8 +50,8 @@ Code in `src/sim/air/`; orders in `src/sim/command.ts` (`OrderSearch`, `OrderStr
 - **Raid warning:** air search radar (`airRangeNmi` on the set), a base's `airWarning`, or lookouts at 12 miles
   (3 at night), checked every 5 minutes.
 - **Interception** (`attack.ts`): the patrol within 25 miles meets the raid, by height since 22 December 2026
-  ("Height" below). Escorts hold off their own number, weighted by type rating and experience; the fighters left over shoot
-  at the bombers.
+  ("Height" below). Escorts hold off their own number, weighted by type rating and experience, once in a meeting however many
+  patrols there are; the fighters left over shoot at the bombers.
 - **Anti-aircraft fire** comes from each class's own batteries: heavy (75 mm and over, and dual-purpose main
   guns) and light, from the ships of the force. Japanese fire is counted at 0.6 (heavy)
   and 0.8 (light) of American for its directors and mounts; American heavy fire is 1.6 times as deadly from
@@ -59,7 +59,8 @@ Code in `src/sim/air/`; orders in `src/sim/command.ts` (`OrderSearch`, `OrderStr
 - **Attacks** go in by sections of three. On ships under way, dive bombs and torpedoes have had no chance of their own
   since 22 December 2026 ("The air action" below); what follows holds in harbour, and for level bombing. Chance of a hit for each aircraft
   before fire, fighters, cloud, the target's speed and the pilots' experience: torpedo 0.11, dive bombing 0.25,
-  level bombing 0.008 a bomb on a ship under way and 0.02 on one lying still (0.05 until 5 December 2026: Allied
+  level bombing 0.008 a bomb from 15,000 feet on a ship under way, falling with the square of the height since 23 December
+  2026 (0.0045 from the American 20,000), and 0.02 on one lying still, whatever the height (0.05 until 5 December 2026: Allied
   bombers were sinking some twenty Japanese ships in port in the first 200 days). Bombs go through the damage model
   (`applyBombHit`, `applyNearMiss` in `src/sim/combat/damage.ts`): the deck armour is tested, a bomb that holes a
   flight deck closes it until it is plated over, and fuelled and armed aircraft aboard feed the fire (a Japanese
@@ -181,7 +182,8 @@ director sends it, and whether fuel lines are purged. Britain's and Germany's ar
   time its deck takes, on the track the contact has made good over its reports (fixes at least 45 minutes apart).
 - The leader is given the latest report as he leaves. On the way he hears each new one with a chance of 0.25, and only
   from an aircraft that holds the target: ships keep radio silence.
-- Over an empty sea he hunts in a widening square, with legs of 30, 30, 60, 60, 90, 90, 120 and 120 miles.
+- Over an empty sea he flies on for 40 miles along the way he came, as leaders did at Santa Cruz (the distance is judgement),
+  then hunts from there in a widening square, with legs of 30, 30, 60, 60, 90, 90, 120 and 120 miles.
 - A strike sent for carriers passes a force it can tell has none, and goes back for it if it finds nothing better
   within 40 miles of it. It never makes for a submarine under water.
 - The day's last strike goes if it gets there before sunset. It may come home in the dark, and loses aircraft landing.
@@ -217,8 +219,13 @@ director sends it, and whether fuel lines are purged. Britain's and Germany's ar
 - A patrol with a director goes by the plot and is shared among the raids on it. One nobody directs goes for what it
   is shown, the low raid first, with all it has. Fighters reach a height by their climb
   (`climbFtPerMin`) in the time there is, and are away until the raid's last drop, five minutes to form up, and the
-  climb back. High bombers no one met are met on the way out.
-- American carriers keep eight dive bombers low at 2,000 feet against torpedo planes, where a squadron can be spared.
+  climb back. High bombers no one met are met on the way out. Those still low after one low raid go on to the next low
+  one as soon as the first has dropped and they have formed up, without the climb: at Midway the same patrol met
+  Torpedo Eight, Six and Three.
+- American carriers keep eight dive bombers low at 2,000 feet against torpedo planes, where a squadron can be spared, and
+  leave them out of the strike they hold. Any carrier that expects ships keeps her patrols up before the first is sighted.
+- **Torpedo planes held back** (`torpedoesHeldBack`): from the day after Midway to the end of September 1942 Japan's carriers
+  send none at ships until their dive bombers have attacked that force, as on 24 August. The first day and the last are judgement.
 
 **After noon** (23 December 2026): an American carrier's search from August 1942 goes to 250 miles, and to 200 in the morning, as
 on 24 August. It is the one afternoon search whose distance was found (`afternoonRangeNmi`). Fighters over a full deckload
@@ -267,8 +274,9 @@ screen adds nothing to two battleships. At Santa Cruz the strikes went once the 
 - Reports arrive at once and are never garbled. A leader's fighters never part from his bombers.
 - A strike held on an American deck doesn't foul it, and no reserve is kept once a carrier is reported.
 - Fighters' ammunition is not counted, and a patrol climbs at once to a new height it is ordered to.
-- Torpedoes don't suffer from the height and speed of the drop, only `reliability`. A stopped ship is hit nine times in
-  ten.
+- Torpedoes don't suffer from the height and speed of each drop, only `reliability`: the share that ran true, 0.5 of Type 91s
+  and 0.31 of Mark 13s until August 1944 (`faults` in `torpedoes/`). The British Mark XII still runs true 95 times in 100,
+  for want of a figure.
 - The P-39 and P-40 still rate too well high up. Their sourced rates of climb don't show the fault, so height puts
   nothing right there.
 

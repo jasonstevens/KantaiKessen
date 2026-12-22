@@ -8,7 +8,7 @@
   "cruiseKnots": 111,
   "maxKnots": 179,
   "rangeNmi": 378,
-  "radiusNmi": 155,
+  "radiusNmi": 160,
   "bombs": {
     "kg": 454,
     "count": 1
@@ -26,7 +26,8 @@
   "airCombat": 0,
   "sources": [
     "Wikipedia, \"Douglas TBD Devastator\", revision 1372574679.",
-    "Wikipedia, \"Battle of Midway\", revision 1392669825, the launch planned for 155 nautical miles."
+    "Wikipedia, \"Battle of Midway\", revision 1392669825, the launch planned for 155 nautical miles.",
+    "Office of Naval Intelligence, Combat Narrative \"The Battle of the Coral Sea\": the launch of 7 May 1942, 22 of the type among it, \"was done within 160 miles of the objective\"."
   ],
-  "notes": "UNSURE, still from memory: armour and tank protection. Radius: the launch planned at Midway; the fixed share of the range gives 95, less than the type flew."
+  "notes": "UNSURE, still from memory: armour and tank protection. Radius: the launch of 7 May 1942, and 155 planned at Midway; the fixed share of the range gives 95, less than the type flew."
 }

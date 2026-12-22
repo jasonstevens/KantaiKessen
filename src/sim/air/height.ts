@@ -113,6 +113,31 @@ export function freeFighters(state: SimState, patrol: Flight, besides?: number):
   return Math.max(0, flightCount(patrol) - busy)
 }
 
+/** When fighters committed to a raid are through with it, before they form up and climb back. */
+const throughAt = (state: SimState, world: World, patrol: Flight, each: { altitudeFt: number; until: SimTime }): SimTime => each.until - REFORM_SECONDS - (Math.max(0, stationOf(state, world, patrol) - each.altitudeFt) / climbOf(state, world, patrol)) * 60
+
+/**
+ * A patrol's fighters that will be through with an earlier low raid by a time, and are still down there: out of place for
+ * anything high, and well placed for the next low raid. At Midway the same patrol met Torpedo Eight, then Torpedo Six
+ * and Torpedo Three within the hour, and was not back at height for the dive bombers.
+ */
+export function lowFighters(state: SimState, world: World, patrol: Flight, by: SimTime): number {
+  let low = 0
+  for (const each of patrol.committed ?? []) if (each.until > state.time && each.altitudeFt <= LOW_FT && throughAt(state, world, patrol, each) <= by) low += each.count
+  return Math.min(low, flightCount(patrol) - freeFighters(state, patrol))
+}
+
+/** Takes so many of them off the raid they were on, to be committed to the next. */
+export function moveOn(state: SimState, world: World, patrol: Flight, by: SimTime, count: number): void {
+  let left = count
+  patrol.committed = (patrol.committed ?? []).flatMap(each => {
+    if (left <= 0 || each.altitudeFt > LOW_FT || throughAt(state, world, patrol, each) > by) return [each]
+    const taken = Math.min(left, each.count)
+    left -= taken
+    return taken < each.count ? [{ ...each, count: each.count - taken }] : []
+  })
+}
+
 /** Commits fighters to a raid at a height until its last drop, and until they have formed up and climbed back. */
 export function commit(state: SimState, world: World, patrol: Flight, raid: Flight, count: number, altitudeFt: number, lastDrop: SimTime): void {
   if (count <= 0) return

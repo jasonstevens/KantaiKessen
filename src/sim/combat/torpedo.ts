@@ -174,10 +174,10 @@ export function reloadTubes(state: SimState, ship: ShipState, shipClass: ShipCla
 /** A torpedo's warhead, in kilograms of TNT. */
 export const tntKg = (torpedo: TorpedoData): number => torpedo.warheadKg * (torpedo.tntFactor ?? 1)
 
-/** The chance a torpedo of a type works when it hits, at a time. */
+/** The chance a torpedo of a type runs as it should and works when it hits, at a time. */
 export function reliability(torpedo: TorpedoData, time: number): number {
   let works = 1 - FAILS
-  for (const fault of torpedo.faults) if (fault.until === undefined || timeOfDate(fault.until) > time) works *= 1 - FAULT_FAILS
+  for (const fault of torpedo.faults) if (fault.until === undefined || timeOfDate(fault.until) > time) works *= 1 - (fault.share ?? FAULT_FAILS)
   return works
 }
 
@@ -191,7 +191,7 @@ export function goesOff(torpedo: TorpedoData, time: number, square: number, drau
     if (fault.until !== undefined && timeOfDate(fault.until) <= time) continue
     if (fault.effect === 'deep') {
       if (DEEP_M + (random() + random() - 1) * 2 * DEEP_SPREAD_M > STRIKES_ABOVE_KEEL * draughtM) return false
-    } else if (random() < (fault.effect === 'contactSquare' ? GLANCING_HIT_FAILS + (SQUARE_HIT_FAILS - GLANCING_HIT_FAILS) * square : fault.effect === 'early' ? EARLY_FAILS : FAULT_FAILS)) return false
+    } else if (random() < (fault.effect === 'contactSquare' ? GLANCING_HIT_FAILS + (SQUARE_HIT_FAILS - GLANCING_HIT_FAILS) * square : fault.effect === 'early' ? EARLY_FAILS : fault.share ?? FAULT_FAILS)) return false
   }
   return true
 }

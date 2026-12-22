@@ -1,0 +1,38 @@
+{
+  "navy": "japan",
+  "from": "1942-10-01",
+  "search": {
+    "flownBy": [
+      "floatplane",
+      "carrierAttack"
+    ],
+    "dutyCarrier": false,
+    "carrierAircraft": 12,
+    "rangeNmi": 300,
+    "lineDegrees": 23,
+    "sectorWithReport": 90,
+    "sectorWithout": 150,
+    "perLine": 1,
+    "phases": 1,
+    "onContact": "hold"
+  },
+  "strike": {
+    "together": "force",
+    "diveFt": 17000,
+    "torpedoFt": 5000,
+    "levelFt": 15000,
+    "armedIn": "hangar",
+    "contactAircraft": 2,
+    "torpedoesHeldBack": false
+  },
+  "patrol": {
+    "capFt": 13000,
+    "directed": false,
+    "inner": 0
+  },
+  "fuelPurged": false,
+  "sources": [
+    "Wikipedia, \"Battle of the Santa Cruz Islands\": https://en.wikipedia.org/wiki/Battle_of_the_Santa_Cruz_Islands"
+  ],
+  "notes": "Sourced: torpedo planes and dive bombers in the first strike again (26 October 1942). No source opened says why or when: the first of the month is judgement. Every other figure is carried from the entry of 1941, whose notes say which are sourced."
+}
