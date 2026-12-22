@@ -202,8 +202,10 @@ export function TargetPlot({ forceName, at, targets, verdicts, reach, able, chos
           {verdict.ok && <circle cx={x} cy={y} r="13.5" fill="rgba(243,208,137,0.16)" stroke="#f3d089" strokeWidth="1.5" />}
           {target.kind === 'contact' && target.moves && (() => {
             const [ax, ay] = xy(target.aim)
+            const [tx, ty] = target.track ? xy(target.track.from) : [x, y]
             return (
               <>
+                {target.track && <path d={`M${tx} ${ty}L${x} ${y}`} stroke={ENEMY} strokeWidth="1.2" opacity="0.7" />}
                 <path d={`M${x} ${y}L${ax} ${ay}`} stroke={ENEMY} strokeWidth="1.5" strokeDasharray="1.5 3.5" strokeLinecap="round" />
                 <path d={`M${ax - 4} ${ay - 4}l8 8m0 -8l-8 8`} stroke={ENEMY} strokeWidth="1.6" />
               </>

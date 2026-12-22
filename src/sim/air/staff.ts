@@ -8,7 +8,7 @@ import type { Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, bearingDegrees, distanceNmi } from '../world/geometry.ts'
 import { type Light, lightAt, sunAltitude } from '../world/sky.ts'
 import { strikeAim } from './aim.ts'
-import { planFlight } from './flights.ts'
+import { deckOf, deckSeconds, hasCarriers, planFlight, rolesOf, strikePace } from './flights.ts'
 import { type HomeInfo, airOrderOf, available, cannotOperate, chance, flightCount, homeFields, homeInfo, homeKey, isAirborne, lose, partsOf, roll, staffRuns } from './squadrons.ts'
 import type { Flight, FlightPart, Home, Squadron } from './types.ts'
 
@@ -30,8 +30,6 @@ const COVER_RADIUS_SHARE = 0.75
 const COVER_SHARE = 1 / 3
 /** A landing force is covered from when it is this near its beach. */
 const COVER_BEACH_NMI = 100
-/** A strike is not sent off with less daylight left than this. */
-const STRIKE_DAYLIGHT_SECONDS = 4 * 3600
 
 const SHIP_WORTH: Record<ShipType, number> = {
   armedMerchantCruiser: 1,
@@ -210,6 +208,32 @@ function strikeParts(ready: Ready[], nmi: number, escortShare: number): FlightPa
   return parts
 }
 
+/** The speed a flight of these parts goes at: its slowest aircraft's cruise. */
+function slowest(state: SimState, world: World, parts: readonly FlightPart[]): number {
+  return Math.min(...rolesOf(state, world, parts).map(part => part.cruiseKnots))
+}
+
+/**
+ * The strike a home would send at a contact and where: who goes settles how fast it flies and how long the deck takes,
+ * which move the aim, which settles who reaches it. Nothing if none can, or it would get there after sunset.
+ */
+function aimedStrike(state: SimState, world: World, info: HomeInfo, ready: Ready[], contact: Contact): { parts: FlightPart[]; at: Position } | undefined {
+  const share = info.kind === 'carrier' ? 0.4 : 0.6
+  let at = contact.position
+  let parts: FlightPart[] = []
+  let arrives = 0
+  for (let pass = 0; pass < 3; pass++) {
+    parts = strikeParts(ready, distanceNmi(info.position, at), share)
+    if (parts.length === 0) return undefined
+    const pace = strikePace(deckOf(info), rolesOf(state, world, parts))
+    at = strikeAim(contact, state.time, info.position, pace.knots, pace.deckSeconds)
+    arrives = state.time + pace.deckSeconds + (distanceNmi(info.position, at) / pace.knots) * 3600
+  }
+  // Those who fall short of the aim as it was last settled stay behind.
+  parts = strikeParts(ready, distanceNmi(info.position, at), share)
+  return parts.length === 0 || sunAltitude(arrives, at) <= 0 ? undefined : { parts, at }
+}
+
 /** The staff's air operations for one home: a morning search, fighters overhead when the enemy is near, and strikes. */
 function runHome(state: SimState, world: World, home: Home, info: HomeInfo, squadrons: Squadron[], light: Light, contacts: Contact[], enemyFields: Position[]): void {
   const key = homeKey(home)
@@ -253,30 +277,29 @@ function runHome(state: SimState, world: World, home: Home, info: HomeInfo, squa
     }
   }
 
-  // A strike on the best report in reach, with daylight to fly it and come back.
-  const daylight = sunAltitude(state.time + STRIKE_DAYLIGHT_SECONDS, info.position) > 0
+  // A strike on the best report in reach, if it gets there before the sun sets: it may come home in the dark.
   // A strike on ships goes whether or not the day's raid on an airfield is out; a second raid waits for the first.
   const striking = ours.some(flight => flight.mission === 'strike' && flight.armed)
   const raiding = ours.some(flight => flight.mission === 'baseAttack' && flight.armed)
-  if (daylight && !striking) {
-    let best: { contact: Contact; at: Position; nmi: number; score: number } | undefined
+  if (!striking) {
+    let best: { contact: Contact; score: number } | undefined
     // A carrier's strikes go for her admiral's objectives first, weighed as his gunfire is (`doc/admirals.md`).
     const objectives = 'shipId' in home ? objectivesOfShip(state, world, home.shipId) : []
     for (const contact of contacts) {
-      if (state.time - contact.lastSeen > STRIKE_REPORT_SECONDS || (contact.level === 'detected' && contact.estimate.count < 2)) continue
+      // Nothing goes on a report without the enemy's course and speed: the scout that made it is closing to tell them.
+      if (contact.heading === undefined || state.time - contact.lastSeen > STRIKE_REPORT_SECONDS || (contact.level === 'detected' && contact.estimate.count < 2)) continue
       const nmi = distanceNmi(info.position, contact.position)
       if (nmi > 900) continue
-      const at = strikeAim(contact, state.time, info.position)
       // Nothing is flown at a force worth nothing to a strike: submarines, which dive before it arrives.
       if (worth(contact) <= 0) continue
       const nearer = objectives.length === 0 ? 1 : reportedObjectiveWeight(objectives, Object.entries(contact.estimate.types ?? {}).flatMap(([type, count]) => (count > 0 ? [type as ShipType] : [])))
       const score = worth(contact) / ((100 + nmi) * nearer)
-      if (!best || score > best.score) best = { contact, at, nmi: distanceNmi(info.position, at), score }
+      if (!best || score > best.score) best = { contact, score }
     }
     if (best) {
-      const parts = strikeParts(ready, best.nmi, info.kind === 'carrier' ? 0.4 : 0.6)
-      if (parts.length > 0) {
-        planFlight(state, world, info.side, { mission: 'strike', parts, target: { taskForceId: best.contact.taskForceId, position: best.at }, staff: true })
+      const strike = aimedStrike(state, world, info, ready, best.contact)
+      if (strike) {
+        planFlight(state, world, info.side, { mission: 'strike', parts: strike.parts, target: { taskForceId: best.contact.taskForceId, position: strike.at, ...(hasCarriers(best.contact.estimate) && { carriers: true }) }, staff: true })
         return
       }
     }
@@ -292,7 +315,8 @@ function runHome(state: SimState, world: World, home: Home, info: HomeInfo, squa
       if (nearest) {
         // Half of each squadron goes: the rest are kept armed for ships that are reported.
         const parts = strikeParts(ready.map(each => ({ ...each, count: Math.ceil(each.count * RAID_SHARE) })), nearest.nmi, 0.6)
-        if (parts.length > 0) {
+        const arrives = parts.length === 0 ? 0 : state.time + deckSeconds(deckOf(info), rolesOf(state, world, parts), 'baseAttack') + (nearest.nmi / slowest(state, world, parts)) * 3600
+        if (parts.length > 0 && sunAltitude(arrives, nearest.position) > 0) {
           const flight = planFlight(state, world, info.side, { mission: 'baseAttack', parts, target: { baseId: nearest.id, what: nearest.land ? 'airfield' : 'ships', position: { ...nearest.position } }, staff: true })
           if (typeof flight !== 'string') state.airDays[`raid:${key}`] = day
           return

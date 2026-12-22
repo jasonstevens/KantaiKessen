@@ -1,0 +1,45 @@
+{
+  "navy": "japan",
+  "from": "1941-12-07",
+  "search": {
+    "flownBy": [
+      "floatplane",
+      "carrierAttack"
+    ],
+    "dutyCarrier": false,
+    "carrierAircraft": 12,
+    "rangeNmi": 300,
+    "lineDegrees": 23,
+    "sectorWithReport": 90,
+    "sectorWithout": 150,
+    "perLine": 1,
+    "phases": 1,
+    "onContact": "hold"
+  },
+  "strike": {
+    "together": "force",
+    "diveFt": 17000,
+    "torpedoFt": 5000,
+    "levelFt": 15000,
+    "armedIn": "hangar"
+  },
+  "patrol": {
+    "capFt": 13000,
+    "directed": false,
+    "inner": 0
+  },
+  "fuelPurged": false,
+  "sources": [
+    "\"The Japanese Story of the Battle of Midway\", the Office of Naval Intelligence's translation of Nagumo's report (1947): https://www.ibiblio.org/hyperwar/Japan/IJN/rep/Midway/Nagumo/index.html",
+    "Thomas Wildenberg, \"Midway: Sheer Luck or Better Doctrine?\": https://www.ibiblio.org/hyperwar/PTO/TideTurns/sheerluck_midway.html",
+    "Office of Naval Intelligence, \"Combat Narrative: The Battle of the Coral Sea\" (1943): https://www.ibiblio.org/hyperwar/USN/USN-CN-Coral/",
+    "Office of Naval Intelligence, \"Combat Narrative: The Battle of Midway\" (1943): https://www.ibiblio.org/hyperwar/USN/USN-CN-Midway/",
+    "Office of Naval Intelligence, \"Combat Narrative: The Battle of the Eastern Solomons\" (1943): https://www.ibiblio.org/hyperwar/USN/USN-CN-ESols/",
+    "Office of Naval Intelligence, \"Combat Narrative: The Battle of Santa Cruz Islands\" (1943): https://www.ibiblio.org/hyperwar/USN/USN-CN-SantaCruz/",
+    "Wikipedia, \"Battle of the Coral Sea\": https://en.wikipedia.org/wiki/Battle_of_the_Coral_Sea",
+    "Wikipedia, \"Battle of Midway\": https://en.wikipedia.org/wiki/Battle_of_Midway",
+    "Wikipedia, \"Battle of the Eastern Solomons\": https://en.wikipedia.org/wiki/Battle_of_the_Eastern_Solomons",
+    "Wikipedia, \"Battle of the Santa Cruz Islands\": https://en.wikipedia.org/wiki/Battle_of_the_Santa_Cruz_Islands"
+  ],
+  "notes": "Sourced: who flew the search and that it was in one phase (Wildenberg; Nagumo's report: a torpedo plane each from Akagi and Kaga and floatplanes from Tone, Chikuma and Haruna); twelve torpedo planes at most (7 May 1942); 300 miles, seven lines about 23 degrees apart over 150 degrees with no report to steer by (Midway); 90 degrees toward the enemy found the day before (140 to 230 degrees, 8 May 1942); scouts that held contact; the carriers of a force striking as one body (Midway, Eastern Solomons, Santa Cruz); aircraft armed in the hangars (Wildenberg); torpedo planes in at 5,000 feet (Midway; 6,000 at Santa Cruz); level bombers at 15,000 (Eastern Solomons); a patrol nobody directed (Midway). Judgement: that no one carrier had the search duty; dive bombers at 17,000 feet, the figure of Coral Sea and Santa Cruz, where they came in at 12,000 at Eastern Solomons and Hiryu's at 8,000 to 10,000 at Midway; the patrol's 13,000 feet, for which no source was opened; no low patrol of dive bombers; and that fuel lines were not purged, since no source opened says they were."
+}

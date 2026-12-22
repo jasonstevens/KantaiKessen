@@ -1,0 +1,36 @@
+{
+  "navy": "unitedStates",
+  "from": "1942-06-01",
+  "search": {
+    "flownBy": [
+      "carrierScout"
+    ],
+    "dutyCarrier": true,
+    "carrierAircraft": 18,
+    "rangeNmi": 200,
+    "lineDegrees": 20,
+    "sectorWithReport": 180,
+    "sectorWithout": 360,
+    "perLine": 1,
+    "phases": 1,
+    "onContact": "hold",
+    "scoutBombKg": 227
+  },
+  "strike": {
+    "together": "carrier",
+    "diveFt": 17000,
+    "torpedoFt": 1500,
+    "levelFt": 20000,
+    "armedIn": "deck"
+  },
+  "patrol": {
+    "capFt": 10000,
+    "directed": true,
+    "inner": 8
+  },
+  "fuelPurged": true,
+  "sources": [
+    "Office of Naval Intelligence, \"Combat Narrative: The Battle of Midway\" (1943): https://www.ibiblio.org/hyperwar/USN/USN-CN-Midway/"
+  ],
+  "notes": "Sourced: Yorktown's fuel lines drained and filled with carbon dioxide as a raid came in at Midway; the day it came in is judgement, between Coral Sea and Midway. Every other figure is carried from the entry of 1941, whose notes say which are sourced."
+}

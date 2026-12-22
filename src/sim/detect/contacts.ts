@@ -1,5 +1,6 @@
 import type { SimTime } from '../core/clock.ts'
 import { SHADOW_SECONDS, airSightNmi } from '../air/flights.ts'
+import { passReport, plotTrack } from '../air/navigation.ts'
 import { homeInfo, isAirborne } from '../air/squadrons.ts'
 import { shadow } from '../air/staff.ts'
 import type { Flight } from '../air/types.ts'
@@ -51,6 +52,10 @@ export interface Contact {
   /** Its course and speed when last made out well enough to tell them. */
   heading?: number
   speedKnots?: number
+  /** The first fix of the present run of reports: where it was reported and when (`air/navigation.ts`). */
+  fix?: { position: Position; time: SimTime }
+  /** Its course and speed made good between that fix and the last report, once they are far enough apart. */
+  madeGood?: { heading: number; speedKnots: number }
   estimate: Estimate
 }
 
@@ -239,6 +244,7 @@ export function detect(state: SimState, world: World): void {
         if (better || LEVEL_RANK[sighting.level] === LEVEL_RANK[contact.level]) {
           if (sighting.level !== 'detected' || better) contact.estimate = estimateOf(state, world, target, contact.level, contact.by === 'aircraft' ? contact.id : undefined)
         }
+        plotTrack(contact, reported, state.time)
         contact.held = true
         contact.lastSeen = state.time
         contact.position = reported
@@ -249,6 +255,7 @@ export function detect(state: SimState, world: World): void {
         contact.heading = target.heading
         contact.speedKnots = knotsMade(target)
       }
+      passReport(state, contact)
     }
   }
   for (const contact of state.contacts) {

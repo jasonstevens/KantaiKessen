@@ -471,6 +471,59 @@ export const nightFightingSchema = z.strictObject({
   ...sourced,
 })
 
+/**
+ * How a navy's carriers worked their aircraft from a day (`doc/simulation/air.md`): their searches, their strikes and
+ * their patrols. A navy's practice on a day is its latest entry on or before it.
+ */
+export const airPracticeSchema = z.strictObject({
+  navy,
+  /** The day this practice came in. */
+  from: date,
+  search: z.strictObject({
+    /** Who flies a carrier force's search, in the order they are called on. */
+    flownBy: z.array(z.enum(['carrierAttack', 'carrierScout', 'floatplane'])).min(1),
+    /** Whether one carrier of a group flies all its carrier aircraft's searches. */
+    dutyCarrier: z.boolean(),
+    /** The most carrier aircraft a group gives to one search. */
+    carrierAircraft: z.number().int().min(0),
+    rangeNmi: z.number().positive(),
+    /** Degrees between neighbouring lines. */
+    lineDegrees: z.number().positive(),
+    /** The sector searched with a report to steer by, and with none; 360 is all round. */
+    sectorWithReport: z.number().positive().max(360),
+    sectorWithout: z.number().positive().max(360),
+    /** Aircraft flying each line together. */
+    perLine: z.number().int().min(1).max(2),
+    /** 2 where a second aircraft followed each line later, to see what the first passed in the dark. */
+    phases: z.number().int().min(1).max(2),
+    /** What a carrier's scout does on finding the enemy. */
+    onContact: z.enum(['attack', 'hold']),
+    /** The bomb a carrier's scout carried, where it carried one. */
+    scoutBombKg: z.number().positive().optional(),
+  }),
+  strike: z.strictObject({
+    /** Who leaves together: a carrier's deckloads, each deckload alone, or the task force's carriers as one wave. */
+    together: z.enum(['carrier', 'deckload', 'force']),
+    /** The heights each kind of attack comes in at, in feet. */
+    diveFt: z.number().positive(),
+    torpedoFt: z.number().positive(),
+    levelFt: z.number().positive(),
+    /** Where aircraft are armed and wait. */
+    armedIn: z.enum(['deck', 'hangar']),
+  }),
+  patrol: z.strictObject({
+    /** The height a fighter patrol stands at, in feet. */
+    capFt: z.number().positive(),
+    /** Whether fighters are directed from the ship on a radar plot. */
+    directed: z.boolean(),
+    /** Dive bombers kept as a low patrol against torpedo planes. */
+    inner: z.number().int().min(0),
+  }),
+  /** Whether fuel lines are drained and filled with inert gas when a raid is coming. */
+  fuelPurged: z.boolean(),
+  ...sourced,
+})
+
 export const baseSchema = z.strictObject({
   name: z.string().min(1),
   /** Where ships lie: a point on water open to the sea in the land mask. */
@@ -763,6 +816,7 @@ export const rangeTableSchema = z.strictObject({
 export type Admiral = z.infer<typeof admiralSchema>
 export type AdmiralRank = (typeof ADMIRAL_RANKS)[number]
 export type AirUnit = z.infer<typeof airUnitSchema>
+export type AirPractice = z.infer<typeof airPracticeSchema>
 export type Aircraft = z.infer<typeof aircraftSchema>
 export type AircraftRole = (typeof AIRCRAFT_ROLES)[number]
 export type Experience = (typeof EXPERIENCE)[number]
@@ -791,6 +845,7 @@ export type ShipType = (typeof SHIP_TYPES)[number]
 /** Every kind of data, each entry under its id (its file's name). */
 export interface GameData {
   admirals: Record<string, Admiral>
+  airPractice: Record<string, AirPractice>
   airUnits: Record<string, AirUnit>
   aircraft: Record<string, Aircraft>
   bases: Record<string, Base>
@@ -815,6 +870,7 @@ export interface GameData {
  */
 export const DATA_KINDS = {
   admirals: admiralSchema,
+  airPractice: airPracticeSchema,
   airUnits: airUnitSchema,
   aircraft: aircraftSchema,
   bases: baseSchema,

@@ -220,6 +220,16 @@ export function checkData(data: GameData, mask: LandMask): string[] {
     if (!entries.some(entry => entry.from <= WAR_OPENS)) problems.push(`nightFighting: ${navy} has ships and no entry from ${WAR_OPENS}.`)
     if (new Set(entries.map(entry => entry.from)).size < entries.length) problems.push(`nightFighting: ${navy} has two entries from one day.`)
   }
+  // A navy with a flight deck in the data has its air practice from before the war, and one entry a day.
+  for (const navy of new Set(Object.values(data.classes).filter(shipClass => shipClass.aircraft.flightDeck).map(shipClass => shipClass.navy))) {
+    const entries = Object.values(data.airPractice).filter(entry => entry.navy === navy)
+    if (!entries.some(entry => entry.from <= WAR_OPENS)) problems.push(`airPractice: ${navy} has carriers and no entry from ${WAR_OPENS}.`)
+    if (new Set(entries.map(entry => entry.from)).size < entries.length) problems.push(`airPractice: ${navy} has two entries from one day.`)
+  }
+  for (const [id, entry] of Object.entries(data.airPractice)) {
+    const names = [`${entry.navy}-${entry.from.slice(0, 4)}`, `${entry.navy}-${entry.from.slice(0, 7)}`]
+    if (!names.includes(id)) problems.push(`airPractice/${id}: is named for its navy and the year or month it holds from, "${names.join('" or "')}".`)
+  }
   for (const [id, entry] of Object.entries(data.nightFighting)) {
     if (id !== `${entry.navy}-${entry.from.slice(0, 4)}`) problems.push(`nightFighting/${id}: is named for its navy and the year it holds from, "${entry.navy}-${entry.from.slice(0, 4)}".`)
   }

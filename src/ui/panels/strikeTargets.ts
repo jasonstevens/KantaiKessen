@@ -1,7 +1,8 @@
-import { strikeAim, tooOldToStrike } from '../../sim/air/aim.ts'
+import { type StrikePace, strikeAim, tooOldToStrike, trackOf } from '../../sim/air/aim.ts'
 import type { Home } from '../../sim/air/types.ts'
 import type { Side } from '../../sim/unit/taskForce.ts'
-import type { BaseView, ContactView, SquadronView } from '../../sim/view.ts'
+import { deckSeconds, type DeckRates } from '../../sim/air/flights.ts'
+import type { AirOrderView, BaseView, ContactView, SquadronView } from '../../sim/view.ts'
 import { type Position, bearingDegrees, distanceNmi } from '../../sim/world/geometry.ts'
 import { formatDuration, formatNmi } from '../format.ts'
 import { describeContact } from '../intel/describe.ts'
@@ -22,6 +23,8 @@ export const PART_LABELS: Record<BasePart, string> = { airfield: 'Airfield', loc
 
 /** How far off a target is listed at all: past this it is no strike's business. */
 export const LISTED_NMI = 1000
+/** The distance strikes from more than one ship are compared over, to tell which arrives last. */
+const USUAL_NMI = 200
 
 export interface StrikeTarget {
   /** "contact:5" or "base:midway". */
@@ -41,6 +44,8 @@ export interface StrikeTarget {
   bearing: number
   /** A contact whose course and speed were made out, so its aim is not where it was seen. */
   moves: boolean
+  /** The track it has made good over its reports, from the first of them: what its aim is run on along. */
+  track?: { from: Position; heading: number; speedKnots: number }
   /** Still in contact now. Bases are always held. */
   held: boolean
   /** Seconds since it was last seen; 0 for a base or a contact held. */
@@ -71,10 +76,31 @@ export const typeCode = (squadron: SquadronView): string => shortAircraft(squadr
 /** "B5N2s": an aircraft's designation, in the plural. */
 export const typePlural = (squadron: SquadronView): string => `${typeCode(squadron)}s`
 
+/**
+ * How a strike as "Send" stands goes out, which its aim is reckoned at, as its order will be: at its slowest aircraft's
+ * cruise, once its deck has got it away. With nothing sent, as if all that can go did. From more than one ship, the
+ * slowest to arrive over the usual distance.
+ */
+export function sendPace(able: readonly SquadronView[], send: ReadonlyMap<number, number>, orders: readonly AirOrderView[]): StrikePace | undefined {
+  const counts = send.size > 0 ? send : fillSend(able, undefined)
+  const homes = new Map<string, { deck: DeckRates; parts: { role: SquadronView['role']; count: number; cruiseKnots: number }[] }>()
+  for (const squadron of able) {
+    const count = counts.get(squadron.id) ?? 0
+    const key = homeKeyOf(squadron.home)
+    const deck = orders.find(order => homeKeyOf(order.home) === key)?.deck
+    if (count <= 0 || !deck) continue
+    const home = homes.get(key) ?? { deck, parts: [] }
+    home.parts.push({ role: squadron.role, count, cruiseKnots: squadron.cruiseKnots })
+    homes.set(key, home)
+  }
+  const usual = (pace: StrikePace): number => pace.deckSeconds + (USUAL_NMI / pace.knots) * 3600
+  return [...homes.values()].map(({ deck, parts }): StrikePace => ({ knots: Math.min(...parts.map(part => part.cruiseKnots)), deckSeconds: deckSeconds(deck, parts, 'strike') })).sort((a, b) => usual(b) - usual(a))[0]
+}
+
 /** The contacts and enemy bases a strike could be sent at, nearest first, contacts before bases. */
-export function strikeTargets(contacts: readonly ContactView[], bases: readonly BaseView[], side: Side, at: Position, time: number): StrikeTarget[] {
+export function strikeTargets(contacts: readonly ContactView[], bases: readonly BaseView[], side: Side, at: Position, time: number, pace: StrikePace | undefined): StrikeTarget[] {
   const fromContacts = contacts.filter(contact => contact.held || contact.lastSeen !== undefined).map((contact): StrikeTarget => {
-    const aim = strikeAim(contact, time, at)
+    const aim = pace ? strikeAim(contact, time, at, pace.knots, pace.deckSeconds) : contact.position
     return {
       key: `contact:${contact.id}`,
       kind: 'contact',
@@ -85,7 +111,8 @@ export function strikeTargets(contacts: readonly ContactView[], bases: readonly 
       aim,
       nmi: distanceNmi(at, aim),
       bearing: bearingDegrees(at, aim),
-      moves: contact.heading !== undefined && !!contact.speedKnots,
+      moves: pace !== undefined && trackOf(contact) !== undefined,
+      ...(contact.madeGood && contact.fix && { track: { from: contact.fix.position, speedKnots: contact.madeGood.speedKnots, heading: contact.madeGood.heading } }),
       held: contact.held,
       ageSeconds: contact.held ? 0 : Math.max(0, time - contact.lastSeen),
       tooOld: tooOldToStrike(contact, time),

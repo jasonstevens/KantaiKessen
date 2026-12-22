@@ -16,6 +16,7 @@ import { type Condition, condition, modelOf } from './combat/damage.ts'
 import { STAR_SHELL_LIGHT_NMI, burning, burningShip, puffAt } from './combat/light.ts'
 import type { CompartmentKind, SystemKind } from './combat/shipModel.ts'
 import type { SimTime } from './core/clock.ts'
+import { type DeckRates, deckOf } from './air/flights.ts'
 import { aloft, available, cannotOperate, flightCount, homeInfo, homeKey, isAirborne, isReequipping, staffRuns } from './air/squadrons.ts'
 import type { AirMission, FlightPhase, Home } from './air/types.ts'
 import { type DeckNeed, deckNeed, deckPace, whyNoWind } from './air/wind.ts'
@@ -183,6 +184,7 @@ export interface SquadronView {
   aloft: number
   experience: Experience
   radiusNmi: number
+  cruiseKnots: number
   /** Whether it carries bombs or torpedoes. */
   strikes: boolean
   /** Why its home can't fly it just now. */
@@ -206,6 +208,8 @@ export interface FlightView {
   /** In the air. */
   aloft: boolean
   waypoints: Position[]
+  /** The time of the last report of its target its leader has had. */
+  heard?: SimTime
   target?: { contactId?: number; baseId?: string; baseName?: string; what?: 'airfield' | 'locks' | 'ships'; position: Position }
   staff: boolean
   /** Taking off: how many are off so far. */
@@ -238,6 +242,8 @@ export interface AirOrderView {
   home: Home
   cap: number
   staff: boolean
+  /** What it launches with, which a strike's time to get away is reckoned from. */
+  deck: DeckRates
 }
 
 export interface ShipBattleView {
@@ -1158,6 +1164,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         aloft: aloft(state, squadron),
         experience: squadron.experience,
         radiusNmi: aircraft.radiusNmi,
+        cruiseKnots: aircraft.cruiseKnots,
         strikes: aircraft.bombs !== undefined || aircraft.torpedo !== undefined,
         ...(cannot && { cannot }),
         ...(reequipping && { reequipping }),
@@ -1186,6 +1193,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         waypoints: flight.waypoints.map(waypoint => ({ ...waypoint })),
         ...(target && { target: { position: { ...target.position }, ...(contact && { contactId: contact.id }), ...(target.baseId !== undefined && { baseId: target.baseId, baseName: world.data.bases[target.baseId]?.name ?? '' }), ...(target.what && { what: target.what }) } }),
         staff: flight.staff === true,
+        ...(flight.heard !== undefined && { heard: flight.heard }),
         ...(flight.phase === 'launching' && { launched: Math.min(flightCount(flight), Math.floor(flight.moved)) }),
         ...(flight.phaseEnds !== undefined && (flight.phase === 'arming' || flight.phase === 'ready' || flight.phase === 'formingUp') && { phaseEnds: flight.phaseEnds }),
         ...(flight.departed && { departed: { position: { ...flight.departed.position }, time: flight.departed.time } }),
@@ -1204,7 +1212,10 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
       ...(flight.met && { met: theirMeeting(flight) }),
       ...(flight.attack && { attack: theirAttack(world, flight, side) }),
     })),
-    airOrders: [...new Map(state.squadrons.filter(squadron => squadron.side === side).map(squadron => [homeKey(squadron.home), squadron.home])).values()].map(home => ({ home: { ...home }, cap: state.airOrders.find(order => homeKey(order.home) === homeKey(home))?.cap ?? 0, staff: staffRuns(state, home, side) })),
+    airOrders: [...new Map(state.squadrons.filter(squadron => squadron.side === side).map(squadron => [homeKey(squadron.home), squadron.home])).values()].flatMap((home): AirOrderView[] => {
+      const info = homeInfo(state, world, home)
+      return [{ home: { ...home }, cap: state.airOrders.find(order => homeKey(order.home) === homeKey(home))?.cap ?? 0, staff: staffRuns(state, home, side), deck: info ? deckOf(info) : { kind: 'base', side, lifts: 1, catapults: 0 } }]
+    }),
     war: standing(state, world, side),
     ...(state.ended && { ended: { ...state.ended } }),
     lost: own.flatMap((ship): LostShip[] => {

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { TargetMark, TargetPlot } from './TargetPlot.tsx'
-import { type BasePart, PART_LABELS, escortLine, fillSend, judgeTarget, seenText, shortfall, strikeReach, strikeSquadrons, strikeTargets, typeCode } from './strikeTargets.ts'
+import { type BasePart, PART_LABELS, escortLine, fillSend, judgeTarget, seenText, sendPace, shortfall, strikeReach, strikeSquadrons, strikeTargets, typeCode } from './strikeTargets.ts'
 import { AirTransfer, canTransfer } from './AirTransfer.tsx'
 import type { Command } from '../../sim/command.ts'
 import type { Home } from '../../sim/air/types.ts'
@@ -103,13 +103,18 @@ export function AirOperations({ squadrons, flights, orders, contacts, bases, sid
   const scouts = squadrons.filter(squadron => squadron.ready > 0 && !squadron.cannot && squadron.role !== 'fighter')
   const scout = scouts.find(squadron => squadron.id === searchSquadron) ?? scouts[0]
   const able = strikeSquadrons(squadrons)
-  const targets = strikeTargets(contacts, bases, side, at, time)
+  // The aim moves with what is sent, so it is reckoned on what is typed; what can't reach is then left out.
+  const typed = new Map(able.flatMap(squadron => {
+    const count = Math.min(squadron.ready, Math.floor(Number(send[squadron.id] ?? 0)))
+    return count > 0 ? [[squadron.id, count] as const] : []
+  }))
+  const targets = strikeTargets(contacts, bases, side, at, time, sendPace(able, typed, orders))
   const aimed = target && targets.find(each => each.key === target.key)
   // What can't reach the target is not sent: its row is disabled, and anything typed in it before is left out.
   const reaches = (squadron: SquadronView): boolean => !aimed || shortfall(squadron, aimed) <= 0
   const sending = new Map(able.flatMap(squadron => {
-    const count = Math.min(squadron.ready, Math.floor(Number(send[squadron.id] ?? 0)))
-    return count > 0 && reaches(squadron) ? [[squadron.id, count] as const] : []
+    const count = typed.get(squadron.id)
+    return count && reaches(squadron) ? [[squadron.id, count] as const] : []
   }))
   const reach = strikeReach(able, sending)
   const verdicts = new Map(targets.map(each => [each.key, judgeTarget(each, able, reach)]))

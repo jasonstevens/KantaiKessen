@@ -73,6 +73,8 @@ export interface FlightTarget {
   baseId?: string
   /** A base's airfield or the ships lying there. */
   what?: 'airfield' | 'locks' | 'ships'
+  /** Sent for carriers: it doesn't turn aside for a force without one on its way out. */
+  carriers?: true
   /** Where the flight is told it is: for a task force, the contact's reported position run on to the hour it arrives. */
   position: Position
 }
@@ -95,6 +97,14 @@ export interface Flight {
   /** The legs still to fly: a search's, or a strike's hunt round an empty sea. */
   waypoints: Position[]
   target?: FlightTarget
+  /** The time of the report its aim was last reckoned from: the latest as its leader left, or one heard on the way. */
+  heard?: SimTime
+  /** How far a strike has hunted round an empty sea, in nautical miles. */
+  hunted?: number
+  /** Forces without a carrier that a strike sent for carriers has passed by, the first first, and where they were. */
+  passed?: { taskForceId: number; position: Position }[]
+  /** Its hunt is over and it has gone back for a force it passed: if that is gone too, it goes home. */
+  lastLook?: true
   /** A search to be split into its aircraft once formed up: the sector's edges in degrees true and how far out. */
   search?: { fromBearing: number; toBearing: number; rangeNmi: number }
   /**

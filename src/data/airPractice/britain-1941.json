@@ -1,0 +1,36 @@
+{
+  "navy": "britain",
+  "from": "1941-12-07",
+  "search": {
+    "flownBy": [
+      "carrierScout"
+    ],
+    "dutyCarrier": true,
+    "carrierAircraft": 18,
+    "rangeNmi": 200,
+    "lineDegrees": 20,
+    "sectorWithReport": 180,
+    "sectorWithout": 360,
+    "perLine": 1,
+    "phases": 1,
+    "onContact": "hold",
+    "scoutBombKg": 227
+  },
+  "strike": {
+    "together": "carrier",
+    "diveFt": 17000,
+    "torpedoFt": 1500,
+    "levelFt": 20000,
+    "armedIn": "deck"
+  },
+  "patrol": {
+    "capFt": 10000,
+    "directed": true,
+    "inner": 8
+  },
+  "fuelPurged": false,
+  "sources": [
+    "None: a placeholder copied from the United States Navy's entry of 1941 (unitedStates-1941.json)."
+  ],
+  "notes": "UNSURE: not researched. Set as the United States Navy's of 1941 so that this navy's carriers can fly; every figure is a placeholder."
+}

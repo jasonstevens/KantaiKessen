@@ -1,7 +1,7 @@
 import { cannotRebuild, startRebuild, syncRebuilds } from './logistics/rebuild.ts'
 import { keepShip, recallHeard } from './logistics/recall.ts'
 import { deferRefit, refitDue } from './logistics/refit.ts'
-import { cancelFlight, planFlight, roomAboard } from './air/flights.ts'
+import { cancelFlight, deckOf, hasCarriers, planFlight, rolesOf, roomAboard, strikePace } from './air/flights.ts'
 import { homeInfo, homeKey } from './air/squadrons.ts'
 import { strikeAim, tooOldToStrike } from './air/aim.ts'
 import { resume } from './air/wind.ts'
@@ -281,8 +281,11 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       if (!from) return refuse('There is no such squadron.')
       if (tooOldToStrike(contact, state.time)) return refuse('The last report of them is too old to send a strike on.')
       // It is sent to where the contact should be when it gets there, run on from the last report.
-      const position = strikeAim(contact, state.time, from.position)
-      const flight = planFlight(state, world, side, { mission: 'strike', parts: command.squadrons, target: { taskForceId: contact.taskForceId, position } })
+      const parts = rolesOf(state, world, command.squadrons)
+      if (parts.length === 0) return refuse('No aircraft were chosen.')
+      const pace = strikePace(deckOf(from), parts)
+      const position = strikeAim(contact, state.time, from.position, pace.knots, pace.deckSeconds)
+      const flight = planFlight(state, world, side, { mission: 'strike', parts: command.squadrons, target: { taskForceId: contact.taskForceId, position, ...(hasCarriers(contact.estimate) && { carriers: true }) } })
       return typeof flight === 'string' ? refuse(flight) : { ok: true }
     }
     case 'OrderTransfer': {

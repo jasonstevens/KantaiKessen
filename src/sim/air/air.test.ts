@@ -227,7 +227,8 @@ describe('strikes', () => {
     const target = state.taskForces[1]!
     target.route = []
     order(state, 'allies', { mission: 'strike', parts: [{ squadronId: state.squadrons[0]!.id, count: 18 }], target: { taskForceId: target.id, position: destination(SEA, 180, 160) } })
-    advanceSeconds(state, world, 6 * 3600)
+    // It hunts on while its fuel lasts, which for dive bombers alone is some hours.
+    advanceSeconds(state, world, 10 * 3600)
     expect(state.messages.some(message => message.kind === 'strikeMissed')).toBe(true)
     // It says why: its hunt flown, or its fuel cutting it short.
     expect(state.messages.find(message => message.kind === 'strikeMissed')?.detail).toMatch(/hunted round where they should have been|fuel turned it home/)
@@ -252,9 +253,10 @@ describe('strikes', () => {
     state.contacts.push(contact)
     const parts = [{ squadronId: squadronId(state, 'VB-6'), count: 6 }]
     expect(applyCommand(state, world, 'allies', { type: 'OrderStrike', squadrons: parts, contactId: contact.id })).toEqual({ ok: true })
-    // Run on east at 20 knots for the 48 minutes out at 150 knots and the 40 to launch: about 29 miles.
+    // Run on east at 20 knots for the deck's time (25 minutes arming, one and a half on the lifts, ten warming up,
+    // three taking off and five forming up) and the flight out to it at 132 knots.
     const aim = flightsOf(state, 'allies')[0]!.target!.position
-    expect(distanceNmi(seen, aim)).toBeCloseTo(20 * (48 + 40) / 60, 0)
+    expect(distanceNmi(seen, aim)).toBeCloseTo(20 * (44.5 / 60 + distanceNmi(SEA, aim) / 132), 0)
     // Lost, and last seen just over six hours ago: too old to send a strike on.
     contact.held = false
     contact.lastSeen = state.time - 6 * 3600 - 60

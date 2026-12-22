@@ -1,0 +1,36 @@
+{
+  "navy": "japan",
+  "from": "1943-05-01",
+  "search": {
+    "flownBy": [
+      "floatplane",
+      "carrierAttack"
+    ],
+    "dutyCarrier": false,
+    "carrierAircraft": 12,
+    "rangeNmi": 300,
+    "lineDegrees": 23,
+    "sectorWithReport": 90,
+    "sectorWithout": 150,
+    "perLine": 1,
+    "phases": 2,
+    "onContact": "hold"
+  },
+  "strike": {
+    "together": "force",
+    "diveFt": 17000,
+    "torpedoFt": 5000,
+    "levelFt": 15000,
+    "armedIn": "hangar"
+  },
+  "patrol": {
+    "capFt": 13000,
+    "directed": false,
+    "inner": 0
+  },
+  "fuelPurged": false,
+  "sources": [
+    "A reader's chapter summaries of J. Parshall and A. Tully, \"Shattered Sword\", on https://drmanhattan16.substack.com/ (the book itself was not opened)"
+  ],
+  "notes": "Sourced at second hand: the Combined Fleet took two-phase searches, a second aircraft down each line later to see what the first passed in the dark, into its planning in May 1943; the day of the month is judgement. Every other figure is carried from the entry of 1941, whose notes say which are sourced."
+}

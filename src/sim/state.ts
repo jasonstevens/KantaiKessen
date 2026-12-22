@@ -24,10 +24,11 @@ import type { LandMask } from './world/landMask.ts'
  * run into the wind kept; 27: raids on bases and harbours flown section by section, a raid's attack kept with its
  * base, its runs on a field and its fighters strafing; 28: admirals travel to a new post and fly their flags ashore,
  * and a run or covering force has its arrival timed by night or day; 29: an admiral's time ashore since he was last at
- * sea, which the staff's choice of admiral weighs); a save from another format is refused, not
+ * sea, which the staff's choice of admiral weighs; 30: carrier battles as `doc/simulation/air.md` has them: the track a
+ * contact has made good, and a strike's navigation); a save from another format is refused, not
  * converted.
  */
-export const STATE_FORMAT = 29
+export const STATE_FORMAT = 30
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {
