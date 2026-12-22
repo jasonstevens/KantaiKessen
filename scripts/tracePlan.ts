@@ -1349,6 +1349,22 @@ const SOURCES: Record<string, Source> = {
       { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
     ],
   },
+  'kongo-maru': {
+    // ONI 208-J's plan of the Kasii Maru class, cut from the Internet Archive's page scan (leaf 111), levelled,
+    // enlarged threefold and turned bow right, everything outside her painted out.
+    file: 'kongo-maru-oni-208-j-1945.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 212,
+    profile: { file: 'kongo-maru-oni-208-j-1945-profile.png', waterlineLengthFt: 477, deck: 8, waterline: 678 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   kuma: {
     file: 'kuma-oni-41-42.jpg',
     profile: { file: 'kuma-oni-41-42-profile.jpg', heights: [120, 105, 90, 75, 60, 45, 30], clear: [150, 900], deck: 26 },
