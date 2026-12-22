@@ -255,6 +255,22 @@ const SOURCES: Record<string, Source> = {
   // MP551/1, 114A/11; the Internet Archive's copy): a line drawing in ink and colour on cream paper, its paper made
   // white, each column moved up or down (at most 5 pixels) to take out the scan's bow so her printed centre line is
   // straight and level (row 255), everything outside her hull's line painted out, and enlarged 1.5 times. Her side view (114A/193) is a blueprint with no rule under her: heights are read by hand.
+  'attack-transport': {
+    // The US Navy's booklet of general plans of USS Gosper (APA-170), January 1944, as the Internet Archive has it
+    // (apa170bogp1944): its ground flattened, and the plans of her upper decks laid on the main deck at their frames.
+    file: 'attack-transport-archive-1944.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 412,
+    profile: { file: 'attack-transport-archive-1944-profile.png', waterlineLengthFt: 455, deck: 8, waterline: 923 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   australia: {
     file: 'australia-naa-1928.png',
     centre: 255,

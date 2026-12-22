@@ -12,6 +12,7 @@ import { aoba } from './aoba.ts'
 import { arkRoyal } from './ark-royal.ts'
 import { asashio } from './asashio.ts'
 import { atlanta } from './atlanta.ts'
+import { attackTransport } from './attack-transport.ts'
 import { australia } from './australia.ts'
 import { australia1941 } from './australia-1941.ts'
 import { britishTanker } from './british-tanker.ts'
@@ -202,6 +203,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'ark-royal': arkRoyal,
   asashio,
   atlanta,
+  'attack-transport': attackTransport,
   australia,
   'australia-1941': australia1941,
   bagley: gridley,
