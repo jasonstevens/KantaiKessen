@@ -10,7 +10,7 @@ import { loadWorld } from '../world/testWorld.ts'
 import { type AdmiralState, STANDARD_DOCTRINE, commanderOf, doctrineFor, doctrineOf, hourOfAdmirals, travellingTo } from './admiral.ts'
 import { type FleetState, TURN_SECONDS } from './fleet.ts'
 import { hourOfFleets } from './fleetCommand.ts'
-import { characterOrders, hourOfFleetStaff } from './fleetStaff.ts'
+import { characterOrders, hourOfFleetStaff, namesFor, ordersFor } from './fleetStaff.ts'
 import type { TaskForce } from './taskForce.ts'
 
 const world = loadWorld()
@@ -272,7 +272,16 @@ describe('the staff\'s fleets', () => {
     const fleet = state.fleets.find(each => each.staff === 'striking') as FleetState
     expect(fleet).toMatchObject({ side: 'japan', name: 'First Air Fleet' })
     expect(state.taskForces.filter(taskForce => taskForce.fleetId === fleet.id).length).toBeGreaterThanOrEqual(2)
-    const id = fleet.commander?.admiral as string
+    // He goes out to its main force, and has the fleet once he is there.
+    const id = fleet.incoming as string
+    for (let hour = 0; hour < 24 * 4 && !fleet.commander; hour++) {
+      state.time += 3600
+      hourOfAdmirals(state, world)
+      hourOfFleets(state, world)
+    }
+    hourOfFleetStaff(state, world)
+    expect(fleet.commander?.admiral).toBe(id)
+    // Japan has the more aircraft in carriers in December 1941, so his character has its way.
     expect(fleet.orders).toEqual(characterOrders(world.data.admirals[id] as NonNullable<(typeof world.data.admirals)[string]>))
     // The player is told and shown nothing of it.
     const view = JSON.stringify(buildView(state, world, 'allies'))
@@ -282,12 +291,58 @@ describe('the staff\'s fleets', () => {
     // A turn on, the staff changes him, where the player would only be told.
     state.time += TURN_SECONDS
     hourOfFleetStaff(state, world)
-    hourOfAdmirals(state, world)
-    state.time += SECONDS_PER_DAY
-    hourOfAdmirals(state, world)
-    hourOfFleets(state, world)
+    for (let hour = 0; hour < 24 * 4 && fleet.incoming; hour++) {
+      state.time += 3600
+      hourOfAdmirals(state, world)
+      hourOfFleets(state, world)
+    }
     expect(fleet.commander?.admiral).not.toBe(id)
     expect(fleet.next?.admiral).toBe(id)
+  })
+
+  it('are ordered as their task and strength allow: battle is sought only by carriers that are a match for the enemy\'s', () => {
+    const halsey = world.data.admirals['halsey'] as NonNullable<(typeof world.data.admirals)[string]>
+    const fletcher = world.data.admirals['fletcher'] as NonNullable<(typeof world.data.admirals)[string]>
+    expect(ordersFor('striking', halsey, 900, 450)).toEqual({ posture: 'seek', risk: 'high', objectives: ['carriers'] })
+    expect(ordersFor('striking', halsey, 200, 450)).toEqual({ posture: 'hold', risk: 'medium', objectives: ['carriers'] })
+    expect(ordersFor('landing', halsey, 900, 450)).toMatchObject({ posture: 'hold', risk: 'medium' })
+    expect(ordersFor('landing', fletcher, 900, 450)).toMatchObject({ posture: 'hold', risk: 'low' })
+  })
+
+  it('go by names in use on the day, and a plain description before there were any', () => {
+    const on = (day: string): number => Date.parse(`${day}T12:00:00Z`) / 1000
+    expect(namesFor('allies', 'striking', on('1943-03-14'))).toEqual(['Carrier forces'])
+    expect(namesFor('allies', 'striking', on('1943-03-15'))).toEqual(['Third Fleet'])
+    expect(namesFor('allies', 'striking', on('1944-04-26'))).toEqual(['Third Fleet', 'Fifth Fleet'])
+    expect(namesFor('allies', 'landing', on('1942-08-07'))).toEqual(['Landing and covering forces'])
+    expect(namesFor('allies', 'landing', on('1943-03-15'))).toEqual(['Seventh Fleet'])
+    expect(namesFor('japan', 'striking', on('1942-06-08'))).toEqual(['First Air Fleet'])
+    expect(namesFor('japan', 'striking', on('1942-07-14'))).toEqual(['Third Fleet'])
+    // One in being takes the new name on the day.
+    const state = carriersOut('allies')
+    hourOfFleetStaff(state, world)
+    const fleet = state.fleets.find(each => each.staff === 'striking') as FleetState
+    state.time = on('1942-07-14')
+    hourOfFleetStaff(state, world)
+    expect(fleet.name).toBe('Third Fleet')
+  })
+
+  it('have their commander at sea in the main force, in a ship fit for him, and the force\'s own admiral still commanding it', () => {
+    const state = carriersOut('allies')
+    hourOfFleetStaff(state, world)
+    for (let hour = 0; hour < 24 * 4; hour++) {
+      hourOfAdmirals(state, world)
+      hourOfFleets(state, world)
+      hourOfFleetStaff(state, world)
+      state.time += 3600
+    }
+    const fleet = state.fleets.find(each => each.staff === 'striking') as FleetState
+    const office = admiral(state, fleet.commander?.admiral as string)
+    expect(fleet.incoming).toBeUndefined()
+    expect(['fleetCarrier', 'lightCarrier', 'battleship', 'battlecruiser', 'heavyCruiser']).toContain(world.data.classes[world.data.ships[office.flagship as string]?.class ?? '']?.type)
+    const force = forceWith(state, office.flagship as string)
+    expect(force.fleetId).toBe(fleet.id)
+    if (commanderOf(state, force) !== office) expect(state.admirals.filter(each => each.flagship !== undefined && force.shipIds.includes(each.flagship)).length).toBeGreaterThan(1)
   })
 
   it('are never formed for the player', () => {
