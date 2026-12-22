@@ -74,6 +74,7 @@ import { kaga } from './kaga.ts'
 import { kagero, kagero1943, kagero1944 } from './kagero.ts'
 import { kaichu } from './kaichu.ts'
 import { kaidai } from './kaidai.ts'
+import { kanawha } from './kanawha.ts'
 import { katori, katori1942, katoriEscort } from './katori.ts'
 import { kent } from './kent.ts'
 import { kingGeorgeV } from './king-george-v.ts'
@@ -265,6 +266,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'kagero-1944': kagero1944,
   kaichu,
   kaidai,
+  kanawha,
   katori,
   'katori-1942': katori1942,
   'katori-escort': katoriEscort,

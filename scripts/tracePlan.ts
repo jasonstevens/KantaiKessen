@@ -974,6 +974,21 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  // USS Cuyama's general plans, corrected to suit the ship in 1944: her main deck (sheet 5), with the poop and
+  // forecastle, the top of the superstructure, the bridges and the gun platforms (sheet 4) laid over it. Heights are
+  // read by hand off the outboard profile (sheet 2).
+  kanawha: {
+    file: 'kanawha-archive-1944.png',
+    centre: 192,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
   katori: {
     file: 'katori-oni-41-42.jpg',
     profile: { file: 'katori-oni-41-42-profile.jpg', heights: [90, 75, 60, 45, 30], clear: [150, 900], deck: 26 },
