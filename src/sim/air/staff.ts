@@ -6,10 +6,11 @@ import type { Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, distanceNmi } from '../world/geometry.ts'
 import { type Light, lightAt, sunAltitude } from '../world/sky.ts'
 import { strikeAim } from './aim.ts'
+import { COUNTS_SHARE } from './attack.ts'
 import { SIGHT_AIRCRAFT_NMI, allWatchers, foundBy, inPlainSight, snooperCaught } from './direction.ts'
 import { deckOf, deckSeconds, hasCarriers, planFlight, rolesOf, strikePace } from './flights.ts'
 import { type HomeInfo, type Ready, airOrderOf, chance, flightCount, homeFields, homeInfo, homeKey, isAirborne, lose, partsOf, readyAt, roll, squadronOf, staffRuns, torpedoesRunning } from './squadrons.ts'
-import { holdStrike, planStrike } from './planStrike.ts'
+import { holdStrike, planStrike, yetToGo } from './planStrike.ts'
 import { practiceFor } from './practice.ts'
 import { type Held, isHeld, takeHeld } from './readiness.ts'
 import { type SearchGroup, gatherSearches, localDays, planDarkPhase, planSearch, searchDue } from './search.ts'
@@ -162,14 +163,17 @@ function setCap(state: SimState, home: Home, cap: number, inner = 0): void {
 const LYING_SHARE = 0.25
 const LYING_KNOTS = 3
 
-/** What a contact is worth striking: its ships by type where they are known, by count where they aren't. */
+/**
+ * What a contact is worth striking: the ships a strike would be told off for (`COUNTS_SHARE`), by type where they are
+ * known, by count where they aren't. A screen adds nothing: two battleships among eleven cruisers and destroyers are two
+ * battleships to a strike, and no match for three carriers a little further off.
+ */
 function worth(contact: Contact): number {
   if (!contact.estimate.types) return contact.estimate.count
-  let value = 0
-  for (const [type, count] of Object.entries(contact.estimate.types)) value += SHIP_WORTH[type as ShipType] * count
-  return value
+  const ships = Object.entries(contact.estimate.types).flatMap(([type, count]) => (count > 0 ? [{ each: SHIP_WORTH[type as ShipType], count }] : []))
+  const most = Math.max(0, ...ships.map(ship => ship.each))
+  return ships.reduce((sum, { each, count }) => (each >= most * COUNTS_SHARE ? sum + each * count : sum), 0)
 }
-
 
 /** The strike a home can send at a place: everything that carries a weapon and reaches it, and fighters to go with it. */
 function strikeParts(ready: Ready[], nmi: number, escortShare: number): FlightPart[] {
@@ -236,6 +240,52 @@ function aimedStrike(state: SimState, world: World, info: HomeInfo, ready: Ready
   return parts.length === 0 || sunAltitude(arrives, at) <= 0 ? undefined : { parts, at }
 }
 
+/** What a contact is worth to a home's strikes: its ships, weighed by a carrier's admiral's objectives (`doc/admirals.md`), against how far off it is. Nothing if none would be sent at it. */
+function strikeScore(state: SimState, info: HomeInfo, objectives: ReturnType<typeof objectivesOfShip>, contact: Contact): number {
+  // Nothing goes on a report without the enemy's course and speed: the scout that made it is closing to tell them.
+  if (contact.heading === undefined || state.time - contact.lastSeen > STRIKE_REPORT_SECONDS || (contact.level === 'detected' && contact.estimate.count < 2)) return 0
+  const nmi = distanceNmi(info.position, contact.position)
+  // Nothing is flown at a force worth nothing to a strike: submarines, which dive before it arrives.
+  if (nmi > 900 || worth(contact) <= 0) return 0
+  const nearer = objectives.length === 0 ? 1 : reportedObjectiveWeight(objectives, Object.entries(contact.estimate.types ?? {}).flatMap(([type, count]) => (count > 0 ? [type as ShipType] : [])))
+  return (worth(contact) * ((contact.speedKnots ?? Infinity) <= LYING_KNOTS ? LYING_SHARE : 1)) / ((100 + nmi) * nearer)
+}
+
+/** The report a home's next strike goes on: the best worth it, if any is. */
+function bestTarget(state: SimState, world: World, home: Home, info: HomeInfo, contacts: readonly Contact[]): Contact | undefined {
+  const objectives = 'shipId' in home ? objectivesOfShip(state, world, home.shipId) : []
+  let best: { contact: Contact; score: number } | undefined
+  for (const contact of contacts) {
+    const score = strikeScore(state, info, objectives, contact)
+    if (score > (best?.score ?? 0)) best = { contact, score }
+  }
+  return best?.contact
+}
+
+/** A strike not yet gone is given a new target only for one worth this many times the old (judgement): not for a little more. */
+const BETTER_TARGET = 1.5
+
+/**
+ * A strike still being armed, spotted or launched is given a better target if one is reported before it goes: its crews
+ * are briefed as they leave. At Santa Cruz the vanguard was reported at 07:17 and the carriers at 07:50, and it was "upon
+ * receipt of the search planes' report of contact with enemy carriers" that the groups went, from 08:30, at the carriers
+ * (Office of Naval Intelligence, Combat Narrative: The Battle of Santa Cruz Islands).
+ */
+function takeBetterTarget(state: SimState, world: World, info: HomeInfo, ours: readonly Flight[], best: Contact): void {
+  const objectives = info.kind === 'base' ? [] : objectivesOfShip(state, world, info.ship.id)
+  const score = strikeScore(state, info, objectives, best)
+  for (const flight of ours) {
+    if (flight.mission !== 'strike' || !flight.staff || !flight.target || isHeld(flight) || !yetToGo(flight) || flight.target.taskForceId === best.taskForceId) continue
+    const sent = state.contacts.find(contact => contact.side === info.side && contact.taskForceId === flight.target?.taskForceId)
+    if (sent && score < strikeScore(state, info, objectives, sent) * BETTER_TARGET) continue
+    const at = strikeAim(best, state.time, info.position, flight.knots, 0)
+    const nmi = distanceNmi(info.position, at)
+    const inReach = flight.parts.every(part => (world.data.aircraft[squadronOf(state, part.squadronId)?.aircraft ?? '']?.radiusNmi ?? 0) >= nmi)
+    if (!inReach || sunAltitude(state.time + (nmi / flight.knots) * 3600, at) <= 0) continue
+    flight.target = { taskForceId: best.taskForceId, position: at, ...(hasCarriers(best.estimate) && { carriers: true }) }
+  }
+}
+
 /** The staff's air operations for one home by day: fighters overhead when the enemy is near, and strikes. True if the enemy is near enough to threaten it. */
 function runHome(state: SimState, world: World, home: Home, info: HomeInfo, squadrons: Squadron[], light: Light, contacts: Contact[], enemyFields: Position[]): boolean {
   const key = homeKey(home)
@@ -292,25 +342,13 @@ function runHome(state: SimState, world: World, home: Home, info: HomeInfo, squa
   // A strike on ships goes whether or not the day's raid on an airfield is out; a second raid waits for the first.
   const striking = ours.some(flight => flight.mission === 'strike' && flight.armed && !isHeld(flight))
   const raiding = ours.some(flight => flight.mission === 'baseAttack' && flight.armed)
+  const best = bestTarget(state, world, home, info, contacts)
+  if (striking && best) takeBetterTarget(state, world, info, ours, best)
   if (!striking) {
-    let best: { contact: Contact; score: number } | undefined
-    // A carrier's strikes go for her admiral's objectives first, weighed as his gunfire is (`doc/admirals.md`).
-    const objectives = 'shipId' in home ? objectivesOfShip(state, world, home.shipId) : []
-    for (const contact of contacts) {
-      // Nothing goes on a report without the enemy's course and speed: the scout that made it is closing to tell them.
-      if (contact.heading === undefined || state.time - contact.lastSeen > STRIKE_REPORT_SECONDS || (contact.level === 'detected' && contact.estimate.count < 2)) continue
-      const nmi = distanceNmi(info.position, contact.position)
-      if (nmi > 900) continue
-      // Nothing is flown at a force worth nothing to a strike: submarines, which dive before it arrives.
-      if (worth(contact) <= 0) continue
-      const nearer = objectives.length === 0 ? 1 : reportedObjectiveWeight(objectives, Object.entries(contact.estimate.types ?? {}).flatMap(([type, count]) => (count > 0 ? [type as ShipType] : [])))
-      const score = (worth(contact) * ((contact.speedKnots ?? Infinity) <= LYING_KNOTS ? LYING_SHARE : 1)) / ((100 + nmi) * nearer)
-      if (!best || score > best.score) best = { contact, score }
-    }
     if (best) {
-      const strike = aimedStrike(state, world, info, withHeld(state, world, ready, ours, true), best.contact, ours.some(isHeld))
+      const strike = aimedStrike(state, world, info, withHeld(state, world, ready, ours, true), best, ours.some(isHeld))
       if (strike) {
-        planStrike(state, world, info.side, { mission: 'strike', parts: strike.parts, target: { taskForceId: best.contact.taskForceId, position: strike.at, ...(hasCarriers(best.contact.estimate) && { carriers: true }) }, staff: true })
+        planStrike(state, world, info.side, { mission: 'strike', parts: strike.parts, target: { taskForceId: best.taskForceId, position: strike.at, ...(hasCarriers(best.estimate) && { carriers: true }) }, staff: true })
         return threatened
       }
     }

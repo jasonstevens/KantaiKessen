@@ -333,7 +333,7 @@ export function planSections(state: SimState, world: World, raid: Flight, statio
 }
 
 /** A squadron's ship is one worth at least this share of the most any there is worth (judgement: with carriers there, the carriers). */
-const COUNTS_SHARE = 0.6
+export const COUNTS_SHARE = 0.6
 /**
  * The chance a section goes for its squadron's ship; else it takes what it finds. That some went at escorts is
  * recorded (one bomb each on South Dakota and San Juan at Santa Cruz, ten dive bombers on North Carolina at Eastern
