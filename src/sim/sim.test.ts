@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { ALONGSIDE_NMI, applyCommand } from './command.ts'
 import { nextRandom } from './core/random.ts'
-import { burnTonsPerHour, classOf, rangeNmi, shipsById } from './logistics/fuel.ts'
+import { PORT_FUELLING_TONS_PER_HOUR, burnTonsPerHour, classOf, rangeNmi, shipsById } from './logistics/fuel.ts'
 import type { SimState } from './state.ts'
 import { THEATRE_TICK_SECONDS, advance } from './step.ts'
 import { SIDES, type Side, type TaskForce } from './unit/taskForce.ts'
@@ -241,14 +241,15 @@ describe('fuel', () => {
 
     // In port a ship fills her tanks and no further.
     const docked = createWar(world, SCENARIO, 1)
-    // Fuel is what is tried here; a month of air raids would only slow it.
+    // Fuel is what is tried here; air raids would only slow it.
     docked.squadrons = []
     const inPort = docked.ships.find(ship => ship.base !== undefined)!
     const capacity = classOf(world.data, inPort.id)!.fuel.tons
     inPort.fuelTons = 0
     advance(docked, world, TICKS_PER_HOUR)
     expect(inPort.fuelTons).toBeGreaterThan(0)
-    advance(docked, world, 30 * 24 * TICKS_PER_HOUR)
+    // As long as the port's rate takes to fill her, and a day more to show she takes no more than she holds.
+    advance(docked, world, (Math.ceil(capacity / PORT_FUELLING_TONS_PER_HOUR) + 24) * TICKS_PER_HOUR)
     expect(inPort.fuelTons).toBe(capacity)
   }, 60_000)
 })
