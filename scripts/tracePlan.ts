@@ -419,6 +419,23 @@ const SOURCES: Record<string, Source> = {
   // Caledon in FM 30-51 (1941), drawn as Exeter's page is: a solid black plan with its decks and fittings in white
   // lines, enlarged threefold, and a hatched side view at the plan's scale with no ruled heights; its scale is her
   // 450 feet over all, its waterline the foot of her hatched side amidships.
+  'c2-cargo-ship': {
+    // The US Navy's booklet of general plans of USS Alchiba (AK-23), June 1941, as the Internet Archive has it
+    // (ak23bogp1941): its ground flattened, its breadth brought to the scale of its length, and the four decks of the
+    // house laid on the main deck.
+    file: 'c2-cargo-ship-archive-1941.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 284,
+    profile: { file: 'c2-cargo-ship-archive-1941-profile.png', waterlineLengthFt: 459.1, deck: 8, waterline: 783 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   caledon: {
     file: 'caledon-fm-30-51-1941.png',
     profile: { file: 'caledon-fm-30-51-1941-profile.png', waterlineLengthFt: 450, deck: 14, waterline: 1186 },

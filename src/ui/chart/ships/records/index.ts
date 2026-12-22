@@ -15,6 +15,7 @@ import { atlanta } from './atlanta.ts'
 import { australia } from './australia.ts'
 import { australia1941 } from './australia-1941.ts'
 import { britishTanker } from './british-tanker.ts'
+import { c2CargoShip } from './c2-cargo-ship.ts'
 import { caledon } from './caledon.ts'
 import { canberra } from './canberra.ts'
 import { canberra1941 } from './canberra-1941.ts'
@@ -216,6 +217,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'british-tanker': britishTanker,
   brooklyn,
   buckley,
+  'c2-cargo-ship': c2CargoShip,
   caledon,
   canberra,
   'canberra-1941': canberra1941,
