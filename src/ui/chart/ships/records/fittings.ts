@@ -39,6 +39,28 @@ export function shieldGun(x: number, dir: 0 | 180, z0: number, ft: number, y = 0
   return { kind: 'turret', dir, ...(y ? { y } : {}), half: dir === 0 ? half : half.reverse(), barbette: [x, 260 / ft], barrels: [0], muzzle: x + (s * 1380) / ft, z0, barbetteZ: z0 + 0.8, z: z0 + 6.8, barrelZ: z0 + 5, barrelWidth: 90 / ft }
 }
 
+/**
+ * A Japanese twin 12.7 cm Type 89 high-angle mount in the open, as the auxiliaries had it, laid level fore or aft: its
+ * working platform and shield, and the two barrels. Sizes are in feet, as `shieldGun`'s are.
+ */
+export function highAngleTwin(x: number, dir: 0 | 180, z0: number, ft: number): Part[] {
+  const s = dir === 0 ? 1 : -1
+  const at = (along: number, across: number): Point => [x + (s * along * 100) / ft, (across * 100) / ft]
+  const half = [at(-7.8, 0), at(-7.8, 4.4), at(-5.2, 6.9), at(4.2, 7), at(5.8, 5.2), at(5.8, 0)]
+  return [
+    { kind: 'turret', dir, half: dir === 0 ? half : half.reverse(), barbette: [x, 420 / ft], barrels: [-130 / ft, 130 / ft], muzzle: x + (s * 2300) / ft, z0, barbetteZ: z0 + 2, z: z0 + 10, barrelZ: z0 + 7.6, barrelWidth: 80 / ft },
+  ]
+}
+
+/** A boat stowed at an angle, from the middle of her stern to her bow, `width` across. */
+export function boatAcross(stern: Point, bow: Point, width: number, z0: number, z: number): Part {
+  const long = Math.hypot(bow[0] - stern[0], bow[1] - stern[1])
+  const [c, s] = [(bow[0] - stern[0]) / long, (bow[1] - stern[1]) / long]
+  const flat = boat(0, long, 0, width, z0, z)
+  if (flat.kind !== 'block' || !flat.poly) return flat
+  return { ...flat, poly: flat.poly.map(([x, y]): Point => [stern[0] + x * c - y * s, stern[1] + x * s + y * c]) }
+}
+
 /** A bank of torpedo tubes on its turntable, from breech to muzzle, their mouths forward (`dir` 0) or aft (180). */
 export function torpedoTubes(breech: number, muzzle: number, tubes: 2 | 3 | 4 | 5, z0: number, ft: number, { shield = false }: { shield?: boolean } = {}): Part[] {
   const long = muzzle - breech

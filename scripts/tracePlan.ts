@@ -126,6 +126,23 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  akashi: {
+    // The Navy Technical Department's general arrangement of Akashi (1/400), as the National Diet Library's microfilm
+    // has it (pid 14054474, frame 243; public domain): turned dark on white, levelled, the upper plan and the profile
+    // cut out in the same columns, everything outside her painted out. A line drawing.
+    file: 'akashi-ndl-1940.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 315,
+    profile: { file: 'akashi-ndl-1940-profile.png', waterlineLengthFt: 520, deck: 8, waterline: 910 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   akatsuki: {
     file: 'akatsuki-oni-41-42.jpg',
     blur: 2,
@@ -136,6 +153,24 @@ const SOURCES: Record<string, Source> = {
       { name: 'light', tone: 174, side: 'above', minArea: 120 },
       { name: 'lit', tone: 137, side: 'above', minArea: 400 },
       { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
+    ],
+  },
+  akitsushima: {
+    // The Navy Technical Department's general arrangement of ship No. 131, Akitsushima (1/200), as the National Diet
+    // Library's microfilm has it (pid 14054474, frame 236; public domain): turned dark on white, levelled, the bow in
+    // the film taken out of her centre line, the upper plan and the profile cut out in the same columns, everything
+    // outside her painted out. A line drawing.
+    file: 'akitsushima-ndl-1940.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 307,
+    profile: { file: 'akitsushima-ndl-1940-profile.png', waterlineLengthFt: 376.6, deck: 8, waterline: 1064 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
   akizuki: {

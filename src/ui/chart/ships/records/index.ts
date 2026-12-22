@@ -3,7 +3,9 @@ import { adelaide } from './adelaide.ts'
 import { adelaide1942 } from './adelaide-1942.ts'
 import { agano, agano1943, aganoEarly1944, aganoMid1944, yahagi } from './agano.ts'
 import { akagi } from './akagi.ts'
+import { akashi } from './akashi.ts'
 import { akatsuki } from './akatsuki.ts'
+import { akitsushima } from './akitsushima.ts'
 import { akizuki } from './akizuki.ts'
 import { alaska } from './alaska.ts'
 import { allenMSumner } from './allen-m-sumner.ts'
@@ -204,7 +206,9 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'agano-early-1944': aganoEarly1944,
   'agano-mid-1944': aganoMid1944,
   akagi,
+  akashi,
   akatsuki,
+  akitsushima,
   akizuki,
   alaska,
   'allen-m-sumner': allenMSumner,
