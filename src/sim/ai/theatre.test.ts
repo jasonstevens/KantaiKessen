@@ -3,6 +3,7 @@ import { applyCommand } from '../command.ts'
 import { SECONDS_PER_DAY } from '../core/clock.ts'
 import { timeOfDate } from '../data/check.ts'
 import type { Contact } from '../detect/contacts.ts'
+import { BUILDERS } from '../land/fields.ts'
 import { classOf } from '../logistics/fuel.ts'
 import { menOf } from '../logistics/supply.ts'
 import type { SimState } from '../state.ts'
@@ -12,7 +13,7 @@ import { createWar } from '../war/scenario.ts'
 import { distanceNmi } from '../world/geometry.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { believedStrength } from './estimate.ts'
-import { aims, comingInTo, dayOfTheatre, fitShips, hourOfMissions, outfit, staffRunsOperations, strikingForce } from './theatre.ts'
+import { aims, comingInTo, dayOfTheatre, fitShips, hourOfMissions, outfit, spareMen, staffRunsOperations, strikingForce } from './theatre.ts'
 
 const world = loadWorld()
 
@@ -213,6 +214,21 @@ describe('the staff\'s operations', () => {
     hourOfMissions(state, world)
     for (const taskForce of state.taskForces) if (taskForce.mission?.kind === 'retire' && !taskForce.outOfFuel) expect(taskForce.route.length + (state.engagements.some(engagement => engagement.taskForceIds.includes(taskForce.id)) || taskForce.unloading ? 1 : 0)).toBeGreaterThan(0)
   }, 120_000)
+})
+
+describe('the men building a field', () => {
+  it('are left to finish it: an anchorage gives up the rest and no more', () => {
+    const state = createWar(world, '1942-06-08', 1)
+    const base = state.bases.find(each => each.id === 'wallis-island')!
+    const unitId = Object.keys(world.data.groundUnits).find(id => world.data.groundUnits[id]!.navy === 'unitedStates')!
+    base.garrison = [{ unitId, men: 2700 }]
+    // The work begins in September: until it is near, all of them are to be had, as at any anchorage.
+    expect(spareMen(state, world, base)).toBe(2700)
+    state.time = timeOfDate('1942-09-20')
+    expect(spareMen(state, world, base)).toBe(2700 - BUILDERS)
+    for (const field of base.fields!) field.open = true
+    expect(spareMen(state, world, base)).toBe(2700)
+  })
 })
 
 describe('the staff\'s care of its ships', () => {

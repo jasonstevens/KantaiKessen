@@ -295,7 +295,7 @@ export function dayOfConvoys(state: SimState, world: World): void {
       }
       const short = bases
         .map(base => ({ base, want: wanted(state, world, base, kind), have: stockOf(base, kind) + (coming.get(base.id) ?? 0) }))
-        .filter(each => each.have < each.want * ASK_BELOW && (world.data.bases[each.base.id]?.port !== 'anchorage' || each.base.garrison.length > 0))
+        .filter(each => each.have < each.want * ASK_BELOW && (world.data.bases[each.base.id]?.port !== 'anchorage' || keptFor(state, each.base) > 0))
         .sort((a, b) => a.have / a.want - b.have / b.want)
       let sent = 0
       for (const { base: to, want, have } of short) {

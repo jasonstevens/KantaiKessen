@@ -39,7 +39,8 @@ Code in `src/sim/land/invasion.ts`; the order is `Land`. Every rate is a judgeme
   first day of work since 22 December): a base of its side with a field to build and fewer than 500 men there is sent
   a reinforcement of at least that many from the nearest base that can spare them, one such party a day
   (`dayOfTheatre` in `src/sim/ai/theatre.ts`). It sends whole formations as any reinforcement does, so a site may get
-  far more men than it needs.
+  far more men than it needs. Since the same day it never takes the last 500 away from a field being built or due to
+  begin within 21 days: it had been moving builders off anchorages within days of landing them (`spareMen`).
 - **Not built:** what `bases-design.md` lists in its section 11.
 
 ## With step 9: quality

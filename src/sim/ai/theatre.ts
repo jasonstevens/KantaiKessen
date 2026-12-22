@@ -364,10 +364,9 @@ export function openingMission(state: SimState, world: World, taskForce: TaskFor
  * landed on lately keeps its men; one just taken without a fight gives them up only to land further on.
  */
 export function expedition(state: SimState, world: World, base: BaseState, target: string, need: number, kind: 'invade' | 'reinforce', part = false, planned: ReadonlySet<string> = new Set()): { units: Troops[]; strength: number; stay: Troops[]; loading: Loading } | undefined {
-  const record = world.data.bases[base.id]
   const all = menOf(base.garrison)
   if (base.ashore || [base.landedOn, kind === 'reinforce' ? base.taken : undefined].some(since => since !== undefined && state.time - since < HOLD_LANDED_ON_SECONDS)) return undefined
-  const keep = record?.port === 'anchorage' ? 0 : Math.min(KEEP_MEN, all * KEEP_SHARE)
+  const keep = keptAt(state, world, base)
   // The fewest formations that are enough: the smallest that covers what is still wanted, else the largest and on.
   const units: Troops[] = []
   const stay: Troops[] = []
@@ -844,10 +843,18 @@ export function comingInTo(state: SimState, world: World, side: Side, at: Positi
   return (oiled.find(port => safe(port.base)) ?? oiled[0] ?? ports[0])?.base.id
 }
 
-/** The men a base can give up and still be held. */
-export function spareMen(world: World, base: BaseState): number {
+/** The men the staff leaves at a base: some at a port, none at an anchorage, but always those building a field there or due to begin. */
+function keptAt(state: SimState, world: World, base: BaseState): number {
+  const record = world.data.bases[base.id]
   const men = menOf(base.garrison)
-  return Math.floor(men - (world.data.bases[base.id]?.port === 'anchorage' ? 0 : Math.min(KEEP_MEN, men * KEEP_SHARE)))
+  const work = record && nextFieldWork(record, base, state.time)
+  const building = work !== undefined && work <= state.time + BUILDERS_AHEAD_SECONDS ? Math.min(BUILDERS, men) : 0
+  return Math.max(building, record?.port === 'anchorage' ? 0 : Math.min(KEEP_MEN, men * KEEP_SHARE))
+}
+
+/** The men a base can give up and still be held. */
+export function spareMen(state: SimState, world: World, base: BaseState): number {
+  return Math.floor(menOf(base.garrison) - keptAt(state, world, base))
 }
 
 /**
@@ -862,7 +869,7 @@ function ferryLift(state: SimState, world: World, side: Side): void {
       .filter(each => each.troops > 0 && each.count > 0)
       .sort((a, b) => b.troops - a.troops)
   const liftAt = (base: BaseState): number => troopships(base).reduce((sum, each) => sum + each.count * each.troops, 0)
-  const spareAt = (base: BaseState): number => spareMen(world, base)
+  const spareAt = (base: BaseState): number => spareMen(state, world, base)
   const bound = new Set(state.taskForces.flatMap(taskForce => (taskForce.side === side && taskForce.mission?.kind === 'retire' && taskForce.name.startsWith('Transports for') ? [taskForce.mission.base] : [])))
   // The staging bases, and which of them are short of ships.
   const staging = new Set<BaseState>()

@@ -627,6 +627,14 @@ Tests: a base with supplies flies and its supplies fall by the flight's draw; a 
 with the reason and accepts a landing; a carrier's flight draws nothing from any base; fuel oil no longer falls
 with aircraft on the field.
 
+**As measured** (8 June 1942, seed 1, 300 days). With stores as they were, squadrons at bases had nothing to fly on for
+7.8% of their days (Allies) and 2.7% (Japan), but at Guadalcanal for 87% and at Midway for 20%. The cause was not the
+number of convoys. An anchorage's dump held 2,250 tons whatever flew from it, what a convoy brought above that was
+lost, and the staff reckoned a base's wants by its men alone. So a base now has room for sixty days of what its men and
+aircraft use, and half as much again, and the staff asks for that (`keptFor`, `suppliesRoom`). An anchorage with aircraft
+and no garrison, which the staff never supplied at all, is now supplied too. The same war then has 0.7% (all at Guadalcanal,
+17% of the squadrons' days there) and none, inside the one in ten asked for, so the step stays.
+
 ### 4.7 Fields built by date
 
 Files: `land/fields.ts` (`dayOfFields`, called from `dayOfSupply` in place of the building block at
@@ -817,33 +825,33 @@ data's shape is 5.5.
 | `BREAK_OFF` | 0.12 | 4.0 |
 
 Predicted against recorded days, the war's own orders and day of fighting played alone on each base's ground, a mean of
-10 seeds (`node scripts/fightBench.ts`). The end is taken as the garrison down to 3 per cent. The strengths and dates
+10 seeds (`node scripts/fightBench.ts`), with all the fire from the sea that is any use (4.10). The end is taken as the garrison down to 3 per cent. The strengths and dates
 are Wikipedia's for each battle, opened 22 December 2026. Six were used for the fitting; the rest are the check.
 
 | Fight | Ground | Predicted | Recorded | Base falls on day | Attackers lost | Use |
 | --- | --- | --- | --- | --- | --- | --- |
-| Attu | broken | 11.8 | 19 | 1.0 | 290 | check |
-| Betio | islet, prepared | 8.5 | 3.2 | 7.7 | 1,841 | fitted |
-| Biak | broken, prepared | not in 200 | 83 | never | 4,652 | check |
-| Buna | broken, prepared | 43.7 | 67 | 1.0 | 4,580 | fitted |
-| Eniwetok | islet | 7.1 | 6 | 6.5 | 913 | check |
-| Guam, 1944 | broken | 22.1 | 20 | 1.0 | 3,877 | check |
-| Iwo Jima | broken, prepared | 43.7 | 36 | 1.0 | 15,899 | fitted |
-| Kwajalein | islet | 4.3 | 4 | 3.5 | 574 | fitted |
-| Makin | islet | 2.5 | 3.5 | 2.1 | 57 | check |
-| Noemfoor | broken | 13.3 | 60 | 1.0 | 258 | check |
-| Okinawa | broken, prepared | not in 200 | 82 | 4.1 | 133,216 | check |
-| Peleliu | broken, prepared | 78.9 | 73 | 1.0 | 16,149 | check |
-| Saipan | broken | 30.5 | 24 | 1.0 | 8,361 | fitted |
-| Tarakan, 1945 | broken | 9.6 | 52 | 1.0 | 201 | check |
-| Tinian | open | 7.9 | 8.5 | 1.0 | 1,306 | fitted |
-| Tulagi | islet, prepared | 3.8 | 2.5 | 3.2 | 352 | check |
+| Attu | broken | 11.2 | 19 | 1.0 | 281 | check |
+| Betio | islet, prepared | 8.3 | 3.2 | 6.7 | 1,797 | fitted |
+| Biak | broken, prepared | not in 200 | 83 | never | 9,173 | check |
+| Buna | broken, prepared | 40.4 | 67 | 1.0 | 4,137 | fitted |
+| Eniwetok | islet | 7.0 | 6 | 5.7 | 896 | check |
+| Guam, 1944 | broken | 21.4 | 20 | 1.0 | 3,694 | check |
+| Iwo Jima | broken, prepared | 40.5 | 36 | 1.0 | 14,406 | fitted |
+| Kwajalein | islet | 4.1 | 4 | 2.5 | 566 | fitted |
+| Makin | islet | 2.4 | 3.5 | 1.8 | 56 | check |
+| Noemfoor | broken | 12.9 | 60 | 1.0 | 250 | check |
+| Okinawa | broken, prepared | not in 200 | 82 | 3.7 | 162,639 | check |
+| Peleliu | broken, prepared | 58.2 | 73 | 1.0 | 10,252 | check |
+| Saipan | broken | 29.0 | 24 | 1.0 | 7,856 | fitted |
+| Tarakan, 1945 | broken | 9.3 | 52 | 1.0 | 196 | check |
+| Tinian | open | 7.8 | 8.5 | 1.0 | 1,280 | fitted |
+| Tulagi | islet, prepared | 3.8 | 2.5 | 3.2 | 347 | check |
 
 What the check shows. Six of the ten checks come within a factor of two (Attu, Eniwetok, Guam, Makin, Peleliu and
 Tulagi). Four don't, and nothing was bent to hide it; the first of the fitted ones is off as well:
 
 - **Okinawa and Biak never end.** Works at three times their number and half the losses are too much for a garrison
-  nearly as large as the force attacking it: the attackers wear themselves out (133,000 at Okinawa against some 50,000
+  nearly as large as the force attacking it: the attackers wear themselves out (163,000 at Okinawa against some 50,000
   in history). Both were reinforced in history and here are not.
 - **Noemfoor and Tarakan are far too quick** (13 days for 60, 10 for 52). The recorded days are mostly hunting down a
   few hundred men in the jungle after the airfield was won, which the game has as one pace for the whole fight.
@@ -1359,7 +1367,7 @@ One thing to try and not to keep without the user: `DUG_IN` at 3 for a garrison 
 - **Which field an aircraft is on.** Damage and room are the base's, not the field's.
 - **The staff's use of what is new**: shelling guns and men before a landing, raids on guns, stores and men, and
   barges (6.1).
-- **Fields history never built**, mending ports, wharves and how fast a harbour unloads.
+- **Fields history never built**, and ports mended, or worked up to unload faster than their data says.
 - **Engineers as a kind of troops.** Any 500 men build and mend.
 - **Guns that arrive late because the base was taken late** (4.1), and guns captured where the record has none for
   the captor.
@@ -1390,6 +1398,10 @@ All Claude's.
 14. Barges carry men at the player's order; no staff rule sends them yet.
 15. Nothing of an enemy base's guns or fields is shown beyond what messages and the staff's estimate say.
 16. Raids gain three targets (guns, stores, troops) that the air staff does not yet choose.
+17. A harbour with no rate on record unloads 2,500 tons a day by lighter, a fleet base 10,000 at wharves and an anchorage
+    1,200 over its beach; men and oil go by the kind alone (4.9).
+18. A base has room for sixty days of what its men and aircraft use, and half as much again (4.6).
+19. A field's stores are one figure: food, bombs and petrol run out together.
 
 ## 13. Sources
 
