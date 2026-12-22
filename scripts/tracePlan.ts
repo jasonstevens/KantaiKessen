@@ -1744,6 +1744,23 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  otori: {
+    // The Navy Technical Department's general arrangement of the Otori class (1/200), as the National Diet Library's
+    // microfilm has it (pid 14054474, frame 271; public domain): turned dark on white, levelled, the upper plan and
+    // the profile cut out in the same columns, everything outside her painted out. A line drawing.
+    file: 'otori-ndl-1937.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 356,
+    profile: { file: 'otori-ndl-1937-profile.png', waterlineLengthFt: 290.4, deck: 8, waterline: 1078 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   'oyodo-1944': {
     // NH 86298 (Naval History and Heritage Command, on Wikimedia Commons; public domain): a line drawing of her plan
     // and profile in her fit of 1944 (the short catapult, twelve triple 25 mm). The photograph turned 0.33 degrees level, the plan and the profile cut to the same
