@@ -36,8 +36,8 @@ export interface AirBench {
   known?: { side: Side; force: string; hoursOld: number }[]
   /** Changes of speed a force made on the day, by name, so many hours after the opening. */
   speeds?: { force: string; hours: number; knots: number }[]
-  /** Reports a side was given in the day by aircraft that are not in the bench: a force of the other side's, where it is so many hours after the opening, its ships made out and its course and speed told. */
-  reports?: { side: Side; force: string; hours: number }[]
+  /** Reports a side was given in the day by aircraft that are not in the bench, or that made it otherwise there: a force of the other side's, where it is so many hours after the opening, its ships made out and its course and speed told. With `count`, no more than that so many ships were there. */
+  reports?: { side: Side; force: string; hours: number; count?: number }[]
   /** The dawn search a force flew where its lines are recorded, in place of its staff's: which ship's aircraft, on what bearing and how far, and the degrees to the next line. */
   searches?: { force: string; apart: number; lines: { shipId: string; aircraft: string; bearing: number; rangeNmi: number }[] }[]
   /** Strikes already ordered when it opens: each home's squadrons by name with how many go, and where. */
@@ -204,6 +204,10 @@ export const AIR_BENCHES: Record<string, AirBench> = {
         { shipId: 'haruna', aircraft: 'e8n2', bearing: 31, rangeNmi: 150 },
       ],
     }],
+    // What Tone's aircraft on the fourth line told Nagumo, by his record: ten ships at 07:28, on which he ordered his
+    // aircraft made ready for "enemy fleet units" at 07:45, and "what appears to be a carrier" at 08:20. It had five
+    // cruisers with it, which was nearer Task Force 16 than 17 (judgement). Our own aircraft on that line sees them an hour later.
+    reports: [{ side: 'japan', force: 'Task Force 16', hours: 3.25, count: 10 }, { side: 'japan', force: 'Task Force 16', hours: 3.83 }],
     opening: [
       { home: { shipId: 'akagi' }, side: 'japan', squadrons: [['Akagi bomber unit', 18], ['Akagi fighter unit', 9]], target: { baseId: 'midway', what: 'airfield', position: MIDWAY } },
       { home: { shipId: 'kaga' }, side: 'japan', squadrons: [['Kaga bomber unit', 18], ['Kaga fighter unit', 9]], target: { baseId: 'midway', what: 'airfield', position: MIDWAY } },
@@ -361,7 +365,7 @@ export function causeOf(ship: ShipState, tally: TorpedoTally): LossCause {
 }
 
 /** A side is given a report of a force: its ships by type, where it is, its course and its speed. */
-function report(world: World, state: SimState, side: Side, force: string): void {
+function report(world: World, state: SimState, { side, force, count }: NonNullable<AirBench['reports']>[number]): void {
   const taskForce = state.taskForces.find(candidate => candidate.name === force)
   // Sunk, or gone in with another.
   if (!taskForce) return
@@ -370,8 +374,10 @@ function report(world: World, state: SimState, side: Side, force: string): void 
     const type = world.data.classes[shipRecord(world.data, id)?.class ?? '']?.type
     if (type) types[type] = (types[type] ?? 0) + 1
   }
-  const seen = { level: 'classified' as const, by: 'aircraft' as const, lastSeen: state.time, position: { ...taskForce.position }, heading: taskForce.heading, speedKnots: taskForce.speedKnots, estimate: { count: taskForce.shipIds.length, types } }
+  const seen = { level: count === undefined ? 'classified' as const : 'detected' as const, by: 'aircraft' as const, lastSeen: state.time, position: { ...taskForce.position }, heading: taskForce.heading, speedKnots: taskForce.speedKnots, estimate: count === undefined ? { count: taskForce.shipIds.length, types } : { count } }
   const known = state.contacts.find(contact => contact.side === side && contact.taskForceId === taskForce.id)
+  // A word of ships there adds nothing to what is known of them already.
+  if (known && count !== undefined && known.estimate.types) return
   if (known) Object.assign(known, seen)
   else state.contacts.push({ id: state.nextId++, side, taskForceId: taskForce.id, firstSeen: state.time, held: false, ...seen })
 }
@@ -386,7 +392,7 @@ export function runAirBench(world: World, state: SimState, bench: AirBench, watc
   const tallies = new Map(state.ships.filter(ship => isCarrier(world, ship.id)).map(ship => [ship, { hits: 0, air: 0, ships: 0, submarines: 0 }]))
   while (state.time < ends) {
     for (let next = due[0]; next && opened + next.hours * 3600 <= state.time; next = due[0]) {
-      report(world, state, next.side, next.force)
+      report(world, state, next)
       due.shift()
     }
     for (const change of bench.speeds ?? []) {
