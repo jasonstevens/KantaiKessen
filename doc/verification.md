@@ -47,7 +47,7 @@ Where they still depart from the nights:
 
 - **The night actions off Guadalcanal are now too mild for the Allies**: three ships lost on the first night for five,
   under one on the second for three. Kirishima lives through the second in most seeds; Washington, at 7,000 to 8,000
-  yards and with a radar that lays her guns, hits with about one 16-inch shell in twenty, for two or three
+  yards and with a radar that lays her guns, hits with about one 16-inch shell in thirty, for about two
   hits a seed, where she made 8 to 20 on the night (Wikipedia, "Naval Battle of Guadalcanal").
 - **The first night** still has too many torpedo hits on Japan's ships (8.3), and Kirishima is lost in a third of seeds. The
   American torpedoes of 1942 failed more often than their two recorded faults make them.
