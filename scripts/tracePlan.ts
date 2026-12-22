@@ -981,6 +981,34 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  // K X's builder's plan from above, joined from the archive's three photographs by the lines they share, in
+  // register by points along its centre line. Heights are read by hand off the outside view.
+  'k-viii': {
+    file: 'k-viii-nlna-1924.png',
+    centre: 135,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
+  // K XIII's builder's plan from above, joined from the archive's three photographs by the lines they share, in
+  // register by points along its centre line. Heights are read by hand off the outside view.
+  'k-xi': {
+    file: 'k-xi-nlna-1925.png',
+    centre: 135,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
   // K XIV, K XV and K XVI's builder's plan from above, joined from the archive's three photographs by the lines they
   // share, in register by four points on its centre line, which bends a little in the scans. Heights are read by
   // hand off the side view.
