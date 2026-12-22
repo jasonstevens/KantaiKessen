@@ -18,13 +18,13 @@ export const GIRDER_CUT = 0.6
 /** She breaks at once never with this much gone, always with this much more: Hambleton held at 0.71 and Bristol didn't, La Vallette held at 0.63 and Akizuki at 0.70, Hamakaze broke at 0.82. */
 const BREAKS_FROM = 0.67
 const BREAKS_OVER = 0.2
+/** The chance in an hour that a ship with 0.8 gone breaks as she works, less with less and none at 0.6: Akizuki, Hambleton, La Vallette, Naka and Yubari went days and never did. */
+const GIRDER_HAZARD = 0.01
 /**
- * The chance in an hour that a ship with 0.8 gone breaks as she works, less with less and none at 0.6. Small ships with more than two spaces
- * flooded broke twice in some six hours of it (Beatty and Fechteler), larger ones with three once in twenty-five (Strong, Meredith, Wadleigh);
- * with fewer, Hambleton, La Vallette, Naka and Yubari never did.
+ * With more machinery spaces flooded than her size bears, so many times that. Small ships with more than two flooded broke twice in some six hours of
+ * it (Beatty and Fechteler), which is oftener still.
  */
-const GIRDER_HAZARD = 0.02
-const OVERLOADED = 10
+const OVERLOADED = 20
 const HEAVY_WEATHER = 3
 const DRIVEN = 2
 const AT_REST = 0.25
