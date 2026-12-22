@@ -29,11 +29,11 @@ function base(id: string, nmi: number, more: Partial<BaseView> = {}): BaseView {
 }
 
 describe('a strike\'s targets', () => {
-  it('lists contacts and enemy airfields within 1,000 miles, nearest first, contacts before bases', () => {
+  it('lists contacts and enemy bases within 1,000 miles, nearest first, contacts before bases', () => {
     const targets = strikeTargets([contact(7, 400), contact(8, 200), contact(9, 1200)], [base('midway', 240), base('ours', 100, { side: 'japan' }), base('far', 1100)], 'japan', AT, NOW, PACE)
     expect(targets.map(target => target.key)).toEqual(['contact:8', 'contact:7', 'base:midway'])
-    expect(targets[2]!.parts).toEqual(['airfield', 'ships'])
-    expect(strikeTargets([], [base('balboa', 300, { canal: {} })], 'japan', AT, NOW, PACE)[0]!.parts).toEqual(['airfield', 'ships', 'locks'])
+    expect(targets[2]!.parts).toEqual(['airfield', 'ships', 'guns', 'stores', 'troops'])
+    expect(strikeTargets([], [base('balboa', 300, { canal: {} })], 'japan', AT, NOW, PACE)[0]!.parts).toEqual(['airfield', 'ships', 'locks', 'guns', 'stores', 'troops'])
   })
 
   it('judges a moving contact where it will be when the strike arrives', () => {

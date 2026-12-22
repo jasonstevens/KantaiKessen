@@ -5351,6 +5351,7 @@ button.what-if-toggle.chosen {
 }
 
 /* The orders to men ashore: three buttons, always there and each its own size whichever is pressed. */
+.bombard-targets,
 .land-orders {
   display: flex;
   flex-wrap: wrap;

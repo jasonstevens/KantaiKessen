@@ -11,6 +11,12 @@ import { OFF_BASE_NMI, STARVING, addTroops, menOf, roomOf, settleCargo, strength
 import type { BaseState, SimState, Troops, World } from '../state.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
 import { distanceNmi } from '../world/geometry.ts'
+import { effectOf, working } from '../combat/bombard.ts'
+import { reachYards } from '../combat/gunnery.ts'
+import { yardsOff } from '../combat/shore.ts'
+import { inBattle } from '../logistics/convoy.ts'
+import { lightAt } from '../world/sky.ts'
+import { lose, shellTroops, supportAgainst } from './targets.ts'
 import { PACE, PREPARED, SHELTERED, hasCountry, hasWorks } from './ground.ts'
 
 /**
@@ -50,10 +56,9 @@ const FALLS = 0.5
 const FELL_BACK_DAYS = 14
 /** Where neither side attacks, patrols and shelling cost each this share of the other's strength. */
 const QUIET_LOSS = 0.002
-/** What being dug in, being out of supplies and having ships offshore do to a side's strength. */
+/** What being dug in and being out of supplies do to a side's strength; and how near a base ships lie to help. */
 const DUG_IN = 1.5
 const UNSUPPLIED = 0.5
-const SHIPS_OFFSHORE = 1.25
 const SUPPORT_NMI = 15
 const GUNFIRE: ReadonlySet<ShipType> = new Set(['battlecruiser', 'battleship', 'destroyer', 'heavyCruiser', 'lightCruiser'])
 
@@ -75,15 +80,6 @@ export function orderLanding(state: SimState, world: World, taskForce: TaskForce
   tell(state, { side: taskForce.side, kind: 'landingBegun', baseId, taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...record.position }, detail: `${men > 0 ? `${men.toLocaleString('en-GB')} men` : 'Stores'} are going ashore from ${taskForce.name}.` })
   if (!own && men > 0) tell(state, { side: base.side, kind: 'landingBegun', baseId, position: { ...record.position }, detail: 'the enemy is landing.' })
   return undefined
-}
-
-/** Takes men off a list of troops, each formation in its share, and drops those with none left. Returns the list. */
-function lose(troops: Troops[], men: number): Troops[] {
-  const all = menOf(troops)
-  if (all <= 0) return []
-  const share = Math.max(0, 1 - men / all)
-  for (const each of troops) each.men = Math.floor(each.men * share)
-  return troops.filter(each => each.men > 0)
 }
 
 /**
@@ -126,6 +122,7 @@ export function capture(state: SimState, world: World, base: BaseState, to: Side
   // The loser's guns are gone with the place; the winner has those the record gives his side there (`guns.ts`).
   delete base.batteries
   delete base.firedOn
+  delete base.fire
   base.lostAt = { ...base.lostAt, [from]: state.time }
   base.garrison = troops.filter(each => each.men > 0)
   const carried = Math.min(base.suppliesTons, menOf(survivors) * TONS_PER_MAN * FELL_BACK_DAYS)
@@ -219,7 +216,7 @@ export function hourOfLandings(state: SimState, world: World): void {
     base.landedOn = state.time
     const already = menOf(base.ashore.troops)
     const coming = menOf(wave)
-    const fire = (BEACH_FIRE * defenders) / Math.max(1, already + coming)
+    const fire = (BEACH_FIRE * defenders) / Math.max(1, already + coming) / supportAgainst(base, base.side)
     const luck = 0.5 + nextRandom(state.random, state.seed, 'land')
     const ride = reef ? Math.min(coming, riding) : coming
     const inCraft = Math.min(WORST_WAVE_LOSS, fire) * luck
@@ -234,11 +231,46 @@ export function hourOfLandings(state: SimState, world: World): void {
   }
 }
 
-function shipsOffshore(state: SimState, world: World, base: BaseState, side: Side): boolean {
-  const record = world.data.bases[base.id]
-  if (!record) return false
+/** A ship lying off gives this share of the rounds she has left to the fight ashore in a day, an hour's share each hour of daylight. */
+const SUPPORT_SHARE = 0.05
+const SUPPORT_HOURS = 12
+
+/**
+ * Once an hour of daylight: warships lying off a base where their side's men are fighting fire on the enemy's, out of
+ * their magazines, without being told to. Their fire is spotted from the shore, so it is aimed at any range they reach.
+ */
+export function hourOfSupport(state: SimState, world: World): void {
+  const { data } = world
   const index = shipsById(state)
-  return state.taskForces.some(taskForce => taskForce.side === side && distanceNmi(taskForce.position, record.position) <= SUPPORT_NMI && taskForce.shipIds.some(id => !index.get(id)?.sunk && GUNFIRE.has(classOf(world.data, id)?.type as ShipType)))
+  for (const base of state.bases) {
+    const at = data.bases[base.id]?.position
+    if (!base.ashore || !at) continue
+    const near = state.taskForces.filter(taskForce => !taskForce.bombarding && !taskForce.submerged && distanceNmi(taskForce.position, at) <= SUPPORT_NMI && !inBattle(state, taskForce.id))
+    if (near.length === 0 || lightAt(state.time, at).daylight < 0.5) continue
+    for (const taskForce of near) {
+      const yards = yardsOff(world, base.id, taskForce.position)
+      const enemy: Side = taskForce.side === 'allies' ? 'japan' : 'allies'
+      for (const id of taskForce.shipIds) {
+        const ship = index.get(id)
+        const able = ship && GUNFIRE.has(classOf(data, id)?.type as ShipType) ? working(world, ship) : undefined
+        if (!ship || !able) continue
+        const rounds = [...able.rounds]
+        let effect = 0
+        for (const turret of able.turrets) {
+          const mount = able.shipClass.main[turret]
+          const table = mount && data.rangeTables[mount.gun]
+          if (!mount || !table || reachYards(table, mount.maxElevationDegrees) < yards) continue
+          const share = ((rounds[turret] as number) * SUPPORT_SHARE) / SUPPORT_HOURS
+          const fired = Math.min(rounds[turret] as number, Math.floor(share) + (nextRandom(state.random, state.seed, 'shore') < share % 1 ? 1 : 0))
+          rounds[turret]! -= fired
+          effect += fired * mount.barrels * effectOf(data, mount.gun)
+        }
+        if (effect <= 0) continue
+        ship.rounds = rounds
+        shellTroops(base, enemy, effect, 1)
+      }
+    }
+  }
 }
 
 /** What a side's men are worth on a day's fighting there, and what weighed on it. */
@@ -250,7 +282,8 @@ interface Fight {
   /** The share of their losses that reaches them. */
   open: number
   fed: boolean
-  helped: boolean
+  /** What fire from ships and aircraft on the men it faces is worth to it. */
+  support: number
 }
 
 /** One side's men in the day's fight at a base: dug in, and in any works prepared there, while they hold and the other attacks. */
@@ -268,15 +301,15 @@ function fightOf(state: SimState, world: World, base: BaseState, side: Side, tro
     dugIn: works ? PREPARED : dug ? DUG_IN : 1,
     open: works && hasCountry(record) ? SHELTERED : 1,
     fed,
-    helped: shipsOffshore(state, world, base, side),
+    support: supportAgainst(base, side === 'allies' ? 'japan' : 'allies'),
   }
 }
 
-const worth = (fight: Fight): number => fight.men * fight.dugIn * (fight.helped ? SHIPS_OFFSHORE : 1)
+const worth = (fight: Fight): number => fight.men * fight.dugIn * fight.support
 
 /**
  * What weighed on the fight ashore, told to one side (`doc/help.md`, "Why? lines"): men dug in, either side short of
- * supplies, and either side's warships within reach of the beach.
+ * supplies, and fire from either side's ships and aircraft.
  */
 function factorsOf(base: BaseState, fights: readonly Fight[], to: Side): string {
   const whose = (fight: Fight, thing?: string): string => `${fight.side === to ? 'Our' : "The enemy's"} ${thing ?? (fight.side === base.side ? 'garrison' : 'troops ashore')}`
@@ -285,7 +318,7 @@ function factorsOf(base: BaseState, fights: readonly Fight[], to: Side): string 
     ...fights.filter(fight => fight.dugIn === DUG_IN).map(fight => `${whose(fight)} ${are(fight)} dug in (×${DUG_IN}).`),
     ...fights.filter(fight => fight.dugIn === PREPARED).map(fight => `${whose(fight)} held prepared works (×${PREPARED}).`),
     ...fights.filter(fight => !fight.fed).map(fight => `${whose(fight)} ${are(fight)} short of supplies (×${UNSUPPLIED}).`),
-    ...fights.filter(fight => fight.helped).map(fight => `${whose(fight, 'warships')} lay within ${SUPPORT_NMI} miles of the beach (×${SHIPS_OFFSHORE}).`),
+    ...fights.filter(fight => fight.support >= 1.01).map(fight => `${whose(fight, 'ships and aircraft')} fired on the men they faced (×${fight.support.toFixed(2)}).`),
   ].join(' ')
 }
 
@@ -293,7 +326,10 @@ function factorsOf(base: BaseState, fights: readonly Fight[], to: Side): string 
 export function dayOfLand(state: SimState, world: World): void {
   for (const base of state.bases) {
     const ashore = base.ashore
-    if (!ashore) continue
+    if (!ashore) {
+      delete base.fire
+      continue
+    }
     const record = world.data.bases[base.id]
     const position = { ...(record?.position ?? { lat: 0, lon: 0 }) }
     const attackers = menOf(ashore.troops)
@@ -313,6 +349,7 @@ export function dayOfLand(state: SimState, world: World): void {
     const roll = (): number => 0.75 + 0.5 * nextRandom(state.random, state.seed, 'land')
     const landed = fightOf(state, world, base, ashore.side, ashore.troops, fed)
     const garrison = fightOf(state, world, base, base.side, base.garrison, base.suppliesTons > 0)
+    delete base.fire
     // The side that holds while the other attacks is dug in; where both attack, or neither, no one is the better for it.
     const loss = ashore.attacks || base.defence?.attacks ? DAILY_LOSS * PACE[record?.ground.kind ?? 'open'] : QUIET_LOSS
     base.garrison = lose(base.garrison, worth(landed) * loss * garrison.open * roll())

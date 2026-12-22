@@ -17,7 +17,7 @@ import { DETECT_EVERY_SECONDS, detect } from './detect/contacts.ts'
 import { tell } from './detect/messages.ts'
 import { hourOfBombardments } from './combat/bombard.ts'
 import { hourOfShoreWatch, minuteOfShore } from './combat/shore.ts'
-import { dayOfLand, hourOfLandings } from './land/invasion.ts'
+import { dayOfLand, hourOfLandings, hourOfSupport } from './land/invasion.ts'
 import { hourOfCanal } from './logistics/canal.ts'
 import { hourOfAtSea } from './logistics/atSea.ts'
 import { dayOfConvoys, hourOfConvoys } from './logistics/convoy.ts'
@@ -90,6 +90,7 @@ function theatre(state: SimState, world: World): void {
     hourOfEstimates(state, world)
     hourOfLandings(state, world)
     hourOfBombardments(state, world)
+    hourOfSupport(state, world)
     hourOfFlotillas(state, world)
     hourOfAdmirals(state, world)
     hourOfFleets(state, world)

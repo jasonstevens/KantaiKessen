@@ -558,7 +558,7 @@ export function App() {
                   side={view.side}
                   bases={view.bases}
                   flotillas={view.flotillas.filter(flotilla => flotilla.own && flotilla.taskForceId === selected.id)}
-                  onBombard={(baseId, stop) => sim.send({ type: 'OrderBombardment', taskForceId: selected.id, baseId, ...(stop && { stop }) })}
+                  onBombard={(baseId, what, stop) => sim.send({ type: 'OrderBombardment', taskForceId: selected.id, baseId, what, ...(stop && { stop }) })}
                   onLand={baseId => sim.send({ type: 'Land', taskForceId: selected.id, base: baseId })}
                   onPatrol={patrol => sim.send({ type: 'SetPatrol', taskForceId: selected.id, patrol })}
                 />
@@ -570,7 +570,7 @@ export function App() {
                   side={view.side}
                   bases={view.bases}
                   flotillas={view.flotillas.filter(flotilla => flotilla.own && flotilla.taskForceId === selected.id)}
-                  onBombard={(baseId, stop) => sim.send({ type: 'OrderBombardment', taskForceId: selected.id, baseId, ...(stop && { stop }) })}
+                  onBombard={(baseId, what, stop) => sim.send({ type: 'OrderBombardment', taskForceId: selected.id, baseId, what, ...(stop && { stop }) })}
                   onLand={baseId => sim.send({ type: 'Land', taskForceId: selected.id, base: baseId })}
                   onPatrol={patrol => sim.send({ type: 'SetPatrol', taskForceId: selected.id, patrol })}
                 />

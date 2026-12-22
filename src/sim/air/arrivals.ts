@@ -4,6 +4,7 @@ import { hasStrip } from '../land/fields.ts'
 import type { AirUnit } from '../data/schema.ts'
 import type { SimState, World } from '../state.ts'
 import { committed, fromWater } from './squadrons.ts'
+import { pressed } from '../land/targets.ts'
 
 /**
  * Air units that come into the theatre during the war (`doc/simulation/air.md`, "Air units that arrive"). Each
@@ -22,7 +23,7 @@ export function dayOfAirArrivals(state: SimState, world: World): void {
     const aircraft = data.aircraft[unit.aircraft]
     const record = data.bases[unit.base]
     const base = state.bases.find(each => each.id === unit.base)
-    if (!aircraft || !record || !base || base.side !== sideOf(unit.navy) || base.ashore) continue
+    if (!aircraft || !record || !base || base.side !== sideOf(unit.navy) || pressed(world.data, base)) continue
     if (!(fromWater(aircraft) ? record.airfield?.seaplanes : hasStrip(base))) continue
     ;(state.airUnitsIn ??= []).push(id)
     const { count, taken, kept } = gather(state, world, unit)

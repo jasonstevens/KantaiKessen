@@ -307,7 +307,7 @@ export function dayOfSupply(state: SimState, world: World): void {
       if (Math.floor(state.time / SECONDS_PER_DAY) % 10 === 0) tell(state, { side: base.side, kind: 'storesLow', baseId: base.id, position: { ...record.position } })
     }
     base.suppliesTons = Math.max(0, base.suppliesTons - need)
-    dayOfFields(state, record, base)
+    dayOfFields(state, data, record, base)
     dayOfGuns(world, base, state.time)
   }
   arrivals(state, data)

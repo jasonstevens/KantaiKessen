@@ -8,6 +8,7 @@ import type { Side, TaskForce } from '../unit/taskForce.ts'
 import type { Position } from '../world/geometry.ts'
 import { flyingWeather, weatherAt } from '../world/weather.ts'
 import type { Flight, FlightPhase, Home, Squadron } from './types.ts'
+import { pressed } from '../land/targets.ts'
 
 /** How much better or worse than a trained crew one of each experience flies, fights and bombs. */
 export const EXPERIENCE_FACTOR: Record<Experience, number> = { green: 0.7, trained: 1, veteran: 1.3 }
@@ -180,6 +181,7 @@ export function cannotOperate(state: SimState, world: World, info: HomeInfo, air
     if (fromWater(aircraft)) return info.record.airfield?.seaplanes || tended(state, world, info.base.id, info.side) ? undefined : 'Seaplanes can\'t work from there without a tender.'
     if (!info.record.airfield) return 'There is no airfield there.'
     if (!hasStrip(info.base)) return 'There is no airfield for land aircraft there.'
+    if (!landing && pressed(world.data, info.base)) return 'The enemy is on the field.'
     return !landing && (info.base.airfieldDamage ?? 0) >= 0.5 ? 'The airfield is out of action.' : undefined
   }
   if (!info.taskForce) return 'She is in port.'

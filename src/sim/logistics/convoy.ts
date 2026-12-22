@@ -14,6 +14,7 @@ import { capacityOf, dock, joinCargo, menOf, settleCargo, unload } from './suppl
 import { shipRecord } from '../data/ships.ts'
 import { heldByDisabled } from '../combat/disabled.ts'
 import { markSubmarines } from '../combat/submarine.ts'
+import { pressed } from '../land/targets.ts'
 
 /**
  * Task forces as they leave and enter port with merchant ships and cargo, and the convoys each side's staff runs
@@ -114,7 +115,7 @@ export function formTaskForce(state: SimState, world: World, side: Side, baseId:
   const units = (loading.units ?? []).map(unitId => base.garrison.find(each => each.unitId === unitId))
   if (units.some(unit => !unit)) return 'Those troops are not all at that base.'
   if (new Set(units).size !== units.length || new Set(flotillas).size !== flotillas.length) return 'The same troops or flotilla were named twice.'
-  if (base.ashore && units.length > 0) return 'Troops can\'t be taken off while the enemy is ashore.'
+  if (pressed(world.data, base) && units.length > 0) return 'Troops can\'t be taken off while the enemy is ashore.'
 
   const all = [...ships]
   for (const [classId, count] of merchants) {

@@ -31,7 +31,7 @@ function scene(fields: Fields | undefined, { opens = '1942-07-01', men = 0, owne
 function until(state: SimState, record: Base, base: BaseState, date: string): void {
   while (state.time < timeOfDate(date)) {
     state.time += SECONDS_PER_DAY
-    dayOfFields(state, record, base)
+    dayOfFields(state, loaded.data, record, base)
   }
 }
 

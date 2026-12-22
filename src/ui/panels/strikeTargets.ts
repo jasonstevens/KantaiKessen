@@ -1,5 +1,6 @@
 import { type StrikePace, strikeAim, tooOldToStrike, trackOf } from '../../sim/air/aim.ts'
 import type { Home } from '../../sim/air/types.ts'
+import type { BaseTarget } from '../../sim/land/targets.ts'
 import type { Side } from '../../sim/unit/taskForce.ts'
 import { deckSeconds, type DeckRates } from '../../sim/air/flights.ts'
 import type { AirOrderView, BaseView, ContactView, SquadronView } from '../../sim/view.ts'
@@ -13,13 +14,10 @@ import { shortAircraft } from './airLabels.ts'
  * (`doc/interface.md`, "Choosing a strike's target"). Pure, so it is tested without a page.
  */
 
-/** What of a base a strike attacks. One per line, in name order. */
-export type BasePart =
-  | 'airfield'
-  | 'locks'
-  | 'ships'
+/** What of a base a strike attacks. */
+export type BasePart = BaseTarget
 
-export const PART_LABELS: Record<BasePart, string> = { airfield: 'Airfield', locks: 'Canal locks', ships: 'Harbour' }
+export const PART_LABELS: Record<BasePart, string> = { airfield: 'Airfield', guns: 'Guns', locks: 'Canal locks', ships: 'Harbour', stores: 'Stores', troops: 'Troops' }
 
 /** How far off a target is listed at all: past this it is no strike's business. */
 export const LISTED_NMI = 1000
@@ -119,7 +117,7 @@ export function strikeTargets(contacts: readonly ContactView[], bases: readonly 
       parts: [],
     }
   })
-  const fromBases = bases.filter(base => base.side !== side && base.airfield).map((base): StrikeTarget => ({
+  const fromBases = bases.filter(base => base.side !== side || base.ashore).map((base): StrikeTarget => ({
     key: `base:${base.id}`,
     kind: 'base',
     baseId: base.id,
@@ -132,7 +130,8 @@ export function strikeTargets(contacts: readonly ContactView[], bases: readonly 
     held: true,
     ageSeconds: 0,
     tooOld: false,
-    parts: ['airfield', 'ships', ...(base.canal ? ['locks' as const] : [])],
+    // On a base of the side's own, only the enemy's men ashore.
+    parts: base.side === side ? ['troops'] : [...(base.airfield ? ['airfield' as const] : []), 'ships', ...(base.canal ? ['locks' as const] : []), 'guns', 'stores', 'troops'],
   }))
   const near = (each: StrikeTarget): boolean => each.nmi <= LISTED_NMI
   const byNmi = (a: StrikeTarget, b: StrikeTarget): number => a.nmi - b.nmi

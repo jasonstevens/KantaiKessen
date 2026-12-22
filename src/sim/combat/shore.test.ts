@@ -61,7 +61,7 @@ describe('coast guns against ships', () => {
     const dark = off(3, { night: true, sighted: false })
     minutes(dark.state, 30)
     expect(dark.base.batteries).toBeUndefined()
-    dark.force.bombarding = { base: 'wake', began: dark.state.time, minutes: 0, rounds: 0, effect: 0, dispersed: false, left: {} }
+    dark.force.bombarding = { base: 'wake', what: 'airfield', began: dark.state.time, minutes: 0, rounds: 0, effect: 0, dispersed: false, left: {} }
     minutes(dark.state, 5)
     expect(dark.base.batteries).toBeDefined()
   })

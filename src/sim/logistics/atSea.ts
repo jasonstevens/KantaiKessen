@@ -6,6 +6,7 @@ import type { FuellingNote, TaskForce } from '../unit/taskForce.ts'
 import { type Position, distanceNmi } from '../world/geometry.ts'
 import { weatherAt } from '../world/weather.ts'
 import { burnTonsPerHour, classOf, inTow, knotsMade, maxSpeedKnots, shipsById } from './fuel.ts'
+import { pressed } from '../land/targets.ts'
 
 /**
  * Fuelling at sea (`doc/simulation/logistics.md`, "Fuel at sea"): from an oiler in company, from a larger ship of the
@@ -100,7 +101,7 @@ export function nearestOilBase(state: SimState, world: World, side: TaskForce['s
   let best: { baseId: string; nmi: number } | undefined
   for (const base of state.bases) {
     const record = world.data.bases[base.id]
-    if (base.side !== side || base.ashore || !record || base.oilTons < OIL_ENOUGH_TONS) continue
+    if (base.side !== side || pressed(world.data, base) || !record || base.oilTons < OIL_ENOUGH_TONS) continue
     const nmi = distanceNmi(at, record.position) * SEA_ALLOWANCE
     if (!best || nmi < best.nmi) best = { baseId: base.id, nmi }
   }

@@ -9,6 +9,7 @@ import { homeInfo, homeKey } from './air/squadrons.ts'
 import { strikeAim, tooOldToStrike } from './air/aim.ts'
 import { resume } from './air/wind.ts'
 import type { FlightPart, Home, Load } from './air/types.ts'
+import type { BaseTarget, ShoreTarget } from './land/targets.ts'
 import { orderLanding } from './land/invasion.ts'
 import { ALONGSIDE_NMI, type Loading, cannotJoin, divideWork, enterPort, formTaskForce, inBattle, joinTaskForces, newTaskForce } from './logistics/convoy.ts'
 import { moveFlotilla } from './logistics/flotilla.ts'
@@ -59,8 +60,8 @@ export type Command =
   | { type: 'Land'; taskForceId: number; base: string }
   | { type: 'LaunchTorpedoes'; taskForceId: number }
   | { type: 'MoveFlotilla'; flotillaId: number; base: string; suppliesTons?: number }
-  | { type: 'OrderBaseAttack'; squadrons: FlightPart[]; baseId: string; what: 'airfield' | 'locks' | 'ships' }
-  | { type: 'OrderBombardment'; taskForceId: number; baseId: string; stop?: true }
+  | { type: 'OrderBaseAttack'; squadrons: FlightPart[]; baseId: string; what: BaseTarget }
+  | { type: 'OrderBombardment'; taskForceId: number; baseId: string; what?: ShoreTarget; stop?: true }
   | { type: 'OrderSearch'; squadronId: number; aircraft: number; fromBearing: number; toBearing: number; rangeNmi: number }
   | { type: 'OrderStrike'; squadrons: FlightPart[]; contactId: number }
   | { type: 'OrderTransfer'; squadrons: FlightPart[]; home: Home }
@@ -320,7 +321,9 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
     case 'OrderBaseAttack': {
       const base = state.bases.find(candidate => candidate.id === command.baseId)
       const record = world.data.bases[command.baseId]
-      if (!base || !record || base.side === side) return refuse('That is not an enemy base.')
+      if (!base || !record) return refuse('No such base.')
+      // At a base of the side's own, only the enemy's men ashore on it.
+      if (base.side === side && (command.what !== 'troops' || !base.ashore)) return refuse('That is not an enemy base.')
       if (command.what === 'locks' && !record.canal) return refuse('There are no locks there.')
       const flights = planStrike(state, world, side, { mission: 'baseAttack', parts: command.squadrons, target: { baseId: command.baseId, what: command.what, position: { ...record.position } } })
       return typeof flights === 'string' ? refuse(flights) : { ok: true }
@@ -328,7 +331,7 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
     case 'OrderBombardment': {
       const taskForce = findTaskForce(state, side, command.taskForceId)
       if (!taskForce) return refuse('No such task force.')
-      if (!command.stop) return done(orderBombardment(state, world, taskForce, command.baseId))
+      if (!command.stop) return done(orderBombardment(state, world, taskForce, command.baseId, command.what))
       endBombardment(state, world, taskForce)
       return { ok: true }
     }

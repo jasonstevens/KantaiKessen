@@ -1,3 +1,4 @@
+import { SHORE_TARGETS, type ShoreTarget } from '../../sim/land/targets.ts'
 import type { Side } from '../../sim/unit/taskForce.ts'
 import type { BaseView, FlotillaView, TaskForceView } from '../../sim/view.ts'
 import { tip } from '../help/tip.ts'
@@ -11,9 +12,23 @@ interface TaskForceLogisticsProps {
   flotillas: readonly FlotillaView[]
   /** Which of it to show: what it carries, on the "Supply" sheet, or what it can be ordered to do with it, on "Orders". */
   part: 'carried' | 'orders'
-  onBombard: (baseId: string, stop?: true) => void
+  onBombard: (baseId: string, what: ShoreTarget, stop?: true) => void
   onLand: (baseId: string) => void
   onPatrol: (patrol: PatrolOrder | null) => void
+}
+
+const SHORE_LABELS: Record<ShoreTarget, { name: string; line: string }> = {
+  airfield: { name: 'Airfield', line: 'Aircraft on the ground are wrecked, the field cratered and some stores burned. Guns of 120 mm or more fire up to 61 rounds each and keep a quarter of what they have. Press again to stop.' },
+  guns: { name: 'Guns', line: 'Coast and anti-aircraft guns are put out, for days or for good. Close in, by day, for aimed fire: beyond three miles it falls away fast. Press again to stop.' },
+  stores: { name: 'Stores', line: 'Supplies and oil are burned in their dumps and tanks. Press again to stop.' },
+  troops: { name: 'Troops', line: 'Men are lost, and the enemy ashore fights the worse for it that day. Close in, by day, for aimed fire. Press again to stop.' },
+}
+
+/** Why ships can't fire at some part of the base they lie off. */
+function cannotFireAt(off: BaseView | undefined, side: Side, what: ShoreTarget): string | undefined {
+  if (!off) return 'It lies off no enemy base.'
+  if (off.side === side) return what === 'troops' ? (off.ashore ? undefined : 'No enemy is ashore there.') : 'The base is yours.'
+  return what === 'airfield' && !off.airfield ? 'There is no airfield there.' : undefined
 }
 
 const tons = (amount: number): string => `${Math.round(amount).toLocaleString('en-GB')} tons`
@@ -27,7 +42,7 @@ export function TaskForceLogistics({ taskForce, side, bases, flotillas, part, on
   const men = taskForce.troops.reduce((sum, troops) => sum + troops.men, 0)
   const submarines = taskForce.submerged !== undefined
   const landable = men > 0 && !taskForce.landing
-  const shellable = off !== undefined && off.side !== side && off.airfield !== undefined && !submarines
+  const shellable = off !== undefined && !submarines
   if (part === 'orders') {
     if (!taskForce.staff && !landable && !submarines && !shellable && !taskForce.bombarding) return null
     return (
@@ -36,9 +51,18 @@ export function TaskForceLogistics({ taskForce, side, bases, flotillas, part, on
         {off && landable && <button type="button" className="primary" onClick={() => onLand(off.id)}>Land troops at {off.name}</button>}
         {(shellable || taskForce.bombarding) && (
           <>
-            <button type="button" aria-pressed={taskForce.bombarding !== undefined} onClick={() => (taskForce.bombarding ? onBombard(taskForce.bombarding.base, true) : off && onBombard(off.id))} {...tip('Bombardment', { line: 'Guns of 120 mm or more fire up to 61 rounds each, in an hour and a half at the most, and keep a quarter of what they have: aircraft on the ground are wrecked, the field cratered and stores burned. Press again to stop.' })}>
-              Bombard the airfield at {taskForce.bombarding ? nameOf(taskForce.bombarding.base) : off?.name}
-            </button>
+            <h4>Bombard {taskForce.bombarding ? nameOf(taskForce.bombarding.base) : off?.name}</h4>
+            <div className="bombard-targets" role="group" aria-label="What to bombard">
+              {SHORE_TARGETS.map(what => {
+                const on = taskForce.bombarding?.what === what
+                const why = on ? undefined : cannotFireAt(off, side, what)
+                return (
+                  <button key={what} type="button" aria-pressed={on} disabled={why !== undefined} {...tip(SHORE_LABELS[what].name, { line: SHORE_LABELS[what].line, ...(why !== undefined && { why }) })} onClick={() => (on ? onBombard(taskForce.bombarding!.base, what, true) : off && onBombard(off.id, what))}>
+                    {SHORE_LABELS[what].name}
+                  </button>
+                )
+              })}
+            </div>
             <p>{taskForce.bombarding ? `${taskForce.bombarding.rounds.toLocaleString('en-GB')} rounds fired in ${Math.round(taskForce.bombarding.minutes)} minutes.` : 'Not firing.'}</p>
           </>
         )}

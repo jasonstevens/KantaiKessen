@@ -5,6 +5,7 @@ import type { SimState, World } from '../state.ts'
 import type { Side } from '../unit/taskForce.ts'
 import { committed, fromWater, homeFields, homeInfo, isReequipping } from './squadrons.ts'
 import type { Squadron } from './types.ts'
+import { pressed } from '../land/targets.ts'
 
 /**
  * Pilots and replacements (`doc/simulation/air.md`). Each side is sent so many aircraft with crews a day, more as
@@ -82,7 +83,7 @@ export function replacementRate(side: Side, time: number): { perDay: number; cre
 function reachable(state: SimState, world: World, squadron: Squadron): boolean {
   const info = homeInfo(state, world, squadron.home)
   if (!info || info.side !== squadron.side) return false
-  if (info.kind === 'base') return info.base.suppliesTons > 0 && !info.base.ashore
+  if (info.kind === 'base') return info.base.suppliesTons > 0 && !pressed(world.data, info.base)
   return info.ship.base !== undefined && !info.ship.laidUp
 }
 

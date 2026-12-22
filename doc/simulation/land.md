@@ -21,8 +21,8 @@ Code in `src/sim/land/invasion.ts`; the order is `Land`. Every rate is a judgeme
 - **The fight ashore** is settled once a day. Each side attacks or holds (22 December 2026, the user's yes to the
   staff design's call 1): the staff decides for each (`src/sim/ai/ashore.ts`), or the player for their own men
   (`SetLandOrders`). Each side's strength is its men; the one that holds while the other attacks counts half as much
-  again for being dug in; a side out of supplies counts half; a side with battleships, cruisers or destroyers
-  within 15 nautical miles counts a quarter more. Each loses 5% of the other's strength on an islet and less on other
+  again for being dug in; a side out of supplies counts half; fire from ships and
+  aircraft on the men it faces makes a side count up to a quarter more ("Fire on a base" below). Each loses 5% of the other's strength on an islet and less on other
   ground ("The ground" below), give or take a quarter, where either attacks, and 0.2% where neither does. A force ashore against a garrison that holds is the fight as it
   always was; two that hold can face each other for months.
 - **At a base of its own** a force lands its men and stores over the beach only where the enemy is ashore there, or the
@@ -94,6 +94,30 @@ Built 22 December 2026 from `bases-design.md`, 4.8 (`hourOfLandings` in `src/sim
   of 125 at Betio 35 still ran by the first night, which the rate is fitted to. Landing ships stay out.
 - Forces landing at one base share what its beach takes from ships' boats, 150 tons an hour.
 - The staff takes tractors along to a base with a reef and leaves them behind otherwise.
+
+## Fire on a base
+
+Built 22 December 2026 from `bases-design.md`, 4.2, 4.4 and 4.10 (`src/sim/land/targets.ts`, `guns.ts`,
+`src/sim/combat/bombard.ts`; the figures are Claude's calls). A bombardment or a raid is sent at one part of a base:
+its airfield, its guns, its stores or its troops, and a raid at its ships or the canal's locks besides. Ships hit
+a field or a dump, which are large, from any range they reach. Guns and men are small: what falls among them goes
+down with the square of the range beyond 6,000 yards, and at night to a quarter. Half of what aircraft drop on guns
+falls where it was meant.
+
+- **Guns.** The effect is shared among the mounts that work. A mount in a turret stands six times what one in a field
+  pit does, one in a casemate three. A quarter of those put out are gone for good; the rest are back in three days, if
+  the base has supplies. Ships fire first at guns that have fired.
+- **Stores.** A unit of effect burns 20 tons of supplies and 20 of oil, never more than half of either at a time.
+- **Troops.** A unit costs a man, never more than a tenth of them in a day, and the day's fire tilts the day's fight
+  by up to a quarter: the most from 0.3 of a unit for each hundred men. It also keeps heads down on a beach as a wave
+  comes in. At a base of one's own only this can be ordered, on the enemy ashore. A quarter of what falls on a field
+  falls among the garrison.
+- **Unasked.** Warships lying within 15 miles of a base where their side's men are fighting give 5% of the main rounds
+  they have left in a day, by daylight. This took the place of a quarter more for being there, whatever they had to
+  fire: empty magazines, or guns that don't reach, are now worth nothing.
+- **The enemy ashore** stops a base's own work (its flying, yard, building, drafts and embarking) only while he is as
+  strong there as its garrison. It was any man of his at all, which with men who fall back inland would have shut a base
+  for months.
 
 ## Airfields
 

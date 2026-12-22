@@ -4,6 +4,7 @@ import type { Base, GameData } from '../data/schema.ts'
 import { tell } from '../detect/messages.ts'
 import { menOf } from '../logistics/supply.ts'
 import type { BaseState, FieldState, SimState, World } from '../state.ts'
+import { pressed } from './targets.ts'
 
 /**
  * A base's airfields (`doc/simulation/land.md`, "Airfields"): which are open, how many aircraft they hold, how their
@@ -144,12 +145,12 @@ function unbuilt(record: Base, base: BaseState, time: SimTime): { field: FieldRe
 }
 
 /** A day's work on a base's fields, by the men it has there. */
-export function dayOfFields(state: SimState, record: Base, base: BaseState): void {
+export function dayOfFields(state: SimState, data: GameData, record: Base, base: BaseState): void {
   for (const field of fieldsOf(record)) {
     const now = base.fields?.find(each => each.name === field.name)
     if (now?.open && givenUp(field, base, state.time)) now.open = false
   }
-  let parties = base.suppliesTons > 0 && !base.ashore ? Math.floor(menOf(base.garrison) / BUILDERS) : 0
+  let parties = base.suppliesTons > 0 && !pressed(data, base) ? Math.floor(menOf(base.garrison) / BUILDERS) : 0
   for (const { field, now, first } of unbuilt(record, base, state.time)) {
     const work = workOf(field)
     if (parties > 0 && first < state.time && now.work < work) {

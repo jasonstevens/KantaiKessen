@@ -1,6 +1,6 @@
 import type { SimTime } from '../core/clock.ts'
-import type { SimState, World } from '../state.ts'
-import type { TaskForce } from '../unit/taskForce.ts'
+import type { BaseState, SimState, World } from '../state.ts'
+import type { Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, bearingDegrees, distanceNmi } from '../world/geometry.ts'
 import { weatherAt } from '../world/weather.ts'
 import { type AttackResult, type Target, CAP_COVER_NMI, RELEASE, addRun, bombsOnField, chooseShip, divedAway, harbourTargets, meetRaid, meetRetiring, planSections, reportAttack, reportBaseAttack, runOnField, runOnHarbour, runSection, shipTargets, tellOff } from './attack.ts'
@@ -10,6 +10,7 @@ import { openAirAction } from './action.ts'
 import { foundBy, watcherOver } from './direction.ts'
 import { PUSH_OVER_SECONDS } from './height.ts'
 import type { AttackKind, AttackSection, Flight } from './types.ts'
+import type { BaseTarget } from '../land/targets.ts'
 
 /**
  * A strike on ships at sea, or a raid on a base's airfield, its canal's locks or the ships in its harbour, followed as
@@ -66,15 +67,18 @@ export function beginAttack(state: SimState, world: World, flight: Flight, taskF
   stepAttack(state, world, flight)
 }
 
+/** Whether what a raid was sent at is still the enemy's: the base, or for his troops any men of his on it. */
+const isEnemys = (base: BaseState, side: Side, what: BaseTarget): boolean => base.side !== side || (what === 'troops' && base.ashore !== undefined)
+
 /**
  * A raid has reached the base it was sent against: the base's patrol meets it now if it hasn't yet, and its sections
  * are told off for their runs: on the ships lying there, or on the field or the locks, its fighters strafing the field
  * if none came up to fight them.
  */
-export function beginBaseAttack(state: SimState, world: World, flight: Flight, baseId: string, what: 'airfield' | 'locks' | 'ships'): void {
+export function beginBaseAttack(state: SimState, world: World, flight: Flight, baseId: string, what: BaseTarget): void {
   const base = state.bases.find(candidate => candidate.id === baseId)
   const record = world.data.bases[baseId]
-  if (!base || !record || base.side === flight.side) {
+  if (!base || !record || !isEnemys(base, flight.side, what)) {
     flight.armed = false
     turnHomeAfter(flight)
     return
@@ -191,12 +195,12 @@ function goIn(state: SimState, world: World, flight: Flight, section: AttackSect
 }
 
 /** Over a base: each section whose moment has come goes in, at what is there then; once the last is through, home. */
-function stepBaseAttack(state: SimState, world: World, flight: Flight, baseId: string, what: 'airfield' | 'locks' | 'ships'): void {
+function stepBaseAttack(state: SimState, world: World, flight: Flight, baseId: string, what: BaseTarget): void {
   const attack = flight.attack
   const base = state.bases.find(candidate => candidate.id === baseId)
   const record = world.data.bases[baseId]
   if (!attack) return
-  const held = base !== undefined && record !== undefined && base.side !== flight.side
+  const held = base !== undefined && record !== undefined && isEnemys(base, flight.side, what)
   if (held) flight.position = { ...record.position }
   const due = attack.sections.filter(section => !section.run && section.at <= state.time).sort((a, b) => a.at - b.at)
   if (held && due.length > 0) {

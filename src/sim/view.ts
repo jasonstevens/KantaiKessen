@@ -47,6 +47,7 @@ import { MAX_SPEED_KNOTS, type Side, type TaskForce } from './unit/taskForce.ts'
 import { type Position, distanceNmi } from './world/geometry.ts'
 import { type LightLevel, lightAt } from './world/sky.ts'
 import { type Weather, weatherAt } from './world/weather.ts'
+import type { BaseTarget, ShoreTarget } from './land/targets.ts'
 
 /**
  * What a ship looks like from above, from her class's record: turrets, flight deck, batteries, tubes and
@@ -246,7 +247,7 @@ export interface FlightView {
   waypoints: Position[]
   /** The time of the last report of its target its leader has had. */
   heard?: SimTime
-  target?: { contactId?: number; baseId?: string; baseName?: string; what?: 'airfield' | 'locks' | 'ships'; position: Position }
+  target?: { contactId?: number; baseId?: string; baseName?: string; what?: BaseTarget; position: Position }
   staff: boolean
   /** Held armed with no target yet; and what a strike is armed for, and whether that is being changed. */
   held: boolean
@@ -524,7 +525,7 @@ export interface TaskForceView extends Omit<TaskForce, 'bombarding' | 'orders'> 
   /** The base it lies off, close enough to land troops: an enemy's, or one of its own with the enemy ashore. */
   offBase: string | undefined
   /** The bombardment it is carrying out. */
-  bombarding?: { base: string; minutes: number; rounds: number }
+  bombarding?: { base: string; what: ShoreTarget; minutes: number; rounds: number }
   /** The troops it carries, by formation. */
   troops: TroopsView[]
   /** For a disabled ship it lies by: which ship could tow her and how fast, or why none can (`combat/disabled.ts`). */
@@ -1192,7 +1193,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
           const record = world.data.bases[base.id]
           return (base.side !== side || base.ashore !== undefined) && record !== undefined && distanceNmi(taskForce.position, record.position) <= OFF_BASE_NMI
         })?.id,
-        ...(taskForce.bombarding && { bombarding: { base: taskForce.bombarding.base, minutes: taskForce.bombarding.minutes, rounds: taskForce.bombarding.rounds } }),
+        ...(taskForce.bombarding && { bombarding: { base: taskForce.bombarding.base, what: taskForce.bombarding.what, minutes: taskForce.bombarding.minutes, rounds: taskForce.bombarding.rounds } }),
         troops: troopsView(world, taskForce.cargo?.troops ?? []),
         radarNmi: taskForce.shipIds.reduce((best, id) => Math.max(best, radarFit(world.data, id, state.time).rangeNmi), 0),
         ...commanderView(state, world, taskForce),

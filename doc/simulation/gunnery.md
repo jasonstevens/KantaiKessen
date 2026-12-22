@@ -68,8 +68,8 @@ All figures are Claude's calls.
 ## Bombardment
 
 `src/sim/combat/bombard.ts` (22 December 2026; design `theatre-staff-design.md`, 3.8). A force within 10 miles of an enemy
-base and not in battle can be ordered to bombard its airfield (`OrderBombardment`; "Bombard the airfield at …" on the
-task force's orders). The staff uses the same order.
+base and not in battle can be ordered to bombard its airfield, guns, stores or troops (`OrderBombardment`; four buttons
+on the task force's orders; what each does is in `land.md`, "Fire on a base"). The staff uses the same order.
 
 - Main guns of 120 mm or more fire, those that work, at 0.37 of their rated rounds a minute, up to 61 rounds a gun and
   never more than 77% of what she has, for 90 minutes at the most. The rounds come out of her magazines.
@@ -82,3 +82,21 @@ task force's orders). The staff uses the same order.
   14 October 1942, 973 rounds in 83 minutes from sixteen guns and 48 of 90 aircraft wrecked (sources in the design, 2.1).
   Two heavy cruisers then leave the field in use, as Suzuya and Maya did on 13 November.
 - What it gets wrong: that field was partly in use again within hours, and the game's mends in a day or two.
+
+## Coast guns
+
+Built 22 December 2026 from `bases-design.md`, 4.3 (`src/sim/combat/shore.ts`; the figures are Claude's calls).
+
+- A base's coast and dual-purpose guns (`land.md`, "A base's guns") fire on the nearest enemy force within reach, a minute
+  at a time, and the war goes on: it is no battle, and nothing is drawn on the plot. Their reach is the same share of a
+  gun's longest range that ships open fire at.
+- They fire on what their side has in sight, and on a force that is bombarding or landing there whatever has been seen.
+  Never on a submarine under water.
+- A hit is a ship's: the same chance by range, size and light (`hitChance`), and the same damage (`applyShellHit`). Guns on
+  surveyed ground have a solution of 0.7 by day and 0.3 by night, and 0.2 more on ships stopped or landing.
+- A barrel has as many rounds as a ship's gun of its calibre, as no battery's magazine is on record, and is made up each
+  day from the base's supplies. Mounts put out come back in three days, only if there are supplies.
+- The ships answer with the main and secondary guns that reach, keeping back the quarter a bombardment keeps, at the
+  batteries that are firing.
+- Both sides are told as an action begins; an hour's quiet ends it. The alert for it stops the clock unless it is
+  changed.

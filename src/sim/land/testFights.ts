@@ -1,17 +1,17 @@
 import { dayOfOrdersAshore } from '../ai/ashore.ts'
 import { dayOfEstimates } from '../ai/estimate.ts'
-import type { Base, GroundUnit } from '../data/schema.ts'
-import { newTaskForce } from '../logistics/convoy.ts'
+import type { GroundUnit } from '../data/schema.ts'
 import { menOf } from '../logistics/supply.ts'
 import type { SimState, World } from '../state.ts'
 import type { Side } from '../unit/taskForce.ts'
 import { createWar } from '../war/scenario.ts'
 import { capture, dayOfLand } from './invasion.ts'
+import { shellTroops } from './targets.ts'
 
 /**
  * Fights ashore on record, for the tests to play out by the war's own rules on the ground its base files describe
  * (`doc/bases-design.md`, 4.11). Strengths are of the opened pages named there; a man of a labour unit is entered at
- * a half, as the ground units are, and an attacker's warships lie off the beach.
+ * a half, as the ground units are, and an attacker has as much fire from the sea as is any use to it.
  */
 export interface Fight {
   name: string
@@ -53,6 +53,8 @@ const LANDED = 'test-landed'
 /** A garrison down to this share of its men is done for: the record's own days end at the last of the fighting, not of the men. */
 const DONE_FOR = 0.03
 const MOST_DAYS = 200
+/** Fire enough on the garrison each day for the most that support is worth (`land/targets.ts`), a man. */
+const FULL_SUPPORT = 0.003
 
 /** The war's land rules alone, on one base: its days, the days until the base was lost, and what the attackers lost. */
 export function fightOut(world: World, war: SimState, fight: Fight, seed: number): { days: number; fell: number; lost: number } {
@@ -70,17 +72,13 @@ export function fightOut(world: World, war: SimState, fight: Fight, seed: number
   base.garrison = [{ unitId: GARRISON, men: fight.troops }, ...(fight.others ? [{ unitId: OTHERS, men: fight.others }] : [])]
   base.suppliesTons = 1e6
   base.ashore = { side: fight.attacker, troops: [{ unitId: LANDED, men: fight.attackers }], since: state.time, suppliesTons: 1e6 }
-  // The attackers' warships lie off the beach throughout.
-  const ship = state.ships.find(each => each.side === fight.attacker && !each.sunk && here.data.classes[here.data.ships[each.id]?.class ?? '']?.type === 'destroyer')
-  if (ship) {
-    delete ship.base
-    newTaskForce(state, here, fight.attacker, 'Fire support', { ...(here.data.bases[fight.base] as Base).position }, 0, [ship])
-  }
   const began = fight.troops + (fight.others ?? 0)
   const menLeft = (side: Side): number => (base.side === side ? menOf(base.garrison) : base.ashore?.side === side ? menOf(base.ashore.troops) : 0)
   let fell = 0
   let days = 0
   while (days < MOST_DAYS && menLeft(holder) > began * DONE_FOR && menLeft(fight.attacker) > 0) {
+    // Full support from the ships off the beach, as each of these had.
+    shellTroops(base, holder, FULL_SUPPORT * menLeft(holder), 1)
     dayOfOrdersAshore(state, here)
     dayOfLand(state, here)
     dayOfEstimates(state, here)
