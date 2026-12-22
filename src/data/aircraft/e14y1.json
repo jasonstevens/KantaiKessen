@@ -8,7 +8,7 @@
   "cruiseKnots": 90,
   "maxKnots": 133,
   "rangeNmi": 476,
-  "radiusNmi": 180,
+  "radiusNmi": 150,
   "bombs": {
     "kg": 30,
     "count": 2
@@ -19,8 +19,8 @@
   "selfSealingTanks": false,
   "airCombat": 0,
   "sources": [
-    "Figures as remembered from R. J. Francillon, Japanese Aircraft of the Pacific War (1970); not held against the book in this session.",
-    "Wikipedia, \"Yokosuka E14Y\", specifications (E14Y), and the works it cites: maximum speed, cruising speed and range held against it on 5 December 2026."
+    "J. P. J. Matsuura, \"E14Y\", Imperial Japanese Navy aircraft pages, technical data (credited there to R. J. Francillon, Japanese Aircraft of the Pacific War, 1979): combinedfleet.com/ijna/e14y.htm",
+    "Technical Air Intelligence Center, TAIC Manual No. 1, Japanese Aircraft Performance and Characteristics (1944-45), sheets 203A (Glen 11): archive.org, item \"japanese-aircraft-performance-characteristics-taic-manual\"."
   ],
-  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't. Checked: the maximum speed, cruising speed and range agree with the published table. The radius, loads and ratings remain from memory."
+  "notes": "UNSURE, still from memory: the day it entered service. Radius: three-tenths of its range (476), but not under the 150 the sim asks of a scout."
 }
