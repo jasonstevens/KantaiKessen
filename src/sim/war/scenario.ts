@@ -34,6 +34,7 @@ export function createWar(world: World, scenarioId: string, seed: number, whatIf
     ships: [],
     bases: [],
     admirals: [],
+    fleets: [],
     contacts: [],
     messages: [],
     engagements: [],

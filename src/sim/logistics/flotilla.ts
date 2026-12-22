@@ -2,7 +2,7 @@ import { applyTorpedoHit } from '../combat/damage.ts'
 import { reliability } from '../combat/torpedo.ts'
 import { nextRandom } from '../core/random.ts'
 import { tell } from '../detect/messages.ts'
-import type { FlotillaState, SimState, World } from '../state.ts'
+import type { FlotillaState, ShipState, SimState, World } from '../state.ts'
 import { moveTaskForce } from '../unit/taskForce.ts'
 import { type Position, bearingDegrees, distanceNmi } from '../world/geometry.ts'
 import { findRoute } from '../world/pathfinding.ts'
@@ -83,7 +83,9 @@ export function hourOfFlotillas(state: SimState, world: World): void {
     if (taskForce) continue
     delete flotilla.taskForceId
     // Its ships are gone. The craft make for the nearest of their side's bases, if one is in reach.
-    const last = state.ships.findLast(ship => ship.side === flotilla.side && ship.sunk !== undefined)?.sunk?.position
+    let latest: ShipState['sunk']
+    for (const ship of state.ships) if (ship.side === flotilla.side && ship.sunk && (!latest || ship.sunk.time >= latest.time)) latest = ship.sunk
+    const last = latest?.position
     let nearest: { id: string; nmi: number } | undefined
     for (const base of state.bases) {
       const record = data.bases[base.id]

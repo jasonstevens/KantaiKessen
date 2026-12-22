@@ -70,9 +70,9 @@ the benches run again after each; the surface and carrier tuning is settled once
 
 ## Roadmapped for later
 
-- **The admiralty model's next steps** (`doc/admirals.md`, "Next"; the user's go-ahead of 21 December 2026): a
-  fleet level over task forces, commanded in turn (Halsey's Third Fleet, Spruance's Fifth), with a time-in-command
-  measure and a "due" prompt for rotation. Built on 21 December 2026: 30 more admirals (53 in all), the aviator mark
+- **The admiralty model's next steps** (`doc/admirals.md`, "Next"; the user's go-ahead of 21 December 2026): all
+  built. On 22 December 2026 the fleet level over task forces, commanded in turn (Halsey's Third Fleet, Spruance's
+  Fifth), with a time-in-command measure and a "due" prompt for rotation. Built on 21 December 2026: 30 more admirals (53 in all), the aviator mark
   weighing in carrier decisions, objectives for air strikes, travel to a new flagship and flags flown ashore, and
   night action in the theatre staff's plans. On 22 December 2026: admirals leave the fleet on history's days and
   hold their commands ashore out of command at sea, the staff fits the admiral to the force, and routine runs of men
@@ -221,6 +221,22 @@ the benches run again after each; the surface and carrier tuning is settled once
     of Australia), Kaichu, Kaidai and the B type submarines (ONI 222-J), and Cimarron (Suamico and Kennebec on
     her), with fleet oilers given their own likeness, Tambor's and Sargo's deck gun aft and Gato's 1942 fit. Not done:
     Casablanca's 1943 light guns (no source placed them).
+  - **The Allied round (21-22 December 2026).** Tier 2, each from one plan: 33 records drawing 34 Allied classes, 30 of them likenesses until
+    then and 4 drawn before from a relation's record (Cannon, Edsall, Rudderow, John C. Butler), with Nelson's fit of 1943
+    and Rodney's of 1944. Of 1,591 ships not Japanese, 1,501 now have a drawing of their own or a sister's (1,335 before). What was
+    judged is in `art/plans/README.md`, "The Allied round"; the classes with no plan found, under its "No plan". The
+    counts in the next item for these classes are done with.
+  - **Japanese classes and the merchant ships (21 and 22 December 2026).** Tier 2, each with its source in
+    `art/plans/README.md`. With both rounds 271 of the 340 classes have a record, covering 2,095 of the 2,237 ships in
+    `src/data/ships/`, and 6,562 of the 6,710 merchant ships in `src/data/merchants/` (before them 199 classes,
+    1,765 ships and 1,210 merchants). The Japanese classes left have no plan that fits them, listed with the reasons under
+    "No plan" there: type D 13 ships, type C 11, Shiretoko 9, type A 6, Jingei 2, Kazahaya 2 and nine single ships.
+    Claude's calls, open to the user's: Mikura on Hiburi's record, Shimushu on Etorofu's and Momi on Wakatake's;
+    each merchant type drawn as one named ship; no guns drawn where no source places them (the liners, the
+    Kawasaki-type and British tankers, the 2A and 2TL); splitting the type A class to use the plan of I-14 left undone.
+    To make a transom or a blunt stern true, the renderer now draws the hull's ends as recorded, which changes every
+    ship's ends slightly. The fittings both rounds draw (boats, bitts, winches, torpedo tubes, smooth curves) share one
+    drawing each (`records/fittings.ts`, `records/curve.ts`).
   - **Next by the ships each would draw** (untraced classes, ships in `src/data/ships/` on 13 December 2026):
     the British war emergency destroyers 30; Ukuru 20; RO-100 18; the British S class 16; Etorofu 14, Hiburi 9 and
     Mikura 8; type D submarine 13; Minekaze 12 and Kamikaze 9; Tambor 12 and Sargo 11 (as likenesses with their gun
@@ -235,16 +251,15 @@ the benches run again after each; the surface and carrier tuning is settled once
       a boat's deck gun stands where her class's battery `stations` put it, Tambor's and Sargo's abaft the conning
       tower.)
     - Gato is drawn in her cut-down 1943 fit from 1943 only (her 1942 fit, whole fairwater and gun aft, put together
-      from the written record on 21 December 2026, no plan of it being found); Cannon and Edsall with the Buckleys' stack and bridge,
-      not their own lower ones; Rudderow's 5-inch guns at estimated stations; the Liberty ship's guns placed
+      from the written record on 21 December 2026, no plan of it being found); Buckley is still a first tracing without
+      her 20 mm guns, plainer than the other destroyer escorts; the Liberty ship's guns placed
       from the battery table, not a plan.
     - Casablanca has her 1945 light guns all war (the 1943 ships had fewer: no plan or record placing their fit was
       found on 21 December 2026; Shipley Bay's general arrangement on the Internet Archive draws the full fit), her plan 483 feet against 512 overall
       (`planLengthFt` set to the plan), and her hull under the flight deck approximate. Bogue's 40 mm and 20 mm
       tubs are told apart by reading (the sheet has no key), her hull under the flight deck is her waterline beam;
       Ruler is drawn as Bogue, without her longer flight deck or British light guns.
-    - Fits between two records reuse the nearer: Nelson in 1943 still shows her 0.5-inch guns, Rodney in 1944 her
-      catapult.
+    - Nelson's and Rodney's Oerlikons of 1943 and 1944 are not drawn: no source found places them.
     - The budget round's records are tier 2; bringing them to tier 1 is "Writing a full tracing".
     - Warspite waits on the user's book of her plans (Step 12 above).
   - **Sources not reached:** a search of the Lloyd's Register catalogue (for the raiders' and supply ships' plans)
@@ -400,7 +415,7 @@ this list when it is fixed.
   - **Carrier battles (22 December 2026).** Searches by each navy's practice, strikes that navigate to their target,
     deckloads and waves, strikes held armed and what a carrier has aboard that burns, height, and ships that
     dodge bombs and torpedoes under air attack, the conn with them (`doc/simulation/air.md`, "Carrier battles";
-    `STATE_FORMAT` 32). Five benches, Coral Sea now two (`doc/verification.md`, "Carrier battles, step by step").
+    `STATE_FORMAT` 34). Five benches, Coral Sea now two (`doc/verification.md`, "Carrier battles, step by step").
 - **Step 8, submarines, logistics and land:** done, as far as each area's "As built (step 8)" says, with
   rebuilds as an order (7 December 2026; `doc/simulation/logistics.md`)
   (`doc/simulation/logistics.md`, `submarines.md`, `land.md`). Bases hold oil, supplies, merchant ships and
@@ -576,10 +591,10 @@ this list when it is fixed.
 - **Step 10:** the score against history, the ending and "War" are in (`doc/simulation/war.md`, "As built").
   Tuning from headless wars goes on (`doc/verification.md`, "Wanted from here").
 - **Step 11:** under way, part by part as the user names them (the list is under step 11 above).
-- **Step 12:** in the chart for 184 of the 340 classes, 1,305 ships, with dated fits where a refit changed a ship's
+- **Step 12:** in the chart for 271 of the 340 classes, 2,095 ships, and all but one of the merchant types (22 December 2026), with dated fits where a refit changed a ship's
   look; the list is in `doc/interface.md`, "Her picture", and each source in `art/plans/README.md`. Every other
-  class is drawn through the same renderer as a likeness of her type. Further tracing is on ice at the user's call
-  (13 December 2026); where it stopped and what comes next is "Ship drawings, the next round" under "Roadmapped for
+  class is drawn through the same renderer as a likeness of her type. Taken up again on
+  21 December 2026; where it stands and what comes next is "Ship drawings, the next round" under "Roadmapped for
   later".
 - **Fuel at sea:** in (13 December 2026; `doc/simulation/logistics.md`, "Fuelling at sea"): the Kido Butai's two
   supply groups at sea on 8 December 1941 with the striking force's fuel worked out, rendezvous for oil, big

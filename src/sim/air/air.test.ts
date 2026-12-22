@@ -284,6 +284,18 @@ describe('transfers and seaplanes', () => {
     expect(moved.map(each => each.strength)).toEqual([6])
   })
 
+  it('to a base that falls before they are off keep the home they have', () => {
+    const state = war()
+    const squadron = state.squadrons.find(each => 'baseId' in each.home && each.home.baseId === 'rabaul' && world.data.aircraft[each.aircraft]?.role === 'fighter')!
+    const before = squadron.strength
+    order(state, 'japan', { mission: 'transfer', parts: [{ squadronId: squadron.id, count: 6 }], transferTo: { baseId: 'kavieng' } })
+    state.bases.find(base => base.id === 'kavieng')!.side = 'allies'
+    advanceSeconds(state, world, 3 * 3600)
+    expect(state.flights.filter(flight => flight.mission === 'transfer')).toEqual([])
+    expect(state.squadrons.some(each => each.side === 'japan' && 'baseId' in each.home && each.home.baseId === 'kavieng')).toBe(false)
+    expect(squadron.strength).toBe(before)
+  })
+
   it('are refused to the enemy\'s base, to where they are, and further than they can fly', () => {
     const state = war()
     const squadron = state.squadrons.find(each => 'baseId' in each.home && each.home.baseId === 'rabaul' && world.data.aircraft[each.aircraft]?.role === 'fighter')!

@@ -81,6 +81,9 @@ Added 21 December 2026 (`doc/admirals.md`): an aviator's carriers seek battle at
 keep fewer aircraft back; a carrier's strikes go for its admiral's objectives as his guns do; and a run to a base or a
 covering force under an admiral who seeks night action is timed to arrive by night, under one who avoids it by day.
 
+Added 22 December 2026 (`doc/admirals.md`, "Fleets"): a task force in a fleet takes its posture, risk and objectives from the
+fleet's commander, its admiral's character still his own, and the other side's staff forms and commands fleets of its own.
+
 ## As built (step 7): the air staff
 
 `src/sim/air/staff.ts` flies a side's air operations: standing and scrambled fighter patrols, morning searches,

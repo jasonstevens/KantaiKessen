@@ -3,7 +3,9 @@ import type { AdmiralRank, Navy } from './data/schema.ts'
 import { shipRecord } from './data/ships.ts'
 import { shipsById } from './logistics/fuel.ts'
 import type { SimState, World } from './state.ts'
-import { type ActionRecord, type AdmiralState, type Directive, type Doctrine, RELIEVED_SECONDS, ashoreBase, cannotCommand, commanderOf, doctrineFor } from './unit/admiral.ts'
+import { type ActionRecord, type AdmiralState, type Directive, type Doctrine, RELIEVED_SECONDS, ashoreBase, cannotCommand, commanderOf, directiveUnder, doctrineFor } from './unit/admiral.ts'
+import { type FleetOrders, type FleetState, fleetHeldBy, fleetOf, fleetOrdersFor } from './unit/fleet.ts'
+import { cannotCommandFleet } from './unit/fleetCommand.ts'
 import type { Side } from './unit/taskForce.ts'
 
 /**
@@ -44,7 +46,11 @@ export interface AdmiralView {
   traits: { aggression: number; prudence: number; nerve: number }
   strain: number
   directive: Directive
-  /** What his traits and directive make of the staff's doctrine just now. */
+  /** The fleet he commands, is to take over, or is next in turn for; and the one his task force is in, which may be another. */
+  fleet?: { id: number; name: string; role: 'acting' | 'commander' | 'incoming' | 'next' | 'under' }
+  /** The fleet's orders that stand in place of his own posture, risk and objectives, and whose they are; his own are kept in `directive`. */
+  fleetOrders?: FleetOrders & { fleetId: number; fleetName: string }
+  /** What his traits and directive, under his fleet's orders, make of the staff's doctrine just now. */
   doctrine: Doctrine
   leave?: { until?: SimTime; why: string }
   relieved?: SimTime
@@ -53,6 +59,8 @@ export interface AdmiralView {
   killed?: { time: SimTime; how: string }
   /** Why he can't be given a command now, if he can't. */
   cannotCommand?: string
+  /** Why he can't be given a fleet now, if he can't. */
+  cannotCommandFleet?: string
   record: {
     daysAtSea: number
     actions: (Omit<ActionRecord, 'lost' | 'sunk'> & { lost: string[]; sunk: string[] })[]
@@ -62,6 +70,15 @@ export interface AdmiralView {
   history: { from: string; until?: string; command: string }[]
   sources: string[]
   notes?: string
+}
+
+/** The fleet an admiral has to do with, his own command of one before the one his force is in. */
+function fleetPlace(state: SimState, admiral: AdmiralState, under: FleetState | undefined): Pick<AdmiralView, 'fleet'> {
+  const held = fleetHeldBy(state, admiral.id)
+  if (held) return { fleet: { id: held.id, name: held.name, role: held.incoming === admiral.id ? 'incoming' : held.commander?.acting ? 'acting' : 'commander' } }
+  const next = state.fleets.find(fleet => fleet.next?.admiral === admiral.id)
+  if (next) return { fleet: { id: next.id, name: next.name, role: 'next' } }
+  return under ? { fleet: { id: under.id, name: under.name, role: 'under' } } : {}
 }
 
 /** The side's own admirals, the senior first. */
@@ -77,6 +94,9 @@ export function admiralViews(state: SimState, world: World, side: Side): Admiral
     const taskForce = flagship?.taskForceId === undefined ? undefined : state.taskForces.find(candidate => candidate.id === flagship.taskForceId)
     const status = statusOf(state, admiral, taskForce !== undefined && commanderOf(state, taskForce) === admiral, taskForce !== undefined, flagship?.base !== undefined)
     const cannot = cannotCommand(state, world, admiral)
+    const cannotFleet = cannotCommandFleet(state, admiral)
+    const under = taskForce && fleetOf(state, taskForce)
+    const orders = taskForce && fleetOrdersFor(state, taskForce)
     views.push({
       id: admiral.id,
       name: record.name,
@@ -93,11 +113,14 @@ export function admiralViews(state: SimState, world: World, side: Side): Admiral
       traits: { ...record.traits },
       strain: admiral.strain,
       directive: { ...admiral.directive, objectives: [...admiral.directive.objectives] },
-      doctrine: doctrineFor(record, admiral),
+      ...fleetPlace(state, admiral, under),
+      ...(orders && under && { fleetOrders: { ...orders, objectives: [...orders.objectives], fleetId: under.id, fleetName: under.name } }),
+      doctrine: doctrineFor(record, { directive: directiveUnder(orders, admiral.directive), strain: admiral.strain }),
       ...(admiral.leave && { leave: { ...admiral.leave } }),
       ...(admiral.relieved !== undefined && { relieved: admiral.relieved, availableFrom: admiral.relieved + RELIEVED_SECONDS }),
       ...(admiral.killed && { killed: { ...admiral.killed } }),
       ...(cannot !== undefined && { cannotCommand: cannot }),
+      ...(cannotFleet !== undefined && { cannotCommandFleet: cannotFleet }),
       record: {
         daysAtSea: admiral.record.daysAtSea,
         actions: admiral.record.actions.map(action => ({

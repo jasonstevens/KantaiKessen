@@ -27,7 +27,9 @@
     "seaplanes": false
   },
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+    "Position checked against Wikipedia, \"Vigan Airport\" (https://en.wikipedia.org/wiki/Vigan_Airport): 17.555, 120.356, 1 nautical mile away.",
+    "L. Morton, The Fall of the Philippines (US Army in World War II, https://www.ibiblio.org/hyperwar/USA/USA-P-PI/index.html), chapter 6: the landing of 10 December 1941.",
+    "Still from memory, with no source found: the kind of port it was, the days it changed hands and its airfield: UNSURE."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water, its longitude a thousandth of a degree west of the minute so that it falls in that water's cell of the mask, not on its edge."
 }

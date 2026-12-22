@@ -635,7 +635,12 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
       if (flight.wave !== undefined && waitsForWave(state, flight)) return
       flight.departed = { position: { ...flight.position }, time: state.time }
       if (flight.search) fanOut(state, flight, flight.position)
-      else if (flight.transferTo) {
+      else if (flight.transferTo && homeInfo(state, world, flight.transferTo)?.side !== flight.side) {
+        // Where they were to go has fallen or been sunk since they were ordered off: they land again where they are.
+        delete flight.transferTo
+        flight.report = 'Their new base is no longer there to go to.'
+        turnHome(flight)
+      } else if (flight.transferTo) {
         // A transfer makes its new home its own, and from there on is a flight coming back to it.
         rehome(state, flight, flight.transferTo)
         delete flight.transferTo

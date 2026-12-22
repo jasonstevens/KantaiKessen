@@ -166,10 +166,8 @@ describe('the simulation', () => {
     }
   })
 
-  it('logs each applied command with its time', () => {
+  it('logs each command given it with its time, and not the staffs\' own, which they give again in a replay', () => {
     const state = play(7, 600)
-    // The staffs' own orders (a rendezvous for oil) are logged too; the test's are the six without the staff's mark.
-    state.log = state.log.filter(entry => !('staff' in entry.command && entry.command.staff))
     expect(state.log).toHaveLength(6)
     expect(state.log.map(entry => (entry.time - state.startTime) / THEATRE_TICK_SECONDS)).toEqual([0, 0, 10, 10, 500, 500])
   })

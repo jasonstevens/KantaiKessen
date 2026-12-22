@@ -3,13 +3,15 @@ import type { Base } from '../data/schema.ts'
 import { isUnnamed, unnamedClass, unnamedId } from '../data/ships.ts'
 import { tell } from '../detect/messages.ts'
 import type { BaseState, ShipState, SimState, World } from '../state.ts'
+import { fleetInPort, formedInFleet } from '../unit/fleet.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, bearingDegrees, distanceNmi } from '../world/geometry.ts'
 import { findRoute } from '../world/pathfinding.ts'
 import { FUEL_AT_SEA_BELOW, FUELLING_KNOTS, OIL_ENOUGH_TONS, fuelsUnderWay } from './atSea.ts'
-import { PORT_FUELLING_TONS_PER_HOUR, classOf, maxSpeedKnots, rangeNmi, shipsById } from './fuel.ts'
-import { carries, dock, joinCargo, menOf, settleCargo, unload } from './supply.ts'
+import { PORT_FUELLING_TONS_PER_HOUR, classOf, isDry, maxSpeedKnots, rangeNmi, shipsById, towingKnots } from './fuel.ts'
+import { capacityOf, carries, dock, joinCargo, menOf, settleCargo, unload } from './supply.ts'
 import { shipRecord } from '../data/ships.ts'
+import { heldByDisabled } from '../combat/disabled.ts'
 import { markSubmarines } from '../combat/submarine.ts'
 
 /**
@@ -49,6 +51,7 @@ export function newTaskForce(state: SimState, world: World, side: Side, name: st
   taskForce.speedKnots = Math.min(taskForce.speedKnots, maxSpeedKnots(world.data, taskForce) ?? taskForce.speedKnots)
   // Nothing but submarines is a submarine force from the moment it forms (`combat/submarine.ts`).
   if (ships.length > 0 && ships.every(ship => classOf(world.data, ship.id)?.type === 'submarine')) taskForce.submerged = false
+  formedInFleet(state, taskForce, ships)
   for (const ship of ships) {
     // A refit put off is put off until she sails from port (`refit.ts`).
     if (ship.base !== undefined) delete ship.refitDeferred
@@ -56,10 +59,36 @@ export function newTaskForce(state: SimState, world: World, side: Side, name: st
     delete ship.berth
     delete ship.settled
     delete ship.battle
+    delete ship.readyAt
     ship.taskForceId = taskForce.id
   }
   state.taskForces.push(taskForce)
   return taskForce
+}
+
+/**
+ * What is under way in a force that has just been divided goes with the ships it is about: a tow with the two of them,
+ * a disabled ship's question or order with her. A tow whose two ships are parted is cast off, and a question about a
+ * ship running dry is dropped where a ship it names has gone, to be put afresh within the hour.
+ */
+export function divideWork(state: SimState, world: World, from: TaskForce, detached: TaskForce): void {
+  const gone = (id: string | undefined): boolean => id !== undefined && !from.shipIds.includes(id)
+  if (from.dryShip && (gone(from.dryShip.shipId) || gone(from.dryShip.towerId) || gone(from.dryShip.fuelFromId))) delete from.dryShip
+  if (from.disabled && detached.shipIds.includes(from.disabled.shipId)) {
+    detached.disabled = from.disabled
+    delete from.disabled
+  }
+  const tows = from.tows ?? []
+  const both = (taskForce: TaskForce) => tows.filter(tow => taskForce.shipIds.includes(tow.shipId) && taskForce.shipIds.includes(tow.byId))
+  if (both(detached).length > 0) detached.tows = both(detached)
+  if (from.tows && both(from).length > 0) from.tows = both(from)
+  else if (from.tows) {
+    delete from.tows
+    const before = tows[0]?.speedKnots ?? from.speedKnots
+    from.speedKnots = Math.min(before, maxSpeedKnots(world.data, from) ?? before)
+  }
+  from.outOfFuel = isDry(state, from)
+  detached.outOfFuel = isDry(state, detached)
 }
 
 /**
@@ -83,6 +112,7 @@ export function formTaskForce(state: SimState, world: World, side: Side, baseId:
   if (flotillas.some(flotilla => !flotilla)) return 'Those flotillas are not all at that base.'
   const units = (loading.units ?? []).map(unitId => base.garrison.find(each => each.unitId === unitId))
   if (units.some(unit => !unit)) return 'Those troops are not all at that base.'
+  if (new Set(units).size !== units.length || new Set(flotillas).size !== flotillas.length) return 'The same troops or flotilla were named twice.'
   if (base.ashore && units.length > 0) return 'Troops can\'t be taken off while the enemy is ashore.'
 
   const all = [...ships]
@@ -133,6 +163,7 @@ export function enterPort(state: SimState, world: World, taskForce: TaskForce, b
     if (!ship || ship.sunk) continue
     delete ship.taskForceId
     delete ship.battle
+    delete ship.readyAt
     delete ship.conned
     delete ship.helm
     strikeBelow(state, world, id)
@@ -154,6 +185,7 @@ export function enterPort(state: SimState, world: World, taskForce: TaskForce, b
     delete flotilla.taskForceId
     flotilla.base = base.id
   }
+  fleetInPort(state, taskForce, taskForce.shipIds.filter(id => index.get(id) !== undefined && !index.get(id)?.sunk && !gone.has(id)))
   state.taskForces = state.taskForces.filter(other => other !== taskForce)
   for (const engagement of state.engagements) engagement.taskForceIds = engagement.taskForceIds.filter(id => id !== taskForce.id)
 }
@@ -321,7 +353,7 @@ export function hourOfConvoys(state: SimState, world: World): void {
   for (const taskForce of [...state.taskForces]) {
     const convoy = taskForce.convoy
     if (convoy && !convoy.back && taskForce.route.length > 0) fuelEscorts(state, world, taskForce)
-    if (!convoy || taskForce.route.length > 0 || taskForce.outOfFuel) continue
+    if (!convoy || taskForce.route.length > 0 || taskForce.outOfFuel || heldByDisabled(taskForce)) continue
     if (state.engagements.some(engagement => engagement.taskForceIds.includes(taskForce.id))) continue
     if (convoy.topUp) {
       const there = state.bases.find(candidate => candidate.id === convoy.to && candidate.side === taskForce.side)
@@ -373,21 +405,42 @@ export function hourOfConvoys(state: SimState, world: World): void {
   }
 }
 
-/** One task force joins another alongside it: its ships, cargo and craft go over, and it is no more. */
+/** Whether a force is in a battle: from the first shot until half an hour after the last. */
+export function inBattle(state: SimState, taskForceId: number): boolean {
+  return state.engagements.some(engagement => engagement.lastFire !== undefined && engagement.taskForceIds.includes(taskForceId))
+}
+
+/** Why one task force can't join another now, if it can't: not in battle, nor while either lies by a disabled ship. */
+export function cannotJoin(state: SimState, taskForce: TaskForce, into: TaskForce): string | undefined {
+  for (const each of [taskForce, into]) {
+    if (inBattle(state, each.id)) return `${each.name} is in battle: they can join once the firing has died away.`
+    if (heldByDisabled(each)) return `${each.name} is lying by a disabled ship: tow her or sink her first.`
+  }
+  if (taskForce.disabled && into.disabled) return 'Each has a disabled ship in tow, and one force can see to only one.'
+  return undefined
+}
+
+/** One task force joins another alongside it: its ships, cargo, craft and tows go over, and it is no more. */
 export function joinTaskForces(state: SimState, world: World, taskForce: TaskForce, into: TaskForce): void {
   const index = shipsById(state)
+  settleCargo(state, world.data, taskForce)
+  settleCargo(state, world.data, into)
   for (const id of taskForce.shipIds) {
     const ship = index.get(id)
     if (ship) {
       ship.taskForceId = into.id
       delete ship.battle
+      delete ship.readyAt
     }
   }
   into.shipIds.push(...taskForce.shipIds)
   joinCargo(taskForce, into)
+  if (into.cargo) into.cargo.capacity = capacityOf(state, world.data, into)
+  if (taskForce.tows) into.tows = [...(into.tows ?? []), ...taskForce.tows]
+  if (taskForce.disabled) into.disabled ??= taskForce.disabled
   for (const flotilla of state.flotillas) if (flotilla.taskForceId === taskForce.id) flotilla.taskForceId = into.id
   markSubmarines(state, world.data)
-  into.outOfFuel = into.outOfFuel || taskForce.outOfFuel
-  into.speedKnots = Math.min(into.speedKnots, maxSpeedKnots(world.data, into) ?? into.speedKnots)
+  into.outOfFuel = isDry(state, into)
+  into.speedKnots = Math.min(into.speedKnots, maxSpeedKnots(world.data, into) ?? into.speedKnots, into.tows ? towingKnots(into) : Infinity)
   state.taskForces = state.taskForces.filter(other => other !== taskForce)
 }

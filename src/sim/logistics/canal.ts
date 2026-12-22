@@ -236,6 +236,7 @@ export function leaveIfThere(state: SimState, taskForce: TaskForce, at: Position
     if (!ship || ship.sunk) continue
     delete ship.taskForceId
     delete ship.battle
+    delete ship.readyAt
     delete ship.conned
     delete ship.helm
     ship.elsewhere = { where: 'withdrawn from the theatre' }

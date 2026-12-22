@@ -4,7 +4,7 @@ import { tell } from '../detect/messages.ts'
 import type { ShipState, SimState, World } from '../state.ts'
 import type { DryShipChoice, DryShipDecision, TaskForce } from '../unit/taskForce.ts'
 import { BIG_SHIPS, BIG_SHIP_FUELLING_KNOTS, FUELLING_KNOTS, SMALL_SHIPS, fuelsUnderWay, nearestOilBase, oilerOf, spareOil, speedNow } from './atSea.ts'
-import { newTaskForce } from './convoy.ts'
+import { divideWork, newTaskForce } from './convoy.ts'
 import { TOW_KNOTS, burnTonsPerHour, classOf, inTow, isDry, maxSpeedKnots, shipBurn, shipsById } from './fuel.ts'
 import { splitCargo } from './supply.ts'
 import { toGo } from './reach.ts'
@@ -128,6 +128,13 @@ export function decideDryShip(state: SimState, world: World, taskForce: TaskForc
   if (!decision) return 'There is no decision waiting.'
   const data = world.data
   const name = shipRecord(data, decision.shipId)?.name ?? 'She'
+  // The force may have been divided, or a ship lost, since the question was put: it is dropped, and put afresh if need be.
+  const here = (id: string): boolean => taskForce.shipIds.includes(id) && !shipsById(state).get(id)?.sunk
+  const other = choice === 'tow' ? decision.towerId : choice === 'fuel' ? decision.fuelFromId : undefined
+  if (!here(decision.shipId) || (other !== undefined && !here(other))) {
+    delete taskForce.dryShip
+    return here(decision.shipId) ? `${shipRecord(data, other ?? '')?.name ?? 'The other ship'} is no longer with ${taskForce.name}.` : `${name} is no longer with ${taskForce.name}.`
+  }
   if (choice === 'fuel') {
     if (!decision.fuelFromId || decision.fuelKnots === undefined) return 'Nothing in company can fuel her.'
     taskForce.slowedToFuel ??= { speedKnots: taskForce.speedKnots }
@@ -146,9 +153,7 @@ export function decideDryShip(state: SimState, world: World, taskForce: TaskForc
       behind.awaitingOil = true
       if (taskForce.staff) behind.staff = true
       splitCargo(state, data, taskForce, behind)
-      taskForce.tows = taskForce.tows?.filter(tow => taskForce.shipIds.includes(tow.shipId) && taskForce.shipIds.includes(tow.byId))
-      if (taskForce.tows?.length === 0) delete taskForce.tows
-      taskForce.outOfFuel = isDry(state, taskForce)
+      divideWork(state, world, taskForce, behind)
     } else {
       // Nothing to leave her with: the force lies where it is for an oiler.
       taskForce.awaitingOil = true

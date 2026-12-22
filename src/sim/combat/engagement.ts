@@ -128,6 +128,11 @@ function forcesOf(state: SimState, engagement: Engagement): ForceShips[] {
   })
 }
 
+/** The shells, bombs and torpedoes that have hit a ship. */
+function hitsOn(ship: ShipState): number {
+  return ship.damage ? ship.damage.shellHits + ship.damage.bombHits + ship.damage.torpedoHits : 0
+}
+
 /** Gives each ship of a task force a place and motion of her own, on her station. */
 export function enterBattle(world: World, taskForce: TaskForce, ships: ShipState[]): void {
   // On stations fitted to the water about the guide, so no ship starts on land.
@@ -143,6 +148,7 @@ export function enterBattle(world: World, taskForce: TaskForce, ships: ShipState
       speedKnots: moving ? taskForce.speedKnots : 0,
       orderedHeading: heading,
       orderedSpeed: moving ? taskForce.speedKnots : 0,
+      ...(hitsOn(ship) > 0 && { hitsBefore: hitsOn(ship) }),
       turnRate: 0,
       solution: 0,
       nextFire: [],
@@ -151,7 +157,10 @@ export function enterBattle(world: World, taskForce: TaskForce, ships: ShipState
 }
 
 function leaveBattle(world: World, taskForce: TaskForce, ships: ShipState[]): void {
-  for (const ship of ships) delete ship.battle
+  for (const ship of ships) {
+    delete ship.battle
+    delete ship.readyAt
+  }
   delete taskForce.battle
   delete taskForce.readyAt
   delete taskForce.caughtAt
@@ -606,8 +615,8 @@ export function battleStep(state: SimState, world: World, seconds: number): void
         }
         const target = battle.targetId === undefined ? undefined : ships.get(battle.targetId)
         // A ship hit before her crew is closed up has them there five minutes later, whatever she had been told.
-        // The rest of a force caught unready take longer to know what is on them (`closeUp`).
-        if (ship.damage && (force.taskForce.readyAt ?? Infinity) > state.time) ship.readyAt ??= state.time + CAUGHT_SHIP_SECONDS
+        // The rest of a force caught unready take longer to know what is on them (`closeUp`). Old damage tells her nothing.
+        if (hitsOn(ship) > (battle.hitsBefore ?? 0) && (force.taskForce.readyAt ?? Infinity) > state.time) ship.readyAt ??= state.time + CAUGHT_SHIP_SECONDS
         const readyAt = readyFrom(force.taskForce, ship)
         if (seconds > 1 || ship.damage?.abandoned !== undefined || readyAt > state.time) continue
         if ((state.time + ship.id.length) % 5 === 0) {

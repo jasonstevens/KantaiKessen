@@ -11,7 +11,7 @@
       "navy": "britain"
     },
     {
-      "from": "1942-01-01",
+      "from": "1942-01-03",
       "side": "japan",
       "navy": "japan"
     },
@@ -27,6 +27,8 @@
     "seaplanes": false
   },
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+    "Position checked against Wikipedia, \"Labuan Airport\" (https://en.wikipedia.org/wiki/Labuan_Airport): 5.302, 115.248, 4 nautical miles away.",
+    "Wikipedia, \"Japanese occupation of British Borneo\" (https://en.wikipedia.org/wiki/Japanese_occupation_of_British_Borneo) and \"Battle of Labuan\": the landing on Labuan on 3 January 1942, the Australian one on 10 June 1945.",
+    "Still from memory, with no source found: the kind of port it was and the days it changed hands: UNSURE."
   ]
 }

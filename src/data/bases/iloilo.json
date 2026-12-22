@@ -27,9 +27,11 @@
     "seaplanes": false
   },
   "sources": [
+    "Position checked against Wikipedia, \"Iloilo City\" (https://en.wikipedia.org/wiki/Iloilo_City): 10.700, 122.570, 3 nautical miles away.",
     "Position: the anchorage in Iloilo Strait off the town, Panay, from the charted position of the port (about 10-41 N, 122-34 E).",
     "Wikipedia, \"USS Houston (CA-30)\": Houston anchored off Iloilo from 2 to 8 December 1941.",
-    "S. E. Morison, History of United States Naval Operations in World War II, vols. 3 and 13: the Japanese landing on Panay on 16 April 1942 and the American landing near Iloilo on 18 March 1945."
+    "S. E. Morison, History of United States Naval Operations in World War II, vols. 3 and 13: the Japanese landing on Panay on 16 April 1942 and the American landing near Iloilo on 18 March 1945.",
+    "R. R. Smith, Triumph in the Philippines (US Army in World War II, https://www.ibiblio.org/hyperwar/USA/USA-P-Triumph/index.html), p. 601: the landing of 18 March 1945."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 580 metres off, at the nearest open water."
 }

@@ -25,9 +25,24 @@
   "airfield": {
     "land": true,
     "seaplanes": false,
-    "landFrom": "1943-12-15"
+    "landFrom": "1943-12-15",
+    "fields": [
+      {
+        "name": "Finschhafen",
+        "navy": "unitedStates",
+        "from": "1943-12-15",
+        "runways": 1,
+        "lengthM": 1829,
+        "surface": "coral",
+        "fix": "estimated"
+      }
+    ]
   },
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+    "Position checked against Wikipedia, \"Finschhafen\" (https://en.wikipedia.org/wiki/Finschhafen): -6.600, 147.850, 1 nautical mile away.",
+    "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), pp. 279 and 293 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-26.html): the Army airstrip and naval base built from November 1943.",
+    "Wikipedia, \"Finschhafen Airport\" (https://en.wikipedia.org/wiki/Finschhafen_Airport): its 6,000-foot runway, the first fighters based there on 16 December 1943.",
+    "J. Miller, CARTWHEEL: The Reduction of Rabaul (US Army in World War II, https://www.ibiblio.org/hyperwar/USA/USA-P-Rabaul/index.html): retaken on 2 October 1943.",
+    "Still from memory, with no source found: the kind of port it was: UNSURE."
   ]
 }

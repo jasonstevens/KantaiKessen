@@ -19,11 +19,100 @@
   "port": "harbour",
   "airfield": {
     "land": true,
-    "seaplanes": true
+    "seaplanes": true,
+    "fields": [
+      {
+        "name": "Lakunai",
+        "navy": "australia",
+        "runways": 1,
+        "fix": "estimated"
+      },
+      {
+        "name": "Rapopo",
+        "navy": "japan",
+        "from": "1943-01-01",
+        "runways": 1,
+        "surface": "paved",
+        "fix": "estimated"
+      },
+      {
+        "name": "Tobera",
+        "navy": "japan",
+        "from": "1943-08-01",
+        "runways": 1,
+        "surface": "paved",
+        "fix": "estimated"
+      },
+      {
+        "name": "Vunakanau",
+        "navy": "australia",
+        "runways": 1,
+        "fix": "estimated"
+      }
+    ]
   },
-  "sources": [
-    "Positions from the harbours' charted anchorages (latitude and longitude as given in the US Hydrographic Office and Admiralty sailing directions, to the nearest minute).",
-    "Dates of capture from the standard campaign histories (S. E. Morison, History of United States Naval Operations in World War II; S. W. Roskill, The War at Sea)."
+  "guns": [
+    {
+      "battery": "Coast guns, 12 cm to 15 cm",
+      "navy": "japan",
+      "gun": "ijn-14cm-50-3rd-year-type",
+      "mounts": 43,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1943-06-01",
+      "fix": "estimated"
+    },
+    {
+      "battery": "Army heavy anti-aircraft guns",
+      "navy": "japan",
+      "gun": "ija-75mm-type-88",
+      "mounts": 72,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1943-06-01",
+      "fix": "estimated"
+    },
+    {
+      "battery": "Army light anti-aircraft guns",
+      "navy": "japan",
+      "gun": "ija-20mm-type-98",
+      "mounts": 120,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1943-06-01",
+      "fix": "estimated"
+    },
+    {
+      "battery": "Navy heavy anti-aircraft guns",
+      "navy": "japan",
+      "gun": "ijn-12cm-45-10th-year-type",
+      "mounts": 35,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "open",
+      "from": "1943-06-01",
+      "fix": "estimated"
+    },
+    {
+      "battery": "Navy light anti-aircraft guns",
+      "navy": "japan",
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 140,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1943-06-01",
+      "fix": "estimated"
+    }
   ],
-  "notes": "Its charted position falls on land in the land mask, so ships lie 800 metres off, at the nearest open water."
+  "sources": [
+    "Position checked against Wikipedia, \"Bombing of Rabaul (November 1943)\" (https://en.wikipedia.org/wiki/Bombing_of_Rabaul_(November_1943)): -4.199, 152.168, 2 nautical miles away.",
+    "J. Miller, CARTWHEEL: The Reduction of Rabaul (US Army in World War II), pp. 230 and 312 (https://www.ibiblio.org/hyperwar/USA/USA-P-Rabaul/USA-P-Rabaul-16.html): 367 anti-aircraft guns (192 the army's, 175 the navy's) from 13.2 mm to 12.7 cm and 43 coast guns up to 15 cm at its strongest; four all-weather fields, Lakunai, Vunakanau, Rapopo and Tobera.",
+    "W. F. Craven and J. L. Cate, The Army Air Forces in World War II, vol. 4, p. 313 (https://www.ibiblio.org/hyperwar/AAF/IV/AAF-IV-10.html), and H. I. Shaw and D. T. Kane, Isolation of Rabaul (History of U.S. Marine Corps Operations in World War II, vol. 2), pp. 487 and 537: the same counts, and eleven radar sets in the Rabaul and Kavieng area seeing up to 90 miles, with as many smaller ones to 72.",
+    "S. Milner, Victory in Papua (US Army in World War II), p. 7 (https://www.ibiblio.org/hyperwar/USA/USA-P-Papua/USA-P-Papua-1.html): the landing in the night of 22 January 1942."
+  ],
+  "notes": "Its charted position falls on land in the land mask, so ships lie 800 metres off, at the nearest open water. Only totals are on record for its guns: the source's words are \"367 antiaircraft weapons\", from 13.2 mm to 12.7 cm, and \"43 coast defense guns\" up to 150 mm. The split by kind, and mid-1943 as their day, are my estimate. The Japanese radar cannot be entered: the war gives a base's radar to whoever holds it. Rapopo's and Tobera's opening days are my estimate; Keravat, never fully working, is left out."
 }

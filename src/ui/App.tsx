@@ -7,7 +7,7 @@ import { Chart } from './chart/Chart.tsx'
 import { AirOperations } from './panels/AirOperations.tsx'
 import { BasePanel } from './panels/BasePanel.tsx'
 import { ContactPanel } from './panels/ContactPanel.tsx'
-import { AdmiralsPanel } from './panels/AdmiralsPanel.tsx'
+import { type AdmiralsList, AdmiralsPanel } from './panels/AdmiralsPanel.tsx'
 import { IntelligencePanel } from './panels/IntelligencePanel.tsx'
 import { WarEndDialog } from './war/WarEndDialog.tsx'
 import { WarPanel } from './war/WarPanel.tsx'
@@ -30,6 +30,8 @@ import { CLEAR_SIZE_START, type ChartLayer, ChartLayers, DEFAULT_LAYERS } from '
 import { ForcesTree } from './shell/ForcesTree.tsx'
 import { MessageLog } from './shell/MessageLog.tsx'
 import { StaffSettings } from './shell/StaffSettings.tsx'
+import { Trouble } from './shell/Trouble.tsx'
+import { type AwaitedForce, awaitedForce } from './sim/awaitedForce.ts'
 import { TopBar } from './shell/TopBar.tsx'
 import { useSim } from './sim/useSim.ts'
 import { HelpProvider } from './help/HelpContext.tsx'
@@ -65,6 +67,9 @@ export function App() {
   const [admirals, setAdmirals] = useState(false)
   /** The admiral open in the Admirals panel, if one is. */
   const [admiralId, setAdmiralId] = useState<string>()
+  /** The fleet open there, if one is, and which of the panel's lists is behind them. */
+  const [openFleetId, setOpenFleetId] = useState<number>()
+  const [admiralsList, setAdmiralsList] = useState<AdmiralsList>('officers')
   const [intelligence, setIntelligence] = useState(false)
   const [war, setWar] = useState(false)
   /** The sheet open on a task force's card. It outlasts the selection, so it is still open on the next task force. */
@@ -82,8 +87,8 @@ export function App() {
   const [lastPlace, setLastPlace] = useState<ManualPlace>('clock')
   /** The keys card, up while "?" is held. */
   const [keysCard, setKeysCard] = useState(false)
-  /** The task forces there were when one was formed or detached, so the new one can be selected when it appears. */
-  const [formedAmong, setFormedAmong] = useState<number[]>()
+  /** The task force just ordered formed or detached, so it can be selected when it appears. */
+  const [awaited, setAwaited] = useState<AwaitedForce>()
   /** Where the chart was last asked to centre, with a count so the same place can be asked for again. */
   const [focus, setFocus] = useState<{ position: Position; key: number; scale?: number }>()
   /** The refusal the player has dismissed, by its count. */
@@ -197,13 +202,17 @@ export function App() {
     }
   })
 
-  // A task force just formed is selected as soon as the simulation shows it.
-  const formed = formedAmong && view?.taskForces.find(taskForce => !formedAmong.includes(taskForce.id))
-  if (formed) {
-    setFormedAmong(undefined)
-    setSelectedId(formed.id)
-    setSelectedBaseId(undefined)
+  // A task force just formed is selected as soon as the simulation shows it, and forgotten if its order is refused.
+  const formed = awaited && view && awaitedForce(awaited, view.taskForces.map(taskForce => taskForce.id), sim.refusal?.count ?? 0)
+  if (formed !== undefined) {
+    setAwaited(undefined)
+    if (formed !== 'refused') {
+      setSelectedId(formed)
+      setSelectedBaseId(undefined)
+    }
   }
+  // Another war has its own ending to tell of, though most end at the same time.
+  if (endSeen !== undefined && view && !view.ended) setEndSeen(undefined)
 
   function select(taskForceId: number | undefined, baseId: string | undefined, contactId?: number): void {
     setSelectedId(taskForceId)
@@ -251,6 +260,17 @@ export function App() {
               lone={lone}
             />
     )
+  }
+
+  /** Opens a fleet in the Admirals panel, or, with none given, the list of them. */
+  function openFleet(id: number | undefined): void {
+    select(undefined, undefined)
+    setAdmiralId(undefined)
+    setOpenFleetId(id)
+    setAdmiralsList('fleets')
+    setAdmirals(true)
+    setIntelligence(false)
+    setWar(false)
   }
 
   /** The Field Manual page about the panel open now. */
@@ -302,9 +322,11 @@ export function App() {
 
   /** What the saved games can do, on the front page and in "Load game". */
   const saves: SavesActions = {
-    onLoad: save => {
+    onLoad: async save => {
       select(undefined, undefined)
-      return sim.load(save)
+      setAwaited(undefined)
+      await sim.load(save)
+      setEndSeen(undefined)
     },
     onToFile: async save => keepFile(await sim.saveFile({ save })),
     onFromFile: sim.loadFile,
@@ -312,9 +334,12 @@ export function App() {
 
   function startWar(chosen: WarChosen): void {
     select(undefined, undefined)
+    setAwaited(undefined)
     sim.newWar(chosen.scenario, chosen.side, chosen.whatIfs)
   }
 
+  if (sim.notReady) return <Trouble title="The game could not be loaded" text="Part of it did not arrive, or could not be read. Check the connection, then try again. Your saved games are untouched." action="Try again" onAction={sim.tryAgain} />
+  if (!view && sim.newWarFailed) return <Trouble title="The war could not be opened" text="Something went wrong in the game as it was set up. Try another start date, or load a saved game." action="Back" onAction={sim.dismissNewWarFailed} />
   if (!sim.ready) return <p className="loading">Loading the chart…</p>
   if (!view && gallery) {
     return (
@@ -354,7 +379,7 @@ export function App() {
   // The next number not yet used by a "Task force N" of the side's.
   const numbers = view.taskForces.map(taskForce => /^Task force (\d+)$/.exec(taskForce.name)?.[1]).filter(number => number !== undefined).map(Number)
   const suggestedName = `Task force ${Math.max(0, ...numbers) + 1}`
-  const others = view.taskForces.map(taskForce => taskForce.id)
+  const awaitForce = (): void => setAwaited({ among: view.taskForces.map(taskForce => taskForce.id), refusals: sim.refusal?.count ?? 0 })
   const watched = watching && watchedStrike(view, watching)
   const watchingFlight = watching?.kind === 'flight' ? watching.id : undefined
 
@@ -365,6 +390,7 @@ export function App() {
         side={view.side}
         time={view.time}
         paused={paused}
+        stopped={sim.stopped}
         compression={compression}
         onPaused={setPaused}
         onCompression={setCompression}
@@ -536,8 +562,10 @@ export function App() {
               onAdmiral={id => {
                 select(undefined, undefined)
                 setAdmiralId(id)
+                setOpenFleetId(undefined)
                 setAdmirals(true)
               }}
+              onFleet={openFleet}
               onOrders={orders => sim.send({ type: 'SetBattleOrders', taskForceId: selected.id, orders })}
               onLaunchTorpedoes={() => sim.send({ type: 'LaunchTorpedoes', taskForceId: selected.id })}
               onBattleView={() => goTo(selected.position, BATTLE_SCALE * 4)}
@@ -545,7 +573,7 @@ export function App() {
               onClearRoute={() => sim.send({ type: 'ClearRoute', taskForceId: selected.id })}
               onDetach={(shipIds, name) => {
                 sim.send({ type: 'DetachShips', taskForceId: selected.id, shipIds, name })
-                setFormedAmong(others)
+                awaitForce()
               }}
               onEnterPort={baseId => {
                 sim.send({ type: 'EnterPort', taskForceId: selected.id, base: baseId })
@@ -575,7 +603,7 @@ export function App() {
               onKeepShip={(shipId, keep) => sim.send({ type: 'KeepShip', shipId, keep })}
               onForm={(shipIds, name, loading) => {
                 sim.send({ type: 'FormTaskForce', base: selectedBase.id, shipIds, name, loading })
-                setFormedAmong(others)
+                awaitForce()
               }}
             />
           )}
@@ -587,7 +615,16 @@ export function App() {
               taskForces={view.taskForces}
               bases={view.bases.filter(base => base.side === view.side && base.port !== 'anchorage' && !base.ashore).map(base => ({ id: base.id, name: base.name.replace(/ \(.*/, '') })).sort((a, b) => a.name.localeCompare(b.name))}
               openId={admiralId}
-              onOpen={setAdmiralId}
+              onOpen={id => {
+                setAdmiralId(id)
+                setOpenFleetId(undefined)
+              }}
+              fleets={view.fleets}
+              openFleetId={openFleetId}
+              onOpenFleet={openFleet}
+              list={admiralsList}
+              onList={setAdmiralsList}
+              time={view.time}
               onTaskForce={id => {
                 select(id, undefined)
                 const taskForce = view.taskForces.find(candidate => candidate.id === id)
@@ -642,7 +679,11 @@ export function App() {
             refusal={refusal && { reason: refusal.reason, onDismiss: () => setDismissed(refusal.count) }}
             warning={warning && { reason: warning.reason, onDismiss: () => setDismissedWarning(warning.count) }}
             autosaveFailure={autosaveFailure && { reason: autosaveFailure.reason, onDismiss: () => setDismissedAutosave(autosaveFailure.count) }}
+            stopped={sim.stopped ? { onLoad: () => setDialog('load') } : undefined}
+            newWarFailed={sim.newWarFailed ? { onDismiss: sim.dismissNewWarFailed } : undefined}
             choicesFor={message => {
+              const due = message.kind === 'rotationDue' ? view.fleets.find(fleet => fleet.id === message.fleetId) : undefined
+              if (due) return [{ label: `Open ${due.name}`, onChoose: () => openFleet(due.id) }]
               const taskForce = view.taskForces.find(each => each.id === message.taskForceId)
               if (!taskForce) return []
               const decision = taskForce.dryShip
@@ -718,8 +759,8 @@ export function App() {
       {keysCard && <KeysCard />}
       {dialog === 'settings' && <SettingsDialog onClose={() => setDialog(undefined)} />}
       {dialog === 'alerts' && <AlertSettingsDialog settings={sim.alertSettings} onChange={sim.setAlertSettings} onClose={() => setDialog(undefined)} />}
-      {dialog === 'newWar' && <NewWarDialog scenarios={sim.scenarios} whatIfs={sim.whatIfs} onClose={() => setDialog(undefined)} onStart={startWar} />}
-      {dialog === 'load' && <LoadDialog onClose={() => setDialog(undefined)} {...saves} />}
+      {dialog === 'newWar' && <NewWarDialog stopped={sim.stopped} scenarios={sim.scenarios} whatIfs={sim.whatIfs} onClose={() => setDialog(undefined)} onStart={startWar} />}
+      {dialog === 'load' && <LoadDialog stopped={sim.stopped} onClose={() => setDialog(undefined)} {...saves} />}
     </div>
     </HelpProvider>
   )

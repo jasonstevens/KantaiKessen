@@ -32,6 +32,15 @@ function storedAlertSettings(): AlertSettings {
 export interface Sim {
   /** The land mask and the scenarios have loaded, so a war can be started or loaded. */
   ready: boolean
+  /** They could not be, so nothing can until "Try again" does it. */
+  notReady: boolean
+  /** Loads the game's data afresh. */
+  tryAgain: () => void
+  /** The war stopped on an error in the simulation: it can't go on or be saved, and another must be loaded or begun. */
+  stopped: boolean
+  /** The new war asked for could not be opened. */
+  newWarFailed: boolean
+  dismissNewWarFailed: () => void
   /** Undefined until a war is started or loaded. */
   view: SideView | undefined
   /** The land mask, for the chart to tell land from sea under the pointer. */
@@ -83,6 +92,11 @@ export function useSim(): Sim {
   const [paused, setPausedState] = useState(true)
   const [compression, setCompressionState] = useState(60)
   const [viewAt, setViewAt] = useState(0)
+  const [notReady, setNotReady] = useState(false)
+  /** How many times the game's data has been asked for: each time in a worker of its own. */
+  const [attempt, setAttempt] = useState(1)
+  const [stopped, setStopped] = useState(false)
+  const [newWarFailed, setNewWarFailed] = useState(false)
   const [refusal, setRefusal] = useState<{ reason: string; count: number }>()
   const [warning, setWarning] = useState<{ reason: string; count: number }>()
   const [autosaveFailure, setAutosaveFailure] = useState<{ reason: string; count: number }>()
@@ -113,6 +127,12 @@ export function useSim(): Sim {
           pending.current.get(message.requestId)?.reject(new Error(message.reason))
           pending.current.delete(message.requestId)
           break
+        case 'newWarFailed':
+          setNewWarFailed(true)
+          break
+        case 'notReady':
+          setNotReady(true)
+          break
         case 'refused':
           setRefusal(previous => ({ reason: message.reason, count: (previous?.count ?? 0) + 1 }))
           break
@@ -120,6 +140,7 @@ export function useSim(): Sim {
           setWarning(previous => ({ reason: message.reason, count: (previous?.count ?? 0) + 1 }))
           break
         case 'scenarios':
+          answered = true
           setScenarios(message.scenarios)
           setWhatIfs(message.whatIfs)
           break
@@ -128,10 +149,21 @@ export function useSim(): Sim {
           setViewAt(performance.now())
           setPausedState(message.paused)
           setCompressionState(message.compression)
+          setStopped(message.stopped)
+          break
+        case 'warStopped':
+          setPausedState(true)
+          setStopped(true)
           break
       }
     }
     let cancelled = false
+    let answered = false
+    // A worker that can't be loaded or started says so here and nowhere else.
+    worker.onerror = event => {
+      console.error('The simulation has failed:', event.message)
+      if (!answered) setNotReady(true)
+    }
     // GSHHG's mask, and its finer level from OpenStreetMap's coast in the harbours (`landMask.ts`).
     const bytes = (path: string): Promise<ArrayBuffer> => fetch(`${import.meta.env.BASE_URL}${path}`).then(response => {
       if (!response.ok) throw new Error(`${path}: ${response.status}`)
@@ -144,14 +176,23 @@ export function useSim(): Sim {
         worker.postMessage({ type: 'init', mask: buffer, fineMask: fine } satisfies ToWorker, [buffer, fine])
         worker.postMessage({ type: 'alertSettings', settings: storedAlertSettings() } satisfies ToWorker)
       })
+      .catch((error: unknown) => {
+        if (cancelled) return
+        console.error('The land could not be loaded:', error)
+        setNotReady(true)
+      })
     return () => {
       cancelled = true
       worker.terminate()
     }
+  }, [attempt])
+  const tryAgain = useCallback(() => {
+    setNotReady(false)
+    setAttempt(previous => previous + 1)
   }, [])
 
   const autosave = useAutosave()
-  useEffect(() => post({ type: 'autosaveSetting', on: autosave }), [autosave, post])
+  useEffect(() => post({ type: 'autosaveSetting', on: autosave }), [attempt, autosave, post])
   // The war is saved as the page is hidden, and as it closes or is left. A browser ends the worker with the page and
   // waits for neither, so leaving is held up for the few milliseconds the worker needs to hand the war over.
   const inWar = view !== undefined
@@ -184,6 +225,7 @@ export function useSim(): Sim {
   const watch = useCallback((shipId: string | undefined) => post({ type: 'watch', shipId }), [post])
   const newWar = useCallback((scenario: string, side: Side, whatIfs: string[]) => {
     setAlerts([])
+    setNewWarFailed(false)
     post({ type: 'new', seed: Date.now() >>> 0, side, scenario, whatIfs })
   }, [post])
   /** Asks something of the worker that it answers. */
@@ -205,6 +247,7 @@ export function useSim(): Sim {
     return { name: answer.name, file: answer.file }
   }, [ask])
   const loadFile = useCallback(async (file: Blob) => (await ask(requestId => ({ type: 'loadFile', requestId, file })))?.name ?? '', [ask])
+  const dismissNewWarFailed = useCallback(() => setNewWarFailed(false), [])
   const dismissAlerts = useCallback((messageIds: number[]) => setAlerts(previous => previous.filter(alert => !messageIds.includes(alert.message.id))), [])
   const setAlertSettings = useCallback((settings: AlertSettings) => {
     setAlertSettingsState(settings)
@@ -216,5 +259,5 @@ export function useSim(): Sim {
     }
   }, [post])
 
-  return { ready: mask !== undefined && scenarios.length > 0, view, mask, scenarios, whatIfs, paused, compression, viewAt, refusal, warning, autosaveFailure, alerts, dismissAlerts, alertSettings, setAlertSettings, send, setPaused, setCompression, watch, newWar, save, load, saveFile, loadFile }
+  return { ready: mask !== undefined && scenarios.length > 0, notReady, tryAgain, stopped, newWarFailed, dismissNewWarFailed, view, mask, scenarios, whatIfs, paused, compression, viewAt, refusal, warning, autosaveFailure, alerts, dismissAlerts, alertSettings, setAlertSettings, send, setPaused, setCompression, watch, newWar, save, load, saveFile, loadFile }
 }

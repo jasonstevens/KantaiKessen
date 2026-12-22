@@ -1,0 +1,23 @@
+{
+  "name": "10-inch M1895",
+  "navy": "unitedStates",
+  "calibreMm": 254,
+  "barrelLengthCalibres": 34,
+  "shells": [
+    {
+      "kind": "armourPiercing",
+      "weightKg": 280,
+      "muzzleVelocityMps": 670
+    }
+  ],
+  "roundsPerMinute": 1,
+  "maxRange": {
+    "yards": 14700,
+    "elevationDegrees": 12
+  },
+  "published": [],
+  "sources": [
+    "Wikipedia, \"10-inch gun M1895\" (https://en.wikipedia.org/wiki/10-inch_gun_M1895): 617 lb shell, 34 calibres, disappearing carriage to 12 degrees, 14,700 yards."
+  ],
+  "notes": "The Army's 10-inch gun on a disappearing carriage (Corregidor, Fort Wint). Its muzzle velocity was in none of the sources opened: UNSURE, worked out as the one that gives the published greatest range with the drag fitted to the Army's 12-inch gun of the same age, whose velocity, range and elevation are all on record. Its rate of fire was not found: UNSURE, taken from guns of its calibre. Army coast gun on shore: no ship carried it."
+}

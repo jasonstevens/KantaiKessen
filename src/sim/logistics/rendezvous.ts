@@ -1,3 +1,4 @@
+import { heldByDisabled } from '../combat/disabled.ts'
 import { tell } from '../detect/messages.ts'
 import type { Message } from '../detect/messages.ts'
 import type { SimState, World } from '../state.ts'
@@ -63,10 +64,10 @@ function oilerAt(state: SimState, world: World, side: TaskForce['side'], baseId:
  */
 export function proposeOil(state: SimState, world: World, taskForce: TaskForce): OilProposal | undefined {
   // A force with its tanks as full as a meeting would leave them has nothing to gain from one.
-  if (fuelled(state, world, taskForce)) return undefined
+  if (fuelled(state, world, taskForce) || heldByDisabled(taskForce)) return undefined
   let best: (OilProposal & { nmi: number }) | undefined
   for (const other of state.taskForces) {
-    if (other === taskForce || other.side !== taskForce.side || !isOilerForce(state, world.data, other)) continue
+    if (other === taskForce || other.side !== taskForce.side || !isOilerForce(state, world.data, other) || heldByDisabled(other)) continue
     if (other.rendezvous?.withId !== undefined && other.rendezvous.withId !== taskForce.id) continue
     if (other.convoy) continue
     const at = meetingPoint(world, taskForce, other)
@@ -163,6 +164,7 @@ export function orderRendezvous(state: SimState, world: World, taskForce: TaskFo
   } else {
     other = state.taskForces.find(each => each.id === order.withId && each.side === taskForce.side)
     if (!other || other === taskForce) return 'No such task force.'
+    if (heldByDisabled(other)) return `${other.name} is lying by a disabled ship and can't leave her.`
   }
   const otherGives = isOilerForce(state, data, other)
   const thisGives = isOilerForce(state, data, taskForce)

@@ -1,0 +1,24 @@
+{
+  "name": "10 cm Type 14",
+  "navy": "japan",
+  "calibreMm": 105,
+  "barrelLengthCalibres": 40,
+  "shells": [
+    {
+      "kind": "highExplosive",
+      "weightKg": 16,
+      "muzzleVelocityMps": 700
+    }
+  ],
+  "roundsPerMinute": 10,
+  "maxRange": {
+    "yards": 17800,
+    "elevationDegrees": 45
+  },
+  "published": [],
+  "sources": [
+    "United States War Department, Handbook on Japanese Military Forces, TM-E 30-480 (1944), chapter 9 (https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-9.html): 105 mm, 2,300 ft/s, 10 rounds a minute.",
+    "Wikipedia, \"Type 14 10 cm AA gun\" (https://en.wikipedia.org/wiki/Type_14_10_cm_AA_gun): L/40, 700 m/s, 16,300 m greatest range."
+  ],
+  "notes": "The Japanese Army's heaviest mobile anti-aircraft gun, few in number. The shell's weight is not in the sources opened: UNSURE, 16 kg is that of other 105 mm shells. The range is entered at 45 degrees, the elevation not being given."
+}

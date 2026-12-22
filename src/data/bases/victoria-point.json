@@ -11,7 +11,7 @@
       "navy": "britain"
     },
     {
-      "from": "1941-12-16",
+      "from": "1941-12-09",
       "side": "japan",
       "navy": "japan"
     }
@@ -22,7 +22,10 @@
     "seaplanes": false
   },
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+    "Position checked against Wikipedia, \"Kawthaung\" (https://en.wikipedia.org/wiki/Kawthaung): 9.983, 98.550, less than a mile away.",
+    "D. Gillison, Royal Australian Air Force 1939-1942 (Australia in the War of 1939-1945, Air, vol. 1, https://www.awm.gov.au/collection/C1417315), chapter 11: Japanese troops there by 9 December 1941.",
+    "G. H. Gill, Royal Australian Navy 1939-1942 (Australia in the War of 1939-1945, Navy, vol. 1, https://www.awm.gov.au/collection/C1417313), chapter 15: its airfield taken early that month.",
+    "Still from memory, with no source found: the kind of port it was: UNSURE."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 400 metres off, at the nearest open water."
 }

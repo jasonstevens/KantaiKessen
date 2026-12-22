@@ -1,4 +1,5 @@
 import { sinkShip } from '../combat/damage.ts'
+import { PATROL_RADIUS_NMI, staffRunsSubmarines } from '../combat/submarine.ts'
 import { nextRandom } from '../core/random.ts'
 import type { ShipType } from '../data/schema.ts'
 import { tell } from '../detect/messages.ts'
@@ -73,14 +74,19 @@ export function capture(state: SimState, world: World, base: BaseState, to: Side
   }
   if (away.length > 0) {
     const fled = newTaskForce(state, world, from, `Ships from ${name}`, position, 0, away)
-    let nearest: { nmi: number; at: typeof position } | undefined
+    let nearest: { id: string; nmi: number; at: typeof position } | undefined
     for (const other of state.bases) {
       const there = world.data.bases[other.id]
       if (other.side !== from || other === base || !there || there.port === 'anchorage') continue
       const nmi = distanceNmi(position, there.position)
-      if (!nearest || nmi < nearest.nmi) nearest = { nmi, at: there.position }
+      if (!nearest || nmi < nearest.nmi) nearest = { id: other.id, nmi, at: there.position }
     }
     if (nearest) sailTo(world, fled, nearest.at)
+    // Nothing but submarines is nobody's to take up but the staff that runs them: they are bound home to that port.
+    if (nearest && fled.submerged !== undefined && staffRunsSubmarines(state, from)) {
+      fled.staff = true
+      fled.patrol = { centre: position, radiusNmi: PATROL_RADIUS_NMI, targets: from === 'japan' ? 'warships' : 'merchants', home: nearest.id, back: true }
+    }
   }
   state.flotillas = state.flotillas.filter(flotilla => !(flotilla.base === base.id && flotilla.side === from))
   state.squadrons = state.squadrons.filter(squadron => !('baseId' in squadron.home && squadron.home.baseId === base.id && squadron.side === from))
