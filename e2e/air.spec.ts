@@ -72,7 +72,7 @@ test('a search and a strike are flown from a carrier force, and her flight deck 
   await strike.getByRole('button', { name: 'Fill with all ready' }).click()
   if (shots) await strike.screenshot({ path: `${shots}/strike-form.png` })
   await strike.getByRole('button', { name: 'Order strike' }).click()
-  await expect(air.locator('.air-flights')).toContainText(/strike on contact \d+, \d+ aircraft/)
+  await expect(air.locator('.air-flights')).toContainText(/strike on contact \d+, deckload 1, \d+ aircraft/)
   if (shots) await air.screenshot({ path: `${shots}/air-operations.png` })
 
   // The clock runs: the deck crews arm and spot them.
@@ -134,5 +134,24 @@ test('a carrier under attack from the air can be conned, and the raid is seen by
   await page.getByRole('button', { name: 'Stop', exact: true }).click()
   // Her course is the player's, not the dodging of her force.
   await expect(conn.getByLabel('Course (degrees)')).toHaveValue('200')
-  if (shots) await page.screenshot({ path: `${shots}/under-attack.png` })
+  if (!shots) return
+  await page.screenshot({ path: `${shots}/under-attack.png` })
+  // The attack on the globe and then the flat chart, from far out to close in.
+  const chart = page.locator('canvas.chart-canvas')
+  for (const projection of ['Globe', 'Mercator']) {
+    await page.getByRole('button', { name: projection }).click()
+    await page.waitForTimeout(1500)
+    await page.getByRole('navigation', { name: 'Forces' }).getByRole('button', { name: /^Task Force 17/ }).click()
+    await page.waitForTimeout(1500)
+    for (const close of (await page.locator('.panel-close').all()).toReversed()) await close.click({ timeout: 2000 }).catch(() => undefined)
+    await page.mouse.move(742, 452)
+    for (let step = 0; step < 6; step++) {
+      await chart.screenshot({ path: `${shots}/attack-${projection}-${step}.png` })
+      for (let turn = 0; turn < 3; turn++) await page.mouse.wheel(0, -300)
+      await page.waitForTimeout(900)
+    }
+    // Out again before the projection changes.
+    for (let turn = 0; turn < 18; turn++) await page.mouse.wheel(0, 300)
+    await page.waitForTimeout(1500)
+  }
 })

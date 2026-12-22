@@ -87,12 +87,16 @@ covering force under an admiral who seeks night action is timed to arrive by nig
 a strike at the best contact report, and a base's daily raid on the nearest enemy airfield
 (`doc/simulation/air.md` has the rules). It runs the other side always, the player's bases unless "Staff runs
 air operations" is unticked, and the player's ships only when it is ticked. It plans nothing beyond the day: no
-operations, no moving of squadrons, no holding a strike back for a better target.
+operations and no moving of squadrons.
 
 Added 5 December 2026, from the benches and the headless wars:
 
 - A scout holds a force she finds for up to four hours, or until her fuel sends her home, and does so on her
   homeward leg as on her way out.
+- Added 22 December 2026 (`doc/simulation/air.md`, "Carrier battles"): a carrier's staff searches by its navy's
+  practice, strikes only on a report with a course and speed, holds a deckload armed for ships while the enemy is near,
+  sends it at a field its raid has left working when no ships are heard of, and passes over a force lying stopped for one
+  under way.
 - No strike is flown at submarines, and submarines dive as a raid comes in: it attacks only the one time in ten
   it catches a boat on the surface. Before, air strikes with torpedoes sank some 40 Allied boats in 200 days.
 

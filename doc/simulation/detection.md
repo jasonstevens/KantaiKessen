@@ -34,6 +34,9 @@ Ships and bases sight ships; aircraft, submarines and intelligence come with the
   searchlight on, a ship burning, or star shell burning over it) is detected from 20 miles, the visibility allowing,
   by a side that would not otherwise see it. In action, star shell, searchlights, fires and gun flashes light ships
   up and smoke hides them from the eye (`doc/simulation/engagements.md`, "The night action").
+- **From the air** (22 December 2026): a search aircraft that finds a force closes once to tell its ships, course and speed, then
+  holds it from further off. A contact keeps the track it has made good over its reports (`doc/simulation/air.md`,
+  "Finding the target").
 - **Radar** finds a large ship at its set's recorded range and a smaller one nearer, in any light or weather, and
   gives no more than detected. A ship has a set from the day it was fitted (`sensors` in her file).
 - **Contacts.** One per enemy task force per side, holding where it was last reported (off by up to 8% of the

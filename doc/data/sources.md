@@ -634,12 +634,20 @@ Loadings are loaded weight in kg by wing area in square metres and by take-off h
 calibre in mm times number. The result is rounded to a half and held between 4 and 10. Speed counts most, then
 turning and climbing alike, then guns. The exponents are Claude's. Armour and tanks are left out because the sim counts them
 separately. The formula knows nothing of height, so types whose engines faded high up (P-39, P-40) come out too well.
+Nor do their sourced rates of climb show it (P-39D and P-40E: `climbFtPerMin`), so the height model of 22 December
+2026 doesn't put it right.
 The Ki-43-I and Bf 109T are judged, and so are the low ratings of bombers and floatplanes, which the sim does not use.
 
 Where good sources disagreed: the Ki-61 has TAIC's 1,040 miles, not the 313 of the article's table; the Ki-84 has 370
 knots, on which TAIC and the article agree; the B-29's sheet is from 1950 and generous for 1944; the J2M3 has no armour
 or protected tanks, as TAIC found.
 
+- **Rate of climb** (`climbFtPerMin`, 22 December 2026): the mean to about 20,000 feet, on the five fighters of the 1942
+  carrier battles and Guadalcanal, each file naming its source. A type without one climbs at 1,500 (judgement).
+- **How each navy worked its aircraft** (`airPractice/`, 7 files, 22 December 2026): one file a navy and date, each
+  figure sourced or marked judgement in its notes. From the four Combat Narratives of the Office of Naval Intelligence,
+  Nagumo's report and the articles listed in `doc/simulation/carrier-battles-record.md`. Britain's and Germany's are
+  placeholders copied from the American one of 1941.
 - **Air units that arrive** (`airUnits/`, 79 units, added 6 December 2026): each unit's day, base, type and
   strength are from memory of its history, with no source open, the strengths in round numbers and the base the
   one in the data nearest where it was: UNSURE, all of it, and each file says so. A unit that could not have been

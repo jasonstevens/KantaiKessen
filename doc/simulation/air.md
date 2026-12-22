@@ -41,22 +41,22 @@ Code in `src/sim/air/`; orders in `src/sim/command.ts` (`OrderSearch`, `OrderStr
   every 5. Landed aircraft are serviced for 30 minutes before they can go again. A carrier launches and lands
   only on the wind over her deck ("Into the wind" below): a task force turns into the wind for it unless ordered to
   hold its course.
-- **Searches** fan out, one aircraft a leg: out, across and back, between two bearings. An aircraft sights what
+- **Searches** (who flies them and where: "Carrier battles" below) fan out: out, across and back, between two bearings. An aircraft sights what
   its visibility lets it (`src/sim/detect/contacts.ts`), reports types wrongly and positions tens of miles out,
   and shadows what it finds for up to 4 hours (`SHADOW_SECONDS`), or until her fuel sends her home.
-- **Strikes** fly to where the contact should be when they arrive. They attack any enemy force they sight there;
-  otherwise they hunt on 30-mile legs while fuel allows, then report they found nothing and bring their bombs
-  home. Fighters sent go as escort.
+- **Strikes** fly to where the contact should be when they arrive, and hunt round it while fuel allows ("Finding the
+  target" below); finding nothing they say so and bring their bombs home. Fighters sent go as escort.
 - **Raid warning:** air search radar (`airRangeNmi` on the set), a base's `airWarning`, or lookouts at 12 miles
   (3 at night), checked every 5 minutes.
-- **Interception** (`attack.ts`): the patrol within 25 miles meets the raid, all of it if warned and 0.4 of it if
-  not. Escorts hold off their own number, weighted by type rating and experience; the fighters left over shoot
+- **Interception** (`attack.ts`): the patrol within 25 miles meets the raid, by height since 22 December 2026
+  ("Height" below). Escorts hold off their own number, weighted by type rating and experience; the fighters left over shoot
   at the bombers.
 - **Anti-aircraft fire** comes from each class's own batteries: heavy (75 mm and over, and dual-purpose main
   guns) and light, from the ships of the force. Japanese fire is counted at 0.6 (heavy)
   and 0.8 (light) of American for its directors and mounts; American heavy fire is 1.6 times as deadly from
   5 January 1943, when the proximity fuze was first used in action.
-- **Attacks** go in by sections of three. Chance of a hit for each aircraft
+- **Attacks** go in by sections of three. On ships under way, dive bombs and torpedoes have had no chance of their own
+  since 22 December 2026 ("The air action" below); what follows holds in harbour, and for level bombing. Chance of a hit for each aircraft
   before fire, fighters, cloud, the target's speed and the pilots' experience: torpedo 0.11, dive bombing 0.25,
   level bombing 0.008 a bomb on a ship under way and 0.02 on one lying still (0.05 until 5 December 2026: Allied
   bombers were sinking some twenty Japanese ships in port in the first 200 days). Bombs go through the damage model
@@ -90,14 +90,12 @@ Code in `src/sim/air/`; orders in `src/sim/command.ts` (`OrderSearch`, `OrderStr
 Not built, or simpler than the plan:
 
 - Anti-submarine patrols, long-range reconnaissance as its own mission, and transfers between homes.
-- An attack on ships at sea, or a raid on a base, goes in section by section over minutes ("Strikes as they went
-  in" and "Raids on bases as they went in" below), but each section's run is still one step at its moment, not
-  aircraft by aircraft inside the engagement, so a ship's helm can't comb an air-dropped torpedo and the conn has no
-  part in an air attack.
+- A raid on a base goes in section by section, but each section's run is one step at its moment ("Raids on bases as
+  they went in" below).
 - A base's anti-aircraft guns are one figure for every base; `bases/` has none yet. Airfields have no capacity
   or stores.
-- Radar-directed interception is only the warned and unwarned shares above; there is no fighter direction by
-  date and navy.
+- Fighter direction is one yes or no by navy and date (`patrol.directed`, `direction.ts`): no director knows a raid's
+  height, errs, or runs short of plot.
 - Kamikazes.
 - Most of the land-based units that moved about the theatre after the opening days: "Air units that arrive" below
   has 79 of those that came into it.
@@ -150,11 +148,102 @@ left burning than sunk (0.67 sunk and 1.49 abandoned a seed, from 0.81 and 1.40)
 minutes between hits. The first build, with each kind's sections one after another across the whole strike, brought
 Japan's carrier losses there down from 2.2 to 1.9; with the squadrons going in side by side they are 2.16.
 
-Not built in it:
+Height, the helm and the conn came on 22 December 2026 ("Carrier battles" below).
 
-- Height plays no part: there is no patrol drawn down to the torpedo bombers, and nothing of the dive bombers
-  arriving unseen above it.
-- A ship's helm and the conn take no part in a run.
+## Carrier battles (22 December 2026)
+
+The two navies' carriers fight as they did in 1942: they look for each other by their own practice, send strikes that
+have to find their target, are caught or not with armed aircraft aboard, and dodge what is dropped at them. What the
+sources say is in `doc/simulation/carrier-battles-record.md`; figures before and after are in `doc/verification.md`,
+"Carrier battles, step by step". Every rule holds for both sides alike. Where the navies differ it is in their
+practice files, aircraft, ships and radar, each with its source. All the calls below are Claude's.
+
+**Practice** (`src/data/airPractice/`, read only through `practiceFor` in `practice.ts`): one file a navy and date,
+the latest on or before the day holding. It says who searches, how far and how thickly, whether its carriers strike as
+one body, the height each kind of attack is flown at, where aircraft are armed, the patrol's height, whether a
+director sends it, and whether fuel lines are purged. Britain's and Germany's are copies of the American one of 1941.
+
+**Searches** (`search.ts`):
+
+- Japan's carrier forces look with their cruisers' and battleships' floatplanes first and a few torpedo planes; the
+  American ones with one duty carrier's dive bombers, 18 single aircraft all round in May 1942, pairs from August that
+  attack what they find. Forces within 100 miles of each other plan one search.
+- A search is laid toward the latest report of enemy ships within a day and 800 miles, or with none along the force's
+  own course. Each aircraft comes home midway between its line and the next.
+- A scout that finds a force closes once to tell its ships, course and speed, then stands off and holds it. A
+  patrol in reach shoots one down at 0.08 a five-minute check (it was up to 0.5, which left none alive to report).
+- **Two phases**, Japan from May 1943: floatplanes leave their catapults in the dark, to be at the end of their lines as
+  the light comes, and the whole search goes again at first light. Half of a ship's floatplanes at most go early, and
+  a deck's aircraft fly their lines once.
+
+**Finding the target** (`navigation.ts`, `aim.ts`):
+
+- The staff strikes only on a report with a course and speed. The aim is reckoned at the strike's own cruise after the
+  time its deck takes, on the track the contact has made good over its reports (fixes at least 45 minutes apart).
+- The leader is given the latest report as he leaves. On the way he hears each new one with a chance of 0.25, and only
+  from an aircraft that holds the target: ships keep radio silence.
+- Over an empty sea he hunts in a widening square, with legs of 30, 30, 60, 60, 90, 90, 120 and 120 miles.
+- A strike sent for carriers passes a force it can tell has none, and goes back for it if it finds nothing better
+  within 40 miles of it. It never makes for a submarine under water.
+- The day's last strike goes if it gets there before sunset. It may come home in the dark, and loses aircraft landing.
+
+**Deckloads and waves** (`planStrike.ts`):
+
+- A carrier spots one deckload at a time, what her deck has room for behind a 100-metre run (`deckload` in
+  `wind.ts`). Japan's carriers send theirs as one wave, waiting up to 45 minutes over the force; an American carrier's
+  deckloads go together until August 1942, each alone after.
+- Squadrons are told off to the ships worth hitting, shared by worth. A section follows its squadron 85 times in 100.
+- Crews pass a ship past being worth a bomb: one abandoned, or a carrier alight from end to end. Hornet's found Hiryu
+  "burning so fiercely that it was no longer a useful target", and went for a battleship and a cruiser (Office of Naval
+  Intelligence, Combat Narrative: Midway). She counts a tenth of what she did. The staff counts a force reported lying
+  stopped as a quarter of one under way (judgement).
+
+**Decks and hangars** (`readiness.ts`):
+
+- "Hold armed" keeps a deckload armed for ships or for a base until it is ordered off. A threatened carrier's staff
+  holds one for ships, and stands it down at dusk. A held strike with the wrong load has it changed, at one and a half
+  times the time to arm, with the weapons taken off lying about for 30 minutes more.
+- With nothing heard of ships for three hours, a carrier's staff sends its held strike at a field its force's raid has
+  left working.
+- **The fire load**, 0 to 1, is what she has aboard that would burn: aircraft armed, being armed, being changed (worth
+  half as much again), just down and below. An aircraft armed on an open deck counts half one in a closed hangar.
+  Purged fuel lines cut what those below add. It takes the place of the count of aircraft in the damage model.
+- What a carrier has not sent off when she enters port is struck below.
+
+**Height** (`height.ts`):
+
+- Each kind of attack comes in at its navy's height, and a patrol stands at its own (10,000 feet American, 13,000
+  Japanese, 1,000 to 25,000 by order). A patrol sees aircraft within 5,000 feet of its height. Aircraft at 6,000 feet
+  or under are seen from the ships; higher ones that nobody saw are seen as they tip over, 40 seconds before the bombs.
+- A patrol with a director goes by the plot and is shared among the raids on it. One nobody directs goes for what it
+  is shown, the low raid first, with all it has. Fighters reach a height by their climb
+  (`climbFtPerMin`) in the time there is, and are away until the raid's last drop, five minutes to form up, and the
+  climb back. High bombers no one met are met on the way out.
+- American carriers keep eight dive bombers low at 2,000 feet against torpedo planes, where a squadron can be spared.
+
+**The air action** (`action.ts`, `drop.ts`, `helm.ts`, `state.airActions`):
+
+- A force under air attack has its ships in places of their own, as in a surface action, stepped by the second while
+  an attack is going in. The player can take the conn. There are no battle orders for it: there is no ship to fight.
+- A dive bomber's bomb falls where its pilot judged she would be eight seconds on, and hits if her hull is there. A
+  torpedo goes into the water at its drop, 300 to 2,000 yards off, further the heavier the fire, and runs as any other
+  does. Four recorded attacks set the pilot's errors in speed (0.4) and heading (30 degrees): `action.test.ts`.
+- **The helm**, every five seconds where the player hasn't the conn: she steers clear of torpedoes sighted within
+  2,500 yards, else end-on to torpedo planes coming in, else full helm under the dives.
+- A neighbour's heavy guns cover a ship by 0.3 to 2,500 yards, falling to nothing at 5,000. Level bombing keeps its
+  chance.
+
+**Not built, or departing from history:**
+
+- One height a navy for each kind of attack; a leader chose his by the cloud. At Eastern Solomons and Midway, Japan's
+  dive bombers came in lower than here, and were met.
+- Reports arrive at once and are never garbled. A leader's fighters never part from his bombers.
+- A strike held on an American deck doesn't foul it, and no reserve is kept once a carrier is reported.
+- Fighters' ammunition is not counted, and a patrol climbs at once to a new height it is ordered to.
+- Torpedoes don't suffer from the height and speed of the drop, only `reliability`. A stopped ship is hit nine times in
+  ten.
+- The P-39 and P-40 still rate too well high up. Their sourced rates of climb don't show the fault, so height puts
+  nothing right there.
 
 ## Into the wind (15 December 2026)
 

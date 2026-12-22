@@ -193,8 +193,136 @@ Surigao Strait moves most, towards the record (six of seven Japanese ships lost)
 ## Air benches as run
 
 `node scripts/airBench.ts [bench] [seeds] [--log]` puts a carrier battle's forces and air groups where they were
-at dawn, leaves each side's staff to fly it, and prints the spread (`src/sim/air/airBench.ts`;
+at dawn, leaves each side's staff to fly it, and prints the spread; `--watch` adds who found
+whom, what was dropped and what hit (`src/sim/air/airBench.ts`;
 `src/sim/air/air.test.ts` holds it to broad brackets).
+
+### Carrier battles, step by step (22 December 2026)
+
+What each step of the carrier battles (`doc/simulation/air.md`, "Carrier battles") did to the five benches. A seed on
+average. "Lost" is sunk or abandoned; in brackets, those afloat and unable to fly at the end. Aircraft are Japan's and
+the Allies'. The first two rows of each bench keep what the setup changed apart from what the model did: the old rules on
+the old bench, and the old rules on the bench as it is now. "Main" is step 4's rules after main's surface battles, long
+hangar fires and scuttling were merged. A mean over 100 seeds moves by 0.1 to 0.2 of a carrier by chance, over 30 by
+twice that.
+
+The benches changed so: the Coral Sea is two benches, 7 and 8 May; each side is told what it knew at dawn; and the
+Eastern Solomons fleets start where the narrative has them.
+
+**Coral Sea, 7 May 1942** (recorded: Shoho lost, no American carrier; Neosho and Sims sunk)
+
+| Rules | Seeds | Japan lost | Allies lost | Aircraft | Neosho, Sims sunk | Task Force 17 attacked |
+| --- | --- | --- | --- | --- | --- | --- |
+| Before, on this bench | 100 | 0.76 (0.15) | 0.51 | 26, 31 | 15%, 3% | 51% |
+| Step 1, navigation | 100 | 0.89 (0.07) | 0.12 | 22, 14 | 18% | |
+| Step 2, searches | 100 | 0.79 (0.11) | 0.02 (0.03) | 25, 11 | 84%, 48% | 10% |
+| Step 3, deckloads | 100 | 0.89 (0.07) | 0.02 (0.01) | 25, 10 | 87%, 33% | 9% |
+| Step 4, armed decks | 100 | 0.98 (0.02) | 0.06 (0.03) | 26, 11 | 91%, 53% | 14% |
+| Main | 100 | 0.83 (0.10) | 0.07 (0.03) | 24, 11 | 88%, 38% | |
+| Step 5, height | 100 | 0.91 (0.05) | 0.09 (0.05) | 24, 13 | 85%, 35% | 21% |
+| Step 6, the air action | 100 | 0.84 (0.12) | 0.06 (0.06) | 24, 12 | 88%, 75% | |
+| Steps 7 and 8, as built | 100 | 0.84 (0.12) | 0.09 (0.07) | 24, 13 | 88%, 74% | 18% |
+
+The old bench ran 38 hours over both days and lost Japan 0.77 and the Allies 0.57.
+
+**Coral Sea, 8 May 1942** (recorded: Shokaku unable to fly; Lexington lost)
+
+| Rules | Seeds | Japan lost | Allies lost | Aircraft |
+| --- | --- | --- | --- | --- |
+| Before, on this bench | 100 | 0.82 (0.11) | 0.58 (0.07) | 53, 49 |
+| Step 1 | 100 | 1.69 (0.03) | 0.43 (0.03) | 89, 37 |
+| Step 2 | 100 | 1.13 (0.52) | 0.34 (0.16) | 89, 51 |
+| Step 3 | 100 | 1.07 (0.68) | 0.39 (0.14) | 95, 68 |
+| Step 4 | 100 | 1.05 (0.72) | 0.58 (0.05) | 93, 61 |
+| Main | 100 | 0.79 (0.97) | 0.58 (0.07) | 93, 66 |
+| Step 5 | 30 | 0.63 (0.90) | 0.80 (0.17) | 88, 80 |
+| Step 6 | 100 | 0.85 (0.93) | 0.76 (0.05) | 92, 87 |
+| Steps 7 and 8, as built | 100 | 0.82 (0.93) | 0.77 (0.04) | 92, 87 |
+
+**Eastern Solomons, 24 August 1942** (recorded: Ryujo lost; Enterprise hit by three bombs)
+
+| Rules | Seeds | Japan lost | Allies lost | Aircraft | Ryujo lost |
+| --- | --- | --- | --- | --- | --- |
+| Before, the old bench | 100 | 0.30 (0.08) | 0.32 | 45, 37 | |
+| Before, on this bench | 100 | 0.04 (0.05) | 0.36 (0.04) | 22, 44 | 2% |
+| Step 1, the old bench | 100 | 1.38 (0.18) | 0.21 | 100, 34 | |
+| Step 2 | 100 | 0.49 (0.25) | 0 | 21, 9 | 41% |
+| Step 3 | 100 | 0.58 (0.17) | 0 | 22, 9 | 50% |
+| Step 4 | 100 | 0.66 (0.09) | 0 | 22, 8 | 42% |
+| Main | 100 | 0.58 (0.19) | 0 | 24, 9 | 56% |
+| Step 5 | 30 | 0.43 (0.13) | 0 | 22, 6 | 30% |
+| Step 6 | 100 | 0.39 (0.11) | 0 | 20, 6 | 35% |
+| Steps 7 and 8, as built | 100 | 0.39 (0.11) | 0 | 20, 6 | 35% |
+
+**Midway, 4 June 1942** (recorded: four Japanese carriers and one American; about 12 bombs on Japan's carriers)
+
+| Rules | Seeds | Japan lost | Allies lost | Aircraft | Bombs on Japan's carriers | American carrier strikes that found none |
+| --- | --- | --- | --- | --- | --- | --- |
+| Before | 100 | 1.97 (0.43) | 0.59 | 139, 90 | | 56% |
+| Step 1 | 100 | 3.40 (0.37) | 0.12 | 224, 74 | | 9% |
+| Step 2 | 100 | 3.39 (0.48) | 0.24 | 216, 79 | 24.8 | 6% |
+| Step 3 | 100 | 3.77 (0.13) | 0.29 | 198, 94 | 19.1 | 7% |
+| Step 4 | 100 | 3.40 (0.44) | 0.18 (0.02) | 208, 81 | 25.7 | 11% |
+| Main | 100 | 3.38 (0.41) | 0.30 (0.02) | 237, 89 | 37.9 | 37% |
+| Step 5 | 30 | 3.10 (0.40) | 0.20 (0.10) | 222, 74 | 37.3 | 28% |
+| Step 6 | 100 | 3.18 (0.47) | 0.51 (0.05) | 233, 85 | 38.8 | 34% |
+| Step 6 and strikes passing over submerged boats | 30 | 3.13 (0.53) | 0.33 (0.07) | 234, 73 | 41.5 | 12% |
+| Steps 7 and 8, as built | 100 | 3.36 (0.31) | 0.46 (0.02) | 234, 79 | 32.3 | 15% |
+
+**Santa Cruz, 26 October 1942** (recorded: Hornet lost; Shokaku and Zuiho unable to fly; 99 and 81 aircraft)
+
+| Rules | Seeds | Japan lost | Allies lost | Aircraft |
+| --- | --- | --- | --- | --- |
+| Before, the old bench | 100 | 0.57 (0.87) | 0.44 (0.01) | 100, 59 |
+| Before, on this bench | 100 | 0.73 (0.71) | 0.39 | 100, 59 |
+| Step 1 | 100 | 1.32 (0.72) | 0.23 (0.03) | 115, 49 |
+| Step 2 | 100 | 0.40 (0.46) | 0.72 (0.04) | 84, 85 |
+| Step 3 | 100 | 0.41 (0.28) | 0.98 (0.08) | 91, 98 |
+| Step 4 | 100 | 0.50 (0.27) | 0.95 (0.11) | 90, 107 |
+| Main | 100 | 0.27 (0.33) | 0.85 (0.14) | 89, 113 |
+| Step 5 | 30 | 0.17 (0.27) | 1.33 (0.23) | 71, 134 |
+| Step 6 | 100 | 0.22 (0.43) | 1.19 (0.07) | 74, 116 |
+| Steps 7 and 8, as built | 100 | 0.19 (0.41) | 1.20 (0.06) | 74, 116 |
+
+Two rules came with steps 7 and 8 that move the benches: a strike no longer makes for a submarine under water, which
+alone took Midway's American strikes that found nothing from 34% to 12%; and crews pass over a carrier alight from end to
+end, as the staff does a force lying stopped, which sent more of the day's bombs at Hiryu (lost in 81% of seeds).
+
+**Against the ranges set before the build** (Claude's, from the record):
+
+| Bench | In range | Outside it |
+| --- | --- | --- |
+| Coral Sea, 7 May | Japan lost 0.84 (0.6 to 1.2); Allies 0.09 (at most 0.2); Neosho 88%; Task Force 17 attacked 18% (under 25%) | |
+| Coral Sea, 8 May | Allies lost 0.77 (0.5 to 1.2) | Japan lost 0.82 (at most 0.6); lost or unable to fly 1.75 (at most 1.6) |
+| Eastern Solomons | Allies lost 0 (at most 0.4) | Japan lost 0.39 (0.5 to 1.2); no bombs on American carriers (0.5 to 6) |
+| Midway | Japan lost 3.36 (3.0 to 3.9); Allies 0.46 (0.3 to 1.2); 15% of American strikes found none (15 to 40%) | 32.3 bombs on Japan's carriers (8 to 24); Japan sights the Americans at 4.3 hours (2 to 4) |
+| Santa Cruz | Japan lost 0.19 (at most 0.7); Allies 1.20 (0.6 to 1.2); 74 Japanese aircraft (60 to 130) | Japan lost or unable to fly 0.60 (1.0 to 2.2); 116 American aircraft (50 to 110) |
+
+Where each departs:
+
+- **8 May.** Japan's carriers take 11.7 bombs a seed, against three on Shokaku. The American strikes find them (81% of
+  strikes, 92% of seeds), and their dive bombers hit with 27 in 100.
+- **Eastern Solomons.** Ryujo lies at the very end of the American search's 200 miles, so visibility and the launching
+  position settle whether she is seen: 38% of seeds. Japan sights the American carriers in 84%, but late (9.8 hours), and
+  attacks them in 26%, dropping one torpedo a seed and no bombs. The bracket in `air.test.ts` that the Allies lose more
+  than 10 aircraft there fails (6 a seed; recorded, about 20). It is left as it was.
+- **Midway.** The bombs fall on carriers that would once have been given up as lost: since hangar fires are fought for
+  hours, a crippled one goes on being a target. Those lost had taken 8.5 each.
+- **Santa Cruz.** Two American carrier strikes in three go in on the vanguard's battleships and cruisers and one on the
+  carriers, as two groups of three did on the day; but Japan's then take 3.8 bombs, too few to leave two of them unable
+  to fly.
+
+**The torpedo drop against four recorded attacks** (`src/sim/air/action.test.ts`). The share of torpedoes that hit, 150
+trials each. The pilot's errors in speed and heading are one pair for all four.
+
+| Attack | Recorded | Here |
+| --- | --- | --- |
+| Lexington, 8 May 1942, 14 dropped | 2 hits | 0.27 |
+| Enterprise, 26 October 1942, 9 dropped | none | 0.05 |
+| Yorktown at Midway, slowed, 4 or 5 dropped | 2 hits | 0.43 |
+| Shokaku, 8 May 1942, American torpedoes | none | 0.00 |
+
+With her helm held steady, Enterprise takes 0.34 in place of 0.07.
 
 ### Midway, 4 June 1942
 

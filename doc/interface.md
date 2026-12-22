@@ -1366,8 +1366,17 @@ is in `doc/simulation/air.md`, "Strikes as they went in"; the chart draws what i
   only thing that slows the clock for it, and it only ever slows it.
 - "Watch" is pressed while its strike is watched and the same size either way, and the bar lies over the chart, so
   nothing moves when either changes (`CLAUDE.md`, "A switch never moves what is round it").
-- Not built: a patrol drawn low or high, since height is not modelled; the other aircraft (searches, patrols)
-  carried on between views.
+- **Heights, runs and armed decks** (22 December 2026, Claude's calls):
+  - Close in, a patrol's ring carries its height ("10,000 ft"), a low patrol has a smaller ring inside it, and fighters
+    drawn down to a raid are drawn low. A raid has a mark for each height seen; the watch bar gives them on a line that
+    keeps its room.
+  - A section is drawn from when it settles on a ship. Its torpedoes are the war's own tracks from where they went in,
+    so a dodge is seen. The watch goes in to 1,600 pixels to the degree so that the ships show.
+  - "Air operations" has "Patrol height (feet)" and "Of them, kept low", and "Hold armed" for a strike. "Flight deck"
+    lists each deckload, its load and when it is ready, with "Fire risk". A force's card says "Under attack from the
+    air since", and her conn can be taken.
+  - A search's lines are drawn with their leg across.
+- Not built: the other aircraft (searches, patrols) carried on between views.
 
 ## Admirals (12 December 2026)
 

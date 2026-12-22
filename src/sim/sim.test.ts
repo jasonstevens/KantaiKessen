@@ -3,7 +3,7 @@ import { ALONGSIDE_NMI, applyCommand } from './command.ts'
 import { nextRandom } from './core/random.ts'
 import { burnTonsPerHour, classOf, rangeNmi, shipsById } from './logistics/fuel.ts'
 import type { SimState } from './state.ts'
-import { THEATRE_TICK_SECONDS, advance } from './step.ts'
+import { THEATRE_TICK_SECONDS, advanceSeconds } from './step.ts'
 import { SIDES, type Side, type TaskForce } from './unit/taskForce.ts'
 import { distanceNmi } from './world/geometry.ts'
 import { isLand } from './world/landMask.ts'
@@ -14,6 +14,9 @@ import { createWar } from './war/scenario.ts'
 const world = loadWorld()
 const SCENARIO = '1941-12-08'
 const TICKS_PER_HOUR = 3600 / THEATRE_TICK_SECONDS
+
+/** Runs a war on by so many theatre ticks of its time: an air attack at sea anywhere steps it by the second for a while. */
+const advance = (state: SimState, of: typeof world, ticks: number): void => advanceSeconds(state, of, ticks * THEATRE_TICK_SECONDS)
 
 /** Where each side's test force forms and is sent: a few days' steaming, well within any cruiser's fuel. */
 const VOYAGES: Record<Side, { base: string; to: { lat: number; lon: number } }> = {
@@ -252,7 +255,8 @@ describe('fuel', () => {
     expect(inPort.fuelTons).toBeGreaterThan(0)
     advance(docked, world, 30 * 24 * TICKS_PER_HOUR)
     expect(inPort.fuelTons).toBe(capacity)
-  }, 60_000)
+    // Thirty whole days of war, however much of it goes by the second.
+  }, 240_000)
 })
 
 describe('random numbers', () => {
