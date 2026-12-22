@@ -51,6 +51,7 @@ export function ensureDamage(ship: ShipState, model: ShipModel): ShipDamage {
     systems: model.systems.map(() => 1),
     deliberate: [],
     parties: Array.from({ length: model.parties }, (_, index) => ({ compartment: (model.compartments.find(c => c.level === 'deck' && c.section === Math.round(((index + 0.5) / model.parties) * (model.sections - 1))) as Compartment).index, strength: 1, task: 'idle' as const })),
+    smokedOut: [],
     risersCut: {},
     crewLost: 0,
     shellHits: 0,
@@ -175,6 +176,7 @@ const INTACT = new WeakMap<ShipModel, Condition>()
 export function working(model: ShipModel, damage: ShipDamage, index: number): boolean {
   const system = model.systems[index]
   if (!system || (damage.systems[index] as number) < 0.5) return false
+  if ((system.kind === 'boiler' || system.kind === 'generator' || system.kind === 'turbine') && damage.smokedOut.includes(system.compartment)) return false
   return fraction(model, damage, system.compartment) < 0.3 && (damage.fire[system.compartment] as number) < 0.5
 }
 

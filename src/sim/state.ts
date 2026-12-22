@@ -168,6 +168,8 @@ export interface ShipDamage {
   /** Compartments flooded on purpose: counter-flooding and magazines. */
   deliberate: number[]
   parties: RepairParty[]
+  /** The machinery spaces whose watch the fire above has driven out. */
+  smokedOut: number[]
   /** When each cut riser of the fire main was cut, by its system: it pours until it is shut off. */
   risersCut: Record<number, SimTime>
   crewLost: number

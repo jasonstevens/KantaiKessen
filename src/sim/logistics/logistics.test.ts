@@ -218,7 +218,7 @@ describe('repairs and fuelling at sea', () => {
   it('take a damaged ship in hand when she enters port, for longer the worse she is hit and the smaller the port', () => {
     const state = war()
     const ship = state.ships.find(each => each.id === 'haruna')!
-    const damage = { flood: [], breach: [], leak: [], riddled: [], torn: {}, boundary: [], risersCut: {}, girder: [], fire: [], burnt: [], heat: [], systems: [], deliberate: [], parties: [], crewLost: 0, shellHits: 4, torpedoHits: 1, bombHits: 0, list: 0, trimM: 0, floodTons: 0, decisions: [], declined: [], jettisoned: false, log: [] }
+    const damage = { flood: [], breach: [], leak: [], riddled: [], torn: {}, boundary: [], risersCut: {}, smokedOut: [], girder: [], fire: [], burnt: [], heat: [], systems: [], deliberate: [], parties: [], crewLost: 0, shellHits: 4, torpedoHits: 1, bombHits: 0, list: 0, trimM: 0, floodTons: 0, decisions: [], declined: [], jettisoned: false, log: [] }
     ship.damage = damage
     const yard = repairDays(state, world, ship, 'kure')
     expect(yard).toBe(14)

@@ -25,15 +25,15 @@ export function damageStep(context: Context, ship: ShipState, seconds: number): 
   if (!found || !damage || ship.sunk) return
   const { shipClass, model } = found
   const control = damageControlOf(world.data, shipRecord(world.data, ship.id)?.navy ?? shipClass.navy, state.time)
-  // Ships alongside pass over hoses, pumps and power (`disabled.ts`).
+  // Ships alongside pass over hoses (`fire.ts`), and a pump (`disabled.ts`).
   const own = condition(shipClass, model, damage)
-  const now = damage.alongside ? { ...own, fireMain: true, pumps: own.pumps + 1 } : own
+  const now = damage.alongside ? { ...own, pumps: own.pumps + 1 } : own
 
   const portable = damage.abandoned === undefined ? portablePumpsOf(control, shipClass.type, now.power > 0) : 0
   flow(context, ship, model, damage, (now.pumps * model.pumpM3PerSecond + portable / 60) * seconds, seconds)
   pourRisers(context, model, damage, now.fireMain, seconds)
   if (!work(context, ship, model, damage, seconds)) return
-  if (!burn(context, ship, shipClass, model, damage, now, seconds)) return
+  if (!burn(context, ship, shipClass, model, damage, own, control, seconds)) return
   for (const party of damage.parties) {
     if (party.task === 'flood' && party.strength > 0) shore(model, damage, party.compartment, party.strength * seconds)
     // Men are found from the rest of the crew to bring a party back to strength.

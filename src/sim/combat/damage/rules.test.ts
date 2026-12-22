@@ -4,7 +4,7 @@ import { createState, type ShipDamage, type ShipState, type SimState } from '../
 import { fixWeather } from '../../world/weather.ts'
 import { loadWorld } from '../../world/testWorld.ts'
 import { applyTorpedoHit, condition, damageStep, ensureDamage, modelOf, stability } from '../damage.ts'
-import { type Compartment, type ShipModel, deckOf } from '../shipModel.ts'
+import { type Compartment, type ShipModel, type SystemKind, deckOf } from '../shipModel.ts'
 import { flow } from './water.ts'
 import { work } from './girder.ts'
 
@@ -142,6 +142,45 @@ describe('a torpedo', () => {
       strike(each, 0.03, 490)
       run(each, 3600, 60)
       return each.ship.sunk !== undefined
+    })).toBe(0)
+  })
+})
+
+describe('fire', () => {
+  const kill = ({ model, damage }: Hull, ...kinds: SystemKind[]): void => {
+    for (const system of model.systems) if (kinds.includes(system.kind)) damage.systems[system.index] = 0
+  }
+
+  it('fought with hoses leaves its water in the ship', () => {
+    const each = hull('san-francisco')
+    const deck = deckOf(each.model, 6)
+    each.damage.fire[deck.index] = 0.5
+    run(each, 600)
+    expect(each.damage.floodTons).toBeGreaterThan(20)
+  })
+
+  it('without power is fought faster by a ship with diesel fire pumps than by one with buckets', () => {
+    // The United States' cruisers had none in 1942 and one each from June 1943.
+    const left = [timeFromGmt(1942, 11, 13), timeFromGmt(1943, 11, 13)].map(time => {
+      const each = hull('san-francisco', 1, time)
+      kill(each, 'generator')
+      const deck = deckOf(each.model, 6)
+      each.damage.fire[deck.index] = 0.3
+      run(each, 900)
+      return each.damage.fire[deck.index] as number
+    })
+    expect(left[1]).toBeLessThan((left[0] as number) * 0.6)
+  })
+
+  it('beside a magazine does not set it off in the first hour', () => {
+    expect(times(20, seed => {
+      const each = hull('san-francisco', seed)
+      each.damage.parties = []
+      each.ship.conned = true
+      const magazine = each.model.compartments.find(c => c.kind === 'magazine') as Compartment
+      each.damage.fire[deckOf(each.model, magazine.section).index] = 1
+      run(each, 3600)
+      return each.ship.sunk?.how.startsWith('Blown up') ?? false
     })).toBe(0)
   })
 })

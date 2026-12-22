@@ -1,7 +1,8 @@
 import type { ShipClass } from '../../data/schema.ts'
 import type { ShipDamage, ShipState } from '../../state.ts'
-import type { Compartment, CompartmentKind, ShipModel } from '../shipModel.ts'
-import { type Condition, type Context, fraction, note, roll, sinkShip } from './state.ts'
+import { type DamageControl, portablePumpsOf, sizeOf } from '../crews.ts'
+import type { Compartment, CompartmentKind, ShipModel, ShipSystem } from '../shipModel.ts'
+import { type Condition, type Context, fraction, note, roll, sinkShip, working } from './state.ts'
 
 /** Fire, what explodes in it, and what a burst inside a ship does (`doc/simulation/damage.md`). */
 
@@ -100,36 +101,77 @@ export function strikesTubes(context: Context, ship: ShipState, shipClass: ShipC
   if (roll(context) < (oxygen ? OXYGEN_TUBES_HIT : TUBES_HIT)) tubesExplode(context, ship, model, damage, index)
 }
 
+/** What there is to fight a fire with in a third of the ship, against a fire main with pressure; and whether it is the ship's own water from the sea. */
+const DIESEL_PUMP_WATER = 0.7
+const PORTABLE_WATER = 0.5
+const BUCKETS = 0.15
+/** Portable pumps are enough to fight a fire with above this many cubic metres a minute. */
+const PORTABLE_ENOUGH = 3
+
+const thirdOf = (model: ShipModel, section: number): number => Math.min(2, Math.floor((section * 3) / model.sections))
+
+export function waterIn(model: ShipModel, shipClass: ShipClass, damage: ShipDamage, control: DamageControl, now: Condition, third: number): { rate: number; hoses: boolean } {
+  const risers = model.systems.filter(system => system.kind === 'fireMain')
+  const whole = (riser: ShipSystem | undefined): boolean => riser !== undefined && working(model, damage, riser.index)
+  if (now.pumps > 0 && (control.loopedFireMain ? risers.some(whole) : whole(risers[third]))) return { rate: 1, hoses: true }
+  const dry = (at: number): boolean => fraction(model, damage, at) < 0.3 && (damage.fire[at] as number) < 0.5
+  if (control.dieselFirePumps[sizeOf(shipClass.type)] > 0 && model.systems.some(system => system.kind === 'dieselGenerator' && dry(system.compartment))) return { rate: DIESEL_PUMP_WATER, hoses: true }
+  if (damage.alongside || portablePumpsOf(control, shipClass.type, now.power > 0) > PORTABLE_ENOUGH) return { rate: PORTABLE_WATER, hoses: false }
+  return { rate: BUCKETS, hoses: false }
+}
+
+/** A ship stripped of paint, linoleum and furniture burns this much less in her living spaces (the practice is sourced, the figure judgement). */
+const STRIPPED = 0.75
+/** The chance in a minute that a full fire overhead drives the watch out of a machinery space: Princeton's went "almost immediately", Franklin's after two hours and more. */
+const SMOKED_OUT = 0.02
+/** Hours beside a full fire before a magazine goes: Princeton's bombs after 5 h 45 min, Monssen the next forenoon; Duncan burned all night and never did. */
+const MAGAZINE_HEAT_SECONDS = 14400
+
 /** Fire grows on what there is to burn, spreads with the heat, and dies when it has burnt it or been put out; heat reaches magazines and the torpedoes on deck. Returns false if it was the end of her. */
-export function burn(context: Context, ship: ShipState, shipClass: ShipClass, model: ShipModel, damage: ShipDamage, now: Condition, seconds: number): boolean {
+export function burn(context: Context, ship: ShipState, shipClass: ShipClass, model: ShipModel, damage: ShipDamage, now: Condition, control: DamageControl, seconds: number): boolean {
+  const burns = (kind: CompartmentKind): number => FLAMMABILITY[kind] * (control.stripped && (kind === 'quarters' || kind === 'stores') ? STRIPPED : 1)
   for (const c of model.compartments) {
     const index = c.index
     let fire = damage.fire[index] as number
     if (fire <= 0) continue
     if (fraction(model, damage, index) > 0.6) fire = 0
     const burnt = damage.burnt[index] as number
-    fire = Math.min(1, fire + fire * 0.002 * FLAMMABILITY[c.kind] * (1 - burnt) * seconds)
+    fire = Math.min(1, fire + fire * 0.002 * burns(c.kind) * (1 - burnt) * seconds)
     damage.burnt[index] = Math.min(1, burnt + (fire * seconds) / (c.kind === 'hangar' ? HANGAR_BURNS_SECONDS : BURNS_SECONDS))
     if (burnt >= 1) fire = Math.max(0, fire - 0.002 * seconds)
     if (fire > 0.6) {
       for (const n of c.neighbours) {
         const other = model.compartments[n] as Compartment
-        if ((damage.fire[n] as number) === 0 && (damage.burnt[n] as number) < 1 && roll(context) < 0.04 * FLAMMABILITY[other.kind] * (seconds / 60)) damage.fire[n] = 0.1
+        if ((damage.fire[n] as number) === 0 && (damage.burnt[n] as number) < 1 && roll(context) < 0.04 * burns(other.kind) * (seconds / 60)) damage.fire[n] = 0.1
       }
       for (const system of model.systems) if (system.compartment === index && system.kind !== 'magazine' && (damage.systems[system.index] as number) > 0 && roll(context) < 0.1 * (seconds / 60)) damage.systems[system.index] = 0
     }
     damage.fire[index] = fire
   }
+  const water = [0, 1, 2].map(third => waterIn(model, shipClass, damage, control, now, third))
   for (const party of damage.parties) {
     if (party.strength <= 0 || party.task !== 'fire') continue
-    damage.fire[party.compartment] = Math.max(0, (damage.fire[party.compartment] as number) - PARTY_FIRE * party.strength * (now.fireMain ? 1 : 0.3) * seconds)
-    if (now.fireMain) damage.flood[party.compartment] = Math.min((model.compartments[party.compartment] as Compartment).floodableM3, (damage.flood[party.compartment] as number) + HOSE_M3_PER_S * party.strength * seconds)
+    const c = model.compartments[party.compartment] as Compartment
+    const { rate, hoses } = water[thirdOf(model, c.section)] as { rate: number; hoses: boolean }
+    // Water alone does little for burning oil and petrol: fog and foam do.
+    const oil = c.kind === 'fuel' || c.kind === 'hangar' || model.systems.some(system => system.kind === 'aviationFuel' && system.compartment === c.index)
+    const skill = (0.6 + 0.4 * control.fireSchooled) * (oil && !control.fogAndFoam ? 0.5 : 1)
+    damage.fire[c.index] = Math.max(0, (damage.fire[c.index] as number) - PARTY_FIRE * party.strength * rate * skill * seconds)
+    if (hoses) damage.flood[c.index] = Math.min(c.floodableM3, (damage.flood[c.index] as number) + HOSE_M3_PER_S * party.strength * seconds)
+  }
+  // Heat and smoke drive the watch from the machinery under a fire.
+  for (const c of model.compartments) {
+    if (c.kind !== 'boilerRoom' && c.kind !== 'engineRoom') continue
+    const above = Math.max(0, ...c.neighbours.map(n => ((model.compartments[n] as Compartment).level === 'deck' ? (damage.fire[n] as number) : 0)))
+    const left = damage.smokedOut.includes(c.index)
+    if (left && above < 0.3) damage.smokedOut = damage.smokedOut.filter(index => index !== c.index)
+    else if (!left && above > 0.6 && roll(context) < SMOKED_OUT * above * (seconds / 60)) damage.smokedOut.push(c.index)
   }
   // Heat reaches magazines and the torpedoes on deck.
   for (const c of model.compartments) {
     if (c.kind !== 'magazine' || damage.deliberate.includes(c.index)) continue
-    const fire = Math.max(damage.fire[c.index] as number, 0.6 * Math.max(0, ...c.neighbours.map(n => damage.fire[n] as number)))
-    damage.heat[c.index] = fire > 0.4 ? (damage.heat[c.index] as number) + (fire * seconds) / 480 : Math.max(0, (damage.heat[c.index] as number) - seconds / 1200)
+    const fire = Math.max(damage.fire[c.index] as number, ...c.neighbours.map(n => damage.fire[n] as number))
+    damage.heat[c.index] = fire > 0.05 ? (damage.heat[c.index] as number) + (fire * seconds) / MAGAZINE_HEAT_SECONDS : Math.max(0, (damage.heat[c.index] as number) - seconds / MAGAZINE_HEAT_SECONDS)
     if ((damage.heat[c.index] as number) >= 1) {
       magazineExplosion(context, ship)
       return false
