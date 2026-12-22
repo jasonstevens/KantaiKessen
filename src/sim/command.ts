@@ -7,7 +7,7 @@ import { strikeAim, tooOldToStrike } from './air/aim.ts'
 import { resume } from './air/wind.ts'
 import type { FlightPart, Home } from './air/types.ts'
 import { orderLanding } from './land/invasion.ts'
-import { ALONGSIDE_NMI, type Loading, enterPort, formTaskForce, joinTaskForces, newTaskForce } from './logistics/convoy.ts'
+import { ALONGSIDE_NMI, type Loading, cannotJoin, divideWork, enterPort, formTaskForce, inBattle, joinTaskForces, newTaskForce } from './logistics/convoy.ts'
 import { moveFlotilla } from './logistics/flotilla.ts'
 import { maxSpeedKnots, shipsById, towingKnots } from './logistics/fuel.ts'
 import { decideDryShip } from './logistics/dryShip.ts'
@@ -101,13 +101,13 @@ function findTaskForce(state: SimState, side: Side, id: number): TaskForce | und
 
 /**
  * Applies one side's command to the state, or refuses it with a reason. A side can only command its own forces.
- * Applied commands are logged.
+ * Applied commands are logged, but for those the staff gives as the war runs: it gives them again in a replay.
  */
-export function applyCommand(state: SimState, world: World, side: Side, command: Command): CommandResult {
+export function applyCommand(state: SimState, world: World, side: Side, command: Command, by?: 'staff'): CommandResult {
   syncRebuilds(state, world)
   const result = apply(state, world, side, command)
   if (result.ok) {
-    state.log.push({ time: state.time, command })
+    if (by !== 'staff') state.log.push({ time: state.time, command })
     // A force the player has given an order to is no longer one the war opened with and left alone (`doc/ai.md`).
     if ('taskForceId' in command && side === state.human && !('staff' in command && command.staff)) {
       const taskForce = findTaskForce(state, side, command.taskForceId)
@@ -147,6 +147,7 @@ function done(reason: string | undefined): CommandResult {
 }
 
 function apply(state: SimState, world: World, side: Side, command: Command): CommandResult {
+  if ('squadrons' in command && new Set(command.squadrons.map(part => part.squadronId)).size !== command.squadrons.length) return refuse('The same squadron was named twice.')
   switch (command.type) {
     case 'AssignAdmiral':
       return done(assignAdmiral(state, world, side, command.admiralId, command.taskForceId))
@@ -198,10 +199,10 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       if (!ships || ships.some(ship => ship.taskForceId !== taskForce.id)) return refuse('Those ships are not all in that task force.')
       if (ships.length === taskForce.shipIds.length) return refuse('Detaching every ship would leave no task force behind.')
       taskForce.shipIds = taskForce.shipIds.filter(id => !command.shipIds.includes(id))
-      taskForce.outOfFuel = taskForce.shipIds.some(id => (shipsById(state).get(id)?.fuelTons ?? 1) <= 0)
       const detached = newTaskForce(state, world, side, command.name.trim(), taskForce.position, taskForce.heading, ships)
       detached.speedKnots = Math.min(taskForce.speedKnots, maxSpeedKnots(world.data, detached) ?? taskForce.speedKnots)
       splitCargo(state, world.data, taskForce, detached)
+      divideWork(state, world, taskForce, detached)
       return { ok: true }
     }
     case 'EnterPort': {
@@ -211,6 +212,7 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       const base = state.bases.find(held => held.id === command.base && held.side === side)
       if (!record || !base) return refuse('That is not one of your bases.')
       if (distanceNmi(taskForce.position, record.position) > ALONGSIDE_NMI) return refuse(`The task force must be within ${ALONGSIDE_NMI} nautical miles of the base to enter port.`)
+      if (inBattle(state, taskForce.id)) return refuse('The task force is in battle: it can enter port once the firing has died away.')
       enterPort(state, world, taskForce, base)
       return { ok: true }
     }
@@ -240,6 +242,8 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       const into = findTaskForce(state, side, command.intoId)
       if (!taskForce || !into || taskForce === into) return refuse('No such task force.')
       if (distanceNmi(taskForce.position, into.position) > ALONGSIDE_NMI) return refuse(`The task forces must be within ${ALONGSIDE_NMI} nautical miles of each other to join.`)
+      const cannot = cannotJoin(state, taskForce, into)
+      if (cannot) return refuse(cannot)
       joinTaskForces(state, world, taskForce, into)
       return { ok: true }
     }
@@ -318,6 +322,7 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
         cancelRendezvous(state, world, taskForce)
         return { ok: true }
       }
+      if (heldByDisabled(taskForce)) return refuse(HELD_BY_DISABLED)
       const order = { ...(command.withId !== undefined && { withId: command.withId }), ...(command.fromBase !== undefined && { fromBase: command.fromBase }), ...(command.at && { at: command.at }), ...(command.staff && { staff: true }) }
       const taker = orderRendezvous(state, world, taskForce, order)
       if (typeof taker === 'string') return refuse(taker)
@@ -449,6 +454,7 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       if (!(radiusNmi >= 10 && radiusNmi <= 300)) return refuse('A patrol area is from 10 to 300 nautical miles across its radius.')
       const route = findRoute(world.mask, taskForce.position, centre)
       if (!route) return refuse('There is no way there by sea.')
+      if (taskForce.rendezvous) cancelRendezvous(state, world, taskForce)
       taskForce.patrol = { centre: { ...centre }, radiusNmi, targets }
       taskForce.route = route
       delete taskForce.staff

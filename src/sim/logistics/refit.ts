@@ -4,6 +4,7 @@ import { tell } from '../detect/messages.ts'
 import type { ShipState, SimState, World } from '../state.ts'
 import { addAirGroup, addFloatplanesTo } from '../war/scenario.ts'
 import { syncRebuilds } from './rebuild.ts'
+import { fillMagazines } from './supply.ts'
 
 /**
  * Minor refits (`doc/simulation/logistics.md`, "Minor refits"). A ship's record lists the fits she took in history,
@@ -91,10 +92,7 @@ export function finishRefit(state: SimState, world: World, ship: ShipState): voi
   syncRebuilds(state, world)
   const after = data.classes[classId]
   delete ship.damage
-  delete ship.rounds
-  delete ship.tubes
-  delete ship.reloads
-  delete ship.reloadAt
+  fillMagazines(ship)
   // Her tanks are as she had them, where the new fit holds as much.
   ship.fuelTons = Math.min(ship.fuelTons, after?.fuel.tons ?? ship.fuelTons)
   // Her aircraft are given again only where the fit changed what she carries.

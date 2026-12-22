@@ -3,6 +3,7 @@ import type { GameData, ShipRecord } from '../data/schema.ts'
 import { tell } from '../detect/messages.ts'
 import type { ShipState, SimState, World } from '../state.ts'
 import { addAirGroup, addFloatplanesTo } from '../war/scenario.ts'
+import { fillMagazines } from './supply.ts'
 
 /**
  * Rebuilds (`doc/simulation/logistics.md`, "Rebuilds as an order"). A ship's record lists the classes she could be
@@ -87,10 +88,7 @@ export function finishRebuild(state: SimState, world: World, ship: ShipState): v
   state.rebuilt = { ...state.rebuilt, [ship.id]: classId }
   syncRebuilds(state, world)
   delete ship.damage
-  delete ship.rounds
-  delete ship.tubes
-  delete ship.reloads
-  delete ship.reloadAt
+  fillMagazines(ship)
   ship.fuelTons = data.classes[classId]?.fuel.tons ?? ship.fuelTons
   state.squadrons = state.squadrons.filter(squadron => !('shipId' in squadron.home && squadron.home.shipId === ship.id))
   addFloatplanesTo(state, data, ship)
