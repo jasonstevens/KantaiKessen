@@ -14,7 +14,7 @@
     },
     {
       "sensor": "usn-sg",
-      "from": "1943-11-01"
+      "from": "1942-11-30"
     },
     {
       "sensor": "usn-sk",
@@ -29,7 +29,8 @@
   "sources": [
     "Wikipedia, \"USS New Orleans (CA-32)\": commissioning and fate.",
     "Dictionary of American Naval Fighting Ships, \"New Orleans\" (CA-32), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs.",
-    "Navypedia, https://www.navypedia.org/ships/usa/us_cr_new_orleans.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/usa/us_cr_new_orleans.htm (read through the Internet Archive, 22 December 2026).",
+    "U.S. Navy Office of Naval Intelligence, Combat Narratives, \"Battle of Tassafaronga\", https://www.ibiblio.org/hyperwar/USN/USN-CN-Tassafaronga/index.html (read 22 December 2026)."
   ],
-  "notes": "Navypedia: SC and Mark 3 in mid-1942, for which 1 June stands; two SG, and SK for SC, late in 1943, for which 1 November stands."
+  "notes": "Navypedia: SC and Mark 3 in mid-1942, for which 1 June stands; two SG, and SK for SC, late in 1943, for which 1 November stands for the SK. She had an SG at Tassafaronga on 30 November 1942 (ONI Combat Narrative), so it is dated to that day, the first it is on record, and not to 1943."
 }

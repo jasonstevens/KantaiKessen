@@ -13,7 +13,7 @@
     {
       "class": "cleveland",
       "from": "1944-04-29",
-      "days": 30
+      "days": 10
     }
   ],
   "sensors": [
@@ -40,7 +40,9 @@
     "Dictionary of American Naval Fighting Ships, \"Denver\" (CL-58), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs: her repairs at Mare Island from 2 January 1944, and Eniwetok on 22 June.",
     "R. E. Davis, \"Calling all USS Cleveland class (CL) fans\", The Ship Model Forum (shipmodels.info, 21 November 2012), compiled from DANFS and photographs: the light-gun fit of 1944-45 authorized on 29 April 1944.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Denver (CL-58)\"); the day she passed it is worked back from her arrival.",
-    "Navypedia, https://www.navypedia.org/ships/usa/us_cr_cleveland.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/usa/us_cr_cleveland.htm (read through the Internet Archive, 22 December 2026).",
+    "Dictionary of American Naval Fighting Ships, \"Denver II (CL-58)\", history.navy.mil (read through the Internet Archive, 22-23 December 2026).",
+    "NavSource, \"USS Denver (CL-58)\", captions to the yard photographs, http://www.navsource.net/archives/04/058/04058.htm (read 22-23 December 2026)."
   ],
-  "notes": "Her refit to the cleveland class is taken as falling in her permanent repairs at Mare Island after her torpedo damage, from 2 January 1944 until she sailed to reach Eniwetok on 22 June (DANFS): it opens on 29 April 1944, the day the fit was authorized (Davis), and its 30 days are judged to end in time for her to sail. No source found says what light guns she was given there (UNSURE). She was at Efate (Havannah Harbour) on 14 February 1943 (Wikipedia, \"USS Denver (CL-58)\"). Navypedia: SC, SG, Mark 8 and two Mark 12 as built, and still SC in January 1946."
+  "notes": "Her refit to the cleveland class is taken as falling in her permanent repairs at Mare Island after her torpedo damage, from 2 January to 9 May 1944 (DANFS; NavSource): it opens on 29 April 1944, the day the fit was authorized (Davis), and its 10 days end as she left the yard. No source found says what light guns she was given there (UNSURE). She was at Efate (Havannah Harbour) on 14 February 1943 (Wikipedia, \"USS Denver (CL-58)\"). Navypedia: SC, SG, Mark 8 and two Mark 12 as built, and still SC in January 1946."
 }

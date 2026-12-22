@@ -7,7 +7,7 @@
     {
       "class": "nevada-rebuilt",
       "from": "1942-05-01",
-      "days": 183,
+      "days": 227,
       "yards": [
         "puget-sound",
         "san-francisco"
@@ -17,19 +17,19 @@
   "sensors": [
     {
       "sensor": "usn-sc",
-      "from": "1942-10-31"
+      "from": "1942-12-14"
     },
     {
       "sensor": "usn-sg",
-      "from": "1942-10-31"
+      "from": "1942-12-14"
     },
     {
       "sensor": "usn-fc",
-      "from": "1942-10-31"
+      "from": "1942-12-14"
     },
     {
       "sensor": "usn-fd",
-      "from": "1942-10-31"
+      "from": "1942-12-14"
     }
   ],
   "fate": {
@@ -39,7 +39,9 @@
   },
   "sources": [
     "Wikipedia, \"USS Nevada (BB-36)\", and the Dictionary of American Naval Fighting Ships entry it follows.",
-    "Navypedia, https://www.navypedia.org/ships/usa/us_bb_nevada.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/usa/us_bb_nevada.htm (read through the Internet Archive, 22 December 2026).",
+    "Dictionary of American Naval Fighting Ships, \"Nevada II (BB-36)\", history.navy.mil (read through the Internet Archive, 22-23 December 2026).",
+    "NavSource, \"USS Nevada (BB-36)\", captions to the photographs, http://www.navsource.net/archives/01/36a.htm (read 22-23 December 2026)."
   ],
-  "notes": "Navypedia: SC, SG, Mark 3 and four Mark 4 with the rebuilding that ended in October 1942. Her rebuilding at Puget Sound ended in October 1942 (Wikipedia, \"USS Nevada (BB-36)\"); the day it opens, 1 May, is judged: UNSURE."
+  "notes": "Navypedia: SC, SG, Mark 3 and four Mark 4 with her rebuilding, which it ends in October 1942. She reached Puget Sound on 1 May 1942 and the work took seven and a half months; she was back at San Pedro on Christmas Day (DANFS). NavSource shows her \"just after\" it on 14 December 1942, which stands for its end, and for the day of the sets, in place of the October of Navypedia and Wikipedia. A NavSource caption says she had no search radar until her refit at Norfolk after Attu (1943); Navypedia is followed."
 }

@@ -6,11 +6,11 @@
   "sensors": [
     {
       "sensor": "usn-sc",
-      "from": "1942-06-01"
+      "from": "1942-01-25"
     },
     {
       "sensor": "usn-sg",
-      "from": "1943-04-01"
+      "from": "1942-11-15"
     }
   ],
   "fate": {
@@ -20,7 +20,9 @@
   },
   "sources": [
     "Wikipedia, \"USS Perkins (DD-377)\", and the works it cites: commissioning and fate, read from the article's summary box.",
-    "Navypedia, https://www.navypedia.org/ships/usa/us_dd_mahan.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/usa/us_dd_mahan.htm (read through the Internet Archive, 22 December 2026).",
+    "Dictionary of American Naval Fighting Ships, \"Perkins II (DD-377)\", history.navy.mil (read through the Internet Archive, 22-23 December 2026).",
+    "U.S. Navy Office of Naval Intelligence, Combat Narratives, \"Battle of Tassafaronga\", https://www.ibiblio.org/hyperwar/USN/USN-CN-Tassafaronga/index.html (read 22 December 2026)."
   ],
-  "notes": "Navypedia: SC and SG in 1942-44. UNSURE: the day within that span is by rule (doc/data/sources.md, \"Radar\")."
+  "notes": "Navypedia: SC and SG in 1942-44. She was at Mare Island for \"the installation of new radar equipment\" by 15 January 1942 and left on the 25th, which dates the SC; \"additional radar equipment\" was installed at Pearl Harbor before she sailed again in mid-November (DANFS), for which the 15th stands and which was the SG: she used both sets at Tassafaronga on 30 November (ONI Combat Narrative)."
 }
