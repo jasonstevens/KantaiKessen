@@ -771,7 +771,7 @@ and above the armored deck… open" [J2]. J for the sizes.
 | Kind | What | Who writes it |
 | --- | --- | --- |
 | `src/data/crews/` (new) | The entries of 4.12: `unitedStates-1941`, `-1943`, `-1944`; `japan-1941`, `-1942`, `-1944`; one for each of `australia`, `britain`, `germany`, `netherlands`, `newZealand` from 1941, copied and marked UNSURE. Each names its sources and says in `notes` which figures are sourced and which judged | The builder of this design, from section 4.12 |
-| `classes/*.json`, `layout.gmM` (optional) | Taiho 2.13 [J2]. Independence 1.7 [W52]. Shinano is not a class in the data | The builder, those two only |
+| `classes/*.json`, `layout.gmM` (optional) | Taiho 2.13 [J2]. Independence 1.7 [W52]. Shinano 3.5 [J2] is in the data (this said she was not) | The builder |
 | `classes/*.json`, `layout.emergencyDiesels` (optional, a count) | 0 for the Benson and Gleaves classes ("1630-tonners have no emergency diesel" [W50]). Absent means as the model makes them now | The builder, those two only |
 | `torpedoes/*.json`, `tntFactor` (optional, default 1) | 1.5 for a torpex warhead [J2, W54]. Which entries are torpex, and from when, is for the owners of that data: the present files hold one warhead a torpedo, and the Mark 13's 183 kg and Mark 14's 303 kg are of different years. Until they say, `W = warheadKg` | Asked of the submarine and carrier battles jobs (section 6) |
 | `doc/data/sources.md` | A "Crews" section saying how the entries were made, and the entries of sections 3.1 and 4.12 by key | The builder |
@@ -1028,3 +1028,60 @@ None of these is yours yet. Each is the default the build will take.
 10. **A scuttling ship fires at most four torpedoes** before asking again.
 11. **A ship caught unready has five minutes of open doors**, on Kako alone.
 12. **`damage.ts` is split in four.** It could stay one file of 1,200 lines.
+
+## 13. As built (22 December 2026)
+
+Built on the branch `damage-build` in the order of section 7, one commit a step, by an Opus session. Not built: 4.14 and
+its message and tests (the user has not decided), and items 6 and 7 of `doc/japan-damage-control-design.md`, section 10.
+`doc/simulation/damage.md` says how it works now and `doc/verification.md` how it does; the targets of section 8.2
+that it misses are listed there and nothing was moved to meet them.
+
+**Where the build departs from the design.** All of these are the builder's (Claude's) calls.
+
+Water and strength:
+
+- **Stability** (4.7) weighs the water: below the waterline it steadies her, above it makes her top-heavy, a
+  part-flooded space's water runs only as far as it can, and her righting arm goes with her freeboard. The linear rule
+  the design kept capsized ships by formula at a list of 5 degrees.
+- **Cuts in the girder add up where they overlap**, by how near they are, and not over the whole hull.
+- **A lost end counts half** in the water aboard, since its own weight has gone with it.
+- **A space flooded on purpose has its sea valves shut when it is full** (`shut`). Nothing in the design or the old code
+  did, and a flooded magazine filled ships from the sea without end through any leak.
+- **The ship's own pumps draw only from her holds.** Water on the decks above is for portable pumps and the scuppers.
+
+Bombs, fire and petrol:
+
+- **A bomb opens the side above the water only where nothing keeps its burst in or up**: not through a flight deck, which
+  is above the hull, and not behind 60 mm or more of belt. As first built to the letter of B2 it capsized battleships and
+  carriers, against the design's own source that bombs "can not do sinking damage unless they are capable of penetrating
+  below the waterline" [J2].
+- **A loaded hangar catches along its length by a rule of its own.** By the ordinary rule, which the design says takes a
+  quarter of an hour, it took an hour and a half.
+- **One shell in four that bursts in a magazine's part of the ship finds its powder.** The fitting ships had one such
+  fire (Boise) in some 200 hits; without this the model gave four.
+- **A cruiser's petrol burns and makes no vapour**, and what explodes of it is small. It is floatplanes' petrol.
+- **Deck armour of 60 mm keeps a fire's heat from a magazine under it.**
+- **A carrier has bomb stowage at both ends of her machinery**, not forward alone.
+- **Spare parties go to the fires.**
+
+The officer:
+
+- **A ship is also given up burnt out, with no power and only buckets**, after three hours of fires past fighting, though
+  no magazine is heating. So Akagi, Kaga, Soryu and Hiryu were left; Franklin, no less burnt, had water.
+- **A ship going down by an end is given up when half her last ten minutes' settling would take her under**, not all of
+  it: most settle slower and slower, and stop.
+- **A burnt-out ship can't be boarded again** (`gutted`).
+
+The rest:
+
+- **Crews:** portable pumps say which of them need the ship's power (`electricPumps`); a navy may have two entries in a
+  year.
+- **Repair** (4.15): the shells' days are one item, since they share a cap; a hold holed by less than 1 m² costs none.
+- **Unready** (4.16): a force with no action-stations time set counts as surprised only in an action. A ship torpedoed
+  out of the blue by a submarine is therefore closed up, unless her case says otherwise as Kako's and Shinano's do.
+- **What the player sees** (step 9): no "Hull broken", since a ship whose hull breaks has sunk; the messages are one new
+  kind, "Ship badly damaged".
+
+**Corrections to the text above.** Shinano is in the data after all, with her class, so her case runs. A shell's hole
+does not take over half an hour to fill a cruiser's wing tank, as 8.1 has it: the tank is too small. The rule's test
+fills a fireroom.
