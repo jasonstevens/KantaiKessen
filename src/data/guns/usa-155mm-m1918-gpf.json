@@ -1,0 +1,23 @@
+{
+  "name": "155 mm M1918 GPF",
+  "navy": "unitedStates",
+  "calibreMm": 155,
+  "barrelLengthCalibres": 38.2,
+  "shells": [
+    {
+      "kind": "highExplosive",
+      "weightKg": 43,
+      "muzzleVelocityMps": 735
+    }
+  ],
+  "roundsPerMinute": 2,
+  "maxRange": {
+    "yards": 21325,
+    "elevationDegrees": 35
+  },
+  "published": [],
+  "sources": [
+    "Wikipedia, \"Canon de 155mm GPF\" (https://en.wikipedia.org/wiki/Canon_de_155mm_GPF): 735 m/s, 38.2 calibres, 2 rounds a minute, 0 to 35 degrees, 19,500 m greatest range."
+  ],
+  "notes": "The tractor-drawn French gun the American Army and marines used for coast defence, often on circular concrete \"Panama mounts\". The shell's weight (43 kg) is not in the source: UNSURE."
+}

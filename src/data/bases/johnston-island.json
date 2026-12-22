@@ -14,10 +14,56 @@
   "port": "anchorage",
   "airfield": {
     "land": true,
-    "seaplanes": true
+    "seaplanes": true,
+    "fields": [
+      {
+        "name": "Johnston Island",
+        "navy": "unitedStates",
+        "begun": "1941-09-01",
+        "runways": 1,
+        "lengthM": 1219,
+        "surface": "coral",
+        "fix": "recorded"
+      }
+    ]
   },
+  "guns": [
+    {
+      "battery": "3-inch anti-aircraft battery",
+      "navy": "unitedStates",
+      "gun": "usa-3in-m3",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "fix": "recorded"
+    },
+    {
+      "battery": "5-inch coast battery",
+      "navy": "unitedStates",
+      "gun": "usn-5in-51-mark-8",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": ".50-calibre machine guns",
+      "navy": "unitedStates",
+      "gun": "usn-0-50in-browning-m2",
+      "mounts": 8,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "fix": "recorded"
+    }
+  ],
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+    "F. O. Hough, V. E. Ludwig and H. I. Shaw, Pearl Harbor to Guadalcanal (History of U.S. Marine Corps Operations in World War II, vol. 1), p. 67 (https://www.ibiblio.org/hyperwar/USMC/I/USMC-I-II-1.html): the Pacific outposts' guns on 7 December 1941.",
+    "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), p. 159 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-22.html): the runway begun in September 1941, 4,000 feet, usable by 7 December.",
+    "Wikipedia, \"Johnston Atoll\" (https://en.wikipedia.org/wiki/Johnston_Atoll): the runway complete by 7 December 1941.",
+    "Still from memory, with no source found: its position and its seaplane station: UNSURE."
   ],
   "notes": "Its longitude is a thousandth of a degree west of the minute it is entered to, which was the edge between two cells of the land mask: on the water side of it, as before the chart was widened."
 }

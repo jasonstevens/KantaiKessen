@@ -26,7 +26,254 @@
     "land": true,
     "seaplanes": false
   },
+  "guns": [
+    {
+      "battery": "Batteries Smith and Hearn",
+      "navy": "unitedStates",
+      "gun": "usa-12in-m1895-long-range",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Batteries Cheney, Crockett and Wheeler",
+      "navy": "unitedStates",
+      "gun": "usa-12in-m1895",
+      "mounts": 6,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Batteries Geary and Way (mortars)",
+      "navy": "unitedStates",
+      "gun": "usa-12in-mortar-m1890",
+      "mounts": 10,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Battery Grubbs",
+      "navy": "unitedStates",
+      "gun": "usa-10in-m1895",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Batteries Morrison and Ramsey",
+      "navy": "unitedStates",
+      "gun": "usa-6in-m1908",
+      "mounts": 5,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "155 mm batteries, Corregidor",
+      "navy": "unitedStates",
+      "gun": "usa-155mm-m1918-gpf",
+      "mounts": 19,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "field",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Batteries James, Keyes, Cushing and Hanna",
+      "navy": "unitedStates",
+      "gun": "usa-3in-m1903",
+      "mounts": 10,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "3-inch anti-aircraft batteries, Corregidor and southern Bataan",
+      "navy": "unitedStates",
+      "gun": "usa-3in-m3",
+      "mounts": 28,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "fix": "recorded"
+    },
+    {
+      "battery": ".50-calibre machine guns",
+      "navy": "unitedStates",
+      "gun": "usn-0-50in-browning-m2",
+      "mounts": 48,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Battery RJ 43",
+      "navy": "unitedStates",
+      "gun": "usa-8in-m1888",
+      "mounts": 1,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1942-03-01",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Drum, Batteries Marshall and Wilson",
+      "navy": "unitedStates",
+      "gun": "usa-14in-m1909",
+      "mounts": 2,
+      "barrels": 2,
+      "role": "coast",
+      "emplacement": "turret",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Drum, Batteries McCrea and Roberts",
+      "navy": "unitedStates",
+      "gun": "usa-6in-m1908",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "casemate",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Drum, anti-aircraft",
+      "navy": "unitedStates",
+      "gun": "usa-3in-m3",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Drum, New Hoyle",
+      "navy": "unitedStates",
+      "gun": "usa-3in-m1903",
+      "mounts": 1,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Frank, Batteries Crofton and Greer",
+      "navy": "unitedStates",
+      "gun": "usa-14in-m1907",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Frank, Battery Koehler (mortars)",
+      "navy": "unitedStates",
+      "gun": "usa-12in-mortar-m1890",
+      "mounts": 8,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Frank, Battery Frank",
+      "navy": "unitedStates",
+      "gun": "usa-155mm-m1918-gpf",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "field",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Frank, anti-aircraft",
+      "navy": "unitedStates",
+      "gun": "usa-3in-m3",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Hughes, Batteries Gillespie and Woodruff",
+      "navy": "unitedStates",
+      "gun": "usa-14in-m1909",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Hughes, Battery Craighill (mortars)",
+      "navy": "unitedStates",
+      "gun": "usa-12in-mortar-m1890",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Hughes, Battery Leach",
+      "navy": "unitedStates",
+      "gun": "usa-6in-m1908",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Hughes, Batteries Hooker and Williams",
+      "navy": "unitedStates",
+      "gun": "usa-155mm-m1918-gpf",
+      "mounts": 3,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "field",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Hughes, Battery Fuger",
+      "navy": "unitedStates",
+      "gun": "usa-3in-m1903",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Hughes, anti-aircraft",
+      "navy": "unitedStates",
+      "gun": "usa-3in-m3",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "fix": "recorded"
+    }
+  ],
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
-  ]
+    "L. Morton, The Fall of the Philippines (US Army in World War II), pp. 474-476, tables 9 and 10, and p. 490 (https://www.ibiblio.org/hyperwar/USA/USA-P-PI/USA-P-PI-27.html): the guns of Corregidor and of Forts Hughes, Drum and Frank, and the 8-inch gun added in 1942.",
+    "M. A. Berhow, Modern American Seacoast Defenses: A List of Military Reservations and Concrete Gun Batteries 1890-1950 (Coast Defense Study Group, revised 5 September 2026, https://cdsg.org/wp-content/uploads/2026/09/CDList12.pdf): the batteries by name, their guns and carriages.",
+    "Wikipedia, \"Corregidor\" (https://en.wikipedia.org/wiki/Corregidor): the surrender on 6 May 1942 and the recapture between 16 and 26 February 1945.",
+    "Still from memory, with no source found: its position and its airfield: UNSURE."
+  ],
+  "notes": "The four forts at the mouth of Manila Bay are all entered here. The 8-inch gun's day is to the month."
 }

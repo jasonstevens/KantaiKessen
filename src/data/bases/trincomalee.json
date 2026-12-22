@@ -28,15 +28,84 @@
   ],
   "airfield": {
     "land": true,
-    "seaplanes": true
+    "seaplanes": true,
+    "fields": [
+      {
+        "name": "China Bay",
+        "navy": "britain",
+        "runways": 1,
+        "surface": "grass",
+        "fix": "recorded"
+      }
+    ]
   },
   "oil": {
     "depotTons": 300000
   },
+  "airWarning": {
+    "from": "1942-04-09",
+    "rangeNmi": 91
+  },
+  "guns": [
+    {
+      "battery": "Fort Ostenburg, 9.2-inch",
+      "navy": "britain",
+      "gun": "ba-9-2in-mark-x",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Ostenburg, 6-inch",
+      "navy": "britain",
+      "gun": "ba-6in-mark-vii",
+      "mounts": 3,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "casemate",
+      "fix": "recorded"
+    },
+    {
+      "battery": "3-inch anti-aircraft guns",
+      "navy": "britain",
+      "gun": "rn-3in-45-20cwt-mark-i",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "fix": "recorded"
+    },
+    {
+      "battery": "65th Heavy Anti-Aircraft Regiment, half its 3.7-inch guns",
+      "navy": "britain",
+      "gun": "ba-3-7in-mark-i",
+      "mounts": 20,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1942-03-15",
+      "fix": "estimated"
+    },
+    {
+      "battery": "43rd Light Anti-Aircraft Regiment, half its 40 mm Bofors",
+      "navy": "britain",
+      "gun": "rn-40mm-56-bofors",
+      "mounts": 34,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1942-03-15",
+      "fix": "estimated"
+    }
+  ],
   "sources": [
     "Positions from the harbours' charted anchorages (latitude and longitude as given in the US Hydrographic Office and Admiralty sailing directions, to the nearest minute).",
-    "Dates of capture from the standard campaign histories (S. E. Morison, History of United States Naval Operations in World War II; S. W. Roskill, The War at Sea).",
-    "Its oil and supplies are round figures from memory of the oil histories (the United States Strategic Bombing Survey's oil report among them), with no source open: UNSURE.",
-    "Its entrance channel was traced on 13 December 2026 through the water GSHHG's full-resolution coast draws: the path from the seaward end that keeps furthest from the shore, simplified to a few legs, ending at its position."
-  ]
+    "Its entrance channel was traced on 13 December 2026 through the water GSHHG's full-resolution coast draws: the path from the seaward end that keeps furthest from the shore, simplified to a few legs, ending at its position.",
+    "Wikipedia, \"Air raid on Ceylon (9 April 1942)\" (https://en.wikipedia.org/wiki/Air_raid_on_Ceylon_(9_April_1942)): the radar station AMES 272, which picked up the raid of 9 April 1942 at 91 nautical miles (the day it opened is not given); four 3-inch anti-aircraft guns when Japan came in, and the island's guns from March 1942; China Bay's grass field and the tanks beside it.",
+    "Wikipedia, \"Fort Ostenburg\" (https://en.wikipedia.org/wiki/Fort_Ostenburg): three 6-inch Mark VII guns in casemates and two 9.2-inch on the ridge.",
+    "Still from memory, with no source found: its oil (a round figure): UNSURE."
+  ],
+  "notes": "The island's anti-aircraft guns are given only as a whole; they are halved between Colombo and Trincomalee. The radar is entered from the first day it is on record as working."
 }

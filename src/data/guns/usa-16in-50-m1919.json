@@ -1,0 +1,24 @@
+{
+  "name": "16-inch M1919",
+  "navy": "unitedStates",
+  "calibreMm": 406.4,
+  "barrelLengthCalibres": 50,
+  "shells": [
+    {
+      "kind": "armourPiercing",
+      "weightKg": 1061,
+      "muzzleVelocityMps": 823
+    }
+  ],
+  "roundsPerMinute": 1,
+  "maxRange": {
+    "yards": 49140,
+    "elevationDegrees": 48
+  },
+  "published": [],
+  "sources": [
+    "NavWeaps (navweaps.com), Tony DiGiulian, \"USA 16\"/50 (40.6 cm) Mark 2 and Mark 3\" (WNUS_16-50_mk2.php): the Army's M1919 with a 2,340 lb shell at 2,700 ft/s, 49,140 yards at 48 degrees; the Navy's Mark 2, which the Army also mounted, 45,100 yards at 46 degrees.",
+    "Wikipedia, \"16-inch gun M1919\" (https://en.wikipedia.org/wiki/16-inch_gun_M1919)"
+  ],
+  "notes": "The Army's 16-inch coast gun (Fort Weaver); the Navy's Mark 2 guns handed to the Army (Fort Barrette, Fort Kobbe, San Francisco), of the same length and nearly the same range, share the file. Rate of fire: the 2 a minute published for the naval gun, halved for a barbette carriage served by hand: UNSURE. Army coast gun on shore: no ship carried it."
+}

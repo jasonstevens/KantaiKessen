@@ -43,88 +43,163 @@
     "seaplanes": false
   },
   "canal": true,
-  "coastGuns": [
+  "guns": [
     {
       "battery": "Fort Kobbe, Battery Murray",
-      "guns": 2,
-      "calibreMm": 406
+      "navy": "unitedStates",
+      "gun": "usa-16in-50-m1919",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
     },
     {
       "battery": "Fort Kobbe, Battery Haan",
-      "guns": 2,
-      "calibreMm": 406
+      "navy": "unitedStates",
+      "gun": "usa-16in-50-m1919",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
     },
     {
       "battery": "Fort Amador, Battery Birney",
-      "guns": 2,
-      "calibreMm": 152,
-      "until": "1943-12-31"
+      "navy": "unitedStates",
+      "gun": "usa-6in-m1908",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "until": "1943-12-31",
+      "fix": "recorded"
     },
     {
       "battery": "Fort Amador, Battery Smith",
-      "guns": 2,
-      "calibreMm": 152,
-      "until": "1943-12-31"
+      "navy": "unitedStates",
+      "gun": "usa-6in-m1908",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "until": "1943-12-31",
+      "fix": "recorded"
     },
     {
       "battery": "Fort Grant, Battery Newton",
-      "guns": 1,
-      "calibreMm": 406,
-      "until": "1943-12-31"
+      "navy": "unitedStates",
+      "gun": "usa-16in-m1895",
+      "mounts": 1,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "until": "1943-12-31",
+      "fix": "recorded"
     },
     {
       "battery": "Fort Grant, Battery Buell",
-      "guns": 2,
-      "calibreMm": 356
+      "navy": "unitedStates",
+      "gun": "usa-14in-m1909",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
     },
     {
       "battery": "Fort Grant, Battery Burnside",
-      "guns": 2,
-      "calibreMm": 356
+      "navy": "unitedStates",
+      "gun": "usa-14in-m1909",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
     },
     {
       "battery": "Fort Grant, Battery Warren",
-      "guns": 2,
-      "calibreMm": 356
+      "navy": "unitedStates",
+      "gun": "usa-14in-m1909",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
     },
     {
       "battery": "Fort Grant, Battery Prince",
-      "guns": 4,
-      "calibreMm": 305,
-      "until": "1943-12-31"
+      "navy": "unitedStates",
+      "gun": "usa-12in-mortar-m1890",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "until": "1943-12-31",
+      "fix": "recorded"
     },
     {
       "battery": "Fort Grant, Battery Merritt",
-      "guns": 4,
-      "calibreMm": 305,
-      "until": "1943-12-31"
+      "navy": "unitedStates",
+      "gun": "usa-12in-mortar-m1890",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "until": "1943-12-31",
+      "fix": "recorded"
     },
     {
       "battery": "Fort Grant, Battery Carr",
-      "guns": 4,
-      "calibreMm": 305,
-      "until": "1943-12-31"
+      "navy": "unitedStates",
+      "gun": "usa-12in-mortar-m1890",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "until": "1943-12-31",
+      "fix": "recorded"
     },
     {
       "battery": "Fort Grant, Battery Parke",
-      "guns": 2,
-      "calibreMm": 152
+      "navy": "unitedStates",
+      "gun": "usa-6in-m1908",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
     },
     {
       "battery": "Fort Grant, Battery 8 (railway guns)",
-      "guns": 2,
-      "calibreMm": 356
+      "navy": "unitedStates",
+      "gun": "usa-14in-m1920",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
     },
     {
       "battery": "Fort Kobbe, AMTB 6",
-      "guns": 4,
-      "calibreMm": 90,
-      "from": "1943-01-01"
+      "navy": "unitedStates",
+      "gun": "usa-90mm-m1",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1943-01-01",
+      "fix": "estimated"
     },
     {
       "battery": "155 mm batteries on Panama mounts (Flamenco, Culebra, Taboquilla, Paitilla, Urara and Taboga)",
-      "guns": 22,
-      "calibreMm": 155
+      "navy": "unitedStates",
+      "gun": "usa-155mm-m1918-gpf",
+      "mounts": 22,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "field",
+      "fix": "recorded"
     }
   ],
   "sources": [

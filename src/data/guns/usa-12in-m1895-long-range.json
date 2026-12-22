@@ -1,0 +1,23 @@
+{
+  "name": "12-inch M1895 on the M1917 carriage",
+  "navy": "unitedStates",
+  "calibreMm": 304.8,
+  "barrelLengthCalibres": 35,
+  "shells": [
+    {
+      "kind": "armourPiercing",
+      "weightKg": 474,
+      "muzzleVelocityMps": 686
+    }
+  ],
+  "roundsPerMinute": 1,
+  "maxRange": {
+    "yards": 30100,
+    "elevationDegrees": 35
+  },
+  "published": [],
+  "sources": [
+    "Wikipedia, \"12-inch gun M1895\" (https://en.wikipedia.org/wiki/12-inch_gun_M1895): 1,046 lb shell, 2,250 ft/s, 35 calibres, 30,100 yards at the M1917 barbette carriage's 35 degrees."
+  ],
+  "notes": "The same gun as the 12-inch M1895 on the long-range barbette carriage M1917 (Corregidor's Batteries Smith and Hearn, Fort Kamehameha's Battery Closson); a file of its own because the carriage nearly doubled its range. Its rate of fire was not found: UNSURE, taken from guns of its calibre. Army coast gun on shore: no ship carried it."
+}

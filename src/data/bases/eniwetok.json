@@ -20,9 +20,111 @@
   "airfield": {
     "land": true,
     "seaplanes": true,
-    "landFrom": "1943-07-01"
+    "landFrom": "1942-12-01",
+    "fields": [
+      {
+        "name": "Engebi",
+        "navy": "japan",
+        "begun": "1942-11-01",
+        "from": "1942-12-01",
+        "runways": 1,
+        "fix": "estimated"
+      },
+      {
+        "name": "Eniwetok Island",
+        "navy": "unitedStates",
+        "from": "1944-03-11",
+        "runways": 1,
+        "surface": "coral",
+        "fix": "recorded"
+      }
+    ]
   },
+  "reef": true,
+  "guns": [
+    {
+      "battery": "Engebi, 12 cm guns",
+      "navy": "japan",
+      "gun": "ijn-12cm-45-3rd-year-type",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1944-01-04",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Engebi, 13 mm twin machine guns",
+      "navy": "japan",
+      "gun": "ijn-13mm-76-type-93",
+      "mounts": 2,
+      "barrels": 2,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1944-01-04",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Engebi, 20 mm guns",
+      "navy": "japan",
+      "gun": "ija-20mm-type-98",
+      "mounts": 3,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1944-01-04",
+      "fix": "recorded"
+    },
+    {
+      "battery": "10th Defense Battalion, 155 mm guns",
+      "navy": "unitedStates",
+      "gun": "usa-155mm-m1918-gpf",
+      "mounts": 8,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "field",
+      "from": "1944-02-22",
+      "fix": "estimated"
+    },
+    {
+      "battery": "10th Defense Battalion, 20 mm guns",
+      "navy": "unitedStates",
+      "gun": "usn-20mm-70-oerlikon",
+      "mounts": 28,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1944-02-22",
+      "fix": "estimated"
+    },
+    {
+      "battery": "10th Defense Battalion, 40 mm guns",
+      "navy": "unitedStates",
+      "gun": "usn-40mm-56-bofors",
+      "mounts": 19,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1944-02-22",
+      "fix": "estimated"
+    },
+    {
+      "battery": "10th Defense Battalion, 90 mm guns",
+      "navy": "unitedStates",
+      "gun": "usa-90mm-m1",
+      "mounts": 12,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1944-02-22",
+      "fix": "estimated"
+    }
+  ],
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
-  ]
+    "R. D. Heinl and J. A. Crown, The Marshalls: Increasing the Tempo (USMC, 1954), p. 118 (https://www.ibiblio.org/hyperwar/USMC/USMC-M-Marshalls/USMC-M-Marshalls-8.html): Engebi's guns under Colonel Yano.",
+    "Wikipedia, \"Enewetak Atoll\" (https://en.wikipedia.org/wiki/Enewetak_Atoll) and \"Enewetak Auxiliary Airfield\": the field the Japanese built on Engebi in November 1942, and the American one on Eniwetok Island first landed on on 11 March 1944.",
+    "C. D. Melson, Condition Red: Marine Defense Battalions in World War II (Marine Corps Historical Center, 1996), pp. 4-6 and 29-32 (https://www.ibiblio.org/hyperwar/USMC/USMC-C-Defense/index.html)",
+    "Still from memory, with no source found: its position, its airfield and the day it was usable and its seaplane station: UNSURE."
+  ],
+  "notes": "The Engebi strip's day is my estimate, a month after it was begun. Its guns are the typical armament of a wartime defence battalion (eight 155 mm, twelve 90 mm, nineteen 40 mm, twenty-eight 20 mm), so estimated."
 }

@@ -1,0 +1,28 @@
+{
+  "name": "12-inch mortar M1890",
+  "navy": "unitedStates",
+  "calibreMm": 304.8,
+  "barrelLengthCalibres": 10,
+  "shells": [
+    {
+      "kind": "armourPiercing",
+      "weightKg": 318,
+      "muzzleVelocityMps": 457
+    },
+    {
+      "kind": "armourPiercing",
+      "weightKg": 474,
+      "muzzleVelocityMps": 320
+    }
+  ],
+  "roundsPerMinute": 1,
+  "maxRange": {
+    "yards": 14610,
+    "elevationDegrees": 45
+  },
+  "published": [],
+  "sources": [
+    "Wikipedia, \"12-inch coast defense mortar\" (https://en.wikipedia.org/wiki/12-inch_coast_defense_mortar): 700 lb shell at 1,500 ft/s and 1,046 lb at 1,050 ft/s, bore 10 calibres, one round a minute, 45 to 70 degrees, 14,610 yards with the 700 lb shell."
+  ],
+  "notes": "The Army's coast defence mortar, whose shells fell on decks. One file stands for the M1890, M1908 and M1912 mortars; the M1912 was longer and reached further, by how much was not found: UNSURE. Army coast gun on shore: no ship carried it."
+}

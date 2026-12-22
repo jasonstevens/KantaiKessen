@@ -23,12 +23,169 @@
   ],
   "port": "harbour",
   "airfield": {
-    "land": false,
-    "seaplanes": true
+    "land": true,
+    "seaplanes": true,
+    "landFrom": "1944-06-01",
+    "fields": [
+      {
+        "name": "Orote",
+        "navy": "japan",
+        "from": "1944-06-01",
+        "runways": 1,
+        "lengthM": 1372,
+        "surface": "coral",
+        "fix": "estimated"
+      },
+      {
+        "name": "Agana (Tiyan)",
+        "navy": "japan",
+        "from": "1944-07-01",
+        "runways": 1,
+        "lengthM": 1524,
+        "surface": "coral",
+        "fix": "estimated"
+      },
+      {
+        "name": "North Field",
+        "navy": "unitedStates",
+        "from": "1945-02-03",
+        "runways": 1,
+        "fix": "recorded"
+      }
+    ]
   },
+  "reef": true,
+  "guns": [
+    {
+      "battery": "12 cm coast guns",
+      "navy": "japan",
+      "gun": "ijn-12cm-45-3rd-year-type",
+      "mounts": 10,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1944-06-01",
+      "fix": "recorded"
+    },
+    {
+      "battery": "15 cm coast guns",
+      "navy": "japan",
+      "gun": "ijn-15cm-40-41st-year-type",
+      "mounts": 6,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1944-06-01",
+      "fix": "estimated"
+    },
+    {
+      "battery": "20 cm short naval guns",
+      "navy": "japan",
+      "gun": "ijn-20cm-45-41st-year-type",
+      "mounts": 16,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1944-06-01",
+      "fix": "estimated"
+    },
+    {
+      "battery": "12 cm dual-purpose guns",
+      "navy": "japan",
+      "gun": "ijn-12cm-45-10th-year-type",
+      "mounts": 16,
+      "barrels": 1,
+      "role": "dualPurpose",
+      "emplacement": "open",
+      "from": "1944-06-01",
+      "fix": "recorded"
+    },
+    {
+      "battery": "75 mm anti-aircraft guns, 52d Field Anti-Aircraft Battalion and 45th company",
+      "navy": "japan",
+      "gun": "ija-75mm-type-88",
+      "mounts": 14,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1944-06-01",
+      "fix": "recorded"
+    },
+    {
+      "battery": "25 mm machine cannon",
+      "navy": "japan",
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 60,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1944-06-01",
+      "fix": "estimated"
+    },
+    {
+      "battery": "20 mm machine cannon",
+      "navy": "japan",
+      "gun": "ija-20mm-type-98",
+      "mounts": 12,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1944-06-01",
+      "fix": "recorded"
+    },
+    {
+      "battery": "9th and 14th Defense Battalions (each), 155 mm guns",
+      "navy": "unitedStates",
+      "gun": "usa-155mm-m1918-gpf",
+      "mounts": 8,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "field",
+      "from": "1944-08-10",
+      "fix": "estimated"
+    },
+    {
+      "battery": "9th and 14th Defense Battalions (each), 20 mm guns",
+      "navy": "unitedStates",
+      "gun": "usn-20mm-70-oerlikon",
+      "mounts": 28,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1944-08-10",
+      "fix": "estimated"
+    },
+    {
+      "battery": "9th and 14th Defense Battalions (each), 40 mm guns",
+      "navy": "unitedStates",
+      "gun": "usn-40mm-56-bofors",
+      "mounts": 19,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1944-08-10",
+      "fix": "estimated"
+    },
+    {
+      "battery": "9th and 14th Defense Battalions (each), 90 mm guns",
+      "navy": "unitedStates",
+      "gun": "usa-90mm-m1",
+      "mounts": 12,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1944-08-10",
+      "fix": "estimated"
+    }
+  ],
   "sources": [
     "Positions from the harbours' charted anchorages (latitude and longitude as given in the US Hydrographic Office and Admiralty sailing directions, to the nearest minute).",
-    "Dates of capture from the standard campaign histories (S. E. Morison, History of United States Naval Operations in World War II; S. W. Roskill, The War at Sea)."
+    "P. A. Crowl, Campaign in the Marianas (US Army in World War II), pp. 332-333, table 2 (https://www.ibiblio.org/hyperwar/USA/USA-P-Marianas/USA-P-Marianas-16.html): the guns on Guam, in two counts, one of pieces taken and one of Colonel Takeda's memory; and 10 August 1944 as the day it was declared secured.",
+    "O. R. Lodge, The Recapture of Guam (USMC, 1954), pp. 7-14 and 95 (https://www.ibiblio.org/hyperwar/USMC/USMC-M-Guam/index.html): the Americans' plans for a field, the fields the Japanese \"rushed to completion\", the reef, and Orote soon working in American hands.",
+    "H. I. Shaw, B. C. Nalty and E. T. Turnbladh, Central Pacific Drive (History of U.S. Marine Corps Operations in World War II, vol. 3), pp. 436-447 (https://www.ibiblio.org/hyperwar/USMC/III/USMC-III-VI-1.html): the six old 7-inch guns taken away before the war, leaving no American guns; Agana's field working by the summer of 1944.",
+    "Wikipedia, \"Battle of Guam (1944)\" (https://en.wikipedia.org/wiki/Battle_of_Guam_(1944)): Orote 4,500 feet, Agana 5,000.",
+    "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), pp. 345-352 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-28.html): Orote in use on 29 July 1944, North Field's first strip on 3 February 1945.",
+    "C. D. Melson, Condition Red: Marine Defense Battalions in World War II (Marine Corps Historical Center, 1996), pp. 4-6 and 29-32 (https://www.ibiblio.org/hyperwar/USMC/USMC-C-Defense/index.html)"
   ],
-  "notes": "Its charted position falls on land in the land mask, so ships lie 270 metres off, at the nearest open water."
+  "notes": "Its charted position falls on land in the land mask, so ships lie 270 metres off, at the nearest open water. Its field for land aircraft was left out before 22 December 2026. The day Orote first flew aircraft under Japan was not found: 1 June 1944 is my estimate, from the record that the fields were being rushed to completion that spring. Of the two counts of guns, the lower is entered for each kind except the 25 mm (sixty by Colonel Takeda; four were taken). The 15 cm guns are entered as the 40-calibre pattern, their mark not being given. Only one defence battalion's guns are entered for the 9th and 14th together. Its guns are the typical armament of a wartime defence battalion (eight 155 mm, twelve 90 mm, nineteen 40 mm, twenty-eight 20 mm), so estimated."
 }

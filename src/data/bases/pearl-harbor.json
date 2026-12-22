@@ -40,15 +40,355 @@
   ],
   "airfield": {
     "land": true,
-    "seaplanes": true
-  },
-  "airWarning": {
-    "from": "1941-12-01",
-    "rangeNmi": 100
+    "seaplanes": true,
+    "fields": [
+      {
+        "name": "Bellows Field",
+        "navy": "unitedStates",
+        "runways": 1,
+        "fix": "estimated"
+      },
+      {
+        "name": "Ewa",
+        "navy": "unitedStates",
+        "runways": 1,
+        "fix": "estimated"
+      },
+      {
+        "name": "Ford Island",
+        "navy": "unitedStates",
+        "runways": 1,
+        "fix": "estimated"
+      },
+      {
+        "name": "Hickam Field",
+        "navy": "unitedStates",
+        "runways": 1,
+        "surface": "paved",
+        "fix": "estimated"
+      },
+      {
+        "name": "Wheeler Field",
+        "navy": "unitedStates",
+        "runways": 1,
+        "surface": "grass",
+        "fix": "estimated"
+      }
+    ]
   },
   "oil": {
     "depotTons": 600000
   },
+  "airWarning": {
+    "from": "1941-12-01",
+    "rangeNmi": 115
+  },
+  "guns": [
+    {
+      "battery": "Fort Weaver, Battery Williston",
+      "navy": "unitedStates",
+      "gun": "usa-16in-50-m1919",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Barrette, Battery Hatch",
+      "navy": "unitedStates",
+      "gun": "usa-16in-50-m1919",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Kamehameha, Battery Closson",
+      "navy": "unitedStates",
+      "gun": "usa-12in-m1895-long-range",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Kamehameha, Battery Selfridge",
+      "navy": "unitedStates",
+      "gun": "usa-12in-m1895",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Kamehameha, Battery Hasbrouck (mortars)",
+      "navy": "unitedStates",
+      "gun": "usa-12in-mortar-m1890",
+      "mounts": 8,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "until": "1943-12-31",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Kamehameha, Battery Jackson",
+      "navy": "unitedStates",
+      "gun": "usa-6in-m1908",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "until": "1943-12-31",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Kamehameha, Battery Hawkins",
+      "navy": "unitedStates",
+      "gun": "usa-3in-m1903",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "until": "1943-12-31",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Kamehameha, Battery Chandler",
+      "navy": "unitedStates",
+      "gun": "usa-3in-m1903",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "until": "1942-12-31",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Brown's Camp, railway battery",
+      "navy": "unitedStates",
+      "gun": "usa-8in-m1888",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Kahuku, railway battery",
+      "navy": "unitedStates",
+      "gun": "usa-8in-m1888",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Nanakuli",
+      "navy": "unitedStates",
+      "gun": "usn-5in-51-mark-8",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "until": "1943-12-31",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Barber's Point, 155 mm battery",
+      "navy": "unitedStates",
+      "gun": "usa-155mm-m1918-gpf",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "field",
+      "until": "1942-12-31",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Ashley, 155 mm battery",
+      "navy": "unitedStates",
+      "gun": "usa-155mm-m1918-gpf",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "field",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Kahuku Ranch, 155 mm battery",
+      "navy": "unitedStates",
+      "gun": "usa-155mm-m1918-gpf",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "field",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Ruger, Batteries Birkhimer and Harlow (mortars)",
+      "navy": "unitedStates",
+      "gun": "usa-12in-mortar-m1890",
+      "mounts": 12,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "until": "1943-12-31",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Ruger, Battery Granger Adams",
+      "navy": "unitedStates",
+      "gun": "usa-8in-m1888",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort DeRussy, Battery Randolph",
+      "navy": "unitedStates",
+      "gun": "usa-14in-m1907",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort DeRussy, Battery Dudley",
+      "navy": "unitedStates",
+      "gun": "usa-6in-m1908",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Armstrong, Battery Tiernon",
+      "navy": "unitedStates",
+      "gun": "usa-3in-m1903",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "until": "1943-12-31",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Sand Island, 155 mm battery",
+      "navy": "unitedStates",
+      "gun": "usa-155mm-m1918-gpf",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "field",
+      "until": "1943-12-31",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Batteries Burgess and Kirkpatrick (Lexington and Saratoga's turrets)",
+      "navy": "unitedStates",
+      "gun": "usn-8in-55-mark-9",
+      "mounts": 4,
+      "barrels": 2,
+      "role": "coast",
+      "emplacement": "turret",
+      "from": "1942-01-01",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Batteries Ricker and Riggs (the carriers' turrets)",
+      "navy": "unitedStates",
+      "gun": "usn-8in-55-mark-9",
+      "mounts": 4,
+      "barrels": 2,
+      "role": "coast",
+      "emplacement": "turret",
+      "from": "1942-01-01",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Sand Island, Battery Harbor",
+      "navy": "unitedStates",
+      "gun": "usn-7in-45-mark-2",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1942-01-01",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Batteries Ahua and Oneula",
+      "navy": "unitedStates",
+      "gun": "usn-5in-51-mark-8",
+      "mounts": 5,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1942-01-01",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Motor torpedo boat batteries 1 to 6",
+      "navy": "unitedStates",
+      "gun": "usa-90mm-m1",
+      "mounts": 10,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1943-01-01",
+      "fix": "estimated"
+    },
+    {
+      "battery": "Fixed 3-inch anti-aircraft guns",
+      "navy": "unitedStates",
+      "gun": "usa-3in-m3",
+      "mounts": 26,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Mobile 3-inch anti-aircraft guns",
+      "navy": "unitedStates",
+      "gun": "usa-3in-m3",
+      "mounts": 60,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "fix": "recorded"
+    },
+    {
+      "battery": "37 mm anti-aircraft guns",
+      "navy": "unitedStates",
+      "gun": "usa-37mm-m1",
+      "mounts": 20,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Anti-aircraft machine guns",
+      "navy": "unitedStates",
+      "gun": "usn-0-50in-browning-m2",
+      "mounts": 109,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "fix": "recorded"
+    }
+  ],
   "berths": [
     {
       "name": "F-1",
@@ -1089,11 +1429,13 @@
   ],
   "sources": [
     "Positions from the harbours' charted anchorages (latitude and longitude as given in the US Hydrographic Office and Admiralty sailing directions, to the nearest minute).",
-    "Dates of capture from the standard campaign histories (S. E. Morison, History of United States Naval Operations in World War II; S. W. Roskill, The War at Sea).",
-    "Its oil and supplies are round figures from memory of the oil histories (the United States Strategic Bombing Survey's oil report among them), with no source open: UNSURE.",
     "Its entrance channel was traced on 13 December 2026 through the water GSHHG's full-resolution coast draws: the path from the seaward end that keeps furthest from the shore, simplified to a few legs, ending at its position.",
     "Its berths, fairways and wrecks: placed from OpenStreetMap's quays, piers, docks, mooring dolphins and wrecks (Overpass, 13 December 2026) on the chart's own coast. Their names and which were in use from the Navy's list of ships present and their berths, 7 December 1941, in H. P. Wallin, Pearl Harbor: Why, How, Fleet Salvage and Final Appraisal (Naval History Division, 1968), Appendix G, and Wikipedia's \"List of ships present at Pearl Harbor on 7 December 1941\"; the wrecks and when each was raised from Wallin, chapters 12 and 13. Recorded: F-2, F-3, F-6, F-7, F-8, F-11 and Dry Dock No. 1, placed on their quays or wrecks. Estimated: the rest, whose places are worked out from the modern features or, in the lochs and for the general berths, set by the builder in open water (doc/data/sources.md, \"Berths\").",
-    "Where Nevada beached and Vestal grounded: their commanding officers' action reports (Naval History and Heritage Command, through web.archive.org): Nevada at Waipio Point opposite Hospital Point, Vestal off Aiea with the Old Aiea railroad station bearing 073 degrees, heading 092."
+    "Where Nevada beached and Vestal grounded: their commanding officers' action reports (Naval History and Heritage Command, through web.archive.org): Nevada at Waipio Point opposite Hospital Point, Vestal off Aiea with the Old Aiea railroad station bearing 073 degrees, heading 092.",
+    "S. Conn, R. C. Engelman and B. Fairchild, Guarding the United States and Its Outposts (US Army in World War II), pp. 164-168 and 174-176 (https://www.ibiblio.org/hyperwar/USA/USA-WH-Guard/USA-WH-Guard-7.html): the anti-aircraft guns on Oahu in December 1941 (60 mobile and 26 fixed 3-inch, 20 of 37 mm, 109 machine guns), and the radar stations, Opana having picked up the first wave some 130 miles out.",
+    "M. A. Berhow, Modern American Seacoast Defenses: A List of Military Reservations and Concrete Gun Batteries 1890-1950 (Coast Defense Study Group, revised 5 September 2026, https://cdsg.org/wp-content/uploads/2026/09/CDList12.pdf): the coast batteries of the Harbor Defenses of Pearl Harbor, of Honolulu and of the North Shore. It gives years only: a battery is entered from the first day of its first year and until the last day of its last.",
+    "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), p. 133 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-22.html): Red Hill's store of 5.4 million barrels of fuel oil and 600,000 of diesel oil, filled by stages from 1942.",
+    "Still from memory, with no source found: its oil (a round figure): UNSURE."
   ],
-  "notes": "Its charted position falls on land in the land mask, so ships lie 170 metres off, at the nearest open water."
+  "notes": "Its charted position falls on land in the land mask, so ships lie 170 metres off, at the nearest open water. Its coast guns are those of the whole south and north shores of Oahu; Kaneohe has a file of its own. How many runways each field had was not found: one each, as estimated. Many 155 mm batteries of 1942 with no years on record are left out. The radar worked only from 4 to 7 in the morning before the war."
 }

@@ -16,7 +16,67 @@
     "land": true,
     "seaplanes": true
   },
+  "guns": [
+    {
+      "battery": "Kaneohe, 4-inch naval guns",
+      "navy": "unitedStates",
+      "gun": "usn-4in-50-mark-9",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1942-01-01",
+      "until": "1942-12-31",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Hase, Battery Sylvester (railway guns)",
+      "navy": "unitedStates",
+      "gun": "usa-8in-m1888",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1942-01-01",
+      "until": "1944-12-31",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Hase, Battery French",
+      "navy": "unitedStates",
+      "gun": "usa-6in-m1903a2",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "casemate",
+      "from": "1944-01-01",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Hase, Battery Demerritt",
+      "navy": "unitedStates",
+      "gun": "usn-8in-45-mark-6",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "casemate",
+      "from": "1944-01-01",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Motor torpedo boat battery 7",
+      "navy": "unitedStates",
+      "gun": "usa-90mm-m1",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1943-01-01",
+      "fix": "recorded"
+    }
+  ],
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+    "M. A. Berhow, Modern American Seacoast Defenses: A List of Military Reservations and Concrete Gun Batteries 1890-1950 (Coast Defense Study Group, revised 5 September 2026, https://cdsg.org/wp-content/uploads/2026/09/CDList12.pdf): the Harbor Defenses of Kaneohe Bay. It gives years only: a battery is entered from the first day of its first year and until the last day of its last.",
+    "Still from memory, with no source found: its position, the kind of port it was, its airfield and its seaplane station: UNSURE."
   ]
 }

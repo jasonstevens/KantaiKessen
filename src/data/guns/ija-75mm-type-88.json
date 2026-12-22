@@ -1,0 +1,24 @@
+{
+  "name": "75 mm Type 88",
+  "navy": "japan",
+  "calibreMm": 75,
+  "barrelLengthCalibres": 44,
+  "shells": [
+    {
+      "kind": "highExplosive",
+      "weightKg": 6.6,
+      "muzzleVelocityMps": 720
+    }
+  ],
+  "roundsPerMinute": 15,
+  "maxRange": {
+    "yards": 15000,
+    "elevationDegrees": 45
+  },
+  "published": [],
+  "sources": [
+    "United States War Department, Handbook on Japanese Military Forces, TM-E 30-480 (1944), chapter 9 (https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-9.html): 75 mm, 2,360 ft/s, 15,000 yards horizontally and 30,000 feet upward, 15 rounds a minute, \"the standard Japanese mobile heavy antiaircraft weapon\".",
+    "Wikipedia, \"Type 88 75 mm AA gun\" (https://en.wikipedia.org/wiki/Type_88_75_mm_AA_gun): 6.6 kg shell, 720 m/s, L/44, 15 to 20 rounds a minute."
+  ],
+  "notes": "The Japanese Army's heavy anti-aircraft gun. The horizontal range is entered at 45 degrees, the elevation not being given."
+}

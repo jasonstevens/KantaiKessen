@@ -26,9 +26,57 @@
     "land": false,
     "seaplanes": true
   },
+  "guns": [
+    {
+      "battery": "14th Defense Battalion, 155 mm guns",
+      "navy": "unitedStates",
+      "gun": "usa-155mm-m1918-gpf",
+      "mounts": 8,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "field",
+      "from": "1943-01-15",
+      "fix": "estimated"
+    },
+    {
+      "battery": "14th Defense Battalion, 20 mm guns",
+      "navy": "unitedStates",
+      "gun": "usn-20mm-70-oerlikon",
+      "mounts": 28,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1943-01-15",
+      "fix": "estimated"
+    },
+    {
+      "battery": "14th Defense Battalion, 40 mm guns",
+      "navy": "unitedStates",
+      "gun": "usn-40mm-56-bofors",
+      "mounts": 19,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1943-01-15",
+      "fix": "estimated"
+    },
+    {
+      "battery": "14th Defense Battalion, 90 mm guns",
+      "navy": "unitedStates",
+      "gun": "usa-90mm-m1",
+      "mounts": 12,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1943-01-15",
+      "fix": "estimated"
+    }
+  ],
   "sources": [
     "Positions from the harbours' charted anchorages (latitude and longitude as given in the US Hydrographic Office and Admiralty sailing directions, to the nearest minute).",
-    "Dates of capture from the standard campaign histories (S. E. Morison, History of United States Naval Operations in World War II; S. W. Roskill, The War at Sea)."
+    "Dates of capture from the standard campaign histories (S. E. Morison, History of United States Naval Operations in World War II; S. W. Roskill, The War at Sea).",
+    "C. D. Melson, Condition Red: Marine Defense Battalions in World War II (Marine Corps Historical Center, 1996), pp. 4-6 and 29-32 (https://www.ibiblio.org/hyperwar/USMC/USMC-C-Defense/index.html)",
+    "F. O. Hough, V. E. Ludwig and H. I. Shaw, Pearl Harbor to Guadalcanal (History of U.S. Marine Corps Operations in World War II, vol. 1), p. 298 (https://www.ibiblio.org/hyperwar/USMC/I/USMC-I-VI-5.html): a 90 mm battery of the 3d Defense Battalion there until early September 1942, when a detachment of the 5th came."
   ],
-  "notes": "Its charted position falls on land in the land mask, so ships lie 720 metres off, at the nearest open water."
+  "notes": "Its charted position falls on land in the land mask, so ships lie 720 metres off, at the nearest open water. What the Japanese had there was not found beyond \"antiaircraft and coast defense guns\". Its guns are the typical armament of a wartime defence battalion (eight 155 mm, twelve 90 mm, nineteen 40 mm, twenty-eight 20 mm), so estimated."
 }

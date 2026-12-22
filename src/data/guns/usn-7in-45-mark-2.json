@@ -1,0 +1,43 @@
+{
+  "name": "7\"/45 Mark 2",
+  "navy": "unitedStates",
+  "calibreMm": 177.8,
+  "barrelLengthCalibres": 45,
+  "shells": [
+    {
+      "kind": "armourPiercing",
+      "weightKg": 74.8,
+      "burstingChargeKg": 2,
+      "muzzleVelocityMps": 823
+    }
+  ],
+  "roundsPerMinute": 4,
+  "maxRange": {
+    "yards": 16500,
+    "elevationDegrees": 15
+  },
+  "published": [
+    {
+      "rangeYards": 6000,
+      "elevationDegrees": 3,
+      "timeOfFlightSeconds": 8.17,
+      "angleOfFallDegrees": 3.9,
+      "strikingVelocityMps": 552
+    },
+    {
+      "rangeYards": 7500,
+      "elevationDegrees": 4.1,
+      "timeOfFlightSeconds": 10.8,
+      "angleOfFallDegrees": 5.7,
+      "strikingVelocityMps": 498
+    },
+    {
+      "rangeYards": 16500,
+      "elevationDegrees": 15
+    }
+  ],
+  "sources": [
+    "NavWeaps (navweaps.com), Tony DiGiulian, \"USA 7\"/45 (17.8 cm) Marks 1 and 2\" (WNUS_7-45_mk2.php): 165 lb shell, 2,700 ft/s, 4 rounds a minute, 16,500 yards at 15 degrees; about 22 used in emergency coast batteries in the Second World War."
+  ],
+  "notes": "The old Connecticut class battleships' gun, landed for coast defence (Midway, Oahu, Kauai, San Diego)."
+}

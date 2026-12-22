@@ -746,7 +746,7 @@ where she had served (7 ships left out by it, among them Vestal and Black Hawk, 
 UNSURE: rules 3 and 4 are by rule, not from each ship's own passage; a ship built on the Atlantic may have come out
 another way. A ship's source line says which rule put her through.
 
-- **Balboa's defences:** its coast guns (`coastGuns`) from the Coast Defense Study Group's list of the harbour
+- **Balboa's defences:** its coast guns (`guns`) from the Coast Defense Study Group's list of the harbour
   defences of Balboa; its fighters (the 16th Pursuit Group's P-40s at Albrook Field) in both scenarios' air groups,
   December 1941's count and February 1942's for June. No count of the canal's anti-aircraft guns was found (the US
   Army's history has them short of men and ammunition in December 1941, with no number), so its fire is the war's

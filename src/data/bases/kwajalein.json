@@ -19,14 +19,148 @@
   "port": "anchorage",
   "airfield": {
     "land": true,
-    "seaplanes": true
+    "seaplanes": true,
+    "fields": [
+      {
+        "name": "Kwajalein Island",
+        "navy": "japan",
+        "from": "1944-01-01",
+        "runways": 1,
+        "lengthM": 1524,
+        "surface": "coral",
+        "fix": "estimated"
+      },
+      {
+        "name": "Roi",
+        "navy": "japan",
+        "runways": 1,
+        "surface": "paved",
+        "fix": "estimated"
+      }
+    ]
   },
   "oil": {
     "depotTons": 30000
   },
+  "reef": true,
+  "guns": [
+    {
+      "battery": "Roi and Namur, 12.7 cm twin mounts",
+      "navy": "japan",
+      "gun": "ijn-12-7cm-40-type-89",
+      "mounts": 4,
+      "barrels": 2,
+      "role": "dualPurpose",
+      "emplacement": "open",
+      "from": "1943-12-01",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Roi and Namur, light guns",
+      "navy": "japan",
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 28,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1943-12-01",
+      "fix": "estimated"
+    },
+    {
+      "battery": "Kwajalein Island, 12.7 cm twin mounts",
+      "navy": "japan",
+      "gun": "ijn-12-7cm-40-type-89",
+      "mounts": 4,
+      "barrels": 2,
+      "role": "dualPurpose",
+      "emplacement": "open",
+      "from": "1943-12-01",
+      "fix": "estimated"
+    },
+    {
+      "battery": "Kwajalein Island, 8 cm guns",
+      "navy": "japan",
+      "gun": "ijn-8cm-40-3rd-year-type",
+      "mounts": 8,
+      "barrels": 1,
+      "role": "dualPurpose",
+      "emplacement": "open",
+      "from": "1943-12-01",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Kwajalein Island, 13 mm machine guns",
+      "navy": "japan",
+      "gun": "ijn-13mm-76-type-93",
+      "mounts": 11,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1943-12-01",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Ebeye, 8 cm guns",
+      "navy": "japan",
+      "gun": "ijn-8cm-40-3rd-year-type",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1943-12-01",
+      "fix": "recorded"
+    },
+    {
+      "battery": "15th Defense Battalion, 155 mm guns",
+      "navy": "unitedStates",
+      "gun": "usa-155mm-m1918-gpf",
+      "mounts": 8,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "field",
+      "from": "1944-02-05",
+      "fix": "estimated"
+    },
+    {
+      "battery": "15th Defense Battalion, 20 mm guns",
+      "navy": "unitedStates",
+      "gun": "usn-20mm-70-oerlikon",
+      "mounts": 28,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1944-02-05",
+      "fix": "estimated"
+    },
+    {
+      "battery": "15th Defense Battalion, 40 mm guns",
+      "navy": "unitedStates",
+      "gun": "usn-40mm-56-bofors",
+      "mounts": 19,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1944-02-05",
+      "fix": "estimated"
+    },
+    {
+      "battery": "15th Defense Battalion, 90 mm guns",
+      "navy": "unitedStates",
+      "gun": "usa-90mm-m1",
+      "mounts": 12,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1944-02-05",
+      "fix": "estimated"
+    }
+  ],
   "sources": [
     "Positions from the harbours' charted anchorages (latitude and longitude as given in the US Hydrographic Office and Admiralty sailing directions, to the nearest minute).",
-    "Dates of capture from the standard campaign histories (S. E. Morison, History of United States Naval Operations in World War II; S. W. Roskill, The War at Sea).",
-    "Its oil and supplies are round figures from memory of the oil histories (the United States Strategic Bombing Survey's oil report among them), with no source open: UNSURE."
-  ]
+    "R. D. Heinl and J. A. Crown, The Marshalls: Increasing the Tempo (USMC, 1954), pp. 21-35 (https://www.ibiblio.org/hyperwar/USMC/USMC-M-Marshalls/USMC-M-Marshalls-2.html): Roi the centre of air operations in the Marshalls; Kwajalein Island's 5,000-foot strip not yet finished in February 1944; the guns of each island.",
+    "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), p. 318 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-27.html): Roi's field in American use from 13 February 1944.",
+    "C. D. Melson, Condition Red: Marine Defense Battalions in World War II (Marine Corps Historical Center, 1996), pp. 4-6 and 29-32 (https://www.ibiblio.org/hyperwar/USMC/USMC-C-Defense/index.html)",
+    "Still from memory, with no source found: its oil (a round figure): UNSURE."
+  ],
+  "notes": "The day its guns were in place was not found: December 1943 is my estimate. The strip on Kwajalein Island was unfinished when it fell; its day is my estimate of when it could take aircraft. Its guns are the typical armament of a wartime defence battalion (eight 155 mm, twelve 90 mm, nineteen 40 mm, twenty-eight 20 mm), so estimated."
 }

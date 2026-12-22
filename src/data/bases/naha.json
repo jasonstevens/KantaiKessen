@@ -21,8 +21,67 @@
     "land": true,
     "seaplanes": true
   },
-  "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+  "reef": true,
+  "guns": [
+    {
+      "battery": "Coast batteries, 12 cm and 14 cm",
+      "navy": "japan",
+      "gun": "ijn-14cm-50-3rd-year-type",
+      "mounts": 15,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "casemate",
+      "from": "1945-01-01",
+      "fix": "estimated"
+    },
+    {
+      "battery": "Army 75 mm anti-aircraft guns",
+      "navy": "japan",
+      "gun": "ija-75mm-type-88",
+      "mounts": 72,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1945-01-01",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Army 20 mm machine cannon",
+      "navy": "japan",
+      "gun": "ija-20mm-type-98",
+      "mounts": 54,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1945-01-01",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Navy 12 cm anti-aircraft guns",
+      "navy": "japan",
+      "gun": "ijn-12cm-45-10th-year-type",
+      "mounts": 20,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "open",
+      "from": "1945-01-01",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Navy machine cannon",
+      "navy": "japan",
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 77,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1945-01-01",
+      "fix": "recorded"
+    }
   ],
-  "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water."
+  "sources": [
+    "B. M. Frank and H. I. Shaw, Victory and Occupation (History of U.S. Marine Corps Operations in World War II, vol. 5), pp. 45-47 (https://www.ibiblio.org/hyperwar/USMC/V/USMC-V-I-2.html): the anti-aircraft guns of the army and the navy on Okinawa in 1945, fifteen coast batteries of 12 and 14 cm, and the reef off the Hagushi beaches.",
+    "Still from memory, with no source found: its position, its airfield and its seaplane station: UNSURE."
+  ],
+  "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water. The fifteen coast batteries are entered with one gun each, the number of guns not being given. All of the island's guns are entered here and not at Nakagusuku Bay. The day they were in place is my estimate."
 }

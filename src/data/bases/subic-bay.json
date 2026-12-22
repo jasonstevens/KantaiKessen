@@ -26,7 +26,61 @@
     "land": false,
     "seaplanes": true
   },
+  "guns": [
+    {
+      "battery": "Fort Wint, Battery Warwick",
+      "navy": "unitedStates",
+      "gun": "usa-10in-m1895",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Wint, Batteries Hall and Woodruff",
+      "navy": "unitedStates",
+      "gun": "usa-6in-m1908",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Wint, Batteries Flake and Jewell",
+      "navy": "unitedStates",
+      "gun": "usa-3in-m1903",
+      "mounts": 8,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Wint, 155 mm battery",
+      "navy": "unitedStates",
+      "gun": "usa-155mm-m1918-gpf",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "field",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Wint, anti-aircraft battery",
+      "navy": "unitedStates",
+      "gun": "usa-3in-m3",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "fix": "estimated"
+    }
+  ],
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+    "M. A. Berhow, Modern American Seacoast Defenses: A List of Military Reservations and Concrete Gun Batteries 1890-1950 (Coast Defense Study Group, revised 5 September 2026, https://cdsg.org/wp-content/uploads/2026/09/CDList12.pdf): Fort Wint on Grande Island, its batteries and guns.",
+    "L. Morton, The Fall of the Philippines (US Army in World War II), p. 45 (https://www.ibiblio.org/hyperwar/USA/USA-P-PI/USA-P-PI-3.html): one anti-aircraft battery there, entered with a battery's usual four 3-inch guns.",
+    "Still from memory, with no source found: its position, the days it changed hands and its seaplane station: UNSURE."
   ]
 }

@@ -16,8 +16,50 @@
     "land": true,
     "seaplanes": true
   },
+  "airWarning": {
+    "from": "1942-03-18",
+    "rangeNmi": 50
+  },
+  "guns": [
+    {
+      "battery": "Paga Battery",
+      "navy": "australia",
+      "gun": "ba-6in-mark-vii",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Tuaguba Hill, 3.7-inch battery",
+      "navy": "australia",
+      "gun": "ba-3-7in-mark-i",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1942-03-01",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Mobile 3-inch anti-aircraft guns",
+      "navy": "australia",
+      "gun": "rn-3in-45-20cwt-mark-i",
+      "mounts": 3,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1942-03-01",
+      "fix": "estimated"
+    }
+  ],
   "sources": [
     "Positions from the harbours' charted anchorages (latitude and longitude as given in the US Hydrographic Office and Admiralty sailing directions, to the nearest minute).",
-    "Dates of capture from the standard campaign histories (S. E. Morison, History of United States Naval Operations in World War II; S. W. Roskill, The War at Sea)."
-  ]
+    "Dates of capture from the standard campaign histories (S. E. Morison, History of United States Naval Operations in World War II; S. W. Roskill, The War at Sea).",
+    "D. McCarthy, South-West Pacific Area: First Year (Australia in the War of 1939-1945, Army, vol. 5), chapter 2 (https://www.awm.gov.au/collection/C1417238): four 3.7-inch guns on Tuaguba Hill and three mobile 3-inch stations in March 1942.",
+    "E. Simmonds and N. Smith, Echoes over the Pacific (1995), pp. 79-81 (https://www.pastmasters.org.au/uploads/2/6/7/5/26751978/echoesrrws_-_radar_stn_paper.pdf): No. 29 Radar Station on the air from 18 March 1942, poor for its first year and seeing 140 miles only from January 1943.",
+    "indicatorloops.com, \"Port Moresby\" (http://indicatorloops.com/pm_guns.htm): Paga Battery's two 6-inch guns."
+  ],
+  "notes": "Its radar's range is the shorter figure of the Air Force's sets (50 to 75 miles), as the station worked badly until January 1943."
 }

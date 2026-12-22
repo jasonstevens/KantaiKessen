@@ -14,20 +14,62 @@
   "port": "harbour",
   "airfield": {
     "land": true,
-    "seaplanes": true
-  },
-  "airWarning": {
-    "from": "1942-03-28",
-    "rangeNmi": 60
+    "seaplanes": true,
+    "fields": [
+      {
+        "name": "Racecourse",
+        "navy": "britain",
+        "from": "1942-03-01",
+        "runways": 1,
+        "surface": "grass",
+        "fix": "estimated"
+      },
+      {
+        "name": "Ratmalana",
+        "navy": "britain",
+        "runways": 1,
+        "fix": "estimated"
+      }
+    ]
   },
   "oil": {
     "perDay": 3000,
     "depotTons": 150000
   },
   "suppliesPerDay": 1000,
+  "airWarning": {
+    "from": "1942-03-28",
+    "rangeNmi": 52
+  },
+  "guns": [
+    {
+      "battery": "65th Heavy Anti-Aircraft Regiment, half its 3.7-inch guns",
+      "navy": "britain",
+      "gun": "ba-3-7in-mark-i",
+      "mounts": 20,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1942-03-15",
+      "fix": "estimated"
+    },
+    {
+      "battery": "43rd Light Anti-Aircraft Regiment, half its 40 mm Bofors",
+      "navy": "britain",
+      "gun": "rn-40mm-56-bofors",
+      "mounts": 35,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1942-03-15",
+      "fix": "estimated"
+    }
+  ],
   "sources": [
     "Positions from the harbours' charted anchorages (latitude and longitude as given in the US Hydrographic Office and Admiralty sailing directions, to the nearest minute).",
-    "Dates of capture from the standard campaign histories (S. E. Morison, History of United States Naval Operations in World War II; S. W. Roskill, The War at Sea).",
-    "Its oil and supplies are round figures from memory of the oil histories (the United States Strategic Bombing Survey's oil report among them), with no source open: UNSURE."
-  ]
+    "Wikipedia, \"Air raid on Ceylon (9 April 1942)\" (https://en.wikipedia.org/wiki/Air_raid_on_Ceylon_(9_April_1942)): the radar station AMES 254, linked to the operations room on 28 March 1942, seeing 60 miles at most; the island's anti-aircraft guns (forty 3.7-inch, four 3-inch, sixty-nine 40 mm from March 1942); the fields at Ratmalana and the Racecourse.",
+    "Wikipedia, \"Ceylon in World War II\" (https://en.wikipedia.org/wiki/Ceylon_in_World_War_II): four coast batteries at Colombo.",
+    "Still from memory, with no source found: its seaplane station, its oil (a round figure) and its supplies (a round figure): UNSURE."
+  ],
+  "notes": "The island's anti-aircraft guns are given only as a whole; they are halved between Colombo and Trincomalee. Four coast batteries are on record at Colombo with no guns named, so none are entered."
 }

@@ -19,10 +19,55 @@
   "port": "anchorage",
   "airfield": {
     "land": true,
-    "seaplanes": true
+    "seaplanes": true,
+    "fields": [
+      {
+        "name": "Wake",
+        "navy": "unitedStates",
+        "runways": 1,
+        "lengthM": 1524,
+        "surface": "coral",
+        "fix": "estimated"
+      }
+    ]
   },
+  "guns": [
+    {
+      "battery": "3-inch anti-aircraft batteries D and E",
+      "navy": "unitedStates",
+      "gun": "usa-3in-m3",
+      "mounts": 6,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "fix": "recorded"
+    },
+    {
+      "battery": "5-inch coast batteries A (Peacock Point), B (Peale) and L (Wilkes)",
+      "navy": "unitedStates",
+      "gun": "usn-5in-51-mark-8",
+      "mounts": 6,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": ".50-calibre machine guns",
+      "navy": "unitedStates",
+      "gun": "usn-0-50in-browning-m2",
+      "mounts": 18,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "fix": "recorded"
+    }
+  ],
   "sources": [
     "Positions from the harbours' charted anchorages (latitude and longitude as given in the US Hydrographic Office and Admiralty sailing directions, to the nearest minute).",
-    "Dates of capture from the standard campaign histories (S. E. Morison, History of United States Naval Operations in World War II; S. W. Roskill, The War at Sea)."
-  ]
+    "R. D. Heinl, The Defense of Wake (USMC, 1947), pp. 6-12 (https://www.ibiblio.org/hyperwar/USMC/USMC-M-Wake/index.html): one narrow runway fit for fighters, no radar, and the guns.",
+    "F. O. Hough, V. E. Ludwig and H. I. Shaw, Pearl Harbor to Guadalcanal (History of U.S. Marine Corps Operations in World War II, vol. 1), p. 67 (https://www.ibiblio.org/hyperwar/USMC/I/USMC-I-II-1.html): the Pacific outposts' guns on 7 December 1941. It lists twelve 3-inch guns; only six had men to fight them and only those are entered.",
+    "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), p. 158 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-22.html): tanks for 150,000 barrels of petrol, 20,000 of fuel oil and 6,000 of diesel oil."
+  ],
+  "notes": "The runway's length and surface are my estimate. What the Japanese garrison put up there was not found: UNSURE."
 }

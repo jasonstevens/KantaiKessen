@@ -25,8 +25,22 @@
     "perDay": 2000,
     "depotTons": 20000
   },
+  "guns": [
+    {
+      "battery": "6-inch battery",
+      "navy": "britain",
+      "gun": "ba-6in-mark-vii",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    }
+  ],
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all.",
-    "Its oil and supplies are round figures from memory of the oil histories (the United States Strategic Bombing Survey's oil report among them), with no source open: UNSURE."
-  ]
+    "Lieutenant-General A. E. Percival, Operations of Malaya Command, 8 December 1941 to 15 February 1942 (Second Supplement to the London Gazette, 38215, 26 February 1948), p. 1252: two 6-inch guns.",
+    "Wikipedia, \"Japanese occupation of British Borneo\" (https://en.wikipedia.org/wiki/Japanese_occupation_of_British_Borneo): the landing of 16 December 1941.",
+    "Still from memory, with no source found: its position, its airfield and its oil (a round figure): UNSURE."
+  ],
+  "notes": "The oilfield was wrecked and its garrison and guns gone before the landing; the day the guns left was not found."
 }
