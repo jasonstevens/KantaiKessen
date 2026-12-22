@@ -189,8 +189,8 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
     operation, and pulled out as a covering force is.
   - Met by the enemy within 30 miles two runs in turn, the next brings drums: stores thrown over the side at 12 knots, a
     fifth of which are found.
-  - Men given up ashore are brought away the same way. A first landing of 1,800 men or fewer goes in by runs, 800 at
-    the least in the first; if none has sailed in a fortnight it goes by transport if it can.
+  - Men given up ashore are brought away the same way. A first landing of 1,800 men or fewer that can't go by
+    day goes in by runs, 800 at the least in the first.
 - **Bombardments** (`src/sim/ai/bombardment.ts`, mission `bombard`; design 3.8; the firing is in
   `simulation/gunnery.md`). At local noon, for a base being fought for with an enemy field of 20 aircraft or more at it or
   within 170 miles that is not believed out, the staff sends heavy ships of 26 knots or more from within 1,300 miles, if
@@ -240,7 +240,8 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
     base is the nearest with the troops and the lift; it sends two and a half times the estimate (at those
     odds a landing wins with few lost; at less it loses a third or more of its men), or one and a half times
     once the base is 30 days overdue, and never fewer than 800 men, the fewest formations that will do, and
-    keeps a quarter of its garrison or 800 men (a formation that can't go whole leaves them as a rear party).
+    keeps a quarter of its garrison or 800 men (a formation that can't go whole leaves them as a rear party; with
+    too few ships for it, as many of it go as they carry, if that is enough).
     Where no one base has the men, every base within 1,500
     nautical miles of the target sends what it can spare, if together that is enough; the forces sail the same
     day and arrive as their distances have it. Supplies for 45 days go with them. Up to six destroyers, four
@@ -251,7 +252,7 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
     with the fight still on: transports don't lie off a beach under the enemy's aircraft. A covering force of battleships and cruisers comes from within
     1,000 nautical miles of the staging base (above, "A contested base"); a relief to a base with the enemy ashore has
     one too, and is weighed as a landing is. Where the landing wants 3,000 men or more,
-    carriers from within 2,500 nautical miles raid the base first.
+    carriers from within 2,500 nautical miles raid the base first; a smaller one takes no fleet carrier with it.
   - A fresh contact (seen within six hours, classified), not making for a base of the side's, within 600 nautical miles of a base is gone after by
     gunships there, if they are worth half as much again as it is reported to be; two such in a day. The lightest that
     are enough go: destroyers, then light cruisers, then heavy; battleships only after a contact thought to hold one or

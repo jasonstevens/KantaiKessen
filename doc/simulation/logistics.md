@@ -134,7 +134,8 @@ a judgement (my call), not a figure from a source, and is a named constant in th
   two count half within 300 miles of an airfield of its own with 12 aircraft.
   - The way it sends its shipping is the chain of its own bases that comes cheapest, each mile dearer by twice the
     danger on it, passing each base 30 miles off, and never more than 1.6 times the shortest way.
-  - Convoys, transports, oilers and forces moving from port to port go so. Forces sent to fight go the shortest way.
+  - Convoys, transports, oilers, forces moving from port to port, carriers on a raid and covering forces go so. Forces
+    sent after a contact, or to be off a base by a set hour, go the shortest way.
   - No convoy or oiler is sent by a way where the enemy's airfields alone make the danger 0.6, but for a convoy's last
     300 miles.
   - A convoy wants an escort for each three ships, and two more where the danger on its way is 0.3 anywhere: escorts

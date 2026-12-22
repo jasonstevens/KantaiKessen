@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { applyCommand } from '../command.ts'
 import { SECONDS_PER_DAY } from '../core/clock.ts'
 import { timeOfDate } from '../data/check.ts'
+import { carries } from '../data/lift.ts'
 import type { Contact } from '../detect/contacts.ts'
 import { classOf } from '../logistics/fuel.ts'
 import { dangersOf } from '../logistics/routing.ts'
@@ -13,7 +14,7 @@ import { createWar } from '../war/scenario.ts'
 import { distanceNmi, samplePath } from '../world/geometry.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { believedStrength } from './estimate.ts'
-import { aims, comingInTo, dayOfTheatre, fitShips, hourOfMissions, outfit, sail, staffRunsOperations, strikingForce } from './theatre.ts'
+import { aims, comingInTo, dayOfTheatre, expedition, fitShips, hourOfMissions, outfit, sail, staffRunsOperations, strikingForce } from './theatre.ts'
 
 const world = loadWorld()
 
@@ -285,6 +286,23 @@ describe('troopships', () => {
     const state = building()
     dayOfTheatre(state, world)
     expect(state.taskForces.filter(each => each.side === 'allies' && each.name === 'Transports for Nouméa').map(each => each.mission)).toEqual([{ kind: 'retire', base: 'noumea' }])
+  })
+
+  it('take as many of a division as there are ships for, if they are enough', () => {
+    const state = building()
+    const port = baseOf(state, 'noumea')
+    port.shipping = { 'attack-transport': 3 }
+    const lift = carries(world.data.classes['attack-transport']!).troops * 3
+    const going = (need: number, planned?: string): number | undefined => {
+      const found = expedition(state, world, port, need, 'invade', false, new Set(planned ? [planned] : []))
+      if (found) expect(menOf(found.units) + menOf(found.stay)).toBe(14_000)
+      return found && menOf(found.units)
+    }
+    expect(lift).toBeLessThan(13_000)
+    expect(going(1000)).toBe(lift)
+    expect(going(lift + 1)).toBeUndefined()
+    // A formation moved to where the side's plan has it goes whole or not at all.
+    expect(going(0, 'us-1st-marine-division')).toBeUndefined()
   })
 
   it('take a party to build, not the whole of a division', () => {

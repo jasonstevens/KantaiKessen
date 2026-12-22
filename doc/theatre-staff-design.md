@@ -693,7 +693,11 @@ What was wrong, and what is so now, the same for both sides:
   force under way whose route is made again at sea; until now only the first order did.
 - *Fighters stayed where they were not wanted.* The nearest open field to a landing held for want of cover, within 500
   miles, is now sent fighters whose radius reaches it (3.10).
-- *Landings waiting for a night run filled the eight places* there are for landings at once. They count from their first run.
+- *Small landings waited up to a fortnight for a night run* and filled the eight places there are for landings at once.
+  They now go by day if the weighing lets them, and count from their first run where they go by night.
+- *Four fleet carriers went with 800 men.* A landing sized under 3,000 men takes light carriers or none.
+- *A division stood still for want of ships for the whole of it*, with ships for 5,000 beside it and 800 men wanted. As
+  many now go as there are ships for, if they are enough. A move by a formation's own plan (3.9) is still whole or not at all.
 
 Claims of ships sunk do come off what is believed (3.1), and did before.
 
