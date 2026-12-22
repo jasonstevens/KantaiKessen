@@ -190,6 +190,25 @@ The same seven actions, 12 seeds each, before and after the Allied class, gun, t
 
 Surigao Strait moves most, towards the record (six of seven Japanese ships lost).
 
+## Ships that were hit: the recorded cases
+
+Ninety-eight ships whose damage is on record are run one at a time through the hits they took
+(`doc/damage-design.md`, sections 3 and 8.2; `src/sim/combat/damageCases.ts`): `node scripts/damageCases.ts [seeds]
+[case]`. Every third is held out: nothing is set by it. The loss score is the mean square of the chance of loss less
+what happened (0.25 is saying "even chance" of every ship); the time score is the share of ships lost at a known time
+that go within a third to three times it; the manner score is the share lost in the recorded manner.
+
+As the model stood before the damage design was built (22 December 2026), 60 seeds:
+
+| | Cases | Loss score | Time score | Manner score |
+| --- | --- | --- | --- | --- |
+| Fitting set | 66 | 0.251 | 0.46 | 0.19 |
+| its American ships | 39 | 0.199 | 0.40 | 0.00 |
+| its Japanese ships | 27 | 0.325 | 0.50 | 0.38 |
+| Held-out set | 32 | 0.304 | 0.31 | 0.29 |
+| its American ships | 21 | 0.238 | 0.33 | 0.33 |
+| its Japanese ships | 11 | 0.430 | 0.29 | 0.22 |
+
 ## Air benches as run
 
 `node scripts/airBench.ts [bench] [seeds] [--log]` puts a carrier battle's forces and air groups where they were

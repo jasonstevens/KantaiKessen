@@ -2,7 +2,7 @@
 
 A design and a build brief, written 22 December 2026 by a Fable session for an Opus session to build from. It
 replaces most of what `doc/simulation/damage.md` lists as judgement with figures taken from ships that were really
-hit. It is not built. Nothing in `src/` was changed to write it.
+hit. It is being built on the branch `damage-build`; section 13 says what was built and what departed from it.
 
 It lands after the carrier battles (`doc/simulation/carrier-battles-design.md`), whose builder is told to leave
 `src/sim/combat/damage.ts` alone.
@@ -11,29 +11,30 @@ Where this says "the record" it means the 98 cases of section 3, every one read 
 named beside it. Where a figure is marked **J** it is judgement; **S** is a figure read in a source; **F** is fitted
 to named cases of the fitting set; **P** is plain physics.
 
-## 1. Calls that need your answer
+## 1. The user's answers
 
-Four. Each has my recommendation; the build can start on the rest without them.
+The four calls put to the user, and what the user answered on 22 December 2026.
 
-1. **Ships hurt by torpedoes will be months in the yard, where now they are weeks.** The code charges 12 days a
-   torpedo. The record: La Vallette 114 days in the yard after one aircraft torpedo, New Orleans about four months
-   after losing her bow, Houston six and a half months, Naka eleven months from hit to service. Bomb damage stays
-   at weeks (Enterprise 27 days, Shokaku six to eight weeks). This changes the war more than anything else here:
-   a torpedoed cruiser is out for a campaign. *Recommended: yes, the recorded times.*
+1. **Ships hurt by torpedoes are months in the yard, where they were weeks.** The code charged 12 days a torpedo. The
+   record: La Vallette 114 days in the yard after one aircraft torpedo, New Orleans about four months after losing her
+   bow, Houston six and a half months, Naka eleven months from hit to service. Bomb damage stays at weeks (Enterprise
+   27 days, Shokaku six to eight weeks). This changes the war more than anything else here: a torpedoed cruiser is out
+   for a campaign. **The user: yes, torpedo damage costs the recorded months in the yard.**
 2. **A badly hurt ship keeps a salvage party aboard and does not simply become "abandoned".** The record is that
    captains took most men off and left a few hundred to fight on (Northampton, Princeton, Houston, Franklin, the
-   second day of Yorktown). The game would do the same: the ship stays yours, with fewer hands, and may yet be
-   saved or towed. You will see more cripples that need a decision. *Recommended: yes.*
-3. **Scuttling may fail.** Now a scuttled ship always sinks half an hour after the order. Hornet took nine American
-   torpedoes and 369 shells and stayed afloat. The design has the scuttling ship fire real torpedoes, with their
-   real faults, at a hull that floods by the same rules as any other. Sometimes the wreck is left for the enemy.
-   *Recommended: yes.*
-4. **Japan's damage control is set down from what the United States Naval Technical Mission wrote in 1946.** That is
-   the victor's account, and the only opened source that says anything of Japanese pumps, training and practice.
-   I have used it for particular things it reports (no portable submersible pumps, petrol-engined pumps nobody
-   could work in Shinano, woodwork and bedding left in Musashi, foam systems in carriers) and not for its general
-   verdict ("far below both U.S. and British standards"), which goes into no number. *Recommended: accept it for
-   those particulars, marked as from that source, until a Japanese source is opened.*
+   second day of Yorktown). The ship stays her side's, with fewer hands, and may yet be saved or towed. **The user:
+   yes, a badly hurt ship keeps a salvage party aboard.**
+3. **Whether scuttling may fail is open.** Now a scuttled ship always sinks half an hour after the order. Hornet took
+   nine American torpedoes and 369 shells and stayed afloat. Section 4.14 has the scuttling ship fire real torpedoes,
+   with their real faults, at a hull that floods by the same rules as any other. **The user has asked for a good reason
+   for it and has not decided.** Until then scuttling is as it was, and 4.14 with its message and its tests is not
+   built; the rest is built so that it can be added.
+4. **Japan's damage control waits for a better basis.** The design set it down from what the United States Naval
+   Technical Mission wrote in 1946, the victor's account, used for the particular things it reports and not for its
+   verdict. **Not settled: the user accepts that Japanese damage control was bad, but wants a better basis than that
+   report's particulars.** It is being looked for in `doc/japan-damage-control-design.md`. Until it is found the
+   Japanese entries of `crews/` are section 4.12's, marked provisional, and every figure that is Japan's own is in
+   that data, so that the answer goes in without touching the code.
 
 ## 2. Causes found in the code
 
