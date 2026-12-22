@@ -71,6 +71,7 @@ import { hobart1945 } from './hobart-1945.ts'
 import { hogIslander } from './hog-islander.ts'
 import { hood } from './hood.ts'
 import { hosho } from './hosho.ts'
+import { i400 } from './i-400.ts'
 import { illustrious } from './illustrious.ts'
 import { independence } from './independence.ts'
 import { iowa } from './iowa.ts'
@@ -278,6 +279,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'hog-islander': hogIslander,
   hood,
   hosho,
+  'i-400': i400,
   illustrious,
   independence,
   indomitable: illustrious,

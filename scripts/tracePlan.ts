@@ -960,6 +960,23 @@ const SOURCES: Record<string, Source> = {
   },
   // ONI 201's Illustrious class card, as printed for FM 30-50 (Office of Naval Intelligence, on Wikimedia Commons,
   // public domain): a small line plan, enlarged sixfold, and a shaded side view.
+  'i-400': {
+    // The US Naval Technical Mission to Japan's deck plan and outboard profile of I-400 (report S-01-7, January 1946):
+    // turned bow right, levelled and enlarged twofold, specks taken out and everything outside her painted out. A line
+    // drawing.
+    file: 'i-400-ntj-s-01-7-1946.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 350,
+    profile: { file: 'i-400-ntj-s-01-7-1946-profile.png', waterlineLengthFt: 400.3, deck: 8, waterline: 605 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   illustrious: {
     file: 'illustrious-commons-1943.png',
     profile: { file: 'illustrious-commons-1943-profile.png', waterlineLengthFt: 710, deck: 30 },
