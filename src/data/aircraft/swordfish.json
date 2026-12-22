@@ -8,7 +8,7 @@
   "cruiseKnots": 90,
   "maxKnots": 124,
   "rangeNmi": 454,
-  "radiusNmi": 115,
+  "radiusNmi": 170,
   "bombs": {
     "kg": 227,
     "count": 3
@@ -25,7 +25,8 @@
   "selfSealingTanks": false,
   "airCombat": 0,
   "sources": [
-    "Wikipedia, \"Fairey Swordfish\", revision 1392003228."
+    "Wikipedia, \"Fairey Swordfish\", revision 1392003228.",
+    "Wikipedia, \"Battle of Taranto\", revision 1390481633: the strike of 11 November 1940, flown off about 170 nautical miles from the harbour with extra fuel tanks fitted."
   ],
-  "notes": "UNSURE, still from memory: cruising speed, the day it entered service, armour and tank protection. Radius: a quarter of its range with its load (454)."
+  "notes": "UNSURE, still from memory: cruising speed, the day it entered service, armour and tank protection. Radius: the furthest it is recorded as flying to fight, Taranto, with an extra tank; a quarter of its range with its load (454) would be 115."
 }
