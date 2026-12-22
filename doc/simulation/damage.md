@@ -97,7 +97,7 @@ attack among them. The rules and figures are Claude's calls.
   port is within 900 miles, none of the enemy's ships has been seen within 60 miles in three hours, and she isn't
   nearer an enemy airfield (inside 250 miles) than her own port. Otherwise it sinks an abandoned ship after an hour, or
   a quarter of an hour with the enemy near, and an abandoned destroyer always. A ship still manned it stands by for
-  twelve hours first, three with the enemy near.
+  a day first, three hours with the enemy near.
 - **She steams again** if her people get her machinery going, and the force with her is free.
 - **Not built:** taking off a crew as men who are saved or lost, a tow parting in heavy weather, and the enemy boarding
   a hulk.

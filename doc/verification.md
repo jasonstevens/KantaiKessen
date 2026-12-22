@@ -19,6 +19,46 @@
 `src/sim/combat/combat.test.ts` holds each to broad brackets. A bench's forces can be made to steer the tracks
 they steered on the day (`track`), firing as they can, and be set as caught unready (`surprised`).
 
+### Surface battles as they stand (22 December 2026)
+
+All seven after the work of 22 December 2026 (`doc/ai.md`, `doc/simulation/engagements.md`, `gunnery.md`,
+`torpedoes.md`, `damage.md`), before and after with the same 24 seeds. "Lost" is sunk, scuttled among them, or
+abandoned and afloat, a seed on average; hits are shells and torpedoes that hit; "firing" is the minutes in which shells
+were in the air. The sections after this one are as the benches stood on 5 and 12 December, kept for how they got here.
+
+| Bench | Recorded | Before | After |
+| --- | --- | --- | --- |
+| Cape Esperance | Japan lost 2, the Allies 1; 34 minutes | Japan lost 1.5, 197 and 1.3 hits; the Allies 0.1, 9 and 1.1; firing 55 minutes | Japan 1.5, 110 and 0.3; the Allies 0, 0.3 and 0.5; 43 minutes |
+| Guadalcanal, the first night | The Allies lost 5 and Japan 2, Hiei crippled; 38 minutes | The Allies lost 7.0, 460 and 28 hits; Japan 3.7, 465 and 9.9; firing 52 minutes | The Allies 2.7, 130 and 12; Japan 3.7, 272 and 8.3; 24 minutes |
+| Guadalcanal, the second night | The Allies lost 3, South Dakota hit 26 times, Washington untouched; Japan 2 | The Allies lost 2.3, 456 and 11 hits; Japan 2.2, 128 and 0.4; Washington lost in 33% of seeds, South Dakota in 54%, Sendai in 83%, Kirishima in 4%; firing 83 minutes | The Allies 0.8, 43 and 3.4; Japan 0.6, 56 and 0.7; no battleship of theirs lost, Kirishima in 8%; 43 minutes |
+| Java Sea | The Allies lost 5, one of them mined; Japan none | The Allies lost 3.6, 211 and 6.1 hits; Japan 1.7, 120 and 2.0; 21,100 shells fired | The Allies 1.4, 20 and 6.2; Japan 0.25, 36 and 1.0; 7,400 shells |
+| Savo Island | The Allies lost 4 cruisers, about 200 and 5 hits; Japan none, about 10 hits; 37 minutes | The Allies lost 3.8, 310 and 5.2 hits; Japan 0.1, 27 | The Allies 4.9, 348 and 6.3; Japan 0.5, 83 |
+| Surigao Strait | Japan lost 6 of 7; the Allies none | Japan lost 5.8, 904 and 8.3 hits; the Allies 3.4, 130 and 3.8 | Japan 6.8, 731 and 7.0; the Allies 0.5, 38 and 2.3 |
+| Tassafaronga | The Allies lost 1 cruiser, 3 crippled; Japan 1 | The Allies lost 0.9, 10 and 4.5 hits; Japan 2.2, 66 and 1.2; firing 53 minutes | The Allies 0.4, 0.5 and 3.7; Japan 0.7, 27 and 0.3; 30 minutes |
+
+- **Surigao's bench changed too.** Nishimura's column now steers up the strait and back on a track, as he held on
+  whatever hit him, where the battle AI turned him away; the turn is judgement. The code from before, on the same track,
+  has Japan losing 6.1 for 998 shell hits, and the Allies 0.7 for 135 shell hits and 4.1 torpedoes, with 63 torpedoes
+  fired by them in place of 158 (47 by the first squadron alone on the night).
+- **The second night played on** four hours past its end (330 minutes, 24 seeds): before, Washington is lost in 92% of
+  seeds and South Dakota in 88%; now in 4% and 8%. The fight no longer goes on until one side is gone.
+
+Where they still depart from the nights:
+
+- **The night actions off Guadalcanal are now too mild for the Allies**: three ships lost on the first night for five,
+  under one on the second for three. Kirishima lives through the second in most seeds; Washington, at 7,000 to 8,000
+  yards and with a radar that lays her guns, hits with about one 16-inch shell in twenty, where she made some 9 to 20 of
+  75 on the night.
+- **The first night** still has too many torpedo hits on Japan's ships (8.3), and Kirishima is lost in a third of seeds. The
+  American torpedoes of 1942 failed more often than their two recorded faults make them.
+- **Savo:** Allied return fire still makes some 80 hits for 10. Most are Wilson's and Helm's, which close the Japanese column on the bench's track. Wilson and Bagley are lost, and were not.
+  Japan's ships take three times the hits they took before this work, as the Allied destroyers and 5-inch batteries now
+  fire; before, ships of a caught force that were not hit never fired at all.
+- **Java Sea:** the Allies lose too few, and Japan's gunfire still hits about 1 shell in 145, where her 8-inch made
+  five hits of 1,600.
+- **Cape Esperance:** Hatsuyuki is lost in every seed (she was not hit badly) and Fubuki and Furutaka seldom.
+- **Allied destroyers** are still torpedoed at Surigao (0.5 lost a seed; none was).
+
 ### Savo Island, 9 August 1942
 
 Mikawa's seven cruisers on their recorded track round Savo; the Allied southern (Canberra, Chicago) and northern
@@ -55,7 +95,7 @@ Where it departs from the night:
 ### The other six surface actions (set up 5 December 2026)
 
 Each puts the forces where they were as the first gun fired and leaves both sides to the battle AI; none steers
-a recorded track. Thirty seeds each. "Lost" is sunk, or afloat and abandoned: nothing scuttles a ship yet.
+a recorded track. Thirty seeds each. "Lost" is sunk, or afloat and abandoned: nothing scuttled a ship yet.
 
 | Bench | Recorded | The bench, a seed |
 | --- | --- | --- |
@@ -118,12 +158,31 @@ Where it departs from the day:
   arrive over several hours against a patrol that is up, where on the day the dive bombers came down in five
   minutes on decks full of armed aircraft with the patrol drawn down to the torpedo bombers. Nothing here draws
   a patrol down to low level.
-- A carrier burning and abandoned stays afloat: nothing scuttles her (the admiral's scuttle order is not built),
-  so those are counted apart from the sunk.
+- A carrier burning and abandoned stayed afloat, so those are counted apart from the sunk. Since 22 December 2026 her
+  own side finishes her (below).
 - Aircraft losses are low on both sides, Japan's most of all: with half its carriers afloat, half its aircraft
   have a deck to come back to.
 - The staff strikes at the best report it holds, so a seed where the flying boats find the carriers late is a
   seed where the American strike goes late.
+
+### Abandoned carriers scuttled (22 December 2026)
+
+Ten seeds each, before and after ships disabled were left behind, towed or sunk (`doc/simulation/damage.md`, "Ships
+disabled"). Carriers sunk and abandoned, with those still manned that couldn't fly.
+
+| Bench | Side | Before | After |
+| --- | --- | --- | --- |
+| Coral Sea | Allies | 0.2 sunk | 0.2 sunk |
+| Coral Sea | Japan | 0.3 sunk | 0.3 sunk, 0.1 abandoned |
+| Midway | Allies | 0.3 sunk, 0.1 abandoned | 0.4 sunk |
+| Midway | Japan | 0.5 sunk, 1.2 abandoned, 0.8 unable to fly | 1.9 sunk, 0.1 unable to fly |
+| Eastern Solomons | Allies | 0.3 sunk, 0.2 abandoned | 0.4 sunk |
+| Eastern Solomons | Japan | 0.2 sunk, 0.3 abandoned | 0.5 sunk |
+| Santa Cruz | Allies | 0.1 sunk, 0.1 unable to fly | 0.2 sunk |
+| Santa Cruz | Japan | 0.4 sunk, 0.8 abandoned, 0.8 unable to fly | 1.4 sunk, 0.5 unable to fly |
+
+At Santa Cruz Japan lost no carrier; the bench still has them abandoned too readily. Ten seeds are few: differences of
+0.2 or 0.3 are chance.
 
 ### Strikes as they went in (12 December 2026)
 

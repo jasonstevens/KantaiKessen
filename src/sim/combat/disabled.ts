@@ -168,7 +168,7 @@ export function staffChoice(state: SimState, world: World, force: TaskForce, hul
   }
   if (reachable && tower) return 'tow'
   // Still manned: her own people may get steam up again, and she is given up only when they have not.
-  if (waited < (near ? 3 : 12) * 3600) return 'standBy'
+  if (waited < (near ? 3 : 24) * 3600) return 'standBy'
   return 'scuttle'
 }
 
