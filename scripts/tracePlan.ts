@@ -404,6 +404,23 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  'british-troopship': {
+    // The Fairfield company's general arrangement of Empress of Russia and Empress of Asia (ships 484 and 485, October
+    // 1912), as the City of Vancouver Archives and the Internet Archive have it (yn485ga1912): its ground flattened,
+    // levelled, and its separate decks laid together at their stations.
+    file: 'british-troopship-archive-1912.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 274,
+    profile: { file: 'british-troopship-archive-1912-profile.png', waterlineLengthFt: 588, deck: 8, waterline: 1011 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   brooklyn: {
     file: 'brooklyn-fm-30-50.jpg',
     blur: 1,

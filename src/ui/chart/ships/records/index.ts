@@ -16,6 +16,7 @@ import { attackTransport } from './attack-transport.ts'
 import { australia } from './australia.ts'
 import { australia1941 } from './australia-1941.ts'
 import { britishTanker } from './british-tanker.ts'
+import { britishTroopship } from './british-troopship.ts'
 import { c2CargoShip } from './c2-cargo-ship.ts'
 import { caledon } from './caledon.ts'
 import { canberra } from './canberra.ts'
@@ -218,6 +219,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   bismarck,
   bogue,
   'british-tanker': britishTanker,
+  'british-troopship': britishTroopship,
   brooklyn,
   buckley,
   'c2-cargo-ship': c2CargoShip,
