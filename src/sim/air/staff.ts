@@ -401,6 +401,14 @@ function raidAgain(state: SimState, world: World, info: Extract<HomeInfo, { kind
 /** No strike is armed to be held this near to sunset: an hour's flight, and the time to get off (judgement). */
 const HOLD_BEFORE_DUSK_SECONDS = 2 * 3600
 
+/** A carrier's staff expects the enemy with ships of his reported this lately, though nothing has been seen of them since (judgement: it is what a search is laid toward). */
+const EXPECTED_SECONDS = 24 * 3600
+
+/** Whether a carrier may have a strike to send at any hour of the day: ships of the enemy's were reported within reach of her aircraft since the day before. */
+function expectsShips(state: SimState, info: HomeInfo, contacts: readonly Contact[]): boolean {
+  return info.kind === 'carrier' && contacts.some(contact => state.time - contact.lastSeen <= EXPECTED_SECONDS && worth(contact) > 0 && distanceNmi(contact.position, info.position) < CAP_THREAT_NMI)
+}
+
 /** The staff strikes its held aircraft below: at dusk, or once they have stood armed for three hours with the enemy no longer near. */
 function standDown(state: SimState, home: Home, dark: boolean): void {
   const key = homeKey(home)
@@ -441,7 +449,7 @@ export function airStaff(state: SimState, world: World): void {
     const other: Side = info.side === 'allies' ? 'japan' : 'allies'
     // By night the staff only brings its fighters down; its searches go at first light, before the sun is up.
     const light = lightAt(state.time, info.position)
-    const near = light.level === 'day' && runHome(state, world, home, info, squadrons, light, contacts[info.side], fields[other])
+    const near = light.level === 'day' && (runHome(state, world, home, info, squadrons, light, contacts[info.side], fields[other]) || expectsShips(state, info, contacts[info.side]))
     if (near) threatened.push({ home, info, squadrons })
     else standDown(state, home, light.level !== 'day')
     if (light.level !== 'day') setCap(state, home, 0)

@@ -579,6 +579,8 @@ export const airPracticeSchema = z.strictObject({
     levelFt: z.number().positive(),
     /** Where aircraft are armed and wait. */
     armedIn: z.enum(['deck', 'hangar']),
+    /** Aircraft that go with a strike only to find its target, one out on each side, and not to attack; none where a navy sent none. */
+    contactAircraft: z.number().int().min(0),
   }),
   patrol: z.strictObject({
     /** The height a fighter patrol stands at, in feet. */

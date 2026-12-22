@@ -472,12 +472,14 @@ function withDeck(world: World, taskForce: TaskForce): boolean {
  * `told` is whether it is one to attack. A boat under water is not seen.
  */
 function sighted(state: SimState, world: World, flight: Flight): { taskForce: TaskForce; told: boolean } | undefined {
-  const reach = airSightNmi(state, flight.position)
-  const tell = Math.max(ATTACK_NMI, reach * TELL_SHARE)
+  const sight = airSightNmi(state, flight.position)
+  const tell = Math.max(ATTACK_NMI, sight * TELL_SHARE)
+  // Contact aircraft fly a sight out on either side and see as far again.
+  const reach = sight * (flight.mission === 'strike' && practiceFor(state, world, flight.home).strike.contactAircraft > 0 ? 2 : 1)
   const choosy = flight.target?.carriers === true
   let best: { taskForce: TaskForce; nmi: number; told: boolean } | undefined
   for (const taskForce of state.taskForces) {
-    if (taskForce.side === flight.side || taskForce.submerged === true || Math.abs(taskForce.position.lat - flight.position.lat) > 1) continue
+    if (taskForce.side === flight.side || taskForce.submerged === true || Math.abs(taskForce.position.lat - flight.position.lat) * 60 > reach) continue
     const nmi = distanceNmi(flight.position, taskForce.position)
     if (nmi > reach) continue
     const told = !choosy || nmi <= tell
