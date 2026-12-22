@@ -1,6 +1,7 @@
 import type { ShipRecord } from '../record.ts'
 import { adelaide } from './adelaide.ts'
 import { adelaide1942 } from './adelaide-1942.ts'
+import { admiralen } from './admiralen.ts'
 import { agano, agano1943, aganoEarly1944, aganoMid1944, yahagi } from './agano.ts'
 import { akagi } from './akagi.ts'
 import { akatsuki } from './akatsuki.ts'
@@ -194,6 +195,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   abukuma: nagara,
   adelaide,
   'adelaide-1942': adelaide1942,
+  admiralen,
   agano,
   'agano-1943': agano1943,
   'agano-early-1944': aganoEarly1944,

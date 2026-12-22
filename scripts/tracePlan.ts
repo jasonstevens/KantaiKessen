@@ -110,6 +110,20 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  // Banckert's rigging plan, in three overlapping photographs joined: the whole ship from above, with its side view
+  // for the heights.
+  admiralen: {
+    file: 'admiralen-nlna-1930.png',
+    centre: 133,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
   agano: {
     // The Imperial Navy's general arrangement of Yahagi, sheet 1/5 (1/100), as the National Diet Library's microfilm
     // has it (CPD-1 reel R04, frames 202 and 204; public domain): its two halves evened out, joined in register and
