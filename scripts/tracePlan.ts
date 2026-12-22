@@ -382,6 +382,22 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 200 },
     ],
   },
+  // The Navy Yard, Portsmouth's, weather deck plan of USS Cachalot (C. & R. No. 201631, revised to 1943): a line
+  // drawing on white with her deck's planks drawn, everything outside her hull (the guards of her propellers)
+  // painted out, her hull's line drawn over. Heights are read by hand off the outboard profile above it on the
+  // sheet.
+  cachalot: {
+    file: 'cachalot-archive-1943.png',
+    centre: 133,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
   // Caledon in FM 30-51 (1941), drawn as Exeter's page is: a solid black plan with its decks and fittings in white
   // lines, enlarged threefold, and a hatched side view at the plan's scale with no ruled heights; its scale is her
   // 450 feet over all, its waterline the foot of her hatched side amidships.
@@ -1669,6 +1685,21 @@ const SOURCES: Record<string, Source> = {
       { name: 'light', tone: 174, side: 'above', minArea: 120 },
       { name: 'lit', tone: 137, side: 'above', minArea: 400 },
       { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
+    ],
+  },
+  // The superstructure deck of USS S-21's booklet of general plans of 1941 (sheet 4): a blue line drawing on stained
+  // cloth, everything outside her hull (the stern planes and propellers) painted out and her hull's line, broken and
+  // faint on the sheet, drawn over. Heights are read by hand off the outboard profile (sheet 2).
+  's-class-submarine': {
+    file: 's-class-submarine-archive-1941.png',
+    centre: 134,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
     ],
   },
   // The main deck of USS Snapper's booklet of general plans of 1945 (sheet 5): a line drawing on white, everything

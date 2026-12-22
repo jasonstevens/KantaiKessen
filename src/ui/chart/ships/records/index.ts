@@ -13,6 +13,7 @@ import { asashio } from './asashio.ts'
 import { atlanta } from './atlanta.ts'
 import { australia } from './australia.ts'
 import { australia1941 } from './australia-1941.ts'
+import { cachalot } from './cachalot.ts'
 import { caledon } from './caledon.ts'
 import { canberra } from './canberra.ts'
 import { canberra1941 } from './canberra-1941.ts'
@@ -124,6 +125,7 @@ import { rodney } from './rodney.ts'
 import { rudderow } from './rudderow.ts'
 import { ryuho } from './ryuho.ts'
 import { ryujo } from './ryujo.ts'
+import { sClassSubmarine } from './s-class-submarine.ts'
 import { salmon } from './salmon.ts'
 import { saratogaRebuilt } from './saratoga-rebuilt.ts'
 import { sargo } from './sargo.ts'
@@ -200,6 +202,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   bogue,
   brooklyn,
   buckley,
+  cachalot,
   caledon,
   canberra,
   'canberra-1941': canberra1941,
@@ -324,6 +327,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   ruler: bogue,
   ryuho,
   ryujo,
+  's-class-submarine': sClassSubmarine,
   salmon,
   'saratoga-rebuilt': saratogaRebuilt,
   sargo,
