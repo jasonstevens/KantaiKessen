@@ -13,7 +13,7 @@ import { type HomeInfo, type Ready, airOrderOf, chance, flightCount, homeFields,
 import { holdStrike, planStrike, yetToGo } from './planStrike.ts'
 import { practiceFor } from './practice.ts'
 import { type Held, isHeld, takeHeld } from './readiness.ts'
-import { type SearchGroup, gatherSearches, localDays, planDarkPhase, planSearch, searchDue } from './search.ts'
+import { SEARCH_GROUP_NMI, type SearchGroup, gatherSearches, localDays, planDarkPhase, planSearch, searchDue } from './search.ts'
 import type { Flight, FlightPart, Home, Squadron } from './types.ts'
 
 /** Lookouts make out aircraft this far off at night. */
@@ -262,8 +262,27 @@ function bestTarget(state: SimState, world: World, home: Home, info: HomeInfo, c
   return best?.contact
 }
 
+/**
+ * Whether a carrier's strike waits on her scouts: what is reported has no carrier made out in it, and some of the force's
+ * search are still on their way out, or have not yet made out what they see. She has one strike to send, and it is meant for the enemy's carriers: Kinkaid sent
+ * nothing at the battleships found at 06:17 on 26 October 1942 until his scouts had found carriers half an hour on, and
+ * Nagumo at Midway asked what types they were before all else.
+ */
+function waitsOnScouts(state: SimState, world: World, info: HomeInfo, contact: Contact, contacts: readonly Contact[]): boolean {
+  if (info.kind !== 'carrier' || hasCarriers(contact.estimate)) return false
+  // One of them is closing a force to make it out.
+  if (contacts.some(each => each.held && each.by === 'aircraft' && !each.estimate.types && distanceNmi(each.position, info.position) < CAP_THREAT_NMI)) return true
+  return state.flights.some(flight => {
+    if (flight.side !== info.side || flight.mission !== 'search' || flight.phase !== 'outbound' || flight.shadowing || !('shipId' in flight.home)) return false
+    const home = homeInfo(state, world, flight.home)
+    return home !== undefined && distanceNmi(home.position, info.position) <= SEARCH_GROUP_NMI
+  })
+}
+
 /** A strike not yet gone is given a new target only for one worth this many times the old (judgement): not for a little more. */
 const BETTER_TARGET = 1.5
+/** Carriers are, over a force with none, for as much as the old: they are what the strike was kept for. */
+const CARRIERS_FOUND = 1
 
 /**
  * A strike still being armed, spotted or launched is given a better target if one is reported before it goes: its crews
@@ -277,7 +296,7 @@ function takeBetterTarget(state: SimState, world: World, info: HomeInfo, ours: r
   for (const flight of ours) {
     if (flight.mission !== 'strike' || !flight.staff || !flight.target || isHeld(flight) || !yetToGo(flight) || flight.target.taskForceId === best.taskForceId) continue
     const sent = state.contacts.find(contact => contact.side === info.side && contact.taskForceId === flight.target?.taskForceId)
-    if (sent && score < strikeScore(state, info, objectives, sent) * BETTER_TARGET) continue
+    if (sent && score < strikeScore(state, info, objectives, sent) * (hasCarriers(best.estimate) && !hasCarriers(sent.estimate) ? CARRIERS_FOUND : BETTER_TARGET)) continue
     const at = strikeAim(best, state.time, info.position, flight.knots, 0)
     const nmi = distanceNmi(info.position, at)
     const inReach = flight.parts.every(part => (world.data.aircraft[squadronOf(state, part.squadronId)?.aircraft ?? '']?.radiusNmi ?? 0) >= nmi)
@@ -342,7 +361,8 @@ function runHome(state: SimState, world: World, home: Home, info: HomeInfo, squa
   // A strike on ships goes whether or not the day's raid on an airfield is out; a second raid waits for the first.
   const striking = ours.some(flight => flight.mission === 'strike' && flight.armed && !isHeld(flight))
   const raiding = ours.some(flight => flight.mission === 'baseAttack' && flight.armed)
-  const best = bestTarget(state, world, home, info, contacts)
+  const found = bestTarget(state, world, home, info, contacts)
+  const best = found && waitsOnScouts(state, world, info, found, contacts) ? undefined : found
   if (striking && best) takeBetterTarget(state, world, info, ours, best)
   if (!striking) {
     if (best) {
