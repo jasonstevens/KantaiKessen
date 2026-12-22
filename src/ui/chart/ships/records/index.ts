@@ -149,6 +149,7 @@ import { typeDEscort } from './type-d-escort.ts'
 import { typeIxc, typeIxc40 } from './type-ixc.ts'
 import { typeIxd1Transport, typeIxd2 } from './type-ixd2.ts'
 import { typeXb } from './type-xb.ts'
+import { hiburi, ukuru } from './ukuru.ts'
 import { unryu } from './unryu.ts'
 import { warspite } from './warspite.ts'
 import { wasp } from './wasp.ts'
@@ -229,6 +230,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'graf-zeppelin': grafZeppelin,
   gridley,
   hatsuharu,
+  hiburi,
   hiryu,
   hiyo,
   hobart,
@@ -274,6 +276,8 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   matsu,
   maya,
   'maya-anti-aircraft': mayaAntiAircraft,
+  // The Mikura class: the same size, guns and depth charge gear as the Hiburi, which was her design made simpler to build.
+  mikura: hiburi,
   mizuho,
   mogami,
   'mogami-aircraft-cruiser': mogamiAircraftCruiser,
@@ -349,6 +353,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'type-ixd1-transport': typeIxd1Transport,
   'type-ixd2': typeIxd2,
   'type-xb': typeXb,
+  ukuru,
   unryu,
   warspite,
   wasp,

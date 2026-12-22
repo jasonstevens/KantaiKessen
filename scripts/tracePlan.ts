@@ -2033,6 +2033,24 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  ukuru: {
+    // The Imperial Navy's completion drawing of Uku, outboard profile and upper plan (1/50), as the National Diet
+    // Library's microfilm has it (CPD-1 reel R05, frames 365 and 367; public domain): its two halves evened out,
+    // joined in register and levelled on her centre line, everything outside her painted out, at 0.225 of the film's
+    // size. A line drawing.
+    file: 'ukuru-ndl-1945.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 190,
+    profile: { file: 'ukuru-ndl-1945-profile.png', waterlineLengthFt: 251, deck: 8, waterline: 627 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   unryu: {
     // Katsuragi's plate in the US Naval Technical Mission to Japan's report S-06-1 (December 1945; public domain): a
     // line drawing in black on white, scanned at 300 dpi in two halves joined on the drawing's own lines, with the
