@@ -1,0 +1,28 @@
+{
+  "name": "Kaede",
+  "class": "matsu",
+  "navy": "japan",
+  "commissioned": "1944-10-30",
+  "joins": {
+    "date": "1944-10-30",
+    "base": "yokosuka",
+    "fix": "recorded"
+  },
+  "sensors": [
+    {
+      "sensor": "ijn-type-22",
+      "from": "1944-10-30"
+    }
+  ],
+  "fate": {
+    "kind": "survived",
+    "date": "1945-10-05",
+    "how": "Surrendered at Kure; repatriation ship; turned over to China in 1947"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese destroyer Kaede (1944)\", and the works it cites: completion and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Kaede: Tabular Record of Movement\", https://www.combinedfleet.com/kaede_t.htm, read 23 December 2026: her movements and her fate.",
+    "Navypedia, https://www.navypedia.org/ships/japan/jap_de_matsu.htm (read through the Internet Archive, 22 December 2026)."
+  ],
+  "notes": "She joins on the day she was completed, at Yokosuka, where her record of movement has her completed. Navypedia: Type 22 as built."
+}

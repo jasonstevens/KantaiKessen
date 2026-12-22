@@ -1,0 +1,111 @@
+{
+  "name": "L",
+  "navy": "britain",
+  "type": "destroyer",
+  "asOf": "1942-06-05",
+  "displacement": {
+    "standardTons": 1920,
+    "fullLoadTons": 2660
+  },
+  "dimensions": {
+    "lengthM": 110.5,
+    "beamM": 11.2,
+    "draughtM": 4.39
+  },
+  "machinery": {
+    "shaftHorsepower": 48000,
+    "shafts": 2,
+    "boilers": 2,
+    "maxSpeedKnots": 36
+  },
+  "fuel": {
+    "tons": 537,
+    "enduranceNmi": 5500,
+    "atKnots": 15
+  },
+  "armour": {
+    "belt": 0,
+    "deck": 0,
+    "turretFace": 0,
+    "barbette": 0,
+    "conningTower": 0
+  },
+  "layout": {
+    "boilerRooms": 2,
+    "engineRooms": 1,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 0,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "A",
+      "gun": "rn-4-7in-50-mark-xi",
+      "barrels": 2,
+      "station": 0.14,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 50
+    },
+    {
+      "name": "B",
+      "gun": "rn-4-7in-50-mark-xi",
+      "barrels": 2,
+      "station": 0.22,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 50
+    },
+    {
+      "name": "X",
+      "gun": "rn-4-7in-50-mark-xi",
+      "barrels": 2,
+      "station": 0.82,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 50
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "rn-4in-45-mark-v",
+      "mounts": 1,
+      "barrels": 1,
+      "placing": "centreline",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-2pdr-39-mark-viii",
+      "mounts": 1,
+      "barrels": 4,
+      "placing": "centreline",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-20mm-70-oerlikon",
+      "mounts": 4,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "rn-21in-mark-ix",
+      "mounts": 1,
+      "tubes": 4,
+      "placing": "centreline",
+      "reloads": 0
+    }
+  ],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 226,
+  "sources": [
+    "Navypedia, \"L and M destroyers\", https://www.navypedia.org/ships/uk/brit_dd_l_m.htm (read through the Internet Archive, 23 December 2026): 1,920 to 1,935 tons standard and 2,660 to 2,725 full; 110.5 m overall by 11.2 m, 4.34 to 4.39 m; two boilers, 48,000 hp, 36 knots, 537 tons of oil, 5,500 nmi at 15 knots; Laforey, Lightning and Lookout with three twin 4.7 in Mark XI, one 4 in, one quadruple 2-pounder, 20 mm and one quadruple bank of tubes; 190 to 226 men.",
+    "Wikipedia, \"L and M-class destroyer\" (read 23 December 2026)."
+  ],
+  "notes": "Laforey, Lightning and Lookout, with the 4-inch gun in place of the after tubes. The light guns are as after the first changes of 1942, the quadruple machine guns gone for two more 20 mm. Rooms and gun stations are the j-class's, whose enlargement they were. Unarmoured but for the gunhouses' splinter plating."
+}

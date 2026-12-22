@@ -1,0 +1,23 @@
+{
+  "name": "Brock",
+  "class": "crosley",
+  "navy": "unitedStates",
+  "commissioned": "1945-02-09",
+  "joins": {
+    "date": "1945-04-23",
+    "base": "san-diego",
+    "fix": "recorded"
+  },
+  "canal": {
+    "date": "1945-04-14"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold to Colombia for use as floating power plant"
+  },
+  "sources": [
+    "Wikipedia, \"USS Brock (DE-234)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Brock (DE-234)\")."
+  ],
+  "notes": "She was at San Diego on 23 April 1945 (Wikipedia, \"USS Brock (DE-234)\")."
+}

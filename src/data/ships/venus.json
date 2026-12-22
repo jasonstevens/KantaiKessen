@@ -1,0 +1,28 @@
+{
+  "name": "Venus",
+  "class": "war-emergency-destroyer",
+  "navy": "britain",
+  "commissioned": "1943-08-28",
+  "joins": {
+    "date": "1945-02-15",
+    "base": "trincomalee",
+    "fix": "estimated"
+  },
+  "sensors": [
+    {
+      "sensor": "rn-type-272",
+      "from": "1943-08-28"
+    }
+  ],
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Venus (R50)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_s_t_u_v_w.htm (read through the Internet Archive, 22 December 2026).",
+    "naval-history.net, Admiralty War Diaries of World War 2: the Eastern Fleet, East Indies Fleet from November 1944, 1945, read 23 December 2026.",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS VENUS\", read 23 December 2026."
+  ],
+  "notes": "She is given Trincomalee on 15 February 1945, an estimate. She arrived on the station in February 1945 and was at Akyab on the 21st (the war diary); the middle of the month stands. UNSURE. Radar, from Navypedia: Type 276 as built, for which the data's Type 272 stands."
+}

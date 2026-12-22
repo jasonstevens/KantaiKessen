@@ -1,0 +1,13 @@
+{
+  "name": "S-40",
+  "class": "s-class-submarine",
+  "navy": "unitedStates",
+  "commissioned": "1923-11-20",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold"
+  },
+  "sources": [
+    "Wikipedia, \"USS S-40 (SS-145)\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

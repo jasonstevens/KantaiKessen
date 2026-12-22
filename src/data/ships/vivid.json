@@ -1,0 +1,20 @@
+{
+  "name": "Vivid",
+  "class": "v-class-submarine",
+  "navy": "britain",
+  "commissioned": "1944-01-19",
+  "joins": {
+    "date": "1944-12-15",
+    "base": "bombay",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped at Faslane"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Vivid (P77)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Vice Admiral Sir Arthur Hezlet, British and Allied Submarine Operations in World War II (the Royal Navy Submarine Museum, rnsubmusfriends.org.uk), chapters 27 and 31 and patrolgram 30, read 23 December 2026."
+  ],
+  "notes": "She is given Bombay on 15 December 1944, an estimate. She was sent from the Mediterranean to Bombay in November 1944 for anti-submarine training (Hezlet, who gives no day); about a month is allowed. UNSURE."
+}

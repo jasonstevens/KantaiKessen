@@ -10,12 +10,14 @@
   },
   "canal": {},
   "fate": {
-    "kind": "survived",
-    "how": "Sold for scrap"
+    "kind": "constructiveLoss",
+    "date": "1944-11-14",
+    "how": "Depth-charged in the Luzon Strait; found beyond repair"
   },
   "sources": [
     "Wikipedia, \"USS Halibut (SS-232)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
-    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Halibut (SS-232)\"); the day she passed it is worked back from her arrival."
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Halibut (SS-232)\"); the day she passed it is worked back from her arrival.",
+    "Wikipedia, \"USS Halibut (SS-232)\" (read 23 December 2026): the damage that ended her war, from its text."
   ],
-  "notes": "She was at Pearl Harbor on 27 June 1942 (Wikipedia, \"USS Halibut (SS-232)\")."
+  "notes": "She was at Pearl Harbor on 27 June 1942 (Wikipedia, \"USS Halibut (SS-232)\"). She got home and was never in service again, which counts as a loss on the day she was hit."
 }

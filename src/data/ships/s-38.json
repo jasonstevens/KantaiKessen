@@ -1,0 +1,13 @@
+{
+  "name": "S-38",
+  "class": "s-class-submarine",
+  "navy": "unitedStates",
+  "commissioned": "1923-05-11",
+  "fate": {
+    "kind": "survived",
+    "how": "Sunk as target"
+  },
+  "sources": [
+    "Wikipedia, \"USS S-38 (SS-143)\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

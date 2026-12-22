@@ -1,0 +1,21 @@
+{
+  "name": "Severn",
+  "class": "river-class-submarine",
+  "navy": "britain",
+  "commissioned": "1935-01-12",
+  "joins": {
+    "date": "1944-07-15",
+    "base": "trincomalee",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrapping"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Severn (N57)\", and the works it cites: fate from the article's summary box.",
+    "Vice Admiral Sir Arthur Hezlet, British and Allied Submarine Operations in World War II (the Royal Navy Submarine Museum, rnsubmusfriends.org.uk), chapter 25 and patrolgram 24, read 23 December 2026.",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS SEVERN\": her completion among the rest, read 23 December 2026."
+  ],
+  "notes": "She is given Trincomalee on 15 July 1944, an estimate. Hezlet's chart shows her in harbour from that day. UNSURE: Hezlet's chart of patrols is drawn to the day, but where another record gives a boat's day it is as much as eight days off. Her engines failed on her first patrol there in August, and she lay at Trincomalee until she was paid off on 23 December 1944 (Hezlet; Wikipedia)."
+}

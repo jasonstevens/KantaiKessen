@@ -1,0 +1,13 @@
+{
+  "name": "Plunger",
+  "class": "porpoise",
+  "navy": "unitedStates",
+  "commissioned": "1936-11-19",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for breaking up"
+  },
+  "sources": [
+    "Wikipedia, \"USS Plunger (SS-179)\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Yakumo",
+  "class": "yakumo",
+  "navy": "japan",
+  "commissioned": "1900-06-20",
+  "fate": {
+    "kind": "survived",
+    "date": "1945-10-01",
+    "how": "Repatriation ship; scrapped in 1946-47"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese cruiser Yakumo\", and the works it cites: completion and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Yakumo: Tabular Record of Movement\", https://www.combinedfleet.com/Yakumo_t.htm, read 23 December 2026: her movements and her fate."
+  ],
+  "notes": "No radar was found. Her part in the war was training and harbour work; her record of movement has no voyage outside the Inland Sea."
+}

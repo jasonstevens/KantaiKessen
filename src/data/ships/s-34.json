@@ -1,0 +1,13 @@
+{
+  "name": "S-34",
+  "class": "s-class-submarine",
+  "navy": "unitedStates",
+  "commissioned": "1922-07-12",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS S-34 (SS-139)\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Terpsichore",
+  "class": "war-emergency-destroyer",
+  "navy": "britain",
+  "commissioned": "1944-01-20",
+  "joins": {
+    "date": "1945-05-15",
+    "base": "sydney",
+    "fix": "estimated"
+  },
+  "sensors": [
+    {
+      "sensor": "rn-type-271",
+      "from": "1944-01-20"
+    }
+  ],
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped at Troon"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Terpsichore (R33)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_s_t_u_v_w.htm (read through the Internet Archive, 22 December 2026).",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS TERPSICHORE\", read 23 December 2026.",
+    "naval-history.net, Admiralty War Diaries of World War 2: the British Pacific Fleet, February to July 1945, read 23 December 2026."
+  ],
+  "notes": "She is given Sydney on 15 May 1945, an estimate. Mason has her in Australia in May 1945, and the middle of the month stands. She was at Manus by 10 June (the Pacific Fleet's war diary). UNSURE. Radar, from Navypedia: Type 271 as built."
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Penn",
+  "class": "p-class",
+  "navy": "britain",
+  "commissioned": "1942-02-10",
+  "joins": {
+    "date": "1944-01-28",
+    "base": "trincomalee",
+    "fix": "estimated"
+  },
+  "sensors": [
+    {
+      "sensor": "rn-type-271",
+      "from": "1942-02-10"
+    }
+  ],
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Penn (G77)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_o_p.htm (read through the Internet Archive, 22 December 2026).",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS PENN\", read 23 December 2026.",
+    "naval-history.net, Admiralty War Diaries of World War 2: the Eastern Fleet, East Indies Fleet from November 1944, December 1943 to April 1944, read 23 December 2026."
+  ],
+  "notes": "She is given Trincomalee on 28 January 1944, an estimate. Mason has her on passage to Trincomalee that month with Petard, Paladin and Pathfinder, who arrived on that day (the war diary). UNSURE: the diary does not name her. She went home to refit in September 1944 and was back on 15 March 1945 (Mason). The data has one stay for a ship, so she is kept in the theatre between. Radar, from Navypedia: Type 271 as built on some of the class, \"presumably\". UNSURE: whether she was one of them."
+}

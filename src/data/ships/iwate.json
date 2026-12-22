@@ -1,0 +1,16 @@
+{
+  "name": "Iwate",
+  "class": "izumo",
+  "navy": "japan",
+  "commissioned": "1901-03-18",
+  "fate": {
+    "kind": "sunk",
+    "date": "1945-07-25",
+    "how": "Near-missed by carrier aircraft off Kure on the 24th and sank the next day"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese cruiser Iwate\", and the works it cites: completion and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Iwate: Tabular Record of Movement\", https://www.combinedfleet.com/Iwate_t.htm, read 23 December 2026: her movements and her fate."
+  ],
+  "notes": "No radar was found. Her part in the war was training and harbour work; her record of movement has no voyage outside the Inland Sea."
+}

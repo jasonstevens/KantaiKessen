@@ -1,0 +1,35 @@
+{
+  "name": "Borie",
+  "class": "allen-m-sumner",
+  "navy": "unitedStates",
+  "commissioned": "1944-09-21",
+  "joins": {
+    "date": "1945-01-04",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "canal": {},
+  "sensors": [
+    {
+      "sensor": "usn-sc",
+      "from": "1944-09-21"
+    },
+    {
+      "sensor": "usn-sg",
+      "from": "1944-09-21"
+    },
+    {
+      "sensor": "usn-fd",
+      "from": "1944-09-21"
+    }
+  ],
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Borie (DD-704)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Borie (DD-704)\"); the day she passed it is worked back from her arrival.",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_dd_a_m_sumner.htm (read through the Internet Archive, 22 December 2026)."
+  ],
+  "notes": "She was at Pearl Harbor on 4 January 1945 (Wikipedia, \"USS Borie (DD-704)\"). Navypedia: SC, SG and Mark 12 as built."
+}

@@ -114,6 +114,13 @@
         "hector"
       ],
       "notes": "Placed by rule (b4): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
+    },
+    {
+      "base": "balboa",
+      "ships": [
+        "despatch"
+      ],
+      "notes": "Sent to the Pacific in December 1941 (Mason). UNSURE: her place on the day is not found, and Balboa, where the canal lets out, stands for it."
     }
   ],
   "laidUp": [
@@ -144,6 +151,12 @@
       "base": "bombay",
       "until": "1942-07-14",
       "why": "Torpedoed by an Italian motor torpedo boat off Massawa in April 1941 and under repair at Bombay for a year; she sailed on 14 July 1942."
+    },
+    {
+      "ship": "rover",
+      "base": "singapore",
+      "until": "1942-01-29",
+      "why": "Under repair at Singapore after her damage of April 1941; the plan was to tow her out on 29 January 1942, and she went by Batavia (the Eastern Fleet's war diary)."
     }
   ],
   "elsewhere": [
@@ -416,6 +429,198 @@
       "where": "South Atlantic; she refitted at Simonstown in the first half of 1942 and first reached Colombo with Force A in July.",
       "arrives": {
         "date": "1942-07-28",
+        "base": "colombo"
+      }
+    },
+    {
+      "ship": "abdiel",
+      "where": "Alexandria, about to leave for Trincomalee (Mason).",
+      "arrives": {
+        "date": "1942-01-10",
+        "base": "colombo"
+      }
+    },
+    {
+      "ship": "caradoc",
+      "where": "Brooklyn Navy Yard, New York, refitting since 28 October (Mason).",
+      "arrives": {
+        "date": "1942-10-15",
+        "base": "bombay"
+      }
+    },
+    {
+      "ship": "ceres",
+      "where": "Defending trade in the Indian Ocean, from the ports of East Africa (Mason). UNSURE: her place on the day is not found.",
+      "arrives": {
+        "date": "1942-05-05",
+        "base": "bombay"
+      }
+    },
+    {
+      "ship": "cleopatra",
+      "where": "New from her builders and on her trials since 5 December (Mason).",
+      "arrives": {
+        "date": "1945-07-12",
+        "base": "colombo"
+      }
+    },
+    {
+      "ship": "clyde",
+      "where": "Gibraltar, or carrying stores from there to Malta (Mason). UNSURE: her place on the day is not found.",
+      "arrives": {
+        "date": "1944-06-16",
+        "base": "trincomalee"
+      }
+    },
+    {
+      "ship": "dauntless",
+      "where": "On passage home to refit at Portsmouth, having left the China Station in November (Mason). UNSURE: her place on the day is not found.",
+      "arrives": {
+        "date": "1943-03-09",
+        "base": "bombay"
+      }
+    },
+    {
+      "ship": "duke-of-york",
+      "where": "Scapa Flow, working up (Mason).",
+      "arrives": {
+        "date": "1945-06-08",
+        "base": "colombo"
+      }
+    },
+    {
+      "ship": "eskimo",
+      "where": "Home waters, with the Home Fleet (Mason).",
+      "arrives": {
+        "date": "1945-02-07",
+        "base": "trincomalee"
+      }
+    },
+    {
+      "ship": "frobisher",
+      "where": "Home waters, on trials after her refit (Mason).",
+      "arrives": {
+        "date": "1942-08-27",
+        "base": "colombo"
+      }
+    },
+    {
+      "ship": "hms-hawkins",
+      "where": "In a home dockyard, refitting (Mason).",
+      "arrives": {
+        "date": "1942-10-17",
+        "base": "bombay"
+      }
+    },
+    {
+      "ship": "hms-porpoise",
+      "where": "The eastern Mediterranean, with the submarines there (Mason).",
+      "arrives": {
+        "date": "1944-06-16",
+        "base": "trincomalee"
+      }
+    },
+    {
+      "ship": "hms-severn",
+      "where": "Gibraltar, with the 8th Submarine Flotilla (Wikipedia). UNSURE: her place on the day is not found.",
+      "arrives": {
+        "date": "1944-07-15",
+        "base": "trincomalee"
+      }
+    },
+    {
+      "ship": "kenya",
+      "where": "Rosyth, going into dock (Mason).",
+      "arrives": {
+        "date": "1943-06-26",
+        "base": "trincomalee"
+      }
+    },
+    {
+      "ship": "laforey",
+      "where": "Gibraltar, hunting submarines with Force H (Mason).",
+      "arrives": {
+        "date": "1942-06-05",
+        "base": "colombo"
+      }
+    },
+    {
+      "ship": "lightning",
+      "where": "Gibraltar, with Force H (Mason).",
+      "arrives": {
+        "date": "1942-06-05",
+        "base": "colombo"
+      }
+    },
+    {
+      "ship": "london",
+      "where": "On the Tyne, refitting (Mason).",
+      "arrives": {
+        "date": "1944-03-18",
+        "base": "trincomalee"
+      }
+    },
+    {
+      "ship": "nubian",
+      "where": "Bombay, under repair in the dockyard since 27 September 1941 and paid off; she went back to the Mediterranean in October 1942 and came east again in 1945 (Mason). The data has one stay, and this one is left out.",
+      "arrives": {
+        "date": "1945-03-23",
+        "base": "trincomalee"
+      }
+    },
+    {
+      "ship": "rorqual",
+      "where": "Home to refit, after laying mines off La Rochelle on 18 and 19 November (Hezlet, chapter 10; Mason).",
+      "arrives": {
+        "date": "1944-12-01",
+        "base": "trincomalee"
+      }
+    },
+    {
+      "ship": "tartar",
+      "where": "Home waters, with the Home Fleet (Mason).",
+      "arrives": {
+        "date": "1945-04-20",
+        "base": "trincomalee"
+      }
+    },
+    {
+      "ship": "thrasher",
+      "where": "The Mediterranean, with the submarines there (Wikipedia).",
+      "arrives": {
+        "date": "1944-12-26",
+        "base": "trincomalee"
+      }
+    },
+    {
+      "ship": "torbay",
+      "where": "The Mediterranean, on patrol; she sank a ship on the 15th (Mason; Hezlet, chapter 11).",
+      "arrives": {
+        "date": "1945-02-01",
+        "base": "trincomalee"
+      }
+    },
+    {
+      "ship": "trident",
+      "where": "Home waters, after leaving north Russia for home on 15 November (Hezlet, chapter 10).",
+      "arrives": {
+        "date": "1945-04-01",
+        "base": "trincomalee"
+      }
+    },
+    {
+      "ship": "truant",
+      "where": "The Mediterranean; she left Alexandria for Ceylon on 3 January 1942 (Mason).",
+      "arrives": {
+        "date": "1942-01-25",
+        "base": "colombo"
+      }
+    },
+    {
+      "ship": "trusty",
+      "where": "The Mediterranean, on patrol; she left Alexandria for Ceylon on 26 December (Mason; Hezlet, chapter 11).",
+      "arrives": {
+        "date": "1942-01-09",
         "base": "colombo"
       }
     }

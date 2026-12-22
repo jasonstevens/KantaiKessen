@@ -1,0 +1,21 @@
+{
+  "name": "Ro-45",
+  "class": "kaichu",
+  "navy": "japan",
+  "commissioned": "1944-01-11",
+  "joins": {
+    "date": "1944-01-11",
+    "base": "kobe",
+    "fix": "recorded"
+  },
+  "fate": {
+    "kind": "sunk",
+    "date": "1944-04-30",
+    "how": "Depth charges of USS MacDonough and Stephen Potter and aircraft from Monterey, south of Truk"
+  },
+  "sources": [
+    "Wikipedia, \"Japanese submarine Ro-45\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, \"IJN Submarine RO-45: Tabular Record of Movement\", https://www.combinedfleet.com/RO-45.htm, read 23 December 2026: her movements and her fate."
+  ],
+  "notes": "She joins on the day she was completed, at Kobe, where her record of movement has her completed. UNSURE: her record gives the day she was completed but not the yard; she is put at Kobe, where her sister Ro-46 was completed."
+}

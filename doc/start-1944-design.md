@@ -114,7 +114,7 @@ that isn't built; 13 what stays unbuilt; 14 Claude's calls; 15 sources.
 | The check on air units' names | `check.ts` forbids an air unit sharing a name with a squadron in any scenario. A 1944 `air.json` must name units that are arrivals in the earlier wars (the 261st Air Group, Marine Aircraft Group 22). | 4.3 |
 | Ground units' stations after 1942 | Most units have only their first station: the 1st Marine Division is at Wellington, the 2nd at San Diego with 7,540 men. | 3.5, 5.3 |
 | Merchant shipping and small craft for the day | `merchants/` and `flotillas/` name a scenario or a day of arrival. None names this one. | 4.6 |
-| Ships the data has not got | Hiyo; Wasp (CV-18), Intrepid, Franklin; Cowpens, Langley (CVL-27); New Jersey; Wichita; the Sangamon class as carriers; and more. Most are missing from the wars of 1941 and 1942 too, which never receive them. | 5.1 |
+| Ships the data has not got | The warships are in since 23 December 2026. Oilers, stores ships and converted old destroyers are still to do. | 5.1 |
 | Aircraft the data has not got | FM-2, the night fighters, the patrol bombers, and Japan's 1944 types beyond those entered. | 5.2 |
 | Bases the data has not got | Lingga, Guimaras, Batjan, Rota, Pagan. | 5.5 |
 | Opening stocks by base | Every base opens two thirds full. | 4.5 |
@@ -196,7 +196,7 @@ the next after, which agree unless said. "At" is in port.
 | Unit | Ships | Notes |
 | --- | --- | --- |
 | Carrier Division 1 (Ozawa) | Taiho, Shokaku, Zuikaku | At Tawi-Tawi from 15 May. Shokaku back from exercises on 2 June. Sailed 13 June 09:30. |
-| Carrier Division 2 (Rear Admiral Joshima, in Junyo) | Junyo, **Hiyo**, Ryuho | From 16 May. Hiyo is not in the data (5.1). |
+| Carrier Division 2 (Rear Admiral Joshima, in Junyo) | Junyo, **Hiyo**, Ryuho | From 16 May. Hiyo is in the data since 23 December 2026. |
 | Carrier Division 3 (Rear Admiral Obayashi) | Chitose, Chiyoda, Zuiho | Chitose attacked by Puffer on 22 May while flying off outside. |
 | Battleship Division 1 (Vice Admiral Ugaki, in Yamato) | Yamato, Musashi | Musashi held damage control drills on the afternoon of 6 June. Both sailed for Batjan and Biak on 10 June at 16:00. |
 | Battleship Division 3 (Vice Admiral Suzuki) | Kongo, Haruna | 14 May to 13 June. |
@@ -560,6 +560,11 @@ None new. The design adds data shapes and three rules (4.2 lost on the day, 4.3 
 ## 5. Data to add
 
 ### 5.1 Ships (found by matching the orders of battle to `src/data/ships/`)
+
+**Done on 23 December 2026** (`doc/data/sources.md`, "Warships that were missing"): every row below down to the Matsu
+class, and the British ships, but for Richelieu. The four Sangamons are entered as carriers from the day each was
+commissioned again, with no rebuild, as none came to the Pacific as an oiler. **Still to do:** the tankers, the stores
+ships, the converted old destroyers and the American oilers.
 
 | Ship | Why wanted | Note |
 | --- | --- | --- |

@@ -1,0 +1,21 @@
+{
+  "name": "Strongbow",
+  "class": "s-class-submarine-1931",
+  "navy": "britain",
+  "commissioned": "1943-12-23",
+  "joins": {
+    "date": "1944-08-11",
+    "base": "trincomalee",
+    "fix": "estimated"
+  },
+  "leaves": "1945-02-01",
+  "fate": {
+    "kind": "survived",
+    "how": "Broken up"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Strongbow (P235)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Vice Admiral Sir Arthur Hezlet, British and Allied Submarine Operations in World War II (the Royal Navy Submarine Museum, rnsubmusfriends.org.uk), chapters 25 and 30 and patrolgrams 24 and 29, read 23 December 2026."
+  ],
+  "notes": "She is given Trincomalee on 11 August 1944, an estimate. Hezlet's chart shows her in harbour from that day. UNSURE: Hezlet's chart of patrols is drawn to the day, but where another record gives a boat's day it is as much as eight days off. She leaves on 1 February 1945: she was depth-charged for fourteen hours on 13 January 1945 (Wikipedia), and the chart has her gone home for repairs that day. UNSURE, for the same reason."
+}

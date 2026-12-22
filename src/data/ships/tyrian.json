@@ -1,0 +1,27 @@
+{
+  "name": "Tyrian",
+  "class": "war-emergency-destroyer",
+  "navy": "britain",
+  "commissioned": "1943-04-08",
+  "joins": {
+    "date": "1945-06-15",
+    "base": "trincomalee",
+    "fix": "estimated"
+  },
+  "sensors": [
+    {
+      "sensor": "rn-type-271",
+      "from": "1943-04-08"
+    }
+  ],
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Tyrian (R67)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_s_t_u_v_w.htm (read through the Internet Archive, 22 December 2026).",
+    "naval-history.net, Admiralty War Diaries of World War 2: the Eastern Fleet, East Indies Fleet from November 1944, 1945, read 23 December 2026.",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS TYRIAN\", read 23 December 2026."
+  ],
+  "notes": "She is given Trincomalee on 15 June 1945, an estimate. She arrived in June 1945 with the light carriers Venerable, Vengeance and Colossus (the war diary), which gives neither the day nor the port; the middle of the month stands. Mason has her on passage to Australia in July and with the Pacific Fleet in August. UNSURE. Radar, from Navypedia: Type 271 as built."
+}

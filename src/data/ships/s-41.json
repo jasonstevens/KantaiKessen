@@ -1,0 +1,13 @@
+{
+  "name": "S-41",
+  "class": "s-class-submarine",
+  "navy": "unitedStates",
+  "commissioned": "1924-01-15",
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap"
+  },
+  "sources": [
+    "Wikipedia, \"USS S-41 (SS-146)\", and the works it cites: commissioning and fate from the article's summary box."
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "name": "Arkansas",
+  "class": "wyoming",
+  "navy": "unitedStates",
+  "commissioned": "1912-09-17",
+  "joins": {
+    "date": "1944-11-29",
+    "base": "san-pedro",
+    "fix": "estimated"
+  },
+  "canal": {
+    "date": "1944-11-22"
+  },
+  "sensors": [
+    {
+      "sensor": "usn-sc",
+      "from": "1942-07-31"
+    },
+    {
+      "sensor": "usn-sg",
+      "from": "1942-07-31"
+    },
+    {
+      "sensor": "usn-fc",
+      "from": "1942-07-31"
+    },
+    {
+      "sensor": "usn-sk",
+      "from": "1943-01-01"
+    }
+  ],
+  "fate": {
+    "kind": "survived"
+  },
+  "sources": [
+    "Wikipedia, \"USS Arkansas (BB-33)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Dictionary of American Naval Fighting Ships, \"Arkansas (BB-33)\" (hyperwar copy, ibiblio.org/hyperwar/USN/ships/dafs/, read 23 December 2026).",
+    "Through the Panama Canal from the Atlantic on the day her record gives for it (above).",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_bb_wyoming.htm (read through the Internet Archive, 23 December 2026)."
+  ],
+  "notes": "She passed the canal on 22 November 1944, headed for San Pedro and was under way again for exercises off San Diego on the 29th, the day taken (the record above). Navypedia: SC, SG, SK and Mark 3 in July 1942, before she came to the theatre; the SK from the day the set first went to sea."
+}

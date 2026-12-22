@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { timeOfDate } from '../data/check.ts'
+import { sideOf, timeOfDate } from '../data/check.ts'
 import { classOf } from '../logistics/fuel.ts'
+import { classInHistory, syncRebuilds } from '../logistics/rebuild.ts'
 import { tick } from '../step.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { createWar } from './scenario.ts'
-import { RESULTS, WAR_ENDS, beaten, dayOfWar, historyAt, ledgersNow, resultOf, standing } from './score.ts'
+import { LOST, RESULTS, WAR_ENDS, beaten, dayOfWar, historyAt, ledgersNow, resultOf, standing } from './score.ts'
 
 const world = loadWorld()
 const START = timeOfDate('1941-12-08')
@@ -38,6 +39,47 @@ describe('history, for the score', () => {
     expect(fromMidway.japan.lost.points).toBeLessThan(whole.japan.lost.points)
     // Ryujo alone, after Midway.
     expect(fromMidway.japan.lost.byType.fleetCarrier).toBeUndefined()
+  })
+
+  it('counts no ship lost after she had left for another sea', () => {
+    const gone = Object.entries(world.data.ships).filter(([, ship]) => ship.leaves !== undefined && ship.fate.date !== undefined && ship.fate.date > ship.leaves && timeOfDate(ship.leaves) > START)
+    expect(gone.map(([id]) => id)).toEqual(expect.arrayContaining(['laforey', 'lightning', 'nestor', 'panther']))
+    for (const [index, [id, ship]] of gone.entries()) {
+      // A start of its own each time, a second apart, so that no answer is one remembered from another ship.
+      const lost = timeOfDate(ship.fate.date!)
+      const type = world.data.classes[classInHistory(world.data, id, lost)!]!.type
+      const others = Object.entries(world.data.ships).filter(([other, each]) => other !== id && each.whatIf === undefined && each.fate.date === ship.fate.date && LOST.has(each.fate.kind) && !(each.leaves !== undefined && each.fate.date! > each.leaves) && sideOf(each.navy) === sideOf(ship.navy) && world.data.classes[classInHistory(world.data, other, lost)!]!.type === type).length
+      const side = sideOf(ship.navy)
+      const before = historyAt(world.data, START + 10 + index, lost - 86400)[side].lost.byType[type] ?? 0
+      const after = historyAt(world.data, START + 10 + index, lost)[side].lost.byType[type] ?? 0
+      expect(after - before, id).toBe(others)
+    }
+  })
+
+  it('counts a converted ship as what she was when she was lost, whatever a war has made of her', () => {
+    const record = world.data.ships.chitose!
+    const lost = timeOfDate(record.fate.date!)
+    const before = historyAt(world.data, START, lost - 86400).japan.lost.byType
+    const after = historyAt(world.data, START, lost).japan.lost.byType
+    // Chitose and Chiyoda, seaplane carriers made light carriers, went down on one day with Zuiho.
+    expect((after.lightCarrier ?? 0) - (before.lightCarrier ?? 0)).toBe(3)
+    expect(after.seaplaneCarrier).toBe(before.seaplaneCarrier)
+    // A ship lost before she could be converted counts as she was, and every loss is counted as one of the classes she had.
+    for (const [id, ship] of Object.entries(world.data.ships)) {
+      if (!ship.fate.date || !ship.rebuilds) continue
+      const type = world.data.classes[classInHistory(world.data, id, timeOfDate(ship.fate.date))!]!.type
+      const last = ship.rebuilds.filter(line => timeOfDate(line.from) + line.days * 86400 <= timeOfDate(ship.fate.date!)).at(-1)
+      expect(type).toBe(world.data.classes[last?.class ?? ship.class]!.type)
+    }
+    // A war that has not converted her, or has, leaves the record of history alone.
+    const state = createWar(world, '1941-12-08', 1)
+    state.rebuilt = { chitose: 'chitose-carrier', chiyoda: 'chitose-carrier' }
+    syncRebuilds(state, world)
+    const converted = historyAt(world.data, START + 1, timeOfDate('1943-01-01')).japan.lost
+    state.rebuilt = {}
+    syncRebuilds(state, world)
+    expect(historyAt(world.data, START + 2, timeOfDate('1943-01-01')).japan.lost).toEqual(converted)
+    expect(classInHistory(world.data, 'chitose', timeOfDate('1943-01-01'))).toBe('chitose')
   })
 })
 

@@ -1,0 +1,155 @@
+{
+  "name": "Hawkins",
+  "navy": "britain",
+  "type": "heavyCruiser",
+  "asOf": "1942-05-31",
+  "displacement": {
+    "standardTons": 9800,
+    "fullLoadTons": 12110
+  },
+  "dimensions": {
+    "lengthM": 184.4,
+    "beamM": 19.8,
+    "draughtM": 5.9
+  },
+  "machinery": {
+    "shaftHorsepower": 55000,
+    "shafts": 4,
+    "boilers": 8,
+    "maxSpeedKnots": 29.5
+  },
+  "fuel": {
+    "tons": 2740,
+    "enduranceNmi": 5640,
+    "atKnots": 10
+  },
+  "armour": {
+    "belt": 76,
+    "deck": 38,
+    "turretFace": 25,
+    "barbette": 0,
+    "conningTower": 76
+  },
+  "layout": {
+    "boilerRooms": 4,
+    "engineRooms": 2,
+    "unitMachinery": false,
+    "torpedoDefenceDepthM": 1.5,
+    "centrelineBulkhead": false
+  },
+  "main": [
+    {
+      "name": "A",
+      "gun": "rn-7-5in-45-mark-vi",
+      "barrels": 1,
+      "station": 0.15,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 150
+    },
+    {
+      "name": "B",
+      "gun": "rn-7-5in-45-mark-vi",
+      "barrels": 1,
+      "station": 0.22,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 150
+    },
+    {
+      "name": "P",
+      "gun": "rn-7-5in-45-mark-vi",
+      "barrels": 1,
+      "station": 0.56,
+      "side": "port",
+      "superfiring": false,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 150
+    },
+    {
+      "name": "S",
+      "gun": "rn-7-5in-45-mark-vi",
+      "barrels": 1,
+      "station": 0.56,
+      "side": "starboard",
+      "superfiring": false,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 150
+    },
+    {
+      "name": "X",
+      "gun": "rn-7-5in-45-mark-vi",
+      "barrels": 1,
+      "station": 0.72,
+      "side": "centre",
+      "superfiring": true,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 150
+    },
+    {
+      "name": "Y",
+      "gun": "rn-7-5in-45-mark-vi",
+      "barrels": 1,
+      "station": 0.79,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 150
+    },
+    {
+      "name": "Z",
+      "gun": "rn-7-5in-45-mark-vi",
+      "barrels": 1,
+      "station": 0.9,
+      "side": "centre",
+      "superfiring": false,
+      "maxElevationDegrees": 30,
+      "roundsPerGun": 150
+    }
+  ],
+  "batteries": [
+    {
+      "gun": "rn-4in-45-mark-v",
+      "mounts": 4,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-2pdr-39-mark-viii",
+      "mounts": 2,
+      "barrels": 4,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "rn-20mm-70-oerlikon",
+      "mounts": 7,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    }
+  ],
+  "torpedoes": [
+    {
+      "torpedo": "rn-21in-mark-iv",
+      "mounts": 6,
+      "tubes": 1,
+      "placing": "sides",
+      "reloads": 0
+    }
+  ],
+  "aircraft": {
+    "carried": 0,
+    "catapults": 0
+  },
+  "crew": 712,
+  "sources": [
+    "Navypedia, \"HAWKINS heavy cruisers (4, 1919 - 1925)\", https://www.navypedia.org/ships/uk/brit_cr_hawkins.htm (read through the Internet Archive, 23 December 2026): 9,750 tons normal and 12,110-12,300 full; 184.4 m by 19.8 m, 5.9 m; four shafts; Hawkins from 1929 eight oil-fired boilers, 55,000 hp, 29.5 knots, 2,740 tons of oil; belt 76-38 mm, deck 38-25 mm, conning tower 76 mm, bulges 1.5 m deep; 712 men; seven 7.5-inch and four 21-inch above-water tubes put back in January 1940, besides the two in the hull; four 4-inch, and from May 1942 two quadruple 2-pounders and seven Oerlikons.",
+    "Wikipedia, \"Hawkins-class cruiser\" (read 23 December 2026): 9,800 tons standard, 12,110 deep; 5,640 nmi at 10 knots; 1-inch gun shields; the guns in superfiring pairs fore and aft, one farther aft on the quarterdeck and two abreast the after funnel.",
+    "NavWeaps (navweaps.com), \"United Kingdom 7.5\"/45 (19 cm) Mark VI\" (WNBR_75-45_mk6.php, read 23 December 2026): the gun, 30 degrees and 150 rounds each."
+  ],
+  "notes": "Hawkins in the Eastern Fleet, from 1942 to 1944. A heavy cruiser by the treaty of 1930. UNSURE: the endurance is the class's as designed, not refigured for the oil she carried after 1929; Wikipedia gives eight Oerlikons. UNSURE, not found: the boiler and engine rooms. Gun stations are judged from her profile, not measured from plans."
+}

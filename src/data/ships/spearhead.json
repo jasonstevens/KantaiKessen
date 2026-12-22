@@ -1,0 +1,20 @@
+{
+  "name": "Spearhead",
+  "class": "s-class-submarine-1931",
+  "navy": "britain",
+  "commissioned": "1944-12-21",
+  "joins": {
+    "date": "1945-07-10",
+    "base": "subic-bay",
+    "fix": "estimated"
+  },
+  "fate": {
+    "kind": "survived",
+    "how": "Sold to the Portuguese Navy"
+  },
+  "sources": [
+    "Wikipedia, \"HMS Spearhead (P263)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Vice Admiral Sir Arthur Hezlet, British and Allied Submarine Operations in World War II (the Royal Navy Submarine Museum, rnsubmusfriends.org.uk), chapter 31 and patrolgram 30, read 23 December 2026."
+  ],
+  "notes": "She is given Subic Bay on 10 July 1945, an estimate. Hezlet's chart shows her in harbour from that day. UNSURE: Hezlet's chart of patrols is drawn to the day, but where another record gives a boat's day it is as much as eight days off."
+}
