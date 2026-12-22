@@ -22,7 +22,10 @@ test("the staff's plans are listed with their reasons, and holding one moves nei
   await page.getByRole('group', { name: 'Time compression' }).getByRole('button', { name: /^8 hr/ }).click()
   const plan = panel.getByRole('listitem').filter({ hasText: /Holding the landing on/ }).first()
   await expect(plan).toBeVisible({ timeout: 60_000 })
-  await page.getByRole('button', { name: 'Stop' }).click()
+  const stop = page.getByRole('button', { name: 'Stop', exact: true })
+  await stop.click()
+  // The clock runs on, and the list with it, until the simulation says it has stopped.
+  await expect(stop).toHaveAttribute('aria-pressed', 'true')
   await expect(plan).toContainText('worth')
 
   const hold = plan.getByRole('button', { name: 'Hold' })
