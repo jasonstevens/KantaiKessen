@@ -16,7 +16,7 @@ import { flow, pourRisers, shore } from './damage/water.ts'
 
 export { type BombHit, type HitResult, type ShellHit, type TorpedoHit, applyBombHit, applyNearMiss, applyShellHit, applyStormDamage, applyTorpedoHit, bombPenetrationMm } from './damage/hits.ts'
 export { DECISION_LABELS, decide } from './damage/officer.ts'
-export { type Condition, type Context, condition, ensureDamage, modelOf, shipPosition, sinkShip, stability } from './damage/state.ts'
+export { type Condition, type Context, condition, ensureDamage, gutted, modelOf, shipPosition, sinkShip, stability } from './damage/state.ts'
 
 /** Carries a ship's flooding, fires and damage control forward by a number of seconds. */
 export function damageStep(context: Context, ship: ShipState, seconds: number): void {
@@ -44,7 +44,7 @@ export function damageStep(context: Context, ship: ShipState, seconds: number): 
 
   refresh(context, ship, model, damage)
   if (ship.sunk) return
-  officer(context, ship, shipClass, model, damage, now)
+  officer(context, ship, shipClass, model, damage, own, control)
   refresh(context, ship, model, damage)
 }
 

@@ -122,6 +122,7 @@ export const DECISION_KINDS = [
   'counterFlood',
   'floodMagazine',
   'jettisonTorpedoes',
+  'salvageParty',
 ] as const
 
 export type DecisionKind = (typeof DECISION_KINDS)[number]
@@ -161,6 +162,8 @@ export interface ShipDamage {
   fuel?: { state: 'inUse' | 'purged' | 'secured'; leakingSince?: SimTime; vapour: number; spent?: true }
   /** Armed aircraft, and weapons lying loose, where a hangar fire can reach them. */
   ordnance?: number
+  /** When one last went off. */
+  ordnanceAt?: SimTime
   /** What there is in a carrier's hangar to burn, 0 to 1: the most any bomb found there. */
   hangarLoad?: number
   /** The sprinklers in her hangar have been got on. */
@@ -175,6 +178,8 @@ export interface ShipDamage {
   systems: number[]
   /** Compartments flooded on purpose: counter-flooding and magazines. */
   deliberate: number[]
+  /** Those of them that have filled, and whose valves to the sea are shut again. */
+  shut: number[]
   parties: RepairParty[]
   /** The machinery spaces whose watch the fire above has driven out. */
   smokedOut: number[]
@@ -199,13 +204,17 @@ export interface ShipDamage {
   /** Decisions turned down, not to be put again until a time. */
   declined: { kind: DecisionKind; until: SimTime }[]
   jettisoned: boolean
+  /** Her list, trim and the water in her at the last few looks, the oldest ten minutes ago, for whether she is getting worse. */
+  readings: { time: SimTime; list: number; trimM: number; tons: number }[]
+  /** Since when her fires have been beyond what there is to fight them with. */
+  hopelessSince?: SimTime
   /** Since when a carrier's hangar has been alight from end to end. */
   ablazeSince?: SimTime
   abandoned?: SimTime
   /** Ships of her side lie alongside with hoses, pumps and power (`combat/disabled.ts`). */
   alongside?: true
-  /** A salvage party is aboard after she was abandoned: she isn't given up again for want of men. */
-  salvage?: true
+  /** Since when all but a salvage party have been off her: she is still her side's, with fewer hands. */
+  salvageParty?: SimTime
   /** When her side was last told she had been hit, and whether it has been told she is crippled. */
   toldHit?: SimTime
   toldCrippled?: boolean

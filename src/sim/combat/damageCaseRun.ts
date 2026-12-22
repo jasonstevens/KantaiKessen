@@ -2,7 +2,7 @@ import { createState, type ShipState, type SimState, type World } from '../state
 import { nextRandom } from '../core/random.ts'
 import type { TaskForce } from '../unit/taskForce.ts'
 import { fixWeather } from '../world/weather.ts'
-import { applyBombHit, applyNearMiss, applyShellHit, applyTorpedoHit, damageStep, ensureDamage, modelOf } from './damage.ts'
+import { applyBombHit, applyNearMiss, applyShellHit, applyTorpedoHit, damageStep, ensureDamage, gutted, modelOf } from './damage.ts'
 import type { CaseEvent, CaseManner, DamageCase } from './damageCases.ts'
 import { salvageable } from './disabled.ts'
 import { tableAt } from './gunnery.ts'
@@ -83,10 +83,7 @@ function mannerOf(world: World, ship: ShipState): CaseManner | undefined {
   if (how.startsWith('Blown up')) return 'blownUp'
   const damage = ship.damage
   const model = modelOf(world.data, ship.id)?.model
-  if (damage?.abandoned !== undefined && model) {
-    const decks = model.compartments.filter(c => c.level === 'deck')
-    if (decks.filter(c => (damage.burnt[c.index] as number) > 0.5).length >= decks.length / 2) return 'burned'
-  }
+  if (damage?.abandoned !== undefined && model && gutted(model, damage)) return 'burned'
   if (how.startsWith('Broken')) return 'brokeInTwo'
   if (how.startsWith('Capsized')) return 'capsized'
   if (how.startsWith('Sank by')) return 'plunged'

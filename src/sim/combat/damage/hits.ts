@@ -27,7 +27,7 @@ const PIERCED = 2
 const BLOWN_IN = 40
 const BLOWN_IN_LOW = 6
 const SHELL_HOLE_MOST_M2 = 3
-/** The chance a bomb cuts a riser of the fire main in the section it bursts in or the next, and that one bursting above the waterline blows out her side (Hornet's left an 11-foot hole). */
+/** The chance a bomb cuts a riser of the fire main in the section it bursts in or the next, and that one bursting above the waterline blows out her side (judgement). */
 const RISER_CUT = 0.5
 const SIDE_BLOWN = 1 / 3
 const SIDE_BLOWN_M2_PER_KG = 0.02
@@ -218,11 +218,11 @@ export function applyBombHit(context: Context, ship: ShipState, hit: BombHit): '
       magazineExplosion(context, ship)
       return result
     }
-    if (model.systems.some(system => system.kind === 'aviationFuel' && system.compartment === centreIndex)) openTanks(context, model, damage, control, section, 0, OPENED_BY_BOMB)
+    if (model.systems.some(system => system.kind === 'aviationFuel' && system.compartment === centreIndex)) openTanks(context, shipClass, model, damage, control, section, 0, OPENED_BY_BOMB)
   } else {
     burst(context, model, damage, deckIndex, charge)
-    // A hangar's sides stand above the hull's freeboard, where the sea doesn't reach.
-    if ((model.compartments[deckIndex] as Compartment).kind !== 'hangar' && roll(context) < SIDE_BLOWN) damage.riddled[deckIndex] = (damage.riddled[deckIndex] as number) + Math.min(SIDE_BLOWN_MOST_M2, SIDE_BLOWN_M2_PER_KG * hit.bombKg)
+    // What bursts under a flight deck does it above the hull's freeboard, where the sea doesn't reach.
+    if (!shipClass.aircraft.flightDeck && roll(context) < SIDE_BLOWN) damage.riddled[deckIndex] = (damage.riddled[deckIndex] as number) + Math.min(SIDE_BLOWN_MOST_M2, SIDE_BLOWN_M2_PER_KG * hit.bombKg)
     if (ordnance > 0 && (model.compartments[deckIndex] as Compartment).kind === 'hangar') {
       damage.fire[deckIndex] = Math.max(damage.fire[deckIndex] as number, AIRCRAFT_FIRE + AIRCRAFT_FIRE_FULL * hit.aircraft)
       note(state, damage, 'Aircraft on fire in the hangar.')
@@ -267,7 +267,7 @@ export function applyNearMiss(context: Context, ship: ShipState, bombKg: number,
     if (model.displacementTons < NEAR_SHAKES_TONS && shipClass.layout.torpedoDefenceDepthM === 0) {
       open(Math.min(model.sections - 1, Math.max(0, section + (roll(context) < 0.5 ? -1 : 1))), hole / 2)
       for (const system of model.systems) if ((model.compartments[system.compartment] as Compartment).section === section && roll(context) < NEAR_SHOCK) damage.systems[system.index] = 0
-      openTanks(context, model, damage, controlOf(context, ship, shipClass), section, 0, OPENED_BY_BOMB)
+      openTanks(context, shipClass, model, damage, controlOf(context, ship, shipClass), section, 0, OPENED_BY_BOMB)
     }
   }
   refresh(context, ship, model, damage)
@@ -423,7 +423,7 @@ export function applyTorpedoHit(context: Context, ship: ShipState, hit: TorpedoH
   }
   // The shock breaks machinery loose and cuts power well beyond the hole, less where the blast was kept out.
   shock(context, model, damage, section, opened ? 0.5 + Math.min(1, size) : 0.5)
-  openTanks(context, model, damage, controlOf(context, ship, shipClass), section, 1, OPENED_BY_TORPEDO)
+  openTanks(context, shipClass, model, damage, controlOf(context, ship, shipClass), section, 1, OPENED_BY_TORPEDO)
   const deck = deckOf(model, section)
   if (roll(context) < OPENS_UPWARDS) {
     damage.riddled[deck.index] = (damage.riddled[deck.index] as number) + 2 * size

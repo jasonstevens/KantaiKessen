@@ -23,6 +23,8 @@ const LIST_STEP = 0.02
 export const WATERPLANE = 0.7
 const WATERPLANE_INERTIA = 0.55
 const LOG_LENGTH = 40
+/** The share of a ship's company left in her as a salvage party. */
+export const SALVAGE_SHARE = 0.2
 /** The most a ship makes with her bow or stern gone (judgement). */
 const END_LOST_KNOTS = 10
 
@@ -50,6 +52,7 @@ export function ensureDamage(ship: ShipState, model: ShipModel): ShipDamage {
     heat: zeros(model.compartments.length),
     systems: model.systems.map(() => 1),
     deliberate: [],
+    shut: [],
     parties: Array.from({ length: model.parties }, (_, index) => ({ compartment: (model.compartments.find(c => c.level === 'deck' && c.section === Math.round(((index + 0.5) / model.parties) * (model.sections - 1))) as Compartment).index, strength: 1, task: 'idle' as const })),
     smokedOut: [],
     risersCut: {},
@@ -60,6 +63,7 @@ export function ensureDamage(ship: ShipState, model: ShipModel): ShipDamage {
     list: 0,
     trimM: 0,
     floodTons: 0,
+    readings: [],
     decisions: [],
     declined: [],
     jettisoned: false,
@@ -97,12 +101,12 @@ export function stability(model: ShipModel, damage: ShipDamage): { list: number;
   for (const compartment of model.compartments) {
     const water = damage.flood[compartment.index] as number
     if (water <= 0) continue
-    const weight = water * TONS_PER_M3
-    tons += weight
-    heel += weight * compartment.yM
     // A wrecked end's own weight has gone with it, which makes up for half the water there (judgement).
     const gone = compartment.section <= (damage.ends?.bow ?? -1) || compartment.section >= (damage.ends?.stern ?? Infinity)
-    pitch += weight * compartment.xM * (gone ? 0.5 : 1)
+    const weight = water * TONS_PER_M3 * (gone ? 0.5 : 1)
+    tons += weight
+    heel += weight * compartment.yM
+    pitch += weight * compartment.xM
     const full = water / compartment.floodableM3
     const { heightM } = compartment
     steadying += compartment.level === 'hold' ? weight * (model.draughtM - (full * heightM) / 2) : (-weight * full * heightM) / 2
@@ -149,6 +153,12 @@ export function stability(model: ShipModel, damage: ShipDamage): { list: number;
   // What is left of her stability for the first degree or two.
   const gmM = (model.displacementTons * model.gmM + steadying) / displacement - loose.reduce((sum, { tonsPerM2, widthM }) => sum + (tonsPerM2 * widthM ** 3) / 12, 0) / displacement
   return { list, trimM, floodTons: tons, gmM, capsizes }
+}
+
+/** Whether half of what stands above her waterline has burnt out. */
+export function gutted(model: ShipModel, damage: ShipDamage): boolean {
+  const decks = model.compartments.filter(c => c.level === 'deck')
+  return decks.filter(c => (damage.burnt[c.index] as number) > 0.5).length >= decks.length / 2
 }
 
 /** What a ship can still do. */
@@ -250,6 +260,9 @@ export function sinkShip(context: Context, ship: ShipState, how: string): void {
   if (ship.sunk) return
   const position = { ...(shipPosition(state, ship) ?? (ship.base === undefined ? undefined : world.data.bases[ship.base]?.position) ?? { lat: 0, lon: 0 }) }
   ship.sunk = { time: state.time, position, how }
+  // The men aboard go with her: all who are left, or the fifth of them who were her salvage party.
+  const crew = classOf(world.data, ship.id)?.crew ?? 0
+  if (ship.damage && ship.damage.abandoned === undefined) ship.damage.crewLost += Math.round(Math.max(0, crew - ship.damage.crewLost) * (ship.damage.salvageParty === undefined ? 1 : SALVAGE_SHARE))
   const taskForce = state.taskForces.find(candidate => candidate.id === ship.taskForceId)
   const record = shipRecord(world.data, ship.id)
   tell(state, { side: ship.side, kind: 'shipSunk', shipId: ship.id, position, detail: how, ...(taskForce && { taskForceId: taskForce.id, taskForceName: taskForce.name }) })

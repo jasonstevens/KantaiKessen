@@ -10,7 +10,7 @@ import { flagshipFor } from '../unit/admiral.ts'
 import type { DisabledChoice, DisabledShip, Side, TaskForce } from '../unit/taskForce.ts'
 import { distanceNmi } from '../world/geometry.ts'
 import { findRoute } from '../world/pathfinding.ts'
-import { condition, modelOf, shipPosition, sinkShip } from './damage.ts'
+import { condition, gutted, modelOf, shipPosition, sinkShip } from './damage.ts'
 
 /**
  * A ship disabled in battle, and what her admiral does with her (`doc/simulation/damage.md`, "Ships disabled"). Once
@@ -71,20 +71,20 @@ export function heldByDisabled(taskForce: TaskForce): boolean {
   return taskForce.disabled !== undefined && !inTow(taskForce, taskForce.disabled.shipId)
 }
 
-/** Whether men could be put back aboard a ship that was abandoned: upright, well afloat, and her fires burnt down. */
+/** Whether men could be put back aboard a ship that was abandoned: upright, well afloat, her fires burnt down, and not gutted: Akagi, Kaga and Hiryu floated for hours and were past anyone's use. */
 export function salvageable(world: World, ship: ShipState): boolean {
   const found = modelOf(world.data, ship.id)
   const damage = ship.damage
   if (!found || !damage) return false
-  return Math.abs(damage.list) < 18 && damage.floodTons < found.model.reserveTons * 0.65 && damage.fire.every(fire => fire < 0.4)
+  return Math.abs(damage.list) < 18 && damage.floodTons < found.model.reserveTons * 0.65 && damage.fire.every(fire => fire < 0.4) && !gutted(found.model, damage)
 }
 
 /** A salvage party goes back aboard: two parties, the pumps and hoses of the ships alongside. */
-function reboard(world: World, ship: ShipState, damage: ShipDamage): void {
+function reboard(state: SimState, world: World, ship: ShipState, damage: ShipDamage): void {
   const found = modelOf(world.data, ship.id)
   if (!found) return
   delete damage.abandoned
-  damage.salvage = true
+  damage.salvageParty = state.time
   damage.decisions = []
   const deck = found.model.compartments.find(compartment => compartment.level === 'deck')?.index ?? 0
   damage.parties = [0, 1].map(() => ({ compartment: deck, strength: 0.6, task: 'idle' as const }))
@@ -230,7 +230,7 @@ export function decideDisabled(state: SimState, world: World, force: TaskForce, 
   if (hull.damage.abandoned !== undefined && !salvageable(world, hull)) return TOO_FAR_GONE
   const tower = towerNear(state, world, force, hull)
   if (!tower) return NO_TOWER
-  if (hull.damage.abandoned !== undefined) reboard(world, hull, hull.damage)
+  if (hull.damage.abandoned !== undefined) reboard(state, world, hull, hull.damage)
   hull.damage.alongside = true
   if (tower.force !== force) {
     // She comes over with what she carries: with her craft and all where she was alone, else as a detachment of her force.
@@ -351,7 +351,7 @@ export function disabledShips(state: SimState, world: World): void {
     if (players) {
       if (asked.choice === 'standBy' && state.time < asked.deadline) {
         // The ships by her put a party back aboard once her fires are down.
-        if (hull.damage.abandoned !== undefined && force.shipIds.length > 1 && salvageable(world, hull)) reboard(world, hull, hull.damage)
+        if (hull.damage.abandoned !== undefined && force.shipIds.length > 1 && salvageable(world, hull)) reboard(state, world, hull, hull.damage)
         continue
       }
       if (!asked.told) {

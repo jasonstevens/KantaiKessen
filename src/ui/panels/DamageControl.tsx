@@ -40,6 +40,7 @@ const DECISION_BUTTONS: Record<DecisionKind, string> = {
   counterFlood: 'Counter-flood',
   floodMagazine: 'Flood the magazine',
   jettisonTorpedoes: 'Jettison torpedoes',
+  salvageParty: 'Take off all but a salvage party',
 }
 
 /** The groups the systems are shown in, in the order steam and power flow. One per line. */

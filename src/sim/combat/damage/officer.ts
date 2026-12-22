@@ -1,22 +1,73 @@
 import type { ShipClass } from '../../data/schema.ts'
 import { tell } from '../../detect/messages.ts'
 import type { Decision, DecisionKind, ShipDamage, ShipState } from '../../state.ts'
-import type { Position } from '../../world/geometry.ts'
+import { type Position, distanceNmi } from '../../world/geometry.ts'
+import type { DamageControl } from '../crews.ts'
 import type { Compartment, ShipModel } from '../shipModel.ts'
-import { type Condition, type Context, TONS_PER_M3, fraction, modelOf, note, shipPosition, stability } from './state.ts'
-import { needsShoring } from './water.ts'
+import { BUCKETS, waterIn } from './fire.ts'
+import { type Condition, type Context, TONS_PER_M3, fraction, gutted, modelOf, note, shipPosition, stability } from './state.ts'
+import { immersionAt, needsShoring } from './water.ts'
 
 /** The damage control officer: where the repair parties go, and what he puts to the captain (`doc/simulation/damage.md`). */
 
 /** A ship that has lost this share of her crew can no longer be fought or saved. */
 const CREW_LOST_SHARE = 0.6
-/**
- * A carrier whose hangar is alight from end to end is fought for this long before she is given up: with water on the
- * fire main, and with none. Akagi, hit at 10:26 with her main pump gone, was cleared of all but her captain and
- * fire-fighters at 13:50, and of them that night; Soryu was given up in twenty minutes.
- */
-const HANGAR_FOUGHT_SECONDS = 4 * 3600
-const HANGAR_LOST_SECONDS = 3600
+/** All but a salvage party are taken off her listing this far with no power (Yorktown at 23 degrees, Hornet at 14.5 to 18), or with so much of the water that sinks her aboard (Houston). */
+const PARTY_ONLY_LIST = 15
+const PARTY_ONLY_WATER = 0.85
+/** Or with this share of her spaces burning and nothing but buckets to fight it (Princeton at 32 to 42 minutes). */
+const PARTY_ONLY_BURNING = 0.25
+/** Weapons are going off in her hangar if one has within this long. */
+const EXPLODING_SECONDS = 600
+/** Another ship this near can take her men. */
+const TAKES_MEN_NMI = 2
+/** She is given up with this share of the water that sinks her aboard and more coming in. */
+const GOING_WATER = 0.95
+/** Fires beyond fighting are fought this long before a ship with a magazine heating is given up: Franklin's were for ten hours, Akagi's for some. */
+const FIRE_HOPELESS_SECONDS = 10800
+/** A magazine this far on the way to going up is a danger to the ship. */
+const MAGAZINE_HOT = 0.3
+/** Her state is noted this often, and compared with ten minutes before. */
+const READING_SECONDS = 300
+const READINGS = 3
+
+/** Whether a ship of her side is near enough to take men off her. */
+function consortNear({ state }: Context, ship: ShipState): boolean {
+  const at = shipPosition(state, ship)
+  return at !== undefined && state.ships.some(other => {
+    if (other === ship || other.side !== ship.side || other.sunk || other.damage?.abandoned !== undefined || other.taskForceId === undefined) return false
+    const where = shipPosition(state, other)
+    return where !== undefined && distanceNmi(at, where) <= TAKES_MEN_NMI
+  })
+}
+
+/** Why most of her men should be taken off, if they should. */
+function forSalvageParty(damage: ShipDamage, model: ShipModel, now: Condition, burning: boolean, exploding: boolean): string | undefined {
+  if (Math.abs(damage.list) >= PARTY_ONLY_LIST && now.power === 0) return `She lists ${Math.abs(damage.list).toFixed(0)}° and has no power`
+  if (damage.floodTons > model.reserveTons * PARTY_ONLY_WATER) return 'She has little buoyancy left'
+  if (burning) return 'Her fires are spreading and there is no water to fight them'
+  return exploding ? 'Bombs and torpedoes are going off in the burning hangar' : undefined
+}
+
+/** Why she should be given up, if she should: only when she is going. */
+function forAbandoning(shipClass: ShipClass, model: ShipModel, damage: ShipDamage, time: number, buckets: boolean, powerless: boolean): string | undefined {
+  const before = damage.readings[0]
+  const grown = (now: number, then: number | undefined, by: number): boolean => then !== undefined && Math.abs(now) - Math.abs(then) >= by
+  const amidships = model.compartments.find(c => c.level === 'deck' && c.section === Math.floor(model.sections / 2)) as Compartment
+  if (immersionAt(model, damage, amidships).edgeM >= model.freeboardM && grown(damage.list, before?.list, 1)) return 'Her deck edge is under and she is still going over'
+  if (damage.floodTons > model.reserveTons * GOING_WATER && grown(damage.floodTons, before?.tons, 1)) return 'She is going; nothing more can be done'
+  // Many a ship with an end gone or full settles a long way, slower and slower, and then stops.
+  const settling = before === undefined ? 0 : Math.abs(damage.trimM) - Math.abs(before.trimM)
+  if (settling > 0 && Math.abs(damage.trimM) / 2 > model.freeboardM && (Math.abs(damage.trimM) + settling / 2) / 2 > model.freeboardM + 1) return damage.trimM > 0 ? 'She is going down by the bow' : 'She is going down by the stern'
+  if (damage.salvageParty === undefined && damage.crewLost > shipClass.crew * CREW_LOST_SHARE) return 'Too few men are left to fight her or save her'
+  // A magazine that is being flooded, or that she has been asked to flood, is no reason to leave her.
+  const flooding = damage.decisions.some(decision => decision.kind === 'floodMagazine')
+  if (!flooding && damage.hopelessSince !== undefined && time - damage.hopelessSince >= FIRE_HOPELESS_SECONDS && model.compartments.some(c => c.kind === 'magazine' && !damage.deliberate.includes(c.index) && (damage.heat[c.index] as number) > MAGAZINE_HOT)) return 'Her fires can\'t be put out and are heating a magazine'
+  // Burnt out, without power and with nothing but buckets: so Akagi, Kaga, Hiryu and Soryu were left. Franklin, no less burnt, had water and was not.
+  if (buckets && powerless && damage.hopelessSince !== undefined && time - damage.hopelessSince >= FIRE_HOPELESS_SECONDS && gutted(model, damage)) return 'She is burnt out and has neither power nor water'
+  return undefined
+}
+
 function raise(context: Context, ship: ShipState, damage: ShipDamage, kind: DecisionKind, compartments: number[], reason: string, seconds: number): void {
   const { state } = context
   if (damage.decisions.some(decision => decision.kind === kind) || damage.declined.some(declined => declined.kind === kind && declined.until > state.time)) return
@@ -32,6 +83,7 @@ export const DECISION_LABELS: Record<DecisionKind, string> = {
   counterFlood: 'Counter-flood',
   floodMagazine: 'Flood the magazine',
   jettisonTorpedoes: 'Jettison torpedoes',
+  salvageParty: 'Take off all but a salvage party',
 }
 
 /** Carries out a decision, or records that the captain turned it down. */
@@ -61,13 +113,17 @@ export function decide(context: Context, ship: ShipState, decisionId: number, ac
       ship.tubes = ship.tubes?.map(() => 0)
       ship.reloads = ship.reloads?.map(() => 0)
       break
+    case 'salvageParty':
+      damage.salvageParty = state.time
+      damage.parties = damage.parties.slice(0, Math.max(2, Math.ceil(damage.parties.length / 2)))
+      break
   }
   note(state, damage, `${DECISION_LABELS[decision.kind]}: ordered.`)
   return true
 }
 
 /** The damage control officer: where the parties go, and what he puts to the captain. */
-export function officer(context: Context, ship: ShipState, shipClass: ShipClass, model: ShipModel, damage: ShipDamage, state_: Condition): void {
+export function officer(context: Context, ship: ShipState, shipClass: ShipClass, model: ShipModel, damage: ShipDamage, state_: Condition, control: DamageControl): void {
   const { state } = context
   if (damage.abandoned !== undefined) return
   // Fires first, the fiercest and those by a magazine before the rest; then the boundaries of the flooding.
@@ -104,22 +160,30 @@ export function officer(context: Context, ship: ShipState, shipClass: ShipClass,
   for (const c of model.compartments) {
     if (c.kind !== 'magazine' || damage.deliberate.includes(c.index)) continue
     // A fire next door takes hours to heat it through, and flooding every magazine she has would sink her.
-    if ((damage.fire[c.index] as number) > 0.3 || (damage.heat[c.index] as number) > 0.3) raise(context, ship, damage, 'floodMagazine', [c.index], `Fire at the magazine in section ${c.section + 1}; flooding it silences its guns and saves the ship`, 90)
+    if ((damage.fire[c.index] as number) > 0.3 || (damage.heat[c.index] as number) > MAGAZINE_HOT) raise(context, ship, damage, 'floodMagazine', [c.index], `Fire at the magazine in section ${c.section + 1}; flooding it silences its guns and saves the ship`, 90)
   }
   const tubes = (ship.tubes ?? shipClass.torpedoes.map(group => (group.placing === 'submerged' ? 0 : group.mounts * group.tubes))).reduce((sum, count) => sum + count, 0)
   if (!damage.jettisoned && tubes > 0) {
     const mounts = model.systems.filter(system => system.kind === 'torpedoMount')
     if (mounts.some(mount => (damage.fire[mount.compartment] as number) > 0.3)) raise(context, ship, damage, 'jettisonTorpedoes', [], 'Fire at the torpedo tubes; over the side with them before they cook off', 120)
   }
-  const burning = damage.fire.filter(fire => fire > 0.6).length / damage.fire.length
-  const sinking = damage.floodTons > model.reserveTons * 0.85 || Math.abs(damage.list) > 25
-  const crewGone = !damage.salvage && damage.crewLost > shipClass.crew * CREW_LOST_SHARE
-  // A carrier's hangar alight from end to end is fought for as long as there is hope of it, and then she is given up.
+  // Most of her men are taken off a ship that may be lost, and she is given up only when she is going.
+  const burning = damage.fire.filter(fire => fire > 0.6).length >= damage.fire.length * PARTY_ONLY_BURNING
+  const buckets = [0, 1, 2].every(third => waterIn(model, shipClass, damage, control, state_, third).rate <= BUCKETS)
   const hangars = model.compartments.filter(c => c.kind === 'hangar')
+  const exploding = damage.ordnanceAt !== undefined && state.time - damage.ordnanceAt < EXPLODING_SECONDS
   if (hangars.length > 0 && hangars.every(c => (damage.fire[c.index] as number) > 0.6)) damage.ablazeSince ??= state.time
   else delete damage.ablazeSince
-  const hangarAblaze = damage.ablazeSince !== undefined && state.time - damage.ablazeSince >= (state_.fireMain || damage.alongside ? HANGAR_FOUGHT_SECONDS : HANGAR_LOST_SECONDS)
-  if (sinking || crewGone || hangarAblaze || (burning > 0.5 && state_.power === 0)) raise(context, ship, damage, 'abandonShip', [], sinking ? 'She is going; nothing more can be done' : crewGone ? 'Too few men are left to fight her or save her' : hangarAblaze ? 'The hangar is ablaze from end to end and can\'t be fought' : 'Fires are out of control and there is no power to fight them', 300)
+  if ((burning && buckets) || exploding) damage.hopelessSince ??= state.time
+  else if (damage.fire.every(fire => fire < 0.3)) delete damage.hopelessSince
+  const going = forAbandoning(shipClass, model, damage, state.time, buckets, state_.power === 0)
+  const last = damage.readings.at(-1)
+  if (!last || state.time - last.time >= READING_SECONDS) damage.readings = [...damage.readings, { time: state.time, list: damage.list, trimM: damage.trimM, tons: damage.floodTons }].slice(-READINGS)
+  if (going) raise(context, ship, damage, 'abandonShip', [], going, 300)
+  else if (damage.salvageParty === undefined) {
+    const reason = forSalvageParty(damage, model, state_, burning && buckets, exploding)
+    if (reason && consortNear(context, ship)) raise(context, ship, damage, 'salvageParty', [], reason, 300)
+  }
 
   // A ship no one is conning decides as her officer recommends; a conned one's decision waits for its deadline.
   for (const decision of [...damage.decisions]) {

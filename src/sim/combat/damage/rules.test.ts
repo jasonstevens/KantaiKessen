@@ -9,6 +9,7 @@ import { damageControlOf } from '../crews.ts'
 import { openTanks } from './petrol.ts'
 import { flow } from './water.ts'
 import { work } from './girder.ts'
+import { officer } from './officer.ts'
 
 /** The rules of `doc/simulation/damage.md`, one at a time, each on one ship at sea by herself with no enemy. */
 
@@ -97,6 +98,17 @@ describe('water', () => {
 
 /** Over seeds, how many times something holds. */
 const times = (seeds: number, holds: (seed: number) => boolean): number => Array.from({ length: seeds }, (_, index) => holds(index + 1)).filter(Boolean).length
+
+describe('a magazine flooded on purpose', () => {
+  it('has its valves shut once it is full, and does not go on filling the ship through a leaking bulkhead', () => {
+    const each = hull('san-francisco')
+    const magazine = each.model.compartments.find(c => c.kind === 'magazine') as Compartment
+    each.damage.deliberate.push(magazine.index)
+    each.damage.leak[magazine.index] = 0.2
+    run(each, 4 * 3600, 60)
+    expect(each.damage.floodTons).toBeLessThan(magazine.floodableM3 * 1.1)
+  })
+})
 
 describe('a torpedo', () => {
   const strike = (each: Hull, along: number, warheadKg = 230): void => applyTorpedoHit({ state: each.state, world }, each.ship, { along, from: 'port', warheadKg })
@@ -224,7 +236,7 @@ describe('a carrier', () => {
         const each = hull('enterprise', seed)
         each.damage.fuel = { state, vapour: 0 }
         const tanks = each.model.compartments[each.model.systems.find(system => system.kind === 'aviationFuel')!.compartment] as Compartment
-        openTanks({ state: each.state, world }, each.model, each.damage, damageControlOf(world.data, 'unitedStates', TIME), tanks.section, 0, 1)
+        openTanks({ state: each.state, world }, modelOf(world.data, 'enterprise')!.shipClass, each.model, each.damage, damageControlOf(world.data, 'unitedStates', TIME), tanks.section, 0, 1)
         if (each.damage.fire.some(fire => fire > 0.5)) atOnce++
         run(each, 12 * 3600, 60)
         return each.damage.log.some(entry => entry.text === 'Petrol vapour exploded.')
@@ -236,5 +248,37 @@ describe('a carrier', () => {
     expect(secured.atOnce).toBe(0)
     expect(secured.exploded).toBeGreaterThan(20)
     expect(purged.exploded).toBeLessThan(16)
+  })
+})
+
+describe('the officer', () => {
+  /** A cruiser listing 20 degrees without power, a destroyer by her, asked about once a minute for twenty minutes with her list growing by so much each time. */
+  const asked = (growing: number, consort = true): string[] => {
+    const each = hull('san-francisco')
+    each.ship.conned = true
+    if (consort) {
+      each.state.ships.push({ id: 'farenholt', side: 'allies', fuelTons: 100, taskForceId: each.ship.taskForceId! })
+      each.state.taskForces[0]!.shipIds.push('farenholt')
+    }
+    for (const system of each.model.systems) if (system.kind === 'generator' || system.kind === 'dieselGenerator') each.damage.systems[system.index] = 0
+    const { shipClass } = modelOf(world.data, 'san-francisco')!
+    const kinds = new Set<string>()
+    for (let minute = 0; minute < 20; minute++) {
+      each.state.time += 60
+      each.damage.list = 20 + growing * minute
+      officer({ state: each.state, world }, each.ship, shipClass, each.model, each.damage, condition(shipClass, each.model, each.damage), damageControlOf(world.data, 'unitedStates', TIME))
+      for (const decision of each.damage.decisions) kinds.add(decision.kind)
+    }
+    return [...kinds]
+  }
+
+  it('asks to take off all but a salvage party from a ship listing 20 degrees and steady, and does not give her up', () => {
+    expect(asked(0)).toContain('salvageParty')
+    expect(asked(0)).not.toContain('abandonShip')
+    expect(asked(0, false)).not.toContain('salvageParty')
+  })
+
+  it('gives her up when her deck edge is under and she is still going over', () => {
+    expect(asked(1)).toContain('abandonShip')
   })
 })

@@ -136,7 +136,11 @@ export function flow(context: Context, ship: ShipState, model: ShipModel, damage
     const { index } = c
     if (c.level === 'hold') {
       if ((damage.breach[index] as number) > 0) add(index, INFLOW * (damage.breach[index] as number) * seconds)
-      if (damage.deliberate.includes(index)) add(index, (c.floodableM3 / 300) * seconds)
+      // Its valves are shut once it is full: what leaks from it after that is not made good from the sea.
+      if (damage.deliberate.includes(index) && !damage.shut.includes(index)) {
+        add(index, (c.floodableM3 / 300) * seconds)
+        if (fraction(model, damage, index) >= 0.99) damage.shut.push(index)
+      }
       continue
     }
     const riddled = damage.riddled[index] as number

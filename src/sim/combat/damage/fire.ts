@@ -2,8 +2,8 @@ import type { ShipClass } from '../../data/schema.ts'
 import type { ShipDamage, ShipState } from '../../state.ts'
 import { type DamageControl, portablePumpsOf, sizeOf } from '../crews.ts'
 import type { Compartment, CompartmentKind, ShipModel, ShipSystem } from '../shipModel.ts'
-import { petrolExplosion } from './petrol.ts'
-import { type Condition, type Context, fraction, note, roll, sinkShip, working } from './state.ts'
+import { KEEPS_OUT_MM, petrolExplosion } from './petrol.ts'
+import { type Condition, type Context, fraction, note, roll, SALVAGE_SHARE, sinkShip, working } from './state.ts'
 
 /** Fire, what explodes in it, and what a burst inside a ship does (`doc/simulation/damage.md`). */
 
@@ -52,7 +52,8 @@ export function burst(context: Context, model: ShipModel, damage: ShipDamage, in
   // Above the waterline splinters riddle the light bulkheads and the deck: how the second decks of the cruisers lost at Savo came to flood from end to end (the figure is judgement).
   if (compartment.level === 'deck') damage.leak[index] = Math.min(1, (damage.leak[index] as number) + 0.1 * Math.sqrt(chargeKg))
   else if (roll(context) < chargeKg / 25) damage.leak[index] = (damage.leak[index] as number) + 0.05 + chargeKg / 200
-  damage.crewLost += Math.round(chargeKg * (1 + 3 * roll(context)))
+  // With all but a salvage party off her there are fewer to kill.
+  damage.crewLost += Math.round(chargeKg * (1 + 3 * roll(context)) * (damage.salvageParty === undefined ? 1 : SALVAGE_SHARE))
   for (const party of damage.parties) if (party.compartment === index && roll(context) < 0.5) party.strength = Math.max(0, party.strength - 0.5)
 }
 
@@ -127,7 +128,7 @@ export function strikesTubes(context: Context, ship: ShipState, shipClass: ShipC
 /** What there is to fight a fire with in a third of the ship, against a fire main with pressure; and whether it is the ship's own water from the sea. */
 const DIESEL_PUMP_WATER = 0.7
 const PORTABLE_WATER = 0.5
-const BUCKETS = 0.15
+export const BUCKETS = 0.15
 /** Portable pumps are enough to fight a fire with above this many cubic metres a minute. */
 const PORTABLE_ENOUGH = 3
 
@@ -153,6 +154,7 @@ const MAGAZINE_HEAT_SECONDS = 14400
 /** Fire grows on what there is to burn, spreads with the heat, and dies when it has burnt it or been put out; heat reaches magazines and the torpedoes on deck. Returns false if it was the end of her. */
 export function burn(context: Context, ship: ShipState, shipClass: ShipClass, model: ShipModel, damage: ShipDamage, now: Condition, control: DamageControl, seconds: number): boolean {
   const burns = (kind: CompartmentKind): number => flammability(kind, damage) * (control.stripped && (kind === 'quarters' || kind === 'stores') ? STRIPPED : 1)
+  const armoured = shipClass.armour.deck >= KEEPS_OUT_MM
   for (const c of model.compartments) {
     const index = c.index
     let fire = damage.fire[index] as number
@@ -205,7 +207,8 @@ export function burn(context: Context, ship: ShipState, shipClass: ShipClass, mo
   for (const c of model.compartments) {
     // One the sea has got into can't go up.
     if ((c.kind !== 'magazine' && c.index !== tanks) || damage.deliberate.includes(c.index) || fraction(model, damage, c.index) > 0.6) continue
-    const fire = Math.max(damage.fire[c.index] as number, ...c.neighbours.map(n => damage.fire[n] as number))
+    // Deck armour keeps the heat of a fire over it out.
+    const fire = Math.max(damage.fire[c.index] as number, ...c.neighbours.map(n => (armoured && (model.compartments[n] as Compartment).level === 'deck' ? 0 : (damage.fire[n] as number))))
     damage.heat[c.index] = fire > 0.05 ? (damage.heat[c.index] as number) + (fire * seconds) / MAGAZINE_HEAT_SECONDS : Math.max(0, (damage.heat[c.index] as number) - seconds / MAGAZINE_HEAT_SECONDS)
     if ((damage.heat[c.index] as number) >= 1 && c.kind !== 'magazine') {
       damage.heat[c.index] = 0

@@ -180,6 +180,9 @@ function build(shipClass: ShipClass, calibreOf: (gun: string) => number): ShipMo
   // A ship with no main battery has a magazine that can destroy her only where she carries bombs or torpedoes:
   // a transport's few rounds for her deck guns are not one.
   if (!kinds.includes('magazine') && (shipClass.aircraft.carried > 0 || shipClass.torpedoes.length > 0)) kinds[Math.max(1, firstMachinery - 1)] = 'magazine'
+  // A carrier stows bombs and torpedoes at both ends of her machinery (judgement; Liscome Bay's, by her after engine room, destroyed her).
+  const afterStowage = firstMachinery + machinerySections
+  if (isCarrier(shipClass.type) && kinds[afterStowage] === 'stores') kinds[afterStowage] = 'magazine'
   kinds[sections - 1] = 'steering'
   for (let section = 0; section < sections; section++) {
     if (kinds[section] !== 'stores') continue
