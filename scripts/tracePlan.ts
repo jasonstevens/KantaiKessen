@@ -1848,6 +1848,23 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  okinoshima: {
+    // ONI 41-42's Okinoshima sheet (June 1943; public domain), page 246 of the Internet Archive's 600 dpi scans: the
+    // plan and the side view cut out in the same columns, the side view levelled, everything outside her painted out.
+    // A shaded plan.
+    file: 'okinoshima-oni-41-42-1943.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 238,
+    profile: { file: 'okinoshima-oni-41-42-1943-profile.png', waterlineLengthFt: 405, deck: 8, waterline: 860 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   omaha: {
     // Omaha's booklet of general plans of 1943 (Internet Archive, public domain): the upper deck plan, with the
     // main deck plan's stern aft of the after gun platform, in register by the bows and the stacks, each inverted
