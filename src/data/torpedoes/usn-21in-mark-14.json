@@ -2,14 +2,14 @@
   "name": "21\" Mark 14",
   "navy": "unitedStates",
   "diameterMm": 533,
-  "warheadKg": 292,
+  "warheadKg": 303,
   "settings": [
     {
       "knots": 46,
       "rangeYards": 4500
     },
     {
-      "knots": 31.5,
+      "knots": 31,
       "rangeYards": 9000
     }
   ],
@@ -29,6 +29,8 @@
     }
   ],
   "sources": [
-    "Entered from memory of NavWeaps (navweaps.com) and John Campbell, Naval Weapons of World War Two (1985), not held against them: UNSURE."
-  ]
+    "NavWeaps, \"Torpedoes of the United States of America, World War II\" (navweaps.com/Weapons/WTUS_WWII.php, read 22 December 2026): 21\" Mark 14, Mod 0 507 lb (230 kg) of TNT, Mod 3 668 lb (303 kg) of Torpex; 4,500 yards at 46 knots, 9,000 yards at 31 knots (Mod 0) or 30.5 (Mod 3).",
+    "Wikipedia, \"Mark 14 torpedo\" (read 22 December 2026): the net tests of 20 June 1942 and the Bureau of Ordnance's admission of deep running on 1 August 1942; the order of 24 June 1943 to put the magnetic exploder out of use; the first torpedoes with new contact pistols in September 1943."
+  ],
+  "notes": "The warhead is the Mod 3's, the war production, for the whole war: the Mod 0 of the first months carried 230 kg. The last fault ends with September 1943, the article giving no day."
 }

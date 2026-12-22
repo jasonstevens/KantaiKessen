@@ -5,19 +5,19 @@
   "barrelLengthCalibres": 40,
   "shells": [
     {
-      "kind": "semiArmourPiercing",
+      "kind": "highExplosive",
       "weightKg": 15.9,
-      "burstingChargeKg": 0.6,
-      "muzzleVelocityMps": 573
+      "muzzleVelocityMps": 571
     }
   ],
-  "roundsPerMinute": 10,
+  "roundsPerMinute": 13,
   "maxRange": {
     "yards": 10450,
     "elevationDegrees": 20
   },
   "published": [],
   "sources": [
-    "Entered from memory of NavWeaps (navweaps.com) and John Campbell, Naval Weapons of World War Two (1985), not held against them: UNSURE."
-  ]
+    "NavWeaps (navweaps.com/Weapons/WNBR_4-40_mk4.php, read 22 December 2026), Tony DiGiulian, \"4\"/40 (10.2 cm) QF Marks IV, XII and XXII\", after J. Campbell, Naval Weapons of World War Two: HE 35 lb, 1,873 ft/s, about 13 rounds a minute, 10,450 yards at 20 degrees; carried by the O, P, R, S, T and early A class submarines."
+  ],
+  "notes": "The page says the 35 lb shell was issued to submarines from late 1944, the 31 lb before it, but gives this gun a range only with the heavier. It lists semi-armour-piercing shell in the outfits without a weight, and no bursting charge."
 }

@@ -13,11 +13,48 @@
   ],
   "roundsPerMinute": 15,
   "maxRange": {
-    "yards": 14600,
-    "elevationDegrees": 43
+    "yards": 14590,
+    "elevationDegrees": 43.03
   },
-  "published": [],
+  "published": [
+    {
+      "rangeYards": 3000,
+      "elevationDegrees": 1.57,
+      "timeOfFlightSeconds": 4.21,
+      "angleOfFallDegrees": 2.43,
+      "strikingVelocityMps": 514
+    },
+    {
+      "rangeYards": 5000,
+      "elevationDegrees": 3.87,
+      "timeOfFlightSeconds": 8.5,
+      "angleOfFallDegrees": 6.52,
+      "strikingVelocityMps": 363
+    },
+    {
+      "rangeYards": 10000,
+      "elevationDegrees": 13.92,
+      "timeOfFlightSeconds": 25.52,
+      "angleOfFallDegrees": 27.58,
+      "strikingVelocityMps": 246
+    },
+    {
+      "rangeYards": 14000,
+      "elevationDegrees": 33.1,
+      "timeOfFlightSeconds": 48.8,
+      "angleOfFallDegrees": 54.83,
+      "strikingVelocityMps": 256
+    },
+    {
+      "rangeYards": 14590,
+      "elevationDegrees": 43.03,
+      "timeOfFlightSeconds": 59.48,
+      "angleOfFallDegrees": 63.28,
+      "strikingVelocityMps": 269
+    }
+  ],
   "sources": [
-    "Entered from memory of NavWeaps (navweaps.com) and John Campbell, Naval Weapons of World War Two (1985), not held against them: UNSURE."
-  ]
+    "NavWeaps (navweaps.com/Weapons/WNUS_3-50_mk10-22.php, read 22 December 2026), Tony DiGiulian, \"3\"/50 (7.62 cm) Marks 10, 17, 18, 19, 21 and 22\": HC and AA shell 13 lb with 0.74 lb burster, 2,700 ft/s, 15 to 20 rounds a minute; range table after BuOrd OP 1188, p. 8 (14,590 yards at 43.03 degrees)."
+  ],
+  "notes": "The American gun of usn-3in-50-mark-10, entered again for the ships built in the United States for the Royal Navy. \"Mark N\" is this file's own name for it, not one found in a source. Rate of fire is the lower published figure."
 }
