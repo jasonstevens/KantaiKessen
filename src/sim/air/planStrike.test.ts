@@ -79,6 +79,11 @@ describe('a carrier\'s deckload', () => {
       [{ squadronId: 3, count: 2 }, { squadronId: 2, count: 14 }, { squadronId: 1, count: 5 }],
     ])
   })
+
+  it('leaves behind the fighters over a full deck, and sends none off alone', () => {
+    const loads = cutDeckloads([{ squadronId: 1, count: 6, role: 'fighter' }, { squadronId: 2, count: 13, role: 'torpedoBomber' }, { squadronId: 3, count: 32, role: 'diveBomber' }], 50)
+    expect(loads).toEqual([[{ squadronId: 3, count: 32 }, { squadronId: 2, count: 13 }, { squadronId: 1, count: 3 }]])
+  })
 })
 
 describe('a carrier\'s strike', () => {

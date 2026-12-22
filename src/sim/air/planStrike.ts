@@ -42,13 +42,16 @@ export function cutDeckloads(parts: readonly Kind[], most: number, torpedoFirst 
       if (next.count <= 0) list.shift()
     }
   }
-  return Array.from({ length: loads }, (_, index) => {
+  const cut = Array.from({ length: loads }, (_, index) => {
     const load: FlightPart[] = []
     const escorts = index === loads - 1 ? total(fighters) : escort
     take(bombers, Math.max(0, most - escorts), load)
     take(fighters, escorts, load)
     return load
   }).filter(load => load.length > 0)
+  // The odd fighters over a full deck stay behind: three sent off alone at a carrier force are no strike.
+  const bombs = (load: readonly FlightPart[]): boolean => load.some(({ squadronId }) => parts.some(part => part.squadronId === squadronId && part.role !== 'fighter'))
+  return cut.some(bombs) ? cut.filter(bombs) : cut
 }
 
 /** Whether a carrier is every second one of her force, by ship id: where carriers strike as one body she sends torpedo planes first, so a wave has both kinds. */
