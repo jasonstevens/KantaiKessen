@@ -71,13 +71,17 @@ describe('a force hit by night', () => {
 
 describe('a night action', () => {
   it('goes to pieces and is broken off, though both sides could fight on', () => {
-    const state = meeting(NIGHT, { ships: ['nachi', 'haguro', 'myoko', 'ashigara'] }, { ships: ['san-francisco', 'portland', 'minneapolis', 'new-orleans'] }, 3)
-    advanceSeconds(state, world, 5400)
-    for (const taskForce of state.taskForces) expect(['retire', undefined]).toContain(taskForce.battle?.mode)
-    const last = state.messages.length
-    expect(last).toBeGreaterThan(0)
-    expect(state.salvos).toHaveLength(0)
-  })
+    // Eight seeds, for one tells little: of sixteen, fourteen are broken off inside ninety minutes and all in two and a half
+    // hours, before the damage model was rebuilt and after.
+    let brokenOff = 0
+    for (let seed = 1; seed <= 8; seed++) {
+      const state = meeting(NIGHT, { ships: ['nachi', 'haguro', 'myoko', 'ashigara'] }, { ships: ['san-francisco', 'portland', 'minneapolis', 'new-orleans'] }, 3, seed)
+      advanceSeconds(state, world, 5400)
+      expect(state.messages.length).toBeGreaterThan(0)
+      if (state.salvos.length === 0 && state.taskForces.every(({ battle }) => battle === undefined || battle.mode === 'retire')) brokenOff++
+    }
+    expect(brokenOff).toBeGreaterThanOrEqual(6)
+  }, 60_000)
 
   it('is not hurried by day, when a commander can see what he is about', () => {
     const state = meeting(DAY, { ships: ['nachi', 'haguro'] }, { ships: ['san-francisco', 'portland'] }, 10)
@@ -176,27 +180,32 @@ describe('a large torpedo', () => {
 })
 
 describe('a carrier with her hangar alight', () => {
-  it('is fought for before she is given up, for longer while there is water on the fire main', () => {
-    const heldFor = (alongside: boolean): number => {
-      const state = meeting(DAY, { ships: ['akagi'] }, { ships: ['san-francisco'] }, 200)
+  it('with no water is left to a salvage party and fought for hours before she is given up; with it, is neither', () => {
+    // Akagi's hangar burning from end to end, her pumps and all her power gone; hoses from a ship alongside, or none.
+    // By September her sisters had a diesel fire pump (`crews/`), so the day matters.
+    const fought = (alongside: boolean, seed: number) => {
+      const state = meeting(timeFromGmt(1942, 6, 4), { ships: ['akagi', 'yukikaze'] }, { ships: ['san-francisco'] }, 200, seed)
       const akagi = shipOf(state, 'akagi')
       const { model } = modelOf(world.data, 'akagi')!
       const damage = ensureDamage(akagi, model)
-      for (const system of model.systems) if (system.kind === 'pump') damage.systems[system.index] = 0
+      damage.hangarLoad = 1
+      for (const system of model.systems) if (['boiler', 'dieselGenerator', 'generator', 'pump'].includes(system.kind)) damage.systems[system.index] = 0
+      for (const c of model.compartments) if (c.kind === 'hangar') damage.fire[c.index] = 1
       if (alongside) damage.alongside = true
       const from = state.time
-      while (damage.abandoned === undefined && state.time - from < 6 * 3600) {
-        for (const c of model.compartments) if (c.kind === 'hangar') damage.fire[c.index] = 1
-        for (const c of model.compartments) if (c.kind !== 'hangar') damage.fire[c.index] = 0
-        damage.heat.fill(0)
-        damage.breach.fill(0)
+      while (damage.abandoned === undefined && !akagi.sunk && state.time - from < 6 * 3600) {
         state.time += 10
         damageStep({ state, world }, akagi, 10)
       }
-      return state.time - from
+      return { party: damage.salvageParty === undefined ? undefined : damage.salvageParty - from, held: state.time - from }
     }
-    const alone = heldFor(false)
-    expect(alone).toBeGreaterThan(1800)
-    expect(heldFor(true)).toBeGreaterThan(alone * 2)
+    for (const seed of [1, 2, 3, 4]) {
+      const alone = fought(false, seed)
+      // Hit at 10:26, most of her crew were off her at 13:50.
+      expect(alone.party).toBeGreaterThan(600)
+      expect(alone.party).toBeLessThan(3.5 * 3600)
+      expect(alone.held).toBeGreaterThan(3 * 3600)
+      expect(fought(true, seed)).toEqual({ party: undefined, held: 6 * 3600 })
+    }
   })
 })

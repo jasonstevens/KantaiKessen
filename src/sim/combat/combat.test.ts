@@ -485,10 +485,11 @@ describe('the other surface benches', () => {
   }, 60000)
 
   it('Guadalcanal, the first night: a melee that costs both sides ships', () => {
-    const { allies, japan } = spread('guadalcanalFirst', 4)
+    // Twelve seeds: thirty lose Japan over four ships each, and yet four of them can come out at one.
+    const { allies, japan } = spread('guadalcanalFirst', 12)
     expect(allies.lost).toBeGreaterThan(2)
     expect(japan.lost).toBeGreaterThan(1)
-  }, 60000)
+  }, 90000)
 
   it('Guadalcanal, the second night: destroyers lost on both sides', () => {
     // Twelve seeds: at under a ship a side, four are too few to tell the average from chance.
