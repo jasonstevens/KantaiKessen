@@ -1179,6 +1179,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         ...(taskForce.convoy && { convoy: { ...taskForce.convoy } }),
         ...(taskForce.landing && { landing: { ...taskForce.landing } }),
         ...(taskForce.intoWind && { intoWind: { ...taskForce.intoWind } }),
+        ...(taskForce.keepingClear && { keepingClear: { ...taskForce.keepingClear } }),
         ...(taskForce.disabled && { disabled: { ...taskForce.disabled }, towOffered: towOffered(state, world, taskForce) }),
         ...withFlightOps(flightOpsView(state, world, taskForce)),
       }

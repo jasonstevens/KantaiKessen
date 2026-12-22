@@ -59,9 +59,10 @@ export function isUnderWay(taskForce: TaskForce): boolean {
   return taskForce.route.length > 0 && taskForce.speedKnots > 0 && !taskForce.outOfFuel
 }
 
-/** The speed a task force is making through the water: into the wind for its carriers, along its route, or none while it lies stopped. */
+/** The speed a task force is making through the water: into the wind for its carriers, clear of the enemy, along its route, or none while it lies stopped. */
 export function knotsMade(taskForce: TaskForce): number {
   if (taskForce.intoWind && !taskForce.outOfFuel) return taskForce.intoWind.speedKnots
+  if (taskForce.keepingClear && !taskForce.outOfFuel) return taskForce.keepingClear.speedKnots
   return isUnderWay(taskForce) ? taskForce.speedKnots : 0
 }
 

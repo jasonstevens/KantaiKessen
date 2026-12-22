@@ -186,6 +186,27 @@ the south), and sends the force there and then on to where it was going. On the 
 runs that is turned away is told ("turned away from a typhoon in its path."). Forces the player commands are the
 player's to keep clear: the messages warn of each storm.
 
+### Carriers keep clear
+
+Added 23 December 2026 (`src/sim/ai/keepClear.ts`). Until then a carrier force was steered only by the carriers it
+hunted, held its course at any other enemy, and once within 50 nautical miles closed and fought with its cruisers' guns
+wherever the odds in tons allowed. Carrier commanders did the opposite. Spruance stood east on the night of 4 June
+1942: "I did not feel justified in risking a night encounter with possibly superior enemy forces" (Combat Narrative of
+Midway). Fletcher put aside a surface attack on the night of 7 May and again on the afternoon of the 8th (Combat
+Narrative of the Coral Sea). Nagumo turned north at Santa Cruz "to open range" (combinedfleet.com, Shokaku's record).
+The Americans drew off south on the evening of 24 August while two Japanese surface forces came after them (Wikipedia,
+"Battle of the Eastern Solomons"). The rule is both sides', in any battle:
+
+- **Before they meet.** A force with a carrier that fights on its own (the staff's, and the player's where the staff
+  runs it) looks an hour ahead each five minutes. If an enemy it knows of would then be within 100 nautical miles, it
+  takes the smallest turn from its way that keeps that distance, or the one that keeps most of it; within 75 it goes at
+  its best speed. Its route waits, as it does for the wind, and the force's card says why. The distance is judgement: a
+  gun action opens at 50, and the other 50 are an hour and three quarters at 30 knots.
+- **What it keeps from.** A contact seen in the last six hours with battleships, cruisers or destroyers in it, or whose
+  ships were not made out. Merchant ships alone are no danger.
+- **In a gun action** a force with a carrier not abandoned draws off, whatever the odds.
+- **Not** where it is bound to others or to a place: a landing, a convoy, an escort, troops or oil being carried.
+
 ### Carrier battles
 
 Both navies sought the other's carriers: Japan to destroy them, the Americans to meet each advance with theirs.
