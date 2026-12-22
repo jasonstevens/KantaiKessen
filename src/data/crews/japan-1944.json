@@ -1,0 +1,27 @@
+{
+  "navy": "japan",
+  "from": "1944-07-01",
+  "damageControl": {
+    "dieselFirePumps": {
+      "capital": 0,
+      "cruiser": 0,
+      "destroyer": 0
+    },
+    "fireSchooled": 0,
+    "flightDeckHours": null,
+    "fogAndFoam": true,
+    "hangarSprinklers": true,
+    "loopedFireMain": false,
+    "portablePumps": {
+      "capital": 1.4,
+      "cruiser": 0.9,
+      "destroyer": 0.45
+    },
+    "stripped": false,
+    "tanksProtected": true
+  },
+  "sources": [
+    "U.S. Naval Technical Mission to Japan, report S-06-2, \"Reports of Damage to Japanese Warships, Article 2: Yamato, Musashi, Taiho, Shinano\" (January 1946; fischer-tropsch.org, read 22 December 2026): after Taiho was lost \"all Japanese carriers were provided with large capacity fog foam systems\", and their petrol tanks were to be surrounded with reinforced concrete."
+  ],
+  "notes": "PROVISIONAL. The user accepts that Japanese damage control was bad and wants a better basis than this report's particulars (22 December 2026); one is being looked for in doc/japan-damage-control-design.md, and this entry is to be replaced by what it finds. Sourced, from the victor's account: the foam and the concrete, after Taiho. Judgement: that both date from this day, and that the foam served the hangars as sprinklers. The rest is as in 1941."
+}

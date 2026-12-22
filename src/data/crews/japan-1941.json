@@ -1,0 +1,28 @@
+{
+  "navy": "japan",
+  "from": "1941-12-07",
+  "damageControl": {
+    "dieselFirePumps": {
+      "capital": 0,
+      "cruiser": 0,
+      "destroyer": 0
+    },
+    "fireSchooled": 0,
+    "flightDeckHours": null,
+    "fogAndFoam": false,
+    "hangarSprinklers": false,
+    "loopedFireMain": false,
+    "portablePumps": {
+      "capital": 1.4,
+      "cruiser": 0.9,
+      "destroyer": 0.45
+    },
+    "stripped": false,
+    "tanksProtected": false
+  },
+  "sources": [
+    "U.S. Naval Technical Mission to Japan, report S-06-2, \"Reports of Damage to Japanese Warships, Article 2: Yamato, Musashi, Taiho, Shinano\" (January 1946; fischer-tropsch.org, read 22 December 2026): \"The Japanese did not have portable submersible pumps\"; petrol-driven pumps there were; woodwork and bedding still in Musashi in 1944.",
+    "U.S. Strategic Bombing Survey, \"Interrogations of Japanese Officials\", Nav. No. 16, Cdr Okumiya (ibiblio.org/hyperwar, read 22 December 2026): after her hits at Santa Cruz aircraft \"couldn't land on board\" Shokaku."
+  ],
+  "notes": "PROVISIONAL. The user accepts that Japanese damage control was bad and wants a better basis than this report's particulars (22 December 2026); one is being looked for in doc/japan-damage-control-design.md, and this entry is to be replaced by what it finds. Sourced, from the victor's account: no submersible pumps, and nothing stripped. That a holed flight deck waited for a yard rests on Shokaku's at Santa Cruz alone. Judgement and UNSURE, no opened source speaking of 1941: everything else, the portable pumps among it (two, four and six of 60 gallons a minute by size)."
+}

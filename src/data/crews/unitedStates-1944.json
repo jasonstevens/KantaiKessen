@@ -1,0 +1,28 @@
+{
+  "navy": "unitedStates",
+  "from": "1944-06-01",
+  "damageControl": {
+    "dieselFirePumps": {
+      "capital": 1,
+      "cruiser": 1,
+      "destroyer": 0
+    },
+    "fireSchooled": 0.9,
+    "flightDeckHours": 1.5,
+    "fogAndFoam": true,
+    "hangarSprinklers": true,
+    "loopedFireMain": true,
+    "portablePumps": {
+      "capital": 12,
+      "cruiser": 8.2,
+      "destroyer": 7.3
+    },
+    "stripped": true,
+    "tanksProtected": false
+  },
+  "sources": [
+    "Bureau of Ships, War Damage Report 50, on destroyers hit by torpedo and mine, Naval History and Heritage Command, \"War Damage Reports\" (history.navy.mil, read 22 December 2026): early in the war a destroyer's portable pumps were two of 60 gallons a minute and three electric submersibles, later three of 60, two of 500 and five submersibles.",
+    "Bureau of Ships, War Damage Report 51, on destroyers hit by gunfire, bomb and suicide aircraft, Naval History and Heritage Command, \"War Damage Reports\" (history.navy.mil, read 22 December 2026): \"inadequate fire protection in combatant ships\" in the first year; what burned taken out, fog nozzles, foam and more pumps, and the fire-fighting schools; 99% of Killen's company through them by 1944."
+  ],
+  "notes": "Sourced: a destroyer's later pumps, and the schools' reach by 1944. Judgement: the day. The rest is as in 1943."
+}

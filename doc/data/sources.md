@@ -601,6 +601,23 @@ several Allied destroyers left the Indian Ocean in 1942; and the light guns fitt
 - The figures the model puts on them (reach, burning time, star shell carried, smoke) are judgement, listed in
   `doc/simulation/engagements.md`, "The night action".
 
+## Crews (22 December 2026)
+
+- `src/data/crews/` has one file per navy and the day a change in its crews came in (`<navy>-<year>`, or
+  `<navy>-<year>-<month>` for a second change in one year). So far it holds damage control only: pumps, the fire main's
+  loops, foam and fog nozzles, hangar sprinklers, the stripping of ships, the fire-fighting schools, protected petrol
+  tanks, and how long a holed flight deck takes to mend at sea. Every navy with ships has one from the war's opening; two
+  of one navy may not start the same day (`checkData`). Each file's notes say which figures are sourced and which judged.
+- **The United States** (1941, June 1943, June 1944) is from the Bureau of Ships' war damage reports, by the number the
+  damage design gives them (`doc/damage-design.md`, section 3.1): 16 on Lexington, 29 on Quincy, Astoria and
+  Vincennes, 50 and 51 on destroyers, and its war history of Enterprise. The days the changes took effect are judgement: the
+  orders are sourced, when the fleet had what was ordered is not.
+- **Japan** (1941, July 1944) is **provisional**: the particulars, not the verdict, of the U.S. Naval Technical
+  Mission's report S-06-2 of 1946. The user wants a better basis (`doc/damage-design.md`, section 1).
+- **Every other navy** is a copy of the American entry of 1941, UNSURE throughout: no report of theirs was opened.
+- **The recorded cases** the damage model is set by and tried on are not data but a test's fixture
+  (`src/sim/combat/damageCases.ts`), each with its source's key from `doc/damage-design.md`, section 3.1.
+
 ## Paint
 
 `src/ui/chart/paint.ts`, for drawing ships from above. **All from memory, to be checked against a second source**

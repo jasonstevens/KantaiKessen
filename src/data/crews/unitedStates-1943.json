@@ -1,0 +1,29 @@
+{
+  "navy": "unitedStates",
+  "from": "1943-06-01",
+  "damageControl": {
+    "dieselFirePumps": {
+      "capital": 1,
+      "cruiser": 1,
+      "destroyer": 0
+    },
+    "fireSchooled": 0.5,
+    "flightDeckHours": 1.5,
+    "fogAndFoam": true,
+    "hangarSprinklers": true,
+    "loopedFireMain": true,
+    "portablePumps": {
+      "capital": 12,
+      "cruiser": 8.2,
+      "destroyer": 2.2
+    },
+    "stripped": true,
+    "tanksProtected": false
+  },
+  "sources": [
+    "Bureau of Ships, War Damage Report 29, on Quincy, Astoria and Vincennes, Naval History and Heritage Command, \"War Damage Reports\" (history.navy.mil, read 22 December 2026): ordered for heavy cruisers after Savo Island: a looped fire main with cross-connections, a 1,000 gallon a minute diesel fire pump forward, six petrol-driven portable pumps and twelve electric submersible ones.",
+    "Bureau of Ships, War Damage Report 51, on destroyers hit by gunfire, bomb and suicide aircraft, Naval History and Heritage Command, \"War Damage Reports\" (history.navy.mil, read 22 December 2026): \"inadequate fire protection in combatant ships\" in the first year; what burned taken out, fog nozzles, foam and more pumps, and the fire-fighting schools; 99% of Killen's company through them by 1944.",
+    "Bureau of Ships, \"USS Enterprise (CV6) War History, 7 December 1941 to 15 August 1945\", Naval History and Heritage Command, \"War Damage Reports\" (history.navy.mil, read 22 December 2026): the hangar sprinklers, and the stripping of paint and furniture."
+  ],
+  "notes": "Sourced: what was ordered after Savo Island (the loop, the diesel pump, the portable pumps) and the stripping of ships. Judgement: the day, for when the orders had been carried out was not read; half the company schooled; a capital ship's pumps; that the loop reached every type."
+}

@@ -493,6 +493,41 @@ export const nightFightingSchema = z.strictObject({
   ...sourced,
 })
 
+/** A figure by size of ship: battleships and fleet carriers; cruisers, light and escort carriers; destroyers and escorts. */
+const bySize = <Figure extends z.ZodType>(figure: Figure) => z.strictObject({ capital: figure, cruiser: figure, destroyer: figure })
+
+/**
+ * What a navy's crews could do from a day (`doc/data/README.md`). Only damage control so far (`doc/simulation/damage.md`):
+ * the training and equipment it had, each a particular thing and never one rating. A ship's is the latest of her navy's
+ * on or before the day.
+ */
+export const crewsSchema = z.strictObject({
+  navy,
+  /** The day it held from. */
+  from: date,
+  damageControl: z.strictObject({
+    /** Fire pumps with their own diesel engines, by size of ship. */
+    dieselFirePumps: bySize(z.number().int().min(0)),
+    /** The share of a ship's company taught at a fire-fighting school, 0 to 1. */
+    fireSchooled: z.number().min(0).max(1),
+    /** Hours to make a holed flight deck fit to fly from at sea; null where it was left for a yard. */
+    flightDeckHours: z.number().positive().nullable(),
+    /** Fog nozzles and foam at the repair stations in quantity. */
+    fogAndFoam: z.boolean(),
+    /** Sprinklers and water curtains in carriers' hangars. */
+    hangarSprinklers: z.boolean(),
+    /** A fire main in loops with cross-connections: a cut riser is shut off and the rest keeps its pressure. */
+    loopedFireMain: z.boolean(),
+    /** What her portable pumps move together, in cubic metres a minute, by size of ship. */
+    portablePumps: bySize(z.number().min(0)),
+    /** Paint, linoleum, wooden furniture and loose bedding taken out of ships. */
+    stripped: z.boolean(),
+    /** Petrol tanks walled in with concrete or water. */
+    tanksProtected: z.boolean(),
+  }),
+  ...sourced,
+})
+
 /**
  * How a navy's carriers worked their aircraft from a day (`doc/simulation/air.md`): their searches, their strikes and
  * their patrols. A navy's practice on a day is its latest entry on or before it.
@@ -946,6 +981,7 @@ export type ShipRecord = z.infer<typeof shipSchema>
 export type Sensor = z.infer<typeof sensorSchema>
 export type Base = z.infer<typeof baseSchema>
 export type Craft = z.infer<typeof craftSchema>
+export type Crews = z.infer<typeof crewsSchema>
 export type Flotilla = z.infer<typeof flotillaSchema>
 export type GroundUnit = z.infer<typeof groundUnitSchema>
 export type Merchant = z.infer<typeof merchantSchema>
@@ -967,6 +1003,7 @@ export interface GameData {
   bases: Record<string, Base>
   classes: Record<string, ShipClass>
   craft: Record<string, Craft>
+  crews: Record<string, Crews>
   flotillas: Record<string, Flotilla>
   groundUnits: Record<string, GroundUnit>
   guns: Record<string, Gun>
@@ -992,6 +1029,7 @@ export const DATA_KINDS = {
   bases: baseSchema,
   classes: classSchema,
   craft: craftSchema,
+  crews: crewsSchema,
   flotillas: flotillaSchema,
   groundUnits: groundUnitSchema,
   guns: gunSchema,
