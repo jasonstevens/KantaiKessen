@@ -1,5 +1,5 @@
 import { timeOfDate } from '../data/check.ts'
-import type { Aircraft, ShipType } from '../data/schema.ts'
+import type { ShipType } from '../data/schema.ts'
 import type { Contact } from '../detect/contacts.ts'
 import { tell } from '../detect/messages.ts'
 import type { SimState, World } from '../state.ts'
@@ -8,8 +8,10 @@ import type { Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, bearingDegrees, distanceNmi } from '../world/geometry.ts'
 import { type Light, lightAt, sunAltitude } from '../world/sky.ts'
 import { strikeAim } from './aim.ts'
+import { type Watcher, snooperCaught } from './direction.ts'
 import { deckOf, deckSeconds, hasCarriers, planFlight, rolesOf, strikePace } from './flights.ts'
-import { type HomeInfo, airOrderOf, available, cannotOperate, chance, flightCount, homeFields, homeInfo, homeKey, isAirborne, lose, partsOf, roll, staffRuns } from './squadrons.ts'
+import { type HomeInfo, type Ready, airOrderOf, chance, flightCount, homeFields, homeInfo, homeKey, isAirborne, lose, partsOf, readyAt, roll, staffRuns } from './squadrons.ts'
+import { type SearchGroup, gatherSearches, localDays, planSearch } from './search.ts'
 import type { Flight, FlightPart, Home, Squadron } from './types.ts'
 
 /** Lookouts make out aircraft this far off by day, and this far at night. */
@@ -19,8 +21,6 @@ const SIGHT_AIRCRAFT_NIGHT_NMI = 3
 const FORMATION_RADAR = 1.4
 /** The staff flies fighters over a home with the enemy's aircraft or ships this near. */
 const CAP_THREAT_NMI = 300
-/** A home searches each morning only with the enemy's bases or forces this near. */
-const SEARCH_FRONT_NMI = 1200
 /** The staff strikes on a report no older than this. */
 const STRIKE_REPORT_SECONDS = 3 * 3600
 /** The share of a base's ready aircraft that fly its daily raid on an airfield. */
@@ -76,7 +76,7 @@ function airRadarNmi(world: World, shipId: string, time: number): number {
 
 /** Each side finds the other's aircraft: by radar where it has it, else when lookouts see them. */
 export function detectFlights(state: SimState, world: World): void {
-  const watchers: { side: Side; position: Position; radarNmi: number; taskForceId?: number; taskForceName?: string; baseId?: string }[] = []
+  const watchers: Watcher[] = []
   for (const taskForce of state.taskForces) {
     let radarNmi = 0
     for (const id of taskForce.shipIds) radarNmi = Math.max(radarNmi, airRadarNmi(world, id, state.time))
@@ -109,18 +109,12 @@ export function detectFlights(state: SimState, world: World): void {
       // A fighter patrol overhead goes after a snooper it can reach.
       if (flight.mission === 'search' && nmi < 30) {
         const patrol = state.flights.find(other => other.side === watcher.side && other.mission === 'cap' && other.phase === 'onStation' && distanceNmi(other.position, watcher.position) < 5)
-        if (patrol && roll(state) < Math.min(0.5, 0.04 * flightCount(patrol))) lose(state, flight, flight.parts.map((_, index) => index), 1)
+        if (patrol && roll(state) < snooperCaught(state, world, watcher, patrol, flight)) lose(state, flight, flight.parts.map((_, index) => index), 1)
       }
       break
     }
   }
   state.flights = state.flights.filter(flight => flightCount(flight) > 0)
-}
-
-interface Ready {
-  squadron: Squadron
-  aircraft: Aircraft
-  count: number
 }
 
 /** Every squadron by its home, for one pass of the staff. */
@@ -133,16 +127,6 @@ function squadronsByHome(state: SimState): Map<string, Squadron[]> {
     else byHome.set(key, [squadron])
   }
   return byHome
-}
-
-/** A home's squadrons with aircraft free now that it can fly. */
-function readyAt(state: SimState, world: World, info: HomeInfo, squadrons: Squadron[]): Ready[] {
-  return squadrons.flatMap(squadron => {
-    if (squadron.strength <= 0) return []
-    const aircraft = world.data.aircraft[squadron.aircraft]
-    const count = available(state, squadron)
-    return aircraft && count > 0 && !cannotOperate(state, world, info, aircraft) ? [{ squadron, aircraft, count }] : []
-  })
 }
 
 /** Keeps each home's standing fighter patrol up by day: as one flight comes down, the next goes up. */
@@ -174,11 +158,6 @@ function setCap(state: SimState, home: Home, cap: number): void {
   const order = state.airOrders.find(candidate => homeKey(candidate.home) === key)
   if (order) order.cap = cap
   else if (cap > 0) state.airOrders.push({ home: { ...home }, cap })
-}
-
-/** The local day at a longitude, counted from the epoch. */
-function localDay(time: number, lon: number): number {
-  return Math.floor((time + (lon / 15) * 3600) / 86400)
 }
 
 /** What a contact is worth striking: its ships by type where they are known, by count where they aren't. */
@@ -237,7 +216,7 @@ function aimedStrike(state: SimState, world: World, info: HomeInfo, ready: Ready
 /** The staff's air operations for one home: a morning search, fighters overhead when the enemy is near, and strikes. */
 function runHome(state: SimState, world: World, home: Home, info: HomeInfo, squadrons: Squadron[], light: Light, contacts: Contact[], enemyFields: Position[]): void {
   const key = homeKey(home)
-  const day = localDay(state.time, info.position.lon)
+  const day = Math.floor(localDays(state.time, info.position.lon))
   const ready = readyAt(state, world, info, squadrons)
   const ours = state.flights.filter(flight => homeKey(flight.home) === key)
 
@@ -326,44 +305,10 @@ function runHome(state: SimState, world: World, home: Home, info: HomeInfo, squa
   }
 }
 
-/** The morning search of a task force or a base: its scouts fan out all round, each ship's over its own part of the circle. */
-function morningSearch(state: SimState, world: World, key: string, homes: { home: Home; info: HomeInfo; squadrons: Squadron[] }[], at: Position, enemy: Position[]): void {
-  // A force at sea searches again after noon, as carriers did: one that came up during the forenoon has not yet looked round it.
-  const local = (state.time + (at.lon / 15) * 3600) / 86400
-  const afternoon = local - Math.floor(local) >= 0.5 && !homes.some(each => each.info.kind === 'base')
-  const day = localDay(state.time, at.lon) + (afternoon ? 0.5 : 0)
-  if (state.airDays[key] === day || lightAt(state.time, at).level !== 'day' || sunAltitude(state.time + (afternoon ? 4 : 6) * 3600, at) <= 0) return
-  if (!enemy.some(position => Math.abs(position.lat - at.lat) < 25 && distanceNmi(position, at) < SEARCH_FRONT_NMI)) return
-  // Flying boats and floatplanes first; a carrier's own scouts only where there are too few of those.
-  const scouts: { home: Home; ready: Ready; count: number }[] = []
-  let total = 0
-  // Enough that the legs at the far end lie about a hundred miles apart: fewer leave gaps a fleet can pass through.
-  const want = homes.some(each => each.info.kind === 'base') ? 22 : 12
-  for (const roles of [['flyingBoat', 'floatplane'], ['levelBomber', 'diveBomber', 'torpedoBomber']]) {
-    for (const { home, info, squadrons } of homes) {
-      for (const ready of readyAt(state, world, info, squadrons)) {
-        if (!roles.includes(ready.aircraft.role) || total >= want || ready.aircraft.radiusNmi < 150) continue
-        const count = Math.min(want - total, ready.count, info.kind === 'base' ? 22 : 4)
-        scouts.push({ home, ready, count })
-        total += count
-      }
-    }
-    if (total >= 4) break
-  }
-  if (total === 0) return
-  state.airDays[key] = day
-  let from = 0
-  for (const scout of scouts) {
-    const width = (360 * scout.count) / total
-    planFlight(state, world, scout.ready.squadron.side, { mission: 'search', parts: [{ squadronId: scout.ready.squadron.id, count: scout.count }], search: { fromBearing: from, toBearing: (from + width) % 360, rangeNmi: Math.min(scout.ready.aircraft.radiusNmi, scout.ready.aircraft.role === 'flyingBoat' ? 600 : 300) }, staff: true })
-    from += width
-  }
-}
-
 /** The staff of each side runs the air operations left to it. */
 export function airStaff(state: SimState, world: World): void {
   const byHome = squadronsByHome(state)
-  const byForce = new Map<string, { at: Position; homes: { home: Home; info: HomeInfo; squadrons: Squadron[] }[] }>()
+  const byForce = new Map<string, SearchGroup>()
   const contacts: Record<Side, Contact[]> = { allies: [], japan: [] }
   for (const contact of state.contacts) contacts[contact.side].push(contact)
   const fields: Record<Side, Position[]> = { allies: [], japan: [] }
@@ -380,21 +325,20 @@ export function airStaff(state: SimState, world: World): void {
     const info = homeInfo(state, world, home)
     if (!info || (info.kind !== 'base' && !info.taskForce) || !staffRuns(state, home, info.side)) continue
     const other: Side = info.side === 'allies' ? 'japan' : 'allies'
-    // By night the staff only brings its fighters down.
+    // By night the staff only brings its fighters down; its searches go at first light, before the sun is up.
     const light = lightAt(state.time, info.position)
-    if (light.level !== 'day') {
-      setCap(state, home, 0)
-      continue
-    }
-    runHome(state, world, home, info, squadrons, light, contacts[info.side], fields[other])
+    if (light.level === 'day') runHome(state, world, home, info, squadrons, light, contacts[info.side], fields[other])
+    else setCap(state, home, 0)
+    if (light.level === 'night') continue
     const key = info.kind === 'base' ? `search:base:${info.base.id}` : `search:tf:${info.taskForce?.id}`
-    const group = byForce.get(key) ?? { at: info.position, homes: [] }
+    const group = byForce.get(key) ?? { keys: [key], at: info.position, carriers: false, homes: [] }
     group.homes.push({ home, info, squadrons })
+    if (info.kind === 'carrier') group.carriers = true
     byForce.set(key, group)
   }
-  for (const [key, group] of byForce) {
+  for (const group of gatherSearches([...byForce.values()])) {
     const side = (group.homes[0] as { info: HomeInfo }).info.side
-    morningSearch(state, world, key, group.homes, group.at, presence[side === 'allies' ? 'japan' : 'allies'])
+    planSearch(state, world, group, contacts[side], presence[side === 'allies' ? 'japan' : 'allies'])
   }
 }
 
@@ -402,7 +346,7 @@ export function airStaff(state: SimState, world: World): void {
 export function shadow(state: SimState, flight: Flight, taskForceId: number, seconds: number): void {
   // On her way out or her way home: a scout that comes on a force on the homeward leg stays with it while her fuel lasts.
   if (flight.mission !== 'search' || flight.shadowing || flight.shadowDone || (flight.phase !== 'outbound' && flight.phase !== 'returning')) return
-  flight.shadowing = { taskForceId, until: state.time + seconds }
+  flight.shadowing = { taskForceId, since: state.time, until: state.time + seconds }
   flight.phase = 'outbound'
   flight.waypoints = []
 }

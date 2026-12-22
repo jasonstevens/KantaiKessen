@@ -500,7 +500,7 @@ describe('objectives for air strikes', () => {
     state.human = 'japan'
     state.squadrons.push({ id: state.nextId++, side: 'allies', name: 'VB-10', aircraft: 'sbd-3', home: { shipId: 'enterprise' }, strength: 18, experience: 'trained', servicing: [] })
     flag(state, 'kinkaid', 'enterprise', { objectives })
-    const report = (taskForce: TaskForce, types: Record<string, number>) => ({ id: state.nextId++, side: 'allies' as const, taskForceId: taskForce.id, level: 'identified' as const, by: 'aircraft' as const, firstSeen: morning, lastSeen: morning, held: true, position: { ...taskForce.position }, estimate: { count: Object.values(types).reduce((sum, count) => sum + count, 0), types } })
+    const report = (taskForce: TaskForce, types: Record<string, number>) => ({ id: state.nextId++, side: 'allies' as const, taskForceId: taskForce.id, level: 'identified' as const, by: 'aircraft' as const, firstSeen: morning, lastSeen: morning, held: true, position: { ...taskForce.position }, heading: taskForce.heading, speedKnots: taskForce.speedKnots, estimate: { count: Object.values(types).reduce((sum, count) => sum + count, 0), types } })
     state.contacts.push(report(forceNamed(state, 'Carriers'), { fleetCarrier: 1, heavyCruiser: 1 }), report(forceNamed(state, 'Convoy'), { transport: 3, destroyer: 1 }))
     airStaff(state, world)
     const strike = state.flights.find(flight => flight.mission === 'strike')

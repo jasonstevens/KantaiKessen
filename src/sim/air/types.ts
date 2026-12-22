@@ -106,14 +106,30 @@ export interface Flight {
   /** Its hunt is over and it has gone back for a force it passed: if that is gone too, it goes home. */
   lastLook?: true
   /** A search to be split into its aircraft once formed up: the sector's edges in degrees true and how far out. */
-  search?: { fromBearing: number; toBearing: number; rangeNmi: number }
+  search?: {
+    fromBearing: number
+    toBearing: number
+    rangeNmi: number
+    /** The lines to fly, where they are not spread evenly over the sector; the degrees between neighbours; and the aircraft on each (1 unless given). */
+    bearings?: number[]
+    apart?: number
+    perLine?: number
+  }
   /**
-   * One aircraft of a search, once it has been split: the search it was split from (that flight's id), its sector and
+   * The aircraft of one line of a search, once it has been split: the search it was split from (that flight's id), its sector and
    * range, and the bearing of its own leg out. Only for the chart: nothing in the war reads it.
    */
   sector?: { search: number; fromBearing: number; toBearing: number; rangeNmi: number; bearing: number }
   /** A search aircraft holding a task force in sight until a time. */
-  shadowing?: { taskForceId: number; until: SimTime }
+  shadowing?: {
+    taskForceId: number
+    since: SimTime
+    until: SimTime
+    /** It has closed to make out her ships, and stands off again. */
+    closed?: true
+  }
+  /** The bomb each of a search's aircraft carries in place of its type's usual load, where its navy's scouts went armed. */
+  bombKg?: number
   /** She has held a force as long as she could and is going home: she takes up no other. */
   shadowDone?: true
   /** A transfer's new home, until it has formed up and taken it as its own. */

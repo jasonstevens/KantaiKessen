@@ -279,7 +279,7 @@ export function runSection(state: SimState, world: World, raid: Flight, section:
       continue
     }
     // A dive bomber or a pattern lands one of its bombs, or none; the rest fall wide, and one now and then close alongside.
-    const bombKg = aircraft.bombs?.kg ?? 100
+    const bombKg = raid.bombKg ?? aircraft.bombs?.kg ?? 100
     if (roll(state) < Math.min(0.9, each * (level ? drops : 1))) {
       const carrier = target.shipClass.aircraft.flightDeck !== undefined
       const aboard = carrier ? aircraftAboard(state, target.ship.id, target.ship.side) : 0

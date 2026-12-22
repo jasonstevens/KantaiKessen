@@ -34,7 +34,7 @@ export interface SearchView {
   rangeNmi: number
   /** Its aircraft, ordered or still in the air. */
   aircraft: number
-  /** The bearing of each aircraft's leg out, in degrees true. */
+  /** The bearing of each line out, in degrees true: one for each aircraft, or each pair where they fly in pairs. */
   legs: number[]
   /** How far out its aircraft have got so far: 0 until they are off, its range once they have reached the end of their legs out. */
   reachedNmi: number
@@ -83,8 +83,9 @@ export function searchViews(state: SimState, world: World, side: Side): SearchVi
       const outbound = flight.phase === 'outbound' && flight.waypoints.length >= 2
       search.reachedNmi = Math.max(search.reachedNmi, outbound ? Math.min(sector.rangeNmi, distanceNmi(info.position, flight.position)) : sector.rangeNmi)
     } else {
-      // Not yet split: its legs as they will be flown, evenly across the sector.
-      for (let index = 0; index < count; index++) search.legs.push((sector.fromBearing + (width / count) * (index + 0.5)) % 360)
+      // Not yet split: its legs as they will be flown.
+      const lines = Math.ceil(count / (flight.search?.perLine ?? 1))
+      for (let index = 0; index < lines; index++) search.legs.push(flight.search?.bearings?.[index] ?? (sector.fromBearing + (width / lines) * (index + 0.5)) % 360)
     }
   }
   return [...searches.values()].map(search => ({ ...search, legs: search.legs.toSorted((a, b) => a - b) })).sort((a, b) => a.id - b.id)

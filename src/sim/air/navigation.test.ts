@@ -175,8 +175,8 @@ describe('a strike on its way out', () => {
     expect(strike.attack).toBeUndefined()
     until(state, () => strike.phase === 'onStation', 1)
     expect(distanceNmi(strike.position, destination(SEA, 0, 150))).toBeLessThan(1)
-    // Fuel for some fifty minutes of hunting before it must go home.
-    strike.enduranceEnds = state.time + 8400
+    // Fuel for some three quarters of an hour of hunting before it must go home.
+    strike.enduranceEnds = state.time + 9600
     until(state, () => strike.attack !== undefined || !state.flights.includes(strike), 9)
     expect(strike.attack?.taskForceId).toBe(enemyForce.id)
   })

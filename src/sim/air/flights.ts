@@ -52,6 +52,13 @@ const LAST_LOOK_RESERVE_SECONDS = 600
  * strike armed on her report to reach it, as the scouts of 1942 held theirs.
  */
 export const SHADOW_SECONDS = 4 * 3600
+/** What it closes to once, to make out her ships, course and speed; and what it then stands off at, both shares of its sight (judgement: a flying boat held Task Force 17 "from a distance of 20 or 25 miles" at Coral Sea). */
+const SHADOW_CLOSE = 0.4
+const SHADOW_STAND_OFF = 0.7
+/** Armed scouts hold a carrier force this long, to send its course and speed, before they attack her (judgement). */
+const AMPLIFY_SECONDS = 1200
+/** The longest leg a search aircraft flies across to its way home, where few aircraft leave wide gaps (judgement). */
+const CROSS_LEG_MOST_NMI = 120
 /** Aircraft out of fuel in the landing circle are lost after this long. */
 const DITCH_AFTER_SECONDS = 1200
 
@@ -157,6 +164,8 @@ export interface FlightPlan {
   parts: FlightPart[]
   target?: FlightTarget
   search?: NonNullable<Flight['search']>
+  /** The bomb a search's aircraft carry, where they go armed. */
+  bombKg?: number
   /** A transfer's new home. */
   transferTo?: Home
   staff?: boolean
@@ -214,9 +223,10 @@ export function planFlight(state: SimState, world: World, side: Side, plan: Flig
     heading: 0,
     knots,
     waypoints: [],
-    armed: plan.mission === 'strike' || plan.mission === 'baseAttack',
+    armed: plan.mission === 'strike' || plan.mission === 'baseAttack' || plan.bombKg !== undefined,
+    ...(plan.bombKg !== undefined && { bombKg: plan.bombKg }),
     ...(plan.target && { target: { ...plan.target, position: { ...plan.target.position } } }),
-    ...(plan.search && { search: { ...plan.search } }),
+    ...(plan.search && { search: { ...plan.search, ...(plan.search.bearings && { bearings: [...plan.search.bearings] }) } }),
     ...(to && plan.transferTo && { transferTo: { ...plan.transferTo } }),
     ...(plan.staff && { staff: true }),
   }
@@ -261,27 +271,32 @@ function fly(flight: Flight, to: Position, seconds: number): boolean {
   return false
 }
 
-/** Splits a search into its aircraft, each on its own leg out, across and back. */
+/** Splits a search into its lines, each flown out, across half the way to the next line on its left, and home between the two. */
 function fanOut(state: SimState, flight: Flight, from: Position): void {
   const search = flight.search
   const part = flight.parts[0]
   if (!search || !part) return
+  const perLine = search.perLine ?? 1
+  const lines = Math.ceil(part.count / perLine)
   const width = ((search.toBearing - search.fromBearing + 360) % 360) || 360
-  const each = width / part.count
-  const across = Math.min(120, 2 * search.rangeNmi * Math.sin((each * Math.PI) / 360))
-  for (let index = 0; index < part.count; index++) {
-    const bearing = (search.fromBearing + each * (index + 0.5)) % 360
+  const each = search.apart ?? width / lines
+  const across = Math.min(CROSS_LEG_MOST_NMI, search.rangeNmi * Math.sin((each * Math.PI) / 360))
+  let left = part.count
+  for (let index = 0; index < lines; index++) {
+    const bearing = search.bearings?.[index] ?? (search.fromBearing + (width / lines) * (index + 0.5)) % 360
     const out = destination(from, bearing, search.rangeNmi)
     const { search: _search, ...rest } = flight
+    const count = Math.min(perLine, left)
+    left -= count
     state.flights.push({
       ...rest,
       id: state.nextId++,
       home: { ...flight.home },
-      parts: [{ squadronId: part.squadronId, count: 1 }],
+      parts: [{ squadronId: part.squadronId, count }],
       phase: 'outbound',
       position: { ...from },
       heading: bearing,
-      waypoints: [out, destination(out, (bearing + 90 + each / 2) % 360, across)],
+      waypoints: [out, destination(out, (bearing + 270) % 360, across)],
       sector: { search: flight.id, fromBearing: search.fromBearing, toBearing: search.toBearing, rangeNmi: search.rangeNmi, bearing },
     })
   }
@@ -436,6 +451,34 @@ function turnHome(flight: Flight): void {
   delete flight.shadowing
 }
 
+/**
+ * A scout holds a force in sight: it closes once to make out what is there, then stands off. One that went armed goes
+ * for a carrier once it has sent her course and speed.
+ */
+function holdContact(state: SimState, world: World, flight: Flight, shadowing: NonNullable<Flight['shadowing']>, seconds: number): void {
+  const shadowed = state.taskForces.find(taskForce => taskForce.id === shadowing.taskForceId)
+  if (!shadowed || state.time >= shadowing.until) {
+    flight.shadowDone = true
+    turnHome(flight)
+    return
+  }
+  if (flight.armed && state.time - shadowing.since >= AMPLIFY_SECONDS && withDeck(world, shadowed)) {
+    approach(state, world, flight, shadowed.position)
+    if (fly(flight, shadowed.position, seconds) || distanceNmi(flight.position, shadowed.position) < ATTACK_NMI) {
+      flight.shadowDone = true
+      beginAttack(state, world, flight, shadowed)
+    }
+    return
+  }
+  const nmi = distanceNmi(flight.position, shadowed.position)
+  const sight = airSightNmi(state, flight.position)
+  if (!shadowing.closed) {
+    // Until her side has her ships made out (`detect/contacts.ts`).
+    if (nmi > sight * SHADOW_CLOSE) fly(flight, shadowed.position, seconds)
+  } else if (nmi > sight * SHADOW_STAND_OFF) fly(flight, shadowed.position, seconds)
+  else if (nmi < sight * SHADOW_STAND_OFF * 0.9) fly(flight, destination(shadowed.position, nmi > 0 ? bearingDegrees(shadowed.position, flight.position) : 0, sight * SHADOW_STAND_OFF), seconds)
+}
+
 /** Carries one flight forward. */
 function stepFlight(state: SimState, world: World, flight: Flight, seconds: number): void {
   const info = homeInfo(state, world, flight.home)
@@ -581,12 +624,7 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
       }
       if (flight.mission === 'search') {
         if (flight.shadowing) {
-          const shadowed = state.taskForces.find(taskForce => taskForce.id === flight.shadowing?.taskForceId)
-          if (!shadowed || state.time >= flight.shadowing.until) {
-            flight.shadowDone = true
-            turnHome(flight)
-          }
-          else if (distanceNmi(flight.position, shadowed.position) > airSightNmi(state, flight.position) * 0.4) fly(flight, shadowed.position, seconds)
+          holdContact(state, world, flight, flight.shadowing, seconds)
           return
         }
         const next = flight.waypoints[0]

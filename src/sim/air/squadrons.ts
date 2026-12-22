@@ -232,3 +232,20 @@ export function chance(state: SimState, value: number): number {
   const whole = Math.floor(value)
   return whole + (roll(state) < value - whole ? 1 : 0)
 }
+
+/** A squadron with aircraft free to be sent now, and how many. */
+export interface Ready {
+  squadron: Squadron
+  aircraft: Aircraft
+  count: number
+}
+
+/** A home's squadrons with aircraft free now that it can fly. */
+export function readyAt(state: SimState, world: World, info: HomeInfo, squadrons: readonly Squadron[]): Ready[] {
+  return squadrons.flatMap(squadron => {
+    if (squadron.strength <= 0) return []
+    const aircraft = world.data.aircraft[squadron.aircraft]
+    const count = available(state, squadron)
+    return aircraft && count > 0 && !cannotOperate(state, world, info, aircraft) ? [{ squadron, aircraft, count }] : []
+  })
+}

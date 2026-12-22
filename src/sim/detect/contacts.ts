@@ -252,6 +252,8 @@ export function detect(state: SimState, world: World): void {
         else if (regained) tell(state, { side, kind: 'contactSighted', contactId: contact.id, position: reported, estimate: contact.estimate, by: sighting.by })
       }
       if (sighting.level !== 'detected') {
+        // Her ships made out, her course and speed told: the scouts that hold her stand off again (`air/flights.ts`).
+        for (const flight of state.flights) if (flight.side === side && flight.shadowing?.taskForceId === target.id) flight.shadowing.closed = true
         contact.heading = target.heading
         contact.speedKnots = knotsMade(target)
       }

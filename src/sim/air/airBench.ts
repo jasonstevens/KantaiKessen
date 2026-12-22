@@ -109,13 +109,23 @@ export const AIR_BENCHES: Record<string, AirBench> = {
     // Dawn east of the Solomons (GMT+11).
     time: timeFromGmt(1942, 8, 23, 19, 0),
     hours: 20,
+    // Worked back to 06:00 from the Combat Narrative's fixes: Ryujo's force at 09:35 at 04°40' S, 161°15' E on course
+    // 180°, 281 miles from the American carriers; their course made good of 347°; and two large carriers at 15:00
+    // bearing 340°, 198 miles off. The speeds made good are judgement. Enterprise's force is run back from the
+    // American carriers' own fix at 08:00 (09°06' S, 162°51' E), since it loses way here, as it did, turning into the
+    // wind for its searches: it was at 08°56' S, 163°03' E at 13:15. (Until 22 December 2026 the big carriers opened
+    // 250 miles off and closing at 35 knots, and the fleets were at point-blank by noon.)
     forces: [
-      { side: 'japan', name: 'Carrier Striking Force', position: { lat: -5.3, lon: 162.6 }, heading: 150, speedKnots: 20, ships: ['shokaku', 'zuikaku', 'hiei', 'kirishima', 'kumano', 'suzuya', 'chikuma', 'nagara', 'akigumo', 'yugumo', 'makigumo', 'kazagumo', 'hatsukaze', 'akizuki'] },
-      { side: 'japan', name: 'Detached Force', position: { lat: -6.2, lon: 161.4 }, heading: 180, speedKnots: 22, ships: ['ryujo', 'tone', 'amatsukaze', 'tokitsukaze'] },
-      { side: 'allies', name: 'Task Force 11', position: { lat: -9.5, lon: 162.9 }, heading: 0, speedKnots: 15, ships: ['saratoga', 'minneapolis', 'new-orleans', 'australia', 'hobart', 'phelps', 'farragut', 'worden', 'macdonough', 'dale'] },
-      { side: 'allies', name: 'Task Force 16', position: { lat: -9.55, lon: 163.05 }, heading: 0, speedKnots: 15, ships: ['enterprise', 'north-carolina', 'portland', 'atlanta', 'balch', 'maury', 'benham', 'ellet', 'grayson', 'monssen'] },
+      { side: 'japan', name: 'Carrier Striking Force', position: { lat: -2.95, lon: 160.9 }, heading: 170, speedKnots: 15, ships: ['shokaku', 'zuikaku', 'hiei', 'kirishima', 'kumano', 'suzuya', 'chikuma', 'nagara', 'akigumo', 'yugumo', 'makigumo', 'kazagumo', 'hatsukaze', 'akizuki'] },
+      { side: 'japan', name: 'Detached Force', position: { lat: -3.83, lon: 161.25 }, heading: 180, speedKnots: 14, ships: ['ryujo', 'tone', 'amatsukaze', 'tokitsukaze'] },
+      { side: 'allies', name: 'Task Force 11', position: { lat: -9.73, lon: 162.77 }, heading: 347, speedKnots: 10, ships: ['saratoga', 'minneapolis', 'new-orleans', 'australia', 'hobart', 'phelps', 'farragut', 'worden', 'macdonough', 'dale'] },
+      { side: 'allies', name: 'Task Force 16', position: { lat: -9.42, lon: 162.93 }, heading: 347, speedKnots: 10, ships: ['enterprise', 'north-carolina', 'portland', 'atlanta', 'balch', 'maury', 'benham', 'ellet', 'grayson', 'monssen'] },
     ],
     bases: [{ id: 'guadalcanal', side: 'allies' }, { id: 'rabaul', side: 'japan' }],
+    // The transports of the day before, last seen north of Guadalcanal by a flying boat at 13:00 (the report reached
+    // Saratoga at 01:00), toward which the dawn search went, 290° to 070°. They are not in the bench: Ryujo's force,
+    // on the same bearing, stands for them.
+    known: [{ side: 'allies', force: 'Detached Force', hoursOld: 17 }],
     groups: [
       { home: { shipId: 'shokaku' }, side: 'japan', squadrons: [['Shokaku fighter unit', 'a6m2', 27, V], ['Shokaku bomber unit', 'd3a1', 27, V], ['Shokaku attack unit', 'b5n2', 18, V]] },
       { home: { shipId: 'zuikaku' }, side: 'japan', squadrons: [['Zuikaku fighter unit', 'a6m2', 27, V], ['Zuikaku bomber unit', 'd3a1', 27, V], ['Zuikaku attack unit', 'b5n2', 18, V]] },
@@ -178,6 +188,9 @@ export const AIR_BENCHES: Record<string, AirBench> = {
       { home: { shipId: 'hornet' }, side: 'allies', squadrons: [['VF-72', 'f4f-4', 36, T], ['VB-8', 'sbd-3', 18, T], ['VS-8', 'sbd-3', 18, T], ['VT-6', 'tbf-1', 15, T]] },
       { home: { baseId: 'espiritu-santo' }, side: 'allies', squadrons: [['VP-11', 'pby-5', 12, T], ['11th Bombardment Group', 'b-17e', 12, T]] },
     ],
+    // At 01:11 a patrol plane reported "the enemy" by its position alone, with no course, speed or make-up, toward
+    // which Enterprise's dawn search went (Combat Narrative: The Battle of Santa Cruz Islands).
+    known: [{ side: 'allies', force: 'Carrier Group', hoursOld: 5 }],
     opening: [],
   },
 }
