@@ -583,6 +583,8 @@ export const airPracticeSchema = z.strictObject({
     armedIn: z.enum(['deck', 'hangar']),
     /** Aircraft that go with a strike only to find its target, one out on each side, and not to attack; none where a navy sent none. */
     contactAircraft: z.number().int().min(0),
+    /** Whether carriers hold their torpedo planes back from ships until their dive bombers have been at them. */
+    torpedoesHeldBack: z.boolean(),
   }),
   patrol: z.strictObject({
     /** The height a fighter patrol stands at, in feet. */
