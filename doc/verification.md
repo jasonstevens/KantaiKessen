@@ -19,6 +19,41 @@
 `src/sim/combat/combat.test.ts` holds each to broad brackets. A bench's forces can be made to steer the tracks
 they steered on the day (`track`), firing as they can, and be set as caught unready (`surprised`).
 
+### After the damage model was rebuilt (22 December 2026)
+
+Every bench at 30 seeds, on main as the branch left it (63fa7681) and with `doc/damage-design.md` built (steps 1 to 11).
+They are a check on the model: nothing in it was set by them.
+
+| Bench | Allies sunk, before and after | Japan sunk, before and after | Crippled at the end, Allies and Japan, before | After | Recorded sunk, Allies and Japan |
+| --- | --- | --- | --- | --- | --- |
+| Savo Island | 3.00, 4.40 | 0.57, 1.10 | 0.70, 0.07 | 0.47, 0.23 | 4, 0 |
+| Java Sea | 2.47, 2.17 | 0.67, 0.57 | 0.17, 0.03 | 0.93, 0.47 | 5 (one mined), 0 |
+| Guadalcanal, first night | 6.77, 7.00 | 3.23, 4.37 | 0.17, 0.23 | 1.33, 0.47 | 5, 2 (and Hiei next day) |
+| Guadalcanal, second night | 1.07, 1.17 | 2.33, 2.47 | 0.17, 0.17 | 0.10, 0.83 | 3, 2 |
+| Cape Esperance | 0.23, 0.17 | 2.67, 3.33 | 0.03, 0.20 | 0.17, 0.57 | 1, 2 |
+| Surigao Strait | 1.27, 1.67 | 6.87, 6.93 | 0.17, 0.00 | 1.20, 0.03 | 0, 6 of 7 |
+
+| Air bench | Allied carriers sunk or abandoned, before and after | Japan's | Unable to fly, Allies and Japan, before | After | Recorded, Allies and Japan |
+| --- | --- | --- | --- | --- | --- |
+| Midway | 0.20, 0.20 | 3.53, 3.60 | 0.00, 0.30 | 0.00, 0.33 | 0 (Yorktown crippled), 4 |
+| Santa Cruz | 1.17, 1.30 | 0.27, 0.07 | 0.10, 0.20 | 0.07, 0.80 | 1, 0 (two bombed out of action) |
+| Coral Sea, 7 May | 0.03, 0.10 | 0.80, 0.80 | 0.03, 0.13 | 0.20, 0.17 | 0, 1 |
+| Eastern Solomons | 0.00, 0.00 | 0.60, 0.40 | 0.00, 0.17 | 0.00, 0.30 | 0, 1 |
+
+- **Towards the record:** Savo's four cruisers (Vincennes is lost in 33% of seeds, from 7%, and Quincy in 77%, from
+  63%); more ships left crippled, not sunk, in most of the night actions; Shokaku and Zuikaku bombed out of action at Santa Cruz and
+  not lost (Shokaku was lost in 13% of seeds, now in none; Zuikaku 13%, now 3%); Midway unmoved.
+- **Away from it:** Chicago is lost at Savo in 53% of seeds, from 33%, where the design looked for under 20%, though
+  her recorded torpedo at the bow never loses her: it is the bench's other hits that do. Yunagi and Patterson, both of which came
+  home, are lost in 77% and 67%. Japan loses one ship more at Guadalcanal's first night and two thirds of one at Cape Esperance, where it already lost too many.
+- **Battleships in the air benches.** Hiei and Kirishima are sunk at Santa Cruz in 43% and 47% of seeds (27% and 17%
+  before), and Haruna and Kirishima at Midway in about a third (13% and 20%). None was lost there. A fault that made it 77% was found and mended
+  (`doc/damage-design.md`, section 13); seven bombs alone now sink one in 3%. What is left has not been looked into.
+- **Eastern Solomons' Allied aircraft:** 7 a seed before and after. Its test asks for more than 10 over five seeds, which
+  main met by chance and this branch doesn't (9.4).
+- **The helm test** (`air/action.test.ts`) asks that holding a course cost 1.4 times the hits of dodging. At 300 trials it is 1.38 on
+  main and 1.37 here; its own 60 trials passed on main and give 1.38 here. Neither test was changed.
+
 ### Surface battles, second round, as they stand (22 December 2026)
 
 The same 24 seeds before and after the second round, both on the classes, guns and torpedoes from sources. "Lost" and
@@ -209,6 +244,56 @@ As the model stood before the damage design was built (22 December 2026), 60 see
 | its American ships | 21 | 0.238 | 0.33 | 0.33 |
 | its Japanese ships | 11 | 0.430 | 0.29 | 0.22 |
 
+As it stands with the design built (steps 1 to 11, 22 December 2026), 200 seeds:
+
+| | Cases | Loss score | Time score | Manner score | To reach |
+| --- | --- | --- | --- | --- | --- |
+| Fitting set | 66 | 0.155 | 0.50 | 0.63 | 0.12, 0.6, 0.6 |
+| its American ships | 39 | 0.157 | 0.40 | 0.50 | |
+| its Japanese ships | 27 | 0.153 | 0.57 | 0.77 | |
+| Held-out set | 32 | 0.149 | 0.50 | 0.57 | 0.17, 0.5, 0.5 |
+| its American ships | 21 | 0.164 | 0.44 | 0.50 | |
+| its Japanese ships | 11 | 0.122 | 0.57 | 0.67 | |
+
+At 60 seeds, as the first table: fitting 0.158, 0.54, 0.63; held out 0.150, 0.50, 0.52.
+
+- **The held-out set meets its bounds**, and does no worse than the set the model was fitted to.
+- **The fitting set misses two of its three**: loss (0.155 for 0.12) and time (0.50 for 0.6). Nothing was moved outside the
+  grounds the design gives it to close the gap.
+- **Ships it gets wrong more often than not.** Fitting: lost here and saved in the record, Atlanta (100%), Hornet (77%),
+  Minneapolis and San Francisco (56%); saved here and lost in the record, Kinugasa, Suzuya and Princeton (never lost), Juneau (1%),
+  Chitose and Yorktown's torpedoes (5%), Zuiho off Engano (28%), Aaron Ward (39%). Held out: Wasp (never lost), Natori (16%), Northampton
+  (26%), Preston (37%), Sims (38%), Hammann (39%); Selfridge lost (60%).
+- **The bounds on single ships** hold but for one. Chicago at Savo and Portland are never lost, New Orleans in 9%,
+  Chevalier 9%, Benham never, Akizuki 24%; North Carolina never blows up; Franklin off Japan is abandoned in 17%; Shokaku at Santa Cruz is never lost.
+  **Missed:** ten 1,000-pound bombs on a carrier of Shokaku's class with nothing aboard were to lose her in more than half, and
+  never do, in 24 seeds. She burns out and steams home. Nor do they when her hangar is full: she lies stopped and
+  burnt out with a salvage party aboard. There is no such case in the record; four sank Hiryu, whose deck was thinner.
+
+**The ledger of both navies** (`doc/japan-damage-control-design.md`, sections 7 and 9), a further check that nothing was
+fitted to: its events by the same machinery, 30 seeds each. The script was a throwaway and is not in the repository.
+Weapons and places are the ledger's where it gives them and the builder's reading where it doesn't.
+
+| | Recorded lost | Model | Bound | With the two navies' crews exchanged |
+| --- | --- | --- | --- | --- |
+| A1. Japanese cruisers of 6,500 tons and more, one or two torpedoes | 2 of 10 (20%) | 14% | 5 to 35% | 8% |
+| A2. American cruisers, one or two | 2 of 18 (11%) | 7% | 3 to 25% | 8% |
+| A3. Japanese cruisers under 5,500 tons, one or two | 7 of 12 (58%) | 37% | 35 to 80% | 36% |
+| B. Three torpedoes or more, Japan and the United States | 11 of 11, 2 of 2 | 98%, 98% | 85% or more | 97%, 100% |
+| C. A destroyer, one torpedo anywhere: Fubuki, Kagero | 71% | 73%, 68 to 69% | 55 to 85% | 72 to 73%, 68% |
+| C. The same: Benson, Fletcher | 69 to 77% | **31 to 32%, 42 to 48%** | 55 to 85% | 32 to 33%, 44 to 49% |
+| D. Japanese carriers, one or two | 5 of 12 (42%) | **24%** | 25 to 60% | 27% |
+| D. American carriers, one or two | 2 of 7 (29%) | **6%** | 10 to 50% | 7% |
+| E. All cruiser events, Japan | 25 of 38 (66%) | **54%** | 55 to 75% | 52% |
+| E. All cruiser events, United States | 7 of 23 (30%) | 27% | 20 to 40% | 28% |
+
+- **In bold, outside its bound.** American destroyers live through a torpedo amidships too often: their boiler and engine
+  rooms alternate, which in the model leaves too much of the girder and too few rooms flooded together. Carriers are lost too seldom, and those that are capsize, where
+  most in the record went by petrol or stowed explosives.
+- **Exchanging the crews moves nothing by more than six points**, so the gap between the navies' cruisers here comes from the hits
+  and the ships, as the record says it did, and not from Japan's `crews/` entries.
+- Two torpedoes "aft" or "amidships" are put a tenth of her length apart. Put at one frame, as they first were by mistake, they
+  break nearly every such ship in two: A1 28%, A3 43%, D 33% and E 60% for Japan.
 ## Air benches as run
 
 `node scripts/airBench.ts [bench] [seeds] [--log]` puts a carrier battle's forces and air groups where they were
@@ -642,6 +727,19 @@ Where the runs still depart:
   spring of 1942. Seeds 2 and 3 end within 25 points of history.
 - A war takes nine to twelve minutes to play, up from five to seven: more of it is spent in action. The time is
   measured, not a target (`CLAUDE.md`).
+
+### After the damage model was rebuilt (22 December 2026)
+
+One pair of wars, 200 days from 8 June 1942, seed 1, both sides the staff's, before and after. One pair says little about
+how a war goes; it shows how ships go down.
+
+| | Before | After | History |
+| --- | --- | --- | --- |
+| Allied battleships, fleet carriers, heavy cruisers, light cruisers, destroyers lost | 4, 4, 10, 14, 53 | 3, 4, 4, 12, 47 | 0, 2, 5, 2, 17 |
+| Japanese battleships, heavy cruisers, light cruisers, destroyers lost | 4, 4, 6, 42 | 1, 3, 4, 34 | 2, 3, 2, 16 |
+| Ships of cruiser size and up blown up, both sides | 10 | 2 | |
+| Task forces at sea on the last day | 165 | 145 | |
+| Japan against history on the last day | 28 | 14 | 0 |
 
 ### With the staff's fleets (22 December 2026)
 
