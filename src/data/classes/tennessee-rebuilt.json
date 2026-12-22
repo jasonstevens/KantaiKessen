@@ -4,31 +4,31 @@
   "type": "battleship",
   "asOf": "1943-05-07",
   "displacement": {
-    "standardTons": 34800,
-    "fullLoadTons": 40300
+    "standardTons": 34858,
+    "fullLoadTons": 40354
   },
   "dimensions": {
     "lengthM": 190.2,
     "beamM": 34.8,
-    "draughtM": 9.2
+    "draughtM": 10.4
   },
   "machinery": {
-    "shaftHorsepower": 28600,
+    "shaftHorsepower": 30000,
     "shafts": 4,
     "boilers": 8,
-    "maxSpeedKnots": 20.5
+    "maxSpeedKnots": 20.8
   },
   "fuel": {
-    "tons": 4656,
-    "enduranceNmi": 20500,
-    "atKnots": 10
+    "tons": 4758,
+    "enduranceNmi": 9680,
+    "atKnots": 14.8
   },
   "armour": {
     "belt": 343,
-    "deck": 127,
+    "deck": 165,
     "turretFace": 457,
     "barbette": 330,
-    "conningTower": 406
+    "conningTower": 127
   },
   "layout": {
     "boilerRooms": 8,
@@ -42,7 +42,7 @@
       "name": "1",
       "gun": "usn-14in-50-mark-7",
       "barrels": 3,
-      "station": 0.21,
+      "station": 0.272,
       "side": "centre",
       "superfiring": false,
       "maxElevationDegrees": 30,
@@ -52,7 +52,7 @@
       "name": "2",
       "gun": "usn-14in-50-mark-7",
       "barrels": 3,
-      "station": 0.29,
+      "station": 0.342,
       "side": "centre",
       "superfiring": true,
       "maxElevationDegrees": 30,
@@ -62,7 +62,7 @@
       "name": "3",
       "gun": "usn-14in-50-mark-7",
       "barrels": 3,
-      "station": 0.69,
+      "station": 0.708,
       "side": "centre",
       "superfiring": true,
       "maxElevationDegrees": 30,
@@ -72,7 +72,7 @@
       "name": "4",
       "gun": "usn-14in-50-mark-7",
       "barrels": 3,
-      "station": 0.77,
+      "station": 0.781,
       "side": "centre",
       "superfiring": false,
       "maxElevationDegrees": 30,
@@ -105,12 +105,16 @@
   "torpedoes": [],
   "aircraft": {
     "carried": 3,
-    "catapults": 2,
+    "catapults": 1,
     "floatplane": "os2u-3"
   },
-  "crew": 2200,
+  "crew": 2243,
   "sources": [
-    "Made from classes/tennessee.json with the changes of the rebuild, from memory of the ships' standard histories; not held against a source in this session."
+    "Wikipedia, \"USS Tennessee (BB-43)\", \"Tennessee-class battleship\" (read 22 December 2026): after the rebuilding 34,858 tons (design) and 40,345 full; belt to 13.5 in, main armoured deck 3.5 in with 3 in added over the magazines and 2 in elsewhere, turret faces 18 in, barbettes 13 in; the heavy conning tower gone for a smaller one taken from a Brooklyn-class cruiser; new bulges; ten quadruple 40 mm and 43 single 20 mm; three floatplanes; 114 officers and 2,129 men; four torpedo bulkheads; each boiler in a room of its own, two turbine rooms.",
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 1, NAVSHIPS 250-010 (15 April 1945; shipscribe.com/pubs/SDB1945v1.pdf, read 22 December 2026), pp. 18-23: Tennessee 624 ft by 114 ft, 34 ft at most, 40,354 tons full, 20.8 knots on trial at 39,500 tons, 30,000 shp, sixteen 5 in/38, ten quadruple 40 mm, one catapult.",
+    "Navy Department, War Service Fuel Consumption of U.S. Naval Surface Vessels, FTP 218 (1 September 1945; ibiblio.org/hyperwar/USN/ref/Fuel/, read 22 December 2026), BB43: 9,680 nmi at 14.8 knots on 4,758 tons of oil, as steamed in the war.",
+    "Wikipedia, \"Brooklyn-class cruiser\" (read 22 December 2026): conning tower 5 in.",
+    "Made from classes/tennessee.json for what the rebuilding did not change."
   ],
-  "notes": "UNSURE: her state after the rebuild is from memory, with no source open: the guns and their numbers, the displacement and the speed are as remembered."
+  "notes": "The deck is the main armoured deck over the magazines; over the machinery it was 5.5 in. The three floatplanes with one catapult are from two sources. INFERRED: the 6.5 m of side protection is tennessee.json's 5.3 m (as remembered from Friedman) and about half the 2.5 m a side by which her beam grew; no source read gives the depth. Turret stations are measured from the plan traced for the class (art/plans/README.md)."
 }

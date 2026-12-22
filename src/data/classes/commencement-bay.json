@@ -4,24 +4,24 @@
   "type": "escortCarrier",
   "asOf": "1944-11-27",
   "displacement": {
-    "standardTons": 11373,
+    "standardTons": 10900,
     "fullLoadTons": 24275
   },
   "dimensions": {
     "lengthM": 169.9,
     "beamM": 22.9,
-    "draughtM": 8.5
+    "draughtM": 9.8
   },
   "machinery": {
     "shaftHorsepower": 16000,
     "shafts": 2,
     "boilers": 4,
-    "maxSpeedKnots": 19
+    "maxSpeedKnots": 19.1
   },
   "fuel": {
-    "tons": 3134,
-    "enduranceNmi": 8320,
-    "atKnots": 15
+    "tons": 1782,
+    "enduranceNmi": 9350,
+    "atKnots": 14.8
   },
   "armour": {
     "belt": 0,
@@ -81,8 +81,9 @@
   },
   "crew": 1066,
   "sources": [
-    "Wikipedia, \"Commencement Bay-class escort carrier\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia, \"Commencement Bay-class escort carrier\" (read 22 December 2026): 10,900 tons standard; two 5 in, three quadruple and twelve twin 40 mm, twenty 20 mm; 34 aircraft; 1,066 men.",
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 1, NAVSHIPS 250-010 (15 April 1945; shipscribe.com/pubs/SDB1945v1.pdf, read 22 December 2026), pp. 82-87, 98-101: 557 ft 1 in by 75 ft, 32 ft at most, 24,275 tons full, 19.1 knots on trial, 16,000 shp on two shafts, four boilers; the same guns; two catapults.",
+    "Navy Department, War Service Fuel Consumption of U.S. Naval Surface Vessels, FTP 218 (1 September 1945; ibiblio.org/hyperwar/USN/ref/Fuel/, read 22 December 2026), CVE105 class: 9,350 nmi at 14.8 knots on 1,782 tons of oil, as steamed in the war."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "UNSURE, not found: two boiler and two engine rooms on the unit system, and the flight deck's size."
 }

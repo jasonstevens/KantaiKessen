@@ -20,18 +20,29 @@
   "wake": "visible",
   "faults": [
     {
-      "fault": "Ran deeper than set"
+      "fault": "Ran deeper than set",
+      "effect": "deep",
+      "until": "1943-08-01"
     },
     {
       "fault": "Mark 6 magnetic exploder fired early or not at all",
+      "effect": "early",
       "until": "1943-06-24"
+    },
+    {
+      "fault": "Contact exploder failed on a square hit",
+      "effect": "contactSquare",
+      "until": "1943-11-01"
     }
   ],
   "sources": [
     "NavWeaps (navweaps.com), Tony DiGiulian, \"United States of America Torpedoes of World War II\" (WTUS_WWII.php), Mark 15: in service 1935 in destroyers and the Atlanta-class cruisers; Mod 0 3,438 lb with 494 lb of TNT; 6,000 yards at 45 knots, 10,000 at 33.5 and 15,000 at 26.5; wet-heater steam turbine.",
     "Wikipedia, \"Mark 15 torpedo\": the same faults as the submarines' Mark 14 for the first twenty months of the war: the Mark 6 exploder, which usually caused duds, and running deeper than set.",
     "Wikipedia, \"Mark 6 exploder\": the Pacific Fleet ordered the magnetic feature switched off on 24 June 1943.",
-    "John Campbell, Naval Weapons of World War Two (1985), United States torpedoes, which NavWeaps follows."
+    "John Campbell, Naval Weapons of World War Two (1985), United States torpedoes, which NavWeaps follows.",
+    "Wikipedia, \"Mark 14 torpedo\" (read 22 December 2026), for the exploder and the depth-keeping the two shared: set for 10 feet, a torpedo pierced the net at 25 feet on 20 June 1942, and the average was 11 feet deeper than set; in the drop tests that followed 31 August 1943, 70% of contact exploders failed on a square hit, and half as many on a glancing one; the skippers put early explosions at 10%, the Bureau at 2%.",
+    "Wikipedia, \"Mark 15 torpedo\" (read 22 December 2026): a tendency to run deeper than set, the Mark 6 exploder's duds, and faults \"not completely fixed until November 1943\".",
+    "United States Naval Administration in World War II, Bureau of Ordnance, ch. 6 (ibiblio.org/hyperwar, read 22 December 2026): the Mark 6 armed after 450 yards; the Mark 15's deep running, \"accentuated\" by the exploder; its first Forest Park torpedoes, proved in the early summer of 1943, with \"depth failure consistent\"."
   ],
-  "notes": "The standard surface-ship torpedo of December 1941, given as the Mod 0 with the 494 lb warhead; the Mod 3 of later in the war carried 801 lb at shorter ranges. A wet-heater steam torpedo, so its track showed. No date was found for the cure of its deep running (the Mark 14's was acknowledged in August 1942), so that fault is left open; the date for the exploder is the Pacific Fleet's order to switch off its magnetic feature."
+  "notes": "The standard surface-ship torpedo of December 1941, given as the Mod 0 with the 494 lb warhead; the Mod 3 of later in the war carried 801 lb at shorter ranges. A wet-heater steam torpedo, so its track showed. No date was found for the cure of its deep running. It is ended on 1 August 1943, the builder's judgement: destroyers' torpedoes ran true at Vella Gulf five days later, after a summer of proving. The magnetic exploder's date is the Pacific Fleet's order to switch it off, and the contact exploder's the month the article gives."
 }

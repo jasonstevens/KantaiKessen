@@ -1,10 +1,12 @@
 {
   "navy": "netherlands",
   "from": "1941-12-07",
+  "radarPlot": false,
   "searchlights": "always",
   "starShell": "always",
+  "torpedoesFirst": false,
   "sources": [
-    "The builder's judgement: no account of the Royal Netherlands Navy's own night doctrine was to hand. Its ships fought the Java Sea beside the Royal Navy's in the ABDA force (Roskill, vol. II, 1956), and are given the Royal Navy's entry (britain-1941)."
+    "Office of Naval Intelligence, Combat Narratives, \"The Java Sea Campaign\" (1943; ibiblio.org/hyperwar, read 22 December 2026), Badung Strait, the night of 19 to 20 February 1942: De Ruyter and Java, leading, lit two enemy ships with their searchlights and opened fire at once; the destroyers astern saw searchlights and star shells."
   ],
-  "notes": "Judgement, not record."
+  "notes": "Read for this entry. Whose the star shells were is not said, and no account of the navy's written night doctrine was found; that it used both is the builder's reading."
 }

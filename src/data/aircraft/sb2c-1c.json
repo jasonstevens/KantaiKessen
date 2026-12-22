@@ -8,10 +8,10 @@
     "sbd-5"
   ],
   "crew": 2,
-  "cruiseKnots": 137,
+  "cruiseKnots": 141,
   "maxKnots": 244,
-  "rangeNmi": 960,
-  "radiusNmi": 275,
+  "rangeNmi": 934,
+  "radiusNmi": 235,
   "bombs": {
     "kg": 454,
     "count": 2
@@ -27,7 +27,7 @@
   "selfSealingTanks": true,
   "airCombat": 2,
   "sources": [
-    "Figures as remembered from G. Swanborough and P. M. Bowers, United States Navy Aircraft since 1911 and United States Military Aircraft since 1909; not held against the book in this session."
+    "US Navy, Bureau of Aeronautics, SB2C-1 Airplane Characteristics and Performance, 1 September 1943: web.archive.org/web/2016id_/http://www.alternatewars.com/SAC/SB2C-1_Helldiver_ACP_-_1_September_1943.pdf"
   ],
-  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't. \"from\" is when it reached units in this theatre, to the month, also from memory."
+  "notes": "UNSURE, still from memory: the day it entered service. Radius: printed in the source for this load. \"airCombat\" is judged."
 }

@@ -10,7 +10,7 @@
   "dimensions": {
     "lengthM": 95,
     "beamM": 8.3,
-    "draughtM": 5.2
+    "draughtM": 5.1
   },
   "machinery": {
     "shaftHorsepower": 5400,
@@ -20,7 +20,7 @@
     "diesel": true
   },
   "fuel": {
-    "tons": 380,
+    "tons": 369,
     "enduranceNmi": 11000,
     "atKnots": 10
   },
@@ -76,8 +76,8 @@
     "testDepthM": 91
   },
   "sources": [
-    "Wikipedia, \"Gato-class submarine\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia, \"Gato-class submarine\", \"Template:Fleet-boat-armament-3-inch\" (read 22 December 2026): 1,525 tons surfaced and 2,424 submerged; 5,400 shp, four diesels; 21 knots, 9 submerged; 11,000 nmi at 10 knots; 48 hours at 2 knots submerged; 300 ft; ten tubes, 24 torpedoes, one 3 in/50; 60 men.",
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 1, NAVSHIPS 250-010 (15 April 1945; shipscribe.com/pubs/SDB1945v1.pdf, read 22 December 2026), pp. 266-337: Gato 311 ft 9 in by 27 ft 3 in, 16 ft 10 in at most; 1,525 tons and 2,415 submerged; 20.25 knots designed; 116,000 gallons."
   ],
-  "notes": "Displacement is surfaced and submerged; the deck gun is listed with her batteries. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "Later boats and refits had bigger guns and 80 men. The oil is every tank filled, at 314 gallons to the ton as in FTP 218. UNSURE, not found: the engine rooms."
 }

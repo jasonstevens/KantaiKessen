@@ -8,7 +8,7 @@
   "cruiseKnots": 100,
   "maxKnots": 162,
   "rangeNmi": 485,
-  "radiusNmi": 200,
+  "radiusNmi": 150,
   "bombs": {
     "kg": 30,
     "count": 2
@@ -24,8 +24,7 @@
   "selfSealingTanks": false,
   "airCombat": 1,
   "sources": [
-    "Figures as remembered from R. J. Francillon, Japanese Aircraft of the Pacific War (1970); not held against the book in this session.",
-    "Wikipedia, \"Nakajima E8N\", specifications (E8N2), and the works it cites: maximum speed, cruising speed and range held against it on 5 December 2026."
+    "J. P. J. Matsuura, \"E8N\", Imperial Japanese Navy aircraft pages, technical data (credited there to R. J. Francillon, Japanese Aircraft of the Pacific War, 1979): combinedfleet.com/ijna/e8n.htm"
   ],
-  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't. Checked: the maximum speed, cruising speed and range agree with the published table. The radius, loads and ratings remain from memory."
+  "notes": "UNSURE, still from memory: the day it entered service, armour and tank protection. Radius: three-tenths of its range (485), but not under the 150 the sim asks of a scout. \"airCombat\" is judged."
 }

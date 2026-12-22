@@ -10,13 +10,13 @@
   "dimensions": {
     "lengthM": 92.6,
     "beamM": 11.4,
-    "draughtM": 4.1
+    "draughtM": 4.2
   },
   "machinery": {
     "shaftHorsepower": 5500,
     "shafts": 2,
     "boilers": 2,
-    "maxSpeedKnots": 20
+    "maxSpeedKnots": 20.3
   },
   "fuel": {
     "tons": 760,
@@ -42,7 +42,7 @@
       "name": "1",
       "gun": "usn-3in-50-mark-10",
       "barrels": 1,
-      "station": 0.14,
+      "station": 0.127,
       "side": "centre",
       "superfiring": false,
       "maxElevationDegrees": 85
@@ -51,7 +51,7 @@
       "name": "2",
       "gun": "usn-3in-50-mark-10",
       "barrels": 1,
-      "station": 0.22,
+      "station": 0.231,
       "side": "centre",
       "superfiring": true,
       "maxElevationDegrees": 85
@@ -60,7 +60,7 @@
       "name": "3",
       "gun": "usn-3in-50-mark-10",
       "barrels": 1,
-      "station": 0.85,
+      "station": 0.753,
       "side": "centre",
       "superfiring": false,
       "maxElevationDegrees": 85
@@ -89,8 +89,7 @@
   },
   "crew": 190,
   "sources": [
-    "Wikipedia, \"Tacoma-class frigate\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia, \"Tacoma-class frigate\", \"Template:Tacoma class frigate armament\" (read 22 December 2026): 1,430 tons light and 2,415 full; 303 ft 11 in by 37 ft 6 in, 13 ft 8 in; 5,500 ihp, two boilers, 20.3 knots; three 3 in/50, two twin 40 mm, nine 20 mm; 190 men."
   ],
-  "notes": "A patrol frigate, with reciprocating engines. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "A patrol frigate, with reciprocating engines. The light displacement stands for standard. UNSURE, not found: 760 tons of oil, 9,500 nmi at 12 knots, and the engine and boiler rooms. Turret stations are measured from the plan traced for the class (art/plans/README.md)."
 }

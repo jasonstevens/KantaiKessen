@@ -47,9 +47,9 @@
       "antiAircraft": true
     },
     {
-      "gun": "rn-40mm-56-bofors",
+      "gun": "rn-20mm-70-oerlikon",
       "mounts": 16,
-      "barrels": 1,
+      "barrels": 2,
       "placing": "sides",
       "antiAircraft": true
     }
@@ -65,10 +65,9 @@
       "hangarDecks": 1
     }
   },
-  "crew": 1300,
+  "crew": 1050,
   "sources": [
-    "Wikipedia, \"Colossus-class aircraft carrier\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia, \"1942 Design Light Fleet Carrier\" (read 22 December 2026): 13,190 tons standard and 18,040 full; flight deck 690 ft, 695 ft overall by 80 ft, 23 ft 6 in deep; 40,000 shp on two shafts, four boilers, 25 knots, 12,000 nmi at 14 knots; two machinery compartments en echelon, each with two boilers and a turbine; no armour; six quadruple 2-pounders and sixteen twin 20 mm, all later replaced by 40 mm; up to 52 aircraft; 1,050 men."
   ],
-  "notes": "Entered from memory, with no source open: UNSURE. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "Each machinery compartment is given as one boiler room and one engine room. The guns are the design's; the article does not date the change to 40 mm. UNSURE, not found: 3,196 tons of oil. The 48 aircraft are as remembered, against the article's \"up to 52\"."
 }

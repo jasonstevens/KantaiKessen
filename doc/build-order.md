@@ -371,8 +371,8 @@ this list when it is fixed.
   battle view, battle orders, the conn, the ship and damage control panels, and a battle AI
   (`doc/simulation/engagements.md`, `gunnery.md`, `torpedoes.md`, `damage.md`, `doc/ai.md`, `doc/interface.md`).
   Seven benches, with where each departs from its night (`doc/verification.md`). Each of those docs
-  lists what of its part is not built; the largest are secondary batteries, divisions, the admiral's stand-by, tow
-  and scuttle, the repair bill, and the benches that need destroyers.
+  lists what of its part is not built; the largest are divisions and the repair bill. Secondary batteries, surprise and
+  the admiral's stand-by, tow and scuttle came on 22 December 2026.
   - **The night action lit by the sim (12 December 2026), concept C1.** The user's call: "I think we've already got
     roadmap for C1… we do wanna do that… really important." And: "C1? And C3. Are the most simulation-y things that
     will change the game and make it really schmick." Built: each navy's searchlight and star shell practice by
@@ -390,7 +390,7 @@ this list when it is fixed.
   patrols, strikes and raids, the flight deck cycle, interception, anti-aircraft fire, bombs and air torpedoes
   through the damage model, airfields, an air staff, the "Air operations" and "Flight deck" panels and aircraft on
   the chart (`doc/simulation/air.md`, which lists what is not built; `doc/interface.md`). Four air benches
-  (`doc/verification.md`). All the aircraft and air group data is from memory and flagged
+  (`doc/verification.md`). The air group data is from memory and flagged; the aircraft were sourced on 22 December 2026
   (`doc/data/sources.md`, "Aircraft and air groups").
   - **Strikes drawn (12 December 2026).** The user's call, of the concept "Strikes take off, form up, fly out and
     attack, with flak bursts and fighters, as a scene you can watch or skip": "C3 is a big yes, it's high

@@ -5,12 +5,12 @@
   "asOf": "1942-05-22",
   "displacement": {
     "standardTons": 36000,
-    "fullLoadTons": 43055
+    "fullLoadTons": 48552
   },
   "dimensions": {
-    "lengthM": 270.7,
-    "beamM": 32.3,
-    "draughtM": 9.3
+    "lengthM": 274.7,
+    "beamM": 34.1,
+    "draughtM": 9.9
   },
   "machinery": {
     "shaftHorsepower": 180000,
@@ -19,9 +19,9 @@
     "maxSpeedKnots": 33.25
   },
   "fuel": {
-    "tons": 6688,
-    "enduranceNmi": 10000,
-    "atKnots": 10
+    "tons": 8433,
+    "enduranceNmi": 8420,
+    "atKnots": 15.5
   },
   "armour": {
     "belt": 178,
@@ -81,7 +81,11 @@
   },
   "crew": 2791,
   "sources": [
-    "Made from classes/lexington.json with the changes of the rebuild, from memory of the ships' standard histories; not held against a source in this session."
+    "Wikipedia, \"USS Saratoga (CV-3)\", \"Lexington-class aircraft carrier\" (read 22 December 2026): 36,000 tons standard as built; 180,000 shp, sixteen boilers, 33.25 knots; belt 5-7 in, deck to 2 in; eight-inch turrets removed in January 1942 and replaced by four twin 5 in/38 in February, with eight more in single mounts; flight deck 866 ft 2 in, by 105 ft 11 in, lengthened 16 ft and widened forward in 1941; two lifts; 2,791 men in 1942.",
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 1, NAVSHIPS 250-010 (15 April 1945; shipscribe.com/pubs/SDB1945v1.pdf, read 22 December 2026), pp. 68-73: Saratoga 901 ft 2 in by 111 ft 9 in, 32 ft 6 in at most; 48,552 tons full in 1945; 180,000 shp, sixteen boilers.",
+    "Navy Department, War Service Fuel Consumption of U.S. Naval Surface Vessels, FTP 218 (1 September 1945; ibiblio.org/hyperwar/USN/ref/Fuel/, read 22 December 2026), CV3: 8,420 nmi at 15.5 knots on 8,433 tons of oil, as steamed in the war.",
+    "U.S.S. Saratoga (CV3), Torpedo Damage, January 11, 1942, War Damage Report (ibiblio.org/hyperwar/USN/rep/WDR/, read 22 December 2026): the belt tapering from 7 in to 5 in, and the liquid-filled torpedo protection.",
+    "Made from classes/lexington.json for what the refit did not change."
   ],
-  "notes": "UNSURE: her state after the rebuild is from memory, with no source open: the guns and their numbers, the displacement and the speed are as remembered."
+  "notes": "The full load, length, beam and draught are those of 1945; in 1942 she was lighter by an amount not found. UNSURE, not found: nine quadruple 1.1 in and 32 20 mm in May 1942, and the 4 m of side protection. The boiler and engine rooms are lexington.json's."
 }

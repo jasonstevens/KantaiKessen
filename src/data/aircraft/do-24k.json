@@ -6,9 +6,9 @@
   "from": "1937-11-01",
   "crew": 6,
   "cruiseKnots": 130,
-  "maxKnots": 184,
-  "rangeNmi": 1565,
-  "radiusNmi": 600,
+  "maxKnots": 178,
+  "rangeNmi": 1566,
+  "radiusNmi": 585,
   "bombs": {
     "kg": 50,
     "count": 12
@@ -19,7 +19,7 @@
   "selfSealingTanks": false,
   "airCombat": 0,
   "sources": [
-    "Figures as remembered from P. C. Boer, The Loss of Java (2011), and the type histories it draws on; not held against the book in this session."
+    "Wikipedia, \"Dornier Do 24\", revision 1337672743."
   ],
-  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't."
+  "notes": "UNSURE, still from memory: cruising speed, bomb load, armour and tank protection. Radius: three-eighths of its range with its load (1,566). The table's 159 knots is its fastest continuous speed."
 }

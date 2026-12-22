@@ -12,11 +12,13 @@
   "wake": "visible",
   "faults": [
     {
-      "fault": "Ran deeper than set",
-      "until": "1942-08-01"
+      "fault": "Ran four feet deeper than set",
+      "until": "1942-01-05"
     }
   ],
   "sources": [
-    "Entered from memory of NavWeaps (navweaps.com) and John Campbell, Naval Weapons of World War Two (1985), not held against them: UNSURE."
-  ]
+    "NavWeaps, \"Torpedoes of the United States of America, pre-World War II\" (navweaps.com/Weapons/WTUS_PreWWII.php, read 22 December 2026): 21\" Mark 10 Mod 3, 497 lb (225 kg) of TNT, 3,500 yards at 36 knots, the torpedo of the S boats.",
+    "Wikipedia, \"Mark 10 torpedo\" (read 22 December 2026): the same deep running as the Mark 14; \"By January 5, 1942 the Bureau of Ordnance informed Commander, Submarines, Pacific Fleet the Mark 10 torpedoes ran four feet deeper than set\"."
+  ],
+  "notes": "The fault ends on the day the boats were told of it and could set their torpedoes to allow for it. The wake is a steam torpedo's, as the others of its kind."
 }

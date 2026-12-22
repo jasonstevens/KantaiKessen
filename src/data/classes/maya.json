@@ -27,7 +27,7 @@
     "belt": 127,
     "deck": 46,
     "turretFace": 25,
-    "barbette": 38,
+    "barbette": 75,
     "conningTower": 0
   },
   "layout": {
@@ -132,7 +132,8 @@
     "Wikipedia, \"Takao-class cruiser\", \"Japanese cruiser Maya\" and \"Japanese cruiser Chōkai\", and the works they cite: 11,350 long tons standard as built, 15,490 tons full load, crew 773.",
     "combinedfleet.com, B. Hackett and S. Kingsepp, Tabular Records of Movement of Maya and Chokai (the refits and the armament fitted at each). The 40 mm guns gave way to two quadruple 13.2 mm mounts in 1937-38; twin 25 mm mounts came only in March and May 1942, when Chokai's two twin 13.2 mm on the forebridge were replaced.",
     "E. Lacroix and L. Wells, Japanese Cruisers of the Pacific War (1997), as cited by those articles and by NavWeaps.",
-    "NavWeaps, \"Japan 20 cm/50 (8\") 3rd Year Type No. 2\": the mounts by class, their elevation, and 120 to 126 rounds a gun."
+    "NavWeaps, \"Japan 20 cm/50 (8\") 3rd Year Type No. 2\": the mounts by class, their elevation, and 120 to 126 rounds a gun.",
+    "US Naval Technical Mission to Japan, report S-01-3, \"Characteristics of Japanese Naval Vessels, Article 3: Surface Warship Hull Design\" (1946), p. 47 (fischer-tropsch.org, read 22 December 2026): Atago's barbettes 3 inches at the sides and 1 1/2 fore and aft."
   ],
-  "notes": "Maya and Chokai, which missed the 1938-39 modernisation given to Takao and Atago (class \"takao\") and went to war much as built: no added bulges, four twin torpedo mounts, single 12 cm guns and no 25 mm guns. The id is not a class name the navy used. Light anti-aircraft guns are two quadruple and two twin 13.2 mm mounts; the twins are recorded for Chokai and assumed for Maya. Torpedoes: built for the Type 90, 16 carried (eight reloads); Lacroix and Wells have the tubes adapted for the Type 93 in 1941, and Chokai fired Type 93s at Savo Island in August 1942, so the Type 93 is given, but the date of the change was not confirmed in the sources used. Turret elevation is Maya's Model E1 (55 degrees); Chokai's Model E was built for 70. Shaft horsepower is the designed figure. No armoured conning tower. Turret stations are judged from profile drawings, not measured from plans. Layout figures the schema requires that are not in the sources used are flagged here: the count of boiler rooms and engine rooms is as recalled from Lacroix and Wells's machinery descriptions and was not checked against the book; the torpedo defence depth is an estimate (the depth of bulge and void outboard of the curved torpedo bulkhead, taken as about 2.5 m), not a recorded figure."
+  "notes": "Maya and Chokai, which missed the 1938-39 modernisation given to Takao and Atago (class \"takao\") and went to war much as built: no added bulges, four twin torpedo mounts, single 12 cm guns and no 25 mm guns. The id is not a class name the navy used. Light anti-aircraft guns are two quadruple and two twin 13.2 mm mounts; the twins are recorded for Chokai and assumed for Maya. Torpedoes: built for the Type 90, 16 carried (eight reloads); Lacroix and Wells have the tubes adapted for the Type 93 in 1941, and Chokai fired Type 93s at Savo Island in August 1942, so the Type 93 is given, but the date of the change was not confirmed in the sources used. Turret elevation is Maya's Model E1 (55 degrees); Chokai's Model E was built for 70. Shaft horsepower is the designed figure. No armoured conning tower. Turret stations are judged from profile drawings, not measured from plans. Layout figures the schema requires that are not in the sources used are flagged here: the count of boiler rooms and engine rooms is as recalled from Lacroix and Wells's machinery descriptions and was not checked against the book; the torpedo defence depth is an estimate (the depth of bulge and void outboard of the curved torpedo bulkhead, taken as about 2.5 m), not a recorded figure. Barbettes are 75 mm at the sides and 38 mm fore and aft."
 }

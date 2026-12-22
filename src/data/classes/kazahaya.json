@@ -8,9 +8,9 @@
     "fullLoadTons": 20000
   },
   "dimensions": {
-    "lengthM": 160.5,
+    "lengthM": 161.1,
     "beamM": 20.1,
-    "draughtM": 8.8
+    "draughtM": 8.83
   },
   "machinery": {
     "shaftHorsepower": 9500,
@@ -40,7 +40,7 @@
   "main": [],
   "batteries": [
     {
-      "gun": "ijn-12-7cm-40-type-89",
+      "gun": "ijn-12cm-45-10th-year-type",
       "mounts": 3,
       "barrels": 1,
       "placing": "centreline",
@@ -59,14 +59,13 @@
     "carried": 0,
     "catapults": 0
   },
-  "crew": 300,
+  "crew": 194,
   "carries": {
     "oilTons": 10000
   },
   "fleetOiler": true,
   "sources": [
-    "Wikipedia, \"Japanese fleet oiler Kazahaya\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia (Japanese), \"風早 (給油艦)\", and the works it cites (read 22 December 2026): 18,300 tons standard, 20,000 on trial, 161.1 m, 20.1 m beam, draught 8.83 m, one turbine of 9,500 shp, two boilers, 16.5 knots, 194 men; three single 12 cm 10th Year Type and two triple 25 mm; 10,000 tons of oil to supply."
   ],
-  "notes": "Stands for Hayasui too, which carried floatplanes besides. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "Stands for Hayasui too, which carried floatplanes besides. Fuel for herself and endurance have no source read (UNSURE). Boiler and engine rooms are not in the sources read (UNSURE)."
 }

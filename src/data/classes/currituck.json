@@ -4,7 +4,7 @@
   "type": "seaplaneTender",
   "asOf": "1944-06-26",
   "displacement": {
-    "standardTons": 9106,
+    "standardTons": 9090,
     "fullLoadTons": 15092
   },
   "dimensions": {
@@ -16,10 +16,10 @@
     "shaftHorsepower": 12000,
     "shafts": 2,
     "boilers": 4,
-    "maxSpeedKnots": 19
+    "maxSpeedKnots": 19.2
   },
   "fuel": {
-    "tons": 2300,
+    "tons": 2271,
     "enduranceNmi": 12000,
     "atKnots": 12
   },
@@ -75,8 +75,8 @@
   },
   "crew": 1247,
   "sources": [
-    "Wikipedia, \"Currituck-class seaplane tender\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels (1 January 1942; shipscribe.com/pubs/, read 22 December 2026), p. 314: 9,090 tons standard, estimated.",
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 3, NAVSHIPS 250-012 (1945; shipscribe.com/pubs/SDB1945v3.pdf, read 22 December 2026), pp. 422-424: 540 ft 5 in by 69 ft 3 in, 22 ft 3 in; 15,092 tons full; 19.2 knots on trial; 12,000 shp, two shafts, four boilers; 15,330 barrels of fuel oil; 162 officers and 1,085 men; four 5 in/38, four twin and three quadruple 40 mm."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "UNSURE: the standard tons, 9,090 estimated in the 1942 book, and the 20 mm. The oil is her tanks' barrels at 6.75 to the ton, the 1942 book's own figure. INFERRED: the endurance, not found, is the earlier unsourced figure (12,000 nmi on 2,300 tons) scaled to the oil found. UNSURE, not found: the boiler and engine rooms."
 }

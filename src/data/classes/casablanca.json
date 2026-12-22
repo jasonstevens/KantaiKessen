@@ -4,24 +4,24 @@
   "type": "escortCarrier",
   "asOf": "1943-07-08",
   "displacement": {
-    "standardTons": 7800,
+    "standardTons": 8188,
     "fullLoadTons": 10902
   },
   "dimensions": {
     "lengthM": 156.1,
     "beamM": 19.9,
-    "draughtM": 6.3
+    "draughtM": 6.9
   },
   "machinery": {
     "shaftHorsepower": 9000,
     "shafts": 2,
     "boilers": 4,
-    "maxSpeedKnots": 19
+    "maxSpeedKnots": 19.3
   },
   "fuel": {
-    "tons": 2228,
-    "enduranceNmi": 10240,
-    "atKnots": 15
+    "tons": 1898,
+    "enduranceNmi": 9630,
+    "atKnots": 14.8
   },
   "armour": {
     "belt": 0,
@@ -74,8 +74,9 @@
   },
   "crew": 860,
   "sources": [
-    "Wikipedia, \"Casablanca-class escort carrier\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia, \"Casablanca-class escort carrier\", \"Template:Casablanca class displacement\" (read 22 December 2026): 8,188 tons standard and 10,902 full; flight deck 474 ft; 27 aircraft, two lifts, one catapult; ship's crew 860.",
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 1, NAVSHIPS 250-010 (15 April 1945; shipscribe.com/pubs/SDB1945v1.pdf, read 22 December 2026), pp. 82-87, 98-101: 512 ft 3 in by 65 ft 2 in, 22 ft 6 in at most, 10,400 tons full, 19.3 knots on trial; 9,000 hp from two Skinner Unaflow engines, two shafts, four boilers; one 5 in/38, eight twin 40 mm in 1945; one catapult.",
+    "Navy Department, War Service Fuel Consumption of U.S. Naval Surface Vessels, FTP 218 (1 September 1945; ibiblio.org/hyperwar/USN/ref/Fuel/, read 22 December 2026), CVE55 class: 9,630 nmi at 14.8 knots on 1,898 tons of oil, as steamed in the war."
   ],
-  "notes": "Reciprocating engines, not turbines. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "Reciprocating engines, not turbines. Eight twin 40 mm is the fit of 1945; the design had four and twelve 20 mm. UNSURE, not found: twenty 20 mm and the date of the change, 28 aircraft against the article's 27, and two boiler and two engine rooms on the unit system."
 }

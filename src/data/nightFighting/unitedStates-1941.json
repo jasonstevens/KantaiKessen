@@ -1,11 +1,15 @@
 {
   "navy": "unitedStates",
   "from": "1941-12-07",
+  "radarPlot": false,
   "searchlights": "withoutRadar",
   "starShell": "withoutRadar",
+  "torpedoesFirst": false,
+  "torpedoesByMount": true,
   "sources": [
-    "Cape Esperance, 11-12 October 1942: Helena opened fire on her SG radar's ranges without lighting the target, and Boise switched on her searchlight and drew Kinugasa's fire, a shell reaching her forward magazines (Morison, vol. V, 1949).",
-    "Guadalcanal, 14-15 November 1942: Washington fired on Kirishima by radar, unlit, while the Japanese lit South Dakota with searchlights (Morison, vol. V; Frank, \"Guadalcanal\", 1990)."
+    "Office of Naval Intelligence, Combat Narratives, \"Battle of Cape Esperance\" (1943-44; ibiblio.org/hyperwar, read 22 December 2026): the cruisers fired either under full radar control or on targets found by radar and lit by star shell from their 5-inch guns (Salt Lake City); Boise fired with her searchlights on, and was hit by the cruiser she drew.",
+    "Office of Naval Intelligence, Combat Narratives, \"Naval Battle of Guadalcanal\" (1943-44; ibiblio.org/hyperwar, read 22 December 2026), the night of 13 November 1942: the flagship had no SG radar and Callaghan had the picture by voice from Helena, some six minutes old; Helena fired on radar range and train, San Francisco lit a cruiser at 3,700 yards; and Cushing fired six torpedoes, Barton, Monssen and Fletcher five each, Sterett four and O'Bannon three or fewer, a mount at a time.",
+    "Wikipedia, \"Battle of Tassafaronga\" (read 22 December 2026): Fletcher fired all ten of her torpedoes and Perkins eight at long range, which is why only a ship close in fires by the mount."
   ],
-  "notes": "From memory of the standard accounts; not re-read for this entry. That a ship whose own radar can lay her guns fights dark, and one without lights her target, is the builder's reading of the 1942 nights in the Solomons, where the radar ships held their lights and the others did not: the navy's \"radar-led reluctance to illuminate\". Not a written order."
+  "notes": "Read for this entry, except that the rule itself (a ship whose own radar can lay her guns fights dark, and one without lights her target) is the builder's reading of these nights, not a written order: San Francisco and Boise, which had such radar, each used a light as well. Ships whose commanders fought from a radar plot before the navy did have an entry of their own (unitedStates-1942-washington)."
 }

@@ -8,19 +8,20 @@
     "fullLoadTons": 14500
   },
   "dimensions": {
-    "lengthM": 150,
+    "lengthM": 150.0,
     "beamM": 21.2,
-    "draughtM": 7.3
+    "draughtM": 7.4
   },
   "machinery": {
     "shaftHorsepower": 8500,
     "shafts": 1,
     "boilers": 2,
-    "maxSpeedKnots": 16.5
+    "maxSpeedKnots": 16.5,
+    "diesel": true
   },
   "fuel": {
-    "tons": 1500,
-    "enduranceNmi": 12000,
+    "tons": 2943,
+    "enduranceNmi": 23500,
     "atKnots": 12
   },
   "armour": {
@@ -40,11 +41,11 @@
   "main": [],
   "batteries": [
     {
-      "gun": "usn-5in-38-mark-12",
+      "gun": "usn-5in-51-mark-8",
       "mounts": 1,
       "barrels": 1,
       "placing": "centreline",
-      "antiAircraft": true
+      "antiAircraft": false
     },
     {
       "gun": "usn-3in-50-mark-10",
@@ -59,10 +60,11 @@
     "carried": 0,
     "catapults": 0
   },
-  "crew": 900,
+  "crew": 911,
   "sources": [
-    "Wikipedia, \"USS Griffin (AS-13)\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels (1 January 1942; shipscribe.com/pubs/, read 22 December 2026), pp. 308-311: 492 ft by 69 ft 6 in; 16.5 knots; one shaft, diesel; her sister Pelias had one 5 in/51 and four old 3 in.",
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 3, NAVSHIPS 250-012 (1945; shipscribe.com/pubs/SDB1945v3.pdf, read 22 December 2026), pp. 372-376: 24 ft 3 in; 14,500 tons at most; 8,500 shp; 22,000 barrels of diesel oil.",
+    "Wikipedia, \"USS Griffin (AS-13)\" (read 22 December 2026): one 5 in/51, four 3 in/50; 911 men."
   ],
-  "notes": "The submarine tenders converted from C3 cargo hulls. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "The submarine tenders converted from C3 cargo hulls. The oil is her tanks' barrels of diesel oil at 314 gallons to the ton. UNSURE, not found: the standard tons, the number of engines, and the light anti-aircraft guns, which no source gives. INFERRED: the endurance, not found, is the earlier unsourced figure (12,000 nmi on 1,500 tons) scaled to the oil found. UNSURE, not found: the boiler and engine rooms."
 }

@@ -4,13 +4,13 @@
   "type": "oiler",
   "asOf": "1941-12-07",
   "displacement": {
-    "standardTons": 5723,
-    "fullLoadTons": 14800
+    "standardTons": 4990,
+    "fullLoadTons": 14500
   },
   "dimensions": {
-    "lengthM": 144.8,
+    "lengthM": 145.0,
     "beamM": 17.1,
-    "draughtM": 8.1
+    "draughtM": 8.0
   },
   "machinery": {
     "shaftHorsepower": 5200,
@@ -19,8 +19,8 @@
     "maxSpeedKnots": 14
   },
   "fuel": {
-    "tons": 1200,
-    "enduranceNmi": 9000,
+    "tons": 872,
+    "enduranceNmi": 6500,
     "atKnots": 10
   },
   "armour": {
@@ -40,7 +40,7 @@
   "main": [],
   "batteries": [
     {
-      "gun": "usn-5in-51-mark-8",
+      "gun": "usn-4in-50-mark-9",
       "mounts": 4,
       "barrels": 1,
       "placing": "sides",
@@ -54,12 +54,12 @@
   },
   "crew": 317,
   "carries": {
-    "oilTons": 7500
+    "oilTons": 7899
   },
   "fleetOiler": true,
   "sources": [
-    "Wikipedia, \"Kanawha-class oiler\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels (1 January 1942; shipscribe.com/pubs/, read 22 December 2026), pp. 350-355: 475 ft 7 in by 56 ft 2 in, 26 ft 2 in; 4,990 tons standard and 14,500 full; 14 knots; two shafts, four boilers; four 4 in/50; 7,899 tons of cargo oil and 872 of bunker oil.",
+    "Wikipedia, \"USS Kanawha (AO-1)\" (read 22 December 2026): 317 men."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "The bunker is her own oil, apart from the cargo. UNSURE: the horsepower. As she stood at the war's start: the book lists no machine guns, and the later 40 mm and 20 mm are not given. INFERRED: the endurance, not found, is the earlier unsourced figure (9,000 nmi on 1,200 tons) scaled to the oil found. UNSURE, not found: the boiler and engine rooms."
 }

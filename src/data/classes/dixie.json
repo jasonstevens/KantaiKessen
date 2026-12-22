@@ -5,22 +5,22 @@
   "asOf": "1941-12-07",
   "displacement": {
     "standardTons": 9450,
-    "fullLoadTons": 17176
+    "fullLoadTons": 18000
   },
   "dimensions": {
     "lengthM": 161.7,
-    "beamM": 22.3,
+    "beamM": 22.4,
     "draughtM": 7.8
   },
   "machinery": {
-    "shaftHorsepower": 12000,
+    "shaftHorsepower": 11000,
     "shafts": 2,
     "boilers": 4,
     "maxSpeedKnots": 19.6
   },
   "fuel": {
-    "tons": 2500,
-    "enduranceNmi": 12000,
+    "tons": 3638,
+    "enduranceNmi": 17500,
     "atKnots": 15
   },
   "armour": {
@@ -68,8 +68,9 @@
   },
   "crew": 1262,
   "sources": [
-    "Wikipedia, \"Dixie-class destroyer tender\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels (1 January 1942; shipscribe.com/pubs/, read 22 December 2026), pp. 304-307: 9,450 tons standard; four 5 in/38; two shafts, four boilers.",
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 3, NAVSHIPS 250-012 (1945; shipscribe.com/pubs/SDB1945v3.pdf, read 22 December 2026), pp. 18-21: 530 ft 6 in by 73 ft 4 in, 25 ft 6 in; 18,000 tons at most; 19.6 knots on trial; 11,000 shp; 24,555 barrels of fuel oil; 56 officers and 1,206 men.",
+    "Wikipedia, \"Dixie-class destroyer tender\" (read 22 December 2026): four 5 in/38, four twin 40 mm; 1,262 men."
   ],
-  "notes": "A destroyer tender. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "A destroyer tender. The oil is her tanks' barrels at 6.75 to the ton, the 1942 book's own figure. The 40 mm are 1945's; in January 1942 the book gives the 5 in alone. UNSURE: the 20 mm. INFERRED: the endurance, not found, is the earlier unsourced figure (12,000 nmi on 2,500 tons) scaled to the oil found. UNSURE, not found: the boiler and engine rooms."
 }

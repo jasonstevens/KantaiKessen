@@ -79,6 +79,11 @@ export function towLoad(tower: ShipClass, towed: ShipClass): number {
   return (towed.displacement.fullLoadTons / tower.displacement.fullLoadTons) ** (2 / 3)
 }
 
+/** The most a force with ships in tow can make: less where a disabled ship heavier than her tower is one of them. */
+export function towingKnots(taskForce: TaskForce): number {
+  return (taskForce.tows ?? []).reduce((knots, tow) => (tow.disabled ? Math.min(knots, tow.speedKnots) : knots), TOW_KNOTS)
+}
+
 /** Whether a ship of a force is in tow. */
 export function inTow(taskForce: TaskForce, shipId: string): boolean {
   return taskForce.tows?.some(tow => tow.shipId === shipId) ?? false
@@ -126,7 +131,7 @@ export function isDry(state: SimState, taskForce: TaskForce): boolean {
 export function hourOfFuel(state: SimState, data: GameData): void {
   const ships = shipsById(state)
   for (const taskForce of state.taskForces) {
-    if (taskForce.tows) taskForce.speedKnots = Math.min(taskForce.speedKnots, TOW_KNOTS)
+    if (taskForce.tows) taskForce.speedKnots = Math.min(taskForce.speedKnots, towingKnots(taskForce))
     const knots = knotsMade(taskForce)
     for (const id of taskForce.shipIds) {
       const ship = ships.get(id)

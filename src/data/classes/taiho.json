@@ -5,12 +5,12 @@
   "asOf": "1944-03-07",
   "displacement": {
     "standardTons": 29300,
-    "fullLoadTons": 37270
+    "fullLoadTons": 37268
   },
   "dimensions": {
     "lengthM": 260.6,
     "beamM": 27.7,
-    "draughtM": 9.6
+    "draughtM": 9.67
   },
   "machinery": {
     "shaftHorsepower": 160000,
@@ -24,19 +24,19 @@
     "atKnots": 18
   },
   "armour": {
-    "belt": 55,
-    "deck": 32,
+    "belt": 165,
+    "deck": 90,
     "turretFace": 0,
     "barbette": 0,
     "conningTower": 0,
-    "flightDeck": 76
+    "flightDeck": 75
   },
   "layout": {
     "boilerRooms": 8,
     "engineRooms": 4,
     "unitMachinery": false,
     "torpedoDefenceDepthM": 3,
-    "centrelineBulkhead": false
+    "centrelineBulkhead": true
   },
   "main": [],
   "batteries": [
@@ -53,6 +53,13 @@
       "barrels": 3,
       "placing": "sides",
       "antiAircraft": true
+    },
+    {
+      "gun": "ijn-25mm-60-type-96",
+      "mounts": 25,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
     }
   ],
   "torpedoes": [],
@@ -66,10 +73,13 @@
       "hangarDecks": 2
     }
   },
-  "crew": 1751,
+  "crew": 2038,
   "sources": [
-    "Wikipedia, \"Japanese aircraft carrier Taihō\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "US Naval Technical Mission to Japan, report S-01-3, \"Characteristics of Japanese Naval Vessels, Article 3: Surface Warship Hull Design\" (1946), p. 45 (fischer-tropsch.org, read 22 December 2026): 260.5 m overall, 27.7 m waterline beam, 37,270 tons full load, 33.34 knots on trial; belt 55 mm over the machinery and 153 mm abreast the magazines; flight deck 80 mm on 20 to 25 mm plating; torpedo protection 3 m deep with a 40 mm holding bulkhead.",
+    "US Naval Technical Mission to Japan, report S-01-2, \"Characteristics of Japanese Naval Vessels, Article 2: Surface Warship Machinery Design\" (1945), pp. 8-10 (fischer-tropsch.org, read 22 December 2026): all boilers forward and all engines aft, a centreline bulkhead in practically all machinery spaces of cruisers and above, one main engine to an engine room, and in carriers one boiler to a fireroom.",
+    "Wikipedia (Japanese), \"大鳳 (空母)\", and the works it cites (read 22 December 2026): 29,300 tons standard and 37,268 full load as built, 260.6 m, draught 9.67 m, eight boilers and four turbine sets, 160,000 shp, 33.3 knots, 5,700 tons of oil, 10,000 nmi at 18 knots; six twin 10 cm, seventeen triple and 25 movable single 25 mm; flight deck 75 mm CNC on 20 mm, machinery belt 55 mm, belt 55 to 165 mm, lower hangar deck 32 mm CNC on 16 mm; 2,038 on her establishment at completion.",
+    "Navypedia (navypedia.org), \"TAIHO aircraft carrier (1944)\" (navypedia.org/ships/japan/jap_cv_taiho.htm, from the Internet Archive's copy, read 22 December 2026): belt 55 mm and 165 to 150 mm abreast the magazines; lower hangar deck 48 mm, 90 mm over the magazines; flight deck 257.5 x 29.9 m; two hangars, two lifts.",
+    "Wikipedia, \"Japanese aircraft carrier Taihō\", and the works it cites (read 22 December 2026): 10,000 nmi at 18 knots (Ahlberg and Lengerer, p. 5); 17 triple 25 mm and about 25 portable singles."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "Belt and deck are the greatest thicknesses, abreast and over the magazines; over the machinery they were 55 and 48 mm. The mission's table gives 100 mm for the armoured deck and 8,000 nmi at 18 knots, from its informants' memory; the Japanese design figures are followed. The flight deck is the armour alone (75 mm, over about 150 x 20 m of it), on 20 mm plating. Aircraft (65) is a figure among those given: 53 as designed, 59 to 64 in June 1944."
 }

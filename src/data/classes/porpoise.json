@@ -4,7 +4,7 @@
   "type": "submarine",
   "asOf": "1941-12-07",
   "displacement": {
-    "standardTons": 1310,
+    "standardTons": 1316,
     "fullLoadTons": 1934
   },
   "dimensions": {
@@ -20,7 +20,7 @@
     "diesel": true
   },
   "fuel": {
-    "tons": 340,
+    "tons": 287,
     "enduranceNmi": 11000,
     "atKnots": 10
   },
@@ -76,8 +76,8 @@
     "testDepthM": 76
   },
   "sources": [
-    "Wikipedia, \"United States Porpoise-class submarine\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia, \"United States Porpoise-class submarine\" (read 22 December 2026): 1,316 tons surfaced and 1,934 submerged; 14 ft 1 in; 18 knots, 8 submerged; 11,000 nmi at 10 knots for the later six boats, 6,000 for the first four; 250 ft; six tubes, 16 torpedoes, one 3 in/50; 54 to 55 men.",
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 1, NAVSHIPS 250-010 (15 April 1945; shipscribe.com/pubs/SDB1945v1.pdf, read 22 December 2026), pp. 266-337: Porpoise 301 ft by 24 ft 11 in, 1,310 tons and 1,960 submerged, 19.5 knots on trial, 90,000 gallons."
   ],
-  "notes": "Displacement is surfaced and submerged; the deck gun is listed with her batteries. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "The endurance is the later boats'. UNSURE, not found: the submerged endurance and the engine rooms. The oil is every tank filled, at 314 gallons to the ton as in FTP 218."
 }

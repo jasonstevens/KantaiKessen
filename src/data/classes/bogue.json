@@ -4,8 +4,8 @@
   "type": "escortCarrier",
   "asOf": "1942-09-26",
   "displacement": {
-    "standardTons": 9800,
-    "fullLoadTons": 16620
+    "standardTons": 8390,
+    "fullLoadTons": 15700
   },
   "dimensions": {
     "lengthM": 151.1,
@@ -16,12 +16,12 @@
     "shaftHorsepower": 8500,
     "shafts": 1,
     "boilers": 2,
-    "maxSpeedKnots": 18
+    "maxSpeedKnots": 17.6
   },
   "fuel": {
-    "tons": 3290,
-    "enduranceNmi": 26300,
-    "atKnots": 15
+    "tons": 3420,
+    "enduranceNmi": 27060,
+    "atKnots": 15.2
   },
   "armour": {
     "belt": 0,
@@ -40,22 +40,15 @@
   "main": [],
   "batteries": [
     {
-      "gun": "usn-5in-38-mark-12",
+      "gun": "usn-5in-51-mark-8",
       "mounts": 2,
       "barrels": 1,
       "placing": "sides",
-      "antiAircraft": true
-    },
-    {
-      "gun": "usn-40mm-56-bofors",
-      "mounts": 4,
-      "barrels": 2,
-      "placing": "sides",
-      "antiAircraft": true
+      "antiAircraft": false
     },
     {
       "gun": "usn-20mm-70-oerlikon",
-      "mounts": 27,
+      "mounts": 10,
       "barrels": 1,
       "placing": "sides",
       "antiAircraft": true
@@ -74,8 +67,9 @@
   },
   "crew": 890,
   "sources": [
-    "Wikipedia, \"Bogue-class escort carrier\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia, \"Bogue-class escort carrier\", \"Template:Bogue class displacement\" (read 22 December 2026): 8,390 tons standard; flight deck 440 ft by 82 ft; as designed two 5 in/51 and ten 20 mm, later two 5 in/38; 19 to 24 aircraft, two lifts, one catapult; 890 men.",
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 1, NAVSHIPS 250-010 (15 April 1945; shipscribe.com/pubs/SDB1945v1.pdf, read 22 December 2026), pp. 82-87, 98-101: Bogue 495 ft 8 in by 69 ft 6 in, 26 ft at most, 15,700 tons full, 17.6 knots on trial, 8,500 shp on one shaft, two boilers; in 1945 two 5 in/38, ten twin 40 mm and two catapults.",
+    "Navy Department, War Service Fuel Consumption of U.S. Naval Surface Vessels, FTP 218 (1 September 1945; ibiblio.org/hyperwar/USN/ref/Fuel/, read 22 December 2026), CVE9 class: 27,060 nmi at 15.2 knots on 3,420 tons of oil, as steamed in the war."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "The guns are the design's, of 1942; Ships' Data has ten twin 40 mm and 5 in/38 guns by 1945, and no source read dates the change. INFERRED from one shaft and two boilers: one boiler room and one engine room."
 }

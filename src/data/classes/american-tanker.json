@@ -4,23 +4,23 @@
   "type": "oiler",
   "asOf": "1941-12-07",
   "displacement": {
-    "standardTons": 4500,
-    "fullLoadTons": 15500
+    "standardTons": 4410,
+    "fullLoadTons": 14450
   },
   "dimensions": {
-    "lengthM": 134,
+    "lengthM": 135.9,
     "beamM": 17.7,
-    "draughtM": 8.2
+    "draughtM": 7.8
   },
   "machinery": {
     "shaftHorsepower": 3000,
     "shafts": 1,
     "boilers": 3,
-    "maxSpeedKnots": 10.5
+    "maxSpeedKnots": 11
   },
   "fuel": {
-    "tons": 1200,
-    "enduranceNmi": 9000,
+    "tons": 1357,
+    "enduranceNmi": 10000,
     "atKnots": 10
   },
   "armour": {
@@ -54,10 +54,10 @@
   },
   "crew": 42,
   "carries": {
-    "oilTons": 10500
+    "oilTons": 8532
   },
   "sources": [
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels (1 January 1942; shipscribe.com/pubs/, read 22 December 2026), pp. 350-355: Kaweah, Laramie and Mattole 446 ft by 58 ft 2 in, 25 ft 6 in; 4,410 tons standard and 14,450 full; 11 knots; one shaft, three boilers; 8,532 tons of cargo oil and 1,357 of bunker oil."
   ],
-  "notes": "A merchant type, not one class: the figures are those of a ship typical of it. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "A merchant type, not one class: the figures are those of the Kaweah oilers, built in 1919-21 as Shipping Board tankers. UNSURE, not found: the horsepower, the crew and the gun, which stands for a merchant ship's. INFERRED: the endurance, not found, is the earlier unsourced figure (9,000 nmi on 1,200 tons) scaled to the oil found. UNSURE, not found: the boiler and engine rooms."
 }

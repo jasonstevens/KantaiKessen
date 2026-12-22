@@ -1,0 +1,129 @@
+import { beforeEach, describe, expect, it } from 'vitest'
+import { applyCommand } from '../command.ts'
+import { timeFromGmt } from '../core/clock.ts'
+import { classOf, hourOfFuel } from '../logistics/fuel.ts'
+import { hourOfDryShips } from '../logistics/dryShip.ts'
+import type { ShipState, SimState } from '../state.ts'
+import type { TaskForce } from '../unit/taskForce.ts'
+import { buildView } from '../view.ts'
+import { loadWorld } from '../world/testWorld.ts'
+import { benchState } from './bench.ts'
+import { ensureDamage, modelOf } from './damage.ts'
+import { disabledShips } from './disabled.ts'
+
+const world = loadWorld()
+/** North of the Solomons, a day's tow from Rabaul. */
+const AT = { lat: -5.2, lon: 155.8 }
+
+describe('a disabled ship', () => {
+  let state: SimState
+  let force: TaskForce
+  const ship = (id: string): ShipState => state.ships.find(each => each.id === id)!
+  const behind = (): TaskForce | undefined => state.taskForces.find(each => each.disabled)
+  /** The five-minute look, over a number of minutes. */
+  const wait = (minutes: number): void => {
+    for (let past = 0; past < minutes; past += 5) {
+      state.time += 300
+      disabledShips(state, world)
+    }
+  }
+  /** Her men are off her and she lies afloat, her fires out. */
+  const abandon = (id: string): void => {
+    ensureDamage(ship(id), modelOf(world.data, id)!.model).abandoned = state.time
+  }
+
+  beforeEach(() => {
+    state = benchState(world, 3, timeFromGmt(1942, 10, 27, 0, 0), [{ side: 'japan', name: 'Carriers', position: AT, heading: 0, speedKnots: 18, ships: ['shokaku', 'zuiho', 'kumano', 'akizuki', 'hatsukaze', 'yukikaze'] }])
+    force = state.taskForces[0]!
+    state.bases.push({ id: 'rabaul', side: 'japan', oilTons: 50000, suppliesTons: 50000, shipping: {}, garrison: [] } as unknown as SimState['bases'][number])
+    state.human = 'japan'
+  })
+
+  it('is left by her force with a destroyer to stand by her, and her side is asked', () => {
+    abandon('zuiho')
+    wait(5)
+    const left = behind()!
+    expect(left.shipIds).toHaveLength(2)
+    expect(left.shipIds[0]).toBe('zuiho')
+    expect(classOf(world.data, left.shipIds[1]!)!.type).toBe('destroyer')
+    expect(force.shipIds).not.toContain('zuiho')
+    expect(force.route.length).toBeGreaterThan(0)
+    expect(state.messages.at(-1)).toMatchObject({ kind: 'shipDisabled', shipId: 'zuiho', taskForceId: left.id })
+    // She can't be sent anywhere until something is done with her.
+    expect(applyCommand(state, world, 'japan', { type: 'SetRoute', taskForceId: left.id, destination: { lat: -4, lon: 155 } })).toMatchObject({ ok: false })
+    // It is asked once.
+    wait(30)
+    expect(state.messages.filter(message => message.kind === 'shipDisabled')).toHaveLength(1)
+  })
+
+  it('is sunk by the ship standing by her once her men are off, when that is ordered', () => {
+    abandon('zuiho')
+    wait(5)
+    const left = behind()!
+    const [, escort] = left.shipIds
+    expect(applyCommand(state, world, 'allies', { type: 'DecideDisabledShip', taskForceId: left.id, decisionId: left.disabled!.id, choice: 'scuttle' }).ok).toBe(false)
+    expect(applyCommand(state, world, 'japan', { type: 'DecideDisabledShip', taskForceId: left.id, decisionId: left.disabled!.id, choice: 'scuttle' }).ok).toBe(true)
+    wait(20)
+    expect(ship('zuiho').sunk).toBeUndefined()
+    wait(15)
+    expect(ship('zuiho').sunk!.how).toMatch(/^Scuttled by /)
+    expect(left.disabled).toBeUndefined()
+    expect(left.shipIds).toEqual([escort])
+  })
+
+  it('is taken in tow by a larger ship near, with a party back aboard, slowly, and kept in tow though she has fuel', () => {
+    abandon('zuiho')
+    wait(5)
+    const left = behind()!
+    const offered = buildView(state, world, 'japan').taskForces.find(each => each.id === left.id)!.towOffered
+    expect(offered).toMatchObject({ by: 'Kumano' })
+    expect(applyCommand(state, world, 'japan', { type: 'DecideDisabledShip', taskForceId: left.id, decisionId: left.disabled!.id, choice: 'tow' }).ok).toBe(true)
+    expect(left.shipIds).toContain('kumano')
+    expect(force.shipIds).not.toContain('kumano')
+    expect(ship('zuiho').damage!.abandoned).toBeUndefined()
+    expect(left.route.length).toBeGreaterThan(0)
+    left.speedKnots = 20
+    hourOfFuel(state, world.data)
+    expect(left.speedKnots).toBeLessThanOrEqual(8)
+    hourOfDryShips(state, world)
+    // A ship that is dry is cast off with fuel in her tanks; one that can't steam is held.
+    expect(left.tows).toMatchObject([{ shipId: 'zuiho', byId: 'kumano', disabled: true }])
+  })
+
+  it('is not taken in tow while she burns or settles, and why is shown', () => {
+    abandon('zuiho')
+    ship('zuiho').damage!.fire.fill(0.9)
+    wait(5)
+    const left = behind()!
+    expect(applyCommand(state, world, 'japan', { type: 'DecideDisabledShip', taskForceId: left.id, decisionId: left.disabled!.id, choice: 'tow' })).toMatchObject({ ok: false })
+    expect(buildView(state, world, 'japan').taskForces.find(each => each.id === left.id)!.towOffered).toHaveProperty('refused')
+  })
+
+  it('is dealt with by the staff where the player gives no answer, and by the enemy at once in his own time', () => {
+    state.human = 'allies'
+    abandon('zuiho')
+    ship('zuiho').damage!.fire.fill(0.9)
+    wait(50)
+    expect(ship('zuiho').sunk).toBeUndefined()
+    wait(60)
+    expect(ship('zuiho').sunk!.how).toMatch(/^Scuttled/)
+    expect(state.messages.some(message => message.kind === 'shipDisabled' && message.side === 'allies')).toBe(false)
+  })
+
+  it('is finished off sooner with the enemy near', () => {
+    state.human = 'allies'
+    abandon('zuiho')
+    ship('zuiho').damage!.fire.fill(0.9)
+    state.contacts.push({ id: 99, side: 'japan', taskForceId: 12345, position: AT, lastSeen: state.time, held: false, estimate: { count: 4 } } as unknown as SimState['contacts'][number])
+    wait(55)
+    expect(ship('zuiho').sunk!.how).toMatch(/^Scuttled/)
+  })
+
+  it('is let go once she can steam again', () => {
+    abandon('zuiho')
+    wait(5)
+    delete ship('zuiho').damage!.abandoned
+    wait(5)
+    expect(behind()).toBeUndefined()
+  })
+})

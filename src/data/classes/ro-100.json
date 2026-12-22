@@ -10,7 +10,7 @@
   "dimensions": {
     "lengthM": 60.9,
     "beamM": 6,
-    "draughtM": 3.5
+    "draughtM": 3.51
   },
   "machinery": {
     "shaftHorsepower": 1000,
@@ -69,8 +69,8 @@
     "testDepthM": 75
   },
   "sources": [
-    "Wikipedia, \"Ro-100-class submarine\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia (Japanese), \"呂百型潜水艦\", and the works it cites (read 22 December 2026): 601 tons surfaced and 782 submerged, 60.9 m, 6.0 m beam, draught 3.51 m, 1,000 bhp, 14.2 and 8 knots, 50 tons of fuel, 3,500 nmi at 12 knots, 60 at 3 submerged, 75 m, 38 men; one twin 25 mm, four bow tubes, eight torpedoes.",
+    "US Naval Technical Mission to Japan, report S-01-1, \"Characteristics of Japanese Naval Vessels, Article 1: Submarines\" (1946), p. 27 (fischer-tropsch.org, read 22 December 2026): 601 and 782 tons, 1,100 bhp, 20 hours at 3 knots submerged, 75 m, four tubes."
   ],
-  "notes": "Displacement is surfaced and submerged; the deck gun is listed with her batteries. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "Displacement is surfaced and submerged; the deck gun is listed with her batteries. Boilers and boiler rooms here are her diesels and engine rooms; the number of rooms is assumed (UNSURE)."
 }

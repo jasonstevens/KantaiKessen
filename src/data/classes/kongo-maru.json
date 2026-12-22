@@ -4,11 +4,11 @@
   "type": "armedMerchantCruiser",
   "asOf": "1941-12-08",
   "displacement": {
-    "standardTons": 10000,
+    "standardTons": 8624,
     "fullLoadTons": 15000
   },
   "dimensions": {
-    "lengthM": 138,
+    "lengthM": 138.2,
     "beamM": 18.5,
     "draughtM": 8
   },
@@ -62,7 +62,8 @@
   },
   "crew": 250,
   "sources": [
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "combinedfleet.com, \"Kongo Maru\" (KongoM_c.htm, read 22 December 2026): 8,624 tons, 7,600 shp, 18 knots; four 14 cm and light anti-aircraft guns.",
+    "Wikipedia, \"Kongō Maru (1934)\", and the works it cites (read 22 December 2026): 7,043 gross tons, 453.5 ft long, 60.7 ft beam, one diesel; four 14 cm, 8 cm guns and two machine guns."
   ],
-  "notes": "Stands for every other Japanese armed merchant cruiser, each a liner or fast cargo ship of 7,000 to 9,000 gross tons with four old guns. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "Stands for every other Japanese armed merchant cruiser, each a liner or fast cargo ship of 7,000 to 9,000 gross tons with four old guns. The machine guns are left out. Full load, draught, fuel, endurance and crew have no source read (UNSURE). A diesel ship, so boilers and boiler rooms here are her engines and engine rooms, their number assumed (UNSURE)."
 }

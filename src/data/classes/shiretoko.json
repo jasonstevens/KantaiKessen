@@ -5,22 +5,22 @@
   "asOf": "1941-12-08",
   "displacement": {
     "standardTons": 14050,
-    "fullLoadTons": 15400
+    "fullLoadTons": 16400
   },
   "dimensions": {
-    "lengthM": 138.7,
+    "lengthM": 143.5,
     "beamM": 17.7,
-    "draughtM": 8.1
+    "draughtM": 8.08
   },
   "machinery": {
     "shaftHorsepower": 5850,
     "shafts": 1,
     "boilers": 4,
-    "maxSpeedKnots": 14
+    "maxSpeedKnots": 12
   },
   "fuel": {
-    "tons": 1500,
-    "enduranceNmi": 8000,
+    "tons": 1350,
+    "enduranceNmi": 7000,
     "atKnots": 10
   },
   "armour": {
@@ -59,14 +59,13 @@
     "carried": 0,
     "catapults": 0
   },
-  "crew": 160,
+  "crew": 157,
   "carries": {
     "oilTons": 8000
   },
   "fleetOiler": true,
   "sources": [
-    "Wikipedia, \"Shiretoko-class oiler\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia (Japanese), \"知床型給油艦\", and the works it cites (read 22 December 2026): 14,050 tons standard, about 16,400 full load, 470 ft 9 in (143.5 m), 58 ft beam, draught 26 ft 6 in, one triple-expansion engine, four boilers, 5,850 ihp light, 12 knots loaded and 15 light, 1,350 tons of coal, about 7,000 nmi at 10 knots, 157 men; two 14 cm in four of the ships and two 12 cm in three, two 8 cm; 8,000 tons of oil to supply."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "Speed is the loaded ship's. Boiler and engine rooms are not in the sources read (UNSURE)."
 }

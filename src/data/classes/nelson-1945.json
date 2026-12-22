@@ -42,7 +42,7 @@
       "name": "A",
       "gun": "rn-16in-45-mark-i",
       "barrels": 3,
-      "station": 0.2,
+      "station": 0.292,
       "side": "centre",
       "superfiring": false,
       "maxElevationDegrees": 40
@@ -51,7 +51,7 @@
       "name": "B",
       "gun": "rn-16in-45-mark-i",
       "barrels": 3,
-      "station": 0.3,
+      "station": 0.384,
       "side": "centre",
       "superfiring": true,
       "maxElevationDegrees": 40
@@ -60,7 +60,7 @@
       "name": "X",
       "gun": "rn-16in-45-mark-i",
       "barrels": 3,
-      "station": 0.4,
+      "station": 0.489,
       "side": "centre",
       "superfiring": false,
       "maxElevationDegrees": 40
@@ -122,5 +122,5 @@
     "naval-history.net, Lt Cdr G. B. Mason, \"HMS Nelson\" (read 13 December 2026): at Rosyth from 24 November 1941, \"NELSON's under water torpedo tubes were removed\" in December, \"additional 20mm Oerlikon AA guns\" in February 1942, \"Refit completed\" on 20 April 1942; docked at Rosyth \"for a short refit\" on 21 September 1942, leaving on 16 October; \"Entered dry dock in Devonport for a short refit\" on 31 May 1943, sailing from Plymouth on 7 June; taken in hand at Philadelphia on 5 July 1944, \"improved AA capacity by fitting increased numbers of small calibre weapons, mainly 20mm Oerlikons\", sailing on 14 January 1945; at Portsmouth from 28 January to 14 April 1945 \"for completion of alterations not possible at the US Navy Yard\".",
     "Photographs: \"HMS Nelson during trials after repair\", 7 May 1942 (Lt L. C. Priest, IWM, Wikimedia Commons), the pom-pom on B turret; IWM A 29859 and A 29860 (1945, Wikimedia Commons), B turret's pom-pom kept and a mount at the funnel's after foot; ONI 201's sheet of the class in FM 30-50 (1943), leaf 158, the quarterdeck pom-pom on the centre line (art/plans/README.md)."
   ],
-  "notes": "Nelson after her refit at Philadelphia, 5 July 1944 to 14 January 1945 (Mason), for the Indian Ocean: four quadruple 40 mm Bofors, a pair on a platform in place of the back-up director on the conning tower and a pair abaft the funnel, and 21 more Oerlikons, 61 in all (Brown and Brown, via Wikipedia). Her alterations were completed at Portsmouth from 28 January to 14 April 1945 (Mason), not modelled: which of the work was done there is not recorded (UNSURE whether the Bofors were). Deep displacement 44,054 tons and crew 1,650, the higher of the 1,631-1,650 given (Brown and Brown; Burt). Six eight-barrelled pom-poms: four in pairs abreast (beside the funnel, 1934 and 1936-37; in place of the after 6-inch directors, 1940) and two on the centre line (the quarterdeck, 1940; B turret's roof, 1941-42). The 4.7-inch guns were high-angle Mk VIII guns, so anti-aircraft; the gun named is the nearest in the data (a low-angle mark), as is the 6-inch (Mk XXII). No torpedo tubes (removed at Rosyth in December 1941, Mason; Brown and Brown) and no aircraft. Standard displacement is hers as built; fuel the lower of the class's two figures, the sources not saying which ship had which (UNSURE). Armour, layout and gun stations as before, judged from the class's profile. Radar is in her ship file, by date."
+  "notes": "Nelson after her refit at Philadelphia, 5 July 1944 to 14 January 1945 (Mason), for the Indian Ocean: four quadruple 40 mm Bofors, a pair on a platform in place of the back-up director on the conning tower and a pair abaft the funnel, and 21 more Oerlikons, 61 in all (Brown and Brown, via Wikipedia). Her alterations were completed at Portsmouth from 28 January to 14 April 1945 (Mason), not modelled: which of the work was done there is not recorded (UNSURE whether the Bofors were). Deep displacement 44,054 tons and crew 1,650, the higher of the 1,631-1,650 given (Brown and Brown; Burt). Six eight-barrelled pom-poms: four in pairs abreast (beside the funnel, 1934 and 1936-37; in place of the after 6-inch directors, 1940) and two on the centre line (the quarterdeck, 1940; B turret's roof, 1941-42). The 4.7-inch guns were high-angle Mk VIII guns, so anti-aircraft; the gun named is the nearest in the data (a low-angle mark), as is the 6-inch (Mk XXII). No torpedo tubes (removed at Rosyth in December 1941, Mason; Brown and Brown) and no aircraft. Standard displacement is hers as built; fuel the lower of the class's two figures, the sources not saying which ship had which (UNSURE). Armour and layout as before. Turret stations are measured from the plan traced for the class (art/plans/README.md). Radar is in her ship file, by date."
 }

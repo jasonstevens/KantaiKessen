@@ -16,11 +16,11 @@
     "shaftHorsepower": 6000,
     "shafts": 1,
     "boilers": 2,
-    "maxSpeedKnots": 15
+    "maxSpeedKnots": 15.1
   },
   "fuel": {
-    "tons": 1500,
-    "enduranceNmi": 12000,
+    "tons": 1368,
+    "enduranceNmi": 11000,
     "atKnots": 14
   },
   "armour": {
@@ -55,7 +55,7 @@
     },
     {
       "gun": "usn-40mm-56-bofors",
-      "mounts": 2,
+      "mounts": 4,
       "barrels": 2,
       "placing": "sides",
       "antiAircraft": true
@@ -73,14 +73,14 @@
     "carried": 0,
     "catapults": 0
   },
-  "crew": 251,
+  "crew": 267,
   "carries": {
-    "oilTons": 18500
+    "oilTons": 15300
   },
   "fleetOiler": true,
   "sources": [
-    "Wikipedia, \"Suamico-class oiler\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 3, NAVSHIPS 250-012 (1945; shipscribe.com/pubs/SDB1945v3.pdf, read 22 December 2026), pp. 176-181: 523 ft 6 in by 68 ft; 15.1 knots on trial; 6,000 shp, turbo-electric, one shaft, two boilers; 9,235 barrels of fuel oil; one 5 in/38, four 3 in/50, four twin 40 mm; 15,300 tons of cargo.",
+    "Wikipedia, \"Suamico-class oiler\" (read 22 December 2026): 5,782 tons light and 21,880 full; 30 ft 10 in; 267 men."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "The tons given as standard are her light ones. UNSURE: the 20 mm. The oil is her tanks' barrels at 6.75 to the ton, the 1942 book's own figure. INFERRED: the endurance, not found, is the earlier unsourced figure (12,000 nmi on 1,500 tons) scaled to the oil found. UNSURE, not found: the boiler and engine rooms."
 }

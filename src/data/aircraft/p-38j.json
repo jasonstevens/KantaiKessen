@@ -8,10 +8,10 @@
     "p-38g"
   ],
   "crew": 1,
-  "cruiseKnots": 220,
-  "maxKnots": 360,
-  "rangeNmi": 1900,
-  "radiusNmi": 650,
+  "cruiseKnots": 162,
+  "maxKnots": 365,
+  "rangeNmi": 1964,
+  "radiusNmi": 735,
   "bombs": {
     "kg": 454,
     "count": 2
@@ -29,9 +29,11 @@
   "flexibleGuns": 0,
   "armour": true,
   "selfSealingTanks": true,
-  "airCombat": 9,
+  "airCombat": 9.5,
   "sources": [
-    "Figures as remembered from G. Swanborough and P. M. Bowers, United States Navy Aircraft since 1911 and United States Military Aircraft since 1909; not held against the book in this session."
+    "J. Baugher, \"Lockheed P-38J Lightning\": joebaugher.com/usaf_fighters/p38_13.html",
+    "Wikipedia, \"Lockheed P-38 Lightning\", revision 1391018683, engines.",
+    "W. F. Craven and J. L. Cate, The Army Air Forces in World War II, vol. VI, chapter 6 (tactical radius three-eighths to two-fifths of combat range): ibiblio.org/hyperwar/AAF/VI/AAF-VI-6.html"
   ],
-  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't. \"from\" is when it reached units in this theatre, to the month, also from memory."
+  "notes": "UNSURE, still from memory: bomb load, the day it entered service. Radius: three-eighths of its range with drop tanks (1,964). \"airCombat\" is worked out by the formula in doc/data/sources.md."
 }

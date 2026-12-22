@@ -4,13 +4,13 @@
   "type": "seaplaneTender",
   "asOf": "1941-12-07",
   "displacement": {
-    "standardTons": 950,
+    "standardTons": 840,
     "fullLoadTons": 1400
   },
   "dimensions": {
-    "lengthM": 57.6,
+    "lengthM": 57.3,
     "beamM": 10.8,
-    "draughtM": 3
+    "draughtM": 4.1
   },
   "machinery": {
     "shaftHorsepower": 1400,
@@ -19,8 +19,8 @@
     "maxSpeedKnots": 14
   },
   "fuel": {
-    "tons": 275,
-    "enduranceNmi": 6850,
+    "tons": 242,
+    "enduranceNmi": 6000,
     "atKnots": 8
   },
   "armour": {
@@ -54,8 +54,9 @@
   },
   "crew": 85,
   "sources": [
-    "Wikipedia, \"Lapwing-class minesweeper\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels (1 January 1942; shipscribe.com/pubs/, read 22 December 2026), pp. 326-330: 187 ft 10 in by 35 ft 5 in, 13 ft 5 in; 840 tons standard and 1,400 full; 14 knots; one shaft, two boilers; two 3 in/50.",
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 3, NAVSHIPS 250-012 (1945; shipscribe.com/pubs/SDB1945v3.pdf, read 22 December 2026), pp. 430-434: 1,400 shp; Heron 1,635 barrels of fuel oil.",
+    "Wikipedia, \"Lapwing-class minesweeper\" (read 22 December 2026): 75 men as built."
   ],
-  "notes": "The old minesweepers serving as small seaplane tenders. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "The old minesweepers serving as small seaplane tenders. The oil is her sister Heron's. The oil is her tanks' barrels at 6.75 to the ton, the 1942 book's own figure. INFERRED: the endurance, not found, is the earlier unsourced figure (6,850 nmi on 275 tons) scaled to the oil found. UNSURE, not found: the boiler and engine rooms."
 }
