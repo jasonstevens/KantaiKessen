@@ -10,7 +10,11 @@
   },
   "sensors": [
     {
-      "sensor": "rn-type-273",
+      "sensor": "usn-sk",
+      "from": "1943-07-22"
+    },
+    {
+      "sensor": "usn-sg",
       "from": "1943-07-22"
     }
   ],
@@ -20,7 +24,8 @@
   },
   "sources": [
     "Wikipedia, \"HMS Begum (D38)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
-    "uboat.net, Allied Warships: HMS Begum, her dated events (uboat.net/allies/warships/ship/3276.html), read 12 December 2026."
+    "uboat.net, Allied Warships: HMS Begum, her dated events (uboat.net/allies/warships/ship/3276.html), read 12 December 2026.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_cv_ameer.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "She joins at Colombo on 4 April 1944, the day convoy AJ 2, which she sailed with from Aden, arrived (uboat.net). UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She joins at Colombo on 4 April 1944, the day convoy AJ 2, which she sailed with from Aden, arrived (uboat.net). Radar, from Navypedia: the American SK and SG as built."
 }

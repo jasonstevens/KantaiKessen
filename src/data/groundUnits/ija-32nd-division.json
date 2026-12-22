@@ -2,7 +2,7 @@
   "name": "32nd Division",
   "navy": "japan",
   "service": "army",
-  "men": 12000,
+  "men": 9000,
   "stations": [
     {
       "from": "1944-05-10",
@@ -10,6 +10,7 @@
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "Wikipedia, \"32nd Division (Imperial Japanese Army)\" (https://en.wikipedia.org/wiki/32nd_Division_(Imperial_Japanese_Army)), read December 2026"
+  ],
+  "notes": "Lost ships on the way to Halmahera on 26 April and 6 May 1944, and was left with five battalions of infantry. Still unsourced: the strength that landed; the figure is a whole division's less the losses, judged."
 }

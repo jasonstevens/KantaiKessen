@@ -4,9 +4,9 @@
   "navy": "unitedStates",
   "commissioned": "1943-01-06",
   "joins": {
-    "date": "1943-06-05",
+    "date": "1943-05-21",
     "base": "pearl-harbor",
-    "fix": "recorded"
+    "fix": "estimated"
   },
   "canal": {},
   "fate": {
@@ -16,5 +16,6 @@
   "sources": [
     "Wikipedia, \"USS Jack (SS-259)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Jack (SS-259)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She is given Pearl Harbor on 21 May 1943, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Jack (SS-259)\")."
 }

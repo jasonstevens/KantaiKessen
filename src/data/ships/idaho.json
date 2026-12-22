@@ -7,15 +7,15 @@
   "sensors": [
     {
       "sensor": "usn-sc",
-      "from": "1942-06-01"
+      "from": "1942-01-31"
     },
     {
       "sensor": "usn-fc",
-      "from": "1942-06-01"
+      "from": "1942-01-31"
     },
     {
       "sensor": "usn-sg",
-      "from": "1943-01-01"
+      "from": "1942-12-28"
     }
   ],
   "fate": {
@@ -25,7 +25,8 @@
   },
   "sources": [
     "Wikipedia, \"USS Idaho (BB-42)\", and the Dictionary of American Naval Fighting Ships entry it follows.",
-    "Through the Panama Canal from the Atlantic, where the scenario has her when it opens; the day she passed it is worked back from her arrival."
+    "Through the Panama Canal from the Atlantic, where the scenario has her when it opens; the day she passed it is worked back from her arrival.",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_bb_new_mexico.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Navypedia: SC and Mark 3 between December 1941 and January 1942. UNSURE: no source read gives her an SG; it is put at the end of her refit of 14 October to 28 December 1942 (Wikipedia, \"USS Idaho (BB-42)\"), her sisters having theirs in November."
 }

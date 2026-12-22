@@ -10,8 +10,8 @@
   },
   "sensors": [
     {
-      "sensor": "rn-type-273",
-      "from": "1943-02-20"
+      "sensor": "rn-type-272",
+      "from": "1944-06-30"
     }
   ],
   "fate": {
@@ -20,7 +20,8 @@
   "sources": [
     "Wikipedia, \"HMS Rapid (H32)\", and the works it cites: commissioning and fate from the article's summary box.",
     "uboat.net, Allied Warships: HMS Rapid (uboat.net/allies/warships), the dated events of her passage out and her service in the theatre.",
-    "naval-history.net, Lt Cdr G. B. Mason, \"HMS Rapid\", Service Histories of Royal Navy Warships in World War 2."
+    "naval-history.net, Lt Cdr G. B. Mason, \"HMS Rapid\", Service Histories of Royal Navy Warships in World War 2.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_q_r.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "She arrived at Bombay with Battler and convoy AB 20F from Aden around 1300 on 17 November 1943 (uboat.net). Damaged off Akyab on 19 March 1945, she was repaired at Simonstown, out of the theatre, from April to July 1945 and came back to Trincomalee in August (Mason); the data has one stay, so she is kept in the theatre between. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She arrived at Bombay with Battler and convoy AB 20F from Aden around 1300 on 17 November 1943 (uboat.net). Damaged off Akyab on 19 March 1945, she was repaired at Simonstown, out of the theatre, from April to July 1945 and came back to Trincomalee in August (Mason); the data has one stay, so she is kept in the theatre between. UNSURE. Radar, from Navypedia: none as built that finds ships, and Type 271 or 272 on most of the class in 1944. UNSURE: the day within that span is by rule (doc/data/sources.md, \"Radar\")."
 }

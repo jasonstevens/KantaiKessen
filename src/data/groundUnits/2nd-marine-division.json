@@ -2,7 +2,7 @@
   "name": "2nd Marine Division",
   "navy": "unitedStates",
   "service": "marines",
-  "men": 12000,
+  "men": 7540,
   "stations": [
     {
       "from": "1941-12-08",
@@ -10,6 +10,7 @@
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "History of US Marine Corps Operations in World War II, vol. I (1958), part I, chapter 5: p. 56: 7,540 in California on 30 November 1941, with 489 more in the Pacific (https://www.ibiblio.org/hyperwar/USMC/I/USMC-I-I-5.html)"
+  ],
+  "notes": "The strength is that of the opening. The division was filled up during 1942 and landed about 18,000 strong at Tarawa in 1943; the data holds one figure for the war."
 }

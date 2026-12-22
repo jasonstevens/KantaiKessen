@@ -10,7 +10,7 @@
   },
   "sensors": [
     {
-      "sensor": "rn-type-273",
+      "sensor": "rn-type-272",
       "from": "1943-11-05"
     }
   ],
@@ -21,7 +21,8 @@
   "sources": [
     "Wikipedia, \"HMS Virago (R75)\", and the works it cites: commissioning and fate from the article's summary box.",
     "uboat.net, Allied Warships: HMS Virago (uboat.net/allies/warships), the dated events of her passage out and her service in the theatre.",
-    "naval-history.net, Lt Cdr G. B. Mason, \"HMS Virago\", Service Histories of Royal Navy Warships in World War 2."
+    "naval-history.net, Lt Cdr G. B. Mason, \"HMS Virago\", Service Histories of Royal Navy Warships in World War 2.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_s_t_u_v_w.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "She was at Scapa Flow and Rosyth on 1 and 2 January 1945 (uboat.net) and came out by the Mediterranean in January (Mason); she sailed from Trincomalee with Force 62 on 22 February (uboat.net). The day she arrived is not traced: the estimate follows the rest of her flotilla, which reached Colombo between 4 and 8 February. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She was at Scapa Flow and Rosyth on 1 and 2 January 1945 (uboat.net) and came out by the Mediterranean in January (Mason); she sailed from Trincomalee with Force 62 on 22 February (uboat.net). The day she arrived is not traced: the estimate follows the rest of her flotilla, which reached Colombo between 4 and 8 February. UNSURE. Radar, from Navypedia: Type 276 as built; the data has none, so the Type 272 stands for it."
 }

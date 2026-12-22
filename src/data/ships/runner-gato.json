@@ -11,11 +11,13 @@
   "canal": {},
   "fate": {
     "kind": "sunk",
-    "date": "1943-10-30",
-    "how": "Missing June 1943{{cite book"
+    "date": "1943-06-26",
+    "how": "Missing off Hokkaido, June 1943; struck from the list on 30 October 1943"
   },
   "sources": [
     "Wikipedia, \"USS Runner (SS-275)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
-    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Runner (SS-275)\"); the day she passed it is worked back from her arrival."
-  ]
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Runner (SS-275)\"); the day she passed it is worked back from her arrival.",
+    "Wikipedia, \"USS Runner (SS-275)\": her loss."
+  ],
+  "notes": "She was at Pearl Harbor on 10 January 1943 (Wikipedia, \"USS Runner (SS-275)\"). Missing in June 1943 and presumed lost in July; no day is on record, and 26 June is set within the month. UNSURE."
 }

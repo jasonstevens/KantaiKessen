@@ -6,11 +6,11 @@
   "sensors": [
     {
       "sensor": "ijn-type-21",
-      "from": "1943-04-01"
+      "from": "1943-07-24"
     },
     {
       "sensor": "ijn-type-22",
-      "from": "1943-10-01"
+      "from": "1944-08-14"
     }
   ],
   "fate": {
@@ -22,5 +22,5 @@
     "combinedfleet.com, B. Hackett, S. Kingsepp and L. Ahlberg, \"IJN Fuso: Tabular Record of Movement\".",
     "Wikipedia, \"Japanese battleship Fusō\", and the works it cites."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Her radar is from her record of movement: Type 21 from the refit ended 24 July 1943, Type 22 from the refit ended 14 August 1944 (the last day of the refit, or the day she sailed or was undocked after it)."
 }

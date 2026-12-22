@@ -4,7 +4,7 @@
   "navy": "unitedStates",
   "commissioned": "1943-08-26",
   "joins": {
-    "date": "1943-10-31",
+    "date": "1943-11-10",
     "base": "pearl-harbor",
     "fix": "recorded"
   },
@@ -14,5 +14,6 @@
   },
   "sources": [
     "Wikipedia, \"USS Stadtfeld (DE-29)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+  ],
+  "notes": "She was at Pearl Harbor on 10 November 1943 (Wikipedia, \"USS Stadtfeld (DE-29)\")."
 }

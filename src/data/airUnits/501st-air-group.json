@@ -1,0 +1,13 @@
+{
+  "name": "501st Air Group",
+  "navy": "japan",
+  "aircraft": "d4y1",
+  "count": 23,
+  "experience": "trained",
+  "base": "rabaul",
+  "from": "1943-11-04",
+  "sources": [
+    "Japanese Wikipedia, \"第五〇一海軍航空隊\" (https://ja.wikipedia.org/wiki/第五〇一海軍航空隊), read December 2026, which cites the Senshi Sosho volumes: 14 at Rabaul on 18 October 1943, 9 more on 4 November"
+  ],
+  "notes": " Experience is judged."
+}

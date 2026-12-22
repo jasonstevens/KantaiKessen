@@ -4,7 +4,7 @@
   "navy": "unitedStates",
   "commissioned": "1944-04-06",
   "joins": {
-    "date": "1944-06-26",
+    "date": "1944-07-16",
     "base": "pearl-harbor",
     "fix": "recorded"
   },
@@ -17,5 +17,6 @@
   "sources": [
     "Wikipedia, \"USS Straus (DE-408)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Straus (DE-408)\")."
-  ]
+  ],
+  "notes": "She was at Pearl Harbor on 16 July 1944 (Wikipedia, \"USS Straus (DE-408)\")."
 }

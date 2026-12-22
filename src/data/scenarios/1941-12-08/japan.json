@@ -270,10 +270,11 @@
         "kikuzuki",
         "uzuki",
         "yuzuki",
-        "oboro"
+        "oboro",
+        "tsugaru"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. Goto's Cruiser Division 6 left Haha Jima in the Bonins on 4 December in support of the Guam invasion; the landing was early on 10 December and the division reached Truk that day. Its tabular records give no position between. The position is worked along the direct track from Haha Jima (26.6N, 142.2E) to Guam (13.5N, 144.7E), about 800 nautical miles, at the proportion of the time run by the instant (four days of the five and three-quarters to the landing), which puts it west of the northern Marianas. Speed is the average that implies, rounded up for a convoy's pace; whether the cruisers kept with the transports is not on record. Its destroyers are from the order of battle as remembered."
+      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. Goto's Cruiser Division 6 left Haha Jima in the Bonins on 4 December in support of the Guam invasion; the landing was early on 10 December and the division reached Truk that day. Its tabular records give no position between. The position is worked along the direct track from Haha Jima (26.6N, 142.2E) to Guam (13.5N, 144.7E), about 800 nautical miles, at the proportion of the time run by the instant (four days of the five and three-quarters to the landing), which puts it west of the northern Marianas. Speed is the average that implies, rounded up for a convoy's pace; whether the cruisers kept with the transports is not on record. Its destroyers are from the order of battle as remembered. Tsugaru left Hahajima on 4 December with the cruisers (combinedfleet.com, tsugaru_t.htm)."
     },
     {
       "name": "Malaya Force Main Body (Southern Expeditionary Fleet)",
@@ -292,10 +293,11 @@
         "yura",
         "fubuki",
         "shirayuki",
-        "hatsuyuki"
+        "hatsuyuki",
+        "sagiri"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. Ozawa's flagship Chokai, Kurita's Cruiser Division 7 (Kumano, Suzuya, Mikuma, Mogami) and Yura, flagship of Submarine Squadron 5, which left Samah on 4-5 December as close support for the Malaya landings. The tabular records place Cruiser Division 7 \"off Cap Camau\" during the landings of 8 December and Yura \"south of Cape Camau\", without a fix: the position is about 45 nautical miles south of the cape (8.6N, 104.7E). Speed is an estimate. Yura is placed with the cruisers she sailed with; her own station may have been apart from theirs. On 9-10 December they hunted Force Z. Its destroyers are from the order of battle as remembered."
+      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. Ozawa's flagship Chokai, Kurita's Cruiser Division 7 (Kumano, Suzuya, Mikuma, Mogami) and Yura, flagship of Submarine Squadron 5, which left Samah on 4-5 December as close support for the Malaya landings. The tabular records place Cruiser Division 7 \"off Cap Camau\" during the landings of 8 December and Yura \"south of Cape Camau\", without a fix: the position is about 45 nautical miles south of the cape (8.6N, 104.7E). Speed is an estimate. Yura is placed with the cruisers she sailed with; her own station may have been apart from theirs. On 9-10 December they hunted Force Z. Its destroyers are from the order of battle as remembered. Sagiri escorted Chokai out of Samah (combinedfleet.com, sagiri_t.htm)."
     },
     {
       "name": "Submarine Squadron 4 flagship (Kinu)",
@@ -345,10 +347,10 @@
         "amagiri",
         "asagiri",
         "yugiri",
-        "sagiri"
+        "shimushu"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. Kashii left Cap St Jacques on 5 December escorting seven transports with the 143rd Infantry Regiment, which landed at four points on the Kra Isthmus (Prachuap, Chumphon, Ban Don and Nakhon) from 10:00 Tokyo time on 8 December, an hour after the instant. Which landing Kashii herself lay off is not in her tabular record: she is placed off Chumphon, in the middle of the four. She was at Cam Ranh Bay by 13 December. Its destroyers are from the order of battle as remembered."
+      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. Kashii left Cap St Jacques on 5 December escorting seven transports with the 143rd Infantry Regiment, which landed at four points on the Kra Isthmus (Prachuap, Chumphon, Ban Don and Nakhon) from 10:00 Tokyo time on 8 December, an hour after the instant. Which landing Kashii herself lay off is not in her tabular record: she is placed off Chumphon, in the middle of the four. She was at Cam Ranh Bay by 13 December. Its destroyers are from the order of battle as remembered. Shimushu covered the landing at Nakhorn (combinedfleet.com, Shimushu_t.htm)."
     },
     {
       "name": "First Surprise Attack Force (Aparri)",
@@ -364,15 +366,12 @@
       },
       "ships": [
         "natori",
-        "asakaze",
         "harukaze",
-        "matsukaze",
         "hatakaze",
         "fumizuki",
         "minazuki",
         "nagatsuki",
-        "satsuki",
-        "yamagumo"
+        "satsuki"
       ],
       "fix": "estimated",
       "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. Natori, flagship of Destroyer Squadron 5, left Mako on 7 December with Destroyer Divisions 5 and 22 and six transports of the 48th Division for the landing in northern Luzon at dawn on 10 December. Her tabular record gives no hour of sailing or position, and names Vigan as her group's objective; the standard accounts (Morison, vol. III) give the First Surprise Attack Force, hers, to Aparri and the Second, Naka's, to Vigan, and that is followed. The position is about 120 nautical miles out from Mako (23.55N, 119.55E) towards the Bashi Channel, taking the convoy to have sailed on the evening of the 7th and made 8 knots: both are assumptions. She was back at Mako on 11 December. Its destroyers are from the order of battle as remembered."
@@ -451,6 +450,892 @@
       ],
       "fix": "estimated",
       "notes": "Ushio and Sazanami shelled Midway on the night of 7 December local time, about 08:30 GMT on the 8th; they are placed eight and a half hours short of it at 20 knots, on an approach from the west."
+    },
+    {
+      "name": "I-1, western Kauai Channel",
+      "side": "japan",
+      "position": {
+        "lat": 21.9,
+        "lon": -158.95
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-1"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. Her patrol area was the westernmost of the three in Kauai Channel, between Oahu and Kauai. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-1.htm)."
+    },
+    {
+      "name": "I-2, Kauai Channel",
+      "side": "japan",
+      "position": {
+        "lat": 21.95,
+        "lon": -158.7
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-2"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. She reached her sector of Kauai Channel that day, between I-1 and I-3. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-2.htm)."
+    },
+    {
+      "name": "I-3, eastern Kauai Channel",
+      "side": "japan",
+      "position": {
+        "lat": 21.95,
+        "lon": -158.45
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-3"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. She reached the easternmost sector of Kauai Channel that day. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-3.htm)."
+    },
+    {
+      "name": "I-4, north-east of Oahu",
+      "side": "japan",
+      "position": {
+        "lat": 21.75,
+        "lon": -157.6
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-4"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. Off the north-east coast of Oahu, next to I-6. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-4.htm)."
+    },
+    {
+      "name": "I-5, north of Molokai",
+      "side": "japan",
+      "position": {
+        "lat": 21.5,
+        "lon": -157.0
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-5"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. North of Molokai, next to I-6. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-5.htm)."
+    },
+    {
+      "name": "I-6, Kaiwi Channel",
+      "side": "japan",
+      "position": {
+        "lat": 21.6,
+        "lon": -157.3
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-6"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. Off the northern entrance of Kaiwi (Molokai) Channel, between I-4 and I-5. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-6.htm)."
+    },
+    {
+      "name": "I-7, north of Oahu",
+      "side": "japan",
+      "position": {
+        "lat": 22.4,
+        "lon": -158.1
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-7"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. Flagship of Submarine Squadron 2, whose boats lay north-east and north-west of Oahu: north of the island. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-7.htm)."
+    },
+    {
+      "name": "I-8, north-west of Oahu",
+      "side": "japan",
+      "position": {
+        "lat": 22.3,
+        "lon": -159.0
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-8"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. Stationed north-west of Oahu. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-8.htm)."
+    },
+    {
+      "name": "I-9, north of Oahu",
+      "side": "japan",
+      "position": {
+        "lat": 23.6,
+        "lon": -157.6
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-9"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. Flagship of Submarine Squadron 1, north of Oahu, in a line with I-15, I-17 and I-25. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-9.htm)."
+    },
+    {
+      "name": "I-10, south of Hawaii",
+      "side": "japan",
+      "position": {
+        "lat": 0,
+        "lon": -157.9
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-10"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. She came within 1,300 miles south of Oahu that day, after looking into Suva and Pago Pago, and two nights later was at 8N 152W. The position is 1,300 miles south of Oahu. combinedfleet.com, tabular record of movement (I-10.htm)."
+    },
+    {
+      "name": "I-15, north of Oahu",
+      "side": "japan",
+      "position": {
+        "lat": 23.6,
+        "lon": -158.6
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-15"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. North of Oahu, in a line with I-9, I-17 and I-25. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-15.htm)."
+    },
+    {
+      "name": "I-16, west of Lanai",
+      "side": "japan",
+      "position": {
+        "lat": 20.8,
+        "lon": -157.35
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-16"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. She launched her midget seven miles off Pearl Harbor at 00:42 and went to wait for it west of Lanai. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-16.htm)."
+    },
+    {
+      "name": "I-17, north-east of Oahu",
+      "side": "japan",
+      "position": {
+        "lat": 23.4,
+        "lon": -156.6
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-17"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. North-east of Oahu, in a line with I-9, I-15 and I-25. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-17.htm)."
+    },
+    {
+      "name": "I-18, south of Lanai",
+      "side": "japan",
+      "position": {
+        "lat": 20.45,
+        "lon": -157.2
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-18"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. She launched her midget off Pearl Harbor at 02:15 and waited for it with the others off Lanai until the 9th. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-18.htm)."
+    },
+    {
+      "name": "I-19, north-east of Oahu",
+      "side": "japan",
+      "position": {
+        "lat": 22.8,
+        "lon": -156.4
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-19"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. She was 110 miles north-east of Oahu during the attack, and was sent after 10:40 towards a station 300 miles east of Maui. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-19.htm)."
+    },
+    {
+      "name": "I-20, south of Lanai",
+      "side": "japan",
+      "position": {
+        "lat": 20.4,
+        "lon": -157.0
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-20"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. She launched her midget off Pearl Harbor at 02:57 and waited for it with the others south of Lanai until the 9th. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-20.htm)."
+    },
+    {
+      "name": "I-21, north of Oahu",
+      "side": "japan",
+      "position": {
+        "lat": 24.3,
+        "lon": -157.3
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-21"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. Sent on ahead of the carriers, then assigned to patrol north of Oahu. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-21.htm)."
+    },
+    {
+      "name": "I-22, west of Lanai",
+      "side": "japan",
+      "position": {
+        "lat": 20.75,
+        "lon": -157.6
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-22"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. Flagship of the Special Attack Unit; she launched her midget nine miles off Pearl Harbor at 01:16 and went to wait for it off Lanai. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-22.htm)."
+    },
+    {
+      "name": "I-23, north of Hawaii",
+      "side": "japan",
+      "position": {
+        "lat": 24.6,
+        "lon": -158.2
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-23"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. With the carriers that day; ordered to the Advance Force and an area north of Hawaii. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-23.htm)."
+    },
+    {
+      "name": "I-24, west of Lanai",
+      "side": "japan",
+      "position": {
+        "lat": 20.6,
+        "lon": -157.4
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-24"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. She launched her midget off Pearl Harbor at 03:33 and waited for it that evening off Lanai. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-24.htm)."
+    },
+    {
+      "name": "I-25, north-east of Oahu",
+      "side": "japan",
+      "position": {
+        "lat": 23.2,
+        "lon": -155.6
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-25"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. The easternmost station of the line north-east of Oahu, next to I-17. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-25.htm)."
+    },
+    {
+      "name": "I-26, between Hawaii and San Francisco",
+      "side": "japan",
+      "position": {
+        "lat": 33.7,
+        "lon": -145.45
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-26"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. She sank the Cynthia Olson that morning, which went down at 33-42N, 145-29W; she left her sinking about two hours after opening fire. Kept at that place, no later fix being given. combinedfleet.com, tabular record of movement (I-26.htm)."
+    },
+    {
+      "name": "I-168, south-west of Oahu",
+      "side": "japan",
+      "position": {
+        "lat": 20.8,
+        "lon": -158.4
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-168"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. As I-68. 25 to 50 miles south-west of Oahu; ordered in to the harbour entrance on the 8th to look for the midgets' crews. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-168.htm)."
+    },
+    {
+      "name": "I-169, south of Oahu",
+      "side": "japan",
+      "position": {
+        "lat": 20.9,
+        "lon": -158.2
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-169"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. As I-69. South-west of Oahu with I-68; off Barbers Point that night. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-169.htm)."
+    },
+    {
+      "name": "I-70, off Pearl Harbor",
+      "side": "japan",
+      "position": {
+        "lat": 21.12,
+        "lon": -157.98
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-70"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. Ten miles from the entrance of Pearl Harbor. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-70.htm)."
+    },
+    {
+      "name": "I-171, south-east of Oahu",
+      "side": "japan",
+      "position": {
+        "lat": 20.9,
+        "lon": -157.55
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-171"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. As I-71. 25 to 50 miles south-east of Oahu. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-171.htm)."
+    },
+    {
+      "name": "I-172, off Pearl Harbor",
+      "side": "japan",
+      "position": {
+        "lat": 21.08,
+        "lon": -157.88
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-172"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. As I-72. Off the entrance of Pearl Harbor, between I-73 and I-70. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-172.htm)."
+    },
+    {
+      "name": "I-73, off Pearl Harbor",
+      "side": "japan",
+      "position": {
+        "lat": 21.05,
+        "lon": -157.78
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-73"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. Off the entrance of Pearl Harbor. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-73.htm)."
+    },
+    {
+      "name": "I-174, south of Niihau",
+      "side": "japan",
+      "position": {
+        "lat": 21.5,
+        "lon": -160.2
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-174"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. As I-74. South of Niihau, to pick up airmen. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-174.htm)."
+    },
+    {
+      "name": "I-175, south-west of Oahu",
+      "side": "japan",
+      "position": {
+        "lat": 20.75,
+        "lon": -158.65
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "i-175"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is 13:30 on 7 December in Hawaii. As I-75. 25 to 50 miles south-west of Oahu. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-175.htm)."
+    },
+    {
+      "name": "I-121, off Johore Strait",
+      "side": "japan",
+      "position": {
+        "lat": 1.5,
+        "lon": 104.8
+      },
+      "speedKnots": 5,
+      "patrolFrom": "cam-ranh-bay",
+      "ships": [
+        "i-121"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. She laid mines north-east of Singapore on the 7th and then patrolled off the eastern entrance of Johore Strait; back at Camranh Bay on the 12th. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-121.htm)."
+    },
+    {
+      "name": "I-122, off Johore Strait",
+      "side": "japan",
+      "position": {
+        "lat": 1.7,
+        "lon": 104.9
+      },
+      "speedKnots": 5,
+      "patrolFrom": "cam-ranh-bay",
+      "ships": [
+        "i-122"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. She laid mines north-east of Singapore on the 7th and then patrolled off the eastern entrance of Johore Strait with I-121. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-122.htm)."
+    },
+    {
+      "name": "I-123, for Camranh Bay",
+      "side": "japan",
+      "position": {
+        "lat": 11.2,
+        "lon": 110.8
+      },
+      "speedKnots": 8,
+      "boundFor": "cam-ranh-bay",
+      "ships": [
+        "i-123"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. Her foreplanes failed on the 6th on the way to mine Balabac Strait; she reached Camranh Bay on the 9th. Placed about a day short of it. combinedfleet.com, tabular record of movement (I-123.htm)."
+    },
+    {
+      "name": "I-124, south-west of Lubang",
+      "side": "japan",
+      "position": {
+        "lat": 13.5,
+        "lon": 119.8
+      },
+      "speedKnots": 5,
+      "patrolFrom": "cam-ranh-bay",
+      "ships": [
+        "i-124"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. She mined the approaches of Manila Bay on the 7th and went to an area south-west of Lubang Island, to report the weather and pick up airmen. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-124.htm)."
+    },
+    {
+      "name": "I-153, north of the Anambas",
+      "side": "japan",
+      "position": {
+        "lat": 4.2,
+        "lon": 106.0
+      },
+      "speedKnots": 5,
+      "patrolFrom": "cam-ranh-bay",
+      "ships": [
+        "i-153"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. As I-53. A station north of the Anambas Islands from the 7th. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-153.htm)."
+    },
+    {
+      "name": "I-154, north-east of Kuantan",
+      "side": "japan",
+      "position": {
+        "lat": 4.6,
+        "lon": 104.8
+      },
+      "speedKnots": 5,
+      "patrolFrom": "cam-ranh-bay",
+      "ships": [
+        "i-154"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. As I-54. A patrol line north-east of Kuantan with I-55. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-154.htm)."
+    },
+    {
+      "name": "I-155, east of Kuantan",
+      "side": "japan",
+      "position": {
+        "lat": 3.9,
+        "lon": 105.0
+      },
+      "speedKnots": 5,
+      "patrolFrom": "cam-ranh-bay",
+      "ships": [
+        "i-155"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. As I-55. A patrol line east of Kuantan with the rest of Submarine Division 18. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-155.htm)."
+    },
+    {
+      "name": "I-156, east of Malaya",
+      "side": "japan",
+      "position": {
+        "lat": 5.1,
+        "lon": 104.4
+      },
+      "speedKnots": 5,
+      "patrolFrom": "cam-ranh-bay",
+      "ships": [
+        "i-156"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. As I-56. Off the east coast of Malaya, where she attacked a Dutch submarine on the 7th; on the 11th she was at 5-08N, 104-32E. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-156.htm)."
+    },
+    {
+      "name": "I-157, off Trengganu",
+      "side": "japan",
+      "position": {
+        "lat": 5.65,
+        "lon": 103.8
+      },
+      "speedKnots": 5,
+      "patrolFrom": "cam-ranh-bay",
+      "ships": [
+        "i-157"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. As I-57. In the patrol line off Trengganu with I-58, I-62, I-64 and I-66. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-157.htm)."
+    },
+    {
+      "name": "I-158, off Trengganu",
+      "side": "japan",
+      "position": {
+        "lat": 5.6,
+        "lon": 104.2
+      },
+      "speedKnots": 5,
+      "patrolFrom": "cam-ranh-bay",
+      "ships": [
+        "i-158"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. As I-58. In the patrol line off Trengganu with I-57, I-62, I-64 and I-66. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-158.htm)."
+    },
+    {
+      "name": "I-162, off Trengganu",
+      "side": "japan",
+      "position": {
+        "lat": 5.55,
+        "lon": 104.6
+      },
+      "speedKnots": 5,
+      "patrolFrom": "cam-ranh-bay",
+      "ships": [
+        "i-162"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. As I-62. In the patrol line off Trengganu with I-57, I-58, I-64 and I-66. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-162.htm)."
+    },
+    {
+      "name": "I-164, off Trengganu",
+      "side": "japan",
+      "position": {
+        "lat": 5.45,
+        "lon": 105.4
+      },
+      "speedKnots": 5,
+      "patrolFrom": "cam-ranh-bay",
+      "ships": [
+        "i-164"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. As I-64. The easternmost place in the patrol line off Trengganu. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-164.htm)."
+    },
+    {
+      "name": "I-165, off Trengganu",
+      "side": "japan",
+      "position": {
+        "lat": 5.3,
+        "lon": 104.0
+      },
+      "speedKnots": 5,
+      "patrolFrom": "cam-ranh-bay",
+      "ships": [
+        "i-165"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. As I-65. About 50 miles east of Trengganu. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-165.htm)."
+    },
+    {
+      "name": "I-166, off Trengganu",
+      "side": "japan",
+      "position": {
+        "lat": 5.5,
+        "lon": 105.0
+      },
+      "speedKnots": 5,
+      "patrolFrom": "cam-ranh-bay",
+      "ships": [
+        "i-166"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. As I-66. In the patrol line off Trengganu with I-57, I-58, I-62 and I-64. No fix for the hour: the position is worked out from that station. combinedfleet.com, tabular record of movement (I-166.htm)."
+    },
+    {
+      "name": "RO-64 and RO-68, off Howland",
+      "side": "japan",
+      "position": {
+        "lat": 1.1,
+        "lon": -176.9
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "ro-64",
+        "ro-68"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. The two left Kwajalein in company on the 4th for Howland Island, and RO-64 arrived off it on the 8th. combinedfleet.com, tabular records of movement (RO-64.htm, RO-68.htm)."
+    },
+    {
+      "name": "RO-65, off Wake",
+      "side": "japan",
+      "position": {
+        "lat": 18.4,
+        "lon": 166.8
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "ro-65"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. She left Roi on the 6th for the Wake Island area. Placed south of the island, short of her station. combinedfleet.com, tabular record of movement (RO-65.htm)."
+    },
+    {
+      "name": "RO-66, off Wake",
+      "side": "japan",
+      "position": {
+        "lat": 18.5,
+        "lon": 166.3
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "ro-66"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. She left Kwajalein on the 6th to look at Wake Island. Placed south of the island. combinedfleet.com, tabular record of movement (RO-66.htm)."
+    },
+    {
+      "name": "RO-67, off Wake",
+      "side": "japan",
+      "position": {
+        "lat": 18.8,
+        "lon": 166.6
+      },
+      "speedKnots": 5,
+      "patrolFrom": "kwajalein",
+      "ships": [
+        "ro-67"
+      ],
+      "fix": "estimated",
+      "notes": "00:00 GMT is 09:00 on 8 December in Tokyo. She left Kwajalein with her division on the 5th to look at Wake Island. Placed south of the island. combinedfleet.com, tabular record of movement (RO-67.htm)."
+    },
+    {
+      "name": "Fourth Surprise Attack Force (Legaspi)",
+      "side": "japan",
+      "position": {
+        "lat": 8.6,
+        "lon": 132.5
+      },
+      "speedKnots": 8,
+      "boundFor": {
+        "lat": 12.95,
+        "lon": 124.4
+      },
+      "ships": [
+        "nagara",
+        "umikaze",
+        "kawakaze",
+        "yamakaze",
+        "suzukaze",
+        "chitose",
+        "mizuho",
+        "aotaka",
+        "yaeyama",
+        "hayatomo"
+      ],
+      "fix": "estimated",
+      "notes": "Kubo's force for Legaspi: Nagara, Destroyer Division 24, the seaplane carriers Chitose and Mizuho, the minelayers Aotaka and Yaeyama and the oiler Hayatomo, with seven transports. The records disagree on the sailing from Palau: 6 December in the destroyers', Yukikaze's and Yaeyama's, 8 December in Nagara's and Mizuho's, and Hayatomo's has her reach Palau on the 7th. It landed at Legaspi early on 12 December, about 700 nautical miles off; at a convoy's 8 knots that is a sailing on the 8th, so it is placed about 140 miles out. Yaeyama left it on the 10th to mine the Surigao Strait. Source: combinedfleet.com, tabular records of movement (nagara_t.htm, umikaz_t.htm, kawaka_t.htm, chitosesp_t.htm, mizuho.htm, Aotaka_t.htm, Yaeyama_t.htm, Hayatomo_t.htm)."
+    },
+    {
+      "name": "Philippine Seizure Force, cover (Third Fleet)",
+      "side": "japan",
+      "position": {
+        "lat": 21.4,
+        "lon": 118.9
+      },
+      "speedKnots": 14,
+      "boundFor": {
+        "lat": 18.4,
+        "lon": 118.8
+      },
+      "ships": [
+        "ashigara",
+        "maya",
+        "kuma",
+        "asakaze",
+        "matsukaze"
+      ],
+      "fix": "estimated",
+      "notes": "Takahashi in Ashigara with Maya, Kuma, Asakaze and Matsukaze, which left Mako on 7 December (Ashigara's record; Maya's and Kuma's say the 8th) to cover the landings in northern Luzon, and was bombed west of Luzon on the 10th. Asakaze and Matsukaze were with it, not with Natori. The position is worked out from that; no fix is on record. Source: combinedfleet.com, tabular records of movement (ashigara_t.htm, maya_t.htm, kuma_t.htm, asakaz_t.htm, matsuk_t.htm)."
+    },
+    {
+      "name": "Third Surprise Attack Force (Batan Island)",
+      "side": "japan",
+      "position": {
+        "lat": 20.6,
+        "lon": 121.8
+      },
+      "speedKnots": 8,
+      "ships": [
+        "yamagumo",
+        "chidori",
+        "manazuru",
+        "tomozuru",
+        "hatsukari"
+      ],
+      "fix": "estimated",
+      "notes": "Yamagumo, flagship of the 3rd Surprise Attack Force, left Mako on 7 December and the four torpedo boats left Takao, all for Batan Island (landing 8 December) and then Camiguin. Placed off Batan Island. Source: combinedfleet.com, tabular records of movement (yamagu_t.htm, chidor_t.htm, manazu_t.htm, tomozu_t.htm, htsukr_t.htm)."
+    },
+    {
+      "name": "Gilbert Islands Invasion Force",
+      "side": "japan",
+      "position": {
+        "lat": 5.0,
+        "lon": 170.7
+      },
+      "speedKnots": 10,
+      "boundFor": {
+        "lat": 3.25,
+        "lon": 172.6
+      },
+      "ships": [
+        "okinoshima",
+        "asanagi",
+        "yunagi"
+      ],
+      "fix": "estimated",
+      "notes": "Okinoshima left Jaluit on 6 December with two auxiliaries and joined Asanagi and Yunagi, from Kwajalein, at 13:30 on the 8th, some hours after the opening; she reached Makin at 00:45 on the 10th. The three are placed together, between Jaluit and Makin. The position is worked out from that; no fix is on record. Source: combinedfleet.com, tabular records of movement (Okinoshima_t.htm, asanag_t.htm, yunagi_t.htm)."
+    },
+    {
+      "name": "Merchant raiders Aikoku Maru and Hokoku Maru",
+      "side": "japan",
+      "position": {
+        "lat": -14.0,
+        "lon": -136.0
+      },
+      "speedKnots": 12,
+      "boundFor": {
+        "lat": -21.5,
+        "lon": -126
+      },
+      "ships": [
+        "aikoku-maru",
+        "hokoku-maru"
+      ],
+      "fix": "estimated",
+      "notes": "Left Jaluit on 26 November; on 8 December \"S Pacific, NE of the Tuamotu islands\", heading south-east; on the 13th they sank the Vincent north of Pitcairn. The position is worked out from that; no fix is on record. Source: combinedfleet.com, tabular records of movement (Aikoku_t.htm, Hokoku_t.htm)."
+    },
+    {
+      "name": "Seaplane carrier Kamikawa Maru, off Malaya",
+      "side": "japan",
+      "position": {
+        "lat": 7.6,
+        "lon": 103.2
+      },
+      "speedKnots": 10,
+      "ships": [
+        "kamikawa-maru"
+      ],
+      "fix": "estimated",
+      "notes": "Left Samah on 4 December with the first Malaya convoy; \"off Kota Bharu\" on the 8th, her seaplanes covering the landings; at Cam Ranh Bay on the 11th. The position is worked out from that; no fix is on record. Source: combinedfleet.com, tabular records of movement (Kamikawa_t.htm)."
+    },
+    {
+      "name": "Singora landing, minelayer Hatsutaka",
+      "side": "japan",
+      "position": {
+        "lat": 7.25,
+        "lon": 100.75
+      },
+      "speedKnots": 0,
+      "ships": [
+        "hatsutaka"
+      ],
+      "fix": "recorded",
+      "notes": "She arrived at Singora at 06:30 on 8 December with Eiko Maru and stayed until the 19th. Source: combinedfleet.com, tabular records of movement (Hatsutaka_t.htm)."
+    },
+    {
+      "name": "Shiriya, oiler for the Midway Neutralisation Unit",
+      "side": "japan",
+      "position": {
+        "lat": 29.5,
+        "lon": 177.5
+      },
+      "speedKnots": 0,
+      "ships": [
+        "shiriya"
+      ],
+      "fix": "estimated",
+      "notes": "Left Tateyama on 28 November with Ushio and Sazanami and fuelled them as they withdrew from Midway; back at Saeki on the 21st. The position is worked out from that; no fix is on record. Source: combinedfleet.com, tabular records of movement (Shiriya_t.htm).",
+      "oilTons": 4000,
+      "fuelNotes": "A judgement: about half of what her class carries, since she had two destroyers to fuel and had fuelled them on the way out. No amount is on record."
+    },
+    {
+      "name": "Escort Hachijo, off Akkeshi",
+      "side": "japan",
+      "position": {
+        "lat": 42.85,
+        "lon": 144.9
+      },
+      "speedKnots": 8,
+      "boundFor": "muroran",
+      "ships": [
+        "hachijo"
+      ],
+      "fix": "estimated",
+      "notes": "Called at Akkeshi on 8 December, between Ominato and Muroran (arrived the 9th). Source: combinedfleet.com, tabular records of movement (Hachijo_t.htm)."
     }
   ],
   "ports": [
@@ -470,8 +1355,6 @@
         "katori",
         "oite",
         "hayate",
-        "asanagi",
-        "yunagi",
         "kisaragi",
         "mochizuki",
         "mutsuki",
@@ -480,23 +1363,9 @@
       "notes": "Yubari (Destroyer Squadron 6) and Cruiser Division 18 (Tenryu, Tatsuta) lay at Roi, at the north end of Kwajalein Atoll, and sailed on 8 December for the first attack on Wake of 11 December; the hour is not on record. Katori, flagship of the Sixth Fleet (submarines), had been at Kwajalein since 5 December."
     },
     {
-      "base": "mako",
-      "ships": [
-        "ashigara",
-        "maya",
-        "kuma"
-      ],
-      "notes": "Takahashi's Third Fleet flagship Ashigara, with Maya (left behind by the Main Body on 4 December) and Kuma, sailed from Mako to support the northern Luzon landings. Maya's and Kuma's tabular records date the sailing 8 December and Ashigara's 7 December; with the hour not on record they are placed at Mako at the instant. They were off western Luzon on 10 December and back at Mako on the 14th."
-    },
-    {
       "base": "palau",
       "ships": [
-        "taiyo",
-        "nagara",
-        "umikaze",
-        "kawakaze",
-        "yamakaze",
-        "suzukaze"
+        "taiyo"
       ],
       "notes": "As Kasuga Maru. Arrived on 6 December with Type 96 fighters for the 11th Air Fleet, and sailed on 8 December for the Inland Sea, reaching Tokuyama on the 12th. Nagara, flagship of the Fourth Surprise Attack Force, had been at Kossol Roads, Palau, since 1 December. Her tabular record has her sail on 8 December with seven transports for Legaspi (Jintsu's dates the convoy's sailing 6 December); the hour is not on record and she is placed at Palau. The landing was on 12 December."
     },
@@ -504,10 +1373,7 @@
       "base": "sasebo",
       "ships": [
         "kitakami",
-        "minekaze",
-        "asagao",
-        "fuyo",
-        "karukaya"
+        "minekaze"
       ],
       "notes": "Kitakami, converted to a torpedo cruiser at Sasebo by 30 September 1941. Her tabular record has no entry for early December beyond her assignment to Cruiser Division 9, and next has her leave Sasebo for Kure on 27 December: she is placed at Sasebo, her last known port."
     },
@@ -522,7 +1388,6 @@
       "base": "yokosuka",
       "ships": [
         "shoho",
-        "okikaze",
         "sawakaze",
         "yugumo"
       ],
@@ -532,19 +1397,7 @@
       "base": "takao",
       "ships": [
         "akikaze",
-        "hakaze",
         "tachikaze"
-      ],
-      "notes": "Destroyers, at their flotilla's base or last known port."
-    },
-    {
-      "base": "ominato",
-      "ships": [
-        "kamikaze",
-        "nokaze",
-        "namikaze",
-        "numakaze",
-        "usugumo"
       ],
       "notes": "Destroyers, at their flotilla's base or last known port."
     },
@@ -552,7 +1405,6 @@
       "base": "kure",
       "ships": [
         "akebono",
-        "hokaze",
         "wakatake",
         "kuretake",
         "sanae"
@@ -567,54 +1419,16 @@
       "notes": "Akebono Maru in Naniwa Dock, Osaka, from 30 November 1941: her flanges did not match the fleet's fuelling hoses and the work was not done in time for her to sail with the 1st Supply Group (combinedfleet.com Akebono_t)."
     },
     {
-      "base": "palau",
-      "ships": [
-        "chitose",
-        "chiyoda",
-        "mizuho",
-        "itsukushima",
-        "yaeyama"
-      ],
-      "notes": "Placed by rule (b4): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
-    },
-    {
       "base": "kwajalein",
       "ships": [
-        "kamoi",
-        "tender-jingei",
-        "tender-chogei",
-        "hokoku-maru",
-        "aikoku-maru"
+        "tender-jingei"
       ],
       "notes": "Placed by rule (b4): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
     },
     {
       "base": "samah",
       "ships": [
-        "notoro",
-        "kamikawa-maru",
-        "kiyokawa-maru",
-        "kimikawa-maru",
-        "hatsutaka",
-        "aotaka",
-        "wakataka"
-      ],
-      "notes": "Placed by rule (b4): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
-    },
-    {
-      "base": "truk",
-      "ships": [
-        "okinoshima",
-        "kongo-maru",
-        "kinryu-maru",
-        "kiyosumi-maru"
-      ],
-      "notes": "Placed by rule (b4): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
-    },
-    {
-      "base": "saipan",
-      "ships": [
-        "tsugaru"
+        "notoro"
       ],
       "notes": "Placed by rule (b4): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
     },
@@ -626,22 +1440,6 @@
       "notes": "Placed by rule (b4): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
     },
     {
-      "base": "kure",
-      "ships": [
-        "akashi",
-        "shiretoko",
-        "erimo",
-        "sata",
-        "tsurumi",
-        "shiriya",
-        "iro",
-        "ondo",
-        "hayatomo",
-        "naruto"
-      ],
-      "notes": "Placed by rule (b4): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
-    },
-    {
       "base": "cam-ranh-bay",
       "ships": [
         "asahi"
@@ -649,135 +1447,11 @@
       "notes": "Placed by rule (b4): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
     },
     {
-      "base": "kwajalein",
-      "ships": [
-        "i-5",
-        "i-8",
-        "i-9",
-        "i-10",
-        "i-15",
-        "i-17",
-        "i-19",
-        "i-21",
-        "i-23",
-        "i-26",
-        "i-16",
-        "i-18",
-        "i-20",
-        "i-22",
-        "i-24",
-        "i-168",
-        "i-121",
-        "i-122",
-        "i-123",
-        "i-124"
-      ],
-      "notes": "Placed by rule (b2): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
-    },
-    {
-      "base": "truk",
-      "ships": [
-        "ro-11",
-        "ro-12",
-        "ro-13",
-        "ro-14",
-        "ro-15",
-        "ro-16",
-        "ro-17",
-        "ro-18",
-        "ro-19",
-        "ro-22",
-        "ro-23",
-        "ro-24",
-        "ro-25",
-        "ro-26",
-        "ro-27",
-        "ro-28",
-        "ro-29",
-        "ro-30",
-        "ro-31",
-        "ro-32",
-        "ro-33",
-        "ro-34"
-      ],
-      "notes": "Placed by rule (b2): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
-    },
-    {
-      "base": "ominato",
-      "ships": [
-        "shimushu",
-        "ishigaki",
-        "hachijo",
-        "kunashiri"
-      ],
-      "notes": "Placed by rule (b2): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
-    },
-    {
       "base": "mako",
       "ships": [
-        "hiyodori",
-        "tomozuru"
+        "hiyodori"
       ],
       "notes": "Placed by rule (b2): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
-    },
-    {
-      "base": "kwajalein",
-      "ships": [
-        "i-153",
-        "i-154",
-        "i-155",
-        "i-156",
-        "i-157",
-        "i-158",
-        "i-159",
-        "i-60",
-        "i-63",
-        "i-162",
-        "i-164",
-        "i-165",
-        "i-166",
-        "i-169",
-        "i-70",
-        "i-171",
-        "i-172",
-        "i-73",
-        "i-174",
-        "i-175",
-        "i-6",
-        "i-7",
-        "i-1",
-        "i-2",
-        "i-3",
-        "i-4"
-      ],
-      "notes": "Placed by rule (b5): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
-    },
-    {
-      "base": "mako",
-      "ships": [
-        "chidori",
-        "manazuru",
-        "hatsukari"
-      ],
-      "notes": "Placed by rule (b5): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
-    },
-    {
-      "base": "truk",
-      "ships": [
-        "ro-57",
-        "ro-58",
-        "ro-59",
-        "ro-60",
-        "ro-61",
-        "ro-62",
-        "ro-63",
-        "ro-64",
-        "ro-65",
-        "ro-66",
-        "ro-67",
-        "ro-68"
-      ],
-      "notes": "Placed by rule (b5): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
     },
     {
       "base": "kure",
@@ -792,9 +1466,174 @@
         "argentina-maru"
       ],
       "notes": "Argentina Maru, taken up as a naval transport. UNSURE: placed at Yokosuka from memory."
+    },
+    {
+      "base": "kwajalein",
+      "ships": [
+        "ro-60",
+        "ro-61",
+        "ro-62",
+        "ro-63"
+      ],
+      "notes": "RO-60, RO-61 and RO-62, Submarine Division 26, lay at Kwajalein on stand-by when the war opened; RO-63 sailed from there that day for Howland Island. combinedfleet.com, tabular records of movement (RO-60.htm, RO-61.htm, RO-62.htm, RO-63.htm)."
+    },
+    {
+      "base": "sasebo",
+      "ships": [
+        "ro-33",
+        "ro-34"
+      ],
+      "notes": "Submarine Division 21: refitted at Maizuru until early November (RO-33), sailing from Sasebo for Camranh Bay on 18 December. combinedfleet.com, tabular records of movement (RO-33.htm, RO-34.htm)."
+    },
+    {
+      "base": "palau",
+      "ships": [
+        "akashi",
+        "itsukushima",
+        "hokaze"
+      ],
+      "notes": "Akashi arrived on 6 December and stayed until 2 January. Itsukushima arrived on the 5th and sailed on the 8th to mine the San Bernardino Strait. Hokaze was at Palau with Taiyo from 28 November to 12 December. Source: combinedfleet.com, tabular records of movement (Akashi_t.htm, Itsukushima_t.htm, hokaze_t.htm)."
+    },
+    {
+      "base": "kwajalein",
+      "ships": [
+        "shiretoko",
+        "iro",
+        "ondo",
+        "naruto",
+        "kongo-maru",
+        "kinryu-maru"
+      ],
+      "notes": "Shiretoko was there from 21 November, Ondo from the 5th; Naruto arrived on the 8th; Iro, Kongo Maru and Kinryu Maru sailed on the 8th with the Wake force. Source: combinedfleet.com, tabular records of movement (Shiretoko_t.htm, Iro_t.htm, Ondo_t.htm, Naruto2_t.htm, KongoM_t.htm, Kinryu_t.htm)."
+    },
+    {
+      "base": "kure",
+      "ships": [
+        "chiyoda",
+        "tender-chogei"
+      ],
+      "notes": "Chiyoda: \"at Kure\" on 8 December. Chogei was last recorded at Kure (15 October) before she reached Davao on 31 December: UNSURE where she was between. Source: combinedfleet.com, tabular records of movement (chiyoda_t.htm, Chogei_t.htm)."
+    },
+    {
+      "base": "mako",
+      "ships": [
+        "erimo"
+      ],
+      "notes": "She arrived on 8 December from Samah and sailed on the 11th. Source: combinedfleet.com, tabular records of movement (Erimo_t.htm)."
+    },
+    {
+      "base": "sasebo",
+      "ships": [
+        "sata"
+      ],
+      "notes": "In the Sasebo Naval District on 8 December, and at its arsenal on the 31st. Source: combinedfleet.com, tabular records of movement (Sata_t.htm)."
+    },
+    {
+      "base": "chichi-jima",
+      "ships": [
+        "tsurumi"
+      ],
+      "notes": "At Hahajima, on a water run, from 30 November to 9 December. Hahajima is not among the bases: Chichi-jima, 30 miles off, stands for it. Source: combinedfleet.com, tabular records of movement (Tsurumi_t.htm)."
+    },
+    {
+      "base": "saipan",
+      "ships": [
+        "kiyokawa-maru"
+      ],
+      "notes": "At Saipan from 2 December; her seaplanes bombed Guam from there. Source: combinedfleet.com, tabular records of movement (Kiyokawa_t.htm)."
+    },
+    {
+      "base": "paramushiro",
+      "ships": [
+        "kimikawa-maru",
+        "ishigaki",
+        "kamikaze",
+        "nokaze",
+        "namikaze",
+        "numakaze"
+      ],
+      "notes": "Kimikawa Maru left Paramushiro on 8 December for Ominato; Ishigaki lay in Kashiwabara Bay. Destroyer Division 1 (Kamikaze, Nokaze, Namikaze, Numakaze) left Ominato on 4 December to patrol the Kuriles; Paramushiro is where the first two were bound, and stands for all four. Source: combinedfleet.com, tabular records of movement (Kimikawa_t.htm, Ishigaki_t.htm, kamika_t.htm, nokaze_t.htm, namika_t.htm, numaka_t.htm)."
+    },
+    {
+      "base": "majuro",
+      "ships": [
+        "kamoi"
+      ],
+      "notes": "Arrived on 4 December and sailed on the 11th. Source: combinedfleet.com, tabular records of movement (Kamoi_t.htm)."
+    },
+    {
+      "base": "ominato",
+      "ships": [
+        "okikaze",
+        "kunashiri"
+      ],
+      "notes": "Okikaze left for Muroran on 8 December; Kunashiri left on patrol on the 7th, where to is not recorded. Source: combinedfleet.com, tabular records of movement (okikaz_t.htm, Kunashiri_t.htm)."
+    },
+    {
+      "base": "saigon",
+      "ships": [
+        "hakaze"
+      ],
+      "notes": "At Cape St Jacques, below Saigon, supporting the 22nd Air Flotilla. Source: combinedfleet.com, tabular records of movement (hakaze_t.htm)."
+    },
+    {
+      "base": "takao",
+      "ships": [
+        "wakataka"
+      ],
+      "notes": "\"Takao, Formosa\" on 8 December. Source: combinedfleet.com, tabular records of movement (Wakataka_t.htm)."
+    },
+    {
+      "base": "chinkai",
+      "ships": [
+        "asagao",
+        "fuyo",
+        "karukaya"
+      ],
+      "notes": "Destroyer Division 32, in the Chinkai Guard District on 8 December. Source: combinedfleet.com, tabular records of movement (Asagao_t.htm, Fuyo_t.htm, Karukaya_t.htm)."
+    },
+    {
+      "base": "kure",
+      "ships": [
+        "ro-57",
+        "ro-58",
+        "ro-59"
+      ],
+      "notes": "Submarine Division 6 (RO-57, RO-58, RO-59) moved from the Yokosuka gunnery school to the Kure Naval District on 1 November 1941 and trained crews in home waters through the war (Wikipedia, \"Japanese submarine Ro-57\", \"Ro-58\", \"Ro-59\")."
     }
   ],
-  "laidUp": [],
+  "laidUp": [
+    {
+      "ship": "i-159",
+      "base": "kobe",
+      "until": "1941-12-31",
+      "why": "As I-59. Overhauling at Kobe on 8 December; she sailed on 31 December (combinedfleet.com, tabular record of movement (I-159.htm))."
+    },
+    {
+      "ship": "i-60",
+      "base": "kure",
+      "until": "1941-12-31",
+      "why": "Being modernised at the Tama shipyard at Tamano on 8 December, then at Kobe, sailing on 31 December with I-59. Tamano is not among the bases: Kure is the nearest with a yard (combinedfleet.com, tabular record of movement (I-60.htm))."
+    },
+    {
+      "ship": "usugumo",
+      "base": "maizuru",
+      "until": "1942-07-20",
+      "why": "Mined off South China on 15 August 1940 and in dock at Maizuru until 20 July 1942 (combinedfleet.com, tabular records of movement (usugum_t.htm))."
+    },
+    {
+      "ship": "kiyosumi-maru",
+      "base": "osaka",
+      "until": "1941-12-18",
+      "why": "Being converted to an armed merchant cruiser at Osaka from 1 December; completed on the 18th (combinedfleet.com, tabular records of movement (Kiyosumi_t.htm))."
+    },
+    {
+      "ship": "ro-31",
+      "base": "kure",
+      "until": "1942-02-09",
+      "why": "In reserve at Kure since 1938; recommissioned on 9 February 1942 as a training boat (Wikipedia, \"Japanese submarine Ro-31\")."
+    }
+  ],
   "elsewhere": [
     {
       "ship": "kuri",

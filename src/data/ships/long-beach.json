@@ -5,16 +5,19 @@
   "commissioned": "1943-09-08",
   "joins": {
     "date": "1944-01-12",
-    "base": "pearl-harbor",
+    "base": "san-diego",
     "fix": "recorded"
   },
   "canal": {},
+  "leaves": "1945-07-12",
   "fate": {
     "kind": "survived",
     "how": "Transferred to the Soviet Navy"
   },
   "sources": [
     "Wikipedia, \"USS Long Beach (PF-34)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
-    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Long Beach (PF-34)\"); the day she passed it is worked back from her arrival."
-  ]
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Long Beach (PF-34)\"); the day she passed it is worked back from her arrival.",
+    "Handed to the Soviet Navy at Cold Bay on the day she leaves (Wikipedia, \"USS Long Beach (PF-34)\")."
+  ],
+  "notes": "She was at San Diego on 12 January 1944 (Wikipedia, \"USS Long Beach (PF-34)\")."
 }

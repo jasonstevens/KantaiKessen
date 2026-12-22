@@ -1,0 +1,16 @@
+{
+  "name": "1st Defense Battalion, Palmyra detachment",
+  "navy": "unitedStates",
+  "service": "marines",
+  "men": 158,
+  "stations": [
+    {
+      "from": "1941-12-08",
+      "base": "palmyra"
+    }
+  ],
+  "sources": [
+    "History of US Marine Corps Operations in World War II, vol. I (1958), part II, chapter 1: table of defence battalion strengths just before the attack, p. 66 (https://www.ibiblio.org/hyperwar/USMC/I/USMC-I-II-1.html)"
+  ],
+  "notes": "7 officers and 151 men. It was entered at Johnston Island before."
+}

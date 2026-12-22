@@ -4,8 +4,8 @@
   "navy": "unitedStates",
   "commissioned": "1943-10-29",
   "joins": {
-    "date": "1945-06-18",
-    "base": "pearl-harbor",
+    "date": "1945-07-08",
+    "base": "adak",
     "fix": "recorded"
   },
   "canal": {
@@ -17,5 +17,6 @@
   "sources": [
     "Wikipedia, \"USS Savage (DE-386)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Savage (DE-386)\")."
-  ]
+  ],
+  "notes": "She was at Adak (Kuluk Bay) on 8 July 1945 (Wikipedia, \"USS Savage (DE-386)\")."
 }

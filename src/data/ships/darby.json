@@ -4,9 +4,9 @@
   "navy": "unitedStates",
   "commissioned": "1943-11-15",
   "joins": {
-    "date": "1944-01-19",
+    "date": "1944-02-20",
     "base": "noumea",
-    "fix": "recorded"
+    "fix": "estimated"
   },
   "canal": {},
   "fate": {
@@ -15,5 +15,6 @@
   "sources": [
     "Wikipedia, \"USS Darby (DE-218)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Darby (DE-218)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She is given Nouméa on 20 February 1944, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Darby (DE-218)\")."
 }

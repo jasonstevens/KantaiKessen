@@ -3,6 +3,7 @@
   "navy": "japan",
   "service": "army",
   "men": 13000,
+  "quality": 0.8,
   "stations": [
     {
       "from": "1944-06-01",
@@ -10,6 +11,8 @@
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "Wikipedia, \"109th Division (Imperial Japanese Army)\" (https://en.wikipedia.org/wiki/109th_Division_(Imperial_Japanese_Army)), read December 2026",
+    "Quality 0.8, on the basis set out in doc/data/sources.md (\"Troop quality\"): garrison units and recruits made into a division within the year. UNSURE: a judgement."
+  ],
+  "notes": "Formed in May 1944 from the 1st Independent Mixed Brigade and other garrisons of the Bonins with recruits. The article gives 21,000 for the division; its garrison of Iwo Jima came to about the same number of all arms. Still unsourced: how it lay between Chichi Jima, where it is entered, and Iwo Jima, where its headquarters was."
 }

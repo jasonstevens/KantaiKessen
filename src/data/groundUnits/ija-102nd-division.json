@@ -3,6 +3,7 @@
   "navy": "japan",
   "service": "army",
   "men": 10000,
+  "quality": 0.8,
   "stations": [
     {
       "from": "1944-06-15",
@@ -10,6 +11,8 @@
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "Wikipedia, \"102nd Division (Imperial Japanese Army)\" (https://en.wikipedia.org/wiki/102nd_Division_(Imperial_Japanese_Army)), read December 2026",
+    "Quality 0.8, on the basis set out in doc/data/sources.md (\"Troop quality\"): a class C security division, formed in June 1944 from the garrison of the islands. UNSURE: a judgement."
+  ],
+  "notes": "Formed 15 June 1944 in the Visayas. Still unsourced: the strength, a round figure for a division of its kind."
 }

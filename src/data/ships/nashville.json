@@ -6,16 +6,20 @@
   "canal": {},
   "sensors": [
     {
-      "sensor": "usn-sc",
-      "from": "1942-06-01"
+      "sensor": "usn-fc",
+      "from": "1942-04-01"
     },
     {
-      "sensor": "usn-fc",
-      "from": "1942-06-01"
+      "sensor": "usn-sc",
+      "from": "1942-11-01"
     },
     {
       "sensor": "usn-sg",
-      "from": "1943-01-01"
+      "from": "1942-11-01"
+    },
+    {
+      "sensor": "usn-fd",
+      "from": "1942-11-01"
     }
   ],
   "fate": {
@@ -26,7 +30,8 @@
   "sources": [
     "Wikipedia, \"USS Nashville (CL-43)\": commissioning and fate.",
     "Dictionary of American Naval Fighting Ships, \"Nashville\" (CL-43), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs.",
-    "Through the Panama Canal from the Atlantic, where the scenario has her when it opens; the day she passed it is worked back from her arrival."
+    "Through the Panama Canal from the Atlantic, where the scenario has her when it opens; the day she passed it is worked back from her arrival.",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_cr_brooklyn.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Navypedia: Mark 3 in April 1942; SC, SG and two Mark 4 late in 1942, for which 1 November stands."
 }

@@ -4,9 +4,9 @@
   "navy": "unitedStates",
   "commissioned": "1943-11-04",
   "joins": {
-    "date": "1943-12-30",
+    "date": "1944-01-25",
     "base": "pearl-harbor",
-    "fix": "recorded"
+    "fix": "estimated"
   },
   "canal": {},
   "fate": {
@@ -16,5 +16,6 @@
   "sources": [
     "Wikipedia, \"USS Samuel S. Miles (DE-183)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Samuel S. Miles (DE-183)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She is given Pearl Harbor on 25 January 1944, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Samuel S. Miles (DE-183)\")."
 }

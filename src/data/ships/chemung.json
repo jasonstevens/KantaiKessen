@@ -3,11 +3,6 @@
   "class": "cimarron",
   "navy": "unitedStates",
   "commissioned": "1941-07-03",
-  "joins": {
-    "date": "1945-07-18",
-    "base": "pearl-harbor",
-    "fix": "recorded"
-  },
   "canal": {},
   "fate": {
     "kind": "survived",
@@ -16,5 +11,6 @@
   "sources": [
     "Wikipedia, \"USS Chemung (AO-30)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Chemung (AO-30)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She is given Pearl Harbor on 10 August 1945, worked out from the days her article gives on either side of it (Wikipedia, \"USS Chemung (AO-30)\")."
 }

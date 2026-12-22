@@ -4,13 +4,13 @@
   "navy": "unitedStates",
   "commissioned": "1945-02-05",
   "joins": {
-    "date": "1945-02-20",
-    "base": "pearl-harbor",
+    "date": "1945-04-12",
+    "base": "san-diego",
     "fix": "recorded"
   },
   "sensors": [
     {
-      "sensor": "usn-sc",
+      "sensor": "usn-sk",
       "from": "1945-02-05"
     },
     {
@@ -23,7 +23,8 @@
     "how": "Sold for scrapping"
   },
   "sources": [
-    "Wikipedia, \"USS Gilbert Islands\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+    "Wikipedia, \"USS Gilbert Islands\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_cv_commencement_bay.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She was at San Diego on 12 April 1945 (Wikipedia, \"USS Gilbert Islands\"). Navypedia: SG, SK-2 and SP as built."
 }

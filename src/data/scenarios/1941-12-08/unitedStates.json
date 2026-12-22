@@ -145,6 +145,7 @@
         "lon": -177.2
       },
       "speedKnots": 5,
+      "patrolFrom": "pearl-harbor",
       "ships": [
         "argonaut",
         "trout"
@@ -250,6 +251,7 @@
         "lon": 166.4
       },
       "speedKnots": 5,
+      "patrolFrom": "pearl-harbor",
       "ships": [
         "tambor",
         "triton"
@@ -272,6 +274,36 @@
       ],
       "fix": "estimated",
       "notes": "Thresher returning from a practice patrol north of Midway, escorted by Litchfield, out of Pearl Harbor on 6 December; Thresher entered about midday on the 8th and Litchfield on the 9th (Wikipedia, \"USS Thresher (SS-200)\", Wikipedia, \"USS Litchfield\"). Placed west of Oahu."
+    },
+    {
+      "name": "Salmon, off western Luzon",
+      "side": "allies",
+      "position": {
+        "lat": 16.6,
+        "lon": 119.6
+      },
+      "speedKnots": 5,
+      "patrolFrom": "manila",
+      "ships": [
+        "salmon"
+      ],
+      "fix": "estimated",
+      "notes": "On patrol from Manila along the west coast of Luzon since 27 November (Wikipedia, \"USS Salmon (SS-182)\"). Her position is worked out from that; no fix for the day was found."
+    },
+    {
+      "name": "S-36, off Cape Bolinao",
+      "side": "allies",
+      "position": {
+        "lat": 16.5,
+        "lon": 119.7
+      },
+      "speedKnots": 5,
+      "patrolFrom": "manila",
+      "ships": [
+        "s-36"
+      ],
+      "fix": "estimated",
+      "notes": "Left Cavite on 3 December for the coast north of Manila and was off Cape Bolinao; she heard on patrol that war had come (Wikipedia, \"USS S-36 (SS-141)\"). Her position is worked out from that; no fix for the day was found."
     }
   ],
   "ports": [
@@ -501,7 +533,6 @@
         "saury",
         "spearfish",
         "sculpin",
-        "squalus",
         "sailfish",
         "sealion",
         "seawolf"
@@ -521,6 +552,29 @@
         "tippecanoe"
       ],
       "notes": "In port, on West Coast runs for the next three months (Wikipedia, \"USS Tippecanoe (AO-21)\")."
+    },
+    {
+      "base": "manila",
+      "ships": [
+        "swordfish",
+        "searaven",
+        "trinity"
+      ],
+      "notes": "Swordfish at Manila from 22 November until the war came; Trinity at the Sangley Point fuel docks since 3 December, sailing south for Balikpapan (Wikipedia, \"USS Swordfish (SS-193)\", \"USS Trinity (AO-13)\"). Searaven is placed with her squadron: her article gives no day. UNSURE for Searaven."
+    },
+    {
+      "base": "balikpapan",
+      "ships": [
+        "black-hawk"
+      ],
+      "notes": "At Balikpapan with destroyers of the Asiatic Fleet (Wikipedia, \"USS Black Hawk (AD-9)\")."
+    },
+    {
+      "base": "san-francisco",
+      "ships": [
+        "sabine"
+      ],
+      "notes": "Running oil between California and Pearl Harbor in 1941; not among the ships present on the 7th. San Francisco is taken as her port. UNSURE: no record read gives her place on the day (Wikipedia, \"USS Sabine (AO-25)\")."
     }
   ],
   "laidUp": [
@@ -737,6 +791,22 @@
       "base": "san-francisco",
       "until": "1942-01-07",
       "why": "In dry dock at Mare Island, sailing for Pearl Harbor on 7 January 1942 (Wikipedia, \"USS Tuna (SS-203)\")."
+    },
+    {
+      "ship": "seadragon",
+      "base": "manila",
+      "until": "1941-12-15",
+      "why": "In overhaul at the Cavite Navy Yard, with Sealion alongside; hit in the raid of 10 December, patched, and away on the night of the 15th (Wikipedia, \"USS Seadragon (SS-194)\")."
+    },
+    {
+      "ship": "rigel",
+      "base": "pearl-harbor",
+      "until": "1942-04-07",
+      "why": "Under conversion in the Pearl Harbor yard since July 1941, finished on 7 April 1942 (Wikipedia, \"USS Rigel (AD-13)\"); she lay in berth 13 there on 7 December (her commanding officer's report, ibiblio.org/hyperwar/USN/ships/logs/AR/ar11-Pearl.html).",
+      "berth": {
+        "berth": "B-13",
+        "fix": "recorded"
+      }
     }
   ],
   "elsewhere": [
@@ -818,7 +888,7 @@
     },
     {
       "ship": "quincy",
-      "where": "Atlantic Fleet, on convoy escort and Neutrality Patrol; refitted at New York from March to May 1942 and passed the Panama Canal in June. UNSURE: from memory of her DANFS entry.",
+      "where": "Atlantic Fleet, on convoy escort and Neutrality Patrol; under overhaul at New York from March to the end of May 1942, and at San Diego on 19 June (Wikipedia, \"USS Quincy (CA-39)\").",
       "arrives": {
         "date": "1942-06-19",
         "base": "san-diego"
@@ -929,34 +999,18 @@
       }
     },
     {
-      "ship": "wasp",
-      "where": "the Atlantic or the United States",
-      "arrives": {
-        "date": "1942-05-15",
-        "base": "pearl-harbor"
-      }
-    },
-    {
-      "ship": "north-carolina",
-      "where": "the Atlantic or the United States",
-      "arrives": {
-        "date": "1942-06-10",
-        "base": "pearl-harbor"
-      }
-    },
-    {
       "ship": "washington",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1942-08-23",
-        "base": "noumea"
+        "date": "1942-09-14",
+        "base": "tongatabu"
       }
     },
     {
       "ship": "benson",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1945-05-12",
+        "date": "1945-05-29",
         "base": "pearl-harbor"
       }
     },
@@ -964,7 +1018,7 @@
       "ship": "mayo",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1945-05-05",
+        "date": "1945-05-28",
         "base": "pearl-harbor"
       }
     },
@@ -972,7 +1026,7 @@
       "ship": "madison",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1943-03-06",
+        "date": "1945-05-20",
         "base": "pearl-harbor"
       }
     },
@@ -980,7 +1034,7 @@
       "ship": "hilary-p-jones",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1943-03-06",
+        "date": "1945-05-18",
         "base": "pearl-harbor"
       }
     },
@@ -988,7 +1042,7 @@
       "ship": "charles-f-hughes",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1945-06-13",
+        "date": "1945-05-23",
         "base": "pearl-harbor"
       }
     },
@@ -996,7 +1050,7 @@
       "ship": "livermore",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1942-06-22",
+        "date": "1945-07-15",
         "base": "pearl-harbor"
       }
     },
@@ -1004,7 +1058,7 @@
       "ship": "kearny",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1942-09-28",
+        "date": "1945-08-25",
         "base": "pearl-harbor"
       }
     },
@@ -1012,7 +1066,7 @@
       "ship": "eberle",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1945-06-08",
+        "date": "1945-07-20",
         "base": "pearl-harbor"
       }
     },
@@ -1020,7 +1074,7 @@
       "ship": "ludlow",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1945-06-27",
+        "date": "1945-07-17",
         "base": "pearl-harbor"
       }
     },
@@ -1028,7 +1082,7 @@
       "ship": "edison",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1942-03-26",
+        "date": "1945-07-15",
         "base": "pearl-harbor"
       }
     },
@@ -1036,7 +1090,7 @@
       "ship": "ericsson",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1942-05-15",
+        "date": "1945-07-20",
         "base": "pearl-harbor"
       }
     },
@@ -1044,48 +1098,32 @@
       "ship": "wilkes",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1943-05-21",
-        "base": "pearl-harbor"
+        "date": "1944-01-20",
+        "base": "bora-bora"
       }
     },
     {
       "ship": "nicholson",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1945-02-15",
-        "base": "pearl-harbor"
+        "date": "1944-02-15",
+        "base": "milne-bay"
       }
     },
     {
       "ship": "swanson",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1944-10-20",
-        "base": "pearl-harbor"
+        "date": "1944-02-05",
+        "base": "noumea"
       }
     },
     {
       "ship": "pocomoke",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1942-10-30",
-        "base": "pearl-harbor"
-      }
-    },
-    {
-      "ship": "griffin-griffin",
-      "where": "the Atlantic or the United States",
-      "arrives": {
-        "date": "1942-02-14",
-        "base": "pearl-harbor"
-      }
-    },
-    {
-      "ship": "black-hawk",
-      "where": "the Atlantic or the United States",
-      "arrives": {
-        "date": "1942-06-15",
-        "base": "pearl-harbor"
+        "date": "1942-12-02",
+        "base": "san-francisco"
       }
     },
     {
@@ -1094,22 +1132,6 @@
       "arrives": {
         "date": "1945-01-09",
         "base": "pearl-harbor"
-      }
-    },
-    {
-      "ship": "humboldt",
-      "where": "the Atlantic or the United States",
-      "arrives": {
-        "date": "1944-06-04",
-        "base": "noumea"
-      }
-    },
-    {
-      "ship": "sabine",
-      "where": "the Atlantic or the United States",
-      "arrives": {
-        "date": "1942-06-15",
-        "base": "dutch-harbor"
       }
     },
     {
@@ -1124,23 +1146,23 @@
       "ship": "sangamon",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1943-07-15",
-        "base": "noumea"
+        "date": "1943-01-15",
+        "base": "efate"
       }
     },
     {
       "ship": "santee",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1942-09-19",
-        "base": "pearl-harbor"
+        "date": "1944-02-28",
+        "base": "san-diego"
       }
     },
     {
       "ship": "chemung",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1945-07-18",
+        "date": "1945-08-10",
         "base": "pearl-harbor"
       }
     },
@@ -1153,43 +1175,27 @@
       }
     },
     {
-      "ship": "trinity",
-      "where": "the Atlantic or the United States",
-      "arrives": {
-        "date": "1942-03-17",
-        "base": "fremantle"
-      }
-    },
-    {
       "ship": "rapidan",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1944-03-19",
-        "base": "pearl-harbor"
+        "date": "1944-04-10",
+        "base": "puget-sound"
       }
     },
     {
       "ship": "salinas",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1942-08-01",
-        "base": "sydney"
+        "date": "1944-04-02",
+        "base": "san-pedro"
       }
     },
     {
       "ship": "denebola",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1945-04-30",
+        "date": "1945-06-10",
         "base": "pearl-harbor"
-      }
-    },
-    {
-      "ship": "rigel",
-      "where": "the Atlantic or the United States",
-      "arrives": {
-        "date": "1942-11-14",
-        "base": "noumea"
       }
     },
     {
@@ -1197,54 +1203,6 @@
       "where": "the Atlantic or the United States",
       "arrives": {
         "date": "1944-02-07",
-        "base": "pearl-harbor"
-      }
-    },
-    {
-      "ship": "s-36",
-      "where": "the Atlantic or the United States",
-      "arrives": {
-        "date": "1942-01-15",
-        "base": "pearl-harbor"
-      }
-    },
-    {
-      "ship": "salmon",
-      "where": "the Atlantic or the United States",
-      "arrives": {
-        "date": "1942-03-23",
-        "base": "fremantle"
-      }
-    },
-    {
-      "ship": "swordfish",
-      "where": "the Atlantic or the United States",
-      "arrives": {
-        "date": "1942-03-09",
-        "base": "fremantle"
-      }
-    },
-    {
-      "ship": "seadragon",
-      "where": "the Atlantic or the United States",
-      "arrives": {
-        "date": "1942-03-04",
-        "base": "fremantle"
-      }
-    },
-    {
-      "ship": "searaven",
-      "where": "the Atlantic or the United States",
-      "arrives": {
-        "date": "1942-11-24",
-        "base": "fremantle"
-      }
-    },
-    {
-      "ship": "gar",
-      "where": "the Atlantic or the United States",
-      "arrives": {
-        "date": "1942-01-15",
         "base": "pearl-harbor"
       }
     },
@@ -1313,16 +1271,12 @@
       }
     },
     {
-      "ship": "albemarle",
-      "where": "Atlantic: at Norfolk, Virginia, taking on passengers; in the Atlantic (Iceland, Bermuda) through 1942 (Wikipedia, \"USS Albemarle (AV-5)\")."
-    },
-    {
       "ship": "altair",
-      "where": "Atlantic: at Hamilton, Bermuda, since 11 November; Bermuda, San Juan and Trinidad through 1942 (Wikipedia, \"USS Altair (AD-11)\")."
-    },
-    {
-      "ship": "barnegat",
-      "where": "Atlantic: on trials from the Boston Navy Yard since 12 November; Iceland and North Africa in 1942 (Wikipedia, \"USS Barnegat (AVP-10)\")."
+      "where": "Atlantic: at Hamilton, Bermuda, since 11 November; Bermuda, San Juan and Trinidad through 1942 (Wikipedia, \"USS Altair (AD-11)\").",
+      "arrives": {
+        "date": "1945-09-01",
+        "base": "pearl-harbor"
+      }
     },
     {
       "ship": "cimarron",
@@ -1333,10 +1287,6 @@
       }
     },
     {
-      "ship": "gannet",
-      "where": "Atlantic: tending patrol planes at Bermuda; there and at Norfolk for the war (Wikipedia, \"USS Gannet (AM-41)\")."
-    },
-    {
       "ship": "guadalupe",
       "where": "Atlantic: at Norfolk since 13 November, then Baltimore to be armed; sailed for the Pacific in January 1942, no day or port given, and was at Pearl Harbor by 2 June, the day she is taken to arrive (Wikipedia, \"USS Guadalupe (AO-32)\").",
       "arrives": {
@@ -1345,12 +1295,12 @@
       }
     },
     {
-      "ship": "lapwing",
-      "where": "Atlantic: based at Trinidad; the Caribbean, then Greenland from 26 February 1942, for the war (Wikipedia, \"USS Lapwing (AM-1)\")."
-    },
-    {
       "ship": "patoka",
-      "where": "South Atlantic: moored at Recife, Brazil, there into 1943 (Wikipedia, \"USS Patoka\")."
+      "where": "South Atlantic: moored at Recife, Brazil, there into 1943 (Wikipedia, \"USS Patoka\").",
+      "arrives": {
+        "date": "1944-07-10",
+        "base": "pearl-harbor"
+      }
     },
     {
       "ship": "s-30",
@@ -1386,19 +1336,51 @@
     },
     {
       "ship": "sandpiper",
-      "where": "Caribbean: working from Trinidad, no port given for the day; Greenland from the spring of 1942 (Wikipedia, \"USS Sandpiper (AM-51)\")."
-    },
-    {
-      "ship": "sapelo",
-      "where": "North Atlantic: at sea between Argentia and Reykjavik, on those runs into 1943 (Wikipedia, \"USS Sapelo\")."
+      "where": "Caribbean: working from Trinidad, no port given for the day; Greenland from the spring of 1942 (Wikipedia, \"USS Sandpiper (AM-51)\").",
+      "arrives": {
+        "date": "1945-08-17",
+        "base": "pearl-harbor"
+      }
     },
     {
       "ship": "suwannee",
-      "where": "Atlantic: at the Norfolk Navy Yard after a run from Argentia; converted to an escort carrier in 1942 (Wikipedia, \"USS Suwannee (CVE-27)\")."
+      "where": "Atlantic: at the Norfolk Navy Yard after a run from Argentia; converted to an escort carrier in 1942 (Wikipedia, \"USS Suwannee (CVE-27)\").",
+      "arrives": {
+        "date": "1943-01-04",
+        "base": "noumea"
+      }
     },
     {
-      "ship": "thrush",
-      "where": "South Atlantic: arrived at Belem, Brazil, on 7 December; Brazil until October 1942 (Wikipedia, \"USS Thrush (AM-18)\")."
+      "ship": "gar",
+      "where": "On passage from Panama to San Diego: she passed the canal on 3 December (Wikipedia, \"USS Gar (SS-206)\").",
+      "arrives": {
+        "date": "1941-12-10",
+        "base": "san-diego"
+      }
+    },
+    {
+      "ship": "north-carolina",
+      "where": "Atlantic: working up on the east coast.",
+      "arrives": {
+        "date": "1942-06-19",
+        "base": "san-diego"
+      }
+    },
+    {
+      "ship": "wasp",
+      "where": "Atlantic Fleet.",
+      "arrives": {
+        "date": "1942-06-19",
+        "base": "san-diego"
+      }
+    },
+    {
+      "ship": "griffin-griffin",
+      "where": "Atlantic: at Argentia or Newport.",
+      "arrives": {
+        "date": "1942-04-15",
+        "base": "brisbane"
+      }
     }
   ],
   "sources": [

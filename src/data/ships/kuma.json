@@ -3,12 +3,7 @@
   "class": "kuma",
   "navy": "japan",
   "commissioned": "1920-08-31",
-  "sensors": [
-    {
-      "sensor": "ijn-type-22",
-      "from": "1943-10-01"
-    }
-  ],
+  "sensors": [],
   "fate": {
     "kind": "sunk",
     "date": "1944-01-11",
@@ -16,7 +11,8 @@
   },
   "sources": [
     "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Kuma: Tabular Record of Movement\" (kuma_t.htm).",
-    "Wikipedia, \"Japanese cruiser Kuma\", and the works it cites."
+    "Wikipedia, \"Japanese cruiser Kuma\", and the works it cites.",
+    "Navypedia, https://www.navypedia.org/ships/japan/jap_cr_kuma.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Navypedia: no set for her before she was sunk; her record of movement has only a request for one. The Type 22 the data gave her is gone."
 }

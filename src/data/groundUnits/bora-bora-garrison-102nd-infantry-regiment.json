@@ -2,7 +2,7 @@
   "name": "Bora Bora garrison (102nd Infantry Regiment)",
   "navy": "unitedStates",
   "service": "army",
-  "men": 4000,
+  "men": 3850,
   "stations": [
     {
       "from": "1942-02-17",
@@ -10,6 +10,8 @@
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "L. Morton, Strategy and Command: The First Two Years (US Army in World War II, 1962), ch. 9, table 4, army strength in the Pacific, April 1942 (https://www.ibiblio.org/hyperwar/USA/USA-P-Strategy/Strategy-9.html)",
+    "L. Morton, Strategy and Command: The First Two Years (US Army in World War II, 1962), ch. 9, sailed 27 January 1942 and took three weeks (https://www.ibiblio.org/hyperwar/USA/USA-P-Strategy/Strategy-9.html)"
+  ],
+  "notes": "3,850 present in April 1942."
 }

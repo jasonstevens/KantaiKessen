@@ -4,7 +4,7 @@
   "navy": "unitedStates",
   "commissioned": "1944-03-31",
   "joins": {
-    "date": "1944-06-05",
+    "date": "1944-06-26",
     "base": "pearl-harbor",
     "fix": "recorded"
   },
@@ -15,5 +15,6 @@
   "sources": [
     "Wikipedia, \"USS John C. Butler (DE-339)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: her article has her pass it (Wikipedia, \"USS John C. Butler (DE-339)\"), with no day read from it; the day is worked back from her arrival."
-  ]
+  ],
+  "notes": "She was at Pearl Harbor on 26 June 1944 (Wikipedia, \"USS John C. Butler (DE-339)\")."
 }

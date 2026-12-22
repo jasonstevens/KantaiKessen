@@ -2,14 +2,15 @@
   "name": "43rd Division",
   "navy": "japan",
   "service": "army",
-  "men": 13000,
+  "men": 13039,
   "stations": [
     {
-      "from": "1944-05-20",
+      "from": "1944-05-19",
       "base": "saipan"
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "Wikipedia, \"43rd Division (Imperial Japanese Army)\" (https://en.wikipedia.org/wiki/43rd_Division_(Imperial_Japanese_Army)), read December 2026"
+  ],
+  "notes": "The bulk left Tateyama on 14 May 1944 and landed at Saipan on the 19th; the 118th Infantry lost two thirds of its men at sea and came on 9 June. 13,039 is its strength at full."
 }

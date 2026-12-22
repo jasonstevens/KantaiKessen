@@ -4,11 +4,13 @@
   "navy": "unitedStates",
   "commissioned": "1944-09-04",
   "joins": {
-    "date": "1945-04-15",
-    "base": "pearl-harbor",
-    "fix": "estimated"
+    "date": "1944-12-22",
+    "base": "bora-bora",
+    "fix": "recorded"
   },
-  "canal": {},
+  "canal": {
+    "date": "1944-12-07"
+  },
   "fate": {
     "kind": "survived"
   },
@@ -16,5 +18,5 @@
     "Wikipedia, \"USS Walton (DE-361)\", and the works it cites: commissioning and fate from the article's summary box.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Walton (DE-361)\"); the day she passed it is worked back from her arrival."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+  "notes": "She was at Bora Bora on 22 December 1944 (Wikipedia, \"USS Walton (DE-361)\")."
 }

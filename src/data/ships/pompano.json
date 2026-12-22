@@ -4,10 +4,13 @@
   "navy": "unitedStates",
   "commissioned": "1937-06-12",
   "fate": {
-    "kind": "survived",
-    "how": "Possibly struck a mine north of Honshū in September 1943"
+    "kind": "sunk",
+    "date": "1943-09-20",
+    "how": "Lost with all hands off northern Honshu in September 1943, possibly mined; the day is not known"
   },
   "sources": [
-    "Wikipedia, \"USS Pompano (SS-181)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+    "Wikipedia, \"USS Pompano (SS-181)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Wikipedia, \"USS Pompano (SS-181)\": her loss."
+  ],
+  "notes": "She left Midway on 20 August 1943 and never returned; no day is on record, and 20 September is set in the month her article gives. UNSURE."
 }

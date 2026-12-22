@@ -4,10 +4,13 @@
   "aircraft": "b-25c",
   "count": 30,
   "experience": "trained",
-  "base": "port-moresby",
+  "base": "townsville",
   "from": "1942-09-01",
-  "sources": [
-    "Entered from memory of the unit's history, with no source open: UNSURE."
+  "formedFrom": [
+    "3rd Bombardment Group (Dive)"
   ],
-  "notes": "UNSURE: the day, the strength and the base are from memory, the strength in round numbers and the base the one in the data nearest where the unit was; its crews' experience is judged."
+  "sources": [
+    "M. Maurer, ed., Air Force Combat Units of World War II (1961), 3d Bombardment Group: Charters Towers 10 March 1942, Port Moresby 28 January 1943 (https://archive.org/details/AirForceCombatUnitsOfWorldWarIi)"
+  ],
+  "notes": "It was entered at Port Moresby before; Townsville is the nearest base to Charters Towers. It had other types before the B-25, which the data has no file for, so it comes with the B-25C. Still unsourced: the strength, a round figure. Experience is judged."
 }

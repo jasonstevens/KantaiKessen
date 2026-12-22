@@ -11,7 +11,7 @@
   "sensors": [
     {
       "sensor": "ijn-type-22",
-      "from": "1944-04-01"
+      "from": "1944-06-30"
     }
   ],
   "fate": {
@@ -23,5 +23,5 @@
     "Wikipedia, \"Japanese destroyer Shimakaze (1942)\", and the works it cites: commissioning and fate from the article's summary box.",
     "combinedfleet.com, \"IJN Shimakaze: Tabular Record of Movement\", http://www.combinedfleet.com/shimak_t.htm: her completion, where, and her fate."
   ],
-  "notes": "She joins on the day she was completed, at Maizuru, where her record of movement has her completed. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She joins on the day she was completed, at Maizuru, where her record of movement has her completed. Her radar is from her record of movement: Type 22 found aboard at a survey of 30 June 1944 (the last day of the refit, or the day she sailed or was undocked after it)."
 }

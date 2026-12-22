@@ -3,6 +3,7 @@
   "navy": "japan",
   "service": "army",
   "men": 6500,
+  "quality": 0.8,
   "stations": [
     {
       "from": "1941-12-08",
@@ -14,6 +15,8 @@
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+    "L. Morton, The Fall of the Philippines (US Army in World War II, 1953), ch. 15, about 6,500 men, organised early in 1941 as a garrison unit; \"inexperienced and untrained\" (https://www.ibiblio.org/hyperwar/USA/USA-P-PI/USA-P-PI-15.html)",
+    "L. Morton, The Fall of the Philippines (US Army in World War II, 1953), ch. 14, it landed on 1 January 1942 (https://www.ibiblio.org/hyperwar/USA/USA-P-PI/USA-P-PI-14.html)",
+    "Quality 0.8, on the basis set out in doc/data/sources.md (\"Troop quality\"): a garrison brigade raised in 1941, which had not fought or trained as a field unit (Morton, ch. 15). UNSURE: a judgement."
   ]
 }

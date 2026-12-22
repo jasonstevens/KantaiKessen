@@ -4,8 +4,8 @@
   "navy": "unitedStates",
   "commissioned": "1944-02-01",
   "joins": {
-    "date": "1945-01-27",
-    "base": "pearl-harbor",
+    "date": "1945-03-04",
+    "base": "manus",
     "fix": "recorded"
   },
   "canal": {},
@@ -15,5 +15,6 @@
   "sources": [
     "Wikipedia, \"USS Gunason (DE-795)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: her article has her pass it (Wikipedia, \"USS Gunason (DE-795)\"), with no day read from it; the day is worked back from her arrival."
-  ]
+  ],
+  "notes": "She was at Manus (Seeadler Harbour) on 4 March 1945 (Wikipedia, \"USS Gunason (DE-795)\")."
 }

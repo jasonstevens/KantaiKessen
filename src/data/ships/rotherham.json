@@ -10,8 +10,8 @@
   },
   "sensors": [
     {
-      "sensor": "rn-type-273",
-      "from": "1943-01-01"
+      "sensor": "rn-type-272",
+      "from": "1944-06-30"
     }
   ],
   "fate": {
@@ -20,7 +20,8 @@
   "sources": [
     "Wikipedia, \"HMS Rotherham (H09)\", and the works it cites: commissioning and fate from the article's summary box.",
     "uboat.net, Allied Warships: HMS Rotherham (uboat.net/allies/warships), the dated events of her passage out and her service in the theatre.",
-    "naval-history.net, Lt Cdr G. B. Mason, \"HMS Rotherham\", Service Histories of Royal Navy Warships in World War 2."
+    "naval-history.net, Lt Cdr G. B. Mason, \"HMS Rotherham\", Service Histories of Royal Navy Warships in World War 2.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_q_r.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "She arrived at Bombay with Battler from Aden around 1200 on 26 October 1943 (uboat.net). In February and March 1943 she had come to Trincomalee from Kilindini with the Pamphlet convoy and Operation Sleuth and gone back to the South Atlantic (Mason); that visit is left out. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She arrived at Bombay with Battler from Aden around 1200 on 26 October 1943 (uboat.net). In February and March 1943 she had come to Trincomalee from Kilindini with the Pamphlet convoy and Operation Sleuth and gone back to the South Atlantic (Mason); that visit is left out. Radar, from Navypedia: none as built that finds ships, and Type 271 or 272 on most of the class in 1944. UNSURE: the day within that span is by rule (doc/data/sources.md, \"Radar\")."
 }

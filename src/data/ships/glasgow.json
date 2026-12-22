@@ -6,12 +6,22 @@
   "leaves": "1942-03-15",
   "sensors": [
     {
-      "sensor": "rn-type-273",
-      "from": "1942-03-01"
+      "sensor": "rn-type-271",
+      "from": "1942-08-31",
+      "until": "1945-05-31"
+    },
+    {
+      "sensor": "rn-type-281",
+      "from": "1942-08-31"
     },
     {
       "sensor": "rn-type-284",
-      "from": "1942-03-01"
+      "from": "1942-08-31",
+      "until": "1945-05-31"
+    },
+    {
+      "sensor": "rn-type-274",
+      "from": "1945-05-31"
     }
   ],
   "fate": {
@@ -20,7 +30,8 @@
   },
   "sources": [
     "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Glasgow\".",
-    "uboat.net, Allied Warships: HMS Glasgow."
+    "uboat.net, Allied Warships: HMS Glasgow.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_cr_southampton.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "She leaves on 15 March 1942, the day she sailed from Colombo for Durban, on her way to refit at New York; she came back only in October 1945 (uboat.net; Mason). UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She leaves on 15 March 1942, the day she sailed from Colombo for Durban, on her way to refit at New York; she came back only in October 1945 (uboat.net; Mason). Radar, from Navypedia: Types 271, 281 and 284 in August 1942; Type 274 for the 284 in May 1945, the 271 coming off; the last day of each refit's month stands for the day."
 }

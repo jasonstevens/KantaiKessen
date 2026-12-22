@@ -131,6 +131,565 @@
       ],
       "fix": "estimated",
       "notes": "San Francisco escorting transports with the 37th Division from San Francisco to Suva, and others on to Auckland, whence she returned to Pearl Harbor on 29 June. UNSURE: the record read says only that she \"headed west at the end of May\". Placed about three-quarters of the way along the direct track from San Francisco to Suva, on the assumption of sailing on 26 May and reaching Fiji about 10-11 June at 12 knots, the dates remembered from the Army's account of the division's move and not re-read."
+    },
+    {
+      "name": "Cachalot, off Midway",
+      "side": "allies",
+      "position": {
+        "lat": 28.5,
+        "lon": -177.6
+      },
+      "speedKnots": 5,
+      "patrolFrom": "pearl-harbor",
+      "ships": [
+        "cachalot"
+      ],
+      "fix": "estimated",
+      "notes": "With the submarines round Midway in the battle, and cleared Midway for Japan on 9 June (Wikipedia, \"USS Cachalot (SS-170)\"). Her position is worked out from that; no fix for the day was found."
+    },
+    {
+      "name": "Cuttlefish, west of Midway",
+      "side": "allies",
+      "position": {
+        "lat": 28.6,
+        "lon": 170.5
+      },
+      "speedKnots": 5,
+      "patrolFrom": "pearl-harbor",
+      "ships": [
+        "cuttlefish"
+      ],
+      "fix": "estimated",
+      "notes": "Ordered to patrol about 700 miles west of Midway in the battle; back at Pearl Harbor on 15 June (Wikipedia, \"USS Cuttlefish (SS-171)\"). Her position is worked out from that; no fix for the day was found."
+    },
+    {
+      "name": "Flying Fish, off Midway",
+      "side": "allies",
+      "position": {
+        "lat": 28.6,
+        "lon": -178.0
+      },
+      "speedKnots": 5,
+      "patrolFrom": "pearl-harbor",
+      "ships": [
+        "flying-fish"
+      ],
+      "fix": "estimated",
+      "notes": "On the patrol line west of Midway, and refitting there from 9 June (Wikipedia, \"USS Flying Fish (SS-229)\"). Her position is worked out from that; no fix for the day was found."
+    },
+    {
+      "name": "Gato, off Midway",
+      "side": "allies",
+      "position": {
+        "lat": 28.4,
+        "lon": -179.9
+      },
+      "speedKnots": 5,
+      "patrolFrom": "pearl-harbor",
+      "ships": [
+        "gato"
+      ],
+      "fix": "estimated",
+      "notes": "On station west of Midway in the battle, her patrol ending at Pearl Harbor on 10 June (Wikipedia, \"USS Gato (SS-212)\"). Her position is worked out from that; no fix for the day was found."
+    },
+    {
+      "name": "Grayling, off Midway",
+      "side": "allies",
+      "position": {
+        "lat": 29.8,
+        "lon": -179.2
+      },
+      "speedKnots": 5,
+      "patrolFrom": "pearl-harbor",
+      "ships": [
+        "grayling"
+      ],
+      "fix": "estimated",
+      "notes": "On the Midway patrol; bombed by B-17s by mistake on 7 June (Wikipedia, \"USS Grayling (SS-209)\"). Her position is worked out from that; no fix for the day was found."
+    },
+    {
+      "name": "Grenadier, off Midway",
+      "side": "allies",
+      "position": {
+        "lat": 30.3,
+        "lon": -178.0
+      },
+      "speedKnots": 5,
+      "patrolFrom": "pearl-harbor",
+      "ships": [
+        "grenadier"
+      ],
+      "fix": "estimated",
+      "notes": "Sent from the East China Sea on 25 May to join the patrol line off Midway (Wikipedia, \"USS Grenadier (SS-210)\"). Her position is worked out from that; no fix for the day was found."
+    },
+    {
+      "name": "Gudgeon, off Midway",
+      "side": "allies",
+      "position": {
+        "lat": 30.6,
+        "lon": -177.2
+      },
+      "speedKnots": 5,
+      "patrolFrom": "pearl-harbor",
+      "ships": [
+        "gudgeon"
+      ],
+      "fix": "estimated",
+      "notes": "On the patrol line round Midway from 18 May; back at Pearl Harbor on 14 June (Wikipedia, \"USS Gudgeon (SS-211)\"). Her position is worked out from that; no fix for the day was found."
+    },
+    {
+      "name": "Grouper, off Midway",
+      "side": "allies",
+      "position": {
+        "lat": 27.6,
+        "lon": -179.4
+      },
+      "speedKnots": 5,
+      "patrolFrom": "pearl-harbor",
+      "ships": [
+        "grouper"
+      ],
+      "fix": "estimated",
+      "notes": "On the fringe of the battle of Midway; at Midway from about 9 June and away for Japan on the 12th (Wikipedia, \"USS Grouper (SS-214)\"). Her position is worked out from that; no fix for the day was found."
+    },
+    {
+      "name": "Tambor, off Midway",
+      "side": "allies",
+      "position": {
+        "lat": 30.2,
+        "lon": -179.5
+      },
+      "speedKnots": 5,
+      "patrolFrom": "pearl-harbor",
+      "ships": [
+        "tambor"
+      ],
+      "fix": "estimated",
+      "notes": "On the 150-mile circle round Midway; sighted the Japanese cruisers on 5 June (Wikipedia, \"USS Tambor (SS-198)\"). Her position is worked out from that; no fix for the day was found."
+    },
+    {
+      "name": "Trout, off Midway",
+      "side": "allies",
+      "position": {
+        "lat": 27.3,
+        "lon": -178.8
+      },
+      "speedKnots": 5,
+      "patrolFrom": "pearl-harbor",
+      "ships": [
+        "trout"
+      ],
+      "fix": "estimated",
+      "notes": "With the Midway patrol group; picked up two survivors of Mikuma on 9 June and was back at Pearl Harbor on the 14th (Wikipedia, \"USS Trout (SS-202)\"). Her position is worked out from that; no fix for the day was found."
+    },
+    {
+      "name": "Pike, north of Oahu",
+      "side": "allies",
+      "position": {
+        "lat": 23.6,
+        "lon": -158.6
+      },
+      "speedKnots": 5,
+      "patrolFrom": "pearl-harbor",
+      "ships": [
+        "pike"
+      ],
+      "fix": "estimated",
+      "notes": "On patrol north of Oahu from 30 May to 9 June (Wikipedia, \"USS Pike (SS-173)\"). Her position is worked out from that; no fix for the day was found."
+    },
+    {
+      "name": "Tarpon, north of Oahu",
+      "side": "allies",
+      "position": {
+        "lat": 23.5,
+        "lon": -157.6
+      },
+      "speedKnots": 5,
+      "patrolFrom": "pearl-harbor",
+      "ships": [
+        "tarpon"
+      ],
+      "fix": "estimated",
+      "notes": "On patrol north of Oahu from 30 May to 9 June (Wikipedia, \"USS Tarpon (SS-175)\"). Her position is worked out from that; no fix for the day was found."
+    },
+    {
+      "name": "Finback, for Pearl Harbor",
+      "side": "allies",
+      "position": {
+        "lat": 23.0,
+        "lon": -161.0
+      },
+      "speedKnots": 12,
+      "boundFor": "pearl-harbor",
+      "ships": [
+        "finback"
+      ],
+      "fix": "estimated",
+      "notes": "Out for the battle of Midway from 31 May; back at Pearl Harbor on 9 June (Wikipedia, \"USS Finback (SS-230)\"). Her position is worked out from that; no fix for the day was found."
+    },
+    {
+      "name": "Trigger, for Pearl Harbor",
+      "side": "allies",
+      "position": {
+        "lat": 24.0,
+        "lon": -163.5
+      },
+      "speedKnots": 12,
+      "boundFor": "pearl-harbor",
+      "ships": [
+        "trigger"
+      ],
+      "fix": "estimated",
+      "notes": "Aground off Midway on 6 June and back at Pearl Harbor on the 9th (Wikipedia, \"USS Trigger (SS-237)\"). Her position is worked out from that; no fix for the day was found."
+    },
+    {
+      "name": "Drum, for Pearl Harbor",
+      "side": "allies",
+      "position": {
+        "lat": 28.0,
+        "lon": -179.0
+      },
+      "speedKnots": 12,
+      "boundFor": "pearl-harbor",
+      "ships": [
+        "drum"
+      ],
+      "fix": "estimated",
+      "notes": "On her way home from Japan, reaching Pearl Harbor on 12 June (Wikipedia, \"USS Drum (SS-228)\"). Her position is worked out from that; no fix for the day was found."
+    },
+    {
+      "name": "Pompano, for Midway",
+      "side": "allies",
+      "position": {
+        "lat": 30.5,
+        "lon": 165.0
+      },
+      "speedKnots": 12,
+      "boundFor": "midway",
+      "ships": [
+        "pompano"
+      ],
+      "fix": "estimated",
+      "notes": "On her way home from between Japan and the Marianas, reaching Midway on 13 June (Wikipedia, \"USS Pompano (SS-181)\"). Her position is worked out from that; no fix for the day was found."
+    },
+    {
+      "name": "Pollack, for Pearl Harbor",
+      "side": "allies",
+      "position": {
+        "lat": 28.5,
+        "lon": 168.0
+      },
+      "speedKnots": 12,
+      "boundFor": "pearl-harbor",
+      "ships": [
+        "pollack"
+      ],
+      "fix": "estimated",
+      "notes": "On her way home from Japan, reaching Pearl Harbor on 16 June (Wikipedia, \"USS Pollack (SS-180)\"). Her position is worked out from that; no fix for the day was found."
+    },
+    {
+      "name": "Silversides, off Kii Suido",
+      "side": "allies",
+      "position": {
+        "lat": 32.6,
+        "lon": 136.5
+      },
+      "speedKnots": 5,
+      "patrolFrom": "pearl-harbor",
+      "ships": [
+        "silversides"
+      ],
+      "fix": "estimated",
+      "notes": "On her first patrol, off Kii Suido, ending at Pearl Harbor on 21 June (Wikipedia, \"USS Silversides (SS-236)\"). Her position is worked out from that; no fix for the day was found."
+    },
+    {
+      "name": "Tuna, for Pearl Harbor",
+      "side": "allies",
+      "position": {
+        "lat": 28.8,
+        "lon": 167.0
+      },
+      "speedKnots": 12,
+      "boundFor": "pearl-harbor",
+      "ships": [
+        "tuna"
+      ],
+      "fix": "estimated",
+      "notes": "On her way home from Honshu, reaching Pearl Harbor on 16 June (Wikipedia, \"USS Tuna (SS-203)\"). Her position is worked out from that; no fix for the day was found."
+    },
+    {
+      "name": "Greenling, for Pearl Harbor",
+      "side": "allies",
+      "position": {
+        "lat": 12.0,
+        "lon": 164.0
+      },
+      "speedKnots": 12,
+      "boundFor": "pearl-harbor",
+      "ships": [
+        "greenling"
+      ],
+      "fix": "estimated",
+      "notes": "Left the Truk area on 4 June and reached Pearl Harbor on the 16th (Wikipedia, \"USS Greenling (SS-213)\"). Her position is worked out from that; no fix for the day was found."
+    },
+    {
+      "name": "S-35, off the western Aleutians",
+      "side": "allies",
+      "position": {
+        "lat": 52.6,
+        "lon": 176.0
+      },
+      "speedKnots": 5,
+      "patrolFrom": "dutch-harbor",
+      "ships": [
+        "s-35"
+      ],
+      "fix": "estimated",
+      "notes": "On patrol west in the Aleutians from the end of May until ordered back to Dutch Harbor on 11 June (Wikipedia, \"USS S-35 (SS-140)\"). Her position is worked out from that; no fix for the day was found."
+    },
+    {
+      "name": "Tautog, for Fremantle",
+      "side": "allies",
+      "position": {
+        "lat": -22.0,
+        "lon": 112.8
+      },
+      "speedKnots": 12,
+      "boundFor": "fremantle",
+      "ships": [
+        "tautog"
+      ],
+      "fix": "estimated",
+      "notes": "On her way from Truk to Fremantle, arriving on 11 June (Wikipedia, \"USS Tautog (SS-199)\"). Her position is worked out from that; no fix for the day was found."
+    },
+    {
+      "name": "Grayback, for Fremantle",
+      "side": "allies",
+      "position": {
+        "lat": 2.0,
+        "lon": 127.0
+      },
+      "speedKnots": 12,
+      "boundFor": "fremantle",
+      "ships": [
+        "grayback"
+      ],
+      "fix": "estimated",
+      "notes": "On patrol from Pearl Harbor, reaching Fremantle on 22 June (Wikipedia, \"USS Grayback (SS-208)\"). Her position is worked out from that; no fix for the day was found."
+    },
+    {
+      "name": "Salmon, south of Java",
+      "side": "allies",
+      "position": {
+        "lat": -9.6,
+        "lon": 111.5
+      },
+      "speedKnots": 5,
+      "patrolFrom": "fremantle",
+      "ships": [
+        "salmon"
+      ],
+      "fix": "estimated",
+      "notes": "On patrol along the south coast of Java from 3 May to 24 June (Wikipedia, \"USS Salmon (SS-182)\"). Her position is worked out from that; no fix for the day was found."
+    },
+    {
+      "name": "Swordfish, in the Gulf of Siam",
+      "side": "allies",
+      "position": {
+        "lat": 8.5,
+        "lon": 103.0
+      },
+      "speedKnots": 5,
+      "patrolFrom": "fremantle",
+      "ships": [
+        "swordfish"
+      ],
+      "fix": "estimated",
+      "notes": "In the South China Sea on 29 May and the Gulf of Siam on 12 June (Wikipedia, \"USS Swordfish (SS-193)\"). Her position is worked out from that; no fix for the day was found."
+    },
+    {
+      "name": "Permit, for Fremantle",
+      "side": "allies",
+      "position": {
+        "lat": -21.5,
+        "lon": 112.5
+      },
+      "speedKnots": 12,
+      "boundFor": "fremantle",
+      "ships": [
+        "permit"
+      ],
+      "fix": "estimated",
+      "notes": "Returning from Makassar and Balikpapan, reaching Fremantle on 11 June (Wikipedia, \"USS Permit (SS-178)\"). Her position is worked out from that; no fix for the day was found."
+    },
+    {
+      "name": "Porpoise, in the East Indies",
+      "side": "allies",
+      "position": {
+        "lat": -4.5,
+        "lon": 127.0
+      },
+      "speedKnots": 5,
+      "patrolFrom": "fremantle",
+      "ships": [
+        "porpoise"
+      ],
+      "fix": "estimated",
+      "notes": "On patrol in the East Indies from 26 April to 17 June (Wikipedia, \"USS Porpoise (SS-172)\"). Her position is worked out from that; no fix for the day was found."
+    },
+    {
+      "name": "Stingray, off Davao Gulf",
+      "side": "allies",
+      "position": {
+        "lat": 5.5,
+        "lon": 126.0
+      },
+      "speedKnots": 5,
+      "patrolFrom": "fremantle",
+      "ships": [
+        "stingray"
+      ],
+      "fix": "estimated",
+      "notes": "Left Fremantle on 27 May for Davao Gulf (Wikipedia, \"USS Stingray (SS-186)\"). Her position is worked out from that; no fix for the day was found."
+    },
+    {
+      "name": "Sturgeon, off Western Australia",
+      "side": "allies",
+      "position": {
+        "lat": -24.0,
+        "lon": 112.0
+      },
+      "speedKnots": 5,
+      "patrolFrom": "fremantle",
+      "ships": [
+        "sturgeon"
+      ],
+      "fix": "estimated",
+      "notes": "Left Fremantle on 5 June for the waters west of Manila (Wikipedia, \"USS Sturgeon (SS-187)\"). Her position is worked out from that; no fix for the day was found."
+    },
+    {
+      "name": "Saury, in the Molucca Passage",
+      "side": "allies",
+      "position": {
+        "lat": 0.6,
+        "lon": 125.6
+      },
+      "speedKnots": 5,
+      "patrolFrom": "fremantle",
+      "ships": [
+        "saury"
+      ],
+      "fix": "estimated",
+      "notes": "Turned south through the Molucca Passage on 8 June (Wikipedia, \"USS Saury (SS-189)\"). Her position is worked out from that; no fix for the day was found."
+    },
+    {
+      "name": "Sculpin, in the South China Sea",
+      "side": "allies",
+      "position": {
+        "lat": 9.5,
+        "lon": 115.5
+      },
+      "speedKnots": 5,
+      "patrolFrom": "fremantle",
+      "ships": [
+        "sculpin"
+      ],
+      "fix": "estimated",
+      "notes": "On patrol in the South China Sea; attacked a cargo ship on 8 June and another off Balabac Strait on the 13th (Wikipedia, \"USS Sculpin (SS-191)\"). Her position is worked out from that; no fix for the day was found."
+    },
+    {
+      "name": "Sargo, off Fremantle",
+      "side": "allies",
+      "position": {
+        "lat": -31.6,
+        "lon": 115.2
+      },
+      "speedKnots": 5,
+      "patrolFrom": "fremantle",
+      "ships": [
+        "sargo"
+      ],
+      "fix": "estimated",
+      "notes": "Put to sea on 8 June for the Gulf of Siam (Wikipedia, \"USS Sargo (SS-188)\"). Her position is worked out from that; no fix for the day was found."
+    },
+    {
+      "name": "S-44, for the Solomons",
+      "side": "allies",
+      "position": {
+        "lat": -26.0,
+        "lon": 154.5
+      },
+      "speedKnots": 5,
+      "patrolFrom": "brisbane",
+      "ships": [
+        "s-44"
+      ],
+      "fix": "estimated",
+      "notes": "Left Moreton Bay on 7 June for the Solomon Islands (Wikipedia, \"USS S-44 (SS-155)\"). Her position is worked out from that; no fix for the day was found."
+    },
+    {
+      "name": "S-47, for New Britain",
+      "side": "allies",
+      "position": {
+        "lat": -24.3,
+        "lon": 155.0
+      },
+      "speedKnots": 5,
+      "patrolFrom": "brisbane",
+      "ships": [
+        "s-47"
+      ],
+      "fix": "estimated",
+      "notes": "Left Moreton Bay on 6 June for New Britain (Wikipedia, \"USS S-47 (SS-158)\"). Her position is worked out from that; no fix for the day was found."
+    },
+    {
+      "name": "Oilers for the Midway forces",
+      "side": "allies",
+      "position": {
+        "lat": 31.0,
+        "lon": -176.5
+      },
+      "speedKnots": 12,
+      "boundFor": "pearl-harbor",
+      "ships": [
+        "cimarron",
+        "guadalupe",
+        "platte"
+      ],
+      "fix": "estimated",
+      "oilTons": 24000,
+      "fuelNotes": "A judgement: half of what the three carry, Cimarron and Platte having fuelled the carriers since 31 May and Guadalupe having sailed full on 2 June. No amount is on record.",
+      "notes": "Cimarron and Platte left Pearl Harbor on 28 May with the carriers and Guadalupe on 2 June; Task Force 16 turned east to meet its oilers on 8 June, and Cimarron was back at Pearl Harbor on the 12th (Wikipedia, \"USS Cimarron (AO-22)\", \"USS Platte (AO-24)\", \"USS Guadalupe (AO-32)\"). Placed ahead of Task Force 16; no fix was found."
+    },
+    {
+      "name": "Curtiss, for Noumea",
+      "side": "allies",
+      "position": {
+        "lat": 1.0,
+        "lon": -170.5
+      },
+      "speedKnots": 12,
+      "boundFor": "noumea",
+      "ships": [
+        "curtiss"
+      ],
+      "fix": "estimated",
+      "notes": "Left Pearl Harbor on 2 June and reached Noumea on the 16th (Wikipedia, \"USS Curtiss (AV-4)\"). Placed on the direct track at that pace."
+    },
+    {
+      "name": "Black Hawk, for Pearl Harbor",
+      "side": "allies",
+      "position": {
+        "lat": -6.0,
+        "lon": -175.0
+      },
+      "speedKnots": 11,
+      "boundFor": "pearl-harbor",
+      "ships": [
+        "black-hawk"
+      ],
+      "fix": "estimated",
+      "notes": "Left Australian waters on 29 May and reached Pearl Harbor on 15 June (Wikipedia, \"USS Black Hawk (AD-9)\"). Placed on the track at that pace."
     }
   ],
   "ports": [
@@ -201,15 +760,16 @@
     {
       "base": "dutch-harbor",
       "ships": [
-        "sands",
-        "kane",
+        "brazos",
+        "brooks",
         "dent",
-        "talbot",
+        "kane",
         "king",
-        "waters",
-        "brooks"
+        "sands",
+        "talbot",
+        "waters"
       ],
-      "notes": "Destroyers, at their flotilla's base or last known port."
+      "notes": "Destroyers, at their flotilla's base or last known port. Brazos: serving ships in Alaska and the Aleutians until 27 June; the port is assumed (Wikipedia, \"USS Brazos (AO-4)\")."
     },
     {
       "base": "san-diego",
@@ -237,60 +797,21 @@
     {
       "base": "pearl-harbor",
       "ships": [
-        "wasp",
-        "san-juan",
-        "edison",
-        "ericsson",
-        "hambleton",
-        "aaron-ward",
-        "buchanan"
-      ],
-      "notes": "Placed by rule (b1): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
-    },
-    {
-      "base": "pearl-harbor",
-      "ships": [
-        "curtiss",
-        "albemarle",
-        "lapwing",
-        "thrush",
         "avocet",
         "teal",
         "pelican",
-        "swan",
-        "sandpiper",
         "medusa",
-        "griffin-griffin",
-        "pelias",
-        "dobbin",
-        "whitney",
-        "barnegat",
-        "mackinac",
-        "cimarron",
-        "platte",
         "kaskaskia",
-        "guadalupe",
-        "suwannee",
         "kennebec",
-        "kankakee",
-        "patoka",
-        "sapelo",
         "ramapo",
-        "sepulga",
         "tippecanoe",
-        "altair",
-        "dixie",
-        "tangier",
-        "kanawha",
-        "cuyama",
-        "brazos"
+        "dixie"
       ],
       "notes": "Placed by rule (b4): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
     },
     {
       "base": "fremantle",
       "ships": [
-        "langley",
         "heron",
         "holland",
         "trinity"
@@ -300,72 +821,130 @@
     {
       "base": "pearl-harbor",
       "ships": [
-        "argonaut",
-        "dolphin",
-        "cachalot",
-        "cuttlefish",
-        "tautog",
-        "tuna",
-        "tambor",
-        "thresher",
-        "triton",
-        "trout",
-        "gar",
-        "grampus",
-        "grayback",
-        "grayling",
-        "grenadier",
-        "gudgeon",
-        "gato",
-        "drum",
-        "silversides",
-        "finback",
-        "grunion",
-        "trigger",
-        "grouper",
-        "flying-fish"
+        "grampus"
       ],
       "notes": "Placed by rule (b2): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
     },
     {
       "base": "fremantle",
       "ships": [
-        "s-47",
-        "s-30",
-        "s-44",
-        "s-42",
-        "s-35",
-        "porpoise",
-        "pike",
-        "tarpon",
         "pickerel",
-        "permit",
-        "pollack",
-        "pompano",
-        "salmon",
         "seal",
-        "skipjack",
         "snapper",
-        "stingray",
-        "sturgeon",
-        "swordfish",
-        "sargo",
-        "saury",
         "spearfish",
-        "sculpin",
-        "squalus",
-        "sailfish",
-        "seadragon",
         "seawolf"
       ],
       "notes": "Placed by rule (b2): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
     },
     {
+      "base": "midway",
+      "ships": [
+        "dolphin"
+      ],
+      "notes": "In for repairs from 8 to 11 June, from the patrol line (Wikipedia, \"USS Dolphin (SS-169)\")."
+    },
+    {
       "base": "pearl-harbor",
       "ships": [
-        "greenling"
+        "gar",
+        "triton",
+        "thresher",
+        "vestal"
       ],
-      "notes": "Placed by rule (b3): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
+      "notes": "Gar in from patrol on 8 June, Triton on 4 June, Thresher between patrols until 26 June; Vestal there until ordered south on 12 August (Wikipedia, \"USS Gar (SS-206)\", \"USS Triton (SS-201)\", \"USS Thresher (SS-200)\", \"USS Vestal\")."
+    },
+    {
+      "base": "fremantle",
+      "ships": [
+        "searaven",
+        "skipjack",
+        "seadragon",
+        "sailfish"
+      ],
+      "notes": "Between patrols: Skipjack until 18 July, Seadragon until 11 June, Sailfish until 13 June (Wikipedia, \"USS Skipjack (SS-184)\", \"USS Seadragon (SS-194)\", \"USS Sailfish (SS-192)\"). Searaven back from Timor since late April; her sailing day for the next patrol was not found. UNSURE for Searaven."
+    },
+    {
+      "base": "brisbane",
+      "ships": [
+        "griffin-griffin",
+        "s-42"
+      ],
+      "notes": "Griffin tending the squadron at Brisbane from 15 April; S-42 there until 3 July (Wikipedia, \"USS Griffin (AS-13)\", \"USS S-42\")."
+    },
+    {
+      "base": "auckland",
+      "ships": [
+        "rigel"
+      ],
+      "notes": "At Auckland as repair, store and receiving ship from 16 May until November (Wikipedia, \"USS Rigel (AD-13)\")."
+    },
+    {
+      "base": "sydney",
+      "ships": [
+        "dobbin"
+      ],
+      "notes": "Sent to Sydney in May; there in the midget submarine raid of 31 May (Wikipedia, \"USS Dobbin\")."
+    },
+    {
+      "base": "tongatabu",
+      "ships": [
+        "kanawha",
+        "whitney"
+      ],
+      "notes": "At Tongatabu from 29 May until 16 August (Wikipedia, \"USS Whitney\"). Kanawha: fuelling ships at Tongatapu since 18 May (Wikipedia, \"USS Kanawha (AO-1)\")."
+    },
+    {
+      "base": "bora-bora",
+      "ships": [
+        "sepulga"
+      ],
+      "notes": "Fuelling ships at Bora Bora from mid-May until 16 July (Wikipedia, \"USS Sepulga\")."
+    },
+    {
+      "base": "pago-pago",
+      "ships": [
+        "cuyama",
+        "mackinac",
+        "swan"
+      ],
+      "notes": "Swan at Pago Pago from 18 January until 25 July. Mackinac was carrying Admiral Byrd round the South Pacific bases from 22 May, reaching Auckland on 23 June; Pago Pago is taken for her. UNSURE for Mackinac (Wikipedia, \"USS Swan (AM-34)\", \"USS Mackinac (AVP-13)\"). Cuyama: on the second of two voyages with fuel to Efate, Noumea, Tonga and Samoa between 15 March and 29 June; the port is assumed (Wikipedia, \"USS Cuyama (AO-3)\")."
+    },
+    {
+      "base": "san-francisco",
+      "ships": [
+        "pelias",
+        "argonaut"
+      ],
+      "notes": "Pelias loading spares and ammunition from late May; Argonaut in the Mare Island yard being made a troop carrier, how long her article does not say (Wikipedia, \"USS Pelias\", \"USS Argonaut (SM-1)\")."
+    },
+    {
+      "base": "san-diego",
+      "ships": [
+        "aaron-ward",
+        "s-30"
+      ],
+      "notes": "Aaron Ward on the west coast until 30 June; S-30 under repair at San Diego until mid-July (Wikipedia, \"USS Aaron Ward (DD-483)\", \"USS S-30\")."
+    },
+    {
+      "base": "kodiak",
+      "ships": [
+        "sabine"
+      ],
+      "notes": "Fuelling the destroyers and cruisers of the Aleutian patrol off Kodiak in June (Wikipedia, \"USS Sabine (AO-25)\")."
+    },
+    {
+      "base": "dutch-harbor",
+      "ships": [
+        "casco"
+      ],
+      "notes": "In the Aleutians since 5 May, laying moorings and tending flying boats; which harbour on the day was not found. UNSURE for the harbour (Wikipedia, \"USS Casco (AVP-12)\")."
+    },
+    {
+      "base": "noumea",
+      "ships": [
+        "tangier"
+      ],
+      "notes": "Tangier: tending flying boats at Noumea since the end of February, back at Pearl Harbor on 4 July (Wikipedia, \"USS Tangier (AV-8)\")."
     }
   ],
   "laidUp": [
@@ -456,26 +1035,18 @@
     },
     {
       "ship": "quincy",
-      "where": "On passage from the Atlantic to San Diego by the Panama Canal, to join Task Force 18. UNSURE: from memory of her DANFS entry.",
+      "where": "On passage from Norfolk, left on 5 June, by the Panama Canal, reaching San Diego on 19 June (Wikipedia, \"USS Quincy (CA-39)\").",
       "arrives": {
         "date": "1942-06-19",
         "base": "san-diego"
       }
     },
     {
-      "ship": "north-carolina",
-      "where": "the Atlantic or the United States",
-      "arrives": {
-        "date": "1942-06-10",
-        "base": "pearl-harbor"
-      }
-    },
-    {
       "ship": "washington",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1942-08-23",
-        "base": "noumea"
+        "date": "1942-09-14",
+        "base": "tongatabu"
       }
     },
     {
@@ -483,15 +1054,15 @@
       "where": "the Atlantic or the United States",
       "arrives": {
         "date": "1942-09-04",
-        "base": "noumea"
+        "base": "tongatabu"
       }
     },
     {
       "ship": "indiana",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1942-11-09",
-        "base": "pearl-harbor"
+        "date": "1942-12-01",
+        "base": "noumea"
       }
     },
     {
@@ -506,23 +1077,23 @@
       "ship": "juneau",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1942-08-22",
-        "base": "pearl-harbor"
+        "date": "1942-09-10",
+        "base": "noumea"
       }
     },
     {
       "ship": "nicholas",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1942-08-23",
-        "base": "pearl-harbor"
+        "date": "1942-09-27",
+        "base": "espiritu-santo"
       }
     },
     {
       "ship": "benson",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1945-05-12",
+        "date": "1945-05-29",
         "base": "pearl-harbor"
       }
     },
@@ -530,7 +1101,7 @@
       "ship": "mayo",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1945-05-05",
+        "date": "1945-05-28",
         "base": "pearl-harbor"
       }
     },
@@ -538,7 +1109,7 @@
       "ship": "madison",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1943-03-06",
+        "date": "1945-05-20",
         "base": "pearl-harbor"
       }
     },
@@ -546,7 +1117,7 @@
       "ship": "hilary-p-jones",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1943-03-06",
+        "date": "1945-05-18",
         "base": "pearl-harbor"
       }
     },
@@ -554,7 +1125,7 @@
       "ship": "charles-f-hughes",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1945-06-13",
+        "date": "1945-05-23",
         "base": "pearl-harbor"
       }
     },
@@ -563,30 +1134,30 @@
       "where": "the Atlantic or the United States",
       "arrives": {
         "date": "1942-08-28",
-        "base": "pearl-harbor"
+        "base": "efate"
       }
     },
     {
       "ship": "woodworth",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1943-01-15",
-        "base": "noumea"
+        "date": "1943-03-21",
+        "base": "espiritu-santo"
       }
     },
     {
       "ship": "farenholt",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1942-07-01",
-        "base": "pearl-harbor"
+        "date": "1942-06-19",
+        "base": "san-diego"
       }
     },
     {
       "ship": "bailey",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1943-04-08",
+        "date": "1942-10-01",
         "base": "dutch-harbor"
       }
     },
@@ -602,15 +1173,15 @@
       "ship": "barton-benson",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1942-11-12",
-        "base": "noumea"
+        "date": "1942-09-14",
+        "base": "tongatabu"
       }
     },
     {
       "ship": "livermore",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1942-06-22",
+        "date": "1945-07-15",
         "base": "pearl-harbor"
       }
     },
@@ -618,7 +1189,7 @@
       "ship": "kearny",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1942-09-28",
+        "date": "1945-08-25",
         "base": "pearl-harbor"
       }
     },
@@ -626,15 +1197,15 @@
       "ship": "macomb",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1945-01-03",
-        "base": "pearl-harbor"
+        "date": "1945-01-20",
+        "base": "san-diego"
       }
     },
     {
       "ship": "eberle",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1945-06-08",
+        "date": "1945-07-20",
         "base": "pearl-harbor"
       }
     },
@@ -642,7 +1213,7 @@
       "ship": "ludlow",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1945-06-27",
+        "date": "1945-07-17",
         "base": "pearl-harbor"
       }
     },
@@ -650,31 +1221,31 @@
       "ship": "wilkes",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1943-05-21",
-        "base": "pearl-harbor"
+        "date": "1944-01-20",
+        "base": "bora-bora"
       }
     },
     {
       "ship": "nicholson",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1945-02-15",
-        "base": "pearl-harbor"
+        "date": "1944-02-15",
+        "base": "milne-bay"
       }
     },
     {
       "ship": "swanson",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1944-10-20",
-        "base": "pearl-harbor"
+        "date": "1944-02-05",
+        "base": "noumea"
       }
     },
     {
       "ship": "fitch",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1942-11-24",
+        "date": "1945-02-10",
         "base": "pearl-harbor"
       }
     },
@@ -682,24 +1253,24 @@
       "ship": "duncan-gleaves",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1942-06-20",
-        "base": "noumea"
+        "date": "1942-09-14",
+        "base": "espiritu-santo"
       }
     },
     {
       "ship": "lansdowne",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1942-07-13",
-        "base": "pearl-harbor"
+        "date": "1942-08-21",
+        "base": "noumea"
       }
     },
     {
       "ship": "lardner",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1942-09-15",
-        "base": "noumea"
+        "date": "1942-09-03",
+        "base": "tongatabu"
       }
     },
     {
@@ -714,23 +1285,15 @@
       "ship": "cowie",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1945-06-24",
-        "base": "pearl-harbor"
-      }
-    },
-    {
-      "ship": "beatty",
-      "where": "the Atlantic or the United States",
-      "arrives": {
-        "date": "1942-09-10",
-        "base": "pearl-harbor"
+        "date": "1945-08-03",
+        "base": "san-diego"
       }
     },
     {
       "ship": "tillman",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1945-03-28",
+        "date": "1945-04-21",
         "base": "pearl-harbor"
       }
     },
@@ -738,24 +1301,8 @@
       "ship": "pocomoke",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1942-10-30",
-        "base": "pearl-harbor"
-      }
-    },
-    {
-      "ship": "vestal",
-      "where": "the Atlantic or the United States",
-      "arrives": {
-        "date": "1942-08-12",
-        "base": "pearl-harbor"
-      }
-    },
-    {
-      "ship": "black-hawk",
-      "where": "the Atlantic or the United States",
-      "arrives": {
-        "date": "1942-06-15",
-        "base": "pearl-harbor"
+        "date": "1942-12-02",
+        "base": "san-francisco"
       }
     },
     {
@@ -764,38 +1311,6 @@
       "arrives": {
         "date": "1945-01-09",
         "base": "pearl-harbor"
-      }
-    },
-    {
-      "ship": "casco",
-      "where": "the Atlantic or the United States",
-      "arrives": {
-        "date": "1942-09-12",
-        "base": "dutch-harbor"
-      }
-    },
-    {
-      "ship": "humboldt",
-      "where": "the Atlantic or the United States",
-      "arrives": {
-        "date": "1944-06-04",
-        "base": "noumea"
-      }
-    },
-    {
-      "ship": "matagorda",
-      "where": "the Atlantic or the United States",
-      "arrives": {
-        "date": "1942-06-20",
-        "base": "pearl-harbor"
-      }
-    },
-    {
-      "ship": "sabine",
-      "where": "the Atlantic or the United States",
-      "arrives": {
-        "date": "1942-06-15",
-        "base": "dutch-harbor"
       }
     },
     {
@@ -810,23 +1325,23 @@
       "ship": "sangamon",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1943-07-15",
-        "base": "noumea"
+        "date": "1943-01-15",
+        "base": "efate"
       }
     },
     {
       "ship": "santee",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1942-09-19",
-        "base": "pearl-harbor"
+        "date": "1944-02-28",
+        "base": "san-diego"
       }
     },
     {
       "ship": "chemung",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1945-07-18",
+        "date": "1945-08-10",
         "base": "pearl-harbor"
       }
     },
@@ -842,32 +1357,32 @@
       "ship": "merrimack",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1944-10-14",
-        "base": "pearl-harbor"
+        "date": "1944-12-01",
+        "base": "ulithi"
       }
     },
     {
       "ship": "winooski",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1944-10-23",
-        "base": "pearl-harbor"
+        "date": "1944-11-16",
+        "base": "manus"
       }
     },
     {
       "ship": "rapidan",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1944-03-19",
-        "base": "pearl-harbor"
+        "date": "1944-04-10",
+        "base": "puget-sound"
       }
     },
     {
       "ship": "salinas",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1942-08-01",
-        "base": "sydney"
+        "date": "1944-04-02",
+        "base": "san-pedro"
       }
     },
     {
@@ -875,23 +1390,15 @@
       "where": "the Atlantic or the United States",
       "arrives": {
         "date": "1942-08-02",
-        "base": "pearl-harbor"
+        "base": "san-diego"
       }
     },
     {
       "ship": "denebola",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1945-04-30",
+        "date": "1945-06-10",
         "base": "pearl-harbor"
-      }
-    },
-    {
-      "ship": "rigel",
-      "where": "the Atlantic or the United States",
-      "arrives": {
-        "date": "1942-11-14",
-        "base": "noumea"
       }
     },
     {
@@ -903,18 +1410,10 @@
       }
     },
     {
-      "ship": "searaven",
-      "where": "the Atlantic or the United States",
-      "arrives": {
-        "date": "1942-11-24",
-        "base": "fremantle"
-      }
-    },
-    {
       "ship": "halibut",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1942-06-23",
+        "date": "1942-06-27",
         "base": "pearl-harbor"
       }
     },
@@ -938,7 +1437,7 @@
       "ship": "growler",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1942-06-24",
+        "date": "1942-06-20",
         "base": "pearl-harbor"
       }
     },
@@ -946,7 +1445,7 @@
       "ship": "guardfish",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1942-06-28",
+        "date": "1942-07-25",
         "base": "pearl-harbor"
       }
     },
@@ -954,7 +1453,7 @@
       "ship": "haddock",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1942-06-19",
+        "date": "1942-07-16",
         "base": "pearl-harbor"
       }
     },
@@ -962,7 +1461,7 @@
       "ship": "herring",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1942-06-15",
+        "date": "1943-10-20",
         "base": "pearl-harbor"
       }
     },
@@ -978,8 +1477,8 @@
       "ship": "whale",
       "where": "the Atlantic or the United States",
       "arrives": {
-        "date": "1942-07-30",
-        "base": "pearl-harbor"
+        "date": "1942-08-04",
+        "base": "san-francisco"
       }
     },
     {
@@ -1012,6 +1511,110 @@
       "arrives": {
         "date": "1942-06-19",
         "base": "san-diego"
+      }
+    },
+    {
+      "ship": "edison",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1945-07-15",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "ericsson",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1945-07-20",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "hambleton",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1945-02-10",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "sandpiper",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1945-08-17",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "patoka",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1944-07-10",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "altair",
+      "where": "the Atlantic or the United States",
+      "arrives": {
+        "date": "1945-09-01",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "wasp",
+      "where": "On passage from Hampton Roads by the Panama Canal with San Juan and North Carolina, since 5 June (Wikipedia, \"USS San Juan (CL-54)\").",
+      "arrives": {
+        "date": "1942-06-19",
+        "base": "san-diego"
+      }
+    },
+    {
+      "ship": "san-juan",
+      "where": "On passage from Hampton Roads by the Panama Canal with Wasp, since 5 June (Wikipedia, \"USS San Juan (CL-54)\").",
+      "arrives": {
+        "date": "1942-06-19",
+        "base": "san-diego"
+      }
+    },
+    {
+      "ship": "north-carolina",
+      "where": "At the Panama Canal on 10 June, bound for the west coast (Wikipedia, \"USS North Carolina (BB-55)\").",
+      "arrives": {
+        "date": "1942-06-19",
+        "base": "san-diego"
+      }
+    },
+    {
+      "ship": "buchanan",
+      "where": "Left the east coast for the Pacific on 28 May (Wikipedia, \"USS Buchanan (DD-484)\").",
+      "arrives": {
+        "date": "1942-06-19",
+        "base": "san-diego"
+      }
+    },
+    {
+      "ship": "grunion",
+      "where": "Left Coco Solo for Pearl Harbor after 3 June (Wikipedia, \"USS Grunion (SS-216)\").",
+      "arrives": {
+        "date": "1942-06-20",
+        "base": "pearl-harbor"
+      }
+    },
+    {
+      "ship": "kankakee",
+      "where": "Loading at Baton Rouge for the Canal Zone (Wikipedia, \"USS Kankakee\").",
+      "arrives": {
+        "date": "1942-07-14",
+        "base": "san-francisco"
+      }
+    },
+    {
+      "ship": "suwannee",
+      "where": "Atlantic: at Newport News, being made an escort carrier.",
+      "arrives": {
+        "date": "1943-01-04",
+        "base": "noumea"
       }
     }
   ],

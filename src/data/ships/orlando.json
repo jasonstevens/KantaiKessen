@@ -4,7 +4,7 @@
   "navy": "unitedStates",
   "commissioned": "1944-11-15",
   "joins": {
-    "date": "1945-08-10",
+    "date": "1945-09-05",
     "base": "pearl-harbor",
     "fix": "recorded"
   },
@@ -16,5 +16,6 @@
   "sources": [
     "Wikipedia, \"USS Orlando (PF-99)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Orlando (PF-99)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She reached Pearl Harbor on 5 September 1945 (Wikipedia, \"USS Orlando (PF-99)\")."
 }

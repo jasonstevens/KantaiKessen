@@ -5,11 +5,12 @@
   "men": 1400,
   "stations": [
     {
-      "from": "1943-03-01",
+      "from": "1943-03-07",
       "base": "nauru"
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "Wikipedia, \"Japanese occupation of Nauru\" (https://en.wikipedia.org/wiki/Japanese_occupation_of_Nauru), read December 2026: its captain arrived on 7 March 1943"
+  ],
+  "notes": "Still unsourced: the strength."
 }

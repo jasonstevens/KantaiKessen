@@ -4,7 +4,7 @@
   "navy": "unitedStates",
   "commissioned": "1943-12-13",
   "joins": {
-    "date": "1944-09-20",
+    "date": "1945-07-05",
     "base": "pearl-harbor",
     "fix": "recorded"
   },
@@ -16,5 +16,6 @@
   "sources": [
     "Wikipedia, \"USS Kretchmer (DE-329)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Kretchmer (DE-329)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She reached Pearl Harbor on 5 July 1945 (Wikipedia, \"USS Kretchmer (DE-329)\")."
 }

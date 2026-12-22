@@ -5,8 +5,8 @@
   "commissioned": "1925-11-30",
   "sensors": [
     {
-      "sensor": "ijn-type-22",
-      "from": "1943-10-01"
+      "sensor": "ijn-type-21",
+      "from": "1943-04-30"
     }
   ],
   "fate": {
@@ -16,7 +16,8 @@
   },
   "sources": [
     "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Naka: Tabular Record of Movement\" (naka_t.htm).",
-    "Wikipedia, \"Japanese cruiser Naka\", and the works it cites."
+    "Wikipedia, \"Japanese cruiser Naka\", and the works it cites.",
+    "Navypedia, https://www.navypedia.org/ships/japan/jap_cr_sendai.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "The tabular record covers the Truk raid as 17-18 February 1944; she sank on the 17th. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "The tabular record covers the Truk raid as 17-18 February 1944; she sank on the 17th. Navypedia: Type 21 in April 1943, for which the 30th stands, and no Type 22, so the one the data gave her is gone."
 }

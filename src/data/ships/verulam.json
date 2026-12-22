@@ -10,7 +10,7 @@
   },
   "sensors": [
     {
-      "sensor": "rn-type-273",
+      "sensor": "rn-type-272",
       "from": "1943-12-12"
     }
   ],
@@ -19,7 +19,8 @@
     "how": "Scrapped"
   },
   "sources": [
-    "Wikipedia, \"HMS Verulam (R28)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+    "Wikipedia, \"HMS Verulam (R28)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_s_t_u_v_w.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Radar, from Navypedia: Type 276 as built; the data has none, so the Type 272 stands for it."
 }

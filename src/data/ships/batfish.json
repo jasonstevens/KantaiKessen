@@ -4,7 +4,7 @@
   "navy": "unitedStates",
   "commissioned": "1943-08-21",
   "joins": {
-    "date": "1943-11-01",
+    "date": "1943-11-19",
     "base": "pearl-harbor",
     "fix": "recorded"
   },
@@ -15,5 +15,6 @@
   "sources": [
     "Wikipedia, \"USS Batfish (SS-310)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Batfish (SS-310)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She was at Pearl Harbor on 19 November 1943 (Wikipedia, \"USS Batfish (SS-310)\")."
 }

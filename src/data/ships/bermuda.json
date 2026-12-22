@@ -14,8 +14,21 @@
       "from": "1942-08-21"
     },
     {
-      "sensor": "rn-type-284",
+      "sensor": "rn-type-281",
       "from": "1942-08-21"
+    },
+    {
+      "sensor": "rn-type-284",
+      "from": "1942-08-21",
+      "until": "1945-03-31"
+    },
+    {
+      "sensor": "rn-type-274",
+      "from": "1945-03-31"
+    },
+    {
+      "sensor": "rn-type-277",
+      "from": "1945-03-31"
     }
   ],
   "fate": {
@@ -24,7 +37,8 @@
   },
   "sources": [
     "Wikipedia, \"HMS Bermuda (52)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
-    "Navypedia, \"Fiji light cruisers (11, 1940 - 1943)\" (Internet Archive copy of 16 June 2025): her armament as completed and her modernizations."
+    "Navypedia, \"Fiji light cruisers (11, 1940 - 1943)\" (Internet Archive copy of 16 June 2025): her armament as completed and her modernizations.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_cr_fiji.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). Her X turret was landed in her refit of early 1945 (Navypedia, 3/1945; Wikipedia, \"Fiji-class cruiser\": Bermuda's among those removed in 1944-45), before she joined the theatre in July 1945, so she is on the fiji-nine-gun class from the start."
+  "notes": "Her X turret was landed in her refit of early 1945 (Navypedia, 3/1945; Wikipedia, \"Fiji-class cruiser\": Bermuda's among those removed in 1944-45), before she joined the theatre in July 1945, so she is on the fiji-nine-gun class from the start. Radar, from Navypedia: Types 272, 273, 281 and 284 as built; Types 274 and 277 in March 1945; the last day of each refit's month stands for the day."
 }

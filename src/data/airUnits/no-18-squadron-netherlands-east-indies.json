@@ -1,0 +1,13 @@
+{
+  "name": "No. 18 Squadron (Netherlands East Indies)",
+  "navy": "netherlands",
+  "aircraft": "b-25c",
+  "count": 18,
+  "experience": "trained",
+  "base": "darwin",
+  "from": "1942-12-04",
+  "sources": [
+    "Wikipedia, \"No. 18 (Netherlands East Indies) Squadron RAAF\" (https://en.wikipedia.org/wiki/No._18_(Netherlands_East_Indies)_Squadron_RAAF), read December 2026: 18 B-25s by 21 September 1942, at MacDonald, Northern Territory, from 4 December"
+  ],
+  "notes": "Both the day and the strength are on record. Experience is judged."
+}

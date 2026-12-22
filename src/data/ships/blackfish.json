@@ -4,9 +4,9 @@
   "navy": "unitedStates",
   "commissioned": "1942-07-22",
   "joins": {
-    "date": "1943-09-15",
-    "base": "brisbane",
-    "fix": "estimated"
+    "date": "1943-10-26",
+    "base": "tulagi",
+    "fix": "recorded"
   },
   "canal": {},
   "fate": {
@@ -17,5 +17,5 @@
     "Wikipedia, \"USS Blackfish (SS-221)\", and the works it cites: commissioning and fate from the article's summary box.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Blackfish (SS-221)\"); the day she passed it is worked back from her arrival."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+  "notes": "She was at Tulagi on 26 October 1943 (Wikipedia, \"USS Blackfish (SS-221)\")."
 }

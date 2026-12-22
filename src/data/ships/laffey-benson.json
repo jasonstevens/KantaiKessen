@@ -5,17 +5,17 @@
   "commissioned": "1942-03-31",
   "joins": {
     "date": "1942-08-28",
-    "base": "pearl-harbor",
+    "base": "efate",
     "fix": "recorded"
   },
   "sensors": [
     {
       "sensor": "usn-sc",
-      "from": "1942-06-01"
+      "from": "1942-03-31"
     },
     {
       "sensor": "usn-fd",
-      "from": "1942-06-01"
+      "from": "1942-03-31"
     }
   ],
   "fate": {
@@ -24,7 +24,8 @@
     "how": "Sunk at the Battle of Guadalcanal"
   },
   "sources": [
-    "Wikipedia, \"USS Laffey (DD-459)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+    "Wikipedia, \"USS Laffey (DD-459)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_dd_bristol.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She was at Efate (Havannah Harbour) on 28 August 1942 (Wikipedia, \"USS Laffey (DD-459)\"). Navypedia: SC and Mark 4 as built, SG added in 1942-44."
 }

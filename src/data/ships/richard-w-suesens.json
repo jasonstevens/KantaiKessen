@@ -4,17 +4,20 @@
   "navy": "unitedStates",
   "commissioned": "1944-04-26",
   "joins": {
-    "date": "1944-07-23",
-    "base": "pearl-harbor",
+    "date": "1944-08-02",
+    "base": "san-diego",
     "fix": "recorded"
   },
-  "canal": {},
+  "canal": {
+    "date": "1944-07-23"
+  },
   "fate": {
     "kind": "survived",
     "how": "Sold for scrap"
   },
   "sources": [
     "Wikipedia, \"USS Richard W. Suesens (DE-342)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
-    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Richard W. Suesens (DE-342)\"); the day she passed it is worked back from her arrival."
-  ]
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Richard W. Suesens (DE-342)\"); the day she passed it is from the article."
+  ],
+  "notes": "She was at San Diego on 2 August 1944 (Wikipedia, \"USS Richard W. Suesens (DE-342)\")."
 }

@@ -4,9 +4,9 @@
   "navy": "unitedStates",
   "commissioned": "1944-01-01",
   "joins": {
-    "date": "1945-06-09",
+    "date": "1945-07-10",
     "base": "pearl-harbor",
-    "fix": "recorded"
+    "fix": "estimated"
   },
   "canal": {},
   "fate": {
@@ -16,5 +16,6 @@
   "sources": [
     "Wikipedia, \"USS Eisner (DE-192)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Eisner (DE-192)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She is given Pearl Harbor on 10 July 1945, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Eisner (DE-192)\")."
 }

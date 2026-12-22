@@ -4,7 +4,7 @@
   "navy": "unitedStates",
   "commissioned": "1945-01-26",
   "joins": {
-    "date": "1945-05-05",
+    "date": "1945-05-21",
     "base": "pearl-harbor",
     "fix": "recorded"
   },
@@ -15,5 +15,6 @@
   "sources": [
     "Wikipedia, \"USS Moray (SS-300)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Moray (SS-300)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She was at Pearl Harbor on 21 May 1945 (Wikipedia, \"USS Moray (SS-300)\")."
 }

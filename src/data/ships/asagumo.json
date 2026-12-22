@@ -15,7 +15,8 @@
     "how": "Sunk in Battle of Surigao Strait"
   },
   "sources": [
-    "Wikipedia, \"Japanese destroyer Asagumo (1937)\", and the works it cites: commissioning and fate, read from the article's summary box."
+    "Wikipedia, \"Japanese destroyer Asagumo (1937)\", and the works it cites: commissioning and fate, read from the article's summary box.",
+    "Navypedia, https://www.navypedia.org/ships/japan/jap_dd_asashio.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Navypedia: Type 22 in 1944. UNSURE: the day within that span is by rule (doc/data/sources.md, \"Radar\")."
 }

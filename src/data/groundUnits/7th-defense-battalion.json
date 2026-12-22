@@ -2,14 +2,20 @@
   "name": "7th Defense Battalion",
   "navy": "unitedStates",
   "service": "marines",
-  "men": 450,
+  "men": 417,
   "stations": [
     {
       "from": "1941-12-08",
       "base": "pago-pago"
+    },
+    {
+      "from": "1942-03-28",
+      "base": "apia"
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "History of US Marine Corps Operations in World War II, vol. I (1958), part II, chapter 1: p. 67: raised with 25 officers and 392 men, at Pago Pago from March 1941 (https://www.ibiblio.org/hyperwar/USMC/I/USMC-I-II-1.html)",
+    "History of US Marine Corps Operations in World War II, vol. I (1958), part II, chapter 3: to Upolu on 28 March 1942 (https://www.ibiblio.org/hyperwar/USMC/I/USMC-I-II-3.html)"
+  ],
+  "notes": "The battalion's strength when raised; the 1st Samoan Battalion of the Reserve, formed from August 1941, is not counted."
 }

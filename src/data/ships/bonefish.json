@@ -4,11 +4,13 @@
   "navy": "unitedStates",
   "commissioned": "1943-05-31",
   "joins": {
-    "date": "1943-07-23",
-    "base": "pearl-harbor",
+    "date": "1943-08-30",
+    "base": "brisbane",
     "fix": "recorded"
   },
-  "canal": {},
+  "canal": {
+    "date": "1943-08-04"
+  },
   "fate": {
     "kind": "sunk",
     "date": "1945-06-18",
@@ -16,6 +18,7 @@
   },
   "sources": [
     "Wikipedia, \"USS Bonefish (SS-223)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
-    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Bonefish (SS-223)\"); the day she passed it is worked back from her arrival."
-  ]
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Bonefish (SS-223)\"); the day she passed it is from the article."
+  ],
+  "notes": "She was at Brisbane on 30 August 1943 (Wikipedia, \"USS Bonefish (SS-223)\")."
 }

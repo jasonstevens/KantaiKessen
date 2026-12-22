@@ -10,7 +10,15 @@
   },
   "sensors": [
     {
-      "sensor": "rn-type-273",
+      "sensor": "rn-type-272",
+      "from": "1943-09-10"
+    },
+    {
+      "sensor": "rn-type-281",
+      "from": "1943-09-10"
+    },
+    {
+      "sensor": "rn-type-284",
       "from": "1943-09-10"
     }
   ],
@@ -20,7 +28,8 @@
   },
   "sources": [
     "Wikipedia, \"HMS Royalist (89)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "Navypedia, \"Bellona light cruisers (5, 1943 - 1944)\" (Internet Archive copy of 17 November 2025): her armament and modernizations."
+    "Navypedia, \"Bellona light cruisers (5, 1943 - 1944)\" (Internet Archive copy of 17 November 2025): her armament and modernizations.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_cr_bellona.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She was a Bellona-group cruiser of the Dido class, refitted on completion as an escort carrier squadron's flagship (Navypedia, \"Bellona light cruisers\"); her file had her on the ruler class, of escort carriers, in error."
+  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. She was a Bellona-group cruiser of the Dido class, refitted on completion as an escort carrier squadron's flagship (Navypedia, \"Bellona light cruisers\"); her file had her on the ruler class, of escort carriers, in error. Radar, from Navypedia: Types 272, 281 and 284 as built."
 }

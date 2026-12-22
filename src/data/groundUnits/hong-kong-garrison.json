@@ -2,7 +2,7 @@
   "name": "Hong Kong garrison",
   "navy": "britain",
   "service": "army",
-  "men": 14000,
+  "men": 14564,
   "stations": [
     {
       "from": "1941-12-08",
@@ -10,6 +10,8 @@
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "R. Brooke-Popham, despatch on operations in the Far East, Supplement to the London Gazette, 22 January 1948, p. 573, appendix H: 14,564 in all (https://www.thegazette.co.uk/London/issue/38183)",
+    "Wikipedia, \"Battle of Hong Kong\" (https://en.wikipedia.org/wiki/Battle_of_Hong_Kong), read December 2026"
+  ],
+  "notes": "Counts everyone mobilised: 3,652 British, 1,982 Canadians, 2,254 Indians, 2,428 local troops, 1,787 (or 2,000) volunteers and 2,112 in auxiliary units."
 }

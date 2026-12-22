@@ -6,12 +6,12 @@
   "canal": {},
   "sensors": [
     {
-      "sensor": "usn-sc",
-      "from": "1942-06-01"
+      "sensor": "usn-fd",
+      "from": "1941-09-01"
     },
     {
-      "sensor": "usn-fd",
-      "from": "1942-06-01"
+      "sensor": "usn-sc",
+      "from": "1941-12-31"
     }
   ],
   "fate": {
@@ -21,7 +21,8 @@
   },
   "sources": [
     "Wikipedia, \"USS Monssen (DD-436)\", and the works it cites: commissioning and fate, read from the article's summary box.",
-    "Through the Panama Canal from the Atlantic, where the scenario has her when it opens; the day she passed it is worked back from her arrival."
+    "Through the Panama Canal from the Atlantic, where the scenario has her when it opens; the day she passed it is worked back from her arrival.",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_dd_benson.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Navypedia: SC and Mark 4 as built, SG added in 1942-44."
 }

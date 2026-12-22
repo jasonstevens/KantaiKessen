@@ -5,7 +5,7 @@
   "commissioned": "1944-04-14",
   "joins": {
     "date": "1944-09-10",
-    "base": "pearl-harbor",
+    "base": "san-diego",
     "fix": "recorded"
   },
   "canal": {},
@@ -30,7 +30,8 @@
   "sources": [
     "Wikipedia, \"USS Mansfield\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Her radar is her class's as completed, from the day she commissioned (or the day the set first went to sea, if later): by rule, not from her own record.",
-    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Mansfield\"); the day she passed it is worked back from her arrival."
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Mansfield\"); the day she passed it is worked back from her arrival.",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_dd_a_m_sumner.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She was at San Diego on 10 September 1944 (Wikipedia, \"USS Mansfield\"). Navypedia: SC, SG and Mark 12 as built."
 }

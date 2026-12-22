@@ -5,7 +5,7 @@
   "commissioned": "1944-06-11",
   "joins": {
     "date": "1945-01-13",
-    "base": "pearl-harbor",
+    "base": "ulithi",
     "fix": "recorded"
   },
   "canal": {},
@@ -21,6 +21,10 @@
     {
       "sensor": "usn-fc",
       "from": "1944-06-11"
+    },
+    {
+      "sensor": "usn-fd",
+      "from": "1944-06-11"
     }
   ],
   "fate": {
@@ -29,7 +33,8 @@
   "sources": [
     "Wikipedia, \"USS Missouri (BB-63)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Her radar is her class's as completed, from the day she commissioned (or the day the set first went to sea, if later): by rule, not from her own record.",
-    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Missouri (BB-63)\"); the day she passed it is worked back from her arrival."
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Missouri (BB-63)\"); the day she passed it is worked back from her arrival.",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_bb_iowa.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She was at Ulithi on 13 January 1945 (Wikipedia, \"USS Missouri (BB-63)\"). Navypedia: SK or SK-2, two SG, two Mark 8 and four Mark 4 or Mark 12 as built."
 }

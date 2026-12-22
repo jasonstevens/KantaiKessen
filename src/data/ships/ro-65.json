@@ -4,10 +4,12 @@
   "navy": "japan",
   "commissioned": "1926-06-30",
   "fate": {
-    "kind": "survived",
-    "how": "Sank"
+    "kind": "sunk",
+    "date": "1942-11-03",
+    "how": "Flooded in a crash dive during an air raid at Kiska, 3 November 1942"
   },
   "sources": [
-    "Wikipedia, \"Japanese submarine Ro-65\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese submarine Ro-65\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Combinedfleet.com, tabular record of movement for Ro-65 (https://www.combinedfleet.com/RO-65.htm): her fate."
   ]
 }

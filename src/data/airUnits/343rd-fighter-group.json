@@ -4,10 +4,14 @@
   "aircraft": "p-40e",
   "count": 50,
   "experience": "trained",
-  "base": "adak",
-  "from": "1942-09-14",
-  "sources": [
-    "Entered from memory of the unit's history, with no source open: UNSURE."
+  "base": "umnak",
+  "from": "1942-09-30",
+  "formedFrom": [
+    "11th Air Force fighters"
   ],
-  "notes": "UNSURE: the day, the strength and the base are from memory, the strength in round numbers and the base the one in the data nearest where the unit was; its crews' experience is judged."
+  "sources": [
+    "M. Maurer, ed., Air Force Combat Units of World War II (1961), 343d Fighter Group: Elmendorf 11 September 1942, Fort Glenn (Umnak) the same month, Adak 7 March 1943 (https://archive.org/details/AirForceCombatUnitsOfWorldWarIi)",
+    "W. F. Craven and J. L. Cate, eds., The Army Air Forces in World War II, vol. VI, ch. 2, p. 58, squadron strengths (https://www.ibiblio.org/hyperwar/AAF/VI/AAF-VI-2.html)"
+  ],
+  "notes": "It was entered at Adak in September 1942 before. Still unsourced: the strength. The norm in 1944 was up to 25 fighters to a squadron, three squadrons to a group (AAF, vol. VI, ch. 2, p. 58). Experience is judged."
 }

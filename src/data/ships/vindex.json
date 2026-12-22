@@ -10,7 +10,11 @@
   },
   "sensors": [
     {
-      "sensor": "rn-type-273",
+      "sensor": "rn-type-277",
+      "from": "1943-12-03"
+    },
+    {
+      "sensor": "rn-type-281",
       "from": "1943-12-03"
     }
   ],
@@ -20,7 +24,8 @@
   },
   "sources": [
     "Wikipedia, \"HMS Vindex (D15)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Vindex\", read 12 December 2026."
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Vindex\", read 12 December 2026.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_cv_vindex.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "She joins at Colombo on 21 July 1945, where she called on her passage from the Clyde to Sydney (Mason). UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She joins at Colombo on 21 July 1945, where she called on her passage from the Clyde to Sydney (Mason). Radar, from Navypedia: Types 277 and 281 as built."
 }

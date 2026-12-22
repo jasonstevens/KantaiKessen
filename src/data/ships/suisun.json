@@ -4,7 +4,7 @@
   "navy": "unitedStates",
   "commissioned": "1944-09-13",
   "joins": {
-    "date": "1944-10-18",
+    "date": "1944-12-14",
     "base": "pearl-harbor",
     "fix": "recorded"
   },
@@ -13,5 +13,6 @@
   },
   "sources": [
     "Wikipedia, \"USS Suisun (AVP-53)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+  ],
+  "notes": "She was at Pearl Harbor on 14 December 1944 (Wikipedia, \"USS Suisun (AVP-53)\")."
 }

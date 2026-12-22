@@ -5,7 +5,7 @@
   "commissioned": "1943-05-16",
   "joins": {
     "date": "1943-07-22",
-    "base": "pearl-harbor",
+    "base": "san-diego",
     "fix": "recorded"
   },
   "fate": {
@@ -14,5 +14,6 @@
   },
   "sources": [
     "Wikipedia, \"USS Coos Bay (AVP-25)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+  ],
+  "notes": "She was at San Diego on 22 July 1943 (Wikipedia, \"USS Coos Bay (AVP-25)\")."
 }

@@ -11,12 +11,16 @@
   "leaves": "1945-03-30",
   "sensors": [
     {
-      "sensor": "rn-type-273",
-      "from": "1942-03-01"
+      "sensor": "rn-type-271",
+      "from": "1941-12-31"
+    },
+    {
+      "sensor": "rn-type-281",
+      "from": "1941-12-31"
     },
     {
       "sensor": "rn-type-284",
-      "from": "1942-03-01"
+      "from": "1941-12-31"
     }
   ],
   "fate": {
@@ -27,5 +31,5 @@
     "Wikipedia, \"HMS Renown (1916)\", and the works it cites: commissioning and fate from the article's summary box.",
     "uboat.net, Allied Warships: HMS Renown, her dated events (uboat.net/allies/warships/ship/4066.html), read 12 December 2026."
   ],
-  "notes": "She joins at Colombo on 27 January 1944, where she parted from the fleet bound for Trincomalee (uboat.net). She leaves on 30 March 1945, the day she sailed from Colombo for home (uboat.net). Her refit at Durban, December 1944 to February 1945, is not modelled as an absence. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She joins at Colombo on 27 January 1944, where she parted from the fleet bound for Trincomalee (uboat.net). She leaves on 30 March 1945, the day she sailed from Colombo for home (uboat.net). Her refit at Durban, December 1944 to February 1945, is not modelled as an absence. Types 271, 281 and 284 were fitted in 1941, the day not known (Wikipedia, \"HMS Renown (1916)\"); the last of the year stands for it."
 }

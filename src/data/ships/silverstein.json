@@ -5,7 +5,7 @@
   "commissioned": "1944-07-14",
   "joins": {
     "date": "1945-01-14",
-    "base": "pearl-harbor",
+    "base": "guam",
     "fix": "recorded"
   },
   "canal": {},
@@ -16,5 +16,6 @@
   "sources": [
     "Wikipedia, \"USS Silverstein (DE-534)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Silverstein (DE-534)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She was at Guam (Apra Harbor) on 14 January 1945 (Wikipedia, \"USS Silverstein (DE-534)\")."
 }

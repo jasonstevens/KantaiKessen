@@ -2,7 +2,7 @@
   "name": "Alaska Defense Command, Dutch Harbor",
   "navy": "unitedStates",
   "service": "army",
-  "men": 5500,
+  "men": 6500,
   "stations": [
     {
       "from": "1941-12-08",
@@ -10,6 +10,7 @@
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "Wikipedia, \"Aleutian Islands campaign\" (https://en.wikipedia.org/wiki/Aleutian_Islands_campaign), read December 2026"
+  ],
+  "notes": "About 13,000 men stood at Cold Bay, Dutch Harbor and Umnak together on 1 June 1942; the split between them is judged, and so is the strength in December 1941."
 }

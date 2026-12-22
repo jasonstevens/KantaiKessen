@@ -19,7 +19,8 @@
     "how": "Scuttled following a torpedo hit from the Japanese destroyer Uranami during the Battle of Guadalcanal"
   },
   "sources": [
-    "Wikipedia, \"USS Benham (DD-397)\", and the works it cites: commissioning and fate, read from the article's summary box."
+    "Wikipedia, \"USS Benham (DD-397)\", and the works it cites: commissioning and fate, read from the article's summary box.",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_dd_benham.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Navypedia: SC, SG and Mark 4 in 1942-44. UNSURE: the day within that span is by rule (doc/data/sources.md, \"Radar\")."
 }

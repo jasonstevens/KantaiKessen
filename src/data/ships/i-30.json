@@ -1,13 +1,15 @@
 {
   "name": "I-30",
-  "class": "hokoku-maru",
+  "class": "type-b",
   "navy": "japan",
   "commissioned": "1942-02-28",
   "fate": {
-    "kind": "survived",
-    "how": "Sunk by mine, later salvaged and scrapped, 1959-1960"
+    "kind": "sunk",
+    "date": "1942-10-13",
+    "how": "Sunk by a British mine off Singapore"
   },
   "sources": [
-    "Wikipedia, \"Japanese submarine I-30\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese submarine I-30\", and the works it cites: commissioning and fate from the article's summary box.",
+    "combinedfleet.com, tabular record of movement of I-30 (I-30.htm)."
   ]
 }

@@ -1,0 +1,14 @@
+{
+  "name": "Nos. 17 and 135 Squadrons",
+  "navy": "britain",
+  "aircraft": "hurricane-iib",
+  "count": 30,
+  "experience": "trained",
+  "base": "rangoon",
+  "from": "1942-01-26",
+  "sources": [
+    "Wikipedia, \"No. 17 Squadron RAF\" (https://en.wikipedia.org/wiki/No._17_Squadron_RAF), read December 2026",
+    "Wikipedia, \"No. 135 Squadron RAF\" (https://en.wikipedia.org/wiki/No._135_Squadron_RAF), read December 2026: in action at Rangoon from 26 January 1942"
+  ],
+  "notes": "Still unsourced: the strength. Experience is judged."
+}

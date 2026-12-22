@@ -4,9 +4,9 @@
   "navy": "unitedStates",
   "commissioned": "1945-01-27",
   "joins": {
-    "date": "1945-05-24",
+    "date": "1945-06-18",
     "base": "pearl-harbor",
-    "fix": "recorded"
+    "fix": "estimated"
   },
   "canal": {},
   "sensors": [
@@ -29,7 +29,8 @@
   "sources": [
     "Wikipedia, \"USS Higbee (DD-806)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Her radar is her class's as completed, from the day she commissioned (or the day the set first went to sea, if later): by rule, not from her own record.",
-    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Higbee (DD-806)\"); the day she passed it is worked back from her arrival."
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Higbee (DD-806)\"); the day she passed it is worked back from her arrival.",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_dd_gearing.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She is given Pearl Harbor on 18 June 1945, worked out from the days her article gives on either side of it (Wikipedia, \"USS Higbee (DD-806)\"). Navypedia: SG, SR and Mark 12 as built; the data has no SR, so the SC stands for it."
 }

@@ -10,7 +10,7 @@
   },
   "sensors": [
     {
-      "sensor": "rn-type-273",
+      "sensor": "rn-type-272",
       "from": "1943-09-10"
     }
   ],
@@ -21,7 +21,8 @@
   "sources": [
     "Wikipedia, \"HMS Vigilant (R93)\", and the works it cites: commissioning and fate from the article's summary box.",
     "uboat.net, Allied Warships: HMS Vigilant (uboat.net/allies/warships), the dated events of her passage out and her service in the theatre.",
-    "naval-history.net, Lt Cdr G. B. Mason, \"HMS Vigilant\", Service Histories of Royal Navy Warships in World War 2."
+    "naval-history.net, Lt Cdr G. B. Mason, \"HMS Vigilant\", Service Histories of Royal Navy Warships in World War 2.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_s_t_u_v_w.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "She came out with Formidable and Saumarez from Gibraltar, by Suez and Aden, the group reaching Colombo on 8 February 1945 (Wikipedia, \"HMS Saumarez (G12)\"; uboat.net, at Aden on 1 February and exercising off Trincomalee by the 10th). UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She came out with Formidable and Saumarez from Gibraltar, by Suez and Aden, the group reaching Colombo on 8 February 1945 (Wikipedia, \"HMS Saumarez (G12)\"; uboat.net, at Aden on 1 February and exercising off Trincomalee by the 10th). Radar, from Navypedia: Type 272 as built."
 }

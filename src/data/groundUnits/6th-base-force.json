@@ -2,7 +2,7 @@
   "name": "6th Base Force",
   "navy": "japan",
   "service": "navalLanding",
-  "men": 3000,
+  "men": 250,
   "stations": [
     {
       "from": "1941-12-08",
@@ -10,6 +10,7 @@
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "L. Niehorster, World War II Armed Forces: Orders of Battle, the 3rd, 5th and 6th Base Forces and guard units of the 4th Fleet, December 1941 (http://www.niehorster.org/014_japan/41-12-08_navy/fleet_04/04-fleet_3-bf.html): headquarters 49 and defence unit 204"
+  ],
+  "notes": "Counts the naval landing and defence troops, not base workmen, whom the figure before took in."
 }

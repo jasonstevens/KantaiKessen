@@ -2,7 +2,7 @@
   "name": "10th Division",
   "navy": "japan",
   "service": "army",
-  "men": 12000,
+  "men": 15000,
   "stations": [
     {
       "from": "1944-12-10",
@@ -10,6 +10,7 @@
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "Wikipedia, \"10th Division (Imperial Japanese Army)\" (https://en.wikipedia.org/wiki/10th_Division_(Imperial_Japanese_Army)), read December 2026"
+  ],
+  "notes": "Moved to the Philippines late in 1944. The article gives 15,000 to 20,000 men, no year named. Still unsourced: the day."
 }

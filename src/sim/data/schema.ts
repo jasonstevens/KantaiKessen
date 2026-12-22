@@ -715,6 +715,8 @@ const scenarioForce = z.strictObject({
   speedKnots: z.number().min(0),
   /** Where it was bound, where that is on record: a base, or a position. */
   boundFor: z.union([id, position]).optional(),
+  /** Submarines on patrol: the base they sailed from, or were to go back to, when their time on station is up. */
+  patrolFrom: id.optional(),
   ships: z.array(id).min(1),
   /** How its place is known; "estimated" where the record gives a day's run rather than a fix. */
   fix: z.enum(['estimated', 'recorded']),
@@ -831,6 +833,11 @@ export const airUnitSchema = z.strictObject({
   experience: z.enum(EXPERIENCE),
   base: id,
   from: date,
+  /**
+   * The names of units already in the war that it was made from, or was under another name: a scenario's squadrons,
+   * or other air units. Their aircraft are not counted twice (`air/arrivals.ts`).
+   */
+  formedFrom: z.array(z.string().min(1)).min(1).optional(),
   ...sourced,
 })
 
@@ -875,6 +882,8 @@ export const groundUnitSchema = z.strictObject({
    * its opening, and lost if the enemy holds that base by then; one that comes later arrives at its first.
    */
   stations: z.array(z.strictObject({ from: date, base: id })).min(1),
+  /** The formations, by id, that it was made from: their men are not counted twice (`logistics/supply.ts`). */
+  formedFrom: z.array(id).min(1).optional(),
   ...sourced,
 })
 

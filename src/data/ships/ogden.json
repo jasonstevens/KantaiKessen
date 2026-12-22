@@ -5,14 +5,17 @@
   "commissioned": "1943-12-20",
   "joins": {
     "date": "1944-03-09",
-    "base": "pearl-harbor",
+    "base": "san-pedro",
     "fix": "recorded"
   },
+  "leaves": "1945-07-12",
   "fate": {
     "kind": "survived",
     "how": "Transferred to the Soviet Navy"
   },
   "sources": [
-    "Wikipedia, \"USS Ogden (PF-39)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+    "Wikipedia, \"USS Ogden (PF-39)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Handed to the Soviet Navy at Cold Bay on the day she leaves (Wikipedia, \"USS Ogden (PF-39)\")."
+  ],
+  "notes": "She was at San Pedro (Los Angeles) on 9 March 1944 (Wikipedia, \"USS Ogden (PF-39)\")."
 }

@@ -4,17 +4,20 @@
   "navy": "unitedStates",
   "commissioned": "1945-04-28",
   "joins": {
-    "date": "1945-07-13",
+    "date": "1945-07-31",
     "base": "pearl-harbor",
-    "fix": "recorded"
+    "fix": "estimated"
   },
-  "canal": {},
+  "canal": {
+    "date": "1945-07-13"
+  },
   "fate": {
     "kind": "survived",
     "how": "Museum ship *Tampa 1972-1986{{cite book"
   },
   "sources": [
     "Wikipedia, \"USS Requin (SS-481)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
-    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Requin (SS-481)\"); the day she passed it is worked back from her arrival."
-  ]
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Requin (SS-481)\"); the day she passed it is from the article."
+  ],
+  "notes": "She is given Pearl Harbor on 31 July 1945, worked out from the days her article gives on either side of it (Wikipedia, \"USS Requin (SS-481)\")."
 }

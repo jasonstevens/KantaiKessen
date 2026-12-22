@@ -2,14 +2,15 @@
   "name": "2nd Division",
   "navy": "britain",
   "service": "army",
-  "men": 15000,
+  "men": 17298,
   "stations": [
     {
-      "from": "1942-06-07",
+      "from": "1942-07-01",
       "base": "bombay"
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "Wikipedia, \"2nd Infantry Division (United Kingdom)\" (https://en.wikipedia.org/wiki/2nd_Infantry_Division_(United_Kingdom)), read December 2026"
+  ],
+  "notes": "The article has it arrive in July 1942 and make its base at Poona. The strength is the war establishment of the time, 17,298, as the articles on the 18th and 70th Divisions give it. Still unsourced: the day in July."
 }

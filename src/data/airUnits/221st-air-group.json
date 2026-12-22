@@ -1,0 +1,13 @@
+{
+  "name": "221st Air Group",
+  "navy": "japan",
+  "aircraft": "a6m5",
+  "count": 72,
+  "experience": "green",
+  "base": "manila",
+  "from": "1944-10-23",
+  "sources": [
+    "Japanese Wikipedia, \"第二二一海軍航空隊\" (https://ja.wikipedia.org/wiki/第二二一海軍航空隊), read December 2026, which cites the Senshi Sosho volumes: 72 authorised; all at Angeles, Luzon, on 23 October 1944"
+  ],
+  "notes": "Still unsourced: the number that came, after the losses over Formosa. Experience is judged."
+}

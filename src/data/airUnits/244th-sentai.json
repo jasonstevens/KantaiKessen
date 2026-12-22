@@ -6,8 +6,11 @@
   "experience": "trained",
   "base": "yokosuka",
   "from": "1943-12-01",
-  "sources": [
-    "Entered from memory of the unit's history, with no source open: UNSURE."
+  "formedFrom": [
+    "144th Sentai"
   ],
-  "notes": "UNSURE: the day, the strength and the base are from memory, the strength in round numbers and the base the one in the data nearest where the unit was; its crews' experience is judged."
+  "sources": [
+    "Japanese Wikipedia, \"飛行第244戦隊\" (https://ja.wikipedia.org/wiki/飛行第244戦隊), read December 2026, which cites the Senshi Sosho volumes"
+  ],
+  "notes": "At Chofu, Tokyo, for which Yokosuka is the nearest base; changed to the Ki-61 after July 1943. Still unsourced: the day it had them, and the strength. Experience is judged."
 }

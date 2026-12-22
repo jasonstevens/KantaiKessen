@@ -5,8 +5,8 @@
   "commissioned": "1945-04-26",
   "joins": {
     "date": "1945-06-16",
-    "base": "pearl-harbor",
-    "fix": "recorded"
+    "base": "san-francisco",
+    "fix": "estimated"
   },
   "fate": {
     "kind": "survived",
@@ -14,5 +14,6 @@
   },
   "sources": [
     "Wikipedia, \"USS Pine Island (AV-12)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+  ],
+  "notes": "She is given San Francisco Bay on 16 June 1945, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Pine Island (AV-12)\")."
 }

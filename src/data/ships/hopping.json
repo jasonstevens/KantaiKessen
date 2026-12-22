@@ -4,8 +4,8 @@
   "navy": "unitedStates",
   "commissioned": "1943-05-21",
   "joins": {
-    "date": "1945-01-15",
-    "base": "pearl-harbor",
+    "date": "1945-03-04",
+    "base": "leyte",
     "fix": "recorded"
   },
   "canal": {},
@@ -16,5 +16,6 @@
   "sources": [
     "Wikipedia, \"USS Hopping (DE-155)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Hopping (DE-155)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She was at Leyte Gulf (San Pedro Bay and Tacloban) on 4 March 1945 (Wikipedia, \"USS Hopping (DE-155)\")."
 }

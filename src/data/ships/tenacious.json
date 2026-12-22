@@ -10,7 +10,7 @@
   },
   "sensors": [
     {
-      "sensor": "rn-type-273",
+      "sensor": "rn-type-271",
       "from": "1943-10-30"
     }
   ],
@@ -22,7 +22,8 @@
     "Wikipedia, \"HMS Tenacious (R45)\", and the works it cites: commissioning and fate from the article's summary box.",
     "uboat.net, Allied Warships: HMS Tenacious (uboat.net/allies/warships), the dated events of her passage out and her service in the theatre.",
     "naval-history.net, Lt Cdr G. B. Mason, \"HMS Tenacious\", Service Histories of Royal Navy Warships in World War 2.",
-    "naval-history.net, Admiralty War Diaries of World War 2: Eastern Fleet, January to October 1945, March: \"reinforcements joined the East Indies Fleet during the month\"."
+    "naval-history.net, Admiralty War Diaries of World War 2: Eastern Fleet, January to October 1945, March: \"reinforcements joined the East Indies Fleet during the month\".",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_s_t_u_v_w.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "The Eastern Fleet's war diary names her among the reinforcements that joined in March 1945, and she was exercising off Trincomalee on the 31st (uboat.net); the day she arrived is not given, so the middle of the month stands for it. UNSURE. The day the data had before, 27 February 1944, was wrong: she was in the Mediterranean through 1944 (Mason). UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "The Eastern Fleet's war diary names her among the reinforcements that joined in March 1945, and she was exercising off Trincomalee on the 31st (uboat.net); the day she arrived is not given, so the middle of the month stands for it. UNSURE. The day the data had before, 27 February 1944, was wrong: she was in the Mediterranean through 1944 (Mason). Radar, from Navypedia: Type 271 as built."
 }

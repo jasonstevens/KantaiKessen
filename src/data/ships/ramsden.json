@@ -4,16 +4,19 @@
   "navy": "unitedStates",
   "commissioned": "1943-10-19",
   "joins": {
-    "date": "1943-12-19",
-    "base": "pearl-harbor",
+    "date": "1945-07-08",
+    "base": "adak",
     "fix": "recorded"
   },
-  "canal": {},
+  "canal": {
+    "date": "1945-06-18"
+  },
   "fate": {
     "kind": "survived"
   },
   "sources": [
     "Wikipedia, \"USS Ramsden (DE-382)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
-    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Ramsden (DE-382)\"); the day she passed it is worked back from her arrival."
-  ]
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Ramsden (DE-382)\"); the day she passed it is from the article."
+  ],
+  "notes": "She was at Adak (Kuluk Bay) on 8 July 1945 (Wikipedia, \"USS Ramsden (DE-382)\")."
 }

@@ -6,7 +6,7 @@
   "sensors": [
     {
       "sensor": "ijn-type-22",
-      "from": "1943-10-01"
+      "from": "1944-02-20"
     }
   ],
   "fate": {
@@ -18,5 +18,5 @@
     "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Tatsuta: Tabular Record of Movement\" (tatsuta_t.htm).",
     "Wikipedia, \"Japanese cruiser Tatsuta (1918)\", and the works it cites."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Her radar is from her record of movement: Type 22 probably from the refit ended 20 February 1944 (the last day of the refit, or the day she sailed or was undocked after it)."
 }

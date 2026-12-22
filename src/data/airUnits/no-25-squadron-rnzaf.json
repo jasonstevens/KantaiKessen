@@ -1,0 +1,13 @@
+{
+  "name": "No. 25 Squadron RNZAF",
+  "navy": "newZealand",
+  "aircraft": "sbd-5",
+  "count": 18,
+  "experience": "trained",
+  "base": "espiritu-santo",
+  "from": "1944-01-30",
+  "sources": [
+    "Wikipedia, \"No. 25 Squadron RNZAF\" (https://en.wikipedia.org/wiki/No._25_Squadron_RNZAF), read December 2026: its people flew to Espiritu Santo on 30 January 1944; SBDs at Bougainville"
+  ],
+  "notes": "Still unsourced: the strength. Experience is judged."
+}

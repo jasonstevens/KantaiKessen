@@ -4,17 +4,20 @@
   "navy": "unitedStates",
   "commissioned": "1944-06-19",
   "joins": {
-    "date": "1944-08-01",
+    "date": "1944-09-07",
     "base": "pearl-harbor",
     "fix": "recorded"
   },
-  "canal": {},
+  "canal": {
+    "date": "1944-08-17"
+  },
   "fate": {
     "kind": "survived",
     "how": "Transferred to Italy *Returned *Sold for scrap or"
   },
   "sources": [
     "Wikipedia, \"USS Besugo (SS-321)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
-    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Besugo (SS-321)\"); the day she passed it is worked back from her arrival."
-  ]
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Besugo (SS-321)\"); the day she passed it is from the article."
+  ],
+  "notes": "She was at Pearl Harbor on 7 September 1944 (Wikipedia, \"USS Besugo (SS-321)\")."
 }

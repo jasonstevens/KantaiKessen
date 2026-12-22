@@ -4,9 +4,9 @@
   "navy": "unitedStates",
   "commissioned": "1945-02-22",
   "joins": {
-    "date": "1945-04-15",
+    "date": "1945-05-26",
     "base": "pearl-harbor",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "sensors": [
     {
@@ -28,7 +28,8 @@
   },
   "sources": [
     "Wikipedia, \"USS Wiley (DD-597)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "Her radar is her class's as completed, from the day she commissioned (or the day the set first went to sea, if later): by rule, not from her own record."
+    "Her radar is her class's as completed, from the day she commissioned (or the day the set first went to sea, if later): by rule, not from her own record.",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_dd_fletcher.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She was at Pearl Harbor on 26 May 1945 (Wikipedia, \"USS Wiley (DD-597)\"). Navypedia: SG, SR and Mark 12 as built; the data has no SR, so the SC stands for it, and the Mark 4 for the Mark 12."
 }

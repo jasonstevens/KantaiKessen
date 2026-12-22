@@ -2,14 +2,21 @@
   "name": "Milne Force (7th Brigade)",
   "navy": "australia",
   "service": "army",
-  "men": 4500,
+  "men": 4449,
+  "quality": 0.8,
   "stations": [
     {
       "from": "1942-07-11",
       "base": "milne-bay"
     }
   ],
+  "formedFrom": [
+    "5th-australian-division"
+  ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "Wikipedia, \"7th Brigade (Australia)\" (https://en.wikipedia.org/wiki/7th_Brigade_(Australia)), read December 2026",
+    "Wikipedia, \"Battle of Milne Bay\" (https://en.wikipedia.org/wiki/Battle_of_Milne_Bay), read December 2026",
+    "Quality 0.8, on the basis set out in doc/data/sources.md (\"Troop quality\"): militia, trained part time until it was called up for full-time service in December 1941. UNSURE: a judgement."
+  ],
+  "notes": "4,449 men of all ranks in the brigade on 27 December 1941. By late August 1942 Milne Bay held 7,459 Australians, 4,500 of all nations being infantry."
 }

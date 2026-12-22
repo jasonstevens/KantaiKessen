@@ -1,0 +1,13 @@
+{
+  "name": "31st Air Group",
+  "navy": "japan",
+  "aircraft": "d3a1",
+  "count": 16,
+  "experience": "trained",
+  "base": "manila",
+  "from": "1942-07-14",
+  "sources": [
+    "L. Niehorster, World War II Armed Forces: Orders of Battle, the South West Area Fleet's air groups on 14 July 1942, authorised strength (http://www.niehorster.org/014_japan/42-07-14_navy/fleet_southwest-area/baseforce_24.html)"
+  ],
+  "notes": "On record there by 14 July 1942. Still unsourced: the day it came, and the number fit to fly. Experience is judged."
+}

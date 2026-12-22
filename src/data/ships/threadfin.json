@@ -4,7 +4,7 @@
   "navy": "unitedStates",
   "commissioned": "1944-08-30",
   "joins": {
-    "date": "1944-11-15",
+    "date": "1944-12-05",
     "base": "pearl-harbor",
     "fix": "estimated"
   },
@@ -17,5 +17,5 @@
     "Wikipedia, \"USS Threadfin (SS-410)\", and the works it cites: commissioning and fate from the article's summary box.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Threadfin (SS-410)\"); the day she passed it is worked back from her arrival."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+  "notes": "She is given Pearl Harbor on 5 December 1944, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Threadfin (SS-410)\")."
 }

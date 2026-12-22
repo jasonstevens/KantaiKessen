@@ -4,8 +4,8 @@
   "navy": "unitedStates",
   "commissioned": "1944-03-21",
   "joins": {
-    "date": "1944-10-18",
-    "base": "pearl-harbor",
+    "date": "1944-06-25",
+    "base": "green-islands",
     "fix": "recorded"
   },
   "fate": {
@@ -14,5 +14,6 @@
   },
   "sources": [
     "Wikipedia, \"USS San Carlos (AVP-51)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+  ],
+  "notes": "She was at Green Islands (Nissan) on 25 June 1944 (Wikipedia, \"USS San Carlos (AVP-51)\")."
 }

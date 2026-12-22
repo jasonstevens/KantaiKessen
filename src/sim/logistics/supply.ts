@@ -213,6 +213,49 @@ export function openStocks(state: SimState, data: GameData, scenarioId: string):
     const at = station && base(station.base, sideOf(unit.navy))
     if (at) at.garrison.push({ unitId, men: unit.men })
   }
+  // The earliest first, so one made from a formation itself made from others finds it as it was.
+  const cameOn = (troops: Troops): string => data.groundUnits[troops.unitId]?.stations[0]?.from ?? ''
+  const formed = state.bases.flatMap(each => each.garrison).filter(each => data.groundUnits[each.unitId]?.formedFrom)
+  for (const troops of formed.sort((a, b) => cameOn(a).localeCompare(cameOn(b)))) troops.men = gather(state, data, troops.unitId).men
+  for (const base of state.bases) base.garrison = base.garrison.filter(troops => troops.men > 0)
+}
+
+/**
+ * The men a formation comes with, once those of the formations it was made from are counted. Men still in garrison
+ * where the war first had them join it, and leave that garrison; men who have gone elsewhere, are at sea or have the
+ * enemy ashore stay where they are, and it is that much smaller.
+ */
+function gather(state: SimState, data: GameData, unitId: string): { men: number; joined: string[] } {
+  const unit = data.groundUnits[unitId]
+  if (!unit) return { men: 0, joined: [] }
+  const side = sideOf(unit.navy)
+  const joined = new Set<string>()
+  let men = unit.men
+  let need = unit.men
+  for (const earlier of unit.formedFrom ?? []) {
+    const stations = data.groundUnits[earlier]?.stations ?? []
+    const first = stations.findLast(each => timeOfDate(each.from) <= state.startTime) ?? stations[0]
+    const count = (troops: Troops[], joins: boolean): void => {
+      for (const each of troops) {
+        if (each.unitId !== earlier) continue
+        const share = Math.min(each.men, need)
+        need -= share
+        if (!joins) men -= share
+        else if (share > 0) {
+          each.men -= share
+          joined.add(data.groundUnits[earlier]?.name ?? earlier)
+        }
+      }
+    }
+    for (const base of state.bases) {
+      if (base.side === side) {
+        count(base.garrison, base.id === first?.base && !base.ashore)
+        base.garrison = base.garrison.filter(each => each.men > 0)
+      } else if (base.ashore) count(base.ashore.troops, false)
+    }
+    for (const force of state.taskForces) if (force.side === side && force.cargo) count(force.cargo.troops, false)
+  }
+  return { men, joined: [...joined] }
 }
 
 /** Whether a date fell in the day just ended, in a war that opened before it. */
@@ -242,9 +285,12 @@ function arrivals(state: SimState, data: GameData): void {
     if (!first || !fellToday(state, first.from)) continue
     const at = arrivalBase(state, unit.navy, first.base)
     if (!at) continue
-    at.garrison.push({ unitId, men: unit.men })
+    const { men, joined } = gather(state, data, unitId)
+    // All its men are in the war already, under the older name and where the player sent them.
+    if (men === 0) continue
+    at.garrison.push({ unitId, men })
     const position = data.bases[at.id]?.position
-    tell(state, { side: at.side, kind: 'reinforcementArrived', baseId: at.id, detail: unit.name, ...(position && { position: { ...position } }) })
+    tell(state, { side: at.side, kind: 'reinforcementArrived', baseId: at.id, detail: joined.length > 0 ? `${unit.name}, with men of ${joined.join(' and ')},` : unit.name, ...(position && { position: { ...position } }) })
   }
 }
 

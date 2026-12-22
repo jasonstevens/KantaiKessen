@@ -5,7 +5,7 @@
   "commissioned": "1944-06-19",
   "joins": {
     "date": "1944-08-25",
-    "base": "pearl-harbor",
+    "base": "kwajalein",
     "fix": "recorded"
   },
   "canal": {},
@@ -16,5 +16,6 @@
   "sources": [
     "Wikipedia, \"USS Nantahala (AO-60)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Nantahala (AO-60)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She was at Kwajalein on 25 August 1944 (Wikipedia, \"USS Nantahala (AO-60)\")."
 }

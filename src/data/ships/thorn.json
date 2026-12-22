@@ -4,8 +4,8 @@
   "navy": "unitedStates",
   "commissioned": "1943-04-01",
   "joins": {
-    "date": "1944-01-29",
-    "base": "pearl-harbor",
+    "date": "1944-02-29",
+    "base": "milne-bay",
     "fix": "recorded"
   },
   "canal": {
@@ -30,7 +30,8 @@
   },
   "sources": [
     "Wikipedia, \"USS Thorn (DD-647)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
-    "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Thorn (DD-647)\")."
+    "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Thorn (DD-647)\").",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_dd_bristol.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She was at Milne Bay on 29 February 1944 (Wikipedia, \"USS Thorn (DD-647)\"). Navypedia: SC, SG and Mark 4 as built."
 }

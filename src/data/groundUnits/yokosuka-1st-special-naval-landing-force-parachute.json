@@ -2,7 +2,7 @@
   "name": "Yokosuka 1st Special Naval Landing Force (parachute)",
   "navy": "japan",
   "service": "navalLanding",
-  "men": 850,
+  "men": 507,
   "stations": [
     {
       "from": "1941-12-08",
@@ -14,6 +14,8 @@
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "Wikipedia, \"Battle of Manado\" (https://en.wikipedia.org/wiki/Battle_of_Manado), read December 2026: 507 men dropped or landed",
+    "Wikipedia, \"Special Naval Landing Forces\" (https://en.wikipedia.org/wiki/Special_Naval_Landing_Forces), read December 2026"
+  ],
+  "notes": "507 is what fought at Menado; its whole strength is still unsourced."
 }

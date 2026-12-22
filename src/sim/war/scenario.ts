@@ -1,4 +1,4 @@
-import { markSubmarines } from '../combat/submarine.ts'
+import { PATROL_RADIUS_NMI, markSubmarines } from '../combat/submarine.ts'
 import { ownerAt, scenarioStart, sideOf, timeOfDate } from '../data/check.ts'
 import type { GameData, Navy } from '../data/schema.ts'
 import { tell } from '../detect/messages.ts'
@@ -154,6 +154,7 @@ export function createWar(world: World, scenarioId: string, seed: number, whatIf
   for (const each of state.ships) if (state.rebuilt?.[each.id] !== undefined && !each.taskForceId) each.fuelTons = classOf(data, each.id)?.fuel.tons ?? each.fuelTons
   openStocks(state, data, scenarioId)
   markSubmarines(state, data)
+  openPatrols(state, world, scenario.forces)
   for (const group of scenario.airGroups) {
     const home = group.ship !== undefined ? { shipId: group.ship } : { baseId: group.base as string }
     const side = group.ship !== undefined ? state.ships.find(candidate => candidate.id === group.ship)?.side : state.bases.find(base => base.id === group.base)?.side
@@ -166,6 +167,25 @@ export function createWar(world: World, scenarioId: string, seed: number, whatIf
   for (const squadron of state.squadrons) squadron.establishment = squadron.strength
   openAdmirals(state, world)
   return state
+}
+
+/**
+ * Submarines at sea when the war opens are the staff's, as if it had sailed them (`dayOfPatrols`): on patrol where they
+ * are, or where they were bound, until their time is up; or on their way back to the base they were bound for.
+ */
+function openPatrols(state: SimState, world: World, forces: GameData['scenarios'][string]['forces']): void {
+  for (const [index, force] of forces.entries()) {
+    const boats = state.taskForces[index]
+    const home = typeof force.boundFor === 'string' ? force.boundFor : force.patrolFrom
+    if (boats?.submerged === undefined || home === undefined) continue
+    const centre = typeof force.boundFor === 'object' ? force.boundFor : boats.position
+    boats.staff = true
+    boats.patrol = { centre: { ...centre }, radiusNmi: PATROL_RADIUS_NMI, targets: boats.side === 'japan' ? 'warships' : 'merchants', home, ...(typeof force.boundFor === 'string' && { back: true }) }
+    if (boats.patrol.back) continue
+    // The record's speed is that of a boat keeping her station: she goes home at the speed the staff sails one.
+    const cruising = Math.min(...boats.shipIds.map(id => (classOf(world.data, id)?.fuel.atKnots ?? 10) + 2))
+    boats.speedKnots = Math.min(cruising, maxSpeedKnots(world.data, boats) ?? cruising)
+  }
 }
 
 /** The ships the chosen what-ifs bring into the theatre sooner than they came, with the day and base each now arrives. */

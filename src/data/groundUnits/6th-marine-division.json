@@ -9,7 +9,11 @@
       "base": "guadalcanal"
     }
   ],
+  "formedFrom": [
+    "1st-provisional-marine-brigade"
+  ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "Wikipedia, \"6th Marine Division\" (https://en.wikipedia.org/wiki/6th_Marine_Division), read December 2026: activated on Guadalcanal on 7 September 1944"
+  ],
+  "notes": "Formed on the 1st Provisional Marine Brigade. Still unsourced: the strength."
 }

@@ -4,7 +4,7 @@
   "navy": "unitedStates",
   "commissioned": "1945-01-26",
   "joins": {
-    "date": "1945-03-07",
+    "date": "1945-04-15",
     "base": "pearl-harbor",
     "fix": "recorded"
   },
@@ -16,5 +16,6 @@
   "sources": [
     "Wikipedia, \"USS Capitaine (SS-336)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Capitaine (SS-336)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She was at Pearl Harbor on 15 April 1945 (Wikipedia, \"USS Capitaine (SS-336)\")."
 }

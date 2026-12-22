@@ -4,7 +4,7 @@
   "navy": "unitedStates",
   "commissioned": "1944-01-01",
   "joins": {
-    "date": "1944-03-31",
+    "date": "1944-04-23",
     "base": "pearl-harbor",
     "fix": "recorded"
   },
@@ -18,5 +18,6 @@
   "sources": [
     "Wikipedia, \"USS Pintado (SS-387)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Pintado (SS-387)\")."
-  ]
+  ],
+  "notes": "She was at Pearl Harbor on 23 April 1944 (Wikipedia, \"USS Pintado (SS-387)\")."
 }

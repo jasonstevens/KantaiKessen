@@ -2,7 +2,7 @@
   "name": "Tarakan garrison (KNIL)",
   "navy": "netherlands",
   "service": "army",
-  "men": 1300,
+  "men": 1400,
   "quality": 0.5,
   "stations": [
     {
@@ -11,7 +11,8 @@
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all.",
-    "Quality: a colonial or territorial formation, thinly trained and equipped, that broke up in the first months of 1942. The figure is a judgement, from memory: UNSURE."
+    "War History Office, The Invasion of the Dutch East Indies (Senshi Sosho vol. 3, trans. W. Remmelink, Leiden 2015), the capture of Tarakan: 1,400 men, 800 of them infantry, 400 gunners and 70 engineers (https://library.oapen.org/handle/20.500.12657/32880)",
+    "Wikipedia, \"Battle of Tarakan (1942)\" (https://en.wikipedia.org/wiki/Battle_of_Tarakan_(1942)), read December 2026, gives 1,365",
+    "Quality 0.5, on the basis set out in doc/data/sources.md (\"Troop quality\"): a colonial garrison in small posts, many of its men militia, home guard or recalled pensioners, with few guns. UNSURE: a judgement."
   ]
 }

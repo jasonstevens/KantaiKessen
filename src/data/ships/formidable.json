@@ -5,8 +5,12 @@
   "commissioned": "1940-11-24",
   "sensors": [
     {
-      "sensor": "rn-type-273",
-      "from": "1942-03-01"
+      "sensor": "rn-type-281",
+      "from": "1942-01-31"
+    },
+    {
+      "sensor": "rn-type-277",
+      "from": "1944-04-30"
     }
   ],
   "fate": {
@@ -15,7 +19,8 @@
   },
   "sources": [
     "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Formidable\".",
-    "uboat.net, Allied Warships: HMS Formidable."
+    "uboat.net, Allied Warships: HMS Formidable.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_cv1_illustrious.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Radar, from Navypedia: Type 281 in January 1942, Type 277 in April 1944; the last day of each month stands for the day."
 }

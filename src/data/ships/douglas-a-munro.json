@@ -4,14 +4,15 @@
   "navy": "unitedStates",
   "commissioned": "1944-07-11",
   "joins": {
-    "date": "1944-12-07",
+    "date": "1945-01-05",
     "base": "pearl-harbor",
-    "fix": "recorded"
+    "fix": "estimated"
   },
   "fate": {
     "kind": "survived"
   },
   "sources": [
     "Wikipedia, \"USS Douglas A. Munro (DE-422)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+  ],
+  "notes": "She is given Pearl Harbor on 5 January 1945, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Douglas A. Munro (DE-422)\")."
 }

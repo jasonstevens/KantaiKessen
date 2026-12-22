@@ -4,10 +4,10 @@
   "aircraft": "b-24d",
   "count": 35,
   "experience": "trained",
-  "base": "port-moresby",
+  "base": "cairns",
   "from": "1942-11-15",
   "sources": [
-    "Entered from memory of the unit's history, with no source open: UNSURE."
+    "M. Maurer, ed., Air Force Combat Units of World War II (1961), 90th Bombardment Group: Iron Range, Queensland, November 1942; Port Moresby 10 February 1943 (https://archive.org/details/AirForceCombatUnitsOfWorldWarIi)"
   ],
-  "notes": "UNSURE: the day, the strength and the base are from memory, the strength in round numbers and the base the one in the data nearest where the unit was; its crews' experience is judged."
+  "notes": "Cairns is the nearest base to Iron Range that takes bombers; it was entered at Port Moresby before. Still unsourced: the strength, a round figure. Experience is judged."
 }

@@ -4,12 +4,12 @@
   "navy": "unitedStates",
   "commissioned": "1943-04-29",
   "joins": {
-    "date": "1945-07-19",
-    "base": "pearl-harbor",
+    "date": "1945-07-31",
+    "base": "san-diego",
     "fix": "recorded"
   },
   "canal": {
-    "date": "1945-07-19"
+    "date": "1945-07-22"
   },
   "fate": {
     "kind": "survived",
@@ -18,5 +18,6 @@
   "sources": [
     "Wikipedia, \"USS Jacob Jones (DE-130)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Jacob Jones (DE-130)\")."
-  ]
+  ],
+  "notes": "She was at San Diego on 31 July 1945 (Wikipedia, \"USS Jacob Jones (DE-130)\")."
 }

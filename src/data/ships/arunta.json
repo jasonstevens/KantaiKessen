@@ -3,18 +3,14 @@
   "class": "tribal-class",
   "navy": "australia",
   "commissioned": "1942-03-30",
-  "sensors": [
-    {
-      "sensor": "rn-type-273",
-      "from": "1943-01-01"
-    }
-  ],
+  "sensors": [],
   "fate": {
     "kind": "survived"
   },
   "sources": [
     "Wikipedia, \"HMAS Arunta (I30)\", and the works it cites: commissioning and fate, read from the article's summary box.",
-    "uboat.net, Allied Warships, \"HMAS Arunta\" (uboat.net/allies/warships/ship/4437.html): escorted convoy OC 2 out of Melbourne on 13 June 1942 with Stuart, reaching Sydney on the 16th."
+    "uboat.net, Allied Warships, \"HMAS Arunta\" (uboat.net/allies/warships/ship/4437.html): escorted convoy OC 2 out of Melbourne on 13 June 1942 with Stuart, reaching Sydney on the 16th.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_tribal.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Radar, from Navypedia: Type 285 and Type 286 as built, \"presumably\", neither of them in the data, and no search set after, so the Type 273 is gone. UNSURE: the page is silent on any later set."
 }

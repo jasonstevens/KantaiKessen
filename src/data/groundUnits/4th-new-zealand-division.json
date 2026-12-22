@@ -2,7 +2,8 @@
   "name": "4th New Zealand Division",
   "navy": "newZealand",
   "service": "army",
-  "men": 12000,
+  "men": 11530,
+  "quality": 0.8,
   "stations": [
     {
       "from": "1941-12-08",
@@ -10,6 +11,8 @@
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "Wikipedia, \"4th Division (New Zealand)\" (https://en.wikipedia.org/wiki/4th_Division_(New_Zealand)), read December 2026",
+    "Quality 0.8, on the basis set out in doc/data/sources.md (\"Troop quality\"): a home division called up as the war began, which trained as a whole only in 1942. UNSURE: a judgement."
+  ],
+  "notes": "Formed 1 November 1941; the Territorial Force was fully mobilised on 10 January 1942. Cut from 22,358 to 11,530 men early in 1943, the figure used, as it was the nearer to what stood ready in December 1941."
 }

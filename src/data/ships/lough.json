@@ -5,7 +5,7 @@
   "commissioned": "1944-05-02",
   "joins": {
     "date": "1944-11-01",
-    "base": "noumea",
+    "base": "espiritu-santo",
     "fix": "recorded"
   },
   "canal": {},
@@ -16,5 +16,6 @@
   "sources": [
     "Wikipedia, \"USS Lough (DE-586)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Lough (DE-586)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She was at Espiritu Santo (Segond Channel) on 1 November 1944 (Wikipedia, \"USS Lough (DE-586)\")."
 }

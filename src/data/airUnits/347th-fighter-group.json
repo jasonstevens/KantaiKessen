@@ -1,0 +1,20 @@
+{
+  "name": "347th Fighter Group",
+  "navy": "unitedStates",
+  "aircraft": "p-39d",
+  "count": 75,
+  "experience": "trained",
+  "base": "noumea",
+  "from": "1942-10-03",
+  "formedFrom": [
+    "67th Pursuit Squadron",
+    "70th Pursuit Squadron",
+    "67th Fighter Squadron",
+    "70th Fighter Squadron"
+  ],
+  "sources": [
+    "M. Maurer, ed., Air Force Combat Units of World War II (1961), 347th Fighter Group: formed on New Caledonia 3 October 1942, detachments at Guadalcanal; P-39s (https://archive.org/details/AirForceCombatUnitsOfWorldWarIi)",
+    "W. F. Craven and J. L. Cate, eds., The Army Air Forces in World War II, vol. VI, ch. 2, p. 58, squadron strengths (https://www.ibiblio.org/hyperwar/AAF/VI/AAF-VI-2.html)"
+  ],
+  "notes": "Its 339th Squadron is entered apart. It was made on that day from squadrons already there, the 67th and 70th among them (Wikipedia, \"67th Fighter Squadron\" and \"70th Fighter Squadron\"). Still unsourced: the strength. The norm in 1944 was up to 25 fighters to a squadron, three squadrons to a group (AAF, vol. VI, ch. 2, p. 58). Experience is judged."
+}

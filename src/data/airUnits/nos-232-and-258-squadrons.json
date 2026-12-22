@@ -1,0 +1,14 @@
+{
+  "name": "Nos. 232 and 258 Squadrons",
+  "navy": "britain",
+  "aircraft": "hurricane-iib",
+  "count": 48,
+  "experience": "trained",
+  "base": "batavia",
+  "from": "1942-01-27",
+  "sources": [
+    "Wikipedia, \"No. 232 Squadron RAF\" (https://en.wikipedia.org/wiki/No._232_Squadron_RAF), read December 2026: flew off to Java 27 January 1942",
+    "Wikipedia, \"No. 258 Squadron RAF\" (https://en.wikipedia.org/wiki/No._258_Squadron_RAF), read December 2026"
+  ],
+  "notes": "No. 258 was a few days at Singapore before Sumatra and Java. Still unsourced: the strength. Experience is judged."
+}

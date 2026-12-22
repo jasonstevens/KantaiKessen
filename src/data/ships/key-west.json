@@ -4,13 +4,11 @@
   "navy": "unitedStates",
   "commissioned": "1944-11-07",
   "joins": {
-    "date": "1945-07-31",
+    "date": "1945-08-23",
     "base": "pearl-harbor",
     "fix": "recorded"
   },
-  "canal": {
-    "date": "1945-07-31"
-  },
+  "canal": {},
   "fate": {
     "kind": "survived",
     "how": "Sold for scrapping"
@@ -18,5 +16,6 @@
   "sources": [
     "Wikipedia, \"USS Key West (PF-17)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Key West (PF-17)\")."
-  ]
+  ],
+  "notes": "She reached Pearl Harbor on 23 August 1945 (Wikipedia, \"USS Key West (PF-17)\")."
 }

@@ -10,8 +10,8 @@
   },
   "sensors": [
     {
-      "sensor": "rn-type-273",
-      "from": "1943-01-01"
+      "sensor": "rn-type-272",
+      "from": "1944-06-30"
     }
   ],
   "fate": {
@@ -19,7 +19,8 @@
   },
   "sources": [
     "Wikipedia, \"HMAS Quickmatch (G92)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "uboat.net, Allied Warships, \"HMAS Quickmatch\" (uboat.net/allies/warships/ship/4504.html): commissioned 14 September 1942; Home Fleet in 1942 (not in the Mediterranean); convoy WS 26 to Durban in February 1943 and based on Kilindini and Durban through 1943; sailed from Bombay 9 February and at Colombo 14 February 1944; with the British Pacific Fleet from December 1944. Kindell's convoy lists on naval-history.net (not cross-checked, as the site says) put her with convoy AB 15, Aden to Bombay, 1-8 October 1943, and AB 28B to Bombay about 27 January 1944."
+    "uboat.net, Allied Warships, \"HMAS Quickmatch\" (uboat.net/allies/warships/ship/4504.html): commissioned 14 September 1942; Home Fleet in 1942 (not in the Mediterranean); convoy WS 26 to Durban in February 1943 and based on Kilindini and Durban through 1943; sailed from Bombay 9 February and at Colombo 14 February 1944; with the British Pacific Fleet from December 1944. Kindell's convoy lists on naval-history.net (not cross-checked, as the site says) put her with convoy AB 15, Aden to Bombay, 1-8 October 1943, and AB 28B to Bombay about 27 January 1944.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_q_r.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her first arrival east of 60 E rests on Kindell's convoy list only. Out of the chart from about November 1943 (Kilindini) to about 27 January 1944. The data has no way to show a ship away for a time, so she is kept in it throughout. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "UNSURE: her first arrival east of 60 E rests on Kindell's convoy list only. Out of the chart from about November 1943 (Kilindini) to about 27 January 1944. The data has no way to show a ship away for a time, so she is kept in it throughout. Radar, from Navypedia: none as built that finds ships, and Type 271 or 272 on most of the class in 1944. UNSURE: the day within that span is by rule (doc/data/sources.md, \"Radar\")."
 }

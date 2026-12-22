@@ -4,10 +4,12 @@
   "navy": "japan",
   "commissioned": "1923-08-30",
   "fate": {
-    "kind": "survived",
-    "how": "Scrapped"
+    "kind": "sunk",
+    "date": "1944-10-10",
+    "how": "Sunk by carrier aircraft of Task Force 38 off Nago Bay, Okinawa, 10 October 1944"
   },
   "sources": [
-    "Wikipedia, \"Japanese submarine tender Jingei\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"Japanese submarine tender Jingei\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Combinedfleet.com, tabular record of movement for tender Jingei (https://www.combinedfleet.com/Jingei_t.htm): her fate."
   ]
 }

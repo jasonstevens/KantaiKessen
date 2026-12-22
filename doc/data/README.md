@@ -8,21 +8,21 @@ from GNB II's files. Rough counts:
 | --- | --- | --- | --- |
 | `admirals/` | flag officer | 23 | navy, grades by date, joining day, times away, commands and flagships, aviator, death, traits |
 | `classes/` | ship class | 250 | type, navy, size, speed, endurance, fuel, armour, mounts and arcs, torpedoes, aircraft, sensors, crew, turning, layout (machinery arrangement, magazines, bulkheads, torpedo defence), refits by date |
-| `ships/` | named ship | 1,900 | class, navy, commissioned, own refits, historical fate |
+| `ships/` | named ship | 2,170 | class, navy, commissioned, own refits, historical fate |
 | `guns/` | gun | 60 | calibre, shell, muzzle velocity, rate of fire, generated range table |
 | `torpedoes/` | torpedo | 15 | settings, warhead, wake, reliability by date |
 | `sensors/` | radar or sonar | 30 | range by target size, reliability, limits |
 | `aircraft/` | type | 80 | role, speeds, radius, loads, guns, durability, service dates |
-| `airUnits/` | air unit that arrives during the war | 80 | type, strength, crews, base, the day it arrives |
+| `airUnits/` | air unit that arrives during the war | 134 | type, strength, crews, base, the day it arrives |
 | `bases/` | base | 250 | position, owner by date, port, yard, airfield, stores, garrison, guns |
-| `groundUnits/` | formation | 150 | navy, service, strength, where it was by date |
+| `groundUnits/` | formation | 222 | navy, service, strength, where it was by date |
 | `craft/` | class of small craft | 20 | kind, size, speed, guns, torpedoes, depth charges, what it carries |
 | `flotillas/` | flotilla | 170 | craft, count, base, the start date it is there for or the day it arrives |
 | `merchants/` | stock of merchant ships | 250 | class, count, base, the start date it is there for or the day it arrives |
 | `crews/` | navy and date | 20 | gunnery, night fighting, radar, pilots, damage control training and equipment |
 | `scenarios/` | start date | 2 | every ship's position, task force and condition; air groups; stocks; reinforcements and withdrawals |
 
-As compiled so far: 267 classes, 2,228 ships, 236 bases, 218 ground units, 17 craft, 167 flotillas and 251 stocks of
+As compiled so far: 267 classes, 2,170 ships, 236 bases, 222 ground units, 17 craft, 167 flotillas and 251 stocks of
 merchant ships; `crews/` is not begun. There is no `weather/`: the weather is each war's own, generated
 (`doc/simulation/weather.md`).
 
@@ -66,6 +66,10 @@ files. `npx vitest run src/sim/data` holds every file to both.
     `fix` is "recorded"; where it gives only the port left and the port reached, the position is worked out along
     the track and `fix` is "estimated", with the working in `notes`.
   - A ship whose whereabouts aren't on record goes at its last known port, with a note saying so.
+  - Submarines at sea that weren't on their way to a base name the base they go back to (`patrolFrom`), and the check
+    refuses them without one. The war opens them as the staff's, on patrol where they were (or where `boundFor` has
+    them bound), home when their time is up; boats bound for a base go into it. The player can order them as any boat
+    the staff sailed.
   - **Berths** (13 December 2026). A base may name its berths (`berths`: quays, piers, submarine piers, nests,
     buoys, seaplane berths, dry and floating docks, boat landings, and where ships went aground), its `fairways`,
     a `mooringHeading`, and the `wrecks` lying there from the day each went down until she was raised. A port's

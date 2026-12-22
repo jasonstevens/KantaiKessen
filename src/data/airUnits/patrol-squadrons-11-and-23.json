@@ -6,6 +6,9 @@
   "experience": "trained",
   "base": "espiritu-santo",
   "from": "1942-08-05",
+  "formedFrom": [
+    "Patrol Wings 1 and 2"
+  ],
   "sources": [
     "Entered from memory of the unit's history, with no source open: UNSURE."
   ],

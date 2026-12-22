@@ -5,7 +5,7 @@
   "commissioned": "1945-02-11",
   "joins": {
     "date": "1945-03-01",
-    "base": "pearl-harbor",
+    "base": "puget-sound",
     "fix": "recorded"
   },
   "fate": {
@@ -14,5 +14,6 @@
   },
   "sources": [
     "Wikipedia, \"USS Gardiners Bay (AVP-39)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+  ],
+  "notes": "She was at Puget Sound (Bremerton) on 1 March 1945 (Wikipedia, \"USS Gardiners Bay (AVP-39)\")."
 }

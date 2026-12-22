@@ -518,7 +518,8 @@ describe('the other air benches', () => {
   }, 60_000)
 
   it('Santa Cruz: about a hundred Japanese aircraft and eighty American, with carriers hit on both sides', () => {
-    const { allies, japan } = spread('santaCruz', 5)
+    // Twenty seeds: five are too few to tell the average from chance.
+    const { allies, japan } = spread('santaCruz', 20)
     expect(japan.aircraft).toBeGreaterThan(60)
     expect(japan.aircraft).toBeLessThan(170)
     // Fewer since carriers turn into the wind (15 December 2026): in the light airs of the bench the American forces
@@ -530,5 +531,5 @@ describe('the other air benches', () => {
     // Fewer on the Japanese: since the weather came to have the season's squalls over the Solomons (13 December 2026),
     // they hide the Japanese carriers from some of the American strikes, about four hits in five wars from nine.
     expect(japan.hits).toBeGreaterThan(2)
-  }, 60_000)
+  }, 90_000)
 })

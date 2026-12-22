@@ -4,7 +4,7 @@
   "navy": "unitedStates",
   "commissioned": "1943-10-09",
   "joins": {
-    "date": "1943-12-18",
+    "date": "1944-01-17",
     "base": "pearl-harbor",
     "fix": "recorded"
   },
@@ -16,5 +16,6 @@
   "sources": [
     "Wikipedia, \"USS Sand Lance (SS-381)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Sand Lance (SS-381)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She was at Pearl Harbor on 17 January 1944 (Wikipedia, \"USS Sand Lance (SS-381)\")."
 }

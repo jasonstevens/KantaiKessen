@@ -4,8 +4,8 @@
   "navy": "unitedStates",
   "commissioned": "1941-12-27",
   "joins": {
-    "date": "1942-09-12",
-    "base": "dutch-harbor",
+    "date": "1942-05-05",
+    "base": "sitka",
     "fix": "recorded"
   },
   "fate": {
@@ -14,5 +14,6 @@
   },
   "sources": [
     "Wikipedia, \"USS Casco (AVP-12)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+  ],
+  "notes": "She was at Sitka on 5 May 1942 (Wikipedia, \"USS Casco (AVP-12)\")."
 }

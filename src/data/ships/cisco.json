@@ -4,7 +4,7 @@
   "navy": "unitedStates",
   "commissioned": "1943-05-10",
   "joins": {
-    "date": "1943-08-07",
+    "date": "1943-09-01",
     "base": "brisbane",
     "fix": "recorded"
   },
@@ -17,5 +17,6 @@
   "sources": [
     "Wikipedia, \"USS Cisco (SS-290)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Cisco (SS-290)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She was at Brisbane on 1 September 1943 (Wikipedia, \"USS Cisco (SS-290)\")."
 }

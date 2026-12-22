@@ -4,13 +4,13 @@
   "navy": "unitedStates",
   "commissioned": "1944-06-01",
   "joins": {
-    "date": "1944-07-15",
-    "base": "pearl-harbor",
+    "date": "1944-07-10",
+    "base": "san-diego",
     "fix": "estimated"
   },
   "sensors": [
     {
-      "sensor": "usn-sc",
+      "sensor": "usn-sk",
       "from": "1944-06-01"
     },
     {
@@ -23,7 +23,8 @@
     "how": "Sold for scrap, July"
   },
   "sources": [
-    "Wikipedia, \"USS Hollandia (CVE-97)\", and the works it cites: commissioning and fate from the article's summary box."
+    "Wikipedia, \"USS Hollandia (CVE-97)\", and the works it cites: commissioning and fate from the article's summary box.",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_cv_casablanca.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She is given San Diego on 10 July 1944, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Hollandia (CVE-97)\"). Navypedia: SG and SK as built."
 }

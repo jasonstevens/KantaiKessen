@@ -2,7 +2,7 @@
   "name": "Sakaguchi Detachment (56th Infantry Group)",
   "navy": "japan",
   "service": "army",
-  "men": 5500,
+  "men": 5200,
   "stations": [
     {
       "from": "1941-12-08",
@@ -18,6 +18,8 @@
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "War History Office, The Invasion of the Dutch East Indies (Senshi Sosho vol. 3, trans. W. Remmelink, Leiden 2015), p. 75: 5,200 men in eight transports from Moji on 19 November; p. 95: 5,980 with attached troops (https://library.oapen.org/handle/20.500.12657/32880)",
+    "L. Niehorster, World War II Armed Forces: Orders of Battle, 16th Army, December 1941 (http://www.niehorster.org/014_japan/41-12-08_army/southern/army_016.html)"
+  ],
+  "notes": "Embarked at Palau."
 }

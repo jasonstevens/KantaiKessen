@@ -12,11 +12,20 @@
   "sensors": [
     {
       "sensor": "rn-type-273",
-      "from": "1942-03-01"
+      "from": "1942-07-31"
+    },
+    {
+      "sensor": "rn-type-281",
+      "from": "1942-07-31"
     },
     {
       "sensor": "rn-type-284",
-      "from": "1942-03-01"
+      "from": "1942-07-31",
+      "until": "1944-05-31"
+    },
+    {
+      "sensor": "rn-type-274",
+      "from": "1944-05-01"
     }
   ],
   "fate": {
@@ -25,7 +34,8 @@
   },
   "sources": [
     "Wikipedia, \"HMS Valiant (1914)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "uboat.net, Allied Warships: HMS Valiant, her dated events (uboat.net/allies/warships/ship/4056.html), read 12 December 2026."
+    "uboat.net, Allied Warships: HMS Valiant, her dated events (uboat.net/allies/warships/ship/4056.html), read 12 December 2026.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_bb1_queen_elizabeth.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "She joins at Trincomalee on 28 January 1944, the day she arrived with Queen Elizabeth and Illustrious (uboat.net); her Eastern Fleet service of August 1942 to January 1943 was all at Kilindini, outside the chart. She leaves on 3 October 1944, the day she sailed from Trincomalee for Aden and home after the collapse of floating dock AFD 23 (uboat.net). UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She joins at Trincomalee on 28 January 1944, the day she arrived with Queen Elizabeth and Illustrious (uboat.net); her Eastern Fleet service of August 1942 to January 1943 was all at Kilindini, outside the chart. She leaves on 3 October 1944, the day she sailed from Trincomalee for Aden and home after the collapse of floating dock AFD 23 (uboat.net). Radar, from Navypedia: Types 273, 281 and 284 in July 1942. Type 274 is put in April 1943, before the data's first day for that set (1 May 1944), so the 284 stands until then; the last day of each month stands for the day."
 }

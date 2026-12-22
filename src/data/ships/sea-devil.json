@@ -4,7 +4,7 @@
   "navy": "unitedStates",
   "commissioned": "1944-05-24",
   "joins": {
-    "date": "1944-07-11",
+    "date": "1944-08-09",
     "base": "pearl-harbor",
     "fix": "recorded"
   },
@@ -15,5 +15,6 @@
   "sources": [
     "Wikipedia, \"USS Sea Devil (SS-400)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Sea Devil (SS-400)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She was at Pearl Harbor on 9 August 1944 (Wikipedia, \"USS Sea Devil (SS-400)\")."
 }

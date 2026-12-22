@@ -3,10 +3,8 @@
   "class": "patoka",
   "navy": "unitedStates",
   "commissioned": "1921-12-16",
-  "joins": {
-    "date": "1942-08-01",
-    "base": "sydney",
-    "fix": "recorded"
+  "canal": {
+    "date": "1944-03-19"
   },
   "fate": {
     "kind": "survived",
@@ -14,5 +12,6 @@
   },
   "sources": [
     "Wikipedia, \"USS Salinas (AO-19)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+  ],
+  "notes": "She reached San Pedro (Los Angeles) on 2 April 1944 (Wikipedia, \"USS Salinas (AO-19)\")."
 }

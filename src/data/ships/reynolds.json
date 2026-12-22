@@ -5,8 +5,8 @@
   "commissioned": "1943-11-01",
   "joins": {
     "date": "1944-01-13",
-    "base": "pearl-harbor",
-    "fix": "recorded"
+    "base": "san-diego",
+    "fix": "estimated"
   },
   "fate": {
     "kind": "survived",
@@ -14,5 +14,6 @@
   },
   "sources": [
     "Wikipedia, \"USS Reynolds (DE-42)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+  ],
+  "notes": "She is given San Diego on 13 January 1944, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Reynolds (DE-42)\")."
 }

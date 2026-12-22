@@ -5,12 +5,12 @@
   "commissioned": "1944-03-28",
   "joins": {
     "date": "1944-04-30",
-    "base": "pearl-harbor",
+    "base": "san-francisco",
     "fix": "recorded"
   },
   "sensors": [
     {
-      "sensor": "usn-sc",
+      "sensor": "usn-sk",
       "from": "1944-03-28"
     },
     {
@@ -23,7 +23,8 @@
     "how": "Scrapped in January"
   },
   "sources": [
-    "Wikipedia, \"USS Sitkoh Bay (CVE-86)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+    "Wikipedia, \"USS Sitkoh Bay (CVE-86)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_cv_casablanca.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She was at San Francisco Bay on 30 April 1944 (Wikipedia, \"USS Sitkoh Bay (CVE-86)\"). Navypedia: SG and SK as built."
 }

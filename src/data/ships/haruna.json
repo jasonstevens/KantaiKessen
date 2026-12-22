@@ -20,7 +20,8 @@
   },
   "sources": [
     "combinedfleet.com, B. Hackett, S. Kingsepp and L. Ahlberg, \"IJN Haruna: Tabular Record of Movement\".",
-    "Wikipedia, \"Japanese battleship Haruna\", and the works it cites."
+    "Wikipedia, \"Japanese battleship Haruna\", and the works it cites.",
+    "Navypedia, https://www.navypedia.org/ships/japan/jap_bb_kongo.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Her radar is from her record of movement: Type 21 from the refit ended 1 April 1943 (the last day of the refit, or the day she sailed or was undocked after it). Navypedia: Type 21 in March 1943, and no Type 22 listed. UNSURE: her record of movement has the \"existing\" Type 22 altered in the refit of June to August 1944; the day it was fitted is by rule (doc/data/sources.md, \"Radar\")."
 }

@@ -6,7 +6,7 @@
   "sensors": [
     {
       "sensor": "ijn-type-22",
-      "from": "1944-04-01"
+      "from": "1944-05-19"
     }
   ],
   "fate": {
@@ -17,5 +17,5 @@
   "sources": [
     "Wikipedia, \"Japanese destroyer Hatsushimo (1933)\", and the works it cites: commissioning and fate, read from the article's summary box."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Her radar is from her record of movement: Type 22 from the refit ended 19 May 1944 (the last day of the refit, or the day she sailed or was undocked after it)."
 }

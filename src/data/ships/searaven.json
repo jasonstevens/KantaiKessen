@@ -3,11 +3,6 @@
   "class": "sargo",
   "navy": "unitedStates",
   "commissioned": "1939-10-02",
-  "joins": {
-    "date": "1942-11-24",
-    "base": "fremantle",
-    "fix": "recorded"
-  },
   "fate": {
     "kind": "survived"
   },

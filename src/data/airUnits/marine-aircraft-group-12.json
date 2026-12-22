@@ -1,0 +1,16 @@
+{
+  "name": "Marine Aircraft Group 12",
+  "navy": "unitedStates",
+  "aircraft": "f4u-1",
+  "count": 72,
+  "experience": "trained",
+  "base": "emirau",
+  "from": "1944-05-02",
+  "formedFrom": [
+    "VMF-211"
+  ],
+  "sources": [
+    "C. A. Tyson, A Chronology of the United States Marine Corps 1935-1946, vol. II (1965), 2 May 1944: VMF-115, the first of its squadrons, at Emirau; at Leyte from 3 December 1944 (https://www.ibiblio.org/hyperwar/USMC/USMC-Chron1935-1946/index.html)"
+  ],
+  "notes": "Still unsourced: the strength, a round figure for its squadrons. Experience is judged."
+}

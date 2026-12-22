@@ -4,9 +4,9 @@
   "navy": "unitedStates",
   "commissioned": "1942-08-10",
   "joins": {
-    "date": "1942-09-28",
-    "base": "pearl-harbor",
-    "fix": "recorded"
+    "date": "1942-11-10",
+    "base": "noumea",
+    "fix": "estimated"
   },
   "canal": {},
   "fate": {
@@ -16,5 +16,6 @@
   "sources": [
     "Wikipedia, \"USS Suamico (AO-49)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Suamico (AO-49)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She is given Nouméa on 10 November 1942, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Suamico (AO-49)\")."
 }

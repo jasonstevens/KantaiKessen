@@ -3,19 +3,24 @@
   "class": "gleaves",
   "navy": "unitedStates",
   "commissioned": "1941-12-22",
+  "joins": {
+    "date": "1945-02-10",
+    "base": "pearl-harbor",
+    "fix": "estimated"
+  },
   "canal": {},
   "sensors": [
     {
+      "sensor": "usn-fd",
+      "from": "1941-12-22"
+    },
+    {
       "sensor": "usn-sc",
-      "from": "1942-06-01"
+      "from": "1941-12-31"
     },
     {
       "sensor": "usn-sg",
       "from": "1943-04-01"
-    },
-    {
-      "sensor": "usn-fd",
-      "from": "1942-06-01"
     }
   ],
   "fate": {
@@ -24,7 +29,8 @@
   },
   "sources": [
     "Wikipedia, \"USS Hambleton (DD-455)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
-    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Hambleton (DD-455)\"); the day she passed it is worked back from her arrival."
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Hambleton (DD-455)\"); the day she passed it is worked back from her arrival.",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_dd_bristol.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She is given Pearl Harbor on 10 February 1945, worked out from the days her article gives on either side of it (Wikipedia, \"USS Hambleton (DD-455)\"). Navypedia: SC and Mark 4 as built, SG added in 1942-44. UNSURE: the day of the SG is by rule (doc/data/sources.md, \"Radar\")."
 }

@@ -8,10 +8,6 @@
     {
       "sensor": "usn-sc",
       "from": "1942-06-01"
-    },
-    {
-      "sensor": "usn-sg",
-      "from": "1942-06-01"
     }
   ],
   "fate": {
@@ -21,7 +17,8 @@
   },
   "sources": [
     "Wikipedia, \"USS Long Island (CVE-1)\", and the Dictionary of American Naval Fighting Ships entry it follows.",
-    "Through the Panama Canal from the Atlantic, where the scenario has her when it opens; the day she passed it is worked back from her arrival."
+    "Through the Panama Canal from the Atlantic, where the scenario has her when it opens; the day she passed it is worked back from her arrival.",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_cv_long_island.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Navypedia: SC in 1942, SC-2 in February 1944, and no SG listed, so the one the data gave her is gone. UNSURE: the day is by rule (doc/data/sources.md, \"Radar\")."
 }

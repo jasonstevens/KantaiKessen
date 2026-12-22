@@ -4,25 +4,33 @@
   "navy": "unitedStates",
   "commissioned": "1941-04-09",
   "joins": {
-    "date": "1942-06-10",
-    "base": "pearl-harbor",
-    "fix": "recorded"
+    "date": "1942-06-19",
+    "base": "san-diego",
+    "fix": "estimated"
   },
   "canal": {
     "date": "1942-06-10"
   },
   "sensors": [
     {
-      "sensor": "usn-sc",
-      "from": "1942-06-01"
+      "sensor": "usn-cxam-1",
+      "from": "1942-03-31"
     },
     {
       "sensor": "usn-fc",
-      "from": "1942-06-01"
+      "from": "1942-03-31"
+    },
+    {
+      "sensor": "usn-fd",
+      "from": "1942-03-31"
     },
     {
       "sensor": "usn-sg",
-      "from": "1943-01-01"
+      "from": "1942-11-01"
+    },
+    {
+      "sensor": "usn-sk",
+      "from": "1944-03-31"
     }
   ],
   "fate": {
@@ -30,7 +38,8 @@
   },
   "sources": [
     "Wikipedia, \"USS North Carolina (BB-55)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
-    "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS North Carolina (BB-55)\")."
+    "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS North Carolina (BB-55)\").",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_bb_ncarolina.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She was at San Diego by 19 June 1942 (Wikipedia, \"USS North Carolina (BB-55)\"); the day is taken from Quincy, which came with her. Navypedia: CXAM, two Mark 3 and three Mark 4 in March 1942; SG in November 1942, for which the 1st stands; SK in March 1944."
 }

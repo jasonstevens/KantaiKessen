@@ -4,12 +4,12 @@
   "navy": "unitedStates",
   "commissioned": "1944-01-24",
   "joins": {
-    "date": "1944-03-10",
-    "base": "pearl-harbor",
+    "date": "1944-05-14",
+    "base": "milne-bay",
     "fix": "recorded"
   },
   "canal": {
-    "date": "1944-03-10"
+    "date": "1944-04-10"
   },
   "fate": {
     "kind": "survived"
@@ -17,5 +17,6 @@
   "sources": [
     "Wikipedia, \"USS Bream (SS-243)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Bream (SS-243)\")."
-  ]
+  ],
+  "notes": "She was at Milne Bay on 14 May 1944 (Wikipedia, \"USS Bream (SS-243)\")."
 }

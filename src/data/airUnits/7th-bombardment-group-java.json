@@ -1,0 +1,13 @@
+{
+  "name": "7th Bombardment Group (Java)",
+  "navy": "unitedStates",
+  "aircraft": "b-17e",
+  "count": 20,
+  "experience": "trained",
+  "base": "surabaya",
+  "from": "1942-01-14",
+  "sources": [
+    "M. Maurer, ed., Air Force Combat Units of World War II (1961), 7th Bombardment Group: Brisbane 22 December 1941, in action from Java from 14 January 1942; B-17s (https://archive.org/details/AirForceCombatUnitsOfWorldWarIi)"
+  ],
+  "notes": "It was on Java until the island fell. The later entry of the same group, at Calcutta in December 1942, is the group rebuilt with B-24s. Still unsourced: the strength, a round figure. Experience is judged."
+}

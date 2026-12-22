@@ -4,8 +4,8 @@
   "navy": "unitedStates",
   "commissioned": "1945-02-13",
   "joins": {
-    "date": "1945-06-02",
-    "base": "pearl-harbor",
+    "date": "1945-06-15",
+    "base": "san-diego",
     "fix": "recorded"
   },
   "canal": {
@@ -32,7 +32,8 @@
   "sources": [
     "Wikipedia, \"USS Benner (DD-807)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Her radar is her class's as completed, from the day she commissioned (or the day the set first went to sea, if later): by rule, not from her own record.",
-    "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Benner (DD-807)\")."
+    "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Benner (DD-807)\").",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_dd_gearing.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She was at San Diego on 15 June 1945 (Wikipedia, \"USS Benner (DD-807)\"). Navypedia: SG, SR and Mark 12 as built; the data has no SR, so the SC stands for it."
 }

@@ -6,7 +6,7 @@
   "sensors": [
     {
       "sensor": "ijn-type-22",
-      "from": "1944-04-01"
+      "from": "1945-04-30"
     }
   ],
   "fate": {
@@ -14,7 +14,8 @@
     "how": "Scuttled as a breakwater in 1948"
   },
   "sources": [
-    "Wikipedia, \"Japanese destroyer Sawakaze (1919)\", and the works it cites: commissioning and fate, read from the article's summary box."
+    "Wikipedia, \"Japanese destroyer Sawakaze (1919)\", and the works it cites: commissioning and fate, read from the article's summary box.",
+    "Navypedia, https://www.navypedia.org/ships/japan/jap_dd_minekaze.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Navypedia: Type 22 in April 1945, for which the 30th stands."
 }

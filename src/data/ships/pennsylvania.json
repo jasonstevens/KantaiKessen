@@ -6,15 +6,23 @@
   "sensors": [
     {
       "sensor": "usn-cxam-1",
-      "from": "1941-10-01"
+      "from": "1942-03-01"
     },
     {
       "sensor": "usn-fc",
-      "from": "1942-06-01"
+      "from": "1942-03-01"
     },
     {
       "sensor": "usn-sg",
-      "from": "1943-01-01"
+      "from": "1943-01-31"
+    },
+    {
+      "sensor": "usn-sk",
+      "from": "1943-01-31"
+    },
+    {
+      "sensor": "usn-fd",
+      "from": "1943-01-31"
     }
   ],
   "fate": {
@@ -24,7 +32,8 @@
   },
   "sources": [
     "Wikipedia, \"USS Pennsylvania (BB-38)\", and the Dictionary of American Naval Fighting Ships entry it follows.",
-    "Wikipedia, \"CXAM radar\": the ships the first six CXAM and fourteen CXAM-1 sets went to."
+    "Wikipedia, \"CXAM radar\": the ships the first six CXAM and fourteen CXAM-1 sets went to.",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_bb_pennsylvania.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "The day her CXAM-1 was fitted is not in the source; October 1941, the one dated installation of the batch, stands for it. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "The day her CXAM-1 was fitted is not in the source; October 1941, the one dated installation of the batch, stands for it. Navypedia: CXAM and Mark 3 early in 1942, for which 1 March stands; SG, SK, SR and two Mark 4 with the refit of January 1943."
 }

@@ -5,16 +5,20 @@
   "commissioned": "1939-09-18",
   "sensors": [
     {
-      "sensor": "usn-sc",
-      "from": "1942-06-01"
-    },
-    {
       "sensor": "usn-fc",
       "from": "1942-06-01"
     },
     {
+      "sensor": "usn-fd",
+      "from": "1942-06-01"
+    },
+    {
+      "sensor": "usn-sc",
+      "from": "1942-06-01"
+    },
+    {
       "sensor": "usn-sg",
-      "from": "1942-09-01"
+      "from": "1942-07-15"
     }
   ],
   "fate": {
@@ -24,7 +28,8 @@
   },
   "sources": [
     "Wikipedia, \"USS Helena (CL-50)\": commissioning and fate.",
-    "Dictionary of American Naval Fighting Ships, \"Helena\" (CL-50), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs."
+    "Dictionary of American Naval Fighting Ships, \"Helena\" (CL-50), as transcribed at ibiblio.org/hyperwar/USN/ships/dafs.",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_cr_brooklyn.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Her sets came with her Mare Island repairs of early 1942, the SG on her return there on 15 July 1942 (Wikipedia, \"USS Helena (CL-50)\"); 1 June stands for the end of the repairs."
 }

@@ -11,7 +11,7 @@
   "sensors": [
     {
       "sensor": "ijn-type-22",
-      "from": "1944-04-01"
+      "from": "1943-04-30"
     }
   ],
   "fate": {
@@ -22,7 +22,8 @@
   "sources": [
     "Wikipedia, \"Japanese destroyer Tamanami\", and the works it cites: commissioning and fate from the article's summary box.",
     "Navypedia, \"YUGUMO destroyers (1941-1944)\": her light guns and radar as completed.",
-    "combinedfleet.com, \"IJN Tamanami: Tabular Record of Movement\", http://www.combinedfleet.com/tamana_t.htm: her completion, where, and her fate."
+    "combinedfleet.com, \"IJN Tamanami: Tabular Record of Movement\", http://www.combinedfleet.com/tamana_t.htm: her completion, where, and her fate.",
+    "Navypedia, https://www.navypedia.org/ships/japan/jap_dd_yugumo.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "She joins on the day she was completed, at Osaka, where her record of movement has her completed. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She joins on the day she was completed, at Osaka, where her record of movement has her completed. Navypedia: Type 22 as built."
 }

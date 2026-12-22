@@ -2,7 +2,7 @@
   "name": "Sasebo 7th Special Naval Landing Force",
   "navy": "japan",
   "service": "navalLanding",
-  "men": 1500,
+  "men": 1497,
   "stations": [
     {
       "from": "1943-03-01",
@@ -10,6 +10,7 @@
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "Wikipedia, \"Battle of Tarawa\" (https://en.wikipedia.org/wiki/Battle_of_Tarawa), read December 2026: 1,497 men"
+  ],
+  "notes": "Still unsourced: the day it arrived."
 }

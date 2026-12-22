@@ -10,8 +10,8 @@
   },
   "sensors": [
     {
-      "sensor": "rn-type-273",
-      "from": "1943-01-01"
+      "sensor": "rn-type-272",
+      "from": "1944-06-30"
     }
   ],
   "fate": {
@@ -19,7 +19,8 @@
   },
   "sources": [
     "Wikipedia, \"HMAS Quality (G62)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "uboat.net, Allied Warships, \"HMS Quality\" (uboat.net/allies/warships/ship/4500.html): commissioned 7 September 1942; Operation Torch; convoy WS 26 to the Cape in February 1943, in the Atlantic again by August; arrived at Bombay with HMS Battler from Aden on 26 October 1943; left Bombay 16 November for Kilindini and Aden, back at Trincomalee 22 December 1943; with the British Pacific Fleet from December 1944; transferred to the Royal Australian Navy 8 October 1945."
+    "uboat.net, Allied Warships, \"HMS Quality\" (uboat.net/allies/warships/ship/4500.html): commissioned 7 September 1942; Operation Torch; convoy WS 26 to the Cape in February 1943, in the Atlantic again by August; arrived at Bombay with HMS Battler from Aden on 26 October 1943; left Bombay 16 November for Kilindini and Aden, back at Trincomalee 22 December 1943; with the British Pacific Fleet from December 1944; transferred to the Royal Australian Navy 8 October 1945.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_q_r.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "Out of the chart from 16 November to 22 December 1943. The data has no way to show a ship away for a time, so she is kept in it throughout. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Out of the chart from 16 November to 22 December 1943. The data has no way to show a ship away for a time, so she is kept in it throughout. Radar, from Navypedia: none as built that finds ships, and Type 271 or 272 on most of the class in 1944. UNSURE: the day within that span is by rule (doc/data/sources.md, \"Radar\")."
 }

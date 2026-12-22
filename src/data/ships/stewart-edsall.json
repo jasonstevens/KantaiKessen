@@ -4,17 +4,20 @@
   "navy": "unitedStates",
   "commissioned": "1943-05-31",
   "joins": {
-    "date": "1944-05-03",
+    "date": "1945-08-04",
     "base": "pearl-harbor",
     "fix": "recorded"
   },
-  "canal": {},
+  "canal": {
+    "date": "1945-07-16"
+  },
   "fate": {
     "kind": "survived",
     "how": "Donated as a museum ship to Galveston, Texas"
   },
   "sources": [
     "Wikipedia, \"USS Stewart (DE-238)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
-    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Stewart (DE-238)\"); the day she passed it is worked back from her arrival."
-  ]
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Stewart (DE-238)\"); the day she passed it is from the article."
+  ],
+  "notes": "She reached Pearl Harbor on 4 August 1945 (Wikipedia, \"USS Stewart (DE-238)\")."
 }

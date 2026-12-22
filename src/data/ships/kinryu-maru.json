@@ -2,13 +2,14 @@
   "name": "Kinryu Maru",
   "class": "kongo-maru",
   "navy": "japan",
-  "commissioned": "1941-09-01",
+  "commissioned": "1941-10-20",
   "fate": {
     "kind": "sunk",
     "date": "1942-08-25",
     "how": "Sunk by aircraft in the Eastern Solomons"
   },
   "sources": [
-    "Entered from memory of her record (the tabular records of movement and DANFS), with no source open: UNSURE, her dates most of all."
-  ]
+    "combinedfleet.com, tabular record of movement of Kinryu Maru (Kinryu_t.htm)."
+  ],
+  "notes": "Her commissioning day is the one her record gives for when she was converted to an armed merchant cruiser."
 }

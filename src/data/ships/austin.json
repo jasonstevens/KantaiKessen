@@ -4,8 +4,8 @@
   "navy": "unitedStates",
   "commissioned": "1943-02-13",
   "joins": {
-    "date": "1943-04-23",
-    "base": "pearl-harbor",
+    "date": "1943-03-23",
+    "base": "san-diego",
     "fix": "recorded"
   },
   "fate": {
@@ -14,5 +14,6 @@
   },
   "sources": [
     "Wikipedia, \"USS Austin (DE-15)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+  ],
+  "notes": "She was at San Diego on 23 March 1943 (Wikipedia, \"USS Austin (DE-15)\")."
 }

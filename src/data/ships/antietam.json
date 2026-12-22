@@ -4,7 +4,7 @@
   "navy": "unitedStates",
   "commissioned": "1945-01-28",
   "joins": {
-    "date": "1945-05-31",
+    "date": "1945-06-19",
     "base": "pearl-harbor",
     "fix": "recorded"
   },
@@ -29,5 +29,6 @@
     "Wikipedia, \"USS Antietam (CV-36)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Her radar is her class's as completed, from the day she commissioned (or the day the set first went to sea, if later): by rule, not from her own record.",
     "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Antietam (CV-36)\")."
-  ]
+  ],
+  "notes": "She was at Pearl Harbor on 19 June 1945 (Wikipedia, \"USS Antietam (CV-36)\")."
 }

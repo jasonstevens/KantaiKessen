@@ -8,19 +8,15 @@
     "base": "sydney",
     "fix": "recorded"
   },
-  "sensors": [
-    {
-      "sensor": "rn-type-273",
-      "from": "1943-01-01"
-    }
-  ],
+  "sensors": [],
   "fate": {
     "kind": "survived",
     "how": "Sold for scrap"
   },
   "sources": [
     "Wikipedia, \"HMAS Warramunga (I44)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "Wikipedia, \"HMAS Warramunga (I44)\", infobox, and the Naval Historical Society of Australia: commissioned at Sydney on 23 November 1942 (the article's text gives 23 December, a slip)."
+    "Wikipedia, \"HMAS Warramunga (I44)\", infobox, and the Naval Historical Society of Australia: commissioned at Sydney on 23 November 1942 (the article's text gives 23 December, a slip).",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_tribal.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Radar, from Navypedia: Type 285 and Type 286 as built, \"presumably\", neither of them in the data, and no search set after, so the Type 273 is gone. UNSURE: the page is silent on any later set."
 }

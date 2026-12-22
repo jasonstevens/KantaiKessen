@@ -2,7 +2,7 @@
   "name": "Marcus Island Guard Unit",
   "navy": "japan",
   "service": "navalLanding",
-  "men": 700,
+  "men": 350,
   "stations": [
     {
       "from": "1941-12-08",
@@ -10,6 +10,6 @@
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+    "L. Niehorster, World War II Armed Forces: Orders of Battle, Marcus Island guard unit, about 350 men (http://www.niehorster.org/014_japan/41-12-08_navy/)"
   ]
 }

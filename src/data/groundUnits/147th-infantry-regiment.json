@@ -2,14 +2,17 @@
   "name": "147th Infantry Regiment",
   "navy": "unitedStates",
   "service": "army",
-  "men": 3500,
+  "men": 6300,
   "stations": [
     {
-      "from": "1942-05-09",
+      "from": "1942-05-14",
       "base": "tongatabu"
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "L. Morton, Strategy and Command: The First Two Years (US Army in World War II, 1962), ch. 9, the Tongatabu garrison, 8,200 with the naval contingent, arrived 14 May 1942 (https://www.ibiblio.org/hyperwar/USA/USA-P-Strategy/Strategy-9.html)",
+    "L. Morton, Strategy and Command: The First Two Years (US Army in World War II, 1962), ch. 9, table 4, army strength in the Pacific, April 1942 (https://www.ibiblio.org/hyperwar/USA/USA-P-Strategy/Strategy-9.html): 6,300 ground troops projected",
+    "US Army Center of Military History, Order of Battle of the United States Army Ground Forces in World War II: Pacific Theater of Operations (1959), 147th Infantry (https://archive.org/details/OrderOfBattleUsArmyPtoWw2)"
+  ],
+  "notes": "The garrison: the regiment less a battalion, an anti-aircraft regiment and their services."
 }

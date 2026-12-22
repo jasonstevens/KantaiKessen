@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest'
+import { hourOfPatrols } from '../combat/submarine.ts'
+import { applyCommand } from '../command.ts'
 import { scenarioStart } from '../data/check.ts'
 import { SIDES } from '../unit/taskForce.ts'
 import { buildView } from '../view.ts'
@@ -6,6 +8,8 @@ import { isLand } from '../world/landMask.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { hourOfCanal } from '../logistics/canal.ts'
 import { arrivalBase } from '../logistics/supply.ts'
+import type { SimState } from '../state.ts'
+import { advanceSeconds } from '../step.ts'
 import { createWar, updateShips } from './scenario.ts'
 
 const world = loadWorld()
@@ -91,5 +95,64 @@ describe.each(scenarios)('the war opened from %s', id => {
       const record = world.data.ships[shipId]
       if (record && record.leaves === undefined && ship.taskForceId === undefined && !ship.sunk) expect(ship.base).toBe(arrivalBase(later, record.navy, base)?.id)
     }
+  })
+})
+
+describe('submarines the war opens at sea', () => {
+  const forceOf = (state: SimState, ship: string) => state.taskForces.find(taskForce => taskForce.shipIds.includes(ship))!
+
+  it.each(scenarios)('are all the staff\'s from %s, with a base to go back to', id => {
+    const state = createWar(world, id, 1)
+    for (const boats of state.taskForces) {
+      if (boats.submerged === undefined) continue
+      expect(boats.staff, boats.name).toBe(true)
+      expect(state.bases.find(base => base.id === boats.patrol?.home)?.side, boats.name).toBe(boats.side)
+    }
+  })
+
+  it('take station where they are, and go home when their time is up: Argonaut, Trout, Tambor and Triton', () => {
+    const state = createWar(world, '1941-12-08', 1)
+    const patrols = [forceOf(state, 'argonaut'), forceOf(state, 'tambor')]
+    expect(patrols.map(boats => boats.shipIds)).toEqual([['argonaut', 'trout'], ['tambor', 'triton']])
+    hourOfPatrols(state, world)
+    for (const boats of patrols) {
+      expect(boats.patrol?.onStation).toBe(true)
+      expect(boats.route).toEqual([])
+    }
+    state.time = Math.max(...patrols.map(boats => boats.patrol!.until!)) - 1
+    hourOfPatrols(state, world)
+    for (const boats of patrols) expect(boats.patrol?.back).toBeUndefined()
+    state.time++
+    hourOfPatrols(state, world)
+    for (const boats of patrols) {
+      expect(boats.patrol?.back).toBe(true)
+      expect(boats.route.length).toBeGreaterThan(0)
+      boats.position = { ...world.data.bases['pearl-harbor']!.position }
+    }
+    hourOfPatrols(state, world)
+    for (const id of ['argonaut', 'trout', 'tambor', 'triton']) expect(state.ships.find(ship => ship.id === id)?.base).toBe('pearl-harbor')
+  })
+
+  it('go into the base they were bound for', () => {
+    const state = createWar(world, '1941-12-08', 1)
+    const boats = forceOf(state, 'grayling')
+    expect(boats.route.length).toBeGreaterThan(0)
+    boats.position = { ...world.data.bases['san-diego']!.position }
+    hourOfPatrols(state, world)
+    expect(state.ships.find(ship => ship.id === 'grayling')?.base).toBe('san-diego')
+  })
+
+  it('are the player\'s to order as any the staff sailed', () => {
+    const state = createWar(world, '1941-12-08', 1)
+    state.human = 'allies'
+    const [routed, patrolling] = [forceOf(state, 'argonaut'), forceOf(state, 'tambor')]
+    expect(applyCommand(state, world, 'allies', { type: 'SetRoute', taskForceId: routed.id, destination: { lat: 26, lon: -170 } }).ok).toBe(true)
+    const patrol = { centre: { lat: 15, lon: 160 }, radiusNmi: 100, targets: 'warships' as const }
+    expect(applyCommand(state, world, 'allies', { type: 'SetPatrol', taskForceId: patrolling.id, patrol }).ok).toBe(true)
+    advanceSeconds(state, world, 3600)
+    expect(routed.staff).toBeUndefined()
+    expect(routed.patrol).toBeUndefined()
+    expect(patrolling.staff).toBeUndefined()
+    expect(patrolling.patrol).toMatchObject(patrol)
   })
 })

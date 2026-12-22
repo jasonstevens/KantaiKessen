@@ -4,9 +4,9 @@
   "navy": "unitedStates",
   "commissioned": "1943-07-13",
   "joins": {
-    "date": "1943-07-15",
-    "base": "pearl-harbor",
-    "fix": "estimated"
+    "date": "1943-10-16",
+    "base": "brisbane",
+    "fix": "recorded"
   },
   "canal": {},
   "fate": {
@@ -17,5 +17,5 @@
     "Wikipedia, \"USS Raton (SSR-270)\", and the works it cites: commissioning and fate from the article's summary box.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Raton (SSR-270)\"); the day she passed it is worked back from her arrival."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+  "notes": "She was at Brisbane on 16 October 1943 (Wikipedia, \"USS Raton (SSR-270)\")."
 }

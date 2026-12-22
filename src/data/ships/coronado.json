@@ -5,14 +5,17 @@
   "commissioned": "1943-11-17",
   "joins": {
     "date": "1944-02-08",
-    "base": "pearl-harbor",
+    "base": "san-diego",
     "fix": "recorded"
   },
+  "leaves": "1945-07-12",
   "fate": {
     "kind": "survived",
     "how": "Transferred to Soviet Navy"
   },
   "sources": [
-    "Wikipedia, \"USS Coronado (PF-38)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+    "Wikipedia, \"USS Coronado (PF-38)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Handed to the Soviet Navy at Cold Bay on the day she leaves (Wikipedia, \"USS Coronado (PF-38)\")."
+  ],
+  "notes": "She was at San Diego on 8 February 1944 (Wikipedia, \"USS Coronado (PF-38)\")."
 }

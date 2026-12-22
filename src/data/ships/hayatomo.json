@@ -4,9 +4,11 @@
   "navy": "japan",
   "commissioned": "1924-05-18",
   "fate": {
-    "kind": "survived"
+    "kind": "constructiveLoss",
+    "date": "1943-10-09",
+    "how": "Torpedoed by USS Kingfish north of Sibutu; never sailed again, a floating fuel tank at Singapore"
   },
   "sources": [
-    "Entered from memory of her record (the tabular records of movement and DANFS), with no source open: UNSURE, her dates most of all."
+    "combinedfleet.com, tabular record of movement of Hayatomo (Hayatomo_t.htm)."
   ]
 }

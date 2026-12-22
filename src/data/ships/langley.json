@@ -4,7 +4,9 @@
   "navy": "unitedStates",
   "commissioned": "1913-04-07",
   "fate": {
-    "kind": "survived"
+    "kind": "scuttled",
+    "date": "1942-02-27",
+    "how": "Bombed by Japanese aircraft south of Java and scuttled"
   },
   "sources": [
     "Wikipedia, \"USS Langley (CV-1)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."

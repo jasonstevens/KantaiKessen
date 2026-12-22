@@ -5,11 +5,12 @@
   "men": 13000,
   "stations": [
     {
-      "from": "1943-02-01",
-      "base": "palau"
+      "from": "1943-02-12",
+      "base": "wewak"
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "Wikipedia, \"41st Division (Imperial Japanese Army)\" (https://en.wikipedia.org/wiki/41st_Division_(Imperial_Japanese_Army)), read December 2026"
+  ],
+  "notes": "Landed at Wewak on 12 February 1943: it was entered at Palau before. Still unsourced: the strength, a round figure for a division of its kind."
 }

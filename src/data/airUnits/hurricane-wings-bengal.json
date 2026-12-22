@@ -6,8 +6,15 @@
   "experience": "trained",
   "base": "chittagong",
   "from": "1942-07-01",
-  "sources": [
-    "Entered from memory of the unit's history, with no source open: UNSURE."
+  "formedFrom": [
+    "No. 67 Squadron",
+    "Nos. 17 and 135 Squadrons",
+    "Nos. 17, 67 and 136 Squadrons"
   ],
-  "notes": "UNSURE: the day, the strength and the base are from memory, the strength in round numbers and the base the one in the data nearest where the unit was; its crews' experience is judged."
+  "sources": [
+    "Wikipedia, \"No. 136 Squadron RAF\" (https://en.wikipedia.org/wiki/No._136_Squadron_RAF), read December 2026: at Alipore from 31 March 1942",
+    "Wikipedia, \"No. 607 Squadron RAuxAF\" (https://en.wikipedia.org/wiki/No._607_Squadron_RAuxAF), read December 2026",
+    "Wikipedia, \"No. 615 Squadron RAuxAF\" (https://en.wikipedia.org/wiki/No._615_Squadron_RAuxAF), read December 2026"
+  ],
+  "notes": "Several Hurricane squadrons in Bengal through 1942. Still unsourced: their number on the day, and the strength. Experience is judged."
 }

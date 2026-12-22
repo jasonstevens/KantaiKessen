@@ -4,8 +4,8 @@
   "navy": "unitedStates",
   "commissioned": "1944-09-30",
   "joins": {
-    "date": "1944-12-22",
-    "base": "pearl-harbor",
+    "date": "1944-12-31",
+    "base": "san-francisco",
     "fix": "recorded"
   },
   "canal": {},
@@ -16,5 +16,6 @@
   "sources": [
     "Wikipedia, \"USS Shea (DM-30)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Shea (DM-30)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She was at San Francisco Bay on 31 December 1944 (Wikipedia, \"USS Shea (DM-30)\")."
 }

@@ -4,10 +4,11 @@
   "navy": "unitedStates",
   "commissioned": "1945-02-14",
   "joins": {
-    "date": "1945-07-03",
-    "base": "pearl-harbor",
-    "fix": "recorded"
+    "date": "1945-07-25",
+    "base": "puget-sound",
+    "fix": "estimated"
   },
+  "leaves": "1945-09-02",
   "canal": {},
   "fate": {
     "kind": "survived",
@@ -15,6 +16,8 @@
   },
   "sources": [
     "Wikipedia, \"USS Bayonne (PF-21)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
-    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Bayonne (PF-21)\"); the day she passed it is worked back from her arrival."
-  ]
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Bayonne (PF-21)\"); the day she passed it is worked back from her arrival.",
+    "Handed to the Soviet Navy at Cold Bay on the day she leaves (Wikipedia, \"USS Bayonne (PF-21)\")."
+  ],
+  "notes": "She is given Puget Sound (Bremerton) on 25 July 1945, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Bayonne (PF-21)\")."
 }

@@ -4,8 +4,8 @@
   "navy": "unitedStates",
   "commissioned": "1943-06-16",
   "joins": {
-    "date": "1943-10-14",
-    "base": "pearl-harbor",
+    "date": "1945-08-20",
+    "base": "san-diego",
     "fix": "estimated"
   },
   "canal": {},
@@ -17,5 +17,5 @@
     "Wikipedia, \"USS Sturtevant (DE-239)\", and the works it cites: commissioning and fate from the article's summary box.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Sturtevant (DE-239)\"); the day she passed it is worked back from her arrival."
   ],
-  "notes": "The day she joined the theatre is an estimate: four months after she commissioned, her article giving no day. UNSURE."
+  "notes": "She is given San Diego on 20 August 1945, worked out from the days her article gives on either side of it (Wikipedia, \"USS Sturtevant (DE-239)\")."
 }

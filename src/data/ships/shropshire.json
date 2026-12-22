@@ -11,11 +11,16 @@
   "sensors": [
     {
       "sensor": "rn-type-273",
-      "from": "1942-03-01"
+      "from": "1942-02-28",
+      "until": "1945-06-30"
     },
     {
-      "sensor": "rn-type-284",
-      "from": "1942-03-01"
+      "sensor": "rn-type-281",
+      "from": "1942-02-28"
+    },
+    {
+      "sensor": "rn-type-277",
+      "from": "1945-06-30"
     }
   ],
   "fate": {
@@ -24,7 +29,8 @@
   },
   "sources": [
     "Wikipedia, \"HMAS Shropshire\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
-    "uboat.net, Allied Warships, \"HMAS Shropshire\" (uboat.net/allies/warships/ship/1180.html): in refit at Chatham from October 1941 to March 1942, then in the South Atlantic; commissioned in the Royal Australian Navy 20 April 1943 at Chatham; left Greenock 17 August 1943 and Durban 14 September, reaching Fremantle on 24 September and Sydney on 2 October 1943. Her joining day was Sydney, 2 October."
+    "uboat.net, Allied Warships, \"HMAS Shropshire\" (uboat.net/allies/warships/ship/1180.html): in refit at Chatham from October 1941 to March 1942, then in the South Atlantic; commissioned in the Royal Australian Navy 20 April 1943 at Chatham; left Greenock 17 August 1943 and Durban 14 September, reaching Fremantle on 24 September and Sydney on 2 October 1943. Her joining day was Sydney, 2 October.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_cr_london.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Radar, from Navypedia: Types 273 and 281 in February 1942, and no Type 284; Type 277 in mid-1945, for which 30 June stands; the last day of each refit's month stands for the day."
 }

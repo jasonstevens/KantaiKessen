@@ -4,9 +4,9 @@
   "navy": "unitedStates",
   "commissioned": "1944-08-13",
   "joins": {
-    "date": "1944-11-15",
+    "date": "1944-11-28",
     "base": "pearl-harbor",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "fate": {
     "kind": "survived",
@@ -15,5 +15,5 @@
   "sources": [
     "Wikipedia, \"USS Barataria (AVP-33)\", and the works it cites: commissioning and fate from the article's summary box."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+  "notes": "She was at Pearl Harbor on 28 November 1944 (Wikipedia, \"USS Barataria (AVP-33)\")."
 }

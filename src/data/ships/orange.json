@@ -4,8 +4,8 @@
   "navy": "unitedStates",
   "commissioned": "1944-01-01",
   "joins": {
-    "date": "1944-12-15",
-    "base": "pearl-harbor",
+    "date": "1944-04-25",
+    "base": "noumea",
     "fix": "estimated"
   },
   "fate": {
@@ -15,5 +15,5 @@
   "sources": [
     "Wikipedia, \"USS Orange (PF-43)\", and the works it cites: commissioning and fate from the article's summary box."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+  "notes": "She is given Nouméa on 25 April 1944, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Orange (PF-43)\")."
 }

@@ -6,11 +6,11 @@
   "sensors": [
     {
       "sensor": "ijn-type-21",
-      "from": "1943-04-01"
+      "from": "1943-02-27"
     },
     {
       "sensor": "ijn-type-22",
-      "from": "1943-10-01"
+      "from": "1944-07-08"
     }
   ],
   "fate": {
@@ -20,7 +20,8 @@
   },
   "sources": [
     "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Chikuma: Tabular Record of Movement\" (chikuma_t.htm).",
-    "Wikipedia, \"Japanese cruiser Chikuma (1938)\", and the works it cites."
+    "Wikipedia, \"Japanese cruiser Chikuma (1938)\", and the works it cites.",
+    "Navypedia, https://www.navypedia.org/ships/japan/jap_cr_tone.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "The tabular record has her capsize and sink after the aircraft torpedo hits; other accounts have the destroyer Nowaki scuttle her. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "The tabular record has her capsize and sink after the aircraft torpedo hits; other accounts have the destroyer Nowaki scuttle her. Her radar is from her record of movement: Type 21 from the refit ended 27 February 1943 (the last day of the refit, or the day she sailed or was undocked after it). Navypedia: two Type 22 in June and July 1944; she sailed from Kure on 8 July."
 }

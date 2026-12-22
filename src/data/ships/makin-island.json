@@ -5,12 +5,12 @@
   "commissioned": "1944-05-09",
   "joins": {
     "date": "1944-05-31",
-    "base": "pearl-harbor",
+    "base": "puget-sound",
     "fix": "recorded"
   },
   "sensors": [
     {
-      "sensor": "usn-sc",
+      "sensor": "usn-sk",
       "from": "1944-05-09"
     },
     {
@@ -23,7 +23,8 @@
     "how": "Sold for scrapping"
   },
   "sources": [
-    "Wikipedia, \"USS Makin Island (CVE-93)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+    "Wikipedia, \"USS Makin Island (CVE-93)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_cv_casablanca.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She was at Puget Sound (Bremerton) on 31 May 1944 (Wikipedia, \"USS Makin Island (CVE-93)\"). Navypedia: SG and SK as built."
 }

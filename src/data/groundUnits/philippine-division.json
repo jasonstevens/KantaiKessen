@@ -2,7 +2,7 @@
   "name": "Philippine Division",
   "navy": "unitedStates",
   "service": "army",
-  "men": 10000,
+  "men": 10233,
   "stations": [
     {
       "from": "1941-12-08",
@@ -14,6 +14,7 @@
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "L. Morton, The Fall of the Philippines (US Army in World War II, 1953), ch. 3, table 4: 10,233 on 30 November 1941 (https://www.ibiblio.org/hyperwar/USA/USA-P-PI/USA-P-PI-3.html)"
+  ],
+  "notes": "The regular division, Philippine Scouts and the 31st Infantry. Still unsourced: the day it reached Bataan, entered under Corregidor."
 }

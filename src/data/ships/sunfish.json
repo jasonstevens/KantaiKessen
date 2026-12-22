@@ -4,9 +4,9 @@
   "navy": "unitedStates",
   "commissioned": "1942-07-15",
   "joins": {
-    "date": "1942-11-15",
+    "date": "1942-11-01",
     "base": "pearl-harbor",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "fate": {
     "kind": "survived",
@@ -15,5 +15,5 @@
   "sources": [
     "Wikipedia, \"USS Sunfish (SS-281)\", and the works it cites: commissioning and fate from the article's summary box."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+  "notes": "She was at Pearl Harbor on 1 November 1942 (Wikipedia, \"USS Sunfish (SS-281)\")."
 }

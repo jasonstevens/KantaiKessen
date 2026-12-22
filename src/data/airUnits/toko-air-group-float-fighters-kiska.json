@@ -1,0 +1,13 @@
+{
+  "name": "Toko Air Group float fighters, Kiska",
+  "navy": "japan",
+  "aircraft": "a6m2-n",
+  "count": 6,
+  "experience": "trained",
+  "base": "kiska",
+  "from": "1942-07-05",
+  "sources": [
+    "Japanese Wikipedia, \"東港海軍航空隊\" (https://ja.wikipedia.org/wiki/東港海軍航空隊), read December 2026, which cites the Senshi Sosho volumes: six float fighters to Kiska on 5 July 1942"
+  ],
+  "notes": "Both the day and the strength are on record. Experience is judged."
+}

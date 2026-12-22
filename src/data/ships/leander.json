@@ -6,12 +6,12 @@
   "leaves": "1943-11-25",
   "sensors": [
     {
-      "sensor": "rn-type-273",
-      "from": "1942-03-01"
+      "sensor": "rn-type-284",
+      "from": "1942-06-30"
     },
     {
-      "sensor": "rn-type-284",
-      "from": "1942-03-01"
+      "sensor": "rn-type-273",
+      "from": "1943-03-31"
     }
   ],
   "fate": {
@@ -22,7 +22,8 @@
     "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMNZS Leander\".",
     "uboat.net, Allied Warships: HMNZS Leander.",
     "S. D. Waters, The Royal New Zealand Navy (Official History of New Zealand in the Second World War, 1956).",
-    "S. D. Waters, The Royal New Zealand Navy (1956), ch. 21 (nzetc.victoria.ac.nz, tei-WH2Navy-c21): after her damage at Kolombangara (13 July 1943) Leander \"sailed from Auckland for the last time on 25 November 1943, passed through the Panama Canal on 14 December ... arrived at Boston on 23 December\" (Mason gives the 23rd; Waters is followed). She reverted to the Royal Navy on 8 May 1944 and did not come back in the war."
+    "S. D. Waters, The Royal New Zealand Navy (1956), ch. 21 (nzetc.victoria.ac.nz, tei-WH2Navy-c21): after her damage at Kolombangara (13 July 1943) Leander \"sailed from Auckland for the last time on 25 November 1943, passed through the Panama Canal on 14 December ... arrived at Boston on 23 December\" (Mason gives the 23rd; Waters is followed). She reverted to the Royal Navy on 8 May 1944 and did not come back in the war.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_cr_leander.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "First commissioned in the Royal Navy on 24 March 1933 and recommissioned for the New Zealand Division on 30 April 1937. uboat.net prints 23 July 1931, which is before her launch. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "First commissioned in the Royal Navy on 24 March 1933 and recommissioned for the New Zealand Division on 30 April 1937. uboat.net prints 23 July 1931, which is before her launch. Radar, from Navypedia: Type 284 in mid-1942, for which 30 June stands; Type 273 early in 1943, for which 31 March stands."
 }

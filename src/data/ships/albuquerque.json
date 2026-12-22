@@ -8,11 +8,14 @@
     "base": "dutch-harbor",
     "fix": "recorded"
   },
+  "leaves": "1945-08-16",
   "fate": {
     "kind": "survived",
     "how": "Transferred to Soviet Navy"
   },
   "sources": [
-    "Wikipedia, \"USS Albuquerque (PF-7)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+    "Wikipedia, \"USS Albuquerque (PF-7)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Handed to the Soviet Navy at Cold Bay on the day she leaves (Wikipedia, \"USS Albuquerque (PF-7)\")."
+  ],
+  "notes": "She was at Dutch Harbor on 16 April 1944 (Wikipedia, \"USS Albuquerque (PF-7)\")."
 }

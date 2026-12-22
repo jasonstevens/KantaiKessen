@@ -4,7 +4,7 @@
   "navy": "unitedStates",
   "commissioned": "1942-09-15",
   "joins": {
-    "date": "1944-03-15",
+    "date": "1945-02-15",
     "base": "pearl-harbor",
     "fix": "estimated"
   },
@@ -16,7 +16,7 @@
     },
     {
       "sensor": "usn-sg",
-      "from": "1943-04-01"
+      "from": "1942-09-15"
     },
     {
       "sensor": "usn-fd",
@@ -28,7 +28,8 @@
   },
   "sources": [
     "Wikipedia, \"USS Gherardi (DD-637)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Gherardi (DD-637)\"); the day she passed it is worked back from her arrival."
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Gherardi (DD-637)\"); the day she passed it is worked back from her arrival.",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_dd_bristol.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "She is given Pearl Harbor on 15 February 1945, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Gherardi (DD-637)\"). Navypedia: SC, SG and Mark 4 as built."
 }

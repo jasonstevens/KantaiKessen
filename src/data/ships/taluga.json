@@ -4,17 +4,20 @@
   "navy": "unitedStates",
   "commissioned": "1944-08-25",
   "joins": {
-    "date": "1944-10-14",
-    "base": "pearl-harbor",
+    "date": "1944-11-26",
+    "base": "eniwetok",
     "fix": "recorded"
   },
-  "canal": {},
+  "canal": {
+    "date": "1944-10-14"
+  },
   "fate": {
     "kind": "survived",
     "how": "Transferred to MARAD, sold for scrap July, 2010"
   },
   "sources": [
     "Wikipedia, \"USS Taluga (AO-62)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
-    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Taluga (AO-62)\"); the day she passed it is worked back from her arrival."
-  ]
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Taluga (AO-62)\"); the day she passed it is from the article."
+  ],
+  "notes": "She was at Eniwetok on 26 November 1944 (Wikipedia, \"USS Taluga (AO-62)\")."
 }

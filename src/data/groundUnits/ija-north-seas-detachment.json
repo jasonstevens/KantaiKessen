@@ -2,7 +2,7 @@
   "name": "North Seas Detachment",
   "navy": "japan",
   "service": "army",
-  "men": 1200,
+  "men": 1000,
   "stations": [
     {
       "from": "1942-06-07",
@@ -10,6 +10,6 @@
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+    "Wikipedia, \"Japanese occupation of Attu\" (https://en.wikipedia.org/wiki/Japanese_occupation_of_Attu), read December 2026: about 1,000 men"
   ]
 }

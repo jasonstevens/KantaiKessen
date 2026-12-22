@@ -3,19 +3,15 @@
   "class": "wakatake",
   "navy": "japan",
   "commissioned": "1922-12-21",
-  "sensors": [
-    {
-      "sensor": "ijn-type-22",
-      "from": "1944-04-01"
-    }
-  ],
+  "sensors": [],
   "fate": {
     "kind": "sunk",
     "date": "1944-12-30",
     "how": "Torpedoed by USS Razorback in the Bashi Channel"
   },
   "sources": [
-    "Entered from memory of the standard references (Jentschura, Jung and Mickel, Warships of the Imperial Japanese Navy; DANFS; M. J. Whitley, Destroyers of World War Two), not held against them: UNSURE."
+    "Navypedia, https://www.navypedia.org/ships/japan/jap_dd_wakatake.htm (read through the Internet Archive, 22 December 2026).",
+    "combinedfleet.com, tabular record of movement of Kuretake (Kuretake_t.htm)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Navypedia: only a Type 13, against aircraft, in 1944, so the Type 22 the data gave her is gone."
 }

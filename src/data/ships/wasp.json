@@ -6,8 +6,8 @@
   "canal": {},
   "sensors": [
     {
-      "sensor": "usn-sc",
-      "from": "1942-06-01"
+      "sensor": "usn-cxam-1",
+      "from": "1942-01-31"
     }
   ],
   "fate": {
@@ -17,7 +17,8 @@
   },
   "sources": [
     "Wikipedia, \"USS Wasp (CV-7)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Wasp (CV-7)\"); the day she passed it is worked back from her arrival."
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Wasp (CV-7)\"); the day she passed it is worked back from her arrival.",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_cv_wasp.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Navypedia: CXAM-1 in January 1942; she was one of the fourteen ships that had it (Wikipedia, \"USS Wasp (CV-7)\")."
 }

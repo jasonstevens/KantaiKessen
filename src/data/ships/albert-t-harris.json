@@ -4,8 +4,8 @@
   "navy": "unitedStates",
   "commissioned": "1944-11-29",
   "joins": {
-    "date": "1945-02-15",
-    "base": "pearl-harbor",
+    "date": "1945-03-15",
+    "base": "manus",
     "fix": "estimated"
   },
   "canal": {},
@@ -16,5 +16,5 @@
     "Wikipedia, \"USS Albert T. Harris (DE-447)\", and the works it cites: commissioning and fate from the article's summary box.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Albert T. Harris (DE-447)\"); the day she passed it is worked back from her arrival."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+  "notes": "She is given Manus (Seeadler Harbour) on 15 March 1945, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Albert T. Harris (DE-447)\")."
 }

@@ -3,11 +3,13 @@
   "class": "lapwing",
   "navy": "unitedStates",
   "commissioned": "1918-10-10",
+  "leaves": "1943-05-01",
   "fate": {
     "kind": "survived",
-    "how": "Sold for scrap, November"
+    "how": "Sold for scrap in November 1946"
   },
   "sources": [
     "Wikipedia, \"USS Pelican (AM-27)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+  ],
+  "notes": "She joined the Atlantic Fleet in May 1943 (Wikipedia, \"USS Pelican (AM-27)\"); the first of the month stands for the day."
 }

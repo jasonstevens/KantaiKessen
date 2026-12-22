@@ -4,9 +4,9 @@
   "navy": "unitedStates",
   "commissioned": "1944-01-12",
   "joins": {
-    "date": "1944-09-28",
+    "date": "1944-11-05",
     "base": "pearl-harbor",
-    "fix": "recorded"
+    "fix": "estimated"
   },
   "canal": {
     "date": "1944-09-28"
@@ -18,5 +18,6 @@
   "sources": [
     "Wikipedia, \"USS Marsh (DE-699)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Marsh (DE-699)\")."
-  ]
+  ],
+  "notes": "She is given Pearl Harbor on 5 November 1944, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Marsh (DE-699)\")."
 }

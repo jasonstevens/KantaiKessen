@@ -4,12 +4,12 @@
   "navy": "unitedStates",
   "commissioned": "1943-05-28",
   "joins": {
-    "date": "1943-08-24",
-    "base": "pearl-harbor",
+    "date": "1943-09-10",
+    "base": "san-francisco",
     "fix": "recorded"
   },
   "canal": {
-    "date": "1943-08-24"
+    "date": "1943-08-31"
   },
   "fate": {
     "kind": "survived",
@@ -18,5 +18,6 @@
   "sources": [
     "Wikipedia, \"USS McConnell (DE-163)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS McConnell (DE-163)\")."
-  ]
+  ],
+  "notes": "She was at San Francisco Bay on 10 September 1943 (Wikipedia, \"USS McConnell (DE-163)\")."
 }

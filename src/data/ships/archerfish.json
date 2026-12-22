@@ -4,9 +4,9 @@
   "navy": "unitedStates",
   "commissioned": "1943-09-04",
   "joins": {
-    "date": "1943-11-15",
+    "date": "1943-11-29",
     "base": "pearl-harbor",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "canal": {},
   "fate": {
@@ -16,5 +16,5 @@
     "Wikipedia, \"USS Archerfish (SS-311)\", and the works it cites: commissioning and fate from the article's summary box.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Archerfish (SS-311)\"); the day she passed it is worked back from her arrival."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+  "notes": "She was at Pearl Harbor on 29 November 1943 (Wikipedia, \"USS Archerfish (SS-311)\")."
 }

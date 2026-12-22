@@ -4,9 +4,9 @@
   "navy": "unitedStates",
   "commissioned": "1944-10-25",
   "joins": {
-    "date": "1945-04-24",
+    "date": "1945-02-20",
     "base": "pearl-harbor",
-    "fix": "recorded"
+    "fix": "estimated"
   },
   "canal": {},
   "fate": {
@@ -15,5 +15,6 @@
   "sources": [
     "Wikipedia, \"USS Tigrone (AGSS-419)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Tigrone (AGSS-419)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She is given Pearl Harbor on 20 February 1945, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Tigrone (AGSS-419)\")."
 }

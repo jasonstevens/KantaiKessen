@@ -2,13 +2,14 @@
   "name": "Kokuyo Maru",
   "class": "kawasaki-tanker",
   "navy": "japan",
-  "commissioned": "1941-09-01",
+  "commissioned": "1940-12-16",
   "fate": {
     "kind": "sunk",
     "date": "1944-07-30",
     "how": "Torpedoed by USS Bonefish"
   },
   "sources": [
-    "Entered from memory of her record (the tabular records of movement and DANFS), with no source open: UNSURE, her dates most of all."
-  ]
+    "combinedfleet.com, tabular record of movement of Kokuyo Maru (Kokuyo_t.htm)."
+  ],
+  "notes": "Her commissioning day is the one her record gives for when she was registered in the Navy."
 }

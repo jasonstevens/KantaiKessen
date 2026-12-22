@@ -4,7 +4,7 @@
   "navy": "unitedStates",
   "commissioned": "1943-04-10",
   "joins": {
-    "date": "1943-06-27",
+    "date": "1943-07-03",
     "base": "pearl-harbor",
     "fix": "recorded"
   },
@@ -13,5 +13,6 @@
   },
   "sources": [
     "Wikipedia, \"USS Bushnell (AS-15)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+  ],
+  "notes": "She was at Pearl Harbor on 3 July 1943 (Wikipedia, \"USS Bushnell (AS-15)\")."
 }

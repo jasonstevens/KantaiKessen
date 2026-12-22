@@ -1,0 +1,13 @@
+{
+  "name": "Marine Aircraft Group 14",
+  "navy": "unitedStates",
+  "aircraft": "f4u-1d",
+  "count": 72,
+  "experience": "trained",
+  "base": "ormoc",
+  "from": "1945-01-15",
+  "sources": [
+    "C. A. Tyson, A Chronology of the United States Marine Corps 1935-1946, vol. II (1965), 26 March 1945: it covered the landing on Cebu (https://www.ibiblio.org/hyperwar/USMC/USMC-Chron1935-1946/index.html)"
+  ],
+  "notes": "It was on Samar, for which Ormoc is the nearest base. Still unsourced: the day in January 1945. Still unsourced: the strength, a round figure for its squadrons. Experience is judged."
+}

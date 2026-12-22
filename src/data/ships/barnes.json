@@ -2,28 +2,29 @@
   "name": "Barnes",
   "class": "bogue",
   "navy": "unitedStates",
-  "commissioned": "1942-09-30",
+  "commissioned": "1943-02-20",
   "joins": {
-    "date": "1942-11-12",
-    "base": "pearl-harbor",
-    "fix": "recorded"
+    "date": "1943-02-20",
+    "base": "puget-sound",
+    "fix": "estimated"
   },
   "sensors": [
     {
       "sensor": "usn-sc",
-      "from": "1942-09-30"
+      "from": "1943-02-20"
     },
     {
       "sensor": "usn-sg",
-      "from": "1942-09-30"
+      "from": "1943-02-20"
     }
   ],
   "fate": {
     "kind": "survived",
-    "how": "Allocated to the Royal Navy * Transferred to the Royal Navy"
+    "how": "Sold for scrap, 1 March 1959"
   },
   "sources": [
-    "Wikipedia, \"USS Barnes (CVE-7)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+    "Wikipedia, \"USS Barnes (CVE-20)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Navypedia, https://www.navypedia.org/ships/usa/us_cv_bogue.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Built and commissioned at Tacoma and used in the Pacific throughout, carrying aircraft; her article gives no day before the Gilberts in November 1943, so she is given Puget Sound from her commissioning. Navypedia: SC and SG as built."
 }

@@ -4,7 +4,7 @@
   "navy": "unitedStates",
   "commissioned": "1945-02-24",
   "joins": {
-    "date": "1945-04-06",
+    "date": "1945-04-23",
     "base": "pearl-harbor",
     "fix": "recorded"
   },
@@ -18,5 +18,6 @@
   "sources": [
     "Wikipedia, \"USS Tolovana (AO-64)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Tolovana (AO-64)\")."
-  ]
+  ],
+  "notes": "She was at Pearl Harbor on 23 April 1945 (Wikipedia, \"USS Tolovana (AO-64)\")."
 }

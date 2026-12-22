@@ -4,12 +4,12 @@
   "navy": "unitedStates",
   "commissioned": "1943-11-01",
   "joins": {
-    "date": "1945-07-24",
+    "date": "1945-08-16",
     "base": "pearl-harbor",
-    "fix": "recorded"
+    "fix": "estimated"
   },
   "canal": {
-    "date": "1945-07-24"
+    "date": "1945-07-27"
   },
   "fate": {
     "kind": "survived",
@@ -18,5 +18,6 @@
   "sources": [
     "Wikipedia, \"USS Gustafson (DE-182)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Gustafson (DE-182)\")."
-  ]
+  ],
+  "notes": "She is given Pearl Harbor on 16 August 1945, worked out from the days her article gives on either side of it (Wikipedia, \"USS Gustafson (DE-182)\")."
 }

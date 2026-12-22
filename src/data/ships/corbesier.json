@@ -4,7 +4,7 @@
   "navy": "unitedStates",
   "commissioned": "1944-03-31",
   "joins": {
-    "date": "1944-05-29",
+    "date": "1944-06-26",
     "base": "pearl-harbor",
     "fix": "recorded"
   },
@@ -16,5 +16,6 @@
   "sources": [
     "Wikipedia, \"USS Corbesier (DE-438)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Corbesier (DE-438)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She was at Pearl Harbor on 26 June 1944 (Wikipedia, \"USS Corbesier (DE-438)\")."
 }

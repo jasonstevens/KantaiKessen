@@ -5,8 +5,8 @@
   "commissioned": "1941-10-10",
   "sensors": [
     {
-      "sensor": "rn-type-273",
-      "from": "1942-03-01"
+      "sensor": "rn-type-281",
+      "from": "1943-02-28"
     }
   ],
   "fate": {
@@ -15,7 +15,8 @@
   },
   "sources": [
     "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Indomitable\".",
-    "uboat.net, Allied Warships: HMS Indomitable."
+    "uboat.net, Allied Warships: HMS Indomitable.",
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_cv1_indomitable.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Radar, from Navypedia: Type 281 in February 1943, for which the 28th stands, and no set made to find ships before the American SG listed in January 1946."
 }

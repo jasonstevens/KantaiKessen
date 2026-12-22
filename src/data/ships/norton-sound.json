@@ -5,7 +5,7 @@
   "commissioned": "1945-01-08",
   "joins": {
     "date": "1945-02-26",
-    "base": "pearl-harbor",
+    "base": "san-diego",
     "fix": "recorded"
   },
   "fate": {
@@ -14,5 +14,6 @@
   },
   "sources": [
     "Wikipedia, \"USS Norton Sound (AV-11)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+  ],
+  "notes": "She was at San Diego on 26 February 1945 (Wikipedia, \"USS Norton Sound (AV-11)\")."
 }

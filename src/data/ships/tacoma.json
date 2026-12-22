@@ -8,11 +8,13 @@
     "base": "dutch-harbor",
     "fix": "recorded"
   },
+  "leaves": "1945-08-16",
   "fate": {
     "kind": "survived",
     "how": "Transferred to Soviet Navy"
   },
   "sources": [
-    "Wikipedia, \"USS Tacoma (PF-3)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+    "Wikipedia, \"USS Tacoma (PF-3)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Handed to the Soviet Navy at Cold Bay on the day she leaves (Wikipedia, \"USS Tacoma (PF-3)\")."
   ]
 }

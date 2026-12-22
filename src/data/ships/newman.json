@@ -5,7 +5,7 @@
   "commissioned": "1943-11-26",
   "joins": {
     "date": "1944-11-04",
-    "base": "pearl-harbor",
+    "base": "hollandia",
     "fix": "recorded"
   },
   "canal": {},
@@ -16,5 +16,6 @@
   "sources": [
     "Wikipedia, \"USS Newman (DE-205)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Newman (DE-205)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She was at Hollandia (Humboldt Bay) on 4 November 1944 (Wikipedia, \"USS Newman (DE-205)\")."
 }
