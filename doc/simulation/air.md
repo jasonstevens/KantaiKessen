@@ -221,6 +221,11 @@ director sends it, and whether fuel lines are purged. Britain's and Germany's ar
   climb back. High bombers no one met are met on the way out.
 - American carriers keep eight dive bombers low at 2,000 feet against torpedo planes, where a squadron can be spared.
 
+**A strike not yet gone** (`staff.ts`, `takeBetterTarget`; 22 December 2026): one of the staff's still arming, spotting,
+warming up or launching is sent at another contact worth half as much again (`BETTER_TARGET`, judgement), if it reaches it
+before sunset. A contact is worth the ships a strike would be told off for (those worth six tenths of the best there), so a
+screen adds nothing to two battleships. At Santa Cruz the strikes went once the carriers were reported.
+
 **The air action** (`action.ts`, `drop.ts`, `helm.ts`, `state.airActions`):
 
 - A force under air attack has its ships in places of their own, as in a surface action, stepped by the second while
@@ -228,8 +233,13 @@ director sends it, and whether fuel lines are purged. Britain's and Germany's ar
 - A dive bomber's bomb falls where its pilot judged she would be eight seconds on, and hits if her hull is there. A
   torpedo goes into the water at its drop, 300 to 2,000 yards off, further the heavier the fire, and runs as any other
   does. Four recorded attacks set the pilot's errors in speed (0.4) and heading (30 degrees): `action.test.ts`.
+- Thirteen recorded attacks set how far a dive bomber's bomb falls from its mark (a spread of 40 metres across the dive
+  and 95 along it, 22 December 2026): about 15 in 100 of those that went in hit. It was 25 and 60, set to match the
+  chance the attack had before the helm was in it, and hit with 25 in 100.
 - **The helm**, every five seconds where the player hasn't the conn: she steers clear of torpedoes sighted within
   2,500 yards, else end-on to torpedo planes coming in, else full helm under the dives.
+  The helm saves a carrier about a sixth of the dive bombers' bombs, for she moves some ten metres off her course in the
+  eight seconds a pilot can't correct. The record gives no share, and the one trial found says it is small.
 - A neighbour's heavy guns cover a ship by 0.3 to 2,500 yards, falling to nothing at 5,000. Level bombing keeps its
   chance.
 

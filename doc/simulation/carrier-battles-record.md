@@ -197,6 +197,34 @@ About a third of strikes failed to attack a carrier force. Why, where the narrat
 - The torpedoes: the Type 91 ran at 42 knots for 2,000 m [Wk-91]; the Mark 13 at 33.5 knots for 6,300 yards [Wk-13].
   Of nine American torpedoes at Shokaku "Three were seen to make erratic runs" [CS].
 
+### Dive bombing, attack by attack
+
+What the pilots' errors in `drop.ts` are set by (22 December 2026). "Went in" is those that attacked, less those known to
+have been shot down or broken off first. Where counts of hits differ, the middle.
+
+| Attack | Went in | Hit | From |
+| --- | --- | --- | --- |
+| Lexington, 8 May | 19 | 2 | [Wk-CS] |
+| Yorktown, 8 May | 14 | 1 | [Wk-CS] |
+| Shokaku, 8 May: Yorktown's 24, two of Lexington's | 26 | 3 | [Wk-CS] |
+| Akagi, 4 June | 3 | 1 | [Wk-MI] |
+| Kaga, 4 June | 25 | 3 to 5 | Wikipedia, "Japanese aircraft carrier Kaga" |
+| Soryu, 4 June | 13 | 3 | Wikipedia, "Japanese aircraft carrier Sōryū" |
+| Hiryu, 4 June | 24 | 4 | [Wk-MI] |
+| Yorktown, 4 June | 8 | 3 | [MI] |
+| Enterprise, 24 August | 27 | 3 | [ES, Wk-ES] |
+| Hornet, 26 October | 21 | 3 | [SC, Wk-SC] |
+| Enterprise, 26 October: Shokaku's | 17 | 2 | [Wk-SC] |
+| Enterprise, 26 October: Junyo's | 17 | none, one near miss | [Wk-SC] |
+| Shokaku, 26 October | 15 | 3 to 6 | [Wk-SC] |
+
+Together 33 or 34 of 229, or 15 in 100. Ryujo's on 24 August are left out: American accounts claim ten hits, and no count
+from Japan's side was found.
+
+What a ship saves by manoeuvring is not recorded as a share. In HMS Glorious's trials of 1939 the mean error was 49 yards
+at a ship lying still (let go at 1,300 feet, 70 degrees) and 44 at one manoeuvring (1,800 feet, 60 degrees): Peter C. Smith,
+Dive Bomber! (1982), p. 66, as Wikipedia, "Dive bomber", quotes it; the book was not opened.
+
 ### Decks and hangars
 
 - Japan's carriers kept and readied their aircraft below, "relying instead on the hangar deck to store and prepare
