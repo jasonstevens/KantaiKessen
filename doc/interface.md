@@ -663,7 +663,10 @@ The user took up both this and saves as files from the list of suggestions. What
 - **What is kept:** the last three of each war, beside the player's saves and never over one. They are listed with the
   rest in italics as "Autosave", or "Autosave of Off Sydney" once the war has been saved or loaded under that name,
   with the war's date and the real time. Two sides of one war, and two wars, each have their own three.
-- **What it costs:** the war is copied and stored in the worker, after the view has gone to the page. FIGURES
+- **What it costs:** the war is copied and stored in the worker, after the view has gone to the page. On a war
+  played to April 1943 (1.6 MB, 250 KB as a file) copying it takes 5 ms and storing it is done behind the war's back;
+  one four times the size took 20 ms. The gaps between views, and the page's frames, were no longer round a save than
+  away from one. A war of 1945 has not been measured: the state grew from 0.6 MB in its first day to 1.6 MB there.
 - **When it fails** (no room left, or a browser set to store nothing) an alert, "Autosave failed", says why, once,
   until one has been stored again. The clock runs on, and the saves already there are untouched, the oldest autosave
   included: it goes only as the new one is stored. The next is tried in its turn.
