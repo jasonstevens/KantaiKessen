@@ -1,15 +1,18 @@
+import { openingMission, suppliesFor } from '../ai/theatre.ts'
 import { PATROL_RADIUS_NMI, markSubmarines, openSubmerged } from '../combat/submarine.ts'
 import { ownerAt, scenarioStart, sideOf, timeOfDate } from '../data/check.ts'
+import { carries } from '../data/lift.ts'
 import type { GameData, Navy } from '../data/schema.ts'
+import { unnamedId } from '../data/ships.ts'
 import { tell } from '../detect/messages.ts'
 import { classOf, maxSpeedKnots } from '../logistics/fuel.ts'
 import { openCanalArrivals } from '../logistics/canal.ts'
 import { openRebuilds, syncRebuilds } from '../logistics/rebuild.ts'
 import { openRefits } from '../logistics/refit.ts'
-import { arrivalBase, carries, newBase, openStocks } from '../logistics/supply.ts'
+import { arrivalBase, menOf, newBase, openStocks } from '../logistics/supply.ts'
 import { openAdmirals } from '../unit/admiral.ts'
 import type { TaskForce } from '../unit/taskForce.ts'
-import { STATE_FORMAT, type ShipState, type SimState, type World } from '../state.ts'
+import { STATE_FORMAT, type ShipState, type SimState, type Troops, type World } from '../state.ts'
 import { bearingDegrees } from '../world/geometry.ts'
 import { findRoute } from '../world/pathfinding.ts'
 
@@ -85,8 +88,6 @@ export function createWar(world: World, scenarioId: string, seed: number, whatIf
       route,
       opening: true,
     }
-    // No faster than its slowest ship, whatever the record's speed for the formation.
-    taskForce.speedKnots = Math.min(taskForce.speedKnots, maxSpeedKnots(data, taskForce) ?? taskForce.speedKnots)
     state.taskForces.push(taskForce)
     for (const id of force.ships) ship(id, { taskForceId })
     // Tanks as history had them, where the scenario says, and the oil its oilers carried for the others.
@@ -97,15 +98,32 @@ export function createWar(world: World, scenarioId: string, seed: number, whatIf
       each.fuelTons = capacity * fuel.share
       if (fuel.extraTons !== undefined) each.extraOilTons = fuel.extraTons
     }
-    if (force.oilTons !== undefined) {
+    for (const [classId, count] of Object.entries(force.merchants ?? {})) {
+      const shipClass = data.classes[classId]
+      if (!shipClass) continue
+      for (let each = 0; each < count; each++) {
+        const id = unnamedId(classId, state.nextId++)
+        state.ships.push({ id, side: force.side, fuelTons: shipClass.fuel.tons, taskForceId })
+        taskForce.shipIds.push(id)
+      }
+    }
+    if (force.oilTons !== undefined || force.troops !== undefined || force.suppliesTons !== undefined) {
       // Worked out from the classes, not the war's index of its ships, which is made once they are all placed (`shipsById`).
       const capacity = { oilTons: 0, suppliesTons: 0, troops: 0 }
-      for (const id of force.ships) {
+      for (const id of taskForce.shipIds) {
         const shipClass = classOf(data, id)
-        if (shipClass) capacity.oilTons += carries(shipClass).oilTons
+        if (!shipClass) continue
+        const each = carries(shipClass)
+        capacity.oilTons += each.oilTons
+        capacity.suppliesTons += each.suppliesTons
+        capacity.troops += each.troops
       }
-      taskForce.cargo = { oilTons: Math.min(force.oilTons, capacity.oilTons), suppliesTons: 0, troops: [], capacity }
+      const troops = troopsOf(data, force.troops)
+      const suppliesTons = force.suppliesTons ?? (troops.length > 0 ? suppliesFor(menOf(troops)) : 0)
+      taskForce.cargo = { oilTons: Math.min(force.oilTons ?? 0, capacity.oilTons), suppliesTons: Math.min(suppliesTons, capacity.suppliesTons), troops, capacity }
     }
+    // No faster than its slowest ship, whatever the record's speed for the formation.
+    taskForce.speedKnots = Math.min(taskForce.speedKnots, maxSpeedKnots(data, taskForce) ?? taskForce.speedKnots)
   }
   const berthIn = (given: { berth: string; slot?: number | undefined } | undefined): Pick<ShipState, 'berth'> => (given ? { berth: { name: given.berth, ...(given.slot !== undefined && { slot: given.slot }) } } : {})
   for (const port of scenario.ports) for (const id of port.ships) ship(id, { base: port.base, ...berthIn(port.berths?.[id]) })
@@ -166,7 +184,28 @@ export function createWar(world: World, scenarioId: string, seed: number, whatIf
   addFloatplanes(state, data)
   for (const squadron of state.squadrons) squadron.establishment = squadron.strength
   openAdmirals(state, world)
+  openOrders(state, world, scenario.forces)
   return state
+}
+
+const troopsOf = (data: GameData, given: readonly { unit: string; men?: number | undefined }[] | undefined): Troops[] => (given ?? []).map(each => ({ unitId: each.unit, men: each.men ?? data.groundUnits[each.unit]?.men ?? 0 }))
+
+/** What the forces at sea when the war opens had been ordered to do, and the men they had already put ashore. */
+function openOrders(state: SimState, world: World, forces: GameData['scenarios'][string]['forces']): void {
+  for (const [index, force] of forces.entries()) {
+    const taskForce = state.taskForces[index]
+    if (!taskForce) continue
+    const mission = force.mission && openingMission(state, world, taskForce, force.mission)
+    if (mission) taskForce.mission = mission
+    const base = force.ashore && state.bases.find(each => each.id === force.ashore?.base && each.side !== force.side)
+    const position = base && world.data.bases[base.id]?.position
+    if (!base || !position) continue
+    const troops = troopsOf(world.data, force.ashore?.troops)
+    base.ashore = { side: force.side, troops, since: state.time, suppliesTons: suppliesFor(menOf(troops)) }
+    base.landedOn = state.time
+    tell(state, { side: force.side, kind: 'landingBegun', baseId: base.id, taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...position }, detail: `${menOf(troops).toLocaleString('en-GB')} men have gone ashore from ${taskForce.name}.` })
+    tell(state, { side: base.side, kind: 'landingBegun', baseId: base.id, position: { ...position }, detail: 'the enemy has landed.' })
+  }
 }
 
 /**

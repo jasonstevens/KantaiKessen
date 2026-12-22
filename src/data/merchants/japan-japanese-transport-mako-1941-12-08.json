@@ -1,10 +1,11 @@
 {
   "navy": "japan",
   "class": "japanese-transport",
-  "count": 40,
+  "count": 28,
   "base": "mako",
   "scenario": "1941-12-08",
   "sources": [
     "Entered from memory, with no source open: UNSURE."
-  ]
+  ],
+  "notes": "Fewer by the twelve at sea for Aparri and Vigan (`scenarios/1941-12-08/japan.json`)."
 }

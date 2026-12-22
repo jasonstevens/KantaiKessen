@@ -21,5 +21,5 @@
     "History of US Marine Corps Operations in World War II, vol. I (1958), part III, chapter 2: 450 landing force men in the first attempt on Wake, 11 December 1941 (https://www.ibiblio.org/hyperwar/USMC/I/USMC-I-III-2.html)",
     "History of US Marine Corps Operations in World War II, vol. I (1958), part III, chapter 3: about 1,000 in the second, 23 December (https://www.ibiblio.org/hyperwar/USMC/I/USMC-I-III-3.html)"
   ],
-  "notes": "About 450 of it sailed from Kwajalein on 8 December for Wake. At sea on 8 December 1941: an opening force has no field for the troops it carries, so it is entered ashore at the port it left. The 1,000 of the second attempt had other landing troops with them."
+  "notes": "About 450 of it sailed from Kwajalein on 8 December for Wake. Its 5th Company, 370 men, opens the war aboard the Guam convoy (`scenarios/1941-12-08/japan.json`). The 1,000 of the second attempt had other landing troops with them."
 }

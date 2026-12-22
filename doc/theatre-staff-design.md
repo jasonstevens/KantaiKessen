@@ -1352,6 +1352,11 @@ Tests: in a war from 8 December 1941, men are going ashore at Kota Bharu in the 
 enemy ashore that day; Aparri and Guam are landed on by the 10th in at least two seeds of three; the Takumi
 Detachment is in no garrison while it is aboard; the data check refuses a force with more men than lift.
 
+**As built (22 December 2026).** The record settles Kota Bharu another way: the ships had left at 06:00 local time, an
+hour and a half before the war's instant, with the men ashore (`doc/data/sources.md`). So in place of `landing` a force
+has `ashore`: the men it had landed on an enemy base, fighting there as the war opens. Vigan, Legaspi and Makin are in
+too, their sources opened since. The garrison is now the 8th Indian Brigade, 6,000 men, not the whole division.
+
 ### 3.13 What the player sees, and can overrule
 
 Files: `src/sim/view.ts`, `command.ts`, `state.ts`, `detect/messages.ts`; `src/ui/panels/IntelligencePanel.tsx`,
@@ -1683,9 +1688,14 @@ air staff's strikes.
 
 ## 9. The calls
 
-All of these are Claude's calls, made while designing. None is the user's yet.
+All of these were Claude's calls, made while designing. The four of 9.1 are the user's now; the rest are Claude's still.
 
 ### 9.1 The four that need the user's answer
+
+**Answered by the user, 22 December 2026: yes to all four, as the design took them.** (1) The men ashore attack or
+hold. (2) Japan's convoys are guarded as poorly as they were until 15 November 1943. (3) Each staff knows the enemy's
+fleet list as the war opens, not where the ships are. (4) The two switches, for air units' and troops' moves, are
+there and start as "Fleet operations" starts.
 
 Each has the answer this document took, so the build can start; a different answer changes the step named.
 

@@ -1,5 +1,6 @@
 import { sideOf, timeOfDate } from '../data/check.ts'
-import type { Base, GameData, Navy, ShipClass, ShipType } from '../data/schema.ts'
+import { carries } from '../data/lift.ts'
+import type { Base, GameData, Navy } from '../data/schema.ts'
 import { tell } from '../detect/messages.ts'
 import type { BaseState, ShipState, SimState, Troops, World } from '../state.ts'
 import type { Cargo, Side, TaskForce } from '../unit/taskForce.ts'
@@ -44,12 +45,6 @@ const BUILD_DAYS: Record<Side, number> = {
 /** Building needs this many men ashore. */
 export const BUILDERS = 500
 
-/** Troops a warship takes as a fast transport, where her class's data gives no figure. */
-const FAST_TROOPS: Partial<Record<ShipType, number>> = {
-  destroyer: 150,
-  lightCruiser: 300,
-}
-
 /** A base as a war opens: its tanks and dumps as recorded, or by the size of its port. */
 export function newBase(data: GameData, id: string, side: Side): BaseState {
   const record = data.bases[id]
@@ -63,15 +58,6 @@ export function roomOf(record: Base | undefined): { oilTons: number; suppliesTon
   return {
     oilTons: Math.max(record?.oil?.depotTons ?? 0, DEPOT_TONS[port], (record?.oil?.perDay ?? 0) * 60) * ROOM,
     suppliesTons: Math.max(DUMP_TONS[port], (record?.suppliesPerDay ?? 0) * 60) * ROOM,
-  }
-}
-
-/** What a ship of a class carries for others: oil in an oiler's cargo tanks, supplies in a hold, troops. */
-export function carries(shipClass: ShipClass): { oilTons: number; suppliesTons: number; troops: number } {
-  return {
-    oilTons: shipClass.type === 'oiler' ? (shipClass.carries?.oilTons ?? 0) : 0,
-    suppliesTons: shipClass.carries?.cargoTons ?? 0,
-    troops: shipClass.carries?.troops ?? FAST_TROOPS[shipClass.type] ?? 0,
   }
 }
 
@@ -207,11 +193,15 @@ export function openStocks(state: SimState, data: GameData, scenarioId: string):
     if (flotilla.scenario !== scenarioId || !base(flotilla.base, sideOf(flotilla.navy))) continue
     state.flotillas.push({ id: state.nextId++, side: sideOf(flotilla.navy), name: flotilla.name, craft: flotilla.craft, count: flotilla.count, base: flotilla.base })
   }
+  const away = new Map<string, number>()
+  for (const { troops, ashore } of data.scenarios[scenarioId]?.forces ?? []) for (const each of [...(troops ?? []), ...(ashore?.troops ?? [])]) away.set(each.unit, (away.get(each.unit) ?? 0) + (each.men ?? data.groundUnits[each.unit]?.men ?? 0))
   for (const [unitId, unit] of Object.entries(data.groundUnits)) {
     // Where it was on the day; a formation whose station the enemy holds by then has been lost.
     const station = unit.stations.findLast(each => timeOfDate(each.from) <= state.startTime)
     const at = station && base(station.base, sideOf(unit.navy))
-    if (at) at.garrison.push({ unitId, men: unit.men })
+    // Less the men a force at sea has aboard, or has put ashore.
+    const men = unit.men - (away.get(unitId) ?? 0)
+    if (at && men > 0) at.garrison.push({ unitId, men })
   }
   // The earliest first, so one made from a formation itself made from others finds it as it was.
   const cameOn = (troops: Troops): string => data.groundUnits[troops.unitId]?.stations[0]?.from ?? ''

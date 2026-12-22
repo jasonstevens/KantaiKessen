@@ -50,7 +50,7 @@ export function TaskForceMission({ taskForce, bases, contacts, taskForces, onMis
       <h3>Mission</h3>
       {taskForce.mission ? (
         <>
-          <p>{describeMission(taskForce.mission, baseName, taskForceName)} The staff is running this task force.</p>
+          <p>{describeMission(taskForce.mission, baseName, taskForceName)} {taskForce.staff ? 'The staff is running this task force.' : 'It was ordered to do this before the war, and will unless you take command.'}</p>
           <div className="panel-buttons">
             <button type="button" onClick={() => onMission(null)}>Take command</button>
           </div>

@@ -160,6 +160,8 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
   covering forces leave the carriers in a port the destroyers they will want. Only carriers getting away from a base that is
   being landed on may go alone.
 - **The first day.** The staff's day runs once as the war opens, so what is due on the opening day is ordered on it.
+  Forces at sea then with orders on record carry them out (`mission` in the scenario's files): the landings at Aparri,
+  Vigan, Guam, Legaspi and Makin. On the player's side they do so until the player takes command.
 - **Fuel.** A ship goes on an operation only if she can steam out and back; where some of a force can't and the
   base has an oiler or a tanker and the oil, one goes with them loaded, and the force keeps to 14 knots. A force
   picks the fastest economical speed its fuel allows for the whole trip. One that still runs dry has an oiler
@@ -266,8 +268,6 @@ carriers with aircraft aboard count; escort carriers ferry and escort.
 Not built: an estimate of the enemy's whole fleet from contacts and sinkings (the staff weighs a carrier action
 on the one contact report), bombardment missions, fast transport
 runs, moving squadrons forward to new bases, moving troops between
-bases except to a landing or a relief, and convoy routing by threat. The invasion convoys at sea on 8 December
-1941 carry no troops in the data, so the staff brings them in and launches the opening landings from its bases a
-day late. Every rate above is this project's call, not a recorded figure.
+bases except to a landing or a relief, and convoy routing by threat. Every rate above is this project's call, not a recorded figure.
 
 What the two staffs do with a war against each other is in `doc/verification.md`.

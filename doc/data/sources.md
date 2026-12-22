@@ -655,23 +655,38 @@ divisions by the regiments each had. Still whole at one base though they stood i
 (Penang), the 1st Burma Division (Rangoon), the 5th Australian (Townsville), the Philippine 61st and 81st, and Japan's
 109th (Chichi Jima, for Iwo Jima too).
 
-**Forces at sea with troops aboard** on 8 December 1941. The scenario's forces have no field for troops, transports or
-orders, so these men are ashore at the port they left, and the landings start late. This is what is on record, set out
-in the shape the theatre staff's design asks for (`merchants`, `troops`, `mission`, `landing`), for when the schema has it:
+**Forces at sea with troops aboard** on 8 December 1941. `scenarios/1941-12-08/japan.json` has them with their
+transports, their men and what they were ordered to do (`merchants`, `troops`, `mission`), and the men already landed
+(`ashore`). A formation with some of its men at sea has only the rest in garrison (`openStocks`,
+`src/sim/logistics/supply.ts`). Supplies aboard or ashore are not on record: they are what the staff loads for so many
+men. The transports are taken off the counts of the ports they left (Mako, Palau, Samah), themselves from memory.
+
+- **Kota Bharu: the men ashore, the ships gone.** The design of the theatre staff had the landing still going on as the
+  war's clock opens. The record puts the first wave ashore at 00:45 local time, three full battalions there by morning,
+  and two transports and the escorts withdrawing north at 06:00, which is 22:30 GMT, an hour and a half before the instant
+  ("The Japanese landing at Kota Bharu, on December 7th 1941", oocities.org/dutcheastindies). So the Takumi Detachment
+  is ashore and fighting, and Sendai's force is under way for Cam Ranh Bay with the two transports still afloat.
+- **Aparri, Vigan, Guam and Makin**: the convoys' speeds are now what the recorded sailing and landing give, 4 to 6 knots,
+  not a judged 8 to 10, so they arrive when they did. The day Tsugaru left Haha Jima with the Guam escort, and Okinoshima's 178
+  men, are from combinedfleet.com's tabular records.
+- **Left out**: the Kra Isthmus and Batan Island, whose beaches are no bases; the first attempt on Wake, whose ships are
+  still at Kwajalein; Singora, already Japan's in the data.
+
+What is on record:
 
 | Force | Merchants | Troops | Mission | Where, and source |
 | --- | --- | --- | --- | --- |
-| Malaya Invasion Force, Kota Bharu | 3 transports (Awazisan, Ayatosan and Sakura Maru) | `ija-takumi-detachment-56th-regiment`, 5,300 (also given as 5,200) | invade `kota-bharu`, `landing` | anchored off the beach ("Battle of Kota Bharu") |
+| Malaya Invasion Force, Kota Bharu | 3 transports (Awazisan, Ayatosan and Sakura Maru) | `ija-takumi-detachment-56th-regiment`, 5,300 (also given as 5,200) | ashore at `kota-bharu` | ashore since 00:45 local time ("Battle of Kota Bharu") |
 | Singora and Patani | 10 and 5 transports | `ija-5th-division` | invade `singora`, landing | ashore that morning; the data has them there already ("Japanese invasion of Thailand") |
 | Kra Isthmus | 7 transports from Saigon, with Kashii | the 143rd Infantry of `ija-55th-division`; its men are not on record | none of the beaches is a base | the same |
 | First Surprise Attack Force | 6 transports | 2,000 of `ija-48th-division` (Tanaka Detachment) | invade `aparri` | left Mako on the evening of 7 December, ashore on the 10th (Morton, ch. 6) |
 | Second Surprise Attack Force | 6 transports | 2,000 of `ija-48th-division` (Kanno Detachment) | invade `vigan` | the same |
 | Batan Island | 2 transports, a destroyer and 4 torpedo boats | 490 men of a naval combat unit, for which there is no file, and air corps troops | the island is no base in the data | left Takao and Hozan on the evening of the 7th (Morton, ch. 6) |
 | Legaspi | 7 transports | 2,500 of `ija-16th-division` (Kimura Detachment), 575 of `kure-1st-special-naval-landing-force` | invade `legaspi` | left Palau at 09:00 on 8 December, ashore on the 12th (Morton, ch. 6; "Japanese invasion of Legazpi") |
-| Guam | 9 transports, a minelayer and 4 destroyers | `ija-south-seas-detachment-144th-regiment`, 4,886 | invade `guam` | gathered at Chichi Jima, ashore on the 10th; the day it left was not found ("Battle of Guam (1941)") |
+| Guam | 9 transports, a minelayer and 4 destroyers | `ija-south-seas-detachment-144th-regiment`, 4,886 | invade `guam` | gathered at Chichi Jima, ashore on the 10th; the escort left Haha Jima on the 4th ("Battle of Guam (1941)"; tsugaru_t.htm) |
 | Guam, naval landing force | with the above, from Saipan | 370 of `maizuru-2nd-special-naval-landing-force` (its 5th Company) | invade `guam` | the same |
 | Wake, first attempt | 2 transports and 2 patrol boats | 450 of `maizuru-2nd-special-naval-landing-force` | invade `wake` | from Roi, off Wake on the evening of 10 December, driven off on the 11th (Marine Corps history, vol. I, part III, ch. 2) |
-| Gilbert Islands | none: aboard the minelayer Okinoshima, with Asanagi and Yunagi | a party of `51st-guard-unit` | invade `makin` | left Jaluit on 6 December, ashore on the 10th ("Japanese occupation of the Gilbert Islands") |
+| Gilbert Islands | none: aboard the minelayer Okinoshima, with Asanagi and Yunagi | 178 of `51st-guard-unit` | invade `makin` | left Jaluit on 6 December, ashore on the 10th ("Japanese occupation of the Gilbert Islands") |
 
 Still in port on the day: the rest of the 48th Division (Mako, Takao, Keelung; sailed on 17 and 18 December for
 Lingayen), the 16th (Amami Oshima, 24 transports, 17 December for Lamon Bay), and the Miura and Sakaguchi Detachments

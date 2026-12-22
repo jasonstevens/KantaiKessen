@@ -87,6 +87,7 @@ describe('a formation made from others', () => {
 describe('convoys and cargo', () => {
   it('take merchant ships out of those lying at a base, load them from its stocks, and put both ashore where they enter port', () => {
     const state = war()
+    const opened = state.ships.map(ship => ship.id)
     const from = baseOf(state, 'tokuyama')
     const tankers = from.shipping['japanese-tanker']!
     const oil = from.oilTons
@@ -107,7 +108,9 @@ describe('convoys and cargo', () => {
     expect(applyCommand(state, world, 'japan', { type: 'EnterPort', taskForceId: convoy.id, base: 'kure' })).toEqual({ ok: true })
     expect(kure.oilTons).toBeCloseTo(before + 20_000)
     expect(kure.shipping['japanese-tanker']).toBe(lying + 2)
-    expect(state.ships.filter(ship => isUnnamed(ship.id) && !ship.sunk)).toEqual([])
+    // The convoy's are gone from the war's ships; those the war opened with at sea are still there.
+    const forces = new Set(opened)
+    expect(state.ships.filter(ship => isUnnamed(ship.id) && !ship.sunk && !forces.has(ship.id))).toEqual([])
   })
 
   it('keep their cargo when ships are detached or two task forces join', () => {

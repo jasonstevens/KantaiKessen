@@ -1,10 +1,11 @@
 {
   "navy": "japan",
   "class": "japanese-transport",
-  "count": 30,
+  "count": 23,
   "base": "palau",
   "scenario": "1941-12-08",
   "sources": [
     "Entered from memory, with no source open: UNSURE."
-  ]
+  ],
+  "notes": "Fewer by the seven at sea for Legaspi (`scenarios/1941-12-08/japan.json`)."
 }

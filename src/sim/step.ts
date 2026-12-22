@@ -1,5 +1,5 @@
 import { dayOfWar } from './war/score.ts'
-import { dayOfTheatre, hourOfMissions, hourOfStaffFuel } from './ai/theatre.ts'
+import { dayOfTheatre, staffRunsOperations, hourOfMissions, hourOfStaffFuel } from './ai/theatre.ts'
 import { hourOfTyphoonAvoidance } from './ai/weatherAvoid.ts'
 import { airActionStep, underAirAttack } from './air/action.ts'
 import { airStep } from './air/air.ts'
@@ -113,6 +113,8 @@ function theatre(state: SimState, world: World): void {
  * orders only: supplies, arrivals, repairs and the fighting ashore count a day once it has passed.
  */
 function openingDay(state: SimState, world: World): void {
+  // A force at sea with its orders is its staff's; the player's carries its orders out too, until they give it others.
+  for (const taskForce of state.taskForces) if (taskForce.mission && staffRunsOperations(state, taskForce.side)) taskForce.staff = true
   dayOfConvoys(state, world)
   dayOfPatrols(state, world)
   dayOfAdmirals(state, world)

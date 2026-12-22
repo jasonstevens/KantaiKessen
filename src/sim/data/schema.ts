@@ -707,6 +707,9 @@ export const baseSchema = z.strictObject({
   ...sourced,
 })
 
+/** A formation, or so many of its men, with a force at sea when the war opens. */
+const aboard = z.strictObject({ unit: id, men: z.number().int().positive().optional() })
+
 /** A group of ships at sea when the war opens. */
 const scenarioForce = z.strictObject({
   name: z.string().min(1),
@@ -729,6 +732,16 @@ const scenarioForce = z.strictObject({
    */
   fuel: z.record(id, z.strictObject({ share: z.number().min(0).max(1), extraTons: z.number().positive().optional() })).optional(),
   fuelNotes: z.string().optional(),
+  /** The transports and cargo ships in company, by class. */
+  merchants: z.record(id, z.number().int().positive()).optional(),
+  /** The formations aboard: a whole formation, or so many of its men where the rest were elsewhere. */
+  troops: z.array(aboard).min(1).optional(),
+  /** Supplies aboard, where on record; otherwise what the staff would load for the men aboard. */
+  suppliesTons: z.number().positive().optional(),
+  /** What it had been ordered to do, where that is on record. */
+  mission: z.strictObject({ kind: z.enum(['cover', 'invade', 'reinforce']), base: id }).optional(),
+  /** The men it had put ashore on a base of the enemy's before the war opens, still fighting for it then. */
+  ashore: z.strictObject({ base: id, troops: z.array(aboard).min(1) }).optional(),
   notes: z.string().optional(),
 })
 

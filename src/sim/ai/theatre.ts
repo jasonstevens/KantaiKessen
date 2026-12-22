@@ -5,6 +5,7 @@ import { WARSHIP_VALUE } from '../combat/submarine.ts'
 import { applyCommand } from '../command.ts'
 import { nextRandom } from '../core/random.ts'
 import { timeOfDate } from '../data/check.ts'
+import { carries } from '../data/lift.ts'
 import type { Base, GameData, ShipType } from '../data/schema.ts'
 import { isUnnamed } from '../data/ships.ts'
 import type { Contact } from '../detect/contacts.ts'
@@ -16,7 +17,7 @@ import { fuelShips, nearestOilBase, oilerOf, seaLetsFuel } from '../logistics/at
 import { canMake, fastestToMake, toGo } from '../logistics/reach.ts'
 import { proposeOil } from '../logistics/rendezvous.ts'
 import { classOf, maxSpeedKnots, rangeNmi, shipsById } from '../logistics/fuel.ts'
-import { BUILDERS, OFF_BASE_NMI, SECONDS_PER_DAY, addTroops, carries, hasStrip, menOf, settleCargo } from '../logistics/supply.ts'
+import { BUILDERS, OFF_BASE_NMI, SECONDS_PER_DAY, addTroops, hasStrip, menOf, settleCargo } from '../logistics/supply.ts'
 import type { BaseState, ShipState, SimState, Troops, World } from '../state.ts'
 import { doctrineOf, staffAppoints } from '../unit/admiral.ts'
 import type { Mission, Side, TaskForce } from '../unit/taskForce.ts'
@@ -344,6 +345,18 @@ export function sail(state: SimState, world: World, taskForce: TaskForce, to: Po
   return false
 }
 
+/** The supplies the staff loads for so many men. */
+export function suppliesFor(men: number): number {
+  return Math.round(men * TONS_PER_MAN_DAY * DAYS_OF_SUPPLIES + 300)
+}
+
+/** The mission of a force at sea when the war opens, as its staff would have given it: back afterwards to the port it would come in to. */
+export function openingMission(state: SimState, world: World, taskForce: TaskForce, given: { kind: 'cover' | 'invade' | 'reinforce'; base: string }): Mission | undefined {
+  const home = comingInTo(state, world, taskForce.side, taskForce.position)
+  if (home === undefined) return undefined
+  return given.kind === 'cover' ? { kind: 'cover', base: given.base, home, until: state.time + COVER_SECONDS } : { kind: given.kind, base: given.base, home }
+}
+
 /** The troops and ships a base could send against so many defenders: undefined if it has not the men or the lift. */
 function expedition(state: SimState, world: World, base: BaseState, need: number, part = false): { units: Troops[]; strength: number; stay: Troops[]; loading: Loading } | undefined {
   const record = world.data.bases[base.id]
@@ -410,7 +423,7 @@ function expedition(state: SimState, world: World, base: BaseState, need: number
   const cargo = classes.find(each => each.troops === 0 && each.suppliesTons > 0 && each.count > 0)
   if (cargo) merchants[cargo.classId] = 1
   const craft = state.flotillas.find(flotilla => flotilla.base === base.id && flotilla.side === base.side && world.data.craft[flotilla.craft]?.carries?.troops !== undefined)
-  return { units, strength, stay, loading: { merchants, units: units.map(each => each.unitId), suppliesTons: Math.round(men * TONS_PER_MAN_DAY * DAYS_OF_SUPPLIES + 300), ...(craft && { flotillas: [craft.id] }) } }
+  return { units, strength, stay, loading: { merchants, units: units.map(each => each.unitId), suppliesTons: suppliesFor(men), ...(craft && { flotillas: [craft.id] }) } }
 }
 
 /** Forms the forces for a landing on a base, or to reinforce one. Returns whether the landing force sailed. */
