@@ -91,8 +91,7 @@ export function TopBar(props: TopBarProps) {
           <button
             key={value}
             type="button"
-            disabled={props.stopped}
-            {...tip(`${SPEED_LABELS[value]?.long ?? value} a second (${value.toLocaleString('en-GB')}×)`, props.stopped ? { why: STOPPED } : { line: 'Alerts can stop or slow the clock when something happens: set which with the bell.', page: 'clock', keys: `${GAME_KEYS.faster.shown} ${GAME_KEYS.slower.shown}` })}
+            disabled={props.stopped} {...tip(`${SPEED_LABELS[value]?.long ?? value} a second (${value.toLocaleString('en-GB')}×)`, props.stopped ? { why: STOPPED } : { line: 'Alerts can stop or slow the clock when something happens: set which with the bell.', page: 'clock', keys: `${GAME_KEYS.faster.shown} ${GAME_KEYS.slower.shown}` })}
             aria-pressed={!props.paused && value === props.compression}
             aria-current={value === props.compression ? 'true' : undefined}
             onClick={() => {
