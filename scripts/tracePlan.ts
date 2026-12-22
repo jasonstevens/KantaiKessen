@@ -1326,6 +1326,20 @@ const SOURCES: Record<string, Source> = {
       { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
     ],
   },
+  // HMAS Nepal as fitted, 1942: her upper deck, with her forecastle deck, signal deck, bridge and gun platforms laid
+  // over it by the guns' centres and the break of the forecastle.
+  'n-class': {
+    file: 'n-class-naa-1942.png',
+    centre: 168,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
   nagara: {
     file: 'nagara-oni-41-42.jpg',
     profile: { file: 'nagara-oni-41-42-profile.jpg', heights: [105, 90, 75, 60, 45], clear: [150, 900], deck: 26 },

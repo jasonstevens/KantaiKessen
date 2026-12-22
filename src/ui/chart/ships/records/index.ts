@@ -100,6 +100,7 @@ import { mogami } from './mogami.ts'
 import { mogamiAircraftCruiser } from './mogami-aircraft-cruiser.ts'
 import { mutsuki } from './mutsuki.ts'
 import { myoko } from './myoko.ts'
+import { nClass } from './n-class.ts'
 import { nagara } from './nagara.ts'
 import { nagato } from './nagato.ts'
 import { nagato1942 } from './nagato-1942.ts'
@@ -262,6 +263,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   iowa,
   ise,
   'ise-hybrid': iseHybrid,
+  'j-class': nClass,
   'jacob-van-heemskerck': jacobVanHeemskerck,
   java,
   jintsu: sendai,
@@ -301,6 +303,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'mogami-aircraft-cruiser': mogamiAircraftCruiser,
   mutsuki,
   myoko,
+  'n-class': nClass,
   nagara,
   nagato,
   nelson,
