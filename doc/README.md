@@ -111,7 +111,6 @@ that zooms from the whole ocean down to a single formation.
 ## Suggestions beyond the request (left out unless taken up)
 
 - More start dates (Coral Sea, the Guadalcanal landings, 1944).
-- Mines.
 - Sound.
 - A replay of a finished battle or war on the chart.
 - Atlantic and Mediterranean theatres on the same engine.
