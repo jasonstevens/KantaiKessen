@@ -226,6 +226,17 @@ the benches run again after each; the surface and carrier tuning is settled once
     and Rodney's of 1944. Of 1,591 ships not Japanese, 1,501 now have a drawing of their own or a sister's (1,335 before). What was
     judged is in `art/plans/README.md`, "The Allied round"; the classes with no plan found, under its "No plan". The
     counts in the next item for these classes are done with.
+  - **Japanese classes and the merchant ships (21 and 22 December 2026).** Tier 2, each with its source in
+    `art/plans/README.md`. With both rounds 271 of the 340 classes have a record, covering 2,095 of the 2,237 ships in
+    `src/data/ships/`, and 6,562 of the 6,710 merchant ships in `src/data/merchants/` (before them 199 classes,
+    1,765 ships and 1,210 merchants). The Japanese classes left have no plan that fits them, listed with the reasons under
+    "No plan" there: type D 13 ships, type C 11, Shiretoko 9, type A 6, Jingei 2, Kazahaya 2 and nine single ships.
+    Claude's calls, open to the user's: Mikura on Hiburi's record, Shimushu on Etorofu's and Momi on Wakatake's;
+    each merchant type drawn as one named ship; no guns drawn where no source places them (the liners, the
+    Kawasaki-type and British tankers, the 2A and 2TL); splitting the type A class to use the plan of I-14 left undone.
+    To make a transom or a blunt stern true, the renderer now draws the hull's ends as recorded, which changes every
+    ship's ends slightly. The fittings both rounds draw (boats, bitts, winches, torpedo tubes, smooth curves) share one
+    drawing each (`records/fittings.ts`, `records/curve.ts`).
   - **Next by the ships each would draw** (untraced classes, ships in `src/data/ships/` on 13 December 2026):
     the British war emergency destroyers 30; Ukuru 20; RO-100 18; the British S class 16; Etorofu 14, Hiburi 9 and
     Mikura 8; type D submarine 13; Minekaze 12 and Kamikaze 9; Tambor 12 and Sargo 11 (as likenesses with their gun
@@ -580,10 +591,10 @@ this list when it is fixed.
 - **Step 10:** the score against history, the ending and "War" are in (`doc/simulation/war.md`, "As built").
   Tuning from headless wars goes on (`doc/verification.md`, "Wanted from here").
 - **Step 11:** under way, part by part as the user names them (the list is under step 11 above).
-- **Step 12:** in the chart for 184 of the 340 classes, 1,305 ships, with dated fits where a refit changed a ship's
+- **Step 12:** in the chart for 271 of the 340 classes, 2,095 ships, and all but one of the merchant types (22 December 2026), with dated fits where a refit changed a ship's
   look; the list is in `doc/interface.md`, "Her picture", and each source in `art/plans/README.md`. Every other
-  class is drawn through the same renderer as a likeness of her type. Further tracing is on ice at the user's call
-  (13 December 2026); where it stopped and what comes next is "Ship drawings, the next round" under "Roadmapped for
+  class is drawn through the same renderer as a likeness of her type. Taken up again on
+  21 December 2026; where it stands and what comes next is "Ship drawings, the next round" under "Roadmapped for
   later".
 - **Fuel at sea:** in (13 December 2026; `doc/simulation/logistics.md`, "Fuelling at sea"): the Kido Butai's two
   supply groups at sea on 8 December 1941 with the striking force's fuel worked out, rendezvous for oil, big

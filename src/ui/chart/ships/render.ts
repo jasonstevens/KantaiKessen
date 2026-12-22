@@ -77,6 +77,8 @@ function ovalOf([x0, x1, y0, y1]: readonly [number, number, number, number], sid
 }
 
 function capsuleOf([x0, x1, y0, y1]: readonly [number, number, number, number], sides = 9): Point[] {
+  // One wider than it is long has its rounds at her sides instead of its ends.
+  if (y1 - y0 > x1 - x0) return capsuleOf([y0, y1, x0, x1], sides).map(([y, x]): Point => [x, y]).reverse()
   const r = (y1 - y0) / 2
   const cy = (y0 + y1) / 2
   const points: Point[] = []
@@ -131,7 +133,7 @@ function inset(poly: readonly Point[], by: number): Point[] {
 export function halfBreadth(points: readonly Point[], x: number): number {
   const first = points[0]
   const last = points[points.length - 1]
-  if (!first || !last || x <= first[0] || x >= last[0]) return 0
+  if (!first || !last || x < first[0] || x >= last[0]) return 0
   let i = 0
   while (points[i + 1]![0] < x) i++
   const [x0, y0] = points[i]!
@@ -141,19 +143,28 @@ export function halfBreadth(points: readonly Point[], x: number): number {
   const m0 = (y1 - before[1]) / (x1 - before[0] || 1)
   const m1 = (after[1] - y0) / (after[0] - x0 || 1)
   const h = x1 - x0
+  // Two points at one station: a stern cut square across.
+  if (h === 0) return y1
   const t = (x - x0) / h
+  // The last half hundredth to a point on her centre line is the round of a bluff bow or stern.
+  if (h <= 0.51 && i === 0 && y0 === 0) return y1 * Math.sqrt(t)
+  if (h <= 0.51 && i === points.length - 2 && y1 === 0) return y0 * Math.sqrt(1 - t)
   const t2 = t * t
   const t3 = t2 * t
-  return Math.max(0, (2 * t3 - 3 * t2 + 1) * y0 + (t3 - 2 * t2 + t) * h * m0 + (-2 * t3 + 3 * t2) * y1 + (t3 - t2) * h * m1)
+  const y = (2 * t3 - 3 * t2 + 1) * y0 + (t3 - 2 * t2 + t) * h * m0 + (-2 * t3 + 3 * t2) * y1 + (t3 - t2) * h * m1
+  // Close to her ends, where the points crowd, the curve is held between its two points, or it would swing past them.
+  return x < 2 || x > 98 ? Math.max(Math.min(y0, y1), Math.min(Math.max(y0, y1), y)) : Math.max(0, y)
 }
 
 /** A hull's outline between two stations, drawn in from its side by `by`. */
 function hullOutline(points: readonly Point[], from = 0, to = 100, by = 0): Point[] {
-  // Every half unit, and at the record's own stations between, so a square stern or a round stem isn't cut across.
-  const stations = new Set<number>([to])
-  for (let x = from; x < to; x += 0.5) stations.add(x)
-  for (const [x] of points) if (x > from && x < to) stations.add(x)
-  const side = [...stations].sort((a, b) => a - b).map((x): Point => [x, Math.max(0, halfBreadth(points, x) - by)])
+  // Every half hundredth, closer at her ends, where a round bow or stern turns within one, and at the record's own
+  // stations between, so a square stern or a round stem isn't cut across.
+  const stations = points.map(([x]) => x).filter(x => x > from && x < to)
+  for (let x = from; x < to - 1e-6; x += x < 1.95 || x >= 97.95 ? 0.1 : 0.5) stations.push(x)
+  stations.push(to)
+  stations.sort((a, b) => a - b)
+  const side = stations.filter((x, i) => i === 0 || x - stations[i - 1]! > 1e-6).map((x): Point => [x, Math.max(0, halfBreadth(points, x) - by)])
   return [...side.map(([x, y]): Point => [x, -y]), ...side.reverse()]
 }
 
