@@ -28,7 +28,7 @@ import type { LandMask } from './world/landMask.ts'
  * batteries, a force's confusion at night, ships fallen out, and ships disabled and what is to be done with them;
  * 31: the side a ship last fired her side tubes on, when she last fired torpedoes, and since when a carrier's hangar
  * has been alight; 32: carrier battles as `doc/simulation/air.md` has them: the track a contact has made good, a
- * strike's navigation, deckloads and waves, strikes held armed and their loads, scouts' lines and what they hold in
+ * strike's navigation, deckloads and waves, strikes held armed and their loads, patrols' heights, air actions, scouts' lines and what they hold in
  * sight); a save from another format is refused, not converted.
  */
 export const STATE_FORMAT = 32
@@ -396,6 +396,8 @@ export interface SimState {
   brokenOff: Record<string, number>
   salvos: Salvo[]
   torpedoes: Torpedo[]
+  /** Task forces at sea under air attack, since when, and when a raid was last coming in on each (`air/action.ts`). */
+  airActions: { taskForceId: number; began: SimTime; pressed: SimTime }[]
   effects: BattleEffect[]
   starShells: StarShell[]
   smoke: SmokePuff[]
@@ -433,5 +435,5 @@ export interface World {
 
 /** A new war with nothing in it yet. */
 export function createState(seed: number, startTime: SimTime): SimState {
-  return { format: STATE_FORMAT, seed, startTime, time: startTime, nextId: 1, random: {}, taskForces: [], ships: [], bases: [], admirals: [], contacts: [], messages: [], engagements: [], brokenOff: {}, salvos: [], torpedoes: [], effects: [], starShells: [], smoke: [], flotillas: [], staff: { convoys: true, operations: false, submarines: true }, airPool: { allies: 0, japan: 0 }, lastRaid: { allies: 0, japan: 0 }, squadrons: [], flights: [], airOrders: [], airDays: {}, log: [] }
+  return { format: STATE_FORMAT, seed, startTime, time: startTime, nextId: 1, random: {}, taskForces: [], ships: [], bases: [], admirals: [], contacts: [], messages: [], engagements: [], brokenOff: {}, salvos: [], torpedoes: [], effects: [], starShells: [], smoke: [], flotillas: [], staff: { convoys: true, operations: false, submarines: true }, airPool: { allies: 0, japan: 0 }, lastRaid: { allies: 0, japan: 0 }, squadrons: [], flights: [], airActions: [], airOrders: [], airDays: {}, log: [] }
 }

@@ -100,7 +100,7 @@ function fuelling(state: SimState, taskForce: TaskForce): boolean {
 }
 
 /** Whether a force lies stopped in one of its side's ports. */
-function inPort(state: SimState, world: World, taskForce: TaskForce): boolean {
+export function inPort(state: SimState, world: World, taskForce: TaskForce): boolean {
   if (taskForce.route.length > 0) return false
   return state.bases.some(base => {
     const record = world.data.bases[base.id]
@@ -111,7 +111,7 @@ function inPort(state: SimState, world: World, taskForce: TaskForce): boolean {
 /** Why a force keeps its helm for flight operations, if it does: its order, or what it is about. */
 export function holdsCourse(state: SimState, world: World, taskForce: TaskForce, engaged?: ReadonlySet<number>): string | undefined {
   if (taskForce.holdCourse) return 'It has orders to hold its course for flight operations.'
-  if (engaged ? engaged.has(taskForce.id) : state.engagements.some(engagement => engagement.taskForceIds.includes(taskForce.id))) return 'It is in action and keeps its own course.'
+  if (engaged ? engaged.has(taskForce.id) : state.engagements.some(engagement => engagement.taskForceIds.includes(taskForce.id)) || state.airActions.some(action => action.taskForceId === taskForce.id)) return 'It is in action and keeps its own course.'
   if (taskForce.outOfFuel || taskForce.awaitingOil) return 'It can\'t make way.'
   if (fuelling(state, taskForce)) return 'It is fuelling at sea and keeps its course for it.'
   if (inPort(state, world, taskForce)) return 'It lies in port.'
@@ -235,7 +235,7 @@ function tellFlightOps(state: SimState, taskForce: TaskForce, detail: string): v
  */
 export function turnIntoWind(state: SimState, world: World, seconds: number): void {
   if (state.flights.length === 0 && !state.taskForces.some(taskForce => taskForce.intoWind)) return
-  const engaged = new Set(state.engagements.flatMap(engagement => engagement.taskForceIds))
+  const engaged = new Set([...state.engagements.flatMap(engagement => engagement.taskForceIds), ...state.airActions.map(action => action.taskForceId)])
   for (const taskForce of state.taskForces) {
     if (!taskForce.intoWind && !taskForce.shipIds.some(id => classOf(world.data, id)?.aircraft.flightDeck)) continue
     const need = deckNeed(state, world, taskForce)

@@ -129,7 +129,7 @@ function forcesOf(state: SimState, engagement: Engagement): ForceShips[] {
 }
 
 /** Gives each ship of a task force a place and motion of her own, on her station. */
-function enterBattle(world: World, taskForce: TaskForce, ships: ShipState[]): void {
+export function enterBattle(world: World, taskForce: TaskForce, ships: ShipState[]): void {
   // On stations fitted to the water about the guide, so no ship starts on land.
   const places = new Map(fittedStations(world.data, world.mask, taskForce, taskForce.position, taskForce.heading).map(station => [station.shipId, station]))
   const moving = taskForce.route.length > 0 && !taskForce.outOfFuel
@@ -170,7 +170,7 @@ export function updateEngagements(state: SimState, world: World): void {
   }
   const together = (a: number, b: number): boolean => state.engagements.some(engagement => engagement.taskForceIds.includes(a) && engagement.taskForceIds.includes(b))
   breakOff(state)
-  let hot = state.salvos.length > 0 || state.torpedoes.length > 0
+  let hot = state.salvos.length > 0 || state.torpedoes.length > 0 || attackedFromTheAir(state)
   // Each side's forces against the other's. Submarines fight their own way (`submarine.ts`), never in a gun action.
   const first = forces[0]?.side
   const ours: TaskForce[] = []
@@ -225,6 +225,8 @@ export function updateEngagements(state: SimState, world: World): void {
   for (const engagement of state.engagements) {
     if (!kept.includes(engagement) && engagement.lastFire !== undefined) endBattle(state, engagement)
   }
+  // A force under air attack keeps its ships' places (`air/action.ts`).
+  for (const action of state.airActions) engaged.add(action.taskForceId)
   for (const taskForce of forces) if (!engaged.has(taskForce.id) && (taskForce.battle || shipsIn(taskForce).some(ship => ship.battle))) leaveBattle(world, taskForce, shipsIn(taskForce))
   state.engagements = kept
   // The war steps by the second while anything is fired or in flight, or any ship has an enemy she could fire on.
@@ -489,6 +491,40 @@ function report(state: SimState, world: World, ship: ShipState, what: string): v
   }
 }
 
+/** Whether a raid is going in on a force whose ships have places of their own for it: that is stepped by the second. */
+function attackedFromTheAir(state: SimState): boolean {
+  return state.airActions.length > 0 && state.flights.some(flight => flight.attack?.taskForceId !== undefined && flight.attack.ended === undefined && state.airActions.some(action => action.taskForceId === flight.attack?.taskForceId))
+}
+
+/** Moves the ships of the forces under air attack that are in no engagement, which moves its own. No guns: the fire at aircraft is `air/attack.ts`'s. */
+function moveUnderAirAttack(state: SimState, world: World, seconds: number, ships: ReadonlyMap<string, ShipState>, inBattle: ShipState[]): void {
+  for (const { taskForceId } of state.airActions) {
+    const taskForce = state.taskForces.find(candidate => candidate.id === taskForceId)
+    if (!taskForce || state.engagements.some(engagement => engagement.taskForceIds.includes(taskForceId))) continue
+    const force: ForceShips = { taskForce, ships: taskForce.shipIds.flatMap(id => ships.get(id) ?? []) }
+    if (force.ships.some(ship => !ship.battle)) enterBattle(world, taskForce, force.ships)
+    steer(state, world, force)
+    for (const ship of force.ships) {
+      const battle = ship.battle
+      const found = modelOf(world.data, ship.id)
+      if (!battle || !found) continue
+      inBattle.push(ship)
+      const now = condition(found.shipClass, found.model, ship.damage)
+      const before = battle.position
+      moveShip(battle, found.shipClass, ship.fuelTons > 0 ? now.maxSpeedKnots : 0, now.steering, seconds)
+      if (battle.position !== before && !segmentIsClear(world.mask, before, battle.position)) {
+        battle.position = before
+        battle.speedKnots = 0
+      }
+    }
+    const guide = guideOf(world, force)
+    if (guide?.battle) {
+      taskForce.position = { ...guide.battle.position }
+      taskForce.heading = guide.battle.heading
+    }
+  }
+}
+
 /** Carries every engagement forward by a number of seconds: 1 while the war is hot, a theatre tick otherwise. */
 export function battleStep(state: SimState, world: World, seconds: number): void {
   const ships = shipsById(state)
@@ -588,6 +624,7 @@ export function battleStep(state: SimState, world: World, seconds: number): void
     }
     if (engagement.lastFire !== undefined && state.time - engagement.lastFire > QUIET_SECONDS) endBattle(state, engagement)
   }
+  moveUnderAirAttack(state, world, seconds, ships, inBattle)
 
   // Salvoes that have had their time of flight land.
   if (state.salvos.length > 0) {

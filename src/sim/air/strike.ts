@@ -5,6 +5,7 @@ import { type Position, bearingDegrees, distanceNmi } from '../world/geometry.ts
 import { weatherAt } from '../world/weather.ts'
 import { type AttackResult, CAP_COVER_NMI, RELEASE, addRun, bombsOnField, divedAway, harbourTargets, meetRaid, meetRetiring, planSections, reportAttack, reportBaseAttack, runOnField, runOnHarbour, runSection, shipTargets, tellOff } from './attack.ts'
 import { chance, flightCount, partsOf } from './squadrons.ts'
+import { openAirAction } from './action.ts'
 import { foundBy, watcherOver } from './direction.ts'
 import { PUSH_OVER_SECONDS } from './height.ts'
 import type { AttackKind, AttackSection, Flight } from './types.ts'
@@ -36,9 +37,10 @@ const FALSE_CLAIMS = 0.09
  * patrol meets it. A raid not seen in time is met only as it begins its attack, by the share of the patrol that
  * happens to be placed for it.
  */
-export function approach(state: SimState, world: World, flight: Flight, over: Position): void {
+export function approach(state: SimState, world: World, flight: Flight, over: Position, taskForce?: TaskForce): void {
   if (flight.met || !flight.armed || flight.detected === undefined) return
   if (distanceNmi(flight.position, over) > CAP_COVER_NMI) return
+  if (taskForce) openAirAction(state, world, taskForce)
   flight.met = meetRaid(state, world, flight, over)
 }
 
@@ -49,6 +51,7 @@ export function beginAttack(state: SimState, world: World, flight: Flight, taskF
     turnHomeAfter(flight)
     return
   }
+  openAirAction(state, world, taskForce)
   const before = flightCount(flight) + (flight.met?.raidLost ?? 0)
   flight.met ??= meetRaid(state, world, flight, taskForce.position)
   const began = state.time

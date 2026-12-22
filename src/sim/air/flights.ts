@@ -702,7 +702,7 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
         // Met by the force's fighters on the way in once it is seen coming; then in to attack (`strike.ts`). A strike
         // still making out what is there is met by a carrier force's fighters all the same.
         const over = found.taskForce
-        if (found.told || withDeck(world, over)) approach(state, world, flight, over.position)
+        if (found.told || withDeck(world, over)) approach(state, world, flight, over.position, over)
         if (fly(flight, over.position, seconds) || (found.told && distanceNmi(flight.position, over.position) < ATTACK_NMI)) beginAttack(state, world, flight, over)
         return
       }

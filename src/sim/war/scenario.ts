@@ -49,6 +49,7 @@ export function createWar(world: World, scenarioId: string, seed: number, whatIf
     lastRaid: { allies: 0, japan: 0 },
     squadrons: [],
     flights: [],
+    airActions: [],
     airOrders: [],
     airDays: {},
     log: [],

@@ -1,6 +1,7 @@
 import { dayOfWar } from './war/score.ts'
 import { dayOfTheatre, hourOfMissions, hourOfStaffFuel } from './ai/theatre.ts'
 import { hourOfTyphoonAvoidance } from './ai/weatherAvoid.ts'
+import { airActionStep, underAirAttack } from './air/action.ts'
 import { airStep } from './air/air.ts'
 import { dayOfAirArrivals } from './air/arrivals.ts'
 import { sailIntoWind, turnIntoWind } from './air/wind.ts'
@@ -46,7 +47,8 @@ export function tickSeconds(state: SimState): number {
  */
 function theatre(state: SimState, world: World): void {
   turnIntoWind(state, world, THEATRE_TICK_SECONDS)
-  const engaged = new Set(state.engagements.flatMap(engagement => engagement.taskForceIds))
+  // Those under air attack are moved ship by ship too (`air/action.ts`).
+  const engaged = new Set([...state.engagements.flatMap(engagement => engagement.taskForceIds), ...underAirAttack(state)])
   for (const taskForce of state.taskForces) {
     if (engaged.has(taskForce.id) || taskForce.outOfFuel) continue
     // Into the wind for its carriers: its route waits (`air/wind.ts`).
@@ -107,6 +109,7 @@ export function tick(state: SimState, world: World): void {
   // The war is over: nothing moves.
   if (state.ended) return
   syncRebuilds(state, world)
+  airActionStep(state, world)
   if (state.hot) {
     battleStep(state, world, ENGAGEMENT_TICK_SECONDS)
     state.time += ENGAGEMENT_TICK_SECONDS
@@ -114,7 +117,7 @@ export function tick(state: SimState, world: World): void {
     if (state.time % THEATRE_TICK_SECONDS === 0) theatre(state, world)
     return
   }
-  if (state.engagements.length > 0) battleStep(state, world, THEATRE_TICK_SECONDS)
+  if (state.engagements.length > 0 || state.airActions.length > 0) battleStep(state, world, THEATRE_TICK_SECONDS)
   state.time += THEATRE_TICK_SECONDS
   damageTick(state, world, THEATRE_TICK_SECONDS)
   theatre(state, world)
