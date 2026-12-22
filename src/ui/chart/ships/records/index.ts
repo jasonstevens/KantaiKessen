@@ -112,6 +112,7 @@ import { pennsylvania } from './pennsylvania.ts'
 import { pennsylvania1943 } from './pennsylvania-1943.ts'
 import { pensacola } from './pensacola.ts'
 import { perth } from './perth.ts'
+import { porpoise } from './porpoise.ts'
 import { porter } from './porter.ts'
 import { portland } from './portland.ts'
 import { prinzEugen } from './prinz-eugen.ts'
@@ -123,6 +124,7 @@ import { rodney } from './rodney.ts'
 import { rudderow } from './rudderow.ts'
 import { ryuho } from './ryuho.ts'
 import { ryujo } from './ryujo.ts'
+import { salmon } from './salmon.ts'
 import { saratogaRebuilt } from './saratoga-rebuilt.ts'
 import { sargo } from './sargo.ts'
 import { scharnhorst } from './scharnhorst.ts'
@@ -303,6 +305,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   pennsylvania,
   pensacola,
   perth,
+  porpoise,
   porter,
   portland,
   'prinz-eugen': prinzEugen,
@@ -320,6 +323,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   ruler: bogue,
   ryuho,
   ryujo,
+  salmon,
   'saratoga-rebuilt': saratogaRebuilt,
   sargo,
   'scharnhorst-battleship': scharnhorst,

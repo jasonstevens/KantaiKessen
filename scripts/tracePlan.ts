@@ -1519,6 +1519,21 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 110, side: 'below', minArea: 60 },
     ],
   },
+  // The main deck of USS Porpoise's booklet of general plans as corrected to 9 August 1944 (sheet 5): a line drawing
+  // on tracing cloth, everything outside her hull (the guards of her propellers) painted out, her hull's line drawn
+  // over. Heights are read by hand off the outboard profile (sheet 3).
+  porpoise: {
+    file: 'porpoise-archive-1944.png',
+    centre: 123,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
   porter: {
     file: 'porter-fm-30-50.jpg',
     blur: 1,
@@ -1654,6 +1669,21 @@ const SOURCES: Record<string, Source> = {
       { name: 'light', tone: 174, side: 'above', minArea: 120 },
       { name: 'lit', tone: 137, side: 'above', minArea: 400 },
       { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
+    ],
+  },
+  // The main deck of USS Snapper's booklet of general plans of 1945 (sheet 5): a line drawing on white, everything
+  // outside her hull (the guard round her stern planes, which her record draws, and the bridge deck drawn apart)
+  // painted out, her hull's line drawn over. Heights are read by hand off the outboard profile (sheet 3).
+  salmon: {
+    file: 'salmon-archive-1945.png',
+    centre: 130,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
     ],
   },
   // The main deck of USS Spearfish's booklet of general plans as corrected in 1944 (sheet 3), the bridge deck drawn
