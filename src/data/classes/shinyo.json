@@ -5,12 +5,12 @@
   "asOf": "1943-12-15",
   "displacement": {
     "standardTons": 17500,
-    "fullLoadTons": 20586
+    "fullLoadTons": 20916
   },
   "dimensions": {
-    "lengthM": 189.4,
+    "lengthM": 198.34,
     "beamM": 25.6,
-    "draughtM": 8.2
+    "draughtM": 8.18
   },
   "machinery": {
     "shaftHorsepower": 26000,
@@ -19,7 +19,7 @@
     "maxSpeedKnots": 22
   },
   "fuel": {
-    "tons": 2500,
+    "tons": 2760,
     "enduranceNmi": 8000,
     "atKnots": 18
   },
@@ -67,8 +67,9 @@
   },
   "crew": 942,
   "sources": [
-    "Wikipedia, \"Japanese aircraft carrier Shin'yō\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia (Japanese), \"神鷹 (空母)\", and the works it cites (read 22 December 2026): 17,500 tons standard, 198.34 m overall (189.36 at the waterline), waterline beam 25.6 m, draught 8.18 m, two AEG turbo-generators driving two motors, 26,000 hp, 21 knots designed and 21.97 on trial, 2,760 tons of oil, 8,000 nmi at 18 knots; four twin 12.7 cm and ten triple 25 mm; 33 aircraft; flight deck 180 x 24.5 m, two lifts.",
+    "Navypedia (navypedia.org), \"SHINYO escort aircraft carrier (1943)\" (navypedia.org/ships/japan/jap_cv_shinyo.htm, from the Internet Archive's copy, read 22 December 2026): 20,916 tons full load, four boilers, 22 knots, complement 942; bulges; no armour but concrete round the magazines and petrol tanks; twelve single 25 mm added in early 1944 and eight that summer.",
+    "Wikipedia, \"Japanese aircraft carrier Shin'yō\", and the works it cites (read 22 December 2026): bulges for stability; the high-pressure boilers replaced soon after completion."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "As converted, December 1943, with the liner's own turbo-electric plant. The full load is Navypedia's; the Japanese article gives 23,925 tons. The 189.4 m others give overall is her waterline length. No depth is given for the bulges, which were fitted for stability: torpedo defence is 0. Boiler and engine rooms are the usual arrangement for her kind (UNSURE)."
 }

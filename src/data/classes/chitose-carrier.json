@@ -10,7 +10,7 @@
   "dimensions": {
     "lengthM": 192.5,
     "beamM": 20.8,
-    "draughtM": 7.5
+    "draughtM": 7.51
   },
   "machinery": {
     "shaftHorsepower": 56800,
@@ -19,7 +19,7 @@
     "maxSpeedKnots": 29
   },
   "fuel": {
-    "tons": 2600,
+    "tons": 2687,
     "enduranceNmi": 11000,
     "atKnots": 18
   },
@@ -65,10 +65,11 @@
       "hangarDecks": 1
     }
   },
-  "crew": 800,
+  "crew": 1084,
   "sources": [
-    "Wikipedia, \"Chitose-class aircraft carrier\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia (Japanese), \"千歳型航空母艦\" and \"千歳 (空母)\", and the works they cite (read 22 December 2026): 11,190 tons standard, 192.5 m, waterline beam 20.8 m, draught 7.507 m, two turbine sets and two diesels, 56,800 hp, 28.9 to 29.4 knots, 2,687 tons of oil (Chitose), 11,000 nmi at 18 knots; four twin 12.7 cm and ten triple 25 mm; 30 aircraft; flight deck 180 x 23 m, two lifts; \"no direct protection\"; 1,084 on the establishment at the end of the conversion.",
+    "Navypedia (navypedia.org), \"CHITOSE seaplane tenders / light aircraft carriers (1938 / 1944)\" (navypedia.org/ships/japan/jap_cv_chitose.htm, from the Internet Archive's copy, read 22 December 2026): 15,300 tons full load; the boiler rooms and the turbine engine room forward, the diesel engine room further aft; bulges fitted.",
+    "Wikipedia, \"Chitose-class aircraft carrier\", and the works it cites (read 22 December 2026): two lifts, four boilers."
   ],
-  "notes": "Chitose and Chiyoda as rebuilt from seaplane carriers in 1943; turbines and diesels together. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "Chitose and Chiyoda as rebuilt from seaplane carriers, 1943-44; turbines and diesels together, in two engine rooms well apart (Navypedia). Navypedia lists a deck of 70 to 20 mm; the Japanese article's \"no direct protection\" is followed. The number of boiler rooms for the four boilers is not in the sources (UNSURE). Thirty single 25 mm were added to Chitose in July 1944."
 }

@@ -5,7 +5,7 @@
   "asOf": "1944-09-14",
   "displacement": {
     "standardTons": 5170,
-    "fullLoadTons": 7203
+    "fullLoadTons": 8000
   },
   "dimensions": {
     "lengthM": 162.15,
@@ -16,12 +16,12 @@
     "shaftHorsepower": 90000,
     "shafts": 4,
     "boilers": 12,
-    "maxSpeedKnots": 36
+    "maxSpeedKnots": 32
   },
   "fuel": {
-    "tons": 1260,
-    "enduranceNmi": 5000,
-    "atKnots": 14
+    "tons": 1600,
+    "enduranceNmi": 6000,
+    "atKnots": 15
   },
   "armour": {
     "belt": 64,
@@ -59,6 +59,13 @@
       "barrels": 1,
       "placing": "sides",
       "antiAircraft": true
+    },
+    {
+      "gun": "ijn-13mm-76-type-93",
+      "mounts": 8,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
     }
   ],
   "torpedoes": [
@@ -67,7 +74,7 @@
       "mounts": 2,
       "tubes": 4,
       "placing": "sides",
-      "reloads": 0
+      "reloads": 8
     }
   ],
   "aircraft": {
@@ -76,7 +83,10 @@
   },
   "crew": 450,
   "sources": [
-    "Made from classes/nagara.json with the changes of the rebuild, from memory of the ships' standard histories; not held against a source in this session."
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Isuzu: Tabular Record of Movement\" (isuzu_t.htm, read 22 December 2026): at Mitsubishi Yokohama, 1 May to 14 September 1944: all the 14 cm guns, the catapult and two searchlights landed; two twin 12.7 cm added to the one fitted before; 25 mm in eleven triple and five single mounts, 38 barrels; two quadruple 61 cm mounts with sixteen Type 93 torpedoes.",
+    "Wikipedia (Japanese), \"五十鈴 (軽巡洋艦)\", and the works it cites (read 22 December 2026): three twin 12.7 cm, eleven triple and five single 25 mm, eight single 13 mm; the after pair of tubes replaced by quadruple mounts and the forward pair removed for mess decks.",
+    "Navypedia (navypedia.org), \"NAGARA light cruisers (1922-1925)\" (navypedia.org/ships/japan/jap_cr_nagara.htm, from the Internet Archive's copy, read 22 December 2026): the class after 1934-36: about 8,000 tons full load, boilers converted to oil only with 1,600 tons of it, 32 knots; 90,000 shp, twelve boilers; 6,000 nmi at 15 knots as built.",
+    "The rest as classes/nagara.json, whose sources it shares."
   ],
-  "notes": "UNSURE: her state after the rebuild is from memory, with no source open: the guns and their numbers, the displacement and the speed are as remembered."
+  "notes": "Isuzu as she came out in September 1944. The speed is Navypedia's for the class after its ballasting. The endurance is the class's as built with coal and oil, no figure being found for oil alone (UNSURE); standard displacement is the class's as built. Navypedia gives her seventeen single 25 mm; her record of movement and the Japanese article agree on five. Boiler and engine rooms are the Kuma class's, four and two (classes/nagara.json)."
 }

@@ -5,12 +5,12 @@
   "asOf": "1943-11-23",
   "displacement": {
     "standardTons": 13600,
-    "fullLoadTons": 16483
+    "fullLoadTons": 16748
   },
   "dimensions": {
-    "lengthM": 166.6,
+    "lengthM": 166.55,
     "beamM": 21.9,
-    "draughtM": 8
+    "draughtM": 8.25
   },
   "machinery": {
     "shaftHorsepower": 52000,
@@ -67,8 +67,9 @@
   },
   "crew": 829,
   "sources": [
-    "Wikipedia, \"Japanese aircraft carrier Kaiyō\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia (Japanese), \"海鷹 (空母)\", and the works it cites (read 22 December 2026): 13,600 tons standard, 16,700 on trial, 166.55 m, waterline beam 21.9 m, draught 8.25 m, 52,000 shp, four boilers, 23 knots, 2,500 tons of oil, 7,000 nmi at 18 knots designed (8,358 on trial); four twin 12.7 cm and eight triple 25 mm; 24 aircraft; flight deck 160 x 23 m, two lifts.",
+    "Navypedia (navypedia.org), \"KAIYO escort aircraft carrier (1943)\" (navypedia.org/ships/japan/jap_cv_kaiyo.htm, from the Internet Archive's copy, read 22 December 2026): 16,748 tons full load, complement 829; twenty single 25 mm added in 1944.",
+    "Wikipedia, \"Japanese aircraft carrier Kaiyō\", and the works it cites (read 22 December 2026): four water-tube boilers, 23 knots, a single hangar with two lifts."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "As converted, November 1943, with destroyer turbines. The Japanese article gives 16,748 tons as a trial displacement and 18,477 as the designed full load. Boiler and engine rooms are the usual arrangement for her kind (UNSURE)."
 }

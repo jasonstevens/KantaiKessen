@@ -95,13 +95,15 @@
     }
   ],
   "aircraft": {
-    "carried": 11,
+    "carried": 7,
     "catapults": 2,
     "floatplane": "e13a1"
   },
   "crew": 850,
   "sources": [
-    "Made from classes/mogami.json with the changes of the rebuild, from memory of the ships' standard histories; not held against a source in this session."
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Mogami: Tabular Record of Movement\" (mogami_t.htm, read 22 December 2026): Sasebo, from 1 September 1942: turrets 4 and 5 removed and the after deck extended for eleven reconnaissance floatplanes; the twin 25 mm and the 13 mm landed for ten triple 25 mm; a Type 21 radar; the E16A not being ready, three F1M2 and four E13A1 embarked. Eight single 25 mm were added later.",
+    "Wikipedia (Japanese), \"最上 (重巡洋艦)\", and the works it cites (read 22 December 2026): 12,200 tons standard in 1943; belt 100 mm, 140 mm at the magazines, deck 35 to 60 mm; eight large and two small boilers; 2,280 tons of oil, 8,000 nmi at 14 knots; eleven aircraft in 1943, two catapults.",
+    "The rest as classes/mogami.json, whose sources it shares."
   ],
-  "notes": "UNSURE: her state after the rebuild is from memory, with no source open: the guns and their numbers, the displacement and the speed are as remembered."
+  "notes": "Mogami as rebuilt after Midway, April 1943. Aircraft are the seven she embarked, not the eleven she was built to stow. The full load is a round figure near the mogami class's 15,057 tons, none being found for the rebuilt ship; speed, crew, reloads, boiler rooms and torpedo defence depth are that class's (UNSURE)."
 }

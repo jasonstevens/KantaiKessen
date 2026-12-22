@@ -11,7 +11,7 @@
       "muzzleVelocityMps": 710
     }
   ],
-  "roundsPerMinute": 10,
+  "roundsPerMinute": 15,
   "maxRange": {
     "yards": 13890,
     "elevationDegrees": 30
@@ -19,5 +19,5 @@
   "sources": [
     "NavWeaps (navweaps.com), \"Germany 10.5 cm/45 (4.1\\\") SK L/45, SK C/06, Flak L/45, Tbts L/45 and Ubts L/45\" (read 12 December 2026): bore 10.5 cm; HE L/3,6 nose-fused shell of 17.4 kg with 0.747 kg TNT; about 710 m/s; 15 rounds a minute; 12,700 m (13,890 yards) at 30 degrees with HE L/3,6, the cruiser mount MPL C/06's greatest elevation; the page's only range figure, and First World War performance."
   ],
-  "notes": "The single gun of Michel (with her six 15 cm) and the auxiliary minelayer Doggerbank. Which mount either had is not on record (UNSURE), so it is not counted an anti-aircraft gun. The rate is taken at 10 rather than NavWeaps' 15, for a hand-worked mount on a merchant deck (UNSURE, judged)."
+  "notes": "The single gun of Michel (with her six 15 cm) and the auxiliary minelayer Doggerbank. Which mount either had is not on record (UNSURE), so it is not counted an anti-aircraft gun. The rate is NavWeaps' (read again 22 December 2026), for a warship's mount."
 }

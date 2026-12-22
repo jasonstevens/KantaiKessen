@@ -5,29 +5,29 @@
   "asOf": "1944-04-09",
   "displacement": {
     "standardTons": 13350,
-    "fullLoadTons": 15160
+    "fullLoadTons": 15159
   },
   "dimensions": {
     "lengthM": 203.76,
-    "beamM": 19,
-    "draughtM": 6.11
+    "beamM": 20.72,
+    "draughtM": 6.44
   },
   "machinery": {
     "shaftHorsepower": 130000,
     "shafts": 4,
     "boilers": 12,
-    "maxSpeedKnots": 35.5
+    "maxSpeedKnots": 34.6
   },
   "fuel": {
-    "tons": 2645,
-    "enduranceNmi": 8000,
-    "atKnots": 14
+    "tons": 2318,
+    "enduranceNmi": 5000,
+    "atKnots": 18
   },
   "armour": {
     "belt": 127,
     "deck": 46,
     "turretFace": 25,
-    "barbette": 38,
+    "barbette": 75,
     "conningTower": 0
   },
   "layout": {
@@ -100,6 +100,13 @@
       "barrels": 1,
       "placing": "sides",
       "antiAircraft": true
+    },
+    {
+      "gun": "ijn-13mm-76-type-93",
+      "mounts": 36,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
     }
   ],
   "torpedoes": [
@@ -116,9 +123,12 @@
     "catapults": 2,
     "floatplane": "e13a1"
   },
-  "crew": 773,
+  "crew": 996,
   "sources": [
-    "Made from classes/maya.json with the changes of the rebuild, from memory of the ships' standard histories; not held against a source in this session."
+    "combinedfleet.com, B. Hackett and S. Kingsepp, \"IJN Maya: Tabular Record of Movement\" (maya_t.htm, read 22 December 2026): Yokosuka, 21 December 1943 to 4 April 1944: No. 3 turret, the 12 cm, the twin 25 mm and the old torpedo mounts landed; six twin 12.7 cm, thirteen triple and nine single 25 mm and 36 movable single 13.2 mm; four quadruple mounts with sixteen Type 93 torpedoes; eighteen more single 25 mm later in 1944.",
+    "Wikipedia (Japanese), \"摩耶 (重巡洋艦)\", and the works it cites (read 22 December 2026): after the refit: 13,350 tons standard and 15,159 on trial, beam 20.72 m, draught 6.44 m, 34.6 knots, 2,318 tons of oil, 5,000 nmi at 18 knots, crew 996; the same armament; sides 127 mm, decks 34 to 46 mm, turrets 25 mm.",
+    "US Naval Technical Mission to Japan, report S-01-3, \"Characteristics of Japanese Naval Vessels, Article 3: Surface Warship Hull Design\" (1946), p. 47 (fischer-tropsch.org, read 22 December 2026): Atago, her sister: belt 4 inches over the machinery and 5 at the magazines, decks 1 3/8 and 1 7/8 inches, barbettes 3 inches at the sides and 1 1/2 fore and aft; 15,751 tons full load.",
+    "The rest as classes/maya.json, whose sources it shares."
   ],
-  "notes": "UNSURE: her state after the rebuild is from memory, with no source open: the guns and their numbers, the displacement and the speed are as remembered."
+  "notes": "Maya after her refit at Yokosuka, April 1944. The full load is her trial displacement, the greatest found for her. Sixteen torpedoes, all in the tubes. The aircraft (two) are not counted in the sources read (UNSURE). Boiler rooms and the torpedo defence depth are the maya class's, estimates there (UNSURE); the four engine rooms and the centreline bulkhead are the Technical Mission's general statement for cruisers (S-01-2, pp. 8-10)."
 }
