@@ -77,6 +77,7 @@ export function moveFlotilla(state: SimState, world: World, flotilla: FlotillaSt
   const load = Math.max(0, Math.min(Number.isFinite(suppliesTons) ? suppliesTons : 0, (craft.carries?.cargoTons ?? 0) * flotilla.count, from.suppliesTons))
   from.suppliesTons -= load
   delete flotilla.base
+  if (from.defence?.began !== undefined) from.defence.began *= 1 - aboard / Math.max(1, menOf(from.garrison))
   flotilla.sea = { position: { ...fromRecord.position }, heading: route[0] ? bearingDegrees(fromRecord.position, route[0]) : 0, speedKnots: craft.speedKnots, route, to: baseId, suppliesTons: load, ...(aboard > 0 && { troops: embark(from.garrison, aboard), from: from.id }) }
   from.garrison = from.garrison.filter(each => each.men > 0)
   return undefined

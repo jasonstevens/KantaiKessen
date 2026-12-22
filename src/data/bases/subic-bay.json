@@ -24,7 +24,7 @@
   "port": "harbour",
   "ground": {
     "kind": "broken",
-    "fix": "generated"
+    "fix": "recorded"
   },
   "unloading": {
     "over": "lighters",
@@ -93,6 +93,7 @@
     "L. Morton, The Fall of the Philippines (US Army in World War II), p. 45 (https://www.ibiblio.org/hyperwar/USA/USA-P-PI/USA-P-PI-3.html): one anti-aircraft battery there, entered with a battery's usual four 3-inch guns.",
     "Wikipedia, \"U.S. Naval Base Subic Bay\" (https://en.wikipedia.org/wiki/U.S._Naval_Base_Subic_Bay): Olongapo entered on 10 January 1942.",
     "G. H. Gill, Royal Australian Navy 1942-1945 (Australia in the War of 1939-1945, Navy, vol. 2, https://www.awm.gov.au/collection/C1417314), chapter 22: the American landing of 30 January 1945.",
-    "Still from memory, with no source found: its seaplane station: UNSURE."
+    "Still from memory, with no source found: its seaplane station: UNSURE.",
+    "Ground: Wikipedia, \"Subic Bay\" (https://en.wikipedia.org/wiki/Subic_Bay), opened 23 December 2026: no level ground round the bay."
   ]
 }

@@ -143,6 +143,33 @@ describe('convoys and cargo', () => {
     expect(baseOf(state, 'palau').garrison.some(each => each.unitId === 'ija-sakaguchi-detachment-56th-infantry-group')).toBe(true)
   })
 
+  it('are sent by the staff to a base being fought for, but not onto beaches under fire, nor by day where stores go in by night', () => {
+    const sent = (men: number, runs = false): boolean => {
+      const state = war('1941-12-08', 'allies')
+      const truk = baseOf(state, 'truk')
+      truk.oilTons = 0
+      for (const base of state.bases) if (base !== truk) Object.assign(base, { suppliesTons: 1e7, oilTons: Math.max(base.oilTons, 1e6) })
+      const unitId = Object.keys(world.data.groundUnits).find(id => world.data.groundUnits[id]!.navy === 'unitedStates')!
+      truk.ashore = { side: 'allies', troops: [{ unitId, men }], since: state.time, suppliesTons: 100 }
+      if (runs) state.contests.push({ side: 'japan', base: 'truk', since: state.time, runs: true } as SimState['contests'][number])
+      dayOfConvoys(state, world)
+      return state.taskForces.some(taskForce => taskForce.convoy?.to === 'truk')
+    }
+    expect(sent(20)).toBe(true)
+    expect(sent(50_000)).toBe(false)
+    expect(sent(20, true)).toBe(false)
+  })
+
+  it('that take men away from an attack ashore are no loss to it', () => {
+    const state = war()
+    const palau = baseOf(state, 'palau')
+    const men = menOf(palau.garrison)
+    palau.defence = { began: men }
+    const unit = palau.garrison[0]!
+    expect(applyCommand(state, world, 'japan', { type: 'FormTaskForce', base: 'palau', shipIds: [], name: 'Away', loading: { merchants: { 'japanese-transport': Math.ceil(unit.men / 2500) }, units: [unit.unitId] } })).toEqual({ ok: true })
+    expect(palau.defence.began).toBeCloseTo(menOf(palau.garrison))
+  })
+
   it('are sent by the staff to a base that has run short, unload there, and come home', () => {
     const state = war('1941-12-08', 'allies')
     const truk = baseOf(state, 'truk')

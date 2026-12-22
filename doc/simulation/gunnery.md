@@ -93,7 +93,10 @@ Built 22 December 2026 from `bases-design.md`, 4.3 (`src/sim/combat/shore.ts`; t
 - They fire on what their side has in sight, and on a force that is bombarding or landing there whatever has been seen.
   Never on a submarine under water. And not on a force landing men along a coast they don't cover: the guns of an islet,
   and of a coast with works prepared there, cover every beach; at any other base a landing goes in out of their arc, as
-  Japan's did at Hong Kong and Singapore (`coversBeaches` in `src/sim/land/ground.ts`).
+  Japan's did at Hong Kong and Singapore (`coversBeaches` in `src/sim/land/ground.ts`). Since 23 December 2026 the same
+  goes for a neighbour's guns, for a force with men aboard bound for such a base, and for six hours after it has landed
+  them: Corregidor's forts closed Manila Bay, not the open coast Manila was taken from, and had been sinking half of
+  every landing on it. A convoy to a base its side already holds is fired on as before.
 - The staff knows what guns the record gives a base (`gunsKnown`), not what has become of them. Its covering forces and
   barriers keep out of their reach, and it sends no bombardment under guns as heavy as the ships' own. Added in step 10:
   without the two, Hong Kong alone sank 39 Japanese ships by the end of January 1942.

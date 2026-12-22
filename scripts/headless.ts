@@ -27,7 +27,7 @@
 import { SECONDS_PER_DAY, formatTime } from '../src/sim/core/clock.ts'
 import { sideOf, timeOfDate } from '../src/sim/data/check.ts'
 import { fieldsOf } from '../src/sim/land/fields.ts'
-import { pressed } from '../src/sim/land/targets.ts'
+import { foughtFor, pressed } from '../src/sim/land/targets.ts'
 import { classOf } from '../src/sim/logistics/fuel.ts'
 import { sortieTons } from '../src/sim/logistics/supply.ts'
 import { tick } from '../src/sim/step.ts'
@@ -190,7 +190,7 @@ function fuelReport(): void {
 /** The bases report's tallies (`basesHour`, `basesReport`). */
 const flying = { allies: { days: 0, grounded: 0 }, japan: { days: 0, grounded: 0 } }
 const groundedAt = new Map<string, { grounded: number; days: number }>()
-const contested = new Map<string, { days: number; pressed: number; longest: number; run: number }>()
+const contested = new Map<string, { days: number; heldOut: number; pressed: number; longest: number; run: number }>()
 let shoreActions = 0
 let unloadingHours = 0
 let seenShore = 0
@@ -216,10 +216,11 @@ function basesHour(): void {
     flying[squadron.side].grounded++
   }
   for (const base of state.bases) {
-    const fight = contested.get(base.id) ?? { days: 0, pressed: 0, longest: 0, run: 0 }
-    fight.run = base.ashore ? fight.run + 1 : 0
-    if (!base.ashore && fight.days === 0) continue
-    if (base.ashore) fight.days++
+    const fight = contested.get(base.id) ?? { days: 0, heldOut: 0, pressed: 0, longest: 0, run: 0 }
+    fight.run = foughtFor(base) ? fight.run + 1 : 0
+    if (!base.ashore && fight.days === 0 && fight.heldOut === 0) continue
+    if (foughtFor(base)) fight.days++
+    else if (base.ashore) fight.heldOut++
     if (pressed(world.data, base)) fight.pressed++
     fight.longest = Math.max(fight.longest, fight.run)
     contested.set(base.id, fight)
@@ -232,7 +233,7 @@ function basesReport(): void {
   const worst = [...groundedAt].filter(([, at]) => at.grounded > 0).sort((a, b) => b[1].grounded - a[1].grounded).slice(0, 12)
   console.log(`  Grounded most: ${worst.map(([id, at]) => `${name(id)} ${at.grounded} of ${at.days}`).join('; ') || 'nowhere'}`)
   console.log(`  Coast guns opened fire: ${shoreActions} actions; force-hours spent unloading: ${unloadingHours}`)
-  console.log(`  Bases fought over: ${[...contested].sort((a, b) => b[1].days - a[1].days).slice(0, 15).map(([id, fight]) => `${name(id)} ${fight.days} days, ${fight.pressed} pressed, longest ${fight.longest}`).join('; ') || 'none'}`)
+  console.log(`  Bases fought over: ${[...contested].sort((a, b) => b[1].days - a[1].days).slice(0, 15).map(([id, fight]) => `${name(id)} ${fight.days} days, ${fight.pressed} pressed, longest ${fight.longest}, beaten men inland ${fight.heldOut}`).join('; ') || 'none'}`)
   let due = 0
   const late: string[] = []
   for (const base of state.bases) {

@@ -12,8 +12,8 @@ import type { TaskForce } from '../unit/taskForce.ts'
 import { createWar } from '../war/scenario.ts'
 import { distanceNmi } from '../world/geometry.ts'
 import { loadWorld } from '../world/testWorld.ts'
-import { believedStrength } from './estimate.ts'
-import { aims, comingInTo, dayOfTheatre, fitShips, hourOfMissions, outfit, spareMen, staffRunsOperations, strikingForce } from './theatre.ts'
+import { believedStrength, dayOfEstimates } from './estimate.ts'
+import { aims, comingInTo, dayOfTheatre, expedition, fitShips, hourOfMissions, outfit, spareMen, staffRunsOperations, strikingForce } from './theatre.ts'
 
 const world = loadWorld()
 
@@ -228,6 +228,27 @@ describe('the men building a field', () => {
     expect(spareMen(state, world, base)).toBe(2700 - BUILDERS)
     for (const field of base.fields!) field.open = true
     expect(spareMen(state, world, base)).toBe(2700)
+  })
+})
+
+describe('the men who took a base', () => {
+  it('can go on from it while its old garrison holds out inland, all but those hunting it', () => {
+    const state = createWar(world, '1941-12-08', 1)
+    const base = state.bases.find(each => each.id === 'takao')!
+    const regulars = Object.keys(world.data.groundUnits).filter(id => world.data.groundUnits[id]!.navy === 'japan' && world.data.groundUnits[id]!.quality === undefined).slice(0, 10)
+    const beaten = Object.keys(world.data.groundUnits).find(id => world.data.groundUnits[id]!.navy === 'unitedStates' && world.data.groundUnits[id]!.quality === undefined)!
+    base.garrison = regulars.map(unitId => ({ unitId, men: 3000 }))
+    base.ashore = { side: 'allies', troops: [{ unitId: beaten, men: 4000 }], since: state.time, suppliesTons: 0 }
+    expect(expedition(state, world, base, 'aparri', 5000, 'invade')).toBeUndefined()
+    base.ashore.fellBack = true
+    // Their staff has had two weeks to count them.
+    for (let day = 0; day < 14; day++) dayOfEstimates(state, world)
+    expect(expedition(state, world, base, 'aparri', 5000, 'invade')?.strength).toBeGreaterThanOrEqual(5000)
+    const spare = spareMen(state, world, base)
+    expect(spare).toBeGreaterThan(5000)
+    // Fewer than can be spared with nobody in the hills.
+    delete base.ashore
+    expect(spareMen(state, world, base)).toBeGreaterThan(spare)
   })
 })
 

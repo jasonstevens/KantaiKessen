@@ -24,6 +24,8 @@ export interface Fight {
   others?: number
   /** How long it took on record, until the garrison was destroyed or its fight declared over. */
   days: number
+  /** Men still alive there when it was over on record, where the record's end is of organized resistance and not of the garrison. */
+  left?: number
   /** Whether the pace of the ground was fitted to it; the rest are a check on it. */
   fitted?: true
 }
@@ -31,7 +33,7 @@ export interface Fight {
 export const FIGHTS: readonly Fight[] = [
   { name: 'Attu', base: 'attu', date: '1943-05-11', attacker: 'allies', attackers: 15_000, troops: 2600, days: 19 },
   { name: 'Betio', base: 'tarawa', date: '1943-11-20', attacker: 'allies', attackers: 12_000, troops: 2636, others: 2200, days: 3.2, fitted: true },
-  { name: 'Biak', base: 'biak', date: '1944-05-27', attacker: 'allies', attackers: 12_000, troops: 11_400, days: 83 },
+  { name: 'Biak', base: 'biak', date: '1944-05-27', attacker: 'allies', attackers: 12_000, troops: 4000, others: 7400, days: 56, left: 4000 },
   { name: 'Buna', base: 'buna', date: '1942-11-16', attacker: 'allies', attackers: 20_000, troops: 6000, days: 67, fitted: true },
   { name: 'Eniwetok', base: 'eniwetok', date: '1944-02-17', attacker: 'allies', attackers: 9000, troops: 3500, days: 6 },
   { name: 'Guam, 1944', base: 'guam', date: '1944-07-21', attacker: 'allies', attackers: 56_000, troops: 18_500, days: 20 },
@@ -76,7 +78,7 @@ export function fightOut(world: World, war: SimState, fight: Fight, seed: number
   const menLeft = (side: Side): number => (base.side === side ? menOf(base.garrison) : base.ashore?.side === side ? menOf(base.ashore.troops) : 0)
   let fell = 0
   let days = 0
-  while (days < MOST_DAYS && menLeft(holder) > began * DONE_FOR && menLeft(fight.attacker) > 0) {
+  while (days < MOST_DAYS && menLeft(holder) > (fight.left ?? began * DONE_FOR) && menLeft(fight.attacker) > 0) {
     // Full support from the ships off the beach, as each of these had.
     shellTroops(base, holder, FULL_SUPPORT * menLeft(holder), 1)
     dayOfOrdersAshore(state, here)

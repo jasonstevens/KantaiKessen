@@ -4,7 +4,7 @@ import { tell } from '../detect/messages.ts'
 import { type Battery, batteryState, gunsOf, roundsOf, shellGuns } from '../land/guns.ts'
 import { coversBeaches } from '../land/ground.ts'
 import { classOf, shipsById } from '../logistics/fuel.ts'
-import { menOf } from '../logistics/supply.ts'
+import { OFF_BASE_NMI, menOf } from '../logistics/supply.ts'
 import type { BaseState, ShipState, SimState, World } from '../state.ts'
 import type { TaskForce } from '../unit/taskForce.ts'
 import { type Position, distanceNmi } from '../world/geometry.ts'
@@ -35,6 +35,8 @@ const OBLIQUITY = 30
 /** Aimed fire at guns or men falls off beyond this range, and by night to this share. */
 const AIMED_YARDS = 6000
 const NIGHT_AIM = 0.25
+/** A force that has landed its men goes out along the same coast, and is clear of it in this long. */
+const CLEAR_SECONDS = 6 * 3600
 /** Quiet this long, and the next round is a new action. */
 const ACTION_SECONDS = 3600
 
@@ -71,14 +73,36 @@ export function hourOfShoreWatch(state: SimState, world: World): void {
   else delete state.shoreWatch
 }
 
-/** Whether a base's guns can see to fire on a force: its side has it in sight, or it shows itself by its own guns or by landing there; but not one with men to land on a beach they don't cover. */
+/** The base a force is landing at, or whose waters its way ends in: where it lies, if it has none. */
+function boundFor(state: SimState, world: World, taskForce: TaskForce): BaseState | undefined {
+  const end = taskForce.route.at(-1) ?? taskForce.position
+  let nearest: { base: BaseState; nmi: number } | undefined
+  for (const base of state.bases) {
+    if (base.id === taskForce.landing?.base) return base
+    const at = world.data.bases[base.id]?.position
+    const nmi = at ? distanceNmi(at, end) : Infinity
+    if (nmi <= OFF_BASE_NMI && (!nearest || nmi < nearest.nmi)) nearest = { base, nmi }
+  }
+  return nearest?.base
+}
+
+/**
+ * Whether a base's guns can see to fire on a force: its side has it in sight, or it shows itself by its own guns or by
+ * landing there; but not one taking men to a beach that no guns cover, of this base or a neighbour, or come from one.
+ */
 function seen(state: SimState, world: World, base: BaseState, taskForce: TaskForce): boolean {
   if (taskForce.submerged) return false
   if (taskForce.bombarding?.base === base.id) return true
   // Men are taken in to a beach, and there is none the guns don't cover at some bases.
   const covered = coversBeaches(world.data.bases[base.id], base.side, state.time)
   if (taskForce.landing?.base === base.id) return covered
-  if (!covered && menOf(taskForce.cargo?.troops ?? []) > 0) return false
+  if (taskForce.offBeach !== undefined && state.time - taskForce.offBeach < CLEAR_SECONDS) return false
+  if (menOf(taskForce.cargo?.troops ?? []) > 0) {
+    if (!covered) return false
+    // The beaches near Manila are a day's march from the forts in the mouth of its bay.
+    const bound = boundFor(state, world, taskForce)
+    if (bound && bound !== base && bound.side !== taskForce.side && !coversBeaches(world.data.bases[bound.id], bound.side, state.time)) return false
+  }
   return state.contacts.some(contact => contact.side === base.side && contact.taskForceId === taskForce.id && contact.held)
 }
 

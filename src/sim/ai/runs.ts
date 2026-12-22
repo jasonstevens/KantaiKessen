@@ -3,6 +3,7 @@ import { SECONDS_PER_DAY } from '../core/clock.ts'
 import { FAST_STORES_TONS, carries } from '../data/lift.ts'
 import type { ShipType } from '../data/schema.ts'
 import { orderLanding } from '../land/invasion.ts'
+import { foughtFor } from '../land/targets.ts'
 import { ALONGSIDE_NMI, enterPort, formTaskForce, stopShort } from '../logistics/convoy.ts'
 import { classOf, maxSpeedKnots } from '../logistics/fuel.ts'
 import { OFF_BASE_NMI, addTroops, capacityOf, menOf, settleCargo, strengthOf } from '../logistics/supply.ts'
@@ -53,7 +54,7 @@ export function wantsAt(state: SimState, world: World, side: Side, base: BaseSta
   const own = base.side === side ? base.garrison : base.ashore?.side === side ? base.ashore.troops : []
   const stock = base.side === side ? base.suppliesTons : base.ashore?.side === side ? base.ashore.suppliesTons : 0
   const faced = facing(state, world, side, base)
-  const wanted = base.side === side ? (base.ashore ? faced * MEN_FOR_EACH_OVERDUE : 0) : faced * MEN_FOR_EACH
+  const wanted = base.side === side ? (foughtFor(base) ? faced * MEN_FOR_EACH_OVERDUE : 0) : faced * MEN_FOR_EACH
   return { men: Math.max(0, first, Math.ceil(wanted - strengthOf(world.data, own))), stores: Math.max(0, menOf(own) * TONS_PER_MAN_DAY * STORES_DAYS - stock) }
 }
 
@@ -74,7 +75,7 @@ export function runTonight(state: SimState, world: World, contest: Contest): voi
   const { side } = contest
   const data = world.data
   const base = state.bases.find(each => each.id === contest.base)
-  const staging = state.bases.find(each => each.id === contest.staging && each.side === side && !each.ashore)
+  const staging = state.bases.find(each => each.id === contest.staging && each.side === side && !foughtFor(each))
   const at = data.bases[contest.base]?.position
   const from = contest.staging !== undefined ? data.bases[contest.staging]?.position : undefined
   if (!contest.runs || !base || !staging || !at || !from || (contest.lastRun !== undefined && state.time - contest.lastRun < BETWEEN_RUNS_SECONDS)) return
@@ -177,7 +178,7 @@ export function hourOfRun(state: SimState, world: World, taskForce: TaskForce, m
     return
   }
   // With nobody left to fight there it goes in to the port, as any force does.
-  if (base.side === side && !base.ashore && world.data.bases[base.id]?.port !== 'anchorage') {
+  if (base.side === side && !foughtFor(base) && world.data.bases[base.id]?.port !== 'anchorage') {
     enterPort(state, world, taskForce, base)
     return
   }

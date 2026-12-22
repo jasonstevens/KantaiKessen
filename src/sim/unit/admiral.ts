@@ -4,6 +4,7 @@ import { sideOf, timeOfDate } from '../data/check.ts'
 import { ADMIRAL_RANKS, type Admiral, type AdmiralRank, type Navy, type ShipType } from '../data/schema.ts'
 import { shipRecord } from '../data/ships.ts'
 import { tell } from '../detect/messages.ts'
+import { foughtFor } from '../land/targets.ts'
 import { classOf, shipsById } from '../logistics/fuel.ts'
 import type { Engagement, ShipState, SimState, World } from '../state.ts'
 import { type Position, distanceNmi } from '../world/geometry.ts'
@@ -481,7 +482,7 @@ export function nearestHarbour(state: SimState, world: World, side: Side, at: Po
   let best: { id: string; nmi: number } | undefined
   for (const base of state.bases) {
     const record = world.data.bases[base.id]
-    if (base.side !== side || base.ashore || !record || record.port === 'anchorage') continue
+    if (base.side !== side || foughtFor(base) || !record || record.port === 'anchorage') continue
     const nmi = distanceNmi(at, record.position)
     if (!best || nmi < best.nmi) best = { id: base.id, nmi }
   }
@@ -491,13 +492,13 @@ export function nearestHarbour(state: SimState, world: World, side: Side, at: Po
 /** Whether a base is one an admiral of a side can fly his flag ashore at: its own harbour or fleet base, with no enemy ashore. */
 export function harbourOf(state: SimState, world: World, side: Side, baseId: string): boolean {
   const base = state.bases.find(candidate => candidate.id === baseId)
-  return base !== undefined && base.side === side && !base.ashore && world.data.bases[baseId] !== undefined && world.data.bases[baseId]?.port !== 'anchorage'
+  return base !== undefined && base.side === side && !foughtFor(base) && world.data.bases[baseId] !== undefined && world.data.bases[baseId]?.port !== 'anchorage'
 }
 
 /** Whether a side holds a base with no enemy ashore. */
 function heldBy(state: SimState, side: Side, baseId: string): boolean {
   const base = state.bases.find(candidate => candidate.id === baseId)
-  return base !== undefined && base.side === side && !base.ashore
+  return base !== undefined && base.side === side && !foughtFor(base)
 }
 
 /** Where a command history had held ashore flies its flag: its own base while his side holds it, of any kind, else the nearest harbour of his side's to it. */

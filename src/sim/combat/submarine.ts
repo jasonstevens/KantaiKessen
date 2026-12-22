@@ -4,6 +4,7 @@ import type { GameData, ShipType } from '../data/schema.ts'
 import { shipRecord } from '../data/ships.ts'
 import { claim, claimOnHits } from '../detect/claims.ts'
 import { tell } from '../detect/messages.ts'
+import { foughtFor } from '../land/targets.ts'
 import { ALONGSIDE_NMI, enterPort, formTaskForce, sailTo } from '../logistics/convoy.ts'
 import { classOf, knotsMade, shipsById } from '../logistics/fuel.ts'
 import type { ShipState, SimState, World } from '../state.ts'
@@ -336,7 +337,7 @@ function comeHome(state: SimState, world: World, boats: TaskForce): void {
       const record = world.data.bases[base.id]
       if (base.side !== boats.side || !record) return []
       const home = base.id === patrol.home
-      return home || (record.port !== 'anchorage' && !base.ashore) ? [{ id: base.id, at: record.position, nmi: home ? -1 : distanceNmi(boats.position, record.position) }] : []
+      return home || (record.port !== 'anchorage' && !foughtFor(base)) ? [{ id: base.id, at: record.position, nmi: home ? -1 : distanceNmi(boats.position, record.position) }] : []
     })
     .sort((a, b) => a.nmi - b.nmi)
   boats.route = []
@@ -401,7 +402,7 @@ export function dayOfPatrols(state: SimState, world: World): void {
       const record = data.bases[ship.base]
       if (shipClass?.type !== 'submarine' || !record || ship.fuelTons < shipClass.fuel.tons * 0.9 || torpedoesLeft(ship, shipClass) === 0) continue
       const base = state.bases.find(candidate => candidate.id === ship.base)
-      if (!base || base.ashore) continue
+      if (!base || foughtFor(base)) continue
       const home = ship.base
       let best: { area: PatrolArea; score: number } | undefined
       for (const area of PATROL_AREAS[side]) {

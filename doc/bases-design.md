@@ -449,7 +449,8 @@ rounds:
    already an observer, `detect/contacts.ts:126-128`, so night and weather shorten its sight as they do a ship's),
    or one that is bombarding this base (`taskForce.bombarding`: the flashes of her guns), or one that is landing on
    it. As built, a landing is fired on only at an islet or where works are prepared: elsewhere it goes in on a beach the
-   guns don't cover (step 10, from what the war of December 1941 showed).
+   guns don't cover (step 10, from what the war of December 1941 showed). Nor is a force taking men to such a beach at a
+   neighbouring base, or coming from it (23 December 2026: Corregidor's guns had been sinking half of each landing on Manila).
 3. **Target**: the nearest such force within reach; in it, one ship drawn with a chance in proportion to her
    length.
 4. **Rounds fired this minute**: working mounts × barrels × `roundsPerMinute` × `ACTION_RATE`
@@ -783,14 +784,14 @@ It is reached three ways:
   ordered to bombard.
 
 **Pressed.** A base is pressed when the enemy's men ashore are at least as strong as its garrison (`strengthOf` of
-each). `pressed(state, world, base)` in `land/invasion.ts`. Every place outside `src/sim/ai/` that today asks only
+each), and are not a beaten garrison that only holds out inland (`foughtFor`, 23 December 2026). `pressed(data, base)` in `land/targets.ts`. Every place outside `src/sim/ai/` that today asks only
 `base.ashore` to stop the base working asks `pressed` in its place: `air/arrivals.ts:22`,
 `air/replacements.ts:85`, `logistics/atSea.ts:103`, `logistics/refit.ts:55`, `logistics/rebuild.ts:66`,
 `logistics/rendezvous.ts:52`, `logistics/supply.ts:276` (now 4.7), and `convoy.ts:85`. And a pressed base's field
 is under fire: no take-off (`cannotOperate`: "The enemy is on the field"). So a base with a battalion of the
 enemy's in the hills is still a base, and a base whose garrison is outmatched is a battlefield. The staff's own
-tests of `base.ashore` in `ai/theatre.ts` and `ai/carriers.ts` are the staff's builder's to settle; `pressed` is
-there for them.
+tests of `base.ashore` in `src/sim/ai/` ask `foughtFor`, since Lingayen's army sat out January 1942 hunting beaten men
+while Manila waited for it.
 
 | Constant | Value | From |
 | --- | --- | --- |
@@ -833,7 +834,7 @@ are Wikipedia's for each battle, opened 22 December 2026. Six were used for the 
 | --- | --- | --- | --- | --- | --- | --- |
 | Attu | broken | 11.2 | 19 | 1.0 | 281 | check |
 | Betio | islet, prepared | 8.3 | 3.2 | 6.7 | 1,797 | fitted |
-| Biak | broken, prepared | not in 200 | 83 | never | 9,173 | check |
+| Biak | broken, prepared | 127.0 | 56 | never | 8,065 | check |
 | Buna | broken, prepared | 40.4 | 67 | 1.0 | 4,137 | fitted |
 | Eniwetok | islet | 7.0 | 6 | 5.7 | 896 | check |
 | Guam, 1944 | broken | 21.4 | 20 | 1.0 | 3,694 | check |
@@ -844,18 +845,27 @@ are Wikipedia's for each battle, opened 22 December 2026. Six were used for the 
 | Okinawa | broken, prepared | not in 200 | 82 | 3.7 | 162,639 | check |
 | Peleliu | broken, prepared | 58.2 | 73 | 1.0 | 10,252 | check |
 | Saipan | broken | 29.0 | 24 | 1.0 | 7,856 | fitted |
-| Tarakan, 1945 | broken | 9.3 | 52 | 1.0 | 196 | check |
+| Tarakan, 1945 | broken, prepared | 17.2 | 52 | 1.0 | 657 | check |
 | Tinian | open | 7.8 | 8.5 | 1.0 | 1,280 | fitted |
 | Tulagi | islet, prepared | 3.8 | 2.5 | 3.2 | 347 | check |
 
 What the check shows. Six of the ten checks come within a factor of two (Attu, Eniwetok, Guam, Makin, Peleliu and
 Tulagi). Four don't, and nothing was bent to hide it; the first of the fitted ones is off as well:
 
-- **Okinawa and Biak never end.** Works at three times their number and half the losses are too much for a garrison
-  nearly as large as the force attacking it: the attackers wear themselves out (163,000 at Okinawa against some 50,000
-  in history). Both were reinforced in history and here are not.
-- **Noemfoor and Tarakan are far too quick** (13 days for 60, 10 for 52). The recorded days are mostly hunting down a
+- **Okinawa never ends** and Biak takes twice as long. Works at three times their number and half the losses are too much
+  for a garrison nearly as large as the force attacking it: the attackers wear themselves out (163,000 at Okinawa against
+  some 50,000 in history). In the game every man of a garrison is in the line at once; at Okinawa most were in reserve or
+  in the south. Both landings were reinforced in history and here are not.
+- **Noemfoor and Tarakan are far too quick** (13 days for 60, 17 for 52). The recorded days are mostly hunting down a
   few hundred men in the jungle after the airfield was won, which the game has as one pace for the whole fight.
+- **No one thing explains the four** (looked into 23 December 2026). Counting a base as won when its port and field are
+  doesn't: Biak's strips took 26 days, and Okinawa's defence of the south was the fight. A law of losses that grows with
+  the square root of both sides' numbers was fitted to the same six and made them worse (a summed log error of 3.05 against
+  1.22), left Okinawa and Biak without an end, and gave Noemfoor 19 days and Tarakan 16. It was not kept.
+- **Two entries were mended from opened sources, not fitted** (23 December 2026). Biak's garrison had all 11,400 as
+  fighting men, where Wikipedia has 4,000 of them so; and it ends on day 56, the fall of the Ibdi Pocket, with some 4,000
+  still at large (Smith, *The Approach to the Philippines*, ch. XVI). As it stood it never ended, for 83. Tarakan's
+  garrison had works, by its Wikipedia article; without them it took 9.3 days.
 - **Betio takes nearly three times as long** as 76 hours: one pace serves every islet, and Kwajalein's four days pull
   the other way.
 

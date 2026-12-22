@@ -82,9 +82,15 @@ export function supportAgainst(base: BaseState, side: Side): number {
 }
 
 /**
+ * Whether a base is being fought for: the enemy is ashore there, and not only as a beaten garrison that has fallen back
+ * inland and holds. Those are hunted by men left behind for it, while the base works for whoever has it.
+ */
+export const foughtFor = (base: Pick<BaseState, 'ashore'>): boolean => base.ashore !== undefined && !(base.ashore.fellBack === true && !base.ashore.attacks)
+
+/**
  * Whether the enemy's men ashore are as strong as the garrison: then the base is a battlefield, its port and field
- * under fire and nothing done there. Fewer in the hills don't stop its work.
+ * under fire and nothing done there. Fewer don't stop its work, nor do a beaten garrison's in the hills until they attack.
  */
 export function pressed(data: GameData, base: BaseState): boolean {
-  return base.ashore !== undefined && strengthOf(data, base.ashore.troops) >= strengthOf(data, base.garrison)
+  return base.ashore !== undefined && foughtFor(base) && strengthOf(data, base.ashore.troops) >= strengthOf(data, base.garrison)
 }

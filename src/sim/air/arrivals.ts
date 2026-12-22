@@ -4,7 +4,7 @@ import { hasStrip } from '../land/fields.ts'
 import type { AirUnit } from '../data/schema.ts'
 import type { SimState, World } from '../state.ts'
 import { committed, fromWater } from './squadrons.ts'
-import { pressed } from '../land/targets.ts'
+import { foughtFor, pressed } from '../land/targets.ts'
 
 /**
  * Air units that come into the theatre during the war (`doc/simulation/air.md`, "Air units that arrive"). Each
@@ -57,7 +57,7 @@ function gather(state: SimState, world: World, unit: AirUnit): { count: number; 
     const base = 'baseId' in home ? state.bases.find(each => each.id === home.baseId) : undefined
     const first = data.scenarios[state.scenario ?? '']?.airGroups.find(group => group.squadrons.some(each => each.name === earlier.name))?.base
       ?? Object.values(data.airUnits).find(each => each.name === earlier.name)?.base
-    const given = base && base.id === first && base.side === side && !base.ashore ? Math.min(share, Math.max(0, full - committed(state, earlier))) : 0
+    const given = base && base.id === first && base.side === side && !foughtFor(base) ? Math.min(share, Math.max(0, full - committed(state, earlier))) : 0
     need -= share
     count -= share - given
     if (given < share) kept.push(earlier.name)

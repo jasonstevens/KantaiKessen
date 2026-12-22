@@ -1,5 +1,6 @@
 import { SECONDS_PER_DAY } from '../core/clock.ts'
 import { timeOfDate } from '../data/check.ts'
+import { foughtFor } from '../land/targets.ts'
 import { menOf } from '../logistics/supply.ts'
 import type { BaseState, SimState, World } from '../state.ts'
 import type { Side } from '../unit/taskForce.ts'
@@ -30,7 +31,7 @@ function plannedBase(state: SimState, world: World, unitId: string): string | un
 export function plannedFor(state: SimState, world: World, side: Side, baseId: string): Set<string> {
   const planned = new Set<string>()
   for (const base of state.bases) {
-    if (base.side !== side || base.id === baseId || base.ashore) continue
+    if (base.side !== side || base.id === baseId || foughtFor(base)) continue
     for (const troops of base.garrison) if (plannedBase(state, world, troops.unitId) === baseId) planned.add(troops.unitId)
   }
   return planned
@@ -41,7 +42,7 @@ export function dueToLeave(state: SimState, world: World, base: BaseState): numb
   let most = 0
   for (const troops of base.garrison) {
     const to = menOf(base.garrison) > troops.men ? plannedBase(state, world, troops.unitId) : undefined
-    if (to !== undefined && to !== base.id && state.bases.some(each => each.id === to && each.side === base.side && !each.ashore)) most = Math.max(most, troops.men)
+    if (to !== undefined && to !== base.id && state.bases.some(each => each.id === to && each.side === base.side && !foughtFor(each))) most = Math.max(most, troops.men)
   }
   return most
 }
@@ -98,13 +99,13 @@ function move(state: SimState, world: World, side: Side, from: BaseState, to: Ba
 export function dayOfMoves(state: SimState, world: World, side: Side): void {
   let sent = gather(state, world, side)
   for (const from of state.bases) {
-    if (from.side !== side || from.ashore || contestFor(state, side, from.id)) continue
+    if (from.side !== side || foughtFor(from) || contestFor(state, side, from.id)) continue
     for (const troops of [...from.garrison]) {
       if (sent >= TROOP_MOVES_A_DAY) return
       const to = state.bases.find(base => base.id === plannedBase(state, world, troops.unitId))
       // No base is left with nobody in it for the sake of the plan.
       if (menOf(from.garrison) <= troops.men) continue
-      if (!to || to === from || to.side !== side || to.ashore) continue
+      if (!to || to === from || to.side !== side || foughtFor(to)) continue
       if (move(state, world, side, from, to, troops.unitId)) sent++
     }
   }

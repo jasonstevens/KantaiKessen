@@ -17,8 +17,8 @@ import { yardsOff } from '../combat/shore.ts'
 import { RUNS_PER_HOUR } from '../logistics/unloading.ts'
 import { inBattle } from '../logistics/convoy.ts'
 import { lightAt } from '../world/sky.ts'
-import { lose, shellTroops, supportAgainst } from './targets.ts'
-import { PACE, PREPARED, SHELTERED, hasCountry, hasWorks } from './ground.ts'
+import { foughtFor, lose, shellTroops, supportAgainst } from './targets.ts'
+import { PACE, PREPARED, SHELTERED, coversBeaches, hasCountry, hasWorks } from './ground.ts'
 
 /**
  * Landings and the fight ashore (`doc/simulation/land.md`). Troops go ashore from a task force over hours; the
@@ -67,13 +67,13 @@ export function orderLanding(state: SimState, world: World, taskForce: TaskForce
   const base = state.bases.find(candidate => candidate.id === baseId)
   if (!record || !base) return 'No such base.'
   const own = base.side === taskForce.side
-  if (own && !base.ashore && record.port !== 'anchorage') return 'That base is yours: enter port to put troops ashore there.'
+  if (own && !foughtFor(base) && record.port !== 'anchorage') return 'That base is yours: enter port to put troops ashore there.'
   settleCargo(state, world.data, taskForce)
   const stores = (own || base.ashore?.side === taskForce.side) && (taskForce.cargo?.suppliesTons ?? 0) > 0
   if (!taskForce.cargo || (menOf(taskForce.cargo.troops) === 0 && !stores)) return 'The task force carries no troops.'
   if (distanceNmi(taskForce.position, record.position) > OFF_BASE_NMI) return `The task force must be within ${OFF_BASE_NMI} nautical miles of the base to land.`
   if (taskForce.landing?.base === baseId) return undefined
-  if (own && !base.ashore) {
+  if (own && !foughtFor(base)) {
     // On a quiet beach of its own it is the port's work and no assault (`logistics/unloading.ts`).
     if (taskForce.unloading?.base !== baseId) taskForce.unloading = { base: baseId }
     taskForce.route = []
@@ -174,6 +174,7 @@ export function hourOfLandings(state: SimState, world: World): void {
       if (cargo && cargo.oilTons <= 0 && cargo.suppliesTons <= 0 && cargo.troops.length === 0) delete taskForce.cargo
       continue
     }
+    if (base.side !== taskForce.side && !coversBeaches(record, base.side, state.time)) taskForce.offBeach = state.time
     const defended = base.side !== taskForce.side && menOf(base.garrison) > 0
     const reef = record.reef === true && defended
     let men = MEN_PER_HOUR

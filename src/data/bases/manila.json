@@ -23,8 +23,8 @@
   ],
   "port": "fleetBase",
   "ground": {
-    "kind": "broken",
-    "fix": "generated"
+    "kind": "open",
+    "fix": "recorded"
   },
   "unloading": {
     "over": "wharves",
@@ -105,7 +105,8 @@
     "W. F. Craven and J. L. Cate, The Army Air Forces in World War II, vol. 1, pp. 187 and 203 (https://www.ibiblio.org/hyperwar/AAF/I/AAF-I-5.html): Clark the only field near complete; Iba plotting aircraft some 75 miles off the coast.",
     "L. Morton, The Fall of the Philippines (US Army in World War II), p. 236 (https://www.ibiblio.org/hyperwar/USA/USA-P-PI/USA-P-PI-14.html): the Japanese in the city on 2 January 1942.",
     "R. R. Smith, Triumph in the Philippines (US Army in World War II), p. 306 (https://www.ibiblio.org/hyperwar/USA/USA-P-Triumph/USA-P-Triumph-16.html): resistance over on 3 March 1945.",
-    "Still from memory, with no source found: its oil (a round figure): UNSURE."
+    "Still from memory, with no source found: its oil (a round figure): UNSURE.",
+    "Ground: Wikipedia, \"Metro Manila\" (https://en.wikipedia.org/wiki/Metro_Manila), opened 23 December 2026: a flat, low coastal plain of alluvium facing Manila Bay."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 320 metres off, at the nearest open water. Its radar's range is the distance off shore at which Iba plotted the first raids (75 statute miles). Iba was destroyed on the first day, which the record has no field for. The number and surface of the fields' runways were not found: one each, as estimated. Corregidor and Subic Bay have files of their own."
 }

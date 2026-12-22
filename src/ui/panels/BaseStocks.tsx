@@ -154,7 +154,7 @@ export function BaseStocks({ part, base, side, flotillas, bases, time, onLandOrd
   return (
     part === 'garrison' ? (
       <section aria-label="Garrison">
-        {ashore && ashore.side !== side && <p className="warning">The enemy is ashore here, and the garrison is fighting.</p>}
+        {ashore && ashore.side !== side && (ashore.heldOut ? <p className="hint">The enemy's old garrison holds out inland. The port and the field are in use.</p> : <p className="warning">The enemy is ashore here, and the garrison is fighting.</p>)}
         {ashore?.side === side && <p className="hint">Our troops are ashore here: {men(ashore.men ?? 0)}.</p>}
         <LandFight base={base} side={side} onLandOrders={onLandOrders} />
         {base.believed.ashore && <p>The staff believes he has {men(base.believed.ashore.men)} ashore{learnt(base.believed.ashore, time)}.</p>}

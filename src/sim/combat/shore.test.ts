@@ -82,6 +82,27 @@ describe('coast guns against ships', () => {
     expect(hits('broken', false)).toBe(0)
   })
 
+  it('let men by to the open coast of a neighbour, and the ships that landed them away', () => {
+    const hits = (kind: 'islet' | 'open', { men = 1000, offBeach = false } = {}): number => {
+      const wake = world.data.bases['wake']!
+      const position = { lat: wake.position.lat + 0.35, lon: wake.position.lon }
+      const near = { ...world.data.bases['manila']!, position, ground: { kind, fix: 'recorded' as const } }
+      const there: World = { ...world, data: { ...world.data, bases: { ...world.data.bases, manila: near } } }
+      const { state, force } = off(3)
+      force.route = [position]
+      if (men > 0) force.cargo = { oilTons: 0, suppliesTons: 0, troops: [{ unitId: 'ija-sakaguchi-detachment-56th-infantry-group', men }], capacity: { oilTons: 0, suppliesTons: 0, troops: men } }
+      if (offBeach) force.offBeach = state.time
+      hourOfShoreWatch(state, there)
+      for (let minute = 0; minute < 30; minute++) minuteOfShore(state, there)
+      return hitsOn(state)
+    }
+    expect(hits('open')).toBe(0)
+    expect(hits('islet')).toBeGreaterThan(0)
+    // Warships with nobody to land are fired on, but not those that have just put men ashore along the coast.
+    expect(hits('open', { men: 0 })).toBeGreaterThan(0)
+    expect(hits('open', { men: 0, offBeach: true })).toBe(0)
+  })
+
   it('are not steamed under: a force ends its way where it means to lie', () => {
     const { force } = off(40)
     const at = world.data.bases['wake']!.position

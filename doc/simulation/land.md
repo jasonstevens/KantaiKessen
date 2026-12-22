@@ -119,6 +119,10 @@ falls where it was meant.
 - **The enemy ashore** stops a base's own work (its flying, yard, building, drafts and embarking) only while he is as
   strong there as its garrison. It was any man of his at all, which with men who fall back inland would have shut a base
   for months.
+- **A beaten garrison inland** that holds is no fight for the base (`foughtFor` in `src/sim/land/targets.ts`, 23 December
+  2026, Claude's call), however many they are: the port and field work, convoys come and go, and the staff sends on from it
+  every man but those it keeps to hunt them, half as many again as it believes they are worth. The day they attack, it is a
+  fight for the base again. Men taken away from an attack don't count as lost to it.
 
 ## Airfields
 

@@ -24,7 +24,13 @@
   "port": "harbour",
   "ground": {
     "kind": "broken",
-    "fix": "generated"
+    "prepared": [
+      {
+        "navy": "japan",
+        "from": "1945-02-01"
+      }
+    ],
+    "fix": "recorded"
   },
   "unloading": {
     "over": "lighters",
@@ -100,7 +106,8 @@
     "S. E. Morison, History of United States Naval Operations in World War II, vol. 3, and the Australian official history (G. Long, The Final Campaigns): the Japanese landing of 11 January 1942, the Dutch surrender on the 12th, and the Australian landing of 1 May 1945.",
     "Wikipedia, \"Battle of Tarakan (1942)\" (https://en.wikipedia.org/wiki/Battle_of_Tarakan_(1942)): the Dutch batteries and anti-aircraft guns; landed on on 11 January 1942, given up on the 12th.",
     "G. Long, The Final Campaigns (Australia in the War of 1939-1945, Army, vol. 7), chapter 17 (https://www.awm.gov.au/collection/C1417312), p. 410: four 3-inch coast guns and nine light anti-aircraft guns in 1945; the landing of 1 May 1945.",
-    "Still from memory, with no source found: the kind of port it was, its seaplane station and its oil (a round figure): UNSURE."
+    "Still from memory, with no source found: the kind of port it was, its seaplane station and its oil (a round figure): UNSURE.",
+    "Ground: Wikipedia, \"Battle of Tarakan (1945)\" (https://en.wikipedia.org/wiki/Battle_of_Tarakan_(1945)), opened 23 December 2026: steep and densely forested hills inland of the swamps. Its defenders spent the months before the invasion building defensive positions and laying mines; the day the works were ready is an estimate."
   ],
   "notes": "The three 75 mm guns at Peningki are entered as the American 3-inch, the nearest on file. The start of 1945 is my estimate for the Japanese guns."
 }

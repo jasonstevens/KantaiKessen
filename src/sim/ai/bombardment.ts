@@ -2,6 +2,7 @@ import { FIELD_OUT_EFFECT, orderBombardment, shareWorth } from '../combat/bombar
 import { gunsKnown } from '../combat/shore.ts'
 import { SECONDS_PER_DAY, type SimTime } from '../core/clock.ts'
 import type { ShipType } from '../data/schema.ts'
+import { foughtFor } from '../land/targets.ts'
 import { formTaskForce, stopShort } from '../logistics/convoy.ts'
 import { classOf, maxSpeedKnots } from '../logistics/fuel.ts'
 import { OFF_BASE_NMI, menOf } from '../logistics/supply.ts'
@@ -65,7 +66,7 @@ export function bombardTonight(state: SimState, world: World, contest: Contest):
   const risk = riskAt(state, world, side, field, 'landing')
   for (const { base: port, nmi } of basesNear(state, world, side, at)) {
     if (nmi > BOMBARD_FROM_NMI) break
-    if (port.ashore) continue
+    if (foughtFor(port)) continue
     const fit = fitShips(state, data, port.id, side, contest.base)
     const heavy = fit.filter(each => HEAVY.has(each.type) && (classOf(data, each.ship.id)?.machinery.maxSpeedKnots ?? 0) >= NIGHT_WORK_KNOTS)
       .map(each => ({ ship: each.ship, worth: shareWorth(data, each.ship.id, each.ship.rounds) }))
@@ -151,7 +152,7 @@ export function convoyForDawn(state: SimState, world: World, contest: Contest): 
   const { side } = contest
   const dawn = contest.convoyAt as SimTime
   const base = state.bases.find(each => each.id === contest.base)
-  const staging = state.bases.find(each => each.id === contest.staging && each.side === side && !each.ashore)
+  const staging = state.bases.find(each => each.id === contest.staging && each.side === side && !foughtFor(each))
   const [at, from] = [world.data.bases[contest.base]?.position, world.data.bases[contest.staging ?? '']?.position]
   const hours = at && from ? distanceNmi(at, from) * 1.1 / LANDING_KNOTS : Infinity
   if (!base || !staging || !at || state.time > dawn - (hours - 3) * 3600) {

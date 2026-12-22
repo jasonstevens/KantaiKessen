@@ -57,7 +57,10 @@ a judgement (my call), not a figure from a source, and is a named constant in th
   below half of what a port their size should hold, from the nearest base with more than four fifths of its own,
   in up to six of the largest suitable ships lying there, with up to two escorts if any are in port. A convoy
   unloads, comes home and is counted back in. The player's staff does this unless "Convoys" is unticked under "Left
-  to the staff"; the enemy's always does. A route from the player takes a convoy out of the staff's hands.
+  to the staff"; the enemy's always does. A route from the player takes a convoy out of the staff's hands. A base being
+  fought for is sent them too (23 December 2026), though none loads there: not while the enemy ashore is as strong as its
+  garrison, nor while his aircraft hold the day and its stores go in by night. Until then one man of the enemy's in the
+  hills was enough to stop every convoy to it.
 - **Fuelling at sea.** Ships in company with an oiler that has oil in her cargo tanks fuel from her at 150 tons an
   hour each, below 14 knots and out of action, once below 70% of their tanks. Japan and the United States could
   from the start; the other navies are given it from 1945 (from memory: UNSURE).

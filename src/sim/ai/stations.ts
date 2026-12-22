@@ -1,6 +1,7 @@
 import { WARSHIP_VALUE } from '../combat/submarine.ts'
 import { PORTS_OF, holderNavy } from '../data/ports.ts'
 import type { ShipType } from '../data/schema.ts'
+import { foughtFor } from '../land/targets.ts'
 import { formTaskForce } from '../logistics/convoy.ts'
 import { classOf } from '../logistics/fuel.ts'
 import type { BaseState, ShipState, SimState, World } from '../state.ts'
@@ -49,7 +50,7 @@ export function stationFor(state: SimState, world: World, side: Side, baseId: st
   let best: { base: BaseState; nmi: number } | undefined
   for (const base of state.bases) {
     const record = world.data.bases[base.id]
-    if (base.side !== side || !record || record.port === 'anchorage' || base.ashore || base.id === baseId || base.oilTons < STATION_OIL_TONS) continue
+    if (base.side !== side || !record || record.port === 'anchorage' || foughtFor(base) || base.id === baseId || base.oilTons < STATION_OIL_TONS) continue
     const nmi = distanceNmi(record.position, at)
     if (nmi > FAR_STATION_NMI || (best && nmi >= best.nmi) || underAir(state, world, side, record.position)) continue
     best = { base, nmi }
@@ -64,7 +65,7 @@ export function stagingFor(state: SimState, world: World, side: Side, baseId: st
   let best: { base: BaseState; nmi: number } | undefined
   for (const base of state.bases) {
     const record = world.data.bases[base.id]
-    if (base.side !== side || !record || base.ashore || base.id === baseId || base.oilTons < RUN_OIL_TONS) continue
+    if (base.side !== side || !record || foughtFor(base) || base.id === baseId || base.oilTons < RUN_OIL_TONS) continue
     const nmi = distanceNmi(record.position, at)
     if (nmi > RUN_REACH_NMI || (best && nmi >= best.nmi) || underAir(state, world, side, record.position)) continue
     best = { base, nmi }
@@ -126,7 +127,7 @@ export function dayOfStations(state: SimState, world: World, side: Side): void {
     if (contest.side !== side) continue
     // Only one that is fought ashore, or that the enemy is seen coming to: a landing yet to be made has its own cover.
     const base = state.bases.find(each => each.id === contest.base)
-    const fought = base?.ashore !== undefined || contest.role === 'defend' || contest.repulsed !== undefined
+    const fought = (base !== undefined && foughtFor(base)) || contest.role === 'defend' || contest.repulsed !== undefined
     const station = fought ? stationFor(state, world, side, contest.base) : undefined
     if (!station) {
       delete contest.station
@@ -168,7 +169,7 @@ export function dayOfStations(state: SimState, world: World, side: Side): void {
     const navy = holderNavy(record, state.time)
     const sources = state.bases.flatMap(base => {
       const from = data.bases[base.id]
-      return from && base.side === side && base.id !== portId && !base.ashore && !wanted.has(base.id) ? [{ base, nmi: distanceNmi(from.position, record.position) }] : []
+      return from && base.side === side && base.id !== portId && !foughtFor(base) && !wanted.has(base.id) ? [{ base, nmi: distanceNmi(from.position, record.position) }] : []
     }).sort((a, b) => a.nmi - b.nmi || a.base.id.localeCompare(b.base.id))
     for (const { base, nmi } of sources) {
       const fit = sparing(fitShips(state, data, base.id, side)).filter(({ ship }) => {
@@ -221,7 +222,7 @@ export function dayOfHeavies(state: SimState, world: World, side: Side): void {
     const near = basesNear(state, world, side, at)
     const port = near.find(({ base, nmi }) => {
       const record = data.bases[base.id]
-      return nmi <= BOMBARD_FROM_NMI && record !== undefined && record.port !== 'anchorage' && !base.ashore && base.oilTons >= HEAVY_OIL_TONS && !underAir(state, world, side, record.position)
+      return nmi <= BOMBARD_FROM_NMI && record !== undefined && record.port !== 'anchorage' && !foughtFor(base) && base.oilTons >= HEAVY_OIL_TONS && !underAir(state, world, side, record.position)
     })
     const record = port && data.bases[port.base.id]
     if (!port || !record) continue

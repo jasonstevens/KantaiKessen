@@ -12,7 +12,7 @@ import { lightAt } from '../world/sky.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { gunsOf } from './guns.ts'
 import { hourOfSupport } from './invasion.ts'
-import { burnStores, pressed, shellTroops, supportAgainst } from './targets.ts'
+import { burnStores, foughtFor, pressed, shellTroops, supportAgainst } from './targets.ts'
 
 const world = loadWorld()
 const opening = createWar(world, '1942-06-08', 1)
@@ -149,5 +149,20 @@ describe('the enemy ashore', () => {
     expect(pressed(world.data, base)).toBe(false)
     base.ashore.troops[0]!.men = 3000
     expect(pressed(world.data, base)).toBe(true)
+  })
+
+  it('who are a beaten garrison in the hills leave the base to its holder until they attack', () => {
+    const { state, base } = off(20)
+    expect(foughtFor(base)).toBe(false)
+    base.ashore = { side: 'allies', troops: [{ unitId: REGULARS, men: 9000 }], since: state.time, suppliesTons: 0, fellBack: true }
+    expect(foughtFor(base)).toBe(false)
+    expect(pressed(world.data, base)).toBe(false)
+    base.ashore.attacks = true
+    expect(foughtFor(base)).toBe(true)
+    expect(pressed(world.data, base)).toBe(true)
+    // A landing that holds its beach is a fight for the base all the same.
+    delete base.ashore.fellBack
+    delete base.ashore.attacks
+    expect(foughtFor(base)).toBe(true)
   })
 })

@@ -143,6 +143,8 @@ export interface TaskForce {
   submerged?: boolean
   /** Troops it has been ordered to land at an enemy base. */
   landing?: { base: string }
+  /** When it last put men or stores ashore on a beach the enemy's guns there don't cover (`combat/shore.ts`). */
+  offBeach?: number
   /** Lying off one of its own side's ports while its cargo goes ashore (`logistics/unloading.ts`), and whether it goes in once it is empty. */
   unloading?: { base: string; enters?: true }
   /** Bombarding the field at an enemy base it lies off (`combat/bombard.ts`). */

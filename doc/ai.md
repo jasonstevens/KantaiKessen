@@ -207,7 +207,9 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
   men on a base attack or hold. They attack with half as many men again as they believe they face, and on the day they
   land whatever they believe; they break off when 12% of those the attack began with are lost (a quarter until 22 December 2026). Those who have
   held for three weeks with no supplies, at under a third of what they face, are given up (`takeOff`). A landing goes in
-  again to a base where the side's men are ashore and too few.
+  again to a base where the side's men are ashore and too few. Wherever this page says a base with the enemy ashore, or
+  being fought for, a beaten garrison that only holds out inland isn't meant (`simulation/land.md`, "Fire on a base"): the
+  staff keeps men there to hunt it and sends the rest on.
 - **Each day** (`dayOfTheatre`), in this order:
   - A force lying stopped at sea with nothing to do is brought in (for the player's side, only one they have handed
     over): to the nearest port with 10,000 tons of oil that is 800 miles from the enemy's airfields and 1,000 from his

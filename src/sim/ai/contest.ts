@@ -5,6 +5,7 @@ import { SECONDS_PER_DAY, type SimTime } from '../core/clock.ts'
 import type { ShipType } from '../data/schema.ts'
 import type { Contact } from '../detect/contacts.ts'
 import { tell } from '../detect/messages.ts'
+import { foughtFor } from '../land/targets.ts'
 import { formTaskForce, sailTo } from '../logistics/convoy.ts'
 import { classOf, maxSpeedKnots, rangeNmi, shipsById } from '../logistics/fuel.ts'
 import { menOf } from '../logistics/supply.ts'
@@ -141,7 +142,7 @@ export function dayOfContests(state: SimState, world: World): void {
         if (mine || ashore || !aimed.has(base.id)) delete contest.first
       }
       const live = mine
-        ? base.ashore !== undefined || seenComing.has(base.id) || nightsLately(state, side, base.id).length >= HABIT_NIGHTS
+        ? foughtFor(base) || seenComing.has(base.id) || nightsLately(state, side, base.id).length >= HABIT_NIGHTS
         : ashore || landed.has(base.id) || contest?.first !== undefined || (contest?.repulsed !== undefined && state.time - contest.repulsed < KEEP_TRYING_SECONDS && aimed.has(base.id))
       if (!live) continue
       if (contest) contest.live = state.time
@@ -352,7 +353,7 @@ function sendBarrier(state: SimState, world: World, side: Side, base: BaseState,
   const ports = state.bases.flatMap(port => {
     const record = data.bases[port.id]
     const nmi = record ? distanceNmi(record.position, at) : Infinity
-    return record && port.side === side && port.id !== base.id && !port.ashore && nmi <= STATION_FROM_NMI ? [{ port, nmi, from: record.position }] : []
+    return record && port.side === side && port.id !== base.id && !foughtFor(port) && nmi <= STATION_FROM_NMI ? [{ port, nmi, from: record.position }] : []
   }).sort((a, b) => Number(b.port.id === station) - Number(a.port.id === station) || a.nmi - b.nmi || a.port.id.localeCompare(b.port.id))
   const risk = riskAt(state, world, side, base, 'landing')
   for (const { port, nmi: straight, from } of ports) {

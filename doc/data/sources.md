@@ -1171,8 +1171,8 @@ general rule.
 
 ### The ground of a base (22 December 2026)
 
-Every base has a `ground` (`doc/bases-design.md`, 5.5). For 82 it is from the Wikipedia article of the battle fought
-there or of the island, opened 22 December 2026 and named in the file with what it says. The other 154 are generated
+Every base has a `ground` (`doc/bases-design.md`, 5.5). For 86 it is from the Wikipedia article of the battle fought
+there or of the island, opened 22 or 23 December 2026 and named in the file with what it says. The other 150 are generated
 from the land mask by `scripts/buildGround.ts`. Works prepared there are only ever from a source; most pages don't give
 the day they were ready, so that day is an estimate and each file says so.
 

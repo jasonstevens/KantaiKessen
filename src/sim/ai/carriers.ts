@@ -6,6 +6,7 @@ import { runOn } from '../air/aim.ts'
 import { navyAt } from '../data/check.ts'
 import type { Navy, ShipType } from '../data/schema.ts'
 import type { Contact } from '../detect/contacts.ts'
+import { foughtFor } from '../land/targets.ts'
 import { formTaskForce, sailTo } from '../logistics/convoy.ts'
 import { classOf, shipsById } from '../logistics/fuel.ts'
 import { SECONDS_PER_DAY } from '../logistics/supply.ts'
@@ -222,7 +223,7 @@ function seek(state: SimState, world: World, side: Side, flies: Set<string>): vo
 function refuge(state: SimState, world: World, side: Side, from: Position, fields: Position[]): BaseState | undefined {
   for (const { base, nmi } of basesNear(state, world, side, from)) {
     const record = world.data.bases[base.id]
-    if (nmi < REFUGE_NMI || !record || record.port === 'anchorage' || base.ashore) continue
+    if (nmi < REFUGE_NMI || !record || record.port === 'anchorage' || foughtFor(base)) continue
     if (fields.every(field => distanceNmi(field, record.position) >= SAFE_NMI)) return base
   }
   return undefined
@@ -233,7 +234,7 @@ function contest(state: SimState, world: World, side: Side, flies: Set<string>):
   const data = world.data
   const contested = new Set(state.taskForces.flatMap(taskForce => (taskForce.side === side && taskForce.mission?.kind === 'hunt' && taskForce.mission.base !== undefined ? [taskForce.mission.base] : [])))
   const wanted = new Set<string>()
-  for (const base of state.bases) if (base.side === side && base.ashore) wanted.add(base.id)
+  for (const base of state.bases) if (base.side === side && foughtFor(base)) wanted.add(base.id)
   // A landing the codebreakers have given warning of is met before it is sighted.
   const warned = state.drawOut?.known && state.time - state.drawOut.time <= WARNING_SECONDS ? state.bases.find(base => base.id === state.drawOut?.base) : undefined
   if (warned?.side === side) wanted.add(warned.id)
@@ -251,7 +252,7 @@ function contest(state: SimState, world: World, side: Side, flies: Set<string>):
     // With warning there is time to bring the carriers from across the ocean, as they were brought back for Midway;
     // they fall back on the fleet base nearest the place, and every port's carriers come.
     const early = warned?.id === id
-    const rear = early ? basesNear(state, world, side, at).find(each => each.base.id !== id && data.bases[each.base.id]?.port === 'fleetBase' && !each.base.ashore)?.base.id : undefined
+    const rear = early ? basesNear(state, world, side, at).find(each => each.base.id !== id && data.bases[each.base.id]?.port === 'fleetBase' && !foughtFor(each.base))?.base.id : undefined
     // The base's own carriers first: a base with the enemy ashore is not among those near it.
     const here = state.bases.find(base => base.id === id)
     const from = [...(here ? [{ base: here, nmi: 0 }] : []), ...basesNear(state, world, side, at).filter(each => each.base.id !== id)]
@@ -298,7 +299,7 @@ function station(state: SimState, world: World, side: Side, flies: Set<string>):
       events.push({ at: record.position, weight: 1 })
       if (base.side !== side) lost.push(record.position)
     }
-    if (base.side === side && base.ashore) events.push({ at: record.position, weight: 3 })
+    if (base.side === side && foughtFor(base)) events.push({ at: record.position, weight: 3 })
   }
   for (const { base, due } of aims(state, world, side)) {
     const record = data.bases[base.id]
@@ -319,7 +320,7 @@ function station(state: SimState, world: World, side: Side, flies: Set<string>):
   const ports: { base: BaseState; at: Position; fleetBase: boolean; safe: boolean; heat: number; navy: Navy | undefined }[] = []
   for (const base of state.bases) {
     const record = data.bases[base.id]
-    if (base.side !== side || !record || record.port === 'anchorage' || base.ashore) continue
+    if (base.side !== side || !record || record.port === 'anchorage' || foughtFor(base)) continue
     const here = base.oilTons >= STATION_OIL_TONS ? Math.min(MOST_HEAT, heat(record.position)) * (record.port === 'fleetBase' ? FLEET_BASE_WORTH : 1) : 0
     ports.push({ base, at: record.position, fleetBase: record.port === 'fleetBase', safe: safe(record.position), heat: here, navy: navyAt(record, side, state.time) })
   }

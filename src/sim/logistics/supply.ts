@@ -4,6 +4,7 @@ import type { Aircraft, Base, GameData, Navy } from '../data/schema.ts'
 import { tell } from '../detect/messages.ts'
 import { dayOfFields, openFields } from '../land/fields.ts'
 import { dayOfGuns } from '../land/guns.ts'
+import { foughtFor } from '../land/targets.ts'
 import type { BaseState, ShipState, SimState, Troops, World } from '../state.ts'
 import type { Cargo, Side, TaskForce } from '../unit/taskForce.ts'
 import { distanceNmi } from '../world/geometry.ts'
@@ -235,7 +236,7 @@ function gather(state: SimState, data: GameData, unitId: string): { men: number;
     }
     for (const base of state.bases) {
       if (base.side === side) {
-        count(base.garrison, base.id === first?.base && !base.ashore)
+        count(base.garrison, base.id === first?.base && !foughtFor(base))
         base.garrison = base.garrison.filter(each => each.men > 0)
       } else if (base.ashore) count(base.ashore.troops, false)
     }

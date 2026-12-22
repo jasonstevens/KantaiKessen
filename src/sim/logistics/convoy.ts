@@ -15,7 +15,7 @@ import { OFF_BASE_NMI, capacityOf, keptFor, dock, joinCargo, menOf, settleCargo,
 import { shipRecord } from '../data/ships.ts'
 import { heldByDisabled } from '../combat/disabled.ts'
 import { markSubmarines } from '../combat/submarine.ts'
-import { pressed } from '../land/targets.ts'
+import { foughtFor, pressed } from '../land/targets.ts'
 
 /**
  * Task forces as they leave and enter port with merchant ships and cargo, and the convoys each side's staff runs
@@ -140,6 +140,8 @@ export function formTaskForce(state: SimState, world: World, side: Side, baseId:
   if (oilTons > 0 || suppliesTons > 0 || men > 0) {
     base.oilTons -= oilTons
     base.suppliesTons -= suppliesTons
+    // What an attack ashore began with is less those taken away from it: they are no loss.
+    if (base.defence?.began !== undefined) base.defence.began *= 1 - men / Math.max(1, menOf(base.garrison))
     base.garrison = base.garrison.filter(each => !units.includes(each))
     taskForce.cargo = { oilTons, suppliesTons, troops: units.map(unit => ({ ...(unit as NonNullable<typeof unit>) })), capacity }
   }
@@ -305,14 +307,16 @@ export function staffRunsConvoys(state: SimState, side: Side): boolean {
 export function dayOfConvoys(state: SimState, world: World): void {
   for (const side of ['allies', 'japan'] as const) {
     if (!staffRunsConvoys(state, side)) continue
-    const bases = state.bases.filter(base => base.side === side && !base.ashore)
+    const bases = state.bases.filter(base => base.side === side && !foughtFor(base))
+    // One being fought for has nothing to spare and is still supplied, unless its beaches are under fire or the enemy's aircraft hold the day there and its stores go in by night.
+    const supplied = state.bases.filter(base => base.side === side && !pressed(world.data, base) && !(foughtFor(base) && state.contests.some(contest => contest.side === side && contest.base === base.id && contest.runs)))
     for (const kind of ['oil', 'supplies'] as const) {
       const coming = new Map<string, number>()
       for (const taskForce of state.taskForces) {
         if (taskForce.side !== side || !taskForce.convoy || taskForce.convoy.back || !taskForce.cargo) continue
         coming.set(taskForce.convoy.to, (coming.get(taskForce.convoy.to) ?? 0) + (kind === 'oil' ? taskForce.cargo.oilTons : taskForce.cargo.suppliesTons))
       }
-      const short = bases
+      const short = supplied
         .map(base => ({ base, want: wanted(state, world, base, kind), have: stockOf(base, kind) + (coming.get(base.id) ?? 0) }))
         .filter(each => each.have < each.want * ASK_BELOW && (world.data.bases[each.base.id]?.port !== 'anchorage' || keptFor(state, each.base) > 0))
         .sort((a, b) => a.have / a.want - b.have / b.want)

@@ -47,7 +47,7 @@ import { MAX_SPEED_KNOTS, type Side, type TaskForce } from './unit/taskForce.ts'
 import { type Position, distanceNmi } from './world/geometry.ts'
 import { type LightLevel, lightAt } from './world/sky.ts'
 import { type Weather, weatherAt } from './world/weather.ts'
-import type { BaseTarget, ShoreTarget } from './land/targets.ts'
+import { type BaseTarget, type ShoreTarget, foughtFor } from './land/targets.ts'
 import { hoursToUnload } from './logistics/unloading.ts'
 
 /**
@@ -658,6 +658,8 @@ export interface BaseView {
     /** Whether the men ashore are attacking, and whether the garrison is. */
     attacks: boolean
     sallies: boolean
+    /** Only a beaten garrison that has fallen back inland and holds: the base works. */
+    heldOut: boolean
     /** The player's order to their own men there: to attack, to hold, or left to the staff. */
     ordered: boolean | null
   }
@@ -1246,6 +1248,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
             ...(base.ashore.side === side && { men: menOf(base.ashore.troops) }),
             attacks: base.ashore.attacks === true,
             sallies: base.defence?.attacks === true,
+            heldOut: !foughtFor(base),
             ordered: (base.side === side ? base.defence : base.ashore.side === side ? base.ashore : undefined)?.ordered ?? null,
           },
         }),
