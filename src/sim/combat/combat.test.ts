@@ -492,9 +492,10 @@ describe('the other surface benches', () => {
   }, 90000)
 
   it('Tassafaronga: destroyers breaking off fire their torpedoes, and they hit', () => {
-    const { allies, japan } = spread('tassafaronga', 6)
+    // Twenty seeds: six fall either side of the 44 torpedoes on record by chance alone.
+    const { allies, japan } = spread('tassafaronga', 20)
     expect(japan.torpedoes).toBeGreaterThan(40)
     expect(allies.torpedoHits).toBeGreaterThan(2)
     expect(japan.lost).toBeLessThan(3)
-  }, 60000)
+  }, 90000)
 })
