@@ -5,6 +5,7 @@ import type { SimState } from '../state.ts'
 import { advanceSeconds } from '../step.ts'
 import type { Side } from '../unit/taskForce.ts'
 import { type Position, bearingDegrees, destination, distanceNmi } from '../world/geometry.ts'
+import { lightAt } from '../world/sky.ts'
 import { fixWeather } from '../world/weather.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { AIR_BENCHES, type AirBench, airBenchState } from './airBench.ts'
@@ -207,6 +208,46 @@ describe('a scout that finds the enemy', () => {
     }
     expect(alive).toBeGreaterThan(100)
     expect(alive).toBeLessThan(190)
+  })
+})
+
+describe('a search in two phases', () => {
+  /** Santa Cruz's Japanese carriers, their cruisers' floatplanes with them, from midnight on a night of the year given until an hour after dawn. */
+  function night(year: number): { state: SimState; planned: { flight: Flight; time: number; light: string }[] } {
+    const santaCruz = bench('santaCruz')
+    const state = airBenchState(world, 1, { ...santaCruz, known: [], opening: [], time: timeFromGmt(year, 10, 25, 13, 0) })
+    const force = state.taskForces.find(taskForce => taskForce.name === 'Carrier Group')!
+    const planned: { flight: Flight; time: number; light: string }[] = []
+    for (let minute = 0; minute < 8 * 60; minute++) {
+      advanceSeconds(state, world, 60)
+      for (const flight of state.flights) {
+        if (flight.side !== 'japan' || !flight.search || !('shipId' in flight.home) || !force.shipIds.includes(flight.home.shipId) || planned.some(each => each.flight.id === flight.id)) continue
+        planned.push({ flight, time: state.time, light: lightAt(state.time, force.position).level })
+      }
+    }
+    return { state, planned }
+  }
+
+  it('sends floatplanes in the dark, to be at the end of their lines as the light comes, and the whole again at first light', () => {
+    const { state, planned } = night(1943)
+    const early = planned.filter(each => each.light === 'night')
+    const dawn = planned.filter(each => each.light !== 'night')
+    expect(early.length).toBeGreaterThan(0)
+    expect(dawn.length).toBeGreaterThan(0)
+    expect(new Set(early.map(each => roleOf(state, each.flight)))).toEqual(new Set(['floatplane']))
+    const force = state.taskForces.find(taskForce => taskForce.name === 'Carrier Group')!
+    for (const { flight, time } of early) {
+      const knots = world.data.aircraft[squadronOf(state, flight.parts[0]!.squadronId)!.aircraft]!.cruiseKnots
+      const there = time + 900 + ((flight.search?.rangeNmi ?? 0) / knots) * 3600
+      expect(lightAt(there, force.position).level).not.toBe('night')
+      expect(lightAt(there - 3600, force.position).level).toBe('night')
+    }
+    // Down the lines the dawn's search flies as well.
+    for (const line of linesOf(early.map(each => each.flight))) expect(Math.min(...linesOf(dawn.map(each => each.flight)).map(other => off(line, other)))).toBeLessThan(12)
+  })
+
+  it('is flown once, at first light, before May 1943', () => {
+    expect(night(1942).planned.filter(each => each.light === 'night')).toHaveLength(0)
   })
 })
 

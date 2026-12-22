@@ -12,7 +12,7 @@ import { type HomeInfo, type Ready, airOrderOf, chance, flightCount, homeFields,
 import { holdStrike, planStrike } from './planStrike.ts'
 import { practiceFor } from './practice.ts'
 import { type Held, isHeld, takeHeld } from './readiness.ts'
-import { type SearchGroup, gatherSearches, localDays, planSearch, searchDue } from './search.ts'
+import { type SearchGroup, gatherSearches, localDays, planDarkPhase, planSearch, searchDue } from './search.ts'
 import type { Flight, FlightPart, Home, Squadron } from './types.ts'
 
 /** Lookouts make out aircraft this far off at night. */
@@ -383,6 +383,7 @@ function keepHeld(state: SimState, world: World, home: Home, info: HomeInfo, squ
 export function airStaff(state: SimState, world: World): void {
   const byHome = squadronsByHome(state)
   const byForce = new Map<string, SearchGroup>()
+  const byNight = new Map<string, SearchGroup>()
   const threatened: { home: Home; info: HomeInfo; squadrons: Squadron[] }[] = []
   const contacts: Record<Side, Contact[]> = { allies: [], japan: [] }
   for (const contact of state.contacts) contacts[contact.side].push(contact)
@@ -406,12 +407,18 @@ export function airStaff(state: SimState, world: World): void {
     if (near) threatened.push({ home, info, squadrons })
     else standDown(state, home, light.level !== 'day')
     if (light.level !== 'day') setCap(state, home, 0)
-    if (light.level === 'night') continue
+    if (light.level === 'night' && info.kind === 'base') continue
+    const byGroup = light.level === 'night' ? byNight : byForce
     const key = info.kind === 'base' ? `search:base:${info.base.id}` : `search:tf:${info.taskForce?.id}`
-    const group = byForce.get(key) ?? { keys: [key], at: info.position, carriers: false, homes: [] }
+    const group = byGroup.get(key) ?? { keys: [key], at: info.position, carriers: false, homes: [] }
     group.homes.push({ home, info, squadrons })
     if (info.kind === 'carrier') group.carriers = true
-    byForce.set(key, group)
+    byGroup.set(key, group)
+  }
+  // By night all a search can do is the first of two phases, where its navy flies one.
+  for (const group of gatherSearches([...byNight.values()])) {
+    const side = (group.homes[0] as { info: HomeInfo }).info.side
+    if (group.carriers) planDarkPhase(state, world, group, contacts[side], presence[side === 'allies' ? 'japan' : 'allies'])
   }
   const stoodDown: Held[] = []
   for (const group of gatherSearches([...byForce.values()])) {

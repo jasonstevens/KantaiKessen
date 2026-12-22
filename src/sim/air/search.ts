@@ -87,8 +87,10 @@ export function searchDue(state: SimState, group: SearchGroup, enemy: readonly P
   const { level } = lightAt(state.time, at)
   // One force's search does for those near it.
   if (group.keys.some(key => state.airDays[key] === day) || (afternoon ? level !== 'day' : level === 'night') || sunAltitude(state.time + (afternoon ? 4 : 6) * 3600, at) <= 0) return false
-  return enemy.some(position => Math.abs(position.lat - at.lat) < 25 && distanceNmi(position, at) < SEARCH_FRONT_NMI)
+  return enemyNear(at, enemy)
 }
+
+const enemyNear = (at: Position, enemy: readonly Position[]): boolean => enemy.some(position => Math.abs(position.lat - at.lat) < 25 && distanceNmi(position, at) < SEARCH_FRONT_NMI)
 
 /** Flies a group's search. */
 export function planSearch(state: SimState, world: World, group: SearchGroup, contacts: readonly Contact[]): void {
@@ -205,14 +207,21 @@ function scoutsOf(state: SimState, world: World, group: SearchGroup, practice: A
   return { full, short }
 }
 
+interface Plan {
+  search: AirPractice['search']
+  from: number
+  to: number
+  apart: number
+  lines: Line[]
+}
+
 /**
  * A carrier force's search by its navy's practice on the day: so many lines over a sector laid about its axis, the
- * longest-legged aircraft on the lines nearest the axis. True if any went.
+ * longest-legged aircraft on the lines nearest the axis.
  */
-function carrierSearch(state: SimState, world: World, group: SearchGroup, contacts: readonly Contact[]): boolean {
-  const first = group.homes.filter(each => each.info.kind === 'carrier').toSorted((a, b) => homeKey(a.home).localeCompare(homeKey(b.home)))[0]
-  if (!first) return false
-  const practice = practiceFor(state, world, first.home)
+function linesOf(state: SimState, world: World, group: SearchGroup, contacts: readonly Contact[]): Plan | undefined {
+  const practice = carrierPractice(state, world, group)
+  if (!practice) return undefined
   const { search } = practice
   const axis = searchAxis(state, group, contacts)
   const sector = axis.report ? search.sectorWithReport : search.sectorWithout
@@ -220,7 +229,7 @@ function carrierSearch(state: SimState, world: World, group: SearchGroup, contac
   const homes = group.homes.toSorted((a, b) => homeKey(a.home).localeCompare(homeKey(b.home)))
   const { full, short } = scoutsOf(state, world, { ...group, homes }, practice, wanted)
   const scouts = [...full.toSorted((a, b) => b.ready.aircraft.radiusNmi - a.ready.aircraft.radiusNmi), ...short].slice(0, wanted)
-  if (scouts.length === 0) return false
+  if (scouts.length === 0) return undefined
   // With too few aircraft for its lines, the same sector is searched on fewer, further apart.
   const apart = sector / scouts.length
   const from = (axis.bearing - sector / 2 + 720) % 360
@@ -231,7 +240,59 @@ function carrierSearch(state: SimState, world: World, group: SearchGroup, contac
     const scout = scouts[index] as (typeof scouts)[number]
     return { bearing, ...scout, rangeNmi: Math.min(search.rangeNmi, scout.ready.aircraft.radiusNmi) }
   })
-  // One flight for each squadron: its lines leave the deck together.
+  return { search, from, to, apart, lines }
+}
+
+/** The practice a carrier force searches by: its first carrier's navy's. */
+function carrierPractice(state: SimState, world: World, group: SearchGroup): AirPractice | undefined {
+  const first = group.homes.filter(each => each.info.kind === 'carrier').toSorted((a, b) => homeKey(a.home).localeCompare(homeKey(b.home)))[0]
+  return first && practiceFor(state, world, first.home)
+}
+
+/** Flies a carrier force's search at first light. True if any went. */
+function carrierSearch(state: SimState, world: World, group: SearchGroup, contacts: readonly Contact[]): boolean {
+  const plan = linesOf(state, world, group, contacts)
+  if (plan) flyLines(state, world, plan)
+  return plan !== undefined
+}
+
+/** A catapult takes this long to arm and get its aircraft away, allowed for in the dark (judgement). */
+const DARK_START_SECONDS = 900
+
+/**
+ * The first of a search in two phases, where the navy flies one (Japan from May 1943): down each line whose aircraft
+ * can leave in the dark, off a catapult, one goes early enough to be at its end as the light comes. It sees its way
+ * home by day; what it passed in the dark the second, at first light, looks over (`planSearch`). A line only a deck's
+ * aircraft can fly is flown once. No more than half of a ship's floatplanes go, so that there is a second for each.
+ */
+export function planDarkPhase(state: SimState, world: World, group: SearchGroup, contacts: readonly Contact[], enemy: readonly Position[]): void {
+  if (carrierPractice(state, world, group)?.search.phases !== 2 || !enemyNear(group.at, enemy)) return
+  const plan = linesOf(state, world, group, contacts)
+  if (!plan) return
+  // What each squadron had ready: what its lines took, and what they left of it.
+  const had = new Map<number, number>()
+  for (const { ready, count } of plan.lines) had.set(ready.squadron.id, (had.get(ready.squadron.id) ?? ready.count) + count)
+  const taken = new Map<number, number>()
+  const early = plan.lines.filter(line => {
+    if (line.ready.aircraft.role !== 'floatplane') return false
+    const gone = (taken.get(line.ready.squadron.id) ?? 0) + line.count
+    if (gone > (had.get(line.ready.squadron.id) as number) / 2) return false
+    taken.set(line.ready.squadron.id, gone)
+    return true
+  })
+  if (early.length === 0) return
+  const out = Math.max(...early.map(line => line.rangeNmi / line.ready.aircraft.cruiseKnots)) * 3600
+  const there = state.time + DARK_START_SECONDS + out
+  // Dawn is the light it is to meet, not the evening's.
+  if (lightAt(there, group.at).level === 'night' || sunAltitude(there + 600, group.at) <= sunAltitude(there, group.at)) return
+  const day = Math.floor(localDays(there, group.at.lon))
+  if (group.keys.some(key => state.airDays[`dark:${key}`] === day)) return
+  flyLines(state, world, { ...plan, lines: early })
+  for (const key of group.keys) state.airDays[`dark:${key}`] = day
+}
+
+/** Sends the lines of a search off, one flight for each squadron: its lines leave the deck together. */
+function flyLines(state: SimState, world: World, { search, from, to, apart, lines }: Plan): void {
   const bySquadron = new Map<number, Line[]>()
   for (const line of lines) bySquadron.set(line.ready.squadron.id, [...(bySquadron.get(line.ready.squadron.id) ?? []), line])
   for (const flown of bySquadron.values()) {
@@ -246,5 +307,4 @@ function carrierSearch(state: SimState, world: World, group: SearchGroup, contac
       staff: true,
     })
   }
-  return true
 }
