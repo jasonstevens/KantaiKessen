@@ -86,6 +86,11 @@ export function tear(damage: ShipDamage, a: number, b: number, m2: number): void
   damage.torn[key] = (damage.torn[key] ?? 0) + m2
 }
 
+/** How much of the bulkhead or deck between two spaces is torn open. */
+export function tornBetween(damage: ShipDamage, a: number, b: number): number {
+  return damage.torn[pair(a, b)] ?? 0
+}
+
 /** A space's neighbours below the waterline, in the order the parties see to its boundaries with them. */
 const holdsBeside = (model: ShipModel, c: Compartment): number[] => c.neighbours.filter(n => (model.compartments[n] as Compartment).level === 'hold')
 
@@ -207,7 +212,10 @@ export function flow(context: Context, ship: ShipState, model: ShipModel, damage
 function pass(model: ShipModel, damage: ShipDamage, a: Compartment, b: Compartment, deckShare: Map<number, number>, seconds: number): void {
   const [fullA, fullB] = [fraction(model, damage, a.index), fraction(model, damage, b.index)]
   if (fullA === 0 && fullB === 0) return
-  let area = (damage.doors?.open ? DOORS_M2 : 0) + (damage.leak[a.index] as number) + (damage.leak[b.index] as number) + (damage.torn[pair(a.index, b.index)] ?? 0)
+  // What splinters have made of the decks and bulkheads over an armoured deck, they haven't made of it.
+  const kept = a.level !== b.level && model.armouredDeck && a.section >= model.citadel[0] && a.section <= model.citadel[1]
+  const leaks = (c: Compartment): number => (kept && c.level === 'deck' ? 0 : (damage.leak[c.index] as number))
+  let area = (damage.doors?.open ? DOORS_M2 : 0) + leaks(a) + leaks(b) + (damage.torn[pair(a.index, b.index)] ?? 0)
   if (a.level === b.level) {
     const [from, to, fullFrom, fullTo] = fullA > fullB ? [a, b, fullA, fullB] : [b, a, fullB, fullA]
     if (a.level === 'hold' && fullFrom > 0.5 && !damage.deliberate.includes(from.index) && !bounded(model, damage, from, to.index)) area += SEEP_M2

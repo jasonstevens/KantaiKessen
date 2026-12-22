@@ -53,6 +53,8 @@ function strike(state: SimState, world: World, ship: ShipState, item: DamageCase
   const model = modelOf(world.data, ship.id)?.model
   if (item.before?.fuel && model) ensureDamage(ship, model).fuel ??= { state: item.before.fuel, vapour: 0 }
   const from = event.from ?? (random() < 0.5 ? 'port' : 'starboard')
+  const before = item.before ?? {}
+  const readiness = { fireLoad: before.fireLoad ?? 0, armed: before.armed ?? 0, loose: 0, fuelling: before.fuel === 'inUse' }
   if (event.kind === 'shells') {
     const table = world.data.rangeTables[event.weapon]
     const line = table && tableAt(table, event.rangeYards ?? 6000)
@@ -63,7 +65,7 @@ function strike(state: SimState, world: World, ship: ShipState, item: DamageCase
   if (event.kind === 'torpedo' || event.kind === 'mine') {
     const warheadKg = kilograms(event.weapon) ?? torpedoOf(world, event.weapon)
     if (warheadKg === undefined) throw new Error(`${item.id}: no torpedo "${event.weapon}".`)
-    applyTorpedoHit(context, ship, { along: event.along ?? 0.1 + 0.8 * random(), from, warheadKg, ...(event.kind === 'mine' && { mine: true as const }) })
+    applyTorpedoHit(context, ship, { along: event.along ?? 0.1 + 0.8 * random(), from, readiness, warheadKg, ...(event.kind === 'mine' && { mine: true as const }) })
     return
   }
   const bombKg = kilograms(event.weapon)
@@ -73,8 +75,6 @@ function strike(state: SimState, world: World, ship: ShipState, item: DamageCase
     applyNearMiss(context, ship, bombKg, along, from, event.metresOff)
     return
   }
-  const before = item.before ?? {}
-  const readiness = { fireLoad: before.fireLoad ?? 0, armed: before.armed ?? 0, loose: 0, fuelling: before.fuel === 'inUse' }
   applyBombHit(context, ship, { bombKg, along, level: false, aircraft: readiness.fireLoad, readiness, warned: before.fuel === 'purged' })
 }
 

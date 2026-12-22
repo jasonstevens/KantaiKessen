@@ -160,8 +160,8 @@ export interface ShipDamage {
   girder: { atM: number; loss: number; holeM: number }[]
   /** The end she has lost, and the section it is gone from. */
   ends?: { bow?: number; stern?: number }
-  /** How her petrol for aircraft stood when she was first hit; since when it has leaked from her tanks, and how full of its vapour she is, 0 to 1; and whether it has burnt or exploded. */
-  fuel?: { state: 'inUse' | 'purged' | 'secured'; leakingSince?: SimTime; vapour: number; spent?: true }
+  /** How her petrol for aircraft stood when she was first hit; since when it has leaked from her tanks, and how full of its vapour she is, 0 to 1; whether it has burnt or exploded; and the compartment of the tanks that leak. */
+  fuel?: { state: 'inUse' | 'purged' | 'secured'; leakingSince?: SimTime; vapour: number; spent?: true; tanks?: number }
   /** Armed aircraft, and weapons lying loose, where a hangar fire can reach them. */
   ordnance?: number
   /** When one last went off. */

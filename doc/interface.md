@@ -886,8 +886,10 @@ have data to do that well".
 - **Messages:** a lost end, a petrol explosion and a salvage party left aboard are told to her own side as "Ship
   badly damaged" (`damageReport`), urgent like a hit.
 - **"Larger view"** opens a sheet over the chart (my call, over a full screen: the chart and her panel stay in
-  sight): all seven figures as tiles, the two plans large with each space's kind written in it, her log, and the
-  decisions, systems and parties in a column at the right. "Close" shuts it.
+  sight): all seven figures as tiles, the two plans the sheet's whole width with each space's kind written in it where
+  her side leaves room, then her log beside her systems and parties. On a wide screen (a sheet of 1,100 px) the systems
+  go beside the plans; on a narrow one (640 px, as at 1100 by 680) all is one column with the plans first. A decision
+  waiting stays at the foot of the sheet however far it is scrolled, so it moves nothing. "Close" shuts it.
 
 ## Sheets, air operations and the message log as rebuilt (11 December 2026)
 
