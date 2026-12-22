@@ -8,7 +8,7 @@ import { classOf } from '../logistics/fuel.ts'
 import type { Decision, DecisionKind, ShipDamage, ShipState, SimState, World } from '../state.ts'
 import type { Position } from '../world/geometry.ts'
 import { shipLost } from '../unit/admiral.ts'
-import { type Compartment, type CompartmentKind, type ShipModel, type SystemKind, shipModel } from './shipModel.ts'
+import { type Compartment, type CompartmentKind, type ShipModel, type SystemKind, inboard, outboard, shipModel } from './shipModel.ts'
 
 /**
  * Damage and damage control (`doc/simulation/damage.md`). A ship has no hit points: her state is the water and
@@ -30,8 +30,6 @@ const FLAMMABILITY: Record<CompartmentKind, number> = {
   stores: 1,
   void: 0.1,
 }
-/** Each working, powered pump takes this much water out of the ship, in cubic metres a second. */
-const PUMP_M3_PER_SECOND = 0.15
 const LOG_LENGTH = 40
 /**
  * What one repair party at full strength does in a second: how much it knocks a fire down with fire main pressure,
@@ -338,8 +336,8 @@ export function applyShellHit(context: Context, ship: ShipState, hit: ShellHit):
   const inCitadel = section >= model.citadel[0] && section <= model.citadel[1]
   const charge = burstKg(shell)
   const deckIndex = (model.compartments.find(c => c.section === section && c.level === 'deck') as Compartment).index
-  const centreIndex = (model.compartments.find(c => c.section === section && c.level === 'hold' && c.side === 'centre') as Compartment).index
-  const wingIndex = model.wide ? (model.compartments.find(c => c.section === section && c.level === 'hold' && c.side === hit.from) as Compartment).index : centreIndex
+  const centreIndex = inboard(model, section, hit.from).index
+  const wingIndex = outboard(model, section, hit.from).index
 
   // The deck shows more of itself to a plunging shell, the side to a flat one.
   const fall = (hit.angleOfFallDegrees * Math.PI) / 180
@@ -439,7 +437,7 @@ export function applyBombHit(context: Context, ship: ShipState, hit: BombHit): '
   const section = Math.min(model.sections - 1, Math.floor(hit.along * model.sections))
   const inCitadel = section >= model.citadel[0] && section <= model.citadel[1]
   const deckIndex = (model.compartments.find(c => c.section === section && c.level === 'deck') as Compartment).index
-  const centreIndex = (model.compartments.find(c => c.section === section && c.level === 'hold' && c.side === 'centre') as Compartment).index
+  const centreIndex = inboard(model, section, roll(context) < 0.5 ? 'port' : 'starboard').index
   // About a third of a bomb's weight is its filling, which bursts in the open or in large spaces: it does there what
   // a shell's much smaller burster does shut inside a compartment, so it is counted at a seventh.
   const charge = Math.min(25, hit.bombKg * 0.3 * 0.15)
@@ -488,7 +486,7 @@ export function applyNearMiss(context: Context, ship: ShipState, bombKg: number,
   const { model } = found
   const damage = ensureDamage(ship, model)
   const section = Math.min(model.sections - 1, Math.floor(along * model.sections))
-  const wing = model.compartments.find(c => c.section === section && c.level === 'hold' && c.side === (model.wide ? from : 'centre')) as Compartment
+  const wing = outboard(model, section, from)
   damage.breach[wing.index] = (damage.breach[wing.index] as number) + 0.02 + bombKg / 5000
   refresh(context, ship, model, damage)
 }
@@ -579,7 +577,7 @@ export function applyTorpedoHit(context: Context, ship: ShipState, hit: TorpedoH
   const damage = ensureDamage(ship, model)
   damage.torpedoHits++
   const section = Math.min(model.sections - 1, Math.floor(hit.along * model.sections))
-  const holdOf = (at: number, side: Compartment['side']): Compartment | undefined => model.compartments.find(c => c.section === at && c.level === 'hold' && c.side === side)
+  const holdOf = (at: number, side: 'centre' | 'port' | 'starboard'): Compartment | undefined => (at < 0 || at >= model.sections ? undefined : side === 'centre' ? inboard(model, at, hit.from) : outboard(model, at, side))
   // A small ship can be broken in two by one large warhead.
   if (model.displacementTons < 3200 && hit.warheadKg >= 300 && roll(context) < 0.35) {
     sinkShip(context, ship, 'Broken in two by a torpedo')
@@ -792,7 +790,7 @@ export function damageStep(context: Context, ship: ShipState, seconds: number): 
       if (roll(context) < (shored ? 0.003 : 0.01) * (seconds / 60)) damage.leak[index] = 0.05
     }
   }
-  let capacity = now.pumps * PUMP_M3_PER_SECOND * seconds
+  let capacity = now.pumps * model.pumpM3PerSecond * seconds
   for (const c of model.compartments) {
     if (capacity <= 0) break
     const index = c.index

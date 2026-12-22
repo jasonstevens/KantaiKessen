@@ -240,6 +240,10 @@ export const classSchema = z.strictObject({
     torpedoDefenceDepthM: z.number().min(0),
     /** Whether a centreline bulkhead divides the machinery spaces, which makes flooding one-sided. */
     centrelineBulkhead: z.boolean(),
+    /** How many emergency diesel generators she has, where it is known; unset, one in a destroyer and two in any other. */
+    emergencyDiesels: z.number().int().min(0).max(2).optional(),
+    /** Her metacentric height at full load, in metres, where it is known; unset, a figure for her type. */
+    gmM: z.number().positive().optional(),
   }),
   main: z.array(turret),
   batteries: z.array(battery),

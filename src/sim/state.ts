@@ -31,9 +31,10 @@ import type { LandMask } from './world/landMask.ts'
  * has been alight; 32: fleets, and the one each task force is in; 33: the hits a ship had already taken when she went
  * into action; 34: carrier battles as `doc/simulation/air.md` has them: the track a contact has made good, a strike's
  * navigation, deckloads and waves, strikes held armed and their loads, patrols' heights, air actions, scouts' lines and
- * what they hold in sight); a save from another format is refused, not converted.
+ * what they hold in sight; 35: the theatre staff; 36: damage as `doc/damage-design.md` has it: machinery spaces divided
+ * by a centreline bulkhead, holes above the waterline, the girder, petrol and ordnance, and salvage parties); a save from another format is refused, not converted.
  */
-export const STATE_FORMAT = 34
+export const STATE_FORMAT = 36
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {

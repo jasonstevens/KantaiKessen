@@ -69,7 +69,14 @@ const COMPARTMENT_SHORT: Record<CompartmentView['kind'], string> = {
 
 const STATE_LABELS: Record<SystemView['state'], string> = { destroyed: 'destroyed', out: 'out of action', working: 'working' }
 const TASK_LABELS = { fire: 'Fighting fire', flood: 'Stopping flooding', idle: 'Standing by' }
-const SIDE_LABELS = { centre: 'centre', port: 'port', starboard: 'starboard' }
+/** One per line, in name order. */
+const SIDE_LABELS: Record<CompartmentView['side'], string> = {
+  centre: 'centre',
+  centrePort: 'to port of the centreline bulkhead',
+  centreStarboard: 'to starboard of the centreline bulkhead',
+  port: 'port',
+  starboard: 'starboard',
+}
 
 function describeCompartment(compartment: CompartmentView): string {
   const where = `Section ${compartment.section + 1}, ${compartment.level === 'deck' ? 'above the waterline' : SIDE_LABELS[compartment.side]}: ${COMPARTMENT_LABELS[compartment.kind].toLowerCase()}`
@@ -111,7 +118,6 @@ function HullPlan({ ship, detail, rows, topside, named, label }: HullPlanProps) 
   const side = hull.map(([along, wide]) => [along, (wide / widest) * HALF] as const)
   const path = `M${side.map(([along, wide]) => `${along.toFixed(2)} ${(-wide).toFixed(2)}`).join('L')}L${side.toReversed().map(([along, wide]) => `${along.toFixed(2)} ${wide.toFixed(2)}`).join('L')}Z`
   const long = 100 / detail.sections
-  const deep = (2 * HALF) / rows.length
   const clip = `hull-${ship.id}-${rows.length}-${topside ? 'deck' : 'hold'}`
   return (
     <svg className={named ? 'dc-plan named' : 'dc-plan'} viewBox={`-1 ${-HALF - 3.4} 102 ${2 * HALF + 4.4}`} role="group" aria-label={label}>
@@ -123,20 +129,21 @@ function HullPlan({ ship, detail, rows, topside, named, label }: HullPlanProps) 
       ))}
       <path className="dc-hull" d={path} />
       <g clipPath={`url(#${clip})`}>
-        {rows.flatMap((row, index) => Array.from({ length: detail.sections }, (_, section) => {
-          const compartment = detail.compartments.find(each => each.section === section && row.pick(each))
-          if (!compartment) return null
-          const x = 100 - (section + 1) * long
-          const y = -HALF + index * deep
+        {rows.flatMap((row, index) => detail.compartments.filter(row.pick).map(compartment => {
+          // The two halves of a space with a centreline bulkhead share its cell, port above.
+          const halved = compartment.side === 'centrePort' || compartment.side === 'centreStarboard'
+          const deep = (2 * HALF) / rows.length / (halved ? 2 : 1)
+          const x = 100 - (compartment.section + 1) * long
+          const y = -HALF + ((index + (compartment.side === 'centreStarboard' ? 0.5 : 0)) * 2 * HALF) / rows.length
           const text = describeCompartment(compartment)
           return (
-            <g key={`${index}:${section}`} role="img" aria-label={text}>
+            <g key={`${index}:${compartment.section}:${compartment.side}`} role="img" aria-label={text}>
               <title>{text}</title>
               <rect className={`dc-cell dc-${compartment.kind}${compartment.deliberate ? ' dc-deliberate' : ''}`} x={x} y={y} width={long} height={deep} />
               {compartment.flood > 0.02 && <rect className="dc-water" x={x} y={y + deep * (1 - compartment.flood)} width={long} height={deep * compartment.flood} />}
               {compartment.fire > 0.05 && <rect className="dc-flame" x={x} y={y} width={long} height={deep} opacity={0.4 + 0.6 * compartment.fire} />}
               {compartment.breached && <rect className="dc-breached" x={x + 0.3} y={y + 0.3} width={long - 0.6} height={deep - 0.6} />}
-              {named && long >= 5 && deep >= 4 && <text className="dc-kind" x={x + long / 2} y={y + deep / 2}>{COMPARTMENT_SHORT[compartment.kind]}</text>}
+              {named && long >= 5 && (deep >= 4 || halved) && <text className="dc-kind" x={x + long / 2} y={y + deep / 2}>{COMPARTMENT_SHORT[compartment.kind]}</text>}
             </g>
           )
         }))}
@@ -296,7 +303,7 @@ export function DamageControl({ ship, detail, time, conned, onDecide, large, onL
   const hold: PlanRow[] = detail.wide
     ? [
         { label: 'Port', pick: compartment => compartment.level === 'hold' && compartment.side === 'port' },
-        { label: 'Centre', pick: compartment => compartment.level === 'hold' && compartment.side === 'centre' },
+        { label: 'Centre', pick: compartment => compartment.level === 'hold' && compartment.side !== 'port' && compartment.side !== 'starboard' },
         { label: 'Starboard', pick: compartment => compartment.level === 'hold' && compartment.side === 'starboard' },
       ]
     : [{ label: 'Below the waterline', pick: compartment => compartment.level === 'hold' }]

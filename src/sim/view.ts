@@ -17,7 +17,7 @@ import { ALONGSIDE_NMI } from './command.ts'
 import { type Condition, condition, modelOf } from './combat/damage.ts'
 import { towOffered } from './combat/disabled.ts'
 import { STAR_SHELL_LIGHT_NMI, burning, burningShip, puffAt } from './combat/light.ts'
-import type { CompartmentKind, SystemKind } from './combat/shipModel.ts'
+import type { CompartmentKind, CompartmentSide, SystemKind } from './combat/shipModel.ts'
 import type { SimTime } from './core/clock.ts'
 import { type DeckRates, deckOf } from './air/flights.ts'
 import { altitudeOf, stationOf } from './air/height.ts'
@@ -327,7 +327,7 @@ export interface DamageSummary {
 /** One of a ship's compartments as the damage control panel draws it. */
 export interface CompartmentView {
   section: number
-  side: 'centre' | 'port' | 'starboard'
+  side: CompartmentSide
   level: 'deck' | 'hold'
   kind: CompartmentKind
   /** How full of water it is, and how fiercely it burns, 0 to 1. */
