@@ -4,8 +4,8 @@
   "type": "destroyer",
   "asOf": "1941-12-08",
   "displacement": {
-    "standardTons": 1750,
-    "fullLoadTons": 2090
+    "standardTons": 2090,
+    "fullLoadTons": 2570
   },
   "dimensions": {
     "lengthM": 118.4,
@@ -16,7 +16,7 @@
     "shaftHorsepower": 50000,
     "shafts": 2,
     "boilers": 4,
-    "maxSpeedKnots": 38
+    "maxSpeedKnots": 34
   },
   "fuel": {
     "tons": 475,
@@ -31,11 +31,11 @@
     "conningTower": 0
   },
   "layout": {
-    "boilerRooms": 3,
+    "boilerRooms": 4,
     "engineRooms": 2,
     "unitMachinery": false,
     "torpedoDefenceDepthM": 0,
-    "centrelineBulkhead": false
+    "centrelineBulkhead": true
   },
   "main": [
     {
@@ -81,7 +81,7 @@
       "mounts": 3,
       "tubes": 3,
       "placing": "centreline",
-      "reloads": 9
+      "reloads": 6
     }
   ],
   "aircraft": {
@@ -90,8 +90,10 @@
   },
   "crew": 219,
   "sources": [
-    "Wikipedia, \"Fubuki-class destroyer\", and the works it cites.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), and M. J. Whitley, Destroyers of World War Two (1988), as remembered."
+    "Wikipedia (Japanese), \"吹雪型駆逐艦\", and the works it cites (read 22 December 2026): 50,000 shp, four boilers, 118.5 m, 475 or 500 tons of oil, 5,000 nmi at 14 knots, 219 men in 1943; after the strengthening of 1935-37 about 34 knots; the guns of the later groups remounted with 55 degrees' elevation in place of 75, the first group's 40; twelve to eighteen Type 90 torpedoes, differing by ship; at the outbreak of war (Tamura's survey) one twin 13 mm in the first group and two in the later ones.",
+    "Navypedia (navypedia.org), \"FUBUKI destroyers (1928-1932)\" (navypedia.org/ships/japan/jap_dd_fubuki.htm, from the Internet Archive's copy, read 22 December 2026): after 1935-37 2,090 tons standard and 2,570 full load, 34 knots, 475 tons of oil; fifteen torpedoes.",
+    "Wikipedia (Japanese), \"朝潮型駆逐艦\", and the works it cites (read 22 December 2026): the special type's engine room was divided by a centreline bulkhead, a turbine either side; the Asashio class did away with it and had one engine room.",
+    "Wikipedia, \"Fubuki-class destroyer\", and the works it cites (read 22 December 2026): 2,050 tons standard and over 2,400 full load after the rebuild, 34 knots."
   ],
-  "notes": "Stands for both groups of the class, the Fubuki group with guns elevating to 40 degrees and the Ayanami group to 75. The speed is as designed; after the strengthening of 1935-37 they made about 34 knots. Compiled from the standard figures for the class as remembered and held against the Wikipedia article's; the fuel and endurance figures are the least sure. Gun stations are judged from the class's profile, not measured from plans. Boiler and engine rooms are the usual arrangement for the type and need a source before the damage model leans on them. Unarmoured: gun shields and gunhouses were splinter plating only."
+  "notes": "Stands for both the Fubuki group and the Ayanami group, as strengthened in 1935-37: heavier and four knots slower than designed (38 knots). Elevation is the first group's 40 degrees; the Ayanami group's was 55 by 1941. Torpedoes are fifteen, nine in the tubes and six reloads (Navypedia, and the Japanese article for a sister at the end); the English article has three reloads after the rebuild. The endurance is as designed. Light anti-aircraft guns are the Ayanami group's two twins. The engine rooms were side by side with a bulkhead between; a room to each boiler is assumed, no source giving it (UNSURE). Gun stations are judged from the class's profile, not measured from plans. Unarmoured: gun shields and gunhouses were splinter plating only."
 }

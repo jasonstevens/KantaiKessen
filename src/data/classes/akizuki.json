@@ -4,8 +4,8 @@
   "type": "destroyer",
   "asOf": "1942-06-11",
   "displacement": {
-    "standardTons": 2700,
-    "fullLoadTons": 3700
+    "standardTons": 2701,
+    "fullLoadTons": 3888
   },
   "dimensions": {
     "lengthM": 134.2,
@@ -19,8 +19,8 @@
     "maxSpeedKnots": 33
   },
   "fuel": {
-    "tons": 1097,
-    "enduranceNmi": 8300,
+    "tons": 1080,
+    "enduranceNmi": 8000,
     "atKnots": 18
   },
   "armour": {
@@ -31,7 +31,7 @@
     "conningTower": 0
   },
   "layout": {
-    "boilerRooms": 3,
+    "boilerRooms": 2,
     "engineRooms": 2,
     "unitMachinery": false,
     "torpedoDefenceDepthM": 0,
@@ -99,8 +99,10 @@
   },
   "crew": 263,
   "sources": [
-    "Wikipedia, \"Akizuki-class destroyer (1942)\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia (Japanese), \"秋月型駆逐艦\", and the works it cites (read 22 December 2026): 2,701 tons standard, 3,888 full load, 134.2 m, 11.6 m beam, draught 4.15 m, 52,000 shp, three boilers, 33 knots, 1,080 tons of oil, 8,000 nmi at 18 knots, planned complement 263; two twin 25 mm; one quadruple mount with a reload to each tube; two boilers in the forward fireroom and one in the after, the port turbine in the forward engine room and the starboard in the after, so one flooded engine room left her under way.",
+    "US Naval Technical Mission to Japan, report S-01-3, \"Characteristics of Japanese Naval Vessels, Article 3: Surface Warship Hull Design\" (1946), p. 49 (fischer-tropsch.org, read 22 December 2026): Terutsuki: 3,894 tons full load, 8,381 nmi at 18 knots, 1,072 tons of oil, 90 degrees' elevation, one quadruple mount with a reload to each tube.",
+    "US Naval Technical Mission to Japan, report S-01-2, \"Characteristics of Japanese Naval Vessels, Article 2: Surface Warship Machinery Design\" (1945), pp. 7-10 (fischer-tropsch.org, read 22 December 2026): Terutsuki: 33.7 knots, 9,062 nmi at 18 knots, 1,071 tons of oil; two firerooms and two engine rooms, one ahead of the other.",
+    "Navypedia (navypedia.org), \"AKIZUKI destroyers (1942-1945)\" (navypedia.org/ships/japan/jap_dd_akitsuki.htm, from the Internet Archive's copy, read 22 December 2026): Akizuki and Teruzuki with two twin 25 mm; the later ships four triples or more."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "As Akizuki was completed. Later ships had four triple 25 mm and then more, which are not modelled here. Gun stations are judged from the class's profile, not measured from plans. Unarmoured: gun shields and gunhouses were splinter plating only."
 }

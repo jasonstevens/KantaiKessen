@@ -5,7 +5,7 @@
   "asOf": "1941-12-08",
   "displacement": {
     "standardTons": 2033,
-    "fullLoadTons": 2490
+    "fullLoadTons": 2752
   },
   "dimensions": {
     "lengthM": 118.5,
@@ -19,7 +19,7 @@
     "maxSpeedKnots": 35
   },
   "fuel": {
-    "tons": 500,
+    "tons": 622,
     "enduranceNmi": 5000,
     "atKnots": 18
   },
@@ -32,7 +32,7 @@
   },
   "layout": {
     "boilerRooms": 3,
-    "engineRooms": 2,
+    "engineRooms": 1,
     "unitMachinery": false,
     "torpedoDefenceDepthM": 0,
     "centrelineBulkhead": false
@@ -90,8 +90,11 @@
   },
   "crew": 239,
   "sources": [
-    "Wikipedia, \"Kagerō-class destroyer\", and the works it cites.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), and M. J. Whitley, Destroyers of World War Two (1988), as remembered."
+    "Wikipedia (Japanese), \"陽炎型駆逐艦\", and the works it cites (read 22 December 2026): 2,752 tons full load, 118.5 m, 52,000 shp, three boilers, 35 knots, 622 tons of oil, 5,000 nmi at 18 knots, planned complement 239; two twin 25 mm; sixteen Type 93 torpedoes.",
+    "US Naval Technical Mission to Japan, report S-01-3, \"Characteristics of Japanese Naval Vessels, Article 3: Surface Warship Hull Design\" (1946), p. 50 (fischer-tropsch.org, read 22 December 2026): 2,700 tons full load, 35 knots, 600 tons of oil, 5,000 nmi at 18 knots; two quadruple mounts with a reload to each tube.",
+    "Navypedia (navypedia.org), \"KAGERO destroyers (1939-1941)\" (navypedia.org/ships/japan/jap_dd_kagero.htm, from the Internet Archive's copy, read 22 December 2026): 2,033 tons standard.",
+    "Wikipedia (Japanese), \"秋月型駆逐艦\", and the works it cites (read 22 December 2026): the machinery of the destroyers before her: from the Hatsuharu class to the Kagero class both turbines stood in the forward engine room with the generators and auxiliaries in the after one, so that a hit forward stopped the ship; the Kagero class had a room to each boiler.",
+    "Wikipedia, \"Kagerō-class destroyer\", and the works it cites (read 22 December 2026): 6,053 nmi on trials."
   ],
-  "notes": "Compiled from the standard figures for the class as remembered and held against the Wikipedia article's; the fuel and endurance figures are the least sure. Gun stations are judged from the class's profile, not measured from plans. Boiler and engine rooms are the usual arrangement for the type and need a source before the damage model leans on them. Unarmoured: gun shields and gunhouses were splinter plating only."
+  "notes": "Full load is the Navy's design figure. One engine room: both turbines were in the forward one, the after one holding only generators and auxiliaries, so it isn't counted. Gun stations are judged from the class's profile, not measured from plans. Unarmoured: gun shields and gunhouses were splinter plating only."
 }

@@ -10,7 +10,7 @@
   "dimensions": {
     "lengthM": 122,
     "beamM": 12,
-    "draughtM": 7
+    "draughtM": 7.02
   },
   "machinery": {
     "shaftHorsepower": 7700,
@@ -76,7 +76,7 @@
     "catapults": 1,
     "floatplane": "m6a1"
   },
-  "crew": 144,
+  "crew": 157,
   "submerged": {
     "maxSpeedKnots": 6.5,
     "enduranceNmi": 60,
@@ -84,8 +84,9 @@
     "testDepthM": 100
   },
   "sources": [
-    "Wikipedia, \"I-400-class submarine\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia (Japanese), \"伊四百型潜水艦\", and the works it cites (read 22 December 2026): 5,223 tons surfaced and 6,560 submerged, 122 m, 12 m beam, draught 7.02 m, four diesels, 7,750 bhp, 18.7 and 6.5 knots, 1,750 tons of fuel, 37,500 nmi at 14 knots, 60 at 3 submerged, 100 m, 157 men; eight bow tubes and twenty torpedoes; three M6A1 and a catapult.",
+    "US Naval Technical Mission to Japan, report S-01-1, \"Characteristics of Japanese Naval Vessels, Article 1: Submarines\" (1946), p. 23 (fischer-tropsch.org, read 22 December 2026): 7,700 bhp on four engines, 30 hours at 3 knots submerged, 100 m, eight tubes, three planes and a catapult (18.7 knots there given as 19.7).",
+    "Wikipedia, \"I-400-class submarine\", and the works it cites (read 22 December 2026): one 14 cm, three triple and one single 25 mm."
   ],
-  "notes": "Displacement is surfaced and submerged; the deck gun is listed with her batteries. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "I-400 and I-401. Displacement is surfaced and submerged; the deck gun is listed with her batteries. Boilers and boiler rooms here are her diesels and engine rooms; the number of rooms is assumed (UNSURE)."
 }

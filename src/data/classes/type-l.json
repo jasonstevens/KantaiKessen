@@ -8,20 +8,20 @@
     "fullLoadTons": 1322
   },
   "dimensions": {
-    "lengthM": 78.4,
-    "beamM": 7.4,
-    "draughtM": 4
+    "lengthM": 76.2,
+    "beamM": 7.38,
+    "draughtM": 3.77
   },
   "machinery": {
     "shaftHorsepower": 2400,
     "shafts": 2,
     "boilers": 2,
-    "maxSpeedKnots": 15.7,
+    "maxSpeedKnots": 16,
     "diesel": true
   },
   "fuel": {
-    "tons": 150,
-    "enduranceNmi": 5500,
+    "tons": 75,
+    "enduranceNmi": 7000,
     "atKnots": 10
   },
   "armour": {
@@ -64,13 +64,13 @@
   "crew": 60,
   "submerged": {
     "maxSpeedKnots": 8,
-    "enduranceNmi": 80,
+    "enduranceNmi": 85,
     "atKnots": 4,
     "testDepthM": 60
   },
   "sources": [
-    "Wikipedia, \"Type L submarine\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Navypedia (navypedia.org), \"Type L4 submarines (1923-1927)\" (navypedia.org/ships/japan/jap_ss_l4.htm, from the Internet Archive's copy, read 22 December 2026): 996 tons surfaced and 1,322 submerged, 76.2 m, 7.38 m beam, draught 3.77 m, 2,400 bhp, 16.5 knots, 75 tons of fuel, 7,000 nmi at 10 knots, 85 at 4 submerged, 60 m, complement 47 to 60; one 8 cm, six bow tubes, ten torpedoes.",
+    "US Naval Technical Mission to Japan, report S-01-1, \"Characteristics of Japanese Naval Vessels, Article 1: Submarines\" (1946), p. 26 (fischer-tropsch.org, read 22 December 2026): RO-60 class: 988 tons, 76.2 m, 7.3 m beam, 2,400 bhp, 16 and 8 knots, six tubes, 60 m."
   ],
-  "notes": "Displacement is surfaced and submerged; the deck gun is listed with her batteries. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "The mark of torpedo is assumed (UNSURE). Displacement is surfaced and submerged; the deck gun is listed with her batteries. Boilers and boiler rooms here are her diesels and engine rooms; the number of rooms is assumed (UNSURE)."
 }
