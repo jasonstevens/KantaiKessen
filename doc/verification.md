@@ -318,6 +318,23 @@ Where the runs still depart:
 - A war takes nine to twelve minutes to play, up from five to seven: more of it is spent in action. The time is
   measured, not a target (`CLAUDE.md`).
 
+### With the staff's fleets (22 December 2026)
+
+200 days, both sides the staff's, without the staff's fleets and with them. "Score" is Japan against history on
+the last day; ships are warships of destroyer size and up, less escorts.
+
+| Start, seed | Score without | With | Allies' ships lost without | With | Japan's without | With |
+| --- | --- | --- | --- | --- | --- | --- |
+| 8 December 1941, 1 | -20.1 | -27.9 | 26 | 33 | 17 | 20 |
+| 8 June 1942, 1 | -9.4 | -44.6 | 17 | 19 | 5 | 46 |
+| 8 June 1942, 2 | 18.6 | -27.4 | 19 | 6 | 8 | 32 |
+| 8 June 1942, 3 | -24.8 | -32.4 | 13 | 18 | 46 | 40 |
+
+- With no fleet formed, seed 1 of each start is the same war as before fleets were built, line for line.
+- The score is lower for Japan with fleets in all four. Without them the June 1942 score runs from 18.6 to -24.8 by the
+  seed alone, so four pairs don't settle how much of it is the fleets' doing. The cause has not been looked for, and
+  nothing has been tuned to it.
+
 ### Earlier findings
 
 From the run of seed 1 before these changes:
