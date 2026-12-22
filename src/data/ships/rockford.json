@@ -8,12 +8,14 @@
     "base": "cairns",
     "fix": "recorded"
   },
+  "leaves": "1945-08-26",
   "fate": {
     "kind": "survived",
     "how": "Transferred to the Soviet Navy"
   },
   "sources": [
-    "Wikipedia, \"USS Rockford (PF-48)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+    "Wikipedia, \"USS Rockford (PF-48)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Handed to the Soviet Navy at Cold Bay on the day she leaves (Wikipedia, \"USS Rockford (PF-48)\")."
   ],
   "notes": "She was at Cairns on 23 July 1944 (Wikipedia, \"USS Rockford (PF-48)\")."
 }

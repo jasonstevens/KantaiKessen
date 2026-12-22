@@ -2,7 +2,7 @@
   "name": "Searcher",
   "class": "ruler",
   "navy": "britain",
-  "commissioned": "1942-06-20",
+  "commissioned": "1943-04-07",
   "joins": {
     "date": "1945-08-15",
     "base": "trincomalee",
@@ -11,12 +11,12 @@
   "sensors": [
     {
       "sensor": "rn-type-273",
-      "from": "1942-06-20"
+      "from": "1943-04-07"
     }
   ],
   "fate": {
     "kind": "survived",
-    "how": "Transferred to the Royal Navy"
+    "how": "Returned to the United States Navy, 29 November 1945"
   },
   "sources": [
     "Wikipedia, \"HMS Searcher (D40)\", and the works it cites: commissioning and fate from the article's summary box."

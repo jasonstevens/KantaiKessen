@@ -8,12 +8,14 @@
     "base": "noumea",
     "fix": "estimated"
   },
+  "leaves": "1945-07-12",
   "fate": {
     "kind": "survived",
     "how": "Transferred to the Soviet Navy"
   },
   "sources": [
-    "Wikipedia, \"USS San Pedro (PF-37)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+    "Wikipedia, \"USS San Pedro (PF-37)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Handed to the Soviet Navy at Cold Bay on the day she leaves (Wikipedia, \"USS San Pedro (PF-37)\")."
   ],
   "notes": "She is given Nouméa on 15 February 1944, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS San Pedro (PF-37)\")."
 }

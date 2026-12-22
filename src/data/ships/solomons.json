@@ -1,0 +1,30 @@
+{
+  "name": "Solomons",
+  "class": "casablanca",
+  "navy": "unitedStates",
+  "commissioned": "1943-11-21",
+  "joins": {
+    "date": "1943-12-25",
+    "base": "san-diego",
+    "fix": "recorded"
+  },
+  "leaves": "1944-02-11",
+  "sensors": [
+    {
+      "sensor": "usn-sc",
+      "from": "1943-11-21"
+    },
+    {
+      "sensor": "usn-sg",
+      "from": "1943-11-21"
+    }
+  ],
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped in 1947"
+  },
+  "sources": [
+    "Wikipedia, \"USS Solomons (CVE-67)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ],
+  "notes": "At San Diego on 25 December 1943, ran one load of aircraft to Pearl Harbor, and left the Pacific by the Panama Canal on 11 February 1944 for the Atlantic. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+}

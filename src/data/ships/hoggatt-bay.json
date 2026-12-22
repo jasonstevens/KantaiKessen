@@ -1,0 +1,29 @@
+{
+  "name": "Hoggatt Bay",
+  "class": "casablanca",
+  "navy": "unitedStates",
+  "commissioned": "1944-01-11",
+  "joins": {
+    "date": "1944-02-23",
+    "base": "san-diego",
+    "fix": "recorded"
+  },
+  "sensors": [
+    {
+      "sensor": "usn-sc",
+      "from": "1944-01-11"
+    },
+    {
+      "sensor": "usn-sg",
+      "from": "1944-01-11"
+    }
+  ],
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped in May 1960"
+  },
+  "sources": [
+    "Wikipedia, \"USS Hoggatt Bay (CVE-75)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ],
+  "notes": "At San Diego on 23 February 1944, and at Pearl Harbor on 16 March. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Thetis Bay",
+  "class": "casablanca",
+  "navy": "unitedStates",
+  "commissioned": "1944-04-12",
+  "joins": {
+    "date": "1944-06-11",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
+  "sensors": [
+    {
+      "sensor": "usn-sc",
+      "from": "1944-04-12"
+    },
+    {
+      "sensor": "usn-sg",
+      "from": "1944-04-12"
+    }
+  ],
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped in 1966"
+  },
+  "sources": [
+    "Wikipedia, \"USS Thetis Bay (CVE-90)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ],
+  "notes": "At Pearl Harbor on 11 June 1944. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+}

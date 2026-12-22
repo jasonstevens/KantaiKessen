@@ -1,0 +1,29 @@
+{
+  "name": "Salerno Bay",
+  "class": "commencement-bay",
+  "navy": "unitedStates",
+  "commissioned": "1945-05-19",
+  "joins": {
+    "date": "1945-08-25",
+    "base": "san-diego",
+    "fix": "estimated"
+  },
+  "sensors": [
+    {
+      "sensor": "usn-sc",
+      "from": "1945-05-19"
+    },
+    {
+      "sensor": "usn-sg",
+      "from": "1945-05-19"
+    }
+  ],
+  "fate": {
+    "kind": "survived",
+    "how": "Scrapped, 1962"
+  },
+  "sources": [
+    "Wikipedia, \"USS Salerno Bay\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ],
+  "notes": "Commissioned on the west coast; her article gives no day before Okinawa on 21 September 1945, and San Diego on 25 August is worked back from that. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+}

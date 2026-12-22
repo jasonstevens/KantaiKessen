@@ -8,12 +8,14 @@
     "base": "san-francisco",
     "fix": "recorded"
   },
+  "leaves": "1945-08-16",
   "fate": {
     "kind": "survived",
     "how": "Transferred to Soviet Navy"
   },
   "sources": [
-    "Wikipedia, \"USS Hoquiam (PF-5)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+    "Wikipedia, \"USS Hoquiam (PF-5)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
+    "Handed to the Soviet Navy at Cold Bay on the day she leaves (Wikipedia, \"USS Hoquiam (PF-5)\")."
   ],
   "notes": "She was at San Francisco Bay on 20 August 1944 (Wikipedia, \"USS Hoquiam (PF-5)\")."
 }

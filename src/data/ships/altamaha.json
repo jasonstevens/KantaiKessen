@@ -1,0 +1,29 @@
+{
+  "name": "Altamaha",
+  "class": "bogue",
+  "navy": "unitedStates",
+  "commissioned": "1942-09-15",
+  "joins": {
+    "date": "1942-10-31",
+    "base": "san-diego",
+    "fix": "recorded"
+  },
+  "sensors": [
+    {
+      "sensor": "usn-sc",
+      "from": "1942-09-15"
+    },
+    {
+      "sensor": "usn-sg",
+      "from": "1942-09-15"
+    }
+  ],
+  "fate": {
+    "kind": "survived",
+    "how": "Sold for scrap, 1961"
+  },
+  "sources": [
+    "Wikipedia, \"USS Altamaha (CVE-18)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
+  ],
+  "notes": "At San Diego on 31 October 1942, and at Espiritu Santo with aircraft on 22 November. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+}
