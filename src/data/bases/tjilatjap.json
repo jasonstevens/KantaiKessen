@@ -23,7 +23,8 @@
   },
   "sources": [
     "Position checked against Wikipedia, \"Cilacap Regency\" (https://en.wikipedia.org/wiki/Cilacap_Regency): -7.733, 109.000, 2 nautical miles away.",
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+    "Wikipedia, \"Battle of Java (1942)\" (https://en.wikipedia.org/wiki/Battle_of_Java_(1942)): entered on 8 March 1942.",
+    "Still from memory, with no source found: the kind of port it was and its seaplane station: UNSURE."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water."
 }

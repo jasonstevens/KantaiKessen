@@ -28,7 +28,9 @@
   },
   "sources": [
     "Position checked against Wikipedia, \"Sittwe\" (https://en.wikipedia.org/wiki/Sittwe): 20.137, 92.885, 1 nautical mile away.",
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+    "D. Gillison, Royal Australian Air Force 1939-1942 (Australia in the War of 1939-1945, Air, vol. 1, https://www.awm.gov.au/collection/C1417315), chapter 25: the town and its airfield occupied on 4 May 1942.",
+    "G. H. Gill, Royal Australian Navy 1942-1945 (Australia in the War of 1939-1945, Navy, vol. 2, https://www.awm.gov.au/collection/C1417314), chapter 20: the landing of 3 January 1945.",
+    "Still from memory, with no source found: the kind of port it was and its seaplane station: UNSURE."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water."
 }

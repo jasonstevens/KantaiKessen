@@ -11,7 +11,7 @@
       "navy": "australia"
     },
     {
-      "from": "1942-03-30",
+      "from": "1942-04-07",
       "side": "japan",
       "navy": "japan"
     }
@@ -42,7 +42,8 @@
     "Position checked against Wikipedia, \"Buin, Papua New Guinea\" (https://en.wikipedia.org/wiki/Buin,_Papua_New_Guinea): -6.746, 155.685, 7 nautical miles away.",
     "Wikipedia, \"Kahili Airfield\" (https://en.wikipedia.org/wiki/Kahili_Airfield): built in November 1942.",
     "Wikipedia, \"Buin Airport\" (https://en.wikipedia.org/wiki/Buin_Airport): Kara, built in 1943.",
-    "Still from memory, with no source found: the kind of port it was and the days it changed hands: UNSURE."
+    "D. Gillison, Royal Australian Air Force 1939-1942 (Australia in the War of 1939-1945, Air, vol. 1, https://www.awm.gov.au/collection/C1417315), chapter 26: taken on 7 April 1942.",
+    "Still from memory, with no source found: the kind of port it was: UNSURE."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 3 nautical miles off, at the nearest open water. The days its two fields opened are to the month and the half-year."
 }

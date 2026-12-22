@@ -24,7 +24,9 @@
   },
   "sources": [
     "Position checked against Wikipedia, \"Manokwari\" (https://en.wikipedia.org/wiki/Manokwari): -0.867, 134.083, 2 nautical miles away.",
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+    "G. H. Gill, Royal Australian Navy 1942-1945 (Australia in the War of 1939-1945, Navy, vol. 2, https://www.awm.gov.au/collection/C1417314), chapter 2: taken by a naval force that worked along Dutch New Guinea between 1 and 20 April 1942.",
+    "Wikipedia, \"Rendani Airport\" (https://en.wikipedia.org/wiki/Rendani_Airport): its airstrip built by Japan between 1942 and 1943.",
+    "Still from memory, with no source found: the kind of port it was and its airfield and the day it was usable: UNSURE."
   ],
-  "notes": "Its charted position falls on land in the land mask, so ships lie 2 nautical miles off, at the nearest open water. Moved 920 metres to the nearest open water when the land mask was rebuilt from GSHHG's full-resolution coast (13 December 2026)."
+  "notes": "Its charted position falls on land in the land mask, so ships lie 2 nautical miles off, at the nearest open water. Moved 920 metres to the nearest open water when the land mask was rebuilt from GSHHG's full-resolution coast (13 December 2026). The day in April 1942 is not given. The day its strip opened was not found."
 }
