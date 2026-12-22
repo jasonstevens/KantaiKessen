@@ -11,7 +11,7 @@ import { findRoute } from '../world/pathfinding.ts'
 import { FUEL_AT_SEA_BELOW, FUELLING_KNOTS, OIL_ENOUGH_TONS, fuelsUnderWay } from './atSea.ts'
 import { PORT_FUELLING_TONS_PER_HOUR, classOf, isDry, maxSpeedKnots, rangeNmi, shipsById, towingKnots } from './fuel.ts'
 import { type HourLeft, hasCargo, hourAt, hoursToUnload, unloadHour } from './unloading.ts'
-import { OFF_BASE_NMI, capacityOf, dock, joinCargo, menOf, settleCargo, unload } from './supply.ts'
+import { OFF_BASE_NMI, capacityOf, keptFor, dock, joinCargo, menOf, settleCargo, unload } from './supply.ts'
 import { shipRecord } from '../data/ships.ts'
 import { heldByDisabled } from '../combat/disabled.ts'
 import { markSubmarines } from '../combat/submarine.ts'
@@ -265,17 +265,14 @@ const CONVOY_KNOTS = FORMING_SPEED_KNOTS
 /** A leg by sea is taken as a fifth longer than the straight line, and an escort goes only with a fifth more range than that. */
 const LEG_BY_SEA = 1.2
 const ESCORT_MARGIN = 1.2
-/** A man ashore is supplied this many days ahead. */
-const DAYS_AHEAD = 60
-const TONS_PER_MAN_DAY = 0.004
 
 type Kind = 'oil' | 'supplies'
 
-function wanted(world: World, base: BaseState, kind: Kind): number {
+function wanted(state: SimState, world: World, base: BaseState, kind: Kind): number {
   const record = world.data.bases[base.id]
   const port = record?.port ?? 'anchorage'
   if (kind === 'oil') return record?.oil?.perDay !== undefined && record.oil.depotTons === undefined ? OIL_WANTED.anchorage : Math.max(OIL_WANTED[port], (record?.oil?.depotTons ?? 0) * 0.6)
-  return SUPPLIES_WANTED[port] + menOf(base.garrison) * TONS_PER_MAN_DAY * DAYS_AHEAD
+  return SUPPLIES_WANTED[port] + keptFor(state, base)
 }
 
 const stockOf = (base: BaseState, kind: Kind): number => (kind === 'oil' ? base.oilTons : base.suppliesTons)
@@ -297,7 +294,7 @@ export function dayOfConvoys(state: SimState, world: World): void {
         coming.set(taskForce.convoy.to, (coming.get(taskForce.convoy.to) ?? 0) + (kind === 'oil' ? taskForce.cargo.oilTons : taskForce.cargo.suppliesTons))
       }
       const short = bases
-        .map(base => ({ base, want: wanted(world, base, kind), have: stockOf(base, kind) + (coming.get(base.id) ?? 0) }))
+        .map(base => ({ base, want: wanted(state, world, base, kind), have: stockOf(base, kind) + (coming.get(base.id) ?? 0) }))
         .filter(each => each.have < each.want * ASK_BELOW && (world.data.bases[each.base.id]?.port !== 'anchorage' || each.base.garrison.length > 0))
         .sort((a, b) => a.have / a.want - b.have / b.want)
       let sent = 0
@@ -309,7 +306,7 @@ export function dayOfConvoys(state: SimState, world: World): void {
         for (const from of bases) {
           const fromRecord = world.data.bases[from.id]
           if (from === to || !fromRecord) continue
-          const spare = stockOf(from, kind) - wanted(world, from, kind) * SPARE_ABOVE
+          const spare = stockOf(from, kind) - wanted(state, world, from, kind) * SPARE_ABOVE
           const nmi = distanceNmi(fromRecord.position, toRecord.position)
           if (spare <= 0 || nmi > CONVOY_REACH_NMI || (best && nmi >= best.nmi)) continue
           // The biggest ships of the right kind lying there.

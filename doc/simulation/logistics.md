@@ -43,7 +43,8 @@ a judgement (my call), not a figure from a source, and is a named constant in th
   or for whoever holds it where the oil comes out of the ground there. Those figures are from memory
   (`doc/data/sources.md`).
 - **What stocks are used for.** Ships in port fuel from the base's oil, and fill their magazines (main and
-  secondary guns, star shell, torpedoes) for 1% of their standard displacement in supplies. A garrison eats 4 kg a man a day and aircraft use supplies and petrol; a
+  secondary guns, star shell, torpedoes) for 1% of their standard displacement in supplies. A garrison eats 4 kg a man a day and aircraft draw
+  on supplies ("A field's stores" below); a
   garrison with nothing loses 0.3% of its men a day, and the side is told ("Stores low").
 - **Merchant ships** lie at a base as a count by class (`merchants/`: a war's opening stock, or ships that arrive on
   a day). A task force formed there takes so many of a class, which become ships of their own (unnamed, hit and
@@ -262,3 +263,15 @@ The user's call: unloading takes hours, at a rate that is each base's own. Code 
   an enemy base within half its endurance, a flotilla lands them in one wave and goes back. The staff doesn't use this.
 - **What it gets wrong.** A port's rate never changes: what the Seabees or the Japanese built is not modelled, so Naha stays
   at a generated rate though 22,200 tons a day went ashore on Okinawa in 1945 once ports had been built.
+
+## A field's stores (22 December 2026)
+
+The user's call: a field with no supplies flies nothing (`sortieTons` and `drawSortie` in `src/sim/logistics/supply.ts`).
+
+- An aircraft at a base takes 0.15 tons of supplies a day, flying or not. When it takes off it draws its fuel (0.5 tons with
+  a crew of one, 1 with two or three, 3 with four to seven, 7 with more: a judgement) and the weight of its bombs or
+  torpedo if it goes out armed. The quarter of a ton of ships' fuel oil that each drew every day is gone.
+- With less there than one sortie takes, "There is no fuel or ammunition at the field." Aircraft can always land.
+- Carriers fly on what they have aboard, as before, and seaplanes with a tender in port on what she has.
+- "Supplies last" on a base's Stocks tab is what is there against a day's use by its men and aircraft at the last week's
+  flying.

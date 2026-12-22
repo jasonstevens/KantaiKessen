@@ -594,7 +594,8 @@ export function App() {
               }}
               onEnterPort={baseId => {
                 sim.send({ type: 'EnterPort', taskForceId: selected.id, base: baseId })
-                select(undefined, baseId)
+                // With cargo aboard it lies off until that is ashore, so it is still there to look at.
+                if (!selected.cargo) select(undefined, baseId)
               }}
               onJoin={intoId => {
                 sim.send({ type: 'JoinTaskForce', taskForceId: selected.id, intoId })
@@ -707,10 +708,10 @@ export function App() {
             onEnterPort={(message, baseId) => {
               if (message.taskForceId !== undefined) sim.send({ type: 'EnterPort', taskForceId: message.taskForceId, base: baseId })
               sim.dismissAlerts([message.id])
-              if (selected?.id === message.taskForceId) select(undefined, baseId)
+              if (selected?.id === message.taskForceId && !selected?.cargo) select(undefined, baseId)
             }}
             refusal={refusal && { reason: refusal.reason, onDismiss: () => setDismissed(refusal.count) }}
-            warning={warning && { reason: warning.reason, onDismiss: () => setDismissedWarning(warning.count) }}
+            warning={warning && { reason: warning.reason, about: warning.about, onDismiss: () => setDismissedWarning(warning.count) }}
             autosaveFailure={autosaveFailure && { reason: autosaveFailure.reason, onDismiss: () => setDismissedAutosave(autosaveFailure.count) }}
             stopped={sim.stopped ? { onLoad: () => setDialog('load') } : undefined}
             newWarFailed={sim.newWarFailed ? { onDismiss: sim.dismissNewWarFailed } : undefined}

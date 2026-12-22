@@ -41,7 +41,7 @@ import { flotillaPosition } from './logistics/flotilla.ts'
 import { forceRangeNmi, maxSpeedKnots } from './logistics/fuel.ts'
 import { type FuelOutlook, describeShortfall, fuelOutlook, isOilerForce } from './logistics/reach.ts'
 import { type OilProposal, proposeOil } from './logistics/rendezvous.ts'
-import { OFF_BASE_NMI, menOf, roomOf } from './logistics/supply.ts'
+import { OFF_BASE_NMI, dailyUse, menOf, roomOf, suppliesRoom } from './logistics/supply.ts'
 import type { BaseState, BattleEffect, Decision, RepairParty, ShipState, SimState, Troops, World } from './state.ts'
 import { MAX_SPEED_KNOTS, type Side, type TaskForce } from './unit/taskForce.ts'
 import { type Position, distanceNmi } from './world/geometry.ts'
@@ -644,7 +644,7 @@ export interface BaseView {
   /** The viewing side's ships lying there, those laid up among them. Empty at the enemy's bases. */
   ships: ShipView[]
   /** The rest only for the side that holds it. What it has in its tanks and dumps, and the room it has for them. */
-  stocks?: { oilTons: number; suppliesTons: number; roomOilTons: number; roomSuppliesTons: number }
+  stocks?: { oilTons: number; suppliesTons: number; roomOilTons: number; roomSuppliesTons: number; /** Tons a day, at this week's flying. */ usedDaily: number }
   shipping: ShippingView[]
   garrison: TroopsView[]
   /** Its guns as they are now, and whether its anti-aircraft guns are its garrison's, none being on record: only for the side that holds it. */
@@ -1232,7 +1232,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         navy: navyAt(record, base.side, state.time),
         ...(record.airfield && { airfield: { ...record.airfield, ...(base.side === side && { damage: base.airfieldDamage ?? 0 }) } }),
         ships: base.side === side ? own.filter(ship => ship.base === base.id).flatMap(ship => views.get(ship.id) ?? []) : [],
-        ...(base.side === side && { stocks: { oilTons: Math.round(base.oilTons), suppliesTons: Math.round(base.suppliesTons), roomOilTons: roomOf(record).oilTons, roomSuppliesTons: roomOf(record).suppliesTons } }),
+        ...(base.side === side && { stocks: { oilTons: Math.round(base.oilTons), suppliesTons: Math.round(base.suppliesTons), roomOilTons: roomOf(record).oilTons, roomSuppliesTons: Math.round(suppliesRoom(state, record, base)), usedDaily: dailyUse(state, base) } }),
         shipping: base.side !== side ? [] : Object.entries(base.shipping).flatMap(([classId, count]): ShippingView[] => {
           const shipClass = world.data.classes[classId]
           return shipClass && count > 0 ? [{ classId, name: shipClass.name, type: shipClass.type, count, ...carries(shipClass) }] : []

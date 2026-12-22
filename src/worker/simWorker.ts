@@ -239,7 +239,7 @@ self.onmessage = (event: MessageEvent<ToWorker>) => {
       const result = guard.stopped ? { ok: false as const, reason: WAR_STOPPED } : guard.attempt(() => applyCommand(war.state, war.world, side, message.command))
       if (!result) break
       if (!result.ok) post({ type: 'refused', reason: result.reason })
-      else if (result.warning !== undefined) post({ type: 'warned', reason: result.warning })
+      else if (result.warning !== undefined) post({ type: 'warned', reason: result.warning, ...(result.about && { about: result.about }) })
       if (result.ok) changed = true
       break
     }

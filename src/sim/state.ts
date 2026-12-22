@@ -396,6 +396,8 @@ export interface BaseState {
   fields?: FieldState[]
   /** What has happened to its guns: only those hit, or that have fired on ships. */
   batteries?: BatteryState[]
+  /** What its aircraft have drawn from its stores in about a week, in tons (`logistics/supply.ts`). */
+  flownTons?: number
   /** The fire that has fallen on each side's men here since the last day's fight, in bombers that bomb well (`land/targets.ts`). */
   fire?: Partial<Record<Side, number>>
   /** When its guns last fired on each task force, by id: the two are told once an action (`combat/shore.ts`). */

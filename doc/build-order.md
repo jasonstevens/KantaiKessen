@@ -591,6 +591,12 @@ this list when it is fixed.
   class is drawn through the same renderer as a likeness of her type. Taken up again on
   21 December 2026; where it stands and what comes next is "Ship drawings, the next round" under "Roadmapped for
   later".
+- **Bases:** in (22 December 2026; `doc/bases-design.md`): each base's guns as they were, against aircraft and ships;
+  fields built by the men there, with room for so many aircraft; bombardment and raids on a field, guns, stores or
+  troops; reefs and tracked landing craft; ground that sets the pace of a fight, with bases that fall before their last
+  man; unloading at each port's own rate; and fields that fly on their stores
+  (`doc/simulation/land.md`, `logistics.md`, `gunnery.md`). What still departs from the record is in
+  `doc/verification.md`, "Bases".
 - **Fuel at sea:** in (13 December 2026; `doc/simulation/logistics.md`, "Fuelling at sea"): the Kido Butai's two
   supply groups at sea on 8 December 1941 with the striking force's fuel worked out, rendezvous for oil, big
   ships fuelling small, heavy weather stopping it, tows and the question of a ship running dry, the "Task force

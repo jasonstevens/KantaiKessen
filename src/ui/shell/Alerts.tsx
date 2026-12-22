@@ -24,7 +24,7 @@ interface AlertsProps {
   /** An order the simulation refused, with the way to dismiss it: the last card of the stack. */
   refusal?: { reason: string; onDismiss: () => void } | undefined
   /** An order taken with a warning (a force without the fuel to get there), with the way to dismiss it. */
-  warning?: { reason: string; onDismiss: () => void } | undefined
+  warning?: { reason: string; about?: 'unloading' | undefined; onDismiss: () => void } | undefined
   /** Why the war could not be saved on its own account, with the way to dismiss it. */
   autosaveFailure?: { reason: string; onDismiss: () => void } | undefined
   /** The war has stopped on an error, with the way to load another: the card stays until one is. */
@@ -159,7 +159,7 @@ export function Alerts({ alerts, side, onGoTo, onDismiss, onResume, settings, on
         <div className="alert warned" role="alert">
           <div className="alert-head">
             <i className="log-mark notable" />
-            <strong>Order given: short of fuel</strong>
+            <strong>Order given: {warning.about === 'unloading' ? 'unloading first' : 'short of fuel'}</strong>
             <button type="button" className="alert-icon" aria-label="Dismiss" {...tip("Dismiss")} onClick={warning.onDismiss}>
               <Icon><path d="M6 6L18 18M18 6L6 18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></Icon>
             </button>

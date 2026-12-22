@@ -24,6 +24,8 @@ interface BaseStocksProps {
 }
 
 const tons = (amount: number): string => `${Math.round(amount).toLocaleString('en-GB')} tons`
+/** "9 days", "over a year". */
+const daysLeft = (days: number): string => (days > 365 ? 'over a year' : days < 1 ? 'less than a day' : `${Math.floor(days)} ${Math.floor(days) === 1 ? 'day' : 'days'}`)
 const men = (count: number): string => `${count.toLocaleString('en-GB')} men`
 
 /** How the staff comes by a figure for the enemy's men, and how old it is. */
@@ -78,11 +80,11 @@ function FlotillaRow({ flotilla, base, bases, onMove }: { flotilla: FlotillaView
           {(flotilla.carriesMen ?? 0) > 0 && (
             <label className="field">
               <span>Troops (men)</span>
-              <input type="number" min={0} max={berths} step={1} value={troops} disabled={berths === 0} onChange={event => setTroops(event.target.value)} />
+              <input type="number" min={0} max={berths} step={1} value={troops} disabled={berths === 0} {...whyTip('Troops', berths === 0 && 'There are no men here to send.')} onChange={event => setTroops(event.target.value)} />
             </label>
           )}
           <button type="submit" disabled={to === '' || unmanned} {...whyTip('Send flotilla', to === '' ? 'Choose a base to send it to.' : unmanned && 'It needs men aboard to land there.')}>Send flotilla</button>
-          {carries > 0 && <p className="hint">These craft carry {tons(carries)}{(flotilla.carriesMen ?? 0) > 0 && ` and ${men(flotilla.carriesMen ?? 0)}`} between them.</p>}
+          {(carries > 0 || (flotilla.carriesMen ?? 0) > 0) && <p className="hint">These craft carry {[carries > 0 && tons(carries), (flotilla.carriesMen ?? 0) > 0 && men(flotilla.carriesMen ?? 0)].filter(Boolean).join(' and ')} between them.</p>}
         </form>
       )}
     </li>
@@ -177,6 +179,8 @@ export function BaseStocks({ part, base, side, flotillas, bases, time, onLandOrd
             <dd>{tons(base.stocks.oilTons)} of {tons(base.stocks.roomOilTons)}</dd>
             <dt>Supplies</dt>
             <dd>{tons(base.stocks.suppliesTons)} of {tons(base.stocks.roomSuppliesTons)}</dd>
+            <dt>Supplies last</dt>
+            <dd>{base.stocks.usedDaily > 0 ? `${daysLeft(base.stocks.suppliesTons / base.stocks.usedDaily)} at this week's flying` : 'Nothing draws on them'}</dd>
             <dt>Unloading</dt>
             <dd>{tons(base.unloading.tonsPerDay)} a day {UNLOADING_LABELS[base.unloading.over]}</dd>
           </dl>

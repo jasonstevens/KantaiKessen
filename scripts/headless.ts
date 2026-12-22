@@ -1,7 +1,7 @@
 /**
  * Plays the war without a browser, each side's staff against the other's, and prints what happened:
  *
- *   node scripts/headless.ts [days] [scenario] [--seed=1] [--engaged] [--log] [--causes]
+ *   node scripts/headless.ts [days] [scenario] [--seed=1] [--engaged] [--log] [--causes] [--bases]
  *
  * Each month it prints the bases that changed hands and the ships each side lost, beside what history has for the
  * same month (from the dates in `bases/` and the fates in `ships/`). `--log` prints the staff's landings, the
@@ -18,12 +18,18 @@
  * And a fleets report: the fleets each side's staff formed and when, who commanded each in turn and for how long, and
  * how many task forces were in each.
  *
+ * `--bases` adds a report on the bases (`doc/bases-design.md`, 9): squadrons grounded for want of stores and where, coast guns
+ * and what they were at, fields opened late, bases fought over and for how long, and hours spent unloading.
+ *
  * At every tick it checks that no ship is on land (`shipsOnLand`: task forces, ships in action and flotillas, and
  * every ten minutes each ship on her station), prints the count at the end, and exits with an error if there were any.
  */
 import { SECONDS_PER_DAY, formatTime } from '../src/sim/core/clock.ts'
 import { sideOf, timeOfDate } from '../src/sim/data/check.ts'
+import { fieldsOf } from '../src/sim/land/fields.ts'
+import { pressed } from '../src/sim/land/targets.ts'
 import { classOf } from '../src/sim/logistics/fuel.ts'
+import { sortieTons } from '../src/sim/logistics/supply.ts'
 import { tick } from '../src/sim/step.ts'
 import { commanderOf } from '../src/sim/unit/admiral.ts'
 import { createWar } from '../src/sim/war/scenario.ts'
@@ -181,6 +187,67 @@ function fuelReport(): void {
   console.log(`  Forces adrift at the end: ${stranded.length}${stranded.length > 0 ? ` (${stranded.slice(0, 6).map(each => `${each.side} ${each.name}, ${each.shipIds.length} ships at ${each.position.lat.toFixed(0)}, ${each.position.lon.toFixed(0)}`).join('; ')})` : ''}`)
 }
 
+/** The bases report's tallies (`basesHour`, `basesReport`). */
+const flying = { allies: { days: 0, grounded: 0 }, japan: { days: 0, grounded: 0 } }
+const groundedAt = new Map<string, { grounded: number; days: number }>()
+const contested = new Map<string, { days: number; pressed: number; longest: number; run: number }>()
+let shoreActions = 0
+let unloadingHours = 0
+let seenShore = 0
+function basesHour(): void {
+  unloadingHours += state.taskForces.filter(taskForce => taskForce.unloading).length
+  for (const message of state.messages) {
+    if (message.id <= seenShore || message.kind !== 'shoreFire') continue
+    seenShore = message.id
+    if (message.taskForceId === undefined) shoreActions++
+  }
+  if (state.time % SECONDS_PER_DAY !== 0) return
+  for (const squadron of state.squadrons) {
+    const id = 'baseId' in squadron.home ? squadron.home.baseId : undefined
+    const base = state.bases.find(each => each.id === id)
+    const aircraft = world.data.aircraft[squadron.aircraft]
+    if (!base || !aircraft || squadron.strength <= 0) continue
+    const at = groundedAt.get(base.id) ?? { grounded: 0, days: 0 }
+    groundedAt.set(base.id, at)
+    at.days++
+    flying[squadron.side].days++
+    if (base.suppliesTons >= sortieTons(world.data, aircraft, false)) continue
+    at.grounded++
+    flying[squadron.side].grounded++
+  }
+  for (const base of state.bases) {
+    const fight = contested.get(base.id) ?? { days: 0, pressed: 0, longest: 0, run: 0 }
+    fight.run = base.ashore ? fight.run + 1 : 0
+    if (!base.ashore && fight.days === 0) continue
+    if (base.ashore) fight.days++
+    if (pressed(world.data, base)) fight.pressed++
+    fight.longest = Math.max(fight.longest, fight.run)
+    contested.set(base.id, fight)
+  }
+}
+function basesReport(): void {
+  const name = (id: string): string => (world.data.bases[id]?.name ?? id).replace(/ \(.*/, '')
+  console.log('\nBases:')
+  for (const side of ['allies', 'japan'] as const) console.log(`  ${side} squadron-days at bases: ${flying[side].days}, grounded for want of stores: ${flying[side].grounded} (${((100 * flying[side].grounded) / Math.max(1, flying[side].days)).toFixed(1)}%)`)
+  const worst = [...groundedAt].filter(([, at]) => at.grounded > 0).sort((a, b) => b[1].grounded - a[1].grounded).slice(0, 12)
+  console.log(`  Grounded most: ${worst.map(([id, at]) => `${name(id)} ${at.grounded} of ${at.days}`).join('; ') || 'nowhere'}`)
+  console.log(`  Coast guns opened fire: ${shoreActions} actions; force-hours spent unloading: ${unloadingHours}`)
+  console.log(`  Bases fought over: ${[...contested].sort((a, b) => b[1].days - a[1].days).slice(0, 15).map(([id, fight]) => `${name(id)} ${fight.days} days, ${fight.pressed} pressed, longest ${fight.longest}`).join('; ') || 'none'}`)
+  let due = 0
+  const late: string[] = []
+  for (const base of state.bases) {
+    const record = world.data.bases[base.id]
+    if (!record || base.taken !== undefined) continue
+    for (const field of fieldsOf(record)) {
+      const opens = field.from === undefined ? undefined : timeOfDate(field.from)
+      if (opens === undefined || opens <= state.startTime || opens > state.time - 3 * SECONDS_PER_DAY || sideOf(field.navy) !== base.side) continue
+      due++
+      if (!base.fields?.some(each => each.name === field.name && each.open)) late.push(`${field.name} (${name(base.id)})`)
+    }
+  }
+  console.log(`  Fields due to open at bases held throughout: ${due}, not open: ${late.length}${late.length > 0 ? ` (${late.slice(0, 12).join(', ')})` : ''}`)
+}
+
 /** The admirals report's tallies (`admiralsHour`, `admiralsReport`): journeys by admiral and arrival, and timed operations by force. */
 const journeys = new Map<string, { side: string; hours: number; ashore: boolean }>()
 const timedOps = new Map<number, { side: string; timed: string; kind: string }>()
@@ -284,6 +351,7 @@ for (let day = 0; day < days; day++) {
     admiralsTick()
     if (state.time % 3600 === 0) {
       fuelHour()
+      if (process.argv.includes('--bases')) basesHour()
       admiralsHour()
       fleetsHour()
     }
@@ -340,6 +408,7 @@ for (const side of ['allies', 'japan'] as const) {
 }
 
 fuelReport()
+if (process.argv.includes('--bases')) basesReport()
 admiralsReport()
 fleetsReport()
 

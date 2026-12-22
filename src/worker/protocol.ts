@@ -71,6 +71,6 @@ export type FromWorker =
   | { type: 'scenarios'; scenarios: ScenarioChoice[]; whatIfs: WhatIfChoice[] }
   /** `stopped`: the war stopped on an error (`warStopped`), and this is the last that can be shown of it. */
   | { type: 'view'; view: SideView; paused: boolean; compression: number; stopped: boolean }
-  | { type: 'warned'; reason: string }
+  | { type: 'warned'; reason: string; about?: 'unloading' }
   /** An error in the simulation has stopped the war in progress, which can't go on or be saved as it is. */
   | { type: 'warStopped' }

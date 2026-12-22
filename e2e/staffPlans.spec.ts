@@ -28,6 +28,8 @@ test("the staff's plans are listed with their reasons, and holding one moves nei
   const hold = plan.getByRole('button', { name: 'Hold' })
   const go = plan.getByRole('button', { name: 'Go' })
   const text = (await plan.locator('p').innerText()).slice(0, 30)
+  // The plan may be below the fold: a click would scroll it into view.
+  await hold.scrollIntoViewIfNeeded()
   const before = [await hold.boundingBox(), await go.boundingBox()]
   await hold.click()
   const same = panel.getByRole('listitem').filter({ hasText: text })

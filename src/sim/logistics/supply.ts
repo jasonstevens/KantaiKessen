@@ -1,6 +1,6 @@
 import { WAR_OPENS, sideOf, timeOfDate } from '../data/check.ts'
 import { liftOf } from '../data/lift.ts'
-import type { Base, GameData, Navy } from '../data/schema.ts'
+import type { Aircraft, Base, GameData, Navy } from '../data/schema.ts'
 import { tell } from '../detect/messages.ts'
 import { dayOfFields, openFields } from '../land/fields.ts'
 import { dayOfGuns } from '../land/guns.ts'
@@ -31,10 +31,9 @@ const DUMP_TONS: Record<Base['port'], number> = {
 
 /** A base's tanks and dumps hold this many times what they opened the war with. */
 const ROOM = 1.5
-/** A man ashore eats and shoots this much a day, in tons; an aircraft uses this much in supplies and in petrol. */
+/** A man ashore eats and shoots this much a day, in tons; an aircraft's ground crew and spares take this much, flying or not. */
 const TONS_PER_MAN = 0.004
 const SUPPLIES_PER_AIRCRAFT = 0.15
-const OIL_PER_AIRCRAFT = 0.25
 /** A garrison with nothing coming in loses this share of its men a day to hunger and sickness. */
 export const STARVING = 0.003
 /** Filling a ship's magazines and store rooms takes this share of her standard displacement in supplies. */
@@ -153,9 +152,9 @@ export function unload(state: SimState, world: World, taskForce: TaskForce, base
   settleCargo(state, world.data, taskForce)
   const cargo = taskForce.cargo
   if (!cargo) return
-  const room = roomOf(world.data.bases[base.id])
-  base.oilTons = Math.min(room.oilTons, base.oilTons + cargo.oilTons)
-  base.suppliesTons = Math.min(room.suppliesTons, base.suppliesTons + cargo.suppliesTons)
+  const record = world.data.bases[base.id]
+  base.oilTons = Math.min(roomOf(record).oilTons, base.oilTons + cargo.oilTons)
+  base.suppliesTons = Math.min(suppliesRoom(state, record, base), base.suppliesTons + cargo.suppliesTons)
   addTroops(base.garrison, cargo.troops)
   delete taskForce.cargo
 }
@@ -245,6 +244,46 @@ function gather(state: SimState, data: GameData, unitId: string): { men: number;
   return { men, joined: [...joined] }
 }
 
+/** What an aircraft burns in a sortie from a field, in tons, by the crew it flies with: a single-seater, a dive bomber, a twin-engined bomber, a four-engined one. A judgement. */
+function fuelTons({ crew }: Aircraft): number {
+  return crew <= 1 ? 0.5 : crew <= 3 ? 1 : crew <= 7 ? 3 : 7
+}
+
+/** What one aircraft's sortie takes from its field's stores, with its bombs or torpedo if it goes out armed. */
+export function sortieTons(data: GameData, aircraft: Aircraft, armed: boolean): number {
+  const bombs = (aircraft.bombs?.kg ?? 0) * (aircraft.bombs?.count ?? 0)
+  const torpedo = aircraft.torpedo === undefined ? 0 : (data.torpedoes[aircraft.torpedo]?.warheadKg ?? 0) * TORPEDO_TO_WARHEAD
+  return fuelTons(aircraft) + (armed ? Math.max(bombs, torpedo) / 1000 : 0)
+}
+/** An airborne torpedo weighed about this many times its warhead. */
+const TORPEDO_TO_WARHEAD = 4
+
+/** Aircraft take off from a field: their fuel and weapons come out of its stores, down to nothing. */
+export function drawSortie(base: BaseState, tons: number): void {
+  base.suppliesTons = Math.max(0, base.suppliesTons - tons)
+  base.flownTons = (base.flownTons ?? 0) + tons
+}
+
+/** Dumps are heaps in the open: a base keeps this many days of what it uses in a day, where that is more than its port's usual room. */
+export const DAYS_KEPT = 60
+/** The staff reckons on at least this much a day for an aircraft, in tons, as one grounded for want of stores draws none. */
+const FLYING_TONS = 0.5
+
+/** What the staff keeps in a base for its men and aircraft, in tons: sixty days of what they use. */
+export function keptFor(state: SimState, base: BaseState): number {
+  const planes = state.squadrons.reduce((sum, squadron) => sum + ('baseId' in squadron.home && squadron.home.baseId === base.id ? squadron.strength : 0), 0)
+  return DAYS_KEPT * (menOf(base.garrison) * TONS_PER_MAN + planes * SUPPLIES_PER_AIRCRAFT + Math.max((base.flownTons ?? 0) / 7, planes * FLYING_TONS))
+}
+
+/** The supplies a base has room for. */
+export const suppliesRoom = (state: SimState, record: Base | undefined, base: BaseState): number => Math.max(roomOf(record).suppliesTons, keptFor(state, base) * ROOM)
+
+/** What a base uses in a day: its men, its aircraft's upkeep, and a day of the week's flying. */
+export function dailyUse(state: SimState, base: BaseState): number {
+  const planes = state.squadrons.reduce((sum, squadron) => sum + ('baseId' in squadron.home && squadron.home.baseId === base.id ? squadron.strength : 0), 0)
+  return menOf(base.garrison) * TONS_PER_MAN + planes * SUPPLIES_PER_AIRCRAFT + (base.flownTons ?? 0) / 7
+}
+
 /** Whether a date fell in the day just ended, in a war that opened before it. */
 function fellToday(state: SimState, date: string | undefined): boolean {
   if (date === undefined) return false
@@ -297,7 +336,6 @@ export function dayOfSupply(state: SimState, world: World): void {
       base.suppliesTons = Math.min(Math.max(room.suppliesTons, base.suppliesTons), base.suppliesTons + (record.suppliesPerDay ?? 0))
     }
     const planes = aircraft.get(base.id) ?? 0
-    base.oilTons = Math.max(0, base.oilTons - planes * OIL_PER_AIRCRAFT)
     const men = menOf(base.garrison)
     const need = men * TONS_PER_MAN + planes * SUPPLIES_PER_AIRCRAFT
     if (need > base.suppliesTons && men > 0) {
@@ -307,6 +345,9 @@ export function dayOfSupply(state: SimState, world: World): void {
       if (Math.floor(state.time / SECONDS_PER_DAY) % 10 === 0) tell(state, { side: base.side, kind: 'storesLow', baseId: base.id, position: { ...record.position } })
     }
     base.suppliesTons = Math.max(0, base.suppliesTons - need)
+    // A week's flying, each day of it counting less as it goes by.
+    if (base.flownTons !== undefined) base.flownTons *= 6 / 7
+    if ((base.flownTons ?? 0) < 0.1) delete base.flownTons
     dayOfFields(state, data, record, base)
     dayOfGuns(world, base, state.time)
   }

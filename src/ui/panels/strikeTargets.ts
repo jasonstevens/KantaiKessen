@@ -21,6 +21,8 @@ export const PART_LABELS: Record<BasePart, string> = { airfield: 'Airfield', gun
 
 /** How far off a target is listed at all: past this it is no strike's business. */
 export const LISTED_NMI = 1000
+/** A base with no airfield is listed only this near: there are too many of them to list further. */
+const PLAIN_NMI = 400
 /** The distance strikes from more than one ship are compared over, to tell which arrives last. */
 const USUAL_NMI = 200
 
@@ -133,7 +135,7 @@ export function strikeTargets(contacts: readonly ContactView[], bases: readonly 
     // On a base of the side's own, only the enemy's men ashore.
     parts: base.side === side ? ['troops'] : [...(base.airfield ? ['airfield' as const] : []), 'ships', ...(base.canal ? ['locks' as const] : []), 'guns', 'stores', 'troops'],
   }))
-  const near = (each: StrikeTarget): boolean => each.nmi <= LISTED_NMI
+  const near = (each: StrikeTarget): boolean => each.nmi <= LISTED_NMI && (each.kind === 'contact' || each.parts.includes('airfield') || each.nmi <= PLAIN_NMI)
   const byNmi = (a: StrikeTarget, b: StrikeTarget): number => a.nmi - b.nmi
   return [...fromContacts.filter(near).sort(byNmi), ...fromBases.filter(near).sort(byNmi)]
 }

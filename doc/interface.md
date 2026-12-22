@@ -712,6 +712,22 @@ The user took up both this and saves as files from the list of suggestions. What
 All original: symbols for forces and contacts drawn for this game, ship outlines generated from class data, a
 palette of its own. No sound in this plan.
 
+## Bases at work (22 December 2026)
+
+From `doc/bases-design.md`, 4.12; the choices are Claude's calls. `e2e/bases.spec.ts` checks it in the browser.
+
+- **"Bombard …"** on a task force's orders, off an enemy base: four buttons, "Airfield", "Guns", "Stores" and "Troops",
+  always all there, with what can't be fired at dimmed and its reason on hover. The one being fired at is lit; pressing it
+  again stops; pressing another shifts fire. Off a base of one's own only "Troops" can be chosen, with the enemy ashore.
+- **"Enter port" with cargo aboard** answers "Order given: unloading first", with how the port works it and about how
+  many hours. The task force stays selected, its button dimmed, and "Supply" shows what is left and how long.
+- **Stocks** gives "Supplies last" (at the last week's flying) and "Unloading" (tons a day, and over what). A flotilla that
+  can carry men has "Troops (men)" beside "Supplies (tons)", and "Land on …" among its places when an enemy base is within
+  half its endurance.
+- **Garrison** has the table of guns and the ground; **Air operations** the fields in use and being built, and the
+  room on them.
+- **Coast guns** have an alert of their own, "Coast guns firing", which stops the clock unless it is changed.
+
 ## Step 8 as built
 
 - **Base panel:** "Stocks" (oil and supplies against the room for them), "Garrison",
@@ -1282,10 +1298,10 @@ buttons go with brass plate."
   seen 9 hours ago: too old a report to send a strike on."). A target too far to draw is pinned to the rim on its
   bearing with its distance.
 - **Under the board:** every target listed again, nearest first, contacts before bases, with its distance and bearing
-  at arrival or its reason. A base is one mark that asks "Airfield" or "Harbour" (and "Canal locks" at Balboa), on
-  the board and in the list.
-- **What is listed:** contacts held or reported, and enemy bases with an airfield, within 1,000 nmi of the force
-  (`src/ui/panels/strikeTargets.ts`).
+  at arrival or its reason. A base is one mark that asks "Airfield", "Harbour" (and "Canal locks" at Balboa), "Guns",
+  "Stores" or "Troops", on the board and in the list; a base of one's own with the enemy ashore asks "Troops" alone.
+- **What is listed:** contacts held or reported, and enemy bases, within 1,000 nmi of the force; a base without an
+  airfield within 400 (`src/ui/panels/strikeTargets.ts`).
 - **The reach rule** (the mockup's assumption, built as recommended; the user chose A and the plate and left the rule
   as offered):
   - A contact is judged where it will be when the strike arrives (`strikeAim` in `src/sim/air/aim.ts`, the same run

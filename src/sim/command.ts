@@ -108,8 +108,8 @@ export interface BattleOrdersChange {
 
 export { ALONGSIDE_NMI }
 
-/** An order is applied or refused; an applied one may carry a warning (one that leaves a force short of fuel). */
-export type CommandResult = { ok: true; warning?: string } | { ok: false; reason: string }
+/** An order is applied or refused; an applied one may carry a warning: one that leaves a force short of fuel, or, `about` unloading, one that takes hours. */
+export type CommandResult = { ok: true; warning?: string; about?: 'unloading' } | { ok: false; reason: string }
 
 const HELD_BY_DISABLED = 'It is lying by a disabled ship: tow her, sink her, or detach the ships with her.'
 
@@ -247,7 +247,7 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       delete taskForce.landing
       const { name } = taskForce
       enterPort(state, world, taskForce, base)
-      return hours > 0 ? { ok: true, warning: `Unloading ${UNLOADING_LABELS[record.unloading.over]}: about ${spell(hours)}. ${name} goes in when it is empty.` } : { ok: true }
+      return hours > 0 ? { ok: true, warning: `Unloading ${UNLOADING_LABELS[record.unloading.over]}: about ${spell(hours)}. ${name} goes in when it is empty.`, about: 'unloading' } : { ok: true }
     }
     case 'FireTorpedoes': {
       const ship = findShip(state, side, command.shipId)

@@ -13,9 +13,10 @@ import { deckPace, deckload } from './wind.ts'
 import { ATTACK_NMI, approach, beginAttack, beginBaseAttack, stepAttack } from './strike.ts'
 import { LOW_PATROL_FT } from './height.ts'
 import { practiceFor } from './practice.ts'
-import { type HomeInfo, available, cannotOperate, chance, flightCount, fromWater, homeFields, homeInfo, homeKey, isAirborne, lose, partsOf, squadronOf, torpedoesRunning } from './squadrons.ts'
+import { type HomeInfo, available, cannotOperate, chance, flightCount, fromWater, homeFields, homeInfo, homeKey, isAirborne, lose, partsOf, squadronOf, tended, torpedoesRunning } from './squadrons.ts'
 import type { StrikePace } from './aim.ts'
 import type { AirMission, Flight, FlightPart, FlightTarget, Home, Load } from './types.ts'
+import { drawSortie, sortieTons } from '../logistics/supply.ts'
 
 /** A lift brings one aircraft up, or strikes one below, in this long. */
 const LIFT_SECONDS = 45
@@ -574,7 +575,7 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
   const landing = isAirborne(flight) || flight.phase === 'landing'
   const working = flight.phase !== 'outbound' && flight.phase !== 'onStation' && flight.phase !== 'formingUp' && flight.phase !== 'attacking'
   const types = working ? partsOf(state, world, flight).map(part => part.aircraft) : []
-  const blocked = info ? types.map(aircraft => cannotOperate(state, world, info, aircraft, landing)).find(why => why !== undefined) : 'gone'
+  const blocked = info ? types.map(aircraft => cannotOperate(state, world, info, aircraft, landing, flight.phase === 'launching')).find(why => why !== undefined) : 'gone'
 
   if (!isAirborne(flight) && flight.phase !== 'landing') {
     // Still aboard or on the field: nothing moves while the home can't work aircraft.
@@ -603,6 +604,10 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
         flight.phase = 'spotting'
       } else {
         flight.phase = 'launching'
+        if (info.kind === 'base') {
+          const drawing = partsOf(state, world, flight).filter(part => !fromWater(part.aircraft) || !tended(state, world, info.base.id, info.side))
+          drawSortie(info.base, drawing.reduce((sum, part) => sum + part.count * sortieTons(world.data, part.aircraft, flight.armed === true), 0))
+        }
       }
       flight.moved = 0
       return

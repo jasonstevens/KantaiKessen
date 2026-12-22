@@ -56,7 +56,7 @@ export interface Sim {
   /** The last refusal from the simulation, with a count so the same reason shows again. */
   refusal: { reason: string; count: number } | undefined
   /** The last warning on an order the simulation took (a force without the fuel for it), counted the same way. */
-  warning: { reason: string; count: number } | undefined
+  warning: { reason: string; about?: 'unloading' | undefined; count: number } | undefined
   /** Why the last autosave could not be stored, counted the same way: told once, until one is stored again. */
   autosaveFailure: { reason: string; count: number } | undefined
   /** Alerts not yet dismissed, the oldest first. */
@@ -98,7 +98,7 @@ export function useSim(): Sim {
   const [stopped, setStopped] = useState(false)
   const [newWarFailed, setNewWarFailed] = useState(false)
   const [refusal, setRefusal] = useState<{ reason: string; count: number }>()
-  const [warning, setWarning] = useState<{ reason: string; count: number }>()
+  const [warning, setWarning] = useState<{ reason: string; about?: 'unloading' | undefined; count: number }>()
   const [autosaveFailure, setAutosaveFailure] = useState<{ reason: string; count: number }>()
   const [alerts, setAlerts] = useState<Alert[]>([])
   const [alertSettings, setAlertSettingsState] = useState(storedAlertSettings)
@@ -137,7 +137,7 @@ export function useSim(): Sim {
           setRefusal(previous => ({ reason: message.reason, count: (previous?.count ?? 0) + 1 }))
           break
         case 'warned':
-          setWarning(previous => ({ reason: message.reason, count: (previous?.count ?? 0) + 1 }))
+          setWarning(previous => ({ reason: message.reason, about: message.about, count: (previous?.count ?? 0) + 1 }))
           break
         case 'scenarios':
           answered = true

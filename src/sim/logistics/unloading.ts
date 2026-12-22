@@ -1,7 +1,7 @@
 import type { Base, UnloadingOver } from '../data/schema.ts'
 import type { BaseState, SimState, World } from '../state.ts'
 import type { TaskForce } from '../unit/taskForce.ts'
-import { addTroops, menOf, roomOf, settleCargo } from './supply.ts'
+import { addTroops, menOf, roomOf, settleCargo, suppliesRoom } from './supply.ts'
 
 /**
  * Cargo goes ashore at the rate the port can work it (`doc/simulation/logistics.md`, "Unloading"): over a beach, by
@@ -73,7 +73,7 @@ export function unloadHour(state: SimState, world: World, taskForce: TaskForce, 
   cargo.suppliesTons -= supplies
   const room = roomOf(record)
   base.oilTons = Math.max(base.oilTons, Math.min(room.oilTons, base.oilTons + oil))
-  base.suppliesTons = Math.max(base.suppliesTons, Math.min(room.suppliesTons, base.suppliesTons + supplies))
+  base.suppliesTons = Math.max(base.suppliesTons, Math.min(suppliesRoom(state, record, base), base.suppliesTons + supplies))
   for (const each of cargo.troops) {
     const going = Math.min(each.men, men)
     if (going <= 0) continue

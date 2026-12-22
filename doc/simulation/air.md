@@ -327,6 +327,8 @@ a base's airfield, its canal's locks or the ships in its harbour goes in as a st
     guns.
   - *The locks:* each section of bombers through the base's fire has its chance of hits on a gate or a lock wall; the
     hits shut the canal as the raid leaves.
+  - *Guns, stores and troops* (22 December 2026): each section's bombs fall on what the raid was sent at (`land.md`, "Fire on
+    a base"). A raid on the guns meets the whole base's fire; one on the enemy ashore at a base of its own meets none.
   - *Ships in harbour:* each section goes for a ship lying there by her worth, through her guns, a share of her
     neighbours' and a share of the base's, through the damage model; between runs their fires burn and their damage
     control works, as at sea.
