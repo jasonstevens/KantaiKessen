@@ -1,12 +1,15 @@
 import { runOn } from '../air/aim.ts'
 import { available } from '../air/squadrons.ts'
 import type { FlightPart } from '../air/types.ts'
-import { MEN_FOR_EACH, believedStrength } from './estimate.ts'
+import { MEN_FOR_EACH, believedGarrison, believedStrength } from './estimate.ts'
+import { allowed, dayOfPlans, holdPlan, notePlan } from './plans.ts'
+import { type Proposal, type Weighing, addTypes, bolder, riskOrderFor, typesOfShips, weigh } from './risk.ts'
 import { WARSHIP_VALUE } from '../combat/submarine.ts'
 import { applyCommand } from '../command.ts'
 import { nextRandom } from '../core/random.ts'
 import { timeOfDate } from '../data/check.ts'
 import { carries } from '../data/lift.ts'
+import { holderNavy } from '../data/ports.ts'
 import type { Base, GameData, ShipType } from '../data/schema.ts'
 import { isUnnamed } from '../data/ships.ts'
 import type { Contact } from '../detect/contacts.ts'
@@ -18,9 +21,9 @@ import { fuelShips, nearestOilBase, oilerOf, seaLetsFuel } from '../logistics/at
 import { canMake, fastestToMake, toGo } from '../logistics/reach.ts'
 import { proposeOil } from '../logistics/rendezvous.ts'
 import { classOf, maxSpeedKnots, rangeNmi, shipsById } from '../logistics/fuel.ts'
-import { BUILDERS, OFF_BASE_NMI, SECONDS_PER_DAY, addTroops, hasStrip, menOf, settleCargo } from '../logistics/supply.ts'
+import { BUILDERS, OFF_BASE_NMI, SECONDS_PER_DAY, addTroops, hasStrip, menOf, settleCargo, strengthOf } from '../logistics/supply.ts'
 import type { BaseState, ShipState, SimState, Troops, World } from '../state.ts'
-import { doctrineOf, staffAppoints } from '../unit/admiral.ts'
+import { type Risk, doctrineOf, staffAppoints } from '../unit/admiral.ts'
 import type { Mission, Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, bearingDegrees, destination, distanceNmi } from '../world/geometry.ts'
 import { type Light, lightAt } from '../world/sky.ts'
@@ -67,11 +70,15 @@ const ESCORT_FROM_NMI = 1200
 const ESCORT_JOINS_NMI = 20
 const ESCORT: ReadonlySet<ShipType> = new Set(['destroyer', 'escort', 'lightCruiser'])
 const COVER_SECONDS = 16 * SECONDS_PER_DAY
+/** A landing is weighed as lying off its beach for this long, and coming at this speed. */
+const LANDING_STAY_SECONDS = 2 * SECONDS_PER_DAY
+const LANDING_KNOTS = 12
 /** Carriers come from within this of the target, where its garrison is thought at least this strong. */
 const CARRIERS_FROM_NMI = 2500
 const CARRIERS_FOR_MEN = 2000
 /** A carrier force stands this far off what it raids, for this long, and a side raids no oftener than this. */
 const RAID_STANDOFF_NMI = 170
+const RAID_KNOTS = 20
 const RAID_SECONDS = 2 * SECONDS_PER_DAY
 const RAID_EVERY_SECONDS = 14 * SECONDS_PER_DAY
 const RAID_REACH_NMI = 2500
@@ -341,11 +348,14 @@ export function openingMission(state: SimState, world: World, taskForce: TaskFor
   return given.kind === 'cover' ? { kind: 'cover', base: given.base, home, until: state.time + COVER_SECONDS } : { kind: given.kind, base: given.base, home }
 }
 
-/** The troops and ships a base could send against so many defenders: undefined if it has not the men or the lift. */
-function expedition(state: SimState, world: World, base: BaseState, need: number, part = false): { units: Troops[]; strength: number; stay: Troops[]; loading: Loading } | undefined {
+/**
+ * The troops and ships a base could send against so many defenders: undefined if it has not the men or the lift. A base
+ * landed on lately keeps its men; one just taken without a fight gives them up only to land further on.
+ */
+function expedition(state: SimState, world: World, base: BaseState, need: number, kind: 'invade' | 'reinforce', part = false): { units: Troops[]; strength: number; stay: Troops[]; loading: Loading } | undefined {
   const record = world.data.bases[base.id]
   const all = menOf(base.garrison)
-  if (base.ashore || [base.landedOn, base.taken].some(since => since !== undefined && state.time - since < HOLD_LANDED_ON_SECONDS)) return undefined
+  if (base.ashore || [base.landedOn, kind === 'reinforce' ? base.taken : undefined].some(since => since !== undefined && state.time - since < HOLD_LANDED_ON_SECONDS)) return undefined
   const keep = record?.port === 'anchorage' ? 0 : Math.min(KEEP_MEN, all * KEEP_SHARE)
   // The fewest formations that are enough: the smallest that covers what is still wanted, else the largest and on.
   const units: Troops[] = []
@@ -410,15 +420,19 @@ function expedition(state: SimState, world: World, base: BaseState, need: number
   return { units, strength, stay, loading: { merchants, units: units.map(each => each.unitId), suppliesTons: suppliesFor(men), ...(craft && { flotillas: [craft.id] }) } }
 }
 
-/** Forms the forces for a landing on a base, or to reinforce one. Returns whether the landing force sailed. */
+/** The warships at a staging base that would go with a landing or a relief, and what they load for the way. */
+function escortsAt(state: SimState, world: World, side: Side, staging: BaseState, nmi: number): { ships: ShipState[]; loading: Loading } {
+  const fit = sparing(fitShips(state, world.data, staging.id, side))
+  return outfit(world, staging, fit, [...take(fit, 'destroyer', 6), ...take(fit, 'escort', 4), ...take(fit, 'lightCruiser', 1)], nmi)
+}
+
 /** Forms the force for a landing or a relief at a staging base and sends it on its way. */
 function send(state: SimState, world: World, side: Side, target: BaseState, staging: BaseState, nmi: number, found: { units: Troops[]; stay: Troops[]; loading: Loading }, kind: 'invade' | 'reinforce'): boolean {
   const data = world.data
   const record = data.bases[target.id]
   if (!record) return false
   const to = nameOf(world, target.id)
-  const fit = sparing(fitShips(state, data, staging.id, side))
-  const escorts = outfit(world, staging, fit, [...take(fit, 'destroyer', 6), ...take(fit, 'escort', 4), ...take(fit, 'lightCruiser', 1)], nmi)
+  const escorts = escortsAt(state, world, side, staging, nmi)
   const loading = { ...found.loading, ...(escorts.loading.oilTons !== undefined && { oilTons: escorts.loading.oilTons }), merchants: { ...found.loading.merchants, ...escorts.loading.merchants } }
   // A formation that leaves a rear party embarks without it.
   for (const rear of found.stay) {
@@ -453,17 +467,22 @@ function escort(state: SimState, world: World, side: Side, force: TaskForce, sta
   }
 }
 
-/** A landing's heavier company: a covering force from the port near the staging base that has the most to send, and carriers against a base thought strongly held. */
-function support(state: SimState, world: World, side: Side, target: BaseState, staging: BaseState, need: number): void {
+interface Company {
+  base: BaseState
+  ships: ShipState[]
+  loading: Loading
+}
+
+/** The covering force a landing could have, less ships already spoken for: from the port near the staging base that has the most to send. */
+function coverFor(state: SimState, world: World, side: Side, target: BaseState, staging: BaseState, taken: ReadonlySet<ShipState> = new Set()): Company | undefined {
   const data = world.data
   const record = data.bases[target.id]
-  if (!record) return
-  const to = nameOf(world, target.id)
+  if (!record) return undefined
   const stagingAt = data.bases[staging.id]?.position ?? record.position
-  let cover: { base: BaseState; ships: ShipState[]; loading: Loading; worth: number } | undefined
+  let cover: (Company & { worth: number }) | undefined
   for (const { base, nmi: from } of basesNear(state, world, side, stagingAt)) {
     if (from > COVER_FROM_NMI) break
-    const there = sparing(fitShips(state, data, base.id, side))
+    const there = sparing(fitShips(state, data, base.id, side)).filter(each => !taken.has(each.ship))
     const heavy = [...take(there, HEAVY, 2), ...take(there, 'heavyCruiser', 4), ...take(there, 'lightCruiser', 2)]
     if (heavy.length === 0) continue
     const out = distanceNmi(data.bases[base.id]?.position ?? record.position, record.position)
@@ -472,47 +491,130 @@ function support(state: SimState, world: World, side: Side, target: BaseState, s
     const worth = able.ships.filter(ship => heavy.includes(ship)).reduce((sum, ship) => sum + WARSHIP_VALUE[classOf(data, ship.id)?.type as ShipType], 0)
     if (worth > 0 && (!cover || worth > cover.worth)) cover = { base, ...able, worth }
   }
-  if (cover) {
-    const covering = formTaskForce(state, world, side, cover.base.id, cover.ships, `${to} covering force`, cover.loading)
-    if (typeof covering !== 'string') {
-      order(state, world, covering, { kind: 'cover', base: target.id, home: cover.base.id, until: state.time + COVER_SECONDS }, `The staff has sent a covering force from ${nameOf(world, cover.base.id)} for the landing at ${to}.`)
-      sail(state, world, covering, standOff(world, target.id, cover.base.id, 25), cover.base.id, 18)
+  return cover
+}
+
+/** Sends a landing's covering force, where it has one. */
+function sendCover(state: SimState, world: World, side: Side, target: BaseState, cover: Company): void {
+  const to = nameOf(world, target.id)
+  const covering = formTaskForce(state, world, side, cover.base.id, cover.ships, `${to} covering force`, cover.loading)
+  if (typeof covering === 'string') return
+  order(state, world, covering, { kind: 'cover', base: target.id, home: cover.base.id, until: state.time + COVER_SECONDS }, `The staff has sent a covering force from ${nameOf(world, cover.base.id)} for the landing at ${to}.`)
+  sail(state, world, covering, standOff(world, target.id, cover.base.id, 25), cover.base.id, 18)
+}
+
+/** The ships and men out on an operation at a base: every force of the side's whose mission is there. */
+const outAt = (state: SimState, side: Side, baseId: string): TaskForce[] => state.taskForces.filter(taskForce => taskForce.side === side && taskForce.mission !== undefined && 'base' in taskForce.mission && taskForce.mission.base === baseId && taskForce.mission.kind !== 'retire')
+
+/** Whether the side's men ashore at a base are out of supplies, or losing by what its staff believes. */
+function pressedAt(state: SimState, world: World, side: Side, base: BaseState): boolean {
+  if (!base.ashore) return false
+  const own = base.side === side
+  const men = strengthOf(world.data, own ? base.garrison : base.ashore.troops)
+  const estimate = state.estimates[side]
+  const facing = own ? estimate.ashore[base.id] : believedGarrison(state, world, side, base.id)
+  return (own ? base.suppliesTons : base.ashore.suppliesTons) <= 0 || (facing !== undefined && men < facing.men * facing.quality)
+}
+
+/** The risk a side's staff will run for a base: its fleet's order for forces of the kind, and a step more where its men there are starving or losing. */
+export function riskAt(state: SimState, world: World, side: Side, base: BaseState, kind: 'landing' | 'striking'): Risk {
+  const risk = riskOrderFor(state, side, kind)
+  return pressedAt(state, world, side, base) ? bolder(risk) : risk
+}
+
+/**
+ * Weighs a landing before anything sails: its escort and cover with what is out there already, for the days it lies
+ * off the beach. Carriers go too where the base is thought strongly held, or where they give the cover from the air
+ * the landing would be held for the want of.
+ */
+function weighLanding(state: SimState, world: World, side: Side, target: BaseState, staging: BaseState, nmi: number, need: number, carriers: ReturnType<typeof carriersFor>, given: boolean): { weighing: Weighing; cover?: Company; carriers: boolean } {
+  const data = world.data
+  const from = data.bases[staging.id]?.position ?? { lat: 0, lon: 0 }
+  const escorts = escortsAt(state, world, side, staging, nmi).ships
+  const cover = coverFor(state, world, side, target, staging, new Set([...escorts, ...(carriers?.ships ?? [])]))
+  const arrive = state.time + (nmi / LANDING_KNOTS) * 3600
+  const already = outAt(state, side, target.id).flatMap(taskForce => taskForce.shipIds.map(id => ({ id })))
+  const proposal: Proposal = {
+    side, at: data.bases[target.id]?.position ?? from, from, arrive, leave: arrive + LANDING_STAY_SECONDS, speedKnots: LANDING_KNOTS,
+    ships: addTypes({ transport: 1 }, typesOfShips(world, [...escorts, ...(cover?.ships ?? []), ...already])), risk: riskAt(state, world, side, target, 'landing'), carrierAircraft: aircraftAboard(state, already),
+  }
+  const withCarriers = (): Weighing => weigh(state, world, { ...proposal, ships: addTypes(proposal.ships, typesOfShips(world, carriers?.ships ?? [])), carrierAircraft: (proposal.carrierAircraft ?? 0) + aircraftAboard(state, carriers?.ships ?? []) })
+  const wanted = carriers !== undefined && (given || need >= CARRIERS_FOR_MEN * MEN_FOR_EACH_OVERDUE)
+  let weighing = wanted ? withCarriers() : weigh(state, world, proposal)
+  let go = wanted
+  if (!weighing.go && carriers && !wanted) {
+    const better = withCarriers()
+    if (better.go) {
+      weighing = better
+      go = true
     }
   }
-  if (need >= CARRIERS_FOR_MEN * MEN_FOR_EACH_OVERDUE) carrierForce(state, world, side, target, `${to} carrier force`, `to strike ${to} before the landing`)
+  return { weighing, ...(cover && { cover }), carriers: go }
 }
 
 /**
  * Sends men to a base: from the nearest base that has enough of them and the lift; or, for a landing no one base
  * can mount, from every base near the target that can spare some, if together they are enough.
  */
-function launch(state: SimState, world: World, side: Side, target: BaseState, need: number, kind: 'invade' | 'reinforce'): boolean {
+function launch(state: SimState, world: World, side: Side, target: BaseState, need: number, kind: 'invade' | 'reinforce', carriersFollow = false): boolean {
   const record = world.data.bases[target.id]
   if (!record) return false
+  const to = nameOf(world, target.id)
   const near = basesNear(state, world, side, record.position).filter(each => each.base !== target)
+  const parts: { staging: BaseState; nmi: number; found: ReturnType<typeof expedition> }[] = []
   for (const { base: staging, nmi } of near) {
     if (nmi > STAGING_REACH_NMI) break
-    const found = expedition(state, world, staging, need)
-    if (!found || !send(state, world, side, target, staging, nmi, found, kind)) continue
-    if (kind === 'invade') support(state, world, side, target, staging, need)
-    return true
-  }
-  if (kind === 'reinforce') return false
-  const parts: { staging: BaseState; nmi: number; found: NonNullable<ReturnType<typeof expedition>> }[] = []
-  let strength = 0
-  for (const { base: staging, nmi } of near) {
-    if (nmi > TOGETHER_REACH_NMI || strength >= need) break
-    const found = expedition(state, world, staging, need - strength, true)
+    const found = expedition(state, world, staging, need, kind)
     if (!found) continue
     parts.push({ staging, nmi, found })
-    strength += found.strength
+    break
   }
-  if (strength < need) return false
+  if (parts.length === 0) {
+    if (kind === 'reinforce') return false
+    let strength = 0
+    for (const { base: staging, nmi } of near) {
+      if (nmi > TOGETHER_REACH_NMI || strength >= need) break
+      const found = expedition(state, world, staging, need - strength, kind, true)
+      if (!found) continue
+      parts.push({ staging, nmi, found })
+      strength += found.strength
+    }
+    if (strength < need) return false
+  }
+  const { staging: first, nmi: off } = parts[0] as (typeof parts)[number]
+  let weighed: ReturnType<typeof weighLanding> | undefined
+  if (kind === 'invade') {
+    weighed = weighLanding(state, world, side, target, first, off, need, carriersFor(state, world, side, target), carriersFollow)
+    const go = allowed(state, side, 'landing', target.id, weighed.weighing.go)
+    if (!go) {
+      holdPlan(state, world, side, 'landing', target.id, `the landing on ${to}`, weighed.weighing)
+      return false
+    }
+  }
   let sent = false
-  for (const { staging, nmi, found } of parts) {
-    if (!send(state, world, side, target, staging, nmi, found, 'invade')) continue
-    if (!sent) support(state, world, side, target, staging, need)
+  let went = 0
+  const gone: BaseState[] = []
+  // Where the one base could not sail its force after all, the next that has the men is tried.
+  const others = parts.length > 1 ? [] : near.slice(near.findIndex(each => each.base === first) + 1).filter(each => each.nmi <= STAGING_REACH_NMI)
+  for (const { base: staging, nmi } of others) parts.push({ staging, nmi, found: undefined })
+  const single = others.length > 0
+  for (const part of parts) {
+    if (sent && single) break
+    const { staging, nmi } = part
+    const found = (part.found ??= expedition(state, world, staging, need, kind))
+    if (!found || !send(state, world, side, target, staging, nmi, found, kind)) continue
+    if (!sent && weighed) {
+      const cover = coverFor(state, world, side, target, staging)
+      if (cover) sendCover(state, world, side, target, cover)
+      if (weighed.carriers && !carriersFollow) carrierForce(state, world, side, target, `${to} carrier force`, `to strike ${to} before the landing`)
+    }
     sent = true
+    went += menOf(found.units)
+    gone.push(staging)
+  }
+  if (sent && weighed) {
+    const men = went.toLocaleString('en-GB')
+    notePlan(state, world, { side, kind: 'landing', base: target.id, standing: 'ordered', why: `Landing ${men} men on ${to}, from ${nameOf(world, (gone[0] as BaseState).id)}${gone.length > 1 ? ' and elsewhere' : ''}. ${weighed.weighing.why}`, weighing: weighed.weighing, taskForceIds: outAt(state, side, target.id).map(each => each.id) })
   }
   return sent
 }
@@ -523,11 +625,17 @@ export function standOff(world: World, baseId: string, homeId: string, nmi: numb
   return home ? destination(at, bearingDegrees(at, home), nmi) : at
 }
 
-/** Sends the carriers of the nearest port that has some, with an air group aboard, to raid a base. Returns whether they sailed. */
-function carrierForce(state: SimState, world: World, side: Side, target: BaseState, name: string, why: string, stay?: number, reach = CARRIERS_FROM_NMI): boolean {
+/** The aircraft aboard ships. */
+export function aircraftAboard(state: SimState, ships: readonly Pick<ShipState, 'id'>[]): number {
+  const ids = new Set(ships.map(ship => ship.id))
+  return state.squadrons.reduce((sum, squadron) => sum + ('shipId' in squadron.home && ids.has(squadron.home.shipId) ? squadron.strength : 0), 0)
+}
+
+/** The carriers a side could send against a base: those of the nearest port that has some with an air group aboard, and their screen. */
+function carriersFor(state: SimState, world: World, side: Side, target: BaseState, reach = CARRIERS_FROM_NMI): (Company & { nmi: number }) | undefined {
   const data = world.data
   const record = data.bases[target.id]
-  if (!record) return false
+  if (!record) return undefined
   const flying = new Set(state.squadrons.filter(squadron => squadron.side === side && 'shipId' in squadron.home && squadron.strength > 0).map(squadron => ('shipId' in squadron.home ? squadron.home.shipId : '')))
   for (const { base, nmi } of basesNear(state, world, side, record.position)) {
     if (nmi > reach) break
@@ -536,20 +644,37 @@ function carrierForce(state: SimState, world: World, side: Side, target: BaseSta
     const carriers = fit.filter(each => CARRIERS.has(each.type) && flying.has(each.ship.id)).slice(0, side === 'japan' ? 4 : 2).map(each => each.ship)
     if (carriers.length === 0) continue
     const able = outfit(world, base, fit, [...carriers, ...take(fit, 'heavyCruiser', 2), ...take(fit, 'lightCruiser', 1), ...take(fit, 'destroyer', 6)], nmi)
-    if (!able.ships.some(ship => carriers.includes(ship))) continue
-    const force = formTaskForce(state, world, side, base.id, able.ships, name, able.loading)
-    if (typeof force === 'string') continue
-    order(state, world, force, { kind: 'raid', base: target.id, home: base.id, ...(stay !== undefined && { stay }) }, `The staff has sent carriers from ${nameOf(world, base.id)} ${why}.`)
-    return sail(state, world, force, standOff(world, target.id, base.id, RAID_STANDOFF_NMI), base.id, 20)
+    if (able.ships.some(ship => carriers.includes(ship))) return { base, nmi, ...able }
   }
-  return false
+  return undefined
 }
 
-/** The navy holding a base on a day, by the record. */
-function holderNavy(record: GameData['bases'][string], time: number): string | undefined {
-  let navy: string | undefined
-  for (const owner of record.owners) if (timeOfDate(owner.from) <= time) navy = owner.navy
-  return navy
+/** Sends the carriers of the nearest port that has some, with an air group aboard, to raid a base. Returns whether they sailed. */
+function carrierForce(state: SimState, world: World, side: Side, target: BaseState, name: string, why: string, stay?: number, reach = CARRIERS_FROM_NMI): boolean {
+  const found = carriersFor(state, world, side, target, reach)
+  if (!found) return false
+  const { base } = found
+  const force = formTaskForce(state, world, side, base.id, found.ships, name, found.loading)
+  if (typeof force === 'string') return false
+  order(state, world, force, { kind: 'raid', base: target.id, home: base.id, ...(stay !== undefined && { stay }) }, `The staff has sent carriers from ${nameOf(world, base.id)} ${why}.`)
+  return sail(state, world, force, standOff(world, target.id, base.id, RAID_STANDOFF_NMI), base.id, 20)
+}
+
+/** A raid by carriers alone, weighed first: only where they can fight whatever carriers are believed near. */
+function raid(state: SimState, world: World, side: Side, target: BaseState, reach: number): boolean {
+  const found = carriersFor(state, world, side, target, reach)
+  const from = found && world.data.bases[found.base.id]?.position
+  if (!found || !from) return false
+  const to = nameOf(world, target.id)
+  const arrive = state.time + (found.nmi / RAID_KNOTS) * 3600
+  const weighing = weigh(state, world, { side, at: standOff(world, target.id, found.base.id, RAID_STANDOFF_NMI), from, arrive, leave: arrive + RAID_SECONDS, ships: typesOfShips(world, found.ships), speedKnots: RAID_KNOTS, risk: riskOrderFor(state, side, 'striking'), carrierAircraft: aircraftAboard(state, found.ships) })
+  if (!allowed(state, side, 'carriers', target.id, weighing.go)) {
+    holdPlan(state, world, side, 'carriers', target.id, `the carrier raid on ${to}`, weighing)
+    return false
+  }
+  if (!carrierForce(state, world, side, target, `${to} raiding force`, `to raid ${to}`, undefined, reach)) return false
+  notePlan(state, world, { side, kind: 'carriers', base: target.id, standing: 'ordered', why: `Raiding ${to} with carriers from ${nameOf(world, found.base.id)}. ${weighing.why}`, weighing, taskForceIds: outAt(state, side, target.id).map(each => each.id) })
+  return true
 }
 
 /**
@@ -593,7 +718,7 @@ export function drawOut(state: SimState, world: World, missions: Mission[]): voi
   for (const { base } of wanted.slice(0, 6)) {
     const to = nameOf(world, base.id)
     const need = Math.max(FEWEST_MEN, Math.ceil(believedStrength(state, world, 'japan', base.id) * MEN_FOR_EACH))
-    if (!launch(state, world, 'japan', base, need, 'invade')) continue
+    if (!launch(state, world, 'japan', base, need, 'invade', true)) continue
     carrierForce(state, world, 'japan', base, `${to} carrier striking force`, `to bring the enemy's carriers to battle off ${to}`, DRAW_OUT_STAY_SECONDS)
     const known = nextRandom(state.random, state.seed, 'signals') < (state.time >= WARNING_FROM ? WARNING_CHANCE : WARNING_CHANCE_BEFORE)
     state.drawOut = { base: base.id, time: state.time, known }
@@ -740,6 +865,7 @@ function ferryLift(state: SimState, world: World, side: Side): void {
 /** Once a day: each side's staff, where it runs the fleet, decides what its ships are to do. */
 export function dayOfTheatre(state: SimState, world: World): void {
   const data = world.data
+  dayOfPlans(state)
   for (const side of ['allies', 'japan'] as const) {
     if (staffRunsConvoys(state, side)) rescue(state, world, side)
     if (!staffRunsOperations(state, side)) continue
@@ -825,7 +951,7 @@ export function dayOfTheatre(state: SimState, world: World): void {
         const weighed = port && port.nmi / (record.canal ? CANAL_RAID_WORTH : 1)
         if (port && weighed !== undefined && port.nmi <= reach && port.nmi >= RAID_STANDOFF_NMI * 1.5 && (!best || weighed < best.weighed)) best = { base, weighed, reach }
       }
-      if (best && carrierForce(state, world, side, best.base, `${nameOf(world, best.base.id)} raiding force`, `to raid ${nameOf(world, best.base.id)}`, undefined, best.reach)) state.lastRaid[side] = state.time
+      if (best && raid(state, world, side, best.base, best.reach)) state.lastRaid[side] = state.time
     }
   }
 }

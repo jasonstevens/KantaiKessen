@@ -4,8 +4,8 @@
  *   node scripts/headless.ts [days] [scenario] [--seed=1] [--engaged] [--log] [--causes]
  *
  * Each month it prints the bases that changed hands and the ships each side lost, beside what history has for the
- * same month (from the dates in `bases/` and the fates in `ships/`). `--log` prints the staff's landings and the
- * bases taken as they happen. It ends with each side's losses by type of ship beside history's for the same days,
+ * same month (from the dates in `bases/` and the fates in `ships/`). `--log` prints the staff's landings, the
+ * bases taken and the staffs' plans, each as it is made, held or ruled, as they happen. It ends with each side's losses by type of ship beside history's for the same days,
  * so runs of several seeds can be set side by side; `--causes` adds how each side's ships went down. How long the run took is printed for interest; it is held to no target.
  *
  * It ends with a fuel report: ship-hours spent dry at sea by side and year, the oilers and tankers lost by cause,
@@ -81,6 +81,8 @@ let monthFrom = state.time
 let taken: string[] = []
 let lost: Record<'allies' | 'japan', string[]> = { allies: [], japan: [] }
 let seenMessage = 0
+/** The staffs' plans as last printed, so each is printed when it is made and when it changes. */
+const seenPlans = new Map<number, string>()
 let hotSeconds = 0
 /** Ships found on land, tick by tick, and the first few of them. */
 let onLand = 0
@@ -303,6 +305,12 @@ for (let day = 0; day < days; day++) {
     lost[ship.side].push(ship.id)
   }
   if (log) {
+    for (const plan of state.plans) {
+      const stands = `${plan.standing}${plan.ruling ? `, ruled ${plan.ruling}` : ''}`
+      if (seenPlans.get(plan.id) === stands) continue
+      seenPlans.set(plan.id, stands)
+      console.log(`${formatTime(state.time)}: ${plan.side} plan, ${plan.kind} at ${world.data.bases[plan.base]?.name ?? plan.base}, ${stands}: ${plan.why}`)
+    }
     for (const taskForce of state.taskForces) {
       if (taskForce.id <= seenMessage || !taskForce.mission || taskForce.mission.kind === 'retire') continue
       console.log(`${formatTime(state.time)}: ${taskForce.side} ${taskForce.name} (${taskForce.mission.kind}, ${taskForce.shipIds.length} ships${taskForce.cargo ? `, ${taskForce.cargo.troops.reduce((sum, each) => sum + each.men, 0)} men` : ''})`)

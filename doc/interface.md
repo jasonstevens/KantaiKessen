@@ -756,6 +756,11 @@ palette of its own. No sound in this plan.
 
 ## Step 9 as built
 
+- "The staff's plans", the last line of "Left to the staff" with how many there are, opens a panel of what the staff
+  has ordered or holds back from, by base: where each stands and since when, and why, with the figures it was weighed by
+  (22 December 2026). Each has "Hold" and "Go", always there and the same size. Pressed, a button stays lit, and pressed
+  again leaves the matter to the staff; "Go" is dimmed on what is ordered already, and both on what is done. The first
+  time the staff holds a plan it is told as an "Order from the staff" is.
 - "Left to the staff" (under the forces tree) gains "Fleet operations", unticked as a war opens. Ticked, the
   staff plans the side's landings, covering forces, raids and intercepts from the ships in port (`doc/ai.md`).
 - A task force's panel has "Mission" (`src/ui/panels/TaskForceMission.tsx`): what the staff has it doing and

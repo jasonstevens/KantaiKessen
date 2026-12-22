@@ -125,8 +125,8 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
     action three ships can claim one. A claim goes when she is identified again, when more of her type are seen than
     it leaves, or on the player's word. Merchant ships and auxiliaries are not counted.
   - *Where they are* (the heavy types): where a contact of the last 12 hours has them; the port nearest where one was
-    last seen before that; where signals intelligence puts them; and the rest shared among his fleet bases, by the
-    ports he has been seen to use in the last 60 days.
+    last seen before that; where signals intelligence puts them; and the rest shared among his fleet bases, each
+    navy's among those its ships use (`src/sim/data/ports.ts`), by the ports he has been seen to use in the last 60 days.
   - *What holds a base*: the formations the data has there on the day the war opened, men of a formation made from
     another counted once; 1,000 men a transport seen going in; and once the side's men are fighting there, a quarter
     of the way to the truth each day. What comes unseen is not counted. The enemy ashore on a base of the side's own
@@ -134,6 +134,19 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
   - *His fields in use*: those the scenario has aircraft at, by no known number, then those his raids are put down
     to (the nearest he could have flown from), each forgotten after 14 days without one.
   - The player sees it all in "Intelligence" and on a base's panel (`interface.md`).
+- **Weighing** (`src/sim/ai/risk.ts`; the constants and where they come from in `theatre-staff-design.md`, 3.2). A
+  landing, a carrier raid and a carrier attack are weighed before anything sails, and the figures kept with the plan.
+  What the force would meet is every group of the enemy's the staff places near enough to reach it, at 22 knots and
+  with six hours to sail if in port, between its first being seen (a daylight hour within 350 miles of a field he uses)
+  and its leaving; his carriers count by the daylight there is. It goes if it is worth one and a half times that on a
+  low risk order, as much on medium, two thirds on high; the order is its fleet's, and a step bolder where the side's
+  men on the base starve or are losing. Warships spend two, five or eight hours of daylight within 170 miles of a
+  field in use; transports none, but where a dozen of the side's own fighters reach the place, or carriers go with as
+  many aircraft as he is believed to have. A landing held for want of cover from the air takes the carriers along, if
+  that is enough.
+- **The staff's plans** (`src/sim/ai/plans.ts`, `state.plans`). Each operation the staff holds or orders is a plan, with
+  its reasons. The player reads them in "The staff's plans" and can rule on each (`RulePlan`): Hold stops it and turns
+  what has sailed for home, unless its men are landing; Go has it done whatever the weighing says.
 - **Each day** (`dayOfTheatre`), in this order:
   - A force lying stopped at sea with nothing to do is brought in (for the player's side, only one they have handed
     over): to the nearest port with 10,000 tons of oil that is 800 miles from the enemy's airfields and 1,000 from his

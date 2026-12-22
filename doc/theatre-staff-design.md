@@ -657,6 +657,16 @@ seen for eight hours; carriers count for nothing against a force seen only in th
 daylight hour under a believed field and allowed it with 12 fighters of its own at the place; the three risk orders
 give three answers on the same figures; `why` names the base, the ships believed and both worths.
 
+**As built (step 3, 22 December 2026; the changes are Claude's calls).** `risk.ts` and `plans.ts` weigh landings with
+their cover, carrier raids and the carriers' attacks. What differs from the above: own fighters cover a place their
+radius reaches, not only one within 170 miles, or Formosa's Zeros would not cover Luzon; a force whose carriers have as
+many aircraft as the enemy is believed to have near is not bound by the hours of daylight; plans have a ninth kind,
+`carriers`; "Hold" also turns home what has sailed; and the enemy's ships that nobody has seen are shared among fleet
+bases navy by navy, so the American battleships are not looked for at Singapore. R5 (3.3) is narrowed: over 70 days of
+one war (seed 1) Japan held 16 bases it had taken with R5 as built and 24 without the part about bases taken without a
+fight, because every landing party sat still for 120 days where it landed. Such a base now keeps its men from being
+moved to the rear, which was the fault R5 was for, and may still send them to land further on.
+
 ### 3.3 First repairs
 
 Small changes to `ai/theatre.ts` and `ai/carriers.ts` that need no new state. They come first in the build (step 1)

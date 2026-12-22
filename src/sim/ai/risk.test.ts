@@ -1,0 +1,102 @@
+import { describe, expect, it } from 'vitest'
+import { timeOfDate } from '../data/check.ts'
+import type { SimState } from '../state.ts'
+import { createWar } from '../war/scenario.ts'
+import { type Position, destination } from '../world/geometry.ts'
+import { loadWorld } from '../world/testWorld.ts'
+import { lightAt } from '../world/sky.ts'
+import type { PlacedGroup } from './estimate.ts'
+import { type Proposal, bolder, weigh } from './risk.ts'
+
+const world = loadWorld()
+const at = (baseId: string): Position => ({ ...world.data.bases[baseId]!.position })
+
+/** A war in which the Allied staff believes in no enemy ship or field but those a test gives it. */
+function quiet(): SimState {
+  const state = createWar(world, '1942-06-08', 3)
+  state.squadrons = []
+  state.estimates.allies.groups = []
+  state.estimates.allies.fields = {}
+  return state
+}
+
+const group = (position: Position, types: PlacedGroup['types'], baseId?: string): PlacedGroup => ({ at: position, types, asOf: 0, from: 'contact', ...(baseId && { baseId }) }) as PlacedGroup
+
+/** The first hour of night at a place from a time, or of day. */
+function first(from: number, place: Position, night: boolean): number {
+  for (let time = from; ; time += 3600) if (lightAt(time, place).daylight < 0.5 === night && lightAt(time - 3600, place).daylight < 0.5 !== night) return time
+}
+
+const GUADALCANAL = at('guadalcanal')
+const START = timeOfDate('1942-06-08')
+const HOUR = 3600
+
+/** A cruiser force at Guadalcanal, from 200 miles south, there for so long. */
+const proposal = (hours: number, more: Partial<Proposal> = {}): Proposal => {
+  const arrive = more.arrive ?? START + 48 * HOUR
+  return { side: 'allies', at: GUADALCANAL, from: destination(GUADALCANAL, 180, 200), arrive, leave: arrive + hours * HOUR, ships: { heavyCruiser: 2, destroyer: 4 }, speedKnots: 25, risk: 'medium', ...more }
+}
+
+describe('weighing an operation', () => {
+  it('reads what the staff believes, never where the enemy is', () => {
+    const state = createWar(world, '1942-06-08', 3)
+    const before = weigh(state, world, proposal(48))
+    for (const taskForce of state.taskForces) if (taskForce.side === 'japan') taskForce.position = { ...GUADALCANAL }
+    for (const squadron of state.squadrons) if (squadron.side === 'japan' && 'baseId' in squadron.home) squadron.strength *= 3
+    expect(weigh(state, world, proposal(48))).toEqual(before)
+  })
+
+  it('counts a group in port 500 miles off against a stay of two days, not of eight hours', () => {
+    const state = quiet()
+    state.estimates.allies.groups = [group(destination(GUADALCANAL, 300, 500), { heavyCruiser: 4 }, 'rabaul')]
+    expect(weigh(state, world, proposal(48)).theirs).toBe(12)
+    expect(weigh(state, world, proposal(8)).theirs).toBe(0)
+  })
+
+  it('counts carriers for nothing against a force there only in the dark', () => {
+    const state = quiet()
+    state.estimates.allies.groups = [group(destination(GUADALCANAL, 300, 60), { fleetCarrier: 2 })]
+    const dusk = first(START + 48 * HOUR, GUADALCANAL, true)
+    expect(weigh(state, world, proposal(8, { arrive: dusk })).theirs).toBe(0)
+    const dawn = first(START + 48 * HOUR, GUADALCANAL, false)
+    expect(weigh(state, world, proposal(8, { arrive: dawn })).theirs).toBe(20)
+  })
+
+  it('refuses transports an hour of daylight under a field believed in use, but not with fighters of its own there', () => {
+    const state = createWar(world, '1942-06-08', 3)
+    const fighter = structuredClone(state.squadrons.find(squadron => squadron.side === 'allies' && world.data.aircraft[squadron.aircraft]?.role === 'fighter')!)
+    state.squadrons = []
+    state.estimates.allies.groups = []
+    state.estimates.allies.fields = { guadalcanal: { ...Object.values(state.estimates.allies.fields)[0], aircraft: 30, asOf: state.time } }
+    const landing = proposal(24, { ships: { transport: 4, destroyer: 6 } })
+    const held = weigh(state, world, landing)
+    expect(held.daylightHours).toBeGreaterThan(0)
+    expect(held).toMatchObject({ go: false, wantsAir: true, aircraft: 30 })
+    state.squadrons = [{ ...fighter, home: { baseId: 'tulagi' }, strength: 12 }]
+    expect(weigh(state, world, landing).go).toBe(true)
+    state.squadrons[0]!.strength = 11
+    expect(weigh(state, world, landing).go).toBe(false)
+  })
+
+  it('answers each risk order its own way', () => {
+    const state = quiet()
+    // Worth 8 against 8, then 10.
+    const go = (types: PlacedGroup['types']): boolean[] => {
+      state.estimates.allies.groups = [group(GUADALCANAL, types)]
+      return (['low', 'medium', 'high'] as const).map(risk => weigh(state, world, proposal(24, { risk })).go)
+    }
+    expect(go({ heavyCruiser: 2, lightCruiser: 1 })).toEqual([false, true, true])
+    expect(go({ heavyCruiser: 2, lightCruiser: 2 })).toEqual([false, false, true])
+    expect(go({ heavyCruiser: 4 })).toEqual([false, false, false])
+    expect([bolder('low'), bolder('medium'), bolder('high')]).toEqual(['medium', 'high', 'high'])
+  })
+
+  it('says what is believed there, where, and what each side is worth', () => {
+    const state = quiet()
+    state.estimates.allies.groups = [group(at('rabaul'), { heavyCruiser: 5 }, 'rabaul')]
+    const { why } = weigh(state, world, proposal(48))
+    expect(why).toContain('five heavy cruisers at Rabaul')
+    expect(why).toContain('worth 15')
+    expect(why).toContain('worth 8')
+  })
+})

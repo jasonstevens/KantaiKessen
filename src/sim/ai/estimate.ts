@@ -4,7 +4,8 @@ import { WARSHIP_VALUE } from '../combat/submarine.ts'
 import { SECONDS_PER_DAY, type SimTime } from '../core/clock.ts'
 import { sideOf, timeOfDate } from '../data/check.ts'
 import { FAST_TROOPS } from '../data/lift.ts'
-import type { GameData, ShipType } from '../data/schema.ts'
+import { PORTS_OF, holderNavy } from '../data/ports.ts'
+import type { GameData, Navy, ShipType } from '../data/schema.ts'
 import { type Claim, UNCOUNTED } from '../detect/claims.ts'
 import { FORGOTTEN_AFTER_SECONDS, type Contact } from '../detect/contacts.ts'
 import { menOf, strengthOf } from '../logistics/supply.ts'
@@ -107,7 +108,8 @@ export function openEstimates(state: SimState, world: World): void {
   for (const base of state.bases) if (used.has(base.id)) state.estimates[other(base.side)].fields[base.id] = { aircraft: UNKNOWN_FIELD_AIRCRAFT, asOf: state.time }
 }
 
-const lists = new WeakMap<GameData, Map<string, Partial<Record<ShipType, number>>>>()
+type NavyLists = Partial<Record<Navy, Partial<Record<ShipType, number>>>>
+const lists = new WeakMap<GameData, Map<string, NavyLists>>()
 
 /**
  * The enemy's ships by type that a side's staff knows to be in the theatre: those of his navies on the scenario's
@@ -115,6 +117,13 @@ const lists = new WeakMap<GameData, Map<string, Partial<Record<ShipType, number>
  * after she joined; less those recalled. Read from the data alone, never from the war.
  */
 export function listed(data: GameData, scenarioId: string | undefined, side: Side, time: SimTime): Partial<Record<ShipType, number>> {
+  const counts: Partial<Record<ShipType, number>> = {}
+  for (const types of Object.values(listedByNavy(data, scenarioId, side, time))) for (const [type, count] of Object.entries(types) as [ShipType, number][]) counts[type] = (counts[type] ?? 0) + count
+  return counts
+}
+
+/** The same by navy. */
+function listedByNavy(data: GameData, scenarioId: string | undefined, side: Side, time: SimTime): NavyLists {
   let known = lists.get(data)
   if (!known) lists.set(data, (known = new Map()))
   const day = Math.floor(time / SECONDS_PER_DAY)
@@ -128,12 +137,13 @@ export function listed(data: GameData, scenarioId: string | undefined, side: Sid
     for (const each of scenario.elsewhere) from.set(each.ship, each.arrives ? timeOfDate(each.arrives.date) : Infinity)
     for (const [id, ship] of Object.entries(data.ships)) if (!from.has(id) && ship.whatIf === undefined) from.set(id, timeOfDate(ship.joins?.date ?? ship.commissioned) + LISTED_AFTER_SECONDS)
   }
-  const counts: Partial<Record<ShipType, number>> = {}
+  const counts: NavyLists = {}
   for (const [id, since] of from) {
     const ship = data.ships[id]
     const type = ship && data.classes[ship.class]?.type
     if (!type || sideOf(ship.navy) === side || UNCOUNTED.has(type) || since > time || (ship.leaves !== undefined && timeOfDate(ship.leaves) <= time)) continue
-    counts[type] = (counts[type] ?? 0) + 1
+    const types = (counts[ship.navy] ??= {})
+    types[type] = (types[type] ?? 0) + 1
   }
   if (known.size > 64) known.clear()
   known.set(key, counts)
@@ -226,16 +236,26 @@ function placeGroups(state: SimState, world: World, side: Side): void {
     if (!estimate.habits.some(each => each.contactId === contact.id)) estimate.habits.push({ baseId: nearest.id, contactId: contact.id, time: state.time, ships })
   }
   for (const group of signalled(state, world, side, left)) put(group)
-  const fleetBases = ports.filter(({ record }) => record.port === 'fleetBase')
-  const weights = fleetBases.map(({ id }) => estimate.habits.reduce((sum, each) => sum + (each.baseId === id ? each.ships : 0), 0))
-  const all = weights.reduce((sum, weight) => sum + weight, 0)
-  const rest = { ...left }
-  fleetBases.forEach(({ id, record }, index) => {
-    const share = all > 0 ? (weights[index] as number) / all : 1 / fleetBases.length
-    const types: PlacedGroup['types'] = {}
-    for (const [type, count] of Object.entries(rest) as [ShipType, number][]) if (count * share > 0) types[type] = count * share
-    if (Object.keys(types).length > 0) put({ at: { ...record.position }, baseId: id, types, asOf: state.time, from: 'list' })
-  })
+  // The rest lie at fleet bases, each navy's at those its ships use: as often as they have been seen to go to each.
+  const fleetBases = ports.filter(({ record }) => record.port === 'fleetBase').map(({ id, record }) => ({
+    id, record, navy: holderNavy(record, state.time), habit: estimate.habits.reduce((sum, each) => sum + (each.baseId === id ? each.ships : 0), 0), types: {} as PlacedGroup['types'],
+  }))
+  const byNavy = Object.entries(listedByNavy(world.data, state.scenario, side, state.time)) as [Navy, Partial<Record<ShipType, number>>][]
+  for (const [type, count] of Object.entries(left) as [ShipType, number][]) {
+    const total = byNavy.reduce((sum, [, types]) => sum + (types[type] ?? 0), 0)
+    for (const [navy, types] of byNavy) {
+      const ships = total > 0 ? (count * (types[type] ?? 0)) / total : 0
+      if (ships <= 0) continue
+      const own = fleetBases.filter(each => each.navy !== undefined && PORTS_OF[navy].includes(each.navy))
+      const bases = own.length > 0 ? own : fleetBases
+      const all = bases.reduce((sum, each) => sum + each.habit, 0)
+      for (const base of bases) {
+        const share = ships * (all > 0 ? base.habit / all : 1 / bases.length)
+        if (share > 0) base.types[type] = (base.types[type] ?? 0) + share
+      }
+    }
+  }
+  for (const { id, record, types } of fleetBases) if (Object.keys(types).length > 0) groups.push({ at: { ...record.position }, baseId: id, types, asOf: state.time, from: 'list' })
   estimate.groups = groups
 }
 

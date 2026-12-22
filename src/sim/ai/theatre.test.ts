@@ -315,24 +315,28 @@ describe('the staff\'s care of its ships', () => {
     expect(errands(state)).toEqual([])
   })
 
-  it('keeps the men of a base just taken where they are', () => {
-    const mounted = (taken: boolean): number => {
-      const state = war('allies')
-      if (taken) for (const base of state.bases) if (base.side === 'japan') base.taken = state.time - SECONDS_PER_DAY
+  it('keeps the men of a base just taken where they are, but to land further on', () => {
+    const mounted = (kind: 'invade' | 'reinforce', taken: boolean): number => {
+      const state = war()
+      // Kota Bharu is fought over as the war opens: the Allies have men to send there, and Japan has landings due.
+      const side = kind === 'invade' ? 'japan' : 'allies'
+      if (taken) for (const base of state.bases) if (base.side === side) base.taken = state.time - SECONDS_PER_DAY
       dayOfTheatre(state, world)
       // Not counting the landings under way as the war opened.
-      return missionsOf(state, 'japan').filter(taskForce => taskForce.mission!.kind === 'invade' && !taskForce.opening).length
+      return missionsOf(state, side).filter(taskForce => taskForce.mission!.kind === kind && !taskForce.opening).length
     }
-    expect(mounted(false)).toBeGreaterThan(0)
-    expect(mounted(true)).toBe(0)
+    expect(mounted('reinforce', false)).toBeGreaterThan(0)
+    expect(mounted('reinforce', true)).toBe(0)
+    expect(mounted('invade', true)).toBeGreaterThan(0)
   })
 
-  it('orders what is due on the war\'s first day as it opens', () => {
-    const state = war()
-    const under = (): TaskForce[] => missionsOf(state, 'japan').filter(taskForce => taskForce.mission!.kind === 'invade' && taskForce.route.length > 0 && taskForce.name.endsWith('invasion force'))
-    expect(under()).toEqual([])
+  it('takes up what is due on the war\'s first day as it opens', () => {
+    const state = createWar(world, '1941-12-08', 4)
+    expect(state.plans).toEqual([])
     tick(state, world)
-    expect(under().length).toBeGreaterThan(0)
+    // Each landing due is ordered, or held for what the staff believes would meet it.
+    expect(state.plans.filter(plan => plan.side === 'japan' && plan.kind === 'landing').length).toBeGreaterThan(0)
+    expect(missionsOf(state, 'allies').filter(taskForce => taskForce.mission!.kind === 'reinforce' && !taskForce.opening).length).toBeGreaterThan(0)
   })
 
   it('brings a force in to a port out of the enemy\'s reach, or held by its side\'s own aircraft', () => {

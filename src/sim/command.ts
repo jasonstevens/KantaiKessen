@@ -17,6 +17,7 @@ import { decideDryShip } from './logistics/dryShip.ts'
 import { fuelWarning } from './logistics/reach.ts'
 import { cancelRendezvous, makesMeeting, orderRendezvous } from './logistics/rendezvous.ts'
 import { splitCargo } from './logistics/supply.ts'
+import { rulePlan } from './ai/plans.ts'
 import type { ShipState, SimState, World } from './state.ts'
 import { condition, decide, modelOf } from './combat/damage.ts'
 import { decideDisabled, heldByDisabled } from './combat/disabled.ts'
@@ -67,6 +68,7 @@ export type Command =
   | { type: 'RelieveAdmiral'; admiralId: string }
   | { type: 'RenameFleet'; fleetId: number; name: string }
   | { type: 'RestAdmiral'; admiralId: string }
+  | { type: 'RulePlan'; planId: number; ruling: 'go' | 'hold' | null }
   | { type: 'SetAirOrders'; home: Home; cap?: number; capFt?: number | null; lowCap?: number; staff?: boolean }
   | { type: 'SetBattleOrders'; taskForceId: number; orders: BattleOrdersChange }
   | { type: 'SetDirective'; admiralId: string; directive: Partial<Directive> }
@@ -384,6 +386,8 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       return done(renameFleet(state, side, command.fleetId, command.name))
     case 'RestAdmiral':
       return done(restAdmiral(state, side, command.admiralId))
+    case 'RulePlan':
+      return done(rulePlan(state, side, command.planId, command.ruling))
     case 'SetAirOrders': {
       const info = homeInfo(state, world, command.home)
       if (!info || info.side !== side) return refuse('No such ship or base.')

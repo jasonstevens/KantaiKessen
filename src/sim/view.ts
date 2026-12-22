@@ -2,7 +2,7 @@ import { cannotRebuild, rebuildsOpen, syncRebuilds } from './logistics/rebuild.t
 import { type SearchView, WEATHER_SECONDS, type WeatherChart, baseRadarNmi, enemyAir, gunRangeNmi, searchViews, weatherChart } from './chartView.ts'
 import { radarFit } from './detect/contacts.ts'
 
-import { type BelievedBase, type EnemyFleetView, believedBase, enemyFleetView } from './staffView.ts'
+import { type BelievedBase, type EnemyFleetView, type StaffPlanView, believedBase, enemyFleetView, plansView } from './staffView.ts'
 
 export type { SearchView, WeatherChart } from './chartView.ts'
 import { type AdmiralView, admiralViews } from './admiralView.ts'
@@ -693,6 +693,8 @@ export interface SideView {
   contacts: ContactView[]
   /** The enemy's fleet as the side's staff believes it. */
   enemyFleet: EnemyFleetView
+  /** What its staff intends, holds back from or has ordered. */
+  plans: StaffPlanView[]
   /** What the side has been told, the oldest first. */
   messages: MessageView[]
   battle: BattleView
@@ -1203,6 +1205,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
     expected,
     contacts: state.contacts.filter(contact => contact.side === side).map(contact => contactView(world, contact)).sort((a, b) => b.lastSeen - a.lastSeen || a.id - b.id),
     enemyFleet: enemyFleetView(state, world, side),
+    plans: plansView(state, world, side),
     messages: state.messages.filter(message => message.side === side).slice(-MESSAGES_SHOWN).map(message => messageView(world, message)),
     battle: {
       marks,

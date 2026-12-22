@@ -1,4 +1,5 @@
 import { type BelievedField, type BelievedGarrison, type PlacedGroup, HEAVY_TYPES, afloat, believedGarrison, claimedSunk, listed } from './ai/estimate.ts'
+import type { StaffPlan } from './ai/plans.ts'
 import type { ShipType } from './data/schema.ts'
 import { shipRecord } from './data/ships.ts'
 import type { Claim } from './detect/claims.ts'
@@ -56,6 +57,24 @@ export function enemyFleetView(state: SimState, world: World, side: Side): Enemy
       return { ...claim, position: { ...claim.position }, ...(name !== undefined && { name }) }
     }).reverse(),
   }
+}
+
+/** One of the staff's plans, for its player. */
+export interface StaffPlanView extends Omit<StaffPlan, 'renewed' | 'side'> {
+  baseName: string
+}
+
+/** The side's own plans, by the name of their base; never the other's. */
+export function plansView(state: SimState, world: World, side: Side): StaffPlanView[] {
+  return state.plans
+    .filter(plan => plan.side === side)
+    .map(({ id, kind, base, standing, why, weighing, taskForceIds, ruling, since }) => ({
+      id, kind, base, standing, why, taskForceIds: [...taskForceIds], since,
+      baseName: (world.data.bases[base]?.name ?? base).replace(/ \(.*/, ''),
+      ...(weighing && { weighing: { ...weighing } }),
+      ...(ruling && { ruling }),
+    }))
+    .sort((a, b) => a.baseName.localeCompare(b.baseName) || a.kind.localeCompare(b.kind) || a.id - b.id)
 }
 
 /** What the staff believes of an enemy base, or of the enemy ashore on one of its own. */
