@@ -90,13 +90,13 @@ export function addTypes(...all: Types[]): Types {
  * Whether a side's own fighters cover a place: enough of them at fields near it, or whose aircraft have the radius to
  * reach it, as those of Formosa had over Luzon.
  */
-export function coveredByFighters(state: SimState, world: World, side: Side, at: Position): boolean {
+export function coveredByFighters(state: SimState, world: World, side: Side, at: Position, within = Infinity): boolean {
   let fighters = 0
   for (const squadron of state.squadrons) {
     if (squadron.side !== side || !('baseId' in squadron.home) || squadron.strength <= 0) continue
     const aircraft = world.data.aircraft[squadron.aircraft]
     const field = world.data.bases[squadron.home.baseId]?.position
-    if (aircraft?.role === 'fighter' && field && distanceNmi(field, at) <= Math.max(DAY_DANGER_NMI, aircraft.radiusNmi)) fighters += squadron.strength
+    if (aircraft?.role === 'fighter' && field && distanceNmi(field, at) <= Math.min(within, Math.max(DAY_DANGER_NMI, aircraft.radiusNmi))) fighters += squadron.strength
   }
   return fighters >= OWN_COVER_FIGHTERS
 }

@@ -2,7 +2,7 @@ import { landingSeen, newEstimate, openEstimates } from '../ai/estimate.ts'
 import { openingMission, suppliesFor } from '../ai/theatre.ts'
 import { PATROL_RADIUS_NMI, markSubmarines, openSubmerged } from '../combat/submarine.ts'
 import { ownerAt, scenarioStart, sideOf, timeOfDate } from '../data/check.ts'
-import { carries } from '../data/lift.ts'
+import { liftOf } from '../data/lift.ts'
 import type { GameData, Navy } from '../data/schema.ts'
 import { unnamedId } from '../data/ships.ts'
 import { tell } from '../detect/messages.ts'
@@ -113,15 +113,7 @@ export function createWar(world: World, scenarioId: string, seed: number, whatIf
     }
     if (force.oilTons !== undefined || force.troops !== undefined || force.suppliesTons !== undefined) {
       // Worked out from the classes, not the war's index of its ships, which is made once they are all placed (`shipsById`).
-      const capacity = { oilTons: 0, suppliesTons: 0, troops: 0 }
-      for (const id of taskForce.shipIds) {
-        const shipClass = classOf(data, id)
-        if (!shipClass) continue
-        const each = carries(shipClass)
-        capacity.oilTons += each.oilTons
-        capacity.suppliesTons += each.suppliesTons
-        capacity.troops += each.troops
-      }
+      const capacity = liftOf(taskForce.shipIds.flatMap(id => classOf(data, id) ?? []))
       const troops = troopsOf(data, force.troops)
       const suppliesTons = force.suppliesTons ?? (troops.length > 0 ? suppliesFor(menOf(troops)) : 0)
       taskForce.cargo = { oilTons: Math.min(force.oilTons ?? 0, capacity.oilTons), suppliesTons: Math.min(suppliesTons, capacity.suppliesTons), troops, capacity }

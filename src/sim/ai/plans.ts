@@ -90,7 +90,7 @@ export function dayOfPlans(state: SimState): void {
     // A force ordered is out on it until it turns for home.
     plan.taskForceIds = plan.taskForceIds.filter(id => {
       const mission = at.get(id)?.mission
-      return mission !== undefined && (mission.kind !== 'retire' || mission.base === plan.base)
+      return mission !== undefined && (mission.kind !== 'retire' || mission.base === plan.base) && !(mission.kind === 'run' && mission.back) && !(mission.kind === 'bombard' && mission.fired)
     })
     if (plan.standing === 'ordered' && plan.taskForceIds.length === 0) {
       plan.standing = 'done'

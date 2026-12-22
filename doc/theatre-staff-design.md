@@ -1062,6 +1062,21 @@ noon, having never been in port at Guadalcanal; where the day is the side's own,
 a run met twice goes with drums the third time and a fifth of its stores are landed; a loaded destroyer has no
 torpedo reloads until she is back in port; `off` brings men away.
 
+**As built (step 6, 22 December 2026; the changes are Claude's calls).** `runs.ts` and `redeploy.ts`, for 3.7 and 3.9.
+
+- The day is `ours` only by a field of the side's within `DAY_DANGER_NMI`, as 3.4 says; the weighing (3.2) counts fighters
+  that reach a base from further off as cover. By their radius Rabaul's fighters would have held the day at
+  Guadalcanal, and no run would have been made.
+- Where runs go in, no transports do, until a bombardment (3.8). A relief is otherwise weighed as a landing is.
+- Ships at a port that serves more than one contest are kept for all of them together, not for one against another.
+- A staging base may hold the ships its oil fills once, not half that: 2,000 tons would have let two destroyers lie there.
+- The first run of a landing carries `FEWEST_MEN` or waits. As sized by the ships that lay there, two destroyers put 300
+  men on Guadalcanal.
+- Warships carry stores for the player too, and leave their reloads ashore for it: `liftOf` in `data/lift.ts`.
+- Men are gathered by what the nearest base can spare a day, not by one base with all that is wanted.
+- `ferryLift` brings troopships also to where men wait to be gathered or a formation is due to leave.
+- The later stations in the data are nearly all before June 1942, so a war from 8 June 1942 has few planned moves.
+
 ### 3.8 Bombardment
 
 Files: `src/sim/combat/bombard.ts` with tests; `ai/contest.ts`; `command.ts`; `unit/taskForce.ts`;
@@ -1163,6 +1178,18 @@ an engagement stops the firing; the order is refused 11 miles off; the firer's `
 aircraft the field truly held; the staff sends two such battleships where one's share will not keep the field out
 through the day, never unscreened, never where the weighing says hold; a convoy turns back where the field is not
 believed out.
+
+**As built (step 8, 22 December 2026; the changes are Claude's calls).** `combat/bombard.ts` and `ai/bombardment.ts`.
+
+- The command is `OrderBombardment { taskForceId, baseId, stop? }`, as `bases-design.md` 4.0 has it, with only the airfield
+  as its target.
+- A ship of the Kongō class has 80 rounds a gun in the data, not the 100 this section reckoned with, so 0.6 of them would
+  be 768 rounds and not the 973 fired. The guns fire 61 rounds each instead, which is what those ships fired, and never
+  more than 77% of what a ship has.
+- The fast battleships go to their harbour on the staff's day (`dayOfHeavies`), and no slower ones.
+- "A convoy gathered and waiting" is men wanted ashore, `FEWEST_MEN` of them at the staging base.
+- The convoy timed on a bombardment is not held by its weighing, which counts his aircraft as they are when it sails;
+  the check before dawn is what stops it.
 
 ### 3.9 Troops: each formation's plan, and moves between bases
 

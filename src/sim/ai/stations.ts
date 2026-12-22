@@ -6,10 +6,12 @@ import { classOf } from '../logistics/fuel.ts'
 import type { BaseState, ShipState, SimState, World } from '../state.ts'
 import type { Side } from '../unit/taskForce.ts'
 import { type Position, distanceNmi } from '../world/geometry.ts'
+import { BOMBARD_FROM_NMI, NIGHT_WORK_KNOTS, fieldToShell } from './bombardment.ts'
 import { type Contest, STATION_FROM_NMI } from './contest.ts'
 import { fieldsInUse } from './estimate.ts'
 import { DAY_DANGER_NMI } from './risk.ts'
-import { fitShips, nameOf, order, outfit, sail, sparing } from './theatre.ts'
+import { RUN_SHIPS } from './runs.ts'
+import { basesNear, fitShips, nameOf, order, outfit, sail, sparing } from './theatre.ts'
 
 /**
  * Where the gunships lie (`doc/ai.md`, "A contested base"): each side's staff keeps cruisers and destroyers at the
@@ -17,7 +19,11 @@ import { fitShips, nameOf, order, outfit, sail, sparing } from './theatre.ts'
  */
 const FAR_STATION_NMI = 1300
 export const STATION_OIL_TONS = 10_000
+const RUN_REACH_NMI = 600
+const RUN_OIL_TONS = 2000
 const STATION_ODDS = 1
+const HEAVY_OIL_TONS = 30_000
+const HEAVIES_TOGETHER = 2
 const LEAST_CRUISERS = 2
 const LEAST_DESTROYERS = 4
 const MOST_CRUISERS = 8
@@ -51,6 +57,21 @@ export function stationFor(state: SimState, world: World, side: Side, baseId: st
   return best?.base
 }
 
+/** Where a contested base's men and stores are gathered to go in by night: the side's nearest base with oil, no enemy ashore and out of his aircraft's reach; its station where there is none. */
+export function stagingFor(state: SimState, world: World, side: Side, baseId: string): BaseState | undefined {
+  const at = world.data.bases[baseId]?.position
+  if (!at) return undefined
+  let best: { base: BaseState; nmi: number } | undefined
+  for (const base of state.bases) {
+    const record = world.data.bases[base.id]
+    if (base.side !== side || !record || base.ashore || base.id === baseId || base.oilTons < RUN_OIL_TONS) continue
+    const nmi = distanceNmi(record.position, at)
+    if (nmi > RUN_REACH_NMI || (best && nmi >= best.nmi) || underAir(state, world, side, record.position)) continue
+    best = { base, nmi }
+  }
+  return best?.base ?? stationFor(state, world, side, baseId)
+}
+
 /** What a station is to have: cruisers worth the heaviest force of gunships the enemy is placed with near the base, and destroyers with them. */
 function wantedAt(state: SimState, world: World, side: Side, baseId: string): { cruisers: number; destroyers: number } {
   const at = world.data.bases[baseId]?.position as Position
@@ -71,11 +92,18 @@ export function keptFor(contests: readonly Contest[], side: Side, portId: string
   const kept = new Set<ShipState>()
   let cruisers = 0
   let destroyers = 0
+  let runners = 0
+  // Where several are fought from one port its ships serve them all: none is kept from one for another.
+  const shared = contests.some(contest => contest.side === side && contest.base === forBase && (contest.station === portId || (contest.runs === true && contest.staging === portId)))
+  if (shared) return kept
   for (const contest of contests) {
-    if (contest.side !== side || contest.station !== portId || !contest.wanted || contest.base === forBase) continue
+    if (contest.side !== side || contest.base === forBase) continue
+    if (contest.runs && contest.staging === portId) runners = RUN_SHIPS
+    if (contest.station !== portId || !contest.wanted) continue
     cruisers = Math.max(cruisers, contest.wanted.cruisers)
     destroyers = Math.max(destroyers, contest.wanted.destroyers)
   }
+  destroyers += runners
   for (const { ship, type } of fit) {
     if (CRUISERS.has(type) && cruisers > 0) {
       cruisers--
@@ -110,6 +138,9 @@ export function dayOfStations(state: SimState, world: World, side: Side): void {
     const all = wanted.get(station.id) ?? { cruisers: 0, destroyers: 0 }
     wanted.set(station.id, { cruisers: Math.max(all.cruisers, contest.wanted.cruisers), destroyers: Math.max(all.destroyers, contest.wanted.destroyers) })
   }
+  // Destroyers for the runs, over what a station there wants, however many contests they serve.
+  const staging = new Set(state.contests.flatMap(contest => (contest.side === side && contest.runs && contest.staging !== undefined ? [contest.staging] : [])))
+  for (const id of staging) wanted.set(id, { cruisers: wanted.get(id)?.cruisers ?? 0, destroyers: (wanted.get(id)?.destroyers ?? 0) + RUN_SHIPS })
   const typeOf = (ship: ShipState): ShipType | undefined => classOf(data, ship.id)?.type
   const index = new Map(state.ships.map(ship => [ship.id, ship]))
   for (const [portId, want] of wanted) {
@@ -132,7 +163,8 @@ export function dayOfStations(state: SimState, world: World, side: Side): void {
     cruisers = Math.max(0, cruisers)
     // Cruisers sent want a screen for the way, however many lie there.
     destroyers = Math.max(cruisers > 0 ? DESTROYERS_A_CRUISER : 0, destroyers)
-    let room = port.oilTons / TANKS_TWICE - tanksOf(world, there)
+    // A small base the runs sail from is let hold what its oil fills once: they burn little of it.
+    let room = port.oilTons / (staging.has(portId) ? 1 : TANKS_TWICE) - tanksOf(world, there)
     const navy = holderNavy(record, state.time)
     const sources = state.bases.flatMap(base => {
       const from = data.bases[base.id]
@@ -169,6 +201,48 @@ export function dayOfStations(state: SimState, world: World, side: Side): void {
       order(state, world, force, { kind: 'retire', base: portId }, `The staff has sent cruisers and destroyers from ${nameOf(world, base.id)} to ${nameOf(world, portId)}, to be near the fighting.`)
       sail(state, world, force, record.position, base.id, 20)
       break
+    }
+  }
+}
+
+/**
+ * Fast battleships for a contest: up to two, from the nearest port that has them, to the nearest harbour with oil enough
+ * for them that is near enough to shell the enemy's field from in a night.
+ */
+export function dayOfHeavies(state: SimState, world: World, side: Side): void {
+  const data = world.data
+  const isFast = ({ ship, type }: { ship: ShipState; type: ShipType }): boolean => (type === 'battlecruiser' || type === 'battleship') && (classOf(data, ship.id)?.machinery.maxSpeedKnots ?? 0) >= NIGHT_WORK_KNOTS
+  for (const contest of state.contests) {
+    if (contest.side !== side) continue
+    delete contest.heavies
+    const field = contest.runs ? fieldToShell(state, world, contest) : undefined
+    const at = field && data.bases[field.id]?.position
+    if (!at) continue
+    const near = basesNear(state, world, side, at)
+    const port = near.find(({ base, nmi }) => {
+      const record = data.bases[base.id]
+      return nmi <= BOMBARD_FROM_NMI && record !== undefined && record.port !== 'anchorage' && !base.ashore && base.oilTons >= HEAVY_OIL_TONS && !underAir(state, world, side, record.position)
+    })
+    const record = port && data.bases[port.base.id]
+    if (!port || !record) continue
+    contest.heavies = port.base.id
+    const bound = state.taskForces.some(each => each.side === side && each.mission !== undefined && (each.mission.kind === 'bombard' || (each.mission.kind === 'retire' && each.mission.base === port.base.id)) && each.shipIds.some(id => isFast({ ship: { id } as ShipState, type: classOf(data, id)?.type as ShipType })))
+    if (bound || near.some(({ base, nmi }) => nmi <= BOMBARD_FROM_NMI && fitShips(state, data, base.id, side, contest.base).some(isFast))) continue
+    const navy = holderNavy(record, state.time)
+    for (const { base: from, nmi } of basesNear(state, world, side, record.position)) {
+      const fit = sparing(fitShips(state, data, from.id, side))
+      const chosen = fit.filter(each => {
+        const own = data.ships[each.ship.id]?.navy
+        return isFast(each) && own !== undefined && (navy === undefined || PORTS_OF[own].includes(navy))
+      }).slice(0, HEAVIES_TOGETHER).map(each => each.ship)
+      if (chosen.length === 0) continue
+      const { ships, loading } = outfit(world, from, fit, chosen, nmi)
+      if (!ships.some(ship => chosen.includes(ship))) continue
+      const force = formTaskForce(state, world, side, from.id, ships, `${nameOf(world, port.base.id)} battleship force`, loading)
+      if (typeof force === 'string') continue
+      order(state, world, force, { kind: 'retire', base: port.base.id }, `The staff has sent fast battleships from ${nameOf(world, from.id)} to ${nameOf(world, port.base.id)}, to be near the fighting.`)
+      sail(state, world, force, record.position, from.id, 18)
+      return
     }
   }
 }

@@ -1,6 +1,6 @@
 import { strikeBelow } from '../air/flights.ts'
-import { carries } from '../data/lift.ts'
-import type { Base } from '../data/schema.ts'
+import { FAST_STORES_TONS, carries, hasHold, liftOf } from '../data/lift.ts'
+import type { Base, ShipClass, ShipType } from '../data/schema.ts'
 import { isUnnamed, unnamedClass, unnamedId } from '../data/ships.ts'
 import { tell } from '../detect/messages.ts'
 import type { BaseState, ShipState, SimState, World } from '../state.ts'
@@ -122,13 +122,8 @@ export function formTaskForce(state: SimState, world: World, side: Side, baseId:
     if (!shipClass) return 'Those ships are not all known.'
     for (let each = 0; each < count; each++) all.push({ id: unnamedId(classId, state.nextId++), side, fuelTons: shipClass.fuel.tons, base: baseId })
   }
-  const capacity = { oilTons: 0, suppliesTons: 0, troops: 0 }
-  for (const ship of all) {
-    const each = carries(classOf(world.data, ship.id) ?? (world.data.classes[unnamedClass(ship.id)] as NonNullable<ReturnType<typeof classOf>>))
-    capacity.oilTons += each.oilTons
-    capacity.suppliesTons += each.suppliesTons
-    capacity.troops += each.troops
-  }
+  const classOfEach = (ship: ShipState): ShipClass => classOf(world.data, ship.id) ?? (world.data.classes[unnamedClass(ship.id)] as ShipClass)
+  const capacity = liftOf(all.map(classOfEach))
   const men = menOf(units.map(unit => unit as NonNullable<typeof unit>))
   if (men > capacity.troops) return `There is room for ${capacity.troops} men, and those troops are ${men}.`
   const want = { oilTons: Math.max(0, loading.oilTons ?? 0), suppliesTons: Math.max(0, loading.suppliesTons ?? 0) }
@@ -145,6 +140,15 @@ export function formTaskForce(state: SimState, world: World, side: Side, baseId:
     base.suppliesTons -= suppliesTons
     base.garrison = base.garrison.filter(each => !units.includes(each))
     taskForce.cargo = { oilTons, suppliesTons, troops: units.map(unit => ({ ...(unit as NonNullable<typeof unit>) })), capacity }
+  }
+  // Warships that carry stores land their torpedo reloads to make room; port gives them back (`fillMagazines`).
+  let deck = all.some(ship => hasHold(classOfEach(ship))) ? 0 : suppliesTons
+  for (const ship of all) {
+    const shipClass = classOfEach(ship)
+    const takes = (FAST_STORES_TONS as Partial<Record<ShipType, number>>)[shipClass.type] ?? 0
+    if (deck <= 0 || takes === 0) continue
+    deck -= takes
+    ship.reloads = shipClass.torpedoes.map(() => 0)
   }
   for (const flotilla of flotillas) {
     if (!flotilla) continue

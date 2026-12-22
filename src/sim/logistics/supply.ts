@@ -1,5 +1,5 @@
 import { WAR_OPENS, sideOf, timeOfDate } from '../data/check.ts'
-import { carries } from '../data/lift.ts'
+import { liftOf } from '../data/lift.ts'
 import type { Base, GameData, Navy } from '../data/schema.ts'
 import { tell } from '../detect/messages.ts'
 import { dayOfFields, openFields } from '../land/fields.ts'
@@ -65,17 +65,11 @@ export function roomOf(record: Base | undefined): { oilTons: number; suppliesTon
 
 /** What a task force's ships afloat can carry between them. */
 export function capacityOf(state: SimState, data: GameData, taskForce: Pick<TaskForce, 'shipIds'>): Cargo['capacity'] {
-  const total = { oilTons: 0, suppliesTons: 0, troops: 0 }
   const ships = shipsById(state)
-  for (const id of taskForce.shipIds) {
+  return liftOf(taskForce.shipIds.flatMap(id => {
     const shipClass = classOf(data, id)
-    if (!shipClass || ships.get(id)?.sunk) continue
-    const each = carries(shipClass)
-    total.oilTons += each.oilTons
-    total.suppliesTons += each.suppliesTons
-    total.troops += each.troops
-  }
-  return total
+    return shipClass && !ships.get(id)?.sunk ? [shipClass] : []
+  }))
 }
 
 export function menOf(troops: readonly Troops[]): number {

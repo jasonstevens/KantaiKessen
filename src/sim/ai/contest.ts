@@ -16,6 +16,8 @@ import { findRoute } from '../world/pathfinding.ts'
 import { lightAt } from '../world/sky.ts'
 import { duskOf, fieldsInUse } from './estimate.ts'
 import { allowed, holdPlan, notePlan } from './plans.ts'
+import { bombardTonight, convoyForDawn } from './bombardment.ts'
+import { runTonight } from './runs.ts'
 import { DAY_DANGER_NMI, HOURS_UNDER_AIR, NEED, addTypes, coveredByFighters, typesOfShips, weigh } from './risk.ts'
 import { GUNSHIPS, aims, cruise, fitShips, holdsCapitalShip, nameOf, onlySubmarines, order, riskAt, standOff, staffRunsOperations, strikingForce, threat } from './theatre.ts'
 
@@ -35,6 +37,20 @@ export interface Contest {
   /** The harbour its gunships lie at (`stations.ts`), and what is wanted there. */
   station?: string
   wanted?: { cruisers: number; destroyers: number }
+  /** The base its men and stores are gathered at to go in by night, and how far it is by sea (`runs.ts`). */
+  staging?: string
+  wayNmi?: number
+  /** Men and stores are to go in by night, in warships. */
+  runs?: true
+  /** When a transport convoy is to be there: the dawn after a bombardment that is to put the field out (`bombardment.ts`). */
+  convoyAt?: SimTime
+  /** The harbour its fast battleships lie at. */
+  heavies?: string
+  /** The men the staff wants there of a first landing that goes in by such runs. */
+  first?: number
+  /** When the last run sailed, and how many in turn the enemy has met. */
+  lastRun?: SimTime
+  met?: number
   /** The side's men were ashore there, the last the staff knew. */
   ashore?: true
   /** When its men were last thrown back from there. */
@@ -121,10 +137,11 @@ export function dayOfContests(state: SimState, world: World): void {
         else if (contest.ashore && !ashore) contest.repulsed = state.time
         if (ashore) contest.ashore = true
         else delete contest.ashore
+        if (mine || ashore || !aimed.has(base.id)) delete contest.first
       }
       const live = mine
         ? base.ashore !== undefined || seenComing.has(base.id) || nightsLately(state, side, base.id).length >= HABIT_NIGHTS
-        : ashore || landed.has(base.id) || (contest?.repulsed !== undefined && state.time - contest.repulsed < KEEP_TRYING_SECONDS && aimed.has(base.id))
+        : ashore || landed.has(base.id) || contest?.first !== undefined || (contest?.repulsed !== undefined && state.time - contest.repulsed < KEEP_TRYING_SECONDS && aimed.has(base.id))
       if (!live) continue
       if (contest) contest.live = state.time
       else state.contests.push({ side, base: base.id, since: state.time, role: mine ? 'defend' : 'attack', ...(ashore && { ashore: true as const }), live: state.time })
@@ -141,7 +158,7 @@ export function dayAir(state: SimState, world: World, side: Side, baseId: string
     const field = world.data.bases[base.id]?.position
     return field !== undefined && distanceNmi(field, at) <= DAY_DANGER_NMI
   }) || state.estimates[side].groups.some(group => group.from !== 'list' && state.time - group.asOf <= CARRIERS_PLACED_SECONDS && [...CARRIERS].some(type => (group.types[type] ?? 0) >= 0.5) && distanceNmi(group.at, at) <= CARRIER_REACH_NMI)
-  const ours = coveredByFighters(state, world, side, at) || state.taskForces.some(taskForce =>
+  const ours = coveredByFighters(state, world, side, at, DAY_DANGER_NMI) || state.taskForces.some(taskForce =>
     taskForce.side === side && taskForce.mission !== undefined && taskForce.mission.kind !== 'retire' && 'base' in taskForce.mission && taskForce.mission.base === baseId && taskForce.shipIds.some(id => CARRIERS.has(classOf(world.data, id)?.type as ShipType)))
   return theirs ? (ours ? 'both' : 'theirs') : ours ? 'ours' : 'neither'
 }
@@ -204,7 +221,7 @@ function worthLeft(state: SimState, world: World, taskForce: TaskForce): number 
  * sailed with, or what the staff now believes it would meet is more than it could stand up to. Weighed by what the
  * side's staff knows of its own ships and believes of the enemy's, by one rule for both sides.
  */
-export function pullsOut(state: SimState, world: World, taskForce: TaskForce, mission: Extract<Mission, { kind: 'barrier' | 'cover' }>): string | undefined {
+export function pullsOut(state: SimState, world: World, taskForce: TaskForce, mission: Extract<Mission, { kind: 'barrier' | 'bombard' | 'cover' | 'run' }>): string | undefined {
   const base = state.bases.find(each => each.id === mission.base)
   const at = world.data.bases[mission.base]?.position
   if (!base || !at) return undefined
@@ -228,7 +245,7 @@ function landingOn(state: SimState, side: Side, baseId: string): boolean {
 }
 
 /** Sails a force to a point, or keeps it on its way there, at so many knots. */
-function goTo(world: World, taskForce: TaskForce, to: Position, within: number, knots: number): boolean {
+export function goTo(world: World, taskForce: TaskForce, to: Position, within: number, knots: number): boolean {
   if (distanceNmi(taskForce.position, to) <= within) return true
   const end = taskForce.route.at(-1)
   if ((!end || distanceNmi(end, to) > 3) && !sailTo(world, taskForce, to)) return false
@@ -308,7 +325,7 @@ export function boundFor(state: SimState, world: World, contact: Contact): { bas
 const metAt = (state: SimState, side: Side, baseId: string): boolean => state.taskForces.some(taskForce => taskForce.side === side && (taskForce.mission?.kind === 'barrier' || taskForce.mission?.kind === 'cover') && taskForce.mission.base === baseId)
 
 /** How far it is by sea from one place to another. */
-function wayBySea(world: World, from: Position, to: Position): number {
+export function wayBySea(world: World, from: Position, to: Position): number {
   let nmi = 0
   let last = from
   for (const point of findRoute(world.mask, from, to) ?? [{ lat: -from.lat, lon: from.lon }]) {
@@ -380,11 +397,17 @@ export function hourOfContest(state: SimState, world: World): void {
       const hours = bound.hours - (state.time - contact.lastSeen) / 3600
       sendBarrier(state, world, side, bound.base, { worth: threat(contact), heavies: holdsCapitalShip(contact), hours, bearing: bearingDegrees(at, contact.position), until: state.time + Math.max(0, hours) * 3600 + SECONDS_PER_DAY, what: `contact ${contact.id}` })
     }
+    for (const contest of state.contests) {
+      if (contest.side !== side) continue
+      if (contest.convoyAt !== undefined) convoyForDawn(state, world, contest)
+      else if (contest.runs) runTonight(state, world, contest)
+    }
     // At noon there, for the night to come.
     for (const contest of state.contests) {
       const at = contest.side === side ? world.data.bases[contest.base]?.position : undefined
       const base = state.bases.find(each => each.id === contest.base)
       if (!at || !base || duskOf(state.time, at) === duskOf(state.time - 3600, at)) continue
+      if (bombardTonight(state, world, contest)) continue
       const nights = nightsLately(state, side, contest.base)
       if (nights.length < HABIT_NIGHTS || metAt(state, side, contest.base)) continue
       const worth = Math.max(...nights.map(night => night.worth))

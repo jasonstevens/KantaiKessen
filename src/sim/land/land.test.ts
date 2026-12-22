@@ -54,7 +54,7 @@ describe('a landing', () => {
   it('needs troops, and a task force lying off an enemy base', () => {
     const state = war()
     const taskForce = invaders(state, 'rabaul')
-    expect(applyCommand(state, world, 'japan', { type: 'Land', taskForceId: taskForce.id, base: 'palau' })).toEqual({ ok: false, reason: 'That base is yours: enter port to put troops ashore there.' })
+    expect(applyCommand(state, world, 'japan', { type: 'Land', taskForceId: taskForce.id, base: 'yokosuka' })).toEqual({ ok: false, reason: 'That base is yours: enter port to put troops ashore there.' })
     expect(applyCommand(state, world, 'japan', { type: 'Land', taskForceId: taskForce.id, base: 'port-moresby' })).toEqual({ ok: false, reason: 'The task force must be within 10 nautical miles of the base to land.' })
     taskForce.cargo!.troops = []
     expect(applyCommand(state, world, 'japan', { type: 'Land', taskForceId: taskForce.id, base: 'rabaul' })).toEqual({ ok: false, reason: 'The task force carries no troops.' })
