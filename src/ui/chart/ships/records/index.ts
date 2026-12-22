@@ -73,6 +73,7 @@ import { kaga } from './kaga.ts'
 import { kagero, kagero1943, kagero1944 } from './kagero.ts'
 import { kaichu } from './kaichu.ts'
 import { kaidai } from './kaidai.ts'
+import { kamikaze } from './kamikaze.ts'
 import { katori, katori1942, katoriEscort } from './katori.ts'
 import { kent } from './kent.ts'
 import { kingGeorgeV } from './king-george-v.ts'
@@ -89,6 +90,7 @@ import { mahan } from './mahan.ts'
 import { matsu } from './matsu.ts'
 import { maya } from './maya.ts'
 import { mayaAntiAircraft } from './maya-anti-aircraft.ts'
+import { minekaze } from './minekaze.ts'
 import { mizuho } from './mizuho.ts'
 import { mogami } from './mogami.ts'
 import { mogamiAircraftCruiser } from './mogami-aircraft-cruiser.ts'
@@ -152,6 +154,7 @@ import { typeIxd1Transport, typeIxd2 } from './type-ixd2.ts'
 import { typeXb } from './type-xb.ts'
 import { hiburi, ukuru } from './ukuru.ts'
 import { unryu } from './unryu.ts'
+import { wakatake } from './wakatake.ts'
 import { warspite } from './warspite.ts'
 import { wasp } from './wasp.ts'
 import { westVirginiaRebuilt } from './west-virginia-rebuilt.ts'
@@ -256,6 +259,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'kagero-1944': kagero1944,
   kaichu,
   kaidai,
+  kamikaze,
   katori,
   'katori-1942': katori1942,
   'katori-escort': katoriEscort,
@@ -280,9 +284,12 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'maya-anti-aircraft': mayaAntiAircraft,
   // The Mikura class: the same size, guns and depth charge gear as the Hiburi, which was her design made simpler to build.
   mikura: hiburi,
+  minekaze,
   mizuho,
   mogami,
   'mogami-aircraft-cruiser': mogamiAircraftCruiser,
+  // The Momi class, whose design the Wakatakes repeat with a little more beam.
+  momi: wakatake,
   mutsuki,
   myoko,
   nagara,
@@ -359,6 +366,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'type-xb': typeXb,
   ukuru,
   unryu,
+  wakatake,
   warspite,
   wasp,
   'west-virginia-rebuilt': westVirginiaRebuilt,

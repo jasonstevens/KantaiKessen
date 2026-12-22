@@ -1,4 +1,4 @@
-import type { Part, Point } from '../record.ts'
+import type { OffPlan, Part, Point } from '../record.ts'
 
 /** Small things many ships carry, each drawn the same way in every record that has one. */
 
@@ -26,4 +26,59 @@ export function mountAbeam(x: number, y: number, side: 1 | -1, barrels: 1 | 2 | 
   const far = y + side * deep
   const at = barrels === 1 ? [0] : barrels === 2 ? [-apart / 2, apart / 2] : [-apart, 0, apart]
   return { kind: 'mount', rect: [x - length / 2, x + length / 2, Math.min(y, far), Math.max(y, far)], dir: side > 0 ? 90 : -90, barrels: at.map((d): Point => [x + d, far]), length: body, z }
+}
+
+/**
+ * A Japanese 12 cm 3rd year gun in the open-backed shield the older destroyers and gunboats had, trained as drawn.
+ * Sizes are in feet, so `ft`, her length, sets them in her own hundredths.
+ */
+export function shieldGun(x: number, dir: 0 | 180, z0: number, ft: number, y = 0): Part {
+  const s = dir === 0 ? 1 : -1
+  const at = (along: number, across: number): Point => [x + (s * along * 100) / ft, (across * 100) / ft]
+  const half = [at(-2.2, 0), at(-2.2, 4.4), at(1.6, 4), at(2.6, 2.2), at(2.6, 0)]
+  return { kind: 'turret', dir, ...(y ? { y } : {}), half: dir === 0 ? half : half.reverse(), barbette: [x, 260 / ft], barrels: [0], muzzle: x + (s * 1380) / ft, z0, barbetteZ: z0 + 0.8, z: z0 + 6.8, barrelZ: z0 + 5, barrelWidth: 90 / ft }
+}
+
+/** A bank of torpedo tubes on its turntable, from breech to muzzle, their mouths forward (`dir` 0) or aft (180). */
+export function torpedoTubes(breech: number, muzzle: number, tubes: 2 | 3 | 4, z0: number, ft: number, { shield = false }: { shield?: boolean } = {}): Part[] {
+  const long = muzzle - breech
+  const pitch = 250 / ft
+  const middle = breech + long * 0.46
+  const out: Part[] = [{ kind: 'block', circle: [middle, 0, (pitch * tubes) / 2 + 0.15], z0, z: z0 + 1.6, colour: 'steel' }]
+  for (let i = 0; i < tubes; i++) {
+    const y = (i - (tubes - 1) / 2) * pitch
+    const wide = pitch * 0.42
+    out.push({ kind: 'block', capsule: [Math.min(breech, muzzle), Math.max(breech, muzzle), y - wide, y + wide], z0: z0 + 1.6, z: z0 + 4.2, colour: 'upper' })
+  }
+  if (shield) {
+    const half = (pitch * tubes) / 2 + 0.12
+    out.push({ kind: 'block', rect: [Math.min(breech + long * 0.12, breech + long * 0.52), Math.max(breech + long * 0.12, breech + long * 0.52), -half, half], z0: z0 + 1.6, z: z0 + 7, colour: 'upper' })
+  } else {
+    out.push({ kind: 'block', rect: [middle - Math.abs(long) * 0.05, middle + Math.abs(long) * 0.05, (-pitch * tubes) / 2, (pitch * tubes) / 2], z0: z0 + 1.6, z: z0 + 5, colour: 'upperLight' })
+  }
+  return out
+}
+
+/** Brown linoleum on a Japanese destroyer's decks, which no plan of the older classes marks. */
+export const LINOLEUM: OffPlan = {
+  plan: 'added',
+  what: 'its linoleum',
+  source: "the Imperial Navy's practice for her destroyers' decks, as the colour drawings of later ones show it: SnowCloudInSummer's Shigure of December 1944 (Wikimedia Commons, \"Fig of IJN DD Shigure(II) in 1944.gif\", CC BY-SA 3.0) and MacMoreno's Kagero class (\"Kagerō class destroyer outline and drawing.png\", CC BY-SA 4.0): brown linoleum on the upper deck aft and on the forecastle round the first gun, the rest bare steel. Her plan does not show her decks' finish",
+}
+
+/** A round outline through a few points read off a plan (Catmull-Rom), so that it runs without corners. */
+export function curve(points: readonly Point[], per = 5): Point[] {
+  const out: Point[] = []
+  for (let i = 0; i + 1 < points.length; i++) {
+    const b = points[i]!
+    const c = points[i + 1]!
+    const a = points[i - 1] ?? b
+    const d = points[i + 2] ?? c
+    for (let k = 0; k < per; k++) {
+      const t = k / per
+      const at = (j: 0 | 1): number => 0.5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t * t + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t ** 3)
+      out.push([at(0), at(1)])
+    }
+  }
+  return [...out, points[points.length - 1]!]
 }

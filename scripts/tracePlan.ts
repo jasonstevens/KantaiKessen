@@ -961,6 +961,23 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  kamikaze: {
+    // The Navy Technical Department's general arrangement of the Kamikaze class (1/192), as the National Diet
+    // Library's microfilm has it (pid 14054474, frame 263; public domain): turned dark on white, levelled, the upper
+    // plan and the profile cut out in the same columns, everything outside her painted out. A line drawing.
+    file: 'kamikaze-ndl-1935.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 184,
+    profile: { file: 'kamikaze-ndl-1935-profile.png', waterlineLengthFt: 336.5, deck: 8, waterline: 544 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   katori: {
     file: 'katori-oni-41-42.jpg',
     profile: { file: 'katori-oni-41-42-profile.jpg', heights: [90, 75, 60, 45, 30], clear: [150, 900], deck: 26 },
@@ -1152,6 +1169,23 @@ const SOURCES: Record<string, Source> = {
       { name: 'light', tone: 174, side: 'above', minArea: 120 },
       { name: 'lit', tone: 137, side: 'above', minArea: 400 },
       { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
+    ],
+  },
+  minekaze: {
+    // The Navy Technical Department's general arrangement of the Minekaze class (1/192), as the National Diet
+    // Library's microfilm has it (pid 14054474, frame 265; public domain): turned dark on white, levelled, the upper
+    // plan and the profile cut out in the same columns, everything outside her painted out. A line drawing.
+    file: 'minekaze-ndl-1935.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 178,
+    profile: { file: 'minekaze-ndl-1935-profile.png', waterlineLengthFt: 336.5, deck: 8, waterline: 530 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
   mizuho: {
@@ -2080,6 +2114,23 @@ const SOURCES: Record<string, Source> = {
     // The waterline as the plate marks it at her ends (row 390); along it she is 2,930 pixels, at the plan's scale
     // (4.0 pixels to the foot) 732.7 feet.
     profile: { file: 'unryu-navtechjap-1945-profile.png', waterlineLengthFt: 732.7, deck: 30, waterline: 390 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  wakatake: {
+    // The Navy Technical Department's general arrangement of the Wakatake class (1/192), as the National Diet
+    // Library's microfilm has it (pid 14054474, frame 266; public domain): turned dark on white, levelled, the upper
+    // plan and the profile cut out in the same columns, everything outside her painted out. A line drawing.
+    file: 'wakatake-ndl-1937.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 158,
+    profile: { file: 'wakatake-ndl-1937-profile.png', waterlineLengthFt: 290, deck: 8, waterline: 544 },
     blur: 1,
     paper: 200,
     tolerance: 0.6,

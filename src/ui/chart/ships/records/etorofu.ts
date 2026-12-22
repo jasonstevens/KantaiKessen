@@ -1,5 +1,5 @@
 import type { Part, Point, ShipRecord } from '../record.ts'
-import { boat, mountAbeam } from './fittings.ts'
+import { boat, curve, mountAbeam } from './fittings.ts'
 
 /**
  * The Etorofu class escort (kaibokan), from the Imperial Navy's own outboard profile and upper plan of the class
@@ -89,14 +89,14 @@ export const etorofu: ShipRecord = {
     { kind: 'jib', from: [59, -0.3], to: [58.2, -4], z: 26, width: 0.14 },
 
     // The gun platform under the bridge, out over her sides, a twin 25 mm on each wing.
-    { kind: 'block', id: 'bridgeDeck', half: [[60.8, 0], [60.8, 2], [62.2, 3.6], [62.4, 5], [63, 5.6], [63.7, 5.95], [64.6, 6.08], [65.4, 5.85], [66, 5.4], [66.45, 4.85], [66.95, 1.9], [66.95, 0]], z0: 13.8, z: 15.2, colour: 'steel', receives: true },
+    { kind: 'block', id: 'bridgeDeck', half: [[60.8, 0], [60.8, 2], [62.2, 3.6], ...curve([[62.4, 4.9], [63.1, 5.6], [64.2, 6.05], [65.2, 5.9], [66.1, 5.3], [66.5, 4.7]]), [66.95, 1.9], [66.95, 0]], z0: 13.8, z: 15.2, colour: 'steel', receives: true },
     { kind: 'block', half: [[60.8, 0], [60.8, 2.4], [70.8, 2.4], [70.8, 0]], z0: 7.7, z: 14.5, colour: 'upper' },
     mountAbeam(64.55, 3.25, 1, 2, 18.6, { deep: 1.45, body: 1.75 }),
     mountAbeam(64.55, -3.25, -1, 2, 18.6, { deep: 1.45, body: 1.75 }),
     // The bridge: its block round in front, the compass bridge over it, the three-metre rangefinder on top.
-    { kind: 'block', id: 'bridge1', half: [[60.9, 0], [60.9, 0.9], [62.1, 1.5], [62.8, 2.88], [64.6, 2.88], [66.3, 2.25], [67.2, 1.5], [67.6, 0.75], [67.65, 0]], z0: 15.2, z: 26.6, colour: 'upper', wall: 0.14, receives: true },
-    { kind: 'block', id: 'bridge2', half: [[60.95, 0], [60.95, 0.85], [62.1, 1.4], [62.9, 2.4], [64.6, 2.4], [66.3, 1.9], [67.2, 1.25], [67.55, 0.6], [67.6, 0]], z0: 26.6, z: 29.3, colour: 'upper', receives: true },
-    { kind: 'block', id: 'bridge3', half: [[61, 0], [61, 0.8], [62.8, 1.75], [64, 1.4], [65, 0.95], [65.4, 0.45], [65.5, 0]], z0: 29.3, z: 32.2, colour: 'upperLight', wall: 0.12, receives: true },
+    { kind: 'block', id: 'bridge1', half: [[60.9, 0], [60.9, 0.9], [62.1, 1.5], [62.8, 2.88], ...curve([[64.4, 2.88], [66.2, 2.25], [67.25, 1.3], [67.65, 0]])], z0: 15.2, z: 26.6, colour: 'upper', wall: 0.14, receives: true },
+    { kind: 'block', id: 'bridge2', half: [[60.95, 0], [60.95, 0.85], [62.1, 1.4], [62.9, 2.4], ...curve([[64.4, 2.4], [66.2, 1.9], [67.2, 1.1], [67.6, 0]])], z0: 26.6, z: 29.3, colour: 'upper', receives: true },
+    { kind: 'block', id: 'bridge3', half: [[61, 0], [61, 0.8], [62.8, 1.75], ...curve([[63.9, 1.45], [64.9, 1], [65.4, 0.5], [65.5, 0]])], z0: 29.3, z: 32.2, colour: 'upperLight', wall: 0.12, receives: true },
     { kind: 'block', rect: [62.7, 63.05, -2.2, 2.2], z0: 34.5, z: 36.6, colour: 'upperLight' },
     { kind: 'block', circle: [62.9, 0, 0.8], z0: 32.2, z: 37.4, colour: 'upper' },
     { kind: 'searchlight', x: 64.45, y: 2.5, r: 0.36, z: 28.5, mirror: true },
@@ -108,7 +108,7 @@ export const etorofu: ShipRecord = {
     { kind: 'block', rect: [73.1, 73.9, -2.9, -1.8], z0: 15.6, z: 18, colour: 'steel' },
     { kind: 'block', rect: [74.9, 75.9, -2.4, 2.2], z0: 15.7, z: 18.4, colour: 'upper' },
     twelveCm(80.35, 0, 15.7),
-    { kind: 'block', half: [[83.85, 0], [83.75, 0.95], [83.3, 1.95], [82.35, 3.1], [82.55, 3.25], [83.55, 2.05], [84.05, 1], [84.15, 0]], z0: 15.6, z: 18.2, colour: 'upperLight' },
+    { kind: 'block', half: [...curve([[83.85, 0], [83.7, 1], [83.2, 2.05], [82.35, 3.1]]), ...curve([[82.55, 3.25], [83.45, 2.15], [84, 1.05], [84.15, 0]])], z0: 15.6, z: 18.2, colour: 'upperLight' },
     { kind: 'block', rect: [84.25, 84.95, -2.6, -1.4], z0: 15.6, z: 17.6, colour: 'steel' },
     { kind: 'block', circle: [85.1, 1.5, 0.45], z0: 15.6, z: 19.4, colour: 'upperLight' },
     { kind: 'block', circle: [88.6, 0, 0.5], z0: 15.6, z: 19.4, colour: 'upper' },
