@@ -32,6 +32,7 @@ import { bogue } from './bogue.ts'
 import { brooklyn } from './brooklyn.ts'
 import { buckley } from './buckley.ts'
 import { casablanca } from './casablanca.ts'
+import { chidori } from './chidori.ts'
 import { chitose } from './chitose.ts'
 import { cimarron, kennebec, suamico } from './cimarron.ts'
 import { clemson } from './clemson.ts'
@@ -229,6 +230,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   // Cannon and Edsall: the Buckleys' long hull and armament, diesel-electric and diesel; drawn as the Buckleys.
   cannon: buckley,
   casablanca,
+  chidori,
   chitose,
   cimarron,
   clemson,

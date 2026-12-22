@@ -495,6 +495,23 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  chidori: {
+    // The Navy Technical Department's general arrangement of the Chidori class (1/200), as the National Diet Library's
+    // microfilm has it (pid 14054474, frame 270; public domain): turned dark on white, levelled, the upper plan and
+    // the profile cut out in the same columns, everything outside her painted out. A line drawing.
+    file: 'chidori-ndl-1936.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 330,
+    profile: { file: 'chidori-ndl-1936-profile.png', waterlineLengthFt: 269, deck: 8, waterline: 1077 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   chitose: {
     file: 'chitose-oni-41-42.jpg',
     blur: 2,
