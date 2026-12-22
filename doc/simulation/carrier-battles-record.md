@@ -259,6 +259,25 @@ At ships lying still aim can hardly miss, so what misses is the torpedo: 3 of 17
 forty (Wikipedia, "Attack on Pearl Harbor"). Of 105 Mark 13s dropped at over 150 knots, 31% "gave a satisfactory run"
 in a mid-1943 analysis, and it armed after 200 yards (NavWeaps, "Torpedoes of the United States of America, World War II").
 
+### Level bombing, attack by attack
+
+Ships under way, set against what `attack.ts` does (23 December 2026). "Here" is the hits it expects from as many aircraft
+since height counts; before, the 62 Fortresses were expected to make 3.5.
+
+| Attack | Aircraft that bombed | Hits | Here | From |
+| --- | --- | --- | --- | --- |
+| Midway, 3 to 5 June 1942 | 55 B-17 sorties, 314 bombs, 3,600 to 25,000 feet | none any record bears out | 1.8 | *The Army Air Forces in World War II*, I, chapter 12; Wk-MI |
+| Shokaku and Zuikaku, 24 August 1942 | 7 B-17s | none | 0.3 | [Wk-ES] |
+| Repulse, 10 December 1941 | 8 G3Ms, eight bombs by the count of seven near misses and a hit | 1 | 0.1 | Wikipedia, "Sinking of Prince of Wales and Repulse" |
+| Tenedos, 10 December 1941 | 9 G3Ms, a bomb each | none | 0.0 | the same |
+| Marblehead and Houston, 4 February 1942 | 36 G4Ms and 24 G3Ms | 2 and 1 | 1.1 | Wikipedia, "Battle of Makassar Strait", "USS Marblehead", "USS Houston" |
+| Exeter and her force, 15 February 1942 | 50 G3Ms and 17 G4Ms | none | 1.1 | Wikipedia, "HMS Exeter (68)" |
+| Crace's cruisers, 7 May 1942 | 19 G3Ms | none | 0.3 | [Wk-CS] |
+| Langley, 27 February 1942, 13 knots | 16 G4Ms, a salvo each on three passes | 5 | 0.4 | Wikipedia, "USS Langley (CV-1)" |
+
+Which of the 60 bombed Marblehead and which Houston is not known: the test shares them by type. Without Langley, 4 hits of
+225 aircraft and 4.6 here.
+
 ### Decks and hangars
 
 - Japan's carriers kept and readied their aircraft below, "relying instead on the hangar deck to store and prepare

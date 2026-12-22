@@ -22,7 +22,7 @@ afterEach(() => fixWeather())
 
 /** The world with one ship's class held to a speed. */
 function worldAt(shipId: string, knots?: number): World {
-  if (knots === undefined) return loaded
+  if (knots === undefined) return { ...loaded }
   const id = loaded.data.ships[shipId]!.class
   const shipClass = loaded.data.classes[id]!
   return { ...loaded, data: { ...loaded.data, classes: { ...loaded.data.classes, [id]: { ...shipClass, machinery: { ...shipClass.machinery, maxSpeedKnots: knots } } } } }
@@ -33,6 +33,10 @@ interface Scene {
   escorts?: string[]
   knots?: number
   aircraft: string
+  /** The base they fly from; a carrier of their side's if unset. */
+  base?: string
+  /** What they carry as level bombers, each, where the record says or the type would take a torpedo. */
+  bombs?: { kg: number; count: number }
   /** Aircraft in each squadron. */
   squadrons: readonly number[]
   experience: 'trained' | 'veteran'
@@ -41,8 +45,13 @@ interface Scene {
 }
 
 /** One ship, steaming north, and a squadron over her about to go in. */
-function scene({ ship, escorts = [], knots, aircraft, squadrons, experience, time, seed = 1 }: Scene): { world: World; state: SimState; raid: Flight; ship: ShipState } {
+function scene({ ship, escorts = [], knots, aircraft, base, bombs, squadrons, experience, time, seed = 1 }: Scene): { world: World; state: SimState; raid: Flight; ship: ShipState } {
   const world = worldAt(ship, knots)
+  if (bombs) {
+    const type = { ...world.data.aircraft[aircraft]!, bombs }
+    delete type.torpedo
+    world.data = { ...world.data, aircraft: { ...world.data.aircraft, [aircraft]: type } }
+  }
   const side: Side = world.data.ships[ship]!.navy === 'japan' ? 'japan' : 'allies'
   const other: Side = side === 'japan' ? 'allies' : 'japan'
   const from = other === 'japan' ? 'zuikaku' : 'enterprise'
@@ -55,8 +64,8 @@ function scene({ ship, escorts = [], knots, aircraft, squadrons, experience, tim
       { side, name: 'Ours', position: AT, heading: 0, speedKnots: knots ?? 25, ships: [ship, ...escorts] },
       { side: other, name: 'Theirs', position: destination(AT, 90, 100), heading: 0, speedKnots: 20, ships: [from] },
     ],
-    bases: [],
-    groups: [{ home: { shipId: from }, side: other, squadrons: squadrons.map((count, index): [string, string, number, 'trained' | 'veteran'] => [`Raiders ${index + 1}`, aircraft, count, experience]) }],
+    bases: base === undefined ? [] : [{ id: base, side: other }],
+    groups: [{ home: base === undefined ? { shipId: from } : { baseId: base }, side: other, squadrons: squadrons.map((count, index): [string, string, number, 'trained' | 'veteran'] => [`Raiders ${index + 1}`, aircraft, count, experience]) }],
     opening: [],
   }
   const state = airBenchState(world, seed, bench)
@@ -142,6 +151,23 @@ const HELM_TRIALS = 200
 /** Trials of each recorded dive bombing attack. */
 const DIVE_TRIALS = 15
 
+/** Hits for each aircraft that bombed from height, over so many trials, before any damage slows her. */
+function levelHits(trials: number, what: Omit<Scene, 'seed'>): number {
+  let hits = 0
+  let dropped = 0
+  for (let seed = 1; seed <= trials; seed++) {
+    const { world, state, raid, ship } = scene({ ...what, seed })
+    runOut(state, world, raid, () => {
+      delete ship.damage
+    })
+    for (const { run } of raid.attack!.sections) {
+      hits += run?.bombHits ?? 0
+      dropped += run?.dropped ?? 0
+    }
+  }
+  return hits / dropped
+}
+
 describe('torpedoes from the air, against four recorded attacks', () => {
   it('hit Lexington, 8 May 1942: two hits, from both bows at 500 to 1,200 yards', () => {
     const rate = torpedoHits(TRIALS, LEXINGTON, [500, 1200])
@@ -197,6 +223,38 @@ describe('torpedoes from the air, against ten recorded attacks', () => {
   it('hit a ship lying almost still with half at most: three of seventeen did', () => {
     const still = DROPS.map(drop => (drop.what.knots ?? 30) < 5)
     expect(sum(here.filter((_, index) => still[index])) / sum(DROPS.filter((_, index) => still[index]).map(drop => drop.dropped))).toBeLessThan(0.5)
+  })
+})
+
+/** Attacks from height on ships under way: how many aircraft bombed and how many hits (`doc/simulation/carrier-battles-record.md`, "Level bombing, attack by attack"). Langley, which made 13 knots and was bracketed on a third pass, is left out: five hits, where the model gives about half of one. */
+const FORTRESSES = { aircraft: 'b-17e', base: 'midway', squadrons: [9, 6], experience: 'trained', time: timeFromGmt(1942, 6, 4, 20, 0) } as const
+// The scene lies off Midway, so they fly from there.
+const NELLS = { aircraft: 'g3m2', base: 'midway', bombs: { kg: 250, count: 2 }, squadrons: [9, 9, 9], experience: 'veteran', time: timeFromGmt(1942, 2, 15, 4, 0) } as const
+const BETTYS = { ...NELLS, aircraft: 'g4m1', bombs: { kg: 250, count: 3 } } as const
+const LEVEL: readonly { what: Omit<Scene, 'seed'>; bombed: number; hit: number }[] = [
+  { what: { ...FORTRESSES, ship: 'hiryu', knots: 30 }, bombed: 55, hit: 0 },
+  { what: { ...FORTRESSES, ship: 'shokaku', knots: 30, squadrons: [7] }, bombed: 7, hit: 0 },
+  { what: { ...NELLS, ship: 'repulse', knots: 27, bombs: { kg: 250, count: 1 }, squadrons: [8] }, bombed: 8, hit: 1 },
+  { what: { ...NELLS, ship: 'tenedos', knots: 30, bombs: { kg: 500, count: 1 }, squadrons: [9] }, bombed: 9, hit: 0 },
+  { what: { ...BETTYS, ship: 'marblehead', knots: 28 }, bombed: 36, hit: 2 },
+  { what: { ...NELLS, ship: 'houston', knots: 28 }, bombed: 24, hit: 1 },
+  { what: { ...NELLS, ship: 'exeter', knots: 28 }, bombed: 50, hit: 0 },
+  { what: { ...BETTYS, ship: 'exeter', knots: 28, squadrons: [9, 8] }, bombed: 17, hit: 0 },
+  { what: { ...NELLS, ship: 'australia', knots: 28, squadrons: [10, 9] }, bombed: 19, hit: 0 },
+]
+
+describe('level bombing of ships under way, against nine recorded attacks', () => {
+  const expected = (attacks: typeof LEVEL): number => attacks.reduce((sum, { what, bombed }) => sum + bombed * levelHits(TRIALS * 2, what), 0)
+
+  it('hits about as seldom as it did, all together: four of 225 aircraft', () => {
+    const hits = expected(LEVEL)
+    expect(hits).toBeGreaterThan(2)
+    expect(hits).toBeLessThan(7)
+  })
+
+  it("seldom hits from the Army's 20,000 feet: none of Midway's 62 Fortresses did, which must stay likely enough", () => {
+    // At 2.5 expected, none is a one in twelve chance.
+    expect(expected(LEVEL.filter(({ what }) => what.aircraft === 'b-17e'))).toBeLessThan(2.5)
   })
 })
 

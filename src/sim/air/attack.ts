@@ -14,6 +14,7 @@ import type { Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, destination, distanceNmi } from '../world/geometry.ts'
 import type { Weather } from '../world/weather.ts'
 import { dropBombs, dropTorpedoes } from './drop.ts'
+import { practiceFor } from './practice.ts'
 import { readinessOf } from './readiness.ts'
 import { EXPERIENCE_FACTOR, chance, flightCount, homeFields, homeKey, isAirborne, lose, partsOf, roll, sawAction, squadronOf } from './squadrons.ts'
 import { type Level, LOW_FT, climbOf, commit, freeFighters, levelsOf, lowFighters, moveOn, reach, seesLevel, stationOf, weaponOf } from './height.ts'
@@ -413,6 +414,13 @@ export function chooseShip(state: SimState, world: World, raid: Flight, section:
 }
 
 /**
+ * The height at which a bomb dropped on a ship under way hits at the rate below: Japan's bombers', whose recorded attacks
+ * it agrees with. A bombsight's error is an angle and she moves for as long as the bomb falls, so the miss grows with the
+ * height and the chance falls with its square: from the Army's 20,000 feet, a little over half.
+ */
+const LEVEL_RATE_FT = 15000
+
+/**
  * One section goes in: it goes for its squadron's ship or picks one among those afloat by her worth, flies through her fire and her
  * neighbours', and each aircraft left drops by its chance. Undefined when there is nothing left afloat to attack.
  */
@@ -453,7 +461,7 @@ export function runSection(state: SimState, world: World, raid: Flight, section:
   }
   // Else by its kind of attack, its crew, her size and how she can turn away, the fire it flew through and the cloud.
   // A bomb dropped from height on a ship lying still hits about one time in fifty; on one under way, far fewer.
-  const base = torpedo ? 0.11 : dive ? 0.25 : target.knots < 1 ? 0.02 : 0.008
+  const base = torpedo ? 0.11 : dive ? 0.25 : target.knots < 1 ? 0.02 : 0.008 * (LEVEL_RATE_FT / practiceFor(state, world, raid.home).strike.levelFt) ** 2
   const size = clamp(target.shipClass.dimensions.lengthM / 240, 0.35, 1.2) * (target.shipClass.type === 'destroyer' ? 0.6 : 1)
   const evading = level && target.knots < 1 ? 1 : target.knots >= 20 ? 1 : target.knots >= 8 ? 1.4 : 2
   const each = Math.min(0.9, base * EXPERIENCE_FACTOR[squadron.experience] * size * evading * spoiled)
