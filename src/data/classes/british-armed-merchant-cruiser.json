@@ -8,15 +8,15 @@
     "fullLoadTons": 21000
   },
   "dimensions": {
-    "lengthM": 173,
-    "beamM": 21.6,
-    "draughtM": 8.5
+    "lengthM": 165.5,
+    "beamM": 21.8,
+    "draughtM": 9.1
   },
   "machinery": {
     "shaftHorsepower": 15000,
     "shafts": 2,
     "boilers": 6,
-    "maxSpeedKnots": 17
+    "maxSpeedKnots": 18
   },
   "fuel": {
     "tons": 3000,
@@ -61,8 +61,8 @@
   },
   "crew": 350,
   "sources": [
-    "Wikipedia, \"Armed merchant cruiser\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia, \"RMS Corfu\", \"HMS Carthage (F99)\" (read 22 December 2026): 543 ft by 71 ft 5 in, 29 ft 9 in; 14,293 gross tons; six boilers, turbines, two shafts; 18 knots.",
+    "Wikipedia, \"HMS Hector (F45)\", \"HMAS Westralia (F95)\" (read 22 December 2026): six or seven 6 in and two 3 in."
   ],
-  "notes": "Stands for each liner the Royal Navy armed with old 6-inch guns and kept in the Indian Ocean. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "Stands for each liner the Royal Navy armed with old 6-inch guns and kept in the Indian Ocean; the hull is Corfu's, the guns the pattern of the similar conversions read. UNSURE, not found: the displacement, the horsepower, the oil, the endurance and the crew. UNSURE, not found: the boiler and engine rooms."
 }

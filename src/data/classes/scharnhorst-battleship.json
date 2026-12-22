@@ -104,6 +104,20 @@
       "barrels": 1,
       "placing": "sides",
       "antiAircraft": true
+    },
+    {
+      "gun": "km-2cm-65-c38",
+      "mounts": 4,
+      "barrels": 4,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "km-2cm-65-c38",
+      "mounts": 2,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
     }
   ],
   "torpedoes": [
@@ -124,7 +138,8 @@
   "sources": [
     "Wikipedia, \"Scharnhorst-class battleship\" (read 12 December 2026), and the works it cites: displacement 32,600 t standard and 38,700 t full load; 234.9 m overall (Scharnhorst; Gneisenau 229.8 m), 30 m beam, 9.9 m at full combat load; 160,000 PS (157,811 shp), three shafts, twelve Wagner boilers, 31 knots designed; 6,100 t of oil with the extra bunkers, 7,100 nm at 19 knots for Scharnhorst and 6,200 for Gneisenau, 8,100 designed (all Gröner, p. 31); belt 320 mm (Whitley, p. 38; Gröner, p. 31); decks 50 to 95 mm with 105 mm slopes (Gröner, p. 31; Garzke and Dulin, p. 182); turret faces 360 mm (Gröner, p. 31); barbettes 350 mm (Garzke and Dulin, p. 185); conning tower 350 mm (Gröner, p. 31); nine 28 cm in turrets Anton, Bruno and Cäsar; twelve 15 cm SK C/28 in four twin turrets and four single pedestal mounts; fourteen 10.5 cm in seven twin mounts; sixteen 3.7 cm in eight twin mounts; \"10 (later 16)\" 2 cm; two triple 53.3 cm tube mounts fitted in 1941, from Nürnberg for Scharnhorst and Leipzig for Gneisenau, with 18 G7a torpedoes (Breyer, 1994, p. 29; Garzke and Dulin, pp. 188-189); three Ar 196 A-3 and one catapult; complement 56 officers and 1,613 men (Gröner, p. 31).",
     "Wikipedia, \"German battleship Scharnhorst\" (read 12 December 2026): in dock at Brest from late July 1941 for four months, when \"a new radar system was installed aft, the power output for the forward radar was increased to 100 kW, and the 53.3 cm torpedo tubes were installed\" (Garzke and Dulin, p. 160).",
-    "NavWeaps (navweaps.com), \"German 28 cm/54.5 SK C/34\" (read 12 December 2026): turrets to +40 degrees; 150 rounds a gun designed, 105 to 150 carried (Gröner)."
+    "NavWeaps (navweaps.com), \"German 28 cm/54.5 SK C/34\" (read 12 December 2026): turrets to +40 degrees; 150 rounds a gun designed, 105 to 150 carried (Gröner).",
+    "Navypedia (navypedia.org), \"SCHARNHORST battleships (1938 - 1939)\" (navypedia.org/ships/germany/ger_bb_scharnhorst.htm, from the Internet Archive's copy, read 22 December 2026): barbettes 350 mm at the sides, 200 mm near the centreline; main deck 80 mm, 95 mm over the magazines; torpedo protection 4.5 m deep; 2 cm guns eight single C/30, two more in October 1939, and in Scharnhorst early in 1942 four quadruple and two single C/38, two triple tubes and two FuMO 27."
   ],
-  "notes": "The two ships as they lay at Brest ready to sail on 11 February 1942, with the torpedo tubes of 1941 (dated March 1941 by Breyer, during the Brest docking by Garzke and Dulin; Gneisenau's article gives both). Gneisenau was 5 m shorter overall and had less range (6,200 nm at 19 knots); the class gives Scharnhorst's. The 2 cm guns are the infobox's first figure, ten single C/30, as no fit for February 1942 is on record (UNSURE). The 18 torpedoes are taken as all carried, six in the tubes and twelve more (UNSURE: \"storage for 18\" may mean spares). The deck is the 95 mm greatest thickness of the infobox's 50 to 95 (UNSURE which deck it is; the 105 mm slopes are not counted). Four boiler rooms of three boilers, paired about a centreline bulkhead, three turbine rooms one to a shaft, and the side protection's depth of 4.5 m are from memory, not read (UNSURE). Turret stations are judged from profile drawings. 150 rounds a gun is the designed outfit (Gröner gives 105 to 150 carried). The speed is the design's 31 knots; both ships made more on trials. The crew is the complement; as flagships they carried 10 officers and 61 men more."
+  "notes": "The two ships as they lay at Brest ready to sail on 11 February 1942, with the torpedo tubes of 1941 (dated March 1941 by Breyer, during the Brest docking by Garzke and Dulin; Gneisenau's article gives both). Gneisenau was 5 m shorter overall and had less range (6,200 nm at 19 knots); the class gives Scharnhorst's. The 2 cm guns are Navypedia's: ten single C/30 by the end of 1939, and four quadruple and two single C/38 added in Scharnhorst in the refit it dates early 1942, with the torpedo tubes, so before she sailed; Gneisenau had three quadruple. The 18 torpedoes are taken as all carried, six in the tubes and twelve more (UNSURE: \"storage for 18\" may mean spares). The deck is the 95 mm greatest thickness of the infobox's 50 to 95 (UNSURE which deck it is; the 105 mm slopes are not counted). Four boiler rooms of three boilers, paired about a centreline bulkhead, and three turbine rooms, one to a shaft, are assumed (UNSURE). The side protection's depth is Navypedia's 4.5 m. The belt is the 320 mm Wikipedia takes from Gröner; Navypedia has 350 mm. Turret stations are judged from profile drawings. 150 rounds a gun is the designed outfit (Gröner gives 105 to 150 carried). The speed is the design's 31 knots; both ships made more on trials. The crew is the complement; as flagships they carried 10 officers and 61 men more."
 }

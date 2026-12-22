@@ -4,22 +4,22 @@
   "type": "battleship",
   "asOf": "1943-09-05",
   "displacement": {
-    "standardTons": 36000,
-    "fullLoadTons": 42001
+    "standardTons": 35350,
+    "fullLoadTons": 38676
   },
   "dimensions": {
-    "lengthM": 215.8,
-    "beamM": 31.75,
-    "draughtM": 9.45
+    "lengthM": 219.6,
+    "beamM": 31.7,
+    "draughtM": 9.03
   },
   "machinery": {
     "shaftHorsepower": 80000,
     "shafts": 4,
     "boilers": 8,
-    "maxSpeedKnots": 25
+    "maxSpeedKnots": 25.3
   },
   "fuel": {
-    "tons": 5113,
+    "tons": 4249,
     "enduranceNmi": 7870,
     "atKnots": 16
   },
@@ -81,23 +81,16 @@
   ],
   "batteries": [
     {
-      "gun": "ijn-14cm-50-3rd-year-type",
-      "mounts": 16,
-      "barrels": 1,
-      "placing": "sides",
-      "antiAircraft": false
-    },
-    {
       "gun": "ijn-12-7cm-40-type-89",
-      "mounts": 4,
+      "mounts": 8,
       "barrels": 2,
       "placing": "sides",
       "antiAircraft": true
     },
     {
       "gun": "ijn-25mm-60-type-96",
-      "mounts": 10,
-      "barrels": 2,
+      "mounts": 19,
+      "barrels": 3,
       "placing": "sides",
       "antiAircraft": true
     }
@@ -107,9 +100,11 @@
     "carried": 0,
     "catapults": 2
   },
-  "crew": 1376,
+  "crew": 1463,
   "sources": [
-    "The Ise class as in classes/ise.json, with the two after turrets landed for a hangar and flight deck aft: entered from memory, with no source open, UNSURE."
+    "Navypedia (navypedia.org), \"ISE battleships (1917 - 1918)\" (navypedia.org/ships/japan/jap_bb_ise.htm, from the Internet Archive's copy, read 22 December 2026): after the conversion of 1943: 35,350 tons standard and 38,676 full load, 219.6 m overall, 31.7 m beam, draught 9.03 m, eight boilers, 80,000 shp, 25.3 knots, 4,249 tons of oil, 7,870 nmi at 16 knots; belt 305 mm, main deck 97 mm between the end barbettes and upper deck 51 mm, barbettes 305 mm, turret faces 305 mm, conning tower 305 mm; four twin 36 cm, eight twin 12.7 cm, nineteen triple 25 mm; two catapults; complement 1,463; more 25 mm in 1944 and the catapults off that November.",
+    "Wikipedia (Japanese), \"伊勢型戦艦\" and \"日向 (戦艦)\", and the works they cite (read 22 December 2026): all sixteen 14 cm removed at the conversion, eight twin 12.7 cm and nineteen triple 25 mm; 38,676 tons full load, 9.03 m; 31 triple and 11 single 25 mm later.",
+    "The rest as classes/ise.json, whose sources it shares."
   ],
-  "notes": "Ise and Hyuga as rebuilt in 1943. The 22 aircraft the deck was built for never flew from them in action, and none are given here."
+  "notes": "Ise and Hyuga as rebuilt in 1943: the two after turrets landed for a hangar and flight deck, and the whole 14 cm battery with them, for twice the 12.7 cm. The 22 aircraft the deck was built for never flew from them in action, and none are given here. The deck (140 mm) is the total of the two armoured decks as in the ise class; Navypedia's make 148 mm. Boiler and engine rooms and the torpedo defence depth are the ise class's, estimates there (UNSURE). Turret stations are judged from profile drawings. Belt, barbettes and turret faces are kept as the ise class has them (299 and 254 mm, Wikipedia); Navypedia's are 305 mm."
 }

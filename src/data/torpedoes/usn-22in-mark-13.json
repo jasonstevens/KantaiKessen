@@ -2,11 +2,11 @@
   "name": "22.4 in Mark 13",
   "navy": "unitedStates",
   "diameterMm": 569,
-  "warheadKg": 182,
+  "warheadKg": 183,
   "settings": [
     {
-      "knots": 33.5,
-      "rangeYards": 6300
+      "knots": 30,
+      "rangeYards": 5700
     }
   ],
   "wake": "visible",
@@ -17,7 +17,7 @@
     }
   ],
   "sources": [
-    "Figures as remembered from NavWeaps (navweaps.com), Tony DiGiulian, and John Campbell, Naval Weapons of World War Two (1985); not held against them in this session."
+    "NavWeaps, \"Torpedoes of the United States of America, World War II\" (navweaps.com/Weapons/WTUS_WWII.php, read 22 December 2026): 22.4\" Mark 13, Mod 0 404 lb (183 kg) of TNT, 5,700 yards at 30 knots; the Mod 10 of 1944 600 lb (272 kg) of Torpex, 4,000 yards at 33.5 knots; early drops held to 50 feet and 110 knots; the improved torpedo \"in general use by the fall of 1944\"."
   ],
-  "notes": "UNSURE: from memory. An aircraft torpedo."
+  "notes": "An aircraft torpedo. The figures are those of the torpedo the carriers went to war with; the later one is not told apart, so the drops of 1944-45 carry too light a warhead. 1 August 1944 stands for \"the fall of 1944\" (UNSURE of the day)."
 }

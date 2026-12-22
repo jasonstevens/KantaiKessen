@@ -4,19 +4,19 @@
   "type": "seaplaneTender",
   "asOf": "1941-12-07",
   "displacement": {
-    "standardTons": 11500,
+    "standardTons": 12700,
     "fullLoadTons": 13900
   },
   "dimensions": {
     "lengthM": 165.2,
     "beamM": 19.9,
-    "draughtM": 5.8
+    "draughtM": 7.3
   },
   "machinery": {
     "shaftHorsepower": 7200,
     "shafts": 1,
     "boilers": 3,
-    "maxSpeedKnots": 15
+    "maxSpeedKnots": 15.5
   },
   "fuel": {
     "tons": 2000,
@@ -45,6 +45,20 @@
       "barrels": 1,
       "placing": "sides",
       "antiAircraft": false
+    },
+    {
+      "gun": "usn-3in-50-mark-10",
+      "mounts": 4,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-0-50in-browning-m2",
+      "mounts": 4,
+      "barrels": 1,
+      "placing": "sides",
+      "antiAircraft": true
     }
   ],
   "torpedoes": [],
@@ -57,8 +71,7 @@
     "aircraft": 34
   },
   "sources": [
-    "Wikipedia, \"USS Langley (CV-1)\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia, \"USS Langley (CV-1)\" (read 22 December 2026): 12,700 tons standard and 13,900 full as a carrier, 24 ft; 7,200 shp, three boilers, 15.5 knots, 3,500 nmi at 10 knots; as sunk four 5 in/51, four 3 in at the corners of the flight deck and four 0.50 in machine guns; 468 men."
   ],
-  "notes": "The first American carrier, a seaplane tender since 1937 with the forward part of her flight deck gone; she ferried aircraft as cargo. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "The first American carrier, a seaplane tender since 1937 with the forward part of her flight deck gone; she ferried aircraft as cargo. The displacement is hers as a carrier. UNSURE, not found: 2,000 tons of oil, two boiler rooms and one engine room."
 }

@@ -19,9 +19,9 @@
     "maxSpeedKnots": 32.5
   },
   "fuel": {
-    "tons": 2100,
-    "enduranceNmi": 8640,
-    "atKnots": 15
+    "tons": 2184,
+    "enduranceNmi": 7740,
+    "atKnots": 15.3
   },
   "armour": {
     "belt": 127,
@@ -42,7 +42,7 @@
       "name": "1",
       "gun": "usn-6in-47-mark-16",
       "barrels": 3,
-      "station": 0.2,
+      "station": 0.193,
       "side": "centre",
       "superfiring": false,
       "maxElevationDegrees": 60
@@ -51,7 +51,7 @@
       "name": "2",
       "gun": "usn-6in-47-mark-16",
       "barrels": 3,
-      "station": 0.28,
+      "station": 0.253,
       "side": "centre",
       "superfiring": true,
       "maxElevationDegrees": 60
@@ -60,7 +60,7 @@
       "name": "3",
       "gun": "usn-6in-47-mark-16",
       "barrels": 3,
-      "station": 0.72,
+      "station": 0.732,
       "side": "centre",
       "superfiring": true,
       "maxElevationDegrees": 60
@@ -69,7 +69,7 @@
       "name": "4",
       "gun": "usn-6in-47-mark-16",
       "barrels": 3,
-      "station": 0.8,
+      "station": 0.792,
       "side": "centre",
       "superfiring": false,
       "maxElevationDegrees": 60
@@ -119,7 +119,7 @@
     "NavSource, \"CL-55 USS Cleveland\" (navsource.net/archives/04/055/04055.htm), the class's data: 28 x 40 mm, 10 x 20 mm.",
     "R. E. Davis, \"Calling all USS Cleveland class (CL) fans\", The Ship Model Forum (shipmodels.info, 21 November 2012), a list compiled from DANFS and photographs: each ship's 40 mm as completed (Cleveland 8, Columbia, Montpelier and Denver 12, Santa Fe, Birmingham and Mobile 16, Biloxi to Astoria 20, Pasadena on 28), and four quadruple and six twin authorized on 29 April 1944. A modeller's compilation, not a published source: followed where nothing better was found.",
     "J. Hays, \"Cleveland Class Light Cruiser History\" (okieboat.com, the USS Oklahoma City veterans' site), after Friedman's U.S. Cruisers: Cleveland completed with four twin 40 mm high on the superstructure; Columbia with two quadruple 40 mm forward of midships and two twin aft of the catapults, and fifteen 20 mm.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered: the fuel."
+    "Navy Department, War Service Fuel Consumption of U.S. Naval Surface Vessels, FTP 218 (1 September 1945; ibiblio.org/hyperwar/USN/ref/Fuel/, read 22 December 2026), CL55 class: 7,740 nmi at 15.3 knots on 2,184 tons of oil, as steamed in the war."
   ],
-  "notes": "The class in its fit of 1944-45, as Miami's booklet of general plans draws it: four quadruple and six twin 40 mm, ten 20 mm, the light-gun fit authorized on 29 April 1944 (Davis) and first completed in Pasadena (8 June 1944), whose day is the asOf. The ships completed earlier differed: Cleveland, Columbia, Montpelier, Denver, Santa Fe, Birmingham and Mobile, the round-bridge ships that joined in 1942-43, are the class \"cleveland-1942\" and come to this one by minor refits (dated on each ship). Biloxi, Houston, Miami, Vincennes and Astoria, completed August 1943 to May 1944, are given this class from the start: they were completed with four quadruple 40 mm and two or four twin (20 by Davis, 24 by their Wikipedia articles, Biloxi's adding 21 single 20 mm), within a pair or two of twin 40 mm of this fit, and no source found dates their last twins (UNSURE). The 20 mm count changed through the war, the singles giving way to twins in 1945 in some ships (Columbia, at San Pedro); ten singles is Miami's booklet, as NavSource gives the class. Corrected 12 December 2026 from figures entered from memory: endurance (8,640 nmi at 15 knots, Friedman), the 20 mm (13 to 10) and the asOf (1942-06-15, Cleveland's commissioning, though the fit was 1944's). UNSURE: the fuel, which no source read gives. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not known."
+  "notes": "The class in its fit of 1944-45, as Miami's booklet of general plans draws it: four quadruple and six twin 40 mm, ten 20 mm, the light-gun fit authorized on 29 April 1944 (Davis) and first completed in Pasadena (8 June 1944), whose day is the asOf. The ships completed earlier differed: Cleveland, Columbia, Montpelier, Denver, Santa Fe, Birmingham and Mobile, the round-bridge ships that joined in 1942-43, are the class \"cleveland-1942\" and come to this one by minor refits (dated on each ship). Biloxi, Houston, Miami, Vincennes and Astoria, completed August 1943 to May 1944, are given this class from the start: they were completed with four quadruple 40 mm and two or four twin (20 by Davis, 24 by their Wikipedia articles, Biloxi's adding 21 single 20 mm), within a pair or two of twin 40 mm of this fit, and no source found dates their last twins (UNSURE). The 20 mm count changed through the war, the singles giving way to twins in 1945 in some ships (Columbia, at San Pedro); ten singles is Miami's booklet, as NavSource gives the class. Corrected 12 December 2026 from figures entered from memory: endurance (8,640 nmi at 15 knots, Friedman), the 20 mm (13 to 10) and the asOf (1942-06-15, Cleveland's commissioning, though the fit was 1944's). Fuel and endurance are now a pair from FTP 218, what the class got in the war, in place of Friedman's design 8,640 nmi at 15 knots. Turret stations are measured from the plan traced for the class (art/plans/README.md); boiler and engine rooms are the usual arrangement for her kind where the class's own is not known."
 }

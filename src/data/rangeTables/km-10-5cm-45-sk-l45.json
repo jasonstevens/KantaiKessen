@@ -7,7 +7,7 @@
       "timeOfFlightSeconds": 1.37,
       "angleOfFallDegrees": 0.6,
       "strikingVelocityMps": 627.1,
-      "sidePenetrationMm": 96,
+      "sidePenetrationMm": 99,
       "deckPenetrationMm": 1
     },
     {
@@ -16,7 +16,7 @@
       "timeOfFlightSeconds": 2.93,
       "angleOfFallDegrees": 1.44,
       "strikingVelocityMps": 549.3,
-      "sidePenetrationMm": 83,
+      "sidePenetrationMm": 84,
       "deckPenetrationMm": 2
     },
     {
@@ -25,7 +25,7 @@
       "timeOfFlightSeconds": 4.72,
       "angleOfFallDegrees": 2.61,
       "strikingVelocityMps": 476.9,
-      "sidePenetrationMm": 70,
+      "sidePenetrationMm": 71,
       "deckPenetrationMm": 3
     },
     {
@@ -70,7 +70,7 @@
       "timeOfFlightSeconds": 18.35,
       "angleOfFallDegrees": 17.55,
       "strikingVelocityMps": 290.7,
-      "sidePenetrationMm": 38,
+      "sidePenetrationMm": 37,
       "deckPenetrationMm": 12
     },
     {
@@ -79,7 +79,7 @@
       "timeOfFlightSeconds": 21.8,
       "angleOfFallDegrees": 21.68,
       "strikingVelocityMps": 283.2,
-      "sidePenetrationMm": 36,
+      "sidePenetrationMm": 35,
       "deckPenetrationMm": 14
     },
     {
@@ -88,7 +88,7 @@
       "timeOfFlightSeconds": 25.5,
       "angleOfFallDegrees": 26.05,
       "strikingVelocityMps": 278.1,
-      "sidePenetrationMm": 34,
+      "sidePenetrationMm": 33,
       "deckPenetrationMm": 17
     },
     {
@@ -97,7 +97,7 @@
       "timeOfFlightSeconds": 29.48,
       "angleOfFallDegrees": 30.66,
       "strikingVelocityMps": 275.5,
-      "sidePenetrationMm": 32,
+      "sidePenetrationMm": 31,
       "deckPenetrationMm": 20
     },
     {
@@ -106,7 +106,7 @@
       "timeOfFlightSeconds": 33.85,
       "angleOfFallDegrees": 35.51,
       "strikingVelocityMps": 275.2,
-      "sidePenetrationMm": 30,
+      "sidePenetrationMm": 29,
       "deckPenetrationMm": 23
     },
     {
@@ -115,7 +115,7 @@
       "timeOfFlightSeconds": 38.78,
       "angleOfFallDegrees": 40.7,
       "strikingVelocityMps": 277.5,
-      "sidePenetrationMm": 28,
+      "sidePenetrationMm": 27,
       "deckPenetrationMm": 26
     }
   ]

@@ -4,13 +4,13 @@
   "type": "minelayer",
   "asOf": "1941-12-08",
   "displacement": {
-    "standardTons": 1600,
+    "standardTons": 1608,
     "fullLoadTons": 1890
   },
   "dimensions": {
-    "lengthM": 91,
+    "lengthM": 90.9,
     "beamM": 11.3,
-    "draughtM": 4
+    "draughtM": 4.4
   },
   "machinery": {
     "shaftHorsepower": 6000,
@@ -61,8 +61,8 @@
   },
   "crew": 199,
   "sources": [
-    "Wikipedia, \"Hatsutaka-class minelayer\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Navypedia (navypedia.org), \"HATSUTAKA minelayers - netlayers (1939 - 1941)\" (navypedia.org/ships/japan/jap_ml_hatsutaka.htm, from the Internet Archive's copy, read 22 December 2026): 1,608 tons standard, 1,890 normal, 90.9 m, 11.3 m beam, draught 4.4 m, three boilers, 6,000 shp, 20 knots, 3,000 nmi at 14 knots, complement 199; Wakataka two 8 cm and two twin 25 mm, Hatsutaka and Aotaka two twin 40 mm and two twin 13.2 mm.",
+    "Wikipedia, \"Hatsutaka-class minelayer\", and the works it cites (read 22 December 2026): 1,600 tons, 20 knots, 3,000 nmi at 14 knots; the same division of guns."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "The guns are Wakataka's: the 40 mm of the other two has no data here. The full load is the normal displacement. Fuel tons have no source read (UNSURE). Boiler and engine rooms are not in the sources read (UNSURE)."
 }

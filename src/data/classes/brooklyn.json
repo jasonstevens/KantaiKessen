@@ -31,7 +31,7 @@
     "conningTower": 127
   },
   "layout": {
-    "boilerRooms": 2,
+    "boilerRooms": 4,
     "engineRooms": 2,
     "unitMachinery": false,
     "torpedoDefenceDepthM": 0,
@@ -42,7 +42,7 @@
       "name": "1",
       "gun": "usn-6in-47-mark-16",
       "barrels": 3,
-      "station": 0.13,
+      "station": 0.195,
       "side": "centre",
       "superfiring": false,
       "maxElevationDegrees": 40,
@@ -52,7 +52,7 @@
       "name": "2",
       "gun": "usn-6in-47-mark-16",
       "barrels": 3,
-      "station": 0.19,
+      "station": 0.256,
       "side": "centre",
       "superfiring": true,
       "maxElevationDegrees": 40,
@@ -62,7 +62,7 @@
       "name": "3",
       "gun": "usn-6in-47-mark-16",
       "barrels": 3,
-      "station": 0.25,
+      "station": 0.311,
       "side": "centre",
       "superfiring": false,
       "maxElevationDegrees": 40,
@@ -72,7 +72,7 @@
       "name": "4",
       "gun": "usn-6in-47-mark-16",
       "barrels": 3,
-      "station": 0.79,
+      "station": 0.76,
       "side": "centre",
       "superfiring": true,
       "maxElevationDegrees": 40,
@@ -82,7 +82,7 @@
       "name": "5",
       "gun": "usn-6in-47-mark-16",
       "barrels": 3,
-      "station": 0.86,
+      "station": 0.82,
       "side": "centre",
       "superfiring": false,
       "maxElevationDegrees": 40,
@@ -133,7 +133,8 @@
     "NavWeaps (navweaps.com), \"USA 6\"/47 (15.2 cm) Mark 16\" (WNUS_6-47_mk16.php): triple turrets elevating to 40 degrees as designed, later 60; 200 rounds a gun; turret faces 6.5 in.",
     "Osprey Publishing, note on Mark Stille, US Navy Light Cruisers 1941-45 (ospreypublishing.com): cruisers before the unit system had two boiler rooms ahead of two engine rooms.",
     "Norman Friedman, U.S. Cruisers: An Illustrated Design History (1984), as cited by the Wikipedia articles used.",
-    "Conway's All the World's Fighting Ships 1922-1946 (1980), United States section, by way of Navypedia."
+    "Conway's All the World's Fighting Ships 1922-1946 (1980), United States section, by way of Navypedia.",
+    "U.S.S. Savannah (CL42), Bomb Damage, War Damage Report (ibiblio.org/hyperwar/USN/rep/WDR/, read 22 December 2026): her firerooms numbered 1 to 4, boilers 5 to 8 in Nos. 3 and 4, and a forward and an after engine room."
   ],
-  "notes": "The first seven Brooklyns in December 1941: here Phoenix, Boise, Honolulu and Nashville (Brooklyn, Philadelphia and Savannah were in the Atlantic). St. Louis and Helena are the class \"st-louis\". Draught is the deepest full-load figure, fuel the greatest oil stowage. Turret 3 stood on the forecastle deck abaft the superfiring turret 2 and could not fire ahead over it. Turret elevation is the 40 degrees of the design; NavWeaps says it was later raised to 60 without a date. UNSURE of the light anti-aircraft guns: Navypedia has two 3 in/50 and two quadruple 1.1 in mounts in each ship from mid 1941, which is given, but Wikipedia says only Helena had any 1.1 in guns by November 1941, so some of these ships may have had 3 in guns alone. Crew is the designed complement. Torpedo defence: no anti-torpedo bulkhead system or bulge, so 0. ESTIMATED layout: two boiler rooms ahead of two engine rooms is Osprey's general statement for cruisers before the unit system, not a figure found for this class; no centreline bulkhead is recorded in the sources read. Turret stations are judged from profile drawings, not measured from plans."
+  "notes": "The first seven Brooklyns in December 1941: here Phoenix, Boise, Honolulu and Nashville (Brooklyn, Philadelphia and Savannah were in the Atlantic). St. Louis and Helena are the class \"st-louis\". Draught is the deepest full-load figure, fuel the greatest oil stowage. Turret 3 stood on the forecastle deck abaft the superfiring turret 2 and could not fire ahead over it. Turret elevation is the 40 degrees of the design; NavWeaps says it was later raised to 60 without a date. UNSURE of the light anti-aircraft guns: Navypedia has two 3 in/50 and two quadruple 1.1 in mounts in each ship from mid 1941, which is given, but Wikipedia says only Helena had any 1.1 in guns by November 1941, so some of these ships may have had 3 in guns alone. Crew is the designed complement. Torpedo defence: no anti-torpedo bulkhead system or bulge, so 0. Four boiler rooms ahead of two engine rooms, two boilers to a room, from Savannah's damage report; not on the unit system. Turret stations are measured from the plan traced for the class (art/plans/README.md)."
 }

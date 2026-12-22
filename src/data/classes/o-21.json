@@ -46,6 +46,13 @@
       "barrels": 1,
       "placing": "centreline",
       "antiAircraft": false
+    },
+    {
+      "gun": "rnln-40mm-56-bofors",
+      "mounts": 2,
+      "barrels": 1,
+      "placing": "centreline",
+      "antiAircraft": true
     }
   ],
   "torpedoes": [
@@ -62,6 +69,13 @@
       "tubes": 2,
       "placing": "submerged",
       "reloads": 2
+    },
+    {
+      "torpedo": "rnln-53cm-v-53",
+      "mounts": 1,
+      "tubes": 2,
+      "placing": "submerged",
+      "reloads": 0
     }
   ],
   "aircraft": {
@@ -76,8 +90,7 @@
     "testDepthM": 100
   },
   "sources": [
-    "Wikipedia, \"O 21-class submarine\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia, \"O 21-class submarine\" (read 22 December 2026): 990 tons surfaced and 1,205 submerged; 3.95 m; 5,000 bhp; 19.5 knots, 9 submerged; 10,000 nmi at 12 knots; 100 m; eight tubes (four forward, two aft, two traversing), 14 torpedoes, one 88 mm, two 40 mm; 39 men."
   ],
-  "notes": "Displacement is surfaced and submerged; the deck gun is listed with her batteries. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "Two of her eight tubes stood in a traversing mount outside the hull, given with the rest. UNSURE, not found: the oil, the submerged endurance (the article's is at full speed) and the engine rooms."
 }

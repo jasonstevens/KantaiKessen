@@ -10,18 +10,18 @@
   "dimensions": {
     "lengthM": 93.3,
     "beamM": 11.2,
-    "draughtM": 3.4
+    "draughtM": 4.1
   },
   "machinery": {
     "shaftHorsepower": 12000,
     "shafts": 2,
     "boilers": 2,
-    "maxSpeedKnots": 24
+    "maxSpeedKnots": 23.6
   },
   "fuel": {
-    "tons": 350,
+    "tons": 361,
     "enduranceNmi": 4940,
-    "atKnots": 12
+    "atKnots": 15.3
   },
   "armour": {
     "belt": 0,
@@ -42,7 +42,7 @@
       "name": "1",
       "gun": "usn-3in-50-mark-10",
       "barrels": 1,
-      "station": 0.14,
+      "station": 0.13,
       "side": "centre",
       "superfiring": false,
       "maxElevationDegrees": 85
@@ -51,7 +51,7 @@
       "name": "2",
       "gun": "usn-3in-50-mark-10",
       "barrels": 1,
-      "station": 0.22,
+      "station": 0.197,
       "side": "centre",
       "superfiring": true,
       "maxElevationDegrees": 85
@@ -60,7 +60,7 @@
       "name": "3",
       "gun": "usn-3in-50-mark-10",
       "barrels": 1,
-      "station": 0.85,
+      "station": 0.818,
       "side": "centre",
       "superfiring": false,
       "maxElevationDegrees": 85
@@ -95,10 +95,11 @@
     "carried": 0,
     "catapults": 0
   },
-  "crew": 186,
+  "crew": 213,
   "sources": [
-    "Wikipedia, \"Buckley-class destroyer escort\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 1, NAVSHIPS 250-010 (15 April 1945; shipscribe.com/pubs/SDB1945v1.pdf, read 22 December 2026), pp. 234-235: the TE type (Buckley) 306 ft by 37 ft, 13 ft 6 in at most; 1,400 tons standard and 1,740 full; 23.6 knots, 12,000 shp turbo-electric, two boilers; three 3 in/50; 15 officers and 198 men.",
+    "Navy Department, War Service Fuel Consumption of U.S. Naval Surface Vessels, FTP 218 (1 September 1945; ibiblio.org/hyperwar/USN/ref/Fuel/, read 22 December 2026), DE51 class: 4,940 nmi at 15.3 knots on 361 tons of oil, as steamed in the war.",
+    "Wikipedia, \"Buckley-class destroyer escort\" (read 22 December 2026): one twin 40 mm or a quadruple 1.1 in, eight 20 mm, a triple torpedo tube."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "Ships' Data gives three twin 40 mm, the fit intended by 1945. UNSURE, not found: the engine and boiler rooms, given as two and two on the unit system. Turret stations are measured from the plan traced for the class (art/plans/README.md)."
 }

@@ -4,8 +4,8 @@
   "type": "submarine",
   "asOf": "1941-12-08",
   "displacement": {
-    "standardTons": 583,
-    "fullLoadTons": 715
+    "standardTons": 520,
+    "fullLoadTons": 810
   },
   "dimensions": {
     "lengthM": 64.4,
@@ -13,7 +13,7 @@
     "draughtM": 3.6
   },
   "machinery": {
-    "shaftHorsepower": 1500,
+    "shaftHorsepower": 1550,
     "shafts": 2,
     "boilers": 2,
     "maxSpeedKnots": 15,
@@ -76,8 +76,7 @@
     "testDepthM": 50
   },
   "sources": [
-    "Wikipedia, \"K VIII-class submarine\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia, \"K VIII-class submarine\" (read 22 December 2026): 520 tons standard, 583 full and 715 to 810 submerged; 3.55 m; K IX and K X 1,550 hp and 15 knots, K VIII 1,800 hp and 16, 8 submerged; 3,500 nmi at 11 knots; 50 m; four 45 cm tubes, two at each end, 10 torpedoes, one 88 mm; 31 men."
   ],
-  "notes": "Displacement is surfaced and submerged; the deck gun is listed with her batteries. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "A DATA LIMIT: her tubes were 45 cm, and no figures were found for the Dutch 45 cm Type III torpedo, so the 53 cm one stands for it, which flatters her. K IX and K X's engines. UNSURE, not found: the oil, the submerged endurance (the article's is at full speed) and the engine rooms."
 }

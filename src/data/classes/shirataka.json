@@ -5,12 +5,12 @@
   "asOf": "1941-12-08",
   "displacement": {
     "standardTons": 1345,
-    "fullLoadTons": 1540
+    "fullLoadTons": 1692
   },
   "dimensions": {
     "lengthM": 84,
-    "beamM": 11.5,
-    "draughtM": 2.8
+    "beamM": 11.6,
+    "draughtM": 3.1
   },
   "machinery": {
     "shaftHorsepower": 2200,
@@ -19,8 +19,8 @@
     "maxSpeedKnots": 16
   },
   "fuel": {
-    "tons": 200,
-    "enduranceNmi": 2000,
+    "tons": 300,
+    "enduranceNmi": 2200,
     "atKnots": 10
   },
   "armour": {
@@ -46,24 +46,6 @@
       "side": "centre",
       "superfiring": false,
       "maxElevationDegrees": 33
-    },
-    {
-      "name": "2",
-      "gun": "ijn-12cm-45-3rd-year-type",
-      "barrels": 1,
-      "station": 0.75,
-      "side": "centre",
-      "superfiring": false,
-      "maxElevationDegrees": 33
-    },
-    {
-      "name": "3",
-      "gun": "ijn-12cm-45-3rd-year-type",
-      "barrels": 1,
-      "station": 0.88,
-      "side": "centre",
-      "superfiring": false,
-      "maxElevationDegrees": 33
     }
   ],
   "batteries": [
@@ -82,8 +64,8 @@
   },
   "crew": 148,
   "sources": [
-    "Wikipedia, \"Japanese minelayer Shirataka\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Navypedia (navypedia.org), \"SHIRATAKA minelayer - netlayer (1929)\" (navypedia.org/ships/japan/jap_ml_shirataka.htm, from the Internet Archive's copy, read 22 December 2026): 1,345 tons standard, 1,692 full load, 84 m at the waterline, 11.6 m beam, draught 3.1 m after ballasting in 1935, two boilers, 16 knots, 300 tons of coal, 2,200 nmi at 10 knots; three 12 cm, one landed in 1935 and another on her conversion to an escort in 1940; one 7.7 mm.",
+    "Wikipedia, \"Japanese minelayer Shirataka\", and the works it cites (read 22 December 2026): 2,200 hp, complement 148; an escort from November 1940."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "An escort by 1941, with one 12 cm gun left by Navypedia's account; which one is a judgement, and the English article still lists three. The two single 13 mm stand for her machine gun. Boiler and engine rooms are not in the sources read (UNSURE)."
 }

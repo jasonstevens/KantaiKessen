@@ -7,7 +7,7 @@
   "surfaceRangeNmi": 19,
   "airRangeNmi": 9,
   "sources": [
-    "From memory of the standard accounts (Nakagawa, \"Japanese Radar and Related Weapons of World War II\"; combinedfleet.com): first fitted to Hyuga in May 1942; a battleship at about 35 km."
+    "combinedfleet.com, \"Radar\" (combinedfleet.com/radar.htm, a table compiled by Martin Favorite, read 22 December 2026): a large surface ship at 34.5 km (18.6 nmi), a group of aircraft at 35 km and a single one at 17 km (9.2 nmi); in Kazegumo and Makigumo in March 1942 and tried in Hyuga."
   ],
-  "notes": "Not re-read: NavWeaps' Japanese radar page could not be fetched. The range and date need a source checked."
+  "notes": "The air range is that for one aircraft. Its first day, 1 May 1942, is that of the trials in Hyuga and is inferred (UNSURE); the table has two destroyers with it in March."
 }

@@ -5,7 +5,7 @@
   "asOf": "1941-12-07",
   "displacement": {
     "standardTons": 6250,
-    "fullLoadTons": 13925
+    "fullLoadTons": 10000
   },
   "dimensions": {
     "lengthM": 129.2,
@@ -15,12 +15,12 @@
   "machinery": {
     "shaftHorsepower": 2500,
     "shafts": 1,
-    "boilers": 3,
+    "boilers": 2,
     "maxSpeedKnots": 10.5
   },
   "fuel": {
-    "tons": 1000,
-    "enduranceNmi": 6000,
+    "tons": 1313,
+    "enduranceNmi": 8000,
     "atKnots": 10
   },
   "armour": {
@@ -40,11 +40,11 @@
   "main": [],
   "batteries": [
     {
-      "gun": "usn-5in-51-mark-8",
+      "gun": "usn-3in-50-mark-10",
       "mounts": 4,
       "barrels": 1,
       "placing": "sides",
-      "antiAircraft": false
+      "antiAircraft": true
     }
   ],
   "torpedoes": [],
@@ -54,8 +54,9 @@
   },
   "crew": 481,
   "sources": [
-    "Wikipedia, \"Altair-class destroyer tender\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels (1 January 1942; shipscribe.com/pubs/, read 22 December 2026), pp. 304-307: 423 ft 9 in by 54 ft 3 in, 20 ft; 6,250 tons standard and 10,000 full; 10.5 knots; one shaft, two boilers; four 3 in/50 (four more 5 in/51 in her sister Denebola).",
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 3, NAVSHIPS 250-012 (1945; shipscribe.com/pubs/SDB1945v3.pdf, read 22 December 2026), pp. 18-21: 2,500 shp; 8,860 barrels of fuel oil.",
+    "Wikipedia, \"USS Altair (AD-11)\" (read 22 December 2026): 481 men."
   ],
-  "notes": "Destroyer tenders; Rigel served as a repair ship. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "Rigel served as a repair ship. The oil is her tanks' barrels at 6.75 to the ton, the 1942 book's own figure. As she stood at the war's start: the book lists no machine guns, and the later 40 mm and 20 mm are not given. INFERRED: the endurance, not found, is the earlier unsourced figure (6,000 nmi on 1,000 tons) scaled to the oil found. UNSURE, not found: the boiler and engine rooms."
 }

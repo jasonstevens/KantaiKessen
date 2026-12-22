@@ -5,12 +5,12 @@
   "asOf": "1942-10-31",
   "displacement": {
     "standardTons": 30500,
-    "fullLoadTons": 33901
+    "fullLoadTons": 34757
   },
   "dimensions": {
     "lengthM": 177.7,
     "beamM": 32.9,
-    "draughtM": 9
+    "draughtM": 10.2
   },
   "machinery": {
     "shaftHorsepower": 25000,
@@ -19,9 +19,9 @@
     "maxSpeedKnots": 20
   },
   "fuel": {
-    "tons": 6274,
-    "enduranceNmi": 15700,
-    "atKnots": 10
+    "tons": 4222,
+    "enduranceNmi": 10380,
+    "atKnots": 15.2
   },
   "armour": {
     "belt": 343,
@@ -42,7 +42,7 @@
       "name": "1",
       "gun": "usn-14in-45-mark-8",
       "barrels": 3,
-      "station": 0.2,
+      "station": 0.24,
       "side": "centre",
       "superfiring": false,
       "maxElevationDegrees": 30,
@@ -52,7 +52,7 @@
       "name": "2",
       "gun": "usn-14in-45-mark-8",
       "barrels": 2,
-      "station": 0.28,
+      "station": 0.315,
       "side": "centre",
       "superfiring": true,
       "maxElevationDegrees": 30,
@@ -62,7 +62,7 @@
       "name": "3",
       "gun": "usn-14in-45-mark-8",
       "barrels": 2,
-      "station": 0.68,
+      "station": 0.693,
       "side": "centre",
       "superfiring": true,
       "maxElevationDegrees": 30,
@@ -72,7 +72,7 @@
       "name": "4",
       "gun": "usn-14in-45-mark-8",
       "barrels": 3,
-      "station": 0.76,
+      "station": 0.765,
       "side": "centre",
       "superfiring": false,
       "maxElevationDegrees": 30,
@@ -104,13 +104,16 @@
   ],
   "torpedoes": [],
   "aircraft": {
-    "carried": 3,
-    "catapults": 2,
+    "carried": 2,
+    "catapults": 1,
     "floatplane": "os2u-3"
   },
-  "crew": 2100,
+  "crew": 2166,
   "sources": [
-    "Made from classes/nevada.json with the changes of the rebuild, from memory of the ships' standard histories; not held against a source in this session."
+    "Wikipedia, \"USS Nevada (BB-36)\", \"Nevada-class battleship\" (read 22 December 2026): 30,500 tons standard; belt to 13.5 in, turret faces 18 in, barbettes 13 in, conning tower 16 in; the 5 in deck of 1930; sixteen 5 in/38 in twin mounts, eight quadruple 40 mm and forty 20 mm; two floatplanes and one catapult.",
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 1, NAVSHIPS 250-010 (15 April 1945; shipscribe.com/pubs/SDB1945v1.pdf, read 22 December 2026), pp. 18-23: Nevada 583 ft by 108 ft, 33 ft 6 in at most, 34,757 tons full, 20 knots on trial at 32,075 tons, 25,000 shp on two shafts, six boilers, eight quadruple 40 mm, one catapult, 106 officers and 2,060 men.",
+    "Navy Department, War Service Fuel Consumption of U.S. Naval Surface Vessels, FTP 218 (1 September 1945; ibiblio.org/hyperwar/USN/ref/Fuel/, read 22 December 2026), BB36: 10,380 nmi at 15.2 knots on 4,222 tons of oil, as steamed in the war.",
+    "Made from classes/nevada.json for what the refit did not change."
   ],
-  "notes": "UNSURE: her state after the rebuild is from memory, with no source open: the guns and their numbers, the displacement and the speed are as remembered."
+  "notes": "UNSURE: whether the conning tower kept its full armour in the refit. The boiler and engine rooms and the 1.9 m of side protection are nevada.json's estimates, the second only the width of the bulge. Turret stations are measured from the plan traced for the class (art/plans/README.md)."
 }

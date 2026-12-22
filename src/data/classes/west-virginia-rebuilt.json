@@ -4,31 +4,31 @@
   "type": "battleship",
   "asOf": "1944-07-12",
   "displacement": {
-    "standardTons": 35400,
-    "fullLoadTons": 40400
+    "standardTons": 32693,
+    "fullLoadTons": 40354
   },
   "dimensions": {
     "lengthM": 190.3,
     "beamM": 34.8,
-    "draughtM": 9.3
+    "draughtM": 10.4
   },
   "machinery": {
-    "shaftHorsepower": 28900,
+    "shaftHorsepower": 29500,
     "shafts": 4,
     "boilers": 8,
-    "maxSpeedKnots": 20.5
+    "maxSpeedKnots": 21.1
   },
   "fuel": {
-    "tons": 4570,
-    "enduranceNmi": 8000,
-    "atKnots": 10
+    "tons": 4758,
+    "enduranceNmi": 10730,
+    "atKnots": 14.8
   },
   "armour": {
     "belt": 343,
-    "deck": 127,
+    "deck": 104,
     "turretFace": 457,
     "barbette": 330,
-    "conningTower": 406
+    "conningTower": 127
   },
   "layout": {
     "boilerRooms": 8,
@@ -42,7 +42,7 @@
       "name": "1",
       "gun": "usn-16in-45-mark-5",
       "barrels": 2,
-      "station": 0.21,
+      "station": 0.277,
       "side": "centre",
       "superfiring": false,
       "maxElevationDegrees": 30,
@@ -52,7 +52,7 @@
       "name": "2",
       "gun": "usn-16in-45-mark-5",
       "barrels": 2,
-      "station": 0.29,
+      "station": 0.347,
       "side": "centre",
       "superfiring": true,
       "maxElevationDegrees": 30,
@@ -62,7 +62,7 @@
       "name": "3",
       "gun": "usn-16in-45-mark-5",
       "barrels": 2,
-      "station": 0.69,
+      "station": 0.705,
       "side": "centre",
       "superfiring": true,
       "maxElevationDegrees": 30,
@@ -72,7 +72,7 @@
       "name": "4",
       "gun": "usn-16in-45-mark-5",
       "barrels": 2,
-      "station": 0.77,
+      "station": 0.783,
       "side": "centre",
       "superfiring": false,
       "maxElevationDegrees": 30,
@@ -100,17 +100,35 @@
       "barrels": 1,
       "placing": "sides",
       "antiAircraft": true
+    },
+    {
+      "gun": "usn-20mm-70-oerlikon",
+      "mounts": 1,
+      "barrels": 2,
+      "placing": "sides",
+      "antiAircraft": true
+    },
+    {
+      "gun": "usn-20mm-70-oerlikon",
+      "mounts": 1,
+      "barrels": 4,
+      "placing": "sides",
+      "antiAircraft": true
     }
   ],
   "torpedoes": [],
   "aircraft": {
     "carried": 3,
-    "catapults": 2,
+    "catapults": 1,
     "floatplane": "os2u-3"
   },
-  "crew": 2200,
+  "crew": 2182,
   "sources": [
-    "Made from classes/colorado.json with the changes of the rebuild, from memory of the ships' standard histories; not held against a source in this session."
+    "Wikipedia, \"USS West Virginia (BB-48)\", \"Colorado-class battleship\" (read 22 December 2026): belt to 13.5 in, upper armoured deck 3.6 in, later 4.1 in, turret faces 18 in, barbettes 13 in; bulges and 1,400 tons of deck armour added; the heavy conning tower gone for a smaller one from a Brooklyn-class cruiser; ten quadruple 40 mm and 64 20 mm in 58 single, one twin and one quadruple mounting; five layers of side protection.",
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 1, NAVSHIPS 250-010 (15 April 1945; shipscribe.com/pubs/SDB1945v1.pdf, read 22 December 2026), pp. 18-23: West Virginia 624 ft by 114 ft, 34 ft at most, 40,354 tons full, 21.1 knots on trial at 37,251 tons, 29,500 shp, sixteen 5 in/38, ten quadruple 40 mm, one catapult, 131 officers and 2,051 men.",
+    "Navy Department, War Service Fuel Consumption of U.S. Naval Surface Vessels, FTP 218 (1 September 1945; ibiblio.org/hyperwar/USN/ref/Fuel/, read 22 December 2026), BB48: 10,730 nmi at 14.8 knots on 4,758 tons of oil, as steamed in the war.",
+    "Wikipedia, \"Brooklyn-class cruiser\" (read 22 December 2026): conning tower 5 in.",
+    "Made from classes/colorado.json for what the rebuilding did not change."
   ],
-  "notes": "UNSURE: her state after the rebuild is from memory, with no source open: the guns and their numbers, the displacement and the speed are as remembered."
+  "notes": "UNSURE: the standard displacement is the design figure; none was found for her as rebuilt. The deck is the upper armoured deck alone, and where the 1,400 tons went is not said: Tennessee, rebuilt the same way, had more over her magazines. INFERRED: the 6.5 m of side protection, as tennessee-rebuilt.json. Turret stations are measured from the plan traced for the class (art/plans/README.md)."
 }

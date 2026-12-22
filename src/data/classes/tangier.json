@@ -4,23 +4,23 @@
   "type": "seaplaneTender",
   "asOf": "1941-12-07",
   "displacement": {
-    "standardTons": 8950,
-    "fullLoadTons": 14200
+    "standardTons": 10160,
+    "fullLoadTons": 14485
   },
   "dimensions": {
-    "lengthM": 150,
+    "lengthM": 150.0,
     "beamM": 21.2,
-    "draughtM": 7.2
+    "draughtM": 7.4
   },
   "machinery": {
     "shaftHorsepower": 8500,
     "shafts": 1,
     "boilers": 2,
-    "maxSpeedKnots": 16.5
+    "maxSpeedKnots": 18.4
   },
   "fuel": {
-    "tons": 1500,
-    "enduranceNmi": 12000,
+    "tons": 1293,
+    "enduranceNmi": 10500,
     "atKnots": 12
   },
   "armour": {
@@ -40,23 +40,16 @@
   "main": [],
   "batteries": [
     {
-      "gun": "usn-5in-38-mark-12",
+      "gun": "usn-5in-51-mark-8",
       "mounts": 1,
       "barrels": 1,
       "placing": "centreline",
-      "antiAircraft": true
+      "antiAircraft": false
     },
     {
       "gun": "usn-3in-50-mark-10",
-      "mounts": 4,
+      "mounts": 2,
       "barrels": 1,
-      "placing": "sides",
-      "antiAircraft": true
-    },
-    {
-      "gun": "usn-40mm-56-bofors",
-      "mounts": 4,
-      "barrels": 2,
       "placing": "sides",
       "antiAircraft": true
     }
@@ -68,8 +61,8 @@
   },
   "crew": 1075,
   "sources": [
-    "Wikipedia, \"USS Tangier\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels (1 January 1942; shipscribe.com/pubs/, read 22 December 2026), pp. 314-317: 492 ft 1 in by 69 ft 6 in, 24 ft 4 in; 10,160 tons standard, estimated, and 14,485 full; one shaft, two boilers; one 5 in/51, two 3 in/50 and two 3 in/23.",
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 3, NAVSHIPS 250-012 (1945; shipscribe.com/pubs/SDB1945v3.pdf, read 22 December 2026), pp. 422-424: 18.4 knots on trial; 8,500 shp; 8,730 barrels of fuel oil; 120 officers and 955 men; one 5 in/38, four 3 in/50, four twin 40 mm."
   ],
-  "notes": "The seaplane tenders converted from C3 cargo hulls. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "The seaplane tenders converted from C3 cargo hulls. Two more old 3 in/23 are left out; by 1945 she had a 5 in/38, four 3 in/50 and four twin 40 mm. The oil is her tanks' barrels at 6.75 to the ton, the 1942 book's own figure. As she stood at the war's start: the book lists no machine guns, and the later 40 mm and 20 mm are not given. INFERRED: the endurance, not found, is the earlier unsourced figure (12,000 nmi on 1,500 tons) scaled to the oil found. UNSURE, not found: the boiler and engine rooms."
 }
