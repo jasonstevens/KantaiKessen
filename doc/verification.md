@@ -387,7 +387,7 @@ of Midway's 100 and in none of the others'.
 The two damage models differ by no more than chance in most of these. The exceptions are Ryujo, lost in 78% of seeds from 90%, and Hiei at Santa Cruz, 28% from 46%.
 
 **A test that fails, and says so.** Santa Cruz's test asked for more than 60 Japanese aircraft. It was met with the Japanese
-carriers steering at the Americans. It is kept, marked as failing (`it.fails`), and turns red when the figure is mended.
+carriers steering at the Americans. It was kept, marked as failing, until it passed later on 23 December ("What the torpedoes were hiding").
 
 What is still wrong:
 
@@ -524,6 +524,74 @@ What is still wrong, in place of the list above where the two differ:
   strike went to Ryujo and two scouts bombed Shokaku. Nothing in the model was found at fault.
 - **Langley's five hits** at 13 knots are out of the level bombing rule's reach: half a hit expected. Bombing of ships lying still was not
   looked at again.
+- What the change does to the long wars was not run.
+
+#### What the torpedoes were hiding (23 December 2026)
+
+Too few of the ships that sank did here. First, the recorded hits themselves were put through the damage model, 60 runs a ship:
+
+| Ship | Recorded hits | Lost |
+| --- | --- | --- |
+| Shoho | 13 bombs, 7 torpedoes | 100% (97 to 100% of the bombs alone) |
+| Ryujo | 4 bombs, 1 torpedo | 78 to 98%, by how much was armed aboard |
+| Lexington | 2 bombs, 2 torpedoes | 77% |
+| Akagi, Kaga, Soryu, Hiryu | their damage cases | 83, 87, 92 and 78% |
+| Hornet | her damage case, before her own side's shells and torpedoes | 27% |
+
+So the damage was not at fault. Nor were the dive bombers short, but at Santa Cruz (a seed, 30 seeds before the mends):
+
+| Battle | Launched | At a carrier force | Dropped on carriers | Hits | Recorded hits |
+| --- | --- | --- | --- | --- | --- |
+| 7 May, American | 107 | 91 | 78 | 8.4 | about 13 |
+| 8 May, American | 65 | 55 | 48 | 7.6 | 3 |
+| 8 May, Japanese | 33 | 33 | 26 | 5.5 | 3 |
+| Eastern Solomons, American | 43 | | 40 | 4.8 | about 4 |
+| Eastern Solomons, Japanese | 36 | | 29 | 5.8 | 3 |
+| Midway, American | 168 | 142 | 117 | 17.1 | about 13 |
+| Santa Cruz, American | 46 | 15 | 11 | 1.5 | 4 to 6 claimed on Shokaku |
+
+The causes, each a commit:
+
+- **Burning ships were towed.** The staff took a manned carrier in tow while her hangar burned and kept her in tow gutted: 17 Shohos of 30 lived so.
+- **Nagumo was told nothing.** The Midway bench lacked the reports of Tone's aircraft, so his decks were as often empty as armed. In
+  43 of 113 cases a carrier hit had almost nothing armed aboard, and 15 of those were lost, for 48 of the 61 with armed aircraft.
+- **Forces stood into the wind for the warming up of engines, and never made up the ground.** `doc/simulation/air.md`, "Into the wind".
+- **Nobody met Japan's dive bombers on 24 August**, for want of a height on the plot.
+- **The American carriers' tracks** in August and October had allowed for the lost ground. They now go through their own fixes.
+- **Half of a search waited for the other half**, and the carriers at Santa Cruz were found an hour late, too far on to be struck.
+- **Squalls** hid no one. This one moves the figures little.
+
+**Hornet and Enterprise.** The two lay 10 miles apart along the way the Japanese came, Enterprise the nearer, so a leader sees her first and
+the first report is as often hers. On the day a squall was over her. Before the tracks were put right they had also drawn 40 miles apart.
+With squalls Hornet is struck in some seeds, but Enterprise is still the one hit in most. No rule was made for it.
+
+100 seeds each, "before" being "after" of the last table.
+
+| Bench | | Japan's carriers lost | Allies' | Aircraft | Sunk, by share of seeds |
+| --- | --- | --- | --- | --- | --- |
+| Coral Sea, 7 May | before | 0.54 (0.46) | 0.02 (0.51) | 32, 19 | Shoho 51% |
+| | after | 0.87 (0.13) | 0.02 (0.04) | 21, 10 | Shoho 87% |
+| Coral Sea, 8 May | before | 0.04 (1.67) | 0.37 (0.02) | 83, 53 | Lexington 17%, Yorktown 18%, Zuikaku 4% |
+| | after | 0.60 (1.10) | 0.41 (0.02) | 88, 56 | Lexington 22%, Yorktown 19%, Shokaku 32%, Zuikaku 27% |
+| Eastern Solomons | before | 0.62 (0.68) | 0.01 (0.45) | 55, 35 | Ryujo 37%, Shokaku 13%, Zuikaku 12% |
+| | after | 0.76 (0.47) | 0.14 (0.12) | 52, 28 | Ryujo 44%, Shokaku 20%, Zuikaku 12%, Enterprise 8%, Saratoga 6% |
+| Midway | before | 2.26 (1.50) | 0.37 (0.03) | 222, 102 | Kaga 67%, Akagi 60%, Hiryu 52%, Soryu 46%, Yorktown 32% |
+| | after | 2.95 (0.96) | 0.34 (0.01) | 233, 96 | Kaga 90%, Akagi 76%, Soryu 74%, Hiryu 55%, Yorktown 23% |
+| Santa Cruz | before | 0.05 (0.60) | 0.49 (0.02) | 47, 56 | Enterprise 48%, Hornet none |
+| | after | 0.10 (1.22) | 0.42 (0.02) | 66, 68 | Enterprise 34%, Hornet 8% |
+
+At Santa Cruz 53% of American strikes now reach the carriers, and the test of Japan's aircraft lost there passes and is a plain test again.
+
+What is still wrong, in place of the lists above where they differ:
+
+- **8 May: Shokaku or Zuikaku is lost in up to 59% of seeds**, where neither was. They had been living as burnt-out hulks in tow. They take
+  7.2 bombs between them for 3, and in a fifth of cases with most of their own strike still aboard.
+- **Ryujo sinks in 44% of seeds.** Few torpedoes hit her (0.4 a seed on all Japan's carriers), and half of those burnt out are saved with a destroyer's hoses alongside. Nagumo's record
+  has four destroyers "aiding in firefighting" beside Hiryu, so the hoses were left.
+- **Lexington 22%.** Her recorded two and two would sink her in 77%; she seldom takes both torpedoes.
+- **Eastern Solomons: Japan's strike reaches the American carriers in 30% of seeds**, where it did on the day.
+- **Santa Cruz**: Japan loses 66 aircraft for 99, and Enterprise is still the carrier lost.
+- **7 May**: Task Force 17 is 163 to 170 miles from the Main Force at the launch, for 160, and its torpedo planes go in some seeds only.
 - What the change does to the long wars was not run.
 
 ### Carrier battles, step by step (22 December 2026)
