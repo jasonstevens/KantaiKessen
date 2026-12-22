@@ -85,7 +85,7 @@
       "gun": "rn-2pdr-39-mark-viii",
       "mounts": 1,
       "barrels": 4,
-      "placing": "centre",
+      "placing": "centreline",
       "antiAircraft": true
     },
     {

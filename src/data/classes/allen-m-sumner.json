@@ -5,7 +5,7 @@
   "asOf": "1944-01-26",
   "displacement": {
     "standardTons": 2200,
-    "fullLoadTons": 3515
+    "fullLoadTons": 3315
   },
   "dimensions": {
     "lengthM": 114.8,
@@ -19,9 +19,9 @@
     "maxSpeedKnots": 34
   },
   "fuel": {
-    "tons": 504,
-    "enduranceNmi": 6000,
-    "atKnots": 15
+    "tons": 537,
+    "enduranceNmi": 4530,
+    "atKnots": 15.4
   },
   "armour": {
     "belt": 0,
@@ -42,7 +42,7 @@
       "name": "1",
       "gun": "usn-5in-38-mark-12",
       "barrels": 2,
-      "station": 0.13,
+      "station": 0.164,
       "side": "centre",
       "superfiring": false,
       "maxElevationDegrees": 85
@@ -51,7 +51,7 @@
       "name": "2",
       "gun": "usn-5in-38-mark-12",
       "barrels": 2,
-      "station": 0.21,
+      "station": 0.245,
       "side": "centre",
       "superfiring": true,
       "maxElevationDegrees": 85
@@ -60,7 +60,7 @@
       "name": "3",
       "gun": "usn-5in-38-mark-12",
       "barrels": 2,
-      "station": 0.86,
+      "station": 0.85,
       "side": "centre",
       "superfiring": false,
       "maxElevationDegrees": 85
@@ -102,10 +102,11 @@
     "carried": 0,
     "catapults": 0
   },
-  "crew": 336,
+  "crew": 345,
   "sources": [
-    "Wikipedia, \"Allen M. Sumner-class destroyer\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Bureau of Ships, Ships' Data, U.S. Naval Vessels, vol. 1, NAVSHIPS 250-010 (15 April 1945; shipscribe.com/pubs/SDB1945v1.pdf, read 22 December 2026), pp. 120-123: Allen M. Sumner 376 ft 6 in by 40 ft 10 in, 15 ft 8 in at most; 2,200 tons standard and 3,315 full; 34.2 knots on trial at 2,882 tons, 60,000 shp, four boilers; six 5 in/38, two quadruple and two twin 40 mm, two quintuple tubes; 20 officers and 325 men.",
+    "Navy Department, War Service Fuel Consumption of U.S. Naval Surface Vessels, FTP 218 (1 September 1945; ibiblio.org/hyperwar/USN/ref/Fuel/, read 22 December 2026), DD692 class: 4,530 nmi at 15.4 knots on 537 tons of oil, as steamed in the war.",
+    "Wikipedia, \"Allen M. Sumner-class destroyer\" (read 22 December 2026): 34 knots; eleven 20 mm; 3,515 tons full, 200 more than Ships' Data, which is followed."
   ],
-  "notes": "Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "The endurance is well under the design's 6,000 nmi at 15 knots. UNSURE, not found: two boiler and two engine rooms. Turret stations are measured from the plan traced for the class (art/plans/README.md)."
 }

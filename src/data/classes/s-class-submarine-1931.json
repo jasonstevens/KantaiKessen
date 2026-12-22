@@ -10,7 +10,7 @@
   "dimensions": {
     "lengthM": 66.1,
     "beamM": 7.2,
-    "draughtM": 4.4
+    "draughtM": 3.4
   },
   "machinery": {
     "shaftHorsepower": 1900,
@@ -20,7 +20,7 @@
     "diesel": true
   },
   "fuel": {
-    "tons": 70,
+    "tons": 72,
     "enduranceNmi": 6000,
     "atKnots": 10
   },
@@ -55,22 +55,28 @@
       "tubes": 3,
       "placing": "submerged",
       "reloads": 6
+    },
+    {
+      "torpedo": "rn-21in-mark-viii",
+      "mounts": 1,
+      "tubes": 1,
+      "placing": "submerged",
+      "reloads": 0
     }
   ],
   "aircraft": {
     "carried": 0,
     "catapults": 0
   },
-  "crew": 48,
+  "crew": 49,
   "submerged": {
-    "maxSpeedKnots": 9,
+    "maxSpeedKnots": 8,
     "enduranceNmi": 120,
     "atKnots": 3,
     "testDepthM": 91
   },
   "sources": [
-    "Wikipedia, \"British S-class submarine (1931)\", and the works it cites, as remembered.",
-    "R. Chesneau (ed.), Conway's All the World's Fighting Ships 1922-1946 (1980), as remembered."
+    "Wikipedia, \"British S-class submarine (1931)\" (read 22 December 2026): the third group 814-842 tons surfaced and 990 submerged, 11 ft; 14.75 knots, 8 submerged; seven tubes (six forward, one aft), 13 torpedoes, one 3 in; 49 men; the second group 6,000 nmi at 10 knots on 72 tons of oil, the third group up to 98 tons."
   ],
-  "notes": "Displacement is surfaced and submerged; the deck gun is listed with her batteries. Entered from memory of the standard figures for the class, with no source open: UNSURE throughout, the fuel, endurance and anti-aircraft fit most of all. Gun stations are judged from the class's profile; boiler and engine rooms are the usual arrangement for her kind where the class's own is not remembered."
+  "notes": "The third group, the war's. The oil and endurance are the second group's, the third's endurance not being given. UNSURE, not found: the beam, the submerged endurance, the depth and the engine rooms."
 }
