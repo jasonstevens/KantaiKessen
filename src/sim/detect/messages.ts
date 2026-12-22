@@ -36,6 +36,7 @@ export const MESSAGE_KINDS = [
   'rotationDue',
   'shipArrived',
   'shipCrippled',
+  'shipDisabled',
   'shipFit',
   'shipHit',
   'shipRebuilt',

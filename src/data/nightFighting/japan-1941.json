@@ -1,13 +1,15 @@
 {
   "navy": "japan",
   "from": "1941-12-07",
+  "radarPlot": false,
   "searchlights": "always",
   "starShell": "always",
+  "torpedoesFirst": true,
   "sources": [
     "D. C. Evans and M. R. Peattie, \"Kaigun: Strategy, Tactics, and Technology in the Imperial Japanese Navy, 1887-1941\" (1997), on the night battle the Imperial Navy trained for between the wars: an approach unseen, torpedoes first, then the target lit by searchlights, star shell and aircraft flares for the guns.",
-    "Savo Island, 9 August 1942: the Japanese cruisers' searchlights, with their floatplanes' flares, on the Allied cruisers (S. E. Morison, \"History of United States Naval Operations in World War II\", vol. V, \"The Struggle for Guadalcanal\", 1949).",
-    "Guadalcanal, 13 November 1942: Hiei's and Akatsuki's searchlights on Atlanta, and Akatsuki sunk under the fire her light drew (R. B. Frank, \"Guadalcanal\", 1990).",
-    "Kolombangara, 13 July 1943: Jintsu's searchlight on Ainsworth's cruisers, and Jintsu sunk under the fire it drew (Morison, vol. VI, \"Breaking the Bismarcks Barrier\", 1950)."
+    "Office of Naval Intelligence, Combat Narratives, \"Battle of Savo Island\" (1943-44; ibiblio.org/hyperwar, read 22 December 2026): the Japanese cruisers' searchlights opened the action with Vincennes, Quincy and Astoria, and salvoes fell with them.",
+    "Office of Naval Intelligence, Combat Narratives, \"Naval Battle of Guadalcanal\" (1943-44; ibiblio.org/hyperwar, read 22 December 2026), the night of 13 November 1942: Japanese illumination called \"outstanding\", from both sides of the American column, and O'Bannon's guns putting out the searchlight of the battleship (Hiei).",
+    "Wikipedia, \"Type 93 torpedo\" (read 22 December 2026), for the hits of the night actions of 1942 and 1943 that came of firing them first."
   ],
-  "notes": "From memory of the standard accounts; not re-read for this entry. The doctrine held all war: the Imperial Navy went on lighting its targets after the Allies had radar to lay their guns (Jintsu, July 1943), so there is one entry. Who in a force switches on, and how many at once, is not record: the simulation's rule is the builder's judgement (doc/simulation/engagements.md, \"The night action\")."
+  "notes": "The first source is from memory; the rest were read for this entry. The doctrine held all war, so there is one entry: Jintsu lit her targets at Kolombangara in July 1943 and was sunk under the fire her light drew (from memory). Who in a force switches on, and how many at once, is not record: the simulation's rule is the builder's judgement (doc/simulation/engagements.md, \"The night action\")."
 }

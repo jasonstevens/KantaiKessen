@@ -1,9 +1,11 @@
 import type { SimTime } from '../core/clock.ts'
 import { type SimState, type World, createState } from '../state.ts'
 import { advanceSeconds } from '../step.ts'
+import { detect } from '../detect/contacts.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, bearingDegrees, destination } from '../world/geometry.ts'
 import { condition, modelOf } from './damage.ts'
+import { updateEngagements } from './engagement.ts'
 
 /**
  * The harness the historical benches run in (`doc/verification.md`): the forces of a recorded action put where
@@ -32,7 +34,9 @@ export interface BenchForce {
 
 export interface BenchOutcome {
   sunk: string[]
-  /** Ships afloat and abandoned: lost, though nothing here scuttles them. */
+  /** Of those sunk, the ones their own side finished off. */
+  scuttled: string[]
+  /** Ships afloat and abandoned: lost, and not yet sunk or scuttled. */
   abandoned: string[]
   /** Ships left unable to make half their speed or to fire their main battery. */
   crippled: string[]
@@ -43,6 +47,12 @@ export interface BenchOutcome {
   /** Shell and torpedo hits taken. */
   shellHits: number
   torpedoHits: number
+}
+
+/** How long the guns were firing: the minutes with shells in the air, and the last of them. */
+export interface BenchFire {
+  minutes: number
+  last: number
 }
 
 /** A force's track, carried on the way it was last going far enough that it never arrives. */
@@ -81,10 +91,23 @@ export function benchState(world: World, seed: number, time: SimTime, forces: Be
   return state
 }
 
+/**
+ * Opens a bench as the action opened: what each side has in sight is made out at once and the forces are in action,
+ * instead of steaming on into each other until the next look round, minutes later.
+ */
+export function openBench(world: World, state: SimState): void {
+  detect(state, world)
+  updateEngagements(state, world)
+}
+
 /** Plays a bench for a number of minutes and counts what happened to each side. */
-export function runBench(world: World, state: SimState, minutes: number): Record<Side, BenchOutcome> {
-  const outcome: Record<Side, BenchOutcome> = { allies: { sunk: [], abandoned: [], crippled: [], hit: [], shells: 0, torpedoes: 0, shellHits: 0, torpedoHits: 0 }, japan: { sunk: [], abandoned: [], crippled: [], hit: [], shells: 0, torpedoes: 0, shellHits: 0, torpedoHits: 0 } }
-  advanceSeconds(state, world, minutes * 60)
+export function runBench(world: World, state: SimState, minutes: number): Record<Side, BenchOutcome> & { fire: BenchFire } {
+  const outcome: Record<Side, BenchOutcome> & { fire: BenchFire } = { fire: { minutes: 0, last: 0 }, allies: { sunk: [], scuttled: [], abandoned: [], crippled: [], hit: [], shells: 0, torpedoes: 0, shellHits: 0, torpedoHits: 0 }, japan: { sunk: [], scuttled: [], abandoned: [], crippled: [], hit: [], shells: 0, torpedoes: 0, shellHits: 0, torpedoHits: 0 } }
+  openBench(world, state)
+  for (let minute = 1; minute <= minutes; minute++) {
+    advanceSeconds(state, world, 60)
+    if (state.salvos.length > 0) Object.assign(outcome.fire, { minutes: outcome.fire.minutes + 1, last: minute })
+  }
   for (const ship of state.ships) {
     const found = modelOf(world.data, ship.id)
     if (!found) continue
@@ -93,7 +116,10 @@ export function runBench(world: World, state: SimState, minutes: number): Record
     if (ship.tubes) side.torpedoes += found.shipClass.torpedoes.reduce((sum, group, index) => sum + group.mounts * group.tubes + group.reloads - ((ship.tubes as number[])[index] as number) - ((ship.reloads as number[])[index] as number), 0)
     side.shellHits += ship.damage?.shellHits ?? 0
     side.torpedoHits += ship.damage?.torpedoHits ?? 0
-    if (ship.sunk) side.sunk.push(ship.id)
+    if (ship.sunk) {
+      side.sunk.push(ship.id)
+      if (ship.sunk.how.startsWith('Scuttled')) side.scuttled.push(ship.id)
+    }
     else if (ship.damage?.abandoned !== undefined) side.abandoned.push(ship.id)
     else if (ship.damage) {
       side.hit.push(ship.id)

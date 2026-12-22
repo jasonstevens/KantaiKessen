@@ -9,18 +9,19 @@ import type { FlightPart, Home } from './air/types.ts'
 import { orderLanding } from './land/invasion.ts'
 import { ALONGSIDE_NMI, type Loading, enterPort, formTaskForce, joinTaskForces, newTaskForce } from './logistics/convoy.ts'
 import { moveFlotilla } from './logistics/flotilla.ts'
-import { TOW_KNOTS, maxSpeedKnots, shipsById } from './logistics/fuel.ts'
+import { maxSpeedKnots, shipsById, towingKnots } from './logistics/fuel.ts'
 import { decideDryShip } from './logistics/dryShip.ts'
 import { fuelWarning } from './logistics/reach.ts'
 import { cancelRendezvous, makesMeeting, orderRendezvous } from './logistics/rendezvous.ts'
 import { splitCargo } from './logistics/supply.ts'
 import type { ShipState, SimState, World } from './state.ts'
 import { condition, decide, modelOf } from './combat/damage.ts'
+import { decideDisabled, heldByDisabled } from './combat/disabled.ts'
 import { launchTorpedoes, tubesOf } from './combat/torpedo.ts'
 import { type Directive, assignAdmiral, flyFlagAshore, promoteAdmiral, relieveAdmiral, restAdmiral, setDirective } from './unit/admiral.ts'
 import type { FleetOrders } from './unit/fleet.ts'
 import { type FleetFlag, appointFleetCommander, disbandFleet, formFleet, renameFleet, setFleetOrders, setNextInTurn, setTaskForceFleet, settleFleets } from './unit/fleetCommand.ts'
-import { DRY_SHIP_CHOICES, type DryShipChoice, FORMATIONS, type Formation, MAX_SPEED_KNOTS, type Side, type TaskForce } from './unit/taskForce.ts'
+import { DISABLED_CHOICES, DRY_SHIP_CHOICES, type DisabledChoice, type DryShipChoice, FORMATIONS, type Formation, MAX_SPEED_KNOTS, type Side, type TaskForce } from './unit/taskForce.ts'
 import { lightAt } from './world/sky.ts'
 import { type Position, distanceNmi } from './world/geometry.ts'
 import { findRoute } from './world/pathfinding.ts'
@@ -35,6 +36,7 @@ export type Command =
   | { type: 'CancelFlight'; flightId: number }
   | { type: 'ClearRoute'; taskForceId: number }
   | { type: 'Decide'; shipId: string; decisionId: number; accept: boolean }
+  | { type: 'DecideDisabledShip'; taskForceId: number; decisionId: number; choice: DisabledChoice; staff?: boolean }
   | { type: 'DecideDryShip'; taskForceId: number; decisionId: number; choice: DryShipChoice; staff?: boolean }
   | { type: 'DeferRefit'; shipId: string; defer: boolean }
   | { type: 'DetachShips'; taskForceId: number; shipIds: string[]; name: string }
@@ -95,6 +97,8 @@ export { ALONGSIDE_NMI }
 
 /** An order is applied or refused; an applied one may carry a warning (one that leaves a force short of fuel). */
 export type CommandResult = { ok: true; warning?: string } | { ok: false; reason: string }
+
+const HELD_BY_DISABLED = 'It is lying by a disabled ship: tow her, sink her, or detach the ships with her.'
 
 function refuse(reason: string): CommandResult {
   return { ok: false, reason }
@@ -177,6 +181,12 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       const ship = state.ships.find(candidate => candidate.id === command.shipId && candidate.side === side)
       if (!ship || !decide({ state, world }, ship, command.decisionId, command.accept)) return refuse('That decision is no longer waiting.')
       return { ok: true }
+    }
+    case 'DecideDisabledShip': {
+      const taskForce = findTaskForce(state, side, command.taskForceId)
+      if (!taskForce || taskForce.disabled?.id !== command.decisionId) return refuse('That decision is no longer waiting.')
+      if (!DISABLED_CHOICES.includes(command.choice)) return refuse('No such choice.')
+      return done(decideDisabled(state, world, taskForce, command.choice))
     }
     case 'DecideDryShip': {
       const taskForce = findTaskForce(state, side, command.taskForceId)
@@ -422,6 +432,7 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       const taskForce = findTaskForce(state, side, command.taskForceId)
       if (!taskForce) return refuse('No such task force.')
       const mission = command.mission
+      if (mission !== null && heldByDisabled(taskForce)) return refuse(HELD_BY_DISABLED)
       if (taskForce.rendezvous) cancelRendezvous(state, world, taskForce)
       if (mission === null) {
         delete taskForce.mission
@@ -470,6 +481,7 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
     case 'SetRoute': {
       const taskForce = findTaskForce(state, side, command.taskForceId)
       if (!taskForce) return refuse('No such task force.')
+      if (heldByDisabled(taskForce)) return refuse(HELD_BY_DISABLED)
       const route = findRoute(world.mask, taskForce.position, command.destination)
       if (!route) return refuse('There is no way there by sea.')
       // A route from the admiral takes the force out of the staff's hands, and off whatever it was about.
@@ -488,7 +500,7 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       if (!taskForce) return refuse('No such task force.')
       const fastest = maxSpeedKnots(world.data, taskForce) ?? MAX_SPEED_KNOTS
       if (!(command.knots >= 0 && command.knots <= fastest)) return refuse(`That speed is out of range: its slowest ship makes ${fastest} knots.`)
-      if (taskForce.tows && command.knots > TOW_KNOTS) return refuse(`It has a ship in tow: no more than ${TOW_KNOTS} knots.`)
+      if (taskForce.tows && command.knots > towingKnots(taskForce)) return refuse(`It has a ship in tow: no more than ${towingKnots(taskForce)} knots.`)
       taskForce.speedKnots = command.knots
       delete taskForce.slowedToFuel
       return warned(state, world, taskForce)

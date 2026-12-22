@@ -1,10 +1,12 @@
 {
   "navy": "britain",
   "from": "1941-12-07",
+  "radarPlot": false,
   "searchlights": "always",
   "starShell": "always",
+  "torpedoesFirst": false,
   "sources": [
-    "Cape Matapan, 28 March 1941: Greyhound's searchlight on Fiume, and the battle fleet's guns at under 4,000 yards on what it lit (A. B. Cunningham, \"A Sailor's Odyssey\", 1951; S. W. Roskill, \"The War at Sea 1939-1945\", vol. I, 1954)."
+    "Wikipedia, \"Battle of Cape Matapan\" (read 22 December 2026), the night of 28 March 1941: Barham, Valiant and Warspite closed to 3,800 yards and opened fire with searchlights on the Italian cruisers."
   ],
-  "notes": "From memory; not re-read for this entry. The Royal Navy trained between the wars to fight at night with searchlights and star shell, and fought so at Matapan; the theatre's British ships are taken to fight the same way all war."
+  "notes": "The searchlights at Matapan were read for this entry. Star shell, and the Royal Navy's training between the wars to fight at night with both, are from memory (A. B. Cunningham, \"A Sailor's Odyssey\", 1951; S. W. Roskill, \"The War at Sea 1939-1945\", vol. I, 1954). The theatre's British ships are taken to fight the same way all war."
 }

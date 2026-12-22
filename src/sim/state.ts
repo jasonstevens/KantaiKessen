@@ -25,10 +25,13 @@ import type { LandMask } from './world/landMask.ts'
  * run into the wind kept; 27: raids on bases and harbours flown section by section, a raid's attack kept with its
  * base, its runs on a field and its fighters strafing; 28: admirals travel to a new post and fly their flags ashore,
  * and a run or covering force has its arrival timed by night or day; 29: an admiral's time ashore since he was last at
- * sea, which the staff's choice of admiral weighs; 30: fleets, and the one each task force is in); a save from another format is refused, not
+ * sea, which the staff's choice of admiral weighs; 30: surface battles: what each ship sees for herself, secondary
+ * batteries, a force's confusion at night, ships fallen out, and ships disabled and what is to be done with them;
+ * 31: the side a ship last fired her side tubes on, when she last fired torpedoes, and since when a carrier's hangar
+ * has been alight; 32: fleets, and the one each task force is in); a save from another format is refused, not
  * converted.
  */
-export const STATE_FORMAT = 30
+export const STATE_FORMAT = 32
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {
@@ -66,9 +69,13 @@ export interface ShipState {
   damage?: ShipDamage
   /** Rounds left for each gun of each turret; unset until she first fires. */
   rounds?: number[]
+  /** Rounds left for each gun of each battery that fires at ships; unset until one first fires (`combat/secondary.ts`). */
+  secondaryRounds?: number[]
   /** Torpedoes in the tubes of each mount group and the reloads for it; unset until she first launches. */
   tubes?: number[]
   reloads?: number[]
+  /** For each mount group carried along her sides, the side it was last fired on, whose tubes are empty; gone when they are loaded again. */
+  firedSides?: ('port' | 'starboard' | null)[]
   /** Star shell left for her guns; unset until she first fires one (`combat/light.ts`). */
   starShells?: number
   /** When the tubes will have been reloaded. */
@@ -167,7 +174,13 @@ export interface ShipDamage {
   /** Decisions turned down, not to be put again until a time. */
   declined: { kind: DecisionKind; until: SimTime }[]
   jettisoned: boolean
+  /** Since when a carrier's hangar has been alight from end to end. */
+  ablazeSince?: SimTime
   abandoned?: SimTime
+  /** Ships of her side lie alongside with hoses, pumps and power (`combat/disabled.ts`). */
+  alongside?: true
+  /** A salvage party is aboard after she was abandoned: she isn't given up again for want of men. */
+  salvage?: true
   /** When her side was last told she had been hit, and whether it has been told she is crippled. */
   toldHit?: SimTime
   toldCrippled?: boolean
@@ -192,7 +205,7 @@ export interface ShipBattle {
   firedAt?: SimTime
   /** Turning to comb torpedo tracks until this time. */
   combingUntil?: SimTime
-  /** Whether each enemy side can see her now. */
+  /** Whether any enemy ship can see her now. */
   seen?: boolean
   /** Seen by radar alone: the enemy has her on a screen, not in sight. */
   seenByRadar?: boolean
@@ -204,7 +217,24 @@ export interface ShipBattle {
   searchlightAt?: SimTime
   /** When she last fired star shell. */
   starShellAt?: SimTime
+  /**
+   * The enemy ships she can make out herself, by id, and how: by eye, by the flash of their guns alone, or by her own
+   * gunnery radar alone. She fires on no other.
+   */
+  sees?: Record<string, SightKind>
+  /** Her secondary guns' target, solution and when each battery can next fire (`combat/secondary.ts`). */
+  secondary?: { targetId?: string; solution: number; nextFire: SimTime[] }
+  /** When she last fired torpedoes in this action. */
+  torpedoesAt?: SimTime
+  /** Hurt too badly to keep her place: she steers clear of the enemy by herself. */
+  fallenOut?: true
 }
+
+/** How one ship makes out another in action. One per line, in name order. */
+export type SightKind =
+  | 'eye'
+  | 'flash'
+  | 'radar'
 
 /** A salvo in flight: an event, not an object. */
 export interface Salvo {
@@ -217,6 +247,8 @@ export interface Salvo {
   solution: number
   /** The target's heading when it was fired, to tell whether she has turned under it. */
   targetHeading: number
+  /** Laid by radar ranges. */
+  radar?: true
   /** When it was fired, and where from, for its flight to be drawn. */
   firedAt: SimTime
   from: Position
@@ -253,6 +285,8 @@ export interface Torpedo {
   course: number
   knots: number
   runLeftNmi: number
+  /** How far it has yet to run before its exploder arms, in nautical miles. */
+  armsInNmi?: number
   /** Sighted by the other side. */
   sighted?: boolean
 }

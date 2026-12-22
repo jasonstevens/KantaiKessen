@@ -48,6 +48,7 @@ export interface ForceBattle {
   mode:
     | 'close'
     | 'engage'
+    | 'openOut'
     | 'orders'
     | 'retire'
   gunsFree: boolean
@@ -55,6 +56,18 @@ export interface ForceBattle {
   torpedoesAt?: number
   /** What it could fight with when it first saw the enemy in this action: an admiral who will accept only so much damage retires once it has lost his share of it. */
   opening?: number
+  /** The bearing of the nearest enemy it knows of, which its ships that have fallen out steer away from. */
+  enemyBearing?: number
+  /**
+   * How far a night action has gone to pieces for it, 0 to 1: ships scattered, hit and lost to sight, the enemy
+   * among them. At 1 its commander breaks off (`ai/battleAi.ts`). `at`: when it was last worked out.
+   */
+  confusion?: number
+  at?: SimTime
+  /** The enemy has once been near enough for a night action to go to pieces. */
+  closed?: true
+  /** When it last had an enemy in sight. */
+  lastSaw?: SimTime
 }
 
 /**
@@ -101,6 +114,8 @@ export interface TaskForce {
   battle?: ForceBattle
   /** When its ships are, or will be, closed up at action stations; before then they can't fire. Unset out of action. */
   readyAt?: number
+  /** When it was caught unready: hit with no word of the enemy (`combat/engagement.ts`). */
+  caughtAt?: number
   /** What its ships carry, and what they could when it was loaded: a ship lost since has taken her share with her. */
   cargo?: Cargo
   /** A convoy the staff runs: where it loaded, where it is bound, whether it is fuelling there after unloading, and whether it is coming back. */
@@ -130,6 +145,8 @@ export interface TaskForce {
   shortOfFuel?: true
   /** Ships of it in tow, each by a larger ship of it (`logistics/dryShip.ts`). */
   tows?: Tow[]
+  /** A disabled ship it is lying by, and what its admiral is asked to do with her (`combat/disabled.ts`). */
+  disabled?: DisabledShip
   /** A ship of it running dry, and what its admiral is asked to do with her (`logistics/dryShip.ts`). */
   dryShip?: DryShipDecision
   /** Slowed so its small ships can fuel from its larger ones or an oiler: the speed to go back to once they have. */
@@ -160,6 +177,32 @@ export interface Tow {
   byId: string
   /** The force's speed before she was taken in tow, to go back to once she is cast off. */
   speedKnots: number
+  /** In tow because she can't steam (`combat/disabled.ts`), not for want of fuel: held until she can, or is in port. */
+  disabled?: true
+}
+
+/** One per line, in name order. */
+export const DISABLED_CHOICES = [
+  'scuttle',
+  'standBy',
+  'tow',
+] as const
+
+export type DisabledChoice = (typeof DISABLED_CHOICES)[number]
+
+/** A ship lying disabled that this force is with, and what is being done with her (`combat/disabled.ts`). */
+export interface DisabledShip {
+  id: number
+  shipId: string
+  /** Since when she has been abandoned, or been lying there. */
+  since: SimTime
+  /** The answer is wanted by then; after it the staff decides. */
+  deadline: SimTime
+  /** Its side has been asked. */
+  told?: true
+  choice?: DisabledChoice
+  /** When she will be sunk, once that is ordered. */
+  scuttleAt?: SimTime
 }
 
 /** One per line, in name order. */

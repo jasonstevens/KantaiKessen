@@ -367,8 +367,8 @@ this list when it is fixed.
   battle view, battle orders, the conn, the ship and damage control panels, and a battle AI
   (`doc/simulation/engagements.md`, `gunnery.md`, `torpedoes.md`, `damage.md`, `doc/ai.md`, `doc/interface.md`).
   Seven benches, with where each departs from its night (`doc/verification.md`). Each of those docs
-  lists what of its part is not built; the largest are secondary batteries, divisions, the admiral's stand-by, tow
-  and scuttle, the repair bill, and the benches that need destroyers.
+  lists what of its part is not built; the largest are divisions and the repair bill. Secondary batteries, surprise and
+  the admiral's stand-by, tow and scuttle came on 22 December 2026.
   - **The night action lit by the sim (12 December 2026), concept C1.** The user's call: "I think we've already got
     roadmap for C1… we do wanna do that… really important." And: "C1? And C3. Are the most simulation-y things that
     will change the game and make it really schmick." Built: each navy's searchlight and star shell practice by

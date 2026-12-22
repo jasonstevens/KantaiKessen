@@ -621,7 +621,7 @@ export function dayOfTheatre(state: SimState, world: World): void {
 
     // Forces lying stopped at sea with nothing to do come in: the other side's as the war opens, the player's that were handed over.
     for (const taskForce of state.taskForces) {
-      if (taskForce.side !== side || taskForce.mission || taskForce.convoy || taskForce.patrol || taskForce.landing || taskForce.submerged !== undefined || taskForce.route.length > 0 || taskForce.rendezvous || taskForce.awaitingOil) continue
+      if (taskForce.side !== side || taskForce.mission || taskForce.convoy || taskForce.patrol || taskForce.landing || taskForce.submerged !== undefined || taskForce.route.length > 0 || taskForce.rendezvous || taskForce.awaitingOil || taskForce.disabled) continue
       if (side === state.human && !taskForce.staff) continue
       const port = portsNear(state, world, side, taskForce.position)[0]
       if (!port) continue
@@ -831,7 +831,8 @@ export function hourOfMissions(state: SimState, world: World): void {
   const engaged = new Set(state.engagements.flatMap(engagement => engagement.taskForceIds))
   for (const taskForce of [...state.taskForces]) {
     const mission = taskForce.mission
-    if (!mission || taskForce.outOfFuel) continue
+    // One lying by a disabled ship waits by her, until she is in tow (`combat/disabled.ts`).
+    if (!mission || taskForce.outOfFuel || (taskForce.disabled && taskForce.disabled.choice !== 'tow')) continue
     const side = taskForce.side
     if (engaged.has(taskForce.id)) {
       // In action its ships are fought, not sailed; but a landing force that has reached its beach lands under fire.
@@ -882,7 +883,8 @@ export function hourOfMissions(state: SimState, world: World): void {
       }
       if (!sailTo(world, taskForce, to)) delete taskForce.mission
       else {
-        taskForce.speedKnots = cruise(state, world, taskForce, (nmi + (mission.kind === 'retire' || !homeAt ? 0 : distanceNmi(to, homeAt))) * 1.15, ceiling)
+        const tow = taskForce.tows?.find(each => each.disabled)
+        taskForce.speedKnots = tow ? tow.speedKnots : cruise(state, world, taskForce, (nmi + (mission.kind === 'retire' || !homeAt ? 0 : distanceNmi(to, homeAt))) * 1.15, ceiling)
         timeArrival(to, within, ceiling)
       }
       return false

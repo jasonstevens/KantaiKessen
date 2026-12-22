@@ -1,0 +1,13 @@
+{
+  "navy": "unitedStates",
+  "from": "1943-08-01",
+  "radarPlot": true,
+  "searchlights": "never",
+  "starShell": "withoutRadar",
+  "torpedoesFirst": true,
+  "sources": [
+    "Wikipedia, \"Battle of Vella Gulf\" (read 22 December 2026), 6 August 1943: the American destroyers did not give their position away with gunfire until their torpedoes were striking; Dunlap, Craven and Maury fired 24 in 63 seconds by radar and turned away.",
+    "Surigao Strait, 25 October 1944: Coward's destroyers fired torpedoes and retired without firing their guns (Morison, vol. XII, \"Leyte\", 1958)."
+  ],
+  "notes": "Vella Gulf was read for this entry; Surigao Strait is from memory. Lights as the entry before it (unitedStates-1943). The day is the builder's judgement: the first action fought so was Vella Gulf."
+}
