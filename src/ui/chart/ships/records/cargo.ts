@@ -1,4 +1,4 @@
-import type { Part, Point } from '../record.ts'
+import type { OffPlan, Part, Point } from '../record.ts'
 
 /** A merchant ship's cargo gear and deck fittings, each drawn the same way in every record that has one. */
 
@@ -62,4 +62,11 @@ export function catwalk(from: number, to: number, deck: number, z: number, y = 0
 /** The lids of a tanker's tanks: a row either side at `y`, a lid at each station. */
 export function tankLids(xs: readonly number[], y: number, deck: number, r = 0.42): Part[] {
   return xs.map((x): Part => ({ kind: 'block', circle: [x, y, r], z0: deck, z: deck + 2.6, colour: 'upper', mirror: true }))
+}
+
+/** Why a tanker has lids on her tanks where her plan draws none: the photograph they are after. */
+export const TANK_LIDS: OffPlan = {
+  plan: 'added',
+  what: 'tank lids',
+  source: 'ONI 208-J (Revised), printed page 277: the photograph from overhead of a tanker of the Genyo Maru class, whose tanks have their lids in a row down either side of the flying bridge; their number and places on this ship are not shown and are judged',
 }

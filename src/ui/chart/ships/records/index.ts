@@ -70,6 +70,7 @@ import { iseHybrid } from './ise-hybrid.ts'
 import { jacobVanHeemskerck } from './jacob-van-heemskerck.ts'
 import { japaneseCargoLiner } from './japanese-cargo-liner.ts'
 import { japaneseFreighter } from './japanese-freighter.ts'
+import { japaneseSmallFreighter } from './japanese-small-freighter.ts'
 import { japaneseTanker } from './japanese-tanker.ts'
 import { japaneseTransport } from './japanese-transport.ts'
 import { java } from './java.ts'
@@ -142,6 +143,8 @@ import { shokaku1941 } from './shokaku-1941.ts'
 import { soryu } from './soryu.ts'
 import { southDakota } from './south-dakota.ts'
 import { southampton } from './southampton.ts'
+import { standardCargoShip2A } from './standard-cargo-ship-2a.ts'
+import { standardTanker2TL } from './standard-tanker-2tl.ts'
 import { sumatra } from './sumatra.ts'
 import { tachibana } from './tachibana.ts'
 import { tacoma } from './tacoma.ts'
@@ -260,6 +263,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'jacob-van-heemskerck': jacobVanHeemskerck,
   'japanese-cargo-liner': japaneseCargoLiner,
   'japanese-freighter': japaneseFreighter,
+  'japanese-small-freighter': japaneseSmallFreighter,
   'japanese-tanker': japaneseTanker,
   'japanese-transport': japaneseTransport,
   java,
@@ -357,6 +361,8 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'south-dakota': southDakota,
   southampton,
   'st-louis': brooklyn,
+  'standard-cargo-ship-2a': standardCargoShip2A,
+  'standard-tanker-2tl': standardTanker2TL,
   suamico,
   sumatra,
   tachibana,

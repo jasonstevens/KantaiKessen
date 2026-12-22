@@ -1,13 +1,6 @@
 import type { Part, ShipRecord } from '../record.ts'
-import { catwalk, mast, tankLids, vents, windlass } from './cargo.ts'
+import { TANK_LIDS, catwalk, mast, tankLids, vents, windlass } from './cargo.ts'
 import { boat } from './fittings.ts'
-
-/** What the plan of her leaves out of her tank decks. */
-const LIDS = {
-  plan: 'added' as const,
-  what: 'tank lids',
-  source: "ONI 208-J (Revised), printed page 277: the photograph from overhead of a tanker of the Genyo Maru class, whose tanks have their lids in a row down either side of the flying bridge; San Clemente Maru's own number and places are not shown and are judged",
-}
 
 /**
  * The Japanese tankers, drawn as San Clemente Maru and San Ramon Maru (1935-37), from ONI 208-J's plan and side view of
@@ -60,8 +53,8 @@ export const japaneseTanker: ShipRecord = {
     mast(80.1, 89, 60),
     { kind: 'jib', from: [38.8, 0.7], to: [49.5, 0.9], z: 21.5, width: 0.24, light: true },
     { kind: 'jib', from: [80.4, 0.7], to: [89.4, 0.8], z: 25, width: 0.24, light: true },
-    ...tankLids([28.4, 32.6, 36.4, 41.4, 45.2, 49, 52.8, 56.6], 2.9, 8).map((lid): Part => ({ ...lid, offPlan: LIDS })),
-    ...tankLids([72.4, 76.2, 83.6], 2.9, 10).map((lid): Part => ({ ...lid, offPlan: LIDS })),
+    ...tankLids([28.4, 32.6, 36.4, 41.4, 45.2, 49, 52.8, 56.6], 2.9, 8).map((lid): Part => ({ ...lid, offPlan: TANK_LIDS })),
+    ...tankLids([72.4, 76.2, 83.6], 2.9, 10).map((lid): Part => ({ ...lid, offPlan: TANK_LIDS })),
     ...vents([[52, 1.4]], 8, 13),
     ...vents([[85, 1.4]], 14, 9),
     ...vents([[91, 1.6]], 20, 8),

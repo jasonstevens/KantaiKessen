@@ -910,6 +910,22 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  'japanese-small-freighter': {
+    // The plan of the type D ship in Supplement 3 of ONI 208-J (1945), cut from the Internet Archive's page scan (leaf
+    // 10), levelled, enlarged threefold and turned bow right, everything outside her painted out.
+    file: 'japanese-small-freighter-oni-208-j-1945.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 190,
+    profile: { file: 'japanese-small-freighter-oni-208-j-1945-profile.png', waterlineLengthFt: 295, deck: 8, waterline: 704 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   'japanese-tanker': {
     // ONI 208-J's plan of the San Clemente Maru class, cut from the Internet Archive's page scan (leaf 329), levelled,
     // enlarged threefold and turned bow right, everything outside her painted out.
@@ -1106,7 +1122,7 @@ const SOURCES: Record<string, Source> = {
     // scan (leaf 118), its paper stretched to white and enlarged twofold, everything outside her painted out.
     file: 'kiraisen-oni-222-j-1945.png',
     // Her centre line, midway between her sides amidships.
-    centre: 189,
+    centre: 190,
     profile: { file: 'kiraisen-oni-222-j-1945-profile.png', waterlineLengthFt: 279.5, deck: 8, waterline: 289 },
     blur: 1,
     paper: 200,
@@ -1970,6 +1986,38 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  'standard-cargo-ship-2a': {
+    // The plan of the Type A (Modified) in Supplement 3 of ONI 208-J (1945), cut from the Internet Archive's page scan
+    // (leaf 7), levelled, enlarged threefold and turned bow right, everything outside her painted out.
+    file: 'standard-cargo-ship-2a-oni-208-j-1945.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 294,
+    profile: { file: 'standard-cargo-ship-2a-oni-208-j-1945-profile.png', waterlineLengthFt: 449, deck: 8, waterline: 577 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  'standard-tanker-2tl': {
+    // The plan of the Type TL (Modified) in Supplement 3 of ONI 208-J (1945), cut from the Internet Archive's page
+    // scan (leaf 14), levelled, enlarged threefold and turned bow right, everything outside her painted out.
+    file: 'standard-tanker-2tl-oni-208-j-1945.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 274,
+    profile: { file: 'standard-tanker-2tl-oni-208-j-1945-profile.png', waterlineLengthFt: 517, deck: 8, waterline: 437 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   tachibana: {
     // SnowCloudInSummer's drawing of Tachibana as of January 1945 (Wikimedia Commons, CC BY-SA 3.0), in flat colours
     // outlined in black: the steel's grey, the brown linoleum, the light tan of rafts and gun tops, the dark grey fittings.
@@ -2204,7 +2252,7 @@ const SOURCES: Record<string, Source> = {
     file: 'type-l-oni-222-j-1945.png',
     // Her centre line, midway between her sides amidships.
     centre: 190,
-    profile: { file: 'type-l-oni-222-j-1945-profile.png', waterlineLengthFt: 257.2, deck: 8, waterline: 315 },
+    profile: { file: 'type-l-oni-222-j-1945-profile.png', waterlineLengthFt: 257.2, deck: 8, waterline: 316 },
     blur: 1,
     paper: 200,
     tolerance: 0.6,
