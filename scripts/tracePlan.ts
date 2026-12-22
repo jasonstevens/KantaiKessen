@@ -846,6 +846,23 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  'hog-islander': {
+    // The US Navy's booklet of general plans of USS Regulus (AK-14), corrected to March 1942, as the Internet Archive
+    // has it (ak14bogp1942): its ground flattened, and the plans of her upper decks laid on the main deck at their
+    // frames.
+    file: 'hog-islander-archive-1942.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 248,
+    profile: { file: 'hog-islander-archive-1942-profile.png', waterlineLengthFt: 391.75, deck: 8, waterline: 692 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   hood: {
     // The plan of her shelter, forecastle and upper decks in M. W. Burgess, Warships To-day (1936), fig. 28 (Wikimedia
     // Commons, public domain in the UK): a line drawing, every column moved so her centre line (midway between her
