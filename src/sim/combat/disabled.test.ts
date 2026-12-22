@@ -9,6 +9,7 @@ import { buildView } from '../view.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { benchState } from './bench.ts'
 import { ensureDamage, modelOf } from './damage.ts'
+import { gutted } from './damage/state.ts'
 import { disabledShips, staffChoice } from './disabled.ts'
 
 const world = loadWorld()
@@ -146,6 +147,34 @@ describe('a disabled ship', () => {
       wait(180)
       expect(ship('zuiho').sunk).toBeUndefined()
       expect(damage.abandoned).toBeUndefined()
+    })
+
+    it('is not taken in tow while she burns, manned or not', () => {
+      wreck('zuiho')
+      ship('zuiho').damage!.fire.fill(0.6)
+      wait(5)
+      const left = state.taskForces.find(each => each.shipIds.includes('zuiho'))!
+      expect(staffChoice(state, world, left, ship('zuiho'), left.disabled!)).not.toBe('tow')
+      state.human = 'japan'
+      expect(applyCommand(state, world, 'japan', { type: 'DecideDisabledShip', taskForceId: left.id, decisionId: left.disabled!.id, choice: 'tow' })).toMatchObject({ ok: false })
+    })
+
+    it('is let go by a staff that has her in tow once she is burnt out as well, and towed on while she is not', () => {
+      state.bases.push({ id: 'rabaul', side: 'japan', oilTons: 50000, suppliesTons: 50000, shipping: {}, garrison: [] } as unknown as SimState['bases'][number])
+      const towed = (): boolean => state.taskForces.some(each => each.tows?.some(tow => tow.shipId === 'zuiho'))
+      wreck('zuiho')
+      wait(60)
+      expect(towed()).toBe(true)
+      const { model } = modelOf(world.data, 'zuiho')!
+      const damage = ship('zuiho').damage!
+      for (const compartment of model.compartments) if (compartment.kind === 'hangar') damage.burnt[compartment.index] = 1
+      expect(gutted(model, damage)).toBe(true)
+      // Shokaku covers her still.
+      wait(5)
+      expect(towed()).toBe(true)
+      state.taskForces = state.taskForces.filter(each => !each.shipIds.includes('shokaku'))
+      wait(5)
+      expect(towed()).toBe(false)
     })
 
     it('is towed from under enemy airfields with a carrier of her own side to cover her, but not with the enemy\'s about', () => {

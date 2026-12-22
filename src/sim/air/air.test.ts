@@ -518,10 +518,9 @@ describe('the other air benches', () => {
     expect(japan.carriers).toBeLessThan(1.5)
   }, 60_000)
 
-  // Kept as the record asks, and failing: since 23 December 2026 the forces go as they went on the day, where the
-  // Japanese carriers had steered straight at the American ones. Japan loses some 40 aircraft a seed of its 100
-  // (`doc/verification.md`, "Carrier battles put right"). It turns red when that is mended; then fold it into the next.
-  it.fails('Santa Cruz: about a hundred Japanese aircraft', () => {
+  // Failed from 23 December 2026, when the forces first went as they did on the day, until American searches left the
+  // deck in one and found the Japanese carriers in time (`doc/verification.md`).
+  it('Santa Cruz: about a hundred Japanese aircraft', () => {
     expect(spread('santaCruz', 20).japan.aircraft).toBeGreaterThan(60)
   }, 90_000)
 

@@ -6,6 +6,7 @@ import { keepClear } from './ai/keepClear.ts'
 import { hourOfSquadrons } from './ai/squadrons.ts'
 import { dayOfTheatre, hourOfMissions, hourOfStaffFuel, staffRunsOperations } from './ai/theatre.ts'
 import { hourOfTyphoonAvoidance } from './ai/weatherAvoid.ts'
+import { speedMade } from './air/advance.ts'
 import { airActionStep, underAirAttack } from './air/action.ts'
 import { airStep } from './air/air.ts'
 import { dayOfAirArrivals } from './air/arrivals.ts'
@@ -68,8 +69,8 @@ function theatre(state: SimState, world: World): void {
       continue
     }
     if (taskForce.route.length === 0) continue
-    // A boat that is down makes only what her battery gives.
-    moveTaskForce(taskForce, taskForce.submerged ? (THEATRE_TICK_SECONDS * submergedKnots(world.data, taskForce)) / Math.max(1, taskForce.speedKnots) : THEATRE_TICK_SECONDS)
+    // A boat that is down makes only what her battery gives; a carrier force makes good its turns into the wind.
+    moveTaskForce(taskForce, (THEATRE_TICK_SECONDS * (taskForce.submerged ? submergedKnots(world.data, taskForce) : speedMade(state, world.data, taskForce))) / Math.max(1, taskForce.speedKnots))
     // The staff's own convoys and patrols report when they unload or reach their station, not at each leg's end.
     if (taskForce.route.length === 0 && !taskForce.staff) tell(state, { side: taskForce.side, kind: 'taskForceArrived', taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...taskForce.position } })
   }

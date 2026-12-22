@@ -1,4 +1,5 @@
 import type { SimTime } from '../core/clock.ts'
+import { speedMade } from '../air/advance.ts'
 import { SHADOW_SECONDS, airSightNmi } from '../air/flights.ts'
 import { passReport, plotTrack } from '../air/navigation.ts'
 import { homeInfo, isAirborne } from '../air/squadrons.ts'
@@ -8,7 +9,7 @@ import { nextRandom } from '../core/random.ts'
 import { timeOfDate } from '../data/check.ts'
 import type { GameData, ShipType } from '../data/schema.ts'
 import { GLOW_NMI, glowing } from '../combat/light.ts'
-import { classOf, knotsMade, shipsById } from '../logistics/fuel.ts'
+import { classOf, shipsById } from '../logistics/fuel.ts'
 import type { SimState, World } from '../state.ts'
 import { SIDES, type Side, type TaskForce } from '../unit/taskForce.ts'
 import { type Position, destination, distanceNmi } from '../world/geometry.ts'
@@ -265,7 +266,7 @@ export function detect(state: SimState, world: World): void {
         // Her ships made out, her course and speed told: the scouts that hold her stand off again (`air/flights.ts`).
         for (const flight of state.flights) if (flight.side === side && flight.shadowing?.taskForceId === target.id) flight.shadowing.closed = true
         contact.heading = target.heading
-        contact.speedKnots = knotsMade(target)
+        contact.speedKnots = speedMade(state, world.data, target)
       }
       passReport(state, contact)
     }

@@ -606,6 +606,8 @@ export const airPracticeSchema = z.strictObject({
     capFt: z.number().positive(),
     /** Whether fighters are directed from the ship on a radar plot. */
     directed: z.boolean(),
+    /** The plot gives the director an estimate of a raid's height too, so fighters can be sent up to one they don't see. */
+    plotsHeight: z.boolean().optional(),
     /** Dive bombers kept as a low patrol against torpedo planes. */
     inner: z.number().int().min(0),
   }),

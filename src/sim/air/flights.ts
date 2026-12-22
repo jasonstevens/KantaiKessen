@@ -7,6 +7,7 @@ import type { SimState, World } from '../state.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, bearingDegrees, destination, distanceNmi } from '../world/geometry.ts'
 import { lightAt } from '../world/sky.ts'
+import { SQUALL_SIGHT_NMI, squallOver } from '../world/squall.ts'
 import { weatherAt } from '../world/weather.ts'
 import { FALLBACK_NMI, HUNT_LEGS_NMI, briefLeader, huntLegs, offWayNmi } from './navigation.ts'
 import { deckPace, deckload } from './wind.ts'
@@ -474,7 +475,7 @@ function withDeck(world: World, taskForce: TaskForce): boolean {
 /**
  * The enemy force in sight that a strike makes for, if any: the nearest. One sent for carriers goes for the nearest it
  * can tell has them, or closes the nearest it can't yet tell of; one it can tell has none it notes, and passes by.
- * `told` is whether it is one to attack. A boat under water is not seen.
+ * `told` is whether it is one to attack. A boat under water is not seen, nor a force under a rain squall.
  */
 function sighted(state: SimState, world: World, flight: Flight): { taskForce: TaskForce; told: boolean } | undefined {
   const sight = airSightNmi(state, flight.position)
@@ -486,7 +487,7 @@ function sighted(state: SimState, world: World, flight: Flight): { taskForce: Ta
   for (const taskForce of state.taskForces) {
     if (taskForce.side === flight.side || taskForce.submerged === true || Math.abs(taskForce.position.lat - flight.position.lat) * 60 > reach) continue
     const nmi = distanceNmi(flight.position, taskForce.position)
-    if (nmi > reach) continue
+    if (nmi > reach || (nmi > SQUALL_SIGHT_NMI && squallOver(state, state.time, taskForce.position))) continue
     const told = !choosy || nmi <= tell
     if (choosy) {
       const passed = flight.passed?.find(each => each.taskForceId === taskForce.id)
@@ -570,6 +571,15 @@ function holdContact(state: SimState, world: World, flight: Flight, shadowing: N
   else if (nmi < sight * SHADOW_STAND_OFF * 0.9) fly(flight, destination(shadowed.position, nmi > 0 ? bearingDegrees(shadowed.position, flight.position) : 0, sight * SHADOW_STAND_OFF), seconds)
 }
 
+/**
+ * Whether a search is spotted with what is on deck: another squadron's part of the same search, as far as one deckload
+ * goes. Enterprise's went off together, 20 on 24 August 1942 and 16 of two squadrons at 06:00 on 26 October.
+ */
+function goesWith(info: Extract<HomeInfo, { kind: 'carrier' | 'catapult' }>, flight: Flight, onDeck: readonly Flight[]): boolean {
+  if (flight.mission !== 'search' || onDeck.some(other => other.mission !== 'search' || (other.phase !== 'spotting' && other.phase !== 'ready'))) return false
+  return onDeck.reduce((sum, other) => sum + flightCount(other), flightCount(flight)) <= deckload(info.shipClass)
+}
+
 /** Carries one flight forward. */
 function stepFlight(state: SimState, world: World, flight: Flight, seconds: number): void {
   const info = homeInfo(state, world, flight.home)
@@ -596,7 +606,8 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
       // A deck launches by day; a field or a catapult at any hour.
       if (info.kind === 'carrier') {
         if (lightAt(state.time, info.position).level === 'night') return
-        if (deckFlights(state, flight.home, ['spotting', 'ready', 'launching', 'circling', 'landing']).length > 0) return
+        const onDeck = deckFlights(state, flight.home, ['spotting', 'ready', 'launching', 'circling', 'landing'])
+        if (onDeck.length > 0 && !goesWith(info, flight, onDeck)) return
         if (flight.mission !== 'cap') {
           // Fighters waiting to go up are sent off first: they are quick, and the ship is bare without them.
           if (deckFlights(state, flight.home, ['arming']).some(other => other.mission === 'cap' && (other.phaseEnds ?? 0) <= state.time + 300)) return
@@ -631,7 +642,7 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
     }
     if (flight.phase === 'ready') {
       // Warmed up, a deck's flight waits for the wind over it (`wind.ts`).
-      if (state.time >= (flight.phaseEnds ?? 0) && (info.kind !== 'carrier' || deckPace(state, info, 'launch').pace > 0)) {
+      if (state.time >= (flight.phaseEnds ?? 0) && (info.kind !== 'carrier' || (deckFlights(state, flight.home, ['launching']).length === 0 && deckPace(state, info, 'launch').pace > 0))) {
         flight.phase = 'launching'
         flight.moved = 0
       }
