@@ -499,6 +499,21 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  // USS Kula Gulf's booklet of general plans: the hangar deck (plate 8), with the flight deck (plate 6) laid over
+  // it, by the frame numbers both print. Heights are read by hand off the outboard profile (plate 3) and from those
+  // the plates write.
+  'commencement-bay': {
+    file: 'commencement-bay-archive-1946.png',
+    centre: 196,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
   // The D class in FM 30-51 (1941), drawn as Exeter's page is: a solid black plan with its decks and fittings in
   // white lines, enlarged threefold, and the page's side view of the Danae group (no trawler bow) at the plan's
   // scale, with no ruled heights; its scale is her 472 feet over all.
