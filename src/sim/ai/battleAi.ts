@@ -68,6 +68,12 @@ const SPARRING_YARDS = 9000
 const SPARRING_RATE = 0.35
 /** A force in action holds its course until it wants to alter by this much, in degrees. */
 const STEADY_DEGREES = 15
+/**
+ * How long the commander of a force caught unready by night goes on as he was when other ships than his own are hit,
+ * not knowing friend from enemy. The searchlights came on the northern cruisers at Savo at 01:55, Riefkohl thought they
+ * might be friendly, and Vincennes began her turn at 02:00 (ONI's narrative of the battle).
+ */
+const GRASPS_SECONDS = 300
 /** With the enemy no further than this from the beam, and the range no further than this share from what it wants, it stands on. */
 const HOLDS_ABEAM_DEGREES = 45
 const HOLDS_RANGE_SHARE = 0.3
@@ -248,9 +254,11 @@ export function forceAi(state: SimState, world: World, force: ForceShips, enemie
     return
   }
 
-  // A force caught unready goes on as it was until it is hit; then it turns away while its crews close up.
+  // A force caught unready goes on as it was until it is hit, and by night until its commander has grasped by whom,
+  // which he does at once when it is his own ship; then it turns away while its crews close up.
+  const grasps = light.daylight < 0.5 && guide.damage === undefined ? GRASPS_SECONDS : 0
   const unready = (taskForce.readyAt ?? Infinity) > state.time
-  const caught = unready && ships.some(ship => ship.damage !== undefined)
+  const caught = unready && ships.some(ship => ship.damage !== undefined) && state.time - (taskForce.caughtAt ?? state.time) >= grasps
   const inSight = (unready && !caught ? [] : enemies.flatMap(enemy => enemy.ships).filter(ship => ships.some(own => own.battle?.sees?.[ship.id])))
   // What its own ships can make out: a commander doesn't know what others see. Ships still fighting come first; a force all of whose ships in sight are finished is left for the next.
   const seen = inSight.filter(ship => !finished(ship))
