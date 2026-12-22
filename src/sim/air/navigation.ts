@@ -25,6 +25,13 @@ export const TRACK_BASE_SECONDS = 2700
 export const HEARD_SHARE = 0.25
 /** The legs of a strike's hunt, in nautical miles: an expanding square, each leg to the right of the last (judgement, about two sights apart). */
 export const HUNT_LEGS_NMI = [30, 30, 60, 60, 90, 90, 120, 120] as const
+/**
+ * How far a leader flies on past the place, on the line he came out on, before he turns: about a quarter of an hour. At
+ * Santa Cruz Hornet's first group flew on past the vanguard and found Shokaku fifteen minutes further along, and the other three
+ * "scouted... to the north and west" beyond it for ten minutes or fifty miles (Combat Narrative). At Midway one leader
+ * turned north and found them, and one south and did not; the figure is judgement.
+ */
+export const FLY_ON_NMI = 40
 /** A strike sent for carriers that found none goes back for a lesser force it passed within this far of it (judgement). */
 export const FALLBACK_NMI = 40
 
@@ -69,12 +76,12 @@ export function passReport(state: SimState, contact: Contact): void {
   }
 }
 
-/** The corners of a hunt round a place: an expanding square, its first leg along the target's course as it was last reckoned. */
+/** The corners of a hunt from a place where nothing was: on along the way he came, then an expanding square, its first leg along the target's course as it was last reckoned. */
 export function huntLegs(state: SimState, flight: Flight, at: Position): Position[] {
   const contact = state.contacts.find(candidate => candidate.side === flight.side && candidate.taskForceId === flight.target?.taskForceId)
   const along = (contact && trackOf(contact)?.heading) ?? flight.heading
-  const corners: Position[] = []
-  let from = at
+  let from = destination(at, flight.heading, FLY_ON_NMI)
+  const corners: Position[] = [from]
   HUNT_LEGS_NMI.forEach((nmi, index) => {
     from = destination(from, (along + 90 * index) % 360, nmi)
     corners.push(from)
