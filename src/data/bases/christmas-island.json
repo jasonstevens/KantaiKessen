@@ -17,6 +17,15 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "broken",
+    "fix": "recorded"
+  },
+  "unloading": {
+    "over": "beach",
+    "tonsPerDay": 1200,
+    "fix": "generated"
+  },
   "guns": [
     {
       "battery": "6-inch gun section",
@@ -32,7 +41,8 @@
   "sources": [
     "Position checked against Wikipedia, \"Christmas Island Airport\" (https://en.wikipedia.org/wiki/Christmas_Island_Airport): -10.451, 105.690, 2 nautical miles away.",
     "Wikipedia, \"Battle of Christmas Island\" (https://en.wikipedia.org/wiki/Battle_of_Christmas_Island): two 6-inch guns planned in January 1941 and one sent; the Japanese landing on 31 March 1942.",
-    "Lieutenant-General A. E. Percival, Operations of Malaya Command, 8 December 1941 to 15 February 1942 (Second Supplement to the London Gazette, 38215, 26 February 1948), p. 1258: a section of 6-inch guns there."
+    "Lieutenant-General A. E. Percival, Operations of Malaya Command, 8 December 1941 to 15 February 1942 (Second Supplement to the London Gazette, 38215, 26 February 1948), p. 1258: a section of 6-inch guns there.",
+    "Ground: Wikipedia, \"Christmas Island\" (https://en.wikipedia.org/wiki/Christmas_Island), opened 22 December 2026: mainly tropical rainforest, into which its workforce fled."
   ],
   "notes": "Taken on 31 March 1942 and all but left by the Japanese within days."
 }

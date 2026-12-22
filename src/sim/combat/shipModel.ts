@@ -156,7 +156,7 @@ function isCarrier(type: ShipType): boolean {
 }
 
 /** Rounds a gun for a main gun of a calibre, where the class's data doesn't say. */
-function defaultRounds(calibreMm: number): number {
+export function defaultRounds(calibreMm: number): number {
   return calibreMm >= 300 ? 100 : calibreMm >= 190 ? 120 : calibreMm >= 140 ? 150 : 200
 }
 

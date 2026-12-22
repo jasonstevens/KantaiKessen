@@ -12,6 +12,15 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "broken",
+    "fix": "recorded"
+  },
+  "unloading": {
+    "over": "beach",
+    "tonsPerDay": 1200,
+    "fix": "generated"
+  },
   "airfield": {
     "land": true,
     "seaplanes": true
@@ -76,7 +85,8 @@
   "sources": [
     "Position checked against Wikipedia, \"Pohnpei\" (https://en.wikipedia.org/wiki/Pohnpei): 6.900, 158.225, 6 nautical miles away.",
     "Wikipedia, \"Structure of the Imperial Japanese forces in the South Seas Mandate\" (https://en.wikipedia.org/wiki/Structure_of_the_Imperial_Japanese_forces_in_the_South_Seas_Mandate): its guns by unit.",
-    "Still from memory, with no source found: the kind of port it was, its airfield and its seaplane station: UNSURE."
+    "Still from memory, with no source found: the kind of port it was, its airfield and its seaplane station: UNSURE.",
+    "Ground: Wikipedia, \"Pohnpei\" (https://en.wikipedia.org/wiki/Pohnpei), opened 22 December 2026: mountainous, to 782 metres."
   ],
   "notes": "The days its guns were in place were not found: the start of 1943 is my estimate. The source names no authority for the counts."
 }

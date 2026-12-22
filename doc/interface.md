@@ -242,6 +242,12 @@
   seen", "Reported at", "Local time", "Course", "Speed", "First seen", and its ships once identified.
 - **"Intelligence"** in the top bar, with the number of contacts in sight: every contact, the latest seen first;
   choosing one goes to it.
+  - "The enemy's fleet, as believed": a line a type with the ships listed, claimed sunk and believed afloat, and for
+    the heavy types where the staff places them and on what ground.
+  - "Ships claimed sunk", the latest first: the day, who claims her, what she was taken for, and "seen to sink" or
+    "claimed". "Strike out" has the staff stop believing one; "Restore" has it believed whatever the count says.
+- **An enemy base's panel** gives what the staff believes: "Garrison believed 10,000 men (from the fighting, 3 d ago)."
+  and whether its airfield is believed in use. A base of the player's with the enemy ashore gives his men the same way.
 - **"Messages"** under the chart: sightings, contacts lost, arrivals, ships fit to sail, task forces out of fuel.
   "Show" narrows it to "Contacts", "Movement" or "Ships"; "Hide" folds it away; a message goes to its place and
   selects what it speaks of.
@@ -706,9 +712,25 @@ The user took up both this and saves as files from the list of suggestions. What
 All original: symbols for forces and contacts drawn for this game, ship outlines generated from class data, a
 palette of its own. No sound in this plan.
 
+## Bases at work (22 December 2026)
+
+From `doc/bases-design.md`, 4.12; the choices are Claude's calls. `e2e/bases.spec.ts` checks it in the browser.
+
+- **"Bombard …"** on a task force's orders, off an enemy base: four buttons, "Airfield", "Guns", "Stores" and "Troops",
+  always all there, with what can't be fired at dimmed and its reason on hover. The one being fired at is lit; pressing it
+  again stops; pressing another shifts fire. Off a base of one's own only "Troops" can be chosen, with the enemy ashore.
+- **"Enter port" with cargo aboard** answers "Order given: unloading first", with how the port works it and about how
+  many hours. The task force stays selected, its button dimmed, and "Supply" shows what is left and how long.
+- **Stocks** gives "Supplies last" (at the last week's flying) and "Unloading" (tons a day, and over what). A flotilla that
+  can carry men has "Troops (men)" beside "Supplies (tons)", and "Land on …" among its places when an enemy base is within
+  half its endurance.
+- **Garrison** has the table of guns and the ground; **Air operations** the fields in use and being built, and the
+  room on them.
+- **Coast guns** have an alert of their own, "Coast guns firing", which stops the clock unless it is changed.
+
 ## Step 8 as built
 
-- **Base panel:** "Stocks" (oil and supplies against the room for them, and an airstrip being built), "Garrison",
+- **Base panel:** "Stocks" (oil and supplies against the room for them), "Garrison",
   "Merchant ships" and "Small craft", each flotilla with "Send to" another base in its reach and "Send flotilla".
   The form that forms a task force has "Merchant ships and cargo": how many of each class, "Oil (tons)",
   "Supplies (tons)", and a tick for each formation and flotilla to take.
@@ -750,6 +772,15 @@ palette of its own. No sound in this plan.
 
 ## Step 9 as built
 
+- A base being fought for shows, with its garrison, who is attacking and who is dug in, and three orders for the
+  player's own men there: "Attack", "Hold" and "Leave to the staff", which is how it starts (22 December 2026).
+- "The staff's plans", the last line of "Left to the staff" with how many there are, opens a panel of what the staff
+  has ordered or holds back from, by base: where each stands and since when, and why, with the figures it was weighed by
+  (22 December 2026). Each has "Hold" and "Go", always there and the same size. Pressed, a button stays lit, and pressed
+  again leaves the matter to the staff; "Go" is dimmed on what is ordered already, and both on what is done. The first
+  time the staff holds a plan it is told as an "Order from the staff" is.
+- "Left to the staff" has "Air units' moves" and "Troop moves" too (22 December 2026), off as a war opens: the staff
+  then moves squadrons between the side's airfields, and formations between its bases (`doc/ai.md`).
 - "Left to the staff" (under the forces tree) gains "Fleet operations", unticked as a war opens. Ticked, the
   staff plans the side's landings, covering forces, raids and intercepts from the ships in port (`doc/ai.md`).
 - A task force's panel has "Mission" (`src/ui/panels/TaskForceMission.tsx`): what the staff has it doing and
@@ -833,7 +864,8 @@ The user's call, 11 December 2026: "the notifications being top center is really
 left."
 
 - **Where:** a stack 340 pixels wide at the chart's bottom left (`src/ui/shell/Alerts.tsx`), the latest lowest, four
-  at most with "N more" and "Dismiss all" above them. It stands on whatever is open across the foot of the chart, a
+  at most with "N more" and "Dismiss all" above them. Where the chart has no room for them it scrolls, the latest in view and
+  "Dismiss all" always in reach (23 December 2026). It stands on whatever is open across the foot of the chart, a
   task force's sheet or the open message log, never over it.
 - **A card:** the mark of its weight (as in the message log), its kind, the time, then what happened. A bell, "What
   these do", opens "For these:" with the four choices; a cross is "Dismiss". Under them "Clock paused" or "Clock
@@ -1281,10 +1313,10 @@ buttons go with brass plate."
   seen 9 hours ago: too old a report to send a strike on."). A target too far to draw is pinned to the rim on its
   bearing with its distance.
 - **Under the board:** every target listed again, nearest first, contacts before bases, with its distance and bearing
-  at arrival or its reason. A base is one mark that asks "Airfield" or "Harbour" (and "Canal locks" at Balboa), on
-  the board and in the list.
-- **What is listed:** contacts held or reported, and enemy bases with an airfield, within 1,000 nmi of the force
-  (`src/ui/panels/strikeTargets.ts`).
+  at arrival or its reason. A base is one mark that asks "Airfield", "Harbour" (and "Canal locks" at Balboa), "Guns",
+  "Stores" or "Troops", on the board and in the list; a base of one's own with the enemy ashore asks "Troops" alone.
+- **What is listed:** contacts held or reported, and enemy bases, within 1,000 nmi of the force; a base without an
+  airfield within 400 (`src/ui/panels/strikeTargets.ts`).
 - **The reach rule** (the mockup's assumption, built as recommended; the user chose A and the plate and left the rule
   as offered):
   - A contact is judged where it will be when the strike arrives (`strikeAim` in `src/sim/air/aim.ts`, the same run

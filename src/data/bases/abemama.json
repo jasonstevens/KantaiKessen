@@ -22,6 +22,15 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "islet",
+    "fix": "recorded"
+  },
+  "unloading": {
+    "over": "beach",
+    "tonsPerDay": 1200,
+    "fix": "generated"
+  },
   "airfield": {
     "land": true,
     "seaplanes": false,
@@ -88,7 +97,8 @@
     "P. A. Crowl and E. G. Love, Seizure of the Gilberts and Marshalls (US Army in World War II, https://www.ibiblio.org/hyperwar/USA/USA-P-Gilberts/index.html), p. 158: its field working by the middle of January 1944.",
     "Wikipedia, \"Abemama\" (https://en.wikipedia.org/wiki/Abemama): the landing of 21 November 1943.",
     "C. D. Melson, Condition Red: Marine Defense Battalions in World War II (Marine Corps Historical Center, 1996), pp. 4-6 and 29-32 (https://www.ibiblio.org/hyperwar/USMC/USMC-C-Defense/index.html)",
-    "Still from memory, with no source found: the kind of port it was and the days it changed hands: UNSURE."
+    "Still from memory, with no source found: the kind of port it was and the days it changed hands: UNSURE.",
+    "Ground: Wikipedia, \"Abemama\" (https://en.wikipedia.org/wiki/Abemama), opened 22 December 2026: an atoll of islets."
   ],
   "notes": "Its guns are the typical armament of a wartime defence battalion (eight 155 mm, twelve 90 mm, nineteen 40 mm, twenty-eight 20 mm), so estimated."
 }

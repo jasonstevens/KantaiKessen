@@ -12,6 +12,15 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "islet",
+    "fix": "recorded"
+  },
+  "unloading": {
+    "over": "beach",
+    "tonsPerDay": 1200,
+    "fix": "generated"
+  },
   "airfield": {
     "land": true,
     "seaplanes": true,
@@ -61,7 +70,8 @@
   "sources": [
     "F. O. Hough, V. E. Ludwig and H. I. Shaw, Pearl Harbor to Guadalcanal (History of U.S. Marine Corps Operations in World War II, vol. 1), p. 67 (https://www.ibiblio.org/hyperwar/USMC/I/USMC-I-II-1.html): the Pacific outposts' guns on 7 December 1941.",
     "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), p. 160 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-22.html): a 5,000-foot runway of rolled coral. The day it was first fit to fly from is not given; it is entered as there when the war opened.",
-    "Still from memory, with no source found: its position and its seaplane station: UNSURE."
+    "Still from memory, with no source found: its position and its seaplane station: UNSURE.",
+    "Ground: Wikipedia, \"Palmyra Atoll\" (https://en.wikipedia.org/wiki/Palmyra_Atoll), opened 22 December 2026: a small, low-lying atoll."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water."
 }

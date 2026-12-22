@@ -17,6 +17,15 @@
     }
   ],
   "port": "harbour",
+  "ground": {
+    "kind": "broken",
+    "fix": "recorded"
+  },
+  "unloading": {
+    "over": "lighters",
+    "tonsPerDay": 2500,
+    "fix": "generated"
+  },
   "airfield": {
     "land": true,
     "seaplanes": true,
@@ -141,7 +150,8 @@
     "Canadian Military Headquarters, Report No. 163, Canadian Participation in the Defense of Hong Kong, December 1941, paragraphs 64-65 (https://www.ibiblio.org/hyperwar/UN/Canada/CA/163-HongKong/index.html): some thirty coast guns of 4 to 9.2 inches; twenty anti-aircraft guns, half of them 3-inch, four 3.7-inch and two 40 mm Bofors; no radar.",
     "Major-General C. M. Maltby, Operations in Hong Kong from 8 to 25 December 1941 (Supplement to the London Gazette, 38190, 29 January 1948): the surrender on Christmas Day, and no radar.",
     "Wikipedia, \"Kai Tak Airport\" (https://en.wikipedia.org/wiki/Kai_Tak_Airport): a concrete runway planned but not laid when the war came.",
-    "Still from memory, with no source found: its oil (a round figure): UNSURE."
+    "Still from memory, with no source found: its oil (a round figure): UNSURE.",
+    "Ground: Wikipedia, \"Battle of Hong Kong\" (https://en.wikipedia.org/wiki/Battle_of_Hong_Kong), opened 22 December 2026: fought from the hills; its pillboxes were quickly passed, so none are counted."
   ],
   "notes": "Another list (Battle of Hong Kong order of battle) makes Bokhara a 9.2-inch battery; the Royal Artillery's list is followed. The marks of the 4.7-inch and 4-inch guns are my estimate."
 }

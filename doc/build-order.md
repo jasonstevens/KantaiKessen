@@ -307,11 +307,6 @@ the benches run again after each; the surface and carrier tuning is settled once
   and its cap) was not asked about.
 - **Fighter direction** (from "Carrier battles", 22 December 2026): what a director knew of a raid's height, his
   mistakes, and how many raids a plot could handle, by navy and date. It is one yes or no now (`src/sim/air/direction.ts`).
-- **Bases' own anti-aircraft guns** (the user's call, 15 December 2026, on raids on bases going in section by section:
-  "Keep the constant figure and add it to the backlog to get the real data."). A base's anti-aircraft fire is one
-  figure for every base (`doc/simulation/air.md`, "Not built, or simpler than the plan"); raids on bases and harbours
-  keep it. To do: each base's real guns, by date, from the record, in `src/data/bases/`, sourced like the rest of
-  the data.
 - **The rest of help** (the user's call, 12 December 2026: "add that to whatever our backlog or to-do list is").
   Tooltips, "Hints", the Field Manual's template, the keys card, "Why?" lines and staff notes are in
   (`doc/help.md`, "As built"). To do, in this order:
@@ -600,6 +595,12 @@ this list when it is fixed.
   class is drawn through the same renderer as a likeness of her type. Taken up again on
   21 December 2026; where it stands and what comes next is "Ship drawings, the next round" under "Roadmapped for
   later".
+- **Bases:** in (22 December 2026; `doc/bases-design.md`): each base's guns as they were, against aircraft and ships;
+  fields built by the men there, with room for so many aircraft; bombardment and raids on a field, guns, stores or
+  troops; reefs and tracked landing craft; ground that sets the pace of a fight, with bases that fall before their last
+  man; unloading at each port's own rate; and fields that fly on their stores
+  (`doc/simulation/land.md`, `logistics.md`, `gunnery.md`). What still departs from the record is in
+  `doc/verification.md`, "Bases".
 - **Damage:** rebuilt from the record of 98 ships that were hit (22 December 2026; `doc/simulation/damage.md`,
   `doc/damage-design.md`): water, fire, petrol, the girder, salvage parties, navies' damage control as data
   (`crews/`), and a repair bill in the months the yards took. Open: whether scuttling may fail, and Japan's entries.
@@ -621,6 +622,11 @@ this list when it is fixed.
   carrier staff and the theatre staff through their existing numbers; strain and a service record; the staff giving
   its forces flag officers and resting its own; the Admirals panel and the commander's line on a task force's card.
   Next is under "Roadmapped for later".
+- **The theatre staff:** in (22 December 2026; `doc/theatre-staff-design.md`, "As built" under each part; `doc/ai.md`):
+  each side's own picture of the enemy, right or wrong; operations weighed; bases fought for, with ships near them, met by
+  night, and cover that pulls out; attack or hold ashore; runs by night, bombardments of an airfield, formations and
+  squadrons moved forward; shipping routed by danger; the staff's plans, which the player can read and overrule; and the
+  landings of 8 December 1941 under way. What the wars then do, and where they depart, is in `doc/verification.md`.
 - **Ship gallery:** in, from the setup screen (`doc/interface.md`, "Ship gallery"): every class and kind of small
   craft with its figures, ships and fates, and each class's plan beside the game's overhead of her. Step 12's
   gallery for checking tracings is in part its "Wipe"; a page of every class at one scale is still to come.

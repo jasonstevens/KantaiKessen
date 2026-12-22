@@ -8,9 +8,10 @@ import { addAirGroup, createWar, updateShips } from '../war/scenario.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { hourOfCanal } from './canal.ts'
 import { hourOfAtSea } from './atSea.ts'
-import { dayOfConvoys } from './convoy.ts'
+import { dayOfConvoys, hourOfUnloading } from './convoy.ts'
 import { classOf } from './fuel.ts'
-import { SECONDS_PER_DAY, dayOfSupply, hasStrip, hourOfPort, menOf, repairDays, settleCargo } from './supply.ts'
+import { hasStrip } from '../land/fields.ts'
+import { SECONDS_PER_DAY, dayOfSupply, hourOfPort, menOf, repairDays, settleCargo } from './supply.ts'
 
 const world = loadWorld()
 
@@ -87,6 +88,7 @@ describe('a formation made from others', () => {
 describe('convoys and cargo', () => {
   it('take merchant ships out of those lying at a base, load them from its stocks, and put both ashore where they enter port', () => {
     const state = war()
+    const opened = state.ships.map(ship => ship.id)
     const from = baseOf(state, 'tokuyama')
     const tankers = from.shipping['japanese-tanker']!
     const oil = from.oilTons
@@ -104,10 +106,17 @@ describe('convoys and cargo', () => {
     const before = kure.oilTons
     const lying = kure.shipping['japanese-tanker'] ?? 0
     convoy.position = { ...world.data.bases.kure!.position }
-    expect(applyCommand(state, world, 'japan', { type: 'EnterPort', taskForceId: convoy.id, base: 'kure' })).toEqual({ ok: true })
+    // It lies off while the oil is pumped ashore, a thousand tons an hour, and then goes in.
+    expect(applyCommand(state, world, 'japan', { type: 'EnterPort', taskForceId: convoy.id, base: 'kure' })).toMatchObject({ ok: true, warning: expect.stringContaining('about 20 hours') })
+    for (let hour = 0; hour < 19; hour++) hourOfUnloading(state, world)
+    expect(state.taskForces).toContain(convoy)
+    hourOfUnloading(state, world)
+    expect(state.taskForces).not.toContain(convoy)
     expect(kure.oilTons).toBeCloseTo(before + 20_000)
     expect(kure.shipping['japanese-tanker']).toBe(lying + 2)
-    expect(state.ships.filter(ship => isUnnamed(ship.id) && !ship.sunk)).toEqual([])
+    // The convoy's are gone from the war's ships; those the war opened with at sea are still there.
+    const forces = new Set(opened)
+    expect(state.ships.filter(ship => isUnnamed(ship.id) && !ship.sunk && !forces.has(ship.id))).toEqual([])
   })
 
   it('keep their cargo when ships are detached or two task forces join', () => {
@@ -132,6 +141,33 @@ describe('convoys and cargo', () => {
     const order = applyCommand(state, world, 'japan', { type: 'FormTaskForce', base: 'palau', shipIds: [], name: 'No room', loading: { merchants: { 'japanese-transport': 1 }, units: ['ija-sakaguchi-detachment-56th-infantry-group'] } })
     expect(order).toEqual({ ok: false, reason: `There is room for 2500 men, and those troops are ${world.data.groundUnits['ija-sakaguchi-detachment-56th-infantry-group']!.men}.` })
     expect(baseOf(state, 'palau').garrison.some(each => each.unitId === 'ija-sakaguchi-detachment-56th-infantry-group')).toBe(true)
+  })
+
+  it('are sent by the staff to a base being fought for, but not onto beaches under fire, nor by day where stores go in by night', () => {
+    const sent = (men: number, runs = false): boolean => {
+      const state = war('1941-12-08', 'allies')
+      const truk = baseOf(state, 'truk')
+      truk.oilTons = 0
+      for (const base of state.bases) if (base !== truk) Object.assign(base, { suppliesTons: 1e7, oilTons: Math.max(base.oilTons, 1e6) })
+      const unitId = Object.keys(world.data.groundUnits).find(id => world.data.groundUnits[id]!.navy === 'unitedStates')!
+      truk.ashore = { side: 'allies', troops: [{ unitId, men }], since: state.time, suppliesTons: 100 }
+      if (runs) state.contests.push({ side: 'japan', base: 'truk', since: state.time, runs: true } as SimState['contests'][number])
+      dayOfConvoys(state, world)
+      return state.taskForces.some(taskForce => taskForce.convoy?.to === 'truk')
+    }
+    expect(sent(20)).toBe(true)
+    expect(sent(50_000)).toBe(false)
+    expect(sent(20, true)).toBe(false)
+  })
+
+  it('that take men away from an attack ashore are no loss to it', () => {
+    const state = war()
+    const palau = baseOf(state, 'palau')
+    const men = menOf(palau.garrison)
+    palau.defence = { began: men }
+    const unit = palau.garrison[0]!
+    expect(applyCommand(state, world, 'japan', { type: 'FormTaskForce', base: 'palau', shipIds: [], name: 'Away', loading: { merchants: { 'japanese-transport': Math.ceil(unit.men / 2500) }, units: [unit.unitId] } })).toEqual({ ok: true })
+    expect(palau.defence.began).toBeCloseTo(menOf(palau.garrison))
   })
 
   it('are sent by the staff to a base that has run short, unload there, and come home', () => {
@@ -199,17 +235,24 @@ describe('a base\'s stocks', () => {
     expect(truk.suppliesTons).toBeLessThan(supplies)
   })
 
-  it('build a strip where there is a site, men and supplies, in the days its side takes', () => {
+  it('build a field where there is a site, men and supplies, in the days it takes and not before its day', () => {
+    // The day's work of `land/fields.ts` (`doc/bases-design.md`, 4.7), in place of a side's flat 30 or 60 days.
     const state = war('1942-06-08')
     const base = baseOf(state, 'guadalcanal')
-    const record = world.data.bases.guadalcanal!
-    expect(hasStrip(state, record, base)).toBe(false)
+    expect(hasStrip(base)).toBe(false)
     base.garrison.push({ unitId: 'kure-3rd-special-naval-landing-force', men: 1000 })
-    base.suppliesTons = 5000
-    for (let day = 0; day < 59; day++) dayOfSupply(state, world)
-    expect(hasStrip(state, record, base)).toBe(false)
-    for (let day = 0; day < 2; day++) dayOfSupply(state, world)
-    expect(hasStrip(state, record, base)).toBe(true)
+    base.suppliesTons = 50_000
+    const day = (date: string): void => {
+      while (state.time < timeOfDate(date)) {
+        state.time += SECONDS_PER_DAY
+        dayOfSupply(state, world)
+      }
+    }
+    state.time = timeOfDate('1942-06-09')
+    day('1942-08-19')
+    expect(hasStrip(base)).toBe(false)
+    day('1942-08-20')
+    expect(hasStrip(base)).toBe(true)
     expect(state.messages.some(message => message.kind === 'airfieldBuilt' && message.baseId === 'guadalcanal')).toBe(true)
   })
 })

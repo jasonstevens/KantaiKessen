@@ -12,6 +12,15 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "islet",
+    "fix": "recorded"
+  },
+  "unloading": {
+    "over": "beach",
+    "tonsPerDay": 1200,
+    "fix": "generated"
+  },
   "airfield": {
     "land": false,
     "seaplanes": true
@@ -86,7 +95,8 @@
   ],
   "sources": [
     "D. H. R. Spennemann, British Naval Heritage in Micronesia (Charles Sturt University, https://marshall.csu.edu.au/Marshalls/html/UKNaval/UKNaval2.html), table 1, from the Strategic Bombing Survey (1947) and Yoshimi (1947): its guns by kind.",
-    "Still from memory, with no source found: its position, the kind of port it was and its seaplane station: UNSURE."
+    "Still from memory, with no source found: its position, the kind of port it was and its seaplane station: UNSURE.",
+    "Ground: Wikipedia, \"Jaluit Atoll\" (https://en.wikipedia.org/wiki/Jaluit_Atoll), opened 22 December 2026: a coral atoll of 91 islands, 11 square kilometres in all."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water. The days its guns were in place were not found: the start of 1943 is my estimate. Machine guns under 12.7 mm and field guns are left out. The 12.7 cm guns are taken as so many twin mounts, as the table heads them; if it counts barrels, they are half as many."
 }

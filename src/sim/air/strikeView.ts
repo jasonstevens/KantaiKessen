@@ -6,6 +6,7 @@ import { SIGHT_AIRCRAFT_NMI, allWatchers } from './direction.ts'
 import { LOW_FT, levelsOf, seesLevel, stationOf } from './height.ts'
 import { flightCount } from './squadrons.ts'
 import type { AttackKind, AttackSection, Flight, MetLevel } from './types.ts'
+import type { BaseTarget } from '../land/targets.ts'
 
 /**
  * A strike, or a raid on a base, as each side sees it, for the chart to draw as it goes in (`doc/interface.md`,
@@ -85,7 +86,7 @@ export interface AttackView {
   taskForceId?: number
   contactId?: number
   /** A raid on a base: the base, where it lies, and whether the raid went for its airfield, its locks or the ships there. */
-  base?: { id: string; position: Position; what: 'airfield' | 'locks' | 'ships' }
+  base?: { id: string; position: Position; what: BaseTarget }
   sections: SectionView[]
 }
 

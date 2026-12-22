@@ -17,6 +17,15 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "islet",
+    "fix": "recorded"
+  },
+  "unloading": {
+    "over": "beach",
+    "tonsPerDay": 1200,
+    "fix": "generated"
+  },
   "airfield": {
     "land": true,
     "seaplanes": true,
@@ -160,7 +169,8 @@
     "R. D. Heinl and J. A. Crown, The Marshalls: Increasing the Tempo (USMC, 1954), pp. 21-35 (https://www.ibiblio.org/hyperwar/USMC/USMC-M-Marshalls/USMC-M-Marshalls-2.html): Roi the centre of air operations in the Marshalls; Kwajalein Island's 5,000-foot strip not yet finished in February 1944; the guns of each island.",
     "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), p. 322 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-27.html): Roi's field in American use from 13 February 1944.",
     "C. D. Melson, Condition Red: Marine Defense Battalions in World War II (Marine Corps Historical Center, 1996), pp. 4-6 and 29-32 (https://www.ibiblio.org/hyperwar/USMC/USMC-C-Defense/index.html)",
-    "Still from memory, with no source found: its oil (a round figure): UNSURE."
+    "Still from memory, with no source found: its oil (a round figure): UNSURE.",
+    "Ground: Wikipedia, \"Kwajalein Atoll\" (https://en.wikipedia.org/wiki/Kwajalein_Atoll), opened 22 December 2026: an atoll with just over 6 square miles of land."
   ],
   "notes": "The day its guns were in place was not found: December 1943 is my estimate. The strip on Kwajalein Island was unfinished when it fell; its day is my estimate of when it could take aircraft. Its guns are the typical armament of a wartime defence battalion (eight 155 mm, twelve 90 mm, nineteen 40 mm, twenty-eight 20 mm), so estimated."
 }

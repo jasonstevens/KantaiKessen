@@ -29,6 +29,7 @@ import { Alerts } from './shell/Alerts.tsx'
 import { CLEAR_SIZE_START, type ChartLayer, ChartLayers, DEFAULT_LAYERS } from './shell/ChartLayers.tsx'
 import { ForcesTree } from './shell/ForcesTree.tsx'
 import { MessageLog } from './shell/MessageLog.tsx'
+import { StaffPlans } from './panels/StaffPlans.tsx'
 import { StaffSettings } from './shell/StaffSettings.tsx'
 import { Trouble } from './shell/Trouble.tsx'
 import { type AwaitedForce, awaitedForce } from './sim/awaitedForce.ts'
@@ -71,6 +72,7 @@ export function App() {
   const [openFleetId, setOpenFleetId] = useState<number>()
   const [admiralsList, setAdmiralsList] = useState<AdmiralsList>('officers')
   const [intelligence, setIntelligence] = useState(false)
+  const [plans, setPlans] = useState(false)
   const [war, setWar] = useState(false)
   /** The sheet open on a task force's card. It outlasts the selection, so it is still open on the next task force. */
   const [sheet, setSheet] = useState<TaskForceFunction>()
@@ -223,6 +225,7 @@ export function App() {
     if (taskForceId !== undefined || baseId !== undefined || contactId !== undefined) {
       setAdmirals(false)
       setIntelligence(false)
+      setPlans(false)
       setWar(false)
       // Something chosen gives the chart the list's room; choosing from the list itself keeps it open.
       setForcesOpen(false)
@@ -270,7 +273,16 @@ export function App() {
     setAdmiralsList('fleets')
     setAdmirals(true)
     setIntelligence(false)
+    setPlans(false)
     setWar(false)
+  }
+
+  function openPlans(): void {
+    select(undefined, undefined)
+    setAdmirals(false)
+    setIntelligence(false)
+    setWar(false)
+    setPlans(!plans)
   }
 
   /** The Field Manual page about the panel open now. */
@@ -399,17 +411,20 @@ export function App() {
           select(undefined, undefined)
           setAdmirals(!admirals)
           setIntelligence(false)
+          setPlans(false)
           setWar(false)
         }}
         onIntelligence={() => {
           select(undefined, undefined)
           setAdmirals(false)
           setIntelligence(!intelligence)
+          setPlans(false)
           setWar(false)
         }}
         onWar={() => {
           select(undefined, undefined)
           setAdmirals(false)
+          setPlans(false)
           setWar(!war)
           setIntelligence(false)
         }}
@@ -437,7 +452,7 @@ export function App() {
             if (pinned) localStorage.setItem(FORCES_KEY, 'pinned')
             else localStorage.removeItem(FORCES_KEY)
           }}
-          footer={<StaffSettings side={view.side} staff={view.staff} onStaff={(what, on) => sim.send({ type: 'SetStaff', what, on })} />}
+          footer={<StaffSettings side={view.side} staff={view.staff} onStaff={(what, on) => sim.send({ type: 'SetStaff', what, on })} plans={view.plans.length} plansOpen={plans} onPlans={openPlans} />}
           onTaskForce={id => {
             select(id, undefined)
             setForcesOpen(true)
@@ -543,6 +558,7 @@ export function App() {
                   side={view.side}
                   bases={view.bases}
                   flotillas={view.flotillas.filter(flotilla => flotilla.own && flotilla.taskForceId === selected.id)}
+                  onBombard={(baseId, what, stop) => sim.send({ type: 'OrderBombardment', taskForceId: selected.id, baseId, what, ...(stop && { stop }) })}
                   onLand={baseId => sim.send({ type: 'Land', taskForceId: selected.id, base: baseId })}
                   onPatrol={patrol => sim.send({ type: 'SetPatrol', taskForceId: selected.id, patrol })}
                 />
@@ -554,6 +570,7 @@ export function App() {
                   side={view.side}
                   bases={view.bases}
                   flotillas={view.flotillas.filter(flotilla => flotilla.own && flotilla.taskForceId === selected.id)}
+                  onBombard={(baseId, what, stop) => sim.send({ type: 'OrderBombardment', taskForceId: selected.id, baseId, what, ...(stop && { stop }) })}
                   onLand={baseId => sim.send({ type: 'Land', taskForceId: selected.id, base: baseId })}
                   onPatrol={patrol => sim.send({ type: 'SetPatrol', taskForceId: selected.id, patrol })}
                 />
@@ -577,7 +594,8 @@ export function App() {
               }}
               onEnterPort={baseId => {
                 sim.send({ type: 'EnterPort', taskForceId: selected.id, base: baseId })
-                select(undefined, baseId)
+                // With cargo aboard it lies off until that is ashore, so it is still there to look at.
+                if (!selected.cargo) select(undefined, baseId)
               }}
               onJoin={intoId => {
                 sim.send({ type: 'JoinTaskForce', taskForceId: selected.id, intoId })
@@ -592,12 +610,14 @@ export function App() {
               {...(baseOnAir?.id === selectedBase.id && { openOn: 'air' as const })}
               side={view.side}
               suggestedName={suggestedName}
+              time={view.time}
               aircraftReady={baseSquadrons.length > 0 ? baseSquadrons.reduce((sum, squadron) => sum + squadron.ready, 0) : undefined}
               onClose={() => select(undefined, undefined)}
               air={<AirOperations squadrons={baseSquadrons} flights={view.flights} orders={view.airOrders} contacts={view.contacts} bases={view.bases} side={view.side} at={selectedBase.position} name={selectedBase.name} time={view.time} onCommand={sim.send} watching={watchingFlight} onWatch={id => watch({ kind: 'flight', id })} />}
               flotillas={view.flotillas.filter(flotilla => flotilla.own && flotilla.base === selectedBase.id)}
               bases={view.bases}
-              onMoveFlotilla={(flotillaId, baseId, suppliesTons) => sim.send({ type: 'MoveFlotilla', flotillaId, base: baseId, suppliesTons })}
+              onLandOrders={attack => sim.send({ type: 'SetLandOrders', base: selectedBase.id, attack })}
+              onMoveFlotilla={(flotillaId, baseId, suppliesTons, men) => sim.send({ type: 'MoveFlotilla', flotillaId, base: baseId, suppliesTons, men })}
               onRebuild={(shipId, classId) => sim.send({ type: 'Rebuild', shipId, class: classId })}
               onDeferRefit={(shipId, defer) => sim.send({ type: 'DeferRefit', shipId, defer })}
               onKeepShip={(shipId, keep) => sim.send({ type: 'KeepShip', shipId, keep })}
@@ -613,7 +633,7 @@ export function App() {
               side={view.side}
               admirals={view.admirals}
               taskForces={view.taskForces}
-              bases={view.bases.filter(base => base.side === view.side && base.port !== 'anchorage' && !base.ashore).map(base => ({ id: base.id, name: base.name.replace(/ \(.*/, '') })).sort((a, b) => a.name.localeCompare(b.name))}
+              bases={view.bases.filter(base => base.side === view.side && base.port !== 'anchorage' && (!base.ashore || base.ashore.heldOut)).map(base => ({ id: base.id, name: base.name.replace(/ \(.*/, '') })).sort((a, b) => a.name.localeCompare(b.name))}
               openId={admiralId}
               onOpen={id => {
                 setAdmiralId(id)
@@ -638,6 +658,8 @@ export function App() {
             <IntelligencePanel
               enemy={view.side === 'japan' ? 'allies' : 'japan'}
               contacts={view.contacts}
+              fleet={view.enemyFleet}
+              onJudge={(claimId, believed) => sim.send({ type: 'JudgeClaim', claimId, believed })}
               lost={view.lost}
               time={view.time}
               onContact={id => {
@@ -646,6 +668,18 @@ export function App() {
                 if (contact) goTo(contact.position)
               }}
               onClose={() => setIntelligence(false)}
+            />
+          )}
+          {plans && !selected && !selectedBase && !selectedContact && (
+            <StaffPlans
+              side={view.side}
+              plans={view.plans}
+              onRule={(planId, ruling) => sim.send({ type: 'RulePlan', planId, ruling })}
+              onBase={id => {
+                const base = view.bases.find(candidate => candidate.id === id)
+                if (base) goTo(base.marker)
+              }}
+              onClose={() => setPlans(false)}
             />
           )}
           {war && !selected && !selectedBase && !selectedContact && <WarPanel side={view.side} war={view.war} startTime={view.startTime} time={view.time} over={view.ended !== undefined} onClose={() => setWar(false)} />}
@@ -674,10 +708,10 @@ export function App() {
             onEnterPort={(message, baseId) => {
               if (message.taskForceId !== undefined) sim.send({ type: 'EnterPort', taskForceId: message.taskForceId, base: baseId })
               sim.dismissAlerts([message.id])
-              if (selected?.id === message.taskForceId) select(undefined, baseId)
+              if (selected?.id === message.taskForceId && !selected?.cargo) select(undefined, baseId)
             }}
             refusal={refusal && { reason: refusal.reason, onDismiss: () => setDismissed(refusal.count) }}
-            warning={warning && { reason: warning.reason, onDismiss: () => setDismissedWarning(warning.count) }}
+            warning={warning && { reason: warning.reason, about: warning.about, onDismiss: () => setDismissedWarning(warning.count) }}
             autosaveFailure={autosaveFailure && { reason: autosaveFailure.reason, onDismiss: () => setDismissedAutosave(autosaveFailure.count) }}
             stopped={sim.stopped ? { onLoad: () => setDialog('load') } : undefined}
             newWarFailed={sim.newWarFailed ? { onDismiss: sim.dismissNewWarFailed } : undefined}
@@ -727,6 +761,7 @@ export function App() {
             setEndSeen(view.ended?.time)
             select(undefined, undefined)
             setIntelligence(false)
+            setPlans(false)
             setWar(true)
           }}
           onNewWar={() => {

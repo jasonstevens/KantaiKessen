@@ -22,6 +22,15 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "broken",
+    "fix": "recorded"
+  },
+  "unloading": {
+    "over": "beach",
+    "tonsPerDay": 1200,
+    "fix": "generated"
+  },
   "airfield": {
     "land": true,
     "seaplanes": false,
@@ -40,7 +49,8 @@
   "sources": [
     "Position checked against Wikipedia, \"Battle of Morotai\" (https://en.wikipedia.org/wiki/Battle_of_Morotai): 2.031, 128.291, less than a mile away.",
     "R. R. Smith, The Approach to the Philippines (US Army in World War II, https://www.ibiblio.org/hyperwar/USA/USA-P-Approach/index.html), p. 491: the landing of 15 September 1944, and 4,000 feet of Wama usable on 4 October.",
-    "Still from memory, with no source found: the kind of port it was and the days it changed hands: UNSURE."
+    "Still from memory, with no source found: the kind of port it was and the days it changed hands: UNSURE.",
+    "Ground: Wikipedia, \"Battle of Morotai\" (https://en.wikipedia.org/wiki/Battle_of_Morotai), opened 22 December 2026: an interior rugged and covered in thick jungle."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water. Moved 680 metres to the nearest open water when the land mask was rebuilt from GSHHG's full-resolution coast (13 December 2026)."
 }

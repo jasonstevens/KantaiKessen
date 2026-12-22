@@ -3,6 +3,9 @@ import type { RandomState } from './core/random.ts'
 import type { AirOrder, Flight, Squadron } from './air/types.ts'
 import type { Command } from './command.ts'
 import type { GameData } from './data/schema.ts'
+import { type StaffEstimate, newEstimate } from './ai/estimate.ts'
+import type { Contest } from './ai/contest.ts'
+import type { StaffPlan } from './ai/plans.ts'
 import type { Contact } from './detect/contacts.ts'
 import type { Message } from './detect/messages.ts'
 import type { AdmiralState } from './unit/admiral.ts'
@@ -31,11 +34,13 @@ import type { LandMask } from './world/landMask.ts'
  * has been alight; 32: fleets, and the one each task force is in; 33: the hits a ship had already taken when she went
  * into action; 34: carrier battles as `doc/simulation/air.md` has them: the track a contact has made good, a strike's
  * navigation, deckloads and waves, strikes held armed and their loads, patrols' heights, air actions, scouts' lines and
- * what they hold in sight; 35: the theatre staff; 36: damage as `doc/damage-design.md` has it: machinery spaces divided
- * by a centreline bulkhead, holes above the waterline, the girder, petrol and ordnance, and salvage parties;
- * 38: a carrier force's run clear of enemy warships; 37 is another branch's); a save from another format is refused, not converted.
+ * what they hold in sight; 35: the theatre staffs' picture of the enemy and their plans; 36: damage as `doc/damage-design.md`
+ * has it: machinery spaces divided by a centreline bulkhead, holes above the waterline, the girder, petrol and ordnance, and
+ * salvage parties; 38: a carrier force's run clear of enemy warships; 39: bases as `doc/bases-design.md` has them, their
+ * guns, fields, ground and unloading, and 37 was theirs before the two were joined); a save from another format is refused,
+ * not converted.
  */
-export const STATE_FORMAT = 38
+export const STATE_FORMAT = 39
 
 /** A command as it was applied, so a war can be replayed from its seed and this log. */
 export interface LoggedCommand {
@@ -271,6 +276,8 @@ export interface ShipBattle {
   sees?: Record<string, SightKind>
   /** Her secondary guns' target, solution and when each battery can next fire (`combat/secondary.ts`). */
   secondary?: { targetId?: string; solution: number; nextFire: SimTime[] }
+  /** The last enemy ship she hit, where, and whether she was burning or stopped when last in sight (`detect/claims.ts`). */
+  struck?: { shipId: string; contactId?: number; position: Position; doneFor: boolean }
   /** When she last fired torpedoes in this action. */
   torpedoesAt?: SimTime
   /** Hurt too badly to keep her place: she steers clear of the enemy by herself. */
@@ -379,7 +386,40 @@ export interface FlotillaState {
   base?: string
   taskForceId?: number
   /** On passage on its own between two of its side's bases, with what supplies it carries. */
-  sea?: { position: Position; heading: number; speedKnots: number; route: Position[]; to: string; suppliesTons: number }
+  sea?: { position: Position; heading: number; speedKnots: number; route: Position[]; to: string; suppliesTons: number; /** Men it carries, and the base they left: craft that land them on an enemy's go back there. */ troops?: Troops[]; from?: string }
+}
+
+/** How one side's men on a base being fought for are fighting (`ai/ashore.ts`). */
+export interface LandForce {
+  /** They are attacking; else they hold where they are, dug in. */
+  attacks?: boolean
+  /** The men the attack began with, or has been built up to. */
+  began?: number
+  /** When they last went over to holding. */
+  heldSince?: SimTime
+  /** The player's order; unset, the staff decides. */
+  ordered?: boolean
+}
+
+/** What has happened to one entry of a base's guns (`land/guns.ts`). */
+export interface BatteryState {
+  /** Which entry of the base's `guns`. */
+  entry: number
+  /** Mounts destroyed. */
+  lost: number
+  /** Mounts knocked out, each by when it is back in action. */
+  out: SimTime[]
+  /** Rounds left a barrel, for a gun that fires on ships; unset, it has them all. */
+  rounds?: number
+}
+
+/** A field of a base as the war has it (`land/fields.ts`). */
+export interface FieldState {
+  /** Its name in the base's `airfield.fields`, or the base's own for one the record doesn't name. */
+  name: string
+  /** Days of work done on it. */
+  work: number
+  open: boolean
 }
 
 /** A base as the war has it: who holds it now, and what it has. */
@@ -393,11 +433,23 @@ export interface BaseState {
   shipping: Record<string, number>
   garrison: Troops[]
   /** The enemy's troops ashore and fighting for it, since they first landed. */
-  ashore?: { side: Side; troops: Troops[]; since: SimTime; suppliesTons: number }
-  /** How far a strip being built there has got, 0 to 1. */
-  building?: number
-  /** Whether it has a strip for land aircraft, where that differs from what it had when the war opened: one built since. */
-  strip?: boolean
+  ashore?: LandForce & { side: Side; troops: Troops[]; since: SimTime; suppliesTons: number; /** The staff has given them up and means to bring them away. */ takeOff?: boolean; /** They held the base and fell back from it when it was lost. */ fellBack?: true }
+  /** How its garrison is fighting them. */
+  defence?: LandForce
+  /** Its fields for land aircraft, in use or to be built (`land/fields.ts`). */
+  fields?: FieldState[]
+  /** What has happened to its guns: only those hit, or that have fired on ships. */
+  batteries?: BatteryState[]
+  /** What its aircraft have drawn from its stores in about a week, in tons (`logistics/supply.ts`). */
+  flownTons?: number
+  /** The fire that has fallen on each side's men here since the last day's fight, in bombers that bomb well (`land/targets.ts`). */
+  fire?: Partial<Record<Side, number>>
+  /** When its guns last fired on each task force, by id: the two are told once an action (`combat/shore.ts`). */
+  firedOn?: Record<number, SimTime>
+  /** When each side last lost it: the guns it had there went with it. */
+  lostAt?: Partial<Record<Side, SimTime>>
+  /** Since when a convoy for it has waited for an escort (`logistics/convoy.ts`). */
+  convoyWaits?: SimTime
   /** How badly its airfield is cratered, 0 to 1; land aircraft can't fly from it past a half. */
   airfieldDamage?: number
   /** When its airfield was last bombed; unset until it first is. */
@@ -435,6 +487,12 @@ export interface SimState {
   fleets: FleetState[]
   /** What each side knows of the other's task forces. */
   contacts: Contact[]
+  /** What each side's staff believes of the enemy (`ai/estimate.ts`). */
+  estimates: Record<Side, StaffEstimate>
+  /** The bases being fought over, as each side's staff sees it, by side and then base (`ai/contest.ts`). */
+  contests: Contest[]
+  /** What each side's staff intends, holds back from or has ordered (`ai/plans.ts`). */
+  plans: StaffPlan[]
   /** What each side has been told, the oldest first. */
   messages: Message[]
   /** Set when the war is over, with the side beaten outright if one was. The clock stops there. */
@@ -454,7 +512,7 @@ export interface SimState {
   smoke: SmokePuff[]
   flotillas: FlotillaState[]
   /** What the human side's staff runs for it; the other side's staff runs everything. */
-  staff: { convoys: boolean; operations: boolean; submarines: boolean }
+  staff: { airMoves: boolean; convoys: boolean; operations: boolean; submarines: boolean; troopMoves: boolean }
   /** Aircraft with crews each side has waiting to join its squadrons. */
   airPool: Record<Side, number>
   /** When each side's staff last sent its carriers on a raid. */
@@ -474,6 +532,8 @@ export interface SimState {
   /** The local day on which each home last flew its morning search or its raid, by its key. */
   airDays: Record<string, number>
   log: LoggedCommand[]
+  /** The bases with guns that fire on ships and an enemy force near enough to come within reach in the hour (`combat/shore.ts`). */
+  shoreWatch?: string[]
   /** The tropical storms each side has been told of, by id (`combat/heavyWeather.ts`), while they last. */
   typhoonsTold?: Record<Side, string[]>
 }
@@ -486,5 +546,5 @@ export interface World {
 
 /** A new war with nothing in it yet. */
 export function createState(seed: number, startTime: SimTime): SimState {
-  return { format: STATE_FORMAT, seed, startTime, time: startTime, nextId: 1, random: {}, taskForces: [], ships: [], bases: [], admirals: [], fleets: [], contacts: [], messages: [], engagements: [], brokenOff: {}, salvos: [], torpedoes: [], effects: [], starShells: [], smoke: [], flotillas: [], staff: { convoys: true, operations: false, submarines: true }, airPool: { allies: 0, japan: 0 }, lastRaid: { allies: 0, japan: 0 }, squadrons: [], flights: [], airActions: [], airOrders: [], airDays: {}, log: [] }
+  return { format: STATE_FORMAT, seed, startTime, time: startTime, nextId: 1, random: {}, taskForces: [], ships: [], bases: [], admirals: [], fleets: [], contacts: [], estimates: { allies: newEstimate(), japan: newEstimate() }, contests: [], plans: [], messages: [], engagements: [], brokenOff: {}, salvos: [], torpedoes: [], effects: [], starShells: [], smoke: [], flotillas: [], staff: { airMoves: false, convoys: true, operations: false, submarines: true, troopMoves: false }, airPool: { allies: 0, japan: 0 }, lastRaid: { allies: 0, japan: 0 }, squadrons: [], flights: [], airActions: [], airOrders: [], airDays: {}, log: [] }
 }

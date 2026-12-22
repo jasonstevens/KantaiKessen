@@ -12,6 +12,15 @@
     }
   ],
   "port": "harbour",
+  "ground": {
+    "kind": "broken",
+    "fix": "generated"
+  },
+  "unloading": {
+    "over": "lighters",
+    "tonsPerDay": 2500,
+    "fix": "generated"
+  },
   "suppliesPerDay": 4000,
   "sources": [
     "Position checked against Wikipedia, \"Moji-ku\" (https://en.wikipedia.org/wiki/Moji-ku): 33.941, 130.960, 3 nautical miles away.",

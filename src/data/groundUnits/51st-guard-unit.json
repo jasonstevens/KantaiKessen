@@ -15,5 +15,6 @@
   ],
   "sources": [
     "L. Niehorster, World War II Armed Forces: Orders of Battle, the 3rd, 5th and 6th Base Forces and guard units of the 4th Fleet, December 1941 (http://www.niehorster.org/014_japan/41-12-08_navy/fleet_04/04-fleet_3-bf.html): 398 men"
-  ]
+  ],
+  "notes": "178 of them open the war at sea for Makin (`scenarios/1941-12-08/japan.json`; combinedfleet.com, Okinoshima_t.htm)."
 }

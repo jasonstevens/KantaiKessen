@@ -12,6 +12,15 @@
     }
   ],
   "port": "fleetBase",
+  "ground": {
+    "kind": "broken",
+    "fix": "generated"
+  },
+  "unloading": {
+    "over": "wharves",
+    "tonsPerDay": 10000,
+    "fix": "generated"
+  },
   "channel": [
     {
       "lat": 35.6,

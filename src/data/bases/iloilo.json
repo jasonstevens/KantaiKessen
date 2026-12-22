@@ -22,6 +22,15 @@
     }
   ],
   "port": "harbour",
+  "ground": {
+    "kind": "broken",
+    "fix": "generated"
+  },
+  "unloading": {
+    "over": "lighters",
+    "tonsPerDay": 2500,
+    "fix": "generated"
+  },
   "airfield": {
     "land": true,
     "seaplanes": false

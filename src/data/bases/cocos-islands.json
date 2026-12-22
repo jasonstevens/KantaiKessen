@@ -12,6 +12,15 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "islet",
+    "fix": "recorded"
+  },
+  "unloading": {
+    "over": "beach",
+    "tonsPerDay": 1200,
+    "fix": "generated"
+  },
   "airfield": {
     "land": false,
     "seaplanes": true
@@ -19,7 +28,8 @@
   "sources": [
     "Position checked against Wikipedia, \"Cocos (Keeling) Islands\" (https://en.wikipedia.org/wiki/Cocos_(Keeling)_Islands): -12.117, 96.895, 1 nautical mile away.",
     "Wikipedia, \"Cocos (Keeling) Islands Airport\" (https://en.wikipedia.org/wiki/Cocos_(Keeling)_Islands_Airport): no airfield until the Royal Engineers built one in 1945.",
-    "Still from memory, with no source found: the kind of port it was and its seaplane station: UNSURE."
+    "Still from memory, with no source found: the kind of port it was and its seaplane station: UNSURE.",
+    "Ground: Wikipedia, \"Cocos (Keeling) Islands\" (https://en.wikipedia.org/wiki/Cocos_(Keeling)_Islands), opened 22 December 2026: two flat, low-lying coral atolls, 14 square kilometres, 5 metres at the highest."
   ],
   "notes": "No source opened counts its guns."
 }

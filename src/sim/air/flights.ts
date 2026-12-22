@@ -1,6 +1,7 @@
 import { shipRecord } from '../data/ships.ts'
 import { type Estimate, tell } from '../detect/messages.ts'
 import { classOf } from '../logistics/fuel.ts'
+import { roomLeft } from '../land/fields.ts'
 import type { Aircraft, AircraftRole, Experience, ShipType } from '../data/schema.ts'
 import type { SimState, World } from '../state.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
@@ -13,9 +14,10 @@ import { deckPace, deckload } from './wind.ts'
 import { ATTACK_NMI, approach, beginAttack, beginBaseAttack, stepAttack } from './strike.ts'
 import { LOW_PATROL_FT } from './height.ts'
 import { practiceFor } from './practice.ts'
-import { type HomeInfo, available, cannotOperate, chance, flightCount, fromWater, homeFields, homeInfo, homeKey, isAirborne, lose, partsOf, squadronOf, torpedoesRunning } from './squadrons.ts'
+import { type HomeInfo, available, cannotOperate, chance, flightCount, fromWater, homeFields, homeInfo, homeKey, isAirborne, lose, partsOf, squadronOf, tended, torpedoesRunning } from './squadrons.ts'
 import type { StrikePace } from './aim.ts'
 import type { AirMission, Flight, FlightPart, FlightTarget, Home, Load } from './types.ts'
+import { drawSortie, sortieTons } from '../logistics/supply.ts'
 
 /** A lift brings one aircraft up, or strikes one below, in this long. */
 const LIFT_SECONDS = 45
@@ -206,6 +208,7 @@ export function planFlight(state: SimState, world: World, side: Side, plan: Flig
   let knots = Infinity
   let radius = Infinity
   let diving = false
+  let landing = 0
   for (const part of parts) {
     const squadron = squadronOf(state, part.squadronId)
     const aircraft = squadron && world.data.aircraft[squadron.aircraft]
@@ -214,7 +217,7 @@ export function planFlight(state: SimState, world: World, side: Side, plan: Flig
     home = squadron.home
     info ??= homeInfo(state, world, home)
     if (!info) return 'Its ship or base is not in the theatre.'
-    const why = cannotOperate(state, world, info, aircraft)
+    const why = cannotOperate(state, world, info, aircraft, false, false, to !== undefined)
     if (why) return why
     if (!Number.isInteger(part.count) || part.count > available(state, squadron)) return `${squadron.name} has not that many aircraft ready.`
     if (plan.mission === 'cap' && aircraft.role !== 'fighter' && !(plan.low && aircraft.role === 'diveBomber')) return 'Only fighters fly a combat air patrol.'
@@ -222,6 +225,7 @@ export function planFlight(state: SimState, world: World, side: Side, plan: Flig
       if (to.kind === 'catapult') return 'A ship with catapults takes only her own aircraft.'
       const there = cannotOperate(state, world, to, aircraft, true)
       if (there) return there
+      if (to.kind === 'base' && !fromWater(aircraft)) landing += part.count
     }
     if ((plan.mission === 'strike' || plan.mission === 'baseAttack') && aircraft.role !== 'fighter' && !aircraft.bombs && !aircraft.torpedo) return `${squadron.name}'s aircraft carry no bombs or torpedoes.`
     diving ||= aircraft.role === 'diveBomber'
@@ -230,6 +234,7 @@ export function planFlight(state: SimState, world: World, side: Side, plan: Flig
     radius = Math.min(radius, aircraft.radiusNmi)
   }
   if (!home || !info) return 'No aircraft were chosen.'
+  if (landing > 0 && to?.kind === 'base' && landing > roomLeft(state, world, to.base)) return 'The fields there are full.'
   if (plan.target && distanceNmi(info.position, plan.target.position) > radius) return 'The target is beyond their radius.'
   if (plan.search && (plan.search.rangeNmi > radius * 1.2 || plan.search.rangeNmi < 10)) return 'The search is further than they can fly and return.'
   if (plan.search && parts.length !== 1) return 'A search is flown by one squadron.'
@@ -589,7 +594,7 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
   const landing = isAirborne(flight) || flight.phase === 'landing'
   const working = flight.phase !== 'outbound' && flight.phase !== 'onStation' && flight.phase !== 'formingUp' && flight.phase !== 'attacking'
   const types = working ? partsOf(state, world, flight).map(part => part.aircraft) : []
-  const blocked = info ? types.map(aircraft => cannotOperate(state, world, info, aircraft, landing)).find(why => why !== undefined) : 'gone'
+  const blocked = info ? types.map(aircraft => cannotOperate(state, world, info, aircraft, landing, flight.phase === 'launching', flight.transferTo !== undefined)).find(why => why !== undefined) : 'gone'
 
   if (!isAirborne(flight) && flight.phase !== 'landing') {
     // Still aboard or on the field: nothing moves while the home can't work aircraft.
@@ -619,6 +624,10 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
         flight.phase = 'spotting'
       } else {
         flight.phase = 'launching'
+        if (info.kind === 'base') {
+          const drawing = partsOf(state, world, flight).filter(part => !fromWater(part.aircraft) || !tended(state, world, info.base.id, info.side))
+          drawSortie(info.base, drawing.reduce((sum, part) => sum + part.count * sortieTons(world.data, part.aircraft, flight.armed === true), 0))
+        }
       }
       flight.moved = 0
       return

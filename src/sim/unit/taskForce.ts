@@ -1,3 +1,4 @@
+import type { Bombardment } from '../combat/bombard.ts'
 import type { SimTime } from '../core/clock.ts'
 import { type Position, bearingDegrees, destination, distanceNmi } from '../world/geometry.ts'
 import { type LandMask, segmentIsClear } from '../world/landMask.ts'
@@ -75,8 +76,12 @@ export interface ForceBattle {
  * name order.
  */
 export type Mission =
+  /** Heavy ships sent to shell an enemy field by night: `arrive` when they are to be there, `fired` once they have. */
+  | { kind: 'bombard'; base: string; home: string; arrive: number; fired?: true; sailed?: number }
+  /** Warships lying off a base by night to meet what comes, on the bearing it is expected from; `sailed` is what the force was worth at the start. */
+  | { kind: 'barrier'; base: string; home: string; until: number; bearing?: number; sailed?: number }
   /** `timed`: the staff is timing its approach to arrive by night or by day, as its admiral inclines (`doc/admirals.md`). */
-  | { kind: 'cover'; base: string; home: string; until: number; timed?: 'day' | 'night' }
+  | { kind: 'cover'; base: string; home: string; until: number; timed?: 'day' | 'night'; bearing?: number; sailed?: number }
   /** Warships on their way to join a landing force that sailed without any. */
   | { kind: 'escort'; taskForceId: number; home: string }
   /** An oiler sent to a force stopped for want of fuel, and when she sailed. */
@@ -84,12 +89,19 @@ export type Mission =
   /** Carriers after the enemy's: those of a contact, or whatever comes against a base of their side's. */
   | { kind: 'hunt'; contactId?: number; base?: string; home: string; until?: number }
   | { kind: 'intercept'; contactId: number; home: string }
-  | { kind: 'invade'; base: string; home: string }
+  /** `dawn`: timed to be there at first light after a bombardment, and turned back where the field isn't believed out. */
+  | { kind: 'invade'; base: string; home: string; dawn?: number }
   /** Ships leaving the theatre by the chart's edge: steaming there, and gone when they reach it. */
   | { kind: 'leave'; at: Position; by: string }
   | { kind: 'raid'; base: string; home: string; until?: number; struck?: number; stay?: number }
-  | { kind: 'reinforce'; base: string; home: string; timed?: 'day' | 'night' }
+  /** Men or stores for a base of the side's; `arrive`: when it was to be there as it sailed, which it was weighed for. */
+  | { kind: 'reinforce'; base: string; home: string; arrive?: number; timed?: 'day' | 'night'; dawn?: number }
   | { kind: 'retire'; base: string }
+  /**
+   * Warships taking men and stores to a base by night and gone by day (`ai/runs.ts`): `drums` throws the stores over the
+   * side and does not stop, `off` brings men away. `there`: when it came; `met`: the enemy was near; `back`: on its way home.
+   */
+  | { kind: 'run'; base: string; home: string; drums?: true; off?: true; there?: number; met?: true; back?: true; sailed?: number }
 
 export interface TaskForce {
   id: number
@@ -132,6 +144,12 @@ export interface TaskForce {
   submerged?: boolean
   /** Troops it has been ordered to land at an enemy base. */
   landing?: { base: string }
+  /** When it last put men or stores ashore on a beach the enemy's guns there don't cover (`combat/shore.ts`). */
+  offBeach?: number
+  /** Lying off one of its own side's ports while its cargo goes ashore (`logistics/unloading.ts`), and whether it goes in once it is empty. */
+  unloading?: { base: string; enters?: true }
+  /** Bombarding the field at an enemy base it lies off (`combat/bombard.ts`). */
+  bombarding?: Bombardment
   /** Run by the staff, not the player. */
   staff?: boolean
   /** What the staff has it doing. */

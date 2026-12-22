@@ -4,6 +4,7 @@ import { tell } from '../detect/messages.ts'
 import type { ShipState, SimState, World } from '../state.ts'
 import { addAirGroup, addFloatplanesTo } from '../war/scenario.ts'
 import { fillMagazines } from './supply.ts'
+import { pressed } from '../land/targets.ts'
 
 /**
  * Rebuilds (`doc/simulation/logistics.md`, "Rebuilds as an order"). A ship's record lists the classes she could be
@@ -64,7 +65,7 @@ export function cannotRebuild(state: SimState, data: GameData, ship: ShipState, 
   if (ship.taskForceId !== undefined || ship.base === undefined) return 'She must be lying in port.'
   if (!line.yards.includes(ship.base)) return `It can be done only at ${line.yards.map(id => data.bases[id]?.name ?? id).join(' or ')}.`
   const base = state.bases.find(each => each.id === ship.base)
-  if (!base || base.side !== ship.side || base.ashore) return 'The yard is not hers to use.'
+  if (!base || base.side !== ship.side || pressed(data, base)) return 'The yard is not hers to use.'
   return undefined
 }
 

@@ -12,6 +12,15 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "open",
+    "fix": "recorded"
+  },
+  "unloading": {
+    "over": "beach",
+    "tonsPerDay": 1200,
+    "fix": "generated"
+  },
   "airfield": {
     "land": true,
     "seaplanes": false,
@@ -54,7 +63,8 @@
     "Position checked against Wikipedia, \"Amchitka Air Force Base\" (https://en.wikipedia.org/wiki/Amchitka_Air_Force_Base): 51.377, 179.259, 2 nautical miles away.",
     "M. A. Berhow, Modern American Seacoast Defenses: A List of Military Reservations and Concrete Gun Batteries 1890-1950 (Coast Defense Study Group, revised 5 September 2026, https://cdsg.org/wp-content/uploads/2026/09/CDList12.pdf): its guns, with no years given.",
     "W. F. Craven and J. L. Cate, The Army Air Forces in World War II, vol. 4 (https://www.ibiblio.org/hyperwar/AAF/IV/index.html), p. 376, and S. Conn, R. C. Engelman and B. Fairchild, Guarding the United States and Its Outposts (US Army in World War II), p. 276 (https://www.ibiblio.org/hyperwar/USA/USA-WH-Guard/USA-WH-Guard-10.html): its fighter strip first used on 16 February 1943.",
-    "Still from memory, with no source found: the kind of port it was: UNSURE."
+    "Still from memory, with no source found: the kind of port it was: UNSURE.",
+    "Ground: Wikipedia, \"Amchitka\" (https://en.wikipedia.org/wiki/Amchitka), opened 22 December 2026: its eastern part a lowland plateau with gently rolling hills."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water. The guns' day is my estimate. No count of its anti-aircraft guns was found."
 }

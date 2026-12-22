@@ -10,6 +10,7 @@ import { FUELLING_KNOTS, fuelsUnderWay, oilerOf } from './atSea.ts'
 import { formTaskForce, sailTo } from './convoy.ts'
 import { classOf, maxSpeedKnots, shipsById } from './fuel.ts'
 import { canMake, fastestToMake, isOilerForce } from './reach.ts'
+import { pressed } from '../land/targets.ts'
 
 /**
  * A rendezvous for oil (`doc/simulation/logistics.md`, "Fuel at sea"): an oiler force sent to a point to wait, or a
@@ -50,7 +51,7 @@ function reachable(state: SimState, world: World, taskForce: TaskForce, at: Posi
 
 /** A side's base that could send an oiler, loaded: its oil, and an oiler of the fleet or a tanker lying there. */
 function oilerAt(state: SimState, world: World, side: TaskForce['side'], baseId: string): { shipIds: string[]; tanker?: string } | undefined {
-  const base = state.bases.find(each => each.id === baseId && each.side === side && !each.ashore)
+  const base = state.bases.find(each => each.id === baseId && each.side === side && !pressed(world.data, each))
   if (!base || base.oilTons < BASE_OIL_TONS) return undefined
   const oiler = state.ships.find(ship => ship.base === baseId && ship.side === side && !ship.laidUp && !ship.sunk && !ship.elsewhere && classOf(world.data, ship.id)?.type === 'oiler')
   if (oiler) return { shipIds: [oiler.id] }

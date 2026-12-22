@@ -1,0 +1,11 @@
+{
+  "name": "Tractors of the 4th Marine Division",
+  "navy": "unitedStates",
+  "craft": "lvt",
+  "count": 280,
+  "base": "san-diego",
+  "from": "1944-01-05",
+  "sources": [
+    "P. A. Crowl and E. G. Love, Seizure of the Gilberts and Marshalls (U.S. Army in World War II, 1955), chapter 12 (https://www.ibiblio.org/hyperwar/USA/USA-P-Gilberts/USA-P-Gilberts-12.html), opened 22 December 2026: 280 amphibian tractors taken to Roi-Namur; the base and the day are mine."
+  ]
+}

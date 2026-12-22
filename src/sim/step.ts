@@ -1,6 +1,10 @@
 import { dayOfWar } from './war/score.ts'
+import { dayOfOrdersAshore } from './ai/ashore.ts'
+import { hourOfContest } from './ai/contest.ts'
+import { dayOfEstimates, hourOfEstimates } from './ai/estimate.ts'
 import { keepClear } from './ai/keepClear.ts'
-import { dayOfTheatre, hourOfMissions, hourOfStaffFuel } from './ai/theatre.ts'
+import { hourOfSquadrons } from './ai/squadrons.ts'
+import { dayOfTheatre, hourOfMissions, hourOfStaffFuel, staffRunsOperations } from './ai/theatre.ts'
 import { hourOfTyphoonAvoidance } from './ai/weatherAvoid.ts'
 import { speedMade } from './air/advance.ts'
 import { airActionStep, underAirAttack } from './air/action.ts'
@@ -14,10 +18,12 @@ import { HEAVY_WEATHER_SECONDS, heavyWeatherStep, hourOfTyphoons } from './comba
 import { dayOfPatrols, hourOfPatrols, hourOfSubmarines, submergedKnots } from './combat/submarine.ts'
 import { DETECT_EVERY_SECONDS, detect } from './detect/contacts.ts'
 import { tell } from './detect/messages.ts'
-import { dayOfLand, hourOfLandings } from './land/invasion.ts'
+import { hourOfBombardments } from './combat/bombard.ts'
+import { hourOfShoreWatch, minuteOfShore } from './combat/shore.ts'
+import { dayOfLand, hourOfLandings, hourOfSupport } from './land/invasion.ts'
 import { hourOfCanal } from './logistics/canal.ts'
 import { hourOfAtSea } from './logistics/atSea.ts'
-import { dayOfConvoys, hourOfConvoys } from './logistics/convoy.ts'
+import { dayOfConvoys, hourOfConvoys, hourOfUnloading } from './logistics/convoy.ts'
 import { hourOfDryShips } from './logistics/dryShip.ts'
 import { hourOfFlotillas, moveFlotillas } from './logistics/flotilla.ts'
 import { hourOfFuel } from './logistics/fuel.ts'
@@ -55,7 +61,8 @@ function theatre(state: SimState, world: World): void {
   // Those under air attack are moved ship by ship too (`air/action.ts`).
   const engaged = new Set([...state.engagements.flatMap(engagement => engagement.taskForceIds), ...underAirAttack(state)])
   for (const taskForce of state.taskForces) {
-    if (engaged.has(taskForce.id) || taskForce.outOfFuel) continue
+    // One whose action is just over is still off its route until it has found its way back to it (`updateEngagements`).
+    if (engaged.has(taskForce.id) || taskForce.battle || taskForce.outOfFuel) continue
     // Into the wind for its carriers (`air/wind.ts`), or clear of enemy warships (`ai/keepClear.ts`): its route waits.
     if (taskForce.intoWind || taskForce.keepingClear) {
       sailOffRoute(taskForce, THEATRE_TICK_SECONDS)
@@ -70,6 +77,7 @@ function theatre(state: SimState, world: World): void {
   moveFlotillas(state, world, THEATRE_TICK_SECONDS)
   airStep(state, world, THEATRE_TICK_SECONDS)
   if (state.time % DETECT_EVERY_SECONDS === 0) detect(state, world)
+  minuteOfShore(state, world)
   if (state.time % DISABLED_EVERY_SECONDS === 0) disabledShips(state, world)
   if (state.time % HEAVY_WEATHER_SECONDS === 0) heavyWeatherStep(state, world)
   if (state.time % 3600 === 0) {
@@ -80,24 +88,33 @@ function theatre(state: SimState, world: World): void {
     hourOfFuel(state, world.data)
     hourOfAtSea(state, world)
     hourOfPort(state, world.data)
+    hourOfUnloading(state, world)
     hourOfConvoys(state, world)
+    hourOfShoreWatch(state, world)
     hourOfSubmarines(state, world)
     hourOfPatrols(state, world)
+    hourOfEstimates(state, world)
     hourOfLandings(state, world)
+    hourOfBombardments(state, world)
+    hourOfSupport(state, world)
     hourOfFlotillas(state, world)
     hourOfAdmirals(state, world)
     hourOfFleets(state, world)
     hourOfFleetStaff(state, world)
+    hourOfContest(state, world)
     hourOfMissions(state, world)
     hourOfRendezvous(state, world)
     hourOfStaffFuel(state, world)
+    hourOfSquadrons(state, world)
     hourOfDryShips(state, world)
     hourOfFuelWatch(state, world)
     hourOfTyphoonAvoidance(state, world)
     hourOfTyphoons(state, world)
     if (state.time % SECONDS_PER_DAY === 0) {
       dayOfSupply(state, world)
+      dayOfOrdersAshore(state, world)
       dayOfLand(state, world)
+      dayOfEstimates(state, world)
       dayOfConvoys(state, world)
       dayOfPatrols(state, world)
       dayOfRebuilds(state, world)
@@ -111,10 +128,25 @@ function theatre(state: SimState, world: World): void {
   updateEngagements(state, world)
 }
 
+/**
+ * The staff's day as the war opens, so that what is due on the opening day is ordered on it and not a day later. Its
+ * orders only: supplies, arrivals, repairs and the fighting ashore count a day once it has passed.
+ */
+function openingDay(state: SimState, world: World): void {
+  // A force at sea with its orders is its staff's; the player's carries its orders out too, until they give it others.
+  for (const taskForce of state.taskForces) if (taskForce.mission && staffRunsOperations(state, taskForce.side)) taskForce.staff = true
+  dayOfEstimates(state, world, false)
+  dayOfConvoys(state, world)
+  dayOfPatrols(state, world)
+  dayOfAdmirals(state, world)
+  dayOfTheatre(state, world)
+}
+
 /** Advances the war by one tick: a second while ships are close enough to fight, a theatre tick otherwise. */
 export function tick(state: SimState, world: World): void {
   // The war is over: nothing moves.
   if (state.ended) return
+  if (state.scenario !== undefined && state.time === state.startTime) openingDay(state, world)
   syncRebuilds(state, world)
   airActionStep(state, world)
   if (state.hot) {

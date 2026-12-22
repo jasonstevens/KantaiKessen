@@ -1,18 +1,24 @@
+import { fitShips, sparing } from '../ai/theatre.ts'
 import { strikeBelow } from '../air/flights.ts'
-import type { Base } from '../data/schema.ts'
+import { FAST_STORES_TONS, carries, hasHold, liftOf } from '../data/lift.ts'
+import { holderNavy } from '../data/ports.ts'
+import type { Base, ShipClass, ShipType, ShippingPractice } from '../data/schema.ts'
 import { isUnnamed, unnamedClass, unnamedId } from '../data/ships.ts'
 import { tell } from '../detect/messages.ts'
 import type { BaseState, ShipState, SimState, World } from '../state.ts'
 import { fleetInPort, formedInFleet } from '../unit/fleet.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
-import { type Position, bearingDegrees, distanceNmi } from '../world/geometry.ts'
+import { type Position, bearingDegrees, distanceNmi, interpolate } from '../world/geometry.ts'
 import { findRoute } from '../world/pathfinding.ts'
 import { FUEL_AT_SEA_BELOW, FUELLING_KNOTS, OIL_ENOUGH_TONS, fuelsUnderWay } from './atSea.ts'
 import { PORT_FUELLING_TONS_PER_HOUR, classOf, isDry, maxSpeedKnots, rangeNmi, shipsById, towingKnots } from './fuel.ts'
-import { capacityOf, carries, dock, joinCargo, menOf, settleCargo, unload } from './supply.ts'
+import { type Way, safestWay, sailSafely, shippingPracticeFor, wayAbout } from './routing.ts'
+import { type HourLeft, hasCargo, hourAt, hoursToUnload, unloadHour } from './unloading.ts'
+import { OFF_BASE_NMI, capacityOf, keptFor, dock, joinCargo, menOf, settleCargo, unload } from './supply.ts'
 import { shipRecord } from '../data/ships.ts'
 import { heldByDisabled } from '../combat/disabled.ts'
 import { markSubmarines } from '../combat/submarine.ts'
+import { foughtFor, pressed } from '../land/targets.ts'
 
 /**
  * Task forces as they leave and enter port with merchant ships and cargo, and the convoys each side's staff runs
@@ -113,7 +119,7 @@ export function formTaskForce(state: SimState, world: World, side: Side, baseId:
   const units = (loading.units ?? []).map(unitId => base.garrison.find(each => each.unitId === unitId))
   if (units.some(unit => !unit)) return 'Those troops are not all at that base.'
   if (new Set(units).size !== units.length || new Set(flotillas).size !== flotillas.length) return 'The same troops or flotilla were named twice.'
-  if (base.ashore && units.length > 0) return 'Troops can\'t be taken off while the enemy is ashore.'
+  if (pressed(world.data, base) && units.length > 0) return 'Troops can\'t be taken off while the enemy is ashore.'
 
   const all = [...ships]
   for (const [classId, count] of merchants) {
@@ -121,13 +127,8 @@ export function formTaskForce(state: SimState, world: World, side: Side, baseId:
     if (!shipClass) return 'Those ships are not all known.'
     for (let each = 0; each < count; each++) all.push({ id: unnamedId(classId, state.nextId++), side, fuelTons: shipClass.fuel.tons, base: baseId })
   }
-  const capacity = { oilTons: 0, suppliesTons: 0, troops: 0 }
-  for (const ship of all) {
-    const each = carries(classOf(world.data, ship.id) ?? (world.data.classes[unnamedClass(ship.id)] as NonNullable<ReturnType<typeof classOf>>))
-    capacity.oilTons += each.oilTons
-    capacity.suppliesTons += each.suppliesTons
-    capacity.troops += each.troops
-  }
+  const classOfEach = (ship: ShipState): ShipClass => classOf(world.data, ship.id) ?? (world.data.classes[unnamedClass(ship.id)] as ShipClass)
+  const capacity = liftOf(all.map(classOfEach))
   const men = menOf(units.map(unit => unit as NonNullable<typeof unit>))
   if (men > capacity.troops) return `There is room for ${capacity.troops} men, and those troops are ${men}.`
   const want = { oilTons: Math.max(0, loading.oilTons ?? 0), suppliesTons: Math.max(0, loading.suppliesTons ?? 0) }
@@ -142,8 +143,19 @@ export function formTaskForce(state: SimState, world: World, side: Side, baseId:
   if (oilTons > 0 || suppliesTons > 0 || men > 0) {
     base.oilTons -= oilTons
     base.suppliesTons -= suppliesTons
+    // What an attack ashore began with is less those taken away from it: they are no loss.
+    if (base.defence?.began !== undefined) base.defence.began *= 1 - men / Math.max(1, menOf(base.garrison))
     base.garrison = base.garrison.filter(each => !units.includes(each))
     taskForce.cargo = { oilTons, suppliesTons, troops: units.map(unit => ({ ...(unit as NonNullable<typeof unit>) })), capacity }
+  }
+  // Warships that carry stores land their torpedo reloads to make room; port gives them back (`fillMagazines`).
+  let deck = all.some(ship => hasHold(classOfEach(ship))) ? 0 : suppliesTons
+  for (const ship of all) {
+    const shipClass = classOfEach(ship)
+    const takes = (FAST_STORES_TONS as Partial<Record<ShipType, number>>)[shipClass.type] ?? 0
+    if (deck <= 0 || takes === 0) continue
+    deck -= takes
+    ship.reloads = shipClass.torpedoes.map(() => 0)
   }
   for (const flotilla of flotillas) {
     if (!flotilla) continue
@@ -153,8 +165,43 @@ export function formTaskForce(state: SimState, world: World, side: Side, baseId:
   return taskForce
 }
 
-/** A task force enters a port of its side's: its cargo goes ashore, its merchant ships join those lying there, and its damaged ships are taken in hand. */
+/**
+ * A task force makes for the inside of a port of its side's. With men or cargo aboard it first lies off while they go
+ * ashore (`unloading.ts`), and goes in when it is empty; with none it goes in at once.
+ */
 export function enterPort(state: SimState, world: World, taskForce: TaskForce, base: BaseState): void {
+  settleCargo(state, world.data, taskForce)
+  if (!hasCargo(taskForce)) berth(state, world, taskForce, base)
+  else if (taskForce.unloading?.base !== base.id || !taskForce.unloading.enters) {
+    taskForce.unloading = { base: base.id, enters: true }
+    taskForce.route = []
+  }
+}
+
+/** Once an hour: the forces lying off each port share what it can put ashore in the hour, in the order they were formed; one that is empty goes in, if it was to. */
+export function hourOfUnloading(state: SimState, world: World): void {
+  const left = new Map<string, HourLeft>()
+  for (const taskForce of [...state.taskForces].sort((a, b) => a.id - b.id)) {
+    const unloading = taskForce.unloading
+    if (!unloading) continue
+    const base = state.bases.find(each => each.id === unloading.base)
+    const record = world.data.bases[unloading.base]
+    // The port has fallen, or the force has gone or been sent from it.
+    if (!base || !record || base.side !== taskForce.side || taskForce.route.length > 0 || distanceNmi(taskForce.position, record.position) > OFF_BASE_NMI) {
+      delete taskForce.unloading
+      continue
+    }
+    if (inBattle(state, taskForce.id)) continue
+    const hour = left.get(base.id) ?? hourAt(record)
+    left.set(base.id, hour)
+    if (!unloadHour(state, world, taskForce, base, hour)) continue
+    delete taskForce.unloading
+    if (unloading.enters) berth(state, world, taskForce, base)
+  }
+}
+
+/** A task force ties up in a port of its side's: anything still aboard is ashore, its merchant ships join those lying there, and its damaged ships are taken in hand. */
+export function berth(state: SimState, world: World, taskForce: TaskForce, base: BaseState): void {
   unload(state, world, taskForce, base)
   const index = shipsById(state)
   const gone = new Set<string>()
@@ -199,6 +246,25 @@ export function sailTo(world: World, taskForce: TaskForce, destination: Position
   return true
 }
 
+/** Ends a force's route where it first comes within so far of a place, rather than at the place itself. */
+export function stopShort(taskForce: TaskForce, of: Position, nmi: number): void {
+  let from = taskForce.position
+  for (const [index, to] of taskForce.route.entries()) {
+    if (distanceNmi(from, of) > nmi) {
+      const leg = distanceNmi(from, to)
+      const steps = Math.ceil(leg / STOP_SHORT_STEP_NMI)
+      for (let step = 1; step <= steps; step++) {
+        const at = interpolate(from, to, step / steps)
+        if (distanceNmi(at, of) > nmi) continue
+        taskForce.route = [...taskForce.route.slice(0, index), at]
+        return
+      }
+    }
+    from = to
+  }
+}
+const STOP_SHORT_STEP_NMI = 0.5
+
 /** What a base should hold for its fleet, by the size of its port, in tons of oil and of supplies. One per line, in name order. */
 const OIL_WANTED: Record<Base['port'], number> = {
   anchorage: 4000,
@@ -216,24 +282,28 @@ const SPARE_ABOVE = 0.8
 /** The staff starts no more convoys than this for a side in a day, of each kind, and puts no more ships than this in one. */
 const CONVOYS_A_DAY = 2
 const SHIPS_IN_CONVOY = 6
-/** No convoy is sent further than this in a straight line. */
+/** No convoy is sent further than this. */
 const CONVOY_REACH_NMI = 6500
 /** A convoy sails at this speed, unless its slowest ship can't make it (`FORMING_SPEED_KNOTS`). */
 const CONVOY_KNOTS = FORMING_SPEED_KNOTS
-/** A leg by sea is taken as a fifth longer than the straight line, and an escort goes only with a fifth more range than that. */
-const LEG_BY_SEA = 1.2
+/** An escort goes only with a fifth more range than the way wants. */
 const ESCORT_MARGIN = 1.2
-/** A man ashore is supplied this many days ahead. */
-const DAYS_AHEAD = 60
-const TONS_PER_MAN_DAY = 0.004
+/** An escort for each so many merchant ships, and more where the way's danger is this at its worst. */
+const SHIPS_AN_ESCORT = 3
+const ESCORT_MORE_AT = 0.3
+const ESCORTS_MORE = 2
+/** With no escort to be had it waits so long, where the danger is this much all along, unless its port has less than this share of what it wants. */
+const WAIT_AT = 0.2
+const WAIT_SECONDS = 3 * 86_400
+const URGENT_SHARE = 0.2
 
 type Kind = 'oil' | 'supplies'
 
-function wanted(world: World, base: BaseState, kind: Kind): number {
+function wanted(state: SimState, world: World, base: BaseState, kind: Kind): number {
   const record = world.data.bases[base.id]
   const port = record?.port ?? 'anchorage'
   if (kind === 'oil') return record?.oil?.perDay !== undefined && record.oil.depotTons === undefined ? OIL_WANTED.anchorage : Math.max(OIL_WANTED[port], (record?.oil?.depotTons ?? 0) * 0.6)
-  return SUPPLIES_WANTED[port] + menOf(base.garrison) * TONS_PER_MAN_DAY * DAYS_AHEAD
+  return SUPPLIES_WANTED[port] + keptFor(state, base)
 }
 
 const stockOf = (base: BaseState, kind: Kind): number => (kind === 'oil' ? base.oilTons : base.suppliesTons)
@@ -247,29 +317,31 @@ export function staffRunsConvoys(state: SimState, side: Side): boolean {
 export function dayOfConvoys(state: SimState, world: World): void {
   for (const side of ['allies', 'japan'] as const) {
     if (!staffRunsConvoys(state, side)) continue
-    const bases = state.bases.filter(base => base.side === side && !base.ashore)
+    const bases = state.bases.filter(base => base.side === side && !foughtFor(base))
+    // One being fought for has nothing to spare and is still supplied, unless its beaches are under fire or the enemy's aircraft hold the day there and its stores go in by night.
+    const supplied = state.bases.filter(base => base.side === side && !pressed(world.data, base) && !(foughtFor(base) && state.contests.some(contest => contest.side === side && contest.base === base.id && contest.runs)))
     for (const kind of ['oil', 'supplies'] as const) {
       const coming = new Map<string, number>()
       for (const taskForce of state.taskForces) {
         if (taskForce.side !== side || !taskForce.convoy || taskForce.convoy.back || !taskForce.cargo) continue
         coming.set(taskForce.convoy.to, (coming.get(taskForce.convoy.to) ?? 0) + (kind === 'oil' ? taskForce.cargo.oilTons : taskForce.cargo.suppliesTons))
       }
-      const short = bases
-        .map(base => ({ base, want: wanted(world, base, kind), have: stockOf(base, kind) + (coming.get(base.id) ?? 0) }))
-        .filter(each => each.have < each.want * ASK_BELOW && (world.data.bases[each.base.id]?.port !== 'anchorage' || each.base.garrison.length > 0))
+      const short = supplied
+        .map(base => ({ base, want: wanted(state, world, base, kind), have: stockOf(base, kind) + (coming.get(base.id) ?? 0) }))
+        .filter(each => each.have < each.want * ASK_BELOW && (world.data.bases[each.base.id]?.port !== 'anchorage' || keptFor(state, each.base) > 0))
         .sort((a, b) => a.have / a.want - b.have / b.want)
       let sent = 0
       for (const { base: to, want, have } of short) {
         if (sent >= CONVOYS_A_DAY) break
         const toRecord = world.data.bases[to.id]
         if (!toRecord) continue
-        let best: { from: BaseState; nmi: number; classId: string; ships: number; each: number } | undefined
+        const sources: { from: BaseState; off: number; classId: string; ships: number; each: number }[] = []
         for (const from of bases) {
           const fromRecord = world.data.bases[from.id]
           if (from === to || !fromRecord) continue
-          const spare = stockOf(from, kind) - wanted(world, from, kind) * SPARE_ABOVE
-          const nmi = distanceNmi(fromRecord.position, toRecord.position)
-          if (spare <= 0 || nmi > CONVOY_REACH_NMI || (best && nmi >= best.nmi)) continue
+          const spare = stockOf(from, kind) - wanted(state, world, from, kind) * SPARE_ABOVE
+          const off = distanceNmi(fromRecord.position, toRecord.position)
+          if (spare <= 0 || off > CONVOY_REACH_NMI) continue
           // The biggest ships of the right kind lying there.
           let pick: { classId: string; each: number; count: number } | undefined
           for (const [classId, count] of Object.entries(from.shipping)) {
@@ -280,18 +352,35 @@ export function dayOfConvoys(state: SimState, world: World): void {
           }
           if (!pick || spare < pick.each * 0.5) continue
           const ships = Math.max(1, Math.min(pick.count, SHIPS_IN_CONVOY, Math.ceil((want - have) / pick.each), Math.floor(spare / pick.each)))
-          best = { from, nmi, classId: pick.classId, ships, each: pick.each }
+          sources.push({ from, off, classId: pick.classId, ships, each: pick.each })
+        }
+        // The source whose way is cheapest, its danger counted; none by a way under the enemy's airfields.
+        let best: ((typeof sources)[number] & { way: Way; cost: number; practice: ShippingPractice }) | undefined
+        const ranked = sources.map(source => {
+          const at = world.data.bases[source.from.id] as Base
+          const practice = shippingPracticeFor(world, holderNavy(at, state.time) ?? (side === 'japan' ? 'japan' : 'unitedStates'), state.time)
+          return { ...source, at: at.position, practice, about: wayAbout(state, world, side, at.position, toRecord.position, practice.routesByLosses) }
+        }).sort((a, b) => a.about - b.about || a.from.id.localeCompare(b.from.id))
+        for (const source of ranked) {
+          if (best && source.about >= best.cost) break
+          const way = safestWay(state, world, side, source.at, toRecord.position, source.practice.routesByLosses, undefined, CONVOY_REACH_NMI)
+          if (!way || way.refused || way.nmi > CONVOY_REACH_NMI) continue
+          const cost = way.nmi * (1 + 2 * way.mean)
+          if (!best || cost < best.cost) best = { ...source, way, cost }
         }
         if (!best) continue
         // Escorts that can make the leg at the convoy's speed, and the way back too where its port has no oil to give them.
         const knots = Math.min(CONVOY_KNOTS, world.data.classes[best.classId]?.machinery.maxSpeedKnots ?? CONVOY_KNOTS)
-        const leg = best.nmi * LEG_BY_SEA * (to.oilTons >= OIL_ENOUGH_TONS ? ESCORT_MARGIN : 2 * ESCORT_MARGIN)
-        const escorts = state.ships
-          .filter(ship => {
-            const shipClass = classOf(world.data, ship.id)
-            return ship.base === best.from.id && ship.side === side && !ship.laidUp && !ship.sunk && !ship.elsewhere && shipClass?.type === 'escort' && rangeNmi(shipClass, ship.fuelTons, Math.min(knots, shipClass.machinery.maxSpeedKnots)) >= leg
-          })
-          .slice(0, 2)
+        const leg = best.way.nmi * (to.oilTons >= OIL_ENOUGH_TONS ? ESCORT_MARGIN : 2 * ESCORT_MARGIN)
+        const most = Math.min(best.practice.escortsMost, Math.ceil(best.ships / SHIPS_AN_ESCORT) + (best.way.peak >= ESCORT_MORE_AT ? ESCORTS_MORE : 0))
+        // Ships built for it first, then destroyers over what is kept there for a base being fought for or for carriers.
+        const fit = sparing(fitShips(state, world.data, best.from.id, side))
+        const escorts = (['escort', 'destroyer'] as const).flatMap(type => fit.filter(each => {
+          const shipClass = classOf(world.data, each.ship.id)
+          return each.type === type && shipClass !== undefined && rangeNmi(shipClass, each.ship.fuelTons, Math.min(knots, shipClass.machinery.maxSpeedKnots)) >= leg
+        })).slice(0, most).map(each => each.ship)
+        // With none to be had and danger on the way it waits, but not for long, nor where the want is great.
+        if (escorts.length === 0 && most > 0 && best.way.mean >= WAIT_AT && have >= want * URGENT_SHARE && state.time - (to.convoyWaits ??= state.time) < WAIT_SECONDS) continue
         const amount = best.ships * best.each
         const taskForce = formTaskForce(state, world, side, best.from.id, escorts, `Convoy for ${toRecord.name.replace(/ \(.*/, '')}`, {
           merchants: { [best.classId]: best.ships },
@@ -300,10 +389,8 @@ export function dayOfConvoys(state: SimState, world: World): void {
         if (typeof taskForce === 'string') continue
         taskForce.convoy = { from: best.from.id, to: to.id }
         taskForce.staff = true
-        if (!sailTo(world, taskForce, toRecord.position)) {
-          enterPort(state, world, taskForce, best.from)
-          continue
-        }
+        taskForce.route = best.way.route.map(point => ({ ...point }))
+        delete to.convoyWaits
         sent++
       }
     }
@@ -348,12 +435,19 @@ function topUp(state: SimState, world: World, taskForce: TaskForce, base: BaseSt
   return more
 }
 
+/** Sends a convoy home by the safest way, whatever its danger. */
+function sailHome(state: SimState, world: World, taskForce: TaskForce, to: Position): boolean {
+  const navy = taskForce.shipIds.map(id => shipRecord(world.data, id)?.navy).find(each => each !== undefined) ?? (taskForce.side === 'japan' ? 'japan' : 'unitedStates')
+  const way = sailSafely(state, world, taskForce, to, shippingPracticeFor(world, navy, state.time).routesByLosses)
+  return way !== undefined
+}
+
 /** Convoys that have come to the end of a leg: unload, fuel where the port has oil, and turn back; or enter port at home. */
 export function hourOfConvoys(state: SimState, world: World): void {
   for (const taskForce of [...state.taskForces]) {
     const convoy = taskForce.convoy
     if (convoy && !convoy.back && taskForce.route.length > 0) fuelEscorts(state, world, taskForce)
-    if (!convoy || taskForce.route.length > 0 || taskForce.outOfFuel || heldByDisabled(taskForce)) continue
+    if (!convoy || taskForce.unloading || taskForce.route.length > 0 || taskForce.outOfFuel || heldByDisabled(taskForce)) continue
     if (state.engagements.some(engagement => engagement.taskForceIds.includes(taskForce.id))) continue
     if (convoy.topUp) {
       const there = state.bases.find(candidate => candidate.id === convoy.to && candidate.side === taskForce.side)
@@ -361,7 +455,7 @@ export function hourOfConvoys(state: SimState, world: World): void {
       delete convoy.topUp
       convoy.back = true
       const home = world.data.bases[convoy.from]
-      if (!home || !sailTo(world, taskForce, home.position)) delete taskForce.convoy
+      if (!home || !sailHome(state, world, taskForce, home.position)) delete taskForce.convoy
       continue
     }
     const boundFor = convoy.back ? convoy.from : convoy.to
@@ -377,7 +471,7 @@ export function hourOfConvoys(state: SimState, world: World): void {
       else {
         convoy.back = true
         const home = world.data.bases[convoy.from]
-        if (!home || !sailTo(world, taskForce, home.position)) delete taskForce.convoy
+        if (!home || !sailHome(state, world, taskForce, home.position)) delete taskForce.convoy
       }
       continue
     }
@@ -390,10 +484,13 @@ export function hourOfConvoys(state: SimState, world: World): void {
       continue
     }
     settleCargo(state, world.data, taskForce)
-    const cargo = taskForce.cargo
-    const landed = cargo ? [cargo.oilTons > 0 ? `${Math.round(cargo.oilTons).toLocaleString('en-GB')} tons of oil` : '', cargo.suppliesTons > 0 ? `${Math.round(cargo.suppliesTons).toLocaleString('en-GB')} tons of supplies` : ''].filter(part => part !== '').join(' and ') : ''
-    unload(state, world, taskForce, base)
-    tell(state, { side: taskForce.side, kind: 'convoyArrived', taskForceId: taskForce.id, taskForceName: taskForce.name, baseId: base.id, position: { ...record.position }, ...(landed !== '' && { detail: landed }) })
+    if (hasCargo(taskForce)) {
+      const cargo = taskForce.cargo
+      const landed = cargo ? [cargo.oilTons > 0 ? `${Math.round(cargo.oilTons).toLocaleString('en-GB')} tons of oil` : '', cargo.suppliesTons > 0 ? `${Math.round(cargo.suppliesTons).toLocaleString('en-GB')} tons of supplies` : ''].filter(part => part !== '').join(' and ') : ''
+      taskForce.unloading = { base: base.id }
+      tell(state, { side: taskForce.side, kind: 'convoyArrived', taskForceId: taskForce.id, taskForceName: taskForce.name, baseId: base.id, position: { ...record.position }, ...(landed !== '' && { detail: `${landed}, about ${spell(hoursToUnload(state, world, taskForce, record))} to unload` }) })
+      continue
+    }
     // It fuels there before turning back, where the port has oil to give.
     if (base.oilTons > 0 && topUp(state, world, taskForce, base)) {
       convoy.topUp = true
@@ -401,8 +498,14 @@ export function hourOfConvoys(state: SimState, world: World): void {
     }
     convoy.back = true
     const home = world.data.bases[convoy.from]
-    if (!home || !sailTo(world, taskForce, home.position)) delete taskForce.convoy
+    if (!home || !sailHome(state, world, taskForce, home.position)) delete taskForce.convoy
   }
+}
+
+/** "30 hours", "4 days". */
+export function spell(hours: number): string {
+  if (hours >= 48) return `${Math.round(hours / 24)} days`
+  return hours === 1 ? 'an hour' : `${hours} hours`
 }
 
 /** Whether a force is in a battle: from the first shot until half an hour after the last. */

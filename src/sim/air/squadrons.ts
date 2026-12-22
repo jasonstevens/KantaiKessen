@@ -2,12 +2,14 @@ import { shipPosition } from '../combat/damage.ts'
 import { nextRandom } from '../core/random.ts'
 import type { Aircraft, Base, Experience, ShipClass } from '../data/schema.ts'
 import { classOf } from '../logistics/fuel.ts'
-import { hasStrip } from '../logistics/supply.ts'
+import { hasStrip } from '../land/fields.ts'
 import type { BaseState, ShipState, SimState, World } from '../state.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
 import type { Position } from '../world/geometry.ts'
 import { flyingWeather, weatherAt } from '../world/weather.ts'
 import type { Flight, FlightPhase, Home, Squadron } from './types.ts'
+import { pressed } from '../land/targets.ts'
+import { sortieTons } from '../logistics/supply.ts'
 
 /** How much better or worse than a trained crew one of each experience flies, fights and bombs. */
 export const EXPERIENCE_FACTOR: Record<Experience, number> = { green: 0.7, trained: 1, veteran: 1.3 }
@@ -169,18 +171,24 @@ const DECK_LIST_DEGREES = 8
 
 /**
  * Why a home can't fly an aircraft of a type just now, or undefined if it can. With `landing`, why it can't take one
- * coming down: a cratered field still can, between the holes.
+ * coming down: a cratered field still can, between the holes. `drawn`: its fuel and bombs have been drawn already;
+ * `leaving`: it goes to another home.
  */
-export function cannotOperate(state: SimState, world: World, info: HomeInfo, aircraft: Aircraft, landing = false): string | undefined {
+export function cannotOperate(state: SimState, world: World, info: HomeInfo, aircraft: Aircraft, landing = false, drawn = false, leaving = false): string | undefined {
   if (!landing) {
     const weather = weatherAt(state.seed, state.time, info.position)
     if (!flyingWeather(weather)) return weather.typhoon === undefined ? 'The wind there is at storm force: nothing can fly.' : 'A typhoon\'s gales are blowing there: nothing can fly.'
   }
   if (info.kind === 'base') {
-    if (fromWater(aircraft)) return info.record.airfield?.seaplanes || tended(state, world, info.base.id, info.side) ? undefined : 'Seaplanes can\'t work from there without a tender.'
+    const empty = !landing && !drawn && info.base.suppliesTons < sortieTons(world.data, aircraft, false) ? 'There is no fuel or ammunition at the field.' : undefined
+    // A tender carries what her seaplanes need.
+    if (fromWater(aircraft) && tended(state, world, info.base.id, info.side)) return undefined
+    if (fromWater(aircraft)) return info.record.airfield?.seaplanes ? empty : 'Seaplanes can\'t work from there without a tender.'
     if (!info.record.airfield) return 'There is no airfield there.'
-    if (!hasStrip(state, info.record, info.base)) return 'There is no airfield for land aircraft there.'
-    return !landing && (info.base.airfieldDamage ?? 0) >= 0.5 ? 'The airfield is out of action.' : undefined
+    if (!hasStrip(info.base)) return 'There is no airfield for land aircraft there.'
+    // Those flying out for good get away under fire; nothing else takes off.
+    if (!landing && !leaving && pressed(world.data, info.base)) return 'The enemy is on the field.'
+    return !landing && (info.base.airfieldDamage ?? 0) >= 0.5 ? 'The airfield is out of action.' : empty
   }
   if (!info.taskForce) return 'She is in port.'
   const damage = info.ship.damage

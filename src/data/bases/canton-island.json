@@ -12,6 +12,15 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "islet",
+    "fix": "recorded"
+  },
+  "unloading": {
+    "over": "beach",
+    "tonsPerDay": 1200,
+    "fix": "generated"
+  },
   "airfield": {
     "land": true,
     "seaplanes": true
@@ -20,7 +29,8 @@
     "Position checked against Wikipedia, \"Canton Island Airport\" (https://en.wikipedia.org/wiki/Canton_Island_Airport): -2.769, -171.705, 3 nautical miles away.",
     "W. F. Craven and J. L. Cate, The Army Air Forces in World War II, vol. 1 (https://www.ibiblio.org/hyperwar/AAF/I/index.html), pp. 181 and 192: its field on the ferry route, due to take heavy bombers by January 1942.",
     "Wikipedia, \"Canton Island Airport\" (https://en.wikipedia.org/wiki/Canton_Island_Airport): the same.",
-    "Still from memory, with no source found: the kind of port it was and its seaplane station: UNSURE."
+    "Still from memory, with no source found: the kind of port it was and its seaplane station: UNSURE.",
+    "Ground: Wikipedia, \"Canton Island\" (https://en.wikipedia.org/wiki/Canton_Island), opened 22 December 2026: an atoll."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 350 metres off, at the nearest open water. It is entered as usable from the war's first day; the record has it ready for heavy bombers a month later."
 }

@@ -22,6 +22,15 @@
     }
   ],
   "port": "harbour",
+  "ground": {
+    "kind": "broken",
+    "fix": "recorded"
+  },
+  "unloading": {
+    "over": "lighters",
+    "tonsPerDay": 2500,
+    "fix": "generated"
+  },
   "airfield": {
     "land": false,
     "seaplanes": true
@@ -69,7 +78,8 @@
     "E. N. Thompson, National Historic Landmark nomination, Japanese Occupation Site, Kiska Island (National Park Service, https://npgallery.nps.gov/NRHP/GetAsset/NHLS/85002732_text): what was found there in August 1943: sixteen coast guns and sixty-nine anti-aircraft weapons, some forty floatplanes wrecked and three hangars, a radar.",
     "Wikipedia, \"Japanese occupation of Attu\" (https://en.wikipedia.org/wiki/Japanese_occupation_of_Attu): Kiska taken on 6 June 1942, the day before Attu.",
     "S. Conn, R. C. Engelman and B. Fairchild, Guarding the United States and Its Outposts (US Army in World War II), pp. 297-298 (https://www.ibiblio.org/hyperwar/USA/USA-WH-Guard/USA-WH-Guard-11.html): the garrison gone on 28 July 1943, the Americans ashore on 15 August.",
-    "Still from memory, with no source found: its seaplane station: UNSURE."
+    "Still from memory, with no source found: its seaplane station: UNSURE.",
+    "Ground: Wikipedia, \"Kiska\" (https://en.wikipedia.org/wiki/Kiska), opened 22 December 2026: a volcano, and hills round the harbour."
   ],
   "notes": "The source gives its guns as two totals; their kinds and the split are my estimate, as is the start of 1943. Japan left on 28 July 1943, though the island is entered as hers until the landing of 15 August."
 }

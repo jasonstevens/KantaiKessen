@@ -8,7 +8,7 @@ import { distanceNmi } from '../world/geometry.ts'
 import { weatherAt } from '../world/weather.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { BIG_SHIP_FUELLING_KNOTS, FUELLING_WIND_KNOTS, fuelShips, hourOfAtSea } from './atSea.ts'
-import { hourOfConvoys } from './convoy.ts'
+import { hourOfConvoys, hourOfUnloading } from './convoy.ts'
 import { decideDryShip, hourOfDryShips } from './dryShip.ts'
 import { TOW_KNOTS, burnTonsPerHour, classOf, hourOfFuel, shipsById } from './fuel.ts'
 import { canMake, fastestToMake, fuelWarning, hourOfFuelWatch, toGo } from './reach.ts'
@@ -282,6 +282,10 @@ describe('the staff and fuel', () => {
     convoy.convoy = { from: 'kure', to: 'kure' }
     const tanker = ship(state, convoy.shipIds[0]!)
     tanker.fuelTons = 100
+    hourOfConvoys(state, world)
+    // Its oil goes ashore first.
+    expect(convoy.unloading).toEqual({ base: 'kure' })
+    hourOfUnloading(state, world)
     hourOfConvoys(state, world)
     expect(convoy.convoy.topUp).toBe(true)
     expect(tanker.fuelTons).toBeGreaterThan(100)

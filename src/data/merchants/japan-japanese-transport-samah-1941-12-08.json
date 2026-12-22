@@ -1,10 +1,11 @@
 {
   "navy": "japan",
   "class": "japanese-transport",
-  "count": 28,
+  "count": 26,
   "base": "samah",
   "scenario": "1941-12-08",
   "sources": [
     "Entered from memory, with no source open: UNSURE."
-  ]
+  ],
+  "notes": "Fewer by the two that landed the Takumi Detachment at Kota Bharu (`scenarios/1941-12-08/japan.json`)."
 }

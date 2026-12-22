@@ -3,7 +3,9 @@ import { nextRandom } from '../core/random.ts'
 import { timeOfDate } from '../data/check.ts'
 import type { GameData, ShipType } from '../data/schema.ts'
 import { shipRecord } from '../data/ships.ts'
+import { claim, claimOnHits } from '../detect/claims.ts'
 import { tell } from '../detect/messages.ts'
+import { foughtFor } from '../land/targets.ts'
 import { ALONGSIDE_NMI, enterPort, formTaskForce, sailTo } from '../logistics/convoy.ts'
 import { classOf, shipsById } from '../logistics/fuel.ts'
 import type { ShipState, SimState, World } from '../state.ts'
@@ -242,6 +244,10 @@ function attack(state: SimState, world: World, boats: TaskForce, boat: ShipState
     position: { ...target.position },
     detail: hits > 0 ? `${name} torpedoed${hits > 1 ? ` ${hits} times` : ''}.` : duds > 0 ? `a torpedo struck ${name} and failed to explode.` : 'torpedo tracks sighted, and no ship hit.',
   })
+  // Seen to go down, by the boat that hit her.
+  const seen = best.ship.sunk?.seen && state.estimates[boat.side].claims.findLast(each => each.time === state.time)
+  if (seen) seen.by = 'submarine'
+  claimOnHits(state, world, boat.side, best.ship, 'submarine', { torpedoes: hits, bombs: 0 }, target.position)
   boats.attackedAt = state.time
   boats.submerged = true
   target.submarineAlert = state.time
@@ -263,7 +269,7 @@ function attack(state: SimState, world: World, boats: TaskForce, boat: ShipState
       delete told.detail
     }
     // Told already as she sank where they held a contact on her.
-    if (!boat.sunk?.seen) tell(state, { side: target.side, kind: 'enemyShipSunk', position: { ...target.position }, detail: `${target.name}'s escorts: a submarine` })
+    if (!boat.sunk?.seen) claim(state, world, target.side, boat, { by: 'ships', grounds: 'seen', position: target.position }, undefined, `${target.name}'s escorts: a submarine`)
   }
 }
 
@@ -332,7 +338,7 @@ function comeHome(state: SimState, world: World, boats: TaskForce): void {
       const record = world.data.bases[base.id]
       if (base.side !== boats.side || !record) return []
       const home = base.id === patrol.home
-      return home || (record.port !== 'anchorage' && !base.ashore) ? [{ id: base.id, at: record.position, nmi: home ? -1 : distanceNmi(boats.position, record.position) }] : []
+      return home || (record.port !== 'anchorage' && !foughtFor(base)) ? [{ id: base.id, at: record.position, nmi: home ? -1 : distanceNmi(boats.position, record.position) }] : []
     })
     .sort((a, b) => a.nmi - b.nmi)
   boats.route = []
@@ -397,7 +403,7 @@ export function dayOfPatrols(state: SimState, world: World): void {
       const record = data.bases[ship.base]
       if (shipClass?.type !== 'submarine' || !record || ship.fuelTons < shipClass.fuel.tons * 0.9 || torpedoesLeft(ship, shipClass) === 0) continue
       const base = state.bases.find(candidate => candidate.id === ship.base)
-      if (!base || base.ashore) continue
+      if (!base || foughtFor(base)) continue
       const home = ship.base
       let best: { area: PatrolArea; score: number } | undefined
       for (const area of PATROL_AREAS[side]) {

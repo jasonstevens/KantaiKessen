@@ -12,6 +12,15 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "broken",
+    "fix": "recorded"
+  },
+  "unloading": {
+    "over": "beach",
+    "tonsPerDay": 1200,
+    "fix": "generated"
+  },
   "airfield": {
     "land": true,
     "seaplanes": true,
@@ -20,7 +29,8 @@
   "sources": [
     "Position checked against Wikipedia, \"Bora Bora\" (https://en.wikipedia.org/wiki/Bora_Bora): -16.501, -151.740, 1 nautical mile away.",
     "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), p. 191 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-24.html): the fuel base of early 1942, 200,000 barrels.",
-    "Still from memory, with no source found: its airfield, the day it was usable and its seaplane station: UNSURE."
+    "Still from memory, with no source found: its airfield, the day it was usable and its seaplane station: UNSURE.",
+    "Ground: Wikipedia, \"Bora Bora\" (https://en.wikipedia.org/wiki/Bora_Bora), opened 22 December 2026: an extinct volcano with two peaks, to 727 metres."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water. Moved 1.0 nautical miles to the nearest open water when the land mask was rebuilt from GSHHG's full-resolution coast (13 December 2026). No source opened counts its guns, so none are entered."
 }

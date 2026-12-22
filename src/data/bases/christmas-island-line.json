@@ -12,6 +12,15 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "open",
+    "fix": "recorded"
+  },
+  "unloading": {
+    "over": "beach",
+    "tonsPerDay": 1200,
+    "fix": "generated"
+  },
   "airfield": {
     "land": true,
     "seaplanes": false,
@@ -20,7 +29,8 @@
   "sources": [
     "Position checked against Wikipedia, \"Cassidy International Airport\" (https://en.wikipedia.org/wiki/Cassidy_International_Airport): 1.986, -157.350, 8 nautical miles away.",
     "W. F. Craven and J. L. Cate, The Army Air Forces in World War II, vol. 1 (https://www.ibiblio.org/hyperwar/AAF/I/index.html), pp. 181 and 192: its field on the ferry route, due to take heavy bombers by January 1942.",
-    "Still from memory, with no source found: the kind of port it was: UNSURE."
+    "Still from memory, with no source found: the kind of port it was: UNSURE.",
+    "Ground: Wikipedia, \"Kiritimati\" (https://en.wikipedia.org/wiki/Kiritimati), opened 22 December 2026: an atoll, but of over 300 square kilometres."
   ],
   "notes": "The opening day entered, 1 February 1942, is a month after the day planned; the true one was not found."
 }

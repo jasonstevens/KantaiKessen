@@ -12,13 +12,23 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "broken",
+    "fix": "recorded"
+  },
+  "unloading": {
+    "over": "beach",
+    "tonsPerDay": 1200,
+    "fix": "generated"
+  },
   "airfield": {
     "land": false,
     "seaplanes": true
   },
   "sources": [
     "Position checked against Wikipedia, \"Kakeromajima\" (https://en.wikipedia.org/wiki/Kakeromajima): 28.125, 129.245, 2 nautical miles away.",
-    "Still from memory, with no source found: the kind of port it was and its seaplane station: UNSURE."
+    "Still from memory, with no source found: the kind of port it was and its seaplane station: UNSURE.",
+    "Ground: Wikipedia, \"Amami Ōshima\" (https://en.wikipedia.org/wiki/Amami_%C5%8Cshima), opened 22 December 2026: volcanic, to 605 metres."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water."
 }

@@ -279,7 +279,7 @@ describe('transfers and seaplanes', () => {
     const before = squadron.strength
     order(state, 'japan', { mission: 'transfer', parts: [{ squadronId: squadron.id, count: 6 }], transferTo: { baseId: 'kavieng' } })
     advanceSeconds(state, world, 3 * 3600)
-    expect(state.flights.filter(flight => flight.mission === 'transfer')).toEqual([])
+    expect(state.flights.filter(flight => flight.side === 'japan' && flight.mission === 'transfer')).toEqual([])
     expect(squadron.strength).toBe(before - 6)
     const moved = state.squadrons.filter(each => 'baseId' in each.home && each.home.baseId === 'kavieng' && each.name === squadron.name)
     expect(moved.map(each => each.strength)).toEqual([6])
@@ -292,7 +292,7 @@ describe('transfers and seaplanes', () => {
     order(state, 'japan', { mission: 'transfer', parts: [{ squadronId: squadron.id, count: 6 }], transferTo: { baseId: 'kavieng' } })
     state.bases.find(base => base.id === 'kavieng')!.side = 'allies'
     advanceSeconds(state, world, 3 * 3600)
-    expect(state.flights.filter(flight => flight.mission === 'transfer')).toEqual([])
+    expect(state.flights.filter(flight => flight.side === 'japan' && flight.mission === 'transfer')).toEqual([])
     expect(state.squadrons.some(each => each.side === 'japan' && 'baseId' in each.home && each.home.baseId === 'kavieng')).toBe(false)
     expect(squadron.strength).toBe(before)
   })

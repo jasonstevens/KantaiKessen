@@ -16,23 +16,32 @@ Code in `src/sim/land/invasion.ts`; the order is `Land`. Every rate is a judgeme
   still where the war had them (`formedFrom`; "Units made from others" in `air.md`).
 - **A landing** is ordered from a task force with troops aboard lying within 10 nautical miles of an enemy base.
   Each hour 600 men and 150 tons of supplies go ashore, more with landing craft in company; against a garrison up
-  to 15% of a wave is lost on the way in. A base with no garrison falls to the first wave.
-- **The fight ashore** is settled once a day. Each side's strength is its men; the defenders count half as much
-  again for being dug in; a side out of supplies counts half; a side with battleships, cruisers or destroyers
-  within 15 nautical miles counts a quarter more. Each loses 5% of the other's strength, give or take a quarter.
+  to 15% of a wave is lost on the way in. A base with no garrison falls to the first wave. Reefs, and what the craft
+  themselves lose, are under "Reefs and the beach" below.
+- **The fight ashore** is settled once a day. Each side attacks or holds (22 December 2026, the user's yes to the
+  staff design's call 1): the staff decides for each (`src/sim/ai/ashore.ts`), or the player for their own men
+  (`SetLandOrders`). Each side's strength is its men; the one that holds while the other attacks counts half as much
+  again for being dug in; a side out of supplies counts half; fire from ships and
+  aircraft on the men it faces makes a side count up to a quarter more ("Fire on a base" below). Each loses 5% of the other's strength on an islet and less on other
+  ground ("The ground" below), give or take a quarter, where either attacks, and 0.2% where neither does. A force ashore against a garrison that holds is the fight as it
+  always was; two that hold can face each other for months.
+- **At a base of its own** a force lands its men and stores over the beach only where the enemy is ashore there, or the
+  base is an anchorage with no port; elsewhere it enters port. The staff's reliefs lie off a base being fought for, land,
+  and come away with their escort. A force can land stores alone where its side has men.
+- **Out of supplies**, a garrison and men ashore alike lose 0.3% of their men a day, in proportion to what is missing
+  (`bases-design.md`, 4.0 and 4.12, which has the two garrisons the figure is from). It was 1.5% for a garrison and
+  nothing for men ashore.
   When the garrison is gone the base is taken; when the landing is, it has failed.
 - **A base taken** changes hands with half its oil and supplies. Ships in port that can sail get away as a task
   force bound for the nearest of their side's ports; those laid up are scuttled. Merchant ships, flotillas and
   aircraft there are lost.
-- **Construction.** Where a base has a site for a strip and none built, 500 men with supplies build one: 30 days
-  for the Allies, 60 for Japan.
-  The staff sends builders (7 December 2026): a base of its side with a site, on or after the day history has the
-  strip fit to fly from (`landFrom`), and fewer than 500 men there, is sent a reinforcement of at least that many
-  from the nearest base that can spare them, one such party a day (`dayOfTheatre` in `src/sim/ai/theatre.ts`).
-  Before, bases held from the start with no garrison (Espiritu Santo, Adak) never got their strips. It sends
-  whole formations as any reinforcement does, so a site may get far more men than it needs.
-- **Not built:** coastal and anti-aircraft guns, air support in the fight ashore, shore bombardment of a
-  garrison, and the enemy's own invasions, which wait for the theatre AI (step 9).
+- **Construction** is by date ("Airfields" below). The staff sends builders (7 December 2026; 21 days ahead of the
+  first day of work since 22 December): a base of its side with a field to build and fewer than 500 men there is sent
+  a reinforcement of at least that many from the nearest base that can spare them, one such party a day
+  (`dayOfTheatre` in `src/sim/ai/theatre.ts`). It sends whole formations as any reinforcement does, so a site may get
+  far more men than it needs. Since the same day it never takes the last 500 away from a field being built or due to
+  begin within 21 days: it had been moving builders off anchorages within days of landing them (`spareMen`).
+- **Not built:** what `bases-design.md` lists in its section 11.
 
 ## With step 9: quality
 
@@ -40,3 +49,99 @@ A formation may carry a `quality` (`src/data/groundUnits/`): what a man of it is
 a trained and equipped regular, who is 1. The daily fight uses each side's men by their quality
 (`strengthOf` in `src/sim/logistics/supply.ts`); losses are still counted in men. The formations that have one, and why, are in
 `doc/data/sources.md`: all are judgements.
+
+## A base's guns
+
+Built 22 December 2026 from `bases-design.md`, 4.1 and 4.2 (`src/sim/land/guns.ts`; the figures are Claude's calls).
+
+- Each entry of a base's `guns` is there for the side that manned it, from its day (`from`) to its last (`until`),
+  while that side holds the base. Guns are lost with the place (`base.lostAt`), and a side that takes it has at once
+  those the record gives it there by that day.
+- **Anti-aircraft fire** is worked out as a ship's is (`src/sim/air/flak.ts`), from the mounts that work. Where the
+  record has no such gun for the holder, his garrison is given four heavy and twelve light barrels a thousand men, for
+  10,000 men at most; a base with nobody in it has no fire. Coast guns are never made up.
+- The guns are spread over what they defend: the fields in use, and the harbour unless it is an open anchorage. A raid
+  on one place meets that place's share and three tenths of the heavy fire of the rest. Level bombers meet half the
+  heavy guns and none of the light; strafing fighters the light ones alone; everything else both.
+- The base's panel lists them under "Garrison", for the side that holds it.
+
+## The ground
+
+Built 22 December 2026 (`src/sim/land/ground.ts`; `bases-design.md`, 4.11, has the fitting). The user's call was to fix
+the fighting ashore, and "it probably needs to be per base"; how it is described, and every figure, is Claude's.
+
+- **Every base's file says what its ground is** (`ground`), never how a fight there went: *islet*, too small to have
+  anywhere to fall back to; *open*, easily crossed, with country behind; *broken*, hills, jungle, swamp or caves. Beside
+  it, whose men had prepared fortified works there and from when.
+- **The pace.** A day's losses, both sides', are at the full 5% on an islet, half of that on open ground and a quarter
+  on broken.
+- **Works.** Men who hold works of their own side's, while the other side attacks, count three times instead of half as
+  much again. Where there is country round them they lose half as many as well. A landing has no works.
+- **The base falls** when, on a day the men ashore attack, its garrison is worth less than half of them by men, quality
+  and supply. The garrison isn't lost with it: what is left falls back inland with up to 14 days' supplies, keeps its
+  works, and is from then on a force ashore on an enemy base like any other, to be fed, taken off, or hunted down. On an
+  islet there is nowhere to go, and the fight is to the last man.
+- The same rule serves both sides. The base's panel says what the ground is, under "Garrison".
+- **Not modelled:** surrender. Singapore, Corregidor and Hong Kong gave up with most of their men alive; here such a
+  garrison holds out inland or fights on.
+
+## Reefs and the beach
+
+Built 22 December 2026 from `bases-design.md`, 4.8 (`hourOfLandings` in `src/sim/land/invasion.ts`; Claude's calls).
+
+- At a defended base with a `reef`, only men in tracked vehicles (`amphibious` craft) ride in. The rest wade from its
+  edge at four times the losses, up to half a wave; and a quarter of a boat's cargo gets over it.
+- Barges and landing craft are lost on the run in to a defended beach, and tracked vehicles over a reef much faster:
+  of 125 at Betio 35 still ran by the first night, which the rate is fitted to. Landing ships stay out.
+- Forces landing at one base share what its beach takes from ships' boats, 150 tons an hour.
+- The staff takes tractors along to a base with a reef and leaves them behind otherwise.
+
+## Fire on a base
+
+Built 22 December 2026 from `bases-design.md`, 4.2, 4.4 and 4.10 (`src/sim/land/targets.ts`, `guns.ts`,
+`src/sim/combat/bombard.ts`; the figures are Claude's calls). A bombardment or a raid is sent at one part of a base:
+its airfield, its guns, its stores or its troops, and a raid at its ships or the canal's locks besides. Ships hit
+a field or a dump, which are large, from any range they reach. Guns and men are small: what falls among them goes
+down with the square of the range beyond 6,000 yards, and at night to a quarter. Half of what aircraft drop on guns
+falls where it was meant.
+
+- **Guns.** The effect is shared among the mounts that work. A mount in a turret stands six times what one in a field
+  pit does, one in a casemate three. A quarter of those put out are gone for good; the rest are back in three days, if
+  the base has supplies. Ships fire first at guns that have fired.
+- **Stores.** A unit of effect burns 20 tons of supplies and 20 of oil, never more than half of either at a time.
+- **Troops.** A unit costs a man, never more than a tenth of them in a day, and the day's fire tilts the day's fight
+  by up to a quarter: the most from 0.3 of a unit for each hundred men. It also keeps heads down on a beach as a wave
+  comes in. At a base of one's own only this can be ordered, on the enemy ashore. A quarter of what falls on a field
+  falls among the garrison.
+- **Unasked.** Warships lying within 15 miles of a base where their side's men are fighting give 5% of the main rounds
+  they have left in a day, by daylight. This took the place of a quarter more for being there, whatever they had to
+  fire: empty magazines, or guns that don't reach, are now worth nothing.
+- **The enemy ashore** stops a base's own work (its flying, yard, building, drafts and embarking) only while he is as
+  strong there as its garrison. It was any man of his at all, which with men who fall back inland would have shut a base
+  for months.
+- **A beaten garrison inland** that holds is no fight for the base (`foughtFor` in `src/sim/land/targets.ts`, 23 December
+  2026, Claude's call), however many they are: the port and field work, convoys come and go, and the staff sends on from it
+  every man but those it keeps to hunt them, half as many again as it believes they are worth. The day they attack, it is a
+  fight for the base again. Men taken away from an attack don't count as lost to it.
+
+## Airfields
+
+Built 22 December 2026 from `bases-design.md`, 4.5 and 4.7 (`src/sim/land/fields.ts`). A base has the fields its file
+names (`airfield.fields`), or one of its own name where it names none; the war keeps each one's days of work and
+whether it is open.
+
+- **Built by date.** The player builds nothing; engineers build what history's did, by its days. Work can begin on the
+  day it began (`begun`), or 30 days before the field was in use where that isn't on record. Each day after that with
+  500 men and supplies there is a day of work, a field for each 500 men, the earliest first. A field opens when it has
+  had the days history's took and its own day has come: never sooner, and later by as long as the men came late.
+- **The work stays with the place.** Whoever takes a base has its fields as they are and goes on from there. A war
+  that opens part way through has the work done so far, where one side held the place all along.
+- **Room.** A field holds the aircraft its stands were counted for, or 60 a runway. A transfer to a full base is
+  refused; a crowded one loses more on the ground when raided, in proportion. Units the record brings to a base come
+  in whether or not there is room, since it had them there (Claude's call: the design had them wait, and the B-29s
+  would never have come to Saipan). A base with no field by name stands for all those round it, and has room for at
+  least what the record had there as a war opened (Saigon, 523).
+- **Damage** is shared by the runways in use: a base with five takes five times the bombs to shut.
+- **Repair** is half a field a day by 500 men with supplies, less with fewer, and a quarter of it without supplies.
+- The base's panel shows them under "Air operations": each in use, being built or not yet begun, the aircraft there
+  against the room, and the damage.

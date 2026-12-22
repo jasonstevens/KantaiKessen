@@ -20,7 +20,7 @@ test('a task force is handed to the staff and taken back, and alerts are set apa
 
   // The fleet is the player's until it is left to the staff.
   const staff = page.getByRole('group', { name: 'Left to the staff' })
-  await expect(staff.getByLabel('Fleet operations')).not.toBeChecked()
+  for (const what of ["Air units' moves", 'Fleet operations', 'Troop moves']) await expect(staff.getByLabel(what)).not.toBeChecked()
   await staff.getByLabel('Fleet operations').click()
   await expect(staff.getByLabel('Fleet operations')).toBeChecked()
   await staff.getByLabel('Fleet operations').click()

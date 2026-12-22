@@ -17,6 +17,15 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "islet",
+    "fix": "recorded"
+  },
+  "unloading": {
+    "over": "beach",
+    "tonsPerDay": 1200,
+    "fix": "generated"
+  },
   "airfield": {
     "land": true,
     "seaplanes": true,
@@ -83,7 +92,8 @@
     "Position checked against Wikipedia, \"Funafuti International Airport\" (https://en.wikipedia.org/wiki/Funafuti_International_Airport): -8.525, 179.196, 3 nautical miles away.",
     "Wikipedia, \"Naval Base Funafuti\" (https://en.wikipedia.org/wiki/Naval_Base_Funafuti): the landing of 2 October 1942 and the coral runway of 5,000 feet in use that November.",
     "C. D. Melson, Condition Red: Marine Defense Battalions in World War II (Marine Corps Historical Center, 1996), pp. 4-6 and 29-32 (https://www.ibiblio.org/hyperwar/USMC/USMC-C-Defense/index.html)",
-    "Still from memory, with no source found: the kind of port it was and its seaplane station: UNSURE."
+    "Still from memory, with no source found: the kind of port it was and its seaplane station: UNSURE.",
+    "Ground: Wikipedia, \"Funafuti\" (https://en.wikipedia.org/wiki/Funafuti), opened 22 December 2026: an atoll of islets."
   ],
   "notes": "The day in November is my estimate. Its guns are the typical armament of a wartime defence battalion (eight 155 mm, twelve 90 mm, nineteen 40 mm, twenty-eight 20 mm), so estimated."
 }

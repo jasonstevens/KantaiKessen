@@ -22,6 +22,15 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "broken",
+    "fix": "recorded"
+  },
+  "unloading": {
+    "over": "beach",
+    "tonsPerDay": 1200,
+    "fix": "generated"
+  },
   "airfield": {
     "land": true,
     "seaplanes": false
@@ -29,6 +38,7 @@
   "sources": [
     "Wikipedia, \"Invasion of Salamaua–Lae\" (https://en.wikipedia.org/wiki/Invasion_of_Salamaua–Lae): landed on 8 March 1942.",
     "Wikipedia, \"Salamaua–Lae campaign\" (https://en.wikipedia.org/wiki/Salamaua–Lae_campaign): Lae taken on 16 September 1943, Salamaua on the 11th.",
-    "Still from memory, with no source found: its position and the kind of port it was: UNSURE."
+    "Still from memory, with no source found: its position and the kind of port it was: UNSURE.",
+    "Ground: Wikipedia, \"Landing at Lae\" (https://en.wikipedia.org/wiki/Landing_at_Lae), opened 22 December 2026: flat ground backed by dense jungle and mangrove swamp."
   ]
 }

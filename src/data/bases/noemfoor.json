@@ -22,6 +22,15 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "broken",
+    "fix": "recorded"
+  },
+  "unloading": {
+    "over": "beach",
+    "tonsPerDay": 1200,
+    "fix": "generated"
+  },
   "airfield": {
     "land": true,
     "seaplanes": false,
@@ -47,7 +56,8 @@
     "Position checked against Wikipedia, \"Numfor\" (https://en.wikipedia.org/wiki/Numfor): -1.030, 134.880, 6 nautical miles away.",
     "R. R. Smith, The Approach to the Philippines (US Army in World War II, https://www.ibiblio.org/hyperwar/USA/USA-P-Approach/index.html), pp. 397-423: Kamiri and Namber finished by the end of May 1944, a third begun; the landing of 2 July 1944 and Kamiri in use from the 4th.",
     "Wikipedia, \"Battle of Noemfoor\" (https://en.wikipedia.org/wiki/Battle_of_Noemfoor): Japanese troops there in December 1943.",
-    "Still from memory, with no source found: the kind of port it was and the days it changed hands: UNSURE."
+    "Still from memory, with no source found: the kind of port it was and the days it changed hands: UNSURE.",
+    "Ground: Wikipedia, \"Battle of Noemfoor\" (https://en.wikipedia.org/wiki/Battle_of_Noemfoor), opened 22 December 2026: coral terraces and a tall hill under rainforest."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 3 nautical miles off, at the nearest open water. Moved 1.3 nautical miles to the nearest open water when the land mask was rebuilt from GSHHG's full-resolution coast (13 December 2026). Japan is entered as holding it from April 1942 with the rest of the region; troops are on record only from December 1943. The day Kamiri opened is my estimate."
 }

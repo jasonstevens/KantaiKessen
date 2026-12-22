@@ -12,6 +12,15 @@
     }
   ],
   "port": "anchorage",
+  "ground": {
+    "kind": "islet",
+    "fix": "recorded"
+  },
+  "unloading": {
+    "over": "beach",
+    "tonsPerDay": 1200,
+    "fix": "generated"
+  },
   "airfield": {
     "land": false,
     "seaplanes": true
@@ -22,7 +31,8 @@
   "sources": [
     "Position checked against Wikipedia, \"Seenu Atoll\" (https://en.wikipedia.org/wiki/Seenu_Atoll): -0.650, 73.160, 1 nautical mile away.",
     "Wikipedia, \"RAF Gan\" (https://en.wikipedia.org/wiki/RAF_Gan): airstrips on Gan begun in August 1941, to be ready by mid-May 1942.",
-    "Still from memory, with no source found: the kind of port it was, its seaplane station and its oil (a round figure): UNSURE."
+    "Still from memory, with no source found: the kind of port it was, its seaplane station and its oil (a round figure): UNSURE.",
+    "Ground: Wikipedia, \"Addu Atoll\" (https://en.wikipedia.org/wiki/Addu_Atoll), opened 22 December 2026: an atoll."
   ],
   "notes": "Its strip on Gan is on record only as planned, so it stays a seaplane base here."
 }

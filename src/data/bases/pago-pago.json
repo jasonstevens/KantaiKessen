@@ -12,6 +12,15 @@
     }
   ],
   "port": "harbour",
+  "ground": {
+    "kind": "broken",
+    "fix": "recorded"
+  },
+  "unloading": {
+    "over": "lighters",
+    "tonsPerDay": 2500,
+    "fix": "generated"
+  },
   "channel": [
     {
       "lat": -14.31,
@@ -76,7 +85,8 @@
     "Its entrance channel was traced on 13 December 2026 through the water GSHHG's full-resolution coast draws: the path from the seaward end that keeps furthest from the shore, simplified to a few legs, ending at its position.",
     "F. O. Hough, V. E. Ludwig and H. I. Shaw, Pearl Harbor to Guadalcanal (History of U.S. Marine Corps Operations in World War II, vol. 1), p. 68 (https://www.ibiblio.org/hyperwar/USMC/I/USMC-I-II-1.html): four 6-inch naval guns and six 3-inch anti-aircraft guns.",
     "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), p. 212 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-24.html): 2,500 feet of Tafuna's runway usable on 6 April 1942; its two coral runways, 6,000 and 3,000 feet, finished in late June.",
-    "Still from memory, with no source found: its seaplane station and its oil (a round figure): UNSURE."
+    "Still from memory, with no source found: its seaplane station and its oil (a round figure): UNSURE.",
+    "Ground: Wikipedia, \"Pago Pago\" (https://en.wikipedia.org/wiki/Pago_Pago), opened 22 December 2026: mountainsides straight over the harbour."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 480 metres off, at the nearest open water. Its field for land aircraft was left out before 22 December 2026."
 }

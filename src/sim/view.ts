@@ -2,6 +2,8 @@ import { cannotRebuild, rebuildsOpen, syncRebuilds } from './logistics/rebuild.t
 import { type SearchView, WEATHER_SECONDS, type WeatherChart, baseRadarNmi, enemyAir, gunRangeNmi, searchViews, weatherChart } from './chartView.ts'
 import { radarFit } from './detect/contacts.ts'
 
+import { type BelievedBase, type EnemyFleetView, type StaffPlanView, believedBase, enemyFleetView, plansView } from './staffView.ts'
+
 export type { SearchView, WeatherChart } from './chartView.ts'
 import { type AdmiralView, admiralViews } from './admiralView.ts'
 export type { AdmiralStatus, AdmiralView } from './admiralView.ts'
@@ -28,19 +30,25 @@ import type { AirMission, FlightPhase, Home, Load } from './air/types.ts'
 import { type DeckNeed, deckNeed, deckPace, whyNoWind } from './air/wind.ts'
 import { type AttackView, type MeetingView, ownAttack, ownMeeting, type RaidLevel, countSeen, countShare, levelsSeen, seenAttacking, theirAttack, theirMeeting } from './air/strikeView.ts'
 import { fittedStations } from './combat/formation.ts'
-import type { AircraftRole, Base, CraftKind, Experience, GameData, Navy, ShipClass, ShipType } from './data/schema.ts'
+import { carries } from './data/lift.ts'
+import type { AircraftRole, Base, CraftKind, Experience, GameData, GroundKind, GunRole, Navy, ShipClass, ShipType, UnloadingOver } from './data/schema.ts'
 import type { Contact } from './detect/contacts.ts'
 import type { Message } from './detect/messages.ts'
+import { type FieldView, basedThere, fieldRoom, fieldViews } from './land/fields.ts'
+import { hasWorks } from './land/ground.ts'
+import { generatedFlak, gunsOf } from './land/guns.ts'
 import { flotillaPosition } from './logistics/flotilla.ts'
 import { forceRangeNmi, maxSpeedKnots } from './logistics/fuel.ts'
 import { type FuelOutlook, describeShortfall, fuelOutlook, isOilerForce } from './logistics/reach.ts'
 import { type OilProposal, proposeOil } from './logistics/rendezvous.ts'
-import { OFF_BASE_NMI, carries, menOf, roomOf } from './logistics/supply.ts'
-import type { BattleEffect, Decision, RepairParty, ShipState, SimState, Troops, World } from './state.ts'
+import { OFF_BASE_NMI, dailyUse, menOf, roomOf, suppliesRoom } from './logistics/supply.ts'
+import type { BaseState, BattleEffect, Decision, RepairParty, ShipState, SimState, Troops, World } from './state.ts'
 import { MAX_SPEED_KNOTS, type Side, type TaskForce } from './unit/taskForce.ts'
 import { type Position, distanceNmi } from './world/geometry.ts'
 import { type LightLevel, lightAt } from './world/sky.ts'
 import { type Weather, weatherAt } from './world/weather.ts'
+import { type BaseTarget, type ShoreTarget, foughtFor } from './land/targets.ts'
+import { hoursToUnload } from './logistics/unloading.ts'
 
 /**
  * What a ship looks like from above, from her class's record: turrets, flight deck, batteries, tubes and
@@ -240,7 +248,7 @@ export interface FlightView {
   waypoints: Position[]
   /** The time of the last report of its target its leader has had. */
   heard?: SimTime
-  target?: { contactId?: number; baseId?: string; baseName?: string; what?: 'airfield' | 'locks' | 'ships'; position: Position }
+  target?: { contactId?: number; baseId?: string; baseName?: string; what?: BaseTarget; position: Position }
   staff: boolean
   /** Held armed with no target yet; and what a strike is armed for, and whether that is being changed. */
   held: boolean
@@ -509,7 +517,7 @@ export interface MessageView extends Message {
 /** The view carries this many of the side's latest messages. */
 const MESSAGES_SHOWN = 200
 
-export interface TaskForceView extends Omit<TaskForce, 'orders'> {
+export interface TaskForceView extends Omit<TaskForce, 'bombarding' | 'orders' | 'unloading'> {
   /** What its fuel will do for it at its present speed, and the staff's proposal for oil where it hasn't enough (`logistics/reach.ts`). */
   fuel: FuelOutlook & { proposal?: OilProposal; warning?: string }
   /** It has an oiler with oil aboard: other forces can meet it for oil. */
@@ -528,8 +536,12 @@ export interface TaskForceView extends Omit<TaskForce, 'orders'> {
   atBase: string | undefined
   /** The side's other task forces close enough to join. */
   alongside: number[]
-  /** The enemy base it lies off, close enough to land troops. */
+  /** The base it lies off, close enough to land troops: an enemy's, or one of its own with the enemy ashore. */
   offBase: string | undefined
+  /** The bombardment it is carrying out. */
+  /** Lying off a port while its cargo goes ashore, and about how long it has to go with the port to itself. */
+  unloading?: { base: string; over: UnloadingOver; hours: number }
+  bombarding?: { base: string; what: ShoreTarget; minutes: number; rounds: number }
   /** The troops it carries, by formation. */
   troops: TroopsView[]
   /** For a disabled ship it lies by: which ship could tow her and how fast, or why none can (`combat/disabled.ts`). */
@@ -617,6 +629,7 @@ export interface FlotillaView {
   to?: string
   /** What the whole flotilla can carry in supplies, how far its craft go, and whether they carry torpedoes or depth charges. */
   carriesTons?: number
+  carriesMen?: number
   enduranceNmi?: number
   speedKnots?: number
   torpedoes?: boolean
@@ -633,6 +646,10 @@ export interface BaseView {
   side: Side
   /** What kind of port it is, which sets how far out the chart names it. */
   port: Base['port']
+  /** How cargo goes ashore there, and how much in a day. */
+  unloading: { over: UnloadingOver; tonsPerDay: number }
+  /** What its ground is like to fight over, and, for the side that holds it, whether its men have works prepared there (`land/ground.ts`). */
+  ground: { kind: GroundKind; works: boolean }
   /** The navy that holds it, by the record's owners on the side holding it; none where the record never has that side holding it. */
   navy: Navy | undefined
   /** What can fly from it, and for the side that holds it how badly its field is cratered, 0 to 1. */
@@ -640,19 +657,43 @@ export interface BaseView {
   /** The viewing side's ships lying there, those laid up among them. Empty at the enemy's bases. */
   ships: ShipView[]
   /** The rest only for the side that holds it. What it has in its tanks and dumps, and the room it has for them. */
-  stocks?: { oilTons: number; suppliesTons: number; roomOilTons: number; roomSuppliesTons: number }
+  stocks?: { oilTons: number; suppliesTons: number; roomOilTons: number; roomSuppliesTons: number; /** Tons a day, at this week's flying. */ usedDaily: number }
   shipping: ShippingView[]
   garrison: TroopsView[]
-  /** How far along its airstrip is, 0 to 1, while one is being built. */
-  building?: number
+  /** Its guns as they are now, and whether its anti-aircraft guns are its garrison's, none being on record: only for the side that holds it. */
+  guns?: { batteries: BatteryView[]; generated: boolean }
+  /** Its fields for land aircraft, in use and to be built, and the aircraft there and that there is room for: only for the side that holds it. */
+  fields?: { each: FieldView[]; aircraft: number; room: number }
   /** A fight ashore: whose landing it is, and for the side whose men they are, how many are left. */
-  ashore?: { side: Side; men?: number }
+  ashore?: {
+    side: Side
+    men?: number
+    /** Whether the men ashore are attacking, and whether the garrison is. */
+    attacks: boolean
+    sallies: boolean
+    /** Only a beaten garrison that has fallen back inland and holds: the base works. */
+    heldOut: boolean
+    /** The player's order to their own men there: to attack, to hold, or left to the staff. */
+    ordered: boolean | null
+  }
   /** Its air warning radar's range in nautical miles, where it has one working: only for the side that holds it. */
   radarNmi?: number
   /** It holds the Panama Canal's locks; for the side that holds it, until when the canal is shut, if it is. */
   canal?: { shutUntil?: number }
   /** Its berths, fairways and wrecks, where the record has any, for laying out the ships lying there (`src/ui/chart/berths.ts`). */
   harbour?: HarbourView
+  /** What the side's staff believes of an enemy's base, or of the enemy ashore here. */
+  believed: BelievedBase
+}
+
+/** One battery of a base's guns. */
+export interface BatteryView {
+  entry: number
+  battery: string
+  gun: string
+  mounts: number
+  working: number
+  role: GunRole
 }
 
 /** What the record has of a base's harbour: the same for both sides. */
@@ -699,6 +740,10 @@ export interface SideView {
   expected: ExpectedShip[]
   /** What the side knows of the enemy's task forces, the latest seen first. */
   contacts: ContactView[]
+  /** The enemy's fleet as the side's staff believes it. */
+  enemyFleet: EnemyFleetView
+  /** What its staff intends, holds back from or has ordered. */
+  plans: StaffPlanView[]
   /** What the side has been told, the oldest first. */
   messages: MessageView[]
   battle: BattleView
@@ -715,7 +760,7 @@ export interface SideView {
   /** The side's flotillas, and the enemy's it has in sight. */
   flotillas: FlotillaView[]
   /** What the side's staff runs for it. */
-  staff: { convoys: boolean; operations: boolean; submarines: boolean }
+  staff: { airMoves: boolean; convoys: boolean; operations: boolean; submarines: boolean; troopMoves: boolean }
   /** The ship the player is looking at, in full. */
   detail?: ShipDetail
   /** The side's air searches, ordered or being flown. */
@@ -733,6 +778,11 @@ const FLOTILLA_SEEN_NMI = 12
 
 function troopsView(world: World, troops: readonly Troops[]): TroopsView[] {
   return troops.map(each => ({ unitId: each.unitId, name: world.data.groundUnits[each.unitId]?.name ?? each.unitId, men: each.men }))
+}
+
+function gunsView(state: SimState, world: World, base: BaseState): NonNullable<BaseView['guns']> {
+  const guns = gunsOf(state, world, base)
+  return { batteries: guns.map(({ entry, record, gun, working }) => ({ entry, battery: record.battery, gun: gun.name, mounts: record.mounts, working, role: record.role })), generated: generatedFlak(guns) && base.garrison.length > 0 }
 }
 
 function flotillaViews(state: SimState, world: World, side: Side): FlotillaView[] {
@@ -754,6 +804,7 @@ function flotillaViews(state: SimState, world: World, side: Side): FlotillaView[
         ...(flotilla.taskForceId !== undefined && { taskForceId: flotilla.taskForceId }),
         ...(flotilla.sea && { to: flotilla.sea.to }),
         carriesTons: (craft.carries?.cargoTons ?? 0) * flotilla.count,
+        carriesMen: (craft.carries?.troops ?? 0) * flotilla.count,
         enduranceNmi: craft.enduranceNmi,
         speedKnots: craft.speedKnots,
         torpedoes: craft.torpedoes !== undefined,
@@ -1145,7 +1196,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
       const outlook = fuelOutlook(state, world, taskForce)
       const proposal = outlook.reaches === false || (outlook.nearestOil && !outlook.nearestOil.reaches) ? proposeOil(state, world, taskForce) : undefined
       const light = lightAt(state.time, taskForce.position)
-      const { orders, ...rest } = taskForce
+      const { orders, unloading, ...rest } = taskForce
       const { targetTaskForceId, ...standing } = orders ?? {}
       const targetContact = targetTaskForceId === undefined ? undefined : contactOf.get(targetTaskForceId)
       return {
@@ -1168,8 +1219,9 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         alongside: ownForces.filter(other => other !== taskForce && distanceNmi(taskForce.position, other.position) <= ALONGSIDE_NMI).map(other => other.id),
         offBase: state.bases.find(base => {
           const record = world.data.bases[base.id]
-          return base.side !== side && record !== undefined && distanceNmi(taskForce.position, record.position) <= OFF_BASE_NMI
+          return (base.side !== side || base.ashore !== undefined) && record !== undefined && distanceNmi(taskForce.position, record.position) <= OFF_BASE_NMI
         })?.id,
+        ...(taskForce.bombarding && { bombarding: { base: taskForce.bombarding.base, what: taskForce.bombarding.what, minutes: taskForce.bombarding.minutes, rounds: taskForce.bombarding.rounds } }),
         troops: troopsView(world, taskForce.cargo?.troops ?? []),
         radarNmi: taskForce.shipIds.reduce((best, id) => Math.max(best, radarFit(world.data, id, state.time).rangeNmi), 0),
         ...commanderView(state, world, taskForce),
@@ -1178,6 +1230,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         ...(taskForce.patrol && { patrol: { ...taskForce.patrol, centre: { ...taskForce.patrol.centre } } }),
         ...(taskForce.convoy && { convoy: { ...taskForce.convoy } }),
         ...(taskForce.landing && { landing: { ...taskForce.landing } }),
+        ...(unloading && { unloading: { base: unloading.base, over: world.data.bases[unloading.base]!.unloading.over, hours: hoursToUnload(state, world, taskForce, world.data.bases[unloading.base]!) } }),
         ...(taskForce.intoWind && { intoWind: { ...taskForce.intoWind } }),
         ...(taskForce.keepingClear && { keepingClear: { ...taskForce.keepingClear } }),
         ...(taskForce.disabled && { disabled: { ...taskForce.disabled }, towOffered: towOffered(state, world, taskForce) }),
@@ -1196,24 +1249,39 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         marker: { ...(record.marker ?? record.position) },
         side: base.side,
         port: record.port,
+        unloading: { over: record.unloading.over, tonsPerDay: record.unloading.tonsPerDay },
+        ground: { kind: record.ground.kind, works: base.side === side && hasWorks(record, side, state.time) },
         navy: navyAt(record, base.side, state.time),
         ...(record.airfield && { airfield: { ...record.airfield, ...(base.side === side && { damage: base.airfieldDamage ?? 0 }) } }),
         ships: base.side === side ? own.filter(ship => ship.base === base.id).flatMap(ship => views.get(ship.id) ?? []) : [],
-        ...(base.side === side && { stocks: { oilTons: Math.round(base.oilTons), suppliesTons: Math.round(base.suppliesTons), roomOilTons: roomOf(record).oilTons, roomSuppliesTons: roomOf(record).suppliesTons } }),
+        ...(base.side === side && { stocks: { oilTons: Math.round(base.oilTons), suppliesTons: Math.round(base.suppliesTons), roomOilTons: roomOf(record).oilTons, roomSuppliesTons: Math.round(suppliesRoom(state, record, base)), usedDaily: dailyUse(state, base) } }),
         shipping: base.side !== side ? [] : Object.entries(base.shipping).flatMap(([classId, count]): ShippingView[] => {
           const shipClass = world.data.classes[classId]
           return shipClass && count > 0 ? [{ classId, name: shipClass.name, type: shipClass.type, count, ...carries(shipClass) }] : []
         }).sort((a, b) => a.name.localeCompare(b.name)),
         garrison: base.side === side ? troopsView(world, base.garrison) : [],
-        ...(base.side === side && base.building !== undefined && { building: base.building }),
-        ...(base.ashore && { ashore: { side: base.ashore.side, ...(base.ashore.side === side && { men: menOf(base.ashore.troops) }) } }),
+        ...(base.side === side && { guns: gunsView(state, world, base) }),
+        ...(base.side === side && base.fields && { fields: { each: fieldViews(world, base, state.time), aircraft: basedThere(state, world, base.id), room: fieldRoom(world, base) } }),
+        ...(base.ashore && {
+          ashore: {
+            side: base.ashore.side,
+            ...(base.ashore.side === side && { men: menOf(base.ashore.troops) }),
+            attacks: base.ashore.attacks === true,
+            sallies: base.defence?.attacks === true,
+            heldOut: !foughtFor(base),
+            ordered: (base.side === side ? base.defence : base.ashore.side === side ? base.ashore : undefined)?.ordered ?? null,
+          },
+        }),
         ...(base.side === side && baseRadarNmi(world.data, base.id, state.time) > 0 && { radarNmi: baseRadarNmi(world.data, base.id, state.time) }),
         ...(record.canal && { canal: base.side === side && base.canalShut ? { shutUntil: base.canalShut.until } : {} }),
         ...harbourView(state, world, record),
+        believed: believedBase(state, world, side, base),
       }]
     }),
     expected,
     contacts: state.contacts.filter(contact => contact.side === side).map(contact => contactView(world, contact)).sort((a, b) => b.lastSeen - a.lastSeen || a.id - b.id),
+    enemyFleet: enemyFleetView(state, world, side),
+    plans: plansView(state, world, side),
     messages: state.messages.filter(message => message.side === side).slice(-MESSAGES_SHOWN).map(message => messageView(world, message)),
     battle: {
       marks,
