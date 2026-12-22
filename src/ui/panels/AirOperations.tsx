@@ -70,15 +70,16 @@ const keyOf = (home: Home): string => ('shipId' in home ? `ship:${home.shipId}` 
 function flightLines(flights: readonly FlightView[]): { key: string; text: string; ids: number[]; verb: 'Cancel' | 'Recall' | undefined; watchable: boolean }[] {
   const lines = new Map<string, { key: string; text: string; ids: number[]; aircraft: number; verb: 'Cancel' | 'Recall' | undefined; flight: FlightView }>()
   for (const flight of flights) {
-    const target = flight.target?.contactId !== undefined ? ` on contact ${flight.target.contactId}` : flight.target?.baseName ? ` on ${flight.target.what === 'locks' ? 'the Panama Canal locks' : `${flight.target.baseName}${flight.target.what === 'ships' ? ' harbour' : ''}`}` : flight.mission === 'strike' ? ' on a reported position' : ''
+    const target = flight.target?.contactId !== undefined ? ` on contact ${flight.target.contactId}` : flight.target?.baseName ? ` on ${flight.target.what === 'locks' ? 'the Panama Canal locks' : `${flight.target.baseName}${flight.target.what === 'ships' ? ' harbour' : ''}`}` : flight.held ? '' : flight.mission === 'strike' ? ' on a reported position' : ''
     // A carrier's strike goes a deckload at a time, each a flight of its own.
     const load = flight.deckload !== undefined && flights.some(other => other !== flight && other.deckload !== undefined && other.deckload !== flight.deckload && other.mission === flight.mission && keyOf(other.home) === keyOf(flight.home)) ? `, deckload ${flight.deckload + 1}` : ''
-    const key = `${keyOf(flight.home)}|${flight.mission}|${flight.phase}|${target}${load}`
+    const key = `${keyOf(flight.home)}|${flight.mission}|${flight.phase}|${flight.held}|${flight.changing}|${target}${load}`
     const verb = flight.phase === 'arming' || flight.phase === 'spotting' || flight.phase === 'ready' ? 'Cancel' as const : flight.phase === 'formingUp' || flight.phase === 'outbound' || flight.phase === 'onStation' ? 'Recall' as const : undefined
     const line = lines.get(key) ?? { key, text: '', ids: [], aircraft: 0, verb, flight }
     line.ids.push(flight.id)
     line.aircraft += flight.aircraft
-    line.text = `${flight.homeName}: ${MISSION_LABELS[flight.mission].toLowerCase()}${target}${load}, ${line.aircraft} aircraft, ${PHASE_LABELS[flight.phase]}${flight.staff ? ' (staff)' : ''}`
+    const state = flight.held ? `held armed for ${flight.load === 'land' ? 'a target on land' : 'ships'}` : flight.changing ? `changing its load for ${flight.load === 'land' ? 'bombs' : 'ships'}` : PHASE_LABELS[flight.phase]
+    line.text = `${flight.homeName}: ${MISSION_LABELS[flight.mission].toLowerCase()}${target}${load}, ${line.aircraft} aircraft, ${state}${flight.staff ? ' (staff)' : ''}`
     lines.set(key, line)
   }
   return [...lines.values()].map(({ key, text, ids, verb, flight }) => ({ key, text, ids, verb, watchable: watchable(flight) }))
@@ -104,7 +105,8 @@ export function AirOperations({ squadrons, flights, orders, contacts, bases, sid
   const ours = flights.filter(flight => homeKeys.has(keyOf(flight.home)))
   const scouts = squadrons.filter(squadron => squadron.ready > 0 && !squadron.cannot && squadron.role !== 'fighter')
   const scout = scouts.find(squadron => squadron.id === searchSquadron) ?? scouts[0]
-  const able = strikeSquadrons(squadrons)
+  // Aircraft held armed go with the next strike ordered, so they count as ready for one.
+  const able = strikeSquadrons(squadrons.map(squadron => (squadron.held > 0 ? { ...squadron, ready: squadron.ready + squadron.held } : squadron)))
   // The aim moves with what is sent, so it is reckoned on what is typed; what can't reach is then left out.
   const typed = new Map(able.flatMap(squadron => {
     const count = Math.min(squadron.ready, Math.floor(Number(send[squadron.id] ?? 0)))
@@ -122,6 +124,7 @@ export function AirOperations({ squadrons, flights, orders, contacts, bases, sid
   const verdicts = new Map(targets.map(each => [each.key, judgeTarget(each, able, reach)]))
   const verdict = aimed && verdicts.get(aimed.key)
   const escort = escortLine(able, sending, aimed)
+  const holdFor = aimed?.kind === 'base' && target?.part !== 'ships' ? 'land' as const : 'ships' as const
 
   function chooseTarget(key: string, part?: BasePart): void {
     setTarget({ key, ...(part && { part }) })
@@ -140,6 +143,17 @@ export function AirOperations({ squadrons, flights, orders, contacts, bases, sid
       if (aimed.contactId !== undefined) onCommand({ type: 'OrderStrike', squadrons: parts, contactId: aimed.contactId })
       else if (aimed.baseId !== undefined) onCommand({ type: 'OrderBaseAttack', squadrons: parts, baseId: aimed.baseId, what: target?.part ?? 'airfield' })
     }
+    setSend({})
+  }
+
+  /** Arms what is typed and holds it: for the target chosen if that is on land, else for ships. */
+  function holdArmed(): void {
+    const byHome = new Map<string, { squadronId: number; count: number }[]>()
+    for (const squadron of able) {
+      const count = typed.get(squadron.id)
+      if (count) byHome.set(keyOf(squadron.home), [...(byHome.get(keyOf(squadron.home)) ?? []), { squadronId: squadron.id, count }])
+    }
+    for (const parts of byHome.values()) onCommand({ type: 'HoldStrike', squadrons: parts, load: holdFor })
     setSend({})
   }
 
@@ -358,6 +372,7 @@ export function AirOperations({ squadrons, flights, orders, contacts, bases, sid
               <p className={`strike-escort ${escort.tone}`}><i />{escort.text}</p>
               <div className="panel-buttons">
                 <button type="button" onClick={() => setSend(Object.fromEntries([...fillSend(able, aimed)].map(([id, count]) => [id, String(count)])))}>Fill with all ready</button>
+                <button type="button" disabled={typed.size === 0} onClick={holdArmed} {...whyTip(`Arms them for ${holdFor === 'land' ? 'a target on land' : 'ships'} and holds them below. The next strike ordered takes them first, about half an hour sooner; a carrier hit with them aboard burns the worse, and a change of load takes half as long again as arming.`, typed.size === 0 && 'Put a number in "Send" for at least one squadron.')}>Hold armed</button>
                 <button type="submit" className="primary" disabled={!aimed || sending.size === 0 || !verdict?.ok} {...whyTip('Order strike', !aimed && 'Choose a target first.', sending.size === 0 && 'Put a number in "Send" for at least one squadron.', verdict && !verdict.ok && verdict.why)}>Order strike</button>
               </div>
             </form>

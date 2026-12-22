@@ -2,10 +2,11 @@ import type { AircraftRole } from '../data/schema.ts'
 import type { SimState, World } from '../state.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
 import { classOf } from '../logistics/fuel.ts'
-import { type FlightPlan, planFlight } from './flights.ts'
+import { type FlightPlan, armSeconds, planFlight } from './flights.ts'
 import { practiceFor } from './practice.ts'
+import { type Held, LOOSE_SECONDS, loadFor, readyWith, takeHeld } from './readiness.ts'
 import { type HomeInfo, homeInfo, homeKey, squadronOf } from './squadrons.ts'
-import type { Flight, FlightPart } from './types.ts'
+import type { Flight, FlightPart, Load } from './types.ts'
 import { deckload } from './wind.ts'
 
 /**
@@ -74,21 +75,55 @@ function waveOfForce(state: SimState, info: Extract<HomeInfo, { kind: 'carrier' 
   return state.nextId++
 }
 
-/** Orders a strike, or a raid on a base: a carrier's in deckloads, a base's or a catapult ship's as one flight. Returns its flights, or why it can't be flown. */
+/** Gives a flight just ordered the aircraft that were held: it is ready as soon as the last of its own is, and any with the wrong load have it changed. */
+function armFromHeld(state: SimState, world: World, flight: Flight, held: Held[], load: Load | undefined): void {
+  let ready = 0
+  let changes: Load | undefined
+  for (const part of flight.parts) {
+    const role = world.data.aircraft[squadronOf(state, part.squadronId)?.aircraft ?? '']?.role
+    if (!role) continue
+    const cold = armSeconds(role, flight.mission)
+    let wanted = part.count
+    for (const each of held) {
+      if (each.squadronId !== part.squadronId || wanted <= 0 || each.count <= 0) continue
+      const taken = Math.min(wanted, each.count)
+      const { seconds, changes: rearms } = readyWith(state, each, role, load, cold)
+      ready = Math.max(ready, seconds)
+      if (rearms) changes = each.load
+      if (each.loose !== undefined && each.loose > state.time) flight.loose = Math.max(flight.loose ?? -Infinity, each.loose)
+      each.count -= taken
+      wanted -= taken
+    }
+    if (wanted > 0) ready = Math.max(ready, cold)
+  }
+  flight.phaseEnds = state.time + ready
+  if (changes) {
+    flight.changing = { from: changes, since: state.time }
+    flight.loose = flight.phaseEnds + LOOSE_SECONDS
+  }
+}
+
+/** Orders a strike, or a raid on a base: a carrier's in deckloads, a base's or a catapult ship's as one flight, its held aircraft first. Returns its flights, or why it can't be flown. */
 export function planStrike(state: SimState, world: World, side: Side, plan: StrikePlan): Flight[] | string {
+  const first = squadronOf(state, plan.parts[0]?.squadronId ?? -1)
+  const load = plan.target ? loadFor(plan.target) : 'ships'
+  const { held, flights: taken } = first ? takeHeld(state, first.home, plan.staff === true && plan.mission === 'strike') : { held: [], flights: [] }
+  const flights = cutAndPlan(state, world, side, { ...plan, load: load ?? held[0]?.load ?? 'ships' })
+  if (typeof flights === 'string') state.flights.push(...taken)
+  else if (held.length > 0) for (const flight of flights) armFromHeld(state, world, flight, held, load)
+  return flights
+}
+
+/** A strike's flights as they are cut, each armed from cold. */
+function cutAndPlan(state: SimState, world: World, side: Side, plan: StrikePlan): Flight[] | string {
   // As one flight first, which finds anything wrong with it.
   const whole = planFlight(state, world, side, plan)
   if (typeof whole === 'string') return whole
   const info = homeInfo(state, world, whole.home)
-  const most = info?.kind === 'carrier' ? deckload(info.shipClass) : Infinity
   if (!info || info.kind !== 'carrier') return [whole]
   state.flights = state.flights.filter(flight => flight !== whole)
   const { together } = practiceFor(state, world, whole.home).strike
-  const kinds = whole.parts.flatMap((part): Kind[] => {
-    const role = world.data.aircraft[squadronOf(state, part.squadronId)?.aircraft ?? '']?.role
-    return role ? [{ ...part, role }] : []
-  })
-  const loads = cutDeckloads(kinds, most, together === 'force' && sendsTorpedoesFirst(world, info.taskForce, info.ship.id))
+  const loads = cutDeckloads(kindsOf(state, world, whole.parts), deckload(info.shipClass), together === 'force' && sendsTorpedoesFirst(world, info.taskForce, info.ship.id))
   const own = together === 'carrier' && loads.length > 1 ? state.nextId++ : undefined
   const flights: Flight[] = []
   for (const [nth, parts] of loads.entries()) {
@@ -101,4 +136,33 @@ export function planStrike(state: SimState, world: World, side: Side, plan: Stri
     flights.push(flight)
   }
   return flights
+}
+
+function kindsOf(state: SimState, world: World, parts: readonly FlightPart[]): Kind[] {
+  return parts.flatMap((part): Kind[] => {
+    const role = world.data.aircraft[squadronOf(state, part.squadronId)?.aircraft ?? '']?.role
+    return role ? [{ ...part, role }] : []
+  })
+}
+
+/**
+ * Arms the first deckload of these aircraft and holds it for an order: a base's, all of them. A home holds one strike:
+ * what it held already counts, and so does `before`, what was taken from it to be offered elsewhere first. Returns it,
+ * or why it can't be held.
+ */
+export function holdStrike(state: SimState, world: World, side: Side, parts: FlightPart[], load: Load, staff = false, before: readonly Held[] = []): Flight | string {
+  const first = squadronOf(state, parts[0]?.squadronId ?? -1)
+  const info = first && homeInfo(state, world, first.home)
+  if (!first || !info) return 'There is no such squadron.'
+  const { held, flights: taken } = takeHeld(state, first.home)
+  const torpedoFirst = info.kind === 'carrier' && practiceFor(state, world, first.home).strike.together === 'force' && sendsTorpedoesFirst(world, info.taskForce, info.ship.id)
+  const deck = info.kind === 'carrier' ? cutDeckloads(kindsOf(state, world, parts), deckload(info.shipClass), torpedoFirst)[0] ?? [] : parts
+  const flight = planFlight(state, world, side, { mission: 'strike', parts: deck, hold: true, load, ...(staff && { staff }) })
+  if (typeof flight === 'string') {
+    state.flights.push(...taken)
+    return flight
+  }
+  const credit = [...held, ...before.map(each => ({ ...each }))]
+  if (credit.length > 0) armFromHeld(state, world, flight, credit, load)
+  return flight
 }

@@ -71,17 +71,29 @@ export function gatherSearches(groups: readonly SearchGroup[]): SearchGroup[] {
   return gathered
 }
 
-/** A group's search, at first light if the day's, or a force at sea's second after noon, has not been flown and there is an enemy to look for. */
-export function planSearch(state: SimState, world: World, group: SearchGroup, contacts: readonly Contact[], enemy: readonly Position[]): void {
-  const { at, homes } = group
-  const local = localDays(state.time, at.lon)
+/** The day a group's next search would be for, counted from the epoch, a half more for the second after noon. */
+function searchDay(state: SimState, group: SearchGroup): number {
+  const local = localDays(state.time, group.at.lon)
   // A force at sea searches again after noon, as carriers did: one that came up during the forenoon has not yet looked round it.
-  const afternoon = local - Math.floor(local) >= 0.5 && !homes.some(each => each.info.kind === 'base')
-  const day = Math.floor(local) + (afternoon ? 0.5 : 0)
+  const afternoon = local - Math.floor(local) >= 0.5 && !group.homes.some(each => each.info.kind === 'base')
+  return Math.floor(local) + (afternoon ? 0.5 : 0)
+}
+
+/** Whether a group's search, at first light or a force at sea's second after noon, is still to fly with light for it and an enemy to look for. */
+export function searchDue(state: SimState, group: SearchGroup, enemy: readonly Position[]): boolean {
+  const { at } = group
+  const day = searchDay(state, group)
+  const afternoon = day % 1 !== 0
+  const { level } = lightAt(state.time, at)
   // One force's search does for those near it.
-  if (group.keys.some(key => state.airDays[key] === day) || (afternoon ? lightAt(state.time, at).level !== 'day' : lightAt(state.time, at).level === 'night') || sunAltitude(state.time + (afternoon ? 4 : 6) * 3600, at) <= 0) return
-  if (!enemy.some(position => Math.abs(position.lat - at.lat) < 25 && distanceNmi(position, at) < SEARCH_FRONT_NMI)) return
-  const flown = group.carriers ? carrierSearch(state, world, group, contacts) : allRound(state, world, homes)
+  if (group.keys.some(key => state.airDays[key] === day) || (afternoon ? level !== 'day' : level === 'night') || sunAltitude(state.time + (afternoon ? 4 : 6) * 3600, at) <= 0) return false
+  return enemy.some(position => Math.abs(position.lat - at.lat) < 25 && distanceNmi(position, at) < SEARCH_FRONT_NMI)
+}
+
+/** Flies a group's search. */
+export function planSearch(state: SimState, world: World, group: SearchGroup, contacts: readonly Contact[]): void {
+  const day = searchDay(state, group)
+  const flown = group.carriers ? carrierSearch(state, world, group, contacts) : allRound(state, world, group.homes)
   if (flown) for (const key of group.keys) state.airDays[key] = day
 }
 

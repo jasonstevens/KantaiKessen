@@ -10,9 +10,10 @@ import { type Light, lightAt, sunAltitude } from '../world/sky.ts'
 import { strikeAim } from './aim.ts'
 import { type Watcher, snooperCaught } from './direction.ts'
 import { deckOf, deckSeconds, hasCarriers, planFlight, rolesOf, strikePace } from './flights.ts'
-import { type HomeInfo, type Ready, airOrderOf, chance, flightCount, homeFields, homeInfo, homeKey, isAirborne, lose, partsOf, readyAt, roll, staffRuns } from './squadrons.ts'
-import { planStrike } from './planStrike.ts'
-import { type SearchGroup, gatherSearches, localDays, planSearch } from './search.ts'
+import { type HomeInfo, type Ready, airOrderOf, chance, flightCount, homeFields, homeInfo, homeKey, isAirborne, lose, partsOf, readyAt, roll, squadronOf, staffRuns } from './squadrons.ts'
+import { holdStrike, planStrike } from './planStrike.ts'
+import { type Held, isHeld, takeHeld } from './readiness.ts'
+import { type SearchGroup, gatherSearches, localDays, planSearch, searchDue } from './search.ts'
 import type { Flight, FlightPart, Home, Squadron } from './types.ts'
 
 /** Lookouts make out aircraft this far off by day, and this far at night. */
@@ -188,6 +189,27 @@ function strikeParts(ready: Ready[], nmi: number, escortShare: number): FlightPa
   return parts
 }
 
+/** A home's aircraft free for a strike: those ready, and those of its strike held armed (and, of its staff's raids still arming, those a report of ships takes back). */
+function withHeld(state: SimState, world: World, ready: readonly Ready[], ours: readonly Flight[], raids = false): Ready[] {
+  const all = ready.map(each => ({ ...each }))
+  for (const flight of ours) {
+    if (flight.phase !== 'arming' || !(isHeld(flight) || (raids && flight.staff && flight.mission === 'baseAttack'))) continue
+    for (const part of flight.parts) {
+      const known = all.find(each => each.squadron.id === part.squadronId)
+      if (known) known.count += part.count
+      else {
+        const squadron = squadronOf(state, part.squadronId)
+        const aircraft = squadron && world.data.aircraft[squadron.aircraft]
+        if (squadron && aircraft) all.push({ squadron, aircraft, count: part.count })
+      }
+    }
+  }
+  return all
+}
+
+/** The share of a home's ready fighters that go with a strike. */
+const escortShare = (info: HomeInfo): number => (info.kind === 'carrier' ? 0.4 : 0.6)
+
 /** The speed a flight of these parts goes at: its slowest aircraft's cruise. */
 function slowest(state: SimState, world: World, parts: readonly FlightPart[]): number {
   return Math.min(...rolesOf(state, world, parts).map(part => part.cruiseKnots))
@@ -197,15 +219,15 @@ function slowest(state: SimState, world: World, parts: readonly FlightPart[]): n
  * The strike a home would send at a contact and where: who goes settles how fast it flies and how long the deck takes,
  * which move the aim, which settles who reaches it. Nothing if none can, or it would get there after sunset.
  */
-function aimedStrike(state: SimState, world: World, info: HomeInfo, ready: Ready[], contact: Contact): { parts: FlightPart[]; at: Position } | undefined {
-  const share = info.kind === 'carrier' ? 0.4 : 0.6
+function aimedStrike(state: SimState, world: World, info: HomeInfo, ready: Ready[], contact: Contact, held: boolean): { parts: FlightPart[]; at: Position } | undefined {
+  const share = escortShare(info)
   let at = contact.position
   let parts: FlightPart[] = []
   let arrives = 0
   for (let pass = 0; pass < 3; pass++) {
     parts = strikeParts(ready, distanceNmi(info.position, at), share)
     if (parts.length === 0) return undefined
-    const pace = strikePace(deckOf(info), rolesOf(state, world, parts))
+    const pace = strikePace(deckOf(info), rolesOf(state, world, parts), 'strike', held)
     at = strikeAim(contact, state.time, info.position, pace.knots, pace.deckSeconds)
     arrives = state.time + pace.deckSeconds + (distanceNmi(info.position, at) / pace.knots) * 3600
   }
@@ -214,8 +236,8 @@ function aimedStrike(state: SimState, world: World, info: HomeInfo, ready: Ready
   return parts.length === 0 || sunAltitude(arrives, at) <= 0 ? undefined : { parts, at }
 }
 
-/** The staff's air operations for one home: a morning search, fighters overhead when the enemy is near, and strikes. */
-function runHome(state: SimState, world: World, home: Home, info: HomeInfo, squadrons: Squadron[], light: Light, contacts: Contact[], enemyFields: Position[]): void {
+/** The staff's air operations for one home by day: fighters overhead when the enemy is near, and strikes. True if the enemy is near enough to threaten it. */
+function runHome(state: SimState, world: World, home: Home, info: HomeInfo, squadrons: Squadron[], light: Light, contacts: Contact[], enemyFields: Position[]): boolean {
   const key = homeKey(home)
   const day = Math.floor(localDays(state.time, info.position.lon))
   const ready = readyAt(state, world, info, squadrons)
@@ -223,15 +245,15 @@ function runHome(state: SimState, world: World, home: Home, info: HomeInfo, squa
 
   // Fighters overhead while the enemy's aircraft, carriers or airfields are near.
   const fighters = ready.filter(each => each.aircraft.role === 'fighter').reduce((sum, each) => sum + each.count, 0) + ours.filter(flight => flight.mission === 'cap').reduce((sum, flight) => sum + flightCount(flight), 0)
+  const threatened = light.level === 'day' && (
+    state.flights.some(flight => flight.side !== info.side && flight.detected !== undefined && isAirborne(flight) && distanceNmi(flight.position, info.position) < CAP_THREAT_NMI)
+    || contacts.some(contact => contact.held && distanceNmi(contact.position, info.position) < CAP_THREAT_NMI)
+    || (info.kind === 'carrier' && enemyFields.some(field => distanceNmi(field, info.position) < CAP_THREAT_NMI))
+  )
   if (fighters > 0) {
-    const threatened = light.level === 'day' && (
-      state.flights.some(flight => flight.side !== info.side && flight.detected !== undefined && isAirborne(flight) && distanceNmi(flight.position, info.position) < CAP_THREAT_NMI)
-      || contacts.some(contact => contact.held && distanceNmi(contact.position, info.position) < CAP_THREAT_NMI)
-      || (info.kind === 'carrier' && enemyFields.some(field => distanceNmi(field, info.position) < CAP_THREAT_NMI))
-    )
     setCap(state, home, threatened ? Math.max(2, Math.ceil(fighters * (info.kind === 'carrier' ? 0.4 : 0.5))) : 0)
   }
-  if (light.level !== 'day') return
+  if (light.level !== 'day') return false
 
   // Fighters over a landing in their reach, relieved as each patrol turns for home.
   if (info.kind === 'base' && !ours.some(flight => flight.mission === 'cap' && flight.target && flight.phase !== 'returning' && flight.phase !== 'circling' && flight.phase !== 'landing')) {
@@ -259,7 +281,7 @@ function runHome(state: SimState, world: World, home: Home, info: HomeInfo, squa
 
   // A strike on the best report in reach, if it gets there before the sun sets: it may come home in the dark.
   // A strike on ships goes whether or not the day's raid on an airfield is out; a second raid waits for the first.
-  const striking = ours.some(flight => flight.mission === 'strike' && flight.armed)
+  const striking = ours.some(flight => flight.mission === 'strike' && flight.armed && !isHeld(flight))
   const raiding = ours.some(flight => flight.mission === 'baseAttack' && flight.armed)
   if (!striking) {
     let best: { contact: Contact; score: number } | undefined
@@ -277,10 +299,10 @@ function runHome(state: SimState, world: World, home: Home, info: HomeInfo, squa
       if (!best || score > best.score) best = { contact, score }
     }
     if (best) {
-      const strike = aimedStrike(state, world, info, ready, best.contact)
+      const strike = aimedStrike(state, world, info, withHeld(state, world, ready, ours, true), best.contact, ours.some(isHeld))
       if (strike) {
         planStrike(state, world, info.side, { mission: 'strike', parts: strike.parts, target: { taskForceId: best.contact.taskForceId, position: strike.at, ...(hasCarriers(best.contact.estimate) && { carriers: true }) }, staff: true })
-        return
+        return threatened
       }
     }
     // With no ships to strike, a base's bombers go for the nearest enemy airfield once a day.
@@ -294,22 +316,54 @@ function runHome(state: SimState, world: World, home: Home, info: HomeInfo, squa
       }
       if (nearest) {
         // Half of each squadron goes: the rest are kept armed for ships that are reported.
-        const parts = strikeParts(ready.map(each => ({ ...each, count: Math.ceil(each.count * RAID_SHARE) })), nearest.nmi, 0.6)
+        const parts = strikeParts(withHeld(state, world, ready, ours).map(each => ({ ...each, count: Math.ceil(each.count * RAID_SHARE) })), nearest.nmi, 0.6)
         const arrives = parts.length === 0 ? 0 : state.time + deckSeconds(deckOf(info), rolesOf(state, world, parts), 'baseAttack') + (nearest.nmi / slowest(state, world, parts)) * 3600
         if (parts.length > 0 && sunAltitude(arrives, nearest.position) > 0) {
           const flight = planStrike(state, world, info.side, { mission: 'baseAttack', parts, target: { baseId: nearest.id, what: nearest.land ? 'airfield' : 'ships', position: { ...nearest.position } }, staff: true })
           if (typeof flight !== 'string') state.airDays[`raid:${key}`] = day
-          return
+          return threatened
         }
       }
     }
+    if (info.kind === 'carrier') raidAgain(state, world, info, ours, contacts)
   }
+  return threatened
+}
+
+/**
+ * A carrier's staff with a strike held, and nothing heard of ships for three hours, sends it at the field its force's
+ * raid has just left still working, once: "There is need for a second attack wave" (Hiryu's leader over Midway), and
+ * Nagumo's order to change torpedoes for bombs a quarter of an hour later.
+ */
+function raidAgain(state: SimState, world: World, info: Extract<HomeInfo, { kind: 'carrier' | 'catapult' }>, ours: readonly Flight[], contacts: readonly Contact[]): void {
+  const held = ours.find(isHeld)
+  const taskForce = info.taskForce
+  if (!held || !taskForce || contacts.some(contact => state.time - contact.lastSeen <= STRIKE_REPORT_SECONDS && worth(contact) > 0)) return
+  const raid = state.flights.find(flight => flight.side === info.side && flight.mission === 'baseAttack' && flight.attack?.ended !== undefined && flight.attack.what === 'airfield' && 'shipId' in flight.home && taskForce.shipIds.includes(flight.home.shipId))
+  const baseId = raid?.attack?.baseId
+  const record = baseId === undefined ? undefined : world.data.bases[baseId]
+  const base = state.bases.find(candidate => candidate.id === baseId)
+  if (!record || !base || base.side === info.side || (base.airfieldDamage ?? 0) >= 0.5) return
+  const once = `again:${homeKey({ shipId: info.ship.id })}:${base.id}`
+  const day = Math.floor(localDays(state.time, info.position.lon))
+  if (state.airDays[once] === day) return
+  const flights = planStrike(state, world, info.side, { mission: 'baseAttack', parts: held.parts.map(part => ({ ...part })), target: { baseId: base.id, what: 'airfield', position: { ...record.position } }, staff: true })
+  if (typeof flights !== 'string') state.airDays[once] = day
+}
+
+/** By day, a home the enemy threatens with nothing yet to strike holds its first deckload armed for ships. `before`: what its searches took its held strike from. */
+function keepHeld(state: SimState, world: World, home: Home, info: HomeInfo, squadrons: Squadron[], before: readonly Held[]): void {
+  const key = homeKey(home)
+  if (state.flights.some(flight => flight.mission === 'strike' && flight.armed && homeKey(flight.home) === key)) return
+  const parts = strikeParts(readyAt(state, world, info, squadrons), 0, escortShare(info))
+  if (parts.length > 0) holdStrike(state, world, info.side, parts, 'ships', true, before)
 }
 
 /** The staff of each side runs the air operations left to it. */
 export function airStaff(state: SimState, world: World): void {
   const byHome = squadronsByHome(state)
   const byForce = new Map<string, SearchGroup>()
+  const threatened: { home: Home; info: HomeInfo; squadrons: Squadron[] }[] = []
   const contacts: Record<Side, Contact[]> = { allies: [], japan: [] }
   for (const contact of state.contacts) contacts[contact.side].push(contact)
   const fields: Record<Side, Position[]> = { allies: [], japan: [] }
@@ -328,8 +382,8 @@ export function airStaff(state: SimState, world: World): void {
     const other: Side = info.side === 'allies' ? 'japan' : 'allies'
     // By night the staff only brings its fighters down; its searches go at first light, before the sun is up.
     const light = lightAt(state.time, info.position)
-    if (light.level === 'day') runHome(state, world, home, info, squadrons, light, contacts[info.side], fields[other])
-    else setCap(state, home, 0)
+    if (light.level !== 'day') setCap(state, home, 0)
+    else if (runHome(state, world, home, info, squadrons, light, contacts[info.side], fields[other])) threatened.push({ home, info, squadrons })
     if (light.level === 'night') continue
     const key = info.kind === 'base' ? `search:base:${info.base.id}` : `search:tf:${info.taskForce?.id}`
     const group = byForce.get(key) ?? { keys: [key], at: info.position, carriers: false, homes: [] }
@@ -337,10 +391,16 @@ export function airStaff(state: SimState, world: World): void {
     if (info.kind === 'carrier') group.carriers = true
     byForce.set(key, group)
   }
+  const stoodDown: Held[] = []
   for (const group of gatherSearches([...byForce.values()])) {
     const side = (group.homes[0] as { info: HomeInfo }).info.side
-    planSearch(state, world, group, contacts[side], presence[side === 'allies' ? 'japan' : 'allies'])
+    const enemy = presence[side === 'allies' ? 'japan' : 'allies']
+    if (!searchDue(state, group, enemy)) continue
+    // The scouts come first: a held strike is stood down for them, and what they leave of it held again.
+    for (const { home } of group.homes) stoodDown.push(...takeHeld(state, home).held)
+    planSearch(state, world, group, contacts[side])
   }
+  for (const { home, info, squadrons } of threatened) keepHeld(state, world, home, info, squadrons, stoodDown)
 }
 
 /** A search aircraft that has found a force holds it in sight. */

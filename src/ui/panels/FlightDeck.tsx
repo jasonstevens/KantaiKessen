@@ -125,6 +125,9 @@ export function FlightDeck({ deck, ship, time }: FlightDeckProps) {
           ))}
         </tbody>
       </table>
+      <p className="deck-burns" {...tip('What would feed a fire if she were hit now: aircraft armed and not yet off, the more in a closed hangar and while their weapons are being changed, those just down, and those below')}>
+        Would burn: <b>{Math.round(deck.readiness.fireLoad * 100)}%</b> · armed: <b>{deck.readiness.armed}</b> · weapons loose about: <b>{deck.readiness.loose}</b>
+      </p>
       <p className="hint">Her deck crew works the aircraft; missions are ordered in her task force's "Air operations".</p>
     </section>
   )

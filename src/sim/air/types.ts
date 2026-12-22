@@ -66,6 +66,9 @@ export interface FlightPart {
   count: number
 }
 
+/** What bombers are armed with: torpedoes and armour-piercing bombs for ships at sea, or bombs for a target on land. */
+export type Load = 'land' | 'ships'
+
 /** What a flight is sent against. */
 export interface FlightTarget {
   /** The enemy task force, as its contact was held when the flight was ordered; or, for a patrol, the force of its own side it flies over. */
@@ -142,6 +145,14 @@ export interface Flight {
   detected?: SimTime
   /** Ordered by the staff, not the player. */
   staff?: boolean
+  /** A strike held armed with no target yet: it waits in the hangar or on the field for an order. */
+  hold?: true
+  /** What it is armed for. */
+  load?: Load
+  /** Its load is being changed for another, since when; done as its arming ends. */
+  changing?: { from: Load; since: SimTime }
+  /** Until when weapons taken off its aircraft lie about where it was armed. */
+  loose?: SimTime
   /** Which deckload of its carrier's strike it is, from 0, and the wave it leaves with: flights of one wave wait for each other. */
   deckload?: number
   wave?: number

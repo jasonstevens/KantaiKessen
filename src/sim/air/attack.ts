@@ -12,6 +12,7 @@ import { objectiveWeight, objectivesOfShip } from '../unit/admiral.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, destination, distanceNmi } from '../world/geometry.ts'
 import type { Weather } from '../world/weather.ts'
+import { fireLoad } from './readiness.ts'
 import { EXPERIENCE_FACTOR, chance, flightCount, homeFields, homeKey, isAirborne, lose, partsOf, roll, sawAction, squadronOf } from './squadrons.ts'
 import type { AttackKind, AttackSection, Flight, SectionRun, StrikeMeeting } from './types.ts'
 
@@ -163,28 +164,6 @@ export interface AttackResult {
   hit: Map<string, { bombs: number; torpedoes: number }>
 }
 
-/** Aircraft struck below in a Japanese hangar stood fuelled, and often armed, in a closed space; an American carrier drained her fuel lines under attack. */
-const HANGAR_LOAD: Record<Side, number> = { allies: 0.1, japan: 0.3 }
-
-/** How much of what would burn a carrier has aboard, 0 to 1: aircraft fuelled and armed and not yet off, those just down, and those below. */
-export function aircraftAboard(state: SimState, shipId: string, side: Side): number {
-  const key = homeKey({ shipId })
-  let armed = 0
-  for (const squadron of state.squadrons) {
-    if (!('shipId' in squadron.home) || squadron.home.shipId !== shipId) continue
-    let out = 0
-    for (const flight of state.flights) for (const part of flight.parts) if (part.squadronId === squadron.id) out += part.count
-    armed += Math.max(0, squadron.strength - out) * HANGAR_LOAD[side]
-  }
-  for (const flight of state.flights) {
-    if (homeKey(flight.home) !== key || isAirborne(flight) || flight.phase === 'landing') continue
-    const left = flight.phase === 'launching' ? Math.max(0, flightCount(flight) - flight.moved) : flightCount(flight)
-    armed += left * (flight.armed ? 1 : 0.5)
-  }
-  for (const squadron of state.squadrons) if ('shipId' in squadron.home && squadron.home.shipId === shipId) for (const batch of squadron.servicing) armed += batch.count * 0.3
-  return Math.min(1, armed / 30)
-}
-
 /** A hit on a carrier wrecks aircraft aboard her: those waiting to go, and those below. */
 function wreckAboard(state: SimState, shipId: string, share: number): void {
   const key = homeKey({ shipId })
@@ -331,7 +310,7 @@ export function runSection(state: SimState, world: World, raid: Flight, section:
     const bombKg = raid.bombKg ?? aircraft.bombs?.kg ?? 100
     if (roll(state) < Math.min(0.9, each * (level ? drops : 1))) {
       const carrier = target.shipClass.aircraft.flightDeck !== undefined
-      const aboard = carrier ? aircraftAboard(state, target.ship.id, target.ship.side) : 0
+      const aboard = carrier ? fireLoad(state, world, target.ship.id, raid.met?.warned ?? raid.detected !== undefined) : 0
       applyBombHit(context, target.ship, { bombKg, along: 0.05 + 0.9 * roll(state), level, aircraft: aboard })
       if (carrier) wreckAboard(state, target.ship.id, 0.25)
       run.bombHits++

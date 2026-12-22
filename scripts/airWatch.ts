@@ -1,5 +1,5 @@
 import { type AirBench, airBenchState, isCarrier, runAirBench, type AirOutcome } from '../src/sim/air/airBench.ts'
-import { aircraftAboard } from '../src/sim/air/attack.ts'
+import { fireLoad } from '../src/sim/air/readiness.ts'
 import type { Flight } from '../src/sim/air/types.ts'
 import type { SimState, World } from '../src/sim/state.ts'
 import type { Side, TaskForce } from '../src/sim/unit/taskForce.ts'
@@ -67,7 +67,7 @@ export function playSeed(world: World, bench: AirBench, seed: number, watched: b
       if (watch[contact.side].sighted === undefined && contact.lastSeen > opened && forces.get(contact.taskForceId)?.carrier) watch[contact.side].sighted = hours()
     }
     for (const flight of state.flights) {
-      if (flight.mission !== 'strike' && flight.mission !== 'baseAttack') continue
+      if (flight.mission !== 'strike' && flight.mission !== 'baseAttack' && !flight.attack) continue
       flights.set(flight.id, flight)
       if (flight.met && !metCarriers.has(flight.id) && [...forces.values()].some(force => force.carrier && force.taskForce.side !== flight.side && distanceNmi(force.taskForce.position, flight.met?.from ?? flight.position) < 5)) metCarriers.add(flight.id)
       if (flight.attack?.taskForceId !== undefined && forces.get(flight.attack.taskForceId)?.carrier) watch[flight.side].attacked ??= hours()
@@ -81,7 +81,7 @@ export function playSeed(world: World, bench: AirBench, seed: number, watched: b
         if (hit === 0) watch[ship.side].firstLoads.push(load)
       }
       hitsBefore.set(ship.id, hits)
-      loadBefore.set(ship.id, ship.sunk ? 0 : aircraftAboard(state, ship.id, ship.side))
+      loadBefore.set(ship.id, ship.sunk ? 0 : fireLoad(state, world, ship.id, true))
     }
   })
   for (const flight of flights.values()) {

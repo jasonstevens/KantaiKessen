@@ -2,11 +2,12 @@ import { cannotRebuild, startRebuild, syncRebuilds } from './logistics/rebuild.t
 import { keepShip, recallHeard } from './logistics/recall.ts'
 import { deferRefit, refitDue } from './logistics/refit.ts'
 import { cancelFlight, deckOf, hasCarriers, planFlight, rolesOf, roomAboard, strikePace } from './air/flights.ts'
-import { planStrike } from './air/planStrike.ts'
+import { holdStrike, planStrike } from './air/planStrike.ts'
+import { isHeld } from './air/readiness.ts'
 import { homeInfo, homeKey } from './air/squadrons.ts'
 import { strikeAim, tooOldToStrike } from './air/aim.ts'
 import { resume } from './air/wind.ts'
-import type { FlightPart, Home } from './air/types.ts'
+import type { FlightPart, Home, Load } from './air/types.ts'
 import { orderLanding } from './land/invasion.ts'
 import { ALONGSIDE_NMI, type Loading, enterPort, formTaskForce, joinTaskForces, newTaskForce } from './logistics/convoy.ts'
 import { moveFlotilla } from './logistics/flotilla.ts'
@@ -40,6 +41,7 @@ export type Command =
   | { type: 'FireTorpedoes'; shipId: string }
   | { type: 'FlyFlagAshore'; admiralId: string; baseId: string }
   | { type: 'FormTaskForce'; base: string; shipIds: string[]; name: string; loading?: Loading }
+  | { type: 'HoldStrike'; squadrons: FlightPart[]; load: Load }
   | { type: 'JoinTaskForce'; taskForceId: number; intoId: number }
   | { type: 'KeepShip'; shipId: string; keep: boolean }
   | { type: 'Land'; taskForceId: number; base: string }
@@ -226,6 +228,10 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       const formed = formTaskForce(state, world, side, command.base, ships, command.name, command.loading)
       return typeof formed === 'string' ? refuse(formed) : { ok: true }
     }
+    case 'HoldStrike': {
+      const flight = holdStrike(state, world, side, command.squadrons, command.load)
+      return typeof flight === 'string' ? refuse(flight) : { ok: true }
+    }
     case 'JoinTaskForce': {
       const taskForce = findTaskForce(state, side, command.taskForceId)
       const into = findTaskForce(state, side, command.intoId)
@@ -284,7 +290,8 @@ function apply(state: SimState, world: World, side: Side, command: Command): Com
       // It is sent to where the contact should be when it gets there, run on from the last report.
       const parts = rolesOf(state, world, command.squadrons)
       if (parts.length === 0) return refuse('No aircraft were chosen.')
-      const pace = strikePace(deckOf(from), parts)
+      const held = state.flights.some(flight => isHeld(flight) && first !== undefined && homeKey(flight.home) === homeKey(first.home))
+      const pace = strikePace(deckOf(from), parts, 'strike', held)
       const position = strikeAim(contact, state.time, from.position, pace.knots, pace.deckSeconds)
       const flights = planStrike(state, world, side, { mission: 'strike', parts: command.squadrons, target: { taskForceId: contact.taskForceId, position, ...(hasCarriers(contact.estimate) && { carriers: true }) } })
       return typeof flights === 'string' ? refuse(flights) : { ok: true }

@@ -17,8 +17,9 @@ import { STAR_SHELL_LIGHT_NMI, burning, burningShip, puffAt } from './combat/lig
 import type { CompartmentKind, SystemKind } from './combat/shipModel.ts'
 import type { SimTime } from './core/clock.ts'
 import { type DeckRates, deckOf } from './air/flights.ts'
+import { type Readiness, isHeld, readinessOf } from './air/readiness.ts'
 import { aloft, available, cannotOperate, flightCount, homeInfo, homeKey, isAirborne, isReequipping, staffRuns } from './air/squadrons.ts'
-import type { AirMission, FlightPhase, Home } from './air/types.ts'
+import type { AirMission, FlightPhase, Home, Load } from './air/types.ts'
 import { type DeckNeed, deckNeed, deckPace, whyNoWind } from './air/wind.ts'
 import { type AttackView, type MeetingView, ownAttack, ownMeeting, seenAttacking, theirAttack, theirMeeting } from './air/strikeView.ts'
 import { fittedStations } from './combat/formation.ts'
@@ -164,6 +165,8 @@ export interface DeckView {
   states: Record<DeckState, { aircraft: string; name: string; role: AircraftRole; count: number }[]>
   /** Why she can't work aircraft just now. */
   cannot?: string
+  /** What she has aboard that would burn if she were hit now, 0 to 1; her aircraft with their weapons on; and those of them with weapons loose about them, their load being changed. */
+  readiness: Readiness
 }
 
 export interface SquadronView {
@@ -181,6 +184,8 @@ export interface SquadronView {
   establishment: number
   /** Free to be given a mission now. */
   ready: number
+  /** Held armed for a strike: an order for one takes them first. */
+  held: number
   aloft: number
   experience: Experience
   radiusNmi: number
@@ -212,6 +217,10 @@ export interface FlightView {
   heard?: SimTime
   target?: { contactId?: number; baseId?: string; baseName?: string; what?: 'airfield' | 'locks' | 'ships'; position: Position }
   staff: boolean
+  /** Held armed with no target yet; and what a strike is armed for, and whether that is being changed. */
+  held: boolean
+  load?: Load
+  changing: boolean
   /** Which deckload of its carrier's strike it is, from 0, and the wave it leaves with, where it waits for others. */
   deckload?: number
   wave?: number
@@ -866,7 +875,7 @@ function deckView(state: SimState, world: World, ship: ShipState, lifts: number)
       }
     }
   }
-  return { lifts, states, ...(cannot && { cannot }) }
+  return { lifts, states, readiness: readinessOf(state, world, ship.id, false), ...(cannot && { cannot }) }
 }
 
 function shipView(state: SimState, world: World, ship: ShipState): ShipView | undefined {
@@ -1164,6 +1173,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         strength: squadron.strength,
         establishment: squadron.establishment ?? squadron.strength,
         ready: available(state, squadron),
+        held: state.flights.reduce((sum, flight) => (isHeld(flight) ? sum + flight.parts.reduce((all, part) => all + (part.squadronId === squadron.id ? part.count : 0), 0) : sum), 0),
         aloft: aloft(state, squadron),
         experience: squadron.experience,
         radiusNmi: aircraft.radiusNmi,
@@ -1196,6 +1206,9 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         waypoints: flight.waypoints.map(waypoint => ({ ...waypoint })),
         ...(target && { target: { position: { ...target.position }, ...(contact && { contactId: contact.id }), ...(target.baseId !== undefined && { baseId: target.baseId, baseName: world.data.bases[target.baseId]?.name ?? '' }), ...(target.what && { what: target.what }) } }),
         staff: flight.staff === true,
+        held: flight.hold === true,
+        ...(flight.load && { load: flight.load }),
+        changing: flight.changing !== undefined && flight.phase === 'arming' && state.time < (flight.phaseEnds ?? 0),
         ...(flight.deckload !== undefined && { deckload: flight.deckload }),
         ...(flight.wave !== undefined && { wave: flight.wave }),
         ...(flight.heard !== undefined && { heard: flight.heard }),

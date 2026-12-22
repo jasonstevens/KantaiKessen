@@ -12,7 +12,7 @@ import { deckPace, deckload } from './wind.ts'
 import { ATTACK_NMI, approach, beginAttack, beginBaseAttack, stepAttack } from './strike.ts'
 import { type HomeInfo, available, cannotOperate, chance, flightCount, fromWater, homeFields, homeInfo, homeKey, isAirborne, lose, partsOf, squadronOf } from './squadrons.ts'
 import type { StrikePace } from './aim.ts'
-import type { AirMission, Flight, FlightPart, FlightTarget, Home } from './types.ts'
+import type { AirMission, Flight, FlightPart, FlightTarget, Home, Load } from './types.ts'
 
 /** A lift brings one aircraft up, or strikes one below, in this long. */
 const LIFT_SECONDS = 45
@@ -89,7 +89,7 @@ function whyMissed(state: SimState, flight: Flight, huntDone: boolean): string {
 }
 
 /** How long a type takes to fuel and arm for a mission. */
-function armSeconds(role: AircraftRole, mission: AirMission): number {
+export function armSeconds(role: AircraftRole, mission: AirMission): number {
   if (mission === 'cap') return 300
   if (mission === 'search' || mission === 'transfer') return 600
   if (role === 'fighter' || role === 'floatplane') return 900
@@ -176,6 +176,9 @@ export interface FlightPlan {
   /** A transfer's new home. */
   transferTo?: Home
   staff?: boolean
+  /** A strike to be armed and held, with no target yet, and what it is armed for. */
+  hold?: true
+  load?: Load
 }
 
 /** Orders a flight: its aircraft start fuelling and arming. Returns the flight, or why it can't be flown. */
@@ -236,6 +239,8 @@ export function planFlight(state: SimState, world: World, side: Side, plan: Flig
     ...(plan.search && { search: { ...plan.search, ...(plan.search.bearings && { bearings: [...plan.search.bearings] }) } }),
     ...(to && plan.transferTo && { transferTo: { ...plan.transferTo } }),
     ...(plan.staff && { staff: true }),
+    ...(plan.hold && { hold: true as const }),
+    ...(plan.load && { load: plan.load }),
   }
   state.flights.push(flight)
   return flight
@@ -527,7 +532,8 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
     if (!info || blocked) return
     flight.position = { ...info.position }
     if (flight.phase === 'arming') {
-      if (state.time < (flight.phaseEnds ?? 0)) return
+      // A held strike waits for its order, off the deck.
+      if (flight.hold || state.time < (flight.phaseEnds ?? 0)) return
       // A deck launches by day; a field or a catapult at any hour.
       if (info.kind === 'carrier') {
         if (lightAt(state.time, info.position).level === 'night') return
