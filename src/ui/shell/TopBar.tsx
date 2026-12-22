@@ -5,7 +5,7 @@ import { Logo } from './Logo.tsx'
 import { Flag, SIDE_FLAGS } from '../symbols/Flag.tsx'
 import type { ManualPageId } from '../help/manual/pages.ts'
 import { GAME_KEYS } from '../help/keys.ts'
-import { tip } from '../help/tip.ts'
+import { tip, whyTip } from '../help/tip.ts'
 import type { Side } from '../../sim/unit/taskForce.ts'
 
 interface TopBarProps {
@@ -13,6 +13,8 @@ interface TopBarProps {
   side: Side
   time: number
   paused: boolean
+  /** The war stopped on an error: its clock can't run and it can't be saved. */
+  stopped: boolean
   compression: number
   onPaused: (paused: boolean) => void
   onCompression: (compression: number) => void
@@ -40,15 +42,20 @@ interface BarButtonProps {
   line?: string
   page?: ManualPageId
   keys?: string
+  /** Why it can't be used now, where it can't. */
+  why?: string | undefined
   /** Its name for the Field Manual's "Show me". */
   guide?: string
   onClick: () => void
 }
 
+/** Why the clock and "Save game" are dimmed once the war has stopped on an error. */
+const STOPPED = 'The war has stopped on an error. Load a save from before it to go on.'
+
 /** One of the bar's icon buttons. */
-function BarButton({ icon, name, badge, line, page, keys, guide, onClick }: BarButtonProps) {
+function BarButton({ icon, name, badge, line, page, keys, why, guide, onClick }: BarButtonProps) {
   return (
-    <button type="button" className="bar-button" aria-label={name} {...tip(name, { line, page, keys })} data-guide={guide} onClick={onClick}>
+    <button type="button" className="bar-button" aria-label={name} disabled={why !== undefined} {...(why === undefined ? tip(name, { line, page, keys }) : whyTip(name, why))} data-guide={guide} onClick={onClick}>
       <FunctionIcon name={icon} height={22} />
       {badge !== undefined && badge > 0 && <span className="bar-badge" aria-hidden>{badge}</span>}
     </button>
@@ -77,14 +84,15 @@ export function TopBar(props: TopBarProps) {
       <Flag name={SIDE_FLAGS[props.side]} height={18} />
       <time className="clock">{formatTime(props.time)} GMT</time>
       <div className="telegraph" role="group" aria-label="Time compression">
-        <button type="button" className="telegraph-stop" aria-label="Stop" {...tip('Stop the clock', { line: 'The war waits while you think. Choose a speed to start it again.', page: 'clock', keys: GAME_KEYS.pause.shown })} aria-pressed={props.paused} onClick={() => props.onPaused(true)}>
+        <button type="button" className="telegraph-stop" aria-label="Stop" disabled={props.stopped} {...(props.stopped ? whyTip('Stop the clock', STOPPED) : tip('Stop the clock', { line: 'The war waits while you think. Choose a speed to start it again.', page: 'clock', keys: GAME_KEYS.pause.shown }))} aria-pressed={props.paused} onClick={() => props.onPaused(true)}>
           Stop<small>paused</small>
         </button>
         {COMPRESSIONS.map(value => (
           <button
             key={value}
             type="button"
-            {...tip(`${SPEED_LABELS[value]?.long ?? value} a second (${value.toLocaleString('en-GB')}×)`, { line: 'Alerts can stop or slow the clock when something happens: set which with the bell.', page: 'clock', keys: `${GAME_KEYS.faster.shown} ${GAME_KEYS.slower.shown}` })}
+            disabled={props.stopped}
+            {...tip(`${SPEED_LABELS[value]?.long ?? value} a second (${value.toLocaleString('en-GB')}×)`, props.stopped ? { why: STOPPED } : { line: 'Alerts can stop or slow the clock when something happens: set which with the bell.', page: 'clock', keys: `${GAME_KEYS.faster.shown} ${GAME_KEYS.slower.shown}` })}
             aria-pressed={!props.paused && value === props.compression}
             aria-current={value === props.compression ? 'true' : undefined}
             onClick={() => {
@@ -105,7 +113,7 @@ export function TopBar(props: TopBarProps) {
       </div>
       <div className="bar-buttons" role="group" aria-label="Wars">
         <BarButton icon="pennant" name="New war" onClick={props.onNewWar} />
-        <BarButton icon="logSave" name="Save game" onClick={props.onSave} />
+        <BarButton icon="logSave" name="Save game" why={props.stopped ? STOPPED : undefined} onClick={props.onSave} />
         <BarButton icon="logLoad" name="Load game" onClick={props.onLoad} />
       </div>
       <div className="bar-buttons" role="group" aria-label="Reference">

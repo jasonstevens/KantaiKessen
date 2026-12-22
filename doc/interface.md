@@ -676,6 +676,8 @@ The user took up both this and saves as files from the list of suggestions. What
 - **When it fails** (no room left, or a browser set to store nothing) an alert, "Autosave failed", says why, once,
   until one has been stored again. The clock runs on, and the saves already there are untouched, the oldest autosave
   included: it goes only as the new one is stored. The next is tried in its turn.
+- **Before another war:** the war in progress is autosaved as a save is loaded or a new war begun, if it has changed,
+  and "Load game" and "New war" say so. With autosave off they say to save it first.
 - **"Autosave" in Settings** turns it off. It is on as installed, and kept in the browser for every war, like "Hints".
 
 ## Saves as files (22 December 2026)
@@ -831,6 +833,14 @@ left."
   clock. One whose kind stops the clock is edged in brass.
 - **An order refused** ("Order refused" and the reason) is the last card of the same stack, in place of the banner
   at the top centre (my call: it was the other notice there).
+- **The war has stopped** (22 December 2026; Claude's calls). An error in the simulation stops the war it happened in,
+  as it may be half way through a tick. A card at the foot of the stack says so, with "Load game"; it has no
+  "Dismiss", and stays until another war is loaded or begun. The clock's strip and "Save game" are dimmed in their
+  places with the reason, orders are refused with it, and nothing of that war is saved from then on. The error itself
+  is in the browser's console.
+- **The game that can't be loaded:** where the land or the game's data doesn't arrive, a page says so in place of
+  "Loading the chart…", with "Try again". A new war that can't be set up says so too, and the war in progress is as
+  it was.
 
 ## Damage control as rebuilt (11 December 2026)
 

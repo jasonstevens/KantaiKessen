@@ -111,6 +111,18 @@ input {
   color: var(--ink-dim);
 }
 
+.trouble {
+  max-width: 460px;
+  padding: 24px;
+}
+.trouble h1 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+.trouble p {
+  margin: 0 0 14px;
+}
+
 .app {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -201,6 +213,10 @@ input {
 }
 
 /* The speed last in force, while the clock is stopped. */
+.telegraph button:disabled,
+.bar-button:disabled {
+  opacity: 0.4;
+}
 .telegraph button[aria-current='true'] {
   box-shadow: 0 0 0 1px var(--line);
   color: var(--ink);

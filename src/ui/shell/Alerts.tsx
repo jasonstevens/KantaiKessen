@@ -27,6 +27,10 @@ interface AlertsProps {
   warning?: { reason: string; onDismiss: () => void } | undefined
   /** Why the war could not be saved on its own account, with the way to dismiss it. */
   autosaveFailure?: { reason: string; onDismiss: () => void } | undefined
+  /** The war has stopped on an error, with the way to load another: the card stays until one is. */
+  stopped?: { onLoad: () => void } | undefined
+  /** The new war asked for could not be opened, with the way to dismiss it. */
+  newWarFailed?: { onDismiss: () => void } | undefined
   /** The answers an alert offers, where its kind has any: what to do with a ship running dry, meeting an oiler. */
   choicesFor: (message: MessageView) => { label: string; onChoose: () => void }[]
   /** The port a task force that has arrived lies off, if it can go in: its alert offers to. */
@@ -52,13 +56,13 @@ function Icon({ children }: { children: ReactNode }) {
  * What the player is being told of, at the chart's bottom left, the latest lowest, until each is dismissed. The
  * stack stands on whatever is open across the foot of the chart: a task force's sheet, or the message log.
  */
-export function Alerts({ alerts, side, onGoTo, onDismiss, onResume, settings, onSet, refusal, warning, autosaveFailure, choicesFor, portFor, onEnterPort, watchable, watching, onWatch }: AlertsProps) {
+export function Alerts({ alerts, side, onGoTo, onDismiss, onResume, settings, onSet, refusal, warning, autosaveFailure, stopped, newWarFailed, choicesFor, portFor, onEnterPort, watchable, watching, onWatch }: AlertsProps) {
   const stack = useRef<HTMLElement>(null)
   /** The alert whose "For these" is open, by its message. */
   const [picking, setPicking] = useState<number>()
 
   // The sheet and the log open and shut without telling the alerts, so the foot of the chart is watched for them.
-  const shown = alerts.length > 0 || refusal !== undefined || warning !== undefined || autosaveFailure !== undefined
+  const shown = alerts.length > 0 || [refusal, warning, autosaveFailure, stopped, newWarFailed].some(card => card !== undefined)
   useLayoutEffect(() => {
     const element = stack.current
     const main = element?.parentElement
@@ -76,7 +80,7 @@ export function Alerts({ alerts, side, onGoTo, onDismiss, onResume, settings, on
     return () => watcher.disconnect()
   }, [shown])
 
-  if (alerts.length === 0 && !refusal && !warning && !autosaveFailure) return null
+  if (!shown) return null
   const latest = alerts.slice(-SHOWN)
   return (
     <section className="alerts" aria-label="Alerts" ref={stack}>
@@ -88,7 +92,7 @@ export function Alerts({ alerts, side, onGoTo, onDismiss, onResume, settings, on
       )}
       {latest.map(({ message, action }) => {
         const set = alertAction(settings, message)
-        const stopped = action === 'pause' || action === 'slow'
+        const clockSet = action === 'pause' || action === 'slow'
         const port = message.kind === 'taskForceArrived' ? portFor(message) : undefined
         const choices = choicesFor(message)
         const watch = onWatch && watchable?.(message) === true
@@ -127,9 +131,9 @@ export function Alerts({ alerts, side, onGoTo, onDismiss, onResume, settings, on
                 ))}
               </div>
             )}
-            {(stopped || message.position || port || watch) && (
+            {(clockSet || message.position || port || watch) && (
               <div className="alert-buttons">
-                {stopped && <span className="alert-clock">{action === 'pause' ? 'Clock paused' : 'Clock slowed to 1×'}</span>}
+                {clockSet && <span className="alert-clock">{action === 'pause' ? 'Clock paused' : 'Clock slowed to 1×'}</span>}
                 {message.position && <button type="button" onClick={() => onGoTo(message)}>Go to</button>}
                 {watch && <button type="button" aria-pressed={message.flightId !== undefined && message.flightId === watching} onClick={() => onWatch(message)}>Watch</button>}
                 {port && <button type="button" className="primary" onClick={() => onEnterPort(message, port.id)}>Enter port at {port.name}</button>}
@@ -173,6 +177,30 @@ export function Alerts({ alerts, side, onGoTo, onDismiss, onResume, settings, on
             </button>
           </div>
           <p>{refusal.reason}</p>
+        </div>
+      )}
+      {newWarFailed && (
+        <div className="alert warned" role="alert">
+          <div className="alert-head">
+            <i className="log-mark urgent" />
+            <strong>The new war could not be opened</strong>
+            <button type="button" className="alert-icon" aria-label="Dismiss" {...tip("Dismiss")} onClick={newWarFailed.onDismiss}>
+              <Icon><path d="M6 6L18 18M18 6L6 18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></Icon>
+            </button>
+          </div>
+          <p>Something went wrong in the game as it was set up. The war in progress is as it was.</p>
+        </div>
+      )}
+      {stopped && (
+        <div className="alert stopping" role="alert">
+          <div className="alert-head">
+            <i className="log-mark urgent" />
+            <strong>The war has stopped</strong>
+          </div>
+          <p>Something went wrong in the game, and this war can’t go on from here or be saved as it is. Your earlier saves are untouched: load the last autosave, or a save of your own, to go on from there.</p>
+          <div className="alert-buttons">
+            <button type="button" className="primary" onClick={stopped.onLoad}>Load game</button>
+          </div>
         </div>
       )}
     </section>
