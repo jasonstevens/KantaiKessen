@@ -2,6 +2,7 @@ import type { ShipState } from '../state.ts'
 import { shipRecord } from '../data/ships.ts'
 import { damageControlOf, portablePumpsOf } from './crews.ts'
 import { burn } from './damage/fire.ts'
+import { work } from './damage/girder.ts'
 import { officer } from './damage/officer.ts'
 import { type Context, condition, modelOf, refresh } from './damage/state.ts'
 import { flow, pourRisers, shore } from './damage/water.ts'
@@ -31,6 +32,7 @@ export function damageStep(context: Context, ship: ShipState, seconds: number): 
   const portable = damage.abandoned === undefined ? portablePumpsOf(control, shipClass.type, now.power > 0) : 0
   flow(context, ship, model, damage, (now.pumps * model.pumpM3PerSecond + portable / 60) * seconds, seconds)
   pourRisers(context, model, damage, now.fireMain, seconds)
+  if (!work(context, ship, model, damage, seconds)) return
   if (!burn(context, ship, shipClass, model, damage, now, seconds)) return
   for (const party of damage.parties) {
     if (party.task === 'flood' && party.strength > 0) shore(model, damage, party.compartment, party.strength * seconds)
@@ -49,5 +51,5 @@ export function damageActive(ship: ShipState): boolean {
   const damage = ship.damage
   if (!damage || ship.sunk) return false
   const some = (values: readonly number[]): boolean => values.some(value => value > 0)
-  return damage.decisions.length > 0 || some(damage.fire) || some(damage.breach) || some(damage.riddled) || some(damage.leak) || some(damage.flood) || damage.deliberate.length > 0
+  return damage.decisions.length > 0 || some(damage.fire) || some(damage.breach) || some(damage.riddled) || some(damage.leak) || damage.girder.length > 0 || some(damage.flood) || damage.deliberate.length > 0
 }

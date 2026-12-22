@@ -1,9 +1,11 @@
 import type { Readiness } from '../../air/readiness.ts'
 import { timeFromGmt } from '../../core/clock.ts'
-import type { ShipState } from '../../state.ts'
-import { type Compartment, deckOf, inboard, outboard } from '../shipModel.ts'
+import type { ShipDamage, ShipState } from '../../state.ts'
+import { type Compartment, type ShipModel, deckOf, inboard, outboard } from '../shipModel.ts'
 import { burst, magazineExplosion, powderFire, strikesTubes } from './fire.ts'
+import { cutGirder, wreckEnd } from './girder.ts'
 import { type Context, ensureDamage, modelOf, note, refresh, roll, sinkShip } from './state.ts'
+import { tear } from './water.ts'
 
 /** What strikes a ship, where it gets to, and what it does there (`doc/simulation/damage.md`). */
 
@@ -278,22 +280,49 @@ export function applyStormDamage(context: Context, ship: ShipState, severity: nu
 export interface TorpedoHit {
   along: number
   from: 'port' | 'starboard'
+  /** The warhead, in kilograms of TNT. */
   warheadKg: number
+  /** A mine goes off under her bottom, where no side protection is. */
+  mine?: true
 }
 
-/** A warhead of this size, the Type 93's, does the whole of what follows; a smaller one in proportion. */
+/** The Type 93's warhead: the size of a hole goes with the two-thirds power of the charge. */
 const FULL_WARHEAD_KG = 490
-/** The chance it sets off a magazine it opens. */
-const TORPEDO_MAGAZINE_RISK = 0.25
+const HOLE_M2 = 8
+const INNER_HOLE_M2 = 4
+/** Side protection holds this many kilograms a metre of its depth: North Carolina's 5.6 m let some water by a 405 kg warhead. */
+const HELD_KG_PER_M = 70
+/** A bulkhead this near, in metres to the cube root of the charge, is sprung; within half of it, split. Houston's, 16 and 24 ft from 237 kg, both gave. */
+const BULKHEAD_REACH = 1.35
+const SPLIT_M2 = 0.5
+const SPRUNG_M2 = 0.2
 /** The chance its shock puts a system out of action, in the section it struck and those next to it. */
 const SHOCK = [0.5, 0.3, 0.12] as const
-/** The chance a bulkhead near the hole is sprung, and how far it leaks. */
-const BULKHEAD_SPRUNG = 0.6
-const SPRUNG_LEAK = 0.25
-/** The chance oil from her opened bunkers takes fire. */
-const OIL_FIRE = 0.6
+/** One hit in two opens the deck above it as well (judgement; Denver flooded at once on two decks). */
+const OPENS_UPWARDS = 0.5
+/** The chance oil from her opened bunkers takes fire: "unusual" in destroyers. */
+const OIL_FIRE_DESTROYER = 0.1
+const OIL_FIRE = 0.25
+/** The chance a hit that opens a main magazine sets it off: Juneau's, and none of seven others. */
+const MAGAZINE_GOES = 0.08
+/** Bombs stowed with nothing between them and her side go up half the time (Liscome Bay; the figure is judgement). */
+const BARE_STOWAGE_GOES = 0.5
+/** A cruiser's bombs for her floatplanes, in her foremost magazines, take her bow off (New Orleans, against four that kept theirs). */
+const FLOATPLANE_BOMBS_GO = 0.2
+/** A carrier of less than this is destroyed by her bomb stowage going up; a larger one loses that end. */
+const SMALL_CARRIER_TONS = 15000
 
-/** A torpedo explodes against a ship's side. */
+/** Opens the bulkheads at either end of a space something has exploded against, the nearer the wider. */
+function springBulkheads(model: ShipModel, damage: ShipDamage, section: number, along: number, tntKg: number, holdOf: (section: number) => Compartment): void {
+  const reach = BULKHEAD_REACH * Math.cbrt(tntKg)
+  const inside = (along * model.sections - section) * model.sectionLengthM
+  for (const [beside, metres] of [[section - 1, inside], [section + 1, model.sectionLengthM - inside]] as const) {
+    if (beside < 0 || beside >= model.sections || metres >= reach) continue
+    tear(damage, holdOf(section).index, holdOf(beside).index, metres < reach / 2 ? SPLIT_M2 : SPRUNG_M2 * (1 - metres / reach))
+  }
+}
+
+/** A torpedo explodes against a ship's side, or a mine under her. */
 export function applyTorpedoHit(context: Context, ship: ShipState, hit: TorpedoHit): void {
   const { state, world } = context
   const found = modelOf(world.data, ship.id)
@@ -301,59 +330,56 @@ export function applyTorpedoHit(context: Context, ship: ShipState, hit: TorpedoH
   const { shipClass, model } = found
   const damage = ensureDamage(ship, model)
   damage.torpedoHits++
-  const section = Math.min(model.sections - 1, Math.floor(hit.along * model.sections))
-  const holdOf = (at: number, side: 'centre' | 'port' | 'starboard'): Compartment | undefined => (at < 0 || at >= model.sections ? undefined : side === 'centre' ? inboard(model, at, hit.from) : outboard(model, at, side))
-  // A small ship can be broken in two by one large warhead.
-  if (model.displacementTons < 3200 && hit.warheadKg >= 300 && roll(context) < 0.35) {
-    sinkShip(context, ship, 'Broken in two by a torpedo')
-    return
+  const along = Math.min(0.999, Math.max(0, hit.along))
+  const section = Math.floor(along * model.sections)
+  const size = (hit.warheadKg / FULL_WARHEAD_KG) ** (2 / 3)
+  const inner = inboard(model, section, hit.from)
+  const outer = hit.mine ? inner : outboard(model, section, hit.from)
+  const open = (c: Compartment, m2: number): void => {
+    damage.breach[c.index] = (damage.breach[c.index] as number) + m2
   }
-  const centre = holdOf(section, 'centre') as Compartment
-  const before = damage.breach[centre.index] as number
-  if (model.wide) {
-    const wing = holdOf(section, hit.from) as Compartment
-    damage.breach[wing.index] = (damage.breach[wing.index] as number) + 6
-    for (const beside of [section - 1, section + 1]) {
-      const next = holdOf(beside, hit.from)
-      if (next) damage.breach[next.index] = (damage.breach[next.index] as number) + 1.5
+  note(state, damage, hit.mine ? `Mine under her, frame ${Math.round(along * 100)}.` : `Torpedo hit to ${hit.from}, frame ${Math.round(along * 100)}.`)
+  open(outer, HOLE_M2 * size)
+  springBulkheads(model, damage, section, along, hit.warheadKg, at => (hit.mine ? inboard(model, at, hit.from) : outboard(model, at, hit.from)))
+  // A side protection system holds a warhead it was deep enough for, leaks at one a little larger, and is broken by the rest.
+  const depth = !hit.mine && outer.kind === 'void' ? shipClass.layout.torpedoDefenceDepthM : 0
+  const load = depth > 0 ? hit.warheadKg / (HELD_KG_PER_M * depth) : Infinity
+  const opened = load > 1.3
+  if (opened && outer !== inner) {
+    open(inner, INNER_HOLE_M2 * size)
+    springBulkheads(model, damage, section, along, hit.warheadKg, at => inboard(model, at, hit.from))
+  } else if (!opened && load > 0.8) tear(damage, outer.index, inner.index, (0.3 * (load - 0.8)) / 0.5)
+
+  if (!cutGirder(context, ship, model, damage, along, hit.warheadKg)) return
+  if (opened && inner.kind === 'magazine' && !damage.deliberate.includes(inner.index)) {
+    const carrier = shipClass.aircraft.flightDeck
+    if (roll(context) < (carrier ? BARE_STOWAGE_GOES : MAGAZINE_GOES)) {
+      if (!carrier || model.displacementTons < SMALL_CARRIER_TONS) {
+        magazineExplosion(context, ship)
+        return
+      }
+      note(state, damage, 'Her bomb stowage has gone up.')
+      wreckEnd(context, ship, model, damage, section < model.sections / 2 ? 'bow' : 'stern', section)
+      for (const beside of [section - 1, section + 1]) if (beside >= 0 && beside < model.sections) open(inboard(model, beside, hit.from), INNER_HOLE_M2)
+    } else if (shipClass.aircraft.carried > 0 && (shipClass.type === 'heavyCruiser' || shipClass.type === 'lightCruiser') && !model.compartments.some(c => c.kind === 'magazine' && c.section < section) && roll(context) < FLOATPLANE_BOMBS_GO) {
+      note(state, damage, 'The bombs for her floatplanes have gone up.')
+      wreckEnd(context, ship, model, damage, 'bow', section)
     }
-    // A side protection system holds a warhead it was deep enough for; a larger one, or a ship with none, is opened to her vitals.
-    const depth = wing.kind === 'void' ? shipClass.layout.torpedoDefenceDepthM : 0
-    if (hit.warheadKg > 70 * depth) damage.breach[centre.index] = (damage.breach[centre.index] as number) + (depth > 0 ? 1.5 : 4)
-    else damage.leak[wing.index] = (damage.leak[wing.index] as number) + 0.03
-  } else {
-    damage.breach[centre.index] = (damage.breach[centre.index] as number) + 8
-    for (const beside of [section - 1, section + 1]) {
-      const next = holdOf(beside, 'centre')
-      if (next) damage.breach[next.index] = (damage.breach[next.index] as number) + 2
-    }
-  }
-  // Whether her vitals are open to it: a protection system deep enough for the warhead keeps the blast out of them.
-  const opened = (damage.breach[centre.index] as number) > before
-  const size = Math.min(1, hit.warheadKg / FULL_WARHEAD_KG)
-  if (opened && centre.kind === 'magazine' && !damage.deliberate.includes(centre.index) && roll(context) < TORPEDO_MAGAZINE_RISK * size) {
-    magazineExplosion(context, ship)
-    return
   }
   // The shock breaks machinery loose and cuts power well beyond the hole, less where the blast was kept out.
   for (const system of model.systems) {
     const away = Math.abs((model.compartments[system.compartment] as Compartment).section - section)
-    if (away < SHOCK.length && roll(context) < (SHOCK[away] as number) * (opened ? 0.5 + size : 0.5)) damage.systems[system.index] = 0
+    if (away < SHOCK.length && roll(context) < (SHOCK[away] as number) * (opened ? 0.5 + Math.min(1, size) : 0.5)) damage.systems[system.index] = 0
   }
-  if (opened) {
-    // Bulkheads to either side are sprung, and the water works through them until they are shored.
-    for (const beside of [section - 2, section - 1, section, section + 1, section + 2]) {
-      const next = holdOf(beside, 'centre')
-      if (next && roll(context) < BULKHEAD_SPRUNG) damage.leak[next.index] = (damage.leak[next.index] as number) + SPRUNG_LEAK * size * (0.5 + roll(context))
-    }
-    // Oil from her opened bunkers burns, and the fire goes up through the hole with it.
-    if (roll(context) < OIL_FIRE) {
-      const deck = model.compartments.find(c => c.section === section && c.level === 'deck') as Compartment
-      for (const index of [centre.index, deck.index]) damage.fire[index] = Math.min(1, (damage.fire[index] as number) + 0.3 + 0.4 * size)
-    }
-  } else if (roll(context) < 0.3) damage.fire[centre.index] = Math.min(1, (damage.fire[centre.index] as number) + 0.3)
+  const deck = deckOf(model, section)
+  if (roll(context) < OPENS_UPWARDS) {
+    damage.riddled[deck.index] = (damage.riddled[deck.index] as number) + 2 * size
+    damage.leak[deck.index] = (damage.leak[deck.index] as number) + 0.1
+  }
+  // Oil from her opened bunkers burns, and the fire goes up through the hole with it.
+  if (roll(context) < (shipClass.type === 'destroyer' || shipClass.type === 'escort' ? OIL_FIRE_DESTROYER : OIL_FIRE)) {
+    for (const index of [inner.index, deck.index]) damage.fire[index] = Math.min(1, (damage.fire[index] as number) + 0.3 + 0.4 * Math.min(1, size))
+  }
   damage.crewLost += Math.round(10 + 30 * roll(context))
-  note(state, damage, `Torpedo hit to ${hit.from}, frame ${Math.round(hit.along * 100)}.`)
   refresh(context, ship, model, damage)
 }
-

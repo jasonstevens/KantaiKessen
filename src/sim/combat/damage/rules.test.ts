@@ -3,9 +3,10 @@ import { timeFromGmt } from '../../core/clock.ts'
 import { createState, type ShipDamage, type ShipState, type SimState } from '../../state.ts'
 import { fixWeather } from '../../world/weather.ts'
 import { loadWorld } from '../../world/testWorld.ts'
-import { damageStep, ensureDamage, modelOf } from '../damage.ts'
+import { applyTorpedoHit, condition, damageStep, ensureDamage, modelOf, stability } from '../damage.ts'
 import { type Compartment, type ShipModel, deckOf } from '../shipModel.ts'
 import { flow } from './water.ts'
+import { work } from './girder.ts'
 
 /** The rules of `doc/simulation/damage.md`, one at a time, each on one ship at sea by herself with no enemy. */
 
@@ -88,5 +89,59 @@ describe('water', () => {
     run(minded, 6 * 3600, 60)
     expect(left.damage.floodTons).toBeGreaterThan(minded.damage.floodTons * 1.3)
     expect(minded.ship.sunk).toBeUndefined()
+  })
+})
+
+/** Over seeds, how many times something holds. */
+const times = (seeds: number, holds: (seed: number) => boolean): number => Array.from({ length: seeds }, (_, index) => holds(index + 1)).filter(Boolean).length
+
+describe('a torpedo', () => {
+  const strike = (each: Hull, along: number, warheadKg = 230): void => applyTorpedoHit({ state: each.state, world }, each.ship, { along, from: 'port', warheadKg })
+
+  it('splits a bulkhead two metres off, and leaves one twelve metres off to seep', () => {
+    const { model, ...rest } = hull('san-francisco')
+    const each = { model, ...rest }
+    // Two metres inside the forward end of a fireroom.
+    const room = model.compartments.find(c => c.kind === 'boilerRoom' && c.section >= 5) as Compartment
+    strike(each, (room.section + 2 / model.sectionLengthM) / model.sections)
+    const beside = (step: number): number => model.compartments.filter(c => c.level === 'hold' && c.section === room.section + step).reduce((most, c) => Math.max(most, ...model.compartments.filter(o => o.section === room.section && o.level === 'hold').map(o => each.damage.torn[c.index < o.index ? `${c.index}/${o.index}` : `${o.index}/${c.index}`] ?? 0)), 0)
+    expect(beside(-1)).toBeGreaterThanOrEqual(0.5)
+    expect(beside(1)).toBe(0)
+  })
+
+  it('in an engine room with a centreline bulkhead lists her more and stops fewer engines', () => {
+    const shipClass = world.data.classes[world.data.ships.takao!.class]!
+    const results = [true, false].map(centrelineBulkhead => {
+      const data = { ...world.data, classes: { ...world.data.classes, [world.data.ships.takao!.class]: { ...shipClass, layout: { ...shipClass.layout, centrelineBulkhead, torpedoDefenceDepthM: 0 } } } }
+      const model = modelOf(data, 'takao')!.model
+      const damage = ensureDamage({ id: 'takao', side: 'japan', fuelTons: 0 }, model)
+      const { section } = model.compartments.find(c => c.kind === 'engineRoom') as Compartment
+      for (const c of model.compartments) if (c.section === section && (c.side === 'centre' || c.side === 'centrePort')) damage.flood[c.index] = c.floodableM3
+      return { list: Math.abs(stability(model, damage).list), engines: condition(shipClass, model, damage).engines }
+    })
+    expect(results[0]!.list).toBeGreaterThan(results[1]!.list + 1)
+    expect(results[0]!.engines).toBeGreaterThan(results[1]!.engines)
+  })
+
+  it('that cut a destroyer\'s girder breaks her in hours with three machinery spaces flooded, and seldom with two', () => {
+    const breaks = (flooded: number): number => times(40, seed => {
+      const each = hull('fletcher', seed)
+      each.damage.girder.push({ atM: 55, loss: 0.8, holeM: 10 })
+      each.model.compartments.filter(c => c.kind === 'boilerRoom' || c.kind === 'engineRoom').slice(0, flooded).forEach(c => { each.damage.flood[c.index] = c.floodableM3 })
+      for (let minute = 0; minute < 600; minute++) if (!work({ state: each.state, world }, each.ship, each.model, each.damage, 60)) return true
+      return false
+    })
+    const machinery = hull('fletcher').model.compartments.filter(c => c.kind === 'boilerRoom' || c.kind === 'engineRoom').length
+    expect(breaks(machinery)).toBeGreaterThan(20)
+    expect(breaks(2)).toBeLessThan(12)
+  })
+
+  it('in the foremost section of a cruiser never sinks her by itself', () => {
+    expect(times(200, seed => {
+      const each = hull('minneapolis', seed)
+      strike(each, 0.03, 490)
+      run(each, 3600, 60)
+      return each.ship.sunk !== undefined
+    })).toBe(0)
   })
 })

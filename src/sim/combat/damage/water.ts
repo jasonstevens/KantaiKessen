@@ -1,7 +1,7 @@
 import type { ShipDamage, ShipState } from '../../state.ts'
 import { weatherAt } from '../../world/weather.ts'
 import type { Compartment, ShipModel } from '../shipModel.ts'
-import { type Context, GRAVITY, TONS_PER_M3, fraction, shipPosition } from './state.ts'
+import { type Context, GRAVITY, TONS_PER_M3, WATERPLANE, fraction, shipPosition } from './state.ts'
 
 /**
  * Water: in through holes below the waterline, in through holes above it once the sea reaches them, from space to space
@@ -14,8 +14,6 @@ import { type Context, GRAVITY, TONS_PER_M3, fraction, shipPosition } from './st
 const INFLOW = 2.7
 /** What an orifice passes of what a free jet would. */
 const ORIFICE = 0.6
-/** A hull's waterplane as a share of her length times her beam (judgement). */
-const WATERPLANE = 0.7
 /**
  * What no one has torn still leaks: piping, glands, cable holes and strained seams, from a space more than half full to
  * the next. Saratoga's three boiler rooms filled "principally through fractured piping", Houston's after engine room in

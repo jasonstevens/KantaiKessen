@@ -6,6 +6,7 @@ import { applyBombHit, applyNearMiss, applyShellHit, applyTorpedoHit, damageStep
 import type { CaseEvent, CaseManner, DamageCase } from './damageCases.ts'
 import { salvageable } from './disabled.ts'
 import { tableAt } from './gunnery.ts'
+import { tntKg } from './torpedo.ts'
 
 /**
  * Runs a recorded case (`damageCases.ts`): one ship at sea in fair weather with a destroyer by her, the recorded hits
@@ -40,6 +41,11 @@ function hitsOf(events: readonly CaseEvent[]): { at: number; event: CaseEvent }[
 /** A weight given as "237 kg". */
 const kilograms = (weapon: string): number | undefined => (weapon.endsWith(' kg') ? Number(weapon.slice(0, -3)) : undefined)
 
+const torpedoOf = (world: World, id: string): number | undefined => {
+  const torpedo = world.data.torpedoes[id]
+  return torpedo && tntKg(torpedo)
+}
+
 function strike(state: SimState, world: World, ship: ShipState, item: DamageCase, event: CaseEvent): void {
   const context = { state, world }
   const random = (): number => nextRandom(state.random, state.seed, 'case')
@@ -52,9 +58,9 @@ function strike(state: SimState, world: World, ship: ShipState, item: DamageCase
     return
   }
   if (event.kind === 'torpedo' || event.kind === 'mine') {
-    const warheadKg = kilograms(event.weapon) ?? world.data.torpedoes[event.weapon]?.warheadKg
+    const warheadKg = kilograms(event.weapon) ?? torpedoOf(world, event.weapon)
     if (warheadKg === undefined) throw new Error(`${item.id}: no torpedo "${event.weapon}".`)
-    applyTorpedoHit(context, ship, { along: event.along ?? 0.1 + 0.8 * random(), from, warheadKg })
+    applyTorpedoHit(context, ship, { along: event.along ?? 0.1 + 0.8 * random(), from, warheadKg, ...(event.kind === 'mine' && { mine: true as const }) })
     return
   }
   const bombKg = kilograms(event.weapon)
@@ -85,8 +91,8 @@ function mannerOf(world: World, ship: ShipState): CaseManner | undefined {
   return undefined
 }
 
-/** One run of a case. */
-export function runCase(world: World, item: DamageCase, seed: number): CaseRun {
+/** One run of a case; `watch`, for looking into one, is shown the ship after every step. */
+export function runCase(world: World, item: DamageCase, seed: number, watch?: (seconds: number, ship: ShipState) => void): CaseRun {
   const record = world.data.ships[item.ship]
   if (!record) throw new Error(`${item.id}: no ship "${item.ship}" in the data.`)
   const side = record.navy === 'japan' ? 'japan' : 'allies'
@@ -118,6 +124,7 @@ export function runCase(world: World, item: DamageCase, seed: number): CaseRun {
       state.time += step
       seconds += step
       damageStep({ state, world }, ship, step)
+      watch?.(seconds, ship)
       if (ship.sunk) break
       if (run.firesOut === undefined) {
         if (ship.damage?.fire.some(fire => fire > 0.05)) lastFire = seconds

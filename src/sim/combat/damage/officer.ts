@@ -103,8 +103,8 @@ export function officer(context: Context, ship: ShipState, shipClass: ShipClass,
   }
   for (const c of model.compartments) {
     if (c.kind !== 'magazine' || damage.deliberate.includes(c.index)) continue
-    const fire = Math.max(damage.fire[c.index] as number, ...c.neighbours.map(n => damage.fire[n] as number))
-    if (fire > 0.3 || (damage.heat[c.index] as number) > 0.3) raise(context, ship, damage, 'floodMagazine', [c.index], `Fire at the magazine in section ${c.section + 1}; flooding it silences its guns and saves the ship`, 90)
+    // A fire next door takes hours to heat it through, and flooding every magazine she has would sink her.
+    if ((damage.fire[c.index] as number) > 0.3 || (damage.heat[c.index] as number) > 0.3) raise(context, ship, damage, 'floodMagazine', [c.index], `Fire at the magazine in section ${c.section + 1}; flooding it silences its guns and saves the ship`, 90)
   }
   const tubes = (ship.tubes ?? shipClass.torpedoes.map(group => (group.placing === 'submerged' ? 0 : group.mounts * group.tubes))).reduce((sum, count) => sum + count, 0)
   if (!damage.jettisoned && tubes > 0) {

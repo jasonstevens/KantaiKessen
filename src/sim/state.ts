@@ -153,6 +153,10 @@ export interface ShipDamage {
   torn: Record<string, number>
   /** The seconds a party has given to making each flooded compartment's boundaries tight. */
   boundary: number[]
+  /** What torpedoes and mines have cut of the hull's strength amidships: where, in metres from the bow, the share of it, and how long a hole. */
+  girder: { atM: number; loss: number; holeM: number }[]
+  /** The end she has lost, and the section it is gone from. */
+  ends?: { bow?: number; stern?: number }
   /** How fiercely each compartment burns, 0 to 1. */
   fire: number[]
   /** How much of what could burn in each compartment has, 0 to 1. */
