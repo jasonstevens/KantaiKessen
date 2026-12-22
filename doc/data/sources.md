@@ -586,13 +586,26 @@ Richard; Cowpens, Langley (CVL-27); New Jersey, Texas, New York, Arkansas; Wichi
 **Read for this**
 
 - Wikipedia's ship articles, and DANFS on ibiblio.org/hyperwar, for the American ships.
-- G. B. Mason's service histories (naval-history.net) and uboat.net's pages of dated events for the British and Dutch.
+- For the British and Dutch, on naval-history.net: G. B. Mason's service histories, and the Admiralty war diaries of the
+  Eastern Fleet (1941 to 1945) and the British Pacific Fleet (February to July 1945), which give a ship's day in and out
+  of port. Where the two differ the war diary is followed.
+- For the submarines: Vice Admiral Sir Arthur Hezlet, "British and Allied Submarine Operations in World War II", and its
+  patrolgrams, charts of each boat day by day (rnsubmusfriends.org.uk); rnsubs.co.uk; dutchsubmarines.com; and the Naval
+  Historical Society of Australia's "Israeli Naval Submarine Dakar" for Totem.
 - combinedfleet.com's tabular records of movement for the Japanese.
 - Navypedia, through the Internet Archive, for radar and refits.
 
-**uboat.net should not have been used.** Its robots.txt shuts out readers such as Claude by name, as is said above, and
-that was missed until the work was done. 95 of the new files, and the placing of the new British and Dutch ships in both
-scenarios, cite it. Whether they stay or are done again from other sources is for the user to say.
+**uboat.net was used here and has been taken out again.** Its robots.txt shuts out Claude by name, as is said above, and
+that was missed: 95 of the new files, and the placing of the new British and Dutch ships in both scenarios, rested on it,
+read under another client's name. The saved pages were deleted, and every one of those facts was looked for again in the
+works listed above, whose robots.txt files allow it (23 December 2026). Where they give another day or port, theirs
+stands. Where they give no day, the nearest thing they support stands (a month, a first sailing, a chart), marked UNSURE
+with the reason. No ship had to be dropped. The Royal Navy Research Archive's pages for single submarines name uboat.net
+among their own sources, so no day was taken from them, only that Visigoth was of the East Indies Fleet. Files from
+before this job still cite uboat.net; the war diaries and the patrolgrams would serve for many of them.
+
+**Hezlet's charts** are drawn to the day, but as much as eight days from the war diary where a boat is in both (Tactician
+7 and 12 October 1943, Storm 14 and 22 February 1944). A day read from one is an estimate and is marked UNSURE.
 
 **Claude's calls**
 
@@ -609,7 +622,7 @@ scenarios, cite it. Whether they stay or are done again from other sources is fo
 - Hiyodori had her launch for her completion and her striking from the list for her sinking; both are put right.
 - A date may now be of the 1890s, for ships as old as Tokiwa.
 
-**Not found:** the yard where Ro-45 and Yasoshima were completed; the radar of the Otori class torpedo boats; when Rover's
+**Not found:** the day of arrival of 63 British and Dutch ships, each an estimate with its reason in her file; the yard where Ro-45 and Yasoshima were completed; the radar of the Otori class torpedo boats; when Rover's
 repairs at Bombay ended. Each is marked UNSURE.
 
 **Still missing:** Britain's sloops, frigates and corvettes; France's ships; about fifty American flush-deckers converted to transports, minesweepers and tenders; the submarines that never left the
@@ -619,8 +632,11 @@ Canal Zone; I-501 to I-506 and RO-501; the tankers and stores ships of both side
 after 7 December 1941; Ontario reached Trincomalee on 19 August 1945 and Trouncer Colombo in October, after the end; no
 passage east in the war was found for Norfolk, Kent, Jamaica, Liverpool, Diomede, Sirius, Queen, Thane or Ravager.
 
-**A gap in the scoring:** history's ledger counts a ship lost after she had left the theatre (Laforey, Lightning, Abdiel,
-Warrington), as it did for Panther and Nestor before.
+**Carriers that only ferried aircraft** have an empty air group (`airGroup`), so they arrive with none: Activity, Chaser,
+Fencer, Patroller, Rajah, Ranee, Slinger, Smiter, Striker, Tracker and Vindex (Mason). Ruler and Speaker had a squadron.
+
+**A ship lost after she had left the theatre** is not counted among history's losses: Laforey, Lightning, Abdiel,
+Warrington, Panther and Nestor were, until 23 December 2026.
 
 ## Radar
 

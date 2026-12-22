@@ -6,16 +6,17 @@
   "joins": {
     "date": "1944-05-15",
     "base": "trincomalee",
-    "fix": "recorded"
+    "fix": "estimated"
   },
-  "leaves": "1945-05-03",
+  "leaves": "1945-04-30",
   "fate": {
     "kind": "survived",
     "how": "Broken up"
   },
   "sources": [
     "Wikipedia, \"HMS Sirdar (P226)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "uboat.net, Allied Warships: HMS Sirdar, her dated events (uboat.net/allies/warships/ship/3444.html), read 23 December 2026."
+    "Vice Admiral Sir Arthur Hezlet, British and Allied Submarine Operations in World War II (the Royal Navy Submarine Museum, rnsubmusfriends.org.uk), chapters 25 and 29 and patrolgrams 24 and 28, read 23 December 2026.",
+    "naval-history.net, Admiralty War Diaries of World War 2: the Eastern Fleet, East Indies Fleet from November 1944, 1945, read 23 December 2026."
   ],
-  "notes": "She joins at Trincomalee on 15 May 1944, the day she arrived (uboat.net). She leaves on 3 May 1945, the day she sailed from the theatre for good (uboat.net)."
+  "notes": "She is given Trincomalee on 15 May 1944, an estimate. Hezlet's chart shows her in harbour from that day. UNSURE: Hezlet's chart of patrols is drawn to the day, but where another record gives a boat's day it is as much as eight days off. She leaves on 30 April 1945: she reached Trincomalee damaged from Fremantle on 23 April 1945 (the war diary) and went home to refit (Hezlet); a week is allowed. UNSURE."
 }

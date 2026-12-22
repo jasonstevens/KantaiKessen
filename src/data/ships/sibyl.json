@@ -4,9 +4,9 @@
   "navy": "britain",
   "commissioned": "1942-08-16",
   "joins": {
-    "date": "1945-04-21",
+    "date": "1945-04-27",
     "base": "trincomalee",
-    "fix": "recorded"
+    "fix": "estimated"
   },
   "fate": {
     "kind": "survived",
@@ -14,7 +14,7 @@
   },
   "sources": [
     "Wikipedia, \"HMS Sibyl (P217)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "uboat.net, Allied Warships: HMS Sibyl, her dated events (uboat.net/allies/warships/ship/3436.html), read 23 December 2026."
+    "Vice Admiral Sir Arthur Hezlet, British and Allied Submarine Operations in World War II (the Royal Navy Submarine Museum, rnsubmusfriends.org.uk), chapter 31 and patrolgram 30, read 23 December 2026."
   ],
-  "notes": "She joins at Trincomalee on 21 April 1945, the day she arrived (uboat.net)."
+  "notes": "She is given Trincomalee on 27 April 1945, an estimate. Hezlet's chart shows her in harbour from that day. UNSURE: Hezlet's chart of patrols is drawn to the day, but where another record gives a boat's day it is as much as eight days off."
 }

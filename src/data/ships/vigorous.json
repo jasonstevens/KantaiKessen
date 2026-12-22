@@ -4,9 +4,9 @@
   "navy": "britain",
   "commissioned": "1944-01-13",
   "joins": {
-    "date": "1945-03-22",
+    "date": "1945-04-01",
     "base": "colombo",
-    "fix": "recorded"
+    "fix": "estimated"
   },
   "fate": {
     "kind": "survived",
@@ -14,7 +14,7 @@
   },
   "sources": [
     "Wikipedia, \"HMS Vigorous (P74)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "uboat.net, Allied Warships: HMS Vigorous, her dated events (uboat.net/allies/warships/ship/3588.html), read 23 December 2026."
+    "Vice Admiral Sir Arthur Hezlet, British and Allied Submarine Operations in World War II (the Royal Navy Submarine Museum, rnsubmusfriends.org.uk), chapters 27 and 31 and patrolgram 30, read 23 December 2026."
   ],
-  "notes": "She joins at Colombo on 22 March 1945, the day she arrived (uboat.net)."
+  "notes": "She is given Colombo on 1 April 1945, an estimate. She left the Mediterranean for Kilindini in November 1944 for anti-submarine training, and Hezlet's chart begins that day with her training at Colombo; the day she came is not found. UNSURE."
 }

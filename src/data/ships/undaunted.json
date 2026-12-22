@@ -4,7 +4,7 @@
   "navy": "britain",
   "commissioned": "1944-03-03",
   "joins": {
-    "date": "1944-11-22",
+    "date": "1944-12-01",
     "base": "trincomalee",
     "fix": "estimated"
   },
@@ -20,8 +20,9 @@
   },
   "sources": [
     "Wikipedia, \"HMS Undaunted (R53)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "uboat.net, Allied Warships: HMS Undaunted, her dated events (uboat.net/allies/warships/ship/4222.html), read 23 December 2026.",
-    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_s_t_u_v_w.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_s_t_u_v_w.htm (read through the Internet Archive, 22 December 2026).",
+    "naval-history.net, Admiralty War Diaries of World War 2: the Eastern Fleet, East Indies Fleet from November 1944, December 1944, read 23 December 2026.",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS UNDAUNTED\", read 23 December 2026."
   ],
-  "notes": "She is given Trincomalee on 22 November 1944, an estimate (uboat.net). She left Gibraltar with Striker and Fencer on 5 November and was past Suez on the 12th. Radar, from Navypedia: Type 272 as built."
+  "notes": "She is given Trincomalee on 1 December 1944, an estimate. With Ursa she met a troopship five degrees south of the Line on 8 December 1944 (the war diary), so she was there in the first days of the month at the latest. UNSURE. Radar, from Navypedia: Type 272 as built."
 }

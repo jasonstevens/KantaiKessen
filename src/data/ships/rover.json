@@ -3,14 +3,15 @@
   "class": "rainbow-class-submarine",
   "navy": "britain",
   "commissioned": "1931-01-29",
-  "leaves": "1945-07-19",
   "fate": {
     "kind": "survived",
     "how": "Sold to be scrapped"
   },
   "sources": [
     "Wikipedia, \"HMS Rover (N62)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "uboat.net, Allied Warships: HMS Rover, her dated events (uboat.net/allies/warships/ship/3408.html), read 23 December 2026."
+    "naval-history.net, Admiralty War Diaries of World War 2: the Eastern Fleet, East Indies Fleet from November 1944, January to March 1942, read 23 December 2026.",
+    "Vice Admiral Sir Arthur Hezlet, British and Allied Submarine Operations in World War II (the Royal Navy Submarine Museum, rnsubmusfriends.org.uk), chapter 12 and patrolgram 21, read 23 December 2026.",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS ROVER\", read 23 December 2026."
   ],
-  "notes": "She leaves on 19 July 1945, the day she sailed from the theatre for good (uboat.net). She came to Singapore in tow after her damage of 1941 in the Mediterranean, went on by Batavia and Trincomalee to Bombay in March 1942, and was a training boat afterwards."
+  "notes": "She came to Singapore in tow after her damage of 1941 in the Mediterranean, left in tow for Batavia on 29 January 1942, reached Trincomalee on 21 February and Bombay on 4 March (the war diary), was under repair at Bombay to the end of 1943 (Hezlet) and was a training boat at Trincomalee afterwards (Mason)."
 }

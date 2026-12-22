@@ -8,7 +8,7 @@
     "base": "bombay",
     "fix": "recorded"
   },
-  "leaves": "1944-03-03",
+  "leaves": "1944-03-10",
   "sensors": [
     {
       "sensor": "rn-type-271",
@@ -21,9 +21,8 @@
   },
   "sources": [
     "Wikipedia, \"HMS Hawkins (D86)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "uboat.net, Allied Warships: HMS Hawkins, her dated events (uboat.net/allies/warships/ship/1211.html), read 23 December 2026.",
     "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Hawkins\", read 23 December 2026.",
     "Navypedia, https://www.navypedia.org/ships/uk/brit_cr_hawkins.htm (read through the Internet Archive, 23 December 2026)."
   ],
-  "notes": "She joins at Bombay on 17 October 1942, the day she arrived (Mason). She leaves on 3 March 1944, the day she sailed from the theatre for good (Mason). Radar, from Navypedia: Type 271 in December 1941. She worked from Kilindini too, outside the chart. The data has one stay for a ship, so she is kept in the theatre between."
+  "notes": "She joins at Bombay on 17 October 1942, the day she arrived (Mason). She leaves on 10 March 1944: an estimate, since Mason has her in the Red Sea on 19 March on her way home. UNSURE. Radar, from Navypedia: Type 271 in December 1941. She worked from Kilindini too, outside the chart. The data has one stay for a ship, so she is kept in the theatre between."
 }

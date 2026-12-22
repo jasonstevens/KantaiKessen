@@ -4,9 +4,9 @@
   "navy": "britain",
   "commissioned": "1943-09-24",
   "joins": {
-    "date": "1945-01-09",
-    "base": "colombo",
-    "fix": "recorded"
+    "date": "1945-01-11",
+    "base": "trincomalee",
+    "fix": "estimated"
   },
   "sensors": [
     {
@@ -20,8 +20,8 @@
   },
   "sources": [
     "Wikipedia, \"HMS Urchin (R99)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "uboat.net, Allied Warships: HMS Urchin, her dated events (uboat.net/allies/warships/ship/3537.html), read 23 December 2026.",
-    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_s_t_u_v_w.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_s_t_u_v_w.htm (read through the Internet Archive, 22 December 2026).",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS URCHIN\", read 23 December 2026."
   ],
-  "notes": "She joins at Colombo on 9 January 1945, the day she arrived (uboat.net). Radar, from Navypedia: Type 276 as built, for which the data's Type 272 stands."
+  "notes": "She is given Trincomalee on 11 January 1945, an estimate. Mason has her arriving in January 1945, late after repairs at Aden, and at the rehearsal of 13 January; two days before that stands. UNSURE. Radar, from Navypedia: Type 276 as built, for which the data's Type 272 stands."
 }

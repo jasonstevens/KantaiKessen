@@ -1,11 +1,11 @@
 {
   "forces": [
     {
-      "name": "Trusty, west of Siam",
+      "name": "Trusty, in the Malacca Strait",
       "side": "allies",
       "position": {
-        "lat": 7.4,
-        "lon": 97.9
+        "lat": 6.5,
+        "lon": 98.5
       },
       "speedKnots": 6,
       "patrolFrom": "colombo",
@@ -13,7 +13,7 @@
         "trusty"
       ],
       "fix": "estimated",
-      "notes": "On patrol out of Colombo since 28 May; she sank the Toyohashi Maru in the Malacca Strait on the 4th in 07-14N and attacked a ship west of Phuket on the 9th (uboat.net). Placed between the two."
+      "notes": "On patrol out of Colombo since 28 May; she sank the Toyohashi Maru there on the night of the 4th and attacked a northbound ship on the 9th (Hezlet, chapter 12). UNSURE: Hezlet gives the strait and no position, so she is put in its northern mouth."
     }
   ],
   "ports": [
@@ -49,21 +49,21 @@
         "lightning",
         "lookout"
       ],
-      "notes": "With Force A; they arrived with it on 5 June and sailed again on the 12th (Mason; uboat.net)."
+      "notes": "With Force A; they arrived with it on 5 June and sailed again on the 12th (Mason; the Eastern Fleet's war diary)."
     },
     {
       "base": "colombo",
       "ships": [
         "truant"
       ],
-      "notes": "Back from patrol on 6 June; out again on the 26th (uboat.net)."
+      "notes": "Back from patrol on 6 June (the Eastern Fleet's war diary); out again on the 28th (Hezlet, chapter 12)."
     },
     {
       "base": "bombay",
       "ships": [
         "ceres"
       ],
-      "notes": "Reached Bombay on 5 May and was in the Persian Gulf, beyond the chart's edge, on the day (uboat.net); she is put at the last port in the chart she had called at."
+      "notes": "Reached Bombay on 5 May and was in the Persian Gulf, beyond the chart's edge, on the day (the Eastern Fleet's war diary); she is put at the last port in the chart she had called at."
     }
   ],
   "laidUp": [
@@ -76,8 +76,8 @@
     {
       "ship": "rover",
       "base": "bombay",
-      "until": "1942-12-31",
-      "why": "Under repair at Bombay since March 1942, out of dock on 15 April (uboat.net). UNSURE: the day the work ended is not found; the end of the year stands for it."
+      "until": "1943-12-31",
+      "why": "Under repair at Bombay, which she reached on 4 March 1942 (the Eastern Fleet's war diary). Hezlet's chart of patrols (patrolgram 21) has her refitting there into January 1944, and Mason has her at Trincomalee by the end of 1943. UNSURE: the end of the year stands."
     }
   ],
   "elsewhere": [
@@ -331,31 +331,31 @@
     },
     {
       "ship": "caradoc",
-      "where": "Gibraltar, repairing her engines (uboat.net).",
+      "where": "Gibraltar, kept there for convoys (Mason).",
       "arrives": {
-        "date": "1942-10-09",
+        "date": "1942-10-15",
         "base": "bombay"
       }
     },
     {
       "ship": "cleopatra",
-      "where": "Alexandria, before the June convoy to Malta (uboat.net).",
+      "where": "Alexandria, before the June convoy to Malta (Mason).",
       "arrives": {
-        "date": "1945-07-07",
+        "date": "1945-07-12",
         "base": "colombo"
       }
     },
     {
       "ship": "clyde",
-      "where": "Malta, unloading stores (uboat.net).",
+      "where": "Gibraltar, or carrying stores from there to Malta (Mason; Wikipedia).",
       "arrives": {
-        "date": "1944-06-10",
+        "date": "1944-06-16",
         "base": "trincomalee"
       }
     },
     {
       "ship": "dauntless",
-      "where": "On patrol between Madagascar and Farquhar Island (uboat.net).",
+      "where": "On patrol between Diego Suarez and Farquhar Island, from the 8th (the Eastern Fleet's war diary).",
       "arrives": {
         "date": "1943-03-09",
         "base": "bombay"
@@ -363,7 +363,7 @@
     },
     {
       "ship": "duke-of-york",
-      "where": "Scapa Flow, with the Home Fleet (uboat.net).",
+      "where": "Home waters, with the Home Fleet (Mason).",
       "arrives": {
         "date": "1945-06-08",
         "base": "colombo"
@@ -371,7 +371,7 @@
     },
     {
       "ship": "eskimo",
-      "where": "Home waters, with the Home Fleet (uboat.net).",
+      "where": "Falmouth, refitting since 9 May (Mason).",
       "arrives": {
         "date": "1945-02-07",
         "base": "trincomalee"
@@ -379,7 +379,7 @@
     },
     {
       "ship": "frobisher",
-      "where": "Escorting a troop convoy from Durban, a day short of Kilindini (uboat.net).",
+      "where": "Escorting convoy CM 28 from Durban, which she had left on the 2nd, to Kilindini (the Eastern Fleet's war diary).",
       "arrives": {
         "date": "1942-08-27",
         "base": "colombo"
@@ -387,7 +387,7 @@
     },
     {
       "ship": "hms-hawkins",
-      "where": "Scapa Flow, working up (uboat.net).",
+      "where": "Scapa Flow, working up (Mason).",
       "arrives": {
         "date": "1942-10-17",
         "base": "bombay"
@@ -395,23 +395,23 @@
     },
     {
       "ship": "hms-porpoise",
-      "where": "The Mediterranean, on patrol from Malta (uboat.net).",
+      "where": "The Mediterranean, at sea from Alexandria to cover the June convoy to Malta (Mason).",
       "arrives": {
-        "date": "1944-06-12",
+        "date": "1944-06-16",
         "base": "trincomalee"
       }
     },
     {
       "ship": "hms-severn",
-      "where": "Philadelphia Navy Yard, refitting (uboat.net).",
+      "where": "Home waters (Wikipedia). UNSURE: her place on the day is not found.",
       "arrives": {
-        "date": "1944-07-16",
+        "date": "1944-07-15",
         "base": "trincomalee"
       }
     },
     {
       "ship": "kenya",
-      "where": "On passage to Gibraltar with the June convoy to Malta (uboat.net).",
+      "where": "On passage to join the June convoy to Malta (Mason).",
       "arrives": {
         "date": "1943-06-26",
         "base": "trincomalee"
@@ -419,10 +419,10 @@
     },
     {
       "ship": "london",
-      "where": "Scapa Flow, with the Home Fleet (uboat.net).",
+      "where": "Home waters, with the Home Fleet (Mason).",
       "arrives": {
-        "date": "1944-03-13",
-        "base": "colombo"
+        "date": "1944-03-18",
+        "base": "trincomalee"
       }
     },
     {
@@ -435,7 +435,7 @@
     },
     {
       "ship": "pathfinder",
-      "where": "On passage to Freetown with Nelson and Rodney (uboat.net).",
+      "where": "Home waters, with the Home Fleet; she left with the escort of convoy WS 19P on the 19th (Mason).",
       "arrives": {
         "date": "1944-01-28",
         "base": "trincomalee"
@@ -443,23 +443,23 @@
     },
     {
       "ship": "penn",
-      "where": "On passage to Freetown with Nelson and Rodney (uboat.net).",
+      "where": "Home waters, with the Home Fleet; she left with the escort of convoy WS 19P on the 19th (Mason).",
       "arrives": {
-        "date": "1944-02-17",
+        "date": "1944-01-28",
         "base": "trincomalee"
       }
     },
     {
       "ship": "rorqual",
-      "where": "Plymouth (uboat.net).",
+      "where": "On passage after her refit to rejoin the 1st Flotilla in the eastern Mediterranean (Mason). UNSURE: her place on the day is not found.",
       "arrives": {
-        "date": "1944-12-14",
+        "date": "1944-12-01",
         "base": "trincomalee"
       }
     },
     {
       "ship": "tartar",
-      "where": "Home waters, with the Home Fleet (uboat.net).",
+      "where": "Home waters, back with the Home Fleet after a refit on the 7th (Mason).",
       "arrives": {
         "date": "1945-04-20",
         "base": "trincomalee"
@@ -467,25 +467,25 @@
     },
     {
       "ship": "thrasher",
-      "where": "Alexandria, leaving on patrol (uboat.net).",
+      "where": "The Mediterranean, at sea to cover the June convoy to Malta (Mason, \"HMS Porpoise\").",
       "arrives": {
-        "date": "1944-12-12",
+        "date": "1944-12-26",
         "base": "trincomalee"
       }
     },
     {
       "ship": "torbay",
-      "where": "Portsmouth, home to refit (uboat.net).",
+      "where": "Portsmouth, with the 5th Flotilla (Mason).",
       "arrives": {
-        "date": "1945-01-27",
-        "base": "colombo"
+        "date": "1945-02-01",
+        "base": "trincomalee"
       }
     },
     {
       "ship": "trident",
-      "where": "Polyarnoe, north Russia (uboat.net).",
+      "where": "Home waters or the North Sea (Wikipedia). UNSURE: her place on the day is not found.",
       "arrives": {
-        "date": "1944-12-10",
+        "date": "1945-04-01",
         "base": "trincomalee"
       }
     },

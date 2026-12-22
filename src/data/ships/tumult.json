@@ -4,9 +4,9 @@
   "navy": "britain",
   "commissioned": "1943-04-02",
   "joins": {
-    "date": "1945-04-06",
-    "base": "colombo",
-    "fix": "recorded"
+    "date": "1945-07-15",
+    "base": "sydney",
+    "fix": "estimated"
   },
   "sensors": [
     {
@@ -20,8 +20,8 @@
   },
   "sources": [
     "Wikipedia, \"HMS Tumult (R11)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "uboat.net, Allied Warships: HMS Tumult, her dated events (uboat.net/allies/warships/ship/4216.html), read 23 December 2026.",
-    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_s_t_u_v_w.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_s_t_u_v_w.htm (read through the Internet Archive, 22 December 2026).",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS TUMULT\", read 23 December 2026."
   ],
-  "notes": "She joins at Colombo on 6 April 1945, the day she arrived (uboat.net). Radar, from Navypedia: Type 272 as built."
+  "notes": "She is given Sydney on 15 July 1945, an estimate. Mason has her arriving at Sydney in July 1945, and the middle of the month stands. UNSURE. Radar, from Navypedia: Type 272 as built."
 }

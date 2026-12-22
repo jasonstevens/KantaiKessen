@@ -4,9 +4,9 @@
   "navy": "britain",
   "commissioned": "1945-01-09",
   "joins": {
-    "date": "1945-07-05",
-    "base": "trincomalee",
-    "fix": "recorded"
+    "date": "1945-07-15",
+    "base": "fremantle",
+    "fix": "estimated"
   },
   "fate": {
     "kind": "survived",
@@ -14,7 +14,7 @@
   },
   "sources": [
     "Wikipedia, \"HMS Totem (P352)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "uboat.net, Allied Warships: HMS Totem, her dated events (uboat.net/allies/warships/ship/3523.html), read 23 December 2026."
+    "Naval Historical Society of Australia, \"Israeli Naval Submarine Dakar\" (navyhistory.au), read 23 December 2026."
   ],
-  "notes": "She joins at Trincomalee on 5 July 1945, the day she arrived (uboat.net)."
+  "notes": "She is given Fremantle on 15 July 1945, an estimate. She came by Trincomalee and reached Fremantle in July 1945 (the Naval Historical Society of Australia); the middle of the month stands. UNSURE."
 }

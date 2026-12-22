@@ -4,8 +4,8 @@
   "navy": "britain",
   "commissioned": "1942-11-16",
   "joins": {
-    "date": "1944-04-13",
-    "base": "bombay",
+    "date": "1944-03-31",
+    "base": "trincomalee",
     "fix": "estimated"
   },
   "sensors": [
@@ -20,8 +20,8 @@
   },
   "sources": [
     "Wikipedia, \"HMS Raider (H15)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "uboat.net, Allied Warships: HMS Raider, her dated events (uboat.net/allies/warships/ship/4507.html), read 23 December 2026.",
-    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_q_r.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_q_r.htm (read through the Internet Archive, 22 December 2026).",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS RAIDER\", read 23 December 2026."
   ],
-  "notes": "She is given Bombay on 13 April 1944, an estimate (uboat.net). She was with a convoy that left Bombay on that day. Radar, from Navypedia: none as built that finds ships, and Type 271 or 272 on most of the class in 1944. UNSURE: the day within that span is by rule (doc/data/sources.md, \"Radar\")."
+  "notes": "She is given Trincomalee on 31 March 1944, an estimate. Mason has her on passage to Trincomalee between January and March 1944 and working in the Indian Ocean in April. UNSURE: the last day of the span stands. Radar, from Navypedia: none as built that finds ships, and Type 271 or 272 on most of the class in 1944. UNSURE: the day within that span is by rule (doc/data/sources.md, \"Radar\")."
 }

@@ -4,9 +4,9 @@
   "navy": "britain",
   "commissioned": "1942-10-01",
   "joins": {
-    "date": "1943-09-18",
-    "base": "colombo",
-    "fix": "estimated"
+    "date": "1943-09-19",
+    "base": "bombay",
+    "fix": "recorded"
   },
   "sensors": [
     {
@@ -20,8 +20,8 @@
   },
   "sources": [
     "Wikipedia, \"HMS Redoubt (H41)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "uboat.net, Allied Warships: HMS Redoubt, her dated events (uboat.net/allies/warships/ship/4509.html), read 23 December 2026.",
-    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_q_r.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_q_r.htm (read through the Internet Archive, 22 December 2026).",
+    "naval-history.net, Admiralty War Diaries of World War 2: the Eastern Fleet, East Indies Fleet from November 1944, 1943 to April 1944, read 23 December 2026."
   ],
-  "notes": "She is given Colombo on 18 September 1943, an estimate (uboat.net). She left Kilindini for Colombo on 8 September 1943 with the Commander-in-Chief's staff. She was out of the chart again until January 1944. The data has one stay for a ship, so she is kept in the theatre between. Radar, from Navypedia: none as built that finds ships, and Type 271 or 272 on most of the class in 1944. UNSURE: the day within that span is by rule (doc/data/sources.md, \"Radar\")."
+  "notes": "She joins at Bombay on 19 September 1943, the day she arrived (the Eastern Fleet's war diary). She came from Colombo; the day she reached that is not found. She refitted at Simonstown from October 1943 and was with the fleet at Trincomalee by April 1944 (the same). The data has one stay for a ship, so she is kept in the theatre between. Radar, from Navypedia: none as built that finds ships, and Type 271 or 272 on most of the class in 1944. UNSURE: the day within that span is by rule (doc/data/sources.md, \"Radar\")."
 }

@@ -4,9 +4,9 @@
   "navy": "britain",
   "commissioned": "1944-12-16",
   "joins": {
-    "date": "1945-06-10",
-    "base": "madras",
-    "fix": "recorded"
+    "date": "1945-06-15",
+    "base": "colombo",
+    "fix": "estimated"
   },
   "sensors": [
     {
@@ -20,8 +20,9 @@
   },
   "sources": [
     "Wikipedia, \"HMS Colossus (R15)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "uboat.net, Allied Warships: HMS Colossus, her dated events (uboat.net/allies/warships/ship/3237.html), read 23 December 2026.",
-    "Navypedia, https://www.navypedia.org/ships/uk/brit_cv1_colossus.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_cv1_colossus.htm (read through the Internet Archive, 22 December 2026).",
+    "naval-history.net, Admiralty War Diaries of World War 2: the Eastern Fleet, East Indies Fleet from November 1944, 1945, read 23 December 2026.",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS COLOSSUS\", read 23 December 2026."
   ],
-  "notes": "She joins at Madras on 10 June 1945, the day she arrived (uboat.net). Radar, from Navypedia: Types 79 and 281 as built, neither made to find ships; no Type 273."
+  "notes": "She is given Colombo on 15 June 1945, an estimate. She arrived in June 1945 with Venerable and Vengeance to train off Ceylon and the south of India (the war diary), which gives neither the day nor the port; the middle of the month stands. Mason has her still on passage in July. UNSURE. Radar, from Navypedia: Types 79 and 281 as built, neither made to find ships; no Type 273."
 }

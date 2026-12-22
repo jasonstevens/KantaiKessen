@@ -59,7 +59,7 @@
         "o-20",
         "k-xi"
       ],
-      "notes": "At sea or in port at Surabaya: K XI, K XII and K XIII near the Natuna Islands, K XIV in the Makassar Strait, K XV and K XVI off Tarakan, O 19 and O 20 off Karimata Strait (uboat.net); their positions on the day are not recorded, so they are at their base. UNSURE."
+      "notes": "At sea or in port at Surabaya: K XI, K XII and K XIII near the Natuna Islands, K XIV in the Makassar Strait, K XV off Tarakan, O 19 and O 20 off Karimata Strait (uboat.net); their positions on the day are not recorded, so they are at their base. UNSURE. K XVI was off Tarakan with K XIV and K XV (dutchsubmarines.com). K XVI was off Tarakan with K XIV and K XV (dutchsubmarines.com). K XVI was off Tarakan with K XIV and K XV (dutchsubmarines.com)."
     },
     {
       "base": "singapore",
@@ -87,13 +87,13 @@
       "ship": "k-ix",
       "base": "surabaya",
       "until": "1942-03-01",
-      "why": "Arrived at Surabaya on 8 December for extensive repairs, which were done on 1 March 1942; her crew went to K X (uboat.net)."
+      "why": "Under repair at Surabaya from about the day the war began, and off the active list; her crew went to K X. She was manned again from January 1942 and back in service on 1 March (dutchsubmarines.com)."
     },
     {
       "ship": "k-viii",
       "base": "surabaya",
-      "until": "1942-01-07",
-      "why": "In reserve at Surabaya; commissioned with part of K XIII's crew on 7 January 1942 (uboat.net)."
+      "until": "1942-01-06",
+      "why": "In reserve at Surabaya; back in service, with most of K XIII's crew, on 6 January 1942 (dutchsubmarines.com)."
     },
     {
       "ship": "k-vii",
@@ -129,7 +129,7 @@
     },
     {
       "ship": "o-21",
-      "where": "On passage from Gibraltar to Britain to refit (uboat.net).",
+      "where": "On passage home from Gibraltar to refit; she reached Milford Haven on the 23rd or 24th (dutchsubmarines.com).",
       "arrives": {
         "date": "1943-02-21",
         "base": "colombo"
@@ -137,9 +137,9 @@
     },
     {
       "ship": "o-23",
-      "where": "Dundee, refitting (uboat.net).",
+      "where": "In Britain, refitting since September (dutchsubmarines.com).",
       "arrives": {
-        "date": "1942-05-09",
+        "date": "1942-05-12",
         "base": "colombo"
       }
     }

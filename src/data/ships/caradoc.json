@@ -4,9 +4,9 @@
   "navy": "britain",
   "commissioned": "1917-06-15",
   "joins": {
-    "date": "1942-10-09",
+    "date": "1942-10-15",
     "base": "bombay",
-    "fix": "recorded"
+    "fix": "estimated"
   },
   "sensors": [
     {
@@ -20,8 +20,9 @@
   },
   "sources": [
     "Wikipedia, \"HMS Caradoc (D60)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "uboat.net, Allied Warships: HMS Caradoc, her dated events (uboat.net/allies/warships/ship/1190.html), read 23 December 2026.",
-    "Navypedia, https://www.navypedia.org/ships/uk/brit_cr_caledon.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_cr_caledon.htm (read through the Internet Archive, 22 December 2026).",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS CARADOC\", read 23 December 2026.",
+    "naval-history.net, Admiralty War Diaries of World War 2: the Eastern Fleet, East Indies Fleet from November 1944, 1943, read 23 December 2026."
   ],
-  "notes": "She joins at Bombay on 9 October 1942, the day she arrived (uboat.net). From 12 March 1944 she lay at Colombo as a base and accommodation ship. The data has no way to show that. Radar, from Navypedia: Type 271 early in 1943, for which the last day of February stands."
+  "notes": "She is given Bombay on 15 October 1942, an estimate. On that day she relieved Capetown as guardship in the Persian Gulf, beyond the chart's edge (Mason); Bombay is the port in the chart nearest to it, and she was there on 16 January 1943 (the war diary). UNSURE. From April 1944 she lay at Colombo as an accommodation ship, and flew the Commander-in-Chief's flag from November (Mason). The data has no way to show that. Radar, from Navypedia: Type 271 early in 1943, for which the last day of February stands."
 }

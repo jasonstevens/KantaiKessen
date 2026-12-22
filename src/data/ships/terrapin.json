@@ -4,17 +4,18 @@
   "navy": "britain",
   "commissioned": "1944-01-22",
   "joins": {
-    "date": "1944-06-23",
-    "base": "colombo",
-    "fix": "recorded"
+    "date": "1944-07-15",
+    "base": "trincomalee",
+    "fix": "estimated"
   },
-  "leaves": "1945-07-23",
+  "leaves": "1945-06-04",
   "fate": {
     "kind": "survived"
   },
   "sources": [
     "Wikipedia, \"HMS Terrapin (P323)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "uboat.net, Allied Warships: HMS Terrapin, her dated events (uboat.net/allies/warships/ship/3520.html), read 23 December 2026."
+    "Vice Admiral Sir Arthur Hezlet, British and Allied Submarine Operations in World War II (the Royal Navy Submarine Museum, rnsubmusfriends.org.uk), chapters 25 and 31 and patrolgrams 24 and 30, read 23 December 2026.",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS TERRAPIN\", read 23 December 2026."
   ],
-  "notes": "She joins at Colombo on 23 June 1944, the day she arrived (uboat.net). She leaves on 23 July 1945, the day she sailed from the theatre for good (uboat.net)."
+  "notes": "She is given Trincomalee on 15 July 1944, an estimate. Hezlet's chart has her come out on passage from May 1944 and begin a patrol on 22 July, with no harbour between; a week before the patrol stands. UNSURE. She leaves on 4 June 1945: she was crippled by depth charges on 19 May 1945 (Mason) and got back to Fremantle, and the chart has her gone home for repairs that day. UNSURE. She was not repaired (Mason)."
 }

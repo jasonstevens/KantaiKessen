@@ -4,9 +4,9 @@
   "navy": "britain",
   "commissioned": "1943-02-20",
   "joins": {
-    "date": "1945-05-25",
-    "base": "trincomalee",
-    "fix": "recorded"
+    "date": "1945-07-01",
+    "base": "fremantle",
+    "fix": "estimated"
   },
   "fate": {
     "kind": "survived",
@@ -14,7 +14,7 @@
   },
   "sources": [
     "Wikipedia, \"HMS Stubborn (P238)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "uboat.net, Allied Warships: HMS Stubborn, her dated events (uboat.net/allies/warships/ship/3455.html), read 23 December 2026."
+    "Vice Admiral Sir Arthur Hezlet, British and Allied Submarine Operations in World War II (the Royal Navy Submarine Museum, rnsubmusfriends.org.uk), chapter 31 and patrolgram 30, read 23 December 2026."
   ],
-  "notes": "She joins at Trincomalee on 25 May 1945, the day she arrived (uboat.net)."
+  "notes": "She is given Fremantle on 1 July 1945, an estimate. Hezlet's chart shows her in harbour from that day. UNSURE: Hezlet's chart of patrols is drawn to the day, but where another record gives a boat's day it is as much as eight days off."
 }

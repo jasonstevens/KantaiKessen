@@ -8,7 +8,7 @@
     "base": "colombo",
     "fix": "recorded"
   },
-  "leaves": "1944-03-12",
+  "leaves": "1944-03-09",
   "sensors": [
     {
       "sensor": "rn-type-271",
@@ -25,8 +25,8 @@
   },
   "sources": [
     "Wikipedia, \"HMS Frobisher (D81)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "uboat.net, Allied Warships: HMS Frobisher, her dated events (uboat.net/allies/warships/ship/1210.html), read 23 December 2026.",
-    "Navypedia, https://www.navypedia.org/ships/uk/brit_cr_hawkins.htm (read through the Internet Archive, 23 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_cr_hawkins.htm (read through the Internet Archive, 23 December 2026).",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS FROBISHER\", read 23 December 2026."
   ],
-  "notes": "She joins at Colombo on 27 August 1942, the day she arrived (uboat.net). She leaves on 12 March 1944, the day she sailed from the theatre for good (uboat.net). Radar, from Navypedia: Types 271 and 281 in March 1942. She worked from Kilindini too, outside the chart. The data has one stay for a ship, so she is kept in the theatre between."
+  "notes": "She joins at Colombo on 27 August 1942, the day she arrived (Mason). She leaves on 9 March 1944: she sailed from Colombo for home that day (Mason). Radar, from Navypedia: Types 271 and 281 in March 1942. She worked from Kilindini too, outside the chart. The data has one stay for a ship, so she is kept in the theatre between."
 }

@@ -4,9 +4,9 @@
   "navy": "britain",
   "commissioned": "1944-12-30",
   "joins": {
-    "date": "1945-07-13",
-    "base": "trincomalee",
-    "fix": "recorded"
+    "date": "1945-07-31",
+    "base": "fremantle",
+    "fix": "estimated"
   },
   "fate": {
     "kind": "survived",
@@ -14,7 +14,8 @@
   },
   "sources": [
     "Wikipedia, \"HMS Tapir (P335)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "uboat.net, Allied Warships: HMS Tapir, her dated events (uboat.net/allies/warships/ship/3531.html), read 23 December 2026."
+    "Vice Admiral Sir Arthur Hezlet, British and Allied Submarine Operations in World War II (the Royal Navy Submarine Museum, rnsubmusfriends.org.uk), chapter 28, read 23 December 2026.",
+    "Wikipedia, \"British Pacific Fleet\", and the works it cites: her place in the fleet."
   ],
-  "notes": "She joins at Trincomalee on 13 July 1945, the day she arrived (uboat.net)."
+  "notes": "She is given Fremantle on 31 July 1945, an estimate. She sank U-486 off Norway on 12 April 1945 (Hezlet) and is listed among the boats of the British Pacific Fleet, which worked from Fremantle (Wikipedia, \"British Pacific Fleet\"); no source read gives a day. UNSURE: about three months are allowed for her to store and come out, as Totem, in the same patrols off Norway, needed."
 }

@@ -4,9 +4,9 @@
   "navy": "britain",
   "commissioned": "1944-10-08",
   "joins": {
-    "date": "1945-03-03",
-    "base": "trincomalee",
-    "fix": "recorded"
+    "date": "1945-04-01",
+    "base": "fremantle",
+    "fix": "estimated"
   },
   "fate": {
     "kind": "survived",
@@ -14,7 +14,7 @@
   },
   "sources": [
     "Wikipedia, \"HMS Sleuth (P261)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "uboat.net, Allied Warships: HMS Sleuth, her dated events (uboat.net/allies/warships/ship/3474.html), read 23 December 2026."
+    "Vice Admiral Sir Arthur Hezlet, British and Allied Submarine Operations in World War II (the Royal Navy Submarine Museum, rnsubmusfriends.org.uk), chapter 31 and patrolgram 30, read 23 December 2026."
   ],
-  "notes": "She joins at Trincomalee on 3 March 1945, the day she arrived (uboat.net)."
+  "notes": "She is given Fremantle on 1 April 1945, an estimate. Hezlet's chart begins that day with her in harbour there, new to the station; the day she came is not found. UNSURE."
 }

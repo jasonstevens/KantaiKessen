@@ -4,7 +4,7 @@
   "navy": "britain",
   "commissioned": "1944-09-14",
   "joins": {
-    "date": "1945-06-29",
+    "date": "1945-06-28",
     "base": "sydney",
     "fix": "estimated"
   },
@@ -14,7 +14,8 @@
   },
   "sources": [
     "Wikipedia, \"HMS Barfleur (D80)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "uboat.net, Allied Warships: HMS Barfleur, her dated events (uboat.net/allies/warships/ship/4572.html), read 23 December 2026."
+    "naval-history.net, Admiralty War Diaries of World War 2: the British Pacific Fleet, February to July 1945, read 23 December 2026.",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS BARFLEUR\", read 23 December 2026."
   ],
-  "notes": "She is given Sydney on 29 June 1945, an estimate (uboat.net). She left Sydney for Manus with the fleet on that day; the day she came is not found. No radar is given: her class's page was not found."
+  "notes": "She is given Sydney on 28 June 1945, an estimate. The day she came is not found; she sailed from Sydney for Manus with Task Force 37 on that day, and stands from it (the Pacific Fleet's war diary). Mason has her arriving in July, after the Task Force had sailed; the war diary is the fleet's own. UNSURE. No radar is given: her class's page was not found."
 }

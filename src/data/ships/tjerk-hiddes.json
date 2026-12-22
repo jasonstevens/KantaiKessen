@@ -2,13 +2,13 @@
   "name": "Tjerk Hiddes",
   "class": "n-class",
   "navy": "netherlands",
-  "commissioned": "1942-05-06",
+  "commissioned": "1942-05-27",
   "joins": {
-    "date": "1942-10-25",
+    "date": "1942-10-31",
     "base": "fremantle",
-    "fix": "recorded"
+    "fix": "estimated"
   },
-  "leaves": "1944-10-03",
+  "leaves": "1944-10-31",
   "sensors": [
     {
       "sensor": "rn-type-271",
@@ -20,9 +20,8 @@
     "how": "Sold to Indonesia in 1951"
   },
   "sources": [
-    "Wikipedia, \"HNLMS Tjerk Hiddes (G16)\", and the works it cites: fate from the article's summary box.",
-    "uboat.net, Allied Warships: HrMs Tjerk Hiddes, her dated events (uboat.net/allies/warships/ship/5495.html), read 23 December 2026.",
+    "Wikipedia, \"HNLMS Tjerk Hiddes (G16)\", and the works it cites: her handing over, her service and fate from the article, fate from the article's summary box.",
     "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_j_k_n.htm (read through the Internet Archive, 22 December 2026)."
   ],
-  "notes": "She joins at Fremantle on 25 October 1942, the day she arrived (uboat.net). She leaves on 3 October 1944, the day she sailed from the theatre for good (uboat.net). Radar, from Navypedia: Type 271 or Type 293 between 1943 and 1945 on almost all the class. UNSURE: the day within that span is by rule (doc/data/sources.md, \"Radar\")."
+  "notes": "She is given Fremantle on 31 October 1942, an estimate. She was escorting off Africa through October 1942 and then went to Australia (Wikipedia); the end of October stands. UNSURE. She leaves on 31 October 1944: she went home in October 1944 (Wikipedia) and the last of the month stands. UNSURE. Radar, from Navypedia: Type 271 or Type 293 between 1943 and 1945 on almost all the class. UNSURE: the day within that span is by rule (doc/data/sources.md, \"Radar\"). Commissioned: sources differ; the day she was handed over stands (Wikipedia)."
 }

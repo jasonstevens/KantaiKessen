@@ -8,14 +8,14 @@
     "base": "colombo",
     "fix": "recorded"
   },
-  "leaves": "1942-09-01",
+  "leaves": "1942-09-30",
   "fate": {
     "kind": "survived",
     "how": "Sold for breaking up, wrecked under tow"
   },
   "sources": [
     "Wikipedia, \"HMS Truant (N68)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "uboat.net, Allied Warships: HMS Truant, her dated events (uboat.net/allies/warships/ship/3494.html), read 23 December 2026."
+    "naval-history.net, Admiralty War Diaries of World War 2: the Eastern Fleet, East Indies Fleet from November 1944, January to June 1942, read 23 December 2026."
   ],
-  "notes": "She joins at Colombo on 25 January 1942, the day she arrived (uboat.net). She leaves on 1 September 1942, the day she sailed from the theatre for good (uboat.net)."
+  "notes": "She joins at Colombo on 25 January 1942, the day she arrived (the Eastern Fleet's war diary). She leaves on 30 September 1942: she was refitting in Britain from December 1942 (Wikipedia), and two months are allowed for the passage round the Cape. UNSURE."
 }

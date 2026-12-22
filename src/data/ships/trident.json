@@ -4,9 +4,9 @@
   "navy": "britain",
   "commissioned": "1939-10-01",
   "joins": {
-    "date": "1944-12-10",
+    "date": "1945-04-01",
     "base": "trincomalee",
-    "fix": "recorded"
+    "fix": "estimated"
   },
   "fate": {
     "kind": "survived",
@@ -14,7 +14,8 @@
   },
   "sources": [
     "Wikipedia, \"HMS Trident (N52)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "uboat.net, Allied Warships: HMS Trident, her dated events (uboat.net/allies/warships/ship/3487.html), read 23 December 2026."
+    "Vice Admiral Sir Arthur Hezlet, British and Allied Submarine Operations in World War II (the Royal Navy Submarine Museum, rnsubmusfriends.org.uk), chapter 31 and patrolgram 30, read 23 December 2026.",
+    "naval-history.net, Admiralty War Diaries of World War 2: the Eastern Fleet, East Indies Fleet from November 1944, 1943, read 23 December 2026."
   ],
-  "notes": "She joins at Trincomalee on 10 December 1944, the day she arrived (uboat.net). She had been at Colombo from 12 August to 29 September 1943; the data has one stay, and this is the later."
+  "notes": "She is given Trincomalee on 1 April 1945, an estimate. Hezlet's chart begins that day with her in harbour there; the day she came is not found. UNSURE. She had been at Colombo from 12 August to 29 September 1943 (the war diary); the data has one stay, and this is the later."
 }

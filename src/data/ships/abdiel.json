@@ -5,10 +5,10 @@
   "commissioned": "1941-04-15",
   "joins": {
     "date": "1942-01-10",
-    "base": "trincomalee",
+    "base": "colombo",
     "fix": "recorded"
   },
-  "leaves": "1942-03-01",
+  "leaves": "1942-03-10",
   "fate": {
     "kind": "sunk",
     "date": "1943-09-10",
@@ -16,7 +16,8 @@
   },
   "sources": [
     "Wikipedia, \"HMS Abdiel (M39)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Abdiel\", read 23 December 2026."
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS Abdiel\", read 23 December 2026.",
+    "naval-history.net, Admiralty War Diaries of World War 2: the Eastern Fleet, East Indies Fleet from November 1944, January to March 1942, read 23 December 2026."
   ],
-  "notes": "She joins at Trincomalee on 10 January 1942, the day she arrived (Mason). She leaves on 1 March 1942, an estimate: Mason has her on passage to Durban that month for repairs to a shaft. She laid mines off the Andamans on 27 January and 1 February."
+  "notes": "She joins at Colombo on 10 January 1942 and went on to Trincomalee, which she reached on the 25th (the Eastern Fleet's war diary; Mason has her at Trincomalee on the 10th). She leaves on 10 March 1942, when she sailed from Colombo for Addu Atoll and Mombasa (the war diary), on her way home for repairs to a shaft (Mason). She laid mines off the Andamans on 27 January and 1 February."
 }

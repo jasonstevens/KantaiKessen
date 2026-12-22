@@ -4,18 +4,18 @@
   "navy": "britain",
   "commissioned": "1942-07-10",
   "joins": {
-    "date": "1944-11-24",
+    "date": "1944-12-01",
     "base": "trincomalee",
-    "fix": "recorded"
+    "fix": "estimated"
   },
-  "leaves": "1945-05-23",
+  "leaves": "1945-01-18",
   "fate": {
     "kind": "survived",
     "how": "Sold"
   },
   "sources": [
     "Wikipedia, \"HMS Shakespeare (P221)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "uboat.net, Allied Warships: HMS Shakespeare, her dated events (uboat.net/allies/warships/ship/3439.html), read 23 December 2026."
+    "Vice Admiral Sir Arthur Hezlet, British and Allied Submarine Operations in World War II (the Royal Navy Submarine Museum, rnsubmusfriends.org.uk), chapter 30 and patrolgram 29, read 23 December 2026."
   ],
-  "notes": "She joins at Trincomalee on 24 November 1944, the day she arrived (uboat.net). She leaves on 23 May 1945, the day she sailed from the theatre for good (uboat.net)."
+  "notes": "She is given Trincomalee on 1 December 1944, an estimate. Hezlet's chart shows her in harbour from that day. UNSURE: Hezlet's chart of patrols is drawn to the day, but where another record gives a boat's day it is as much as eight days off. She leaves on 18 January 1945: she was crippled by gunfire on 3 January 1945, and the chart has her gone home for repairs that day. UNSURE, for the same reason."
 }

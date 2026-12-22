@@ -4,16 +4,17 @@
   "navy": "britain",
   "commissioned": "1944-04-13",
   "joins": {
-    "date": "1944-12-18",
+    "date": "1944-12-15",
     "base": "colombo",
-    "fix": "recorded"
+    "fix": "estimated"
   },
   "fate": {
     "kind": "survived"
   },
   "sources": [
     "Wikipedia, \"HMS Voracious (P78)\", and the works it cites: fate from the article's summary box.",
-    "uboat.net, Allied Warships: HMS Voracious, her commissioning and her dated events (uboat.net/allies/warships/ship/3597.html), read 23 December 2026."
+    "Wikipedia, \"List of submarines of World War II\": her commissioning.",
+    "Vice Admiral Sir Arthur Hezlet, British and Allied Submarine Operations in World War II (the Royal Navy Submarine Museum, rnsubmusfriends.org.uk), chapter 27, read 23 December 2026."
   ],
-  "notes": "She joins at Colombo on 18 December 1944, the day she arrived (uboat.net)."
+  "notes": "She is given Colombo on 15 December 1944, an estimate. She was sent from the Mediterranean to Colombo in November 1944 for anti-submarine training (Hezlet, who gives no day); about a month is allowed. UNSURE."
 }

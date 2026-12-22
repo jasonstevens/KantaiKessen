@@ -4,8 +4,8 @@
   "navy": "britain",
   "commissioned": "1943-09-13",
   "joins": {
-    "date": "1945-04-22",
-    "base": "trincomalee",
+    "date": "1945-04-30",
+    "base": "sydney",
     "fix": "estimated"
   },
   "sensors": [
@@ -20,8 +20,9 @@
   },
   "sources": [
     "Wikipedia, \"HMS Teazer (R23)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "uboat.net, Allied Warships: HMS Teazer, her dated events (uboat.net/allies/warships/ship/5890.html), read 23 December 2026.",
-    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_s_t_u_v_w.htm (read through the Internet Archive, 22 December 2026)."
+    "Navypedia, https://www.navypedia.org/ships/uk/brit_dd_s_t_u_v_w.htm (read through the Internet Archive, 22 December 2026).",
+    "naval-history.net, Lt Cdr G. B. Mason, Service Histories of Royal Navy Warships in World War 2: \"HMS TEAZER\", read 23 December 2026.",
+    "naval-history.net, Admiralty War Diaries of World War 2: the British Pacific Fleet, February to July 1945, read 23 December 2026."
   ],
-  "notes": "She is given Trincomalee on 22 April 1945, an estimate (uboat.net). She left with Implacable for Fremantle on 23 April 1945. Radar, from Navypedia: Type 271 as built."
+  "notes": "She is given Sydney on 30 April 1945, an estimate. Mason has her on passage to Sydney in April 1945 and with the fleet at Manus in May; the last of April stands. UNSURE. Radar, from Navypedia: Type 271 as built."
 }
