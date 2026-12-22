@@ -28,6 +28,7 @@ import { bismarck } from './bismarck.ts'
 import { bogue } from './bogue.ts'
 import { brooklyn } from './brooklyn.ts'
 import { buckley } from './buckley.ts'
+import { cannon } from './cannon.ts'
 import { casablanca } from './casablanca.ts'
 import { chitose } from './chitose.ts'
 import { cimarron, kennebec, suamico } from './cimarron.ts'
@@ -44,6 +45,7 @@ import { dido } from './dido.ts'
 import { didoFourTurret } from './dido-four-turret.ts'
 import { dixie } from './dixie.ts'
 import { edinburgh } from './edinburgh.ts'
+import { edsall } from './edsall.ts'
 import { emerald } from './emerald.ts'
 import { essex } from './essex.ts'
 import { evarts } from './evarts.ts'
@@ -229,8 +231,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   caledon,
   canberra,
   'canberra-1941': canberra1941,
-  // Cannon and Edsall: the Buckleys' long hull and armament, diesel-electric and diesel; drawn as the Buckleys.
-  cannon: buckley,
+  cannon,
   casablanca,
   chitose,
   cimarron,
@@ -247,7 +248,7 @@ export const TRACED: Readonly<Record<string, ShipRecord>> = {
   'dido-four-turret': didoFourTurret,
   dixie,
   edinburgh,
-  edsall: buckley,
+  edsall,
   emerald,
   essex,
   evarts,

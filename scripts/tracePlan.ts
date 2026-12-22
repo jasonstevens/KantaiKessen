@@ -427,6 +427,20 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  // USS Earl K. Olsen's Booklet of General Plans of 1954: her main deck, with the superstructure deck and bridge
+  // laid over it by the frames.
+  cannon: {
+    file: 'cannon-archive-1954.png',
+    centre: 172,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
   casablanca: {
     // The hangar deck plan of Thetis Bay's booklet of general plans (a blueprint scan, levelled in tone and halved), a
     // line drawing on white with its centre line printed: her hull at the hangar deck, fantail to stem.
@@ -634,6 +648,20 @@ const SOURCES: Record<string, Source> = {
     levels: [
       { name: 'paper', tone: 120, side: 'above', minArea: 30 },
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  // USS Stewart's Booklet of General Plans: her main deck, with the superstructure deck and bridge laid over it by
+  // the frames.
+  edsall: {
+    file: 'edsall-archive-1945.png',
+    centre: 172,
+    blur: 1,
+    paper: 190,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 160, side: 'above', minArea: 200 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 200 },
     ],
   },
   // The Bureau of Ships' camouflage design Measure 3- Design 22D for the DE 5-50 (Evarts) class, port sheet (US Navy
