@@ -116,7 +116,7 @@ export function ShipPanel(props: ShipPanelProps) {
       {tab === 'orders' && lone && <div className="panel-orders">{lone.orders}</div>}
       {tab === 'conn' && (
         <>
-          {!battle && <p className="hint">Her captain's orders can be given once her task force is in action: within 50 nautical miles of an enemy it knows of.</p>}
+          {!battle && <p className="hint">Her captain's orders can be given once her task force is in action: within 50 nautical miles of an enemy it knows of, or under attack from the air.</p>}
           {battle && (
             <dl>
               <dt>Target</dt>

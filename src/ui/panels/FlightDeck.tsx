@@ -1,8 +1,9 @@
 import type { AircraftRole } from '../../sim/data/schema.ts'
-import { DECK_STATES, type DeckState, type DeckView, type ShipView } from '../../sim/view.ts'
+import { DECK_STATES, type DeckLoad, type DeckState, type DeckView, type ShipView } from '../../sim/view.ts'
 import { ShipPicture, pictureHeight, pictureUnit } from '../symbols/ShipPicture.tsx'
 import { ROLE_SHAPES, RoleSymbol } from '../symbols/RoleSymbol.tsx'
-import { DECK_STATE_LABELS, ROLE_COLOURS, ROLE_LABELS, shortAircraft } from './airLabels.ts'
+import { DECK_STATE_LABELS, PHASE_LABELS, ROLE_COLOURS, ROLE_LABELS, shortAircraft } from './airLabels.ts'
+import { formatDuration } from '../format.ts'
 import { tip, tipIf } from '../help/tip.ts'
 
 interface FlightDeckProps {
@@ -39,6 +40,28 @@ const GAP = 8
 interface Plane {
   role: AircraftRole
   armed: boolean
+}
+
+const ORDINALS = ['First', 'Second', 'Third', 'Fourth']
+
+/** How grave a fire would be with what she has aboard now, in a word: the model's own number, 0 to 1, beside it. */
+function fireRisk(load: number): string {
+  if (load >= 0.8) return 'grave'
+  if (load >= 0.5) return 'high'
+  if (load >= 0.2) return 'some'
+  return 'slight'
+}
+
+/** What is being got ready on her, a line for each: her deckloads in the order they go, then what is held armed. */
+export function loadLines(loads: readonly DeckLoad[], time: number): { key: number; text: string }[] {
+  let nth = 0
+  return loads.map(load => {
+    const count = `${load.aircraft} aircraft`
+    const what = load.load === 'land' ? 'a target on land' : 'ships'
+    const changing = load.changedAt === undefined ? undefined : `changing its load for ${what}, ${formatDuration(load.changedAt - time)} left`
+    if (load.held) return { key: load.flightId, text: `Held: ${count}, ${changing ?? `armed for ${what}`}` }
+    return { key: load.flightId, text: `${ORDINALS[nth++] ?? `${nth}th`} deckload: ${count}, ${changing ?? PHASE_LABELS[load.phase]}` }
+  })
 }
 
 /** Aircraft laid out in a box, in rows, as large as fit up to full size. */
@@ -125,8 +148,12 @@ export function FlightDeck({ deck, ship, time }: FlightDeckProps) {
           ))}
         </tbody>
       </table>
+      <ul className="deck-loads" aria-label="Strikes being got ready">
+        {deck.loads.length === 0 && <li className="none">No strike is being got ready</li>}
+        {loadLines(deck.loads, time).map(line => <li key={line.key}>{line.text}</li>)}
+      </ul>
       <p className="deck-burns" {...tip('What would feed a fire if she were hit now: aircraft armed and not yet off, the more in a closed hangar and while their weapons are being changed, those just down, and those below')}>
-        Would burn: <b>{Math.round(deck.readiness.fireLoad * 100)}%</b> · armed: <b>{deck.readiness.armed}</b> · weapons loose about: <b>{deck.readiness.loose}</b>
+        Fire risk: <b>{fireRisk(deck.readiness.fireLoad)}, {deck.readiness.fireLoad.toFixed(1)}</b> · armed: <b>{deck.readiness.armed}</b> · weapons loose about: <b>{deck.readiness.loose}</b>
       </p>
       <p className="hint">Her deck crew works the aircraft; missions are ordered in her task force's "Air operations".</p>
     </section>

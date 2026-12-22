@@ -75,6 +75,8 @@ interface TaskForcePanelProps {
   onClose: () => void
   /** Its aircraft free to be given a mission; undefined where it has no squadrons. */
   aircraftReady: number | undefined
+  /** Since when it has been under attack from the air, while it is. */
+  underAirAttack?: number | undefined
   /** Its air operations, where it has aircraft. */
   air?: ReactNode
   /** Its cargo, convoy run, landing or patrol, where it has one. */
@@ -132,6 +134,7 @@ export function TaskForcePanel(props: TaskForcePanelProps) {
         {taskForce.outOfFuel && <p className="warning">Out of fuel: a ship's tanks are dry, and the task force can't make way.</p>}
         {props.fuel}
         {taskForce.intoWind && <p className="hint">Into the wind for flight operations, {formatBearing(taskForce.intoWind.heading)} at {taskForce.intoWind.speedKnots} knots: its route waits until its carriers are done.</p>}
+        {props.underAirAttack !== undefined && <p className="warning">Under attack from the air since {formatTime(props.underAirAttack, zone)}: her ships dodge for themselves, and any of them can be conned.</p>}
         {taskForce.engaged && <BattleOrders taskForce={taskForce} contacts={props.contacts} time={time} onOrders={props.onOrders} onLaunchTorpedoes={props.onLaunchTorpedoes} onBattleView={props.onBattleView} />}
         {(base || alongside.length > 0) && (
           <div className="panel-buttons">

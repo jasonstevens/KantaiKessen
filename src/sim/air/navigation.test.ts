@@ -8,6 +8,8 @@ import { advanceSeconds } from '../step.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
 import { buildView } from '../view.ts'
 import { type Position, destination, distanceNmi } from '../world/geometry.ts'
+import { enterPort } from '../logistics/convoy.ts'
+import { newBase } from '../logistics/supply.ts'
 import { fixWeather } from '../world/weather.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import { type AirBench, airBenchState } from './airBench.ts'
@@ -180,6 +182,52 @@ describe('a strike on its way out', () => {
     strike.enduranceEnds = state.time + 9600
     until(state, () => strike.attack !== undefined || !state.flights.includes(strike), 9)
     expect(strike.attack?.taskForceId).toBe(enemyForce.id)
+  })
+})
+
+describe('a submarine under a strike\'s way', () => {
+  it('is not seen while she is under water, so the strike goes on to its own target; on the surface she is', () => {
+    for (const submerged of [true, false]) {
+      const { state, enemyForce } = setup([['VB-6', 'sbd-3', 18, 'trained']], { bearing: 0, nmi: 110, heading: 0, knots: 0, ships: ['i-168'] })
+      enemyForce.route = []
+      const strike = planFlight(state, world, 'allies', { mission: 'strike', parts: [{ squadronId: id(state, 'VB-6'), count: 18 }], target: { position: destination(SEA, 0, 150) } }) as Flight
+      until(state, () => {
+        // Held as she is, whatever her own routine would do.
+        enemyForce.submerged = submerged
+        return strike.phase === 'onStation' || strike.phase === 'attacking' || strike.phase === 'returning'
+      }, 4)
+      expect(strike.phase === 'onStation').toBe(submerged)
+      if (submerged) expect(strike.report).toBeUndefined()
+    }
+  })
+})
+
+describe('a carrier that enters port with a strike being got ready', () => {
+  /** Enterprise off Pearl Harbor with a strike planned, run on to a phase and taken into port. */
+  function entered(at: (strike: Flight) => boolean): { state: SimState; strike: Flight } {
+    const { state } = setup([['VB-6', 'sbd-3', 18, 'trained']], { bearing: 0, nmi: 150, heading: 0, knots: 10 })
+    state.bases.push(newBase(world.data, 'pearl-harbor', 'allies'))
+    const strike = planFlight(state, world, 'allies', { mission: 'strike', parts: [{ squadronId: id(state, 'VB-6'), count: 18 }], target: { position: destination(SEA, 0, 100) } }) as Flight
+    until(state, () => at(strike), 3)
+    enterPort(state, world, state.taskForces[0]!, state.bases.at(-1)!)
+    return { state, strike }
+  }
+
+  it('strikes it below, its aircraft free again, before any has left', () => {
+    for (const phase of ['arming', 'spotting'] as const) {
+      const { state, strike } = entered(each => each.phase === phase)
+      expect(state.flights).not.toContain(strike)
+      expect(state.squadrons[0]!.strength).toBe(18)
+    }
+  })
+
+  it('leaves those already off to go on by themselves, and strikes the rest below', () => {
+    const { state, strike } = entered(each => each.phase === 'launching' && each.moved >= 2)
+    const off = Math.floor(strike.moved)
+    expect(state.flights).toContain(strike)
+    expect(strike.phase).toBe('formingUp')
+    expect(strike.parts[0]!.count).toBe(off)
+    expect(state.squadrons[0]!.servicing.reduce((sum, each) => sum + each.count, 0)).toBe(18 - off)
   })
 })
 

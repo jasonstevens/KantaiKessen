@@ -22,6 +22,11 @@ export function formatNmi(nmi: number): string {
   return `${Math.round(nmi).toLocaleString('en-GB')} nmi`
 }
 
+/** "17,000 ft" */
+export function formatFeet(feet: number): string {
+  return `${(Math.round(feet / 100) * 100).toLocaleString('en-GB')} ft`
+}
+
 /** "3 days 4 hours", "5 hours", "40 minutes" */
 export function formatDuration(seconds: number): string {
   const minutes = Math.round(seconds / 60)

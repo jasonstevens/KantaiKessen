@@ -377,9 +377,9 @@ export function tellOff(state: SimState, world: World, raid: Flight, sections: A
   }
 }
 
-/** The ship a section goes for: its squadron's, most of the time, while she is afloat and manned; else one by lot, by worth. */
+/** The ship a section goes for: its squadron's, most of the time, while she is afloat and worth it; else one by lot, by worth. */
 export function chooseShip(state: SimState, world: World, raid: Flight, section: AttackSection, live: readonly Target[]): Target {
-  const told = section.aim === undefined ? undefined : live.find(target => target.ship.id === section.aim && target.ship.damage?.abandoned === undefined)
+  const told = section.aim === undefined ? undefined : live.find(target => target.ship.id === section.aim && !finished(target.ship))
   if (told && roll(state) < FOLLOW_SHARE) return told
   const worth = worthTo(state, world, raid)
   let total = 0
@@ -481,14 +481,23 @@ export function addRun(result: AttackResult, run: SectionRun): void {
   }
 }
 
+/**
+ * A ship a strike's crews can see is past being worth their bombs: abandoned, or a carrier with her hangar alight from
+ * end to end. Hornet's dive bombers found Hiryu "burning so fiercely that it was no longer a useful target", and went
+ * for a battleship and a cruiser (Office of Naval Intelligence, Combat Narrative: The Battle of Midway).
+ */
+const finished = (ship: ShipState): boolean => ship.damage?.abandoned !== undefined || ship.damage?.ablazeSince !== undefined
+/** What such a ship is worth to them of what she was (judgement). */
+const FINISHED_SHARE = 0.1
+
 function targetsOf(state: SimState, world: World, ships: ShipState[], knotsOf: (ship: ShipState) => number, positionOf: (ship: ShipState) => Position): Target[] {
   return ships.flatMap(ship => {
     const shipClass = classOf(world.data, ship.id)
     if (!shipClass || ship.sunk) return []
     const found = modelOf(world.data, ship.id)
     const limit = found && ship.damage ? condition(shipClass, found.model, ship.damage).maxSpeedKnots : Infinity
-    const finished = ship.damage?.abandoned !== undefined
-    return [{ ship, shipClass, position: positionOf(ship), knots: Math.min(knotsOf(ship), limit), value: TARGET_VALUE[shipClass.type] * (finished ? 0.1 : 1), flak: finished ? { heavy: 0, light: 0 } : flakOf(world, shipClass, ship.side, state.time) }]
+    const silent = ship.damage?.abandoned !== undefined
+    return [{ ship, shipClass, position: positionOf(ship), knots: Math.min(knotsOf(ship), limit), value: TARGET_VALUE[shipClass.type] * (finished(ship) ? FINISHED_SHARE : 1), flak: silent ? { heavy: 0, light: 0 } : flakOf(world, shipClass, ship.side, state.time) }]
   })
 }
 

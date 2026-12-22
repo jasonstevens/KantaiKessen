@@ -275,6 +275,36 @@ export function cancelFlight(state: SimState, flight: Flight): void {
   }
 }
 
+/** The last of a flight is off: it circles to form up, on the fuel it took off with. */
+function formUp(state: SimState, world: World, flight: Flight): void {
+  flight.phase = 'formingUp'
+  flight.phaseEnds = state.time + FORM_UP_SECONDS
+  flight.enduranceEnds = state.time + Math.min(...partsOf(state, world, flight).map(part => enduranceSeconds(part.aircraft)))
+}
+
+/** A ship has entered port: what she has not yet sent off is struck below, and of a flight taking off, what is off goes on by itself. */
+export function strikeBelow(state: SimState, world: World, shipId: string): void {
+  for (const flight of state.flights.filter(each => 'shipId' in each.home && each.home.shipId === shipId)) {
+    if (flight.phase !== 'launching') {
+      if (flight.phase === 'arming' || flight.phase === 'spotting' || flight.phase === 'ready') cancelFlight(state, flight)
+      continue
+    }
+    const off = Math.floor(flight.moved)
+    if (off < 1) {
+      stand(state, flight, 600)
+      continue
+    }
+    let left = flightCount(flight) - off
+    for (const part of flight.parts.toReversed()) {
+      const below = Math.min(left, part.count)
+      part.count -= below
+      left -= below
+      if (below > 0) squadronOf(state, part.squadronId)?.servicing.push({ count: below, until: state.time + 600 })
+    }
+    formUp(state, world, flight)
+  }
+}
+
 function deckFlights(state: SimState, home: Home, phases: Flight['phase'][]): Flight[] {
   const key = homeKey(home)
   return state.flights.filter(flight => phases.includes(flight.phase) && homeKey(flight.home) === key)
@@ -293,6 +323,9 @@ function fly(flight: Flight, to: Position, seconds: number): boolean {
   return false
 }
 
+/** How far a search's aircraft goes across at the end of its line, half the way to the next line `apart` degrees off. */
+export const crossLegNmi = (rangeNmi: number, apart: number): number => Math.min(CROSS_LEG_MOST_NMI, rangeNmi * Math.sin((apart * Math.PI) / 360))
+
 /** Splits a search into its lines, each flown out, across half the way to the next line on its left, and home between the two. */
 function fanOut(state: SimState, flight: Flight, from: Position): void {
   const search = flight.search
@@ -302,7 +335,7 @@ function fanOut(state: SimState, flight: Flight, from: Position): void {
   const lines = Math.ceil(part.count / perLine)
   const width = ((search.toBearing - search.fromBearing + 360) % 360) || 360
   const each = search.apart ?? width / lines
-  const across = Math.min(CROSS_LEG_MOST_NMI, search.rangeNmi * Math.sin((each * Math.PI) / 360))
+  const across = crossLegNmi(search.rangeNmi, each)
   let left = part.count
   for (let index = 0; index < lines; index++) {
     const bearing = search.bearings?.[index] ?? (search.fromBearing + (width / lines) * (index + 0.5)) % 360
@@ -319,7 +352,7 @@ function fanOut(state: SimState, flight: Flight, from: Position): void {
       position: { ...from },
       heading: bearing,
       waypoints: [out, destination(out, (bearing + 270) % 360, across)],
-      sector: { search: flight.id, fromBearing: search.fromBearing, toBearing: search.toBearing, rangeNmi: search.rangeNmi, bearing },
+      sector: { search: flight.id, fromBearing: search.fromBearing, toBearing: search.toBearing, rangeNmi: search.rangeNmi, bearing, acrossNmi: across },
     })
   }
   state.flights = state.flights.filter(candidate => candidate !== flight)
@@ -429,7 +462,7 @@ function withDeck(world: World, taskForce: TaskForce): boolean {
 /**
  * The enemy force in sight that a strike makes for, if any: the nearest. One sent for carriers goes for the nearest it
  * can tell has them, or closes the nearest it can't yet tell of; one it can tell has none it notes, and passes by.
- * `told` is whether it is one to attack.
+ * `told` is whether it is one to attack. A boat under water is not seen.
  */
 function sighted(state: SimState, world: World, flight: Flight): { taskForce: TaskForce; told: boolean } | undefined {
   const reach = airSightNmi(state, flight.position)
@@ -437,7 +470,7 @@ function sighted(state: SimState, world: World, flight: Flight): { taskForce: Ta
   const choosy = flight.target?.carriers === true
   let best: { taskForce: TaskForce; nmi: number; told: boolean } | undefined
   for (const taskForce of state.taskForces) {
-    if (taskForce.side === flight.side || Math.abs(taskForce.position.lat - flight.position.lat) > 1) continue
+    if (taskForce.side === flight.side || taskForce.submerged === true || Math.abs(taskForce.position.lat - flight.position.lat) > 1) continue
     const nmi = distanceNmi(flight.position, taskForce.position)
     if (nmi > reach) continue
     const told = !choosy || nmi <= tell
@@ -590,11 +623,7 @@ function stepFlight(state: SimState, world: World, flight: Flight, seconds: numb
     const pace = info.kind === 'carrier' ? deckPace(state, info, 'launch').pace : 1
     if (pace === 0) return
     flight.moved += seconds / (launchEach(deckOf(info)) * pace)
-    if (flight.moved >= count) {
-      flight.phase = 'formingUp'
-      flight.phaseEnds = state.time + FORM_UP_SECONDS
-      flight.enduranceEnds = state.time + Math.min(...types.map(enduranceSeconds))
-    }
+    if (flight.moved >= count) formUp(state, world, flight)
     return
   }
 

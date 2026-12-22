@@ -120,9 +120,9 @@ export interface Flight {
   }
   /**
    * The aircraft of one line of a search, once it has been split: the search it was split from (that flight's id), its sector and
-   * range, and the bearing of its own leg out. Only for the chart: nothing in the war reads it.
+   * range, the bearing of its own leg out and how far it goes across at the end of it. Only for the chart: nothing in the war reads it.
    */
-  sector?: { search: number; fromBearing: number; toBearing: number; rangeNmi: number; bearing: number }
+  sector?: { search: number; fromBearing: number; toBearing: number; rangeNmi: number; bearing: number; acrossNmi: number }
   /** A search aircraft holding a task force in sight until a time. */
   shadowing?: {
     taskForceId: number
@@ -246,8 +246,9 @@ export interface SectionRun {
   shipId?: string
   /** Where the ship it went for was when it released, or the base it bombed. */
   position: Position
-  /** Where a torpedo section dropped. */
+  /** Where a torpedo section dropped, and where the last of its torpedoes to hit struck. */
   from?: Position
+  struck?: Position
   /** The anti-aircraft fire it flew through, as the model weighs it. */
   fire: number
   /** Shot down by that fire, and how many were left to drop. */

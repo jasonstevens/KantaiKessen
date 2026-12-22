@@ -63,6 +63,8 @@ export function playSeed(world: World, bench: AirBench, seed: number, watched: b
   const hitsBefore = new Map<string, number>()
   const loadBefore = new Map<string, number>()
   const outcome = runAirBench(world, state, bench.hours, () => {
+    // A disabled carrier left behind is a force of her own from then on (`combat/disabled.ts`).
+    for (const taskForce of state.taskForces) if (!forces.has(taskForce.id)) forces.set(taskForce.id, { taskForce, carrier: taskForce.shipIds.some(id => isCarrier(world, id)) })
     for (const contact of state.contacts) {
       if (watch[contact.side].sighted === undefined && contact.lastSeen > opened && forces.get(contact.taskForceId)?.carrier) watch[contact.side].sighted = hours()
     }

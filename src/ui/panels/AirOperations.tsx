@@ -3,6 +3,7 @@ import { TargetMark, TargetPlot } from './TargetPlot.tsx'
 import { type BasePart, PART_LABELS, escortLine, fillSend, judgeTarget, seenText, sendPace, shortfall, strikeReach, strikeSquadrons, strikeTargets, typeCode } from './strikeTargets.ts'
 import { AirTransfer, canTransfer } from './AirTransfer.tsx'
 import type { Command } from '../../sim/command.ts'
+import { PATROL_FT } from '../../sim/air/height.ts'
 import type { Home } from '../../sim/air/types.ts'
 import type { Side } from '../../sim/unit/taskForce.ts'
 import type { AirOrderView, BaseView, ContactView, FlightView, SquadronView, TaskForceView } from '../../sim/view.ts'
@@ -54,6 +55,13 @@ export function windLine(taskForce: TaskForceView): { text: string; held: boolea
   return { text: `${wind}; ${ops.launchKnots} wanted to launch, ${ops.recoverKnots} to land.`, held: false }
 }
 
+/** The standing patrol's orders: how many are kept up, the height most of them stand at, and how many are kept low for torpedo planes. */
+const PATROL_FIELDS = [
+  { name: 'cap', label: 'Fighters aloft', least: 0, most: 99, step: 1 },
+  { name: 'capFt', label: 'Patrol height (feet)', least: PATROL_FT.least, most: PATROL_FT.most, step: 1000 },
+  { name: 'lowCap', label: 'Of them, kept low', least: 0, most: 99, step: 1 },
+] as const
+
 /** The orders that can be given, one shown at a time. One per line, in the order they are shown. */
 type OrderTab =
   | 'search'
@@ -78,12 +86,16 @@ function flightLines(flights: readonly FlightView[]): { key: string; text: strin
     const line = lines.get(key) ?? { key, text: '', ids: [], aircraft: 0, verb, flight }
     line.ids.push(flight.id)
     line.aircraft += flight.aircraft
-    const state = flight.held ? `held armed for ${flight.load === 'land' ? 'a target on land' : 'ships'}` : flight.changing ? `changing its load for ${flight.load === 'land' ? 'bombs' : 'ships'}` : PHASE_LABELS[flight.phase]
+    const state = flight.held ? `held armed for ${flight.load === 'land' ? 'a target on land' : 'ships'}` : flight.changing ? `changing its load for ${flight.load === 'land' ? 'bombs' : 'ships'}` : waits(flight, flights) ? 'waiting for the rest' : PHASE_LABELS[flight.phase]
     line.text = `${flight.homeName}: ${MISSION_LABELS[flight.mission].toLowerCase()}${target}${load}, ${line.aircraft} aircraft, ${state}${flight.staff ? ' (staff)' : ''}`
     lines.set(key, line)
   }
   return [...lines.values()].map(({ key, text, ids, verb, flight }) => ({ key, text, ids, verb, watchable: watchable(flight) }))
 }
+
+/** Formed up, and circling until the rest of its wave has. */
+const waits = (flight: FlightView, flights: readonly FlightView[]): boolean => flight.wave !== undefined && flight.phase === 'formingUp' && flights.some(other => other.wave === flight.wave && BEFORE_FORMED.has(other.phase))
+const BEFORE_FORMED: ReadonlySet<FlightView['phase']> = new Set(['arming', 'spotting', 'ready', 'launching'])
 
 /** A strike once it is taking off, until it is home. */
 const watchable = (flight: FlightView): boolean => (flight.mission === 'strike' || flight.mission === 'baseAttack') && flight.aloft
@@ -234,26 +246,29 @@ export function AirOperations({ squadrons, flights, orders, contacts, bases, sid
           })}
         </div>
         <h4>Flights</h4>
-        <label className="field air-cap" {...whyTip('Fighters aloft', !fighters && 'No fighters here.', staffed && 'The staff sets the fighter patrol while it runs air operations.')}>
-          <span>Fighters aloft</span>
-          <input
-            type="number"
-            min={0}
-            step={1}
-            disabled={!fighters || staffed}
-            value={caps[key] ?? order?.cap ?? 0}
-            onChange={event => setCaps({ ...caps, [key]: event.target.value })}
-            onBlur={() => {
-              const typed = caps[key]
-              if (typed !== undefined && typed.trim() !== '' && Number(typed) >= 0) onCommand({ type: 'SetAirOrders', home: first.home, cap: Math.floor(Number(typed)) })
-              const { [key]: _done, ...rest } = caps
-              setCaps(rest)
-            }}
-            onKeyDown={event => {
-              if (event.key === 'Enter') event.currentTarget.blur()
-            }}
-          />
-        </label>
+        {PATROL_FIELDS.map(field => (
+          <label key={field.name} className="field air-cap" {...whyTip(field.label, !fighters && 'No fighters here.', staffed && 'The staff sets the fighter patrol while it runs air operations.')}>
+            <span>{field.label}</span>
+            <input
+              type="number"
+              min={field.least}
+              max={field.most}
+              disabled={!fighters || staffed}
+              step={field.step}
+              value={caps[`${key}:${field.name}`] ?? order?.[field.name] ?? 0}
+              onChange={event => setCaps({ ...caps, [`${key}:${field.name}`]: event.target.value })}
+              onBlur={() => {
+                const typed = caps[`${key}:${field.name}`]
+                if (typed !== undefined && typed.trim() !== '' && Number(typed) >= field.least) onCommand({ type: 'SetAirOrders', home: first.home, [field.name]: Math.min(field.most, Math.floor(Number(typed))) })
+                const { [`${key}:${field.name}`]: _done, ...rest } = caps
+                setCaps(rest)
+              }}
+              onKeyDown={event => {
+                if (event.key === 'Enter') event.currentTarget.blur()
+              }}
+            />
+          </label>
+        ))}
         {taskForce?.flightOps && (
           <div className="air-wind">
             <Switch

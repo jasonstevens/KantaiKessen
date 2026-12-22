@@ -504,6 +504,7 @@ export function App() {
               sheet={sheet}
               onSheet={setSheet}
               onClose={() => select(undefined, undefined)}
+              underAirAttack={view.airActions.find(action => action.taskForceId === selected.id)?.began}
               aircraftReady={ownSquadrons.length > 0 ? ownSquadrons.reduce((sum, squadron) => sum + squadron.ready, 0) : undefined}
               air={<AirOperations squadrons={ownSquadrons} flights={view.flights} orders={view.airOrders} contacts={view.contacts} bases={view.bases} side={view.side} at={selected.position} name={selected.name} time={view.time} onCommand={sim.send} watching={watchingFlight} onWatch={id => watch({ kind: 'flight', id })} taskForce={selected} />}
               fuel={<><DisabledShip taskForce={selected} onCommand={sim.send} /><TaskForceFuel part="card" taskForce={selected} taskForces={view.taskForces} onCommand={sim.send} /></>}

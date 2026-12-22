@@ -18,12 +18,13 @@ import { STAR_SHELL_LIGHT_NMI, burning, burningShip, puffAt } from './combat/lig
 import type { CompartmentKind, SystemKind } from './combat/shipModel.ts'
 import type { SimTime } from './core/clock.ts'
 import { type DeckRates, deckOf } from './air/flights.ts'
+import { altitudeOf, stationOf } from './air/height.ts'
 import { practiceFor } from './air/practice.ts'
 import { type Readiness, isHeld, readinessOf } from './air/readiness.ts'
 import { aloft, available, cannotOperate, flightCount, homeInfo, homeKey, isAirborne, isReequipping, staffRuns } from './air/squadrons.ts'
 import type { AirMission, FlightPhase, Home, Load } from './air/types.ts'
 import { type DeckNeed, deckNeed, deckPace, whyNoWind } from './air/wind.ts'
-import { type AttackView, type MeetingView, ownAttack, ownMeeting, seenAttacking, theirAttack, theirMeeting } from './air/strikeView.ts'
+import { type AttackView, type MeetingView, ownAttack, ownMeeting, type RaidLevel, countSeen, countShare, levelsSeen, seenAttacking, theirAttack, theirMeeting } from './air/strikeView.ts'
 import { fittedStations } from './combat/formation.ts'
 import type { AircraftRole, Base, CraftKind, Experience, GameData, Navy, ShipClass, ShipType } from './data/schema.ts'
 import type { Contact } from './detect/contacts.ts'
@@ -161,12 +162,26 @@ export const DECK_STATES = [
 export type DeckState = (typeof DECK_STATES)[number]
 
 /** A carrier's flight deck and hangar: every aircraft she has, by where it is in the cycle. */
+/** One deckload of a carrier's strike, or a strike held armed. */
+export interface DeckLoad {
+  flightId: number
+  aircraft: number
+  phase: FlightPhase
+  /** Held armed, with no target yet. */
+  held: boolean
+  load?: Load
+  /** While its load is being changed, when that is done. */
+  changedAt?: SimTime
+}
+
 export interface DeckView {
   lifts: number
   /** For each state, the aircraft in it by type. */
   states: Record<DeckState, { aircraft: string; name: string; role: AircraftRole; count: number }[]>
   /** Why she can't work aircraft just now. */
   cannot?: string
+  /** What is being got ready on her for a strike, in the order it goes. */
+  loads: DeckLoad[]
   /** What she has aboard that would burn if she were hit now, 0 to 1; her aircraft with their weapons on; and those of them with weapons loose about them, their load being changed. */
   readiness: Readiness
 }
@@ -214,6 +229,12 @@ export interface FlightView {
   knots: number
   /** In the air. */
   aloft: boolean
+  /** The height it flies at, where the war keeps one: a patrol's station, and the highest of a strike. */
+  altitudeFt?: number
+  /** Whether a patrol is the part kept low. */
+  low?: true
+  /** A patrol's fighters drawn off its station: how many, and at what height they are fighting or forming up again. */
+  drawn?: { count: number; altitudeFt: number }[]
   waypoints: Position[]
   /** The time of the last report of its target its leader has had. */
   heard?: SimTime
@@ -244,6 +265,8 @@ export interface RaidView {
   heading: number
   /** As near as can be told. */
   aircraft: number
+  /** The heights of it the side has seen, the highest first: none while only its radar holds it, which gives no height. */
+  levels: RaidLevel[]
   /** Its speed as plotted, so the chart can carry it on between views. */
   knots: number
   /** Its fight with the side's own fighters on its way in, and its attack on the side's ships or base (`air/strikeView.ts`). */
@@ -663,6 +686,8 @@ export interface SideView {
   squadrons: SquadronView[]
   flights: FlightView[]
   raids: RaidView[]
+  /** The side's forces under attack from the air, whose ships have places of their own while it lasts. */
+  airActions: { taskForceId: number; began: SimTime }[]
   airOrders: AirOrderView[]
   lost: LostShip[]
   /** How the side stands against history, and the war's ending once it has ended. */
@@ -829,6 +854,9 @@ function homeName(world: World, home: Home): string {
   return ('shipId' in home ? shipRecord(world.data, home.shipId)?.name : world.data.bases[home.baseId]?.name) ?? ''
 }
 
+/** The phases of a strike being got ready on its deck and sent off it. */
+const GETTING_AWAY: readonly FlightPhase[] = ['arming', 'spotting', 'ready', 'launching']
+
 /** Every aircraft a carrier has, by where it is in the cycle of her deck. */
 function deckView(state: SimState, world: World, ship: ShipState, lifts: number): DeckView {
   const key = homeKey({ shipId: ship.id })
@@ -883,7 +911,10 @@ function deckView(state: SimState, world: World, ship: ShipState, lifts: number)
       }
     }
   }
-  return { lifts, states, readiness: readinessOf(state, world, ship.id, false), ...(cannot && { cannot }) }
+  const loads = state.flights.filter(flight => (flight.mission === 'strike' || flight.mission === 'baseAttack') && 'shipId' in flight.home && flight.home.shipId === ship.id && GETTING_AWAY.includes(flight.phase))
+    .toSorted((a, b) => Number(isHeld(a)) - Number(isHeld(b)) || (a.deckload ?? 0) - (b.deckload ?? 0) || a.id - b.id)
+    .map((flight): DeckLoad => ({ flightId: flight.id, aircraft: flightCount(flight), phase: flight.phase, held: isHeld(flight), ...(flight.load && { load: flight.load }), ...(flight.changing !== undefined && flight.phase === 'arming' && flight.phaseEnds !== undefined && flight.phaseEnds > state.time && { changedAt: flight.phaseEnds }) }))
+  return { lifts, states, loads, readiness: readinessOf(state, world, ship.id, false), ...(cannot && { cannot }) }
 }
 
 function shipView(state: SimState, world: World, ship: ShipState): ShipView | undefined {
@@ -1095,7 +1126,7 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
       return {
         ...rest,
         ...(orders && { orders: { ...standing, ...(targetContact && { targetContactId: targetContact.id }) } }),
-        engaged: taskForce.battle !== undefined,
+        engaged: state.engagements.some(engagement => engagement.taskForceIds.includes(taskForce.id)),
         conditions: { light: light.level, moonUp: light.moonUp, moonFraction: light.moonFraction, weather: weatherAt(state.seed, state.time, taskForce.position) },
         position: { ...taskForce.position },
         shipIds: [...taskForce.shipIds],
@@ -1196,6 +1227,8 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
       if (flight.side !== side) return []
       const target = flight.target
       const contact = target?.taskForceId === undefined ? undefined : contactOf.get(target.taskForceId)
+      const heightFt = flight.mission === 'cap' ? stationOf(state, world, flight) : altitudeOf(state, world, flight)
+      const drawn = (flight.committed ?? []).filter(each => each.until > state.time).map(({ count, altitudeFt }) => ({ count, altitudeFt }))
       return [{
         id: flight.id,
         mission: flight.mission,
@@ -1212,6 +1245,9 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
         heading: flight.heading,
         knots: flight.knots,
         aloft: isAirborne(flight),
+        ...(heightFt !== undefined && { altitudeFt: heightFt }),
+        ...(flight.low && { low: true as const }),
+        ...(drawn.length > 0 && { drawn }),
         waypoints: flight.waypoints.map(waypoint => ({ ...waypoint })),
         ...(target && { target: { position: { ...target.position }, ...(contact && { contactId: contact.id }), ...(target.baseId !== undefined && { baseId: target.baseId, baseName: world.data.bases[target.baseId]?.name ?? '' }), ...(target.what && { what: target.what }) } }),
         staff: flight.staff === true,
@@ -1234,11 +1270,13 @@ export function buildView(state: SimState, world: World, side: Side, watch?: str
       id: flight.id,
       position: { ...flight.position },
       heading: flight.heading,
-      aircraft: Math.max(1, Math.round(flightCount(flight) * (0.8 + 0.4 * ((flight.id % 7) / 6)))),
+      aircraft: countSeen(flight),
+      levels: levelsSeen(state, world, flight, side, countShare(flight)),
       knots: flight.knots,
       ...(flight.met && { met: theirMeeting(flight) }),
-      ...(flight.attack && { attack: theirAttack(world, flight, side) }),
+      ...(flight.attack && { attack: theirAttack(state, world, flight, side) }),
     })),
+    airActions: state.airActions.flatMap(({ taskForceId, began }) => (ownForces.some(taskForce => taskForce.id === taskForceId) ? [{ taskForceId, began }] : [])),
     airOrders: [...new Map(state.squadrons.filter(squadron => squadron.side === side).map(squadron => [homeKey(squadron.home), squadron.home])).values()].flatMap((home): AirOrderView[] => {
       const info = homeInfo(state, world, home)
       const order = state.airOrders.find(candidate => homeKey(candidate.home) === homeKey(home))

@@ -1,6 +1,8 @@
-import type { AttackView } from '../../sim/air/strikeView.ts'
+import type { AttackView, MetLevelView } from '../../sim/air/strikeView.ts'
+import type { AttackKind } from '../../sim/air/types.ts'
 import type { FlightView, RaidView, SideView } from '../../sim/view.ts'
 import { type Position, distanceNmi } from '../../sim/world/geometry.ts'
+import { formatFeet } from '../format.ts'
 import { PHASE_LABELS } from '../panels/airLabels.ts'
 
 /**
@@ -17,9 +19,9 @@ export interface Watched {
 /** The clock while a watched strike is on its way, and while it is in close: a minute a second, then ten seconds a second. */
 export const WATCH_RATE = 60
 export const CLOSE_RATE = 10
-/** How close the chart comes, in pixels to a degree, to follow a strike out, and to see it go in. */
+/** How close the chart comes, in pixels to a degree, to follow a strike out, and to see it go in: near enough for the ships and their torpedo tracks (`chart/battle.ts`). */
 export const WATCH_SCALE = 150
-export const CLOSE_SCALE = 1200
+export const CLOSE_SCALE = 1600
 /** A strike is in close, and the clock slowed further, this near the force it is going for. */
 export const CLOSE_NMI = 30
 
@@ -29,6 +31,8 @@ export interface WatchedStrike {
   title: string
   /** Where it has got to. */
   status: string
+  /** Its heights, and what met each: nothing known of them, an empty line. */
+  heights: string
   /** Near the force it is going for, meeting its fighters or over it. */
   close: boolean
   /** Its attack is over and it is on its way home, or gone from the plot. */
@@ -62,6 +66,36 @@ function ownStatus(flight: FlightView, time: number): string {
   return PHASE_LABELS[flight.phase]
 }
 
+/** What a height's aircraft are called. One per line, in name order. */
+const ATTACKERS: Record<AttackKind, string> = {
+  dive: 'dive bombers',
+  level: 'level bombers',
+  strafe: 'fighters',
+  torpedo: 'torpedo planes',
+}
+
+/** What met the aircraft at one height, if anything did. */
+function metText(met: readonly MetLevelView[] | undefined, kind: AttackKind): string {
+  const its = (met ?? []).filter(level => level.kind === kind && level.engaged > 0)
+  const words: Record<MetLevelView['when'], string> = { approach: 'met on the way in', over: 'met over the ships', retiring: 'met in retirement' }
+  return its.map(level => `${words[level.when]} by ${plural(level.engaged, 'fighter')}`).join(', ')
+}
+
+/** A raid's heights as the side has seen them, the highest first: "dive bombers at 17,000 ft, not met; torpedo planes at 5,000 ft, met on the way in by 6 fighters". */
+function raidHeights(raid: RaidView): string {
+  if (raid.levels.length === 0) return raid.attack?.ended === undefined ? 'Height not known' : ''
+  return raid.levels.map(level => `${ATTACKERS[level.attack]} at ${formatFeet(level.altitudeFt)}, ${metText(raid.met?.levels, level.attack) || (raid.met && raid.attack ? 'not seen until they came down' : 'not met')}`).join('; ')
+}
+
+/** An own strike's: how high it flies, and which of it was met. */
+function flightHeights(flight: FlightView): string {
+  const met = [...new Set((flight.met?.levels ?? []).map(level => level.kind))].flatMap(kind => {
+    const text = metText(flight.met?.levels, kind)
+    return text === '' ? [] : [`${ATTACKERS[kind]} ${text}`]
+  })
+  return [flight.altitudeFt === undefined || flight.phase === 'returning' ? '' : `At up to ${formatFeet(flight.altitudeFt)}`, ...met].filter(text => text !== '').join('; ')
+}
+
 /** The nearest of the side's task forces and bases to a place, and how far. */
 function nearestForce(view: SideView, position: Position): { name: string; nmi: number } | undefined {
   let best: { name: string; nmi: number } | undefined
@@ -80,7 +114,7 @@ export function watchedStrike(view: SideView, watched: Watched): WatchedStrike |
     const flight: FlightView | undefined = view.flights.find(each => each.id === watched.id)
     if (!flight) return undefined
     const close = flight.phase === 'attacking' || (flight.met !== undefined && flight.attack === undefined) || (flight.phase === 'outbound' && flight.target !== undefined && distanceNmi(flight.position, flight.target.position) <= CLOSE_NMI)
-    return { position: flight.position, title: `${flight.homeName} strike, ${plural(flight.aircraft, 'aircraft', 'aircraft')}`, status: ownStatus(flight, view.time), close, done: flight.attack?.ended !== undefined || flight.phase === 'circling' || flight.phase === 'landing' }
+    return { position: flight.position, title: `${flight.homeName} strike, ${plural(flight.aircraft, 'aircraft', 'aircraft')}`, status: ownStatus(flight, view.time), heights: flightHeights(flight), close, done: flight.attack?.ended !== undefined || flight.phase === 'circling' || flight.phase === 'landing' }
   }
   const raid: RaidView | undefined = view.raids.find(each => each.id === watched.id)
   if (!raid) return undefined
@@ -90,7 +124,7 @@ export function watchedStrike(view: SideView, watched: Watched): WatchedStrike |
   const nearest = nearestForce(view, raid.position)
   const what = force?.name ?? (base ? `${base.what === 'airfield' ? 'the airfield at ' : base.what === 'locks' ? 'the locks at ' : 'the ships at '}${baseName ?? 'the base'}` : 'our ships')
   const status = raid.attack ? `attacking ${what}, ${attackStatus(raid.attack, false, view.time)}` : raid.met && raid.met.engaged > 0 ? `met by ${plural(raid.met.engaged, 'of our fighters', 'of our fighters')}, ${raid.met.downed ?? 0} shot down` : nearest ? `${Math.round(nearest.nmi)} nmi from ${nearest.name}` : 'on the plot'
-  return { position: force?.position ?? base?.position ?? raid.position, title: `Raid, about ${plural(raid.aircraft, 'aircraft', 'aircraft')}`, status, close: raid.attack !== undefined || raid.met !== undefined || (nearest !== undefined && nearest.nmi <= CLOSE_NMI), done: raid.attack?.ended !== undefined }
+  return { position: force?.position ?? base?.position ?? raid.position, title: `Raid, about ${plural(raid.aircraft, 'aircraft', 'aircraft')}`, status, heights: raidHeights(raid), close: raid.attack !== undefined || raid.met !== undefined || (nearest !== undefined && nearest.nmi <= CLOSE_NMI), done: raid.attack?.ended !== undefined }
 }
 
 /** Where a watched strike has got to, as far as the watch goes: on its way, in close, or its attack over. */

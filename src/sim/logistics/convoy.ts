@@ -1,3 +1,4 @@
+import { strikeBelow } from '../air/flights.ts'
 import type { Base } from '../data/schema.ts'
 import { isUnnamed, unnamedClass, unnamedId } from '../data/ships.ts'
 import { tell } from '../detect/messages.ts'
@@ -134,6 +135,7 @@ export function enterPort(state: SimState, world: World, taskForce: TaskForce, b
     delete ship.battle
     delete ship.conned
     delete ship.helm
+    strikeBelow(state, world, id)
     if (isUnnamed(id)) {
       const classId = unnamedClass(id)
       base.shipping[classId] = (base.shipping[classId] ?? 0) + 1

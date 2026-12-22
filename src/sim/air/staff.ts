@@ -154,6 +154,14 @@ function setCap(state: SimState, home: Home, cap: number, inner = 0): void {
   } else if (cap > 0) state.airOrders.push({ home: { ...home }, cap, ...(inner > 0 && { inner }) })
 }
 
+/**
+ * A force reported lying stopped is worth this much of what it would be under way (judgement): it is crippled ships and
+ * those standing by them, and will be there tomorrow. On 4 June 1942 the afternoon's strike went for the fourth carrier,
+ * past the smoke of the three hit that morning.
+ */
+const LYING_SHARE = 0.25
+const LYING_KNOTS = 3
+
 /** What a contact is worth striking: its ships by type where they are known, by count where they aren't. */
 function worth(contact: Contact): number {
   if (!contact.estimate.types) return contact.estimate.count
@@ -296,7 +304,7 @@ function runHome(state: SimState, world: World, home: Home, info: HomeInfo, squa
       // Nothing is flown at a force worth nothing to a strike: submarines, which dive before it arrives.
       if (worth(contact) <= 0) continue
       const nearer = objectives.length === 0 ? 1 : reportedObjectiveWeight(objectives, Object.entries(contact.estimate.types ?? {}).flatMap(([type, count]) => (count > 0 ? [type as ShipType] : [])))
-      const score = worth(contact) / ((100 + nmi) * nearer)
+      const score = (worth(contact) * ((contact.speedKnots ?? Infinity) <= LYING_KNOTS ? LYING_SHARE : 1)) / ((100 + nmi) * nearer)
       if (!best || score > best.score) best = { contact, score }
     }
     if (best) {

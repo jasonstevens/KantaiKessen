@@ -1861,13 +1861,13 @@ button.front-go:disabled {
 
 .sheet-carrier .deck-in-hangar {
   grid-column: 2;
-  grid-row: 2 / span 2;
+  grid-row: 2 / span 4;
   width: auto;
 }
 
 .sheet-carrier .deck-cycle {
   grid-column: 3;
-  grid-row: 2 / span 2;
+  grid-row: 2 / span 4;
   width: auto;
   justify-self: start;
 }
@@ -1876,9 +1876,19 @@ button.front-go:disabled {
   padding-left: 6px;
 }
 
-.sheet-carrier .flight-deck > .hint {
+.sheet-carrier .deck-loads {
   grid-column: 1;
   grid-row: 3;
+}
+
+.sheet-carrier .deck-burns {
+  grid-column: 1;
+  grid-row: 4;
+}
+
+.sheet-carrier .flight-deck > .hint {
+  grid-column: 1;
+  grid-row: 5;
   margin: 6px 0 0;
 }
 
@@ -2533,6 +2543,25 @@ button.link {
 
 .deck-in-hangar {
   margin-bottom: 6px;
+}
+
+/* Room for two deckloads and a strike held is kept whether there are any or not, so nothing under them moves. */
+.deck-loads {
+  min-height: 60px;
+  margin: 6px 0 0;
+  padding: 0;
+  font-size: 12px;
+  line-height: 20px;
+  list-style: none;
+}
+
+.deck-loads .none {
+  color: var(--ink-dim);
+}
+
+.deck-burns {
+  margin: 4px 0 0;
+  font-size: 12px;
 }
 
 .deck-in-hangar thead th {

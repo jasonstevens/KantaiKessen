@@ -75,7 +75,11 @@ export function drawSearches(context: CanvasRenderingContext2D, view: ChartView,
     outline(context, path, wedgePoints(origin, rangeNmi, fromBearing, toBearing), 'rgba(227, 182, 74, 0.13)', 'rgba(227, 182, 74, 0.8)')
     if (search.reachedNmi > 0) outline(context, path, wedgePoints(origin, search.reachedNmi, fromBearing, toBearing), 'rgba(227, 182, 74, 0.16)', undefined)
     context.beginPath()
-    path({ type: 'MultiLineString', coordinates: search.legs.map(bearing => [[chartLon(origin.lon), origin.lat], toLonLat(destination(origin, bearing, rangeNmi))]) })
+    path({ type: 'MultiLineString', coordinates: search.legs.map(bearing => {
+      // Out along its line, across toward the next, and home between the two.
+      const out = destination(origin, bearing, rangeNmi)
+      return [toLonLat(origin), toLonLat(out), toLonLat(destination(out, bearing + 270, search.acrossNmi)), toLonLat(origin)]
+    }) })
     context.lineWidth = 0.8
     context.strokeStyle = 'rgba(227, 182, 74, 0.35)'
     context.stroke()

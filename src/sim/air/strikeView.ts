@@ -1,8 +1,11 @@
 import type { SimTime } from '../core/clock.ts'
 import type { SimState, World } from '../state.ts'
 import type { Side } from '../unit/taskForce.ts'
-import type { Position } from '../world/geometry.ts'
-import type { AttackKind, Flight } from './types.ts'
+import { type Position, distanceNmi } from '../world/geometry.ts'
+import { SIGHT_AIRCRAFT_NMI, allWatchers } from './direction.ts'
+import { LOW_FT, levelsOf, seesLevel, stationOf } from './height.ts'
+import { flightCount } from './squadrons.ts'
+import type { AttackKind, AttackSection, Flight, MetLevel } from './types.ts'
 
 /**
  * A strike, or a raid on a base, as each side sees it, for the chart to draw as it goes in (`doc/interface.md`,
@@ -23,17 +26,38 @@ export interface MeetingView {
   lost: number
   /** For the side whose fighters met it: the raiders they brought down. */
   downed?: number
+  /** What was met at each height: for the side whose fighters met it, only the heights they saw or fought at. */
+  levels: MetLevelView[]
+}
+
+export type MetLevelView = Pick<MetLevel, 'altitudeFt' | 'engaged' | 'kind' | 'when'>
+
+/** One height of a raid, as the side it is coming at has seen it. */
+export interface RaidLevel {
+  altitudeFt: number
+  aircraft: number
+  kind: 'high' | 'low'
+  /** What is there, by how it attacks. */
+  attack: AttackKind
 }
 
 /** One section's run as the viewing side sees it. */
 export interface SectionView {
+  /** Which of the strike's sections it is: the same from view to view. */
+  id: number
   kind: AttackKind
   count: number
   at: SimTime
   /** The bearing from its target it comes in on. */
   from: number
+  /** From when it settles on a ship under way until it lets go: since when, and where she is now. */
+  began?: SimTime
+  aim?: Position
   /** Once it has gone in: where its ship was, or the base it bombed, and what was seen. */
   position?: Position
+  /** Where a torpedo section dropped, and where the last of its torpedoes to hit struck: they are in the battle's view while they run. */
+  dropped?: Position
+  struck?: Position
   /** For the defending side: which of its ships it went for. */
   shipId?: string
   /** The anti-aircraft fire it flew through, as the model weighs it: how thick to draw the bursts. */
@@ -75,14 +99,47 @@ function baseOf(world: World, flight: Flight): AttackView['base'] {
 /** What the side that flew a strike sees of its fight on the way in. */
 export function ownMeeting(flight: Flight): MeetingView | undefined {
   const met = flight.met
-  return met && { time: met.time, position: { ...met.position }, from: { ...met.from }, engaged: met.engaged, lost: met.raidLost }
+  return met && { time: met.time, position: { ...met.position }, from: { ...met.from }, engaged: met.engaged, lost: met.raidLost, levels: met.levels.filter(level => level.engaged > 0).map(levelView) }
 }
 
 /** What the side a strike fell on sees of its own fighters' fight with it. */
 export function theirMeeting(flight: Flight): MeetingView | undefined {
   const met = flight.met
-  return met && { time: met.time, position: { ...met.position }, from: { ...met.from }, engaged: met.engaged, lost: met.patrolLost, downed: met.raidLost }
+  return met && { time: met.time, position: { ...met.position }, from: { ...met.from }, engaged: met.engaged, lost: met.patrolLost, downed: met.raidLost, levels: met.levels.filter(level => level.seen || level.engaged > 0).map(levelView) }
 }
+
+const levelView = ({ altitudeFt, engaged, kind, when }: MetLevel): MetLevelView => ({ altitudeFt, engaged, kind, when })
+
+/** A section's run at a ship under way, from when it settles on her: where she is, and once it has let go, where its torpedoes went in and struck. */
+function runView(state: SimState, section: AttackSection): Pick<SectionView, 'aim' | 'began' | 'dropped' | 'struck'> {
+  const { commit, run } = section
+  const at = commit && !run ? state.ships.find(ship => ship.id === commit.shipId)?.battle?.position : undefined
+  return { ...(commit && { began: commit.time }), ...(at && { aim: { ...at } }), ...(run?.from && { dropped: { ...run.from } }), ...(run?.struck && { struck: { ...run.struck } }) }
+}
+
+/**
+ * The heights of a raid the side it is coming at has seen: those its patrol met, or can see from its own; those low
+ * enough for the lookouts of a force or a base near; and those its bombers have begun to tip over from. What radar
+ * alone holds has no height (`direction.ts`, `heightKnown`).
+ */
+export function levelsSeen(state: SimState, world: World, flight: Flight, side: Side, share = 1): RaidLevel[] {
+  if (flight.phase === 'returning' || (flight.mission !== 'strike' && flight.mission !== 'baseAttack')) return []
+  const near = allWatchers(state, world).some(watcher => watcher.side === side && distanceNmi(watcher.position, flight.position) <= SIGHT_AIRCRAFT_NMI)
+  return levelsOf(state, world, flight).flatMap(({ altitudeFt, kind, bombers, escorts }): RaidLevel[] => {
+    const met = flight.met?.levels.some(level => level.kind === kind && (level.seen || level.engaged > 0))
+    const lookouts = near && (altitudeFt <= LOW_FT || flight.attack?.baseId !== undefined)
+    const patrol = () => state.flights.some(each => each.side === side && each.mission === 'cap' && each.phase === 'onStation' && distanceNmi(each.position, flight.position) <= SIGHT_AIRCRAFT_NMI && seesLevel(stationOf(state, world, each), altitudeFt))
+    const tipping = flight.attack?.sections.some(section => section.kind === kind && (section.commit !== undefined || section.run !== undefined))
+    if (!met && !lookouts && !tipping && !patrol()) return []
+    return [{ altitudeFt, aircraft: Math.max(1, Math.round((bombers + escorts) * share)), kind: altitudeFt <= LOW_FT ? 'low' : 'high', attack: kind }]
+  })
+}
+
+/** The number told of a raid is as near as can be made out: this much of the true one, always the same for the same raid. */
+export const countShare = (flight: Flight): number => 0.8 + 0.4 * ((flight.id % 7) / 6)
+
+/** How many a raid is taken for. */
+export const countSeen = (flight: Flight): number => Math.max(1, Math.round(flightCount(flight) * countShare(flight)))
 
 /** A strike's attack as the side that flew it sees it: where its sections went in, what they lost and what they claim. */
 export function ownAttack(state: SimState, world: World, flight: Flight): AttackView | undefined {
@@ -97,36 +154,46 @@ export function ownAttack(state: SimState, world: World, flight: Flight): Attack
     approach: attack.approach,
     ...(contact && { contactId: contact.id }),
     ...(base && { base }),
-    sections: attack.sections.map(section => ({
+    sections: attack.sections.map((section, id) => ({
+      id,
       kind: section.kind,
       count: section.count,
       at: section.at,
-      from: section.from,
+      from: section.commit?.from ?? section.from,
+      ...runView(state, section),
       ...(section.run && { position: { ...section.run.position }, fire: section.run.fire, downed: section.run.downed, ...(field ? { wrecked: section.run.claimed } : { hits: section.run.claimed }) }),
     })),
   }
 }
 
-/** A strike's attack as the side it fell on sees it: the runs at its own ships and base, what each cost the raiders and what struck. */
-export function theirAttack(world: World, flight: Flight, side: Side): AttackView | undefined {
+/**
+ * A strike's attack as the side it fell on sees it: the runs at its own ships and base, what each cost the raiders and
+ * what struck. A section going in on ships at sea is shown only from when they see it: turning in on them, or its height seen.
+ */
+export function theirAttack(state: SimState, world: World, flight: Flight, side: Side): AttackView | undefined {
   const attack = flight.attack
   if (!attack || flight.side === side) return undefined
   const base = baseOf(world, flight)
+  const seen = new Set(levelsSeen(state, world, flight, side).map(level => level.attack))
   return {
     began: attack.began,
     ...(attack.ended !== undefined && { ended: attack.ended }),
     approach: attack.approach,
     ...(attack.taskForceId !== undefined && { taskForceId: attack.taskForceId }),
     ...(base && { base }),
-    sections: attack.sections.map(section => {
-      const run = section.run
-      return {
+    sections: attack.sections.flatMap((section, id) => {
+      const { commit, run } = section
+      if (!base && !run && !commit && !seen.has(section.kind)) return []
+      return [{
+        id,
         kind: section.kind,
         count: section.count,
         at: section.at,
-        from: section.from,
+        from: commit?.from ?? section.from,
+        ...runView(state, section),
+        ...(commit && !run && { shipId: commit.shipId }),
         ...(run && { position: { ...run.position }, ...(run.shipId !== undefined && { shipId: run.shipId }), fire: run.fire, downed: run.downed, ...(run.wrecked !== undefined ? { wrecked: run.wrecked } : { hits: run.bombHits + run.torpedoHits, nearMisses: run.nearMisses }) }),
-      }
+      }]
     }),
   }
 }

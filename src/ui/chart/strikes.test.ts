@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { AttackView, MeetingView, SectionView } from '../../sim/air/strikeView.ts'
 import type { FlightView, RaidView } from '../../sim/view.ts'
-import { type Position, destination, distanceNmi } from '../../sim/world/geometry.ts'
+import { type Position, bearingDegrees, destination, distanceNmi } from '../../sim/world/geometry.ts'
 import { FIGHT_SECONDS, type StrikeFigure, strikeFigures } from './strikes.ts'
 
 const FORCE: Position = { lat: 30, lon: -178 }
@@ -28,10 +28,11 @@ function flight(overrides: Partial<FlightView>): FlightView {
 }
 
 function section(overrides: Partial<SectionView>): SectionView {
-  return { kind: 'dive', count: 3, at: 1000, from: 90, ...overrides }
+  return { id: 0, kind: 'dive', count: 3, at: 1000, from: 90, ...overrides }
 }
 
-const attackOf = (sections: SectionView[]): AttackView => ({ began: 800, approach: 90, sections })
+const numbered = (sections: SectionView[]): SectionView[] => sections.map((each, id) => ({ ...each, id }))
+const attackOf = (sections: SectionView[]): AttackView => ({ began: 800, approach: 90, sections: numbered(sections) })
 const figuresAt = (now: number, flights: FlightView[], raids: RaidView[] = []): StrikeFigure[] => strikeFigures({ now, flights, raids, taskForces: [] })
 const ofKind = <K extends StrikeFigure['kind']>(figures: StrikeFigure[], kind: K): Extract<StrikeFigure, { kind: K }>[] => figures.filter((figure): figure is Extract<StrikeFigure, { kind: K }> => figure.kind === kind)
 
@@ -43,10 +44,22 @@ describe('a strike drawn on its way', () => {
   })
 
   it('draws its own aircraft in the side\'s colour and a raid in the enemy\'s', () => {
-    const raid: RaidView = { id: 3, position: destination(FORCE, 0, 50), heading: 180, aircraft: 30, knots: 160 }
+    const raid: RaidView = { id: 3, position: destination(FORCE, 0, 50), heading: 180, aircraft: 30, knots: 160, levels: [] }
     const groups = ofKind(figuresAt(0, [flight({})], [raid]), 'group')
     expect(groups.filter(group => group.own)).toHaveLength(1)
     expect(groups.filter(group => !group.own).map(group => group.label)).toEqual(['About 30'])
+  })
+
+  it('marks each height of a raid that has been seen, the low one set off from the high', () => {
+    const raid: RaidView = { id: 3, position: destination(FORCE, 0, 50), heading: 180, aircraft: 30, knots: 160, levels: [{ altitudeFt: 17000, aircraft: 18, kind: 'high', attack: 'dive' }, { altitudeFt: 5000, aircraft: 12, kind: 'low', attack: 'torpedo' }] }
+    expect(ofKind(figuresAt(0, [], [raid]), 'group').map(group => [group.label, group.row])).toEqual([['About 18 at 17,000 ft', 0], ['About 12 at 5,000 ft', 1]])
+  })
+
+  it('draws a patrol with its height, the part kept low inside it, and those drawn down where they are', () => {
+    const patrol = flight({ mission: 'cap', phase: 'onStation', position: FORCE, aircraft: 8, altitudeFt: 15000 })
+    const rings = ofKind(figuresAt(0, [patrol, { ...patrol, id: 8 }, flight({ id: 9, mission: 'cap', phase: 'onStation', position: FORCE, aircraft: 6, altitudeFt: 2000, low: true, drawn: [{ count: 2, altitudeFt: 500 }] })]), 'orbit')
+    expect(rings.map(ring => ring.patrol?.label)).toEqual(['16 at 15,000 ft', '4 low at 2,000 ft', '2 drawn down to 500 ft'])
+    expect(rings[1]!.radiusNmi).toBeLessThan(rings[0]!.radiusNmi)
   })
 
   it('draws none of a flight that is not a strike', () => {
@@ -76,13 +89,19 @@ describe('a section\'s run', () => {
     expect(ofKind(figuresAt(1050, [waiting]), 'hit')).toHaveLength(0)
   })
 
-  it('runs its torpedoes in only between letting go and striking, toward her', () => {
-    expect(ofKind(figuresAt(1100 - 60, [attacking]), 'torpedo')).toHaveLength(0)
-    const early = ofKind(figuresAt(1100 - 50, [attacking]), 'torpedo')
-    const late = ofKind(figuresAt(1100 - 5, [attacking]), 'torpedo')
-    expect(early.length).toBeGreaterThan(0)
-    expect(Math.max(...late.map(each => distanceNmi(each.to, FORCE)))).toBeLessThan(Math.min(...early.map(each => distanceNmi(each.to, FORCE))))
-    expect(ofKind(figuresAt(1100, [attacking]), 'torpedo')).toHaveLength(0)
+  it('brings a torpedo section in from when it settles on its ship to where it drops, and leaves the torpedoes to the war\'s own', () => {
+    const drop = destination(FORCE, 50, 0.35)
+    const run = (now: number, extra: Partial<SectionView>): { nmi: number; bearing: number }[] => ofKind(figuresAt(now, [flight({ phase: 'attacking', position: FORCE, attack: attackOf([section({ kind: 'torpedo', at: 1100, from: 50, began: 1040, ...extra })]) })]), 'plane').map(each => ({ nmi: distanceNmi(each.position, FORCE), bearing: bearingDegrees(FORCE, each.position) }))
+    expect(run(1039, { aim: FORCE })).toHaveLength(0)
+    const nearest = (now: number, extra: Partial<SectionView>): number => Math.min(...run(now, extra).map(each => each.nmi))
+    expect(nearest(1041, { aim: FORCE })).toBeGreaterThan(1.5)
+    expect(nearest(1095, { aim: FORCE })).toBeLessThan(0.7)
+    expect(nearest(1100, { position: FORCE, dropped: drop, hits: 0 })).toBeCloseTo(0.35, 1)
+    // A torpedo that hits is seen where it struck her, not where she was when it was dropped.
+    const struck = destination(FORCE, 0, 0.3)
+    const hits = ofKind(figuresAt(1130, [flight({ phase: 'attacking', position: FORCE, attack: attackOf([section({ kind: 'torpedo', at: 1100, from: 50, began: 1040, position: FORCE, dropped: drop, hits: 1, struck })]) })]), 'hit')
+    expect(hits).toHaveLength(1)
+    expect(distanceNmi(hits[0]!.position, struck)).toBeLessThan(0.05)
   })
 
   it('flies through flak as thick as the fire the model weighed for it, once the view has the run', () => {
@@ -113,7 +132,7 @@ describe('a section\'s run', () => {
 })
 
 describe('the fight where fighters met a strike', () => {
-  const met: MeetingView = { time: 500, position: destination(FORCE, 90, 15), from: FORCE, engaged: 8, lost: 3, downed: 5 }
+  const met: MeetingView = { time: 500, position: destination(FORCE, 90, 15), from: FORCE, engaged: 8, lost: 3, downed: 5, levels: [] }
   const falls = (raid: RaidView): { own: number; enemy: number } => {
     const seen = new Map<string, boolean>()
     for (let now = met.time; now <= met.time + FIGHT_SECONDS; now++) for (const each of ofKind(figuresAt(now, [], [raid]), 'falling')) seen.set(`${each.position.lat},${each.position.lon}`, each.own)
@@ -121,12 +140,12 @@ describe('the fight where fighters met a strike', () => {
   }
 
   it('brings down every aircraft lost, the viewing side\'s own in its colour', () => {
-    const raid: RaidView = { id: 4, position: destination(FORCE, 90, 12), heading: 270, aircraft: 25, knots: 160, met }
+    const raid: RaidView = { id: 4, position: destination(FORCE, 90, 12), heading: 270, aircraft: 25, knots: 160, levels: [], met }
     expect(falls(raid)).toEqual({ own: 3, enemy: 5 })
   })
 
   it('is drawn only about when it happened', () => {
-    const raid: RaidView = { id: 4, position: destination(FORCE, 90, 12), heading: 270, aircraft: 25, knots: 160, met }
+    const raid: RaidView = { id: 4, position: destination(FORCE, 90, 12), heading: 270, aircraft: 25, knots: 160, levels: [], met }
     expect(ofKind(figuresAt(met.time + FIGHT_SECONDS + 1, [], [raid]), 'tracer')).toHaveLength(0)
     expect(ofKind(figuresAt(met.time + 30, [], [raid]), 'tracer').length).toBeGreaterThan(0)
   })
@@ -134,11 +153,11 @@ describe('the fight where fighters met a strike', () => {
 
 describe('a raid on a base drawn as it goes in', () => {
   const BASE: Position = { lat: 28.2, lon: -177.37 }
-  const onField = (sections: SectionView[]): AttackView => ({ began: 800, approach: 320, base: { id: 'midway', position: BASE, what: 'airfield' }, sections })
-  const onHarbour = (sections: SectionView[]): AttackView => ({ began: 800, approach: 320, base: { id: 'midway', position: BASE, what: 'ships' }, sections })
+  const onField = (sections: SectionView[]): AttackView => ({ began: 800, approach: 320, base: { id: 'midway', position: BASE, what: 'airfield' }, sections: numbered(sections) })
+  const onHarbour = (sections: SectionView[]): AttackView => ({ began: 800, approach: 320, base: { id: 'midway', position: BASE, what: 'ships' }, sections: numbered(sections) })
 
   it('bursts every bomb ashore on a field, with no splashes, and leaves the aircraft it wrecked burning long after', () => {
-    const raid: RaidView = { id: 9, position: BASE, heading: 140, aircraft: 30, knots: 0, attack: onField([section({ kind: 'dive', from: 320, position: BASE, downed: 0, wrecked: 2, fire: 12 })]) }
+    const raid: RaidView = { id: 9, position: BASE, heading: 140, aircraft: 30, knots: 0, levels: [], attack: onField([section({ kind: 'dive', from: 320, position: BASE, downed: 0, wrecked: 2, fire: 12 })]) }
     expect(ofKind(figuresAt(999, [], [raid]), 'burning')).toHaveLength(0)
     expect(ofKind(figuresAt(1000, [], [raid]), 'hit')).toHaveLength(3)
     expect(ofKind(figuresAt(1000, [], [raid]), 'splash')).toHaveLength(0)
@@ -148,7 +167,7 @@ describe('a raid on a base drawn as it goes in', () => {
   })
 
   it('draws strafing fighters firing across the field before their moment, and what they wrecked burning after it', () => {
-    const raid: RaidView = { id: 9, position: BASE, heading: 140, aircraft: 30, knots: 0, attack: onField([section({ kind: 'strafe', from: 320, at: 1000, position: BASE, downed: 0, wrecked: 1, fire: 12 })]) }
+    const raid: RaidView = { id: 9, position: BASE, heading: 140, aircraft: 30, knots: 0, levels: [], attack: onField([section({ kind: 'strafe', from: 320, at: 1000, position: BASE, downed: 0, wrecked: 1, fire: 12 })]) }
     expect(ofKind(figuresAt(990, [], [raid]), 'tracer').length).toBeGreaterThan(0)
     expect(ofKind(figuresAt(1010, [], [raid]), 'burning')).toHaveLength(1)
     expect(ofKind(figuresAt(1010, [], [raid]), 'hit')).toHaveLength(0)
@@ -156,7 +175,7 @@ describe('a raid on a base drawn as it goes in', () => {
 
   it('spreads its sections over the harbour, each striking its ship from its moment', () => {
     const sections = [0, 1, 2].map(nth => section({ kind: 'dive', at: 1000 + nth * 30, from: 320, position: BASE, hits: 1, downed: 0 }))
-    const raid: RaidView = { id: 9, position: BASE, heading: 140, aircraft: 30, knots: 0, attack: onHarbour(sections) }
+    const raid: RaidView = { id: 9, position: BASE, heading: 140, aircraft: 30, knots: 0, levels: [], attack: onHarbour(sections) }
     const hits = ofKind(figuresAt(1060, [], [raid]), 'hit')
     expect(hits).toHaveLength(3)
     expect(new Set(hits.map(each => `${each.position.lat},${each.position.lon}`)).size).toBe(3)
@@ -165,14 +184,14 @@ describe('a raid on a base drawn as it goes in', () => {
 
   it('goes in on a ship of the side\'s own where she is drawn at her berth', () => {
     const berth = destination(BASE, 200, 1.2)
-    const raid: RaidView = { id: 9, position: BASE, heading: 140, aircraft: 30, knots: 0, attack: onHarbour([section({ kind: 'dive', from: 320, position: BASE, shipId: 'balch', hits: 1, downed: 0 })]) }
+    const raid: RaidView = { id: 9, position: BASE, heading: 140, aircraft: 30, knots: 0, levels: [], attack: onHarbour([section({ kind: 'dive', from: 320, position: BASE, shipId: 'balch', hits: 1, downed: 0 })]) }
     const hits = ofKind(strikeFigures({ now: 1000, flights: [], raids: [raid], taskForces: [], berths: new Map([['balch', berth]]) }), 'hit')
     expect(hits).toHaveLength(1)
     expect(distanceNmi(hits[0]!.position, berth)).toBeLessThan(0.05)
   })
 
     it('draws the raid over the base it attacks, wherever the view had it', () => {
-    const raid: RaidView = { id: 9, position: destination(BASE, 0, 40), heading: 140, aircraft: 30, knots: 0, attack: onField([section({ from: 320 })]) }
+    const raid: RaidView = { id: 9, position: destination(BASE, 0, 40), heading: 140, aircraft: 30, knots: 0, levels: [], attack: onField([section({ from: 320 })]) }
     const group = ofKind(figuresAt(900, [], [raid]), 'group')[0]!
     expect(distanceNmi(group.position, BASE)).toBeLessThan(0.01)
   })

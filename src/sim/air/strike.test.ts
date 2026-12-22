@@ -195,6 +195,30 @@ describe('what each side sees of a strike', () => {
     expect(flightCount(raid)).toBeGreaterThan(0)
   })
 
+  it('shows the force under it only the heights it has seen, and a section only once it is going in on a ship', () => {
+    const { state, raid } = strike()
+    const theirs = () => buildView(state, world, 'japan').raids.find(each => each.id === raid.id)
+    // Her radar has it forty miles off: a bearing, a range and a number.
+    until(state, () => raid.phase === 'outbound' && distanceNmi(raid.position, state.taskForces.find(taskForce => taskForce.side === 'japan')!.position) < 40, 4)
+    raid.detected = state.time
+    expect(theirs()!.levels).toEqual([])
+    const kinds = new Set<string>()
+    while (raid.attack?.ended === undefined) {
+      advanceSeconds(state, world, 60)
+      const view = theirs()
+      for (const level of view?.levels ?? []) {
+        kinds.add(`${level.attack} ${level.kind}`)
+        const its = raid.met?.levels.find(each => each.kind === level.attack)
+        const going = raid.attack?.sections.some(section => section.kind === level.attack && (section.commit ?? section.run))
+        // The patrol stands at 15,000 feet or so: whatever it or the lookouts saw, or that is on its way down.
+        expect(level.kind === 'low' || its !== undefined || going || Math.abs(level.altitudeFt - 15000) <= 5000).toBe(true)
+      }
+      // Never a section that is neither seen nor on its way down.
+      for (const section of view?.attack?.sections ?? []) expect(section.began !== undefined || section.position !== undefined || view!.levels.some(level => level.attack === section.kind) || raid.phase === 'returning').toBe(true)
+    }
+    expect([...kinds].sort()).toEqual(['dive high', 'torpedo low'])
+  })
+
   it('shows a strike setting out from over its carrier, and on its way out along its track', () => {
     const { state, raid } = strike()
     until(state, () => raid.phase === 'outbound')

@@ -1,4 +1,5 @@
 import type { SimTime } from './core/clock.ts'
+import { crossLegNmi } from './air/flights.ts'
 import { homeInfo } from './air/squadrons.ts'
 import type { Home } from './air/types.ts'
 import { shipRecord } from './data/ships.ts'
@@ -36,6 +37,8 @@ export interface SearchView {
   aircraft: number
   /** The bearing of each line out, in degrees true: one for each aircraft, or each pair where they fly in pairs. */
   legs: number[]
+  /** How far each goes across at the end of its line, to its left, before it turns for home. */
+  acrossNmi: number
   /** How far out its aircraft have got so far: 0 until they are off, its range once they have reached the end of their legs out. */
   reachedNmi: number
   staff: boolean
@@ -71,6 +74,7 @@ export function searchViews(state: SimState, world: World, side: Side): SearchVi
         rangeNmi: sector.rangeNmi,
         aircraft: 0,
         legs: [],
+        acrossNmi: 0,
         reachedNmi: 0,
         staff: flight.staff === true,
       }
@@ -79,12 +83,14 @@ export function searchViews(state: SimState, world: World, side: Side): SearchVi
     search.aircraft += count
     if (flight.sector) {
       search.legs.push(flight.sector.bearing)
+      search.acrossNmi = flight.sector.acrossNmi
       // Out on its first leg it has got as far as it is from home; past the end of it, all the way.
       const outbound = flight.phase === 'outbound' && flight.waypoints.length >= 2
       search.reachedNmi = Math.max(search.reachedNmi, outbound ? Math.min(sector.rangeNmi, distanceNmi(info.position, flight.position)) : sector.rangeNmi)
     } else {
       // Not yet split: its legs as they will be flown.
       const lines = Math.ceil(count / (flight.search?.perLine ?? 1))
+      search.acrossNmi = crossLegNmi(sector.rangeNmi, flight.search?.apart ?? width / lines)
       for (let index = 0; index < lines; index++) search.legs.push(flight.search?.bearings?.[index] ?? (sector.fromBearing + (width / lines) * (index + 0.5)) % 360)
     }
   }

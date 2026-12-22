@@ -88,3 +88,51 @@ test('a search and a strike are flown from a carrier force, and her flight deck 
   await expect(deck.getByRole('row', { name: /^In the hangar/ })).toBeVisible()
   if (shots) await ship.screenshot({ path: `${shots}/flight-deck.png` })
 })
+
+/** Coral Sea, 8 May 1942, with the player as the American admiral, played until a raid's first bombers are turning in on Task Force 17. */
+function underAttack(): SimState {
+  const world = loadWorld()
+  for (let seed = 1; seed <= 10; seed++) {
+    const state = airBenchState(world, seed, AIR_BENCHES.coralSea8!)
+    state.human = 'allies'
+    const raid = () => state.flights.find(flight => flight.side === 'japan' && flight.attack && flight.attack.ended === undefined && flight.attack.sections.length > 4 && state.airActions.some(action => action.taskForceId === flight.attack?.taskForceId))
+    for (let minutes = 0; minutes < 900 && !raid(); minutes++) advanceSeconds(state, world, 60)
+    if (raid()) return state
+  }
+  throw new Error('No raid came in ten seeds.')
+}
+
+test('a carrier under attack from the air can be conned, and the raid is seen by its heights', async ({ page }) => {
+  await loadWar(page, underAttack(), 'allies', 'Coral Sea, under attack')
+
+  await page.getByRole('navigation', { name: 'Forces' }).getByRole('button', { name: /^Task Force 17/ }).click()
+  const panel = page.getByRole('complementary', { name: 'Task force' })
+  await expect(panel).toContainText('Under attack from the air since')
+  // No battle orders for it: there is no enemy ship to fight.
+  await expect(panel.getByRole('region', { name: 'Battle orders' })).toHaveCount(0)
+
+  // The patrol's height and the part kept low sit under its numbers; the staff has them, so they are dimmed in their place.
+  await panel.getByRole('group', { name: 'Functions' }).getByRole('button', { name: 'Air operations' }).click()
+  const air = panel.getByRole('region', { name: 'Air operations' }).last()
+  await expect(air.getByLabel('Patrol height (feet)')).toBeVisible()
+  await expect(air.getByLabel('Of them, kept low')).toBeVisible()
+  if (shots) await air.screenshot({ path: `${shots}/air-patrol.png` })
+  await panel.getByRole('group', { name: 'Functions' }).getByRole('button', { name: 'Flight deck' }).click()
+  await expect(panel.getByRole('region', { name: 'Flight deck' }).first()).toContainText('Fire risk')
+  if (shots) await page.screenshot({ path: `${shots}/flight-deck-sheet.png` })
+
+  await panel.getByRole('button', { name: /USS (Lexington|Yorktown)/ }).first().click()
+  const ship = page.getByRole('complementary', { name: 'Ship' })
+  await ship.getByRole('tab', { name: 'Conn' }).click()
+  await ship.getByRole('button', { name: 'Take the conn' }).click()
+  const conn = ship.getByRole('region', { name: 'Conn' })
+  await expect(conn.getByRole('heading')).toHaveText('You have the conn')
+  await conn.getByLabel('Course (degrees)').fill('200')
+  await conn.getByLabel('Course (degrees)').press('Enter')
+  await page.getByRole('group', { name: 'Time compression' }).getByRole('button', { name: '10 s a second', exact: true }).click()
+  await page.waitForTimeout(4000)
+  await page.getByRole('button', { name: 'Stop', exact: true }).click()
+  // Her course is the player's, not the dodging of her force.
+  await expect(conn.getByLabel('Course (degrees)')).toHaveValue('200')
+  if (shots) await page.screenshot({ path: `${shots}/under-attack.png` })
+})

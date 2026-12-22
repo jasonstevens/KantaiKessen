@@ -15,9 +15,8 @@ export interface Glidable {
   flotillas: readonly FlotillaView[]
 }
 
-/** The ship a task force in action is where: its guide, as the war has it (`combat/engagement.ts`). */
+/** The ship a task force in action, on the surface or under attack from the air, is where: its guide, as the war has it (`combat/engagement.ts`). */
 function guideOf(taskForce: TaskForceView): ShipView | undefined {
-  if (!taskForce.engaged) return undefined
   return taskForce.ships.find(ship => ship.battle && !ship.conned) ?? taskForce.ships.find(ship => ship.battle)
 }
 
