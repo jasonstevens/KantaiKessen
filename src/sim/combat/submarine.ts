@@ -172,13 +172,6 @@ export function markSubmarines(state: SimState, data: GameData): void {
   }
 }
 
-/** A submerged force's speed over the ground: what its slowest boat's battery gives. */
-export function submergedKnots(data: GameData, taskForce: TaskForce): number {
-  let knots = Infinity
-  for (const id of taskForce.shipIds) knots = Math.min(knots, classOf(data, id)?.submerged?.atKnots ?? 3)
-  return Math.min(knots, taskForce.speedKnots)
-}
-
 /** Whether the staff runs a side's submarine patrols: the other side's always, the player's unless they have taken them. */
 export function staffRunsSubmarines(state: SimState, side: Side): boolean {
   return state.human !== side || state.staff.submarines

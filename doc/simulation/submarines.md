@@ -49,7 +49,9 @@ Code in `src/sim/combat/submarine.ts`; orders `SetPatrol` and `SetStaff`. Every 
   within 35% of her endurance, keeps her there 30 days or until her torpedoes are spent or her fuel is down to
   the way home (a third more than the straight line, and a tenth of her endurance in hand), and brings her home at the
   speed she came out at, or the fastest her fuel will do. Until 23 December 2026 she turned back at 40% of her fuel
-  whatever the way, and boats sent to far stations lay dry on the way home: 31 of them by the 60th day of a June war. The stations are 13 a side, points of my choosing in the waters each navy's boats worked
+  whatever the way, and boats sent to far stations lay dry on the way home: 31 of them by the 60th day of a June war.
+  Under water she burns the oil that charges her battery again, taken as what her speed there would cost on the surface;
+  she had been charged for the surface speed she was ordered while she made two or three knots. The stations are 13 a side, points of my choosing in the waters each navy's boats worked
   (`PATROL_AREAS`). Japan's boats hunt warships first and the Allies' merchant ships. The player's staff does
   this unless "Submarine patrols" is unticked under "Left to the staff".
 - **Boats at sea as the war opens** leave their stations on the day the record has (`patrolUntil`), for home or for where

@@ -3,7 +3,7 @@ import { applyCommand } from '../command.ts'
 import { timeOfDate } from '../data/check.ts'
 import { detect } from '../detect/contacts.ts'
 import { capture } from '../land/invasion.ts'
-import { classOf, rangeNmi } from '../logistics/fuel.ts'
+import { burnTonsPerHour, classOf, hourOfFuel, rangeNmi } from '../logistics/fuel.ts'
 import { SECONDS_PER_DAY } from '../logistics/supply.ts'
 import type { SimState } from '../state.ts'
 import { advanceSeconds } from '../step.ts'
@@ -498,5 +498,23 @@ describe('a boat far from home', () => {
     expect(boats.patrol.back).toBe(true)
     expect(range()).toBeGreaterThan(2500)
     expect(rangeNmi(shipClass, ship!.fuelTons, boats.speedKnots)).toBeGreaterThan(routeLengthNmi(boats.position, boats.route))
+  })
+
+  it('burns under water what the speed her battery gives costs, not what the speed she was ordered would', () => {
+    const state = war()
+    const boat = lying(state, 'pearl-harbor', 'submarine', 1)
+    const ship = state.ships.find(each => each.id === boat[0])!
+    const shipClass = classOf(world.data, ship.id)!
+    const boats = force(state, 'allies', 'pearl-harbor', boat, SEA)
+    boats.route = [destination(SEA, 90, 200)]
+    boats.speedKnots = shipClass.fuel.atKnots
+    const burnt = (submerged: boolean): number => {
+      ship.fuelTons = shipClass.fuel.tons
+      boats.submerged = submerged
+      hourOfFuel(state, world.data)
+      return shipClass.fuel.tons - ship.fuelTons
+    }
+    expect(burnt(false)).toBeCloseTo(burnTonsPerHour(shipClass, shipClass.fuel.atKnots))
+    expect(burnt(true)).toBeCloseTo(burnTonsPerHour(shipClass, shipClass.submerged!.atKnots))
   })
 })
