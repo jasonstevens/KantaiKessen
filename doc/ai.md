@@ -33,8 +33,7 @@ can see; it runs a task force that is the enemy's, or one of the player's set to
 - **Land:** it turns away from land found up to three miles ahead; a ship closing her station looks only as far as
   it, and one combing tracks a minute ahead. A force on its route steers for its next waypoint while the way there
   is clear (`doc/simulation/engagements.md`, "Land").
-- **Not built:** missions, divisions, zigzagging, collision avoidance, falling out when crippled, US radar-laid
-  gunnery in column as a doctrine of its own, and doctrine by date.
+- **Not built:** divisions, zigzagging and collision avoidance.
 
 Added 5 December 2026, from the benches (`doc/verification.md`):
 
@@ -48,6 +47,28 @@ player gave him: the share it retires below, by day and by night, the damage it 
 ships its ships fire on first. The carriers' odds for seeking battle, the strike aircraft they go home under, and
 the fuel margin a staff force turns for home with are his too. With no admiral, or one of the middle in every trait
 under the default directive, nothing changes.
+
+Added 22 December 2026, to bring the surface benches nearer their nights (`doc/verification.md`). The figures are
+Claude's calls. Where they differ from the list above, these hold.
+
+- **What a commander knows** is what his own ships can make out, a ship known only by her gun flashes counting for no
+  more than 4,000 tons, and a contact out of sight by the types reported.
+- **A night action goes to pieces.** A force's grip on it wears out in about 45 minutes with nothing going wrong,
+  sooner with ships out of touch of their guide, ships lost, the guide hit, or the enemy within 4,000 yards, and two
+  and a half times as slowly with a radar plot. Then it breaks off. A bolder commander (one who retires at longer
+  odds) bears up to 1.6 times as much, a cautious one 0.6. It also lets the enemy go after eight minutes of seeing
+  nothing of him. By day none of this applies.
+- **Range.** By day it holds 75% of its guns' reach, from 10,000 to 26,000 yards. By night 8,000 yards for the Allies and
+  5,000 for Japan, and 45% of its reach but no less than 10,000 yards with a radar plot.
+- **A destroyer attack.** Destroyers with torpedoes, with or without a light cruiser leading, go in to fire them (the
+  Allies at 9,000 yards by day and 7,500 by night, Japan at 16,000 and 12,000), then turn away out of gun range, and
+  come in again only when their tubes are reloaded. By night those with no reloads go home. Their torpedoes count for
+  six times their guns by night, twice by day, in weighing whether to go in.
+- **Torpedoes are kept for large ships** while one is in sight not much out of range. A destroyer in company with
+  cruisers that has fired hers goes to their disengaged side.
+- **Falling out.** A ship that can't make 60% of her force's speed, or has nothing left to fight with, leaves the line
+  and steers clear by herself.
+- **Drawing off by night** it holds its gunfire unless the enemy is within 5,000 yards, as the flashes give it away.
 
 Added 21 December 2026 (`doc/admirals.md`): an aviator's carriers seek battle at shorter odds, stand off further and
 keep fewer aircraft back; a carrier's strikes go for its admiral's objectives as his guns do; and a run to a base or a

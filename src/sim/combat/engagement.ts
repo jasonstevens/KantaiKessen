@@ -68,7 +68,22 @@ function closeUp(state: SimState, force: ForceShips, enemies: readonly ForceShip
     taskForce.readyAt = state.time + ACTION_STATIONS_SECONDS
     return
   }
-  if (ships.some(ship => ship.readyAt !== undefined)) taskForce.readyAt = Math.min(taskForce.readyAt ?? Infinity, state.time + CAUGHT_SECONDS)
+  if (!ships.some(ship => ship.readyAt !== undefined)) return
+  taskForce.caughtAt ??= state.time
+  taskForce.readyAt = Math.min(taskForce.readyAt ?? Infinity, state.time + CAUGHT_SECONDS)
+}
+
+/** How well a force caught unready mans its directors at first, as a share of its crews, and for how long. */
+const CAUGHT_CREW = 0.3
+const CAUGHT_CONFUSED_SECONDS = 2400
+
+/**
+ * How well a force has its fire control in hand. One caught unready shoots badly for the rest of a night action, its
+ * stations half manned and nobody sure who is friend or enemy: as at Savo Island, where Astoria was ordered to cease
+ * fire, and Cape Esperance, where Goto took the Americans for his own ships.
+ */
+function composed(state: SimState, taskForce: TaskForce): number {
+  return taskForce.caughtAt !== undefined && state.time - taskForce.caughtAt < CAUGHT_CONFUSED_SECONDS ? CAUGHT_CREW : 1
 }
 
 /** When a ship of a force can fire: with the rest of it, or when her own crew is closed up. */
@@ -130,6 +145,7 @@ function leaveBattle(world: World, taskForce: TaskForce, ships: ShipState[]): vo
   for (const ship of ships) delete ship.battle
   delete taskForce.battle
   delete taskForce.readyAt
+  delete taskForce.caughtAt
   // The fight has taken it off its route: it finds its way on from where its guide is, or stops where it can't.
   if (!rejoinRoute(world.mask, taskForce)) taskForce.route = []
 }
@@ -385,7 +401,7 @@ function fireSecondary(state: SimState, world: World, engagement: Engagement, fo
   const fit = radarFit(world.data, ship.id, state.time)
   const radar = fit.gunnery && now.radar
   const holder = { solution: second.solution, turnRate: battle.turnRate }
-  trackTarget(holder, target.battle, { light: sky.light, radar, ...radarGunnery(state, world, ship, fit.laying), directors: now.directors, othersFiring: 0, crew: now.crew, ...(target.battle.lit && { lit: true }), ...(how === 'flash' && { flash: true }) }, yards)
+  trackTarget(holder, target.battle, { light: sky.light, radar, ...radarGunnery(state, world, ship, fit.laying), directors: now.directors, othersFiring: 0, crew: now.crew * composed(state, force.taskForce), ...(target.battle.lit && { lit: true }), ...(how === 'flash' && { flash: true }) }, yards)
   second.solution = holder.solution
   const relative = (bearingTo(battle.position, target.battle.position) - battle.heading + 360) % 360
   const night = sky.light.daylight < 0.5
@@ -417,7 +433,7 @@ function fireGuns(state: SimState, world: World, engagement: Engagement, forces:
   const now = condition(shipClass, found.model, ship.damage)
   const yards = rangeYards(battle.position, enemy.position)
   const radar = radarFit(world.data, ship.id, state.time)
-  const control: FireControl = { light: sky.light, radar: radar.gunnery && now.radar, ...radarGunnery(state, world, ship, radar.laying), directors: now.directors, othersFiring, crew: now.crew, ...(enemy.lit && { lit: true }), ...(battle.sees?.[target.id] === 'flash' && { flash: true }) }
+  const control: FireControl = { light: sky.light, radar: radar.gunnery && now.radar, ...radarGunnery(state, world, ship, radar.laying), directors: now.directors, othersFiring, crew: now.crew * composed(state, force.taskForce), ...(enemy.lit && { lit: true }), ...(battle.sees?.[target.id] === 'flash' && { flash: true }) }
   trackTarget(battle, enemy, control, yards)
   const relative = (bearingTo(battle.position, enemy.position) - battle.heading + 360) % 360
   const night = sky.light.daylight < 0.5

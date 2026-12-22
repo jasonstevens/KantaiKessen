@@ -43,9 +43,10 @@ const TORPEDO_RUN_SECONDS = 150
 const POINT_BLANK_YARDS = 3000
 /**
  * Torpedoes are fired inside this range, in yards, by day and by night and by side: a destroyer attack closes to it and
- * no further. Japan's torpedoes ran further and were fired from further off.
+ * no further. Japan's torpedoes ran further and were fired from further off: at 15,000 yards by day in the Java Sea,
+ * and at 16,000 by her cruisers that night.
  */
-const TORPEDO_YARDS = { allies: { day: 9000, night: 7500 }, japan: { day: 16000, night: 9000 } }
+const TORPEDO_YARDS = { allies: { day: 9000, night: 7500 }, japan: { day: 16000, night: 12000 } }
 /** Destroyers that have fired turn away and keep this far off, by night and by day, until their tubes are loaded again. */
 const STAND_OFF_YARDS = { day: 16000, night: 12000 }
 /** By night a force drawing off fires its guns only at an enemy nearer than this: their flashes would give it away. */

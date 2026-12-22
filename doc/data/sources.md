@@ -486,6 +486,9 @@ types' silhouettes (`art/silhouettes/README.md`).
 - `src/data/nightFighting/` has one file per navy and the day its practice changed (`<navy>-<year>`): whether its
   ships used searchlights and star shell always, never, or only without a radar to lay their guns. Every navy with
   ships has one from the war's opening; two of one navy may not start the same day (`checkData`).
+- Each also says whether its ships fired torpedoes before opening gunfire (`torpedoesFirst`) and fought from a radar
+  plot (`radarPlot`), added 22 December 2026 from memory; the United States has a third entry, from 1 August 1943, for
+  Vella Gulf.
 - **All from memory, not re-read, each saying so in its file:** Japan from Evans and Peattie's "Kaigun" and the
   actions at Savo Island, the first night off Guadalcanal and Kolombangara; the United States from Cape Esperance
   (Helena and Boise) and the second night off Guadalcanal (Washington), and its 1943 entry from Morison, volume VI,

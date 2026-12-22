@@ -37,7 +37,26 @@
   angle (`applyShellHit` in `damage.ts`).
 - **Ammunition** is counted by turret, from the class's rounds a gun.
 - **Star shell and searchlights** (12 December 2026) are fired and trained by each navy's practice by date or the
-  force's "Lights at night" order: star shell from main guns of 100 to 155 mm only, ten a gun
+  force's "Lights at night" order: star shell from guns of 100 to 155 mm, main or secondary, ten a gun
   (`doc/simulation/engagements.md`, "The night action").
-- **Judgement, not record:** every figure above except the range tables. Secondary batteries (and their star shell)
-  and shore bombardment are not built.
+- **Judgement, not record:** every figure above except the range tables. Shore bombardment is not built.
+
+### Added 22 December 2026: secondary batteries, long range and the dark
+
+All figures are Claude's calls.
+
+- **Secondary batteries** (`secondary.ts`). Guns of 100 mm and up that are not the main battery fire on a target of
+  their own: the nearest the ship can see within 0.7 of their reach and 12,000 yards, a destroyer before a larger ship
+  as near. Those along the sides fire to their own side. They have a solution of their own, 200 rounds a gun, and lose
+  their guns as the upper works amidships burn; the model has no system for each mount.
+- **Long range.** A salvo ranged by optics alone errs more the further off it is: its error in range grows past 9,000
+  yards, to twice as much at most. One laid by a radar made for it does not.
+- **Many ships on one target** confuse each other's spotting: each other ship firing on her takes 6% off how good the
+  solution can get, as well as slowing it.
+- **Gun flashes alone** are something to fire at but not to range on: the cap is 0.3.
+- **Her own turns** cost a ship her solution only above 0.6° a second, as her course is fed to the fire control table;
+  the target's still do above 0.3°.
+- **Radar by what it was made for.** A fire control set caps the night solution at 0.75; a surface search set, which
+  gives a range and a rough bearing, at 0.65. In a navy that fights from a radar plot (`radarPlot`, the United States
+  from 1943) the fire control set caps it at 0.85, is not confused by others' splashes, and the guns fire at 65% of
+  their nominal rate and not 40%, as they need not wait to spot by eye.

@@ -70,6 +70,8 @@ const SOLUTION_SECONDS = 150
 const SOLUTION_DECAY = 0.015
 /** Turning faster than this spoils a solution, in degrees a second. */
 const STEADY_TURN = 0.3
+/** Her own turn she can allow for herself, her course being fed to the table: only a hard one loses the solution. */
+const OWN_TURN = 0.6
 
 /** What governs how fast and how far a solution builds. */
 export interface FireControl {
@@ -123,7 +125,7 @@ export function solutionCap(control: FireControl, yards: number): number {
 
 /** Carries a firing ship's solution on her target forward a second. */
 export function trackTarget(firer: Pick<ShipBattle, 'solution' | 'turnRate'>, target: Pick<ShipBattle, 'turnRate'>, control: FireControl, yards: number): void {
-  if (Math.abs(firer.turnRate) > STEADY_TURN || Math.abs(target.turnRate) > STEADY_TURN) {
+  if (Math.abs(firer.turnRate) > OWN_TURN || Math.abs(target.turnRate) > STEADY_TURN) {
     firer.solution = Math.max(0.1, firer.solution - SOLUTION_DECAY)
     return
   }

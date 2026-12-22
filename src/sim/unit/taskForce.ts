@@ -110,6 +110,8 @@ export interface TaskForce {
   battle?: ForceBattle
   /** When its ships are, or will be, closed up at action stations; before then they can't fire. Unset out of action. */
   readyAt?: number
+  /** When it was caught unready: hit with no word of the enemy (`combat/engagement.ts`). */
+  caughtAt?: number
   /** What its ships carry, and what they could when it was loaded: a ship lost since has taken her share with her. */
   cargo?: Cargo
   /** A convoy the staff runs: where it loaded, where it is bound, whether it is fuelling there after unloading, and whether it is coming back. */

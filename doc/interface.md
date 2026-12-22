@@ -53,14 +53,14 @@
   - Air raid: incoming raid detected; own strike sights its target; strike returned.
   - Base: under attack; airfield out of action; stores low; captured or lost.
   - Contact: enemy surface force sighted; enemy carrier sighted; aircraft sighted; submarine detected; contact lost.
-  - Damage: ship hit; ship crippled; captain's decision needed; ship sunk; enemy ship sunk.
+  - Damage: ship hit; ship crippled; ship disabled; captain's decision needed; ship sunk; enemy ship sunk.
   - Engagement: battle begins (gunfire or torpedoes); battle ends.
   - Intelligence: coastwatcher report; signals intelligence.
   - Invasion: landing begun; landing opposed; fight ashore decided.
   - Movement: task force arrived; task force short of fuel; ship running dry; rendezvous for oil; convoy arrived; submarine on station.
   - Ships: reinforcement arrived; ship recalled; ship withdrawn; repair or refit finished.
-  As first installed: for the player's own forces, sighting an enemy force, a detected raid and a battle beginning
-  pause; damage and sinkings slow to 1×; the rest show only. For staff forces, sinkings and bases lost show only
+  As first installed: for the player's own forces, sighting an enemy force, a detected raid, a battle beginning and
+  a ship disabled pause; damage and sinkings slow to 1×; the rest show only. For staff forces, sinkings and bases lost show only
   and everything else is log only.
 - **Forces tree (left):** fleets, task forces and ships; bases; air groups; submarines; convoys; each marked as the
   player's or the staff's.
@@ -1041,6 +1041,11 @@ Layers panel). Each is drawn true on the sphere, on the flat chart and the globe
   destination to fuel a force"; and the nearest place to fuel. An order taken with a warning shows a card
   "Order given: short of fuel" in the alerts. The alerts "Ship running dry" (stops the clock as installed, for the
   player's own forces) and "Task force short of fuel" (Movement) carry the same buttons.
+- **A disabled ship (22 December 2026).** On the card of the force lying by her, in the same style as a ship running dry:
+  "{ship} lies disabled. Unanswered by {time} GMT, the staff will decide.", with "Tow her with {ship} at {n} knots",
+  "Stand by her and help fight her damage" and "Take off her men and sink her". The tow button is greyed, with why under
+  it, while she can't be towed. Under tow the card offers "Cast off the tow and stand by her" and the sinking. The alert
+  "Ship disabled" carries the same buttons. The rules are in `doc/simulation/damage.md`, "Ships disabled".
 - **Range rings:** the selected task force's or base's strike radius (amber dashed, "Strike radius {n} nmi": the
   longest radius among its striking squadrons) and radar (pale blue dotted, "Radar {n} nmi"); a base with fighters
   and no strikers shows "Fighter radius {n} nmi" instead. A ring with nothing behind it is left out. The enemy's

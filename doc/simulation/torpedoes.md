@@ -19,5 +19,10 @@
 - A track is sighted at 1,500 yards by day (400 for a faint wake), 35% of that at night. A ship not conned by the
   player turns to comb a sighted track.
 - Ships that carry reloads have them in the tubes 20 minutes after firing.
-- The battle AI fires at up to half the torpedo's range and no more than 12,000 yards (`doc/ai.md`).
+- **How far off a ship fires** depends on her navy, and she keeps them for a large ship near (`torpedoTarget`;
+  `doc/ai.md`).
+- **Aim** (22 December 2026). The target's speed and course are judged, not known: wrong by up to 20% and 15° by day,
+  35% and 30° at night, half that where a radar plot gives them (the United States from 1943), and up to 2.5 times
+  that in a snap shot at a ship the firer has no solution on. Each torpedo wanders up to 1° more. A torpedo that meets
+  a hull in the first 450 yards of its run has not armed, and is a dud. Claude's calls.
 - **Not built:** hits on a side's own ships, and depth settings.
