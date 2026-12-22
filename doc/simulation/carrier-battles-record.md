@@ -112,6 +112,13 @@ About a third of strikes failed to attack a carrier force. Why, where the narrat
   between them: at Eastern Solomons Nagumo "ordered his strike force launched from Shōkaku and Zuikaku" [Wk-ES]; at
   Santa Cruz one strike of 64 aircraft went first (21 dive bombers, 20 torpedo planes, 21 fighters and 2 contact
   aircraft) [Wk-SC].
+- What Japan's strikes carried. On 24 August "Torpedo armed planes are to be held in reserve till follow-up strikes", and
+  both waves were dive bombers and fighters [CF-S]. The reason given is losses: Japan "now intended to hold all their
+  torpedo bombers in reserve" until dive bombers had softened up the targets, after what the torpedo planes that reached
+  Yorktown at Midway had lost [RR]. At Santa Cruz the first strike had both kinds, and Shokaku's second dive bombers
+  alone and Zuikaku's torpedo planes [Wk-SC]. "Nagumo decided to split the strike, bearing the lessons of Midway in mind"
+  [CF-S] is why there were two; no source opened says why the torpedo planes were no longer held.
+- How carrier commanders met surface forces: `doc/ai.md`, "Carriers keep clear".
 
 ### Height
 
@@ -268,6 +275,10 @@ Opened for this document between 21 and 22 December 2026. A key in square bracke
 - [PT] A reader's chapter summaries of J. Parshall and A. Tully, Shattered Sword, on
   `https://drmanhattan16.substack.com/`. The book itself was not opened: what is taken from it is at second hand and
   marked.
+- [CF-S] combinedfleet.com, "Imperial Flattops", Shokaku's record of movement (its hours are two behind the islands').
+  `https://www.combinedfleet.com/shokaku.htm`. Ryujo's, Shoho's and Zuikaku's are beside it.
+- [RR] Rebellion Research, "Battle of the Eastern Solomons: 23-25 August 1942".
+  `https://www.rebellionresearch.com/battle-of-the-eastern-solomons`. A retelling at second hand, its sources not named.
 - [Wk-CS], [Wk-MI], [Wk-ES], [Wk-SC] Wikipedia, "Battle of the Coral Sea", "Battle of Midway", "Battle of the Eastern
   Solomons", "Battle of the Santa Cruz Islands". `https://en.wikipedia.org/wiki/`.
 - [Wk-T], [Wk-A] Wikipedia, "Japanese cruiser Tone", "Japanese aircraft carrier Akagi".

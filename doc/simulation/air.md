@@ -225,6 +225,9 @@ director sends it, and whether fuel lines are purged. Britain's and Germany's ar
 on 24 August. It is the one afternoon search whose distance was found (`afternoonRangeNmi`). Fighters over a full deckload
 stay behind.
 
+**Toward a report** (23 December 2026): until August 1942 an American carrier's search toward ships last reported goes to 250
+miles (`reportRangeNmi`), as Yorktown's scouts were told to on 7 May; all round it goes to 200, as on the 8th.
+
 **A strike not yet gone** (`staff.ts`, `takeBetterTarget`; 22 December 2026): one of the staff's still arming, spotting,
 warming up or launching is sent at another contact worth half as much again (`BETTER_TARGET`, judgement), if it reaches it
 before sunset. A contact is worth the ships a strike would be told off for (those worth six tenths of the best there), so a
