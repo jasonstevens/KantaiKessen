@@ -1,10 +1,11 @@
 import { available, cannotOperate, committed, fromWater, homeInfo, staffRuns } from '../air/squadrons.ts'
 import type { Squadron } from '../air/types.ts'
 import { applyCommand } from '../command.ts'
+import { SECONDS_PER_DAY } from '../core/clock.ts'
 import type { Aircraft } from '../data/schema.ts'
 import { hasStrip, menOf } from '../logistics/supply.ts'
 import type { BaseState, SimState, World } from '../state.ts'
-import type { Side } from '../unit/taskForce.ts'
+import { SIDES, type Side } from '../unit/taskForce.ts'
 import { type Position, distanceNmi } from '../world/geometry.ts'
 import { fieldsInUse } from './estimate.ts'
 import { allowed, notePlan, planFor } from './plans.ts'
@@ -28,6 +29,8 @@ const FIGHTER_SHARE = 0.5
 /** A harbour of no weight keeps this many fighters. */
 const REAR_KEEPS = 12
 const AIR_MOVES_A_DAY = 3
+/** They are ordered at this hour, Greenwich time: before dawn from Rangoon to the Solomons, with every squadron down. By day most have aircraft up, and only a whole squadron moves. */
+const AIR_MOVES_HOUR = 18
 /** Ferried aircraft go this many times their radius, as `planFlight` has it. */
 const FERRY_RADII = 1.8
 /** A day's stop on the way is taken for this many miles more. */
@@ -49,6 +52,13 @@ interface Field {
   /** The enemy ashore there is believed the stronger. */
   losing: boolean
   harbour: boolean
+}
+
+/** Once a day, before the day's flying: the moves of each side whose staff moves its squadrons. */
+export function hourOfSquadrons(state: SimState, world: World): void {
+  // Times are before 1970, and so below nought.
+  if (((state.time % SECONDS_PER_DAY) + SECONDS_PER_DAY) % SECONDS_PER_DAY !== AIR_MOVES_HOUR * 3600) return
+  for (const side of SIDES) if (staffMovesAir(state, side)) dayOfSquadrons(state, world, side)
 }
 
 /** How much a side's airfield matters today: 2 by a base being fought for, 1 at the front, 0 behind it. */

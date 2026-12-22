@@ -1320,6 +1320,9 @@ nothing of his moves.
   Guadalcanal, as 24 of Saratoga's did on 4 September 1942 (2.3). The range is the air job's and is left alone.
 - Since 23 December 2026 the nearest open field to a landing held for want of cover from the air is wanted 40 fighters,
   if it is within 500 miles, and only those with the radius to reach the place are sent (`Field.covers`; Claude's call).
+- Since the same day the moves are ordered at 18:00 Greenwich time, not at midnight (`hourOfSquadrons`). Midnight is nine
+  in the morning in Tokyo, when most squadrons have aircraft up, and only a whole squadron moves: at the hour looked at in
+  one war neither side could start one, and at 18:00 both started the most a day allows.
 
 ### 3.11 Convoys routed by danger
 

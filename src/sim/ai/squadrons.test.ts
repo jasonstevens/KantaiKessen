@@ -6,8 +6,7 @@ import { createWar } from '../war/scenario.ts'
 import { distanceNmi } from '../world/geometry.ts'
 import { loadWorld } from '../world/testWorld.ts'
 import type { Weighing } from './risk.ts'
-import { dayOfSquadrons } from './squadrons.ts'
-import { dayOfTheatre } from './theatre.ts'
+import { dayOfSquadrons, hourOfSquadrons } from './squadrons.ts'
 
 const world = loadWorld()
 const at = (id: string) => world.data.bases[id]!.position
@@ -49,6 +48,14 @@ function arrive(state: SimState): void {
 /** A strip of the side's own within a fighter's reach, whatever the war has built there. */
 function strip(state: SimState, id: string): void {
   Object.assign(baseOf(state, id), { side: 'allies', strip: true, suppliesTons: 5000 })
+}
+
+/** The staff's moves at the hour it orders them. */
+function morning(state: SimState): void {
+  for (let hour = 0; hour < 24; hour++) {
+    hourOfSquadrons(state, world)
+    state.time += 3600
+  }
 }
 
 describe('squadrons sent forward', () => {
@@ -147,10 +154,10 @@ describe('squadrons sent forward', () => {
     state.human = 'allies'
     strip(state, 'espiritu-santo')
     put(state, 'espiritu-santo', 24)
-    dayOfTheatre(state, world)
+    morning(state)
     expect(transfers(state).filter(each => each.from === 'espiritu-santo')).toEqual([])
     expect(applyCommand(state, world, 'allies', { type: 'SetStaff', what: 'airMoves', on: true })).toEqual({ ok: true })
-    dayOfTheatre(state, world)
+    morning(state)
     expect(transfers(state).some(each => each.from === 'espiritu-santo')).toBe(true)
   })
 })

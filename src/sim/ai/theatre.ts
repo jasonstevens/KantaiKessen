@@ -6,7 +6,6 @@ import { boundFor, contestFor, dayAir, dayOfContests, hourOffBase, tellPullingOu
 import { hourOfBombard, turnsBack } from './bombardment.ts'
 import { dayOfMoves, dueToLeave, plannedFor, staffMovesTroops } from './redeploy.ts'
 import { dayOfRuns, hourOfRun, landsByRun } from './runs.ts'
-import { dayOfSquadrons, staffMovesAir } from './squadrons.ts'
 import { dayOfHeavies, dayOfStations, gatherHeavies, keptFor } from './stations.ts'
 import { MEN_FOR_EACH, MEN_FOR_EACH_OVERDUE, believedGarrison, believedStrength } from './estimate.ts'
 import { type PlanKind, allowed, dayOfPlans, holdPlan, notePlan } from './plans.ts'
@@ -1000,7 +999,6 @@ export function dayOfTheatre(state: SimState, world: World): void {
   dayOfContests(state, world)
   for (const side of ['allies', 'japan'] as const) {
     if (staffRunsConvoys(state, side)) rescue(state, world, side)
-    if (staffMovesAir(state, side)) dayOfSquadrons(state, world, side)
     if (!staffRunsOperations(state, side)) {
       if (staffMovesTroops(state, side)) dayOfMoves(state, world, side)
       continue

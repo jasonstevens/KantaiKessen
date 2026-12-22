@@ -207,7 +207,8 @@ mission (`Mission` in `src/sim/unit/taskForce.ts`) that the clock carries on hou
   at another of its bases twelve days from now (`stations` in the data) are taken there, each whole. Two moves a day a
   side. The formations planned for an enemy base go first in the landing on it, from wherever they lie. None leaves a
   base with nobody in it, or one being fought for, and none goes to a base with the enemy ashore by its plan.
-- **Squadrons forward** (`src/sim/ai/squadrons.ts`; design 3.10). Each day the staff wants 80 aircraft at an airfield of
+- **Squadrons forward** (`src/sim/ai/squadrons.ts`; design 3.10). Each day at 18:00 Greenwich time, before dawn from
+  Rangoon to the Solomons, the staff wants 80 aircraft at an airfield of
   the side's own at or within 170 miles of a base being fought for, and 40 at one within 600 miles of an enemy harbour or
   of an airfield of his it believes in use, half of them fighters. The nearest squadrons at fields that matter less go,
   whole, with the player's own transfer order: 1.8 times their radius in a day, by way of the side's other fields where

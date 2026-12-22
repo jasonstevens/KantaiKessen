@@ -3,6 +3,7 @@ import { dayOfTheatre, staffRunsOperations, hourOfMissions, hourOfStaffFuel } fr
 import { dayOfOrdersAshore } from './ai/ashore.ts'
 import { hourOfContest } from './ai/contest.ts'
 import { dayOfEstimates, hourOfEstimates } from './ai/estimate.ts'
+import { hourOfSquadrons } from './ai/squadrons.ts'
 import { hourOfTyphoonAvoidance } from './ai/weatherAvoid.ts'
 import { airActionStep, underAirAttack } from './air/action.ts'
 import { airStep } from './air/air.ts'
@@ -96,6 +97,7 @@ function theatre(state: SimState, world: World): void {
     hourOfMissions(state, world)
     hourOfRendezvous(state, world)
     hourOfStaffFuel(state, world)
+    hourOfSquadrons(state, world)
     hourOfDryShips(state, world)
     hourOfFuelWatch(state, world)
     hourOfTyphoonAvoidance(state, world)
