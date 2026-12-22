@@ -66,14 +66,15 @@ export const AIR_BENCHES: Record<string, AirBench> = {
     // 10°29' S, 152°55' E at 11:35, and the rest went north at high speed (combinedfleet.com and Wikipedia, on Shoho). Task Force 17 was at 13°20' S, 154°21' E at 06:25, went north in the morning and south-west in the
     // afternoon, and was at 13°10' S, 154°13' E on course 115° at 20:00. The Support Group left it at 06:25 for the
     // Jomard Passage (its place there is judgement), turned back after 15:26 and ended 220 miles south-east of Port Moresby.
+    // Task Force 17 launched at 09:26 within 160 miles of the Main Force, which asks about 14 knots made good north from 06:25.
     forces: [
       { side: 'japan', name: 'Carrier Striking Force', position: { lat: -13.2, lon: 158.08 }, heading: 180, speedKnots: 15, bound: [{ lat: -13.7, lon: 158.08 }, { lat: -12.82, lon: 157.17 }, { lat: -12.82, lon: 155.75 }, { lat: -10.8, lon: 155.75 }], ships: ['shokaku', 'zuikaku', 'myoko', 'haguro', 'ariake', 'yugure', 'shiratsuyu', 'shigure', 'ushio', 'akebono'] },
       { side: 'japan', name: 'Main Force', position: { lat: -10.76, lon: 153.36 }, heading: 300, speedKnots: 8, bound: [{ lat: -10.48, lon: 152.92 }, { lat: -8.5, lon: 152.92 }], ships: ['shoho', 'aoba', 'kako', 'kinugasa', 'furutaka', 'sazanami'] },
-      { side: 'allies', name: 'Task Force 17', position: { lat: -13.33, lon: 154.35 }, heading: 0, speedKnots: 10, bound: [{ lat: -12.4, lon: 154.5 }, { lat: -13.17, lon: 154.22 }, destination({ lat: -13.17, lon: 154.22 }, 115, 100)], ships: ['yorktown', 'lexington', 'minneapolis', 'new-orleans', 'astoria', 'chester', 'portland', 'phelps', 'dewey', 'aylwin', 'monaghan', 'morris', 'anderson', 'hammann', 'russell'] },
+      { side: 'allies', name: 'Task Force 17', position: { lat: -13.33, lon: 154.35 }, heading: 0, speedKnots: 14, bound: [{ lat: -12.4, lon: 154.5 }, { lat: -13.17, lon: 154.22 }, destination({ lat: -13.17, lon: 154.22 }, 115, 100)], ships: ['yorktown', 'lexington', 'minneapolis', 'new-orleans', 'astoria', 'chester', 'portland', 'phelps', 'dewey', 'aylwin', 'monaghan', 'morris', 'anderson', 'hammann', 'russell'] },
       { side: 'allies', name: 'Support Group', position: { lat: -13.3, lon: 154.3 }, heading: 305, speedKnots: 20, bound: [{ lat: -11.7, lon: 152 }, { lat: -12.05, lon: 149.85 }, { lat: -12.05, lon: 147 }], ships: ['australia', 'chicago', 'hobart', 'perkins', 'walke', 'farragut'] },
       { side: 'allies', name: 'Fuelling Group', position: { lat: -16, lon: 158 }, heading: 180, speedKnots: 12, ships: ['neosho', 'sims'] },
     ],
-    speeds: [{ force: 'Main Force', hours: 5.1, knots: 20 }],
+    speeds: [{ force: 'Main Force', hours: 5.1, knots: 20 }, { force: 'Task Force 17', hours: 4.2, knots: 10 }],
     bases: [{ id: 'port-moresby', side: 'allies' }, { id: 'rabaul', side: 'japan' }, { id: 'tulagi', side: 'japan' }],
     groups: [
       { home: { shipId: 'shokaku' }, side: 'japan', squadrons: [['Shokaku fighter unit', 'a6m2', 18, V], ['Shokaku bomber unit', 'd3a1', 21, V], ['Shokaku attack unit', 'b5n2', 19, V]] },

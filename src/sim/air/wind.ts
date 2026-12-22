@@ -31,6 +31,11 @@ export function deckWindKnots(_shipClass: ShipClass | undefined, need: DeckNeed)
 export const DECK_WIND_SLOW_SHARE = 0.6
 /** A force stays into the wind this long after its decks are clear, for the next flight of the cycle (judgement). */
 export const WIND_HOLD_SECONDS = 120
+/**
+ * A force comes into the wind this long before a flight's engines are warm, its crews warming them up on the way
+ * (judgement: Ryujo on 24 August 1942 and Shokaku on 8 May "turned into the wind and began launching").
+ */
+export const TURN_BEFORE_SECONDS = 120
 /** The least a force steams into the wind at: steerage way, for one lying stopped (judgement). */
 const STEERAGE_KNOTS = 5
 
@@ -78,7 +83,7 @@ export function deckload(shipClass: Pick<ShipClass, 'aircraft'>): number {
 const LAUNCHING: readonly FlightPhase[] = ['ready', 'launching']
 const LANDING: readonly FlightPhase[] = ['circling', 'landing']
 
-/** What a task force's carriers want of the wind now: to launch (a flight spotted and warming up, or taking off), to land, or nothing. */
+/** What a task force's carriers want of the wind now: to launch (a flight about warmed up, or taking off), to land, or nothing. */
 export function deckNeed(state: SimState, world: World, taskForce: TaskForce): DeckNeed | undefined {
   let need: DeckNeed | undefined
   for (const flight of state.flights) {
@@ -86,7 +91,10 @@ export function deckNeed(state: SimState, world: World, taskForce: TaskForce): D
     const launch = LAUNCHING.includes(flight.phase)
     if (!launch && !LANDING.includes(flight.phase)) continue
     if (!taskForce.shipIds.includes(flight.home.shipId) || !classOf(world.data, flight.home.shipId)?.aircraft.flightDeck) continue
-    if (launch) return 'launch'
+    if (launch) {
+      if (flight.phase === 'ready' && (flight.phaseEnds ?? 0) - state.time > TURN_BEFORE_SECONDS) continue
+      return 'launch'
+    }
     need = 'recover'
   }
   return need

@@ -14,7 +14,7 @@ import { type AirBench, airBenchState } from './airBench.ts'
 import { planFlight } from './flights.ts'
 import { homeInfo } from './squadrons.ts'
 import type { Flight } from './types.ts'
-import { DECK_WIND_KNOTS, deckPace, deckPaceFor, windOverDeck } from './wind.ts'
+import { DECK_WIND_KNOTS, TURN_BEFORE_SECONDS, deckPace, deckPaceFor, windOverDeck } from './wind.ts'
 
 const world = loadWorld()
 /** Seven in the morning, zone time, in open water north of Midway. */
@@ -94,9 +94,10 @@ describe('turning into the wind', () => {
     const { state, taskForce } = force()
     const route = taskForce.route.map(point => ({ ...point }))
     const flight = strike(state)
-    until(state, () => flight.phase === 'ready', 3 * 3600)
+    until(state, () => taskForce.intoWind !== undefined, 3 * 3600)
+    // Not while the engines warm up: a couple of minutes before they are.
     expect(flight.phase).toBe('ready')
-    advanceSeconds(state, world, 60)
+    expect(flight.phaseEnds! - state.time).toBeLessThanOrEqual(TURN_BEFORE_SECONDS)
     expect(taskForce.intoWind).toMatchObject({ heading: 0, speedKnots: 15 })
     expect(taskForce.heading).toBe(0)
     expect(taskForce.route).toEqual(route)
@@ -214,7 +215,7 @@ describe('turning into the wind', () => {
     fuelled.taskForce.slowedToFuel = { speedKnots: 15 }
     const one = strike(fuelled.state)
     until(fuelled.state, () => one.phase === 'ready', 3 * 3600)
-    advanceSeconds(fuelled.state, world, 300)
+    advanceSeconds(fuelled.state, world, 540)
     expect(fuelled.taskForce.intoWind).toBeUndefined()
     expect(buildView(fuelled.state, world, 'allies').taskForces.find(each => each.id === fuelled.taskForce.id)!.flightOps?.held?.why).toMatch(/fuelling/)
 
@@ -222,7 +223,7 @@ describe('turning into the wind', () => {
     const two = strike(fighting.state)
     until(fighting.state, () => two.phase === 'ready', 3 * 3600)
     fighting.state.engagements.push({ id: 999, taskForceIds: [fighting.taskForce.id], opened: fighting.state.time, at: { ...fighting.taskForce.position } })
-    advanceSeconds(fighting.state, world, 60)
+    advanceSeconds(fighting.state, world, 540)
     expect(fighting.taskForce.intoWind).toBeUndefined()
   })
 

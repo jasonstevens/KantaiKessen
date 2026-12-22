@@ -1,10 +1,11 @@
+import { speedMade } from '../air/advance.ts'
 import { nextRandom } from '../core/random.ts'
 import { timeOfDate } from '../data/check.ts'
 import type { GameData, ShipType } from '../data/schema.ts'
 import { shipRecord } from '../data/ships.ts'
 import { tell } from '../detect/messages.ts'
 import { ALONGSIDE_NMI, enterPort, formTaskForce, sailTo } from '../logistics/convoy.ts'
-import { classOf, knotsMade, shipsById } from '../logistics/fuel.ts'
+import { classOf, shipsById } from '../logistics/fuel.ts'
 import type { ShipState, SimState, World } from '../state.ts'
 import type { Side, TaskForce } from '../unit/taskForce.ts'
 import { type Position, distanceNmi } from '../world/geometry.ts'
@@ -186,7 +187,7 @@ function attack(state: SimState, world: World, boats: TaskForce, boat: ShipState
   if (!shipClass || !torpedo || torpedoesLeft(boat, shipClass) === 0) return
   const roll = (): number => nextRandom(state.random, state.seed, 'submarine')
   // What she is making, not what is ordered: one lying dead or stopped for oil is a target that doesn't move.
-  const targetKnots = knotsMade(target)
+  const targetKnots = speedMade(state, data, target)
   // Whether she gets in: the nearer and the slower her target the better, and on the surface at night she can chase.
   // Submerged by day she makes a few knots and gets in only on a force coming almost over her; and each destroyer
   // or escort of its screen is one more she must get past.

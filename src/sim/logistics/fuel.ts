@@ -1,3 +1,4 @@
+import { speedMade } from '../air/advance.ts'
 import { shipRecord } from '../data/ships.ts'
 import type { GameData, ShipClass } from '../data/schema.ts'
 import { tell } from '../detect/messages.ts'
@@ -133,7 +134,7 @@ export function hourOfFuel(state: SimState, data: GameData): void {
   const ships = shipsById(state)
   for (const taskForce of state.taskForces) {
     if (taskForce.tows) taskForce.speedKnots = Math.min(taskForce.speedKnots, towingKnots(taskForce))
-    const knots = knotsMade(taskForce)
+    const knots = speedMade(state, data, taskForce)
     for (const id of taskForce.shipIds) {
       const ship = ships.get(id)
       if (ship) ship.fuelTons = Math.max(0, ship.fuelTons - shipBurn(data, taskForce, id, knots))
