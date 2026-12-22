@@ -1,0 +1,29 @@
+{
+  "name": "8\"/45 Mark 6",
+  "navy": "unitedStates",
+  "calibreMm": 203.2,
+  "barrelLengthCalibres": 45,
+  "shells": [
+    {
+      "kind": "armourPiercing",
+      "weightKg": 118,
+      "burstingChargeKg": 2.9,
+      "muzzleVelocityMps": 838
+    },
+    {
+      "kind": "highExplosive",
+      "weightKg": 109,
+      "muzzleVelocityMps": 866
+    }
+  ],
+  "roundsPerMinute": 2,
+  "maxRange": {
+    "yards": 35300,
+    "elevationDegrees": 45
+  },
+  "published": [],
+  "sources": [
+    "NavWeaps (navweaps.com), Tony DiGiulian, \"USA 8\"/45 (20.3 cm) Mark 6\" (WNUS_8-45_mk6.php): Army AP Mark 20 260 lb with about 6.5 lb burster at 2,750 ft/s, HE 240 lb at 2,840 ft/s, 1 to 2 rounds a minute, 35,300 yards at 45 degrees."
+  ],
+  "notes": "The old battleships' 8-inch gun, given to the Army as the Mark 6 Mod 3A2 for barbette (M1) and railway carriages: Alaska, San Diego, Oahu. The published range is with the Army's shell; the naval range table is for another and is not entered."
+}

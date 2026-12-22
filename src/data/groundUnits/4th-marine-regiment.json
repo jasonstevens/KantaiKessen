@@ -2,7 +2,7 @@
   "name": "4th Marine Regiment",
   "navy": "unitedStates",
   "service": "marines",
-  "men": 1500,
+  "men": 1600,
   "stations": [
     {
       "from": "1941-12-08",
@@ -14,6 +14,7 @@
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "L. Morton, The Fall of the Philippines (US Army in World War II, 1953), ch. 5, 1,600 men after it was reorganised at Olongapo in December 1941 (https://www.ibiblio.org/hyperwar/USA/USA-P-PI/USA-P-PI-5.html)"
+  ],
+  "notes": "Still unsourced: the day it moved to Corregidor."
 }

@@ -6,6 +6,10 @@
   "stations": [
     {
       "from": "1941-12-08",
+      "base": "shanghai"
+    },
+    {
+      "from": "1942-01-10",
       "base": "bangkok"
     },
     {
@@ -14,6 +18,8 @@
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "L. Niehorster, World War II Armed Forces: Orders of Battle, 15th Army, December 1941 (http://www.niehorster.org/014_japan/41-12-08_army/southern/army_015.html): near Shanghai",
+    "Wikipedia, \"33rd Division (Imperial Japanese Army)\" (https://en.wikipedia.org/wiki/33rd_Division_(Imperial_Japanese_Army)), read December 2026: landed at Bangkok in January 1942"
+  ],
+  "notes": "It was entered before at Bangkok on 8 December. Still unsourced: the day it landed, and the strength."
 }

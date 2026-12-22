@@ -19,7 +19,10 @@
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all.",
-    "Quality: a formation of the expanded Indian Army or a fortress garrison in Malaya, raw and without tanks or air cover, lost by February 1942. The figure is a judgement, from memory: UNSURE."
-  ]
+    "A. E. Percival, despatch on operations of Malaya Command, Supplement to the London Gazette, 26 February 1948, p. 1251 (https://www.thegazette.co.uk/London/issue/38215/supplement/1251)",
+    "A. E. Percival, despatch on operations of Malaya Command, Supplement to the London Gazette, 26 February 1948, p. 1258 (https://www.thegazette.co.uk/London/issue/38215/supplement/1258)",
+    "L. Niehorster, World War II Armed Forces: Orders of Battle, Malaya Command (http://www.niehorster.org/017_britain/41-12-08/_malaya-command.html)",
+    "Quality 0.6, on the basis set out in doc/data/sources.md (\"Troop quality\"): officers and NCOs drawn off for the Indian Army's expansion, most men young and inexperienced (Percival, p. 1258). UNSURE: a judgement."
+  ],
+  "notes": "In Kedah (Sungei Patani and Alor Star), with the garrison of Penang: Penang is the nearest base in the data. Still unsourced: the strength."
 }

@@ -22,7 +22,9 @@
     "seaplanes": true
   },
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+    "Position checked against Wikipedia, \"Port Blair\" (https://en.wikipedia.org/wiki/Port_Blair): 11.668, 92.738, 2 nautical miles away.",
+    "Wikipedia, \"Port Blair\" (https://en.wikipedia.org/wiki/Port_Blair): taken on 23 March 1942.",
+    "Still from memory, with no source found: the kind of port it was and its seaplane station: UNSURE."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water. Moved 300 metres to the nearest open water when the land mask was rebuilt from GSHHG's full-resolution coast (13 December 2026)."
 }

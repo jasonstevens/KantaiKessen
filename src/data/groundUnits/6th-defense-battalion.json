@@ -2,7 +2,7 @@
   "name": "6th Defense Battalion",
   "navy": "unitedStates",
   "service": "marines",
-  "men": 850,
+  "men": 843,
   "stations": [
     {
       "from": "1941-12-08",
@@ -10,6 +10,7 @@
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+    "History of US Marine Corps Operations in World War II, vol. I (1958), part II, chapter 1: table of defence battalion strengths just before the attack, p. 66 (https://www.ibiblio.org/hyperwar/USMC/I/USMC-I-II-1.html)",
+    "History of US Marine Corps Operations in World War II, vol. I (1958), part V, chapter 1: the reinforced garrison of June 1942 (https://www.ibiblio.org/hyperwar/USMC/I/USMC-I-V-1.html)"
   ]
 }

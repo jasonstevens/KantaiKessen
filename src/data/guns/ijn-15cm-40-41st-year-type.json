@@ -1,0 +1,24 @@
+{
+  "name": "15 cm/40 41st Year Type",
+  "navy": "japan",
+  "calibreMm": 152.4,
+  "barrelLengthCalibres": 40,
+  "shells": [
+    {
+      "kind": "common",
+      "weightKg": 45.4,
+      "burstingChargeKg": 5.2,
+      "muzzleVelocityMps": 701
+    }
+  ],
+  "roundsPerMinute": 6,
+  "maxRange": {
+    "yards": 10000,
+    "elevationDegrees": 20
+  },
+  "published": [],
+  "sources": [
+    "NavWeaps (navweaps.com), Tony DiGiulian, \"Japan 15 cm/40 (6\") 41st Year Type\" (WNJAP_6-40_EOC.php): 100 lb shells, 2,300 ft/s, 5 to 7 rounds a minute, about 10,000 yards at 20 degrees; used in the Second World War on auxiliary ships and in coast batteries."
+  ],
+  "notes": "The old Elswick 6-inch gun landed from cruisers and battleships and set up in the islands' coast batteries."
+}

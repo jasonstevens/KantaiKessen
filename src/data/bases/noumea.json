@@ -17,7 +17,8 @@
     "seaplanes": true
   },
   "sources": [
-    "Positions from the harbours' charted anchorages (latitude and longitude as given in the US Hydrographic Office and Admiralty sailing directions, to the nearest minute).",
-    "Dates of capture from the standard campaign histories (S. E. Morison, History of United States Naval Operations in World War II; S. W. Roskill, The War at Sea)."
-  ]
+    "Position checked against Wikipedia, \"Nouméa\" (https://en.wikipedia.org/wiki/Nouméa): -22.276, 166.458, 4 nautical miles away.",
+    "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), p. 227 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-24.html): the base and its tank farm, some 370,000 barrels."
+  ],
+  "notes": "What guns the 5th Defense Battalion's detachment and the Army put up was not counted in any source opened."
 }

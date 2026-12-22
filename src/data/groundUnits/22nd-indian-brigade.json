@@ -1,0 +1,26 @@
+{
+  "name": "22nd Indian Brigade",
+  "navy": "britain",
+  "service": "army",
+  "men": 4000,
+  "quality": 0.6,
+  "stations": [
+    {
+      "from": "1941-12-08",
+      "base": "kuantan"
+    },
+    {
+      "from": "1942-01-01",
+      "base": "singapore"
+    }
+  ],
+  "sources": [
+    "A. E. Percival, despatch on operations of Malaya Command, Supplement to the London Gazette, 26 February 1948, p. 1251 (https://www.thegazette.co.uk/London/issue/38215/supplement/1251)",
+    "A. E. Percival, despatch on operations of Malaya Command, Supplement to the London Gazette, 26 February 1948, p. 1258 (https://www.thegazette.co.uk/London/issue/38215/supplement/1258)",
+    "L. Niehorster, World War II Armed Forces: Orders of Battle, Malaya Command (http://www.niehorster.org/017_britain/41-12-08/_malaya-command.html)",
+    "Wikipedia, \"22nd Indian Infantry Brigade\" (https://en.wikipedia.org/wiki/22nd_Indian_Infantry_Brigade), read December 2026",
+    "Wikipedia, \"Malaya Command\" (https://en.wikipedia.org/wiki/Malaya_Command), read December 2026",
+    "Quality 0.6, on the basis set out in doc/data/sources.md (\"Troop quality\"): officers and NCOs drawn off for the Indian Army's expansion, most men young and inexperienced (Percival, p. 1258). UNSURE: a judgement."
+  ],
+  "notes": "Two battalions, a field regiment and engineers at Kuantan. One of the two brigades of the 9th Indian Division, whose headquarters was at Kuala Lumpur and which was entered whole at Kota Bharu before. Still unsourced: the strength; the 10,000 entered before for the division are shared between its brigades by what each held. It was lost in Johore on 1 February 1942; Singapore is the nearest base in the data."
+}

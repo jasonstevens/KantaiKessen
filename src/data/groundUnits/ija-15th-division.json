@@ -2,7 +2,7 @@
   "name": "15th Division",
   "navy": "japan",
   "service": "army",
-  "men": 13000,
+  "men": 15000,
   "stations": [
     {
       "from": "1943-08-01",
@@ -10,6 +10,7 @@
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "Wikipedia, \"15th Division (Imperial Japanese Army)\" (https://en.wikipedia.org/wiki/15th_Division_(Imperial_Japanese_Army)), read December 2026"
+  ],
+  "notes": "Ordered to Burma on 17 June 1943, and slow to arrive. The day is still unsourced."
 }

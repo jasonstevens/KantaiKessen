@@ -1,0 +1,14 @@
+{
+  "name": "51st Pursuit Group",
+  "navy": "unitedStates",
+  "aircraft": "p-40e",
+  "count": 75,
+  "experience": "green",
+  "base": "karachi",
+  "from": "1942-03-14",
+  "sources": [
+    "M. Maurer, ed., Air Force Combat Units of World War II (1961), 51st Fighter Group: Karachi 14 March 1942, Dinjan 10 October; P-40s (https://archive.org/details/AirForceCombatUnitsOfWorldWarIi)",
+    "W. F. Craven and J. L. Cate, eds., The Army Air Forces in World War II, vol. VI, ch. 2, p. 58, squadron strengths (https://www.ibiblio.org/hyperwar/AAF/VI/AAF-VI-2.html)"
+  ],
+  "notes": "For wars begun in December 1941: the June 1942 scenario opens with it under its later name. Still unsourced: the strength. The norm in 1944 was up to 25 fighters to a squadron, three squadrons to a group (AAF, vol. VI, ch. 2, p. 58). Experience is judged."
+}

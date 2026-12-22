@@ -55,7 +55,8 @@ Where opposing ships are near each other the war is fought ship by ship (`src/si
   its own guide is hit, and otherwise 300 seconds after the first hit, as at Savo, where the searchlights came on at
   01:55 and Vincennes began her turn at 02:00. For forty minutes from that first hit its fire control is as good as a
   crew of 30% would make it, and its guns are served as slowly: stations half manned and nobody sure who is friend or enemy. This holds in the war, not
-  only in the benches, for either side.
+  only in the benches, for either side. Only a hit taken in the action brings a ship's crew to their guns: damage from
+  before is no news of the enemy, and nothing of one action's readiness is carried into the next.
 - **Friends in the way.** A ship holds her fire, guns and torpedoes, while a ship of her own side lies along the line
   of flat fire, or at night within 900 yards of her target.
 - **Battle orders** (the `SetBattleOrders` command): a course and battle speed, a formation, a target contact,

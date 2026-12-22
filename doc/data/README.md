@@ -13,16 +13,16 @@ from GNB II's files. Rough counts:
 | `torpedoes/` | torpedo | 15 | settings, warhead, wake, reliability by date |
 | `sensors/` | radar or sonar | 30 | range by target size, reliability, limits |
 | `aircraft/` | type | 80 | role, speeds, radius, loads, guns, durability, service dates |
-| `airUnits/` | air unit that arrives during the war | 80 | type, strength, crews, base, the day it arrives |
+| `airUnits/` | air unit that arrives during the war | 134 | type, strength, crews, base, the day it arrives |
 | `bases/` | base | 250 | position, owner by date, port, yard, airfield, stores, garrison, guns |
-| `groundUnits/` | formation | 150 | navy, service, strength, where it was by date |
+| `groundUnits/` | formation | 222 | navy, service, strength, where it was by date |
 | `craft/` | class of small craft | 20 | kind, size, speed, guns, torpedoes, depth charges, what it carries |
 | `flotillas/` | flotilla | 170 | craft, count, base, the start date it is there for or the day it arrives |
 | `merchants/` | stock of merchant ships | 250 | class, count, base, the start date it is there for or the day it arrives |
 | `crews/` | navy and date | 20 | gunnery, night fighting, radar, pilots, damage control training and equipment |
 | `scenarios/` | start date | 2 | every ship's position, task force and condition; air groups; stocks; reinforcements and withdrawals |
 
-As compiled so far: 267 classes, 2,170 ships, 236 bases, 218 ground units, 17 craft, 167 flotillas and 251 stocks of
+As compiled so far: 267 classes, 2,170 ships, 236 bases, 222 ground units, 17 craft, 167 flotillas and 251 stocks of
 merchant ships; `crews/` is not begun. There is no `weather/`: the weather is each war's own, generated
 (`doc/simulation/weather.md`).
 

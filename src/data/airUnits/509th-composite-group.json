@@ -1,0 +1,14 @@
+{
+  "name": "509th Composite Group",
+  "navy": "unitedStates",
+  "aircraft": "b-29",
+  "count": 7,
+  "experience": "trained",
+  "base": "tinian",
+  "from": "1945-05-29",
+  "sources": [
+    "M. Maurer, ed., Air Force Combat Units of World War II (1961), 509th Composite Group: Tinian, 29 May 1945 (https://archive.org/details/AirForceCombatUnitsOfWorldWarIi)",
+    "W. F. Craven and J. L. Cate, eds., The Army Air Forces in World War II, vol. VI, ch. 2, p. 58, squadron strengths (https://www.ibiblio.org/hyperwar/AAF/VI/AAF-VI-2.html)"
+  ],
+  "notes": "Seven B-29s, the 1944 norm for a squadron. Still unsourced: its own strength. Its weapon is not in the data. Experience is judged."
+}

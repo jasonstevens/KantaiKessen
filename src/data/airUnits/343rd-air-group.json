@@ -2,12 +2,12 @@
   "name": "343rd Air Group",
   "navy": "japan",
   "aircraft": "n1k2-j",
-  "count": 70,
+  "count": 72,
   "experience": "veteran",
   "base": "kure",
-  "from": "1945-01-20",
+  "from": "1945-01-31",
   "sources": [
-    "Entered from memory of the unit's history, with no source open: UNSURE."
+    "Japanese Wikipedia, \"第三四三海軍航空隊\" (https://ja.wikipedia.org/wiki/第三四三海軍航空隊), read December 2026, which cites the Senshi Sosho volumes"
   ],
-  "notes": "UNSURE: the day, the strength and the base are from memory, the strength in round numbers and the base the one in the data nearest where the unit was; its crews' experience is judged."
+  "notes": "Formed on 25 December 1944, gathered at Matsuyama by the end of January 1945; Kure is the nearest base. 72 took off on 18 March 1945. Experience is judged."
 }

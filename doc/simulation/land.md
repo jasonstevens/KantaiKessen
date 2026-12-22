@@ -12,7 +12,8 @@
 Code in `src/sim/land/invasion.ts`; the order is `Land`. Every rate is a judgement (my call).
 
 - **Garrisons** are the formations of `groundUnits/` at their stations on the day, each a count of men. They can be
-  embarked whole in transports and landed anywhere.
+  embarked whole in transports and landed anywhere. One made from others takes in the men of those
+  still where the war had them (`formedFrom`; "Units made from others" in `air.md`).
 - **A landing** is ordered from a task force with troops aboard lying within 10 nautical miles of an enemy base.
   Each hour 600 men and 150 tons of supplies go ashore, more with landing craft in company; against a garrison up
   to 15% of a wave is lost on the way in. A base with no garrison falls to the first wave.

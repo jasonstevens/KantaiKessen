@@ -2,7 +2,7 @@
   "name": "11th Airborne Division",
   "navy": "unitedStates",
   "service": "army",
-  "men": 8500,
+  "men": 8321,
   "stations": [
     {
       "from": "1944-05-25",
@@ -10,6 +10,8 @@
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "US Army Center of Military History, Order of Battle of the United States Army Ground Forces in World War II: Pacific Theater of Operations (1959), 11th Airborne Division: arrived in New Guinea from 25 to 29 May 1944 (https://archive.org/details/OrderOfBattleUsArmyPtoWw2)",
+    "Wikipedia, \"11th Airborne Division\" (https://en.wikipedia.org/wiki/11th_Airborne_Division), read December 2026: 8,321 men as formed"
+  ],
+  "notes": "Dobodura is by Buna; it is entered at Milne Bay."
 }

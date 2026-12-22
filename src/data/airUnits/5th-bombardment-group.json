@@ -6,8 +6,12 @@
   "experience": "trained",
   "base": "espiritu-santo",
   "from": "1942-12-01",
-  "sources": [
-    "Entered from memory of the unit's history, with no source open: UNSURE."
+  "formedFrom": [
+    "Hawaiian Air Force bombers",
+    "7th Air Force bombers"
   ],
-  "notes": "UNSURE: the day, the strength and the base are from memory, the strength in round numbers and the base the one in the data nearest where the unit was; its crews' experience is judged."
+  "sources": [
+    "M. Maurer, ed., Air Force Combat Units of World War II (1961), 5th Bombardment Group: Espiritu Santo, 1 December 1942 (https://archive.org/details/AirForceCombatUnitsOfWorldWarIi)"
+  ],
+  "notes": "Still unsourced: the strength, a round figure. Experience is judged."
 }

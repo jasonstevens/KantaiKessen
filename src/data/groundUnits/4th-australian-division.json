@@ -3,13 +3,21 @@
   "navy": "australia",
   "service": "army",
   "men": 12000,
+  "quality": 0.8,
   "stations": [
     {
       "from": "1941-12-08",
+      "base": "melbourne"
+    },
+    {
+      "from": "1942-04-15",
       "base": "fremantle"
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "L. Niehorster, World War II Armed Forces: Orders of Battle, Southern Command, December 1941: the division's headquarters (http://www.niehorster.org/017_britain/41-12-08/australia/_army.html)",
+    "Wikipedia, \"4th Division (Australia)\" (https://en.wikipedia.org/wiki/4th_Division_(Australia)), read December 2026",
+    "Quality 0.8, on the basis set out in doc/data/sources.md (\"Troop quality\"): militia, trained part time until it was called up for full-time service in December 1941. UNSURE: a judgement."
+  ],
+  "notes": "In Victoria in December 1941; it took over Western Australia in April 1942 (III Corps). Still unsourced: the strength, a round figure for a division of its kind."
 }

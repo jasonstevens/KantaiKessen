@@ -140,6 +140,23 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  akashi: {
+    // The Navy Technical Department's general arrangement of Akashi (1/400), as the National Diet Library's microfilm
+    // has it (pid 14054474, frame 243; public domain): turned dark on white, levelled, the upper plan and the profile
+    // cut out in the same columns, everything outside her painted out. A line drawing.
+    file: 'akashi-ndl-1940.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 315,
+    profile: { file: 'akashi-ndl-1940-profile.png', waterlineLengthFt: 520, deck: 8, waterline: 910 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   akatsuki: {
     file: 'akatsuki-oni-41-42.jpg',
     blur: 2,
@@ -152,6 +169,24 @@ const SOURCES: Record<string, Source> = {
       { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
     ],
   },
+  akitsushima: {
+    // The Navy Technical Department's general arrangement of ship No. 131, Akitsushima (1/200), as the National Diet
+    // Library's microfilm has it (pid 14054474, frame 236; public domain): turned dark on white, levelled, the bow in
+    // the film taken out of her centre line, the upper plan and the profile cut out in the same columns, everything
+    // outside her painted out. A line drawing.
+    file: 'akitsushima-ndl-1940.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 307,
+    profile: { file: 'akitsushima-ndl-1940-profile.png', waterlineLengthFt: 376.6, deck: 8, waterline: 1064 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   akizuki: {
     file: 'akizuki-oni-41-42.jpg',
     blur: 2,
@@ -162,6 +197,23 @@ const SOURCES: Record<string, Source> = {
       { name: 'light', tone: 174, side: 'above', minArea: 120 },
       { name: 'lit', tone: 137, side: 'above', minArea: 400 },
       { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
+    ],
+  },
+  'american-tanker': {
+    // The US Navy's booklet of general plans of USS Kaweah (AO-15), sheet dated March 1941 and altered since, as the
+    // Internet Archive has it (ao15bogp1941): its ground flattened, levelled, and its boat deck, bridges and gun
+    // platforms laid on the poop, upper and forecastle decks.
+    file: 'american-tanker-archive-1941.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 281,
+    profile: { file: 'american-tanker-archive-1941-profile.png', waterlineLengthFt: 446, deck: 8, waterline: 797 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
   aoba: {
@@ -181,6 +233,22 @@ const SOURCES: Record<string, Source> = {
   // the plan and brought to its scale end to end: its waterline the foot of her hatched side, its scale her 800 feet
   // over all from the point of her after round-down to her bow, 730 feet of it along the waterline. Her ends are found
   // up to her flight deck (`deck`), which overhangs her hull at both ends.
+  'argentina-maru': {
+    // ONI 208-J's plan of the Argentina Maru class, cut from the Internet Archive's page scan (leaf 72), levelled,
+    // enlarged threefold and turned bow right, everything outside her painted out.
+    file: 'argentina-maru-oni-208-j-1945.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 240,
+    profile: { file: 'argentina-maru-oni-208-j-1945-profile.png', waterlineLengthFt: 545, deck: 8, waterline: 823 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   'ark-royal': {
     file: 'ark-royal-fm-30-51-1941.png',
     profile: { file: 'ark-royal-fm-30-51-1941-profile.png', waterlineLengthFt: 730, deck: 55, waterline: 765 },
@@ -252,6 +320,22 @@ const SOURCES: Record<string, Source> = {
   // MP551/1, 114A/11; the Internet Archive's copy): a line drawing in ink and colour on cream paper, its paper made
   // white, each column moved up or down (at most 5 pixels) to take out the scan's bow so her printed centre line is
   // straight and level (row 255), everything outside her hull's line painted out, and enlarged 1.5 times. Her side view (114A/193) is a blueprint with no rule under her: heights are read by hand.
+  'attack-transport': {
+    // The US Navy's booklet of general plans of USS Gosper (APA-170), January 1944, as the Internet Archive has it
+    // (apa170bogp1944): its ground flattened, and the plans of her upper decks laid on the main deck at their frames.
+    file: 'attack-transport-archive-1944.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 412,
+    profile: { file: 'attack-transport-archive-1944-profile.png', waterlineLengthFt: 455, deck: 8, waterline: 923 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   australia: {
     file: 'australia-naa-1928.png',
     centre: 255,
@@ -368,6 +452,40 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  'british-tanker': {
+    // R. & W. Hawthorn, Leslie & Co.'s general arrangement of Daronia (yard number 617, February 1938), as the
+    // Internet Archive has it (yn617ga1939): its ground flattened, levelled, and its separate decks laid on the upper
+    // deck at their frames.
+    file: 'british-tanker-archive-1938.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 272,
+    profile: { file: 'british-tanker-archive-1938-profile.png', waterlineLengthFt: 486, deck: 8, waterline: 448 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  'british-troopship': {
+    // The Fairfield company's general arrangement of Empress of Russia and Empress of Asia (ships 484 and 485, October
+    // 1912), as the City of Vancouver Archives and the Internet Archive have it (yn485ga1912): its ground flattened,
+    // levelled, and its separate decks laid together at their stations.
+    file: 'british-troopship-archive-1912.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 274,
+    profile: { file: 'british-troopship-archive-1912-profile.png', waterlineLengthFt: 588, deck: 8, waterline: 1011 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   brooklyn: {
     file: 'brooklyn-fm-30-50.jpg',
     blur: 1,
@@ -396,6 +514,26 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 200 },
     ],
   },
+  // Caledon in FM 30-51 (1941), drawn as Exeter's page is: a solid black plan with its decks and fittings in white
+  // lines, enlarged threefold, and a hatched side view at the plan's scale with no ruled heights; its scale is her
+  // 450 feet over all, its waterline the foot of her hatched side amidships.
+  'c2-cargo-ship': {
+    // The US Navy's booklet of general plans of USS Alchiba (AK-23), June 1941, as the Internet Archive has it
+    // (ak23bogp1941): its ground flattened, its breadth brought to the scale of its length, and the four decks of the
+    // house laid on the main deck.
+    file: 'c2-cargo-ship-archive-1941.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 284,
+    profile: { file: 'c2-cargo-ship-archive-1941-profile.png', waterlineLengthFt: 459.1, deck: 8, waterline: 783 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   // The Navy Yard, Portsmouth's, weather deck plan of USS Cachalot (C. & R. No. 201631, revised to 1943): a line
   // drawing on white with her deck's planks drawn, everything outside her hull (the guards of her propellers)
   // painted out, her hull's line drawn over. Heights are read by hand off the outboard profile above it on the
@@ -412,9 +550,6 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 200 },
     ],
   },
-  // Caledon in FM 30-51 (1941), drawn as Exeter's page is: a solid black plan with its decks and fittings in white
-  // lines, enlarged threefold, and a hatched side view at the plan's scale with no ruled heights; its scale is her
-  // 450 feet over all, its waterline the foot of her hatched side amidships.
   caledon: {
     file: 'caledon-fm-30-51-1941.png',
     profile: { file: 'caledon-fm-30-51-1941-profile.png', waterlineLengthFt: 450, deck: 14, waterline: 1186 },
@@ -452,6 +587,23 @@ const SOURCES: Record<string, Source> = {
     spars: 6,
     levels: [
       { name: 'paper', tone: 160, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  chidori: {
+    // The Navy Technical Department's general arrangement of the Chidori class (1/200), as the National Diet Library's
+    // microfilm has it (pid 14054474, frame 270; public domain): turned dark on white, levelled, the upper plan and
+    // the profile cut out in the same columns, everything outside her painted out. A line drawing.
+    file: 'chidori-ndl-1936.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 330,
+    profile: { file: 'chidori-ndl-1936-profile.png', waterlineLengthFt: 269, deck: 8, waterline: 1077 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
@@ -667,6 +819,41 @@ const SOURCES: Record<string, Source> = {
   // The Bureau of Ships' camouflage design Measure 3- Design 22D for the DE 5-50 (Evarts) class, port sheet (US Navy
   // photo 80-G-105508, public domain): a line plan with its centre line, cut from the sheet, enlarged fourfold and
   // turned end for end; the side view flipped, the sections, title and lettering painted out.
+  'empire-cargo-ship': {
+    // William Doxford & Sons' general arrangement of Empire City (ship 708, December 1942), as the Internet Archive
+    // has it (yn708ga1942): white lines on blue turned dark on white, levelled, and its separate decks laid on the
+    // shelter deck at their frames.
+    file: 'empire-cargo-ship-archive-1942.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 309,
+    profile: { file: 'empire-cargo-ship-archive-1942-profile.png', waterlineLengthFt: 441.5, deck: 8, waterline: 727 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  etorofu: {
+    // The Imperial Navy's outboard profile and upper plan of the Etorofu class (ND50-1013.7), as the National Diet
+    // Library's microfilm has it (CPD-1 reel R05, frames 446 and 447; public domain): its two halves evened out,
+    // joined in register and levelled on her centre line, everything outside her painted out, at half the film's
+    // size. A line drawing.
+    file: 'etorofu-ndl-1943.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 409,
+    profile: { file: 'etorofu-ndl-1943-profile.png', waterlineLengthFt: 255, deck: 8, waterline: 1516 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   evarts: {
     file: 'evarts-nhhc-1943.png',
     profile: { file: 'evarts-nhhc-1943-profile.png', waterlineLengthFt: 283.5, deck: 5, waterline: 1440 },
@@ -873,6 +1060,24 @@ const SOURCES: Record<string, Source> = {
       { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
     ],
   },
+  hatsutaka: {
+    // The Navy Technical Department's general arrangement of ship No. 102, Wakataka (1/200), as the National Diet
+    // Library's microfilm has it (pid 14054474, frame 240; public domain): turned dark on white, levelled, the shelter
+    // deck and forecastle, drawn apart on the sheet, laid over the upper deck at their stations, the plan and the
+    // profile cut out in the same columns, everything outside her painted out. A line drawing.
+    file: 'hatsutaka-ndl-1941.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 364,
+    profile: { file: 'hatsutaka-ndl-1941-profile.png', waterlineLengthFt: 298.6, deck: 8, waterline: 1250 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   hiyo: {
     // ONI 222-J's "Hayataka (Junyo) class" (June 1945), a line plan cut from the Internet Archive's 300 dpi page
     // scan, levelled by 0.12 degrees and enlarged twofold, pixel for pixel.
@@ -889,6 +1094,40 @@ const SOURCES: Record<string, Source> = {
     faces: { blur: 1, tolerance: 8, merge: 4, sharp: 10, minArea: 60 },
     levels: [
       { name: 'paper', tone: 190, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  'hog-islander': {
+    // The US Navy's booklet of general plans of USS Regulus (AK-14), corrected to March 1942, as the Internet Archive
+    // has it (ak14bogp1942): its ground flattened, and the plans of her upper decks laid on the main deck at their
+    // frames.
+    file: 'hog-islander-archive-1942.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 248,
+    profile: { file: 'hog-islander-archive-1942-profile.png', waterlineLengthFt: 391.75, deck: 8, waterline: 692 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  'hokoku-maru': {
+    // ONI 222-J's plan of the Aikoku Maru class (leaf 152 of the Internet Archive's scans), levelled and enlarged,
+    // over ONI 208-J's larger side view of the class (leaf 73), mirrored to lie bow right; everything outside her
+    // painted out. A small line plan.
+    file: 'hokoku-maru-oni-222-j-1945.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 232,
+    profile: { file: 'hokoku-maru-oni-222-j-1945-profile.png', waterlineLengthFt: 527, deck: 8, waterline: 655 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
@@ -937,6 +1176,23 @@ const SOURCES: Record<string, Source> = {
   },
   // ONI 201's Illustrious class card, as printed for FM 30-50 (Office of Naval Intelligence, on Wikimedia Commons,
   // public domain): a small line plan, enlarged sixfold, and a shaded side view.
+  'i-400': {
+    // The US Naval Technical Mission to Japan's deck plan and outboard profile of I-400 (report S-01-7, January 1946):
+    // turned bow right, levelled and enlarged twofold, specks taken out and everything outside her painted out. A line
+    // drawing.
+    file: 'i-400-navtechjap-1946.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 350,
+    profile: { file: 'i-400-navtechjap-1946-profile.png', waterlineLengthFt: 400.3, deck: 8, waterline: 605 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   illustrious: {
     file: 'illustrious-commons-1943.png',
     profile: { file: 'illustrious-commons-1943-profile.png', waterlineLengthFt: 710, deck: 30 },
@@ -1008,6 +1264,86 @@ const SOURCES: Record<string, Source> = {
     ],
   },
   // A small line drawing, enlarged fourfold so its lines are wide enough to follow.
+  'japanese-cargo-liner': {
+    // ONI 208-J's plan of the Nagara Maru class, cut from the Internet Archive's page scan (leaf 160), levelled,
+    // enlarged threefold and turned bow right, everything outside her painted out.
+    file: 'japanese-cargo-liner-oni-208-j-1945.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 206,
+    profile: { file: 'japanese-cargo-liner-oni-208-j-1945-profile.png', waterlineLengthFt: 470, deck: 8, waterline: 677 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  'japanese-freighter': {
+    // ONI 208-J's plan of the Bordeaux Maru class, cut from the Internet Archive's page scan (leaf 245), levelled,
+    // enlarged threefold and turned bow right, everything outside her painted out.
+    file: 'japanese-freighter-oni-208-j-1945.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 194,
+    profile: { file: 'japanese-freighter-oni-208-j-1945-profile.png', waterlineLengthFt: 424, deck: 8, waterline: 584 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  'japanese-small-freighter': {
+    // The plan of the type D ship in Supplement 3 of ONI 208-J (1945), cut from the Internet Archive's page scan (leaf
+    // 10), levelled, enlarged threefold and turned bow right, everything outside her painted out.
+    file: 'japanese-small-freighter-oni-208-j-1945.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 190,
+    profile: { file: 'japanese-small-freighter-oni-208-j-1945-profile.png', waterlineLengthFt: 295, deck: 8, waterline: 704 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  'japanese-tanker': {
+    // ONI 208-J's plan of the San Clemente Maru class, cut from the Internet Archive's page scan (leaf 329), levelled,
+    // enlarged threefold and turned bow right, everything outside her painted out.
+    file: 'japanese-tanker-oni-208-j-1945.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 210,
+    profile: { file: 'japanese-tanker-oni-208-j-1945-profile.png', waterlineLengthFt: 453, deck: 8, waterline: 561 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  'japanese-transport': {
+    // ONI 208-J's plan of the Kamogawa Maru class, cut from the Internet Archive's page scan (leaf 148), levelled,
+    // enlarged threefold and turned bow right, everything outside her painted out.
+    file: 'japanese-transport-oni-208-j-1945.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 207,
+    profile: { file: 'japanese-transport-oni-208-j-1945-profile.png', waterlineLengthFt: 456, deck: 8, waterline: 646 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   java: {
     // The Navy's "Hr.Ms. Java en Sumatra, Algemeen plan (na verbouwing)", 1:200 (Nationaal Archief 4.MST inv. 3529,
     // public domain): her top view after her refit of the 1930s, cut from the 5,000-pixel scan as it is, level, outside
@@ -1035,6 +1371,23 @@ const SOURCES: Record<string, Source> = {
     levels: [
       { name: 'paper', tone: 160, side: 'above', minArea: 200 },
       { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
+  junsen: {
+    // ONI 222-J's sheet of the I-1 class, in its war loss section (June 1945), a small line plan cut from the Internet
+    // Archive's 300 dpi page scan (leaf 150), its paper stretched to white and enlarged threefold, everything outside
+    // her painted out.
+    file: 'junsen-oni-222-j-1945.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 189,
+    profile: { file: 'junsen-oni-222-j-1945-profile.png', waterlineLengthFt: 319.9, deck: 8, waterline: 251 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
   // K X's builder's plan from above, joined from the archive's three photographs by the lines they share, in
@@ -1148,6 +1501,39 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  'kamikawa-maru': {
+    // ONI 208-J's plan of the Hirokawa Maru class, cut from the Internet Archive's page scan (leaf 108), levelled,
+    // enlarged threefold and turned bow right, everything outside her painted out.
+    file: 'kamikawa-maru-oni-208-j-1945.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 230,
+    profile: { file: 'kamikawa-maru-oni-208-j-1945-profile.png', waterlineLengthFt: 508, deck: 8, waterline: 676 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  kamikaze: {
+    // The Navy Technical Department's general arrangement of the Kamikaze class (1/192), as the National Diet
+    // Library's microfilm has it (pid 14054474, frame 263; public domain): turned dark on white, levelled, the upper
+    // plan and the profile cut out in the same columns, everything outside her painted out. A line drawing.
+    file: 'kamikaze-ndl-1935.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 367,
+    profile: { file: 'kamikaze-ndl-1935-profile.png', waterlineLengthFt: 336.5, deck: 8, waterline: 1088 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   // USS Cuyama's general plans, corrected to suit the ship in 1944: her main deck (sheet 5), with the poop and
   // forecastle, the top of the superstructure, the bridges and the gun platforms (sheet 4) laid over it. Heights are
   // read by hand off the outboard profile (sheet 2).
@@ -1190,6 +1576,23 @@ const SOURCES: Record<string, Source> = {
       { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
     ],
   },
+  'kawasaki-tanker': {
+    // ONI 208-J's plan of the Genyo Maru class, cut from the Internet Archive's page scan (leaf 322), levelled,
+    // enlarged threefold and turned bow right, everything outside her painted out. The page prints the plan as a
+    // mirror image, by its own photographs, and it is turned back.
+    file: 'kawasaki-tanker-oni-208-j-1945.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 229,
+    profile: { file: 'kawasaki-tanker-oni-208-j-1945-profile.png', waterlineLengthFt: 525, deck: 8, waterline: 564 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   kent: {
     file: 'kent-fm-30-50-1943.jpg',
     blur: 1,
@@ -1216,6 +1619,22 @@ const SOURCES: Record<string, Source> = {
     spars: 6,
     levels: [
       { name: 'paper', tone: 120, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  kiraisen: {
+    // ONI 222-J's sheet of the I-121 class (June 1945), a small line plan cut from the Internet Archive's 300 dpi page
+    // scan (leaf 118), its paper stretched to white and enlarged twofold, everything outside her painted out.
+    file: 'kiraisen-oni-222-j-1945.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 190,
+    profile: { file: 'kiraisen-oni-222-j-1945-profile.png', waterlineLengthFt: 279.5, deck: 8, waterline: 289 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
@@ -1247,6 +1666,22 @@ const SOURCES: Record<string, Source> = {
       { name: 'light', tone: 174, side: 'above', minArea: 120 },
       { name: 'lit', tone: 137, side: 'above', minArea: 400 },
       { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
+    ],
+  },
+  'kongo-maru': {
+    // ONI 208-J's plan of the Kasii Maru class, cut from the Internet Archive's page scan (leaf 111), levelled,
+    // enlarged threefold and turned bow right, everything outside her painted out.
+    file: 'kongo-maru-oni-208-j-1945.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 212,
+    profile: { file: 'kongo-maru-oni-208-j-1945-profile.png', waterlineLengthFt: 477, deck: 8, waterline: 678 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
   kuma: {
@@ -1382,6 +1817,23 @@ const SOURCES: Record<string, Source> = {
       { name: 'light', tone: 174, side: 'above', minArea: 120 },
       { name: 'lit', tone: 137, side: 'above', minArea: 400 },
       { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
+    ],
+  },
+  minekaze: {
+    // The Navy Technical Department's general arrangement of the Minekaze class (1/192), as the National Diet
+    // Library's microfilm has it (pid 14054474, frame 265; public domain): turned dark on white, levelled, the upper
+    // plan and the profile cut out in the same columns, everything outside her painted out. A line drawing.
+    file: 'minekaze-ndl-1935.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 357,
+    profile: { file: 'minekaze-ndl-1935-profile.png', waterlineLengthFt: 336.5, deck: 8, waterline: 1060 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
   mizuho: {
@@ -1705,6 +2157,23 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 200 },
     ],
   },
+  okinoshima: {
+    // ONI 41-42's Okinoshima sheet (June 1943; public domain), page 246 of the Internet Archive's 600 dpi scans: the
+    // plan and the side view cut out in the same columns, the side view levelled, everything outside her painted out.
+    // A shaded plan.
+    file: 'okinoshima-oni-41-42-1943.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 238,
+    profile: { file: 'okinoshima-oni-41-42-1943-profile.png', waterlineLengthFt: 405, deck: 8, waterline: 860 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   omaha: {
     // Omaha's booklet of general plans of 1943 (Internet Archive, public domain): the upper deck plan, with the
     // main deck plan's stern aft of the after gun platform, in register by the bows and the stacks, each inverted
@@ -1717,6 +2186,23 @@ const SOURCES: Record<string, Source> = {
     spars: 6,
     levels: [
       { name: 'paper', tone: 120, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  otori: {
+    // The Navy Technical Department's general arrangement of the Otori class (1/200), as the National Diet Library's
+    // microfilm has it (pid 14054474, frame 271; public domain): turned dark on white, levelled, the upper plan and
+    // the profile cut out in the same columns, everything outside her painted out. A line drawing.
+    file: 'otori-ndl-1937.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 356,
+    profile: { file: 'otori-ndl-1937-profile.png', waterlineLengthFt: 290.4, deck: 8, waterline: 1078 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
@@ -1923,6 +2409,22 @@ const SOURCES: Record<string, Source> = {
       { name: 'dark', tone: 115, side: 'below', minArea: 60 },
     ],
   },
+  'ro-100': {
+    // ONI 222-J's sheet of the RO-100 class (June 1945), a small line plan cut from the Internet Archive's 300 dpi
+    // page scan (leaf 114), its paper stretched to white and enlarged twofold, everything outside her painted out.
+    file: 'ro-100-oni-222-j-1945.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 190,
+    profile: { file: 'ro-100-oni-222-j-1945-profile.png', waterlineLengthFt: 199.8, deck: 8, waterline: 405 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   // USS Rudderow's Booklet of General Plans: her main deck, with the superstructure deck and navigating bridge laid
   // over it by the frames.
   rudderow: {
@@ -2066,6 +2568,25 @@ const SOURCES: Record<string, Source> = {
       { name: 'shadow', tone: 104, side: 'below', minArea: 200 },
     ],
   },
+  shimakaze: {
+    // The Navy Technical Department's general arrangement of ship No. 125, Shimakaze (1/200), as the National Diet
+    // Library's microfilm has it (pid 14054474, frame 251; public domain): turned dark on white, levelled, the
+    // forecastle deck and the upper works, drawn in their own row on the sheet, laid over the upper deck at the same
+    // stations, the plan and the profile cut out in the same columns, everything outside her painted out. A line
+    // drawing.
+    file: 'shimakaze-ndl-1941.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 348,
+    profile: { file: 'shimakaze-ndl-1941-profile.png', waterlineLengthFt: 423.3, deck: 8, waterline: 812 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   shiratsuyu: {
     file: 'shiratsuyu-oni-41-42.jpg',
     blur: 2,
@@ -2185,6 +2706,38 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  'standard-cargo-ship-2a': {
+    // The plan of the Type A (Modified) in Supplement 3 of ONI 208-J (1945), cut from the Internet Archive's page scan
+    // (leaf 7), levelled, enlarged threefold and turned bow right, everything outside her painted out.
+    file: 'standard-cargo-ship-2a-oni-208-j-1945.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 294,
+    profile: { file: 'standard-cargo-ship-2a-oni-208-j-1945-profile.png', waterlineLengthFt: 449, deck: 8, waterline: 577 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  'standard-tanker-2tl': {
+    // The plan of the Type TL (Modified) in Supplement 3 of ONI 208-J (1945), cut from the Internet Archive's page
+    // scan (leaf 14), levelled, enlarged threefold and turned bow right, everything outside her painted out.
+    file: 'standard-tanker-2tl-oni-208-j-1945.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 274,
+    profile: { file: 'standard-tanker-2tl-oni-208-j-1945-profile.png', waterlineLengthFt: 517, deck: 8, waterline: 437 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   // HM Submarines Turpin and Thermopylae's as-fitted plan of the outer hull, superstructure and bridge (Chatham, 3
   // November 1944), her casing and bridge, drawn above her hull on the same stations, laid on it: a tinted line
   // drawing, everything outside her hull (the forward hydroplanes, the stern planes' guards) painted out and her
@@ -2199,6 +2752,23 @@ const SOURCES: Record<string, Source> = {
     levels: [
       { name: 'paper', tone: 160, side: 'above', minArea: 200 },
       { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
+  't2-tanker': {
+    // The Marinship Corporation's general arrangement of the T2-SE-A2 tankers M.C. hulls 1822 to 1829 (July 1944), as
+    // the Internet Archive has it (mc1822ga1944): levelled, its height brought to its length's scale, and its separate
+    // deck plans laid on the upper deck at their frames.
+    file: 't2-tanker-archive-1944.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 309,
+    profile: { file: 't2-tanker-archive-1944-profile.png', waterlineLengthFt: 523.5, deck: 8, waterline: 744 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
   tachibana: {
@@ -2239,6 +2809,22 @@ const SOURCES: Record<string, Source> = {
       { name: 'light', tone: 150, side: 'above', minArea: 200 },
       { name: 'lit', tone: 90, side: 'above', minArea: 200 },
       { name: 'dark', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
+  taiyo: {
+    // ONI 222-J's line plan and side view of the Otaka (Taiyo) class, cut from the Internet Archive's page scan (leaf
+    // 149), each levelled and enlarged, everything outside her painted out. A small line plan.
+    file: 'taiyo-oni-222-j-1945.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 458,
+    profile: { file: 'taiyo-oni-222-j-1945-profile.png', waterlineLengthFt: 590, deck: 8, waterline: 414 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
   takao: {
@@ -2444,6 +3030,40 @@ const SOURCES: Record<string, Source> = {
       { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
+  'type-l': {
+    // ONI 222-J's sheet of the RO-60 class (June 1945), a small line plan cut from the Internet Archive's 300 dpi page
+    // scan (leaf 110), its paper stretched to white and enlarged twofold, everything outside her painted out.
+    file: 'type-l-oni-222-j-1945.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 190,
+    profile: { file: 'type-l-oni-222-j-1945-profile.png', waterlineLengthFt: 257.2, deck: 8, waterline: 316 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
+  ukuru: {
+    // The Imperial Navy's completion drawing of Uku, outboard profile and upper plan (1/50), as the National Diet
+    // Library's microfilm has it (CPD-1 reel R05, frames 365 and 367; public domain): its two halves evened out,
+    // joined in register and levelled on her centre line, everything outside her painted out, at 0.225 of the film's
+    // size. A line drawing.
+    file: 'ukuru-ndl-1945.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 190,
+    profile: { file: 'ukuru-ndl-1945-profile.png', waterlineLengthFt: 258.5, deck: 8, waterline: 627 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
+    ],
+  },
   unryu: {
     // Katsuragi's plate in the US Naval Technical Mission to Japan's report S-06-1 (December 1945; public domain): a
     // line drawing in black on white, scanned at 300 dpi in two halves joined on the drawing's own lines, with the
@@ -2504,6 +3124,23 @@ const SOURCES: Record<string, Source> = {
     levels: [
       { name: 'paper', tone: 160, side: 'above', minArea: 200 },
       { name: 'solid', tone: 90, side: 'below', minArea: 200 },
+    ],
+  },
+  wakatake: {
+    // The Navy Technical Department's general arrangement of the Wakatake class (1/192), as the National Diet
+    // Library's microfilm has it (pid 14054474, frame 266; public domain): turned dark on white, levelled, the upper
+    // plan and the profile cut out in the same columns, everything outside her painted out. A line drawing.
+    file: 'wakatake-ndl-1937.png',
+    // Her centre line, midway between her sides amidships.
+    centre: 316,
+    profile: { file: 'wakatake-ndl-1937-profile.png', waterlineLengthFt: 290, deck: 8, waterline: 1088 },
+    blur: 1,
+    paper: 200,
+    tolerance: 0.6,
+    spars: 6,
+    levels: [
+      { name: 'paper', tone: 200, side: 'above', minArea: 30 },
+      { name: 'solid', tone: 90, side: 'below', minArea: 60 },
     ],
   },
   // HMS Quality's general arrangement as fitted (NAA MP611/1, 199/D2): the upper deck plan's hull, with the

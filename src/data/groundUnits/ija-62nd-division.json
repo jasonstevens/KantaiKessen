@@ -5,11 +5,12 @@
   "men": 12000,
   "stations": [
     {
-      "from": "1944-08-20",
+      "from": "1944-08-19",
       "base": "naha"
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "Wikipedia, \"62nd Division (Imperial Japanese Army)\" (https://en.wikipedia.org/wiki/62nd_Division_(Imperial_Japanese_Army)), read December 2026"
+  ],
+  "notes": "A security division without artillery, formed on 1 May 1943 from independent brigades; sailed from Wusong on 16 August 1944, at Naha on the 19th. Still unsourced: the strength, a round figure for a division of its kind."
 }

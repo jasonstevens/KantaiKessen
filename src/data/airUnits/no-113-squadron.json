@@ -1,0 +1,13 @@
+{
+  "name": "No. 113 Squadron",
+  "navy": "britain",
+  "aircraft": "blenheim-iv",
+  "count": 16,
+  "experience": "trained",
+  "base": "rangoon",
+  "from": "1942-01-07",
+  "sources": [
+    "Wikipedia, \"No. 113 Squadron RAF\" (https://en.wikipedia.org/wiki/No._113_Squadron_RAF), read December 2026: arrived in Burma 7 January 1942"
+  ],
+  "notes": "Still unsourced: the strength. Experience is judged."
+}

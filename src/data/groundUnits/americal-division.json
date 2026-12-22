@@ -2,7 +2,7 @@
   "name": "Americal Division",
   "navy": "unitedStates",
   "service": "army",
-  "men": 15000,
+  "men": 16000,
   "stations": [
     {
       "from": "1942-03-12",
@@ -10,6 +10,7 @@
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+    "US Army Center of Military History, Order of Battle of the United States Army Ground Forces in World War II: Pacific Theater of Operations (1959), Americal Division: the task force at Noumea on 12 March 1942, the 164th Infantry on 19 April (https://archive.org/details/OrderOfBattleUsArmyPtoWw2)",
+    "L. Morton, Strategy and Command: The First Two Years (US Army in World War II, 1962), ch. 9, table 4, army strength in the Pacific, April 1942 (https://www.ibiblio.org/hyperwar/USA/USA-P-Strategy/Strategy-9.html): 16,000 in New Caledonia"
   ]
 }

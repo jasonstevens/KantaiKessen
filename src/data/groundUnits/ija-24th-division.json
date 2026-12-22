@@ -5,11 +5,12 @@
   "men": 14000,
   "stations": [
     {
-      "from": "1944-08-05",
+      "from": "1944-07-31",
       "base": "naha"
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "Wikipedia, \"24th Division (Imperial Japanese Army)\" (https://en.wikipedia.org/wiki/24th_Division_(Imperial_Japanese_Army)), read December 2026"
+  ],
+  "notes": "Sent to Okinawa in July 1944, less a detachment at Woleai and Saipan. Still unsourced: the strength, a round figure for a division of its kind."
 }

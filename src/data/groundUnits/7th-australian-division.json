@@ -2,14 +2,15 @@
   "name": "7th Australian Division",
   "navy": "australia",
   "service": "army",
-  "men": 15000,
+  "men": 17000,
   "stations": [
     {
-      "from": "1942-03-09",
+      "from": "1942-03-15",
       "base": "adelaide"
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "Wikipedia, \"7th Division (Australia)\" (https://en.wikipedia.org/wiki/7th_Division_(Australia)), read December 2026"
+  ],
+  "notes": "The bulk reached Adelaide in mid-March 1942. The article gives a full division as about 17,000 men."
 }

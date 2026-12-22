@@ -1,8 +1,9 @@
 import type { ShipClass } from '../data/schema.ts'
 import { shipRecord } from '../data/ships.ts'
 import { tell } from '../detect/messages.ts'
-import { newTaskForce } from '../logistics/convoy.ts'
+import { divideWork, joinTaskForces, newTaskForce } from '../logistics/convoy.ts'
 import { TOW_KNOTS, classOf, inTow, shipsById } from '../logistics/fuel.ts'
+import { endRendezvous } from '../logistics/rendezvous.ts'
 import { splitCargo } from '../logistics/supply.ts'
 import type { ShipDamage, ShipState, SimState, World } from '../state.ts'
 import { flagshipFor } from '../unit/admiral.ts'
@@ -183,6 +184,8 @@ export function staffChoice(state: SimState, world: World, force: TaskForce, hul
 /** Puts a ship and those with her in the hands of the staff to take home, or leaves them to the player. */
 function bringHome(state: SimState, world: World, force: TaskForce): void {
   const port = portFor(state, world, force)
+  // A convoy that has had to lie by a ship is one no longer: it takes what it carries to the port it makes for.
+  delete force.convoy
   if (force.staff) {
     if (port) force.mission = { kind: 'retire', base: port.id }
     force.route = []
@@ -206,6 +209,7 @@ export function decideDisabled(state: SimState, world: World, force: TaskForce, 
   const asked = force.disabled
   const hull = asked && shipsById(state).get(asked.shipId)
   if (!asked || !hull?.damage) return 'There is no decision waiting.'
+  if (hull.sunk || !force.shipIds.includes(hull.id)) return `${nameOf(world, hull.id)} is no longer with ${force.name}.`
   if (asked.scuttleAt !== undefined) return 'She is already being sunk.'
   if (choice !== 'tow') castOff(force, hull.id)
   if (choice === 'scuttle') {
@@ -229,11 +233,16 @@ export function decideDisabled(state: SimState, world: World, force: TaskForce, 
   if (hull.damage.abandoned !== undefined) reboard(world, hull, hull.damage)
   hull.damage.alongside = true
   if (tower.force !== force) {
-    tower.force.shipIds = tower.force.shipIds.filter(id => id !== tower.ship.id)
-    force.shipIds.push(tower.ship.id)
-    tower.ship.taskForceId = force.id
-    delete tower.ship.battle
-    if (tower.force.shipIds.length === 0) state.taskForces = state.taskForces.filter(other => other !== tower.force)
+    // She comes over with what she carries: with her craft and all where she was alone, else as a detachment of her force.
+    let from = tower.force
+    if (from.shipIds.length > 1) {
+      from.shipIds = from.shipIds.filter(id => id !== tower.ship.id)
+      const alone = newTaskForce(state, world, from.side, from.name, from.position, from.heading, [tower.ship])
+      splitCargo(state, world.data, from, alone)
+      divideWork(state, world, from, alone)
+      from = alone
+    } else endRendezvous(state, world, from)
+    joinTaskForces(state, world, from, force)
   }
   ;(force.tows ??= []).push({ shipId: hull.id, byId: tower.ship.id, speedKnots: tower.knots, disabled: true })
   force.speedKnots = tower.knots
@@ -260,8 +269,6 @@ function leaveBehind(state: SimState, world: World, taskForce: TaskForce, hull: 
       tell(state, { side: hull.side, kind: 'admiral', taskForceId: taskForce.id, taskForceName: taskForce.name, position: { ...position }, detail: `The flag has shifted from ${name}, disabled, to ${nameOf(world, next)}.` })
     }
     taskForce.shipIds = taskForce.shipIds.filter(id => !leaving.some(ship => ship.id === id))
-    taskForce.tows = taskForce.tows?.filter(tow => taskForce.shipIds.includes(tow.shipId) && taskForce.shipIds.includes(tow.byId))
-    if (taskForce.tows?.length === 0) delete taskForce.tows
     for (const ship of leaving) {
       delete ship.conned
       delete ship.helm
@@ -270,7 +277,9 @@ function leaveBehind(state: SimState, world: World, taskForce: TaskForce, hull: 
     force = newTaskForce(state, world, taskForce.side, `${name}, disabled`, position, taskForce.heading, leaving)
     if (taskForce.staff) force.staff = true
     splitCargo(state, world.data, taskForce, force)
+    divideWork(state, world, taskForce, force)
   } else {
+    if (force.rendezvous) endRendezvous(state, world, force)
     delete force.mission
     delete force.landing
     if (force.side !== state.human) force.staff = true

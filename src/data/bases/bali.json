@@ -11,7 +11,7 @@
       "navy": "netherlands"
     },
     {
-      "from": "1942-02-19",
+      "from": "1942-02-18",
       "side": "japan",
       "navy": "japan"
     }
@@ -22,7 +22,9 @@
     "seaplanes": false
   },
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+    "Position checked against Wikipedia, \"Ngurah Rai International Airport\" (https://en.wikipedia.org/wiki/Ngurah_Rai_International_Airport): -8.748, 115.168, 3 nautical miles away.",
+    "Wikipedia, \"Battle of Badung Strait\" (https://en.wikipedia.org/wiki/Battle_of_Badung_Strait): the landing of 18 February 1942.",
+    "Still from memory, with no source found: the kind of port it was: UNSURE."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water."
 }

@@ -111,6 +111,18 @@ input {
   color: var(--ink-dim);
 }
 
+.trouble {
+  max-width: 460px;
+  padding: 24px;
+}
+.trouble h1 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+.trouble p {
+  margin: 0 0 14px;
+}
+
 .app {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -201,6 +213,10 @@ input {
 }
 
 /* The speed last in force, while the clock is stopped. */
+.telegraph button:disabled,
+.bar-button:disabled {
+  opacity: 0.4;
+}
 .telegraph button[aria-current='true'] {
   box-shadow: 0 0 0 1px var(--line);
   color: var(--ink);
@@ -5140,6 +5156,55 @@ button.what-if-toggle.chosen {
 .flag-line {
   margin: 0 0 8px;
   min-height: 1.4em;
+}
+
+/* The fleets in the Admirals panel (`panels/FleetsPanel.tsx`): lines that say more or less keep room for three, and a task force's row is the same size in a fleet or out of it. */
+.fleet-orders-line,
+.fleet-commander-line {
+  min-height: 3.9em;
+  margin: 0 0 10px;
+}
+
+.fleet-command button:disabled:not(.primary) {
+  opacity: 0.4;
+}
+
+.fleet-command .panel-buttons {
+  margin: 10px 0;
+}
+
+/* A list of admirals or of what each will accept is longer than the panel is wide. */
+.panel-body .field select {
+  min-width: 0;
+}
+
+.fleet-force {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 8px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.fleet-force label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.fleet-force-name,
+.fleet-force-note {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fleet-force-note {
+  grid-column: 1 / -1;
+  padding-left: 22px;
+  font-size: 12px;
+  color: var(--ink-dim);
 }
 
 /* A task force's order to turn into the wind for its carriers, and the wind over their decks: the line is always there, so nothing below moves. */

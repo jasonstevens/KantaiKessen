@@ -1,0 +1,14 @@
+{
+  "name": "506th Fighter Group",
+  "navy": "unitedStates",
+  "aircraft": "p-51d",
+  "count": 75,
+  "experience": "green",
+  "base": "iwo-jima",
+  "from": "1945-04-24",
+  "sources": [
+    "M. Maurer, ed., Air Force Combat Units of World War II (1961), 506th Fighter Group: Iwo Jima, 24 April 1945; P-51s (https://archive.org/details/AirForceCombatUnitsOfWorldWarIi)",
+    "W. F. Craven and J. L. Cate, eds., The Army Air Forces in World War II, vol. VI, ch. 2, p. 58, squadron strengths (https://www.ibiblio.org/hyperwar/AAF/VI/AAF-VI-2.html)"
+  ],
+  "notes": "Still unsourced: the strength. The norm in 1944 was up to 25 fighters to a squadron, three squadrons to a group (AAF, vol. VI, ch. 2, p. 58). Experience is judged."
+}

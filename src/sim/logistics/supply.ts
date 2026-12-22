@@ -76,7 +76,7 @@ export function carries(shipClass: ShipClass): { oilTons: number; suppliesTons: 
 }
 
 /** What a task force's ships afloat can carry between them. */
-export function capacityOf(state: SimState, data: GameData, taskForce: TaskForce): Cargo['capacity'] {
+export function capacityOf(state: SimState, data: GameData, taskForce: Pick<TaskForce, 'shipIds'>): Cargo['capacity'] {
   const total = { oilTons: 0, suppliesTons: 0, troops: 0 }
   const ships = shipsById(state)
   for (const id of taskForce.shipIds) {
@@ -101,11 +101,13 @@ export function strengthOf(data: GameData, troops: readonly Troops[]): number {
   return strength
 }
 
-/** Brings a task force's cargo down to what its ships afloat still carry: a ship sunk took her share with her. */
-export function settleCargo(state: SimState, data: GameData, taskForce: TaskForce): void {
+/**
+ * Brings a task force's cargo down to what its ships afloat still carry: a ship sunk took her share with her. `now` is
+ * what they can carry, where some of them have just been put in another force.
+ */
+export function settleCargo(state: SimState, data: GameData, taskForce: Pick<TaskForce, 'cargo' | 'shipIds'>, now = capacityOf(state, data, taskForce)): void {
   const cargo = taskForce.cargo
   if (!cargo) return
-  const now = capacityOf(state, data, taskForce)
   const share = (left: number, was: number): number => (was <= 0 ? 0 : Math.min(1, left / was))
   cargo.oilTons *= share(now.oilTons, cargo.capacity.oilTons)
   cargo.suppliesTons *= share(now.suppliesTons, cargo.capacity.suppliesTons)
@@ -115,8 +117,8 @@ export function settleCargo(state: SimState, data: GameData, taskForce: TaskForc
   cargo.capacity = now
 }
 
-/** One task force's cargo goes into another's as they join. */
-export function joinCargo(from: TaskForce, into: TaskForce): void {
+/** One task force's cargo goes into another's as they join. Settle both first, or what sank with a ship is counted afresh. */
+export function joinCargo(from: Pick<TaskForce, 'cargo'>, into: Pick<TaskForce, 'cargo'>): void {
   const cargo = from.cargo
   if (!cargo) return
   const there = (into.cargo ??= { oilTons: 0, suppliesTons: 0, troops: [], capacity: { oilTons: 0, suppliesTons: 0, troops: 0 } })
@@ -129,8 +131,12 @@ export function joinCargo(from: TaskForce, into: TaskForce): void {
   delete from.cargo
 }
 
-/** Ships detached from a task force take the share of its cargo they carry. Call once they are out of it. */
-export function splitCargo(state: SimState, data: GameData, from: TaskForce, detached: TaskForce): void {
+/**
+ * Ships detached from a task force take the share of its cargo they carry. Call once they are out of it. What went down
+ * with a ship since the cargo was last settled is written off first, for the force as it was.
+ */
+export function splitCargo(state: SimState, data: GameData, from: Pick<TaskForce, 'cargo' | 'shipIds'>, detached: Pick<TaskForce, 'cargo' | 'shipIds'>): void {
+  settleCargo(state, data, from, capacityOf(state, data, { shipIds: [...from.shipIds, ...detached.shipIds] }))
   const cargo = from.cargo
   if (!cargo) return
   const theirs = capacityOf(state, data, detached)
@@ -207,6 +213,49 @@ export function openStocks(state: SimState, data: GameData, scenarioId: string):
     const at = station && base(station.base, sideOf(unit.navy))
     if (at) at.garrison.push({ unitId, men: unit.men })
   }
+  // The earliest first, so one made from a formation itself made from others finds it as it was.
+  const cameOn = (troops: Troops): string => data.groundUnits[troops.unitId]?.stations[0]?.from ?? ''
+  const formed = state.bases.flatMap(each => each.garrison).filter(each => data.groundUnits[each.unitId]?.formedFrom)
+  for (const troops of formed.sort((a, b) => cameOn(a).localeCompare(cameOn(b)))) troops.men = gather(state, data, troops.unitId).men
+  for (const base of state.bases) base.garrison = base.garrison.filter(troops => troops.men > 0)
+}
+
+/**
+ * The men a formation comes with, once those of the formations it was made from are counted. Men still in garrison
+ * where the war first had them join it, and leave that garrison; men who have gone elsewhere, are at sea or have the
+ * enemy ashore stay where they are, and it is that much smaller.
+ */
+function gather(state: SimState, data: GameData, unitId: string): { men: number; joined: string[] } {
+  const unit = data.groundUnits[unitId]
+  if (!unit) return { men: 0, joined: [] }
+  const side = sideOf(unit.navy)
+  const joined = new Set<string>()
+  let men = unit.men
+  let need = unit.men
+  for (const earlier of unit.formedFrom ?? []) {
+    const stations = data.groundUnits[earlier]?.stations ?? []
+    const first = stations.findLast(each => timeOfDate(each.from) <= state.startTime) ?? stations[0]
+    const count = (troops: Troops[], joins: boolean): void => {
+      for (const each of troops) {
+        if (each.unitId !== earlier) continue
+        const share = Math.min(each.men, need)
+        need -= share
+        if (!joins) men -= share
+        else if (share > 0) {
+          each.men -= share
+          joined.add(data.groundUnits[earlier]?.name ?? earlier)
+        }
+      }
+    }
+    for (const base of state.bases) {
+      if (base.side === side) {
+        count(base.garrison, base.id === first?.base && !base.ashore)
+        base.garrison = base.garrison.filter(each => each.men > 0)
+      } else if (base.ashore) count(base.ashore.troops, false)
+    }
+    for (const force of state.taskForces) if (force.side === side && force.cargo) count(force.cargo.troops, false)
+  }
+  return { men, joined: [...joined] }
 }
 
 /** Whether a date fell in the day just ended, in a war that opened before it. */
@@ -236,9 +285,12 @@ function arrivals(state: SimState, data: GameData): void {
     if (!first || !fellToday(state, first.from)) continue
     const at = arrivalBase(state, unit.navy, first.base)
     if (!at) continue
-    at.garrison.push({ unitId, men: unit.men })
+    const { men, joined } = gather(state, data, unitId)
+    // All its men are in the war already, under the older name and where the player sent them.
+    if (men === 0) continue
+    at.garrison.push({ unitId, men })
     const position = data.bases[at.id]?.position
-    tell(state, { side: at.side, kind: 'reinforcementArrived', baseId: at.id, detail: unit.name, ...(position && { position: { ...position } }) })
+    tell(state, { side: at.side, kind: 'reinforcementArrived', baseId: at.id, detail: joined.length > 0 ? `${unit.name}, with men of ${joined.join(' and ')},` : unit.name, ...(position && { position: { ...position } }) })
   }
 }
 
@@ -289,6 +341,17 @@ export function dayOfSupply(state: SimState, world: World): void {
 /** Bases whose oil comes out of the ground there, and so goes to whoever holds them. */
 const OIL_FIELDS = new Set(['balikpapan', 'belawan', 'miri', 'palembang', 'rangoon', 'surabaya', 'tarakan'])
 
+/** A ship's magazines, tubes and ready lockers are full: what she had left, and which side's tubes were empty, is forgotten. */
+export function fillMagazines(ship: ShipState): void {
+  delete ship.rounds
+  delete ship.secondaryRounds
+  delete ship.starShells
+  delete ship.tubes
+  delete ship.reloads
+  delete ship.reloadAt
+  delete ship.firedSides
+}
+
 /** What ships in port take from their base in an hour: oil for their tanks, and shells and stores once they have fired. */
 export function hourOfPort(state: SimState, data: GameData): void {
   const bases = new Map(state.bases.map(base => [base.id, base]))
@@ -302,14 +365,11 @@ export function hourOfPort(state: SimState, data: GameData): void {
       ship.fuelTons += fuel
       base.oilTons -= fuel
     }
-    if (ship.rounds !== undefined || ship.tubes !== undefined || ship.reloads !== undefined) {
+    if (ship.rounds !== undefined || ship.secondaryRounds !== undefined || ship.starShells !== undefined || ship.tubes !== undefined || ship.reloads !== undefined) {
       const cost = shipClass.displacement.standardTons * REARM_SHARE
       if (base.suppliesTons >= cost) {
         base.suppliesTons -= cost
-        delete ship.rounds
-        delete ship.tubes
-        delete ship.reloads
-        delete ship.reloadAt
+        fillMagazines(ship)
       }
     }
   }

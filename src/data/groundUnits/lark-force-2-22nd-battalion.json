@@ -2,7 +2,7 @@
   "name": "Lark Force (2/22nd Battalion)",
   "navy": "australia",
   "service": "army",
-  "men": 1400,
+  "men": 1500,
   "stations": [
     {
       "from": "1941-12-08",
@@ -10,6 +10,7 @@
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+    "L. Morton, Strategy and Command: The First Two Years (US Army in World War II, 1962), ch. 9, Rabaul was held by a mixed force of about 1,500 men (https://www.ibiblio.org/hyperwar/USA/USA-P-Strategy/Strategy-9.html)",
+    "Wikipedia, \"2/22nd Battalion\" (https://en.wikipedia.org/wiki/2/22nd_Battalion), read December 2026"
   ]
 }

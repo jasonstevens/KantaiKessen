@@ -65,6 +65,7 @@ export function describeMessage(message: MessageView): string {
     case 'outOfFuel': return `${message.taskForceName} is out of fuel and has stopped.`
     case 'reinforcementArrived': return `${message.detail ?? 'Troops'} has arrived at ${message.baseName ?? 'its base'}.`
     case 'rendezvous': return `${message.detail ?? `${message.taskForceName}: rendezvous for oil.`}`
+    case 'rotationDue': return message.detail ?? 'A fleet commander is due to be relieved.'
     case 'shipArrived': return message.detail ? `${shipName(message)} has come out ${message.detail}.` : `${shipName(message)} has arrived at ${message.baseName ?? 'her base'}.`
     case 'shipCrippled': return `${shipName(message)} is crippled${message.detail ? `: ${message.detail.charAt(0).toLowerCase()}${message.detail.slice(1)}` : ''}.`
     case 'shipFit': return `${shipName(message)} is fit to sail${message.baseName ? ` at ${message.baseName}` : ''}.`
@@ -129,6 +130,7 @@ export const GROUP_OF: Record<MessageView['kind'], MessageGroup> = {
   outOfFuel: 'movement',
   reinforcementArrived: 'ships',
   rendezvous: 'movement',
+  rotationDue: 'ships',
   shipArrived: 'ships',
   shipCrippled: 'damage',
   shipDisabled: 'damage',
@@ -186,6 +188,7 @@ export const KIND_LABELS: Record<MessageView['kind'], string> = {
   outOfFuel: 'Task force out of fuel',
   reinforcementArrived: 'Troops arrived',
   rendezvous: 'Rendezvous for oil',
+  rotationDue: 'Fleet commander due to be relieved',
   shipArrived: 'Reinforcement arrived',
   shipCrippled: 'Ship crippled',
   shipDisabled: 'Ship disabled',
@@ -246,6 +249,7 @@ export const WEIGHT_OF: Record<MessageView['kind'], MessageWeight> = {
   outOfFuel: 'urgent',
   reinforcementArrived: 'routine',
   rendezvous: 'routine',
+  rotationDue: 'notable',
   shipArrived: 'routine',
   shipCrippled: 'urgent',
   shipDisabled: 'urgent',

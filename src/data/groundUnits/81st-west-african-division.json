@@ -2,7 +2,7 @@
   "name": "81st West African Division",
   "navy": "britain",
   "service": "army",
-  "men": 14000,
+  "men": 15000,
   "stations": [
     {
       "from": "1943-08-14",
@@ -10,6 +10,7 @@
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "Wikipedia, \"81st (West Africa) Division\" (https://en.wikipedia.org/wiki/81st_(West_Africa)_Division), read December 2026"
+  ],
+  "notes": "Arrived in India on 14 August 1943."
 }

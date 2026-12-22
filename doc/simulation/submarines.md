@@ -16,7 +16,7 @@ Code in `src/sim/combat/submarine.ts`; orders `SetPatrol` and `SetStaff`. Every 
   class's data gives (`submerged` in `classes/`) and charges in six hours on the surface; a flat one brings her up.
   There is one depth, not periscope depth and deep.
 - **Attacks** are worked out once an hour, not torpedo by torpedo. A boat gets in on a force within 15 nautical
-  miles (40 on her station) more often the nearer and slower it is: submerged by day she has no chance on one
+  miles (40 on her station) more often the nearer and slower it is (by what it is making, so one lying dead is at no speed): submerged by day she has no chance on one
   making 24 knots, and on the surface by night none on one making 34; each destroyer or escort screening it is
   one more to get past (her chance is divided by 1 plus a fifth for each); and a force making 10 knots or more
   that she fails to get in on has gone by, with no second approach at it for six hours. A force a boat has fired on is alert for six hours, and
@@ -36,6 +36,9 @@ Code in `src/sim/combat/submarine.ts`; orders `SetPatrol` and `SetStaff`. Every 
   home. The stations are 13 a side, points of my choosing in the waters each navy's boats worked
   (`PATROL_AREAS`). Japan's boats hunt warships first and the Allies' merchant ships. The player's staff does
   this unless "Submarine patrols" is unticked under "Left to the staff".
+- **A home port lost** (22 December 2026; Claude's calls). A boat bound home makes for the nearest port of her side's
+  that isn't under attack and can be reached by sea. With none, she lies where she is and looks again each hour. Boats
+  that get away as their port falls are bound for the nearest other in the same way, where the staff runs them.
 - **Not built:** the conn of a submarine, sonar searches by escorts before an attack, aircraft anti-submarine
   patrols (a surfaced boat is sighted and struck like any ship), and submarines sighting for the fleet beyond the
   ordinary lookout.

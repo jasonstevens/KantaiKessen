@@ -1,0 +1,28 @@
+{
+  "name": "8-inch M1888",
+  "navy": "unitedStates",
+  "calibreMm": 203.2,
+  "barrelLengthCalibres": 32,
+  "shells": [
+    {
+      "kind": "armourPiercing",
+      "weightKg": 147,
+      "muzzleVelocityMps": 610
+    },
+    {
+      "kind": "highExplosive",
+      "weightKg": 91,
+      "muzzleVelocityMps": 790
+    }
+  ],
+  "roundsPerMinute": 1,
+  "maxRange": {
+    "yards": 23900,
+    "elevationDegrees": 42
+  },
+  "published": [],
+  "sources": [
+    "Wikipedia, \"8-inch gun M1888\" (https://en.wikipedia.org/wiki/8-inch_gun_M1888): 323 lb and 260 lb armour-piercing and 200 lb high-explosive shells, railway carriage to 42 degrees and 23,900 yards."
+  ],
+  "notes": "The Army's old 8-inch gun, on railway carriages and the like barbette carriage M1918 in Hawaii and the Philippines. Its muzzle velocity was in none of the sources opened: UNSURE, worked out as the one that gives the published greatest range with the drag fitted to the Army's 12-inch gun of the same age, whose velocity, range and elevation are all on record. Its rate of fire was not found: UNSURE, taken from guns of its calibre. The barrel length (32 calibres) was not found either: UNSURE. Army coast gun on shore: no ship carried it."
+}

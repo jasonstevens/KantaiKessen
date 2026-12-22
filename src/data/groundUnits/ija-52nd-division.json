@@ -5,11 +5,12 @@
   "men": 11000,
   "stations": [
     {
-      "from": "1943-11-25",
+      "from": "1944-01-15",
       "base": "truk"
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "Wikipedia, \"52nd Division (Imperial Japanese Army)\" (https://en.wikipedia.org/wiki/52nd_Division_(Imperial_Japanese_Army)), read December 2026"
+  ],
+  "notes": "Made a seaborne division in January 1944 and sent to Truk: it was entered in November 1943 before. Still unsourced: the strength, a round figure for a division of its kind, and the day in the month."
 }

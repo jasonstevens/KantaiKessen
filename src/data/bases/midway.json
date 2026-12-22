@@ -14,18 +14,118 @@
   "port": "anchorage",
   "airfield": {
     "land": true,
-    "seaplanes": true
-  },
-  "airWarning": {
-    "from": "1942-05-01",
-    "rangeNmi": 90
+    "seaplanes": true,
+    "fields": [
+      {
+        "name": "Eastern Island",
+        "navy": "unitedStates",
+        "runways": 3,
+        "lengthM": 1615,
+        "surface": "paved",
+        "fix": "recorded"
+      }
+    ]
   },
   "oil": {
     "depotTons": 15000
   },
+  "airWarning": {
+    "from": "1941-12-01",
+    "rangeNmi": 87
+  },
+  "guns": [
+    {
+      "battery": "3-inch anti-aircraft batteries",
+      "navy": "unitedStates",
+      "gun": "usa-3in-m3",
+      "mounts": 12,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "fix": "recorded"
+    },
+    {
+      "battery": "3-inch anti-aircraft guns of the 3d Defense Battalion's detachment",
+      "navy": "unitedStates",
+      "gun": "usa-3in-m3",
+      "mounts": 12,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1942-05-26",
+      "fix": "recorded"
+    },
+    {
+      "battery": "3-inch naval guns",
+      "navy": "unitedStates",
+      "gun": "usn-3in-50-mark-10",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "dualPurpose",
+      "emplacement": "open",
+      "from": "1941-12-26",
+      "fix": "recorded"
+    },
+    {
+      "battery": "37 mm anti-aircraft guns",
+      "navy": "unitedStates",
+      "gun": "usa-37mm-m1",
+      "mounts": 8,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1942-05-26",
+      "fix": "recorded"
+    },
+    {
+      "battery": "20 mm anti-aircraft guns",
+      "navy": "unitedStates",
+      "gun": "usn-20mm-70-oerlikon",
+      "mounts": 18,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1942-05-26",
+      "fix": "recorded"
+    },
+    {
+      "battery": "5-inch coast batteries",
+      "navy": "unitedStates",
+      "gun": "usn-5in-51-mark-8",
+      "mounts": 6,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "7-inch naval guns",
+      "navy": "unitedStates",
+      "gun": "usn-7in-45-mark-2",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1941-12-26",
+      "fix": "recorded"
+    },
+    {
+      "battery": ".50-calibre machine guns",
+      "navy": "unitedStates",
+      "gun": "usn-0-50in-browning-m2",
+      "mounts": 30,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "fix": "recorded"
+    }
+  ],
   "sources": [
-    "Positions from the harbours' charted anchorages (latitude and longitude as given in the US Hydrographic Office and Admiralty sailing directions, to the nearest minute).",
-    "Dates of capture from the standard campaign histories (S. E. Morison, History of United States Naval Operations in World War II; S. W. Roskill, The War at Sea).",
-    "Its oil and supplies are round figures from memory of the oil histories (the United States Strategic Bombing Survey's oil report among them), with no source open: UNSURE."
-  ]
+    "Position checked against Wikipedia, \"Naval Air Facility Midway Island\" (https://en.wikipedia.org/wiki/Naval_Air_Facility_Midway_Island): 28.201, -177.381, less than a mile away.",
+    "R. D. Heinl, Marines at Midway (USMC, 1948), pp. 8-23 (https://www.ibiblio.org/hyperwar/USMC/USMC-M-Midway/index.html): one radar working on Sand Island on 7 December 1941; the 7-inch and 3-inch naval guns landed in late December; the twelve 3-inch, eight 37 mm and eighteen 20 mm guns that came in late May 1942; first contact on 4 June 1942 at 89 miles.",
+    "F. O. Hough, V. E. Ludwig and H. I. Shaw, Pearl Harbor to Guadalcanal (History of U.S. Marine Corps Operations in World War II, vol. 1), p. 67 (https://www.ibiblio.org/hyperwar/USMC/I/USMC-I-II-1.html): the Pacific outposts' guns on 7 December 1941.",
+    "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), p. 156 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-22.html): Eastern Island's three runways, 3,250, 4,500 and 5,300 feet, paved.",
+    "Still from memory, with no source found: its oil (a round figure): UNSURE."
+  ],
+  "notes": "The radar's range is the longest contact on record there in June 1942 (100 statute miles). The days its guns came in late December 1941 and late May 1942 are to the week. The 3d Defense Battalion's guns stayed only for the battle; when they left was not found."
 }

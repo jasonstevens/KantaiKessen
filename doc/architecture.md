@@ -36,7 +36,10 @@ doc/                     design notes per area (this plan, split up), data sourc
 
 - **Commands in, views out.** The interface and the AI both act only through `command.ts` (`SetRoute`,
   `AssignMission`, `FormTaskForce`, `OrderStrike`, `TakeConn`, `SetHelm`, ...). The worker validates each, applies
-  it at the next tick and logs it, so a war can be replayed from its seed and command log.
+  it at the next tick and logs it, so a war can be replayed from its seed and command log. The staffs' own orders are
+  not logged: they follow from the state, so a replay gives them again.
+- **Errors.** Work that throws in a tick or an order may be left half done, so the worker stops that war
+  (`src/worker/stopOnError.ts`): no more ticks or orders, and no saves of it, until another is loaded or begun.
 - **Views.** The worker posts the player's side's view up to ten times a second; the chart glides what moves
   between views, at up to the browser's frame rate (`doc/interface.md`, "Ships glided between views"). The
   interface never sees the enemy's true state.

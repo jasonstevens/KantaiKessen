@@ -2,7 +2,7 @@
   "name": "51st Division",
   "navy": "japan",
   "service": "army",
-  "men": 12000,
+  "men": 16000,
   "stations": [
     {
       "from": "1942-11-25",
@@ -10,6 +10,7 @@
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "Wikipedia, \"51st Division (Imperial Japanese Army)\" (https://en.wikipedia.org/wiki/51st_Division_(Imperial_Japanese_Army)), read December 2026"
+  ],
+  "notes": "Moved to Rabaul from November 1942; from February 1943 on to Lae, 6,900 men sailing in the convoy of 2 March, of whom 1,200 arrived. Still unsourced: the day at Rabaul."
 }

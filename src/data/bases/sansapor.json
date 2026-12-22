@@ -25,10 +25,23 @@
   "airfield": {
     "land": true,
     "seaplanes": false,
-    "landFrom": "1944-08-17"
+    "landFrom": "1944-08-17",
+    "fields": [
+      {
+        "name": "Middleburg",
+        "navy": "unitedStates",
+        "from": "1944-08-17",
+        "runways": 1,
+        "lengthM": 1646,
+        "fix": "recorded"
+      }
+    ]
   },
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+    "Position checked against Wikipedia, \"Sausapor\" (https://en.wikipedia.org/wiki/Sausapor): -0.503, 132.082, 1 nautical mile away.",
+    "Wikipedia, \"Middleburg Airfield\" (https://en.wikipedia.org/wiki/Middleburg_Airfield): 5,400 feet, working from 17 August 1944.",
+    "R. R. Smith, The Approach to the Philippines (US Army in World War II, https://www.ibiblio.org/hyperwar/USA/USA-P-Approach/index.html), pp. 425-448: the landing of 30 July 1944.",
+    "Still from memory, with no source found: the kind of port it was and the days it changed hands: UNSURE."
   ],
   "notes": "Its charted position falls on land in the land mask, so ships lie 350 metres off, at the nearest open water."
 }

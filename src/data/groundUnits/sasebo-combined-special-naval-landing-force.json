@@ -2,7 +2,7 @@
   "name": "Sasebo Combined Special Naval Landing Force",
   "navy": "japan",
   "service": "navalLanding",
-  "men": 1600,
+  "men": 3200,
   "stations": [
     {
       "from": "1941-12-08",
@@ -22,6 +22,8 @@
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "War History Office, The Invasion of the Dutch East Indies (Senshi Sosho vol. 3, trans. W. Remmelink, Leiden 2015), the landings at Menado: about 1,800 men at Menado and 1,400 at Kema, 11 January 1942 (https://library.oapen.org/handle/20.500.12657/32880)",
+    "Wikipedia, \"Battle of Manado\" (https://en.wikipedia.org/wiki/Battle_of_Manado), read December 2026"
+  ],
+  "notes": "The 1st and 2nd Sasebo forces together."
 }

@@ -2,7 +2,7 @@
   "name": "Sparrow Force (2/40th Battalion)",
   "navy": "australia",
   "service": "army",
-  "men": 1400,
+  "men": 1130,
   "stations": [
     {
       "from": "1941-12-12",
@@ -10,6 +10,8 @@
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "Wikipedia, \"Battle of Timor\" (https://en.wikipedia.org/wiki/Battle_of_Timor), read December 2026",
+    "Wikipedia, \"Sparrow Force\" (https://en.wikipedia.org/wiki/Sparrow_Force), read December 2026"
+  ],
+  "notes": "About 1,400 men with the coast battery and, by the article, the 2nd Independent Company, which is entered apart at Dili: 1,130 is what is left."
 }

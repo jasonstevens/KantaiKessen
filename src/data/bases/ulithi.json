@@ -20,9 +20,12 @@
   "airfield": {
     "land": true,
     "seaplanes": true,
-    "landFrom": "1944-10-15"
+    "landFrom": "1944-10-25"
   },
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+    "Position checked against Wikipedia, \"Ulithi\" (https://en.wikipedia.org/wiki/Ulithi): 9.970, 139.670, 3 nautical miles away.",
+    "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), pp. 332-334 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-27.html): the Japanese field on Falalop rebuilt by a battalion that landed on 10 October 1944, the first aircraft down fifteen days after work began.",
+    "Bureau of Yards and Docks, Building the Navy's Bases in World War II, vol. 2 (1947), p. 314 (https://www.ibiblio.org/hyperwar/USN/Building_Bases/bases-27.html): taken unopposed on 23 September 1944.",
+    "Still from memory, with no source found: the kind of port it was and its seaplane station: UNSURE."
   ]
 }

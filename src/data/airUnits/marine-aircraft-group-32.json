@@ -1,0 +1,13 @@
+{
+  "name": "Marine Aircraft Group 32",
+  "navy": "unitedStates",
+  "aircraft": "sbd-5",
+  "count": 48,
+  "experience": "trained",
+  "base": "zamboanga",
+  "from": "1945-03-21",
+  "sources": [
+    "C. A. Tyson, A Chronology of the United States Marine Corps 1935-1946, vol. II (1965), 21 March 1945: VMSB-142, -236, -243 and -341 moved to Zamboanga from Luzon (https://www.ibiblio.org/hyperwar/USMC/USMC-Chron1935-1946/index.html)"
+  ],
+  "notes": "Its other two squadrons, VMSB-236 and -341, came from Marine Aircraft Group 24, which is entered apart: only two squadrons of 24 are counted here. Still unsourced: the strength, a round figure for its squadrons. Experience is judged."
+}

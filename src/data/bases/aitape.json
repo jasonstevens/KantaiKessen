@@ -28,7 +28,10 @@
     "landFrom": "1943-06-01"
   },
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+    "Position checked against Wikipedia, \"Aitape\" (https://en.wikipedia.org/wiki/Aitape): -3.133, 142.350, less than a mile away.",
+    "Wikipedia, \"Landing at Aitape\" (https://en.wikipedia.org/wiki/Landing_at_Aitape): occupied in December 1942, retaken on 22 April 1944.",
+    "Wikipedia, \"Tadji Airport\" (https://en.wikipedia.org/wiki/Tadji_Airport): the airfield built by Japan.",
+    "Still from memory, with no source found: the kind of port it was: UNSURE."
   ],
-  "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water."
+  "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water. The day in December 1942 is to the week."
 }

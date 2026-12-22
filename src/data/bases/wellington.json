@@ -21,9 +21,65 @@
     "depotTons": 30000
   },
   "suppliesPerDay": 600,
+  "guns": [
+    {
+      "battery": "Palmer Head",
+      "navy": "newZealand",
+      "gun": "ba-6in-mark-vii",
+      "mounts": 3,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Dorset, 6-inch",
+      "navy": "newZealand",
+      "gun": "ba-6in-mark-vii",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Ballance and Fort Dorset, 4-inch",
+      "navy": "newZealand",
+      "gun": "rn-4in-45-mark-v",
+      "mounts": 4,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Fort Opau",
+      "navy": "newZealand",
+      "gun": "ba-6in-mark-vii",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1942-01-01",
+      "until": "1944-12-31",
+      "fix": "recorded"
+    },
+    {
+      "battery": "Wrights Hill",
+      "navy": "newZealand",
+      "gun": "ba-9-2in-mark-x",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "from": "1944-01-01",
+      "fix": "estimated"
+    }
+  ],
   "sources": [
-    "Positions from the harbours' charted anchorages (latitude and longitude as given in the US Hydrographic Office and Admiralty sailing directions, to the nearest minute).",
-    "Dates of capture from the standard campaign histories (S. E. Morison, History of United States Naval Operations in World War II; S. W. Roskill, The War at Sea).",
-    "Its oil and supplies are round figures from memory of the oil histories (the United States Strategic Bombing Survey's oil report among them), with no source open: UNSURE."
-  ]
+    "Position checked against Wikipedia, \"CentrePort Wellington\" (https://en.wikipedia.org/wiki/CentrePort_Wellington): -41.276, 174.787, less than a mile away.",
+    "Wikipedia, \"Coastal fortifications of New Zealand\" (https://en.wikipedia.org/wiki/Coastal_fortifications_of_New_Zealand): the batteries of the Second World War, with their guns and years. It gives years only: a battery is entered from the first day of its first year and until the last day of its last.",
+    "Still from memory, with no source found: its airfield, its seaplane station, its oil (a round figure) and its supplies (a round figure): UNSURE."
+  ],
+  "notes": "Wrights Hill is dated from 1942, when it was begun; 1944 is my estimate of when it could fire. The Mark XXI 6-inch guns are entered as Mark VII and the 4-inch Mark VII as Mark V, the nearest on file. No count of its anti-aircraft guns was found."
 }

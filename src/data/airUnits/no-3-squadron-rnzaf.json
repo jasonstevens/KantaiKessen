@@ -1,0 +1,13 @@
+{
+  "name": "No. 3 Squadron RNZAF",
+  "navy": "newZealand",
+  "aircraft": "hudson",
+  "count": 12,
+  "experience": "trained",
+  "base": "espiritu-santo",
+  "from": "1942-10-16",
+  "sources": [
+    "Wikipedia, \"No. 3 Squadron RNZAF\" (https://en.wikipedia.org/wiki/No._3_Squadron_RNZAF), read December 2026: at Espiritu Santo 9 October 1942, in action from the 16th, Guadalcanal 23 November"
+  ],
+  "notes": "Still unsourced: the strength. Experience is judged."
+}

@@ -16,7 +16,9 @@
   - A scenario opens with every ship's tanks full: what each had in them on the day is not on record.
 - **Task forces** (step 4) are formed from ships lying at one base, none of them laid up; divided by detaching
   ships as a force of their own; joined when two lie within three nautical miles; and enter one of the side's
-  bases from within three nautical miles of it, which puts their ships in port and ends the task force.
+  bases from within three nautical miles of it, which puts their ships in port and ends the task force. A force in
+  battle does neither until the firing has died away, and one lying by a disabled ship neither joins nor is joined
+  (22 December 2026; Claude's calls).
 - **Ammunition** is replenished at bases with stores.
 - **Merchant shipping:** transports, cargo ships and tankers are individual ships of a class but unnamed. Convoys
   are task forces.
@@ -40,8 +42,8 @@ a judgement (my call), not a figure from a source, and is a named constant in th
   what its field or hinterland gives (`oil.perDay`, `suppliesPerDay` in `bases/`), for the side that held it first,
   or for whoever holds it where the oil comes out of the ground there. Those figures are from memory
   (`doc/data/sources.md`).
-- **What stocks are used for.** Ships in port fuel from the base's oil, and fill their magazines for 1% of their
-  standard displacement in supplies. A garrison eats 4 kg a man a day and aircraft use supplies and petrol; a
+- **What stocks are used for.** Ships in port fuel from the base's oil, and fill their magazines (main and
+  secondary guns, star shell, torpedoes) for 1% of their standard displacement in supplies. A garrison eats 4 kg a man a day and aircraft use supplies and petrol; a
   garrison with nothing loses 1.5% of its men a day, and the side is told ("Stores low").
 - **Merchant ships** lie at a base as a count by class (`merchants/`: a war's opening stock, or ships that arrive on
   a day). A task force formed there takes so many of a class, which become ships of their own (unnamed, hit and
@@ -114,7 +116,11 @@ a judgement (my call), not a figure from a source, and is a named constant in th
 
 - Ships detached from a task force take the share of its cargo they have the room for, and two forces that join
   put their cargoes together (`splitCargo` and `joinCargo` in `src/sim/logistics/supply.ts`). Before, a detached
-  ship left her cargo behind and a joining one lost hers.
+  ship left her cargo behind and a joining one lost hers. What went down with a ship is written off first, and a ship
+  called from another force to take one in tow brings what she carries.
+- What a force is about goes with the ships it is about when it is divided (`divideWork` in `convoy.ts`): a tow with
+  its two ships, a disabled ship's question or order with her. A tow whose ships are parted is cast off, and a
+  question about a ship running dry is dropped and put afresh. Tows go over when a force joins another.
 - A task force that has stopped for want of fuel, or a ship left to wait for oil, is sent an oiler or a tanker,
   loaded, from the nearest base that has one and 3,000 tons of oil, by whichever staff runs the side's convoys
   ("Convoys" under "Left to the staff"). She fuels its ships (oilers and tankers among them) to nine tenths of

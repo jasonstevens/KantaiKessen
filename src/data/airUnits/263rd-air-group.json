@@ -2,12 +2,12 @@
   "name": "263rd Air Group",
   "navy": "japan",
   "aircraft": "a6m5",
-  "count": 45,
+  "count": 67,
   "experience": "green",
   "base": "tinian",
-  "from": "1944-02-25",
+  "from": "1944-02-28",
   "sources": [
-    "Entered from memory of the unit's history, with no source open: UNSURE."
+    "Japanese Wikipedia, \"第二六三海軍航空隊\" (https://ja.wikipedia.org/wiki/第二六三海軍航空隊), read December 2026, which cites the Senshi Sosho volumes"
   ],
-  "notes": "UNSURE: the day, the strength and the base are from memory, the strength in round numbers and the base the one in the data nearest where the unit was; its crews' experience is judged."
+  "notes": "18 went to Tinian on 20 February 1944 and the main body, 49, to Guam at the end of the month. All are entered at Tinian. Experience is judged."
 }

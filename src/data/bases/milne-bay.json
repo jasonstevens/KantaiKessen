@@ -15,9 +15,37 @@
   "airfield": {
     "land": true,
     "seaplanes": true,
-    "landFrom": "1942-07-25"
+    "landFrom": "1942-07-25",
+    "fields": [
+      {
+        "name": "Gurney",
+        "navy": "australia",
+        "from": "1942-07-25",
+        "runways": 1,
+        "surface": "steelMat",
+        "fix": "estimated"
+      }
+    ]
   },
+  "guns": [
+    {
+      "battery": "40 mm Bofors",
+      "navy": "australia",
+      "gun": "rn-40mm-56-bofors",
+      "mounts": 8,
+      "barrels": 1,
+      "role": "antiAircraft",
+      "emplacement": "field",
+      "from": "1942-08-01",
+      "fix": "estimated"
+    }
+  ],
   "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
-  ]
+    "Position checked against Wikipedia, \"Battle of Milne Bay\" (https://en.wikipedia.org/wiki/Battle_of_Milne_Bay): -10.320, 150.480, 2 nautical miles away.",
+    "D. McCarthy, South-West Pacific Area: First Year (Australia in the War of 1939-1945, Army, vol. 5), chapter 5 (https://www.awm.gov.au/collection/C1417310): eight Bofors guns, and the strips.",
+    "Wikipedia, \"Gurney Airport\" (https://en.wikipedia.org/wiki/Gurney_Airport) and \"Battle of Milne Bay\".",
+    "Wikipedia, \"Naval Base Milne Bay\" (https://en.wikipedia.org/wiki/Naval_Base_Milne_Bay): the seaplane base of July 1943 and floating dock of February 1944.",
+    "Still from memory, with no source found: its seaplane station: UNSURE."
+  ],
+  "notes": "The guns' day is my estimate."
 }

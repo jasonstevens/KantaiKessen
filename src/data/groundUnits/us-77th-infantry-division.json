@@ -5,11 +5,12 @@
   "men": 14000,
   "stations": [
     {
-      "from": "1944-03-31",
+      "from": "1944-03-30",
       "base": "pearl-harbor"
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "US Army Center of Military History, Order of Battle of the United States Army Ground Forces in World War II: Pacific Theater of Operations (1959), 77th Infantry Division: at Oahu on 30 March 1944 (https://archive.org/details/OrderOfBattleUsArmyPtoWw2)"
+  ],
+  "notes": "Still unsourced: the strength, a round figure for a division of the time."
 }

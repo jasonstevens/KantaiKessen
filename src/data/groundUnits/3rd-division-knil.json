@@ -2,7 +2,7 @@
   "name": "3rd Division (KNIL)",
   "navy": "netherlands",
   "service": "army",
-  "men": 15000,
+  "men": 6250,
   "quality": 0.5,
   "stations": [
     {
@@ -11,7 +11,9 @@
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all.",
-    "Quality: a colonial or territorial formation, thinly trained and equipped, that broke up in the first months of 1942. The figure is a judgement, from memory: UNSURE."
-  ]
+    "War History Office, The Invasion of the Dutch East Indies (Senshi Sosho vol. 3, trans. W. Remmelink, Leiden 2015), its section on the allied forces in Java: about 25,000 of some 65,000 Dutch troops there belonged to regular units (https://library.oapen.org/handle/20.500.12657/32880)",
+    "L. Niehorster, World War II Armed Forces: Orders of Battle, its order of battle (http://www.niehorster.org/016_netherlands/41-12-08/03-afd.html)",
+    "Quality 0.5, on the basis set out in doc/data/sources.md (\"Troop quality\"): regular regiments, but under commands that were military districts of Java as much as divisions (Niehorster). UNSURE: a judgement."
+  ],
+  "notes": "Of the four infantry regiments on Java it had one regiment, the 6th. The 25,000 regulars are shared out by regiment, which is Claude's reckoning; the home guard and depots, about 40,000 more, are left out."
 }

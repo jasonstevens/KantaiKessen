@@ -2,14 +2,19 @@
   "name": "4th Defense Battalion",
   "navy": "unitedStates",
   "service": "marines",
-  "men": 900,
+  "men": 818,
   "stations": [
     {
       "from": "1941-12-08",
       "base": "pearl-harbor"
+    },
+    {
+      "from": "1942-03-29",
+      "base": "efate"
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
+    "History of US Marine Corps Operations in World War II, vol. I (1958), part II, chapter 1: table of defence battalion strengths just before the attack, p. 66 (https://www.ibiblio.org/hyperwar/USMC/I/USMC-I-II-1.html)",
+    "History of US Marine Corps Operations in World War II, vol. I (1958), part II, chapter 3: to Efate on 29 March 1942 (https://www.ibiblio.org/hyperwar/USMC/I/USMC-I-II-3.html)"
   ]
 }

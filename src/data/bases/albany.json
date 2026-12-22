@@ -16,8 +16,23 @@
     "land": true,
     "seaplanes": false
   },
-  "sources": [
-    "Entered from memory of the standard campaign histories and sailing directions, with no source open: UNSURE, the dates it changed hands and the day its strip opened most of all."
+  "guns": [
+    {
+      "battery": "Princess Royal Battery",
+      "navy": "australia",
+      "gun": "ba-6in-mark-vii",
+      "mounts": 2,
+      "barrels": 1,
+      "role": "coast",
+      "emplacement": "open",
+      "fix": "estimated"
+    }
   ],
-  "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water. Moved 250 metres to the nearest open water when the land mask was rebuilt from GSHHG's full-resolution coast (13 December 2026)."
+  "sources": [
+    "Position checked against Wikipedia, \"Albany, Western Australia\" (https://en.wikipedia.org/wiki/Albany,_Western_Australia): -35.023, 117.881, 3 nautical miles away.",
+    "Wikipedia, \"Coastal defences of Australia during World War II\" (https://en.wikipedia.org/wiki/Coastal_defences_of_Australia_during_World_War_II): its batteries and their guns, with no dates.",
+    "Wikipedia, \"Princess Royal Fortress\" (https://en.wikipedia.org/wiki/Princess_Royal_Fortress): its 6-inch guns, in place until 1956.",
+    "Still from memory, with no source found: the kind of port it was and its airfield: UNSURE."
+  ],
+  "notes": "Its charted position falls on land in the land mask, so ships lie 1 nautical miles off, at the nearest open water. Moved 250 metres to the nearest open water when the land mask was rebuilt from GSHHG's full-resolution coast (13 December 2026). Where no source gives a battery's day, one of old guns is entered as there when the war opened and one of new guns from the end of 1942, as my estimate. No count of its anti-aircraft guns was found."
 }

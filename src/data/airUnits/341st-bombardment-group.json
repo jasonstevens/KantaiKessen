@@ -1,0 +1,13 @@
+{
+  "name": "341st Bombardment Group",
+  "navy": "unitedStates",
+  "aircraft": "b-25c",
+  "count": 48,
+  "experience": "trained",
+  "base": "calcutta",
+  "from": "1942-12-30",
+  "sources": [
+    "M. Maurer, ed., Air Force Combat Units of World War II (1961), 341st Bombardment Group: Karachi 15 September 1942, Chakulia 30 December 1942; B-25s; China from January 1944 (https://archive.org/details/AirForceCombatUnitsOfWorldWarIi)"
+  ],
+  "notes": "Chakulia is by Calcutta. Still unsourced: the strength, a round figure. Experience is judged."
+}

@@ -190,146 +190,6 @@
       ]
     },
     {
-      "base": "takao",
-      "squadrons": [
-        {
-          "name": "Tainan Air Group",
-          "aircraft": "a6m2",
-          "count": 45,
-          "experience": "veteran"
-        },
-        {
-          "name": "3rd Air Group",
-          "aircraft": "a6m2",
-          "count": 45,
-          "experience": "veteran"
-        },
-        {
-          "name": "Takao Air Group",
-          "aircraft": "g4m1",
-          "count": 54,
-          "experience": "veteran"
-        },
-        {
-          "name": "Kanoya Air Group",
-          "aircraft": "g4m1",
-          "count": 27,
-          "experience": "veteran"
-        },
-        {
-          "name": "1st Air Group",
-          "aircraft": "g3m2",
-          "count": 36,
-          "experience": "veteran"
-        },
-        {
-          "name": "24th and 50th Sentai",
-          "aircraft": "ki-27b",
-          "count": 72,
-          "experience": "trained"
-        },
-        {
-          "name": "14th Sentai",
-          "aircraft": "ki-21-ii",
-          "count": 18,
-          "experience": "trained"
-        },
-        {
-          "name": "8th Sentai",
-          "aircraft": "ki-48-i",
-          "count": 27,
-          "experience": "trained"
-        }
-      ]
-    },
-    {
-      "base": "palau",
-      "squadrons": [
-        {
-          "name": "Toko Air Group",
-          "aircraft": "h6k4",
-          "count": 24,
-          "experience": "trained"
-        }
-      ]
-    },
-    {
-      "base": "saigon",
-      "squadrons": [
-        {
-          "name": "Genzan Air Group",
-          "aircraft": "g3m2",
-          "count": 36,
-          "experience": "veteran"
-        },
-        {
-          "name": "Mihoro Air Group",
-          "aircraft": "g3m2",
-          "count": 36,
-          "experience": "veteran"
-        },
-        {
-          "name": "Kanoya Air Group detachment",
-          "aircraft": "g4m1",
-          "count": 27,
-          "experience": "veteran"
-        },
-        {
-          "name": "22nd Air Flotilla fighter unit",
-          "aircraft": "a6m2",
-          "count": 25,
-          "experience": "veteran"
-        },
-        {
-          "name": "59th and 64th Sentai",
-          "aircraft": "ki-43-i",
-          "count": 60,
-          "experience": "trained"
-        },
-        {
-          "name": "1st, 11th and 77th Sentai",
-          "aircraft": "ki-27b",
-          "count": 100,
-          "experience": "trained"
-        },
-        {
-          "name": "12th, 60th and 98th Sentai",
-          "aircraft": "ki-21-ii",
-          "count": 100,
-          "experience": "trained"
-        },
-        {
-          "name": "75th and 90th Sentai",
-          "aircraft": "ki-48-i",
-          "count": 60,
-          "experience": "trained"
-        }
-      ]
-    },
-    {
-      "base": "kwajalein",
-      "squadrons": [
-        {
-          "name": "Chitose Air Group",
-          "aircraft": "g3m2",
-          "count": 36,
-          "experience": "trained"
-        },
-        {
-          "name": "Chitose Air Group fighters",
-          "aircraft": "a5m4",
-          "count": 18,
-          "experience": "trained"
-        },
-        {
-          "name": "Yokohama Air Group",
-          "aircraft": "h6k4",
-          "count": 24,
-          "experience": "trained"
-        }
-      ]
-    },
-    {
       "ship": "enterprise",
       "squadrons": [
         {
@@ -579,12 +439,188 @@
       ]
     },
     {
+      "base": "takao",
+      "squadrons": [
+        {
+          "name": "Tainan Air Group",
+          "aircraft": "a6m2",
+          "count": 54,
+          "experience": "veteran"
+        },
+        {
+          "name": "3rd Air Group",
+          "aircraft": "a6m2",
+          "count": 53,
+          "experience": "veteran"
+        },
+        {
+          "name": "Takao Air Group",
+          "aircraft": "g4m1",
+          "count": 72,
+          "experience": "veteran"
+        },
+        {
+          "name": "Kanoya Air Group",
+          "aircraft": "g4m1",
+          "count": 36,
+          "experience": "veteran"
+        },
+        {
+          "name": "1st Air Group",
+          "aircraft": "g3m2",
+          "count": 48,
+          "experience": "veteran"
+        },
+        {
+          "name": "Toko Air Group detachment",
+          "aircraft": "h6k4",
+          "count": 6,
+          "experience": "trained"
+        },
+        {
+          "name": "24th and 50th Sentai",
+          "aircraft": "ki-27b",
+          "count": 72,
+          "experience": "trained"
+        },
+        {
+          "name": "14th Sentai",
+          "aircraft": "ki-21-ii",
+          "count": 18,
+          "experience": "trained"
+        },
+        {
+          "name": "8th Sentai",
+          "aircraft": "ki-48-i",
+          "count": 27,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "palau",
+      "squadrons": [
+        {
+          "name": "Toko Air Group",
+          "aircraft": "h6k4",
+          "count": 18,
+          "experience": "trained"
+        },
+        {
+          "name": "Palau fighter detachment",
+          "aircraft": "a5m4",
+          "count": 13,
+          "experience": "trained"
+        },
+        {
+          "name": "16th Air Group",
+          "aircraft": "e13a1",
+          "count": 8,
+          "experience": "trained"
+        },
+        {
+          "name": "16th Air Group observation seaplanes",
+          "aircraft": "f1m2",
+          "count": 4,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "saigon",
+      "squadrons": [
+        {
+          "name": "Genzan Air Group",
+          "aircraft": "g3m2",
+          "count": 48,
+          "experience": "veteran"
+        },
+        {
+          "name": "Mihoro Air Group",
+          "aircraft": "g3m2",
+          "count": 48,
+          "experience": "veteran"
+        },
+        {
+          "name": "Kanoya Air Group detachment",
+          "aircraft": "g4m1",
+          "count": 36,
+          "experience": "veteran"
+        },
+        {
+          "name": "22nd Air Flotilla fighter unit",
+          "aircraft": "a6m2",
+          "count": 25,
+          "experience": "veteran"
+        },
+        {
+          "name": "22nd Air Flotilla fighter unit (Type 96)",
+          "aircraft": "a5m4",
+          "count": 11,
+          "experience": "veteran"
+        },
+        {
+          "name": "59th and 64th Sentai",
+          "aircraft": "ki-43-i",
+          "count": 59,
+          "experience": "trained"
+        },
+        {
+          "name": "1st, 11th and 77th Sentai",
+          "aircraft": "ki-27b",
+          "count": 117,
+          "experience": "trained"
+        },
+        {
+          "name": "12th, 60th, 62nd and 98th Sentai",
+          "aircraft": "ki-21-ii",
+          "count": 124,
+          "experience": "trained"
+        },
+        {
+          "name": "75th and 90th Sentai",
+          "aircraft": "ki-48-i",
+          "count": 55,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "kwajalein",
+      "squadrons": [
+        {
+          "name": "Chitose Air Group",
+          "aircraft": "g3m2",
+          "count": 36,
+          "experience": "trained"
+        },
+        {
+          "name": "Chitose Air Group fighters",
+          "aircraft": "a5m4",
+          "count": 24,
+          "experience": "trained"
+        },
+        {
+          "name": "19th Air Group",
+          "aircraft": "e13a1",
+          "count": 6,
+          "experience": "trained"
+        },
+        {
+          "name": "19th Air Group observation seaplanes",
+          "aircraft": "f1m2",
+          "count": 6,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
       "base": "manila",
       "squadrons": [
         {
           "name": "19th Bombardment Group",
           "aircraft": "b-17d",
-          "count": 35,
+          "count": 19,
           "experience": "trained"
         },
         {
@@ -602,7 +638,7 @@
         {
           "name": "Patrol Wing 10",
           "aircraft": "pby-5",
-          "count": 28,
+          "count": 32,
           "experience": "trained"
         }
       ]
@@ -656,27 +692,27 @@
       "base": "singapore",
       "squadrons": [
         {
-          "name": "Nos. 21, 243, 453 and 488 Squadrons",
+          "name": "Nos. 243, 453 and 488 Squadrons",
           "aircraft": "buffalo-i",
-          "count": 60,
+          "count": 48,
           "experience": "green"
         },
         {
-          "name": "Nos. 27, 34, 60 and 62 Squadrons",
+          "name": "No. 34 Squadron",
           "aircraft": "blenheim-iv",
-          "count": 47,
+          "count": 16,
           "experience": "trained"
         },
         {
-          "name": "Nos. 1 and 8 Squadrons RAAF",
+          "name": "No. 8 Squadron RAAF detachment",
           "aircraft": "hudson",
-          "count": 24,
+          "count": 4,
           "experience": "trained"
         },
         {
-          "name": "Nos. 36 and 100 Squadrons",
+          "name": "No. 100 Squadron detachment",
           "aircraft": "vildebeest",
-          "count": 24,
+          "count": 6,
           "experience": "trained"
         },
         {
@@ -693,7 +729,7 @@
         {
           "name": "RAF Kai Tak",
           "aircraft": "vildebeest",
-          "count": 3,
+          "count": 4,
           "experience": "trained"
         }
       ]
@@ -702,15 +738,21 @@
       "base": "surabaya",
       "squadrons": [
         {
-          "name": "ML-KNIL bomber groups, east Java",
+          "name": "Vl.G.II",
           "aircraft": "martin-139wh",
-          "count": 40,
+          "count": 22,
           "experience": "trained"
         },
         {
-          "name": "MLD flying boat groups",
+          "name": "3-Vl.G.IV",
+          "aircraft": "buffalo-i",
+          "count": 16,
+          "experience": "trained"
+        },
+        {
+          "name": "GVT-2, GVT-3 and GVT-6, with the reserve",
           "aircraft": "do-24k",
-          "count": 20,
+          "count": 19,
           "experience": "trained"
         }
       ]
@@ -719,21 +761,27 @@
       "base": "batavia",
       "squadrons": [
         {
-          "name": "ML-KNIL bomber groups, west Java",
+          "name": "Vl.G.III",
           "aircraft": "martin-139wh",
-          "count": 40,
+          "count": 26,
           "experience": "trained"
         },
         {
-          "name": "ML-KNIL fighter squadrons",
+          "name": "2-Vl.G.V",
           "aircraft": "buffalo-i",
-          "count": 30,
+          "count": 12,
           "experience": "trained"
         },
         {
-          "name": "MLD flying boat groups, west Java",
+          "name": "GVT-16",
+          "aircraft": "pby-5",
+          "count": 3,
+          "experience": "trained"
+        },
+        {
+          "name": "GVT-1 and GVT-4",
           "aircraft": "do-24k",
-          "count": 14,
+          "count": 6,
           "experience": "trained"
         }
       ]
@@ -742,9 +790,9 @@
       "base": "darwin",
       "squadrons": [
         {
-          "name": "No. 13 Squadron RAAF",
+          "name": "Nos. 2 and 13 Squadrons RAAF",
           "aircraft": "hudson",
-          "count": 12,
+          "count": 14,
           "experience": "trained"
         }
       ]
@@ -766,6 +814,349 @@
         {
           "name": "Nos. 11 and 20 Squadrons RAAF",
           "aircraft": "pby-5",
+          "count": 12,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "maloelap",
+      "squadrons": [
+        {
+          "name": "Chitose Air Group fighters, Taroa detachment",
+          "aircraft": "a5m4",
+          "count": 12,
+          "experience": "trained"
+        },
+        {
+          "name": "Yokohama Air Group",
+          "aircraft": "h6k4",
+          "count": 16,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "jaluit",
+      "squadrons": [
+        {
+          "name": "Yokohama Air Group detachment",
+          "aircraft": "h6k4",
+          "count": 8,
+          "experience": "trained"
+        },
+        {
+          "name": "19th Air Group detachment",
+          "aircraft": "e13a1",
+          "count": 2,
+          "experience": "trained"
+        },
+        {
+          "name": "19th Air Group detachment, observation seaplanes",
+          "aircraft": "f1m2",
+          "count": 4,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "truk",
+      "squadrons": [
+        {
+          "name": "17th Air Group",
+          "aircraft": "e13a1",
+          "count": 2,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "saipan",
+      "squadrons": [
+        {
+          "name": "18th Air Group",
+          "aircraft": "e7k2",
+          "count": 6,
+          "experience": "trained"
+        },
+        {
+          "name": "18th Air Group observation seaplanes",
+          "aircraft": "f1m2",
+          "count": 6,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "ominato",
+      "squadrons": [
+        {
+          "name": "Chichijima Air Group",
+          "aircraft": "e13a1",
+          "count": 6,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "yokosuka",
+      "squadrons": [
+        {
+          "name": "5th Sentai",
+          "aircraft": "ki-27b",
+          "count": 25,
+          "experience": "trained"
+        },
+        {
+          "name": "144th Sentai",
+          "aircraft": "ki-27b",
+          "count": 19,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "cagayan",
+      "squadrons": [
+        {
+          "name": "19th Bombardment Group, Del Monte detachment",
+          "aircraft": "b-17d",
+          "count": 16,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "penang",
+      "squadrons": [
+        {
+          "name": "No. 21 Squadron RAAF",
+          "aircraft": "buffalo-i",
+          "count": 12,
+          "experience": "green"
+        },
+        {
+          "name": "Nos. 27 and 62 Squadrons",
+          "aircraft": "blenheim-iv",
+          "count": 23,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "kota-bharu",
+      "squadrons": [
+        {
+          "name": "No. 1 Squadron RAAF",
+          "aircraft": "hudson",
+          "count": 12,
+          "experience": "trained"
+        },
+        {
+          "name": "Nos. 36 and 100 Squadrons",
+          "aircraft": "vildebeest",
+          "count": 12,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "kuantan",
+      "squadrons": [
+        {
+          "name": "No. 60 Squadron",
+          "aircraft": "blenheim-iv",
+          "count": 8,
+          "experience": "trained"
+        },
+        {
+          "name": "No. 8 Squadron RAAF",
+          "aircraft": "hudson",
+          "count": 8,
+          "experience": "trained"
+        },
+        {
+          "name": "No. 36 Squadron detachment",
+          "aircraft": "vildebeest",
+          "count": 6,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "rangoon",
+      "squadrons": [
+        {
+          "name": "American Volunteer Group",
+          "aircraft": "p-40b",
+          "count": 60,
+          "experience": "trained"
+        },
+        {
+          "name": "No. 67 Squadron",
+          "aircraft": "buffalo-i",
+          "count": 16,
+          "experience": "green"
+        },
+        {
+          "name": "No. 60 Squadron detachment, Burma",
+          "aircraft": "blenheim-iv",
+          "count": 4,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "colombo",
+      "squadrons": [
+        {
+          "name": "No. 205 Squadron detachment, Ceylon",
+          "aircraft": "pby-5",
+          "count": 2,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "pontianak",
+      "squadrons": [
+        {
+          "name": "2-Vl.G.I",
+          "aircraft": "martin-139wh",
+          "count": 11,
+          "experience": "trained"
+        },
+        {
+          "name": "Fighter detachment, Singkawang II",
+          "aircraft": "buffalo-i",
+          "count": 5,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "balikpapan",
+      "squadrons": [
+        {
+          "name": "1-Vl.G.I",
+          "aircraft": "martin-139wh",
+          "count": 11,
+          "experience": "trained"
+        },
+        {
+          "name": "Fighter detachment, Samarinda II",
+          "aircraft": "buffalo-i",
+          "count": 8,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "ambon",
+      "squadrons": [
+        {
+          "name": "Fighter detachment, Ambon",
+          "aircraft": "buffalo-i",
+          "count": 3,
+          "experience": "trained"
+        },
+        {
+          "name": "GVT-17",
+          "aircraft": "pby-5",
+          "count": 3,
+          "experience": "trained"
+        },
+        {
+          "name": "No. 13 Squadron RAAF detachment",
+          "aircraft": "hudson",
+          "count": 6,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "menado",
+      "squadrons": [
+        {
+          "name": "GVT-5",
+          "aircraft": "do-24k",
+          "count": 3,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "tarakan",
+      "squadrons": [
+        {
+          "name": "GVT-7 and GVT-8",
+          "aircraft": "do-24k",
+          "count": 6,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "koepang",
+      "squadrons": [
+        {
+          "name": "No. 2 Squadron RAAF detachment",
+          "aircraft": "hudson",
+          "count": 4,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "fremantle",
+      "squadrons": [
+        {
+          "name": "No. 14 Squadron RAAF",
+          "aircraft": "hudson",
+          "count": 12,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "sydney",
+      "squadrons": [
+        {
+          "name": "No. 6 Squadron RAAF",
+          "aircraft": "hudson",
+          "count": 10,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "brisbane",
+      "squadrons": [
+        {
+          "name": "No. 23 Squadron RAAF",
+          "aircraft": "hudson",
+          "count": 3,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "auckland",
+      "squadrons": [
+        {
+          "name": "No. 1 Squadron RNZAF",
+          "aircraft": "hudson",
+          "count": 8,
+          "experience": "trained"
+        }
+      ]
+    },
+    {
+      "base": "wellington",
+      "squadrons": [
+        {
+          "name": "No. 2 Squadron RNZAF",
+          "aircraft": "hudson",
           "count": 8,
           "experience": "trained"
         }
@@ -790,8 +1181,15 @@
     }
   ],
   "sources": [
-    "Air groups and their strengths as remembered from the orders of battle in S. E. Morison, History of United States Naval Operations in World War II, vols. 3 and 4; J. B. Lundstrom, The First Team (1984); C. Shores, B. Cull and Y. Izawa, Bloody Shambles (1992-93); and J. Parshall and A. Tully, Shattered Sword (2005). Not held against the books in this session.",
+    "Japan's land-based and flying boat groups, aircraft on hand: L. Niehorster, World War II Armed Forces: Orders of Battle, the 21st, 22nd, 23rd and 24th Air Flotillas and the 3rd to 6th Base Forces' seaplanes, December 1941 (http://www.niehorster.org/014_japan/41-12-08_navy/fleet_11/11-air-fleet_naf-21.html)",
+    "Japan's army sentai, operational aircraft: L. Niehorster, World War II Armed Forces: Orders of Battle, the 3rd and 5th Air Divisions and home air defence, December 1941 (http://www.niehorster.org/014_japan/41-12-08_army/southern/army_southern_air.html)",
+    "Japan's carriers: L. Niehorster, World War II Armed Forces: Orders of Battle, the 1st Air Fleet before the raid (http://www.niehorster.org/014_japan/41-12-08_navy/fleet_1a/01-air-fleet.html); less the 29 aircraft lost over Pearl Harbor (Wikipedia, \"Attack on Pearl Harbor\" (https://en.wikipedia.org/wiki/Attack_on_Pearl_Harbor), read December 2026).",
+    "The Philippines: L. Morton, The Fall of the Philippines (US Army in World War II, 1953), ch. 3, table 3 and p. 48 (https://www.ibiblio.org/hyperwar/USA/USA-P-PI/USA-P-PI-3.html); W. F. Craven and J. L. Cate, eds., The Army Air Forces in World War II, vol. I, ch. 6 (https://www.ibiblio.org/hyperwar/AAF/I/AAF-I-6.html): two squadrons of B-17s at Del Monte.",
+    "Wake and Lexington: History of US Marine Corps Operations in World War II, vol. I (1958), part III, chapter 1: VMF-211's twelve F4F-3s, seven destroyed and one damaged on the ground on 8 December (https://www.ibiblio.org/hyperwar/USMC/I/USMC-I-III-1.html); History of US Marine Corps Operations in World War II, vol. I (1958), part II, chapter 1: VMSB-231's eighteen SB2U-3s aboard Lexington (https://www.ibiblio.org/hyperwar/USMC/I/USMC-I-II-1.html).",
+    "Malaya, Burma, Ceylon and Hong Kong, first-line aircraft: R. Brooke-Popham, despatch on operations in the Far East, Supplement to the London Gazette, 22 January 1948, appendix J, p. 574 (https://www.thegazette.co.uk/London/issue/38183). The American Volunteer Group: L. Niehorster, World War II Armed Forces: Orders of Battle, Burma Command (http://www.niehorster.org/017_britain/41-12-08/_burma-command.htm).",
+    "The Netherlands East Indies: L. Niehorster, World War II Armed Forces: Orders of Battle, the ML-KNIL and MLD in December 1941 (http://www.niehorster.org/016_netherlands/41-12-08/).",
+    "Australia and New Zealand: L. Niehorster, World War II Armed Forces: Orders of Battle, the RAAF and RNZAF, December 1941 (http://www.niehorster.org/017_britain/41-12-08/australia/).",
     "Balboa's fighters: the 16th Pursuit Group at Albrook Field in December 1941, 20 serviceable P-40Cs (entered as P-40Bs, the nearest type in the data) and 10 new P-40Es, as given by Wikipedia, \"1st Special Operations Wing\" (https://en.wikipedia.org/wiki/1st_Special_Operations_Wing) and History of War, \"16th Fighter Group\" (https://www.historyofwar.org/air/units/USAAF/16th_Fighter_Group.html). The 53rd Pursuit Group sent that month, and the bombers, are left out: their strengths are not on record in what was read."
   ],
-  "notes": "The carriers' groups as they stood after the Pearl Harbor raid's losses; Hawaii's as they stood after it; Wake's after the raid at noon on the 8th, two minutes before the instant; the Philippines' before the raid on Clark Field, twelve and a half hours later. Squadrons of carriers outside the theatre are as they were when each arrived. UNSURE: every strength is from memory, and experience is judged. A group is at the base in the data nearest where it was: Formosa's at Takao, southern Indochina's at Saigon, Malaya's at Singapore, Luzon's (and the B-17s at Del Monte) at Manila, the Marshalls' at Kwajalein. Army air forces of Japan are not in; nor are types the data has no file for (P-36, Wirraway, CW-21, A-20, B-18). Each cruiser and battleship flies the floatplanes her class carried, which aren't listed here. The army's 3rd Air Division (for Malaya, in southern Indochina) and 5th Air Division (for the Philippines, on Formosa) are in as groups of regiments with round numbers, at Saigon and Takao: UNSURE, from memory of the official histories' orders of battle; their light bombers of other types (Ki-30, Ki-51) and reconnaissance aircraft are left out."
+  "notes": "The carriers' groups as they stood after the Pearl Harbor raid's losses; Hawaii's as they stood after it; Wake's after the raid at noon on the 8th, two minutes before the instant; the Philippines' before the raid on Clark Field, twelve and a half hours later. Squadrons of carriers outside the theatre are as they were when each arrived. Still unsourced, from memory: how Japan's 29 losses fell by carrier and type; the groups of Ryujo, Zuiho and Hosho; the American carriers' squadrons but VMSB-231; the British carriers'; Hawaii's counts (fewer than 80 army aircraft of 231 were fit after the raid); VP-21 at Midway. Experience is judged. A group is at the base in the data nearest where it was: Formosa's at Takao, southern Indochina's at Saigon, Alor Star's and Sungei Patani's at Penang, Gong Kedah's at Kota Bharu, Toungoo's at Rangoon, Luzon's at Manila, Del Monte's at Cagayan, Singkawang's at Pontianak, the flying boats of Sambas at Batavia, Samarinda's at Balikpapan, Ternate's at Menado, Roi's at Kwajalein, Pearce's at Fremantle. The Dutch squadrons that went to Singapore as the war began are on Java. GVT-2 at Sorong is entered at Surabaya, as the data's Sorong takes no seaplanes yet. Blenheim Is are entered as Blenheim IVs. Types the data has no file for are left out: P-26, P-35 (52 in the Philippines), P-36, B-18, A-20, Wirraway, Hawk 75, CW-21, Ki-15, Ki-30, Ki-46, Ki-51. Each cruiser and battleship flies the floatplanes her class carried, which aren't listed here."
 }

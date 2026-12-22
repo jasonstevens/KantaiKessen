@@ -6,7 +6,7 @@ import type { GameData } from '../sim/data/schema.ts'
 import { STATE_FORMAT, type SimState, type World } from '../sim/state.ts'
 import { advance, tickSeconds } from '../sim/step.ts'
 import type { Side } from '../sim/unit/taskForce.ts'
-import { buildView, messageView } from '../sim/view.ts'
+import { type SideView, buildView, messageView } from '../sim/view.ts'
 import { createWar } from '../sim/war/scenario.ts'
 import { createLandMask } from '../sim/world/landMask.ts'
 import { isOpenSea } from '../sim/world/pathfinding.ts'
@@ -15,6 +15,7 @@ import { autosaveDue } from './autosave.ts'
 import { type Answer, COMPRESSIONS, type FromWorker, type ToWorker, type WhatIfChoice } from './protocol.ts'
 import { OTHER_VERSION, SaveFileError, checkWar, readSaveFile, saveFileName, writeSaveFile } from './saveFile.ts'
 import { type SavedWar, addSave, fileTitle, openDatabase, readSave, storageReason, writeAutosave, writeSave } from './saves.ts'
+import { WAR_STOPPED, stopOnError } from './stopOnError.ts'
 
 /** The what-ifs a war can be started with, in name order, each with its ships in the order they arrive. */
 export function whatIfChoices(data: GameData): WhatIfChoice[] {
@@ -56,6 +57,12 @@ let since = { warTime: 0, at: 0 }
 let warName: string | undefined
 /** The player has been told that autosaves are failing, and none has been stored since. */
 let toldFailed = false
+/** An error in the simulation stops the war it happened in: it may be half way through a tick. */
+const guard = stopOnError(() => {
+  paused = true
+  owedSeconds = 0
+  post({ type: 'warStopped' })
+})
 
 /**
  * Advances the war, stopping on the tick something happens that the player's settings pause or slow the clock for,
@@ -95,9 +102,9 @@ function settled(): void {
   since = { warTime: state?.time ?? 0, at: performance.now() }
 }
 
-/** Saves the war on its own account. A failure is told once, stops nothing, and leaves the earlier saves as they were. */
+/** Saves the war on its own account, unless it stopped on an error: its autosaves are from before it. A failure is told once, stops nothing, and leaves the earlier saves as they were. */
 async function autosave(): Promise<void> {
-  if (!state || !changed || !autosaveOn) return
+  if (!state || !changed || !autosaveOn || guard.stopped) return
   const war: SavedWar = { state, side, of: warName }
   // Now, not once it is written, so what happens meanwhile still counts as a change.
   settled()
@@ -114,6 +121,7 @@ async function autosave(): Promise<void> {
 /** The war in progress, for what can't be done without one. */
 function warNow(): SavedWar {
   if (!state) throw new Error('There is no war in progress.')
+  if (guard.stopped) throw new Error(WAR_STOPPED)
   return { state, side }
 }
 
@@ -157,10 +165,14 @@ async function savedGame(name: string): Promise<NonNullable<Awaited<ReturnType<t
 async function load(name: string): Promise<undefined> {
   const save = await savedGame(name)
   if (save.state.format !== STATE_FORMAT) throw new Error(OTHER_VERSION)
+  // Only once the save is read, as an autosave may let go of the oldest, which may be the one asked for. The clock
+  // is stopped, so nothing happens in the war after it is kept.
+  paused = true
+  await autosave()
+  guard.clear()
   state = save.state
   side = save.summary.side
   warName = save.summary.autosave ? save.summary.autosave.of : name
-  paused = true
   owedSeconds = 0
   settled()
   postView()
@@ -192,7 +204,20 @@ async function loadFile(file: Blob): Promise<Answer> {
 }
 
 function postView(): void {
-  if (state && world) post({ type: 'view', view: buildView(state, world, side, watch), paused, compression })
+  if (!state || !world) return
+  const of = { state, world }
+  const view = guard.attempt(() => buildView(of.state, of.world, side, watch)) ?? lastLook(of.state, of.world)
+  if (view) post({ type: 'view', view, paused, compression, stopped: guard.stopped })
+}
+
+/** What can still be shown of a war that has stopped, if anything can. */
+function lastLook(state: SimState, world: World): SideView | undefined {
+  try {
+    return buildView(state, world, side, watch)
+  } catch {
+    // The page keeps the last view it had.
+    return undefined
+  }
 }
 
 self.onmessage = (event: MessageEvent<ToWorker>) => {
@@ -210,14 +235,22 @@ self.onmessage = (event: MessageEvent<ToWorker>) => {
       return
     case 'command': {
       if (!state || !world) return
-      const result = applyCommand(state, world, side, message.command)
+      const war = { state, world }
+      const result = guard.stopped ? { ok: false as const, reason: WAR_STOPPED } : guard.attempt(() => applyCommand(war.state, war.world, side, message.command))
+      if (!result) break
       if (!result.ok) post({ type: 'refused', reason: result.reason })
       else if (result.warning !== undefined) post({ type: 'warned', reason: result.warning })
       if (result.ok) changed = true
       break
     }
     case 'init':
-      world = { mask: createLandMask(new Uint8Array(message.mask), new Uint8Array(message.fineMask)), data: bundledData() }
+      try {
+        world = { mask: createLandMask(new Uint8Array(message.mask), new Uint8Array(message.fineMask)), data: bundledData() }
+      } catch (error) {
+        console.error('The game could not be made ready:', error)
+        post({ type: 'notReady' })
+        return
+      }
       post({
         type: 'scenarios',
         scenarios: Object.entries(world.data.scenarios).map(([id, scenario]) => ({ id, name: scenario.name, startTime: scenarioStart(scenario) })),
@@ -234,9 +267,20 @@ self.onmessage = (event: MessageEvent<ToWorker>) => {
     case 'loadFile':
       void answer(message.requestId, () => loadFile(message.file))
       return
-    case 'new':
+    case 'new': {
       if (!world) return
-      state = createWar(world, message.scenario, message.seed, message.whatIfs)
+      let opened: SimState
+      try {
+        opened = createWar(world, message.scenario, message.seed, message.whatIfs)
+      } catch (error) {
+        console.error('The new war could not be opened:', error)
+        post({ type: 'newWarFailed' })
+        return
+      }
+      // The war in progress is handed over to be stored before another takes its place, and nothing changes it after.
+      void autosave()
+      guard.clear()
+      state = opened
       side = message.side
       state.human = side
       warName = undefined
@@ -244,6 +288,7 @@ self.onmessage = (event: MessageEvent<ToWorker>) => {
       owedSeconds = 0
       settled()
       break
+    }
     case 'save':
       void answer(message.requestId, () => saveAs(message.name))
       return
@@ -254,7 +299,8 @@ self.onmessage = (event: MessageEvent<ToWorker>) => {
       void answer(message.requestId, () => warFile(message.name))
       return
     case 'time':
-      if (message.paused !== undefined) paused = message.paused
+      if (guard.stopped && message.paused === false) post({ type: 'refused', reason: WAR_STOPPED })
+      else if (message.paused !== undefined) paused = message.paused
       if (message.compression !== undefined && COMPRESSIONS.includes(message.compression)) compression = message.compression
       break
     case 'watch':
@@ -283,7 +329,7 @@ function frame(): void {
   }
   owedSeconds += elapsed * compression
   if (owedSeconds < tickSeconds(state)) return
-  run()
   changed = true
+  guard.attempt(run)
   postView()
 }

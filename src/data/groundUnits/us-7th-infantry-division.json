@@ -7,9 +7,14 @@
     {
       "from": "1941-12-08",
       "base": "san-francisco"
+    },
+    {
+      "from": "1943-09-15",
+      "base": "pearl-harbor"
     }
   ],
   "sources": [
-    "Entered from memory of the standard campaign histories, with no source open: UNSURE, its strength and the days it moved most of all."
-  ]
+    "US Army Center of Military History, Order of Battle of the United States Army Ground Forces in World War II: Pacific Theater of Operations (1959), 7th Infantry Division: at Fort Ord, California; Attu in May 1943; Hawaii on 15 September 1943 (https://archive.org/details/OrderOfBattleUsArmyPtoWw2)"
+  ],
+  "notes": "Still unsourced: the strength, a round figure for a division of the time."
 }

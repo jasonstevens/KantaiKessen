@@ -1,0 +1,13 @@
+{
+  "name": "Misawa Air Group, as formed",
+  "navy": "japan",
+  "aircraft": "g4m1",
+  "count": 27,
+  "experience": "green",
+  "base": "yokosuka",
+  "from": "1942-04-01",
+  "sources": [
+    "Japanese Wikipedia, \"三沢海軍航空隊\" (https://ja.wikipedia.org/wiki/三沢海軍航空隊), read December 2026, which cites the Senshi Sosho volumes: formed 10 February 1942 at Kisarazu, 27 authorised on 1 April"
+  ],
+  "notes": "For wars begun in December 1941. More of its men were new than in the older groups. Experience is judged."
+}
