@@ -322,9 +322,9 @@ export const shipSchema = z.strictObject({
   whatIf: id.optional(),
   /**
    * For a carrier, the squadrons she brought into the theatre when she joined it: what she flies on arrival, in
-   * place of a group made up from her navy's newest carrier types.
+   * place of a group made up from her navy's newest carrier types. None at all (`[]`) for one that only ferried aircraft.
    */
-  airGroup: z.array(z.strictObject({ name: z.string().min(1), aircraft: id, count: z.number().int().positive(), experience: z.enum(EXPERIENCE) })).min(1).optional(),
+  airGroup: z.array(z.strictObject({ name: z.string().min(1), aircraft: id, count: z.number().int().positive(), experience: z.enum(EXPERIENCE) })).optional(),
   /**
    * The classes she could be rebuilt as, in date order: each open from a day, taking so many days, at the yards
    * named, and under a new name where she took one (`doc/simulation/logistics.md`, "Rebuilds as an order").

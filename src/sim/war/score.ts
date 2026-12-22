@@ -94,6 +94,8 @@ export function historyAt(data: GameData, startTime: number, time: number): Reco
   for (const [id, ship] of Object.entries(data.ships)) {
     // A ship of a what-if has no fate in this war's history to score against.
     if (ship.whatIf !== undefined || !LOST.has(ship.fate.kind) || ship.fate.date === undefined) continue
+    // Lost after she had left for another sea, she is no loss of this war.
+    if (ship.leaves !== undefined && ship.fate.date > ship.leaves) continue
     const when = timeOfDate(ship.fate.date)
     // As she was the day she was lost: Chitose, converted by then, is a light carrier, whatever this war has made of her.
     const type = data.classes[classInHistory(data, id, when) ?? '']?.type
