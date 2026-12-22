@@ -658,7 +658,7 @@ function landTile(polygons: readonly (readonly number[])[][], box: Box, level: C
       const closed: [number, number][] = []
       for (let index = 0; index + 1 < flat.length; index += 2) closed.push([flat[index] as number, flat[index + 1] as number])
       if (closed[0]) closed.push(closed[0])
-      rings.push(closed)
+      rings.push(wound(closed, rings.length === 0))
       if (coastFromRings) coastOfRing(flat, box, coast)
     }
     fill.push(rings)
@@ -738,9 +738,23 @@ function points(flat: number[], close: boolean): [number, number][] {
   return list
 }
 
-function toPiece(shapes: LandShapes): LandPiece {
+/**
+ * A closed ring wound clockwise, or the other way for a lake's: d3-geo fills the side of a ring to its right. Rounding
+ * its points to a grid turns a sliver of an island over now and then, and the whole globe but that island is then land.
+ */
+function wound(ring: [number, number][], clockwise: boolean): [number, number][] {
+  let doubled = 0
+  for (let index = 1; index < ring.length; index++) {
+    const [x1, y1] = ring[index - 1] as [number, number]
+    const [x2, y2] = ring[index] as [number, number]
+    doubled += (x2 - x1) * (y2 + y1)
+  }
+  return doubled !== 0 && doubled > 0 !== clockwise ? ring.reverse() : ring
+}
+
+export function toPiece(shapes: LandShapes): LandPiece {
   return {
-    fill: { type: 'MultiPolygon', coordinates: shapes.polygons.map(rings => rings.map(ring => points(ring, true))) },
+    fill: { type: 'MultiPolygon', coordinates: shapes.polygons.map(rings => rings.map((ring, index) => wound(points(ring, true), index === 0))) },
     coast: { type: 'MultiLineString', coordinates: shapes.coastlines.map(line => points(line, false)) },
   }
 }
