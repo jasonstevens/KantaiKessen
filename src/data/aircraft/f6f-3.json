@@ -8,10 +8,10 @@
     "f4f-4"
   ],
   "crew": 1,
-  "cruiseKnots": 168,
-  "maxKnots": 327,
-  "rangeNmi": 945,
-  "radiusNmi": 330,
+  "cruiseKnots": 139,
+  "maxKnots": 324,
+  "rangeNmi": 830,
+  "radiusNmi": 335,
   "fixedGuns": [
     {
       "calibreMm": 12.7,
@@ -21,9 +21,10 @@
   "flexibleGuns": 0,
   "armour": true,
   "selfSealingTanks": true,
-  "airCombat": 9,
+  "airCombat": 8.0,
   "sources": [
-    "Figures as remembered from G. Swanborough and P. M. Bowers, United States Navy Aircraft since 1911 and United States Military Aircraft since 1909; not held against the book in this session."
+    "US Navy, Bureau of Aeronautics, F6F-3 Airplane Characteristics and Performance, 1 October 1945: web.archive.org/web/2016id_/http://www.alternatewars.com/SAC/F6F-3_Hellcat_ACP_-_1_October_1945.pdf",
+    "Wikipedia, \"Grumman F6F Hellcat\", revision 1390587462, weight, wing and engine."
   ],
-  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't. \"from\" is when it reached units in this theatre, to the month, also from memory."
+  "notes": "UNSURE, still from memory: the day it entered service. Radius: printed in the source for this load, one drop tank (120 without). \"airCombat\" is worked out by the formula in doc/data/sources.md."
 }

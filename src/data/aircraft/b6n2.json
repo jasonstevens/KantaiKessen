@@ -10,8 +10,8 @@
   "crew": 3,
   "cruiseKnots": 180,
   "maxKnots": 260,
-  "rangeNmi": 945,
-  "radiusNmi": 400,
+  "rangeNmi": 943,
+  "radiusNmi": 380,
   "bombs": {
     "kg": 800,
     "count": 1
@@ -23,7 +23,8 @@
   "selfSealingTanks": false,
   "airCombat": 0,
   "sources": [
-    "Figures as remembered from R. J. Francillon, Japanese Aircraft of the Pacific War (1970); not held against the book in this session."
+    "J. P. J. Matsuura, \"B6N\", Imperial Japanese Navy aircraft pages, technical data (credited there to R. J. Francillon, Japanese Aircraft of the Pacific War, 1979): combinedfleet.com/ijna/b6n.htm",
+    "Technical Air Intelligence Center, TAIC Manual No. 1, Japanese Aircraft Performance and Characteristics (1944-45), sheets 302B (Jill 12): archive.org, item \"japanese-aircraft-performance-characteristics-taic-manual\"."
   ],
-  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't. \"from\" is when it reached units in this theatre, to the month, also from memory."
+  "notes": "UNSURE, still from memory: the day it entered service. Radius: a quarter of its range with its load (1,512 at 123 knots with a torpedo and full tanks, TAIC)."
 }

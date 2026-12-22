@@ -8,12 +8,12 @@
     "f4u-1"
   ],
   "crew": 1,
-  "cruiseKnots": 182,
-  "maxKnots": 369,
-  "rangeNmi": 880,
-  "radiusNmi": 340,
+  "cruiseKnots": 158,
+  "maxKnots": 344,
+  "rangeNmi": 852,
+  "radiusNmi": 330,
   "bombs": {
-    "kg": 454,
+    "kg": 227,
     "count": 2
   },
   "fixedGuns": [
@@ -25,9 +25,10 @@
   "flexibleGuns": 0,
   "armour": true,
   "selfSealingTanks": true,
-  "airCombat": 9,
+  "airCombat": 9.0,
   "sources": [
-    "Figures as remembered from G. Swanborough and P. M. Bowers, United States Navy Aircraft since 1911 and United States Military Aircraft since 1909; not held against the book in this session."
+    "US Navy, Bureau of Aeronautics, F4U-1D Airplane Characteristics and Performance, 1 August 1945: wwiiaircraftperformance.org/f4u/f4u-1d-acp.pdf",
+    "Office of Naval Intelligence, Naval Aviation Combat Statistics, World War II (OPNAV-P-23V No. A129, 1946), table 44, p. 106 (bombs dropped by type, 1945): webarchive.library.unt.edu/web/20120915155232/http:/www.history.navy.mil/download/nasc.pdf"
   ],
-  "notes": "UNSURE: every figure is from memory. The radius is with its usual load and a reserve, judged from the range; \"airCombat\" is a judged rating of the type as a fighter, 0 for one that isn't. \"from\" is when it reached units in this theatre, to the month, also from memory."
+  "notes": "UNSURE, still from memory: the day it entered service. Radius: printed in the source for this load, one 1,000 lb bomb and one tank. Weight for the rating is the F4U-1's. Two 500 lb bombs: the sheet's 1,000 lb, in the size carrier fighters mostly dropped (table 44). \"airCombat\" is worked out by the formula in doc/data/sources.md."
 }
