@@ -171,6 +171,8 @@ export interface ShipDamage {
   /** Decisions turned down, not to be put again until a time. */
   declined: { kind: DecisionKind; until: SimTime }[]
   jettisoned: boolean
+  /** Since when a carrier's hangar has been alight from end to end. */
+  ablazeSince?: SimTime
   abandoned?: SimTime
   /** Ships of her side lie alongside with hoses, pumps and power (`combat/disabled.ts`). */
   alongside?: true

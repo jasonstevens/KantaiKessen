@@ -1,4 +1,5 @@
 import { shipRecord } from '../data/ships.ts'
+import { timeFromGmt } from '../core/clock.ts'
 import { nextRandom } from '../core/random.ts'
 import type { GameData, ShipClass } from '../data/schema.ts'
 import { tell } from '../detect/messages.ts'
@@ -45,6 +46,22 @@ const TURRET_SHARE = 0.3
 const WATERLINE_SHARE = 0.12
 /** A ship that has lost this share of her crew can no longer be fought or saved. */
 const CREW_LOST_SHARE = 0.6
+/**
+ * A carrier whose hangar is alight from end to end is fought for this long before she is given up: with water on the
+ * fire main, and with none. Akagi, hit at 10:26 with her main pump gone, was cleared of all but her captain and
+ * fire-fighters at 13:50, and of them that night; Soryu was given up in twenty minutes.
+ */
+const HANGAR_FOUGHT_SECONDS = 4 * 3600
+const HANGAR_LOST_SECONDS = 3600
+/** What there is to burn in a space lasts this long at full blaze; in a hangar, with aircraft, bombs and petrol in it, longer. */
+const BURNS_SECONDS = 2400
+const HANGAR_BURNS_SECONDS = 7200
+/**
+ * Midway taught Japan's carriers to drain and purge their petrol lines before an attack, as Shokaku did at Santa Cruz,
+ * where bombs through her flight deck started no great petrol fire: a hit feeds the hangar's fires this much less.
+ */
+const LINES_DRAINED_FROM = timeFromGmt(1942, 7, 1)
+const LINES_DRAINED = 0.4
 /** The chance a shell bursting in a magazine sets it off, before the size of its burst is added. */
 const MAGAZINE_RISK = 0.03
 
@@ -452,7 +469,7 @@ export function applyBombHit(context: Context, ship: ShipState, hit: BombHit): '
     for (const compartment of model.compartments) {
       if (compartment.kind !== 'hangar') continue
       const near = Math.abs(compartment.section - section) <= 1 ? 1 : 0.5
-      damage.fire[compartment.index] = Math.min(1, (damage.fire[compartment.index] as number) + 0.6 * hit.aircraft * near)
+      damage.fire[compartment.index] = Math.min(1, (damage.fire[compartment.index] as number) + 0.6 * hit.aircraft * near * (ship.side === 'japan' && state.time >= LINES_DRAINED_FROM ? LINES_DRAINED : 1))
     }
     note(state, damage, 'Aircraft on fire; bombs and fuel going up among them.')
   }
@@ -720,9 +737,11 @@ function officer(context: Context, ship: ShipState, shipClass: ShipClass, model:
   const burning = damage.fire.filter(fire => fire > 0.6).length / damage.fire.length
   const sinking = damage.floodTons > model.reserveTons * 0.85 || Math.abs(damage.list) > 25
   const crewGone = !damage.salvage && damage.crewLost > shipClass.crew * CREW_LOST_SHARE
-  // A carrier's hangar alight from end to end can't be fought: it is the ship's whole length, open and full of fuel.
+  // A carrier's hangar alight from end to end is fought for as long as there is hope of it, and then she is given up.
   const hangars = model.compartments.filter(c => c.kind === 'hangar')
-  const hangarAblaze = hangars.length > 0 && hangars.every(c => (damage.fire[c.index] as number) > 0.6)
+  if (hangars.length > 0 && hangars.every(c => (damage.fire[c.index] as number) > 0.6)) damage.ablazeSince ??= state.time
+  else delete damage.ablazeSince
+  const hangarAblaze = damage.ablazeSince !== undefined && state.time - damage.ablazeSince >= (state_.fireMain || damage.alongside ? HANGAR_FOUGHT_SECONDS : HANGAR_LOST_SECONDS)
   if (sinking || crewGone || hangarAblaze || (burning > 0.5 && state_.power === 0)) raise(context, ship, damage, 'abandonShip', [], sinking ? 'She is going; nothing more can be done' : crewGone ? 'Too few men are left to fight her or save her' : hangarAblaze ? 'The hangar is ablaze from end to end and can\'t be fought' : 'Fires are out of control and there is no power to fight them', 300)
 
   // A ship no one is conning decides as her officer recommends; a conned one's decision waits for its deadline.
@@ -788,7 +807,7 @@ export function damageStep(context: Context, ship: ShipState, seconds: number): 
     if (fraction(model, damage, index) > 0.6) fire = 0
     const burnt = damage.burnt[index] as number
     fire = Math.min(1, fire + fire * 0.002 * FLAMMABILITY[c.kind] * (1 - burnt) * seconds)
-    damage.burnt[index] = Math.min(1, burnt + (fire * seconds) / 2400)
+    damage.burnt[index] = Math.min(1, burnt + (fire * seconds) / (c.kind === 'hangar' ? HANGAR_BURNS_SECONDS : BURNS_SECONDS))
     if (burnt >= 1) fire = Math.max(0, fire - 0.002 * seconds)
     if (fire > 0.6) {
       for (const n of c.neighbours) {

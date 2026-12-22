@@ -29,6 +29,8 @@ export const ANSWER_SECONDS = 3600
 /** The staff gives up an abandoned ship after this long, when her men are off her; sooner with the enemy's ships about. */
 const STAFF_WAITS_SECONDS = 3600
 const STAFF_WAITS_NEAR_SECONDS = 900
+/** A large ship is waited on longer while her fires burn down, in case a party can go back aboard and take a tow: Akagi burned eighteen hours. */
+const STAFF_WAITS_LARGE_SECONDS = 12 * 3600
 /** It takes this long to take off the last men, stand clear and sink her. */
 const SCUTTLE_SECONDS = 1800
 /** After standing by this long the question is put again. */
@@ -164,7 +166,12 @@ export function staffChoice(state: SimState, world: World, force: TaskForce, hul
   const tower = towerNear(state, world, force, hull)
   if (damage.abandoned !== undefined) {
     if (waited < (near ? STAFF_WAITS_NEAR_SECONDS : STAFF_WAITS_SECONDS)) return undefined
-    return !small && reachable && tower && salvageable(world, hull) ? 'tow' : 'scuttle'
+    if (!small && reachable && tower && salvageable(world, hull)) return 'tow'
+    // Fires burn down, and floating ships can be boarded again; one settling, or out of reach of a port or a tow, won't be.
+    const model = modelOf(world.data, hull.id)?.model
+    const settling = Math.abs(damage.list) >= 18 || (model !== undefined && damage.floodTons >= model.reserveTons * 0.65)
+    if (!small && reachable && tower && !settling && waited < STAFF_WAITS_LARGE_SECONDS) return undefined
+    return 'scuttle'
   }
   if (reachable && tower) return 'tow'
   // Still manned: her own people may get steam up again, and she is given up only when they have not.
