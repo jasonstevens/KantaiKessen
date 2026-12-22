@@ -547,17 +547,22 @@ types' silhouettes (`art/silhouettes/README.md`).
 
 ## Night fighting (12 December 2026)
 
-- `src/data/nightFighting/` has one file per navy and the day its practice changed (`<navy>-<year>`, or `<navy>-<year>-<month>` for a second change in one year): whether its
-  ships used searchlights and star shell always, never, or only without a radar to lay their guns. Every navy with
+- `src/data/nightFighting/` has one file per navy and the day its practice changed (`<navy>-<year>`, or
+  `<navy>-<year>-<month>` for a second change in one year): whether its ships used searchlights and star shell always, never, or only without a radar to lay their guns. Every navy with
   ships has one from the war's opening; two of one navy may not start the same day (`checkData`).
 - Each also says whether its ships fired torpedoes before opening gunfire (`torpedoesFirst`) and fought from a radar
-  plot (`radarPlot`), added 22 December 2026 from memory; the United States has a third entry, from 1 August 1943, for
-  Vella Gulf.
-- **All from memory, not re-read, each saying so in its file:** Japan from Evans and Peattie's "Kaigun" and the
-  actions at Savo Island, the first night off Guadalcanal and Kolombangara; the United States from Cape Esperance
-  (Helena and Boise) and the second night off Guadalcanal (Washington), and its 1943 entry from Morison, volume VI,
-  its date judgement; Britain from Matapan, Cunningham and Roskill; Australia and New Zealand from Gill and Waters,
-  taking the Royal Navy's practice. The Netherlands and Germany are judgement.
+  plot (`radarPlot`), and may say that they fired a mount at a time (`torpedoesByMount`). A ship that fought otherwise
+  than her navy has an entry of her own (`<navy>-<year>-<ship>`), which holds until the navy's next: Washington, from
+  1 September 1942, fought from Lee's radar plot when the navy's ships didn't yet.
+- **Read for these entries, 22 December 2026:** the Office of Naval Intelligence's Combat Narratives of the Java Sea
+  Campaign, Savo Island, Cape Esperance and the Naval Battle of Guadalcanal (HyperWar), NavWeaps on Washington's
+  action, and Wikipedia on Lee, Matapan, Tassafaronga and Vella Gulf. They cover Japan, the Netherlands, Washington, the
+  United States in 1941 and from August 1943, and Britain's searchlights.
+- **Still from memory:** Britain's star shell; Australia and New Zealand (Gill and Waters), taking the Royal Navy's
+  practice; and what changed in the American lights in January 1943 (Morison, volume VI). Germany is judgement.
+- **How the American torpedo's faults worked** (`torpedoes/usn-21in-mark-15.json`) is from Wikipedia's articles on the
+  Mark 14 and Mark 15, read the same day: it ran some eleven feet deeper than set, the contact pistol failed on 70% of square hits in tests,
+  and the magnetic exploder fired early. The share of early explosions and of glancing hits that failed is judgement.
 - The figures the model puts on them (reach, burning time, star shell carried, smoke) are judgement, listed in
   `doc/simulation/engagements.md`, "The night action".
 

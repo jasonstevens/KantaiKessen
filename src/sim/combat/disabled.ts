@@ -167,10 +167,11 @@ export function staffChoice(state: SimState, world: World, force: TaskForce, hul
   if (damage.abandoned !== undefined) {
     if (waited < (near ? STAFF_WAITS_NEAR_SECONDS : STAFF_WAITS_SECONDS)) return undefined
     if (!small && reachable && tower && salvageable(world, hull)) return 'tow'
-    // Fires burn down, and floating ships can be boarded again; one settling, or out of reach of a port or a tow, won't be.
+    // Fires burn down, and floating ships can be boarded again; one settling, alight from end to end, or out of reach of a port or a tow, won't be.
     const model = modelOf(world.data, hull.id)?.model
     const settling = Math.abs(damage.list) >= 18 || (model !== undefined && damage.floodTons >= model.reserveTons * 0.65)
-    if (!small && reachable && tower && !settling && waited < STAFF_WAITS_LARGE_SECONDS) return undefined
+    const ablaze = damage.fire.filter(fire => fire > 0.6).length > damage.fire.length / 2
+    if (!small && reachable && tower && !settling && !ablaze && waited < STAFF_WAITS_LARGE_SECONDS) return undefined
     return 'scuttle'
   }
   if (reachable && tower) return 'tow'

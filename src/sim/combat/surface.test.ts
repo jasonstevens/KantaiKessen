@@ -4,8 +4,9 @@ import type { ShipState, SimState } from '../state.ts'
 import { advanceSeconds } from '../step.ts'
 import { type Position, destination } from '../world/geometry.ts'
 import { loadWorld } from '../world/testWorld.ts'
-import { type BenchForce, benchState } from './bench.ts'
-import { stepTorpedoes } from './torpedo.ts'
+import { type BenchForce, benchState, openBench } from './bench.ts'
+import { applyTorpedoHit, condition, damageStep, ensureDamage, modelOf } from './damage.ts'
+import { goesOff, launchTorpedoes, stepTorpedoes } from './torpedo.ts'
 
 const world = loadWorld()
 /** Open water north-east of the Solomons, clear of land on every side. */
@@ -46,6 +47,25 @@ describe('a force caught unready', () => {
     }
     expect(hitAt).toBeDefined()
     expect(firedAt === undefined || firedAt - hitAt! > 120).toBe(true)
+  })
+})
+
+describe('a force hit by night', () => {
+  it('stands on for some minutes when it is not its own guide that is hit, and turns away at once when it is', () => {
+    const modeWith = (hit: string, seconds: number): string | undefined => {
+      const state = meeting(NIGHT, { ships: ['chokai', 'aoba'] }, { ships: ['vincennes', 'quincy', 'astoria'], surprised: true }, 3)
+      openBench(world, state)
+      const ship = shipOf(state, hit)
+      ensureDamage(ship, modelOf(world.data, hit)!.model).shellHits = 1
+      state.taskForces[1]!.orders = undefined
+      advanceSeconds(state, world, 1)
+      state.taskForces[1]!.caughtAt = state.time
+      for (const other of ['chokai', 'aoba']) shipOf(state, other).rounds = [0, 0, 0, 0, 0]
+      advanceSeconds(state, world, seconds)
+      return state.taskForces[1]!.battle?.mode
+    }
+    expect(modeWith('astoria', 60)).toBe('close')
+    expect(modeWith('vincennes', 60)).toBe('openOut')
   })
 })
 
@@ -92,5 +112,91 @@ describe('a torpedo fired too close', () => {
     }
     expect(strikes(0.22)).toEqual(Array.from({ length: 20 }, () => 'dud'))
     expect(strikes(undefined)).toContain('hit')
+  })
+})
+
+describe('American torpedoes', () => {
+  const sound = timeFromGmt(1944, 6, 1)
+  const share = (id: string, time: number, square: number, draughtM: number): number => {
+    let state = 17
+    const random = (): number => (state = (state * 16807) % 2147483647) / 2147483647
+    let hits = 0
+    for (let shot = 0; shot < 2000; shot++) if (goesOff(world.data.torpedoes[id]!, time, square, draughtM, random)) hits++
+    return hits / 2000
+  }
+
+  it('pass under small ships and fail on square hits until each fault is put right', () => {
+    const mark15 = 'usn-21in-mark-15'
+    expect(share(mark15, NIGHT, 1, 4)).toBeLessThan(share(mark15, NIGHT, 1, 9))
+    expect(share(mark15, NIGHT, 1, 9)).toBeLessThan(share(mark15, NIGHT, 0, 9))
+    expect(share(mark15, NIGHT, 0, 9)).toBeLessThan(0.7)
+    expect(share(mark15, sound, 1, 4)).toBeGreaterThan(0.9)
+  })
+})
+
+describe('torpedo tubes along the sides', () => {
+  it('fire once to each side: a ship can\'t fire those of her far side at the same target', () => {
+    const state = meeting(DAY, { ships: ['aoba'], heading: 90 }, { ships: ['san-francisco'] }, 5)
+    openBench(world, state)
+    const aoba = shipOf(state, 'aoba')
+    const found = modelOf(world.data, 'aoba')!
+    const fire = (): number => launchTorpedoes(state, world, aoba, found.shipClass, condition(found.shipClass, found.model, aoba.damage), shipOf(state, 'san-francisco'), false)
+    aoba.battle!.heading = 90
+    const first = fire()
+    expect(first).toBeGreaterThan(0)
+    expect(fire()).toBe(0)
+    aoba.battle!.heading = 270
+    expect(fire()).toBe(first)
+  })
+})
+
+describe('a large torpedo', () => {
+  /** How many of 24 ships are lost within four hours of so many hits. */
+  const lost = (id: string, hits: number): number => {
+    let count = 0
+    for (let seed = 1; seed <= 24; seed++) {
+      const state = meeting(DAY, { ships: ['aoba'] }, { ships: [id] }, 200, seed)
+      const ship = shipOf(state, id)
+      for (let hit = 0; hit < hits; hit++) applyTorpedoHit({ state, world }, ship, { warheadKg: 490, along: ((seed * 7919 + hit * 5051) % 1000) / 1000, from: 'port' })
+      for (let step = 0; step < 1440 && !ship.sunk; step++) {
+        state.time += 10
+        damageStep({ state, world }, ship, 10)
+      }
+      if (ship.sunk) count++
+    }
+    return count
+  }
+
+  it('sinks a cruiser now and then, and two of them mostly do', () => {
+    const one = lost('java', 1)
+    expect(one).toBeGreaterThan(0)
+    expect(one).toBeLessThan(12)
+    expect(lost('java', 2)).toBeGreaterThan(one + 5)
+  })
+})
+
+describe('a carrier with her hangar alight', () => {
+  it('is fought for before she is given up, for longer while there is water on the fire main', () => {
+    const heldFor = (alongside: boolean): number => {
+      const state = meeting(DAY, { ships: ['akagi'] }, { ships: ['san-francisco'] }, 200)
+      const akagi = shipOf(state, 'akagi')
+      const { model } = modelOf(world.data, 'akagi')!
+      const damage = ensureDamage(akagi, model)
+      for (const system of model.systems) if (system.kind === 'pump') damage.systems[system.index] = 0
+      if (alongside) damage.alongside = true
+      const from = state.time
+      while (damage.abandoned === undefined && state.time - from < 6 * 3600) {
+        for (const c of model.compartments) if (c.kind === 'hangar') damage.fire[c.index] = 1
+        for (const c of model.compartments) if (c.kind !== 'hangar') damage.fire[c.index] = 0
+        damage.heat.fill(0)
+        damage.breach.fill(0)
+        state.time += 10
+        damageStep({ state, world }, akagi, 10)
+      }
+      return state.time - from
+    }
+    const alone = heldFor(false)
+    expect(alone).toBeGreaterThan(1800)
+    expect(heldFor(true)).toBeGreaterThan(alone * 2)
   })
 })
