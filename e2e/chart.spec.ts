@@ -113,7 +113,10 @@ test('a task force is formed, divided, joined, docked, sailed, saved and loaded'
   const startedAt = await run.textContent()
   await page.getByRole('group', { name: 'Time compression' }).getByRole('button', { name: '10 min a second', exact: true }).click()
   await expect(panel.locator('.panel-tile').filter({ hasText: 'Fuel' })).not.toContainText('100%', { timeout: 20000 })
-  await page.getByRole('button', { name: 'Stop', exact: true }).click()
+  const stop = page.getByRole('button', { name: 'Stop', exact: true })
+  await stop.click()
+  // The clock runs on until the simulation says it has stopped.
+  await expect(stop).toHaveAttribute('aria-pressed', 'true')
   expect(await run.textContent()).not.toBe(startedAt)
   const savedClock = await clock.textContent()
 
