@@ -4,9 +4,9 @@
   "navy": "unitedStates",
   "commissioned": "1944-04-28",
   "joins": {
-    "date": "1945-08-10",
-    "base": "pearl-harbor",
-    "fix": "recorded"
+    "date": "1944-10-15",
+    "base": "hollandia",
+    "fix": "estimated"
   },
   "canal": {},
   "fate": {
@@ -16,5 +16,6 @@
   "sources": [
     "Wikipedia, \"USS Daniel A. Joy (DE-585)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Daniel A. Joy (DE-585)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She is given Hollandia (Humboldt Bay) on 15 October 1944, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Daniel A. Joy (DE-585)\")."
 }

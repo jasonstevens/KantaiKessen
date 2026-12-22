@@ -4,8 +4,8 @@
   "navy": "unitedStates",
   "commissioned": "1944-09-09",
   "joins": {
-    "date": "1945-02-05",
-    "base": "pearl-harbor",
+    "date": "1945-03-02",
+    "base": "ulithi",
     "fix": "recorded"
   },
   "canal": {
@@ -34,5 +34,5 @@
     "Her radar is her class's as completed, from the day she commissioned (or the day the set first went to sea, if later): by rule, not from her own record.",
     "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Springfield (CL-66)\")."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She was at Ulithi on 2 March 1945 (Wikipedia, \"USS Springfield (CL-66)\")."
 }

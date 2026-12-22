@@ -5,7 +5,7 @@
   "commissioned": "1943-12-10",
   "joins": {
     "date": "1944-03-12",
-    "base": "noumea",
+    "base": "espiritu-santo",
     "fix": "recorded"
   },
   "fate": {
@@ -14,5 +14,6 @@
   },
   "sources": [
     "Wikipedia, \"USS England (DE-635)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+  ],
+  "notes": "She was at Espiritu Santo (Segond Channel) on 12 March 1944 (Wikipedia, \"USS England (DE-635)\")."
 }

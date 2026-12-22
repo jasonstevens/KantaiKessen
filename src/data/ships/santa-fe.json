@@ -3,6 +3,11 @@
   "class": "cleveland-1942",
   "navy": "unitedStates",
   "commissioned": "1942-11-24",
+  "joins": {
+    "date": "1943-03-22",
+    "base": "pearl-harbor",
+    "fix": "recorded"
+  },
   "canal": {},
   "refits": [
     {
@@ -11,11 +16,6 @@
       "days": 95
     }
   ],
-  "joins": {
-    "date": "1943-03-22",
-    "base": "pearl-harbor",
-    "fix": "recorded"
-  },
   "sensors": [
     {
       "sensor": "usn-sk",
@@ -41,5 +41,5 @@
     "R. E. Davis, \"Calling all USS Cleveland class (CL) fans\", The Ship Model Forum (shipmodels.info, 21 November 2012), compiled from DANFS and photographs: the light-gun fit of 1944-45 authorized on 29 April 1944.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Santa Fe (CL-60)\"); the day she passed it is worked back from her arrival."
   ],
-  "notes": "Her refit to the cleveland class is taken as her overhaul at San Pedro, 10 April to 14 July 1945 (Wikipedia), the only yard period of 1944-45 on record for her; no source found says what was fitted, and she may have had more 40 mm before it (UNSURE). UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Her refit to the cleveland class is taken as her overhaul at San Pedro, 10 April to 14 July 1945 (Wikipedia), the only yard period of 1944-45 on record for her; no source found says what was fitted, and she may have had more 40 mm before it (UNSURE). UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She was at Pearl Harbor on 22 March 1943 (Wikipedia, \"USS Santa Fe (CL-60)\")."
 }

@@ -4,9 +4,9 @@
   "navy": "unitedStates",
   "commissioned": "1943-12-16",
   "joins": {
-    "date": "1944-03-29",
+    "date": "1944-04-25",
     "base": "pearl-harbor",
-    "fix": "recorded"
+    "fix": "estimated"
   },
   "canal": {},
   "fate": {
@@ -15,5 +15,6 @@
   "sources": [
     "Wikipedia, \"USS Pilotfish (SS-386)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Pilotfish (SS-386)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She is given Pearl Harbor on 25 April 1944, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Pilotfish (SS-386)\")."
 }

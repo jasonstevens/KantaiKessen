@@ -4,7 +4,7 @@
   "navy": "unitedStates",
   "commissioned": "1944-06-30",
   "joins": {
-    "date": "1944-09-16",
+    "date": "1944-10-23",
     "base": "pearl-harbor",
     "fix": "recorded"
   },
@@ -15,5 +15,6 @@
   "sources": [
     "Wikipedia, \"USS Spikefish (SS-404)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Spikefish (SS-404)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She was at Pearl Harbor on 23 October 1944 (Wikipedia, \"USS Spikefish (SS-404)\")."
 }

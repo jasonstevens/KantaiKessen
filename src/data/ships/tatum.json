@@ -4,8 +4,8 @@
   "navy": "unitedStates",
   "commissioned": "1943-11-22",
   "joins": {
-    "date": "1944-06-28",
-    "base": "noumea",
+    "date": "1945-04-12",
+    "base": "pearl-harbor",
     "fix": "recorded"
   },
   "fate": {
@@ -14,5 +14,6 @@
   },
   "sources": [
     "Wikipedia, \"USS Tatum (DE-789)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+  ],
+  "notes": "She reached Pearl Harbor on 12 April 1945 (Wikipedia, \"USS Tatum (DE-789)\")."
 }

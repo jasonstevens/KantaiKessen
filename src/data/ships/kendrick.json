@@ -4,7 +4,7 @@
   "navy": "unitedStates",
   "commissioned": "1942-09-12",
   "joins": {
-    "date": "1942-12-11",
+    "date": "1945-08-28",
     "base": "pearl-harbor",
     "fix": "recorded"
   },
@@ -28,5 +28,5 @@
   "sources": [
     "Wikipedia, \"USS Kendrick (DD-612)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She reached Pearl Harbor on 28 August 1945 (Wikipedia, \"USS Kendrick (DD-612)\")."
 }

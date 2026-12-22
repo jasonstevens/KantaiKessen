@@ -4,17 +4,20 @@
   "navy": "unitedStates",
   "commissioned": "1943-12-19",
   "joins": {
-    "date": "1945-06-28",
+    "date": "1945-07-19",
     "base": "pearl-harbor",
     "fix": "recorded"
   },
-  "canal": {},
+  "canal": {
+    "date": "1945-06-28"
+  },
   "fate": {
     "kind": "survived",
     "how": "Transferred to the Netherlands"
   },
   "sources": [
     "Wikipedia, \"USS Burrows (DE-105)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
-    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Burrows (DE-105)\"); the day she passed it is worked back from her arrival."
-  ]
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Burrows (DE-105)\"); the day she passed it is from the article."
+  ],
+  "notes": "She reached Pearl Harbor on 19 July 1945 (Wikipedia, \"USS Burrows (DE-105)\")."
 }

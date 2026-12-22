@@ -4,9 +4,9 @@
   "navy": "unitedStates",
   "commissioned": "1943-08-10",
   "joins": {
-    "date": "1943-10-04",
-    "base": "pearl-harbor",
-    "fix": "recorded"
+    "date": "1943-11-01",
+    "base": "san-francisco",
+    "fix": "estimated"
   },
   "canal": {},
   "fate": {
@@ -16,5 +16,6 @@
   "sources": [
     "Wikipedia, \"USS Cloues (DE-265)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Cloues (DE-265)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She is given San Francisco Bay on 1 November 1943, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Cloues (DE-265)\")."
 }

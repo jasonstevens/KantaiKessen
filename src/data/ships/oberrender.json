@@ -4,16 +4,19 @@
   "navy": "unitedStates",
   "commissioned": "1944-05-11",
   "joins": {
-    "date": "1944-07-22",
+    "date": "1944-08-16",
     "base": "pearl-harbor",
     "fix": "recorded"
   },
-  "canal": {},
+  "canal": {
+    "date": "1944-08-01"
+  },
   "fate": {
     "kind": "survived"
   },
   "sources": [
     "Wikipedia, \"USS Oberrender (DE-344)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
-    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Oberrender (DE-344)\"); the day she passed it is worked back from her arrival."
-  ]
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Oberrender (DE-344)\"); the day she passed it is from the article."
+  ],
+  "notes": "She was at Pearl Harbor on 16 August 1944 (Wikipedia, \"USS Oberrender (DE-344)\")."
 }

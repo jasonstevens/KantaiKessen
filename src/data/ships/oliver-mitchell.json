@@ -4,18 +4,20 @@
   "navy": "unitedStates",
   "commissioned": "1944-06-14",
   "joins": {
-    "date": "1944-08-15",
-    "base": "pearl-harbor",
-    "fix": "estimated"
+    "date": "1944-09-15",
+    "base": "san-diego",
+    "fix": "recorded"
   },
-  "canal": {},
+  "canal": {
+    "date": "1944-09-06"
+  },
   "fate": {
     "kind": "survived",
     "how": "Sold for scrap"
   },
   "sources": [
     "Wikipedia, \"USS Oliver Mitchell (DE-417)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Oliver Mitchell (DE-417)\"); the day she passed it is worked back from her arrival."
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Oliver Mitchell (DE-417)\"); the day she passed it is from the article."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+  "notes": "She was at San Diego on 15 September 1944 (Wikipedia, \"USS Oliver Mitchell (DE-417)\")."
 }

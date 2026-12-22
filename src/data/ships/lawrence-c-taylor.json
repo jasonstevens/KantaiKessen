@@ -4,7 +4,7 @@
   "navy": "unitedStates",
   "commissioned": "1944-05-13",
   "joins": {
-    "date": "1944-08-06",
+    "date": "1944-08-29",
     "base": "pearl-harbor",
     "fix": "recorded"
   },
@@ -16,5 +16,6 @@
   "sources": [
     "Wikipedia, \"USS Lawrence C. Taylor (DE-415)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Lawrence C. Taylor (DE-415)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She was at Pearl Harbor on 29 August 1944 (Wikipedia, \"USS Lawrence C. Taylor (DE-415)\")."
 }

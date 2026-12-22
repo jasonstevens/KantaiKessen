@@ -4,8 +4,8 @@
   "navy": "unitedStates",
   "commissioned": "1944-03-06",
   "joins": {
-    "date": "1944-06-25",
-    "base": "pearl-harbor",
+    "date": "1944-07-23",
+    "base": "cairns",
     "fix": "recorded"
   },
   "fate": {
@@ -14,5 +14,6 @@
   },
   "sources": [
     "Wikipedia, \"USS Rockford (PF-48)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+  ],
+  "notes": "She was at Cairns on 23 July 1944 (Wikipedia, \"USS Rockford (PF-48)\")."
 }

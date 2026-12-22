@@ -4,7 +4,7 @@
   "navy": "unitedStates",
   "commissioned": "1943-04-15",
   "joins": {
-    "date": "1943-07-11",
+    "date": "1943-07-24",
     "base": "pearl-harbor",
     "fix": "recorded"
   },
@@ -28,5 +28,6 @@
     "Wikipedia, \"USS Yorktown (CV-10)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Her radar is her class's as completed, from the day she commissioned (or the day the set first went to sea, if later): by rule, not from her own record.",
     "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Yorktown (CV-10)\")."
-  ]
+  ],
+  "notes": "She was at Pearl Harbor on 24 July 1943 (Wikipedia, \"USS Yorktown (CV-10)\")."
 }

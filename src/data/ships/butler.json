@@ -4,9 +4,9 @@
   "navy": "unitedStates",
   "commissioned": "1942-08-15",
   "joins": {
-    "date": "1945-01-03",
+    "date": "1945-02-01",
     "base": "pearl-harbor",
-    "fix": "recorded"
+    "fix": "estimated"
   },
   "canal": {},
   "sensors": [
@@ -31,5 +31,5 @@
     "Wikipedia, \"USS Butler (DD-636)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Butler (DD-636)\"); the day she passed it is worked back from her arrival."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She is given Pearl Harbor on 1 February 1945, worked out from the days her article gives on either side of it (Wikipedia, \"USS Butler (DD-636)\")."
 }

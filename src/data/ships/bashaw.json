@@ -4,8 +4,8 @@
   "navy": "unitedStates",
   "commissioned": "1943-10-25",
   "joins": {
-    "date": "1944-01-14",
-    "base": "pearl-harbor",
+    "date": "1944-03-03",
+    "base": "milne-bay",
     "fix": "recorded"
   },
   "canal": {
@@ -17,5 +17,6 @@
   "sources": [
     "Wikipedia, \"USS Bashaw (SS-241)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Bashaw (SS-241)\")."
-  ]
+  ],
+  "notes": "She was at Milne Bay on 3 March 1944 (Wikipedia, \"USS Bashaw (SS-241)\")."
 }

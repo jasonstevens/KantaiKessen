@@ -4,8 +4,8 @@
   "navy": "unitedStates",
   "commissioned": "1943-10-30",
   "joins": {
-    "date": "1943-11-21",
-    "base": "pearl-harbor",
+    "date": "1944-01-09",
+    "base": "san-pedro",
     "fix": "recorded"
   },
   "fate": {
@@ -14,5 +14,6 @@
   },
   "sources": [
     "Wikipedia, \"USS Bangust (DE-739)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+  ],
+  "notes": "She was at San Pedro (Los Angeles) on 9 January 1944 (Wikipedia, \"USS Bangust (DE-739)\")."
 }

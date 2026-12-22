@@ -5,7 +5,7 @@
   "commissioned": "1944-02-25",
   "joins": {
     "date": "1944-04-15",
-    "base": "noumea",
+    "base": "san-diego",
     "fix": "estimated"
   },
   "sensors": [
@@ -25,5 +25,5 @@
   "sources": [
     "Wikipedia, \"USS Rudyerd Bay (CVE-81)\", and the works it cites: commissioning and fate from the article's summary box."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She is given San Diego on 15 April 1944, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Rudyerd Bay (CVE-81)\")."
 }

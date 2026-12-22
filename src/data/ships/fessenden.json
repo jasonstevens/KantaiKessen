@@ -4,9 +4,9 @@
   "navy": "unitedStates",
   "commissioned": "1943-08-25",
   "joins": {
-    "date": "1943-11-05",
+    "date": "1945-08-01",
     "base": "pearl-harbor",
-    "fix": "recorded"
+    "fix": "estimated"
   },
   "canal": {},
   "fate": {
@@ -15,5 +15,6 @@
   "sources": [
     "Wikipedia, \"USS Fessenden (DE-142)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Fessenden (DE-142)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She is given Pearl Harbor on 1 August 1945, worked out from the days her article gives on either side of it (Wikipedia, \"USS Fessenden (DE-142)\")."
 }

@@ -5,7 +5,7 @@
   "commissioned": "1942-07-10",
   "joins": {
     "date": "1942-09-22",
-    "base": "pearl-harbor",
+    "base": "san-francisco",
     "fix": "recorded"
   },
   "sensors": [
@@ -29,5 +29,5 @@
   "sources": [
     "Wikipedia, \"USS Coghlan (DD-606)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She was at San Francisco Bay on 22 September 1942 (Wikipedia, \"USS Coghlan (DD-606)\")."
 }

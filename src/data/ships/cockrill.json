@@ -5,7 +5,7 @@
   "commissioned": "1943-12-24",
   "joins": {
     "date": "1945-07-14",
-    "base": "pearl-harbor",
+    "base": "san-diego",
     "fix": "recorded"
   },
   "canal": {},
@@ -15,5 +15,6 @@
   "sources": [
     "Wikipedia, \"USS Cockrill (DE-398)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Cockrill (DE-398)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She reached San Diego on 14 July 1945 (Wikipedia, \"USS Cockrill (DE-398)\")."
 }

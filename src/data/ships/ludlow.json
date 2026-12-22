@@ -3,11 +3,6 @@
   "class": "gleaves",
   "navy": "unitedStates",
   "commissioned": "1941-03-05",
-  "joins": {
-    "date": "1945-06-27",
-    "base": "pearl-harbor",
-    "fix": "recorded"
-  },
   "canal": {
     "date": "1945-06-27"
   },
@@ -33,5 +28,5 @@
     "Wikipedia, \"USS Ludlow (DD-438)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Ludlow (DD-438)\")."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She reached Pearl Harbor on 17 July 1945 (Wikipedia, \"USS Ludlow (DD-438)\")."
 }

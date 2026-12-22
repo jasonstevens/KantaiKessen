@@ -4,9 +4,9 @@
   "navy": "unitedStates",
   "commissioned": "1942-08-04",
   "joins": {
-    "date": "1944-08-22",
-    "base": "pearl-harbor",
-    "fix": "recorded"
+    "date": "1945-08-05",
+    "base": "san-diego",
+    "fix": "estimated"
   },
   "canal": {},
   "sensors": [
@@ -31,5 +31,5 @@
     "Wikipedia, \"USS Doran (DD-634)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Doran (DD-634)\"); the day she passed it is worked back from her arrival."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She is given San Diego on 5 August 1945, worked out from the days her article gives on either side of it (Wikipedia, \"USS Doran (DD-634)\")."
 }

@@ -5,7 +5,7 @@
   "commissioned": "1944-03-20",
   "joins": {
     "date": "1944-05-18",
-    "base": "pearl-harbor",
+    "base": "san-diego",
     "fix": "recorded"
   },
   "canal": {},
@@ -16,5 +16,6 @@
   "sources": [
     "Wikipedia, \"USS Sierra (AD-18)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Sierra (AD-18)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She was at San Diego on 18 May 1944 (Wikipedia, \"USS Sierra (AD-18)\")."
 }

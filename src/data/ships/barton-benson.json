@@ -4,8 +4,8 @@
   "navy": "unitedStates",
   "commissioned": "1942-05-29",
   "joins": {
-    "date": "1942-11-12",
-    "base": "noumea",
+    "date": "1942-09-14",
+    "base": "tongatabu",
     "fix": "recorded"
   },
   "canal": {},
@@ -28,5 +28,5 @@
     "Wikipedia, \"USS Barton (DD-599)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Barton (DD-599)\"); the day she passed it is worked back from her arrival."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She was at Tongatabu (Nukualofa) on 14 September 1942 (Wikipedia, \"USS Barton (DD-599)\")."
 }

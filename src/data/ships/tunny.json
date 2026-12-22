@@ -4,7 +4,7 @@
   "navy": "unitedStates",
   "commissioned": "1942-09-01",
   "joins": {
-    "date": "1943-01-12",
+    "date": "1942-12-12",
     "base": "pearl-harbor",
     "fix": "recorded"
   },
@@ -13,5 +13,6 @@
   },
   "sources": [
     "Wikipedia, \"USS Tunny (SS-282)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+  ],
+  "notes": "She was at Pearl Harbor on 12 December 1942 (Wikipedia, \"USS Tunny (SS-282)\")."
 }

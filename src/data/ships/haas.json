@@ -5,7 +5,7 @@
   "commissioned": "1944-08-02",
   "joins": {
     "date": "1945-01-15",
-    "base": "pearl-harbor",
+    "base": "manus",
     "fix": "recorded"
   },
   "canal": {},
@@ -16,5 +16,6 @@
   "sources": [
     "Wikipedia, \"USS Haas (DE-424)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: her article has her pass it (Wikipedia, \"USS Haas (DE-424)\"), with no day read from it; the day is worked back from her arrival."
-  ]
+  ],
+  "notes": "She was at Manus (Seeadler Harbour) on 15 January 1945 (Wikipedia, \"USS Haas (DE-424)\")."
 }

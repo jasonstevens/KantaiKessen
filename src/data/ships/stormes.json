@@ -4,7 +4,7 @@
   "navy": "unitedStates",
   "commissioned": "1945-01-27",
   "joins": {
-    "date": "1945-02-14",
+    "date": "1945-04-30",
     "base": "pearl-harbor",
     "fix": "recorded"
   },
@@ -30,5 +30,5 @@
     "Wikipedia, \"USS Stormes (DD-780)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Her radar is her class's as completed, from the day she commissioned (or the day the set first went to sea, if later): by rule, not from her own record."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She was at Pearl Harbor on 30 April 1945 (Wikipedia, \"USS Stormes (DD-780)\")."
 }

@@ -4,8 +4,8 @@
   "navy": "unitedStates",
   "commissioned": "1943-12-09",
   "joins": {
-    "date": "1944-01-06",
-    "base": "pearl-harbor",
+    "date": "1944-01-16",
+    "base": "san-francisco",
     "fix": "recorded"
   },
   "sensors": [
@@ -25,5 +25,5 @@
   "sources": [
     "Wikipedia, \"USS Fanshaw Bay (CVE-70)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She was at San Francisco Bay on 16 January 1944 (Wikipedia, \"USS Fanshaw Bay (CVE-70)\")."
 }

@@ -4,8 +4,8 @@
   "navy": "unitedStates",
   "commissioned": "1942-11-19",
   "joins": {
-    "date": "1943-05-09",
-    "base": "pearl-harbor",
+    "date": "1943-06-03",
+    "base": "san-diego",
     "fix": "recorded"
   },
   "fate": {
@@ -14,5 +14,6 @@
   },
   "sources": [
     "Wikipedia, \"USS Chandeleur\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+  ],
+  "notes": "She was at San Diego on 3 June 1943 (Wikipedia, \"USS Chandeleur\")."
 }

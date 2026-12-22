@@ -4,9 +4,9 @@
   "navy": "unitedStates",
   "commissioned": "1943-04-09",
   "joins": {
-    "date": "1943-07-15",
-    "base": "noumea",
-    "fix": "recorded"
+    "date": "1943-06-01",
+    "base": "san-diego",
+    "fix": "estimated"
   },
   "sensors": [
     {
@@ -25,5 +25,5 @@
   "sources": [
     "Wikipedia, \"USS Prince William (CVE-31)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She is given San Diego on 1 June 1943, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Prince William (CVE-31)\")."
 }

@@ -4,9 +4,9 @@
   "navy": "unitedStates",
   "commissioned": "1942-10-05",
   "joins": {
-    "date": "1943-02-18",
-    "base": "pearl-harbor",
-    "fix": "recorded"
+    "date": "1943-03-05",
+    "base": "bora-bora",
+    "fix": "estimated"
   },
   "canal": {},
   "fate": {
@@ -16,5 +16,6 @@
   "sources": [
     "Wikipedia, \"USS Pecos (AO-65)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Pecos (AO-65)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She is given Bora Bora on 5 March 1943, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Pecos (AO-65)\")."
 }

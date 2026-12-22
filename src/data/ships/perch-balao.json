@@ -4,8 +4,8 @@
   "navy": "unitedStates",
   "commissioned": "1944-01-07",
   "joins": {
-    "date": "1944-04-03",
-    "base": "pearl-harbor",
+    "date": "1944-06-04",
+    "base": "majuro",
     "fix": "recorded"
   },
   "canal": {},
@@ -16,5 +16,6 @@
   "sources": [
     "Wikipedia, \"USS Perch (SS-313)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Perch (SS-313)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She was at Majuro on 4 June 1944 (Wikipedia, \"USS Perch (SS-313)\")."
 }

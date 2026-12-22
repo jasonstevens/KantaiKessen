@@ -4,9 +4,9 @@
   "navy": "unitedStates",
   "commissioned": "1943-11-07",
   "joins": {
-    "date": "1943-11-27",
-    "base": "pearl-harbor",
-    "fix": "recorded"
+    "date": "1944-11-29",
+    "base": "san-diego",
+    "fix": "estimated"
   },
   "sensors": [
     {
@@ -25,5 +25,5 @@
   "sources": [
     "Wikipedia, \"USS Wake Island (CVE-65)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She is given San Diego on 29 November 1944, worked out from the days her article gives on either side of it (Wikipedia, \"USS Wake Island (CVE-65)\")."
 }

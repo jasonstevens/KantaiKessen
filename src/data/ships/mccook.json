@@ -4,9 +4,9 @@
   "navy": "unitedStates",
   "commissioned": "1943-03-15",
   "joins": {
-    "date": "1943-05-22",
+    "date": "1945-08-20",
     "base": "pearl-harbor",
-    "fix": "recorded"
+    "fix": "estimated"
   },
   "sensors": [
     {
@@ -29,5 +29,5 @@
   "sources": [
     "Wikipedia, \"USS McCook (DD-496)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She is given Pearl Harbor on 20 August 1945, worked out from the days her article gives on either side of it (Wikipedia, \"USS McCook (DD-496)\")."
 }

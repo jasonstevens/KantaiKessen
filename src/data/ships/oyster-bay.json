@@ -5,7 +5,7 @@
   "commissioned": "1943-11-17",
   "joins": {
     "date": "1943-12-07",
-    "base": "pearl-harbor",
+    "base": "puget-sound",
     "fix": "recorded"
   },
   "fate": {
@@ -14,5 +14,6 @@
   },
   "sources": [
     "Wikipedia, \"USS Oyster Bay (AGP-6)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+  ],
+  "notes": "She was at Puget Sound (Bremerton) on 7 December 1943 (Wikipedia, \"USS Oyster Bay (AGP-6)\")."
 }

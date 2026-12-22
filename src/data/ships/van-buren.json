@@ -5,7 +5,7 @@
   "commissioned": "1943-12-17",
   "joins": {
     "date": "1944-03-09",
-    "base": "pearl-harbor",
+    "base": "san-pedro",
     "fix": "recorded"
   },
   "fate": {
@@ -14,5 +14,6 @@
   },
   "sources": [
     "Wikipedia, \"USS Van Buren (PF-42)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+  ],
+  "notes": "She was at San Pedro (Los Angeles) on 9 March 1944 (Wikipedia, \"USS Van Buren (PF-42)\")."
 }

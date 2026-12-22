@@ -4,7 +4,7 @@
   "navy": "unitedStates",
   "commissioned": "1944-10-13",
   "joins": {
-    "date": "1945-03-20",
+    "date": "1945-05-25",
     "base": "pearl-harbor",
     "fix": "recorded"
   },
@@ -16,5 +16,6 @@
   "sources": [
     "Wikipedia, \"USS Thornback (SS-418)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Thornback (SS-418)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She was at Pearl Harbor on 25 May 1945 (Wikipedia, \"USS Thornback (SS-418)\")."
 }

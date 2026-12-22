@@ -4,9 +4,9 @@
   "navy": "unitedStates",
   "commissioned": "1944-05-25",
   "joins": {
-    "date": "1944-08-16",
+    "date": "1944-09-15",
     "base": "pearl-harbor",
-    "fix": "recorded"
+    "fix": "estimated"
   },
   "canal": {},
   "fate": {
@@ -16,5 +16,6 @@
   "sources": [
     "Wikipedia, \"USS Howard F. Clark (DE-533)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: her article has her pass it (Wikipedia, \"USS Howard F. Clark (DE-533)\"), with no day read from it; the day is worked back from her arrival."
-  ]
+  ],
+  "notes": "She is given Pearl Harbor on 15 September 1944, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Howard F. Clark (DE-533)\")."
 }

@@ -4,12 +4,12 @@
   "navy": "unitedStates",
   "commissioned": "1943-10-12",
   "joins": {
-    "date": "1945-06-23",
-    "base": "pearl-harbor",
+    "date": "1945-07-19",
+    "base": "adak",
     "fix": "recorded"
   },
   "canal": {
-    "date": "1945-06-23"
+    "date": "1945-06-27"
   },
   "fate": {
     "kind": "survived",
@@ -18,5 +18,6 @@
   "sources": [
     "Wikipedia, \"USS Sellstrom (DE-255)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Sellstrom (DE-255)\")."
-  ]
+  ],
+  "notes": "She reached Adak (Kuluk Bay) on 19 July 1945 (Wikipedia, \"USS Sellstrom (DE-255)\")."
 }

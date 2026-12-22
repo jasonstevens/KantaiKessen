@@ -4,12 +4,12 @@
   "navy": "unitedStates",
   "commissioned": "1942-12-30",
   "joins": {
-    "date": "1943-07-21",
+    "date": "1943-08-12",
     "base": "pearl-harbor",
-    "fix": "recorded"
+    "fix": "estimated"
   },
   "canal": {
-    "date": "1943-07-21"
+    "date": "1943-07-27"
   },
   "sensors": [
     {
@@ -34,5 +34,5 @@
     "Her radar is her class's as completed, from the day she commissioned (or the day the set first went to sea, if later): by rule, not from her own record.",
     "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Ringgold (DD-500)\")."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She is given Pearl Harbor on 12 August 1943, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Ringgold (DD-500)\")."
 }

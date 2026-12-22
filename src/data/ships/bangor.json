@@ -4,9 +4,9 @@
   "navy": "unitedStates",
   "commissioned": "1944-11-22",
   "joins": {
-    "date": "1945-06-21",
-    "base": "pearl-harbor",
-    "fix": "recorded"
+    "date": "1945-08-15",
+    "base": "san-pedro",
+    "fix": "estimated"
   },
   "canal": {},
   "fate": {
@@ -16,5 +16,6 @@
   "sources": [
     "Wikipedia, \"USS Bangor (PF-16)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Bangor (PF-16)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She is given San Pedro (Los Angeles) on 15 August 1945, worked out from the days her article gives on either side of it (Wikipedia, \"USS Bangor (PF-16)\")."
 }

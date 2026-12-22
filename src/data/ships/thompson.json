@@ -4,9 +4,12 @@
   "navy": "unitedStates",
   "commissioned": "1943-07-10",
   "joins": {
-    "date": "1943-08-19",
+    "date": "1945-08-27",
     "base": "pearl-harbor",
-    "fix": "recorded"
+    "fix": "estimated"
+  },
+  "canal": {
+    "date": "1945-08-07"
   },
   "sensors": [
     {
@@ -29,5 +32,5 @@
   "sources": [
     "Wikipedia, \"USS Thompson (DD-627)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She is given Pearl Harbor on 27 August 1945, worked out from the days her article gives on either side of it (Wikipedia, \"USS Thompson (DD-627)\")."
 }

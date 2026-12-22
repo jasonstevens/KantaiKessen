@@ -4,17 +4,20 @@
   "navy": "unitedStates",
   "commissioned": "1944-05-01",
   "joins": {
-    "date": "1944-10-20",
+    "date": "1945-07-18",
     "base": "pearl-harbor",
-    "fix": "recorded"
+    "fix": "estimated"
   },
-  "canal": {},
+  "canal": {
+    "date": "1945-06-28"
+  },
   "fate": {
     "kind": "survived",
     "how": "Transferred to Greece"
   },
   "sources": [
     "Wikipedia, \"USS Slater (DE-766)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
-    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Slater (DE-766)\"); the day she passed it is worked back from her arrival."
-  ]
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Slater (DE-766)\"); the day she passed it is from the article."
+  ],
+  "notes": "She is given Pearl Harbor on 18 July 1945, worked out from the days her article gives on either side of it (Wikipedia, \"USS Slater (DE-766)\")."
 }

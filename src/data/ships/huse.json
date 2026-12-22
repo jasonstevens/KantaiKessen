@@ -4,8 +4,8 @@
   "navy": "unitedStates",
   "commissioned": "1943-08-30",
   "joins": {
-    "date": "1945-07-10",
-    "base": "pearl-harbor",
+    "date": "1945-08-07",
+    "base": "san-diego",
     "fix": "recorded"
   },
   "canal": {},
@@ -16,5 +16,6 @@
   "sources": [
     "Wikipedia, \"USS Huse (DE-145)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Huse (DE-145)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She reached San Diego on 7 August 1945 (Wikipedia, \"USS Huse (DE-145)\")."
 }

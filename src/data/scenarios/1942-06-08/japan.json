@@ -40,10 +40,16 @@
         "isokaze",
         "tanikaze",
         "hamakaze",
-        "yukaze"
+        "yukaze",
+        "chiyoda",
+        "nisshin",
+        "naruto",
+        "toei-maru"
       ],
       "fix": "estimated",
-      "notes": "Yamamoto's Main Body, which Nagumo's surviving ships (Haruna and Kirishima, with Nagara, Cruiser Division 8 and destroyers in other files) joined on 5-6 June after the four carriers were lost. 00:00 GMT is 09:00 on 8 June in Tokyo. The fleet gathered near the date line about 31 to 32 degrees north on 6 June (Zuiho's record has a fix of 31-50N, 179-50W that evening); at 12:50 on 7 June Yamamoto took the Main Body south in support of Kondo, who was covering the crippled Mogami; the operation was called off on the morning of the 8th and the fleet steered for home, reaching Hashirajima on 14 June. No fix for the instant is in the sources used: the position is worked back from the arrival, about 2,000 nautical miles from the Bungo Strait at 14 knots over six days, and placed north of Kondo's force. Speed is that average. Sendai (Destroyer Squadron 3), screening Yamamoto's Main Body since it left on 29 May, and the survivors of Nagumo's force that joined it after the carriers were lost: Nagara (Destroyer Squadron 10, carrying Nagumo's staff until they moved to Yamato on 9 June), Tone and Chikuma. The position and speed are those of the battleship and carrier file for this force, an estimate worked back from the arrival at Hashirajima on 14 June. Tone's and Chikuma's tabular records date their detachment to the Aleutians force, with Battleship Division 3 and Zuiho, 6 June; that file keeps those ships with the fleet until the order of 8 June, and the cruisers are kept with it too. They reached Ominato on 24 June; Sendai and Nagara reached Kure on 13-14 June. Its destroyers are from the order of battle as remembered."
+      "notes": "Yamamoto's Main Body, which Nagumo's surviving ships (Haruna and Kirishima, with Nagara, Cruiser Division 8 and destroyers in other files) joined on 5-6 June after the four carriers were lost. 00:00 GMT is 09:00 on 8 June in Tokyo. The fleet gathered near the date line about 31 to 32 degrees north on 6 June (Zuiho's record has a fix of 31-50N, 179-50W that evening); at 12:50 on 7 June Yamamoto took the Main Body south in support of Kondo, who was covering the crippled Mogami; the operation was called off on the morning of the 8th and the fleet steered for home, reaching Hashirajima on 14 June. No fix for the instant is in the sources used: the position is worked back from the arrival, about 2,000 nautical miles from the Bungo Strait at 14 knots over six days, and placed north of Kondo's force. Speed is that average. Sendai (Destroyer Squadron 3), screening Yamamoto's Main Body since it left on 29 May, and the survivors of Nagumo's force that joined it after the carriers were lost: Nagara (Destroyer Squadron 10, carrying Nagumo's staff until they moved to Yamato on 9 June), Tone and Chikuma. The position and speed are those of the battleship and carrier file for this force, an estimate worked back from the arrival at Hashirajima on 14 June. Tone's and Chikuma's tabular records date their detachment to the Aleutians force, with Battleship Division 3 and Zuiho, 6 June; that file keeps those ships with the fleet until the order of 8 June, and the cruisers are kept with it too. They reached Ominato on 24 June; Sendai and Nagara reached Kure on 13-14 June. Its destroyers are from the order of battle as remembered. Chiyoda, Nisshin and the oilers Naruto and Toei Maru were with it (Nisshin at 31-17N, 168-57E on the afternoon of the 7th) and came home with it on the 14th. Source: combinedfleet.com, tabular records of movement (chiyoda_t.htm, Nisshin.htm, Naruto2_t.htm, ToeiT_t.htm).",
+      "oilTons": 8000,
+      "fuelNotes": "A judgement: about two fifths of what Naruto and Toei Maru carry, after fuelling the destroyers and Nagato from 2 to 5 June. No amount is on record."
     },
     {
       "name": "Midway Invasion Force Main Body (Second Fleet)",
@@ -74,10 +80,12 @@
         "natsugumo",
         "mikazuki",
         "asashio",
-        "arashio"
+        "arashio",
+        "kamikawa-maru",
+        "chitose"
       ],
       "fix": "estimated",
-      "notes": "Kondo's force (with Cruiser Divisions 4 and 5 and destroyers in other files), sent south-west on 7 June to cover the retirement of Mogami after Mikuma was sunk near 29-20N, 173-30E. Zuiho with a destroyer had gone ahead at 00:15 on 7 June and on the morning of the 8th had a strike ranged, which was never flown; she is placed with the force. No fix for the instant is in the sources used: the position is where Mogami, making about 12 knots west-south-west for Truk for some 21 hours after the last attack, would have met the covering force that morning. Speed is an estimate. That day the Midway operation was cancelled and Kongo, Hiei and Zuiho were ordered north to the Aleutians force (the battleships' records date the order 6 June and Zuiho's 8 June); they reached Mutsu Bay on 24 June, so no destination is given. 00:00 GMT is 09:00 on 8 June in Tokyo and noon on 7 June at Midway. Kondo's flagship Atago and Chokai (Cruiser Division 4), Myoko and Haguro (Cruiser Division 5) and Yura (Destroyer Squadron 4), sent south-west on 7 June to cover Mogami after Mikuma was sunk at 29-28N, 173-11E on the evening of 6 June, Midway time. The position and speed are those of the battleship and carrier file for this force: where Mogami, making about 12 knots for Truk, would have met it that morning. Mogami, badly damaged, and Kurita's Kumano and Suzuya are placed with it: the tabular records have Mogami rejoin Cruiser Division 7 and Mikuma's survivors go across to Kumano and Suzuya on 8 June, but give no hour or position, and where Kumano and Suzuya were in the two days after they left the collision is not on record. Mogami, Kumano and Suzuya reached Truk on 13-14 June; Atago and Chokai, Hashirajima on 14 June; Myoko and Haguro were sent to the Northern Force on 13 June. Its destroyers are from the order of battle as remembered."
+      "notes": "Kondo's force (with Cruiser Divisions 4 and 5 and destroyers in other files), sent south-west on 7 June to cover the retirement of Mogami after Mikuma was sunk near 29-20N, 173-30E. Zuiho with a destroyer had gone ahead at 00:15 on 7 June and on the morning of the 8th had a strike ranged, which was never flown; she is placed with the force. No fix for the instant is in the sources used: the position is where Mogami, making about 12 knots west-south-west for Truk for some 21 hours after the last attack, would have met the covering force that morning. Speed is an estimate. That day the Midway operation was cancelled and Kongo, Hiei and Zuiho were ordered north to the Aleutians force (the battleships' records date the order 6 June and Zuiho's 8 June); they reached Mutsu Bay on 24 June, so no destination is given. 00:00 GMT is 09:00 on 8 June in Tokyo and noon on 7 June at Midway. Kondo's flagship Atago and Chokai (Cruiser Division 4), Myoko and Haguro (Cruiser Division 5) and Yura (Destroyer Squadron 4), sent south-west on 7 June to cover Mogami after Mikuma was sunk at 29-28N, 173-11E on the evening of 6 June, Midway time. The position and speed are those of the battleship and carrier file for this force: where Mogami, making about 12 knots for Truk, would have met it that morning. Mogami, badly damaged, and Kurita's Kumano and Suzuya are placed with it: the tabular records have Mogami rejoin Cruiser Division 7 and Mikuma's survivors go across to Kumano and Suzuya on 8 June, but give no hour or position, and where Kumano and Suzuya were in the two days after they left the collision is not on record. Mogami, Kumano and Suzuya reached Truk on 13-14 June; Atago and Chokai, Hashirajima on 14 June; Myoko and Haguro were sent to the Northern Force on 13 June. Its destroyers are from the order of battle as remembered. Kamikawa Maru was detached from it for the north at 20:20 on 6 June, with Kongo, Hiei and Zuiho; Chitose was sent to Wake on the 7th with Myoko, Haguro and Destroyer Division 9. Neither has a fix, and the force is kept in one. Source: combinedfleet.com, tabular records of movement (Kamikawa_t.htm, chitosesp_t.htm)."
     },
     {
       "name": "Aleutian Guard Force (First Fleet)",
@@ -127,8 +135,7 @@
         "maya",
         "akebono",
         "ushio",
-        "sazanami",
-        "shiokaze"
+        "sazanami"
       ],
       "fix": "estimated",
       "notes": "Kakuta's Carrier Division 4 (with Takao, Maya and destroyers in other files). After the Dutch Harbor strikes of 3 and 4 June it ran south to join Nagumo, was recalled on 5 June, and from 6 June covered the landings on Kiska and Attu (7 and 8 June, Tokyo time) from the south. No fix is in the sources used: the position is about 300 nautical miles south of Kiska, between the island and the support forces' station further south. Speed is an estimate. It stayed in northern waters and reached Ominato on 24 June. Takao and Maya (2nd section, Cruiser Division 4) with Kakuta's Junyo and Ryujo (in the battleship and carrier file, whose position and speed for this force are used here: about 300 nautical miles south of Kiska). After the Dutch Harbor strikes of 3-5 June the force rejoined the Northern Force on 6 June and from the 7th covered the Attu landing; the cruisers' tabular records give no position. They reached Ominato on 24 June. Its destroyers are from the order of battle as remembered."
@@ -181,10 +188,13 @@
         "kiso",
         "hibiki",
         "akatsuki",
-        "hokaze"
+        "hokaze",
+        "kimikawa-maru",
+        "shiokaze",
+        "kunashiri"
       ],
       "fix": "recorded",
-      "notes": "00:00 GMT is 09:00 on 8 June in Tokyo and noon on 7 June at Midway. Cruiser Division 21 (Tama, Kiso) with three destroyers, an auxiliary cruiser, a seaplane tender and two transports, which left Paramushiro on 1 June and landed its troops on Kiska on 7 June (the tabular records' date; the evening of 6 June by Aleutian time). The position is off Kiska Harbor on the island's east side, where the records have the force that day and Kiso still on 10 June. Tama left on 13 June and Kiso on the 18th. Its destroyers are from the order of battle as remembered."
+      "notes": "00:00 GMT is 09:00 on 8 June in Tokyo and noon on 7 June at Midway. Cruiser Division 21 (Tama, Kiso) with three destroyers, an auxiliary cruiser, a seaplane tender and two transports, which left Paramushiro on 1 June and landed its troops on Kiska on 7 June (the tabular records' date; the evening of 6 June by Aleutian time). The position is off Kiska Harbor on the island's east side, where the records have the force that day and Kiso still on 10 June. Tama left on 13 June and Kiso on the 18th. Its destroyers are from the order of battle as remembered. Kimikawa Maru left Paramushiro on 1 June with Shiokaze and steamed into Kiska Harbor on the 8th. Kunashiri took part in the landings, at Attu or Kiska: her record does not say which. Source: combinedfleet.com, tabular records of movement (Kimikawa_t.htm, shioka_t.htm, Kunashiri_t.htm)."
     },
     {
       "name": "Midway Invasion Force, Transport Group",
@@ -207,10 +217,13 @@
         "shiranui",
         "kasumi",
         "kagero",
-        "arare"
+        "arare",
+        "akebono-maru",
+        "argentina-maru",
+        "kiyosumi-maru"
       ],
       "fix": "estimated",
-      "notes": "00:00 GMT is 09:00 on 8 June in Tokyo and noon on 7 June at Midway. Jintsu, flagship of Tanaka's Destroyer Squadron 2, escorting the Midway transports, which left Saipan on 28 May, were bombed on 3 June about 570 miles west of Midway, turned back when the operation was abandoned on 5 June and reached Truk on 13 June. Her tabular record gives no position between. The position is worked along a direct track of about 1,650 nautical miles from the convoy's turning point, taken as about 27N, 172E, to Truk, three-eighths of the way along at the instant; it falls near Wake. Speed is the average that implies. Both the turning point and the directness of the track are assumptions. Its destroyers are from the order of battle as remembered."
+      "notes": "00:00 GMT is 09:00 on 8 June in Tokyo and noon on 7 June at Midway. Jintsu, flagship of Tanaka's Destroyer Squadron 2, escorting the Midway transports, which left Saipan on 28 May, were bombed on 3 June about 570 miles west of Midway, turned back when the operation was abandoned on 5 June and reached Truk on 13 June. Her tabular record gives no position between. The position is worked along a direct track of about 1,650 nautical miles from the convoy's turning point, taken as about 27N, 172E, to Truk, three-eighths of the way along at the instant; it falls near Wake. Speed is the average that implies. Both the turning point and the directness of the track are assumptions. Its destroyers are from the order of battle as remembered. The oiler Akebono Maru, torpedoed on 4 June, and the armed merchant cruisers Kiyosumi Maru and Argentina Maru were with it; the last two went on to Guam (13 June). Source: combinedfleet.com, tabular records of movement (AkebonoT_t.htm, Kiyosumi_t.htm, Argentina_t.htm)."
     },
     {
       "name": "Kinu, on passage to Tarakan",
@@ -738,6 +751,136 @@
       ],
       "fix": "estimated",
       "notes": "Both left Maizuru for Saipan on the 5th and arrived on the 13th. Placed south of the Bungo Channel, three days out. combinedfleet.com, tabular records of movement (RO-63.htm, RO-68.htm)."
+    },
+    {
+      "name": "1st Supply Group (First Carrier Striking Force)",
+      "side": "japan",
+      "position": {
+        "lat": 32.5,
+        "lon": 164.0
+      },
+      "speedKnots": 10,
+      "boundFor": "yokosuka",
+      "ships": [
+        "kyokuto-maru",
+        "kenyo-maru",
+        "kokuyo-maru",
+        "shinkoku-maru",
+        "toho-maru",
+        "nippon-maru"
+      ],
+      "fix": "estimated",
+      "notes": "The six oilers left the carriers at 03:07 on 3 June, Tokyo time. Nippon Maru and Shinkoku Maru reached Yokosuka on 13 June and Kenyo Maru, Kokuyo Maru and Toho Maru the Inland Sea on the 15th, which at 10 knots puts them about here five to seven days out; Kyokuto Maru's record has her at Yokosuka on the 25th. Source: combinedfleet.com, tabular records of movement (Kyokuto_t.htm, Kenyo_t.htm, Kokuyo_t.htm, Shinkoku_t.htm, Toho_t.htm, Nippon_t.htm).",
+      "oilTons": 26000,
+      "fuelNotes": "A judgement: a third of the six oilers' 13,000 tons each, the group having fuelled the Carrier Striking Force out to Midway and being on its way home. No amount is on record."
+    },
+    {
+      "name": "Merchant raiders Aikoku Maru and Hokoku Maru",
+      "side": "japan",
+      "position": {
+        "lat": -27.6,
+        "lon": 40.5
+      },
+      "speedKnots": 10,
+      "ships": [
+        "aikoku-maru",
+        "hokoku-maru"
+      ],
+      "fix": "estimated",
+      "notes": "With Submarine Squadron 8 south of the Mozambique Channel: Aikoku Maru sank the Elysia at 27-19S, 37-01E on 5 June, and the two met the submarines again on the 17th. The position is worked out from that; no fix is on record. Source: combinedfleet.com, tabular records of movement (Aikoku_t.htm, Hokoku_t.htm)."
+    },
+    {
+      "name": "Notoro, for Truk",
+      "side": "japan",
+      "position": {
+        "lat": 17.5,
+        "lon": 143.0
+      },
+      "speedKnots": 8,
+      "boundFor": "truk",
+      "ships": [
+        "notoro"
+      ],
+      "fix": "estimated",
+      "notes": "Left Sasebo at 15:00 on 2 June and arrived at Truk at 15:30 on the 12th; placed in proportion along the way. Source: combinedfleet.com, tabular records of movement (Notoro_t.htm)."
+    },
+    {
+      "name": "Escort Hachijo, for Iwatsuki",
+      "side": "japan",
+      "position": {
+        "lat": 44.6,
+        "lon": 149.3
+      },
+      "speedKnots": 8,
+      "boundFor": {
+        "lat": 45.7,
+        "lon": 149.4
+      },
+      "ships": [
+        "hachijo"
+      ],
+      "fix": "estimated",
+      "notes": "Left Muroran on 6 June for Iwatsuki on Urup, and arrived on the 9th. The position is worked out from that; no fix is on record. Source: combinedfleet.com, tabular records of movement (Hachijo_t.htm)."
+    },
+    {
+      "name": "Destroyer Satsuki, for Sasebo",
+      "side": "japan",
+      "position": {
+        "lat": 30.9,
+        "lon": 127.6
+      },
+      "speedKnots": 12,
+      "boundFor": "sasebo",
+      "ships": [
+        "satsuki"
+      ],
+      "fix": "estimated",
+      "notes": "She arrived at Sasebo on 9 June from convoy duty in the Southwest Area. The position is worked out from that; no fix is on record. Source: combinedfleet.com, tabular records of movement (satsuk_t.htm)."
+    },
+    {
+      "name": "Convoy escort Yunagi, for the Philippines",
+      "side": "japan",
+      "position": {
+        "lat": 28.6,
+        "lon": 126.6
+      },
+      "speedKnots": 8,
+      "boundFor": "manila",
+      "ships": [
+        "yunagi"
+      ],
+      "fix": "estimated",
+      "notes": "Left Moji on 6 June with convoys for Rabaul by way of the Philippines and Palau. The position is worked out from that; no fix is on record. Source: combinedfleet.com, tabular records of movement (yunagi_t.htm)."
+    },
+    {
+      "name": "Convoy escort Kuretake, for Mutsure",
+      "side": "japan",
+      "position": {
+        "lat": 31.4,
+        "lon": 128.0
+      },
+      "speedKnots": 9,
+      "boundFor": "moji",
+      "ships": [
+        "kuretake"
+      ],
+      "fix": "estimated",
+      "notes": "With convoy No. 219 from Keelung (5 June), which reached Mutsure at noon on the 9th. The position is worked out from that; no fix is on record. Source: combinedfleet.com, tabular records of movement (Kuretake_t.htm)."
+    },
+    {
+      "name": "Convoy escort Asagao, for Cape St Jacques",
+      "side": "japan",
+      "position": {
+        "lat": 18.6,
+        "lon": 115.0
+      },
+      "speedKnots": 8,
+      "boundFor": "saigon",
+      "ships": [
+        "asagao"
+      ],
+      "fix": "estimated",
+      "notes": "Left Mako at noon on 5 June with convoy No. 311 and arrived at Cape St Jacques at 08:00 on the 12th; placed in proportion along the way. Source: combinedfleet.com, tabular records of movement (Asagao_t.htm)."
     }
   ],
   "ports": [
@@ -747,8 +890,6 @@
         "zuikaku",
         "taiyo",
         "unyo",
-        "wakatake",
-        "kuretake",
         "sanae"
       ],
       "notes": "Zuikaku, her air group depleted in the Coral Sea, had been at Kure since 21 May and sailed on 11 June. Taiyo (as Kasuga Maru) left dock at Kure on 25 May and her record is then blank until August: she is placed at this, her last known port. Unyo (as Yawata Maru) commissioned at Kure on 31 May and first sailed on 25 July; her record is blank between, and she is placed at Kure likewise."
@@ -766,8 +907,7 @@
         "naka",
         "fumizuki",
         "minazuki",
-        "nagatsuki",
-        "satsuki"
+        "nagatsuki"
       ],
       "notes": "Naka, torpedoed by USS Seawolf off Christmas Island on 1 April and patched in dock at Singapore until 2 June, left Singapore on 3 June and arrived at Mako on 8 June, sailing on the 9th for Yokosuka and permanent repair at Maizuru. The hour of her arrival is not on record: she is placed at Mako. Able to steam, but not fit for action until her repairs were finished in 1943."
     },
@@ -782,11 +922,7 @@
       "base": "surabaya",
       "ships": [
         "isuzu",
-        "natori",
-        "asakaze",
-        "harukaze",
-        "matsukaze",
-        "hatakaze"
+        "natori"
       ],
       "notes": "Cruiser Division 16 of the Second Southern Expeditionary Fleet. Isuzu, its flagship, had been at Surabaya since 25 May and left for Batavia on 9 June. Natori's tabular record has her patrol the Java Sea from Batavia in May, come round to Surabaya in June on a day it does not give, and leave Surabaya on 9 June for Mako and a refit at Maizuru: she is placed at Surabaya, her last known port before that sailing."
     },
@@ -798,40 +934,11 @@
       "notes": "Kashima, flagship of the Fourth Fleet, at Truk as guard ship from 16 May until July."
     },
     {
-      "base": "rabaul",
-      "ships": [
-        "mutsuki",
-        "yayoi",
-        "mochizuki",
-        "uzuki",
-        "yuzuki",
-        "oite",
-        "asanagi",
-        "yunagi",
-        "akikaze",
-        "hakaze",
-        "tachikaze"
-      ],
-      "notes": "Destroyers, at their flotilla's base or last known port."
-    },
-    {
       "base": "ominato",
       "ships": [
-        "kamikaze",
         "nokaze",
         "namikaze",
-        "numakaze",
-        "usugumo"
-      ],
-      "notes": "Destroyers, at their flotilla's base or last known port."
-    },
-    {
-      "base": "sasebo",
-      "ships": [
-        "minekaze",
-        "asagao",
-        "fuyo",
-        "karukaya"
+        "numakaze"
       ],
       "notes": "Destroyers, at their flotilla's base or last known port."
     },
@@ -845,136 +952,11 @@
       "notes": "Destroyers, at their flotilla's base or last known port."
     },
     {
-      "base": "kure",
-      "ships": [
-        "chitose",
-        "chiyoda",
-        "nisshin",
-        "notoro",
-        "akitsushima",
-        "itsukushima",
-        "yaeyama",
-        "shirataka",
-        "kamikawa-maru",
-        "kiyokawa-maru",
-        "kimikawa-maru",
-        "shiretoko",
-        "sata",
-        "tsurumi",
-        "shiriya",
-        "iro",
-        "ondo",
-        "hayatomo",
-        "naruto",
-        "kyokuto-maru",
-        "kenyo-maru",
-        "kokuyo-maru",
-        "shinkoku-maru",
-        "toho-maru",
-        "toei-maru",
-        "nippon-maru",
-        "akebono-maru",
-        "hatsutaka",
-        "aotaka",
-        "wakataka"
-      ],
-      "notes": "Placed by rule (b4): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
-    },
-    {
-      "base": "rabaul",
-      "ships": [
-        "kamoi",
-        "tsugaru",
-        "kinryu-maru",
-        "kiyosumi-maru"
-      ],
-      "notes": "Placed by rule (b4): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
-    },
-    {
       "base": "truk",
       "ships": [
         "akashi"
       ],
       "notes": "Placed by rule (b4): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
-    },
-    {
-      "base": "kwajalein",
-      "ships": [
-        "tender-jingei",
-        "tender-chogei",
-        "hokoku-maru",
-        "aikoku-maru"
-      ],
-      "notes": "Placed by rule (b4): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
-    },
-    {
-      "base": "truk",
-      "ships": [
-        "ro-11",
-        "ro-12",
-        "ro-13",
-        "ro-14",
-        "ro-15",
-        "ro-16",
-        "ro-17",
-        "ro-18",
-        "ro-19",
-        "ro-22",
-        "ro-23",
-        "ro-24",
-        "ro-25",
-        "ro-26",
-        "ro-27",
-        "ro-28",
-        "ro-29",
-        "ro-30",
-        "ro-31",
-        "ro-32"
-      ],
-      "notes": "Placed by rule (b2): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
-    },
-    {
-      "base": "ominato",
-      "ships": [
-        "shimushu",
-        "ishigaki",
-        "hachijo",
-        "kunashiri"
-      ],
-      "notes": "Placed by rule (b2): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
-    },
-    {
-      "base": "mako",
-      "ships": [
-        "hiyodori",
-        "tomozuru"
-      ],
-      "notes": "Placed by rule (b2): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
-    },
-    {
-      "base": "mako",
-      "ships": [
-        "chidori",
-        "manazuru",
-        "hatsukari"
-      ],
-      "notes": "Placed by rule (b5): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
-    },
-    {
-      "base": "truk",
-      "ships": [
-        "ro-57",
-        "ro-58",
-        "ro-59"
-      ],
-      "notes": "Placed by rule (b5): each lies at the base her kind worked from on the day, her own position not being on record. UNSURE."
-    },
-    {
-      "base": "yokosuka",
-      "ships": [
-        "argentina-maru"
-      ],
-      "notes": "Argentina Maru, back from carrying troops for the Midway landing. UNSURE: placed at Yokosuka from memory."
     },
     {
       "base": "yokosuka",
@@ -1008,6 +990,198 @@
         "ro-67"
       ],
       "notes": "At Sasebo since 2 April; their next movement is with the Fifth Fleet in July. combinedfleet.com, tabular records of movement (RO-65.htm, RO-67.htm)."
+    },
+    {
+      "base": "truk",
+      "ships": [
+        "sata",
+        "tsurumi",
+        "oite",
+        "yayoi"
+      ],
+      "notes": "Sata and Akashi reached Truk on 4 June with Kondo's supply group, and Sata sailed about the 11th with Destroyer Division 2, which escorted Tsurumi as well: Tsurumi's own record doesn't give her call at Truk. Oite arrived on 5 June. Yayoi's last recorded place before 1 July, when she sailed from Truk, is Rabaul in May (UNSURE). Source: combinedfleet.com, tabular records of movement (Sata_t.htm, Tsurumi_t.htm, oite_t.htm, yayoi_t.htm)."
+    },
+    {
+      "base": "palau",
+      "ships": [
+        "mutsuki",
+        "mochizuki"
+      ],
+      "notes": "UNSURE: their next recorded movement is a convoy from Palau to Truk, 13 to 16 June. Source: combinedfleet.com, tabular records of movement (mutsuk_t.htm, mochiz_t.htm)."
+    },
+    {
+      "base": "sasebo",
+      "ships": [
+        "uzuki",
+        "yuzuki",
+        "asanagi",
+        "akikaze",
+        "kinryu-maru",
+        "minekaze"
+      ],
+      "notes": "Uzuki and Yuzuki were refitting from 28 May (Uzuki left the dock on 8 June) and sailed on the 19th and 16th. Asanagi was under repair from 18 May. Akikaze and Kinryu Maru sailed for Truk on the 8th. Minekaze was on patrol from Sasebo. Source: combinedfleet.com, tabular records of movement (uzuki_t.htm, yuzuki_t.htm, asanag_t.htm, akikaz_t.htm, Kinryu_t.htm, mineka_t.htm)."
+    },
+    {
+      "base": "maizuru",
+      "ships": [
+        "hakaze"
+      ],
+      "notes": "Arrived on 23 May and docked for repairs; sailed on 13 June. Source: combinedfleet.com, tabular records of movement (hakaze_t.htm)."
+    },
+    {
+      "base": "wotje",
+      "ships": [
+        "tachikaze",
+        "kamoi"
+      ],
+      "notes": "Tachikaze reached Wotje on 31 May for patrols in the Marshalls. Kamoi arrived on 27 May and was next at Jaluit on 10 June. Source: combinedfleet.com, tabular records of movement (tachik_t.htm, Kamoi_t.htm)."
+    },
+    {
+      "base": "yokosuka",
+      "ships": [
+        "hatakaze",
+        "ondo",
+        "tsugaru"
+      ],
+      "notes": "Hatakaze was patrolling Tokyo Bay from June; Ondo was there from the 3rd to the 13th; Tsugaru left the dock on the 8th. Source: combinedfleet.com, tabular records of movement (hataka_t.htm, Ondo_t.htm, tsugaru_t.htm)."
+    },
+    {
+      "base": "penang",
+      "ships": [
+        "asakaze",
+        "hatsutaka"
+      ],
+      "notes": "Asakaze ended her patrols about Sabang on 2 June and sailed from Penang on the 11th, as did Hatsutaka. Source: combinedfleet.com, tabular records of movement (asakaz_t.htm, Hatsutaka_t.htm)."
+    },
+    {
+      "base": "singapore",
+      "ships": [
+        "matsukaze",
+        "shimushu"
+      ],
+      "notes": "Matsukaze was escorting convoys between Singapore and Indochina from 7 May; Shimushu arrived on 7 June and sailed on the 10th. Source: combinedfleet.com, tabular records of movement (matsuk_t.htm, Shimushu_t.htm)."
+    },
+    {
+      "base": "saigon",
+      "ships": [
+        "harukaze",
+        "karukaya"
+      ],
+      "notes": "Harukaze was escorting convoys off Indochina from 25 April. Karukaya arrived at Cape St Jacques at noon on 8 June. Source: combinedfleet.com, tabular records of movement (haruka_t.htm, Karukaya_t.htm)."
+    },
+    {
+      "base": "manila",
+      "ships": [
+        "wakatake",
+        "fuyo"
+      ],
+      "notes": "They arrived at 10:00 on 8 June, an hour after the opening, with the RIKU convoy. Source: combinedfleet.com, tabular records of movement (Wakatake_t.htm, Fuyo_t.htm)."
+    },
+    {
+      "base": "paramushiro",
+      "ships": [
+        "kamikaze",
+        "ishigaki"
+      ],
+      "notes": "Kamikaze arrived at Kashiwabara Bay on 3 June. Ishigaki was based at Kataoka Bay, across the strait, from the 2nd. Source: combinedfleet.com, tabular records of movement (kamika_t.htm, Ishigaki_t.htm)."
+    },
+    {
+      "base": "ominato",
+      "ships": [
+        "shiriya"
+      ],
+      "notes": "Arrived on 30 May and stayed until 20 June. Source: combinedfleet.com, tabular records of movement (Shiriya_t.htm)."
+    },
+    {
+      "base": "muroran",
+      "ships": [
+        "shiretoko"
+      ],
+      "notes": "There from 7 to 10 June. Source: combinedfleet.com, tabular records of movement (Shiretoko_t.htm)."
+    },
+    {
+      "base": "kendari",
+      "ships": [
+        "hayatomo"
+      ],
+      "notes": "Arrived at 05:00 on 8 June from Makassar. Source: combinedfleet.com, tabular records of movement (Hayatomo_t.htm)."
+    },
+    {
+      "base": "koepang",
+      "ships": [
+        "aotaka"
+      ],
+      "notes": "Arrived on 1 June; she was next at Singapore, on the 13th. Source: combinedfleet.com, tabular records of movement (Aotaka_t.htm)."
+    },
+    {
+      "base": "surabaya",
+      "ships": [
+        "itsukushima",
+        "wakataka",
+        "shirataka"
+      ],
+      "notes": "Itsukushima was taking on stores there from the 7th; Wakataka was fuelled there on the 3rd; Shirataka was based there from March and sailed on 7 August. Source: combinedfleet.com, tabular records of movement (Itsukushima_t.htm, Wakataka_t.htm, Shirataka_t.htm)."
+    },
+    {
+      "base": "keelung",
+      "ships": [
+        "yaeyama"
+      ],
+      "notes": "There from 3 to 17 June. Source: combinedfleet.com, tabular records of movement (Yaeyama_t.htm)."
+    },
+    {
+      "base": "rabaul",
+      "ships": [
+        "akitsushima",
+        "kiyokawa-maru"
+      ],
+      "notes": "Akitsushima was at Rabaul throughout June, Kiyokawa Maru from the 6th. Source: combinedfleet.com, tabular records of movement (Akitsush.htm, Kiyokawa_t.htm)."
+    },
+    {
+      "base": "kwajalein",
+      "ships": [
+        "tender-jingei"
+      ],
+      "notes": "UNSURE: her record puts her at Truk on 10 April and Rabaul on 14 July, and gives no place for June. Left with her squadron's other tender duties at Kwajalein. Source: combinedfleet.com, tabular records of movement (Jingei_t.htm)."
+    },
+    {
+      "base": "osaka",
+      "ships": [
+        "chidori",
+        "manazuru"
+      ],
+      "notes": "Patrolling from Kushimoto (Chidori, from 6 June) and Yura (Manazuru), at the mouth of the Kii Channel; Osaka is the nearest base. Source: combinedfleet.com, tabular records of movement (chidor_t.htm, manazu_t.htm)."
+    },
+    {
+      "base": "hong-kong",
+      "ships": [
+        "hiyodori"
+      ],
+      "notes": "On patrol and escort duty about Hong Kong from December to August. Source: combinedfleet.com, tabular records of movement (hiyodo_t.htm)."
+    },
+    {
+      "base": "ambon",
+      "ships": [
+        "tomozuru"
+      ],
+      "notes": "On patrol and escort duty from Ambon and western New Guinea from the end of March; sailed from Ambon on 5 August. Source: combinedfleet.com, tabular records of movement (tomozu_t.htm)."
+    },
+    {
+      "base": "davao",
+      "ships": [
+        "hatsukari"
+      ],
+      "notes": "Escorting shipping from Ambon by Davao to Manila between 31 May and 23 June; Davao is the middle of it. Source: combinedfleet.com, tabular records of movement (htsukr_t.htm)."
+    },
+    {
+      "base": "kure",
+      "ships": [
+        "ro-57",
+        "ro-58",
+        "ro-59",
+        "ro-31"
+      ],
+      "notes": "Submarine Division 6 (RO-57, RO-58, RO-59) moved from the Yokosuka gunnery school to the Kure Naval District on 1 November 1941 and trained crews in home waters through the war; RO-31 was a training boat of the same district from 9 February 1942 (Wikipedia, \"Japanese submarine Ro-57\", \"Ro-58\", \"Ro-59\" and \"Ro-31\")."
     }
   ],
   "laidUp": [
@@ -1119,6 +1293,24 @@
       "base": "sasebo",
       "until": "1942-07-09",
       "why": "Overhauling at Sasebo from 30 May; the day given is the day she sailed (combinedfleet.com, RO-34.htm)."
+    },
+    {
+      "ship": "usugumo",
+      "base": "maizuru",
+      "until": "1942-07-20",
+      "why": "Mined off South China on 15 August 1940 and in dock at Maizuru until 20 July 1942 (source: combinedfleet.com, tabular record of movement, usugum_t.htm)."
+    },
+    {
+      "ship": "iro",
+      "base": "kure",
+      "until": "1942-06-23",
+      "why": "In dry dock at Kure for repairs from 30 May; undocked and sailed on 23 June (source: combinedfleet.com, tabular record of movement, Iro_t.htm)."
+    },
+    {
+      "ship": "tender-chogei",
+      "base": "kure",
+      "until": "1942-06-30",
+      "why": "Repairs at Kure in May and June after a collision with I-153 on 6 May. The day they ended is not on record: the end of June stands for it (source: combinedfleet.com, tabular record of movement, Chogei_t.htm)."
     }
   ],
   "elsewhere": [

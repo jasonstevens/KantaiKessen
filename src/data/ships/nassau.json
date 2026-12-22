@@ -5,7 +5,7 @@
   "commissioned": "1942-08-20",
   "joins": {
     "date": "1942-10-10",
-    "base": "pearl-harbor",
+    "base": "san-francisco",
     "fix": "recorded"
   },
   "sensors": [
@@ -25,5 +25,5 @@
   "sources": [
     "Wikipedia, \"USS Nassau (CVE-16)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She was at San Francisco Bay on 10 October 1942 (Wikipedia, \"USS Nassau (CVE-16)\")."
 }

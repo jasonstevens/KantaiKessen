@@ -4,8 +4,8 @@
   "navy": "unitedStates",
   "commissioned": "1943-10-22",
   "joins": {
-    "date": "1944-09-29",
-    "base": "sydney",
+    "date": "1944-01-28",
+    "base": "funafuti",
     "fix": "recorded"
   },
   "fate": {
@@ -14,5 +14,6 @@
   },
   "sources": [
     "Wikipedia, \"USS Foreman (DE-633)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+  ],
+  "notes": "She was at Funafuti on 28 January 1944 (Wikipedia, \"USS Foreman (DE-633)\")."
 }

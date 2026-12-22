@@ -4,9 +4,9 @@
   "navy": "unitedStates",
   "commissioned": "1942-10-01",
   "joins": {
-    "date": "1943-03-15",
+    "date": "1943-03-24",
     "base": "pearl-harbor",
-    "fix": "estimated"
+    "fix": "recorded"
   },
   "canal": {},
   "fate": {
@@ -18,5 +18,5 @@
     "Wikipedia, \"USS Scorpion (SS-278)\", and the works it cites: commissioning and fate from the article's summary box.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Scorpion (SS-278)\"); the day she passed it is worked back from her arrival."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+  "notes": "She was at Pearl Harbor on 24 March 1943 (Wikipedia, \"USS Scorpion (SS-278)\")."
 }

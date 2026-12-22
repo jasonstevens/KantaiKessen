@@ -4,7 +4,7 @@
   "navy": "unitedStates",
   "commissioned": "1943-06-08",
   "joins": {
-    "date": "1943-08-08",
+    "date": "1943-09-11",
     "base": "brisbane",
     "fix": "recorded"
   },
@@ -16,5 +16,6 @@
   "sources": [
     "Wikipedia, \"USS Rasher (SS-269)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Rasher (SS-269)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She was at Brisbane on 11 September 1943 (Wikipedia, \"USS Rasher (SS-269)\")."
 }

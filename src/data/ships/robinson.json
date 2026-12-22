@@ -5,7 +5,7 @@
   "commissioned": "1944-01-31",
   "joins": {
     "date": "1944-04-08",
-    "base": "pearl-harbor",
+    "base": "puget-sound",
     "fix": "recorded"
   },
   "sensors": [
@@ -29,5 +29,5 @@
     "Wikipedia, \"USS Robinson (DD-562)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Her radar is her class's as completed, from the day she commissioned (or the day the set first went to sea, if later): by rule, not from her own record."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She was at Puget Sound (Bremerton) on 8 April 1944 (Wikipedia, \"USS Robinson (DD-562)\")."
 }

@@ -4,11 +4,13 @@
   "navy": "unitedStates",
   "commissioned": "1943-02-01",
   "joins": {
-    "date": "1943-07-15",
+    "date": "1943-08-09",
     "base": "pearl-harbor",
-    "fix": "estimated"
+    "fix": "recorded"
   },
-  "canal": {},
+  "canal": {
+    "date": "1943-07-26"
+  },
   "sensors": [
     {
       "sensor": "usn-sc",
@@ -30,7 +32,7 @@
   "sources": [
     "Wikipedia, \"USS Stevens (DD-479)\", and the works it cites: commissioning and fate from the article's summary box.",
     "Her radar is her class's as completed, from the day she commissioned (or the day the set first went to sea, if later): by rule, not from her own record.",
-    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Stevens (DD-479)\"); the day she passed it is worked back from her arrival."
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Stevens (DD-479)\"); the day she passed it is from the article."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She was at Pearl Harbor on 9 August 1943 (Wikipedia, \"USS Stevens (DD-479)\")."
 }

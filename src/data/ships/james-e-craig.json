@@ -4,9 +4,9 @@
   "navy": "unitedStates",
   "commissioned": "1943-11-11",
   "joins": {
-    "date": "1944-01-08",
+    "date": "1944-01-25",
     "base": "pearl-harbor",
-    "fix": "recorded"
+    "fix": "estimated"
   },
   "canal": {
     "date": "1944-01-08"
@@ -17,5 +17,6 @@
   "sources": [
     "Wikipedia, \"USS James E. Craig (DE-201)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS James E. Craig (DE-201)\")."
-  ]
+  ],
+  "notes": "She is given Pearl Harbor on 25 January 1944, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS James E. Craig (DE-201)\")."
 }

@@ -3,12 +3,6 @@
   "class": "cimarron",
   "navy": "unitedStates",
   "commissioned": "1940-12-05",
-  "joins": {
-    "date": "1942-06-15",
-    "base": "dutch-harbor",
-    "fix": "estimated"
-  },
-  "canal": {},
   "fate": {
     "kind": "survived",
     "how": "Sold"

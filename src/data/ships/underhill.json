@@ -4,8 +4,8 @@
   "navy": "unitedStates",
   "commissioned": "1943-11-15",
   "joins": {
-    "date": "1945-02-08",
-    "base": "pearl-harbor",
+    "date": "1945-03-15",
+    "base": "manus",
     "fix": "recorded"
   },
   "canal": {},
@@ -17,5 +17,6 @@
   "sources": [
     "Wikipedia, \"USS Underhill (DE-682)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Underhill (DE-682)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She was at Manus (Seeadler Harbour) on 15 March 1945 (Wikipedia, \"USS Underhill (DE-682)\")."
 }

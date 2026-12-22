@@ -4,8 +4,8 @@
   "navy": "unitedStates",
   "commissioned": "1943-10-12",
   "joins": {
-    "date": "1945-05-30",
-    "base": "pearl-harbor",
+    "date": "1945-07-08",
+    "base": "adak",
     "fix": "recorded"
   },
   "canal": {},
@@ -16,5 +16,6 @@
   "sources": [
     "Wikipedia, \"USS Mills (DE-383)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Mills (DE-383)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She reached Adak (Kuluk Bay) on 8 July 1945 (Wikipedia, \"USS Mills (DE-383)\")."
 }

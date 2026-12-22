@@ -4,8 +4,8 @@
   "navy": "unitedStates",
   "commissioned": "1943-04-09",
   "joins": {
-    "date": "1943-05-20",
-    "base": "pearl-harbor",
+    "date": "1943-07-05",
+    "base": "dutch-harbor",
     "fix": "recorded"
   },
   "canal": {},
@@ -16,5 +16,6 @@
   "sources": [
     "Wikipedia, \"USS Schuylkill (AO-76)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Schuylkill (AO-76)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She was at Dutch Harbor on 5 July 1943 (Wikipedia, \"USS Schuylkill (AO-76)\")."
 }

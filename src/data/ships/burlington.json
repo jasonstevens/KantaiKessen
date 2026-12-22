@@ -5,7 +5,7 @@
   "commissioned": "1944-04-03",
   "joins": {
     "date": "1944-08-01",
-    "base": "pearl-harbor",
+    "base": "san-pedro",
     "fix": "recorded"
   },
   "fate": {
@@ -14,5 +14,6 @@
   },
   "sources": [
     "Wikipedia, \"USS Burlington (PF-51)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+  ],
+  "notes": "She was at San Pedro (Los Angeles) on 1 August 1944 (Wikipedia, \"USS Burlington (PF-51)\")."
 }

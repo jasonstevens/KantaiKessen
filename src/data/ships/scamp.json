@@ -4,7 +4,7 @@
   "navy": "unitedStates",
   "commissioned": "1942-09-18",
   "joins": {
-    "date": "1943-01-19",
+    "date": "1943-02-13",
     "base": "pearl-harbor",
     "fix": "recorded"
   },
@@ -17,5 +17,6 @@
   "sources": [
     "Wikipedia, \"USS Scamp (SS-277)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Scamp (SS-277)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She was at Pearl Harbor on 13 February 1943 (Wikipedia, \"USS Scamp (SS-277)\")."
 }

@@ -5,7 +5,7 @@
   "commissioned": "1942-03-31",
   "joins": {
     "date": "1942-08-28",
-    "base": "pearl-harbor",
+    "base": "efate",
     "fix": "recorded"
   },
   "sensors": [
@@ -26,5 +26,5 @@
   "sources": [
     "Wikipedia, \"USS Laffey (DD-459)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She was at Efate (Havannah Harbour) on 28 August 1942 (Wikipedia, \"USS Laffey (DD-459)\")."
 }

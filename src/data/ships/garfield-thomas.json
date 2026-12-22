@@ -4,7 +4,7 @@
   "navy": "unitedStates",
   "commissioned": "1944-01-24",
   "joins": {
-    "date": "1945-06-09",
+    "date": "1945-07-20",
     "base": "pearl-harbor",
     "fix": "recorded"
   },
@@ -16,5 +16,6 @@
   "sources": [
     "Wikipedia, \"USS Garfield Thomas (DE-193)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Garfield Thomas (DE-193)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She reached Pearl Harbor on 20 July 1945 (Wikipedia, \"USS Garfield Thomas (DE-193)\")."
 }

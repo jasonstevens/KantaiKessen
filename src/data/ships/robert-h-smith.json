@@ -4,16 +4,19 @@
   "navy": "unitedStates",
   "commissioned": "1944-08-04",
   "joins": {
-    "date": "1944-11-28",
-    "base": "pearl-harbor",
+    "date": "1944-12-09",
+    "base": "san-pedro",
     "fix": "recorded"
   },
-  "canal": {},
+  "canal": {
+    "date": "1944-11-28"
+  },
   "fate": {
     "kind": "survived"
   },
   "sources": [
     "Wikipedia, \"USS Robert H. Smith (DM-23)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
-    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Robert H. Smith (DM-23)\"); the day she passed it is worked back from her arrival."
-  ]
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Robert H. Smith (DM-23)\"); the day she passed it is from the article."
+  ],
+  "notes": "She was at San Pedro (Los Angeles) on 9 December 1944 (Wikipedia, \"USS Robert H. Smith (DM-23)\")."
 }

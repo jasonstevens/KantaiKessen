@@ -5,7 +5,7 @@
   "commissioned": "1943-10-01",
   "joins": {
     "date": "1944-01-12",
-    "base": "pearl-harbor",
+    "base": "san-diego",
     "fix": "recorded"
   },
   "fate": {
@@ -14,5 +14,6 @@
   },
   "sources": [
     "Wikipedia, \"USS Glendale (PF-36)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+  ],
+  "notes": "She was at San Diego on 12 January 1944 (Wikipedia, \"USS Glendale (PF-36)\")."
 }

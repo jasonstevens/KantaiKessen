@@ -4,9 +4,9 @@
   "navy": "unitedStates",
   "commissioned": "1943-10-23",
   "joins": {
-    "date": "1944-10-18",
-    "base": "pearl-harbor",
-    "fix": "recorded"
+    "date": "1944-02-15",
+    "base": "noumea",
+    "fix": "estimated"
   },
   "fate": {
     "kind": "survived",
@@ -14,5 +14,6 @@
   },
   "sources": [
     "Wikipedia, \"USS San Pedro (PF-37)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+  ],
+  "notes": "She is given Nouméa on 15 February 1944, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS San Pedro (PF-37)\")."
 }

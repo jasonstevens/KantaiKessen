@@ -5,7 +5,7 @@
   "commissioned": "1943-01-08",
   "joins": {
     "date": "1943-07-25",
-    "base": "pearl-harbor",
+    "base": "san-francisco",
     "fix": "recorded"
   },
   "canal": {},
@@ -33,5 +33,5 @@
     "Her radar is her class's as completed, from the day she commissioned (or the day the set first went to sea, if later): by rule, not from her own record.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Spence (DD-512)\"); the day she passed it is worked back from her arrival."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She was at San Francisco Bay on 25 July 1943 (Wikipedia, \"USS Spence (DD-512)\")."
 }

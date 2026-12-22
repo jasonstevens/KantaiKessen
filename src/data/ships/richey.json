@@ -4,8 +4,8 @@
   "navy": "unitedStates",
   "commissioned": "1943-10-30",
   "joins": {
-    "date": "1945-05-15",
-    "base": "pearl-harbor",
+    "date": "1945-07-15",
+    "base": "adak",
     "fix": "estimated"
   },
   "canal": {},
@@ -16,5 +16,5 @@
     "Wikipedia, \"USS Richey (DE-385)\", and the works it cites: commissioning and fate from the article's summary box.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Richey (DE-385)\"); the day she passed it is worked back from her arrival."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+  "notes": "She is given Adak (Kuluk Bay) on 15 July 1945, worked out from the days her article gives on either side of it (Wikipedia, \"USS Richey (DE-385)\")."
 }

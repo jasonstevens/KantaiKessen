@@ -4,8 +4,8 @@
   "navy": "unitedStates",
   "commissioned": "1945-03-29",
   "joins": {
-    "date": "1945-06-21",
-    "base": "pearl-harbor",
+    "date": "1945-08-02",
+    "base": "guam",
     "fix": "recorded"
   },
   "fate": {
@@ -13,5 +13,6 @@
   },
   "sources": [
     "Wikipedia, \"USS Stickleback (SS-415)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+  ],
+  "notes": "She was at Guam (Apra Harbor) on 2 August 1945 (Wikipedia, \"USS Stickleback (SS-415)\")."
 }

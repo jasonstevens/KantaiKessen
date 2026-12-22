@@ -4,9 +4,9 @@
   "navy": "unitedStates",
   "commissioned": "1944-02-03",
   "joins": {
-    "date": "1944-09-06",
-    "base": "pearl-harbor",
-    "fix": "recorded"
+    "date": "1944-04-20",
+    "base": "san-diego",
+    "fix": "estimated"
   },
   "sensors": [
     {
@@ -25,5 +25,5 @@
   "sources": [
     "Wikipedia, \"USS Savo Island (CVE-78)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She is given San Diego on 20 April 1944, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Savo Island (CVE-78)\")."
 }

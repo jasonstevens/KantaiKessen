@@ -5,7 +5,7 @@
   "commissioned": "1943-11-30",
   "joins": {
     "date": "1944-02-12",
-    "base": "pearl-harbor",
+    "base": "san-pedro",
     "fix": "recorded"
   },
   "fate": {
@@ -14,5 +14,6 @@
   },
   "sources": [
     "Wikipedia, \"USS Waterman (DE-740)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+  ],
+  "notes": "She was at San Pedro (Los Angeles) on 12 February 1944 (Wikipedia, \"USS Waterman (DE-740)\")."
 }

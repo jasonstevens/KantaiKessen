@@ -5,7 +5,7 @@
   "commissioned": "1943-08-07",
   "joins": {
     "date": "1943-09-22",
-    "base": "pearl-harbor",
+    "base": "san-diego",
     "fix": "recorded"
   },
   "sensors": [
@@ -26,5 +26,5 @@
   "sources": [
     "Wikipedia, \"USS Liscome Bay (CVE-56)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She was at San Diego on 22 September 1943 (Wikipedia, \"USS Liscome Bay (CVE-56)\")."
 }

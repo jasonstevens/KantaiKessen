@@ -4,8 +4,8 @@
   "navy": "unitedStates",
   "commissioned": "1944-02-11",
   "joins": {
-    "date": "1944-03-13",
-    "base": "pearl-harbor",
+    "date": "1944-03-17",
+    "base": "san-francisco",
     "fix": "recorded"
   },
   "sensors": [
@@ -26,5 +26,5 @@
   "sources": [
     "Wikipedia, \"USS Ommaney Bay (CVE-79)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She was at San Francisco Bay on 17 March 1944 (Wikipedia, \"USS Ommaney Bay (CVE-79)\")."
 }

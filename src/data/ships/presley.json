@@ -4,8 +4,8 @@
   "navy": "unitedStates",
   "commissioned": "1944-11-07",
   "joins": {
-    "date": "1945-01-24",
-    "base": "pearl-harbor",
+    "date": "1945-03-22",
+    "base": "noumea",
     "fix": "recorded"
   },
   "canal": {
@@ -18,5 +18,6 @@
   "sources": [
     "Wikipedia, \"USS Presley (DE-371)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Presley (DE-371)\")."
-  ]
+  ],
+  "notes": "She was at Nouméa on 22 March 1945 (Wikipedia, \"USS Presley (DE-371)\")."
 }

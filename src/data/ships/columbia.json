@@ -3,6 +3,11 @@
   "class": "cleveland-1942",
   "navy": "unitedStates",
   "commissioned": "1942-07-29",
+  "joins": {
+    "date": "1942-12-10",
+    "base": "espiritu-santo",
+    "fix": "estimated"
+  },
   "canal": {},
   "refits": [
     {
@@ -11,11 +16,6 @@
       "days": 58
     }
   ],
-  "joins": {
-    "date": "1942-11-13",
-    "base": "pearl-harbor",
-    "fix": "recorded"
-  },
   "sensors": [
     {
       "sensor": "usn-sk",
@@ -41,5 +41,5 @@
     "R. E. Davis, \"Calling all USS Cleveland class (CL) fans\", The Ship Model Forum (shipmodels.info, 21 November 2012), compiled from DANFS and photographs: the light-gun fit of 1944-45 authorized on 29 April 1944.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Columbia (CL-56)\"); the day she passed it is worked back from her arrival."
   ],
-  "notes": "Her refit to the cleveland class is taken as her \"thorough overhaul\" at San Francisco, 23 April to 20 June 1944 (Wikipedia after DANFS), the first after the fit was authorized on 29 April 1944 (Davis). No source found says what light guns it fitted (UNSURE); at her overhaul at San Pedro, February to April 1945, her single 20 mm gave way to twins. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "Her refit to the cleveland class is taken as her \"thorough overhaul\" at San Francisco, 23 April to 20 June 1944 (Wikipedia after DANFS), the first after the fit was authorized on 29 April 1944 (Davis). No source found says what light guns it fitted (UNSURE); at her overhaul at San Pedro, February to April 1945, her single 20 mm gave way to twins. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She is given Espiritu Santo (Segond Channel) on 10 December 1942, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Columbia (CL-56)\")."
 }

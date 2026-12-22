@@ -4,9 +4,9 @@
   "navy": "unitedStates",
   "commissioned": "1944-07-08",
   "joins": {
-    "date": "1945-07-03",
-    "base": "pearl-harbor",
-    "fix": "recorded"
+    "date": "1944-08-20",
+    "base": "san-francisco",
+    "fix": "estimated"
   },
   "sensors": [
     {
@@ -25,5 +25,5 @@
   "sources": [
     "Wikipedia, \"USS Munda (CVE-104)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She is given San Francisco Bay on 20 August 1944, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Munda (CVE-104)\")."
 }

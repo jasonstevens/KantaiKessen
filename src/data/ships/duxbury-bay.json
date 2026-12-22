@@ -5,7 +5,7 @@
   "commissioned": "1944-12-31",
   "joins": {
     "date": "1945-03-12",
-    "base": "pearl-harbor",
+    "base": "san-diego",
     "fix": "recorded"
   },
   "fate": {
@@ -14,5 +14,6 @@
   },
   "sources": [
     "Wikipedia, \"USS Duxbury Bay (AVP-38)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+  ],
+  "notes": "She was at San Diego on 12 March 1945 (Wikipedia, \"USS Duxbury Bay (AVP-38)\")."
 }

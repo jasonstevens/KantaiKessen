@@ -4,9 +4,9 @@
   "navy": "unitedStates",
   "commissioned": "1943-11-10",
   "joins": {
-    "date": "1945-08-02",
+    "date": "1945-08-18",
     "base": "pearl-harbor",
-    "fix": "recorded"
+    "fix": "estimated"
   },
   "canal": {
     "date": "1945-08-02"
@@ -18,5 +18,6 @@
   "sources": [
     "Wikipedia, \"USS Lansing (DE-388)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Lansing (DE-388)\")."
-  ]
+  ],
+  "notes": "She is given Pearl Harbor on 18 August 1945, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Lansing (DE-388)\")."
 }

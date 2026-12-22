@@ -4,11 +4,13 @@
   "navy": "unitedStates",
   "commissioned": "1941-05-15",
   "joins": {
-    "date": "1942-08-23",
-    "base": "noumea",
+    "date": "1942-09-14",
+    "base": "tongatabu",
     "fix": "recorded"
   },
-  "canal": {},
+  "canal": {
+    "date": "1942-08-28"
+  },
   "sensors": [
     {
       "sensor": "usn-sc",
@@ -29,7 +31,7 @@
   },
   "sources": [
     "Wikipedia, \"USS Washington (BB-56)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
-    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Washington (BB-56)\"); the day she passed it is worked back from her arrival."
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Washington (BB-56)\"); the day she passed it is from the article."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She was at Tongatabu (Nukualofa) on 14 September 1942 (Wikipedia, \"USS Washington (BB-56)\")."
 }

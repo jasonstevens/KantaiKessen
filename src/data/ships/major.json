@@ -4,9 +4,9 @@
   "navy": "unitedStates",
   "commissioned": "1944-02-12",
   "joins": {
-    "date": "1945-04-01",
+    "date": "1945-03-10",
     "base": "pearl-harbor",
-    "fix": "recorded"
+    "fix": "estimated"
   },
   "canal": {},
   "fate": {
@@ -16,5 +16,6 @@
   "sources": [
     "Wikipedia, \"USS Major (DE-796)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Major (DE-796)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She is given Pearl Harbor on 10 March 1945, worked out from the days her article gives on either side of it (Wikipedia, \"USS Major (DE-796)\")."
 }

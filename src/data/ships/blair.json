@@ -4,18 +4,20 @@
   "navy": "unitedStates",
   "commissioned": "1943-09-13",
   "joins": {
-    "date": "1945-07-15",
+    "date": "1945-08-08",
     "base": "pearl-harbor",
     "fix": "estimated"
   },
-  "canal": {},
+  "canal": {
+    "date": "1945-07-21"
+  },
   "fate": {
     "kind": "survived",
     "how": "Sold for scrap"
   },
   "sources": [
     "Wikipedia, \"USS Blair (DE-147)\", and the works it cites: commissioning and fate from the article's summary box.",
-    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Blair (DE-147)\"); the day she passed it is worked back from her arrival."
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Blair (DE-147)\"); the day she passed it is from the article."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+  "notes": "She is given Pearl Harbor on 8 August 1945, worked out from the days her article gives on either side of it (Wikipedia, \"USS Blair (DE-147)\")."
 }

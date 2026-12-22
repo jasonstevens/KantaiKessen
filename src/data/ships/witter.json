@@ -5,7 +5,7 @@
   "commissioned": "1943-12-19",
   "joins": {
     "date": "1944-01-18",
-    "base": "pearl-harbor",
+    "base": "san-francisco",
     "fix": "recorded"
   },
   "fate": {
@@ -14,5 +14,6 @@
   },
   "sources": [
     "Wikipedia, \"USS Witter (DE-636)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+  ],
+  "notes": "She was at San Francisco Bay on 18 January 1944 (Wikipedia, \"USS Witter (DE-636)\")."
 }

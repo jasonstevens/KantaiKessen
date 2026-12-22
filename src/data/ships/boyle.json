@@ -4,8 +4,8 @@
   "navy": "unitedStates",
   "commissioned": "1942-08-15",
   "joins": {
-    "date": "1945-05-01",
-    "base": "pearl-harbor",
+    "date": "1945-06-12",
+    "base": "san-diego",
     "fix": "recorded"
   },
   "canal": {},
@@ -30,5 +30,5 @@
     "Wikipedia, \"USS Boyle (DD-600)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Boyle (DD-600)\"); the day she passed it is worked back from her arrival."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She reached San Diego on 12 June 1945 (Wikipedia, \"USS Boyle (DD-600)\")."
 }

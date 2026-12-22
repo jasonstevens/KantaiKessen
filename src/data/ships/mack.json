@@ -4,9 +4,9 @@
   "navy": "unitedStates",
   "commissioned": "1944-08-16",
   "joins": {
-    "date": "1944-10-20",
-    "base": "pearl-harbor",
-    "fix": "recorded"
+    "date": "1945-01-05",
+    "base": "manus",
+    "fix": "estimated"
   },
   "canal": {},
   "fate": {
@@ -16,5 +16,6 @@
   "sources": [
     "Wikipedia, \"USS Mack (DE-358)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Mack (DE-358)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She is given Manus (Seeadler Harbour) on 5 January 1945, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Mack (DE-358)\")."
 }

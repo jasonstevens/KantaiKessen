@@ -4,7 +4,7 @@
   "navy": "unitedStates",
   "commissioned": "1944-05-27",
   "joins": {
-    "date": "1944-07-31",
+    "date": "1944-08-09",
     "base": "pearl-harbor",
     "fix": "recorded"
   },
@@ -14,5 +14,6 @@
   },
   "sources": [
     "Wikipedia, \"USS Halloran (DE-305)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+  ],
+  "notes": "She was at Pearl Harbor on 9 August 1944 (Wikipedia, \"USS Halloran (DE-305)\")."
 }

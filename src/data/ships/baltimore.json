@@ -4,8 +4,8 @@
   "navy": "unitedStates",
   "commissioned": "1943-04-15",
   "joins": {
-    "date": "1943-09-25",
-    "base": "pearl-harbor",
+    "date": "1943-10-04",
+    "base": "san-diego",
     "fix": "recorded"
   },
   "canal": {
@@ -34,5 +34,5 @@
     "Her radar is her class's as completed, from the day she commissioned (or the day the set first went to sea, if later): by rule, not from her own record.",
     "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Baltimore (CA-68)\")."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She was at San Diego on 4 October 1943 (Wikipedia, \"USS Baltimore (CA-68)\")."
 }

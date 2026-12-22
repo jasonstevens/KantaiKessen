@@ -4,9 +4,9 @@
   "navy": "unitedStates",
   "commissioned": "1944-09-09",
   "joins": {
-    "date": "1945-07-22",
-    "base": "pearl-harbor",
-    "fix": "recorded"
+    "date": "1945-08-01",
+    "base": "san-pedro",
+    "fix": "estimated"
   },
   "canal": {
     "date": "1945-07-22"
@@ -18,5 +18,6 @@
   "sources": [
     "Wikipedia, \"USS Bath (PF-55)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Bath (PF-55)\")."
-  ]
+  ],
+  "notes": "She is given San Pedro (Los Angeles) on 1 August 1945, worked out from the days her article gives on either side of it (Wikipedia, \"USS Bath (PF-55)\")."
 }

@@ -5,15 +5,18 @@
   "commissioned": "1944-04-20",
   "joins": {
     "date": "1944-11-07",
-    "base": "pearl-harbor",
+    "base": "manus",
     "fix": "recorded"
   },
-  "canal": {},
+  "canal": {
+    "date": "1944-11-07"
+  },
   "fate": {
     "kind": "survived"
   },
   "sources": [
     "Wikipedia, \"USS Charles J. Kimmel (DE-584)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
-    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Charles J. Kimmel (DE-584)\"); the day she passed it is worked back from her arrival."
-  ]
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Charles J. Kimmel (DE-584)\"); the day she passed it is from the article."
+  ],
+  "notes": "She was at Manus (Seeadler Harbour) on 7 November 1944 (Wikipedia, \"USS Charles J. Kimmel (DE-584)\")."
 }

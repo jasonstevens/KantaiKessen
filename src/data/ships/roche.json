@@ -4,16 +4,19 @@
   "navy": "unitedStates",
   "commissioned": "1944-02-21",
   "joins": {
-    "date": "1945-06-09",
+    "date": "1945-07-21",
     "base": "pearl-harbor",
-    "fix": "recorded"
+    "fix": "estimated"
   },
-  "canal": {},
+  "canal": {
+    "date": "1945-07-01"
+  },
   "fate": {
     "kind": "survived"
   },
   "sources": [
     "Wikipedia, \"USS Roche (DE-197)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
-    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Roche (DE-197)\"); the day she passed it is worked back from her arrival."
-  ]
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Roche (DE-197)\"); the day she passed it is from the article."
+  ],
+  "notes": "She is given Pearl Harbor on 21 July 1945, worked out from the days her article gives on either side of it (Wikipedia, \"USS Roche (DE-197)\")."
 }

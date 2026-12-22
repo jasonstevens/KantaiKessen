@@ -4,8 +4,8 @@
   "navy": "unitedStates",
   "commissioned": "1944-01-27",
   "joins": {
-    "date": "1944-03-15",
-    "base": "pearl-harbor",
+    "date": "1944-03-31",
+    "base": "san-francisco",
     "fix": "recorded"
   },
   "fate": {
@@ -14,5 +14,6 @@
   },
   "sources": [
     "Wikipedia, \"USS Bowers (DE-637)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+  ],
+  "notes": "She was at San Francisco Bay on 31 March 1944 (Wikipedia, \"USS Bowers (DE-637)\")."
 }

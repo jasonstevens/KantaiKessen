@@ -4,9 +4,9 @@
   "navy": "unitedStates",
   "commissioned": "1941-04-09",
   "joins": {
-    "date": "1942-06-10",
-    "base": "pearl-harbor",
-    "fix": "recorded"
+    "date": "1942-06-19",
+    "base": "san-diego",
+    "fix": "estimated"
   },
   "canal": {
     "date": "1942-06-10"
@@ -32,5 +32,5 @@
     "Wikipedia, \"USS North Carolina (BB-55)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS North Carolina (BB-55)\")."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She was at San Diego by 19 June 1942 (Wikipedia, \"USS North Carolina (BB-55)\"); the day is taken from Quincy, which came with her."
 }

@@ -4,9 +4,9 @@
   "navy": "unitedStates",
   "commissioned": "1942-03-20",
   "joins": {
-    "date": "1942-06-24",
+    "date": "1942-06-20",
     "base": "pearl-harbor",
-    "fix": "recorded"
+    "fix": "estimated"
   },
   "canal": {},
   "fate": {
@@ -17,5 +17,6 @@
   "sources": [
     "Wikipedia, \"USS Growler (SS-215)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Growler (SS-215)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She is given Pearl Harbor on 20 June 1942, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Growler (SS-215)\")."
 }

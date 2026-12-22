@@ -4,8 +4,8 @@
   "navy": "unitedStates",
   "commissioned": "1944-12-04",
   "joins": {
-    "date": "1945-06-16",
-    "base": "pearl-harbor",
+    "date": "1945-08-06",
+    "base": "san-pedro",
     "fix": "recorded"
   },
   "canal": {},
@@ -16,5 +16,6 @@
   "sources": [
     "Wikipedia, \"USS Annapolis (PF-15)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Annapolis (PF-15)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She reached San Pedro (Los Angeles) on 6 August 1945 (Wikipedia, \"USS Annapolis (PF-15)\")."
 }

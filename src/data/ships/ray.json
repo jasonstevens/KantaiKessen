@@ -4,9 +4,9 @@
   "navy": "unitedStates",
   "commissioned": "1943-07-27",
   "joins": {
-    "date": "1943-08-15",
-    "base": "pearl-harbor",
-    "fix": "recorded"
+    "date": "1943-10-30",
+    "base": "brisbane",
+    "fix": "estimated"
   },
   "canal": {
     "date": "1943-08-15"
@@ -18,5 +18,6 @@
   "sources": [
     "Wikipedia, \"USS Ray (SS-271)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Ray (SS-271)\")."
-  ]
+  ],
+  "notes": "She is given Brisbane on 30 October 1943, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Ray (SS-271)\")."
 }

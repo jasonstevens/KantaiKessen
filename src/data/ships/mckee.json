@@ -4,9 +4,9 @@
   "navy": "unitedStates",
   "commissioned": "1943-03-31",
   "joins": {
-    "date": "1943-07-06",
+    "date": "1943-07-24",
     "base": "pearl-harbor",
-    "fix": "recorded"
+    "fix": "estimated"
   },
   "canal": {},
   "sensors": [
@@ -32,5 +32,5 @@
     "Her radar is her class's as completed, from the day she commissioned (or the day the set first went to sea, if later): by rule, not from her own record.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS McKee (DD-575)\"); the day she passed it is worked back from her arrival."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She is given Pearl Harbor on 24 July 1943, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS McKee (DD-575)\")."
 }

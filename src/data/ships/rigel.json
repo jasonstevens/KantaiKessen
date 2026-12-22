@@ -3,11 +3,6 @@
   "class": "altair",
   "navy": "unitedStates",
   "commissioned": "1922-02-24",
-  "joins": {
-    "date": "1942-11-14",
-    "base": "noumea",
-    "fix": "recorded"
-  },
   "fate": {
     "kind": "survived",
     "how": "Transferred to the Maritime Commission for disposal"

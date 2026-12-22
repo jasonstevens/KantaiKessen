@@ -3,11 +3,6 @@
   "class": "benson",
   "navy": "unitedStates",
   "commissioned": "1940-09-18",
-  "joins": {
-    "date": "1945-05-05",
-    "base": "pearl-harbor",
-    "fix": "recorded"
-  },
   "canal": {},
   "sensors": [
     {
@@ -31,5 +26,5 @@
     "Wikipedia, \"USS Mayo (DD-422)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Mayo (DD-422)\"); the day she passed it is worked back from her arrival."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She is given Pearl Harbor on 28 May 1945, worked out from the days her article gives on either side of it (Wikipedia, \"USS Mayo (DD-422)\")."
 }

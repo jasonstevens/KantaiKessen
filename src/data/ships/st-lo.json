@@ -5,7 +5,7 @@
   "commissioned": "1943-10-23",
   "joins": {
     "date": "1943-11-13",
-    "base": "pearl-harbor",
+    "base": "puget-sound",
     "fix": "recorded"
   },
   "sensors": [
@@ -26,5 +26,5 @@
   "sources": [
     "Wikipedia, \"USS St. Lo (CVE-63)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She was at Puget Sound (Bremerton) on 13 November 1943 (Wikipedia, \"USS St. Lo (CVE-63)\")."
 }

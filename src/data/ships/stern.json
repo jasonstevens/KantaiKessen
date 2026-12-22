@@ -4,8 +4,8 @@
   "navy": "unitedStates",
   "commissioned": "1943-12-01",
   "joins": {
-    "date": "1944-10-23",
-    "base": "pearl-harbor",
+    "date": "1944-11-10",
+    "base": "san-diego",
     "fix": "recorded"
   },
   "canal": {},
@@ -16,5 +16,6 @@
   "sources": [
     "Wikipedia, \"USS Stern (DE-187)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Stern (DE-187)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She was at San Diego on 10 November 1944 (Wikipedia, \"USS Stern (DE-187)\")."
 }

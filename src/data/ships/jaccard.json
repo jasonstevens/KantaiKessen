@@ -5,7 +5,7 @@
   "commissioned": "1944-07-26",
   "joins": {
     "date": "1944-11-28",
-    "base": "pearl-harbor",
+    "base": "hollandia",
     "fix": "recorded"
   },
   "canal": {
@@ -17,5 +17,6 @@
   "sources": [
     "Wikipedia, \"USS Jaccard (DE-355)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Jaccard (DE-355)\")."
-  ]
+  ],
+  "notes": "She was at Hollandia (Humboldt Bay) on 28 November 1944 (Wikipedia, \"USS Jaccard (DE-355)\")."
 }

@@ -3,11 +3,6 @@
   "class": "gleaves",
   "navy": "unitedStates",
   "commissioned": "1940-10-07",
-  "joins": {
-    "date": "1942-06-22",
-    "base": "pearl-harbor",
-    "fix": "recorded"
-  },
   "canal": {},
   "sensors": [
     {
@@ -31,5 +26,5 @@
     "Wikipedia, \"USS Livermore (DD-429)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Livermore (DD-429)\"); the day she passed it is worked back from her arrival."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She is given Pearl Harbor on 15 July 1945, worked out from the days her article gives on either side of it (Wikipedia, \"USS Livermore (DD-429)\")."
 }

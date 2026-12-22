@@ -4,8 +4,8 @@
   "navy": "unitedStates",
   "commissioned": "1944-06-09",
   "joins": {
-    "date": "1944-10-23",
-    "base": "pearl-harbor",
+    "date": "1944-11-21",
+    "base": "hollandia",
     "fix": "recorded"
   },
   "canal": {
@@ -18,5 +18,6 @@
   "sources": [
     "Wikipedia, \"USS Holt (DE-706)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Holt (DE-706)\")."
-  ]
+  ],
+  "notes": "She was at Hollandia (Humboldt Bay) on 21 November 1944 (Wikipedia, \"USS Holt (DE-706)\")."
 }

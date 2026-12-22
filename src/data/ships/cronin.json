@@ -5,7 +5,7 @@
   "commissioned": "1944-05-05",
   "joins": {
     "date": "1945-01-22",
-    "base": "pearl-harbor",
+    "base": "manus",
     "fix": "recorded"
   },
   "canal": {},
@@ -15,5 +15,6 @@
   "sources": [
     "Wikipedia, \"USS Cronin (DE-704)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Cronin (DE-704)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She was at Manus (Seeadler Harbour) on 22 January 1945 (Wikipedia, \"USS Cronin (DE-704)\")."
 }

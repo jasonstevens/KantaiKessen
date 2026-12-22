@@ -5,7 +5,7 @@
   "commissioned": "1942-11-21",
   "joins": {
     "date": "1943-03-14",
-    "base": "pearl-harbor",
+    "base": "brisbane",
     "fix": "recorded"
   },
   "canal": {},
@@ -16,5 +16,6 @@
   "sources": [
     "Wikipedia, \"USS Peto (SS-265)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Peto (SS-265)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She was at Brisbane on 14 March 1943 (Wikipedia, \"USS Peto (SS-265)\")."
 }

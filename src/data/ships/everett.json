@@ -5,7 +5,7 @@
   "commissioned": "1944-01-22",
   "joins": {
     "date": "1944-04-22",
-    "base": "dutch-harbor",
+    "base": "adak",
     "fix": "recorded"
   },
   "fate": {
@@ -14,5 +14,6 @@
   },
   "sources": [
     "Wikipedia, \"USS Everett (PF-8)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+  ],
+  "notes": "She was at Adak (Kuluk Bay) on 22 April 1944 (Wikipedia, \"USS Everett (PF-8)\")."
 }

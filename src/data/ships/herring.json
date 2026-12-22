@@ -4,7 +4,7 @@
   "navy": "unitedStates",
   "commissioned": "1942-05-04",
   "joins": {
-    "date": "1942-06-15",
+    "date": "1943-10-20",
     "base": "pearl-harbor",
     "fix": "estimated"
   },
@@ -18,5 +18,5 @@
     "Wikipedia, \"USS Herring (SS-233)\", and the works it cites: commissioning and fate from the article's summary box.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Herring (SS-233)\"); the day she passed it is worked back from her arrival."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE."
+  "notes": "She is given Pearl Harbor on 20 October 1943, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Herring (SS-233)\")."
 }

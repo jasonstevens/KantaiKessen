@@ -5,8 +5,8 @@
   "commissioned": "1944-03-21",
   "joins": {
     "date": "1944-05-03",
-    "base": "pearl-harbor",
-    "fix": "recorded"
+    "base": "san-diego",
+    "fix": "estimated"
   },
   "sensors": [
     {
@@ -25,5 +25,5 @@
   "sources": [
     "Wikipedia, \"USS Shipley Bay (CVE-85)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She is given San Diego on 3 May 1944, an estimate from the days her article gives for her sailing, her passage or her first work there (Wikipedia, \"USS Shipley Bay (CVE-85)\")."
 }

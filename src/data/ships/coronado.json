@@ -5,7 +5,7 @@
   "commissioned": "1943-11-17",
   "joins": {
     "date": "1944-02-08",
-    "base": "pearl-harbor",
+    "base": "san-diego",
     "fix": "recorded"
   },
   "fate": {
@@ -14,5 +14,6 @@
   },
   "sources": [
     "Wikipedia, \"USS Coronado (PF-38)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+  ],
+  "notes": "She was at San Diego on 8 February 1944 (Wikipedia, \"USS Coronado (PF-38)\")."
 }

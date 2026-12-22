@@ -4,7 +4,7 @@
   "navy": "unitedStates",
   "commissioned": "1944-06-12",
   "joins": {
-    "date": "1944-07-24",
+    "date": "1944-08-13",
     "base": "pearl-harbor",
     "fix": "recorded"
   },
@@ -18,5 +18,6 @@
   "sources": [
     "Wikipedia, \"USS Bergall (SS-320)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Bergall (SS-320)\")."
-  ]
+  ],
+  "notes": "She was at Pearl Harbor on 13 August 1944 (Wikipedia, \"USS Bergall (SS-320)\")."
 }

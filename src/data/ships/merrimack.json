@@ -4,8 +4,8 @@
   "navy": "unitedStates",
   "commissioned": "1942-02-04",
   "joins": {
-    "date": "1944-10-14",
-    "base": "pearl-harbor",
+    "date": "1944-12-01",
+    "base": "ulithi",
     "fix": "recorded"
   },
   "canal": {},
@@ -16,5 +16,6 @@
   "sources": [
     "Wikipedia, \"USS Merrimack (AO-37)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Merrimack (AO-37)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She was at Ulithi on 1 December 1944 (Wikipedia, \"USS Merrimack (AO-37)\")."
 }

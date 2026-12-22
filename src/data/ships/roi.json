@@ -4,8 +4,8 @@
   "navy": "unitedStates",
   "commissioned": "1944-07-06",
   "joins": {
-    "date": "1945-07-21",
-    "base": "pearl-harbor",
+    "date": "1944-08-13",
+    "base": "san-diego",
     "fix": "recorded"
   },
   "sensors": [
@@ -25,5 +25,5 @@
   "sources": [
     "Wikipedia, \"USS Roi (CVE-103)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She was at San Diego on 13 August 1944 (Wikipedia, \"USS Roi (CVE-103)\")."
 }

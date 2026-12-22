@@ -4,8 +4,8 @@
   "navy": "unitedStates",
   "commissioned": "1943-05-19",
   "joins": {
-    "date": "1943-11-04",
-    "base": "pearl-harbor",
+    "date": "1943-12-01",
+    "base": "adak",
     "fix": "recorded"
   },
   "canal": {
@@ -34,5 +34,5 @@
     "Her radar is her class's as completed, from the day she commissioned (or the day the set first went to sea, if later): by rule, not from her own record.",
     "Through the Panama Canal from the Atlantic on the day her article gives for it (Wikipedia, \"USS Sproston (DD-577)\")."
   ],
-  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She was at Adak (Kuluk Bay) on 1 December 1943 (Wikipedia, \"USS Sproston (DD-577)\")."
 }

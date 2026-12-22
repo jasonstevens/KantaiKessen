@@ -8,7 +8,9 @@
     "base": "pearl-harbor",
     "fix": "recorded"
   },
-  "canal": {},
+  "canal": {
+    "date": "1944-04-24"
+  },
   "fate": {
     "kind": "sunk",
     "date": "1944-10-24",
@@ -16,6 +18,7 @@
   },
   "sources": [
     "Wikipedia, \"USS Shark (SS-314)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
-    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Shark (SS-314)\"); the day she passed it is worked back from her arrival."
-  ]
+    "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Shark (SS-314)\"); the day she passed it is from the article."
+  ],
+  "notes": "She was at Pearl Harbor on 24 April 1944 (Wikipedia, \"USS Shark (SS-314)\")."
 }

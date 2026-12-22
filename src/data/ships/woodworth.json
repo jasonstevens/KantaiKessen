@@ -4,9 +4,9 @@
   "navy": "unitedStates",
   "commissioned": "1942-04-30",
   "joins": {
-    "date": "1943-01-15",
-    "base": "noumea",
-    "fix": "estimated"
+    "date": "1943-03-21",
+    "base": "espiritu-santo",
+    "fix": "recorded"
   },
   "sensors": [
     {
@@ -29,5 +29,5 @@
   "sources": [
     "Wikipedia, \"USS Woodworth (DD-460)\", and the works it cites: commissioning and fate from the article's summary box."
   ],
-  "notes": "The day she joined the theatre is an estimate: her article gives the month only. UNSURE. UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\")."
+  "notes": "UNSURE: her radar is fitted by rule for her navy and type, from memory, not from her own record (doc/data/sources.md, \"Radar\"). She was at Espiritu Santo (Segond Channel) on 21 March 1943 (Wikipedia, \"USS Woodworth (DD-460)\")."
 }

@@ -4,8 +4,8 @@
   "navy": "unitedStates",
   "commissioned": "1943-07-24",
   "joins": {
-    "date": "1943-10-25",
-    "base": "pearl-harbor",
+    "date": "1943-11-08",
+    "base": "suva",
     "fix": "recorded"
   },
   "fate": {
@@ -14,5 +14,6 @@
   },
   "sources": [
     "Wikipedia, \"USS Dempsey (DE-26)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text."
-  ]
+  ],
+  "notes": "She was at Suva on 8 November 1943 (Wikipedia, \"USS Dempsey (DE-26)\")."
 }

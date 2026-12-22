@@ -5,7 +5,7 @@
   "commissioned": "1944-08-24",
   "joins": {
     "date": "1945-01-03",
-    "base": "pearl-harbor",
+    "base": "hollandia",
     "fix": "recorded"
   },
   "canal": {},
@@ -16,5 +16,6 @@
   "sources": [
     "Wikipedia, \"USS Woodson (DE-359)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Woodson (DE-359)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She was at Hollandia (Humboldt Bay) on 3 January 1945 (Wikipedia, \"USS Woodson (DE-359)\")."
 }

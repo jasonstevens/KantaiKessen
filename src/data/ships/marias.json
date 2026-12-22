@@ -5,7 +5,7 @@
   "commissioned": "1944-02-12",
   "joins": {
     "date": "1944-04-18",
-    "base": "pearl-harbor",
+    "base": "majuro",
     "fix": "recorded"
   },
   "canal": {},
@@ -16,5 +16,6 @@
   "sources": [
     "Wikipedia, \"USS Marias (AO-57)\", and the works it cites: commissioning and fate from the article's summary box, and the day she reached the theatre from its text.",
     "Through the Panama Canal from the Atlantic: built on the Atlantic, Gulf or Great Lakes side (Wikipedia, \"USS Marias (AO-57)\"); the day she passed it is worked back from her arrival."
-  ]
+  ],
+  "notes": "She was at Majuro on 18 April 1944 (Wikipedia, \"USS Marias (AO-57)\")."
 }
